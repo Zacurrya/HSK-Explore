@@ -51,7 +51,7 @@ func _build_steps() -> void:
 
 	# The opening lesson gives pinyin visual priority, with hanzi directly beneath.
 	if curriculum_scene_id == "S01":
-		steps.append({"type":"dialogue","speaker":"PILOT","pinyin":"Dàjiā hǎo!","hanzi":"大家好！","english":"Hello everyone! Welcome to China.","prompt":""})
+		steps.append({"type":"dialogue","speaker":"Captain","pinyin":"Dàjiā hǎo!","hanzi":"大家好！","english":"Hello, everyone.","prompt":""})
 		steps.append({"type":"teaching","pinyin":"Shàng","hanzi":"上","english":"above / on","prompt":""})
 		steps.append({"type":"teaching","pinyin":"Hǎi","hanzi":"海","english":"sea","prompt":""})
 		steps.append({"type":"teaching","pinyin":"Shànghǎi","hanzi":"上海","english":"Shanghai","prompt":""})
@@ -72,10 +72,10 @@ func _build_steps() -> void:
 		elif line.get("speaker","") == "YOU":
 			you_lines.append(line)
 	if not npc_lines.is_empty():
-		steps.append({"type":"dialogue","speaker":str(scene_data.get("npc","PILOT")),"line":npc_lines[0],"prompt":""})
+		steps.append({"type":"dialogue","speaker":str(scene_data.get("npc","")),"line":npc_lines[0],"prompt":""})
 
 	if curriculum_scene_id == "S02":
-		steps.append({"type":"teaching","pinyin":"Wǒmen","hanzi":"我们","english":"we","prompt":""})
+		steps.append({"type":"teaching","pinyin":"Nǐhǎo","hanzi":"你好","english":"hello","prompt":""})
 		steps.append({"type":"teaching","pinyin":"Xièxie","hanzi":"谢谢","english":"thank you","prompt":""})
 	else:
 		var words: Array = scene_data.get("new_words", [])
