@@ -2,11 +2,13 @@ extends Control
 
 signal close_requested
 
+@export var curriculum_scene_id := "S01"
+
 const CURRICULUM_PATH := "res://assets/data/curriculum_act1.json"
-const CARD_DIALOGUE := "DIALOGUE CARD"
-const CARD_TEACHING := "TEACHING CARD"
-const CARD_RECALL := "RECALL CARD"
-const CARD_FEEDBACK := "FEEDBACK CARD"
+const CARD_DIALOGUE := "DIALOGUE"
+const CARD_TEACHING := "TEACHING"
+const CARD_RECALL := "RECALL"
+const CARD_FEEDBACK := "FEEDBACK"
 
 const INK := Color("#202a42")
 const PAPER := Color("#fff2d3")
@@ -23,8 +25,8 @@ var meaning_visible := false
 
 var card_panel: PanelContainer
 var speaker_label: Label
-var hanzi_label: Label
 var pinyin_label: Label
+var hanzi_label: Label
 var english_label: Label
 var prompt_label: Label
 var feedback_label: Label
@@ -41,36 +43,88 @@ func _ready() -> void:
 	_show_card()
 
 
-
 func _build_flow_from_guide() -> void:
 	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(CURRICULUM_PATH))
 	if not parsed is Dictionary:
 		push_error("Act 1 curriculum guide could not be read.")
 		return
+
 	var scenes: Array = parsed.get("scenes", [])
-	if scenes.is_empty():
-		push_error("Act 1 curriculum guide has no scenes.")
-		return
-	scene_data = scenes[0]
-	var lines: Array = scene_data.get("lines", [])
-	var new_words: Array = scene_data.get("new_words", [])
-	if lines.size() < 5 or new_words.is_empty():
-		push_error("The first Act 1 scene is missing its scripted lines or new words.")
+	for candidate in scenes:
+		if str(candidate.get("id", "")) == curriculum_scene_id:
+			scene_data = candidate
+			break
+	if scene_data.is_empty():
+		push_error("Curriculum scene not found: " + curriculum_scene_id)
 		return
 
-	var first_response: Dictionary = lines[3]
-	var city_response: Dictionary = lines[4]
-	flow = [
-		{"type": CARD_DIALOGUE, "line": lines[0]},
-		{"type": CARD_TEACHING, "hanzi": new_words[0]["word"], "pinyin": new_words[0]["pinyin"], "english": new_words[0]["meaning"], "prompt": "Use this word to greet the whole group."},
-		{"type": CARD_RECALL, "prompt": "The child beside you asks you to repeat the greeting. What do you say?", "answers": [first_response["zh"], city_response["zh"]], "correct": 0, "target": first_response},
-		{"type": CARD_FEEDBACK, "target": first_response, "next_label": "HEAR THE NEXT ANNOUNCEMENT"},
-		{"type": CARD_DIALOGUE, "line": lines[1]},
-		{"type": CARD_DIALOGUE, "line": lines[2]},
-		{"type": CARD_TEACHING, "hanzi": "这是 + place", "pinyin": "zhè shì + place", "english": "This is + a place", "prompt": "Use the pattern to name the city you see."},
-		{"type": CARD_RECALL, "prompt": "Name the city below the plane.", "answers": [city_response["zh"], first_response["zh"]], "correct": 0, "target": city_response},
-		{"type": CARD_FEEDBACK, "target": city_response, "next_label": "FINISH FLIGHT LESSON"}
-	]
+	var lines: Array = scene_data.get("lines", [])
+	var npc_lines: Array[Dictionary] = []
+	var player_lines: Array[Dictionary] = []
+	for raw_line in lines:
+		var line := _resolve_line(raw_line)
+		if line.get("speaker", "") == "NPC":
+			npc_lines.append(line)
+		elif line.get("speaker", "") == "YOU":
+			player_lines.append(line)
+
+	if not npc_lines.is_empty():
+		flow.append({
+			"type": CARD_DIALOGUE,
+			"line": npc_lines[0],
+			"prompt": "Listen to the announcement, then practise your response."
+		})
+
+	var new_words: Array = scene_data.get("new_words", [])
+	var word_limit := 2
+	match curriculum_scene_id:
+		"S03", "S04":
+			word_limit = 4
+		"S06":
+			word_limit = 5
+		"S07":
+			word_limit = 3
+	for index in range(mini(word_limit, new_words.size())):
+		var word: Dictionary = new_words[index]
+		flow.append({
+			"type": CARD_TEACHING,
+			"hanzi": word.get("word", ""),
+			"pinyin": word.get("pinyin", ""),
+			"english": word.get("meaning", ""),
+			"prompt": "Say the pinyin aloud, then notice the characters beneath it."
+		})
+
+	for index in range(player_lines.size()):
+		var target: Dictionary = player_lines[index]
+		var distractor: Dictionary
+		if player_lines.size() > 1:
+			distractor = player_lines[(index + 1) % player_lines.size()]
+		elif not npc_lines.is_empty():
+			distractor = npc_lines[0]
+		else:
+			distractor = target
+		flow.append({
+			"type": CARD_RECALL,
+			"prompt": "Say: " + str(target.get("en", "")),
+			"answers": [target.get("pinyin", ""), distractor.get("pinyin", "")],
+			"answer_hanzi": [target.get("zh", ""), distractor.get("zh", "")],
+			"correct": 0,
+			"target": target
+		})
+		flow.append({
+			"type": CARD_FEEDBACK,
+			"target": target,
+			"next_label": "CONTINUE"
+		})
+
+
+func _resolve_line(raw_line: Dictionary) -> Dictionary:
+	var line := raw_line.duplicate(true)
+	if curriculum_scene_id == "S03":
+		line["zh"] = str(line.get("zh", "")).replace("{name}", "Alex").replace("{country}", "英国")
+		line["pinyin"] = str(line.get("pinyin", "")).replace("{name}", "Alex").replace("{country}", "Yīngguó")
+		line["en"] = str(line.get("en", "")).replace("{name}", "Alex").replace("{country}", "the UK")
+	return line
 
 
 func _build_modal() -> void:
@@ -87,9 +141,7 @@ func _build_modal() -> void:
 	bottom.anchor_right = 1.0
 	bottom.anchor_top = 1.0
 	bottom.anchor_bottom = 1.0
-	bottom.offset_left = 0
 	bottom.offset_top = -196
-	bottom.offset_right = 0
 	bottom.offset_bottom = 0
 	bottom.add_theme_constant_override("margin_left", 0)
 	bottom.add_theme_constant_override("margin_right", 0)
@@ -100,7 +152,7 @@ func _build_modal() -> void:
 	card_panel = PanelContainer.new()
 	card_panel.custom_minimum_size = Vector2(0, 196)
 	card_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	card_panel.add_theme_stylebox_override("panel", _panel_style(Color(0.10, 0.16, 0.23, 0.88), Color("#e0b86c")))
+	card_panel.add_theme_stylebox_override("panel", _panel_style(Color(0.10, 0.16, 0.23, 0.92), Color("#e0b86c")))
 	bottom.add_child(card_panel)
 
 	var margin := MarginContainer.new()
@@ -114,11 +166,11 @@ func _build_modal() -> void:
 
 	speaker_label = _label("", 11, TEAL)
 	body.add_child(speaker_label)
-	hanzi_label = _label("", 29, PAPER)
-	body.add_child(hanzi_label)
-	pinyin_label = _label("", 13, TEAL)
+	pinyin_label = _label("", 24, PAPER)
 	body.add_child(pinyin_label)
-	english_label = _label("", 13, PAPER)
+	hanzi_label = _label("", 17, GOLD)
+	body.add_child(hanzi_label)
+	english_label = _label("", 12, MUTED)
 	english_label.hide()
 	body.add_child(english_label)
 	prompt_label = _label("", 12, MUTED)
@@ -130,10 +182,10 @@ func _build_modal() -> void:
 	body.add_child(answer_row)
 	for index in range(2):
 		var answer := Button.new()
-		answer.custom_minimum_size = Vector2(0, 36)
+		answer.custom_minimum_size = Vector2(0, 44)
 		answer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		answer.focus_mode = Control.FOCUS_NONE
-		answer.add_theme_font_size_override("font_size", 14)
+		answer.add_theme_font_size_override("font_size", 15)
 		answer.add_theme_stylebox_override("normal", _flat_style(Color("#e9dfc8"), Color("#8ea8a0"), 2, 0))
 		answer.add_theme_stylebox_override("hover", _flat_style(Color("#fff1d1"), Color("#d7b96e"), 2, 0))
 		answer.add_theme_color_override("font_color", INK)
@@ -188,8 +240,8 @@ func _show_card() -> void:
 	var step: Dictionary = flow[flow_index]
 	var card_type: String = step["type"]
 	speaker_label.show()
-	hanzi_label.show()
 	pinyin_label.show()
+	hanzi_label.show()
 	english_label.hide()
 	prompt_label.show()
 	answer_row.hide()
@@ -201,48 +253,48 @@ func _show_card() -> void:
 	match card_type:
 		CARD_DIALOGUE:
 			var line: Dictionary = step["line"]
-			speaker_label.text = "PILOT ANNOUNCEMENT"
-			hanzi_label.text = line["zh"]
-			pinyin_label.text = line["pinyin"]
-			english_label.text = line["en"]
-			prompt_label.text = "The pilot welcomes everyone as Pudong Airport comes into view."
+			speaker_label.text = str(line.get("speaker", ""))
+			pinyin_label.text = str(line.get("pinyin", ""))
+			hanzi_label.text = str(line.get("zh", ""))
+			english_label.text = str(line.get("en", ""))
+			prompt_label.text = str(step.get("prompt", ""))
 			reveal_button.show()
-			primary_button.text = "LEARN THIS LINE" if flow_index == 0 else "NEXT ANNOUNCEMENT"
+			primary_button.text = "PRACTISE THIS LINE"
 		CARD_TEACHING:
-			speaker_label.text = "ONE WORD OR PATTERN"
-			hanzi_label.text = step["hanzi"]
-			pinyin_label.text = step["pinyin"]
-			english_label.text = step["english"]
+			speaker_label.text = "NEW WORD"
+			pinyin_label.text = str(step.get("pinyin", ""))
+			hanzi_label.text = str(step.get("hanzi", ""))
+			english_label.text = str(step.get("english", ""))
 			english_label.show()
-			prompt_label.text = step["prompt"]
+			prompt_label.text = str(step.get("prompt", ""))
 			primary_button.text = "PRACTISE"
 		CARD_RECALL:
 			speaker_label.hide()
-			hanzi_label.hide()
 			pinyin_label.hide()
-			prompt_label.text = step["prompt"]
+			hanzi_label.hide()
+			prompt_label.text = str(step.get("prompt", ""))
 			answer_row.show()
 			for index in range(answer_buttons.size()):
-				answer_buttons[index].text = step["answers"][index]
+				answer_buttons[index].text = str(step["answers"][index]) + "\n" + str(step["answer_hanzi"][index])
 				answer_buttons[index].disabled = false
 			primary_button.hide()
 		CARD_FEEDBACK:
 			var target: Dictionary = step["target"]
-			speaker_label.text = "PILOT"
-			hanzi_label.text = target["zh"]
-			pinyin_label.text = target["pinyin"]
-			english_label.text = target["en"]
+			speaker_label.text = "PILOT" if curriculum_scene_id in ["S01", "S02"] else str(scene_data.get("npc", ""))
+			pinyin_label.text = str(target.get("pinyin", ""))
+			hanzi_label.text = str(target.get("zh", ""))
+			english_label.text = str(target.get("en", ""))
 			english_label.show()
 			prompt_label.text = ""
 			feedback_label.show()
 			if last_answer_correct:
-				feedback_label.text = "Exactly right. You used the line from the announcement."
+				feedback_label.text = "Exactly right. You used the line from this conversation."
 				feedback_label.add_theme_color_override("font_color", TEAL)
 			else:
 				feedback_label.text = "Let's say it together. Here's the line again; retry when you're ready."
 				feedback_label.add_theme_color_override("font_color", CORAL)
 				retry_button.show()
-			primary_button.text = step.get("next_label", "CONTINUE")
+			primary_button.text = str(step.get("next_label", "CONTINUE"))
 
 
 func _on_answer(answer_index: int) -> void:
@@ -258,7 +310,7 @@ func _advance() -> void:
 
 
 func _retry_recall() -> void:
-	flow_index = max(0, flow_index - 1)
+	flow_index = maxi(0, flow_index - 1)
 	_show_card()
 
 
