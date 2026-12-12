@@ -1,5 +1,6 @@
 extends Node2D
-## First spoken lesson after the silent flight. Pinyin is primary; hanzi sits below.
+## A quiet window-side arrival moment. The captain's announcement provides context;
+## the vocabulary card highlights useful words without making the pilot a teacher.
 
 const WINDOW_VIEW := "res://assets/art/backgrounds/pudong_window_sunset.png"
 const ARRIVAL_MUSIC := "res://assets/audio/music/music_arrival_loop.wav"
@@ -16,27 +17,28 @@ var explanation: Label
 var next_button: Button
 var fade: ColorRect
 
+
 const LESSON_PAGES := [
 	{
-		"speaker":"PILOT",
-		"english":"Welcome to Shanghai. We have landed. Shanghai is written using two characters.",
-		"pinyin":"Shànghǎi",
-		"hanzi":"上海",
-		"explanation":"Shàng (上) means above / on. Hǎi (海) means sea. Together: Shanghai."
+		"speaker": "CAPTAIN'S ANNOUNCEMENT",
+		"english": "Ladies and gentlemen, we have now entered China. Please keep your seat belts fastened as we begin our descent.",
+		"pinyin": "Zhōngguó",
+		"hanzi": "中国",
+		"explanation": "China — the country we're flying into."
 	},
 	{
-		"speaker":"PILOT",
-		"english":"We have landed safely at Pudong Airport. Today, learn the word for “we” first.",
-		"pinyin":"Wǒmen",
-		"hanzi":"我们",
-		"explanation":"我们 (wǒmen) means “we”. This is the only part of “we have landed” that we are learning now."
+		"speaker": "CAPTAIN'S ANNOUNCEMENT",
+		"english": "If you're seated by the window, you may be able to see the city of Shanghai and the Huangpu River. We'll be landing at Pudong shortly.",
+		"pinyin": "Shànghǎi",
+		"hanzi": "上海",
+		"explanation": "Shanghai — the city coming into view below us."
 	},
 	{
-		"speaker":"PILOT",
-		"english":"Thank you for flying with us. For now, let’s learn just “thank you”.",
-		"pinyin":"Xièxie",
-		"hanzi":"谢谢",
-		"explanation":"谢谢 (xièxie) means “thank you”. The rest of the sentence is for listening only."
+		"speaker": "CAPTAIN'S ANNOUNCEMENT",
+		"english": "We'll be on the ground in just a few minutes. Please remain seated until the seat-belt sign has been switched off.",
+		"pinyin": "Wǒmen",
+		"hanzi": "我们",
+		"explanation": "We / us — the people travelling together."
 	}
 ]
 
@@ -61,6 +63,16 @@ func _ready() -> void:
 	var hud := CanvasLayer.new()
 	hud.layer = 2
 	add_child(hud)
+
+	var window_caption := Label.new()
+	window_caption.text = "LOOK OUT THE WINDOW"
+	window_caption.position = Vector2(18, 14)
+	window_caption.add_theme_font_size_override("font_size", 11)
+	window_caption.add_theme_color_override("font_color", Color("#fff2d3"))
+	window_caption.add_theme_color_override("font_outline_color", Color("#172235"))
+	window_caption.add_theme_constant_override("outline_size", 3)
+	hud.add_child(window_caption)
+
 	card = PanelContainer.new()
 	card.anchor_left = 0.06
 	card.anchor_right = 0.94

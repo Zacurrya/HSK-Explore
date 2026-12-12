@@ -6,7 +6,7 @@ const PLANE_PATH := "res://assets/art/vehicles/passenger_jet_pixel_transparent.p
 const SKYLINE_MUSIC := "res://assets/audio/music/music_skyline_loop.wav"
 const VIEW_SIZE := Vector2(640, 360)
 const INTRO_DURATION := 12.0
-const PLANE_SCALE := Vector2(0.22, 0.22)
+const PLANE_SCALE := Vector2(0.22 / 3.0, 0.22 / 3.0)
 const ARRIVAL_SCENE := "res://scenes/arrival/arrival_window.tscn"
 
 var skyline: Texture2D
