@@ -40,9 +40,9 @@ func _sprite(region:Rect2,pos:Vector2,scale_value:float,z:int=0)->Sprite2D:
 	var s:=Sprite2D.new(); s.texture=SHEET; s.region_enabled=true; s.region_rect=region; s.position=pos; s.scale=Vector2.ONE*scale_value; s.texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST; s.z_index=z; add_child(s); return s
 
 func _create_props() -> void:
-	_sprite(Rect2(160,64,32,32),Vector2(320,182),2.0,1)
-	_sprite(Rect2(192,64,32,32),Vector2(70,280),1.2,1)
-	_sprite(Rect2(224,64,32,32),Vector2(576,280),1.0,1)
+	_sprite(Rect2(128,64,32,32),Vector2(320,182),2.0,1)
+	_sprite(Rect2(96,64,32,32),Vector2(70,280),1.2,1)
+	_sprite(Rect2(64,64,32,32),Vector2(576,280),1.0,1)
 	var label:=Label.new(); label.text="行李提取  ·  BAGGAGE CLAIM"; label.position=Vector2(230,82); label.add_theme_font_size_override("font_size",12); label.add_theme_color_override("font_color",Color("#fff2d3")); add_child(label)
 
 func _create_player() -> void:
