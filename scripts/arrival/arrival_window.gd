@@ -2,7 +2,7 @@ extends Node2D
 ## Quiet arrival-window scene. Missing optional art/audio must never block progression.
 const WINDOW_VIEW := "res://assets/art/backgrounds/pudong_window_sunset.png"
 const ARRIVAL_MUSIC := "res://assets/audio/music/music_arrival_loop.wav"
-const CHARACTER_SHEET := "res://assets/art/characters/traveller_character_sheet.png"
+const CHARACTER_ART := "res://assets/art/characters/traveller.svg"
 const NEXT_SCENE := "res://scenes/ui/character_customisation.tscn"
 var music: AudioStreamPlayer
 var fade: ColorRect
@@ -24,8 +24,8 @@ func _ready() -> void:
 		fallback.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		add_child(fallback)
 		push_warning("Arrival window background missing; using fallback. Expected: " + WINDOW_VIEW)
-	if not ResourceLoader.exists(CHARACTER_SHEET):
-		push_warning("Traveller sprite sheet missing. Character customisation will use its built-in fallback.")
+	if not ResourceLoader.exists(CHARACTER_ART):
+		push_error("Traveller character art is missing: " + CHARACTER_ART)
 	music = AudioStreamPlayer.new()
 	if ResourceLoader.exists(ARRIVAL_MUSIC):
 		music.stream = load(ARRIVAL_MUSIC) as AudioStream
