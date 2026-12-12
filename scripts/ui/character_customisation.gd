@@ -118,8 +118,8 @@ func _refresh_preview() -> void:
 		preview.modulate = Color.WHITE
 		return
 	var image := source_sheet.get_image()
-	if image == null or image.get_width() < 256 or image.get_height() < 192:
-		push_warning("Traveller sheet must be 256x192 (8 frames x 4 directions, 32x48 each). Using fallback.")
+	if image == null or image.get_width() < 128 or image.get_height() < 192:
+		push_warning("Traveller sheet must be 128x192 (4 frames x 4 directions, 32x48 each). Using fallback.")
 		source_sheet = null
 		_refresh_preview()
 		return
