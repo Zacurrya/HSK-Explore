@@ -6,6 +6,7 @@ extends Node2D
 const WORLD := Vector2(640, 360)
 const CURRICULUM_PATH := "res://assets/data/curriculum_act1.json"
 const LESSON_SCENE := preload("res://scenes/ui/learning_room.tscn")
+const CORAL := Color("#ffad91")
 
 var scene_data: Dictionary = {}
 var lesson_screen: Control
@@ -128,10 +129,10 @@ func _create_lesson() -> void:
 	var layer := CanvasLayer.new()
 	layer.layer = 2
 	add_child(layer)
-	var lesson: Control = LESSON_SCENE.instantiate()
-	lesson.set("curriculum_scene_id", curriculum_scene_id)
-	lesson.close_requested.connect(_on_lesson_complete)
-	layer.add_child(lesson)
+	lesson_screen = LESSON_SCENE.instantiate()
+	lesson_screen.set("curriculum_scene_id", curriculum_scene_id)
+	lesson_screen.close_requested.connect(_on_lesson_complete)
+	layer.add_child(lesson_screen)
 
 
 func _on_lesson_complete() -> void:
@@ -180,6 +181,7 @@ func _create_counting_challenge() -> void:
 	challenge_next.pressed.connect(_advance_counting_challenge)
 	body.add_child(challenge_next)
 	queue_redraw()
+
 
 func _on_count_answer(value: int) -> void:
 	if value != count_values[counting_round]:
@@ -270,7 +272,7 @@ func _create_challenge_body() -> VBoxContainer:
 
 func _answer_button(pinyin: String, hanzi: String) -> Button:
 	var button := Button.new()
-	button.text = pinyin + "\\n" + hanzi
+	button.text = pinyin + "\n" + hanzi
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	button.custom_minimum_size = Vector2(0, 48)
 	button.add_theme_font_size_override("font_size", 14)

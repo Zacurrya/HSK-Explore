@@ -5,11 +5,6 @@ signal close_requested
 @export var curriculum_scene_id := "S01"
 
 const CURRICULUM_PATH := "res://assets/data/curriculum_act1.json"
-const CARD_DIALOGUE := "DIALOGUE"
-const CARD_TEACHING := "TEACHING"
-const CARD_RECALL := "RECALL"
-const CARD_FEEDBACK := "FEEDBACK"
-
 const INK := Color("#202a42")
 const PAPER := Color("#fff2d3")
 const GOLD := Color("#f0ce83")
@@ -17,13 +12,10 @@ const TEAL := Color("#9fe1c7")
 const MUTED := Color("#d1d9e2")
 const CORAL := Color("#ffad91")
 
-var scene_data: Dictionary = {}
-var flow: Array[Dictionary] = []
-var flow_index := 0
-var last_answer_correct := false
+var steps: Array[Dictionary] = []
+var step_index := 0
+var selected_correct := false
 var meaning_visible := false
-
-var card_panel: PanelContainer
 var speaker_label: Label
 var pinyin_label: Label
 var hanzi_label: Label
@@ -38,19 +30,18 @@ var primary_button: Button
 
 
 func _ready() -> void:
-	_build_flow_from_guide()
+	_build_steps()
 	_build_modal()
-	_show_card()
+	_show_step()
 
 
-func _build_flow_from_guide() -> void:
+func _build_steps() -> void:
 	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(CURRICULUM_PATH))
 	if not parsed is Dictionary:
 		push_error("Act 1 curriculum guide could not be read.")
 		return
-
-	var scenes: Array = parsed.get("scenes", [])
-	for candidate in scenes:
+	var scene_data: Dictionary = {}
+	for candidate in parsed.get("scenes", []):
 		if str(candidate.get("id", "")) == curriculum_scene_id:
 			scene_data = candidate
 			break
@@ -58,80 +49,59 @@ func _build_flow_from_guide() -> void:
 		push_error("Curriculum scene not found: " + curriculum_scene_id)
 		return
 
+	# The opening lesson gives pinyin visual priority, with hanzi directly beneath.
+	if curriculum_scene_id == "S01":
+		steps.append({"type":"dialogue","speaker":"PILOT","pinyin":"Dàjiā hǎo!","hanzi":"大家好！","english":"Hello everyone! Welcome to China.","prompt":"Listen to the pilot as the Shanghai panorama passes below."})
+		steps.append({"type":"teaching","pinyin":"Shàng","hanzi":"上","english":"above / on","prompt":"The first character in Shanghai. Shàng means above or on."})
+		steps.append({"type":"teaching","pinyin":"Hǎi","hanzi":"海","english":"sea","prompt":"The second character. Hǎi means sea."})
+		steps.append({"type":"teaching","pinyin":"Shànghǎi","hanzi":"上海","english":"Shanghai","prompt":"Together, 上 + 海 make Shànghǎi (Shanghai)."})
+		steps.append({"type":"recall","prompt":"Which character means “sea”?","answers":["Shàng","Hǎi"],"answer_hanzi":["上","海"],"correct":1,"target":{"pinyin":"Hǎi","zh":"海","en":"Sea."}})
+		return
+
 	var lines: Array = scene_data.get("lines", [])
 	var npc_lines: Array[Dictionary] = []
-	var player_lines: Array[Dictionary] = []
-	for raw_line in lines:
-		var line := _resolve_line(raw_line)
-		if line.get("speaker", "") == "NPC":
+	var you_lines: Array[Dictionary] = []
+	for raw in lines:
+		var line: Dictionary = raw.duplicate(true)
+		if curriculum_scene_id == "S03":
+			line["zh"] = str(line.get("zh","")).replace("{name}","Alex").replace("{country}","英国")
+			line["pinyin"] = str(line.get("pinyin","")).replace("{name}","Alex").replace("{country}","Yīngguó")
+			line["en"] = str(line.get("en","")).replace("{name}","Alex").replace("{country}","the UK")
+		if line.get("speaker","") == "NPC":
 			npc_lines.append(line)
-		elif line.get("speaker", "") == "YOU":
-			player_lines.append(line)
-
+		elif line.get("speaker","") == "YOU":
+			you_lines.append(line)
 	if not npc_lines.is_empty():
-		flow.append({
-			"type": CARD_DIALOGUE,
-			"line": npc_lines[0],
-			"prompt": "Listen to the announcement, then practise your response."
-		})
+		steps.append({"type":"dialogue","speaker":str(scene_data.get("npc","PILOT")),"line":npc_lines[0],"prompt":"Listen first, then practise the response."})
 
-	var new_words: Array = scene_data.get("new_words", [])
-	var word_limit := 2
-	match curriculum_scene_id:
-		"S03", "S04":
-			word_limit = 4
-		"S06":
-			word_limit = 5
-		"S07":
-			word_limit = 3
-	for index in range(mini(word_limit, new_words.size())):
-		var word: Dictionary = new_words[index]
-		flow.append({
-			"type": CARD_TEACHING,
-			"hanzi": word.get("word", ""),
-			"pinyin": word.get("pinyin", ""),
-			"english": word.get("meaning", ""),
-			"prompt": "Say the pinyin aloud, then notice the characters beneath it."
-		})
+	if curriculum_scene_id == "S02":
+		steps.append({"type":"teaching","pinyin":"Wǒmen","hanzi":"我们","english":"we","prompt":"The pilot said “We have landed”. Learn only “we” for now."})
+		steps.append({"type":"teaching","pinyin":"Xièxie","hanzi":"谢谢","english":"thank you","prompt":"The pilot says “Thank you for flying with us”. Learn only “thank you” for now."})
+	else:
+		var words: Array = scene_data.get("new_words", [])
+		var word_limit := 2
+		match curriculum_scene_id:
+			"S03", "S04":
+				word_limit = 4
+			"S06":
+				word_limit = 5
+			"S07":
+				word_limit = 3
+		for i in range(mini(word_limit, words.size())):
+			var word: Dictionary = words[i]
+			steps.append({"type":"teaching","pinyin":str(word.get("pinyin","")),"hanzi":str(word.get("word","")),"english":str(word.get("meaning","")),"prompt":"Say the pinyin aloud, then notice the characters beneath it."})
 
-	for index in range(player_lines.size()):
-		var target: Dictionary = player_lines[index]
-		var distractor: Dictionary
-		if player_lines.size() > 1:
-			distractor = player_lines[(index + 1) % player_lines.size()]
-		elif not npc_lines.is_empty():
-			distractor = npc_lines[0]
-		else:
-			distractor = target
-		flow.append({
-			"type": CARD_RECALL,
-			"prompt": "Say: " + str(target.get("en", "")),
-			"answers": [target.get("pinyin", ""), distractor.get("pinyin", "")],
-			"answer_hanzi": [target.get("zh", ""), distractor.get("zh", "")],
-			"correct": 0,
-			"target": target
-		})
-		flow.append({
-			"type": CARD_FEEDBACK,
-			"target": target,
-			"next_label": "CONTINUE"
-		})
-
-
-func _resolve_line(raw_line: Dictionary) -> Dictionary:
-	var line := raw_line.duplicate(true)
-	if curriculum_scene_id == "S03":
-		line["zh"] = str(line.get("zh", "")).replace("{name}", "Alex").replace("{country}", "英国")
-		line["pinyin"] = str(line.get("pinyin", "")).replace("{name}", "Alex").replace("{country}", "Yīngguó")
-		line["en"] = str(line.get("en", "")).replace("{name}", "Alex").replace("{country}", "the UK")
-	return line
+	for i in range(you_lines.size()):
+		var target: Dictionary = you_lines[i]
+		var distractor: Dictionary = you_lines[(i + 1) % you_lines.size()] if you_lines.size() > 1 else (npc_lines[0] if not npc_lines.is_empty() else target)
+		steps.append({"type":"recall","prompt":"Say: " + str(target.get("en","")),"answers":[target.get("pinyin",""),distractor.get("pinyin","")],"answer_hanzi":[target.get("zh",""),distractor.get("zh","")],"correct":0,"target":target})
+		steps.append({"type":"feedback","target":target})
 
 
 func _build_modal() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-
 	var shade := ColorRect.new()
-	shade.color = Color(0.035, 0.055, 0.09, 0.22)
+	shade.color = Color(0.035,0.055,0.09,0.22)
 	shade.mouse_filter = Control.MOUSE_FILTER_STOP
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(shade)
@@ -141,104 +111,85 @@ func _build_modal() -> void:
 	bottom.anchor_right = 1.0
 	bottom.anchor_top = 1.0
 	bottom.anchor_bottom = 1.0
-	bottom.offset_top = -196
-	bottom.offset_bottom = 0
-	bottom.add_theme_constant_override("margin_left", 0)
-	bottom.add_theme_constant_override("margin_right", 0)
-	bottom.add_theme_constant_override("margin_top", 0)
-	bottom.add_theme_constant_override("margin_bottom", 0)
+	bottom.offset_top = -174
+	bottom.offset_bottom = -8
+	bottom.add_theme_constant_override("margin_left", 8)
+	bottom.add_theme_constant_override("margin_right", 8)
 	add_child(bottom)
 
-	card_panel = PanelContainer.new()
-	card_panel.custom_minimum_size = Vector2(0, 196)
-	card_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	card_panel.add_theme_stylebox_override("panel", _panel_style(Color(0.10, 0.16, 0.23, 0.92), Color("#e0b86c")))
-	bottom.add_child(card_panel)
-
+	var card := PanelContainer.new()
+	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	card.custom_minimum_size = Vector2(0,166)
+	card.add_theme_stylebox_override("panel", _panel_style())
+	bottom.add_child(card)
 	var margin := MarginContainer.new()
-	for side in ["left", "top", "right", "bottom"]:
-		margin.add_theme_constant_override("margin_" + side, 10)
-	card_panel.add_child(margin)
-
+	for side in ["left","top","right","bottom"]:
+		margin.add_theme_constant_override("margin_" + side, 8)
+	card.add_child(margin)
 	var body := VBoxContainer.new()
-	body.add_theme_constant_override("separation", 4)
+	body.add_theme_constant_override("separation", 2)
 	margin.add_child(body)
 
-	speaker_label = _label("", 11, TEAL)
+	speaker_label = _label("",10,TEAL)
 	body.add_child(speaker_label)
-	pinyin_label = _label("", 24, PAPER)
+	pinyin_label = _label("",22,PAPER)
 	body.add_child(pinyin_label)
-	hanzi_label = _label("", 17, GOLD)
+	hanzi_label = _label("",16,GOLD)
 	body.add_child(hanzi_label)
-	english_label = _label("", 12, MUTED)
-	english_label.hide()
+	english_label = _label("",11,MUTED)
 	body.add_child(english_label)
-	prompt_label = _label("", 12, MUTED)
+	prompt_label = _label("",11,MUTED)
 	prompt_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	body.add_child(prompt_label)
-
 	answer_row = HBoxContainer.new()
-	answer_row.add_theme_constant_override("separation", 8)
+	answer_row.add_theme_constant_override("separation",6)
 	body.add_child(answer_row)
-	for index in range(2):
-		var answer := Button.new()
-		answer.custom_minimum_size = Vector2(0, 44)
-		answer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		answer.focus_mode = Control.FOCUS_NONE
-		answer.add_theme_font_size_override("font_size", 15)
-		answer.add_theme_stylebox_override("normal", _flat_style(Color("#e9dfc8"), Color("#8ea8a0"), 2, 0))
-		answer.add_theme_stylebox_override("hover", _flat_style(Color("#fff1d1"), Color("#d7b96e"), 2, 0))
-		answer.add_theme_color_override("font_color", INK)
-		answer.pressed.connect(_on_answer.bind(index))
-		answer_buttons.append(answer)
-		answer_row.add_child(answer)
-
-	feedback_label = _label("", 11, TEAL)
+	for i in range(2):
+		var button := Button.new()
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.custom_minimum_size = Vector2(0,38)
+		button.add_theme_font_size_override("font_size",12)
+		button.add_theme_color_override("font_color",INK)
+		button.add_theme_stylebox_override("normal",_flat_style(Color("#e9dfc8"),Color("#8ea8a0")))
+		button.pressed.connect(_on_answer.bind(i))
+		answer_buttons.append(button)
+		answer_row.add_child(button)
+	feedback_label = _label("",10,TEAL)
 	feedback_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	body.add_child(feedback_label)
-
 	var actions := HBoxContainer.new()
-	actions.add_theme_constant_override("separation", 8)
 	body.add_child(actions)
 	reveal_button = Button.new()
 	reveal_button.text = "SHOW ENGLISH"
-	reveal_button.focus_mode = Control.FOCUS_NONE
-	reveal_button.add_theme_font_size_override("font_size", 10)
-	reveal_button.add_theme_stylebox_override("normal", _flat_style(Color("#26354b"), Color("#728094"), 1, 0))
-	reveal_button.add_theme_color_override("font_color", MUTED)
+	reveal_button.add_theme_font_size_override("font_size",9)
+	reveal_button.add_theme_color_override("font_color",MUTED)
 	reveal_button.pressed.connect(_toggle_meaning)
 	actions.add_child(reveal_button)
-	var action_spacer := Control.new()
-	action_spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	actions.add_child(action_spacer)
+	var spacer := Control.new()
+	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	actions.add_child(spacer)
 	retry_button = Button.new()
 	retry_button.text = "TRY AGAIN"
-	retry_button.focus_mode = Control.FOCUS_NONE
-	retry_button.add_theme_font_size_override("font_size", 11)
-	retry_button.add_theme_stylebox_override("normal", _flat_style(Color("#26354b"), Color("#728094"), 1, 0))
-	retry_button.add_theme_color_override("font_color", MUTED)
-	retry_button.pressed.connect(_retry_recall)
+	retry_button.add_theme_font_size_override("font_size",9)
+	retry_button.pressed.connect(_retry)
 	actions.add_child(retry_button)
 	primary_button = Button.new()
 	primary_button.text = "NEXT"
-	primary_button.custom_minimum_size = Vector2(124, 36)
-	primary_button.focus_mode = Control.FOCUS_NONE
-	primary_button.add_theme_font_size_override("font_size", 11)
-	primary_button.add_theme_stylebox_override("normal", _flat_style(GOLD, Color("#9e6d4b"), 2, 0))
-	primary_button.add_theme_stylebox_override("hover", _flat_style(Color("#ffe4a0"), Color("#9e6d4b"), 2, 0))
-	primary_button.add_theme_color_override("font_color", INK)
+	primary_button.custom_minimum_size = Vector2(112,30)
+	primary_button.add_theme_font_size_override("font_size",10)
+	primary_button.add_theme_stylebox_override("normal",_flat_style(GOLD,Color("#9e6d4b")))
+	primary_button.add_theme_color_override("font_color",INK)
 	primary_button.pressed.connect(_advance)
 	actions.add_child(primary_button)
 
 
-func _show_card() -> void:
-	if flow.is_empty() or flow_index >= flow.size():
+func _show_step() -> void:
+	if steps.is_empty() or step_index >= steps.size():
 		close_requested.emit()
 		return
+	var step: Dictionary = steps[step_index]
+	var kind := str(step.get("type",""))
 	meaning_visible = false
-	reveal_button.text = "SHOW ENGLISH"
-	var step: Dictionary = flow[flow_index]
-	var card_type: String = step["type"]
 	speaker_label.show()
 	pinyin_label.show()
 	hanzi_label.show()
@@ -249,69 +200,74 @@ func _show_card() -> void:
 	reveal_button.hide()
 	retry_button.hide()
 	primary_button.show()
-
-	match card_type:
-		CARD_DIALOGUE:
-			var line: Dictionary = step["line"]
-			speaker_label.text = str(line.get("speaker", ""))
-			pinyin_label.text = str(line.get("pinyin", ""))
-			hanzi_label.text = str(line.get("zh", ""))
-			english_label.text = str(line.get("en", ""))
-			prompt_label.text = str(step.get("prompt", ""))
+	match kind:
+		"dialogue":
+			speaker_label.text = str(step.get("speaker",""))
+			var line: Dictionary = step.get("line",{})
+			if not line.is_empty():
+				pinyin_label.text = str(line.get("pinyin",""))
+				hanzi_label.text = str(line.get("zh",""))
+				english_label.text = str(line.get("en",""))
+			else:
+				pinyin_label.text = str(step.get("pinyin",""))
+				hanzi_label.text = str(step.get("hanzi",""))
+				english_label.text = str(step.get("english",""))
+			prompt_label.text = str(step.get("prompt",""))
 			reveal_button.show()
 			primary_button.text = "PRACTISE THIS LINE"
-		CARD_TEACHING:
+		"teaching":
 			speaker_label.hide()
-			pinyin_label.text = str(step.get("pinyin", ""))
-			hanzi_label.text = str(step.get("hanzi", ""))
-			english_label.text = str(step.get("english", ""))
+			pinyin_label.text = str(step.get("pinyin",""))
+			hanzi_label.text = str(step.get("hanzi",""))
+			english_label.text = str(step.get("english",""))
 			english_label.show()
-			prompt_label.text = str(step.get("prompt", ""))
-			primary_button.text = "PRACTISE"
-		CARD_RECALL:
+			prompt_label.text = str(step.get("prompt",""))
+			primary_button.text = "CONTINUE"
+		"recall":
 			speaker_label.hide()
 			pinyin_label.hide()
 			hanzi_label.hide()
-			prompt_label.text = str(step.get("prompt", ""))
+			prompt_label.text = str(step.get("prompt",""))
 			answer_row.show()
-			for index in range(answer_buttons.size()):
-				answer_buttons[index].text = str(step["answers"][index]) + "\n" + str(step["answer_hanzi"][index])
-				answer_buttons[index].disabled = false
+			for i in range(2):
+				answer_buttons[i].text = str(step["answers"][i]) + "
+" + str(step["answer_hanzi"][i])
+				answer_buttons[i].disabled = false
 			primary_button.hide()
-		CARD_FEEDBACK:
-			var target: Dictionary = step["target"]
-			speaker_label.text = "PILOT" if curriculum_scene_id in ["S01", "S02"] else str(scene_data.get("npc", ""))
-			pinyin_label.text = str(target.get("pinyin", ""))
-			hanzi_label.text = str(target.get("zh", ""))
-			english_label.text = str(target.get("en", ""))
+		"feedback":
+			var target: Dictionary = step.get("target",{})
+			speaker_label.text = "NICE WORK"
+			pinyin_label.text = str(target.get("pinyin",""))
+			hanzi_label.text = str(target.get("zh",""))
+			english_label.text = str(target.get("en",""))
 			english_label.show()
-			prompt_label.text = ""
+			prompt_label.text = "Exactly right." if selected_correct else "Let's say it together. Retry when ready."
+			feedback_label.text = "Pinyin first, then the characters."
 			feedback_label.show()
-			if last_answer_correct:
-				feedback_label.text = "Exactly right. You used the line from this conversation."
-				feedback_label.add_theme_color_override("font_color", TEAL)
-			else:
-				feedback_label.text = "Let's say it together. Here's the line again; retry when you're ready."
-				feedback_label.add_theme_color_override("font_color", CORAL)
+			if not selected_correct:
 				retry_button.show()
-			primary_button.text = str(step.get("next_label", "CONTINUE"))
+			primary_button.text = "CONTINUE"
 
 
 func _on_answer(answer_index: int) -> void:
-	var step: Dictionary = flow[flow_index]
-	last_answer_correct = answer_index == int(step["correct"])
-	flow_index += 1
-	_show_card()
+	var step: Dictionary = steps[step_index]
+	selected_correct = answer_index == int(step.get("correct",0))
+	if not selected_correct:
+		feedback_label.text = "Not quite. Try the other option."
+		feedback_label.show()
+		return
+	step_index += 1
+	_show_step()
 
 
 func _advance() -> void:
-	flow_index += 1
-	_show_card()
+	step_index += 1
+	_show_step()
 
 
-func _retry_recall() -> void:
-	flow_index = maxi(0, flow_index - 1)
-	_show_card()
+func _retry() -> void:
+	step_index = maxi(0,step_index - 1)
+	_show_step()
 
 
 func _toggle_meaning() -> void:
@@ -320,26 +276,26 @@ func _toggle_meaning() -> void:
 	reveal_button.text = "HIDE ENGLISH" if meaning_visible else "SHOW ENGLISH"
 
 
-func _panel_style(background: Color, outline: Color) -> StyleBoxFlat:
-	return _flat_style(background, outline, 2, 0)
+func _label(value: String, size: int, colour: Color) -> Label:
+	var label := Label.new()
+	label.text = value
+	label.add_theme_font_size_override("font_size",size)
+	label.add_theme_color_override("font_color",colour)
+	return label
 
 
-func _flat_style(background: Color, outline: Color, border: int, radius: int) -> StyleBoxFlat:
+func _panel_style() -> StyleBoxFlat:
+	return _flat_style(Color(0.10,0.16,0.23,0.96),Color("#e0b86c"))
+
+
+func _flat_style(background: Color, outline: Color) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
 	style.bg_color = background
 	style.border_color = outline
-	style.set_border_width_all(border)
-	style.set_corner_radius_all(radius)
-	style.content_margin_left = 10
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(0)
+	style.content_margin_left = 8
 	style.content_margin_top = 6
-	style.content_margin_right = 10
+	style.content_margin_right = 8
 	style.content_margin_bottom = 6
 	return style
-
-
-func _label(text: String, size: int, color: Color) -> Label:
-	var label := Label.new()
-	label.text = text
-	label.add_theme_font_size_override("font_size", size)
-	label.add_theme_color_override("font_color", color)
-	return label
