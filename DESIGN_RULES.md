@@ -1,0 +1,16 @@
+# Game design rules
+
+Reference this file when making art, content, code, or layout decisions for the game. If a requested change conflicts with a rule, call out the conflict and keep the game consistent unless the project owner changes the rule.
+
+1. **16-bit pixel art:** All game art uses a coherent 16-bit pixel-art style, with crisp edges, deliberate pixel clusters, and a limited palette. Keep texture filtering nearest-neighbour; do not blur, anti-alias, or mix in photorealistic assets.
+2. **Assets live under `/assets`:** Store all art, audio, and authored content assets under `assets/`, organized by type as documented in `assets/README.md`. Do not leave or add game assets at the project root.
+3. **Exploration leads:** The player explores places across China on foot. Learning is woven into characters, signs, shops, journeys, and discoveries rather than replacing the world with a sequence of lesson screens.
+4. **Teach in context:** Introduce Mandarin through an in-world situation, then give the player a quick chance to recall or use it. Keep explanations short and useful at the moment they appear.
+5. **Lessons use modal cards:** Learning stays in a compact modal over the live game world. Keep the set of card types consistent: dialogue, teaching, recall, and feedback. Do not replace the world with a full-screen lesson flow.
+6. **Curriculum stays traceable:** Keep vocabulary and lesson content in data files separate from scene logic. Use `assets/data/curriculum_act1.json` as a rough authored guide. Its `ai_rules` describe intended in-game NPC behavior; they are not instructions for coding agents. Treat OCR-derived textbook content as unverified until checked against the page images; do not invent later lesson content and present it as textbook material.
+7. **Make the world feel like China:** Use researched, specific locations and everyday details. Prefer accurate local context over generic visual shorthand, and label fictionalized places clearly.
+8. **Keep play approachable:** Movement, interaction, and language prompts should be easy to understand with keyboard, touch, and controller input. Never make an ungraded recall question a permanent blocker to exploration.
+9. **Keep the inspiration original:** Use Wagotabi as a high-level reference for combining travel, exploration, and language learning. Do not copy its characters, maps, writing, UI, or distinctive art.
+10. **Opening sequence:** Keep the initial flight silent and text-free while the Shanghai panorama scrolls left to right. Begin the pilot's first dialogue after landing, over the airport-window artwork.
+11. **Airport progression:** After the pilot's arrival dialogue, Stage 2 is baggage collection. Use the provided airport atlas for its luggage, baggage carousel, and signage; finish the stage before opening the Shanghai street exploration.
+

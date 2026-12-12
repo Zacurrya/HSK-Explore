@@ -1,0 +1,4021 @@
+{
+ "meta": {
+  "act": 1,
+  "level": "HSK 1 (2025 syllabus)",
+  "attribution": "HSKStory hsk-3-vocabulary and CC-CEDICT, CC BY-SA 4.0"
+ },
+ "ai_rules": [
+  "You are running one scene of a Mandarin learning game set in Shanghai. Stay in character as that scene's NPC.",
+  "Unlocked words = the new words of the current scene and every earlier scene. The player is only asked to produce unlocked words.",
+  "Your Chinese may use unlocked words plus the current scene's 'heard only' words. Never use any other Chinese word, even if it is in HSK 1.",
+  "Use the scripted lines. You may rephrase or repeat them, within the word limits above.",
+  "Introduce at most one new word per line, with a gesture or picture cue.",
+  "Simplified characters. Show pinyin with tone marks. English goes in a separate field, never mixed into the Chinese.",
+  "Accept any answer that carries the same intent using unlocked words. Accept characters or pinyin, with or without tones, then show the correct tones.",
+  "On a mistake, never just say 'wrong'. Reply in character with the corrected sentence, then help in this order: repeat it, show pinyin, show English, offer two choices.",
+  "If the player goes off script or writes in English, answer briefly in character and steer back to the current line.",
+  "A scene is complete when the player has produced every YOU line once. A word is mastered after 3 correct uses across at least 2 scenes. Reuse the weakest words first."
+ ],
+ "reply_format": {
+  "npc_zh": "Chinese shown or spoken by the NPC",
+  "npc_pinyin": "pinyin with tone marks",
+  "npc_en": "English, hidden until asked",
+  "feedback_en": "one short sentence, or empty",
+  "words_used": [
+   "unlocked words in npc_zh"
+  ],
+  "line_done": true,
+  "scene_done": false
+ },
+ "notes": [
+  "Pinyin here shows dictionary tones. Spoken changes: 你好 sounds like ní hǎo; 不是 sounds like bú shì; 一个 sounds like yí ge.",
+  "您好 is what you say to staff. 您 is normally used upward or to customers.",
+  "块 is the everyday spoken word for 元."
+ ],
+ "facts": [
+  "The maglev runs between Pudong Airport and Longyang Road only.",
+  "Fare: 50 yuan single, 40 with a same-day air ticket.",
+  "Top service speed 300 km/h; the trip takes about 8 minutes.",
+  "Regular trains run about 06:45 to 21:42."
+ ],
+ "story_words": [
+  {
+   "word": "上海",
+   "pinyin": "Shànghǎi",
+   "meaning": "Shanghai",
+   "why": "proper noun"
+  },
+  {
+   "word": "包",
+   "pinyin": "bāo",
+   "meaning": "bag",
+   "why": "HSK 2"
+  },
+  {
+   "word": "票",
+   "pinyin": "piào",
+   "meaning": "ticket",
+   "why": "HSK 2"
+  },
+  {
+   "word": "快",
+   "pinyin": "kuài",
+   "meaning": "fast",
+   "why": "HSK 2"
+  },
+  {
+   "word": "英国",
+   "pinyin": "Yīngguó",
+   "meaning": "the UK",
+   "why": "name slot"
+  },
+  {
+   "word": "法国",
+   "pinyin": "Fǎguó",
+   "meaning": "France",
+   "why": "name slot"
+  },
+  {
+   "word": "美国",
+   "pinyin": "Měiguó",
+   "meaning": "the USA",
+   "why": "name slot"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "S01",
+   "title": "Final approach",
+   "place": "In the air over Shanghai",
+   "time": "afternoon",
+   "npc": "Captain (announcement)",
+   "goal": "Greet a group and name where you are.",
+   "grammar": "这是 + thing: \"This is ...\"",
+   "play": "Each announcement line appears as the matching landmarks scroll past. The child in the next seat asks the player to copy it.",
+   "art": "shanghai_scroll_5760x1080.png, a320_right.png, a320_shadow.png",
+   "audio": "music_skyline_loop, sfx_jet_cabin_loop, sfx_seatbelt_chime",
+   "recycled": [],
+   "new_words": [
+    {
+     "word": "大家",
+     "pinyin": "dàjiā",
+     "meaning": "everyone"
+    },
+    {
+     "word": "好",
+     "pinyin": "hǎo",
+     "meaning": "good; well"
+    },
+    {
+     "word": "这",
+     "pinyin": "zhè",
+     "meaning": "this"
+    },
+    {
+     "word": "是",
+     "pinyin": "shì",
+     "meaning": "to be (am, is, are)"
+    },
+    {
+     "word": "中国",
+     "pinyin": "Zhōngguó",
+     "meaning": "China"
+    },
+    {
+     "word": "上海",
+     "pinyin": "Shànghǎi",
+     "meaning": "Shanghai"
+    }
+   ],
+   "heard_only": [],
+   "lines": [
+    {
+     "speaker": "NPC",
+     "zh": "大家好！",
+     "tokens": [
+      "大家",
+      "好",
+      "！"
+     ],
+     "pinyin": "Dàjiā hǎo!",
+     "en": "Hello everyone!"
+    },
+    {
+     "speaker": "NPC",
+     "zh": "这是中国。",
+     "tokens": [
+      "这",
+      "是",
+      "中国",
+      "。"
+     ],
+     "pinyin": "Zhè shì Zhōngguó.",
+     "en": "This is China."
+    },
+    {
+     "speaker": "NPC",
+     "zh": "这是上海。",
+     "tokens": [
+      "这",
+      "是",
+      "上海",
+      "。"
+     ],
+     "pinyin": "Zhè shì Shànghǎi.",
+     "en": "This is Shanghai."
+    },
+    {
+     "speaker": "YOU",
+     "zh": "大家好！",
+     "tokens": [
+      "大家",
+      "好",
+      "！"
+     ],
+     "pinyin": "Dàjiā hǎo!",
+     "en": "Hello everyone!"
+    },
+    {
+     "speaker": "YOU",
+     "zh": "这是上海。",
+     "tokens": [
+      "这",
+      "是",
+      "上海",
+      "。"
+     ],
+     "pinyin": "Zhè shì Shànghǎi.",
+     "en": "This is Shanghai."
+    }
+   ]
+  },
+  {
+   "id": "S02",
+   "title": "Leaving the plane",
+   "place": "Cabin door, Pudong Airport",
+   "time": "dusk",
+   "npc": "Flight attendant",
+   "goal": "Say hello, thank you and goodbye.",
+   "grammar": "Set phrases. 不客气 answers 谢谢.",
+   "play": "Window view first, then the attendant at the door.",
+   "art": "pudong_window_dusk_1920x1080.png",
+   "audio": "sfx_touchdown, music_arrival_loop",
+   "recycled": [],
+   "new_words": [
+    {
+     "word": "你",
+     "pinyin": "nǐ",
+     "meaning": "you"
+    },
+    {
+     "word": "你好",
+     "pinyin": "nǐhǎo",
+     "meaning": "hello"
+    },
+    {
+     "word": "谢谢",
+     "pinyin": "xièxie",
+     "meaning": "thank you"
+    },
+    {
+     "word": "不客气",
+     "pinyin": "bùkèqi",
+     "meaning": "you're welcome"
+    },
+    {
+     "word": "再见",
+     "pinyin": "zàijiàn",
+     "meaning": "goodbye"
+    }
+   ],
+   "heard_only": [],
+   "lines": [
+    {
+     "speaker": "NPC",
+     "zh": "你好！",
+     "tokens": [
+      "你好",
+      "！"
+     ],
+     "pinyin": "Nǐhǎo!",
+     "en": "Hello!"
+    },
+    {
+     "speaker": "YOU",
+     "zh": "你好！",
+     "tokens": [
+      "你好",
+      "！"
+     ],
+     "pinyin": "Nǐhǎo!",
+     "en": "Hello!"
+    },
+    {
+     "speaker": "YOU",
+     "zh": "谢谢你！",
+     "tokens": [
+      "谢谢",
+      "你",
+      "！"
+     ],
+     "pinyin": "Xièxie nǐ!",
+     "en": "Thank you!"
+    },
+    {
+     "speaker": "NPC",
+     "zh": "不客气。再见！",
+     "tokens": [
+      "不客气",
+      "。",
+      "再见",
+      "！"
+     ],
+     "pinyin": "Bùkèqi. zàijiàn!",
+     "en": "You're welcome. Goodbye!"
+    },
+    {
+     "speaker": "YOU",
+     "zh": "再见！",
+     "tokens": [
+      "再见",
+      "！"
+     ],
+     "pinyin": "Zàijiàn!",
+     "en": "Goodbye!"
+    }
+   ]
+  },
+  {
+   "id": "S03",
+   "title": "Immigration",
+   "place": "Passport desk",
+   "time": "evening",
+   "npc": "Immigration officer",
+   "goal": "Give your name and nationality.",
+   "grammar": "Question words stay where the answer goes: 你叫什么名字？ 我叫 ___。",
+   "play": "Player types a name and picks a country. These fill {name} and {country}.",
+   "art": null,
+   "audio": "sfx_ui_select",
+   "recycled": [
+    "是",
+    "你",
+    "你好"
+   ],
+   "new_words": [
+    {
+     "word": "我",
+     "pinyin": "wǒ",
+     "meaning": "I, me"
+    },
+    {
+     "word": "叫",
+     "pinyin": "jiào",
+     "meaning": "to be called"
+    },
+    {
+     "word": "什么",
+     "pinyin": "shénme",
+     "meaning": "what"
+    },
+    {
+     "word": "名字",
+     "pinyin": "míngzi",
+     "meaning": "name"
+    },
+    {
+     "word": "哪",
+     "pinyin": "nǎ",
+     "meaning": "which"
+    },
+    {
+     "word": "国",
+     "pinyin": "guó",
+     "meaning": "country"
+    },
+    {
+     "word": "人",
+     "pinyin": "rén",
+     "meaning": "person"
+    }
+   ],
+   "heard_only": [],
+   "lines": [
+    {
+     "speaker": "NPC",
+     "zh": "你好！你叫什么名字？",
+     "tokens": [
+      "你好",
+      "！",
+      "你",
+      "叫",
+      "什么",
+      "名字",
+      "？"
+     ],
+     "pinyin": "Nǐhǎo! nǐ jiào shénme míngzi?",
+     "en": "Hello! What's your name?"
+    },
+    {
+     "speaker": "YOU",
+     "zh": "我叫{name}。",
+     "tokens": [
+      "我",
+      "叫",
+      "{name}",
+      "。"
+     ],
+     "pinyin": "Wǒ jiào {name}.",
+     "en": "My name is {name}."
+    },
+    {
+     "speaker": "NPC",
+     "zh": "你是哪国人？",
+     "tokens": [
+      "你",
+      "是",
+      "哪",
+      "国",
+      "人",
+      "？"
+     ],
+     "pinyin": "Nǐ shì nǎ guó rén?",
+     "en": "Which country are you from?"
+    },
+    {
+     "speaker": "YOU",
+     "zh": "我是{country}人。",
+     "tokens": [
+      "我",
+      "是",
+      "{country}",
+      "人",
+      "。"
+     ],
+     "pinyin": "Wǒ shì {country} rén.",
+     "en": "I am from {country}."
+    }
+   ]
+  },
+  {
+   "id": "S04",
+   "title": "Information desk",
+   "place": "Arrivals level, before baggage claim",
+   "time": "evening",
+   "npc": "Information desk lady",
+   "goal": "Politely ask where your bag is.",
+   "grammar": "您 is the polite \"you\". X 在哪儿？ \"Where is X?\" 我的 = my.",
+   "play": "She does not catch the question and checks with one word: 包？ The player confirms.",
+   "art": null,
+   "audio": "music_arrival_loop",
+   "recycled": [
+    "好",
+    "谢谢",
+    "我"
+   ],
+   "new_words": [
+    {
+     "word": "您",
+     "pinyin": "nín",
+     "meaning": "you (polite)"
+    },
+    {
+     "word": "请问",
+     "pinyin": "qǐngwèn",
+     "meaning": "excuse me, may I ask"
+    },
+    {
+     "word": "的",
+     "pinyin": "de",
+     "meaning": "possessive particle"
+    },
+    {
+     "word": "包",
+     "pinyin": "bāo",
+     "meaning": "bag"
+    },
+    {
+     "word": "在",
+     "pinyin": "zài",
+     "meaning": "to be at"
+    },
+    {
+     "word": "哪儿",
+     "pinyin": "nǎr",
+     "meaning": "where"
+    },
+    {
+     "word": "对",
+     "pinyin": "duì",
+     "meaning": "yes, correct"
+    }
+   ],
+   "heard_only": [
+    {
+     "word": "那儿",
+     "pinyin": "nàr",
+     "meaning": "there"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "YOU",
+     "zh": "您好！",
+     "tokens": [
+      "您",
+      "好",
+      "！"
+     ],
+     "pinyin": "Nín hǎo!",
+     "en": "Hello! (polite)"
+    },
+    {
+     "speaker": "NPC",
+     "zh": "您好！",
+     "tokens": [
+      "您",
+      "好",
+      "！"
+     ],
+     "pinyin": "Nín hǎo!",
+     "en": "Hello! (polite)"
+    },
+    {
+     "speaker": "YOU",
+     "zh": "请问，我的包在哪儿？",
+     "tokens": [
+      "请问",
+      "，",
+      "我",
+      "的",
+      "包",
+      "在",
+      "哪儿",
+      "？"
+     ],
+     "pinyin": "Qǐngwèn, wǒ de bāo zài nǎr?",
+     "en": "Excuse me, where is my bag?"
+    },
+    {
+     "speaker": "NPC",
+     "zh": "包？",
+     "tokens": [
+      "包",
+      "？"
+     ],
+     "pinyin": "Bāo?",
+     "en": "Bag?"
+    },
+    {
+     "speaker": "YOU",
+     "zh": "对，我的包。",
+     "tokens": [
+      "对",
+      "，",
+      "我",
+      "的",
+      "包",
+      "。"
+     ],
+     "pinyin": "Duì, wǒ de bāo.",
+     "en": "Yes, my bag."
+    },
+    {
+     "speaker": "NPC",
+     "zh": "在那儿。",
+     "tokens": [
+      "在",
+      "那儿",
+      "。"
+     ],
+     "pinyin": "Zài nàr.",
+     "en": "Over there."
+    },
+    {
+     "speaker": "YOU",
+     "zh": "谢谢您！",
+     "tokens": [
+      "谢谢",
+      "您",
+      "！"
+     ],
+     "pinyin": "Xièxie nín!",
+     "en": "Thank you!"
+    }
+   ]
+  },
+  {
+   "id": "S05",
+   "title": "Baggage claim",
+   "place": "Carousel",
+   "time": "evening",
+   "npc": "Fellow passenger",
+   "goal": "Pick out your own bag.",
+   "grammar": "Add 吗 to make a yes/no question. 很 links a noun to an adjective: 包很大.",
+   "play": "Bags of different sizes rotate. The passenger holds up the wrong ones first.",
+   "art": null,
+   "audio": "music_arrival_loop",
+   "recycled": [
+    "是",
+    "你",
+    "我",
+    "的",
+    "包",
+    "对"
+   ],
+   "new_words": [
+    {
+     "word": "那儿",
+     "pinyin": "nàr",
+     "meaning": "there"
+    },
+    {
+     "word": "这个",
+     "pinyin": "zhège",
+     "meaning": "this one"
+    },
+    {
+     "word": "那个",
+     "pinyin": "nàge",
+     "meaning": "that one"
+    },
+    {
+     "word": "吗",
+     "pinyin": "ma",
+     "meaning": "yes/no question particle"
+    },
+    {
+     "word": "不",
+     "pinyin": "bù",
+     "meaning": "not, no"
+    },
+    {
+     "word": "很",
+     "pinyin": "hěn",
+     "meaning": "very"
+    },
+    {
+     "word": "大",
+     "pinyin": "dà",
+     "meaning": "big"
+    },
+    {
+     "word": "小",
+     "pinyin": "xiǎo",
+     "meaning": "small"
+    }
+   ],
+   "heard_only": [],
+   "lines": [
+    {
+     "speaker": "NPC",
+     "zh": "这个是你的包吗？",
+     "tokens": [
+      "这个",
+      "是",
+      "你",
+      "的",
+      "包",
+      "吗",
+      "？"
+     ],
+     "pinyin": "Zhège shì nǐ de bāo ma?",
+     "en": "Is this one your bag?"
+    },
+    {
+     "speaker": "YOU",
+     "zh": "不是。",
+     "tokens": [
+      "不",
+      "是",
+      "。"
+     ],
+     "pinyin": "Bù shì.",
+     "en": "No, it is not."
+    },
+    {
+     "speaker": "NPC",
+     "zh": "你的包很大吗？",
+     "tokens": [
+      "你",
+      "的",
+      "包",
+      "很",
+      "大",
+      "吗",
+      "？"
+     ],
+     "pinyin": "Nǐ de bāo hěn dà ma?",
+     "en": "Is your bag big?"
+    },
+    {
+     "speaker": "YOU",
+     "zh": "不，我的包很小。",
+     "tokens": [
+      "不",
+      "，",
+      "我",
+      "的",
+      "包",
+      "很",
+      "小",
+      "。"
+     ],
+     "pinyin": "Bù, wǒ de bāo hěn xiǎo.",
+     "en": "No, my bag is small."
+    },
+    {
+     "speaker": "NPC",
+     "zh": "那儿！那个吗？",
+     "tokens": [
+      "那儿",
+      "！",
+      "那个",
+      "吗",
+      "？"
+     ],
+     "pinyin": "Nàr! nàge ma?",
+     "en": "Over there! That one?"
+    },
+    {
+     "speaker": "YOU",
+     "zh": "对！那个是我的包。",
+     "tokens": [
+      "对",
+      "！",
+      "那个",
+      "是",
+      "我",
+      "的",
+      "包",
+      "。"
+     ],
+     "pinyin": "Duì! nàge shì wǒ de bāo.",
+     "en": "Yes! That one is my bag."
+    }
+   ]
+  },
+  {
+   "id": "S06",
+   "title": "Counting bags (mini-game)",
+   "place": "Carousel",
+   "time": "evening",
+   "npc": "Fellow passenger",
+   "goal": "Count from one to ten.",
+   "grammar": "Number + 个 + noun. Use 两个, never 二个.",
+   "play": "Count the bags on the belt. Repeat with random totals from 1 to 10. This number set is exempt from the new-word cap.",
+   "art": null,
+   "audio": "sfx_ui_select",
+   "recycled": [
+    "包"
+   ],
+   "new_words": [
+    {
+     "word": "几",
+     "pinyin": "jǐ",
+     "meaning": "how many (small numbers)"
+    },
+    {
+     "word": "个",
+     "pinyin": "gè",
+     "meaning": "general measure word"
+    },
+    {
+     "word": "一",
+     "pinyin": "yī",
+     "meaning": "one"
+    },
+    {
+     "word": "二",
+     "pinyin": "èr",
+     "meaning": "two (counting)"
+    },
+    {
+     "word": "两",
+     "pinyin": "liǎng",
+     "meaning": "two (of something)"
+    },
+    {
+     "word": "三",
+     "pinyin": "sān",
+     "meaning": "three"
+    },
+    {
+     "word": "四",
+     "pinyin": "sì",
+     "meaning": "four"
+    },
+    {
+     "word": "五",
+     "pinyin": "wǔ",
+     "meaning": "five"
+    },
+    {
+     "word": "六",
+     "pinyin": "liù",
+     "meaning": "six"
+    },
+    {
+     "word": "七",
+     "pinyin": "qī",
+     "meaning": "seven"
+    },
+    {
+     "word": "八",
+     "pinyin": "bā",
+     "meaning": "eight"
+    },
+    {
+     "word": "九",
+     "pinyin": "jiǔ",
+     "meaning": "nine"
+    },
+    {
+     "word": "十",
+     "pinyin": "shí",
+     "meaning": "ten"
+    }
+   ],
+   "heard_only": [
+    {
+     "word": "这儿",
+     "pinyin": "zhèr",
+     "meaning": "here"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "NPC",
+     "zh": "几个包？",
+     "tokens": [
+      "几",
+      "个",
+      "包",
+      "？"
+     ],
+     "pinyin": "Jǐ gè bāo?",
+     "en": "How many bags?"
+    },
+    {
+     "speaker": "YOU",
+     "zh": "两个包。",
+     "tokens": [
+      "两",
+      "个",
+      "包",
+      "。"
+     ],
+     "pinyin": "Liǎng gè bāo.",
+     "en": "Two bags."
+    },
+    {
+     "speaker": "NPC",
+     "zh": "这儿几个？",
+     "tokens": [
+      "这儿",
+      "几",
+      "个",
+      "？"
+     ],
+     "pinyin": "Zhèr jǐ gè?",
+     "en": "How many here?"
+    },
+    {
+     "speaker": "YOU",
+     "zh": "三个。",
+     "tokens": [
+      "三",
+      "个",
+      "。"
+     ],
+     "pinyin": "Sān gè.",
+     "en": "Three."
+    }
+   ]
+  },
+  {
+   "id": "S07",
+   "title": "Maglev ticket",
+   "place": "Maglev ticket counter",
+   "time": "evening, before 21:40",
+   "npc": "Ticket seller",
+   "goal": "Buy one ticket and pay.",
+   "grammar": "我要 + verb: \"I want to ...\" 多少钱？ \"How much?\"",
+   "play": "Show a price board. With a same-day boarding pass the fare is 40, otherwise 50.",
+   "art": null,
+   "audio": "music_arrival_loop",
+   "recycled": [
+    "好",
+    "谢谢",
+    "我",
+    "人",
+    "您",
+    "吗",
+    "几",
+    "个",
+    "一",
+    "四",
+    "十"
+   ],
+   "new_words": [
+    {
+     "word": "要",
+     "pinyin": "yào",
+     "meaning": "to want"
+    },
+    {
+     "word": "买",
+     "pinyin": "mǎi",
+     "meaning": "to buy"
+    },
+    {
+     "word": "票",
+     "pinyin": "piào",
+     "meaning": "ticket"
+    },
+    {
+     "word": "多少",
+     "pinyin": "duōshao",
+     "meaning": "how much"
+    },
+    {
+     "word": "钱",
+     "pinyin": "qián",
+     "meaning": "money"
+    },
+    {
+     "word": "块",
+     "pinyin": "kuài",
+     "meaning": "yuan (spoken)"
+    },
+    {
+     "word": "有",
+     "pinyin": "yǒu",
+     "meaning": "to have"
+    },
+    {
+     "word": "飞机",
+     "pinyin": "fēijī",
+     "meaning": "plane"
+    },
+    {
+     "word": "给",
+     "pinyin": "gěi",
+     "meaning": "to give"
+    }
+   ],
+   "heard_only": [],
+   "lines": [
+    {
+     "speaker": "YOU",
+     "zh": "您好，我要买票。",
+     "tokens": [
+      "您",
+      "好",
+      "，",
+      "我",
+      "要",
+      "买",
+      "票",
+      "。"
+     ],
+     "pinyin": "Nín hǎo, wǒ yào mǎi piào.",
+     "en": "Hello, I want to buy a ticket."
+    },
+    {
+     "speaker": "NPC",
+     "zh": "几个人？",
+     "tokens": [
+      "几",
+      "个",
+      "人",
+      "？"
+     ],
+     "pinyin": "Jǐ gè rén?",
+     "en": "How many people?"
+    },
+    {
+     "speaker": "YOU",
+     "zh": "一个人。",
+     "tokens": [
+      "一",
+      "个",
+      "人",
+      "。"
+     ],
+     "pinyin": "Yī gè rén.",
+     "en": "One person."
+    },
+    {
+     "speaker": "YOU",
+     "zh": "多少钱？",
+     "tokens": [
+      "多少",
+      "钱",
+      "？"
+     ],
+     "pinyin": "Duōshao qián?",
+     "en": "How much?"
+    },
+    {
+     "speaker": "NPC",
+     "zh": "您有飞机票吗？",
+     "tokens": [
+      "您",
+      "有",
+      "飞机",
+      "票",
+      "吗",
+      "？"
+     ],
+     "pinyin": "Nín yǒu fēijī piào ma?",
+     "en": "Do you have a plane ticket?"
+    },
+    {
+     "speaker": "YOU",
+     "zh": "有。",
+     "tokens": [
+      "有",
+      "。"
+     ],
+     "pinyin": "Yǒu.",
+     "en": "I do."
+    },
+    {
+     "speaker": "NPC",
+     "zh": "四十块。",
+     "tokens": [
+      "四",
+      "十",
+      "块",
+      "。"
+     ],
+     "pinyin": "Sì shí kuài.",
+     "en": "40 yuan."
+    },
+    {
+     "speaker": "YOU",
+     "zh": "给您。",
+     "tokens": [
+      "给",
+      "您",
+      "。"
+     ],
+     "pinyin": "Gěi nín.",
+     "en": "Here you are."
+    },
+    {
+     "speaker": "NPC",
+     "zh": "谢谢！",
+     "tokens": [
+      "谢谢",
+      "！"
+     ],
+     "pinyin": "Xièxie!",
+     "en": "Thank you!"
+    }
+   ]
+  },
+  {
+   "id": "S08",
+   "title": "On the maglev",
+   "place": "Pudong Airport to Longyang Road",
+   "time": "night",
+   "npc": "Child in the next seat",
+   "goal": "React to the speed.",
+   "grammar": "真 + adjective: \"so ...!\" 喜欢 + verb: \"like doing\".",
+   "play": "A speed counter climbs to 300 km/h. The ride lasts about 8 minutes in reality; compress to 60 to 90 seconds.",
+   "art": "maglev_bg_night_1920x1080.png, maglev_track_1920x1080.png, maglev_train_1600x160.png",
+   "audio": "music_maglev_loop, sfx_maglev_ride_loop, sfx_maglev_pass",
+   "recycled": [
+    "你",
+    "这个",
+    "吗",
+    "三",
+    "八"
+   ],
+   "new_words": [
+    {
+     "word": "车",
+     "pinyin": "chē",
+     "meaning": "vehicle, train"
+    },
+    {
+     "word": "坐",
+     "pinyin": "zuò",
+     "meaning": "to sit; to ride"
+    },
+    {
+     "word": "真",
+     "pinyin": "zhēn",
+     "meaning": "really"
+    },
+    {
+     "word": "快",
+     "pinyin": "kuài",
+     "meaning": "fast"
+    },
+    {
+     "word": "百",
+     "pinyin": "bǎi",
+     "meaning": "hundred"
+    },
+    {
+     "word": "分钟",
+     "pinyin": "fēnzhōng",
+     "meaning": "minute"
+    },
+    {
+     "word": "喜欢",
+     "pinyin": "xǐhuan",
+     "meaning": "to like"
+    }
+   ],
+   "heard_only": [
+    {
+     "word": "现在",
+     "pinyin": "xiànzài",
+     "meaning": "now"
+    },
+    {
+     "word": "到",
+     "pinyin": "dào",
+     "meaning": "to arrive"
+    }
+   ],
+   "lines": [
+    {
+     "speaker": "NPC",
+     "zh": "你喜欢坐这个车吗？",
+     "tokens": [
+      "你",
+      "喜欢",
+      "坐",
+      "这个",
+      "车",
+      "吗",
+      "？"
+     ],
+     "pinyin": "Nǐ xǐhuan zuò zhège chē ma?",
+     "en": "Do you like riding this train?"
+    },
+    {
+     "speaker": "YOU",
+     "zh": "喜欢！这个车真快！",
+     "tokens": [
+      "喜欢",
+      "！",
+      "这个",
+      "车",
+      "真",
+      "快",
+      "！"
+     ],
+     "pinyin": "Xǐhuan! zhège chē zhēn kuài!",
+     "en": "I do! This train is so fast!"
+    },
+    {
+     "speaker": "NPC",
+     "zh": "现在三百！",
+     "tokens": [
+      "现在",
+      "三",
+      "百",
+      "！"
+     ],
+     "pinyin": "Xiànzài sān bǎi!",
+     "en": "300 now!"
+    },
+    {
+     "speaker": "NPC",
+     "zh": "八分钟到。",
+     "tokens": [
+      "八",
+      "分钟",
+      "到",
+      "。"
+     ],
+     "pinyin": "Bā fēnzhōng dào.",
+     "en": "We arrive in 8 minutes."
+    },
+    {
+     "speaker": "YOU",
+     "zh": "八分钟？真快！",
+     "tokens": [
+      "八",
+      "分钟",
+      "？",
+      "真",
+      "快",
+      "！"
+     ],
+     "pinyin": "Bā fēnzhōng? zhēn kuài!",
+     "en": "8 minutes? So fast!"
+    }
+   ]
+  },
+  {
+   "id": "S09",
+   "title": "Taxi to the hotel",
+   "place": "Longyang Road station",
+   "time": "night",
+   "npc": "Taxi driver",
+   "goal": "Say where you are going. Ends Act 1.",
+   "grammar": "去 + place: \"go to ...\"",
+   "play": "Recap scene: most words are recycled.",
+   "art": null,
+   "audio": "music_arrival_loop",
+   "recycled": [
+    "好",
+    "谢谢",
+    "我",
+    "您",
+    "请问",
+    "哪儿",
+    "三",
+    "十",
+    "多少",
+    "钱",
+    "块",
+    "坐"
+   ],
+   "new_words": [
+    {
+     "word": "晚上",
+     "pinyin": "wǎnshang",
+     "meaning": "evening"
+    },
+    {
+     "word": "请",
+     "pinyin": "qǐng",
+     "meaning": "please"
+    },
+    {
+     "word": "去",
+     "pinyin": "qù",
+     "meaning": "to go"
+    },
+    {
+     "word": "出租车",
+     "pinyin": "chūzūchē",
+     "meaning": "taxi"
+    },
+    {
+     "word": "饭店",
+     "pinyin": "fàndiàn",
+     "meaning": "hotel; restaurant"
+    }
+   ],
+   "heard_only": [],
+   "lines": [
+    {
+     "speaker": "YOU",
+     "zh": "出租车！",
+     "tokens": [
+      "出租车",
+      "！"
+     ],
+     "pinyin": "Chūzūchē!",
+     "en": "Taxi!"
+    },
+    {
+     "speaker": "NPC",
+     "zh": "晚上好！您去哪儿？",
+     "tokens": [
+      "晚上",
+      "好",
+      "！",
+      "您",
+      "去",
+      "哪儿",
+      "？"
+     ],
+     "pinyin": "Wǎnshang hǎo! nín qù nǎr?",
+     "en": "Good evening! Where to?"
+    },
+    {
+     "speaker": "YOU",
+     "zh": "我去饭店。",
+     "tokens": [
+      "我",
+      "去",
+      "饭店",
+      "。"
+     ],
+     "pinyin": "Wǒ qù fàndiàn.",
+     "en": "I am going to the hotel."
+    },
+    {
+     "speaker": "NPC",
+     "zh": "好。请坐。",
+     "tokens": [
+      "好",
+      "。",
+      "请",
+      "坐",
+      "。"
+     ],
+     "pinyin": "Hǎo. qǐng zuò.",
+     "en": "Okay. Please sit."
+    },
+    {
+     "speaker": "YOU",
+     "zh": "请问，多少钱？",
+     "tokens": [
+      "请问",
+      "，",
+      "多少",
+      "钱",
+      "？"
+     ],
+     "pinyin": "Qǐngwèn, duōshao qián?",
+     "en": "Excuse me, how much is it?"
+    },
+    {
+     "speaker": "NPC",
+     "zh": "三十块。",
+     "tokens": [
+      "三",
+      "十",
+      "块",
+      "。"
+     ],
+     "pinyin": "Sān shí kuài.",
+     "en": "30 yuan."
+    },
+    {
+     "speaker": "YOU",
+     "zh": "好，谢谢！",
+     "tokens": [
+      "好",
+      "，",
+      "谢谢",
+      "！"
+     ],
+     "pinyin": "Hǎo, xièxie!",
+     "en": "Okay, thank you!"
+    }
+   ]
+  }
+ ],
+ "hsk1_words": [
+  {
+   "word": "爱",
+   "pinyin": "ài",
+   "definitions": [
+    "to love; to be fond of; to like",
+    "affection",
+    "to be inclined (to do sth); to tend to (happen)"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "八",
+   "pinyin": "bā",
+   "definitions": [
+    "eight"
+   ],
+   "first_scene": "S06"
+  },
+  {
+   "word": "吧",
+   "pinyin": "ba",
+   "definitions": [
+    "(marks a suggestion)",
+    "(marks a guess)",
+    "...right?, ...OK?"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "爸爸",
+   "pinyin": "bàba",
+   "definitions": [
+    "(coll.) father; dad"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "百",
+   "pinyin": "bǎi",
+   "definitions": [
+    "hundred",
+    "numerous",
+    "all kinds of"
+   ],
+   "first_scene": "S08"
+  },
+  {
+   "word": "白天",
+   "pinyin": "báitiān",
+   "definitions": [
+    "daytime",
+    "during the day",
+    "day"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "半",
+   "pinyin": "bàn",
+   "definitions": [
+    "half",
+    "(after a number) and a half",
+    "semi-"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "包子",
+   "pinyin": "bāozi",
+   "definitions": [
+    "baozi; bao (steamed stuffed bun)"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "杯子",
+   "pinyin": "bēizi",
+   "definitions": [
+    "cup",
+    "glass"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "本",
+   "pinyin": "běn",
+   "definitions": [
+    "classifier for books, magazines and files",
+    "this, the current (year, etc.)",
+    "root, stem"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "边",
+   "pinyin": "biān",
+   "definitions": [
+    "side",
+    "edge",
+    "simultaneously"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "病",
+   "pinyin": "bìng",
+   "definitions": [
+    "to fall ill",
+    "illness",
+    "disease"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "不",
+   "pinyin": "bù",
+   "definitions": [
+    "no; not so",
+    "(bound form) not; un-"
+   ],
+   "first_scene": "S05"
+  },
+  {
+   "word": "不客气",
+   "pinyin": "bùkèqi",
+   "definitions": [
+    "you're welcome",
+    "don't mention it",
+    "impolite"
+   ],
+   "first_scene": "S02"
+  },
+  {
+   "word": "不要",
+   "pinyin": "bùyào",
+   "definitions": [
+    "don't!; must not"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "菜",
+   "pinyin": "cài",
+   "definitions": [
+    "vegetable; greens",
+    "dish (of food)",
+    "(of one's skills etc) weak; poor"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "茶",
+   "pinyin": "chá",
+   "definitions": [
+    "tea",
+    "tea plant"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "唱",
+   "pinyin": "chàng",
+   "definitions": [
+    "to sing",
+    "to call loudly",
+    "to chant"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "超市",
+   "pinyin": "chāoshì",
+   "definitions": [
+    "supermarket (abbr. for 超级市场)"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "车",
+   "pinyin": "chē",
+   "definitions": [
+    "car",
+    "vehicle",
+    "machine"
+   ],
+   "first_scene": "S08"
+  },
+  {
+   "word": "吃",
+   "pinyin": "chī",
+   "definitions": [
+    "to eat; to consume",
+    "to eat at (a cafeteria etc)",
+    "to eradicate; to destroy"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "出租车",
+   "pinyin": "chūzūchē",
+   "definitions": [
+    "taxi",
+    "(Tw) rental car"
+   ],
+   "first_scene": "S09"
+  },
+  {
+   "word": "穿",
+   "pinyin": "chuān",
+   "definitions": [
+    "to wear",
+    "to put on",
+    "to perforate"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "大",
+   "pinyin": "dà",
+   "definitions": [
+    "big; large; great",
+    "older (than another person)",
+    "eldest (as in 大姐)"
+   ],
+   "first_scene": "S05"
+  },
+  {
+   "word": "打电话",
+   "pinyin": "dǎdiànhuà",
+   "definitions": [
+    "to make a telephone call"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "大家",
+   "pinyin": "dàjiā",
+   "definitions": [
+    "everyone",
+    "influential family",
+    "great expert"
+   ],
+   "first_scene": "S01"
+  },
+  {
+   "word": "大学",
+   "pinyin": "dàxué",
+   "definitions": [
+    "university",
+    "college",
+    "the Great Learning, one of the Four Books 四书 in Confucianism"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "大学生",
+   "pinyin": "dàxuéshēng",
+   "definitions": [
+    "university student; college student"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "到",
+   "pinyin": "dào",
+   "definitions": [
+    "to arrive, to reach",
+    "(marks reaching a place or result)",
+    "to go to"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "的",
+   "pinyin": "de",
+   "definitions": [
+    "of, 's (possessive)",
+    "(links a description to a noun)",
+    "(stands for a described person or thing)"
+   ],
+   "first_scene": "S04"
+  },
+  {
+   "word": "第",
+   "pinyin": "dì",
+   "definitions": [
+    "(before a number) first, second, third, etc."
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "弟弟",
+   "pinyin": "dìdi",
+   "definitions": [
+    "younger brother"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "店",
+   "pinyin": "diàn",
+   "definitions": [
+    "inn; old-style hotel",
+    "(bound form) shop; store"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "点",
+   "pinyin": "diǎn",
+   "definitions": [
+    "o'clock",
+    "a little, a bit, a bit more",
+    "to nod, to beckon with one's hand"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "电话",
+   "pinyin": "diànhuà",
+   "definitions": [
+    "telephone",
+    "phone call",
+    "phone number"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "电脑",
+   "pinyin": "diànnǎo",
+   "definitions": [
+    "computer"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "电视",
+   "pinyin": "diànshì",
+   "definitions": [
+    "television; TV"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "电影",
+   "pinyin": "diànyǐng",
+   "definitions": [
+    "movie; film"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "电影院",
+   "pinyin": "diànyǐngyuàn",
+   "definitions": [
+    "cinema; movie theater"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "东西",
+   "pinyin": "dōngxi",
+   "definitions": [
+    "thing",
+    "stuff",
+    "person"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "都",
+   "pinyin": "dōu",
+   "definitions": [
+    "all; both; entirely",
+    "(used for emphasis) even",
+    "already"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "读",
+   "pinyin": "dú",
+   "definitions": [
+    "to read",
+    "to read out; to read aloud",
+    "to attend (school); to study (a subject in school)"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "读书",
+   "pinyin": "dúshū",
+   "definitions": [
+    "to read a book",
+    "to study",
+    "to attend school"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "对",
+   "pinyin": "duì",
+   "definitions": [
+    "towards; at; for",
+    "right; correct",
+    "to face"
+   ],
+   "first_scene": "S04"
+  },
+  {
+   "word": "对不起",
+   "pinyin": "duìbuqǐ",
+   "definitions": [
+    "I'm sorry; excuse me; I beg your pardon",
+    "to let (sb) down; to disappoint"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "多",
+   "pinyin": "duō",
+   "definitions": [
+    "many; much; more; a lot of",
+    "too many; in excess",
+    "(after a numeral) ... odd"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "多少",
+   "pinyin": "duōshao",
+   "definitions": [
+    "how much?; how many?",
+    "(phone number, student ID etc) what number?"
+   ],
+   "first_scene": "S07"
+  },
+  {
+   "word": "二",
+   "pinyin": "èr",
+   "definitions": [
+    "two",
+    "2",
+    "(Beijing dialect) stupid"
+   ],
+   "first_scene": "S06"
+  },
+  {
+   "word": "儿子",
+   "pinyin": "érzi",
+   "definitions": [
+    "son"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "饭",
+   "pinyin": "fàn",
+   "definitions": [
+    "meal",
+    "cooked rice",
+    "(loanword) fan"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "饭店",
+   "pinyin": "fàndiàn",
+   "definitions": [
+    "restaurant",
+    "hotel"
+   ],
+   "first_scene": "S09"
+  },
+  {
+   "word": "房间",
+   "pinyin": "fángjiān",
+   "definitions": [
+    "room"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "非常",
+   "pinyin": "fēicháng",
+   "definitions": [
+    "very; really",
+    "unusual; extraordinary"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "飞机",
+   "pinyin": "fēijī",
+   "definitions": [
+    "airplane"
+   ],
+   "first_scene": "S07"
+  },
+  {
+   "word": "分",
+   "pinyin": "fēn",
+   "definitions": [
+    "minute (unit of time)",
+    "to distribute; to allocate",
+    "to divide; to separate"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "分钟",
+   "pinyin": "fēnzhōng",
+   "definitions": [
+    "minute"
+   ],
+   "first_scene": "S08"
+  },
+  {
+   "word": "高兴",
+   "pinyin": "gāoxìng",
+   "definitions": [
+    "happy",
+    "in a cheerful mood",
+    "glad"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "个",
+   "pinyin": "gè",
+   "definitions": [
+    "classifier for many people and things",
+    "individual"
+   ],
+   "first_scene": "S06"
+  },
+  {
+   "word": "歌",
+   "pinyin": "gē",
+   "definitions": [
+    "song",
+    "(bound form) to sing"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "哥哥",
+   "pinyin": "gēge",
+   "definitions": [
+    "older brother"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "给",
+   "pinyin": "gěi",
+   "definitions": [
+    "to give",
+    "for",
+    "to"
+   ],
+   "first_scene": "S07"
+  },
+  {
+   "word": "公司",
+   "pinyin": "gōngsī",
+   "definitions": [
+    "company; firm; corporation"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "工作",
+   "pinyin": "gōngzuò",
+   "definitions": [
+    "work",
+    "to work",
+    "job"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "狗",
+   "pinyin": "gǒu",
+   "definitions": [
+    "dog"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "贵",
+   "pinyin": "guì",
+   "definitions": [
+    "expensive",
+    "(prefix) (honorific) your",
+    "(bound form) highly valued; precious"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "国",
+   "pinyin": "guó",
+   "definitions": [
+    "country; nation; state",
+    "(bound form) national"
+   ],
+   "first_scene": "S03"
+  },
+  {
+   "word": "还",
+   "pinyin": "hái",
+   "definitions": [
+    "still",
+    "yet",
+    "also"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "孩子",
+   "pinyin": "háizi",
+   "definitions": [
+    "child"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "汉语",
+   "pinyin": "Hànyǔ",
+   "definitions": [
+    "Chinese language"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "汉字",
+   "pinyin": "hànzì",
+   "definitions": [
+    "Chinese character(s)"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "号",
+   "pinyin": "hào",
+   "definitions": [
+    "ordinal number",
+    "day of a month",
+    "sign"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "好",
+   "pinyin": "hǎo",
+   "definitions": [
+    "good",
+    "(marks an action as finished)",
+    "all right!"
+   ],
+   "first_scene": "S01"
+  },
+  {
+   "word": "好吃",
+   "pinyin": "hǎochī",
+   "definitions": [
+    "tasty; delicious"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "好看",
+   "pinyin": "hǎokàn",
+   "definitions": [
+    "good-looking; nice-looking",
+    "(of a movie, book, TV show etc) good",
+    "in an embarrassing situation"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "好听",
+   "pinyin": "hǎotīng",
+   "definitions": [
+    "pleasant to hear"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "好玩儿",
+   "pinyin": "hǎowánr",
+   "definitions": [
+    "amusing",
+    "fun",
+    "interesting"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "和",
+   "pinyin": "hé",
+   "definitions": [
+    "(joining two nouns) and; together with; with",
+    "(math.) sum",
+    "to make peace"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "喝",
+   "pinyin": "hē",
+   "definitions": [
+    "to drink"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "很",
+   "pinyin": "hěn",
+   "definitions": [
+    "very, quite",
+    "(before adjectives, often without emphasis)"
+   ],
+   "first_scene": "S05"
+  },
+  {
+   "word": "后",
+   "pinyin": "hòu",
+   "definitions": [
+    "after",
+    "later",
+    "behind"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "会",
+   "pinyin": "huì",
+   "definitions": [
+    "to be likely to; to be sure to",
+    "can; to have the skill; to know how to",
+    "to meet; to get together"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "回",
+   "pinyin": "huí",
+   "definitions": [
+    "to return",
+    "to go back",
+    "to answer"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "火车",
+   "pinyin": "huǒchē",
+   "definitions": [
+    "train"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "几",
+   "pinyin": "jǐ",
+   "definitions": [
+    "a few",
+    "several",
+    "how much"
+   ],
+   "first_scene": "S06"
+  },
+  {
+   "word": "鸡蛋",
+   "pinyin": "jīdàn",
+   "definitions": [
+    "(chicken) egg",
+    "hen's egg"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "家",
+   "pinyin": "jiā",
+   "definitions": [
+    "home",
+    "family",
+    "classifier for families or businesses"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "家人",
+   "pinyin": "jiārén",
+   "definitions": [
+    "family member",
+    "(old) servant"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "件",
+   "pinyin": "jiàn",
+   "definitions": [
+    "item",
+    "component",
+    "classifier for events, things, clothes etc"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "见",
+   "pinyin": "jiàn",
+   "definitions": [
+    "to meet",
+    "to see",
+    "to appear (to be sth)"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "叫",
+   "pinyin": "jiào",
+   "definitions": [
+    "to call",
+    "to be called",
+    "to shout"
+   ],
+   "first_scene": "S03"
+  },
+  {
+   "word": "饺子",
+   "pinyin": "jiǎozi",
+   "definitions": [
+    "dumpling",
+    "pot-sticker"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "姐姐",
+   "pinyin": "jiějie",
+   "definitions": [
+    "older sister"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "今年",
+   "pinyin": "jīnnián",
+   "definitions": [
+    "this year"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "今天",
+   "pinyin": "jīntiān",
+   "definitions": [
+    "today",
+    "the present time; now"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "九",
+   "pinyin": "jiǔ",
+   "definitions": [
+    "nine",
+    "9"
+   ],
+   "first_scene": "S06"
+  },
+  {
+   "word": "觉得",
+   "pinyin": "juéde",
+   "definitions": [
+    "to think that ...; to feel that ...",
+    "to feel (uncomfortable etc)"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "开",
+   "pinyin": "kāi",
+   "definitions": [
+    "to open (transitive or intransitive)",
+    "(directional complement) away; off",
+    "(of ships, vehicles, troops etc) to start"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "开车",
+   "pinyin": "kāichē",
+   "definitions": [
+    "to drive a car (or train etc)",
+    "(slang) to post sexual content online; to make a sexual joke"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "看",
+   "pinyin": "kàn",
+   "definitions": [
+    "to see; to look at",
+    "to read",
+    "to watch"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "看病",
+   "pinyin": "kànbìng",
+   "definitions": [
+    "to visit a doctor",
+    "to see a patient"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "看见",
+   "pinyin": "kànjiàn",
+   "definitions": [
+    "to see; to catch sight of"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "课",
+   "pinyin": "kè",
+   "definitions": [
+    "class",
+    "course",
+    "lesson"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "可以",
+   "pinyin": "kěyǐ",
+   "definitions": [
+    "can",
+    "may",
+    "able to"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "口",
+   "pinyin": "kǒu",
+   "definitions": [
+    "a mouthful, a bite",
+    "mouth",
+    "classifier for family members"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "块",
+   "pinyin": "kuài",
+   "definitions": [
+    "lump; chunk; piece",
+    "classifier for pieces of cloth, cake, soap etc",
+    "(coll.) classifier for money and currency units"
+   ],
+   "first_scene": "S07"
+  },
+  {
+   "word": "来",
+   "pinyin": "lái",
+   "definitions": [
+    "to come",
+    "(marks movement toward the speaker)",
+    "to do something (stand-in for an action)"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "老师",
+   "pinyin": "lǎoshī",
+   "definitions": [
+    "teacher"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "了",
+   "pinyin": "le",
+   "definitions": [
+    "(completed action)",
+    "(a change or new situation)",
+    "(adds emphasis)"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "冷",
+   "pinyin": "lěng",
+   "definitions": [
+    "cold"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "里",
+   "pinyin": "lǐ",
+   "definitions": [
+    "inside",
+    "lining",
+    "interior"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "两",
+   "pinyin": "liǎng",
+   "definitions": [
+    "two",
+    "both",
+    "some"
+   ],
+   "first_scene": "S06"
+  },
+  {
+   "word": "零",
+   "pinyin": "líng",
+   "definitions": [
+    "(placed between two numbers to indicate a smaller quantity followed by a larger one)",
+    "zero",
+    "nought"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "六",
+   "pinyin": "liù",
+   "definitions": [
+    "six",
+    "6"
+   ],
+   "first_scene": "S06"
+  },
+  {
+   "word": "吗",
+   "pinyin": "ma",
+   "definitions": [
+    "(marks a yes-no question)"
+   ],
+   "first_scene": "S05"
+  },
+  {
+   "word": "妈妈",
+   "pinyin": "māma",
+   "definitions": [
+    "mama",
+    "mommy",
+    "mother"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "买",
+   "pinyin": "mǎi",
+   "definitions": [
+    "to buy",
+    "to purchase"
+   ],
+   "first_scene": "S07"
+  },
+  {
+   "word": "卖",
+   "pinyin": "mài",
+   "definitions": [
+    "to sell",
+    "to betray",
+    "to spare no effort"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "忙",
+   "pinyin": "máng",
+   "definitions": [
+    "busy",
+    "hurriedly",
+    "to hurry"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "猫",
+   "pinyin": "māo",
+   "definitions": [
+    "cat",
+    "(dialect) to hide oneself",
+    "(loanword) (coll.) modem"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "没关系",
+   "pinyin": "méiguānxi",
+   "definitions": [
+    "it doesn't matter"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "妹妹",
+   "pinyin": "mèimei",
+   "definitions": [
+    "younger sister",
+    "young woman"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "没事",
+   "pinyin": "méishì",
+   "definitions": [
+    "to be all right (out of danger or trouble)",
+    "it's nothing",
+    "never mind"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "没有",
+   "pinyin": "méiyǒu",
+   "definitions": [
+    "doesn't exist",
+    "hasn't",
+    "haven't"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "们",
+   "pinyin": "men",
+   "definitions": [
+    "(after pronouns or people words) plural"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "米饭",
+   "pinyin": "mǐfàn",
+   "definitions": [
+    "(cooked) rice"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "面包",
+   "pinyin": "miànbāo",
+   "definitions": [
+    "bread"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "面条儿",
+   "pinyin": "miàntiáor",
+   "definitions": [
+    "noodles"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "明年",
+   "pinyin": "míngnián",
+   "definitions": [
+    "next year"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "明天",
+   "pinyin": "míngtiān",
+   "definitions": [
+    "tomorrow"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "名字",
+   "pinyin": "míngzi",
+   "definitions": [
+    "name (of a person or thing)"
+   ],
+   "first_scene": "S03"
+  },
+  {
+   "word": "哪",
+   "pinyin": "nǎ",
+   "definitions": [
+    "how",
+    "which"
+   ],
+   "first_scene": "S03"
+  },
+  {
+   "word": "那",
+   "pinyin": "nà",
+   "definitions": [
+    "that, those",
+    "then, in that case"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "那边",
+   "pinyin": "nàbian",
+   "definitions": [
+    "over there",
+    "yonder"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "哪个",
+   "pinyin": "nǎge",
+   "definitions": [
+    "which",
+    "who"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "那个",
+   "pinyin": "nàge",
+   "definitions": [
+    "that (as opposed to this)",
+    "that one",
+    "that thing"
+   ],
+   "first_scene": "S05"
+  },
+  {
+   "word": "哪里",
+   "pinyin": "nǎlǐ",
+   "definitions": [
+    "where?",
+    "somewhere",
+    "anywhere"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "那里",
+   "pinyin": "nàli",
+   "definitions": [
+    "there; that place"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "哪儿",
+   "pinyin": "nǎr",
+   "definitions": [
+    "where?",
+    "wherever; anywhere; somewhere",
+    "(used in rhetorical questions) how can ...?; how could ...?"
+   ],
+   "first_scene": "S04"
+  },
+  {
+   "word": "那儿",
+   "pinyin": "nàr",
+   "definitions": [
+    "there"
+   ],
+   "first_scene": "S05"
+  },
+  {
+   "word": "哪些",
+   "pinyin": "nǎxiē",
+   "definitions": [
+    "which ones?",
+    "who?",
+    "what?"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "那些",
+   "pinyin": "nàxiē",
+   "definitions": [
+    "those"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "男",
+   "pinyin": "nán",
+   "definitions": [
+    "(bound form) male",
+    "baron, the lowest of the five ranks of nobility 五等爵位"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "男朋友",
+   "pinyin": "nánpéngyou",
+   "definitions": [
+    "boyfriend"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "呢",
+   "pinyin": "ne",
+   "definitions": [
+    "what about ...?, where is ...?",
+    "(softens a question)",
+    "(adds emphasis to a statement)"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "能",
+   "pinyin": "néng",
+   "definitions": [
+    "can",
+    "to be able to",
+    "might possibly"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "你",
+   "pinyin": "nǐ",
+   "definitions": [
+    "you (informal, as opposed to courteous 您)"
+   ],
+   "first_scene": "S02"
+  },
+  {
+   "word": "你好",
+   "pinyin": "nǐhǎo",
+   "definitions": [
+    "hello; hi"
+   ],
+   "first_scene": "S02"
+  },
+  {
+   "word": "你们",
+   "pinyin": "nǐmen",
+   "definitions": [
+    "you (plural)"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "年",
+   "pinyin": "nián",
+   "definitions": [
+    "year"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "您",
+   "pinyin": "nín",
+   "definitions": [
+    "you (courteous, as opposed to informal 你)"
+   ],
+   "first_scene": "S04"
+  },
+  {
+   "word": "牛奶",
+   "pinyin": "niúnǎi",
+   "definitions": [
+    "cow's milk"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "女",
+   "pinyin": "nǚ",
+   "definitions": [
+    "female",
+    "woman",
+    "daughter"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "女儿",
+   "pinyin": "nǚér",
+   "definitions": [
+    "daughter"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "女朋友",
+   "pinyin": "nǚpéngyou",
+   "definitions": [
+    "girlfriend"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "女士",
+   "pinyin": "nǚshì",
+   "definitions": [
+    "madam",
+    "lady",
+    "Ms"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "朋友",
+   "pinyin": "péngyou",
+   "definitions": [
+    "friend"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "便宜",
+   "pinyin": "piányi",
+   "definitions": [
+    "cheap; inexpensive",
+    "a petty advantage",
+    "to let sb off lightly"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "漂亮",
+   "pinyin": "piàoliang",
+   "definitions": [
+    "pretty; beautiful"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "苹果",
+   "pinyin": "píngguǒ",
+   "definitions": [
+    "apple",
+    "Apple (American tech company)"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "七",
+   "pinyin": "qī",
+   "definitions": [
+    "seven",
+    "7"
+   ],
+   "first_scene": "S06"
+  },
+  {
+   "word": "起床",
+   "pinyin": "qǐchuáng",
+   "definitions": [
+    "to get out of bed; to get up"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "前",
+   "pinyin": "qián",
+   "definitions": [
+    "front",
+    "before",
+    "ago"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "千",
+   "pinyin": "qiān",
+   "definitions": [
+    "thousand"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "钱",
+   "pinyin": "qián",
+   "definitions": [
+    "money",
+    "coin",
+    "unit of weight, one tenth of a tael 两"
+   ],
+   "first_scene": "S07"
+  },
+  {
+   "word": "请",
+   "pinyin": "qǐng",
+   "definitions": [
+    "to treat (to a meal etc)",
+    "please (do sth)",
+    "to ask"
+   ],
+   "first_scene": "S09"
+  },
+  {
+   "word": "请问",
+   "pinyin": "qǐngwèn",
+   "definitions": [
+    "Excuse me, may I ask...?"
+   ],
+   "first_scene": "S04"
+  },
+  {
+   "word": "去",
+   "pinyin": "qù",
+   "definitions": [
+    "to go, to go to",
+    "to go in order to do something"
+   ],
+   "first_scene": "S09"
+  },
+  {
+   "word": "去年",
+   "pinyin": "qùnián",
+   "definitions": [
+    "last year"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "热",
+   "pinyin": "rè",
+   "definitions": [
+    "to warm up",
+    "to heat up",
+    "hot (of weather)"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "人",
+   "pinyin": "rén",
+   "definitions": [
+    "person; people"
+   ],
+   "first_scene": "S03"
+  },
+  {
+   "word": "认识",
+   "pinyin": "rènshi",
+   "definitions": [
+    "to know",
+    "to get acquainted with sb",
+    "to recognize"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "日",
+   "pinyin": "rì",
+   "definitions": [
+    "sun",
+    "day",
+    "date, day of the month"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "三",
+   "pinyin": "sān",
+   "definitions": [
+    "three",
+    "3"
+   ],
+   "first_scene": "S06"
+  },
+  {
+   "word": "上",
+   "pinyin": "shàng",
+   "definitions": [
+    "(noun suffix) on; above",
+    "(directional complement) up",
+    "(bound form) up; upper; above; previous"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "上班",
+   "pinyin": "shàngbān",
+   "definitions": [
+    "to go to work",
+    "to be on duty",
+    "to start work"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "商店",
+   "pinyin": "shāngdiàn",
+   "definitions": [
+    "store; shop"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "上课",
+   "pinyin": "shàngkè",
+   "definitions": [
+    "to go to class",
+    "to attend class",
+    "to go to teach a class"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "上午",
+   "pinyin": "shàngwǔ",
+   "definitions": [
+    "morning"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "上学",
+   "pinyin": "shàngxué",
+   "definitions": [
+    "to go to school",
+    "to attend school"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "少",
+   "pinyin": "shǎo",
+   "definitions": [
+    "less",
+    "few",
+    "seldom"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "什么",
+   "pinyin": "shénme",
+   "definitions": [
+    "what?",
+    "something; anything"
+   ],
+   "first_scene": "S03"
+  },
+  {
+   "word": "生病",
+   "pinyin": "shēngbìng",
+   "definitions": [
+    "to fall ill"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "事",
+   "pinyin": "shì",
+   "definitions": [
+    "thing",
+    "matter",
+    "item"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "十",
+   "pinyin": "shí",
+   "definitions": [
+    "ten",
+    "10"
+   ],
+   "first_scene": "S06"
+  },
+  {
+   "word": "是",
+   "pinyin": "shì",
+   "definitions": [
+    "to be (followed by substantives only)",
+    "(adverb for emphatic assertion)",
+    "correct; right; true"
+   ],
+   "first_scene": "S01"
+  },
+  {
+   "word": "时候",
+   "pinyin": "shíhou",
+   "definitions": [
+    "time",
+    "moment",
+    "length of time"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "时间",
+   "pinyin": "shíjiān",
+   "definitions": [
+    "(concept of) time",
+    "(duration of) time",
+    "(point in) time"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "手机",
+   "pinyin": "shǒujī",
+   "definitions": [
+    "cell phone; mobile phone"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "书",
+   "pinyin": "shū",
+   "definitions": [
+    "book",
+    "document",
+    "to write"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "书店",
+   "pinyin": "shūdiàn",
+   "definitions": [
+    "bookstore"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "水",
+   "pinyin": "shuǐ",
+   "definitions": [
+    "water",
+    "(after a name) ... River",
+    "to swim (used mostly in 会水 and 水性)"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "睡",
+   "pinyin": "shuì",
+   "definitions": [
+    "to sleep",
+    "to lie down"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "谁",
+   "pinyin": "shuí",
+   "definitions": [
+    "who"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "水果",
+   "pinyin": "shuǐguǒ",
+   "definitions": [
+    "fruit"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "睡觉",
+   "pinyin": "shuìjiào",
+   "definitions": [
+    "to go to bed",
+    "to sleep"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "说",
+   "pinyin": "shuō",
+   "definitions": [
+    "to speak; to talk; to say",
+    "to explain; to comment",
+    "to scold; to tell off"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "说话",
+   "pinyin": "shuōhuà",
+   "definitions": [
+    "to speak",
+    "to talk",
+    "to say"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "四",
+   "pinyin": "sì",
+   "definitions": [
+    "four",
+    "4"
+   ],
+   "first_scene": "S06"
+  },
+  {
+   "word": "岁",
+   "pinyin": "suì",
+   "definitions": [
+    "classifier for years (of age)",
+    "year",
+    "year (of crop harvests)"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "他",
+   "pinyin": "tā",
+   "definitions": [
+    "he, him"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "她",
+   "pinyin": "tā",
+   "definitions": [
+    "she"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "它",
+   "pinyin": "tā",
+   "definitions": [
+    "it"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "他们",
+   "pinyin": "tāmen",
+   "definitions": [
+    "they; them"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "她们",
+   "pinyin": "tāmen",
+   "definitions": [
+    "they; them (females)"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "它们",
+   "pinyin": "tāmen",
+   "definitions": [
+    "they; them"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "太",
+   "pinyin": "tài",
+   "definitions": [
+    "too (much)",
+    "extremely",
+    "very"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "天",
+   "pinyin": "tiān",
+   "definitions": [
+    "day",
+    "sky",
+    "heaven"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "天气",
+   "pinyin": "tiānqì",
+   "definitions": [
+    "weather"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "听",
+   "pinyin": "tīng",
+   "definitions": [
+    "to listen to; to hear",
+    "to heed; to obey",
+    "a can (loanword from English \"tin\")"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "听见",
+   "pinyin": "tīngjiàn",
+   "definitions": [
+    "to hear"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "同学",
+   "pinyin": "tóngxué",
+   "definitions": [
+    "to study at the same school",
+    "fellow student",
+    "classmate"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "外",
+   "pinyin": "wài",
+   "definitions": [
+    "outside",
+    "in addition",
+    "foreign"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "外边",
+   "pinyin": "wàibian",
+   "definitions": [
+    "outside",
+    "outer surface",
+    "abroad"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "晚",
+   "pinyin": "wǎn",
+   "definitions": [
+    "evening",
+    "night",
+    "late"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "玩",
+   "pinyin": "wán",
+   "definitions": [
+    "to play",
+    "to have fun",
+    "curio or antique"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "晚饭",
+   "pinyin": "wǎnfàn",
+   "definitions": [
+    "evening meal",
+    "dinner",
+    "supper"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "晚上",
+   "pinyin": "wǎnshang",
+   "definitions": [
+    "evening",
+    "night",
+    "in the evening"
+   ],
+   "first_scene": "S09"
+  },
+  {
+   "word": "喂",
+   "pinyin": "wèi",
+   "definitions": [
+    "to feed"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "问",
+   "pinyin": "wèn",
+   "definitions": [
+    "to ask; to inquire"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "问题",
+   "pinyin": "wèntí",
+   "definitions": [
+    "problem",
+    "question",
+    "issue"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "我",
+   "pinyin": "wǒ",
+   "definitions": [
+    "I; me; my"
+   ],
+   "first_scene": "S03"
+  },
+  {
+   "word": "我们",
+   "pinyin": "wǒmen",
+   "definitions": [
+    "we; us; ourselves; our"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "五",
+   "pinyin": "wǔ",
+   "definitions": [
+    "five",
+    "5"
+   ],
+   "first_scene": "S06"
+  },
+  {
+   "word": "午饭",
+   "pinyin": "wǔfàn",
+   "definitions": [
+    "lunch"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "喜欢",
+   "pinyin": "xǐhuan",
+   "definitions": [
+    "to like; to be fond of"
+   ],
+   "first_scene": "S08"
+  },
+  {
+   "word": "下",
+   "pinyin": "xià",
+   "definitions": [
+    "below",
+    "next (week etc)",
+    "down"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "下班",
+   "pinyin": "xiàbān",
+   "definitions": [
+    "to finish work; to get off work",
+    "next service (train, bus etc)"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "下课",
+   "pinyin": "xiàkè",
+   "definitions": [
+    "to finish class",
+    "to get out of class",
+    "(fig.) (esp. of a sports coach) to be dismissed"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "下午",
+   "pinyin": "xiàwǔ",
+   "definitions": [
+    "afternoon",
+    "p.m."
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "下雨",
+   "pinyin": "xiàyǔ",
+   "definitions": [
+    "to rain"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "先生",
+   "pinyin": "xiānsheng",
+   "definitions": [
+    "gentleman; sir; mister (Mr.)",
+    "teacher",
+    "husband"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "现在",
+   "pinyin": "xiànzài",
+   "definitions": [
+    "now; at present; currently"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "想",
+   "pinyin": "xiǎng",
+   "definitions": [
+    "to desire; to want (to)",
+    "to think (about)",
+    "to think (that); to believe (that)"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "小",
+   "pinyin": "xiǎo",
+   "definitions": [
+    "small",
+    "young",
+    "tiny"
+   ],
+   "first_scene": "S05"
+  },
+  {
+   "word": "小朋友",
+   "pinyin": "xiǎopéngyǒu",
+   "definitions": [
+    "child; kid (used to refer to a child, or by an adult to address a child, or, in Taiwan, to refer to sb's own child)"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "小时",
+   "pinyin": "xiǎoshí",
+   "definitions": [
+    "hour"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "小学",
+   "pinyin": "xiǎoxué",
+   "definitions": [
+    "elementary school; primary school"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "小学生",
+   "pinyin": "xiǎoxuéshēng",
+   "definitions": [
+    "primary school student",
+    "schoolchild",
+    "(fig.) beginner"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "些",
+   "pinyin": "xiē",
+   "definitions": [
+    "classifier indicating a small amount or small number greater than 1: some, a few, several"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "写",
+   "pinyin": "xiě",
+   "definitions": [
+    "to write"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "谢谢",
+   "pinyin": "xièxie",
+   "definitions": [
+    "to thank",
+    "thanks",
+    "thank you"
+   ],
+   "first_scene": "S02"
+  },
+  {
+   "word": "新",
+   "pinyin": "xīn",
+   "definitions": [
+    "new",
+    "newly",
+    "meso- (chemistry)"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "星期",
+   "pinyin": "xīngqī",
+   "definitions": [
+    "week",
+    "day of the week",
+    "Sunday"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "星期日",
+   "pinyin": "Xīngqīrì",
+   "definitions": [
+    "Sunday"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "星期天",
+   "pinyin": "Xīngqītiān",
+   "definitions": [
+    "Sunday"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "休息",
+   "pinyin": "xiūxi",
+   "definitions": [
+    "rest",
+    "to rest"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "学",
+   "pinyin": "xué",
+   "definitions": [
+    "to learn",
+    "to study",
+    "to imitate"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "雪",
+   "pinyin": "xuě",
+   "definitions": [
+    "snow",
+    "(literary) to wipe away (a humiliation etc)"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "学生",
+   "pinyin": "xuésheng",
+   "definitions": [
+    "student",
+    "schoolchild"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "学习",
+   "pinyin": "xuéxí",
+   "definitions": [
+    "to learn",
+    "to study"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "学校",
+   "pinyin": "xuéxiào",
+   "definitions": [
+    "school"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "要",
+   "pinyin": "yào",
+   "definitions": [
+    "to want; to need; to ask for",
+    "will; shall; about to",
+    "need to; should"
+   ],
+   "first_scene": "S07"
+  },
+  {
+   "word": "也",
+   "pinyin": "yě",
+   "definitions": [
+    "also, too, as well",
+    "(with negatives) either",
+    "even"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "一",
+   "pinyin": "yī",
+   "definitions": [
+    "a (article)",
+    "one",
+    "as soon as"
+   ],
+   "first_scene": "S06"
+  },
+  {
+   "word": "一半",
+   "pinyin": "yībàn",
+   "definitions": [
+    "half"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "一点儿",
+   "pinyin": "yīdiǎnr",
+   "definitions": [
+    "a bit, a little bit",
+    "a little more (after an adjective)",
+    "(with a negative) not the least bit"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "衣服",
+   "pinyin": "yīfu",
+   "definitions": [
+    "clothes"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "医生",
+   "pinyin": "yīshēng",
+   "definitions": [
+    "doctor"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "一下",
+   "pinyin": "yīxià",
+   "definitions": [
+    "(after a verb) briefly, a little, try",
+    "all at once, suddenly"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "一些",
+   "pinyin": "yīxiē",
+   "definitions": [
+    "some; a few; a little; (following an adjective) slightly ...er"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "医院",
+   "pinyin": "yīyuàn",
+   "definitions": [
+    "hospital"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "椅子",
+   "pinyin": "yǐzi",
+   "definitions": [
+    "chair"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "有",
+   "pinyin": "yǒu",
+   "definitions": [
+    "to have, there is, there are",
+    "having, with"
+   ],
+   "first_scene": "S07"
+  },
+  {
+   "word": "有的",
+   "pinyin": "yǒude",
+   "definitions": [
+    "(there are) some (who are...)",
+    "some (exist)"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "有点儿",
+   "pinyin": "yǒudiǎnr",
+   "definitions": [
+    "slightly",
+    "a little",
+    "somewhat"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "有些",
+   "pinyin": "yǒuxiē",
+   "definitions": [
+    "some",
+    "somewhat"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "雨",
+   "pinyin": "yǔ",
+   "definitions": [
+    "rain"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "元",
+   "pinyin": "yuán",
+   "definitions": [
+    "currency unit (esp. Chinese yuan)",
+    "(bound form) first; original; primary",
+    "(bound form) basic; fundamental"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "月",
+   "pinyin": "yuè",
+   "definitions": [
+    "month",
+    "moon",
+    "monthly"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "再",
+   "pinyin": "zài",
+   "definitions": [
+    "further; beyond this point of time",
+    "then (after sth, and not until then)",
+    "again; once more; re-"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "在",
+   "pinyin": "zài",
+   "definitions": [
+    "to be at, in, on",
+    "(action in progress)",
+    "to exist, to be alive"
+   ],
+   "first_scene": "S04"
+  },
+  {
+   "word": "再见",
+   "pinyin": "zàijiàn",
+   "definitions": [
+    "goodbye"
+   ],
+   "first_scene": "S02"
+  },
+  {
+   "word": "早",
+   "pinyin": "zǎo",
+   "definitions": [
+    "early",
+    "long ago",
+    "Good morning!"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "早饭",
+   "pinyin": "zǎofàn",
+   "definitions": [
+    "breakfast"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "早上",
+   "pinyin": "zǎoshang",
+   "definitions": [
+    "early morning"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "怎么",
+   "pinyin": "zěnme",
+   "definitions": [
+    "how?",
+    "what?",
+    "why?"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "怎么样",
+   "pinyin": "zěnmeyàng",
+   "definitions": [
+    "how?",
+    "how about?",
+    "how was it?"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "找",
+   "pinyin": "zhǎo",
+   "definitions": [
+    "to look for",
+    "to call on sb",
+    "to find"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "这",
+   "pinyin": "zhè",
+   "definitions": [
+    "this, these"
+   ],
+   "first_scene": "S01"
+  },
+  {
+   "word": "这边",
+   "pinyin": "zhèbiān",
+   "definitions": [
+    "this side",
+    "here"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "这个",
+   "pinyin": "zhège",
+   "definitions": [
+    "(pronoun) this",
+    "(adjective) this"
+   ],
+   "first_scene": "S05"
+  },
+  {
+   "word": "这里",
+   "pinyin": "zhèlǐ",
+   "definitions": [
+    "here"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "这儿",
+   "pinyin": "zhèr",
+   "definitions": [
+    "here"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "这些",
+   "pinyin": "zhèxiē",
+   "definitions": [
+    "these"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "真",
+   "pinyin": "zhēn",
+   "definitions": [
+    "really",
+    "truly",
+    "indeed"
+   ],
+   "first_scene": "S08"
+  },
+  {
+   "word": "正在",
+   "pinyin": "zhèngzài",
+   "definitions": [
+    "to be in the process of (doing sth); to be currently ...-ing"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "只",
+   "pinyin": "zhǐ",
+   "definitions": [
+    "only; merely; just"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "知道",
+   "pinyin": "zhīdào",
+   "definitions": [
+    "to know; to become aware of"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "中国",
+   "pinyin": "Zhōngguó",
+   "definitions": [
+    "China"
+   ],
+   "first_scene": "S01"
+  },
+  {
+   "word": "中文",
+   "pinyin": "Zhōngwén",
+   "definitions": [
+    "Chinese language"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "中午",
+   "pinyin": "zhōngwǔ",
+   "definitions": [
+    "noon",
+    "midday"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "中学",
+   "pinyin": "zhōngxué",
+   "definitions": [
+    "middle school"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "中学生",
+   "pinyin": "zhōngxuéshēng",
+   "definitions": [
+    "middle-school student",
+    "high school student"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "住",
+   "pinyin": "zhù",
+   "definitions": [
+    "to live, to stay",
+    "(after a verb) firmly, still, to a stop"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "桌子",
+   "pinyin": "zhuōzi",
+   "definitions": [
+    "table",
+    "desk"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "字",
+   "pinyin": "zì",
+   "definitions": [
+    "character",
+    "word",
+    "letter"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "做",
+   "pinyin": "zuò",
+   "definitions": [
+    "to do, to carry out, to hold an event",
+    "to make, to produce",
+    "to be, to become (in a role or relationship)"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "坐",
+   "pinyin": "zuò",
+   "definitions": [
+    "to sit",
+    "to take (a bus, airplane etc)",
+    "to take a seat"
+   ],
+   "first_scene": "S08"
+  },
+  {
+   "word": "做饭",
+   "pinyin": "zuòfàn",
+   "definitions": [
+    "to prepare a meal",
+    "to cook"
+   ],
+   "first_scene": null
+  },
+  {
+   "word": "昨天",
+   "pinyin": "zuótiān",
+   "definitions": [
+    "yesterday"
+   ],
+   "first_scene": null
+  }
+ ]
+}

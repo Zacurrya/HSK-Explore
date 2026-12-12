@@ -1,0 +1,28 @@
+# Asset library
+
+All game art, audio, and authored content assets live under this directory. Keep source files here and use the existing Godot `.import` sidecars where Godot creates them.
+
+- `art/backgrounds/` — locations, panoramas, sky and parallax layers.
+- `art/characters/` — people and player sprites.
+- `art/vehicles/` — aircraft and other vehicles.
+- `art/props/` — objects used in scenes.
+- `art/ui/` — icons and interface illustrations.
+- `audio/music/` — music tracks.
+- `audio/sfx/` — effects and voice clips.
+- `data/` — authored content data that is not scene or script code.
+
+Use descriptive lowercase names with underscores. Keep the original source art at full resolution and set nearest-neighbour filtering for pixel-art textures in Godot.
+
+## Current assets
+
+- `art/backgrounds/shanghai_skyline_pixel_art.png` — the new wide Shanghai skyline used in the opening flight.
+- `art/backgrounds/pudong_window_sunset.png` — airport-window view used for the pilot dialogue after landing.
+- `art/backgrounds/airport_baggage_tilesheet.png` — baggage hall, modular carousel, signage, luggage, and airport prop atlas used in Stage 2.
+- `art/backgrounds/shanghai_maglev_night.png` — attached night Maglev scene, reserved for the airport-to-city arrival sequence.
+- `art/characters/traveller.svg` and `art/characters/tea_keeper.svg` — small pixel sprites used in the Shanghai exploration scene.
+- `art/vehicles/passenger_jet_pixel.png` — the new plane sprite in the opening flight.
+- `art/vehicles/passenger_jet_pixel_transparent.png` — transparent cutout used in the opening flight.
+- `art/vehicles/a320_side.png` and `art/vehicles/a320_shadow.png` — earlier aircraft assets retained for reference.
+- `art/ui/game_icon.svg` — pixel-art application icon.
+- `data/curriculum_act1.json` — rough Act 1 curriculum and dialogue guide; keep it as source reference and verify textbook-derived content before extending it.
+- `audio/music/music_skyline_loop.wav`, `music_arrival_loop.wav`, `music_maglev_loop.wav` — scene music loops.
