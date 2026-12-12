@@ -103,27 +103,27 @@ func _add_picker(parent: VBoxContainer, heading: String, key: String, choices: A
 
 func _refresh_preview() -> void:
 	if source_sheet == null:
-		var fallback := Image.create(16, 24, false, Image.FORMAT_RGBA8)
+		var fallback := Image.create(32, 48, false, Image.FORMAT_RGBA8)
 		fallback.fill(Color(0,0,0,0))
-		for x in range(5,11): fallback.set_pixel(x, 2, Color("#493b3b"))
-		for y in range(3,8):
-			for x in range(4,12): fallback.set_pixel(x,y,Color("#e6b58c"))
-		for y in range(8,17):
-			for x in range(3,13): fallback.set_pixel(x,y,TOPS[picks.top])
-		for y in range(17,23):
-			for x in range(4,7): fallback.set_pixel(x,y,BOTTOMS[picks.bottom])
-			for x in range(9,12): fallback.set_pixel(x,y,BOTTOMS[picks.bottom])
+		for x in range(10,22): fallback.set_pixel(x, 4, Color("#493b3b"))
+		for y in range(6,17):
+			for x in range(9,23): fallback.set_pixel(x,y,Color("#e6b58c"))
+		for y in range(17,34):
+			for x in range(7,25): fallback.set_pixel(x,y,TOPS[picks.top])
+		for y in range(34,46):
+			for x in range(8,13): fallback.set_pixel(x,y,BOTTOMS[picks.bottom])
+			for x in range(19,24): fallback.set_pixel(x,y,BOTTOMS[picks.bottom])
 		var fallback_texture := ImageTexture.create_from_image(fallback)
 		preview.texture = fallback_texture
 		preview.modulate = Color.WHITE
 		return
 	var image := source_sheet.get_image()
-	if image == null or image.get_width() < 64 or image.get_height() < 24:
-		push_warning("Traveller sheet must be at least 64x24 (four 16x24 directions). Using fallback.")
+	if image == null or image.get_width() < 256 or image.get_height() < 192:
+		push_warning("Traveller sheet must be 256x192 (8 frames x 4 directions, 32x48 each). Using fallback.")
 		source_sheet = null
 		_refresh_preview()
 		return
-	var frame := image.get_region(Rect2i(0, 0, 16, 24))
+	var frame := image.get_region(Rect2i(0, 0, 32, 48))
 	# Palette swaps target broad colour families from the source sprite, preserving outlines.
 	for y in range(frame.get_height()):
 		for x in range(frame.get_width()):
