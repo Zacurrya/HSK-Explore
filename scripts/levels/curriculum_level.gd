@@ -8,6 +8,7 @@ const CURRICULUM_PATH := "res://assets/data/curriculum_act1.json"
 const LESSON_SCENE := preload("res://scenes/ui/learning_room.tscn")
 
 var scene_data: Dictionary = {}
+var lesson_screen: Control
 var challenge_layer: CanvasLayer
 var challenge_feedback: Label
 var challenge_next: Button
@@ -133,6 +134,8 @@ func _create_lesson() -> void:
 
 
 func _on_lesson_complete() -> void:
+	if lesson_screen != null:
+		lesson_screen.hide()
 	match curriculum_scene_id:
 		"S06":
 			_create_counting_challenge()
