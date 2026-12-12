@@ -71,7 +71,9 @@ func _build_steps() -> void:
 			npc_lines.append(line)
 		elif line.get("speaker","") == "YOU":
 			you_lines.append(line)
-	if not npc_lines.is_empty():
+	# Vocabulary lessons teach one new word at a time. Their content belongs
+	# exclusively in the learning card, not in a parallel NPC dialogue line.	
+	if not npc_lines.is_empty() and curriculum_scene_id not in ["S02"]:
 		steps.append({"type":"dialogue","speaker":str(scene_data.get("npc","PILOT")),"line":npc_lines[0],"prompt":"Listen first, then practise the response."})
 
 	if curriculum_scene_id == "S02":

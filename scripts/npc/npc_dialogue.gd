@@ -56,7 +56,9 @@ func is_player_nearby() -> bool:
 func _refresh_bubble(visible_now: bool) -> void:
 	if _bubble == null:
 		return
-	_bubble.visible = visible_now
+	# Optional-learning NPCs launch a focused vocabulary card; keep the NPC clear
+	# of a second speech bubble while that teaching interaction is available.
+	_bubble.visible = visible_now and kind != DialogueKind.OPTIONAL_LEARNING
 	if not visible_now:
 		return
 	var label := _bubble.get_node_or_null("Panel/Margin/Label") as Label
