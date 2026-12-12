@@ -53,11 +53,11 @@ func _create_world() -> void:
 			floor_layer.set_cell(Vector2i(x,y),0,variations[(x + y * 3) % variations.size()])
 	add_child(floor_layer)
 	queue_redraw()
-	_add_prop(Rect2(0,64,32,32),Vector2(320,150),2.0)
-	_add_prop(Rect2(96,64,32,32),Vector2(320,87),1.0)
-	_add_prop(Rect2(128,64,32,32),Vector2(560,150),1.5)
-	_add_prop(Rect2(64,64,32,32),Vector2(72,150),1.5)
-	_add_prop(Rect2(128,0,32,32),Vector2(474,90),1.5)
+	_add_prop(Rect2(440,112,96,64),Vector2(320,150),1.0)
+	_add_prop(Rect2(680,112,32,64),Vector2(320,87),1.0)
+	_add_prop(Rect2(760,240,80,48),Vector2(560,150),1.0)
+	_add_prop(Rect2(375,60,48,48),Vector2(72,150),1.0)
+	_add_prop(Rect2(500,180,64,48),Vector2(474,90),1.0)
 
 func _draw() -> void:
 	draw_rect(Rect2(0,0,640,68),Color("#35445a"))
