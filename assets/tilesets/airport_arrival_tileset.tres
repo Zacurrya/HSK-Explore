@@ -1,6 +1,7 @@
 [gd_resource type="TileSet" load_steps=3 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/tilesets/airport_arrival_tilesheet.png" id="1_atlas"]
+
 [sub_resource type="TileSetAtlasSource" id="Atlas"]
 texture = ExtResource("1_atlas")
 texture_region_size = Vector2i(32, 32)
@@ -19,6 +20,7 @@ texture_region_size = Vector2i(32, 32)
 2:2/0 = 0
 3:2/0 = 0
 4:2/0 = 0
+
 [resource]
 tile_size = Vector2i(32, 32)
 sources/0 = SubResource("Atlas")
