@@ -139,3 +139,6 @@ func _style(fill: Color, outline: Color) -> StyleBoxFlat:
 	s.set_border_width_all(2)
 	s.set_corner_radius_all(0)
 	return s
+
+func _matches_color(a: Color, b: Color) -> bool:
+	return absf(a.r-b.r) < 0.025 and absf(a.g-b.g) < 0.025 and absf(a.b-b.b) < 0.025 and absf(a.a-b.a) < 0.025
