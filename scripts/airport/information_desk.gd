@@ -15,7 +15,13 @@ var avatar_data := {}
 
 func _ready() -> void:
 	var save := ConfigFile.new()
-	if save.load("user://avatar.cfg") == OK: avatar_data = save.get_section("avatar")
+	if save.load("user://avatar.cfg") == OK:
+		avatar_data = {
+			"skin": int(save.get_value("avatar", "skin", 0)),
+			"hair": int(save.get_value("avatar", "hair", 0)),
+			"top": int(save.get_value("avatar", "top", 0)),
+			"bottom": int(save.get_value("avatar", "bottom", 0))
+		}
 	_create_world()
 	_create_player()
 	_create_hud()
@@ -38,18 +44,18 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		_update_prompt()
 
 func _create_world() -> void:
-	var floor := TileMapLayer.new()
-	floor.tile_set = DESK_TILES
-	floor.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	var floor_layer := TileMapLayer.new()
+	floor_layer.tile_set = DESK_TILES
+	floor_layer.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	for y in range(12):
-		for x in range(20): floor.set_cell(Vector2i(x,y),0,Vector2i(0,0))
-	add_child(floor)
+		for x in range(20): floor_layer.set_cell(Vector2i(x,y),0,Vector2i(0,0))
+	add_child(floor_layer)
 	queue_redraw()
 	_add_prop(Rect2(0,64,32,32),Vector2(320,150),2.0)
 	_add_prop(Rect2(96,64,32,32),Vector2(320,87),1.0)
-	_add_prop(Rect2(32,96,32,32),Vector2(560,150),1.5)
+	_add_prop(Rect2(128,64,32,32),Vector2(560,150),1.5)
 	_add_prop(Rect2(64,64,32,32),Vector2(72,150),1.5)
-	_add_prop(Rect2(32,128,32,32),Vector2(474,90),1.5)
+	_add_prop(Rect2(128,0,32,32),Vector2(474,90),1.5)
 
 func _draw() -> void:
 	draw_rect(Rect2(0,0,640,68),Color("#35445a"))
