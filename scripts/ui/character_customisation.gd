@@ -1,8 +1,8 @@
 extends Control
-## Compact avatar builder. Reads a 4-direction, 4-frame 32x48 sprite atlas.
+## Avatar builder using the traveller sprite from the main branch.
 
 const NEXT_SCENE := "res://scenes/airport/information_desk.tscn"
-const SHEET_PATH := "res://assets/art/characters/traveller_character_sheet.png"
+const SHEET_PATH := "res://assets/art/characters/traveller.svg"
 const SKIN := [Color("#e6b58c"), Color("#c98d68"), Color("#f0c9a7"), Color("#9f684f")]
 const HAIR := [Color("#493b3b"), Color("#242b35"), Color("#9a7048"), Color("#c2a06c")]
 const TOPS := [Color("#7192a8"), Color("#bf665c"), Color("#77a181"), Color("#877c9c"), Color("#e0b86c")]
@@ -103,42 +103,27 @@ func _add_picker(parent: VBoxContainer, heading: String, key: String, choices: A
 
 func _refresh_preview() -> void:
 	if source_sheet == null:
-		var fallback := Image.create(32, 48, false, Image.FORMAT_RGBA8)
-		fallback.fill(Color(0,0,0,0))
-		for x in range(10,22): fallback.set_pixel(x, 4, Color("#493b3b"))
-		for y in range(6,17):
-			for x in range(9,23): fallback.set_pixel(x,y,Color("#e6b58c"))
-		for y in range(17,34):
-			for x in range(7,25): fallback.set_pixel(x,y,TOPS[picks.top])
-		for y in range(34,46):
-			for x in range(8,13): fallback.set_pixel(x,y,BOTTOMS[picks.bottom])
-			for x in range(19,24): fallback.set_pixel(x,y,BOTTOMS[picks.bottom])
-		var fallback_texture := ImageTexture.create_from_image(fallback)
-		preview.texture = fallback_texture
-		preview.modulate = Color.WHITE
+		push_error("Traveller sprite is missing: " + SHEET_PATH)
 		return
 	var image := source_sheet.get_image()
-	if image == null or image.get_width() < 128 or image.get_height() < 192:
-		push_warning("Traveller sheet must be 128x192 (4 frames x 4 directions, 32x48 each). Using fallback.")
-		source_sheet = null
-		_refresh_preview()
+	if image == null:
+		push_error("Could not read traveller sprite pixels.")
 		return
-	var frame := image.get_region(Rect2i(0, 0, 32, 48))
-	# Palette swaps target broad colour families from the source sprite, preserving outlines.
-	for y in range(frame.get_height()):
-		for x in range(frame.get_width()):
-			var c := frame.get_pixel(x,y)
-			if c.a < 0.1: continue
-			if c.r > 0.62 and c.g > 0.30 and c.b < 0.62:
-				frame.set_pixel(x,y,SKIN[picks.skin])
-			elif c.r < 0.30 and c.g < 0.30 and c.b < 0.38:
-				frame.set_pixel(x,y,HAIR[picks.hair])
-			elif c.b > c.r * 1.05 and c.b > c.g * 0.95 and c.r < 0.65:
-				frame.set_pixel(x,y,TOPS[picks.top])
-			elif c.b > c.r * 1.05 and c.b > c.g * 0.95 and c.r < 0.45:
-				frame.set_pixel(x,y,BOTTOMS[picks.bottom])
-	frame.resize(64,96,Image.INTERPOLATE_NEAREST)
-	preview.texture = ImageTexture.create_from_image(frame)
+	for y in range(image.get_height()):
+		for x in range(image.get_width()):
+			var pixel := image.get_pixel(x, y)
+			if pixel.a < 0.1:
+				continue
+			if pixel.distance_to(Color("#6b4a3b")) < 0.025:
+				image.set_pixel(x, y, HAIR[picks.hair])
+			elif pixel.distance_to(Color("#efbd86")) < 0.025:
+				image.set_pixel(x, y, SKIN[picks.skin])
+			elif pixel.distance_to(Color("#376e86")) < 0.025:
+				image.set_pixel(x, y, TOPS[picks.top])
+			elif pixel.distance_to(Color("#3b3040")) < 0.025:
+				image.set_pixel(x, y, BOTTOMS[picks.bottom])
+	image.resize(64, 96, Image.INTERPOLATE_NEAREST)
+	preview.texture = ImageTexture.create_from_image(image)
 	preview.modulate = Color.WHITE
 
 func _continue() -> void:
@@ -154,3 +139,6 @@ func _style(fill: Color, outline: Color) -> StyleBoxFlat:
 	s.set_border_width_all(2)
 	s.set_corner_radius_all(0)
 	return s
+
+func _matches_color(a: Color, b: Color) -> bool:
+	return absf(a.r-b.r) < 0.025 and absf(a.g-b.g) < 0.025 and absf(a.b-b.b) < 0.025 and absf(a.a-b.a) < 0.025
