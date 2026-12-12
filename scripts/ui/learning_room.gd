@@ -51,10 +51,10 @@ func _build_steps() -> void:
 
 	# The opening lesson gives pinyin visual priority, with hanzi directly beneath.
 	if curriculum_scene_id == "S01":
-		steps.append({"type":"dialogue","speaker":"PILOT","pinyin":"Dàjiā hǎo!","hanzi":"大家好！","english":"Hello everyone! Welcome to China.","prompt":"Listen to the pilot as the Shanghai panorama passes below."})
-		steps.append({"type":"teaching","pinyin":"Shàng","hanzi":"上","english":"above / on","prompt":"The first character in Shanghai. Shàng means above or on."})
-		steps.append({"type":"teaching","pinyin":"Hǎi","hanzi":"海","english":"sea","prompt":"The second character. Hǎi means sea."})
-		steps.append({"type":"teaching","pinyin":"Shànghǎi","hanzi":"上海","english":"Shanghai","prompt":"Together, 上 + 海 make Shànghǎi (Shanghai)."})
+		steps.append({"type":"dialogue","speaker":"PILOT","pinyin":"Dàjiā hǎo!","hanzi":"大家好！","english":"Hello everyone! Welcome to China.","prompt":""})
+		steps.append({"type":"teaching","pinyin":"Shàng","hanzi":"上","english":"above / on","prompt":""})
+		steps.append({"type":"teaching","pinyin":"Hǎi","hanzi":"海","english":"sea","prompt":""})
+		steps.append({"type":"teaching","pinyin":"Shànghǎi","hanzi":"上海","english":"Shanghai","prompt":""})
 		steps.append({"type":"recall","prompt":"Which character means “sea”?","answers":["Shàng","Hǎi"],"answer_hanzi":["上","海"],"correct":1,"target":{"pinyin":"Hǎi","zh":"海","en":"Sea."}})
 		return
 
@@ -72,11 +72,11 @@ func _build_steps() -> void:
 		elif line.get("speaker","") == "YOU":
 			you_lines.append(line)
 	if not npc_lines.is_empty():
-		steps.append({"type":"dialogue","speaker":str(scene_data.get("npc","PILOT")),"line":npc_lines[0],"prompt":"Listen first, then practise the response."})
+		steps.append({"type":"dialogue","speaker":str(scene_data.get("npc","PILOT")),"line":npc_lines[0],"prompt":""})
 
 	if curriculum_scene_id == "S02":
-		steps.append({"type":"teaching","pinyin":"Wǒmen","hanzi":"我们","english":"we","prompt":"The pilot said “We have landed”. Learn only “we” for now."})
-		steps.append({"type":"teaching","pinyin":"Xièxie","hanzi":"谢谢","english":"thank you","prompt":"The pilot says “Thank you for flying with us”. Learn only “thank you” for now."})
+		steps.append({"type":"teaching","pinyin":"Wǒmen","hanzi":"我们","english":"we","prompt":""})
+		steps.append({"type":"teaching","pinyin":"Xièxie","hanzi":"谢谢","english":"thank you","prompt":""})
 	else:
 		var words: Array = scene_data.get("new_words", [])
 		var word_limit := 2
@@ -89,7 +89,7 @@ func _build_steps() -> void:
 				word_limit = 3
 		for i in range(mini(word_limit, words.size())):
 			var word: Dictionary = words[i]
-			steps.append({"type":"teaching","pinyin":str(word.get("pinyin","")),"hanzi":str(word.get("word","")),"english":str(word.get("meaning","")),"prompt":"Say the pinyin aloud, then notice the characters beneath it."})
+			steps.append({"type":"teaching","pinyin":str(word.get("pinyin","")),"hanzi":str(word.get("word","")),"english":str(word.get("meaning","")),"prompt":""})
 
 	for i in range(you_lines.size()):
 		var target: Dictionary = you_lines[i]
