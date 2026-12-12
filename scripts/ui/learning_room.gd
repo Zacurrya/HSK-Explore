@@ -194,7 +194,7 @@ func _show_step() -> void:
 	pinyin_label.show()
 	hanzi_label.show()
 	english_label.hide()
-	prompt_label.show()
+	prompt_label.hide()
 	answer_row.hide()
 	feedback_label.hide()
 	reveal_button.hide()
@@ -212,38 +212,37 @@ func _show_step() -> void:
 				pinyin_label.text = str(step.get("pinyin",""))
 				hanzi_label.text = str(step.get("hanzi",""))
 				english_label.text = str(step.get("english",""))
-			prompt_label.text = str(step.get("prompt",""))
 			reveal_button.show()
-			primary_button.text = "PRACTISE THIS LINE"
+			primary_button.text = "CONTINUE"
 		"teaching":
 			speaker_label.hide()
 			pinyin_label.text = str(step.get("pinyin",""))
 			hanzi_label.text = str(step.get("hanzi",""))
 			english_label.text = str(step.get("english",""))
 			english_label.show()
-			prompt_label.text = str(step.get("prompt",""))
 			primary_button.text = "CONTINUE"
 		"recall":
 			speaker_label.hide()
 			pinyin_label.hide()
 			hanzi_label.hide()
 			prompt_label.text = str(step.get("prompt",""))
+			prompt_label.show()
 			answer_row.show()
 			for i in range(2):
-				answer_buttons[i].text = str(step["answers"][i]) + "
-" + str(step["answer_hanzi"][i])
+				answer_buttons[i].text = str(step["answers"][i]) + "\n" + str(step["answer_hanzi"][i])
 				answer_buttons[i].disabled = false
 			primary_button.hide()
 		"feedback":
 			var target: Dictionary = step.get("target",{})
-			speaker_label.text = "NICE WORK"
+			speaker_label.hide()
 			pinyin_label.text = str(target.get("pinyin",""))
 			hanzi_label.text = str(target.get("zh",""))
 			english_label.text = str(target.get("en",""))
 			english_label.show()
-			prompt_label.text = "Exactly right." if selected_correct else "Let's say it together. Retry when ready."
-			feedback_label.text = "Pinyin first, then the characters."
-			feedback_label.show()
+			prompt_label.text = "Exactly right." if selected_correct else "Try again when ready."
+			prompt_label.show()
+			feedback_label.text = ""
+			feedback_label.hide()
 			if not selected_correct:
 				retry_button.show()
 			primary_button.text = "CONTINUE"
