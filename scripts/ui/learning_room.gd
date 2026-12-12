@@ -41,13 +41,6 @@ func _ready() -> void:
 	_show_card()
 
 
-func _unhandled_key_input(event: InputEvent) -> void:
-	if not event is InputEventKey:
-		return
-	var key_event := event as InputEventKey
-	if key_event.pressed and not key_event.echo and key_event.keycode == KEY_ESCAPE:
-		close_requested.emit()
-
 
 func _build_flow_from_guide() -> void:
 	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(CURRICULUM_PATH))
