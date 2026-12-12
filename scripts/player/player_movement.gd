@@ -2,7 +2,7 @@ extends CharacterBody2D
 ## Player movement and directional sprite animation.
 const CHARACTER_SHEET := "res://assets/art/characters/traveller_character_sheet.png"
 const FRAME_SIZE := Vector2i(32, 48)
-const FRAME_COUNT := 8
+const FRAME_COUNT := 4
 @export var walk_speed: float = 112.0
 @export var step_bob_height: float = 1.0
 @export var walk_fps: float = 8.0
