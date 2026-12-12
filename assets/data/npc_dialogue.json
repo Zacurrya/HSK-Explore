@@ -1,0 +1,41 @@
+{
+  "dialogue_kinds": {
+    "fun_fact": "white",
+    "story": "orange",
+    "optional_learning": "blue"
+  },
+  "npcs": [
+    {
+      "id": "tea_keeper",
+      "name": "Mei",
+      "sprite": "res://assets/art/characters/npcs/tea_shopkeeper.png",
+      "line": "这条街有很多茶馆！",
+      "kind": "fun_fact",
+      "curriculum_scene_id": ""
+    },
+    {
+      "id": "airport_pilot",
+      "name": "Pilot Chen",
+      "sprite": "res://assets/art/characters/npcs/airport_pilot.png",
+      "line": "上海：Shàng means above/on, and hǎi means sea.",
+      "kind": "story",
+      "curriculum_scene_id": "S01"
+    },
+    {
+      "id": "flight_attendant",
+      "name": "Lin",
+      "sprite": "res://assets/art/characters/npcs/flight_attendant.png",
+      "line": "我们 — wǒmen — means “we”.",
+      "kind": "optional_learning",
+      "curriculum_scene_id": "S02"
+    },
+    {
+      "id": "taxi_driver",
+      "name": "Mr. Wang",
+      "sprite": "res://assets/art/characters/npcs/taxi_driver.png",
+      "line": "欢迎来到上海！",
+      "kind": "fun_fact",
+      "curriculum_scene_id": ""
+    }
+  ]
+}
