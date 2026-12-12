@@ -13,7 +13,7 @@ var challenge_feedback: Label
 var challenge_next: Button
 var challenge_buttons: Array[Button] = []
 var counting_round := 0
-var count_values := [2, 3, 4]
+var count_values := [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 
 
 func _ready() -> void:
@@ -146,31 +146,35 @@ func _create_counting_challenge() -> void:
 	counting_round = 0
 	challenge_buttons.clear()
 	var body := _create_challenge_body()
-	body.add_child(_challenge_label("Jǐ gè bāo?", 23, Color("#fff2d3")))
-	body.add_child(_challenge_label("几个包？", 17, Color("#f0ce83")))
-	body.add_child(_challenge_label("Count the bags moving around the carousel.", 12, Color("#d1d9e2")))
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 8)
-	body.add_child(row)
-	var options := [
-		{"value": 2, "pinyin": "Liǎng gè", "hanzi": "两个"},
-		{"value": 3, "pinyin": "Sān gè", "hanzi": "三个"},
-		{"value": 4, "pinyin": "Sì gè", "hanzi": "四个"}
+	body.add_child(_challenge_label("Jǐ gè bāo?", 21, Color("#fff2d3")))
+	body.add_child(_challenge_label("几个包？", 16, Color("#f0ce83")))
+	var grid := GridContainer.new()
+	grid.columns = 5
+	grid.add_theme_constant_override("h_separation", 6)
+	grid.add_theme_constant_override("v_separation", 4)
+	body.add_child(grid)
+	var number_options := [
+		["Yī gè", "一个"], ["Liǎng gè", "两个"], ["Sān gè", "三个"],
+		["Sì gè", "四个"], ["Wǔ gè", "五个"], ["Liù gè", "六个"],
+		["Qī gè", "七个"], ["Bā gè", "八个"], ["Jiǔ gè", "九个"],
+		["Shí gè", "十个"]
 	]
-	for option in options:
-		var button := _answer_button(str(option["pinyin"]), str(option["hanzi"]))
-		button.pressed.connect(_on_count_answer.bind(int(option["value"])))
-		row.add_child(button)
+	for index in range(number_options.size()):
+		var button := _answer_button(number_options[index][0], number_options[index][1])
+		button.custom_minimum_size = Vector2(0, 34)
+		button.add_theme_font_size_override("font_size", 11)
+		button.pressed.connect(_on_count_answer.bind(index + 1))
+		grid.add_child(button)
 		challenge_buttons.append(button)
-	challenge_feedback = _challenge_label("", 11, Color("#9fe1c7"))
+	challenge_feedback = _challenge_label("", 10, Color("#9fe1c7"))
 	body.add_child(challenge_feedback)
 	challenge_next = Button.new()
 	challenge_next.text = "NEXT COUNT"
+	challenge_next.custom_minimum_size = Vector2(0, 30)
 	challenge_next.hide()
 	challenge_next.pressed.connect(_advance_counting_challenge)
 	body.add_child(challenge_next)
 	queue_redraw()
-
 
 func _on_count_answer(value: int) -> void:
 	if value != count_values[counting_round]:
