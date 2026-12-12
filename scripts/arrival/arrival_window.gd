@@ -35,4 +35,4 @@ func _ready() -> void:
 
 
 func _continue_to_city() -> void:
-	get_tree().change_scene_to_file("res://scenes/airport/baggage_claim.tscn")
+	get_tree().change_scene_to_file("res://scenes/airport/exit_aircraft.tscn")
