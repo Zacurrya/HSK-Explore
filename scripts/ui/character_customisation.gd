@@ -1,5 +1,5 @@
 extends Control
-## Compact avatar builder. Reads a 4-direction 16x24 sprite atlas safely.
+## Compact avatar builder. Reads a 4-direction, 4-frame 32x48 sprite atlas.
 
 const NEXT_SCENE := "res://scenes/airport/information_desk.tscn"
 const SHEET_PATH := "res://assets/art/characters/traveller_character_sheet.png"
