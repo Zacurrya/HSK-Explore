@@ -46,13 +46,13 @@ func _ready() -> void:
 			var pixel := image.get_pixel(x, y)
 			if pixel.a < 0.1:
 				continue
-			if pixel.distance_to(HAIR_SOURCE) < 0.025:
+			if _matches_color(pixel, HAIR_SOURCE):
 				image.set_pixel(x, y, HAIR_PALETTE[hair_index])
-			elif pixel.distance_to(SKIN_SOURCE) < 0.025:
+			elif _matches_color(pixel, SKIN_SOURCE):
 				image.set_pixel(x, y, SKIN_PALETTE[skin_index])
-			elif pixel.distance_to(TOP_SOURCE) < 0.025:
+			elif _matches_color(pixel, TOP_SOURCE):
 				image.set_pixel(x, y, TOP_PALETTE[top_index])
-			elif pixel.distance_to(TROUSER_SOURCE) < 0.025:
+			elif _matches_color(pixel, TROUSER_SOURCE):
 				image.set_pixel(x, y, TROUSER_PALETTE[trouser_index])
 	_sprite.texture = ImageTexture.create_from_image(image)
 
@@ -69,3 +69,6 @@ func _physics_process(delta: float) -> void:
 	else:
 		_animation_clock = 0.0
 		_sprite.position.y = _base_y
+
+func _matches_color(a: Color, b: Color) -> bool:
+	return absf(a.r-b.r) < 0.025 and absf(a.g-b.g) < 0.025 and absf(a.b-b.b) < 0.025 and absf(a.a-b.a) < 0.025
