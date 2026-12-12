@@ -12,5 +12,5 @@ Reference this file when making art, content, code, or layout decisions for the 
 8. **Keep play approachable:** Movement, interaction, and language prompts should be easy to understand with keyboard, touch, and controller input. Never make an ungraded recall question a permanent blocker to exploration.
 9. **Keep the inspiration original:** Use Wagotabi as a high-level reference for combining travel, exploration, and language learning. Do not copy its characters, maps, writing, UI, or distinctive art.
 10. **Opening sequence:** Keep the initial flight silent and text-free while the Shanghai panorama scrolls left to right. Begin the pilot's first dialogue after landing, over the airport-window artwork.
-11. **Airport progression:** After the pilot's arrival dialogue, Stage 2 is baggage collection. Use the provided airport atlas for its luggage, baggage carousel, and signage; finish the stage before opening the Shanghai street exploration.
+11. **Airport and transit progression:** Follow the curriculum story in order: leaving the aircraft, immigration, information desk, baggage collection, counting bags, buying a Maglev ticket, riding the Maglev, and taking a taxi to the hotel. Each playable level presents its objective rather than a stage number. Use the airport atlas for baggage-room tiles, conveyor sections, signage, and luggage.
 

@@ -261,7 +261,7 @@ func _show_card() -> void:
 			reveal_button.show()
 			primary_button.text = "PRACTISE THIS LINE"
 		CARD_TEACHING:
-			speaker_label.text = "NEW WORD"
+			speaker_label.hide()
 			pinyin_label.text = str(step.get("pinyin", ""))
 			hanzi_label.text = str(step.get("hanzi", ""))
 			english_label.text = str(step.get("english", ""))

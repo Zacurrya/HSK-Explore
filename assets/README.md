@@ -17,7 +17,8 @@ Use descriptive lowercase names with underscores. Keep the original source art a
 
 - `art/backgrounds/shanghai_skyline_pixel_art.png` — the new wide Shanghai skyline used in the opening flight.
 - `art/backgrounds/pudong_window_sunset.png` — airport-window view used for the pilot dialogue after landing.
-- `art/backgrounds/airport_baggage_tilesheet.png` — baggage hall, modular carousel, signage, luggage, and airport prop atlas used in Stage 2.
+- `art/backgrounds/airport_baggage_tilesheet.png` — baggage hall, modular carousel, signage, luggage, and airport prop atlas.
+- `tilesets/pudong_baggage_tileset.tres` — reusable 32×32 Godot atlas TileSet sourced from the baggage atlas.
 - `art/backgrounds/shanghai_maglev_night.png` — attached night Maglev scene, reserved for the airport-to-city arrival sequence.
 - `art/characters/traveller.svg` and `art/characters/tea_keeper.svg` — small pixel sprites used in the Shanghai exploration scene.
 - `art/vehicles/passenger_jet_pixel.png` — the new plane sprite in the opening flight.
