@@ -8,6 +8,7 @@ const NEXT_SCENE := "res://scenes/airport/journey.tscn"
 
 var page := 0
 var music: AudioStreamPlayer
+var captain := AudioStreamPlayer.new()
 var card: PanelContainer
 var speaker: Label
 var english: Label
@@ -22,6 +23,7 @@ const LESSON_PAGES := [
 	{
 		"speaker": "CAPTAIN'S ANNOUNCEMENT",
 		"english": "Welcome to China. We’ve just landed at Pudong Airport.",
+		"voice": "res://assets/audio/voice/captain_1.wav",
 		"pinyin": "Zhōngguó",
 		"hanzi": "中国",
 		"explanation": "China"
@@ -29,6 +31,7 @@ const LESSON_PAGES := [
 	{
 		"speaker": "CAPTAIN'S ANNOUNCEMENT",
 		"english": "The sun is setting over Shanghai. Take a look out your window.",
+		"voice": "res://assets/audio/voice/captain_2.wav",
 		"pinyin": "Shànghǎi",
 		"hanzi": "上海",
 		"explanation": "Shanghai"
@@ -36,6 +39,7 @@ const LESSON_PAGES := [
 	{
 		"speaker": "CAPTAIN'S ANNOUNCEMENT",
 		"english": "We’re at the gate. Thank you for flying with us.",
+		"voice": "res://assets/audio/voice/captain_3.wav",
 		"pinyin": "Wǒmen",
 		"hanzi": "我们",
 		"explanation": "We / us"
@@ -60,6 +64,8 @@ func _ready() -> void:
 	music.finished.connect(func(): music.play())
 	add_child(music)
 	music.play()
+	add_child(captain)
+	captain.finished.connect(func(): music.volume_db = -12.0)
 
 	var hud := CanvasLayer.new()
 	hud.layer = 2
@@ -107,6 +113,14 @@ func _ready() -> void:
 
 	var row := HBoxContainer.new()
 	body.add_child(row)
+	var replay := Button.new()
+	replay.text = "Replay voice"
+	replay.custom_minimum_size = Vector2(112, 32)
+	replay.pressed.connect(func():
+		if not next_button.disabled:
+			_play_voice()
+	)
+	row.add_child(replay)
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(spacer)
@@ -132,6 +146,16 @@ func _ready() -> void:
 	fade_tween.tween_property(fade, "modulate:a", 0.0, 0.7)
 	Sound.play("cabin")
 	_show_page()
+	# Give the opening cabin chime space before the first line.
+	await get_tree().create_timer(1.1).timeout
+	if page == 0 and not next_button.disabled and not captain.playing:
+		_play_voice()
+
+
+func _play_voice() -> void:
+	music.volume_db = -23.0
+	captain.stream = load(LESSON_PAGES[page].voice)
+	captain.play()
 
 
 func _show_page() -> void:
@@ -151,8 +175,10 @@ func _next_page() -> void:
 		Sound.play("page")
 		page += 1
 		_show_page()
+		_play_voice()
 		return
 	next_button.disabled = true
+	captain.stop()
 	var tween := create_tween()
 	tween.tween_property(fade, "modulate:a", 1.0, 0.45)
 	tween.tween_callback(func():
