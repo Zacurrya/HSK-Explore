@@ -201,6 +201,15 @@ func _create_hud() -> void:
 	words.custom_minimum_size = Vector2(110,38)
 	words.pressed.connect(_open_book)
 	overlay.add_child(words)
+	var menu := Button.new()
+	menu.text = "Menu"
+	menu.position = Vector2(424,12)
+	menu.custom_minimum_size = Vector2(82,38)
+	menu.pressed.connect(func():
+		if not book_open:
+			get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn")
+	)
+	overlay.add_child(menu)
 	var title_panel := PanelContainer.new()
 	title_panel.position = Vector2(12, 12)
 	title_panel.custom_minimum_size = Vector2(240, 60)

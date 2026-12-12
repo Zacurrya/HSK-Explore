@@ -21,37 +21,38 @@ var fade: ColorRect
 const LESSON_PAGES := [
 	{
 		"speaker": "CAPTAIN'S ANNOUNCEMENT",
-		"english": "Ladies and gentlemen, we have now entered China. Please keep your seat belts fastened as we begin our descent.",
+		"english": "Welcome to China. We’ve just landed at Pudong Airport.",
 		"pinyin": "Zhōngguó",
 		"hanzi": "中国",
-		"explanation": "China — the country we're flying into."
+		"explanation": "China"
 	},
 	{
 		"speaker": "CAPTAIN'S ANNOUNCEMENT",
-		"english": "If you're seated by the window, you may be able to see the city of Shanghai and the Huangpu River. We'll be landing at Pudong shortly.",
+		"english": "The sun is setting over Shanghai. Take a look out your window.",
 		"pinyin": "Shànghǎi",
 		"hanzi": "上海",
-		"explanation": "Shanghai — the city coming into view below us."
+		"explanation": "Shanghai"
 	},
 	{
 		"speaker": "CAPTAIN'S ANNOUNCEMENT",
-		"english": "We'll be on the ground in just a few minutes. Please remain seated until the seat-belt sign has been switched off.",
+		"english": "We’re at the gate. Thank you for flying with us.",
 		"pinyin": "Wǒmen",
 		"hanzi": "我们",
-		"explanation": "We / us — the people travelling together."
+		"explanation": "We / us"
 	}
 ]
 
 
 func _ready() -> void:
 	var view := TextureRect.new()
-	view.texture = load(WINDOW_VIEW) as Texture2D
+	view.texture = preload(WINDOW_VIEW)
 	view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	view.stretch_mode = TextureRect.STRETCH_SCALE
+	view.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	view.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	view.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(view)
+	view.size = get_viewport_rect().size
+	get_viewport().size_changed.connect(func(): view.size = get_viewport_rect().size)
 
 	music = AudioStreamPlayer.new()
 	music.stream = load(ARRIVAL_MUSIC) as AudioStream
@@ -65,7 +66,7 @@ func _ready() -> void:
 	add_child(hud)
 
 	var window_caption := Label.new()
-	window_caption.text = "LOOK OUT THE WINDOW"
+	window_caption.text = "PUDONG     /     ARRIVALS"
 	window_caption.position = Vector2(18, 14)
 	window_caption.add_theme_font_size_override("font_size", 11)
 	window_caption.add_theme_color_override("font_color", Color("#fff2d3"))
@@ -78,7 +79,7 @@ func _ready() -> void:
 	card.anchor_right = 0.94
 	card.anchor_top = 1.0
 	card.anchor_bottom = 1.0
-	card.offset_top = -176
+	card.offset_top = -187
 	card.offset_bottom = -12
 	card.add_theme_stylebox_override("panel", _panel_style())
 	hud.add_child(card)
@@ -93,14 +94,14 @@ func _ready() -> void:
 
 	speaker = _label("", 10, Color("#9fe1c7"))
 	body.add_child(speaker)
-	english = _label("", 12, Color("#fff2d3"))
+	english = _label("", 14, Color("#fff2d3"))
 	english.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	body.add_child(english)
-	pinyin = _label("", 22, Color("#fff2d3"))
+	pinyin = _label("", 17, Color("#fff2d3"))
 	body.add_child(pinyin)
-	hanzi = _label("", 17, Color("#f0ce83"))
+	hanzi = _label("", 21, Color("#f0ce83"))
 	body.add_child(hanzi)
-	explanation = _label("", 11, Color("#d1d9e2"))
+	explanation = _label("", 13, Color("#d1d9e2"))
 	explanation.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	body.add_child(explanation)
 
@@ -113,7 +114,10 @@ func _ready() -> void:
 	next_button.text = "NEXT"
 	next_button.custom_minimum_size = Vector2(112, 32)
 	next_button.add_theme_stylebox_override("normal", _button_style())
-	next_button.add_theme_color_override("font_color", Color("#202a42"))
+	for state in ["font_color","font_focus_color","font_hover_color","font_pressed_color"]:
+		next_button.add_theme_color_override(state, Color("#202a42"))
+	for state in ["hover","pressed","focus"]:
+		next_button.add_theme_stylebox_override(state, _button_style())
 	next_button.pressed.connect(_next_page)
 	next_button.grab_focus.call_deferred()
 	row.add_child(next_button)
@@ -126,12 +130,13 @@ func _ready() -> void:
 	hud.add_child(fade)
 	var fade_tween := create_tween()
 	fade_tween.tween_property(fade, "modulate:a", 0.0, 0.7)
+	Sound.play("cabin")
 	_show_page()
 
 
 func _show_page() -> void:
 	var data: Dictionary = LESSON_PAGES[page]
-	speaker.text = str(data["speaker"])
+	speaker.text = "%s     ·     %d / 3" % [data.speaker,page+1]
 	english.text = str(data["english"])
 	pinyin.text = str(data["pinyin"])
 	hanzi.text = str(data["hanzi"])
@@ -143,6 +148,7 @@ func _next_page() -> void:
 	if next_button.disabled:
 		return
 	if page < LESSON_PAGES.size() - 1:
+		Sound.play("page")
 		page += 1
 		_show_page()
 		return
@@ -165,10 +171,10 @@ func _label(value: String, size: int, color: Color) -> Label:
 
 func _panel_style() -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.10, 0.16, 0.23, 0.94)
-	style.border_color = Color("#e0b86c")
+	style.bg_color = Color("#132039fa")
+	style.border_color = Color("#7188a4")
 	style.set_border_width_all(2)
-	style.set_corner_radius_all(0)
+	style.set_corner_radius_all(6)
 	return style
 
 
@@ -177,5 +183,5 @@ func _button_style() -> StyleBoxFlat:
 	style.bg_color = Color("#f0ce83")
 	style.border_color = Color("#9e6d4b")
 	style.set_border_width_all(2)
-	style.set_corner_radius_all(0)
+	style.set_corner_radius_all(6)
 	return style

@@ -27,7 +27,15 @@ func _run() -> void:
 		printerr("Use PUDONG_TEST=1 and a clean, isolated user data directory.")
 		quit(2)
 		return
-	change_scene_to_file("res://scenes/arrival/arrival_window.tscn")
+	change_scene_to_file("res://scenes/ui/main_menu.tscn")
+	await scene_changed
+	assert(current_scene.words.disabled)
+	current_scene._toggle()
+	assert(AudioServer.is_bus_mute(0))
+	current_scene._toggle()
+	current_scene._start(false)
+	await scene_changed
+	current_scene._finish_flight()
 	await scene_changed
 	await process_frame
 	for i in range(3):
@@ -40,13 +48,25 @@ func _run() -> void:
 	_key(KEY_V)
 	_press("Review next")
 	game._typed("zhongguo")
-	_press("Continue")
 	_press("Back")
 	assert(game.book.records["中国"].level==1)
 	assert(game.book.matches("水","shui") and game.book.matches("水","shuǐ"))
 	assert(not game.book.matches("水","re"))
 	while game.stop < game.book.route.stops.size():
 		var index: int = game.stop
+		if index == 3:
+			_press("Menu")
+			await scene_changed
+			assert(current_scene.book.checkpoint()==index)
+			current_scene._review()
+			var reader = current_scene.get_child(-1)
+			assert(reader.book_only)
+			reader._close_book()
+			assert(current_scene.menu.visible)
+			current_scene._start(true)
+			await scene_changed
+			game = current_scene
+			assert(game.stop==index and game.art.avatar==1)
 		game.destination = Vector2(game.current.x,234)
 		for frame in range(320):
 			game._process(1.0/60)
@@ -79,22 +99,29 @@ func _run() -> void:
 			if choice=="水" and not missed:
 				choice = game.options.filter(func(w): return w!="水")[0]
 				missed = true
+			var wrong := choice != str(game.answer)
 			_press(choice+"   "+game.book.words[choice][0])
 			if missed and index==1:
 				assert(game.book.records["水"].level==0)
-			_press("Continue")
+			if wrong:
+				_press("Continue")
 			await process_frame
 	var saved = preload("res://scripts/airport/word_book.gd").new()
 	assert(saved.records.size()==17 and saved.avatar==1)
 	assert(saved.records["水"].hits==2 and saved.records["水"].places.size()==2)
 	assert(saved.records["水"].due>Time.get_unix_time_from_system())
 	assert(saved.status("谢谢").begins_with("Familiar"))
+	_press("Menu")
+	await scene_changed
+	current_scene._start(true)
+	await scene_changed
+	game = current_scene
 	_press("Explore")
 	await scene_changed
 	assert(current_scene.player.get_node("Sprite2D").frame==4)
 	_key(KEY_V)
 	assert(current_scene.book_open)
 	current_scene.queue_free()
-	await create_timer(0.3).timeout
+	await create_timer(2.7).timeout
 	print("Pudong journey passed")
 	quit()

@@ -68,3 +68,11 @@ func matches(word: String, typed: String) -> bool:
 			expected = expected.replace(accent,group[0])
 			value = value.replace(accent,group[0])
 	return value == expected
+
+func checkpoint() -> int:
+	var source: String = file.get_value("book","checkpoint","")
+	return route.stops.find_custom(func(stop): return stop.source == source)
+
+func remember(source: String) -> void:
+	file.set_value("book","checkpoint",source)
+	save()

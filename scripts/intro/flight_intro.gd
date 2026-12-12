@@ -3,15 +3,13 @@ extends Node2D
 
 const SKYLINE_PATH := "res://assets/art/backgrounds/shanghai_skyline_pixel_art.png"
 const PLANE_PATH := "res://assets/art/vehicles/passenger_jet_pixel_transparent.png"
-const SKYLINE_MUSIC := "res://assets/audio/music/music_skyline_loop.wav"
 const VIEW_SIZE := Vector2(640, 360)
-const INTRO_DURATION := 12.0
+const INTRO_DURATION := 8.0
 const PLANE_SCALE := Vector2(0.22 / 3.0, 0.22 / 3.0)
 const ARRIVAL_SCENE := "res://scenes/arrival/arrival_window.tscn"
 
 var skyline: Texture2D
 var plane: Sprite2D
-var music_player: AudioStreamPlayer
 var flight_time := 0.0
 var skyline_offset := 0.0
 var transitioning := false
@@ -25,13 +23,6 @@ func _ready() -> void:
 	plane.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	plane.scale = PLANE_SCALE
 	add_child(plane)
-
-	music_player = AudioStreamPlayer.new()
-	music_player.stream = load(SKYLINE_MUSIC) as AudioStream
-	music_player.volume_db = -10.0
-	music_player.finished.connect(func(): music_player.play())
-	add_child(music_player)
-	music_player.play()
 
 	var hud := CanvasLayer.new()
 	add_child(hud)
@@ -81,8 +72,6 @@ func _finish_flight() -> void:
 	var tween := create_tween()
 	tween.tween_property(fade_rect, "modulate:a", 1.0, 0.65)
 	tween.tween_callback(func():
-		if is_instance_valid(music_player):
-			music_player.stop()
 		get_tree().change_scene_to_file(ARRIVAL_SCENE)
 	)
 

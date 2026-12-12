@@ -94,7 +94,7 @@ func _build_steps() -> void:
 	for i in range(you_lines.size()):
 		var target: Dictionary = you_lines[i]
 		var distractor: Dictionary = you_lines[(i + 1) % you_lines.size()] if you_lines.size() > 1 else (npc_lines[0] if not npc_lines.is_empty() else target)
-		steps.append({"type":"recall","prompt":"Say: " + str(target.get("en","")),"answers":[target.get("pinyin",""),distractor.get("pinyin","")],"answer_hanzi":[target.get("zh",""),distractor.get("zh","")],"correct":0,"target":target})
+		steps.append({"type":"recall","prompt":"How would you say “" + str(target.get("en",""))+"”?","answers":[target.get("pinyin",""),distractor.get("pinyin","")],"answer_hanzi":[target.get("zh",""),distractor.get("zh","")],"correct":0,"target":target})
 		steps.append({"type":"feedback","target":target})
 
 
@@ -132,9 +132,9 @@ func _build_modal() -> void:
 
 	speaker_label = _label("",10,TEAL)
 	body.add_child(speaker_label)
-	pinyin_label = _label("",22,PAPER)
+	pinyin_label = _label("",17,PAPER)
 	body.add_child(pinyin_label)
-	hanzi_label = _label("",16,GOLD)
+	hanzi_label = _label("",20,GOLD)
 	body.add_child(hanzi_label)
 	english_label = _label("",11,MUTED)
 	body.add_child(english_label)
@@ -200,6 +200,7 @@ func _show_step() -> void:
 	reveal_button.hide()
 	retry_button.hide()
 	primary_button.show()
+	primary_button.grab_focus()
 	match kind:
 		"dialogue":
 			speaker_label.text = str(step.get("speaker",""))
@@ -232,6 +233,7 @@ func _show_step() -> void:
 				answer_buttons[i].text = str(step["answers"][i]) + "\n" + str(step["answer_hanzi"][i])
 				answer_buttons[i].disabled = false
 			primary_button.hide()
+			answer_buttons[0].grab_focus()
 		"feedback":
 			var target: Dictionary = step.get("target",{})
 			speaker_label.hide()
@@ -239,7 +241,7 @@ func _show_step() -> void:
 			hanzi_label.text = str(target.get("zh",""))
 			english_label.text = str(target.get("en",""))
 			english_label.show()
-			prompt_label.text = "Exactly right." if selected_correct else "Try again when ready."
+			prompt_label.text = "That’s it." if selected_correct else "Try again when ready."
 			prompt_label.show()
 			feedback_label.text = ""
 			feedback_label.hide()
@@ -252,14 +254,18 @@ func _on_answer(answer_index: int) -> void:
 	var step: Dictionary = steps[step_index]
 	selected_correct = answer_index == int(step.get("correct",0))
 	if not selected_correct:
-		feedback_label.text = "Not quite. Try the other option."
+		feedback_label.text = "Read the prompt again. Which reply fits?"
 		feedback_label.show()
 		return
+	Sound.play("right")
 	step_index += 1
+	if step_index < steps.size() and steps[step_index].type == "feedback":
+		step_index += 1
 	_show_step()
 
 
 func _advance() -> void:
+	Sound.play("page")
 	step_index += 1
 	_show_step()
 
@@ -284,7 +290,7 @@ func _label(value: String, size: int, colour: Color) -> Label:
 
 
 func _panel_style() -> StyleBoxFlat:
-	return _flat_style(Color(0.10,0.16,0.23,0.96),Color("#e0b86c"))
+	return _flat_style(Color("#132039fa"),Color("#7188a4"))
 
 
 func _flat_style(background: Color, outline: Color) -> StyleBoxFlat:
@@ -292,7 +298,7 @@ func _flat_style(background: Color, outline: Color) -> StyleBoxFlat:
 	style.bg_color = background
 	style.border_color = outline
 	style.set_border_width_all(2)
-	style.set_corner_radius_all(0)
+	style.set_corner_radius_all(6)
 	style.content_margin_left = 8
 	style.content_margin_top = 6
 	style.content_margin_right = 8

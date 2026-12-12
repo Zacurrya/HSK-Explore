@@ -34,3 +34,9 @@ Use descriptive lowercase names with underscores. Keep the original source art a
 - `art/props/pudong_interior.png` uses 256×256 regions, exposed as multi-cell tiles in `tilesets/pudong_interior.tres`. Rows contain service fixtures, walkway/seating/doors/gates and luggage/planter.
 - `art/backgrounds/shanghai_city.png` and `tilesets/shanghai_city.tres` contain the multi-cell streetscape and hotel.
 - `data/pudong.json` is an original condensed route based on the Act 1 reference. Each card contains context, a new word (empty for review) and a prompt (a word key for review). The water choice is a special interaction. S09 uses the metro instead of the reference taxi.
+
+## Sound and navigation
+
+- The menu and hotel share the original 24-second instrumental loop `audio/music/river_lights.wav`. The flight is silent. Terminal and Maglev sequences retain their own music.
+- `audio/sfx/` contains short synthesized cues for the cabin chime, water pour, ticket reader, passing train, advancing dialogue and correct recall. The Sound autoload saves the mute setting in `user://sound.cfg`.
+- Continue resumes the current stop. Replay starts the flight again and preserves vocabulary history. Choosing a traveller starts a new route checkpoint.
