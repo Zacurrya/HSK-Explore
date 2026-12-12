@@ -2,7 +2,7 @@ extends Node2D
 ## First playable airport arrival area: polite recall, then the attendant points out the bags.
 const PLAYER_SCRIPT = preload("res://scripts/player_controller.gd")
 const DESK_TILES = preload("res://assets/tilesets/airport_arrival_tileset.tres")
-const ATLAS = preload("res://assets/tilesets/airport_arrival_tilesheet.png")
+const ATLAS = preload("res://assets/tilesets/airport_arrival_tilesheet.svg")
 const BAGGAGE_SCENE := "res://scenes/airport/baggage_claim.tscn"
 var player: CharacterBody2D
 var lesson: PanelContainer
@@ -48,7 +48,9 @@ func _create_world() -> void:
 	floor_layer.tile_set = DESK_TILES
 	floor_layer.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	for y in range(12):
-		for x in range(20): floor_layer.set_cell(Vector2i(x,y),0,Vector2i(0,0))
+		for x in range(20):
+			var variations := [Vector2i(0,0), Vector2i(1,0), Vector2i(2,0), Vector2i(0,1)]
+			floor_layer.set_cell(Vector2i(x,y),0,variations[(x + y * 3) % variations.size()])
 	add_child(floor_layer)
 	queue_redraw()
 	_add_prop(Rect2(0,64,32,32),Vector2(320,150),2.0)
