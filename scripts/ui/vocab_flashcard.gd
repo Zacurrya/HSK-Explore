@@ -7,6 +7,7 @@ const TRAIN := preload("res://assets/art/backgrounds/shanghai_maglev_night.png")
 const AIRPORT := preload("res://assets/art/backgrounds/airport_baggage_tilesheet.png")
 
 const PICTURES := {
+	"二": [preload("res://assets/art/props/two_fingers.png"), Rect2(0,0,48,48)],
 	"中国": [AIRPORT, Rect2(178,484,53,76)],
 	"上海": [CITY, Rect2(0,352,352,320)],
 	"我们": [PEOPLE, Rect2(256,576,256,192)],

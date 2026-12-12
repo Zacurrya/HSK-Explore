@@ -96,6 +96,8 @@ func _run() -> void:
 		if index==4:
 			_press("")
 			game.ui.get_child(-1).pressed.emit()
+		if index==8:
+			_press("Put ticket away")
 		var before: Vector2 = game.art.feet
 		while game.stop==index:
 			if index==9 and game.card==3:
@@ -106,8 +108,23 @@ func _run() -> void:
 				_key(KEY_E)
 				_press("Get off at East Nanjing Road")
 				continue
-			if game.art.ride>=0:
-				game._process(6.1)
+			if index==8 and game.walking:
+				if game.card==1:
+					game.art.feet = Vector2(game.current.x,231)
+					_key(KEY_E)
+					_press("Hear again")
+					assert(game.attendant_voice.playing)
+				else:
+					var platform_x := 4*640
+					game.art.feet = Vector2(platform_x+286,231)
+					_key(KEY_E)
+					_press("Back to platform")
+					assert(game.art.ride < 0)
+					game.art.feet = Vector2(platform_x+425,231)
+					_key(KEY_E)
+					assert(game.art.ride >= 0)
+					game._process(6.1)
+					assert(game.art.room=="maglev_cabin")
 			if index==7 and game.card==2:
 				_press("¥50")
 				_press("¥40")
@@ -137,7 +154,7 @@ func _run() -> void:
 	assert(saved.player_name == "Lin")
 	if custom:
 		assert(saved.look==[2,1,1,1])
-	assert(saved.records.size()==17 and saved.avatar==expected)
+	assert(saved.records.has("二") and saved.records.size()==18 and saved.avatar==expected)
 	assert(saved.records["水"].hits==2 and saved.records["水"].places.size()==2)
 	assert(saved.records["水"].due>Time.get_unix_time_from_system())
 	assert(saved.status("谢谢").begins_with("Familiar"))

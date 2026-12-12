@@ -15,23 +15,25 @@ var face := 0
 var avatar := 0
 var traveller: Texture2D
 var step_time := 0.0
-const ROOMS := ["S02","S03","S05","S07"]
+const CARRIAGE_DOORS := [286,425,560]
+const ROOMS := ["S02","S03","S05","S07","S08"]
 
 static func zone(source: String) -> int:
 	match source:
 		"S03","S04": return 1
 		"S05","S06","S06-exit": return 2
-		"S07","S08": return 3
+		"S07": return 3
+		"S08": return 4
 	return 0
 
 func airport() -> bool:
-	return not room.begins_with("S09")
+	return not room.begins_with("S09") and room != "maglev_cabin"
 
 func limit() -> float:
-	return 2538 if airport() else 618
+	return ROOMS.size()*640-22 if airport() else 618
 
 func scroll() -> float:
-	return clampf(roundf(feet.x)-275,0,1920) if airport() else 0
+	return clampf(roundf(feet.x)-275,0,(ROOMS.size()-1)*640) if airport() else 0
 
 var moving := false
 var elapsed := 0.0
@@ -64,13 +66,18 @@ func _draw() -> void:
 	var offset := scroll()
 	if airport():
 		var first := int(offset/640)
-		for i in range(first,mini(first+2,4)):
+		for i in range(first,mini(first+2,ROOMS.size())):
 			draw_set_transform(Vector2(i*640-offset,0))
 			_floor()
-			_terminal(ROOMS[i])
+			if ROOMS[i]=="S08":
+				_platform()
+			else:
+				_terminal(ROOMS[i])
 	else:
 		_floor()
-		if room=="S09-hotel":
+		if room=="maglev_cabin":
+			_cabin()
+		elif room=="S09-hotel":
 			_hotel()
 		else:
 			_terminal(room)
@@ -172,6 +179,33 @@ func _terminal(section: String) -> void:
 			prop(7,548,146,118)
 			person(3,0,363,183)
 			person(3,3,144,187,30)
+
+func _platform() -> void:
+	draw_rect(Rect2(0,28,640,165),NIGHT)
+	draw_rect(Rect2(216,54,424,128),Color("#bac5d1"))
+	draw_rect(Rect2(216,163,424,12),Color("#366986"))
+	draw_rect(Rect2(216,175,424,7),GOLD)
+	for index in CARRIAGE_DOORS.size():
+		var x: int = CARRIAGE_DOORS[index]
+		draw_rect(Rect2(x-24,84,48,92),NIGHT)
+		draw_rect(Rect2(x-20,89,19,77),Color("#657997"))
+		draw_rect(Rect2(x+1,89,19,77),Color("#657997"))
+		draw_rect(Rect2(x-17,96,13,34),Color("#365579"))
+		draw_rect(Rect2(x+4,96,13,34),Color("#365579"))
+		draw_string(ThemeDB.fallback_font,Vector2(x-12,77),["一","二","三"][index],HORIZONTAL_ALIGNMENT_CENTER,24,18,NIGHT)
+	draw_rect(Rect2(0,194,640,4),GOLD)
+	person(3,1,170,211)
+
+func _cabin() -> void:
+	draw_rect(Rect2(0,28,640,218),Color("#334969"))
+	for x in [40,228,416]:
+		draw_rect(Rect2(x,42,164,98),Color("#859ab5"))
+		_piece(Rect2(x+5,47,154,88),Rect2(200,50,1400,520),TRAIN)
+		for streak in range(4):
+			var drift := fposmod(streak*43-elapsed*260,140)
+			draw_rect(Rect2(x+8+drift,94+streak*10,8,1),Color("#efba76"))
+		prop(5,x+78,180,130)
+	person(3,3,320,211,32)
 
 func _train() -> void:
 	# Extend the skyline down to the viaduct, then move the train silhouette

@@ -24,6 +24,9 @@ var selected := 0
 var preview: TextureRect
 var name_input: LineEdit
 var at_platform := false
+enum MaglevPhase { TICKET, ATTENDANT, DOORS, CABIN }
+var maglev_phase := MaglevPhase.TICKET
+var attendant_voice: AudioStreamPlayer
 var stop := 0
 var card := 0
 var walking := false
@@ -256,6 +259,9 @@ func _enter() -> void:
 	book.remember(current.source)
 	card = 0
 	art.room = current.source
+	if current.source == "S08":
+		maglev_phase = MaglevPhase.TICKET
+		current.x = Art.zone(current.source)*640+96
 	if current.source == "S09-hotel":
 		art.feet = Vector2(52,250)
 		art.face = 3
@@ -284,6 +290,8 @@ func _menu() -> void:
 	get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn")
 
 func _near() -> bool:
+	if current.source == "S08" and maglev_phase == MaglevPhase.DOORS:
+		return _near_carriage() != 0
 	return art.feet.distance_to(Vector2(current.x,231)) < 65
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -307,9 +315,9 @@ func _process(delta: float) -> void:
 		art.ride += delta
 		if art.ride >= 6:
 			art.ride = -1
-			art.room = "S09-metro"
-			art.feet = Vector2(54,250)
-			_music("arrival")
+			art.room = "maglev_cabin"
+			art.feet = Vector2(266,209)
+			maglev_phase = MaglevPhase.CABIN
 			_question()
 		return
 	if not walking:
@@ -350,6 +358,8 @@ func _interact() -> void:
 		Sound.play("gate" if current.source in ["S06-exit","S08","S09-metro"] else "page")
 		if at_platform:
 			_board_metro()
+		elif current.source == "S08":
+			_maglev_interact()
 		elif current.source == "S05":
 			_pick_bag()
 		else:
@@ -509,18 +519,73 @@ func _next() -> void:
 	elif current.source=="S07" and card==2:
 		_fare()
 	elif current.source=="S08" and card==1:
-		_clear()
-		_music("maglev")
-		Sound.play("pass")
-		art.ride = 0
+		maglev_phase = MaglevPhase.ATTENDANT
+		current.x = Art.zone(current.source)*640+170
+		current.objective = "Show your ticket to the platform attendant"
+		_hud()
+	elif current.source=="S08" and card==2:
+		maglev_phase = MaglevPhase.DOORS
+		current.x = 0
+		current.objective = "Walk to the carriage on your ticket"
+		_hud()
 	elif card < current.cards.size():
 		_question()
 	else:
 		stop += 1
 		if stop < book.route.stops.size():
+			if maglev_phase == MaglevPhase.CABIN:
+				art.feet = Vector2(54,250)
+				_music("arrival")
+				maglev_phase = MaglevPhase.TICKET
 			_enter()
 		else:
 			_hotel()
+
+func _near_carriage() -> int:
+	for index in Art.CARRIAGE_DOORS.size():
+		if art.feet.distance_to(Vector2(Art.zone("S08")*640+Art.CARRIAGE_DOORS[index],231)) < 50:
+			return index+1
+	return 0
+
+func _maglev_interact() -> void:
+	match maglev_phase:
+		MaglevPhase.TICKET:
+			_clear()
+			_panel(Rect2(165,146,310,185))
+			_label("MAGLEV   /   PVG → LONGYANG ROAD",Rect2(170,154,300,26),13,MINT)
+			_label("二号车厢",Rect2(174,186,292,56),28,GOLD)
+			_label("Which carriage does this say?",Rect2(174,247,292,22),14)
+			_button("Put ticket away",Rect2(216,279,208,34),_question,true)
+		MaglevPhase.ATTENDANT:
+			_clear()
+			_panel(Rect2(53,235,534,102))
+			_label(current.cards[1][0],Rect2(66,240,510,48),15)
+			var gesture := TextureRect.new()
+			gesture.texture = preload("res://assets/art/props/two_fingers.png")
+			gesture.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			gesture.position = Vector2(91,246)
+			ui.add_child(gesture)
+			_button("Hear again",Rect2(248,294,133,34),_say_two)
+			_button("Learn word",Rect2(398,294,164,34),_teach.bind("二",current.cards[1][2]),true)
+			_say_two()
+		MaglevPhase.DOORS:
+			var carriage := _near_carriage()
+			if carriage == 2:
+				_clear()
+				_music("maglev")
+				Sound.play("pass")
+				art.ride = 0
+			elif carriage != 0:
+				_clear()
+				_frame("CHECK YOUR TICKET", "The door says %s. Your ticket says 二. Try another door." % ["一","二","三"][carriage-1])
+				_button("Back to platform",Rect2(206,288,228,35),_hud,true)
+
+func _say_two() -> void:
+	if not is_instance_valid(attendant_voice):
+		attendant_voice = AudioStreamPlayer.new()
+		attendant_voice.stream = load("res://assets/audio/voice/attendant_two.wav")
+		add_child(attendant_voice)
+	attendant_voice.play()
 
 func _board_metro() -> void:
 	_clear()
