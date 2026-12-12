@@ -83,7 +83,12 @@ func _continue() -> void:
 	next_button.disabled = true
 	var t := create_tween()
 	t.tween_property(fade, "modulate:a", 1.0, 0.4)
-	t.tween_callback(func(): if is_instance_valid(music): music.stop(); get_tree().change_scene_to_file(NEXT_SCENE))
+	t.tween_callback(_finish_transition)
+
+func _finish_transition() -> void:
+	if is_instance_valid(music):
+		music.stop()
+	get_tree().change_scene_to_file(NEXT_SCENE)
 
 func _style() -> StyleBoxFlat:
 	var s := StyleBoxFlat.new()
