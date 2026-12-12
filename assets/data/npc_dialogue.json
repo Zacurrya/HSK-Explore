@@ -1,0 +1,41 @@
+{
+  "dialogue_kinds": {
+    "fun_fact": "white",
+    "story": "orange",
+    "optional_learning": "blue"
+  },
+  "npcs": [
+    {
+      "id": "tea_keeper",
+      "name": "Mei",
+      "sprite": "res://assets/art/characters/npcs/tea_shopkeeper.png",
+      "line": "这条街有很多茶馆！",
+      "kind": "fun_fact",
+      "curriculum_scene_id": ""
+    },
+    {
+      "id": "airport_pilot",
+      "name": "Pilot Chen",
+      "sprite": "res://assets/art/characters/npcs/airport_pilot.png",
+      "line": "Ladies and gentlemen, welcome to Shanghai Pudong. Please remain seated until the seat-belt sign has been switched off.",
+      "kind": "story",
+      "curriculum_scene_id": "S01"
+    },
+    {
+      "id": "flight_attendant",
+      "name": "Lin",
+      "sprite": "res://assets/art/characters/npcs/flight_attendant.png",
+      "line": "Please take care when opening the overhead lockers. Enjoy your stay in Shanghai!",
+      "kind": "optional_learning",
+      "curriculum_scene_id": "S02"
+    },
+    {
+      "id": "taxi_driver",
+      "name": "Mr. Wang",
+      "sprite": "res://assets/art/characters/npcs/taxi_driver.png",
+      "line": "欢迎来到上海！",
+      "kind": "fun_fact",
+      "curriculum_scene_id": ""
+    }
+  ]
+}
