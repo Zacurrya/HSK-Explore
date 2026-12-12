@@ -1,6 +1,8 @@
 extends Node2D
 
 const PLAYER_SCRIPT = preload("res://scripts/player_controller.gd")
+const LESSON_SCENE = preload("res://scenes/ui/learning_room.tscn")
+const BAGGAGE_TILESET = preload("res://assets/tilesets/pudong_baggage_tileset.tres")
 const ATLAS_PATH := "res://assets/art/backgrounds/airport_baggage_tilesheet.png"
 const ARRIVAL_MUSIC := "res://assets/audio/music/music_arrival_loop.wav"
 const WORLD := Vector2(640, 360)
@@ -12,6 +14,7 @@ var bags: Array[Sprite2D] = []
 var status_label: Label
 var result_layer: CanvasLayer
 var result_panel: PanelContainer
+var learning_screen: Control
 var elapsed := 0.0
 var complete := false
 
@@ -31,12 +34,15 @@ void fragment() {
 
 func _ready() -> void:
 	atlas = load(ATLAS_PATH) as Texture2D
+	_create_floor_tilemap()
 	queue_redraw()
 	_add_terminal_details()
+	_create_baggage_carousel()
 	_create_player()
 	_create_hud()
 	_create_bags()
 	_create_result_modal()
+	_create_learning_layer()
 	_play_music()
 
 
@@ -50,48 +56,29 @@ func _process(delta: float) -> void:
 		bags[index].z_index = 2 if top_or_bottom else 0
 	if complete:
 		return
+	if learning_screen != null and learning_screen.visible:
+		return
 	if player.global_position.distance_to(bags[TARGET_INDEX].global_position) < 54.0:
 		status_label.text = "That is your orange suitcase. Press E to collect it."
 	else:
-		status_label.text = "Stage 2  ·  Find your orange suitcase on the carousel."
+		status_label.text = "Find your orange suitcase on the carousel."
 
 
 func _draw() -> void:
-	# Large stone floor tiles, with the palette sampled from the supplied airport atlas.
-	for y in range(0, int(WORLD.y), 32):
-		for x in range(0, int(WORLD.x), 32):
-			var tile_color := Color("#817e91") if (int(x / 32) + int(y / 32)) % 2 == 0 else Color("#77778a")
-			draw_rect(Rect2(x, y, 32, 32), tile_color)
-			draw_rect(Rect2(x, y, 32, 2), Color("#9b91a0"))
-	# Rear wall and airport windows.
-	draw_rect(Rect2(0, 0, WORLD.x, 70), Color("#353b54"))
+	# Upper airport wall. The floor itself is painted with the reusable TileSet.
+	draw_rect(Rect2(0, 0, WORLD.x, 72), Color("#353b54"))
 	draw_rect(Rect2(0, 68, WORLD.x, 8), Color("#d1a372"))
 	for x in range(16, 640, 80):
 		draw_rect(Rect2(x, 12, 68, 46), Color("#425b79"))
 		draw_rect(Rect2(x + 4, 16, 60, 38), Color("#8195a5"))
 		draw_rect(Rect2(x + 8, 20, 52, 30), Color("#6d88a0"))
-	# Modular baggage carousel made from hard-edged pixel bands.
-	draw_rect(Rect2(132, 94, 376, 164), Color("#30384e"))
-	draw_rect(Rect2(144, 106, 352, 140), Color("#d6b28b"))
-	draw_rect(Rect2(156, 118, 328, 116), Color("#495367"))
-	draw_rect(Rect2(176, 132, 288, 88), Color("#303747"))
-	draw_rect(Rect2(188, 144, 264, 64), Color("#687184"))
-	# Center island and modular belt markers.
-	draw_rect(Rect2(224, 156, 192, 40), Color("#565d70"))
-	for x in range(176, 464, 32):
-		draw_rect(Rect2(x, 126, 16, 4), Color("#f4c36e"))
-		draw_rect(Rect2(x, 222, 16, 4), Color("#f4c36e"))
-	# Walking lanes and queue markings.
+	# Small floor-edge markings frame the carousel area.
 	for x in range(32, 608, 48):
 		draw_rect(Rect2(x, 292, 24, 4), Color("#d6b783"))
-	# Doorway to the next airport concourse.
-	draw_rect(Rect2(552, 82, 64, 150), Color("#30394f"))
-	draw_rect(Rect2(560, 90, 48, 134), Color("#5c7890"))
-	draw_rect(Rect2(568, 98, 32, 118), Color("#91a1a4"))
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
-	if complete or not event is InputEventKey:
+	if (learning_screen != null and learning_screen.visible) or complete or not event is InputEventKey:
 		return
 	var key_event := event as InputEventKey
 	if not key_event.pressed or key_event.echo or not (key_event.keycode in [KEY_E, KEY_SPACE, KEY_ENTER]):
@@ -115,6 +102,43 @@ func _add_terminal_details() -> void:
 	_add_atlas_sprite(Rect2(20, 260, 280, 58), Vector2(118, 326), 0.42, key_material, 1)
 	_add_atlas_sprite(Rect2(980, 375, 116, 66), Vector2(566, 282), 0.48, key_material, 1)
 	_add_atlas_sprite(Rect2(978, 177, 58, 52), Vector2(50, 263), 0.62, key_material, 0)
+
+
+func _create_floor_tilemap() -> void:
+	var floor_layer := TileMapLayer.new()
+	floor_layer.tile_set = BAGGAGE_TILESET
+	floor_layer.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	floor_layer.z_index = -10
+	add_child(floor_layer)
+	for y in range(12):
+		for x in range(20):
+			var atlas_coords := Vector2i((x + y * 2) % 4, (x * 3 + y) % 3)
+			floor_layer.set_cell(Vector2i(x, y), 0, atlas_coords)
+
+
+func _create_baggage_carousel() -> void:
+	var shader := Shader.new()
+	shader.code = KEY_SHADER
+	var material := ShaderMaterial.new()
+	material.shader = shader
+	# The U-shaped belt is a modular sprite from the supplied baggage-claim atlas.
+	_add_atlas_sprite(Rect2(900, 46, 176, 124), Vector2(320, 174), 1.35, material, 1)
+
+
+func _create_learning_layer() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 2
+	add_child(layer)
+	learning_screen = LESSON_SCENE.instantiate()
+	learning_screen.curriculum_scene_id = "S05"
+	learning_screen.close_requested.connect(_close_learning)
+	layer.add_child(learning_screen)
+	player.set_physics_process(false)
+
+
+func _close_learning() -> void:
+	learning_screen.hide()
+	player.set_physics_process(true)
 
 
 func _create_bags() -> void:
@@ -167,7 +191,7 @@ func _create_hud() -> void:
 	panel.add_theme_stylebox_override("panel", _style(Color("#26354b"), Color("#e0b86c"), 3))
 	hud.add_child(panel)
 	var label := Label.new()
-	label.text = "STAGE 2  /  BAGGAGE CLAIM"
+	label.text = "FIND YOUR BAG"
 	label.add_theme_font_size_override("font_size", 14)
 	label.add_theme_color_override("font_color", Color("#fff0cb"))
 	panel.add_child(label)
@@ -218,7 +242,7 @@ func _create_result_modal() -> void:
 	next.custom_minimum_size = Vector2(138, 48)
 	next.add_theme_stylebox_override("normal", _style(Color("#f0ce83"), Color("#9e6d4b"), 2))
 	next.add_theme_color_override("font_color", Color("#202a42"))
-	next.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/world/china_exploration.tscn"))
+	next.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/transit/count_bags.tscn"))
 	row.add_child(next)
 	result_layer.hide()
 
