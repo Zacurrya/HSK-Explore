@@ -2,7 +2,7 @@ extends Node2D
 
 const WINDOW_VIEW := "res://assets/art/backgrounds/pudong_window_sunset.png"
 const ARRIVAL_MUSIC := "res://assets/audio/music/music_arrival_loop.wav"
-const LESSON_SCENE := preload("res://learning_room.tscn")
+const LESSON_SCENE := preload("res://scenes/ui/learning_room.tscn")
 
 var lesson: Control
 
@@ -35,4 +35,4 @@ func _ready() -> void:
 
 
 func _continue_to_city() -> void:
-	get_tree().change_scene_to_file("res://baggage_claim.tscn")
+	get_tree().change_scene_to_file("res://scenes/airport/baggage_claim.tscn")

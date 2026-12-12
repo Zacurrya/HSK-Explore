@@ -1,7 +1,7 @@
 extends Node2D
 
-const PLAYER_SCRIPT = preload("res://player_controller.gd")
-const LEARNING_SCENE = preload("res://learning_room.tscn")
+const PLAYER_SCRIPT = preload("res://scripts/player_controller.gd")
+const LEARNING_SCENE = preload("res://scenes/ui/learning_room.tscn")
 const ARRIVAL_MUSIC := "res://assets/audio/music/music_arrival_loop.wav"
 const NPC_POSITION := Vector2(488, 272)
 const WORLD_BOUNDS := Rect2(0, 0, 1280, 720)
@@ -16,7 +16,7 @@ var is_touch_device := false
 
 func _ready() -> void:
 	var map_art := Node2D.new()
-	map_art.set_script(load("res://china_map_art.gd"))
+	map_art.set_script(load("res://scripts/china_map_art.gd"))
 	add_child(map_art)
 	var obstacles: Array[Rect2] = map_art.call("obstacle_rects")
 	_create_building_collisions(obstacles)

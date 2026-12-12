@@ -1,6 +1,6 @@
 extends Node2D
 
-const PLAYER_SCRIPT = preload("res://player_controller.gd")
+const PLAYER_SCRIPT = preload("res://scripts/player_controller.gd")
 const ATLAS_PATH := "res://assets/art/backgrounds/airport_baggage_tilesheet.png"
 const ARRIVAL_MUSIC := "res://assets/audio/music/music_arrival_loop.wav"
 const WORLD := Vector2(640, 360)
@@ -218,7 +218,7 @@ func _create_result_modal() -> void:
 	next.custom_minimum_size = Vector2(138, 48)
 	next.add_theme_stylebox_override("normal", _style(Color("#f0ce83"), Color("#9e6d4b"), 2))
 	next.add_theme_color_override("font_color", Color("#202a42"))
-	next.pressed.connect(func(): get_tree().change_scene_to_file("res://china_exploration.tscn"))
+	next.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/world/china_exploration.tscn"))
 	row.add_child(next)
 	result_layer.hide()
 

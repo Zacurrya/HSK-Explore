@@ -5,7 +5,7 @@ const PLANE_PATH := "res://assets/art/vehicles/passenger_jet_pixel_transparent.p
 const SKYLINE_MUSIC := "res://assets/audio/music/music_skyline_loop.wav"
 const VIEW_SIZE := Vector2(640, 360)
 const INTRO_DURATION := 12.0
-const PLANE_SCALE := Vector2(0.32, 0.32)
+const PLANE_SCALE := Vector2(0.22, 0.22)
 
 var skyline: Texture2D
 var plane: Sprite2D
@@ -43,7 +43,7 @@ func _process(delta: float) -> void:
 	queue_redraw()
 	if flight_time >= INTRO_DURATION and not transitioning:
 		transitioning = true
-		get_tree().change_scene_to_file("res://arrival_window.tscn")
+		get_tree().change_scene_to_file("res://scenes/arrival/arrival_window.tscn")
 
 
 func _draw() -> void:

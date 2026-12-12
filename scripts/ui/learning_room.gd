@@ -22,7 +22,6 @@ var last_answer_correct := false
 var meaning_visible := false
 
 var card_panel: PanelContainer
-var card_type_label: Label
 var speaker_label: Label
 var hanzi_label: Label
 var pinyin_label: Label
@@ -96,7 +95,7 @@ func _build_modal() -> void:
 	bottom.anchor_top = 1.0
 	bottom.anchor_bottom = 1.0
 	bottom.offset_left = 0
-	bottom.offset_top = -214
+	bottom.offset_top = -196
 	bottom.offset_right = 0
 	bottom.offset_bottom = 0
 	bottom.add_theme_constant_override("margin_left", 0)
@@ -106,46 +105,30 @@ func _build_modal() -> void:
 	add_child(bottom)
 
 	card_panel = PanelContainer.new()
-	card_panel.custom_minimum_size = Vector2(0, 214)
+	card_panel.custom_minimum_size = Vector2(0, 196)
 	card_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	card_panel.add_theme_stylebox_override("panel", _panel_style(Color(0.10, 0.16, 0.23, 0.88), Color("#e0b86c")))
 	bottom.add_child(card_panel)
 
 	var margin := MarginContainer.new()
 	for side in ["left", "top", "right", "bottom"]:
-		margin.add_theme_constant_override("margin_" + side, 16)
+		margin.add_theme_constant_override("margin_" + side, 10)
 	card_panel.add_child(margin)
 
 	var body := VBoxContainer.new()
-	body.add_theme_constant_override("separation", 6)
+	body.add_theme_constant_override("separation", 4)
 	margin.add_child(body)
-
-	var top_line := HBoxContainer.new()
-	body.add_child(top_line)
-	card_type_label = _label("", 11, GOLD)
-	top_line.add_child(card_type_label)
-	var spacer := Control.new()
-	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	top_line.add_child(spacer)
-	var skip_button := Button.new()
-	skip_button.text = "SKIP  ×"
-	skip_button.focus_mode = Control.FOCUS_NONE
-	skip_button.add_theme_font_size_override("font_size", 10)
-	skip_button.add_theme_stylebox_override("normal", _flat_style(Color("#26354b"), Color("#728094"), 1, 0))
-	skip_button.add_theme_color_override("font_color", MUTED)
-	skip_button.pressed.connect(func(): close_requested.emit())
-	top_line.add_child(skip_button)
 
 	speaker_label = _label("", 11, TEAL)
 	body.add_child(speaker_label)
-	hanzi_label = _label("", 32, PAPER)
+	hanzi_label = _label("", 29, PAPER)
 	body.add_child(hanzi_label)
-	pinyin_label = _label("", 15, TEAL)
+	pinyin_label = _label("", 13, TEAL)
 	body.add_child(pinyin_label)
 	english_label = _label("", 13, PAPER)
 	english_label.hide()
 	body.add_child(english_label)
-	prompt_label = _label("", 13, MUTED)
+	prompt_label = _label("", 12, MUTED)
 	prompt_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	body.add_child(prompt_label)
 
@@ -154,10 +137,10 @@ func _build_modal() -> void:
 	body.add_child(answer_row)
 	for index in range(2):
 		var answer := Button.new()
-		answer.custom_minimum_size = Vector2(0, 42)
+		answer.custom_minimum_size = Vector2(0, 36)
 		answer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		answer.focus_mode = Control.FOCUS_NONE
-		answer.add_theme_font_size_override("font_size", 16)
+		answer.add_theme_font_size_override("font_size", 14)
 		answer.add_theme_stylebox_override("normal", _flat_style(Color("#e9dfc8"), Color("#8ea8a0"), 2, 0))
 		answer.add_theme_stylebox_override("hover", _flat_style(Color("#fff1d1"), Color("#d7b96e"), 2, 0))
 		answer.add_theme_color_override("font_color", INK)
@@ -165,7 +148,7 @@ func _build_modal() -> void:
 		answer_buttons.append(answer)
 		answer_row.add_child(answer)
 
-	feedback_label = _label("", 12, TEAL)
+	feedback_label = _label("", 11, TEAL)
 	feedback_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	body.add_child(feedback_label)
 
@@ -193,7 +176,7 @@ func _build_modal() -> void:
 	actions.add_child(retry_button)
 	primary_button = Button.new()
 	primary_button.text = "NEXT"
-	primary_button.custom_minimum_size = Vector2(132, 42)
+	primary_button.custom_minimum_size = Vector2(124, 36)
 	primary_button.focus_mode = Control.FOCUS_NONE
 	primary_button.add_theme_font_size_override("font_size", 11)
 	primary_button.add_theme_stylebox_override("normal", _flat_style(GOLD, Color("#9e6d4b"), 2, 0))
@@ -211,7 +194,6 @@ func _show_card() -> void:
 	reveal_button.text = "SHOW ENGLISH"
 	var step: Dictionary = flow[flow_index]
 	var card_type: String = step["type"]
-	card_type_label.text = card_type
 	speaker_label.show()
 	hanzi_label.show()
 	pinyin_label.show()
@@ -264,7 +246,7 @@ func _show_card() -> void:
 				feedback_label.text = "Exactly right. You used the line from the announcement."
 				feedback_label.add_theme_color_override("font_color", TEAL)
 			else:
-				feedback_label.text = "Let's say it together. Here's the line again; you can retry or continue."
+				feedback_label.text = "Let's say it together. Here's the line again; retry when you're ready."
 				feedback_label.add_theme_color_override("font_color", CORAL)
 				retry_button.show()
 			primary_button.text = step.get("next_label", "CONTINUE")
@@ -294,7 +276,7 @@ func _toggle_meaning() -> void:
 
 
 func _panel_style(background: Color, outline: Color) -> StyleBoxFlat:
-	return _flat_style(background, outline, 4, 0)
+	return _flat_style(background, outline, 2, 0)
 
 
 func _flat_style(background: Color, outline: Color, border: int, radius: int) -> StyleBoxFlat:
