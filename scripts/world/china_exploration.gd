@@ -46,9 +46,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	var key_event := event as InputEventKey
 	if not key_event.pressed or key_event.echo:
 		return
-	if learning_screen.visible and key_event.keycode == KEY_ESCAPE:
-		_close_learning()
-	elif not learning_screen.visible and key_event.keycode in [KEY_E, KEY_SPACE, KEY_ENTER, KEY_KP_ENTER]:
+	if not learning_screen.visible and key_event.keycode in [KEY_E, KEY_SPACE, KEY_ENTER, KEY_KP_ENTER]:
 		if player.global_position.distance_to(NPC_POSITION) < 64.0:
 			_open_learning()
 
