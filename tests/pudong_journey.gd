@@ -1,6 +1,7 @@
 extends SceneTree
 ## Run with an isolated XDG_DATA_HOME. This exercises the real save/reload path.
 var game
+const GRID = preload("res://assets/tilesets/terminal_grid.tres")
 var missed := false
 
 func _initialize() -> void:
@@ -27,6 +28,11 @@ func _run() -> void:
 		printerr("Use PUDONG_TEST=1 and a clean, isolated user data directory.")
 		quit(2)
 		return
+	var atlas = GRID.get_source(0)
+	assert(atlas.get_tiles_count()==6)
+	assert(atlas.get_tile_texture_region(Vector2i(0,3)).size==Vector2i(320,96))
+	var pixels = atlas.texture.get_image()
+	assert(pixels.get_pixel(0,96).a==0 and pixels.get_pixel(160,144).a==0)
 	change_scene_to_file("res://scenes/ui/main_menu.tscn")
 	await scene_changed
 	assert(current_scene.words.disabled)
@@ -43,11 +49,23 @@ func _run() -> void:
 		await process_frame
 	await scene_changed
 	game = current_scene
-	_press("Coral")
-	assert(game.art.avatar==1)
+	var custom := OS.get_environment("CUSTOM")=="1"
+	var expected := 3 if custom else 1
+	_press("Custom" if custom else "Coral")
+	_press("Start journey")
+	assert(not game.walking)
+	if custom:
+		for slot in 4:
+			game._cycle(slot,1)
+	game.name_input.text = "Lin"
+	_press("Start journey")
+	assert(game.art.avatar==expected)
 	_key(KEY_V)
 	_press("Review next")
-	game._typed("zhongguo")
+	assert(root.gui_get_focus_owner() is LineEdit)
+	root.gui_get_focus_owner().text = "zhongguo"
+	_key(KEY_ENTER)
+	await process_frame
 	_press("Back")
 	assert(game.book.records["中国"].level==1)
 	assert(game.book.matches("水","shui") and game.book.matches("水","shuǐ"))
@@ -66,9 +84,9 @@ func _run() -> void:
 			current_scene._start(true)
 			await scene_changed
 			game = current_scene
-			assert(game.stop==index and game.art.avatar==1)
+			assert(game.stop==index and game.art.avatar==expected)
 		game.destination = Vector2(game.current.x,234)
-		for frame in range(320):
+		for frame in range(600):
 			game._process(1.0/60)
 			if game._near():
 				break
@@ -78,8 +96,14 @@ func _run() -> void:
 		if index==4:
 			_press("")
 			game.ui.get_child(-1).pressed.emit()
+		var before: Vector2 = game.art.feet
 		while game.stop==index:
 			if index==9 and game.card==3:
+				assert(game.walking and game.at_platform)
+				game.destination = Vector2(548,234)
+				for frame in 150:
+					game._process(1.0/60)
+				_key(KEY_E)
 				_press("Get off at East Nanjing Road")
 				continue
 			if game.art.ride>=0:
@@ -106,8 +130,13 @@ func _run() -> void:
 			if wrong:
 				_press("Continue")
 			await process_frame
+		if index < 8:
+			assert(game.art.feet == before)
 	var saved = preload("res://scripts/airport/word_book.gd").new()
-	assert(saved.records.size()==17 and saved.avatar==1)
+	assert(saved.player_name == "Lin")
+	if custom:
+		assert(saved.look==[2,1,1,1])
+	assert(saved.records.size()==17 and saved.avatar==expected)
 	assert(saved.records["水"].hits==2 and saved.records["水"].places.size()==2)
 	assert(saved.records["水"].due>Time.get_unix_time_from_system())
 	assert(saved.status("谢谢").begins_with("Familiar"))
@@ -116,9 +145,10 @@ func _run() -> void:
 	current_scene._start(true)
 	await scene_changed
 	game = current_scene
+	var texture = game.art.traveller.get_image().get_data()
 	_press("Explore")
 	await scene_changed
-	assert(current_scene.player.get_node("Sprite2D").frame==4)
+	assert(current_scene.player.get_node("Sprite2D").texture.get_image().get_data()==texture)
 	_key(KEY_V)
 	assert(current_scene.book_open)
 	current_scene.queue_free()

@@ -2,6 +2,7 @@ extends Node2D
 
 const PEOPLE := preload("res://assets/art/characters/pudong_people.png")
 const KIT := preload("res://assets/art/props/pudong_interior.png")
+const GRID := preload("res://assets/art/props/terminal_grid.png")
 const HALL := preload("res://assets/art/backgrounds/airport_baggage_tilesheet.png")
 const WINDOW := preload("res://assets/art/backgrounds/pudong_window_sunset.png")
 const TRAIN := preload("res://assets/art/backgrounds/shanghai_maglev_night.png")
@@ -12,6 +13,26 @@ var room := ""
 var feet := Vector2(52, 250)
 var face := 0
 var avatar := 0
+var traveller: Texture2D
+var step_time := 0.0
+const ROOMS := ["S02","S03","S05","S07"]
+
+static func zone(source: String) -> int:
+	match source:
+		"S03","S04": return 1
+		"S05","S06","S06-exit": return 2
+		"S07","S08": return 3
+	return 0
+
+func airport() -> bool:
+	return not room.begins_with("S09")
+
+func limit() -> float:
+	return 2538 if airport() else 618
+
+func scroll() -> float:
+	return clampf(roundf(feet.x)-275,0,1920) if airport() else 0
+
 var moving := false
 var elapsed := 0.0
 var marker := 0.0
@@ -20,6 +41,7 @@ var picked := false
 
 func _process(delta: float) -> void:
 	elapsed += delta
+	step_time = step_time + delta if moving else 0.0
 	queue_redraw()
 
 func _piece(rect: Rect2, source: Rect2, sheet: Texture2D = HALL) -> void:
@@ -39,34 +61,56 @@ func _draw() -> void:
 	if ride >= 0:
 		_train()
 		return
-	for x in range(20):
-		for y in range(4,12):
-			var tile := 76 if (x+y)%5 else 18
-			_piece(Rect2(x*32,y*32,32,32), Rect2(tile,104,54,54))
-	draw_rect(Rect2(0,128,640,232), Color("#20254140"))
-	for x in range(20):
-		_piece(Rect2(x*32,285,32,16), Rect2(134,166,51,15))
-	if room == "S09-hotel":
-		draw_rect(Rect2(0,0,640,145), NIGHT)
-		_piece(Rect2(0,10,218,135),Rect2(352,384,384,288),CITY)
-		_piece(Rect2(210,14,151,144),Rect2(1056,0,352,352),CITY)
-		_piece(Rect2(385,0,195,198),Rect2(0,32,320,320),CITY)
-		_piece(Rect2(60,128,139,64),Rect2(1056,832,352,160),CITY)
-		person(3,1,377,194)
+	var offset := scroll()
+	if airport():
+		var first := int(offset/640)
+		for i in range(first,mini(first+2,4)):
+			draw_set_transform(Vector2(i*640-offset,0))
+			_floor()
+			_terminal(ROOMS[i])
 	else:
-		_terminal()
-	var bob := 2 if moving and sin(elapsed*18)>0 else 0
-	person(avatar,face,roundf(feet.x),roundf(feet.y)-bob,40)
+		_floor()
+		if room=="S09-hotel":
+			_hotel()
+		else:
+			_terminal(room)
+	draw_set_transform(Vector2(-offset,0))
+	var ground := feet.round()
+	draw_rect(Rect2(ground.x-13,ground.y-3,26,5),Color("#39283969"))
+	if traveller:
+		var phase := int(step_time*10)%4
+		_piece(Rect2(ground-Vector2(20,60),Vector2(40,60)),Rect2(face*64,phase*96,64,96),traveller)
 	if picked:
-		prop(10,feet.x-20,feet.y-15,32)
+		prop(10,ground.x-20,ground.y-15,32)
 	if marker > 0:
-		var p := Vector2(marker, 206+sin(elapsed*4)*3)
-		draw_circle(p,10,NIGHT)
-		draw_colored_polygon(PackedVector2Array([p+Vector2(-6,-3),p+Vector2(6,-3),p+Vector2(0,5)]),GOLD)
+		var x := clampf(marker,offset+18,offset+622)
+		var p := Vector2(x,206+sin(elapsed*4)*3)
+		draw_circle(p,9,NIGHT)
+		var arrow := PackedVector2Array([Vector2(-5,-3),Vector2(5,-3),Vector2(0,4)])
+		var angle := signf(x-marker)*PI/2
+		for i in 3:
+			arrow[i] = p + arrow[i].rotated(angle)
+		draw_colored_polygon(arrow,GOLD)
 
-func _terminal() -> void:
+func _floor() -> void:
+	for x in 20:
+		for y in range(4,11):
+			var tile := 352 if (x+y)%5 else 384
+			_piece(Rect2(x*32,y*32,32,32),Rect2(tile,96,32,32),GRID)
+		_piece(Rect2(x*32,288,32,32),Rect2(416,96,32,32),GRID)
+	draw_rect(Rect2(0,128,640,232),Color("#20254140"))
+
+func _hotel() -> void:
+	draw_rect(Rect2(0,0,640,145), NIGHT)
+	_piece(Rect2(0,10,218,135),Rect2(352,384,384,288),CITY)
+	_piece(Rect2(210,14,151,144),Rect2(1056,0,352,352),CITY)
+	_piece(Rect2(385,0,195,198),Rect2(0,32,320,320),CITY)
+	_piece(Rect2(60,128,139,64),Rect2(1056,832,352,160),CITY)
+	person(3,1,377,194)
+
+func _terminal(section: String) -> void:
 	draw_rect(Rect2(0,0,640,138),NIGHT)
-	if room == "S09-metro":
+	if section == "S09-metro":
 		for i in range(10):
 			_piece(Rect2(i*64,60,64,78),Rect2(1202,466,56,94))
 		for x in [92,300,447]:
@@ -74,11 +118,11 @@ func _terminal() -> void:
 		_piece(Rect2(176,66,98,48),Rect2(791,259,196,95))
 		draw_rect(Rect2(0,132,640,5),Color("#4ca87b"))
 	else:
-		_piece(Rect2(0,26,640,106),Rect2(252,474,583,96))
+		_piece(Rect2(0,32,640,96),Rect2(0,0,640,96),GRID)
 	for x in [0,608]:
-		_piece(Rect2(x,29,32,126),Rect2(597,48,51,166))
+		_piece(Rect2(x,32,32,128),Rect2(320,96,32,128),GRID)
 		prop(11,x+16,156,47)
-	match room:
+	match section:
 		"S02", "S02-water":
 			prop(5,85,159,101)
 			person(3,1,154,193)
@@ -97,20 +141,29 @@ func _terminal() -> void:
 			person(3,2,300,185)
 			prop(9,325,169,36)
 		"S05","S06","S06-exit":
-			_piece(Rect2(30,48,144,45),Rect2(1343,487,163,54))
-			_piece(Rect2(156,104,150,95),Rect2(899,46,166,150))
-			_piece(Rect2(306,104,94,95),Rect2(1088,46,59,150))
-			_piece(Rect2(400,104,54,95),Rect2(1248,46,57,150))
+			draw_rect(Rect2(46,45,140,33),GOLD)
+			draw_rect(Rect2(47,46,138,31),NIGHT)
+			draw_string(ThemeDB.fallback_font,Vector2(47,66),"行李提取   ·   3",HORIZONTAL_ALIGNMENT_CENTER,138,14,GOLD)
+			_piece(Rect2(128,96,320,96),Rect2(0,96,320,96),GRID)
 			for i in range(3):
 				if picked and i==2:
 					continue
-				var phase := elapsed*0.8+i*TAU/3
-				prop(8+i,305+126*cos(phase),135+29*sin(phase),43)
+				var t := fposmod(elapsed*76+i*222,666)
+				var point := Vector2.ZERO
+				var half := t >= 333
+				t = fmod(t,333)
+				if t<248:
+					point = Vector2(164+t,111)
+				else:
+					point = Vector2(412,138)+Vector2.UP.rotated((t-248)*PI/85)*27
+				if half:
+					point = Vector2(576,276)-point
+				prop(8+i,point.x,point.y-12,39)
 			prop(6,568,137,129)
 			person(3,2,469,191)
 			person(3,3,495,195,30)
 		_:
-			var metro := room == "S09-metro"
+			var metro := section == "S09-metro"
 			draw_rect(Rect2(0,36,640,25),Color("#167351") if metro else NIGHT)
 			var line := "2    LONGYANG RD    →    EAST NANJING RD" if metro else "MAGLEV    →    LONGYANG ROAD"
 			draw_string(ThemeDB.fallback_font,Vector2(0,54),line,HORIZONTAL_ALIGNMENT_CENTER,640,14,GOLD)

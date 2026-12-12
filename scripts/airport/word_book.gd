@@ -6,6 +6,8 @@ var words := {}
 var records := {}
 var route: Dictionary
 var avatar := 0
+var player_name := ""
+var look := [1,0,0,0]
 var file := ConfigFile.new()
 
 func _init() -> void:
@@ -17,11 +19,15 @@ func _init() -> void:
 	words.merge(route.supplement, true)
 	if file.load(SAVE) == OK:
 		records = file.get_value("book", "words", {})
-		avatar = clampi(file.get_value("book", "avatar", 0), 0, 2)
+		avatar = clampi(file.get_value("book", "avatar", 0), 0, 3)
+		player_name = file.get_value("book","name","")
+		look = file.get_value("book","look",look)
 
 func save() -> void:
 	file.set_value("book", "words", records)
 	file.set_value("book", "avatar", avatar)
+	file.set_value("book","name",player_name)
+	file.set_value("book","look",look)
 	if file.save(SAVE) != OK:
 		push_warning("Could not save vocabulary progress.")
 

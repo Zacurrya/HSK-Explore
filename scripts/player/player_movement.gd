@@ -28,10 +28,13 @@ func _physics_process(delta: float) -> void:
 		var facing := 0 if direction.y>0 else 2
 		if absf(direction.x)>absf(direction.y):
 			facing = 1 if direction.x<0 else 3
-		_sprite.frame = (_sprite.frame / 4) * 4 + facing
+		_sprite.frame = facing
 	velocity = direction * walk_speed
 	move_and_slide()
 	if velocity.length_squared() > 1.0:
 		_step_clock += delta * step_bob_rate
-	if _sprite != null:
+	if _sprite is Sprite2D and _sprite.vframes==4 and _sprite.hframes==4:
+		var phase := int(_step_clock*10.0/step_bob_rate)%4 if velocity.length_squared()>1 else 0
+		_sprite.frame = phase*4 + _sprite.frame%4
+	elif _sprite != null:
 		_sprite.position.y = -step_bob_height if velocity.length_squared() > 1.0 and int(_step_clock) % 2 == 0 else 0.0

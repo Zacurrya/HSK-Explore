@@ -10,6 +10,20 @@ var art := Art.new()
 var book := Book.new()
 var ui := Control.new()
 var music := AudioStreamPlayer.new()
+const Traveller := preload("res://scripts/player/traveller.gd")
+const COLORS := [
+	["Porcelain","Peach","Honey","Amber","Umber","Espresso"],
+	["Brown","Teal","Green","Blue","Hazel"],
+	[],
+	["Black","Chestnut","Copper","Blond","Silver","Violet"]
+]
+const OPTIONS := [Traveller.SKINS, Traveller.EYES, Traveller.STYLES, Traveller.HAIR]
+var draft: Array = book.look.duplicate()
+var draft_name: String = book.player_name
+var selected := 0
+var preview: TextureRect
+var name_input: LineEdit
+var at_platform := false
 var stop := 0
 var card := 0
 var walking := false
@@ -49,6 +63,8 @@ func _ready() -> void:
 	if resume and book.checkpoint() >= 0:
 		stop = book.checkpoint()
 		art.avatar = book.avatar
+		art.traveller = Traveller.sheet(book.avatar,book.look)
+		art.feet.x = Art.zone(book.route.stops[stop].source)*640+52
 		art.picked = stop >= book.route.stops.find_custom(func(s): return s.source == "S06-exit")
 		_enter()
 		if book.file.get_value("book","checked_in",false):
@@ -105,7 +121,7 @@ func _button(value: String, rect: Rect2, handler: Callable, focus := false) -> B
 	button.text = value
 	button.position = rect.position
 	button.size = rect.size
-	button.add_theme_font_size_override("font_size",14)
+	button.add_theme_font_size_override("font_size",12 if rect.size.y<33 else 14)
 	for state in ["normal","hover","pressed","focus"]:
 		var style := StyleBoxFlat.new()
 		style.bg_color = Color("#283e60") if state=="normal" else Color("#405c7d")
@@ -125,35 +141,122 @@ func _button(value: String, rect: Rect2, handler: Callable, focus := false) -> B
 
 func _select() -> void:
 	_clear()
-	_panel(Rect2(50,166,540,182))
-	_label("PUDONG    /    Choose your traveller",Rect2(60,173,520,26),17,GOLD)
-	for i in range(3):
-		var button := _button(["Indigo","Coral","Sunflower"][i],Rect2(79+i*165,207,151,128),_choose.bind(i),i==book.avatar)
-		button.add_theme_constant_override("v_separation",2)
+	_panel(Rect2(60,171,520,175))
+	_label("Choose your traveller",Rect2(66,176,508,26),16,GOLD)
+	for i in 4:
+		var b := _button(["Indigo","Coral","Sunflower","Custom"][i],Rect2(76+i*123,210,117,123),_edit.bind(i),i==book.avatar)
 		var icon := AtlasTexture.new()
 		icon.atlas = Art.PEOPLE
-		icon.region = Rect2(0,i*192,128,192)
-		button.icon = icon
-		button.expand_icon = true
-		button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		button.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
+		icon.region = Rect2(0,(i%3)*192,128,192)
+		b.icon = icon
+		b.expand_icon = true
+		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		b.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
+		if i==3:
+			var shader := Shader.new()
+			shader.code = "shader_type canvas_item; void fragment(){float gray=dot(COLOR.rgb,vec3(.3,.6,.1));COLOR.rgb=vec3(gray);}"
+			var mat := ShaderMaterial.new()
+			mat.shader = shader
+			b.material = mat
+			var badge := Label.new()
+			badge.text = "?"
+			badge.position = Vector2(47,18)
+			badge.add_theme_font_size_override("font_size",33)
+			badge.add_theme_constant_override("outline_size",6)
+			badge.add_theme_color_override("font_outline_color",INK)
+			badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			b.add_child(badge)
+
+func _edit(index: int) -> void:
+	_clear()
+	selected = index
+	_panel(Rect2(62,42,516,290))
+	_label("Custom traveller" if index==3 else "Traveller details",Rect2(77,52,486,28),17,GOLD)
+	preview = TextureRect.new()
+	preview.position = Vector2(90,91)
+	preview.size = Vector2(112,168)
+	preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	ui.add_child(preview)
+	_label("Your name",Rect2(218,89,100,28),13,MINT)
+	name_input = LineEdit.new()
+	name_input.position = Vector2(326,87)
+	name_input.size = Vector2(217,32)
+	name_input.max_length = 16
+	name_input.placeholder_text = "Enter a name"
+	name_input.text = draft_name
+	name_input.text_changed.connect(func(value): draft_name = value)
+	name_input.text_submitted.connect(func(_value): _confirm())
+	ui.add_child(name_input)
+	if index==3:
+		for i in 4:
+			var y := 129+i*36
+			_label(["Skin","Eyes","Hair style","Hair colour"][i],Rect2(218,y,100,29),13,MINT)
+			_button("‹",Rect2(326,y,36,29),_cycle.bind(i,-1))
+			_button("›",Rect2(507,y,36,29),_cycle.bind(i,1))
+			var value := Label.new()
+			value.name = "Option"+str(i)
+			value.position = Vector2(363,y)
+			value.size = Vector2(143,29)
+			value.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			value.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			value.add_theme_font_size_override("font_size",14)
+			ui.add_child(value)
+	else:
+		_label("This is the name you’ll use in Shanghai.",Rect2(233,140,310,70),14)
+	_button("Back",Rect2(94,280,105,34),_select)
+	_button("Start journey",Rect2(326,280,217,34),_confirm,true)
+	_refresh_preview()
+	name_input.grab_focus()
+	name_input.select_all()
+
+func _cycle(slot: int, amount: int) -> void:
+	draft[slot] = posmod(draft[slot]+amount,OPTIONS[slot].size())
+	_refresh_preview()
+
+func _refresh_preview() -> void:
+	var icon := AtlasTexture.new()
+	icon.atlas = Traveller.sheet(selected,draft)
+	icon.region = Rect2(0,0,64,96)
+	preview.texture = icon
+	if selected!=3:
+		return
+	for i in 4:
+		var label := ui.get_node("Option"+str(i)) as Label
+		var option: String = OPTIONS[i][draft[i]]
+		if i==2:
+			label.text = option
+		else:
+			label.text = "●  "+COLORS[i][draft[i]]
+			label.add_theme_color_override("font_color",Color(option).lightened(.23))
+			label.add_theme_constant_override("outline_size",2)
+			label.add_theme_color_override("font_outline_color",Color("#060b13"))
+
+func _confirm() -> void:
+	draft_name = name_input.text.strip_edges()
+	if draft_name.is_empty():
+		name_input.clear()
+		name_input.placeholder_text = "Please enter your name"
+		name_input.grab_focus()
+		return
+	book.player_name = draft_name
+	book.look = draft.duplicate()
+	_choose(selected)
 
 func _choose(index: int) -> void:
 	book.avatar = index
-	book.save()
 	art.avatar = index
+	art.traveller = Traveller.sheet(index,book.look)
 	book.file.set_value("book","checked_in",false)
 	Sound.play("page")
 	_enter()
 
 func _enter() -> void:
-	current = book.route.stops[stop]
+	current = book.route.stops[stop].duplicate()
+	current.x += Art.zone(current.source)*640
 	book.remember(current.source)
-	if current.source=="S06-exit":
-		art.feet.x = minf(art.feet.x,475)
 	card = 0
 	art.room = current.source
-	if current.source in ["S03","S05","S07","S09-metro","S09-hotel"]:
+	if current.source == "S09-hotel":
 		art.feet = Vector2(52,250)
 		art.face = 3
 	if current.source == "S06-exit":
@@ -167,14 +270,14 @@ func _hud() -> void:
 	_clear()
 	walking = true
 	art.marker = current.x
-	_panel(Rect2(0,0,640,34))
-	_button("Menu",Rect2(3,1,75,32),_menu)
-	_label(current.room,Rect2(80,0,421,34),14,GOLD)
-	words_button = _button("Words  ·  %d due" % book.due().size(),Rect2(503,1,134,32),_book)
-	_panel(Rect2(0,310,640,50))
-	_label(current.objective,Rect2(4,312,490,23),14)
-	_label("Arrows or tap to move   ·   E to interact   ·   V for words",Rect2(4,335,490,20),11,MINT)
-	action = _button("Interact",Rect2(500,315,132,40),_interact)
+	_panel(Rect2(0,0,640,28))
+	_button("Menu",Rect2(3,1,61,26),_menu)
+	_label(current.room,Rect2(69,0,438,28),12,GOLD)
+	words_button = _button("Words  ·  %d due" % book.due().size(),Rect2(513,1,124,26),_book)
+	_panel(Rect2(0,322,640,38))
+	_label(current.objective,Rect2(4,323,509,19),13)
+	_label("Arrows or tap to move   ·   E to interact   ·   V for words",Rect2(4,341,509,17),10,MINT)
+	action = _button("Interact",Rect2(518,326,112,30),_interact)
 	action.disabled = not _near()
 
 func _menu() -> void:
@@ -193,17 +296,19 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_V:
 		_book()
 	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		var point := get_local_mouse_position()
+		var point := get_local_mouse_position()+Vector2(art.scroll(),0)
 		if absf(point.x-current.x)<56 and point.y<254:
 			destination = Vector2(current.x,234)
 		else:
-			destination = point.clamp(Vector2(22,213),Vector2(618,304))
+			destination = point.clamp(Vector2(22,213),Vector2(art.limit(),313))
 
 func _process(delta: float) -> void:
 	if art.ride >= 0:
 		art.ride += delta
 		if art.ride >= 6:
 			art.ride = -1
+			art.room = "S09-metro"
+			art.feet = Vector2(54,250)
 			_music("arrival")
 			_question()
 		return
@@ -232,9 +337,9 @@ func _process(delta: float) -> void:
 		else:
 			art.face = 0 if direction.y>0 else 2
 	var velocity := direction.limit_length()*146
-	if current.source.begins_with("S02") and Rect2(218,226,204,42).has_point(art.feet):
+	if art.airport() and Rect2(218,226,204,42).has_point(art.feet):
 		velocity.x += 100
-	art.feet = (art.feet + velocity*delta).clamp(Vector2(22,213),Vector2(618,304))
+	art.feet = (art.feet + velocity*delta).clamp(Vector2(22,213),Vector2(art.limit(),313))
 	action.disabled = not _near()
 	if get_viewport().gui_get_focus_owner() != null:
 		get_viewport().gui_get_focus_owner().release_focus()
@@ -243,7 +348,9 @@ func _interact() -> void:
 	if walking and _near():
 		art.face = 2
 		Sound.play("gate" if current.source in ["S06-exit","S08","S09-metro"] else "page")
-		if current.source == "S05":
+		if at_platform:
+			_board_metro()
+		elif current.source == "S05":
 			_pick_bag()
 		else:
 			_question()
@@ -253,7 +360,7 @@ func _pick_bag(retry := false) -> void:
 	_frame(current.room, "Your tag has a yellow stripe. Look again." if retry else "Your luggage tag is yellow. Which bag is yours?")
 	for i in range(3):
 		var handler := _question if i==2 else _pick_bag.bind(true)
-		var button := _button("",Rect2(101+i*151,239,135,94),handler,i==0)
+		var button := _button("",Rect2(118+i*141,239,122,83),handler,i==0)
 		var icon := AtlasTexture.new()
 		icon.atlas = Art.KIT
 		icon.region = Rect2(i*256,512,256,256)
@@ -269,7 +376,8 @@ func _fare(retry := false) -> void:
 
 func _question() -> void:
 	_clear()
-	var line: Array = current.cards[card]
+	var line: Array = current.cards[card].duplicate()
+	line[0] = line[0].replace("{name}",book.player_name if book.player_name else "traveller")
 	if line[1] == "water":
 		_frame("DRINKING WATER", "Which would you like? Both taps work.")
 		_button("热水   rè shuǐ",Rect2(122,285,185,42),_drink.bind("热水   ·   Hot water"),true)
@@ -289,7 +397,7 @@ func _drink(value: String) -> void:
 	_button("To passport control",Rect2(196,287,248,42),_next,true)
 
 func _frame(title: String, body: String) -> void:
-	_panel(Rect2(42,154,556,194))
+	_panel(Rect2(53,160,534,177))
 	var header := title
 	if not book_only and not review_active and stop < book.route.stops.size() and card < current.cards.size():
 		header += "     ·     %d / %d" % [card+1,current.cards.size()]
@@ -314,15 +422,15 @@ func _recall(word: String, prompt: String, done: Callable) -> void:
 	_frame("YOUR TURN    ·    Say it first",prompt)
 	_label(book.words[word][1],Rect2(55,238,530,40),19,GOLD)
 	var field := LineEdit.new()
-	field.placeholder_text = "Type Chinese or pinyin"
+	field.placeholder_text = "Chinese or pinyin  ·  Enter to submit"
 	field.position = Vector2(65,288)
-	field.size = Vector2(190,40)
+	field.size = Vector2(282,34)
 	field.max_length = 30
 	field.add_theme_font_size_override("font_size",14)
 	field.text_submitted.connect(_typed)
 	ui.add_child(field)
-	_button("Check",Rect2(263,288,106,40),func(): _typed(field.text))
-	_button("Show choices",Rect2(377,288,197,40),_choices,true)
+	field.grab_focus()
+	_button("Show choices",Rect2(361,288,166,34),_choices)
 
 func _typed(value: String) -> void:
 	if value.strip_edges().is_empty():
@@ -340,7 +448,7 @@ func _choices() -> void:
 	options.shuffle()
 	for i in range(options.size()):
 		var w: String = options[i]
-		_button(w+"   "+book.words[w][0],Rect2(59+176*i,255,169,59),_grade.bind(w),i==0)
+		_button(w+"   "+book.words[w][0],Rect2(65+172*i,258,164,44),_grade.bind(w),i==0)
 
 func _grade(chosen: String) -> void:
 	_clear()
@@ -383,10 +491,10 @@ func _success(word: String) -> void:
 func _next() -> void:
 	card += 1
 	if current.source=="S09-metro" and card == current.cards.size():
-		_clear()
-		_frame("LINE 2    /    WESTBOUND", "Longyang Road  →  Century Park  →  Shanghai Science and Technology Museum  →  Century Avenue")
-		_label("Dongchang Road  →  Lujiazui  →  East Nanjing Road",Rect2(54,242,532,40),14,GOLD)
-		_button("Get off at East Nanjing Road",Rect2(156,289,328,40),_arrive,true)
+		at_platform = true
+		current.x = 548
+		current.objective = "Walk to the Line 2 gates to board"
+		_hud()
 	elif current.source=="S07" and card==2:
 		_fare()
 	elif current.source=="S08" and card==1:
@@ -403,7 +511,14 @@ func _next() -> void:
 		else:
 			_hotel()
 
+func _board_metro() -> void:
+	_clear()
+	_frame("LINE 2    /    WESTBOUND", "Longyang Road  →  Century Park  →  Shanghai Science and Technology Museum  →  Century Avenue")
+	_label("Dongchang Road  →  Lujiazui  →  East Nanjing Road",Rect2(54,242,532,40),14,GOLD)
+	_button("Get off at East Nanjing Road",Rect2(156,289,328,40),_arrive,true)
+
 func _arrive() -> void:
+	at_platform = false
 	stop += 1
 	_enter()
 
@@ -412,7 +527,7 @@ func _hotel() -> void:
 	book.save()
 	_clear()
 	_button("Menu",Rect2(8,8,78,33),_menu)
-	_frame("CHECKED IN   /   SHANGHAI","Your key is waiting at reception. Ready for a walk down Tea Lane?")
+	_frame("CHECKED IN   /   SHANGHAI","Welcome, %s! Your key is at reception. Ready for a walk down Tea Lane?" % (book.player_name if book.player_name else "traveller"))
 	_button("Word book",Rect2(114,280,194,44),_book,true)
 	_button("Explore",Rect2(332,280,194,44),_explore)
 

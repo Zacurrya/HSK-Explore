@@ -9,3 +9,6 @@ Before making design, art, writing, or implementation decisions for this game, r
 - Keep objectives, language and curriculum references in assets/data. Introduce at most three new target words in a stop, then reuse them in later situations. Separate regional context from universal claims. Give players a chance to produce an answer before revealing choices.
 - Keep reviews optional. An introduction is not a successful recall. Grade the first attempt once, give the correction with tones and meaning, and continue after a miss. Preserve user://pudong_words.cfg across sessions.
 - Test with a fresh save separate from the player’s data. On Linux run `PUDONG_TEST=1 XDG_DATA_HOME=$(mktemp -d) godot --headless --script tests/pudong_journey.gd`. Also inspect new modal layouts on a rendered display.
+- Keep airport movement continuous across adjacent sections. Do not move the player on lesson completion. Use native grid regions with transparency around irregular fixtures.
+- All travellers can be named. Use the shared traveller renderer for gameplay and previews. Leave recall fields focused for immediate typing and submit on Enter. Keep choices optional.
+- Also run the journey test with `CUSTOM=1` and a separate fresh save to exercise customisation.

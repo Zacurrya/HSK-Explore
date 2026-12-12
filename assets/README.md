@@ -40,3 +40,9 @@ Use descriptive lowercase names with underscores. Keep the original source art a
 - The menu and hotel share the original 24-second instrumental loop `audio/music/river_lights.wav`. The flight is silent. Terminal and Maglev sequences retain their own music.
 - `audio/sfx/` contains short synthesized cues for the cabin chime, water pour, ticket reader, passing train, advancing dialogue and correct recall. The Sound autoload saves the mute setting in `user://sound.cfg`.
 - Continue resumes the current stop. Replay starts the flight again and preserves vocabulary history. Choosing a traveller starts a new route checkpoint.
+
+## Terminal and travellers
+
+- `art/props/terminal_grid.png` is drawn at native resolution. Its TileSet in `tilesets/terminal_grid.tres` defines a 20×3 window strip, a transparent 10×3 carousel, a 1×4 post, and three floor tiles on a 32 px grid.
+- `scripts/player/traveller.gd` constructs a 4×4 atlas for the selected traveller from the character sheet. Columns represent facing, rows represent stride. Custom travellers share a fixed jacket. The word book stores the name and palette selections, so old preset saves still work.
+- Airport stop coordinates in `data/pudong.json` are local to each 640 px section. Convert to world coordinates once in Journey. Keep the HUD in screen coordinates and account for camera offset on taps.

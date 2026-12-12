@@ -167,12 +167,13 @@ func _create_player() -> void:
 	player.position = Vector2(520, 344)
 	var sprite := Sprite2D.new()
 	sprite.name = "Sprite2D"
-	sprite.texture = preload("res://assets/art/characters/pudong_people.png")
+	var profile := preload("res://scripts/airport/word_book.gd").new()
+	sprite.texture = preload("res://scripts/player/traveller.gd").sheet(profile.avatar,profile.look)
 	sprite.hframes = 4
 	sprite.vframes = 4
-	sprite.frame = preload("res://scripts/airport/word_book.gd").new().avatar * 4
-	sprite.scale = Vector2.ONE * 0.25
-	sprite.offset.y = -85
+	sprite.frame = 0
+	sprite.scale = Vector2.ONE * 0.5
+	sprite.offset.y = -43
 	player.add_child(sprite)
 	var collision := CollisionShape2D.new()
 	var circle := CircleShape2D.new()
