@@ -1,5 +1,5 @@
 extends Node2D
-## First playable airport arrival area: short polite greeting recall, then direction word.
+## First playable airport arrival area: polite recall, then the attendant points out the bags.
 const PLAYER_SCRIPT = preload("res://scripts/player_controller.gd")
 const DESK_TILES = preload("res://assets/tilesets/airport_arrival_tileset.tres")
 const ATLAS = preload("res://assets/tilesets/airport_arrival_tilesheet.png")
@@ -45,12 +45,11 @@ func _create_world() -> void:
 		for x in range(20): floor.set_cell(Vector2i(x,y),0,Vector2i(0,0))
 	add_child(floor)
 	queue_redraw()
-	# Local visual assets use atlas pieces at multiples of 32 pixels.
-	_add_prop(Rect2(0,64,32,32),Vector2(320,150),2.0) # info desk counter
-	_add_prop(Rect2(96,64,32,32),Vector2(320,87),1.0) # information sign
-	_add_prop(Rect2(32,96,32,32),Vector2(560,150),1.5) # exit door
-	_add_prop(Rect2(64,64,32,32),Vector2(72,150),1.5) # plant
-	_add_prop(Rect2(32,128,32,32),Vector2(474,90),1.5) # direction sign
+	_add_prop(Rect2(0,64,32,32),Vector2(320,150),2.0)
+	_add_prop(Rect2(96,64,32,32),Vector2(320,87),1.0)
+	_add_prop(Rect2(32,96,32,32),Vector2(560,150),1.5)
+	_add_prop(Rect2(64,64,32,32),Vector2(72,150),1.5)
+	_add_prop(Rect2(32,128,32,32),Vector2(474,90),1.5)
 
 func _draw() -> void:
 	draw_rect(Rect2(0,0,640,68),Color("#35445a"))
@@ -93,12 +92,12 @@ func _create_hud() -> void:
 func _create_lesson() -> void:
 	var layer := CanvasLayer.new(); layer.layer=3; add_child(layer)
 	var shade := ColorRect.new(); shade.color=Color(0,0,0,0.35); shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); layer.add_child(shade)
-	lesson=PanelContainer.new(); lesson.anchor_left=0.13; lesson.anchor_right=0.87; lesson.anchor_top=0.22; lesson.anchor_bottom=0.78
+	lesson=PanelContainer.new(); lesson.anchor_left=0.13; lesson.anchor_right=0.87; lesson.anchor_top=0.16; lesson.anchor_bottom=0.84
 	lesson.add_theme_stylebox_override("panel",_panel_style()); layer.add_child(lesson)
 	var margin := MarginContainer.new()
 	for side in ["left","right","top","bottom"]: margin.add_theme_constant_override("margin_"+side,12)
 	lesson.add_child(margin)
-	var body := VBoxContainer.new(); body.add_theme_constant_override("separation",7); margin.add_child(body)
+	var body := VBoxContainer.new(); body.add_theme_constant_override("separation",6); margin.add_child(body)
 	var speaker := Label.new(); speaker.text="INFORMATION DESK"; speaker.add_theme_font_size_override("font_size",10); speaker.add_theme_color_override("font_color",Color("#e0b86c")); body.add_child(speaker)
 	prompt=Label.new(); prompt.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART; prompt.add_theme_font_size_override("font_size",14); prompt.add_theme_color_override("font_color",Color("#fff2d3")); body.add_child(prompt)
 	options=VBoxContainer.new(); options.add_theme_constant_override("separation",5); body.add_child(options)
@@ -107,20 +106,40 @@ func _create_lesson() -> void:
 func _update_prompt() -> void:
 	for n in options.get_children(): n.queue_free()
 	if step==0:
-		prompt.text="The attendant looks up with a friendly smile.\n\n‘Hello! How can I help?’\n\nHow would you greet her politely?"
+		prompt.text="The attendant looks up with a friendly smile.\n\n‘您好！’\n\nHow would you greet her politely?"
+		_add_translation("Literal: you (polite) + good","Natural: Hello! (polite)")
 		_add_answer("Nín hǎo  ·  您好",func(): _correct("您好", "Good! 您好 is the polite form of hello."))
 		_add_answer("Xièxie  ·  谢谢",func(): _wrong("That's ‘thank you’. Try the polite greeting."))
 		_add_answer("Zàijiàn  ·  再见",func(): _wrong("That means goodbye. Try the polite greeting."))
 	elif step==1:
-		prompt.text="She checks your details and smiles.\n\n‘All right, your baggage is through that door.’\n\nBefore you go, what would you say to thank her?"
+		prompt.text="She checks the direction on the airport map and smiles.\n\n‘谢谢！’\n\nWhat would you say to thank her?"
+		_add_translation("Literal: thank + thank","Natural: Thank you!")
 		_add_answer("Xièxie  ·  谢谢",func(): _correct("谢谢", "Exactly — 谢谢 means thank you."))
 		_add_answer("Nín hǎo  ·  您好",func(): _wrong("That's the polite hello. What do you say to thank someone?"))
 		_add_answer("Bù kèqi  ·  不客气",func(): _wrong("That means ‘you're welcome’. Choose the phrase for thanking her."))
 	else:
-		prompt.text="She points towards the door on your right.\n\n‘在那儿。’\n\nNàr means ‘there’. The door is over there."
-		var line := Label.new(); line.text="Nàr  ·  那儿  ·  there"; line.add_theme_font_size_override("font_size",22); line.add_theme_color_override("font_color",Color("#f0ce83")); options.add_child(line)
-		var hanzi := Label.new(); hanzi.text="在那儿。  Zài nàr.  — Over there."; hanzi.add_theme_font_size_override("font_size",13); hanzi.add_theme_color_override("font_color",Color("#fff2d3")); options.add_child(hanzi)
+		prompt.text="She points towards the door on your right.\n\n‘在那儿。’"
+		_add_translation("Literal: be at + there","Natural: It's over there.")
+		var line := Label.new(); line.text="Zài nàr  ·  在那儿"; line.add_theme_font_size_override("font_size",18); line.add_theme_color_override("font_color",Color("#f0ce83")); options.add_child(line)
 		_add_answer("Got it — head to the door →",func(): _finish_lesson())
+
+func _add_translation(literal: String, natural: String) -> void:
+	var card := PanelContainer.new()
+	card.add_theme_stylebox_override("panel",_translation_style())
+	var stack := VBoxContainer.new()
+	stack.add_theme_constant_override("separation",2)
+	card.add_child(stack)
+	var literal_label := Label.new()
+	literal_label.text = literal
+	literal_label.add_theme_font_size_override("font_size",11)
+	literal_label.add_theme_color_override("font_color",Color("#c9d4de"))
+	stack.add_child(literal_label)
+	var natural_label := Label.new()
+	natural_label.text = natural
+	natural_label.add_theme_font_size_override("font_size",12)
+	natural_label.add_theme_color_override("font_color",Color("#f0ce83"))
+	stack.add_child(natural_label)
+	options.add_child(card)
 
 func _add_answer(text_value: String, callback: Callable) -> void:
 	var b := Button.new(); b.text=text_value; b.custom_minimum_size.y=34; b.add_theme_font_size_override("font_size",12)
@@ -138,7 +157,6 @@ func _wrong(message: String) -> void:
 func _finish_lesson() -> void:
 	lesson.hide(); locked=false; player.set_physics_process(true)
 	status.text="那儿  (nàr) — there. The baggage-claim door is on the right."
-	# Exit proximity now opens the baggage room.
 
 func _physics_process(_delta: float) -> void:
 	if step < 2 or lesson.visible: return
@@ -149,3 +167,5 @@ func _panel_style() -> StyleBoxFlat:
 	var s:=StyleBoxFlat.new(); s.bg_color=Color(0.10,0.16,0.23,0.97); s.border_color=Color("#e0b86c"); s.set_border_width_all(2); return s
 func _button_style() -> StyleBoxFlat:
 	var s:=StyleBoxFlat.new(); s.bg_color=Color("#f0ce83"); s.border_color=Color("#9e6d4b"); s.set_border_width_all(2); return s
+func _translation_style() -> StyleBoxFlat:
+	var s:=StyleBoxFlat.new(); s.bg_color=Color(0.17,0.23,0.31,0.96); s.border_color=Color("#617d94"); s.set_border_width_all(1); return s

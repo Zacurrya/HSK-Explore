@@ -1,27 +1,38 @@
 extends Node2D
-## Quiet arrival-window scene. The announcement is incidental, not a language lesson.
+## Quiet arrival-window scene. Missing optional art/audio must never block progression.
 const WINDOW_VIEW := "res://assets/art/backgrounds/pudong_window_sunset.png"
 const ARRIVAL_MUSIC := "res://assets/audio/music/music_arrival_loop.wav"
+const CHARACTER_SHEET := "res://assets/art/characters/traveller_character_sheet.png"
 const NEXT_SCENE := "res://scenes/ui/character_customisation.tscn"
 var music: AudioStreamPlayer
 var fade: ColorRect
 var next_button: Button
 
 func _ready() -> void:
-	var view := TextureRect.new()
-	view.texture = load(WINDOW_VIEW) as Texture2D
-	view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	view.stretch_mode = TextureRect.STRETCH_SCALE
-	view.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	view.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(view)
+	if ResourceLoader.exists(WINDOW_VIEW):
+		var view := TextureRect.new()
+		view.texture = load(WINDOW_VIEW) as Texture2D
+		view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		view.stretch_mode = TextureRect.STRETCH_SCALE
+		view.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		view.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		add_child(view)
+	else:
+		var fallback := ColorRect.new()
+		fallback.color = Color("#26374f")
+		fallback.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		add_child(fallback)
+		push_warning("Arrival window background missing; using fallback. Expected: " + WINDOW_VIEW)
+	if not ResourceLoader.exists(CHARACTER_SHEET):
+		push_warning("Traveller sprite sheet missing. Character customisation will use its built-in fallback.")
 	music = AudioStreamPlayer.new()
-	music.stream = load(ARRIVAL_MUSIC) as AudioStream
-	music.volume_db = -12.0
-	music.finished.connect(func(): music.play())
-	add_child(music)
-	music.play()
+	if ResourceLoader.exists(ARRIVAL_MUSIC):
+		music.stream = load(ARRIVAL_MUSIC) as AudioStream
+		music.volume_db = -12.0
+		music.finished.connect(func(): music.play())
+		add_child(music)
+		music.play()
 	var hud := CanvasLayer.new()
 	hud.layer = 2
 	add_child(hud)
@@ -69,9 +80,10 @@ func _ready() -> void:
 	create_tween().tween_property(fade, "modulate:a", 0.0, 0.55)
 
 func _continue() -> void:
+	next_button.disabled = true
 	var t := create_tween()
 	t.tween_property(fade, "modulate:a", 1.0, 0.4)
-	t.tween_callback(func(): music.stop(); get_tree().change_scene_to_file(NEXT_SCENE))
+	t.tween_callback(func(): if is_instance_valid(music): music.stop(); get_tree().change_scene_to_file(NEXT_SCENE))
 
 func _style() -> StyleBoxFlat:
 	var s := StyleBoxFlat.new()

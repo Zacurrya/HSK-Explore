@@ -1,5 +1,5 @@
 extends Node2D
-## Baggage hall after the information desk. Uses a 32 px atlas and an active recall gate.
+## Baggage hall after the information desk; reinforces location words with both translations.
 const PLAYER_SCRIPT=preload("res://scripts/player_controller.gd")
 const FLOOR_TILESET=preload("res://assets/tilesets/airport_arrival_tileset.tres")
 const SHEET=preload("res://assets/tilesets/airport_arrival_tilesheet.png")
@@ -22,8 +22,7 @@ func _process(delta:float) -> void:
 		var phase=elapsed*0.35+float(i)*TAU/float(bags.size())
 		bags[i].position=Vector2(150.0+fposmod(phase*55.0,340.0),150.0 if sin(phase)>0 else 218.0)
 		bags[i].z_index=2 if sin(phase)>0 else 0
-	if complete:return
-	if lesson.visible:return
+	if complete or lesson.visible:return
 	status.text="Find your orange suitcase on the carousel. Walk with WASD / arrows; press E near a bag." if asked else "The attendant pointed you here. Press E to review ‘there’ before collecting your bag."
 
 func _draw() -> void:
@@ -41,10 +40,9 @@ func _sprite(region:Rect2,pos:Vector2,scale_value:float,z:int=0)->Sprite2D:
 	var s:=Sprite2D.new(); s.texture=SHEET; s.region_enabled=true; s.region_rect=region; s.position=pos; s.scale=Vector2.ONE*scale_value; s.texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST; s.z_index=z; add_child(s); return s
 
 func _create_props() -> void:
-	_sprite(Rect2(160,64,32,32),Vector2(320,182),2.0,1) # carousel
+	_sprite(Rect2(160,64,32,32),Vector2(320,182),2.0,1)
 	_sprite(Rect2(192,64,32,32),Vector2(70,280),1.2,1)
 	_sprite(Rect2(224,64,32,32),Vector2(576,280),1.0,1)
-	# bilingual baggage sign above carousel
 	var label:=Label.new(); label.text="行李提取  ·  BAGGAGE CLAIM"; label.position=Vector2(230,82); label.add_theme_font_size_override("font_size",12); label.add_theme_color_override("font_color",Color("#fff2d3")); add_child(label)
 
 func _create_player() -> void:
@@ -58,14 +56,16 @@ func _create_hud() -> void:
 
 func _create_recall() -> void:
 	var layer:=CanvasLayer.new(); layer.layer=3; add_child(layer)
-	lesson=PanelContainer.new(); lesson.anchor_left=.24; lesson.anchor_right=.76; lesson.anchor_top=.29; lesson.anchor_bottom=.71; lesson.add_theme_stylebox_override("panel",_panel_style()); layer.add_child(lesson)
-	var body:=VBoxContainer.new(); lesson.add_child(body)
+	lesson=PanelContainer.new(); lesson.anchor_left=.24; lesson.anchor_right=.76; lesson.anchor_top=.24; lesson.anchor_bottom=.76; lesson.add_theme_stylebox_override("panel",_panel_style()); layer.add_child(lesson)
+	var body:=VBoxContainer.new(); body.add_theme_constant_override("separation",6); lesson.add_child(body)
 	var q:=Label.new(); q.text="Quick check\n\nThe attendant pointed towards the door and said 那儿 (nàr). What does 那儿 mean?"; q.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART; q.add_theme_font_size_override("font_size",14); q.add_theme_color_override("font_color",Color("#fff2d3")); body.add_child(q)
+	var literal:=Label.new(); literal.text="Literal: that place"; literal.add_theme_font_size_override("font_size",11); literal.add_theme_color_override("font_color",Color("#c9d4de")); body.add_child(literal)
+	var inferred:=Label.new(); inferred.text="Natural: there"; inferred.add_theme_font_size_override("font_size",12); inferred.add_theme_color_override("font_color",Color("#f0ce83")); body.add_child(inferred)
 	for choice in [{"text":"There","correct":true},{"text":"Here","correct":false},{"text":"Thank you","correct":false}]:
 		var b:=Button.new(); b.text=choice.text; b.pressed.connect(func():
 			if choice.correct:
 				asked=true; lesson.hide()
-			else: q.text="Not quite. 那儿 (nàr) means ‘there’ — the place someone is pointing to. Try again."
+			else: q.text="Not quite. 那儿 (nàr) literally means ‘that place’; in natural English, ‘there’. Try again."
 		); body.add_child(b)
 
 func _create_bags() -> void:
@@ -91,6 +91,7 @@ func _show_complete() -> void:
 	var next:=Button.new(); next.text="CONTINUE"; next.pressed.connect(func():get_tree().change_scene_to_file("res://scenes/transit/count_bags.tscn")); body.add_child(next)
 
 func _play_music()->void:
+	if not ResourceLoader.exists(ARRIVAL_MUSIC): return
 	var m:=AudioStreamPlayer.new(); m.stream=load(ARRIVAL_MUSIC); m.volume_db=-12; m.finished.connect(func():m.play()); add_child(m); m.play()
 func _panel_style()->StyleBoxFlat:
 	var s:=StyleBoxFlat.new(); s.bg_color=Color(.10,.16,.23,.97); s.border_color=Color("#e0b86c"); s.set_border_width_all(2); return s
