@@ -17,6 +17,7 @@ var talk_button: Button
 var touch_talk_button: Button
 var interaction: Node
 var nearby_dialogue: Dictionary = {}
+var book_open := false
 var is_touch_device := false
 
 
@@ -32,7 +33,7 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	if is_instance_valid(learning_screen) and learning_screen.visible:
+	if book_open or (is_instance_valid(learning_screen) and learning_screen.visible):
 		return
 	if nearby_dialogue.is_empty():
 		status_label.text = "WASD / arrows to explore   •   Walk near people to discover conversations"
@@ -164,6 +165,15 @@ func _create_player() -> void:
 	player.name = "Player"
 	player.set_script(PLAYER_SCRIPT)
 	player.position = Vector2(520, 344)
+	var sprite := Sprite2D.new()
+	sprite.name = "Sprite2D"
+	sprite.texture = preload("res://assets/art/characters/pudong_people.png")
+	sprite.hframes = 4
+	sprite.vframes = 4
+	sprite.frame = preload("res://scripts/airport/word_book.gd").new().avatar * 4
+	sprite.scale = Vector2.ONE * 0.25
+	sprite.offset.y = -85
+	player.add_child(sprite)
 	var collision := CollisionShape2D.new()
 	var circle := CircleShape2D.new()
 	circle.radius = 7
@@ -185,6 +195,12 @@ func _create_hud() -> void:
 	var overlay := Control.new()
 	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	layer.add_child(overlay)
+	var words := Button.new()
+	words.text = "Words   V"
+	words.position = Vector2(514,12)
+	words.custom_minimum_size = Vector2(110,38)
+	words.pressed.connect(_open_book)
+	overlay.add_child(words)
 	var title_panel := PanelContainer.new()
 	title_panel.position = Vector2(12, 12)
 	title_panel.custom_minimum_size = Vector2(240, 60)
@@ -241,7 +257,7 @@ func _create_hud() -> void:
 
 
 func _talk_to_nearest() -> void:
-	if interaction != null:
+	if not book_open and interaction != null:
 		interaction.call("interact")
 
 
@@ -327,3 +343,26 @@ func _hud_label(text: String, size: int, color: Color) -> Label:
 	label.add_theme_font_size_override("font_size", size)
 	label.add_theme_color_override("font_color", color)
 	return label
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event.pressed and not event.echo and event.keycode == KEY_V:
+		_open_book()
+
+func _open_book() -> void:
+	if book_open or (is_instance_valid(learning_screen) and learning_screen.visible):
+		return
+	book_open = true
+	player.set_physics_process(false)
+	interaction.set_process_unhandled_key_input(false)
+	var layer := CanvasLayer.new()
+	layer.layer = 8
+	add_child(layer)
+	var book := preload("res://scripts/airport/journey.gd").new()
+	book.book_only = true
+	book.book_closed.connect(func():
+		layer.queue_free()
+		book_open = false
+		player.set_physics_process(true)
+		interaction.set_process_unhandled_key_input(true)
+	)
+	layer.add_child(book)

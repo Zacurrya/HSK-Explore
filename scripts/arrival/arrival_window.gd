@@ -4,7 +4,7 @@ extends Node2D
 
 const WINDOW_VIEW := "res://assets/art/backgrounds/pudong_window_sunset.png"
 const ARRIVAL_MUSIC := "res://assets/audio/music/music_arrival_loop.wav"
-const NEXT_SCENE := "res://scenes/airport/exit_aircraft.tscn"
+const NEXT_SCENE := "res://scenes/airport/journey.tscn"
 
 var page := 0
 var music: AudioStreamPlayer
@@ -115,6 +115,7 @@ func _ready() -> void:
 	next_button.add_theme_stylebox_override("normal", _button_style())
 	next_button.add_theme_color_override("font_color", Color("#202a42"))
 	next_button.pressed.connect(_next_page)
+	next_button.grab_focus.call_deferred()
 	row.add_child(next_button)
 
 	fade = ColorRect.new()
@@ -139,10 +140,13 @@ func _show_page() -> void:
 
 
 func _next_page() -> void:
+	if next_button.disabled:
+		return
 	if page < LESSON_PAGES.size() - 1:
 		page += 1
 		_show_page()
 		return
+	next_button.disabled = true
 	var tween := create_tween()
 	tween.tween_property(fade, "modulate:a", 1.0, 0.45)
 	tween.tween_callback(func():

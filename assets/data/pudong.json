@@ -1,0 +1,94 @@
+{
+  "supplement": {
+    "水": ["shuǐ", "water"],
+    "热": ["rè", "hot"],
+    "冷": ["lěng", "cold"],
+    "地铁": ["dìtiě", "metro"]
+  },
+  "stops": [
+    {
+      "source":"S02", "room":"GATE  •  PUDONG", "objective":"Say hello to the flight attendant", "x":154,
+      "cards":[
+        ["The cabin door opens. The attendant greets you.", "你好", "Greet her back."],
+        ["She hands you a forgotten boarding pass. Keep it for the train.", "谢谢", "Thank the attendant."]
+      ]
+    },
+    {
+      "source":"S02-water", "room":"GATE  •  PUDONG", "objective":"You’re thirsty. Ride the walkway to the dispenser", "x":548,
+      "cards":[
+        ["Your bottle is empty. A drop marks the drinking station.", "水", "What goes in the bottle?"],
+        ["Many people in China enjoy hot water. The red tap dispenses it.", "热", "Which word marks the hot tap?"],
+        ["The blue tap is for cold water.", "冷", "Which word marks the cold tap?"],
+        ["Choose a drink", "water", "Hot or cold?"]
+      ]
+    },
+    {
+      "source":"S03", "room":"PASSPORT CONTROL", "objective":"Show your passport to the officer", "x":176,
+      "cards":[
+        ["The officer greets you. Reply before showing your passport.", "", "你好"],
+        ["你叫什么名字？   Nǐ jiào shénme míngzi?\nWhat’s your name? Point to it on your passport.", "名字", "What did the officer ask for?"],
+        ["The officer checks where you landed. Recall the captain’s words.", "", "中国"]
+      ]
+    },
+    {
+      "source":"S04", "room":"INFORMATION", "objective":"Ask at the information desk about your bag", "x":475,
+      "cards":[
+        ["You show your luggage tag. The clerk points to the bag icon.", "包", "Name the item on your tag."],
+        ["包在哪儿？   Bāo zài nǎr?\nWhere’s the bag?", "哪儿", "Ask about a location."],
+        ["Carousel 3, straight ahead. Thank the clerk.", "", "谢谢"]
+      ]
+    },
+    {
+      "source":"S05", "room":"BAGGAGE RECLAIM  •  3", "objective":"Find your yellow suitcase on the belt", "x":320,
+      "cards":[
+        ["A passenger points to your yellow case. What is it?", "", "包"],
+        ["The child points to your bottle. What’s inside?", "", "水"]
+      ]
+    },
+    {
+      "source":"S06", "room":"BAGGAGE RECLAIM  •  3", "objective":"Help the family count the bags", "x":472,
+      "cards":[
+        ["There is one blue bag on the belt.", "一", "How many blue bags?"],
+        ["Count all the bags on the belt, including yours.", "三", "How many bags altogether?"]
+      ]
+    },
+    {
+      "source":"S06-exit", "room":"ARRIVALS", "objective":"Take your bag through the arrivals doors", "x":568,
+      "cards":[
+        ["A traveller wants hot water. Point to the right tap label.", "", "热"],
+        ["Her daughter wants the other tap. Which label means cold?", "", "冷"]
+      ]
+    },
+    {
+      "source":"S07", "room":"PUDONG  •  RAIL LINK", "objective":"Follow the Maglev sign to the ticket machine", "x":445,
+      "cards":[
+        ["The machine shows a train ticket. Keep your boarding pass ready.", "票", "What are you buying?"],
+        ["One passenger, one ticket. Select the quantity.", "", "一"],
+        ["The seller slides your ticket through the slot.", "", "谢谢"]
+      ]
+    },
+    {
+      "source":"S08", "room":"MAGLEV  •  LONGYANG ROAD", "objective":"Board the Maglev at the gates", "x":565,
+      "cards":[
+        ["Touch your ticket to the reader.", "", "票"],
+        ["真快！   Zhēn kuài!\nThe child watches the passing lights. So fast!", "快", "How is the train moving?"]
+      ]
+    },
+    {
+      "source":"S09-metro", "room":"LONGYANG ROAD  •  LINE 2", "objective":"Transfer to Line 2 for East Nanjing Road", "x":264,
+      "cards":[
+        ["The Maglev ends here. Follow the green Line 2 signs.", "地铁", "Which kind of train do you need?"],
+        ["You need a separate fare for Line 2. What do you buy?", "", "票"],
+        ["去饭店。   Qù fàndiàn.\nYou’re going to your hotel. Here 饭店 means hotel.", "饭店", "Tell the clerk your destination."]
+      ]
+    },
+    {
+      "source":"S09-hotel", "room":"EAST NANJING ROAD  •  HOTEL", "objective":"Walk to the hotel entrance", "x":484,
+      "cards":[
+        ["You step out of the metro. Match the building to your booking.", "", "饭店"],
+        ["The receptionist greets you. Say hello.", "", "你好"],
+        ["The receptionist offers a drink. Ask for water.", "", "水"]
+      ]
+    }
+  ]
+}

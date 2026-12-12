@@ -17,13 +17,18 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	var direction := Input.get_vector("move_left", "move_right", "move_up", "move_down")
+	var direction := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
 	# Keep the original keyboard controls working even before InputMap actions
 	# have been configured in the editor.
 	if direction == Vector2.ZERO:
 		direction.x = float(Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT)) - float(Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT))
 		direction.y = float(Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN)) - float(Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP))
 	direction = (direction + touch_direction).limit_length(1.0)
+	if direction != Vector2.ZERO and _sprite is Sprite2D and _sprite.hframes == 4:
+		var facing := 0 if direction.y>0 else 2
+		if absf(direction.x)>absf(direction.y):
+			facing = 1 if direction.x<0 else 3
+		_sprite.frame = (_sprite.frame / 4) * 4 + facing
 	velocity = direction * walk_speed
 	move_and_slide()
 	if velocity.length_squared() > 1.0:

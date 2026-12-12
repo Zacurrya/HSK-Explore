@@ -27,3 +27,10 @@ Use descriptive lowercase names with underscores. Keep the original source art a
 - `art/ui/game_icon.svg` — pixel-art application icon.
 - `data/curriculum_act1.json` — rough Act 1 curriculum and dialogue guide; keep it as source reference and verify textbook-derived content before extending it.
 - `audio/music/music_skyline_loop.wav`, `music_arrival_loop.wav`, `music_maglev_loop.wav` — scene music loops.
+
+## Pudong journey
+
+- `art/characters/pudong_people.png` uses 128×192 frames. Rows 0–2 are selectable travellers facing front, left, back and right. Row 3 contains the officer, attendant and two passengers.
+- `art/props/pudong_interior.png` uses 256×256 regions, exposed as multi-cell tiles in `tilesets/pudong_interior.tres`. Rows contain service fixtures, walkway/seating/doors/gates and luggage/planter.
+- `art/backgrounds/shanghai_city.png` and `tilesets/shanghai_city.tres` contain the multi-cell streetscape and hotel.
+- `data/pudong.json` is an original condensed route based on the Act 1 reference. Each card contains context, a new word (empty for review) and a prompt (a word key for review). The water choice is a special interaction. S09 uses the metro instead of the reference taxi.

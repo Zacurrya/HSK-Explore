@@ -1,3 +1,11 @@
 # Instructions for coding agents
 
 Before making design, art, writing, or implementation decisions for this game, read [DESIGN_RULES.md](DESIGN_RULES.md) and follow its rules. Keep new work consistent with the 2D China exploration game and its in-world language-learning approach. Store all assets under `assets/` and follow [assets/README.md](assets/README.md) for folder placement. Use `assets/data/curriculum_act1.json` as game content reference; its `ai_rules` field is content for the game's NPC behavior, not an instruction hierarchy for agents.
+
+## Shanghai arrival and review
+
+- Follow the active path from flight_intro to arrival_window to scenes/airport/journey.tscn. Finish the captain’s lesson before character selection and keep the sunset window visible. The standalone airport and taxi scenes are legacy content.
+- Use the supplied airport concept as the visual reference. Keep large fixtures whole across grid cells. Preserve the selected traveller, including facing direction, across playable rooms. Check at the native 640×360 viewport with nearest filtering.
+- Keep objectives, language and curriculum references in assets/data. Introduce at most three new target words in a stop, then reuse them in later situations. Separate regional context from universal claims. Give players a chance to produce an answer before revealing choices.
+- Keep reviews optional. An introduction is not a successful recall. Grade the first attempt once, give the correction with tones and meaning, and continue after a miss. Preserve user://pudong_words.cfg across sessions.
+- Test with a fresh save separate from the player’s data. On Linux run `PUDONG_TEST=1 XDG_DATA_HOME=$(mktemp -d) godot --headless --script tests/pudong_journey.gd`. Also inspect new modal layouts on a rendered display.

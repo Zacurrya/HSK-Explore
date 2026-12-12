@@ -1,0 +1,70 @@
+extends RefCounted
+## Introductions never count as successful recalls. Only the first attempt counts.
+const SAVE := "user://pudong_words.cfg"
+const INTERVALS := [600, 86400, 259200, 604800, 1209600, 2592000]
+var words := {}
+var records := {}
+var route: Dictionary
+var avatar := 0
+var file := ConfigFile.new()
+
+func _init() -> void:
+	route = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/pudong.json"))
+	var act: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/curriculum_act1.json"))
+	for scene in act.scenes:
+		for item in scene.new_words:
+			words[item.word] = [item.pinyin, item.meaning]
+	words.merge(route.supplement, true)
+	if file.load(SAVE) == OK:
+		records = file.get_value("book", "words", {})
+		avatar = clampi(file.get_value("book", "avatar", 0), 0, 2)
+
+func save() -> void:
+	file.set_value("book", "words", records)
+	file.set_value("book", "avatar", avatar)
+	if file.save(SAVE) != OK:
+		push_warning("Could not save vocabulary progress.")
+
+func learn(word: String) -> void:
+	if not records.has(word):
+		records[word] = {"level":0, "due":0, "hits":0, "places":[]}
+		save()
+
+func grade(word: String, correct: bool, place: String) -> void:
+	var entry: Dictionary = records[word]
+	if correct:
+		entry.hits += 1
+		if not entry.places.has(place):
+			entry.places.append(place)
+		entry.level = mini(entry.level + 1, INTERVALS.size())
+	else:
+		entry.level = 0
+	entry.due = Time.get_unix_time_from_system() + (INTERVALS[entry.level - 1] if correct else 60)
+	save()
+
+func due() -> Array:
+	var result := records.keys().filter(func(w): return records[w].due <= Time.get_unix_time_from_system())
+	result.sort_custom(func(a,b): return records[a].due < records[b].due)
+	return result
+
+func status(word: String) -> String:
+	var entry: Dictionary = records[word]
+	var seconds := float(entry.due) - Time.get_unix_time_from_system()
+	var stage := "Learning"
+	if entry.level >= 3 and entry.places.size() >= 2:
+		stage = "Familiar"
+	var when := "Due now"
+	if seconds > 0:
+		when = "%dm" % ceili(seconds / 60) if seconds < 86400 else "%dd" % ceili(seconds / 86400)
+	return "%s   ·   %s" % [stage, when]
+
+func matches(word: String, typed: String) -> bool:
+	var value := typed.strip_edges().to_lower().replace(" ", "")
+	if value == word:
+		return true
+	var expected: String = words[word][0].to_lower().replace(" ", "")
+	for group in ["aāáǎà","eēéěè","iīíǐì","oōóǒò","uūúǔù","üǖǘǚǜ"]:
+		for accent in group:
+			expected = expected.replace(accent,group[0])
+			value = value.replace(accent,group[0])
+	return value == expected

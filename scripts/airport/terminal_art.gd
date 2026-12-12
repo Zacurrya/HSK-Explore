@@ -1,0 +1,151 @@
+extends Node2D
+
+const PEOPLE := preload("res://assets/art/characters/pudong_people.png")
+const KIT := preload("res://assets/art/props/pudong_interior.png")
+const HALL := preload("res://assets/art/backgrounds/airport_baggage_tilesheet.png")
+const WINDOW := preload("res://assets/art/backgrounds/pudong_window_sunset.png")
+const TRAIN := preload("res://assets/art/backgrounds/shanghai_maglev_night.png")
+const CITY := preload("res://assets/art/backgrounds/shanghai_city.png")
+const NIGHT := Color("#18243d")
+const GOLD := Color("#ffd37e")
+var room := ""
+var feet := Vector2(52, 250)
+var face := 0
+var avatar := 0
+var moving := false
+var elapsed := 0.0
+var marker := 0.0
+var ride := -1.0
+var picked := false
+
+func _process(delta: float) -> void:
+	elapsed += delta
+	queue_redraw()
+
+func _piece(rect: Rect2, source: Rect2, sheet: Texture2D = HALL) -> void:
+	draw_texture_rect_region(sheet, rect, source)
+
+func prop(id: int, x: float, y: float, width: float) -> void:
+	_piece(Rect2(x-width/2, y-width/2, width, width), Rect2(id%4*256, id/4*256, 256, 256), KIT)
+
+func person(row: int, col: int, x: float, y: float, width := 36) -> void:
+	draw_rect(Rect2(x-width*0.36,y-3,width*0.72,5), Color("#49284466"))
+	_piece(Rect2(x-width/2, y-width*1.5, width, width*1.5), Rect2(col*128,row*192,128,192), PEOPLE)
+
+func _draw() -> void:
+	if room.is_empty():
+		draw_texture_rect(WINDOW, Rect2(0,0,640,360), false)
+		return
+	if ride >= 0:
+		_train()
+		return
+	for x in range(20):
+		for y in range(4,12):
+			var tile := 76 if (x+y)%5 else 18
+			_piece(Rect2(x*32,y*32,32,32), Rect2(tile,104,54,54))
+	draw_rect(Rect2(0,128,640,232), Color("#20254140"))
+	for x in range(20):
+		_piece(Rect2(x*32,285,32,16), Rect2(134,166,51,15))
+	if room == "S09-hotel":
+		draw_rect(Rect2(0,0,640,145), NIGHT)
+		_piece(Rect2(0,10,218,135),Rect2(352,384,384,288),CITY)
+		_piece(Rect2(210,14,151,144),Rect2(1056,0,352,352),CITY)
+		_piece(Rect2(385,0,195,198),Rect2(0,32,320,320),CITY)
+		_piece(Rect2(60,128,139,64),Rect2(1056,832,352,160),CITY)
+		person(3,1,377,194)
+	else:
+		_terminal()
+	var bob := 2 if moving and sin(elapsed*18)>0 else 0
+	person(avatar,face,roundf(feet.x),roundf(feet.y)-bob,40)
+	if picked:
+		prop(10,feet.x-20,feet.y-15,32)
+	if marker > 0:
+		var p := Vector2(marker, 206+sin(elapsed*4)*3)
+		draw_circle(p,10,NIGHT)
+		draw_colored_polygon(PackedVector2Array([p+Vector2(-6,-3),p+Vector2(6,-3),p+Vector2(0,5)]),GOLD)
+
+func _terminal() -> void:
+	draw_rect(Rect2(0,0,640,138),NIGHT)
+	if room == "S09-metro":
+		for i in range(10):
+			_piece(Rect2(i*64,60,64,78),Rect2(1202,466,56,94))
+		for x in [92,300,447]:
+			_piece(Rect2(x,61,59,78),Rect2(772,45,48,94))
+		_piece(Rect2(176,66,98,48),Rect2(791,259,196,95))
+		draw_rect(Rect2(0,132,640,5),Color("#4ca87b"))
+	else:
+		_piece(Rect2(0,26,640,106),Rect2(252,474,583,96))
+	for x in [0,608]:
+		_piece(Rect2(x,29,32,126),Rect2(597,48,51,166))
+		prop(11,x+16,156,47)
+	match room:
+		"S02", "S02-water":
+			prop(5,85,159,101)
+			person(3,1,154,193)
+			person(3,2,393,169)
+			person(3,3,431,174,30)
+			prop(0,548,142,103)
+			prop(4,320,234,216)
+			for i in range(3):
+				var x := 237 + fmod(elapsed*84+i*54,162)
+				draw_rect(Rect2(x,258,21,2),GOLD)
+		"S03","S04":
+			prop(2,176,127,125)
+			prop(1,475,137,114)
+			person(3,0,173,193)
+			person(3,1,477,193)
+			person(3,2,300,185)
+			prop(9,325,169,36)
+		"S05","S06","S06-exit":
+			_piece(Rect2(30,48,144,45),Rect2(1343,487,163,54))
+			_piece(Rect2(156,104,150,95),Rect2(899,46,166,150))
+			_piece(Rect2(306,104,94,95),Rect2(1088,46,59,150))
+			_piece(Rect2(400,104,54,95),Rect2(1248,46,57,150))
+			for i in range(3):
+				if picked and i==2:
+					continue
+				var phase := elapsed*0.8+i*TAU/3
+				prop(8+i,305+126*cos(phase),135+29*sin(phase),43)
+			prop(6,568,137,129)
+			person(3,2,469,191)
+			person(3,3,495,195,30)
+		_:
+			var metro := room == "S09-metro"
+			draw_rect(Rect2(0,36,640,25),Color("#167351") if metro else NIGHT)
+			var line := "2    LONGYANG RD    →    EAST NANJING RD" if metro else "MAGLEV    →    LONGYANG ROAD"
+			draw_string(ThemeDB.fallback_font,Vector2(0,54),line,HORIZONTAL_ALIGNMENT_CENTER,640,14,GOLD)
+			prop(5,100,151,113)
+			prop(3,264 if metro else 445,137,107)
+			prop(7,548,146,118)
+			person(3,0,363,183)
+			person(3,3,144,187,30)
+
+func _train() -> void:
+	# Extend the skyline down to the viaduct, then move the train silhouette
+	# independently so the nose and tail pass the camera.
+	_piece(Rect2(0,0,640,233),Rect2(0,0,1920,597),TRAIN)
+	_piece(Rect2(0,233,640,19),Rect2(0,699,144,57),TRAIN)
+	for i in range(2):
+		var offset := fposmod(-ride*440,640)
+		_piece(Rect2(offset-640+i*640,252,640,108),Rect2(0,756,1920,324),TRAIN)
+	var train := PackedVector2Array([
+		Vector2(54,232),Vector2(58,224),Vector2(96,209),Vector2(139,200),
+		Vector2(501,200),Vector2(544,209),Vector2(582,224),Vector2(586,232),
+		Vector2(570,243),Vector2(70,243)
+	])
+	var uv := PackedVector2Array()
+	var shift := -600*(1-smoothstep(0,1.35,ride)) + 600*smoothstep(4.6,5.9,ride)
+	for i in range(train.size()):
+		uv.append(train[i]/Vector2(640,360))
+		train[i].x += shift
+	draw_colored_polygon(train,Color.WHITE,uv,TRAIN)
+	for i in range(26):
+		var speed := 70 + 55*(i%6)
+		var x := fposmod(i*129-ride*speed*speed/40,900)-170
+		var y := 273+i*3 if i%2 else 134+i*2
+		draw_rect(Rect2(x,y,32+speed/3,2),Color("#b6dfff70"))
+	for i in range(2):
+		draw_rect(Rect2(fposmod(ride*-1100+i*650,1300)-45,0,23,360),Color("#101630bf"))
+	draw_rect(Rect2(20,24,185,52),NIGHT)
+	draw_string(ThemeDB.fallback_font,Vector2(32,45),"PVG   →   LONGYANG RD",HORIZONTAL_ALIGNMENT_LEFT,-1,12,GOLD)
+	draw_string(ThemeDB.fallback_font,Vector2(32,67),"%03d km/h" % int(300*smoothstep(0,4,ride)),HORIZONTAL_ALIGNMENT_LEFT,-1,17)
