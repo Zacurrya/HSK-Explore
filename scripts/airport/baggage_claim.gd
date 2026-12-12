@@ -122,7 +122,7 @@ func _create_baggage_carousel() -> void:
 	var material := ShaderMaterial.new()
 	material.shader = shader
 	# The U-shaped belt is a modular sprite from the supplied baggage-claim atlas.
-	_add_atlas_sprite(Rect2(900, 46, 176, 124), Vector2(320, 174), 1.35, material, 1)
+	_add_atlas_sprite(Rect2(900, 46, 176, 124), Vector2(320, 174), 1.6, material, 1)
 
 
 func _create_learning_layer() -> void:
