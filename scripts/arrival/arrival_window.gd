@@ -12,9 +12,11 @@ var captain := AudioStreamPlayer.new()
 var card: PanelContainer
 var speaker: Label
 var english: Label
-var pinyin: Label
-var hanzi: Label
-var explanation: Label
+const Flashcard := preload("res://scripts/ui/vocab_flashcard.gd")
+var vocabulary := false
+var body: VBoxContainer
+var replay: Button
+var flashcard: Control
 var next_button: Button
 var fade: ColorRect
 
@@ -94,7 +96,7 @@ func _ready() -> void:
 	for side in ["left", "top", "right", "bottom"]:
 		margin.add_theme_constant_override("margin_" + side, 10)
 	card.add_child(margin)
-	var body := VBoxContainer.new()
+	body = VBoxContainer.new()
 	body.add_theme_constant_override("separation", 3)
 	margin.add_child(body)
 
@@ -103,17 +105,9 @@ func _ready() -> void:
 	english = _label("", 14, Color("#fff2d3"))
 	english.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	body.add_child(english)
-	pinyin = _label("", 17, Color("#fff2d3"))
-	body.add_child(pinyin)
-	hanzi = _label("", 21, Color("#f0ce83"))
-	body.add_child(hanzi)
-	explanation = _label("", 13, Color("#d1d9e2"))
-	explanation.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	body.add_child(explanation)
-
 	var row := HBoxContainer.new()
 	body.add_child(row)
-	var replay := Button.new()
+	replay = Button.new()
 	replay.text = "Replay voice"
 	replay.custom_minimum_size = Vector2(112, 32)
 	replay.pressed.connect(func():
@@ -148,7 +142,7 @@ func _ready() -> void:
 	_show_page()
 	# Give the opening cabin chime space before the first line.
 	await get_tree().create_timer(1.1).timeout
-	if page == 0 and not next_button.disabled and not captain.playing:
+	if page == 0 and not vocabulary and not next_button.disabled and not captain.playing:
 		_play_voice()
 
 
@@ -162,16 +156,34 @@ func _show_page() -> void:
 	var data: Dictionary = LESSON_PAGES[page]
 	speaker.text = "%s     ·     %d / 3" % [data.speaker,page+1]
 	english.text = str(data["english"])
-	pinyin.text = str(data["pinyin"])
-	hanzi.text = str(data["hanzi"])
-	explanation.text = str(data["explanation"])
-	next_button.text = "CONTINUE" if page == LESSON_PAGES.size() - 1 else "NEXT"
+	speaker.visible = not vocabulary
+	english.visible = not vocabulary
+	replay.visible = not vocabulary
+	card.anchor_left = 0.29 if vocabulary else 0.06
+	card.anchor_right = 0.71 if vocabulary else 0.94
+	card.offset_top = -232 if vocabulary else -106
+	if is_instance_valid(flashcard):
+		body.remove_child(flashcard)
+		flashcard.queue_free()
+		flashcard = null
+	if vocabulary:
+		flashcard = Flashcard.new(data.hanzi,data.pinyin,data.explanation)
+		body.add_child(flashcard)
+		body.move_child(flashcard,2)
+	next_button.text = "Continue" if vocabulary else "Learn word"
 
 
 func _next_page() -> void:
 	if next_button.disabled:
 		return
+	captain.stop()
+	music.volume_db = -12.0
+	if not vocabulary:
+		vocabulary = true
+		_show_page()
+		return
 	if page < LESSON_PAGES.size() - 1:
+		vocabulary = false
 		Sound.play("page")
 		page += 1
 		_show_page()

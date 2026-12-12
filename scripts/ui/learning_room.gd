@@ -16,6 +16,9 @@ var steps: Array[Dictionary] = []
 var step_index := 0
 var selected_correct := false
 var meaning_visible := false
+var card_mount: MarginContainer
+var card_body: VBoxContainer
+var flashcard: Control
 var speaker_label: Label
 var pinyin_label: Label
 var hanzi_label: Label
@@ -107,6 +110,7 @@ func _build_modal() -> void:
 	add_child(shade)
 
 	var bottom := MarginContainer.new()
+	card_mount = bottom
 	bottom.anchor_left = 0.0
 	bottom.anchor_right = 1.0
 	bottom.anchor_top = 1.0
@@ -119,7 +123,7 @@ func _build_modal() -> void:
 
 	var card := PanelContainer.new()
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	card.custom_minimum_size = Vector2(0,166)
+	card.custom_minimum_size = Vector2(0,0)
 	card.add_theme_stylebox_override("panel", _panel_style())
 	bottom.add_child(card)
 	var margin := MarginContainer.new()
@@ -127,6 +131,7 @@ func _build_modal() -> void:
 		margin.add_theme_constant_override("margin_" + side, 8)
 	card.add_child(margin)
 	var body := VBoxContainer.new()
+	card_body = body
 	body.add_theme_constant_override("separation", 2)
 	margin.add_child(body)
 
@@ -189,6 +194,14 @@ func _show_step() -> void:
 		return
 	var step: Dictionary = steps[step_index]
 	var kind := str(step.get("type",""))
+	var teaching := kind == "teaching"
+	card_mount.anchor_left = 0.29 if teaching else 0.0
+	card_mount.anchor_right = 0.71 if teaching else 1.0
+	card_mount.offset_top = -244 if teaching else (-126 if kind == "dialogue" else -174)
+	if is_instance_valid(flashcard):
+		card_body.remove_child(flashcard)
+		flashcard.queue_free()
+		flashcard = null
 	meaning_visible = false
 	speaker_label.show()
 	pinyin_label.show()
@@ -217,10 +230,11 @@ func _show_step() -> void:
 			primary_button.text = "CONTINUE"
 		"teaching":
 			speaker_label.hide()
-			pinyin_label.text = str(step.get("pinyin",""))
-			hanzi_label.text = str(step.get("hanzi",""))
-			english_label.text = str(step.get("english",""))
-			english_label.show()
+			pinyin_label.hide()
+			hanzi_label.hide()
+			flashcard = preload("res://scripts/ui/vocab_flashcard.gd").new(step.hanzi,step.pinyin,step.english)
+			card_body.add_child(flashcard)
+			card_body.move_child(flashcard,0)
 			primary_button.text = "CONTINUE"
 		"recall":
 			speaker_label.hide()

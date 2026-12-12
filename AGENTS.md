@@ -12,3 +12,4 @@ Before making design, art, writing, or implementation decisions for this game, r
 - Keep airport movement continuous across adjacent sections. Do not move the player on lesson completion. Use native grid regions with transparency around irregular fixtures.
 - All travellers can be named. Use the shared traveller renderer for gameplay and previews. Leave recall fields focused for immediate typing and submit on Enter. Keep choices optional.
 - Also run the journey test with `CUSTOM=1` and a separate fresh save to exercise customisation.
+- Present sentences on short, wide dialogue cards. Introduce vocabulary on a separate, narrower flashcard with Hanzi, pinyin, an English meaning, and a relevant image. Keep recall on its own card.

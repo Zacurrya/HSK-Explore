@@ -385,10 +385,21 @@ func _question() -> void:
 	elif line[1] == "":
 		_recall(line[2],line[0],_next)
 	else:
-		book.learn(line[1])
-		_frame(current.room,line[0])
-		_word(line[1])
-		_button("Try it",Rect2(222,293,196,39),_recall.bind(line[1],line[2],_next),true)
+		_panel(Rect2(53,241,534,96))
+		_label(line[0],Rect2(65,246,510,48),14)
+		_button("Learn word",Rect2(407,297,163,32),_teach.bind(line[1],line[2]),true)
+
+func _teach(word: String, prompt: String) -> void:
+	_clear()
+	book.learn(word)
+	_panel(Rect2(192,106,256,231))
+	var item: Array = book.words[word]
+	var flashcard := preload("res://scripts/ui/vocab_flashcard.gd").new(word,item[0],item[1])
+	flashcard.position = Vector2(204,114)
+	flashcard.size.x = 232
+	ui.add_child(flashcard)
+	_button("Try it",Rect2(239,296,162,33),_recall.bind(word,prompt,_next),true)
+
 
 func _drink(value: String) -> void:
 	_clear()

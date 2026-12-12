@@ -44,7 +44,7 @@ func _run() -> void:
 	current_scene._finish_flight()
 	await scene_changed
 	await process_frame
-	for i in range(3):
+	for i in range(6):
 		_key(KEY_ENTER)
 		await process_frame
 	await scene_changed
@@ -117,6 +117,7 @@ func _run() -> void:
 				_press("To passport control")
 				continue
 			if line[1]!="":
+				_press("Learn word")
 				_press("Try it")
 			_press("Show choices")
 			var choice: String = game.answer
