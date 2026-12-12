@@ -40,33 +40,7 @@ func _ready() -> void:
 	title.add_theme_color_override("font_outline_color", Color("#172235"))
 	title.add_theme_constant_override("outline_size", 3)
 	hud.add_child(title)
-	var card := PanelContainer.new()
-	card.anchor_left = 0.06
-	card.anchor_right = 0.94
-	card.anchor_top = 1.0
-	card.anchor_bottom = 1.0
-	card.offset_top = -116
-	card.offset_bottom = -12
-	card.add_theme_stylebox_override("panel", _panel_style())
-	hud.add_child(card)
-	var body := VBoxContainer.new()
-	card.add_child(body)
-	var line := Label.new()
-	line.text = "Captain Chen (over the cabin speaker):\nWe'll be arriving shortly. You can see the terminal lights from your window."
-	line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	line.add_theme_font_size_override("font_size", 12)
-	line.add_theme_color_override("font_color", Color("#fff2d3"))
-	body.add_child(line)
-	var row := HBoxContainer.new()
-	body.add_child(row)
-	var spacer := Control.new()
-	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(spacer)
-	next_button = Button.new()
-	next_button.text = "CONTINUE"
-	next_button.custom_minimum_size = Vector2(120, 32)
-	next_button.pressed.connect(_continue)
-	row.add_child(next_button)
+	# The lesson UI is provided by LearningRoom below so every scene uses the same card design.
 	fade = ColorRect.new()
 	fade.color = Color.BLACK
 	fade.modulate.a = 1.0
@@ -97,11 +71,3 @@ func _continue() -> void:
 func _continue_to_city() -> void:
 	get_tree().change_scene_to_file("res://scenes/airport/exit_aircraft.tscn")
 
-
-func _panel_style() -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.10, 0.16, 0.23, 0.94)
-	style.border_color = Color("#e0b86c")
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(0)
-	return style
