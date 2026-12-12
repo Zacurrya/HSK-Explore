@@ -14,6 +14,7 @@ var challenge_feedback: Label
 var challenge_next: Button
 var challenge_buttons: Array[Button] = []
 var counting_round := 0
+var counting_challenge_active := false
 var count_values := [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 
 
@@ -60,7 +61,7 @@ func _draw() -> void:
 			draw_rect(Rect2(110, 116, 420, 110), Color("#252f43"))
 			draw_rect(Rect2(126, 132, 388, 78), Color("#d0b28c"))
 			draw_rect(Rect2(148, 144, 344, 54), Color("#465369"))
-			if challenge_layer != null and challenge_layer.visible:
+			if counting_challenge_active:
 				var total: int = count_values[counting_round]
 				var start_x := (WORLD.x - float(total * 42 - 12)) * 0.5
 				for index in range(total):
@@ -146,6 +147,7 @@ func _on_lesson_complete() -> void:
 
 
 func _create_counting_challenge() -> void:
+	counting_challenge_active = true
 	counting_round = 0
 	challenge_buttons.clear()
 	var body := _create_challenge_body()
