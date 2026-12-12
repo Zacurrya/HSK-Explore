@@ -6,7 +6,6 @@ const SKYLINE_MUSIC := "res://assets/audio/music/music_skyline_loop.wav"
 const VIEW_SIZE := Vector2(640, 360)
 const INTRO_DURATION := 12.0
 const PLANE_SCALE := Vector2(0.32, 0.32)
-const SKYLINE_SCROLL_SPEED := 76.0
 
 var skyline: Texture2D
 var plane: Sprite2D
@@ -33,8 +32,13 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	flight_time += delta
-	var max_offset := maxf(0.0, float(skyline.get_width()) - VIEW_SIZE.x)
-	skyline_offset = minf(skyline_offset + delta * SKYLINE_SCROLL_SPEED, max_offset)
+	if skyline != null:
+		var panorama_scale := VIEW_SIZE.y / float(skyline.get_height())
+		var panorama_width := float(skyline.get_width()) * panorama_scale
+		var max_offset := maxf(0.0, panorama_width - VIEW_SIZE.x)
+		# Traverse the complete panorama over the length of the flight.
+		skyline_offset = minf(flight_time / INTRO_DURATION * max_offset, max_offset)
+
 	plane.position = Vector2(VIEW_SIZE.x * 0.5, roundf(VIEW_SIZE.y * 0.52 + sin(flight_time * 2.1) * 3.0))
 	queue_redraw()
 	if flight_time >= INTRO_DURATION and not transitioning:
@@ -46,12 +50,9 @@ func _draw() -> void:
 	if skyline == null:
 		return
 
-	# Scale the complete skyline panorama to the viewport height, then move
-	# its full width behind the plane. This avoids cropping the panorama's
-	# vertical extent while allowing the entire image to pass through view.
+	# Fit the panorama to the viewport height and pan its entire width
+	# behind the plane, which stays centred in the window.
 	var panorama_scale := VIEW_SIZE.y / float(skyline.get_height())
 	var panorama_width := float(skyline.get_width()) * panorama_scale
-	var max_offset := maxf(0.0, panorama_width - VIEW_SIZE.x)
-	var scaled_offset := minf(skyline_offset * panorama_scale, max_offset)
-	var destination := Rect2(Vector2(-scaled_offset, 0.0), Vector2(panorama_width, VIEW_SIZE.y))
+	var destination := Rect2(Vector2(-skyline_offset, 0.0), Vector2(panorama_width, VIEW_SIZE.y))
 	draw_texture_rect(skyline, destination, false, Color.WHITE)
