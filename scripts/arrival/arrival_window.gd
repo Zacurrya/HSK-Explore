@@ -47,7 +47,7 @@ func _ready() -> void:
 	card.anchor_bottom = 1.0
 	card.offset_top = -116
 	card.offset_bottom = -12
-	card.add_theme_stylebox_override("panel", _style())
+	card.add_theme_stylebox_override("panel", _panel_style())
 	hud.add_child(card)
 	var body := VBoxContainer.new()
 	card.add_child(body)
@@ -90,5 +90,18 @@ func _ready() -> void:
 	modal_layer.add_child(lesson)
 
 
+func _continue() -> void:
+	_continue_to_city()
+
+
 func _continue_to_city() -> void:
 	get_tree().change_scene_to_file("res://scenes/airport/exit_aircraft.tscn")
+
+
+func _panel_style() -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.10, 0.16, 0.23, 0.94)
+	style.border_color = Color("#e0b86c")
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(0)
+	return style
