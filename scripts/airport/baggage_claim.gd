@@ -1,265 +1,97 @@
 extends Node2D
-
-const PLAYER_SCRIPT = preload("res://scripts/player_controller.gd")
-const LESSON_SCENE = preload("res://scenes/ui/learning_room.tscn")
-const BAGGAGE_TILESET = preload("res://assets/tilesets/pudong_baggage_tileset.tres")
-const ATLAS_PATH := "res://assets/art/backgrounds/airport_baggage_tilesheet.png"
-const ARRIVAL_MUSIC := "res://assets/audio/music/music_arrival_loop.wav"
-const WORLD := Vector2(640, 360)
-const TARGET_INDEX := 3
-
-var atlas: Texture2D
+## Baggage hall after the information desk; reinforces location words with both translations.
+const PLAYER_SCRIPT=preload("res://scripts/player_controller.gd")
+const FLOOR_TILESET=preload("res://assets/tilesets/airport_arrival_tileset.tres")
+const SHEET=preload("res://assets/tilesets/airport_arrival_tilesheet.png")
+const ARRIVAL_MUSIC="res://assets/audio/music/music_arrival_loop.wav"
+const WORLD=Vector2(640,360)
 var player: CharacterBody2D
-var bags: Array[Sprite2D] = []
-var status_label: Label
-var result_layer: CanvasLayer
-var result_panel: PanelContainer
-var learning_screen: Control
-var elapsed := 0.0
-var complete := false
-
-const KEY_SHADER := """
-shader_type canvas_item;
-uniform vec3 key_color = vec3(0.114, 0.137, 0.200);
-uniform float tolerance = 0.026;
-void fragment() {
-	vec4 color = texture(TEXTURE, UV) * COLOR;
-	if (distance(color.rgb, key_color) < tolerance) {
-		color.a = 0.0;
-	}
-	COLOR = color;
-}
-"""
-
+var bags:Array[Sprite2D]=[]
+var status:Label
+var lesson:PanelContainer
+var elapsed:=0.0
+var complete:=false
+var asked:=false
 
 func _ready() -> void:
-	atlas = load(ATLAS_PATH) as Texture2D
-	_create_floor_tilemap()
-	queue_redraw()
-	_add_terminal_details()
-	_create_baggage_carousel()
-	_create_player()
-	_create_hud()
-	_create_bags()
-	_create_result_modal()
-	_create_learning_layer()
-	_play_music()
+	_create_floor(); queue_redraw(); _create_props(); _create_player(); _create_hud(); _create_recall(); _create_bags(); _play_music()
 
-
-func _process(delta: float) -> void:
-	elapsed += delta
-	for index in range(bags.size()):
-		var phase := elapsed * 0.28 + float(index) * TAU / float(bags.size())
-		var ring_x := 176.0 + fposmod(phase * 52.0, 288.0)
-		var top_or_bottom := sin(phase) > 0.0
-		bags[index].position = Vector2(ring_x, 142.0 if top_or_bottom else 208.0)
-		bags[index].z_index = 2 if top_or_bottom else 0
-	if complete:
-		return
-	if learning_screen != null and learning_screen.visible:
-		return
-	if player.global_position.distance_to(bags[TARGET_INDEX].global_position) < 54.0:
-		status_label.text = "That is your orange suitcase. Press E to collect it."
-	else:
-		status_label.text = "Find your orange suitcase on the carousel."
-
+func _process(delta:float) -> void:
+	elapsed+=delta
+	for i in range(bags.size()):
+		var phase=elapsed*0.35+float(i)*TAU/float(bags.size())
+		bags[i].position=Vector2(150.0+fposmod(phase*55.0,340.0),150.0 if sin(phase)>0 else 218.0)
+		bags[i].z_index=2 if sin(phase)>0 else 0
+	if complete or lesson.visible:return
+	status.text="Find your orange suitcase on the carousel. Walk with WASD / arrows; press E near a bag." if asked else "The attendant pointed you here. Press E to review ‘there’ before collecting your bag."
 
 func _draw() -> void:
-	# Upper airport wall. The floor itself is painted with the reusable TileSet.
-	draw_rect(Rect2(0, 0, WORLD.x, 72), Color("#353b54"))
-	draw_rect(Rect2(0, 68, WORLD.x, 8), Color("#d1a372"))
-	for x in range(16, 640, 80):
-		draw_rect(Rect2(x, 12, 68, 46), Color("#425b79"))
-		draw_rect(Rect2(x + 4, 16, 60, 38), Color("#8195a5"))
-		draw_rect(Rect2(x + 8, 20, 52, 30), Color("#6d88a0"))
-	# Small floor-edge markings frame the carousel area.
-	for x in range(32, 608, 48):
-		draw_rect(Rect2(x, 292, 24, 4), Color("#d6b783"))
+	draw_rect(Rect2(0,0,WORLD.x,70),Color("#35445a")); draw_rect(Rect2(0,66,WORLD.x,6),Color("#d9a65e"))
+	for x in range(12,640,80):
+		draw_rect(Rect2(x,10,64,45),Color("#7192a8")); draw_rect(Rect2(x+4,14,56,37),Color("#b4c9c1"))
+	for x in range(20,620,48): draw_rect(Rect2(x,294,24,3),Color("#d9a65e"))
 
-
-func _unhandled_key_input(event: InputEvent) -> void:
-	if (learning_screen != null and learning_screen.visible) or complete or not event is InputEventKey:
-		return
-	var key_event := event as InputEventKey
-	if not key_event.pressed or key_event.echo or not (key_event.keycode in [KEY_E, KEY_SPACE, KEY_ENTER]):
-		return
-	for index in range(bags.size()):
-		if player.global_position.distance_to(bags[index].global_position) < 54.0:
-			if index == TARGET_INDEX:
-				complete = true
-				result_layer.show()
-			else:
-				status_label.text = "Not this one. Check the orange case."
-			return
-
-
-func _add_terminal_details() -> void:
-	var key_material := ShaderMaterial.new()
-	var shader := Shader.new()
-	shader.code = KEY_SHADER
-	key_material.shader = shader
-	_add_atlas_sprite(Rect2(1336, 464, 180, 72), Vector2(320, 48), 0.78, key_material, 8)
-	_add_atlas_sprite(Rect2(20, 260, 280, 58), Vector2(118, 326), 0.42, key_material, 1)
-	_add_atlas_sprite(Rect2(980, 375, 116, 66), Vector2(566, 282), 0.48, key_material, 1)
-	_add_atlas_sprite(Rect2(978, 177, 58, 52), Vector2(50, 263), 0.62, key_material, 0)
-
-
-func _create_floor_tilemap() -> void:
-	var floor_layer := TileMapLayer.new()
-	floor_layer.tile_set = BAGGAGE_TILESET
-	floor_layer.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	floor_layer.z_index = -10
-	add_child(floor_layer)
+func _create_floor() -> void:
+	var map:=TileMapLayer.new(); map.tile_set=FLOOR_TILESET; map.texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST; map.z_index=-5; add_child(map)
 	for y in range(12):
-		for x in range(20):
-			var atlas_coords := Vector2i((x + y * 2) % 4, (x * 3 + y) % 3)
-			floor_layer.set_cell(Vector2i(x, y), 0, atlas_coords)
+		for x in range(20): map.set_cell(Vector2i(x,y),0,Vector2i(0,0))
 
+func _sprite(region:Rect2,pos:Vector2,scale_value:float,z:int=0)->Sprite2D:
+	var s:=Sprite2D.new(); s.texture=SHEET; s.region_enabled=true; s.region_rect=region; s.position=pos; s.scale=Vector2.ONE*scale_value; s.texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST; s.z_index=z; add_child(s); return s
 
-func _create_baggage_carousel() -> void:
-	var shader := Shader.new()
-	shader.code = KEY_SHADER
-	var material := ShaderMaterial.new()
-	material.shader = shader
-	# The U-shaped belt is a modular sprite from the supplied baggage-claim atlas.
-	_add_atlas_sprite(Rect2(900, 46, 176, 124), Vector2(320, 174), 1.6, material, 1)
-
-
-func _create_learning_layer() -> void:
-	var layer := CanvasLayer.new()
-	layer.layer = 2
-	add_child(layer)
-	learning_screen = LESSON_SCENE.instantiate()
-	learning_screen.curriculum_scene_id = "S05"
-	learning_screen.close_requested.connect(_close_learning)
-	layer.add_child(learning_screen)
-	player.set_physics_process(false)
-
-
-func _close_learning() -> void:
-	learning_screen.hide()
-	player.set_physics_process(true)
-
-
-func _create_bags() -> void:
-	var shader := Shader.new()
-	shader.code = KEY_SHADER
-	var material := ShaderMaterial.new()
-	material.shader = shader
-	var regions := [Rect2(612, 372, 48, 66), Rect2(660, 372, 42, 66), Rect2(704, 372, 42, 66), Rect2(748, 372, 46, 66)]
-	for index in range(regions.size()):
-		var bag := _add_atlas_sprite(regions[index], Vector2(180 + index * 62, 142), 0.52, material, 3)
-		bags.append(bag)
-
-
-func _add_atlas_sprite(region: Rect2, point: Vector2, scale: float, material: ShaderMaterial, z: int) -> Sprite2D:
-	var sprite := Sprite2D.new()
-	sprite.texture = atlas
-	sprite.region_enabled = true
-	sprite.region_rect = region
-	sprite.position = point
-	sprite.scale = Vector2(scale, scale)
-	sprite.centered = true
-	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	sprite.material = material
-	sprite.z_index = z
-	add_child(sprite)
-	return sprite
-
+func _create_props() -> void:
+	_sprite(Rect2(128,64,32,32),Vector2(320,182),2.0,1)
+	_sprite(Rect2(96,64,32,32),Vector2(70,280),1.2,1)
+	_sprite(Rect2(64,64,32,32),Vector2(576,280),1.0,1)
+	var label:=Label.new(); label.text="行李提取  ·  BAGGAGE CLAIM"; label.position=Vector2(230,82); label.add_theme_font_size_override("font_size",12); label.add_theme_color_override("font_color",Color("#fff2d3")); add_child(label)
 
 func _create_player() -> void:
-	player = CharacterBody2D.new()
-	player.set_script(PLAYER_SCRIPT)
-	player.position = Vector2(320, 310)
-	var collision := CollisionShape2D.new()
-	var circle := CircleShape2D.new()
-	circle.radius = 7
-	collision.shape = circle
-	player.add_child(collision)
-	add_child(player)
-
+	player=CharacterBody2D.new(); player.set_script(PLAYER_SCRIPT); player.position=Vector2(320,310)
+	var c:=CollisionShape2D.new(); var sh:=CircleShape2D.new(); sh.radius=7; c.shape=sh; player.add_child(c); add_child(player)
 
 func _create_hud() -> void:
-	var layer := CanvasLayer.new()
-	add_child(layer)
-	var hud := Control.new()
-	hud.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	layer.add_child(hud)
-	var panel := PanelContainer.new()
-	panel.position = Vector2(12, 10)
-	panel.custom_minimum_size = Vector2(236, 46)
-	panel.add_theme_stylebox_override("panel", _style(Color("#26354b"), Color("#e0b86c"), 3))
-	hud.add_child(panel)
-	var label := Label.new()
-	label.text = "FIND YOUR BAG"
-	label.add_theme_font_size_override("font_size", 14)
-	label.add_theme_color_override("font_color", Color("#fff0cb"))
-	panel.add_child(label)
+	var layer:=CanvasLayer.new(); add_child(layer)
+	var header:=Label.new(); header.text="OBJECTIVE  ·  COLLECT YOUR SUITCASE"; header.position=Vector2(14,10); header.add_theme_font_size_override("font_size",12); header.add_theme_color_override("font_color",Color("#fff2d3")); layer.add_child(header)
+	status:=Label.new(); status.anchor_left=0.5; status.anchor_right=0.5; status.anchor_top=1; status.anchor_bottom=1; status.offset_left=-300; status.offset_right=300; status.offset_top=-30; status.offset_bottom=-8; status.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER; status.add_theme_font_size_override("font_size",11); status.add_theme_color_override("font_color",Color("#fff2d3")); layer.add_child(status)
 
-	status_label = Label.new()
-	status_label.anchor_left = 0.5
-	status_label.anchor_right = 0.5
-	status_label.anchor_top = 1.0
-	status_label.anchor_bottom = 1.0
-	status_label.offset_left = -280
-	status_label.offset_top = -32
-	status_label.offset_right = 280
-	status_label.offset_bottom = -8
-	status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	status_label.add_theme_font_size_override("font_size", 12)
-	status_label.add_theme_color_override("font_color", Color("#fff0cb"))
-	hud.add_child(status_label)
+func _create_recall() -> void:
+	var layer:=CanvasLayer.new(); layer.layer=3; add_child(layer)
+	lesson=PanelContainer.new(); lesson.anchor_left=.24; lesson.anchor_right=.76; lesson.anchor_top=.24; lesson.anchor_bottom=.76; lesson.add_theme_stylebox_override("panel",_panel_style()); layer.add_child(lesson)
+	var body:=VBoxContainer.new(); body.add_theme_constant_override("separation",6); lesson.add_child(body)
+	var q:=Label.new(); q.text="Quick check\n\nThe attendant pointed towards the door and said 那儿 (nàr). What does 那儿 mean?"; q.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART; q.add_theme_font_size_override("font_size",14); q.add_theme_color_override("font_color",Color("#fff2d3")); body.add_child(q)
+	var literal:=Label.new(); literal.text="Literal: that place"; literal.add_theme_font_size_override("font_size",11); literal.add_theme_color_override("font_color",Color("#c9d4de")); body.add_child(literal)
+	var inferred:=Label.new(); inferred.text="Natural: there"; inferred.add_theme_font_size_override("font_size",12); inferred.add_theme_color_override("font_color",Color("#f0ce83")); body.add_child(inferred)
+	for choice in [{"text":"There","correct":true},{"text":"Here","correct":false},{"text":"Thank you","correct":false}]:
+		var b:=Button.new(); b.text=choice.text; b.pressed.connect(func():
+			if choice.correct:
+				asked=true; lesson.hide()
+			else: q.text="Not quite. 那儿 (nàr) literally means ‘that place’; in natural English, ‘there’. Try again."
+		); body.add_child(b)
 
+func _create_bags() -> void:
+	var regions=[Rect2(192,64,32,32),Rect2(0,96,32,32),Rect2(32,96,32,32),Rect2(64,96,32,32)]
+	for i in range(4): bags.append(_sprite(regions[i],Vector2(170+i*80,150),1.0,3))
 
-func _create_result_modal() -> void:
-	result_layer = CanvasLayer.new()
-	result_layer.layer = 3
-	add_child(result_layer)
-	var shade := ColorRect.new()
-	shade.color = Color(0.02, 0.04, 0.08, 0.22)
-	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	result_layer.add_child(shade)
-	var panel := PanelContainer.new()
-	panel.anchor_left = 0.0
-	panel.anchor_right = 1.0
-	panel.anchor_top = 1.0
-	panel.anchor_bottom = 1.0
-	panel.offset_top = -126
-	panel.add_theme_stylebox_override("panel", _style(Color(0.10, 0.16, 0.23, 0.88), Color("#e0b86c"), 3))
-	result_layer.add_child(panel)
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 18)
-	panel.add_child(row)
-	var message := Label.new()
-	message.text = "Bag collected!  /  行李找到了"
-	message.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	message.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	message.add_theme_font_size_override("font_size", 20)
-	message.add_theme_color_override("font_color", Color("#fff0cb"))
-	row.add_child(message)
-	var next := Button.new()
-	next.text = "CONTINUE"
-	next.custom_minimum_size = Vector2(138, 48)
-	next.add_theme_stylebox_override("normal", _style(Color("#f0ce83"), Color("#9e6d4b"), 2))
-	next.add_theme_color_override("font_color", Color("#202a42"))
-	next.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/transit/count_bags.tscn"))
-	row.add_child(next)
-	result_layer.hide()
+func _unhandled_key_input(event:InputEvent)->void:
+	if lesson.visible or complete or not asked or not event is InputEventKey:return
+	var k:=event as InputEventKey
+	if not k.pressed or k.echo or k.keycode not in [KEY_E,KEY_SPACE,KEY_ENTER]:return
+	for i in range(bags.size()):
+		if player.global_position.distance_to(bags[i].global_position)<44:
+			if i==2:
+				complete=true; status.text="You found your suitcase! 行李找到了。"; _show_complete()
+			else: status.text="Not yours — check the orange suitcase."
+			return
 
+func _show_complete() -> void:
+	var overlay:=CanvasLayer.new(); overlay.layer=4; add_child(overlay)
+	var panel:=PanelContainer.new(); panel.anchor_left=.2; panel.anchor_right=.8; panel.anchor_top=.38; panel.anchor_bottom=.65; panel.add_theme_stylebox_override("panel",_panel_style()); overlay.add_child(panel)
+	var body:=VBoxContainer.new(); panel.add_child(body)
+	var title:=Label.new(); title.text="BAG COLLECTED  ·  行李找到了"; title.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER; title.add_theme_font_size_override("font_size",18); body.add_child(title)
+	var next:=Button.new(); next.text="CONTINUE"; next.pressed.connect(func():get_tree().change_scene_to_file("res://scenes/transit/count_bags.tscn")); body.add_child(next)
 
-func _play_music() -> void:
-	var music := AudioStreamPlayer.new()
-	music.stream = load(ARRIVAL_MUSIC) as AudioStream
-	music.volume_db = -12.0
-	music.finished.connect(func(): music.play())
-	add_child(music)
-	music.play()
-
-
-func _style(background: Color, outline: Color, border: int) -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = background
-	style.border_color = outline
-	style.set_border_width_all(border)
-	style.set_corner_radius_all(0)
-	return style
+func _play_music()->void:
+	if not ResourceLoader.exists(ARRIVAL_MUSIC): return
+	var m:=AudioStreamPlayer.new(); m.stream=load(ARRIVAL_MUSIC); m.volume_db=-12; m.finished.connect(func():m.play()); add_child(m); m.play()
+func _panel_style()->StyleBoxFlat:
+	var s:=StyleBoxFlat.new(); s.bg_color=Color(.10,.16,.23,.97); s.border_color=Color("#e0b86c"); s.set_border_width_all(2); return s
