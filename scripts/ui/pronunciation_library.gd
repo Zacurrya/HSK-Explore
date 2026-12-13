@@ -92,4 +92,14 @@ static func clip(word: String) -> AudioStream:
 		return null
 	var settings := ConfigFile.new()
 	settings.load("user://pronunciation.cfg")
-	return pair[1 if settings.get_value("audio","voice","female")=="male" else 0]
+	var mode: String = settings.get_value("audio","voice","female")
+	if mode == "both":
+		var sequence := AudioStreamPlaylist.new()
+		sequence.loop = false
+		sequence.shuffle = false
+		sequence.fade_time = 0.0
+		sequence.stream_count = 2
+		sequence.set_list_stream(0,pair[0])
+		sequence.set_list_stream(1,pair[1])
+		return sequence
+	return pair[1 if mode == "male" else 0]
