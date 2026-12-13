@@ -1049,10 +1049,12 @@ func _show_vocab_card(word: String, caption: String, next: Callable) -> void:
 func _drink(value: String) -> void:
 	_clear()
 	Sound.play("pour")
-	_frame("BOTTLE FILLED","Hot water" if value=="热水" else "Cold water")
-	_ruby(value,Rect2(155,232,320,48),24,13)
-	_listen(value,Rect2(427,240,35,28),true)
-	_button("To passport control",Rect2(196,287,248,42),_next,true)
+	_panel(Rect2(160,208,320,129))
+	_label("BOTTLE FILLED",Rect2(170,213,300,18),12,MINT)
+	_label("Hot water" if value=="热水" else "Cold water",Rect2(170,233,300,20),14)
+	_ruby(value,Rect2(235,255,170,40),22,12)
+	_listen(value,Rect2(375,261,30,26),true)
+	_button("To passport control",Rect2(245,302,150,28),_next,true)
 
 func _frame(title: String, body: String) -> void:
 	_panel(Rect2(53,160,534,177))
