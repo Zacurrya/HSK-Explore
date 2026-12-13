@@ -978,6 +978,9 @@ func _beat(text: String, then: Callable, caption := "Continue") -> void:
 
 func _question(after_action := false) -> void:
 	_clear()
+	if current.source=="S04" and card==1 and not book.records.has("在"):
+		_show_vocab_card("在","Continue",_question.bind(true))
+		return
 	var line: Array = current.cards[card].duplicate()
 	line[0] = line[0].replace("{name}",book.player_name if book.player_name else "traveller")
 	if not after_action and ((current.source=="S02" and card==1) or line[1]=="快"):
@@ -1543,7 +1546,15 @@ func _descend() -> void:
 		_enter())
 
 func _thanks_explanation() -> void:
-	_note("","谢谢 means thank you. 谢谢你 explicitly thanks the person you are speaking to. 谢谢您 uses the respectful form of you.",_next)
+	_clear()
+	_panel(Rect2(76,146,488,191))
+	var examples := [["谢谢","xiè xie","Thank you."],["谢谢你","xiè xie nǐ","Explicitly thanks the person you are speaking to."],["谢谢您","xiè xie nín","A more respectful way to thank someone."]]
+	for i in examples.size():
+		var example: Array = examples[i]
+		var y := 153+i*48
+		_ruby(example[0],Rect2(90,y,122,43),19,11,example[1])
+		_label(example[2],Rect2(220,y,328,43),12)
+	_button("Continue",Rect2(438,304,112,26),_next,true)
 
 func _next() -> void:
 	if current.source=="S04" and card==2 and not book.records.has("谢谢你"):
