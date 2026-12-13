@@ -16,6 +16,7 @@ const GOLD := Color("#ffd37e")
 const LineTwo := preload("res://scripts/airport/line_two.gd")
 var cab_time := 0.0
 var phone_ringing := false
+var corridor_start := 0.0
 const PHONE := preload("res://assets/art/props/hotel_phone.svg")
 var room := ""
 var feet := Vector2(52, 250)
@@ -45,7 +46,7 @@ static func zone(source: String) -> int:
 	return 0
 
 func airport() -> bool:
-	return not room.begins_with("S09") and room not in ["maglev_cabin","maglev_link","maglev_platform","hotel_lobby","hotel_room"]
+	return not room.begins_with("S09") and room not in ["maglev_cabin","maglev_link","maglev_platform","hotel_lobby","hotel_room","hotel_corridor","convenience_store"]
 
 func limit() -> float:
 	return ROOMS.size()*640-22 if airport() else 618
@@ -138,6 +139,8 @@ func _draw() -> void:
 			_terminal_link()
 		elif room=="hotel_room":
 			_guest_room()
+		elif room=="hotel_corridor":
+			_hotel_corridor()
 		elif room=="convenience_store":
 			_convenience_store()
 		elif room=="hotel_lobby":
@@ -537,3 +540,31 @@ func _convenience_store() -> void:
 	for x in [72,568]:
 		prop(20,x,125)
 	draw_string(TEXT,Vector2(210,30),"7-ELEVEN",HORIZONTAL_ALIGNMENT_CENTER,220,18,GOLD)
+
+
+func _hotel_corridor() -> void:
+	for x in range(20):
+		for y in range(4,11):
+			Tiles.paint(self,0,Vector2(x*32,y*32))
+	draw_rect(Rect2(0,35,640,153),Color("#786477"))
+	draw_rect(Rect2(0,156,640,32),Color("#594b60"))
+	draw_rect(Rect2(0,184,640,5),Color("#c49b79"))
+	draw_rect(Rect2(0,222,640,78),Color("#41465e"))
+	for x in range(0,640,16):
+		draw_rect(Rect2(x,229,3,3),Color("#777084"))
+		draw_rect(Rect2(x,290,3,3),Color("#777084"))
+	for i in range(3):
+		var x := 112+i*176
+		draw_rect(Rect2(x-37,69,74,117),Color("#302c40"))
+		draw_rect(Rect2(x-32,74,64,112),Color("#8d6457"))
+		draw_rect(Rect2(x-26,80,52,96),Color("#a87962"),false,2)
+		draw_rect(Rect2(x+17,132,7,3),GOLD)
+		draw_rect(Rect2(x-24,47,48,17),Color("#342d40"))
+		draw_string(TEXT,Vector2(x-24,60),str(1701+i),HORIZONTAL_ALIGNMENT_CENTER,48,13,GOLD)
+		var lamp_x := x+61
+		draw_rect(Rect2(lamp_x,89,12,22),Color("#c49b79"))
+		draw_rect(Rect2(lamp_x+2,91,8,15),Color("#ffe3a0"))
+	var t := maxf(0.0,elapsed-corridor_start)
+	var npc_x := -35.0+t*65.0
+	if npc_x<680:
+		person(2,1,npc_x,282+sin(t*15.0)*1.5)
