@@ -71,7 +71,13 @@ func _add_pronunciation(word: String, word_row: HBoxContainer) -> void:
 	pronunciation.stream = clip
 	pronunciation.volume_db = -1.0
 	add_child(pronunciation)
-	word_row.add_child(audio_button(pronunciation))
+	var listen := audio_button(pronunciation)
+	var balance := Control.new()
+	balance.custom_minimum_size.x = listen.get_combined_minimum_size().x
+	balance.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	word_row.add_child(balance)
+	word_row.move_child(balance,0)
+	word_row.add_child(listen)
 	ready.connect(pronunciation.play,CONNECT_ONE_SHOT)
 
 static func audio_button(player: AudioStreamPlayer) -> Button:
