@@ -176,24 +176,44 @@ func _show_page() -> void:
 		return
 	if not vocabulary:
 		var reading := PackedStringArray()
-		reading.resize(line.length())
-		reading.fill("_")
-		var fragments := PackedStringArray()
+		var glosses := {}
+		for character in line:
+			reading.append("?" if character.unicode_at(0)>=0x4e00 and character.unicode_at(0)<=0x9fff else "_")
 		for pair in pages:
 			var place: String = pair[1]
 			var start := line.find(place)
 			if start < 0:
 				continue
-			fragments.append(book.words[place][1])
+			glosses[start] = [place.length(),book.words[place][1]]
 			for i in place.length():
 				reading[start+i] = PinyinLine.SYLLABLES[place][i]
-		english.text = "… " + " · ".join(fragments) + " …"
-		message_line = PinyinLine.new(line," ".join(reading),20,12)
-		message_line.add_theme_constant_override("separation",7)
+		english.text = ""
+		var annotated := HBoxContainer.new()
+		annotated.alignment = BoxContainer.ALIGNMENT_CENTER
+		annotated.add_theme_constant_override("separation",3)
+		var index := 0
+		while index < line.length():
+			var count := 1
+			var meaning := ""
+			if glosses.has(index):
+				count = glosses[index][0]
+				meaning = glosses[index][1]
+			var group := VBoxContainer.new()
+			group.add_theme_constant_override("separation",0)
+			var units := PackedStringArray()
+			for i in range(index,index+count):
+				units.append(reading[i])
+			group.add_child(PinyinLine.new(line.substr(index,count)," ".join(units),20,12))
+			var gloss := _label(meaning,12,Color.WHITE)
+			gloss.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			group.add_child(gloss)
+			annotated.add_child(group)
+			index += count
+		message_line = annotated
 		body.add_child(message_line)
 		body.move_child(message_line,1)
 	speaker.visible = not vocabulary
-	english.visible = not vocabulary
+	english.visible = false
 	thought.visible = false
 	if is_instance_valid(flashcard):
 		body.remove_child(flashcard)
