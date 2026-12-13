@@ -11,6 +11,8 @@ const GOLD := Color("#ffcf76")
 const MINT := Color("#9ce6d8")
 var art := Art.new()
 var book := Book.new()
+const History := preload("res://scripts/ui/card_history.gd")
+var history := History.new()
 var ui := Control.new()
 var music := AudioStreamPlayer.new()
 const Traveller := preload("res://scripts/player/traveller.gd")
@@ -121,6 +123,7 @@ func _music(track: String) -> void:
 	music.play()
 
 func _clear() -> void:
+	history.remember(ui)
 	tile_focus = null
 	walking = false
 	music.volume_db = walking_music_db-9.0
@@ -132,7 +135,7 @@ func _clear() -> void:
 		ui.remove_child(child)
 		child.queue_free()
 
-func _panel(rect: Rect2) -> void:
+func _panel(rect: Rect2, readable := true) -> void:
 	var panel := Panel.new()
 	panel.position = rect.position
 	panel.size = rect.size
@@ -146,6 +149,8 @@ func _panel(rect: Rect2) -> void:
 		style.shadow_size = 5
 	panel.add_theme_stylebox_override("panel",style)
 	ui.add_child(panel)
+	if readable:
+		history.attach(ui,panel)
 
 func _label(value: String, rect: Rect2, font_size := 14, tint := PAPER) -> void:
 	var label := Label.new()
@@ -159,11 +164,18 @@ func _label(value: String, rect: Rect2, font_size := 14, tint := PAPER) -> void:
 	label.add_theme_color_override("font_color",tint)
 	ui.add_child(label)
 
+func _back(at: Vector2, handler: Callable, focused := false) -> Button:
+	var button := History.arrow(handler)
+	button.position = at
+	ui.add_child(button)
+	if focused:
+		button.grab_focus()
+	return button
+
 func _button(value: String, rect: Rect2, handler: Callable, focus := false) -> Button:
 	var button := Button.new()
 	button.text = value
 	button.position = rect.position
-	button.size = rect.size
 	button.add_theme_font_size_override("font_size",12 if rect.size.y<33 else 14)
 	for state in ["normal","hover","pressed","focus"]:
 		var style := StyleBoxFlat.new()
@@ -176,6 +188,7 @@ func _button(value: String, rect: Rect2, handler: Callable, focus := false) -> B
 		style.set_border_width_all(2 if state == "focus" else 1)
 		style.set_corner_radius_all(6)
 		button.add_theme_stylebox_override(state,style)
+	button.size = rect.size
 	button.pressed.connect(handler)
 	ui.add_child(button)
 	if focus:
@@ -204,7 +217,7 @@ func _take_passport() -> void:
 	ui.add_child(passport)
 	passport.position = Vector2(-46,54)
 	passport.closed()
-	_button("Open passport",Rect2(224,278,192,34),_open_passport,true)
+	Passport.style_button(_button("Open passport",Rect2(247,278,146,28),_open_passport,true),true)
 
 func _open_passport() -> void:
 	ui.get_child(-1).hide()
@@ -226,6 +239,7 @@ func _select() -> void:
 	_label("Choose your traveller",Rect2(326,55,225,25),14,INK)
 	for i in 4:
 		var b := _button(["Indigo","Coral","Sunflower","Custom"][i],Rect2(338+(i%2)*102,89+int(i/2)*76,96,72),_edit.bind(i),i==book.avatar)
+		Passport.style_button(b)
 		b.icon = Traveller.headshot(Traveller.sheet(i,draft))
 		b.expand_icon = true
 		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -250,20 +264,27 @@ func _edit(index: int) -> void:
 	selected = index
 	_label("Custom traveller" if index==3 else "Traveller details",Rect2(326,54,225,26),14,INK)
 	name_input = LineEdit.new()
-	name_input.position = Vector2(94,202)
-	name_input.size = Vector2(202,33)
+	name_input.position = Vector2(116,213)
+	name_input.add_theme_font_size_override("font_size",12)
+	name_input.add_theme_stylebox_override("normal",Passport.paper_style(false))
+	name_input.add_theme_stylebox_override("focus",Passport.paper_style(true))
+	name_input.add_theme_color_override("font_color",INK)
+	name_input.add_theme_color_override("font_placeholder_color",Color("#53696a"))
+	name_input.add_theme_color_override("caret_color",INK)
+	name_input.alignment = HORIZONTAL_ALIGNMENT_CENTER
 	name_input.max_length = 16
 	name_input.placeholder_text = "Your name"
 	name_input.text = draft_name
 	name_input.text_changed.connect(func(value): draft_name = value)
 	name_input.text_submitted.connect(func(_value): _confirm())
 	ui.add_child(name_input)
+	name_input.size = Vector2(164,23)
 	if index==3:
 		for i in 4:
 			var y := 91+i*36
 			_label(["Skin","Eyes","Hair style","Hair colour"][i],Rect2(325,y,71,29),11,INK)
-			_button("‹",Rect2(397,y,30,29),_cycle.bind(i,-1))
-			_button("›",Rect2(516,y,30,29),_cycle.bind(i,1))
+			Passport.style_button(_button("‹",Rect2(399,y+2,26,25),_cycle.bind(i,-1)))
+			Passport.style_button(_button("›",Rect2(518,y+2,26,25),_cycle.bind(i,1)))
 			var value := Label.new()
 			value.name = "Option"+str(i)
 			value.position = Vector2(428,y)
@@ -275,8 +296,8 @@ func _edit(index: int) -> void:
 			ui.add_child(value)
 	else:
 		_label("Enter your name under the photo.",Rect2(342,119,190,62),14,INK)
-	_button("Back",Rect2(84,273,80,33),_select)
-	_button("Start journey",Rect2(397,273,156,33),_confirm)
+	Passport.style_button(_back(Vector2(84,273),_select),true)
+	Passport.style_button(_button("Start journey",Rect2(427,273,126,26),_confirm),true)
 	_refresh_preview()
 	name_input.grab_focus()
 	name_input.select_all()
@@ -314,6 +335,7 @@ func _place_passport() -> void:
 	create_tween().tween_property(passport,"position:y",35,.24)
 
 func _inspect_photo() -> void:
+	history.remember(ui)
 	for node in ui.get_children():
 		if node!=passport:
 			ui.remove_child(node)
@@ -321,7 +343,7 @@ func _inspect_photo() -> void:
 	create_tween().tween_property(passport,"position:x",76,.3)
 	Sound.play("page")
 	await passport.unfold(true)
-	_button("Continue",Rect2(263,273,114,33),_leave_desk,true)
+	Passport.style_button(_button("Continue",Rect2(263,273,114,28),_leave_desk,true),true)
 
 func _leave_desk() -> void:
 	_clear()
@@ -380,6 +402,7 @@ func _enter() -> void:
 
 func _hud() -> void:
 	_clear()
+	history.pages.clear()
 	walking = true
 	art.traffic.populate("terminal" if art.room=="S02-water" else art.room)
 	music.volume_db = walking_music_db
@@ -445,7 +468,7 @@ func _location_caption(location: String) -> void:
 
 func _phone() -> void:
 	_clear()
-	_panel(Rect2(192,60,256,253))
+	_panel(Rect2(192,60,256,253),false)
 	_label("Phone",Rect2(204,69,232,32),19,GOLD)
 	_button("Practice vocabulary",Rect2(213,108,214,35),_phone_practice,true)
 	var config := ConfigFile.new()
@@ -640,7 +663,7 @@ func _chat(item: Dictionary) -> void:
 		_button("Practise",Rect2(334,299,103,28),_recall.bind(item.review,item.prompt,_hud))
 	elif item.type == "blue":
 		_button("Learn optional word",Rect2(278,299,158,28),_side_word.bind(item),true)
-	_button("Back",Rect2(447,299,72,28),_hud,item.type!="blue")
+	_back(Vector2(120,301),_hud,item.type!="blue")
 
 func _side_word(item: Dictionary) -> void:
 	side_quiz = true
@@ -710,6 +733,8 @@ func _note(title: String, text: String, then: Callable, caption := "Continue", t
 	panel.custom_minimum_size.x = clampf(text.length()*6+28,258,380)
 	panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	ui.add_child(panel)
+	if caption!="Back":
+		history.attach(ui,panel)
 	var stack := VBoxContainer.new()
 	panel.add_child(stack)
 	for line in [title,text]:
@@ -724,10 +749,16 @@ func _note(title: String, text: String, then: Callable, caption := "Continue", t
 		label.add_theme_font_size_override("font_size",11 if line==title else 12)
 		label.add_theme_color_override("font_color",MINT if line==title else tint)
 		stack.add_child(label)
-	var button := _button(caption,Rect2(0,0,82,24),then)
-	button.reparent(stack,false)
-	button.size_flags_horizontal = Control.SIZE_SHRINK_END
-	button.custom_minimum_size = Vector2(82,24)
+	var button: Button
+	if caption=="Back":
+		button = History.arrow(then)
+		stack.add_child(button)
+		button.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	else:
+		button = _button(caption,Rect2(0,0,82,24),then)
+		button.reparent(stack,false)
+		button.size_flags_horizontal = Control.SIZE_SHRINK_END
+		button.custom_minimum_size = Vector2(82,24)
 	button.add_theme_font_size_override("font_size",11)
 	button.grab_focus()
 	panel.minimum_size_changed.connect(panel.reset_size,CONNECT_DEFERRED)
@@ -857,23 +888,25 @@ func _teach(word: String, prompt: String) -> void:
 	_clear()
 	book.learn(word)
 	var panel := PanelContainer.new()
-	panel.position = Vector2(192,80)
-	panel.custom_minimum_size.x = 256
+	panel.position.y = 80
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color("#132039fa")
 	style.border_color = Color("#7c90af")
 	style.set_border_width_all(1)
 	style.set_corner_radius_all(9)
 	for side in [SIDE_LEFT,SIDE_TOP,SIDE_RIGHT,SIDE_BOTTOM]:
-		style.set_content_margin(side,10)
+		style.set_content_margin(side,16 if side in [SIDE_LEFT,SIDE_RIGHT] else 10)
 	panel.add_theme_stylebox_override("panel",style)
 	ui.add_child(panel)
+	history.attach(ui,panel)
 	var stack := VBoxContainer.new()
 	stack.add_theme_constant_override("separation",8)
 	panel.add_child(stack)
 	var item: Array = book.words[word]
 	var flashcard := preload("res://scripts/ui/vocab_flashcard.gd").new(word,item[0],item[1])
 	stack.add_child(flashcard)
+	panel.custom_minimum_size.x = flashcard.lesson_width()
+	panel.position.x = floorf(320-panel.custom_minimum_size.x/2)
 	var proceed := Button.new()
 	var particle: bool = book.route.particles.has(word)
 	proceed.text = "Grammar" if particle else "Try it"
@@ -918,7 +951,8 @@ func _word_button(word: String, rect: Rect2, method: Callable, focus := false, l
 	for state in ["font_color","font_focus_color","font_hover_color","font_pressed_color","font_disabled_color"]:
 		button.add_theme_color_override(state,Color.TRANSPARENT)
 	var ink := INK if focus else PAPER
-	var ruby := Ruby.new(word,reading,mini(17, int(rect.size.y)-19),10,ink,ink)
+	var tile := rect.size.y == TILE_HEIGHT
+	var ruby := Ruby.new(word,reading,TILE_HANZI if tile else mini(17,int(rect.size.y)-19),TILE_PINYIN if tile else 10,ink,ink)
 	button.add_child(ruby)
 	ruby.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	return button
@@ -981,19 +1015,26 @@ func _missing_word() -> void:
 		var word: String = exercise.choices[i]
 		_word_button(word,Rect2(65+i*171,279,165,40),_grade.bind(word),i==0)
 
+const TILE_HEIGHT := 35
+const TILE_HANZI := 14
+const TILE_PINYIN := 9
+
 func _tile_width(word: String) -> float:
 	if word.is_empty():
-		return 49
-	var glyph := Ruby.new(word,"",17,10)
-	var width := maxf(45,ceilf(glyph.get_combined_minimum_size().x)+18)
+		return 39
+	var glyph := Ruby.new(word,"",TILE_HANZI,TILE_PINYIN)
+	var width := maxf(36,ceilf(glyph.get_combined_minimum_size().x)+10)
 	glyph.free()
 	return width
 
 func _sentence_order() -> void:
+	# Rearranging tiles updates the same prompt.
+	if ui.has_node("Slot0"):
+		history.active = false
 	_clear()
-	_panel(Rect2(191,166,258,171))
-	_label(exercise.meaning,Rect2(200,170,240,23),14)
-	_label("Drag the words into place",Rect2(200,193,240,18),11,MINT)
+	_panel(Rect2(210,173,220,164))
+	_label(exercise.meaning,Rect2(220,179,200,21),14)
+	_label("Build your response",Rect2(220,200,200,17),11,MINT)
 	var bank_widths := PackedFloat32Array()
 	var slot_widths := PackedFloat32Array()
 	var bank_x := 320.0
@@ -1009,7 +1050,7 @@ func _sentence_order() -> void:
 	for i in exercise_choices.size():
 		var tile: String = exercise_selection[i]
 		var slot: Button
-		var rect := Rect2(slot_x+3,214,slot_widths[i],40)
+		var rect := Rect2(slot_x+3,220,slot_widths[i],TILE_HEIGHT)
 		slot_x += slot_widths[i]+6
 		if tile.is_empty():
 			slot = _button("",rect,func(): pass)
@@ -1022,20 +1063,24 @@ func _sentence_order() -> void:
 		slot.set_drag_forwarding(_drag_word.bind(slot,tile),_accept_word,_drop_word.bind(i))
 		var word: String = exercise_choices[i]
 		if word not in exercise_selection:
-			var bank := _word_button(word,Rect2(bank_x+3,259,bank_widths[i],40),_append_tile.bind(word))
+			var bank := _word_button(word,Rect2(bank_x+3,261,bank_widths[i],TILE_HEIGHT),_append_tile.bind(word))
 			bank.set_drag_forwarding(_drag_word.bind(bank,word),_accept_word,_drop_word.bind(-1))
 			if not tile_focus:
 				tile_focus = bank
 		else:
-			var space := _button("",Rect2(bank_x+3,259,bank_widths[i],40),func(): pass)
+			var space := _button("",Rect2(bank_x+3,261,bank_widths[i],TILE_HEIGHT),func(): pass)
 			space.focus_mode = Control.FOCUS_NONE
 			space.modulate.a = .25
 			space.set_drag_forwarding(Callable(),_accept_word,_drop_word.bind(-1))
 		bank_x += bank_widths[i]+6
-	var reset := _button("Reset",Rect2(205,305,64,24),_reset_tiles)
+	var reset := _button("Reset",Rect2(253,304,62,23),_reset_tiles)
+	reset.add_theme_stylebox_override("disabled",reset.get_theme_stylebox("normal"))
+	reset.size.y = 23
 	reset.disabled = exercise_selection.count("")==exercise_selection.size()
 	var complete := not exercise_selection.has("")
-	var submit := _button("Check sentence",Rect2(308,305,127,24),_submit_sentence,complete)
+	var submit := _button("Check",Rect2(325,304,62,23),_submit_sentence,complete)
+	submit.add_theme_stylebox_override("disabled",submit.get_theme_stylebox("normal"))
+	submit.size.y = 23
 	submit.disabled = not complete
 
 func _drag_word(_at: Vector2, button: Button, word: String) -> Variant:
@@ -1043,8 +1088,8 @@ func _drag_word(_at: Vector2, button: Button, word: String) -> Variant:
 		return null
 	var preview := PanelContainer.new()
 	preview.add_theme_stylebox_override("panel",button.get_theme_stylebox("focus"))
-	preview.custom_minimum_size = Vector2(74,35)
-	preview.add_child(Ruby.new(word,"",17,10,PAPER,MINT))
+	preview.custom_minimum_size = button.size
+	preview.add_child(Ruby.new(word,"",TILE_HANZI,TILE_PINYIN,PAPER,MINT))
 	button.set_drag_preview(preview)
 	return word
 
@@ -1343,7 +1388,7 @@ func _maglev_interact() -> void:
 			elif carriage != 0:
 				_clear()
 				_frame("CHECK YOUR TICKET", "The door says %s. Your ticket says 二. Try another door." % ["一","二","三"][carriage-1])
-				_button("Back to platform",Rect2(206,288,228,35),_hud,true)
+				_back(Vector2(66,297),_hud,true)
 
 func _ticket_closeup() -> void:
 	Sound.play("page")
@@ -1526,7 +1571,7 @@ func _book() -> void:
 	var words := book.records.keys()
 	var due := book.due()
 	var pages := maxi(1,ceili(words.size()/5.0))
-	_panel(Rect2(37,31,566,298))
+	_panel(Rect2(37,31,566,298),false)
 	_label("WORD BOOK     /     %d seen     ·     %d due     /     %d of %d" % [words.size(),due.size(),page+1,pages],Rect2(45,42,550,23),15,GOLD)
 	for i in range(page*5,mini(page*5+5,words.size())):
 		var w: String = words[i]
@@ -1536,11 +1581,11 @@ func _book() -> void:
 		_listen(w,Rect2(185,y+1,34,28))
 		_label(data[1],Rect2(226,y,156,31),13)
 		_label(book.status(w),Rect2(382,y,210,31),13)
-	_button("‹",Rect2(58,272,56,39),_turn.bind(-1)).disabled = page==0
-	_button("›",Rect2(120,272,56,39),_turn.bind(1)).disabled = page+1==pages
+	_button("‹",Rect2(116,272,42,39),_turn.bind(-1)).disabled = page==0
+	_button("›",Rect2(164,272,42,39),_turn.bind(1)).disabled = page+1==pages
 	if not due.is_empty():
-		_button("Review next",Rect2(202,272,210,39),_recall.bind(due[0],"How do you say “%s”?" % book.words[due[0]][1],_book),true)
-	_button("Back",Rect2(438,272,144,39),_close_book,due.is_empty())
+		_button("Review next",Rect2(370,272,210,39),_recall.bind(due[0],"How do you say “%s”?" % book.words[due[0]][1],_book),true)
+	_back(Vector2(58,279),_close_book,due.is_empty())
 
 func _turn(step: int) -> void:
 	page += step

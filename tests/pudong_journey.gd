@@ -74,19 +74,35 @@ func _run() -> void:
 	current_scene.flight_time = 3.0
 	current_scene._process(0)
 	assert(current_scene.heading.modulate.a==1 and current_scene.plane.position==root.get_visible_rect().size/2)
+	assert(current_scene.music.playing)
 	current_scene._finish_flight()
 	await scene_changed
 	await process_frame
 	for step in current_scene.book.route.basics:
 		assert(current_scene.speaker.text==step[0])
+		if step[0]=="PRONUNCIATION":
+			await process_frame
+			assert(root.gui_get_focus_owner().name=="Pronunciation")
+			_key(KEY_ENTER)
+			await process_frame
+			assert(root.gui_get_focus_owner()==current_scene.next_button)
 		_key(KEY_ENTER)
 		await process_frame
+	await create_timer(.8).timeout
+	assert(current_scene.view.texture.resource_path.ends_with("cabin_forward.png"))
 	for i in range(6):
 		_key(KEY_ENTER)
 		await process_frame
 		if i%2==0:
 			await process_frame
+			var listen := _find_button(current_scene.flashcard,"Pronunciation")
+			assert(listen and listen.is_visible_in_tree() and listen.icon)
+			assert(current_scene.card.get_global_rect().encloses(listen.get_global_rect()))
 			assert(current_scene.card.get_global_rect().end.y <= root.get_visible_rect().end.y)
+	current_scene.back.pressed.emit()
+	assert(current_scene.vocabulary and current_scene.page==2)
+	current_scene._next_page()
+	await process_frame
 	assert(not current_scene.thought.visible)
 	assert(current_scene.english.text=="… China · Shanghai · Pudong …")
 	var syllables := PackedStringArray()
@@ -97,7 +113,7 @@ func _run() -> void:
 	assert(" ".join(syllables)=="zhōng guó shàng hǎi pǔ dōng")
 	_key(KEY_ENTER)
 	await process_frame
-	assert(current_scene.thought.visible and not current_scene.message_line.visible)
+	assert(not current_scene.speaker.visible and current_scene.thought.visible and not current_scene.message_line.visible)
 	_key(KEY_ENTER)
 	await scene_changed
 	game = current_scene
@@ -124,6 +140,14 @@ func _run() -> void:
 	_key(KEY_E)
 	_press("Learn optional word")
 	_press("Try it")
+	var typed := root.gui_get_focus_owner() as LineEdit
+	typed.text = "kaf"
+	var prior_records: Dictionary = game.book.records.duplicate(true)
+	_press("Previous text")
+	assert(not game.ui.visible)
+	_find_button(game.history.reader,"Return").pressed.emit()
+	assert(game.ui.visible and root.gui_get_focus_owner()==typed and typed.text=="kaf")
+	assert(game.book.records==prior_records)
 	game._typed("kafei")
 	assert(game.stop==0 and game.book.records.has("咖啡"))
 	game.art.feet = Vector2(52,250)
@@ -259,7 +283,7 @@ func _run() -> void:
 					var platform_x := 0
 					game.art.feet = Vector2(platform_x+286,231)
 					_key(KEY_E)
-					_press("Back to platform")
+					_press("Back")
 					assert(game.art.ride < 0)
 					game.art.feet = Vector2(platform_x+425,231)
 					_key(KEY_E)
@@ -338,7 +362,7 @@ func _run() -> void:
 					assert(root.gui_get_focus_owner() is Button)
 					for tile in exercise.tiles:
 						_press(tile)
-					_press("Check sentence")
+					_press("Check")
 					continue
 				"match":
 					for word in exercise.words:

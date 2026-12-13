@@ -4,7 +4,7 @@ Before making design, art, writing, or implementation decisions for this game, r
 
 ## Shanghai arrival and review
 
-- Follow the active path from flight_intro to arrival_window to scenes/airport/journey.tscn. Finish the captain’s lesson before character selection and keep the night window visible. The standalone airport and taxi scenes are legacy content.
+- Follow the active path from flight_intro to arrival_window to scenes/airport/journey.tscn. Finish the captain’s lesson before character selection and keep the night window visible until the forward cabin announcement. The standalone airport and taxi scenes are legacy content.
 - Use the supplied airport concept as the visual reference. Keep large fixtures whole across grid cells. Preserve the selected traveller, including facing direction, across playable rooms. Check at the native 640×360 viewport with nearest filtering.
 - Keep objectives, language and curriculum references in assets/data. Introduce at most three new target words in a stop, then reuse them in later situations. Separate regional context from universal claims. Give players a chance to produce an answer before revealing choices.
 - Keep reviews optional. An introduction is not a successful recall. Grade the first attempt once, give the correction with tones and meaning, and continue after a miss. Preserve user://pudong_words.cfg across sessions.

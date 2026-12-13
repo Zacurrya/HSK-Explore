@@ -24,6 +24,7 @@ const PICTURES := {
 
 const TERMINAL_ICONS := {"咖啡":21,"水":10,"热":10,"冷":10,"名字":11,"包":19,"一":18,"三":19,"票":13}
 
+var definition := Label.new()
 var pronunciation := AudioStreamPlayer.new()
 
 func _init(word: String, pinyin: String, meaning: String) -> void:
@@ -46,27 +47,27 @@ func _init(word: String, pinyin: String, meaning: String) -> void:
 		image.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		image.custom_minimum_size.y = 68
 		add_child(image)
-	add_child(preload("res://scripts/ui/pinyin_line.gd").new(word,pinyin,29,15))
-	var definition := Label.new()
+	var word_row := HBoxContainer.new()
+	word_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	word_row.add_theme_constant_override("separation",12)
+	add_child(word_row)
+	word_row.add_child(preload("res://scripts/ui/pinyin_line.gd").new(word,pinyin,29,15))
 	definition.text = meaning
 	definition.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	definition.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	definition.add_theme_font_size_override("font_size",14)
 	definition.add_theme_color_override("font_color",Color("#9ce6d8"))
 	add_child(definition)
-	_add_pronunciation(word)
+	_add_pronunciation(word,word_row)
 
-func _add_pronunciation(word: String) -> void:
+func _add_pronunciation(word: String, word_row: HBoxContainer) -> void:
 	var clip := preload("res://scripts/ui/pronunciation_library.gd").clip(word)
 	if clip == null:
 		return
 	pronunciation.stream = clip
 	pronunciation.volume_db = -1.0
 	add_child(pronunciation)
-	var audio_row := HBoxContainer.new()
-	audio_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	audio_row.add_child(audio_button(pronunciation))
-	add_child(audio_row)
+	word_row.add_child(audio_button(pronunciation))
 	ready.connect(pronunciation.play,CONNECT_ONE_SHOT)
 
 static func audio_button(player: AudioStreamPlayer) -> Button:
@@ -74,8 +75,22 @@ static func audio_button(player: AudioStreamPlayer) -> Button:
 	button.name = "Pronunciation"
 	button.icon = preload("res://assets/art/ui/audio_icon.png")
 	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	for state in ["normal","hover","pressed","focus"]:
+		var style := StyleBoxFlat.new()
+		style.bg_color = Color("#25465d") if state=="normal" else Color("#416889")
+		style.border_color = Color("#83c6c9") if state=="normal" else Color("#ffd189")
+		style.set_border_width_all(1)
+		style.set_corner_radius_all(5)
+		button.add_theme_stylebox_override(state,style)
 	button.custom_minimum_size = Vector2(34,26)
 	button.tooltip_text = "Replay pronunciation"
 	button.accessibility_name = "Replay pronunciation"
 	button.pressed.connect(player.play)
 	return button
+
+func lesson_width() -> float:
+	var font := definition.get_theme_font("font")
+	var size := definition.get_theme_font_size("font_size")
+	var width := font.get_string_size(definition.text,HORIZONTAL_ALIGNMENT_LEFT,-1,size).x
+	return clampf(ceilf(width)+40,264,616)

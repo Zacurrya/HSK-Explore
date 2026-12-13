@@ -34,7 +34,7 @@ Use descriptive lowercase names with underscores. Keep the original source art a
 
 ## Sound and navigation
 
-- The menu uses the original 24-second instrumental loop `audio/music/river_lights.wav`. The flight is silent. Terminal and Maglev sequences retain their own music.
+- The menu uses the original 24-second instrumental loop `audio/music/river_lights.wav`. The flight uses `audio/music/music_skyline_loop.wav` until landing or skip. Terminal and Maglev sequences retain their own music.
 - `audio/sfx/` contains short synthesized cues for the cabin chime, water pour, ticket reader, passing train, advancing dialogue and correct recall. The Sound autoload saves the mute setting in `user://sound.cfg`.
 - Continue resumes the current stop. Replay starts the flight again and preserves vocabulary history. Choosing a traveller starts a new route checkpoint.
 

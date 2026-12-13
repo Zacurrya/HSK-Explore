@@ -6,6 +6,7 @@ const WINDOW_VIEW := "res://assets/art/backgrounds/pudong_window_night.png"
 const ARRIVAL_MUSIC := "res://assets/audio/music/music_night_gate_loop.wav"
 const NEXT_SCENE := "res://scenes/airport/journey.tscn"
 
+var view := TextureRect.new()
 var guide := 0
 var page := 0
 var music: AudioStreamPlayer
@@ -19,6 +20,8 @@ const Flashcard := preload("res://scripts/ui/vocab_flashcard.gd")
 var vocabulary := false
 var body: VBoxContainer
 var flashcard: Control
+var back: Button
+var announced := false
 var next_button: Button
 var fade: ColorRect
 
@@ -27,8 +30,8 @@ var book := preload("res://scripts/airport/word_book.gd").new()
 var pages: Array = book.route.captain
 
 func _ready() -> void:
-	get_window().content_scale_mode = Window.CONTENT_SCALE_MODE_VIEWPORT
-	var view := TextureRect.new()
+	get_window().content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
+	get_window().set_use_oversampling(true)
 	view.texture = preload(WINDOW_VIEW)
 	view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	view.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
@@ -66,7 +69,7 @@ func _ready() -> void:
 
 	var margin := MarginContainer.new()
 	for side in ["left", "top", "right", "bottom"]:
-		margin.add_theme_constant_override("margin_" + side, 7)
+		margin.add_theme_constant_override("margin_" + side, 16 if side in ["left","right"] else 9)
 	card.add_child(margin)
 	body = VBoxContainer.new()
 	body.add_theme_constant_override("separation", 3)
@@ -84,6 +87,8 @@ func _ready() -> void:
 	body.add_child(thought)
 	var row := HBoxContainer.new()
 	body.add_child(row)
+	back = preload("res://scripts/ui/card_history.gd").arrow(_previous_page)
+	row.add_child(back)
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(spacer)
@@ -108,11 +113,31 @@ func _ready() -> void:
 	hud.add_child(fade)
 	var fade_tween := create_tween()
 	fade_tween.tween_property(fade, "modulate:a", 0.0, 0.7)
-	Sound.play("cabin")
 	_show_page()
 
 
+func _previous_page() -> void:
+	if next_button.disabled:
+		return
+	if thought.visible:
+		thought.hide()
+	elif guide < book.route.basics.size():
+		guide = maxi(0,guide-1)
+	elif vocabulary:
+		vocabulary = false
+	elif page > 0:
+		page -= 1
+		vocabulary = true
+	else:
+		guide -= 1
+		view.texture = preload(WINDOW_VIEW)
+	next_button.grab_focus()
+	_show_page()
+
 func _show_page() -> void:
+	back.visible = guide > 0
+	speaker.show()
+	english.show()
 	var summary := page == pages.size()
 	var line: String = book.route.arrival_summary if summary else pages[page][0]
 	speaker.text = "机长广播  ·  CAPTAIN"
@@ -131,10 +156,14 @@ func _show_page() -> void:
 			var row := HBoxContainer.new()
 			row.alignment = BoxContainer.ALIGNMENT_CENTER
 			var player := AudioStreamPlayer.new()
-			player.stream = preload("res://scripts/ui/pronunciation_library.gd").clip("中国")
+			player.stream = preload("res://scripts/ui/pronunciation_library.gd").clip(step[1])
 			row.add_child(player)
-			row.add_child(PinyinLine.new("中国","zhōng guó",18,11))
-			row.add_child(Flashcard.audio_button(player))
+			row.add_theme_constant_override("separation",10)
+			row.add_child(PinyinLine.new(step[1],"",20,12))
+			var listen := Flashcard.audio_button(player)
+			row.add_child(listen)
+			listen.grab_focus.call_deferred()
+			listen.pressed.connect(next_button.grab_focus)
 			message_line = row
 		else:
 			var example := _label(step[1],18,Color("#ffd079"))
@@ -185,7 +214,14 @@ func _position_card() -> void:
 	if not is_inside_tree():
 		return
 	var viewport_size := get_viewport_rect().size
-	var width := minf(264.0 if vocabulary else (332.0 if guide<book.route.basics.size() else 560.0),viewport_size.x-24.0)
+	var width := 560.0
+	if vocabulary:
+		width = flashcard.lesson_width()
+	elif guide < book.route.basics.size():
+		var font := english.get_theme_font("font")
+		var size := english.get_theme_font_size("font_size")
+		width = maxf(332,ceilf(font.get_string_size(english.text,HORIZONTAL_ALIGNMENT_LEFT,-1,size).x)+40)
+	width = minf(width,viewport_size.x-24)
 	card.size = Vector2(width,card.get_combined_minimum_size().y)
 	card.position = Vector2(floorf((viewport_size.x-width)/2),viewport_size.y-card.size.y-29)
 
@@ -196,6 +232,20 @@ func _next_page() -> void:
 		return
 	if guide < book.route.basics.size():
 		guide += 1
+		if guide == book.route.basics.size():
+			next_button.disabled = true
+			back.disabled = true
+			await create_tween().tween_property(fade,"modulate:a",1.0,0.28).finished
+			view.texture = preload("res://assets/art/backgrounds/cabin_forward.png")
+			_show_page()
+			if not announced:
+				announced = true
+				Sound.play("cabin")
+			await create_tween().tween_property(fade,"modulate:a",0.0,0.4).finished
+			next_button.disabled = false
+			back.disabled = false
+			next_button.grab_focus()
+			return
 		_show_page()
 		return
 	if not vocabulary and page < pages.size():
@@ -210,7 +260,7 @@ func _next_page() -> void:
 		return
 	if not thought.visible:
 		message_line.hide()
-		speaker.text = "MY THOUGHTS"
+		speaker.hide()
 		english.hide()
 		thought.show()
 		_position_card.call_deferred()

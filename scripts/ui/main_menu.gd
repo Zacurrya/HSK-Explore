@@ -2,6 +2,7 @@ extends Node2D
 
 const SKY := preload("res://assets/art/backgrounds/shanghai_menu.png")
 const Journey := preload("res://scenes/airport/journey.tscn")
+const PIXEL := preload("res://assets/art/ui/fonts/pixelify_sans.ttf")
 const GOLD := Color("#ffd189")
 const INK := Color("#14223d")
 var book := preload("res://scripts/airport/word_book.gd").new()
@@ -41,13 +42,13 @@ func _ready() -> void:
 	music.play()
 	var saved := book.checkpoint()
 	if saved >= 0:
-		_button("Continue journey",150,_start.bind(true),true)
-		_button("Replay opening",194,_start.bind(false))
+		_button("Continue journey",157,_start.bind(true),true)
+		_button("Replay opening",191,_start.bind(false))
 	else:
 		_button("Begin journey",175,_start.bind(false),true)
-	words = _button("Word book",238 if saved >= 0 else 219,_review)
+	words = _button("Word book",225 if saved >= 0 else 209,_review)
 	_update_words()
-	sound_button = _button("",282 if saved >= 0 else 263,_toggle)
+	sound_button = _button("",259 if saved >= 0 else 243,_toggle)
 	_sound_label()
 
 func _center() -> void:
@@ -69,23 +70,35 @@ func _draw() -> void:
 	if not menu.visible:
 		return
 	draw_set_transform(menu.position)
-	draw_texture(preload("res://assets/art/ui/hsk_explore.png"),Vector2(36,19))
+	_wordmark("HSK",Vector2(38,72),58,Color("#fff3d7"))
+	_wordmark("EXPLORE",Vector2(39,111),39,GOLD)
+	draw_texture_rect(preload("res://assets/art/ui/menu_flight.png"),Rect2(151,28,80,48),false)
 	draw_rect(Rect2(40,130,24,2),GOLD)
 	draw_string(preload("res://assets/art/ui/fonts/noto_sc.otf"),Vector2(72,136),"上海    /    SHANGHAI",HORIZONTAL_ALIGNMENT_LEFT,-1,13,GOLD)
 
 
+func _wordmark(title: String, at: Vector2, size: int, color: Color) -> void:
+	draw_string_outline(PIXEL,at+Vector2(0,3),title,HORIZONTAL_ALIGNMENT_LEFT,-1,size,4,Color("#0b1530"))
+	draw_string(PIXEL,at+Vector2(0,3),title,HORIZONTAL_ALIGNMENT_LEFT,-1,size,Color("#aa5853"))
+	draw_string(PIXEL,at,title,HORIZONTAL_ALIGNMENT_LEFT,-1,size,color)
+
 func _button(title: String, y: int, handler: Callable, primary := false) -> Button:
 	var b := Button.new()
 	b.position = Vector2(40,y)
-	b.size = Vector2(213,37)
+	b.size = Vector2(162,27)
 	b.text = title
-	b.add_theme_font_size_override("font_size",15)
+	b.add_theme_font_override("font",PIXEL)
+	b.add_theme_font_size_override("font_size",12)
+	b.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	for state in ["normal","hover","pressed","focus","disabled"]:
-		var box := StyleBoxFlat.new()
-		box.set_corner_radius_all(5)
-		box.bg_color = GOLD if primary else Color("#203451f2")
-		box.border_color = Color.WHITE if state in ["focus","hover"] else Color("#627593")
-		box.set_border_width_all(2 if state in ["focus","hover"] else 1)
+		var box := StyleBoxTexture.new()
+		box.texture = preload("res://assets/art/ui/menu_cut.png")
+		box.set_texture_margin_all(7)
+		box.set_content_margin_all(2)
+		var active: bool = state in ["focus","hover","pressed"]
+		box.modulate_color = (Color("#ffe3ab") if active else GOLD) if primary else (Color("#446080") if active else Color("#253d60"))
+		if state == "disabled":
+			box.modulate_color = Color("#1c304c")
 		b.add_theme_stylebox_override(state,box)
 	for state in ["font_color","font_focus_color","font_hover_color","font_pressed_color"]:
 		b.add_theme_color_override(state,INK if primary else Color.WHITE)

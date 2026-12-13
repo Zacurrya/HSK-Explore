@@ -85,3 +85,17 @@ func unfold(officer := false) -> void:
 		flip.tween_property(hand,"position:y",-108,.25)
 	await flip.finished
 	hand.hide()
+
+static func paper_style(focused: bool, dark := false) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("#713249") if dark else Color("#fff5dc")
+	style.border_color = Color("#cb852f") if focused else (Color("#542436") if dark else Color("#8da699"))
+	style.set_border_width_all(2 if focused else 1)
+	style.set_corner_radius_all(4)
+	return style
+
+static func style_button(button: Button, dark := false) -> void:
+	for state in ["normal","hover","focus","pressed"]:
+		button.add_theme_stylebox_override(state,paper_style(state!="normal",dark))
+		button.add_theme_color_override("font_"+("" if state=="normal" else state+"_")+"color",Color("#fff5dc") if dark else INK)
+	button.add_theme_font_size_override("font_size",12)
