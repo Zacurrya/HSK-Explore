@@ -35,6 +35,8 @@ var ticket_lift := 0.0
 var descending := false
 
 func vertical_scroll() -> float:
+	if room=="S09-night-street":
+		return clampf(roundf(feet.y)-220,0,640)
 	return clampf(roundf(feet.y)-222,0,256) if room=="S03" else (clampf(roundf(feet.y)-222,0,360) if room=="S05" else 0.0)
 
 static func zone(source: String) -> int:
@@ -171,10 +173,11 @@ func _draw() -> void:
 			RainyArrival.station(self)
 		elif room=="S09-night-street":
 			for i in range(3):
-				draw_set_transform(Vector2(i*640-offset,0))
+				draw_set_transform(Vector2(i*640-offset,-vertical_scroll()))
 				RainyArrival.courtyard(self,i==0)
 				RainyArrival.trees(self,feet.y,false)
-			draw_set_transform(Vector2(-offset,0))
+			draw_set_transform(Vector2(-offset,-vertical_scroll()))
+			_draw_cycle_network()
 			_sign(1680,145,"7-ELEVEN")
 			draw_rect(Rect2(1700,169,80,48),Color("#40586b"))
 		elif room=="S09-hotel":
@@ -203,11 +206,17 @@ func _draw() -> void:
 			person(2,review_guest_face,review_guest.x,review_guest.y)
 	if room=="S09-night-street" and night_price_guest:
 		person(2,0,960,235)
+	if room=="S09-night-street":
+		for i in bike_positions.size():
+			if i!=mounted_bike:
+				_draw_bike(bike_positions[i],i,3)
 	var ground := feet.round()
 	draw_rect(Rect2(ground.x-13,ground.y-3,26,5),Color("#39283969"))
+	if room=="S09-night-street" and mounted_bike>=0:
+		_draw_bike(ground,mounted_bike,face)
 	if traveller:
-		var phase := int(step_time*10)%4
-		_piece(Rect2(ground-Vector2(20,60),Vector2(40,60)),Rect2(face*64,phase*96,64,96),traveller)
+		var phase := 0 if mounted_bike>=0 else int(step_time*10)%4
+		_piece(Rect2(ground-Vector2(20,60 if mounted_bike<0 else 72),Vector2(40,60)),Rect2(face*64,phase*96,64,96),traveller)
 	if picked:
 		prop(19,ground.x-20,ground.y-1)
 	traffic.draw_people(self,feet,true,in_hall and feet.y<=273)
@@ -216,11 +225,11 @@ func _draw() -> void:
 		traffic.draw_side(self)
 	if room=="S09-night-street":
 		for i in range(3):
-			draw_set_transform(Vector2(i*640-offset,0))
+			draw_set_transform(Vector2(i*640-offset,-vertical_scroll()))
 			RainyArrival.trees(self,feet.y,true)
 		draw_set_transform(Vector2.ZERO)
 		RainyArrival.rain(self,elapsed)
-		draw_set_transform(Vector2(-offset,0))
+		draw_set_transform(Vector2(-offset,-vertical_scroll()))
 	if room=="S09-hotel":
 		RainyArrival.trees(self,feet.y,true)
 		if hotel_cab_start >= 0.0:
@@ -767,3 +776,49 @@ func _lobby_furniture(x: int) -> void:
 	draw_rect(Rect2(tx+5,229,62,2),Color("#e0b78a"))
 	draw_rect(Rect2(tx+29,234,15,11),Color("#e5d8b9"))
 	draw_rect(Rect2(tx+31,235,11,2),Color("#fff0d0"))
+
+var bike_positions: Array[Vector2] = [Vector2(440,300),Vector2(490,300),Vector2(540,300),Vector2(590,300)]
+var mounted_bike := -1
+
+func nearby_bike() -> int:
+	for i in bike_positions.size():
+		if feet.distance_to(bike_positions[i])<28:
+			return i
+	return -1
+
+func _draw_bike(at: Vector2, index: int, direction: int) -> void:
+	var tint := Color("#58b9e8") if index%2==0 else Color("#f4c94c")
+	var axis := Vector2(1,0) if direction in [1,3] else Vector2(0,0.65)
+	var a := at-axis*15-Vector2(0,8)
+	var b := at+axis*15-Vector2(0,8)
+	for wheel in [a,b]:
+		draw_circle(wheel,8,Color("#151b29"))
+		draw_arc(wheel,6,0,TAU,16,Color("#8293a5"),1)
+	var seat := at-Vector2(0,24)
+	draw_line(a,seat,tint,3)
+	draw_line(seat,b,tint,3)
+	draw_line(a,b,tint,2)
+	draw_line(b,b-Vector2(0,20),tint,3)
+	draw_line(seat-Vector2(5,0),seat+Vector2(5,0),Color("#171d28"),3)
+
+func _draw_cycle_network() -> void:
+	draw_rect(Rect2(0,320,1920,680),Color("#414b59"))
+	for x in range(0,1920,32):
+		for y in range(320,1000,32):
+			draw_rect(Rect2(x,y,32,32),Color("#333d4c"),false,1)
+	var routes: Array[PackedVector2Array] = [
+		PackedVector2Array([Vector2(0,420),Vector2(1800,420),Vector2(1840,460),Vector2(1840,820),Vector2(1800,860),Vector2(160,860),Vector2(120,820),Vector2(120,460),Vector2(160,420)]),
+		PackedVector2Array([Vector2(720,420),Vector2(720,620),Vector2(760,660),Vector2(1440,660),Vector2(1480,620),Vector2(1480,420)]),
+		PackedVector2Array([Vector2(500,300),Vector2(500,420)])]
+	for route in routes:
+		draw_polyline(route,Color("#202838"),112)
+		draw_polyline(route,Color("#768392"),2)
+		draw_polyline(route,Color("#284e48"),42)
+		draw_polyline(route,Color("#a6b9ae"),1)
+	for x in range(420,620,50):
+		draw_rect(Rect2(x-20,275,40,44),Color("#83949c"),false,1)
+	_sign(440,260,"BIKE PARKING")
+	for x in range(240,680,32):
+		draw_rect(Rect2(x,520,32,34),Color("#29483c"))
+		draw_rect(Rect2(x,542,32,12),Color("#526171"))
+		draw_rect(Rect2(x,530,3,24),Color("#202b39"))
