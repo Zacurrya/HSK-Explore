@@ -18,13 +18,8 @@ static func arrow(handler: Callable, description := "Back") -> Button:
 	button.accessibility_name = description
 	button.custom_minimum_size = Vector2(32,24)
 	button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	for state in ["normal","pressed","focus","hover"]:
-		var style := StyleBoxFlat.new()
-		style.set_corner_radius_all(5)
-		style.set_border_width_all(1)
-		style.bg_color = Color("#253d60")
-		style.border_color = Color("#627699") if state=="normal" else Color("#ffdc96")
-		button.add_theme_stylebox_override(state,style)
+	for state in ["normal","hover","pressed","focus","disabled"]:
+		button.add_theme_stylebox_override(state,StyleBoxEmpty.new())
 	button.pressed.connect(handler)
 	return button
 
