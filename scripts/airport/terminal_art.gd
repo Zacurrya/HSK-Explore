@@ -81,6 +81,9 @@ var cabin_sheets: Array[Texture2D] = []
 const Traveller := preload("res://scripts/player/traveller.gd")
 var residential := false
 var story_npc := false
+var review_guest_visible := false
+var review_guest := Vector2.ZERO
+var review_guest_face := 1
 var taxi_ride := false
 var ride := -1.0
 var picked := false
@@ -164,6 +167,8 @@ func _draw() -> void:
 	if in_hall and feet.y>273:
 		traffic.rail(self)
 		traffic.draw_side(self,feet.y)
+	if review_guest_visible:
+		person(2,review_guest_face,review_guest.x,review_guest.y)
 	var ground := feet.round()
 	draw_rect(Rect2(ground.x-13,ground.y-3,26,5),Color("#39283969"))
 	if traveller:
