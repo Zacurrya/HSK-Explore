@@ -207,7 +207,40 @@ func _picture(texture: Texture2D, at: Vector2) -> TextureRect:
 
 func _bag() -> void:
 	_clear()
-	_picture(preload("res://assets/art/props/carry_on.png"),Vector2(190,86))
+	# First-person downward view: carpet, seat ahead, shoes and carry-on.
+	var shot := Control.new()
+	shot.size = Vector2(640,360)
+	shot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ui.add_child(shot)
+	shot.draw.connect(func():
+		shot.draw_rect(Rect2(0,0,640,360),Color("#30394d"))
+		for y in range(0,360,8):
+			for x in range(0,640,16):
+				shot.draw_rect(Rect2(x+(y%16),y,3,2),Color("#414a60"))
+		shot.draw_colored_polygon(PackedVector2Array([Vector2(0,0),Vector2(116,0),Vector2(178,360),Vector2(0,360)]),Color("#536174"))
+		shot.draw_colored_polygon(PackedVector2Array([Vector2(524,0),Vector2(640,0),Vector2(640,360),Vector2(462,360)]),Color("#536174"))
+		shot.draw_rect(Rect2(160,0,320,79),Color("#192638"))
+		shot.draw_rect(Rect2(171,0,298,65),Color("#526780"))
+		shot.draw_rect(Rect2(186,12,268,39),Color("#43566f"))
+		shot.draw_rect(Rect2(185,70,18,69),Color("#8795a1"))
+		shot.draw_rect(Rect2(437,70,18,69),Color("#8795a1"))
+		for x in [170,402]:
+			shot.draw_rect(Rect2(x,210,68,150),Color("#1c2a42"))
+			shot.draw_rect(Rect2(x+5,195,58,47),Color("#101a2a"))
+			shot.draw_rect(Rect2(x+10,199,48,12),Color("#435168"))
+		shot.draw_rect(Rect2(245,192,150,17),Color("#222b3c"))
+	)
+	var luggage := _picture(preload("res://assets/art/props/carry_on.png"),Vector2(190,66))
+	luggage.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	luggage.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	luggage.size = Vector2(260,150)
+	var curtain := ColorRect.new()
+	curtain.color = Color.BLACK
+	curtain.size = Vector2(640,360)
+	curtain.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	curtain.z_index = 20
+	ui.add_child(curtain)
+	create_tween().tween_property(curtain,"modulate:a",0.0,0.45)
 	_panel(Rect2(96,249,448,86))
 	_label(book.route.arrival_steps.bag,Rect2(108,255,424,28),13,THOUGHT)
 	_button("Open bag",Rect2(249,291,142,32),_take_passport,true)
