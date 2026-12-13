@@ -63,6 +63,8 @@ var book_only := false
 var review_location := "Tea Lane"
 var resume := false
 var review_active := false
+var exit_review_started := false
+var exit_review_done := false
 var feedback: PanelContainer
 signal book_closed
 var current: Dictionary
@@ -661,6 +663,9 @@ func _process(delta: float) -> void:
 		return
 	if not walking:
 		return
+	if current.source=="S06-exit" and not exit_review_started and art.feet.x >= current.x-180:
+		_start_exit_review()
+		return
 	if art.room=="S09-curb":
 		art.cab_time += delta
 		if art.cab_time>=4.1:
@@ -803,6 +808,12 @@ func _interact() -> void:
 			_inspection()
 		elif current.source == "S05":
 			_pick_bag()
+		elif current.source=="S06-exit":
+			if exit_review_done:
+				_clear()
+				fade.cross(_airport_departure_shot,0.45)
+			elif not exit_review_started:
+				_start_exit_review()
 		else:
 			_question()
 
@@ -2093,3 +2104,41 @@ func _bag_response_order(prompt: String, tiles: Array, word: String, done: Calla
 	if exercise_choices == tiles:
 		exercise_choices.reverse()
 	_sentence_order()
+
+
+func _start_exit_review() -> void:
+	exit_review_started = true
+	_clear()
+	art.review_guest_visible = true
+	art.review_guest_face = 1
+	art.review_guest = Vector2(art.scroll()+680,art.feet.y)
+	var target := art.feet+Vector2(48,0)
+	var approach := create_tween()
+	approach.tween_property(art,"review_guest",target,maxf(0.3,art.review_guest.distance_to(target)/130.0))
+	await approach.finished
+	art.face = 3
+	_note("PASSENGER","Excuse me! I'm looking for the drinking water. Could you help me read the labels?",_exit_review_hot)
+
+
+func _exit_review_hot() -> void:
+	_recall("热","Which character means hot on the water dispenser?",_exit_review_cold)
+
+
+func _exit_review_cold() -> void:
+	_recall("冷","And which character means cold?",_exit_review_thanks)
+
+
+func _exit_review_thanks() -> void:
+	_note("PASSENGER","谢谢！ Now I know which tap to use.",_exit_review_depart)
+
+
+func _exit_review_depart() -> void:
+	_clear()
+	art.review_guest_face = 3
+	var target := Vector2(art.scroll()+680,art.review_guest.y)
+	var departure := create_tween()
+	departure.tween_property(art,"review_guest",target,maxf(0.3,art.review_guest.distance_to(target)/130.0))
+	await departure.finished
+	art.review_guest_visible = false
+	exit_review_done = true
+	_hud()
