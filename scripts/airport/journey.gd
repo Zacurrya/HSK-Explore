@@ -1157,9 +1157,16 @@ func _sentence_order() -> void:
 	if ui.has_node("Slot0"):
 		history.active = false
 	_clear()
-	_panel(Rect2(210,173,220,164))
-	_label(exercise.meaning,Rect2(220,179,200,21),14)
-	_label("Build your response",Rect2(220,200,200,17),11,MINT)
+	var panel_width := 220.0
+	for word in exercise_choices:
+		panel_width += _tile_width(word)+6 if exercise_choices.size()>3 else 0.0
+	panel_width = minf(panel_width,540.0)
+	if current.source=="S05":
+		panel_width = maxf(panel_width,360.0)
+	var left := (640-panel_width)/2
+	_panel(Rect2(left,173,panel_width,164))
+	_label(exercise.meaning,Rect2(left+10,179,panel_width-20,21),14)
+	_label("Build your response",Rect2(left+10,200,panel_width-20,17),11,MINT)
 	var bank_widths := PackedFloat32Array()
 	var slot_widths := PackedFloat32Array()
 	var bank_x := 320.0
