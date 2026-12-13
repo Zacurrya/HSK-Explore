@@ -678,10 +678,15 @@ func _unhandled_input(event: InputEvent) -> void:
 			chat_primary.pressed.emit()
 			return
 	# Leave tiles neutral until a keyboard/controller player starts navigating.
-	if tile_focus and not get_viewport().gui_get_focus_owner():
+	if is_instance_valid(tile_focus) and not get_viewport().gui_get_focus_owner():
 		for direction in ["ui_left","ui_right","ui_up","ui_down","ui_focus_next"]:
 			if event.is_action_pressed(direction):
-				tile_focus.grab_focus()
+				var initial := tile_focus
+				if event.is_action_pressed("ui_right") and not tile_focus.focus_neighbor_right.is_empty():
+					var neighbor := tile_focus.get_node_or_null(tile_focus.focus_neighbor_right) as Button
+					if is_instance_valid(neighbor):
+						initial = neighbor
+				initial.grab_focus()
 				get_viewport().set_input_as_handled()
 				return
 	if not walking or fade.busy:
@@ -2097,8 +2102,13 @@ func _night_possessive() -> void:
 	_label("YOUR TURN",Rect2(65,190,510,20),12,MINT)
 	_label("Complete 'your fridge'",Rect2(65,211,510,23),15)
 	_ruby("你＿冰箱",Rect2(65,236,510,43),19,12,"nǐ _ bīng xiāng")
-	_word_button("的",Rect2(120,283,175,43),_night_possessive_answer.bind(true),false,"","de")
-	_word_button("吗",Rect2(345,283,175,43),_night_possessive_answer.bind(false),false,"","ma")
+	var left := _word_button("的",Rect2(120,283,175,43),_night_possessive_answer.bind(true),false,"","de")
+	var right := _word_button("吗",Rect2(345,283,175,43),_night_possessive_answer.bind(false),false,"","ma")
+	left.focus_neighbor_right = left.get_path_to(right)
+	right.focus_neighbor_left = right.get_path_to(left)
+	left.focus_neighbor_left = left.get_path_to(left)
+	right.focus_neighbor_right = right.get_path_to(right)
+	tile_focus = left
 
 
 func _night_possessive_answer(correct: bool) -> void:
