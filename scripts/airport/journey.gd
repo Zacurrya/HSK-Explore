@@ -523,7 +523,7 @@ func _hud() -> void:
 	elif current.source=="S09-metro" and not at_platform:
 		art.marker_y = 168
 	if current.source == "S09-hotel":
-		art.marker_y = 123 if in_lobby else 184
+		art.marker_y = 109 if in_lobby else 184
 	elif current.source in ["S03","S04"]:
 		art.marker_y = 151
 	elif current.source == "S08":
@@ -1371,17 +1371,21 @@ func _translation_match(message := "Choose a Chinese word, then its meaning.") -
 	_panel(Rect2(58,113,524,224))
 	_label("MATCH THE TRANSLATION",Rect2(69,118,502,22),12,MINT)
 	_label(message,Rect2(69,142,502,32),14)
-	var first_available: bool = match_word.is_empty()
+	var font := ThemeDB.fallback_font
+	var minimum := font.get_string_size("MMMMM",HORIZONTAL_ALIGNMENT_LEFT,-1,14).x + 24.0
 	for i in exercise.words.size():
 		var word: String = exercise.words[i]
 		var translation: String = exercise_choices[i]
-		var left := _word_button(word,Rect2(77,177+i*40,227,37),_select_match.bind(word),first_available and not _is_matched(word))
+		var meaning: String = book.words[translation][1]
+		var reading: String = book.words[word][0]
+		var lw := clampf(maxf(font.get_string_size(word,HORIZONTAL_ALIGNMENT_LEFT,-1,17).x,font.get_string_size(reading,HORIZONTAL_ALIGNMENT_LEFT,-1,10).x)+32.0,minimum,227.0)
+		var rw := clampf(font.get_string_size(meaning,HORIZONTAL_ALIGNMENT_LEFT,-1,12).x+24.0,minimum,232.0)
+		var left := _word_button(word,Rect2(190-lw/2,177+i*40,lw,37),_select_match.bind(word))
 		if _is_matched(word) or word==match_word:
-			_label("✓" if _is_matched(word) else "›",Rect2(82,177+i*40,20,35),14,MINT)
-		if not _is_matched(word):
-			first_available = false
+			_label("✓" if _is_matched(word) else "›",Rect2(190-lw/2-18,177+i*40,16,35),14,MINT)
 		left.disabled = _is_matched(word)
-		var right := _button(book.words[translation][1],Rect2(331,177+i*40,232,34),_match_translation.bind(translation),not match_word.is_empty() and i==0 and not _is_matched(translation))
+		var right := _button(meaning,Rect2(447-rw/2,177+i*40,rw,34),_match_translation.bind(translation))
+		right.add_theme_font_size_override("font_size",12)
 		right.disabled = match_word.is_empty() or _is_matched(translation)
 	_button("Show answers",Rect2(391,300,172,30),_show_matches)
 
@@ -1813,7 +1817,7 @@ func _start_rain() -> void:
 
 func _enter_lobby() -> void:
 	_set_lobby()
-	current.room = "HOTEL  •  RECEPTION"
+	current.room = "HOTEL RECEPTION"
 	current.objective = "Walk to the desk to check in"
 	_hud()
 
@@ -1829,7 +1833,7 @@ func _hotel() -> void:
 	book.file.set_value("book","checked_in",true)
 	book.save()
 	_clear()
-	_location_bar("HOTEL  •  RECEPTION")
+	_location_bar("HOTEL RECEPTION")
 	_frame("CHECKED IN","Welcome, %s. Here’s your key. Your room is ready upstairs." % (book.player_name if book.player_name else "traveller"))
 	_button("Go upstairs",Rect2(213,283,214,39),_go_hotel_corridor,true)
 
