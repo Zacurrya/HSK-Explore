@@ -2154,13 +2154,8 @@ func _bag_man_question(reviewed: bool) -> void:
 	_clear()
 	_panel(Rect2(53,211,534,126))
 	_label("ELDERLY MAN",Rect2(65,217,510,20),12,MINT)
-	var tokens := ["那","是","你","的","包","吗"]
-	var readings := ["nà","shì","nǐ","de","bāo","ma"]
-	for i in tokens.size():
-		if not book.records.has(tokens[i]):
-			readings[i] = "?"
-	_ruby("那是你的包吗？",Rect2(65,241,510,45),19,12," ".join(readings)+" _")
-	_button("Continue",Rect2(394,299,174,30),_bag_reply_words if reviewed else _bag_man_hesitate,true)
+	_annotated_dialogue("那是你的包吗？",["那","是","你","的","包","吗"],Rect2(65,237,510,60),19,12)
+	_button("Continue",Rect2(448,299,120,28),_bag_reply_words if reviewed else _bag_man_hesitate,true)
 
 
 func _bag_man_hesitate() -> void:
@@ -2306,6 +2301,8 @@ func _annotated_dialogue(sentence: String, words: Array, rect: Rect2, hanzi_size
 		group.add_child(Ruby.new(token," ".join(reading),hanzi_size,pinyin_size))
 		var gloss := Label.new()
 		gloss.text = String(book.words[token][1]) if known else ""
+		if known and token in ["那","是","你","的","包","吗"]:
+			gloss.text = {"那":"that","是":"be","你":"you","的":"'s","包":"bag","吗":"?"}[token]
 		gloss.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		gloss.add_theme_font_size_override("font_size",10)
 		group.add_child(gloss)
