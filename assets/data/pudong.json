@@ -172,7 +172,17 @@
       "浦东"
     ]
   ],
+  "apps": [
+    ["打车", "How do you say ‘get a taxi’?"],
+    ["外卖", "How do you say ‘food delivery’?"],
+    ["付款", "How do you say ‘make a payment’?"],
+    ["自行车", "How do you say ‘bicycle’?"]
+  ],
   "supplement": {
+    "打车": ["dǎ chē", "get a taxi"],
+    "外卖": ["wài mài", "food delivery"],
+    "付款": ["fù kuǎn", "make a payment"],
+    "自行车": ["zì xíng chē", "bicycle"],
     "岁": [
       "suì",
       "years old"
@@ -652,7 +662,21 @@
       ]
     }
   ],
+  "concourse": {
+    "source": "link_walk", "objective": "Follow the signs to immigration", "x": 1840,
+    "room": "ARRIVALS  •  GALLERY",
+    "areas": ["GALLERY", "TEA LOUNGE", "ARRIVAL FORMS"]
+  },
   "encounters": [
+    {"section": "Gallery", "x": 118, "y": 203, "type": "blue", "speaker": "Exhibition guide", "text": "Those towers are just across the river from the Bund.", "review": "上海", "prompt": "Which city does the picture show?", "skin": 8},
+    {"section": "Gallery", "x": 304, "y": 203, "type": "blue", "speaker": "Exchange student", "text": "It’s my first trip here, too.", "review": "中国", "prompt": "What country did we just land in?", "skin": 9},
+    {"section": "Gallery", "x": 466, "y": 203, "type": "blue", "speaker": "Photographer", "text": "I want to tag these airport photos before I forget.", "review": "浦东", "prompt": "Which airport district are we in?", "skin": 10},
+    {"section": "Lounge", "x": 118, "y": 203, "type": "blue", "speaker": "Tea seller", "text": "I’ve got a kettle if you need a refill.", "review": "热", "prompt": "How would you ask for the hot option?", "skin": 11},
+    {"section": "Lounge", "x": 304, "y": 203, "type": "blue", "speaker": "Runner", "text": "I’d love something straight from the fridge.", "review": "冷", "prompt": "Which word means cold?", "skin": 12},
+    {"section": "Lounge", "x": 466, "y": 203, "type": "blue", "speaker": "Parent", "text": "My little one needs a drink after that long walk.", "review": "水", "prompt": "What do you fill a bottle with?", "skin": 13},
+    {"section": "Forms", "x": 118, "y": 203, "type": "blue", "speaker": "Volunteer", "text": "The woman at the desk just helped with my form.", "review": "谢谢", "prompt": "How would you thank her?", "skin": 14},
+    {"section": "Forms", "x": 304, "y": 203, "type": "blue", "speaker": "Student", "text": "My first day here! How should I greet my classmates?", "review": "你好", "prompt": "Say hello to a classmate.", "skin": 15},
+    {"section": "Forms", "x": 466, "y": 203, "type": "blue", "speaker": "Tour guide", "text": "We arrived on the same flight. I missed the announcement.", "review": "上海", "prompt": "Where did the captain say we landed?", "skin": 16},
     {
       "section": "customs",
       "x": 394,

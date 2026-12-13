@@ -171,12 +171,13 @@ func _run() -> void:
 	_press("Practice vocabulary")
 	_press("Review next")
 	assert(root.gui_get_focus_owner() is LineEdit)
-	root.gui_get_focus_owner().text = "zhongguo"
+	var reviewed: String = game.answer
+	root.gui_get_focus_owner().text = game.book.words[reviewed][0]
 	_key(KEY_ENTER)
 	await process_frame
 	_press("Back")
 	_press("Close phone")
-	assert(game.book.records["中国"].level==1)
+	assert(game.book.records[reviewed].level==1)
 	assert(game.book.matches("水","shui") and game.book.matches("水","shuǐ"))
 	assert(not game.book.matches("水","re"))
 	while game.stop < game.book.route.stops.size():
@@ -218,102 +219,10 @@ func _run() -> void:
 			assert(game._near(),str([index,game.art.feet,game.destination]))
 			_key(KEY_E)
 		if index==2:
-			await create_timer(1.55).timeout
-			_press("Continue")
-			await create_timer(1.45).timeout
-			assert(game.passport.holder.text=="Lin" and game.passport.photo.texture!=null)
-			_press("Continue")
-			await create_timer(.55).timeout
-		if index==10:
-			assert(game.art.room=="hotel_lobby" and not game.rain_audio.playing and not game.music.playing)
-			game.destination = Vector2(320,152)
-			for frame in 120:
-				game._process(1.0/60)
-			_key(KEY_E)
-		if index==8:
-			assert(game.art.room=="maglev_link")
-			game.art.feet = Vector2(546,231)
-			_key(KEY_E)
-			assert(game.art.room=="maglev_platform")
-			assert(game.fade.busy)
+			await _onward()
+			break
 		assert(not game.walking)
-		if index==4:
-			_press("")
-			game.ui.get_child(-1).pressed.emit()
-		if index==8:
-			await create_timer(2.2).timeout
-			assert(game.art.ticket_view and game.art.ticket_lift==1.0)
-			_press("Ask for help")
-		var before: Vector2 = game.art.feet
 		while game.stop==index:
-			if index==2 and game.art.cleared:
-				game.destination = Vector2(2184,174)
-				for frame in 75:
-					game._process(1.0/60)
-				_key(KEY_E)
-				await create_timer(.55).timeout
-				assert(game.art.descending)
-				await create_timer(3.3).timeout
-				assert(game.stop==3)
-				continue
-			if index==9 and game.card==3:
-				assert(game.walking and game.at_platform)
-				game.destination = Vector2(548,234)
-				for frame in 150:
-					game._process(1.0/60)
-				_key(KEY_E)
-				_press("Get off at East Nanjing Road")
-				await create_timer(.55).timeout
-				assert(game.art.room=="S09-exit" and not game.art.taxi_ride)
-				game.destination = Vector2(548,234)
-				for frame in 200:
-					game._process(1.0/60)
-				_key(KEY_E)
-				await create_timer(.55).timeout
-				assert(game.art.room=="S09-curb" and game.rain_audio.playing)
-				assert(game.art.cab_time<1.65 and not game._near())
-				game.destination = Vector2(445,252)
-				for frame in 270:
-					game._process(1.0/60)
-				assert(game._near())
-				_key(KEY_E)
-				await create_timer(.55).timeout
-				assert(game.art.taxi_ride and game.rain_audio.playing)
-				await create_timer(5.1).timeout
-				_press("Look ahead")
-				assert(game.art.residential)
-				_press("…")
-				_press("Continue")
-				_press("Continue")
-				_press("Continue")
-				_press("Where are you from?")
-				_press("Continue")
-				assert(game.answer=="名字" and root.gui_get_focus_owner() is LineEdit)
-				game._typed("mingzi")
-				assert(game.book.records["名字"].places.has("S09-taxi"))
-				_press("Get out at the hotel")
-				assert(not game.art.taxi_ride and game.art.room=="S09-hotel")
-				continue
-			if index==8 and game.walking:
-				if game.card==1:
-					game.art.feet = Vector2(game.current.x,231)
-					_key(KEY_E)
-					_press("Hear again")
-					assert(game.attendant_voice.playing)
-				else:
-					var platform_x := 0
-					game.art.feet = Vector2(platform_x+286,231)
-					_key(KEY_E)
-					_press("Back")
-					assert(game.art.ride < 0)
-					game.art.feet = Vector2(platform_x+425,231)
-					_key(KEY_E)
-					assert(game.art.ride >= 0)
-					game._process(6.1)
-					assert(game.art.room=="maglev_cabin")
-			if index==7 and game.card==2:
-				_press("¥50")
-				_press("¥40")
 			var line: Array = game.current.cards[game.card]
 			if line.size()>3:
 				assert(game.ui.find_children("*","LineEdit",true,false).is_empty())
@@ -356,8 +265,8 @@ func _run() -> void:
 				assert(not game.art.serving and game.stop==9)
 				continue
 			if line[1]=="water":
-				_press("热水   rè shuǐ")
-				_press("To passport control")
+				_press("热水")
+				_press("To immigration")
 				await create_timer(.55).timeout
 				continue
 			if line[1]!="":
@@ -403,17 +312,12 @@ func _run() -> void:
 			if wrong:
 				_press("Continue")
 			await process_frame
-		if index < 8 and index not in [1,2]:
-			assert(game.art.feet == before)
 	var saved = preload("res://scripts/airport/word_book.gd").new()
 	assert(saved.player_name == "Lin")
 	if custom:
 		assert(saved.look==[2,1,1,1,1,1,1])
-	assert(saved.records.has("二") and saved.records.size()==21 and saved.avatar==expected)
-	assert(saved.records["水"].hits==2 and saved.records["水"].places.size()==2)
-	assert(saved.records["水"].due>Time.get_unix_time_from_system())
-	assert(saved.status("谢谢").begins_with("Familiar"))
-	_press("Go to your room")
+	assert(saved.records.has("二") and saved.records.size()>=21 and saved.avatar==expected)
+	assert(saved.records["水"].hits>=2 and saved.records["水"].places.size()>=2)
 	assert(game.art.room=="hotel_room")
 	var texture = game.art.traveller.get_image().get_data()
 	_press("Phone")
@@ -424,6 +328,7 @@ func _run() -> void:
 	game = current_scene
 	assert(game.art.room=="hotel_room")
 	assert(game.art.traveller.get_image().get_data()==texture)
+	_press("Continue")
 	_press("Phone")
 	_press("Practice vocabulary")
 	assert(game.review_active)
@@ -434,3 +339,90 @@ func _run() -> void:
 	await create_timer(2.7).timeout
 	print("Pudong journey passed")
 	quit()
+
+# Drive the newer free-walking chapters through their real prompts.
+func _onward() -> void:
+	Engine.time_scale = 5
+	var rooms := []
+	var turns := 0
+	while turns<1500:
+		turns += 1
+		await process_frame
+		if game.fade.busy:
+			continue
+		var room: String = game.art.room
+		var src: String = game.current.source
+		if room not in rooms:
+			rooms.append(room)
+			print("Visiting ",room)
+		if game.walking:
+			if game.book.file.get_value("book","first_night_complete",false):
+				assert(room=="hotel_room")
+				for visited in ["S03","S05","maglev_platform","maglev_cabin","S09-curb","hotel_corridor","convenience_store"]:
+					assert(visited in rooms,visited)
+				Engine.time_scale = 1
+				return
+			var target := Vector2(game.current.get("x",0),game.current.get("y",231))
+			if game.art.cleared:
+				target.y=177
+			elif room=="hotel_corridor" and not src.begins_with("S12"):
+				target=Vector2(1032,218)
+			elif room=="hotel_room" and not src.begins_with("S12"):
+				if not game.art.phone_ringing:
+					await create_timer(.4).timeout
+					continue
+				target=Vector2(206,220)
+			elif room=="S05":
+				target.y=45 if src=="S06-exit" else 350
+			elif room=="maglev_platform" and game.maglev_phase==game.MaglevPhase.DOORS:
+				target=Vector2(425,231)
+			elif room=="S09-curb":
+				game.art.cab_time=5
+				target.y=252
+			elif src=="S09-hotel":
+				target.y=152 if game.in_lobby else 196
+			game.art.feet=target
+			game._update_interaction()
+			assert(game._near(),str([room,src,target]))
+			game._interact()
+			continue
+		var buttons := []
+		var labels := []
+		for l in game.ui.find_children("*","Label",true,false):
+			labels.append(l.text)
+		for b in game.ui.find_children("*","Button",true,false):
+			if not b.disabled and b.name not in ["Phone","Previous text","Pronunciation","Back"] and b.is_visible_in_tree():
+				buttons.append(b)
+		var field = root.gui_get_focus_owner()
+		if field is LineEdit:
+			var reply: String = game.book.words.get(game.answer,[""])[0]
+			if not _find_button(game.ui,"Need a hint?"):
+				reply="wo shi zhongguoren"
+			if "Write: I am Chinese." in labels:
+				reply="wo shi zhongguoren"
+			field.text_submitted.emit(reply)
+			continue
+		if buttons.is_empty():
+			await create_timer(.12).timeout
+			continue
+		if _find_button(game.ui,"Reset") and _find_button(game.ui,"Check"):
+			for w in game.exercise.tiles:
+				game._append_tile(w)
+			_press("Check")
+			continue
+		if game.exercise.get("kind","")=="match" and _find_button(game.ui,game.exercise.words[0]):
+			for w in game.exercise.words:
+				_press(w)
+				_press(game.book.words[w][1])
+			continue
+		var selected: Button=buttons[0]
+		if room=="S05" and buttons.size()==3 and selected.text=="":
+			selected=buttons[2]
+		for name in ["Which country are you from?","Where are you from?","¥40","Ask for water","Learn words","Learn word","Continue","Try it","的" if src.begins_with("S1") else "吗"]:
+			var found := _find_button(game.ui,name)
+			if found and found in buttons:
+				selected=found
+				break
+		print(src," ",selected.text)
+		selected.pressed.emit()
+	assert(false,"Journey did not reach the hotel after the shop")

@@ -36,11 +36,13 @@ var descending := false
 
 func vertical_scroll() -> float:
 	if room=="S09-night-street":
-		return clampf(roundf(feet.y)-220,0,0)
+		return 0
 	return clampf(roundf(feet.y)-222,0,256) if room=="S03" else (clampf(roundf(feet.y)-222,0,360) if room=="S05" else 0.0)
 
 static func zone(source: String) -> int:
 	match source:
+		"Lounge": return 1
+		"Forms": return 2
 		"S02-water": return 2
 		"S03","S04": return 3
 		"S05","S06","S06-exit": return 4
@@ -52,6 +54,8 @@ func airport() -> bool:
 	return not room.begins_with("S09") and room not in ["maglev_cabin","maglev_link","maglev_platform","hotel_lobby","hotel_room","hotel_corridor","convenience_store"]
 
 func limit() -> float:
+	if room=="link_walk":
+		return 1898
 	if room=="S09-night-street":
 		return 1898
 	if room=="hotel_corridor":
@@ -59,7 +63,7 @@ func limit() -> float:
 	return ROOMS.size()*640-22 if airport() else 618
 
 func scroll() -> float:
-	if room=="S09-night-street":
+	if room in ["S09-night-street","link_walk"]:
 		return clampf(roundf(feet.x)-275,0,1280)
 	if room=="hotel_corridor":
 		return clampf(roundf(feet.x)-275,0,448)
@@ -142,7 +146,12 @@ func _draw() -> void:
 		return
 	draw_rect(Rect2(0,0,640,360),NIGHT)
 	var offset := scroll()
-	if room=="S03":
+	if room=="link_walk":
+		for i in range(int(offset/640),mini(3,ceili((offset+640)/640))):
+			draw_set_transform(Vector2(i*640-offset,0))
+			_floor()
+			_concourse(i)
+	elif room=="S03":
 		draw_set_transform(Vector2(0,-vertical_scroll()))
 		_immigration()
 	elif room=="S05":
@@ -827,3 +836,26 @@ func _draw_bike(at: Vector2, _index: int, direction: int) -> void:
 	draw_rect(Rect2(seat-Vector2(6,3),Vector2(12,4)),ink)
 	draw_rect(Rect2(stem-Vector2(5,5),Vector2(10,3)),ink)
 	draw_rect(Rect2(stem+Vector2(7*side-5,-1),Vector2(10,7)),Color("#e3a554"))
+
+func _concourse(area: int) -> void:
+	_bay([2,4,1][area])
+	_sign(15,22,["上海  /  SHANGHAI","茶  /  TEA","入境卡  /  ARRIVAL CARDS"][area])
+	_sign(404,22,"边防检查  /  IMMIGRATION  →")
+	match area:
+		0:
+			draw_rect(Rect2(165,55,285,96),Color("#e6bc80"))
+			draw_texture_rect_region(preload("res://assets/art/backgrounds/shanghai_menu.png"),Rect2(168,58,279,90),Rect2(0,370,1672,541))
+			prop(9,572,180)
+		1:
+			prop(9,191,181)
+			_coffee_machine(Vector2(400,184))
+			prop(9,553,181)
+		2:
+			prop(12,201,179)
+			prop(12,393,179)
+			_portal(560,"边防检查")
+	for item in encounters:
+		if item.has("skin") and zone(item.section)==area:
+			var x := float(item.x)
+			draw_rect(Rect2(x-14,200,28,5),Color("#10182c88"))
+			_piece(Rect2(x-20,143,40,60),Rect2(0,0,64,96),traffic.skins[int(item.skin)])

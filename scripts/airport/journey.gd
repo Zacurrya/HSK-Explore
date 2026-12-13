@@ -138,6 +138,8 @@ func _music(track: String) -> void:
 	music.play()
 
 func _clear() -> void:
+	if is_instance_valid(feedback):
+		feedback.queue_free()
 	chat_primary = null
 	history.remember(ui)
 	tile_focus = null
@@ -386,6 +388,16 @@ func _queue_reading(words: Array) -> String:
 
 
 func _queue_vocab(words: Array, index: int, next: Callable) -> void:
+	if index==0:
+		var fresh: Array = []
+		for token in words:
+			if book.words.has(token) and not book.records.has(token) and not fresh.has(token):
+				fresh.append(token)
+		if fresh.size()>3:
+			# End each short encounter with production before the next set.
+			var recall := _recall.bind(fresh[0],"How do you say “%s”?" % book.words[fresh[0]][1],_queue_vocab.bind(fresh.slice(3),0,next))
+			_queue_vocab(fresh.slice(0,3),0,recall)
+			return
 	while index < words.size() and book.records.has(words[index]):
 		index += 1
 	if index >= words.size():
@@ -547,7 +559,13 @@ func _hud() -> void:
 		art.marker_y = 211 if maglev_phase==MaglevPhase.ATTENDANT else 193
 		if maglev_phase==MaglevPhase.TICKET:
 			art.marker_y = 147
-	art.encounters = [] if art.room=="S03" else book.route.get("encounters",[]).filter(func(item): return item.section=="S05" if art.room=="S05" else item.section!="S05")
+	art.encounters = []
+	for item in book.route.encounters:
+		if item.has("skin"):
+			if art.room=="link_walk" and book.records.has(item.review):
+				art.encounters.append(item)
+		elif art.room not in ["S03","link_walk"] and (item.section=="S05")== (art.room=="S05"):
+			art.encounters.append(item)
 	art.story_npc = current.source in ["S03","S04","S06"] or in_lobby or (current.source=="S08" and maglev_phase==MaglevPhase.ATTENDANT)
 	if art.cleared:
 		art.story_npc = false
@@ -572,11 +590,7 @@ func _hud() -> void:
 	action = _button("E",Rect2(584,280,38,36),_interact)
 	action.accessibility_name = "Interact"
 	action.tooltip_text = "E / A"
-	var key := StyleBoxFlat.new()
-	key.bg_color = Color("#14223dba")
-	key.set_corner_radius_all(4)
-	key.set_border_width_all(1)
-	key.border_color = PAPER
+	var key := PixelUI.frame(Color("#14223dba"),PAPER,4)
 	action.add_theme_stylebox_override("normal",key)
 	_update_interaction()
 
@@ -598,19 +612,10 @@ func _location_caption(location: String) -> void:
 	caption.size = Vector2(287,24)
 	ui.add_child(caption)
 
+var phone_apps := preload("res://scripts/ui/travel_phone.gd").new()
+
 func _phone() -> void:
-	_clear()
-	_panel(Rect2(192,60,256,253),false)
-	_label("Phone",Rect2(204,69,232,32),19,GOLD)
-	_button("Practice vocabulary",Rect2(213,108,214,35),_phone_practice,true)
-	var config := ConfigFile.new()
-	config.load("user://pronunciation.cfg")
-	var voice: String = config.get_value("audio","voice","female")
-	_button("Pronunciation · %s" % ("Woman" if voice=="female" else "Man"),Rect2(213,152,214,35),_switch_voice.bind(voice))
-	var sound := "Off" if AudioServer.is_bus_mute(0) else "On"
-	_button("Sound · "+sound,Rect2(213,194,214,32),_toggle_phone_sound)
-	_button("Main menu",Rect2(213,233,214,32),_menu)
-	_button("Close phone",Rect2(213,272,214,32),_return_to_place)
+	phone_apps.open(self)
 
 func _toggle_phone_sound() -> void:
 	Sound.toggle()
@@ -791,14 +796,15 @@ func _process(delta: float) -> void:
 	if art.room!="S02-water" or art.feet.x>=640:
 		art.traffic.advance(delta,art.feet)
 	if art.airport():
-		if Rect2(704,210,1024,64).has_point(art.feet):
+		if art.room=="S02-water" and Rect2(704,210,1024,64).has_point(art.feet):
 			velocity.x += 76
 	var next := (art.feet + velocity*delta).clamp(Vector2(22,(145 if in_lobby else 185) if current.source=="S09-hotel" else 213),Vector2(art.limit(),313))
 	if art.room=="S09-night-street":
 		next = (art.feet+velocity*delta).clamp(Vector2(22,213),Vector2(1898,313))
 	if art.room=="S09-curb":
 		next.y = minf(next.y,276)
-	next = art.traffic.resolve(art.feet,next,current.source=="S03")
+	if art.room in ["S02-water","S03","maglev_link","maglev_platform","S09-metro"]:
+		next = art.traffic.resolve(art.feet,next,current.source=="S03")
 	if art.room in ["S09-hotel","S09-night-street"]:
 		next = Art.RainyArrival.tree_collision(art.feet,next)
 		if next.distance_to(art.feet)<0.01:
@@ -821,6 +827,8 @@ func _process(delta: float) -> void:
 			var steps: Dictionary = book.route.arrival_steps
 			ui.get_node("Objective").text = steps.gate if next.x<640 else (steps.corridor if next.x<1728 else current.objective)
 			ui.get_node("Location").text = "GATE  •  PUDONG" if next.x<640 else ("ARRIVALS  •  LINK" if next.x<1728 else current.room)
+		elif current.source=="link_walk":
+			ui.get_node("Location").text = "ARRIVALS  •  "+current.areas[int(next.x/640)]
 		elif current.source=="S03":
 			next = art.feet+velocity*delta
 			if art.cleared:
@@ -932,8 +940,8 @@ func _interact() -> void:
 			return
 		var bike := art.nearby_bike()
 		if bike>=0 and not _near():
-			art.mounted_bike = bike
-			_update_interaction()
+			phone_apps.game = self
+			phone_apps.launch(3)
 			return
 	_update_interaction()
 	if encounter_index>=0:
@@ -973,6 +981,10 @@ func _interact() -> void:
 			_enter_lobby()
 		elif art.cleared:
 			_descend()
+		elif current.source=="link_walk":
+			_clear()
+			stop += 1
+			fade.cross(_enter)
 		elif current.source == "S03":
 			_inspection()
 		elif current.source == "S05":
@@ -1008,11 +1020,7 @@ func _fare(retry := false) -> void:
 func _note(title: String, text: String, then: Callable, caption := "Continue", tint := PAPER) -> void:
 	_clear()
 	var panel := PanelContainer.new()
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.0,0.0,0.0,0.76)
-	style.border_color = Color("#7188a4")
-	style.set_corner_radius_all(7)
-	style.set_border_width_all(1)
+	var style := PixelUI.card()
 	for side in [SIDE_LEFT,SIDE_TOP,SIDE_RIGHT,SIDE_BOTTOM]:
 		style.set_content_margin(side,8)
 	panel.add_theme_stylebox_override("panel",style)
@@ -1042,6 +1050,7 @@ func _note(title: String, text: String, then: Callable, caption := "Continue", t
 		button.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	else:
 		button = _button(caption,Rect2(0,0,82,24),then)
+		PixelUI.primary(button)
 		button.reparent(stack,false)
 		button.size_flags_horizontal = Control.SIZE_SHRINK_END
 		button.custom_minimum_size = Vector2(82,24)
@@ -1221,8 +1230,8 @@ func _show_vocab_card(word: String, caption: String, next: Callable) -> void:
 		if is_instance_valid(panel) and not panel.is_queued_for_deletion():
 			panel.reset_size()
 			panel.position = Vector2(floorf((640-panel.size.x)/2),337-panel.size.y)
-	panel.minimum_size_changed.connect(position_card,CONNECT_DEFERRED)
-	position_card.call_deferred()
+	panel.minimum_size_changed.connect(position_card)
+	position_card.call()
 	proceed.grab_focus()
 
 
@@ -1235,7 +1244,17 @@ func _drink(value: String) -> void:
 	_label("Hot water" if value=="热水" else "Cold water",Rect2(170,233,300,20),14)
 	_ruby(value,Rect2(235,255,170,40),22,12)
 	_listen(value,Rect2(375,261,30,26),true)
-	_button("To passport control",Rect2(245,302,150,28),_next,true)
+	_button("Via gallery",Rect2(180,302,126,28),_visit_gallery,true)
+	_button("To immigration",Rect2(318,302,146,28),_next)
+
+func _visit_gallery() -> void:
+	_clear()
+	fade.cross(func():
+		art.room = "link_walk"
+		current = book.route.concourse.duplicate(true)
+		art.feet = Vector2(46,242)
+		_hud()
+	)
 
 func _frame(title: String, body: String) -> void:
 	_panel(Rect2(53,160,534,177))
@@ -2055,6 +2074,8 @@ func _close_book() -> void:
 	else:
 		_return_to_place()
 
+var lanterns := preload("res://scripts/ui/lantern_practice.gd").new()
+
 func _book() -> void:
 	review_active = true
 	_clear()
@@ -2073,6 +2094,8 @@ func _book() -> void:
 		_label(book.status(w),Rect2(382,y,210,31),13)
 	_button("‹",Rect2(116,272,42,39),_turn.bind(-1)).disabled = page==0
 	_button("›",Rect2(164,272,42,39),_turn.bind(1)).disabled = page+1==pages
+	if not words.is_empty():
+		_button("Lanterns",Rect2(220,272,135,39),lanterns.open.bind(self))
 	if not due.is_empty():
 		_button("Review next",Rect2(370,272,210,39),_recall.bind(due[0],"How do you say “%s”?" % book.words[due[0]][1],_book),true)
 	_back(Vector2(58,279),_close_book,due.is_empty())
@@ -2195,7 +2218,7 @@ func _night_walk_hud() -> void:
 func _night_walk_interact() -> void:
 	if current.source in ["S12-night-corridor","S12-night-home-room"]:
 		if art.feet.x>900:
-			if book.file.get_value("book","first_night_complete",false):
+			if current.source=="S12-night-home-room" or book.file.get_value("book","first_night_complete",false):
 				_night_home_room()
 			else:
 				_clear()

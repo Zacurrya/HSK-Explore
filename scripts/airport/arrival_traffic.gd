@@ -21,6 +21,9 @@ func populate(room: String) -> void:
 			skins.append(Traveller.sheet(i,[]))
 		for look in [[2,2,1,4,1],[1,0,2,1,2],[3,3,0,0,3],[0,4,1,2,4],[2,0,2,3,1]]:
 			skins.append(Traveller.sheet(3,look))
+	if room=="link_walk" and skins.size()==8:
+		for i in 9:
+			skins.append(Traveller.sheet(3,[i%5,(i+1)%5,i%3,(2*i+1)%5,1+i%4,(i/3)%3,(i+1)%4]))
 	if room=="terminal":
 		for i in 8:
 			var y: int = [227,301,255,235][i%4]
