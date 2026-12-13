@@ -18,6 +18,11 @@ var message_line: Control
 const PinyinLine := preload("res://scripts/ui/pinyin_line.gd")
 const Flashcard := preload("res://scripts/ui/vocab_flashcard.gd")
 var vocabulary := false
+var compound_step := -1
+var guess: LineEdit
+var guess_feedback: Label
+var guess_solved := false
+const COMPOUND_STEPS := ["intro","中","国","china","美","美国","日","本","日本","上","海","guess","reveal"]
 var body: VBoxContainer
 var flashcard: Control
 var back: Button
@@ -119,6 +124,12 @@ func _ready() -> void:
 
 
 func _previous_page() -> void:
+	if compound_step >= 0:
+		compound_step -= 1
+		if compound_step < 0:
+			vocabulary = true
+		_show_page()
+		return
 	if next_button.disabled:
 		return
 	if thought.visible:
@@ -137,6 +148,9 @@ func _previous_page() -> void:
 	_show_page()
 
 func _show_page() -> void:
+	if compound_step >= 0:
+		_show_compound()
+		return
 	back.visible = guide > 0
 	speaker.show()
 	english.show()
@@ -184,7 +198,7 @@ func _show_page() -> void:
 		for pair in pages:
 			var place: String = pair[1]
 			var start := line.find(place)
-			if start < 0:
+			if start < 0 or not book.records.has(place):
 				continue
 			glosses[start] = [place.length(),book.words[place][1]]
 			for i in place.length():
@@ -235,7 +249,7 @@ func _position_card() -> void:
 		return
 	var viewport_size := get_viewport_rect().size
 	var width := 560.0
-	if vocabulary:
+	if is_instance_valid(flashcard) and flashcard.has_method("lesson_width"):
 		width = flashcard.lesson_width()
 	elif guide < book.route.basics.size():
 		var font := english.get_theme_font("font")
@@ -248,6 +262,20 @@ func _position_card() -> void:
 
 
 func _next_page() -> void:
+	if compound_step >= 0:
+		if COMPOUND_STEPS[compound_step] == "guess" and not guess_solved:
+			_check_compound_guess()
+			return
+		var step: String = COMPOUND_STEPS[compound_step]
+		if book.words.has(step):
+			book.learn(step)
+		compound_step += 1
+		if compound_step >= COMPOUND_STEPS.size():
+			compound_step = -1
+			vocabulary = false
+			page = 1
+		_show_page()
+		return
 	if next_button.disabled:
 		return
 	if guide < book.route.basics.size():
@@ -273,6 +301,11 @@ func _next_page() -> void:
 		_show_page()
 		return
 	if page < pages.size():
+		book.learn(pages[page][1])
+		if page == 0:
+			compound_step = 0
+			_show_page()
+			return
 		vocabulary = false
 		Sound.play("page")
 		page += 1
@@ -320,3 +353,77 @@ func _button_style() -> StyleBoxFlat:
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(6)
 	return style
+
+
+func _show_compound() -> void:
+	for node in [message_line,flashcard]:
+		if is_instance_valid(node):
+			body.remove_child(node)
+			node.queue_free()
+	message_line = null
+	flashcard = null
+	thought.hide()
+	back.show()
+	speaker.show()
+	speaker.text = "HANZI · WORD BUILDING"
+	english.show()
+	english.text = ""
+	next_button.text = "Continue"
+	var step: String = COMPOUND_STEPS[compound_step]
+	if book.words.has(step):
+		var definition: Array = book.words[step]
+		flashcard = Flashcard.new(step,definition[0],definition[1])
+		body.add_child(flashcard)
+		body.move_child(flashcard,2)
+		speaker.hide()
+		english.hide()
+	else:
+		var content := VBoxContainer.new()
+		content.add_theme_constant_override("separation",5)
+		message_line = content
+		body.add_child(content)
+		body.move_child(content,1)
+		if step == "intro":
+			english.text = "Many Chinese words combine characters that carry meaning. Let's look at the two characters in China."
+		elif step == "china":
+			content.add_child(PinyinLine.new("中国","zhōng guó",24,13))
+			english.text = "Middle + country = China. Country names can combine characters, though some are chosen for their sound."
+		elif step == "guess":
+			content.add_child(PinyinLine.new("上海","shàng hǎi",24,13))
+			var prompt := _label("What do you think these characters mean together in English?",12,Color.WHITE)
+			prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			prompt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			content.add_child(prompt)
+			guess = LineEdit.new()
+			guess.placeholder_text = "Type your guess"
+			content.add_child(guess)
+			guess_feedback = _label("",12,Color("#f2dfc3"))
+			guess_feedback.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			guess_feedback.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			content.add_child(guess_feedback)
+			guess_solved = false
+			guess.text_submitted.connect(func(_value): _next_page())
+			guess.grab_focus.call_deferred()
+			next_button.text = "Check"
+		else:
+			content.add_child(PinyinLine.new("上海","shàng hǎi",24,13))
+			english.text = "Above / on + sea. Shanghai is the city's name, not an everyday phrase meaning above the sea."
+	_position_card.call_deferred()
+
+func _check_compound_guess() -> void:
+	var answer := guess.text.to_lower().strip_edges()
+	for punctuation in [".",",","-","!","?"]:
+		answer = answer.replace(punctuation," ")
+	var water := false
+	var position := false
+	for term in answer.split(" ",false):
+		if term in ["sea","ocean","water","seas","oceans"]:
+			water = true
+		if term in ["above","on","over","upper","top","up","upon","by","at","higher"]:
+			position = true
+	if water and position:
+		guess_solved = true
+		guess_feedback.text = "That's close! You've worked out the character meanings."
+		next_button.text = "Continue"
+	else:
+		guess_feedback.text = "Think of the position described by 上 and the body of water described by 海. Try again."
