@@ -27,6 +27,7 @@ var answer_buttons: Array[Button] = []
 var reveal_button: Button
 var retry_button: Button
 var primary_button: Button
+var voice_button: Button
 
 
 func _ready() -> void:
@@ -111,7 +112,7 @@ func _build_modal() -> void:
 	bottom.anchor_right = 1.0
 	bottom.anchor_top = 1.0
 	bottom.anchor_bottom = 1.0
-	bottom.offset_top = -174
+	bottom.offset_top = -190
 	bottom.offset_bottom = -8
 	bottom.add_theme_constant_override("margin_left", 8)
 	bottom.add_theme_constant_override("margin_right", 8)
@@ -119,7 +120,7 @@ func _build_modal() -> void:
 
 	var card := PanelContainer.new()
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	card.custom_minimum_size = Vector2(0,166)
+	card.custom_minimum_size = Vector2(0,182)
 	card.add_theme_stylebox_override("panel", _panel_style())
 	bottom.add_child(card)
 	var margin := MarginContainer.new()
@@ -136,6 +137,8 @@ func _build_modal() -> void:
 	body.add_child(pinyin_label)
 	hanzi_label = _label("",16,GOLD)
 	body.add_child(hanzi_label)
+	pinyin_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	hanzi_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	english_label = _label("",11,MUTED)
 	body.add_child(english_label)
 	prompt_label = _label("",11,MUTED)
@@ -147,7 +150,7 @@ func _build_modal() -> void:
 	for i in range(2):
 		var button := Button.new()
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		button.custom_minimum_size = Vector2(0,38)
+		button.custom_minimum_size = Vector2(0,44)
 		button.add_theme_font_size_override("font_size",12)
 		button.add_theme_color_override("font_color",INK)
 		button.add_theme_stylebox_override("normal",_flat_style(Color("#e9dfc8"),Color("#8ea8a0")))
@@ -165,6 +168,11 @@ func _build_modal() -> void:
 	reveal_button.add_theme_color_override("font_color",MUTED)
 	reveal_button.pressed.connect(_toggle_meaning)
 	actions.add_child(reveal_button)
+	voice_button = Button.new()
+	voice_button.text = "▶ HEAR"
+	voice_button.add_theme_font_size_override("font_size", 9)
+	voice_button.pressed.connect(_speak_current)
+	actions.add_child(voice_button)
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	actions.add_child(spacer)
@@ -198,8 +206,10 @@ func _show_step() -> void:
 	answer_row.hide()
 	feedback_label.hide()
 	reveal_button.hide()
+	voice_button.hide()
 	retry_button.hide()
 	primary_button.show()
+	voice_button.disabled = DisplayServer.tts_get_voices_for_language("zh").is_empty()
 	match kind:
 		"dialogue":
 			speaker_label.text = str(step.get("speaker",""))
@@ -213,6 +223,7 @@ func _show_step() -> void:
 				hanzi_label.text = str(step.get("hanzi",""))
 				english_label.text = str(step.get("english",""))
 			reveal_button.show()
+			voice_button.show()
 			primary_button.text = "CONTINUE"
 		"teaching":
 			speaker_label.hide()
@@ -220,6 +231,7 @@ func _show_step() -> void:
 			hanzi_label.text = str(step.get("hanzi",""))
 			english_label.text = str(step.get("english",""))
 			english_label.show()
+			voice_button.show()
 			primary_button.text = "CONTINUE"
 		"recall":
 			speaker_label.hide()
@@ -230,6 +242,7 @@ func _show_step() -> void:
 			answer_row.show()
 			for i in range(2):
 				answer_buttons[i].text = str(step["answers"][i]) + "\n" + str(step["answer_hanzi"][i])
+				answer_buttons[i].autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 				answer_buttons[i].disabled = false
 			primary_button.hide()
 		"feedback":
@@ -239,6 +252,7 @@ func _show_step() -> void:
 			hanzi_label.text = str(target.get("zh",""))
 			english_label.text = str(target.get("en",""))
 			english_label.show()
+			voice_button.show()
 			prompt_label.text = "Exactly right." if selected_correct else "Try again when ready."
 			prompt_label.show()
 			feedback_label.text = ""
@@ -246,6 +260,14 @@ func _show_step() -> void:
 			if not selected_correct:
 				retry_button.show()
 			primary_button.text = "CONTINUE"
+
+
+func _speak_current() -> void:
+	var voices := DisplayServer.tts_get_voices_for_language("zh")
+	if voices.is_empty():
+		return
+	DisplayServer.tts_stop()
+	DisplayServer.tts_speak(hanzi_label.text, voices[0], 70)
 
 
 func _on_answer(answer_index: int) -> void:
