@@ -15,6 +15,9 @@ static func arrow(handler: Callable, description := "Back") -> Button:
 	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	button.name = description
 	button.tooltip_text = description
+	var tooltip_theme := Theme.new()
+	tooltip_theme.set_font_size("font_size","TooltipLabel",10)
+	button.theme = tooltip_theme
 	button.accessibility_name = description
 	button.custom_minimum_size = Vector2(32,24)
 	button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -27,7 +30,7 @@ func attach(ui: Control, panel: Control) -> void:
 	active = true
 	if pages.is_empty():
 		return
-	var back := arrow(_open.bind(ui),"Previous text")
+	var back := arrow(_open.bind(ui),"Back")
 	ui.add_child(back)
 	var align := func():
 		back.position = Vector2(maxf(1,panel.position.x-37),panel.position.y+panel.size.y-27)
