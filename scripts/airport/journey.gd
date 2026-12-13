@@ -2044,14 +2044,28 @@ func _passport_origin_recall() -> void:
 	var answers := ["Which country are you from?","What is your name?"]
 	answers.shuffle()
 	for i in range(2):
-		_button(answers[i],Rect2(100+i*222,291,216,34),_passport_origin_answer.bind(answers[i]=="Which country are you from?"))
+		_button(answers[i],Rect2(108+i*218,291,206,30),_passport_origin_answer.bind(answers[i]=="Which country are you from?"))
 
 
 func _passport_origin_answer(correct: bool) -> void:
 	if not correct:
 		_note("","Think back to the woman in the queue.",_passport_origin_recall,"Try again")
 		return
-	_note("","I tell the officer where I'm from. He checks my passport.",_leave_desk,"Continue")
+	_queue_vocab(["我","是","美国","人"],0,_passport_origin_reply)
+
+
+func _passport_origin_reply() -> void:
+	_bag_response_order("Say: I am from America.",["我","是","美国","人"],"美国",_passport_origin_feedback)
+
+
+func _passport_origin_feedback() -> void:
+	_clear()
+	_panel(Rect2(110,190,420,147))
+	_label("YOUR REPLY",Rect2(120,196,400,18),12,MINT)
+	_ruby("我是美国人。",Rect2(120,217,400,43),19,12,"wǒ shì měi guó rén _")
+	_label("Literal: I be America person.",Rect2(120,262,400,17),11,MINT)
+	_label("I am from America.",Rect2(120,280,400,18),13)
+	_button("Continue",Rect2(263,303,114,26),_leave_desk,true)
 
 
 func _collected_yellow_bag() -> void:
