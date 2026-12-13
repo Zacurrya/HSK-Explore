@@ -1639,7 +1639,7 @@ func _settle_in() -> void:
 
 
 func _hotel_free_walk() -> void:
-	current = {"source":"S10-hotel-phone","x":206,"room":"HOTEL  •  YOUR ROOM","objective":"Explore your room"}
+	current = {"source":"S10-hotel-phone","x":206,"room":"HOTEL ROOM","objective":"Explore your room"}
 	in_lobby = false
 	_hud()
 	art.marker = 0
