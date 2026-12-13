@@ -26,7 +26,7 @@ func _ready() -> void:
 	clock.add_theme_color_override("font_outline_color",INK)
 	clock.add_theme_constant_override("outline_size",5)
 	clock.tooltip_text = "Shanghai local time"
-	clock.add_theme_font_override("font",preload("res://assets/art/ui/fonts/pixelify_sans.ttf"))
+	clock.add_theme_font_override("font",preload("res://assets/art/ui/fonts/noto_sc.otf"))
 	add_child(clock)
 	var timer := Timer.new()
 	timer.wait_time = 1.0
