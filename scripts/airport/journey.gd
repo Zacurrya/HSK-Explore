@@ -319,7 +319,7 @@ func _inspection() -> void:
 	_clear()
 	_panel(Rect2(53,211,534,126))
 	_label("PASSPORT OFFICER → WOMAN IN FRONT",Rect2(65,217,510,18),12,MINT)
-	_ruby("你是哪国人？",Rect2(65,238,510,42),19,12,"nǐ shì nǎ guó rén _")
+	_ruby("你是哪国人？",Rect2(65,238,510,42),19,12,book.understood(["你","是","哪","国","人","？"]).reading)
 	_label("Where are you from?",Rect2(65,281,300,24),14)
 	_button("Listen to her reply",Rect2(369,299,199,30),_queue_vocab.bind(["你","是","哪","国","人"],0,_queue_reply),true)
 
@@ -328,7 +328,7 @@ func _queue_reply() -> void:
 	_clear()
 	_panel(Rect2(53,211,534,126))
 	_label("WOMAN IN FRONT",Rect2(65,217,510,18),12,MINT)
-	_ruby("我是法国人。",Rect2(65,238,510,42),19,12,"wǒ shì fǎ guó rén _")
+	_ruby("我是法国人。",Rect2(65,238,510,42),19,12,book.understood(["我","是","法国","人","。"]).reading)
 	_label("I'm from France. (Literally: I am a French person.)",Rect2(65,280,510,24),13)
 	_button("My turn",Rect2(409,299,160,30),_queue_vocab.bind(["我","是","法国","人"],0,_inspect_own_passport),true)
 
@@ -1821,7 +1821,26 @@ func _night_dialogue(speaker: String, sentence: String, reading: String, words: 
 	_clear()
 	_panel(Rect2(53,211,534,126))
 	_label(speaker,Rect2(65,217,510,20),12,MINT)
-	_ruby(sentence,Rect2(65,241,510,45),19,12,reading)
+	var units := reading.split(" ",false)
+	var cursor := 0
+	for token in words:
+		var start := sentence.find(token,cursor)
+		if start < 0:
+			continue
+		if not book.records.has(token):
+			for i in range(start,mini(start+token.length(),units.size())):
+				units[i] = "?"
+		cursor = start+token.length()
+	# Repeated words must also be masked, even when the lesson list is unique.
+	for token in words:
+		if book.records.has(token):
+			continue
+		var offset := sentence.find(token)
+		while offset >= 0:
+			for i in range(offset,mini(offset+token.length(),units.size())):
+				units[i] = "?"
+			offset = sentence.find(token,offset+token.length())
+	_ruby(sentence,Rect2(65,241,510,45),19,12," ".join(units))
 	var unseen := false
 	for word in words:
 		if not book.records.has(word):
