@@ -34,6 +34,8 @@ var name_input: LineEdit
 var at_platform := false
 var rain_audio: AudioStreamPlayer
 var in_lobby := false
+var phone_delay := -1.0
+var phone_audio: AudioStreamPlayer
 enum MaglevPhase { LINK, BRIDGE, TICKET, ATTENDANT, DOORS, CABIN }
 var maglev_phase := MaglevPhase.TICKET
 var attendant_voice: AudioStreamPlayer
@@ -542,6 +544,8 @@ func _menu() -> void:
 	get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn")
 
 func _near() -> bool:
+	if art.room=="hotel_room":
+		return art.phone_ringing and art.feet.distance_to(Vector2(171,220))<40
 	if art.room=="S09-curb":
 		return art.cab_time>=4.1 and art.feet.distance_to(Vector2(current.x,252))<53
 	if art.cleared:
@@ -571,6 +575,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		_book()
 	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		var point := get_local_mouse_position()+Vector2(art.scroll(),art.vertical_scroll())
+		if art.room=="hotel_room":
+			destination = Vector2(171,220) if point.distance_to(Vector2(171,185))<45 else point.clamp(Vector2(22,213),Vector2(618,313))
+			return
 		if art.room=="S03":
 			if art.cleared:
 				destination = Vector2(current.x,174)
@@ -590,6 +597,10 @@ func _unhandled_input(event: InputEvent) -> void:
 func _process(delta: float) -> void:
 	if fade.busy:
 		return
+	if walking and art.room=="hotel_room" and phone_delay>=0:
+		phone_delay -= delta
+		if phone_delay<=0:
+			_ring_hotel_phone()
 	if art.ride >= 0:
 		art.ride += delta
 		if art.ride >= 6:
@@ -712,7 +723,12 @@ func _interact() -> void:
 	if _near():
 		art.face = 2
 		Sound.play("gate" if current.source in ["S06-exit","S08","S09-metro"] else "page")
-		if art.room=="S09-exit":
+		if art.room=="hotel_room":
+			art.phone_ringing = false
+			if is_instance_valid(phone_audio):
+				phone_audio.stop()
+			_night_phone()
+		elif art.room=="S09-exit":
 			_clear()
 			fade.cross(_outside)
 		elif art.room=="S09-curb":
@@ -1592,11 +1608,48 @@ func _settle_in() -> void:
 	rain_audio.volume_db = -32
 	if not rain_audio.playing:
 		rain_audio.play()
-	_location_bar("HOTEL  •  YOUR ROOM")
-	_panel(Rect2(109,276,422,50))
-	_label("You set your bag down. The rain taps softly at the window.",Rect2(122,282,396,34),14)
+	art.phone_ringing = false
+	phone_delay = -1.0
+	_note("","You set your bag down. The rain taps softly at the window.",_hotel_free_walk)
+
+
+func _hotel_free_walk() -> void:
+	current = {"source":"S10-hotel-phone","x":171,"room":"HOTEL  •  YOUR ROOM","objective":"Explore your room"}
+	in_lobby = false
+	_hud()
+	art.marker = 0
+	art.story_npc = false
 	if not book.file.get_value("book","first_night_complete",false):
-		_button("Answer ringing phone",Rect2(213,229,214,35),_night_phone,true)
+		phone_delay = 6.0
+
+
+func _ring_hotel_phone() -> void:
+	phone_delay = -1.0
+	art.phone_ringing = true
+	art.marker = 171
+	art.marker_y = 220
+	ui.get_node("Objective").text = "Answer the telephone"
+	if not is_instance_valid(phone_audio):
+		phone_audio = AudioStreamPlayer.new()
+		add_child(phone_audio)
+		var wave := AudioStreamWAV.new()
+		wave.format = AudioStreamWAV.FORMAT_16_BITS
+		wave.mix_rate = 22050
+		var samples := PackedByteArray()
+		samples.resize(22050*3*2)
+		for i in range(22050*3):
+			var t := float(i)/22050.0
+			var phase := fmod(t,0.4)
+			var envelope := minf(1.0,minf(phase,0.4-phase)*80.0) if t<0.8 else 0.0
+			var sample := int((sin(TAU*440*t)+sin(TAU*480*t))*4000*envelope)
+			samples.encode_s16(i*2,sample)
+		wave.data = samples
+		wave.loop_mode = AudioStreamWAV.LOOP_FORWARD
+		wave.loop_end = 22050*3
+		phone_audio.stream = wave
+		phone_audio.volume_db = -12
+	phone_audio.play()
+
 
 func _close_book() -> void:
 	review_active = false
