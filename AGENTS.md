@@ -39,3 +39,9 @@ Keep narration, spoken lines, individual vocabulary, grammar notes, example sent
 
 - In dialogue and contextual exercises, show tone-marked pinyin above learned vocabulary and `?` above each character of an unintroduced word. Keep punctuation unannotated. Use authored word boundaries and the player's vocabulary records, not individual character familiarity. Never reveal an unknown compound merely because its characters are known.
 - Reveal full pinyin and English meaning on the shared standalone vocabulary flashcard; after introduction, restore pinyin in dialogue. Keep pinyin visible in ordinary HSK 1 recall and answer choices for learned words. Do not reveal unknown vocabulary through English dialogue translations.
+
+## Literal translations and Chinese word order
+
+- Throughout early HSK 1, provide an authored literal word-order gloss for most taught or fully understood Mandarin sentences, followed by a natural English translation. Keep both centered beneath the aligned pinyin and Hanzi, with the literal gloss visually secondary. Preserve Chinese syntax and explain particles with short functional glosses rather than inventing English equivalents.
+- For partially understood dialogue, gloss only introduced words directly beneath their corresponding Hanzi; do not reveal unknown meanings through either literal or natural sentence translations. Reveal the full sentence gloss after the relevant standalone vocabulary cards.
+- Do not reveal answers in active recall prompts; show literal and natural translations in feedback where useful. Gradually reduce glosses as the learner gains familiarity. Reuse shared dialogue components and keep cards compact.
