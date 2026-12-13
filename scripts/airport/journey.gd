@@ -1609,6 +1609,7 @@ func _settle_in() -> void:
 	book.file.set_value("book","settled_in",true)
 	book.save()
 	art.room = "hotel_room"
+	art.picked = false
 	art.feet = Vector2(228,253)
 	if not is_instance_valid(rain_audio):
 		_start_rain()
