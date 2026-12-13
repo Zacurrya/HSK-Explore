@@ -98,5 +98,5 @@ func understood(tokens: Array) -> Dictionary:
 			meanings.append(words[token][1])
 		else:
 			for i in token.length():
-				syllables.append("_")
+				syllables.append("_" if token[i] in "，。！？、；：,.!?;: " else "?")
 	return {"line":"".join(tokens),"reading":" ".join(syllables),"meaning":" … ".join(meanings)}
