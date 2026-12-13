@@ -11,6 +11,7 @@ var music: AudioStreamPlayer
 var card: PanelContainer
 var speaker: Label
 var english: Label
+var thought: Label
 var message_line: Control
 const PinyinLine := preload("res://scripts/ui/pinyin_line.gd")
 const Flashcard := preload("res://scripts/ui/vocab_flashcard.gd")
@@ -73,6 +74,10 @@ func _ready() -> void:
 	english.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	english.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	body.add_child(english)
+	thought = _label(book.route.arrival_thought,14,Color("#ace3d8"))
+	thought.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	thought.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	body.add_child(thought)
 	var row := HBoxContainer.new()
 	body.add_child(row)
 	var spacer := Control.new()
@@ -130,6 +135,7 @@ func _show_page() -> void:
 		body.move_child(message_line,1)
 	speaker.visible = not vocabulary
 	english.visible = not vocabulary
+	thought.visible = summary
 	if is_instance_valid(flashcard):
 		body.remove_child(flashcard)
 		flashcard.queue_free()

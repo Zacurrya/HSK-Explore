@@ -1,6 +1,6 @@
 extends Node2D
 
-const SKY := preload("res://assets/art/backgrounds/night_approach.png")
+const SKY := preload("res://assets/art/backgrounds/shanghai_menu.png")
 const Journey := preload("res://scenes/airport/journey.tscn")
 const GOLD := Color("#ffd189")
 const INK := Color("#14223d")
@@ -21,6 +21,7 @@ func _ready() -> void:
 	clock.add_theme_color_override("font_outline_color",INK)
 	clock.add_theme_constant_override("outline_size",5)
 	clock.tooltip_text = "Shanghai local time"
+	clock.add_theme_font_override("font",preload("res://assets/art/ui/fonts/pixelify_sans.ttf"))
 	add_child(clock)
 	var timer := Timer.new()
 	timer.wait_time = 1.0
@@ -58,20 +59,17 @@ func _update_clock() -> void:
 
 func _draw() -> void:
 	var size := get_viewport_rect().size
-	var scale_factor := maxf(size.x/SKY.get_width(),size.y/SKY.get_height())
-	var width := SKY.get_width()*scale_factor
-	var x := (size.x-width)*0.82
-	draw_texture_rect(SKY,Rect2(x,0,width,SKY.get_height()*scale_factor),false)
+	draw_texture_rect(SKY,Rect2(Vector2.ZERO,size),false)
 	for i in range(80):
 		var shade := INK
-		shade.a = clampf(1.18-(i*size.x/80-menu.position.x)/350,0,.96)
+		shade.a = clampf(1.08-(i*size.x/80-menu.position.x)/334,0,.96)
 		draw_rect(Rect2(i*size.x/80,0,ceilf(size.x/80),size.y),shade)
 	if not menu.visible:
 		return
 	draw_set_transform(menu.position)
-	draw_rect(Rect2(40,40,24,3),GOLD)
-	draw_string(preload("res://assets/art/ui/fonts/pixelify_sans.ttf"),Vector2(74,46),"上海     /     SHANGHAI",HORIZONTAL_ALIGNMENT_LEFT,-1,14,GOLD)
-	draw_string(preload("res://assets/art/ui/fonts/pixelify_sans.ttf"),Vector2(37,98),"HSK Explore",HORIZONTAL_ALIGNMENT_LEFT,-1,37,Color("#fff5dc"))
+	draw_texture(preload("res://assets/art/ui/hsk_explore.png"),Vector2(36,19))
+	draw_rect(Rect2(40,130,24,2),GOLD)
+	draw_string(preload("res://assets/art/ui/fonts/noto_sc.otf"),Vector2(72,136),"上海    /    SHANGHAI",HORIZONTAL_ALIGNMENT_LEFT,-1,13,GOLD)
 
 
 func _button(title: String, y: int, handler: Callable, primary := false) -> Button:

@@ -1,18 +1,18 @@
 extends Node2D
-## Silent, text-free opening flight. Skip or finish transitions through a fade.
+## Silent flight with a fading chapter heading. Skip or finish transitions through a fade.
 
-const SKYLINE_PATH := "res://assets/art/backgrounds/night_approach.png"
+const SKYLINE_PATH := "res://assets/art/backgrounds/chapter_one.png"
 const PLANE_PATH := "res://assets/art/vehicles/passenger_jet_pixel_transparent.png"
 const VIEW_SIZE := Vector2(640, 360)
 const INTRO_DURATION := 10.5
-const PLANE_SCALE := Vector2.ONE
+const PLANE_SCALE := Vector2.ONE / 3.0
 const ARRIVAL_SCENE := "res://scenes/arrival/arrival_window.tscn"
 
 var skyline: Texture2D
 var plane: Sprite2D
 var flight_time := 0.0
 var skyline_offset := 0.0
-var skyline_scale := 1.0
+var heading := Control.new()
 var transitioning := false
 var fade_rect: ColorRect
 
@@ -21,15 +21,21 @@ func _ready() -> void:
 	skyline = load(SKYLINE_PATH) as Texture2D
 	plane = Sprite2D.new()
 	var sprite := (load(PLANE_PATH) as Texture2D).get_image()
-	sprite.resize(84,56,Image.INTERPOLATE_LANCZOS)
+	sprite.resize(252,168,Image.INTERPOLATE_LANCZOS)
 	plane.texture = ImageTexture.create_from_image(sprite)
 	plane.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	plane.scale = PLANE_SCALE
-	plane.modulate = Color("#aeb4d2")
+	plane.modulate = Color("#9faad6")
 	add_child(plane)
 
 	var hud := CanvasLayer.new()
 	add_child(hud)
+	hud.add_child(heading)
+	heading.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	heading.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var route: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/pudong.json"))
+	_title_line("C H A P T E R    1",22,11,Color("#ffd695"))
+	_title_line(route.chapter_title,41,26,Color("#fff4dc"))
 	var skip := Button.new()
 	skip.text = "SKIP  ›"
 	skip.anchor_left = 1.0
@@ -55,15 +61,30 @@ func _ready() -> void:
 	create_tween().tween_property(fade_rect, "modulate:a", 0.0, 1.45)
 
 
+func _title_line(value: String, top: int, font_size: int, tint: Color) -> void:
+	var label := Label.new()
+	heading.add_child(label)
+	label.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	label.offset_top = top
+	label.offset_bottom = top+font_size*2
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.text = value
+	label.add_theme_font_size_override("font_size",font_size)
+	label.add_theme_color_override("font_color",tint)
+	label.add_theme_color_override("font_shadow_color",Color("#10152e"))
+	label.add_theme_constant_override("shadow_offset_y",2)
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+
 func _process(delta: float) -> void:
 	if transitioning:
 		return
 	flight_time += delta
 	var progress := clampf(flight_time/INTRO_DURATION,0,1)
 	var framing := get_viewport_rect().size
-	skyline_scale = maxf(framing.y/skyline.get_height(),framing.x/skyline.get_width())
-	var travel := maxf(0,skyline.get_width()*skyline_scale-framing.x)
-	skyline_offset = travel*smoothstep(0,1,progress)
+	heading.modulate.a = smoothstep(0.8,2.0,flight_time)*(1.0-smoothstep(6.2,8.2,flight_time))
+	# Move about a tenth of a frame. Keep the towers to the aircraft’s right.
+	skyline_offset = lerpf(0.34,0.62,smoothstep(0,1,progress))
 	plane.position = framing*0.5
 	plane.scale = PLANE_SCALE * (framing.y/VIEW_SIZE.y)
 	queue_redraw()
@@ -85,9 +106,11 @@ func _finish_flight() -> void:
 func _draw() -> void:
 	if skyline == null:
 		return
-	var extent := skyline.get_size()*skyline_scale
-	var top := (get_viewport_rect().size.y-extent.y)/2
-	draw_texture_rect(skyline, Rect2(Vector2(-skyline_offset,top),extent),false)
+	var frame := get_viewport_rect()
+	var height := float(skyline.get_height())
+	var width := height*frame.size.aspect()
+	var left := (skyline.get_width()-width)*skyline_offset
+	draw_texture_rect_region(skyline,frame,Rect2(left,0,width,height))
 
 
 func _button_style(background: Color = Color("#14223db0")) -> StyleBoxFlat:

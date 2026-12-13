@@ -613,6 +613,8 @@ func _service_offer(context: String) -> void:
 	_button("Listen in",Rect2(412,297,157,32),_whisper,true)
 
 func _whisper() -> void:
+	art.service_start = minf(art.service_start,art.elapsed-1.15)
+	art.whispering = true
 	_clear()
 	var meal: Dictionary = book.route.service
 	_panel(Rect2(53,206,534,131))
@@ -622,6 +624,7 @@ func _whisper() -> void:
 	_button("Reply",Rect2(400,296,169,32),_service_choices,true)
 
 func _service_choices() -> void:
+	art.whispering = false
 	_clear()
 	_panel(Rect2(27,221,586,116))
 	_label("What would you like? Say it first.",Rect2(45,226,550,22),14,MINT)

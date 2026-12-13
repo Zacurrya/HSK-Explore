@@ -53,6 +53,13 @@ func _run() -> void:
 	all_words.append_array(["热水","冷水","上","海"])
 	for word in all_words:
 		assert(AudioLibrary.clip(word) != null,"Missing pronunciation: "+word)
+	var lesson_font := preload("res://assets/art/ui/fonts/noto_sc.otf")
+	for glyph in "āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ上海磁浮行李提取哪儿您":
+		assert(lesson_font.has_char(glyph.unicode_at(0)), "Missing glyph: "+glyph)
+	var art := preload("res://scripts/airport/terminal_art.gd")
+	assert(art.BAYS.get_size()==Vector2(640,6*160))
+	assert(art.PORTAL.get_size()==Vector2(128,192))
+	assert(art.RAIL_VIEW.get_width()==640)
 	assert(Tiles.CAROUSEL.get_size()==Vector2(288,96))
 	assert(Tiles.region(5).size==Vector2i(128,96))
 	assert(Tiles.CAROUSEL.get_image().get_pixel(0,0).a==0)
@@ -64,6 +71,9 @@ func _run() -> void:
 	current_scene._toggle()
 	current_scene._start(false)
 	await scene_changed
+	current_scene.flight_time = 3.0
+	current_scene._process(0)
+	assert(current_scene.heading.modulate.a==1 and current_scene.plane.position==root.get_visible_rect().size/2)
 	current_scene._finish_flight()
 	await scene_changed
 	await process_frame
@@ -73,6 +83,7 @@ func _run() -> void:
 		if i%2==0:
 			await process_frame
 			assert(current_scene.card.get_global_rect().end.y <= root.get_visible_rect().end.y)
+	assert(current_scene.thought.visible and not current_scene.thought.text.is_empty())
 	assert(current_scene.english.text=="… China · Shanghai · Pudong …")
 	var syllables := PackedStringArray()
 	for column in current_scene.message_line.get_children():
@@ -224,7 +235,9 @@ func _run() -> void:
 			if line[1]=="service":
 				assert(game.art.serving)
 				_press("Listen in")
+				assert(game.art.whispering)
 				_press("Reply")
+				assert(not game.art.whispering)
 				_press("不用，谢谢。" if custom else "我要水，谢谢。")
 				_press("Longyang Road")
 				assert(not game.art.serving and game.stop==9)

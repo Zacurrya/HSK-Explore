@@ -24,3 +24,11 @@ Follow the world-art rules in [models.md](models.md).
 - In the captain’s announcement, annotate only the three place names in the lesson. Keep other Mandarin untranslated. For custom travellers, composite body, clothes, eyes and hair in that order, starting from a fresh copy of the base for each appearance.
 - Give NPC dialogue and typed recall separate cards. Keep the hint action visually secondary and leave sentence tiles neutral until the player navigates.
 - When introducing a particle, teach its role in a sentence, show the natural meaning and a word-order gloss, then ask for it in a different sentence. Retain sentence context in reviews. Keep personal choices ungraded.
+
+## Art direction and legibility
+
+- Compose ordinary conversations in the game world at 640×360. Use the Pudong traveller sheet as the reference for silhouettes, head proportions, outlines, shading and palette. Adults occupy roughly 36×54 to 40×60 pixels. Keep the selected traveller visible where the scene allows.
+- Reserve higher-resolution artwork for scenery, establishing shots and major story moments. Keep everyday NPCs as sprites, including during lessons. Only use a detailed character portrait or an illustrated likeness for a deliberate, important story reveal.
+- Design around a believable floor plan. Give each zone a distinct landmark. Show aircraft only where a runway view makes sense. Frame openings in solid walls with lintels, jambs and a threshold meeting the floor. Check both sides of each camera seam.
+- In rail interiors, line up seats with the direction of travel. Maintain an aisle about one character deep. Keep faces above armrests, place luggage on racks and move the outside view behind fixed windows. Use the same room and sprites throughout conversations.
+- Keep raster textures at native scale with nearest filtering. Render live text independently at display resolution. Use the bundled Simplified Chinese font for lessons, signs, Hanzi and pinyin. Verify new glyphs and review tone marks, long lines and button bounds at 640×360 and 1920×1080.
