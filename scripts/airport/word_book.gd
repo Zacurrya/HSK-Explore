@@ -40,7 +40,24 @@ func learn(word: String) -> void:
 		records[word] = {"level":0, "due":0, "hits":0, "places":[]}
 		save()
 
-func grade(word: String, correct: bool, place: String) -> void:
+func record_chapter_answer(correct: bool) -> void:
+	if file.has_section("chapter_1_complete"):
+		return
+	var key := "correct" if correct else "incorrect"
+	file.set_value("chapter_1",key,int(file.get_value("chapter_1",key,0))+1)
+	save()
+
+func chapter_one_summary() -> Dictionary:
+	if not file.has_section("chapter_1_complete"):
+		file.set_value("chapter_1_complete","words",records.size())
+		for key in ["correct","incorrect"]:
+			file.set_value("chapter_1_complete",key,file.get_value("chapter_1",key,0))
+		save()
+	return {"words":file.get_value("chapter_1_complete","words",0),"correct":file.get_value("chapter_1_complete","correct",0),"incorrect":file.get_value("chapter_1_complete","incorrect",0)}
+
+func grade(word: String, correct: bool, place: String, count_chapter := true) -> void:
+	if count_chapter:
+		record_chapter_answer(correct)
 	var entry: Dictionary = records[word]
 	if correct:
 		entry.hits += 1
