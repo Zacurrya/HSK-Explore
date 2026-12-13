@@ -34,6 +34,8 @@ var fade: ColorRect
 var book := preload("res://scripts/airport/word_book.gd").new()
 var pages: Array = book.route.captain
 var basics: Array = book.route.basics.duplicate(true)
+var tone_solved := false
+const TONE_CHOICES := ["1 · High","2 · Rising","3 · Low / dipping","4 · Falling"]
 
 const TONE_EXAMPLES := {
 	"FIRST TONE": [["三","sān"],["包","bāo"]],
@@ -54,6 +56,10 @@ func _ready() -> void:
 		["FOURTH TONE","à  ↘","Start high and fall sharply, like a sudden ‘Ow!’ with falling pitch."],
 		["NEUTRAL TONE","a","Keep the unmarked syllable short and light, like the unstressed end of ‘sofa’."]
 	])
+	var questions := [["包","bāo",0],["国","guó",1],["水","shuǐ",2],["票","piào",3],["三","sān",0],["人","rén",1],["五","wǔ",2],["四","sì",3]]
+	questions.shuffle()
+	for i in questions.size():
+		basics.append(["TONE RECALL",questions[i][0],"Listen. Which tone do you hear?  %d / %d" % [i+1,questions.size()],questions[i][1],questions[i][2]])
 	get_window().content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
 	get_window().set_use_oversampling(false)
 	view.texture = preload(WINDOW_VIEW)
@@ -149,7 +155,7 @@ func _previous_page() -> void:
 			vocabulary = true
 		_show_page()
 		return
-	if next_button.disabled:
+	if next_button.disabled and not (guide < basics.size() and basics[guide][0] == "TONE RECALL"):
 		return
 	if thought.visible:
 		thought.hide()
@@ -200,6 +206,8 @@ func _show_page() -> void:
 			listen.grab_focus.call_deferred()
 			listen.pressed.connect(next_button.grab_focus)
 			message_line = row
+		elif step[0] == "TONE RECALL":
+			message_line = _tone_recall(step)
 		elif TONE_EXAMPLES.has(step[0]):
 			message_line = _tone_examples(step[1],TONE_EXAMPLES[step[0]])
 		else:
@@ -209,6 +217,7 @@ func _show_page() -> void:
 		body.add_child(message_line)
 		body.move_child(message_line,2)
 		next_button.text = "Continue"
+		next_button.disabled = step[0] == "TONE RECALL" and not tone_solved
 		_position_card.call_deferred()
 		return
 	if not vocabulary:
@@ -536,4 +545,59 @@ func _tone_examples(contour: String, examples: Array) -> Control:
 					other.stop()
 		)
 		group.add_child(listen)
+	return content
+
+
+func _tone_recall(step: Array) -> Control:
+	tone_solved = false
+	var content := VBoxContainer.new()
+	content.add_theme_constant_override("separation",5)
+	var player := AudioStreamPlayer.new()
+	player.stream = preload("res://scripts/ui/pronunciation_library.gd").clip(step[1])
+	content.add_child(player)
+	var listen := Flashcard.audio_button(player)
+	listen.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	content.add_child(listen)
+	var choices := GridContainer.new()
+	choices.columns = 2
+	choices.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	choices.add_theme_constant_override("h_separation",6)
+	choices.add_theme_constant_override("v_separation",4)
+	content.add_child(choices)
+	var feedback := _label("",12,Color("#f2dfc3"))
+	feedback.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	feedback.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	for i in TONE_CHOICES.size():
+		var option := Button.new()
+		option.text = TONE_CHOICES[i]
+		option.custom_minimum_size = Vector2(120,26)
+		option.add_theme_font_size_override("font_size",11)
+		for state in ["normal","hover","pressed","focus"]:
+			option.add_theme_stylebox_override(state,_button_style())
+		for state in ["font_color","font_hover_color","font_pressed_color","font_focus_color"]:
+			option.add_theme_color_override(state,Color("#202a42"))
+		choices.add_child(option)
+		option.pressed.connect(func():
+			if tone_solved:
+				return
+			if i == int(step[4]):
+				tone_solved = true
+				feedback.text = "Correct! %s · %s" % [step[3],step[1]]
+				next_button.disabled = false
+				for child in choices.get_children():
+					child.disabled = true
+				next_button.grab_focus()
+			else:
+				feedback.text = "Not quite. Listen again and try another tone."
+				player.play()
+			_position_card.call_deferred()
+		)
+	content.add_child(feedback)
+	if player.stream != null:
+		content.ready.connect(player.play,CONNECT_ONE_SHOT)
+	else:
+		tone_solved = true
+		feedback.text = "Audio unavailable. Continue to the next question."
+		for child in choices.get_children():
+			child.disabled = true
 	return content
