@@ -618,19 +618,19 @@ func _ticket() -> void:
 var night_price_guest := false
 
 func _bread(at: Vector2) -> void:
-	draw_rect(Rect2(at+Vector2(0,3),22,12),Color("#70452d"))
-	draw_rect(Rect2(at+Vector2(2,0),18,14),Color("#c68a48"))
-	draw_rect(Rect2(at+Vector2(4,2),14,9),Color("#efbf78"))
+	draw_rect(Rect2(at+Vector2(0,3),Vector2(22,12)),Color("#70452d"))
+	draw_rect(Rect2(at+Vector2(2,0),Vector2(18,14)),Color("#c68a48"))
+	draw_rect(Rect2(at+Vector2(4,2),Vector2(14,9)),Color("#efbf78"))
 	for x in [5,10,15]:
-		draw_rect(Rect2(at+Vector2(x,3),2,5),Color("#fff0ba"))
+		draw_rect(Rect2(at+Vector2(x,3),Vector2(2,5)),Color("#fff0ba"))
 
 func _water_bottle(at: Vector2) -> void:
-	draw_rect(Rect2(at+Vector2(3,0),6,4),Color("#4487b8"))
-	draw_rect(Rect2(at+Vector2(2,4),8,4),Color("#a6d7e5"))
-	draw_rect(Rect2(at+Vector2(0,8),12,19),Color("#497f9c"))
-	draw_rect(Rect2(at+Vector2(2,9),8,16),Color("#b5e0ec"))
-	draw_rect(Rect2(at+Vector2(1,15),10,6),Color("#427db7"))
-	draw_rect(Rect2(at+Vector2(2,10),2,4),Color("#effaff"))
+	draw_rect(Rect2(at+Vector2(3,0),Vector2(6,4)),Color("#4487b8"))
+	draw_rect(Rect2(at+Vector2(2,4),Vector2(8,4)),Color("#a6d7e5"))
+	draw_rect(Rect2(at+Vector2(0,8),Vector2(12,19)),Color("#497f9c"))
+	draw_rect(Rect2(at+Vector2(2,9),Vector2(8,16)),Color("#b5e0ec"))
+	draw_rect(Rect2(at+Vector2(1,15),Vector2(10,6)),Color("#427db7"))
+	draw_rect(Rect2(at+Vector2(2,10),Vector2(2,4)),Color("#effaff"))
 
 func _convenience_store() -> void:
 	for x in range(0,640,32):
