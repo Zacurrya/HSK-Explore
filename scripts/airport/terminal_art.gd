@@ -299,7 +299,7 @@ func _terminal(section: String) -> void:
 			draw_rect(Rect2(418,182,116,2),Color("#977089"))
 			person(3,2,330,212)
 			prop(18,351,212)
-			prop(9,578,127)
+			prop(9,578,209)
 		"customs":
 			_sign(35,48,"海关  /  CUSTOMS")
 			_sign(280,48,"无申报  /  NOTHING TO DECLARE   →")
@@ -312,12 +312,12 @@ func _terminal(section: String) -> void:
 			prop(20,588,188)
 		"S05":
 			_sign(22,60,"行李提取  /  3")
-			draw_texture(Tiles.CAROUSEL,Vector2(160,114))
+			draw_texture(Tiles.CAROUSEL,Vector2(160,164))
 			for i in 3:
 				if picked and i==2:
 					continue
 				var phase := fposmod(elapsed*.6+i*TAU/3,TAU)
-				prop(17+i,304+127*cos(phase),157+29*sin(phase))
+				prop(17+i,304+127*cos(phase),207+29*sin(phase))
 			_portal(568,"出口  /  EXIT")
 			person(3,2,469,194)
 			person(3,3,495,198,30)
