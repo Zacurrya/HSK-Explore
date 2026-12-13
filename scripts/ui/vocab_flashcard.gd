@@ -55,7 +55,28 @@ func _init(word: String, pinyin: String, meaning: String) -> void:
 	word_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	word_row.add_theme_constant_override("separation",12)
 	add_child(word_row)
-	word_row.add_child(preload("res://scripts/ui/pinyin_line.gd").new(word,pinyin,29,15))
+	var ruby := preload("res://scripts/ui/pinyin_line.gd")
+	if pinyin.split(" ",false).size() == word.length() or ruby.SYLLABLES.has(word):
+		word_row.add_child(ruby.new(word,pinyin,29,15))
+	else:
+		# Dictionary readings can be written as a single joined word.
+		# Preserve the full authored reading rather than silently hiding it.
+		var readings := VBoxContainer.new()
+		readings.add_theme_constant_override("separation",0)
+		var roman := Label.new()
+		roman.text = pinyin
+		roman.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		roman.add_theme_font_size_override("font_size",15)
+		roman.add_theme_color_override("font_color",Color("#f5e9d3"))
+		readings.add_child(roman)
+		var characters := Label.new()
+		characters.text = word
+		characters.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		characters.add_theme_font_override("font",ThemeDB.fallback_font)
+		characters.add_theme_font_size_override("font_size",29)
+		characters.add_theme_color_override("font_color",Color("#ffd189"))
+		readings.add_child(characters)
+		word_row.add_child(readings)
 	definition.text = meaning
 	definition.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	definition.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
