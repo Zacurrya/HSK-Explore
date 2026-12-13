@@ -85,6 +85,7 @@ const Traveller := preload("res://scripts/player/traveller.gd")
 var residential := false
 var story_npc := false
 var passport_attendant := Vector2(154,194)
+var review_guest_child := false
 var review_guest_visible := false
 var review_guest := Vector2.ZERO
 var review_guest_face := 1
@@ -175,7 +176,10 @@ func _draw() -> void:
 		traffic.rail(self)
 		traffic.draw_side(self,feet.y)
 	if review_guest_visible:
-		person(2,review_guest_face,review_guest.x,review_guest.y)
+		if review_guest_child:
+			person(3,3,review_guest.x,review_guest.y,24)
+		else:
+			person(2,review_guest_face,review_guest.x,review_guest.y)
 	var ground := feet.round()
 	draw_rect(Rect2(ground.x-13,ground.y-3,26,5),Color("#39283969"))
 	if traveller:
