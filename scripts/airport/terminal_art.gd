@@ -279,8 +279,8 @@ func _terminal(section: String) -> void:
 			prop(24,213,181)
 			person(3,1,154,194)
 			_portal(560,"到达  /  ARRIVALS")
-			prop(21,427,165)
-			person(3,2,393,204)
+			_coffee_machine(Vector2(427,183))
+			person(1,2,393,204)
 			person(3,3,447,199,30)
 
 		"S02-water":
@@ -592,3 +592,24 @@ func _customs_counter(at: Vector2) -> void:
 	draw_rect(Rect2(x+63,y-15,15,10),Color("#202b40"))
 	draw_rect(Rect2(x+65,y-13,11,6),Color("#57798c"))
 	draw_rect(Rect2(x+68,y-5,5,2),Color("#202b40"))
+
+
+func _coffee_machine(at: Vector2) -> void:
+	var x := at.x-27
+	var y := at.y-78
+	draw_rect(Rect2(x-3,at.y-3,60,6),Color("#19233880"))
+	draw_rect(Rect2(x,y,54,78),Color("#192338"))
+	draw_rect(Rect2(x+3,y+3,48,72),Color("#52677e"))
+	draw_rect(Rect2(x+6,y+6,42,14),Color("#23344b"))
+	draw_string(TEXT,Vector2(x+8,y+16),"COFFEE",HORIZONTAL_ALIGNMENT_CENTER,38,9,GOLD)
+	draw_rect(Rect2(x+6,y+23,29,35),Color("#18283d"))
+	draw_rect(Rect2(x+9,y+26,23,5),Color("#8da2b0"))
+	draw_rect(Rect2(x+18,y+31,5,6),Color("#65798b"))
+	draw_rect(Rect2(x+15,y+42,12,11),Color("#e6d6bd"))
+	draw_rect(Rect2(x+27,y+44,3,5),Color("#e6d6bd"))
+	draw_rect(Rect2(x+9,y+54,23,3),Color("#8195a6"))
+	draw_rect(Rect2(x+38,y+24,10,12),Color("#23344b"))
+	draw_rect(Rect2(x+40,y+26,6,5),Color("#8dd6bd"))
+	for i in range(3):
+		draw_rect(Rect2(x+40,y+39+i*6,6,3),Color("#d4bd91"))
+	draw_rect(Rect2(x+6,y+63,42,9),Color("#35465e"))
