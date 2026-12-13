@@ -31,7 +31,7 @@ var pages: Array = book.route.captain
 
 func _ready() -> void:
 	get_window().content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
-	get_window().set_use_oversampling(true)
+	get_window().set_use_oversampling(false)
 	view.texture = preload(WINDOW_VIEW)
 	view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	view.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
@@ -168,8 +168,6 @@ func _show_page() -> void:
 		else:
 			var example := _label(step[1],18,Color("#ffd079"))
 			example.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			if guide==0:
-				example.add_theme_font_override("font",PinyinLine.HANZI)
 			message_line = example
 		body.add_child(message_line)
 		body.move_child(message_line,2)
@@ -284,7 +282,7 @@ func _label(value: String, size: int, color: Color) -> Label:
 
 func _panel_style() -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color("#132039fa")
+	style.bg_color = Color(0.0,0.0,0.0,0.76)
 	style.border_color = Color("#7188a4")
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(6)
