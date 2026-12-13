@@ -517,9 +517,8 @@ func _enter() -> void:
 		art.face = 1
 	if current.source == "S06-exit":
 		art.picked = true
-		current.x = int(art.feet.x)
-		_start_exit_review()
-		return
+		current.x = 2880
+		current.objective = "Walk through the door to customs"
 	if current.source == "S09-metro":
 		_music("rain")
 	if current.source == "S09-hotel":
@@ -535,7 +534,7 @@ func _hud() -> void:
 	art.marker = 0 if current.source=="S02" else current.x
 	art.marker_y = 193.0
 	if current.source in ["S05","S06","S06-exit"]:
-		art.marker_y = 620.0 if current.source=="S06-exit" else 350.0
+		art.marker_y = 45.0 if current.source=="S06-exit" else 350.0
 	if current.source=="S02-water":
 		art.marker_y = 169
 	elif current.source=="S09-metro" and not at_platform:
@@ -548,7 +547,7 @@ func _hud() -> void:
 		art.marker_y = 211 if maglev_phase==MaglevPhase.ATTENDANT else 193
 		if maglev_phase==MaglevPhase.TICKET:
 			art.marker_y = 147
-	art.encounters = [] if art.room in ["S03","S05"] else book.route.get("encounters",[])
+	art.encounters = [] if art.room=="S03" else book.route.get("encounters",[]).filter(func(item): return item.section=="S05" if art.room=="S05" else item.section!="S05")
 	art.story_npc = current.source in ["S02","S03","S04","S06"] or in_lobby or (current.source=="S08" and maglev_phase==MaglevPhase.ATTENDANT)
 	if art.cleared:
 		art.story_npc = false
@@ -659,7 +658,7 @@ func _near() -> bool:
 	if art.cleared:
 		return art.feet.distance_to(Vector2(current.x,177))<36
 	if current.source in ["S05","S06","S06-exit"]:
-		return art.feet.distance_to(Vector2(current.x,620 if current.source=="S06-exit" else 350))<45
+		return art.feet.distance_to(Vector2(current.x,45 if current.source=="S06-exit" else 350))<45
 	if current.source=="S03":
 		return absf(art.feet.x-current.x)<30 and absf(art.feet.y-271)<15
 	if current.source == "S08" and maglev_phase == MaglevPhase.DOORS:
@@ -819,6 +818,9 @@ func _process(delta: float) -> void:
 				else:
 					next = art.feet
 	art.feet = next
+	if current.source=="S06-exit" and not exit_review_started and art.feet.distance_to(Vector2(2880,45))<28:
+		_start_exit_review()
+		return
 	_update_interaction()
 	if direction != Vector2.ZERO and get_viewport().gui_get_focus_owner() != null:
 		get_viewport().gui_get_focus_owner().release_focus()
@@ -845,7 +847,7 @@ func _update_interaction() -> void:
 		for index in art.encounters.size():
 			var item: Dictionary = art.encounters[index]
 			var x: float = Art.zone(item.section)*640+item.x
-			var distance := absf(art.feet.x-x)
+			var distance := art.feet.distance_to(Vector2(x,item.y)) if art.room=="S05" else absf(art.feet.x-x)
 			if absf(art.feet.x-dismissed_encounter_x)>=55:
 				dismissed_encounter_x = -1000.0
 			if is_equal_approx(x,dismissed_encounter_x):
@@ -864,7 +866,11 @@ func _chat(item: Dictionary) -> void:
 	_clear()
 	_panel(Rect2(108,235,424,100))
 	_label(item.speaker,Rect2(118,240,404,18),11,MINT)
-	_label(item.text,Rect2(123,258,394,38),12)
+	if item.has("reading"):
+		_ruby(item.text,Rect2(123,255,394,43),18,11,item.reading)
+		_label(item.meaning,Rect2(123,296,280,26),11)
+	else:
+		_label(item.text,Rect2(123,258,394,38),12)
 	if item.type == "blue" and completed_blue_encounters.has(active_blue_key):
 		chat_primary = _button("Continue",Rect2(429,299,90,28),_hud,true)
 	elif item.has("review"):
@@ -1293,7 +1299,6 @@ func _sentence_order() -> void:
 	var left := (640-panel_width)/2
 	_panel(Rect2(left,173,panel_width,164))
 	_label(exercise.meaning,Rect2(left+10,179,panel_width-20,21),14)
-	_label("Build your response",Rect2(left+10,200,panel_width-20,17),11,MINT)
 	var bank_widths := PackedFloat32Array()
 	var slot_widths := PackedFloat32Array()
 	var bank_x := 320.0
@@ -2094,6 +2099,7 @@ func _night_return() -> void:
 func _airport_departure_done() -> void:
 	_clear()
 	stop += 1
+	art.feet = Vector2(3225,267)
 	_enter()
 
 
@@ -2348,10 +2354,17 @@ func _bag_water_typed(value: String) -> void:
 		for accent in group:
 			typed = typed.replace(accent,group[0])
 	if typed == "这是我的水瓶" or typed == "zheshiwodeshuiping":
-		_bag_man_recall()
+		_sentence_feedback(true,"这是我的水瓶。","zhè shì wǒ de shuǐ píng _",_bag_man_recall)
 	else:
-		_note("","Not quite. Try again, or use the hint to build the sentence.",_bag_water_reply,"Try again")
+		_sentence_feedback(false,"这是我的水瓶。","zhè shì wǒ de shuǐ píng _",_bag_man_recall)
 
+
+func _sentence_feedback(correct: bool, sentence: String, reading: String, done: Callable) -> void:
+	_clear()
+	_panel(Rect2(96,205,448,132))
+	_label("Correct!" if correct else "Not quite. The correct answer is:",Rect2(108,212,424,30),14,MINT if correct else THOUGHT)
+	_ruby(sentence,Rect2(108,247,424,45),20,12,reading)
+	_button("Continue",Rect2(410,301,120,28),done,true)
 
 func _bag_water_hint() -> void:
 	_bag_response_order("This is my water bottle.",["这","是","我","的","水瓶"],"水瓶",_bag_man_recall)
@@ -2421,8 +2434,33 @@ func _child_approach() -> void:
 	approach.tween_property(art,"review_guest",target,maxf(0.3,art.review_guest.distance_to(target)/120.0))
 	await approach.finished
 	art.face = 3
-	_night_dialogue("LITTLE GIRL",book.route.child_greeting.greeting,"nǐ hǎo _ měi guó rén _",["你好","美国","人"],_child_age)
+	_night_dialogue("LITTLE GIRL",book.route.child_greeting.greeting,"nǐ hǎo _ měi guó rén _",["你好","美国","人"],_child_chinese_recall)
 
+
+func _child_chinese_recall() -> void:
+	_clear()
+	_panel(Rect2(103,245,434,92))
+	_label("Write: I am Chinese.",Rect2(112,250,416,28),14)
+	var field := LineEdit.new()
+	field.placeholder_text = "Type pinyin or Hanzi"
+	field.position = Vector2(117,286)
+	field.size = Vector2(298,34)
+	field.text_submitted.connect(_child_chinese_typed)
+	ui.add_child(field)
+	field.grab_focus()
+	_button("Check",Rect2(419,286,107,34),func(): _child_chinese_typed(field.text))
+
+func _child_chinese_typed(value: String) -> void:
+	var typed := value.strip_edges().to_lower().replace(" ","").replace("。","").replace(".","")
+	if typed.is_empty():
+		return
+	for group in ["aāáǎà","eēéěè","iīíǐì","oōóǒò","uūúǔù"]:
+		for accent in group:
+			typed = typed.replace(accent,group[0])
+	_sentence_feedback(typed in ["我是中国人","woshizhongguoren"],"我是中国人。","wǒ shì zhōng guó rén _",_child_chinese_say)
+
+func _child_chinese_say() -> void:
+	_night_dialogue("LITTLE GIRL","我是中国人。","wǒ shì zhōng guó rén _",["我","是","中国","人"],_child_age)
 
 func _child_age() -> void:
 	_night_dialogue("LITTLE GIRL",book.route.child_greeting.age,"wǒ wǔ suì _",["我","五","岁"],_child_age_explanation)
