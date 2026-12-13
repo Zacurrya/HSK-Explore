@@ -46,6 +46,7 @@ var encounter_index := -1
 var side_quiz := false
 var exercise: Dictionary
 var exercise_selection: Array
+var tile_focus: Button
 var exercise_choices: Array
 var match_word := ""
 var match_missed := false
@@ -113,6 +114,7 @@ func _music(track: String) -> void:
 	music.play()
 
 func _clear() -> void:
+	tile_focus = null
 	walking = false
 	music.volume_db = walking_music_db-9.0
 	art.moving = false
@@ -415,6 +417,13 @@ func _near() -> bool:
 	return art.feet.distance_to(Vector2(current.x,target_y)) < (38 if current.source=="S09-hotel" else 65)
 
 func _unhandled_input(event: InputEvent) -> void:
+	# Leave tiles neutral until a keyboard/controller player starts navigating.
+	if tile_focus and not get_viewport().gui_get_focus_owner():
+		for direction in ["ui_left","ui_right","ui_up","ui_down","ui_focus_next"]:
+			if event.is_action_pressed(direction):
+				tile_focus.grab_focus()
+				get_viewport().set_input_as_handled()
+				return
 	if not walking:
 		return
 	if event is InputEventJoypadButton and event.pressed and event.button_index == JOY_BUTTON_Y:
@@ -535,15 +544,27 @@ func _pick_bag(retry := false) -> void:
 
 func _fare(retry := false) -> void:
 	_clear()
-	_frame(current.room, "That’s the full fare. Scan your boarding pass for ¥10 off." if retry else "Standard fare ¥50. Your same-day boarding pass saves ¥10. How much do you pay?")
-	_button("¥50",Rect2(122,268,185,45),_fare.bind(true),true)
-	_button("¥40",Rect2(333,268,185,45),_question)
+	var fare: Dictionary = book.route.maglev_fare
+	var standard := int(fare.standard_yuan)
+	var discount := int(fare.boarding_pass_discount_yuan)
+	_frame(current.room,fare.retry % discount if retry else fare.prompt % [standard,discount])
+	_button("¥%d" % standard,Rect2(122,268,185,45),_fare.bind(true),true)
+	_button("¥%d" % (standard-discount),Rect2(333,268,185,45),_question)
 
 func _question() -> void:
 	_clear()
 	var line: Array = current.cards[card].duplicate()
 	line[0] = line[0].replace("{name}",book.player_name if book.player_name else "traveller")
-	if line[1] == "water":
+	if line[1] == "particle":
+		_particle(line[2],line[0])
+	elif line[1] == "service":
+		_service_offer(line[0])
+	elif line.size() > 3:
+		_panel(Rect2(53,232,534,105))
+		_label("PASSPORT OFFICER",Rect2(65,238,510,20),12,MINT)
+		_label(line[3].replace("{name}",book.player_name if book.player_name else "traveller"),Rect2(65,258,510,35),17)
+		_button("Continue",Rect2(409,296,160,32),_begin_practice.bind(line[2],line[0]),true)
+	elif line[1] == "water":
 		_frame("DRINKING WATER", "Which would you like? Both taps work.")
 		_label("Hot water",Rect2(122,241,185,26),14)
 		_label("Cold water",Rect2(333,241,185,26),14)
@@ -552,25 +573,78 @@ func _question() -> void:
 	elif line[1] == "":
 		_begin_practice(line[2],line[0])
 	else:
-		_panel(Rect2(53,241,534,96))
-		_dialogue_line(line[0])
+		if book.route.patterns.has(line[0]):
+			var pattern: Dictionary = book.route.patterns[line[0]]
+			_panel(Rect2(53,164,534,173))
+			_ruby(line[0],Rect2(65,170,510,42),19,12,pattern.reading)
+			_label(pattern.meaning,Rect2(65,213,510,23),15)
+			_literal(pattern.literal,237)
+			_label(pattern.rule,Rect2(72,258,496,37),13)
+		else:
+			_panel(Rect2(53,241,534,96))
+			_label(line[0],Rect2(65,246,510,48),14)
 		_button("Learn word",Rect2(407,297,163,32),_teach.bind(line[1],line[2]),true)
 
-func _dialogue_line(text: String) -> void:
-	var lines := text.split("
-",true,1)
-	if lines.size() == 1:
-		_label(text,Rect2(65,246,510,48),14)
-		return
-	var chinese := lines[0].get_slice("   ",0)
-	var readings := {
-		"你叫什么名字？":"nǐ jiào shén me míng zi _",
-		"包在哪儿？":"bāo zài nǎ r _",
-		"真快！":"zhēn kuài _",
-		"去饭店。":"qù fàn diàn _"
-	}
-	_ruby(chinese,Rect2(65,242,510,36),17,11,readings.get(chinese,""))
-	_label(lines[1],Rect2(65,276,510,22),13)
+func _literal(value: String, y: int) -> void:
+	_label("Word order    " + value,Rect2(65,y,510,21),12,MINT)
+
+func _particle(word: String, context: String) -> void:
+	var lesson: Dictionary = book.route.particles[word]
+	book.learn(word)
+	_panel(Rect2(53,118,534,219))
+	_label(context,Rect2(65,124,510,21),13)
+	_label("PARTICLE    /    " + lesson.title,Rect2(65,147,510,21),13,MINT)
+	_ruby(lesson.example,Rect2(65,170,510,42),20,12,lesson.reading)
+	_label(lesson.meaning,Rect2(65,212,510,22),15)
+	_literal(lesson.literal,234)
+	_label(lesson.rule,Rect2(71,256,498,36),13)
+	_listen(word,Rect2(75,295,36,32),true)
+	_ruby(word,Rect2(116,293,54,38),16,10)
+	_button("Try it",Rect2(406,295,162,32),_recall.bind(word,lesson.prompt,_next),true)
+
+func _service_offer(context: String) -> void:
+	art.serving = true
+	var meal: Dictionary = book.route.service
+	_panel(Rect2(53,214,534,123))
+	_label(context,Rect2(65,218,510,19),12,MINT)
+	_ruby(meal.offer,Rect2(65,237,510,39),18,11,meal.reading)
+	_label(meal.meaning,Rect2(65,275,510,21),14)
+	_label(meal.literal,Rect2(63,298,346,32),12,MINT)
+	_button("Listen in",Rect2(412,297,157,32),_whisper,true)
+
+func _whisper() -> void:
+	_clear()
+	var meal: Dictionary = book.route.service
+	_panel(Rect2(53,206,534,131))
+	_label(meal.whisper,Rect2(64,211,512,21),13,MINT)
+	_label(meal.tip,Rect2(72,233,496,39),14)
+	_label(meal.tone,Rect2(65,271,510,21),12,GOLD)
+	_button("Reply",Rect2(400,296,169,32),_service_choices,true)
+
+func _service_choices() -> void:
+	_clear()
+	_panel(Rect2(27,221,586,116))
+	_label("What would you like? Say it first.",Rect2(45,226,550,22),14,MINT)
+	var responses: Array = book.route.service.responses
+	for i in responses.size():
+		var reply: Dictionary = responses[i]
+		var x := 39+189*i
+		var button := _word_button(reply.line,Rect2(x,253,184,48),_service_reply.bind(reply),false,"",reply.reading)
+		if i==0:
+			tile_focus = button
+		_label(reply.meaning,Rect2(x,302,184,27),13)
+
+func _service_reply(reply: Dictionary) -> void:
+	_clear()
+	_panel(Rect2(53,215,534,122))
+	_ruby(reply.line,Rect2(65,221,510,42),19,12,reply.reading)
+	_literal(reply.literal,264)
+	_label(reply.result,Rect2(63,289,329,40),13)
+	_button("Longyang Road",Rect2(397,295,172,32),_end_service,true)
+
+func _end_service() -> void:
+	art.serving = false
+	_next()
 
 func _teach(word: String, prompt: String) -> void:
 	_clear()
@@ -631,12 +705,12 @@ func _ruby(word: String, rect: Rect2, hanzi_size := 19, pinyin_size := 12, readi
 	annotation.size = rect.size
 	ui.add_child(annotation)
 
-func _word_button(word: String, rect: Rect2, method: Callable, focus := false, label := "") -> Button:
+func _word_button(word: String, rect: Rect2, method: Callable, focus := false, label := "", reading := "") -> Button:
 	var button := _button(word if label.is_empty() else label,rect,method,focus)
 	for state in ["font_color","font_focus_color","font_hover_color","font_pressed_color","font_disabled_color"]:
 		button.add_theme_color_override(state,Color.TRANSPARENT)
 	var ink := INK if focus else PAPER
-	var ruby := Ruby.new(word,"",17,10,ink,ink)
+	var ruby := Ruby.new(word,reading,17,10,ink,ink)
 	button.add_child(ruby)
 	ruby.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	return button
@@ -711,8 +785,12 @@ func _sentence_order() -> void:
 			_ruby(exercise_selection[index],Rect2(left+index*width,201,width,45),20,11)
 	for i in exercise_choices.size():
 		var tile: String = exercise_choices[i]
-		var button := _word_button(tile,Rect2(112+139*i,249,134,38),_append_tile.bind(tile),not exercise_selection.has(tile) and exercise_selection.size()==i)
+		var button := _word_button(tile,Rect2(112+139*i,249,134,38),_append_tile.bind(tile))
 		button.disabled = exercise_selection.has(tile)
+		if not button.disabled and tile_focus == null:
+			tile_focus = button
+		if button.disabled:
+			button.modulate.a = .45
 	var undo := _button("Undo",Rect2(113,291,130,33),_undo_tile)
 	undo.disabled = exercise_selection.is_empty()
 	var submit := _button("Check sentence",Rect2(374,291,149,33),_submit_sentence,exercise_selection.size()==exercise.tiles.size())
@@ -789,6 +867,10 @@ func _recall(word: String, prompt: String, done: Callable, question: Array = [])
 	_clear()
 	answer = word
 	callback = done
+	if book.route.particles.has(word):
+		var lesson: Dictionary = book.route.particles[word]
+		question = [lesson.blank,lesson.clue]
+		prompt = lesson.prompt
 	_frame("YOUR TURN    ·    Say it first",prompt)
 	if question.is_empty():
 		_label(book.words[word][1],Rect2(55,238,530,40),19,GOLD)
@@ -797,13 +879,20 @@ func _recall(word: String, prompt: String, done: Callable, question: Array = [])
 	var field := LineEdit.new()
 	field.placeholder_text = "Type pinyin or Hanzi · Enter"
 	field.position = Vector2(65,288)
-	field.size = Vector2(282,34)
+	field.size = Vector2(373,34)
 	field.max_length = 30
 	field.add_theme_font_size_override("font_size",14)
 	field.text_submitted.connect(_typed)
 	ui.add_child(field)
 	field.grab_focus()
-	_button("Show choices",Rect2(361,288,166,34),_choices)
+	var hint := _button("Need a hint?",Rect2(446,288,124,34),_choices)
+	hint.accessibility_name = "Show answer choices"
+	hint.tooltip_text = "Switch to multiple choice"
+	hint.add_theme_font_size_override("font_size",12)
+	for state in ["normal","hover","pressed"]:
+		hint.add_theme_stylebox_override(state,StyleBoxEmpty.new())
+	hint.add_theme_color_override("font_color",Color.WHITE)
+	hint.add_theme_color_override("font_hover_color",GOLD)
 
 func _typed(value: String) -> void:
 	if value.strip_edges().is_empty():
@@ -812,7 +901,12 @@ func _typed(value: String) -> void:
 
 func _choices() -> void:
 	_clear()
-	_frame("CHOOSE THE WORD",book.words[answer][1])
+	if book.route.particles.has(answer):
+		var lesson: Dictionary = book.route.particles[answer]
+		_frame("CHOOSE THE PARTICLE",lesson.prompt)
+		_ruby(lesson.blank,Rect2(65,225,510,39),17,11,lesson.clue)
+	else:
+		_frame("CHOOSE THE WORD",book.words[answer][1])
 	options = book.records.keys()
 	options.erase(answer)
 	options.shuffle()
@@ -821,12 +915,19 @@ func _choices() -> void:
 	options.shuffle()
 	for i in range(options.size()):
 		var w: String = options[i]
-		_word_button(w,Rect2(65+172*i,258,164,44),_grade.bind(w),i==0,w+"   "+book.words[w][0])
+		_word_button(w,Rect2(65+172*i,272,164,44),_grade.bind(w),i==0,w+"   "+book.words[w][0])
 
 func _grade(chosen: String) -> void:
 	_clear()
 	var correct := chosen==answer
 	book.grade(answer,correct,current.source)
+	if book.route.particles.has(answer):
+		var lesson: Dictionary = book.route.particles[answer]
+		_frame("THAT’S IT" if correct else "ONE MORE LOOK",lesson.rule)
+		_ruby(lesson.filled,Rect2(65,235,510,39),18,11,lesson.filled_reading)
+		_label(lesson.translation,Rect2(65,275,510,20),13,MINT)
+		_button("Continue",Rect2(400,296,166,33),callback,true)
+		return
 	if correct:
 		var remembered := answer
 		callback.call()
@@ -1008,7 +1109,8 @@ func _taxi_answer(correct: bool) -> void:
 	_clear()
 	var line: Array = book.route.taxi.origin
 	_frame("TAXI DRIVER",("That’s right. " if correct else "Nǎ guó means “which country”. ") + line[2])
-	_ruby(line[0],Rect2(66,235,508,44),19,12,line[1])
+	_literal(book.route.taxi.literal,231)
+	_ruby(line[0],Rect2(66,251,508,36),16,10,line[1])
 	_button("Tell him where you’re from",Rect2(174,287,292,36),_taxi_name,true)
 
 func _taxi_name() -> void:

@@ -1,6 +1,63 @@
 {
+  "maglev_fare": {
+    "standard_yuan":50, "boarding_pass_discount_yuan":10,
+    "prompt":"A ticket costs ¥%d. Your boarding pass saves ¥%d. How much do you pay?",
+    "retry":"That’s the full fare. Scan your boarding pass for ¥%d off."
+  },
+  "patterns": {
+    "你叫什么名字？": {
+      "reading":"nǐ jiào shén me míng zi _", "meaning":"What’s your name?",
+      "literal":"you · are called · what · name",
+      "rule":"Shénme means “what”. It goes where the answer would go. You don’t need ma."
+    },
+    "包在哪儿？": {
+      "reading":"bāo zài nǎ r _", "meaning":"Where’s the bag?",
+      "literal":"bag · is at · where",
+      "rule":"Put the place after zài. Ask for that place with nǎr. Say nǎr in one syllable."
+    },
+    "真快！": {
+      "reading":"zhēn kuài _", "meaning":"“So fast!” The child points out the window.",
+      "literal":"really · fast",
+      "rule":"Put zhēn before a description to show how strongly you feel."
+    },
+    "去饭店。": {
+      "reading":"qù fàn diàn _", "meaning":"To the hotel.",
+      "literal":"go to · hotel",
+      "rule":"Put the destination after qù. You can leave out “I” when it’s clear who’s going."
+    }
+  },
+  "particles": {
+    "的": {
+      "title":"Who owns it?", "rule":"Put de between the owner and the thing. Say it lightly, with a neutral tone.",
+      "example":"我的包", "reading":"wǒ de bāo", "literal":"I · ownership · bag", "meaning":"my bag",
+      "prompt":"Make “your bag”. What links the owner to the bag?",
+      "filled":"你的包","filled_reading":"nǐ de bāo","translation":"your bag",
+      "blank":"你＿包", "clue":"nǐ _ bāo"
+    },
+    "吗": {
+      "title":"Is that your bag?", "rule":"For a yes/no question, keep the statement in order and add a neutral-tone ma at the end.",
+      "example":"这是你的包吗？", "reading":"zhè shì nǐ de bāo ma _", "literal":"this · is · you · ownership · bag · yes/no?", "meaning":"Is this your bag?",
+      "prompt":"Ask “Is this your water?” Which particle goes at the end?",
+      "filled":"这是你的水吗？","filled_reading":"zhè shì nǐ de shuǐ ma _","translation":"Is this your water?",
+      "blank":"这是你的水＿？", "clue":"zhè shì nǐ de shuǐ _ _"
+    }
+  },
+  "service": {
+    "offer":"您要水或面包吗？", "reading":"nín yào shuǐ huò miàn bāo ma _",
+    "literal":"you · want · water · or · bread · yes/no?",
+    "meaning":"Would you like some water or bread?",
+    "whisper":"Your seatmate leans in and whispers in English.",
+    "tip":"“Wǒ yào means ‘I want’. Name the item next. To pass, say bú yòng. Add xièxie.”",
+    "tone":"Bù becomes bú before another fourth tone, as in bú yòng.",
+    "responses":[
+      {"line":"我要水，谢谢。","reading":"wǒ yào shuǐ _ xiè xie _","meaning":"Water, please","literal":"I · want · water · thank you","result":"The waiter hands you a bottle of water."},
+      {"line":"我要面包，谢谢。","reading":"wǒ yào miàn bāo _ xiè xie _","meaning":"Bread, please","literal":"I · want · bread · thank you","result":"The waiter passes you a warm roll."},
+      {"line":"不用，谢谢。","reading":"bú yòng _ xiè xie _","meaning":"No, thanks","literal":"no need · thank you","result":"The waiter nods and moves down the aisle."}
+    ]
+  },
   "taxi": {
     "source":"S09-taxi",
+    "literal":"you · are · which · country · person",
     "origin":["你是哪国人？","nǐ shì nǎ guó rén _","Where are you from?","How old are you?"],
     "name":["你叫什么名字？","nǐ jiào shén me míng zi _","Which word did the driver use for “name”?","名字"],
     "reply":"我叫",
@@ -40,8 +97,8 @@
       "source":"S03", "room":"PASSPORT CONTROL", "objective":"Show your passport to the officer", "x":176,
       "cards":[
         ["Greet the officer as you hand over your passport.", "", "你好"],
-        ["你叫什么名字？   Nǐ jiào shénme míngzi?\n“What’s your name?” You show your passport to the officer.", "名字", "What did the officer ask for?"],
-        ["“Thank you, {name}.” Which country did you just enter?", "", "中国"]
+        ["你叫什么名字？", "名字", "What did the officer ask for?"],
+        ["Which country did you just enter?", "", "中国", "“Thank you, {name}.”"]
       ]
     },
     {
@@ -49,15 +106,17 @@
       "exercises": {"1": {"kind": "order", "meaning": "Where is the bag?", "tiles": ["包", "在", "哪儿"]}},
       "cards":[
         ["You show your tag. The clerk points to a picture of a bag.", "包", "Name the item on your tag."],
-        ["包在哪儿？   Bāo zài nǎr?\nWhere’s the bag?", "哪儿", "Which word asks about a place?"],
-        ["“Carousel 3, straight ahead.” Thank the clerk.", "", "谢谢"]
+        ["包在哪儿？", "哪儿", "Which word asks about a place?"],
+        ["“Carousel 3, straight ahead.” Thank the clerk.", "", "谢谢"],
+        ["The clerk points to your bag tag.", "particle", "的"]
       ]
     },
     {
       "source":"S05", "room":"BAGGAGE RECLAIM  •  3", "objective":"Find your yellow suitcase on the belt", "x":320,
       "cards":[
         ["What did you just find on the belt?", "", "包"],
-        ["The child points to your bottle. What’s inside?", "", "水"]
+        ["The child points to your bottle. What’s inside?", "", "水"],
+        ["A passenger checks the yellow case with you.", "particle", "吗"]
       ]
     },
     {
@@ -87,8 +146,9 @@
       "source":"S08", "room":"PUDONG  •  RAIL LINK", "objective":"Follow the Maglev signs to the terminal link", "x":565,
       "cards":[
         ["What are you holding?", "", "票"],
-        ["二！ The attendant holds up two fingers.", "二", "Which number did the attendant show you?"],
-        ["真快！   Zhēn kuài!\n“So fast!” A child marvels at the lights racing past.", "快", "How is the train moving?"]
+        ["二！ The attendant holds up two fingers. Use èr for a label like a carriage number.", "二", "Which number did the attendant show you?"],
+        ["真快！", "快", "How is the train moving?"],
+        ["A waiter comes down the aisle.", "service", ""]
       ]
     },
     {
@@ -96,7 +156,7 @@
       "cards":[
         ["The Maglev ends here. Follow the green Line 2 signs.", "地铁", "What will you ride next?"],
         ["You need a separate fare for Line 2. What do you buy?", "", "票"],
-        ["去饭店。   Qù fàndiàn.\n“To the hotel.”", "饭店", "Where are you staying tonight?"]
+        ["去饭店。", "饭店", "Where are you staying tonight?"]
       ]
     },
     {

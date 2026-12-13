@@ -40,6 +40,7 @@ var marker_y := 193.0
 var encounters: Array = []
 var active_encounter := -1
 const BUBBLE_COLORS := {"orange":Color("#edab61"), "blue":Color("#8bc8ef"), "white":Color("#f1eee6")}
+var serving := false
 var residential := false
 var story_npc := false
 var taxi_ride := false
@@ -263,7 +264,10 @@ func _platform() -> void:
 	person(3,1,170,211)
 
 func _cabin() -> void:
-	draw_texture_rect(preload("res://assets/art/backgrounds/maglev_cabin.png"),Rect2(0,0,640,360),false)
+	var cabin := preload("res://assets/art/backgrounds/maglev_cabin.png")
+	if serving:
+		cabin = preload("res://assets/art/backgrounds/maglev_service.png")
+	draw_texture_rect(cabin,Rect2(0,0,640,360),false)
 
 func _train() -> void:
 	# Extend the skyline down to the viaduct, then move the train silhouette

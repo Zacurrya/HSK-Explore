@@ -22,3 +22,5 @@ Follow the world-art rules in [models.md](models.md).
 
 - Keep story objectives orange. Use speech bubbles only for people and small chevrons for objects and entrances. Keep the walking HUD clear of permanent button labels, legends and footer bars.
 - In the captain’s announcement, annotate only the three place names in the lesson. Keep other Mandarin untranslated. For custom travellers, composite body, clothes, eyes and hair in that order, starting from a fresh copy of the base for each appearance.
+- Give NPC dialogue and typed recall separate cards. Keep the hint action visually secondary and leave sentence tiles neutral until the player navigates.
+- When introducing a particle, teach its role in a sentence, show the natural meaning and a word-order gloss, then ask for it in a different sentence. Retain sentence context in reviews. Keep personal choices ungraded.

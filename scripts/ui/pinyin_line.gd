@@ -92,13 +92,19 @@ func _init(hanzi: String, authored: String = "", hanzi_size := 24, pinyin_size :
 	if units.size() != hanzi.length():
 		units = SYLLABLES.get(hanzi,[])
 	for index in hanzi.length():
+		# Erhua shares a syllable with the preceding character.
+		if index>0 and hanzi.substr(index-1,2)=="哪儿":
+			continue
+		var erhua := hanzi.substr(index,2)=="哪儿"
 		var column := VBoxContainer.new()
 		column.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		column.add_theme_constant_override("separation",0)
 		add_child(column)
 		var syllable: String = units[index] if index < units.size() else ""
+		if erhua and syllable=="nǎ":
+			syllable = "nǎr"
 		column.add_child(_glyph("" if syllable=="_" else syllable,pinyin_size,reading))
-		column.add_child(_glyph(hanzi[index],hanzi_size,ink))
+		column.add_child(_glyph("哪儿" if erhua else hanzi[index],hanzi_size,ink))
 
 func _glyph(value: String, font_size: int, color: Color) -> Label:
 	var label := Label.new()

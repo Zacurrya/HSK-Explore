@@ -205,6 +205,30 @@ func _run() -> void:
 				_press("¥50")
 				_press("¥40")
 			var line: Array = game.current.cards[game.card]
+			if line.size()>3:
+				assert(game.ui.find_children("*","LineEdit",true,false).is_empty())
+				_press("Continue")
+				assert(game.answer=="中国" and root.gui_get_focus_owner() is LineEdit)
+			if line[1]=="particle":
+				assert(game.book.records[line[2]].hits==0)
+				_press("Try it")
+				assert(root.gui_get_focus_owner() is LineEdit)
+				if custom and line[2]=="吗":
+					_press("Need a hint?")
+					_press("吗   ma")
+				else:
+					game._typed("de" if line[2]=="的" else "ma")
+				assert(game.book.records[line[2]].hits==1)
+				_press("Continue")
+				continue
+			if line[1]=="service":
+				assert(game.art.serving)
+				_press("Listen in")
+				_press("Reply")
+				_press("不用，谢谢。" if custom else "我要水，谢谢。")
+				_press("Longyang Road")
+				assert(not game.art.serving and game.stop==9)
+				continue
 			if line[1]=="water":
 				_press("热水   rè shuǐ")
 				_press("To passport control")
@@ -227,6 +251,9 @@ func _run() -> void:
 					_press("热")
 					continue
 				"order":
+					assert(root.gui_get_focus_owner()==null)
+					_key(KEY_RIGHT)
+					assert(root.gui_get_focus_owner() is Button)
 					for tile in exercise.tiles:
 						_press(tile)
 					_press("Check sentence")
@@ -236,7 +263,7 @@ func _run() -> void:
 						_press(word)
 						_press(game.book.words[word][1])
 					continue
-			_press("Show choices")
+			_press("Need a hint?")
 			var choice: String = game.answer
 			if choice=="水" and not missed:
 				choice = game.options.filter(func(w): return w!="水")[0]
@@ -254,7 +281,7 @@ func _run() -> void:
 	assert(saved.player_name == "Lin")
 	if custom:
 		assert(saved.look==[2,1,1,1])
-	assert(saved.records.has("二") and saved.records.size()==19 and saved.avatar==expected)
+	assert(saved.records.has("二") and saved.records.size()==21 and saved.avatar==expected)
 	assert(saved.records["水"].hits==2 and saved.records["水"].places.size()==2)
 	assert(saved.records["水"].due>Time.get_unix_time_from_system())
 	assert(saved.status("谢谢").begins_with("Familiar"))
