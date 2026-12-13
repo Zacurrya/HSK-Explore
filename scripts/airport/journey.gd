@@ -319,7 +319,7 @@ func _inspection() -> void:
 	_label("PASSPORT OFFICER → WOMAN IN FRONT",Rect2(65,217,510,18),12,MINT)
 	_ruby("你是哪国人？",Rect2(65,238,510,42),19,12,"nǐ shì nǎ guó rén _")
 	_label("Where are you from?",Rect2(65,281,300,24),14)
-	_button("Listen to her reply",Rect2(369,299,199,30),_queue_reply,true)
+	_button("Listen to her reply",Rect2(369,299,199,30),_queue_vocab.bind(["你","是","哪","国","人"],0,_queue_reply),true)
 
 
 func _queue_reply() -> void:
@@ -328,7 +328,33 @@ func _queue_reply() -> void:
 	_label("WOMAN IN FRONT",Rect2(65,217,510,18),12,MINT)
 	_ruby("我是法国人。",Rect2(65,238,510,42),19,12,"wǒ shì fǎ guó rén _")
 	_label("I'm from France. (Literally: I am a French person.)",Rect2(65,280,510,24),13)
-	_button("My turn",Rect2(409,299,160,30),_inspect_own_passport,true)
+	_button("My turn",Rect2(409,299,160,30),_queue_vocab.bind(["我","是","法国","人"],0,_inspect_own_passport),true)
+
+
+func _queue_vocab(words: Array, index: int, next: Callable) -> void:
+	while index < words.size() and book.records.has(words[index]):
+		index += 1
+	if index >= words.size():
+		next.call()
+		return
+	_clear()
+	var word: String = words[index]
+	var item: Array = book.words.get(word, ["fǎguó", "France"])
+	book.words[word] = item
+	book.learn(word)
+	var panel := PanelContainer.new()
+	ui.add_child(panel)
+	var stack := VBoxContainer.new()
+	panel.add_child(stack)
+	var flashcard := Flashcard.new(word,item[0],item[1])
+	stack.add_child(flashcard)
+	panel.custom_minimum_size.x = flashcard.lesson_width()
+	panel.position = Vector2(floorf(320-panel.custom_minimum_size.x/2),80)
+	var proceed := Button.new()
+	proceed.text = "Continue"
+	proceed.custom_minimum_size.y = 31
+	proceed.pressed.connect(_queue_vocab.bind(words,index+1,next))
+	stack.add_child(proceed)
 
 
 func _inspect_own_passport() -> void:
