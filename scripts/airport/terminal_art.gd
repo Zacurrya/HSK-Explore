@@ -194,7 +194,7 @@ func _draw() -> void:
 				if night_price_guest and local.x==1036:
 					continue
 				draw_rect(Rect2(local.x-14,local.y-3,28,5),Color("#10182c88"))
-				_piece(Rect2(local.x-20,local.y-60,40,60),Rect2(0,0,64,96),traffic.skins[int(local.skin)])
+				_piece(Rect2(local.x-20,local.y-60,40,60),Rect2(0,0,64,96),Traveller.idle(traffic.skins[int(local.skin)],elapsed+local.skin*1.2))
 		elif room=="S09-hotel":
 			RainyArrival.courtyard(self)
 			RainyArrival.trees(self,feet.y,false)
@@ -231,7 +231,7 @@ func _draw() -> void:
 		_draw_bike(ground,mounted_bike,face)
 	if traveller:
 		var phase := 0 if mounted_bike>=0 else int(step_time*10)%4
-		_piece(Rect2(ground-Vector2(20,60 if mounted_bike<0 else 72),Vector2(40,60)),Rect2(face*64,phase*96,64,96),traveller)
+		_piece(Rect2(ground-Vector2(20,60 if mounted_bike<0 else 72),Vector2(40,60)),Rect2(face*64,phase*96,64,96),Traveller.idle(traveller,elapsed) if not moving else traveller)
 	if picked:
 		prop(19,ground.x-20,ground.y-1)
 	traffic.draw_people(self,feet,true,in_hall and feet.y<=273)
@@ -521,7 +521,7 @@ func _seated(x: int,row: int,col: int) -> void:
 	var sheet := traveller if row<0 else cabin_sheets[index]
 	var direction := 3 if row==3 else col
 	if sheet:
-		_piece(Rect2(at,size),Rect2(direction*64,0,64,70),sheet)
+		_piece(Rect2(at,size),Rect2(direction*64,0,64,70),Traveller.idle(sheet,elapsed+x*0.13))
 	if row==3:
 		_piece(Rect2(at,size),Rect2(64 if small else 0,0,64,70),preload("res://assets/art/characters/npcs/family_profiles.png"))
 	_piece(Rect2(x-24,138,36,5),Rect2(10,31,36,4),SEAT)
@@ -862,4 +862,4 @@ func _concourse(area: int) -> void:
 		if item.has("skin") and zone(item.section)==area:
 			var x := float(item.x)
 			draw_rect(Rect2(x-14,200,28,5),Color("#10182c88"))
-			_piece(Rect2(x-20,143,40,60),Rect2(0,0,64,96),traffic.skins[int(item.skin)])
+			_piece(Rect2(x-20,143,40,60),Rect2(0,0,64,96),Traveller.idle(traffic.skins[int(item.skin)],elapsed+item.skin*1.2))

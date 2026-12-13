@@ -8,6 +8,8 @@ var count: int
 var hits: int
 var started: int
 var elapsed: float
+var slowest: float
+var hardest := ""
 var timed: bool
 var listening: bool
 var word: String
@@ -36,6 +38,8 @@ func start(speed: bool, audio := false, retry: Array = []) -> void:
 	missed = []
 	hits = 0
 	elapsed = 0
+	slowest = 0
+	hardest = ""
 	_next()
 
 func _next() -> void:
@@ -47,9 +51,18 @@ func _next() -> void:
 		game._label("%d / %d" % [hits,count],Rect2(135,92,370,46),28,game.GOLD)
 		if timed and count>0:
 			game._label("%.1f s per answer  ·  %.1f s total" % [elapsed/count,elapsed],Rect2(135,147,370,26),14)
+		if timed and count==10 and hits==count:
+			var best := float(game.book.file.get_value("practice","lantern_best",INF))
+			if elapsed<best:
+				best = elapsed
+				game.book.file.set_value("practice","lantern_best",best)
+				game.book.save()
+			game._label("Best perfect round  ·  %.1f s" % best,Rect2(135,178,370,22),12,game.MINT)
 		if not missed.is_empty():
 			game._button("Retry misses without timer",Rect2(188,190,264,32),start.bind(false,listening,missed),true)
-		game._button("Play again",Rect2(234,244,172,32),open.bind(game),missed.is_empty())
+		elif timed and not hardest.is_empty():
+			game._button("Review slowest word",Rect2(214,208,212,28),_slow_review)
+		game._button("Play again",Rect2(234,248,172,32),open.bind(game),missed.is_empty())
 		return
 	word = deck.pop_back()
 	game._label("LANTERN  %d / %d" % [count-deck.size(),count],Rect2(140,35,180,22),12,game.MINT)
@@ -115,7 +128,11 @@ func _send() -> void:
 func _submit(value: String) -> void:
 	if not field.is_inside_tree():
 		return
-	elapsed += (Time.get_ticks_msec()-started)/1000.0
+	var duration := (Time.get_ticks_msec()-started)/1000.0
+	elapsed += duration
+	if duration>slowest:
+		slowest = duration
+		hardest = word
 	var correct: bool = value.strip_edges()!=word and game.book.matches(word,value)
 	if correct:
 		hits += 1
@@ -130,3 +147,6 @@ func _submit(value: String) -> void:
 	game._label(game.book.words[word][1],Rect2(155,185,330,26),14)
 	game._button("Continue",Rect2(266,229,108,28),_next,true)
 	game._back(Vector2(162,230),game._book)
+
+func _slow_review() -> void:
+	game._show_vocab_card(hardest,"Try again",start.bind(false,false,[hardest]))

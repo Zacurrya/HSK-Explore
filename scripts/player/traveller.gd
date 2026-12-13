@@ -57,9 +57,27 @@ static func sheet(preset: int, custom: Array, top: Texture2D = TOPS, trousers: T
 		if layer:
 			body.blend_rect(layer.get_image(),bounds,Vector2i.ZERO)
 	body.blend_rect(clothes,bounds,Vector2i.ZERO)
+	# A single idle row for blinks. Keep the brows and fringe in front of the face.
+	var idle := Rect2i(0,0,256,96)
+	var closed := body.get_region(idle)
+	closed.blend_rect(eyes,Rect2i(0,0,256,38),Vector2i.ZERO)
+	for x in [24,39,84,235]:
+		closed.fill_rect(Rect2i(x-2,42,5,2),Color("#241828"))
+		closed.fill_rect(Rect2i(x-3,41,1,2),Color("#241828"))
+		closed.fill_rect(Rect2i(x+3,41,1,2),Color("#241828"))
+	closed.blend_rect(hair,idle,Vector2i.ZERO)
 	body.blend_rect(eyes,bounds,Vector2i.ZERO)
 	body.blend_rect(hair,bounds,Vector2i.ZERO)
-	return ImageTexture.create_from_image(body)
+	var texture := ImageTexture.create_from_image(body)
+	texture.set_meta("blink",ImageTexture.create_from_image(closed))
+	return texture
+
+static func idle(sheet_texture: Texture2D, seconds: float) -> Texture2D:
+	if sheet_texture and sheet_texture.has_meta("blink"):
+		var moment := fposmod(seconds,9.4)
+		if absf(moment-3.4)<0.065 or absf(moment-7.8)<0.07:
+			return sheet_texture.get_meta("blink")
+	return sheet_texture
 
 static func _tint(layer: Image, tint: Color, gain: float) -> void:
 	for y in layer.get_height():

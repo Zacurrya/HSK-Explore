@@ -44,6 +44,30 @@ func _run() -> void:
 	lights.start(false,true,["水"])
 	lights._submit("shui")
 	assert(lights.hits==1)
+	lights.start(true)
+	assert(lights.count==10)
+	for i in 10:
+		await process_frame
+		lights._submit(game.book.words[lights.word][0])
+	assert(lights.hits==10 and game.book.file.has_section_key("practice","lantern_best"))
+	await snap("perfect")
+	assert(game.book.matches("绿茶","lvcha"))
+	for id in game.book.route.mini_lessons:
+		var item: Dictionary = game.book.route.mini_lessons[id]
+		assert(item.vocab.size()<=3)
+		for w in item.get("requires",[])+item.vocab:
+			game.book.learn(w)
+		game.lessons.start(game,id,game._book,true)
+		for i in item.examples.size():
+			game.lessons._example(i)
+		for i in item.checks.size():
+			game.lessons._check(i)
+			var answer: String = game.lessons.target
+			var hits: int = game.book.records[answer].hits
+			game.lessons._answer(i,item.checks[i][2])
+			assert(game.book.records[answer].hits==hits)
+	game.lessons.menu(game)
+	await snap("lessons")
 	game._close_book()
 	game.stop = 1
 	game._visit_gallery()
@@ -80,7 +104,7 @@ func _run() -> void:
 	assert(game.art.feet.x==1680 and game.art.mounted_bike==-1)
 	await snap("store")
 	for neighbour in game.art.neighbours:
-		game.art.feet=Vector2(neighbour.x-35,223)
+		game.art.feet=Vector2(neighbour.x-32,241)
 		game._update_interaction()
 		assert(game.encounter_index>=0)
 		if neighbour.speaker=="Bookseller":

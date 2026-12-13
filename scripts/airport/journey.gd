@@ -621,7 +621,8 @@ func _toggle_phone_sound() -> void:
 func _switch_voice(voice: String) -> void:
 	var config := ConfigFile.new()
 	config.load("user://pronunciation.cfg")
-	config.set_value("audio","voice","male" if voice=="female" else "female")
+	var voices := ["female","male","both"]
+	config.set_value("audio","voice",voices[(voices.find(voice)+1)%voices.size()])
 	if config.save("user://pronunciation.cfg") != OK:
 		push_warning("Could not save pronunciation choice.")
 	_phone()
@@ -715,7 +716,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if art.room=="S09-night-street":
 			for neighbour in art.neighbours:
 				if absf(neighbour.x-point.x)<22 and point.y<=neighbour.y:
-					destination = Vector2(neighbour.x-35,223)
+					destination = Vector2(neighbour.x-32,241)
 					return
 			destination = point.clamp(Vector2(22,213),Vector2(1898,313))
 			return
@@ -898,7 +899,8 @@ func _update_interaction() -> void:
 				dismissed_encounter_x = -1000.0
 			if is_equal_approx(x,dismissed_encounter_x):
 				continue
-			if distance < 43 and distance < closest:
+			var radius := 56 if art.room=="S09-night-street" else 43
+			if distance < radius and distance < closest:
 				closest = distance
 				encounter_index = index
 	art.active_encounter = encounter_index

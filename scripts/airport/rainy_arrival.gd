@@ -5,7 +5,7 @@ const HOTEL := preload("res://assets/art/backgrounds/modern_hotel.png")
 const TILES := preload("res://assets/art/props/rainy_street_tiles.png")
 const FOLIAGE := preload("res://assets/art/props/street_trees.png")
 static var glass_bounds := PackedVector2Array([Vector2(81,4),Vector2(250,11),Vector2(519,47),Vector2(556,68),Vector2(518,301),Vector2(0,334),Vector2(0,174),Vector2(51,43)])
-const SHOP_TREES := [Vector2(160,264),Vector2(320,264),Vector2(480,264)]
+const SHOP_TREES := [Vector2(160,235),Vector2(320,235),Vector2(480,235)]
 const TREES := [Vector2(80,264),Vector2(208,232),Vector2(432,232),Vector2(560,264)]
 
 static var windscreen := PackedVector2Array([Vector2(45,41),Vector2(251,29),Vector2(256,82),Vector2(394,82),Vector2(402,30),Vector2(581,36),Vector2(634,224),Vector2(566,294),Vector2(90,291),Vector2(10,219)])

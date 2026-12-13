@@ -92,6 +92,8 @@ func matches(word: String, typed: String) -> bool:
 	var value := typed.strip_edges().to_lower().replace(" ", "")
 	if value == word:
 		return true
+	# Accept the common v and u: keyboard spellings of ü.
+	value = value.replace("u:","ü").replace("v","ü")
 	var expected: String = words[word][0].to_lower().replace(" ", "")
 	for group in ["aāáǎà","eēéěè","iīíǐì","oōóǒò","uūúǔù","üǖǘǚǜ"]:
 		for accent in group:

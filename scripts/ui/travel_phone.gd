@@ -13,17 +13,25 @@ func open(host) -> void:
 	game._clear()
 	game._panel(Rect2(176,15,288,330),false)
 	game._label("SHANGHAI",Rect2(190,25,260,22),14,game.GOLD)
-	var apps := ["Taxi","Food","Pay","Bike hire"]
+	var apps := ["Taxi","Food","Pay","End ride" if game.art.mounted_bike>=0 else "Bike hire"]
 	for i in apps.size():
 		var b: Button = game._button(apps[i],Rect2(194+i%2*130,58+int(i/2)*42,122,36),launch.bind(i))
-		b.add_theme_color_override("font_color",game.MINT)
+		var icon := AtlasTexture.new()
+		icon.atlas = preload("res://assets/art/ui/travel_apps.png")
+		icon.region = Rect2(24*i,0,24,24)
+		b.icon = icon
+		b.add_theme_constant_override("h_separation",7)
+		b.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.add_theme_font_size_override("font_size",13)
+		b.add_theme_color_override("font_color",Color.WHITE)
 	var line := "Pay  ¥%d  ·  %s" % [total,order] if total else (meal if meal else receipt)
 	game._label(line if line else "Travel services",Rect2(182,140,276,24),11)
 	game._button("Practice vocabulary",Rect2(194,171,252,30),game._phone_practice,true)
 	var config := ConfigFile.new()
 	config.load("user://pronunciation.cfg")
 	var voice: String = config.get_value("audio","voice","female")
-	game._button("Pronunciation · "+voice.capitalize().replace("Female","Woman").replace("Male","Man"),Rect2(194,208,252,26),game._switch_voice.bind(voice))
+	var title: String = {"male":"Man","female":"Woman","both":"Both"}.get(voice,"Woman")
+	game._button("Pronunciation · "+title,Rect2(194,208,252,26),game._switch_voice.bind(voice))
 	game._button("Sound · "+("Off" if AudioServer.is_bus_mute(0) else "On"),Rect2(194,241,122,27),game._toggle_phone_sound)
 	game._button("Main menu",Rect2(324,241,122,27),game._menu)
 	game._button("Close phone",Rect2(194,294,252,31),game._return_to_place)
