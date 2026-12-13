@@ -2014,7 +2014,7 @@ func _bag_man_question(reviewed: bool) -> void:
 		if not book.records.has(tokens[i]):
 			readings[i] = "?"
 	_ruby("那是你的包吗？",Rect2(65,241,510,45),19,12," ".join(readings)+" _")
-	_button("Continue",Rect2(394,299,174,30),_bag_man_recall if reviewed else _bag_man_hesitate,true)
+	_button("Continue",Rect2(394,299,174,30),_bag_reply_words if reviewed else _bag_man_hesitate,true)
 
 
 func _bag_man_hesitate() -> void:
@@ -2063,3 +2063,33 @@ func _bag_man_answer(correct: bool) -> void:
 		_note("ELDERLY MAN","The question particle goes at the end.",_bag_man_recall,"Try again")
 		return
 	_note("","I nod and take hold of my suitcase. He smiles.",_question)
+
+
+func _bag_reply_words() -> void:
+	_queue_vocab(["这","我"],0,_bag_reply)
+
+
+func _bag_reply() -> void:
+	_bag_response_order("This is my bag.",["这","是","我","的","包"],"包",_bag_water_question)
+
+
+func _bag_water_question() -> void:
+	_night_dialogue("ELDERLY MAN","这是你的水瓶吗？","zhè shì nǐ de shuǐ píng ma _",["这","是","你","的","水瓶","吗"],_bag_water_reply)
+
+
+func _bag_water_reply() -> void:
+	_bag_response_order("This is my water bottle.",["这","是","我","的","水瓶"],"水瓶",_bag_man_recall)
+
+
+func _bag_response_order(prompt: String, tiles: Array, word: String, done: Callable) -> void:
+	exercise = {"kind":"order","meaning":prompt,"tiles":tiles}
+	answer = word
+	callback = done
+	exercise_selection = []
+	exercise_selection.resize(tiles.size())
+	exercise_selection.fill("")
+	exercise_choices = tiles.duplicate()
+	exercise_choices.shuffle()
+	if exercise_choices == tiles:
+		exercise_choices.reverse()
+	_sentence_order()
