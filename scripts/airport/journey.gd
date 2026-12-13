@@ -408,6 +408,13 @@ func _inspect_own_passport() -> void:
 	queue.tween_property(art.traffic,"queue_progress",1.0,.6)
 	queue.tween_property(art,"feet:y",218.0,.3)
 	await queue.finished
+	_queue_vocab(["你好"],0,_passport_greet)
+
+func _passport_greet() -> void:
+	_recall("你好","Greet the officer.",_passport_show_document)
+
+func _passport_show_document() -> void:
+	_clear()
 	await fade.cross(_place_passport)
 	_panel(Rect2(117,260,406,75))
 	_label(book.route.arrival_steps.desk,Rect2(125,265,390,25),13)
@@ -437,7 +444,11 @@ func _leave_desk() -> void:
 	_clear()
 	await fade.cross(func(): art.desk = false)
 	inspecting = false
-	_question()
+	# The greeting was completed before presenting the passport.
+	if current.source == "S03" and card == 0:
+		_next()
+	else:
+		_question()
 
 func _confirm() -> void:
 	draft_name = name_input.text.strip_edges()
@@ -1368,14 +1379,13 @@ func _recall(word: String, prompt: String, done: Callable, question: Array = [])
 		var lesson: Dictionary = book.route.particles[word]
 		question = [lesson.blank,lesson.clue]
 		prompt = lesson.prompt
-	var top := 190 if not question.is_empty() else 232
+	var top := 210 if not question.is_empty() else 252
 	_panel(Rect2(103,top,434,337-top))
-	_label("YOUR TURN",Rect2(110,top+4,420,18),11,MINT)
-	_label(prompt,Rect2(112,top+21,416,35),14)
+	_label(prompt,Rect2(112,top+5,416,30),14)
 	if not question.is_empty():
-		_ruby(question[0],Rect2(116,244,408,40),19,12,question[1])
+		_ruby(question[0],Rect2(116,245,408,40),19,12,question[1])
 	var field := LineEdit.new()
-	field.placeholder_text = "Type pinyin or Hanzi · Enter"
+	field.placeholder_text = "Type pinyin or Hanzi"
 	field.position = Vector2(117,290)
 	field.size = Vector2(298,34)
 	field.max_length = 30
