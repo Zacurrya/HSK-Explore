@@ -650,7 +650,7 @@ func _near() -> bool:
 	if current.source=="S02":
 		return false
 	if art.room=="hotel_corridor":
-		return absf(art.feet.y-218)<30 and minf(absf(art.feet.x-112),minf(absf(art.feet.x-288),absf(art.feet.x-464)))<30
+		return absf(art.feet.y-218)<30 and absf(art.feet.x-(80+roundf((art.feet.x-80)/136.0)*136))<24
 	if art.room=="hotel_room":
 		return art.phone_ringing and art.feet.distance_to(Vector2(206,220))<40
 	if art.room=="S09-curb":
@@ -690,7 +690,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		var point := get_local_mouse_position()+Vector2(art.scroll(),art.vertical_scroll())
 		if art.room=="hotel_corridor":
-			destination = point.clamp(Vector2(22,213),Vector2(464,313))
+			destination = point.clamp(Vector2(22,213),Vector2(1054,270))
 			return
 		if art.room=="hotel_room":
 			destination = Vector2(206,220) if point.distance_to(Vector2(206,135))<45 else point.clamp(Vector2(22,213),Vector2(618,313))
@@ -804,7 +804,7 @@ func _process(delta: float) -> void:
 				ui.get_node("Location").text = "PUDONG  •  CUSTOMS" if next.x<3840 else current.room
 				ui.get_node("Objective").text = "Follow the green channel to arrivals" if next.x<3840 else current.objective
 	if art.room=="hotel_corridor":
-		next = next.clamp(Vector2(22,213),Vector2(464,313))
+		next = next.clamp(Vector2(22,213),Vector2(1054,270))
 	if art.room=="S05":
 		next = (art.feet+velocity*delta).clamp(Vector2(2582,45),Vector2(3178,690))
 		for i in range(6):
@@ -2219,12 +2219,12 @@ func _go_hotel_corridor() -> void:
 
 func _enter_hotel_corridor() -> void:
 	art.room = "hotel_corridor"
-	art.feet = Vector2(42,250)
+	art.feet = Vector2(42,240)
 	art.face = 3
 	art.corridor_start = art.elapsed
 	art.cleared = false
 	in_lobby = false
-	current = {"source":"S09-hotel-corridor","room":"HOTEL  •  FLOOR 17","x":0,"objective":"Find room 1703"}
+	current = {"source":"S09-hotel-corridor","room":"HOTEL  •  FLOOR 17","x":0,"objective":"Find room 1708"}
 	_corridor_hud()
 
 
@@ -2236,12 +2236,12 @@ func _corridor_hud() -> void:
 
 
 func _inspect_hotel_door() -> void:
-	var number := 1701+clampi(roundi((art.feet.x-112)/176.0),0,2)
-	if number == 1703:
+	var number := 1701+clampi(roundi((art.feet.x-80)/136.0),0,7)
+	if number == 1708:
 		_clear()
 		await fade.cross(_settle_in)
 	else:
-		_note("ROOM "+str(number),"This isn't my room. Mine is 1703.",_corridor_hud,"Continue")
+		_note("ROOM "+str(number),"This isn't my room. Mine is 1708.",_corridor_hud,"Continue")
 
 
 func _passport_origin() -> void:
