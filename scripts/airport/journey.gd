@@ -2054,7 +2054,19 @@ func _night_repeat_question() -> void:
 
 
 func _night_fridge_message() -> void:
-	_night_dialogue("ROOM SERVICE","你的冰箱里有饮料。","nǐ de bīng xiāng lǐ yǒu yǐn liào _",["你","的","冰箱","里","有","饮料"],_night_have_recall)
+	_queue_vocab(["冰箱"],0,_night_water_recall)
+
+
+func _night_water_recall() -> void:
+	_recall("水","Recall the Chinese word for water.",_night_tea_and)
+
+
+func _night_tea_and() -> void:
+	_queue_vocab(["茶","和"],0,_night_fridge_sentence)
+
+
+func _night_fridge_sentence() -> void:
+	_night_dialogue("ROOM SERVICE","你的冰箱里有水和茶。","nǐ de bīng xiāng lǐ yǒu shuǐ hé chá _",["你","的","冰箱","里","有","水","和","茶"],_night_have_recall)
 
 
 func _night_have_recall() -> void:
@@ -2083,7 +2095,7 @@ func _night_possessive_answer(correct: bool) -> void:
 
 func _night_fridge() -> void:
 	current = {"source":"S11-fridge"}
-	_note("MINIBAR","You open the fridge and examine the bottles inside.",_queue_vocab.bind(["水","茶","能量饮料"],0,_night_drink_choice))
+	_note("MINIBAR","You open the fridge and examine the bottles inside.",_night_drink_choice)
 
 
 func _night_drink_choice() -> void:
