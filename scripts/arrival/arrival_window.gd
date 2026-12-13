@@ -33,8 +33,27 @@ var fade: ColorRect
 
 var book := preload("res://scripts/airport/word_book.gd").new()
 var pages: Array = book.route.captain
+var basics: Array = book.route.basics.duplicate(true)
+
+const TONE_EXAMPLES := {
+	"FIRST TONE": [["三","sān"],["包","bāo"]],
+	"SECOND TONE": [["人","rén"],["国","guó"]],
+	"THIRD TONE": [["水","shuǐ"],["五","wǔ"]],
+	"FOURTH TONE": [["票","piào"],["四","sì"]],
+	"NEUTRAL TONE": [["谢谢","xiè xie"],["名字","míng zi"]]
+}
 
 func _ready() -> void:
+	basics.remove_at(3)
+	basics.remove_at(3)
+	basics.append_array([
+		["TONES","ā   á   ǎ   à","Pitch can change a word’s meaning. Listen to each tone and imitate the movement."],
+		["FIRST TONE","ā  →","Keep your voice high and steady, like holding a sung note."],
+		["SECOND TONE","á  ↗","Start in the middle and rise, like saying ‘Really?’ in surprise."],
+		["THIRD TONE","ǎ  ↘↗","Dip low, then rise when saying it alone, a little like a doubtful ‘Well…?’ In conversation it often stays low."],
+		["FOURTH TONE","à  ↘","Start high and fall sharply, like a sudden ‘Ow!’ with falling pitch."],
+		["NEUTRAL TONE","a","Keep the unmarked syllable short and light, like the unstressed end of ‘sofa’."]
+	])
 	get_window().content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
 	get_window().set_use_oversampling(false)
 	view.texture = preload(WINDOW_VIEW)
@@ -134,7 +153,7 @@ func _previous_page() -> void:
 		return
 	if thought.visible:
 		thought.hide()
-	elif guide < book.route.basics.size():
+	elif guide < basics.size():
 		guide = maxi(0,guide-1)
 	elif vocabulary:
 		vocabulary = false
@@ -161,8 +180,8 @@ func _show_page() -> void:
 		body.remove_child(message_line)
 		message_line.queue_free()
 		message_line = null
-	if guide < book.route.basics.size():
-		var step: Array = book.route.basics[guide]
+	if guide < basics.size():
+		var step: Array = basics[guide]
 		speaker.text = step[0]
 		english.text = step[2]
 		thought.hide()
@@ -181,6 +200,8 @@ func _show_page() -> void:
 			listen.grab_focus.call_deferred()
 			listen.pressed.connect(next_button.grab_focus)
 			message_line = row
+		elif TONE_EXAMPLES.has(step[0]):
+			message_line = _tone_examples(step[1],TONE_EXAMPLES[step[0]])
 		else:
 			var example := _label(step[1],18,Color("#ffd079"))
 			example.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -283,9 +304,9 @@ func _next_page() -> void:
 		return
 	if next_button.disabled:
 		return
-	if guide < book.route.basics.size():
+	if guide < basics.size():
 		guide += 1
-		if guide == book.route.basics.size():
+		if guide == basics.size():
 			next_button.disabled = true
 			back.disabled = true
 			await create_tween().tween_property(fade,"modulate:a",1.0,0.28).finished
@@ -485,3 +506,34 @@ func _balanced_width(label: Label, limit: float) -> float:
 			best_score = score
 			best = widest
 	return clampf(ceilf(best)+padding, minf(264.0,limit),limit)
+
+
+func _tone_examples(contour: String, examples: Array) -> Control:
+	var content := VBoxContainer.new()
+	content.add_theme_constant_override("separation",4)
+	var pitch := _label(contour,20,Color("#ffd079"))
+	pitch.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	content.add_child(pitch)
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation",14)
+	content.add_child(row)
+	var players: Array[AudioStreamPlayer] = []
+	for example in examples:
+		var group := HBoxContainer.new()
+		group.alignment = BoxContainer.ALIGNMENT_CENTER
+		row.add_child(group)
+		group.add_child(PinyinLine.new(example[0],example[1],20,12))
+		var player := AudioStreamPlayer.new()
+		player.stream = preload("res://scripts/ui/pronunciation_library.gd").clip(example[0])
+		group.add_child(player)
+		players.append(player)
+		var listen := Flashcard.audio_button(player)
+		listen.disabled = player.stream == null
+		listen.pressed.connect(func():
+			for other in players:
+				if other != player:
+					other.stop()
+		)
+		group.add_child(listen)
+	return content
