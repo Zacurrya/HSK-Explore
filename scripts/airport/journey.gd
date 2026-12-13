@@ -535,6 +535,9 @@ func _phone_practice() -> void:
 	_book()
 
 func _return_to_place() -> void:
+	if art.room=="hotel_corridor":
+		_corridor_hud()
+		return
 	if stop == book.route.stops.size():
 		if art.room=="hotel_room" and current.get("source","")=="S10-hotel-phone" and current.has("objective"):
 			_hud()
@@ -552,6 +555,8 @@ func _menu() -> void:
 	get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn")
 
 func _near() -> bool:
+	if art.room=="hotel_corridor":
+		return absf(art.feet.y-218)<30 and minf(absf(art.feet.x-112),minf(absf(art.feet.x-288),absf(art.feet.x-464)))<30
 	if art.room=="hotel_room":
 		return art.phone_ringing and art.feet.distance_to(Vector2(206,220))<40
 	if art.room=="S09-curb":
@@ -583,6 +588,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		_book()
 	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		var point := get_local_mouse_position()+Vector2(art.scroll(),art.vertical_scroll())
+		if art.room=="hotel_corridor":
+			destination = point.clamp(Vector2(22,213),Vector2(464,313))
+			return
 		if art.room=="hotel_room":
 			destination = Vector2(206,220) if point.distance_to(Vector2(206,135))<45 else point.clamp(Vector2(22,213),Vector2(618,313))
 			return
@@ -684,6 +692,8 @@ func _process(delta: float) -> void:
 			if current.source=="S07":
 				ui.get_node("Location").text = "PUDONG  •  CUSTOMS" if next.x<3840 else current.room
 				ui.get_node("Objective").text = "Follow the green channel to arrivals" if next.x<3840 else current.objective
+	if art.room=="hotel_corridor":
+		next = next.clamp(Vector2(22,213),Vector2(464,313))
 	art.feet = next
 	_update_interaction()
 	if direction != Vector2.ZERO and get_viewport().gui_get_focus_owner() != null:
@@ -735,7 +745,9 @@ func _interact() -> void:
 	if _near():
 		art.face = 2
 		Sound.play("gate" if current.source in ["S06-exit","S08","S09-metro"] else "page")
-		if art.room=="hotel_room":
+		if art.room=="hotel_corridor":
+			_inspect_hotel_door()
+		elif art.room=="hotel_room":
 			art.phone_ringing = false
 			if is_instance_valid(phone_audio):
 				phone_audio.stop()
@@ -1606,7 +1618,7 @@ func _hotel() -> void:
 	_clear()
 	_location_bar("HOTEL  •  RECEPTION")
 	_frame("CHECKED IN","Welcome, %s. Here’s your key. Your room is ready upstairs." % (book.player_name if book.player_name else "traveller"))
-	_button("Go to your room",Rect2(213,283,214,39),_settle_in,true)
+	_button("Go upstairs",Rect2(213,283,214,39),_go_hotel_corridor,true)
 
 func _settle_in() -> void:
 	_clear()
@@ -1876,3 +1888,35 @@ func _hotel_bed_collision(previous: Vector2, target: Vector2) -> Vector2:
 	if not bed.has_point(vertical):
 		result.y = target.y
 	return result
+
+
+func _go_hotel_corridor() -> void:
+	_clear()
+	await fade.cross(_enter_hotel_corridor)
+
+
+func _enter_hotel_corridor() -> void:
+	art.room = "hotel_corridor"
+	art.feet = Vector2(42,250)
+	art.face = 3
+	art.corridor_start = art.elapsed
+	art.cleared = false
+	in_lobby = false
+	current = {"source":"S09-hotel-corridor","room":"HOTEL  •  FLOOR 17","x":0,"objective":"Find room 1703"}
+	_corridor_hud()
+
+
+func _corridor_hud() -> void:
+	_hud()
+	art.marker = 0
+	art.story_npc = false
+	art.encounters = []
+
+
+func _inspect_hotel_door() -> void:
+	var number := 1701+clampi(roundi((art.feet.x-112)/176.0),0,2)
+	if number == 1703:
+		_clear()
+		await fade.cross(_settle_in)
+	else:
+		_note("ROOM "+str(number),"This isn't my room. Mine is 1703.",_corridor_hud,"Continue")
