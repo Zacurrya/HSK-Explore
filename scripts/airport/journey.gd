@@ -627,6 +627,9 @@ func _phone_practice() -> void:
 	_book()
 
 func _return_to_place() -> void:
+	if current.get("source","").begins_with("S12-night"):
+		_night_walk_hud()
+		return
 	if art.room=="hotel_corridor":
 		_corridor_hud()
 		return
@@ -647,6 +650,8 @@ func _menu() -> void:
 	get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn")
 
 func _near() -> bool:
+	if current.get("source","").begins_with("S12-night"):
+		return art.feet.distance_to(Vector2(current.x,current.get("y",230)))<35
 	if current.source=="S02":
 		return false
 	if art.room=="hotel_corridor":
@@ -692,6 +697,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		if art.room=="hotel_corridor":
 			destination = point.clamp(Vector2(22,213),Vector2(1054,270))
 			return
+		if current.get("source","").begins_with("S12-night"):
+			destination = point.clamp(Vector2(22,213),Vector2(art.limit(),313))
+			return
 		if art.room=="hotel_room":
 			destination = Vector2(206,220) if point.distance_to(Vector2(206,135))<45 else point.clamp(Vector2(22,213),Vector2(618,313))
 			return
@@ -720,7 +728,7 @@ func _process(delta: float) -> void:
 	if walking and art.room=="hotel_room" and phone_delay>=0:
 		phone_delay -= delta
 		if phone_delay<=0:
-			_ring_hotel_phone()
+			_note("","I’m getting hungry. Maybe I can order something from room service.",_night_call_prompt)
 	if art.ride >= 0:
 		art.ride += delta
 		if art.ride >= 6:
@@ -771,7 +779,7 @@ func _process(delta: float) -> void:
 	if art.room=="S09-curb":
 		next.y = minf(next.y,276)
 	next = art.traffic.resolve(art.feet,next,current.source=="S03")
-	if art.room=="S09-hotel":
+	if art.room in ["S09-hotel","S09-night-street"]:
 		next = Art.RainyArrival.tree_collision(art.feet,next)
 		if next.distance_to(art.feet)<0.01:
 			destination = Vector2.ZERO
@@ -895,7 +903,9 @@ func _interact() -> void:
 	if _near():
 		art.face = 2
 		Sound.play("gate" if current.source in ["S06-exit","S08","S09-metro"] else "page")
-		if art.room=="hotel_corridor":
+		if current.get("source","").begins_with("S12-night"):
+			_night_walk_interact()
+		elif art.room=="hotel_corridor":
 			_inspect_hotel_door()
 		elif art.room=="hotel_room":
 			art.phone_ringing = false
@@ -1957,6 +1967,14 @@ func _hotel_free_walk() -> void:
 		phone_delay = 6.0
 
 
+func _night_call_prompt() -> void:
+	_hud()
+	art.phone_ringing = true
+	art.marker = 206
+	art.marker_y = 220
+	ui.get_node("Objective").text = "Call room service"
+
+
 func _ring_hotel_phone() -> void:
 	phone_delay = -1.0
 	art.phone_ringing = true
@@ -2103,10 +2121,53 @@ func _night_drink_choice() -> void:
 
 
 func _night_downstairs() -> void:
-	_clear()
-	await fade.cross(_set_lobby)
-	current = {"source":"S12-canteen"}
-	_night_dialogue("RECEPTIONIST","食堂关门了。","shí táng guān mén le _",["食堂","关门","了"],_night_shop_direction)
+	_night_dialogue("ROOM SERVICE","食堂关门了。","shí táng guān mén le _",["食堂","关门","了"],_night_hungry_thought)
+
+
+func _night_hungry_thought() -> void:
+	_note("","The canteen is closed. I’m still hungry — I’ll find something outside.",_night_room_exit)
+
+
+func _night_room_exit() -> void:
+	_night_walk("S12-night-room","HOTEL ROOM","Leave your room",45,230)
+
+
+func _night_walk(source: String, location: String, objective: String, x: int, y: int) -> void:
+	current = {"source":source,"room":location,"objective":objective,"x":x,"y":y}
+	_night_walk_hud()
+
+
+func _night_walk_hud() -> void:
+	_hud()
+	art.marker_y = current.y
+	art.story_npc = false
+	art.encounters = []
+
+
+func _night_walk_interact() -> void:
+	match current.source:
+		"S12-night-room":
+			_clear()
+			await fade.cross(func():
+				art.room = "hotel_corridor"
+				art.feet = Vector2(1032,240)
+				_night_walk("S12-night-corridor","HOTEL • FLOOR 17","Walk to the lift",30,240)
+			)
+		"S12-night-corridor":
+			_clear()
+			await fade.cross(func():
+				_set_lobby()
+				art.feet = Vector2(550,240)
+				_night_walk("S12-night-lobby","HOTEL RECEPTION","Leave the hotel",320,300)
+			)
+		"S12-night-lobby":
+			_night_dialogue("RECEPTIONIST","你去哪儿？","nǐ qù nǎ er _",["你","去","哪儿"],_night_hunger_recall)
+		"S12-night-street":
+			_night_shop_arrival()
+
+
+func _night_hunger_recall() -> void:
+	_bag_response_order("Say: I am hungry.",["我","饿","了"],"饿",_night_shop_direction)
 
 
 func _night_shop_direction() -> void:
@@ -2114,11 +2175,18 @@ func _night_shop_direction() -> void:
 
 
 func _night_shop_walk() -> void:
-	_queue_vocab(["去"],0,_night_go_recall)
+	_note("RECEPTIONIST","There’s a convenience store just down the street, to your right.",_night_leave_hotel)
 
 
-func _night_go_recall() -> void:
-	_recall("去","Recall the word for 'to go'.",_night_shop_arrival)
+func _night_leave_hotel() -> void:
+	_clear()
+	await fade.cross(func():
+		in_lobby = false
+		art.room = "S09-night-street"
+		art.feet = Vector2(320,205)
+		_start_rain()
+		_night_walk("S12-night-street","SHANGHAI • NIGHT","Walk to 7-Eleven",1740,240)
+	)
 
 
 func _night_shop_arrival() -> void:
