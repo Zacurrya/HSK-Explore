@@ -72,7 +72,12 @@ func _build_steps() -> void:
 			npc_lines.append(line)
 		elif line.get("speaker","") == "YOU":
 			you_lines.append(line)
-	if not npc_lines.is_empty():
+	if curriculum_scene_id == "S08":
+		steps.append({"type":"monologue","english":"The passenger beside you asks something in Mandarin. You have no idea what she means.","prompt":"...  An awkward pause. A bead of sweat rolls down your forehead."})
+		steps.append({"type":"dialogue","speaker":"Fellow passenger","line":npc_lines[0],"prompt":""})
+		steps.append({"type":"monologue","english":"You stare blankly. She leans in, notices your confusion and switches to English.","prompt":"...  💧"})
+		steps.append({"type":"dialogue","speaker":"Fellow passenger","english":"I was asking if you like riding this train! You can say Xǐhuan — I do.","pinyin":"Xǐhuan!","hanzi":"喜欢！","prompt":""})
+	elif not npc_lines.is_empty():
 		steps.append({"type":"dialogue","speaker":str(scene_data.get("npc","")),"line":npc_lines[0],"prompt":""})
 
 	if curriculum_scene_id == "S02":
@@ -225,6 +230,15 @@ func _show_step() -> void:
 			reveal_button.show()
 			voice_button.show()
 			primary_button.text = "CONTINUE"
+		"monologue":
+			speaker_label.text = "YOUR THOUGHTS"
+			pinyin_label.hide()
+			hanzi_label.hide()
+			english_label.text = str(step.get("english",""))
+			english_label.show()
+			prompt_label.text = str(step.get("prompt",""))
+			prompt_label.show()
+			primary_button.text = "CONTINUE"
 		"teaching":
 			speaker_label.hide()
 			pinyin_label.text = str(step.get("pinyin",""))
@@ -232,6 +246,8 @@ func _show_step() -> void:
 			english_label.text = str(step.get("english",""))
 			english_label.show()
 			voice_button.show()
+			if curriculum_scene_id == "S08" and pinyin_label.text.to_lower().contains("zhēn kuài"):
+				_speak_current()
 			primary_button.text = "CONTINUE"
 		"recall":
 			speaker_label.hide()
