@@ -81,6 +81,7 @@ var cabin_sheets: Array[Texture2D] = []
 const Traveller := preload("res://scripts/player/traveller.gd")
 var residential := false
 var story_npc := false
+var passport_attendant := Vector2(154,194)
 var review_guest_visible := false
 var review_guest := Vector2.ZERO
 var review_guest_face := 1
@@ -277,7 +278,7 @@ func _terminal(section: String) -> void:
 			_sign(21,39,"到达  /  ARRIVALS")
 			prop(9,62,181)
 			prop(24,213,181)
-			person(3,1,154,194)
+			person(3,3,passport_attendant.x,passport_attendant.y)
 			_portal(560,"到达  /  ARRIVALS")
 			_coffee_machine(Vector2(427,183))
 			person(1,2,393,204)

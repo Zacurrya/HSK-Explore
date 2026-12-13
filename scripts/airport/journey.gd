@@ -64,6 +64,7 @@ var review_location := "Tea Lane"
 var resume := false
 var review_active := false
 var exit_review_started := false
+var passport_stop_started := false
 var exit_review_done := false
 var feedback: PanelContainer
 signal book_closed
@@ -490,7 +491,7 @@ func _hud() -> void:
 	walking = true
 	art.traffic.populate("terminal" if art.room=="S02-water" else art.room)
 	music.volume_db = walking_music_db
-	art.marker = current.x
+	art.marker = 0 if current.source=="S02" else current.x
 	art.marker_y = 193.0
 	if current.source=="S02-water":
 		art.marker_y = 169
@@ -513,7 +514,7 @@ func _hud() -> void:
 		art.marker = -1
 	var objective := Label.new()
 	objective.name = "Objective"
-	objective.text = current.objective
+	objective.text = "Walk toward arrivals" if current.source=="S02" else current.objective
 	objective.position = Vector2(12,332)
 	objective.size = Vector2(406,24)
 	objective.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -604,6 +605,8 @@ func _menu() -> void:
 	get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn")
 
 func _near() -> bool:
+	if current.source=="S02":
+		return false
 	if art.room=="hotel_corridor":
 		return absf(art.feet.y-218)<30 and minf(absf(art.feet.x-112),minf(absf(art.feet.x-288),absf(art.feet.x-464)))<30
 	if art.room=="hotel_room":
@@ -676,6 +679,9 @@ func _process(delta: float) -> void:
 			_question()
 		return
 	if not walking:
+		return
+	if current.source=="S02" and not passport_stop_started and art.feet.x >= 245:
+		_start_passport_stop()
 		return
 	if current.source=="S06-exit" and not exit_review_started and art.feet.x >= current.x-180:
 		_start_exit_review()
@@ -750,6 +756,16 @@ func _process(delta: float) -> void:
 	_update_interaction()
 	if direction != Vector2.ZERO and get_viewport().gui_get_focus_owner() != null:
 		get_viewport().gui_get_focus_owner().release_focus()
+
+func _start_passport_stop() -> void:
+	passport_stop_started = true
+	_clear()
+	art.face = 1
+	var target := art.feet + Vector2(-35,0)
+	var tween := create_tween()
+	tween.tween_property(art,"passport_attendant",target,0.85)
+	await tween.finished
+	_question()
 
 func _enter_corridor() -> void:
 	art.feet = Vector2(670,244)
