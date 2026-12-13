@@ -921,8 +921,7 @@ func _question(after_action := false) -> void:
 		if book.route.patterns.has(line[0]):
 			var pattern: Dictionary = book.route.patterns[line[0]]
 			_panel(Rect2(88,211,464,125))
-			_ruby(line[0],Rect2(99,218,442,42),19,12,pattern.reading)
-			_label(pattern.meaning,Rect2(99,262,442,25),14)
+			_annotated_dialogue(line[0],book.records.keys(),Rect2(99,218,442,70),19,12)
 			_button("Grammar",Rect2(104,294,115,30),_pattern_note.bind(pattern))
 		else:
 			_panel(Rect2(53,241,534,96))
@@ -956,8 +955,7 @@ func _service_offer() -> void:
 	_panel(Rect2(53,214,534,123))
 	_label("WAITER",Rect2(65,218,510,19),12,MINT)
 	var known := book.understood(meal.offer)
-	_ruby(known.line,Rect2(65,237,510,39),18,11,known.reading)
-	_label(known.meaning,Rect2(65,275,510,21),14)
+	_annotated_dialogue(known.line,meal.offer,Rect2(65,237,510,58),18,11)
 	_button("Listen in",Rect2(412,297,157,32),_hesitate,true)
 
 func _hesitate() -> void:
@@ -1930,7 +1928,7 @@ func _night_dialogue(speaker: String, sentence: String, reading: String, words: 
 			for i in range(offset,mini(offset+token.length(),units.size())):
 				units[i] = "?"
 			offset = sentence.find(token,offset+token.length())
-	_ruby(sentence,Rect2(65,241,510,45),19,12," ".join(units))
+	_annotated_dialogue(sentence,words,Rect2(65,235,510,60),19,12)
 	var unseen := false
 	for word in words:
 		if not book.records.has(word):
@@ -2142,3 +2140,40 @@ func _exit_review_depart() -> void:
 	art.review_guest_visible = false
 	exit_review_done = true
 	_hud()
+
+
+# Contextual dialogue: only learned words receive readings and aligned glosses.
+func _annotated_dialogue(sentence: String, words: Array, rect: Rect2, hanzi_size: int, pinyin_size: int) -> void:
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation",3)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var candidates := words.duplicate()
+	candidates.sort_custom(func(a,b): return String(a).length()>String(b).length())
+	var index := 0
+	while index < sentence.length():
+		var token := sentence.substr(index,1)
+		var known := false
+		for candidate in candidates:
+			if book.records.has(candidate) and book.words.has(candidate) and Ruby.SYLLABLES.has(candidate) and sentence.substr(index,String(candidate).length())==candidate:
+				token = candidate
+				known = true
+				break
+		var reading := PackedStringArray()
+		if known:
+			reading = PackedStringArray(Ruby.SYLLABLES[token])
+		else:
+			reading.append("_" if token in "，。！？、；：,.!?;: " else "?")
+		var group := VBoxContainer.new()
+		group.add_theme_constant_override("separation",0)
+		group.add_child(Ruby.new(token," ".join(reading),hanzi_size,pinyin_size))
+		var gloss := Label.new()
+		gloss.text = String(book.words[token][1]) if known else ""
+		gloss.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		gloss.add_theme_font_size_override("font_size",10)
+		group.add_child(gloss)
+		row.add_child(group)
+		index += token.length()
+	ui.add_child(row)
+	row.position = rect.position
+	row.size = rect.size
