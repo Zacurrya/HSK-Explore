@@ -81,9 +81,11 @@ func _ready() -> void:
 	english.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	english.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	body.add_child(english)
-	thought = _label(book.route.arrival_thought,12,Color("#ffbd7a"))
+	thought = _label(book.route.arrival_thought,12,Color("#f2dfc3"))
 	thought.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	thought.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	thought.custom_minimum_size.y = 48
+	thought.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	body.add_child(thought)
 	var row := HBoxContainer.new()
 	body.add_child(row)
@@ -281,6 +283,8 @@ func _next_page() -> void:
 		speaker.hide()
 		english.hide()
 		thought.show()
+		back.show()
+		next_button.text = "Continue"
 		_position_card.call_deferred()
 		return
 	next_button.disabled = true
