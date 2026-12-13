@@ -72,7 +72,7 @@ func _draw() -> void:
 		var shade := INK
 		shade.a = clampf(1.08-(i*size.x/80-menu.position.x)/334,0,.96)
 		draw_rect(Rect2(i*size.x/80,0,ceilf(size.x/80),size.y),shade)
-	if not menu.visible:
+	if not menu.visible and not has_node("NewGameOverlay"):
 		return
 	draw_set_transform(menu.position)
 	_wordmark("HSK",Vector2(38,72),58,Color("#fff3d7"))
@@ -165,11 +165,61 @@ func _cycle_voice() -> void:
 	_voice_label()
 
 func _new_game() -> void:
-	var confirm := ConfirmationDialog.new()
-	confirm.title = "New Game"
-	confirm.dialog_text = "Start a new journey? Your current journey and vocabulary progress will be reset."
-	add_child(confirm)
-	confirm.confirmed.connect(func():
+	if opening or has_node("NewGameOverlay"):
+		return
+	var previous_focus := get_viewport().gui_get_focus_owner()
+	var overlay := CanvasLayer.new()
+	overlay.name = "NewGameOverlay"
+	overlay.layer = 20
+	add_child(overlay)
+	var shade := ColorRect.new()
+	shade.color = Color(0,0,0,0.58)
+	overlay.add_child(shade)
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var center := CenterContainer.new()
+	overlay.add_child(center)
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var panel := PanelContainer.new()
+	panel.custom_minimum_size.x = 280
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("#14223d")
+	style.border_color = Color("#7188a4")
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(7)
+	style.set_content_margin_all(14)
+	panel.add_theme_stylebox_override("panel",style)
+	center.add_child(panel)
+	var body := VBoxContainer.new()
+	body.add_theme_constant_override("separation",10)
+	panel.add_child(body)
+	var heading := Label.new()
+	heading.text = "NEW GAME"
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	heading.add_theme_font_override("font",PIXEL)
+	heading.add_theme_font_size_override("font_size",16)
+	heading.add_theme_color_override("font_color",Color("#9fe1c7"))
+	body.add_child(heading)
+	var warning := Label.new()
+	warning.text = "Start a new journey?\nYour story and vocabulary progress\nwill be reset."
+	warning.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	warning.add_theme_font_override("font",PIXEL)
+	warning.add_theme_font_size_override("font_size",12)
+	warning.add_theme_color_override("font_color",Color("#fff3d7"))
+	body.add_child(warning)
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation",10)
+	body.add_child(row)
+	var cancel := _button("Cancel",0,func():
+		overlay.queue_free()
+		menu.show()
+		if is_instance_valid(previous_focus):
+			previous_focus.grab_focus()
+	)
+	cancel.reparent(row,false)
+	cancel.custom_minimum_size = Vector2(94,27)
+	var start := _button("New Game",0,func():
+		overlay.queue_free()
 		book.records.clear()
 		book.file.clear()
 		book.avatar = 0
@@ -177,5 +227,8 @@ func _new_game() -> void:
 		book.look = [1,0,0,0]
 		book.save()
 		_start(false)
-	)
-	confirm.popup_centered()
+	,true)
+	start.reparent(row,false)
+	start.custom_minimum_size = Vector2(94,27)
+	menu.hide()
+	cancel.grab_focus()
