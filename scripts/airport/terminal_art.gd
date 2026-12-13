@@ -786,39 +786,46 @@ func nearby_bike() -> int:
 			return i
 	return -1
 
+const STREET_ATLAS = preload("res://assets/tilesets/Rainy Urban Street Tilesheet.png")
+const BIKE_ATLAS = preload("res://assets/art/vehicles/Pixel Art E-Bike Sprite Sheet.png")
+
 func _draw_bike(at: Vector2, index: int, direction: int) -> void:
-	var tint := Color("#58b9e8") if index%2==0 else Color("#f4c94c")
-	var axis := Vector2(1,0) if direction in [1,3] else Vector2(0,0.65)
-	var a := at-axis*15-Vector2(0,8)
-	var b := at+axis*15-Vector2(0,8)
-	for wheel in [a,b]:
-		draw_circle(wheel,8,Color("#151b29"))
-		draw_arc(wheel,6,0,TAU,16,Color("#8293a5"),1)
-	var seat := at-Vector2(0,24)
-	draw_line(a,seat,tint,3)
-	draw_line(seat,b,tint,3)
-	draw_line(a,b,tint,2)
-	draw_line(b,b-Vector2(0,20),tint,3)
-	draw_line(seat-Vector2(5,0),seat+Vector2(5,0),Color("#171d28"),3)
+	var columns := [0,1,2,4]
+	var cell := BIKE_ATLAS.get_size()/Vector2(5,4)
+	var column: int = columns[clampi(direction,0,3)]
+	var source := Rect2(Vector2(column,index%2*2)*cell+cell*Vector2(0.18,0.08),cell*Vector2(0.64,0.84))
+	draw_texture_rect_region(BIKE_ATLAS,Rect2(at-Vector2(23,36),Vector2(46,36)),source)
+
+func _street_tile(x: int, y: int, column: int, row: int) -> void:
+	var cell := STREET_ATLAS.get_size()/Vector2(8,8)
+	var source := Rect2(Vector2(column,row)*cell+Vector2(3,3),cell-Vector2(6,6))
+	draw_texture_rect_region(STREET_ATLAS,Rect2(x*32,y*32,32,32),source)
 
 func _draw_cycle_network() -> void:
-	draw_rect(Rect2(0,320,1920,680),Color("#414b59"))
-	for x in range(0,1920,32):
-		for y in range(320,1000,32):
-			draw_rect(Rect2(x,y,32,32),Color("#333d4c"),false,1)
-	var routes: Array[PackedVector2Array] = [
-		PackedVector2Array([Vector2(0,420),Vector2(1800,420),Vector2(1840,460),Vector2(1840,820),Vector2(1800,860),Vector2(160,860),Vector2(120,820),Vector2(120,460),Vector2(160,420)]),
-		PackedVector2Array([Vector2(720,420),Vector2(720,620),Vector2(760,660),Vector2(1440,660),Vector2(1480,620),Vector2(1480,420)]),
-		PackedVector2Array([Vector2(500,300),Vector2(500,420)])]
-	for route in routes:
-		draw_polyline(route,Color("#202838"),112)
-		draw_polyline(route,Color("#768392"),2)
-		draw_polyline(route,Color("#284e48"),42)
-		draw_polyline(route,Color("#a6b9ae"),1)
+	for x in range(60):
+		for y in range(10,32):
+			_street_tile(x,y,(x+y)%5,4 if (x+y)%7==0 else 3)
+	# Roads run beside the connected cycle routes.
+	for x in range(60):
+		for y in [11,14,25,28]:
+			_street_tile(x,y,1 if y in [11,28] else 2,0)
+	for y in range(13,28):
+		for x in [2,5,55,58]:
+			_street_tile(x,y,4,0)
+	for x in range(4,58):
+		for y in [13,26]:
+			_street_tile(x,y,0 if x%8==0 else 1,1)
+	for y in range(14,26):
+		for x in [4,57,22,46]:
+			_street_tile(x,y,3 if y%5==0 else 4,1)
+	for x in range(22,47):
+		_street_tile(x,20,1,1)
+	for point in [Vector2i(4,13),Vector2i(57,13),Vector2i(4,26),Vector2i(57,26),Vector2i(22,20),Vector2i(46,20),Vector2i(22,13),Vector2i(46,13)]:
+		_street_tile(point.x,point.y,7,2)
+	for x in range(8,21):
+		_street_tile(x,16,x%3,6 if x%4==0 else 5)
+	for x in range(8,54):
+		_street_tile(x,30,x%3,5)
 	for x in range(420,620,50):
 		draw_rect(Rect2(x-20,275,40,44),Color("#83949c"),false,1)
 	_sign(440,260,"BIKE PARKING")
-	for x in range(240,680,32):
-		draw_rect(Rect2(x,520,32,34),Color("#29483c"))
-		draw_rect(Rect2(x,542,32,12),Color("#526171"))
-		draw_rect(Rect2(x,530,3,24),Color("#202b39"))
