@@ -1,193 +1,526 @@
 {
   "basics": [
-    ["HANZI", "中", "Chinese characters are called hanzi. Each usually represents one syllable."],
-    ["PINYIN", "zhōng", "Pinyin spells the sound with letters. Look above 中 to see how to say it."],
-    ["TONES", "ā     á     ǎ     à", "The mark shows the pitch. Keep it high, rise, dip, or fall. A different tone can change the meaning."],
-    ["NEUTRAL TONE", "xiè  xie", "No mark? Say that syllable lightly. Listen for the softer second syllable when you hear “thank you”."]
+    [
+      "HANZI",
+      "中",
+      "Chinese characters are called hanzi. Each usually represents one syllable."
+    ],
+    [
+      "PINYIN",
+      "zhōng",
+      "Look above the hanzi to see how it’s pronounced. Pinyin spells the sound with letters."
+    ],
+    [
+      "PRONUNCIATION",
+      "中",
+      "Tap the speaker button on vocabulary cards to hear the word again. Listen, then try saying it aloud."
+    ],
+    [
+      "TONES",
+      "ā     á     ǎ     à",
+      "The mark shows the pitch. Keep it high, rise, dip, or fall. A different tone can change the meaning."
+    ],
+    [
+      "NEUTRAL TONE",
+      "xiè  xie",
+      "No mark? Say that syllable lightly. Listen for the softer second syllable when you hear “thank you”."
+    ]
   ],
   "maglev_fare": {
-    "standard_yuan":50, "boarding_pass_discount_yuan":10,
-    "prompt":"A ticket costs ¥%d. Your boarding pass saves ¥%d. How much do you pay?",
-    "retry":"That’s the full fare. Scan your boarding pass for ¥%d off."
+    "standard_yuan": 50,
+    "boarding_pass_discount_yuan": 10,
+    "prompt": "A ticket costs ¥%d. Your boarding pass saves ¥%d. How much do you pay?",
+    "retry": "That’s the full fare. Scan your boarding pass for ¥%d off."
   },
   "patterns": {
     "你叫什么名字？": {
-      "reading":"nǐ jiào shén me míng zi _", "meaning":"What’s your name?",
-      "literal":"you · are called · what · name",
-      "rule":"The question word goes where the answer would go."
+      "reading": "nǐ jiào shén me míng zi _",
+      "meaning": "What’s your name?",
+      "literal": "you · are called · what · name",
+      "rule": "The question word goes where the answer would go."
     },
     "包在哪儿？": {
-      "reading":"bāo zài nǎ r _", "meaning":"Where’s the bag?",
-      "literal":"bag · is at · where",
-      "rule":"Put the place after zài. For a question, put nǎr in that same spot."
+      "reading": "bāo zài nǎ r _",
+      "meaning": "Where’s the bag?",
+      "literal": "bag · is at · where",
+      "rule": "Put the place after zài. For a question, put nǎr in that same spot."
     },
     "真快！": {
-      "reading":"zhēn kuài _", "meaning":"“So fast!”",
-      "literal":"really · fast",
-      "rule":"Put zhēn before a description to show how strongly you feel."
+      "reading": "zhēn kuài _",
+      "meaning": "“So fast!”",
+      "literal": "really · fast",
+      "rule": "Put zhēn before a description to show how strongly you feel."
     },
     "去饭店。": {
-      "reading":"qù fàn diàn _", "meaning":"To the hotel.",
-      "literal":"go to · hotel",
-      "rule":"Put the destination after qù. You can leave out “I” when it’s clear who’s going."
+      "reading": "qù fàn diàn _",
+      "meaning": "To the hotel.",
+      "literal": "go to · hotel",
+      "rule": "Put the destination after qù. You can leave out “I” when it’s clear who’s going."
     }
   },
   "particles": {
     "的": {
-      "title":"Who owns it?", "rule":"Put de between the owner and the thing. Say it lightly, with a neutral tone.",
-      "example":"我的包", "reading":"wǒ de bāo", "literal":"I · ownership · bag", "meaning":"my bag",
-      "prompt":"Make “your bag”. What links the owner to the bag?",
-      "filled":"你的包","filled_reading":"nǐ de bāo","translation":"your bag",
-      "blank":"你＿包", "clue":"nǐ _ bāo"
+      "title": "Who owns it?",
+      "rule": "Put de between the owner and the thing. Say it lightly, with a neutral tone.",
+      "example": "我的包",
+      "reading": "wǒ de bāo",
+      "literal": "I · ownership · bag",
+      "meaning": "my bag",
+      "prompt": "Make “your bag”. What links the owner to the bag?",
+      "filled": "你的包",
+      "filled_reading": "nǐ de bāo",
+      "translation": "your bag",
+      "blank": "你＿包",
+      "clue": "nǐ _ bāo"
     },
     "吗": {
-      "title":"Is that your bag?", "rule":"For a yes/no question, keep the statement in order and add a neutral-tone ma at the end.",
-      "example":"这是你的包吗？", "reading":"zhè shì nǐ de bāo ma _", "literal":"this · is · you · ownership · bag · yes/no?", "meaning":"Is this your bag?",
-      "prompt":"Ask “Is this your water?” Which particle goes at the end?",
-      "filled":"这是你的水吗？","filled_reading":"zhè shì nǐ de shuǐ ma _","translation":"Is this your water?",
-      "blank":"这是你的水＿？", "clue":"zhè shì nǐ de shuǐ _ _"
+      "title": "Is that your bag?",
+      "rule": "For a yes/no question, keep the statement in order and add a neutral-tone ma at the end.",
+      "example": "这是你的包吗？",
+      "reading": "zhè shì nǐ de bāo ma _",
+      "literal": "this · is · you · ownership · bag · yes/no?",
+      "meaning": "Is this your bag?",
+      "prompt": "Ask “Is this your water?” Which particle goes at the end?",
+      "filled": "这是你的水吗？",
+      "filled_reading": "zhè shì nǐ de shuǐ ma _",
+      "translation": "Is this your water?",
+      "blank": "这是你的水＿？",
+      "clue": "zhè shì nǐ de shuǐ _ _"
     }
   },
   "service": {
-    "offer":["您","要","水","或","面包","吗","？"],
-    "whisper":"Your seatmate leans in.",
-    "tip":"“For water, just say shuǐ, xièxie. To pass, shake your head and say xièxie.”",
-    "responses":[
-      {"line":"水，谢谢。","reading":"shuǐ _ xiè xie _","meaning":"Ask for water","result":"The waiter hands you a bottle of water."},
-      {"line":"谢谢。","reading":"xiè xie _","meaning":"Point to the roll","result":"The waiter passes you a warm roll."},
-      {"line":"谢谢。","reading":"xiè xie _","meaning":"Shake your head","result":"The waiter nods and moves down the aisle."}
+    "offer": [
+      "您",
+      "要",
+      "水",
+      "或",
+      "面包",
+      "吗",
+      "？"
+    ],
+    "whisper": "Your seatmate leans in.",
+    "tip": "“For water, just say shuǐ, xièxie. To pass, shake your head and say xièxie.”",
+    "responses": [
+      {
+        "line": "水，谢谢。",
+        "reading": "shuǐ _ xiè xie _",
+        "meaning": "Ask for water",
+        "result": "The waiter hands you a bottle of water."
+      },
+      {
+        "line": "谢谢。",
+        "reading": "xiè xie _",
+        "meaning": "Point to the roll",
+        "result": "The waiter passes you a warm roll."
+      },
+      {
+        "line": "谢谢。",
+        "reading": "xiè xie _",
+        "meaning": "Shake your head",
+        "result": "The waiter nods and moves down the aisle."
+      }
     ]
   },
   "taxi": {
-    "source":"S09-taxi",
-    "literal":"you · are · which · country · person",
-    "origin":["你是哪国人？","nǐ shì nǎ guó rén _","Where are you from?","How old are you?"],
-    "name":["你叫什么名字？","nǐ jiào shén me míng zi _","Which word did the driver use for “name”?","名字"],
-    "reply":"我叫",
-    "meaning":"What’s your name?"
+    "source": "S09-taxi",
+    "literal": "you · are · which · country · person",
+    "origin": [
+      "你是哪国人？",
+      "nǐ shì nǎ guó rén _",
+      "Where are you from?",
+      "How old are you?"
+    ],
+    "name": [
+      "你叫什么名字？",
+      "nǐ jiào shén me míng zi _",
+      "Which word did the driver use for “name”?",
+      "名字"
+    ],
+    "reply": "我叫",
+    "meaning": "What’s your name?"
   },
   "arrival_steps": {
-    "bag":"My passport… Did I put it in my bag?",
-    "gate":"Walk through the doors toward immigration",
-    "corridor":"Follow the moving walkway to the rest area",
-    "desk":"You set your passport on the counter.",
-    "queue":"Wait behind the yellow line.",
-    "boarding_pass":"She hands back your boarding pass.",
-    "child":"A child points out the window."
+    "bag": "My passport… Did I put it in my bag?",
+    "gate": "Walk through the doors toward immigration",
+    "corridor": "Follow the moving walkway to the rest area",
+    "desk": "You set your passport on the counter.",
+    "queue": "Wait behind the yellow line.",
+    "boarding_pass": "She hands back your boarding pass.",
+    "child": "A child points out the window."
   },
   "chapter_title": "A River of Stars",
   "arrival_thought": "Shànghǎi, Zhōngguó, Pǔdōng… That’s all I caught.\nI really should’ve studied Chinese before I got on that plane.",
   "arrival_summary": "欢迎来到中国上海浦东国际机场。",
   "captain": [
-    ["各位旅客，欢迎来到中国。","中国"],
-    ["本次航班已抵达上海。","上海"],
-    ["这里是浦东国际机场。","浦东"]
+    [
+      "各位旅客，欢迎来到中国。",
+      "中国"
+    ],
+    [
+      "本次航班已抵达上海。",
+      "上海"
+    ],
+    [
+      "这里是浦东国际机场。",
+      "浦东"
+    ]
   ],
   "supplement": {
-    "浦东": ["Pǔdōng", "Pudong"],
-    "水": ["shuǐ", "water"],
-    "热": ["rè", "hot"],
-    "冷": ["lěng", "cold"],
-    "地铁": ["dìtiě", "metro"]
+    "浦东": [
+      "Pǔdōng",
+      "Pudong"
+    ],
+    "水": [
+      "shuǐ",
+      "water"
+    ],
+    "热": [
+      "rè",
+      "hot"
+    ],
+    "冷": [
+      "lěng",
+      "cold"
+    ],
+    "地铁": [
+      "dìtiě",
+      "metro"
+    ]
   },
   "stops": [
     {
-      "source":"S02", "room":"GATE  •  PUDONG", "objective":"Say hello to the flight attendant", "x":154,
-      "cards":[
-        ["“Hello! Welcome to Shanghai.”", "你好", "Greet her back."],
-        ["“You dropped this!”", "谢谢", "Thank the attendant."]
+      "source": "S02",
+      "room": "GATE  •  PUDONG",
+      "objective": "Say hello to the flight attendant",
+      "x": 154,
+      "cards": [
+        [
+          "“Hello! Welcome to Shanghai.”",
+          "你好",
+          "Greet her back."
+        ],
+        [
+          "“You dropped this!”",
+          "谢谢",
+          "Thank the attendant."
+        ]
       ]
     },
     {
-      "source":"S02-water", "room":"ARRIVALS  •  REST AREA", "objective":"Find the water dispenser", "x":519,
-      "cards":[
-        ["Your bottle is empty. Look for the blue water drop.", "水", "What goes in the bottle?"],
-        ["Hot water is a popular drink in China. Try the red tap.", "热", "What does the red label say?"],
-        ["Prefer cold water? Use the blue tap.", "冷", "What does the blue label say?"],
-        ["Choose a drink", "water", "Hot or cold?"]
+      "source": "S02-water",
+      "room": "ARRIVALS  •  REST AREA",
+      "objective": "Find the water dispenser",
+      "x": 519,
+      "cards": [
+        [
+          "Your bottle is empty. Look for the blue water drop.",
+          "水",
+          "What goes in the bottle?"
+        ],
+        [
+          "Hot water is a popular drink in China. Try the red tap.",
+          "热",
+          "What does the red label say?"
+        ],
+        [
+          "Prefer cold water? Use the blue tap.",
+          "冷",
+          "What does the blue label say?"
+        ],
+        [
+          "Choose a drink",
+          "water",
+          "Hot or cold?"
+        ]
       ]
     },
     {
-      "source":"S03", "room":"PASSPORT CONTROL", "objective":"Join the immigration queue", "x":176,
-      "cards":[
-        ["Greet the officer.", "", "你好"],
-        ["你叫什么名字？", "名字", "What did the officer ask for?"],
-        ["Which country did you just enter?", "", "中国", "“Thank you, {name}.”"]
+      "source": "S03",
+      "room": "PASSPORT CONTROL",
+      "objective": "Join the immigration queue",
+      "x": 176,
+      "cards": [
+        [
+          "Greet the officer.",
+          "",
+          "你好"
+        ],
+        [
+          "你叫什么名字？",
+          "名字",
+          "What did the officer ask for?"
+        ],
+        [
+          "Which country did you just enter?",
+          "",
+          "中国",
+          "“Thank you, {name}.”"
+        ]
       ]
     },
     {
-      "source":"S04", "room":"INFORMATION", "objective":"Ask at the information desk about your bag", "x":475,
-      "exercises": {"1": {"kind": "order", "meaning": "Where is the bag?", "tiles": ["包", "在", "哪儿"]}},
-      "cards":[
-        ["You show your tag. The clerk points to a picture of a bag.", "包", "Name the item on your tag."],
-        ["包在哪儿？", "哪儿", "Which word asks about a place?"],
-        ["How do you say “thank you”?", "", "谢谢", "“Carousel 3, straight ahead.”"],
-        ["The clerk points to your bag tag.", "particle", "的"]
+      "source": "S04",
+      "room": "INFORMATION",
+      "objective": "Ask at the information desk about your bag",
+      "x": 475,
+      "exercises": {
+        "1": {
+          "kind": "order",
+          "meaning": "Where is the bag?",
+          "tiles": [
+            "包",
+            "在",
+            "哪儿"
+          ]
+        }
+      },
+      "cards": [
+        [
+          "You show your tag. The clerk points to a picture of a bag.",
+          "包",
+          "Name the item on your tag."
+        ],
+        [
+          "包在哪儿？",
+          "哪儿",
+          "Which word asks about a place?"
+        ],
+        [
+          "How do you say “thank you”?",
+          "",
+          "谢谢",
+          "“Carousel 3, straight ahead.”"
+        ],
+        [
+          "The clerk points to your bag tag.",
+          "particle",
+          "的"
+        ]
       ]
     },
     {
-      "source":"S05", "room":"BAGGAGE RECLAIM  •  3", "objective":"Find your yellow suitcase on the belt", "x":320,
-      "cards":[
-        ["What did you just find on the belt?", "", "包"],
-        ["What’s inside your bottle?", "", "水"],
-        ["A passenger checks the yellow case with you.", "particle", "吗"]
+      "source": "S05",
+      "room": "BAGGAGE RECLAIM  •  3",
+      "objective": "Find your yellow suitcase on the belt",
+      "x": 320,
+      "cards": [
+        [
+          "What did you just find on the belt?",
+          "",
+          "包"
+        ],
+        [
+          "What’s inside your bottle?",
+          "",
+          "水"
+        ],
+        [
+          "A passenger checks the yellow case with you.",
+          "particle",
+          "吗"
+        ]
       ]
     },
     {
-      "source":"S06", "room":"BAGGAGE RECLAIM  •  3", "objective":"Help the family count the bags", "x":472,
-      "cards":[
-        ["A child counts the blue bags. Just one!", "一", "How many blue bags?"],
-        ["Now she counts the whole set. Three bags, including yours.", "三", "How many bags altogether?"]
+      "source": "S06",
+      "room": "BAGGAGE RECLAIM  •  3",
+      "objective": "Help the family count the bags",
+      "x": 472,
+      "cards": [
+        [
+          "A child counts the blue bags. Just one!",
+          "一",
+          "How many blue bags?"
+        ],
+        [
+          "Now she counts the whole set. Three bags, including yours.",
+          "三",
+          "How many bags altogether?"
+        ]
       ]
     },
     {
-      "source":"S06-exit", "room":"ARRIVALS", "objective":"Take your bag through the arrivals doors", "x":568,
-      "exercises": {"0": {"kind": "missing", "sentence": "___ 水", "meaning": "hot water", "choices": ["冷", "水", "热"]}},
-      "cards":[
-        ["Which word was on the red tap?", "", "热"],
-        ["What does the blue label say?", "", "冷"]
+      "source": "S06-exit",
+      "room": "ARRIVALS",
+      "objective": "Take your bag through the arrivals doors",
+      "x": 568,
+      "exercises": {
+        "0": {
+          "kind": "missing",
+          "sentence": "___ 水",
+          "meaning": "hot water",
+          "choices": [
+            "冷",
+            "水",
+            "热"
+          ]
+        }
+      },
+      "cards": [
+        [
+          "Which word was on the red tap?",
+          "",
+          "热"
+        ],
+        [
+          "What does the blue label say?",
+          "",
+          "冷"
+        ]
       ]
     },
     {
-      "source":"S07", "room":"PUDONG  •  RAIL LINK", "objective":"Follow the Maglev sign to the ticket machine", "x":445,
-      "cards":[
-        ["Keep your boarding pass handy for a discount on the train.", "票", "What are you buying?"],
-        ["How many tickets for one person?", "", "一"],
-        ["How do you thank the attendant?", "", "谢谢"]
+      "source": "S07",
+      "room": "PUDONG  •  RAIL LINK",
+      "objective": "Follow the Maglev sign to the ticket machine",
+      "x": 445,
+      "cards": [
+        [
+          "Keep your boarding pass handy for a discount on the train.",
+          "票",
+          "What are you buying?"
+        ],
+        [
+          "How many tickets for one person?",
+          "",
+          "一"
+        ],
+        [
+          "How do you thank the attendant?",
+          "",
+          "谢谢"
+        ]
       ]
     },
     {
-      "source":"S08", "room":"PUDONG  •  RAIL LINK", "objective":"Follow the Maglev signs to the terminal link", "x":565,
-      "cards":[
-        ["What are you holding?", "", "票"],
-        ["二！", "二", "Which number did the attendant show you?"],
-        ["真快！", "快", "How is the train moving?"],
-        ["A waiter comes down the aisle.", "service", ""]
+      "source": "S08",
+      "room": "PUDONG  •  RAIL LINK",
+      "objective": "Follow the Maglev signs to the terminal link",
+      "x": 565,
+      "cards": [
+        [
+          "What are you holding?",
+          "",
+          "票"
+        ],
+        [
+          "二！",
+          "二",
+          "Which number did the attendant show you?"
+        ],
+        [
+          "真快！",
+          "快",
+          "How is the train moving?"
+        ],
+        [
+          "A waiter comes down the aisle.",
+          "service",
+          ""
+        ]
       ]
     },
     {
-      "source":"S09-metro", "room":"LONGYANG ROAD  •  LINE 2", "objective":"Transfer to Line 2 for East Nanjing Road", "x":264,
-      "cards":[
-        ["The Maglev ends here. Follow the green Line 2 signs.", "地铁", "What will you ride next?"],
-        ["What do you buy for Line 2?", "", "票"],
-        ["去饭店。", "饭店", "Where are you staying tonight?"]
+      "source": "S09-metro",
+      "room": "LONGYANG ROAD  •  LINE 2",
+      "objective": "Transfer to Line 2 for East Nanjing Road",
+      "x": 264,
+      "cards": [
+        [
+          "The Maglev ends here. Follow the green Line 2 signs.",
+          "地铁",
+          "What will you ride next?"
+        ],
+        [
+          "What do you buy for Line 2?",
+          "",
+          "票"
+        ],
+        [
+          "去饭店。",
+          "饭店",
+          "Where are you staying tonight?"
+        ]
       ]
     },
     {
-      "source":"S09-hotel", "room":"SHANGHAI  •  HOTEL", "objective":"Walk to the hotel entrance", "x":320,
-      "exercises": {"0": {"kind": "match", "words": ["饭店", "票", "包"]}},
-      "cards":[
-        ["Match the words you remember.", "", "饭店"],
-        ["How do you greet the receptionist?", "", "你好"],
-        ["Ask for water.", "", "水", "“Can I get you something to drink?”"]
+      "source": "S09-hotel",
+      "room": "SHANGHAI  •  HOTEL",
+      "objective": "Walk to the hotel entrance",
+      "x": 320,
+      "exercises": {
+        "0": {
+          "kind": "match",
+          "words": [
+            "饭店",
+            "票",
+            "包"
+          ]
+        }
+      },
+      "cards": [
+        [
+          "Match the words you remember.",
+          "",
+          "饭店"
+        ],
+        [
+          "How do you greet the receptionist?",
+          "",
+          "你好"
+        ],
+        [
+          "Ask for water.",
+          "",
+          "水",
+          "“Can I get you something to drink?”"
+        ]
       ]
     }
   ],
   "encounters": [
-    {"section": "S02", "x": 393, "y": 204, "type": "white", "speaker": "Traveller", "text": "The moving walkway runs toward arrivals. Stand to the side if you need a moment."},
-    {"section": "S02", "x": 447, "y": 199, "type": "blue", "speaker": "Traveller at the kiosk", "text": "I’m going to get a coffee. 看，咖啡。 Can you spot the coffee sign?", "word": "咖啡", "pinyin": "kāfēi", "meaning": "coffee"},
-    {"section": "S03", "x": 330, "y": 212, "type": "white", "speaker": "Traveller", "text": "I keep my passport and boarding pass together until I’m through arrivals."},
-    {"section": "S05", "x": 495, "y": 198, "type": "white", "speaker": "Young passenger", "text": "Lots of bags look alike. My dad ties a ribbon to ours."},
-    {"section": "S07", "x": 363, "y": 200, "type": "white", "speaker": "Rail staff", "text": "Keep your ticket handy until you reach the other end."}
+    {
+      "section": "S02",
+      "x": 393,
+      "y": 204,
+      "type": "white",
+      "speaker": "Traveller",
+      "text": "The moving walkway runs toward arrivals. Stand to the side if you need a moment."
+    },
+    {
+      "section": "S02",
+      "x": 447,
+      "y": 199,
+      "type": "blue",
+      "speaker": "Traveller at the kiosk",
+      "text": "I’m going to get a coffee. 看，咖啡。 Can you spot the coffee sign?",
+      "word": "咖啡",
+      "pinyin": "kāfēi",
+      "meaning": "coffee"
+    },
+    {
+      "section": "S03",
+      "x": 330,
+      "y": 212,
+      "type": "white",
+      "speaker": "Traveller",
+      "text": "I keep my passport and boarding pass together until I’m through arrivals."
+    },
+    {
+      "section": "S05",
+      "x": 495,
+      "y": 198,
+      "type": "white",
+      "speaker": "Young passenger",
+      "text": "Lots of bags look alike. My dad ties a ribbon to ours."
+    },
+    {
+      "section": "S07",
+      "x": 363,
+      "y": 200,
+      "type": "white",
+      "speaker": "Rail staff",
+      "text": "Keep your ticket handy until you reach the other end."
+    }
   ]
 }
