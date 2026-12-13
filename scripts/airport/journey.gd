@@ -1780,21 +1780,37 @@ func _taxi_lesson() -> void:
 
 
 func _taxi_answer(correct: bool) -> void:
+	current.source = book.route.taxi.source
 	if not correct:
 		_clear()
 		_panel(Rect2(88,219,464,118))
 		_label("Where are you from?",Rect2(98,226,444,24),14)
 		_ruby("你是哪国人？",Rect2(98,253,444,36),17,11,"nǐ shì nǎ guó rén _")
-		_button("Continue",Rect2(394,296,148,30),_taxi_speak,true)
+		_button("Continue",Rect2(394,296,148,30),_taxi_nationality,true)
 		return
-	_taxi_speak()
+	_taxi_nationality()
+
+func _taxi_nationality() -> void:
+	_recall("是","Recall the word meaning am / is / are.",_taxi_country)
+
+func _taxi_country() -> void:
+	_recall("美国","How do you say America?",_taxi_origin_sentence)
+
+func _taxi_origin_sentence() -> void:
+	_taxi_sentence("Reply: I am American.","我是美国人。","wǒ shì měi guó rén _",_taxi_speak)
 
 func _taxi_speak() -> void:
 	current.source = book.route.taxi.source
 	_night_dialogue("TAXI DRIVER","你说中文吗？","nǐ shuō zhōng wén ma _",["你","说","中文","吗"],_taxi_recall_you)
 
 func _taxi_recall_you() -> void:
-	_recall("你","How do you say ‘you’?",_taxi_recall_ma)
+	_recall("你","How do you say ‘you’?",_taxi_recall_speak)
+
+func _taxi_recall_speak() -> void:
+	_recall("说","Recall the verb to speak.",_taxi_recall_chinese)
+
+func _taxi_recall_chinese() -> void:
+	_recall("中文","How do you say Chinese (language)?",_taxi_recall_ma)
 
 func _taxi_recall_ma() -> void:
 	_clear()
@@ -1811,12 +1827,48 @@ func _taxi_ma_answer(correct: bool) -> void:
 	_ruby("你说中文吗？",Rect2(98,199,444,43),19,12,"nǐ shuō zhōng wén ma _")
 	_label("You · speak · Chinese · question?",Rect2(98,246,444,20),12)
 	_label("Do you speak Chinese?",Rect2(98,268,444,22),14,MINT)
-	_button("Continue",Rect2(394,298,148,30),_taxi_name,true)
+	_button("Continue",Rect2(394,298,148,30),_taxi_question_sentence,true)
+
+func _taxi_question_sentence() -> void:
+	_taxi_sentence("Write: Do you speak Chinese?","你说中文吗？","nǐ shuō zhōng wén ma _",_taxi_name)
 
 func _taxi_name() -> void:
 	var line: Array = book.route.taxi.name
 	current.source = book.route.taxi.source
-	_recall(line[3],line[2],_taxi_reply,line)
+	_recall(line[3],line[2],_taxi_name_sentence,line)
+
+func _taxi_name_sentence() -> void:
+	_taxi_sentence("Write: What is your name?","你叫什么名字？","nǐ jiào shén me míng zi _",_taxi_reply)
+
+func _taxi_sentence(prompt: String, sentence: String, reading: String, done: Callable) -> void:
+	_clear()
+	_panel(Rect2(88,235,464,102))
+	_label(prompt,Rect2(98,242,444,36),14)
+	var field := LineEdit.new()
+	field.placeholder_text = "Type pinyin or Hanzi"
+	field.position = Vector2(102,286)
+	field.size = Vector2(310,34)
+	field.add_theme_font_size_override("font_size",14)
+	ui.add_child(field)
+	field.text_submitted.connect(_taxi_sentence_check.bind(sentence,reading,done))
+	_button("Check",Rect2(420,286,118,34),func(): _taxi_sentence_check(field.text,sentence,reading,done),true)
+	field.grab_focus()
+
+func _taxi_normalize(value: String) -> String:
+	var result := value.strip_edges().to_lower()
+	for mark in [" ","。","？","?","！","!",".",",","，","_","\u0027"]:
+		result = result.replace(mark,"")
+	for group in ["aāáǎà","eēéěè","iīíǐì","oōóǒò","uūúǔù","üǖǘǚǜ"]:
+		for accent in group:
+			result = result.replace(accent,group[0])
+	return result
+
+func _taxi_sentence_check(value: String, sentence: String, reading: String, done: Callable) -> void:
+	var typed := _taxi_normalize(value)
+	if typed.is_empty():
+		return
+	var correct := typed in [_taxi_normalize(sentence),_taxi_normalize(reading)]
+	_sentence_feedback(correct,sentence,reading,done)
 
 func _taxi_reply() -> void:
 	_clear()
