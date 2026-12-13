@@ -350,22 +350,36 @@ func _refresh_preview() -> void:
 			var label := ui.get_node("Option"+str(i)) as Label
 			label.text = OPTIONS[i][draft[i]] if i==2 else COLORS[i][draft[i]]
 
-func _inspection() -> void:
+func _inspection(reviewed: bool = false) -> void:
 	_clear()
-	_panel(Rect2(53,211,534,126))
-	_label("PASSPORT OFFICER → WOMAN IN FRONT",Rect2(65,217,510,18),12,MINT)
-	_ruby("你是哪国人？",Rect2(65,238,510,42),19,12,book.understood(["你","是","哪","国","人","？"]).reading)
-	_label("Where are you from?",Rect2(65,281,300,24),14)
-	_button("Listen to her reply",Rect2(369,299,199,30),_queue_vocab.bind(["你","是","哪","国","人"],0,_queue_reply),true)
+	_panel(Rect2(120,205,400,132))
+	_label("PASSPORT OFFICER → WOMAN IN FRONT",Rect2(130,211,380,18),12,MINT)
+	_ruby("你是哪国人？",Rect2(130,233,380,42),19,12,_queue_reading(["你","是","哪","国","人","？"]))
+	_label("Where are you from?" if reviewed else "",Rect2(130,276,380,22),13)
+	_button("Continue",Rect2(264,302,112,28),_queue_reply if reviewed else _queue_vocab.bind(["你","是","哪","国","人"],0,_inspection.bind(true)),true)
 
 
-func _queue_reply() -> void:
+func _queue_reply(reviewed: bool = false) -> void:
 	_clear()
-	_panel(Rect2(53,211,534,126))
-	_label("WOMAN IN FRONT",Rect2(65,217,510,18),12,MINT)
-	_ruby("我是法国人。",Rect2(65,238,510,42),19,12,book.understood(["我","是","法国","人","。"]).reading)
-	_label("I'm from France. (Literally: I am a French person.)",Rect2(65,280,510,24),13)
-	_button("My turn",Rect2(409,299,160,30),_queue_vocab.bind(["我","是","法国","人"],0,_inspect_own_passport),true)
+	_panel(Rect2(120,205,400,132))
+	_label("WOMAN IN FRONT",Rect2(130,211,380,18),12,MINT)
+	_ruby("我是法国人。",Rect2(130,233,380,42),19,12,_queue_reading(["我","是","法国","人","。"]))
+	_label("I'm from France." if reviewed else "",Rect2(130,276,380,22),13)
+	_button("My turn" if reviewed else "Continue",Rect2(264,302,112,28),_inspect_own_passport if reviewed else _queue_vocab.bind(["我","是","法国","人"],0,_queue_reply.bind(true)),true)
+
+
+func _queue_reading(words: Array) -> String:
+	var units := PackedStringArray()
+	for word in words:
+		if word in ["？","。"]:
+			units.append("_")
+		elif book.records.has(word) and Ruby.SYLLABLES.has(word):
+			for syllable in Ruby.SYLLABLES[word]:
+				units.append(syllable)
+		else:
+			for i in String(word).length():
+				units.append("?")
+	return " ".join(units)
 
 
 func _queue_vocab(words: Array, index: int, next: Callable) -> void:
