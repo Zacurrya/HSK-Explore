@@ -13,6 +13,8 @@ var words: Button
 var opening := false
 
 func _ready() -> void:
+	get_window().content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
+	get_window().set_use_oversampling(true)
 	add_child(menu)
 	clock.size = Vector2(86,28)
 	clock.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT

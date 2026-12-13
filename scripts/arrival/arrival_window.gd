@@ -27,6 +27,7 @@ var book := preload("res://scripts/airport/word_book.gd").new()
 var pages: Array = book.route.captain
 
 func _ready() -> void:
+	get_window().content_scale_mode = Window.CONTENT_SCALE_MODE_VIEWPORT
 	var view := TextureRect.new()
 	view.texture = preload(WINDOW_VIEW)
 	view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -59,11 +60,13 @@ func _ready() -> void:
 	card = PanelContainer.new()
 	card.add_theme_stylebox_override("panel", _panel_style())
 	hud.add_child(card)
+	card.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	card.minimum_size_changed.connect(_position_card,CONNECT_DEFERRED)
 	get_viewport().size_changed.connect(_position_card)
 
 	var margin := MarginContainer.new()
 	for side in ["left", "top", "right", "bottom"]:
-		margin.add_theme_constant_override("margin_" + side, 10)
+		margin.add_theme_constant_override("margin_" + side, 7)
 	card.add_child(margin)
 	body = VBoxContainer.new()
 	body.add_theme_constant_override("separation", 3)
@@ -71,11 +74,11 @@ func _ready() -> void:
 
 	speaker = _label("", 10, Color("#9fe1c7"))
 	body.add_child(speaker)
-	english = _label("", 14, Color("#fff2d3"))
+	english = _label("", 12, Color.WHITE)
 	english.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	english.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	body.add_child(english)
-	thought = _label(book.route.arrival_thought,14,Color("#ace3d8"))
+	thought = _label(book.route.arrival_thought,12,Color("#ffbd7a"))
 	thought.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	thought.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	body.add_child(thought)
@@ -86,7 +89,8 @@ func _ready() -> void:
 	row.add_child(spacer)
 	next_button = Button.new()
 	next_button.text = "NEXT"
-	next_button.custom_minimum_size = Vector2(112, 32)
+	next_button.custom_minimum_size = Vector2(80, 24)
+	next_button.add_theme_font_size_override("font_size",11)
 	next_button.add_theme_stylebox_override("normal", _button_style())
 	for state in ["font_color","font_focus_color","font_hover_color","font_pressed_color"]:
 		next_button.add_theme_color_override(state, Color("#202a42"))
@@ -122,15 +126,24 @@ func _show_page() -> void:
 		english.text = step[2]
 		thought.hide()
 		if guide==1:
-			message_line = PinyinLine.new("中",step[1],24,14)
+			message_line = PinyinLine.new("中",step[1],20,12)
+		elif guide==2:
+			var row := HBoxContainer.new()
+			row.alignment = BoxContainer.ALIGNMENT_CENTER
+			var player := AudioStreamPlayer.new()
+			player.stream = preload("res://scripts/ui/pronunciation_library.gd").clip("中国")
+			row.add_child(player)
+			row.add_child(PinyinLine.new("中国","zhōng guó",18,11))
+			row.add_child(Flashcard.audio_button(player))
+			message_line = row
 		else:
-			var example := _label(step[1],22,Color("#ffd079"))
+			var example := _label(step[1],18,Color("#ffd079"))
 			example.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			if guide==0:
 				example.add_theme_font_override("font",PinyinLine.HANZI)
 			message_line = example
 		body.add_child(message_line)
-		body.move_child(message_line,1)
+		body.move_child(message_line,2)
 		next_button.text = "Continue"
 		_position_card.call_deferred()
 		return
@@ -169,9 +182,11 @@ func _show_page() -> void:
 	_position_card.call_deferred()
 
 func _position_card() -> void:
+	if not is_inside_tree():
+		return
 	var viewport_size := get_viewport_rect().size
-	var width := minf(264.0 if vocabulary else (378.0 if guide<book.route.basics.size() else 560.0),viewport_size.x-24.0)
-	card.size = Vector2(width,0)
+	var width := minf(264.0 if vocabulary else (332.0 if guide<book.route.basics.size() else 560.0),viewport_size.x-24.0)
+	card.size = Vector2(width,card.get_combined_minimum_size().y)
 	card.position = Vector2(floorf((viewport_size.x-width)/2),viewport_size.y-card.size.y-29)
 
 

@@ -25,6 +25,7 @@ func _init() -> void:
 		avatar = clampi(file.get_value("book", "avatar", 0), 0, 3)
 		player_name = file.get_value("book","name","")
 		look = file.get_value("book","look",look)
+		look[0] = clampi(look[0],0,4)
 
 func save() -> void:
 	file.set_value("book", "words", records)

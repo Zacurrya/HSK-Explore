@@ -2,13 +2,11 @@ extends RefCounted
 ## All distances use world pixels at the passengers’ feet.
 const START := 704
 const END := 1728
-const DOOR := 624
 const QUEUE := 2096
 const Passenger := preload("res://scripts/npc/walking_passenger.gd")
 const Traveller := preload("res://scripts/player/traveller.gd")
 var people: Array[Passenger] = []
 var time := 0.0
-var door_open := 0.0
 var skins: Array[Texture2D] = []
 var queue_progress := 0.0
 var area := ""
@@ -26,7 +24,7 @@ func populate(room: String) -> void:
 		for i in 8:
 			var y: int = [227,301,255,235][i%4]
 			var slow := y>280
-			var npc := Passenger.new(skins[i%4],79 if slow else 117,[Vector2(668,y),Vector2(1760,y)],Vector2(283,313) if slow else Vector2(214,264))
+			var npc := Passenger.new(skins[i%4],79 if slow else 117,[Vector2(608,y),Vector2(1950,y)],Vector2(283,313) if slow else Vector2(214,264))
 			npc.feet.x = 694+128*i
 			people.append(npc)
 	elif room=="maglev_link":
@@ -42,13 +40,10 @@ func populate(room: String) -> void:
 
 func advance(delta: float, player: Vector2) -> void:
 	time += delta
-	door_open = move_toward(door_open,1.0 if absf(player.x-DOOR)<105 else 0.0,delta*5)
 	for npc in people:
 		npc.advance(delta,player,people)
 
 func resolve(old: Vector2, next: Vector2, waiting: bool) -> Vector2:
-	if area=="terminal" and absf(next.x-DOOR)<22 and door_open<.85:
-		next.x = old.x
 	# Glass rails separate the belt and the slow lane except at the landings.
 	if next.x>START+25 and next.x<END-25:
 		if old.y<=273:
@@ -69,9 +64,6 @@ func resolve(old: Vector2, next: Vector2, waiting: bool) -> Vector2:
 	return next
 
 func fixtures(canvas: Node2D) -> void:
-	canvas.draw_texture(preload("res://assets/art/props/door_post.png"),Vector2(DOOR-16,0))
-	var opening := roundf(120*door_open)
-	canvas.draw_texture_rect_region(preload("res://assets/art/props/door_post.png"),Rect2(DOOR-16,198,32,120-opening),Rect2(0,25,32,120-opening))
 	canvas.draw_texture(preload("res://assets/art/props/glass_rail.png"),Vector2(START,173))
 	var tread := preload("res://assets/art/props/travelator.png")
 	var shift := int(time*76)%32
@@ -82,9 +74,16 @@ func fixtures(canvas: Node2D) -> void:
 		if width>0:
 			canvas.draw_texture_rect_region(tread,Rect2(START+a,210,width,64),Rect2(a-left,0,width,64))
 
-func draw_people(canvas: Node2D, player: Vector2, front: bool) -> void:
+func draw_people(canvas: Node2D, player: Vector2, front: bool, belt_only := false) -> void:
 	for npc in people:
+		if belt_only and npc.feet.y>273:
+			continue
 		if (npc.feet.y>player.y)==front:
+			npc.paint(canvas)
+
+func draw_side(canvas: Node2D, until := 320.0) -> void:
+	for npc in people:
+		if npc.feet.y>273 and npc.feet.y<=until:
 			npc.paint(canvas)
 
 func rail(canvas: Node2D) -> void:

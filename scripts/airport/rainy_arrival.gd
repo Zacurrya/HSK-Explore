@@ -3,9 +3,9 @@ extends RefCounted
 const TAXI := preload("res://assets/art/backgrounds/bund_taxi_night.png")
 const HOTEL := preload("res://assets/art/backgrounds/modern_hotel.png")
 const TILES := preload("res://assets/art/props/rainy_street_tiles.png")
-const CITY := preload("res://assets/art/backgrounds/shanghai_city.png")
+const FOLIAGE := preload("res://assets/art/props/street_trees.png")
 static var glass_bounds := PackedVector2Array([Vector2(81,4),Vector2(250,11),Vector2(519,47),Vector2(556,68),Vector2(518,301),Vector2(0,334),Vector2(0,174),Vector2(51,43)])
-const TREES := [Vector2(118,261),Vector2(239,250),Vector2(408,254),Vector2(513,282)]
+const TREES := [Vector2(80,264),Vector2(208,232),Vector2(432,232),Vector2(560,264)]
 
 static var windscreen := PackedVector2Array([Vector2(45,41),Vector2(251,29),Vector2(256,82),Vector2(394,82),Vector2(402,30),Vector2(581,36),Vector2(634,224),Vector2(566,294),Vector2(90,291),Vector2(10,219)])
 
@@ -54,29 +54,16 @@ static func rain(canvas: Node2D, elapsed: float, glass := false, pane := glass_b
 
 static func courtyard(canvas: Node2D) -> void:
 	canvas.draw_rect(Rect2(0,0,640,360),Color("#152338"))
-	for col in 20:
-		for row in range(5,12):
-			var x := col*32
-			var y := row*32
-			var grass := row in [6,7] and (col<5 or col>14)
-			var tile := (4 if grass else (0 if row>=9 else 2))+(col+row)%2
-			canvas.draw_texture_rect_region(TILES,Rect2(x,y,32,32),Rect2(tile*32,0,32,32))
-	for x in range(0,640,32):
-		canvas.draw_rect(Rect2(x,287,32,3),Color("#839199"))
-		if x%96 == 0:
-			canvas.draw_rect(Rect2(x,311,35,2),Color("#c6ae72"))
+	canvas.draw_texture(preload("res://assets/art/backgrounds/hotel_walk.png"),Vector2(0,168))
 	canvas.draw_texture_rect(HOTEL,Rect2(60,-79,520,260),false)
 	for tree in TREES:
-		canvas.draw_rect(Rect2(tree.x-25,tree.y-12,50,21),Color("#60717a"))
-		canvas.draw_rect(Rect2(tree.x-23,tree.y-10,46,17),Color("#3e5363"))
+		canvas.draw_texture(preload("res://assets/art/props/tree_grate.png"),tree-Vector2(32,16))
 
 static func trees(canvas: Node2D, feet_y: float, foreground: bool) -> void:
-	for tree in TREES:
-		if (feet_y<tree.y) != foreground:
-			continue
-		canvas.draw_texture_rect_region(CITY,Rect2(tree.x-34,tree.y-66,68,67),Rect2(352,672,352,320))
-		canvas.draw_rect(Rect2(tree.x-11,tree.y-10,22,12),Color("#3c4c61"))
-		canvas.draw_rect(Rect2(tree.x-13,tree.y-12,26,3),Color("#87969c"))
+	for i in TREES.size():
+		var tree: Vector2 = TREES[i]
+		if (feet_y<tree.y) == foreground:
+			canvas.draw_texture_rect_region(FOLIAGE,Rect2(tree-Vector2(64,155),Vector2(128,160)),Rect2(i*256,0,256,320))
 
 static func station(canvas: Node2D) -> void:
 	for col in 20:

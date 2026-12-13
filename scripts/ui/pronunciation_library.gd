@@ -2,6 +2,7 @@ extends RefCounted
 
 ## Explicit dependencies keep pronunciation clips in selected-scene exports.
 const CLIPS := {
+	"771f-5feb": [preload("res://assets/audio/voice/vocab/771f-5feb_female.wav"), preload("res://assets/audio/voice/vocab/771f-5feb_male.wav")],
 	"6d66-4e1c": [preload("res://assets/audio/voice/vocab/6d66-4e1c_female.wav"), preload("res://assets/audio/voice/vocab/6d66-4e1c_male.wav")],
 	"4e00": [preload("res://assets/audio/voice/vocab/4e00_female.wav"), preload("res://assets/audio/voice/vocab/4e00_male.wav")],
 	"4e03": [preload("res://assets/audio/voice/vocab/4e03_female.wav"), preload("res://assets/audio/voice/vocab/4e03_male.wav")],

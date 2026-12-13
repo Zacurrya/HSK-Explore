@@ -157,6 +157,14 @@ func _run() -> void:
 			await scene_changed
 			game = current_scene
 			assert(game.stop==index and game.art.avatar==expected)
+		if index==1:
+			game.destination = Vector2(560,234)
+			for frame in 200:
+				game._process(1.0/60)
+			await create_timer(.55).timeout
+			assert(game.art.feet.x>=640)
+		if index==2:
+			assert(game.art.vertical_scroll()>200)
 		game.destination = Vector2(game.current.x,196 if index==10 else (270 if index==2 else 234))
 		for frame in range(1500):
 			game._process(1.0/60)
@@ -182,16 +190,27 @@ func _run() -> void:
 			game.art.feet = Vector2(546,231)
 			_key(KEY_E)
 			assert(game.art.room=="maglev_platform")
-			game.art.feet = Vector2(96,231)
-			_key(KEY_E)
+			assert(game.fade.busy)
 		assert(not game.walking)
 		if index==4:
 			_press("")
 			game.ui.get_child(-1).pressed.emit()
 		if index==8:
-			_press("Put ticket away")
+			await create_timer(2.2).timeout
+			assert(game.art.ticket_view and game.art.ticket_lift==1.0)
+			_press("Ask for help")
 		var before: Vector2 = game.art.feet
 		while game.stop==index:
+			if index==2 and game.art.cleared:
+				game.destination = Vector2(2184,174)
+				for frame in 75:
+					game._process(1.0/60)
+				_key(KEY_E)
+				await create_timer(.55).timeout
+				assert(game.art.descending)
+				await create_timer(3.3).timeout
+				assert(game.stop==3)
+				continue
 			if index==9 and game.card==3:
 				assert(game.walking and game.at_platform)
 				game.destination = Vector2(548,234)
@@ -218,7 +237,10 @@ func _run() -> void:
 				await create_timer(5.1).timeout
 				_press("Look ahead")
 				assert(game.art.residential)
-				_press("Show meanings")
+				_press("…")
+				_press("Continue")
+				_press("Continue")
+				_press("Continue")
 				_press("Where are you from?")
 				_press("Continue")
 				assert(game.answer=="名字" and root.gui_get_focus_owner() is LineEdit)
@@ -276,6 +298,9 @@ func _run() -> void:
 				assert(offer.reading=="_ _ shuǐ _ _ _ ma _")
 				assert(not offer.meaning.contains("bag"))
 				_press("Listen in")
+				assert(game.art.awkward>=0)
+				await create_timer(1.9).timeout
+				_press("Continue")
 				_press("Continue")
 				assert(game.art.whispering)
 				_press("Reply")
@@ -288,6 +313,7 @@ func _run() -> void:
 			if line[1]=="water":
 				_press("热水   rè shuǐ")
 				_press("To passport control")
+				await create_timer(.55).timeout
 				continue
 			if line[1]!="":
 				_press("Learn word")
@@ -332,7 +358,7 @@ func _run() -> void:
 			if wrong:
 				_press("Continue")
 			await process_frame
-		if index < 8:
+		if index < 8 and index not in [1,2]:
 			assert(game.art.feet == before)
 	var saved = preload("res://scripts/airport/word_book.gd").new()
 	assert(saved.player_name == "Lin")

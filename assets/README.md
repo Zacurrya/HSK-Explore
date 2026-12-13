@@ -40,7 +40,7 @@ Use descriptive lowercase names with underscores. Keep the original source art a
 
 ## Terminal and travellers
 
-- `scripts/player/traveller.gd` constructs a 4×4 atlas for the selected traveller from the character sheet. Columns represent facing, rows represent stride. Custom travellers share a fixed jacket. The word book stores the name and palette selections, so old preset saves still work.
+- `scripts/player/traveller.gd` constructs a 4×4 atlas for the selected traveller from the character sheet. Columns represent facing, rows represent stride. Presets and custom travellers share the same six layers. The word book stores the name and palette selections, so old preset saves still work.
 - Airport stop coordinates in `data/pudong.json` are local to each 640 px section. Convert to world coordinates once in Journey. Keep the HUD in screen coordinates and account for camera offset on taps.
 
 ## Mandarin pronunciation and rainy arrival
@@ -62,7 +62,7 @@ The night opening pans over the Bund before cutting to the gate at Pudong. The w
 
 The nighttime flight uses a 3840×1600 panorama, a fixed vertical framing and a centred aircraft. Canvas Items scaling keeps source detail available at 1920×1080. The gate view uses a 1920×1080 raster plate. The original `music_night_gate_loop.wav` plays at the gate and in the terminal, with an additional 9 dB reduction when terminal lesson cards are open.
 
-The custom traveller has four matching raster atlases for the base body, clothing, eyes and hair. Each direction and walking phase is drawn in the same 64×96 frame. Hair styles are stacked vertically in blocks of 16 frames. The at-gate wardrobe preview can rotate through all four directions.
+Compose both presets and custom travellers from custom_body.png (five skin tints), trousers.png, shoes.png, tops.png, custom_eyes.png and custom_hair.png in that order. Keep these sheets aligned and avoid baking whole outfits into the body. Each direction and walking phase is drawn in the same 64×96 frame. Hair styles are stacked vertically in blocks of 16 frames. The at-gate wardrobe preview can rotate through all four directions.
 
 ## Shanghai transit scenes
 

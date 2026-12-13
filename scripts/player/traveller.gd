@@ -2,10 +2,12 @@ extends RefCounted
 ## Compose once per appearance. Columns are directions, rows are stride phases.
 const PRESETS := [[1,0,0,0],[1,0,1,1],[4,0,2,0]]
 const BODY_LAYER := preload("res://assets/art/characters/custom_body.png")
-const CLOTHES_LAYER := preload("res://assets/art/characters/custom_clothes.png")
+const TOPS := preload("res://assets/art/characters/tops.png")
+const TROUSERS := preload("res://assets/art/characters/trousers.png")
+const SHOES := preload("res://assets/art/characters/shoes.png")
 const EYE_LAYER := preload("res://assets/art/characters/custom_eyes.png")
 const HAIR_LAYER := preload("res://assets/art/characters/custom_hair.png")
-const SKINS := ["ffe1c0","f6ba8d","db9364","b46a44","874a36","613227"]
+const SKINS := ["ffe1c0","f6ba8d","db9364","b46a44","713930"]
 const EYES := ["462f28","47828a","558050","627bcc","996134"]
 const HAIR := ["332534","754637","b35136","edb965","a09cae","423a78"]
 const STYLES := ["Tousled","Bob","Curls"]
@@ -17,13 +19,13 @@ static func headshot(texture: Texture2D) -> AtlasTexture:
 	icon.region = Rect2(0,0,64,64)
 	return icon
 
-static func sheet(preset: int, custom: Array, outfit: Texture2D = CLOTHES_LAYER) -> Texture2D:
+static func sheet(preset: int, custom: Array, top: Texture2D = TOPS, trousers: Texture2D = TROUSERS, shoes: Texture2D = SHOES) -> Texture2D:
 	var look: Array = custom if preset==3 else PRESETS[preset]
 	var bounds := Rect2i(0,0,256,384)
 	# Headless rendering may return the cached image. Keep the base immutable
 	# across wardrobe changes, including when switching back to shorter hair.
 	var body := BODY_LAYER.get_image().duplicate() as Image
-	var clothes := outfit.get_image().duplicate() as Image
+	var clothes := top.get_image().duplicate() as Image
 	if preset in [1,2]:
 		for y in clothes.get_height():
 			for x in clothes.get_width():
@@ -35,6 +37,9 @@ static func sheet(preset: int, custom: Array, outfit: Texture2D = CLOTHES_LAYER)
 	_tint(body,Color(SKINS[look[0]]),1.13)
 	_tint(eyes,Color(EYES[look[1]]),1.8)
 	_tint(hair,Color(HAIR[look[3]]),2.65)
+	for layer in [trousers,shoes]:
+		if layer:
+			body.blend_rect(layer.get_image(),bounds,Vector2i.ZERO)
 	body.blend_rect(clothes,bounds,Vector2i.ZERO)
 	body.blend_rect(eyes,bounds,Vector2i.ZERO)
 	body.blend_rect(hair,bounds,Vector2i.ZERO)
