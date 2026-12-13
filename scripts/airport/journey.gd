@@ -390,16 +390,6 @@ func _queue_reading(words: Array) -> String:
 
 
 func _queue_vocab(words: Array, index: int, next: Callable) -> void:
-	if index==0:
-		var fresh: Array = []
-		for token in words:
-			if book.words.has(token) and not book.records.has(token) and not fresh.has(token):
-				fresh.append(token)
-		if fresh.size()>3:
-			# End each short encounter with production before the next set.
-			var recall := _recall.bind(fresh[0],"How do you say “%s”?" % book.words[fresh[0]][1],_queue_vocab.bind(fresh.slice(3),0,next))
-			_queue_vocab(fresh.slice(0,3),0,recall)
-			return
 	while index < words.size() and book.records.has(words[index]):
 		index += 1
 	if index >= words.size():
@@ -541,6 +531,7 @@ func _enter() -> void:
 	_hud()
 
 func _hud() -> void:
+	words_since_recall.clear()
 	_clear()
 	history.pages.clear()
 	walking = true
@@ -1218,7 +1209,16 @@ func _teach(word: String, prompt: String) -> void:
 	_show_vocab_card(word,"Grammar" if particle else "Try it",_particle.bind(word) if particle else _begin_practice.bind(word,prompt))
 
 
+# Count across consecutive speakers and queued lessons, including direct cards.
+var words_since_recall: Array[String] = []
+
 func _show_vocab_card(word: String, caption: String, next: Callable) -> void:
+	if not book.records.has(word):
+		if words_since_recall.size()>=3:
+			var prior := words_since_recall.back() as String
+			_recall(prior,"How do you say “%s”?" % book.words[prior][1],_show_vocab_card.bind(word,caption,next))
+			return
+		words_since_recall.append(word)
 	_clear()
 	book.learn(word)
 	var panel := PanelContainer.new()
@@ -1591,6 +1591,7 @@ func _choices() -> void:
 		_word_button(w,Rect2(65+172*i,272,164,44),_grade.bind(w),i==0,w+"   "+book.words[w][0])
 
 func _grade(chosen: String) -> void:
+	words_since_recall.clear()
 	_clear()
 	var correct := chosen==answer
 	var place: String = art.room if art.room=="S09-night-street" else current.source
@@ -2096,6 +2097,7 @@ var lessons := preload("res://scripts/ui/mini_lessons.gd").new()
 var lanterns := preload("res://scripts/ui/lantern_practice.gd").new()
 
 func _book() -> void:
+	words_since_recall.clear()
 	review_active = true
 	_clear()
 	var words := book.records.keys()

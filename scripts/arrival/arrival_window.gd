@@ -19,18 +19,12 @@ var message_line: Control
 const PinyinLine := preload("res://scripts/ui/pinyin_line.gd")
 const Flashcard := preload("res://scripts/ui/vocab_flashcard.gd")
 var vocabulary := false
-var compound_step := -1
-var guess: LineEdit
-var guess_feedback: Label
-var guess_solved := false
-const COMPOUND_STEPS := ["intro","中","国","china"]
 var body: VBoxContainer
 var flashcard: Control
 var back: Button
 var announced := false
 var next_button: Button
 var fade: ColorRect
-
 
 var book := preload("res://scripts/airport/word_book.gd").new()
 var pages: Array = book.route.captain
@@ -113,7 +107,7 @@ func _ready() -> void:
 	english.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	english.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	body.add_child(english)
-	thought = _label(book.route.arrival_thought,12,Color("#f2dfc3"))
+	thought = _label(book.route.arrival_thought,12,Color("#ffbd7a"))
 	thought.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	thought.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	thought.custom_minimum_size.y = 48
@@ -146,12 +140,6 @@ func _ready() -> void:
 
 
 func _previous_page() -> void:
-	if compound_step >= 0:
-		compound_step -= 1
-		if compound_step < 0:
-			vocabulary = true
-		_show_page()
-		return
 	if next_button.disabled and not (guide < basics.size() and basics[guide][0] == "TONE RECALL"):
 		return
 	if thought.visible:
@@ -170,9 +158,6 @@ func _previous_page() -> void:
 	_show_page()
 
 func _show_page() -> void:
-	if compound_step >= 0:
-		_show_compound()
-		return
 	back.visible = guide > 0
 	speaker.show()
 	english.show()
@@ -280,8 +265,6 @@ func _position_card() -> void:
 		width = flashcard.lesson_width()
 		if english.visible and not english.text.is_empty():
 			width = maxf(width,_balanced_width(english,limit))
-	elif compound_step >= 0 and COMPOUND_STEPS[compound_step] == "guess":
-		width = 340.0
 	elif thought.visible:
 		width = _balanced_width(thought,limit)
 	elif english.visible and not english.text.is_empty():
@@ -293,20 +276,6 @@ func _position_card() -> void:
 
 
 func _next_page() -> void:
-	if compound_step >= 0:
-		if COMPOUND_STEPS[compound_step] == "guess" and not guess_solved:
-			_check_compound_guess()
-			return
-		var step: String = COMPOUND_STEPS[compound_step]
-		if book.words.has(step):
-			book.learn(step)
-		compound_step += 1
-		if compound_step >= COMPOUND_STEPS.size():
-			compound_step = -1
-			vocabulary = false
-			page = 1
-		_show_page()
-		return
 	if next_button.disabled:
 		return
 	if guide < basics.size():
@@ -333,10 +302,6 @@ func _next_page() -> void:
 		return
 	if page < pages.size():
 		book.learn(pages[page][1])
-		if page == 0:
-			compound_step = 0
-			_show_page()
-			return
 		vocabulary = false
 		Sound.play("page")
 		page += 1
@@ -366,96 +331,6 @@ func _label(value: String, size: int, color: Color) -> Label:
 	label.add_theme_font_size_override("font_size", size)
 	label.add_theme_color_override("font_color", color)
 	return label
-
-
-func _show_compound() -> void:
-	for node in [message_line,flashcard]:
-		if is_instance_valid(node):
-			body.remove_child(node)
-			node.queue_free()
-	message_line = null
-	flashcard = null
-	thought.hide()
-	back.show()
-	speaker.show()
-	speaker.text = "HANZI · WORD BUILDING"
-	english.show()
-	english.text = ""
-	next_button.text = "Continue"
-	var step: String = COMPOUND_STEPS[compound_step]
-	if book.words.has(step):
-		var definition: Array = book.words[step]
-		flashcard = Flashcard.new(step,definition[0],definition[1])
-		body.add_child(flashcard)
-		body.move_child(flashcard,2)
-		speaker.hide()
-		english.hide()
-		if step in ["日本","美国"]:
-			english.text = "Literal meaning: origin of the sun" if step == "日本" else "Literal meaning: beautiful country. 美 was chosen for its sound in America."
-			english.show()
-			body.move_child(english,flashcard.get_index()+1)
-	else:
-		var content := VBoxContainer.new()
-		content.add_theme_constant_override("separation",5)
-		message_line = content
-		body.add_child(content)
-		body.move_child(content,1)
-		if step == "intro":
-			english.text = "Many Chinese words combine characters that carry meaning. Let's look at the two characters in:"
-			var word := _label("zhōng guó",16,Color("#efa65e"))
-			word.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			content.add_child(word)
-			body.move_child(content,english.get_index()+1)
-		elif step == "china":
-			content.add_child(PinyinLine.new("中国","zhōng guó",24,13))
-			english.text = "Middle + country = China. Chinese words often combine character meanings, though this doesn't apply to all country names. Let's look at two more examples."
-		elif step == "guess":
-			english.hide()
-			speaker.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			content.add_child(PinyinLine.new("上海","shàng hǎi",20,11))
-			var prompt := _label("What do you think these characters mean together in English?",12,Color.WHITE)
-			prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			prompt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			content.add_child(prompt)
-			guess = LineEdit.new()
-			guess.placeholder_text = "Type your guess"
-			guess.custom_minimum_size = Vector2(190,24)
-			guess.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-			guess.alignment = HORIZONTAL_ALIGNMENT_CENTER
-			guess.add_theme_font_size_override("font_size",12)
-			content.add_child(guess)
-			guess_feedback = _label("",12,Color("#f2dfc3"))
-			guess_feedback.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			guess_feedback.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-			content.add_child(guess_feedback)
-			guess_feedback.hide()
-			guess_solved = false
-			guess.text_submitted.connect(func(_value): _next_page())
-			guess.grab_focus.call_deferred()
-			next_button.text = "Check"
-		else:
-			content.add_child(PinyinLine.new("上海","shàng hǎi",24,13))
-			english.text = "Above / on + sea. Shanghai is the city's name, not an everyday phrase meaning above the sea."
-	_position_card.call_deferred()
-
-func _check_compound_guess() -> void:
-	guess_feedback.show()
-	var answer := guess.text.to_lower().strip_edges()
-	for punctuation in [".",",","-","!","?"]:
-		answer = answer.replace(punctuation," ")
-	var water := false
-	var position := false
-	for term in answer.split(" ",false):
-		if term in ["sea","ocean","water","seas","oceans"]:
-			water = true
-		if term in ["above","on","over","upper","top","up","upon","by","at","higher"]:
-			position = true
-	if water and position:
-		guess_solved = true
-		guess_feedback.text = "That's close! You've worked out the character meanings."
-		next_button.text = "Continue"
-	else:
-		guess_feedback.text = "Think of the position described by 上 and the body of water described by 海. Try again."
 
 
 # Measure actual glyph widths and choose the narrowest well-balanced wrap
@@ -542,7 +417,7 @@ func _tone_recall(step: Array) -> Control:
 	choices.add_theme_constant_override("h_separation",6)
 	choices.add_theme_constant_override("v_separation",4)
 	content.add_child(choices)
-	var feedback := _label("",12,Color("#f2dfc3"))
+	var feedback := _label("",12,Color("#ffbd7a"))
 	feedback.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	feedback.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	for i in TONE_CHOICES.size():

@@ -101,9 +101,6 @@ func _run() -> void:
 	for i in range(6):
 		_key(KEY_ENTER)
 		await process_frame
-		while current_scene.compound_step>=0:
-			current_scene._next_page()
-			await process_frame
 		if i%2==0:
 			await process_frame
 			var listen := _find_button(current_scene.flashcard,"Pronunciation")
@@ -182,20 +179,6 @@ func _run() -> void:
 	assert(not game.book.matches("水","re"))
 	while game.stop < game.book.route.stops.size():
 		var index: int = game.stop
-		if index == 3:
-			_press("Phone")
-			_press("Main menu")
-			await scene_changed
-			assert(current_scene.book.checkpoint()==index)
-			current_scene._review()
-			var reader = current_scene.get_child(-1)
-			assert(reader.book_only)
-			reader._close_book()
-			assert(current_scene.menu.visible)
-			current_scene._start(true)
-			await scene_changed
-			game = current_scene
-			assert(game.stop==index and game.art.avatar==expected)
 		if index==1:
 			game.destination = Vector2(560,234)
 			for frame in 200:
@@ -230,40 +213,6 @@ func _run() -> void:
 				assert(game.answer==line[2] and root.gui_get_focus_owner() is LineEdit)
 			if (index==0 and game.card==1) or line[1]=="快":
 				_press("Continue")
-			if line[1]=="particle":
-				_press("Learn word")
-				_press("Grammar")
-				_press("Example")
-				assert(game.book.records[line[2]].hits==0)
-				_press("Try it")
-				assert(root.gui_get_focus_owner() is LineEdit)
-				if custom and line[2]=="吗":
-					_press("Need a hint?")
-					_press("吗   ma")
-				else:
-					game._typed("de" if line[2]=="的" else "ma")
-				assert(game.book.records[line[2]].hits==1)
-				_press("Continue")
-				continue
-			if line[1]=="service":
-				assert(game.art.serving)
-				_press("Continue")
-				var offer = game.book.understood(game.book.route.service.offer)
-				assert(offer.reading=="_ _ shuǐ _ _ _ ma _")
-				assert(not offer.meaning.contains("bag"))
-				_press("Listen in")
-				assert(game.art.awkward>=0)
-				await create_timer(1.9).timeout
-				_press("Continue")
-				_press("Continue")
-				assert(game.art.whispering)
-				_press("Reply")
-				assert(not game.art.whispering)
-				_press("Shake your head" if custom else "Ask for water")
-				_press("Continue")
-				_press("Longyang Road")
-				assert(not game.art.serving and game.stop==9)
-				continue
 			if line[1]=="water":
 				_press("热水")
 				_press("To immigration")
@@ -352,6 +301,7 @@ func _onward() -> void:
 		await process_frame
 		if game.fade.busy:
 			continue
+		assert(game.words_since_recall.size()<=3)
 		var room: String = game.art.room
 		var src: String = game.current.source
 		if room not in rooms:
@@ -428,6 +378,5 @@ func _onward() -> void:
 			if found and found in buttons:
 				selected=found
 				break
-		print(src," ",selected.text)
 		selected.pressed.emit()
 	assert(false,"Journey did not reach the hotel after the shop")

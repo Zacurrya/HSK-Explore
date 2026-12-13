@@ -9,16 +9,17 @@ var revisiting := false
 func menu(host) -> void:
 	game = host
 	game._clear()
-	game._panel(Rect2(141,55,358,250),false)
-	game._label("GRAMMAR",Rect2(158,68,324,22),14,game.GOLD)
+	game._panel(Rect2(115,55,410,250),false)
+	game._label("GRAMMAR",Rect2(130,68,185,22),13,game.GOLD)
+	game._label("WORD PARTS",Rect2(325,68,185,22),13,game.GOLD)
 	var i := 0
 	for id in game.book.route.mini_lessons:
 		var item: Dictionary = game.book.route.mini_lessons[id]
-		var ready: bool = item.vocab.all(func(w): return game.book.records.has(w))
-		var button: Button = game._button(item.title,Rect2(174,102+36*i,292,30),start.bind(game,id,menu.bind(game),true))
+		var ready: bool = item.get("requires",[]).all(func(w): return game.book.records.has(w))
+		var button: Button = game._button(item.title,Rect2(130+195*int(i/4),102+36*(i%4),185,30),start.bind(game,id,menu.bind(game),true))
 		button.disabled = not ready
 		i += 1
-	game._label("Unlock lessons on your journey.",Rect2(196,257,270,24),12,game.MINT)
+	game._label("More lessons unlock as you travel.",Rect2(196,257,270,24),12,game.MINT)
 	game._back(Vector2(154,260),game._book,true)
 
 func start(host, id: String, next: Callable, review := false) -> void:
@@ -73,6 +74,7 @@ func _check(i: int) -> void:
 
 func _answer(i: int, selected: String) -> void:
 	var correct := selected==target
+	game.words_since_recall.clear()
 	game.book.grade(target,correct,game.current.source,not revisiting)
 	game._clear()
 	game._panel(Rect2(152,192,336,145),false)
