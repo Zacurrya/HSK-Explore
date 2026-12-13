@@ -484,8 +484,17 @@ func _train() -> void:
 
 func _lobby() -> void:
 	draw_texture(preload("res://assets/art/backgrounds/hotel_reception.png"),Vector2.ZERO)
+	# Replace the exterior windows with warm timber wall panels.
+	for x in [0,476]:
+		draw_rect(Rect2(x,10,164,126),Color("#513b40"))
+		for slat in range(0,164,8):
+			draw_rect(Rect2(x+slat,10,3,126),Color("#93634f"))
+			draw_rect(Rect2(x+slat+3,10,1,126),Color("#bd8967"))
+		draw_rect(Rect2(x,132,164,5),Color("#302d38"))
+	_lobby_furniture(36)
+	_lobby_furniture(476)
 	draw_string(TEXT,Vector2(231,46),"前台  /  RECEPTION",HORIZONTAL_ALIGNMENT_CENTER,178,14,GOLD)
-	person(3,1,320,127)
+	person(3,1,320,113)
 	draw_texture(preload("res://assets/art/props/hotel_counter.png"),Vector2(214,88))
 	prop(20,26,211)
 	prop(20,613,211)
@@ -646,3 +655,26 @@ func _coffee_machine(at: Vector2) -> void:
 	for i in range(3):
 		draw_rect(Rect2(x+40,y+39+i*6,6,3),Color("#d4bd91"))
 	draw_rect(Rect2(x+6,y+63,42,9),Color("#35465e"))
+
+# Pixel-art lounge furniture, drawn over the original flat furniture.
+func _lobby_furniture(x: int) -> void:
+	draw_rect(Rect2(x-2,137,130,69),Color("#202b38"))
+	draw_rect(Rect2(x+2,139,122,61),Color("#31534f"))
+	draw_rect(Rect2(x+7,142,112,23),Color("#527b70"))
+	draw_rect(Rect2(x+10,145,106,3),Color("#79a092"))
+	for i in range(3):
+		var cx := x+9+i*37
+		draw_rect(Rect2(cx,169,35,28),Color("#203e40"))
+		draw_rect(Rect2(cx+2,170,31,23),Color("#638b7d"))
+		draw_rect(Rect2(cx+3,171,29,2),Color("#8aaa95"))
+	for arm in [x+2,x+116]:
+		draw_rect(Rect2(arm,163,9,35),Color("#42695f"))
+	draw_rect(Rect2(x+8,200,8,4),Color("#352c30"))
+	draw_rect(Rect2(x+110,200,8,4),Color("#352c30"))
+	var tx := x+30
+	draw_rect(Rect2(tx,226,72,34),Color("#392e32"))
+	draw_rect(Rect2(tx+2,226,68,26),Color("#a67556"))
+	draw_rect(Rect2(tx+5,229,62,20),Color("#bc916c"))
+	draw_rect(Rect2(tx+5,229,62,2),Color("#e0b78a"))
+	draw_rect(Rect2(tx+29,234,15,11),Color("#e5d8b9"))
+	draw_rect(Rect2(tx+31,235,11,2),Color("#fff0d0"))
