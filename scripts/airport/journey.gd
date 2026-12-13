@@ -495,7 +495,7 @@ func _enter() -> void:
 	current.x += Art.zone(current.source)*640
 	book.remember(current.source)
 	card = 0
-	art.room = current.source
+	art.room = "S05" if current.source in ["S06","S06-exit"] else current.source
 	if current.source=="S03":
 		art.feet = Vector2(2096,566)
 		art.face = 2
@@ -505,7 +505,8 @@ func _enter() -> void:
 	elif current.source=="S05":
 		art.feet = Vector2(2880,620)
 	elif current.source=="S06":
-		art.feet = Vector2(2880,250)
+		current.objective = "Walk to belt 4 and help the family"
+		current.x = 3040
 	elif current.source=="S02-water" and art.feet.x>640:
 		art.feet = Vector2(694,246)
 	if current.source == "S08":
@@ -516,6 +517,7 @@ func _enter() -> void:
 		art.face = 1
 	if current.source == "S06-exit":
 		art.picked = true
+		current.x = 3128
 	if current.source == "S09-metro":
 		_music("rain")
 	if current.source == "S09-hotel":
@@ -530,8 +532,8 @@ func _hud() -> void:
 	music.volume_db = walking_music_db
 	art.marker = 0 if current.source=="S02" else current.x
 	art.marker_y = 193.0
-	if current.source=="S05":
-		art.marker_y = 220.0
+	if current.source in ["S05","S06","S06-exit"]:
+		art.marker_y = 620.0 if current.source=="S06-exit" else 350.0
 	if current.source=="S02-water":
 		art.marker_y = 169
 	elif current.source=="S09-metro" and not at_platform:
@@ -654,8 +656,8 @@ func _near() -> bool:
 		return art.cab_time>=4.1 and art.feet.distance_to(Vector2(current.x,252))<53
 	if art.cleared:
 		return art.feet.distance_to(Vector2(current.x,177))<36
-	if current.source=="S05":
-		return art.feet.distance_to(Vector2(current.x,350))<45
+	if current.source in ["S05","S06","S06-exit"]:
+		return art.feet.distance_to(Vector2(current.x,620 if current.source=="S06-exit" else 350))<45
 	if current.source=="S03":
 		return absf(art.feet.x-current.x)<30 and absf(art.feet.y-271)<15
 	if current.source == "S08" and maglev_phase == MaglevPhase.DOORS:
@@ -732,7 +734,7 @@ func _process(delta: float) -> void:
 	if current.source=="S02" and not passport_stop_started and art.feet.x >= 245:
 		_start_passport_stop()
 		return
-	if current.source=="S06-exit" and not exit_review_started and art.feet.x >= current.x-180:
+	if current.source=="S06-exit" and not exit_review_started and art.feet.distance_to(Vector2(current.x,620))<100:
 		_start_exit_review()
 		return
 	if art.room=="S09-curb":
