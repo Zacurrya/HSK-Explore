@@ -50,9 +50,13 @@ func airport() -> bool:
 	return not room.begins_with("S09") and room not in ["maglev_cabin","maglev_link","maglev_platform","hotel_lobby","hotel_room","hotel_corridor","convenience_store"]
 
 func limit() -> float:
+	if room=="hotel_corridor":
+		return 1066
 	return ROOMS.size()*640-22 if airport() else 618
 
 func scroll() -> float:
+	if room=="hotel_corridor":
+		return clampf(roundf(feet.x)-275,0,448)
 	if room=="S05":
 		return 2560
 	if room=="S03":
@@ -151,6 +155,7 @@ func _draw() -> void:
 		elif room=="hotel_room":
 			_guest_room()
 		elif room=="hotel_corridor":
+			draw_set_transform(Vector2(-offset,0))
 			_hotel_corridor()
 		elif room=="convenience_store":
 			_convenience_store()
@@ -592,37 +597,51 @@ func _convenience_store() -> void:
 
 
 func _hotel_corridor() -> void:
-	for x in range(20):
+	for x in range(34):
 		for y in range(4,11):
 			Tiles.paint(self,0,Vector2(x*32,y*32))
-	# Repeat existing hotel reception timber wall artwork.
 	var wall := preload("res://assets/art/backgrounds/hotel_reception.png")
-	for x in range(0,640,12):
-		_piece(Rect2(x,0,mini(12,640-x),184),Rect2(164,10,mini(12,640-x),126),wall)
-	draw_rect(Rect2(0,184,640,5),Color("#c49b79"))
-	draw_rect(Rect2(0,222,640,78),Color("#41465e"))
-	for x in range(0,640,16):
-		draw_rect(Rect2(x,229,3,3),Color("#777084"))
-		draw_rect(Rect2(x,290,3,3),Color("#777084"))
-	for i in range(3):
-		var x := 112+i*176
-		draw_rect(Rect2(x-37,69,74,117),Color("#302c40"))
-		draw_rect(Rect2(x-32,74,64,112),Color("#8d6457"))
-		draw_rect(Rect2(x-26,80,52,96),Color("#a87962"),false,2)
-		draw_rect(Rect2(x+17,132,7,3),GOLD)
-		draw_rect(Rect2(x-24,47,48,17),Color("#342d40"))
-		draw_string(TEXT,Vector2(x-24,60),str(1701+i),HORIZONTAL_ALIGNMENT_CENTER,48,13,GOLD)
-		var lamp_x := x+61
-		draw_rect(Rect2(lamp_x,89,12,22),Color("#c49b79"))
-		draw_rect(Rect2(lamp_x+2,91,8,15),Color("#ffe3a0"))
-	var t := maxf(0.0,elapsed-corridor_start)
-	var npc_x := -35.0+t*65.0
-	if npc_x<680:
-		var y := 282+sin(t*15.0)*1.5
+	for x in range(0,1088,12):
+		_piece(Rect2(x,0,mini(12,1088-x),184),Rect2(164,10,mini(12,1088-x),126),wall)
+	draw_rect(Rect2(0,184,1088,5),Color("#c49b79"))
+	draw_rect(Rect2(0,278,1088,82),Color("#302a38"))
+	draw_rect(Rect2(0,222,1088,46),Color("#34394e"))
+	draw_rect(Rect2(0,224,1088,2),Color("#88768a"))
+	draw_rect(Rect2(0,264,1088,2),Color("#88768a"))
+	for x in range(0,1088,8):
+		draw_rect(Rect2(x,227,2,2),Color("#9b8592"))
+		draw_rect(Rect2(x,261,2,2),Color("#9b8592"))
+		draw_rect(Rect2(x,232,1,26),Color("#41445a"))
+		draw_rect(Rect2(x+3,245,2,2),Color("#56536a"))
+	for i in range(8):
+		var x := 80+i*136
+		draw_rect(Rect2(x-28,91,56,95),Color("#302532"))
+		draw_rect(Rect2(x-25,94,50,92),Color("#ad8269"))
+		draw_rect(Rect2(x-22,97,44,89),Color("#765044"))
+		for grain in range(2,44,4):
+			draw_rect(Rect2(x-22+grain,98,1,87),Color("#80594a"))
+		for panel_y in [102,143]:
+			draw_rect(Rect2(x-18,panel_y,36,36),Color("#b78b70"))
+			draw_rect(Rect2(x-16,panel_y+2,32,32),Color("#68463e"))
+			draw_rect(Rect2(x-14,panel_y+4,28,28),Color("#936754"))
+		draw_rect(Rect2(x+15,137,4,10),Color("#44313a"))
+		draw_rect(Rect2(x+12,139,8,2),GOLD)
+		draw_rect(Rect2(x-20,72,40,14),Color("#342d40"))
+		draw_string(TEXT,Vector2(x-20,83),str(1701+i),HORIZONTAL_ALIGNMENT_CENTER,40,11,GOLD)
+		var lamp_x := x+47
+		draw_rect(Rect2(lamp_x-4,108,16,24),Color("#f5bb6430"))
+		draw_rect(Rect2(lamp_x,110,8,17),Color("#755044"))
+		draw_rect(Rect2(lamp_x+1,111,6,13),Color("#d5a56d"))
+		draw_rect(Rect2(lamp_x+2,112,4,10),Color("#ffe3a0"))
+		draw_rect(Rect2(lamp_x+1,124,6,2),Color("#b38760"))
+	var time := maxf(0.0,elapsed-corridor_start)
+	var npc_x := -35.0+time*65.0
+	if npc_x<1120:
+		var y := 260+sin(time*15.0)*1.5
 		draw_rect(Rect2(npc_x-13,y-3,26,5),Color("#49284466"))
-		draw_set_transform(Vector2(npc_x,y),0,Vector2(-1,1))
+		draw_set_transform(Vector2(npc_x-scroll(),y),0,Vector2(-1,1))
 		_piece(Rect2(-18,-54,36,54),Rect2(128,384,128,192),PEOPLE)
-		draw_set_transform(Vector2.ZERO)
+		draw_set_transform(Vector2(-scroll(),0))
 
 
 # Floor-standing service desk: the officer's lower body is occluded by the front.
