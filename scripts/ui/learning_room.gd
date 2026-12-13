@@ -73,10 +73,11 @@ func _build_steps() -> void:
 		elif line.get("speaker","") == "YOU":
 			you_lines.append(line)
 	if curriculum_scene_id == "S08":
-		steps.append({"type":"monologue","english":"The passenger beside you asks something in Mandarin. You have no idea what she means.","prompt":"...  An awkward pause. A bead of sweat rolls down your forehead."})
 		steps.append({"type":"dialogue","speaker":"Fellow passenger","line":npc_lines[0],"prompt":""})
-		steps.append({"type":"monologue","english":"You stare blankly. She leans in, notices your confusion and switches to English.","prompt":"...  💧"})
-		steps.append({"type":"dialogue","speaker":"Fellow passenger","english":"I was asking if you like riding this train! You can say Xǐhuan — I do.","pinyin":"Xǐhuan!","hanzi":"喜欢！","prompt":""})
+		steps.append({"type":"monologue","english":"What did she just say? You have no idea. You freeze and a bead of sweat rolls down your forehead.","prompt":"...  ...  ...  💧"})
+		steps.append({"type":"monologue","english":"She notices your silence, leans in and switches to English.","prompt":"...  💧"})
+		steps.append({"type":"dialogue","speaker":"Fellow passenger","english":"I was asking whether you like riding this train. You can answer Xǐhuan — I do.","pinyin":"Xǐhuan!","hanzi":"喜欢！","prompt":""})
+		steps.append({"type":"dialogue","speaker":"You","english":"I do! This train is so fast!","pinyin":"Xǐhuan! Zhège chē zhēn kuài!","hanzi":"喜欢！这个车真快！","prompt":""})
 	elif not npc_lines.is_empty():
 		steps.append({"type":"dialogue","speaker":str(scene_data.get("npc","")),"line":npc_lines[0],"prompt":""})
 
