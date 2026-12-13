@@ -7,9 +7,11 @@ var receipt := ""
 var target := 0
 var bike := -1
 var meal := ""
+const SHOP := "Bread and water"
 
 func open(host) -> void:
 	game = host
+	meal = game.book.file.get_value("phone","delivery","")
 	game._clear()
 	game._panel(Rect2(176,15,288,330),false)
 	game._label("SHANGHAI",Rect2(190,25,260,22),14,game.GOLD)
@@ -53,10 +55,10 @@ func _service(app: int) -> void:
 	match app:
 		0:
 			if game.art.room=="S09-curb":
-				_bill("Hotel taxi",25)
+				_bill("Hotel taxi")
 			elif game.art.room=="S09-night-street" and game.art.mounted_bike<0:
 				target = 1680 if game.art.feet.x<900 else 320
-				_bill("Taxi to store" if target==1680 else "Taxi to hotel",14)
+				_bill("Taxi to store" if target==1680 else "Taxi to hotel")
 			else:
 				_message("Book from the station taxi rank or on the hotel street.")
 		1:
@@ -67,28 +69,50 @@ func _service(app: int) -> void:
 				game._button("Eat now",Rect2(253,174,134,31),_eat,true)
 			else:
 				game._label("DELIVERY  ·  Choose a snack",Rect2(168,103,304,33),13,game.MINT)
-				game._button("Bread  ¥5",Rect2(184,162,130,36),_bill.bind("Bread",5),true)
-				game._button("Tea  ¥6",Rect2(326,162,130,36),_bill.bind("Tea",6))
+				game._button("Bread  ¥%d" % _price("Bread"),Rect2(184,162,130,36),_bill.bind("Bread"),true)
+				game._button("Tea  ¥%d" % _price("Tea"),Rect2(326,162,130,36),_bill.bind("Tea"))
 			game._back(Vector2(174,232),game._phone)
 		2:
 			if total:
 				_checkout(true)
 			else:
-				_message(receipt if receipt else "No pending payments. Start an order in Food, Taxi or Bike hire.")
+				_receipts()
 		3:
 			bike = game.art.nearby_bike()
 			if game.art.room!="S09-night-street" or bike<0:
 				_message("Stand beside a mint bike on the hotel street to unlock it.")
 			else:
-				_bill("Bike hire",2)
+				_bill("Bike hire")
 
 func _eat() -> void:
 	meal = ""
+	game.book.file.set_value("phone","delivery",meal)
+	game.book.save()
 	_message("That hit the spot!")
 
-func _bill(item: String, price: int) -> void:
+func _price(item: String) -> int:
+	return int(game.book.route.phone_prices[item])
+
+func at_shop(host) -> void:
+	game = host
+	_bill(SHOP)
+
+func _receipts() -> void:
+	var recent: Array = game.book.file.get_value("phone","recent",[])
+	game._clear()
+	game._panel(Rect2(156,50,328,260),false)
+	game._label("PAY   ·   RECENT RECEIPTS",Rect2(166,67,308,23),13,game.MINT)
+	if recent.is_empty():
+		game._label("Your in-game purchases will appear here.",Rect2(191,131,258,50),13)
+	for i in recent.size():
+		game._label(recent[i],Rect2(164,102+i*27,312,24),13)
+	var spent := int(game.book.file.get_value("phone","spent",0))
+	game._label("Total paid by phone   ¥%d" % spent,Rect2(202,262,265,28),13,game.GOLD)
+	game._back(Vector2(170,265),game._phone,true)
+
+func _bill(item: String) -> void:
 	order = item
-	total = price
+	total = _price(item)
 	_checkout()
 
 func _checkout(confirm := false) -> void:
@@ -101,15 +125,28 @@ func _checkout(confirm := false) -> void:
 
 func _cancel() -> void:
 	total = 0
-	game._phone()
+	if order==SHOP:
+		game._night_paid()
+	else:
+		game._phone()
 
 func _pay() -> void:
 	if not total:
 		return
 	receipt = "Paid  ¥%d  ·  %s" % [total,order]
+	var recent: Array = game.book.file.get_value("phone","recent",[])
+	recent.push_front(receipt)
+	game.book.file.set_value("phone","recent",recent.slice(0,5))
+	game.book.file.set_value("phone","spent",total+int(game.book.file.get_value("phone","spent",0)))
+	if order in ["Bread","Tea"]:
+		meal = order+" delivered  ·  Open Food"
+		game.book.file.set_value("phone","delivery",meal)
+	game.book.save()
 	total = 0
 	Sound.play("right")
 	match order:
+		SHOP:
+			game._note("PAY",receipt,game._night_shop_exit)
 		"Bike hire":
 			game.art.mounted_bike = bike
 			game._return_to_place()
@@ -121,7 +158,6 @@ func _pay() -> void:
 			game._clear()
 			game.fade.cross(_arrive)
 		_:
-			meal = order+" delivered  ·  Open Food"
 			_message(meal)
 
 func _arrive() -> void:

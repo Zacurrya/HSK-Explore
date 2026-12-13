@@ -2399,7 +2399,12 @@ func _night_bread_price() -> void:
 
 
 func _night_paid() -> void:
-	_note("","You pay ten yuan and take your bread and water.",_night_shop_exit)
+	_clear()
+	_panel(Rect2(147,199,346,136))
+	_label("CHECKOUT",Rect2(163,209,314,24),12,MINT)
+	_label("Bread and water   ·   ¥%d" % int(book.route.phone_prices["Bread and water"]),Rect2(160,237,320,33),15)
+	_button("Pay by phone",Rect2(176,283,138,32),phone_apps.at_shop.bind(self),true)
+	_button("Cash",Rect2(328,283,136,32),_night_shop_exit)
 
 
 func _night_shop_exit() -> void:
