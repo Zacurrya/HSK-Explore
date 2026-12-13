@@ -1357,7 +1357,7 @@ func _submit_sentence() -> void:
 		_grade(answer)
 		return
 	_clear()
-	book.grade(answer,false,current.source)
+	book.grade(answer,false,current.source,not review_active and not book_only)
 	_frame("ONE MORE LOOK","The correct order is:")
 	_ruby("".join(PackedStringArray(exercise.tiles)),Rect2(137,236,366,45),22,12)
 	_button("Continue",Rect2(222,287,196,40),callback,true)
@@ -1402,7 +1402,7 @@ func _match_translation(word: String) -> void:
 
 func _show_matches() -> void:
 	_clear()
-	book.grade(answer,false,current.source)
+	book.grade(answer,false,current.source,not review_active and not book_only)
 	_panel(Rect2(58,118,524,219))
 	_label("TRANSLATIONS",Rect2(69,128,502,24),12,MINT)
 	for index in exercise.words.size():
@@ -1468,7 +1468,7 @@ func _choices() -> void:
 func _grade(chosen: String) -> void:
 	_clear()
 	var correct := chosen==answer
-	book.grade(answer,correct,current.source)
+	book.grade(answer,correct,current.source,not review_active and not book_only)
 	if book.route.particles.has(answer):
 		var lesson: Dictionary = book.route.particles[answer]
 		_frame("THAT’S IT" if correct else "ONE MORE LOOK",lesson.rule)
@@ -1690,13 +1690,20 @@ func _take_taxi() -> void:
 	_start_rain()
 	music.volume_db = walking_music_db
 	_location_caption("The Bund")
-	var exit := _button("Look ahead",Rect2(13,313,128,35),_taxi_origin,true)
-	exit.disabled = true
-	exit.add_theme_color_override("font_disabled_color",INK)
-	await get_tree().create_timer(5.0).timeout
-	if is_instance_valid(exit):
-		exit.disabled = false
-		exit.grab_focus()
+	_chapter_complete(1,"Arrival in Shanghai",book.chapter_one_summary(),_taxi_origin.bind(true))
+
+func _chapter_complete(number: int, chapter_name: String, stats: Dictionary, next: Callable) -> void:
+	_panel(Rect2(100,187,440,150),false)
+	_label("CHAPTER %d COMPLETE" % number,Rect2(112,194,416,19),12,GOLD)
+	_label(chapter_name,Rect2(112,215,416,25),18)
+	var captions := ["Words introduced","Correct recalls","Incorrect recalls"]
+	var values := [stats.words,stats.correct,stats.incorrect]
+	for i in range(3):
+		var x := 112+139*i
+		_label(str(values[i]),Rect2(x,244,139,26),22,MINT if i!=2 else THOUGHT)
+		_label(captions[i],Rect2(x,270,139,19),11)
+	_button("Continue journey",Rect2(238,298,164,30),next,true)
+
 
 func _taxi_origin(choices := false) -> void:
 	_clear()
@@ -1903,7 +1910,7 @@ func _night_possessive() -> void:
 
 
 func _night_possessive_answer(correct: bool) -> void:
-	book.grade("的",correct,current.source)
+	book.grade("的",correct,current.source,not review_active and not book_only)
 	_clear()
 	_panel(Rect2(53,184,534,153))
 	_label("THAT’S IT" if correct else "ONE MORE LOOK",Rect2(65,190,510,20),12,MINT)
@@ -2086,6 +2093,7 @@ func _passport_origin_recall() -> void:
 
 
 func _passport_origin_answer(correct: bool) -> void:
+	book.record_chapter_answer(correct)
 	if not correct:
 		_note("","Think back to the woman in the queue.",_passport_origin_recall,"Try again")
 		return
@@ -2195,7 +2203,7 @@ func _bag_man_recall() -> void:
 
 
 func _bag_man_answer(correct: bool) -> void:
-	book.grade("吗",correct,current.source)
+	book.grade("吗",correct,current.source,not review_active and not book_only)
 	if not correct:
 		_note("ELDERLY MAN","The question particle goes at the end.",_bag_man_recall,"Try again")
 		return
