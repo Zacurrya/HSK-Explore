@@ -377,6 +377,10 @@ func _show_compound() -> void:
 		body.move_child(flashcard,2)
 		speaker.hide()
 		english.hide()
+		if step in ["日本","美国"]:
+			english.text = "Literal meaning: origin of the sun" if step == "日本" else "Literal meaning: beautiful country. 美 was chosen for its sound in America."
+			english.show()
+			body.move_child(english,flashcard.get_index()+1)
 	else:
 		var content := VBoxContainer.new()
 		content.add_theme_constant_override("separation",5)
@@ -391,7 +395,7 @@ func _show_compound() -> void:
 			body.move_child(content,english.get_index()+1)
 		elif step == "china":
 			content.add_child(PinyinLine.new("中国","zhōng guó",24,13))
-			english.text = "Middle + country = China. Country names can combine characters, though some are chosen for their sound."
+			english.text = "Middle + country = China. Chinese words often combine character meanings, though this doesn't apply to all country names. Let's look at two more examples."
 		elif step == "guess":
 			content.add_child(PinyinLine.new("上海","shàng hǎi",24,13))
 			var prompt := _label("What do you think these characters mean together in English?",12,Color.WHITE)
