@@ -1935,7 +1935,37 @@ func _turn(step: int) -> void:
 # Experimental continuation: use the same vocabulary book and first-attempt recall.
 func _night_phone() -> void:
 	current = {"source":"S10-hotel-phone"}
-	_night_dialogue("ROOM SERVICE","你饿吗？你渴吗？","nǐ è ma _ nǐ kě ma _",["你","饿","吗","渴"],_night_fridge_message)
+	_clear()
+	_panel(Rect2(53,211,534,126))
+	_label("ROOM SERVICE",Rect2(65,217,510,20),12,MINT)
+	_annotated_dialogue("你饿吗？你渴吗？",["你","饿","吗","渴"],Rect2(65,235,510,60),19,12)
+	_button("Continue",Rect2(394,299,174,30),_night_apology,true)
+
+
+func _night_apology() -> void:
+	_clear()
+	_panel(Rect2(53,184,534,153))
+	_ruby("对不起，我的中文不好。",Rect2(65,195,510,52),19,12,"duì bu qǐ _ wǒ de zhōng wén bù hǎo _")
+	_label("Sorry, my Chinese is not good.",Rect2(65,251,510,24),14)
+	_label("Sorry · my · Chinese · not · good",Rect2(65,275,510,20),12)
+	_button("Say it",Rect2(394,299,174,30),_night_explain,true)
+
+
+func _night_explain() -> void:
+	_note("ROOM SERVICE","Ah, sorry! I was asking if you're hungry or thirsty.",_night_learn_question)
+
+
+func _night_learn_question() -> void:
+	_queue_vocab(["饿","渴"],0,_night_repeat_question)
+
+
+func _night_repeat_question() -> void:
+	_clear()
+	_panel(Rect2(53,184,534,153))
+	_label("ROOM SERVICE",Rect2(65,190,510,20),12,MINT)
+	_ruby("你饿吗？你渴吗？",Rect2(65,211,510,50),19,12,"nǐ è ma _ nǐ kě ma _")
+	_label("You hungry (question)? You thirsty (question)?",Rect2(65,266,510,24),13)
+	_button("Continue",Rect2(394,299,174,30),_night_fridge_message,true)
 
 
 func _night_fridge_message() -> void:
