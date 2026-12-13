@@ -52,10 +52,11 @@ static func rain(canvas: Node2D, elapsed: float, glass := false, pane := glass_b
 		canvas.draw_line(hit,hit+Vector2(-size*.5,-size),tint)
 		canvas.draw_line(hit,hit+Vector2(size*.5,-size),tint)
 
-static func courtyard(canvas: Node2D) -> void:
+static func courtyard(canvas: Node2D, show_hotel := true) -> void:
 	canvas.draw_rect(Rect2(0,0,640,360),Color("#152338"))
 	canvas.draw_texture(preload("res://assets/art/backgrounds/hotel_walk.png"),Vector2(0,168))
-	canvas.draw_texture_rect(HOTEL,Rect2(60,-79,520,260),false)
+	if show_hotel:
+		canvas.draw_texture_rect(HOTEL,Rect2(60,-79,520,260),false)
 	for tree in TREES:
 		canvas.draw_texture(preload("res://assets/art/props/tree_grate.png"),tree-Vector2(32,16))
 
@@ -96,7 +97,7 @@ static func tree_collision(previous: Vector2, target: Vector2) -> Vector2:
 		candidate[axis] = target[axis]
 		var blocked := false
 		for tree in TREES:
-			if Rect2(tree-Vector2(11,9),Vector2(22,18)).has_point(candidate):
+			if Rect2(tree-Vector2(11,9),Vector2(22,18)).has_point(Vector2(fposmod(candidate.x,640),candidate.y)):
 				blocked = true
 		if not blocked:
 			result = candidate
