@@ -296,13 +296,13 @@ func _terminal(section: String) -> void:
 			draw_rect(Rect2(418,182,116,2),Color("#977089"))
 			person(3,2,330,212)
 			prop(18,351,212)
-			prop(9,578,177)
+			prop(9,578,127)
 		"customs":
 			_sign(35,48,"海关  /  CUSTOMS")
 			_sign(280,48,"无申报  /  NOTHING TO DECLARE   →")
 			for x in [96,244,504]:
-				prop(16,x,184)
-			person(3,0,394,184)
+				prop(16,x,134)
+			person(3,0,394,134)
 			prop(11,394,205)
 			for x in range(24,624,40):
 				draw_rect(Rect2(x,267,29,3),Color("#76d8ae"))
@@ -455,11 +455,11 @@ func _guest_room() -> void:
 	if not picked:
 		prop(19,252,250)
 	var shake := roundf(sin(elapsed*65.0)*2.0) if phone_ringing else 0.0
-	draw_texture(PHONE,Vector2(155+shake,174))
+	draw_texture(PHONE,Vector2(190+shake,124))
 	if phone_ringing and fmod(elapsed,0.6)<0.4:
 		for side in [-1,1]:
-			draw_line(Vector2(171+side*19,177),Vector2(171+side*24,172),GOLD,2)
-			draw_line(Vector2(171+side*20,184),Vector2(171+side*26,184),GOLD,2)
+			draw_line(Vector2(206+side*19,127),Vector2(206+side*24,122),GOLD,2)
+			draw_line(Vector2(206+side*20,134),Vector2(206+side*26,134),GOLD,2)
 	for i in 29:
 		var x := 80+fposmod(i*54.3,170)
 		var y := 52+fposmod(i*37.2+elapsed*82,71)
