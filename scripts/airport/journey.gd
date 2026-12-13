@@ -2288,7 +2288,11 @@ func _exit_review_cold() -> void:
 
 
 func _exit_review_thanks() -> void:
-	_note("PASSENGER","谢谢！ Now I know which tap to use.",_exit_review_depart)
+	_night_dialogue("PASSENGER","谢谢！","xiè xie _",["谢谢"],_exit_review_thanks_followup)
+
+
+func _exit_review_thanks_followup() -> void:
+	_note("PASSENGER","Now I know which tap to use.",_exit_review_depart)
 
 
 func _exit_review_depart() -> void:
