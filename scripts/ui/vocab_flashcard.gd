@@ -89,7 +89,6 @@ static func audio_button(player: AudioStreamPlayer) -> Button:
 	for state in ["normal","hover","pressed","focus","disabled"]:
 		button.add_theme_stylebox_override(state,StyleBoxEmpty.new())
 	button.custom_minimum_size = Vector2(34,26)
-	button.tooltip_text = "Replay pronunciation"
 	button.accessibility_name = "Replay pronunciation"
 	button.pressed.connect(player.play)
 	return button
