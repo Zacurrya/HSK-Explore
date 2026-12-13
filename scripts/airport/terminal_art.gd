@@ -201,6 +201,8 @@ func _draw() -> void:
 			person(3,3,review_guest.x,review_guest.y,24)
 		else:
 			person(2,review_guest_face,review_guest.x,review_guest.y)
+	if room=="S09-night-street" and night_price_guest:
+		person(2,0,960,235)
 	var ground := feet.round()
 	draw_rect(Rect2(ground.x-13,ground.y-3,26,5),Color("#39283969"))
 	if traveller:
@@ -602,6 +604,23 @@ func _ticket() -> void:
 
 
 # Reuse native floor tiles and existing raster fixtures for the shop prototype.
+var night_price_guest := false
+
+func _bread(at: Vector2) -> void:
+	draw_rect(Rect2(at+Vector2(0,3),22,12),Color("#70452d"))
+	draw_rect(Rect2(at+Vector2(2,0),18,14),Color("#c68a48"))
+	draw_rect(Rect2(at+Vector2(4,2),14,9),Color("#efbf78"))
+	for x in [5,10,15]:
+		draw_rect(Rect2(at+Vector2(x,3),2,5),Color("#fff0ba"))
+
+func _water_bottle(at: Vector2) -> void:
+	draw_rect(Rect2(at+Vector2(3,0),6,4),Color("#4487b8"))
+	draw_rect(Rect2(at+Vector2(2,4),8,4),Color("#a6d7e5"))
+	draw_rect(Rect2(at+Vector2(0,8),12,19),Color("#497f9c"))
+	draw_rect(Rect2(at+Vector2(2,9),8,16),Color("#b5e0ec"))
+	draw_rect(Rect2(at+Vector2(1,15),10,6),Color("#427db7"))
+	draw_rect(Rect2(at+Vector2(2,10),2,4),Color("#effaff"))
+
 func _convenience_store() -> void:
 	for x in range(0,640,32):
 		Tiles.paint(self,7,Vector2(x,32))
@@ -614,6 +633,16 @@ func _convenience_store() -> void:
 		prop(12,x,240)
 	for x in [72,568]:
 		prop(20,x,125)
+	# Bread shelf and chilled water display, reachable from the aisle.
+	draw_rect(Rect2(86,202,70,44),Color("#705440"))
+	for y in [207,226]:
+		for x in [90,112,134]:
+			_bread(Vector2(x,y))
+	draw_rect(Rect2(536,158,64,66),Color("#263b50"))
+	draw_rect(Rect2(540,162,56,58),Color("#7296a9"))
+	for y in [164,191]:
+		for x in [544,561,578]:
+			_water_bottle(Vector2(x,y))
 	draw_string(TEXT,Vector2(210,30),"7-ELEVEN",HORIZONTAL_ALIGNMENT_CENTER,220,18,GOLD)
 
 
