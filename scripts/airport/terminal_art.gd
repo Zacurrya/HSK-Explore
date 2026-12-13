@@ -329,18 +329,7 @@ func _terminal(section: String) -> void:
 				draw_rect(Rect2(x,267,29,3),Color("#76d8ae"))
 			prop(20,588,188)
 		"S05":
-			_sign(22,60,"行李提取  /  3")
-			draw_texture(Tiles.CAROUSEL,Vector2(160,164))
-			for i in 3:
-				if picked and i==2:
-					continue
-				var phase := fposmod(elapsed*.6+i*TAU/3,TAU)
-				prop(17+i,304+127*cos(phase),207+29*sin(phase))
-			_portal(568,"出口  /  EXIT")
-			person(3,2,469,194)
-			person(3,3,495,198,30)
-			prop(20,131,174)
-			prop(9,55,208)
+			_baggage_hall()
 		_:
 			_sign(224,45,"磁浮  /  MAGLEV")
 			prop(9,121,181)
@@ -369,8 +358,10 @@ func _baggage_hall() -> void:
 			var phase := fposmod(elapsed*.6+j*TAU/3+i,TAU)
 			prop(17+((j if i==2 else j+i)%3),center.x+105*cos(phase),center.y+25*sin(phase))
 		person(1,i%4,center.x+104,center.y+69,32)
-		if i==2:
+		if i==2 or i==3:
 			person(3,2,center.x-95,center.y+68)
+		if i==3:
+			person(3,3,center.x-65,center.y+68,24)
 	_sign(25,603,"问讯处 / INFORMATION  ←")
 	_sign(400,603,"出口 / EXIT  →")
 	_sign(224,655,"NEW YORK   •   BELT 3")
