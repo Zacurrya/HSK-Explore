@@ -1362,7 +1362,7 @@ func _submit_sentence() -> void:
 		return
 	_clear()
 	book.grade(answer,false,current.source,not review_active and not book_only)
-	_frame("ONE MORE LOOK","The correct order is:")
+	_frame("REMINDER","The correct order is:")
 	_ruby("".join(PackedStringArray(exercise.tiles)),Rect2(137,236,366,45),22,12)
 	_button("Continue",Rect2(222,287,196,40),callback,true)
 
@@ -1479,7 +1479,7 @@ func _grade(chosen: String) -> void:
 	book.grade(answer,correct,current.source,not review_active and not book_only)
 	if book.route.particles.has(answer):
 		var lesson: Dictionary = book.route.particles[answer]
-		_frame("THAT’S IT" if correct else "ONE MORE LOOK",lesson.rule)
+		_frame("THAT’S IT" if correct else "REMINDER",lesson.rule)
 		_ruby(lesson.filled,Rect2(65,235,510,39),18,11,lesson.filled_reading)
 		_label(lesson.translation,Rect2(65,275,510,20),13,MINT)
 		_button("Continue",Rect2(400,296,166,33),callback,true)
@@ -1489,12 +1489,14 @@ func _grade(chosen: String) -> void:
 		callback.call()
 		_success(remembered)
 		return
-	var message := "Read it aloud. This word will return in a minute."
-	if not chosen.is_empty():
-		message = "%s means %s. Say this one again." % [chosen,book.words[chosen][1]]
-	_frame("ONE MORE LOOK",message)
-	_word(answer)
-	_button("Continue",Rect2(222,292,196,40),callback,true)
+	_panel(Rect2(116,151,408,186))
+	_label("REMINDER",Rect2(126,157,388,20),12,MINT)
+	_label("Spend some time practising this word.",Rect2(126,180,388,26),14)
+	_ruby(answer,Rect2(156,210,328,53),29,15,book.words[answer][0])
+	_label(book.words[answer][1],Rect2(136,266,368,25),14,MINT)
+	_listen(answer,Rect2(474,224,34,26),true)
+	_button("Continue",Rect2(400,299,112,30),callback,true)
+ 
 
 func _success(word: String) -> void:
 	Sound.play("right")
@@ -1958,7 +1960,7 @@ func _night_possessive_answer(correct: bool) -> void:
 	book.grade("的",correct,current.source,not review_active and not book_only)
 	_clear()
 	_panel(Rect2(53,184,534,153))
-	_label("THAT’S IT" if correct else "ONE MORE LOOK",Rect2(65,190,510,20),12,MINT)
+	_label("THAT’S IT" if correct else "REMINDER",Rect2(65,190,510,20),12,MINT)
 	_ruby("你的冰箱",Rect2(65,215,510,45),19,12,"nǐ de bīng xiāng")
 	_label("Your fridge — the particle connects owner and possession.",Rect2(65,263,510,25),13)
 	_button("Continue",Rect2(394,298,174,30),_night_fridge,true)
