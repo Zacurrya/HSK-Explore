@@ -492,6 +492,9 @@ func _location_bar(location: String) -> void:
 	phone.name = "Phone"
 	phone.icon = preload("res://assets/art/ui/phone_icon.png")
 	phone.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	phone.expand_icon = true
+	phone.focus_mode = Control.FOCUS_NONE
+	phone.z_index = 10
 	phone.tooltip_text = "Open phone"
 
 func _location_caption(location: String) -> void:
@@ -533,7 +536,12 @@ func _phone_practice() -> void:
 
 func _return_to_place() -> void:
 	if stop == book.route.stops.size():
-		if art.room=="hotel_room":
+		if art.room=="hotel_room" and current.get("source","")=="S10-hotel-phone" and current.has("objective"):
+			_hud()
+			art.marker = 171 if art.phone_ringing else 0
+			art.marker_y = 220
+			art.story_npc = false
+		elif art.room=="hotel_room":
 			_settle_in()
 		else:
 			_hotel()
@@ -674,7 +682,7 @@ func _process(delta: float) -> void:
 				ui.get_node("Objective").text = "Follow the green channel to arrivals" if next.x<3840 else current.objective
 	art.feet = next
 	_update_interaction()
-	if get_viewport().gui_get_focus_owner() != null:
+	if direction != Vector2.ZERO and get_viewport().gui_get_focus_owner() != null:
 		get_viewport().gui_get_focus_owner().release_focus()
 
 func _enter_corridor() -> void:
@@ -1753,8 +1761,8 @@ func _night_go_recall() -> void:
 func _night_shop_arrival() -> void:
 	_clear()
 	await fade.cross(func():
-		art.room = "S09-hotel"
-		art.feet = Vector2(320,250)
+		art.room = "convenience_store"
+		art.feet = Vector2(320,300)
 	)
 	current = {"source":"S13-convenience-store"}
 	_note("7-ELEVEN","The shop is still open. You examine the shelves.",_queue_vocab.bind(["面包","吃","买","要"],0,_night_shop_order))
