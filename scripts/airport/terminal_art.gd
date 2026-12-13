@@ -216,7 +216,7 @@ func _draw() -> void:
 		var item: Dictionary = encounters[index]
 		if item.section=="S09-metro" or airport():
 			var x := float(item.x)+zone(item.section)*640
-			if absf(x-feet.x)<380:
+			if (Vector2(x,item.y).distance_to(feet)<100 if room=="S05" else absf(x-feet.x)<380):
 				_bubble(Vector2(x,item.y-58),item.type,index==active_encounter)
 
 func _objective(at: Vector2) -> void:
@@ -365,8 +365,13 @@ func _baggage_hall() -> void:
 		if i==3:
 			person(3,3,center.x-65,center.y+68,24)
 	_sign(25,603,"问讯处 / INFORMATION  ←")
-	_sign(400,603,"出口 / EXIT  →")
+	_sign(282,5,"海关 / CUSTOMS")
+	draw_rect(Rect2(298,24,44,20),Color("#405c7d"))
+	draw_rect(Rect2(319,24,2,20),NIGHT)
 	_sign(224,655,"NEW YORK   •   BELT 3")
+	for item in encounters:
+		if item.section=="S05":
+			person(1,0,item.x,item.y)
 
 func _sign(x: int,y: int,message: String, size := 10) -> void:
 	var font := TEXT
