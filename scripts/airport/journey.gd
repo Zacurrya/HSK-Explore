@@ -1704,16 +1704,22 @@ func _night_have_recall() -> void:
 
 func _night_possessive() -> void:
 	_clear()
-	_panel(Rect2(53,210,534,126))
-	_label("YOUR TURN",Rect2(65,215,510,20),12,MINT)
-	_label("Complete 'your fridge': 你 ___ 冰箱",Rect2(65,240,510,34),17)
-	_button("的",Rect2(120,282,175,38),_night_possessive_answer.bind(true))
-	_button("吗",Rect2(345,282,175,38),_night_possessive_answer.bind(false))
+	_panel(Rect2(53,184,534,153))
+	_label("YOUR TURN",Rect2(65,190,510,20),12,MINT)
+	_label("Complete 'your fridge'",Rect2(65,211,510,23),15)
+	_ruby("你＿冰箱",Rect2(65,236,510,43),19,12,"nǐ _ bīng xiāng")
+	_word_button("的",Rect2(120,283,175,43),_night_possessive_answer.bind(true),false,"","de")
+	_word_button("吗",Rect2(345,283,175,43),_night_possessive_answer.bind(false),false,"","ma")
 
 
 func _night_possessive_answer(correct: bool) -> void:
 	book.grade("的",correct,current.source)
-	_note("THAT’S IT" if correct else "ONE MORE LOOK","你的冰箱 — your fridge. 的 connects the owner and the thing owned.",_night_fridge)
+	_clear()
+	_panel(Rect2(53,184,534,153))
+	_label("THAT’S IT" if correct else "ONE MORE LOOK",Rect2(65,190,510,20),12,MINT)
+	_ruby("你的冰箱",Rect2(65,215,510,45),19,12,"nǐ de bīng xiāng")
+	_label("Your fridge — the particle connects owner and possession.",Rect2(65,263,510,25),13)
+	_button("Continue",Rect2(394,298,174,30),_night_fridge,true)
 
 
 func _night_fridge() -> void:
