@@ -166,6 +166,10 @@ func _draw() -> void:
 		else:
 			_terminal(room)
 	draw_set_transform(Vector2(-offset,-vertical_scroll()))
+	# Continuous customs guidance in world coordinates, across the arrivals seam.
+	if airport() and room not in ["S03","S05"]:
+		for x in range(zone("customs")*640+24,zone("S07")*640+640,40):
+			draw_rect(Rect2(x,267,29,3),Color("#76d8ae"))
 	if room=="maglev_cabin":
 		return
 	var in_hall := room=="S02-water" and offset>=640
@@ -325,8 +329,6 @@ func _terminal(section: String) -> void:
 				prop(16,x,134)
 			person(3,0,394,188)
 			_customs_counter(Vector2(394,188))
-			for x in range(24,624,40):
-				draw_rect(Rect2(x,267,29,3),Color("#76d8ae"))
 			prop(20,588,188)
 		"S05":
 			_baggage_hall()
