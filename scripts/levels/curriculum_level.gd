@@ -75,7 +75,12 @@ func _draw() -> void:
 		draw_rect(Rect2(286, 2, 70, 22), Color("#182337"))
 		draw_string(ThemeDB.fallback_font, Vector2(296, 19), "EXIT", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#ffe4a4"))
 		"S04":
+			# Separate lower-floor terminal reached by escalator.
 			draw_rect(Rect2(0, 0, 640, 220), Color("#46566a"))
+			for x in [174, 372]:
+				draw_rect(Rect2(x, 8, 94, 100), Color("#253349"))
+				for tread in range(0, 86, 12):
+					draw_rect(Rect2(x + 10, 13 + tread, 74, 4), Color("#91a4b0"))
 			draw_rect(Rect2(82, 124, 476, 78), Color("#27364c"))
 			draw_rect(Rect2(96, 136, 448, 58), Color("#b89c79"))
 			draw_rect(Rect2(128, 66, 160, 54), Color("#65839b"))
@@ -108,6 +113,21 @@ func _draw() -> void:
 			draw_string(ThemeDB.fallback_font, Vector2(470, 61), "300 km/h", HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color("#9fe1c7"))
 		"S09":
 			draw_rect(Rect2(0, 0, 640, 220), Color("#28344b"))
+			# Existing-geometry hotel surroundings; no new picture assets needed.
+			draw_rect(Rect2(0, 198, 640, 66), Color("#69717a"))
+			for paving_x in range(0, 640, 42):
+				draw_rect(Rect2(paving_x, 198, 2, 66), Color("#849197"))
+			draw_rect(Rect2(0, 264, 640, 28), Color("#45664c"))
+			for tree_x in [48, 566]:
+				draw_rect(Rect2(tree_x, 186, 9, 74), Color("#6a4c3d"))
+				draw_rect(Rect2(tree_x - 17, 153, 42, 48), Color("#487057"))
+				draw_rect(Rect2(tree_x - 9, 142, 27, 35), Color("#608463"))
+			draw_rect(Rect2(246, 48, 152, 148), Color("#d0b28c"))
+			draw_rect(Rect2(262, 70, 120, 108), Color("#354f62"))
+			for hotel_x in [274, 320, 366]:
+				for hotel_y in [84, 120]:
+					draw_rect(Rect2(hotel_x, hotel_y, 23, 22), Color("#f3d69c"))
+			draw_string(ThemeDB.fallback_font, Vector2(288, 66), "HOTEL", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#28354a"))
 			for x in range(28, 640, 96):
 				draw_rect(Rect2(x, 44, 58, 112), Color("#44546b"))
 			draw_rect(Rect2(0, 262, 640, 98), Color("#3c414c"))
