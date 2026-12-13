@@ -34,3 +34,8 @@ Follow the world-art rules in [models.md](models.md).
 - Keep raster textures at native scale with nearest filtering. Render live text independently at display resolution. Use the bundled Simplified Chinese font for lessons, signs, Hanzi and pinyin. Verify new glyphs and review tone marks, long lines and button bounds at 640×360 and 1920×1080.
 
 Keep narration, spoken lines, individual vocabulary, grammar notes, example sentences and recall prompts on separate cards. For overheard speech, use authored word boundaries and only gloss words the traveller has learned. Avoid introducing advanced pronunciation rules in beginner dialogue. Use the shared aligned body, clothing, eye and hair layers for presets and custom travellers. Reuse walking_passenger.gd with a sprite sheet, speed and route for ambient pedestrian traffic.
+
+## HSK 1 pronunciation visibility
+
+- In dialogue and contextual exercises, show tone-marked pinyin above learned vocabulary and `?` above each character of an unintroduced word. Keep punctuation unannotated. Use authored word boundaries and the player's vocabulary records, not individual character familiarity. Never reveal an unknown compound merely because its characters are known.
+- Reveal full pinyin and English meaning on the shared standalone vocabulary flashcard; after introduction, restore pinyin in dialogue. Keep pinyin visible in ordinary HSK 1 recall and answer choices for learned words. Do not reveal unknown vocabulary through English dialogue translations.
