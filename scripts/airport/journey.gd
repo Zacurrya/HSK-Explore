@@ -51,6 +51,9 @@ var destination := Vector2.ZERO
 var action: Button
 var encounter_index := -1
 var side_quiz := false
+var completed_blue_encounters: Dictionary = {}
+var active_blue_key := ""
+var dismissed_encounter_x := -1000.0
 var exercise: Dictionary
 var exercise_selection: Array
 var tile_focus: Button
@@ -780,6 +783,10 @@ func _update_interaction() -> void:
 			var item: Dictionary = art.encounters[index]
 			var x: float = Art.zone(item.section)*640+item.x
 			var distance := absf(art.feet.x-x)
+			if absf(art.feet.x-dismissed_encounter_x)>=55:
+				dismissed_encounter_x = -1000.0
+			if is_equal_approx(x,dismissed_encounter_x):
+				continue
 			if distance < 43 and distance < closest:
 				closest = distance
 				encounter_index = index
@@ -789,15 +796,21 @@ func _update_interaction() -> void:
 	action.text = "A" if not Input.get_connected_joypads().is_empty() else "E"
 
 func _chat(item: Dictionary) -> void:
+	active_blue_key = "%s:%s" % [item.section,item.x]
+	dismissed_encounter_x = Art.zone(item.section)*640+item.x
 	_clear()
 	_panel(Rect2(108,235,424,100))
 	_label(item.speaker,Rect2(118,240,404,18),11,MINT)
 	_label(item.text,Rect2(123,258,394,38),12)
-	if item.has("review"):
-		_button("Practise",Rect2(334,299,103,28),_recall.bind(item.review,item.prompt,_hud))
-	elif item.type == "blue":
+	if item.type == "blue" and completed_blue_encounters.has(active_blue_key):
+		_button("Continue",Rect2(334,299,103,28),_hud,true)
+	elif item.has("review"):
+		_button("Practise",Rect2(334,299,103,28),_recall.bind(item.review,item.prompt,_finish_side_word if item.type=="blue" else _hud))
+	elif item.type == "blue" and item.has("word"):
 		_button("Learn optional word",Rect2(278,299,158,28),_side_word.bind(item),true)
-	_back(Vector2(120,301),_hud,item.type!="blue")
+	else:
+		_button("Continue",Rect2(334,299,103,28),_hud,true)
+	_back(Vector2(120,301),_hud,false)
 
 func _side_word(item: Dictionary) -> void:
 	side_quiz = true
@@ -1170,6 +1183,7 @@ func _begin_practice(word: String, prompt: String) -> void:
 			_translation_match()
 
 func _finish_side_word() -> void:
+	completed_blue_encounters[active_blue_key] = true
 	side_quiz = false
 	_hud()
 
