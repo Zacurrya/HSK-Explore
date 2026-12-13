@@ -517,7 +517,9 @@ func _enter() -> void:
 		art.face = 1
 	if current.source == "S06-exit":
 		art.picked = true
-		current.x = 3128
+		current.x = int(art.feet.x)
+		_start_exit_review()
+		return
 	if current.source == "S09-metro":
 		_music("rain")
 	if current.source == "S09-hotel":
@@ -733,9 +735,6 @@ func _process(delta: float) -> void:
 		return
 	if current.source=="S02" and not passport_stop_started and art.feet.x >= 245:
 		_start_passport_stop()
-		return
-	if current.source=="S06-exit" and not exit_review_started and art.feet.distance_to(Vector2(current.x,620))<100:
-		_start_exit_review()
 		return
 	if art.room=="S09-curb":
 		art.cab_time += delta
@@ -2449,7 +2448,7 @@ func _child_depart() -> void:
 	art.review_guest_visible = false
 	art.review_guest_child = false
 	exit_review_done = true
-	_hud()
+	await fade.cross(_airport_departure_done,0.45)
 
 
 # Contextual dialogue: only learned words receive readings and aligned glosses.
