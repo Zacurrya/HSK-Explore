@@ -20,24 +20,20 @@ var engine := AudioStreamPlayer.new()
 
 
 func _ready() -> void:
-	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	music.stream = preload("res://assets/audio/music/river_lights.wav")
 	music.pitch_scale = 0.82
 	music.volume_db = -42
 	add_child(music)
 	music.play()
-	var cabin := preload("res://assets/audio/sfx/cabin.wav").duplicate() as AudioStreamWAV
-	cabin.loop_mode = AudioStreamWAV.LOOP_FORWARD
-	cabin.loop_begin = 0
-	cabin.loop_end = int(cabin.get_length()*cabin.mix_rate)
-	engine.stream = cabin
+	engine.stream = _engine_loop()
 	engine.volume_db = -38
 	add_child(engine)
 	engine.play()
 	skyline = load(SKYLINE_PATH) as Texture2D
 	plane = Sprite2D.new()
 	var sprite := (load(PLANE_PATH) as Texture2D).get_image()
-	sprite.resize(252,168,Image.INTERPOLATE_LANCZOS)
+	sprite.resize(252,168,Image.INTERPOLATE_NEAREST)
 	plane.texture = ImageTexture.create_from_image(sprite)
 	plane.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	plane.scale = PLANE_SCALE
@@ -128,3 +124,33 @@ func _button_style(background: Color = Color("#14223db0")) -> StyleBoxFlat:
 	style.set_border_width_all(1)
 	style.set_corner_radius_all(0)
 	return style
+
+# Seamless, low-pass filtered turbine and airflow ambience, without cabin chimes.
+func _engine_loop() -> AudioStreamWAV:
+	var rate := 22050
+	var frames := rate * 4
+	var data := PackedByteArray()
+	data.resize(frames * 2)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 741
+	var noise := PackedFloat32Array()
+	noise.resize(frames)
+	for i in frames:
+		noise[i] = rng.randf_range(-1.0,1.0)
+	var low := 0.0
+	var mid := 0.0
+	for i in range(-rate,frames):
+		var n := noise[posmod(i,frames)]
+		low = lerpf(low,n,0.018)
+		mid = lerpf(mid,n,0.12)
+		if i >= 0:
+			var t := float(i)/rate
+			var sample := low*1.8 + mid*0.28 + sin(TAU*55.0*t)*0.07 + sin(TAU*110.0*t)*0.025
+			data.encode_s16(i*2,int(clampf(sample,-1.0,1.0)*26000))
+	var stream := AudioStreamWAV.new()
+	stream.format = AudioStreamWAV.FORMAT_16_BITS
+	stream.mix_rate = rate
+	stream.data = data
+	stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	stream.loop_end = frames
+	return stream
