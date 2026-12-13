@@ -54,9 +54,7 @@ func airport() -> bool:
 	return not room.begins_with("S09") and room not in ["maglev_cabin","maglev_link","maglev_platform","hotel_lobby","hotel_room","hotel_corridor","convenience_store"]
 
 func limit() -> float:
-	if room=="link_walk":
-		return 1898
-	if room=="S09-night-street":
+	if room in ["link_walk","S09-night-street"]:
 		return 1898
 	if room=="hotel_corridor":
 		return 1066
@@ -185,12 +183,14 @@ func _draw() -> void:
 		elif room=="S09-night-street":
 			for i in range(3):
 				draw_set_transform(Vector2(i*640-offset,-vertical_scroll()))
-				RainyArrival.courtyard(self,i==0)
-				RainyArrival.trees(self,feet.y,false)
+				RainyArrival.courtyard(self,i==0,i)
+				RainyArrival.trees(self,feet.y,false,i)
 			draw_set_transform(Vector2(-offset,-vertical_scroll()))
 
-			_sign(1680,145,"7-ELEVEN")
-			draw_rect(Rect2(1700,169,80,48),Color("#40586b"))
+			for i in 8:
+				_sign(640+160*i+32,80,["面馆  NOODLES","花店  FLOWERS","咖啡  COFFEE","书店  BOOKS","茶  TEA","面包  BAKERY","7-ELEVEN","药店  PHARMACY"][i])
+			for i in 5:
+				_piece(Rect2(650+i*197,145,40,60),Rect2(0,0,64,96),traffic.skins[i+3])
 		elif room=="S09-hotel":
 			RainyArrival.courtyard(self)
 			RainyArrival.trees(self,feet.y,false)
@@ -237,7 +237,7 @@ func _draw() -> void:
 	if room=="S09-night-street":
 		for i in range(3):
 			draw_set_transform(Vector2(i*640-offset,-vertical_scroll()))
-			RainyArrival.trees(self,feet.y,true)
+			RainyArrival.trees(self,feet.y,true,i)
 		draw_set_transform(Vector2.ZERO)
 		RainyArrival.rain(self,elapsed)
 		draw_set_transform(Vector2(-offset,-vertical_scroll()))

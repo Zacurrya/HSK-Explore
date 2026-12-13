@@ -662,7 +662,7 @@ func _near() -> bool:
 	if current.get("source","") in ["S12-night-lobby","S12-night-home-lift"]:
 		return art.feet.distance_to(Vector2(320,300))<35 or art.feet.distance_to(Vector2(550,240))<35
 	if current.get("source","") in ["S12-night-street","S12-night-home"]:
-		return art.feet.distance_to(Vector2(320,215))<35 or art.feet.distance_to(Vector2(1740,240))<35
+		return art.feet.distance_to(Vector2(320,215))<35 or art.feet.distance_to(Vector2(1680,240))<35
 	if current.get("source","").begins_with("S12-night"):
 		return art.feet.distance_to(Vector2(current.x,current.get("y",230)))<35
 	if current.source=="S02":
@@ -2298,7 +2298,7 @@ func _night_leave_hotel() -> void:
 		art.room = "S09-night-street"
 		art.feet = Vector2(360,240)
 		_start_rain()
-		_night_walk("S12-night-street","SHANGHAI • NIGHT","Walk to 7-Eleven",1740,240)
+		_night_walk("S12-night-street","SHANGHAI • NIGHT","Walk to 7-Eleven",1680,240)
 	)
 
 
@@ -2357,7 +2357,7 @@ func _night_return() -> void:
 	_clear()
 	await fade.cross(func():
 		art.room = "S09-night-street"
-		art.feet = Vector2(1740,240)
+		art.feet = Vector2(1680,240)
 		_start_rain()
 		if is_instance_valid(rain_audio):
 			rain_audio.play()

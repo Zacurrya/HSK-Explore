@@ -47,8 +47,8 @@ func _service(app: int) -> void:
 			if game.art.room=="S09-curb":
 				_bill("Hotel taxi",25)
 			elif game.art.room=="S09-night-street" and game.art.mounted_bike<0:
-				target = 1740 if game.art.feet.x<900 else 320
-				_bill("Taxi to store" if target==1740 else "Taxi to hotel",14)
+				target = 1680 if game.art.feet.x<900 else 320
+				_bill("Taxi to store" if target==1680 else "Taxi to hotel",14)
 			else:
 				_message("Book from the station taxi rank or on the hotel street.")
 		1:

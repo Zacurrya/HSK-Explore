@@ -66,7 +66,7 @@ func _run() -> void:
 	assert(game.stop==2 and game.art.room=="S03")
 	game.art.room="S09-night-street"
 	game.art.feet=Vector2(440,300)
-	game._night_walk("S12-night-street","SHANGHAI","Walk to the store",1740,240)
+	game._night_walk("S12-night-street","SHANGHAI","Walk to the store",1680,240)
 	apps.launch(3)
 	game._typed("zixingche")
 	apps._pay()
@@ -77,7 +77,7 @@ func _run() -> void:
 	game._typed("dache")
 	apps._pay()
 	await create_timer(.8).timeout
-	assert(game.art.feet.x==1740 and game.art.mounted_bike==-1)
+	assert(game.art.feet.x==1680 and game.art.mounted_bike==-1)
 	await snap("store")
 	current_scene.queue_free()
 	await create_timer(1.6).timeout
