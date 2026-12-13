@@ -2026,11 +2026,25 @@ func _bag_man_apology() -> void:
 
 
 func _bag_man_words() -> void:
-	_queue_vocab(["那","是","你","的","包","吗"],0,_bag_man_explain)
+	_queue_vocab(["那","是","你","的","包"],0,_bag_man_context)
+
+
+func _bag_man_context() -> void:
+	_clear()
+	_panel(Rect2(53,190,534,147))
+	_label("ELDERLY MAN",Rect2(65,196,510,20),12,MINT)
+	var reading := "nà shì nǐ de bāo "+("ma" if book.records.has("吗") else "?")+" _"
+	_ruby("那是你的包吗？",Rect2(65,220,510,45),19,12,reading)
+	_label("I was asking if that's your bag. Notice the extra character at the end?",Rect2(65,267,510,30),13)
+	_button("Continue",Rect2(394,300,174,28),_bag_man_particle,true)
+
+
+func _bag_man_particle() -> void:
+	_queue_vocab(["吗"],0,_bag_man_explain)
 
 
 func _bag_man_explain() -> void:
-	_note("ELDERLY MAN","I was asking if that's your bag. Put the question particle at the end to ask a yes-or-no question.",_bag_man_question.bind(true))
+	_note("ELDERLY MAN","Adding that particle to a statement turns it into a yes-or-no question.",_bag_man_question.bind(true))
 
 
 func _bag_man_recall() -> void:
