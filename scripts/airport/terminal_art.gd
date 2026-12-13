@@ -593,8 +593,10 @@ func _hotel_corridor() -> void:
 	for x in range(20):
 		for y in range(4,11):
 			Tiles.paint(self,0,Vector2(x*32,y*32))
-	draw_rect(Rect2(0,35,640,153),Color("#786477"))
-	draw_rect(Rect2(0,156,640,32),Color("#594b60"))
+	# Repeat existing hotel reception timber wall artwork.
+	var wall := preload("res://assets/art/backgrounds/hotel_reception.png")
+	for x in range(0,640,12):
+		_piece(Rect2(x,0,mini(12,640-x),184),Rect2(164,10,mini(12,640-x),126),wall)
 	draw_rect(Rect2(0,184,640,5),Color("#c49b79"))
 	draw_rect(Rect2(0,222,640,78),Color("#41465e"))
 	for x in range(0,640,16):
@@ -614,7 +616,11 @@ func _hotel_corridor() -> void:
 	var t := maxf(0.0,elapsed-corridor_start)
 	var npc_x := -35.0+t*65.0
 	if npc_x<680:
-		person(2,1,npc_x,282+sin(t*15.0)*1.5)
+		var y := 282+sin(t*15.0)*1.5
+		draw_rect(Rect2(npc_x-13,y-3,26,5),Color("#49284466"))
+		draw_set_transform(Vector2(npc_x,y),0,Vector2(-1,1))
+		_piece(Rect2(-18,-54,36,54),Rect2(128,384,128,192),PEOPLE)
+		draw_set_transform(Vector2.ZERO)
 
 
 # Floor-standing service desk: the officer's lower body is occluded by the front.
