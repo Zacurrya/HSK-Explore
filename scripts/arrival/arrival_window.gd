@@ -384,7 +384,11 @@ func _show_compound() -> void:
 		body.add_child(content)
 		body.move_child(content,1)
 		if step == "intro":
-			english.text = "Many Chinese words combine characters that carry meaning. Let's look at the two characters in China."
+			english.text = "Many Chinese words combine characters that carry meaning. Let's look at the two characters in:"
+			var word := _label("zhōng guó",16,Color("#efa65e"))
+			word.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			content.add_child(word)
+			body.move_child(content,english.get_index()+1)
 		elif step == "china":
 			content.add_child(PinyinLine.new("中国","zhōng guó",24,13))
 			english.text = "Middle + country = China. Country names can combine characters, though some are chosen for their sound."
