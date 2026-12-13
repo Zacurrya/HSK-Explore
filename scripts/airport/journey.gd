@@ -1009,13 +1009,20 @@ func _question(after_action := false) -> void:
 			var pattern: Dictionary = book.route.patterns[line[0]]
 			_panel(Rect2(88,211,464,125))
 			_annotated_dialogue(line[0],book.records.keys(),Rect2(99,218,442,70),19,12)
-			_button("Grammar",Rect2(104,294,115,30),_pattern_note.bind(pattern))
+			if line[1] != "快":
+				_button("Grammar",Rect2(104,294,115,30),_pattern_note.bind(pattern))
 		else:
 			_panel(Rect2(53,241,534,96))
 			_label(line[0],Rect2(65,246,510,48),14)
 		if line[1] == "快":
 			_listen("真快",Rect2(255,294,34,26),true)
-		_button("Learn word",Rect2(386,294,148,30),_teach.bind(line[1],line[2]),true)
+		if line[1] == "快":
+			_button("Continue",Rect2(386,294,148,30),_mandatory_pattern.bind(book.route.patterns[line[0]],line[1],line[2]),true)
+		else:
+			_button("Learn word",Rect2(386,294,148,30),_teach.bind(line[1],line[2]),true)
+
+func _mandatory_pattern(pattern: Dictionary, word: String, prompt: String) -> void:
+	_note(pattern.literal,pattern.rule,_teach.bind(word,prompt),"Continue")
 
 func _pattern_note(pattern: Dictionary) -> void:
 	_note(pattern.literal,pattern.rule,_question.bind(true),"Back")
