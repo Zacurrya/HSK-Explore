@@ -2219,6 +2219,35 @@ func _bag_water_question() -> void:
 
 
 func _bag_water_reply() -> void:
+	_clear()
+	_panel(Rect2(103,245,434,92))
+	_label("Say: This is my water bottle.",Rect2(112,250,416,28),14)
+	var field := LineEdit.new()
+	field.placeholder_text = "Type pinyin or Hanzi"
+	field.position = Vector2(117,286)
+	field.size = Vector2(298,34)
+	field.max_length = 80
+	field.add_theme_font_size_override("font_size",14)
+	field.text_submitted.connect(_bag_water_typed)
+	ui.add_child(field)
+	field.grab_focus()
+	_button("Need a hint?",Rect2(419,286,107,34),_bag_water_hint)
+
+
+func _bag_water_typed(value: String) -> void:
+	var typed := value.strip_edges().to_lower().replace(" ","").replace("。","").replace(".","")
+	if typed.is_empty():
+		return
+	for group in ["aāáǎà","eēéěè","iīíǐì","oōóǒò","uūúǔù","üǖǘǚǜ"]:
+		for accent in group:
+			typed = typed.replace(accent,group[0])
+	if typed == "这是我的水瓶" or typed == "zheshiwodeshuiping":
+		_bag_man_recall()
+	else:
+		_note("","Not quite. Try again, or use the hint to build the sentence.",_bag_water_reply,"Try again")
+
+
+func _bag_water_hint() -> void:
 	_bag_response_order("This is my water bottle.",["这","是","我","的","水瓶"],"水瓶",_bag_man_recall)
 
 
