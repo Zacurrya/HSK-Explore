@@ -656,6 +656,10 @@ func _process(delta: float) -> void:
 	if art.room=="S09-curb":
 		next.y = minf(next.y,276)
 	next = art.traffic.resolve(art.feet,next,current.source=="S03")
+	if art.room=="hotel_room":
+		next = _hotel_bed_collision(art.feet,next)
+		if next.distance_to(art.feet)<0.01 and destination != Vector2.ZERO:
+			destination = Vector2.ZERO
 	if art.airport():
 		if current.source=="S02":
 			next.x = minf(next.x,557)
@@ -1859,3 +1863,16 @@ func _night_dialogue(speaker: String, sentence: String, reading: String, words: 
 		_button("Learn words",Rect2(394,299,174,30),_queue_vocab.bind(words,0,_night_dialogue.bind(speaker,sentence,reading,words,next,true)),true)
 	else:
 		_button("Continue",Rect2(394,299,174,30),next,true)
+
+
+# Feet-based collision, with axis separation so the player can slide along the bed.
+func _hotel_bed_collision(previous: Vector2, target: Vector2) -> Vector2:
+	var bed := Rect2(322,100,222,190).grow(8)
+	var result := previous
+	var horizontal := Vector2(target.x,previous.y)
+	if not bed.has_point(horizontal):
+		result.x = target.x
+	var vertical := Vector2(result.x,target.y)
+	if not bed.has_point(vertical):
+		result.y = target.y
+	return result
