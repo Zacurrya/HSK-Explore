@@ -831,6 +831,9 @@ func _process(delta: float) -> void:
 				else:
 					next = art.feet
 	art.feet = next
+	if current.source=="S12-night-price-guest" and art.feet.x <= 1000:
+		_night_price_guest()
+		return
 	if current.source=="S06-exit" and not exit_review_started and art.feet.distance_to(Vector2(2880,45))<28:
 		_start_exit_review()
 		return
@@ -2150,6 +2153,7 @@ func _night_walk(source: String, location: String, objective: String, x: int, y:
 func _night_walk_hud() -> void:
 	_hud()
 	art.marker_y = current.y
+	art.night_price_guest = current.source=="S12-night-price-guest"
 	art.story_npc = false
 	art.encounters = []
 
@@ -2174,6 +2178,22 @@ func _night_walk_interact() -> void:
 			_night_dialogue("RECEPTIONIST","你去哪儿？","nǐ qù nǎ er _",["你","去","哪儿"],_night_hunger_recall)
 		"S12-night-street":
 			_night_shop_arrival()
+		"S12-night-bread":
+			_night_walk("S12-night-water","7-ELEVEN","Collect water from the fridge",568,230)
+		"S12-night-water":
+			_night_walk("S12-night-cashier","7-ELEVEN","Go to the cashier",320,213)
+		"S12-night-cashier":
+			_queue_vocab(["面包","吃","买","要"],0,_night_shop_order)
+		"S12-night-shop-exit":
+			_night_return()
+		"S12-night-price-guest":
+			_night_price_guest()
+		"S12-night-home":
+			_night_home_lobby()
+		"S12-night-home-lift":
+			_night_home_corridor()
+		"S12-night-home-room":
+			_night_home_room()
 
 
 func _night_hunger_recall() -> void:
@@ -2204,17 +2224,26 @@ func _night_shop_arrival() -> void:
 	await fade.cross(func():
 		art.room = "convenience_store"
 		art.feet = Vector2(320,300)
+		if is_instance_valid(rain_audio):
+			rain_audio.stop()
+		_night_walk("S12-night-bread","7-ELEVEN","Collect bread from the shelf",120,270)
 	)
-	current = {"source":"S13-convenience-store"}
-	_note("7-ELEVEN","The shop is still open. You examine the shelves.",_queue_vocab.bind(["面包","吃","买","要"],0,_night_shop_order))
 
 
 func _night_shop_order() -> void:
-	_recall("买","You want to buy bread. Recall the verb 'buy'.",_night_shop_request)
+	_recall("买","Recall the verb 'buy'.",_night_shop_request)
 
 
 func _night_shop_request() -> void:
-	_recall("面包","The cashier waits. What is the Chinese word for bread?",_night_shop_price)
+	_recall("面包","Recall the word for bread.",_night_shop_water)
+
+
+func _night_shop_water() -> void:
+	_recall("水","Recall the word for water.",_night_shop_sentence)
+
+
+func _night_shop_sentence() -> void:
+	_taxi_sentence("Say: I want bread and water.","我要面包和水。","wǒ yào miàn bāo hé shuǐ _",_night_shop_price)
 
 
 func _night_shop_price() -> void:
@@ -2226,18 +2255,76 @@ func _night_price_recall() -> void:
 
 
 func _night_finish() -> void:
-	_night_dialogue("CASHIER","五块。","wǔ kuài _",["五","块"],_night_return)
+	_night_dialogue("CASHIER","水五块。","shuǐ wǔ kuài _",["水","五","块"],_night_bread_price)
+
+
+func _night_bread_price() -> void:
+	_note("CASHIER","The bread is five yuan too. Ten yuan altogether.",_night_paid)
+
+
+func _night_paid() -> void:
+	_note("","You pay ten yuan and take your bread and water.",_night_shop_exit)
+
+
+func _night_shop_exit() -> void:
+	_night_walk("S12-night-shop-exit","7-ELEVEN","Walk back to the hotel",320,307)
 
 
 func _night_return() -> void:
 	_clear()
 	await fade.cross(func():
+		art.room = "S09-night-street"
+		art.feet = Vector2(1740,240)
+		_start_rain()
+		if is_instance_valid(rain_audio):
+			rain_audio.play()
+		_night_walk("S12-night-price-guest","SHANGHAI • NIGHT","Walk back to the hotel",960,240)
+	)
+
+
+func _night_price_guest() -> void:
+	_night_dialogue("PASSERBY","水多少钱？","shuǐ duō shao qián _",["水","多少","钱"],_night_price_guest_answer)
+
+
+func _night_price_guest_answer() -> void:
+	_taxi_sentence("Reply: Five yuan.","五块。","wǔ kuài _",_night_price_guest_done)
+
+
+func _night_price_guest_done() -> void:
+	_note("PASSERBY","谢谢！",_night_continue_home)
+
+
+func _night_continue_home() -> void:
+	_night_walk("S12-night-home","SHANGHAI • NIGHT","Walk back to the hotel",320,215)
+
+
+func _night_home_lobby() -> void:
+	_clear()
+	await fade.cross(func():
+		_set_lobby()
+		art.feet = Vector2(320,300)
+		_night_walk("S12-night-home-lift","HOTEL RECEPTION","Walk to the lift",550,240)
+	)
+
+
+func _night_home_corridor() -> void:
+	_clear()
+	await fade.cross(func():
+		art.room = "hotel_corridor"
+		art.feet = Vector2(30,240)
+		_night_walk("S12-night-home-room","HOTEL • FLOOR 17","Return to room 1708",1032,218)
+	)
+
+
+func _night_home_room() -> void:
+	_clear()
+	await fade.cross(func():
 		art.room = "hotel_room"
-		art.feet = Vector2(228,253)
+		art.feet = Vector2(45,230)
 	)
 	book.file.set_value("book","first_night_complete",true)
 	book.save()
-	_note("HOTEL","Back in your room, you enjoy your snack. Tomorrow is another day.",_settle_in,"Return to room")
+	_note("HOTEL","Back in your room, you enjoy your bread and water. Tomorrow is another day.",_hotel_free_walk)
 
 
 # Leave arrivals directly, without an intermediate cinematic card.
