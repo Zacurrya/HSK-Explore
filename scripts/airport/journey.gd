@@ -315,6 +315,24 @@ func _refresh_preview() -> void:
 
 func _inspection() -> void:
 	_clear()
+	_panel(Rect2(53,211,534,126))
+	_label("PASSPORT OFFICER → WOMAN IN FRONT",Rect2(65,217,510,18),12,MINT)
+	_ruby("你是哪国人？",Rect2(65,238,510,42),19,12,"nǐ shì nǎ guó rén _")
+	_label("Where are you from?",Rect2(65,281,300,24),14)
+	_button("Listen to her reply",Rect2(369,299,199,30),_queue_reply,true)
+
+
+func _queue_reply() -> void:
+	_clear()
+	_panel(Rect2(53,211,534,126))
+	_label("WOMAN IN FRONT",Rect2(65,217,510,18),12,MINT)
+	_ruby("我是法国人。",Rect2(65,238,510,42),19,12,"wǒ shì fǎ guó rén _")
+	_label("I'm from France. (Literally: I am a French person.)",Rect2(65,280,510,24),13)
+	_button("My turn",Rect2(409,299,160,30),_inspect_own_passport,true)
+
+
+func _inspect_own_passport() -> void:
+	_clear()
 	inspecting = true
 	var queue := create_tween()
 	queue.tween_property(art.traffic,"queue_progress",1.0,.6)
@@ -1460,7 +1478,7 @@ func _taxi_origin(choices := false) -> void:
 	_label("TAXI DRIVER",Rect2(66,223,508,18),12,MINT)
 	_ruby(line[0],Rect2(66,243,508,42),19,12,book.understood(["你","是","哪","国","人","？"]).reading)
 	if not choices:
-		_button("…",Rect2(220,292,200,34),_taxi_confused,true)
+		_button("Recall the question",Rect2(220,292,200,34),_taxi_origin.bind(true),true)
 		return
 	var first := randi_range(2,3)
 	for i in 2:
@@ -1481,7 +1499,7 @@ func _taxi_lesson() -> void:
 func _taxi_answer(correct: bool) -> void:
 	_clear()
 	var line: Array = book.route.taxi.origin
-	_frame("TAXI DRIVER",("That’s right. " if correct else "Nǎ guó means “which country”. ") + line[2])
+	_frame("TAXI DRIVER",("That’s right! You heard this at passport control. " if correct else "Remember the woman at passport control? ") + line[2])
 	_literal(book.route.taxi.literal,231)
 	_ruby(line[0],Rect2(66,251,508,36),16,10,line[1])
 	_button("Continue",Rect2(256,287,128,33),_taxi_name,true)
