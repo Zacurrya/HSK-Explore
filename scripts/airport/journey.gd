@@ -808,9 +808,9 @@ func _interact() -> void:
 
 func _pick_bag(retry := false) -> void:
 	_clear()
-	_frame(current.room, "Your tag has a yellow stripe. Look again." if retry else "Your luggage tag is yellow. Which bag is yours?")
+	_frame(current.room, "My suitcase is yellow. Look again." if retry else "My suitcase is yellow. Which bag is mine?")
 	for i in range(3):
-		var handler := _question if i==2 else _pick_bag.bind(true)
+		var handler := _collected_yellow_bag if i==2 else _pick_bag.bind(true)
 		var button := _button("",Rect2(118+i*141,239,122,83),handler,i==0)
 		button.icon = Art.Tiles.icon(17+i)
 		button.expand_icon = true
@@ -883,6 +883,8 @@ func _question(after_action := false) -> void:
 		_panel(Rect2(100,247,440,88))
 		_label(book.route.arrival_steps[action_key],Rect2(112,254,416,30),13)
 		_button("Continue",Rect2(416,295,112,30),_question.bind(true),true)
+	elif current.source=="S05" and line[1]=="particle" and line[2]=="吗":
+		_next()
 	elif line[1] == "particle":
 		_beat(line[0],_teach.bind(line[2],""),"Learn word")
 	elif line[1] == "service":
@@ -1988,3 +1990,55 @@ func _passport_origin_answer(correct: bool) -> void:
 		_note("","Think back to the woman in the queue.",_passport_origin_recall,"Try again")
 		return
 	_note("","I tell the officer where I'm from. He checks my passport.",_leave_desk,"Continue")
+
+
+func _collected_yellow_bag() -> void:
+	art.picked = true
+	_bag_man_question(false)
+
+
+func _bag_man_question(reviewed: bool) -> void:
+	_clear()
+	_panel(Rect2(53,211,534,126))
+	_label("ELDERLY MAN",Rect2(65,217,510,20),12,MINT)
+	var tokens := ["那","是","你","的","包","吗"]
+	var readings := ["nà","shì","nǐ","de","bāo","ma"]
+	for i in tokens.size():
+		if not book.records.has(tokens[i]):
+			readings[i] = "?"
+	_ruby("那是你的包吗？",Rect2(65,241,510,45),19,12," ".join(readings)+" _")
+	_button("Continue",Rect2(394,299,174,30),_bag_man_recall if reviewed else _bag_man_hesitate,true)
+
+
+func _bag_man_hesitate() -> void:
+	_note("","I glance at my suitcase. I recognise some words, but I'm not sure what he means.",_bag_man_apology)
+
+
+func _bag_man_apology() -> void:
+	_note("ELDERLY MAN","Oh, sorry! You're still learning Chinese, aren't you? Let me explain.",_bag_man_words)
+
+
+func _bag_man_words() -> void:
+	_queue_vocab(["那","是","你","的","包","吗"],0,_bag_man_explain)
+
+
+func _bag_man_explain() -> void:
+	_note("ELDERLY MAN","I was asking if that's your bag. Put the question particle at the end to ask a yes-or-no question.",_bag_man_question.bind(true))
+
+
+func _bag_man_recall() -> void:
+	_clear()
+	_panel(Rect2(88,190,464,147))
+	_label("YOUR TURN",Rect2(98,196,444,18),12,MINT)
+	_ruby("那是你的包＿？",Rect2(98,218,444,43),19,12,"nà shì nǐ de bāo _ _")
+	_label("Which particle makes this a yes-or-no question?",Rect2(98,263,444,21),13)
+	_word_button("吗",Rect2(185,286,120,40),_bag_man_answer.bind(true),false,"","ma")
+	_word_button("的",Rect2(335,286,120,40),_bag_man_answer.bind(false),false,"","de")
+
+
+func _bag_man_answer(correct: bool) -> void:
+	book.grade("吗",correct,current.source)
+	if not correct:
+		_note("ELDERLY MAN","The question particle goes at the end.",_bag_man_recall,"Try again")
+		return
+	_note("","I nod and take hold of my suitcase. He smiles.",_question)
