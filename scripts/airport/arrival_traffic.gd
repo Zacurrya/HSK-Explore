@@ -19,16 +19,17 @@ func populate(room: String) -> void:
 	if skins.is_empty():
 		for i in 3:
 			skins.append(Traveller.sheet(i,[]))
-		skins.append(Traveller.sheet(3,[2,2,1,4]))
+		for look in [[2,2,1,4,1],[1,0,2,1,2],[3,3,0,0,3],[0,4,1,2,4],[2,0,2,3,1]]:
+			skins.append(Traveller.sheet(3,look))
 	if room=="terminal":
 		for i in 8:
 			var y: int = [227,301,255,235][i%4]
 			var slow := y>280
-			var npc := Passenger.new(skins[i%4],79 if slow else 117,[Vector2(608,y),Vector2(1950,y)],Vector2(283,313) if slow else Vector2(214,264))
+			var npc := Passenger.new(skins[i%skins.size()],79 if slow else 117,[Vector2(608,y),Vector2(1950,y)],Vector2(283,313) if slow else Vector2(214,264))
 			npc.feet.x = 694+128*i
 			people.append(npc)
 	elif room=="maglev_link":
-		people.append(Passenger.new(skins[1],69,[Vector2(-40,243),Vector2(546,243),Vector2(546,174)]))
+		people.append(Passenger.new(skins[5],69,[Vector2(-40,243),Vector2(546,243),Vector2(546,174)]))
 		people[0].feet.x = 363
 		people.append(Passenger.new(skins[3],55,[Vector2(690,292),Vector2(-35,292)]))
 		people[1].feet.x = 132
@@ -36,7 +37,7 @@ func populate(room: String) -> void:
 		var door := 425 if room=="maglev_platform" else 548
 		people.append(Passenger.new(skins[2],63,[Vector2(-38,251),Vector2(door,251),Vector2(door,178)]))
 		people[0].feet.x = 200
-		people.append(Passenger.new(skins[0],78,[Vector2(705,299),Vector2(-40,299)]))
+		people.append(Passenger.new(skins[6],78,[Vector2(705,299),Vector2(-40,299)]))
 
 func advance(delta: float, player: Vector2) -> void:
 	time += delta

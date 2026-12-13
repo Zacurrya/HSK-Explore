@@ -1,4 +1,5 @@
 extends Node2D
+const PixelUI := preload("res://scripts/ui/pixel_ui.gd")
 
 @export var starting_stop := 0
 
@@ -22,7 +23,7 @@ const COLORS := [
 	[],
 	["Black","Chestnut","Copper","Blond","Silver","Violet"]
 ]
-const OPTIONS := [Traveller.SKINS, Traveller.EYES, Traveller.STYLES, Traveller.HAIR]
+const OPTIONS := [Traveller.SKINS, Traveller.EYES, Traveller.STYLES, Traveller.HAIR, Traveller.SHIRTS]
 var draft: Array = book.look.duplicate()
 var draft_name: String = book.player_name
 var selected := 0
@@ -139,14 +140,7 @@ func _panel(rect: Rect2, readable := true) -> void:
 	var panel := Panel.new()
 	panel.position = rect.position
 	panel.size = rect.size
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color("#132039fa")
-	if rect.size.x < 640:
-		style.set_corner_radius_all(9)
-		style.set_border_width_all(1)
-		style.border_color = Color("#7188a4")
-		style.shadow_color = Color("#07122465")
-		style.shadow_size = 5
+	var style := PixelUI.card()
 	panel.add_theme_stylebox_override("panel",style)
 	ui.add_child(panel)
 	if readable:
@@ -178,15 +172,13 @@ func _button(value: String, rect: Rect2, handler: Callable, focus := false) -> B
 	button.position = rect.position
 	button.add_theme_font_size_override("font_size",12 if rect.size.y<33 else 14)
 	for state in ["normal","hover","pressed","focus"]:
-		var style := StyleBoxFlat.new()
-		style.bg_color = Color("#283e60") if state=="normal" else Color("#405c7d")
+		var fill := Color("#283e60") if state=="normal" else Color("#405c7d")
 		if focus and rect.size.y <= 45:
-			style.bg_color = GOLD if state=="normal" else Color("#ffe1ab")
+			fill = GOLD if state=="normal" else Color("#ffe1ab")
 			for color in ["font_color","font_hover_color","font_focus_color","font_pressed_color"]:
 				button.add_theme_color_override(color, INK)
-		style.border_color = GOLD if state == "focus" else Color("#627699")
-		style.set_border_width_all(2 if state == "focus" else 1)
-		style.set_corner_radius_all(6)
+		var edge := GOLD if state=="focus" else Color("#627699")
+		var style := PixelUI.frame(fill,edge,4,2 if state=="focus" else 1)
 		button.add_theme_stylebox_override(state,style)
 	button.size = rect.size
 	button.pressed.connect(handler)
@@ -280,9 +272,9 @@ func _edit(index: int) -> void:
 	ui.add_child(name_input)
 	name_input.size = Vector2(164,23)
 	if index==3:
-		for i in 4:
-			var y := 91+i*36
-			_label(["Skin","Eyes","Hair style","Hair colour"][i],Rect2(325,y,71,29),11,INK)
+		for i in OPTIONS.size():
+			var y := 87+i*30
+			_label(["Skin","Eyes","Hair style","Hair colour","Shirt style"][i],Rect2(325,y,71,29),11,INK)
 			Passport.style_button(_button("‹",Rect2(399,y+2,26,25),_cycle.bind(i,-1)))
 			Passport.style_button(_button("›",Rect2(518,y+2,26,25),_cycle.bind(i,1)))
 			var value := Label.new()
@@ -309,9 +301,9 @@ func _cycle(slot: int, amount: int) -> void:
 func _refresh_preview() -> void:
 	passport.identity(Traveller.sheet(selected,draft),"")
 	if selected==3:
-		for i in 4:
+		for i in OPTIONS.size():
 			var label := ui.get_node("Option"+str(i)) as Label
-			label.text = OPTIONS[i][draft[i]] if i==2 else COLORS[i][draft[i]]
+			label.text = OPTIONS[i][draft[i]] if i in [2,4] else COLORS[i][draft[i]]
 
 func _inspection() -> void:
 	_clear()
@@ -408,7 +400,9 @@ func _hud() -> void:
 	music.volume_db = walking_music_db
 	art.marker = current.x
 	art.marker_y = 193.0
-	if current.source=="S02-water":
+	if current.source=="S02":
+		art.marker_y = 190
+	elif current.source=="S02-water":
 		art.marker_y = 169
 	elif current.source=="S09-metro" and not at_platform:
 		art.marker_y = 168
@@ -421,7 +415,7 @@ func _hud() -> void:
 		if maglev_phase==MaglevPhase.TICKET:
 			art.marker_y = 147
 	art.encounters = [] if art.room=="S03" else book.route.get("encounters",[])
-	art.story_npc = current.source in ["S02","S03","S04","S06"] or in_lobby or (current.source=="S08" and maglev_phase==MaglevPhase.ATTENDANT)
+	art.story_npc = current.source in ["S03","S04","S06"] or in_lobby or (current.source=="S08" and maglev_phase==MaglevPhase.ATTENDANT)
 	if art.cleared:
 		art.story_npc = false
 		art.marker_y = 177
@@ -509,6 +503,8 @@ func _menu() -> void:
 	get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn")
 
 func _near() -> bool:
+	if current.source=="S02":
+		return false
 	if art.room=="S09-curb":
 		return art.cab_time>=4.1 and art.feet.distance_to(Vector2(current.x,252))<53
 	if art.cleared:
@@ -606,7 +602,10 @@ func _process(delta: float) -> void:
 	next = art.traffic.resolve(art.feet,next,current.source=="S03")
 	if art.airport():
 		if current.source=="S02":
-			next.x = minf(next.x,557)
+			if next.x>=current.x-34:
+				art.feet = Vector2(current.x-34,next.y)
+				_meet_attendant()
+				return
 		elif current.source=="S02-water":
 			if art.feet.x<640 and next.x>=544:
 				fade.cross(_enter_corridor)
@@ -632,6 +631,18 @@ func _process(delta: float) -> void:
 	_update_interaction()
 	if get_viewport().gui_get_focus_owner() != null:
 		get_viewport().gui_get_focus_owner().release_focus()
+
+func _meet_attendant() -> void:
+	_clear()
+	art.face = 2
+	var target := art.feet - Vector2(19,32)
+	var approach := create_tween()
+	art.attendant_walking = true
+	approach.tween_property(art,"attendant_feet",target,art.attendant_feet.distance_to(target)/85.0)
+	await approach.finished
+	art.attendant_walking = false
+	Sound.play("page")
+	_question()
 
 func _enter_corridor() -> void:
 	art.feet = Vector2(670,244)
@@ -722,11 +733,7 @@ func _fare(retry := false) -> void:
 func _note(title: String, text: String, then: Callable, caption := "Continue", tint := PAPER) -> void:
 	_clear()
 	var panel := PanelContainer.new()
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color("#132039fa")
-	style.border_color = Color("#7188a4")
-	style.set_corner_radius_all(7)
-	style.set_border_width_all(1)
+	var style := PixelUI.card()
 	for side in [SIDE_LEFT,SIDE_TOP,SIDE_RIGHT,SIDE_BOTTOM]:
 		style.set_content_margin(side,8)
 	panel.add_theme_stylebox_override("panel",style)
@@ -889,11 +896,7 @@ func _teach(word: String, prompt: String) -> void:
 	book.learn(word)
 	var panel := PanelContainer.new()
 	panel.position.y = 80
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color("#132039fa")
-	style.border_color = Color("#7c90af")
-	style.set_border_width_all(1)
-	style.set_corner_radius_all(9)
+	var style := PixelUI.card()
 	for side in [SIDE_LEFT,SIDE_TOP,SIDE_RIGHT,SIDE_BOTTOM]:
 		style.set_content_margin(side,16 if side in [SIDE_LEFT,SIDE_RIGHT] else 10)
 	panel.add_theme_stylebox_override("panel",style)
@@ -910,7 +913,9 @@ func _teach(word: String, prompt: String) -> void:
 	var proceed := Button.new()
 	var particle: bool = book.route.particles.has(word)
 	proceed.text = "Grammar" if particle else "Try it"
-	proceed.custom_minimum_size.y = 31
+	PixelUI.primary(proceed)
+	proceed.custom_minimum_size = Vector2(80,24)
+	proceed.size_flags_horizontal = Control.SIZE_SHRINK_END
 	proceed.pressed.connect(_particle.bind(word) if particle else _begin_practice.bind(word,prompt))
 	stack.add_child(proceed)
 	proceed.grab_focus()
@@ -1055,8 +1060,7 @@ func _sentence_order() -> void:
 		if tile.is_empty():
 			slot = _button("",rect,func(): pass)
 			slot.focus_mode = Control.FOCUS_NONE
-			var style := slot.get_theme_stylebox("normal") as StyleBoxFlat
-			style.bg_color = Color("#0b162c")
+			slot.add_theme_stylebox_override("normal",PixelUI.frame(Color("#0b162c"),Color("#627699"),4))
 		else:
 			slot = _word_button(tile,rect,_place_tile.bind("",i))
 		slot.name = "Slot"+str(i)
@@ -1256,9 +1260,7 @@ func _success(word: String) -> void:
 	if is_instance_valid(feedback):
 		feedback.queue_free()
 	feedback = PanelContainer.new()
-	var style := StyleBoxFlat.new()
-	style.bg_color = MINT
-	style.set_corner_radius_all(6)
+	var style := PixelUI.frame(MINT,MINT,5)
 	for side in [SIDE_TOP,SIDE_BOTTOM,SIDE_LEFT,SIDE_RIGHT]:
 		style.set_content_margin(side,5 if side in [SIDE_TOP,SIDE_BOTTOM] else 10)
 	feedback.add_theme_stylebox_override("panel",style)
@@ -1572,7 +1574,7 @@ func _book() -> void:
 	var due := book.due()
 	var pages := maxi(1,ceili(words.size()/5.0))
 	_panel(Rect2(37,31,566,298),false)
-	_label("WORD BOOK     /     %d seen     ·     %d due     /     %d of %d" % [words.size(),due.size(),page+1,pages],Rect2(45,42,550,23),15,GOLD)
+	_label("PRACTICE     /     %d seen     ·     %d due     /     %d of %d" % [words.size(),due.size(),page+1,pages],Rect2(45,42,550,23),15,GOLD)
 	for i in range(page*5,mini(page*5+5,words.size())):
 		var w: String = words[i]
 		var data: Array = book.words[w]

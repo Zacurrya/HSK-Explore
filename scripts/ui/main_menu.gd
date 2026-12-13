@@ -6,6 +6,7 @@ const PIXEL := preload("res://assets/art/ui/fonts/pixelify_sans.ttf")
 const GOLD := Color("#ffd189")
 const INK := Color("#14223d")
 var book := preload("res://scripts/airport/word_book.gd").new()
+var panorama := TextureRect.new()
 var menu := Control.new()
 var music := AudioStreamPlayer.new()
 var clock := Label.new()
@@ -15,7 +16,17 @@ var opening := false
 
 func _ready() -> void:
 	get_window().content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
-	get_window().set_use_oversampling(true)
+	get_window().set_use_oversampling(false)
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	panorama.texture = SKY
+	panorama.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	panorama.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	panorama.show_behind_parent = true
+	var sky := ShaderMaterial.new()
+	sky.shader = preload("res://scripts/ui/shanghai_menu.gdshader")
+	sky.set_shader_parameter("clouds",preload("res://assets/art/backgrounds/shanghai_clouds.png"))
+	panorama.material = sky
+	add_child(panorama)
 	add_child(menu)
 	clock.size = Vector2(86,28)
 	clock.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -24,7 +35,6 @@ func _ready() -> void:
 	clock.add_theme_color_override("font_outline_color",INK)
 	clock.add_theme_constant_override("outline_size",5)
 	clock.tooltip_text = "Shanghai local time"
-	clock.add_theme_font_override("font",preload("res://assets/art/ui/fonts/pixelify_sans.ttf"))
 	add_child(clock)
 	var timer := Timer.new()
 	timer.wait_time = 1.0
@@ -46,12 +56,13 @@ func _ready() -> void:
 		_button("Replay opening",191,_start.bind(false))
 	else:
 		_button("Begin journey",175,_start.bind(false),true)
-	words = _button("Word book",225 if saved >= 0 else 209,_review)
+	words = _button("Practice",225 if saved >= 0 else 209,_review)
 	_update_words()
 	sound_button = _button("",259 if saved >= 0 else 243,_toggle)
 	_sound_label()
 
 func _center() -> void:
+	panorama.size = get_viewport_rect().size
 	menu.position = ((get_viewport_rect().size-Vector2(640,360))/2).floor()
 	clock.position = Vector2(get_viewport_rect().size.x-106,14)
 	queue_redraw()
@@ -62,7 +73,6 @@ func _update_clock() -> void:
 
 func _draw() -> void:
 	var size := get_viewport_rect().size
-	draw_texture_rect(SKY,Rect2(Vector2.ZERO,size),false)
 	for i in range(80):
 		var shade := INK
 		shade.a = clampf(1.08-(i*size.x/80-menu.position.x)/334,0,.96)
@@ -72,9 +82,8 @@ func _draw() -> void:
 	draw_set_transform(menu.position)
 	_wordmark("HSK",Vector2(38,72),58,Color("#fff3d7"))
 	_wordmark("EXPLORE",Vector2(39,111),39,GOLD)
-	draw_texture_rect(preload("res://assets/art/ui/menu_flight.png"),Rect2(151,28,80,48),false)
 	draw_rect(Rect2(40,130,24,2),GOLD)
-	draw_string(preload("res://assets/art/ui/fonts/noto_sc.otf"),Vector2(72,136),"上海    /    SHANGHAI",HORIZONTAL_ALIGNMENT_LEFT,-1,13,GOLD)
+	draw_string(ThemeDB.fallback_font,Vector2(72,136),"上海   /   SHANGHAI",HORIZONTAL_ALIGNMENT_LEFT,-1,13,GOLD)
 
 
 func _wordmark(title: String, at: Vector2, size: int, color: Color) -> void:
@@ -87,7 +96,6 @@ func _button(title: String, y: int, handler: Callable, primary := false) -> Butt
 	b.position = Vector2(40,y)
 	b.size = Vector2(162,27)
 	b.text = title
-	b.add_theme_font_override("font",PIXEL)
 	b.add_theme_font_size_override("font_size",12)
 	b.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	for state in ["normal","hover","pressed","focus","disabled"]:
@@ -110,7 +118,7 @@ func _button(title: String, y: int, handler: Callable, primary := false) -> Butt
 
 func _update_words() -> void:
 	words.disabled = book.records.is_empty()
-	words.text = "Word book   ·   %d due" % book.due().size() if not words.disabled else "Word book   ·   Empty"
+	words.text = "Practice   ·   %d due" % book.due().size() if not words.disabled else "Practice"
 
 func _toggle() -> void:
 	Sound.toggle()

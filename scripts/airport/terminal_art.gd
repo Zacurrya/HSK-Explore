@@ -59,6 +59,8 @@ func scroll() -> float:
 		return clampf(roundf(feet.x)-275,1920,(ROOMS.size()-1)*640)
 	return 0
 
+var attendant_feet := Vector2(476,173)
+var attendant_walking := false
 var moving := false
 var elapsed := 0.0
 var marker := 0.0
@@ -228,6 +230,9 @@ func _portal(x: int, label: String) -> void:
 
 func _apron(moving: bool) -> void:
 	draw_texture_rect(preload("res://assets/art/backgrounds/apron_evening.png"),Rect2(0,0,640,160),false)
+	# Same 640-pixel skyline strip behind each window bay, in world space.
+	draw_texture_rect(preload("res://assets/art/backgrounds/airport_skyline.png"),Rect2(0,29,640,72),false)
+	draw_texture_rect(preload("res://assets/art/backgrounds/apron_towers.png"),Rect2(0,0,640,160),false)
 	var x := roundf(fposmod(elapsed*34,802))-158 if moving else 84.0
 	var jet := preload("res://assets/art/vehicles/apron_jet.png")
 	# Clip passing aircraft to the window, including at the room seams.
@@ -235,15 +240,29 @@ func _apron(moving: bool) -> void:
 	var width := minf(152-left,640-x-left)
 	if width>0:
 		_piece(Rect2(x+left,75,width,63),Rect2(left*2,0,width*2,126),jet)
+	draw_texture_rect(preload("res://assets/art/backgrounds/apron_lights.png"),Rect2(0,0,640,160),false)
 	draw_texture_rect(preload("res://assets/art/backgrounds/apron_frame.png"),Rect2(0,0,640,160),false)
+
+func _gate_attendant() -> void:
+	var at := attendant_feet.round()
+	if not attendant_walking:
+		person(3,1,at.x,at.y)
+		return
+	# The attendant faces down the aisle. Alternate the two shoes under her skirt.
+	var stride := roundf(sin(elapsed*16)*2)
+	draw_rect(Rect2(at.x-13,at.y-3,26,5),Color("#49284466"))
+	_piece(Rect2(at.x-18,at.y-54-absf(stride)*.5,36,44),Rect2(128,576,128,156),PEOPLE)
+	for leg in 2:
+		var lift := maxf(0,stride if leg==0 else -stride)
+		_piece(Rect2(at.x-18+leg*18,at.y-11,18,11-lift),Rect2(128+leg*64,729,64,39),PEOPLE)
 
 func _terminal(section: String) -> void:
 	var metro := section in ["S09-metro","S09-exit"]
 	if section in ["S02","corridor"]:
 		_apron(section=="corridor")
 		if section=="corridor":
-			_sign(50,41,"入境  /  IMMIGRATION    →")
-			_sign(430,41,"饮水  /  WATER    →")
+			_sign(50,41,"到达  /  ARRIVALS    →")
+			_sign(394,41,"边防检查  /  IMMIGRATION    →")
 			return
 	else:
 		_bay({"customs":1,"S02-water":4,"S03":1,"S05":2,"S07":3}.get(section,5))
@@ -265,20 +284,18 @@ func _terminal(section: String) -> void:
 			_sign(21,39,"到达  /  ARRIVALS")
 			prop(9,62,181)
 			prop(24,213,181)
-			person(3,1,154,194)
 			_portal(560,"到达  /  ARRIVALS")
 			prop(21,427,165)
 			person(3,2,393,204)
 			person(3,3,447,199,30)
+			_gate_attendant()
 
 		"S02-water":
 			prop(10,519,190)
-			draw_texture(preload("res://assets/art/props/restrooms.png"),Vector2(538,75))
-			_sign(543,83,"洗手间 / WC")
+			draw_texture_rect(preload("res://assets/art/props/restrooms.png"),Rect2(538,75,96,112),false)
 			prop(9,354,166)
 			prop(22,183,109)
-			_sign(408,87,"饮水  /  WATER")
-			_sign(437,39,"边检  /  PASSPORTS  →")
+			_sign(437,39,"边防检查  /  IMMIGRATION  →")
 		"S03":
 			_sign(50,55,"行李提取 / BAGGAGE    →")
 			_sign(418,55,"问讯  /  INFORMATION")
@@ -374,7 +391,7 @@ func _cabin() -> void:
 	# Seated torsos are occluded by the armrests. Keep the chosen outfit.
 	if cabin_sheets.is_empty():
 		cabin_sheets = [Traveller.sheet(0,[]), Traveller.sheet(1,[]), Traveller.sheet(2,[]),
-			Traveller.sheet(3,[1,0,2,4]), Traveller.sheet(3,[1,0,1,1])]
+			Traveller.sheet(3,[1,0,2,4,1]), Traveller.sheet(3,[1,0,1,1,3])]
 	_seated(42,3,2)
 	_seated(202,3,3)
 	_seated(282,-1,3)
@@ -475,13 +492,16 @@ func _immigration() -> void:
 		for i in 3:
 			if j==7 and i==2:
 				continue
-			person((i+j*2)%3,2,390+i*69+(j%2)*3,225+j*39+5*i,34)
+			var at := Vector2(390+i*69+(j%2)*3,225+j*39+5*i)
+			var outfit := traffic.skins[(i*3+j*5)%traffic.skins.size()]
+			draw_rect(Rect2(at.x-12,at.y-3,24,5),Color("#49284466"))
+			_piece(Rect2(at.x-17,at.y-51,34,51),Rect2(128,0,64,96),outfit)
 	if traffic.queue_progress<1:
 		person(1,3,176+85*traffic.queue_progress,221-44*traffic.queue_progress)
 
 func _descent() -> void:
 	draw_texture(preload("res://assets/art/backgrounds/baggage_level.png"),Vector2.ZERO)
-	_sign(9,4,"边检  /  PASSPORTS")
+	_sign(9,4,"边防检查  /  IMMIGRATION")
 	_sign(487,143,"行李提取  /  BAGS  →")
 	var x := roundf(feet.x)
 	var y := 112+clampf(roundf((x-156)*.5),0,152)

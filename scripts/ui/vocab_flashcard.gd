@@ -1,4 +1,5 @@
 extends VBoxContainer
+const PixelUI := preload("res://scripts/ui/pixel_ui.gd")
 ## Shared, one-word presentation for vocabulary introductions.
 const PEOPLE := preload("res://assets/art/characters/pudong_people.png")
 const Tiles := preload("res://scripts/airport/terminal_tiles.gd")
@@ -67,8 +68,17 @@ func _add_pronunciation(word: String, word_row: HBoxContainer) -> void:
 	pronunciation.stream = clip
 	pronunciation.volume_db = -1.0
 	add_child(pronunciation)
-	word_row.add_child(audio_button(pronunciation))
+	add_speaker(word_row,pronunciation)
 	ready.connect(pronunciation.play,CONNECT_ONE_SHOT)
+
+static func add_speaker(row: HBoxContainer, player: AudioStreamPlayer) -> Button:
+	var speaker := audio_button(player)
+	var balance := Control.new()
+	balance.custom_minimum_size.x = speaker.custom_minimum_size.x
+	row.add_child(balance)
+	row.move_child(balance,0)
+	row.add_child(speaker)
+	return speaker
 
 static func audio_button(player: AudioStreamPlayer) -> Button:
 	var button := Button.new()
@@ -77,15 +87,11 @@ static func audio_button(player: AudioStreamPlayer) -> Button:
 	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	for state in ["normal","hover","pressed","focus"]:
-		var style := StyleBoxFlat.new()
-		style.bg_color = Color("#25465d") if state=="normal" else Color("#416889")
-		style.border_color = Color("#83c6c9") if state=="normal" else Color("#ffd189")
-		style.set_border_width_all(1)
-		style.set_corner_radius_all(5)
-		button.add_theme_stylebox_override(state,style)
+		button.add_theme_stylebox_override(state,StyleBoxEmpty.new())
+	button.add_theme_color_override("icon_hover_color",Color("#ffe0a6"))
+	button.add_theme_color_override("icon_focus_color",Color("#91e6dd"))
 	button.custom_minimum_size = Vector2(34,26)
-	button.tooltip_text = "Replay pronunciation"
-	button.accessibility_name = "Replay pronunciation"
+	PixelUI.replay_hint(button)
 	button.pressed.connect(player.play)
 	return button
 

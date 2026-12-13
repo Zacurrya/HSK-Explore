@@ -3,6 +3,8 @@ extends RefCounted
 const PRESETS := [[1,0,0,0],[1,0,1,1],[4,0,2,0]]
 const BODY_LAYER := preload("res://assets/art/characters/custom_body.png")
 const TOPS := preload("res://assets/art/characters/tops.png")
+const SHIRT_SHEET := preload("res://assets/art/characters/shirt_styles.png")
+const SHIRTS := ["Jacket","Stripes","Varsity","Hoodie","Flannel"]
 const TROUSERS := preload("res://assets/art/characters/trousers.png")
 const SHOES := preload("res://assets/art/characters/shoes.png")
 const EYE_LAYER := preload("res://assets/art/characters/custom_eyes.png")
@@ -25,7 +27,12 @@ static func sheet(preset: int, custom: Array, top: Texture2D = TOPS, trousers: T
 	# Headless rendering may return the cached image. Keep the base immutable
 	# across wardrobe changes, including when switching back to shorter hair.
 	var body := BODY_LAYER.get_image().duplicate() as Image
-	var clothes := top.get_image().duplicate() as Image
+	var shirt := clampi(look[4],0,SHIRTS.size()-1) if look.size()>4 and top==TOPS else 0
+	var clothes: Image
+	if shirt>0:
+		clothes = SHIRT_SHEET.get_image().get_region(Rect2i(0,(shirt-1)*384,256,384))
+	else:
+		clothes = top.get_image().duplicate()
 	if preset in [1,2]:
 		for y in clothes.get_height():
 			for x in clothes.get_width():

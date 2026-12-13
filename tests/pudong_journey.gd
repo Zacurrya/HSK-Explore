@@ -40,6 +40,10 @@ func _run() -> void:
 	var wardrobe := Traveller.sheet(3,[1,0,0,0]).get_image()
 	var original := wardrobe.get_data()
 	Traveller.sheet(3,[4,1,1,2])
+	for shirt in range(1,Traveller.SHIRTS.size()):
+		var dressed := Traveller.sheet(3,[1,0,0,0,shirt]).get_image()
+		assert(dressed.get_data()!=original)
+		assert(dressed.get_region(Rect2i(0,0,256,53)).get_data()==wardrobe.get_region(Rect2i(0,0,256,53)).get_data())
 	var different_hair := Traveller.sheet(3,[1,0,2,3]).get_image()
 	assert(Traveller.sheet(3,[1,0,0,0]).get_image().get_data()==original)
 	for phase in 4:
@@ -65,7 +69,7 @@ func _run() -> void:
 	assert(Tiles.CAROUSEL.get_image().get_pixel(0,0).a==0)
 	change_scene_to_file("res://scenes/ui/main_menu.tscn")
 	await scene_changed
-	assert(current_scene.words.disabled)
+	assert(current_scene.words.disabled and current_scene.words.text=="Practice")
 	current_scene._toggle()
 	assert(AudioServer.is_bus_mute(0))
 	current_scene._toggle()
@@ -97,6 +101,9 @@ func _run() -> void:
 			await process_frame
 			var listen := _find_button(current_scene.flashcard,"Pronunciation")
 			assert(listen and listen.is_visible_in_tree() and listen.icon)
+			assert(listen.get_theme_stylebox("normal") is StyleBoxEmpty)
+			var word_line := listen.get_parent().get_child(1) as Control
+			assert(absf(word_line.get_global_rect().get_center().x-current_scene.card.get_global_rect().get_center().x)<=1)
 			assert(current_scene.card.get_global_rect().encloses(listen.get_global_rect()))
 			assert(current_scene.card.get_global_rect().end.y <= root.get_visible_rect().end.y)
 	current_scene.back.pressed.emit()
@@ -126,7 +133,7 @@ func _run() -> void:
 	_press("Start journey")
 	assert(not game.walking)
 	if custom:
-		for slot in 4:
+		for slot in 5:
 			game._cycle(slot,1)
 	game.name_input.text = "Lin"
 	_press("Start journey")
@@ -194,8 +201,14 @@ func _run() -> void:
 			game._process(1.0/60)
 			if game.art.feet.distance_to(game.destination)<7:
 				break
-		assert(game._near(),str([index,game.art.feet,game.destination]))
-		_key(KEY_E)
+		if index==0:
+			assert(game.art.attendant_walking and not game.walking)
+			await create_timer(1.2).timeout
+			assert(not game.art.attendant_walking)
+			assert(game.art.attendant_feet.distance_to(game.art.feet)<40)
+		else:
+			assert(game._near(),str([index,game.art.feet,game.destination]))
+			_key(KEY_E)
 		if index==2:
 			await create_timer(1.55).timeout
 			_press("Continue")
@@ -387,7 +400,7 @@ func _run() -> void:
 	var saved = preload("res://scripts/airport/word_book.gd").new()
 	assert(saved.player_name == "Lin")
 	if custom:
-		assert(saved.look==[2,1,1,1])
+		assert(saved.look==[2,1,1,1,1])
 	assert(saved.records.has("二") and saved.records.size()==21 and saved.avatar==expected)
 	assert(saved.records["水"].hits==2 and saved.records["水"].places.size()==2)
 	assert(saved.records["水"].due>Time.get_unix_time_from_system())
