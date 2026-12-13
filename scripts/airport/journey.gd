@@ -670,6 +670,9 @@ func _question(after_action := false) -> void:
 		else:
 			_panel(Rect2(53,241,534,96))
 			_label(line[0],Rect2(65,246,510,48),14)
+		if line[1] == "快":
+			_listen("真",Rect2(65,294,34,26),true)
+			_listen("快",Rect2(105,294,34,26))
 		_button("Learn word",Rect2(386,294,148,30),_teach.bind(line[1],line[2]),true)
 
 func _pattern_note(pattern: Dictionary) -> void:
@@ -810,7 +813,7 @@ func _word_button(word: String, rect: Rect2, method: Callable, focus := false, l
 	for state in ["font_color","font_focus_color","font_hover_color","font_pressed_color","font_disabled_color"]:
 		button.add_theme_color_override(state,Color.TRANSPARENT)
 	var ink := INK if focus else PAPER
-	var ruby := Ruby.new(word,reading,17,10,ink,ink)
+	var ruby := Ruby.new(word,reading,mini(17, int(rect.size.y)-19),10,ink,ink)
 	button.add_child(ruby)
 	ruby.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	return button
@@ -879,12 +882,15 @@ func _sentence_order() -> void:
 	_label(exercise.meaning,Rect2(157,181,326,23),15)
 	_label("Drag words into the slots above them",Rect2(157,204,326,17),11,MINT)
 	for i in exercise_choices.size():
-		var x := 164+i*106
+		var x := 164.0
+		for previous in range(i):
+			x += maxf(48.0, str(exercise_choices[previous]).length()*22.0+16.0)+8.0
+		var tile_width := maxf(48.0, str(exercise_choices[i]).length()*22.0+16.0)
 		var tile: String = exercise_selection[i]
 		var slot: Button
-		var rect := Rect2(x,224,100,35)
+		var rect := Rect2(x,224,tile_width,38)
 		if tile.is_empty():
-			slot = _button("＋",rect,func(): pass)
+			slot = _button("·",rect,func(): pass)
 			slot.focus_mode = Control.FOCUS_NONE
 			var style := slot.get_theme_stylebox("normal") as StyleBoxFlat
 			style.bg_color = Color("#0b162c")
@@ -894,12 +900,12 @@ func _sentence_order() -> void:
 		slot.set_drag_forwarding(_drag_word.bind(slot,tile),_accept_word,_drop_word.bind(i))
 		var word: String = exercise_choices[i]
 		if word not in exercise_selection:
-			var bank := _word_button(word,Rect2(x,264,100,35),_append_tile.bind(word))
+			var bank := _word_button(word,Rect2(x,264,tile_width,38),_append_tile.bind(word))
 			bank.set_drag_forwarding(_drag_word.bind(bank,word),_accept_word,_drop_word.bind(-1))
 			if not tile_focus:
 				tile_focus = bank
 		else:
-			var space := _button("",Rect2(x,264,100,35),func(): pass)
+			var space := _button("",Rect2(x,264,tile_width,38),func(): pass)
 			space.focus_mode = Control.FOCUS_NONE
 			space.modulate.a = .25
 			space.set_drag_forwarding(Callable(),_accept_word,_drop_word.bind(-1))
@@ -1160,15 +1166,10 @@ func _maglev_interact() -> void:
 			art.feet = Vector2(52,250)
 			current.x = 96
 			current.room = "MAGLEV  •  PLATFORM 2F"
-			current.objective = "Read your ticket at the platform"
+			current.objective = "Look out at the Maglev platform"
 			_hud()
 		MaglevPhase.TICKET:
-			_clear()
-			_panel(Rect2(165,146,310,185))
-			_label("MAGLEV   /   PVG → LONGYANG ROAD",Rect2(170,154,300,26),13,MINT)
-			_label("二号车厢",Rect2(174,186,292,56),28,GOLD)
-			_label("Which carriage does this say?",Rect2(174,247,292,22),14)
-			_button("Put ticket away",Rect2(216,279,208,34),_question,true)
+			_beat("The Maglev is waiting beyond the platform glass. I look down at my ticket…",_ticket_closeup,"Look at ticket")
 		MaglevPhase.ATTENDANT:
 			_clear()
 			_panel(Rect2(173,220,294,117))
@@ -1193,6 +1194,15 @@ func _maglev_interact() -> void:
 				_clear()
 				_frame("CHECK YOUR TICKET", "The door says %s. Your ticket says 二. Try another door." % ["一","二","三"][carriage-1])
 				_button("Back to platform",Rect2(206,288,228,35),_hud,true)
+
+func _ticket_closeup() -> void:
+	_clear()
+	_panel(Rect2(165,146,310,185))
+	_label("MAGLEV   /   PVG → LONGYANG ROAD",Rect2(170,154,300,26),13,MINT)
+	_label("二号车厢",Rect2(174,186,292,56),28,GOLD)
+	_label("I can't read the carriage number…",Rect2(174,247,292,22),14)
+	_button("Ask for help",Rect2(216,279,208,34),_question,true)
+
 
 func _say_two() -> void:
 	if not is_instance_valid(attendant_voice):
@@ -1235,12 +1245,22 @@ func _taxi_origin(choices := false) -> void:
 	_label("TAXI DRIVER",Rect2(66,223,508,18),12,MINT)
 	_ruby(line[0],Rect2(66,243,508,42),19,12,book.understood(["你","是","哪","国","人","？"]).reading)
 	if not choices:
-		_button("Show meanings",Rect2(220,292,200,34),_taxi_origin.bind(true),true)
+		_button("…",Rect2(220,292,200,34),_taxi_confused,true)
 		return
 	var first := randi_range(2,3)
 	for i in 2:
 		var option := first if i==0 else 5-first
 		_button(line[option],Rect2(69+i*256,292,246,34),_taxi_answer.bind(option==2),i==0)
+
+func _taxi_confused() -> void:
+	_beat("… What did he just say? I have no idea.",_taxi_english)
+
+
+func _taxi_english() -> void:
+	_clear()
+	_frame("TAXI DRIVER","Oh, sorry! I was asking where you're from.")
+	_button("Learn what he said",Rect2(200,288,240,35),_taxi_origin.bind(true),true)
+
 
 func _taxi_answer(correct: bool) -> void:
 	_clear()
