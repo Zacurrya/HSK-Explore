@@ -12,6 +12,8 @@ var clock := Label.new()
 var sound_button: Button
 var words: Button
 var opening := false
+var voice_button: Button
+var voice_settings := ConfigFile.new()
 
 func _ready() -> void:
 	get_window().content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
@@ -43,13 +45,16 @@ func _ready() -> void:
 	var saved := book.checkpoint()
 	if saved >= 0:
 		_button("Continue journey",157,_start.bind(true),true)
-		_button("Replay opening",191,_start.bind(false))
+		_button("New Game",191,_new_game)
 	else:
-		_button("Begin journey",175,_start.bind(false),true)
-	words = _button("Word book",225 if saved >= 0 else 209,_review)
+		_button("New Game",175,_start.bind(false),true)
+	words = _button("Practice",225 if saved >= 0 else 209,_review)
 	_update_words()
 	sound_button = _button("",259 if saved >= 0 else 243,_toggle)
 	_sound_label()
+	voice_settings.load("user://pronunciation.cfg")
+	voice_button = _button("",293 if saved >= 0 else 277,_cycle_voice)
+	_voice_label()
 
 func _center() -> void:
 	menu.position = ((get_viewport_rect().size-Vector2(640,360))/2).floor()
@@ -72,7 +77,6 @@ func _draw() -> void:
 	draw_set_transform(menu.position)
 	_wordmark("HSK",Vector2(38,72),58,Color("#fff3d7"))
 	_wordmark("EXPLORE",Vector2(39,111),39,GOLD)
-	draw_texture_rect(preload("res://assets/art/ui/menu_flight.png"),Rect2(151,28,80,48),false)
 	draw_rect(Rect2(40,130,24,2),GOLD)
 	draw_string(preload("res://assets/art/ui/fonts/noto_sc.otf"),Vector2(72,136),"上海    /    SHANGHAI",HORIZONTAL_ALIGNMENT_LEFT,-1,13,GOLD)
 
@@ -110,7 +114,7 @@ func _button(title: String, y: int, handler: Callable, primary := false) -> Butt
 
 func _update_words() -> void:
 	words.disabled = book.records.is_empty()
-	words.text = "Word book   ·   %d due" % book.due().size() if not words.disabled else "Word book   ·   Empty"
+	words.text = "Practice   ·   %d due" % book.due().size() if not words.disabled else "Practice   ·   Empty"
 
 func _toggle() -> void:
 	Sound.toggle()
@@ -147,3 +151,31 @@ func _start(resume: bool) -> void:
 		get_tree().change_scene_to_node(trip)
 	else:
 		get_tree().change_scene_to_file("res://scenes/intro/flight_intro.tscn")
+
+
+func _voice_label() -> void:
+	voice_button.text = "Voice   ·   " + String(voice_settings.get_value("audio","voice","female")).capitalize()
+
+func _cycle_voice() -> void:
+	var modes := ["female","male","both"]
+	var index := modes.find(voice_settings.get_value("audio","voice","female"))
+	voice_settings.set_value("audio","voice",modes[(index+1)%3])
+	if voice_settings.save("user://pronunciation.cfg") != OK:
+		push_warning("Could not save voice preference.")
+	_voice_label()
+
+func _new_game() -> void:
+	var confirm := ConfirmationDialog.new()
+	confirm.title = "New Game"
+	confirm.dialog_text = "Start a new journey? Your current journey and vocabulary progress will be reset."
+	add_child(confirm)
+	confirm.confirmed.connect(func():
+		book.records.clear()
+		book.file.clear()
+		book.avatar = 0
+		book.player_name = ""
+		book.look = [1,0,0,0]
+		book.save()
+		_start(false)
+	)
+	confirm.popup_centered()
