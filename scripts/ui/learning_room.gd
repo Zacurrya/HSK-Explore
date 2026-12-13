@@ -230,6 +230,8 @@ func _show_step() -> void:
 				english_label.text = str(step.get("english",""))
 			reveal_button.show()
 			voice_button.show()
+			if curriculum_scene_id == "S08" and pinyin_label.text.contains("zhēn kuài"):
+				_speak_current()
 			primary_button.text = "CONTINUE"
 		"monologue":
 			speaker_label.text = "YOUR THOUGHTS"
