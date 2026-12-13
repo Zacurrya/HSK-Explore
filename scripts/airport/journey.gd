@@ -337,24 +337,13 @@ func _queue_vocab(words: Array, index: int, next: Callable) -> void:
 	if index >= words.size():
 		next.call()
 		return
-	_clear()
 	var word: String = words[index]
-	var item: Array = book.words.get(word, ["fǎguó", "France"])
-	book.words[word] = item
-	book.learn(word)
-	var panel := PanelContainer.new()
-	ui.add_child(panel)
-	var stack := VBoxContainer.new()
-	panel.add_child(stack)
-	var flashcard := Flashcard.new(word,item[0],item[1])
-	stack.add_child(flashcard)
-	panel.custom_minimum_size.x = flashcard.lesson_width()
-	panel.position = Vector2(floorf(320-panel.custom_minimum_size.x/2),80)
-	var proceed := Button.new()
-	proceed.text = "Continue"
-	proceed.custom_minimum_size.y = 31
-	proceed.pressed.connect(_queue_vocab.bind(words,index+1,next))
-	stack.add_child(proceed)
+	if not book.words.has(word):
+		push_warning("Missing vocabulary entry: "+word)
+		_queue_vocab(words,index+1,next)
+		return
+	_show_vocab_card(word,"Continue",_queue_vocab.bind(words,index+1,next))
+
 
 
 func _inspect_own_passport() -> void:
@@ -929,12 +918,17 @@ func _end_service() -> void:
 	_next()
 
 func _teach(word: String, prompt: String) -> void:
+	var particle: bool = book.route.particles.has(word)
+	_show_vocab_card(word,"Grammar" if particle else "Try it",_particle.bind(word) if particle else _begin_practice.bind(word,prompt))
+
+
+func _show_vocab_card(word: String, caption: String, next: Callable) -> void:
 	_clear()
 	book.learn(word)
 	var panel := PanelContainer.new()
 	panel.position.y = 80
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color("#132039fa")
+	style.bg_color = Color(0.0,0.0,0.0,0.76)
 	style.border_color = Color("#7c90af")
 	style.set_border_width_all(1)
 	style.set_corner_radius_all(9)
@@ -947,15 +941,15 @@ func _teach(word: String, prompt: String) -> void:
 	stack.add_theme_constant_override("separation",8)
 	panel.add_child(stack)
 	var item: Array = book.words[word]
-	var flashcard := preload("res://scripts/ui/vocab_flashcard.gd").new(word,item[0],item[1])
+	var flashcard := Flashcard.new(word,item[0],item[1])
 	stack.add_child(flashcard)
 	panel.custom_minimum_size.x = flashcard.lesson_width()
-	panel.position.x = floorf(320-panel.custom_minimum_size.x/2)
+	panel.reset_size()
+	panel.position.x = floorf(320-panel.size.x/2)
 	var proceed := Button.new()
-	var particle: bool = book.route.particles.has(word)
-	proceed.text = "Grammar" if particle else "Try it"
+	proceed.text = caption
 	proceed.custom_minimum_size.y = 31
-	proceed.pressed.connect(_particle.bind(word) if particle else _begin_practice.bind(word,prompt))
+	proceed.pressed.connect(next)
 	stack.add_child(proceed)
 	proceed.grab_focus()
 
