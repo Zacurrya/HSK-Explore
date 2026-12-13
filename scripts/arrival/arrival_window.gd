@@ -251,6 +251,8 @@ func _position_card() -> void:
 	var width := 560.0
 	if is_instance_valid(flashcard) and flashcard.has_method("lesson_width"):
 		width = flashcard.lesson_width()
+	elif compound_step >= 0 and COMPOUND_STEPS[compound_step] == "guess":
+		width = 340.0
 	elif guide < book.route.basics.size():
 		var font := english.get_theme_font("font")
 		var size := english.get_theme_font_size("font_size")
@@ -397,18 +399,25 @@ func _show_compound() -> void:
 			content.add_child(PinyinLine.new("中国","zhōng guó",24,13))
 			english.text = "Middle + country = China. Chinese words often combine character meanings, though this doesn't apply to all country names. Let's look at two more examples."
 		elif step == "guess":
-			content.add_child(PinyinLine.new("上海","shàng hǎi",24,13))
+			english.hide()
+			speaker.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			content.add_child(PinyinLine.new("上海","shàng hǎi",20,11))
 			var prompt := _label("What do you think these characters mean together in English?",12,Color.WHITE)
 			prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			prompt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			content.add_child(prompt)
 			guess = LineEdit.new()
 			guess.placeholder_text = "Type your guess"
+			guess.custom_minimum_size = Vector2(190,24)
+			guess.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+			guess.alignment = HORIZONTAL_ALIGNMENT_CENTER
+			guess.add_theme_font_size_override("font_size",12)
 			content.add_child(guess)
 			guess_feedback = _label("",12,Color("#f2dfc3"))
 			guess_feedback.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			guess_feedback.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			content.add_child(guess_feedback)
+			guess_feedback.hide()
 			guess_solved = false
 			guess.text_submitted.connect(func(_value): _next_page())
 			guess.grab_focus.call_deferred()
@@ -419,6 +428,7 @@ func _show_compound() -> void:
 	_position_card.call_deferred()
 
 func _check_compound_guess() -> void:
+	guess_feedback.show()
 	var answer := guess.text.to_lower().strip_edges()
 	for punctuation in [".",",","-","!","?"]:
 		answer = answer.replace(punctuation," ")
