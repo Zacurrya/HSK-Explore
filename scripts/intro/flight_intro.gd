@@ -16,13 +16,24 @@ var heading := Control.new()
 var transitioning := false
 var fade_rect: ColorRect
 var music := AudioStreamPlayer.new()
+var engine := AudioStreamPlayer.new()
 
 
 func _ready() -> void:
-	music.stream = preload("res://assets/audio/music/music_skyline_loop.wav")
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	music.stream = preload("res://assets/audio/music/river_lights.wav")
+	music.pitch_scale = 0.82
 	music.volume_db = -42
 	add_child(music)
 	music.play()
+	var cabin := preload("res://assets/audio/sfx/cabin.wav").duplicate() as AudioStreamWAV
+	cabin.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	cabin.loop_begin = 0
+	cabin.loop_end = int(cabin.get_length()*cabin.mix_rate)
+	engine.stream = cabin
+	engine.volume_db = -38
+	add_child(engine)
+	engine.play()
 	skyline = load(SKYLINE_PATH) as Texture2D
 	plane = Sprite2D.new()
 	var sprite := (load(PLANE_PATH) as Texture2D).get_image()
@@ -73,7 +84,8 @@ func _process(delta: float) -> void:
 	if transitioning:
 		return
 	flight_time += delta
-	music.volume_db = lerpf(-42,-10,smoothstep(0,1.2,flight_time))
+	music.volume_db = lerpf(-42,-23,smoothstep(0,2.5,flight_time))
+	engine.volume_db = lerpf(-38,-19,smoothstep(0,2.0,flight_time))
 	var progress := clampf(flight_time/INTRO_DURATION,0,1)
 	var framing := get_viewport_rect().size
 	heading.modulate.a = smoothstep(0.8,2.0,flight_time)*(1.0-smoothstep(6.2,8.2,flight_time))
@@ -93,6 +105,7 @@ func _finish_flight() -> void:
 	var tween := create_tween()
 	tween.tween_property(fade_rect, "modulate:a", 1.0, 0.65)
 	tween.parallel().tween_property(music,"volume_db",-60.0,0.65)
+	tween.parallel().tween_property(engine,"volume_db",-60.0,0.65)
 	tween.tween_callback(func():
 		get_tree().change_scene_to_file(ARRIVAL_SCENE)
 	)
