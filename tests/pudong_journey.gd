@@ -8,12 +8,19 @@ func _initialize() -> void:
 	call_deferred("_run")
 
 func _press(label: String) -> void:
-	for node in game.ui.get_children():
-		if node is Button and node.text == label:
-			assert(not node.disabled)
-			node.pressed.emit()
-			return
-	assert(false, "Missing button: "+label)
+	var button := _find_button(game.ui,label)
+	assert(button != null, "Missing button: "+label)
+	assert(not button.disabled)
+	button.pressed.emit()
+
+func _find_button(parent: Node, label: String) -> Button:
+	for child in parent.get_children():
+		if child is Button and (child.text == label or child.name == label):
+			return child
+		var nested := _find_button(child,label)
+		if nested:
+			return nested
+	return null
 
 func _key(code: Key) -> void:
 	var event := InputEventKey.new()
@@ -47,6 +54,9 @@ func _run() -> void:
 	for i in range(6):
 		_key(KEY_ENTER)
 		await process_frame
+		if i%2==0:
+			await process_frame
+			assert(current_scene.card.get_global_rect().end.y <= root.get_visible_rect().end.y)
 	await scene_changed
 	game = current_scene
 	var custom := OS.get_environment("CUSTOM")=="1"
@@ -60,20 +70,25 @@ func _run() -> void:
 	game.name_input.text = "Lin"
 	_press("Start journey")
 	assert(game.art.avatar==expected)
-	_key(KEY_V)
+	_press("Phone")
+	_press("Pronunciation · Woman")
+	assert(_find_button(game.ui,"Pronunciation · Man") != null)
+	_press("Practice vocabulary")
 	_press("Review next")
 	assert(root.gui_get_focus_owner() is LineEdit)
 	root.gui_get_focus_owner().text = "zhongguo"
 	_key(KEY_ENTER)
 	await process_frame
 	_press("Back")
+	_press("Close phone")
 	assert(game.book.records["中国"].level==1)
 	assert(game.book.matches("水","shui") and game.book.matches("水","shuǐ"))
 	assert(not game.book.matches("水","re"))
 	while game.stop < game.book.route.stops.size():
 		var index: int = game.stop
 		if index == 3:
-			_press("Menu")
+			_press("Phone")
+			_press("Main menu")
 			await scene_changed
 			assert(current_scene.book.checkpoint()==index)
 			current_scene._review()
@@ -92,9 +107,13 @@ func _run() -> void:
 				break
 		assert(game._near())
 		_key(KEY_E)
-		assert(not game.walking)
 		if index==10:
 			assert(game.art.room=="hotel_lobby" and not game.rain_audio.playing and not game.music.playing)
+			game.destination = Vector2(320,152)
+			for frame in 120:
+				game._process(1.0/60)
+			_key(KEY_E)
+		assert(not game.walking)
 		if index==4:
 			_press("")
 			game.ui.get_child(-1).pressed.emit()
@@ -143,13 +162,14 @@ func _run() -> void:
 			if line[1]!="":
 				_press("Learn word")
 				if line[1]=="水":
-					var flash = game.ui.get_children().filter(func(node): return node is VBoxContainer)[0]
-					var voices = flash.get_child(-1)
-					assert(voices.get_child_count()==2)
-					voices.get_child(0).pressed.emit()
-					assert(flash.pronunciation.playing and flash.pronunciation.stream.resource_path.ends_with("_female.wav"))
-					voices.get_child(1).pressed.emit()
-					assert(flash.pronunciation.playing and flash.pronunciation.stream.resource_path.ends_with("_male.wav"))
+					await process_frame
+					await process_frame
+					var next := _find_button(game.ui,"Try it")
+					assert(next.get_global_rect().end.y <= root.get_visible_rect().end.y)
+					_press("Play pronunciation")
+					var candidates = game.ui.find_children("*","AudioStreamPlayer",true,false)
+					assert(candidates.size()==1 and candidates[0].playing)
+					assert(candidates[0].stream.resource_path.ends_with("_male.wav"))
 				_press("Try it")
 			_press("Show choices")
 			var choice: String = game.answer
@@ -173,17 +193,23 @@ func _run() -> void:
 	assert(saved.records["水"].hits==2 and saved.records["水"].places.size()==2)
 	assert(saved.records["水"].due>Time.get_unix_time_from_system())
 	assert(saved.status("谢谢").begins_with("Familiar"))
-	_press("Menu")
+	_press("Go to your room")
+	assert(game.art.room=="hotel_room")
+	var texture = game.art.traveller.get_image().get_data()
+	_press("Phone")
+	_press("Main menu")
 	await scene_changed
 	current_scene._start(true)
 	await scene_changed
 	game = current_scene
-	var texture = game.art.traveller.get_image().get_data()
-	_press("Explore")
-	await scene_changed
-	assert(current_scene.player.get_node("Sprite2D").texture.get_image().get_data()==texture)
-	_key(KEY_V)
-	assert(current_scene.book_open)
+	assert(game.art.room=="hotel_room")
+	assert(game.art.traveller.get_image().get_data()==texture)
+	_press("Phone")
+	_press("Practice vocabulary")
+	assert(game.review_active)
+	_press("Back")
+	_press("Close phone")
+	assert(game.art.room=="hotel_room")
 	current_scene.queue_free()
 	await create_timer(2.7).timeout
 	print("Pudong journey passed")

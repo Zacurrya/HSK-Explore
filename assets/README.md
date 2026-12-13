@@ -37,7 +37,7 @@ Use descriptive lowercase names with underscores. Keep the original source art a
 
 ## Sound and navigation
 
-- The menu and hotel share the original 24-second instrumental loop `audio/music/river_lights.wav`. The flight is silent. Terminal and Maglev sequences retain their own music.
+- The menu uses the original 24-second instrumental loop `audio/music/river_lights.wav`. The flight is silent. Terminal and Maglev sequences retain their own music.
 - `audio/sfx/` contains short synthesized cues for the cabin chime, water pour, ticket reader, passing train, advancing dialogue and correct recall. The Sound autoload saves the mute setting in `user://sound.cfg`.
 - Continue resumes the current stop. Replay starts the flight again and preserves vocabulary history. Choosing a traveller starts a new route checkpoint.
 
@@ -52,3 +52,5 @@ Use descriptive lowercase names with underscores. Keep the original source art a
 - [AISHELL-3](https://www.openslr.org/93/) is an Apache-2.0 corpus of 218 native Mandarin speakers and includes both men and women. Its transcripts are full utterances. An isolated-word workflow would need exact transcript matching or reviewed segment boundaries.
 - The bundled isolated vocabulary pronunciations are synthesized offline from [Kokoro-82M v1.0](https://huggingface.co/hexgrad/Kokoro-82M), Apache-2.0, using the Mandarin voices `zf_xiaoxiao` and `zm_yunxi`. The [ONNX conversion](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX) runs during asset production only. Files in `audio/voice/vocab/` use hyphen-separated hexadecimal Hanzi code points followed by the voice label.
 - The original quiet cue in `audio/music/music_rain_loop.wav` accompanies the journey from Longyang Road to the hotel entrance. The taxi window and hotel use separate static backgrounds and a shared animated rain layer. `art/props/rainy_street_tiles.png` packs six 32 px road, paving and grass tiles.
+
+- Use the phone to open vocabulary practice, return to the main menu, or choose the pronunciation voice. The choice is saved in `user://pronunciation.cfg`. The captain’s announcement is text-only. The hotel checkpoint resumes in the guest room after the player settles in.

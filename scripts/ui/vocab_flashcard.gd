@@ -43,9 +43,9 @@ func _init(word: String, pinyin: String, meaning: String) -> void:
 		image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		image.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		image.custom_minimum_size.y = 84
+		image.custom_minimum_size.y = 68
 		add_child(image)
-	for entry in [[word,32,Color("#ffcf76")],[pinyin,18,Color("#fff2d6")],[meaning,15,Color("#9ce6d8")]]:
+	for entry in [[word,29,Color("#ffcf76")],[pinyin,16,Color("#fff2d6")],[meaning,14,Color("#9ce6d8")]]:
 		var label := Label.new()
 		label.text = entry[0]
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -61,13 +61,13 @@ func _add_pronunciation(word: String) -> void:
 		codepoints.append("%x" % word.unicode_at(index))
 	var audio_row := HBoxContainer.new()
 	audio_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	for voice in ["female","male"]:
-		var path := "res://assets/audio/voice/vocab/%s_%s.wav" % ["-".join(codepoints),voice]
-		if not ResourceLoader.exists(path):
-			continue
+	var settings := ConfigFile.new()
+	settings.load("user://pronunciation.cfg")
+	var gender: String = settings.get_value("audio","voice","female")
+	var path := "res://assets/audio/voice/vocab/%s_%s.wav" % ["-".join(codepoints),gender]
+	if ResourceLoader.exists(path):
 		var listen := Button.new()
-		listen.text = "Woman" if voice=="female" else "Man"
-		listen.tooltip_text = "Play %s pronunciation" % voice
+		listen.text = "Play pronunciation"
 		listen.add_theme_font_size_override("font_size",12)
 		listen.pressed.connect(_pronounce.bind(path))
 		audio_row.add_child(listen)

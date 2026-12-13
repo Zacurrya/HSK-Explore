@@ -28,7 +28,7 @@ static func zone(source: String) -> int:
 	return 0
 
 func airport() -> bool:
-	return not room.begins_with("S09") and room not in ["maglev_cabin","hotel_lobby"]
+	return not room.begins_with("S09") and room not in ["maglev_cabin","hotel_lobby","hotel_room"]
 
 func limit() -> float:
 	return ROOMS.size()*640-22 if airport() else 618
@@ -80,7 +80,11 @@ func _draw() -> void:
 				_terminal(ROOMS[i])
 	else:
 		_floor()
-		if room=="maglev_cabin":
+		if room=="hotel_room":
+			_guest_room()
+		elif room=="hotel_lobby":
+			_lobby()
+		elif room=="maglev_cabin":
 			_cabin()
 		elif room=="S09-hotel":
 			RainyArrival.courtyard(self)
@@ -248,3 +252,24 @@ func _lobby() -> void:
 	draw_rect(Rect2(210,90,220,4),GOLD)
 	draw_string(ThemeDB.fallback_font,Vector2(210,76),"RECEPTION",HORIZONTAL_ALIGNMENT_CENTER,220,16,GOLD)
 	person(3,1,320,123)
+
+func _guest_room() -> void:
+	draw_rect(Rect2(0,0,640,360),Color("#242943"))
+	draw_rect(Rect2(18,143,604,217),Color("#62536a"))
+	for x in range(18,622,24):
+		draw_rect(Rect2(x,143,1,217),Color("#4b4056"))
+	draw_rect(Rect2(69,42,216,98),Color("#b393a4"))
+	_piece(Rect2(74,47,206,88),Rect2(360,40,1000,520),TRAIN)
+	for i in 29:
+		var x := 80+fposmod(i*54.3,190)
+		var y := 52+fposmod(i*37.2+elapsed*82,71)
+		draw_line(Vector2(x,y),Vector2(x-2,y-6),Color("#cbd5ec80"))
+	draw_rect(Rect2(360,111,171,156),Color("#332b47"))
+	draw_rect(Rect2(369,124,153,128),Color("#a9adc3"))
+	draw_rect(Rect2(377,131,137,24),Color("#e7dae0"))
+	draw_rect(Rect2(369,161,153,91),Color("#666f97"))
+	draw_rect(Rect2(369,161,153,5),Color("#9a9dbd"))
+	draw_rect(Rect2(303,113,47,52),Color("#674c53"))
+	draw_rect(Rect2(317,107,18,23),Color("#ffc882"))
+	draw_rect(Rect2(101,181,82,46),Color("#4e3b4a"))
+	draw_rect(Rect2(101,181,82,5),Color("#b99581"))

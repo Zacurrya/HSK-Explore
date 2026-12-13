@@ -34,8 +34,7 @@ var card := 0
 var walking := false
 var destination := Vector2.ZERO
 var action: Button
-var words_button: Button
-var check_time := 0.0
+var phone_from_review := false
 var page := 0
 var book_only := false
 var review_location := "Tea Lane"
@@ -75,7 +74,10 @@ func _ready() -> void:
 		if book.file.get_value("book","checked_in",false):
 			stop = book.route.stops.size()
 			_set_lobby()
-			_hotel()
+			if book.file.get_value("book","settled_in",false):
+				_settle_in()
+			else:
+				_hotel()
 	else:
 		_select()
 
@@ -253,6 +255,7 @@ func _choose(index: int) -> void:
 	art.avatar = index
 	art.traveller = Traveller.sheet(index,book.look)
 	book.file.set_value("book","checked_in",false)
+	book.file.set_value("book","settled_in",false)
 	Sound.play("page")
 	_enter()
 
@@ -281,15 +284,62 @@ func _hud() -> void:
 	_clear()
 	walking = true
 	art.marker = current.x
-	_panel(Rect2(0,0,640,28))
-	_button("Menu",Rect2(3,1,61,26),_menu)
-	_label(current.room,Rect2(69,0,438,28),12,GOLD)
-	words_button = _button("Words  ·  %d due" % book.due().size(),Rect2(513,1,124,26),_book)
+	_location_bar(current.room)
 	_panel(Rect2(0,322,640,38))
 	_label(current.objective,Rect2(4,323,509,19),13)
-	_label("Arrows or tap to move   ·   E to interact   ·   V for words",Rect2(4,341,509,17),10,MINT)
+	_label("Arrows or tap to move   ·   E to interact",Rect2(4,341,509,17),10,MINT)
 	action = _button("Interact",Rect2(518,326,112,30),_interact)
 	action.disabled = not _near()
+
+func _location_bar(location: String) -> void:
+	_panel(Rect2(0,0,640,28))
+	var title := Label.new()
+	title.position = Vector2(160,0)
+	title.size = Vector2(435,28)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	title.add_theme_font_size_override("font_size",12)
+	title.add_theme_color_override("font_color",GOLD)
+	title.text = location
+	ui.add_child(title)
+	var phone := _button("",Rect2(603,1,35,26),_phone)
+	phone.name = "Phone"
+	phone.icon = preload("res://assets/art/ui/phone_icon.svg")
+	phone.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	phone.tooltip_text = "Open phone"
+
+func _phone() -> void:
+	_clear()
+	_panel(Rect2(192,60,256,253))
+	_label("Phone",Rect2(204,69,232,32),19,GOLD)
+	_button("Practice vocabulary",Rect2(213,108,214,35),_phone_practice,true)
+	var config := ConfigFile.new()
+	config.load("user://pronunciation.cfg")
+	var voice: String = config.get_value("audio","voice","female")
+	_button("Pronunciation · %s" % ("Woman" if voice=="female" else "Man"),Rect2(213,152,214,35),_switch_voice.bind(voice))
+	_button("Main menu",Rect2(213,196,214,35),_menu)
+	_button("Close phone",Rect2(213,252,214,35),_return_to_place)
+
+func _switch_voice(voice: String) -> void:
+	var config := ConfigFile.new()
+	config.load("user://pronunciation.cfg")
+	config.set_value("audio","voice","male" if voice=="female" else "female")
+	if config.save("user://pronunciation.cfg") != OK:
+		push_warning("Could not save pronunciation choice.")
+	_phone()
+
+func _phone_practice() -> void:
+	phone_from_review = true
+	_book()
+
+func _return_to_place() -> void:
+	if stop == book.route.stops.size():
+		if art.room=="hotel_room":
+			_settle_in()
+		else:
+			_hotel()
+	else:
+		_hud()
 
 func _menu() -> void:
 	get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn")
@@ -297,7 +347,8 @@ func _menu() -> void:
 func _near() -> bool:
 	if current.source == "S08" and maglev_phase == MaglevPhase.DOORS:
 		return _near_carriage() != 0
-	return art.feet.distance_to(Vector2(current.x,196 if current.source=="S09-hotel" else 231)) < (38 if current.source=="S09-hotel" else 65)
+	var target_y := (151 if in_lobby else 196) if current.source=="S09-hotel" else 231
+	return art.feet.distance_to(Vector2(current.x,target_y)) < (38 if current.source=="S09-hotel" else 65)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not walking:
@@ -311,9 +362,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		var point := get_local_mouse_position()+Vector2(art.scroll(),0)
 		if absf(point.x-current.x)<56 and point.y<254:
-			destination = Vector2(current.x,196 if current.source=="S09-hotel" else 234)
+			destination = Vector2(current.x,(152 if in_lobby else 196) if current.source=="S09-hotel" else 234)
 		else:
-			destination = point.clamp(Vector2(22,185 if current.source=="S09-hotel" else 213),Vector2(art.limit(),313))
+			destination = point.clamp(Vector2(22,(145 if in_lobby else 185) if current.source=="S09-hotel" else 213),Vector2(art.limit(),313))
 
 func _process(delta: float) -> void:
 	if art.ride >= 0:
@@ -327,10 +378,6 @@ func _process(delta: float) -> void:
 		return
 	if not walking:
 		return
-	check_time += delta
-	if check_time >= 1:
-		check_time = 0
-		words_button.text = "Words  ·  %d due" % book.due().size()
 	var direction := Input.get_vector("ui_left","ui_right","ui_up","ui_down")
 	var stick := Vector2(Input.get_joy_axis(0,JOY_AXIS_LEFT_X),Input.get_joy_axis(0,JOY_AXIS_LEFT_Y))
 	if stick.length()>0.25:
@@ -352,7 +399,7 @@ func _process(delta: float) -> void:
 	var velocity := direction.limit_length()*146
 	if art.airport() and Rect2(218,226,204,42).has_point(art.feet):
 		velocity.x += 100
-	art.feet = (art.feet + velocity*delta).clamp(Vector2(22,185 if current.source=="S09-hotel" else 213),Vector2(art.limit(),313))
+	art.feet = (art.feet + velocity*delta).clamp(Vector2(22,(145 if in_lobby else 185) if current.source=="S09-hotel" else 213),Vector2(art.limit(),313))
 	action.disabled = not _near()
 	if get_viewport().gui_get_focus_owner() != null:
 		get_viewport().gui_get_focus_owner().release_focus()
@@ -409,13 +456,31 @@ func _question() -> void:
 func _teach(word: String, prompt: String) -> void:
 	_clear()
 	book.learn(word)
-	_panel(Rect2(192,67,256,270))
+	var panel := PanelContainer.new()
+	panel.position = Vector2(192,80)
+	panel.custom_minimum_size.x = 256
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("#132039fa")
+	style.border_color = Color("#7c90af")
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(9)
+	for side in [SIDE_LEFT,SIDE_TOP,SIDE_RIGHT,SIDE_BOTTOM]:
+		style.set_content_margin(side,10)
+	panel.add_theme_stylebox_override("panel",style)
+	ui.add_child(panel)
+	var stack := VBoxContainer.new()
+	stack.add_theme_constant_override("separation",8)
+	panel.add_child(stack)
 	var item: Array = book.words[word]
 	var flashcard := preload("res://scripts/ui/vocab_flashcard.gd").new(word,item[0],item[1])
-	flashcard.position = Vector2(204,76)
-	flashcard.size.x = 232
-	ui.add_child(flashcard)
-	_button("Try it",Rect2(239,296,162,33),_recall.bind(word,prompt,_next),true)
+	stack.add_child(flashcard)
+	var proceed := Button.new()
+	proceed.text = "Try it"
+	proceed.custom_minimum_size.y = 31
+	proceed.pressed.connect(_recall.bind(word,prompt,_next))
+	stack.add_child(proceed)
+	proceed.grab_focus()
+
 
 
 func _drink(value: String) -> void:
@@ -637,7 +702,9 @@ func _start_rain() -> void:
 
 func _enter_lobby() -> void:
 	_set_lobby()
-	_question()
+	current.room = "HOTEL  •  RECEPTION"
+	current.objective = "Walk to the desk to check in"
+	_hud()
 
 func _set_lobby() -> void:
 	in_lobby = true
@@ -651,22 +718,35 @@ func _hotel() -> void:
 	book.file.set_value("book","checked_in",true)
 	book.save()
 	_clear()
-	_button("Menu",Rect2(8,8,78,33),_menu)
-	_frame("CHECKED IN   /   SHANGHAI","Welcome, %s! Your key is at reception. Ready for a walk down Tea Lane?" % (book.player_name if book.player_name else "traveller"))
-	_button("Word book",Rect2(114,280,194,44),_book,true)
-	_button("Explore",Rect2(332,280,194,44),_explore)
+	_location_bar("HOTEL  •  RECEPTION")
+	_frame("CHECKED IN","Welcome, %s. Here’s your key. Your room is ready upstairs." % (book.player_name if book.player_name else "traveller"))
+	_button("Go to your room",Rect2(213,283,214,39),_settle_in,true)
 
-func _explore() -> void:
-	get_tree().change_scene_to_file("res://scenes/world/china_exploration.tscn")
+func _settle_in() -> void:
+	_clear()
+	book.file.set_value("book","settled_in",true)
+	book.save()
+	art.room = "hotel_room"
+	art.feet = Vector2(228,253)
+	if not is_instance_valid(rain_audio):
+		_start_rain()
+		music.stop()
+	rain_audio.volume_db = -32
+	if not rain_audio.playing:
+		rain_audio.play()
+	_location_bar("HOTEL  •  YOUR ROOM")
+	_panel(Rect2(109,276,422,50))
+	_label("You set your bag down. The rain taps softly at the window.",Rect2(122,282,396,34),14)
 
 func _close_book() -> void:
 	review_active = false
 	if book_only:
 		book_closed.emit()
-	elif stop == book.route.stops.size():
-		_hotel()
+	elif phone_from_review:
+		phone_from_review = false
+		_phone()
 	else:
-		_hud()
+		_return_to_place()
 
 func _book() -> void:
 	review_active = true

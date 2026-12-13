@@ -1,6 +1,8 @@
 extends RefCounted
 ## Compose once per appearance. Columns are directions, rows are stride phases.
 const PEOPLE := preload("res://assets/art/characters/pudong_people.png")
+const BODY_LAYER := preload("res://assets/art/characters/custom_body.png")
+const HAIR_LAYER := preload("res://assets/art/characters/custom_hair.png")
 const SKINS := ["ffe1c0","f6ba8d","db9364","b46a44","874a36","613227"]
 const EYES := ["462f28","47828a","558050","627bcc","996134"]
 const HAIR := ["332534","754637","b35136","edb965","a09cae","423a78"]
@@ -10,54 +12,42 @@ const FRAME := Vector2i(64,96)
 static func sheet(preset: int, look: Array) -> Texture2D:
 	var source := PEOPLE.get_image()
 	source.resize(256,384,Image.INTERPOLATE_NEAREST)
+	var bodies := BODY_LAYER.get_image() if preset==3 else source
+	var hairstyles := HAIR_LAYER.get_image() if preset==3 else null
 	var result := Image.create_empty(256,384,false,Image.FORMAT_RGBA8)
 	for facing in 4:
-		var body := source.get_region(Rect2i(facing*64, (0 if preset==3 else preset)*96,64,96))
+		var body := bodies.get_region(Rect2i(facing*64, (0 if preset==3 else preset)*96,64,96))
 		if preset == 3:
-			var head := source.get_region(Rect2i(facing*64,int(look[2])*96,64,54))
-			_customize(body,head,facing,look)
+			var hair := hairstyles.get_region(Rect2i(facing*64,int(look[2])*54,64,54))
+			_customize(body,hair,facing,look)
 		for frame in 4:
 			_pose(result,body,facing,frame)
 	return ImageTexture.create_from_image(result)
 
-static func _customize(body: Image, head: Image, facing: int, look: Array) -> void:
+static func _customize(body: Image, hair: Image, facing: int, look: Array) -> void:
 	var skin := Color(SKINS[look[0]])
 	var iris := Color(EYES[look[1]])
-	var hair := Color(HAIR[look[3]])
-	var style: int = look[2]
-	# Use the same jacket and hands under all three hair silhouettes.
-	body.blit_rect(head,Rect2i(0,0,64,54),Vector2i.ZERO)
+	var tint := Color(HAIR[look[3]])
 	for y in 79:
 		for x in 64:
-			var c := body.get_pixel(x,y)
-			if c.a < .5:
-				continue
-			var value := c.r
-			var complexion := c.r > .56 and c.g > c.b*1.07 and c.r > c.g*1.13 and y>25
-			if complexion:
-				var base := .73 if style==2 and y<54 else .98
-				c = skin * clampf(value/base,.55,1.08)
-			elif y<54 and value>.13 and not (style==2 and y>=49 and c.r>c.b*1.6):
-				var light := [.33,.5,.32][style] as float
-				c = hair * clampf(value/light,.22,1.5)
-			else:
-				continue
-			c.a = 1
-			body.set_pixel(x,y,c)
-	if facing==2:
-		return
-	var centers := [[24,40],[27,42],[25,40]][style] as Array
-	if facing==1:
-		centers = [19 if style!=1 else 17]
-	if facing==3:
-		centers = [46 if style==1 else 44]
-	var top := 41 if facing==0 else 39
-	if style==2:
-		top -= 1
-	for x in centers:
-		body.fill_rect(Rect2i(x-1,top,3,4),iris)
-		body.fill_rect(Rect2i(x,top,1,3),Color("#221924"))
-		body.set_pixel(x-1,top,Color("#fff1cf"))
+			var pixel := body.get_pixel(x,y)
+			if pixel.a > .5 and pixel.r > .46 and pixel.g > pixel.b*1.09 and pixel.r > pixel.g*1.09:
+				var colored := skin * clampf(pixel.r/.96,.53,1.08)
+				colored.a = pixel.a
+				body.set_pixel(x,y,colored)
+	if facing != 2:
+		var centers: Array = [[24,40],[19],[],[44]][facing]
+		var top := 40 if facing==0 else 39
+		for x in centers:
+			body.fill_rect(Rect2i(x-1,top,3,4),iris)
+			body.fill_rect(Rect2i(x,top,1,3),Color("#221924"))
+	for y in 54:
+		for x in 64:
+			var pixel := hair.get_pixel(x,y)
+			if pixel.a > .5:
+				var colored := tint * (0.28 + pixel.r*1.72)
+				colored.a = pixel.a
+				body.set_pixel(x,y,colored)
 
 static func _pose(out: Image, body: Image, facing: int, phase: int) -> void:
 	var origin := Vector2i(facing*64,phase*96)

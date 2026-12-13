@@ -13,3 +13,5 @@ Before making design, art, writing, or implementation decisions for this game, r
 - All travellers can be named. Use the shared traveller renderer for gameplay and previews. Leave recall fields focused for immediate typing and submit on Enter. Keep choices optional.
 - Also run the journey test with `CUSTOM=1` and a separate fresh save to exercise customisation.
 - Present sentences on short, wide dialogue cards. Introduce vocabulary on a separate, narrower flashcard with Hanzi, pinyin, an English meaning, and a relevant image. Keep recall on its own card.
+
+- Keep announcement dialogue text-only and use the selected voice for vocabulary pronunciation. Continue from hotel reception into the guest room. Reuse taught words in the receptionist dialogue and quiz. Anchor flashcards and their actions inside the viewport.

@@ -8,14 +8,12 @@ const NEXT_SCENE := "res://scenes/airport/journey.tscn"
 
 var page := 0
 var music: AudioStreamPlayer
-var captain := AudioStreamPlayer.new()
 var card: PanelContainer
 var speaker: Label
 var english: Label
 const Flashcard := preload("res://scripts/ui/vocab_flashcard.gd")
 var vocabulary := false
 var body: VBoxContainer
-var replay: Button
 var flashcard: Control
 var next_button: Button
 var fade: ColorRect
@@ -25,7 +23,6 @@ const LESSON_PAGES := [
 	{
 		"speaker": "CAPTAIN'S ANNOUNCEMENT",
 		"english": "Welcome to China. We’ve just landed at Pudong Airport.",
-		"voice": "res://assets/audio/voice/captain_1.wav",
 		"pinyin": "Zhōngguó",
 		"hanzi": "中国",
 		"explanation": "China"
@@ -33,7 +30,6 @@ const LESSON_PAGES := [
 	{
 		"speaker": "CAPTAIN'S ANNOUNCEMENT",
 		"english": "The sun is setting over Shanghai. Take a look out your window.",
-		"voice": "res://assets/audio/voice/captain_2.wav",
 		"pinyin": "Shànghǎi",
 		"hanzi": "上海",
 		"explanation": "Shanghai"
@@ -41,7 +37,6 @@ const LESSON_PAGES := [
 	{
 		"speaker": "CAPTAIN'S ANNOUNCEMENT",
 		"english": "We’re at the gate. Thank you for flying with us.",
-		"voice": "res://assets/audio/voice/captain_3.wav",
 		"pinyin": "Wǒmen",
 		"hanzi": "我们",
 		"explanation": "We / us"
@@ -66,8 +61,6 @@ func _ready() -> void:
 	music.finished.connect(func(): music.play())
 	add_child(music)
 	music.play()
-	add_child(captain)
-	captain.finished.connect(func(): music.volume_db = -12.0)
 
 	var hud := CanvasLayer.new()
 	hud.layer = 2
@@ -83,14 +76,9 @@ func _ready() -> void:
 	hud.add_child(window_caption)
 
 	card = PanelContainer.new()
-	card.anchor_left = 0.06
-	card.anchor_right = 0.94
-	card.anchor_top = 1.0
-	card.anchor_bottom = 1.0
-	card.offset_top = -187
-	card.offset_bottom = -12
 	card.add_theme_stylebox_override("panel", _panel_style())
 	hud.add_child(card)
+	get_viewport().size_changed.connect(_position_card)
 
 	var margin := MarginContainer.new()
 	for side in ["left", "top", "right", "bottom"]:
@@ -107,14 +95,6 @@ func _ready() -> void:
 	body.add_child(english)
 	var row := HBoxContainer.new()
 	body.add_child(row)
-	replay = Button.new()
-	replay.text = "Replay voice"
-	replay.custom_minimum_size = Vector2(112, 32)
-	replay.pressed.connect(func():
-		if not next_button.disabled:
-			_play_voice()
-	)
-	row.add_child(replay)
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(spacer)
@@ -140,16 +120,6 @@ func _ready() -> void:
 	fade_tween.tween_property(fade, "modulate:a", 0.0, 0.7)
 	Sound.play("cabin")
 	_show_page()
-	# Give the opening cabin chime space before the first line.
-	await get_tree().create_timer(1.1).timeout
-	if page == 0 and not vocabulary and not next_button.disabled and not captain.playing:
-		_play_voice()
-
-
-func _play_voice() -> void:
-	music.volume_db = -23.0
-	captain.stream = load(LESSON_PAGES[page].voice)
-	captain.play()
 
 
 func _show_page() -> void:
@@ -158,10 +128,6 @@ func _show_page() -> void:
 	english.text = str(data["english"])
 	speaker.visible = not vocabulary
 	english.visible = not vocabulary
-	replay.visible = not vocabulary
-	card.anchor_left = 0.29 if vocabulary else 0.06
-	card.anchor_right = 0.71 if vocabulary else 0.94
-	card.offset_top = -264 if vocabulary else -106
 	if is_instance_valid(flashcard):
 		body.remove_child(flashcard)
 		flashcard.queue_free()
@@ -171,13 +137,19 @@ func _show_page() -> void:
 		body.add_child(flashcard)
 		body.move_child(flashcard,2)
 	next_button.text = "Continue" if vocabulary else "Learn word"
+	_position_card.call_deferred()
+
+func _position_card() -> void:
+	var viewport_size := get_viewport_rect().size
+	var width := minf(264.0 if vocabulary else 560.0,viewport_size.x-24.0)
+	card.size = Vector2(width,0)
+	card.position = Vector2(floorf((viewport_size.x-width)/2),viewport_size.y-card.size.y-12)
+
 
 
 func _next_page() -> void:
 	if next_button.disabled:
 		return
-	captain.stop()
-	music.volume_db = -12.0
 	if not vocabulary:
 		vocabulary = true
 		_show_page()
@@ -187,10 +159,8 @@ func _next_page() -> void:
 		Sound.play("page")
 		page += 1
 		_show_page()
-		_play_voice()
 		return
 	next_button.disabled = true
-	captain.stop()
 	var tween := create_tween()
 	tween.tween_property(fade, "modulate:a", 1.0, 0.45)
 	tween.tween_callback(func():
