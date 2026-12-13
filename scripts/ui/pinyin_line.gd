@@ -111,7 +111,7 @@ func _glyph(value: String, font_size: int, color: Color, pixel := false) -> Labe
 	var label := Label.new()
 	label.text = value
 	if pixel:
-		label.add_theme_font_override("font",HANZI)
+		label.add_theme_font_override("font",ThemeDB.fallback_font)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	label.add_theme_font_size_override("font_size",font_size)
