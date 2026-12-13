@@ -17,8 +17,6 @@ Use descriptive lowercase names with underscores. Keep the original source art a
 
 - `art/backgrounds/shanghai_skyline_pixel_art.png` — the new wide Shanghai skyline used in the opening flight.
 - `art/backgrounds/pudong_window_sunset.png` — airport-window view used for the pilot dialogue after landing.
-- `art/backgrounds/airport_baggage_tilesheet.png` — baggage hall, modular carousel, signage, luggage, and airport prop atlas.
-- `tilesets/pudong_baggage_tileset.tres` — reusable 32×32 Godot atlas TileSet sourced from the baggage atlas.
 - `art/backgrounds/shanghai_maglev_night.png` — attached night Maglev scene, reserved for the airport-to-city arrival sequence.
 - `art/characters/traveller.svg` and `art/characters/tea_keeper.svg` — small pixel sprites used in the Shanghai exploration scene.
 - `art/vehicles/passenger_jet_pixel.png` — the new plane sprite in the opening flight.
@@ -31,7 +29,6 @@ Use descriptive lowercase names with underscores. Keep the original source art a
 ## Pudong journey
 
 - `art/characters/pudong_people.png` uses 128×192 frames. Rows 0–2 are selectable travellers facing front, left, back and right. Row 3 contains the officer, attendant and two passengers.
-- `art/props/pudong_interior.png` uses 256×256 regions, exposed as multi-cell tiles in `tilesets/pudong_interior.tres`. Rows contain service fixtures, walkway/seating/doors/gates and luggage/planter.
 - `art/backgrounds/shanghai_city.png` and `tilesets/shanghai_city.tres` contain the multi-cell streetscape and hotel.
 - `data/pudong.json` is an original condensed route based on the Act 1 reference. Each card contains context, a new word (empty for review) and a prompt (a word key for review). The water choice is a special interaction. S09 uses the metro instead of the reference taxi.
 
@@ -43,7 +40,6 @@ Use descriptive lowercase names with underscores. Keep the original source art a
 
 ## Terminal and travellers
 
-- `art/props/terminal_grid.png` is drawn at native resolution. Its TileSet in `tilesets/terminal_grid.tres` defines a 20×3 window strip, a transparent 10×3 carousel, a 1×4 post, and three floor tiles on a 32 px grid.
 - `scripts/player/traveller.gd` constructs a 4×4 atlas for the selected traveller from the character sheet. Columns represent facing, rows represent stride. Custom travellers share a fixed jacket. The word book stores the name and palette selections, so old preset saves still work.
 - Airport stop coordinates in `data/pudong.json` are local to each 640 px section. Convert to world coordinates once in Journey. Keep the HUD in screen coordinates and account for camera offset on taps.
 
@@ -54,3 +50,9 @@ Use descriptive lowercase names with underscores. Keep the original source art a
 - The original quiet cue in `audio/music/music_rain_loop.wav` accompanies the journey from Longyang Road to the hotel entrance. The taxi window and hotel use separate static backgrounds and a shared animated rain layer. `art/props/rainy_street_tiles.png` packs six 32 px road, paving and grass tiles.
 
 - Use the phone to open vocabulary practice, return to the main menu, or choose the pronunciation voice. The choice is saved in `user://pronunciation.cfg`. The captain’s announcement is text-only. The hotel checkpoint resumes in the guest room after the player settles in.
+
+
+## Airport atlas and practice
+
+- `art/props/airport_native.png` and `art/props/airport_carousel.png` contain the native-size airport tiles and fixtures. Draw floors at 32 px, repeat window and walkway modules, and place counters and seats at their authored size. Character sprites remain the scale reference.
+- The arrival data lists orange story objectives, optional blue vocabulary encounters and white traveller tips. Stop data also defines the missing-word, sentence-order and translation-match cards.

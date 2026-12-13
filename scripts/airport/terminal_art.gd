@@ -2,9 +2,7 @@ extends Node2D
 
 const RainyArrival := preload("res://scripts/airport/rainy_arrival.gd")
 const PEOPLE := preload("res://assets/art/characters/pudong_people.png")
-const KIT := preload("res://assets/art/props/pudong_interior.png")
-const GRID := preload("res://assets/art/props/terminal_grid.png")
-const HALL := preload("res://assets/art/backgrounds/airport_baggage_tilesheet.png")
+const Tiles := preload("res://scripts/airport/terminal_tiles.gd")
 const WINDOW := preload("res://assets/art/backgrounds/pudong_window_sunset.png")
 const TRAIN := preload("res://assets/art/backgrounds/shanghai_maglev_night.png")
 const CITY := preload("res://assets/art/backgrounds/shanghai_city.png")
@@ -39,6 +37,10 @@ func scroll() -> float:
 var moving := false
 var elapsed := 0.0
 var marker := 0.0
+var marker_y := 193.0
+var encounters: Array = []
+var active_encounter := -1
+const BUBBLE_COLORS := {"orange":Color("#edab61"), "blue":Color("#8bc8ef"), "white":Color("#f1eee6")}
 var taxi_ride := false
 var ride := -1.0
 var picked := false
@@ -48,11 +50,12 @@ func _process(delta: float) -> void:
 	step_time = step_time + delta if moving else 0.0
 	queue_redraw()
 
-func _piece(rect: Rect2, source: Rect2, sheet: Texture2D = HALL) -> void:
+func _piece(rect: Rect2, source: Rect2, sheet: Texture2D) -> void:
 	draw_texture_rect_region(sheet, rect, source)
 
-func prop(id: int, x: float, y: float, width: float) -> void:
-	_piece(Rect2(x-width/2, y-width/2, width, width), Rect2(id%4*256, id/4*256, 256, 256), KIT)
+func prop(id: int, x: float, y: float) -> void:
+	var size := Tiles.SIZES[id] as Vector2i
+	Tiles.paint(self,id,Vector2(x-size.x/2.0,y-size.y))
 
 func person(row: int, col: int, x: float, y: float, width := 36) -> void:
 	draw_rect(Rect2(x-width*0.36,y-3,width*0.72,5), Color("#49284466"))
@@ -98,92 +101,113 @@ func _draw() -> void:
 		var phase := int(step_time*10)%4
 		_piece(Rect2(ground-Vector2(20,60),Vector2(40,60)),Rect2(face*64,phase*96,64,96),traveller)
 	if picked:
-		prop(10,ground.x-20,ground.y-15,32)
+		prop(19,ground.x-20,ground.y-1)
 	if room=="S09-hotel":
 		RainyArrival.trees(self,feet.y,true)
 		RainyArrival.rain(self,elapsed)
-	if marker > 0:
-		var x := clampf(marker,offset+18,offset+622)
-		var p := Vector2(x,(174 if room=="S09-hotel" else 206)+sin(elapsed*4)*3)
-		draw_circle(p,9,NIGHT)
-		var arrow := PackedVector2Array([Vector2(-5,-3),Vector2(5,-3),Vector2(0,4)])
-		var angle := signf(x-marker)*PI/2
-		for i in 3:
-			arrow[i] = p + arrow[i].rotated(angle)
-		draw_colored_polygon(arrow,GOLD)
+	if marker > 0 and absf(marker-feet.x) < 470:
+		_bubble(Vector2(marker,marker_y-58),"orange",active_encounter<0)
+	for index in encounters.size():
+		var item: Dictionary = encounters[index]
+		if item.section=="S09-metro" or airport():
+			var x := float(item.x)+zone(item.section)*640
+			if absf(x-feet.x)<380:
+				_bubble(Vector2(x,item.y-58),item.type,index==active_encounter)
+
+func _bubble(at: Vector2, kind: String, active: bool) -> void:
+	var point := at.round()
+	var color: Color = BUBBLE_COLORS[kind]
+	if not active:
+		color = color.darkened(.08)
+	var shape := PackedVector2Array([Vector2(-11,-5),Vector2(-8,-8),Vector2(8,-8),Vector2(11,-5),Vector2(11,4),Vector2(8,7),Vector2(0,7),Vector2(-5,11),Vector2(-5,7),Vector2(-8,7),Vector2(-11,4)])
+	for i in shape.size():
+		shape[i] += point
+	draw_colored_polygon(shape,color)
+	shape.append(shape[0])
+	draw_polyline(shape,NIGHT,1)
+	for i in [-5,0,5]:
+		draw_rect(Rect2(point+Vector2(i-1,-1),Vector2(2,2)),NIGHT)
 
 func _floor() -> void:
 	for x in 20:
-		for y in range(4,11):
-			var tile := 352 if (x+y)%5 else 384
-			_piece(Rect2(x*32,y*32,32,32),Rect2(tile,96,32,32),GRID)
-		_piece(Rect2(x*32,288,32,32),Rect2(416,96,32,32),GRID)
-	draw_rect(Rect2(0,128,640,232),Color("#20254140"))
+		for y in range(4,12):
+			var tile := 3 if y==9 else (2 if y==4 else (1 if (x+y)%4==0 else 0))
+			Tiles.paint(self,tile,Vector2(x*32,y*32))
 
 func _terminal(section: String) -> void:
-	draw_rect(Rect2(0,0,640,138),NIGHT)
-	if section == "S09-metro":
-		for i in range(10):
-			_piece(Rect2(i*64,60,64,78),Rect2(1202,466,56,94))
-		for x in [92,300,447]:
-			_piece(Rect2(x,61,59,78),Rect2(772,45,48,94))
-		_piece(Rect2(176,66,98,48),Rect2(791,259,196,95))
-		draw_rect(Rect2(0,132,640,5),Color("#4ca87b"))
-	else:
-		_piece(Rect2(0,32,640,96),Rect2(0,0,640,96),GRID)
-	for x in [0,608]:
-		_piece(Rect2(x,32,32,128),Rect2(320,96,32,128),GRID)
-		prop(11,x+16,156,47)
+	var metro := section == "S09-metro"
+	draw_rect(Rect2(0,26,640,102),NIGHT)
+	for x in range(0,640,128):
+		if metro or section=="S03":
+			for panel in 4:
+				Tiles.paint(self,7,Vector2(x+panel*32,32))
+		else:
+			Tiles.paint(self,5+(x/128)%2,Vector2(x,32))
+	for x in [8,296,616]:
+		Tiles.paint(self,8,Vector2(x,33))
+	for x in [24,603]:
+		prop(20,x,157)
 	match section:
-		"S02", "S02-water":
-			prop(5,85,159,101)
-			person(3,1,154,193)
-			person(3,2,393,169)
-			person(3,3,431,174,30)
-			prop(0,548,142,103)
-			prop(4,320,234,216)
-			for i in range(3):
-				var x := 237 + fmod(elapsed*84+i*54,162)
-				draw_rect(Rect2(x,258,21,2),GOLD)
-		"S03","S04":
-			prop(2,176,127,125)
-			prop(1,475,137,114)
-			person(3,0,173,193)
-			person(3,1,477,193)
-			person(3,2,300,185)
-			prop(9,325,169,36)
-		"S05","S06","S06-exit":
-			draw_rect(Rect2(46,45,140,33),GOLD)
-			draw_rect(Rect2(47,46,138,31),NIGHT)
-			draw_string(ThemeDB.fallback_font,Vector2(47,66),"行李提取   ·   3",HORIZONTAL_ALIGNMENT_CENTER,138,14,GOLD)
-			_piece(Rect2(128,96,320,96),Rect2(0,96,320,96),GRID)
-			for i in range(3):
+		"S02":
+			_sign(21,39,"到达  /  ARRIVALS")
+			prop(9,83,171)
+			prop(24,122,173)
+			person(3,1,154,194)
+			prop(22,237,112)
+			prop(21,431,159)
+			person(3,2,393,204)
+			person(3,3,447,199,30)
+			prop(10,548,194)
+			for x in range(224,416,64):
+				Tiles.paint(self,14,Vector2(x,223))
+			for i in 3:
+				var x := 230+fmod(elapsed*84+i*64,174)
+				draw_rect(Rect2(x,248,12,2),GOLD)
+			_sign(488,108,"饮水  /  WATER")
+		"S03":
+			_sign(115,55,"边检  /  PASSPORTS")
+			_sign(418,55,"问讯  /  INFORMATION")
+			person(3,0,176,154)
+			person(3,1,475,154)
+			prop(11,176,182)
+			prop(12,475,181)
+			for x in [101,205,275,348,416,535]:
+				prop(23,x,204)
+			draw_rect(Rect2(102,182,73,2),Color("#977089"))
+			draw_rect(Rect2(207,182,67,2),Color("#977089"))
+			draw_rect(Rect2(418,182,116,2),Color("#977089"))
+			person(3,2,330,212)
+			prop(18,351,212)
+			prop(9,578,159)
+		"S05":
+			_sign(38,55,"行李提取  /  BAGGAGE 3")
+			draw_texture(Tiles.CAROUSEL,Vector2(160,114))
+			for i in 3:
 				if picked and i==2:
 					continue
-				var t := fposmod(elapsed*76+i*222,666)
-				var point := Vector2.ZERO
-				var half := t >= 333
-				t = fmod(t,333)
-				if t<248:
-					point = Vector2(164+t,111)
-				else:
-					point = Vector2(412,138)+Vector2.UP.rotated((t-248)*PI/85)*27
-				if half:
-					point = Vector2(576,276)-point
-				prop(8+i,point.x,point.y-12,39)
-			prop(6,568,137,129)
-			person(3,2,469,191)
-			person(3,3,495,195,30)
+				var phase := fposmod(elapsed*.6+i*TAU/3,TAU)
+				prop(17+i,304+127*cos(phase),157+29*sin(phase))
+			prop(15,568,187)
+			person(3,2,469,194)
+			person(3,3,495,198,30)
+			prop(20,93,177)
+			prop(9,71,208)
 		_:
-			var metro := section == "S09-metro"
-			draw_rect(Rect2(0,36,640,25),Color("#167351") if metro else NIGHT)
-			var line := "2    LONGYANG RD    →    EAST NANJING RD" if metro else "MAGLEV    →    LONGYANG ROAD"
-			draw_string(ThemeDB.fallback_font,Vector2(0,54),line,HORIZONTAL_ALIGNMENT_CENTER,640,14,GOLD)
-			prop(5,100,151,113)
-			prop(3,264 if metro else 445,137,107)
-			prop(7,548,146,118)
-			person(3,0,363,183)
-			person(3,3,144,187,30)
+			_sign(224,45,"2  /  EAST NANJING ROAD" if metro else "磁浮  /  MAGLEV")
+			prop(9,100,167)
+			prop(22,184,121)
+			prop(13,264 if metro else 445,182)
+			prop(16,548,176)
+			prop(24,512,178)
+			person(3,0,363,200)
+			person(3,3,144,195,30)
+
+func _sign(x: int,y: int,message: String) -> void:
+	var font := ThemeDB.fallback_font
+	var width := font.get_string_size(message,HORIZONTAL_ALIGNMENT_LEFT,-1,10).x+18
+	draw_rect(Rect2(x,y,width,19),Color("#18243d"))
+	draw_rect(Rect2(x,y,width,1),Color("#74859b"))
+	draw_string(font,Vector2(x+9,y+13),message,HORIZONTAL_ALIGNMENT_LEFT,-1,10,GOLD)
 
 func _platform() -> void:
 	draw_rect(Rect2(0,28,640,165),NIGHT)
@@ -209,7 +233,7 @@ func _cabin() -> void:
 		for streak in range(4):
 			var drift := fposmod(streak*43-elapsed*260,140)
 			draw_rect(Rect2(x+8+drift,94+streak*10,8,1),Color("#efba76"))
-		prop(5,x+78,180,130)
+		prop(9,x+78,182)
 	person(3,3,320,211,32)
 
 func _train() -> void:

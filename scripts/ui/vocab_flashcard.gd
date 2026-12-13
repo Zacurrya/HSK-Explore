@@ -1,43 +1,43 @@
 extends VBoxContainer
 ## Shared, one-word presentation for vocabulary introductions.
 const PEOPLE := preload("res://assets/art/characters/pudong_people.png")
-const PROPS := preload("res://assets/art/props/pudong_interior.png")
+const Tiles := preload("res://scripts/airport/terminal_tiles.gd")
 const CITY := preload("res://assets/art/backgrounds/shanghai_city.png")
 const TRAIN := preload("res://assets/art/backgrounds/shanghai_maglev_night.png")
-const AIRPORT := preload("res://assets/art/backgrounds/airport_baggage_tilesheet.png")
+
 
 const MODERN_HOTEL := preload("res://assets/art/backgrounds/modern_hotel.png")
 
 const PICTURES := {
 	"二": [preload("res://assets/art/props/two_fingers.png"), Rect2(0,0,48,48)],
-	"中国": [AIRPORT, Rect2(178,484,53,76)],
+	"中国": [preload("res://assets/art/props/china_flag.png"), Rect2(0,0,48,32)],
 	"上海": [CITY, Rect2(0,352,352,320)],
 	"我们": [PEOPLE, Rect2(256,576,256,192)],
 	"你好": [PEOPLE, Rect2(128,576,128,192)],
 	"谢谢": [PEOPLE, Rect2(128,576,128,192)],
-	"水": [PROPS, Rect2(0,0,256,256)],
-	"热": [PROPS, Rect2(91,96,42,53)],
-	"冷": [PROPS, Rect2(126,96,42,53)],
-	"名字": [PROPS, Rect2(512,0,256,256)],
-	"包": [PROPS, Rect2(512,512,256,256)],
 	"哪儿": [CITY, Rect2(704,736,352,256)],
-	"一": [PROPS, Rect2(256,512,256,256)],
-	"三": [PROPS, Rect2(0,512,768,256)],
-	"票": [PROPS, Rect2(768,0,256,256)],
 	"快": [TRAIN, Rect2(150,590,1620,157)],
 	"地铁": [CITY, Rect2(704,736,352,256)],
 	"饭店": [MODERN_HOTEL, Rect2(0,0,520,260)]
 }
 
+const TERMINAL_ICONS := {"咖啡":21,"水":10,"热":10,"冷":10,"名字":11,"包":19,"一":18,"三":19,"票":13}
+
 var pronunciation := AudioStreamPlayer.new()
 
 func _init(word: String, pinyin: String, meaning: String) -> void:
 	add_theme_constant_override("separation", 3)
-	if PICTURES.has(word):
-		var picture: Array = PICTURES[word]
-		var region := AtlasTexture.new()
-		region.atlas = picture[0]
-		region.region = picture[1]
+	if PICTURES.has(word) or TERMINAL_ICONS.has(word):
+		var region: AtlasTexture
+		if TERMINAL_ICONS.has(word):
+			region = Tiles.icon(TERMINAL_ICONS[word])
+			if word in ["热","冷"]:
+				region.region = Rect2(region.region.position+Vector2(4 if word=="热" else 11,15),Vector2(8,13))
+		else:
+			var picture: Array = PICTURES[word]
+			region = AtlasTexture.new()
+			region.atlas = picture[0]
+			region.region = picture[1]
 		var image := TextureRect.new()
 		image.texture = region
 		image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE

@@ -15,3 +15,5 @@ Before making design, art, writing, or implementation decisions for this game, r
 - Present sentences on short, wide dialogue cards. Introduce vocabulary on a separate, narrower flashcard with Hanzi, pinyin, an English meaning, and a relevant image. Keep recall on its own card.
 
 - Keep announcement dialogue text-only and use the selected voice for vocabulary pronunciation. Continue from hotel reception into the guest room. Reuse taught words in the receptionist dialogue and quiz. Anchor flashcards and their actions inside the viewport.
+- Keep airport fixtures at their native pixel dimensions. Use 32 px grid tiles for floors and repeatable architectural modules, with multi-cell extents for larger props. Review NPC sightlines at character scale.
+- Use orange speech bubbles for story progression, blue for optional vocabulary or tasks, and white for tips and ambient conversation. Keep optional encounters independent of the story stop.

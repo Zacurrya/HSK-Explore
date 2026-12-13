@@ -1,5 +1,7 @@
 extends Node2D
 
+@export var starting_stop := 0
+
 const Art := preload("res://scripts/airport/terminal_art.gd")
 const Book := preload("res://scripts/airport/word_book.gd")
 const INK := Color("#17223a")
@@ -34,6 +36,13 @@ var card := 0
 var walking := false
 var destination := Vector2.ZERO
 var action: Button
+var encounter_index := -1
+var side_quiz := false
+var exercise: Dictionary
+var exercise_selection: Array
+var exercise_choices: Array
+var match_word := ""
+var match_missed := false
 var phone_from_review := false
 var page := 0
 var book_only := false
@@ -79,6 +88,8 @@ func _ready() -> void:
 			else:
 				_hotel()
 	else:
+		stop = clampi(starting_stop,0,book.route.stops.size()-1)
+		art.feet.x = Art.zone(book.route.stops[stop].source)*640+52
 		_select()
 
 func _center() -> void:
@@ -92,6 +103,7 @@ func _clear() -> void:
 	walking = false
 	art.moving = false
 	art.marker = 0
+	art.encounters = []
 	destination = Vector2.ZERO
 	for child in ui.get_children():
 		ui.remove_child(child)
@@ -284,12 +296,20 @@ func _hud() -> void:
 	_clear()
 	walking = true
 	art.marker = current.x
+	art.marker_y = 193.0
+	if current.source == "S09-hotel":
+		art.marker_y = 123 if in_lobby else 184
+	elif current.source in ["S03","S04"]:
+		art.marker_y = 151
+	elif current.source == "S08":
+		art.marker_y = 211 if maglev_phase==MaglevPhase.ATTENDANT else 193
+	art.encounters = book.route.get("encounters",[])
 	_location_bar(current.room)
 	_panel(Rect2(0,322,640,38))
 	_label(current.objective,Rect2(4,323,509,19),13)
-	_label("Arrows or tap to move   ·   E to interact",Rect2(4,341,509,17),10,MINT)
+	_label("Orange · Story     Blue · Optional     White · Chat",Rect2(4,341,509,17),10,MINT)
 	action = _button("Interact",Rect2(518,326,112,30),_interact)
-	action.disabled = not _near()
+	_update_interaction()
 
 func _location_bar(location: String) -> void:
 	_panel(Rect2(0,0,640,28))
@@ -361,6 +381,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		_book()
 	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		var point := get_local_mouse_position()+Vector2(art.scroll(),0)
+		for item in art.encounters:
+			var npc_x: float = Art.zone(item.section)*640+item.x
+			if art.airport() and absf(point.x-npc_x)<19 and point.y>item.y-65 and point.y<item.y+7:
+				destination = Vector2(npc_x,231)
+				return
 		if absf(point.x-current.x)<56 and point.y<254:
 			destination = Vector2(current.x,(152 if in_lobby else 196) if current.source=="S09-hotel" else 234)
 		else:
@@ -400,12 +425,46 @@ func _process(delta: float) -> void:
 	if art.airport() and Rect2(218,226,204,42).has_point(art.feet):
 		velocity.x += 100
 	art.feet = (art.feet + velocity*delta).clamp(Vector2(22,(145 if in_lobby else 185) if current.source=="S09-hotel" else 213),Vector2(art.limit(),313))
-	action.disabled = not _near()
+	_update_interaction()
 	if get_viewport().gui_get_focus_owner() != null:
 		get_viewport().gui_get_focus_owner().release_focus()
 
+func _update_interaction() -> void:
+	encounter_index = -1
+	var closest := absf(art.feet.x-current.x) if _near() else INF
+	if art.airport():
+		for index in art.encounters.size():
+			var item: Dictionary = art.encounters[index]
+			var x: float = Art.zone(item.section)*640+item.x
+			var distance := absf(art.feet.x-x)
+			if distance < 43 and distance < closest:
+				closest = distance
+				encounter_index = index
+	art.active_encounter = encounter_index
+	action.disabled = not _near() and encounter_index<0
+	action.text = "Talk  ·  E" if encounter_index>=0 else "Interact  ·  E"
+
+func _chat(item: Dictionary) -> void:
+	_clear()
+	_frame(item.speaker,item.text)
+	if item.type == "blue":
+		_button("Learn optional word",Rect2(190,282,260,40),_side_word.bind(item),true)
+		_button("Back",Rect2(469,282,94,40),_hud)
+	else:
+		_button("Back",Rect2(217,282,206,40),_hud,true)
+
+func _side_word(item: Dictionary) -> void:
+	side_quiz = true
+	_teach(item.word,"What is the Mandarin word for coffee?")
+
 func _interact() -> void:
-	if walking and _near():
+	if not walking:
+		return
+	_update_interaction()
+	if encounter_index>=0:
+		_chat(art.encounters[encounter_index])
+		return
+	if _near():
 		art.face = 2
 		Sound.play("gate" if current.source in ["S06-exit","S08","S09-metro"] else "page")
 		if at_platform:
@@ -425,10 +484,7 @@ func _pick_bag(retry := false) -> void:
 	for i in range(3):
 		var handler := _question if i==2 else _pick_bag.bind(true)
 		var button := _button("",Rect2(118+i*141,239,122,83),handler,i==0)
-		var icon := AtlasTexture.new()
-		icon.atlas = Art.KIT
-		icon.region = Rect2(i*256,512,256,256)
-		button.icon = icon
+		button.icon = Art.Tiles.icon(17+i)
 		button.expand_icon = true
 		button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
@@ -447,7 +503,7 @@ func _question() -> void:
 		_button("热水   rè shuǐ",Rect2(122,285,185,42),_drink.bind("热水   ·   Hot water"),true)
 		_button("冷水   lěng shuǐ",Rect2(333,285,185,42),_drink.bind("冷水   ·   Cold water"))
 	elif line[1] == "":
-		_recall(line[2],line[0],_next)
+		_begin_practice(line[2],line[0])
 	else:
 		_panel(Rect2(53,241,534,96))
 		_label(line[0],Rect2(65,246,510,48),14)
@@ -477,7 +533,7 @@ func _teach(word: String, prompt: String) -> void:
 	var proceed := Button.new()
 	proceed.text = "Try it"
 	proceed.custom_minimum_size.y = 31
-	proceed.pressed.connect(_recall.bind(word,prompt,_next))
+	proceed.pressed.connect(_begin_practice.bind(word,prompt))
 	stack.add_child(proceed)
 	proceed.grab_focus()
 
@@ -507,6 +563,126 @@ func _word(word: String) -> void:
 	_label(word,Rect2(65,238,163,48),26,GOLD)
 	_label(item[0],Rect2(228,239,155,46),18,PAPER)
 	_label(item[1],Rect2(383,239,188,46),15,MINT)
+
+func _begin_practice(word: String, prompt: String) -> void:
+	if side_quiz:
+		_recall(word,prompt,_finish_side_word)
+		return
+	exercise = current.get("exercises",{}).get(str(card),{})
+	if exercise.is_empty():
+		_recall(word,prompt,_next)
+		return
+	answer = word
+	callback = _next
+	match exercise.kind:
+		"missing":
+			_missing_word()
+		"order":
+			exercise_selection = []
+			exercise_choices = exercise.tiles.duplicate()
+			exercise_choices.shuffle()
+			if exercise_choices == exercise.tiles:
+				exercise_choices.reverse()
+			_sentence_order()
+		"match":
+			exercise_selection = []
+			exercise_choices = exercise.words.duplicate()
+			exercise_choices.shuffle()
+			if exercise_choices == exercise.words:
+				exercise_choices.reverse()
+			match_word = ""
+			match_missed = false
+			_translation_match()
+
+func _finish_side_word() -> void:
+	side_quiz = false
+	_hud()
+
+func _missing_word() -> void:
+	_clear()
+	_frame("MISSING WORD",exercise.meaning)
+	_label(exercise.sentence,Rect2(78,233,484,40),27,GOLD)
+	for i in exercise.choices.size():
+		var word: String = exercise.choices[i]
+		_button(word,Rect2(65+i*171,279,165,40),_grade.bind(word),i==0)
+
+func _sentence_order() -> void:
+	_clear()
+	_panel(Rect2(58,142,524,195))
+	_label("ARRANGE THE SENTENCE",Rect2(69,147,502,21),12,MINT)
+	_label(exercise.meaning,Rect2(69,171,502,30),15)
+	var assembled := "   ".join(PackedStringArray(exercise_selection))
+	_label(assembled if not assembled.is_empty() else "Choose the first tile",Rect2(69,202,502,38),21,GOLD)
+	for i in exercise_choices.size():
+		var tile: String = exercise_choices[i]
+		var button := _button(tile,Rect2(112+139*i,250,134,34),_append_tile.bind(tile),not exercise_selection.has(tile) and exercise_selection.size()==i)
+		button.disabled = exercise_selection.has(tile)
+	var undo := _button("Undo",Rect2(113,291,130,33),_undo_tile)
+	undo.disabled = exercise_selection.is_empty()
+	var submit := _button("Check sentence",Rect2(374,291,149,33),_submit_sentence,exercise_selection.size()==exercise.tiles.size())
+	submit.disabled = exercise_selection.size()!=exercise.tiles.size()
+
+func _append_tile(tile: String) -> void:
+	exercise_selection.append(tile)
+	_sentence_order()
+
+func _undo_tile() -> void:
+	exercise_selection.pop_back()
+	_sentence_order()
+
+func _submit_sentence() -> void:
+	if exercise_selection==exercise.tiles:
+		_grade(answer)
+		return
+	_clear()
+	book.grade(answer,false,current.source)
+	_frame("ONE MORE LOOK","The correct order is %s." % "".join(PackedStringArray(exercise.tiles)))
+	_button("Continue",Rect2(222,287,196,40),callback,true)
+
+func _translation_match(message := "Choose a Chinese word, then its meaning.") -> void:
+	_clear()
+	_panel(Rect2(58,113,524,224))
+	_label("MATCH THE TRANSLATION",Rect2(69,118,502,22),12,MINT)
+	_label(message,Rect2(69,142,502,32),14)
+	var first_available: bool = match_word.is_empty()
+	for i in exercise.words.size():
+		var word: String = exercise.words[i]
+		var translation: String = exercise_choices[i]
+		var left := _button(word+("  ✓" if _is_matched(word) else ("  ›" if word==match_word else "")),Rect2(77,177+i*40,227,34),_select_match.bind(word),first_available and not _is_matched(word))
+		if not _is_matched(word):
+			first_available = false
+		left.disabled = _is_matched(word)
+		var right := _button(book.words[translation][1],Rect2(331,177+i*40,232,34),_match_translation.bind(translation),not match_word.is_empty() and i==0 and not _is_matched(translation))
+		right.disabled = match_word.is_empty() or _is_matched(translation)
+	_button("Show answers",Rect2(391,300,172,30),_show_matches)
+
+func _is_matched(word: String) -> bool:
+	return exercise_selection.has(word)
+
+func _select_match(word: String) -> void:
+	match_word = word
+	_translation_match("Which meaning matches %s?" % word)
+
+func _match_translation(word: String) -> void:
+	if match_word!=word:
+		match_missed = true
+		_translation_match("Try another meaning for %s." % match_word)
+		return
+	exercise_selection.append(word)
+	match_word = ""
+	if exercise_selection.size() == exercise.words.size():
+		_grade("" if match_missed else answer)
+	else:
+		_translation_match("Match another pair.")
+
+func _show_matches() -> void:
+	_clear()
+	book.grade(answer,false,current.source)
+	var pairs: PackedStringArray = []
+	for word in exercise.words:
+		pairs.append("%s  ·  %s" % [word,book.words[word][1]])
+	_frame("TRANSLATIONS","\n".join(pairs))
+	_button("Continue",Rect2(222,282,196,40),callback,true)
 
 func _recall(word: String, prompt: String, done: Callable) -> void:
 	_clear()

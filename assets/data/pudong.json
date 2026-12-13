@@ -32,6 +32,7 @@
     },
     {
       "source":"S04", "room":"INFORMATION", "objective":"Ask at the information desk about your bag", "x":475,
+      "exercises": {"1": {"kind": "order", "meaning": "Where is the bag?", "tiles": ["包", "在", "哪儿"]}},
       "cards":[
         ["You show your tag. The clerk points to a picture of a bag.", "包", "Name the item on your tag."],
         ["包在哪儿？   Bāo zài nǎr?\nWhere’s the bag?", "哪儿", "Which word asks about a place?"],
@@ -54,6 +55,7 @@
     },
     {
       "source":"S06-exit", "room":"ARRIVALS", "objective":"Take your bag through the arrivals doors", "x":568,
+      "exercises": {"0": {"kind": "missing", "sentence": "___ 水", "meaning": "hot water", "choices": ["冷", "水", "热"]}},
       "cards":[
         ["A traveller asks about the red tap. Which word did you see?", "", "热"],
         ["Her daughter prefers the blue tap. What does its label say?", "", "冷"]
@@ -85,11 +87,19 @@
     },
     {
       "source":"S09-hotel", "room":"SHANGHAI  •  HOTEL", "objective":"Walk to the hotel entrance", "x":320,
+      "exercises": {"0": {"kind": "match", "words": ["饭店", "票", "包"]}},
       "cards":[
         ["The receptionist checks your reservation. What is the Mandarin word for hotel?", "", "饭店"],
         ["The receptionist smiles. How do you greet her in Mandarin?", "", "你好"],
         ["“Can I get you something to drink?” Ask the receptionist for water.", "", "水"]
       ]
     }
+  ],
+  "encounters": [
+    {"section": "S02", "x": 393, "y": 204, "type": "white", "speaker": "Traveller", "text": "The moving walkway runs toward arrivals. Stand to the side if you need a moment."},
+    {"section": "S02", "x": 447, "y": 199, "type": "blue", "speaker": "Traveller at the kiosk", "text": "I’m going to get a coffee. 看，咖啡。 Can you spot the coffee sign?", "word": "咖啡", "pinyin": "kāfēi", "meaning": "coffee"},
+    {"section": "S03", "x": 330, "y": 212, "type": "white", "speaker": "Traveller", "text": "I keep my passport and boarding pass together until I’m through arrivals."},
+    {"section": "S05", "x": 495, "y": 198, "type": "white", "speaker": "Young passenger", "text": "Lots of bags look alike. My dad ties a ribbon to ours."},
+    {"section": "S07", "x": 363, "y": 200, "type": "white", "speaker": "Rail staff", "text": "Keep your ticket handy until you reach the other end."}
   ]
 }

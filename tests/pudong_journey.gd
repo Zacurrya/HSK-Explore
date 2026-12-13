@@ -1,7 +1,7 @@
 extends SceneTree
 ## Run with an isolated XDG_DATA_HOME. This exercises the real save/reload path.
 var game
-const GRID = preload("res://assets/tilesets/terminal_grid.tres")
+const Tiles = preload("res://scripts/airport/terminal_tiles.gd")
 var missed := false
 
 func _initialize() -> void:
@@ -35,11 +35,9 @@ func _run() -> void:
 		printerr("Use PUDONG_TEST=1 and a clean, isolated user data directory.")
 		quit(2)
 		return
-	var atlas = GRID.get_source(0)
-	assert(atlas.get_tiles_count()==6)
-	assert(atlas.get_tile_texture_region(Vector2i(0,3)).size==Vector2i(320,96))
-	var pixels = atlas.texture.get_image()
-	assert(pixels.get_pixel(0,96).a==0 and pixels.get_pixel(160,144).a==0)
+	assert(Tiles.CAROUSEL.get_size()==Vector2(288,96))
+	assert(Tiles.region(5).size==Vector2i(128,96))
+	assert(Tiles.CAROUSEL.get_image().get_pixel(0,0).a==0)
 	change_scene_to_file("res://scenes/ui/main_menu.tscn")
 	await scene_changed
 	assert(current_scene.words.disabled)
@@ -70,6 +68,17 @@ func _run() -> void:
 	game.name_input.text = "Lin"
 	_press("Start journey")
 	assert(game.art.avatar==expected)
+	game.art.feet = Vector2(393,231)
+	_key(KEY_E)
+	_press("Back")
+	assert(game.stop==0)
+	game.art.feet = Vector2(447,231)
+	_key(KEY_E)
+	_press("Learn optional word")
+	_press("Try it")
+	game._typed("kafei")
+	assert(game.stop==0 and game.book.records.has("咖啡"))
+	game.art.feet = Vector2(52,250)
 	_press("Phone")
 	_press("Pronunciation · Woman")
 	assert(_find_button(game.ui,"Pronunciation · Man") != null)
@@ -103,7 +112,7 @@ func _run() -> void:
 		game.destination = Vector2(game.current.x,196 if index==10 else 234)
 		for frame in range(600):
 			game._process(1.0/60)
-			if game._near():
+			if game.art.feet.distance_to(game.destination)<7:
 				break
 		assert(game._near())
 		_key(KEY_E)
@@ -171,6 +180,21 @@ func _run() -> void:
 					assert(candidates.size()==1 and candidates[0].playing)
 					assert(candidates[0].stream.resource_path.ends_with("_male.wav"))
 				_press("Try it")
+			var exercise: Dictionary = game.current.get("exercises",{}).get(str(game.card),{})
+			match exercise.get("kind",""):
+				"missing":
+					_press("热")
+					continue
+				"order":
+					for tile in exercise.tiles:
+						_press(tile)
+					_press("Check sentence")
+					continue
+				"match":
+					for word in exercise.words:
+						_press(word)
+						_press(game.book.words[word][1])
+					continue
 			_press("Show choices")
 			var choice: String = game.answer
 			if choice=="水" and not missed:
@@ -189,7 +213,7 @@ func _run() -> void:
 	assert(saved.player_name == "Lin")
 	if custom:
 		assert(saved.look==[2,1,1,1])
-	assert(saved.records.has("二") and saved.records.size()==18 and saved.avatar==expected)
+	assert(saved.records.has("二") and saved.records.size()==19 and saved.avatar==expected)
 	assert(saved.records["水"].hits==2 and saved.records["水"].places.size()==2)
 	assert(saved.records["水"].due>Time.get_unix_time_from_system())
 	assert(saved.status("谢谢").begins_with("Familiar"))

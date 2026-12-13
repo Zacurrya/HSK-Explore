@@ -17,6 +17,9 @@ func _init() -> void:
 		for item in scene.new_words:
 			words[item.word] = [item.pinyin, item.meaning]
 	words.merge(route.supplement, true)
+	for item in route.get("encounters",[]):
+		if item.has("word"):
+			words[item.word] = [item.pinyin,item.meaning]
 	if file.load(SAVE) == OK:
 		records = file.get_value("book", "words", {})
 		avatar = clampi(file.get_value("book", "avatar", 0), 0, 3)

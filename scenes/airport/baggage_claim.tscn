@@ -1,6 +1,7 @@
 [gd_scene load_steps=2 format=3]
 
-[ext_resource type="Script" path="res://scripts/airport/baggage_claim.gd" id="1_baggage"]
+[ext_resource type="Script" path="res://scripts/airport/journey.gd" id="1"]
 
 [node name="BaggageClaim" type="Node2D"]
-script = ExtResource("1_baggage")
+script = ExtResource("1")
+starting_stop = 4
