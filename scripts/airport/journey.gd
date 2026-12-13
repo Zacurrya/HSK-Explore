@@ -650,6 +650,12 @@ func _menu() -> void:
 	get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn")
 
 func _near() -> bool:
+	if current.get("source","") in ["S12-night-corridor","S12-night-home-room"]:
+		return art.feet.distance_to(Vector2(30,240))<35 or art.feet.distance_to(Vector2(1032,218))<35
+	if current.get("source","") in ["S12-night-lobby","S12-night-home-lift"]:
+		return art.feet.distance_to(Vector2(320,300))<35 or art.feet.distance_to(Vector2(550,240))<35
+	if current.get("source","") in ["S12-night-street","S12-night-home"]:
+		return art.feet.distance_to(Vector2(320,215))<35 or art.feet.distance_to(Vector2(1740,240))<35
 	if current.get("source","").begins_with("S12-night"):
 		return art.feet.distance_to(Vector2(current.x,current.get("y",230)))<35
 	if current.source=="S02":
@@ -657,7 +663,7 @@ func _near() -> bool:
 	if art.room=="hotel_corridor":
 		return absf(art.feet.y-218)<30 and absf(art.feet.x-(80+roundf((art.feet.x-80)/136.0)*136))<24
 	if art.room=="hotel_room":
-		return art.phone_ringing and art.feet.distance_to(Vector2(206,220))<40
+		return art.feet.distance_to(Vector2(45,230))<35 or (art.phone_ringing and art.feet.distance_to(Vector2(206,220))<40)
 	if art.room=="S09-curb":
 		return art.cab_time>=4.1 and art.feet.distance_to(Vector2(current.x,252))<53
 	if art.cleared:
@@ -916,6 +922,14 @@ func _interact() -> void:
 		elif art.room=="hotel_corridor":
 			_inspect_hotel_door()
 		elif art.room=="hotel_room":
+			if art.feet.distance_to(Vector2(45,230))<35:
+				phone_delay = -1.0
+				art.phone_ringing = false
+				if is_instance_valid(phone_audio):
+					phone_audio.stop()
+				_night_walk("S12-night-room","HOTEL ROOM","Leave your room",45,230)
+				_night_walk_interact()
+				return
 			art.phone_ringing = false
 			if is_instance_valid(phone_audio):
 				phone_audio.stop()
@@ -1966,7 +1980,7 @@ func _settle_in() -> void:
 
 
 func _hotel_free_walk() -> void:
-	current = {"source":"S10-hotel-phone","x":206,"room":"HOTEL ROOM","objective":"Explore your room"}
+	current = {"source":"S10-hotel-phone","x":206,"room":"HOTEL ROOM","objective":"Explore your room or leave through the door"}
 	in_lobby = false
 	_hud()
 	art.marker = 0
@@ -1980,7 +1994,7 @@ func _night_call_prompt() -> void:
 	art.phone_ringing = true
 	art.marker = 206
 	art.marker_y = 220
-	ui.get_node("Objective").text = "Call room service"
+	ui.get_node("Objective").text = "Call room service or leave your room"
 
 
 func _ring_hotel_phone() -> void:
@@ -2159,22 +2173,48 @@ func _night_walk_hud() -> void:
 
 
 func _night_walk_interact() -> void:
+	if current.source in ["S12-night-corridor","S12-night-home-room"]:
+		if art.feet.x>900:
+			if book.file.get_value("book","first_night_complete",false):
+				_night_home_room()
+			else:
+				_clear()
+				await fade.cross(func():
+					art.room = "hotel_room"
+					art.feet = Vector2(75,230)
+					_hotel_free_walk()
+				)
+			return
+		current.source = "S12-night-corridor"
+	if current.source in ["S12-night-lobby","S12-night-home-lift"]:
+		if art.feet.x>480:
+			_night_home_corridor()
+			return
+		current.source = "S12-night-lobby"
+	if current.source in ["S12-night-street","S12-night-home"]:
+		if art.feet.x<500:
+			_night_home_lobby()
+			return
+		current.source = "S12-night-street"
 	match current.source:
 		"S12-night-room":
 			_clear()
 			await fade.cross(func():
 				art.room = "hotel_corridor"
-				art.feet = Vector2(1032,240)
+				art.feet = Vector2(995,240)
 				_night_walk("S12-night-corridor","HOTEL • FLOOR 17","Walk to the lift",30,240)
 			)
 		"S12-night-corridor":
 			_clear()
 			await fade.cross(func():
 				_set_lobby()
-				art.feet = Vector2(550,240)
+				art.feet = Vector2(510,240)
 				_night_walk("S12-night-lobby","HOTEL RECEPTION","Leave the hotel",320,300)
 			)
 		"S12-night-lobby":
+			if book.file.get_value("book","first_night_complete",false):
+				_night_leave_hotel()
+				return
 			_night_dialogue("RECEPTIONIST","你去哪儿？","nǐ qù nǎ er _",["你","去","哪儿"],_night_hunger_recall)
 		"S12-night-street":
 			_night_shop_arrival()
@@ -2213,7 +2253,7 @@ func _night_leave_hotel() -> void:
 	await fade.cross(func():
 		in_lobby = false
 		art.room = "S09-night-street"
-		art.feet = Vector2(320,205)
+		art.feet = Vector2(360,240)
 		_start_rain()
 		_night_walk("S12-night-street","SHANGHAI • NIGHT","Walk to 7-Eleven",1740,240)
 	)
