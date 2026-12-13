@@ -538,7 +538,7 @@ func _return_to_place() -> void:
 	if stop == book.route.stops.size():
 		if art.room=="hotel_room" and current.get("source","")=="S10-hotel-phone" and current.has("objective"):
 			_hud()
-			art.marker = 171 if art.phone_ringing else 0
+			art.marker = 206 if art.phone_ringing else 0
 			art.marker_y = 220
 			art.story_npc = false
 		elif art.room=="hotel_room":
@@ -553,7 +553,7 @@ func _menu() -> void:
 
 func _near() -> bool:
 	if art.room=="hotel_room":
-		return art.phone_ringing and art.feet.distance_to(Vector2(171,220))<40
+		return art.phone_ringing and art.feet.distance_to(Vector2(206,220))<40
 	if art.room=="S09-curb":
 		return art.cab_time>=4.1 and art.feet.distance_to(Vector2(current.x,252))<53
 	if art.cleared:
@@ -584,7 +584,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		var point := get_local_mouse_position()+Vector2(art.scroll(),art.vertical_scroll())
 		if art.room=="hotel_room":
-			destination = Vector2(171,220) if point.distance_to(Vector2(171,185))<45 else point.clamp(Vector2(22,213),Vector2(618,313))
+			destination = Vector2(206,220) if point.distance_to(Vector2(206,135))<45 else point.clamp(Vector2(22,213),Vector2(618,313))
 			return
 		if art.room=="S03":
 			if art.cleared:
@@ -1623,7 +1623,7 @@ func _settle_in() -> void:
 
 
 func _hotel_free_walk() -> void:
-	current = {"source":"S10-hotel-phone","x":171,"room":"HOTEL  •  YOUR ROOM","objective":"Explore your room"}
+	current = {"source":"S10-hotel-phone","x":206,"room":"HOTEL  •  YOUR ROOM","objective":"Explore your room"}
 	in_lobby = false
 	_hud()
 	art.marker = 0
@@ -1635,7 +1635,7 @@ func _hotel_free_walk() -> void:
 func _ring_hotel_phone() -> void:
 	phone_delay = -1.0
 	art.phone_ringing = true
-	art.marker = 171
+	art.marker = 206
 	art.marker_y = 220
 	ui.get_node("Objective").text = "Answer the telephone"
 	if not is_instance_valid(phone_audio):
