@@ -1735,12 +1735,38 @@ func _taxi_lesson() -> void:
 
 
 func _taxi_answer(correct: bool) -> void:
+	if not correct:
+		_clear()
+		_panel(Rect2(88,219,464,118))
+		_label("Where are you from?",Rect2(98,226,444,24),14)
+		_ruby("你是哪国人？",Rect2(98,253,444,36),17,11,"nǐ shì nǎ guó rén _")
+		_button("Continue",Rect2(394,296,148,30),_taxi_speak,true)
+		return
+	_taxi_speak()
+
+func _taxi_speak() -> void:
+	current.source = book.route.taxi.source
+	_night_dialogue("TAXI DRIVER","你说中文吗？","nǐ shuō zhōng wén ma _",["你","说","中文","吗"],_taxi_recall_you)
+
+func _taxi_recall_you() -> void:
+	_recall("你","How do you say ‘you’?",_taxi_recall_ma)
+
+func _taxi_recall_ma() -> void:
 	_clear()
-	var line: Array = book.route.taxi.origin
-	_frame("TAXI DRIVER",("That’s right! You heard this at passport control. " if correct else "Remember the woman at passport control? ") + line[2])
-	_literal(book.route.taxi.literal,231)
-	_ruby(line[0],Rect2(66,251,508,36),16,10,line[1])
-	_button("Continue",Rect2(256,287,128,33),_taxi_name,true)
+	_panel(Rect2(88,190,464,147))
+	_label("Which particle makes this a yes/no question?",Rect2(98,198,444,24),13)
+	_ruby("你说中文＿？",Rect2(98,228,444,43),19,12,"nǐ shuō zhōng wén _ _")
+	_word_button("吗",Rect2(108,283,206,40),_taxi_ma_answer.bind(true),false,"","ma")
+	_word_button("的",Rect2(326,283,206,40),_taxi_ma_answer.bind(false),false,"","de")
+
+func _taxi_ma_answer(correct: bool) -> void:
+	book.grade("吗",correct,current.source,false)
+	_clear()
+	_panel(Rect2(88,190,464,147))
+	_ruby("你说中文吗？",Rect2(98,199,444,43),19,12,"nǐ shuō zhōng wén ma _")
+	_label("You · speak · Chinese · question?",Rect2(98,246,444,20),12)
+	_label("Do you speak Chinese?",Rect2(98,268,444,22),14,MINT)
+	_button("Continue",Rect2(394,298,148,30),_taxi_name,true)
 
 func _taxi_name() -> void:
 	var line: Array = book.route.taxi.name
