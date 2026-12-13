@@ -80,13 +80,8 @@ static func audio_button(player: AudioStreamPlayer) -> Button:
 	button.icon = preload("res://assets/art/ui/audio_icon.png")
 	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	for state in ["normal","hover","pressed","focus"]:
-		var style := StyleBoxFlat.new()
-		style.bg_color = Color("#25465d") if state=="normal" else Color("#416889")
-		style.border_color = Color("#83c6c9") if state=="normal" else Color("#ffd189")
-		style.set_border_width_all(1)
-		style.set_corner_radius_all(5)
-		button.add_theme_stylebox_override(state,style)
+	for state in ["normal","hover","pressed","focus","disabled"]:
+		button.add_theme_stylebox_override(state,StyleBoxEmpty.new())
 	button.custom_minimum_size = Vector2(34,26)
 	button.tooltip_text = "Replay pronunciation"
 	button.accessibility_name = "Replay pronunciation"
