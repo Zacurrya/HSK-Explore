@@ -17,6 +17,9 @@ var challenge_buttons: Array[Button] = []
 var counting_round := 0
 var counting_challenge_active := false
 var count_values := [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+var scene_fade: ColorRect
+var transitioning := false
+var immigration_time := 0.0
 
 
 func _ready() -> void:
@@ -26,6 +29,7 @@ func _ready() -> void:
 			if str(candidate.get("id", "")) == curriculum_scene_id:
 				scene_data = candidate
 				break
+	_create_fade()
 	queue_redraw()
 	_create_objective()
 	_create_lesson()
@@ -45,12 +49,31 @@ func _draw() -> void:
 			draw_rect(Rect2(452, 86, 118, 124), Color("#8294a0"))
 			draw_string(ThemeDB.fallback_font, Vector2(476, 76), "EXIT", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#f7d991"))
 		"S03":
-			draw_rect(Rect2(0, 0, 640, 220), Color("#35455b"))
-			for x in [56, 250, 444]:
-				draw_rect(Rect2(x, 58, 140, 126), Color("#26354b"))
-				draw_rect(Rect2(x + 8, 66, 124, 90), Color("#536c82"))
-				draw_rect(Rect2(x + 8, 162, 124, 22), Color("#d0a66d"))
-			draw_string(ThemeDB.fallback_font, Vector2(256, 42), "PASSPORT CONTROL", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color("#f1d49a"))
+		# One long hall, with separate domestic and foreign-passport lanes.
+		draw_rect(Rect2(0, 0, 640, 720), Color("#35455b"))
+		for y in range(0, 720, 32):
+			draw_rect(Rect2(0, y, 640, 1), Color("#73808e"))
+		for x in range(0, 640, 32):
+			draw_rect(Rect2(x, 0, 1, 720), Color("#73808e"))
+		for x in [55, 345]:
+			draw_rect(Rect2(x, 112, 238, 72), Color("#26354b"))
+			draw_rect(Rect2(x + 9, 124, 220, 49), Color("#8294a0"))
+			draw_rect(Rect2(x + 9, 174, 220, 12), Color("#d0a66d"))
+		draw_rect(Rect2(54, 28, 235, 64), Color("#223249"))
+		draw_rect(Rect2(345, 28, 237, 64), Color("#223249"))
+		draw_string(ThemeDB.fallback_font, Vector2(68, 55), "中国公民  /  CHINESE NATIONALS", HORIZONTAL_ALIGNMENT_LEFT, 210, 12, Color("#f1d49a"))
+		draw_string(ThemeDB.fallback_font, Vector2(360, 55), "外国人  /  FOREIGNERS", HORIZONTAL_ALIGNMENT_LEFT, 210, 13, Color("#f1d49a"))
+		for y in range(218, 690, 88):
+			for x in [68, 284, 354, 573]:
+				draw_rect(Rect2(x, y, 4, 72), Color("#d7b889"))
+			draw_rect(Rect2(72, y + 7, 214, 3), Color("#cdb582"))
+			draw_rect(Rect2(358, y + 7, 217, 3), Color("#cdb582"))
+		for i in range(13):
+			_draw_queue_person(Vector2(166 + (i % 2) * 43, 630 - i * 31), i)
+		_draw_queue_person(Vector2(460, 350), 20)
+		# The separate exit is behind the two passport desks.
+		draw_rect(Rect2(286, 2, 70, 22), Color("#182337"))
+		draw_string(ThemeDB.fallback_font, Vector2(296, 19), "EXIT", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#ffe4a4"))
 		"S04":
 			draw_rect(Rect2(0, 0, 640, 220), Color("#46566a"))
 			draw_rect(Rect2(82, 124, 476, 78), Color("#27364c"))
@@ -96,13 +119,44 @@ func _draw() -> void:
 			draw_rect(Rect2(388, 274, 44, 22), Color("#252f43"))
 
 
+func _draw_queue_person(point: Vector2, index: int) -> void:
+	var coat := Color("#a77365") if index % 3 == 0 else (Color("#7197ab") if index % 3 == 1 else Color("#a9a06c"))
+	draw_rect(Rect2(point.x - 6, point.y - 15, 12, 12), coat)
+	draw_rect(Rect2(point.x - 4, point.y - 23, 8, 8), Color("#dfba91"))
+	draw_rect(Rect2(point.x - 5, point.y - 3, 4, 7), Color("#29374b"))
+	draw_rect(Rect2(point.x + 1, point.y - 3, 4, 7), Color("#29374b"))
+
+
+func _create_fade() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 20
+	add_child(layer)
+	scene_fade = ColorRect.new()
+	scene_fade.color = Color.BLACK
+	scene_fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	scene_fade.modulate.a = 1.0
+	scene_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(scene_fade)
+	create_tween().tween_property(scene_fade, "modulate:a", 0.0, 0.45)
+
+
+func _transition_to(path: String) -> void:
+	if transitioning or path.is_empty():
+		return
+	transitioning = true
+	scene_fade.mouse_filter = Control.MOUSE_FILTER_STOP
+	var fade_tween := create_tween()
+	fade_tween.tween_property(scene_fade, "modulate:a", 1.0, 0.45)
+	fade_tween.tween_callback(func(): get_tree().change_scene_to_file(path))
+
+
 func _create_objective() -> void:
 	var layer := CanvasLayer.new()
 	layer.layer = 1
 	add_child(layer)
 	var panel := PanelContainer.new()
 	panel.position = Vector2(12, 12)
-	panel.custom_minimum_size = Vector2(520, 72)
+	panel.custom_minimum_size = Vector2(420, 72)
 	panel.add_theme_stylebox_override("panel", _panel_style())
 	layer.add_child(panel)
 	var margin := MarginContainer.new()
@@ -119,6 +173,8 @@ func _create_objective() -> void:
 	body.add_child(heading)
 	var goal := Label.new()
 	goal.text = str(scene_data.get("goal", "Complete the conversation."))
+	if curriculum_scene_id == "S03":
+		goal.text = "Follow the foreign-passport queue and show your passport."
 	goal.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	goal.add_theme_font_size_override("font_size", 14)
 	goal.add_theme_color_override("font_color", Color("#fff2d3"))
@@ -142,7 +198,9 @@ func _on_lesson_complete() -> void:
 		"S06":
 			_create_counting_challenge()
 		"S07":
-			_create_ticket_challenge()
+			_create_ticket_cinematic()
+		"S03":
+			_show_passport_exit()
 		_:
 			_go_to_next_scene()
 
@@ -273,6 +331,7 @@ func _create_challenge_body() -> VBoxContainer:
 func _answer_button(pinyin: String, hanzi: String) -> Button:
 	var button := Button.new()
 	button.text = pinyin + "\n" + hanzi
+	button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	button.custom_minimum_size = Vector2(0, 48)
 	button.add_theme_font_size_override("font_size", 14)
@@ -291,7 +350,7 @@ func _challenge_label(value: String, size: int, color: Color) -> Label:
 
 func _go_to_next_scene() -> void:
 	if not next_scene_path.is_empty():
-		get_tree().change_scene_to_file(next_scene_path)
+		_transition_to(next_scene_path)
 
 
 func _panel_style() -> StyleBoxFlat:
