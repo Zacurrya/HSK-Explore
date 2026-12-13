@@ -411,7 +411,7 @@ func _inspect_photo() -> void:
 	create_tween().tween_property(passport,"position:x",76,.3)
 	Sound.play("page")
 	await passport.unfold(true)
-	Passport.style_button(_button("Continue",Rect2(263,273,114,28),_leave_desk,true),true)
+	Passport.style_button(_button("Continue",Rect2(263,273,114,28),_passport_origin,true),true)
 
 func _leave_desk() -> void:
 	_clear()
@@ -1965,3 +1965,26 @@ func _inspect_hotel_door() -> void:
 		await fade.cross(_settle_in)
 	else:
 		_note("ROOM "+str(number),"This isn't my room. Mine is 1703.",_corridor_hud,"Continue")
+
+
+func _passport_origin() -> void:
+	_night_dialogue("PASSPORT OFFICER","你是哪国人？","nǐ shì nǎ guó rén _",["你","是","哪","国","人"],_passport_origin_recall)
+
+
+func _passport_origin_recall() -> void:
+	_clear()
+	_panel(Rect2(88,190,464,147))
+	_label("PASSPORT OFFICER",Rect2(98,196,444,18),12,MINT)
+	_ruby("你是哪国人？",Rect2(98,218,444,43),19,12,book.understood(["你","是","哪","国","人","？"]).reading)
+	_label("What is the officer asking you?",Rect2(98,263,444,21),13)
+	var answers := ["Which country are you from?","What is your name?"]
+	answers.shuffle()
+	for i in range(2):
+		_button(answers[i],Rect2(100+i*222,291,216,34),_passport_origin_answer.bind(answers[i]=="Which country are you from?"))
+
+
+func _passport_origin_answer(correct: bool) -> void:
+	if not correct:
+		_note("","Think back to the woman in the queue.",_passport_origin_recall,"Try again")
+		return
+	_note("","I tell the officer where I'm from. He checks my passport.",_leave_desk,"Continue")
