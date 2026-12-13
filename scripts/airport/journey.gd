@@ -708,6 +708,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		if art.room=="hotel_corridor":
 			destination = point.clamp(Vector2(22,213),Vector2(1054,270))
 			return
+		if art.room=="S09-night-street":
+			destination = point.clamp(Vector2(22,213),Vector2(1898,970))
+			return
 		if current.get("source","").begins_with("S12-night"):
 			destination = point.clamp(Vector2(22,213),Vector2(art.limit(),313))
 			return
@@ -780,13 +783,15 @@ func _process(delta: float) -> void:
 			art.face = 3 if direction.x>0 else 1
 		else:
 			art.face = 0 if direction.y>0 else 2
-	var velocity := direction.limit_length()*146
+	var velocity := direction.limit_length()*(260 if art.room=="S09-night-street" and art.mounted_bike>=0 else 146)
 	if art.room!="S02-water" or art.feet.x>=640:
 		art.traffic.advance(delta,art.feet)
 	if art.airport():
 		if Rect2(704,210,1024,64).has_point(art.feet):
 			velocity.x += 76
 	var next := (art.feet + velocity*delta).clamp(Vector2(22,(145 if in_lobby else 185) if current.source=="S09-hotel" else 213),Vector2(art.limit(),313))
+	if art.room=="S09-night-street":
+		next = (art.feet+velocity*delta).clamp(Vector2(22,213),Vector2(1898,970))
 	if art.room=="S09-curb":
 		next.y = minf(next.y,276)
 	next = art.traffic.resolve(art.feet,next,current.source=="S03")
@@ -837,7 +842,7 @@ func _process(delta: float) -> void:
 				else:
 					next = art.feet
 	art.feet = next
-	if current.source=="S12-night-price-guest" and art.feet.x <= 1000:
+	if current.source=="S12-night-price-guest" and art.feet.x <= 1000 and art.feet.y<320:
 		_night_price_guest()
 		return
 	if current.source=="S06-exit" and not exit_review_started and art.feet.distance_to(Vector2(2880,45))<28:
@@ -878,7 +883,7 @@ func _update_interaction() -> void:
 				closest = distance
 				encounter_index = index
 	art.active_encounter = encounter_index
-	action.disabled = not _near() and encounter_index<0
+	action.disabled = not _near() and encounter_index<0 and not (art.room=="S09-night-street" and (art.mounted_bike>=0 or art.nearby_bike()>=0))
 	action.visible = not action.disabled
 	action.text = "A" if not Input.get_connected_joypads().is_empty() else "E"
 
@@ -910,6 +915,17 @@ func _side_word(item: Dictionary) -> void:
 func _interact() -> void:
 	if not walking:
 		return
+	if art.room=="S09-night-street":
+		if art.mounted_bike>=0:
+			art.bike_positions[art.mounted_bike] = art.feet
+			art.mounted_bike = -1
+			_update_interaction()
+			return
+		var bike := art.nearby_bike()
+		if bike>=0 and not _near():
+			art.mounted_bike = bike
+			_update_interaction()
+			return
 	_update_interaction()
 	if encounter_index>=0:
 		_chat(art.encounters[encounter_index])
