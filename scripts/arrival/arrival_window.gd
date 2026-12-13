@@ -15,6 +15,8 @@ var pinyin: Label
 var hanzi: Label
 var explanation: Label
 var next_button: Button
+var voice_button: Button
+var voice_player: AudioStreamPlayer
 var fade: ColorRect
 
 
@@ -24,14 +26,14 @@ const LESSON_PAGES := [
 		"english": "Ladies and gentlemen, we have now entered China. Please keep your seat belts fastened as we begin our descent.",
 		"pinyin": "Zhōngguó",
 		"hanzi": "中国",
-		"explanation": "China — the country we're flying into."
+		"explanation": "Look above the hanzi to see how it’s pronounced. Zhōng means middle; guó means country."
 	},
 	{
 		"speaker": "CAPTAIN'S ANNOUNCEMENT",
 		"english": "If you're seated by the window, you may be able to see the city of Shanghai and the Huangpu River. We'll be landing at Pudong shortly.",
 		"pinyin": "Shànghǎi",
 		"hanzi": "上海",
-		"explanation": "Shanghai — the city coming into view below us."
+		"explanation": "Tap the speaker button to hear the pronunciation, then say Shànghǎi aloud. Shàng means above and hǎi means sea."
 	},
 	{
 		"speaker": "CAPTAIN'S ANNOUNCEMENT",
@@ -104,8 +106,15 @@ func _ready() -> void:
 	explanation.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	body.add_child(explanation)
 
+	voice_player = AudioStreamPlayer.new()
+	add_child(voice_player)
 	var row := HBoxContainer.new()
 	body.add_child(row)
+	voice_button = Button.new()
+	voice_button.text = "▶  HEAR WORD"
+	voice_button.custom_minimum_size = Vector2(114, 32)
+	voice_button.pressed.connect(_play_word)
+	row.add_child(voice_button)
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(spacer)
@@ -136,6 +145,16 @@ func _show_page() -> void:
 	hanzi.text = str(data["hanzi"])
 	explanation.text = str(data["explanation"])
 	next_button.text = "CONTINUE" if page == LESSON_PAGES.size() - 1 else "NEXT"
+	voice_button.tooltip_text = "Hear the Mandarin pronunciation (device speech support required)."
+	voice_button.disabled = DisplayServer.tts_get_voices_for_language("zh").is_empty()
+
+
+func _play_word() -> void:
+	var voices := DisplayServer.tts_get_voices_for_language("zh")
+	if voices.is_empty():
+		return
+	DisplayServer.tts_stop()
+	DisplayServer.tts_speak(str(LESSON_PAGES[page]["hanzi"]), voices[0], 75, 1.0, 1.0)
 
 
 func _next_page() -> void:
@@ -143,6 +162,7 @@ func _next_page() -> void:
 		page += 1
 		_show_page()
 		return
+	DisplayServer.tts_stop()
 	var tween := create_tween()
 	tween.tween_property(fade, "modulate:a", 1.0, 0.45)
 	tween.tween_callback(func():
