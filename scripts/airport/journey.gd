@@ -1364,6 +1364,9 @@ func _next() -> void:
 		_clear()
 		stop += 1
 		fade.cross(_enter)
+	elif current.source=="S06-exit":
+		_clear()
+		await fade.cross(_airport_departure_shot,0.45)
 	elif current.source=="S03":
 		art.cleared = true
 		current.x = 2184
@@ -1729,3 +1732,28 @@ func _night_return() -> void:
 	book.file.set_value("book","first_night_complete",true)
 	book.save()
 	_note("HOTEL","Back in your room, you enjoy your snack. Tomorrow is another day.",_settle_in,"Return to room")
+
+
+# A quiet establishing shot between the arrivals doors and the rail link.
+func _airport_departure_shot() -> void:
+	var shot := TextureRect.new()
+	shot.texture = preload("res://assets/art/backgrounds/pudong_rail_panorama.png")
+	shot.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	shot.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	shot.size = Vector2(640,360)
+	shot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ui.add_child(shot)
+	_panel(Rect2(0,277,640,83))
+	_label("SHANGHAI  •  PUDONG",Rect2(24,283,420,22),12,MINT)
+	_label("Beyond the arrivals doors, the city awaits.",Rect2(24,308,420,32),15)
+	_button("Continue",Rect2(482,306,134,34),_airport_departure_done,true)
+
+
+func _airport_departure_done() -> void:
+	if fade.busy:
+		return
+	await fade.cross(func():
+		_clear()
+		stop += 1
+		_enter()
+	,0.45)
