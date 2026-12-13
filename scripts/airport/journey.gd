@@ -894,11 +894,14 @@ func _question(after_action := false) -> void:
 		_label(line[3].replace("{name}",book.player_name if book.player_name else "traveller"),Rect2(65,258,510,35),17)
 		_button("Continue",Rect2(409,296,160,32),_begin_practice.bind(line[2],line[0]),true)
 	elif line[1] == "water":
-		_frame("DRINKING WATER", "Which would you like? Both taps work.")
-		_label("Hot water",Rect2(122,241,185,26),14)
-		_label("Cold water",Rect2(333,241,185,26),14)
-		_word_button("热水",Rect2(122,273,185,48),_drink.bind("热水"),true,"热水   rè shuǐ")
-		_word_button("冷水",Rect2(333,273,185,48),_drink.bind("冷水"),false,"冷水   lěng shuǐ")
+		_panel(Rect2(144,221,352,116))
+		_label("DRINKING WATER",Rect2(154,225,332,18),12,MINT)
+		_label("Which would you like?",Rect2(154,244,332,21),13)
+		_label("Hot water",Rect2(190,266,120,19),12)
+		_label("Cold water",Rect2(330,266,120,19),12)
+		var hot := _word_button("热水",Rect2(190,287,120,40),_drink.bind("热水"),false,"","rè shuǐ")
+		_word_button("冷水",Rect2(330,287,120,40),_drink.bind("冷水"),false,"","lěng shuǐ")
+		hot.grab_focus()
 	elif line[1] == "":
 		_begin_practice(line[2],line[0])
 	else:
@@ -1066,6 +1069,11 @@ func _word_button(word: String, rect: Rect2, method: Callable, focus := false, l
 	var ruby := Ruby.new(word,reading,TILE_HANZI if tile else mini(17,int(rect.size.y)-19),TILE_PINYIN if tile else 10,ink,ink)
 	button.add_child(ruby)
 	ruby.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	# Center the combined reading and character stack, not just its columns horizontally.
+	for column in ruby.get_children():
+		if column is VBoxContainer:
+			column.alignment = BoxContainer.ALIGNMENT_CENTER
+			column.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	return button
 
 func _listen(word: String, rect: Rect2, autoplay := false) -> void:
