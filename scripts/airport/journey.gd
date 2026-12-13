@@ -1002,7 +1002,6 @@ func _show_vocab_card(word: String, caption: String, next: Callable) -> void:
 	_clear()
 	book.learn(word)
 	var panel := PanelContainer.new()
-	panel.position.y = 80
 	var style := StyleBoxFlat.new()
 	style.bg_color = Color(0.0,0.0,0.0,0.76)
 	style.border_color = Color("#7c90af")
@@ -1020,13 +1019,18 @@ func _show_vocab_card(word: String, caption: String, next: Callable) -> void:
 	var flashcard := Flashcard.new(word,item[0],item[1])
 	stack.add_child(flashcard)
 	panel.custom_minimum_size.x = flashcard.lesson_width()
-	panel.reset_size()
-	panel.position.x = floorf(320-panel.size.x/2)
 	var proceed := Button.new()
 	proceed.text = caption
-	proceed.custom_minimum_size.y = 31
+	proceed.custom_minimum_size = Vector2(112,31)
+	proceed.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	proceed.pressed.connect(next)
 	stack.add_child(proceed)
+	var position_card := func():
+		if is_instance_valid(panel) and not panel.is_queued_for_deletion():
+			panel.reset_size()
+			panel.position = Vector2(floorf((640-panel.size.x)/2),337-panel.size.y)
+	panel.minimum_size_changed.connect(position_card,CONNECT_DEFERRED)
+	position_card.call_deferred()
 	proceed.grab_focus()
 
 
