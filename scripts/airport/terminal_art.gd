@@ -18,7 +18,7 @@ var cab_time := 0.0
 var hotel_cab_start := -1.0
 var phone_ringing := false
 var corridor_start := 0.0
-const PHONE := preload("res://assets/art/props/hotel_phone.svg")
+const PHONE := preload("res://assets/art/props/hotel_phone.png")
 var room := ""
 var feet := Vector2(52, 250)
 var face := 0
@@ -36,7 +36,7 @@ var descending := false
 
 func vertical_scroll() -> float:
 	if room=="S09-night-street":
-		return clampf(roundf(feet.y)-220,0,640)
+		return clampf(roundf(feet.y)-220,0,0)
 	return clampf(roundf(feet.y)-222,0,256) if room=="S03" else (clampf(roundf(feet.y)-222,0,360) if room=="S05" else 0.0)
 
 static func zone(source: String) -> int:
@@ -75,6 +75,8 @@ func scroll() -> float:
 		return clampf(roundf(feet.x)-275,1920,(ROOMS.size()-1)*640)
 	return 0
 
+var attendant_feet := Vector2(476,173)
+var attendant_walking := false
 var moving := false
 var elapsed := 0.0
 var marker := 0.0
@@ -94,7 +96,7 @@ var cabin_sheets: Array[Texture2D] = []
 const Traveller := preload("res://scripts/player/traveller.gd")
 var residential := false
 var story_npc := false
-var passport_attendant := Vector2(154,194)
+
 var review_guest_child := false
 var review_guest_visible := false
 var review_guest := Vector2.ZERO
@@ -177,7 +179,7 @@ func _draw() -> void:
 				RainyArrival.courtyard(self,i==0)
 				RainyArrival.trees(self,feet.y,false)
 			draw_set_transform(Vector2(-offset,-vertical_scroll()))
-			_draw_cycle_network()
+
 			_sign(1680,145,"7-ELEVEN")
 			draw_rect(Rect2(1700,169,80,48),Color("#40586b"))
 		elif room=="S09-hotel":
@@ -292,6 +294,9 @@ func _portal(x: int, label: String) -> void:
 
 func _apron(moving: bool) -> void:
 	draw_texture_rect(preload("res://assets/art/backgrounds/apron_evening.png"),Rect2(0,0,640,160),false)
+	# Same 640-pixel skyline strip behind each window bay, in world space.
+	draw_texture_rect(preload("res://assets/art/backgrounds/airport_skyline.png"),Rect2(0,29,640,72),false)
+	draw_texture_rect(preload("res://assets/art/backgrounds/apron_towers.png"),Rect2(0,0,640,160),false)
 	var x := roundf(fposmod(elapsed*34,802))-158 if moving else 84.0
 	var jet := preload("res://assets/art/vehicles/apron_jet.png")
 	# Clip passing aircraft to the window, including at the room seams.
@@ -299,15 +304,29 @@ func _apron(moving: bool) -> void:
 	var width := minf(152-left,640-x-left)
 	if width>0:
 		_piece(Rect2(x+left,75,width,63),Rect2(left*2,0,width*2,126),jet)
+	draw_texture_rect(preload("res://assets/art/backgrounds/apron_lights.png"),Rect2(0,0,640,160),false)
 	draw_texture_rect(preload("res://assets/art/backgrounds/apron_frame.png"),Rect2(0,0,640,160),false)
+
+func _gate_attendant() -> void:
+	var at := attendant_feet.round()
+	if not attendant_walking:
+		person(3,1,at.x,at.y)
+		return
+	# The attendant faces down the aisle. Alternate the two shoes under her skirt.
+	var stride := roundf(sin(elapsed*16)*2)
+	draw_rect(Rect2(at.x-13,at.y-3,26,5),Color("#49284466"))
+	_piece(Rect2(at.x-18,at.y-54-absf(stride)*.5,36,44),Rect2(128,576,128,156),PEOPLE)
+	for leg in 2:
+		var lift := maxf(0,stride if leg==0 else -stride)
+		_piece(Rect2(at.x-18+leg*18,at.y-11,18,11-lift),Rect2(128+leg*64,729,64,39),PEOPLE)
 
 func _terminal(section: String) -> void:
 	var metro := section in ["S09-metro","S09-exit"]
 	if section in ["S02","corridor"]:
 		_apron(section=="corridor")
 		if section=="corridor":
-			_sign(50,41,"入境  /  IMMIGRATION    →")
-			_sign(430,41,"饮水  /  WATER    →")
+			_sign(50,41,"到达  /  ARRIVALS    →")
+			_sign(394,41,"边防检查  /  IMMIGRATION    →")
 			return
 	else:
 		_bay({"customs":1,"S02-water":4,"S03":1,"S05":2,"S07":3}.get(section,5))
@@ -329,20 +348,18 @@ func _terminal(section: String) -> void:
 			_sign(21,39,"到达  /  ARRIVALS")
 			prop(9,62,181)
 			prop(24,213,181)
-			person(3,3,passport_attendant.x,passport_attendant.y)
 			_portal(560,"到达  /  ARRIVALS")
 			_coffee_machine(Vector2(427,183))
 			person(1,2,393,204)
 			person(3,3,447,199,30)
+			_gate_attendant()
 
 		"S02-water":
 			prop(10,519,190)
-			draw_texture(preload("res://assets/art/props/restrooms.png"),Vector2(538,75))
-			_sign(543,83,"洗手间 / WC")
+			draw_texture_rect(preload("res://assets/art/props/restrooms.png"),Rect2(538,75,96,112),false)
 			prop(9,354,166)
 			prop(22,183,109)
-			_sign(408,87,"饮水  /  WATER")
-			_sign(437,39,"边检  /  PASSPORTS  →")
+			_sign(437,39,"边防检查  /  IMMIGRATION  →")
 		"S03":
 			_sign(50,55,"行李提取 / BAGGAGE    →")
 			_sign(418,55,"问讯  /  INFORMATION")
@@ -456,7 +473,7 @@ func _cabin() -> void:
 	# Seated torsos are occluded by the armrests. Keep the chosen outfit.
 	if cabin_sheets.is_empty():
 		cabin_sheets = [Traveller.sheet(0,[]), Traveller.sheet(1,[]), Traveller.sheet(2,[]),
-			Traveller.sheet(3,[1,0,2,4]), Traveller.sheet(3,[1,0,1,1])]
+			Traveller.sheet(3,[1,0,2,4,1]), Traveller.sheet(3,[1,0,1,1,3])]
 	_seated(42,3,2)
 	_seated(202,3,3)
 	_seated(282,-1,3)
@@ -588,13 +605,16 @@ func _immigration() -> void:
 		for i in 3:
 			if j==7 and i==2:
 				continue
-			person((i+j*2)%3,2,390+i*69+(j%2)*3,225+j*39+5*i,34)
+			var at := Vector2(390+i*69+(j%2)*3,225+j*39+5*i)
+			var outfit := traffic.skins[(i*3+j*5)%traffic.skins.size()]
+			draw_rect(Rect2(at.x-12,at.y-3,24,5),Color("#49284466"))
+			_piece(Rect2(at.x-17,at.y-51,34,51),Rect2(128,0,64,96),outfit)
 	if traffic.queue_progress<1:
 		person(1,3,176+85*traffic.queue_progress,221-44*traffic.queue_progress)
 
 func _descent() -> void:
 	draw_texture(preload("res://assets/art/backgrounds/baggage_level.png"),Vector2.ZERO)
-	_sign(9,4,"边检  /  PASSPORTS")
+	_sign(9,4,"边防检查  /  IMMIGRATION")
 	_sign(487,143,"行李提取  /  BAGS  →")
 	var x := roundf(feet.x)
 	var y := 112+clampf(roundf((x-156)*.5),0,152)
@@ -777,7 +797,7 @@ func _lobby_furniture(x: int) -> void:
 	draw_rect(Rect2(tx+29,234,15,11),Color("#e5d8b9"))
 	draw_rect(Rect2(tx+31,235,11,2),Color("#fff0d0"))
 
-var bike_positions: Array[Vector2] = [Vector2(440,300),Vector2(490,300),Vector2(540,300),Vector2(590,300)]
+var bike_positions: Array[Vector2] = [Vector2(440,300),Vector2(510,300),Vector2(1620,300)]
 var mounted_bike := -1
 
 func nearby_bike() -> int:
@@ -786,46 +806,24 @@ func nearby_bike() -> int:
 			return i
 	return -1
 
-const STREET_ATLAS = preload("res://assets/tilesets/Rainy Urban Street Tilesheet.png")
-const BIKE_ATLAS = preload("res://assets/art/vehicles/Pixel Art E-Bike Sprite Sheet.png")
 
-func _draw_bike(at: Vector2, index: int, direction: int) -> void:
-	var columns := [0,1,2,4]
-	var cell := BIKE_ATLAS.get_size()/Vector2(5,4)
-	var column: int = columns[clampi(direction,0,3)]
-	var source := Rect2(Vector2(column,index%2*2)*cell+cell*Vector2(0.18,0.08),cell*Vector2(0.64,0.84))
-	draw_texture_rect_region(BIKE_ATLAS,Rect2(at-Vector2(23,36),Vector2(46,36)),source)
-
-func _street_tile(x: int, y: int, column: int, row: int) -> void:
-	var cell := STREET_ATLAS.get_size()/Vector2(8,8)
-	var source := Rect2(Vector2(column,row)*cell+Vector2(3,3),cell-Vector2(6,6))
-	draw_texture_rect_region(STREET_ATLAS,Rect2(x*32,y*32,32,32),source)
-
-func _draw_cycle_network() -> void:
-	for x in range(60):
-		for y in range(10,32):
-			_street_tile(x,y,(x+y)%5,4 if (x+y)%7==0 else 3)
-	# Roads run beside the connected cycle routes.
-	for x in range(60):
-		for y in [11,14,25,28]:
-			_street_tile(x,y,1 if y in [11,28] else 2,0)
-	for y in range(13,28):
-		for x in [2,5,55,58]:
-			_street_tile(x,y,4,0)
-	for x in range(4,58):
-		for y in [13,26]:
-			_street_tile(x,y,0 if x%8==0 else 1,1)
-	for y in range(14,26):
-		for x in [4,57,22,46]:
-			_street_tile(x,y,3 if y%5==0 else 4,1)
-	for x in range(22,47):
-		_street_tile(x,20,1,1)
-	for point in [Vector2i(4,13),Vector2i(57,13),Vector2i(4,26),Vector2i(57,26),Vector2i(22,20),Vector2i(46,20),Vector2i(22,13),Vector2i(46,13)]:
-		_street_tile(point.x,point.y,7,2)
-	for x in range(8,21):
-		_street_tile(x,16,x%3,6 if x%4==0 else 5)
-	for x in range(8,54):
-		_street_tile(x,30,x%3,5)
-	for x in range(420,620,50):
-		draw_rect(Rect2(x-20,275,40,44),Color("#83949c"),false,1)
-	_sign(440,260,"BIKE PARKING")
+func _draw_bike(at: Vector2, _index: int, direction: int) -> void:
+	var ink := Color("#10182c")
+	var mint := Color("#67dbc2")
+	var w := 16 if direction in [1,3] else 5
+	var side := -1 if direction==1 else 1
+	var origin := at-Vector2(0,10)
+	for dx in [-w,w]:
+		var hub := origin+Vector2(dx,0)
+		draw_circle(hub,11,ink,false,3)
+		draw_circle(hub,9,Color("#9bb2bf"),false,1)
+		for i in 8:
+			draw_line(hub,hub+Vector2.RIGHT.rotated(i*PI/4)*9,Color("#768695"),1)
+		draw_rect(Rect2(hub-Vector2.ONE,Vector2(3,3)),mint)
+	var seat := origin+Vector2(-6*side,-15)
+	var stem := origin+Vector2(12*side,-17)
+	for pair in [[origin-Vector2(w*side,0),seat],[seat,origin],[origin,stem],[origin,origin-Vector2(w*side,0)],[stem,origin+Vector2(w*side,0)]]:
+		draw_line(pair[0],pair[1],mint,3)
+	draw_rect(Rect2(seat-Vector2(6,3),Vector2(12,4)),ink)
+	draw_rect(Rect2(stem-Vector2(5,5),Vector2(10,3)),ink)
+	draw_rect(Rect2(stem+Vector2(7*side-5,-1),Vector2(10,7)),Color("#e3a554"))

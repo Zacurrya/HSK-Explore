@@ -7,7 +7,7 @@ var records := {}
 var route: Dictionary
 var avatar := 0
 var player_name := ""
-var look := [1,0,0,0]
+var look := [1,0,0,0,0,0,0]
 var file := ConfigFile.new()
 
 func _init() -> void:
@@ -26,6 +26,9 @@ func _init() -> void:
 		player_name = file.get_value("book","name","")
 		look = file.get_value("book","look",look)
 		look[0] = clampi(look[0],0,4)
+		while look.size()<7:
+			look.append(0)
+		look[4] = clampi(look[4],0,preload("res://scripts/player/traveller.gd").SHIRTS.size()-1)
 
 func save() -> void:
 	file.set_value("book", "words", records)

@@ -148,7 +148,8 @@
   "arrival_steps": {
     "bag": "My passport… Did I put it in my bag?",
     "gate": "Walk through the doors toward immigration",
-    "corridor": "Follow the moving walkway to the rest area",
+    "thirst": "I’m thirsty after that flight. And my bottle’s empty…",
+    "corridor": "Find water past the moving walkway",
     "desk": "You set your passport on the counter.",
     "queue": "Wait behind the yellow line.",
     "boarding_pass": "She hands back your boarding pass.",
@@ -337,8 +338,8 @@
     {
       "source": "S02",
       "room": "GATE  •  PUDONG",
-      "objective": "Say hello to the flight attendant",
-      "x": 154,
+      "objective": "Walk toward the Arrivals doors",
+      "x": 560,
       "cards": [
         [
           "“Hello! Welcome to Shanghai.”",
@@ -359,7 +360,7 @@
       "x": 519,
       "cards": [
         [
-          "Your bottle is empty. Look for the blue water drop.",
+          "The dispenser has two taps. I’ll fill my bottle.",
           "水",
           "What goes in the bottle?"
         ],
@@ -382,7 +383,7 @@
     },
     {
       "source": "S03",
-      "room": "PASSPORT CONTROL",
+      "room": "IMMIGRATION",
       "objective": "Join the immigration queue",
       "x": 176,
       "cards": [

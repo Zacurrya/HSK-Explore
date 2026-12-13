@@ -1,4 +1,5 @@
 extends VBoxContainer
+const PixelUI := preload("res://scripts/ui/pixel_ui.gd")
 ## Shared, one-word presentation for vocabulary introductions.
 const PEOPLE := preload("res://assets/art/characters/pudong_people.png")
 const Tiles := preload("res://scripts/airport/terminal_tiles.gd")
@@ -92,14 +93,17 @@ func _add_pronunciation(word: String, word_row: HBoxContainer) -> void:
 	pronunciation.stream = clip
 	pronunciation.volume_db = -1.0
 	add_child(pronunciation)
-	var listen := audio_button(pronunciation)
-	var balance := Control.new()
-	balance.custom_minimum_size.x = listen.get_combined_minimum_size().x
-	balance.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	word_row.add_child(balance)
-	word_row.move_child(balance,0)
-	word_row.add_child(listen)
+	add_speaker(word_row,pronunciation)
 	ready.connect(pronunciation.play,CONNECT_ONE_SHOT)
+
+static func add_speaker(row: HBoxContainer, player: AudioStreamPlayer) -> Button:
+	var speaker := audio_button(player)
+	var balance := Control.new()
+	balance.custom_minimum_size.x = speaker.custom_minimum_size.x
+	row.add_child(balance)
+	row.move_child(balance,0)
+	row.add_child(speaker)
+	return speaker
 
 static func audio_button(player: AudioStreamPlayer) -> Button:
 	var button := Button.new()
@@ -107,10 +111,12 @@ static func audio_button(player: AudioStreamPlayer) -> Button:
 	button.icon = preload("res://assets/art/ui/audio_icon.png")
 	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	for state in ["normal","hover","pressed","focus","disabled"]:
+	for state in ["normal","hover","pressed","focus"]:
 		button.add_theme_stylebox_override(state,StyleBoxEmpty.new())
+	button.add_theme_color_override("icon_hover_color",Color("#ffe0a6"))
+	button.add_theme_color_override("icon_focus_color",Color("#91e6dd"))
 	button.custom_minimum_size = Vector2(34,26)
-	button.accessibility_name = "Replay pronunciation"
+	PixelUI.replay_hint(button)
 	button.pressed.connect(player.play)
 	return button
 

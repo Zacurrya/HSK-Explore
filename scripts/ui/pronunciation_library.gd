@@ -81,6 +81,39 @@ const CLIPS := {
 	"996d-5e97": [preload("res://assets/audio/voice/vocab/996d-5e97_female.wav"), preload("res://assets/audio/voice/vocab/996d-5e97_male.wav")],
 	"51b7-6c34": [preload("res://assets/audio/voice/vocab/51b7-6c34_female.wav"), preload("res://assets/audio/voice/vocab/51b7-6c34_male.wav")],
 	"70ed-6c34": [preload("res://assets/audio/voice/vocab/70ed-6c34_female.wav"), preload("res://assets/audio/voice/vocab/70ed-6c34_male.wav")],
+	"4e2d": [preload("res://assets/audio/voice/vocab/4e2d.wav")],
+	"4e2d-6587": [preload("res://assets/audio/voice/vocab/4e2d-6587.wav")],
+	"4e86": [preload("res://assets/audio/voice/vocab/4e86.wav")],
+	"4ed8-6b3e": [preload("res://assets/audio/voice/vocab/4ed8-6b3e.wav")],
+	"4fbf-5229-5e97": [preload("res://assets/audio/voice/vocab/4fbf-5229-5e97.wav")],
+	"5173-95e8": [preload("res://assets/audio/voice/vocab/5173-95e8.wav")],
+	"51b0-7bb1": [preload("res://assets/audio/voice/vocab/51b0-7bb1.wav")],
+	"5403": [preload("res://assets/audio/voice/vocab/5403.wav")],
+	"548c": [preload("res://assets/audio/voice/vocab/548c.wav")],
+	"5916-5356": [preload("res://assets/audio/voice/vocab/5916-5356.wav")],
+	"5c81": [preload("res://assets/audio/voice/vocab/5c81.wav")],
+	"60a8-597d": [preload("res://assets/audio/voice/vocab/60a8-597d.wav")],
+	"6253-8f66": [preload("res://assets/audio/voice/vocab/6253-8f66.wav")],
+	"65e5": [preload("res://assets/audio/voice/vocab/65e5.wav")],
+	"65e5-672c": [preload("res://assets/audio/voice/vocab/65e5-672c.wav")],
+	"672c": [preload("res://assets/audio/voice/vocab/672c.wav")],
+	"6c34-74f6": [preload("res://assets/audio/voice/vocab/6c34-74f6.wav")],
+	"6cd5-56fd": [preload("res://assets/audio/voice/vocab/6cd5-56fd.wav")],
+	"6e34": [preload("res://assets/audio/voice/vocab/6e34.wav")],
+	"7f8e": [preload("res://assets/audio/voice/vocab/7f8e.wav")],
+	"7f8e-56fd": [preload("res://assets/audio/voice/vocab/7f8e-56fd.wav")],
+	"80fd-91cf-996e-6599": [preload("res://assets/audio/voice/vocab/80fd-91cf-996e-6599.wav")],
+	"81ea-884c-8f66": [preload("res://assets/audio/voice/vocab/81ea-884c-8f66.wav")],
+	"8336": [preload("res://assets/audio/voice/vocab/8336.wav")],
+	"8bf4": [preload("res://assets/audio/voice/vocab/8bf4.wav")],
+	"8c22-8c22-4f60": [preload("res://assets/audio/voice/vocab/8c22-8c22-4f60.wav")],
+	"8c22-8c22-60a8": [preload("res://assets/audio/voice/vocab/8c22-8c22-60a8.wav")],
+	"90a3": [preload("res://assets/audio/voice/vocab/90a3.wav")],
+	"91cc": [preload("res://assets/audio/voice/vocab/91cc.wav")],
+	"9762-5305": [preload("res://assets/audio/voice/vocab/9762-5305.wav")],
+	"98df-5802": [preload("res://assets/audio/voice/vocab/98df-5802.wav")],
+	"996e-6599": [preload("res://assets/audio/voice/vocab/996e-6599.wav")],
+	"997f": [preload("res://assets/audio/voice/vocab/997f.wav")],
 }
 
 static func clip(word: String) -> AudioStream:
@@ -90,6 +123,8 @@ static func clip(word: String) -> AudioStream:
 	var pair: Array = CLIPS.get("-".join(codepoints),[])
 	if pair.is_empty():
 		return null
+	if pair.size()==1:
+		return pair[0]
 	var settings := ConfigFile.new()
 	settings.load("user://pronunciation.cfg")
 	var mode: String = settings.get_value("audio","voice","female")

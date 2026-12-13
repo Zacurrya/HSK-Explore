@@ -22,7 +22,7 @@ Use descriptive lowercase names with underscores. Keep the original source art a
 - `art/vehicles/passenger_jet_pixel.png` — the new plane sprite in the opening flight.
 - `art/vehicles/passenger_jet_pixel_transparent.png` — transparent cutout used in the opening flight.
 - `art/vehicles/a320_side.png` and `art/vehicles/a320_shadow.png` — earlier aircraft assets retained for reference.
-- `art/ui/game_icon.svg` — pixel-art application icon.
+- `art/ui/game_icon.png` — pixel-art application icon.
 - `data/curriculum_act1.json` — rough Act 1 curriculum and dialogue guide; keep it as source reference and verify textbook-derived content before extending it.
 - `audio/music/music_skyline_loop.wav`, `music_arrival_loop.wav`, `music_maglev_loop.wav` — scene music loops.
 
@@ -68,10 +68,16 @@ Compose both presets and custom travellers from custom_body.png (five skin tints
 
 The menu displays the full 16:9 `art/backgrounds/shanghai_menu.png` behind the HSK Explore wordmark. The flight pans across `art/backgrounds/chapter_one.png`. The gameplay camera keeps a 16:9 frame, with a 640×360 layout at 3× for Full HD. The platform sprite starts at x=56 and its doors align with world x=286, 425 and 560. The 640×360 Maglev interior uses separate scenery, forward-facing seats, moving windows and seated characters. The forward taxi view uses its own windscreen mask for rain. The three cases in `art/props/rollers.png` share 22×32 frames across the carousel, player, bag picker and word cards.
 
-Pixelify Sans is distributed with its SIL Open Font License in `art/ui/fonts/`. The clock uses Pixelify Sans. Body text uses a subset of Noto Sans CJK SC Regular (Adobe, SIL OFL 1.1, see `art/ui/fonts/noto_ofl.txt`). The subset includes the GB 2312 Hanzi set, project text and pinyin. Check coverage when adding words.
+Pixelify Sans is distributed with its SIL Open Font License in `art/ui/fonts/`. The HSK Explore wordmark uses Pixelify Sans. Menu controls, clock and lesson cards share the default UI font at game resolution. Environmental signs use a subset of Noto Sans CJK SC Regular (Adobe, SIL OFL 1.1, see `art/ui/fonts/noto_ofl.txt`). The subset includes the GB 2312 Hanzi set, project text and pinyin. Check coverage when adding words.
 
 ### Pudong arrivals
 
 The passport, terminal fixtures, rail panorama, character layers and cabin profile sprites are original raster art. The traveller sheets use four columns (front, left, back, right) and four stride rows. Each frame measures 64 × 96 pixels.
 
 The Hanzi face in `art/ui/fonts/fusion` is the Simplified Chinese 12px [Fusion Pixel Font](https://github.com/TakWolf/fusion-pixel-font), release 2026.11.10. The SIL Open Font License and upstream notices accompany the font.
+
+### Layered views and outfits
+
+- The menu frames Lujiazui from the Bund. The panorama shader scrolls the transparent `shanghai_clouds.png` strip independently and adds fine stars and river highlights.
+- Terminal windows draw the evening sky and runway, repeating `airport_skyline.png`, control towers, aircraft, floodlights and service carts, then window frames.
+- `shirt_styles.png` holds four 256×384 overlay sheets stacked vertically. Keep each style aligned to the jacket in `tops.png`. Appearance index 4 selects the shirt. Older four-value appearances default to the jacket.

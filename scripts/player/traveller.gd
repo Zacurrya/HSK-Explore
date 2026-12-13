@@ -3,9 +3,14 @@ extends RefCounted
 const PRESETS := [[1,0,0,0],[1,0,1,1],[4,0,2,0]]
 const BODY_LAYER := preload("res://assets/art/characters/custom_body.png")
 const TOPS := preload("res://assets/art/characters/tops.png")
+const SHIRT_SHEET := preload("res://assets/art/characters/shirt_styles.png")
+const SHIRTS := ["Jacket","Stripes","Varsity","Hoodie","Flannel"]
 const TROUSERS := preload("res://assets/art/characters/trousers.png")
 const SHOES := preload("res://assets/art/characters/shoes.png")
-const EYE_LAYER := preload("res://assets/art/characters/custom_eyes.png")
+const EYE_LAYER := preload("res://assets/art/characters/eye_shapes.png")
+const BROWS := preload("res://assets/art/characters/eyebrows.png")
+const SHAPES := ["Round","Soft","Almond"]
+const ARCHES := ["Straight","Arched","Bold","None"]
 const HAIR_LAYER := preload("res://assets/art/characters/custom_hair.png")
 const SKINS := ["ffe1c0","f6ba8d","db9364","b46a44","713930"]
 const EYES := ["462f28","47828a","558050","627bcc","996134"]
@@ -25,14 +30,25 @@ static func sheet(preset: int, custom: Array, top: Texture2D = TOPS, trousers: T
 	# Headless rendering may return the cached image. Keep the base immutable
 	# across wardrobe changes, including when switching back to shorter hair.
 	var body := BODY_LAYER.get_image().duplicate() as Image
-	var clothes := top.get_image().duplicate() as Image
+	var shirt := clampi(look[4],0,SHIRTS.size()-1) if look.size()>4 and top==TOPS else 0
+	var clothes: Image
+	if shirt>0:
+		clothes = SHIRT_SHEET.get_image().get_region(Rect2i(0,(shirt-1)*384,256,384))
+	else:
+		clothes = top.get_image().duplicate()
 	if preset in [1,2]:
 		for y in clothes.get_height():
 			for x in clothes.get_width():
 				var c := clothes.get_pixel(x,y)
 				if y%96<76 and c.a>0 and c.b>c.r*1.4 and c.b>.2:
 					clothes.set_pixel(x,y,JACKETS[preset]*minf(c.b*1.55,1.4))
-	var eyes := EYE_LAYER.get_image().duplicate() as Image
+	var shape := int(look[5]) if look.size()>5 else int(look[2])
+	var arch := int(look[6]) if look.size()>6 else int(look[2])
+	var eyes := EYE_LAYER.get_image().get_region(Rect2i(0,shape*384,256,384))
+	if arch < 3:
+		var brows := BROWS.get_image().get_region(Rect2i(0,arch*384,256,384))
+		_tint(brows,Color(HAIR[look[3]]),1.75)
+		eyes.blend_rect(brows,bounds,Vector2i.ZERO)
 	var hair := HAIR_LAYER.get_image().get_region(Rect2i(0,int(look[2])*384,256,384))
 	_tint(body,Color(SKINS[look[0]]),1.13)
 	_tint(eyes,Color(EYES[look[1]]),1.8)

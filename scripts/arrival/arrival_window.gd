@@ -1,4 +1,5 @@
 extends Node2D
+const PixelUI := preload("res://scripts/ui/pixel_ui.gd")
 ## A quiet window-side arrival moment. The captain's announcement provides context;
 ## the vocabulary card highlights useful words without making the pilot a teacher.
 
@@ -22,7 +23,7 @@ var compound_step := -1
 var guess: LineEdit
 var guess_feedback: Label
 var guess_solved := false
-const COMPOUND_STEPS := ["intro","中","国","china","美","美国","日","本","日本","上","海","guess","reveal"]
+const COMPOUND_STEPS := ["intro","中","国","china"]
 var body: VBoxContainer
 var flashcard: Control
 var back: Button
@@ -91,7 +92,8 @@ func _ready() -> void:
 	caption.offset_bottom = -5
 
 	card = PanelContainer.new()
-	card.add_theme_stylebox_override("panel", _panel_style())
+	card.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	card.add_theme_stylebox_override("panel",PixelUI.card())
 	hud.add_child(card)
 	card.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	card.minimum_size_changed.connect(_position_card,CONNECT_DEFERRED)
@@ -127,12 +129,7 @@ func _ready() -> void:
 	next_button = Button.new()
 	next_button.text = "NEXT"
 	next_button.custom_minimum_size = Vector2(80, 24)
-	next_button.add_theme_font_size_override("font_size",11)
-	next_button.add_theme_stylebox_override("normal", _button_style())
-	for state in ["font_color","font_focus_color","font_hover_color","font_pressed_color"]:
-		next_button.add_theme_color_override(state, Color("#202a42"))
-	for state in ["hover","pressed","focus"]:
-		next_button.add_theme_stylebox_override(state, _button_style())
+	PixelUI.primary(next_button)
 	next_button.pressed.connect(_next_page)
 	next_button.grab_focus.call_deferred()
 	row.add_child(next_button)
@@ -201,8 +198,7 @@ func _show_page() -> void:
 			row.add_child(player)
 			row.add_theme_constant_override("separation",10)
 			row.add_child(PinyinLine.new(step[1],"",20,12))
-			var listen := Flashcard.audio_button(player)
-			row.add_child(listen)
+			var listen := Flashcard.add_speaker(row,player)
 			listen.grab_focus.call_deferred()
 			listen.pressed.connect(next_button.grab_focus)
 			message_line = row
@@ -370,24 +366,6 @@ func _label(value: String, size: int, color: Color) -> Label:
 	label.add_theme_font_size_override("font_size", size)
 	label.add_theme_color_override("font_color", color)
 	return label
-
-
-func _panel_style() -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.0,0.0,0.0,0.76)
-	style.border_color = Color("#7188a4")
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(6)
-	return style
-
-
-func _button_style() -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color("#f0ce83")
-	style.border_color = Color("#9e6d4b")
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(6)
-	return style
 
 
 func _show_compound() -> void:
@@ -580,8 +558,7 @@ func _tone_recall(step: Array) -> Control:
 		option.shortcut_in_tooltip = false
 		option.custom_minimum_size = Vector2(120,26)
 		option.add_theme_font_size_override("font_size",11)
-		for state in ["normal","hover","pressed","focus"]:
-			option.add_theme_stylebox_override(state,_button_style())
+		PixelUI.primary(option)
 		for state in ["font_color","font_hover_color","font_pressed_color","font_focus_color"]:
 			option.add_theme_color_override(state,Color("#202a42"))
 		choices.add_child(option)

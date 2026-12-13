@@ -1,4 +1,5 @@
 extends Node2D
+const PixelUI := preload("res://scripts/ui/pixel_ui.gd")
 
 @export var starting_stop := 0
 
@@ -22,7 +23,7 @@ const COLORS := [
 	[],
 	["Black","Chestnut","Copper","Blond","Silver","Violet"]
 ]
-const OPTIONS := [Traveller.SKINS, Traveller.EYES, Traveller.STYLES, Traveller.HAIR]
+const OPTIONS := [Traveller.SKINS, Traveller.EYES, Traveller.STYLES, Traveller.HAIR, Traveller.SHIRTS, Traveller.SHAPES, Traveller.ARCHES]
 var draft: Array = book.look.duplicate()
 var draft_name: String = book.player_name
 var selected := 0
@@ -68,7 +69,6 @@ var review_location := "Tea Lane"
 var resume := false
 var review_active := false
 var exit_review_started := false
-var passport_stop_started := false
 var exit_review_done := false
 var feedback: PanelContainer
 signal book_closed
@@ -77,7 +77,13 @@ var answer := ""
 var options: Array = []
 var callback: Callable
 
+var concourse_sound := AudioStreamPlayer.new()
+
 func _ready() -> void:
+	add_child(concourse_sound)
+	concourse_sound.stream = preload("res://assets/audio/sfx/terminal_steps.wav")
+	concourse_sound.volume_db = -17
+	concourse_sound.finished.connect(concourse_sound.play)
 	if not book_only:
 		get_window().content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
 		get_window().set_use_oversampling(false)
@@ -149,14 +155,7 @@ func _panel(rect: Rect2, readable := true) -> void:
 	var panel := Panel.new()
 	panel.position = rect.position
 	panel.size = rect.size
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.0,0.0,0.0,0.76)
-	if rect.size.x < 640:
-		style.set_corner_radius_all(9)
-		style.set_border_width_all(1)
-		style.border_color = Color("#7188a4")
-		style.shadow_color = Color("#07122465")
-		style.shadow_size = 5
+	var style := PixelUI.card()
 	panel.add_theme_stylebox_override("panel",style)
 	ui.add_child(panel)
 	if readable:
@@ -188,15 +187,13 @@ func _button(value: String, rect: Rect2, handler: Callable, focus := false) -> B
 	button.position = rect.position
 	button.add_theme_font_size_override("font_size",12 if rect.size.y<33 else 14)
 	for state in ["normal","hover","pressed","focus"]:
-		var style := StyleBoxFlat.new()
-		style.bg_color = Color("#283e60") if state=="normal" else Color("#405c7d")
+		var fill := Color("#283e60") if state=="normal" else Color("#405c7d")
 		if focus and rect.size.y <= 45:
-			style.bg_color = GOLD if state=="normal" else Color("#ffe1ab")
+			fill = GOLD if state=="normal" else Color("#ffe1ab")
 			for color in ["font_color","font_hover_color","font_focus_color","font_pressed_color"]:
 				button.add_theme_color_override(color, INK)
-		style.border_color = GOLD if state == "focus" else Color("#627699")
-		style.set_border_width_all(2 if state == "focus" else 1)
-		style.set_corner_radius_all(6)
+		var edge := GOLD if state=="focus" else Color("#627699")
+		var style := PixelUI.frame(fill,edge,4,2 if state=="focus" else 1)
 		button.add_theme_stylebox_override(state,style)
 	button.size = rect.size
 	button.pressed.connect(handler)
@@ -323,11 +320,11 @@ func _edit(index: int) -> void:
 	ui.add_child(name_input)
 	name_input.size = Vector2(164,23)
 	if index==3:
-		for i in 4:
-			var y := 91+i*36
-			_label(["Skin","Eyes","Hair style","Hair colour"][i],Rect2(325,y,71,29),11,INK)
-			Passport.style_button(_button("‹",Rect2(399,y+2,26,25),_cycle.bind(i,-1)))
-			Passport.style_button(_button("›",Rect2(518,y+2,26,25),_cycle.bind(i,1)))
+		for i in OPTIONS.size():
+			var y := 84+i*22
+			_label(["Skin","Eyes","Hair style","Hair colour","Shirt style","Eye shape","Brows"][i],Rect2(325,y,71,29),11,INK)
+			Passport.style_button(_button("‹",Rect2(399,y+4,26,20),_cycle.bind(i,-1)))
+			Passport.style_button(_button("›",Rect2(518,y+4,26,20),_cycle.bind(i,1)))
 			var value := Label.new()
 			value.name = "Option"+str(i)
 			value.position = Vector2(428,y)
@@ -352,9 +349,9 @@ func _cycle(slot: int, amount: int) -> void:
 func _refresh_preview() -> void:
 	passport.identity(Traveller.sheet(selected,draft),"")
 	if selected==3:
-		for i in 4:
+		for i in OPTIONS.size():
 			var label := ui.get_node("Option"+str(i)) as Label
-			label.text = OPTIONS[i][draft[i]] if i==2 else COLORS[i][draft[i]]
+			label.text = OPTIONS[i][draft[i]] if i in [2,4,5,6] else COLORS[i][draft[i]]
 
 func _inspection(reviewed: bool = false) -> void:
 	_clear()
@@ -532,10 +529,13 @@ func _hud() -> void:
 	art.traffic.populate("terminal" if art.room=="S02-water" else art.room)
 	music.volume_db = walking_music_db
 	art.marker = 0 if current.source=="S02" else current.x
-	art.marker_y = 193.0
 	if current.source in ["S05","S06","S06-exit"]:
 		art.marker_y = 45.0 if current.source=="S06-exit" else 350.0
-	if current.source=="S02-water":
+	if current.source not in ["S05","S06","S06-exit"]:
+		art.marker_y = 193.0
+	if current.source=="S02":
+		art.marker_y = 190
+	elif current.source=="S02-water":
 		art.marker_y = 169
 	elif current.source=="S09-metro" and not at_platform:
 		art.marker_y = 168
@@ -548,7 +548,7 @@ func _hud() -> void:
 		if maglev_phase==MaglevPhase.TICKET:
 			art.marker_y = 147
 	art.encounters = [] if art.room=="S03" else book.route.get("encounters",[]).filter(func(item): return item.section=="S05" if art.room=="S05" else item.section!="S05")
-	art.story_npc = current.source in ["S02","S03","S04","S06"] or in_lobby or (current.source=="S08" and maglev_phase==MaglevPhase.ATTENDANT)
+	art.story_npc = current.source in ["S03","S04","S06"] or in_lobby or (current.source=="S08" and maglev_phase==MaglevPhase.ATTENDANT)
 	if art.cleared:
 		art.story_npc = false
 		art.marker_y = 177
@@ -557,6 +557,8 @@ func _hud() -> void:
 	var objective := Label.new()
 	objective.name = "Objective"
 	objective.text = "Walk toward arrivals" if current.source=="S02" else current.objective
+	if current.source=="S02-water" and art.feet.x<640:
+		objective.text = book.route.arrival_steps.gate
 	objective.position = Vector2(12,332)
 	objective.size = Vector2(406,24)
 	objective.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -709,7 +711,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			destination = point.clamp(Vector2(22,213),Vector2(1054,270))
 			return
 		if art.room=="S09-night-street":
-			destination = point.clamp(Vector2(22,213),Vector2(1898,970))
+			destination = point.clamp(Vector2(22,213),Vector2(1898,313))
 			return
 		if current.get("source","").begins_with("S12-night"):
 			destination = point.clamp(Vector2(22,213),Vector2(art.limit(),313))
@@ -737,6 +739,11 @@ func _unhandled_input(event: InputEvent) -> void:
 			destination = point.clamp(Vector2(22,(145 if in_lobby else 185) if current.source=="S09-hotel" else 213),Vector2(art.limit(),313))
 
 func _process(delta: float) -> void:
+	if art.airport() and walking:
+		if not concourse_sound.playing:
+			concourse_sound.play()
+	elif concourse_sound.playing:
+		concourse_sound.stop()
 	if fade.busy:
 		return
 	if walking and art.room=="hotel_room" and phone_delay>=0:
@@ -753,9 +760,6 @@ func _process(delta: float) -> void:
 			_question()
 		return
 	if not walking:
-		return
-	if current.source=="S02" and not passport_stop_started and art.feet.x >= 245:
-		_start_passport_stop()
 		return
 	if art.room=="S09-curb":
 		art.cab_time += delta
@@ -791,7 +795,7 @@ func _process(delta: float) -> void:
 			velocity.x += 76
 	var next := (art.feet + velocity*delta).clamp(Vector2(22,(145 if in_lobby else 185) if current.source=="S09-hotel" else 213),Vector2(art.limit(),313))
 	if art.room=="S09-night-street":
-		next = (art.feet+velocity*delta).clamp(Vector2(22,213),Vector2(1898,970))
+		next = (art.feet+velocity*delta).clamp(Vector2(22,213),Vector2(1898,313))
 	if art.room=="S09-curb":
 		next.y = minf(next.y,276)
 	next = art.traffic.resolve(art.feet,next,current.source=="S03")
@@ -805,7 +809,10 @@ func _process(delta: float) -> void:
 			destination = Vector2.ZERO
 	if art.airport():
 		if current.source=="S02":
-			next.x = minf(next.x,557)
+			if next.x>=current.x-34:
+				art.feet = Vector2(current.x-34,next.y)
+				_meet_attendant()
+				return
 		elif current.source=="S02-water":
 			if art.feet.x<640 and next.x>=544:
 				fade.cross(_enter_corridor)
@@ -852,20 +859,22 @@ func _process(delta: float) -> void:
 	if direction != Vector2.ZERO and get_viewport().gui_get_focus_owner() != null:
 		get_viewport().gui_get_focus_owner().release_focus()
 
-func _start_passport_stop() -> void:
-	passport_stop_started = true
+func _meet_attendant() -> void:
 	_clear()
-	art.face = 1
-	var target := art.feet + Vector2(-35,0)
-	var tween := create_tween()
-	tween.tween_property(art,"passport_attendant",target,0.85)
-	await tween.finished
+	art.face = 2
+	var target := art.feet - Vector2(19,32)
+	var approach := create_tween()
+	art.attendant_walking = true
+	approach.tween_property(art,"attendant_feet",target,art.attendant_feet.distance_to(target)/85.0)
+	await approach.finished
+	art.attendant_walking = false
+	Sound.play("page")
 	_question()
 
 func _enter_corridor() -> void:
 	art.feet = Vector2(670,244)
 	art.face = 3
-	destination = Vector2.ZERO
+	_note("",book.route.arrival_steps.thirst,_hud,"Continue",THOUGHT)
 
 func _update_interaction() -> void:
 	encounter_index = -1
@@ -1187,11 +1196,8 @@ func _show_vocab_card(word: String, caption: String, next: Callable) -> void:
 	_clear()
 	book.learn(word)
 	var panel := PanelContainer.new()
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.0,0.0,0.0,0.76)
-	style.border_color = Color("#7c90af")
-	style.set_border_width_all(1)
-	style.set_corner_radius_all(9)
+	panel.position.y = 80
+	var style := PixelUI.card()
 	for side in [SIDE_LEFT,SIDE_TOP,SIDE_RIGHT,SIDE_BOTTOM]:
 		style.set_content_margin(side,16 if side in [SIDE_LEFT,SIDE_RIGHT] else 10)
 	panel.add_theme_stylebox_override("panel",style)
@@ -1206,8 +1212,9 @@ func _show_vocab_card(word: String, caption: String, next: Callable) -> void:
 	panel.custom_minimum_size.x = flashcard.lesson_width()
 	var proceed := Button.new()
 	proceed.text = caption
-	proceed.custom_minimum_size = Vector2(112,31)
-	proceed.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	PixelUI.primary(proceed)
+	proceed.custom_minimum_size = Vector2(82,24)
+	proceed.size_flags_horizontal = Control.SIZE_SHRINK_END
 	proceed.pressed.connect(next)
 	stack.add_child(proceed)
 	var position_card := func():
@@ -1372,8 +1379,7 @@ func _sentence_order() -> void:
 		if tile.is_empty():
 			slot = _button("",rect,func(): pass)
 			slot.focus_mode = Control.FOCUS_NONE
-			var style := slot.get_theme_stylebox("normal") as StyleBoxFlat
-			style.bg_color = Color("#0b162c")
+			slot.add_theme_stylebox_override("normal",PixelUI.frame(Color("#0b162c"),Color("#627699"),4))
 		else:
 			slot = _word_button(tile,rect,_place_tile.bind("",i))
 		slot.name = "Slot"+str(i)
@@ -1578,9 +1584,7 @@ func _success(word: String) -> void:
 	if is_instance_valid(feedback):
 		feedback.queue_free()
 	feedback = PanelContainer.new()
-	var style := StyleBoxFlat.new()
-	style.bg_color = MINT
-	style.set_corner_radius_all(6)
+	var style := PixelUI.frame(MINT,MINT,5)
 	for side in [SIDE_TOP,SIDE_BOTTOM,SIDE_LEFT,SIDE_RIGHT]:
 		style.set_content_margin(side,5 if side in [SIDE_TOP,SIDE_BOTTOM] else 10)
 	feedback.add_theme_stylebox_override("panel",style)
@@ -2058,7 +2062,7 @@ func _book() -> void:
 	var due := book.due()
 	var pages := maxi(1,ceili(words.size()/5.0))
 	_panel(Rect2(37,31,566,298),false)
-	_label("WORD BOOK     /     %d seen     ·     %d due     /     %d of %d" % [words.size(),due.size(),page+1,pages],Rect2(45,42,550,23),15,GOLD)
+	_label("PRACTICE     /     %d seen     ·     %d due     /     %d of %d" % [words.size(),due.size(),page+1,pages],Rect2(45,42,550,23),15,GOLD)
 	for i in range(page*5,mini(page*5+5,words.size())):
 		var w: String = words[i]
 		var data: Array = book.words[w]

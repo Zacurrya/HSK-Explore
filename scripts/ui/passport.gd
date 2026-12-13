@@ -1,4 +1,5 @@
 extends Control
+const PixelUI := preload("res://scripts/ui/pixel_ui.gd")
 ## The same booklet is used for enrolment and inspection. Local size 488×210.
 const Traveller := preload("res://scripts/player/traveller.gd")
 const COVER := preload("res://assets/art/ui/passport_cover.png")
@@ -86,13 +87,10 @@ func unfold(officer := false) -> void:
 	await flip.finished
 	hand.hide()
 
-static func paper_style(focused: bool, dark := false) -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color("#713249") if dark else Color("#fff5dc")
-	style.border_color = Color("#cb852f") if focused else (Color("#542436") if dark else Color("#8da699"))
-	style.set_border_width_all(2 if focused else 1)
-	style.set_corner_radius_all(4)
-	return style
+static func paper_style(focused: bool, dark := false) -> StyleBoxTexture:
+	var fill := Color("#713249") if dark else Color("#fff5dc")
+	var edge := Color("#cb852f") if focused else (Color("#542436") if dark else Color("#8da699"))
+	return PixelUI.frame(fill,edge,4,2 if focused else 1)
 
 static func style_button(button: Button, dark := false) -> void:
 	for state in ["normal","hover","focus","pressed"]:

@@ -1,4 +1,5 @@
 extends RefCounted
+const PixelUI := preload("res://scripts/ui/pixel_ui.gd")
 ## Only remember visible text. Re-reading a card never runs a game callback.
 const ICON := preload("res://assets/art/ui/back_arrow.png")
 const Ruby := preload("res://scripts/ui/pinyin_line.gd")
@@ -21,8 +22,10 @@ static func arrow(handler: Callable, description := "Back") -> Button:
 	button.accessibility_name = description
 	button.custom_minimum_size = Vector2(32,24)
 	button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	for state in ["normal","hover","pressed","focus","disabled"]:
-		button.add_theme_stylebox_override(state,StyleBoxEmpty.new())
+	for state in ["normal","pressed","focus","hover"]:
+		var edge := Color("#627699") if state=="normal" else Color("#ffdc96")
+		var style := PixelUI.frame(Color("#253d60"),edge,4)
+		button.add_theme_stylebox_override(state,style)
 	button.pressed.connect(handler)
 	return button
 
@@ -30,7 +33,7 @@ func attach(ui: Control, panel: Control) -> void:
 	active = true
 	if pages.is_empty():
 		return
-	var back := arrow(_open.bind(ui),"Back")
+	var back := arrow(_open.bind(ui),"Previous text")
 	ui.add_child(back)
 	var align := func():
 		back.position = Vector2(maxf(1,panel.position.x-37),panel.position.y+panel.size.y-27)
@@ -87,11 +90,7 @@ func _turn(step: int) -> void:
 		return
 	reader = PanelContainer.new()
 	current.get_parent().add_child(reader)
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color("#132039fc")
-	style.border_color = Color("#7188a4")
-	style.set_border_width_all(1)
-	style.set_corner_radius_all(7)
+	var style := PixelUI.card()
 	style.set_content_margin_all(12)
 	reader.add_theme_stylebox_override("panel",style)
 	var stack := VBoxContainer.new()
@@ -118,7 +117,7 @@ func _turn(step: int) -> void:
 	var next := Button.new()
 	next.text = "Return" if index==pages.size()-1 else "Next"
 	next.custom_minimum_size = Vector2(72,24)
-	next.add_theme_font_size_override("font_size",12)
+	PixelUI.primary(next)
 	next.pressed.connect(_turn.bind(1))
 	row.add_child(next)
 	next.grab_focus()
