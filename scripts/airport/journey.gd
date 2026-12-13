@@ -49,6 +49,7 @@ var card := 0
 var walking := false
 var destination := Vector2.ZERO
 var action: Button
+var chat_primary: Button
 var encounter_index := -1
 var side_quiz := false
 var completed_blue_encounters: Dictionary = {}
@@ -131,6 +132,7 @@ func _music(track: String) -> void:
 	music.play()
 
 func _clear() -> void:
+	chat_primary = null
 	history.remember(ui)
 	tile_focus = null
 	walking = false
@@ -648,6 +650,11 @@ func _near() -> bool:
 	return art.feet.distance_to(Vector2(current.x,target_y)) < (38 if current.source=="S09-hotel" else 65)
 
 func _unhandled_input(event: InputEvent) -> void:
+	if not walking and not fade.busy and is_instance_valid(chat_primary):
+		if event.is_action_pressed("ui_accept") or (event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_E):
+			get_viewport().set_input_as_handled()
+			chat_primary.pressed.emit()
+			return
 	# Leave tiles neutral until a keyboard/controller player starts navigating.
 	if tile_focus and not get_viewport().gui_get_focus_owner():
 		for direction in ["ui_left","ui_right","ui_up","ui_down","ui_focus_next"]:
@@ -840,13 +847,13 @@ func _chat(item: Dictionary) -> void:
 	_label(item.speaker,Rect2(118,240,404,18),11,MINT)
 	_label(item.text,Rect2(123,258,394,38),12)
 	if item.type == "blue" and completed_blue_encounters.has(active_blue_key):
-		_button("Continue",Rect2(334,299,103,28),_hud,true)
+		chat_primary = _button("Continue",Rect2(429,299,90,28),_hud,true)
 	elif item.has("review"):
-		_button("Practise",Rect2(334,299,103,28),_recall.bind(item.review,item.prompt,_finish_side_word if item.type=="blue" else _hud))
+		chat_primary = _button("Practice",Rect2(429,299,90,28),_recall.bind(item.review,item.prompt,_finish_side_word if item.type=="blue" else _hud),true)
 	elif item.type == "blue" and item.has("word"):
-		_button("Learn optional word",Rect2(278,299,158,28),_side_word.bind(item),true)
+		chat_primary = _button("Learn optional word",Rect2(361,299,158,28),_side_word.bind(item),true)
 	else:
-		_button("Continue",Rect2(334,299,103,28),_hud,true)
+		chat_primary = _button("Continue",Rect2(429,299,90,28),_hud,true)
 	_back(Vector2(120,301),_hud,false)
 
 func _side_word(item: Dictionary) -> void:
