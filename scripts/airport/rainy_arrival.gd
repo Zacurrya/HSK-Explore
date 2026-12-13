@@ -87,3 +87,22 @@ static func cab(canvas: Node2D, seconds: float) -> void:
 	canvas.draw_texture(preload("res://assets/art/vehicles/shanghai_cab.png"),Vector2(x,244))
 	var font := preload("res://assets/art/ui/fonts/noto_sc.otf")
 	canvas.draw_string(font,Vector2(x+69,256),"TAXI",HORIZONTAL_ALIGNMENT_LEFT,-1,6,Color("#213449"))
+
+# Only the trunk footprint blocks the traveller; foliage remains depth sorted.
+static func tree_collision(previous: Vector2, target: Vector2) -> Vector2:
+	var result := previous
+	for axis in range(2):
+		var candidate := result
+		candidate[axis] = target[axis]
+		var blocked := false
+		for tree in TREES:
+			if Rect2(tree-Vector2(11,9),Vector2(22,18)).has_point(candidate):
+				blocked = true
+		if not blocked:
+			result = candidate
+	return result
+
+static func departing_cab(canvas: Node2D, seconds: float) -> void:
+	var x := 365.0 + pow(maxf(0.0,seconds-3.0),1.5)*95.0
+	if x < 640:
+		canvas.draw_texture(preload("res://assets/art/vehicles/shanghai_cab.png"),Vector2(roundf(x),290))
