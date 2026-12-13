@@ -430,7 +430,7 @@ func _passport_politeness() -> void:
 	_note("","你好 (nǐ hǎo) is an everyday greeting. 您好 (nín hǎo) is more respectful, especially with older people or in formal situations.",_passport_greet)
 
 func _passport_greet() -> void:
-	_recall("您好","Greet the officer respectfully.",_passport_show_document)
+	_recall("您好","Say hello to the officer (respectfully).",_passport_show_document)
 
 func _passport_show_document() -> void:
 	_clear()
@@ -1578,7 +1578,10 @@ func _thanks_explanation() -> void:
 		var y := 153+i*48
 		_ruby(example[0],Rect2(90,y,122,43),19,11,example[1])
 		_label(example[2],Rect2(220,y,328,43),12)
-	_button("Continue",Rect2(438,304,112,26),_next,true)
+	_button("Continue",Rect2(438,304,112,26),_thanks_clerk_recall,true)
+
+func _thanks_clerk_recall() -> void:
+	_recall("谢谢您","Thank the clerk (using respectful ‘you’).",_next)
 
 func _next() -> void:
 	if current.source=="S04" and card==2 and not book.records.has("谢谢你"):
@@ -2491,7 +2494,10 @@ func _child_approach() -> void:
 	approach.tween_property(art,"review_guest",target,maxf(0.3,art.review_guest.distance_to(target)/120.0))
 	await approach.finished
 	art.face = 3
-	_night_dialogue("LITTLE GIRL",book.route.child_greeting.greeting,"nǐ hǎo _ měi guó rén _",["你好","美国","人"],_child_chinese_recall)
+	_night_dialogue("LITTLE GIRL",book.route.child_greeting.greeting,"nǐ hǎo _ měi guó rén _",["你好","美国","人"],_child_greet_reply)
+
+func _child_greet_reply() -> void:
+	_recall("你好","Greet the little girl (everyday greeting).",_child_chinese_recall)
 
 
 func _child_chinese_recall() -> void:
@@ -2530,7 +2536,10 @@ func _child_age_explanation() -> void:
 	_ruby(book.route.child_greeting.age,Rect2(108,229,424,40),20,12,"wǒ wǔ suì _")
 	_label(book.route.child_greeting.literal,Rect2(108,270,424,19),11,MINT)
 	_label(book.route.child_greeting.meaning,Rect2(108,289,424,20),13)
-	_button("Continue",Rect2(410,310,120,22),_child_depart,true)
+	_button("Continue",Rect2(410,310,120,22),_child_thanks_reply,true)
+
+func _child_thanks_reply() -> void:
+	_recall("谢谢你","Thank the girl (using everyday ‘you’).",_child_depart)
 
 
 func _child_depart() -> void:
