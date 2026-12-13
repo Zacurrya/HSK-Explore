@@ -205,6 +205,48 @@ func _on_lesson_complete() -> void:
 			_go_to_next_scene()
 
 
+
+
+func _show_passport_exit() -> void:
+	var body := _create_challenge_body()
+	body.add_child(_challenge_label("The officer checks your passport and hands it back.", 15, Color("#fff2d3")))
+	body.add_child(_challenge_label("You pass through the door behind the desk and take the escalators down.", 12, Color("#d1d9e2")))
+	var next := Button.new()
+	next.text = "GO THROUGH THE DOOR"
+	next.pressed.connect(_go_to_next_scene)
+	body.add_child(next)
+
+
+func _create_ticket_cinematic() -> void:
+	# A compact first-person sequence, built without additional image dependencies.
+	var body := _create_challenge_body()
+	body.add_child(_challenge_label("FROM YOUR EYES  /  MAGLEV PLATFORM", 12, Color("#f0ce83")))
+	body.add_child(_challenge_label("Through the platform glass, you see the Maglev waiting. You look down at your ticket.", 13, Color("#fff2d3")))
+	body.add_child(_challenge_label("车厢  05      座位  12", 21, Color("#f0ce83")))
+	body.add_child(_challenge_label("Which number is the carriage? The labels are unfamiliar.", 12, Color("#d1d9e2")))
+	var choices := HBoxContainer.new()
+	choices.add_theme_constant_override("separation", 8)
+	body.add_child(choices)
+	var wrong := Button.new()
+	wrong.text = "12"
+	wrong.pressed.connect(func(): challenge_feedback.text = "That's the seat. Look for 车厢 (chēxiāng), carriage.")
+	choices.add_child(wrong)
+	var right := Button.new()
+	right.text = "05"
+	right.pressed.connect(func():
+		challenge_feedback.text = "车厢 (chēxiāng) — carriage 05. You look back up at the train."
+		challenge_next.show()
+	)
+	choices.add_child(right)
+	challenge_feedback = _challenge_label("", 11, Color("#9fe1c7"))
+	body.add_child(challenge_feedback)
+	challenge_next = Button.new()
+	challenge_next.text = "BOARD THE MAGLEV"
+	challenge_next.hide()
+	challenge_next.pressed.connect(_go_to_next_scene)
+	body.add_child(challenge_next)
+
+
 func _create_counting_challenge() -> void:
 	counting_challenge_active = true
 	counting_round = 0
@@ -314,7 +356,7 @@ func _create_challenge_body() -> VBoxContainer:
 	panel.anchor_right = 1.0
 	panel.anchor_top = 1.0
 	panel.anchor_bottom = 1.0
-	panel.offset_top = -196
+	panel.offset_top = -212
 	panel.offset_bottom = 0
 	panel.add_theme_stylebox_override("panel", _panel_style())
 	challenge_layer.add_child(panel)
@@ -343,6 +385,7 @@ func _challenge_label(value: String, size: int, color: Color) -> Label:
 	var label := Label.new()
 	label.text = value
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.add_theme_font_size_override("font_size", size)
 	label.add_theme_color_override("font_color", color)
 	return label
