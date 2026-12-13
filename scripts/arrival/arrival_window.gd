@@ -249,17 +249,20 @@ func _position_card() -> void:
 		return
 	var viewport_size := get_viewport_rect().size
 	var width := 560.0
+	var limit := minf(440.0,viewport_size.x-24)
 	if is_instance_valid(flashcard) and flashcard.has_method("lesson_width"):
 		width = flashcard.lesson_width()
+		if english.visible and not english.text.is_empty():
+			width = maxf(width,_balanced_width(english,limit))
 	elif compound_step >= 0 and COMPOUND_STEPS[compound_step] == "guess":
 		width = 340.0
-	elif guide < book.route.basics.size():
-		var font := english.get_theme_font("font")
-		var size := english.get_theme_font_size("font_size")
-		width = maxf(332,ceilf(font.get_string_size(english.text,HORIZONTAL_ALIGNMENT_LEFT,-1,size).x)+40)
+	elif thought.visible:
+		width = _balanced_width(thought,limit)
+	elif english.visible and not english.text.is_empty():
+		width = _balanced_width(english,limit)
 	width = minf(width,viewport_size.x-24)
-	card.size = Vector2(width,card.get_combined_minimum_size().y)
-	card.position = Vector2(floorf((viewport_size.x-width)/2),viewport_size.y-card.size.y-29)
+	card.size = Vector2(width,0)
+	card.position = Vector2(floorf((viewport_size.x-card.size.x)/2),viewport_size.y-card.size.y-29)
 
 
 
@@ -445,3 +448,40 @@ func _check_compound_guess() -> void:
 		next_button.text = "Continue"
 	else:
 		guess_feedback.text = "Think of the position described by 上 and the body of water described by 海. Try again."
+
+
+# Measure actual glyph widths and choose the narrowest well-balanced wrap
+# without increasing the minimum number of lines at the maximum reading width.
+func _balanced_width(label: Label, limit: float) -> float:
+	var font := label.get_theme_font("font")
+	var font_size := label.get_theme_font_size("font_size")
+	var padding := 40.0
+	var maximum := maxf(80.0,limit-padding)
+	var minimum := minf(220.0,maximum)
+	var words := label.text.split(" ",false)
+	var best := maximum
+	var best_score := INF
+	var target_count := 0
+	for candidate in range(int(maximum),int(minimum)-1,-4):
+		var lines: Array[float] = []
+		var current := ""
+		for word in words:
+			var trial := word if current.is_empty() else current+" "+word
+			if not current.is_empty() and font.get_string_size(trial,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size).x > candidate:
+				lines.append(font.get_string_size(current,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size).x)
+				current = word
+			else:
+				current = trial
+		if not current.is_empty():
+			lines.append(font.get_string_size(current,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size).x)
+		if target_count == 0:
+			target_count = lines.size()
+		if lines.size() != target_count or lines.is_empty():
+			continue
+		var widest: float = lines.max()
+		var shortest: float = lines.min()
+		var score := widest-shortest+0.12*candidate
+		if score < best_score:
+			best_score = score
+			best = widest
+	return clampf(ceilf(best)+padding, minf(264.0,limit),limit)
