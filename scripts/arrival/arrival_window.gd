@@ -3,7 +3,7 @@ extends Node2D
 ## the vocabulary card highlights useful words without making the pilot a teacher.
 
 const WINDOW_VIEW := "res://assets/art/backgrounds/pudong_window_night.png"
-const ARRIVAL_MUSIC := "res://assets/audio/music/music_arrival_loop.wav"
+const ARRIVAL_MUSIC := "res://assets/audio/music/music_night_gate_loop.wav"
 const NEXT_SCENE := "res://scenes/airport/journey.tscn"
 
 var page := 0
@@ -11,6 +11,8 @@ var music: AudioStreamPlayer
 var card: PanelContainer
 var speaker: Label
 var english: Label
+var message_line: Control
+const PinyinLine := preload("res://scripts/ui/pinyin_line.gd")
 const Flashcard := preload("res://scripts/ui/vocab_flashcard.gd")
 var vocabulary := false
 var body: VBoxContainer
@@ -21,22 +23,25 @@ var fade: ColorRect
 
 const LESSON_PAGES := [
 	{
-		"speaker": "CAPTAIN'S ANNOUNCEMENT",
-		"english": "Welcome to China. We’ve just landed at Pudong Airport.",
+		"english": "Welcome to China.",
+		"line": "欢迎来到中国。",
+		"reading": "huān yíng lái dào zhōng guó _",
 		"pinyin": "Zhōngguó",
 		"hanzi": "中国",
 		"explanation": "China"
 	},
 	{
-		"speaker": "CAPTAIN'S ANNOUNCEMENT",
-		"english": "Look out your window at the lights of Shanghai.",
+		"english": "Look at the night lights of Shanghai.",
+		"line": "请看上海的夜景。",
+		"reading": "qǐng kàn shàng hǎi de yè jǐng _",
 		"pinyin": "Shànghǎi",
 		"hanzi": "上海",
 		"explanation": "Shanghai"
 	},
 	{
-		"speaker": "CAPTAIN'S ANNOUNCEMENT",
-		"english": "We’re at the gate. Thank you for flying with us.",
+		"english": "We’ve arrived at Pudong Airport.",
+		"line": "我们到浦东机场了。",
+		"reading": "wǒ men dào pǔ dōng jī chǎng le _",
 		"pinyin": "Wǒmen",
 		"hanzi": "我们",
 		"explanation": "We / us"
@@ -57,7 +62,7 @@ func _ready() -> void:
 
 	music = AudioStreamPlayer.new()
 	music.stream = load(ARRIVAL_MUSIC) as AudioStream
-	music.volume_db = -12.0
+	music.volume_db = -17.0
 	music.finished.connect(func(): music.play())
 	add_child(music)
 	music.play()
@@ -90,6 +95,7 @@ func _ready() -> void:
 	speaker = _label("", 10, Color("#9fe1c7"))
 	body.add_child(speaker)
 	english = _label("", 14, Color("#fff2d3"))
+	english.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	english.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	body.add_child(english)
 	var row := HBoxContainer.new()
@@ -123,7 +129,15 @@ func _ready() -> void:
 
 func _show_page() -> void:
 	var data: Dictionary = LESSON_PAGES[page]
-	speaker.text = "%s     ·     %d / 3" % [data.speaker,page+1]
+	speaker.text = "机长广播  ·  CAPTAIN"
+	if is_instance_valid(message_line):
+		body.remove_child(message_line)
+		message_line.queue_free()
+		message_line = null
+	if not vocabulary:
+		message_line = PinyinLine.new(data.line,data.reading,20,12)
+		body.add_child(message_line)
+		body.move_child(message_line,1)
 	english.text = str(data["english"])
 	speaker.visible = not vocabulary
 	english.visible = not vocabulary

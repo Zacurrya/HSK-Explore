@@ -23,7 +23,7 @@ func _ready() -> void:
 	plane.texture = load(PLANE_PATH)
 	plane.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	plane.scale = PLANE_SCALE
-	plane.modulate = Color("#afbbdd")
+	plane.modulate = Color("#aeb4d2")
 	add_child(plane)
 
 	var hud := CanvasLayer.new()
@@ -59,11 +59,11 @@ func _process(delta: float) -> void:
 	flight_time += delta
 	var progress := clampf(flight_time/INTRO_DURATION,0,1)
 	var framing := get_viewport_rect().size
-	skyline_scale = maxf(framing.y/skyline.get_height(),framing.x/skyline.get_width()) * lerpf(1.08,1.0,progress)
+	skyline_scale = maxf(framing.y/skyline.get_height(),framing.x/skyline.get_width())
 	var travel := maxf(0,skyline.get_width()*skyline_scale-framing.x)
-	skyline_offset = roundf(travel*lerpf(.02,.93,smoothstep(0,1,progress)))
-	plane.position = (Vector2(framing.x*lerpf(.29,.65,progress),framing.y*lerpf(.52,.67,progress))+Vector2(0,sin(flight_time)*2)).round()
-	plane.scale = PLANE_SCALE * lerpf(.94,1.12,progress)
+	skyline_offset = travel*smoothstep(0,1,progress)
+	plane.position = framing*0.5
+	plane.scale = PLANE_SCALE * (framing.y/VIEW_SIZE.y)
 	queue_redraw()
 	if flight_time >= INTRO_DURATION:
 		_finish_flight()
@@ -84,7 +84,7 @@ func _draw() -> void:
 	if skyline == null:
 		return
 	var extent := skyline.get_size()*skyline_scale
-	var top := floorf((get_viewport_rect().size.y-extent.y)/2)
+	var top := (get_viewport_rect().size.y-extent.y)/2
 	draw_texture_rect(skyline, Rect2(Vector2(-skyline_offset,top),extent),false)
 
 

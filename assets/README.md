@@ -58,3 +58,8 @@ Use descriptive lowercase names with underscores. Keep the original source art a
 - The arrival data lists orange story objectives, optional blue vocabulary encounters and white traveller tips. Stop data also defines the missing-word, sentence-order and translation-match cards.
 
 The night opening pans over the Bund before cutting to the gate at Pudong. The walk to the Maglev uses a simplified connector between T1 and T2 and a separate upper-level station platform, modelled on the published boarding location. [Pudong Airport transport and boarding information](https://www.travelchinaguide.com/cityguides/shanghai/pudong-airport.htm)
+
+
+The nighttime flight uses a 3240×1080 panorama, a fixed vertical framing and a centred aircraft. Canvas Items scaling keeps source detail available at 1920×1080. The gate view uses a 1920×1080 raster plate. The original `music_night_gate_loop.wav` plays at the gate and in the terminal, with an additional 9 dB reduction when terminal lesson cards are open.
+
+The custom traveller has four matching raster atlases for the base body, clothing, eyes and hair. Each direction and walking phase is drawn in the same 64×96 frame. Hair styles are stacked vertically in blocks of 16 frames. The at-gate wardrobe preview can rotate through all four directions.

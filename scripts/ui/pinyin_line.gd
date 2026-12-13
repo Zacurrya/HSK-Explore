@@ -1,0 +1,109 @@
+extends HBoxContainer
+## Keeps each romanised syllable centered above its character.
+const SYLLABLES := {
+	"大家": ["dà", "jiā"],
+	"好": ["hǎo"],
+	"这": ["zhè"],
+	"是": ["shì"],
+	"中国": ["zhōng", "guó"],
+	"上海": ["shàng", "hǎi"],
+	"我们": ["wǒ", "men"],
+	"你": ["nǐ"],
+	"你好": ["nǐ", "hǎo"],
+	"谢谢": ["xiè", "xie"],
+	"不客气": ["bù", "kè", "qi"],
+	"再见": ["zài", "jiàn"],
+	"我": ["wǒ"],
+	"叫": ["jiào"],
+	"什么": ["shén", "me"],
+	"名字": ["míng", "zi"],
+	"哪": ["nǎ"],
+	"国": ["guó"],
+	"人": ["rén"],
+	"您": ["nín"],
+	"请问": ["qǐng", "wèn"],
+	"的": ["de"],
+	"包": ["bāo"],
+	"在": ["zài"],
+	"哪儿": ["nǎ", "r"],
+	"对": ["duì"],
+	"那儿": ["nà", "r"],
+	"这个": ["zhè", "ge"],
+	"那个": ["nà", "ge"],
+	"吗": ["ma"],
+	"不": ["bù"],
+	"很": ["hěn"],
+	"大": ["dà"],
+	"小": ["xiǎo"],
+	"几": ["jǐ"],
+	"个": ["gè"],
+	"一": ["yī"],
+	"二": ["èr"],
+	"两": ["liǎng"],
+	"三": ["sān"],
+	"四": ["sì"],
+	"五": ["wǔ"],
+	"六": ["liù"],
+	"七": ["qī"],
+	"八": ["bā"],
+	"九": ["jiǔ"],
+	"十": ["shí"],
+	"要": ["yào"],
+	"买": ["mǎi"],
+	"票": ["piào"],
+	"多少": ["duō", "shao"],
+	"钱": ["qián"],
+	"块": ["kuài"],
+	"有": ["yǒu"],
+	"飞机": ["fēi", "jī"],
+	"给": ["gěi"],
+	"车": ["chē"],
+	"坐": ["zuò"],
+	"真": ["zhēn"],
+	"快": ["kuài"],
+	"百": ["bǎi"],
+	"分钟": ["fēn", "zhōng"],
+	"喜欢": ["xǐ", "huan"],
+	"晚上": ["wǎn", "shang"],
+	"请": ["qǐng"],
+	"去": ["qù"],
+	"出租车": ["chū", "zū", "chē"],
+	"饭店": ["fàn", "diàn"],
+	"水": ["shuǐ"],
+	"热": ["rè"],
+	"冷": ["lěng"],
+	"地铁": ["dì", "tiě"],
+	"咖啡": ["kā", "fēi"],
+	"上": ["shàng"],
+	"海": ["hǎi"],
+	"热水": ["rè", "shuǐ"],
+	"冷水": ["lěng", "shuǐ"],
+	"___ 水": ["_", "_", "_", "_", "shuǐ"],
+	"二号车厢": ["èr", "hào", "chē", "xiāng"],
+	"包在哪儿": ["bāo", "zài", "nǎ", "r"],
+}
+
+func _init(hanzi: String, authored: String = "", hanzi_size := 24, pinyin_size := 13, ink := Color("#ffd189"), reading := Color("#f5e9d3")) -> void:
+	alignment = BoxContainer.ALIGNMENT_CENTER
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_theme_constant_override("separation",3)
+	var units: Array = Array(authored.split(" ",false)) if not authored.is_empty() else SYLLABLES.get(hanzi,[])
+	if units.size() != hanzi.length():
+		units = SYLLABLES.get(hanzi,[])
+	for index in hanzi.length():
+		var column := VBoxContainer.new()
+		column.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		column.add_theme_constant_override("separation",0)
+		add_child(column)
+		var syllable: String = units[index] if index < units.size() else ""
+		column.add_child(_glyph("" if syllable=="_" else syllable,pinyin_size,reading))
+		column.add_child(_glyph(hanzi[index],hanzi_size,ink))
+
+func _glyph(value: String, font_size: int, color: Color) -> Label:
+	var label := Label.new()
+	label.text = value
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.add_theme_font_size_override("font_size",font_size)
+	label.add_theme_color_override("font_color",color)
+	return label

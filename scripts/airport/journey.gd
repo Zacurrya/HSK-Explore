@@ -24,6 +24,7 @@ var draft: Array = book.look.duplicate()
 var draft_name: String = book.player_name
 var selected := 0
 var preview: TextureRect
+var preview_facing := 0
 var name_input: LineEdit
 var at_platform := false
 var rain_audio: AudioStreamPlayer
@@ -31,7 +32,10 @@ var in_lobby := false
 enum MaglevPhase { LINK, BRIDGE, TICKET, ATTENDANT, DOORS, CABIN }
 var maglev_phase := MaglevPhase.TICKET
 var attendant_voice: AudioStreamPlayer
+var walking_music_db := -14.0
 const LocationCaption := preload("res://scripts/ui/location_caption.gd")
+const Ruby := preload("res://scripts/ui/pinyin_line.gd")
+const Flashcard := preload("res://scripts/ui/vocab_flashcard.gd")
 const Pronunciation := preload("res://scripts/ui/pronunciation_library.gd")
 var stop := 0
 var card := 0
@@ -51,7 +55,7 @@ var book_only := false
 var review_location := "Tea Lane"
 var resume := false
 var review_active := false
-var feedback: Label
+var feedback: PanelContainer
 signal book_closed
 var current: Dictionary
 var answer := ""
@@ -72,7 +76,7 @@ func _ready() -> void:
 		current = {"source":review_location}
 		_book()
 		return
-	_music("arrival")
+	_music("night_gate")
 	for word in ["中国","上海","我们"]:
 		book.learn(word)
 	if resume and book.checkpoint() >= 0:
@@ -98,15 +102,19 @@ func _center() -> void:
 	position = ((get_viewport_rect().size - Vector2(640,360))/2).floor()
 
 func _music(track: String) -> void:
-	music.volume_db = -4 if track=="rain" else -14
+	walking_music_db = -4.0 if track=="rain" else (-9.0 if track=="night_gate" else -14.0)
+	music.volume_db = walking_music_db
 	if track=="rain":
 		music.stream = preload("res://assets/audio/music/music_rain_loop.wav")
+	elif track=="night_gate":
+		music.stream = preload("res://assets/audio/music/music_night_gate_loop.wav")
 	else:
 		music.stream = load("res://assets/audio/music/music_"+track+"_loop.wav")
 	music.play()
 
 func _clear() -> void:
 	walking = false
+	music.volume_db = walking_music_db-9.0
 	art.moving = false
 	art.marker = 0
 	art.encounters = []
@@ -196,6 +204,7 @@ func _select() -> void:
 func _edit(index: int) -> void:
 	_clear()
 	selected = index
+	preview_facing = 0
 	_panel(Rect2(62,42,516,290))
 	_label("Custom traveller" if index==3 else "Traveller details",Rect2(77,52,486,28),17,GOLD)
 	preview = TextureRect.new()
@@ -214,6 +223,7 @@ func _edit(index: int) -> void:
 	name_input.text_submitted.connect(func(_value): _confirm())
 	ui.add_child(name_input)
 	if index==3:
+		_button("Turn",Rect2(106,247,82,28),_turn_preview)
 		for i in 4:
 			var y := 129+i*36
 			_label(["Skin","Eyes","Hair style","Hair colour"][i],Rect2(218,y,100,29),13,MINT)
@@ -239,10 +249,14 @@ func _cycle(slot: int, amount: int) -> void:
 	draft[slot] = posmod(draft[slot]+amount,OPTIONS[slot].size())
 	_refresh_preview()
 
+func _turn_preview() -> void:
+	preview_facing = (preview_facing+1)%4
+	_refresh_preview()
+
 func _refresh_preview() -> void:
 	var icon := AtlasTexture.new()
 	icon.atlas = Traveller.sheet(selected,draft)
-	icon.region = Rect2(0,0,64,96)
+	icon.region = Rect2(preview_facing*64,0,64,96)
 	preview.texture = icon
 	if selected!=3:
 		return
@@ -300,6 +314,7 @@ func _enter() -> void:
 func _hud() -> void:
 	_clear()
 	walking = true
+	music.volume_db = walking_music_db
 	art.marker = current.x
 	art.marker_y = 193.0
 	if current.source == "S09-hotel":
@@ -508,14 +523,32 @@ func _question() -> void:
 	line[0] = line[0].replace("{name}",book.player_name if book.player_name else "traveller")
 	if line[1] == "water":
 		_frame("DRINKING WATER", "Which would you like? Both taps work.")
-		_button("热水   rè shuǐ",Rect2(122,285,185,42),_drink.bind("热水   ·   Hot water"),true)
-		_button("冷水   lěng shuǐ",Rect2(333,285,185,42),_drink.bind("冷水   ·   Cold water"))
+		_label("Hot water",Rect2(122,241,185,26),14)
+		_label("Cold water",Rect2(333,241,185,26),14)
+		_word_button("热水",Rect2(122,273,185,48),_drink.bind("热水"),true,"热水   rè shuǐ")
+		_word_button("冷水",Rect2(333,273,185,48),_drink.bind("冷水"),false,"冷水   lěng shuǐ")
 	elif line[1] == "":
 		_begin_practice(line[2],line[0])
 	else:
 		_panel(Rect2(53,241,534,96))
-		_label(line[0],Rect2(65,246,510,48),14)
+		_dialogue_line(line[0])
 		_button("Learn word",Rect2(407,297,163,32),_teach.bind(line[1],line[2]),true)
+
+func _dialogue_line(text: String) -> void:
+	var lines := text.split("
+",true,1)
+	if lines.size() == 1:
+		_label(text,Rect2(65,246,510,48),14)
+		return
+	var chinese := lines[0].get_slice("   ",0)
+	var readings := {
+		"你叫什么名字？":"nǐ jiào shén me míng zi _",
+		"包在哪儿？":"bāo zài nǎ r _",
+		"真快！":"zhēn kuài _",
+		"去饭店。":"qù fàn diàn _"
+	}
+	_ruby(chinese,Rect2(65,242,510,36),17,11,readings.get(chinese,""))
+	_label(lines[1],Rect2(65,276,510,22),13)
 
 func _teach(word: String, prompt: String) -> void:
 	_clear()
@@ -550,15 +583,14 @@ func _teach(word: String, prompt: String) -> void:
 func _drink(value: String) -> void:
 	_clear()
 	Sound.play("pour")
-	_frame("BOTTLE FILLED",value)
+	_frame("BOTTLE FILLED","Hot water" if value=="热水" else "Cold water")
+	_ruby(value,Rect2(155,232,320,48),24,13)
+	_listen(value,Rect2(427,240,35,28),true)
 	_button("To passport control",Rect2(196,287,248,42),_next,true)
 
 func _frame(title: String, body: String) -> void:
 	_panel(Rect2(53,160,534,177))
-	var header := title
-	if not book_only and not review_active and stop < book.route.stops.size() and card < current.cards.size():
-		header += "     ·     %d / %d" % [card+1,current.cards.size()]
-	_label(header,Rect2(55,163,530,22),12,MINT)
+	_label(title,Rect2(55,163,530,22),12,MINT)
 	var rule := ColorRect.new()
 	rule.color = Color("#405878")
 	rule.position = Vector2(66,189)
@@ -567,10 +599,39 @@ func _frame(title: String, body: String) -> void:
 	_label(body,Rect2(60,193,520,45),14)
 
 func _word(word: String) -> void:
-	var item: Array = book.words[word]
-	_label(word,Rect2(65,238,163,48),26,GOLD)
-	_label(item[0],Rect2(228,239,155,46),18,PAPER)
-	_label(item[1],Rect2(383,239,188,46),15,MINT)
+	_ruby(word,Rect2(86,235,278,49),25,14)
+	_label(book.words[word][1],Rect2(377,239,150,46),15,MINT)
+	_listen(word,Rect2(530,246,35,28),true)
+
+func _ruby(word: String, rect: Rect2, hanzi_size := 19, pinyin_size := 12, reading := "") -> void:
+	var annotation := Ruby.new(word,reading,hanzi_size,pinyin_size)
+	annotation.position = rect.position
+	annotation.size = rect.size
+	ui.add_child(annotation)
+
+func _word_button(word: String, rect: Rect2, method: Callable, focus := false, label := "") -> Button:
+	var button := _button(word if label.is_empty() else label,rect,method,focus)
+	for state in ["font_color","font_focus_color","font_hover_color","font_pressed_color","font_disabled_color"]:
+		button.add_theme_color_override(state,Color.TRANSPARENT)
+	var ink := INK if focus else PAPER
+	var ruby := Ruby.new(word,"",17,10,ink,ink)
+	button.add_child(ruby)
+	ruby.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	return button
+
+func _listen(word: String, rect: Rect2, autoplay := false) -> void:
+	var clip := Pronunciation.clip(word)
+	if clip == null:
+		return
+	var voice := AudioStreamPlayer.new()
+	voice.stream = clip
+	ui.add_child(voice)
+	var button := Flashcard.audio_button(voice)
+	button.position = rect.position
+	button.size = rect.size
+	ui.add_child(button)
+	if autoplay:
+		voice.play()
 
 func _begin_practice(word: String, prompt: String) -> void:
 	if side_quiz:
@@ -609,21 +670,26 @@ func _finish_side_word() -> void:
 func _missing_word() -> void:
 	_clear()
 	_frame("MISSING WORD",exercise.meaning)
-	_label(exercise.sentence,Rect2(78,233,484,40),27,GOLD)
+	_ruby(exercise.sentence,Rect2(78,228,484,43),24,12)
 	for i in exercise.choices.size():
 		var word: String = exercise.choices[i]
-		_button(word,Rect2(65+i*171,279,165,40),_grade.bind(word),i==0)
+		_word_button(word,Rect2(65+i*171,279,165,40),_grade.bind(word),i==0)
 
 func _sentence_order() -> void:
 	_clear()
 	_panel(Rect2(58,142,524,195))
 	_label("ARRANGE THE SENTENCE",Rect2(69,147,502,21),12,MINT)
 	_label(exercise.meaning,Rect2(69,171,502,30),15)
-	var assembled := "   ".join(PackedStringArray(exercise_selection))
-	_label(assembled if not assembled.is_empty() else "Choose the first tile",Rect2(69,202,502,38),21,GOLD)
+	if exercise_selection.is_empty():
+		_label("Choose the first tile",Rect2(69,202,502,38),18,GOLD)
+	else:
+		var width := 108.0
+		var left := 320.0-exercise_selection.size()*width/2
+		for index in exercise_selection.size():
+			_ruby(exercise_selection[index],Rect2(left+index*width,201,width,45),20,11)
 	for i in exercise_choices.size():
 		var tile: String = exercise_choices[i]
-		var button := _button(tile,Rect2(112+139*i,250,134,34),_append_tile.bind(tile),not exercise_selection.has(tile) and exercise_selection.size()==i)
+		var button := _word_button(tile,Rect2(112+139*i,249,134,38),_append_tile.bind(tile),not exercise_selection.has(tile) and exercise_selection.size()==i)
 		button.disabled = exercise_selection.has(tile)
 	var undo := _button("Undo",Rect2(113,291,130,33),_undo_tile)
 	undo.disabled = exercise_selection.is_empty()
@@ -644,7 +710,8 @@ func _submit_sentence() -> void:
 		return
 	_clear()
 	book.grade(answer,false,current.source)
-	_frame("ONE MORE LOOK","The correct order is %s." % "".join(PackedStringArray(exercise.tiles)))
+	_frame("ONE MORE LOOK","The correct order is:")
+	_ruby("".join(PackedStringArray(exercise.tiles)),Rect2(137,236,366,45),22,12)
 	_button("Continue",Rect2(222,287,196,40),callback,true)
 
 func _translation_match(message := "Choose a Chinese word, then its meaning.") -> void:
@@ -656,7 +723,9 @@ func _translation_match(message := "Choose a Chinese word, then its meaning.") -
 	for i in exercise.words.size():
 		var word: String = exercise.words[i]
 		var translation: String = exercise_choices[i]
-		var left := _button(word+("  ✓" if _is_matched(word) else ("  ›" if word==match_word else "")),Rect2(77,177+i*40,227,34),_select_match.bind(word),first_available and not _is_matched(word))
+		var left := _word_button(word,Rect2(77,177+i*40,227,37),_select_match.bind(word),first_available and not _is_matched(word))
+		if _is_matched(word) or word==match_word:
+			_label("✓" if _is_matched(word) else "›",Rect2(82,177+i*40,20,35),14,MINT)
 		if not _is_matched(word):
 			first_available = false
 		left.disabled = _is_matched(word)
@@ -686,11 +755,13 @@ func _match_translation(word: String) -> void:
 func _show_matches() -> void:
 	_clear()
 	book.grade(answer,false,current.source)
-	var pairs: PackedStringArray = []
-	for word in exercise.words:
-		pairs.append("%s  ·  %s" % [word,book.words[word][1]])
-	_frame("TRANSLATIONS","\n".join(pairs))
-	_button("Continue",Rect2(222,282,196,40),callback,true)
+	_panel(Rect2(58,118,524,219))
+	_label("TRANSLATIONS",Rect2(69,128,502,24),12,MINT)
+	for index in exercise.words.size():
+		var word: String = exercise.words[index]
+		_ruby(word,Rect2(103,157+index*39,180,36),17,10)
+		_label(book.words[word][1],Rect2(303,157+index*39,234,36),14)
+	_button("Continue",Rect2(222,287,196,40),callback,true)
 
 func _recall(word: String, prompt: String, done: Callable) -> void:
 	_clear()
@@ -699,7 +770,7 @@ func _recall(word: String, prompt: String, done: Callable) -> void:
 	_frame("YOUR TURN    ·    Say it first",prompt)
 	_label(book.words[word][1],Rect2(55,238,530,40),19,GOLD)
 	var field := LineEdit.new()
-	field.placeholder_text = "Chinese or pinyin  ·  Enter to submit"
+	field.placeholder_text = "Type pinyin or Hanzi · Enter"
 	field.position = Vector2(65,288)
 	field.size = Vector2(282,34)
 	field.max_length = 30
@@ -725,7 +796,7 @@ func _choices() -> void:
 	options.shuffle()
 	for i in range(options.size()):
 		var w: String = options[i]
-		_button(w+"   "+book.words[w][0],Rect2(65+172*i,258,164,44),_grade.bind(w),i==0)
+		_word_button(w,Rect2(65+172*i,258,164,44),_grade.bind(w),i==0,w+"   "+book.words[w][0])
 
 func _grade(chosen: String) -> void:
 	_clear()
@@ -747,19 +818,27 @@ func _success(word: String) -> void:
 	Sound.play("right")
 	if is_instance_valid(feedback):
 		feedback.queue_free()
-	feedback = Label.new()
-	feedback.text = "  ✓   %s    %s     ·     %s  " % [word,book.words[word][0],book.words[word][1]]
-	feedback.add_theme_font_size_override("font_size",14)
-	feedback.add_theme_color_override("font_color",INK)
+	feedback = PanelContainer.new()
 	var style := StyleBoxFlat.new()
 	style.bg_color = MINT
 	style.set_corner_radius_all(6)
-	style.content_margin_top = 5
-	style.content_margin_bottom = 5
-	feedback.add_theme_stylebox_override("normal",style)
+	for side in [SIDE_TOP,SIDE_BOTTOM,SIDE_LEFT,SIDE_RIGHT]:
+		style.set_content_margin(side,5 if side in [SIDE_TOP,SIDE_BOTTOM] else 10)
+	feedback.add_theme_stylebox_override("panel",style)
 	feedback.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var row := HBoxContainer.new()
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_theme_constant_override("separation",10)
+	feedback.add_child(row)
+	row.add_child(Ruby.new(word,"",16,10,INK,INK))
+	var meaning := Label.new()
+	meaning.text = book.words[word][1]
+	meaning.add_theme_font_size_override("font_size",13)
+	meaning.add_theme_color_override("font_color",INK)
+	meaning.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(meaning)
 	add_child(feedback)
-	feedback.position = Vector2(320-feedback.get_minimum_size().x/2,1 if review_active else 56)
+	feedback.position = Vector2(320-feedback.get_combined_minimum_size().x/2,1 if review_active else 56)
 	var fade := feedback.create_tween()
 	fade.tween_interval(1.15)
 	fade.tween_property(feedback,"modulate:a",0.0,.25)
@@ -875,6 +954,7 @@ func _take_taxi() -> void:
 	_clear()
 	art.taxi_ride = true
 	_start_rain()
+	music.volume_db = walking_music_db
 	_location_caption("The Bund")
 	var exit := _button("Get out at the hotel",Rect2(13,313,175,35),_leave_taxi,true)
 	exit.disabled = true
@@ -960,7 +1040,8 @@ func _book() -> void:
 		var w: String = words[i]
 		var data: Array = book.words[w]
 		var y := 77+37*(i%5)
-		_label(w+"   "+data[0],Rect2(46,y,180,31),15,MINT)
+		_ruby(w,Rect2(58,y-2,132,36),16,10)
+		_listen(w,Rect2(185,y+1,34,28))
 		_label(data[1],Rect2(226,y,156,31),13)
 		_label(book.status(w),Rect2(382,y,210,31),13)
 	_button("‹",Rect2(58,272,56,39),_turn.bind(-1)).disabled = page==0

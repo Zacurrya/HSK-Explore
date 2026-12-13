@@ -1,6 +1,8 @@
 extends SceneTree
 ## Run with an isolated XDG_DATA_HOME. This exercises the real save/reload path.
 var game
+const Traveller := preload("res://scripts/player/traveller.gd")
+const AudioLibrary := preload("res://scripts/ui/pronunciation_library.gd")
 const Tiles = preload("res://scripts/airport/terminal_tiles.gd")
 var missed := false
 
@@ -35,6 +37,19 @@ func _run() -> void:
 		printerr("Use PUDONG_TEST=1 and a clean, isolated user data directory.")
 		quit(2)
 		return
+	var wardrobe := Traveller.sheet(3,[1,0,0,0]).get_image()
+	var different_hair := Traveller.sheet(3,[1,0,2,3]).get_image()
+	for phase in 4:
+		for facing in 4:
+			var shirt := Rect2i(facing*64,phase*96+54,64,42)
+			assert(wardrobe.get_region(shirt).get_data()==different_hair.get_region(shirt).get_data())
+	for phase in 4:
+		var back := Traveller.EYE_LAYER.get_image().get_region(Rect2i(128,phase*96,64,96))
+		assert(back.get_used_rect().size==Vector2i.ZERO)
+	var all_words: Array = preload("res://scripts/airport/word_book.gd").new().words.keys()
+	all_words.append_array(["热水","冷水","上","海"])
+	for word in all_words:
+		assert(AudioLibrary.clip(word) != null,"Missing pronunciation: "+word)
 	assert(Tiles.CAROUSEL.get_size()==Vector2(288,96))
 	assert(Tiles.region(5).size==Vector2i(128,96))
 	assert(Tiles.CAROUSEL.get_image().get_pixel(0,0).a==0)
@@ -185,7 +200,7 @@ func _run() -> void:
 					var candidates = game.ui.find_children("*","AudioStreamPlayer",true,false)
 					assert(candidates.size()==1 and candidates[0].playing)
 					assert(candidates[0].stream.resource_path.ends_with("_male.wav"))
-					_press("Play pronunciation")
+					_press("Pronunciation")
 				_press("Try it")
 			var exercise: Dictionary = game.current.get("exercises",{}).get(str(game.card),{})
 			match exercise.get("kind",""):

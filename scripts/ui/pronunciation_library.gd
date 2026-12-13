@@ -77,6 +77,8 @@ const CLIPS := {
 	"94b1": [preload("res://assets/audio/voice/vocab/94b1_female.wav"), preload("res://assets/audio/voice/vocab/94b1_male.wav")],
 	"98de-673a": [preload("res://assets/audio/voice/vocab/98de-673a_female.wav"), preload("res://assets/audio/voice/vocab/98de-673a_male.wav")],
 	"996d-5e97": [preload("res://assets/audio/voice/vocab/996d-5e97_female.wav"), preload("res://assets/audio/voice/vocab/996d-5e97_male.wav")],
+	"51b7-6c34": [preload("res://assets/audio/voice/vocab/51b7-6c34_female.wav"), preload("res://assets/audio/voice/vocab/51b7-6c34_male.wav")],
+	"70ed-6c34": [preload("res://assets/audio/voice/vocab/70ed-6c34_female.wav"), preload("res://assets/audio/voice/vocab/70ed-6c34_male.wav")],
 }
 
 static func clip(word: String) -> AudioStream:

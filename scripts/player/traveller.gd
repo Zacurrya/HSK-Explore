@@ -2,6 +2,8 @@ extends RefCounted
 ## Compose once per appearance. Columns are directions, rows are stride phases.
 const PEOPLE := preload("res://assets/art/characters/pudong_people.png")
 const BODY_LAYER := preload("res://assets/art/characters/custom_body.png")
+const CLOTHES_LAYER := preload("res://assets/art/characters/custom_clothes.png")
+const EYE_LAYER := preload("res://assets/art/characters/custom_eyes.png")
 const HAIR_LAYER := preload("res://assets/art/characters/custom_hair.png")
 const SKINS := ["ffe1c0","f6ba8d","db9364","b46a44","874a36","613227"]
 const EYES := ["462f28","47828a","558050","627bcc","996134"]
@@ -10,44 +12,40 @@ const STYLES := ["Tousled","Bob","Curls"]
 const FRAME := Vector2i(64,96)
 
 static func sheet(preset: int, look: Array) -> Texture2D:
+	if preset == 3:
+		return _custom_sheet(look)
 	var source := PEOPLE.get_image()
 	source.resize(256,384,Image.INTERPOLATE_NEAREST)
-	var bodies := BODY_LAYER.get_image() if preset==3 else source
-	var hairstyles := HAIR_LAYER.get_image() if preset==3 else null
 	var result := Image.create_empty(256,384,false,Image.FORMAT_RGBA8)
 	for facing in 4:
-		var body := bodies.get_region(Rect2i(facing*64, (0 if preset==3 else preset)*96,64,96))
-		if preset == 3:
-			var hair := hairstyles.get_region(Rect2i(facing*64,int(look[2])*54,64,54))
-			_customize(body,hair,facing,look)
+		var pose := source.get_region(Rect2i(facing*64,preset*96,64,96))
 		for frame in 4:
-			_pose(result,body,facing,frame)
+			_pose(result,pose,facing,frame)
 	return ImageTexture.create_from_image(result)
 
-static func _customize(body: Image, hair: Image, facing: int, look: Array) -> void:
-	var skin := Color(SKINS[look[0]])
-	var iris := Color(EYES[look[1]])
-	var tint := Color(HAIR[look[3]])
-	for y in 79:
-		for x in 64:
-			var pixel := body.get_pixel(x,y)
-			if pixel.a > .5 and pixel.r > .46 and pixel.g > pixel.b*1.09 and pixel.r > pixel.g*1.09:
-				var colored := skin * clampf(pixel.r/.96,.53,1.08)
-				colored.a = pixel.a
-				body.set_pixel(x,y,colored)
-	if facing != 2:
-		var centers: Array = [[24,40],[19],[],[44]][facing]
-		var top := 40 if facing==0 else 39
-		for x in centers:
-			body.fill_rect(Rect2i(x-1,top,3,4),iris)
-			body.fill_rect(Rect2i(x,top,1,3),Color("#221924"))
-	for y in 54:
-		for x in 64:
-			var pixel := hair.get_pixel(x,y)
-			if pixel.a > .5:
-				var colored := tint * (0.28 + pixel.r*1.72)
-				colored.a = pixel.a
-				body.set_pixel(x,y,colored)
+static func _custom_sheet(look: Array) -> Texture2D:
+	var bounds := Rect2i(0,0,256,384)
+	var body := BODY_LAYER.get_image()
+	var clothes := CLOTHES_LAYER.get_image()
+	var eyes := EYE_LAYER.get_image()
+	var hair := HAIR_LAYER.get_image().get_region(Rect2i(0,int(look[2])*384,256,384))
+	_tint(body,Color(SKINS[look[0]]),1.13)
+	_tint(eyes,Color(EYES[look[1]]),1.8)
+	_tint(hair,Color(HAIR[look[3]]),2.65)
+	body.blend_rect(clothes,bounds,Vector2i.ZERO)
+	body.blend_rect(eyes,bounds,Vector2i.ZERO)
+	body.blend_rect(hair,bounds,Vector2i.ZERO)
+	return ImageTexture.create_from_image(body)
+
+static func _tint(layer: Image, tint: Color, gain: float) -> void:
+	for y in layer.get_height():
+		for x in layer.get_width():
+			var source := layer.get_pixel(x,y)
+			if source.a == 0 or not (is_equal_approx(source.r,source.g) and is_equal_approx(source.g,source.b)):
+				continue
+			var pixel := tint * minf(1.6,source.r*gain)
+			pixel.a = source.a
+			layer.set_pixel(x,y,pixel)
 
 static func _pose(out: Image, body: Image, facing: int, phase: int) -> void:
 	var origin := Vector2i(facing*64,phase*96)

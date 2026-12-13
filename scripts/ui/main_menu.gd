@@ -1,20 +1,35 @@
 extends Node2D
 
-const SKY := preload("res://assets/art/backgrounds/shanghai-skyline-pixel-art.png")
+const SKY := preload("res://assets/art/backgrounds/bund_flyover.png")
 const Journey := preload("res://scenes/airport/journey.tscn")
 const GOLD := Color("#ffd189")
 const INK := Color("#14223d")
 var book := preload("res://scripts/airport/word_book.gd").new()
 var menu := Control.new()
 var music := AudioStreamPlayer.new()
-var elapsed := 0.0
+var clock := Label.new()
 var sound_button: Button
 var words: Button
 var opening := false
 
 func _ready() -> void:
 	add_child(menu)
+	clock.size = Vector2(86,28)
+	clock.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	clock.add_theme_font_size_override("font_size",17)
+	clock.add_theme_color_override("font_color",Color("#fff5dc"))
+	clock.add_theme_color_override("font_outline_color",INK)
+	clock.add_theme_constant_override("outline_size",5)
+	clock.tooltip_text = "Shanghai local time"
+	add_child(clock)
+	var timer := Timer.new()
+	timer.wait_time = 1.0
+	timer.autostart = true
+	timer.timeout.connect(_update_clock)
+	add_child(timer)
+	_update_clock()
 	get_viewport().size_changed.connect(_center)
+	menu.visibility_changed.connect(queue_redraw)
 	_center()
 	music.stream = preload("res://assets/audio/music/river_lights.wav")
 	music.volume_db = -13
@@ -34,20 +49,22 @@ func _ready() -> void:
 
 func _center() -> void:
 	menu.position = ((get_viewport_rect().size-Vector2(640,360))/2).floor()
-
-func _process(delta: float) -> void:
-	elapsed += delta
+	clock.position = Vector2(get_viewport_rect().size.x-106,14)
 	queue_redraw()
+
+func _update_clock() -> void:
+	var now := Time.get_datetime_dict_from_unix_time(int(Time.get_unix_time_from_system())+8*3600)
+	clock.text = "%02d:%02d" % [now.hour,now.minute]
 
 func _draw() -> void:
 	var size := get_viewport_rect().size
 	var scale_factor := maxf(size.x/SKY.get_width(),size.y/SKY.get_height())
 	var width := SKY.get_width()*scale_factor
-	var x := (size.x-width)*(.9+.06*sin(elapsed*.09))
+	var x := (size.x-width)*0.82
 	draw_texture_rect(SKY,Rect2(x,0,width,SKY.get_height()*scale_factor),false)
 	for i in range(80):
 		var shade := INK
-		shade.a = clampf(1.12-(i*size.x/80-menu.position.x)/455,0,.96)
+		shade.a = clampf(1.18-(i*size.x/80-menu.position.x)/350,0,.96)
 		draw_rect(Rect2(i*size.x/80,0,ceilf(size.x/80),size.y),shade)
 	if not menu.visible:
 		return
@@ -55,7 +72,7 @@ func _draw() -> void:
 	draw_rect(Rect2(40,40,24,3),GOLD)
 	draw_string(ThemeDB.fallback_font,Vector2(74,46),"上海     /     SHANGHAI",HORIZONTAL_ALIGNMENT_LEFT,-1,14,GOLD)
 	draw_string(ThemeDB.fallback_font,Vector2(37,98),"HSK Explore",HORIZONTAL_ALIGNMENT_LEFT,-1,37,Color("#fff5dc"))
-	draw_string(ThemeDB.fallback_font,Vector2(41,124),"Mandarin on the move",HORIZONTAL_ALIGNMENT_LEFT,-1,15,Color("#b7deda"))
+
 
 func _button(title: String, y: int, handler: Callable, primary := false) -> Button:
 	var b := Button.new()

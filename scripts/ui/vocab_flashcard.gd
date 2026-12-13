@@ -10,7 +10,7 @@ const MODERN_HOTEL := preload("res://assets/art/backgrounds/modern_hotel.png")
 
 const PICTURES := {
 	"二": [preload("res://assets/art/props/two_fingers.png"), Rect2(0,0,48,48)],
-	"中国": [preload("res://assets/art/props/china_flag.png"), Rect2(0,0,48,32)],
+	"中国": [preload("res://assets/art/props/china_flag.png"), Rect2(0,0,150,100)],
 	"上海": [CITY, Rect2(0,352,352,320)],
 	"我们": [PEOPLE, Rect2(256,576,256,192)],
 	"你好": [PEOPLE, Rect2(128,576,128,192)],
@@ -45,14 +45,14 @@ func _init(word: String, pinyin: String, meaning: String) -> void:
 		image.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		image.custom_minimum_size.y = 68
 		add_child(image)
-	for entry in [[word,29,Color("#ffcf76")],[pinyin,16,Color("#fff2d6")],[meaning,14,Color("#9ce6d8")]]:
-		var label := Label.new()
-		label.text = entry[0]
-		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		label.add_theme_font_size_override("font_size",entry[1])
-		label.add_theme_color_override("font_color",entry[2])
-		add_child(label)
+	add_child(preload("res://scripts/ui/pinyin_line.gd").new(word,pinyin,29,15))
+	var definition := Label.new()
+	definition.text = meaning
+	definition.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	definition.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	definition.add_theme_font_size_override("font_size",14)
+	definition.add_theme_color_override("font_color",Color("#9ce6d8"))
+	add_child(definition)
 	_add_pronunciation(word)
 
 func _add_pronunciation(word: String) -> void:
@@ -64,10 +64,17 @@ func _add_pronunciation(word: String) -> void:
 	add_child(pronunciation)
 	var audio_row := HBoxContainer.new()
 	audio_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	var listen := Button.new()
-	listen.text = "Play pronunciation"
-	listen.add_theme_font_size_override("font_size",12)
-	listen.pressed.connect(pronunciation.play)
-	audio_row.add_child(listen)
+	audio_row.add_child(audio_button(pronunciation))
 	add_child(audio_row)
 	ready.connect(pronunciation.play,CONNECT_ONE_SHOT)
+
+static func audio_button(player: AudioStreamPlayer) -> Button:
+	var button := Button.new()
+	button.name = "Pronunciation"
+	button.icon = preload("res://assets/art/ui/audio_icon.png")
+	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	button.custom_minimum_size = Vector2(34,26)
+	button.tooltip_text = "Replay pronunciation"
+	button.accessibility_name = "Replay pronunciation"
+	button.pressed.connect(player.play)
+	return button
