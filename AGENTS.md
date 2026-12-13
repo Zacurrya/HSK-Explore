@@ -37,6 +37,8 @@ Keep narration, spoken lines, individual vocabulary, grammar notes, example sent
 
 ## HSK 1 pronunciation visibility
 
+- Mandatory for now: every learner-facing occurrence of known Hanzi must have tone-marked pinyin directly above it, including mixed English/Mandarin NPC dialogue, narration, optional encounters, feedback and vocabulary cards. Never bypass the annotation renderer with plain Hanzi in a text label. Keep English and punctuation unannotated, preserve word boundaries, and use question marks for unknown words. Only deliberately hidden answers in recall exercises are exempt. Check mixed-language cards visually before shipping.
+
 - In dialogue and contextual exercises, show tone-marked pinyin above learned vocabulary and `?` above each character of an unintroduced word. Keep punctuation unannotated. Use authored word boundaries and the player's vocabulary records, not individual character familiarity. Never reveal an unknown compound merely because its characters are known.
 - Reveal full pinyin and English meaning on the shared standalone vocabulary flashcard; after introduction, restore pinyin in dialogue. Keep pinyin visible in ordinary HSK 1 recall and answer choices for learned words. Do not reveal unknown vocabulary through English dialogue translations.
 
