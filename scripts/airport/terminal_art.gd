@@ -310,8 +310,8 @@ func _terminal(section: String) -> void:
 			_sign(280,48,"无申报  /  NOTHING TO DECLARE   →")
 			for x in [96,244,504]:
 				prop(16,x,134)
-			person(3,0,394,134)
-			prop(11,394,205)
+			person(3,0,394,188)
+			_customs_counter(Vector2(394,188))
 			for x in range(24,624,40):
 				draw_rect(Rect2(x,267,29,3),Color("#76d8ae"))
 			prop(20,588,188)
@@ -573,3 +573,22 @@ func _hotel_corridor() -> void:
 	var npc_x := -35.0+t*65.0
 	if npc_x<680:
 		person(2,1,npc_x,282+sin(t*15.0)*1.5)
+
+
+# Floor-standing service desk: the officer's lower body is occluded by the front.
+func _customs_counter(at: Vector2) -> void:
+	var x := at.x-43
+	var y := at.y-9
+	draw_rect(Rect2(x-2,y+25,90,7),Color("#19233880"))
+	draw_rect(Rect2(x,y,86,29),Color("#202b40"))
+	draw_rect(Rect2(x+3,y+4,80,22),Color("#465b73"))
+	draw_rect(Rect2(x+6,y+7,74,16),Color("#35465e"))
+	draw_rect(Rect2(x+6,y+7,74,2),Color("#62778d"))
+	draw_rect(Rect2(x+3,y+25,80,3),Color("#263449"))
+	draw_rect(Rect2(x-3,y-8,92,12),Color("#202b40"))
+	draw_rect(Rect2(x-1,y-6,88,7),Color("#839bad"))
+	draw_rect(Rect2(x-1,y+1,88,3),Color("#526b82"))
+	# Small document terminal on the countertop, leaving the service area clear.
+	draw_rect(Rect2(x+63,y-15,15,10),Color("#202b40"))
+	draw_rect(Rect2(x+65,y-13,11,6),Color("#57798c"))
+	draw_rect(Rect2(x+68,y-5,5,2),Color("#202b40"))
