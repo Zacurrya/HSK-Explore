@@ -314,6 +314,8 @@ func _run() -> void:
 			await process_frame
 	var saved = preload("res://scripts/airport/word_book.gd").new()
 	assert(saved.player_name == "Lin")
+	for key in ["他","她","这是","是","不是","要","不要"]:
+		assert(saved.records[key].hits>=1,key)
 	if custom:
 		assert(saved.look==[2,1,1,1,1,1,1])
 	assert(saved.records.has("二") and saved.records.size()>=21 and saved.avatar==expected)
@@ -414,6 +416,9 @@ func _onward() -> void:
 			for w in game.exercise.words:
 				_press(w)
 				_press(game.book.words[w][1])
+			continue
+		if game.lessons.target:
+			_press(game.lessons.target)
 			continue
 		var selected: Button=buttons[0]
 		if room=="S05" and buttons.size()==3 and selected.text=="":

@@ -427,6 +427,9 @@ func _shi_example(next: Callable) -> void:
 
 
 func _inspect_own_passport() -> void:
+	lessons.start(self,"people",_step_forward)
+
+func _step_forward() -> void:
 	_clear()
 	inspecting = true
 	var queue := create_tween()
@@ -1169,7 +1172,10 @@ func _translate_offer() -> void:
 	_note("SEATMATE",book.route.service.translation,_tip)
 
 func _tip() -> void:
-	_queue_vocab(["要","不","面包"],0,_service_choices)
+	_queue_vocab(["要","不","面包"],0,_offer_lesson)
+
+func _offer_lesson() -> void:
+	lessons.start(self,"offer",_service_choices)
 
 func _service_choices() -> void:
 	art.whispering = false
@@ -2074,6 +2080,7 @@ func _close_book() -> void:
 	else:
 		_return_to_place()
 
+var lessons := preload("res://scripts/ui/mini_lessons.gd").new()
 var lanterns := preload("res://scripts/ui/lantern_practice.gd").new()
 
 func _book() -> void:
@@ -2095,9 +2102,10 @@ func _book() -> void:
 	_button("‹",Rect2(116,272,42,39),_turn.bind(-1)).disabled = page==0
 	_button("›",Rect2(164,272,42,39),_turn.bind(1)).disabled = page+1==pages
 	if not words.is_empty():
-		_button("Lanterns",Rect2(220,272,135,39),lanterns.open.bind(self))
+		_button("Lanterns",Rect2(214,272,108,39),lanterns.open.bind(self))
+	_button("Grammar",Rect2(330,272,107,39),lessons.menu.bind(self))
 	if not due.is_empty():
-		_button("Review next",Rect2(370,272,210,39),_recall.bind(due[0],"How do you say “%s”?" % book.words[due[0]][1],_book),true)
+		_button("Review next",Rect2(445,272,134,39),_recall.bind(due[0],"How do you say “%s”?" % book.words[due[0]][1],_book),true)
 	_back(Vector2(58,279),_close_book,due.is_empty())
 
 func _turn(step: int) -> void:
@@ -2612,7 +2620,10 @@ func _bag_man_particle() -> void:
 
 
 func _bag_man_explain() -> void:
-	_note("ELDERLY MAN","Adding that particle to a statement turns it into a yes-or-no question.",_bag_man_question.bind(true))
+	_note("ELDERLY MAN","Adding that particle to a statement turns it into a yes-or-no question.",_identify_reply)
+
+func _identify_reply() -> void:
+	lessons.start(self,"identify",_bag_man_question.bind(true))
 
 
 func _bag_man_recall() -> void:
@@ -2634,7 +2645,7 @@ func _bag_man_answer(correct: bool) -> void:
 
 
 func _bag_reply_words() -> void:
-	_queue_vocab(["这","我"],0,_bag_reply)
+	lessons.start(self,"point",_bag_reply)
 
 
 func _bag_reply() -> void:

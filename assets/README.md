@@ -62,7 +62,7 @@ The night opening pans over the Bund before cutting to the gate at Pudong. The w
 
 The nighttime flight uses a 3840×1600 panorama, a fixed vertical framing and a centred aircraft. Canvas Items scaling keeps source detail available at 1920×1080. The gate view uses a 1920×1080 raster plate. The original `music_night_gate_loop.wav` plays at the gate and in the terminal, with an additional 9 dB reduction when terminal lesson cards are open.
 
-Compose both presets and custom travellers from custom_body.png (five skin tints), trousers.png, shoes.png, tops.png, custom_eyes.png and custom_hair.png in that order. Keep these sheets aligned and avoid baking whole outfits into the body. Each direction and walking phase is drawn in the same 64×96 frame. Hair styles are stacked vertically in blocks of 16 frames. The at-gate wardrobe preview can rotate through all four directions.
+Compose both presets and custom travellers from custom_body.png (five skin tints), trousers.png, shoes.png, tops.png, eye_shapes.png, eyebrows.png and custom_hair.png in that order. Keep these sheets aligned and avoid baking whole outfits into the body. Each direction and walking phase is drawn in the same 64×96 frame. Hair styles are stacked vertically in blocks of 16 frames. The at-gate wardrobe preview can rotate through all four directions.
 
 ## Shanghai transit scenes
 
