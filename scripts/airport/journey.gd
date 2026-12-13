@@ -1092,8 +1092,7 @@ func _translate_offer() -> void:
 	_note("SEATMATE",book.route.service.translation,_tip)
 
 func _tip() -> void:
-	var meal: Dictionary = book.route.service
-	_beat(meal.tip,_service_choices,"Reply")
+	_queue_vocab(["要","不","面包"],0,_service_choices)
 
 func _service_choices() -> void:
 	art.whispering = false
