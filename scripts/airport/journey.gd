@@ -2033,12 +2033,7 @@ func _night_phone() -> void:
 
 
 func _night_apology() -> void:
-	_clear()
-	_panel(Rect2(53,184,534,153))
-	_ruby("对不起，我的中文不好。",Rect2(65,195,510,52),19,12,"duì bu qǐ _ wǒ de zhōng wén bù hǎo _")
-	_label("Sorry, my Chinese is not good.",Rect2(65,251,510,24),14)
-	_label("Sorry · my · Chinese · not · good",Rect2(65,275,510,20),12)
-	_button("Say it",Rect2(394,299,174,30),_night_explain,true)
+	_note("","Sorry, my Chinese is not good.",_night_explain,"Continue")
 
 
 func _night_explain() -> void:
