@@ -570,6 +570,14 @@ func _tone_recall(step: Array) -> Control:
 	for i in TONE_CHOICES.size():
 		var option := Button.new()
 		option.text = TONE_CHOICES[i]
+		var shortcut := Shortcut.new()
+		var number := InputEventKey.new()
+		number.keycode = KEY_1 + i
+		var keypad := InputEventKey.new()
+		keypad.keycode = KEY_KP_1 + i
+		shortcut.events = [number,keypad]
+		option.shortcut = shortcut
+		option.shortcut_in_tooltip = false
 		option.custom_minimum_size = Vector2(120,26)
 		option.add_theme_font_size_override("font_size",11)
 		for state in ["normal","hover","pressed","focus"]:
