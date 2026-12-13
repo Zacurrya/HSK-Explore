@@ -1,6 +1,6 @@
 extends Node2D
 
-const SKY := preload("res://assets/art/backgrounds/bund_flyover.png")
+const SKY := preload("res://assets/art/backgrounds/night_approach.png")
 const Journey := preload("res://scenes/airport/journey.tscn")
 const GOLD := Color("#ffd189")
 const INK := Color("#14223d")
@@ -70,8 +70,8 @@ func _draw() -> void:
 		return
 	draw_set_transform(menu.position)
 	draw_rect(Rect2(40,40,24,3),GOLD)
-	draw_string(ThemeDB.fallback_font,Vector2(74,46),"上海     /     SHANGHAI",HORIZONTAL_ALIGNMENT_LEFT,-1,14,GOLD)
-	draw_string(ThemeDB.fallback_font,Vector2(37,98),"HSK Explore",HORIZONTAL_ALIGNMENT_LEFT,-1,37,Color("#fff5dc"))
+	draw_string(preload("res://assets/art/ui/fonts/pixelify_sans.ttf"),Vector2(74,46),"上海     /     SHANGHAI",HORIZONTAL_ALIGNMENT_LEFT,-1,14,GOLD)
+	draw_string(preload("res://assets/art/ui/fonts/pixelify_sans.ttf"),Vector2(37,98),"HSK Explore",HORIZONTAL_ALIGNMENT_LEFT,-1,37,Color("#fff5dc"))
 
 
 func _button(title: String, y: int, handler: Callable, primary := false) -> Button:

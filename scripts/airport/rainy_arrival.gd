@@ -7,17 +7,23 @@ const CITY := preload("res://assets/art/backgrounds/shanghai_city.png")
 static var glass_bounds := PackedVector2Array([Vector2(81,4),Vector2(250,11),Vector2(519,47),Vector2(556,68),Vector2(518,301),Vector2(0,334),Vector2(0,174),Vector2(51,43)])
 const TREES := [Vector2(118,261),Vector2(239,250),Vector2(408,254),Vector2(513,282)]
 
-static func taxi(canvas: Node2D, elapsed: float) -> void:
+static var windscreen := PackedVector2Array([Vector2(45,41),Vector2(251,29),Vector2(256,82),Vector2(394,82),Vector2(402,30),Vector2(581,36),Vector2(634,224),Vector2(566,294),Vector2(90,291),Vector2(10,219)])
+
+static func taxi(canvas: Node2D, elapsed: float, residential: bool) -> void:
+	if residential:
+		canvas.draw_texture_rect(preload("res://assets/art/backgrounds/residential_taxi.png"),Rect2(0,0,640,360),false)
+		rain(canvas,elapsed,true,windscreen)
+		return
 	canvas.draw_texture(TAXI,Vector2.ZERO)
 	rain(canvas,elapsed,true)
 
-static func rain(canvas: Node2D, elapsed: float, glass := false) -> void:
+static func rain(canvas: Node2D, elapsed: float, glass := false, pane := glass_bounds) -> void:
 	for i in range(350 if glass else 205):
 		var y := fposmod(i*39.71+elapsed*(148+i%6*26),370)
 		var x := fposmod(i*217.51-y*.28,645)
 		var start := Vector2(x,y).floor()
 		var end := start+Vector2(-3,-9-i%9)
-		if glass and (not Geometry2D.is_point_in_polygon(start,glass_bounds) or not Geometry2D.is_point_in_polygon(end,glass_bounds)):
+		if glass and (not Geometry2D.is_point_in_polygon(start,pane) or not Geometry2D.is_point_in_polygon(end,pane)):
 			continue
 		canvas.draw_line(start,end,Color(0.63,0.77,0.92,0.17+(i%5)*0.072))
 	if glass:
@@ -25,7 +31,7 @@ static func rain(canvas: Node2D, elapsed: float, glass := false) -> void:
 			var y := fposmod(i*113.9+elapsed*(12+i%5*6),330)
 			var drop := Vector2(fposmod(i*153.7-y*.04,570),y).floor()
 			# Beads stick to the pane and run much more slowly than the rain.
-			if Geometry2D.is_point_in_polygon(drop+Vector2(0,-8),glass_bounds) and Geometry2D.is_point_in_polygon(drop,glass_bounds):
+			if Geometry2D.is_point_in_polygon(drop+Vector2(0,-8),pane) and Geometry2D.is_point_in_polygon(drop,pane):
 				canvas.draw_line(drop-Vector2(0,7+i%2),drop,Color("#c3dcff55"))
 				canvas.draw_rect(Rect2(drop,Vector2(2,2)),Color("#e0ebff8c"))
 	for i in 72:
@@ -36,7 +42,7 @@ static func rain(canvas: Node2D, elapsed: float, glass := false) -> void:
 			continue
 		var hit := Vector2(fposmod(i*127.31+floorf(clock/period)*79.2,632)+4,
 			fposmod(i*93.67+floorf(clock/period)*43.2,295)+22)
-		if glass and not Geometry2D.is_point_in_polygon(hit,glass_bounds):
+		if glass and not Geometry2D.is_point_in_polygon(hit,pane):
 			continue
 		if not glass and hit.y<188:
 			continue

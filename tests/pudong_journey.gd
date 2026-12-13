@@ -38,7 +38,10 @@ func _run() -> void:
 		quit(2)
 		return
 	var wardrobe := Traveller.sheet(3,[1,0,0,0]).get_image()
+	var original := wardrobe.get_data()
+	Traveller.sheet(3,[4,1,1,2])
 	var different_hair := Traveller.sheet(3,[1,0,2,3]).get_image()
+	assert(Traveller.sheet(3,[1,0,0,0]).get_image().get_data()==original)
 	for phase in 4:
 		for facing in 4:
 			var shirt := Rect2i(facing*64,phase*96+54,64,42)
@@ -70,6 +73,14 @@ func _run() -> void:
 		if i%2==0:
 			await process_frame
 			assert(current_scene.card.get_global_rect().end.y <= root.get_visible_rect().end.y)
+	assert(current_scene.english.text=="… China · Shanghai · Pudong …")
+	var syllables := PackedStringArray()
+	for column in current_scene.message_line.get_children():
+		var text: String = column.get_child(0).text
+		if text:
+			syllables.append(text)
+	assert(" ".join(syllables)=="zhōng guó shàng hǎi pǔ dōng")
+	_key(KEY_ENTER)
 	await scene_changed
 	game = current_scene
 	var custom := OS.get_environment("CUSTOM")=="1"
@@ -162,6 +173,14 @@ func _run() -> void:
 				_press("Take the taxi")
 				assert(game.art.taxi_ride and game.rain_audio.playing)
 				await create_timer(5.1).timeout
+				_press("Look ahead")
+				assert(game.art.residential)
+				_press("Show meanings")
+				_press("Where are you from?")
+				_press("Tell him where you’re from")
+				assert(game.answer=="名字" and root.gui_get_focus_owner() is LineEdit)
+				game._typed("mingzi")
+				assert(game.book.records["名字"].places.has("S09-taxi"))
 				_press("Get out at the hotel")
 				assert(not game.art.taxi_ride and game.art.room=="S09-hotel")
 				continue

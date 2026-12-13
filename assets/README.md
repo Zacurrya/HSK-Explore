@@ -63,3 +63,9 @@ The night opening pans over the Bund before cutting to the gate at Pudong. The w
 The nighttime flight uses a 3240×1080 panorama, a fixed vertical framing and a centred aircraft. Canvas Items scaling keeps source detail available at 1920×1080. The gate view uses a 1920×1080 raster plate. The original `music_night_gate_loop.wav` plays at the gate and in the terminal, with an additional 9 dB reduction when terminal lesson cards are open.
 
 The custom traveller has four matching raster atlases for the base body, clothing, eyes and hair. Each direction and walking phase is drawn in the same 64×96 frame. Hair styles are stacked vertically in blocks of 16 frames. The at-gate wardrobe preview can rotate through all four directions.
+
+## Shanghai transit scenes
+
+The menu and flight share `art/backgrounds/night_approach.png`. The gameplay camera keeps a 16:9 frame, with a 640×360 layout at 3× for Full HD. The platform sprite starts at x=56 and its doors align with world x=286, 425 and 560. The 1920×1080 Maglev cabin includes the child passenger. The forward taxi view uses its own windscreen mask for rain. The three cases in `art/props/rollers.png` share 22×32 frames across the carousel, player, bag picker and word cards.
+
+Pixelify Sans is distributed with its SIL Open Font License in `art/ui/fonts/`. Chinese glyphs and missing tone marks use font fallback.

@@ -1,11 +1,11 @@
 extends Node2D
 ## Silent, text-free opening flight. Skip or finish transitions through a fade.
 
-const SKYLINE_PATH := "res://assets/art/backgrounds/bund_flyover.png"
+const SKYLINE_PATH := "res://assets/art/backgrounds/night_approach.png"
 const PLANE_PATH := "res://assets/art/vehicles/passenger_jet_pixel_transparent.png"
 const VIEW_SIZE := Vector2(640, 360)
 const INTRO_DURATION := 10.5
-const PLANE_SCALE := Vector2(0.22 / 3.0, 0.22 / 3.0)
+const PLANE_SCALE := Vector2.ONE
 const ARRIVAL_SCENE := "res://scenes/arrival/arrival_window.tscn"
 
 var skyline: Texture2D
@@ -20,7 +20,9 @@ var fade_rect: ColorRect
 func _ready() -> void:
 	skyline = load(SKYLINE_PATH) as Texture2D
 	plane = Sprite2D.new()
-	plane.texture = load(PLANE_PATH)
+	var sprite := (load(PLANE_PATH) as Texture2D).get_image()
+	sprite.resize(84,56,Image.INTERPOLATE_LANCZOS)
+	plane.texture = ImageTexture.create_from_image(sprite)
 	plane.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	plane.scale = PLANE_SCALE
 	plane.modulate = Color("#aeb4d2")
@@ -32,10 +34,10 @@ func _ready() -> void:
 	skip.text = "SKIP  ›"
 	skip.anchor_left = 1.0
 	skip.anchor_right = 1.0
-	skip.offset_left = -104
+	skip.offset_left = -76
 	skip.offset_top = 14
 	skip.offset_right = -14
-	skip.offset_bottom = 48
+	skip.offset_bottom = 38
 	skip.focus_mode = Control.FOCUS_NONE
 	skip.add_theme_font_size_override("font_size", 12)
 	skip.add_theme_color_override("font_color", Color("#fff2d3"))
@@ -88,10 +90,10 @@ func _draw() -> void:
 	draw_texture_rect(skyline, Rect2(Vector2(-skyline_offset,top),extent),false)
 
 
-func _button_style(background: Color = Color("#26354b")) -> StyleBoxFlat:
+func _button_style(background: Color = Color("#14223db0")) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
 	style.bg_color = background
 	style.border_color = Color("#d6b678")
-	style.set_border_width_all(2)
+	style.set_border_width_all(1)
 	style.set_corner_radius_all(0)
 	return style

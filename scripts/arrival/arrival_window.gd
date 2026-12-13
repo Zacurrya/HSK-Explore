@@ -21,33 +21,8 @@ var next_button: Button
 var fade: ColorRect
 
 
-const LESSON_PAGES := [
-	{
-		"english": "Welcome to China.",
-		"line": "欢迎来到中国。",
-		"reading": "huān yíng lái dào zhōng guó _",
-		"pinyin": "Zhōngguó",
-		"hanzi": "中国",
-		"explanation": "China"
-	},
-	{
-		"english": "Look at the night lights of Shanghai.",
-		"line": "请看上海的夜景。",
-		"reading": "qǐng kàn shàng hǎi de yè jǐng _",
-		"pinyin": "Shànghǎi",
-		"hanzi": "上海",
-		"explanation": "Shanghai"
-	},
-	{
-		"english": "We’ve arrived at Pudong Airport.",
-		"line": "我们到浦东机场了。",
-		"reading": "wǒ men dào pǔ dōng jī chǎng le _",
-		"pinyin": "Wǒmen",
-		"hanzi": "我们",
-		"explanation": "We / us"
-	}
-]
-
+var book := preload("res://scripts/airport/word_book.gd").new()
+var pages: Array = book.route.captain
 
 func _ready() -> void:
 	var view := TextureRect.new()
@@ -128,17 +103,31 @@ func _ready() -> void:
 
 
 func _show_page() -> void:
-	var data: Dictionary = LESSON_PAGES[page]
+	var summary := page == pages.size()
+	var line: String = book.route.arrival_summary if summary else pages[page][0]
 	speaker.text = "机长广播  ·  CAPTAIN"
 	if is_instance_valid(message_line):
 		body.remove_child(message_line)
 		message_line.queue_free()
 		message_line = null
 	if not vocabulary:
-		message_line = PinyinLine.new(data.line,data.reading,20,12)
+		var reading := PackedStringArray()
+		reading.resize(line.length())
+		reading.fill("_")
+		var fragments := PackedStringArray()
+		for pair in pages:
+			var place: String = pair[1]
+			var start := line.find(place)
+			if start < 0:
+				continue
+			fragments.append(book.words[place][1])
+			for i in place.length():
+				reading[start+i] = PinyinLine.SYLLABLES[place][i]
+		english.text = "… " + " · ".join(fragments) + " …"
+		message_line = PinyinLine.new(line," ".join(reading),20,12)
+		message_line.add_theme_constant_override("separation",7)
 		body.add_child(message_line)
 		body.move_child(message_line,1)
-	english.text = str(data["english"])
 	speaker.visible = not vocabulary
 	english.visible = not vocabulary
 	if is_instance_valid(flashcard):
@@ -146,10 +135,12 @@ func _show_page() -> void:
 		flashcard.queue_free()
 		flashcard = null
 	if vocabulary:
-		flashcard = Flashcard.new(data.hanzi,data.pinyin,data.explanation)
+		var word: String = pages[page][1]
+		var definition: Array = book.words[word]
+		flashcard = Flashcard.new(word,definition[0],definition[1])
 		body.add_child(flashcard)
 		body.move_child(flashcard,2)
-	next_button.text = "Continue" if vocabulary else "Learn word"
+	next_button.text = "Continue" if vocabulary or summary else "Learn word"
 	_position_card.call_deferred()
 
 func _position_card() -> void:
@@ -163,11 +154,11 @@ func _position_card() -> void:
 func _next_page() -> void:
 	if next_button.disabled:
 		return
-	if not vocabulary:
+	if not vocabulary and page < pages.size():
 		vocabulary = true
 		_show_page()
 		return
-	if page < LESSON_PAGES.size() - 1:
+	if page < pages.size():
 		vocabulary = false
 		Sound.play("page")
 		page += 1

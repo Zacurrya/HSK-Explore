@@ -19,3 +19,6 @@ Before making design, art, writing, or implementation decisions for this game, r
 - Use orange speech bubbles for story progression, blue for optional vocabulary or tasks, and white for tips and ambient conversation. Keep optional encounters independent of the story stop.
 
 Follow the world-art rules in [models.md](models.md).
+
+- Keep story objectives orange. Use speech bubbles only for people and small chevrons for objects and entrances. Keep the walking HUD clear of permanent button labels, legends and footer bars.
+- In the captain’s announcement, annotate only the three place names in the lesson. Keep other Mandarin untranslated. For custom travellers, composite body, clothes, eyes and hair in that order, starting from a fresh copy of the base for each appearance.

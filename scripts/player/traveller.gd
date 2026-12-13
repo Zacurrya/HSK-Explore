@@ -25,9 +25,11 @@ static func sheet(preset: int, look: Array) -> Texture2D:
 
 static func _custom_sheet(look: Array) -> Texture2D:
 	var bounds := Rect2i(0,0,256,384)
-	var body := BODY_LAYER.get_image()
+	# Headless rendering may return the cached image. Keep the base immutable
+	# across wardrobe changes, including when switching back to shorter hair.
+	var body := BODY_LAYER.get_image().duplicate() as Image
 	var clothes := CLOTHES_LAYER.get_image()
-	var eyes := EYE_LAYER.get_image()
+	var eyes := EYE_LAYER.get_image().duplicate() as Image
 	var hair := HAIR_LAYER.get_image().get_region(Rect2i(0,int(look[2])*384,256,384))
 	_tint(body,Color(SKINS[look[0]]),1.13)
 	_tint(eyes,Color(EYES[look[1]]),1.8)

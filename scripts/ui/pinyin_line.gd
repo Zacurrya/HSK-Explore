@@ -1,6 +1,7 @@
 extends HBoxContainer
 ## Keeps each romanised syllable centered above its character.
 const SYLLABLES := {
+	"浦东": ["pǔ", "dōng"],
 	"大家": ["dà", "jiā"],
 	"好": ["hǎo"],
 	"这": ["zhè"],

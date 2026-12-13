@@ -40,6 +40,8 @@ var marker_y := 193.0
 var encounters: Array = []
 var active_encounter := -1
 const BUBBLE_COLORS := {"orange":Color("#edab61"), "blue":Color("#8bc8ef"), "white":Color("#f1eee6")}
+var residential := false
+var story_npc := false
 var taxi_ride := false
 var ride := -1.0
 var picked := false
@@ -62,7 +64,7 @@ func person(row: int, col: int, x: float, y: float, width := 36) -> void:
 
 func _draw() -> void:
 	if taxi_ride:
-		RainyArrival.taxi(self,elapsed)
+		RainyArrival.taxi(self,elapsed,residential)
 		return
 	if room.is_empty():
 		draw_texture_rect(WINDOW, Rect2(0,0,640,360), false)
@@ -70,6 +72,7 @@ func _draw() -> void:
 	if ride >= 0:
 		_train()
 		return
+	draw_rect(Rect2(0,0,640,360),NIGHT)
 	var offset := scroll()
 	if airport():
 		var first := int(offset/640)
@@ -95,6 +98,8 @@ func _draw() -> void:
 		else:
 			_terminal(room)
 	draw_set_transform(Vector2(-offset,0))
+	if room=="maglev_cabin":
+		return
 	var ground := feet.round()
 	draw_rect(Rect2(ground.x-13,ground.y-3,26,5),Color("#39283969"))
 	if traveller:
@@ -106,13 +111,29 @@ func _draw() -> void:
 		RainyArrival.trees(self,feet.y,true)
 		RainyArrival.rain(self,elapsed)
 	if marker > 0 and absf(marker-feet.x) < 470:
-		_bubble(Vector2(marker,marker_y-58),"orange",active_encounter<0)
+		var point := Vector2(marker,marker_y-58)
+		if story_npc:
+			_bubble(point,"orange",active_encounter<0)
+		else:
+			_objective(point)
+	elif room=="maglev_platform" and marker == -1:
+		for door in CARRIAGE_DOORS:
+			_objective(Vector2(door,36))
 	for index in encounters.size():
 		var item: Dictionary = encounters[index]
 		if item.section=="S09-metro" or airport():
 			var x := float(item.x)+zone(item.section)*640
 			if absf(x-feet.x)<380:
 				_bubble(Vector2(x,item.y-58),item.type,index==active_encounter)
+
+func _objective(at: Vector2) -> void:
+	var point := at.round()+Vector2(0,roundf(sin(elapsed*3)*2))
+	for row in 7:
+		var width := 7-row
+		draw_rect(Rect2(point+Vector2(-width-1,row-1),Vector2(width*2+3,3)),NIGHT)
+	for row in 6:
+		var width := 6-row
+		draw_rect(Rect2(point+Vector2(-width,row),Vector2(width*2+1,1)),BUBBLE_COLORS.orange)
 
 func _bubble(at: Vector2, kind: String, active: bool) -> void:
 	var point := at.round()
@@ -202,12 +223,12 @@ func _terminal(section: String) -> void:
 			person(3,0,363,200)
 			person(3,3,144,195,30)
 
-func _sign(x: int,y: int,message: String) -> void:
+func _sign(x: int,y: int,message: String, size := 10) -> void:
 	var font := ThemeDB.fallback_font
-	var width := font.get_string_size(message,HORIZONTAL_ALIGNMENT_LEFT,-1,10).x+18
+	var width := font.get_string_size(message,HORIZONTAL_ALIGNMENT_LEFT,-1,size).x+18
 	draw_rect(Rect2(x,y,width,19),Color("#18243d"))
 	draw_rect(Rect2(x,y,width,1),Color("#74859b"))
-	draw_string(font,Vector2(x+9,y+13),message,HORIZONTAL_ALIGNMENT_LEFT,-1,10,GOLD)
+	draw_string(font,Vector2(x+9,y+13),message,HORIZONTAL_ALIGNMENT_LEFT,-1,size,GOLD)
 
 func _terminal_link() -> void:
 	draw_rect(Rect2(0,25,640,105),NIGHT)
@@ -224,30 +245,25 @@ func _terminal_link() -> void:
 	prop(20,425,174)
 
 func _platform() -> void:
-	draw_rect(Rect2(0,28,640,165),NIGHT)
+	draw_rect(Rect2(0,0,640,193),NIGHT)
+	for x in range(0,640,128):
+		draw_rect(Rect2(x+6,7,116,8),Color("#354564"))
+		draw_rect(Rect2(x+12,9,104,3),Color("#c9ddee"))
 	for x in range(0,640,32):
 		Tiles.paint(self,7,Vector2(x,38))
-	draw_texture(preload("res://assets/art/vehicles/maglev_platform.png"),Vector2(219,62))
+	draw_texture(preload("res://assets/art/vehicles/maglev_platform.png"),Vector2(56,76))
 	for index in CARRIAGE_DOORS.size():
 		var x: int = CARRIAGE_DOORS[index]
-		_sign(x-15,62,["一","二","三"][index])
+		_sign(x-16,48,["一","二","三"][index],14)
 	_sign(18,44,"2F  /  LONGYANG ROAD")
-	draw_rect(Rect2(216,194,424,4),GOLD)
-	for x in range(224,640,32):
+	draw_rect(Rect2(0,194,640,4),GOLD)
+	for x in range(0,640,32):
 		draw_rect(Rect2(x,194,2,3),Color("#6b5363"))
-	prop(22,83,137)
+
 	person(3,1,170,211)
 
 func _cabin() -> void:
-	draw_rect(Rect2(0,28,640,218),Color("#334969"))
-	for x in [40,228,416]:
-		draw_rect(Rect2(x,42,164,98),Color("#859ab5"))
-		_piece(Rect2(x+5,47,154,88),Rect2(200,50,1400,520),TRAIN)
-		for streak in range(4):
-			var drift := fposmod(streak*43-elapsed*260,140)
-			draw_rect(Rect2(x+8+drift,94+streak*10,8,1),Color("#efba76"))
-		prop(9,x+78,182)
-	person(3,3,320,211,32)
+	draw_texture_rect(preload("res://assets/art/backgrounds/maglev_cabin.png"),Rect2(0,0,640,360),false)
 
 func _train() -> void:
 	# Extend the skyline down to the viaduct, then move the train silhouette

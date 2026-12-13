@@ -9,6 +9,7 @@ const TRAIN := preload("res://assets/art/backgrounds/shanghai_maglev_night.png")
 const MODERN_HOTEL := preload("res://assets/art/backgrounds/modern_hotel.png")
 
 const PICTURES := {
+	"浦东": [preload("res://assets/art/backgrounds/pudong_window_night.png"), Rect2(640,290,640,500)],
 	"二": [preload("res://assets/art/props/two_fingers.png"), Rect2(0,0,48,48)],
 	"中国": [preload("res://assets/art/props/china_flag.png"), Rect2(0,0,150,100)],
 	"上海": [CITY, Rect2(0,352,352,320)],

@@ -1,5 +1,19 @@
 {
+  "taxi": {
+    "source":"S09-taxi",
+    "origin":["你是哪国人？","nǐ shì nǎ guó rén _","Where are you from?","How old are you?"],
+    "name":["你叫什么名字？","nǐ jiào shén me míng zi _","Which word did the driver use for “name”?","名字"],
+    "reply":"我叫",
+    "meaning":"What’s your name?"
+  },
+  "arrival_summary": "欢迎来到中国上海浦东国际机场。",
+  "captain": [
+    ["各位旅客，欢迎来到中国。","中国"],
+    ["本次航班已抵达上海。","上海"],
+    ["这里是浦东国际机场。","浦东"]
+  ],
   "supplement": {
+    "浦东": ["Pǔdōng", "Pudong"],
     "水": ["shuǐ", "water"],
     "热": ["rè", "hot"],
     "冷": ["lěng", "cold"],
@@ -74,7 +88,7 @@
       "cards":[
         ["What are you holding?", "", "票"],
         ["二！ The attendant holds up two fingers.", "二", "Which number did the attendant show you?"],
-        ["真快！   Zhēn kuài!\n“So fast!” says the child in the seat beside you.", "快", "How is the train moving?"]
+        ["真快！   Zhēn kuài!\n“So fast!” A child marvels at the lights racing past.", "快", "How is the train moving?"]
       ]
     },
     {

@@ -77,8 +77,8 @@ func _ready() -> void:
 		_book()
 		return
 	_music("night_gate")
-	for word in ["中国","上海","我们"]:
-		book.learn(word)
+	for pair in book.route.captain:
+		book.learn(pair[1])
 	if resume and book.checkpoint() >= 0:
 		stop = book.checkpoint()
 		art.avatar = book.avatar
@@ -208,8 +208,8 @@ func _edit(index: int) -> void:
 	_panel(Rect2(62,42,516,290))
 	_label("Custom traveller" if index==3 else "Traveller details",Rect2(77,52,486,28),17,GOLD)
 	preview = TextureRect.new()
-	preview.position = Vector2(90,91)
-	preview.size = Vector2(112,168)
+	preview.position = Vector2(94,82)
+	preview.size = Vector2(104,156)
 	preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	ui.add_child(preview)
 	_label("Your name",Rect2(218,89,100,28),13,MINT)
@@ -267,7 +267,7 @@ func _refresh_preview() -> void:
 			label.text = option
 		else:
 			label.text = "●  "+COLORS[i][draft[i]]
-			label.add_theme_color_override("font_color",Color(option).lightened(.23))
+			label.add_theme_color_override("font_color",Color(option).lightened(.42))
 			label.add_theme_constant_override("outline_size",2)
 			label.add_theme_color_override("font_outline_color",Color("#060b13"))
 
@@ -323,12 +323,33 @@ func _hud() -> void:
 		art.marker_y = 151
 	elif current.source == "S08":
 		art.marker_y = 211 if maglev_phase==MaglevPhase.ATTENDANT else 193
+		if maglev_phase==MaglevPhase.TICKET:
+			art.marker_y = 147
 	art.encounters = book.route.get("encounters",[])
-	_panel(Rect2(0,322,640,38))
-	_label(current.objective,Rect2(4,322,450,20),13)
-	_label("Orange · Story     Blue · Optional     White · Chat",Rect2(4,342,310,16),10,MINT)
+	art.story_npc = current.source in ["S02","S03","S04","S06"] or in_lobby or (current.source=="S08" and maglev_phase==MaglevPhase.ATTENDANT)
+	if current.source=="S08" and maglev_phase==MaglevPhase.DOORS:
+		art.marker = -1
+	var objective := Label.new()
+	objective.text = current.objective
+	objective.position = Vector2(12,332)
+	objective.size = Vector2(406,24)
+	objective.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	objective.add_theme_font_size_override("font_size",13)
+	objective.add_theme_color_override("font_color",Art.BUBBLE_COLORS.orange)
+	objective.add_theme_color_override("font_outline_color",INK)
+	objective.add_theme_constant_override("outline_size",4)
+	objective.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ui.add_child(objective)
 	_location_bar(current.room)
-	action = _button("Interact",Rect2(518,288,112,30),_interact)
+	action = _button("E",Rect2(584,280,38,36),_interact)
+	action.accessibility_name = "Interact"
+	action.tooltip_text = "E / A"
+	var key := StyleBoxFlat.new()
+	key.bg_color = Color("#14223dba")
+	key.set_corner_radius_all(4)
+	key.set_border_width_all(1)
+	key.border_color = PAPER
+	action.add_theme_stylebox_override("normal",key)
 	_update_interaction()
 
 func _location_bar(location: String) -> void:
@@ -465,7 +486,8 @@ func _update_interaction() -> void:
 				encounter_index = index
 	art.active_encounter = encounter_index
 	action.disabled = not _near() and encounter_index<0
-	action.text = "Talk  ·  E" if encounter_index>=0 else "Interact  ·  E"
+	action.visible = not action.disabled
+	action.text = "A" if not Input.get_connected_joypads().is_empty() else "E"
 
 func _chat(item: Dictionary) -> void:
 	_clear()
@@ -763,12 +785,15 @@ func _show_matches() -> void:
 		_label(book.words[word][1],Rect2(303,157+index*39,234,36),14)
 	_button("Continue",Rect2(222,287,196,40),callback,true)
 
-func _recall(word: String, prompt: String, done: Callable) -> void:
+func _recall(word: String, prompt: String, done: Callable, question: Array = []) -> void:
 	_clear()
 	answer = word
 	callback = done
 	_frame("YOUR TURN    ·    Say it first",prompt)
-	_label(book.words[word][1],Rect2(55,238,530,40),19,GOLD)
+	if question.is_empty():
+		_label(book.words[word][1],Rect2(55,238,530,40),19,GOLD)
+	else:
+		_ruby(question[0],Rect2(55,236,530,44),19,12,question[1])
 	var field := LineEdit.new()
 	field.placeholder_text = "Type pinyin or Hanzi · Enter"
 	field.position = Vector2(65,288)
@@ -956,7 +981,7 @@ func _take_taxi() -> void:
 	_start_rain()
 	music.volume_db = walking_music_db
 	_location_caption("The Bund")
-	var exit := _button("Get out at the hotel",Rect2(13,313,175,35),_leave_taxi,true)
+	var exit := _button("Look ahead",Rect2(13,313,128,35),_taxi_origin,true)
 	exit.disabled = true
 	exit.add_theme_color_override("font_disabled_color",INK)
 	await get_tree().create_timer(5.0).timeout
@@ -964,7 +989,44 @@ func _take_taxi() -> void:
 		exit.disabled = false
 		exit.grab_focus()
 
+func _taxi_origin(choices := false) -> void:
+	_clear()
+	art.residential = true
+	var line: Array = book.route.taxi.origin
+	_panel(Rect2(53,219,534,118))
+	_label("TAXI DRIVER",Rect2(66,223,508,18),12,MINT)
+	_ruby(line[0],Rect2(66,243,508,42),19,12,line[1])
+	if not choices:
+		_button("Show meanings",Rect2(220,292,200,34),_taxi_origin.bind(true),true)
+		return
+	var first := randi_range(2,3)
+	for i in 2:
+		var option := first if i==0 else 5-first
+		_button(line[option],Rect2(69+i*256,292,246,34),_taxi_answer.bind(option==2),i==0)
+
+func _taxi_answer(correct: bool) -> void:
+	_clear()
+	var line: Array = book.route.taxi.origin
+	_frame("TAXI DRIVER",("That’s right. " if correct else "Nǎ guó means “which country”. ") + line[2])
+	_ruby(line[0],Rect2(66,235,508,44),19,12,line[1])
+	_button("Tell him where you’re from",Rect2(174,287,292,36),_taxi_name,true)
+
+func _taxi_name() -> void:
+	var line: Array = book.route.taxi.name
+	current.source = book.route.taxi.source
+	_recall(line[3],line[2],_taxi_reply,line)
+
+func _taxi_reply() -> void:
+	_clear()
+	_panel(Rect2(53,207,534,128))
+	_label("“%s”" % book.route.taxi.meaning,Rect2(65,211,510,24),14,MINT)
+	var reply: String = book.route.taxi.reply+book.player_name+"。"
+	var reading := "wǒ jiào" + " _".repeat(reply.length()-2)
+	_ruby(reply,Rect2(65,238,510,44),17,12,reading)
+	_button("Get out at the hotel",Rect2(208,288,224,35),_leave_taxi,true)
+
 func _leave_taxi() -> void:
+	art.residential = false
 	art.taxi_ride = false
 	stop += 1
 	_enter()
