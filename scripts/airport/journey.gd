@@ -148,7 +148,7 @@ func _panel(rect: Rect2, readable := true) -> void:
 	panel.position = rect.position
 	panel.size = rect.size
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color("#132039fa")
+	style.bg_color = Color(0.0,0.0,0.0,0.76)
 	if rect.size.x < 640:
 		style.set_corner_radius_all(9)
 		style.set_border_width_all(1)
@@ -408,10 +408,13 @@ func _inspect_own_passport() -> void:
 	queue.tween_property(art.traffic,"queue_progress",1.0,.6)
 	queue.tween_property(art,"feet:y",218.0,.3)
 	await queue.finished
-	_queue_vocab(["你好"],0,_passport_greet)
+	_queue_vocab(["你好","您","您好"],0,_passport_politeness)
+
+func _passport_politeness() -> void:
+	_note("","你好 (nǐ hǎo) is an everyday greeting. 您好 (nín hǎo) is more respectful, especially with older people or in formal situations.",_passport_greet)
 
 func _passport_greet() -> void:
-	_recall("你好","Greet the officer.",_passport_show_document)
+	_recall("您好","Greet the officer respectfully.",_passport_show_document)
 
 func _passport_show_document() -> void:
 	_clear()
@@ -483,6 +486,10 @@ func _enter() -> void:
 		current.objective = "Join the foreigners’ queue on the left"
 	elif current.source=="S04":
 		art.feet = Vector2(2201,250)
+	elif current.source=="S05":
+		art.feet = Vector2(2880,620)
+	elif current.source=="S06":
+		art.feet = Vector2(2880,250)
 	elif current.source=="S02-water" and art.feet.x>640:
 		art.feet = Vector2(694,246)
 	if current.source == "S08":
@@ -507,6 +514,8 @@ func _hud() -> void:
 	music.volume_db = walking_music_db
 	art.marker = 0 if current.source=="S02" else current.x
 	art.marker_y = 193.0
+	if current.source=="S05":
+		art.marker_y = 220.0
 	if current.source=="S02-water":
 		art.marker_y = 169
 	elif current.source=="S09-metro" and not at_platform:
@@ -519,7 +528,7 @@ func _hud() -> void:
 		art.marker_y = 211 if maglev_phase==MaglevPhase.ATTENDANT else 193
 		if maglev_phase==MaglevPhase.TICKET:
 			art.marker_y = 147
-	art.encounters = [] if art.room=="S03" else book.route.get("encounters",[])
+	art.encounters = [] if art.room in ["S03","S05"] else book.route.get("encounters",[])
 	art.story_npc = current.source in ["S02","S03","S04","S06"] or in_lobby or (current.source=="S08" and maglev_phase==MaglevPhase.ATTENDANT)
 	if art.cleared:
 		art.story_npc = false
@@ -629,6 +638,8 @@ func _near() -> bool:
 		return art.cab_time>=4.1 and art.feet.distance_to(Vector2(current.x,252))<53
 	if art.cleared:
 		return art.feet.distance_to(Vector2(current.x,177))<36
+	if current.source=="S05":
+		return art.feet.distance_to(Vector2(current.x,350))<45
 	if current.source=="S03":
 		return absf(art.feet.x-current.x)<30 and absf(art.feet.y-271)<15
 	if current.source == "S08" and maglev_phase == MaglevPhase.DOORS:
@@ -659,6 +670,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 		if art.room=="hotel_room":
 			destination = Vector2(206,220) if point.distance_to(Vector2(206,135))<45 else point.clamp(Vector2(22,213),Vector2(618,313))
+			return
+		if art.room=="S05":
+			destination = point.clamp(Vector2(2582,45),Vector2(3178,690))
 			return
 		if art.room=="S03":
 			if art.cleared:
@@ -766,6 +780,18 @@ func _process(delta: float) -> void:
 				ui.get_node("Objective").text = "Follow the green channel to arrivals" if next.x<3840 else current.objective
 	if art.room=="hotel_corridor":
 		next = next.clamp(Vector2(22,213),Vector2(464,313))
+	if art.room=="S05":
+		next = (art.feet+velocity*delta).clamp(Vector2(2582,45),Vector2(3178,690))
+		for i in range(6):
+			var center := Vector2(2720+320*(i%2),105+180*int(i/2))
+			var obstacle := Rect2(center-Vector2(126,42),Vector2(252,84))
+			if obstacle.has_point(next):
+				if not obstacle.has_point(Vector2(art.feet.x,next.y)):
+					next.x = art.feet.x
+				elif not obstacle.has_point(Vector2(next.x,art.feet.y)):
+					next.y = art.feet.y
+				else:
+					next = art.feet
 	art.feet = next
 	_update_interaction()
 	if direction != Vector2.ZERO and get_viewport().gui_get_focus_owner() != null:
@@ -894,7 +920,7 @@ func _note(title: String, text: String, then: Callable, caption := "Continue", t
 	_clear()
 	var panel := PanelContainer.new()
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color("#132039fa")
+	style.bg_color = Color(0.0,0.0,0.0,0.76)
 	style.border_color = Color("#7188a4")
 	style.set_corner_radius_all(7)
 	style.set_border_width_all(1)
@@ -1492,7 +1518,13 @@ func _descend() -> void:
 		stop += 1
 		_enter())
 
+func _thanks_explanation() -> void:
+	_note("","谢谢 means thank you. 谢谢你 explicitly thanks the person you are speaking to. 谢谢您 uses the respectful form of you.",_next)
+
 func _next() -> void:
+	if current.source=="S04" and card==2 and not book.records.has("谢谢你"):
+		_queue_vocab(["谢谢","谢谢你","谢谢您"],0,_thanks_explanation)
+		return
 	card += 1
 	if current.source=="S09-metro" and card == current.cards.size():
 		at_platform = true
