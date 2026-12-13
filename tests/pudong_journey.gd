@@ -85,7 +85,7 @@ func _run() -> void:
 			await scene_changed
 			game = current_scene
 			assert(game.stop==index and game.art.avatar==expected)
-		game.destination = Vector2(game.current.x,234)
+		game.destination = Vector2(game.current.x,196 if index==10 else 234)
 		for frame in range(600):
 			game._process(1.0/60)
 			if game._near():
@@ -93,6 +93,8 @@ func _run() -> void:
 		assert(game._near())
 		_key(KEY_E)
 		assert(not game.walking)
+		if index==10:
+			assert(game.art.room=="hotel_lobby" and not game.rain_audio.playing and not game.music.playing)
 		if index==4:
 			_press("")
 			game.ui.get_child(-1).pressed.emit()
@@ -107,6 +109,11 @@ func _run() -> void:
 					game._process(1.0/60)
 				_key(KEY_E)
 				_press("Get off at East Nanjing Road")
+				_press("Take the taxi")
+				assert(game.art.taxi_ride and game.rain_audio.playing)
+				await create_timer(5.1).timeout
+				_press("Get out at the hotel")
+				assert(not game.art.taxi_ride and game.art.room=="S09-hotel")
 				continue
 			if index==8 and game.walking:
 				if game.card==1:
@@ -135,6 +142,14 @@ func _run() -> void:
 				continue
 			if line[1]!="":
 				_press("Learn word")
+				if line[1]=="水":
+					var flash = game.ui.get_children().filter(func(node): return node is VBoxContainer)[0]
+					var voices = flash.get_child(-1)
+					assert(voices.get_child_count()==2)
+					voices.get_child(0).pressed.emit()
+					assert(flash.pronunciation.playing and flash.pronunciation.stream.resource_path.ends_with("_female.wav"))
+					voices.get_child(1).pressed.emit()
+					assert(flash.pronunciation.playing and flash.pronunciation.stream.resource_path.ends_with("_male.wav"))
 				_press("Try it")
 			_press("Show choices")
 			var choice: String = game.answer

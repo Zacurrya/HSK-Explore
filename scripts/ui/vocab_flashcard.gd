@@ -6,6 +6,8 @@ const CITY := preload("res://assets/art/backgrounds/shanghai_city.png")
 const TRAIN := preload("res://assets/art/backgrounds/shanghai_maglev_night.png")
 const AIRPORT := preload("res://assets/art/backgrounds/airport_baggage_tilesheet.png")
 
+const MODERN_HOTEL := preload("res://assets/art/backgrounds/modern_hotel.png")
+
 const PICTURES := {
 	"二": [preload("res://assets/art/props/two_fingers.png"), Rect2(0,0,48,48)],
 	"中国": [AIRPORT, Rect2(178,484,53,76)],
@@ -24,8 +26,10 @@ const PICTURES := {
 	"票": [PROPS, Rect2(768,0,256,256)],
 	"快": [TRAIN, Rect2(150,590,1620,157)],
 	"地铁": [CITY, Rect2(704,736,352,256)],
-	"饭店": [CITY, Rect2(0,32,320,320)]
+	"饭店": [MODERN_HOTEL, Rect2(0,0,520,260)]
 }
+
+var pronunciation := AudioStreamPlayer.new()
 
 func _init(word: String, pinyin: String, meaning: String) -> void:
 	add_theme_constant_override("separation", 3)
@@ -49,3 +53,30 @@ func _init(word: String, pinyin: String, meaning: String) -> void:
 		label.add_theme_font_size_override("font_size",entry[1])
 		label.add_theme_color_override("font_color",entry[2])
 		add_child(label)
+	_add_pronunciation(word)
+
+func _add_pronunciation(word: String) -> void:
+	var codepoints := PackedStringArray()
+	for index in word.length():
+		codepoints.append("%x" % word.unicode_at(index))
+	var audio_row := HBoxContainer.new()
+	audio_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	for voice in ["female","male"]:
+		var path := "res://assets/audio/voice/vocab/%s_%s.wav" % ["-".join(codepoints),voice]
+		if not ResourceLoader.exists(path):
+			continue
+		var listen := Button.new()
+		listen.text = "Woman" if voice=="female" else "Man"
+		listen.tooltip_text = "Play %s pronunciation" % voice
+		listen.add_theme_font_size_override("font_size",12)
+		listen.pressed.connect(_pronounce.bind(path))
+		audio_row.add_child(listen)
+	if audio_row.get_child_count() == 0:
+		audio_row.free()
+	else:
+		add_child(pronunciation)
+		add_child(audio_row)
+
+func _pronounce(path: String) -> void:
+	pronunciation.stream = load(path)
+	pronunciation.play()

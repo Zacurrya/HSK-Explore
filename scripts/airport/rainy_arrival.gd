@@ -1,0 +1,74 @@
+extends RefCounted
+## The taxi image stays still. The rain is drawn in front of it, clipped to the glass.
+const TAXI := preload("res://assets/art/backgrounds/bund_taxi_night.png")
+const HOTEL := preload("res://assets/art/backgrounds/modern_hotel.png")
+const TILES := preload("res://assets/art/props/rainy_street_tiles.png")
+const CITY := preload("res://assets/art/backgrounds/shanghai_city.png")
+static var glass_bounds := PackedVector2Array([Vector2(81,4),Vector2(250,11),Vector2(519,47),Vector2(556,68),Vector2(518,301),Vector2(0,334),Vector2(0,174),Vector2(51,43)])
+const TREES := [Vector2(118,261),Vector2(239,250),Vector2(408,254),Vector2(513,282)]
+
+static func taxi(canvas: Node2D, elapsed: float) -> void:
+	canvas.draw_texture(TAXI,Vector2.ZERO)
+	rain(canvas,elapsed,true)
+
+static func rain(canvas: Node2D, elapsed: float, glass := false) -> void:
+	for i in range(350 if glass else 205):
+		var y := fposmod(i*39.71+elapsed*(148+i%6*26),370)
+		var x := fposmod(i*217.51-y*.28,645)
+		var start := Vector2(x,y).floor()
+		var end := start+Vector2(-3,-9-i%9)
+		if glass and (not Geometry2D.is_point_in_polygon(start,glass_bounds) or not Geometry2D.is_point_in_polygon(end,glass_bounds)):
+			continue
+		canvas.draw_line(start,end,Color(0.63,0.77,0.92,0.17+(i%5)*0.072))
+	if glass:
+		for i in 41:
+			var y := fposmod(i*113.9+elapsed*(12+i%5*6),330)
+			var drop := Vector2(fposmod(i*153.7-y*.04,570),y).floor()
+			# Beads stick to the pane and run much more slowly than the rain.
+			if Geometry2D.is_point_in_polygon(drop+Vector2(0,-8),glass_bounds) and Geometry2D.is_point_in_polygon(drop,glass_bounds):
+				canvas.draw_line(drop-Vector2(0,7+i%2),drop,Color("#c3dcff55"))
+				canvas.draw_rect(Rect2(drop,Vector2(2,2)),Color("#e0ebff8c"))
+	for i in 72:
+		var period := .9+i%7*.17
+		var clock := elapsed+i*.647
+		var phase := fposmod(clock,period)
+		if phase > .22:
+			continue
+		var hit := Vector2(fposmod(i*127.31+floorf(clock/period)*79.2,632)+4,
+			fposmod(i*93.67+floorf(clock/period)*43.2,295)+22)
+		if glass and not Geometry2D.is_point_in_polygon(hit,glass_bounds):
+			continue
+		if not glass and hit.y<188:
+			continue
+		var size := 1.0+phase*16
+		var tint := Color(0.76,0.87,1.0,.65-phase*2.7)
+		canvas.draw_line(hit-Vector2(size,0),hit+Vector2(size,0),tint)
+		canvas.draw_line(hit,hit+Vector2(-size*.5,-size),tint)
+		canvas.draw_line(hit,hit+Vector2(size*.5,-size),tint)
+
+static func courtyard(canvas: Node2D) -> void:
+	canvas.draw_rect(Rect2(0,0,640,360),Color("#152338"))
+	for col in 20:
+		for row in range(5,12):
+			var x := col*32
+			var y := row*32
+			var grass := row in [6,7] and (col<5 or col>14)
+			var tile := (4 if grass else (0 if row>=9 else 2))+(col+row)%2
+			canvas.draw_texture_rect_region(TILES,Rect2(x,y,32,32),Rect2(tile*32,0,32,32))
+	for x in range(0,640,32):
+		canvas.draw_rect(Rect2(x,287,32,3),Color("#839199"))
+		if x%96 == 0:
+			canvas.draw_rect(Rect2(x,311,35,2),Color("#c6ae72"))
+	canvas.draw_texture_rect(HOTEL,Rect2(60,-79,520,260),false)
+	canvas.draw_texture_rect_region(CITY,Rect2(493,281,123,56),Rect2(0,832,352,160))
+	for tree in TREES:
+		canvas.draw_rect(Rect2(tree.x-25,tree.y-12,50,21),Color("#60717a"))
+		canvas.draw_rect(Rect2(tree.x-23,tree.y-10,46,17),Color("#3e5363"))
+
+static func trees(canvas: Node2D, feet_y: float, foreground: bool) -> void:
+	for tree in TREES:
+		if (feet_y<tree.y) != foreground:
+			continue
+		canvas.draw_texture_rect_region(CITY,Rect2(tree.x-34,tree.y-66,68,67),Rect2(352,672,352,320))
+		canvas.draw_rect(Rect2(tree.x-11,tree.y-10,22,12),Color("#3c4c61"))
+		canvas.draw_rect(Rect2(tree.x-13,tree.y-12,26,3),Color("#87969c"))

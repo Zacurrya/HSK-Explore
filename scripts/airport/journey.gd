@@ -24,6 +24,8 @@ var selected := 0
 var preview: TextureRect
 var name_input: LineEdit
 var at_platform := false
+var rain_audio: AudioStreamPlayer
+var in_lobby := false
 enum MaglevPhase { TICKET, ATTENDANT, DOORS, CABIN }
 var maglev_phase := MaglevPhase.TICKET
 var attendant_voice: AudioStreamPlayer
@@ -72,6 +74,7 @@ func _ready() -> void:
 		_enter()
 		if book.file.get_value("book","checked_in",false):
 			stop = book.route.stops.size()
+			_set_lobby()
 			_hotel()
 	else:
 		_select()
@@ -263,13 +266,15 @@ func _enter() -> void:
 		maglev_phase = MaglevPhase.TICKET
 		current.x = Art.zone(current.source)*640+96
 	if current.source == "S09-hotel":
-		art.feet = Vector2(52,250)
-		art.face = 3
+		art.feet = Vector2(530,275)
+		art.face = 1
 	if current.source == "S06-exit":
 		art.picked = true
+	if current.source == "S09-metro":
+		_music("rain")
+		music.volume_db = -20
 	if current.source == "S09-hotel":
-		music.stream = preload("res://assets/audio/music/river_lights.wav")
-		music.play()
+		_start_rain()
 	_hud()
 
 func _hud() -> void:
@@ -292,7 +297,7 @@ func _menu() -> void:
 func _near() -> bool:
 	if current.source == "S08" and maglev_phase == MaglevPhase.DOORS:
 		return _near_carriage() != 0
-	return art.feet.distance_to(Vector2(current.x,231)) < 65
+	return art.feet.distance_to(Vector2(current.x,196 if current.source=="S09-hotel" else 231)) < (38 if current.source=="S09-hotel" else 65)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not walking:
@@ -306,9 +311,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		var point := get_local_mouse_position()+Vector2(art.scroll(),0)
 		if absf(point.x-current.x)<56 and point.y<254:
-			destination = Vector2(current.x,234)
+			destination = Vector2(current.x,196 if current.source=="S09-hotel" else 234)
 		else:
-			destination = point.clamp(Vector2(22,213),Vector2(art.limit(),313))
+			destination = point.clamp(Vector2(22,185 if current.source=="S09-hotel" else 213),Vector2(art.limit(),313))
 
 func _process(delta: float) -> void:
 	if art.ride >= 0:
@@ -347,7 +352,7 @@ func _process(delta: float) -> void:
 	var velocity := direction.limit_length()*146
 	if art.airport() and Rect2(218,226,204,42).has_point(art.feet):
 		velocity.x += 100
-	art.feet = (art.feet + velocity*delta).clamp(Vector2(22,213),Vector2(art.limit(),313))
+	art.feet = (art.feet + velocity*delta).clamp(Vector2(22,185 if current.source=="S09-hotel" else 213),Vector2(art.limit(),313))
 	action.disabled = not _near()
 	if get_viewport().gui_get_focus_owner() != null:
 		get_viewport().gui_get_focus_owner().release_focus()
@@ -360,6 +365,8 @@ func _interact() -> void:
 			_board_metro()
 		elif current.source == "S08":
 			_maglev_interact()
+		elif current.source == "S09-hotel" and not in_lobby:
+			_enter_lobby()
 		elif current.source == "S05":
 			_pick_bag()
 		else:
@@ -402,10 +409,10 @@ func _question() -> void:
 func _teach(word: String, prompt: String) -> void:
 	_clear()
 	book.learn(word)
-	_panel(Rect2(192,106,256,231))
+	_panel(Rect2(192,67,256,270))
 	var item: Array = book.words[word]
 	var flashcard := preload("res://scripts/ui/vocab_flashcard.gd").new(word,item[0],item[1])
-	flashcard.position = Vector2(204,114)
+	flashcard.position = Vector2(204,76)
 	flashcard.size.x = 232
 	ui.add_child(flashcard)
 	_button("Try it",Rect2(239,296,162,33),_recall.bind(word,prompt,_next),true)
@@ -535,7 +542,6 @@ func _next() -> void:
 		if stop < book.route.stops.size():
 			if maglev_phase == MaglevPhase.CABIN:
 				art.feet = Vector2(54,250)
-				_music("arrival")
 				maglev_phase = MaglevPhase.TICKET
 			_enter()
 		else:
@@ -595,8 +601,51 @@ func _board_metro() -> void:
 
 func _arrive() -> void:
 	at_platform = false
+	_clear()
+	_frame("EAST NANJING ROAD", "Rain pours outside the station. A taxi pulls up at the curb.")
+	_button("Take the taxi",Rect2(218,285,204,36),_take_taxi,true)
+
+func _take_taxi() -> void:
+	_clear()
+	art.taxi_ride = true
+	_start_rain()
+	_label("THE BUND",Rect2(15,322,92,24),12)
+	var exit := _button("Get out at the hotel",Rect2(465,313,162,35),_leave_taxi,true)
+	exit.disabled = true
+	exit.add_theme_color_override("font_disabled_color",INK)
+	await get_tree().create_timer(5.0).timeout
+	if is_instance_valid(exit):
+		exit.disabled = false
+		exit.grab_focus()
+
+func _leave_taxi() -> void:
+	art.taxi_ride = false
 	stop += 1
 	_enter()
+
+func _start_rain() -> void:
+	if not is_instance_valid(rain_audio):
+		rain_audio = AudioStreamPlayer.new()
+		rain_audio.stream = load("res://assets/audio/sfx/window_rain.wav")
+		rain_audio.finished.connect(rain_audio.play)
+		add_child(rain_audio)
+		rain_audio.play()
+	if music.stream == null or music.stream.resource_path != "res://assets/audio/music/music_rain_loop.wav":
+		_music("rain")
+	music.volume_db = -20
+	rain_audio.volume_db = -18 if art.taxi_ride else -12
+
+func _enter_lobby() -> void:
+	_set_lobby()
+	_question()
+
+func _set_lobby() -> void:
+	in_lobby = true
+	art.room = "hotel_lobby"
+	art.feet = Vector2(320,243)
+	music.stop()
+	if is_instance_valid(rain_audio):
+		rain_audio.stop()
 
 func _hotel() -> void:
 	book.file.set_value("book","checked_in",true)

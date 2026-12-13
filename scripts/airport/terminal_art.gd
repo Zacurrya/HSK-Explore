@@ -1,5 +1,6 @@
 extends Node2D
 
+const RainyArrival := preload("res://scripts/airport/rainy_arrival.gd")
 const PEOPLE := preload("res://assets/art/characters/pudong_people.png")
 const KIT := preload("res://assets/art/props/pudong_interior.png")
 const GRID := preload("res://assets/art/props/terminal_grid.png")
@@ -27,7 +28,7 @@ static func zone(source: String) -> int:
 	return 0
 
 func airport() -> bool:
-	return not room.begins_with("S09") and room != "maglev_cabin"
+	return not room.begins_with("S09") and room not in ["maglev_cabin","hotel_lobby"]
 
 func limit() -> float:
 	return ROOMS.size()*640-22 if airport() else 618
@@ -38,6 +39,7 @@ func scroll() -> float:
 var moving := false
 var elapsed := 0.0
 var marker := 0.0
+var taxi_ride := false
 var ride := -1.0
 var picked := false
 
@@ -57,6 +59,9 @@ func person(row: int, col: int, x: float, y: float, width := 36) -> void:
 	_piece(Rect2(x-width/2, y-width*1.5, width, width*1.5), Rect2(col*128,row*192,128,192), PEOPLE)
 
 func _draw() -> void:
+	if taxi_ride:
+		RainyArrival.taxi(self,elapsed)
+		return
 	if room.is_empty():
 		draw_texture_rect(WINDOW, Rect2(0,0,640,360), false)
 		return
@@ -78,7 +83,8 @@ func _draw() -> void:
 		if room=="maglev_cabin":
 			_cabin()
 		elif room=="S09-hotel":
-			_hotel()
+			RainyArrival.courtyard(self)
+			RainyArrival.trees(self,feet.y,false)
 		else:
 			_terminal(room)
 	draw_set_transform(Vector2(-offset,0))
@@ -89,9 +95,12 @@ func _draw() -> void:
 		_piece(Rect2(ground-Vector2(20,60),Vector2(40,60)),Rect2(face*64,phase*96,64,96),traveller)
 	if picked:
 		prop(10,ground.x-20,ground.y-15,32)
+	if room=="S09-hotel":
+		RainyArrival.trees(self,feet.y,true)
+		RainyArrival.rain(self,elapsed)
 	if marker > 0:
 		var x := clampf(marker,offset+18,offset+622)
-		var p := Vector2(x,206+sin(elapsed*4)*3)
+		var p := Vector2(x,(174 if room=="S09-hotel" else 206)+sin(elapsed*4)*3)
 		draw_circle(p,9,NIGHT)
 		var arrow := PackedVector2Array([Vector2(-5,-3),Vector2(5,-3),Vector2(0,4)])
 		var angle := signf(x-marker)*PI/2
@@ -106,14 +115,6 @@ func _floor() -> void:
 			_piece(Rect2(x*32,y*32,32,32),Rect2(tile,96,32,32),GRID)
 		_piece(Rect2(x*32,288,32,32),Rect2(416,96,32,32),GRID)
 	draw_rect(Rect2(0,128,640,232),Color("#20254140"))
-
-func _hotel() -> void:
-	draw_rect(Rect2(0,0,640,145), NIGHT)
-	_piece(Rect2(0,10,218,135),Rect2(352,384,384,288),CITY)
-	_piece(Rect2(210,14,151,144),Rect2(1056,0,352,352),CITY)
-	_piece(Rect2(385,0,195,198),Rect2(0,32,320,320),CITY)
-	_piece(Rect2(60,128,139,64),Rect2(1056,832,352,160),CITY)
-	person(3,1,377,194)
 
 func _terminal(section: String) -> void:
 	draw_rect(Rect2(0,0,640,138),NIGHT)
@@ -236,3 +237,14 @@ func _train() -> void:
 	draw_rect(Rect2(20,24,185,52),NIGHT)
 	draw_string(ThemeDB.fallback_font,Vector2(32,45),"PVG   →   LONGYANG RD",HORIZONTAL_ALIGNMENT_LEFT,-1,12,GOLD)
 	draw_string(ThemeDB.fallback_font,Vector2(32,67),"%03d km/h" % int(300*smoothstep(0,4,ride)),HORIZONTAL_ALIGNMENT_LEFT,-1,17)
+
+func _lobby() -> void:
+	draw_rect(Rect2(0,0,640,360),Color("#4e4a55"))
+	for x in range(0,640,32):
+		for y in range(128,360,32):
+			draw_rect(Rect2(x,y,31,31),Color("#6d6266") if (x+y)%64 else Color("#74686d"))
+	draw_rect(Rect2(0,32,640,95),Color("#262b3c"))
+	draw_rect(Rect2(210,90,220,45),Color("#685746"))
+	draw_rect(Rect2(210,90,220,4),GOLD)
+	draw_string(ThemeDB.fallback_font,Vector2(210,76),"RECEPTION",HORIZONTAL_ALIGNMENT_CENTER,220,16,GOLD)
+	person(3,1,320,123)

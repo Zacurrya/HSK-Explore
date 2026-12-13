@@ -46,3 +46,9 @@ Use descriptive lowercase names with underscores. Keep the original source art a
 - `art/props/terminal_grid.png` is drawn at native resolution. Its TileSet in `tilesets/terminal_grid.tres` defines a 20×3 window strip, a transparent 10×3 carousel, a 1×4 post, and three floor tiles on a 32 px grid.
 - `scripts/player/traveller.gd` constructs a 4×4 atlas for the selected traveller from the character sheet. Columns represent facing, rows represent stride. Custom travellers share a fixed jacket. The word book stores the name and palette selections, so old preset saves still work.
 - Airport stop coordinates in `data/pudong.json` are local to each 640 px section. Convert to world coordinates once in Journey. Keep the HUD in screen coordinates and account for camera offset on taps.
+
+## Mandarin pronunciation and rainy arrival
+
+- [AISHELL-3](https://www.openslr.org/93/) is an Apache-2.0 corpus of 218 native Mandarin speakers and includes both men and women. Its transcripts are full utterances. An isolated-word workflow would need exact transcript matching or reviewed segment boundaries.
+- The bundled isolated vocabulary pronunciations are synthesized offline from [Kokoro-82M v1.0](https://huggingface.co/hexgrad/Kokoro-82M), Apache-2.0, using the Mandarin voices `zf_xiaoxiao` and `zm_yunxi`. The [ONNX conversion](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX) runs during asset production only. Files in `audio/voice/vocab/` use hyphen-separated hexadecimal Hanzi code points followed by the voice label.
+- The original quiet cue in `audio/music/music_rain_loop.wav` accompanies the journey from Longyang Road to the hotel entrance. The taxi window and hotel use separate static backgrounds and a shared animated rain layer. `art/props/rainy_street_tiles.png` packs six 32 px road, paving and grass tiles.

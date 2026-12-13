@@ -161,7 +161,7 @@ func _show_page() -> void:
 	replay.visible = not vocabulary
 	card.anchor_left = 0.29 if vocabulary else 0.06
 	card.anchor_right = 0.71 if vocabulary else 0.94
-	card.offset_top = -232 if vocabulary else -106
+	card.offset_top = -264 if vocabulary else -106
 	if is_instance_valid(flashcard):
 		body.remove_child(flashcard)
 		flashcard.queue_free()
