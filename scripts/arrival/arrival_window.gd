@@ -16,7 +16,6 @@ var hanzi: Label
 var explanation: Label
 var next_button: Button
 var voice_button: Button
-var voice_player: AudioStreamPlayer
 var fade: ColorRect
 
 
@@ -80,8 +79,8 @@ func _ready() -> void:
 	card.anchor_right = 0.94
 	card.anchor_top = 1.0
 	card.anchor_bottom = 1.0
-	card.offset_top = -176
-	card.offset_bottom = -12
+	card.offset_top = -194
+	card.offset_bottom = -8
 	card.add_theme_stylebox_override("panel", _panel_style())
 	hud.add_child(card)
 
@@ -98,16 +97,15 @@ func _ready() -> void:
 	english = _label("", 12, Color("#fff2d3"))
 	english.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	body.add_child(english)
-	pinyin = _label("", 22, Color("#fff2d3"))
+	pinyin = _label("", 20, Color("#fff2d3"))
 	body.add_child(pinyin)
 	hanzi = _label("", 17, Color("#f0ce83"))
 	body.add_child(hanzi)
+	hanzi.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	explanation = _label("", 11, Color("#d1d9e2"))
 	explanation.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	body.add_child(explanation)
 
-	voice_player = AudioStreamPlayer.new()
-	add_child(voice_player)
 	var row := HBoxContainer.new()
 	body.add_child(row)
 	voice_button = Button.new()
