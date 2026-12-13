@@ -1690,7 +1690,7 @@ func _take_taxi() -> void:
 	_start_rain()
 	music.volume_db = walking_music_db
 	_location_caption("The Bund")
-	_chapter_complete(1,"Arrival in Shanghai",book.chapter_one_summary(),_taxi_origin.bind(true))
+	_chapter_complete(1,"Arrival in Shanghai",book.chapter_one_summary(),_taxi_origin.bind(false))
 
 func _chapter_complete(number: int, chapter_name: String, stats: Dictionary, next: Callable) -> void:
 	_panel(Rect2(100,187,440,150),false)
@@ -1709,16 +1709,19 @@ func _taxi_origin(choices := false) -> void:
 	_clear()
 	art.residential = true
 	var line: Array = book.route.taxi.origin
-	_panel(Rect2(53,219,534,118))
-	_label("TAXI DRIVER",Rect2(66,223,508,18),12,MINT)
-	_ruby(line[0],Rect2(66,243,508,42),19,12,book.understood(["你","是","哪","国","人","？"]).reading)
+	var top := 190 if choices else 219
+	_panel(Rect2(88,top,464,337-top))
+	_label("TAXI DRIVER",Rect2(98,top+6,444,18),12,MINT)
+	_ruby(line[0],Rect2(98,top+26,444,43),19,12,book.understood(["你","是","哪","国","人","？"]).reading)
 	if not choices:
-		_button("Recall the question",Rect2(220,292,200,34),_taxi_origin.bind(true),true)
+		_button("Next",Rect2(394,292,148,32),_taxi_origin.bind(true),true)
 		return
+	_label("What is the driver asking?",Rect2(98,263,444,21),13)
 	var first := randi_range(2,3)
-	for i in 2:
+	for i in range(2):
 		var option := first if i==0 else 5-first
-		_button(line[option],Rect2(69+i*256,292,246,34),_taxi_answer.bind(option==2),i==0)
+		_button(line[option],Rect2(108+i*218,291,206,30),_taxi_answer.bind(option==2),i==0)
+
 
 func _taxi_confused() -> void:
 	_note("","… What did he just say? I have no idea.",_taxi_english,"Continue",THOUGHT)
