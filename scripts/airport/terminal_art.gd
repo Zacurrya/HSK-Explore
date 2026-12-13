@@ -15,6 +15,7 @@ const RAIL_VIEW := preload("res://assets/art/backgrounds/rail_window.png")
 const GOLD := Color("#ffd37e")
 const LineTwo := preload("res://scripts/airport/line_two.gd")
 var cab_time := 0.0
+var hotel_cab_start := -1.0
 var phone_ringing := false
 var corridor_start := 0.0
 const PHONE := preload("res://assets/art/props/hotel_phone.svg")
@@ -188,6 +189,8 @@ func _draw() -> void:
 		traffic.draw_side(self)
 	if room=="S09-hotel":
 		RainyArrival.trees(self,feet.y,true)
+		if hotel_cab_start >= 0.0:
+			RainyArrival.departing_cab(self,elapsed-hotel_cab_start)
 		RainyArrival.rain(self,elapsed)
 	if room=="S09-curb":
 		RainyArrival.cab(self,cab_time)
