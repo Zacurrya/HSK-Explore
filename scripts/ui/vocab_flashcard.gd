@@ -22,24 +22,28 @@ const PICTURES := {
 	"饭店": [MODERN_HOTEL, Rect2(0,0,520,260)]
 }
 
-const TERMINAL_ICONS := {"咖啡":21,"水":10,"热":10,"冷":10,"名字":11,"包":19,"一":18,"三":19,"票":13}
+const TERMINAL_ICONS := {"咖啡":21,"水":10,"热":10,"冷":10,"包":19,"一":18,"三":19,"票":13}
 
 var definition := Label.new()
 var pronunciation := AudioStreamPlayer.new()
 
 func _init(word: String, pinyin: String, meaning: String) -> void:
 	add_theme_constant_override("separation", 3)
-	if PICTURES.has(word) or TERMINAL_ICONS.has(word):
-		var region: AtlasTexture
-		if TERMINAL_ICONS.has(word):
+	if word == "名字" or PICTURES.has(word) or TERMINAL_ICONS.has(word):
+		var region: Texture2D
+		if word == "名字":
+			region = _name_badge()
+		elif TERMINAL_ICONS.has(word):
 			region = Tiles.icon(TERMINAL_ICONS[word])
 			if word in ["热","冷"]:
-				region.region = Rect2(region.region.position+Vector2(8 if word=="热" else 21,27),Vector2(11,15))
+				var atlas_region := region as AtlasTexture
+				atlas_region.region = Rect2(atlas_region.region.position+Vector2(8 if word=="热" else 21,27),Vector2(11,15))
 		else:
 			var picture: Array = PICTURES[word]
-			region = AtlasTexture.new()
-			region.atlas = picture[0]
-			region.region = picture[1]
+			var atlas_region := AtlasTexture.new()
+			atlas_region.atlas = picture[0]
+			atlas_region.region = picture[1]
+			region = atlas_region
 		var image := TextureRect.new()
 		image.texture = region
 		image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -94,3 +98,22 @@ func lesson_width() -> float:
 	var size := definition.get_theme_font_size("font_size")
 	var width := font.get_string_size(definition.text,HORIZONTAL_ALIGNMENT_LEFT,-1,size).x
 	return clampf(ceilf(width)+40,264,616)
+
+
+static func _name_badge() -> Texture2D:
+	var image := Image.create(64,48,false,Image.FORMAT_RGBA8)
+	image.fill(Color.TRANSPARENT)
+	image.fill_rect(Rect2i(6,9,54,35),Color("#101b30"))
+	image.fill_rect(Rect2i(4,7,54,35),Color("#738da1"))
+	image.fill_rect(Rect2i(6,9,50,31),Color("#e7d8b8"))
+	image.fill_rect(Rect2i(6,9,50,6),Color("#42788b"))
+	image.fill_rect(Rect2i(26,3,12,7),Color("#829aaa"))
+	image.fill_rect(Rect2i(29,4,6,3),Color("#17223a"))
+	image.fill_rect(Rect2i(9,18,17,18),Color("#9ab4ba"))
+	image.fill_rect(Rect2i(14,20,8,9),Color("#443746"))
+	image.fill_rect(Rect2i(15,23,6,6),Color("#e0ae83"))
+	image.fill_rect(Rect2i(12,31,12,5),Color("#42677b"))
+	image.fill_rect(Rect2i(30,20,21,3),Color("#33475a"))
+	image.fill_rect(Rect2i(30,26,16,2),Color("#75848a"))
+	image.fill_rect(Rect2i(30,31,20,2),Color("#75848a"))
+	return ImageTexture.create_from_image(image)
