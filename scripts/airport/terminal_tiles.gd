@@ -1,6 +1,11 @@
 extends RefCounted
 
 const LUGGAGE := preload("res://assets/art/props/rollers.png")
+const DETAIL := preload("res://assets/art/props/concourse.png")
+const FIXTURES := {
+	9:Rect2i(130,0,100,40), 10:Rect2i(0,0,48,74),
+	20:Rect2i(150,49,56,52), 21:Rect2i(52,0,74,87), 22:Rect2i(0,90,86,38)
+}
 const SHEET := preload("res://assets/art/props/airport_native.png")
 const CAROUSEL := preload("res://assets/art/props/airport_carousel.png")
 const SIZES := [
@@ -12,9 +17,17 @@ const SIZES := [
 ]
 
 static func atlas(id: int) -> Texture2D:
+	if id==13:
+		return preload("res://assets/art/props/ticket_kiosk.png")
+	if id in FIXTURES:
+		return DETAIL
 	return LUGGAGE if id in [17,18,19] else SHEET
 
 static func region(id: int) -> Rect2i:
+	if id==13:
+		return Rect2i(0,0,56,80)
+	if id in FIXTURES:
+		return FIXTURES[id]
 	if atlas(id) == LUGGAGE:
 		return Rect2i((id-17)*22,0,22,32)
 	return Rect2i(Vector2i(id%5*128,id/5*96),SIZES[id])

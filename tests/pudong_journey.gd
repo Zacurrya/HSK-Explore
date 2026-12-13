@@ -77,13 +77,17 @@ func _run() -> void:
 	current_scene._finish_flight()
 	await scene_changed
 	await process_frame
+	for step in current_scene.book.route.basics:
+		assert(current_scene.speaker.text==step[0])
+		_key(KEY_ENTER)
+		await process_frame
 	for i in range(6):
 		_key(KEY_ENTER)
 		await process_frame
 		if i%2==0:
 			await process_frame
 			assert(current_scene.card.get_global_rect().end.y <= root.get_visible_rect().end.y)
-	assert(current_scene.thought.visible and not current_scene.thought.text.is_empty())
+	assert(not current_scene.thought.visible)
 	assert(current_scene.english.text=="… China · Shanghai · Pudong …")
 	var syllables := PackedStringArray()
 	for column in current_scene.message_line.get_children():
@@ -92,8 +96,14 @@ func _run() -> void:
 			syllables.append(text)
 	assert(" ".join(syllables)=="zhōng guó shàng hǎi pǔ dōng")
 	_key(KEY_ENTER)
+	await process_frame
+	assert(current_scene.thought.visible and not current_scene.message_line.visible)
+	_key(KEY_ENTER)
 	await scene_changed
 	game = current_scene
+	_press("Open bag")
+	_press("Open passport")
+	await create_timer(.95).timeout
 	var custom := OS.get_environment("CUSTOM")=="1"
 	var expected := 3 if custom else 1
 	_press("Custom" if custom else "Coral")
@@ -104,6 +114,7 @@ func _run() -> void:
 			game._cycle(slot,1)
 	game.name_input.text = "Lin"
 	_press("Start journey")
+	await create_timer(.55).timeout
 	assert(game.art.avatar==expected)
 	game.art.feet = Vector2(393,231)
 	_key(KEY_E)
@@ -146,13 +157,20 @@ func _run() -> void:
 			await scene_changed
 			game = current_scene
 			assert(game.stop==index and game.art.avatar==expected)
-		game.destination = Vector2(game.current.x,196 if index==10 else 234)
-		for frame in range(600):
+		game.destination = Vector2(game.current.x,196 if index==10 else (270 if index==2 else 234))
+		for frame in range(1500):
 			game._process(1.0/60)
 			if game.art.feet.distance_to(game.destination)<7:
 				break
-		assert(game._near())
+		assert(game._near(),str([index,game.art.feet,game.destination]))
 		_key(KEY_E)
+		if index==2:
+			await create_timer(1.55).timeout
+			_press("Continue")
+			await create_timer(1.45).timeout
+			assert(game.passport.holder.text=="Lin" and game.passport.photo.texture!=null)
+			_press("Continue")
+			await create_timer(.55).timeout
 		if index==10:
 			assert(game.art.room=="hotel_lobby" and not game.rain_audio.playing and not game.music.playing)
 			game.destination = Vector2(320,152)
@@ -219,8 +237,13 @@ func _run() -> void:
 			if line.size()>3:
 				assert(game.ui.find_children("*","LineEdit",true,false).is_empty())
 				_press("Continue")
-				assert(game.answer=="中国" and root.gui_get_focus_owner() is LineEdit)
+				assert(game.answer==line[2] and root.gui_get_focus_owner() is LineEdit)
+			if (index==0 and game.card==1) or line[1]=="快":
+				_press("Continue")
 			if line[1]=="particle":
+				_press("Learn word")
+				_press("Grammar")
+				_press("Example")
 				assert(game.book.records[line[2]].hits==0)
 				_press("Try it")
 				assert(root.gui_get_focus_owner() is LineEdit)
@@ -234,11 +257,17 @@ func _run() -> void:
 				continue
 			if line[1]=="service":
 				assert(game.art.serving)
+				_press("Continue")
+				var offer = game.book.understood(game.book.route.service.offer)
+				assert(offer.reading=="_ _ shuǐ _ _ _ ma _")
+				assert(not offer.meaning.contains("bag"))
 				_press("Listen in")
+				_press("Continue")
 				assert(game.art.whispering)
 				_press("Reply")
 				assert(not game.art.whispering)
-				_press("不用，谢谢。" if custom else "我要水，谢谢。")
+				_press("Shake your head" if custom else "Ask for water")
+				_press("Continue")
 				_press("Longyang Road")
 				assert(not game.art.serving and game.stop==9)
 				continue
@@ -276,6 +305,7 @@ func _run() -> void:
 						_press(word)
 						_press(game.book.words[word][1])
 					continue
+			assert(_find_button(game.ui,"Need a hint?")!=null)
 			_press("Need a hint?")
 			var choice: String = game.answer
 			if choice=="水" and not missed:

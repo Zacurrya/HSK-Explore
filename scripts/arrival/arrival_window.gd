@@ -6,6 +6,7 @@ const WINDOW_VIEW := "res://assets/art/backgrounds/pudong_window_night.png"
 const ARRIVAL_MUSIC := "res://assets/audio/music/music_night_gate_loop.wav"
 const NEXT_SCENE := "res://scenes/airport/journey.tscn"
 
+var guide := 0
 var page := 0
 var music: AudioStreamPlayer
 var card: PanelContainer
@@ -115,6 +116,24 @@ func _show_page() -> void:
 		body.remove_child(message_line)
 		message_line.queue_free()
 		message_line = null
+	if guide < book.route.basics.size():
+		var step: Array = book.route.basics[guide]
+		speaker.text = step[0]
+		english.text = step[2]
+		thought.hide()
+		if guide==1:
+			message_line = PinyinLine.new("中",step[1],24,14)
+		else:
+			var example := _label(step[1],22,Color("#ffd079"))
+			example.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			if guide==0:
+				example.add_theme_font_override("font",PinyinLine.HANZI)
+			message_line = example
+		body.add_child(message_line)
+		body.move_child(message_line,1)
+		next_button.text = "Continue"
+		_position_card.call_deferred()
+		return
 	if not vocabulary:
 		var reading := PackedStringArray()
 		reading.resize(line.length())
@@ -135,7 +154,7 @@ func _show_page() -> void:
 		body.move_child(message_line,1)
 	speaker.visible = not vocabulary
 	english.visible = not vocabulary
-	thought.visible = summary
+	thought.visible = false
 	if is_instance_valid(flashcard):
 		body.remove_child(flashcard)
 		flashcard.queue_free()
@@ -151,7 +170,7 @@ func _show_page() -> void:
 
 func _position_card() -> void:
 	var viewport_size := get_viewport_rect().size
-	var width := minf(264.0 if vocabulary else 560.0,viewport_size.x-24.0)
+	var width := minf(264.0 if vocabulary else (378.0 if guide<book.route.basics.size() else 560.0),viewport_size.x-24.0)
 	card.size = Vector2(width,0)
 	card.position = Vector2(floorf((viewport_size.x-width)/2),viewport_size.y-card.size.y-29)
 
@@ -159,6 +178,10 @@ func _position_card() -> void:
 
 func _next_page() -> void:
 	if next_button.disabled:
+		return
+	if guide < book.route.basics.size():
+		guide += 1
+		_show_page()
 		return
 	if not vocabulary and page < pages.size():
 		vocabulary = true
@@ -169,6 +192,13 @@ func _next_page() -> void:
 		Sound.play("page")
 		page += 1
 		_show_page()
+		return
+	if not thought.visible:
+		message_line.hide()
+		speaker.text = "MY THOUGHTS"
+		english.hide()
+		thought.show()
+		_position_card.call_deferred()
 		return
 	next_button.disabled = true
 	var tween := create_tween()

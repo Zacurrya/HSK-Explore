@@ -34,15 +34,18 @@ func _ready() -> void:
 	heading.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	heading.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var route: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/pudong.json"))
-	_title_line("C H A P T E R    1",22,11,Color("#ffd695"))
-	_title_line(route.chapter_title,41,26,Color("#fff4dc"))
+	var chapter := preload("res://scripts/ui/location_caption.gd").new("Chapter 1  ·  "+route.chapter_title)
+	heading.add_child(chapter)
+	chapter.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	chapter.offset_left = -360
+	chapter.offset_right = -13
+	chapter.offset_top = 10
+	chapter.offset_bottom = 35
 	var skip := Button.new()
 	skip.text = "SKIP  ›"
-	skip.anchor_left = 1.0
-	skip.anchor_right = 1.0
-	skip.offset_left = -76
+	skip.offset_left = 14
 	skip.offset_top = 14
-	skip.offset_right = -14
+	skip.offset_right = 76
 	skip.offset_bottom = 38
 	skip.focus_mode = Control.FOCUS_NONE
 	skip.add_theme_font_size_override("font_size", 12)
@@ -59,21 +62,6 @@ func _ready() -> void:
 	fade_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	hud.add_child(fade_rect)
 	create_tween().tween_property(fade_rect, "modulate:a", 0.0, 1.45)
-
-
-func _title_line(value: String, top: int, font_size: int, tint: Color) -> void:
-	var label := Label.new()
-	heading.add_child(label)
-	label.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
-	label.offset_top = top
-	label.offset_bottom = top+font_size*2
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.text = value
-	label.add_theme_font_size_override("font_size",font_size)
-	label.add_theme_color_override("font_color",tint)
-	label.add_theme_color_override("font_shadow_color",Color("#10152e"))
-	label.add_theme_constant_override("shadow_offset_y",2)
-	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 
 func _process(delta: float) -> void:

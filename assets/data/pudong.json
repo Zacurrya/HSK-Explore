@@ -1,4 +1,10 @@
 {
+  "basics": [
+    ["HANZI", "中", "Chinese characters are called hanzi. Each usually represents one syllable."],
+    ["PINYIN", "zhōng", "Pinyin spells the sound with letters. Look above 中 to see how to say it."],
+    ["TONES", "ā     á     ǎ     à", "The mark shows the pitch. Keep it high, rise, dip, or fall. A different tone can change the meaning."],
+    ["NEUTRAL TONE", "xiè  xie", "No mark? Say that syllable lightly. Listen for the softer second syllable when you hear “thank you”."]
+  ],
   "maglev_fare": {
     "standard_yuan":50, "boarding_pass_discount_yuan":10,
     "prompt":"A ticket costs ¥%d. Your boarding pass saves ¥%d. How much do you pay?",
@@ -8,15 +14,15 @@
     "你叫什么名字？": {
       "reading":"nǐ jiào shén me míng zi _", "meaning":"What’s your name?",
       "literal":"you · are called · what · name",
-      "rule":"Shénme means “what”. It goes where the answer would go. You don’t need ma."
+      "rule":"The question word goes where the answer would go."
     },
     "包在哪儿？": {
       "reading":"bāo zài nǎ r _", "meaning":"Where’s the bag?",
       "literal":"bag · is at · where",
-      "rule":"Put the place after zài. Ask for that place with nǎr. Say nǎr in one syllable."
+      "rule":"Put the place after zài. For a question, put nǎr in that same spot."
     },
     "真快！": {
-      "reading":"zhēn kuài _", "meaning":"“So fast!” The child points out the window.",
+      "reading":"zhēn kuài _", "meaning":"“So fast!”",
       "literal":"really · fast",
       "rule":"Put zhēn before a description to show how strongly you feel."
     },
@@ -43,16 +49,13 @@
     }
   },
   "service": {
-    "offer":"您要水或面包吗？", "reading":"nín yào shuǐ huò miàn bāo ma _",
-    "literal":"you · want · water · or · bread · yes/no?",
-    "meaning":"Would you like some water or bread?",
-    "whisper":"Your seatmate leans in and whispers in English.",
-    "tip":"“Wǒ yào means ‘I want’. Name the item next. To pass, say bú yòng. Add xièxie.”",
-    "tone":"Bù becomes bú before another fourth tone, as in bú yòng.",
+    "offer":["您","要","水","或","面包","吗","？"],
+    "whisper":"Your seatmate leans in.",
+    "tip":"“For water, just say shuǐ, xièxie. To pass, shake your head and say xièxie.”",
     "responses":[
-      {"line":"我要水，谢谢。","reading":"wǒ yào shuǐ _ xiè xie _","meaning":"Water, please","literal":"I · want · water · thank you","result":"The waiter hands you a bottle of water."},
-      {"line":"我要面包，谢谢。","reading":"wǒ yào miàn bāo _ xiè xie _","meaning":"Bread, please","literal":"I · want · bread · thank you","result":"The waiter passes you a warm roll."},
-      {"line":"不用，谢谢。","reading":"bú yòng _ xiè xie _","meaning":"No, thanks","literal":"no need · thank you","result":"The waiter nods and moves down the aisle."}
+      {"line":"水，谢谢。","reading":"shuǐ _ xiè xie _","meaning":"Ask for water","result":"The waiter hands you a bottle of water."},
+      {"line":"谢谢。","reading":"xiè xie _","meaning":"Point to the roll","result":"The waiter passes you a warm roll."},
+      {"line":"谢谢。","reading":"xiè xie _","meaning":"Shake your head","result":"The waiter nods and moves down the aisle."}
     ]
   },
   "taxi": {
@@ -62,6 +65,15 @@
     "name":["你叫什么名字？","nǐ jiào shén me míng zi _","Which word did the driver use for “name”?","名字"],
     "reply":"我叫",
     "meaning":"What’s your name?"
+  },
+  "arrival_steps": {
+    "bag":"My passport… Did I put it in my bag?",
+    "gate":"Walk through the doors toward immigration",
+    "corridor":"Follow the moving walkway to the rest area",
+    "desk":"You set your passport on the counter.",
+    "queue":"Wait behind the yellow line.",
+    "boarding_pass":"She hands back your boarding pass.",
+    "child":"A child points out the window."
   },
   "chapter_title": "A River of Stars",
   "arrival_thought": "Shànghǎi, Zhōngguó, Pǔdōng… That’s all I caught.\nI really should’ve studied Chinese before I got on that plane.",
@@ -82,12 +94,12 @@
     {
       "source":"S02", "room":"GATE  •  PUDONG", "objective":"Say hello to the flight attendant", "x":154,
       "cards":[
-        ["At the cabin door, the attendant smiles and says hello.", "你好", "Greet her back."],
-        ["“You dropped this!” She hands back your boarding pass.", "谢谢", "Thank the attendant."]
+        ["“Hello! Welcome to Shanghai.”", "你好", "Greet her back."],
+        ["“You dropped this!”", "谢谢", "Thank the attendant."]
       ]
     },
     {
-      "source":"S02-water", "room":"GATE  •  PUDONG", "objective":"You’re thirsty. Ride the walkway to the dispenser", "x":548,
+      "source":"S02-water", "room":"ARRIVALS  •  REST AREA", "objective":"Find the water dispenser", "x":519,
       "cards":[
         ["Your bottle is empty. Look for the blue water drop.", "水", "What goes in the bottle?"],
         ["Hot water is a popular drink in China. Try the red tap.", "热", "What does the red label say?"],
@@ -96,9 +108,9 @@
       ]
     },
     {
-      "source":"S03", "room":"PASSPORT CONTROL", "objective":"Show your passport to the officer", "x":176,
+      "source":"S03", "room":"PASSPORT CONTROL", "objective":"Join the immigration queue", "x":176,
       "cards":[
-        ["Greet the officer as you hand over your passport.", "", "你好"],
+        ["Greet the officer.", "", "你好"],
         ["你叫什么名字？", "名字", "What did the officer ask for?"],
         ["Which country did you just enter?", "", "中国", "“Thank you, {name}.”"]
       ]
@@ -109,7 +121,7 @@
       "cards":[
         ["You show your tag. The clerk points to a picture of a bag.", "包", "Name the item on your tag."],
         ["包在哪儿？", "哪儿", "Which word asks about a place?"],
-        ["“Carousel 3, straight ahead.” Thank the clerk.", "", "谢谢"],
+        ["How do you say “thank you”?", "", "谢谢", "“Carousel 3, straight ahead.”"],
         ["The clerk points to your bag tag.", "particle", "的"]
       ]
     },
@@ -117,7 +129,7 @@
       "source":"S05", "room":"BAGGAGE RECLAIM  •  3", "objective":"Find your yellow suitcase on the belt", "x":320,
       "cards":[
         ["What did you just find on the belt?", "", "包"],
-        ["The child points to your bottle. What’s inside?", "", "水"],
+        ["What’s inside your bottle?", "", "水"],
         ["A passenger checks the yellow case with you.", "particle", "吗"]
       ]
     },
@@ -132,23 +144,23 @@
       "source":"S06-exit", "room":"ARRIVALS", "objective":"Take your bag through the arrivals doors", "x":568,
       "exercises": {"0": {"kind": "missing", "sentence": "___ 水", "meaning": "hot water", "choices": ["冷", "水", "热"]}},
       "cards":[
-        ["A traveller asks about the red tap. Which word did you see?", "", "热"],
-        ["Her daughter prefers the blue tap. What does its label say?", "", "冷"]
+        ["Which word was on the red tap?", "", "热"],
+        ["What does the blue label say?", "", "冷"]
       ]
     },
     {
       "source":"S07", "room":"PUDONG  •  RAIL LINK", "objective":"Follow the Maglev sign to the ticket machine", "x":445,
       "cards":[
         ["Keep your boarding pass handy for a discount on the train.", "票", "What are you buying?"],
-        ["Just you today. How many tickets?", "", "一"],
-        ["An attendant helps you collect the ticket. Thank her.", "", "谢谢"]
+        ["How many tickets for one person?", "", "一"],
+        ["How do you thank the attendant?", "", "谢谢"]
       ]
     },
     {
       "source":"S08", "room":"PUDONG  •  RAIL LINK", "objective":"Follow the Maglev signs to the terminal link", "x":565,
       "cards":[
         ["What are you holding?", "", "票"],
-        ["二！ The attendant holds up two fingers. Use èr for a label like a carriage number.", "二", "Which number did the attendant show you?"],
+        ["二！", "二", "Which number did the attendant show you?"],
         ["真快！", "快", "How is the train moving?"],
         ["A waiter comes down the aisle.", "service", ""]
       ]
@@ -157,7 +169,7 @@
       "source":"S09-metro", "room":"LONGYANG ROAD  •  LINE 2", "objective":"Transfer to Line 2 for East Nanjing Road", "x":264,
       "cards":[
         ["The Maglev ends here. Follow the green Line 2 signs.", "地铁", "What will you ride next?"],
-        ["You need a separate fare for Line 2. What do you buy?", "", "票"],
+        ["What do you buy for Line 2?", "", "票"],
         ["去饭店。", "饭店", "Where are you staying tonight?"]
       ]
     },
@@ -165,9 +177,9 @@
       "source":"S09-hotel", "room":"SHANGHAI  •  HOTEL", "objective":"Walk to the hotel entrance", "x":320,
       "exercises": {"0": {"kind": "match", "words": ["饭店", "票", "包"]}},
       "cards":[
-        ["The receptionist checks your reservation. What is the Mandarin word for hotel?", "", "饭店"],
-        ["The receptionist smiles. How do you greet her in Mandarin?", "", "你好"],
-        ["“Can I get you something to drink?” Ask the receptionist for water.", "", "水"]
+        ["Match the words you remember.", "", "饭店"],
+        ["How do you greet the receptionist?", "", "你好"],
+        ["Ask for water.", "", "水", "“Can I get you something to drink?”"]
       ]
     }
   ],

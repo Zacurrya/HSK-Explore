@@ -85,3 +85,17 @@ func checkpoint() -> int:
 func remember(source: String) -> void:
 	file.set_value("book","checkpoint",source)
 	save()
+
+# Keep authored word boundaries. Knowing 包 should never reveal part of 面包.
+func understood(tokens: Array) -> Dictionary:
+	var syllables := PackedStringArray()
+	var meanings := PackedStringArray()
+	var readings: Dictionary = preload("res://scripts/ui/pinyin_line.gd").SYLLABLES
+	for token in tokens:
+		if records.has(token) and words.has(token) and readings.has(token):
+			syllables.append_array(PackedStringArray(readings[token]))
+			meanings.append(words[token][1])
+		else:
+			for i in token.length():
+				syllables.append("_")
+	return {"line":"".join(tokens),"reading":" ".join(syllables),"meaning":" … ".join(meanings)}

@@ -69,3 +69,9 @@ The custom traveller has four matching raster atlases for the base body, clothin
 The menu displays the full 16:9 `art/backgrounds/shanghai_menu.png` behind the HSK Explore wordmark. The flight pans across `art/backgrounds/chapter_one.png`. The gameplay camera keeps a 16:9 frame, with a 640×360 layout at 3× for Full HD. The platform sprite starts at x=56 and its doors align with world x=286, 425 and 560. The 640×360 Maglev interior uses separate scenery, forward-facing seats, moving windows and seated characters. The forward taxi view uses its own windscreen mask for rain. The three cases in `art/props/rollers.png` share 22×32 frames across the carousel, player, bag picker and word cards.
 
 Pixelify Sans is distributed with its SIL Open Font License in `art/ui/fonts/`. The clock uses Pixelify Sans. Body text uses a subset of Noto Sans CJK SC Regular (Adobe, SIL OFL 1.1, see `art/ui/fonts/noto_ofl.txt`). The subset includes the GB 2312 Hanzi set, project text and pinyin. Check coverage when adding words.
+
+### Pudong arrivals
+
+The passport, terminal fixtures, rail panorama, character layers and cabin profile sprites are original raster art. The traveller sheets use four columns (front, left, back, right) and four stride rows. Each frame measures 64 × 96 pixels.
+
+The Hanzi face in `art/ui/fonts/fusion` is the Simplified Chinese 12px [Fusion Pixel Font](https://github.com/TakWolf/fusion-pixel-font), release 2026.11.10. The SIL Open Font License and upstream notices accompany the font.

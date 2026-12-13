@@ -1,4 +1,5 @@
 extends HBoxContainer
+const HANZI := preload("res://assets/art/ui/fonts/fusion/hanzi.otf")
 ## Keeps each romanised syllable centered above its character.
 const SYLLABLES := {
 	"浦东": ["pǔ", "dōng"],
@@ -104,11 +105,13 @@ func _init(hanzi: String, authored: String = "", hanzi_size := 24, pinyin_size :
 		if erhua and syllable=="nǎ":
 			syllable = "nǎr"
 		column.add_child(_glyph("" if syllable=="_" else syllable,pinyin_size,reading))
-		column.add_child(_glyph("哪儿" if erhua else hanzi[index],hanzi_size,ink))
+		column.add_child(_glyph("哪儿" if erhua else hanzi[index],hanzi_size,ink,true))
 
-func _glyph(value: String, font_size: int, color: Color) -> Label:
+func _glyph(value: String, font_size: int, color: Color, pixel := false) -> Label:
 	var label := Label.new()
 	label.text = value
+	if pixel:
+		label.add_theme_font_override("font",HANZI)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	label.add_theme_font_size_override("font_size",font_size)

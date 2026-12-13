@@ -33,7 +33,7 @@ func _init(word: String, pinyin: String, meaning: String) -> void:
 		if TERMINAL_ICONS.has(word):
 			region = Tiles.icon(TERMINAL_ICONS[word])
 			if word in ["热","冷"]:
-				region.region = Rect2(region.region.position+Vector2(4 if word=="热" else 11,15),Vector2(8,13))
+				region.region = Rect2(region.region.position+Vector2(8 if word=="热" else 21,27),Vector2(11,15))
 		else:
 			var picture: Array = PICTURES[word]
 			region = AtlasTexture.new()
