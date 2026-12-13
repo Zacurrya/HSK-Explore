@@ -529,7 +529,18 @@ func _lobby() -> void:
 	prop(20,613,211)
 
 func _guest_room() -> void:
-	draw_texture(preload("res://assets/art/backgrounds/hotel_guest.png"),Vector2.ZERO)
+	var room_art := preload("res://assets/art/backgrounds/hotel_guest.png")
+	draw_texture(room_art,Vector2.ZERO)
+	# Reuse the illuminated Bund skyline, cropping away the taxi interior.
+	var bund := preload("res://assets/art/backgrounds/bund_taxi_night.png")
+	var scale_to_source := bund.get_size()/Vector2(640,360)
+	draw_texture_rect_region(bund,Rect2(60,20,199,108),Rect2(Vector2(180,40)*scale_to_source,Vector2(320,174)*scale_to_source),Color(0.83,0.86,0.95))
+	# Restore the window mullions and foreground furniture from the room artwork.
+	for x in [60,82,120,157,195,232,258]:
+		draw_rect(Rect2(x,20,1,108),Color("#53647c"))
+	draw_rect(Rect2(60,60,199,3),Color("#263247"))
+	for region in [Rect2(85,96,17,3),Rect2(82,99,23,7),Rect2(79,106,29,9),Rect2(77,115,33,3),Rect2(91,118,5,10),Rect2(148,108,48,20)]:
+		draw_texture_rect_region(room_art,region,region)
 	_sign(8,178,"EXIT")
 	# The suitcase stays beside the bed after check-in.
 	if not picked:
