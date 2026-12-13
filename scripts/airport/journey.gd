@@ -1598,6 +1598,8 @@ func _settle_in() -> void:
 	_location_bar("HOTEL  •  YOUR ROOM")
 	_panel(Rect2(109,276,422,50))
 	_label("You set your bag down. The rain taps softly at the window.",Rect2(122,282,396,34),14)
+	if not book.file.get_value("book","first_night_complete",false):
+		_button("Answer ringing phone",Rect2(213,229,214,35),_night_phone,true)
 
 func _close_book() -> void:
 	review_active = false
@@ -1634,3 +1636,96 @@ func _book() -> void:
 func _turn(step: int) -> void:
 	page += step
 	_book()
+
+
+# Experimental continuation: use the same vocabulary book and first-attempt recall.
+func _night_phone() -> void:
+	current = {"source":"S10-hotel-phone"}
+	_note("ROOM SERVICE","你饿吗？你渴吗？ — Are you hungry? Are you thirsty?",_queue_vocab.bind(["你","饿","吗","渴"],0,_night_fridge_message))
+
+
+func _night_fridge_message() -> void:
+	_note("ROOM SERVICE","你的冰箱里有饮料。 — There are drinks in your fridge.",_queue_vocab.bind(["的","冰箱","里","有","饮料"],0,_night_have_recall))
+
+
+func _night_have_recall() -> void:
+	_recall("有","Recall: which word means 'to have'?",_night_possessive)
+
+
+func _night_possessive() -> void:
+	_clear()
+	_panel(Rect2(53,210,534,126))
+	_label("YOUR TURN",Rect2(65,215,510,20),12,MINT)
+	_label("Complete 'your fridge': 你 ___ 冰箱",Rect2(65,240,510,34),17)
+	_button("的",Rect2(120,282,175,38),_night_possessive_answer.bind(true))
+	_button("吗",Rect2(345,282,175,38),_night_possessive_answer.bind(false))
+
+
+func _night_possessive_answer(correct: bool) -> void:
+	book.grade("的",correct,current.source)
+	_note("THAT’S IT" if correct else "ONE MORE LOOK","你的冰箱 — your fridge. 的 connects the owner and the thing owned.",_night_fridge)
+
+
+func _night_fridge() -> void:
+	current = {"source":"S11-fridge"}
+	_note("MINIBAR","Inside the fridge are bottles of water, tea and an energy drink.",_queue_vocab.bind(["水","茶","能量饮料"],0,_night_drink_choice))
+
+
+func _night_drink_choice() -> void:
+	_recall("茶","Which drink is tea? Type the Chinese word.",_night_downstairs)
+
+
+func _night_downstairs() -> void:
+	_clear()
+	await fade.cross(_set_lobby)
+	current = {"source":"S12-canteen"}
+	_note("HOTEL CANTEEN","食堂关门了。 — The canteen is closed. The receptionist points towards a nearby convenience store.",_queue_vocab.bind(["食堂","关门","便利店"],0,_night_shop_walk))
+
+
+func _night_shop_walk() -> void:
+	_queue_vocab(["去"],0,_night_go_recall)
+
+
+func _night_go_recall() -> void:
+	_recall("去","Recall the word for 'to go'.",_night_shop_arrival)
+
+
+func _night_shop_arrival() -> void:
+	_clear()
+	await fade.cross(func():
+		art.room = "S09-hotel"
+		art.feet = Vector2(320,250)
+	)
+	current = {"source":"S13-convenience-store"}
+	_note("7-ELEVEN","The shop is still open. You spot bread and drinks on the shelves.",_queue_vocab.bind(["面包","吃","买","要"],0,_night_shop_order))
+
+
+func _night_shop_order() -> void:
+	_recall("买","You want to buy bread. Recall the verb 'buy'.",_night_shop_request)
+
+
+func _night_shop_request() -> void:
+	_recall("面包","The cashier waits. What is the Chinese word for bread?",_night_shop_price)
+
+
+func _night_shop_price() -> void:
+	_queue_vocab(["多少","钱","块","五"],0,_night_price_recall)
+
+
+func _night_price_recall() -> void:
+	_recall("多少","Recall the word for 'how much'.",_night_finish)
+
+
+func _night_finish() -> void:
+	_note("FIRST NIGHT COMPLETE","五块。 — Five yuan. You have bought your first snack in Shanghai.",_night_return)
+
+
+func _night_return() -> void:
+	_clear()
+	await fade.cross(func():
+		art.room = "hotel_room"
+		art.feet = Vector2(228,253)
+	)
+	book.file.set_value("book","first_night_complete",true)
+	book.save()
+	_note("HOTEL","Back in your room, you enjoy your snack. Tomorrow is another day.",_settle_in,"Return to room")
