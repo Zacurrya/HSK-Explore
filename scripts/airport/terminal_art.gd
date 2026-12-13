@@ -50,11 +50,15 @@ func airport() -> bool:
 	return not room.begins_with("S09") and room not in ["maglev_cabin","maglev_link","maglev_platform","hotel_lobby","hotel_room","hotel_corridor","convenience_store"]
 
 func limit() -> float:
+	if room=="S09-night-street":
+		return 1898
 	if room=="hotel_corridor":
 		return 1066
 	return ROOMS.size()*640-22 if airport() else 618
 
 func scroll() -> float:
+	if room=="S09-night-street":
+		return clampf(roundf(feet.x)-275,0,1280)
 	if room=="hotel_corridor":
 		return clampf(roundf(feet.x)-275,0,448)
 	if room=="S05":
@@ -165,6 +169,14 @@ func _draw() -> void:
 			_cabin()
 		elif room=="S09-curb":
 			RainyArrival.station(self)
+		elif room=="S09-night-street":
+			for i in range(3):
+				draw_set_transform(Vector2(i*640-offset,0))
+				RainyArrival.courtyard(self,i==0)
+				RainyArrival.trees(self,feet.y,false)
+			draw_set_transform(Vector2(-offset,0))
+			_sign(1680,145,"7-ELEVEN")
+			draw_rect(Rect2(1700,169,80,48),Color("#40586b"))
 		elif room=="S09-hotel":
 			RainyArrival.courtyard(self)
 			RainyArrival.trees(self,feet.y,false)
@@ -200,6 +212,13 @@ func _draw() -> void:
 	if in_hall and feet.y<=273:
 		traffic.rail(self)
 		traffic.draw_side(self)
+	if room=="S09-night-street":
+		for i in range(3):
+			draw_set_transform(Vector2(i*640-offset,0))
+			RainyArrival.trees(self,feet.y,true)
+		draw_set_transform(Vector2.ZERO)
+		RainyArrival.rain(self,elapsed)
+		draw_set_transform(Vector2(-offset,0))
 	if room=="S09-hotel":
 		RainyArrival.trees(self,feet.y,true)
 		if hotel_cab_start >= 0.0:
@@ -498,6 +517,7 @@ func _lobby() -> void:
 			draw_rect(Rect2(x+slat,10,3,126),Color("#93634f"))
 			draw_rect(Rect2(x+slat+3,10,1,126),Color("#bd8967"))
 		draw_rect(Rect2(x,132,164,5),Color("#302d38"))
+	_sign(280,306,"EXIT")
 	_lobby_furniture(36)
 	_lobby_furniture(476)
 	draw_string(TEXT,Vector2(231,46),"前台  /  RECEPTION",HORIZONTAL_ALIGNMENT_CENTER,178,14,GOLD)
@@ -508,6 +528,7 @@ func _lobby() -> void:
 
 func _guest_room() -> void:
 	draw_texture(preload("res://assets/art/backgrounds/hotel_guest.png"),Vector2.ZERO)
+	_sign(8,178,"EXIT")
 	# The suitcase stays beside the bed after check-in.
 	if not picked:
 		prop(19,252,250)
@@ -634,6 +655,7 @@ func _hotel_corridor() -> void:
 		draw_rect(Rect2(lamp_x+1,111,6,13),Color("#d5a56d"))
 		draw_rect(Rect2(lamp_x+2,112,4,10),Color("#ffe3a0"))
 		draw_rect(Rect2(lamp_x+1,124,6,2),Color("#b38760"))
+	_sign(8,188,"LIFT")
 	var time := maxf(0.0,elapsed-corridor_start)
 	var npc_x := -35.0+time*65.0
 	if npc_x<1120:
