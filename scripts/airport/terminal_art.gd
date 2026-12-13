@@ -34,7 +34,7 @@ var ticket_lift := 0.0
 var descending := false
 
 func vertical_scroll() -> float:
-	return clampf(roundf(feet.y)-222,0,256) if room=="S03" else 0.0
+	return clampf(roundf(feet.y)-222,0,256) if room=="S03" else (clampf(roundf(feet.y)-222,0,360) if room=="S05" else 0.0)
 
 static func zone(source: String) -> int:
 	match source:
@@ -52,6 +52,8 @@ func limit() -> float:
 	return ROOMS.size()*640-22 if airport() else 618
 
 func scroll() -> float:
+	if room=="S05":
+		return 2560
 	if room=="S03":
 		return 1920
 	if room=="S02" or (room=="S02-water" and feet.x<640):
@@ -129,6 +131,9 @@ func _draw() -> void:
 	if room=="S03":
 		draw_set_transform(Vector2(0,-vertical_scroll()))
 		_immigration()
+	elif room=="S05":
+		draw_set_transform(Vector2(0,-vertical_scroll()))
+		_baggage_hall()
 	elif airport():
 		var first := int(offset/640)
 		for i in range(first,mini(ceili((offset+640)/640.0),ROOMS.size())):
@@ -338,6 +343,30 @@ func _terminal(section: String) -> void:
 			prop(24,486,176)
 			person(3,0,363,200)
 			person(3,3,144,195,30)
+
+# Existing raster carousel and luggage art, repeated in a walkable six-belt hall.
+func _baggage_hall() -> void:
+	for y in range(0,736,32):
+		for x in range(0,640,32):
+			Tiles.paint(self,0,Vector2(x,y))
+	draw_rect(Rect2(0,0,640,35),NIGHT)
+	_sign(18,8,"行李提取 / BAGGAGE RECLAIM")
+	_sign(400,8,"航班 / FLIGHT     转盘 / BELT")
+	for i in range(6):
+		var center := Vector2(160+320*(i%2),105+180*int(i/2))
+		draw_texture_rect(Tiles.CAROUSEL,Rect2(center-Vector2(126,42),Vector2(252,84)),false)
+		_sign(int(center.x)-28,int(center.y)-65,"BELT "+str(i+1))
+		for j in range(3):
+			if i==2 and j==2 and picked:
+				continue
+			var phase := fposmod(elapsed*.6+j*TAU/3+i,TAU)
+			prop(17+((j if i==2 else j+i)%3),center.x+105*cos(phase),center.y+25*sin(phase))
+		person(1,i%4,center.x+104,center.y+69,32)
+		if i==2:
+			person(3,2,center.x-95,center.y+68)
+	_sign(25,603,"问讯处 / INFORMATION  ←")
+	_sign(400,603,"出口 / EXIT  →")
+	_sign(224,655,"NEW YORK   •   BELT 3")
 
 func _sign(x: int,y: int,message: String, size := 10) -> void:
 	var font := TEXT
