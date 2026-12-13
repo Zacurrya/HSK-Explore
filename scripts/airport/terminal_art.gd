@@ -451,6 +451,9 @@ func _lobby() -> void:
 
 func _guest_room() -> void:
 	draw_texture(preload("res://assets/art/backgrounds/hotel_guest.png"),Vector2.ZERO)
+	# The suitcase stays beside the bed after check-in.
+	if not picked:
+		prop(19,252,250)
 	var shake := roundf(sin(elapsed*65.0)*2.0) if phone_ringing else 0.0
 	draw_texture(PHONE,Vector2(155+shake,174))
 	if phone_ringing and fmod(elapsed,0.6)<0.4:
