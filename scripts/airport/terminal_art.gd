@@ -138,6 +138,8 @@ func _draw() -> void:
 			_terminal_link()
 		elif room=="hotel_room":
 			_guest_room()
+		elif room=="convenience_store":
+			_convenience_store()
 		elif room=="hotel_lobby":
 			_lobby()
 		elif room=="maglev_cabin":
@@ -516,3 +518,19 @@ func _ticket() -> void:
 		draw_string(TEXT,Vector2(205,top+47),"浦东机场  →  龙阳路",HORIZONTAL_ALIGNMENT_LEFT,-1,14,NIGHT)
 		draw_string(TEXT,Vector2(205,top+66),"PVG  →  LONGYANG ROAD",HORIZONTAL_ALIGNMENT_LEFT,-1,11,NIGHT)
 		draw_string(TEXT,Vector2(371,top+57),"二号车厢",HORIZONTAL_ALIGNMENT_CENTER,72,16,NIGHT)
+
+
+# Reuse native floor tiles and existing raster fixtures for the shop prototype.
+func _convenience_store() -> void:
+	for x in range(0,640,32):
+		Tiles.paint(self,7,Vector2(x,32))
+	for x in range(0,640,32):
+		Tiles.paint(self,0,Vector2(x,128))
+	draw_texture(preload("res://assets/art/props/hotel_counter.png"),Vector2(214,88))
+	person(3,1,320,127)
+	for x in [40,120,464,544]:
+		prop(11,x,190)
+		prop(12,x,240)
+	for x in [72,568]:
+		prop(20,x,125)
+	draw_string(TEXT,Vector2(210,30),"7-ELEVEN",HORIZONTAL_ALIGNMENT_CENTER,220,18,GOLD)
