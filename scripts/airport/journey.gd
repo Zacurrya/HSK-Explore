@@ -1644,11 +1644,11 @@ func _turn(step: int) -> void:
 # Experimental continuation: use the same vocabulary book and first-attempt recall.
 func _night_phone() -> void:
 	current = {"source":"S10-hotel-phone"}
-	_note("ROOM SERVICE","你饿吗？你渴吗？ — Are you hungry? Are you thirsty?",_queue_vocab.bind(["你","饿","吗","渴"],0,_night_fridge_message))
+	_night_dialogue("ROOM SERVICE","你饿吗？你渴吗？","nǐ è ma _ nǐ kě ma _",["你","饿","吗","渴"],_night_fridge_message)
 
 
 func _night_fridge_message() -> void:
-	_note("ROOM SERVICE","你的冰箱里有饮料。 — There are drinks in your fridge.",_queue_vocab.bind(["的","冰箱","里","有","饮料"],0,_night_have_recall))
+	_night_dialogue("ROOM SERVICE","你的冰箱里有饮料。","nǐ de bīng xiāng lǐ yǒu yǐn liào _",["你","的","冰箱","里","有","饮料"],_night_have_recall)
 
 
 func _night_have_recall() -> void:
@@ -1671,7 +1671,7 @@ func _night_possessive_answer(correct: bool) -> void:
 
 func _night_fridge() -> void:
 	current = {"source":"S11-fridge"}
-	_note("MINIBAR","Inside the fridge are bottles of water, tea and an energy drink.",_queue_vocab.bind(["水","茶","能量饮料"],0,_night_drink_choice))
+	_note("MINIBAR","You open the fridge and examine the bottles inside.",_queue_vocab.bind(["水","茶","能量饮料"],0,_night_drink_choice))
 
 
 func _night_drink_choice() -> void:
@@ -1682,7 +1682,11 @@ func _night_downstairs() -> void:
 	_clear()
 	await fade.cross(_set_lobby)
 	current = {"source":"S12-canteen"}
-	_note("HOTEL CANTEEN","食堂关门了。 — The canteen is closed. The receptionist points towards a nearby convenience store.",_queue_vocab.bind(["食堂","关门","便利店"],0,_night_shop_walk))
+	_night_dialogue("RECEPTIONIST","食堂关门了。","shí táng guān mén le _",["食堂","关门","了"],_night_shop_direction)
+
+
+func _night_shop_direction() -> void:
+	_night_dialogue("RECEPTIONIST","便利店","biàn lì diàn",["便利店"],_night_shop_walk)
 
 
 func _night_shop_walk() -> void:
@@ -1700,7 +1704,7 @@ func _night_shop_arrival() -> void:
 		art.feet = Vector2(320,250)
 	)
 	current = {"source":"S13-convenience-store"}
-	_note("7-ELEVEN","The shop is still open. You spot bread and drinks on the shelves.",_queue_vocab.bind(["面包","吃","买","要"],0,_night_shop_order))
+	_note("7-ELEVEN","The shop is still open. You examine the shelves.",_queue_vocab.bind(["面包","吃","买","要"],0,_night_shop_order))
 
 
 func _night_shop_order() -> void:
@@ -1720,7 +1724,7 @@ func _night_price_recall() -> void:
 
 
 func _night_finish() -> void:
-	_note("FIRST NIGHT COMPLETE","五块。 — Five yuan. You have bought your first snack in Shanghai.",_night_return)
+	_night_dialogue("CASHIER","五块。","wǔ kuài _",["五","块"],_night_return)
 
 
 func _night_return() -> void:
@@ -1757,3 +1761,20 @@ func _airport_departure_done() -> void:
 		stop += 1
 		_enter()
 	,0.45)
+
+
+# Untranslated dialogue, then standalone cards, then the same sentence again.
+func _night_dialogue(speaker: String, sentence: String, reading: String, words: Array, next: Callable, reviewed := false) -> void:
+	_clear()
+	_panel(Rect2(53,211,534,126))
+	_label(speaker,Rect2(65,217,510,20),12,MINT)
+	_ruby(sentence,Rect2(65,241,510,45),19,12,reading)
+	var unseen := false
+	for word in words:
+		if not book.records.has(word):
+			unseen = true
+			break
+	if unseen and not reviewed:
+		_button("Learn words",Rect2(394,299,174,30),_queue_vocab.bind(words,0,_night_dialogue.bind(speaker,sentence,reading,words,next,true)),true)
+	else:
+		_button("Continue",Rect2(394,299,174,30),next,true)
