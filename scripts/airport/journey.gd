@@ -1050,7 +1050,12 @@ func _question(after_action := false) -> void:
 			_button("Learn word",Rect2(386,294,148,30),_teach.bind(line[1],line[2]),true)
 
 func _mandatory_pattern(pattern: Dictionary, word: String, prompt: String) -> void:
-	_note(pattern.literal,pattern.rule,_teach.bind(word,prompt),"Continue")
+	_clear()
+	_panel(Rect2(53,169,534,168))
+	_ruby("真快！",Rect2(65,178,510,48),24,13,pattern.reading)
+	_label("So fast!",Rect2(65,229,510,23),14)
+	_label("Put 真 (zhēn) before an adjective to express emphasis or surprise.",Rect2(75,255,490,40),13)
+	_button("Continue",Rect2(386,301,148,28),_teach.bind(word,prompt),true)
 
 func _pattern_note(pattern: Dictionary) -> void:
 	_note(pattern.literal,pattern.rule,_question.bind(true),"Back")
