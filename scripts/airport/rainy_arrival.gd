@@ -77,3 +77,26 @@ static func trees(canvas: Node2D, feet_y: float, foreground: bool) -> void:
 		canvas.draw_texture_rect_region(CITY,Rect2(tree.x-34,tree.y-66,68,67),Rect2(352,672,352,320))
 		canvas.draw_rect(Rect2(tree.x-11,tree.y-10,22,12),Color("#3c4c61"))
 		canvas.draw_rect(Rect2(tree.x-13,tree.y-12,26,3),Color("#87969c"))
+
+static func station(canvas: Node2D) -> void:
+	for col in 20:
+		for row in range(5,12):
+			var tile := (0 if row>=9 else 2)+(col+row)%2
+			canvas.draw_texture_rect_region(TILES,Rect2(col*32,row*32,32,32),Rect2(tile*32,0,32,32))
+	canvas.draw_texture(preload("res://assets/art/backgrounds/nanjing_exit.png"),Vector2.ZERO)
+	var font := preload("res://assets/art/ui/fonts/noto_sc.otf")
+	canvas.draw_string(font,Vector2(47,62),"2",HORIZONTAL_ALIGNMENT_LEFT,-1,21,Color.WHITE)
+	canvas.draw_string(font,Vector2(84,59),"南京东路   East Nanjing Road",HORIZONTAL_ALIGNMENT_LEFT,-1,13,Color.WHITE)
+	for x in range(0,640,32):
+		canvas.draw_rect(Rect2(x,285,31,3),Color("#82909f"))
+		if x%96==0:
+			canvas.draw_rect(Rect2(x,337,40,2),Color("#ba9360"))
+	for i in 115:
+		var x := [120,330,468,586][i%4] as int
+		canvas.draw_rect(Rect2(x+i*13%39,195+i*29%159,4+i%17,1),Color("#ffb77143") if i%4 else Color("#8fec9543"))
+
+static func cab(canvas: Node2D, seconds: float) -> void:
+	var x := roundf(lerpf(-170,367,smoothstep(1.65,4.1,seconds)))
+	canvas.draw_texture(preload("res://assets/art/vehicles/shanghai_cab.png"),Vector2(x,244))
+	var font := preload("res://assets/art/ui/fonts/noto_sc.otf")
+	canvas.draw_string(font,Vector2(x+69,256),"TAXI",HORIZONTAL_ALIGNMENT_LEFT,-1,6,Color("#213449"))

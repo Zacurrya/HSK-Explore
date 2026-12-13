@@ -199,14 +199,28 @@ func _run() -> void:
 					game._process(1.0/60)
 				_key(KEY_E)
 				_press("Get off at East Nanjing Road")
-				_press("Take the taxi")
+				await create_timer(.55).timeout
+				assert(game.art.room=="S09-exit" and not game.art.taxi_ride)
+				game.destination = Vector2(548,234)
+				for frame in 200:
+					game._process(1.0/60)
+				_key(KEY_E)
+				await create_timer(.55).timeout
+				assert(game.art.room=="S09-curb" and game.rain_audio.playing)
+				assert(game.art.cab_time<1.65 and not game._near())
+				game.destination = Vector2(445,252)
+				for frame in 270:
+					game._process(1.0/60)
+				assert(game._near())
+				_key(KEY_E)
+				await create_timer(.55).timeout
 				assert(game.art.taxi_ride and game.rain_audio.playing)
 				await create_timer(5.1).timeout
 				_press("Look ahead")
 				assert(game.art.residential)
 				_press("Show meanings")
 				_press("Where are you from?")
-				_press("Tell him where you’re from")
+				_press("Continue")
 				assert(game.answer=="名字" and root.gui_get_focus_owner() is LineEdit)
 				game._typed("mingzi")
 				assert(game.book.records["名字"].places.has("S09-taxi"))

@@ -13,6 +13,8 @@ const PORTAL := preload("res://assets/art/props/terminal_portal.png")
 const SEAT := preload("res://assets/art/props/rail_seat.png")
 const RAIL_VIEW := preload("res://assets/art/backgrounds/rail_window.png")
 const GOLD := Color("#ffd37e")
+const LineTwo := preload("res://scripts/airport/line_two.gd")
+var cab_time := 0.0
 var room := ""
 var feet := Vector2(52, 250)
 var face := 0
@@ -112,6 +114,8 @@ func _draw() -> void:
 			_lobby()
 		elif room=="maglev_cabin":
 			_cabin()
+		elif room=="S09-curb":
+			RainyArrival.station(self)
 		elif room=="S09-hotel":
 			RainyArrival.courtyard(self)
 			RainyArrival.trees(self,feet.y,false)
@@ -140,6 +144,9 @@ func _draw() -> void:
 			traffic.rail(self)
 	if room=="S09-hotel":
 		RainyArrival.trees(self,feet.y,true)
+		RainyArrival.rain(self,elapsed)
+	if room=="S09-curb":
+		RainyArrival.cab(self,cab_time)
 		RainyArrival.rain(self,elapsed)
 	if marker > 0 and absf(marker-feet.x) < 470:
 		var point := Vector2(marker,marker_y-58)
@@ -194,13 +201,26 @@ func _portal(x: int, label: String) -> void:
 	draw_string(TEXT,Vector2(x-54,50),label,HORIZONTAL_ALIGNMENT_CENTER,108,11,GOLD)
 
 func _terminal(section: String) -> void:
-	var metro := section == "S09-metro"
+	var metro := section in ["S09-metro","S09-exit"]
 	if section=="corridor":
 		draw_texture(preload("res://assets/art/backgrounds/transfer_corridor.png"),Vector2.ZERO)
 		_sign(50,41,"入境  /  IMMIGRATION    →")
 		_sign(430,41,"饮水  /  WATER    →")
 		return
 	_bay({"S02":0,"S02-water":4,"S03":1,"S05":2,"S07":3}.get(section,5))
+	if metro:
+		var exiting := section=="S09-exit"
+		LineTwo.paint(self,Vector2(208,31),LineTwo.END if exiting else LineTwo.START)
+		prop(9,111,183)
+		prop(20,37,181)
+		prop(13,264,201)
+		person(3,0,363,200)
+		if exiting:
+			_portal(548,"出口   /   EXIT")
+		else:
+			prop(16,548,183)
+			_sign(482,42,"2  /  WESTBOUND")
+		return
 	match section:
 		"S02":
 			_sign(21,39,"到达  /  ARRIVALS")
@@ -255,14 +275,11 @@ func _terminal(section: String) -> void:
 			prop(20,120,174)
 			prop(9,71,208)
 		_:
-			_sign(224,45,"2  /  EAST NANJING ROAD" if metro else "磁浮  /  MAGLEV")
+			_sign(224,45,"磁浮  /  MAGLEV")
 			prop(9,100,181)
 			prop(20,30,183)
-			prop(13,264 if metro else 445,182)
-			if metro:
-				prop(16,548,183)
-			else:
-				_portal(548,"磁浮  /  MAGLEV")
+			prop(13,445,182)
+			_portal(548,"磁浮  /  MAGLEV")
 			prop(24,486,176)
 			person(3,0,363,200)
 			person(3,3,144,195,30)

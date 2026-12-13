@@ -467,6 +467,8 @@ func _menu() -> void:
 	get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn")
 
 func _near() -> bool:
+	if art.room=="S09-curb":
+		return art.cab_time>=4.1 and art.feet.distance_to(Vector2(current.x,252))<53
 	if current.source=="S03":
 		return absf(art.feet.x-current.x)<30 and absf(art.feet.y-271)<15
 	if current.source == "S08" and maglev_phase == MaglevPhase.DOORS:
@@ -516,6 +518,14 @@ func _process(delta: float) -> void:
 		return
 	if not walking:
 		return
+	if art.room=="S09-curb":
+		art.cab_time += delta
+		if art.cab_time>=4.1:
+			art.marker = current.x
+			art.marker_y = 298
+			ui.get_node("Objective").text = "Get in the taxi"
+		else:
+			art.marker = 0
 	var direction := Input.get_vector("ui_left","ui_right","ui_up","ui_down")
 	var stick := Vector2(Input.get_joy_axis(0,JOY_AXIS_LEFT_X),Input.get_joy_axis(0,JOY_AXIS_LEFT_Y))
 	if stick.length()>0.25:
@@ -540,6 +550,8 @@ func _process(delta: float) -> void:
 		if Rect2(704,210,1024,64).has_point(art.feet):
 			velocity.x += 76
 	var next := (art.feet + velocity*delta).clamp(Vector2(22,(145 if in_lobby else 185) if current.source=="S09-hotel" else 213),Vector2(art.limit(),313))
+	if art.room=="S09-curb":
+		next.y = minf(next.y,276)
 	next = art.traffic.resolve(art.feet,next,current.source=="S03")
 	if art.airport():
 		if current.source=="S02":
@@ -595,7 +607,13 @@ func _interact() -> void:
 	if _near():
 		art.face = 2
 		Sound.play("gate" if current.source in ["S06-exit","S08","S09-metro"] else "page")
-		if at_platform:
+		if art.room=="S09-exit":
+			_clear()
+			fade.cross(_outside)
+		elif art.room=="S09-curb":
+			_clear()
+			fade.cross(_take_taxi)
+		elif at_platform:
 			_board_metro()
 		elif current.source == "S08":
 			_maglev_interact()
@@ -666,7 +684,7 @@ func _question(after_action := false) -> void:
 			_panel(Rect2(88,211,464,125))
 			_ruby(line[0],Rect2(99,218,442,42),19,12,pattern.reading)
 			_label(pattern.meaning,Rect2(99,262,442,25),14)
-			_button("Word order",Rect2(104,294,115,30),_pattern_note.bind(pattern))
+			_button("Grammar",Rect2(104,294,115,30),_pattern_note.bind(pattern))
 		else:
 			_panel(Rect2(53,241,534,96))
 			_label(line[0],Rect2(65,246,510,48),14)
@@ -683,7 +701,7 @@ func _pattern_note(pattern: Dictionary) -> void:
 	_button("Back",Rect2(443,296,90,29),_question.bind(true),true)
 
 func _literal(value: String, y: int) -> void:
-	_label("Word order    " + value,Rect2(65,y,510,21),12,MINT)
+	_label(value,Rect2(65,y,510,21),12,MINT)
 
 func _particle(word: String) -> void:
 	_clear()
@@ -1213,15 +1231,34 @@ func _say_two() -> void:
 
 func _board_metro() -> void:
 	_clear()
-	_frame("LINE 2    /    WESTBOUND", "Longyang Road  →  Century Park  →  Shanghai Science and Technology Museum  →  Century Avenue")
-	_label("Dongchang Road  →  Lujiazui  →  East Nanjing Road",Rect2(54,242,532,40),14,GOLD)
-	_button("Get off at East Nanjing Road",Rect2(156,289,328,40),_arrive,true)
+	_panel(Rect2(128,82,384,253))
+	_label("2   /   WESTBOUND     ·     6 STOPS",Rect2(139,89,362,23),12,MINT)
+	_label(Art.LineTwo.itinerary(),Rect2(138,115,364,166),12)
+	_button("Get off at East Nanjing Road",Rect2(186,291,268,32),_arrive,true)
 
 func _arrive() -> void:
 	at_platform = false
 	_clear()
-	_frame("EAST NANJING ROAD", "Rain pours outside the station. A taxi pulls up at the curb.")
-	_button("Take the taxi",Rect2(218,285,204,36),_take_taxi,true)
+	fade.cross(_station_exit)
+
+func _station_exit() -> void:
+	art.room = "S09-exit"
+	art.feet = Vector2(120,234)
+	current.room = "EAST NANJING ROAD"
+	current.objective = "Walk to the station exit"
+	current.x = 548
+	_hud()
+
+func _outside() -> void:
+	art.room = "S09-curb"
+	art.feet = Vector2(162,220)
+	art.face = 0
+	art.cab_time = 0.0
+	current.objective = "Wait for a taxi by the curb"
+	current.x = 445
+	_start_rain()
+	_hud()
+	art.marker = 0
 
 func _take_taxi() -> void:
 	_clear()
@@ -1268,7 +1305,7 @@ func _taxi_answer(correct: bool) -> void:
 	_frame("TAXI DRIVER",("That’s right. " if correct else "Nǎ guó means “which country”. ") + line[2])
 	_literal(book.route.taxi.literal,231)
 	_ruby(line[0],Rect2(66,251,508,36),16,10,line[1])
-	_button("Tell him where you’re from",Rect2(174,287,292,36),_taxi_name,true)
+	_button("Continue",Rect2(256,287,128,33),_taxi_name,true)
 
 func _taxi_name() -> void:
 	var line: Array = book.route.taxi.name
