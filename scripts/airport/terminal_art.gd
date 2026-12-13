@@ -3,7 +3,7 @@ extends Node2D
 const RainyArrival := preload("res://scripts/airport/rainy_arrival.gd")
 const PEOPLE := preload("res://assets/art/characters/pudong_people.png")
 const Tiles := preload("res://scripts/airport/terminal_tiles.gd")
-const WINDOW := preload("res://assets/art/backgrounds/pudong_window_sunset.png")
+const WINDOW := preload("res://assets/art/backgrounds/pudong_window_night.png")
 const TRAIN := preload("res://assets/art/backgrounds/shanghai_maglev_night.png")
 const CITY := preload("res://assets/art/backgrounds/shanghai_city.png")
 const NIGHT := Color("#18243d")
@@ -15,18 +15,17 @@ var avatar := 0
 var traveller: Texture2D
 var step_time := 0.0
 const CARRIAGE_DOORS := [286,425,560]
-const ROOMS := ["S02","S03","S05","S07","S08"]
+const ROOMS := ["S02","S03","S05","S07"]
 
 static func zone(source: String) -> int:
 	match source:
 		"S03","S04": return 1
 		"S05","S06","S06-exit": return 2
-		"S07": return 3
-		"S08": return 4
+		"S07","S08": return 3
 	return 0
 
 func airport() -> bool:
-	return not room.begins_with("S09") and room not in ["maglev_cabin","hotel_lobby","hotel_room"]
+	return not room.begins_with("S09") and room not in ["maglev_cabin","maglev_link","maglev_platform","hotel_lobby","hotel_room"]
 
 func limit() -> float:
 	return ROOMS.size()*640-22 if airport() else 618
@@ -77,13 +76,14 @@ func _draw() -> void:
 		for i in range(first,mini(first+2,ROOMS.size())):
 			draw_set_transform(Vector2(i*640-offset,0))
 			_floor()
-			if ROOMS[i]=="S08":
-				_platform()
-			else:
-				_terminal(ROOMS[i])
+			_terminal(ROOMS[i])
 	else:
 		_floor()
-		if room=="hotel_room":
+		if room=="maglev_platform":
+			_platform()
+		elif room=="maglev_link":
+			_terminal_link()
+		elif room=="hotel_room":
 			_guest_room()
 		elif room=="hotel_lobby":
 			_lobby()
@@ -197,7 +197,7 @@ func _terminal(section: String) -> void:
 			prop(9,100,167)
 			prop(22,184,121)
 			prop(13,264 if metro else 445,182)
-			prop(16,548,176)
+			prop(16 if metro else 15,548,185)
 			prop(24,512,178)
 			person(3,0,363,200)
 			person(3,3,144,195,30)
@@ -209,20 +209,33 @@ func _sign(x: int,y: int,message: String) -> void:
 	draw_rect(Rect2(x,y,width,1),Color("#74859b"))
 	draw_string(font,Vector2(x+9,y+13),message,HORIZONTAL_ALIGNMENT_LEFT,-1,10,GOLD)
 
+func _terminal_link() -> void:
+	draw_rect(Rect2(0,25,640,105),NIGHT)
+	for x in range(0,640,128):
+		Tiles.paint(self,6,Vector2(x,32))
+	for x in [10,176,339,507]:
+		Tiles.paint(self,8,Vector2(x,32))
+	_sign(34,49,"1号航站楼  /  TERMINAL 1")
+	_sign(232,49,"磁浮  /  MAGLEV STATION")
+	_sign(464,49,"2号航站楼  /  TERMINAL 2")
+	_sign(496,106,"2F  /  PLATFORM")
+	prop(15,546,190)
+	prop(9,219,174)
+	prop(20,425,174)
+
 func _platform() -> void:
 	draw_rect(Rect2(0,28,640,165),NIGHT)
-	draw_rect(Rect2(216,54,424,128),Color("#bac5d1"))
-	draw_rect(Rect2(216,163,424,12),Color("#366986"))
-	draw_rect(Rect2(216,175,424,7),GOLD)
+	for x in range(0,640,32):
+		Tiles.paint(self,7,Vector2(x,38))
+	draw_texture(preload("res://assets/art/vehicles/maglev_platform.png"),Vector2(219,62))
 	for index in CARRIAGE_DOORS.size():
 		var x: int = CARRIAGE_DOORS[index]
-		draw_rect(Rect2(x-24,84,48,92),NIGHT)
-		draw_rect(Rect2(x-20,89,19,77),Color("#657997"))
-		draw_rect(Rect2(x+1,89,19,77),Color("#657997"))
-		draw_rect(Rect2(x-17,96,13,34),Color("#365579"))
-		draw_rect(Rect2(x+4,96,13,34),Color("#365579"))
-		draw_string(ThemeDB.fallback_font,Vector2(x-12,77),["一","二","三"][index],HORIZONTAL_ALIGNMENT_CENTER,24,18,NIGHT)
-	draw_rect(Rect2(0,194,640,4),GOLD)
+		_sign(x-15,62,["一","二","三"][index])
+	_sign(18,44,"2F  /  LONGYANG ROAD")
+	draw_rect(Rect2(216,194,424,4),GOLD)
+	for x in range(224,640,32):
+		draw_rect(Rect2(x,194,2,3),Color("#6b5363"))
+	prop(22,83,137)
 	person(3,1,170,211)
 
 func _cabin() -> void:
@@ -263,7 +276,6 @@ func _train() -> void:
 	for i in range(2):
 		draw_rect(Rect2(fposmod(ride*-1100+i*650,1300)-45,0,23,360),Color("#101630bf"))
 	draw_rect(Rect2(20,24,185,52),NIGHT)
-	draw_string(ThemeDB.fallback_font,Vector2(32,45),"PVG   →   LONGYANG RD",HORIZONTAL_ALIGNMENT_LEFT,-1,12,GOLD)
 	draw_string(ThemeDB.fallback_font,Vector2(32,67),"%03d km/h" % int(300*smoothstep(0,4,ride)),HORIZONTAL_ALIGNMENT_LEFT,-1,17)
 
 func _lobby() -> void:

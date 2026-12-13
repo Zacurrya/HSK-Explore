@@ -122,6 +122,13 @@ func _run() -> void:
 			for frame in 120:
 				game._process(1.0/60)
 			_key(KEY_E)
+		if index==8:
+			assert(game.art.room=="maglev_link")
+			game.art.feet = Vector2(546,231)
+			_key(KEY_E)
+			assert(game.art.room=="maglev_platform")
+			game.art.feet = Vector2(96,231)
+			_key(KEY_E)
 		assert(not game.walking)
 		if index==4:
 			_press("")
@@ -150,7 +157,7 @@ func _run() -> void:
 					_press("Hear again")
 					assert(game.attendant_voice.playing)
 				else:
-					var platform_x := 4*640
+					var platform_x := 0
 					game.art.feet = Vector2(platform_x+286,231)
 					_key(KEY_E)
 					_press("Back to platform")
@@ -175,10 +182,10 @@ func _run() -> void:
 					await process_frame
 					var next := _find_button(game.ui,"Try it")
 					assert(next.get_global_rect().end.y <= root.get_visible_rect().end.y)
-					_press("Play pronunciation")
 					var candidates = game.ui.find_children("*","AudioStreamPlayer",true,false)
 					assert(candidates.size()==1 and candidates[0].playing)
 					assert(candidates[0].stream.resource_path.ends_with("_male.wav"))
+					_press("Play pronunciation")
 				_press("Try it")
 			var exercise: Dictionary = game.current.get("exercises",{}).get(str(game.card),{})
 			match exercise.get("kind",""):

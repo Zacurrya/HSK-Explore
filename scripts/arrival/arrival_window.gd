@@ -2,7 +2,7 @@ extends Node2D
 ## A quiet window-side arrival moment. The captain's announcement provides context;
 ## the vocabulary card highlights useful words without making the pilot a teacher.
 
-const WINDOW_VIEW := "res://assets/art/backgrounds/pudong_window_sunset.png"
+const WINDOW_VIEW := "res://assets/art/backgrounds/pudong_window_night.png"
 const ARRIVAL_MUSIC := "res://assets/audio/music/music_arrival_loop.wav"
 const NEXT_SCENE := "res://scenes/airport/journey.tscn"
 
@@ -29,7 +29,7 @@ const LESSON_PAGES := [
 	},
 	{
 		"speaker": "CAPTAIN'S ANNOUNCEMENT",
-		"english": "The sun is setting over Shanghai. Take a look out your window.",
+		"english": "Look out your window at the lights of Shanghai.",
 		"pinyin": "Shànghǎi",
 		"hanzi": "上海",
 		"explanation": "Shanghai"
@@ -66,14 +66,13 @@ func _ready() -> void:
 	hud.layer = 2
 	add_child(hud)
 
-	var window_caption := Label.new()
-	window_caption.text = "PUDONG     /     ARRIVALS"
-	window_caption.position = Vector2(18, 14)
-	window_caption.add_theme_font_size_override("font_size", 11)
-	window_caption.add_theme_color_override("font_color", Color("#fff2d3"))
-	window_caption.add_theme_color_override("font_outline_color", Color("#172235"))
-	window_caption.add_theme_constant_override("outline_size", 3)
-	hud.add_child(window_caption)
+	var caption := preload("res://scripts/ui/location_caption.gd").new("Pudong Airport")
+	hud.add_child(caption)
+	caption.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
+	caption.offset_left = -250
+	caption.offset_right = -13
+	caption.offset_top = -26
+	caption.offset_bottom = -5
 
 	card = PanelContainer.new()
 	card.add_theme_stylebox_override("panel", _panel_style())
@@ -143,7 +142,7 @@ func _position_card() -> void:
 	var viewport_size := get_viewport_rect().size
 	var width := minf(264.0 if vocabulary else 560.0,viewport_size.x-24.0)
 	card.size = Vector2(width,0)
-	card.position = Vector2(floorf((viewport_size.x-width)/2),viewport_size.y-card.size.y-12)
+	card.position = Vector2(floorf((viewport_size.x-width)/2),viewport_size.y-card.size.y-29)
 
 
 

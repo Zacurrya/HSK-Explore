@@ -16,9 +16,9 @@ Use descriptive lowercase names with underscores. Keep the original source art a
 ## Current assets
 
 - `art/backgrounds/shanghai_skyline_pixel_art.png` — the new wide Shanghai skyline used in the opening flight.
-- `art/backgrounds/pudong_window_sunset.png` — airport-window view used for the pilot dialogue after landing.
+- `art/backgrounds/pudong_window_night.png` — airport-window view used for the pilot dialogue after landing.
 - `art/backgrounds/shanghai_maglev_night.png` — attached night Maglev scene, reserved for the airport-to-city arrival sequence.
-- `art/characters/traveller.svg` and `art/characters/tea_keeper.svg` — small pixel sprites used in the Shanghai exploration scene.
+- `art/characters/traveller_legacy.png` and `art/characters/keeper_legacy.png` — small pixel sprites used in the Shanghai exploration scene.
 - `art/vehicles/passenger_jet_pixel.png` — the new plane sprite in the opening flight.
 - `art/vehicles/passenger_jet_pixel_transparent.png` — transparent cutout used in the opening flight.
 - `art/vehicles/a320_side.png` and `art/vehicles/a320_shadow.png` — earlier aircraft assets retained for reference.
@@ -56,3 +56,5 @@ Use descriptive lowercase names with underscores. Keep the original source art a
 
 - `art/props/airport_native.png` and `art/props/airport_carousel.png` contain the native-size airport tiles and fixtures. Draw floors at 32 px, repeat window and walkway modules, and place counters and seats at their authored size. Character sprites remain the scale reference.
 - The arrival data lists orange story objectives, optional blue vocabulary encounters and white traveller tips. Stop data also defines the missing-word, sentence-order and translation-match cards.
+
+The night opening pans over the Bund before cutting to the gate at Pudong. The walk to the Maglev uses a simplified connector between T1 and T2 and a separate upper-level station platform, modelled on the published boarding location. [Pudong Airport transport and boarding information](https://www.travelchinaguide.com/cityguides/shanghai/pudong-airport.htm)

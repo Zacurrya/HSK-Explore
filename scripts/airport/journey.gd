@@ -28,9 +28,11 @@ var name_input: LineEdit
 var at_platform := false
 var rain_audio: AudioStreamPlayer
 var in_lobby := false
-enum MaglevPhase { TICKET, ATTENDANT, DOORS, CABIN }
+enum MaglevPhase { LINK, BRIDGE, TICKET, ATTENDANT, DOORS, CABIN }
 var maglev_phase := MaglevPhase.TICKET
 var attendant_voice: AudioStreamPlayer
+const LocationCaption := preload("res://scripts/ui/location_caption.gd")
+const Pronunciation := preload("res://scripts/ui/pronunciation_library.gd")
 var stop := 0
 var card := 0
 var walking := false
@@ -96,7 +98,11 @@ func _center() -> void:
 	position = ((get_viewport_rect().size - Vector2(640,360))/2).floor()
 
 func _music(track: String) -> void:
-	music.stream = load("res://assets/audio/music/music_"+track+"_loop.wav")
+	music.volume_db = -4 if track=="rain" else -14
+	if track=="rain":
+		music.stream = preload("res://assets/audio/music/music_rain_loop.wav")
+	else:
+		music.stream = load("res://assets/audio/music/music_"+track+"_loop.wav")
 	music.play()
 
 func _clear() -> void:
@@ -278,8 +284,8 @@ func _enter() -> void:
 	card = 0
 	art.room = current.source
 	if current.source == "S08":
-		maglev_phase = MaglevPhase.TICKET
-		current.x = Art.zone(current.source)*640+96
+		maglev_phase = MaglevPhase.LINK
+		current.x = Art.zone(current.source)*640+548
 	if current.source == "S09-hotel":
 		art.feet = Vector2(530,275)
 		art.face = 1
@@ -287,7 +293,6 @@ func _enter() -> void:
 		art.picked = true
 	if current.source == "S09-metro":
 		_music("rain")
-		music.volume_db = -20
 	if current.source == "S09-hotel":
 		_start_rain()
 	_hud()
@@ -304,29 +309,26 @@ func _hud() -> void:
 	elif current.source == "S08":
 		art.marker_y = 211 if maglev_phase==MaglevPhase.ATTENDANT else 193
 	art.encounters = book.route.get("encounters",[])
-	_location_bar(current.room)
 	_panel(Rect2(0,322,640,38))
-	_label(current.objective,Rect2(4,323,509,19),13)
-	_label("Orange · Story     Blue · Optional     White · Chat",Rect2(4,341,509,17),10,MINT)
-	action = _button("Interact",Rect2(518,326,112,30),_interact)
+	_label(current.objective,Rect2(4,322,450,20),13)
+	_label("Orange · Story     Blue · Optional     White · Chat",Rect2(4,342,310,16),10,MINT)
+	_location_bar(current.room)
+	action = _button("Interact",Rect2(518,288,112,30),_interact)
 	_update_interaction()
 
 func _location_bar(location: String) -> void:
-	_panel(Rect2(0,0,640,28))
-	var title := Label.new()
-	title.position = Vector2(160,0)
-	title.size = Vector2(435,28)
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size",12)
-	title.add_theme_color_override("font_color",GOLD)
-	title.text = location
-	ui.add_child(title)
+	_location_caption(location)
 	var phone := _button("",Rect2(603,1,35,26),_phone)
 	phone.name = "Phone"
-	phone.icon = preload("res://assets/art/ui/phone_icon.svg")
+	phone.icon = preload("res://assets/art/ui/phone_icon.png")
 	phone.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	phone.tooltip_text = "Open phone"
+
+func _location_caption(location: String) -> void:
+	var caption := LocationCaption.new(location)
+	caption.position = Vector2(340,334)
+	caption.size = Vector2(287,24)
+	ui.add_child(caption)
 
 func _phone() -> void:
 	_clear()
@@ -337,8 +339,14 @@ func _phone() -> void:
 	config.load("user://pronunciation.cfg")
 	var voice: String = config.get_value("audio","voice","female")
 	_button("Pronunciation · %s" % ("Woman" if voice=="female" else "Man"),Rect2(213,152,214,35),_switch_voice.bind(voice))
-	_button("Main menu",Rect2(213,196,214,35),_menu)
-	_button("Close phone",Rect2(213,252,214,35),_return_to_place)
+	var sound := "Off" if AudioServer.is_bus_mute(0) else "On"
+	_button("Sound · "+sound,Rect2(213,194,214,32),_toggle_phone_sound)
+	_button("Main menu",Rect2(213,233,214,32),_menu)
+	_button("Close phone",Rect2(213,272,214,32),_return_to_place)
+
+func _toggle_phone_sound() -> void:
+	Sound.toggle()
+	_phone()
 
 func _switch_voice(voice: String) -> void:
 	var config := ConfigFile.new()
@@ -768,7 +776,7 @@ func _next() -> void:
 		_fare()
 	elif current.source=="S08" and card==1:
 		maglev_phase = MaglevPhase.ATTENDANT
-		current.x = Art.zone(current.source)*640+170
+		current.x = 170
 		current.objective = "Show your ticket to the platform attendant"
 		_hud()
 	elif current.source=="S08" and card==2:
@@ -790,12 +798,28 @@ func _next() -> void:
 
 func _near_carriage() -> int:
 	for index in Art.CARRIAGE_DOORS.size():
-		if art.feet.distance_to(Vector2(Art.zone("S08")*640+Art.CARRIAGE_DOORS[index],231)) < 50:
+		if art.feet.distance_to(Vector2(Art.CARRIAGE_DOORS[index],231)) < 50:
 			return index+1
 	return 0
 
 func _maglev_interact() -> void:
 	match maglev_phase:
+		MaglevPhase.LINK:
+			maglev_phase = MaglevPhase.BRIDGE
+			art.room = "maglev_link"
+			art.feet = Vector2(64,239)
+			current.x = 546
+			current.room = "PUDONG  •  TERMINAL LINK"
+			current.objective = "Follow the signs between T1 and T2 to the station"
+			_hud()
+		MaglevPhase.BRIDGE:
+			maglev_phase = MaglevPhase.TICKET
+			art.room = "maglev_platform"
+			art.feet = Vector2(52,250)
+			current.x = 96
+			current.room = "MAGLEV  •  PLATFORM 2F"
+			current.objective = "Read your ticket at the platform"
+			_hud()
 		MaglevPhase.TICKET:
 			_clear()
 			_panel(Rect2(165,146,310,185))
@@ -822,6 +846,7 @@ func _maglev_interact() -> void:
 				_music("maglev")
 				Sound.play("pass")
 				art.ride = 0
+				_location_caption("Pudong → Longyang Road")
 			elif carriage != 0:
 				_clear()
 				_frame("CHECK YOUR TICKET", "The door says %s. Your ticket says 二. Try another door." % ["一","二","三"][carriage-1])
@@ -830,8 +855,8 @@ func _maglev_interact() -> void:
 func _say_two() -> void:
 	if not is_instance_valid(attendant_voice):
 		attendant_voice = AudioStreamPlayer.new()
-		attendant_voice.stream = load("res://assets/audio/voice/attendant_two.wav")
 		add_child(attendant_voice)
+	attendant_voice.stream = Pronunciation.clip("二")
 	attendant_voice.play()
 
 func _board_metro() -> void:
@@ -850,8 +875,8 @@ func _take_taxi() -> void:
 	_clear()
 	art.taxi_ride = true
 	_start_rain()
-	_label("THE BUND",Rect2(15,322,92,24),12)
-	var exit := _button("Get out at the hotel",Rect2(465,313,162,35),_leave_taxi,true)
+	_location_caption("The Bund")
+	var exit := _button("Get out at the hotel",Rect2(13,313,175,35),_leave_taxi,true)
 	exit.disabled = true
 	exit.add_theme_color_override("font_disabled_color",INK)
 	await get_tree().create_timer(5.0).timeout
@@ -871,10 +896,9 @@ func _start_rain() -> void:
 		rain_audio.finished.connect(rain_audio.play)
 		add_child(rain_audio)
 		rain_audio.play()
-	if music.stream == null or music.stream.resource_path != "res://assets/audio/music/music_rain_loop.wav":
+	if not music.playing or music.stream.resource_path != "res://assets/audio/music/music_rain_loop.wav":
 		_music("rain")
-	music.volume_db = -20
-	rain_audio.volume_db = -18 if art.taxi_ride else -12
+	rain_audio.volume_db = -22 if art.taxi_ride else -18
 
 func _enter_lobby() -> void:
 	_set_lobby()

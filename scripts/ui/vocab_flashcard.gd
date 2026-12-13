@@ -56,27 +56,18 @@ func _init(word: String, pinyin: String, meaning: String) -> void:
 	_add_pronunciation(word)
 
 func _add_pronunciation(word: String) -> void:
-	var codepoints := PackedStringArray()
-	for index in word.length():
-		codepoints.append("%x" % word.unicode_at(index))
+	var clip := preload("res://scripts/ui/pronunciation_library.gd").clip(word)
+	if clip == null:
+		return
+	pronunciation.stream = clip
+	pronunciation.volume_db = -1.0
+	add_child(pronunciation)
 	var audio_row := HBoxContainer.new()
 	audio_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	var settings := ConfigFile.new()
-	settings.load("user://pronunciation.cfg")
-	var gender: String = settings.get_value("audio","voice","female")
-	var path := "res://assets/audio/voice/vocab/%s_%s.wav" % ["-".join(codepoints),gender]
-	if ResourceLoader.exists(path):
-		var listen := Button.new()
-		listen.text = "Play pronunciation"
-		listen.add_theme_font_size_override("font_size",12)
-		listen.pressed.connect(_pronounce.bind(path))
-		audio_row.add_child(listen)
-	if audio_row.get_child_count() == 0:
-		audio_row.free()
-	else:
-		add_child(pronunciation)
-		add_child(audio_row)
-
-func _pronounce(path: String) -> void:
-	pronunciation.stream = load(path)
-	pronunciation.play()
+	var listen := Button.new()
+	listen.text = "Play pronunciation"
+	listen.add_theme_font_size_override("font_size",12)
+	listen.pressed.connect(pronunciation.play)
+	audio_row.add_child(listen)
+	add_child(audio_row)
+	ready.connect(pronunciation.play,CONNECT_ONE_SHOT)

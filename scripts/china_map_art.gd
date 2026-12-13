@@ -2,7 +2,7 @@ extends Node2D
 
 const TILE := 16
 const WORLD_SIZE := Vector2(1280, 720)
-const TEA_KEEPER := preload("res://assets/art/characters/tea_keeper.svg")
+const TEA_KEEPER := preload("res://assets/art/characters/keeper_legacy.png")
 
 
 func _ready() -> void:

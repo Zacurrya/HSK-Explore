@@ -60,7 +60,6 @@ static func courtyard(canvas: Node2D) -> void:
 		if x%96 == 0:
 			canvas.draw_rect(Rect2(x,311,35,2),Color("#c6ae72"))
 	canvas.draw_texture_rect(HOTEL,Rect2(60,-79,520,260),false)
-	canvas.draw_texture_rect_region(CITY,Rect2(493,281,123,56),Rect2(0,832,352,160))
 	for tree in TREES:
 		canvas.draw_rect(Rect2(tree.x-25,tree.y-12,50,21),Color("#60717a"))
 		canvas.draw_rect(Rect2(tree.x-23,tree.y-10,46,17),Color("#3e5363"))
