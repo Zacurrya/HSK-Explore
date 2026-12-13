@@ -2065,7 +2065,42 @@ func _passport_origin_feedback() -> void:
 	_ruby("我是美国人。",Rect2(120,217,400,43),19,12,"wǒ shì měi guó rén _")
 	_label("Literal: I be America person.",Rect2(120,262,400,17),11,MINT)
 	_label("I am from America.",Rect2(120,280,400,18),13)
-	_button("Continue",Rect2(263,303,114,26),_leave_desk,true)
+	_button("Continue",Rect2(263,303,114,26),_passport_region_reaction,true)
+
+
+func _passport_region_reaction() -> void:
+	# Local OS region only: no network request, GPS or saved location.
+	# Locale is a fictional passport hint, not evidence of citizenship.
+	var locale := OS.get_locale().replace("-", "_").split(".")[0].split("@")[0]
+	var region := ""
+	var parts := locale.split("_")
+	for i in range(1, parts.size()):
+		if parts[i].length() == 2:
+			region = parts[i].to_upper()
+			break
+	var nationalities := {
+		"GB":"British","IE":"Irish","CA":"Canadian","AU":"Australian",
+		"NZ":"New Zealand","FR":"French","DE":"German","ES":"Spanish",
+		"IT":"Italian","PT":"Portuguese","NL":"Dutch","BE":"Belgian",
+		"SK":"Slovak","CZ":"Czech","PL":"Polish","SE":"Swedish",
+		"NO":"Norwegian","DK":"Danish","FI":"Finnish","CH":"Swiss",
+		"AT":"Austrian","GR":"Greek","RO":"Romanian","HU":"Hungarian",
+		"IN":"Indian","PK":"Pakistani","BD":"Bangladeshi","JP":"Japanese",
+		"KR":"South Korean","SG":"Singaporean","MY":"Malaysian",
+		"PH":"Filipino","TH":"Thai","VN":"Vietnamese","ID":"Indonesian",
+		"CN":"Chinese","BR":"Brazilian","MX":"Mexican","AR":"Argentinian",
+		"ZA":"South African","NG":"Nigerian","KE":"Kenyan","EG":"Egyptian",
+		"TR":"Turkish","SA":"Saudi Arabian","AE":"Emirati","UA":"Ukrainian"
+	}
+	if region == "US" or not nationalities.has(region):
+		_leave_desk()
+		return
+	var nationality: String = nationalities[region]
+	_note("PASSPORT OFFICER","Weird… your passport says you're "+nationality+".",_passport_region_followup)
+
+
+func _passport_region_followup() -> void:
+	_note("","Well, at least my Chinese was right.",_leave_desk,"Continue",Color("#f3dfbd"))
 
 
 func _collected_yellow_bag() -> void:
