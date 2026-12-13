@@ -498,7 +498,7 @@ func _enter() -> void:
 		maglev_phase = MaglevPhase.LINK
 		current.x = Art.zone(current.source)*640+548
 	if current.source == "S09-hotel":
-		art.feet = Vector2(530,275)
+		art.feet = Vector2(445,278)
 		art.face = 1
 	if current.source == "S06-exit":
 		art.picked = true
@@ -757,6 +757,10 @@ func _process(delta: float) -> void:
 	if art.room=="S09-curb":
 		next.y = minf(next.y,276)
 	next = art.traffic.resolve(art.feet,next,current.source=="S03")
+	if art.room=="S09-hotel":
+		next = Art.RainyArrival.tree_collision(art.feet,next)
+		if next.distance_to(art.feet)<0.01:
+			destination = Vector2.ZERO
 	if art.room=="hotel_room":
 		next = _hotel_bed_collision(art.feet,next)
 		if next.distance_to(art.feet)<0.01 and destination != Vector2.ZERO:
@@ -1780,13 +1784,21 @@ func _taxi_reply() -> void:
 	var reply: String = book.route.taxi.reply+book.player_name+"。"
 	var reading := "wǒ jiào" + " _".repeat(reply.length()-2)
 	_ruby(reply,Rect2(65,238,510,44),17,12,reading)
-	_button("Get out at the hotel",Rect2(208,288,224,35),_leave_taxi,true)
+	await get_tree().create_timer(2.5).timeout
+	if art.taxi_ride:
+		_leave_taxi()
 
 func _leave_taxi() -> void:
-	art.residential = false
-	art.taxi_ride = false
-	stop += 1
-	_enter()
+	_clear()
+	await fade.cross(func():
+		art.residential = false
+		art.taxi_ride = false
+		stop += 1
+		_enter()
+		art.hotel_cab_start = art.elapsed
+	)
+	# Keep the taxi parked for three seconds after the fade reveals the street.
+	art.hotel_cab_start = art.elapsed
 
 func _start_rain() -> void:
 	if not is_instance_valid(rain_audio):
