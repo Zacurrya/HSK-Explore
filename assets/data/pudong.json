@@ -228,6 +228,18 @@
     ["自行车", "How do you say ‘bicycle’?"]
   ],
   "supplement": {
+    "面条": ["miàn tiáo", "noodles"],
+    "葱油拌面": ["cōng yóu bàn miàn", "scallion oil noodles"],
+    "花": ["huā", "flower"],
+    "红色": ["hóng sè", "red"],
+    "牛奶": ["niú nǎi", "milk"],
+    "明信片": ["míng xìn piàn", "postcard"],
+    "外滩": ["wài tān", "the Bund"],
+    "绿茶": ["lǜ chá", "green tea"],
+    "龙井": ["lóng jǐng", "Longjing tea"],
+    "蛋挞": ["dàn tà", "egg tart"],
+    "药店": ["yào diàn", "pharmacy"],
+    "头疼": ["tóu téng", "have a headache"],
     "他": ["tā", "he / him"],
     "她": ["tā", "she / her"],
     "这是": ["zhè shì", "this is"],
@@ -715,6 +727,15 @@
         ]
       ]
     }
+  ],
+  "neighbourhood": [
+    {"section": "S09-night-street", "x": 714, "y": 204, "type": "blue", "speaker": "Noodle cook", "text": "Have you tried scallion oil noodles? We toss the hot noodles with fragrant oil and soy sauce.", "targets": ["面条", "葱油拌面"], "questions": ["Ask for the Shanghai scallion oil noodle dish.", "What is the general word for noodles?"], "ending": "The cook mixes the noodles until every strand glistens.", "skin": 8},
+    {"section": "S09-night-street", "x": 875, "y": 204, "type": "blue", "speaker": "Florist", "text": "I’m sorting red and white flowers. Could you help me label the red ones?", "targets": ["花", "红色"], "questions": ["Which label means red?", "What is the word for flower?"], "ending": "She tucks the last red bloom into a bouquet.", "skin": 9},
+    {"section": "S09-night-street", "x": 1036, "y": 204, "type": "blue", "speaker": "Barista", "text": "I have a hot latte for a guest. She wanted milk in her coffee.", "targets": ["咖啡", "牛奶"], "questions": ["What did she want to add to the coffee?", "What drink did she order?"], "ending": "The barista pours a little leaf into the foam.", "skin": 10},
+    {"section": "S09-night-street", "x": 1195, "y": 204, "type": "blue", "speaker": "Bookseller", "text": "Send a postcard home. I can help you choose one with a picture of the Bund.", "targets": ["明信片", "外滩"], "questions": ["Which landmark is the Bund?", "What do you need to send a note home?"], "ending": "You tuck a postcard of the river into your bag.", "skin": 11},
+    {"section": "S09-night-street", "x": 1355, "y": 204, "type": "blue", "speaker": "Tea merchant", "text": "Longjing is a green tea associated with nearby Hangzhou. Try a little.", "targets": ["绿茶", "龙井"], "questions": ["Ask to taste Longjing by name.", "What kind of tea is it?"], "ending": "The leaves unfurl in a tall glass.", "skin": 12},
+    {"section": "S09-night-street", "x": 1515, "y": 204, "type": "blue", "speaker": "Baker", "text": "I have warm bread and a fresh batch of egg tarts. Which do you want?", "targets": ["面包", "蛋挞"], "questions": ["Ask for an egg tart.", "What else is the baker selling?"], "ending": "The pastry flakes onto the paper bag.", "skin": 13},
+    {"section": "S09-night-street", "x": 1835, "y": 204, "type": "blue", "speaker": "Pharmacist", "text": "A visitor has a headache and needs a pharmacy. Help her read the sign.", "targets": ["药店", "头疼"], "questions": ["How would she say she has a headache?", "Which sign means pharmacy?"], "ending": "The visitor finds the right counter.", "skin": 14}
   ],
   "concourse": {
     "source": "link_walk", "objective": "Follow the signs to immigration", "x": 1840,

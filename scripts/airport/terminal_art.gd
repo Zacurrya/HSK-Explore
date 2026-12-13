@@ -84,6 +84,7 @@ var elapsed := 0.0
 var marker := 0.0
 var marker_y := 193.0
 var encounters: Array = []
+var neighbours: Array = []
 var active_encounter := -1
 const BUBBLE_COLORS := {"orange":Color("#edab61"), "blue":Color("#8bc8ef"), "white":Color("#f1eee6")}
 var whispering := false
@@ -189,8 +190,11 @@ func _draw() -> void:
 
 			for i in 8:
 				_sign(640+160*i+32,80,["面馆  NOODLES","花店  FLOWERS","咖啡  COFFEE","书店  BOOKS","茶  TEA","面包  BAKERY","7-ELEVEN","药店  PHARMACY"][i])
-			for i in 5:
-				_piece(Rect2(650+i*197,145,40,60),Rect2(0,0,64,96),traffic.skins[i+3])
+			for local in neighbours:
+				if night_price_guest and local.x==1036:
+					continue
+				draw_rect(Rect2(local.x-14,local.y-3,28,5),Color("#10182c88"))
+				_piece(Rect2(local.x-20,local.y-60,40,60),Rect2(0,0,64,96),traffic.skins[int(local.skin)])
 		elif room=="S09-hotel":
 			RainyArrival.courtyard(self)
 			RainyArrival.trees(self,feet.y,false)
@@ -216,7 +220,7 @@ func _draw() -> void:
 		else:
 			person(2,review_guest_face,review_guest.x,review_guest.y)
 	if room=="S09-night-street" and night_price_guest:
-		person(2,0,960,235)
+		person(2,0,1036,209)
 	if room=="S09-night-street":
 		for i in bike_positions.size():
 			if i!=mounted_bike:
@@ -260,7 +264,7 @@ func _draw() -> void:
 			_objective(Vector2(door,36))
 	for index in encounters.size():
 		var item: Dictionary = encounters[index]
-		if item.section=="S09-metro" or airport():
+		if item.section==room or airport():
 			var x := float(item.x)+zone(item.section)*640
 			if (Vector2(x,item.y).distance_to(feet)<100 if room=="S05" else absf(x-feet.x)<380):
 				_bubble(Vector2(x,item.y-58),item.type,index==active_encounter)

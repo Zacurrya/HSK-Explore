@@ -79,6 +79,28 @@ func _run() -> void:
 	await create_timer(.8).timeout
 	assert(game.art.feet.x==1680 and game.art.mounted_bike==-1)
 	await snap("store")
+	for neighbour in game.art.neighbours:
+		game.art.feet=Vector2(neighbour.x-35,223)
+		game._update_interaction()
+		assert(game.encounter_index>=0)
+		if neighbour.speaker=="Bookseller":
+			await snap("street")
+		game._interact()
+		game.chat_primary.pressed.emit()
+		for w in neighbour.targets:
+			if game.ui.find_children("*","LineEdit",true,false).size():
+				break
+			for b in game.ui.find_children("*","Button",true,false):
+				if b.text=="Continue":
+					b.pressed.emit()
+					break
+		for i in 2:
+			var word: String = neighbour.targets[1-i]
+			assert(game.answer==word,word)
+			game._typed(game.book.words[word][0])
+		assert(game.book.file.get_value("street",neighbour.speaker,false))
+		game._night_walk_hud()
+	assert(game.book.file.get_section_keys("street").size()==7)
 	current_scene.queue_free()
 	await create_timer(1.6).timeout
 	print("Travel apps and gallery passed")

@@ -5,6 +5,7 @@ const HOTEL := preload("res://assets/art/backgrounds/modern_hotel.png")
 const TILES := preload("res://assets/art/props/rainy_street_tiles.png")
 const FOLIAGE := preload("res://assets/art/props/street_trees.png")
 static var glass_bounds := PackedVector2Array([Vector2(81,4),Vector2(250,11),Vector2(519,47),Vector2(556,68),Vector2(518,301),Vector2(0,334),Vector2(0,174),Vector2(51,43)])
+const SHOP_TREES := [Vector2(160,264),Vector2(320,264),Vector2(480,264)]
 const TREES := [Vector2(80,264),Vector2(208,232),Vector2(432,232),Vector2(560,264)]
 
 static var windscreen := PackedVector2Array([Vector2(45,41),Vector2(251,29),Vector2(256,82),Vector2(394,82),Vector2(402,30),Vector2(581,36),Vector2(634,224),Vector2(566,294),Vector2(90,291),Vector2(10,219)])
@@ -62,16 +63,13 @@ static func courtyard(canvas: Node2D, show_hotel := true, block := 0) -> void:
 		canvas.draw_string(preload("res://assets/art/ui/fonts/noto_sc.otf"),Vector2(275,118),"H O T E L",HORIZONTAL_ALIGNMENT_CENTER,90,12,Color("#ffda84"))
 	else:
 		canvas.draw_texture_rect_region(preload("res://assets/art/backgrounds/night_shops.png"),Rect2(0,0,640,192),Rect2((block-1)*640,0,640,192))
-	for tree in TREES:
-		if block==2 and tree.x==432:
-			continue
+	for tree in (TREES if block==0 else SHOP_TREES):
 		canvas.draw_texture(preload("res://assets/art/props/tree_grate.png"),tree-Vector2(32,16))
 
 static func trees(canvas: Node2D, feet_y: float, foreground: bool, block := 0) -> void:
-	for i in TREES.size():
-		var tree: Vector2 = TREES[i]
-		if block==2 and tree.x==432:
-			continue
+	var row := TREES if block==0 else SHOP_TREES
+	for i in row.size():
+		var tree: Vector2 = row[i]
 		if (feet_y<tree.y) == foreground:
 			canvas.draw_texture_rect_region(FOLIAGE,Rect2(tree-Vector2(64,155),Vector2(128,160)),Rect2(i*256,0,256,320))
 
@@ -105,9 +103,7 @@ static func tree_collision(previous: Vector2, target: Vector2) -> Vector2:
 		var candidate := result
 		candidate[axis] = target[axis]
 		var blocked := false
-		for tree in TREES:
-			if candidate.x>=1280 and tree.x==432:
-				continue
+		for tree in (TREES if candidate.x<640 else SHOP_TREES):
 			if Rect2(tree-Vector2(11,9),Vector2(22,18)).has_point(Vector2(fposmod(candidate.x,640),candidate.y)):
 				blocked = true
 		if not blocked:

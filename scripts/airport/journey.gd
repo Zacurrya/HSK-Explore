@@ -89,6 +89,7 @@ func _ready() -> void:
 		get_window().set_use_oversampling(false)
 	texture_filter = TEXTURE_FILTER_NEAREST
 	add_child(art)
+	art.neighbours = book.route.neighbourhood
 	add_child(fade)
 	add_child(ui)
 	add_child(music)
@@ -140,6 +141,7 @@ func _music(track: String) -> void:
 func _clear() -> void:
 	if is_instance_valid(feedback):
 		feedback.queue_free()
+		feedback = null
 	chat_primary = null
 	history.remember(ui)
 	tile_focus = null
@@ -499,6 +501,7 @@ func _choose(index: int) -> void:
 	art.traveller = Traveller.sheet(index,book.look)
 	book.file.set_value("book","checked_in",false)
 	book.file.set_value("book","settled_in",false)
+	book.file.set_value("book","first_night_complete",false)
 	Sound.play("page")
 	_enter()
 
@@ -546,7 +549,7 @@ func _hud() -> void:
 	art.marker = 0 if current.source=="S02" else current.x
 	if current.source in ["S05","S06","S06-exit"]:
 		art.marker_y = 45.0 if current.source=="S06-exit" else 350.0
-	if current.source not in ["S05","S06","S06-exit"]:
+	else:
 		art.marker_y = 193.0
 	if current.source=="S02":
 		art.marker_y = 190
@@ -719,6 +722,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			destination = point.clamp(Vector2(22,213),Vector2(1054,270))
 			return
 		if art.room=="S09-night-street":
+			for neighbour in art.neighbours:
+				if absf(neighbour.x-point.x)<22 and point.y<=neighbour.y:
+					destination = Vector2(neighbour.x-35,223)
+					return
 			destination = point.clamp(Vector2(22,213),Vector2(1898,313))
 			return
 		if current.get("source","").begins_with("S12-night"):
@@ -739,7 +746,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		for item in art.encounters:
 			var npc_x: float = Art.zone(item.section)*640+item.x
 			if art.airport() and absf(point.x-npc_x)<19 and point.y>item.y-65 and point.y<item.y+7:
-				destination = Vector2(npc_x,231)
+				destination = Vector2(npc_x-34,226) if art.room=="link_walk" else Vector2(npc_x,231)
 				return
 		if absf(point.x-current.x)<56 and point.y<254:
 			destination = Vector2(current.x,(152 if in_lobby else 196) if current.source=="S09-hotel" else (270 if current.source=="S03" else 234))
@@ -747,9 +754,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			destination = point.clamp(Vector2(22,(145 if in_lobby else 185) if current.source=="S09-hotel" else 213),Vector2(art.limit(),313))
 
 func _process(delta: float) -> void:
-	if art.airport() and walking:
+	if not book_only and (art.room in Art.ROOMS or art.room in ["link_walk","S04","maglev_link","maglev_platform"]):
 		if not concourse_sound.playing:
 			concourse_sound.play()
+		concourse_sound.volume_db = move_toward(concourse_sound.volume_db,-17 if walking else -32,delta*52)
 	elif concourse_sound.playing:
 		concourse_sound.stop()
 	if fade.busy:
@@ -860,7 +868,7 @@ func _process(delta: float) -> void:
 				else:
 					next = art.feet
 	art.feet = next
-	if current.source=="S12-night-price-guest" and art.feet.x <= 1000 and art.feet.y<320:
+	if current.source=="S12-night-price-guest" and art.feet.x <= 1072 and art.feet.y<320:
 		_night_price_guest()
 		return
 	if current.source=="S06-exit" and not exit_review_started and art.feet.distance_to(Vector2(2880,45))<28:
@@ -890,11 +898,11 @@ func _enter_corridor() -> void:
 func _update_interaction() -> void:
 	encounter_index = -1
 	var closest := absf(art.feet.x-current.x) if _near() else INF
-	if art.airport():
+	if art.airport() or art.room=="S09-night-street":
 		for index in art.encounters.size():
 			var item: Dictionary = art.encounters[index]
 			var x: float = Art.zone(item.section)*640+item.x
-			var distance := art.feet.distance_to(Vector2(x,item.y)) if art.room=="S05" else absf(art.feet.x-x)
+			var distance := art.feet.distance_to(Vector2(x,item.y)) if art.room in ["S05","S09-night-street"] else absf(art.feet.x-x)
 			if absf(art.feet.x-dismissed_encounter_x)>=55:
 				dismissed_encounter_x = -1000.0
 			if is_equal_approx(x,dismissed_encounter_x):
@@ -948,6 +956,9 @@ func _interact() -> void:
 			return
 	_update_interaction()
 	if encounter_index>=0:
+		if art.room=="S09-night-street":
+			_meet_neighbour(art.encounters[encounter_index])
+			return
 		_chat(art.encounters[encounter_index])
 		return
 	if _near():
@@ -1582,7 +1593,8 @@ func _choices() -> void:
 func _grade(chosen: String) -> void:
 	_clear()
 	var correct := chosen==answer
-	book.grade(answer,correct,current.source,not review_active and not book_only)
+	var place: String = art.room if art.room=="S09-night-street" else current.source
+	book.grade(answer,correct,place,not review_active and not book_only)
 	if book.route.particles.has(answer):
 		var lesson: Dictionary = book.route.particles[answer]
 		_frame("THAT’S IT" if correct else "REMINDER",lesson.rule)
@@ -2221,6 +2233,35 @@ func _night_walk_hud() -> void:
 	art.night_price_guest = current.source=="S12-night-price-guest"
 	art.story_npc = false
 	art.encounters = []
+	if art.room=="S09-night-street":
+		for local in art.neighbours:
+			if art.night_price_guest and absf(local.x-1036)<80:
+				continue
+			var entry: Dictionary = local.duplicate()
+			if book.file.get_value("street",entry.speaker,false):
+				entry.type = "white"
+			art.encounters.append(entry)
+	_update_interaction()
+
+func _meet_neighbour(person: Dictionary) -> void:
+	dismissed_encounter_x = person.x
+	art.face = 2
+	_clear()
+	_panel(Rect2(107,200,426,137),false)
+	_label(person.speaker.to_upper(),Rect2(120,210,400,19),12,MINT)
+	_label(person.text,Rect2(124,232,392,61),13)
+	_back(Vector2(121,299),_night_walk_hud)
+	chat_primary = _button("Practice",Rect2(410,297,106,27),_queue_vocab.bind(person.targets,0,_local_recall.bind(person,0)),true)
+
+func _local_recall(person: Dictionary, index: int) -> void:
+	if index<person.targets.size():
+		var word: String = person.targets[person.targets.size()-1-index]
+		_recall(word,person.questions[index],_local_recall.bind(person,index+1))
+		return
+	book.file.set_value("street",person.speaker,true)
+	book.save()
+	var count := book.file.get_section_keys("street").size()
+	_note("NIGHT WALK   ·   %d / %d" % [count,art.neighbours.size()],person.ending,_night_walk_hud)
 
 
 func _night_walk_interact() -> void:
@@ -2369,7 +2410,7 @@ func _night_return() -> void:
 		_start_rain()
 		if is_instance_valid(rain_audio):
 			rain_audio.play()
-		_night_walk("S12-night-price-guest","SHANGHAI • NIGHT","Walk back to the hotel",960,240)
+		_night_walk("S12-night-price-guest","SHANGHAI • NIGHT","Walk back to the hotel",1036,240)
 	)
 
 

@@ -190,11 +190,7 @@ func _new_game() -> void:
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var panel := PanelContainer.new()
 	panel.custom_minimum_size.x = 280
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color("#14223d")
-	style.border_color = Color("#7188a4")
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(7)
+	var style := preload("res://scripts/ui/pixel_ui.gd").card()
 	style.set_content_margin_all(14)
 	panel.add_theme_stylebox_override("panel",style)
 	center.add_child(panel)
@@ -204,14 +200,12 @@ func _new_game() -> void:
 	var heading := Label.new()
 	heading.text = "NEW GAME"
 	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	heading.add_theme_font_override("font",PIXEL)
 	heading.add_theme_font_size_override("font_size",16)
 	heading.add_theme_color_override("font_color",Color("#9fe1c7"))
 	body.add_child(heading)
 	var warning := Label.new()
 	warning.text = "Start a new journey?\nYour story and vocabulary progress\nwill be reset."
 	warning.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	warning.add_theme_font_override("font",PIXEL)
 	warning.add_theme_font_size_override("font_size",12)
 	warning.add_theme_color_override("font_color",Color("#fff3d7"))
 	body.add_child(warning)
@@ -233,7 +227,7 @@ func _new_game() -> void:
 		book.file.clear()
 		book.avatar = 0
 		book.player_name = ""
-		book.look = [1,0,0,0]
+		book.look = [1,0,0,0,0,0,0]
 		book.save()
 		_start(false)
 	,true)
