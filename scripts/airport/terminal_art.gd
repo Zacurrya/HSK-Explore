@@ -15,6 +15,8 @@ const RAIL_VIEW := preload("res://assets/art/backgrounds/rail_window.png")
 const GOLD := Color("#ffd37e")
 const LineTwo := preload("res://scripts/airport/line_two.gd")
 var cab_time := 0.0
+var phone_ringing := false
+const PHONE := preload("res://assets/art/props/hotel_phone.svg")
 var room := ""
 var feet := Vector2(52, 250)
 var face := 0
@@ -447,6 +449,12 @@ func _lobby() -> void:
 
 func _guest_room() -> void:
 	draw_texture(preload("res://assets/art/backgrounds/hotel_guest.png"),Vector2.ZERO)
+	var shake := roundf(sin(elapsed*65.0)*2.0) if phone_ringing else 0.0
+	draw_texture(PHONE,Vector2(155+shake,174))
+	if phone_ringing and fmod(elapsed,0.6)<0.4:
+		for side in [-1,1]:
+			draw_line(Vector2(171+side*19,177),Vector2(171+side*24,172),GOLD,2)
+			draw_line(Vector2(171+side*20,184),Vector2(171+side*26,184),GOLD,2)
 	for i in 29:
 		var x := 80+fposmod(i*54.3,170)
 		var y := 52+fposmod(i*37.2+elapsed*82,71)
