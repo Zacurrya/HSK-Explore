@@ -399,7 +399,21 @@ func _queue_vocab(words: Array, index: int, next: Callable) -> void:
 		push_warning("Missing vocabulary entry: "+word)
 		_queue_vocab(words,index+1,next)
 		return
-	_show_vocab_card(word,"Continue",_queue_vocab.bind(words,index+1,next))
+	var proceed := _queue_vocab.bind(words,index+1,next)
+	if word=="是":
+		_show_vocab_card(word,"Continue",_shi_example.bind(proceed))
+	else:
+		_show_vocab_card(word,"Continue",proceed)
+
+
+func _shi_example(next: Callable) -> void:
+	_clear()
+	_panel(Rect2(96,180,448,157))
+	_label("Use shì to identify someone or something.",Rect2(108,188,424,30),13)
+	_ruby("我是美国人。",Rect2(108,220,424,42),20,12,"wǒ shì měi guó rén _")
+	_label("I · am · America · person",Rect2(108,263,424,20),11,MINT)
+	_label("I am American.",Rect2(108,283,424,20),13)
+	_button("Continue",Rect2(410,305,120,25),next,true)
 
 
 
@@ -2395,6 +2409,43 @@ func _exit_review_depart() -> void:
 	departure.tween_property(art,"review_guest",target,maxf(0.3,art.review_guest.distance_to(target)/130.0))
 	await departure.finished
 	art.review_guest_visible = false
+	_child_approach()
+
+
+func _child_approach() -> void:
+	art.review_guest_child = true
+	art.review_guest_visible = true
+	art.review_guest = Vector2(art.scroll()+660,art.feet.y)
+	var target := art.feet+Vector2(42,0)
+	var approach := create_tween()
+	approach.tween_property(art,"review_guest",target,maxf(0.3,art.review_guest.distance_to(target)/120.0))
+	await approach.finished
+	art.face = 3
+	_night_dialogue("LITTLE GIRL",book.route.child_greeting.greeting,"nǐ hǎo _ měi guó rén _",["你好","美国","人"],_child_age)
+
+
+func _child_age() -> void:
+	_night_dialogue("LITTLE GIRL",book.route.child_greeting.age,"wǒ wǔ suì _",["我","五","岁"],_child_age_explanation)
+
+
+func _child_age_explanation() -> void:
+	_clear()
+	_panel(Rect2(96,185,448,152))
+	_label("For age, put the number before suì. No shì is needed.",Rect2(108,191,424,36),12)
+	_ruby(book.route.child_greeting.age,Rect2(108,229,424,40),20,12,"wǒ wǔ suì _")
+	_label(book.route.child_greeting.literal,Rect2(108,270,424,19),11,MINT)
+	_label(book.route.child_greeting.meaning,Rect2(108,289,424,20),13)
+	_button("Continue",Rect2(410,310,120,22),_child_depart,true)
+
+
+func _child_depart() -> void:
+	_clear()
+	var target := Vector2(art.scroll()+680,art.review_guest.y)
+	var departure := create_tween()
+	departure.tween_property(art,"review_guest",target,maxf(0.3,art.review_guest.distance_to(target)/120.0))
+	await departure.finished
+	art.review_guest_visible = false
+	art.review_guest_child = false
 	exit_review_done = true
 	_hud()
 
