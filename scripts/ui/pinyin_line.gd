@@ -2,6 +2,11 @@ extends HBoxContainer
 const HANZI := preload("res://assets/art/ui/fonts/fusion/hanzi.otf")
 ## Keeps each romanised syllable centered above its character.
 const SYLLABLES := {
+	"电话": ["diàn", "huà"],
+	"桌子": ["zhuō", "zi"],
+	"电脑": ["diàn", "nǎo"],
+	"椅子": ["yǐ", "zi"],
+	"杯子": ["bēi", "zi"],
 	"入": ["rù"],
 	"口": ["kǒu"],
 	"出": ["chū"],

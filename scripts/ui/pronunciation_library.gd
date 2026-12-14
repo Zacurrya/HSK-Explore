@@ -2,6 +2,11 @@ extends RefCounted
 
 ## Explicit dependencies keep pronunciation clips in selected-scene exports.
 const CLIPS := {
+	"7535-8bdd": [preload("res://assets/audio/voice/vocab/7535-8bdd_female.wav"), preload("res://assets/audio/voice/vocab/7535-8bdd_male.wav")],
+	"676f-5b50": [preload("res://assets/audio/voice/vocab/676f-5b50_female.wav"), preload("res://assets/audio/voice/vocab/676f-5b50_male.wav")],
+	"6905-5b50": [preload("res://assets/audio/voice/vocab/6905-5b50_female.wav"), preload("res://assets/audio/voice/vocab/6905-5b50_male.wav")],
+	"7535-8111": [preload("res://assets/audio/voice/vocab/7535-8111_female.wav"), preload("res://assets/audio/voice/vocab/7535-8111_male.wav")],
+	"684c-5b50": [preload("res://assets/audio/voice/vocab/684c-5b50_female.wav"), preload("res://assets/audio/voice/vocab/684c-5b50_male.wav")],
 	"4e00-4e2a-5305": [preload("res://assets/audio/voice/vocab/4e00-4e2a-5305_female.wav"), preload("res://assets/audio/voice/vocab/4e00-4e2a-5305_male.wav")],
 	"4e00-5f20-7968": [preload("res://assets/audio/voice/vocab/4e00-5f20-7968_female.wav"), preload("res://assets/audio/voice/vocab/4e00-5f20-7968_male.wav")],
 	"4e00": [preload("res://assets/audio/voice/vocab/4e00_female.wav"), preload("res://assets/audio/voice/vocab/4e00_male.wav")],

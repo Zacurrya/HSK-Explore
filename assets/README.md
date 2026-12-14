@@ -117,3 +117,9 @@ Use a `blank` beat with the answer, sentence with full-width blanks, pinyin with
 - [Lin Tao](art/characters/lin_tao.png) has four directions, four walking phases and two rows of expressions in 128 × 192 frames. [His rides](art/characters/lin_tao_rides.png) use eight 224 × 224 frames per row. The [rental bike](art/vehicles/shared_cycle.png) is a separate sprite for the selected traveller.
 - [Shop windows](art/props/shop_displays.png) contain two 45 × 65 panes per storefront. [Minibar](art/props/minibar.png) contains two 48 × 56 frames for the cabinet under the kettle.
 - [Canal Letters](audio/music/canal_letters.ogg) is an original piano and violin cue for the dream, rendered with FluidSynth and TimGM6mb. The game includes the recording only. The reference MP3 is absent from the distribution.
+
+### Checkpoints and object discovery
+
+- `data/checkpoints.json` maps a route source or `J-` stage ID to a boss. Each entry supplies the world position, traveller appearance, introduction and five sentence builders. Each round contains the English prompt, ordered word tiles, literal gloss and optional alternate orders. Use distinct tiles within each round and words introduced before the checkpoint. Three correct sentences unlock the exit. The `bosses` save section lasts for the current journey.
+- `data/object_words.json` maps a rendered room ID to lists of `[word, world_x, pointer_y, approach_y]`. The closest eligible fixture within 42 pixels of its approach point gets a white chevron when no story or conversation prompt is active. Each word must appear in the curriculum’s HSK 1 list and have a flashcard and both pronunciation clips.
+- Run `PUDONG_TEST=1 XDG_DATA_HOME=$(mktemp -d) godot --headless --script tests/checkpoints.gd` to check the vocabulary list, object discovery, baggage handoff, retries and saved unlocks.

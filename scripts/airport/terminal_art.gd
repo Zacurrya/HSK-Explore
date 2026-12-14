@@ -49,8 +49,8 @@ static func zone(source: String) -> int:
 		"Forms": return 2
 		"S02-water": return 2
 		"S03","S04": return 3
-		"S05","S06","S06-exit": return 4
-		"customs": return 5
+		"S05","S06-exit": return 4
+		"S06","customs": return 5
 		"S07","S08": return 6
 	return 0
 
@@ -78,13 +78,17 @@ func scroll() -> float:
 	if room=="S02-water":
 		return clampf(roundf(feet.x)-254,640,1280)
 	if airport():
-		return clampf(roundf(feet.x)-275,1920,(ROOMS.size()-1)*640)
+		var left := 3200 if room in ["customs","S07","S08"] else 1920
+		return clampf(roundf(feet.x)-275,left,(ROOMS.size()-1)*640)
 	return 0
 
 var attendant_feet := Vector2(476,173)
 var attendant_walking := false
 var moving := false
 var elapsed := 0.0
+var boss: Dictionary
+var boss_skins := {}
+var discovery := Vector2.ZERO
 var marker := 0.0
 var marker_y := 193.0
 var encounters: Array = []
@@ -233,6 +237,12 @@ func _draw() -> void:
 		for i in bike_positions.size():
 			if i!=mounted_bike:
 				_draw_bike(bike_positions[i],i,3)
+	if not boss.is_empty():
+		if not boss_skins.has(boss.name):
+			boss_skins[boss.name] = Traveller.sheet(3,boss.look)
+		var at := Vector2(boss.at[0],boss.at[1])
+		draw_rect(Rect2(at.x-15,at.y-3,30,5),Color("#10182c88"))
+		_piece(Rect2(at.x-21,at.y-63,42,63),Rect2(0,0,64,96),Traveller.idle(boss_skins[boss.name],elapsed))
 	var ground := feet.round()
 	if room=="day_street":
 		var zoom := street_scale(ground.y)
@@ -283,7 +293,12 @@ func _draw() -> void:
 	if room=="S09-curb":
 		RainyArrival.cab(self,cab_time)
 		RainyArrival.rain(self,elapsed)
-	if marker > 0 and absf(marker-feet.x) < 470:
+	if show_prompts and not boss.is_empty():
+		var badge := Vector2(boss.at[0],boss.at[1]-71)
+		_bubble(badge,"orange",true)
+		draw_rect(Rect2(badge.x-17,badge.y-24,34,13),NIGHT)
+		draw_string(TEXT,badge+Vector2(-24,-14),"BOSS",HORIZONTAL_ALIGNMENT_CENTER,48,10,GOLD)
+	elif marker > 0 and absf(marker-feet.x) < 470:
 		var point := Vector2(marker,marker_y-58)
 		if not day.npc.is_empty():
 			point = Vector2(day.npc[0],day.npc[1]-67)
@@ -300,6 +315,8 @@ func _draw() -> void:
 			_objective(Vector2(door,36))
 	if not show_prompts:
 		return
+	if discovery!=Vector2.ZERO:
+		_objective(discovery,Color.WHITE)
 	for exit in day.exits:
 		_objective(Vector2(exit.x,exit.y-11))
 	for index in encounters.size():
@@ -309,14 +326,16 @@ func _draw() -> void:
 			if (Vector2(x,item.y).distance_to(feet)<100 if room=="S05" else absf(x-feet.x)<380):
 				_bubble(Vector2(x,item.y-58),item.type,index==active_encounter)
 
-func _objective(at: Vector2) -> void:
-	var point := at.round()+Vector2(0,roundf(sin(elapsed*3)*2))
+func _objective(at: Vector2, color: Color = BUBBLE_COLORS.orange) -> void:
+	chevron(self,at.round()+Vector2(0,roundf(sin(elapsed*3)*2)),color)
+
+static func chevron(canvas: CanvasItem, point: Vector2, color: Color) -> void:
 	for row in 7:
 		var width := 7-row
-		draw_rect(Rect2(point+Vector2(-width-1,row-1),Vector2(width*2+3,3)),NIGHT)
+		canvas.draw_rect(Rect2(point+Vector2(-width-1,row-1),Vector2(width*2+3,3)),NIGHT)
 	for row in 6:
 		var width := 6-row
-		draw_rect(Rect2(point+Vector2(-width,row),Vector2(width*2+1,1)),BUBBLE_COLORS.orange)
+		canvas.draw_rect(Rect2(point+Vector2(-width,row),Vector2(width*2+1,1)),color)
 
 func _bubble(at: Vector2, kind: String, active: bool) -> void:
 	draw_bubble(self,at,kind,active)
@@ -435,6 +454,10 @@ func _terminal(section: String) -> void:
 			_sign(280,48,"无申报  /  NOTHING TO DECLARE   →")
 			for x in [96,244,504]:
 				prop(16,x,134)
+			person(2,0,217,189)
+			person(3,3,264,197,26)
+			for i in 3:
+				prop(18 if i==1 else 17,131+i*25,203)
 			person(3,0,394,188)
 			_customs_counter(Vector2(394,188))
 			prop(20,588,188)
@@ -450,7 +473,7 @@ func _terminal(section: String) -> void:
 			_portal(548,"磁浮  /  MAGLEV")
 			prop(24,486,176)
 			person(3,0,363,200)
-			person(3,3,144,195,30)
+			person(1,1,165,206,34)
 
 # Existing raster carousel and luggage art, repeated in a walkable six-belt hall.
 func _baggage_hall() -> void:
@@ -472,8 +495,6 @@ func _baggage_hall() -> void:
 		person(1,i%4,center.x+104,center.y+69,32)
 		if i==2 or i==3:
 			person(3,2,center.x-95,center.y+68)
-		if i==3:
-			person(3,3,center.x-65,center.y+68,24)
 	_sign(25,603,"问讯处 / INFORMATION  ←")
 	_sign(369,5,"←  海关 / CUSTOMS")
 	_piece(Rect2(272,0,96,40),Rect2(0,0,96,40),preload("res://assets/art/props/customs_exit.png"))

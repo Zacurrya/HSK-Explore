@@ -1,6 +1,7 @@
 {
   "bubbles": {
-    "title": "SPEECH BUBBLES",
+    "title": "PEOPLE AND OBJECTS",
+    "arrow": "Walk up and interact to hear an object’s name.",
     "orange": "Talk to them to move the story forward.",
     "blue": "Optional practice. Recall words you know and learn new ones.",
     "white": "Stop for a tip or a quick chat."
@@ -121,96 +122,30 @@
       "room": "BAGGAGE RECLAIM  •  3",
       "objective": "Find your yellow suitcase on the belt",
       "x": 160,
-      "cards": [
-        [
-          "What did you just find on the belt?",
-          "",
-          "包"
-        ],
-        [
-          "And how do you say “my bag”?",
-          "",
-          "包"
-        ],
-        [
-          "And how do you say “this is my bag”?",
-          "",
-          "包"
-        ],
-        [
-          "What’s inside your bottle?",
-          "",
-          "水"
-        ]
-      ],
-      "exercises": {
-        "1": {
-          "kind": "order",
-          "meaning": "And how do you say “my bag”?",
-          "tiles": [
-            "我",
-            "的",
-            "包"
-          ]
-        },
-        "2": {
-          "kind": "order",
-          "meaning": "And how do you say “this is my bag”?",
-          "tiles": [
-            "这",
-            "是",
-            "我",
-            "的",
-            "包"
-          ]
-        }
-      }
-    },
-    {
-      "source": "S06",
-      "room": "BAGGAGE RECLAIM  •  3",
-      "objective": "Help the family count the bags",
-      "x": 472,
-      "cards": [
-        [
-          "A child counts the blue bags. Just one!",
-          "一",
-          "How many blue bags?"
-        ],
-        [
-          "Now she counts the whole set. Three bags, including yours.",
-          "三",
-          "How many bags altogether?"
-        ]
-      ]
+      "cards": []
     },
     {
       "source": "S06-exit",
       "room": "BAGGAGE RECLAIM",
       "objective": "Walk through the door to customs",
-      "x": 568,
-      "exercises": {
-        "0": {
-          "kind": "missing",
-          "sentence": "___ 水",
-          "meaning": "hot water",
-          "choices": [
-            "冷",
-            "水",
-            "热"
-          ]
-        }
-      },
+      "x": 320,
+      "cards": []
+    },
+    {
+      "source": "S06",
+      "room": "PUDONG  •  CUSTOMS",
+      "objective": "Talk to the girl with the suitcases",
+      "x": 264,
       "cards": [
         [
-          "Which word was on the red tap?",
-          "",
-          "热"
+          "“Can you help me count our bags? I see one blue bag.”",
+          "一",
+          "How many blue bags?"
         ],
         [
-          "What does the blue label say?",
-          "",
-          "冷"
+          "“One blue and two red. That makes three!”",
+          "三",
+          "How many bags altogether?"
         ]
       ]
     },

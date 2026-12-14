@@ -11,7 +11,13 @@ const MODERN_HOTEL := preload("res://assets/art/backgrounds/hotel_facing.png")
 
 const WATERFRONT := preload("res://assets/art/backgrounds/jiangnan.png")
 const SHOP := preload("res://assets/art/props/hotel_and_shop.png")
+const HOTEL := preload("res://assets/art/props/river_hotel.png")
 const PICTURES := {
+	"电话": [HOTEL,Rect2(5,207,22,17)],
+	"火车": [preload("res://assets/art/props/high_speed_rail.png"),Rect2(384,0,256,94)],
+	"桌子": [HOTEL,Rect2(386,148,92,42)],
+	"杯子": [HOTEL,Rect2(414,149,14,11)],
+	"电脑": [HOTEL,Rect2(435,75,30,19)],
 	"水瓶": [SHOP,Rect2(8,154,12,25)],
 	"瓶": [SHOP,Rect2(8,154,12,25)],
 	"面包": [SHOP,Rect2(135,138,111,62)],
@@ -35,7 +41,7 @@ const PICTURES := {
 	"饭店": [MODERN_HOTEL, Rect2(520,0,1132,724)]
 }
 
-const TERMINAL_ICONS := {"咖啡":21,"水":10,"热":10,"冷":10,"包":19,"一":18,"三":19,"票":13}
+const TERMINAL_ICONS := {"椅子":9,"咖啡":21,"水":10,"热":10,"冷":10,"包":19,"一":18,"三":19,"票":13}
 
 var definition := Label.new()
 var pronunciation := AudioStreamPlayer.new()

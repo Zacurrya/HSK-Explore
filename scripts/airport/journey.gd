@@ -12,6 +12,7 @@ const GOLD := Color("#ffcf76")
 const MINT := Color("#9ce6d8")
 var art := Art.new()
 var book := Book.new()
+var checkpoint := preload("res://scripts/airport/checkpoint.gd").new()
 var chapter := preload("res://scripts/airport/jiangnan.gd").new()
 const History := preload("res://scripts/ui/card_history.gd")
 var history := History.new()
@@ -142,6 +143,7 @@ func _music(track: String) -> void:
 	music.play()
 
 func _clear() -> void:
+	ui.position = Vector2.ZERO
 	if is_instance_valid(feedback):
 		feedback.queue_free()
 		feedback = null
@@ -478,6 +480,8 @@ func _confirm() -> void:
 	fade.cross(_choose.bind(selected,true))
 
 func _choose(index: int, introduction := false) -> void:
+	if book.file.has_section("bosses"):
+		book.file.erase_section("bosses")
 	book.avatar = index
 	art.avatar = index
 	art.traveller = Traveller.sheet(index,book.look)
@@ -492,23 +496,26 @@ func _choose(index: int, introduction := false) -> void:
 
 func _bubble_guide() -> void:
 	_clear()
-	_panel(Rect2(116,116,408,188))
+	_panel(Rect2(116,116,408,218))
 	_label(book.route.bubbles.title,Rect2(126,125,388,22),13,MINT)
 	var icons := Control.new()
 	icons.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ui.add_child(icons)
-	var kinds := ["orange","blue","white"]
+	var kinds := ["orange","blue","white","arrow"]
 	icons.draw.connect(func():
 		for i in kinds.size():
-			Art.draw_bubble(icons,Vector2(143,167+i*35),kinds[i])
+			if kinds[i]=="arrow":
+				Art.chevron(icons,Vector2(143,269),Color.WHITE)
+			else:
+				Art.draw_bubble(icons,Vector2(143,167+i*35),kinds[i])
 	)
 	for i in kinds.size():
 		var kind: String = kinds[i]
 		var y := 154+i*35
-		_label(kind.capitalize(),Rect2(161,y,62,26),12,Art.BUBBLE_COLORS[kind])
+		_label(kind.capitalize(),Rect2(161,y,62,26),12,Art.BUBBLE_COLORS.get(kind,Color.WHITE))
 		_label(book.route.bubbles[kind],Rect2(233,y-4,273,34),12)
 		(ui.get_child(-1) as Label).horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-	_button("Got it",Rect2(417,267,88,26),_hud,true)
+	_button("Got it",Rect2(417,297,88,26),_hud,true)
 
 func _enter() -> void:
 	art.day.exits = []
@@ -516,7 +523,7 @@ func _enter() -> void:
 	current.x += Art.zone(current.source)*640
 	book.remember(current.source)
 	card = 0
-	art.room = "S05" if current.source in ["S06","S06-exit"] else current.source
+	art.room = "S05" if current.source=="S06-exit" else current.source
 	if current.source=="S03":
 		art.feet = Vector2(2096,566)
 		art.face = 2
@@ -526,8 +533,7 @@ func _enter() -> void:
 	elif current.source=="S05":
 		art.feet = Vector2(2880,620)
 	elif current.source=="S06":
-		current.objective = "Walk to belt 4 and help the family"
-		current.x = 3040
+		art.room = "customs"
 	elif current.source=="S02-water" and art.feet.x>640:
 		art.feet = Vector2(694,246)
 	if current.source=="S07" and not book.records.has("四十"):
@@ -542,8 +548,6 @@ func _enter() -> void:
 		art.face = 1
 	if current.source == "S06-exit":
 		art.picked = true
-		current.x = 2880
-		current.objective = "Walk through the door to customs"
 	if current.source == "S09-metro":
 		_music("rain")
 	if current.source == "S09-hotel":
@@ -558,8 +562,8 @@ func _hud() -> void:
 	art.traffic.populate("terminal" if art.room=="S02-water" else art.room)
 	music.volume_db = walking_music_db
 	art.marker = 0 if current.source=="S02" else current.x
-	if current.source in ["S05","S06","S06-exit"]:
-		art.marker_y = 45.0 if current.source=="S06-exit" else 350.0
+	if current.source in ["S05","S06-exit"]:
+		art.marker_y = 100.0 if current.source=="S06-exit" else 350.0
 	else:
 		art.marker_y = 193.0
 	if current.source=="S02":
@@ -590,11 +594,14 @@ func _hud() -> void:
 		art.marker_y = 177
 	if current.source=="S08" and maglev_phase==MaglevPhase.DOORS:
 		art.marker = -1
+	checkpoint.prepare(self)
 	var objective := Label.new()
 	objective.name = "Objective"
 	objective.text = "Walk toward arrivals" if current.source=="S02" else current.objective
 	if current.source=="S02-water" and art.feet.x<640:
 		objective.text = book.route.arrival_steps.gate
+	if not checkpoint.boss.is_empty():
+		objective.text = checkpoint.boss.objective
 	objective.position = Vector2(12,332)
 	objective.size = Vector2(406,24)
 	objective.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -679,6 +686,8 @@ func _menu() -> void:
 	get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn")
 
 func _near() -> bool:
+	if not checkpoint.boss.is_empty() and art.feet.distance_to(Vector2(checkpoint.boss.at[0],checkpoint.boss.at[1]))<45:
+		return true
 	if chapter.active:
 		return chapter.near_exit()!="" or art.feet.distance_to(Vector2(current.x,current.y))<42
 	if current.get("source","") in ["S12-night-corridor","S12-night-home-room"]:
@@ -701,7 +710,7 @@ func _near() -> bool:
 		return art.cab_time>=4.1 and art.feet.distance_to(Vector2(current.x,252))<53
 	if art.cleared:
 		return art.feet.distance_to(Vector2(current.x,177))<36
-	if current.source in ["S05","S06","S06-exit"]:
+	if current.source in ["S05","S06-exit"]:
 		return art.feet.distance_to(Vector2(current.x,45 if current.source=="S06-exit" else 350))<45
 	if current.source=="S03":
 		return absf(art.feet.x-current.x)<30 and absf(art.feet.y-271)<15
@@ -889,7 +898,7 @@ func _process(delta: float) -> void:
 			else:
 				next = next.clamp(Vector2(2061,265),Vector2(2130,585))
 		else:
-			next.x = maxf(next.x,1942)
+			next.x = maxf(next.x,3222 if current.source in ["S06","S07","S08"] else 1942)
 			if current.source=="S07":
 				ui.get_node("Location").text = "PUDONG  •  CUSTOMS" if next.x<3840 else current.room
 				ui.get_node("Objective").text = "Follow the green channel to arrivals" if next.x<3840 else current.objective
@@ -966,7 +975,11 @@ func _update_interaction() -> void:
 				closest = distance
 				encounter_index = index
 	art.active_encounter = encounter_index
-	action.disabled = not _near() and encounter_index<0 and not (art.room=="S09-night-street" and (art.mounted_bike>=0 or art.nearby_bike()>=0))
+	checkpoint.nearby_object()
+	if _near() or encounter_index>=0:
+		checkpoint.object_word = ""
+		art.discovery = Vector2.ZERO
+	action.disabled = checkpoint.object_word.is_empty() and not _near() and encounter_index<0 and not (art.room=="S09-night-street" and (art.mounted_bike>=0 or art.nearby_bike()>=0))
 	action.visible = not action.disabled
 	action.text = "A" if not Input.get_connected_joypads().is_empty() else "E"
 
@@ -996,11 +1009,18 @@ func _side_word(item: Dictionary) -> void:
 	_teach(item.word,"What is the Mandarin word for coffee?")
 
 func _interact() -> void:
-	if chapter.active:
-		if walking and _near():
-			chapter.interact()
-		return
 	if not walking:
+		return
+	_update_interaction()
+	if not checkpoint.boss.is_empty() and _near():
+		checkpoint.begin()
+		return
+	if not checkpoint.object_word.is_empty():
+		_show_vocab_card(checkpoint.object_word,"Continue",_return_to_place)
+		return
+	if chapter.active:
+		if _near():
+			chapter.interact()
 		return
 	if art.room=="S09-night-street":
 		if art.mounted_bike>=0:
@@ -1013,7 +1033,6 @@ func _interact() -> void:
 			phone_apps.game = self
 			phone_apps.launch(3)
 			return
-	_update_interaction()
 	if encounter_index>=0:
 		if art.room=="S09-night-street":
 			_meet_neighbour(art.encounters[encounter_index])
@@ -1166,8 +1185,6 @@ func _question(after_action := false) -> void:
 		_panel(Rect2(100,247,440,88))
 		_label(book.route.arrival_steps[action_key],Rect2(112,254,416,30),13)
 		_button("Continue",Rect2(416,295,112,30),_question.bind(true),true)
-	elif current.source=="S05" and line[1]=="particle" and line[2]=="吗":
-		_next()
 	elif line[1] == "particle":
 		_beat(line[0],_teach.bind(line[2],""),"Learn word")
 	elif line[1] == "service":
@@ -1472,12 +1489,17 @@ const TILE_HEIGHT := 35
 const TILE_HANZI := 14
 const TILE_PINYIN := 9
 
+var tile_widths := {}
+
 func _tile_width(word: String) -> float:
 	if word.is_empty():
 		return 39
+	if tile_widths.has(word):
+		return tile_widths[word]
 	var glyph := Ruby.new(word,"",TILE_HANZI,TILE_PINYIN)
 	var width := maxf(36,ceilf(glyph.get_combined_minimum_size().x)+10)
 	glyph.free()
+	tile_widths[word] = width
 	return width
 
 func _sentence_order() -> void:
@@ -1485,15 +1507,20 @@ func _sentence_order() -> void:
 	if ui.has_node("Slot0"):
 		history.active = false
 	_clear()
-	var panel_width := 220.0
+	var panel_width := 40.0 if checkpoint.building else 220.0
 	for word in exercise_choices:
 		panel_width += _tile_width(word)+6 if exercise_choices.size()>3 else 0.0
+	if checkpoint.building:
+		panel_width = maxf(390,panel_width)
+	elif current.source=="S05":
+		panel_width = maxf(panel_width,360)
 	panel_width = minf(panel_width,540.0)
-	if current.source=="S05":
-		panel_width = maxf(panel_width,360.0)
 	var left := (640-panel_width)/2
 	_panel(Rect2(left,173,panel_width,164))
 	_label(exercise.meaning,Rect2(left+10,179,panel_width-20,21),14)
+	if checkpoint.building:
+		checkpoint.frame_card()
+		_label(checkpoint.boss.name,Rect2(left+10,199,panel_width-20,18),11,GOLD)
 	var bank_widths := PackedFloat32Array()
 	var slot_widths := PackedFloat32Array()
 	var bank_x := 320.0
@@ -1573,6 +1600,11 @@ func _reset_tiles() -> void:
 	_sentence_order()
 
 func _submit_sentence() -> void:
+	if not ui.has_node("Slot0") or exercise_selection.has(""):
+		return
+	if checkpoint.building:
+		checkpoint.submit()
+		return
 	if exercise_selection==exercise.tiles:
 		_grade(answer)
 		return
@@ -1884,8 +1916,6 @@ func _next() -> void:
 		_question()
 	elif current.source=="S02-water":
 		chapter.airport(self,"welcome")
-	elif current.source=="S06-exit":
-		_cross_exit(_airport_departure_done,0.45)
 	elif current.source=="S03":
 		art.cleared = true
 		current.x = 2184
@@ -2874,7 +2904,7 @@ func _bag_man_answer(correct: bool) -> void:
 	if not correct:
 		_note("ELDERLY MAN","The question particle goes at the end.",_bag_man_recall,"Try again")
 		return
-	_note("","I nod and take hold of my suitcase. He smiles.",_question)
+	_note("","I nod and take hold of my suitcase. He smiles.",_next_stop)
 
 
 func _bag_reply_words() -> void:
