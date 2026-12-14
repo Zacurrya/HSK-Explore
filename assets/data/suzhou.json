@@ -1,0 +1,1960 @@
+{
+  "meta": {
+    "title": "Suzhou — A bridge between friends",
+    "status": "original draft; not connected to scenes",
+    "previous": "assets/data/pudong.json",
+    "setting": "Fictional compressed itinerary based on Suzhou canal scenery, not a verified travel guide"
+  },
+  "required_prior": [
+    "中国",
+    "上海",
+    "浦东",
+    "你好",
+    "谢谢",
+    "水",
+    "热",
+    "冷",
+    "名字",
+    "我",
+    "叫",
+    "包",
+    "哪儿",
+    "的",
+    "吗",
+    "一",
+    "三",
+    "票",
+    "要",
+    "二",
+    "快",
+    "地铁",
+    "饭店"
+  ],
+  "cast": {
+    "lin_tao": {
+      "name": "Lin Tao",
+      "voice": "zm_yunxi"
+    },
+    "clerk": {
+      "name": "Ticket clerk",
+      "voice": "zf_xiaoxiao"
+    },
+    "conductor": {
+      "name": "Conductor",
+      "voice": "zm_yunyang"
+    },
+    "guide": {
+      "name": "Local resident",
+      "voice": "zf_xiaoyi"
+    },
+    "tea": {
+      "name": "Tea shop owner",
+      "voice": "zf_xiaoxiao"
+    },
+    "vendor": {
+      "name": "Market vendor",
+      "voice": "zm_yunjian"
+    },
+    "visitor": {
+      "name": "Garden visitor",
+      "voice": "zf_xiaoyi"
+    },
+    "boatman": {
+      "name": "Boatman",
+      "voice": "zm_yunyang"
+    }
+  },
+  "vocabulary": {
+    "苏州": {
+      "pinyin": "Sūzhōu",
+      "meaning": "Suzhou",
+      "cue": "Phone map pin",
+      "hsk1_reference": false,
+      "first_stop": "SZ01",
+      "voice_ids": [
+        "word_82cf-5dde_female",
+        "word_82cf-5dde_male"
+      ]
+    },
+    "去": {
+      "pinyin": "qù",
+      "meaning": "go to",
+      "cue": "Departure board",
+      "hsk1_reference": true,
+      "first_stop": "SZ01",
+      "voice_ids": [
+        "word_53bb_female",
+        "word_53bb_male"
+      ]
+    },
+    "买": {
+      "pinyin": "mǎi",
+      "meaning": "buy",
+      "cue": "Ticket checkout",
+      "hsk1_reference": true,
+      "first_stop": "SZ01",
+      "voice_ids": [
+        "word_4e70_female",
+        "word_4e70_male"
+      ]
+    },
+    "火车": {
+      "pinyin": "huǒchē",
+      "meaning": "train",
+      "cue": "Intercity train",
+      "hsk1_reference": true,
+      "first_stop": "SZ02",
+      "voice_ids": [
+        "word_706b-8f66_female",
+        "word_706b-8f66_male"
+      ]
+    },
+    "坐": {
+      "pinyin": "zuò",
+      "meaning": "sit; take transport",
+      "cue": "Empty seat",
+      "hsk1_reference": true,
+      "first_stop": "SZ02",
+      "voice_ids": [
+        "word_5750_female",
+        "word_5750_male"
+      ]
+    },
+    "在": {
+      "pinyin": "zài",
+      "meaning": "be at; in",
+      "cue": "Bag by your seat",
+      "hsk1_reference": true,
+      "first_stop": "SZ02",
+      "voice_ids": [
+        "word_5728_female",
+        "word_5728_male"
+      ]
+    },
+    "请问": {
+      "pinyin": "qǐngwèn",
+      "meaning": "excuse me (asking a question)",
+      "cue": "Resident models a polite question",
+      "hsk1_reference": true,
+      "first_stop": "SZ03",
+      "voice_ids": [
+        "word_8bf7-95ee_female",
+        "word_8bf7-95ee_male"
+      ]
+    },
+    "这里": {
+      "pinyin": "zhèlǐ",
+      "meaning": "here",
+      "cue": "Current map marker",
+      "hsk1_reference": true,
+      "first_stop": "SZ03",
+      "voice_ids": [
+        "word_8fd9-91cc_female",
+        "word_8fd9-91cc_male"
+      ]
+    },
+    "那里": {
+      "pinyin": "nàlǐ",
+      "meaning": "there",
+      "cue": "Distant map marker",
+      "hsk1_reference": true,
+      "first_stop": "SZ03",
+      "voice_ids": [
+        "word_90a3-91cc_female",
+        "word_90a3-91cc_male"
+      ]
+    },
+    "茶": {
+      "pinyin": "chá",
+      "meaning": "tea",
+      "cue": "Cup of tea",
+      "hsk1_reference": true,
+      "first_stop": "SZ04",
+      "voice_ids": [
+        "word_8336_female",
+        "word_8336_male"
+      ]
+    },
+    "喝": {
+      "pinyin": "hē",
+      "meaning": "drink",
+      "cue": "Owner takes a sip",
+      "hsk1_reference": true,
+      "first_stop": "SZ04",
+      "voice_ids": [
+        "word_559d_female",
+        "word_559d_male"
+      ]
+    },
+    "面包": {
+      "pinyin": "miànbāo",
+      "meaning": "bread",
+      "cue": "Loaf; distinguish from 包",
+      "hsk1_reference": true,
+      "first_stop": "SZ04",
+      "voice_ids": [
+        "word_9762-5305_female",
+        "word_9762-5305_male"
+      ]
+    },
+    "多少": {
+      "pinyin": "duōshao",
+      "meaning": "how much; how many",
+      "cue": "Price label",
+      "hsk1_reference": true,
+      "first_stop": "SZ05",
+      "voice_ids": [
+        "word_591a-5c11_female",
+        "word_591a-5c11_male"
+      ]
+    },
+    "钱": {
+      "pinyin": "qián",
+      "meaning": "money",
+      "cue": "Wallet",
+      "hsk1_reference": true,
+      "first_stop": "SZ05",
+      "voice_ids": [
+        "word_94b1_female",
+        "word_94b1_male"
+      ]
+    },
+    "块": {
+      "pinyin": "kuài",
+      "meaning": "yuan (colloquial price unit)",
+      "cue": "Fictional ¥3 price",
+      "hsk1_reference": true,
+      "first_stop": "SZ05",
+      "voice_ids": [
+        "word_5757_female",
+        "word_5757_male"
+      ]
+    },
+    "看": {
+      "pinyin": "kàn",
+      "meaning": "look; see",
+      "cue": "Framed garden window",
+      "hsk1_reference": true,
+      "first_stop": "SZ06",
+      "voice_ids": [
+        "word_770b_female",
+        "word_770b_male"
+      ]
+    },
+    "好看": {
+      "pinyin": "hǎokàn",
+      "meaning": "beautiful; nice-looking",
+      "cue": "Pond and pavilion",
+      "hsk1_reference": true,
+      "first_stop": "SZ06",
+      "voice_ids": [
+        "word_597d-770b_female",
+        "word_597d-770b_male"
+      ]
+    },
+    "喜欢": {
+      "pinyin": "xǐhuan",
+      "meaning": "like",
+      "cue": "Choose a favourite view",
+      "hsk1_reference": true,
+      "first_stop": "SZ06",
+      "voice_ids": [
+        "word_559c-6b22_female",
+        "word_559c-6b22_male"
+      ]
+    },
+    "桥": {
+      "pinyin": "qiáo",
+      "meaning": "bridge",
+      "cue": "Stone bridge in his photo",
+      "hsk1_reference": false,
+      "first_stop": "SZ07",
+      "voice_ids": [
+        "word_6865_female",
+        "word_6865_male"
+      ]
+    },
+    "朋友": {
+      "pinyin": "péngyou",
+      "meaning": "friend",
+      "cue": "Lin Tao's contact portrait",
+      "hsk1_reference": true,
+      "first_stop": "SZ07",
+      "voice_ids": [
+        "word_670b-53cb_female",
+        "word_670b-53cb_male"
+      ]
+    },
+    "再见": {
+      "pinyin": "zàijiàn",
+      "meaning": "goodbye",
+      "cue": "Boatman waves",
+      "hsk1_reference": true,
+      "first_stop": "SZ07",
+      "voice_ids": [
+        "word_518d-89c1_female",
+        "word_518d-89c1_male"
+      ]
+    },
+    "现在": {
+      "pinyin": "xiànzài",
+      "meaning": "now",
+      "cue": "Phone clock",
+      "hsk1_reference": true,
+      "first_stop": "SZ08",
+      "voice_ids": [
+        "word_73b0-5728_female",
+        "word_73b0-5728_male"
+      ]
+    },
+    "明天": {
+      "pinyin": "míngtiān",
+      "meaning": "tomorrow",
+      "cue": "Next day on calendar",
+      "hsk1_reference": true,
+      "first_stop": "SZ08",
+      "voice_ids": [
+        "word_660e-5929_female",
+        "word_660e-5929_male"
+      ]
+    },
+    "想": {
+      "pinyin": "xiǎng",
+      "meaning": "would like to; want to",
+      "cue": "Thought bubble about a train",
+      "hsk1_reference": true,
+      "first_stop": "SZ08",
+      "voice_ids": [
+        "word_60f3_female",
+        "word_60f3_male"
+      ]
+    }
+  },
+  "stops": [
+    {
+      "id": "SZ01",
+      "title": "An invitation",
+      "location": "Shanghai Hongqiao station",
+      "objective": "Buy a ticket to Suzhou",
+      "npc": "clerk",
+      "grammar": "Use 去 + destination; 买 + object; reuse 要.",
+      "cards": [
+        {
+          "kind": "dialogue",
+          "speaker": "lin_tao",
+          "hanzi": "你好！来苏州吧！",
+          "pinyin": "Nǐ hǎo! Lái Sūzhōu ba!",
+          "english": "Hey! Come to Suzhou!",
+          "literal": "hello · come · Suzhou · suggestion",
+          "tokens": [
+            "你好",
+            "！",
+            "来",
+            "苏州",
+            "吧",
+            "！"
+          ],
+          "voice_id": "sz01_0",
+          "beat": 0
+        },
+        {
+          "kind": "recall",
+          "prompt": "Greet Lin Tao.",
+          "target": "你好",
+          "blank": "＿＿！",
+          "correction": {
+            "hanzi": "你好！",
+            "pinyin": "Nǐ hǎo!",
+            "english": "Hello!"
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "teach",
+          "word": "苏州",
+          "cue": "Phone map pin"
+        },
+        {
+          "kind": "recall",
+          "prompt": "Name the destination on the map.",
+          "target": "苏州",
+          "blank": "＿＿",
+          "correction": {
+            "hanzi": "苏州",
+            "pinyin": "Sūzhōu",
+            "english": "Suzhou"
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "clerk",
+          "hanzi": "去哪儿？",
+          "pinyin": "Qù nǎr?",
+          "english": "Where are you going?",
+          "literal": "go · where",
+          "tokens": [
+            "去",
+            "哪儿",
+            "？"
+          ],
+          "voice_id": "sz01_4",
+          "beat": 0
+        },
+        {
+          "kind": "teach",
+          "word": "去",
+          "cue": "Departure board"
+        },
+        {
+          "kind": "recall",
+          "prompt": "Complete 'go to Suzhou'.",
+          "target": "去",
+          "blank": "＿苏州",
+          "correction": {
+            "hanzi": "去苏州",
+            "pinyin": "Qù Sūzhōu",
+            "english": "Go to Suzhou"
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "clerk",
+          "hanzi": "买票吗？",
+          "pinyin": "Mǎi piào ma?",
+          "english": "Buying a ticket?",
+          "literal": "buy · ticket · yes/no",
+          "tokens": [
+            "买",
+            "票",
+            "吗",
+            "？"
+          ],
+          "voice_id": "sz01_7",
+          "beat": 0
+        },
+        {
+          "kind": "teach",
+          "word": "买",
+          "cue": "Ticket checkout"
+        },
+        {
+          "kind": "grammar",
+          "rule": "Use 要 before an action you want to do. Put the object after 买.",
+          "example": "我要买票。",
+          "pinyin": "Wǒ yào mǎi piào.",
+          "literal": "I · want · buy · ticket",
+          "english": "I want to buy a ticket."
+        },
+        {
+          "kind": "recall",
+          "prompt": "Complete 'I want to buy a ticket'.",
+          "target": "买",
+          "blank": "我要＿票。",
+          "correction": {
+            "hanzi": "我要买票。",
+            "pinyin": "Wǒ yào mǎi piào.",
+            "english": "I want to buy a ticket."
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "recall",
+          "prompt": "Thank the clerk.",
+          "target": "谢谢",
+          "blank": "＿＿！",
+          "correction": {
+            "hanzi": "谢谢！",
+            "pinyin": "Xièxie!",
+            "english": "Thank you!"
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        }
+      ]
+    },
+    {
+      "id": "SZ02",
+      "title": "The right train",
+      "location": "Intercity train",
+      "objective": "Find your seat",
+      "npc": "conductor",
+      "grammar": "坐 + transport; 在 + place; reuse 吗 and 的.",
+      "cards": [
+        {
+          "kind": "dialogue",
+          "speaker": "conductor",
+          "hanzi": "去苏州吗？",
+          "pinyin": "Qù Sūzhōu ma?",
+          "english": "Going to Suzhou?",
+          "literal": "go · Suzhou · yes/no",
+          "tokens": [
+            "去",
+            "苏州",
+            "吗",
+            "？"
+          ],
+          "voice_id": "sz02_0",
+          "beat": 0
+        },
+        {
+          "kind": "recall",
+          "prompt": "Complete your destination.",
+          "target": "苏州",
+          "blank": "去＿＿。",
+          "correction": {
+            "hanzi": "去苏州。",
+            "pinyin": "Qù Sūzhōu.",
+            "english": "Going to Suzhou."
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "recall",
+          "prompt": "Turn the statement into a yes/no question.",
+          "target": "吗",
+          "blank": "去苏州＿？",
+          "correction": {
+            "hanzi": "去苏州吗？",
+            "pinyin": "Qù Sūzhōu ma?",
+            "english": "Going to Suzhou?"
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "conductor",
+          "hanzi": "这是去苏州的火车。",
+          "pinyin": "Zhè shì qù Sūzhōu de huǒchē.",
+          "english": "This is the train to Suzhou.",
+          "literal": "this · is · go · Suzhou · linker · train",
+          "tokens": [
+            "这",
+            "是",
+            "去",
+            "苏州",
+            "的",
+            "火车",
+            "。"
+          ],
+          "voice_id": "sz02_3",
+          "beat": 0
+        },
+        {
+          "kind": "teach",
+          "word": "火车",
+          "cue": "Intercity train"
+        },
+        {
+          "kind": "recall",
+          "prompt": "Name the vehicle.",
+          "target": "火车",
+          "blank": "＿＿",
+          "correction": {
+            "hanzi": "火车",
+            "pinyin": "Huǒchē",
+            "english": "Train"
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "conductor",
+          "hanzi": "请坐。",
+          "pinyin": "Qǐng zuò.",
+          "english": "Please sit.",
+          "literal": "please · sit",
+          "tokens": [
+            "请",
+            "坐",
+            "。"
+          ],
+          "voice_id": "sz02_6",
+          "beat": 0
+        },
+        {
+          "kind": "teach",
+          "word": "坐",
+          "cue": "Empty seat"
+        },
+        {
+          "kind": "recall",
+          "prompt": "Complete 'take the train'.",
+          "target": "坐",
+          "blank": "＿火车",
+          "correction": {
+            "hanzi": "坐火车",
+            "pinyin": "Zuò huǒchē",
+            "english": "Take the train"
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "conductor",
+          "hanzi": "你的包在这儿。",
+          "pinyin": "Nǐ de bāo zài zhèr.",
+          "english": "Your bag is here.",
+          "literal": "you · ownership · bag · at · here",
+          "tokens": [
+            "你",
+            "的",
+            "包",
+            "在",
+            "这儿",
+            "。"
+          ],
+          "voice_id": "sz02_9",
+          "beat": 0
+        },
+        {
+          "kind": "teach",
+          "word": "在",
+          "cue": "Bag by your seat"
+        },
+        {
+          "kind": "grammar",
+          "rule": "Put the location after 在. Use 哪儿 in the same position to ask where.",
+          "example": "包在哪儿？",
+          "pinyin": "Bāo zài nǎr?",
+          "literal": "bag · at · where",
+          "english": "Where is the bag?"
+        },
+        {
+          "kind": "recall",
+          "prompt": "Ask where your bag is.",
+          "target": "在",
+          "blank": "包＿哪儿？",
+          "correction": {
+            "hanzi": "包在哪儿？",
+            "pinyin": "Bāo zài nǎr?",
+            "english": "Where is the bag?"
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "recall",
+          "prompt": "Complete 'my ticket'.",
+          "target": "的",
+          "blank": "我＿票",
+          "correction": {
+            "hanzi": "我的票",
+            "pinyin": "Wǒ de piào",
+            "english": "My ticket"
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        }
+      ]
+    },
+    {
+      "id": "SZ03",
+      "title": "Finding the old town",
+      "location": "Suzhou station / old town approach",
+      "objective": "Ask for directions",
+      "npc": "guide",
+      "grammar": "Polite opener 请问; contrast 这里 and 那里.",
+      "cards": [
+        {
+          "kind": "dialogue",
+          "speaker": "guide",
+          "hanzi": "你好！去哪儿？",
+          "pinyin": "Nǐ hǎo! Qù nǎr?",
+          "english": "Hello! Where are you going?",
+          "literal": "hello · go · where",
+          "tokens": [
+            "你好",
+            "！",
+            "去",
+            "哪儿",
+            "？"
+          ],
+          "voice_id": "sz03_0",
+          "beat": 0
+        },
+        {
+          "kind": "recall",
+          "prompt": "Recall the word for where.",
+          "target": "哪儿",
+          "blank": "去＿＿？",
+          "correction": {
+            "hanzi": "去哪儿？",
+            "pinyin": "Qù nǎr?",
+            "english": "Where are you going?"
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "guide",
+          "hanzi": "请问，地铁在哪儿？",
+          "pinyin": "Qǐngwèn, dìtiě zài nǎr?",
+          "english": "Excuse me, where is the metro?",
+          "literal": "excuse me · metro · at · where",
+          "tokens": [
+            "请问",
+            "，",
+            "地铁",
+            "在",
+            "哪儿",
+            "？"
+          ],
+          "voice_id": "sz03_2",
+          "beat": 0
+        },
+        {
+          "kind": "teach",
+          "word": "请问",
+          "cue": "Resident models a polite question"
+        },
+        {
+          "kind": "recall",
+          "prompt": "Start a polite question.",
+          "target": "请问",
+          "blank": "＿＿，地铁在哪儿？",
+          "correction": {
+            "hanzi": "请问，地铁在哪儿？",
+            "pinyin": "Qǐngwèn, dìtiě zài nǎr?",
+            "english": "Excuse me, where is the metro?"
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "guide",
+          "hanzi": "在这里。",
+          "pinyin": "Zài zhèlǐ.",
+          "english": "It's here.",
+          "literal": "at · here",
+          "tokens": [
+            "在",
+            "这里",
+            "。"
+          ],
+          "voice_id": "sz03_5",
+          "beat": 0
+        },
+        {
+          "kind": "teach",
+          "word": "这里",
+          "cue": "Current map marker"
+        },
+        {
+          "kind": "recall",
+          "prompt": "Point to your current location.",
+          "target": "这里",
+          "blank": "在＿＿。",
+          "correction": {
+            "hanzi": "在这里。",
+            "pinyin": "Zài zhèlǐ.",
+            "english": "It's here."
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "guide",
+          "hanzi": "在那里。",
+          "pinyin": "Zài nàlǐ.",
+          "english": "It's there.",
+          "literal": "at · there",
+          "tokens": [
+            "在",
+            "那里",
+            "。"
+          ],
+          "voice_id": "sz03_8",
+          "beat": 0
+        },
+        {
+          "kind": "teach",
+          "word": "那里",
+          "cue": "Distant map marker"
+        },
+        {
+          "kind": "recall",
+          "prompt": "Point to the distant location.",
+          "target": "那里",
+          "blank": "在＿＿。",
+          "correction": {
+            "hanzi": "在那里。",
+            "pinyin": "Zài nàlǐ.",
+            "english": "It's there."
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "recall",
+          "prompt": "Ask where the train is.",
+          "target": "在",
+          "blank": "火车＿哪儿？",
+          "correction": {
+            "hanzi": "火车在哪儿？",
+            "pinyin": "Huǒchē zài nǎr?",
+            "english": "Where is the train?"
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        }
+      ]
+    },
+    {
+      "id": "SZ04",
+      "title": "Tea beside the water",
+      "location": "Pingjiang Road-inspired tea stall",
+      "objective": "Choose a drink",
+      "npc": "tea",
+      "grammar": "喝 + drink; reuse 要 and 吗.",
+      "cards": [
+        {
+          "kind": "dialogue",
+          "speaker": "tea",
+          "hanzi": "你好！喝茶吗？",
+          "pinyin": "Nǐ hǎo! Hē chá ma?",
+          "english": "Hello! Would you like tea?",
+          "literal": "hello · drink · tea · yes/no",
+          "tokens": [
+            "你好",
+            "！",
+            "喝",
+            "茶",
+            "吗",
+            "？"
+          ],
+          "voice_id": "sz04_0",
+          "beat": 0
+        },
+        {
+          "kind": "teach",
+          "word": "茶",
+          "cue": "Cup of tea"
+        },
+        {
+          "kind": "recall",
+          "prompt": "Name the drink.",
+          "target": "茶",
+          "blank": "＿",
+          "correction": {
+            "hanzi": "茶",
+            "pinyin": "Chá",
+            "english": "Tea"
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "teach",
+          "word": "喝",
+          "cue": "Owner takes a sip"
+        },
+        {
+          "kind": "recall",
+          "prompt": "Complete 'drink tea'.",
+          "target": "喝",
+          "blank": "＿茶",
+          "correction": {
+            "hanzi": "喝茶",
+            "pinyin": "Hē chá",
+            "english": "Drink tea"
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "tea",
+          "hanzi": "要面包吗？",
+          "pinyin": "Yào miànbāo ma?",
+          "english": "Would you like bread?",
+          "literal": "want · bread · yes/no",
+          "tokens": [
+            "要",
+            "面包",
+            "吗",
+            "？"
+          ],
+          "voice_id": "sz04_5",
+          "beat": 0
+        },
+        {
+          "kind": "teach",
+          "word": "面包",
+          "cue": "Loaf; distinguish from 包"
+        },
+        {
+          "kind": "recall",
+          "prompt": "Name the bread.",
+          "target": "面包",
+          "blank": "我要＿＿。",
+          "correction": {
+            "hanzi": "我要面包。",
+            "pinyin": "Wǒ yào miànbāo.",
+            "english": "I want bread."
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "recall",
+          "prompt": "Complete 'I want tea'.",
+          "target": "要",
+          "blank": "我＿茶。",
+          "correction": {
+            "hanzi": "我要茶。",
+            "pinyin": "Wǒ yào chá.",
+            "english": "I want tea."
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "recall",
+          "prompt": "Recall the word hot.",
+          "target": "热",
+          "blank": "＿水",
+          "correction": {
+            "hanzi": "热水",
+            "pinyin": "Rè shuǐ",
+            "english": "Hot water"
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "recall",
+          "prompt": "The owner points to your table. Complete 'here'.",
+          "target": "这里",
+          "blank": "在＿＿。",
+          "correction": {
+            "hanzi": "在这里。",
+            "pinyin": "Zài zhèlǐ.",
+            "english": "It's here."
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "personal_choice",
+          "prompt": "Choose what you actually want.",
+          "options": [
+            "我要茶。",
+            "我要水。",
+            "我要面包。",
+            "谢谢！"
+          ],
+          "graded": false,
+          "beat": 0
+        }
+      ]
+    },
+    {
+      "id": "SZ05",
+      "title": "The canal market",
+      "location": "Fictional canal-side market",
+      "objective": "Ask the price of a snack",
+      "npc": "vendor",
+      "grammar": "多少钱; number + 块; recall 买, 面包 and 三.",
+      "cards": [
+        {
+          "kind": "dialogue",
+          "speaker": "vendor",
+          "hanzi": "买面包吗？",
+          "pinyin": "Mǎi miànbāo ma?",
+          "english": "Buying bread?",
+          "literal": "buy · bread · yes/no",
+          "tokens": [
+            "买",
+            "面包",
+            "吗",
+            "？"
+          ],
+          "voice_id": "sz05_0",
+          "beat": 0
+        },
+        {
+          "kind": "recall",
+          "prompt": "Complete your purchase request.",
+          "target": "买",
+          "blank": "我要＿面包。",
+          "correction": {
+            "hanzi": "我要买面包。",
+            "pinyin": "Wǒ yào mǎi miànbāo.",
+            "english": "I want to buy bread."
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "vendor",
+          "hanzi": "多少钱？",
+          "pinyin": "Duōshao qián?",
+          "english": "How much is it?",
+          "literal": "how much · money",
+          "tokens": [
+            "多少",
+            "钱",
+            "？"
+          ],
+          "voice_id": "sz05_2",
+          "beat": 0
+        },
+        {
+          "kind": "teach",
+          "word": "多少",
+          "cue": "Price label"
+        },
+        {
+          "kind": "recall",
+          "prompt": "Complete the price question.",
+          "target": "多少",
+          "blank": "＿＿钱？",
+          "correction": {
+            "hanzi": "多少钱？",
+            "pinyin": "Duōshao qián?",
+            "english": "How much?"
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "teach",
+          "word": "钱",
+          "cue": "Wallet"
+        },
+        {
+          "kind": "recall",
+          "prompt": "Complete the price question.",
+          "target": "钱",
+          "blank": "多少＿？",
+          "correction": {
+            "hanzi": "多少钱？",
+            "pinyin": "Duōshao qián?",
+            "english": "How much?"
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "vendor",
+          "hanzi": "三块。",
+          "pinyin": "Sān kuài.",
+          "english": "Three yuan.",
+          "literal": "three · colloquial yuan",
+          "tokens": [
+            "三",
+            "块",
+            "。"
+          ],
+          "voice_id": "sz05_7",
+          "beat": 0
+        },
+        {
+          "kind": "teach",
+          "word": "块",
+          "cue": "Fictional ¥3 price"
+        },
+        {
+          "kind": "recall",
+          "prompt": "Complete the price unit.",
+          "target": "块",
+          "blank": "三＿。",
+          "correction": {
+            "hanzi": "三块。",
+            "pinyin": "Sān kuài.",
+            "english": "Three yuan."
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "recall",
+          "prompt": "Recall the number in the price.",
+          "target": "三",
+          "blank": "＿块。",
+          "correction": {
+            "hanzi": "三块。",
+            "pinyin": "Sān kuài.",
+            "english": "Three yuan."
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "recall",
+          "prompt": "Thank the vendor.",
+          "target": "谢谢",
+          "blank": "＿＿！",
+          "correction": {
+            "hanzi": "谢谢！",
+            "pinyin": "Xièxie!",
+            "english": "Thank you!"
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        }
+      ]
+    },
+    {
+      "id": "SZ06",
+      "title": "Through the garden",
+      "location": "Suzhou classical garden-inspired courtyard",
+      "objective": "Explore and choose a favourite view",
+      "npc": "visitor",
+      "grammar": "看 + object; 好看; 喜欢 + noun or verb phrase.",
+      "cards": [
+        {
+          "kind": "dialogue",
+          "speaker": "visitor",
+          "hanzi": "你看！真好看！",
+          "pinyin": "Nǐ kàn! Zhēn hǎokàn!",
+          "english": "Look! It's beautiful!",
+          "literal": "you · look · really · beautiful",
+          "tokens": [
+            "你",
+            "看",
+            "！",
+            "真",
+            "好看",
+            "！"
+          ],
+          "voice_id": "sz06_0",
+          "beat": 0
+        },
+        {
+          "kind": "teach",
+          "word": "看",
+          "cue": "Framed garden window"
+        },
+        {
+          "kind": "recall",
+          "prompt": "Recall the word look.",
+          "target": "看",
+          "blank": "你＿！",
+          "correction": {
+            "hanzi": "你看！",
+            "pinyin": "Nǐ kàn!",
+            "english": "Look!"
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "teach",
+          "word": "好看",
+          "cue": "Pond and pavilion"
+        },
+        {
+          "kind": "recall",
+          "prompt": "Describe the view.",
+          "target": "好看",
+          "blank": "＿＿！",
+          "correction": {
+            "hanzi": "好看！",
+            "pinyin": "Hǎokàn!",
+            "english": "Beautiful!"
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "visitor",
+          "hanzi": "你喜欢苏州吗？",
+          "pinyin": "Nǐ xǐhuan Sūzhōu ma?",
+          "english": "Do you like Suzhou?",
+          "literal": "you · like · Suzhou · yes/no",
+          "tokens": [
+            "你",
+            "喜欢",
+            "苏州",
+            "吗",
+            "？"
+          ],
+          "voice_id": "sz06_5",
+          "beat": 0
+        },
+        {
+          "kind": "teach",
+          "word": "喜欢",
+          "cue": "Choose a favourite view"
+        },
+        {
+          "kind": "grammar",
+          "rule": "Use 喜欢 before a thing or activity. Add 吗 to ask a yes/no question.",
+          "example": "我喜欢苏州。",
+          "pinyin": "Wǒ xǐhuan Sūzhōu.",
+          "literal": "I · like · Suzhou",
+          "english": "I like Suzhou."
+        },
+        {
+          "kind": "recall",
+          "prompt": "Complete a possible response.",
+          "target": "喜欢",
+          "blank": "我＿＿苏州。",
+          "correction": {
+            "hanzi": "我喜欢苏州。",
+            "pinyin": "Wǒ xǐhuan Sūzhōu.",
+            "english": "I like Suzhou."
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "recall",
+          "prompt": "Ask if someone likes drinking tea.",
+          "target": "喝",
+          "blank": "你喜欢＿茶吗？",
+          "correction": {
+            "hanzi": "你喜欢喝茶吗？",
+            "pinyin": "Nǐ xǐhuan hē chá ma?",
+            "english": "Do you like drinking tea?"
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "recall",
+          "prompt": "Start a polite question about the exit.",
+          "target": "请问",
+          "blank": "＿＿，出口在哪儿？",
+          "correction": {
+            "hanzi": "请问，出口在哪儿？",
+            "pinyin": "Qǐngwèn, chūkǒu zài nǎr?",
+            "english": "Excuse me, where is the exit?"
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "recall",
+          "prompt": "Point to the farther pavilion.",
+          "target": "那里",
+          "blank": "在＿＿。",
+          "correction": {
+            "hanzi": "在那里。",
+            "pinyin": "Zài nàlǐ.",
+            "english": "It's there."
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        }
+      ]
+    },
+    {
+      "id": "SZ07",
+      "title": "A friend across the canal",
+      "location": "Canal bank",
+      "objective": "Find the bridge from Lin Tao's photo",
+      "npc": "boatman",
+      "grammar": "Ownership and location with a new landmark and person.",
+      "cards": [
+        {
+          "kind": "dialogue",
+          "speaker": "lin_tao",
+          "hanzi": "我在桥上。",
+          "pinyin": "Wǒ zài qiáo shàng.",
+          "english": "I'm on the bridge.",
+          "literal": "I · at · bridge · on",
+          "tokens": [
+            "我",
+            "在",
+            "桥",
+            "上",
+            "。"
+          ],
+          "voice_id": "sz07_0",
+          "beat": 0
+        },
+        {
+          "kind": "teach",
+          "word": "桥",
+          "cue": "Stone bridge in his photo"
+        },
+        {
+          "kind": "recall",
+          "prompt": "Name the landmark.",
+          "target": "桥",
+          "blank": "＿",
+          "correction": {
+            "hanzi": "桥",
+            "pinyin": "Qiáo",
+            "english": "Bridge"
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "boatman",
+          "hanzi": "你的朋友在那边。",
+          "pinyin": "Nǐ de péngyou zài nàbiān.",
+          "english": "Your friend is over there.",
+          "literal": "you · ownership · friend · at · that side",
+          "tokens": [
+            "你",
+            "的",
+            "朋友",
+            "在",
+            "那边",
+            "。"
+          ],
+          "voice_id": "sz07_3",
+          "beat": 0
+        },
+        {
+          "kind": "teach",
+          "word": "朋友",
+          "cue": "Lin Tao's contact portrait"
+        },
+        {
+          "kind": "recall",
+          "prompt": "Complete 'my friend'.",
+          "target": "朋友",
+          "blank": "我的＿＿",
+          "correction": {
+            "hanzi": "我的朋友",
+            "pinyin": "Wǒ de péngyou",
+            "english": "My friend"
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "recall",
+          "prompt": "Ask where the bridge is.",
+          "target": "哪儿",
+          "blank": "桥在＿＿？",
+          "correction": {
+            "hanzi": "桥在哪儿？",
+            "pinyin": "Qiáo zài nǎr?",
+            "english": "Where is the bridge?"
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "recall",
+          "prompt": "The boatman points across the canal.",
+          "target": "那里",
+          "blank": "在＿＿。",
+          "correction": {
+            "hanzi": "在那里。",
+            "pinyin": "Zài nàlǐ.",
+            "english": "It's there."
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "boatman",
+          "hanzi": "再见！",
+          "pinyin": "Zàijiàn!",
+          "english": "See you!",
+          "literal": "again · see",
+          "tokens": [
+            "再见",
+            "！"
+          ],
+          "voice_id": "sz07_8",
+          "beat": 0
+        },
+        {
+          "kind": "teach",
+          "word": "再见",
+          "cue": "Boatman waves"
+        },
+        {
+          "kind": "recall",
+          "prompt": "Say goodbye.",
+          "target": "再见",
+          "blank": "＿＿！",
+          "correction": {
+            "hanzi": "再见！",
+            "pinyin": "Zàijiàn!",
+            "english": "See you!"
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        }
+      ]
+    },
+    {
+      "id": "SZ08",
+      "title": "Almost there",
+      "location": "Canal-side lane",
+      "objective": "Read Lin Tao's message",
+      "npc": "lin_tao",
+      "grammar": "Time words; 想 + verb for wishes.",
+      "cards": [
+        {
+          "kind": "dialogue",
+          "speaker": "lin_tao",
+          "hanzi": "我现在在桥上。",
+          "pinyin": "Wǒ xiànzài zài qiáo shàng.",
+          "english": "I'm on the bridge now.",
+          "literal": "I · now · at · bridge · on",
+          "tokens": [
+            "我",
+            "现在",
+            "在",
+            "桥",
+            "上",
+            "。"
+          ],
+          "voice_id": "sz08_0",
+          "beat": 0
+        },
+        {
+          "kind": "teach",
+          "word": "现在",
+          "cue": "Phone clock"
+        },
+        {
+          "kind": "recall",
+          "prompt": "Complete 'I'm here now'.",
+          "target": "现在",
+          "blank": "我＿＿在这里。",
+          "correction": {
+            "hanzi": "我现在在这里。",
+            "pinyin": "Wǒ xiànzài zài zhèlǐ.",
+            "english": "I'm here now."
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "lin_tao",
+          "hanzi": "明天想去哪儿？",
+          "pinyin": "Míngtiān xiǎng qù nǎr?",
+          "english": "Where do you want to go tomorrow?",
+          "literal": "tomorrow · wish · go · where",
+          "tokens": [
+            "明天",
+            "想",
+            "去",
+            "哪儿",
+            "？"
+          ],
+          "voice_id": "sz08_3",
+          "beat": 0
+        },
+        {
+          "kind": "teach",
+          "word": "明天",
+          "cue": "Next day on calendar"
+        },
+        {
+          "kind": "recall",
+          "prompt": "Complete 'go to Suzhou tomorrow'.",
+          "target": "明天",
+          "blank": "＿＿去苏州。",
+          "correction": {
+            "hanzi": "明天去苏州。",
+            "pinyin": "Míngtiān qù Sūzhōu.",
+            "english": "Go to Suzhou tomorrow."
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "teach",
+          "word": "想",
+          "cue": "Thought bubble about a train"
+        },
+        {
+          "kind": "recall",
+          "prompt": "Complete 'I'd like to take the train'.",
+          "target": "想",
+          "blank": "我＿坐火车。",
+          "correction": {
+            "hanzi": "我想坐火车。",
+            "pinyin": "Wǒ xiǎng zuò huǒchē.",
+            "english": "I'd like to take the train."
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "recall",
+          "prompt": "Recall the meeting landmark.",
+          "target": "桥",
+          "blank": "我在＿上。",
+          "correction": {
+            "hanzi": "我在桥上。",
+            "pinyin": "Wǒ zài qiáo shàng.",
+            "english": "I'm on the bridge."
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        }
+      ]
+    },
+    {
+      "id": "SZ09",
+      "title": "A bridge between friends",
+      "location": "Scenic stone canal bridge inspired by Pingjiang Road",
+      "objective": "Meet Lin Tao and catch up in Mandarin",
+      "npc": "lin_tao",
+      "grammar": "No new targets; cumulative conversation; choices are ungraded.",
+      "cards": [
+        {
+          "kind": "dialogue",
+          "speaker": "lin_tao",
+          "hanzi": "你好！",
+          "pinyin": "Nǐ hǎo!",
+          "english": "Hey!",
+          "literal": "hello",
+          "tokens": [
+            "你好",
+            "！"
+          ],
+          "voice_id": "sz09_0",
+          "beat": 1
+        },
+        {
+          "kind": "recall",
+          "prompt": "Greet your friend.",
+          "target": "你好",
+          "blank": "＿＿！",
+          "correction": {
+            "hanzi": "你好！",
+            "pinyin": "Nǐ hǎo!",
+            "english": "Hello!"
+          },
+          "beat": 1,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "lin_tao",
+          "hanzi": "你坐火车来的吗？",
+          "pinyin": "Nǐ zuò huǒchē lái de ma?",
+          "english": "Did you come by train?",
+          "literal": "you · take · train · come · construction · yes/no",
+          "tokens": [
+            "你",
+            "坐",
+            "火车",
+            "来",
+            "的",
+            "吗",
+            "？"
+          ],
+          "voice_id": "sz09_2",
+          "beat": 2
+        },
+        {
+          "kind": "recall",
+          "prompt": "Tell him how you travelled.",
+          "target": "坐",
+          "blank": "＿火车",
+          "correction": {
+            "hanzi": "坐火车",
+            "pinyin": "Zuò huǒchē",
+            "english": "Take the train"
+          },
+          "beat": 2,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "recall",
+          "prompt": "Recall the train itself.",
+          "target": "火车",
+          "blank": "坐＿＿",
+          "correction": {
+            "hanzi": "坐火车",
+            "pinyin": "Zuò huǒchē",
+            "english": "Take the train"
+          },
+          "beat": 2,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "recall",
+          "prompt": "Recall your destination.",
+          "target": "去",
+          "blank": "＿苏州",
+          "correction": {
+            "hanzi": "去苏州",
+            "pinyin": "Qù Sūzhōu",
+            "english": "Go to Suzhou"
+          },
+          "beat": 2,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "lin_tao",
+          "hanzi": "你买了什么？",
+          "pinyin": "Nǐ mǎi le shénme?",
+          "english": "What did you buy?",
+          "literal": "you · buy · completed · what",
+          "tokens": [
+            "你",
+            "买",
+            "了",
+            "什么",
+            "？"
+          ],
+          "voice_id": "sz09_6",
+          "beat": 3
+        },
+        {
+          "kind": "recall",
+          "prompt": "What did you see at the snack stall?",
+          "target": "面包",
+          "blank": "＿＿",
+          "correction": {
+            "hanzi": "面包",
+            "pinyin": "Miànbāo",
+            "english": "Bread"
+          },
+          "beat": 3,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "recall",
+          "prompt": "Complete 'how much money?'",
+          "target": "多少",
+          "blank": "＿＿钱？",
+          "correction": {
+            "hanzi": "多少钱？",
+            "pinyin": "Duōshao qián?",
+            "english": "How much?"
+          },
+          "beat": 3,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "recall",
+          "prompt": "Recall the word for money.",
+          "target": "钱",
+          "blank": "多少＿？",
+          "correction": {
+            "hanzi": "多少钱？",
+            "pinyin": "Duōshao qián?",
+            "english": "How much?"
+          },
+          "beat": 3,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "recall",
+          "prompt": "Complete the fictional market price.",
+          "target": "块",
+          "blank": "三＿。",
+          "correction": {
+            "hanzi": "三块。",
+            "pinyin": "Sān kuài.",
+            "english": "Three yuan."
+          },
+          "beat": 3,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "lin_tao",
+          "hanzi": "你想喝茶吗？",
+          "pinyin": "Nǐ xiǎng hē chá ma?",
+          "english": "Would you like some tea?",
+          "literal": "you · wish · drink · tea · yes/no",
+          "tokens": [
+            "你",
+            "想",
+            "喝",
+            "茶",
+            "吗",
+            "？"
+          ],
+          "voice_id": "sz09_11",
+          "beat": 4
+        },
+        {
+          "kind": "recall",
+          "prompt": "Complete 'drink tea'.",
+          "target": "茶",
+          "blank": "喝＿",
+          "correction": {
+            "hanzi": "喝茶",
+            "pinyin": "Hē chá",
+            "english": "Drink tea"
+          },
+          "beat": 4,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "personal_choice",
+          "prompt": "Choose what you'd actually like.",
+          "options": [
+            "我想喝茶。",
+            "我要水。",
+            "谢谢！"
+          ],
+          "graded": false,
+          "beat": 4
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "lin_tao",
+          "hanzi": "你喜欢这里吗？",
+          "pinyin": "Nǐ xǐhuan zhèlǐ ma?",
+          "english": "Do you like it here?",
+          "literal": "you · like · here · yes/no",
+          "tokens": [
+            "你",
+            "喜欢",
+            "这里",
+            "吗",
+            "？"
+          ],
+          "voice_id": "sz09_14",
+          "beat": 5
+        },
+        {
+          "kind": "recall",
+          "prompt": "Recall here.",
+          "target": "这里",
+          "blank": "我喜欢＿＿。",
+          "correction": {
+            "hanzi": "我喜欢这里。",
+            "pinyin": "Wǒ xǐhuan zhèlǐ.",
+            "english": "I like it here."
+          },
+          "beat": 5,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "recall",
+          "prompt": "Complete a possible reply.",
+          "target": "喜欢",
+          "blank": "我＿＿这里。",
+          "correction": {
+            "hanzi": "我喜欢这里。",
+            "pinyin": "Wǒ xǐhuan zhèlǐ.",
+            "english": "I like it here."
+          },
+          "beat": 5,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "lin_tao",
+          "hanzi": "你看！真好看！",
+          "pinyin": "Nǐ kàn! Zhēn hǎokàn!",
+          "english": "Look! It's so beautiful!",
+          "literal": "you · look · really · beautiful",
+          "tokens": [
+            "你",
+            "看",
+            "！",
+            "真",
+            "好看",
+            "！"
+          ],
+          "voice_id": "sz09_17",
+          "beat": 6
+        },
+        {
+          "kind": "recall",
+          "prompt": "Lin Tao points to the canal.",
+          "target": "看",
+          "blank": "你＿！",
+          "correction": {
+            "hanzi": "你看！",
+            "pinyin": "Nǐ kàn!",
+            "english": "Look!"
+          },
+          "beat": 6,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "recall",
+          "prompt": "Describe the view.",
+          "target": "好看",
+          "blank": "真＿＿！",
+          "correction": {
+            "hanzi": "真好看！",
+            "pinyin": "Zhēn hǎokàn!",
+            "english": "So beautiful!"
+          },
+          "beat": 6,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "recall",
+          "prompt": "Recall the word friend.",
+          "target": "朋友",
+          "blank": "我的＿＿",
+          "correction": {
+            "hanzi": "我的朋友",
+            "pinyin": "Wǒ de péngyou",
+            "english": "My friend"
+          },
+          "beat": 6,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "recall",
+          "prompt": "Recall the word now.",
+          "target": "现在",
+          "blank": "我＿＿在这里。",
+          "correction": {
+            "hanzi": "我现在在这里。",
+            "pinyin": "Wǒ xiànzài zài zhèlǐ.",
+            "english": "I'm here now."
+          },
+          "beat": 6,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "lin_tao",
+          "hanzi": "明天想去哪儿？",
+          "pinyin": "Míngtiān xiǎng qù nǎr?",
+          "english": "Where do you want to go tomorrow?",
+          "literal": "tomorrow · wish · go · where",
+          "tokens": [
+            "明天",
+            "想",
+            "去",
+            "哪儿",
+            "？"
+          ],
+          "voice_id": "sz09_22",
+          "beat": 7
+        },
+        {
+          "kind": "recall",
+          "prompt": "Recall tomorrow.",
+          "target": "明天",
+          "blank": "＿＿想去哪儿？",
+          "correction": {
+            "hanzi": "明天想去哪儿？",
+            "pinyin": "Míngtiān xiǎng qù nǎr?",
+            "english": "Where do you want to go tomorrow?"
+          },
+          "beat": 7,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "recall",
+          "prompt": "Recall 'would like to'.",
+          "target": "想",
+          "blank": "我＿去上海。",
+          "correction": {
+            "hanzi": "我想去上海。",
+            "pinyin": "Wǒ xiǎng qù Shànghǎi.",
+            "english": "I'd like to go to Shanghai."
+          },
+          "beat": 7,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "personal_choice",
+          "prompt": "Choose tomorrow's plan.",
+          "options": [
+            "我想去上海。",
+            "我想坐火车。",
+            "我想喝茶。"
+          ],
+          "graded": false,
+          "beat": 7
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "lin_tao",
+          "hanzi": "明天见！",
+          "pinyin": "Míngtiān jiàn!",
+          "english": "See you tomorrow!",
+          "literal": "tomorrow · see",
+          "tokens": [
+            "明天",
+            "见",
+            "！"
+          ],
+          "voice_id": "sz09_26",
+          "beat": 8
+        },
+        {
+          "kind": "recall",
+          "prompt": "Say goodbye to Lin Tao.",
+          "target": "再见",
+          "blank": "＿＿！",
+          "correction": {
+            "hanzi": "再见！",
+            "pinyin": "Zàijiàn!",
+            "english": "See you!"
+          },
+          "beat": 8,
+          "mode": "typed_first"
+        }
+      ]
+    }
+  ],
+  "optional_encounters": [
+    {
+      "stop": "SZ03",
+      "speaker": "guide",
+      "target": "坐",
+      "prompt": "Complete 'take the train'.",
+      "blank": "＿火车",
+      "correction": {
+        "hanzi": "坐火车",
+        "pinyin": "Zuò huǒchē",
+        "english": "Take the train"
+      },
+      "bubble": "blue",
+      "requires": [
+        "坐"
+      ]
+    },
+    {
+      "stop": "SZ07",
+      "speaker": "boatman",
+      "target": "去",
+      "prompt": "Complete 'go to Suzhou'.",
+      "blank": "＿苏州",
+      "correction": {
+        "hanzi": "去苏州",
+        "pinyin": "Qù Sūzhōu",
+        "english": "Go to Suzhou"
+      },
+      "bubble": "blue",
+      "requires": [
+        "去"
+      ]
+    }
+  ],
+  "recall_policy": {
+    "first_attempt": "Typed pinyin or Hanzi before hints. Grade only the targeted word. Correct hinted answers count as recognition, not independent recall.",
+    "heard_only": "Natural lines may contain untaught words. Gloss known tokens only until translation reveal. Do not grade heard-only grammar.",
+    "old_saves": "Offer a refresher for any missing prerequisite, then continue without grading the first introduction.",
+    "boss": "Lin Tao is a friend, not an opponent. Present all dialogue beats, select 6–8 recall prompts across travel, shopping, drinks, scenery and plans, prioritising weak targets. No new words at finale. Personal choice is ungraded; continue after misses. Offer unused prompts on replay.",
+    "future": "Reuse weak words in later encounters and phone review."
+  },
+  "finale": {
+    "location": "Fictional Pingjiang-inspired stone canal bridge",
+    "camera": "Straight-on; static background, water animation, Lin Tao, foreground railing, then dialogue UI",
+    "objective": "Meet Lin Tao",
+    "trigger": "Orange speech bubble; interact at bridge, no automatic lock on walking past",
+    "end": "Lin Tao waves goodbye. Explore freely or return to Shanghai."
+  }
+}
