@@ -1,0 +1,330 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Font" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
+[ext_resource type="PackedScene" path="res://scenes/world/layouts/baggage_claim.tscn" id="R2"]
+[ext_resource type="Texture2D" path="res://assets/art/props/customs_exit.png" id="R3"]
+
+[sub_resource type="AtlasTexture" id="Atlas1"]
+atlas = ExtResource("R3")
+region = Rect2(0, 0, 96, 40)
+
+[node name="BaggageClaim" type="Node2D"]
+texture_filter = 1
+metadata/native_chunks = PackedStringArray("baggage_claim", "airport_floor", "native_baggage_signs")
+metadata/world_origin_x = 2560
+metadata/scroll_x = false
+
+[node name="Environment" type="Node2D" parent="."]
+
+
+[node name="NPCs" type="Node2D" parent="."]
+
+
+[node name="Collisions" type="Node2D" parent="."]
+
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+
+[node name="Objectives" type="Node2D" parent="."]
+
+
+[node name="Exits" type="Node2D" parent="."]
+
+
+[node name="BaggageLayout" parent="Environment" instance=ExtResource("R2")]
+position = Vector2(0, 0)
+
+[node name="BaggageSign" type="Node2D" parent="Environment"]
+position = Vector2(18, 8)
+
+[node name="Background" type="ColorRect" parent="Environment/BaggageSign"]
+offset_right = 161
+offset_bottom = 19
+mouse_filter = 2
+color = Color(0.094118, 0.141176, 0.239216, 1)
+
+[node name="Highlight" type="ColorRect" parent="Environment/BaggageSign"]
+offset_right = 161
+offset_bottom = 1
+mouse_filter = 2
+color = Color(0.454902, 0.521569, 0.607843, 1)
+
+[node name="Text" type="Label" parent="Environment/BaggageSign"]
+offset_left = 9
+offset_top = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("R1")
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
+text = "行李提取 / BAGGAGE RECLAIM"
+
+[node name="FlightSign" type="Node2D" parent="Environment"]
+position = Vector2(400, 8)
+
+[node name="Background" type="ColorRect" parent="Environment/FlightSign"]
+offset_right = 178
+offset_bottom = 19
+mouse_filter = 2
+color = Color(0.094118, 0.141176, 0.239216, 1)
+
+[node name="Highlight" type="ColorRect" parent="Environment/FlightSign"]
+offset_right = 178
+offset_bottom = 1
+mouse_filter = 2
+color = Color(0.454902, 0.521569, 0.607843, 1)
+
+[node name="Text" type="Label" parent="Environment/FlightSign"]
+offset_left = 9
+offset_top = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("R1")
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
+text = "航班 / FLIGHT     转盘 / BELT"
+
+[node name="BeltSign1" type="Node2D" parent="Environment"]
+position = Vector2(132, 40)
+
+[node name="Background" type="ColorRect" parent="Environment/BeltSign1"]
+offset_right = 53
+offset_bottom = 19
+mouse_filter = 2
+color = Color(0.094118, 0.141176, 0.239216, 1)
+
+[node name="Highlight" type="ColorRect" parent="Environment/BeltSign1"]
+offset_right = 53
+offset_bottom = 1
+mouse_filter = 2
+color = Color(0.454902, 0.521569, 0.607843, 1)
+
+[node name="Text" type="Label" parent="Environment/BeltSign1"]
+offset_left = 9
+offset_top = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("R1")
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
+text = "BELT 1"
+
+[node name="Belt1" type="Marker2D" parent="Objectives"]
+position = Vector2(160, 105)
+
+[node name="BeltSign2" type="Node2D" parent="Environment"]
+position = Vector2(452, 40)
+
+[node name="Background" type="ColorRect" parent="Environment/BeltSign2"]
+offset_right = 53
+offset_bottom = 19
+mouse_filter = 2
+color = Color(0.094118, 0.141176, 0.239216, 1)
+
+[node name="Highlight" type="ColorRect" parent="Environment/BeltSign2"]
+offset_right = 53
+offset_bottom = 1
+mouse_filter = 2
+color = Color(0.454902, 0.521569, 0.607843, 1)
+
+[node name="Text" type="Label" parent="Environment/BeltSign2"]
+offset_left = 9
+offset_top = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("R1")
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
+text = "BELT 2"
+
+[node name="Belt2" type="Marker2D" parent="Objectives"]
+position = Vector2(480, 105)
+
+[node name="BeltSign3" type="Node2D" parent="Environment"]
+position = Vector2(132, 220)
+
+[node name="Background" type="ColorRect" parent="Environment/BeltSign3"]
+offset_right = 53
+offset_bottom = 19
+mouse_filter = 2
+color = Color(0.094118, 0.141176, 0.239216, 1)
+
+[node name="Highlight" type="ColorRect" parent="Environment/BeltSign3"]
+offset_right = 53
+offset_bottom = 1
+mouse_filter = 2
+color = Color(0.454902, 0.521569, 0.607843, 1)
+
+[node name="Text" type="Label" parent="Environment/BeltSign3"]
+offset_left = 9
+offset_top = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("R1")
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
+text = "BELT 3"
+
+[node name="Belt3" type="Marker2D" parent="Objectives"]
+position = Vector2(160, 285)
+
+[node name="BeltSign4" type="Node2D" parent="Environment"]
+position = Vector2(452, 220)
+
+[node name="Background" type="ColorRect" parent="Environment/BeltSign4"]
+offset_right = 53
+offset_bottom = 19
+mouse_filter = 2
+color = Color(0.094118, 0.141176, 0.239216, 1)
+
+[node name="Highlight" type="ColorRect" parent="Environment/BeltSign4"]
+offset_right = 53
+offset_bottom = 1
+mouse_filter = 2
+color = Color(0.454902, 0.521569, 0.607843, 1)
+
+[node name="Text" type="Label" parent="Environment/BeltSign4"]
+offset_left = 9
+offset_top = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("R1")
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
+text = "BELT 4"
+
+[node name="Belt4" type="Marker2D" parent="Objectives"]
+position = Vector2(480, 285)
+
+[node name="BeltSign5" type="Node2D" parent="Environment"]
+position = Vector2(132, 400)
+
+[node name="Background" type="ColorRect" parent="Environment/BeltSign5"]
+offset_right = 53
+offset_bottom = 19
+mouse_filter = 2
+color = Color(0.094118, 0.141176, 0.239216, 1)
+
+[node name="Highlight" type="ColorRect" parent="Environment/BeltSign5"]
+offset_right = 53
+offset_bottom = 1
+mouse_filter = 2
+color = Color(0.454902, 0.521569, 0.607843, 1)
+
+[node name="Text" type="Label" parent="Environment/BeltSign5"]
+offset_left = 9
+offset_top = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("R1")
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
+text = "BELT 5"
+
+[node name="Belt5" type="Marker2D" parent="Objectives"]
+position = Vector2(160, 465)
+
+[node name="BeltSign6" type="Node2D" parent="Environment"]
+position = Vector2(452, 400)
+
+[node name="Background" type="ColorRect" parent="Environment/BeltSign6"]
+offset_right = 53
+offset_bottom = 19
+mouse_filter = 2
+color = Color(0.094118, 0.141176, 0.239216, 1)
+
+[node name="Highlight" type="ColorRect" parent="Environment/BeltSign6"]
+offset_right = 53
+offset_bottom = 1
+mouse_filter = 2
+color = Color(0.454902, 0.521569, 0.607843, 1)
+
+[node name="Text" type="Label" parent="Environment/BeltSign6"]
+offset_left = 9
+offset_top = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("R1")
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
+text = "BELT 6"
+
+[node name="Belt6" type="Marker2D" parent="Objectives"]
+position = Vector2(480, 465)
+
+[node name="Information" type="Node2D" parent="Environment"]
+position = Vector2(25, 603)
+
+[node name="Background" type="ColorRect" parent="Environment/Information"]
+offset_right = 150
+offset_bottom = 19
+mouse_filter = 2
+color = Color(0.094118, 0.141176, 0.239216, 1)
+
+[node name="Highlight" type="ColorRect" parent="Environment/Information"]
+offset_right = 150
+offset_bottom = 1
+mouse_filter = 2
+color = Color(0.454902, 0.521569, 0.607843, 1)
+
+[node name="Text" type="Label" parent="Environment/Information"]
+offset_left = 9
+offset_top = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("R1")
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
+text = "问讯处 / INFORMATION  ←"
+
+[node name="Customs" type="Node2D" parent="Environment"]
+position = Vector2(369, 5)
+
+[node name="Background" type="ColorRect" parent="Environment/Customs"]
+offset_right = 117
+offset_bottom = 19
+mouse_filter = 2
+color = Color(0.094118, 0.141176, 0.239216, 1)
+
+[node name="Highlight" type="ColorRect" parent="Environment/Customs"]
+offset_right = 117
+offset_bottom = 1
+mouse_filter = 2
+color = Color(0.454902, 0.521569, 0.607843, 1)
+
+[node name="Text" type="Label" parent="Environment/Customs"]
+offset_left = 9
+offset_top = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("R1")
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
+text = "←  海关 / CUSTOMS"
+
+[node name="NewYork" type="Node2D" parent="Environment"]
+position = Vector2(224, 655)
+
+[node name="Background" type="ColorRect" parent="Environment/NewYork"]
+offset_right = 143
+offset_bottom = 19
+mouse_filter = 2
+color = Color(0.094118, 0.141176, 0.239216, 1)
+
+[node name="Highlight" type="ColorRect" parent="Environment/NewYork"]
+offset_right = 143
+offset_bottom = 1
+mouse_filter = 2
+color = Color(0.454902, 0.521569, 0.607843, 1)
+
+[node name="Text" type="Label" parent="Environment/NewYork"]
+offset_left = 9
+offset_top = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("R1")
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
+text = "NEW YORK   •   BELT 3"
+
+[node name="CustomsExit" type="TextureRect" parent="Environment"]
+offset_left = 272
+offset_top = 0
+offset_right = 368
+offset_bottom = 40
+mouse_filter = 2
+texture = SubResource("Atlas1")
+expand_mode = 1
+
+[node name="Initial" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(320, 620)

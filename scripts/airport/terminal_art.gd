@@ -22,7 +22,28 @@ const DayArt := preload("res://scripts/airport/jiangnan_art.gd")
 var day := DayArt.new()
 var hongqiao := preload("res://scripts/airport/hongqiao.gd").new()
 var shop := preload("res://scripts/airport/shop_art.gd").new()
-var room := ""
+const LocationHost := preload("res://scripts/world/location_host.gd")
+@onready var locations: LocationHost = get_node_or_null("Locations") as LocationHost
+var room := "":
+	set(value):
+		room = value
+		if is_instance_valid(locations):
+			locations.select(room,day.stage)
+
+func native_has(key: String) -> bool:
+	return is_instance_valid(locations) and locations.visible and locations.has_chunk(key)
+
+func location_point(path: String, fallback: Vector2) -> Vector2:
+	if not is_instance_valid(locations):
+		return fallback
+	locations.select(room,day.stage)
+	return locations.point(path,fallback)
+
+func layout_chunk(key: String, painter: Callable) -> void:
+	if native_has(key):
+		return
+	super.layout_chunk(key,painter)
+
 var feet := Vector2(52, 250)
 var face := 0
 var avatar := 0
@@ -129,7 +150,10 @@ var taxi_ride := false
 var ride := -1.0
 var picked := false
 
+
 func _process(delta: float) -> void:
+	if is_instance_valid(locations):
+		locations.sync_camera(self)
 	elapsed += delta
 	if room=="hotel_corridor" and hotel.guest!=null:
 		hotel.guest.advance(delta,feet,[])
@@ -166,7 +190,8 @@ func _draw() -> void:
 	if ride >= 0:
 		_train()
 		return
-	paint_rect(Rect2(0,0,640,360),NIGHT)
+	if not is_instance_valid(locations) or not locations.visible or not is_instance_valid(locations.current):
+		paint_rect(Rect2(0,0,640,360),NIGHT)
 	var offset := scroll()
 	if room=="link_walk":
 		for i in range(int(offset/640),mini(3,ceili((offset+640)/640))):
@@ -507,11 +532,15 @@ func _terminal_fixtures(section: String) -> void:
 # Existing raster carousel and luggage art, repeated in a walkable six-belt hall.
 func _baggage_hall() -> void:
 	layout_chunk("baggage_claim",_baggage_layout)
-	_sign(18,8,"行李提取 / BAGGAGE RECLAIM")
-	_sign(400,8,"航班 / FLIGHT     转盘 / BELT")
+	if not native_has("native_baggage_signs"):
+		_sign(18,8,"行李提取 / BAGGAGE RECLAIM")
+		_sign(400,8,"航班 / FLIGHT     转盘 / BELT")
 	for i in range(6):
 		var center := Vector2(160+320*(i%2),105+180*int(i/2))
-		_sign(int(center.x)-28,int(center.y)-65,"BELT "+str(i+1))
+		if native_has("native_baggage_signs"):
+			center = location_point("Objectives/Belt"+str(i+1),center+Vector2(2560,0))-Vector2(2560,0)
+		if not native_has("native_baggage_signs"):
+			_sign(int(center.x)-28,int(center.y)-65,"BELT "+str(i+1))
 		for j in range(3):
 			if i==2 and j==2 and picked:
 				continue
@@ -522,10 +551,11 @@ func _baggage_hall() -> void:
 			person(3,2,center.x-95,center.y+68)
 		if i==3:
 			person(2,0,center.x-95,center.y+68)
-	_sign(25,603,"问讯处 / INFORMATION  ←")
-	_sign(369,5,"←  海关 / CUSTOMS")
-	_sign(224,655,"NEW YORK   •   BELT 3")
-	_piece(Rect2(272,0,96,40),Rect2(0,0,96,40),preload("res://assets/art/props/customs_exit.png"))
+	if not native_has("native_baggage_signs"):
+		_sign(25,603,"问讯处 / INFORMATION  ←")
+		_sign(369,5,"←  海关 / CUSTOMS")
+		_sign(224,655,"NEW YORK   •   BELT 3")
+		_piece(Rect2(272,0,96,40),Rect2(0,0,96,40),preload("res://assets/art/props/customs_exit.png"))
 	for item in encounters:
 		if item.section=="S05":
 			person(1,0,item.x,item.y)
@@ -580,7 +610,8 @@ func _platform_paint() -> void:
 	person(3,1,170,211)
 
 func _cabin() -> void:
-	paint_texture(preload("res://assets/art/backgrounds/maglev_interior.png"),Vector2.ZERO)
+	if not native_has("native_maglev_cabin"):
+		paint_texture(preload("res://assets/art/backgrounds/maglev_interior.png"),Vector2.ZERO)
 	# All windows look onto the same moving strip. Keep the trim fixed.
 	for x in [17,177,337,497]:
 		var start: int = (x+int(elapsed*135)) % 640
@@ -588,9 +619,10 @@ func _cabin() -> void:
 		_piece(Rect2(x,64,width,56),Rect2(start,0,width,56),RAIL_VIEW)
 		if width<126:
 			_piece(Rect2(x+width,64,126-width,56),Rect2(0,0,126-width,56),RAIL_VIEW)
-	for x in range(8,640,80):
-		_piece(Rect2(x,105,80,64),Rect2(0,0,80,64),SEAT)
-		_piece(Rect2(x,207,80,64),Rect2(0,0,80,64),SEAT)
+	if not native_has("native_maglev_cabin"):
+		for x in range(8,640,80):
+			_piece(Rect2(x,105,80,64),Rect2(0,0,80,64),SEAT)
+			_piece(Rect2(x,207,80,64),Rect2(0,0,80,64),SEAT)
 	# Seated torsos are occluded by the armrests. Keep the chosen outfit.
 	if cabin_sheets.is_empty():
 		cabin_sheets = [Traveller.sheet(0,[]), Traveller.sheet(1,[]), Traveller.sheet(2,[]),

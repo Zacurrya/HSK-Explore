@@ -27,7 +27,8 @@ func paint(a) -> void:
 	a.layout_chunk("convenience_store_shell",shell.bind(a))
 	if clerk==null:
 		clerk = Traveller.sheet(3,[2,1,0,0,0,1,0],preload("res://assets/art/characters/store_uniform.png"))
-	a._piece(Rect2(292,121,38,57),Rect2(0,0,64,96),clerk)
+	if not a.native_has("native_shop_clerk"):
+		a._piece(Rect2(292,121,38,57),Rect2(0,0,64,96),clerk)
 	a.layout_chunk("convenience_store_fixtures",fixtures.bind(a))
 
 func shell(a) -> void:
@@ -52,5 +53,10 @@ func fixtures(a) -> void:
 
 
 func foreground(a) -> void:
-	if a.feet.y<283:
+	if a.native_has("native_shop_clerk"):
+		var shelf := a.locations.current.get_node("Environment/Shelf") as TextureRect
+		if a.feet.y < shelf.position.y+shelf.size.y-8:
+			var t := shelf.texture as AtlasTexture
+			a.paint_texture_rect_region(t.atlas,Rect2(shelf.position,shelf.size),t.region)
+	elif a.feet.y<283:
 		a.DayArt.place(a,SHEET,4,3,3,3,251,195)

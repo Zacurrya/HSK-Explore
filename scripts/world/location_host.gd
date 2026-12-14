@@ -1,0 +1,118 @@
+extends Node2D
+## Loads the authored location as an actual child scene. Static transforms belong to the scene.
+const DIRECTORY := "res://scenes/world/locations/"
+const ALIASES := {"S03":"immigration","S05":"baggage_claim","S09-night-street":"night_street","S09-hotel":"hotel_exterior","S09-curb":"nanjing_road_exit","S02":"pudong_terminal","S02-water":"pudong_terminal","S04":"pudong_terminal","S07":"pudong_terminal","S08":"pudong_terminal"}
+var current: Node2D
+var current_key := ""
+var chunks := PackedStringArray()
+
+func select(room: String, stage: String = "") -> void:
+	var key: String = ALIASES.get(room, room)
+	if room in ["day_hall","day_platform","day_exit"]:
+		key += "_exit" if stage=="exit" else "_normal"
+	if current_key==key:
+		return
+	current_key = key
+	if is_instance_valid(current):
+		remove_child(current)
+		current.queue_free()
+	current = null
+	chunks.clear()
+	if key.is_empty():
+		return
+	var path := DIRECTORY+key+".tscn"
+	if not ResourceLoader.exists(path):
+		return
+	var packed := load(path) as PackedScene
+	if packed == null:
+		return
+	current = packed.instantiate() as Node2D
+	add_child(current)
+	chunks = current.get_meta("native_chunks",PackedStringArray())
+
+func has_chunk(key: String) -> bool:
+	return is_instance_valid(current) and key in chunks
+
+func point(path: String, fallback: Vector2) -> Vector2:
+	if not is_instance_valid(current):
+		return fallback
+	var marker := current.get_node_or_null(path) as Marker2D
+	if marker == null:
+		return fallback
+	return current.to_local(marker.global_position)+Vector2(float(current.get_meta("world_origin_x",0)),0)
+
+func sync_camera(art) -> void:
+	select(art.room,art.day.stage)
+	visible = is_instance_valid(current) and not (art.ticket_view or art.descending or art.desk or art.taxi_ride or art.ride>=0)
+	if not visible:
+		return
+	var origin := float(current.get_meta("world_origin_x",0))
+	var horizontal: bool = current.get_meta("scroll_x",true)
+	position = Vector2(origin-art.scroll() if horizontal else 0.0,-art.vertical_scroll())
+	if has_chunk("native_hotel_state"):
+		var window := current.get_node("Environment/WindowView") as TextureRect
+		var view: Texture2D = preload("res://assets/art/backgrounds/hotel_morning.png") if art.day.stage=="wake" else preload("res://assets/art/backgrounds/hotel_guest.png")
+		var window_atlas := window.texture as AtlasTexture
+		if window_atlas.atlas != view or not window.has_meta("initialized"):
+			window_atlas = window_atlas.duplicate() as AtlasTexture
+			window_atlas.atlas = view
+			var factor := view.get_size()/Vector2(640,360)
+			window_atlas.region = Rect2(Vector2(108,15)*factor,Vector2(149,126)*factor)
+			window.texture = window_atlas
+			window.set_meta("initialized",true)
+		var minibar := current.get_node("Environment/Minibar") as TextureRect
+		var minibar_atlas := minibar.texture as AtlasTexture
+		var region := Rect2(48 if art.minibar_open else 0,0,48,56)
+		if minibar_atlas.region != region:
+			minibar_atlas = minibar_atlas.duplicate() as AtlasTexture
+			minibar_atlas.region = region
+			minibar.texture = minibar_atlas
+	if has_chunk("native_shop_clerk"):
+		var clerk := current.get_node("Environment/Cashier") as TextureRect
+		if not clerk.has_meta("initialized"):
+			var t := AtlasTexture.new()
+			t.atlas = art.Traveller.sheet(3,[2,1,0,0,0,1,0],preload("res://assets/art/characters/store_uniform.png"))
+			t.region = Rect2(0,0,64,96)
+			clerk.texture = t
+			clerk.set_meta("initialized",true)
+	if has_chunk("native_pingjiang_full"):
+		var motion := current.get_node("Environment/CanalMotion") as Node2D
+		if not motion.draw.is_connected(_draw_canal.bind(motion,art)):
+			motion.draw.connect(_draw_canal.bind(motion,art))
+		motion.queue_redraw()
+	if current_key=="day_suzhou_market":
+		var cook := current.get_node("Environment/Cook") as TextureRect
+		if not cook.has_meta("initialized"):
+			var t := AtlasTexture.new()
+			t.atlas = art.Traveller.sheet(3,[3,0,4,0,0,0,2],preload("res://assets/art/characters/market_jacket.png"))
+			t.region = Rect2(0,0,64,96)
+			cook.texture = t
+			cook.set_meta("initialized",true)
+
+func sync_locals(layout: Dictionary) -> void:
+	if not has_chunk("native_market_locals"):
+		return
+	for i in layout.get("locals",[]).size():
+		var local := current.get_node_or_null("NPCs/Local_"+str(i)) as Node2D
+		if local != null:
+			layout.locals[i].x = local.position.x
+			layout.locals[i].y = local.position.y
+
+func _draw_canal(canvas: Node2D, art) -> void:
+	var t: float = art.elapsed
+	var water := preload("res://assets/art/props/pingjiang.png")
+	var fish := preload("res://assets/art/props/koi.png")
+	var boat := preload("res://assets/art/props/sampan.png")
+	var map: Dictionary = art.day.walks.rooms["day_pingjiang"]
+	for x in range(0,1536,128):
+		for y in [256,352]:
+			canvas.draw_texture_rect_region(water,Rect2(x,y,128,96),Rect2(128*((int(t*5)+x/128)%4),64,128,96))
+	for y in range(544,1312,96):
+		for x in [640,704]:
+			canvas.draw_texture_rect_region(water,Rect2(x,y,128,96),Rect2(128*((int(t*5)+y/96)%4),64,128,96))
+	for i in 12:
+		canvas.draw_texture(fish,Vector2(int(map.bridges[i%3])+roundi(124+48*sin(t*.55+i*3)),roundi(345+34*sin(t*.85+i))))
+	for i in 2:
+		canvas.draw_texture(boat,Vector2(roundi(fposmod(t*29+846*i+460,1770))-180,306+i*52+roundi(sin(t*2)*2)))
+	for i in 6:
+		canvas.draw_texture(fish,Vector2(656+i*28,550+int(fposmod(t*20+i*137,735))))

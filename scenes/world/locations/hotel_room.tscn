@@ -1,0 +1,321 @@
+[gd_scene load_steps=24 format=3]
+
+[ext_resource type="Font" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
+[ext_resource type="Texture2D" path="res://assets/art/props/river_hotel.png" id="R2"]
+[ext_resource type="Texture2D" path="res://assets/art/backgrounds/hotel_guest.png" id="R3"]
+[ext_resource type="Texture2D" path="res://assets/art/props/minibar.png" id="R4"]
+[ext_resource type="Texture2D" path="res://assets/art/props/guest_bed.png" id="R5"]
+
+[sub_resource type="AtlasTexture" id="Atlas1"]
+atlas = ExtResource("R2")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Atlas2"]
+atlas = ExtResource("R2")
+region = Rect2(0, 128, 128, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas3"]
+atlas = ExtResource("R2")
+region = Rect2(0, 128, 128, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas4"]
+atlas = ExtResource("R2")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Atlas5"]
+atlas = ExtResource("R2")
+region = Rect2(0, 128, 128, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas6"]
+atlas = ExtResource("R2")
+region = Rect2(0, 128, 128, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas7"]
+atlas = ExtResource("R2")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Atlas8"]
+atlas = ExtResource("R2")
+region = Rect2(0, 128, 128, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas9"]
+atlas = ExtResource("R2")
+region = Rect2(0, 128, 128, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas10"]
+atlas = ExtResource("R2")
+region = Rect2(352, 0, 64, 128)
+
+[sub_resource type="AtlasTexture" id="Atlas11"]
+atlas = ExtResource("R3")
+region = Rect2(108, 15, 149, 126)
+
+[sub_resource type="AtlasTexture" id="Atlas12"]
+atlas = ExtResource("R2")
+region = Rect2(128, 192, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Atlas13"]
+atlas = ExtResource("R2")
+region = Rect2(320, 192, 128, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas14"]
+atlas = ExtResource("R2")
+region = Rect2(0, 192, 128, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas15"]
+atlas = ExtResource("R4")
+region = Rect2(0, 0, 48, 56)
+
+[sub_resource type="AtlasTexture" id="Atlas16"]
+atlas = ExtResource("R2")
+region = Rect2(256, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas17"]
+atlas = ExtResource("R2")
+region = Rect2(256, 192, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas18"]
+atlas = ExtResource("R2")
+region = Rect2(128, 128, 128, 64)
+
+[node name="HotelRoom" type="Node2D"]
+texture_filter = 1
+metadata/native_chunks = PackedStringArray("hotel_room_shell", "hotel_room_window_frame", "hotel_room_furniture", "airport_floor", "native_hotel_state")
+metadata/world_origin_x = 0
+metadata/scroll_x = true
+
+[node name="Environment" type="Node2D" parent="."]
+
+
+[node name="NPCs" type="Node2D" parent="."]
+
+
+[node name="Collisions" type="Node2D" parent="."]
+
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+
+[node name="Objectives" type="Node2D" parent="."]
+
+
+[node name="Exits" type="Node2D" parent="."]
+
+
+[node name="DarkBackground" type="ColorRect" parent="Environment"]
+offset_left = 0
+offset_top = 0
+offset_right = 640
+offset_bottom = 360
+mouse_filter = 2
+color = Color(0.078431, 0.078431, 0.129412, 1)
+
+[node name="RoomBorder" type="ColorRect" parent="Environment"]
+offset_left = 120
+offset_top = 40
+offset_right = 520
+offset_bottom = 312
+mouse_filter = 2
+color = Color(0.27451, 0.160784, 0.192157, 1)
+
+[node name="RoomInterior" type="ColorRect" parent="Environment"]
+offset_left = 125
+offset_top = 45
+offset_right = 515
+offset_bottom = 307
+mouse_filter = 2
+color = Color(0.721569, 0.486275, 0.282353, 1)
+
+[node name="Wall" type="TextureRect" parent="Environment"]
+offset_left = 128
+offset_top = 48
+offset_right = 256
+offset_bottom = 176
+mouse_filter = 2
+texture = SubResource("Atlas1")
+expand_mode = 1
+
+[node name="Floor" type="TextureRect" parent="Environment"]
+offset_left = 128
+offset_top = 176
+offset_right = 256
+offset_bottom = 240
+mouse_filter = 2
+texture = SubResource("Atlas2")
+expand_mode = 1
+
+[node name="Floor_2" type="TextureRect" parent="Environment"]
+offset_left = 128
+offset_top = 240
+offset_right = 256
+offset_bottom = 304
+mouse_filter = 2
+texture = SubResource("Atlas3")
+expand_mode = 1
+
+[node name="Wall_2" type="TextureRect" parent="Environment"]
+offset_left = 256
+offset_top = 48
+offset_right = 384
+offset_bottom = 176
+mouse_filter = 2
+texture = SubResource("Atlas4")
+expand_mode = 1
+
+[node name="Floor_3" type="TextureRect" parent="Environment"]
+offset_left = 256
+offset_top = 176
+offset_right = 384
+offset_bottom = 240
+mouse_filter = 2
+texture = SubResource("Atlas5")
+expand_mode = 1
+
+[node name="Floor_4" type="TextureRect" parent="Environment"]
+offset_left = 256
+offset_top = 240
+offset_right = 384
+offset_bottom = 304
+mouse_filter = 2
+texture = SubResource("Atlas6")
+expand_mode = 1
+
+[node name="Wall_3" type="TextureRect" parent="Environment"]
+offset_left = 384
+offset_top = 48
+offset_right = 512
+offset_bottom = 176
+mouse_filter = 2
+texture = SubResource("Atlas7")
+expand_mode = 1
+
+[node name="Floor_5" type="TextureRect" parent="Environment"]
+offset_left = 384
+offset_top = 176
+offset_right = 512
+offset_bottom = 240
+mouse_filter = 2
+texture = SubResource("Atlas8")
+expand_mode = 1
+
+[node name="Floor_6" type="TextureRect" parent="Environment"]
+offset_left = 384
+offset_top = 240
+offset_right = 512
+offset_bottom = 304
+mouse_filter = 2
+texture = SubResource("Atlas9")
+expand_mode = 1
+
+[node name="Door" type="TextureRect" parent="Environment"]
+offset_left = 128
+offset_top = 48
+offset_right = 192
+offset_bottom = 176
+mouse_filter = 2
+texture = SubResource("Atlas10")
+expand_mode = 1
+
+[node name="RoomNumber" type="Label" parent="Environment"]
+offset_left = 141
+offset_top = 71
+offset_right = 179
+horizontal_alignment = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("R1")
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
+text = "1708"
+
+[node name="WindowView" type="TextureRect" parent="Environment"]
+offset_left = 203
+offset_top = 81
+offset_right = 309
+offset_bottom = 152
+mouse_filter = 2
+texture = SubResource("Atlas11")
+expand_mode = 1
+
+[node name="WindowFrame" type="TextureRect" parent="Environment"]
+offset_left = 192
+offset_top = 48
+offset_right = 320
+offset_bottom = 176
+mouse_filter = 2
+texture = SubResource("Atlas12")
+expand_mode = 1
+
+[node name="Wardrobe" type="TextureRect" parent="Environment"]
+offset_left = 352
+offset_top = 69
+offset_right = 480
+offset_bottom = 133
+mouse_filter = 2
+texture = SubResource("Atlas13")
+expand_mode = 1
+
+[node name="WindowShelf" type="TextureRect" parent="Environment"]
+offset_left = 192
+offset_top = 120
+offset_right = 320
+offset_bottom = 184
+mouse_filter = 2
+texture = SubResource("Atlas14")
+expand_mode = 1
+
+[node name="Minibar" type="TextureRect" parent="Environment"]
+offset_left = 281
+offset_top = 158
+offset_right = 303
+offset_bottom = 184
+mouse_filter = 2
+texture = SubResource("Atlas15")
+expand_mode = 1
+
+[node name="BedsideTable" type="TextureRect" parent="Environment"]
+offset_left = 305
+offset_top = 124
+offset_right = 369
+offset_bottom = 188
+mouse_filter = 2
+texture = SubResource("Atlas16")
+expand_mode = 1
+
+[node name="BedsideTable_2" type="TextureRect" parent="Environment"]
+offset_left = 451
+offset_top = 124
+offset_right = 515
+offset_bottom = 188
+mouse_filter = 2
+texture = SubResource("Atlas17")
+expand_mode = 1
+
+[node name="Carpet" type="TextureRect" parent="Environment"]
+offset_left = 344
+offset_top = 200
+offset_right = 472
+offset_bottom = 264
+mouse_filter = 2
+texture = SubResource("Atlas18")
+expand_mode = 1
+
+[node name="Bed" type="TextureRect" parent="Environment"]
+offset_left = 363
+offset_top = 146
+offset_right = 457
+offset_bottom = 214
+mouse_filter = 2
+texture = ExtResource("R5")
+expand_mode = 1
+
+[node name="Initial" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(249, 222)
+
+[node name="bed" type="Marker2D" parent="Objectives"]
+position = Vector2(410, 239)
+
+[node name="wake" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(319, 235)
+
+[node name="wake_2" type="Marker2D" parent="Objectives"]
+position = Vector2(157, 215)

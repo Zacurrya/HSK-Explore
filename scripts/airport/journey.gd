@@ -524,13 +524,13 @@ func _enter() -> void:
 	card = 0
 	art.room = "S05" if current.source in ["S06","S06-exit"] else current.source
 	if current.source=="S03":
-		art.feet = Vector2(2096,566)
+		art.feet = art.location_point("SpawnPoints/Initial",Vector2(2096,566))
 		art.face = 2
 		current.objective = "Join the foreigners’ queue on the left"
 	elif current.source=="S04":
 		art.feet = Vector2(2201,250)
 	elif current.source=="S05":
-		art.feet = Vector2(2880,620)
+		art.feet = art.location_point("SpawnPoints/Initial",Vector2(2880,620))
 	elif current.source=="S02-water" and art.feet.x>640:
 		art.feet = Vector2(694,246)
 	if current.source=="S07" and not book.records.has("四十"):
@@ -2264,7 +2264,7 @@ func _enter_lobby() -> void:
 func _set_lobby() -> void:
 	in_lobby = true
 	art.room = "hotel_lobby"
-	art.feet = Vector2(320,243)
+	art.feet = art.location_point("SpawnPoints/Initial",Vector2(320,243))
 	music.stop()
 	if is_instance_valid(rain_audio):
 		rain_audio.stop()
@@ -2283,7 +2283,7 @@ func _settle_in() -> void:
 	book.save()
 	art.room = "hotel_room"
 	art.picked = false
-	art.feet = Vector2(249,222)
+	art.feet = art.location_point("SpawnPoints/Initial",Vector2(249,222))
 	if not is_instance_valid(rain_audio):
 		_start_rain()
 		music.stop()
@@ -2619,7 +2619,7 @@ func _night_shop_arrival() -> void:
 	_clear()
 	await fade.cross(func():
 		art.room = "convenience_store"
-		art.feet = Vector2(320,308)
+		art.feet = art.location_point("SpawnPoints/Initial",Vector2(320,308))
 		if is_instance_valid(rain_audio):
 			rain_audio.stop()
 		_night_walk("S12-night-bread","7-ELEVEN","Collect bread from the shelf",155,261)

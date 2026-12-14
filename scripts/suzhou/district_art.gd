@@ -19,8 +19,9 @@ func paint(a) -> void:
 		_canal(a,layout)
 	else:
 		_noodles(a,layout)
-	for person in layout.locals:
-		a.person(int(person.skin),0,person.x,person.y)
+	if not a.native_has("native_market_locals"):
+		for person in layout.locals:
+			a.person(int(person.skin),0,person.x,person.y)
 	if not a.day.departed:
 		a.day.tao(a,a.day.follow,a.day.direction,int(a.elapsed*10)%4 if a.day.walking else 0)
 	if a.show_prompts:
@@ -29,6 +30,8 @@ func paint(a) -> void:
 			a._bubble(point-Vector2(0,59),"blue",point.distance_to(a.feet)<43)
 
 func _canal(a, map: Dictionary) -> void:
+	if a.native_has("native_pingjiang_full"):
+		return
 	var t: float = a.elapsed
 	var left := floori(a.scroll()/128)*128
 	for x in range(left,mini(left+768,1536),128):
@@ -86,7 +89,8 @@ func _noodles(a, map: Dictionary) -> void:
 		tile(a,shop,(int(a.elapsed*6)+i)%4,4,134+i*41,60)
 	if cook==null:
 		cook = a.Traveller.sheet(3,[3,0,4,0,0,0,2],preload("res://assets/art/characters/market_jacket.png"))
-	a._piece(Rect2(301,63,38,57),Rect2(0,0,64,96),cook)
+	if not a.native_has("native_market_locals"):
+		a._piece(Rect2(301,63,38,57),Rect2(0,0,64,96),cook)
 	a.layout_chunk("noodle_shop_counter",noodles_counter.bind(a))
 	if a.day.suzhou.served:
 		for i in 3:

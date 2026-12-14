@@ -38,6 +38,10 @@ func enter(id: String, restoring := false) -> void:
 	var a = game.art
 	a.room = data.area
 	a.day.stage = stage
+	if is_instance_valid(a.locations):
+		a.locations.select(a.room,stage)
+		if a.room in a.day.walks.rooms:
+			a.locations.sync_locals(a.day.walks.rooms[a.room])
 	suzhou.enter(self)
 	a.day.exits = data.get("exits",[])
 	a.mounted_bike = 0 if a.room=="day_cycle" else -1
@@ -53,9 +57,13 @@ func enter(id: String, restoring := false) -> void:
 	a.day.expression = 0
 	a.day.follow = Vector2(477,220)
 	game.current = {"source":"J-"+id,"room":data.room,"objective":data.objective,"x":data.target[0],"y":data.target[1]}
+	var target: Vector2 = a.location_point("Objectives/"+id,Vector2(game.current.x,game.current.y))
+	game.current.x = target.x
+	game.current.y = target.y
 	var spawn: Array = data.get("arrivals",{}).get(previous_stop,data.get("spawn",[]))
 	if not spawn.is_empty():
-		a.feet = Vector2(spawn[0],spawn[1])
+		var spawn_name := id+"_"+previous_stop if data.get("arrivals",{}).has(previous_stop) else id
+		a.feet = a.location_point("SpawnPoints/"+spawn_name,Vector2(spawn[0],spawn[1]))
 	a.day.walks.enter(a.room,a.feet,a.day)
 	if a.room in ["day_suzhou_pond","day_suzhou_garden"]:
 		a.day.follow = a.feet + Vector2(-42,3)

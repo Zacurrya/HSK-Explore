@@ -64,14 +64,15 @@ func corridor_layout(a) -> void:
 		tile(a,15,4,2,2,x-32,140)
 
 func room(a) -> void:
-	a.layout_chunk("hotel_room_shell",room_shell.bind(a))
-	var morning:bool = a.day.stage=="wake"
-	var view := preload("res://assets/art/backgrounds/hotel_morning.png") if morning else preload("res://assets/art/backgrounds/hotel_guest.png")
-	var scale := view.get_size()/Vector2(640,360)
-	a._piece(Rect2(203,81,106,71),Rect2(Vector2(108,15)*scale,Vector2(149,126)*scale),view)
-	a.layout_chunk("hotel_room_window_frame",room_window_frame.bind(a))
-	a._piece(Rect2(281,158,22,26),Rect2(48 if a.minibar_open else 0,0,48,56),preload("res://assets/art/props/minibar.png"))
-	a.layout_chunk("hotel_room_furniture",room_furniture.bind(a))
+	if not a.native_has("native_hotel_state"):
+		a.layout_chunk("hotel_room_shell",room_shell.bind(a))
+		var morning:bool = a.day.stage=="wake"
+		var view := preload("res://assets/art/backgrounds/hotel_morning.png") if morning else preload("res://assets/art/backgrounds/hotel_guest.png")
+		var scale := view.get_size()/Vector2(640,360)
+		a._piece(Rect2(203,81,106,71),Rect2(Vector2(108,15)*scale,Vector2(149,126)*scale),view)
+		a.layout_chunk("hotel_room_window_frame",room_window_frame.bind(a))
+		a._piece(Rect2(281,158,22,26),Rect2(48 if a.minibar_open else 0,0,48,56),preload("res://assets/art/props/minibar.png"))
+		a.layout_chunk("hotel_room_furniture",room_furniture.bind(a))
 	if not a.picked:
 		a.prop(19,190,265)
 	if a.day.pose=="asleep":
