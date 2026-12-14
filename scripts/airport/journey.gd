@@ -523,16 +523,18 @@ func _enter() -> void:
 	book.remember(current.source)
 	card = 0
 	art.room = "S05" if current.source in ["S06","S06-exit"] else current.source
+	var authored_target := art.location_point("Objectives/"+str(current.source).replace("-","_"),Vector2(current.x,231))
+	current.x = authored_target.x
 	if current.source=="S03":
 		art.feet = art.location_point("SpawnPoints/Initial",Vector2(2096,566))
 		art.face = 2
 		current.objective = "Join the foreigners’ queue on the left"
 	elif current.source=="S04":
-		art.feet = Vector2(2201,250)
+		art.feet = art.location_point("SpawnPoints/InformationArrival",Vector2(2201,250))
 	elif current.source=="S05":
 		art.feet = art.location_point("SpawnPoints/Initial",Vector2(2880,620))
 	elif current.source=="S02-water" and art.feet.x>640:
-		art.feet = Vector2(694,246)
+		art.feet = art.location_point("SpawnPoints/RestAreaArrival",Vector2(694,246))
 	if current.source=="S07" and not book.records.has("四十"):
 		current.at_guide = true
 		current.objective = book.route.maglev_fare.guide_objective
@@ -917,6 +919,9 @@ func _process(delta: float) -> void:
 		for i in range(6):
 			var center := Vector2(2720+320*(i%2),105+180*int(i/2))
 			var obstacle := Rect2(center-Vector2(126,42),Vector2(252,84))
+			if is_instance_valid(art.locations) and art.locations.has_chunk("native_baggage_signs"):
+				obstacle = art.locations.baggage_rect(i)
+				obstacle.position.x += 2560
 			if obstacle.has_point(next):
 				if not obstacle.has_point(Vector2(art.feet.x,next.y)):
 					next.x = art.feet.x

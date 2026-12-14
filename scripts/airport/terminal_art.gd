@@ -458,7 +458,9 @@ func _terminal(section: String) -> void:
 			LineTwo.paint(self,Vector2(208,31),LineTwo.END if section=="S09-exit" else LineTwo.START)
 		else:
 			# Only the station names and route indicator remain live on the authored board.
-			LineTwo.paint(self,Vector2(208,31),LineTwo.END if section=="S09-exit" else LineTwo.START,false)
+			var board := locations.current.get_node_or_null("Environment/RouteBoard") as TextureRect
+			if board != null:
+				LineTwo.paint(self,board.position,LineTwo.END if section=="S09-exit" else LineTwo.START,false)
 	elif section=="S05":
 		_bay(2)
 		_baggage_hall()
@@ -547,8 +549,11 @@ func _baggage_hall() -> void:
 		_sign(400,8,"航班 / FLIGHT     转盘 / BELT")
 	for i in range(6):
 		var center := Vector2(160+320*(i%2),105+180*int(i/2))
-		if native_has("native_baggage_signs"):
-			center = location_point("Objectives/Belt"+str(i+1),center+Vector2(2560,0))-Vector2(2560,0)
+		if native_has("native_baggage_signs") or native_has("terminal_strip_baggage"):
+			var belt := locations.baggage_rect(i)
+			if not belt.has_area():
+				continue
+			center = belt.get_center()
 		if not native_has("native_baggage_signs") and not native_has("terminal_strip_baggage"):
 			_sign(int(center.x)-28,int(center.y)-65,"BELT "+str(i+1))
 		for j in range(3):

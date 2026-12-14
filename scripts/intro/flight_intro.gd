@@ -12,6 +12,9 @@ const ARRIVAL_SCENE := "res://scenes/arrival/arrival_window.tscn"
 @onready var sky: TextureRect = $Sky
 @onready var plane: TextureRect = $Plane
 @onready var city: TextureRect = $City
+@onready var city_authored_rect := Rect2(city.position,city.size)
+@onready var sky_authored_rect := Rect2(sky.position,sky.size)
+@onready var plane_authored_rect := Rect2(plane.position,plane.size)
 var flight_time := 0.0
 var skyline_offset := 0.34
 @onready var heading: Control = $HUD/Heading
@@ -62,18 +65,18 @@ func _finish_flight() -> void:
 
 
 func _update_framing(progress: float) -> void:
-	# Keep the authored scene nodes; only update the moving camera framing.
-	var frame := get_viewport_rect()
-	var scale_factor := maxf(get_screen_transform().get_scale().x,0.001)
-	var city_size := CITY.get_size() * (frame.size.y/CITY.get_height())
-	var left := snappedf((frame.size.x-city_size.x)*skyline_offset,1.0/scale_factor)
-	city.position = Vector2(left,frame.size.y*0.096)
-	city.size = city_size
-	var plane_size := JET.get_size() * PLANE_WIDTH / JET.get_width() * (frame.size.y/VIEW_SIZE.y)
-	plane.size = plane_size
-	plane.position = (frame.size-plane_size)*0.5
-	sky.size = SKY.get_size() * (frame.size.y*0.63/SKY.get_height())
-	sky.position.x = (frame.size.x-sky.size.x)*progress
+	# Scale and pan relative to the editor-authored rectangles, never reset the layout.
+	var frame := get_viewport_rect().size
+	var factor := frame.y/VIEW_SIZE.y
+	var center_delta := Vector2((frame.x-VIEW_SIZE.x*factor)*0.5,0)
+	city.size = city_authored_rect.size*factor
+	city.position = city_authored_rect.position*factor+center_delta
+	city.position.x += (frame.x-city.size.x)*(skyline_offset-0.34)
+	plane.size = plane_authored_rect.size*factor
+	plane.position = plane_authored_rect.position*factor+center_delta
+	sky.size = sky_authored_rect.size*factor
+	sky.position = sky_authored_rect.position*factor+center_delta
+	sky.position.x += minf(0.0,frame.x-sky.size.x)*progress
 
 
 # Seamless, low-pass filtered turbine and airflow ambience, without cabin chimes.

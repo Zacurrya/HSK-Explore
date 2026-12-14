@@ -43,10 +43,10 @@ func _generate(key: String, recipe: Dictionary) -> void:
 		match item.kind:
 			"group","marker":
 				child = Marker2D.new() if item.kind=="marker" else Node2D.new()
-				child.position = point
+				(child as Node2D).position = point
 			"instance":
 				child = (load(item.p) as PackedScene).instantiate()
-				child.position = point
+				(child as Node2D).position = point
 			"texture":
 				var view := TextureRect.new()
 				var texture := load(item.p) as Texture2D

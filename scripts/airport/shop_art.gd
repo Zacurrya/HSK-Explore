@@ -8,9 +8,11 @@ const OBSTACLES := [
 ]
 var clerk: Texture2D
 var obstacles: Array[Rect2] = []
+var use_authored_obstacles := false
 
 func set_obstacles(rectangles: Array[Rect2]) -> void:
 	obstacles = rectangles
+	use_authored_obstacles = true
 
 func collide(old: Vector2, target: Vector2) -> Vector2:
 	if _blocked(target):
@@ -22,7 +24,8 @@ func collide(old: Vector2, target: Vector2) -> Vector2:
 	return target
 
 func _blocked(at: Vector2) -> bool:
-	for obstacle in obstacles if not obstacles.is_empty() else OBSTACLES:
+	var boxes: Array = obstacles if use_authored_obstacles else OBSTACLES
+	for obstacle in boxes:
 		if obstacle.grow(5).has_point(at):
 			return true
 	return false
@@ -58,8 +61,8 @@ func fixtures(a) -> void:
 
 func foreground(a) -> void:
 	if a.native_has("native_shop_clerk"):
-		var shelf := a.locations.current.get_node("Environment/Shelf") as TextureRect
-		if a.feet.y < shelf.position.y+shelf.size.y-8:
+		var shelf := a.locations.current.get_node_or_null("Environment/Shelf") as TextureRect
+		if shelf != null and shelf.texture is AtlasTexture and a.feet.y < shelf.position.y+shelf.size.y-8:
 			var t := shelf.texture as AtlasTexture
 			a.paint_texture_rect_region(t.atlas,Rect2(shelf.position,shelf.size),t.region)
 	elif a.feet.y<283:
