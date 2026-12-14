@@ -15,15 +15,127 @@ Use descriptive lowercase names with underscores. Keep the original source art a
 
 ## Current assets
 
-- `art/backgrounds/shanghai_skyline_pixel_art.png` — the new wide Shanghai skyline used in the opening flight.
-- `art/backgrounds/pudong_window_sunset.png` — airport-window view used for the pilot dialogue after landing.
-- `art/backgrounds/airport_baggage_tilesheet.png` — baggage hall, modular carousel, signage, luggage, and airport prop atlas.
-- `tilesets/pudong_baggage_tileset.tres` — reusable 32×32 Godot atlas TileSet sourced from the baggage atlas.
+- `art/backgrounds/shanghai_skyline_pixel_art.png` — wide Shanghai skyline art retained for reference; no scene loads it. The opening flight draws `art/backgrounds/chapter_one.png`.
+- `art/backgrounds/pudong_window_night.png` — airport-window view used for the pilot dialogue after landing.
 - `art/backgrounds/shanghai_maglev_night.png` — attached night Maglev scene, reserved for the airport-to-city arrival sequence.
-- `art/characters/traveller.svg` and `art/characters/tea_keeper.svg` — small pixel sprites used in the Shanghai exploration scene.
-- `art/vehicles/passenger_jet_pixel.png` — the new plane sprite in the opening flight.
-- `art/vehicles/passenger_jet_pixel_transparent.png` — transparent cutout used in the opening flight.
+- `art/characters/keeper_legacy.png` — small pixel sprite for the tea keeper, used by `scripts/world/china_map_art.gd`.
+- `art/vehicles/passenger_jet_pixel.png` — earlier plane sprite retained for reference. The opening flight uses `art/vehicles/river_jet.png`.
+- `art/vehicles/passenger_jet_pixel_transparent.png` — transparent cutout for the same earlier sprite, retained for reference.
 - `art/vehicles/a320_side.png` and `art/vehicles/a320_shadow.png` — earlier aircraft assets retained for reference.
-- `art/ui/game_icon.svg` — pixel-art application icon.
+- `art/ui/game_icon.png` — pixel-art application icon.
 - `data/curriculum_act1.json` — rough Act 1 curriculum and dialogue guide; keep it as source reference and verify textbook-derived content before extending it.
-- `audio/music/music_skyline_loop.wav`, `music_arrival_loop.wav`, `music_maglev_loop.wav` — scene music loops.
+- `audio/music/` holds the scene music loops: `river_lights.wav` (menu and flight), `music_night_gate_loop.wav`, `music_rain_loop.wav`, `music_maglev_loop.wav`, `music_riverside_loop.wav`, `music_arrival_loop.wav` and `canal_letters.ogg`. `music_skyline_loop.wav` is retained for reference and is not loaded.
+
+## Pudong journey
+
+- `art/characters/pudong_people.png` uses 128×192 frames. Rows 0–2 are selectable travellers facing front, left, back and right. Row 3 contains the officer, attendant and two passengers.
+- `art/backgrounds/shanghai_city.png` holds the multi-cell streetscape and hotel. `tilesets/shanghai_city.tres` is retained for tile editing.
+- `data/arrival_route.json` contains the arrival stops. Each card contains context, a word (empty for review) and a prompt (a word key for review). The water choice is a special interaction.
+
+## Sound and navigation
+
+- The menu and the flight use the original 24-second instrumental loop `audio/music/river_lights.wav`; the flight keeps it until landing or skip. Terminal and Maglev sequences retain their own music.
+- `audio/sfx/` contains short synthesized cues for the cabin chime, water pour, ticket reader, passing train, advancing dialogue and correct recall. The Sound autoload saves the mute setting in `user://sound.cfg`.
+- Continue resumes the current stop. Replay starts the flight again and preserves vocabulary history. Choosing a traveller starts a new route checkpoint.
+
+## Terminal and travellers
+
+- `scripts/player/traveller.gd` constructs a 4×4 atlas for the selected traveller from the character sheet. Columns represent facing, rows represent stride. Presets and custom travellers share the same six layers. The word book stores the name and palette selections, so old preset saves still work.
+- Airport stop coordinates in `data/arrival_route.json` are local to each 640 px section. Convert to world coordinates once in Journey. Keep the HUD in screen coordinates and account for camera offset on taps.
+
+## Mandarin pronunciation and rainy arrival
+
+- [AISHELL-3](https://www.openslr.org/93/) is an Apache-2.0 corpus of 218 native Mandarin speakers and includes both men and women. Its transcripts are full utterances. An isolated-word workflow would need exact transcript matching or reviewed segment boundaries.
+- The bundled isolated vocabulary pronunciations are synthesized offline from [Kokoro-82M v1.0](https://huggingface.co/hexgrad/Kokoro-82M), Apache-2.0, using the Mandarin voices `zf_xiaoxiao` and `zm_yunxi`. The [ONNX conversion](https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX) runs during asset production only. Files in `audio/voice/vocab/` use hyphen-separated hexadecimal Hanzi code points followed by the voice label.
+- The original quiet cue in `audio/music/music_rain_loop.wav` accompanies the journey from Longyang Road to the hotel entrance. The taxi window and hotel use separate static backgrounds and a shared animated rain layer. `art/props/rainy_street_tiles.png` packs six 32 px road, paving and grass tiles.
+
+- Use the phone to open vocabulary practice, return to the main menu, or choose the pronunciation voice. The choice is saved in `user://pronunciation.cfg`. The captain’s announcement is text-only. The hotel checkpoint resumes in the guest room after the player settles in.
+
+
+## Airport atlas and practice
+
+- `art/props/airport_native.png` and `art/props/airport_carousel.png` contain the native-size airport tiles and fixtures. Draw floors at 32 px, repeat window and walkway modules, and place counters and seats at their authored size. Character sprites remain the scale reference.
+- The arrival data lists orange story objectives, optional blue vocabulary encounters and white traveller tips. Stop data also defines the missing-word, sentence-order and translation-match cards.
+
+The night opening pans over the Bund before cutting to the gate at Pudong. The walk to the Maglev uses a simplified connector between T1 and T2 and a separate upper-level station platform, modelled on the published boarding location. [Pudong Airport transport and boarding information](https://www.travelchinaguide.com/cityguides/shanghai/pudong-airport.htm)
+
+
+The nighttime flight uses a 3840×1600 panorama, a fixed vertical framing and a centred aircraft. Canvas Items scaling keeps source detail available at 1920×1080. The gate view uses a 1920×1080 raster plate. The original `music_night_gate_loop.wav` plays at the gate and in the terminal, with an additional 9 dB reduction when terminal lesson cards are open.
+
+Compose both presets and custom travellers from custom_body.png (five skin tints), trousers.png, shoes.png, tops.png, eye_shapes.png, eyebrows.png and custom_hair.png in that order. Keep these sheets aligned and avoid baking whole outfits into the body. Each direction and walking phase is drawn in the same 64×96 frame. Hair styles are stacked vertically in blocks of 16 frames. The at-gate wardrobe preview can rotate through all four directions.
+
+## Shanghai transit scenes
+
+The menu displays the full 16:9 `art/backgrounds/shanghai_menu.png` behind the HSK Explore wordmark. The flight pans across `art/backgrounds/chapter_one.png`. The gameplay camera keeps a 16:9 frame, with a 640×360 layout at 3× for Full HD. The platform sprite starts at x=56 and its doors align with world x=286, 425 and 560. The 640×360 Maglev interior uses separate scenery, forward-facing seats, moving windows and seated characters. The forward taxi view uses its own windscreen mask for rain. The three cases in `art/props/rollers.png` share 22×32 frames across the carousel, player, bag picker and word cards.
+
+Pixelify Sans is distributed with its SIL Open Font License in `art/ui/fonts/`. The HSK Explore wordmark uses Pixelify Sans. Menu controls, clock and lesson cards share the default UI font at game resolution. Environmental signs use a subset of Noto Sans CJK SC Regular (Adobe, SIL OFL 1.1, see `art/ui/fonts/noto_ofl.txt`). The subset includes the GB 2312 Hanzi set, project text and pinyin. Check coverage when adding words.
+
+### Pudong arrivals
+
+The passport, terminal fixtures, rail panorama, character layers and cabin profile sprites are original raster art. The traveller sheets use four columns (front, left, back, right) and four stride rows. Each frame measures 64 × 96 pixels.
+
+The Hanzi face in `art/ui/fonts/fusion` is the Simplified Chinese 12px [Fusion Pixel Font](https://github.com/TakWolf/fusion-pixel-font), release 2026.11.10. The SIL Open Font License and upstream notices accompany the font.
+
+### Layered views and outfits
+
+- The menu frames Lujiazui from the Bund. The panorama shader scrolls the transparent `shanghai_clouds.png` strip independently and adds fine stars and river highlights.
+- Terminal windows draw the evening sky and runway, repeating `airport_skyline.png`, control towers, aircraft, floodlights and service carts, then window frames.
+- `shirt_styles.png` holds four 256×384 overlay sheets stacked vertically. Keep each style aligned to the jacket in `tops.png`. Appearance index 4 selects the shirt. Older four-value appearances default to the jacket.
+
+## Where to edit a lesson
+
+All files below live in [data/](data). Keep stable IDs for saved stops. Add learner-facing text here so it can be reviewed without running the game.
+
+| File | Owns |
+| --- | --- |
+| `curriculum_act1.json` | Original curriculum reference and base dictionary, read from each scene’s new words |
+| `npc_dialogue.json` | Earlier NPC reference material. The active airport uses the encounters below |
+| `pudong.json` | Flight basics, captain, chapter heading and first arrival dialogue |
+| `arrival_route.json` | Ordered airport and transfer stops, gallery objectives, fare amounts and arrival cues |
+| `neighbours.json` | Optional airport and street contacts, positions, prompts and replies |
+| `vocabulary.json` | Additions and corrections to the base dictionary. Each value contains pinyin followed by meaning |
+| `word_parts.json` | Compound word → two independently teachable words and a short note on their combined meaning |
+| `language.json` | Grammar, sentence patterns and particles |
+| `counters.json` | Bag counting, the boarding pass discount and Maglev ticket measure words |
+| `services.json` | Phone apps and prices, the hotel call, train service, taxi conversation and contextual review prompts |
+| `crossings.json` | Extra playable rooms inserted into the route, including arrivals and breakfast |
+| `jiangnan.json` | Bedtime, dream, Shanghai day trip, high-speed rail and meeting Tao |
+
+[WordBook](../scripts/journey/word_book.gd) merges the flight and arrival data by top-level key. Give each key one owner. The supplement overrides the base dictionary. For each new word add a tone-marked reading in [PinyinLine](../scripts/ui/pinyin_line.gd), an appropriate picture in [VocabFlashcard](../scripts/ui/vocab_flashcard.gd) and both voices in [PronunciationLibrary](../scripts/ui/pronunciation_library.gd). Compound definitions must have no cycles. A part with a different meaning in context needs an explicit note.
+
+[Journey](../scripts/journey/journey.gd) handles input, the original stops and lesson cards. [Jiangnan](../scripts/suzhou/jiangnan.gd) reads the two room files. A room has an area, objective, target and next ID. Set a spawn when changing rooms. The optional intro runs on arrival. Beats run at the target. Use `words` to introduce, `line` with authored tokens and both translations to demonstrate, `recall` or `order` to test. Keep new vocabulary to three or fewer including unseen parts. Use a second encounter when a lesson would exceed the budget.
+
+Use a `blank` beat with the answer, sentence with full-width blanks, pinyin with underscores for the missing syllables and an English translation. Reserve direct recall in conversations for in-context responses. Recall Guy offers optional practice for missed answers at room exits, with a sentence where available.
+
+## New artwork and audio
+
+- [River Hotel](art/props/river_hotel.png) supplies the lobby, 5F lounge, 17F corridor and room 1708. [HotelArt](../scripts/journey/hotel_art.gd) combines shared walls, lift, runner, doors and furniture with the room’s window view and interactive props.
+- [Line 10](art/props/line_ten.png) uses 128 × 96 wall and carriage modules, with separate machines, gates and map. [Waterfront](art/props/waterfront.png) has three six-row groups for Yu Garden, the Bund and Pingjiang Road. Each has five rail segments and a paving layer. The matching TileSets live in [tilesets/](tilesets).
+
+- [Airport atlas](art/props/airport_native.png) uses a 32 px grid. The top five fixture rows preserve older IDs. Rows 15–18 in grid coordinates contain automatic doors, balcony glass, decking, a welcome panel, lockers and wall panels. [TerminalTiles](../scripts/journey/terminal_tiles.gd) also resolves larger fixture sheets for the in-game view.
+- [Shanghai Metro](art/props/shanghai_metro.png) and [hotel and shops](art/props/hotel_and_shop.png) have matching resources in [tilesets/](tilesets). The window openings accept a separate backdrop. [JiangnanArt](../scripts/suzhou/jiangnan_art.gd) composes the new rooms and draws the moving scenery.
+- [Lin Tao](art/characters/lin_tao.png) has four directions, four walking phases and two rows of expressions in 128 × 192 frames. [His rides](art/characters/lin_tao_rides.png) use eight 224 × 224 frames per row. The [rental bike](art/vehicles/shared_cycle.png) is a separate sprite for the selected traveller.
+- [Shop windows](art/props/shop_displays.png) contain two 45 × 65 panes per storefront. [Minibar](art/props/minibar.png) contains two 48 × 56 frames for the cabinet under the kettle.
+- [Canal Letters](audio/music/canal_letters.ogg) is an original piano and violin cue for the dream, rendered with FluidSynth and TimGM6mb. The game includes the recording only. The reference MP3 is absent from the distribution.
+
+### Checkpoints and object discovery
+
+- `data/checkpoints.json` maps a route source or `J-` stage ID to a boss. Each entry supplies the world position, traveller appearance, introduction and five sentence builders. Each round contains the English prompt, ordered word tiles, literal gloss and optional alternate orders. Use distinct tiles within each round and words introduced before the checkpoint. Three correct sentences unlock the exit. The `bosses` save section lasts for the current journey.
+- `data/object_words.json` maps a rendered room ID to lists of `[word, world_x, pointer_y, approach_y]`. The closest eligible fixture within 42 pixels of its approach point gets a white chevron when no story or conversation prompt is active. Each word must appear in the curriculum’s HSK 1 list and have a flashcard and both pronunciation clips.
+- Run `PUDONG_TEST=1 XDG_DATA_HOME=$(mktemp -d) godot --headless --script tests/checkpoints.gd` to check the vocabulary list, object discovery, baggage handoff, retries and saved unlocks.
+
+## Suzhou tile libraries
+
+Use the three Godot TileSet resources in `assets/tilesets` with nearest filtering on a 32 px grid. Keep the PNGs in `assets/art/props` at their original paths. Multi-cell pieces retain their full size. The game draws the same atlas regions through the journey renderer. Collisions are handled by the level scripts.
+
+| Library | Pieces |
+| --- | --- |
+| pingjiang | Stone paving, quay, stone crossing, willow, four shop and gate variants, fruit stall, planter, planks, lantern reflection and four river frames |
+| suzhou_routes | Station locker bank, road, windows, canal embankment and east–west bridge |
+| shuangta_noodles | Wooden floor, table with seats, counter, lattice wall, pantry, cooking range, utensils, rug, lantern, plant and four steam frames |
+
+Use river frames 0–3 at 5 fps and steam frames 0–3 at 6 fps. Shop names are added by the game. The separate sampan, koi and suzhou_bowl props allow movement and serving without redrawing the scenery.
+
+Run `python3 tools/draw_suzhou_tiles.py` with Pillow installed to rebuild the original atlases and resources. Add `--pieces /tmp/suzhou-pieces` to export the 35 PNG pieces separately.
+
+The original pixel-art establishing shot in `art/cinematics/suzhou/pingjiang_entrance.png` is shown on arrival by taxi. The old town uses native atlas tiles for play.

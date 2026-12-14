@@ -1,75 +1,52 @@
 extends Node2D
-## Silent, text-free opening flight. Skip or finish transitions through a fade.
+## Flight with a fading chapter heading. Skip or finish transitions through a fade.
 
-const SKYLINE_PATH := "res://assets/art/backgrounds/shanghai_skyline_pixel_art.png"
-const PLANE_PATH := "res://assets/art/vehicles/passenger_jet_pixel_transparent.png"
-const SKYLINE_MUSIC := "res://assets/audio/music/music_skyline_loop.wav"
+const CITY := preload("res://assets/art/backgrounds/chapter_one.png")
+const SKY := preload("res://assets/art/backgrounds/river_sky.png")
+const JET := preload("res://assets/art/vehicles/river_jet.png")
 const VIEW_SIZE := Vector2(640, 360)
-const INTRO_DURATION := 12.0
-const PLANE_SCALE := Vector2(0.22 / 3.0, 0.22 / 3.0)
+const INTRO_DURATION := 10.5
+const PLANE_WIDTH := 111.0
 const ARRIVAL_SCENE := "res://scenes/arrival/arrival_window.tscn"
 
-var skyline: Texture2D
-var plane: Sprite2D
-var music_player: AudioStreamPlayer
+@onready var sky: TextureRect = $Sky
+@onready var plane: TextureRect = $Plane
+@onready var city: TextureRect = $City
+@onready var city_authored_rect := Rect2(city.position,city.size)
+@onready var sky_authored_rect := Rect2(sky.position,sky.size)
+@onready var plane_authored_rect := Rect2(plane.position,plane.size)
 var flight_time := 0.0
-var skyline_offset := 0.0
+var skyline_offset := 0.34
+@onready var heading: Control = $HUD/Heading
 var transitioning := false
-var fade_rect: ColorRect
+@onready var fade_rect: ColorRect = $HUD/Fade
+@onready var music: AudioStreamPlayer = $Music
+@onready var engine: AudioStreamPlayer = $Engine
 
 
 func _ready() -> void:
-	skyline = load(SKYLINE_PATH) as Texture2D
-	plane = Sprite2D.new()
-	plane.texture = load(PLANE_PATH)
-	plane.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	plane.scale = PLANE_SCALE
-	add_child(plane)
-
-	music_player = AudioStreamPlayer.new()
-	music_player.stream = load(SKYLINE_MUSIC) as AudioStream
-	music_player.volume_db = -10.0
-	music_player.finished.connect(func(): music_player.play())
-	add_child(music_player)
-	music_player.play()
-
-	var hud := CanvasLayer.new()
-	add_child(hud)
-	var skip := Button.new()
-	skip.text = "SKIP  ›"
-	skip.anchor_left = 1.0
-	skip.anchor_right = 1.0
-	skip.offset_left = -104
-	skip.offset_top = 14
-	skip.offset_right = -14
-	skip.offset_bottom = 48
-	skip.focus_mode = Control.FOCUS_NONE
-	skip.add_theme_font_size_override("font_size", 12)
-	skip.add_theme_color_override("font_color", Color("#fff2d3"))
-	skip.add_theme_stylebox_override("normal", _button_style())
-	skip.add_theme_stylebox_override("hover", _button_style(Color("#3c4960")))
-	skip.pressed.connect(_finish_flight)
-	hud.add_child(skip)
-
-	fade_rect = ColorRect.new()
-	fade_rect.color = Color.BLACK
-	fade_rect.modulate.a = 0.0
-	fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	fade_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	hud.add_child(fade_rect)
+	music.play()
+	engine.stream = _engine_loop()
+	engine.play()
+	var route: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/pudong.json"))
+	$HUD/Heading/Chapter.text = ("Chapter 1  ·  "+route.chapter_title).to_upper()
+	$HUD/Skip.pressed.connect(_finish_flight)
+	fade_rect.modulate.a = 1.0
+	create_tween().tween_property(fade_rect, "modulate:a", 0.0, 1.45)
+	_update_framing(0.0)
 
 
 func _process(delta: float) -> void:
 	if transitioning:
 		return
 	flight_time += delta
-	if skyline != null:
-		var panorama_scale := VIEW_SIZE.y / float(skyline.get_height())
-		var panorama_width := float(skyline.get_width()) * panorama_scale
-		var max_offset := maxf(0.0, panorama_width - VIEW_SIZE.x)
-		skyline_offset = minf(flight_time / INTRO_DURATION * max_offset, max_offset)
-	plane.position = Vector2(VIEW_SIZE.x * 0.5, roundf(VIEW_SIZE.y * 0.52 + sin(flight_time * 2.1) * 3.0))
-	queue_redraw()
+	music.volume_db = lerpf(-42,-23,smoothstep(0,2.5,flight_time))
+	engine.volume_db = lerpf(-38,-19,smoothstep(0,2.0,flight_time))
+	var progress := clampf(flight_time/INTRO_DURATION,0,1)
+	heading.modulate.a = smoothstep(0.8,2.0,flight_time)*(1.0-smoothstep(6.2,8.2,flight_time))
+	# Move about a tenth of a frame. Keep the towers to the aircraft’s right.
+	skyline_offset = lerpf(0.34,0.62,smoothstep(0,1,progress))
+	_update_framing(progress)
 	if flight_time >= INTRO_DURATION:
 		_finish_flight()
 
@@ -80,26 +57,54 @@ func _finish_flight() -> void:
 	transitioning = true
 	var tween := create_tween()
 	tween.tween_property(fade_rect, "modulate:a", 1.0, 0.65)
+	tween.parallel().tween_property(music,"volume_db",-60.0,0.65)
+	tween.parallel().tween_property(engine,"volume_db",-60.0,0.65)
 	tween.tween_callback(func():
-		if is_instance_valid(music_player):
-			music_player.stop()
 		get_tree().change_scene_to_file(ARRIVAL_SCENE)
 	)
 
 
-func _draw() -> void:
-	if skyline == null:
-		return
-	var panorama_scale := VIEW_SIZE.y / float(skyline.get_height())
-	var panorama_width := float(skyline.get_width()) * panorama_scale
-	var destination := Rect2(Vector2(-skyline_offset, 0.0), Vector2(panorama_width, VIEW_SIZE.y))
-	draw_texture_rect(skyline, destination, false, Color.WHITE)
+func _update_framing(progress: float) -> void:
+	# Scale and pan relative to the editor-authored rectangles, never reset the layout.
+	var frame := get_viewport_rect().size
+	var factor := frame.y/VIEW_SIZE.y
+	var center_delta := Vector2((frame.x-VIEW_SIZE.x*factor)*0.5,0)
+	city.size = city_authored_rect.size*factor
+	city.position = city_authored_rect.position*factor+center_delta
+	city.position.x += (frame.x-city.size.x)*(skyline_offset-0.34)
+	plane.size = plane_authored_rect.size*factor
+	plane.position = plane_authored_rect.position*factor+center_delta
+	sky.size = sky_authored_rect.size*factor
+	sky.position = sky_authored_rect.position*factor+center_delta
+	sky.position.x += minf(0.0,frame.x-sky.size.x)*progress
 
 
-func _button_style(background: Color = Color("#26354b")) -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = background
-	style.border_color = Color("#d6b678")
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(0)
-	return style
+# Seamless, low-pass filtered turbine and airflow ambience, without cabin chimes.
+func _engine_loop() -> AudioStreamWAV:
+	var rate := 22050
+	var frames := rate * 4
+	var data := PackedByteArray()
+	data.resize(frames * 2)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 741
+	var noise := PackedFloat32Array()
+	noise.resize(frames)
+	for i in frames:
+		noise[i] = rng.randf_range(-1.0,1.0)
+	var low := 0.0
+	var mid := 0.0
+	for i in range(-rate,frames):
+		var n := noise[posmod(i,frames)]
+		low = lerpf(low,n,0.018)
+		mid = lerpf(mid,n,0.12)
+		if i >= 0:
+			var t := float(i)/rate
+			var sample := low*1.8 + mid*0.28 + sin(TAU*55.0*t)*0.07 + sin(TAU*110.0*t)*0.025
+			data.encode_s16(i*2,int(clampf(sample,-1.0,1.0)*26000))
+	var stream := AudioStreamWAV.new()
+	stream.format = AudioStreamWAV.FORMAT_16_BITS
+	stream.mix_rate = rate
+	stream.data = data
+	stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	stream.loop_end = frames
+	return stream

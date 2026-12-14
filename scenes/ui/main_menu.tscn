@@ -1,0 +1,269 @@
+[gd_scene format=3 uid="uid://cfguu604vycwe"]
+
+[ext_resource type="Script" uid="uid://dfoqilyd2c8yv" path="res://scripts/ui/main_menu.gd" id="Controller"]
+[ext_resource type="StyleBox" path="res://assets/art/ui/menu_dialog_style.tres" id="DialogStyle"]
+[ext_resource type="AudioStream" uid="uid://dccc6g0xwu78f" path="res://assets/audio/music/river_lights.wav" id="Music"]
+[ext_resource type="FontFile" uid="uid://dhl02oqpo54o4" path="res://assets/art/ui/fonts/pixelify_sans.ttf" id="Pixel"]
+[ext_resource type="Theme" path="res://assets/art/ui/menu_primary.tres" id="Primary"]
+[ext_resource type="Theme" path="res://assets/art/ui/menu_secondary.tres" id="Secondary"]
+[ext_resource type="Material" path="res://assets/art/ui/menu_shade_material.tres" id="ShadeMaterial"]
+[ext_resource type="Texture2D" uid="uid://jqdxkbdcrgde" path="res://assets/art/backgrounds/shanghai_menu.png" id="Sky"]
+[ext_resource type="Material" path="res://assets/art/ui/menu_sky_material.tres" id="SkyMaterial"]
+
+[node name="MainMenu" type="Control" unique_id=1395620980]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("Controller")
+
+[node name="Panorama" type="TextureRect" parent="." unique_id=840020799]
+material = ExtResource("SkyMaterial")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("Sky")
+expand_mode = 1
+
+[node name="Shade" type="ColorRect" parent="." unique_id=1660689362]
+material = ExtResource("ShadeMaterial")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Menu" type="Control" parent="." unique_id=678001763]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -180.0
+offset_right = 320.0
+offset_bottom = 180.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Wordmark" type="Control" parent="Menu" unique_id=1265367890]
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="HSK" type="Label" parent="Menu/Wordmark" unique_id=1808624067]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 22.0
+offset_right = 248.0
+offset_bottom = 87.0
+theme_override_colors/font_color = Color(1, 0.952941, 0.843137, 1)
+theme_override_colors/font_shadow_color = Color(0.666667, 0.345098, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(0.043137, 0.082353, 0.188235, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/shadow_outline_size = 4
+theme_override_fonts/font = ExtResource("Pixel")
+theme_override_font_sizes/font_size = 58
+text = "HSK"
+
+[node name="Explore" type="Label" parent="Menu/Wordmark" unique_id=1947257453]
+layout_mode = 0
+offset_left = 39.0
+offset_top = 77.0
+offset_right = 279.0
+offset_bottom = 124.0
+theme_override_colors/font_color = Color(1, 0.819608, 0.537255, 1)
+theme_override_colors/font_shadow_color = Color(0.666667, 0.345098, 0.32549, 1)
+theme_override_colors/font_outline_color = Color(0.043137, 0.082353, 0.188235, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/shadow_outline_size = 4
+theme_override_fonts/font = ExtResource("Pixel")
+theme_override_font_sizes/font_size = 39
+text = "EXPLORE"
+
+[node name="Accent" type="ColorRect" parent="Menu/Wordmark" unique_id=868135264]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 130.0
+offset_right = 64.0
+offset_bottom = 132.0
+mouse_filter = 2
+color = Color(1, 0.819608, 0.537255, 1)
+
+[node name="Location" type="Label" parent="Menu/Wordmark" unique_id=818056571]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 122.0
+offset_right = 312.0
+offset_bottom = 142.0
+theme_override_colors/font_color = Color(1, 0.819608, 0.537255, 1)
+theme_override_font_sizes/font_size = 13
+text = "上海   /   SHANGHAI"
+
+[node name="Buttons" type="Control" parent="Menu" unique_id=727397935]
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="ContinueButton" type="Button" parent="Menu/Buttons" unique_id=1952807493]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 157.0
+offset_right = 202.0
+offset_bottom = 184.0
+theme = ExtResource("Primary")
+text = "Continue journey"
+
+[node name="NewGameButton" type="Button" parent="Menu/Buttons" unique_id=359164185]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 191.0
+offset_right = 202.0
+offset_bottom = 218.0
+theme = ExtResource("Secondary")
+text = "New Game"
+
+[node name="FreshNewGameButton" type="Button" parent="Menu/Buttons" unique_id=1918053267]
+visible = false
+layout_mode = 0
+offset_left = 40.0
+offset_top = 175.0
+offset_right = 202.0
+offset_bottom = 202.0
+theme = ExtResource("Primary")
+text = "New Game"
+
+[node name="Actions" type="Control" parent="Menu/Buttons" unique_id=1333718296]
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="PracticeButton" type="Button" parent="Menu/Buttons/Actions" unique_id=1993238909]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 225.0
+offset_right = 202.0
+offset_bottom = 252.0
+theme = ExtResource("Secondary")
+text = "Practice"
+
+[node name="SoundButton" type="Button" parent="Menu/Buttons/Actions" unique_id=448883605]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 259.0
+offset_right = 202.0
+offset_bottom = 286.0
+theme = ExtResource("Secondary")
+text = "Sound   ·   On"
+
+[node name="VoiceButton" type="Button" parent="Menu/Buttons/Actions" unique_id=1879586474]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 293.0
+offset_right = 202.0
+offset_bottom = 320.0
+theme = ExtResource("Secondary")
+text = "Voice   ·   Female"
+
+[node name="Clock" type="Label" parent="." unique_id=668543658]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -106.0
+offset_top = 14.0
+offset_right = -20.0
+offset_bottom = 42.0
+tooltip_text = "Shanghai local time"
+mouse_filter = 1
+theme_override_colors/font_color = Color(1, 0.960784, 0.862745, 1)
+theme_override_colors/font_outline_color = Color(0.078431, 0.133333, 0.239216, 1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 17
+text = "00:00"
+horizontal_alignment = 2
+
+[node name="ClockTimer" type="Timer" parent="." unique_id=2135444503]
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=728211712]
+stream = ExtResource("Music")
+volume_db = -13.0
+
+[node name="NewGameOverlay" type="CanvasLayer" parent="." unique_id=1840411855]
+layer = 20
+visible = false
+
+[node name="Shade" type="ColorRect" parent="NewGameOverlay" unique_id=1786432843]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.58)
+
+[node name="Center" type="CenterContainer" parent="NewGameOverlay" unique_id=1505067345]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="NewGameOverlay/Center" unique_id=1858349359]
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("DialogStyle")
+
+[node name="Body" type="VBoxContainer" parent="NewGameOverlay/Center/Panel" unique_id=748199548]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Heading" type="Label" parent="NewGameOverlay/Center/Panel/Body" unique_id=1230385422]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.623529, 0.882353, 0.780392, 1)
+theme_override_font_sizes/font_size = 16
+text = "NEW GAME"
+horizontal_alignment = 1
+
+[node name="Warning" type="Label" parent="NewGameOverlay/Center/Panel/Body" unique_id=258053906]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.952941, 0.843137, 1)
+theme_override_font_sizes/font_size = 12
+text = "Start a new journey?
+Your story and vocabulary progress
+will be reset."
+horizontal_alignment = 1
+
+[node name="Actions" type="HBoxContainer" parent="NewGameOverlay/Center/Panel/Body" unique_id=1512801719]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="CancelButton" type="Button" parent="NewGameOverlay/Center/Panel/Body/Actions" unique_id=80979387]
+custom_minimum_size = Vector2(94, 27)
+layout_mode = 2
+theme = ExtResource("Secondary")
+text = "Cancel"
+
+[node name="ConfirmButton" type="Button" parent="NewGameOverlay/Center/Panel/Body/Actions" unique_id=3954976]
+custom_minimum_size = Vector2(94, 27)
+layout_mode = 2
+theme = ExtResource("Primary")
+text = "New Game"

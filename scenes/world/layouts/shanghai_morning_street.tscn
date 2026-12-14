@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bgvtki86tnwky"]
+
+[ext_resource type="Texture2D" uid="uid://byl5duh71oc72" path="res://assets/art/backgrounds/nanjing_morning.png" id="Street"]
+
+[node name="ShanghaiMorningStreet" type="Node2D" unique_id=1801884530]
+texture_filter = 1
+
+[node name="StreetBackground" type="TextureRect" parent="." unique_id=939335651]
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+texture = ExtResource("Street")
+expand_mode = 1

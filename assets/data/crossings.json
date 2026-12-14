@@ -1,0 +1,261 @@
+{
+  "welcome": {
+    "area": "day_welcome",
+    "room": "PUDONG  •  ARRIVALS",
+    "objective": "Ask the guide about your bottle",
+    "spawn": [
+      59,
+      294
+    ],
+    "target": [
+      417,
+      221
+    ],
+    "npc": [
+      451,
+      203,
+      1
+    ],
+    "beats": [
+      [
+        "say",
+        "ARRIVALS GUIDE",
+        "Did you fill up? Keep the bottle with you. It’s a long walk to baggage claim."
+      ],
+      [
+        "words",
+        "水",
+        "瓶",
+        "水瓶"
+      ],
+      [
+        "say",
+        "ARRIVALS GUIDE",
+        "The contents come first. Water, then bottle."
+      ],
+      [
+        "recall",
+        "瓶",
+        "Which part of the word means bottle?"
+      ]
+    ],
+    "next": "passage"
+  },
+  "passage": {
+    "area": "day_welcome",
+    "room": "ARRIVALS",
+    "objective": "Go through to international arrivals",
+    "target": [
+      580,
+      222
+    ],
+    "next": "documents"
+  },
+  "documents": {
+    "area": "day_documents",
+    "room": "TRAVEL DOCUMENTS",
+    "objective": "Find the marshal by the north doors",
+    "spawn": [
+      567,
+      475
+    ],
+    "target": [
+      183,
+      233
+    ],
+    "npc": [
+      143,
+      210,
+      3
+    ],
+    "beats": [
+      [
+        "say",
+        "QUEUE MARSHAL",
+        "Before you join the line, have your passport ready."
+      ],
+      [
+        "words",
+        "护照"
+      ],
+      [
+        "recall",
+        "护照",
+        "Which document do you need at the desk?"
+      ],
+      [
+        "say",
+        "QUEUE MARSHAL",
+        "Leave the bottle in your bag. You’ll need both hands free."
+      ],
+      [
+        "recall",
+        "水瓶",
+        "What did you just put away?"
+      ]
+    ],
+    "next": "inspection"
+  },
+  "inspection": {
+    "area": "day_documents",
+    "room": "TRAVEL DOCUMENTS",
+    "objective": "Enter the immigration hall",
+    "target": [
+      63,
+      218
+    ],
+    "next": "immigration"
+  },
+  "balcony": {
+    "area": "day_balcony",
+    "room": "ARRIVALS  •  MEZZANINE",
+    "objective": "Walk down to baggage claim",
+    "spawn": [
+      60,
+      112
+    ],
+    "target": [
+      581,
+      264
+    ],
+    "next": "claim"
+  },
+  "claim": {
+    "area": "day_claim",
+    "room": "BAGGAGE SERVICES",
+    "objective": "Ask the agent where to collect your bag",
+    "spawn": [
+      55,
+      248
+    ],
+    "target": [
+      363,
+      243
+    ],
+    "npc": [
+      404,
+      217,
+      0
+    ],
+    "beats": [
+      [
+        "say",
+        "BAGGAGE AGENT",
+        "You’re looking for the baggage hall? Follow the suitcase symbols."
+      ],
+      [
+        "words",
+        "行李"
+      ],
+      [
+        "recall",
+        "行李",
+        "What are you here to collect?"
+      ],
+      [
+        "recall",
+        "护照",
+        "Which document did you show upstairs?"
+      ]
+    ],
+    "next": "information"
+  },
+  "breakfast": {
+    "area": "day_lounge",
+    "room": "5F  •  BREAKFAST LOUNGE",
+    "objective": "Ask the host about breakfast",
+    "spawn": [
+      61,
+      261
+    ],
+    "target": [
+      431,
+      225
+    ],
+    "npc": [
+      465,
+      214,
+      2
+    ],
+    "beats": [
+      [
+        "say",
+        "BREAKFAST HOST",
+        "Good morning! Would you like a bowl of noodles?"
+      ],
+      [
+        "thought",
+        "Let me find the word for noodles on the menu."
+      ],
+      [
+        "words",
+        "面条"
+      ],
+      [
+        "recall",
+        "面条",
+        "What did the host offer you?"
+      ],
+      [
+        "words",
+        "吃"
+      ],
+      [
+        "line",
+        "BREAKFAST HOST",
+        [
+          "吃",
+          "面条"
+        ],
+        "eat · noodles",
+        "Have some noodles."
+      ],
+      [
+        "recall",
+        "吃",
+        "What action goes with the noodles?"
+      ],
+      [
+        "say",
+        "BREAKFAST HOST",
+        "One bowl coming up. We count bowls of food just as we counted bags and tickets, but use a different measure word."
+      ],
+      [
+        "words",
+        "碗"
+      ],
+      [
+        "line",
+        "BREAKFAST HOST",
+        [
+          "一",
+          "碗",
+          "面条"
+        ],
+        "one · bowlful · noodles",
+        "One bowl of noodles."
+      ],
+      [
+        "recall",
+        "碗",
+        "Which measure word counts bowls of noodles?"
+      ],
+      [
+        "say",
+        "BREAKFAST HOST",
+        "I’ll bring a bowl over. Help yourself to tea."
+      ]
+    ],
+    "next": "breakfast_exit"
+  },
+  "breakfast_exit": {
+    "area": "day_lounge",
+    "room": "5F  •  BREAKFAST LOUNGE",
+    "objective": "Take the lift down to reception",
+    "target": [
+      55,
+      227
+    ],
+    "next": "lobby"
+  }
+}

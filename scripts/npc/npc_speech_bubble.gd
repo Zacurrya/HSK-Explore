@@ -5,6 +5,8 @@ extends Node2D
 
 
 func _ready() -> void:
+	if has_node("Panel"):
+		return
 	var panel := PanelContainer.new()
 	panel.name = "Panel"
 	panel.position = Vector2(-bubble_size.x * 0.5, -bubble_size.y)

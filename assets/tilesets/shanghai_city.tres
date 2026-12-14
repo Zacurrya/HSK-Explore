@@ -1,0 +1,35 @@
+[gd_resource type="TileSet" format=3 uid="uid://806dxcly7c8g"]
+
+[ext_resource type="Texture2D" uid="uid://gb48ntsw7msv" path="res://assets/art/backgrounds/shanghai_city.png" id="1_city"]
+
+[sub_resource type="TileSetAtlasSource" id="City"]
+texture = ExtResource("1_city")
+texture_region_size = Vector2i(32, 32)
+0:1/size_in_atlas = Vector2i(10, 10)
+0:1/0 = 0
+11:2/size_in_atlas = Vector2i(10, 9)
+11:2/0 = 0
+22:2/size_in_atlas = Vector2i(10, 9)
+22:2/0 = 0
+33:0/size_in_atlas = Vector2i(11, 11)
+33:0/0 = 0
+0:11/size_in_atlas = Vector2i(11, 10)
+0:11/0 = 0
+11:12/size_in_atlas = Vector2i(12, 9)
+11:12/0 = 0
+23:15/size_in_atlas = Vector2i(12, 6)
+23:15/0 = 0
+0:26/size_in_atlas = Vector2i(11, 5)
+0:26/0 = 0
+11:21/size_in_atlas = Vector2i(11, 10)
+11:21/0 = 0
+36:11/size_in_atlas = Vector2i(6, 10)
+36:11/0 = 0
+22:23/size_in_atlas = Vector2i(11, 8)
+22:23/0 = 0
+33:26/size_in_atlas = Vector2i(11, 5)
+33:26/0 = 0
+
+[resource]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("City")

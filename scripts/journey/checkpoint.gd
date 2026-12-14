@@ -1,0 +1,121 @@
+extends RefCounted
+## A scored story challenge. Ordinary recall and the word book remain independent.
+const PASS_STARS := 3
+const STAR := [
+	"    #    ",
+	"    #    ",
+	"   ###   ",
+	"#########",
+	" ####### ",
+	"  #####  ",
+	"  #####  ",
+	" ### ### ",
+	" #     # "
+]
+var bosses: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/checkpoints.json"))
+var objects: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/object_words.json"))
+var game
+var boss: Dictionary
+var rounds: Array
+var score := 0
+var index := 0
+var building := false
+var object_word := ""
+
+func prepare(host) -> void:
+	game = host
+	boss = bosses.get(game.current.source,{})
+	if game.book.file.get_value("bosses",game.current.source,false):
+		boss = {}
+	game.art.boss = boss
+
+func nearby_object() -> void:
+	var a = game.art
+	object_word = ""
+	a.discovery = Vector2.ZERO
+	var closest := 42.0
+	for spot in objects.get(a.room,[]):
+		var distance: float = a.feet.distance_to(Vector2(spot[1],spot[3]))
+		if distance<closest:
+			closest = distance
+			object_word = spot[0]
+			a.discovery = Vector2(spot[1],spot[2])
+
+func frame_card() -> void:
+	# Keep the speaker visible below the lobby card or beside the boarding cards.
+	match game.art.room:
+		"hotel_lobby": game.ui.position.y = -130
+		"day_rail", "S08": game.ui.position.x = -44
+	var meter := Panel.new()
+	meter.name = "BossStars"
+	meter.add_theme_stylebox_override("panel",game.PixelUI.card())
+	meter.position = Vector2(501,9)-game.ui.position
+	meter.size = Vector2(130,30)
+	meter.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	meter.accessibility_name = "%d stars earned. %d sentences left." % [score,rounds.size()-index]
+	game.ui.add_child(meter)
+	meter.draw.connect(_draw_stars.bind(meter))
+
+func _draw_stars(meter: Panel) -> void:
+	for i in rounds.size():
+		var color := Color("#ffcf62") if i<score else Color("#718095")
+		for y in STAR.size():
+			for x in STAR[y].length():
+				if STAR[y][x]=="#":
+					meter.draw_rect(Rect2(8+i*24+x*2,6+y*2,2,2),color)
+		# Keep earned stars grouped. Mark spent attempts from the right.
+		if i>=rounds.size()-(index-score):
+			meter.draw_rect(Rect2(8+i*24,14,18,2),Color("#ff9380"))
+
+func begin() -> void:
+	rounds = boss.rounds.duplicate()
+	rounds.shuffle()
+	score = 0
+	index = 0
+	game._clear()
+	frame_card()
+	game._panel(Rect2(86,204,468,132),false)
+	game._label("BOSS   •   "+boss.name,Rect2(100,212,440,20),14,game.GOLD)
+	game._label(boss.intro,Rect2(100,236,440,23),13)
+	game._label("Build five sentences. Earn at least three stars to pass.",Rect2(100,263,440,20),12,game.MINT)
+	game._button("Continue",Rect2(412,296,124,28),ask,true)
+	game._button("Later",Rect2(104,296,84,28),game._return_to_place)
+
+func ask() -> void:
+	var question: Array = rounds[index]
+	building = true
+	game._bag_response_order(question[0],question[1],"",Callable())
+
+func submit() -> void:
+	var question: Array = rounds[index]
+	var tiles: Array = question[1]
+	var correct: bool = game.exercise_selection==tiles or (question.size()>3 and game.exercise_selection in question[3])
+	building = false
+	if correct:
+		score += 1
+		Sound.play("right")
+	index += 1
+	game._clear()
+	frame_card()
+	game._panel(Rect2(94,168,452,169),false)
+	game._label("Star earned!" if correct else "Check the word order",Rect2(76,177,488,20),13,game.MINT if correct else game.THOUGHT)
+	var solution: Dictionary = game.book.understood(tiles)
+	game._ruby(solution.line,Rect2(76,201,488,43),20,12,solution.reading)
+	game._label(question[2],Rect2(76,248,488,18),11,game.MINT)
+	game._label(question[0],Rect2(76,269,488,21),14)
+	game._button("Continue",Rect2(403,299,125,28),result if index==rounds.size() else ask,true)
+
+func result() -> void:
+	var passed := score>=PASS_STARS
+	game._clear()
+	frame_card()
+	game._panel(Rect2(120,211,400,125),false)
+	game._label("%s    •    %d %s" % [boss.name,score,"star" if score==1 else "stars"],Rect2(132,221,376,25),15,game.GOLD)
+	game._label("Checkpoint cleared!" if passed else "You need three stars to pass. Try another round.",Rect2(132,250,376,24),13)
+	if passed:
+		game.book.file.set_value("bosses",game.current.source,true)
+		game.book.save()
+		game._button("Continue",Rect2(382,293,120,29),game._return_to_place,true)
+	else:
+		game._button("Retry",Rect2(382,293,120,29),begin,true)
+		game._button("Later",Rect2(138,293,84,29),game._return_to_place)

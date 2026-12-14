@@ -1,0 +1,224 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="Font" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
+[ext_resource type="PackedScene" path="res://scenes/world/layouts/airport_floor.tscn" id="R2"]
+[ext_resource type="Texture2D" path="res://assets/art/backgrounds/terminal_bays.png" id="R3"]
+[ext_resource type="Texture2D" path="res://assets/art/props/gate_furniture.png" id="R4"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/pudong_people.png" id="R5"]
+[ext_resource type="Texture2D" path="res://assets/art/props/concourse.png" id="R6"]
+[ext_resource type="Texture2D" path="res://assets/art/props/ticket_kiosk.png" id="R7"]
+[ext_resource type="Texture2D" path="res://assets/art/props/terminal_portal.png" id="R8"]
+
+[sub_resource type="AtlasTexture" id="Atlas1"]
+atlas = ExtResource("R3")
+region = Rect2(0, 480, 640, 160)
+
+[sub_resource type="AtlasTexture" id="Atlas2"]
+atlas = ExtResource("R4")
+region = Rect2(0, 0, 192, 88)
+
+[sub_resource type="AtlasTexture" id="Atlas3"]
+atlas = ExtResource("R5")
+region = Rect2(128, 576, 128, 192)
+
+[sub_resource type="AtlasTexture" id="Atlas4"]
+atlas = ExtResource("R5")
+region = Rect2(0, 576, 128, 192)
+
+[sub_resource type="AtlasTexture" id="Atlas5"]
+atlas = ExtResource("R6")
+region = Rect2(150, 49, 56, 52)
+
+[sub_resource type="AtlasTexture" id="Atlas6"]
+atlas = ExtResource("R7")
+region = Rect2(0, 0, 56, 80)
+
+[sub_resource type="AtlasTexture" id="Atlas7"]
+atlas = ExtResource("R4")
+region = Rect2(4, 104, 48, 80)
+
+[sub_resource type="AtlasTexture" id="Atlas8"]
+atlas = ExtResource("R5")
+region = Rect2(128, 192, 128, 192)
+
+[node name="PudongRailLink" type="Node2D"]
+texture_filter = 1
+metadata/native_chunks = PackedStringArray()
+metadata/world_origin_x = 0
+metadata/scroll_x = true
+
+[node name="Environment" type="Node2D" parent="."]
+
+
+[node name="NPCs" type="Node2D" parent="."]
+
+
+[node name="Collisions" type="Node2D" parent="."]
+
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+
+[node name="Objectives" type="Node2D" parent="."]
+
+
+[node name="Exits" type="Node2D" parent="."]
+
+
+[node name="Background" type="ColorRect" parent="Environment"]
+offset_left = 0
+offset_top = 0
+offset_right = 640
+offset_bottom = 360
+mouse_filter = 2
+color = Color(0.094118, 0.141176, 0.239216, 1)
+
+[node name="AirportFloor" parent="Environment" instance=ExtResource("R2")]
+position = Vector2(0, 0)
+
+[node name="TerminalWall" type="TextureRect" parent="Environment"]
+offset_left = 0
+offset_top = 0
+offset_right = 640
+offset_bottom = 160
+mouse_filter = 2
+texture = SubResource("Atlas1")
+expand_mode = 1
+
+[node name="Maglev" type="Node2D" parent="Environment"]
+position = Vector2(224, 45)
+
+[node name="Background" type="ColorRect" parent="Environment/Maglev"]
+offset_right = 101
+offset_bottom = 19
+mouse_filter = 2
+color = Color(0.094118, 0.141176, 0.239216, 1)
+
+[node name="Highlight" type="ColorRect" parent="Environment/Maglev"]
+offset_right = 101
+offset_bottom = 1
+mouse_filter = 2
+color = Color(0.454902, 0.521569, 0.607843, 1)
+
+[node name="Text" type="Label" parent="Environment/Maglev"]
+offset_left = 9
+offset_top = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("R1")
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
+text = "磁浮  /  MAGLEV"
+
+[node name="Bench" type="TextureRect" parent="Environment"]
+offset_left = 73
+offset_top = 137
+offset_right = 169
+offset_bottom = 181
+mouse_filter = 2
+texture = SubResource("Atlas2")
+expand_mode = 1
+
+[node name="Staff" type="Node2D" parent="Environment"]
+position = Vector2(237, 188)
+
+[node name="StaffShadow" type="ColorRect" parent="Environment/Staff"]
+offset_left = -12.959999999999999
+offset_top = -3
+offset_right = 12.959999999999999
+offset_bottom = 2
+mouse_filter = 2
+color = Color(0.286275, 0.156863, 0.266667, 0.4)
+
+[node name="StaffSprite" type="TextureRect" parent="Environment/Staff"]
+offset_left = -18
+offset_top = -54
+offset_right = 18
+offset_bottom = 0
+mouse_filter = 2
+texture = SubResource("Atlas3")
+expand_mode = 1
+
+[node name="Passenger" type="Node2D" parent="Environment"]
+position = Vector2(363, 200)
+
+[node name="PassengerShadow" type="ColorRect" parent="Environment/Passenger"]
+offset_left = -12.959999999999999
+offset_top = -3
+offset_right = 12.959999999999999
+offset_bottom = 2
+mouse_filter = 2
+color = Color(0.286275, 0.156863, 0.266667, 0.4)
+
+[node name="PassengerSprite" type="TextureRect" parent="Environment/Passenger"]
+offset_left = -18
+offset_top = -54
+offset_right = 18
+offset_bottom = 0
+mouse_filter = 2
+texture = SubResource("Atlas4")
+expand_mode = 1
+
+[node name="Plant" type="TextureRect" parent="Environment"]
+offset_left = 3
+offset_top = 131
+offset_right = 59
+offset_bottom = 183
+mouse_filter = 2
+texture = SubResource("Atlas5")
+expand_mode = 1
+
+[node name="TicketKiosk" type="TextureRect" parent="Environment"]
+offset_left = 417
+offset_top = 102
+offset_right = 473
+offset_bottom = 182
+mouse_filter = 2
+texture = SubResource("Atlas6")
+expand_mode = 1
+
+[node name="Portal" type="TextureRect" parent="Environment"]
+offset_left = 484
+offset_top = 0
+mouse_filter = 2
+texture = ExtResource("R8")
+expand_mode = 0
+
+[node name="PortalText" type="Label" parent="Environment"]
+offset_left = 494
+offset_top = 39
+offset_right = 602
+horizontal_alignment = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("R1")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
+text = "磁浮  /  MAGLEV"
+
+[node name="Fixture" type="TextureRect" parent="Environment"]
+offset_left = 474
+offset_top = 136
+offset_right = 498
+offset_bottom = 176
+mouse_filter = 2
+texture = SubResource("Atlas7")
+expand_mode = 1
+
+[node name="Visitor" type="Node2D" parent="Environment"]
+position = Vector2(165, 206)
+
+[node name="VisitorShadow" type="ColorRect" parent="Environment/Visitor"]
+offset_left = -12.24
+offset_top = -3
+offset_right = 12.24
+offset_bottom = 2
+mouse_filter = 2
+color = Color(0.286275, 0.156863, 0.266667, 0.4)
+
+[node name="VisitorSprite" type="TextureRect" parent="Environment/Visitor"]
+offset_left = -17
+offset_top = -51
+offset_right = 17
+offset_bottom = 0
+mouse_filter = 2
+texture = SubResource("Atlas8")
+expand_mode = 1

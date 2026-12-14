@@ -1,0 +1,173 @@
+extends SceneTree
+
+var g
+var walks
+var route
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+func _walk(point: Vector2) -> void:
+	g.destination = walks.route(g.art.feet,point,g.art.day.exits)
+	assert(g.destination!=Vector2.ZERO)
+	for step in 1500:
+		g._process(.04)
+		assert(walks.walkable(g.art.feet),str(g.art.feet))
+		assert(walks.walkable(g.art.day.follow),str(g.art.day.follow))
+		if g.destination==Vector2.ZERO:
+			break
+	assert(g.art.feet.distance_to(point)<10,str([point,g.art.feet]))
+
+func _snap(id: String) -> void:
+	if OS.has_environment("SNAP"):
+		await process_frame
+		await RenderingServer.frame_post_draw
+		root.get_texture().get_image().save_png(OS.get_environment("SNAP")+id+".png")
+
+func _run() -> void:
+	if OS.get_environment("PUDONG_TEST")!="1" or FileAccess.file_exists("user://pudong_words.cfg"):
+		quit(2)
+		return
+	change_scene_to_file("res://scenes/journey/journey.tscn")
+	await scene_changed
+	g = current_scene
+	g._choose(1)
+	g.stop = g.book.route.stops.size()
+	route = g.chapter
+	walks = g.art.day.walks
+	for room in walks.rooms.values():
+		for person in room.locals:
+			for task in person.checks:
+				assert(g.book.words.has(task[0]),task[0])
+				if task.size()==5:
+					for word in task[4]:
+						assert(g.book.words.has(word),word)
+	route.game = g
+	route.active = true
+	await _arrival()
+	route.enter("together")
+	await _snap("shops")
+	assert(not walks.walkable(Vector2(512,350)))
+	assert(walks.move(Vector2(512,224),Vector2(0,300)).y<=240)
+	for x in [768,1248,288]:
+		_walk(Vector2(x,320))
+		await _snap("bridge"+str(x))
+		_walk(Vector2(x,496))
+		assert(not route.suzhou.ready())
+	_walk(Vector2(496,480))
+	await _snap("south")
+	g.book.learn("鱼")
+	g._interact()
+	assert(not g.walking)
+	for b in g.ui.find_children("*","Button",true,false):
+		if b.text=="Practice":
+			b.pressed.emit()
+			break
+	var field = root.gui_get_focus_owner()
+	assert(field is LineEdit and g.answer=="鱼")
+	await _snap("practice")
+	field.text_submitted.emit("yu")
+	assert(g.walking and g.book.records["鱼"].hits==1)
+	assert(not g.book.records.has("看见") and not route.suzhou.ready())
+	_walk(Vector2(288,176))
+	assert(route.near_exit()=="suzhou_market")
+	await _snap("noodles")
+	g._interact()
+	await create_timer(.8).timeout
+	assert(route.stage=="suzhou_market" and g.walking)
+	await _snap("door")
+	assert(not walks.walkable(Vector2(112,225)))
+	_walk(Vector2(34,280))
+	_walk(Vector2(320,192))
+	g.art.day.suzhou.served = true
+	await _snap("counter")
+	_walk(Vector2(606,284))
+	assert(route.near_exit()=="suzhou_garden")
+	_walk(Vector2(320,420))
+	assert(route.near_exit()=="together")
+	g._interact()
+	await create_timer(.8).timeout
+	assert(route.stage=="together")
+	_walk(Vector2(1248,176))
+	assert(route.near_exit()=="suzhou_garden")
+	await _snap("garden")
+	g.queue_free()
+	await create_timer(1.5).timeout
+	print("Suzhou walking passed")
+	quit()
+
+func _press(caption: String) -> void:
+	for b in g.ui.find_children("*","Button",true,false):
+		if b.text==caption:
+			b.pressed.emit()
+			return
+	assert(false,caption)
+
+func _arrival() -> void:
+	for word in ["一","三","四","五"]:
+		g.book.learn(word)
+	route.enter("suzhou_station")
+	_press("Continue")
+	await _snap("station")
+	g.art.feet = Vector2(158,219)
+	g._interact()
+	await _snap("pin")
+	_press("Try from memory")
+	var pin: String = route.arrival.pin
+	var field = root.gui_get_focus_owner()
+	field.text_submitted.emit("wrong")
+	assert(g.art.picked)
+	await _snap("retry")
+	root.gui_get_focus_owner().text_submitted.emit(route.arrival.reading)
+	_press("Continue")
+	assert(not g.art.picked)
+	var loaded = preload("res://scripts/journey/word_book.gd").new()
+	assert(loaded.file.get_value("visited_suzhou","stored"))
+	assert(loaded.file.get_value("visited_suzhou","pin")==pin)
+	g.art.feet = Vector2(557,217)
+	g._interact()
+	await create_timer(.85).timeout
+	assert(route.stage=="station_rank" and not g.art.picked)
+	g._phone()
+	g.ui.get_node("Taxi").pressed.emit()
+	await _snap("booking")
+	_press("Call taxi")
+	await create_timer(2.65).timeout
+	await _snap("taxi")
+	await create_timer(1.1).timeout
+	await _snap("shot")
+	_press("Continue")
+	await create_timer(.85).timeout
+	assert(route.stage=="south_end" and g.art.day.departed)
+	await _snap("southend")
+	g._phone()
+	_press("Old town map")
+	await _snap("map")
+	_press("Close")
+	_walk(Vector2(736,1056))
+	await _snap("lane")
+	_walk(Vector2(265,768))
+	await _snap("alley")
+	_walk(Vector2(906,768))
+	_walk(Vector2(906,488))
+	g._interact()
+	await create_timer(.85).timeout
+	assert(route.stage=="bridge")
+	route.enter("together")
+	_walk(Vector2(906,1264))
+	g._interact()
+	await create_timer(.85).timeout
+	assert(route.stage=="station_rank")
+	g.art.feet = Vector2(90,218)
+	g._interact()
+	await create_timer(.85).timeout
+	g._phone()
+	_press("Luggage locker  •  A12")
+	root.gui_get_focus_owner().text_submitted.emit(pin)
+	_press("Continue")
+	assert(g.art.picked and not route.suzhou.visited("stored"))
+	route.enter("station_rank")
+	g.art.feet = Vector2(572,237)
+	g._interact()
+	await create_timer(.85).timeout
+	assert(route.stage=="together" and g.art.feet.y>1100)

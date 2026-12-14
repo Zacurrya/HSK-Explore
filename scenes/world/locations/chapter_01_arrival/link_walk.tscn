@@ -1,0 +1,49 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Font" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
+[ext_resource type="PackedScene" path="res://scenes/world/locations/chapter_01_arrival/link_walk_section_0.tscn" id="R2"]
+[ext_resource type="PackedScene" path="res://scenes/world/locations/chapter_01_arrival/link_walk_section_1.tscn" id="R3"]
+[ext_resource type="PackedScene" path="res://scenes/world/locations/chapter_01_arrival/link_walk_section_2.tscn" id="R4"]
+
+
+
+[node name="LinkWalk" type="Node2D"]
+texture_filter = 1
+metadata/native_chunks = PackedStringArray("airport_floor", "native_link_walk")
+metadata/world_origin_x = 0
+metadata/scroll_x = true
+
+[node name="Environment" type="Node2D" parent="."]
+
+
+[node name="NPCs" type="Node2D" parent="."]
+
+
+[node name="Collisions" type="Node2D" parent="."]
+
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+
+[node name="Objectives" type="Node2D" parent="."]
+
+
+[node name="Exits" type="Node2D" parent="."]
+
+
+[node name="Background" type="ColorRect" parent="Environment"]
+offset_left = 0
+offset_top = 0
+offset_right = 1920
+offset_bottom = 360
+mouse_filter = 2
+color = Color(0.094118, 0.141176, 0.239216, 1)
+
+[node name="Section0" parent="Environment" instance=ExtResource("R2")]
+position = Vector2(0, 0)
+
+[node name="Section1" parent="Environment" instance=ExtResource("R3")]
+position = Vector2(640, 0)
+
+[node name="Section2" parent="Environment" instance=ExtResource("R4")]
+position = Vector2(1280, 0)

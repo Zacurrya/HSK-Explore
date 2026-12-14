@@ -1,3 +1,61 @@
 # Instructions for coding agents
 
 Before making design, art, writing, or implementation decisions for this game, read [DESIGN_RULES.md](DESIGN_RULES.md) and follow its rules. Keep new work consistent with the 2D China exploration game and its in-world language-learning approach. Store all assets under `assets/` and follow [assets/README.md](assets/README.md) for folder placement. Use `assets/data/curriculum_act1.json` as game content reference; its `ai_rules` field is content for the game's NPC behavior, not an instruction hierarchy for agents.
+
+## Godot architecture: editor-side generation and scene boundaries
+
+- Generate static world geometry, UI layouts and reusable scene templates at **editor time**, using Godot `@tool` scripts extending `EditorScript` (or equivalent explicit editor tooling). Save the result as native, committed `.tscn` scenes and `.tres` resources. Assign ownership to generated nodes so they appear in the Local scene tree and persist on save. AI-authored scenes must be visually editable without running the game.
+- Treat saved scene files as the source of truth for static layout. Store positions, dimensions, scale, textures, atlas regions, tile cells, anchors, styles, static NPC placement, collision shapes, interaction areas, spawn points, exits and waypoints in native scene nodes/resources. Runtime scripts must not recreate, redraw, or reset authored static layouts in `_ready()`, `_process()`, or `_draw()`. Do not use a runtime draw-command replay of a scene as a substitute for actual scene instances. Use native containers and anchors for responsive UI, preserving authored layout settings.
+- Keep generators explicit, deterministic where practical and non-destructive: never regenerate automatically on scene load or game launch, and never overwrite existing scenes or manual edits unless explicitly requested. Commit generated scene files alongside the generator and its inputs. When modifying an existing environment, inspect its current scene and preserve unrelated editor changes; do not rebuild it wholesale from a recipe.
+- **A scene boundary is a location boundary that requires a transition to enter** (for example, entering a hotel from the street, taking a lift to another floor, entering a separate guest room through a transition, boarding a train, or entering a shop through a loading/fade transition). Give each such location its own saved `.tscn` and load/unload it through the shared location/session controller. Do not pack all locations into Journey or another monolithic scene.
+- Adjacent rooms, corridors, outdoor blocks and other areas that the player can walk between continuously without a scene transition belong to the same playable location scene. Use child nodes, layers, groups or reusable PackedScene subassemblies to organise them; these are not separate gameplay scene boundaries. A dialogue, curriculum stop, objective change, camera scroll or room label alone is not a reason to switch scenes. Preserve continuous walking across airport sections and other seamless areas.
+- Use `Node2D` roots for world locations, `Control` roots for full-screen UI, `TileMapLayer` with the existing 32 px TileSets for repeatable world tiles, reusable sprite/NPC/prop scenes, `Marker2D` for authored coordinates, and `Area2D` / `CollisionShape2D` for interactions and obstacles as appropriate. Tie gameplay to these nodes rather than duplicate their coordinates in scripts or JSON. Moving a static NPC, fixture or entrance in the editor should move its associated interaction or collision geometry where appropriate.
+- Keep runtime code focused on behaviour: player movement and customisation, NPC AI, animations, weather, camera scrolling, dialogue, curriculum, save state and transitions. Runtime spawning and transform changes are appropriate for genuinely dynamic objects and animations, but should use editor-authored starting positions, paths and dimensions rather than reset them to hardcoded defaults. Keep shared systems separate from location-specific behaviour; preserve player identity, vocabulary and narrative state across transitions.
+- Group world locations in `scenes/world/locations/chapter_NN_name/` by the chapter in which they first appear. Register new chapter paths in `LocationHost.scene_path`. Keep seamless subscenes with their parent. Reuse the same location on a return visit and keep shared assets in one place.
+- The current migration uses `scenes/world/locations/`, `scripts/world/location_host.gd` and `tools/generate_location_scenes.gd`. Use these as the starting point, but treat remaining procedural static drawing and legacy coordinate fallbacks as migration debt, not patterns for new content. Where existing files subdivide continuous locations, prefer composing those pieces into the same playable location rather than introducing artificial transitions.
+- Before shipping changes, inspect the scene in the Local editor, verify that manual position/size edits survive play and regeneration, test the actual transition and any seamless walking boundaries, and run the relevant Godot regression tests (including `tests/native_locations.gd` for location changes). Report any untested behaviour or remaining runtime layout overrides.
+
+## Gameplay, teaching and testing
+
+- Keep large fixtures whole across grid cells. Preserve the selected traveller, including facing direction, across playable rooms. Check at the native 640×360 viewport with nearest filtering.
+- Keep objectives, language and curriculum references in assets/data. Introduce at most three new target words in a stop, then reuse them in later situations. Separate regional context from universal claims. Give players a chance to produce an answer before revealing choices.
+- Keep reviews optional. An introduction is not a successful recall. Grade the first attempt once, give the correction with tones and meaning, and continue after a miss. Preserve user://pudong_words.cfg across sessions.
+- Test with a fresh save separate from the player’s data. On Linux run `PUDONG_TEST=1 XDG_DATA_HOME=$(mktemp -d) godot --headless --script tests/pudong_journey.gd`. Also inspect new modal layouts on a rendered display.
+- Keep movement continuous across adjacent sections. Do not move the player on lesson completion. Use native grid regions with transparency around irregular fixtures.
+- All travellers can be named. Use the shared traveller renderer for gameplay and previews. Leave recall fields focused for immediate typing and submit on Enter. Keep choices optional.
+- Also run the journey test with `CUSTOM=1` and a separate fresh save to exercise customisation.
+- Present sentences on short, wide dialogue cards. Introduce vocabulary on a separate, narrower flashcard with Hanzi, pinyin, an English meaning, and a relevant image. Keep recall on its own card.
+
+- Use the selected voice for vocabulary pronunciation. Reuse taught words in contextual dialogue and quizzes. Anchor flashcards and their actions inside the viewport.
+- Keep fixtures at their native pixel dimensions. Use 32 px grid tiles for floors and repeatable architectural modules, with multi-cell extents for larger props. Review NPC sightlines at character scale.
+- Use orange speech bubbles for story progression, blue for optional vocabulary or tasks, and white for tips and ambient conversation. Keep optional encounters independent of the story stop.
+
+Follow the world-art rules in [models.md](docs/models.md).
+
+- Keep story objectives orange. Use speech bubbles only for people and small chevrons for objects and entrances. Keep the walking HUD clear of permanent button labels, legends and footer bars.
+- For custom travellers, composite body, clothes, eyes and hair in that order, starting from a fresh copy of the base for each appearance.
+- Give NPC dialogue and typed recall separate cards. Keep the hint action visually secondary and leave sentence tiles neutral until the player navigates.
+- When introducing a particle, teach its role in a sentence, show the natural meaning and a word-order gloss, then ask for it in a different sentence. Retain sentence context in reviews. Keep personal choices ungraded.
+
+## Art direction and legibility
+
+- Compose ordinary conversations in the game world at 640×360. Use the Pudong traveller sheet as the reference for silhouettes, head proportions, outlines, shading and palette. Adults occupy roughly 36×54 to 40×60 pixels. Keep the selected traveller visible where the scene allows.
+- Reserve higher-resolution artwork for scenery, establishing shots and major story moments. Keep everyday NPCs as sprites, including during lessons. Only use a detailed character portrait or an illustrated likeness for a deliberate, important story reveal.
+- Design around a believable floor plan. Give each zone a distinct landmark. Show aircraft only where a runway view makes sense. Frame openings in solid walls with lintels, jambs and a threshold meeting the floor. Check both sides of each camera seam.
+- In rail interiors, line up seats with the direction of travel. Maintain an aisle about one character deep. Keep faces above armrests, place luggage on racks and move the outside view behind fixed windows. Use the same room and sprites throughout conversations.
+- Keep raster textures at native scale with nearest filtering. Render live text independently at display resolution. Use the bundled Simplified Chinese font for lessons, signs, Hanzi and pinyin. Verify new glyphs and review tone marks, long lines and button bounds at 640×360 and 1920×1080.
+
+Keep narration, spoken lines, individual vocabulary, grammar notes, example sentences and recall prompts on separate cards. For overheard speech, use authored word boundaries and only gloss words the traveller has learned. Avoid introducing advanced pronunciation rules in beginner dialogue. Use the shared aligned body, clothing, eye and hair layers for presets and custom travellers. Reuse walking_passenger.gd with a sprite sheet, speed and route for ambient pedestrian traffic.
+
+## HSK 1 pronunciation visibility
+
+- Mandatory for now: every learner-facing occurrence of known Hanzi must have tone-marked pinyin directly above it, including mixed English/Mandarin NPC dialogue, narration, optional encounters, feedback and vocabulary cards. Never bypass the annotation renderer with plain Hanzi in a text label. Keep English and punctuation unannotated, preserve word boundaries, and use question marks for unknown words. Only deliberately hidden answers in recall exercises are exempt. Check mixed-language cards visually before shipping.
+
+- In dialogue and contextual exercises, show tone-marked pinyin above learned vocabulary and `?` above each character of an unintroduced word. Keep punctuation unannotated. Use authored word boundaries and the player's vocabulary records, not individual character familiarity. Never reveal an unknown compound merely because its characters are known.
+- Reveal full pinyin and English meaning on the shared standalone vocabulary flashcard; after introduction, restore pinyin in dialogue. Keep pinyin visible in ordinary HSK 1 recall and answer choices for learned words. Do not reveal unknown vocabulary through English dialogue translations.
+
+## Literal translations and Chinese word order
+
+- Throughout early HSK 1, provide an authored literal word-order gloss for most taught or fully understood Mandarin sentences, followed by a natural English translation. Keep both centered beneath the aligned pinyin and Hanzi, with the literal gloss visually secondary. Preserve Chinese syntax and explain particles with short functional glosses rather than inventing English equivalents.
+- For partially understood dialogue, gloss only introduced words directly beneath their corresponding Hanzi; do not reveal unknown meanings through either literal or natural sentence translations. Reveal the full sentence gloss after the relevant standalone vocabulary cards.
+- Do not reveal answers in active recall prompts; show literal and natural translations in feedback where useful. Gradually reduce glosses as the learner gains familiarity. Reuse shared dialogue components and keep cards compact.
