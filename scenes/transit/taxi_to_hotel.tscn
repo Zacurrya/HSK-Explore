@@ -1,8 +1,391 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/levels/curriculum_level.gd" id="1_level"]
+
+[sub_resource type="StyleBoxFlat" id="ObjectiveStyle"]
+bg_color = Color(0.1, 0.16, 0.23, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.878431, 0.721569, 0.423529, 1)
 
 [node name="TaxiToHotel" type="Node2D"]
 script = ExtResource("1_level")
 curriculum_scene_id = "S09"
 next_scene_path = "res://scenes/world/china_exploration.tscn"
+
+[node name="Environment" type="Node2D" parent="."]
+show_behind_parent = true
+
+[node name="Background1" type="ColorRect" parent="Environment"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.188235, 0.231373, 0.325490, 1)
+
+[node name="Floor2" type="ColorRect" parent="Environment"]
+offset_left = 0.0
+offset_top = 220.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.466667, 0.474510, 0.525490, 1)
+
+[node name="FloorSeam3" type="ColorRect" parent="Environment"]
+offset_left = 0.0
+offset_top = 220.0
+offset_right = 1.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.545098, 0.549020, 0.588235, 1)
+
+[node name="FloorSeam4" type="ColorRect" parent="Environment"]
+offset_left = 32.0
+offset_top = 220.0
+offset_right = 33.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.545098, 0.549020, 0.588235, 1)
+
+[node name="FloorSeam5" type="ColorRect" parent="Environment"]
+offset_left = 64.0
+offset_top = 220.0
+offset_right = 65.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.545098, 0.549020, 0.588235, 1)
+
+[node name="FloorSeam6" type="ColorRect" parent="Environment"]
+offset_left = 96.0
+offset_top = 220.0
+offset_right = 97.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.545098, 0.549020, 0.588235, 1)
+
+[node name="FloorSeam7" type="ColorRect" parent="Environment"]
+offset_left = 128.0
+offset_top = 220.0
+offset_right = 129.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.545098, 0.549020, 0.588235, 1)
+
+[node name="FloorSeam8" type="ColorRect" parent="Environment"]
+offset_left = 160.0
+offset_top = 220.0
+offset_right = 161.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.545098, 0.549020, 0.588235, 1)
+
+[node name="FloorSeam9" type="ColorRect" parent="Environment"]
+offset_left = 192.0
+offset_top = 220.0
+offset_right = 193.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.545098, 0.549020, 0.588235, 1)
+
+[node name="FloorSeam10" type="ColorRect" parent="Environment"]
+offset_left = 224.0
+offset_top = 220.0
+offset_right = 225.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.545098, 0.549020, 0.588235, 1)
+
+[node name="FloorSeam11" type="ColorRect" parent="Environment"]
+offset_left = 256.0
+offset_top = 220.0
+offset_right = 257.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.545098, 0.549020, 0.588235, 1)
+
+[node name="FloorSeam12" type="ColorRect" parent="Environment"]
+offset_left = 288.0
+offset_top = 220.0
+offset_right = 289.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.545098, 0.549020, 0.588235, 1)
+
+[node name="FloorSeam13" type="ColorRect" parent="Environment"]
+offset_left = 320.0
+offset_top = 220.0
+offset_right = 321.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.545098, 0.549020, 0.588235, 1)
+
+[node name="FloorSeam14" type="ColorRect" parent="Environment"]
+offset_left = 352.0
+offset_top = 220.0
+offset_right = 353.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.545098, 0.549020, 0.588235, 1)
+
+[node name="FloorSeam15" type="ColorRect" parent="Environment"]
+offset_left = 384.0
+offset_top = 220.0
+offset_right = 385.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.545098, 0.549020, 0.588235, 1)
+
+[node name="FloorSeam16" type="ColorRect" parent="Environment"]
+offset_left = 416.0
+offset_top = 220.0
+offset_right = 417.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.545098, 0.549020, 0.588235, 1)
+
+[node name="FloorSeam17" type="ColorRect" parent="Environment"]
+offset_left = 448.0
+offset_top = 220.0
+offset_right = 449.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.545098, 0.549020, 0.588235, 1)
+
+[node name="FloorSeam18" type="ColorRect" parent="Environment"]
+offset_left = 480.0
+offset_top = 220.0
+offset_right = 481.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.545098, 0.549020, 0.588235, 1)
+
+[node name="FloorSeam19" type="ColorRect" parent="Environment"]
+offset_left = 512.0
+offset_top = 220.0
+offset_right = 513.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.545098, 0.549020, 0.588235, 1)
+
+[node name="FloorSeam20" type="ColorRect" parent="Environment"]
+offset_left = 544.0
+offset_top = 220.0
+offset_right = 545.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.545098, 0.549020, 0.588235, 1)
+
+[node name="FloorSeam21" type="ColorRect" parent="Environment"]
+offset_left = 576.0
+offset_top = 220.0
+offset_right = 577.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.545098, 0.549020, 0.588235, 1)
+
+[node name="FloorSeam22" type="ColorRect" parent="Environment"]
+offset_left = 608.0
+offset_top = 220.0
+offset_right = 609.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.545098, 0.549020, 0.588235, 1)
+
+[node name="Sky23" type="ColorRect" parent="Environment"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 220.0
+mouse_filter = 2
+color = Color(0.156863, 0.203922, 0.294118, 1)
+
+[node name="Building24" type="ColorRect" parent="Environment"]
+offset_left = 28.0
+offset_top = 44.0
+offset_right = 86.0
+offset_bottom = 156.0
+mouse_filter = 2
+color = Color(0.266667, 0.329412, 0.419608, 1)
+
+[node name="Building25" type="ColorRect" parent="Environment"]
+offset_left = 124.0
+offset_top = 44.0
+offset_right = 182.0
+offset_bottom = 156.0
+mouse_filter = 2
+color = Color(0.266667, 0.329412, 0.419608, 1)
+
+[node name="Building26" type="ColorRect" parent="Environment"]
+offset_left = 220.0
+offset_top = 44.0
+offset_right = 278.0
+offset_bottom = 156.0
+mouse_filter = 2
+color = Color(0.266667, 0.329412, 0.419608, 1)
+
+[node name="Building27" type="ColorRect" parent="Environment"]
+offset_left = 316.0
+offset_top = 44.0
+offset_right = 374.0
+offset_bottom = 156.0
+mouse_filter = 2
+color = Color(0.266667, 0.329412, 0.419608, 1)
+
+[node name="Building28" type="ColorRect" parent="Environment"]
+offset_left = 412.0
+offset_top = 44.0
+offset_right = 470.0
+offset_bottom = 156.0
+mouse_filter = 2
+color = Color(0.266667, 0.329412, 0.419608, 1)
+
+[node name="Building29" type="ColorRect" parent="Environment"]
+offset_left = 508.0
+offset_top = 44.0
+offset_right = 566.0
+offset_bottom = 156.0
+mouse_filter = 2
+color = Color(0.266667, 0.329412, 0.419608, 1)
+
+[node name="Building30" type="ColorRect" parent="Environment"]
+offset_left = 604.0
+offset_top = 44.0
+offset_right = 662.0
+offset_bottom = 156.0
+mouse_filter = 2
+color = Color(0.266667, 0.329412, 0.419608, 1)
+
+[node name="Road31" type="ColorRect" parent="Environment"]
+offset_left = 0.0
+offset_top = 262.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.235294, 0.254902, 0.298039, 1)
+
+[node name="RoadMark32" type="ColorRect" parent="Environment"]
+offset_left = 24.0
+offset_top = 308.0
+offset_right = 68.0
+offset_bottom = 312.0
+mouse_filter = 2
+color = Color(0.901961, 0.827451, 0.635294, 1)
+
+[node name="RoadMark33" type="ColorRect" parent="Environment"]
+offset_left = 120.0
+offset_top = 308.0
+offset_right = 164.0
+offset_bottom = 312.0
+mouse_filter = 2
+color = Color(0.901961, 0.827451, 0.635294, 1)
+
+[node name="RoadMark34" type="ColorRect" parent="Environment"]
+offset_left = 216.0
+offset_top = 308.0
+offset_right = 260.0
+offset_bottom = 312.0
+mouse_filter = 2
+color = Color(0.901961, 0.827451, 0.635294, 1)
+
+[node name="RoadMark35" type="ColorRect" parent="Environment"]
+offset_left = 312.0
+offset_top = 308.0
+offset_right = 356.0
+offset_bottom = 312.0
+mouse_filter = 2
+color = Color(0.901961, 0.827451, 0.635294, 1)
+
+[node name="RoadMark36" type="ColorRect" parent="Environment"]
+offset_left = 408.0
+offset_top = 308.0
+offset_right = 452.0
+offset_bottom = 312.0
+mouse_filter = 2
+color = Color(0.901961, 0.827451, 0.635294, 1)
+
+[node name="RoadMark37" type="ColorRect" parent="Environment"]
+offset_left = 504.0
+offset_top = 308.0
+offset_right = 548.0
+offset_bottom = 312.0
+mouse_filter = 2
+color = Color(0.901961, 0.827451, 0.635294, 1)
+
+[node name="RoadMark38" type="ColorRect" parent="Environment"]
+offset_left = 600.0
+offset_top = 308.0
+offset_right = 644.0
+offset_bottom = 312.0
+mouse_filter = 2
+color = Color(0.901961, 0.827451, 0.635294, 1)
+
+[node name="Taxi39" type="ColorRect" parent="Environment"]
+offset_left = 196.0
+offset_top = 212.0
+offset_right = 452.0
+offset_bottom = 288.0
+mouse_filter = 2
+color = Color(0.886275, 0.721569, 0.368627, 1)
+
+[node name="TaxiRoof40" type="ColorRect" parent="Environment"]
+offset_left = 222.0
+offset_top = 192.0
+offset_right = 386.0
+offset_bottom = 222.0
+mouse_filter = 2
+color = Color(0.850980, 0.878431, 0.847059, 1)
+
+[node name="Wheel41" type="ColorRect" parent="Environment"]
+offset_left = 214.0
+offset_top = 274.0
+offset_right = 258.0
+offset_bottom = 296.0
+mouse_filter = 2
+color = Color(0.145098, 0.184314, 0.262745, 1)
+
+[node name="Wheel42" type="ColorRect" parent="Environment"]
+offset_left = 388.0
+offset_top = 274.0
+offset_right = 432.0
+offset_bottom = 296.0
+mouse_filter = 2
+color = Color(0.145098, 0.184314, 0.262745, 1)
+
+[node name="Objective" type="CanvasLayer" parent="."]
+layer = 1
+
+[node name="Panel" type="PanelContainer" parent="Objective"]
+offset_left = 12.0
+offset_top = 12.0
+custom_minimum_size = Vector2(520, 72)
+theme_override_styles/panel = SubResource("ObjectiveStyle")
+
+[node name="Margin" type="MarginContainer" parent="Objective/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="Body" type="VBoxContainer" parent="Objective/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Heading" type="Label" parent="Objective/Panel/Margin/Body"]
+layout_mode = 2
+text = "OBJECTIVE"
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.941176, 0.807843, 0.513725, 1)
+
+[node name="Goal" type="Label" parent="Objective/Panel/Margin/Body"]
+layout_mode = 2
+text = "Complete the conversation."
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1.000000, 0.949020, 0.827451, 1)
+
+[node name="LessonLayer" type="CanvasLayer" parent="."]
+layer = 2

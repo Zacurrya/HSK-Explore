@@ -22,10 +22,8 @@ var is_touch_device := false
 
 
 func _ready() -> void:
-	var map_art := Node2D.new()
-	map_art.set_script(load("res://scripts/china_map_art.gd"))
-	add_child(map_art)
-	_create_building_collisions(map_art.call("obstacle_rects"))
+	var map_art := $MapArt
+	# Native collision shapes are authored in the scene.
 	_create_player()
 	_create_hud()
 	_create_npcs()
@@ -161,33 +159,9 @@ func _add_solid_rect(rect: Rect2) -> void:
 
 
 func _create_player() -> void:
-	player = CharacterBody2D.new()
-	player.name = "Player"
-	player.set_script(PLAYER_SCRIPT)
-	player.position = Vector2(520, 344)
-	var sprite := Sprite2D.new()
-	sprite.name = "Sprite2D"
+	player = $Player
 	var profile := preload("res://scripts/airport/word_book.gd").new()
-	sprite.texture = preload("res://scripts/player/traveller.gd").sheet(profile.avatar,profile.look)
-	sprite.hframes = 4
-	sprite.vframes = 4
-	sprite.frame = 0
-	sprite.scale = Vector2.ONE * 0.5
-	sprite.offset.y = -43
-	player.add_child(sprite)
-	var collision := CollisionShape2D.new()
-	var circle := CircleShape2D.new()
-	circle.radius = 7
-	collision.shape = circle
-	player.add_child(collision)
-	var camera := Camera2D.new()
-	camera.limit_left = int(WORLD_BOUNDS.position.x)
-	camera.limit_top = int(WORLD_BOUNDS.position.y)
-	camera.limit_right = int(WORLD_BOUNDS.end.x)
-	camera.limit_bottom = int(WORLD_BOUNDS.end.y)
-	camera.position_smoothing_enabled = false
-	player.add_child(camera)
-	add_child(player)
+	player.get_node("Sprite2D").texture = preload("res://scripts/player/traveller.gd").sheet(profile.avatar,profile.look)
 
 
 func _create_hud() -> void:
@@ -367,7 +341,7 @@ func _open_book() -> void:
 	var layer := CanvasLayer.new()
 	layer.layer = 8
 	add_child(layer)
-	var book := preload("res://scripts/airport/journey.gd").new()
+	var book := load("res://scenes/airport/journey.tscn").instantiate()
 	book.book_only = true
 	book.book_closed.connect(func():
 		layer.queue_free()

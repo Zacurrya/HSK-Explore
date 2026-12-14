@@ -32,107 +32,23 @@ func _ready() -> void:
 
 
 func _draw() -> void:
-	draw_rect(Rect2(Vector2.ZERO, WORLD), Color("#303b53"))
-	draw_rect(Rect2(0, 220, WORLD.x, 140), Color("#777986"))
-	for x in range(0, 640, 32):
-		draw_rect(Rect2(x, 220, 1, 140), Color("#8b8c96"))
-	match curriculum_scene_id:
-		"S02":
-			draw_rect(Rect2(0, 0, 640, 210), Color("#26334c"))
-			for x in range(26, 610, 116):
-				draw_rect(Rect2(x, 28, 88, 82), Color("#596f87"))
-				draw_rect(Rect2(x + 10, 38, 68, 62), Color("#e9ae87"))
-			draw_rect(Rect2(452, 86, 118, 124), Color("#8294a0"))
-			draw_string(ThemeDB.fallback_font, Vector2(476, 76), "EXIT", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#f7d991"))
-		"S03":
-			draw_rect(Rect2(0, 0, 640, 220), Color("#35455b"))
-			for x in [56, 250, 444]:
-				draw_rect(Rect2(x, 58, 140, 126), Color("#26354b"))
-				draw_rect(Rect2(x + 8, 66, 124, 90), Color("#536c82"))
-				draw_rect(Rect2(x + 8, 162, 124, 22), Color("#d0a66d"))
-			draw_string(ThemeDB.fallback_font, Vector2(256, 42), "PASSPORT CONTROL", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color("#f1d49a"))
-		"S04":
-			draw_rect(Rect2(0, 0, 640, 220), Color("#46566a"))
-			draw_rect(Rect2(82, 124, 476, 78), Color("#27364c"))
-			draw_rect(Rect2(96, 136, 448, 58), Color("#b89c79"))
-			draw_rect(Rect2(128, 66, 160, 54), Color("#65839b"))
-			draw_rect(Rect2(352, 66, 160, 54), Color("#65839b"))
-		"S06":
-			draw_rect(Rect2(0, 0, 640, 220), Color("#39475d"))
-			draw_rect(Rect2(110, 116, 420, 110), Color("#252f43"))
-			draw_rect(Rect2(126, 132, 388, 78), Color("#d0b28c"))
-			draw_rect(Rect2(148, 144, 344, 54), Color("#465369"))
-			if counting_challenge_active:
-				var total: int = count_values[counting_round]
-				var start_x := (WORLD.x - float(total * 42 - 12)) * 0.5
-				for index in range(total):
-					var px := start_x + float(index) * 42.0
-					draw_rect(Rect2(px, 154, 24, 30), Color("#d8a65d") if index % 2 == 0 else Color("#728ea5"))
-					draw_rect(Rect2(px + 7, 146, 10, 8), Color("#e7d1a8"))
-		"S07":
-			draw_rect(Rect2(0, 0, 640, 220), Color("#3c4b60"))
-			draw_rect(Rect2(80, 50, 480, 108), Color("#202e45"))
-			draw_rect(Rect2(92, 62, 456, 84), Color("#4f6980"))
-			draw_string(ThemeDB.fallback_font, Vector2(144, 94), "MAGLEV  /  TICKETS", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("#fff0cb"))
-			draw_string(ThemeDB.fallback_font, Vector2(144, 126), "50 YUAN  ·  40 WITH SAME-DAY FLIGHT TICKET", HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("#f2d08d"))
-		"S08":
-			draw_rect(Rect2(0, 0, 640, 220), Color("#273a55"))
-			for x in range(24, 640, 124):
-				draw_rect(Rect2(x, 24, 104, 112), Color("#7895a7"))
-				draw_rect(Rect2(x + 12, 36, 80, 88), Color("#546f86"))
-			draw_rect(Rect2(30, 154, 580, 48), Color("#3d536d"))
-			draw_rect(Rect2(454, 30, 142, 48), Color("#1e2c42"))
-			draw_string(ThemeDB.fallback_font, Vector2(470, 61), "300 km/h", HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color("#9fe1c7"))
-		"S09":
-			draw_rect(Rect2(0, 0, 640, 220), Color("#28344b"))
-			for x in range(28, 640, 96):
-				draw_rect(Rect2(x, 44, 58, 112), Color("#44546b"))
-			draw_rect(Rect2(0, 262, 640, 98), Color("#3c414c"))
-			for x in range(0, 640, 96):
-				draw_rect(Rect2(x + 24, 308, 44, 4), Color("#e6d3a2"))
-			draw_rect(Rect2(196, 212, 256, 76), Color("#e2b85e"))
-			draw_rect(Rect2(222, 192, 164, 30), Color("#d9e0d8"))
-			draw_rect(Rect2(214, 274, 44, 22), Color("#252f43"))
-			draw_rect(Rect2(388, 274, 44, 22), Color("#252f43"))
-
+	if curriculum_scene_id == "S06":
+		if counting_challenge_active:
+			var total: int = count_values[counting_round]
+			var start_x := (WORLD.x - float(total * 42 - 12)) * 0.5
+			for index in range(total):
+				var px := start_x + float(index) * 42.0
+				draw_rect(Rect2(px, 154, 24, 30), Color("#d8a65d") if index % 2 == 0 else Color("#728ea5"))
+				draw_rect(Rect2(px + 7, 146, 10, 8), Color("#e7d1a8"))
 
 func _create_objective() -> void:
-	var layer := CanvasLayer.new()
-	layer.layer = 1
-	add_child(layer)
-	var panel := PanelContainer.new()
-	panel.position = Vector2(12, 12)
-	panel.custom_minimum_size = Vector2(520, 72)
-	panel.add_theme_stylebox_override("panel", _panel_style())
-	layer.add_child(panel)
-	var margin := MarginContainer.new()
-	for side in ["left", "top", "right", "bottom"]:
-		margin.add_theme_constant_override("margin_" + side, 10)
-	panel.add_child(margin)
-	var body := VBoxContainer.new()
-	body.add_theme_constant_override("separation", 2)
-	margin.add_child(body)
-	var heading := Label.new()
-	heading.text = "OBJECTIVE"
-	heading.add_theme_font_size_override("font_size", 10)
-	heading.add_theme_color_override("font_color", Color("#f0ce83"))
-	body.add_child(heading)
-	var goal := Label.new()
-	goal.text = str(scene_data.get("goal", "Complete the conversation."))
-	goal.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	goal.add_theme_font_size_override("font_size", 14)
-	goal.add_theme_color_override("font_color", Color("#fff2d3"))
-	body.add_child(goal)
-
+	$Objective/Panel/Margin/Body/Goal.text = str(scene_data.get("goal", "Complete the conversation."))
 
 func _create_lesson() -> void:
-	var layer := CanvasLayer.new()
-	layer.layer = 2
-	add_child(layer)
 	lesson_screen = LESSON_SCENE.instantiate()
 	lesson_screen.set("curriculum_scene_id", curriculum_scene_id)
 	lesson_screen.close_requested.connect(_on_lesson_complete)
-	layer.add_child(lesson_screen)
+	$LessonLayer.add_child(lesson_screen)
 
 
 func _on_lesson_complete() -> void:

@@ -173,8 +173,10 @@ func _replay(node: Node, offset: Vector2, inherited_tint: Color) -> void:
 	var tint := inherited_tint
 	if node is CanvasItem:
 		tint *= node.modulate
-	if node is Node2D or node is Control:
-		at += node.position
+	if node is Node2D:
+		at += (node as Node2D).position
+	elif node is Control:
+		at += (node as Control).position
 	var own_tint := tint
 	if node is CanvasItem:
 		own_tint *= node.self_modulate

@@ -22,5 +22,10 @@ func _bake() -> void:
 			failures += 1
 			push_error("Failed to bake "+key+": "+error_string(error))
 	art.free()
-	print("World layout bake finished: ",jobs.size()," jobs; ",failures," failed.")
+	var legacy := preload("res://scripts/china_map_art.gd").new()
+	error = legacy.bake_chunk("legacy_china_buildings",legacy._draw_details,path)
+	if error != OK:
+		failures += 1
+	legacy.free()
+	print("World layout bake finished: ",jobs.size()+1," jobs; ",failures," failed.")
 	quit(0 if failures == 0 else 1)
