@@ -77,7 +77,12 @@ func _run() -> void:
 	await scene_changed
 	current_scene.flight_time = 3.0
 	current_scene._process(0)
-	assert(current_scene.heading.modulate.a==1 and current_scene.plane.position==root.get_visible_rect().size/2)
+	var flight_frame := root.get_visible_rect().size
+	var factor: float = flight_frame.y/current_scene.VIEW_SIZE.y
+	var offset := Vector2((flight_frame.x-current_scene.VIEW_SIZE.x*factor)*0.5,0)
+	assert(current_scene.heading.modulate.a==1)
+	assert(current_scene.plane.position.is_equal_approx(current_scene.plane_authored_rect.position*factor+offset))
+	assert(current_scene.plane.size.is_equal_approx(current_scene.plane_authored_rect.size*factor))
 	assert(current_scene.music.playing)
 	current_scene._finish_flight()
 	await scene_changed

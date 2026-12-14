@@ -10,7 +10,7 @@ func _test() -> void:
 	recipes.merge(JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/editor_transit_location_recipes.json")))
 	var errors := 0
 	for key in recipes:
-		var path := "res://scenes/world/locations/"+str(key)+".tscn"
+		var path := Host.scene_path(key)
 		var packed := load(path) as PackedScene
 		if packed == null:
 			push_error("Could not load "+path)

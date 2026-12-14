@@ -14,6 +14,8 @@ The first glimpse of Suzhou is a dream. The player wakes in Shanghai. Chapter 3 
 
 The airport follows the [Pudong international arrivals sequence](https://www.travelchinaguide.com/cityguides/shanghai/pudong-airport.htm). Immigration precedes bags and customs, with a separate transfer to rail. The gallery and desks are fictional. The hotel takes inspiration from the [Shanghai EDITION’s public areas on several floors](https://www.editionhotels.com/shanghai/restaurants-and-bars/). Floor 5 breakfast, the guest corridor and the street route are game locations. Both maps compress distances and omit real-world intermediate steps.
 
+The opening runs from the flight to the cabin and then `scenes/journey/journey.tscn`. Keep the night window through the initial announcement and finish the captain’s lesson before character selection. The foreigner queue stages two passengers before the player. Line 2 and both Line 10 trips use a machine, a ticket reader and an exit reader.
+
 ## Hongqiao and number recall
 
 The [Hongqiao station guide](https://www.travelchinaguide.com/china-trains/shanghai-hongqiao-station.htm) and [departure hall photograph](https://www.travelchinaguide.com/images/photogallery/2012/hongqiao-railway-station.jpg) informed the B1 metro transfer, 2F waiting hall with paired gates and 1F platform. The game compresses the station to ten numbered gates on each side. Trains, times and bookings are fictional. [View the station and lessons](../assets/art/ui/previews/hongqiao.png).
@@ -21,7 +23,7 @@ The [Hongqiao station guide](https://www.travelchinaguide.com/china-trains/shang
 A fresh main-route run through the first hotel night counted distinct graded locations in the word book. Four, five and 在 had none. 他, 她, 哪儿, 行李, 张, 块, 茶, 要 and 不是 each had one. This measures recorded practice opportunities, excluding ungraded dialogue and incidental use in sentence builders.
 
 - Edit the story in `assets/data/jiangnan.json`. Visitors introduce 1–3 and 4–6 before the clerk covers 7–9. Read the gate separately from the coach and seat. Remember the one-handed eight after helping Amina, then use the coach number on the platform.
-- Edit six optional conversations in `assets/data/hongqiao.json`. The porter revisits location and luggage, the tea seller prices and requests, the guide pronouns and ongoing actions, and the volunteer ticket ownership and negation. Maya and Eli need help on the B side.
+- Edit seven optional conversations in `assets/data/hongqiao.json`. The porter revisits location and luggage, the barista and tea seller 我想买 and 7-Eleven vocabulary, the guide pronouns and ongoing actions, and the volunteer ticket ownership and negation. Maya and Eli need help on the B side.
 - Keep booking destinations aligned with the boards in `scripts/journey/hongqiao.gd`. The hall spans 112 × 25 tiles. Leave a clear path on both sides of the seating.
 
 ## Next pass

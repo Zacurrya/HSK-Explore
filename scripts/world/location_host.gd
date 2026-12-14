@@ -1,6 +1,14 @@
 extends Node2D
 ## Loads the authored location as an actual child scene. Static transforms belong to the scene.
 const DIRECTORY := "res://scenes/world/locations/"
+static func scene_path(key: String) -> String:
+	var chapter := "chapter_02_shanghai"
+	if key.begins_with("day_suzhou") or key in ["day_pingjiang","day_station_rank","day_express","day_canal"]:
+		chapter = "chapter_03_suzhou"
+	elif key.begins_with("S09") or key.begins_with("pudong") or key.begins_with("link") or key.begins_with("maglev") or key in ["immigration","baggage_claim","day_welcome","day_documents","day_claim","day_balcony","nanjing_road_exit"]:
+		chapter = "chapter_01_arrival"
+	return DIRECTORY+chapter+"/"+key+".tscn"
+
 const ALIASES := {"S03":"immigration","S05":"baggage_claim","S09-night-street":"night_street","S09-hotel":"hotel_exterior","S09-curb":"nanjing_road_exit","S02":"pudong_terminal","S02-water":"pudong_terminal","S04":"pudong_terminal","S07":"pudong_terminal","S08":"pudong_terminal","customs":"pudong_terminal","corridor":"pudong_terminal"}
 var current: Node2D
 var current_key := ""
@@ -9,7 +17,7 @@ var chunks := PackedStringArray()
 func select(room: String, stage: String = "") -> void:
 	var key: String = ALIASES.get(room, room)
 	if room in ["day_hall","day_platform","day_exit"]:
-		key += "_exit" if stage=="exit" else "_normal"
+		key += "_exit" if room=="day_exit" else "_normal"
 	elif room=="day_train":
 		key += "_west" if stage=="west_train" else "_normal"
 	if current_key==key:
@@ -22,7 +30,7 @@ func select(room: String, stage: String = "") -> void:
 	chunks.clear()
 	if key.is_empty():
 		return
-	var path := DIRECTORY+key+".tscn"
+	var path := scene_path(key)
 	if not ResourceLoader.exists(path):
 		return
 	var packed := load(path) as PackedScene

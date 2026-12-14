@@ -4,10 +4,22 @@
       ["say","PORTER","A traveller has lost her suitcase. Help her ask for it."],
       ["order","Where is my bag?",["我","的","包","在","哪儿"],"在"],
       ["recall","行李","What word would you look for on a luggage sign?"]]},
-    {"speaker":"Tea seller","x":986,"y":431,"skin":6,"beats":[
-      ["say","TEA SELLER","A hot drink for the journey? It’s four yuan."],
-      ["order","I’d like hot tea.",["我","要","热","茶"],"要"],
-      ["recall","块","Four what? Say the everyday unit for yuan."],
+    {"speaker":"Coffee seller","stand":"Coffee","beats":[
+      ["say","BARISTA","Coffee for the train? We also have the bread you saw at the convenience store."],
+      ["words","面包","买"],
+      ["recall","面包","What was the bakery item at 7-Eleven?"],
+      ["recall","买","Which verb means to buy?"],
+      ["words","想"],
+      ["line","BARISTA",["我","想","买","面包"],"I · would like to · buy · bread","I’d like to buy bread."],
+      ["recall","咖啡","What drink is the barista brewing?"],
+      ["order","I’d like to buy coffee.",["我","想","买","咖啡"],"想"]]},
+    {"speaker":"Tea seller","stand":"Tea","beats":[
+      ["say","TEA SELLER","Hot tea for the journey? It’s four yuan. You can ask for it just like you did at the shop."],
+      ["words","买","想"],
+      ["recall","茶","What drink did you see in the minibar?"],
+      ["line","TEA SELLER",["我","想","买","茶"],"I · would like to · buy · tea","I’d like to buy tea."],
+      ["order","I’d like to buy hot tea.",["我","想","买","热","茶"],"想"],
+      ["recall","块","Which everyday unit did the 7-Eleven cashier use for yuan?"],
       ["words","四"],
       ["order","Four yuan.",["四","块"],"四"]]},
     {"speaker":"Guide","x":1535,"y":285,"skin":3,"beats":[

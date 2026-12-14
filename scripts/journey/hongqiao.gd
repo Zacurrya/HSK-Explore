@@ -78,6 +78,10 @@ func hall(a) -> void:
 		a.person(int(person[2]),0,person[0],person[1],38)
 	for guest in visitors:
 		var at := Vector2(guest.x,guest.y)
+		if guest.has("stand"):
+			if a.show_prompts:
+				a._bubble(a.location_point("Environment/"+guest.stand+"/Bubble",at),"blue",a.feet.distance_to(at)<52)
+			continue
 		var skin: Texture2D = a.traffic.skins[int(guest.skin)]
 		a._piece(Rect2(at-Vector2(19,57),Vector2(38,57)),Rect2(0,0,64,96),a.Traveller.idle(skin,a.elapsed+guest.x))
 		if a.show_prompts:

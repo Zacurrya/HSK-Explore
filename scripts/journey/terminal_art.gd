@@ -155,6 +155,8 @@ var picked := false
 func _process(delta: float) -> void:
 	if is_instance_valid(locations):
 		locations.sync_camera(self)
+		if room in reader.ROOMS and locations.visible:
+			reader.animate(self)
 	elapsed += delta
 	if room=="hotel_corridor" and hotel.guest!=null:
 		hotel.guest.advance(delta,feet,[])
@@ -341,12 +343,14 @@ func _draw() -> void:
 		paint_string(TEXT,badge+Vector2(-24,-14),"BOSS",HORIZONTAL_ALIGNMENT_CENTER,48,10,GOLD)
 	elif marker > 0 and absf(marker-feet.x) < 470:
 		var point := Vector2(marker,marker_y-58)
-		if room=="day_suzhou_market":
+		if room in reader.ROOMS and reader.state=="ticket":
+			point = location_point("Environment/Reader/Pad",point)+Vector2(11,-75)
+		elif room=="day_suzhou_market":
 			point = Vector2(320,57)
 		elif room=="day_pingjiang" and not story_npc:
 			point = Vector2(marker,marker_y-10)
 		elif day.stage=="rail_desk":
-			point = Vector2(1808,87)
+			point = location_point("Environment/TicketOffice/Bubble",point)
 		elif not day.npc.is_empty():
 			point = Vector2(day.npc[0],day.npc[1]-67)
 		elif room=="hotel_lobby" and day.stage=="lobby":
@@ -734,15 +738,15 @@ func _immigration() -> void:
 		if progress>=1:
 			continue
 		var advance := minf(1,traffic.queue_progress) if i==1 else 1.0
-		var at := Vector2(176,221+54*(1-advance))
+		var at := locations.current.get_node("NPCs/Waiting").position.lerp(locations.current.get_node("NPCs/Counter").position,advance) as Vector2
 		var facing := 2
 		if progress>0:
-			var corner := Vector2(264,201)
+			var corner: Vector2 = locations.current.get_node("NPCs/Corner").position
 			if progress<0.62:
 				facing = 3
 				at = at.lerp(corner,progress/0.62)
 			else:
-				at = corner.lerp(Vector2(264,145),(progress-0.62)/0.38)
+				at = corner.lerp(locations.current.get_node("NPCs/ExitPath").position,(progress-0.62)/0.38)
 		var moving_now := progress>0 or (advance>0 and advance<1)
 		var step := int(traffic.queue_progress*10)%4 if moving_now else 0
 		var skin := traffic.immigration_guests.back() as Texture2D if i==0 else traffic.skins[5]

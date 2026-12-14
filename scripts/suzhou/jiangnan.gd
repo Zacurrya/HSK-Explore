@@ -63,6 +63,16 @@ func enter(id: String, restoring := false) -> void:
 	a.day.follow = Vector2(477,220)
 	game.current = {"source":"J-"+id,"room":data.room,"objective":data.objective,"x":data.target[0],"y":data.target[1]}
 	var target: Vector2 = a.location_point("Objectives/"+id,Vector2(game.current.x,game.current.y))
+	if a.reader.state in ["machine","ticket"]:
+		target = a.reader.target(a)
+	if a.room=="day_rail":
+		if id=="rail_desk":
+			target = a.location_point("Environment/TicketOffice/Talk",target)
+		for guest in a.hongqiao.visitors:
+			if guest.has("stand"):
+				var at: Vector2 = a.location_point("Environment/"+guest.stand+"/Talk",Vector2.ZERO)
+				guest.x = at.x
+				guest.y = at.y
 	game.current.x = target.x
 	game.current.y = target.y
 	var spawn: Array = data.get("arrivals",{}).get(previous_stop,data.get("spawn",[]))
@@ -70,7 +80,9 @@ func enter(id: String, restoring := false) -> void:
 		var spawn_name := id+"_"+previous_stop if data.get("arrivals",{}).has(previous_stop) else id
 		a.feet = a.location_point("SpawnPoints/"+spawn_name,Vector2(spawn[0],spawn[1]))
 	a.day.walks.enter(a.room,a.feet,a.day)
-	if a.room in ["day_suzhou_pond","day_suzhou_garden"]:
+	if restoring and a.reader.state=="open":
+		a.feet = a.reader.target(a)
+	elif a.room in ["day_suzhou_pond","day_suzhou_garden"]:
 		a.day.follow = a.feet + Vector2(-42,3)
 	elif restoring and a.room in a.hongqiao.WIDTH:
 		if spawn.is_empty():
@@ -315,7 +327,9 @@ func hand_sign(beat: Array, next: Callable) -> void:
 	game._clear()
 	var icon := TextureRect.new()
 	icon.texture = preload("res://assets/art/props/hand_eight.png")
-	icon.position = Vector2(1820-game.art.scroll(),83-game.art.vertical_scroll())
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.size = Vector2(30,28)
+	icon.position = game.art.location_point("Environment/TicketOffice/Gesture",Vector2.ZERO)-Vector2(game.art.scroll(),game.art.vertical_scroll())
 	game.ui.add_child(icon)
 	game._panel(Rect2(90,226,460,110))
 	game._label(beat[1],Rect2(104,233,432,20),12,game.MINT)

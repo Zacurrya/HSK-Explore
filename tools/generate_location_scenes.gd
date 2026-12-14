@@ -3,15 +3,14 @@ extends EditorScript
 ## Explicitly regenerate missing native scenes from editor-only recipes.
 ## Never replace a manually edited scene. The runtime never reads these recipes.
 const RECIPES := "res://assets/data/editor_location_recipes.json"
-const OUTPUT := "res://scenes/world/locations/"
+const Host := preload("res://scripts/world/location_host.gd")
 
 func _run() -> void:
-	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUTPUT))
 	var recipes: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(RECIPES))
 	recipes.merge(JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/editor_transit_location_recipes.json")))
 	# Composite scenes are declared after their constituent sections by the recipe generator.
 	for key in recipes:
-		var path: String = OUTPUT+str(key)+".tscn"
+		var path: String = Host.scene_path(key)
 		if FileAccess.file_exists(path):
 			continue
 		# Defer composites until all referenced location scenes have been baked.
@@ -19,12 +18,13 @@ func _run() -> void:
 			continue
 		_generate(key,recipes[key])
 	for key in ["pudong_terminal","link_walk"]:
-		if not FileAccess.file_exists(OUTPUT+key+".tscn"):
+		if not FileAccess.file_exists(Host.scene_path(key)):
 			_generate(key,recipes[key])
 	get_editor_interface().get_resource_filesystem().scan()
 
 func _generate(key: String, recipe: Dictionary) -> void:
-	var path := OUTPUT+key+".tscn"
+	var path := Host.scene_path(key)
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(path.get_base_dir()))
 	var root := Node2D.new()
 	root.name = key.to_pascal_case()
 	root.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST

@@ -15,3 +15,11 @@ Run the headless smoke test after importing the project:
     godot --headless --path . --script res://tests/native_locations.gd
 
 Also run the existing journey regression tests and manually check the transitions, dynamic foreground layering, animated views, and curriculum. The migration has been statically checked for scene recipe asset references but has not been executed in Godot.
+
+## Chapter folders
+
+- `chapter_01_arrival` contains Pudong, immigration, baggage claim, the Maglev and the Line 2 transfer.
+- `chapter_02_shanghai` contains the hotel, shops, Line 10, Yu Garden, the Bund and Hongqiao.
+- `chapter_03_suzhou` begins aboard the express and continues through Suzhou.
+
+Use `LocationHost.scene_path` to resolve a location by key. After generating missing scenes, run `tools/update_transit.gd` from the Godot script editor to migrate original transit fixtures. It skips updated scenes. Keep the affected scenes closed during migration. Move a Reader group with its Tap, Pad and lane markers. The coffee, tea and ticket counters each own their interaction marker. The two shops share the departures hall because the player can reach both on foot without a transition.

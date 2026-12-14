@@ -358,7 +358,7 @@ func _queue_reply(reviewed: bool = false) -> void:
 	_label("WOMAN IN FRONT",Rect2(130,211,380,18),12,MINT)
 	_ruby("我是法国人。",Rect2(130,233,380,42),19,12,_queue_reading(["我","是","法国","人","。"]))
 	_label("I'm from France." if reviewed else "",Rect2(130,276,380,22),13)
-	_button("Continue" if reviewed else "Continue",Rect2(264,302,112,28),_queue_check if reviewed else _queue_vocab.bind(["我","是","法国","人"],0,_queue_reply.bind(true)),true)
+	_button("Continue",Rect2(264,302,112,28),_queue_check if reviewed else _queue_vocab.bind(["我","是","法国","人"],0,_queue_reply.bind(true)),true)
 
 
 func _queue_reading(words: Array) -> String:
@@ -413,7 +413,7 @@ func _queue_check() -> void:
 	_clear()
 	var line := create_tween()
 	line.tween_property(art.traffic,"queue_progress",1.0,1.2)
-	line.parallel().tween_property(art,"feet:y",275.0,0.6)
+	line.parallel().tween_property(art,"feet:y",art.location_point("NPCs/Waiting",Vector2(2096,275)).y,0.6)
 	await line.finished
 	chapter.game = self
 	chapter.run(current.queue_check,0,_inspect_own_passport)
@@ -426,7 +426,7 @@ func _step_forward() -> void:
 	inspecting = true
 	var queue := create_tween()
 	queue.tween_property(art.traffic,"queue_progress",2.0,1.2)
-	queue.tween_property(art,"feet:y",218.0,.3)
+	queue.tween_property(art,"feet:y",art.location_point("NPCs/Counter",Vector2(2096,221)).y,.3)
 	await queue.finished
 	_queue_vocab(["你好","您","您好"],0,_passport_politeness)
 
@@ -536,6 +536,9 @@ func _enter() -> void:
 	current.x = authored_target.x
 	if current.source=="S03":
 		art.traffic.queue_progress = 0
+		var line_end := art.location_point("NPCs/QueueEnd",Vector2(2096,325))
+		current.x = line_end.x
+		current.y = line_end.y
 		art.feet = art.location_point("SpawnPoints/Initial",Vector2(2096,566))
 		art.face = 2
 		current.objective = "Join the foreigners’ queue on the left"
@@ -560,6 +563,7 @@ func _enter() -> void:
 	if current.source == "S09-metro":
 		art.feet = Vector2(66,248)
 		art.reader.configure("machine",art.elapsed)
+		current.x = art.reader.target(art).x
 		at_platform = false
 		_music("rain")
 	if current.source == "S09-hotel":
@@ -719,7 +723,8 @@ func _near() -> bool:
 	if art.room=="hotel_room":
 		return art.feet.distance_to(Vector2(157,215))<35 or (art.phone_ringing and art.feet.distance_to(Vector2(208,214))<40)
 	if art.room in ["S09-metro","S09-exit"]:
-		return art.feet.distance_to(Vector2(current.x,234))<38
+		var aim := Vector2(current.x,234) if art.reader.state=="open" else art.reader.target(art)
+		return art.feet.distance_to(aim)<38
 	if art.room=="S09-curb":
 		return art.cab_time>=4.1 and art.feet.distance_to(Vector2(current.x,252))<53
 	if art.cleared:
@@ -727,7 +732,7 @@ func _near() -> bool:
 	if current.source in ["S05","S06","S06-exit"]:
 		return art.feet.distance_to(Vector2(current.x,45 if current.source=="S06-exit" else 350))<45
 	if current.source=="S03":
-		return absf(art.feet.x-current.x)<30 and absf(art.feet.y-325)<15
+		return absf(art.feet.x-current.x)<30 and absf(art.feet.y-current.y)<15
 	if current.source == "S08" and maglev_phase == MaglevPhase.DOORS:
 		return _near_carriage() != 0
 	var target_y := (194 if in_lobby else 196) if current.source=="S09-hotel" else 231
@@ -798,7 +803,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			if art.cleared:
 				destination = Vector2(current.x,174)
 			else:
-				destination = Vector2(current.x,325) if point.y<332 else point.clamp(Vector2(2066,322),Vector2(2126,585))
+				destination = Vector2(current.x,current.y) if point.y<current.y+7 else point.clamp(Vector2(2066,current.y-3),Vector2(2126,585))
 			return
 		for item in art.encounters:
 			var npc_x: float = Art.zone(item.section)*640+item.x
@@ -921,7 +926,7 @@ func _process(delta: float) -> void:
 				if next.x<2134:
 					next.y = maxf(next.y,205)
 			else:
-				next = next.clamp(Vector2(2061,322),Vector2(2130,585))
+				next = next.clamp(Vector2(2061,current.y-3),Vector2(2130,585))
 		else:
 			next.x = maxf(next.x,3222 if current.source in ["S07","S08"] else 1942)
 			if current.source=="S07":
@@ -970,7 +975,7 @@ func _process(delta: float) -> void:
 			art.day.walks.path.clear()
 			destination = Vector2.ZERO
 	if art.room in art.reader.ROOMS:
-		next = art.reader.resolve(art.feet,next,art.elapsed)
+		next = art.reader.resolve(art,next)
 		if next==art.feet and art.reader.state!="open":
 			destination = Vector2.ZERO
 	art.feet = next
@@ -1966,9 +1971,9 @@ func _next() -> void:
 	card += 1
 	if current.source=="S09-metro" and card == current.cards.size():
 		at_platform = true
-		current.x = art.reader.READER.x
-		current.objective = current.tap
 		art.reader.configure("ticket",art.elapsed)
+		current.x = art.reader.target(art).x
+		current.objective = current.tap
 		_note("TICKET MACHINE",current.issued,_hud)
 	elif current.source=="S07" and card==2:
 		chapter.game = self
@@ -2099,7 +2104,7 @@ func _station_exit() -> void:
 	current.room = "EAST NANJING ROAD"
 	current.objective = current.leave
 	art.reader.configure("ticket",art.elapsed)
-	current.x = art.reader.READER.x
+	current.x = art.reader.target(art).x
 	_hud()
 
 func _outside() -> void:
