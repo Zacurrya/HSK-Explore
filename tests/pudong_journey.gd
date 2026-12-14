@@ -143,6 +143,9 @@ func _run() -> void:
 	_press("Start journey")
 	await create_timer(.55).timeout
 	assert(game.art.avatar==expected)
+	assert(not game.walking)
+	_press("Got it")
+	assert(game.walking)
 	game.art.feet = Vector2(393,231)
 	_key(KEY_E)
 	_press("Back")
@@ -215,6 +218,16 @@ func _run() -> void:
 				_press("Continue")
 			if line[1]=="water":
 				_press("热水")
+				var dispenser: Vector2 = game.art.feet
+				_press("Done")
+				assert(game.walking and game.art.feet==dispenser and not game.fade.busy)
+				game.destination = Vector2(game.current.x,250)
+				for frame in 180:
+					await process_frame
+					if game._near():
+						break
+				assert(game._near())
+				game._interact()
 				_press("To immigration")
 				await create_timer(.55).timeout
 				await _onward()

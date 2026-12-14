@@ -84,12 +84,30 @@ func _run() -> void:
 		if int(item.skin) in [9,12,15]:
 			await snap(item.section)
 		game._interact()
+		assert(game.art.encounters.size()==9 and not game.art.show_prompts)
+		if item.skin==8:
+			await snap("conversation")
 		game.chat_primary.pressed.emit()
+		assert(game.art.encounters.size()==9)
 		assert(game.answer==item.review)
 		game._typed(game.book.words[item.review][0])
 		assert(game.walking)
 	game.art.feet = Vector2(1840,231)
+	# Earlier practice deliberately missed one answer. Recall Guy offers a
+	# retry at the exit, then the immigration route continues.
+	game.book.grade("水",false,"test")
 	game._interact()
+	assert(game.art.recall_visible)
+	for button in game.ui.find_children("*","Button",true,false):
+		if button.text=="Continue":
+			button.pressed.emit()
+			break
+	for step in 3:
+		var field := root.gui_get_focus_owner() as LineEdit
+		if not is_instance_valid(field) or not game.art.recall_visible:
+			break
+		field.text_submitted.emit(game.book.words[game.answer][0])
+	assert(not game.art.recall_visible)
 	await create_timer(.8).timeout
 	assert(game.chapter.stage=="welcome")
 	game.chapter.active=false

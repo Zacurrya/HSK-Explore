@@ -31,7 +31,16 @@ func populate(room: String) -> void:
 	if room in ["link_walk","S09-night-street"] and skins.size()==8:
 		for i in 9:
 			skins.append(Traveller.sheet(3,[i%5,(i+1)%5,i%3,(2*i+1)%5,1+i%4,(i/3)%3,(i+1)%4]))
-	if room=="terminal":
+	if room in ["S02","link_walk","day_welcome","day_documents","day_claim"]:
+		var width := 1920.0 if room=="link_walk" else 640.0
+		for i in 2:
+			var lane_y := 256.0 + i*42
+			var left := Vector2(-44,lane_y)
+			var right := Vector2(width+44,lane_y)
+			var passenger := Passenger.new(skins[4+i],56+13*i,[left,right] if i==0 else [right,left],Vector2(237,313))
+			passenger.feet.x = 208+240*i
+			people.append(passenger)
+	elif room=="terminal":
 		for i in 8:
 			var y: int = [227,301,255,235][i%4]
 			var slow := y>280

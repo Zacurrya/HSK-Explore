@@ -27,11 +27,14 @@ func start(host) -> void:
 	enter(saved if stops.has(saved) else "bed",true)
 
 func enter(id: String, restoring := false) -> void:
+	var previous_stop := stage
 	stage = id
 	data = stops[id]
 	var a = game.art
 	a.room = data.area
 	a.day.stage = stage
+	a.day.exits = data.get("exits",[])
+	a.mounted_bike = 0 if a.room=="day_cycle" else -1
 	a.day.npc = data.get("npc",[])
 	a.day.walking = false
 	a.day.direction = 1
@@ -43,16 +46,23 @@ func enter(id: String, restoring := false) -> void:
 	if id!="together" or restoring:
 		a.day.follow = Vector2(477,220)
 	game.current = {"source":"J-"+id,"room":data.room,"objective":data.objective,"x":data.target[0],"y":data.target[1]}
-	if data.has("spawn"):
-		a.feet = Vector2(data.spawn[0],data.spawn[1])
+	var spawn: Array = data.get("arrivals",{}).get(previous_stop,data.get("spawn",[]))
+	if not spawn.is_empty():
+		a.feet = Vector2(spawn[0],spawn[1])
+	if a.room.begins_with("day_suzhou_") and a.room!="day_suzhou_station":
+		a.day.follow = a.feet + Vector2(-42,3)
 	elif restoring and id!="bed":
 		var p: Array = stops[previous(id)].target
 		a.feet = Vector2(p[0],p[1])
 	if game.stop==game.book.route.stops.size() and id!="bed":
 		if is_instance_valid(game.rain_audio):
 			game.rain_audio.stop()
-		var music := "maglev" if a.room in ["day_train","day_express"] else "arrival"
-		if not game.music.playing or not game.music.stream.resource_path.ends_with(music+"_loop.wav"):
+		var music := "maglev" if a.room=="day_train" else "arrival"
+		if a.room=="day_cycle":
+			music = "riverside"
+		elif a.room in ["day_express","day_suzhou_station","day_canal","day_suzhou_pond","day_suzhou_garden","day_suzhou_market"]:
+			music = "canal"
+		if not game.music.playing or not game.music.stream.resource_path.ends_with("canal_letters.ogg" if music=="canal" else music+"_loop.wav"):
 			game._music(music)
 	if id in ["wake","lift"]:
 		a.hotel.guest = null
@@ -87,19 +97,30 @@ func tick(delta: float) -> void:
 	var a = game.art
 	if data.has("stopper") and a.feet.x>=data.stopper:
 		interact()
-	elif stage=="together":
+	elif stage=="together" or (a.room.begins_with("day_suzhou_") and a.room!="day_suzhou_station"):
 		var destination: Vector2 = a.feet
 		var before: Vector2 = a.day.follow
 		a.day.follow = before.move_toward(destination,minf(delta*145,maxf(0,before.distance_to(destination)-43)))
 		a.day.walking = before!=a.day.follow
 		if a.day.walking:
 			a.day.direction = 3 if destination.x>before.x else 1
-		game.current.x = a.day.follow.x
-		game.current.y = a.day.follow.y
-		a.marker = game.current.x
-		a.marker_y = game.current.y
+		if stage=="together":
+			game.current.x = a.day.follow.x
+			game.current.y = a.day.follow.y
+			a.marker = game.current.x
+			a.marker_y = game.current.y
+
+func near_exit() -> String:
+	for gate in data.get("exits",[]):
+		if game.art.feet.distance_to(Vector2(gate.x,gate.y))<32:
+			return gate.to
+	return ""
 
 func interact() -> void:
+	var exit := near_exit()
+	if exit!="":
+		game._before_exit(_transition.bind(exit))
+		return
 	game._clear()
 	var a = game.art
 	if data.has("stopper"):
@@ -111,10 +132,26 @@ func interact() -> void:
 		a.day.approaching = false
 	elif stage in ["gate","platform","rail","west"]:
 		Sound.play("gate")
+	if data.get("exits",[]).size()>0 and stage!="together":
+		if game.book.file.get_value("visited_suzhou",stage,false):
+			game._note(data.host,data.repeat,hud)
+		else:
+			run(data.get("beats",[]),0,func():
+				game.book.file.set_value("visited_suzhou",stage,true)
+				game.book.save()
+				hud()
+			)
+		return
 	run(data.get("beats",[]),0,advance)
 
 func advance() -> void:
 	var id: String = data.next
+	if not stops.has(id) or stops[id].area!=data.area:
+		game._before_exit(_transition.bind(id))
+	else:
+		_transition(id)
+
+func _transition(id: String) -> void:
 	game._clear()
 	if id in ["immigration","information"]:
 		active = false
@@ -166,9 +203,9 @@ func run(beats: Array, index: int, done: Callable) -> void:
 			game._note("CHAPTER 3",beat[1],next)
 		"thought": game._note("",beat[1],next,"Continue",game.THOUGHT,beat[2] if beat.size()>2 else [])
 		"say": game._note(beat[1],beat[2],next)
-		"message": game._note("LIN TAO   ·   MESSAGE",beat[1],next)
+		"message": game._tao_message(beat[1],next)
 		"words": game._queue_vocab(beat.slice(1),0,next)
-		"review": game._context_review(beat.slice(1),next)
+		"blank": game._fill_blank(beat[1],beat.slice(2),next)
 		"recall": game._recall(beat[1],beat[2],next)
 		"order": game._bag_response_order(beat[1],beat[2],beat[3],next)
 		"line":

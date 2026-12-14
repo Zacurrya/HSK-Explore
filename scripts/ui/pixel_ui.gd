@@ -24,7 +24,7 @@ static func frame(fill: Color, edge: Color, cut := 5, border := 1) -> StyleBoxTe
 	return box
 
 static func card() -> StyleBoxTexture:
-	return frame(Color("#132039fa"),Color("#7188a4"),7)
+	return frame(Color("#08090be8"),Color("#81848e"),7)
 
 static func primary(button: Button) -> void:
 	button.add_theme_font_size_override("font_size",11)

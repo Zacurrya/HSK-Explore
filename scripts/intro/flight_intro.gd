@@ -1,17 +1,18 @@
 extends Node2D
 ## Flight with a fading chapter heading. Skip or finish transitions through a fade.
 
-const SKYLINE_PATH := "res://assets/art/backgrounds/chapter_one.png"
-const PLANE_PATH := "res://assets/art/vehicles/passenger_jet_pixel_transparent.png"
+const CITY := preload("res://assets/art/backgrounds/chapter_one.png")
+const SKY := preload("res://assets/art/backgrounds/river_sky.png")
+const JET := preload("res://assets/art/vehicles/river_jet.png")
 const VIEW_SIZE := Vector2(640, 360)
 const INTRO_DURATION := 10.5
-const PLANE_SCALE := Vector2.ONE / 3.0
+const PLANE_WIDTH := 111.0
 const ARRIVAL_SCENE := "res://scenes/arrival/arrival_window.tscn"
 
-var skyline: Texture2D
+var sky := Sprite2D.new()
 var plane: Sprite2D
 var flight_time := 0.0
-var skyline_offset := 0.0
+var skyline_offset := 0.34
 var heading := Control.new()
 var transitioning := false
 var fade_rect: ColorRect
@@ -30,14 +31,14 @@ func _ready() -> void:
 	engine.volume_db = -38
 	add_child(engine)
 	engine.play()
-	skyline = load(SKYLINE_PATH) as Texture2D
+	sky.texture = SKY
+	sky.centered = false
+	sky.material = ShaderMaterial.new()
+	sky.material.shader = preload("res://scripts/intro/river_sky.gdshader")
+	add_child(sky)
 	plane = Sprite2D.new()
-	var sprite := (load(PLANE_PATH) as Texture2D).get_image()
-	sprite.resize(252,168,Image.INTERPOLATE_NEAREST)
-	plane.texture = ImageTexture.create_from_image(sprite)
-	plane.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	plane.scale = PLANE_SCALE
-	plane.modulate = Color("#9faad6")
+	plane.texture = JET
+	plane.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS
 	add_child(plane)
 
 	var hud := CanvasLayer.new()
@@ -88,7 +89,10 @@ func _process(delta: float) -> void:
 	# Move about a tenth of a frame. Keep the towers to the aircraft’s right.
 	skyline_offset = lerpf(0.34,0.62,smoothstep(0,1,progress))
 	plane.position = framing*0.5
-	plane.scale = PLANE_SCALE * (framing.y/VIEW_SIZE.y)
+	plane.scale = Vector2.ONE * PLANE_WIDTH / JET.get_width() * (framing.y/VIEW_SIZE.y)
+	# Stars drift more slowly than the riverbank below.
+	sky.scale = Vector2.ONE * (framing.y*0.63/SKY.get_height())
+	sky.position.x = (framing.x-SKY.get_width()*sky.scale.x)*progress
 	queue_redraw()
 	if flight_time >= INTRO_DURATION:
 		_finish_flight()
@@ -108,13 +112,13 @@ func _finish_flight() -> void:
 
 
 func _draw() -> void:
-	if skyline == null:
-		return
+	# Lower the horizon to keep the jet clear of the rooftops. Snap the pan
+	# to physical pixels so tiny lit windows keep their shape while moving.
 	var frame := get_viewport_rect()
-	var height := float(skyline.get_height())
-	var width := height*frame.size.aspect()
-	var left := (skyline.get_width()-width)*skyline_offset
-	draw_texture_rect_region(skyline,frame,Rect2(left,0,width,height))
+	var scale_factor := get_screen_transform().get_scale().x
+	var city_size := CITY.get_size() * (frame.size.y/CITY.get_height())
+	var left := snappedf((frame.size.x-city_size.x)*skyline_offset,1.0/scale_factor)
+	draw_texture_rect(CITY,Rect2(Vector2(left,frame.size.y*0.096),city_size),false)
 
 
 func _button_style(background: Color = Color("#14223db0")) -> StyleBoxFlat:

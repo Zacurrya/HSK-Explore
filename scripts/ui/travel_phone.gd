@@ -13,30 +13,46 @@ func open(host) -> void:
 	game = host
 	meal = game.book.file.get_value("phone","delivery","")
 	game._clear()
-	game._panel(Rect2(176,15,288,330),false)
-	game._label("SHANGHAI",Rect2(190,25,260,22),14,game.GOLD)
+	var phone := Panel.new()
+	phone.position = Vector2(216,9)
+	phone.size = Vector2(208,342)
+	phone.add_theme_stylebox_override("panel",game.PixelUI.frame(Color("#242329"),Color("#767479"),12,3))
+	game.ui.add_child(phone)
+	var screen := Panel.new()
+	screen.position = Vector2(222,16)
+	screen.size = Vector2(196,327)
+	screen.add_theme_stylebox_override("panel",game.PixelUI.frame(Color("#171a24"),Color("#08090c"),8,2))
+	game.ui.add_child(screen)
+	game._label("9:41                    ▪ ▪ ▪",Rect2(232,19,176,18),10)
 	var apps := ["Taxi","Food","Pay","End ride" if game.art.mounted_bike>=0 else "Bike hire"]
+	var colors := [Color("#ad7950"),Color("#a64c59"),Color("#457581"),Color("#4d785d")]
 	for i in apps.size():
-		var b: Button = game._button(apps[i],Rect2(194+i%2*130,58+int(i/2)*42,122,36),launch.bind(i))
+		var x := 243+i%2*91
+		var y := 46+int(i/2)*66
+		var app: Button = game._button("",Rect2(x,y,62,39),launch.bind(i))
 		var icon := AtlasTexture.new()
 		icon.atlas = preload("res://assets/art/ui/travel_apps.png")
 		icon.region = Rect2(24*i,0,24,24)
-		b.icon = icon
-		b.add_theme_constant_override("h_separation",7)
-		b.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
-		b.add_theme_font_size_override("font_size",13)
-		b.add_theme_color_override("font_color",Color.WHITE)
+		app.icon = icon
+		app.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		app.accessibility_name = apps[i]
+		app.tooltip_text = apps[i]
+		app.name = apps[i]
+		for state in ["normal","hover","pressed","focus"]:
+			var shade: Color = colors[i] if state=="normal" else colors[i].lightened(.23)
+			app.add_theme_stylebox_override(state,game.PixelUI.frame(shade,Color("#d9c6a8"),7))
+		game._label(apps[i],Rect2(x-10,y+39,82,18),11)
 	var line := "Pay  ¥%d  ·  %s" % [total,order] if total else (meal if meal else receipt)
-	game._label(line if line else "Travel services",Rect2(182,140,276,24),11)
-	game._button("Practice vocabulary",Rect2(194,171,252,30),game._phone_practice,true)
+	game._label(line,Rect2(228,166,184,26),10)
+	game._button("Practice vocabulary",Rect2(233,194,174,25),game._phone_practice,true)
 	var config := ConfigFile.new()
 	config.load("user://pronunciation.cfg")
 	var voice: String = config.get_value("audio","voice","female")
 	var title: String = {"male":"Man","female":"Woman","both":"Both"}.get(voice,"Woman")
-	game._button("Pronunciation · "+title,Rect2(194,208,252,26),game._switch_voice.bind(voice))
-	game._button("Sound · "+("Off" if AudioServer.is_bus_mute(0) else "On"),Rect2(194,241,122,27),game._toggle_phone_sound)
-	game._button("Main menu",Rect2(324,241,122,27),game._menu)
-	game._button("Close phone",Rect2(194,294,252,31),game._return_to_place)
+	game._button("Pronunciation · "+title,Rect2(233,224,174,24),game._switch_voice.bind(voice))
+	game._button("Sound · "+("Off" if AudioServer.is_bus_mute(0) else "On"),Rect2(233,253,83,24),game._toggle_phone_sound)
+	game._button("Main menu",Rect2(322,253,85,24),game._menu)
+	game._button("Close phone",Rect2(249,300,142,26),game._return_to_place)
 
 func launch(app: int) -> void:
 	if app==3 and game.art.mounted_bike>=0:

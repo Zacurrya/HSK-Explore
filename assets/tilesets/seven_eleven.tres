@@ -1,0 +1,25 @@
+[gd_resource type="TileSet" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/props/seven_eleven.png" id="1"]
+
+[sub_resource type="TileSetAtlasSource" id="Atlas"]
+texture = ExtResource("1")
+texture_region_size = Vector2i(32, 32)
+0:0/size_in_atlas = Vector2i(2, 2)
+0:0/0 = 0
+2:0/size_in_atlas = Vector2i(4, 3)
+2:0/0 = 0
+6:0/size_in_atlas = Vector2i(4, 3)
+6:0/0 = 0
+10:0/size_in_atlas = Vector2i(4, 3)
+10:0/0 = 0
+0:3/size_in_atlas = Vector2i(4, 2)
+0:3/0 = 0
+4:3/size_in_atlas = Vector2i(3, 3)
+4:3/0 = 0
+8:3/size_in_atlas = Vector2i(3, 3)
+8:3/0 = 0
+
+[resource]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("Atlas")

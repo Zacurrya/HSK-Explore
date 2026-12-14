@@ -105,7 +105,7 @@ All files below live in [data/](data). Keep stable IDs for saved stops. Add lear
 
 [Journey](../scripts/airport/journey.gd) handles input, the original stops and lesson cards. [Jiangnan](../scripts/airport/jiangnan.gd) reads the two room files. A room has an area, objective, target and next ID. Set a spawn when changing rooms. The optional intro runs on arrival. Beats run at the target. Use `words` to introduce, `line` with authored tokens and both translations to demonstrate, `recall` or `order` to test. Keep new vocabulary to three or fewer including unseen parts. Use a second encounter when a lesson would exceed the budget.
 
-A `review` beat takes a list of candidate words. The book picks one eligible word the player has seen, prioritising misses, due cards and words without a first success. Add each candidate’s situation-specific question to `services.json` under `review_prompts`. If nothing is ready the story continues. Reserve `recall` for a particular word the player has already encountered on every path.
+Use a `blank` beat with the answer, sentence with full-width blanks, pinyin with underscores for the missing syllables and an English translation. Reserve direct recall in conversations for in-context responses. Recall Guy offers optional practice for missed answers at room exits, with a sentence where available.
 
 ## New artwork and audio
 

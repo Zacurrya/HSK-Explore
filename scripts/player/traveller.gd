@@ -12,10 +12,11 @@ const BROWS := preload("res://assets/art/characters/eyebrows.png")
 const SHAPES := ["Round","Soft","Almond"]
 const ARCHES := ["Straight","Arched","Bold","None"]
 const HAIR_LAYER := preload("res://assets/art/characters/custom_hair.png")
+const EXTRA_HAIR := preload("res://assets/art/characters/extra_hair.png")
 const SKINS := ["ffe1c0","f6ba8d","db9364","b46a44","713930"]
 const EYES := ["462f28","47828a","558050","627bcc","996134"]
 const HAIR := ["332534","754637","b35136","edb965","a09cae","423a78"]
-const STYLES := ["Tousled","Bob","Curls"]
+const STYLES := ["Tousled","Bob","Curls","Twin buns","Topknot","Short fringe","Afro","Locs","Curl fade"]
 const JACKETS := [Color("#4865a4"),Color("#ce4942"),Color("#ffb733")]
 
 static func headshot(texture: Texture2D) -> AtlasTexture:
@@ -42,14 +43,16 @@ static func sheet(preset: int, custom: Array, top: Texture2D = TOPS, trousers: T
 				var c := clothes.get_pixel(x,y)
 				if y%96<76 and c.a>0 and c.b>c.r*1.4 and c.b>.2:
 					clothes.set_pixel(x,y,JACKETS[preset]*minf(c.b*1.55,1.4))
-	var shape := int(look[5]) if look.size()>5 else int(look[2])
-	var arch := int(look[6]) if look.size()>6 else int(look[2])
+	var shape := int(look[5]) if look.size()>5 else mini(int(look[2]),2)
+	var arch := int(look[6]) if look.size()>6 else mini(int(look[2]),2)
 	var eyes := EYE_LAYER.get_image().get_region(Rect2i(0,shape*384,256,384))
 	if arch < 3:
 		var brows := BROWS.get_image().get_region(Rect2i(0,arch*384,256,384))
 		_tint(brows,Color(HAIR[look[3]]),1.75)
 		eyes.blend_rect(brows,bounds,Vector2i.ZERO)
-	var hair := HAIR_LAYER.get_image().get_region(Rect2i(0,int(look[2])*384,256,384))
+	var style := clampi(look[2],0,STYLES.size()-1)
+	var atlas := HAIR_LAYER if style<3 else EXTRA_HAIR
+	var hair := atlas.get_image().get_region(Rect2i(0,(style if style<3 else style-3)*384,256,384))
 	_tint(body,Color(SKINS[look[0]]),1.13)
 	_tint(eyes,Color(EYES[look[1]]),1.8)
 	_tint(hair,Color(HAIR[look[3]]),2.65)

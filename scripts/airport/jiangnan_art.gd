@@ -4,6 +4,9 @@ const TAO := preload("res://assets/art/characters/lin_tao.png")
 const RIDES := preload("res://assets/art/characters/lin_tao_rides.png")
 const WATERFRONT := preload("res://assets/art/props/waterfront.png")
 const PLATES := preload("res://assets/art/backgrounds/jiangnan.png")
+const HSR := preload("res://assets/art/props/high_speed_rail.png")
+var suzhou := preload("res://scripts/airport/suzhou_art.gd").new()
+var exits: Array = []
 const METRO := preload("res://assets/art/props/shanghai_metro.png")
 const HOTEL := preload("res://assets/art/props/hotel_and_shop.png")
 const TERMINAL := preload("res://assets/art/props/airport_native.png")
@@ -28,6 +31,14 @@ func draw(a) -> void:
 			a.draw_texture_rect(preload("res://assets/art/backgrounds/nanjing_morning.png"),Rect2(0,0,640,360),false)
 		"day_welcome","day_documents","day_claim":
 			terminal(a)
+		"day_rail","day_rail_platform","day_suzhou_station":
+			railway(a,a.room=="day_rail_platform")
+		"day_suzhou_market","day_suzhou_garden","day_suzhou_pond":
+			suzhou.paint(a)
+			tao(a,follow,direction,int(time*10)%4 if walking else 0)
+		"day_cycle":
+			a.draw_texture_rect(preload("res://assets/art/backgrounds/huangpu_cycleway.png"),Rect2(0,0,640,360),false)
+			a._sign(480,234,"外滩  /  THE BUND  →")
 		"day_express":
 			bullet(a,time)
 		"day_lounge":
@@ -36,6 +47,9 @@ func draw(a) -> void:
 			riverside(a,time)
 		_:
 			station(a,time)
+	for gate in exits:
+		var caption: String = {"suzhou_market":"MARKET","suzhou_garden":"GARDEN","suzhou_pond":"POND","together":"CANAL"}.get(gate.to,"")
+		a._sign(clampi(int(gate.x)-27,6,581),int(gate.y)-38,caption,9)
 	if not npc.is_empty():
 		a.person(int(npc[2]),0,npc[0],npc[1],38)
 	if stage in ["street","pond","entry","koi"]:
@@ -179,27 +193,46 @@ func tao(a,at: Vector2,face: int,step: int,expressive := false) -> void:
 		step = 4+int(expression/4)
 	a._piece(Rect2(at.round()-Vector2(width/2,width*1.5),Vector2(width,width*1.5)),Rect2(face*128,step*192,128,192),TAO)
 
+func railway(a, platform: bool) -> void:
+	a.draw_rect(Rect2(0,0,640,360),Color("#253448"))
+	for x in range(0,640,128):
+		place(a,HSR,0,0,4,4,x,33)
+		for y in range(177,360,64):
+			place(a,HSR,0 if platform and y==177 else 10,4 if platform and y==177 else 0,4 if platform and y==177 else 2,2,x,y)
+			if not platform or y!=177:
+				place(a,HSR,10,0,2,2,x+64,y)
+	if platform:
+		for x in [0,256,512]:
+			place(a,HSR,12,0,8,3,x,86)
+		place(a,HSR,12,4,2,4,500,50)
+		a.draw_rect(Rect2(518,67,28,96),Color("#243545"))
+		a.draw_rect(Rect2(520,112,24,51),Color("#374855"))
+		a.draw_rect(Rect2(516,161,32,5),Color("#d8ad5b"))
+		a._sign(243,48,"G TRAINS  ·  PLATFORM 6")
+	elif a.room=="day_suzhou_station":
+		place(a,HSR,12,4,2,4,523,57)
+		a._sign(257,48,"苏州站  ·  SUZHOU STATION")
+		a._sign(522,85,"出口  /  EXIT")
+	else:
+		place(a,HSR,4,4,4,2,86,125)
+		for x in [408,465,522]:
+			place(a,HSR,8,4,2,3,x,118)
+		a._sign(186,48,"上海虹桥  ·  SHANGHAI HONGQIAO")
+		a._sign(462,101,"GATE 6   →")
+
 func bullet(a,time: float) -> void:
-	# Long-distance seats and a single aisle with a rack over the windows.
-	for i in 5:
-		place(a,METRO,10,0,4,1,i*128,0)
-		place(a,METRO,4,1,4,5,i*128,32)
-	for x in 20:
-		for y in range(6,12):
-			place(a,METRO,3,0,1,1,x*32,y*32)
+	a.draw_rect(Rect2(0,0,640,360),Color("#1a1e29"))
+	var town := time >= 8
+	var view := PLATES if town else preload("res://assets/art/backgrounds/shanghai_riverside_panorama.png")
 	for i in 4:
-		var x := i*128+9
-		a.draw_rect(Rect2(x-3,68,116,80),a.NIGHT)
-		# The express leaves west Shanghai before the canals come into view.
-		var town := time >= 8
-		var view := PLATES if town else preload("res://assets/art/backgrounds/shanghai_riverside_panorama.png")
-		var start := int(fposmod(time*163+i*128,view.get_width()-110))
-		a._piece(Rect2(x,71,110,74),Rect2(start,135 if town else 108,110,74),view)
-	for i in 6:
-		a._piece(Rect2(i*84,127,80,64),Rect2(0,0,80,64),a.SEAT)
-		if i in [1,3,4]:
-			a._piece(Rect2(i*84+23,103,38,42),Rect2(192,0,64,70),a.traffic.skins[i])
-	place(a,METRO,16,1,4,5,512,32)
-	a._sign(193,37,"SHANGHAI HONGQIAO    →    SUZHOU")
-	a.prop(19,460,65)
-	a.prop(18,95,65)
+		var x := 64+i*128
+		var start := int(fposmod(time*120+i*128,view.get_width()-128))
+		a._piece(Rect2(x,65,128,57),Rect2(start,135 if town else 108,128,57),view)
+		place(a,HSR,4,0,4,4,x,32)
+		for y in range(160,360,64):
+			for j in [0,64]:
+				place(a,HSR,10,0,2,2,x+j,y)
+		for j in [0,64]:
+			place(a,HSR,8,0,2,2,x+j,128)
+	place(a,HSR,12,4,2,4,512,33)
+	a._sign(215,33,"高铁  ·  HONGQIAO  →  SUZHOU")
