@@ -53,24 +53,24 @@ static func rain(canvas: Node2D, elapsed: float, glass := false, pane := glass_b
 		canvas.draw_line(hit,hit+Vector2(-size*.5,-size),tint)
 		canvas.draw_line(hit,hit+Vector2(size*.5,-size),tint)
 
-static func courtyard(canvas: Node2D, show_hotel := true, block := 0) -> void:
-	canvas.draw_rect(Rect2(0,0,640,360),Color("#152338"))
-	canvas.draw_texture(preload("res://assets/art/backgrounds/hotel_walk.png"),Vector2(0,168))
+static func courtyard(canvas, show_hotel := true, block := 0) -> void:
+	canvas.paint_rect(Rect2(0,0,640,360),Color("#152338"))
+	canvas.paint_texture(preload("res://assets/art/backgrounds/hotel_walk.png"),Vector2(0,168))
 	if show_hotel:
-		canvas.draw_texture_rect(HOTEL,Rect2(0,0,640,192),false)
+		canvas.paint_texture_rect(HOTEL,Rect2(0,0,640,192),false)
 
-		canvas.draw_rect(Rect2(275,104,90,18),Color("#17233a"))
-		canvas.draw_string(preload("res://assets/art/ui/fonts/noto_sc.otf"),Vector2(275,118),"H O T E L",HORIZONTAL_ALIGNMENT_CENTER,90,12,Color("#ffda84"))
+		canvas.paint_rect(Rect2(275,104,90,18),Color("#17233a"))
+		canvas.paint_string(preload("res://assets/art/ui/fonts/noto_sc.otf"),Vector2(275,118),"H O T E L",HORIZONTAL_ALIGNMENT_CENTER,90,12,Color("#ffda84"))
 	else:
-		canvas.draw_texture_rect_region(preload("res://assets/art/backgrounds/night_shops.png"),Rect2(0,0,640,192),Rect2((block-1)*640,0,640,192))
+		canvas.paint_texture_rect_region(preload("res://assets/art/backgrounds/night_shops.png"),Rect2(0,0,640,192),Rect2((block-1)*640,0,640,192))
 		for n in 4:
 			var shop := (block-1)*4+n
 			for pane in 2:
 				var position := Vector2(n*160+6+103*pane,108)
 				var source := Rect2(shop*45,pane*65,45,65)
-				canvas.draw_texture_rect_region(preload("res://assets/art/props/shop_displays.png"),Rect2(position,source.size),source)
+				canvas.paint_texture_rect_region(preload("res://assets/art/props/shop_displays.png"),Rect2(position,source.size),source)
 	for tree in (TREES if block==0 else SHOP_TREES):
-		canvas.draw_texture(preload("res://assets/art/props/tree_grate.png"),tree-Vector2(32,16))
+		canvas.paint_texture(preload("res://assets/art/props/tree_grate.png"),tree-Vector2(32,16))
 
 static func trees(canvas: Node2D, feet_y: float, foreground: bool, block := 0) -> void:
 	var row := TREES if block==0 else SHOP_TREES
@@ -79,22 +79,22 @@ static func trees(canvas: Node2D, feet_y: float, foreground: bool, block := 0) -
 		if (feet_y<tree.y) == foreground:
 			canvas.draw_texture_rect_region(FOLIAGE,Rect2(tree-Vector2(64,155),Vector2(128,160)),Rect2(i*256,0,256,320))
 
-static func station(canvas: Node2D) -> void:
+static func station(canvas) -> void:
 	for col in 20:
 		for row in range(5,12):
 			var tile := (0 if row>=9 else 2)+(col+row)%2
-			canvas.draw_texture_rect_region(TILES,Rect2(col*32,row*32,32,32),Rect2(tile*32,0,32,32))
-	canvas.draw_texture(preload("res://assets/art/backgrounds/nanjing_exit.png"),Vector2.ZERO)
+			canvas.paint_texture_rect_region(TILES,Rect2(col*32,row*32,32,32),Rect2(tile*32,0,32,32))
+	canvas.paint_texture(preload("res://assets/art/backgrounds/nanjing_exit.png"),Vector2.ZERO)
 	var font := preload("res://assets/art/ui/fonts/noto_sc.otf")
-	canvas.draw_string(font,Vector2(47,62),"2",HORIZONTAL_ALIGNMENT_LEFT,-1,21,Color.WHITE)
-	canvas.draw_string(font,Vector2(84,59),"南京东路   East Nanjing Road",HORIZONTAL_ALIGNMENT_LEFT,-1,13,Color.WHITE)
+	canvas.paint_string(font,Vector2(47,62),"2",HORIZONTAL_ALIGNMENT_LEFT,-1,21,Color.WHITE)
+	canvas.paint_string(font,Vector2(84,59),"南京东路   East Nanjing Road",HORIZONTAL_ALIGNMENT_LEFT,-1,13,Color.WHITE)
 	for x in range(0,640,32):
-		canvas.draw_rect(Rect2(x,285,31,3),Color("#82909f"))
+		canvas.paint_rect(Rect2(x,285,31,3),Color("#82909f"))
 		if x%96==0:
-			canvas.draw_rect(Rect2(x,337,40,2),Color("#ba9360"))
+			canvas.paint_rect(Rect2(x,337,40,2),Color("#ba9360"))
 	for i in 115:
 		var x := [120,330,468,586][i%4] as int
-		canvas.draw_rect(Rect2(x+i*13%39,195+i*29%159,4+i%17,1),Color("#ffb77143") if i%4 else Color("#8fec9543"))
+		canvas.paint_rect(Rect2(x+i*13%39,195+i*29%159,4+i%17,1),Color("#ffb77143") if i%4 else Color("#8fec9543"))
 
 static func cab(canvas: Node2D, seconds: float) -> void:
 	var x := roundf(lerpf(-170,367,smoothstep(1.65,4.1,seconds)))

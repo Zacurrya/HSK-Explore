@@ -1,0 +1,26 @@
+extends SceneTree
+## Headless, deterministic layout baker. Run through generate_world_layouts.gd.
+const Art := preload("res://scripts/airport/terminal_art.gd")
+
+func _initialize() -> void:
+	call_deferred("_bake")
+
+func _bake() -> void:
+	var path: String = Art.LAYOUT_DIR
+	var error := DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(path))
+	if error != OK:
+		push_error("Could not create layout directory: "+error_string(error))
+		quit(1)
+		return
+	var art := Art.new()
+	var jobs := art.layout_jobs()
+	var failures := 0
+	for key in jobs:
+		var painter: Callable = jobs[key]
+		error = art.bake_chunk(key,painter,path)
+		if error != OK:
+			failures += 1
+			push_error("Failed to bake "+key+": "+error_string(error))
+	art.free()
+	print("World layout bake finished: ",jobs.size()," jobs; ",failures," failed.")
+	quit(0 if failures == 0 else 1)

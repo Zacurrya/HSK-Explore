@@ -24,6 +24,13 @@ func _blocked(at: Vector2) -> bool:
 	return false
 
 func paint(a) -> void:
+	a.layout_chunk("convenience_store_shell",shell.bind(a))
+	if clerk==null:
+		clerk = Traveller.sheet(3,[2,1,0,0,0,1,0],preload("res://assets/art/characters/store_uniform.png"))
+	a._piece(Rect2(292,121,38,57),Rect2(0,0,64,96),clerk)
+	a.layout_chunk("convenience_store_fixtures",fixtures.bind(a))
+
+func shell(a) -> void:
 	var tiles = a.DayArt
 	for x in range(0,640,128):
 		tiles.place(a,SHEET,2,0,4,3,x,64)
@@ -33,15 +40,16 @@ func paint(a) -> void:
 	tiles.place(a,SHEET,6,0,4,3,66,142)
 	tiles.place(a,SHEET,10,0,4,3,451,110)
 	tiles.place(a,SHEET,8,3,3,3,268,289)
-	if clerk==null:
-		clerk = Traveller.sheet(3,[2,1,0,0,0,1,0],preload("res://assets/art/characters/store_uniform.png"))
-	a._piece(Rect2(292,121,38,57),Rect2(0,0,64,96),clerk)
+
+func fixtures(a) -> void:
+	var tiles = a.DayArt
 	for x in [208,310]:
 		tiles.place(a,SHEET,0,3,4,2,x,139)
 	tiles.place(a,SHEET,4,3,3,3,251,195)
 	a._sign(263,65,"7-ELEVEN",13)
 	a._sign(96,124,"BAKERY")
 	a._sign(480,94,"COLD DRINKS")
+
 
 func foreground(a) -> void:
 	if a.feet.y<283:

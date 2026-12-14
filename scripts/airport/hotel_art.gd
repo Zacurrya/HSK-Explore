@@ -9,7 +9,7 @@ func tile(a,u:int,v:int,w:int,h:int,x:int,y:int) -> void:
 	a._piece(Rect2(x,y,w*32,h*32),Rect2(u*32,v*32,w*32,h*32),SHEET)
 
 func shell(a,width:int,base:int) -> void:
-	a.draw_rect(Rect2(0,0,width,360),Color("#191725"))
+	a.paint_rect(Rect2(0,0,width,360),Color("#191725"))
 	for x in range(0,width,128):
 		tile(a,0,0,4,4,x,base-128)
 		for y in range(base,360,64):
@@ -17,7 +17,7 @@ func shell(a,width:int,base:int) -> void:
 
 func lift(a,x:int,y:int,floor_number:String) -> void:
 	tile(a,8,0,3,4,x,y-128)
-	a.draw_string(a.TEXT,Vector2(x+35,y-93),floor_number,HORIZONTAL_ALIGNMENT_CENTER,26,9,a.GOLD)
+	a.paint_string(a.TEXT,Vector2(x+35,y-93),floor_number,HORIZONTAL_ALIGNMENT_CENTER,26,9,a.GOLD)
 
 func hall(a,breakfast:bool) -> void:
 	shell(a,640,160)
@@ -25,7 +25,7 @@ func hall(a,breakfast:bool) -> void:
 		tile(a,4,0,4,4,x,32)
 	lift(a,8 if breakfast else 502,160,"5F" if breakfast else "1F")
 	tile(a,13,0,6,2,224,28)
-	a.draw_string(a.TEXT,Vector2(240,64),"BREAKFAST" if breakfast else "RECEPTION",HORIZONTAL_ALIGNMENT_CENTER,160,12,a.GOLD)
+	a.paint_string(a.TEXT,Vector2(240,64),"BREAKFAST" if breakfast else "RECEPTION",HORIZONTAL_ALIGNMENT_CENTER,160,12,a.GOLD)
 	for x in [192,320]:
 		for y in [196,260]:
 			tile(a,4,4,4,2,x,y)
@@ -44,49 +44,62 @@ func hall(a,breakfast:bool) -> void:
 		a._sign(295,322,"EXIT")
 
 func corridor(a) -> void:
+	a.layout_chunk("hotel_corridor",corridor_layout.bind(a))
+	if guest==null:
+		guest = Passenger.new(Traveller.sheet(3,[3,2,1,2,3,1,2]),71,PackedVector2Array([Vector2(-32,248),Vector2(1140,248)]),Vector2(214,267))
+	if guest.feet.y<=a.feet.y:
+		guest.paint(a)
+
+
+func corridor_layout(a) -> void:
 	shell(a,1152,192)
 	for x in range(0,1152,128):
 		tile(a,4,4,4,2,x,208)
 		tile(a,4,0,4,4,x,64)
 		if x>=128:
 			tile(a,11,0,2,4,x-32,64)
-			a.draw_string(a.TEXT,Vector2(x-19,97),str(1700+int(x/128)),HORIZONTAL_ALIGNMENT_CENTER,38,10,a.GOLD)
+			a.paint_string(a.TEXT,Vector2(x-19,97),str(1700+int(x/128)),HORIZONTAL_ALIGNMENT_CENTER,38,10,a.GOLD)
 	lift(a,4,192,"17F")
 	for x in [189,573,958]:
 		tile(a,15,4,2,2,x-32,140)
-	if guest==null:
-		guest = Passenger.new(Traveller.sheet(3,[3,2,1,2,3,1,2]),71,PackedVector2Array([Vector2(-32,248),Vector2(1140,248)]),Vector2(214,267))
-	if guest.feet.y<=a.feet.y:
-		guest.paint(a)
 
 func room(a) -> void:
-	a.draw_rect(Rect2(0,0,640,360),Color("#141421"))
-	a.draw_rect(Rect2(120,40,400,272),Color("#462931"))
-	a.draw_rect(Rect2(125,45,390,262),Color("#b87c48"))
-	for x in [128,256,384]:
-		tile(a,0,0,4,4,x,48)
-		for y in [176,240]:
-			tile(a,0,4,4,2,x,y)
-	tile(a,11,0,2,4,128,48)
-	a.draw_string(a.TEXT,Vector2(141,81),"1708",HORIZONTAL_ALIGNMENT_CENTER,38,10,a.GOLD)
+	a.layout_chunk("hotel_room_shell",room_shell.bind(a))
 	var morning:bool = a.day.stage=="wake"
 	var view := preload("res://assets/art/backgrounds/hotel_morning.png") if morning else preload("res://assets/art/backgrounds/hotel_guest.png")
 	var scale := view.get_size()/Vector2(640,360)
 	a._piece(Rect2(203,81,106,71),Rect2(Vector2(108,15)*scale,Vector2(149,126)*scale),view)
-	tile(a,4,6,4,4,192,48)
-	tile(a,10,6,4,2,352,69)
-	tile(a,0,6,4,2,192,120)
+	a.layout_chunk("hotel_room_window_frame",room_window_frame.bind(a))
 	a._piece(Rect2(281,158,22,26),Rect2(48 if a.minibar_open else 0,0,48,56),preload("res://assets/art/props/minibar.png"))
-	tile(a,8,6,2,2,305,124)
-	tile(a,8,6,2,2,451,124)
-	tile(a,4,4,4,2,344,200)
-	a.draw_texture_rect(preload("res://assets/art/props/guest_bed.png"),Rect2(363,146,94,68),false)
+	a.layout_chunk("hotel_room_furniture",room_furniture.bind(a))
 	if not a.picked:
 		a.prop(19,190,265)
 	if a.day.pose=="asleep":
 		var closed:Texture2D = a.traveller.get_meta("blink",a.traveller)
 		a._piece(Rect2(369,137,40,42),Rect2(0,0,64,67),closed)
-		a.draw_rect(Rect2(0,0,640,360),Color("#0c133464"))
+		a.paint_rect(Rect2(0,0,640,360),Color("#0c133464"))
 	elif a.phone_ringing and fmod(a.elapsed,.7)<.4:
 		for side in [-1,1]:
-			a.draw_line(Vector2(208+side*11,140),Vector2(208+side*17,134),a.GOLD,2)
+			a.paint_line(Vector2(208+side*11,140),Vector2(208+side*17,134),a.GOLD,2)
+
+func room_shell(a) -> void:
+	a.paint_rect(Rect2(0,0,640,360),Color("#141421"))
+	a.paint_rect(Rect2(120,40,400,272),Color("#462931"))
+	a.paint_rect(Rect2(125,45,390,262),Color("#b87c48"))
+	for x in [128,256,384]:
+		tile(a,0,0,4,4,x,48)
+		for y in [176,240]:
+			tile(a,0,4,4,2,x,y)
+	tile(a,11,0,2,4,128,48)
+	a.paint_string(a.TEXT,Vector2(141,81),"1708",HORIZONTAL_ALIGNMENT_CENTER,38,10,a.GOLD)
+
+func room_window_frame(a) -> void:
+	tile(a,4,6,4,4,192,48)
+	tile(a,10,6,4,2,352,69)
+	tile(a,0,6,4,2,192,120)
+
+func room_furniture(a) -> void:
+	tile(a,8,6,2,2,305,124)
+	tile(a,8,6,2,2,451,124)
+	tile(a,4,4,4,2,344,200)
+	a.paint_texture_rect(preload("res://assets/art/props/guest_bed.png"),Rect2(363,146,94,68),false)

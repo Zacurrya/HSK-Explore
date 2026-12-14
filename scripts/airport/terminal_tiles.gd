@@ -41,8 +41,13 @@ static func footprint(id: int) -> Vector2:
 	return Vector2(region(id).size)*(.5 if id in DOUBLE else 1.0)
 
 static func paint(canvas: Node2D,id: int, at: Vector2) -> void:
+	if canvas.has_method("capture_airport_tile") and canvas.call("capture_airport_tile",id,at.round()):
+		return
 	var source := region(id)
-	canvas.draw_texture_rect_region(atlas(id),Rect2(at.round(),footprint(id)),source)
+	if canvas.has_method("paint_texture_rect_region"):
+		canvas.call("paint_texture_rect_region",atlas(id),Rect2(at.round(),footprint(id)),source)
+	else:
+		canvas.draw_texture_rect_region(atlas(id),Rect2(at.round(),footprint(id)),source)
 
 static func icon(id: int) -> AtlasTexture:
 	var texture := AtlasTexture.new()

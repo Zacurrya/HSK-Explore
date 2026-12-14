@@ -1,4 +1,4 @@
-extends Node2D
+extends "res://scripts/editor_support/layout_canvas.gd"
 
 const RainyArrival := preload("res://scripts/airport/rainy_arrival.gd")
 const PEOPLE := preload("res://assets/art/characters/pudong_people.png")
@@ -137,14 +137,14 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 func _piece(rect: Rect2, source: Rect2, sheet: Texture2D) -> void:
-	draw_texture_rect_region(sheet, rect, source)
+	paint_texture_rect_region(sheet, rect, source)
 
 func prop(id: int, x: float, y: float) -> void:
 	var size := Tiles.footprint(id)
 	Tiles.paint(self,id,Vector2(x-size.x/2.0,y-size.y))
 
 func person(row: int, col: int, x: float, y: float, width := 36) -> void:
-	draw_rect(Rect2(x-width*0.36,y-3,width*0.72,5), Color("#49284466"))
+	paint_rect(Rect2(x-width*0.36,y-3,width*0.72,5), Color("#49284466"))
 	_piece(Rect2(x-width/2, y-width*1.5, width, width*1.5), Rect2(col*128,row*192,128,192), PEOPLE)
 
 func _draw() -> void:
@@ -155,18 +155,18 @@ func _draw() -> void:
 		_descent()
 		return
 	if desk:
-		draw_texture(preload("res://assets/art/backgrounds/immigration_desk.png"),Vector2.ZERO)
+		paint_texture(preload("res://assets/art/backgrounds/immigration_desk.png"),Vector2.ZERO)
 		return
 	if taxi_ride:
 		RainyArrival.taxi(self,elapsed,residential)
 		return
 	if room.is_empty():
-		draw_texture_rect(WINDOW, Rect2(0,0,640,360), false)
+		paint_texture_rect(WINDOW, Rect2(0,0,640,360), false)
 		return
 	if ride >= 0:
 		_train()
 		return
-	draw_rect(Rect2(0,0,640,360),NIGHT)
+	paint_rect(Rect2(0,0,640,360),NIGHT)
 	var offset := scroll()
 	if room=="link_walk":
 		for i in range(int(offset/640),mini(3,ceili((offset+640)/640))):
@@ -210,11 +210,11 @@ func _draw() -> void:
 		elif room=="maglev_cabin":
 			_cabin()
 		elif room=="S09-curb":
-			RainyArrival.station(self)
+			layout_chunk("nanjing_road_exit",RainyArrival.station.bind(self))
 		elif room=="S09-night-street":
 			for i in range(3):
 				draw_set_transform(Vector2(i*640-offset,-vertical_scroll()))
-				RainyArrival.courtyard(self,i==0,i)
+				layout_chunk("night_street_"+str(i),RainyArrival.courtyard.bind(self,i==0,i))
 				RainyArrival.trees(self,feet.y,false,i)
 			draw_set_transform(Vector2(-offset,-vertical_scroll()))
 
@@ -223,10 +223,10 @@ func _draw() -> void:
 			for local in neighbours:
 				if night_price_guest and local.x==1036:
 					continue
-				draw_rect(Rect2(local.x-14,local.y-3,28,5),Color("#10182c88"))
+				paint_rect(Rect2(local.x-14,local.y-3,28,5),Color("#10182c88"))
 				_piece(Rect2(local.x-20,local.y-60,40,60),Rect2(0,0,64,96),Traveller.idle(traffic.skins[int(local.skin)],elapsed+local.skin*1.2))
 		elif room=="S09-hotel":
-			RainyArrival.courtyard(self)
+			layout_chunk("hotel_exterior",RainyArrival.courtyard.bind(self,true,0))
 			RainyArrival.trees(self,feet.y,false)
 		else:
 			_terminal(room)
@@ -234,7 +234,7 @@ func _draw() -> void:
 	# Continuous customs guidance in world coordinates, across the arrivals seam.
 	if airport() and room not in ["S03","S05"]:
 		for x in range(zone("customs")*640+24,zone("S07")*640+640,40):
-			draw_rect(Rect2(x,267,29,3),Color("#76d8ae"))
+			paint_rect(Rect2(x,267,29,3),Color("#76d8ae"))
 	if room=="maglev_cabin":
 		return
 	var in_hall := room=="S02-water" and offset>=640
@@ -254,13 +254,13 @@ func _draw() -> void:
 		if not boss_skins.has(boss.name):
 			boss_skins[boss.name] = Traveller.sheet(3,boss.look)
 		var at := Vector2(boss.at[0],boss.at[1])
-		draw_rect(Rect2(at.x-15,at.y-3,30,5),Color("#10182c88"))
+		paint_rect(Rect2(at.x-15,at.y-3,30,5),Color("#10182c88"))
 		_piece(Rect2(at.x-21,at.y-63,42,63),Rect2(0,0,64,96),Traveller.idle(boss_skins[boss.name],elapsed))
 	var ground := feet.round()
 	if room=="day_street":
 		var zoom := street_scale(ground.y)
 		draw_set_transform(ground*(1.0-zoom),0,Vector2.ONE*zoom)
-	draw_rect(Rect2(ground.x-13,ground.y-3,26,5),Color("#39283969"))
+	paint_rect(Rect2(ground.x-13,ground.y-3,26,5),Color("#39283969"))
 	if room in ["S09-night-street","day_cycle"] and mounted_bike>=0:
 		_draw_bike(ground,mounted_bike,face)
 	if traveller:
@@ -277,9 +277,9 @@ func _draw() -> void:
 		_piece(Rect2(visitor-Vector2(20,60),Vector2(40,60)),Rect2(0,0,64,96),Traveller.idle(recall_skin,elapsed))
 	if phone_buzz_until>elapsed:
 		var pocket := ground + Vector2(15+roundf(sin(elapsed*44)*4),-22)
-		draw_texture_rect(preload("res://assets/art/ui/phone_icon.png"),Rect2(pocket,Vector2(16,16)),false)
+		paint_texture_rect(preload("res://assets/art/ui/phone_icon.png"),Rect2(pocket,Vector2(16,16)),false)
 		for mark in [-1,1]:
-			draw_line(pocket+Vector2(8+mark*11,2),pocket+Vector2(8+mark*14,-2),GOLD,1)
+			paint_line(pocket+Vector2(8+mark*11,2),pocket+Vector2(8+mark*14,-2),GOLD,1)
 	if room=="hotel_corridor" and hotel.guest.feet.y>feet.y:
 		hotel.guest.paint(self)
 	if room=="day_express":
@@ -309,8 +309,8 @@ func _draw() -> void:
 	if show_prompts and not boss.is_empty():
 		var badge := Vector2(boss.at[0],boss.at[1]-71)
 		_bubble(badge,"orange",true)
-		draw_rect(Rect2(badge.x-17,badge.y-24,34,13),NIGHT)
-		draw_string(TEXT,badge+Vector2(-24,-14),"BOSS",HORIZONTAL_ALIGNMENT_CENTER,48,10,GOLD)
+		paint_rect(Rect2(badge.x-17,badge.y-24,34,13),NIGHT)
+		paint_string(TEXT,badge+Vector2(-24,-14),"BOSS",HORIZONTAL_ALIGNMENT_CENTER,48,10,GOLD)
 	elif marker > 0 and absf(marker-feet.x) < 470:
 		var point := Vector2(marker,marker_y-58)
 		if room=="day_suzhou_market":
@@ -374,6 +374,9 @@ static func draw_bubble(canvas: CanvasItem, at: Vector2, kind: String, active :=
 		canvas.draw_rect(Rect2(point+Vector2(i-1,-1),Vector2(2,2)),NIGHT)
 
 func _floor() -> void:
+	layout_chunk("airport_floor",_floor_paint)
+
+func _floor_paint() -> void:
 	for x in 20:
 		for y in range(4,12):
 			var tile := 3 if y==9 else (2 if y==4 else (1 if (x+y)%4==0 else 0))
@@ -383,14 +386,14 @@ func _bay(index: int) -> void:
 	_piece(Rect2(0,0,640,160),Rect2(0,index*160,640,160),BAYS)
 
 func _portal(x: int, label: String) -> void:
-	draw_texture(PORTAL,Vector2(x-64,0))
-	draw_string(TEXT,Vector2(x-54,50),label,HORIZONTAL_ALIGNMENT_CENTER,108,11,GOLD)
+	paint_texture(PORTAL,Vector2(x-64,0))
+	paint_string(TEXT,Vector2(x-54,50),label,HORIZONTAL_ALIGNMENT_CENTER,108,11,GOLD)
 
 func _apron(moving: bool) -> void:
-	draw_texture_rect(preload("res://assets/art/backgrounds/apron_evening.png"),Rect2(0,0,640,160),false)
+	paint_texture_rect(preload("res://assets/art/backgrounds/apron_evening.png"),Rect2(0,0,640,160),false)
 	# Same 640-pixel skyline strip behind each window bay, in world space.
-	draw_texture_rect(preload("res://assets/art/backgrounds/airport_skyline.png"),Rect2(0,29,640,72),false)
-	draw_texture_rect(preload("res://assets/art/backgrounds/apron_towers.png"),Rect2(0,0,640,160),false)
+	paint_texture_rect(preload("res://assets/art/backgrounds/airport_skyline.png"),Rect2(0,29,640,72),false)
+	paint_texture_rect(preload("res://assets/art/backgrounds/apron_towers.png"),Rect2(0,0,640,160),false)
 	var x := roundf(fposmod(elapsed*34,802))-158 if moving else 84.0
 	var jet := preload("res://assets/art/vehicles/apron_jet.png")
 	# Clip passing aircraft to the window, including at the room seams.
@@ -398,8 +401,8 @@ func _apron(moving: bool) -> void:
 	var width := minf(152-left,640-x-left)
 	if width>0:
 		_piece(Rect2(x+left,75,width,63),Rect2(left*2,0,width*2,126),jet)
-	draw_texture_rect(preload("res://assets/art/backgrounds/apron_lights.png"),Rect2(0,0,640,160),false)
-	draw_texture_rect(preload("res://assets/art/backgrounds/apron_frame.png"),Rect2(0,0,640,160),false)
+	paint_texture_rect(preload("res://assets/art/backgrounds/apron_lights.png"),Rect2(0,0,640,160),false)
+	paint_texture_rect(preload("res://assets/art/backgrounds/apron_frame.png"),Rect2(0,0,640,160),false)
 
 func _gate_attendant() -> void:
 	var at := attendant_feet.round()
@@ -408,7 +411,7 @@ func _gate_attendant() -> void:
 		return
 	# The attendant faces down the aisle. Alternate the two shoes under her skirt.
 	var stride := roundf(sin(elapsed*16)*2)
-	draw_rect(Rect2(at.x-13,at.y-3,26,5),Color("#49284466"))
+	paint_rect(Rect2(at.x-13,at.y-3,26,5),Color("#49284466"))
 	_piece(Rect2(at.x-18,at.y-54-absf(stride)*.5,36,44),Rect2(128,576,128,156),PEOPLE)
 	for leg in 2:
 		var lift := maxf(0,stride if leg==0 else -stride)
@@ -418,15 +421,27 @@ func _terminal(section: String) -> void:
 	var metro := section in ["S09-metro","S09-exit"]
 	if section in ["S02","corridor"]:
 		_apron(section=="corridor")
-		if section=="corridor":
-			_sign(50,41,"到达  /  ARRIVALS    →")
-			_sign(394,41,"边防检查  /  IMMIGRATION    →")
-			return
-	else:
-		_bay({"customs":1,"S02-water":4,"S03":1,"S05":2,"S07":3}.get(section,5))
+	elif metro:
+		_bay(5)
+		LineTwo.paint(self,Vector2(208,31),LineTwo.END if section=="S09-exit" else LineTwo.START)
+	elif section=="S05":
+		_bay(2)
+		_baggage_hall()
+		return
+	layout_chunk("terminal_"+section.to_lower().replace("-","_"),_terminal_fixtures.bind(section))
+	if section=="S02":
+		_gate_attendant()
+
+func _terminal_fixtures(section: String) -> void:
+	var metro := section in ["S09-metro","S09-exit"]
+	if section=="corridor":
+		_sign(50,41,"到达  /  ARRIVALS    →")
+		_sign(394,41,"边防检查  /  IMMIGRATION    →")
+		return
+	if section not in ["S02","S09-metro","S09-exit"]:
+		_bay({"customs":1,"S02-water":4,"S03":1,"S07":3}.get(section,5))
 	if metro:
 		var exiting := section=="S09-exit"
-		LineTwo.paint(self,Vector2(208,31),LineTwo.END if exiting else LineTwo.START)
 		prop(9,120,183)
 		prop(20,37,181)
 		prop(13,264,201)
@@ -446,11 +461,10 @@ func _terminal(section: String) -> void:
 			_coffee_machine(Vector2(427,183))
 			person(1,2,393,204)
 			person(3,3,447,199,30)
-			_gate_attendant()
 
 		"S02-water":
 			prop(10,519,190)
-			draw_texture_rect(preload("res://assets/art/props/restrooms.png"),Rect2(538,75,96,112),false)
+			paint_texture_rect(preload("res://assets/art/props/restrooms.png"),Rect2(538,75,96,112),false)
 			prop(9,354,166)
 			prop(22,183,109)
 			_sign(437,39,"边防检查  /  IMMIGRATION  →")
@@ -463,8 +477,8 @@ func _terminal(section: String) -> void:
 			prop(20,210,179)
 			for x in [275,348,416,535]:
 				prop(23,x,204)
-			draw_rect(Rect2(275,182,73,2),Color("#977089"))
-			draw_rect(Rect2(418,182,116,2),Color("#977089"))
+			paint_rect(Rect2(275,182,73,2),Color("#977089"))
+			paint_rect(Rect2(418,182,116,2),Color("#977089"))
 			person(3,2,330,212)
 			prop(18,351,212)
 			prop(9,578,209)
@@ -478,8 +492,6 @@ func _terminal(section: String) -> void:
 			person(3,0,394,188)
 			_customs_counter(Vector2(394,188))
 			prop(20,588,188)
-		"S05":
-			_baggage_hall()
 		_:
 			_sign(224,45,"磁浮  /  MAGLEV")
 			prop(9,121,181)
@@ -494,16 +506,9 @@ func _terminal(section: String) -> void:
 
 # Existing raster carousel and luggage art, repeated in a walkable six-belt hall.
 func _baggage_hall() -> void:
-	for y in range(0,736,32):
-		for x in range(0,640,32):
-			Tiles.paint(self,0,Vector2(x,y))
-	draw_rect(Rect2(0,0,640,35),NIGHT)
-	_sign(18,8,"行李提取 / BAGGAGE RECLAIM")
-	_sign(400,8,"航班 / FLIGHT     转盘 / BELT")
+	layout_chunk("baggage_claim",_baggage_layout)
 	for i in range(6):
 		var center := Vector2(160+320*(i%2),105+180*int(i/2))
-		draw_texture_rect(Tiles.CAROUSEL,Rect2(center-Vector2(126,42),Vector2(252,84)),false)
-		_sign(int(center.x)-28,int(center.y)-65,"BELT "+str(i+1))
 		for j in range(3):
 			if i==2 and j==2 and picked:
 				continue
@@ -514,22 +519,38 @@ func _baggage_hall() -> void:
 			person(3,2,center.x-95,center.y+68)
 		if i==3:
 			person(2,0,center.x-95,center.y+68)
-	_sign(25,603,"问讯处 / INFORMATION  ←")
-	_sign(369,5,"←  海关 / CUSTOMS")
-	_piece(Rect2(272,0,96,40),Rect2(0,0,96,40),preload("res://assets/art/props/customs_exit.png"))
-	_sign(224,655,"NEW YORK   •   BELT 3")
 	for item in encounters:
 		if item.section=="S05":
 			person(1,0,item.x,item.y)
 
+
+func _baggage_layout() -> void:
+	for y in range(0,736,32):
+		for x in range(0,640,32):
+			Tiles.paint(self,0,Vector2(x,y))
+	paint_rect(Rect2(0,0,640,35),NIGHT)
+	_sign(18,8,"行李提取 / BAGGAGE RECLAIM")
+	_sign(400,8,"航班 / FLIGHT     转盘 / BELT")
+	for i in range(6):
+		var center := Vector2(160+320*(i%2),105+180*int(i/2))
+		paint_texture_rect(Tiles.CAROUSEL,Rect2(center-Vector2(126,42),Vector2(252,84)),false)
+		_sign(int(center.x)-28,int(center.y)-65,"BELT "+str(i+1))
+	_sign(25,603,"问讯处 / INFORMATION  ←")
+	_sign(369,5,"←  海关 / CUSTOMS")
+	_piece(Rect2(272,0,96,40),Rect2(0,0,96,40),preload("res://assets/art/props/customs_exit.png"))
+	_sign(224,655,"NEW YORK   •   BELT 3")
+
 func _sign(x: int,y: int,message: String, size := 10) -> void:
 	var font := TEXT
 	var width := font.get_string_size(message,HORIZONTAL_ALIGNMENT_LEFT,-1,size).x+18
-	draw_rect(Rect2(x,y,width,19),Color("#18243d"))
-	draw_rect(Rect2(x,y,width,1),Color("#74859b"))
-	draw_string(font,Vector2(x+9,y+13),message,HORIZONTAL_ALIGNMENT_LEFT,-1,size,GOLD)
+	paint_rect(Rect2(x,y,width,19),Color("#18243d"))
+	paint_rect(Rect2(x,y,width,1),Color("#74859b"))
+	paint_string(font,Vector2(x+9,y+13),message,HORIZONTAL_ALIGNMENT_LEFT,-1,size,GOLD)
 
 func _terminal_link() -> void:
+	layout_chunk("maglev_link",_terminal_link_paint)
+
+func _terminal_link_paint() -> void:
 	_bay(4)
 	_portal(546,"2F  /  PLATFORM")
 	_sign(34,49,"1号航站楼  /  TERMINAL 1")
@@ -538,25 +559,28 @@ func _terminal_link() -> void:
 	prop(20,425,174)
 
 func _platform() -> void:
-	draw_rect(Rect2(0,0,640,193),NIGHT)
+	layout_chunk("maglev_platform",_platform_paint)
+
+func _platform_paint() -> void:
+	paint_rect(Rect2(0,0,640,193),NIGHT)
 	for x in range(0,640,128):
-		draw_rect(Rect2(x+6,7,116,8),Color("#354564"))
-		draw_rect(Rect2(x+12,9,104,3),Color("#c9ddee"))
+		paint_rect(Rect2(x+6,7,116,8),Color("#354564"))
+		paint_rect(Rect2(x+12,9,104,3),Color("#c9ddee"))
 	for x in range(0,640,32):
 		Tiles.paint(self,7,Vector2(x,38))
-	draw_texture(preload("res://assets/art/vehicles/maglev_platform.png"),Vector2(56,76))
+	paint_texture(preload("res://assets/art/vehicles/maglev_platform.png"),Vector2(56,76))
 	for index in CARRIAGE_DOORS.size():
 		var x: int = CARRIAGE_DOORS[index]
 		_sign(x-16,48,["一","二","三"][index],14)
 	_sign(18,44,"2F  /  LONGYANG ROAD")
-	draw_rect(Rect2(0,194,640,4),GOLD)
+	paint_rect(Rect2(0,194,640,4),GOLD)
 	for x in range(0,640,32):
-		draw_rect(Rect2(x,194,2,3),Color("#6b5363"))
+		paint_rect(Rect2(x,194,2,3),Color("#6b5363"))
 
 	person(3,1,170,211)
 
 func _cabin() -> void:
-	draw_texture(preload("res://assets/art/backgrounds/maglev_interior.png"),Vector2.ZERO)
+	paint_texture(preload("res://assets/art/backgrounds/maglev_interior.png"),Vector2.ZERO)
 	# All windows look onto the same moving strip. Keep the trim fixed.
 	for x in [17,177,337,497]:
 		var start: int = (x+int(elapsed*135)) % 640
@@ -585,12 +609,12 @@ func _cabin() -> void:
 		var y := 204+roundf(sin(approach*TAU*6)*1.5)
 		var stride := int((elapsed-service_start)*10)%4 if approach<1 else 0
 		_piece(Rect2(x-20,y-60,40,60),Rect2(64,96*stride,64,96),waiter)
-		draw_texture(preload("res://assets/art/props/refreshments.png"),Vector2(x-40,y-33))
+		paint_texture(preload("res://assets/art/props/refreshments.png"),Vector2(x-40,y-33))
 		if awkward>=0:
 			var beat := elapsed-awkward
-			draw_texture(preload("res://assets/art/props/awkward.png"),Vector2(262,77))
+			paint_texture(preload("res://assets/art/props/awkward.png"),Vector2(262,77))
 			for i in mini(3,1+int(beat*2.4)):
-				draw_rect(Rect2(272+i*6,84,3,3),NIGHT)
+				paint_rect(Rect2(272+i*6,84,3,3),NIGHT)
 		elif whispering:
 			_bubble(Vector2(369,91),"white",true)
 		elif approach==1:
@@ -600,7 +624,7 @@ func _seated(x: int,row: int,col: int) -> void:
 	var small := row==3 and col==3
 	var size := Vector2(32,31) if small else Vector2(38,42)
 	var at := Vector2(x-size.x/2,142-size.y)
-	draw_texture(preload("res://assets/art/characters/seated_legs.png"),Vector2(x-4,138))
+	paint_texture(preload("res://assets/art/characters/seated_legs.png"),Vector2(x-4,138))
 	var index := (4 if small else 3) if row==3 else row
 	var sheet := traveller if row<0 else cabin_sheets[index]
 	var direction := 3 if row==3 else col
@@ -621,46 +645,29 @@ func _train() -> void:
 	# Use the platform livery at half scale, with a cab at either end.
 	var shift := roundf(-635*(1-smoothstep(0,1.35,ride)) + 635*smoothstep(4.6,5.9,ride))
 	var coach := preload("res://assets/art/vehicles/maglev_platform.png")
-	draw_texture_rect(coach,Rect2(28+shift,185,292,58),false)
-	draw_texture_rect(coach,Rect2(320+shift,185,-292,58),false)
+	paint_texture_rect(coach,Rect2(28+shift,185,292,58),false)
+	paint_texture_rect(coach,Rect2(320+shift,185,-292,58),false)
 	for i in range(12):
 		var speed := 70 + 55*(i%6)
 		var x := fposmod(i*129-ride*speed*speed/40,900)-170
 		var y := 273+i*3 if i%2 else 148+i*2
-		draw_rect(Rect2(x,y,32+speed/3,2),Color("#b6dfff70"))
+		paint_rect(Rect2(x,y,32+speed/3,2),Color("#b6dfff70"))
 	for i in range(2):
-		draw_rect(Rect2(fposmod(ride*-1100+i*650,1300)-45,0,23,360),Color("#101630bf"))
-	draw_rect(Rect2(16,19,111,32),Color("#101630cf"))
-	draw_string(TEXT,Vector2(27,41),"%03d km/h" % int(300*smoothstep(0,4,ride)),HORIZONTAL_ALIGNMENT_LEFT,-1,17)
+		paint_rect(Rect2(fposmod(ride*-1100+i*650,1300)-45,0,23,360),Color("#101630bf"))
+	paint_rect(Rect2(16,19,111,32),Color("#101630cf"))
+	paint_string(TEXT,Vector2(27,41),"%03d km/h" % int(300*smoothstep(0,4,ride)),HORIZONTAL_ALIGNMENT_LEFT,-1,17)
 
 var hotel := preload("res://scripts/airport/hotel_art.gd").new()
 var minibar_open := false
 
 func _lobby() -> void:
-	hotel.hall(self,false)
+	layout_chunk("hotel_reception",hotel.hall.bind(self,false))
 
 func _guest_room() -> void:
 	hotel.room(self)
 
 func _immigration() -> void:
-	for x in 20:
-		for y in range(4,20):
-			Tiles.paint(self,(x+y)%2,Vector2(x*32,y*32))
-	_bay(1)
-	_portal(264,"出口 / EXIT")
-	for x in [176,458]:
-		person(3,0,x,154)
-		prop(11,x,182)
-		draw_rect(Rect2(x-40,251,80,4),GOLD)
-	_sign(76,46,"外国人  /  Foreigners")
-	_sign(362,46,"中国公民  /  Chinese citizens")
-	_sign(74,408,"外国人  /  Foreigners   ↑")
-	_sign(382,539,"中国人  /  Zhōngguó rén   ↑")
-	for x in [121,227,354,424,493,564]:
-		var last := 388 if x<300 else 519
-		draw_rect(Rect2(x-2,208,4,last-208),Color("#ba6060"))
-		for y in range(223,last+22,48):
-			prop(23,x,y)
+	layout_chunk("immigration",_immigration_layout)
 	for j in 8:
 		for i in 3:
 			if j==7 and i==2:
@@ -669,7 +676,7 @@ func _immigration() -> void:
 			var outfit := traffic.immigration_guests[j*3+i]
 			if (j*3+i)%4==1:
 				prop(19,at.x+17,at.y-1)
-			draw_rect(Rect2(at.x-12,at.y-3,24,5),Color("#49284466"))
+			paint_rect(Rect2(at.x-12,at.y-3,24,5),Color("#49284466"))
 			_piece(Rect2(at.x-17,at.y-51,34,51),Rect2(128,0,64,96),outfit)
 	if traffic.queue_progress<1:
 		var progress := traffic.queue_progress
@@ -677,8 +684,29 @@ func _immigration() -> void:
 		var at := Vector2(176+85*progress,221-44*progress).round()
 		_piece(Rect2(at-Vector2(18,54),Vector2(36,54)),Rect2(192,step*96,64,96),traffic.immigration_guests.back())
 
+
+func _immigration_layout() -> void:
+	for x in 20:
+		for y in range(4,20):
+			Tiles.paint(self,(x+y)%2,Vector2(x*32,y*32))
+	_bay(1)
+	_portal(264,"出口 / EXIT")
+	for x in [176,458]:
+		person(3,0,x,154)
+		prop(11,x,182)
+		paint_rect(Rect2(x-40,251,80,4),GOLD)
+	_sign(76,46,"外国人  /  Foreigners")
+	_sign(362,46,"中国公民  /  Chinese citizens")
+	_sign(74,408,"外国人  /  Foreigners   ↑")
+	_sign(382,539,"中国人  /  Zhōngguó rén   ↑")
+	for x in [121,227,354,424,493,564]:
+		var last := 388 if x<300 else 519
+		paint_rect(Rect2(x-2,208,4,last-208),Color("#ba6060"))
+		for y in range(223,last+22,48):
+			prop(23,x,y)
+
 func _descent() -> void:
-	draw_texture(preload("res://assets/art/backgrounds/baggage_level.png"),Vector2.ZERO)
+	paint_texture(preload("res://assets/art/backgrounds/baggage_level.png"),Vector2.ZERO)
 	_sign(9,4,"IMMIGRATION")
 	_sign(487,143,"BAGGAGE CLAIM  →")
 	for xx in [0,128]:
@@ -692,27 +720,27 @@ func _descent() -> void:
 	_piece(Rect2(x-20,y-60,40,60),Rect2(64 if face==1 else 192,phase*96,64,96),traveller)
 	DayArt.place(self,DayArt.TERMINAL,4,15,4,2,0,84)
 	DayArt.place(self,DayArt.TERMINAL,4,15,4,2,512,235)
-	draw_texture(preload("res://assets/art/props/descent.png"),Vector2.ZERO)
+	paint_texture(preload("res://assets/art/props/descent.png"),Vector2.ZERO)
 
 func _ticket() -> void:
 	# The player looks through the platform screen doors, then lowers their gaze.
 	_floor()
-	draw_rect(Rect2(0,0,640,215),NIGHT)
+	paint_rect(Rect2(0,0,640,215),NIGHT)
 	_piece(Rect2(0,0,640,77),Rect2(0,0,640,77),BAYS)
 	var y := roundf(74-48*ticket_lift)
-	draw_texture_rect(preload("res://assets/art/vehicles/maglev_platform.png"),Rect2(10,y,876,174),false)
-	draw_rect(Rect2(0,y+173,640,7),GOLD)
+	paint_texture_rect(preload("res://assets/art/vehicles/maglev_platform.png"),Rect2(10,y,876,174),false)
+	paint_rect(Rect2(0,y+173,640,7),GOLD)
 	for x in [0,188,449,628]:
-		draw_rect(Rect2(x,0,12,y+176),NIGHT)
-		draw_rect(Rect2(x+2,0,2,y+176),Color("#899cbb"))
+		paint_rect(Rect2(x,0,12,y+176),NIGHT)
+		paint_rect(Rect2(x+2,0,2,y+176),Color("#899cbb"))
 	_sign(227,7,"磁浮  /  LONGYANG ROAD")
 	if ticket_lift>0:
 		var top := roundf(374-ticket_lift*261)
-		draw_texture(preload("res://assets/art/props/maglev_ticket.png"),Vector2(192,top))
-		draw_string(TEXT,Vector2(204,top+19),"MAGLEV     /     SINGLE TRIP",HORIZONTAL_ALIGNMENT_LEFT,-1,11,Color.WHITE)
-		draw_string(TEXT,Vector2(205,top+47),"浦东机场  →  龙阳路",HORIZONTAL_ALIGNMENT_LEFT,-1,14,NIGHT)
-		draw_string(TEXT,Vector2(205,top+66),"PVG  →  LONGYANG ROAD",HORIZONTAL_ALIGNMENT_LEFT,-1,11,NIGHT)
-		draw_string(TEXT,Vector2(371,top+57),"二号车厢",HORIZONTAL_ALIGNMENT_CENTER,72,16,NIGHT)
+		paint_texture(preload("res://assets/art/props/maglev_ticket.png"),Vector2(192,top))
+		paint_string(TEXT,Vector2(204,top+19),"MAGLEV     /     SINGLE TRIP",HORIZONTAL_ALIGNMENT_LEFT,-1,11,Color.WHITE)
+		paint_string(TEXT,Vector2(205,top+47),"浦东机场  →  龙阳路",HORIZONTAL_ALIGNMENT_LEFT,-1,14,NIGHT)
+		paint_string(TEXT,Vector2(205,top+66),"PVG  →  LONGYANG ROAD",HORIZONTAL_ALIGNMENT_LEFT,-1,11,NIGHT)
+		paint_string(TEXT,Vector2(371,top+57),"二号车厢",HORIZONTAL_ALIGNMENT_CENTER,72,16,NIGHT)
 
 
 # Reuse native floor tiles and existing raster fixtures for the shop prototype.
@@ -728,23 +756,23 @@ func _hotel_corridor() -> void:
 func _customs_counter(at: Vector2) -> void:
 	var x := at.x-43
 	var y := at.y-9
-	draw_rect(Rect2(x-2,y+25,90,7),Color("#19233880"))
-	draw_rect(Rect2(x,y,86,29),Color("#202b40"))
-	draw_rect(Rect2(x+3,y+4,80,22),Color("#465b73"))
-	draw_rect(Rect2(x+6,y+7,74,16),Color("#35465e"))
-	draw_rect(Rect2(x+6,y+7,74,2),Color("#62778d"))
-	draw_rect(Rect2(x+3,y+25,80,3),Color("#263449"))
-	draw_rect(Rect2(x-3,y-8,92,12),Color("#202b40"))
-	draw_rect(Rect2(x-1,y-6,88,7),Color("#839bad"))
-	draw_rect(Rect2(x-1,y+1,88,3),Color("#526b82"))
+	paint_rect(Rect2(x-2,y+25,90,7),Color("#19233880"))
+	paint_rect(Rect2(x,y,86,29),Color("#202b40"))
+	paint_rect(Rect2(x+3,y+4,80,22),Color("#465b73"))
+	paint_rect(Rect2(x+6,y+7,74,16),Color("#35465e"))
+	paint_rect(Rect2(x+6,y+7,74,2),Color("#62778d"))
+	paint_rect(Rect2(x+3,y+25,80,3),Color("#263449"))
+	paint_rect(Rect2(x-3,y-8,92,12),Color("#202b40"))
+	paint_rect(Rect2(x-1,y-6,88,7),Color("#839bad"))
+	paint_rect(Rect2(x-1,y+1,88,3),Color("#526b82"))
 	# Small document terminal on the countertop, leaving the service area clear.
-	draw_rect(Rect2(x+63,y-15,15,10),Color("#202b40"))
-	draw_rect(Rect2(x+65,y-13,11,6),Color("#57798c"))
-	draw_rect(Rect2(x+68,y-5,5,2),Color("#202b40"))
+	paint_rect(Rect2(x+63,y-15,15,10),Color("#202b40"))
+	paint_rect(Rect2(x+65,y-13,11,6),Color("#57798c"))
+	paint_rect(Rect2(x+68,y-5,5,2),Color("#202b40"))
 
 
 func _coffee_machine(at: Vector2) -> void:
-	draw_texture(preload("res://assets/art/props/airport_coffee.png"),at-Vector2(32,92))
+	paint_texture(preload("res://assets/art/props/airport_coffee.png"),at-Vector2(32,92))
 
 var bike_positions: Array[Vector2] = [Vector2(440,300),Vector2(510,300),Vector2(1620,300)]
 var mounted_bike := -1
@@ -776,8 +804,8 @@ func _concourse(area: int) -> void:
 	match area:
 		0:
 			DayArt.place(self,DayArt.TERMINAL,4,17,8,2,192,61)
-			draw_string(TEXT,Vector2(212,84),"欢迎来到上海",HORIZONTAL_ALIGNMENT_CENTER,216,15,GOLD)
-			draw_string(TEXT,Vector2(212,100),"WELCOME TO SHANGHAI",HORIZONTAL_ALIGNMENT_CENTER,216,12,Color.WHITE)
+			paint_string(TEXT,Vector2(212,84),"欢迎来到上海",HORIZONTAL_ALIGNMENT_CENTER,216,15,GOLD)
+			paint_string(TEXT,Vector2(212,100),"WELCOME TO SHANGHAI",HORIZONTAL_ALIGNMENT_CENTER,216,12,Color.WHITE)
 			prop(9,565,186)
 			prop(20,48,183)
 		1:
@@ -792,9 +820,34 @@ func _concourse(area: int) -> void:
 	for item in encounters:
 		if item.has("skin") and zone(item.section)==area:
 			var x := float(item.x)
-			draw_rect(Rect2(x-14,item.y-3,28,5),Color("#10182c88"))
+			paint_rect(Rect2(x-14,item.y-3,28,5),Color("#10182c88"))
 			_piece(Rect2(x-20,item.y-60,40,60),Rect2(0,0,64,96),Traveller.idle(traffic.skins[int(item.skin)],elapsed+item.skin*1.2))
 
 
 func street_scale(y:float) -> float:
 	return clampf(1.0+(y-251.0)/150.0,0.94,1.42)
+
+## Explicit, deterministic editor-bake jobs. No story state is written.
+func layout_jobs() -> Dictionary:
+	var jobs := {
+		"airport_floor": _floor_paint,
+		"baggage_claim": _baggage_layout,
+		"immigration": _immigration_layout,
+		"maglev_link": _terminal_link_paint,
+		"maglev_platform": _platform_paint,
+		"hotel_reception": hotel.hall.bind(self,false),
+		"hotel_breakfast": hotel.hall.bind(self,true),
+		"hotel_corridor": hotel.corridor_layout.bind(self),
+		"hotel_room_shell": hotel.room_shell.bind(self),
+		"hotel_room_window_frame": hotel.room_window_frame.bind(self),
+		"hotel_room_furniture": hotel.room_furniture.bind(self),
+		"convenience_store_shell": shop.shell.bind(self),
+		"convenience_store_fixtures": shop.fixtures.bind(self),
+		"hotel_exterior": RainyArrival.courtyard.bind(self,true,0),
+		"nanjing_road_exit": RainyArrival.station.bind(self)
+	}
+	for i in 3:
+		jobs["night_street_"+str(i)] = RainyArrival.courtyard.bind(self,i==0,i)
+	for section in ["S02","corridor","S02-water","S03","customs","S07","S09-metro","S09-exit"]:
+		jobs["terminal_"+section.to_lower().replace("-","_")] = _terminal_fixtures.bind(section)
+	return jobs
