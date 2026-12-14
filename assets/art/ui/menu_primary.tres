@@ -1,0 +1,75 @@
+[gd_resource type="Theme" load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/ui/menu_cut.png" id="Cut"]
+
+[sub_resource type="StyleBoxTexture" id="normal"]
+texture = ExtResource("Cut")
+texture_margin_left = 7.0
+content_margin_left = 2.0
+texture_margin_top = 7.0
+content_margin_top = 2.0
+texture_margin_right = 7.0
+content_margin_right = 2.0
+texture_margin_bottom = 7.0
+content_margin_bottom = 2.0
+modulate_color = Color(1, 0.819608, 0.537255, 1)
+
+[sub_resource type="StyleBoxTexture" id="hover"]
+texture = ExtResource("Cut")
+texture_margin_left = 7.0
+content_margin_left = 2.0
+texture_margin_top = 7.0
+content_margin_top = 2.0
+texture_margin_right = 7.0
+content_margin_right = 2.0
+texture_margin_bottom = 7.0
+content_margin_bottom = 2.0
+modulate_color = Color(1, 0.890196, 0.670588, 1)
+
+[sub_resource type="StyleBoxTexture" id="pressed"]
+texture = ExtResource("Cut")
+texture_margin_left = 7.0
+content_margin_left = 2.0
+texture_margin_top = 7.0
+content_margin_top = 2.0
+texture_margin_right = 7.0
+content_margin_right = 2.0
+texture_margin_bottom = 7.0
+content_margin_bottom = 2.0
+modulate_color = Color(1, 0.890196, 0.670588, 1)
+
+[sub_resource type="StyleBoxTexture" id="focus"]
+texture = ExtResource("Cut")
+texture_margin_left = 7.0
+content_margin_left = 2.0
+texture_margin_top = 7.0
+content_margin_top = 2.0
+texture_margin_right = 7.0
+content_margin_right = 2.0
+texture_margin_bottom = 7.0
+content_margin_bottom = 2.0
+modulate_color = Color(1, 0.890196, 0.670588, 1)
+
+[sub_resource type="StyleBoxTexture" id="disabled"]
+texture = ExtResource("Cut")
+texture_margin_left = 7.0
+content_margin_left = 2.0
+texture_margin_top = 7.0
+content_margin_top = 2.0
+texture_margin_right = 7.0
+content_margin_right = 2.0
+texture_margin_bottom = 7.0
+content_margin_bottom = 2.0
+modulate_color = Color(0.109804, 0.188235, 0.298039, 1)
+
+[resource]
+default_font_size = 12
+Button/colors/font_color = Color(0.078431, 0.133333, 0.239216, 1)
+Button/colors/font_focus_color = Color(0.078431, 0.133333, 0.239216, 1)
+Button/colors/font_hover_color = Color(0.078431, 0.133333, 0.239216, 1)
+Button/colors/font_pressed_color = Color(0.078431, 0.133333, 0.239216, 1)
+Button/styles/normal = SubResource("normal")
+Button/styles/hover = SubResource("hover")
+Button/styles/pressed = SubResource("pressed")
+Button/styles/focus = SubResource("focus")
+Button/styles/disabled = SubResource("disabled")
