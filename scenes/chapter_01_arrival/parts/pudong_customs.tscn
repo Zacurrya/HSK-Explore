@@ -1,0 +1,324 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Font" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
+[ext_resource type="PackedScene" path="res://scenes/shared/layouts/airport_floor.tscn" id="R2"]
+[ext_resource type="Texture2D" path="res://assets/art/backgrounds/terminal_bays.png" id="R3"]
+[ext_resource type="Texture2D" path="res://assets/art/props/airport_native.png" id="R4"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/pudong_people.png" id="R5"]
+[ext_resource type="Texture2D" path="res://assets/art/props/concourse.png" id="R6"]
+
+[sub_resource type="AtlasTexture" id="Atlas1"]
+atlas = ExtResource("R3")
+region = Rect2(0, 160, 640, 160)
+
+[sub_resource type="AtlasTexture" id="Atlas2"]
+atlas = ExtResource("R4")
+region = Rect2(128, 288, 48, 28)
+
+[sub_resource type="AtlasTexture" id="Atlas3"]
+atlas = ExtResource("R4")
+region = Rect2(128, 288, 48, 28)
+
+[sub_resource type="AtlasTexture" id="Atlas4"]
+atlas = ExtResource("R4")
+region = Rect2(128, 288, 48, 28)
+
+[sub_resource type="AtlasTexture" id="Atlas5"]
+atlas = ExtResource("R5")
+region = Rect2(0, 384, 128, 192)
+
+[sub_resource type="AtlasTexture" id="Atlas6"]
+atlas = ExtResource("R5")
+region = Rect2(384, 576, 128, 192)
+
+[sub_resource type="AtlasTexture" id="Atlas7"]
+atlas = ExtResource("R5")
+region = Rect2(0, 576, 128, 192)
+
+[sub_resource type="AtlasTexture" id="Atlas8"]
+atlas = ExtResource("R6")
+region = Rect2(150, 49, 56, 52)
+
+[node name="PudongCustoms" type="Node2D"]
+texture_filter = 1
+metadata/native_chunks = PackedStringArray()
+metadata/world_origin_x = 0
+metadata/scroll_x = true
+
+[node name="Environment" type="Node2D" parent="."]
+
+
+[node name="NPCs" type="Node2D" parent="."]
+
+
+[node name="Collisions" type="Node2D" parent="."]
+
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+
+[node name="Objectives" type="Node2D" parent="."]
+
+
+[node name="Exits" type="Node2D" parent="."]
+
+
+[node name="Background" type="ColorRect" parent="Environment"]
+offset_left = 0
+offset_top = 0
+offset_right = 640
+offset_bottom = 360
+mouse_filter = 2
+color = Color(0.094118, 0.141176, 0.239216, 1)
+
+[node name="AirportFloor" parent="Environment" instance=ExtResource("R2")]
+position = Vector2(0, 0)
+
+[node name="TerminalWall" type="TextureRect" parent="Environment"]
+offset_left = 0
+offset_top = 0
+offset_right = 640
+offset_bottom = 160
+mouse_filter = 2
+texture = SubResource("Atlas1")
+expand_mode = 1
+
+[node name="Customs" type="Node2D" parent="Environment"]
+position = Vector2(35, 48)
+
+[node name="Background" type="ColorRect" parent="Environment/Customs"]
+offset_right = 107
+offset_bottom = 19
+mouse_filter = 2
+color = Color(0.094118, 0.141176, 0.239216, 1)
+
+[node name="Highlight" type="ColorRect" parent="Environment/Customs"]
+offset_right = 107
+offset_bottom = 1
+mouse_filter = 2
+color = Color(0.454902, 0.521569, 0.607843, 1)
+
+[node name="Text" type="Label" parent="Environment/Customs"]
+offset_left = 9
+offset_top = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("R1")
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
+text = "海关  /  CUSTOMS"
+
+[node name="Exit" type="Node2D" parent="Environment"]
+position = Vector2(280, 48)
+
+[node name="Background" type="ColorRect" parent="Environment/Exit"]
+offset_right = 207
+offset_bottom = 19
+mouse_filter = 2
+color = Color(0.094118, 0.141176, 0.239216, 1)
+
+[node name="Highlight" type="ColorRect" parent="Environment/Exit"]
+offset_right = 207
+offset_bottom = 1
+mouse_filter = 2
+color = Color(0.454902, 0.521569, 0.607843, 1)
+
+[node name="Text" type="Label" parent="Environment/Exit"]
+offset_left = 9
+offset_top = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("R1")
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
+text = "无申报  /  NOTHING TO DECLARE   →"
+
+[node name="Gate" type="TextureRect" parent="Environment"]
+offset_left = 72
+offset_top = 106
+offset_right = 120
+offset_bottom = 134
+mouse_filter = 2
+texture = SubResource("Atlas2")
+expand_mode = 1
+
+[node name="Gate_2" type="TextureRect" parent="Environment"]
+offset_left = 220
+offset_top = 106
+offset_right = 268
+offset_bottom = 134
+mouse_filter = 2
+texture = SubResource("Atlas3")
+expand_mode = 1
+
+[node name="Gate_3" type="TextureRect" parent="Environment"]
+offset_left = 480
+offset_top = 106
+offset_right = 528
+offset_bottom = 134
+mouse_filter = 2
+texture = SubResource("Atlas4")
+expand_mode = 1
+
+[node name="Passenger" type="Node2D" parent="Environment"]
+position = Vector2(217, 189)
+
+[node name="PassengerShadow" type="ColorRect" parent="Environment/Passenger"]
+offset_left = -12.959999999999999
+offset_top = -3
+offset_right = 12.959999999999999
+offset_bottom = 2
+mouse_filter = 2
+color = Color(0.286275, 0.156863, 0.266667, 0.4)
+
+[node name="PassengerSprite" type="TextureRect" parent="Environment/Passenger"]
+offset_left = -18
+offset_top = -54
+offset_right = 18
+offset_bottom = 0
+mouse_filter = 2
+texture = SubResource("Atlas5")
+expand_mode = 1
+
+[node name="Child" type="Node2D" parent="Environment"]
+position = Vector2(264, 197)
+
+[node name="ChildShadow" type="ColorRect" parent="Environment/Child"]
+offset_left = -9.36
+offset_top = -3
+offset_right = 9.36
+offset_bottom = 2
+mouse_filter = 2
+color = Color(0.286275, 0.156863, 0.266667, 0.4)
+
+[node name="ChildSprite" type="TextureRect" parent="Environment/Child"]
+offset_left = -13
+offset_top = -39
+offset_right = 13
+offset_bottom = 0
+mouse_filter = 2
+texture = SubResource("Atlas6")
+expand_mode = 1
+
+[node name="CustomsOfficer" type="Node2D" parent="Environment"]
+position = Vector2(394, 188)
+
+[node name="CustomsOfficerShadow" type="ColorRect" parent="Environment/CustomsOfficer"]
+offset_left = -12.959999999999999
+offset_top = -3
+offset_right = 12.959999999999999
+offset_bottom = 2
+mouse_filter = 2
+color = Color(0.286275, 0.156863, 0.266667, 0.4)
+
+[node name="CustomsOfficerSprite" type="TextureRect" parent="Environment/CustomsOfficer"]
+offset_left = -18
+offset_top = -54
+offset_right = 18
+offset_bottom = 0
+mouse_filter = 2
+texture = SubResource("Atlas7")
+expand_mode = 1
+
+[node name="CustomsDesk" type="ColorRect" parent="Environment"]
+offset_left = 349
+offset_top = 204
+offset_right = 439
+offset_bottom = 211
+mouse_filter = 2
+color = Color(0.098039, 0.137255, 0.219608, 0.501961)
+
+[node name="CustomsDesk_2" type="ColorRect" parent="Environment"]
+offset_left = 351
+offset_top = 179
+offset_right = 437
+offset_bottom = 208
+mouse_filter = 2
+color = Color(0.12549, 0.168627, 0.25098, 1)
+
+[node name="CustomsDesk_3" type="ColorRect" parent="Environment"]
+offset_left = 354
+offset_top = 183
+offset_right = 434
+offset_bottom = 205
+mouse_filter = 2
+color = Color(0.27451, 0.356863, 0.45098, 1)
+
+[node name="CustomsDesk_4" type="ColorRect" parent="Environment"]
+offset_left = 357
+offset_top = 186
+offset_right = 431
+offset_bottom = 202
+mouse_filter = 2
+color = Color(0.207843, 0.27451, 0.368627, 1)
+
+[node name="CustomsDesk_5" type="ColorRect" parent="Environment"]
+offset_left = 357
+offset_top = 186
+offset_right = 431
+offset_bottom = 188
+mouse_filter = 2
+color = Color(0.384314, 0.466667, 0.552941, 1)
+
+[node name="CustomsDesk_6" type="ColorRect" parent="Environment"]
+offset_left = 354
+offset_top = 204
+offset_right = 434
+offset_bottom = 207
+mouse_filter = 2
+color = Color(0.14902, 0.203922, 0.286275, 1)
+
+[node name="CustomsDesk_7" type="ColorRect" parent="Environment"]
+offset_left = 348
+offset_top = 171
+offset_right = 440
+offset_bottom = 183
+mouse_filter = 2
+color = Color(0.12549, 0.168627, 0.25098, 1)
+
+[node name="CustomsDesk_8" type="ColorRect" parent="Environment"]
+offset_left = 350
+offset_top = 173
+offset_right = 438
+offset_bottom = 180
+mouse_filter = 2
+color = Color(0.513725, 0.607843, 0.678431, 1)
+
+[node name="CustomsDesk_9" type="ColorRect" parent="Environment"]
+offset_left = 350
+offset_top = 180
+offset_right = 438
+offset_bottom = 183
+mouse_filter = 2
+color = Color(0.321569, 0.419608, 0.509804, 1)
+
+[node name="CustomsDesk_10" type="ColorRect" parent="Environment"]
+offset_left = 414
+offset_top = 164
+offset_right = 429
+offset_bottom = 174
+mouse_filter = 2
+color = Color(0.12549, 0.168627, 0.25098, 1)
+
+[node name="CustomsDesk_11" type="ColorRect" parent="Environment"]
+offset_left = 416
+offset_top = 166
+offset_right = 427
+offset_bottom = 172
+mouse_filter = 2
+color = Color(0.341176, 0.47451, 0.54902, 1)
+
+[node name="CustomsDesk_12" type="ColorRect" parent="Environment"]
+offset_left = 419
+offset_top = 174
+offset_right = 424
+offset_bottom = 176
+mouse_filter = 2
+color = Color(0.12549, 0.168627, 0.25098, 1)
+
+[node name="Plant" type="TextureRect" parent="Environment"]
+offset_left = 560
+offset_top = 136
+offset_right = 616
+offset_bottom = 188
+mouse_filter = 2
+texture = SubResource("Atlas8")
+expand_mode = 1

@@ -1,9 +1,9 @@
 extends SceneTree
 ## Run with an isolated XDG_DATA_HOME. This exercises the real save/reload path.
 var game
-const Traveller := preload("res://scripts/player/traveller.gd")
+const Traveller := preload("res://scripts/characters/traveller.gd")
 const AudioLibrary := preload("res://scripts/ui/pronunciation_library.gd")
-const Tiles = preload("res://scripts/journey/terminal_tiles.gd")
+const Tiles = preload("res://scripts/chapter_01_arrival/terminal_tiles.gd")
 var missed := false
 
 func _initialize() -> void:

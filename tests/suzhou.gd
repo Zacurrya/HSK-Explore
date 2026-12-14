@@ -7,7 +7,7 @@ func _run() -> void:
 	if OS.get_environment("PUDONG_TEST")!="1" or FileAccess.file_exists("user://pudong_words.cfg"):
 		quit(2)
 		return
-	change_scene_to_file("res://scenes/journey/journey.tscn")
+	change_scene_to_file("res://scenes/shared/journey.tscn")
 	await scene_changed
 	var g = current_scene
 	g.book.look = [3,1,7,3,2,1,1]

@@ -2,12 +2,12 @@
 extends EditorScript
 ## Explicitly regenerate missing native scenes from editor-only recipes.
 ## Never replace a manually edited scene. The runtime never reads these recipes.
-const RECIPES := "res://assets/data/editor_location_recipes.json"
-const Host := preload("res://scripts/world/location_host.gd")
+const RECIPES := "res://tools/recipes/editor_location_recipes.json"
+const Host := preload("res://scripts/journey/location_host.gd")
 
 func _run() -> void:
 	var recipes: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(RECIPES))
-	recipes.merge(JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/editor_transit_location_recipes.json")))
+	recipes.merge(JSON.parse_string(FileAccess.get_file_as_string("res://tools/recipes/editor_transit_location_recipes.json")))
 	# Composite scenes are declared after their constituent sections by the recipe generator.
 	for key in recipes:
 		var path: String = Host.scene_path(key)
