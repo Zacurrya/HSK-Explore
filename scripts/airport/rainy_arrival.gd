@@ -64,9 +64,11 @@ static func courtyard(canvas: Node2D, show_hotel := true, block := 0) -> void:
 	else:
 		canvas.draw_texture_rect_region(preload("res://assets/art/backgrounds/night_shops.png"),Rect2(0,0,640,192),Rect2((block-1)*640,0,640,192))
 		for n in 4:
-			var col: int = [4,12,12,8,12,4,8,0][(block-1)*4+n]
-			for offset in [6,109]:
-				canvas.draw_texture_rect_region(preload("res://assets/art/props/hotel_and_shop.png"),Rect2(n*160+offset,108,45,65),Rect2(col*32,128,128,128))
+			var shop := (block-1)*4+n
+			for pane in 2:
+				var position := Vector2(n*160+6+103*pane,108)
+				var source := Rect2(shop*45,pane*65,45,65)
+				canvas.draw_texture_rect_region(preload("res://assets/art/props/shop_displays.png"),Rect2(position,source.size),source)
 	for tree in (TREES if block==0 else SHOP_TREES):
 		canvas.draw_texture(preload("res://assets/art/props/tree_grate.png"),tree-Vector2(32,16))
 

@@ -594,6 +594,8 @@ func _lobby() -> void:
 	prop(20,26,211)
 	prop(20,613,211)
 
+var minibar_open := false
+
 func _guest_room() -> void:
 	var morning := day.stage=="wake"
 	var plate := preload("res://assets/art/backgrounds/hotel_guest.png")
@@ -604,6 +606,7 @@ func _guest_room() -> void:
 		draw_rect(Rect2(300,0,340,360),Color("#ffdc9d19"))
 	draw_texture_rect(preload("res://assets/art/props/guest_bed.png"),Rect2(380,141,170,123),false)
 	DayArt.place(self,DayArt.HOTEL,6,2,1,1,115,146)
+	_piece(Rect2(247,188,48,56),Rect2(48 if minibar_open else 0,0,48,56),preload("res://assets/art/props/minibar.png"))
 	if not picked:
 		prop(19,255,270)
 	if day.pose=="asleep":

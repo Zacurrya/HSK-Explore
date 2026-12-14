@@ -264,7 +264,7 @@ func _run() -> void:
 			await process_frame
 	var saved = preload("res://scripts/airport/word_book.gd").new()
 	assert(saved.player_name == "Lin")
-	for key in ["他","她","这是","是","不是","要","不要"]:
+	for key in ["他","她","这是","是","不是","要","不要","十","四十","块","张","个","瓶","护照","行李","面包","水瓶"]:
 		assert(saved.records[key].hits>=1,key)
 	assert(saved.file.get_value("phone","spent",0)==(10 if custom else 0))
 	if custom:
@@ -312,7 +312,7 @@ func _onward() -> void:
 		if game.walking:
 			if game.book.file.get_value("book","first_night_complete",false):
 				assert(room=="hotel_room")
-				for visited in ["S03","S05","maglev_platform","maglev_cabin","S09-curb","hotel_corridor","convenience_store"]:
+				for visited in ["day_welcome","day_documents","day_balcony","day_claim","S03","S05","maglev_platform","maglev_cabin","S09-curb","hotel_corridor","convenience_store"]:
 					assert(visited in rooms,visited)
 				Engine.time_scale = 1
 				return

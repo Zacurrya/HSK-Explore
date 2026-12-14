@@ -97,7 +97,7 @@ All files below live in [data/](data). Keep stable IDs for saved stops. Add lear
 | `word_parts.json` | Compound word → two independently teachable words and a short note on their combined meaning |
 | `language.json` | Grammar, sentence patterns and particles |
 | `counters.json` | Bag counting, the boarding pass discount and Maglev ticket measure words |
-| `services.json` | Phone apps and prices, train service, taxi conversation and contextual review prompts |
+| `services.json` | Phone apps and prices, the hotel call, train service, taxi conversation and contextual review prompts |
 | `crossings.json` | Extra playable rooms inserted into the route, including arrivals and breakfast |
 | `jiangnan.json` | Bedtime, dream, Shanghai day trip, high-speed rail and meeting Tao |
 
@@ -110,4 +110,5 @@ All files below live in [data/](data). Keep stable IDs for saved stops. Add lear
 - [Airport atlas](art/props/airport_native.png) uses a 32 px grid. The top five fixture rows preserve older IDs. Rows 15–18 in grid coordinates contain automatic doors, balcony glass, decking, a welcome panel, lockers and wall panels. [TerminalTiles](../scripts/airport/terminal_tiles.gd) also resolves larger fixture sheets for the in-game view.
 - [Shanghai Metro](art/props/shanghai_metro.png) and [hotel and shops](art/props/hotel_and_shop.png) have matching resources in [tilesets/](tilesets). The window openings accept a separate backdrop. [JiangnanArt](../scripts/airport/jiangnan_art.gd) composes the new rooms and draws the moving scenery.
 - [Lin Tao](art/characters/lin_tao.png) has four directions, four walking phases and two rows of expressions in 128 × 192 frames. [His rides](art/characters/lin_tao_rides.png) use eight 224 × 224 frames per row. The [rental bike](art/vehicles/shared_cycle.png) is a separate sprite for the selected traveller.
+- [Shop windows](art/props/shop_displays.png) contain two 45 × 65 panes per storefront. [Minibar](art/props/minibar.png) contains two 48 × 56 frames for the cabinet under the kettle.
 - [Canal Letters](audio/music/canal_letters.ogg) is an original piano and violin cue for the dream, rendered with FluidSynth and TimGM6mb. The game includes the recording only. The reference MP3 is absent from the distribution.

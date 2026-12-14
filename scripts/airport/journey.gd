@@ -2192,11 +2192,11 @@ func _night_phone() -> void:
 
 
 func _night_apology() -> void:
-	_note("YOU","Sorry, I only caught a few words.",_night_explain,"Continue")
+	_note("YOU",book.route.hotel_call.apology,_night_explain,"Continue")
 
 
 func _night_explain() -> void:
-	_note("ROOM SERVICE","Ah, sorry! I was asking if you're hungry or thirsty.",_night_learn_question)
+	_note("ROOM SERVICE",book.route.hotel_call.explanation,_night_learn_question)
 
 
 func _night_learn_question() -> void:
@@ -2222,16 +2222,20 @@ func _night_water_recall() -> void:
 
 
 func _night_tea_and() -> void:
-	_queue_vocab(["茶","和"],0,_night_fridge_sentence)
+	_queue_vocab(["茶"],0,_night_fridge_sentence)
 
 
 func _night_fridge_sentence() -> void:
-	_note("ROOM SERVICE","There’s water and tea in your fridge.",_night_have_recall)
+	_note("ROOM SERVICE",book.route.hotel_call.drinks,_night_have_recall)
 
 
 func _night_have_recall() -> void:
-	_recall("茶","Which drink is made from leaves?",_queue_vocab.bind(["冰箱"],0,_night_possessive))
+	_recall("茶","Which drink is made from leaves?",_night_end_call)
 
+
+func _night_end_call() -> void:
+	_note("ROOM SERVICE",book.route.hotel_call.closing,
+		_night_walk.bind("S12-night-minibar","ROOM 1708",book.route.hotel_call.objective,277,264))
 
 func _night_possessive() -> void:
 	_clear()
@@ -2260,19 +2264,17 @@ func _night_possessive_answer(correct: bool) -> void:
 
 func _night_fridge() -> void:
 	current = {"source":"S11-fridge"}
+	art.minibar_open = true
 	_note("MINIBAR","You open the fridge and examine the bottles inside.",_night_drink_choice)
 
 
 func _night_drink_choice() -> void:
-	_night_review(["渴","饿","水","茶","冰箱"],_night_downstairs)
-
-
-func _night_downstairs() -> void:
-	_note("ROOM SERVICE","Our kitchen is closed. Ask at reception about the shop nearby.",_night_hungry_thought)
+	_night_review(["渴","饿","水","茶","冰箱"],_night_hungry_thought)
 
 
 func _night_hungry_thought() -> void:
-	_note("","I’m still hungry. I’ll ask downstairs.",_night_room_exit,"Continue",THOUGHT)
+	art.minibar_open = false
+	_note("",book.route.hotel_call.after,_night_room_exit,"Continue",THOUGHT)
 
 
 func _night_room_exit() -> void:
@@ -2288,7 +2290,9 @@ func _night_walk_hud() -> void:
 	_hud()
 	art.marker_y = current.y
 	art.night_price_guest = current.source=="S12-night-price-guest"
-	art.story_npc = false
+	art.story_npc = current.source in ["S12-night-cashier","S12-night-price-guest"]
+	if current.source=="S12-night-cashier":
+		art.marker_y = 165
 	art.encounters = []
 	if art.room=="S09-night-street":
 		for local in art.neighbours:
@@ -2346,6 +2350,8 @@ func _night_walk_interact() -> void:
 			return
 		current.source = "S12-night-street"
 	match current.source:
+		"S12-night-minibar":
+			_queue_vocab(["冰箱"],0,_night_possessive)
 		"S12-night-room":
 			_clear()
 			await fade.cross(func():
@@ -2368,11 +2374,11 @@ func _night_walk_interact() -> void:
 		"S12-night-street":
 			_night_shop_arrival()
 		"S12-night-bread":
-			_night_walk("S12-night-water","7-ELEVEN","Collect water from the fridge",568,230)
+			_queue_vocab(["面包"],0,_recall.bind("面包","What did you pick up at the bakery shelf?",_night_walk.bind("S12-night-water","7-ELEVEN","Collect water from the fridge",568,230)))
 		"S12-night-water":
-			_night_walk("S12-night-cashier","7-ELEVEN","Go to the cashier",320,213)
+			_recall("水","What did you take from the cooler?",_night_walk.bind("S12-night-cashier","7-ELEVEN","Go to the cashier",320,213))
 		"S12-night-cashier":
-			_queue_vocab(["面包","买","和","要"],0,_night_shop_order)
+			_queue_vocab(["买","和","要"],0,_night_shop_order)
 		"S12-night-shop-exit":
 			_night_return()
 		"S12-night-price-guest":
@@ -2420,15 +2426,7 @@ func _night_shop_arrival() -> void:
 
 
 func _night_shop_order() -> void:
-	_night_review(["饿","水","便利店","买"],_night_shop_request)
-
-
-func _night_shop_request() -> void:
-	_recall("面包","What did you pick up at the bakery shelf?",_night_shop_water)
-
-
-func _night_shop_water() -> void:
-	_recall("水","What did you take from the cooler?",_night_shop_sentence)
+	_night_review(["饿","便利店","买"],_night_shop_sentence)
 
 
 func _night_shop_sentence() -> void:
