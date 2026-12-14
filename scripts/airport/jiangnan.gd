@@ -55,7 +55,7 @@ func enter(id: String, restoring := false) -> void:
 		if not game.music.playing or not game.music.stream.resource_path.ends_with(music+"_loop.wav"):
 			game._music(music)
 	if id in ["wake","lift"]:
-		a.corridor_start = a.elapsed
+		a.hotel.guest = null
 	if id=="wake":
 		a.face = 0
 	if game.stop==game.book.route.stops.size():
@@ -164,10 +164,11 @@ func run(beats: Array, index: int, done: Callable) -> void:
 			game._note("LIN TAO",beat[2],next)
 		"chapter":
 			game._note("CHAPTER 3",beat[1],next)
-		"thought": game._note("",beat[1],next,"Continue",game.THOUGHT)
+		"thought": game._note("",beat[1],next,"Continue",game.THOUGHT,beat[2] if beat.size()>2 else [])
 		"say": game._note(beat[1],beat[2],next)
 		"message": game._note("LIN TAO   ·   MESSAGE",beat[1],next)
 		"words": game._queue_vocab(beat.slice(1),0,next)
+		"review": game._context_review(beat.slice(1),next)
 		"recall": game._recall(beat[1],beat[2],next)
 		"order": game._bag_response_order(beat[1],beat[2],beat[3],next)
 		"line":

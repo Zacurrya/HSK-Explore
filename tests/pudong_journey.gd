@@ -328,7 +328,7 @@ func _onward() -> void:
 				if not game.art.phone_ringing:
 					await create_timer(.4).timeout
 					continue
-				target=Vector2(132,247)
+				target=Vector2(208,214)
 			elif room=="S05":
 				target.y=45 if src=="S06-exit" else 350
 			elif room=="maglev_platform" and game.maglev_phase==game.MaglevPhase.DOORS:
@@ -337,7 +337,7 @@ func _onward() -> void:
 				game.art.cab_time=5
 				target.y=252
 			elif src=="S09-hotel":
-				target.y=152 if game.in_lobby else 196
+				target.y=194 if game.in_lobby else 196
 			game.art.feet=target
 			game._update_interaction()
 			assert(game._near(),str([room,src,target]))

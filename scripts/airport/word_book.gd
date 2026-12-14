@@ -144,9 +144,18 @@ func contextual_review(pool: Array) -> String:
 		var entry: Dictionary = records[w]
 		var ready: bool = attempts>=entry.get("review_after",0)
 		var elapsed: bool = entry.due>0 and entry.due<=Time.get_unix_time_from_system()
-		if not ready and not elapsed:
+		if not ready and (not elapsed or entry.get("lapsed",false)):
 			continue
-		var rank := 3 if entry.get("lapsed",false) else (2 if elapsed else (1 if entry.level==0 else 0))
+		# Give a first success one spaced retrieval in another context.
+		var rank := 0
+		if entry.get("lapsed",false):
+			rank = 4
+		elif elapsed:
+			rank = 3
+		elif entry.level==0:
+			rank = 2
+		elif entry.level==1:
+			rank = 1
 		if rank>priority and rank>0:
 			best = w
 			priority = rank

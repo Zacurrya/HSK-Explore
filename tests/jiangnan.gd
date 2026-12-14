@@ -14,9 +14,14 @@ func _run():
 	g.book.learn("茶")
 	g.book.grade("茶",false,"test")
 	assert(g.book.contextual_review(["茶"])=="")
+	# Real time passing alone must not immediately repeat a missed answer.
+	g.book.records["茶"].due = 1
+	assert(g.book.contextual_review(["茶","苏州"])=="")
 	for word in ["水","热","冷"]:
 		g.book.learn(word)
 		g.book.grade(word,true,"test")
+		if word!="冷":
+			assert(g.book.contextual_review(["茶"])=="")
 	assert(g.book.contextual_review(["水","茶"])=="茶")
 	g.book.grade("茶",true,"test")
 	assert(g.book.contextual_review(["茶"])=="")
@@ -41,6 +46,9 @@ func _run():
 		if id=="together":
 			for w in ["去","正在","朋友","桥","苏州","面条"]:
 				assert(g.book.records[w].hits>0,w)
+			assert("J-exit" in g.book.records["出口"].places)
+			assert("J-bridge" in g.book.records["桥"].places)
+			assert("J-bund" in g.book.records["外滩"].places)
 			assert(visited.has("rail") and visited.has("express"))
 			assert(g.book.file.get_value("book","jiangnan")=="together")
 			g.queue_free()

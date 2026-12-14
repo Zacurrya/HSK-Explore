@@ -105,7 +105,12 @@ All files below live in [data/](data). Keep stable IDs for saved stops. Add lear
 
 [Journey](../scripts/airport/journey.gd) handles input, the original stops and lesson cards. [Jiangnan](../scripts/airport/jiangnan.gd) reads the two room files. A room has an area, objective, target and next ID. Set a spawn when changing rooms. The optional intro runs on arrival. Beats run at the target. Use `words` to introduce, `line` with authored tokens and both translations to demonstrate, `recall` or `order` to test. Keep new vocabulary to three or fewer including unseen parts. Use a second encounter when a lesson would exceed the budget.
 
+A `review` beat takes a list of candidate words. The book picks one eligible word the player has seen, prioritising misses, due cards and words without a first success. Add each candidate’s situation-specific question to `services.json` under `review_prompts`. If nothing is ready the story continues. Reserve `recall` for a particular word the player has already encountered on every path.
+
 ## New artwork and audio
+
+- [River Hotel](art/props/river_hotel.png) supplies the lobby, 5F lounge, 17F corridor and room 1708. [HotelArt](../scripts/airport/hotel_art.gd) combines shared walls, lift, runner, doors and furniture with the room’s window view and interactive props.
+- [Line 10](art/props/line_ten.png) uses 128 × 96 wall and carriage modules, with separate machines, gates and map. [Waterfront](art/props/waterfront.png) has three six-row groups for Yu Garden, the Bund and Pingjiang Road. Each has five rail segments and a paving layer. The matching TileSets live in [tilesets/](tilesets).
 
 - [Airport atlas](art/props/airport_native.png) uses a 32 px grid. The top five fixture rows preserve older IDs. Rows 15–18 in grid coordinates contain automatic doors, balcony glass, decking, a welcome panel, lockers and wall panels. [TerminalTiles](../scripts/airport/terminal_tiles.gd) also resolves larger fixture sheets for the in-game view.
 - [Shanghai Metro](art/props/shanghai_metro.png) and [hotel and shops](art/props/hotel_and_shop.png) have matching resources in [tilesets/](tilesets). The window openings accept a separate backdrop. [JiangnanArt](../scripts/airport/jiangnan_art.gd) composes the new rooms and draws the moving scenery.

@@ -1,6 +1,6 @@
 # HSK Explore roadmap
 
-[Airport screenshots](assets/art/ui/previews/pudong.png) · [Hotel and onward journey](assets/art/ui/previews/journey.png) · [Content and artwork guide](assets/README.md#where-to-edit-a-lesson)
+[Airport screenshots](assets/art/ui/previews/pudong.png) · [Hotel, metro and waterfront screenshots](assets/art/ui/previews/hotel_metro.png) · [Hotel and onward journey](assets/art/ui/previews/journey.png) · [Content and artwork guide](assets/README.md#where-to-edit-a-lesson)
 
 ## Playable route
 
@@ -18,7 +18,7 @@ The airport follows the [Pudong international arrivals sequence](https://www.tra
 
 1. **Playability and continuity.** Walk every route without test shortcuts, including wrong answers, skipping the phone, leaving and returning, loading old saves and interrupting a review. Save the exact intermediate airport room and position. Check keyboard, controller, touch, pathfinding around barriers, moving walkway entry, step alignment and both landings.
 2. **Vocabulary pacing.** Audit all older conversations, app tutorials and optional encounters against the three-word limit, counting unseen components. Split long exchanges across physical stops. Add useful word parts beyond the current examples, with alternate senses for ambiguous characters. Review the Mandarin, glosses, tone changes, synthesized clips and old hard-coded labels with a native speaker.
-3. **Spaced recall.** Current reviews use fixed due intervals and delayed retries by answer count. The hotel and shop select relevant words. Extend that selection to other chapters and phone apps, log first attempts across prompts, test multi-day scheduling and add more production exercises with optional hints.
+3. **Spaced recall.** Current reviews use fixed due intervals and delayed retries by answer count. Contextual reviews cover the hotel, shop, Line 10 and sightseeing route. Extend that selection to the airport and phone apps, log first attempts across prompts, test multi-day scheduling and add more production exercises with optional hints.
 4. **Airport and city art.** Replace the remaining code-drawn fixtures and flat wall sections with modular raster art. Add varied crowds, an accessible alternative to the escalator, a second baggage service interaction and more distinct signs. Give each shop an individual interior, add hotel common areas and lift controls, and finish the older UI, signage, sprite and audio consistency pass. Check the riding pose in every direction.
 5. **Travel depth.** Give Hongqiao its own departure hall and platform, expand the transfer and model the ride from Suzhou Station to Pingjiang Road. Verify routes, fares and geography before treating them as travel guidance. Carry the same wallet and receipts across transport and shops as described in [the budget plan](TRAVEL_BUDGET.md).
 6. **Next story beats.** Tao takes the player to his neighbourhood noodle shop. Reuse 面条, order a bowl, ask for chopsticks, then share the bill. The next morning, collect a rental bike for a canal ride, meet his family and hear the story behind his grandfather’s ferry photograph. Plan the next city together.

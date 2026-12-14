@@ -2,6 +2,7 @@ extends RefCounted
 
 const TAO := preload("res://assets/art/characters/lin_tao.png")
 const RIDES := preload("res://assets/art/characters/lin_tao_rides.png")
+const WATERFRONT := preload("res://assets/art/props/waterfront.png")
 const PLATES := preload("res://assets/art/backgrounds/jiangnan.png")
 const METRO := preload("res://assets/art/props/shanghai_metro.png")
 const HOTEL := preload("res://assets/art/props/hotel_and_shop.png")
@@ -40,7 +41,10 @@ func draw(a) -> void:
 	if stage in ["street","pond","entry","koi"]:
 		var at := local_at.round()
 		var frame := int(time*10)%4 if approaching else 0
-		a._piece(Rect2(at-Vector2(20,60),Vector2(40,60)),Rect2(64,frame*96,64,96),a.traffic.skins[4 if stage in ["street","entry"] else 6])
+		var size := Vector2(40,60)
+		if a.room=="day_street":
+			size = (size*a.street_scale(at.y)).round()
+		a._piece(Rect2(at-Vector2(size.x/2,size.y),size),Rect2(64,frame*96,64,96),a.traffic.skins[4 if stage in ["street","entry"] else 6])
 
 func terminal(a) -> void:
 	a._floor()
@@ -93,62 +97,57 @@ func terminal(a) -> void:
 		a._sign(504,119,"INFORMATION  →")
 
 func lounge(a) -> void:
-	a.draw_rect(Rect2(0,0,640,360),Color("#6e4d47"))
-	for x in range(0,640,128):
-		place(a,HOTEL,12,0,4,4,x,32)
-		place(a,METRO,10,0,4,1,x,0)
-		for y in range(160,360,64):
-			place(a,METRO,10,9,4,2,x,y)
-	place(a,HOTEL,0,0,3,4,7,32)
-	place(a,HOTEL,3,0,4,2,168,118)
-	place(a,HOTEL,3,2,3,2,184,159)
-	place(a,HOTEL,4,4,4,4,506,32)
-	a._coffee_machine(Vector2(388,182))
-	a._sign(177,58,"5F   •   BREAKFAST")
+	a.hotel.hall(a,true)
+
+const LINE := preload("res://assets/art/props/line_ten.png")
 
 func station(a,time: float) -> void:
 	var train: bool = a.room=="day_train"
 	var platform: bool = a.room=="day_platform"
-	# The glass regions of the atlas are clear. Scroll scenery behind them.
-	a.draw_rect(Rect2(0,0,640,360),Color("#222e45"))
+	a.draw_rect(Rect2(0,0,640,192),Color("#192139"))
 	for x in range(-160,800,160):
 		var pos := x-int(fposmod(time*130,160)) if train else x
-		place(a,METRO,5,6,1,5,pos,25)
-		a.draw_rect(Rect2(pos+45,94,48,4),Color("#f2ce95"))
+		a.draw_rect(Rect2(pos,98,11,94),Color("#415376"))
+		a.draw_rect(Rect2(pos+45,129,48,3),Color("#f2ce95"))
 	for i in 5:
 		var x := i*128
-		place(a,METRO,10,0,4,1,x,0)
-		var wall := 4
+		place(a,LINE,0,3,4,2,x,32)
+		var wall := 0
 		if train:
-			wall = 16 if i in [0,3] else 8
+			wall = 12 if i in [0,3] else 8
 		elif platform:
-			wall = 0 if i%2==1 else 4
+			wall = 4 if i%2==1 else 0
 		elif i==4 and a.room in ["day_exit","day_rail"]:
-			wall = 12
-		place(a,METRO,wall,1,4,5,x,32)
+			wall = 16
+		place(a,LINE,wall,0,4,3,x,96)
+		if wall==0 and not platform and i<4:
+			# Repeat the unmarked ceramic panels behind the equipment.
+			for y in [118,130,142]:
+				a.draw_texture_rect_region(LINE,Rect2(x,y,128,12),Rect2(0,66,128,12))
+		elif wall==0:
+			a.draw_string(a.TEXT,Vector2(x+14,132),"10",HORIZONTAL_ALIGNMENT_CENTER,16,10,Color.WHITE)
+			var stop := "HONGQIAO" if a.room=="day_rail" else ("YU GARDEN" if stage=="exit" else "E. NANJING RD")
+			a.draw_string(a.TEXT,Vector2(x+31,132),stop,HORIZONTAL_ALIGNMENT_CENTER,85,10,Color.WHITE)
 	for x in 20:
 		for y in range(6,12):
-			place(a,METRO,4 if platform and y==6 else (3 if train else (x+y)%2),0,1,1,x*32,y*32)
+			place(a,METRO,3 if train else (x+y)%2,0,1,1,x*32,y*32)
 	if train:
-		a._sign(215,40,("10   •   HONGQIAO RAILWAY STATION" if stage=="west_train" else "10   •   NEXT   YUYUAN GARDEN"))
+		a._sign(217,70,("10   •   HONGQIAO RAILWAY STATION" if stage=="west_train" else "10   •   NEXT   YUYUAN GARDEN"))
 		a.person(1,1,355,213)
 	elif platform:
-		for x in [0,256,512]:
-			place(a,METRO,14,0,4,1,x,68)
-			a.draw_string(a.TEXT,Vector2(x+8,85),"10",HORIZONTAL_ALIGNMENT_LEFT,19,12,Color.WHITE)
-			a.draw_string(a.TEXT,Vector2(x+31,85),"E. NANJING RD",HORIZONTAL_ALIGNMENT_LEFT,95,11,Color.WHITE)
-		a._sign(368,12,"HONGQIAO RAILWAY STATION →")
-		a.person(0,2,195,226)
+		for x in 20:
+			place(a,METRO,4,0,1,1,x*32,192)
+		a._sign(230,70,"HONGQIAO RAILWAY STATION  →")
+		a.person(0,2,136,227)
 		a.person(1,3,346,246)
 	else:
-		place(a,METRO,6,6,4,3,38,67)
-		place(a,METRO,0,6,2,3,192,100)
-		place(a,METRO,0,6,2,3,260,100)
-		place(a,METRO,5,6,1,5,332,32)
-		for x in [368,448]:
-			place(a,METRO,2,6,3,3,x,109)
-		a._sign(186,58,"TICKETS")
-		a._sign(409,56,"SUZHOU    •    GATE  6" if stage in ["rail","boarding"] else ("EXIT   →" if stage=="exit" else "LINE 10   →"))
+		place(a,LINE,8,3,3,2,21,117)
+		for x in [223,279]:
+			place(a,LINE,4,3,2,2,x-32,130)
+		for x in [378,455]:
+			place(a,LINE,6,3,2,2,x,137)
+		a._sign(213,70,"TICKETS")
+		a._sign(410,70,"SUZHOU    •    GATE  6" if stage in ["rail","boarding"] else ("EXIT   →" if stage=="exit" else "LINE 10   →"))
 		a.person(2,2,290,208)
 
 func riverside(a,t: float) -> void:
@@ -156,16 +155,10 @@ func riverside(a,t: float) -> void:
 	var bund: bool = a.room=="day_bund"
 	var dream: bool = a.room=="day_dream"
 	a.draw_texture_rect_region(PLATES,Rect2(0,0,640,211),Rect2(0,420 if garden else (838 if bund else 3),1254,412))
-	for x in range(0,640,128):
-		for y in range(211,360,64):
-			place(a,METRO,10 if garden else (6 if bund else 14),9,4,2,x,y)
-		if x!=512 or not garden:
-			place(a,METRO,14 if garden else 10,6,4,2,x,149)
-	if bund:
-		place(a,METRO,18,6,2,4,40,89)
-		place(a,METRO,18,6,2,4,502,89)
-	if garden:
-		a.prop(20,609,219)
+	var row := 0 if garden else (6 if bund else 12)
+	for i in 5:
+		place(a,WATERFRONT,i*4,row,4,1,i*128,179)
+	place(a,WATERFRONT,0,row+1,20,5,0,211)
 	if dream:
 		a.draw_rect(Rect2(0,0,640,360),Color("#5a42883c"))
 		if pose in ["bike","moped"]:

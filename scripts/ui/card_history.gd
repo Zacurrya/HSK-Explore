@@ -65,6 +65,8 @@ func _collect(node: Node, lines: Array) -> void:
 		if not reading.is_empty():
 			lines.append([reading,Color.WHITE,11])
 		lines.append([hanzi,Color("#ffd189"),18])
+	elif node is RichTextLabel:
+		lines.append([node.get_parsed_text(),node.get_theme_color("default_color"),12])
 	elif node is Label and not node.text.is_empty():
 		lines.append([node.text,node.get_theme_color("font_color"),12])
 	else:
