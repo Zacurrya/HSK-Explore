@@ -43,6 +43,7 @@ func enter(id: String, restoring := false) -> void:
 		if a.room in a.day.walks.rooms:
 			a.locations.sync_locals(a.day.walks.rooms[a.room])
 	suzhou.enter(self)
+	a.reader.configure(data.get("reader",""),a.elapsed,restoring)
 	a.day.exits = data.get("exits",[])
 	for gate in a.day.exits:
 		var point: Vector2 = a.location_point("Exits/"+id+"_"+str(gate.to),Vector2(gate.x,gate.y))
@@ -186,7 +187,7 @@ func interact() -> void:
 		tween.tween_property(a.day,"local_at",Vector2(a.feet.x+48,a.feet.y-10),0.65)
 		await tween.finished
 		a.day.approaching = false
-	elif stage in ["gate","platform","rail","west"]:
+	elif data.get("reader","")=="ticket" or stage in ["platform","rail","west"]:
 		Sound.play("gate")
 	if data.get("exits",[]).size()>0 and stage!="together":
 		if data.has("tea") and suzhou.visited(stage) and not suzhou.visited("tea"):

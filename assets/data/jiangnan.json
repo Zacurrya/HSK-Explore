@@ -301,17 +301,19 @@
         "Single journey to Yuyuan Garden. Tap your ticket at the gate and keep it for the exit."
       ]
     ],
-    "next": "gate"
+    "next": "gate",
+    "reader": "machine"
   },
   "gate": {
     "area": "day_hall",
     "room": "LINE 10  •  CONCOURSE",
-    "objective": "Tap your ticket at the gates",
+    "objective": "Tap your ticket at the reader",
     "target": [
-      496,
-      227
+      391,
+      234
     ],
-    "next": "platform"
+    "next": "through",
+    "reader": "ticket"
   },
   "platform": {
     "area": "day_platform",
@@ -359,16 +361,12 @@
         "出口"
       ]
     ],
-    "next": "exit"
+    "next": "yu_reader"
   },
   "exit": {
     "area": "day_exit",
     "room": "YUYUAN GARDEN STATION",
     "objective": "Follow the exit stairs to the old city",
-    "spawn": [
-      77,
-      238
-    ],
     "target": [
       576,
       220
@@ -380,7 +378,8 @@
         "Which sign leads out of the station?"
       ]
     ],
-    "next": "pond"
+    "next": "pond",
+    "reader": "open"
   },
   "pond": {
     "area": "day_garden",
@@ -593,7 +592,7 @@
         "Back at Line 10. This time I need a train marked Hongqiao Railway Station."
       ]
     ],
-    "next": "west"
+    "next": "west_hall"
   },
   "west": {
     "area": "day_platform",
@@ -627,7 +626,7 @@
         "火车"
       ]
     ],
-    "next": "rail"
+    "next": "rail_reader"
   },
   "rail": {
     "area": "day_transfer",
@@ -665,15 +664,12 @@
       ]
     ],
     "next": "gate_pair",
-    "spawn": [
-      78,
-      248
-    ],
     "npc": [
       830,
       202,
       3
-    ]
+    ],
+    "reader": "open"
   },
   "gate_pair": {
     "area": "day_rail",
@@ -1675,5 +1671,107 @@
       }
     ],
     "next": "bridge"
+  },
+  "through": {
+    "area": "day_hall",
+    "room": "LINE 10  •  CONCOURSE",
+    "reader": "open",
+    "objective": "Walk through to the platform",
+    "target": [
+      565,
+      231
+    ],
+    "next": "platform"
+  },
+  "yu_reader": {
+    "area": "day_exit",
+    "reader": "ticket",
+    "room": "YUYUAN GARDEN STATION",
+    "objective": "Tap your ticket at the exit gate",
+    "spawn": [
+      77,
+      238
+    ],
+    "target": [
+      391,
+      234
+    ],
+    "next": "exit"
+  },
+  "west_hall": {
+    "area": "day_hall",
+    "reader": "machine",
+    "room": "LINE 10  •  CONCOURSE",
+    "objective": "Get a ticket to Hongqiao at the machine",
+    "spawn": [
+      62,
+      254
+    ],
+    "target": [
+      224,
+      223
+    ],
+    "beats": [
+      [
+        "words",
+        "要",
+        "张"
+      ],
+      [
+        "order",
+        "I’d like one ticket.",
+        [
+          "我",
+          "要",
+          "一",
+          "张",
+          "票"
+        ],
+        "张"
+      ],
+      [
+        "say",
+        "TICKET MACHINE",
+        "Single journey to Hongqiao Railway Station. Keep your ticket for the exit."
+      ]
+    ],
+    "next": "west_reader"
+  },
+  "west_reader": {
+    "area": "day_hall",
+    "reader": "ticket",
+    "room": "LINE 10  •  CONCOURSE",
+    "objective": "Tap your ticket at the reader",
+    "target": [
+      391,
+      234
+    ],
+    "next": "west_through"
+  },
+  "west_through": {
+    "area": "day_hall",
+    "reader": "open",
+    "room": "LINE 10  •  CONCOURSE",
+    "objective": "Walk through to the platform",
+    "target": [
+      565,
+      231
+    ],
+    "next": "west"
+  },
+  "rail_reader": {
+    "area": "day_transfer",
+    "reader": "ticket",
+    "room": "HONGQIAO  •  B1",
+    "objective": "Tap your ticket to leave the metro",
+    "spawn": [
+      78,
+      248
+    ],
+    "target": [
+      391,
+      234
+    ],
+    "next": "rail"
   }
 }

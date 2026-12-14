@@ -191,7 +191,7 @@ func _run() -> void:
 			_press("Continue")
 		if index==2:
 			assert(game.art.vertical_scroll()>200)
-		game.destination = Vector2(game.current.x,196 if index==10 else (270 if index==2 else 234))
+		game.destination = Vector2(game.current.x,196 if index==10 else (325 if index==2 else 234))
 		for frame in range(1500):
 			game._process(1.0/60)
 			if game.art.feet.distance_to(game.destination)<7:
@@ -334,7 +334,7 @@ func _onward() -> void:
 				# Exit behind the officer
 				target.y=177
 			elif room=="S03":
-				target.y=271
+				target.y=325
 			elif room=="hotel_corridor" and not src.begins_with("S12"):
 				target=Vector2(1032,218)
 			elif room=="hotel_room" and not src.begins_with("S12"):

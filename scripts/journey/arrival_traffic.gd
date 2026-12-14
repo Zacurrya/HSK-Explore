@@ -31,6 +31,8 @@ func populate(room: String) -> void:
 	if room in ["link_walk","S09-night-street"] and skins.size()==8:
 		for i in 9:
 			skins.append(Traveller.sheet(3,[i%5,(i+1)%5,i%3,(2*i+1)%5,1+i%4,(i/3)%3,(i+1)%4]))
+	if room=="S03":
+		queue_progress = 0.0
 	if room in ["S02","link_walk","day_welcome","day_documents","day_claim"]:
 		var width := 1920.0 if room=="link_walk" else 640.0
 		for i in 2:
@@ -59,8 +61,10 @@ func populate(room: String) -> void:
 		people[0].feet.x = 363
 		people.append(Passenger.new(skins[3],55,[Vector2(690,292),Vector2(-35,292)]))
 		people[1].feet.x = 132
-	elif room in ["maglev_platform","S09-metro"]:
-		var door := 425 if room=="maglev_platform" else 548
+	elif room=="S09-metro":
+		people.append(Passenger.new(skins[6],65,[Vector2(35,293),Vector2(348,293)]))
+	elif room=="maglev_platform":
+		var door := 425
 		people.append(Passenger.new(skins[2],63,[Vector2(-38,251),Vector2(door,251),Vector2(door,178)]))
 		people[0].feet.x = 200
 		people.append(Passenger.new(skins[6],78,[Vector2(705,299),Vector2(-40,299)]))

@@ -19,6 +19,7 @@ var hotel_cab_start := -1.0
 var phone_ringing := false
 
 const DayArt := preload("res://scripts/suzhou/jiangnan_art.gd")
+var reader := preload("res://scripts/journey/metro_gate.gd").new()
 var day := DayArt.new()
 var hongqiao := preload("res://scripts/journey/hongqiao.gd").new()
 var shop := preload("res://scripts/journey/shop_art.gd").new()
@@ -295,6 +296,8 @@ func _draw() -> void:
 		prop(19,ground.x-20,ground.y-1)
 	if room=="day_street":
 		draw_set_transform(Vector2.ZERO)
+	if room in reader.ROOMS:
+		reader.paint(self)
 	if recall_visible:
 		if recall_skin==null:
 			recall_skin = Traveller.sheet(3,[2,2,0,4,3,1,2])
@@ -481,8 +484,9 @@ func _terminal_fixtures(section: String) -> void:
 		var exiting := section=="S09-exit"
 		prop(9,120,183)
 		prop(20,37,181)
-		prop(13,264,201)
-		person(3,0,363,200)
+		if not exiting:
+			DayArt.place(self,DayArt.LINE,4,3,2,2,232,131)
+		person(3,0,340,200)
 		if exiting:
 			_portal(548,"出口   /   EXIT")
 		else:
@@ -725,11 +729,24 @@ func _immigration() -> void:
 				prop(19,at.x+17,at.y-1)
 			paint_rect(Rect2(at.x-12,at.y-3,24,5),Color("#49284466"))
 			_piece(Rect2(at.x-17,at.y-51,34,51),Rect2(128,0,64,96),outfit)
-	if traffic.queue_progress<1:
-		var progress := traffic.queue_progress
-		var step := int(progress*6)%4
-		var at := Vector2(176+85*progress,221-44*progress).round()
-		_piece(Rect2(at-Vector2(18,54),Vector2(36,54)),Rect2(192,step*96,64,96),traffic.immigration_guests.back())
+	for i in 2:
+		var progress := clampf(traffic.queue_progress-i,0,1)
+		if progress>=1:
+			continue
+		var advance := minf(1,traffic.queue_progress) if i==1 else 1.0
+		var at := Vector2(176,221+54*(1-advance))
+		var facing := 2
+		if progress>0:
+			var corner := Vector2(264,201)
+			if progress<0.62:
+				facing = 3
+				at = at.lerp(corner,progress/0.62)
+			else:
+				at = corner.lerp(Vector2(264,145),(progress-0.62)/0.38)
+		var moving_now := progress>0 or (advance>0 and advance<1)
+		var step := int(traffic.queue_progress*10)%4 if moving_now else 0
+		var skin := traffic.immigration_guests.back() as Texture2D if i==0 else traffic.skins[5]
+		_piece(Rect2(at.round()-Vector2(18,54),Vector2(36,54)),Rect2(facing*64,step*96,64,96),skin)
 
 
 func _immigration_layout() -> void:
