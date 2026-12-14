@@ -448,6 +448,12 @@
           "",
           "三",
           "“How many in your group?”"
+        ],
+        [
+          "Complete your request: ‘I want a ticket.’",
+          "",
+          "我",
+          "“And what about you?”"
         ]
       ],
       "recalls": {
@@ -459,10 +465,20 @@
           "filled": "我的票",
           "filled_reading": "wǒ de piào",
           "meaning": "my ticket"
+        },
+        "6": {
+          "question": [
+            "＿要票。",
+            "_ yào piào _"
+          ],
+          "filled": "我要票。",
+          "filled_reading": "wǒ yào piào _",
+          "meaning": "I want a ticket."
         }
       },
       "speakers": {
-        "3": "RAIL ATTENDANT"
+        "3": "RAIL ATTENDANT",
+        "6": "RAIL ATTENDANT"
       }
     },
     {
@@ -490,7 +506,7 @@
           "The attendant checks the ticket: complete ‘Is this your ticket?’",
           "",
           "吗",
-          "“Let me check your ticket before you get on.”"
+          "“Tickets, please. Let me check yours.”"
         ],
         [
           "A waiter comes down the aisle.",
@@ -510,7 +526,7 @@
         }
       },
       "speakers": {
-        "3": "RAIL ATTENDANT"
+        "3": "TRAIN CONDUCTOR"
       }
     },
     {
@@ -740,6 +756,20 @@
     "speaker": "RECEPTIONIST",
     "text": "“If you’re going out tomorrow, the nearest metro station is just down the road.”",
     "word": "地铁",
-    "prompt": "What is the Mandarin word for ‘metro’?"
+    "prompt": "What is the Mandarin word for ‘metro’?",
+    "followup": {
+      "text": "“Of course. If you get lost, here’s how to ask where the metro is.”",
+      "word": "哪儿",
+      "prompt": "Complete ‘Where is the metro?’",
+      "context": {
+        "question": [
+          "地铁在＿＿？",
+          "dì tiě zài _ _ _"
+        ],
+        "filled": "地铁在哪儿？",
+        "filled_reading": "dì tiě zài nǎ r _",
+        "meaning": "Where is the metro?"
+      }
+    }
   }
 }

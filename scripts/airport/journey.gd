@@ -1576,7 +1576,14 @@ func _hotel() -> void:
 
 func _hotel_review() -> void:
 	var item: Dictionary = book.route.hotel_optional
-	_note(item.speaker,item.text,_recall.bind(item.word,item.prompt,_hotel,[],{},"S09-hotel"),"Reply")
+	_note(item.speaker,item.text,_recall.bind(item.word,item.prompt,_hotel_directions,[],{},"S09-hotel"),"Reply")
+
+func _hotel_directions() -> void:
+	var item: Dictionary = book.route.hotel_optional.followup
+	if not book.records.has(item.word):
+		_hotel()
+		return
+	_note("RECEPTIONIST",item.text,_recall.bind(item.word,item.prompt,_hotel,[],item.context,"S09-hotel"),"Try it")
 
 func _settle_in() -> void:
 	_clear()
