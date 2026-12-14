@@ -1018,6 +1018,11 @@
         "Introduce Tao as your friend."
       ],
       [
+        "say",
+        "LIN TAO",
+        "Look at the boatman and the woman by the water in this photo I took earlier."
+      ],
+      [
         "line",
         "LIN TAO",
         [
@@ -1044,7 +1049,7 @@
       [
         "say",
         "LIN TAO",
-        "See the man by the canal and the woman beside the water? In writing, their pronouns look different, even though they sound the same."
+        "In writing, their pronouns look different, even though they sound the same. Remember the person and woman components from Shanghai?"
       ],
       [
         "face",
@@ -1438,28 +1443,30 @@
         "I’m watching the fish right now."
       ],
       [
-        "words",
-        "想"
-      ],
-      [
-        "line",
-        "LIN TAO",
-        [
-          "我",
-          "想",
-          "看",
-          "鱼",
-          "。"
-        ],
-        "I · would like · watch · fish",
-        "I’d like to watch the fish."
-      ],
-      [
-        "blank",
+        "if_known",
         "想",
-        "我＿看鱼。",
-        "wǒ _ kàn yú _",
-        "I’d like to watch the fish."
+        [
+          [
+            "line",
+            "LIN TAO",
+            [
+              "我",
+              "想",
+              "看",
+              "鱼",
+              "。"
+            ],
+            "I · would like · watch · fish",
+            "I’d like to watch the fish."
+          ],
+          [
+            "blank",
+            "想",
+            "我＿看鱼。",
+            "wǒ _ kàn yú _",
+            "I’d like to watch the fish."
+          ]
+        ]
       ]
     ],
     "next": "suzhou_pond"

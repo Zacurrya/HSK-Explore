@@ -220,6 +220,11 @@ func run(beats: Array, index: int, done: Callable) -> void:
 		"say": game._note(beat[1],beat[2],next)
 		"message": game._tao_message(beat[1],next)
 		"words": game._queue_vocab(beat.slice(1),0,next)
+		"if_known":
+			if game.book.records.has(beat[1]):
+				run(beat[2],0,next)
+			else:
+				next.call()
 		"blank": game._fill_blank(beat[1],beat.slice(2),next)
 		"recall": game._recall(beat[1],beat[2],next)
 		"order": game._bag_response_order(beat[1],beat[2],beat[3],next)

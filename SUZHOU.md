@@ -17,7 +17,7 @@ The Shanghai shop uses the familiar counter, packaged food fixtures and chilled 
 
 ## Cumulative restaurant encounter
 
-The existing Shuangta Market sequence extends the current Shanghai journey. Breakfast introduces 碗 alongside 面条; customers model 我要面条, 我想吃面条, 想吃面条 and 要面条. Tao orders 我想点三碗苏式面. Only 想, 苏式面 and 点 are new core targets at the counter on the intended route. Missing earlier targets get a refresher through the shared word queue. 苏式面 means Suzhou-style noodles (if vegetarian noodles were intended, use 素食面 instead). The garden can be visited first, so 想 is introduced there only if unseen, then reused with 看.
+The existing Shuangta Market sequence extends the current Shanghai journey. Breakfast introduces 碗 alongside 面条; customers model 我要面条, 我想吃面条, 想吃面条 and 要面条. Tao orders 我想点三碗苏式面. Only 想, 苏式面 and 点 are new core targets at the counter on the intended route. Missing earlier targets get a refresher through the shared word queue. 苏式面 means Suzhou-style noodles (if vegetarian noodles were intended, use 素食面 instead). The garden can be visited first. If 想 is not yet learned, skip the optional transfer there; the restaurant remains its introduction. When the market is visited first, the garden reuses 想 with 看.
 
 ## Subsequent draft beats (not yet playable)
 
