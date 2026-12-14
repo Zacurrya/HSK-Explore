@@ -209,12 +209,16 @@ func _replay(node: Node, offset: Vector2, inherited_tint: Color) -> void:
 		if layer.tile_set != null:
 			for cell in layer.get_used_cells():
 				var source_id := layer.get_cell_source_id(cell)
+				if source_id < 0 or not layer.tile_set.has_source(source_id):
+					continue
 				var source := layer.tile_set.get_source(source_id) as TileSetAtlasSource
 				if source == null:
 					continue
 				var coords := layer.get_cell_atlas_coords(cell)
 				var region := source.get_tile_texture_region(coords)
-				var dest := Rect2(at+layer.map_to_local(cell)-Vector2(region.size)*0.5,Vector2(region.size))
-				draw_texture_rect_region(source.texture,dest,region,own_tint)
+				var alternative := layer.get_cell_alternative_tile(cell)
+				var dimensions := Vector2(region.size)*Vector2(-1 if alternative & 0x1000 else 1,-1 if alternative & 0x2000 else 1)
+				var dest := Rect2(at+layer.map_to_local(cell)-Vector2(region.size)*0.5,dimensions)
+				draw_texture_rect_region(source.texture,dest,region,own_tint,bool(alternative & 0x4000))
 	for child in node.get_children():
 		_replay(child,at,tint)

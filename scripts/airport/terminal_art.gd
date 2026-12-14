@@ -507,8 +507,11 @@ func _terminal_fixtures(section: String) -> void:
 # Existing raster carousel and luggage art, repeated in a walkable six-belt hall.
 func _baggage_hall() -> void:
 	layout_chunk("baggage_claim",_baggage_layout)
+	_sign(18,8,"行李提取 / BAGGAGE RECLAIM")
+	_sign(400,8,"航班 / FLIGHT     转盘 / BELT")
 	for i in range(6):
 		var center := Vector2(160+320*(i%2),105+180*int(i/2))
+		_sign(int(center.x)-28,int(center.y)-65,"BELT "+str(i+1))
 		for j in range(3):
 			if i==2 and j==2 and picked:
 				continue
@@ -519,6 +522,10 @@ func _baggage_hall() -> void:
 			person(3,2,center.x-95,center.y+68)
 		if i==3:
 			person(2,0,center.x-95,center.y+68)
+	_sign(25,603,"问讯处 / INFORMATION  ←")
+	_sign(369,5,"←  海关 / CUSTOMS")
+	_sign(224,655,"NEW YORK   •   BELT 3")
+	_piece(Rect2(272,0,96,40),Rect2(0,0,96,40),preload("res://assets/art/props/customs_exit.png"))
 	for item in encounters:
 		if item.section=="S05":
 			person(1,0,item.x,item.y)
@@ -529,16 +536,9 @@ func _baggage_layout() -> void:
 		for x in range(0,640,32):
 			Tiles.paint(self,0,Vector2(x,y))
 	paint_rect(Rect2(0,0,640,35),NIGHT)
-	_sign(18,8,"行李提取 / BAGGAGE RECLAIM")
-	_sign(400,8,"航班 / FLIGHT     转盘 / BELT")
 	for i in range(6):
 		var center := Vector2(160+320*(i%2),105+180*int(i/2))
 		paint_texture_rect(Tiles.CAROUSEL,Rect2(center-Vector2(126,42),Vector2(252,84)),false)
-		_sign(int(center.x)-28,int(center.y)-65,"BELT "+str(i+1))
-	_sign(25,603,"问讯处 / INFORMATION  ←")
-	_sign(369,5,"←  海关 / CUSTOMS")
-	_piece(Rect2(272,0,96,40),Rect2(0,0,96,40),preload("res://assets/art/props/customs_exit.png"))
-	_sign(224,655,"NEW YORK   •   BELT 3")
 
 func _sign(x: int,y: int,message: String, size := 10) -> void:
 	var font := TEXT
@@ -850,4 +850,6 @@ func layout_jobs() -> Dictionary:
 		jobs["night_street_"+str(i)] = RainyArrival.courtyard.bind(self,i==0,i)
 	for section in ["S02","corridor","S02-water","S03","customs","S07","S09-metro","S09-exit"]:
 		jobs["terminal_"+section.to_lower().replace("-","_")] = _terminal_fixtures.bind(section)
+	jobs.merge(day.layout_jobs(self))
+	jobs.merge(hongqiao.layout_jobs(self))
 	return jobs
