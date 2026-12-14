@@ -44,7 +44,7 @@ At ¥44, a bus leaves ¥42, enough for the Suzhou train. A taxi leaves ¥20. Exp
 
 ## Implementation order
 
-1. Keep fares in authored data. Use the same quote for the lesson, checkout and receipt. The current Maglev quote lives in `assets/data/pudong.json` under `maglev_fare`.
+1. Keep fares in authored data. Use the same quote for the lesson, checkout and receipt. The current Maglev quote lives in `assets/data/arrival_route.json` under `maglev_fare`.
 2. Add a travel save separate from vocabulary progress. Store integer fen, unique receipt IDs, owned passes and vehicles, the pinned goal and the game day. A receipt records the reason, signed amount, place and resulting balance.
 3. Commit payment and the ticket together. Use one ID per purchase or quest completion. Reopening a scene, repeating a lesson or loading a checkpoint must never charge or pay twice. A failed save leaves the prior balance intact.
 4. Test exact funds, insufficient funds, cancelled checkout, duplicate rewards, reloading after ticket purchase, free return travel and migration from a save without a wallet.

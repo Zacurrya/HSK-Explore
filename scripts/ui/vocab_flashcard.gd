@@ -7,9 +7,21 @@ const CITY := preload("res://assets/art/backgrounds/shanghai_city.png")
 const TRAIN := preload("res://assets/art/backgrounds/shanghai_maglev_night.png")
 
 
-const MODERN_HOTEL := preload("res://assets/art/backgrounds/modern_hotel.png")
+const MODERN_HOTEL := preload("res://assets/art/backgrounds/hotel_facing.png")
 
+const WATERFRONT := preload("res://assets/art/backgrounds/jiangnan.png")
+const SHOP := preload("res://assets/art/props/hotel_and_shop.png")
 const PICTURES := {
+	"水瓶": [SHOP,Rect2(8,154,12,25)],
+	"瓶": [SHOP,Rect2(8,154,12,25)],
+	"面包": [SHOP,Rect2(135,138,111,62)],
+	"朋友": [preload("res://assets/art/characters/lin_tao.png"),Rect2(128,768,128,192)],
+	"苏州": [WATERFRONT,Rect2(35,4,1190,405)],
+	"桥": [WATERFRONT,Rect2(842,104,410,255)],
+	"豫园": [WATERFRONT,Rect2(273,427,708,402)],
+	"外滩": [WATERFRONT,Rect2(20,847,1214,402)],
+	"河": [WATERFRONT,Rect2(510,267,650,143)],
+	"行李": [preload("res://assets/art/props/rollers.png"),Rect2(0,0,66,32)],
 	"浦东": [preload("res://assets/art/backgrounds/pudong_window_night.png"), Rect2(640,290,640,500)],
 	"二": [preload("res://assets/art/props/two_fingers.png"), Rect2(0,0,48,48)],
 	"中国": [preload("res://assets/art/props/china_flag.png"), Rect2(0,0,150,100)],
@@ -20,7 +32,7 @@ const PICTURES := {
 	"哪儿": [CITY, Rect2(704,736,352,256)],
 	"快": [TRAIN, Rect2(150,590,1620,157)],
 	"地铁": [CITY, Rect2(704,736,352,256)],
-	"饭店": [MODERN_HOTEL, Rect2(0,0,520,260)]
+	"饭店": [MODERN_HOTEL, Rect2(520,0,1132,724)]
 }
 
 const TERMINAL_ICONS := {"咖啡":21,"水":10,"热":10,"冷":10,"包":19,"一":18,"三":19,"票":13}

@@ -18,7 +18,8 @@ var cab_time := 0.0
 var hotel_cab_start := -1.0
 var phone_ringing := false
 var corridor_start := 0.0
-const PHONE := preload("res://assets/art/props/hotel_phone.png")
+const DayArt := preload("res://scripts/airport/jiangnan_art.gd")
+var day := DayArt.new()
 var room := ""
 var feet := Vector2(52, 250)
 var face := 0
@@ -35,6 +36,8 @@ var ticket_lift := 0.0
 var descending := false
 
 func vertical_scroll() -> float:
+	if room=="day_documents":
+		return clampf(roundf(feet.y)-244,0,192)
 	if room=="S09-night-street":
 		return 0
 	return clampf(roundf(feet.y)-222,0,256) if room=="S03" else (clampf(roundf(feet.y)-222,0,360) if room=="S05" else 0.0)
@@ -51,7 +54,7 @@ static func zone(source: String) -> int:
 	return 0
 
 func airport() -> bool:
-	return not room.begins_with("S09") and room not in ["maglev_cabin","maglev_link","maglev_platform","hotel_lobby","hotel_room","hotel_corridor","convenience_store"]
+	return not room.begins_with("day_") and not room.begins_with("S09") and room not in ["maglev_cabin","maglev_link","maglev_platform","hotel_lobby","hotel_room","hotel_corridor","convenience_store"]
 
 func limit() -> float:
 	if room in ["link_walk","S09-night-street"]:
@@ -128,7 +131,7 @@ func _draw() -> void:
 	if ticket_view:
 		_ticket()
 		return
-	if descending:
+	if descending or room=="day_balcony":
 		_descent()
 		return
 	if desk:
@@ -164,12 +167,19 @@ func _draw() -> void:
 			_terminal(ROOMS[i])
 	else:
 		_floor()
-		if room=="maglev_platform":
+		if room.begins_with("day_"):
+			draw_set_transform(Vector2(0,-vertical_scroll()))
+			day.draw(self)
+			if room=="day_dream":
+				return
+		elif room=="maglev_platform":
 			_platform()
 		elif room=="maglev_link":
 			_terminal_link()
 		elif room=="hotel_room":
 			_guest_room()
+			if day.pose=="asleep":
+				return
 		elif room=="hotel_corridor":
 			draw_set_transform(Vector2(-offset,0))
 			_hotel_corridor()
@@ -234,6 +244,9 @@ func _draw() -> void:
 		_piece(Rect2(ground-Vector2(20,60 if mounted_bike<0 else 72),Vector2(40,60)),Rect2(face*64,phase*96,64,96),Traveller.idle(traveller,elapsed) if not moving else traveller)
 	if picked:
 		prop(19,ground.x-20,ground.y-1)
+	if room=="day_express":
+		for i in 6:
+			_piece(Rect2(i*84,263,80,64),Rect2(0,0,80,64),SEAT)
 	traffic.draw_people(self,feet,true,in_hall and feet.y<=273)
 	if in_hall and feet.y<=273:
 		traffic.rail(self)
@@ -255,6 +268,12 @@ func _draw() -> void:
 		RainyArrival.rain(self,elapsed)
 	if marker > 0 and absf(marker-feet.x) < 470:
 		var point := Vector2(marker,marker_y-58)
+		if not day.npc.is_empty():
+			point = Vector2(day.npc[0],day.npc[1]-67)
+		elif room=="hotel_lobby" and day.stage=="lobby":
+			point = Vector2(352,67)
+		elif room=="hotel_room" and phone_ringing:
+			point = Vector2(132,126)
 		if story_npc:
 			_bubble(point,"orange",active_encounter<0)
 		else:
@@ -400,6 +419,8 @@ func _terminal(section: String) -> void:
 		_:
 			_sign(224,45,"磁浮  /  MAGLEV")
 			prop(9,121,181)
+			person(3,1,237,188)
+			person(3,0,363,200)
 			prop(20,31,183)
 			prop(13,445,182)
 			_portal(548,"磁浮  /  MAGLEV")
@@ -558,9 +579,15 @@ func _lobby() -> void:
 			draw_rect(Rect2(x+slat,10,3,126),Color("#93634f"))
 			draw_rect(Rect2(x+slat+3,10,1,126),Color("#bd8967"))
 		draw_rect(Rect2(x,132,164,5),Color("#302d38"))
+	for x in [0,476]:
+		draw_rect(Rect2(x,135,164,129),Color("#685153"))
+		for y in range(135,263,32):
+			draw_rect(Rect2(x,y,164,2),Color("#422f39"))
+			draw_rect(Rect2(x+28+y%63,y,1,32),Color("#422f39"))
 	_sign(280,306,"EXIT")
-	_lobby_furniture(36)
-	_lobby_furniture(476)
+	DayArt.place(self,DayArt.HOTEL,3,0,4,2,33,122)
+	DayArt.place(self,DayArt.HOTEL,3,2,3,2,47,154)
+	DayArt.place(self,DayArt.HOTEL,0,0,3,4,514,58)
 	draw_string(TEXT,Vector2(231,46),"前台  /  RECEPTION",HORIZONTAL_ALIGNMENT_CENTER,178,14,GOLD)
 	person(3,1,320,113)
 	draw_texture(preload("res://assets/art/props/hotel_counter.png"),Vector2(214,88))
@@ -568,32 +595,32 @@ func _lobby() -> void:
 	prop(20,613,211)
 
 func _guest_room() -> void:
-	var room_art := preload("res://assets/art/backgrounds/hotel_guest.png")
-	draw_texture(room_art,Vector2.ZERO)
-	# Reuse the illuminated Bund skyline, cropping away the taxi interior.
-	var bund := preload("res://assets/art/backgrounds/bund_taxi_night.png")
-	var scale_to_source := bund.get_size()/Vector2(640,360)
-	draw_texture_rect_region(bund,Rect2(60,20,199,108),Rect2(Vector2(180,40)*scale_to_source,Vector2(320,174)*scale_to_source),Color(0.83,0.86,0.95))
-	# Restore the window mullions and foreground furniture from the room artwork.
-	for x in [60,82,120,157,195,232,258]:
-		draw_rect(Rect2(x,20,1,108),Color("#53647c"))
-	draw_rect(Rect2(60,60,199,3),Color("#263247"))
-	for region in [Rect2(85,96,17,3),Rect2(82,99,23,7),Rect2(79,106,29,9),Rect2(77,115,33,3),Rect2(91,118,5,10),Rect2(148,108,48,20)]:
-		draw_texture_rect_region(room_art,region,region)
-	_sign(8,178,"EXIT")
-	# The suitcase stays beside the bed after check-in.
+	var morning := day.stage=="wake"
+	var plate := preload("res://assets/art/backgrounds/hotel_guest.png")
+	draw_texture_rect(plate,Rect2(0,0,640,360),false)
+	if morning:
+		var sunrise := preload("res://assets/art/backgrounds/hotel_morning.png")
+		_piece(Rect2(0,0,300,360),Rect2(0,0,sunrise.get_width()*300.0/640,sunrise.get_height()),sunrise)
+		draw_rect(Rect2(300,0,340,360),Color("#ffdc9d19"))
+	draw_texture_rect(preload("res://assets/art/props/guest_bed.png"),Rect2(380,141,170,123),false)
+	DayArt.place(self,DayArt.HOTEL,6,2,1,1,115,146)
 	if not picked:
-		prop(19,252,250)
-	var shake := roundf(sin(elapsed*65.0)*2.0) if phone_ringing else 0.0
-	draw_texture(PHONE,Vector2(190+shake,124))
-	if phone_ringing and fmod(elapsed,0.6)<0.4:
-		for side in [-1,1]:
-			draw_line(Vector2(206+side*19,127),Vector2(206+side*24,122),GOLD,2)
-			draw_line(Vector2(206+side*20,134),Vector2(206+side*26,134),GOLD,2)
-	for i in 29:
-		var x := 80+fposmod(i*54.3,170)
-		var y := 52+fposmod(i*37.2+elapsed*82,71)
-		draw_line(Vector2(x,y),Vector2(x-2,y-6),Color("#cbd5ec80"))
+		prop(19,255,270)
+	if day.pose=="asleep":
+		var closed: Texture2D = traveller.get_meta("blink",traveller)
+		_piece(Rect2(408,132+roundf(sin(elapsed*3)),42,44),Rect2(0,0,64,67),closed)
+		draw_rect(Rect2(0,0,640,360),Color("#0c133464"))
+	if phone_ringing:
+		draw_rect(Rect2(139,155,4,3),Color("#ff594a"))
+		if fmod(elapsed,.7)<.4:
+			for side in [-1,1]:
+				draw_line(Vector2(132+side*20,155),Vector2(132+side*26,149),GOLD,2)
+				draw_line(Vector2(132+side*20,164),Vector2(132+side*27,163),GOLD,2)
+	if not morning:
+		for i in 29:
+			var x := 140+fposmod(i*54.3,105)
+			var y := 28+fposmod(i*37.2+elapsed*82,102)
+			draw_line(Vector2(x,y),Vector2(x-2,y-6),Color("#cbd5ec80"))
 
 func _immigration() -> void:
 	for x in 20:
@@ -618,21 +645,33 @@ func _immigration() -> void:
 		for i in 3:
 			if j==7 and i==2:
 				continue
-			var at := Vector2(390+i*69+(j%2)*3,225+j*39+5*i)
-			var outfit := traffic.skins[(i*3+j*5)%traffic.skins.size()]
+			var at := Vector2(389+i*69+((j*7+i*5)%11)-5,222+j*40+((i*7+j*3)%10))
+			var outfit := traffic.immigration_guests[j*3+i]
+			if (j*3+i)%4==1:
+				prop(19,at.x+17,at.y-1)
 			draw_rect(Rect2(at.x-12,at.y-3,24,5),Color("#49284466"))
 			_piece(Rect2(at.x-17,at.y-51,34,51),Rect2(128,0,64,96),outfit)
 	if traffic.queue_progress<1:
-		person(1,3,176+85*traffic.queue_progress,221-44*traffic.queue_progress)
+		var progress := traffic.queue_progress
+		var step := int(progress*6)%4
+		var at := Vector2(176+85*progress,221-44*progress).round()
+		_piece(Rect2(at-Vector2(18,54),Vector2(36,54)),Rect2(192,step*96,64,96),traffic.immigration_guests.back())
 
 func _descent() -> void:
 	draw_texture(preload("res://assets/art/backgrounds/baggage_level.png"),Vector2.ZERO)
-	_sign(9,4,"边防检查  /  IMMIGRATION")
-	_sign(487,143,"行李提取  /  BAGS  →")
+	_sign(9,4,"IMMIGRATION")
+	_sign(487,143,"BAGGAGE CLAIM  →")
+	for xx in [0,128]:
+		DayArt.place(self,DayArt.TERMINAL,8,15,4,2,xx-86,112)
+	DayArt.place(self,DayArt.TERMINAL,8,15,4,2,512,264)
+	if marker>0:
+		_objective(Vector2(595,196))
 	var x := roundf(feet.x)
 	var y := 112+clampf(roundf((x-156)*.5),0,152)
-	var phase := int(elapsed*9)%4 if x<150 or x>465 else 0
-	_piece(Rect2(x-20,y-60,40,60),Rect2(192,phase*96,64,96),traveller)
+	var phase := int(step_time*9)%4 if moving else 0
+	_piece(Rect2(x-20,y-60,40,60),Rect2(64 if face==1 else 192,phase*96,64,96),traveller)
+	DayArt.place(self,DayArt.TERMINAL,4,15,4,2,0,84)
+	DayArt.place(self,DayArt.TERMINAL,4,15,4,2,512,235)
 	draw_texture(preload("res://assets/art/props/descent.png"),Vector2.ZERO)
 
 func _ticket() -> void:
@@ -659,45 +698,19 @@ func _ticket() -> void:
 # Reuse native floor tiles and existing raster fixtures for the shop prototype.
 var night_price_guest := false
 
-func _bread(at: Vector2) -> void:
-	draw_rect(Rect2(at+Vector2(0,3),Vector2(22,12)),Color("#70452d"))
-	draw_rect(Rect2(at+Vector2(2,0),Vector2(18,14)),Color("#c68a48"))
-	draw_rect(Rect2(at+Vector2(4,2),Vector2(14,9)),Color("#efbf78"))
-	for x in [5,10,15]:
-		draw_rect(Rect2(at+Vector2(x,3),Vector2(2,5)),Color("#fff0ba"))
-
-func _water_bottle(at: Vector2) -> void:
-	draw_rect(Rect2(at+Vector2(3,0),Vector2(6,4)),Color("#4487b8"))
-	draw_rect(Rect2(at+Vector2(2,4),Vector2(8,4)),Color("#a6d7e5"))
-	draw_rect(Rect2(at+Vector2(0,8),Vector2(12,19)),Color("#497f9c"))
-	draw_rect(Rect2(at+Vector2(2,9),Vector2(8,16)),Color("#b5e0ec"))
-	draw_rect(Rect2(at+Vector2(1,15),Vector2(10,6)),Color("#427db7"))
-	draw_rect(Rect2(at+Vector2(2,10),Vector2(2,4)),Color("#effaff"))
-
 func _convenience_store() -> void:
-	for x in range(0,640,32):
-		Tiles.paint(self,7,Vector2(x,32))
-	for x in range(0,640,32):
-		Tiles.paint(self,0,Vector2(x,128))
-	draw_texture(preload("res://assets/art/props/hotel_counter.png"),Vector2(214,88))
-	person(3,1,320,127)
-	for x in [40,120,464,544]:
-		prop(11,x,190)
-		prop(12,x,240)
-	for x in [72,568]:
-		prop(20,x,125)
-	# Bread shelf and chilled water display, reachable from the aisle.
-	draw_rect(Rect2(86,202,70,44),Color("#705440"))
-	for y in [207,226]:
-		for x in [90,112,134]:
-			_bread(Vector2(x,y))
-	draw_rect(Rect2(536,158,64,66),Color("#263b50"))
-	draw_rect(Rect2(540,162,56,58),Color("#7296a9"))
-	for y in [164,191]:
-		for x in [544,561,578]:
-			_water_bottle(Vector2(x,y))
-	draw_string(TEXT,Vector2(210,30),"7-ELEVEN",HORIZONTAL_ALIGNMENT_CENTER,220,18,GOLD)
-
+	for x in range(0,640,128):
+		DayArt.place(self,DayArt.METRO,10,0,4,1,x,0)
+		DayArt.place(self,DayArt.HOTEL,8 if x<500 else 0,4,4,4,x,32)
+		for y in [160,224,288,352]:
+			DayArt.place(self,DayArt.METRO,6,9,4,2,x,y)
+	DayArt.place(self,DayArt.HOTEL,4,4,4,4,55,82)
+	DayArt.place(self,DayArt.HOTEL,0,4,4,4,504,82)
+	person(3,1,320,174,39)
+	draw_texture(preload("res://assets/art/props/hotel_counter.png"),Vector2(214,148))
+	_sign(277,42,"7-ELEVEN",14)
+	_sign(87,58,"BAKERY")
+	_sign(535,58,"DRINKS")
 
 func _hotel_corridor() -> void:
 	for x in range(34):
@@ -716,7 +729,8 @@ func _hotel_corridor() -> void:
 		draw_rect(Rect2(x,261,2,2),Color("#9b8592"))
 		draw_rect(Rect2(x,232,1,26),Color("#41445a"))
 		draw_rect(Rect2(x+3,245,2,2),Color("#56536a"))
-	for i in range(8):
+	DayArt.place(self,DayArt.HOTEL,0,0,3,4,3,58)
+	for i in range(1,8):
 		var x := 80+i*136
 		draw_rect(Rect2(x-28,91,56,95),Color("#302532"))
 		draw_rect(Rect2(x-25,94,50,92),Color("#ad8269"))
@@ -787,29 +801,6 @@ func _coffee_machine(at: Vector2) -> void:
 		draw_rect(Rect2(x+40,y+39+i*6,6,3),Color("#d4bd91"))
 	draw_rect(Rect2(x+6,y+63,42,9),Color("#35465e"))
 
-# Pixel-art lounge furniture, drawn over the original flat furniture.
-func _lobby_furniture(x: int) -> void:
-	draw_rect(Rect2(x-2,137,130,69),Color("#202b38"))
-	draw_rect(Rect2(x+2,139,122,61),Color("#31534f"))
-	draw_rect(Rect2(x+7,142,112,23),Color("#527b70"))
-	draw_rect(Rect2(x+10,145,106,3),Color("#79a092"))
-	for i in range(3):
-		var cx := x+9+i*37
-		draw_rect(Rect2(cx,169,35,28),Color("#203e40"))
-		draw_rect(Rect2(cx+2,170,31,23),Color("#638b7d"))
-		draw_rect(Rect2(cx+3,171,29,2),Color("#8aaa95"))
-	for arm in [x+2,x+116]:
-		draw_rect(Rect2(arm,163,9,35),Color("#42695f"))
-	draw_rect(Rect2(x+8,200,8,4),Color("#352c30"))
-	draw_rect(Rect2(x+110,200,8,4),Color("#352c30"))
-	var tx := x+30
-	draw_rect(Rect2(tx,226,72,34),Color("#392e32"))
-	draw_rect(Rect2(tx+2,226,68,26),Color("#a67556"))
-	draw_rect(Rect2(tx+5,229,62,20),Color("#bc916c"))
-	draw_rect(Rect2(tx+5,229,62,2),Color("#e0b78a"))
-	draw_rect(Rect2(tx+29,234,15,11),Color("#e5d8b9"))
-	draw_rect(Rect2(tx+31,235,11,2),Color("#fff0d0"))
-
 var bike_positions: Array[Vector2] = [Vector2(440,300),Vector2(510,300),Vector2(1620,300)]
 var mounted_bike := -1
 
@@ -821,37 +812,33 @@ func nearby_bike() -> int:
 
 
 func _draw_bike(at: Vector2, _index: int, direction: int) -> void:
-	var ink := Color("#10182c")
-	var mint := Color("#67dbc2")
-	var w := 16 if direction in [1,3] else 5
-	var side := -1 if direction==1 else 1
-	var origin := at-Vector2(0,10)
-	for dx in [-w,w]:
-		var hub := origin+Vector2(dx,0)
-		draw_circle(hub,11,ink,false,3)
-		draw_circle(hub,9,Color("#9bb2bf"),false,1)
-		for i in 8:
-			draw_line(hub,hub+Vector2.RIGHT.rotated(i*PI/4)*9,Color("#768695"),1)
-		draw_rect(Rect2(hub-Vector2.ONE,Vector2(3,3)),mint)
-	var seat := origin+Vector2(-6*side,-15)
-	var stem := origin+Vector2(12*side,-17)
-	for pair in [[origin-Vector2(w*side,0),seat],[seat,origin],[origin,stem],[origin,origin-Vector2(w*side,0)],[stem,origin+Vector2(w*side,0)]]:
-		draw_line(pair[0],pair[1],mint,3)
-	draw_rect(Rect2(seat-Vector2(6,3),Vector2(12,4)),ink)
-	draw_rect(Rect2(stem-Vector2(5,5),Vector2(10,3)),ink)
-	draw_rect(Rect2(stem+Vector2(7*side-5,-1),Vector2(10,7)),Color("#e3a554"))
+	var frame := int(step_time*10)%2 if direction in [1,3] else 2
+	draw_set_transform(at.round(),0,Vector2(-1 if direction==1 else 1,1))
+	_piece(Rect2(-32,-64,64,64),Rect2(frame*64,0,64,64),preload("res://assets/art/vehicles/shared_cycle.png"))
+	draw_set_transform(Vector2(-scroll(),0))
 
 func _concourse(area: int) -> void:
-	_bay([2,4,1][area])
+	if area == 0:
+		for x in range(0,640,128):
+			DayArt.place(self,DayArt.METRO,10,0,4,1,x,0)
+			DayArt.place(self,DayArt.TERMINAL,16,15,4,4,x,32)
+		for x in [24,600]:
+			Tiles.paint(self,8,Vector2(x,53))
+	else:
+		_bay(4 if area==1 else 1)
 	_sign(15,22,["上海  /  SHANGHAI","茶  /  TEA","入境卡  /  ARRIVAL CARDS"][area])
 	_sign(404,22,"边防检查  /  IMMIGRATION  →")
 	match area:
 		0:
-			draw_rect(Rect2(165,55,285,96),Color("#e6bc80"))
-			draw_texture_rect_region(preload("res://assets/art/backgrounds/shanghai_menu.png"),Rect2(168,58,279,90),Rect2(0,370,1672,541))
-			prop(9,572,180)
+			draw_rect(Rect2(126,43,388,110),Color("#222e44"))
+			draw_rect(Rect2(127,44,386,106),Color("#ac875f"))
+			draw_rect(Rect2(129,46,382,102),Color("#14233a"))
+			draw_texture_rect_region(preload("res://assets/art/backgrounds/shanghai_menu.png"),Rect2(132,49,376,96),Rect2(0,330,1672,450))
+			prop(9,565,186)
+			prop(20,48,183)
 		1:
 			prop(9,191,181)
+			DayArt.place(self,DayArt.HOTEL,3,2,3,2,61,166)
 			_coffee_machine(Vector2(400,184))
 			prop(9,553,181)
 		2:
@@ -861,5 +848,5 @@ func _concourse(area: int) -> void:
 	for item in encounters:
 		if item.has("skin") and zone(item.section)==area:
 			var x := float(item.x)
-			draw_rect(Rect2(x-14,200,28,5),Color("#10182c88"))
-			_piece(Rect2(x-20,143,40,60),Rect2(0,0,64,96),Traveller.idle(traffic.skins[int(item.skin)],elapsed+item.skin*1.2))
+			draw_rect(Rect2(x-14,item.y-3,28,5),Color("#10182c88"))
+			_piece(Rect2(x-20,item.y-60,40,60),Rect2(0,0,64,96),Traveller.idle(traffic.skins[int(item.skin)],elapsed+item.skin*1.2))

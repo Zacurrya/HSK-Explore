@@ -1,7 +1,7 @@
 extends RefCounted
 ## The taxi image stays still. The rain is drawn in front of it, clipped to the glass.
 const TAXI := preload("res://assets/art/backgrounds/bund_taxi_night.png")
-const HOTEL := preload("res://assets/art/backgrounds/modern_hotel.png")
+const HOTEL := preload("res://assets/art/backgrounds/hotel_facing.png")
 const TILES := preload("res://assets/art/props/rainy_street_tiles.png")
 const FOLIAGE := preload("res://assets/art/props/street_trees.png")
 static var glass_bounds := PackedVector2Array([Vector2(81,4),Vector2(250,11),Vector2(519,47),Vector2(556,68),Vector2(518,301),Vector2(0,334),Vector2(0,174),Vector2(51,43)])
@@ -57,12 +57,16 @@ static func courtyard(canvas: Node2D, show_hotel := true, block := 0) -> void:
 	canvas.draw_rect(Rect2(0,0,640,360),Color("#152338"))
 	canvas.draw_texture(preload("res://assets/art/backgrounds/hotel_walk.png"),Vector2(0,168))
 	if show_hotel:
-		canvas.draw_texture(HOTEL,Vector2(60,-79))
-		canvas.draw_texture(preload("res://assets/art/props/hotel_canopy.png"),Vector2(224,106))
+		canvas.draw_texture_rect(HOTEL,Rect2(0,0,640,192),false)
+
 		canvas.draw_rect(Rect2(275,104,90,18),Color("#17233a"))
 		canvas.draw_string(preload("res://assets/art/ui/fonts/noto_sc.otf"),Vector2(275,118),"H O T E L",HORIZONTAL_ALIGNMENT_CENTER,90,12,Color("#ffda84"))
 	else:
 		canvas.draw_texture_rect_region(preload("res://assets/art/backgrounds/night_shops.png"),Rect2(0,0,640,192),Rect2((block-1)*640,0,640,192))
+		for n in 4:
+			var col: int = [4,12,12,8,12,4,8,0][(block-1)*4+n]
+			for offset in [6,109]:
+				canvas.draw_texture_rect_region(preload("res://assets/art/props/hotel_and_shop.png"),Rect2(n*160+offset,108,45,65),Rect2(col*32,128,128,128))
 	for tree in (TREES if block==0 else SHOP_TREES):
 		canvas.draw_texture(preload("res://assets/art/props/tree_grate.png"),tree-Vector2(32,16))
 

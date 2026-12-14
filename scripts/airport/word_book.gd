@@ -4,6 +4,7 @@ const SAVE := "user://pudong_words.cfg"
 const INTERVALS := [600, 86400, 259200, 604800, 1209600, 2592000]
 var words := {}
 var records := {}
+var attempts := 0
 var route: Dictionary
 var avatar := 0
 var player_name := ""
@@ -11,7 +12,10 @@ var look := [1,0,0,0,0,0,0]
 var file := ConfigFile.new()
 
 func _init() -> void:
-	route = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/pudong.json"))
+	for source in ["pudong","vocabulary","language","neighbours","services","arrival_route","counters"]:
+		var section: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/%s.json" % source))
+		route.merge(section)
+	route.parts = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/word_parts.json"))
 	var act: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/curriculum_act1.json"))
 	for scene in act.scenes:
 		for item in scene.new_words:
@@ -21,6 +25,7 @@ func _init() -> void:
 		if item.has("word"):
 			words[item.word] = [item.pinyin,item.meaning]
 	if file.load(SAVE) == OK:
+		attempts = file.get_value("book","attempts",0)
 		records = file.get_value("book", "words", {})
 		avatar = clampi(file.get_value("book", "avatar", 0), 0, 3)
 		player_name = file.get_value("book","name","")
@@ -31,6 +36,7 @@ func _init() -> void:
 		look[4] = clampi(look[4],0,preload("res://scripts/player/traveller.gd").SHIRTS.size()-1)
 
 func save() -> void:
+	file.set_value("book","attempts",attempts)
 	file.set_value("book", "words", records)
 	file.set_value("book", "avatar", avatar)
 	file.set_value("book","name",player_name)
@@ -40,7 +46,7 @@ func save() -> void:
 
 func learn(word: String) -> void:
 	if not records.has(word):
-		records[word] = {"level":0, "due":0, "hits":0, "places":[]}
+		records[word] = {"level":0, "due":0, "hits":0, "places":[], "review_after":attempts+2}
 		save()
 
 func record_chapter_answer(correct: bool) -> void:
@@ -61,7 +67,11 @@ func chapter_one_summary() -> Dictionary:
 func grade(word: String, correct: bool, place: String, count_chapter := true) -> void:
 	if count_chapter:
 		record_chapter_answer(correct)
+	attempts += 1
 	var entry: Dictionary = records[word]
+	# After a miss, leave room for two intervening answers before retrying.
+	entry.review_after = attempts + (5 if correct else 3)
+	entry.lapsed = not correct
 	if correct:
 		entry.hits += 1
 		if not entry.places.has(place):
@@ -122,3 +132,22 @@ func understood(tokens: Array) -> Dictionary:
 			for i in token.length():
 				syllables.append("_" if token[i] in "，。！？、；：,.!?;: " else "?")
 	return {"line":"".join(tokens),"reading":" ".join(syllables),"meaning":" … ".join(meanings)}
+
+# A brief in-world review selects a related item, oldest lapse first. Delayed
+# retries can mature through other answers even on a fast playthrough.
+func contextual_review(pool: Array) -> String:
+	var best := ""
+	var priority := -1
+	for w in pool:
+		if not records.has(w):
+			continue
+		var entry: Dictionary = records[w]
+		var ready: bool = attempts>=entry.get("review_after",0)
+		var elapsed: bool = entry.due>0 and entry.due<=Time.get_unix_time_from_system()
+		if not ready and not elapsed:
+			continue
+		var rank := 3 if entry.get("lapsed",false) else (2 if elapsed else (1 if entry.level==0 else 0))
+		if rank>priority and rank>0:
+			best = w
+			priority = rank
+	return best

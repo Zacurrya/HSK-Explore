@@ -30,7 +30,7 @@ Use descriptive lowercase names with underscores. Keep the original source art a
 
 - `art/characters/pudong_people.png` uses 128×192 frames. Rows 0–2 are selectable travellers facing front, left, back and right. Row 3 contains the officer, attendant and two passengers.
 - `art/backgrounds/shanghai_city.png` and `tilesets/shanghai_city.tres` contain the multi-cell streetscape and hotel.
-- `data/pudong.json` is an original condensed route based on the Act 1 reference. Each card contains context, a new word (empty for review) and a prompt (a word key for review). The water choice is a special interaction. S09 uses the metro instead of the reference taxi.
+- `data/arrival_route.json` contains the arrival stops. Each card contains context, a word (empty for review) and a prompt (a word key for review). The water choice is a special interaction.
 
 ## Sound and navigation
 
@@ -41,7 +41,7 @@ Use descriptive lowercase names with underscores. Keep the original source art a
 ## Terminal and travellers
 
 - `scripts/player/traveller.gd` constructs a 4×4 atlas for the selected traveller from the character sheet. Columns represent facing, rows represent stride. Presets and custom travellers share the same six layers. The word book stores the name and palette selections, so old preset saves still work.
-- Airport stop coordinates in `data/pudong.json` are local to each 640 px section. Convert to world coordinates once in Journey. Keep the HUD in screen coordinates and account for camera offset on taps.
+- Airport stop coordinates in `data/arrival_route.json` are local to each 640 px section. Convert to world coordinates once in Journey. Keep the HUD in screen coordinates and account for camera offset on taps.
 
 ## Mandarin pronunciation and rainy arrival
 
@@ -81,3 +81,33 @@ The Hanzi face in `art/ui/fonts/fusion` is the Simplified Chinese 12px [Fusion P
 - The menu frames Lujiazui from the Bund. The panorama shader scrolls the transparent `shanghai_clouds.png` strip independently and adds fine stars and river highlights.
 - Terminal windows draw the evening sky and runway, repeating `airport_skyline.png`, control towers, aircraft, floodlights and service carts, then window frames.
 - `shirt_styles.png` holds four 256×384 overlay sheets stacked vertically. Keep each style aligned to the jacket in `tops.png`. Appearance index 4 selects the shirt. Older four-value appearances default to the jacket.
+
+## Where to edit a lesson
+
+All files below live in [data/](data). Keep stable IDs for saved stops. Add learner-facing text here so it can be reviewed without running the game.
+
+| File | Owns |
+| --- | --- |
+| `curriculum_act1.json` | Original curriculum reference and base dictionary, read from each scene’s new words |
+| `npc_dialogue.json` | Earlier NPC reference material. The active airport uses the encounters below |
+| `pudong.json` | Flight basics, captain, chapter heading and first arrival dialogue |
+| `arrival_route.json` | Ordered airport and transfer stops, gallery objectives, fare amounts and arrival cues |
+| `neighbours.json` | Optional airport and street contacts, positions, prompts and replies |
+| `vocabulary.json` | Additions and corrections to the base dictionary. Each value contains pinyin followed by meaning |
+| `word_parts.json` | Compound word → two independently teachable words and a short note on their combined meaning |
+| `language.json` | Grammar, sentence patterns and particles |
+| `counters.json` | Bag counting, the boarding pass discount and Maglev ticket measure words |
+| `services.json` | Phone apps and prices, train service, taxi conversation and contextual review prompts |
+| `crossings.json` | Extra playable rooms inserted into the route, including arrivals and breakfast |
+| `jiangnan.json` | Bedtime, dream, Shanghai day trip, high-speed rail and meeting Tao |
+
+[WordBook](../scripts/airport/word_book.gd) merges the flight and arrival data by top-level key. Give each key one owner. The supplement overrides the base dictionary. For each new word add a tone-marked reading in [PinyinLine](../scripts/ui/pinyin_line.gd), an appropriate picture in [VocabFlashcard](../scripts/ui/vocab_flashcard.gd) and both voices in [PronunciationLibrary](../scripts/ui/pronunciation_library.gd). Compound definitions must have no cycles. A part with a different meaning in context needs an explicit note.
+
+[Journey](../scripts/airport/journey.gd) handles input, the original stops and lesson cards. [Jiangnan](../scripts/airport/jiangnan.gd) reads the two room files. A room has an area, objective, target and next ID. Set a spawn when changing rooms. The optional intro runs on arrival. Beats run at the target. Use `words` to introduce, `line` with authored tokens and both translations to demonstrate, `recall` or `order` to test. Keep new vocabulary to three or fewer including unseen parts. Use a second encounter when a lesson would exceed the budget.
+
+## New artwork and audio
+
+- [Airport atlas](art/props/airport_native.png) uses a 32 px grid. The top five fixture rows preserve older IDs. Rows 15–18 in grid coordinates contain automatic doors, balcony glass, decking, a welcome panel, lockers and wall panels. [TerminalTiles](../scripts/airport/terminal_tiles.gd) also resolves larger fixture sheets for the in-game view.
+- [Shanghai Metro](art/props/shanghai_metro.png) and [hotel and shops](art/props/hotel_and_shop.png) have matching resources in [tilesets/](tilesets). The window openings accept a separate backdrop. [JiangnanArt](../scripts/airport/jiangnan_art.gd) composes the new rooms and draws the moving scenery.
+- [Lin Tao](art/characters/lin_tao.png) has four directions, four walking phases and two rows of expressions in 128 × 192 frames. [His rides](art/characters/lin_tao_rides.png) use eight 224 × 224 frames per row. The [rental bike](art/vehicles/shared_cycle.png) is a separate sprite for the selected traveller.
+- [Canal Letters](audio/music/canal_letters.ogg) is an original piano and violin cue for the dream, rendered with FluidSynth and TimGM6mb. The game includes the recording only. The reference MP3 is absent from the distribution.

@@ -12,6 +12,7 @@ const GOLD := Color("#ffcf76")
 const MINT := Color("#9ce6d8")
 var art := Art.new()
 var book := Book.new()
+var chapter := preload("res://scripts/airport/jiangnan.gd").new()
 const History := preload("res://scripts/ui/card_history.gd")
 var history := History.new()
 var ui := Control.new()
@@ -396,6 +397,11 @@ func _queue_vocab(words: Array, index: int, next: Callable) -> void:
 		next.call()
 		return
 	var word: String = words[index]
+	if book.route.parts.has(word):
+		var parts: Array = book.route.parts[word]
+		var follow := _queue_vocab.bind(words,index+1,next)
+		_queue_vocab(parts.slice(0,2),0,_explain_parts.bind(word,parts,follow))
+		return
 	if not book.words.has(word):
 		push_warning("Missing vocabulary entry: "+word)
 		_queue_vocab(words,index+1,next)
@@ -492,6 +498,7 @@ func _choose(index: int) -> void:
 	book.file.set_value("book","checked_in",false)
 	book.file.set_value("book","settled_in",false)
 	book.file.set_value("book","first_night_complete",false)
+	book.file.set_value("book","jiangnan","bed")
 	Sound.play("page")
 	_enter()
 
@@ -514,6 +521,10 @@ func _enter() -> void:
 		current.x = 3040
 	elif current.source=="S02-water" and art.feet.x>640:
 		art.feet = Vector2(694,246)
+	if current.source=="S07" and not book.records.has("四十"):
+		current.at_guide = true
+		current.objective = book.route.maglev_fare.guide_objective
+		current.x = Art.zone("S07")*640 + book.route.maglev_fare.guide_x
 	if current.source == "S08":
 		maglev_phase = MaglevPhase.LINK
 		current.x = Art.zone(current.source)*640+548
@@ -563,7 +574,7 @@ func _hud() -> void:
 				art.encounters.append(item)
 		elif art.room not in ["S03","link_walk"] and (item.section=="S05")== (art.room=="S05"):
 			art.encounters.append(item)
-	art.story_npc = current.source in ["S03","S04","S06"] or in_lobby or (current.source=="S08" and maglev_phase==MaglevPhase.ATTENDANT)
+	art.story_npc = current.get("at_guide",false) or current.source in ["S03","S04","S06"] or in_lobby or (current.source=="S08" and maglev_phase==MaglevPhase.ATTENDANT)
 	if art.cleared:
 		art.story_npc = false
 		art.marker_y = 177
@@ -632,6 +643,9 @@ func _phone_practice() -> void:
 	_book()
 
 func _return_to_place() -> void:
+	if chapter.active:
+		chapter.hud()
+		return
 	if current.get("source","").begins_with("S12-night"):
 		_night_walk_hud()
 		return
@@ -641,8 +655,8 @@ func _return_to_place() -> void:
 	if stop == book.route.stops.size():
 		if art.room=="hotel_room" and current.get("source","")=="S10-hotel-phone" and current.has("objective"):
 			_hud()
-			art.marker = 206 if art.phone_ringing else 0
-			art.marker_y = 220
+			art.marker = 132 if art.phone_ringing else 0
+			art.marker_y = 247
 			art.story_npc = false
 		elif art.room=="hotel_room":
 			_settle_in()
@@ -655,6 +669,8 @@ func _menu() -> void:
 	get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn")
 
 func _near() -> bool:
+	if chapter.active:
+		return art.feet.distance_to(Vector2(current.x,current.y))<42
 	if current.get("source","") in ["S12-night-corridor","S12-night-home-room"]:
 		return art.feet.distance_to(Vector2(30,240))<35 or art.feet.distance_to(Vector2(1032,218))<35
 	if current.get("source","") in ["S12-night-lobby","S12-night-home-lift"]:
@@ -666,9 +682,9 @@ func _near() -> bool:
 	if current.source=="S02":
 		return false
 	if art.room=="hotel_corridor":
-		return absf(art.feet.y-218)<30 and absf(art.feet.x-(80+roundf((art.feet.x-80)/136.0)*136))<24
+		return art.feet.x>160 and absf(art.feet.y-218)<30 and absf(art.feet.x-(80+roundf((art.feet.x-80)/136.0)*136))<24
 	if art.room=="hotel_room":
-		return art.feet.distance_to(Vector2(45,230))<35 or (art.phone_ringing and art.feet.distance_to(Vector2(206,220))<40)
+		return art.feet.distance_to(Vector2(45,230))<35 or (art.phone_ringing and art.feet.distance_to(Vector2(132,247))<40)
 	if art.room=="S09-curb":
 		return art.cab_time>=4.1 and art.feet.distance_to(Vector2(current.x,252))<53
 	if art.cleared:
@@ -710,6 +726,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		_book()
 	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		var point := get_local_mouse_position()+Vector2(art.scroll(),art.vertical_scroll())
+		if chapter.active:
+			destination = point.clamp(Vector2(25,213),Vector2(art.limit(),501 if art.room=="day_documents" else 313))
+			if absf(point.x-current.x)<64 or (chapter.stage=="bed" and point.x>343):
+				destination = Vector2(current.x,current.y)
+			return
 		if art.room=="hotel_corridor":
 			destination = point.clamp(Vector2(22,213),Vector2(1054,270))
 			return
@@ -724,7 +745,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			destination = point.clamp(Vector2(22,213),Vector2(art.limit(),313))
 			return
 		if art.room=="hotel_room":
-			destination = Vector2(206,220) if point.distance_to(Vector2(206,135))<45 else point.clamp(Vector2(22,213),Vector2(618,313))
+			destination = Vector2(132,247) if point.distance_to(Vector2(132,164))<45 else point.clamp(Vector2(22,213),Vector2(618,313))
 			return
 		if art.room=="S05":
 			destination = point.clamp(Vector2(2582,45),Vector2(3178,690))
@@ -738,7 +759,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		for item in art.encounters:
 			var npc_x: float = Art.zone(item.section)*640+item.x
 			if art.airport() and absf(point.x-npc_x)<19 and point.y>item.y-65 and point.y<item.y+7:
-				destination = Vector2(npc_x-34,226) if art.room=="link_walk" else Vector2(npc_x,231)
+				destination = Vector2(npc_x-29,item.y+12) if art.room=="link_walk" else Vector2(npc_x,231)
 				return
 		if absf(point.x-current.x)<56 and point.y<254:
 			destination = Vector2(current.x,(152 if in_lobby else 196) if current.source=="S09-hotel" else (270 if current.source=="S03" else 234))
@@ -746,7 +767,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			destination = point.clamp(Vector2(22,(145 if in_lobby else 185) if current.source=="S09-hotel" else 213),Vector2(art.limit(),313))
 
 func _process(delta: float) -> void:
-	if not book_only and (art.room in Art.ROOMS or art.room in ["link_walk","S04","maglev_link","maglev_platform"]):
+	if not book_only and (art.room in ["day_documents","day_balcony","day_claim","day_welcome","day_platform","day_hall","day_rail"] or art.room in Art.ROOMS or art.room in ["link_walk","S04","maglev_link","maglev_platform"]):
 		if not concourse_sound.playing:
 			concourse_sound.play()
 		concourse_sound.volume_db = move_toward(concourse_sound.volume_db,-17 if walking else -32,delta*52)
@@ -757,7 +778,7 @@ func _process(delta: float) -> void:
 	if walking and art.room=="hotel_room" and phone_delay>=0:
 		phone_delay -= delta
 		if phone_delay<=0:
-			_note("","I’m getting hungry. Maybe I can order something from room service.",_night_call_prompt)
+			_note("","The phone on the desk is ringing.",_night_call_prompt)
 	if art.ride >= 0:
 		art.ride += delta
 		if art.ride >= 6:
@@ -785,10 +806,14 @@ func _process(delta: float) -> void:
 	if direction != Vector2.ZERO:
 		destination = Vector2.ZERO
 	elif destination != Vector2.ZERO:
-		if art.feet.distance_to(destination) < 4:
+		if art.feet.distance_to(destination) < 4 or (art.room=="day_balcony" and absf(art.feet.x-destination.x)<4):
 			destination = Vector2.ZERO
 		else:
 			direction = art.feet.direction_to(destination)
+			if art.room=="day_balcony":
+				direction = Vector2(signf(destination.x-art.feet.x),0)
+	if art.room=="day_balcony" and direction.x==0:
+		direction = Vector2(direction.y,0)
 	art.moving = direction != Vector2.ZERO
 	if art.moving:
 		if absf(direction.x)>absf(direction.y):
@@ -814,7 +839,7 @@ func _process(delta: float) -> void:
 			destination = Vector2.ZERO
 	if art.room=="hotel_room":
 		next = _hotel_bed_collision(art.feet,next)
-		if next.distance_to(art.feet)<0.01 and destination != Vector2.ZERO:
+		if next.distance_to(art.feet)<0.01 and destination != Vector2.ZERO and not (chapter.active and chapter.stage=="bed"):
 			destination = Vector2.ZERO
 	if art.airport():
 		if current.source=="S02":
@@ -859,7 +884,30 @@ func _process(delta: float) -> void:
 					next.y = art.feet.y
 				else:
 					next = art.feet
+	if chapter.active and chapter.stage=="bed" and destination.x>=378 and art.feet.y<270:
+		next.y = minf(275,art.feet.y+146*delta)
+		if next.x>=378:
+			next.x = 377
+	if art.room=="day_balcony":
+		next.x = clampf(next.x,44,596)
+		next.y = 112+clampf((next.x-156)*.5,0,152)
+	if art.room=="day_documents":
+		next = (art.feet+velocity*delta).clamp(Vector2(24,213),Vector2(616,501))
+		if Rect2(234,219,174,33).has_point(next):
+			next.y = art.feet.y
+			if Rect2(234,219,174,33).has_point(next):
+				next.x = art.feet.x
+	if art.room=="day_express":
+		next.y = clampf(next.y,214,259)
+	if art.room=="day_street":
+		next.y = maxf(251,next.y)
+	if art.room=="hotel_room" and destination!=Vector2.ZERO and art.feet.x>374 and destination.x<375 and art.feet.y>266:
+		next.y = maxf(next.y,281)
 	art.feet = next
+	if chapter.active:
+		chapter.tick(delta)
+		if not walking:
+			return
 	if current.source=="S12-night-price-guest" and art.feet.x <= 1072 and art.feet.y<320:
 		_night_price_guest()
 		return
@@ -894,12 +942,12 @@ func _update_interaction() -> void:
 		for index in art.encounters.size():
 			var item: Dictionary = art.encounters[index]
 			var x: float = Art.zone(item.section)*640+item.x
-			var distance := art.feet.distance_to(Vector2(x,item.y)) if art.room in ["S05","S09-night-street"] else absf(art.feet.x-x)
+			var distance := art.feet.distance_to(Vector2(x,item.y)) if art.room in ["S05","S09-night-street","link_walk"] else absf(art.feet.x-x)
 			if absf(art.feet.x-dismissed_encounter_x)>=55:
 				dismissed_encounter_x = -1000.0
 			if is_equal_approx(x,dismissed_encounter_x):
 				continue
-			var radius := 56 if art.room=="S09-night-street" else 43
+			var radius := 56 if art.room in ["S09-night-street","link_walk"] else 43
 			if distance < radius and distance < closest:
 				closest = distance
 				encounter_index = index
@@ -934,6 +982,10 @@ func _side_word(item: Dictionary) -> void:
 	_teach(item.word,"What is the Mandarin word for coffee?")
 
 func _interact() -> void:
+	if chapter.active:
+		if walking and _near():
+			chapter.interact()
+		return
 	if not walking:
 		return
 	if art.room=="S09-night-street":
@@ -967,13 +1019,15 @@ func _interact() -> void:
 				art.phone_ringing = false
 				if is_instance_valid(phone_audio):
 					phone_audio.stop()
-				_night_walk("S12-night-room","HOTEL ROOM","Leave your room",45,230)
-				_night_walk_interact()
+				_leave_room_early()
 				return
 			art.phone_ringing = false
 			if is_instance_valid(phone_audio):
 				phone_audio.stop()
 			_night_phone()
+		elif current.get("at_guide",false):
+			chapter.game = self
+			chapter.run(book.route.discount_lesson,0,_enter)
 		elif art.room=="S09-exit":
 			_clear()
 			fade.cross(_outside)
@@ -989,9 +1043,7 @@ func _interact() -> void:
 		elif art.cleared:
 			_descend()
 		elif current.source=="link_walk":
-			_clear()
-			stop += 1
-			fade.cross(_enter)
+			chapter.airport(self,"welcome")
 		elif current.source == "S03":
 			_inspection()
 		elif current.source == "S05":
@@ -1482,7 +1534,8 @@ func _submit_sentence() -> void:
 	_clear()
 	book.grade(answer,false,current.source,not review_active and not book_only)
 	_frame("REMINDER","The correct order is:")
-	_ruby("".join(PackedStringArray(exercise.tiles)),Rect2(137,236,366,45),22,12)
+	var solution := book.understood(exercise.tiles)
+	_ruby(solution.line,Rect2(137,236,366,45),22,12,solution.reading)
 	_button("Continue",Rect2(222,287,196,40),callback,true)
 
 func _translation_match(message := "Choose a Chinese word, then its meaning.") -> void:
@@ -1612,7 +1665,7 @@ func _grade(chosen: String) -> void:
 		return
 	_panel(Rect2(116,151,408,186))
 	_label("REMINDER",Rect2(126,157,388,20),12,MINT)
-	_label("Spend some time practising this word.",Rect2(126,180,388,26),14)
+	_label("Listen and try saying it once.",Rect2(126,180,388,26),14)
 	_ruby(answer,Rect2(156,210,328,53),29,15,book.words[answer][0])
 	_label(book.words[answer][1],Rect2(136,266,368,25),14,MINT)
 	_listen(answer,Rect2(474,224,34,26),true)
@@ -1650,16 +1703,7 @@ func _success(word: String) -> void:
 func _descend() -> void:
 	_clear()
 	art.cleared = false
-	await fade.cross(func():
-		art.descending = true
-		art.feet.x = 66)
-	var ride := create_tween()
-	ride.tween_property(art,"feet:x",575.0,2.65)
-	await ride.finished
-	fade.cross(func():
-		art.descending = false
-		stop += 1
-		_enter())
+	chapter.airport(self,"balcony")
 
 func _thanks_explanation() -> void:
 	_clear()
@@ -1679,6 +1723,11 @@ func _next() -> void:
 	if current.source=="S04" and card==2 and not book.records.has("谢谢你"):
 		_queue_vocab(["谢谢","谢谢你","谢谢您"],0,_thanks_explanation)
 		return
+	if current.source=="S06" and card==current.cards.size()-1:
+		chapter.game = self
+		card += 1
+		chapter.run(book.route.count_lesson,0,_finish_count)
+		return
 	card += 1
 	if current.source=="S09-metro" and card == current.cards.size():
 		at_platform = true
@@ -1686,7 +1735,8 @@ func _next() -> void:
 		current.objective = "Walk to the Line 2 gates to board"
 		_hud()
 	elif current.source=="S07" and card==2:
-		_fare()
+		chapter.game = self
+		chapter.run(book.route.fare_lesson,0,_fare)
 	elif current.source=="S08" and card==1:
 		maglev_phase = MaglevPhase.ATTENDANT
 		current.x = 170
@@ -1700,9 +1750,7 @@ func _next() -> void:
 	elif card < current.cards.size():
 		_question()
 	elif current.source=="S02-water":
-		_clear()
-		stop += 1
-		fade.cross(_enter)
+		chapter.airport(self,"welcome")
 	elif current.source=="S06-exit":
 		_clear()
 		await fade.cross(_airport_departure_done,0.45)
@@ -2036,11 +2084,17 @@ func _settle_in() -> void:
 		rain_audio.play()
 	art.phone_ringing = false
 	phone_delay = -1.0
+	if book.file.get_value("book","first_night_complete",false):
+		chapter.start(self)
+		return
 	_note("","You set your bag down. The rain taps softly at the window.",_hotel_free_walk)
 
 
 func _hotel_free_walk() -> void:
-	current = {"source":"S10-hotel-phone","x":206,"room":"HOTEL ROOM","objective":"Explore your room or leave through the door"}
+	if book.file.get_value("book","first_night_complete",false):
+		chapter.start(self)
+		return
+	current = {"source":"S10-hotel-phone","x":132,"room":"HOTEL ROOM","objective":"Explore your room or leave through the door"}
 	in_lobby = false
 	_hud()
 	art.marker = 0
@@ -2050,19 +2104,17 @@ func _hotel_free_walk() -> void:
 
 
 func _night_call_prompt() -> void:
+	current.objective = "Answer the phone on the desk"
 	_hud()
-	art.phone_ringing = true
-	art.marker = 206
-	art.marker_y = 220
-	ui.get_node("Objective").text = "Call room service or leave your room"
+	_ring_hotel_phone()
 
 
 func _ring_hotel_phone() -> void:
 	phone_delay = -1.0
 	art.phone_ringing = true
-	art.marker = 206
-	art.marker_y = 220
-	ui.get_node("Objective").text = "Answer the telephone"
+	art.marker = 132
+	art.marker_y = 247
+	ui.get_node("Objective").text = "Answer the phone on the desk"
 	if not is_instance_valid(phone_audio):
 		phone_audio = AudioStreamPlayer.new()
 		add_child(phone_audio)
@@ -2140,7 +2192,7 @@ func _night_phone() -> void:
 
 
 func _night_apology() -> void:
-	_note("","Sorry, my Chinese is not good.",_night_explain,"Continue")
+	_note("YOU","Sorry, I only caught a few words.",_night_explain,"Continue")
 
 
 func _night_explain() -> void:
@@ -2156,16 +2208,17 @@ func _night_repeat_question() -> void:
 	_panel(Rect2(53,184,534,153))
 	_label("ROOM SERVICE",Rect2(65,190,510,20),12,MINT)
 	_ruby("你饿吗？你渴吗？",Rect2(65,211,510,50),19,12,"nǐ è ma _ nǐ kě ma _")
-	_label("You hungry (question)? You thirsty (question)?",Rect2(65,266,510,24),13)
+	_label("You · hungry · question?   You · thirsty · question?",Rect2(65,256,510,19),11,MINT)
+	_label("Are you hungry? Are you thirsty?",Rect2(65,275,510,20),13)
 	_button("Continue",Rect2(394,299,174,30),_night_fridge_message,true)
 
 
 func _night_fridge_message() -> void:
-	_queue_vocab(["冰箱"],0,_night_water_recall)
+	_recall("饿","How do you say you’re hungry?",_night_water_recall)
 
 
 func _night_water_recall() -> void:
-	_recall("水","Recall the Chinese word for water.",_night_tea_and)
+	_recall("水","Ask room service for water.",_night_tea_and)
 
 
 func _night_tea_and() -> void:
@@ -2173,11 +2226,11 @@ func _night_tea_and() -> void:
 
 
 func _night_fridge_sentence() -> void:
-	_night_dialogue("ROOM SERVICE","你的冰箱里有水和茶。","nǐ de bīng xiāng lǐ yǒu shuǐ hé chá _",["你","的","冰箱","里","有","水","和","茶"],_night_have_recall)
+	_note("ROOM SERVICE","There’s water and tea in your fridge.",_night_have_recall)
 
 
 func _night_have_recall() -> void:
-	_recall("有","Recall: which word means 'to have'?",_night_possessive)
+	_recall("茶","Which drink is made from leaves?",_queue_vocab.bind(["冰箱"],0,_night_possessive))
 
 
 func _night_possessive() -> void:
@@ -2211,19 +2264,19 @@ func _night_fridge() -> void:
 
 
 func _night_drink_choice() -> void:
-	_recall("茶","Which drink is tea? Type the Chinese word.",_night_downstairs)
+	_night_review(["渴","饿","水","茶","冰箱"],_night_downstairs)
 
 
 func _night_downstairs() -> void:
-	_night_dialogue("ROOM SERVICE","食堂关门了。","shí táng guān mén le _",["食堂","关门","了"],_night_hungry_thought)
+	_note("ROOM SERVICE","Our kitchen is closed. Ask at reception about the shop nearby.",_night_hungry_thought)
 
 
 func _night_hungry_thought() -> void:
-	_note("","The canteen is closed. I’m still hungry — I’ll find something outside.",_night_room_exit)
+	_note("","I’m still hungry. I’ll ask downstairs.",_night_room_exit,"Continue",THOUGHT)
 
 
 func _night_room_exit() -> void:
-	_night_walk("S12-night-room","HOTEL ROOM","Leave your room",45,230)
+	_queue_vocab(["了"],0,_night_walk.bind("S12-night-room","HOTEL ROOM","Leave your room",45,230))
 
 
 func _night_walk(source: String, location: String, objective: String, x: int, y: int) -> void:
@@ -2319,7 +2372,7 @@ func _night_walk_interact() -> void:
 		"S12-night-water":
 			_night_walk("S12-night-cashier","7-ELEVEN","Go to the cashier",320,213)
 		"S12-night-cashier":
-			_queue_vocab(["面包","吃","买","要"],0,_night_shop_order)
+			_queue_vocab(["面包","买","和","要"],0,_night_shop_order)
 		"S12-night-shop-exit":
 			_night_return()
 		"S12-night-price-guest":
@@ -2337,7 +2390,7 @@ func _night_hunger_recall() -> void:
 
 
 func _night_shop_direction() -> void:
-	_night_dialogue("RECEPTIONIST","便利店","biàn lì diàn",["便利店"],_night_shop_walk)
+	_night_review(["冰箱","茶","水","渴"],_queue_vocab.bind(["便利店"],0,_night_shop_walk))
 
 
 func _night_shop_walk() -> void:
@@ -2367,15 +2420,15 @@ func _night_shop_arrival() -> void:
 
 
 func _night_shop_order() -> void:
-	_recall("买","Recall the verb 'buy'.",_night_shop_request)
+	_night_review(["饿","水","便利店","买"],_night_shop_request)
 
 
 func _night_shop_request() -> void:
-	_recall("面包","Recall the word for bread.",_night_shop_water)
+	_recall("面包","What did you pick up at the bakery shelf?",_night_shop_water)
 
 
 func _night_shop_water() -> void:
-	_recall("水","Recall the word for water.",_night_shop_sentence)
+	_recall("水","What did you take from the cooler?",_night_shop_sentence)
 
 
 func _night_shop_sentence() -> void:
@@ -2387,7 +2440,7 @@ func _night_shop_price() -> void:
 
 
 func _night_price_recall() -> void:
-	_recall("多少","Recall the word for 'how much'.",_night_finish)
+	_recall("多少","Ask how much the shopping costs.",_night_finish)
 
 
 func _night_finish() -> void:
@@ -2465,7 +2518,7 @@ func _night_home_room() -> void:
 	)
 	book.file.set_value("book","first_night_complete",true)
 	book.save()
-	_note("HOTEL","Back in your room, you enjoy your bread and water. Tomorrow is another day.",_hotel_free_walk)
+	_note("","I finish the last piece of bread. I can barely keep my eyes open.",_hotel_free_walk,"Continue",THOUGHT)
 
 
 # Leave arrivals directly, without an intermediate cinematic card.
@@ -2514,7 +2567,7 @@ func _night_dialogue(speaker: String, sentence: String, reading: String, words: 
 
 # Feet-based collision, with axis separation so the player can slide along the bed.
 func _hotel_bed_collision(previous: Vector2, target: Vector2) -> Vector2:
-	var bed := Rect2(322,100,222,190).grow(8)
+	var bed := Rect2(384,140,160,121).grow(5)
 	var result := previous
 	var horizontal := Vector2(target.x,previous.y)
 	if not bed.has_point(horizontal):
@@ -2907,3 +2960,23 @@ func _annotated_dialogue(sentence: String, words: Array, rect: Rect2, hanzi_size
 	ui.add_child(row)
 	row.position = rect.position
 	row.size = rect.size
+
+
+func _finish_count() -> void:
+	stop += 1
+	_enter()
+
+func _explain_parts(word: String, parts: Array, follow: Callable) -> void:
+	_show_vocab_card(word,"Continue",_note.bind("WORD PARTS",parts[2],follow))
+
+func _night_review(pool: Array, done: Callable) -> void:
+	var word := book.contextual_review(pool)
+	if word.is_empty():
+		done.call()
+	else:
+		_recall(word,book.route.review_prompts[word],done)
+
+func _leave_room_early() -> void:
+	_queue_vocab(["饿","了"],0,func():
+		_night_walk("S12-night-room","HOTEL ROOM","Leave your room",45,230)
+		_night_walk_interact())

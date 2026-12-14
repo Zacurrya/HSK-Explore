@@ -8,6 +8,7 @@ const Traveller := preload("res://scripts/player/traveller.gd")
 var people: Array[Passenger] = []
 var time := 0.0
 var skins: Array[Texture2D] = []
+var immigration_guests: Array[Texture2D] = []
 var queue_progress := 0.0
 var area := ""
 
@@ -21,6 +22,12 @@ func populate(room: String) -> void:
 			skins.append(Traveller.sheet(i,[]))
 		for look in [[2,2,1,4,1],[1,0,2,1,2],[3,3,0,0,3],[0,4,1,2,4],[2,0,2,3,1]]:
 			skins.append(Traveller.sheet(3,look))
+	if room=="S03" and immigration_guests.is_empty():
+		# Keep the same passengers when continuing directly at immigration.
+		for n in 23:
+			var look := [[1,2,1,0,3][n%5],n%5,(n+int(n/4))%3,[0,1,0,1,4,0,0][n%7],(n*2+int(n/5))%5,n%3,n%4]
+			immigration_guests.append(Traveller.sheet(3,look))
+		immigration_guests.append(Traveller.sheet(3,[1,0,1,1,4,1,1]))
 	if room in ["link_walk","S09-night-street"] and skins.size()==8:
 		for i in 9:
 			skins.append(Traveller.sheet(3,[i%5,(i+1)%5,i%3,(2*i+1)%5,1+i%4,(i/3)%3,(i+1)%4]))

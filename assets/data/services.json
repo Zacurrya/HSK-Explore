@@ -1,0 +1,89 @@
+{
+  "phone_prices": {
+    "Hotel taxi": 24,
+    "Taxi to store": 24,
+    "Taxi to hotel": 24,
+    "Bread": 5,
+    "Tea": 6,
+    "Bike hire": 3,
+    "Bread and water": 10
+  },
+  "apps": [
+    [
+      "打车",
+      "How do you say ‘get a taxi’?"
+    ],
+    [
+      "外卖",
+      "How do you say ‘food delivery’?"
+    ],
+    [
+      "付款",
+      "How do you say ‘make a payment’?"
+    ],
+    [
+      "自行车",
+      "How do you say ‘bicycle’?"
+    ]
+  ],
+  "taxi": {
+    "source": "S09-taxi",
+    "literal": "you · are · which · country · person",
+    "origin": [
+      "你是哪国人？",
+      "nǐ shì nǎ guó rén _",
+      "Where are you from?",
+      "How old are you?"
+    ],
+    "name": [
+      "你叫什么名字？",
+      "nǐ jiào shén me míng zi _",
+      "Which word did the driver use for “name”?",
+      "名字"
+    ],
+    "reply": "我叫",
+    "meaning": "What’s your name?"
+  },
+  "service": {
+    "offer": [
+      "您",
+      "要",
+      "水",
+      "或",
+      "面包",
+      "吗",
+      "？"
+    ],
+    "whisper": "Your seatmate notices your hesitation and leans closer.",
+    "translation": "“He’s asking if you want water or bread.”",
+    "responses": [
+      {
+        "line": "我要水，谢谢。",
+        "reading": "wǒ yào shuǐ _ xiè xie _",
+        "meaning": "Ask for water",
+        "result": "The waiter hands you a bottle of water."
+      },
+      {
+        "line": "我要面包，谢谢。",
+        "reading": "wǒ yào miàn bāo _ xiè xie _",
+        "meaning": "Ask for bread",
+        "result": "The waiter passes you a warm roll."
+      },
+      {
+        "line": "不要，谢谢。",
+        "reading": "bú yào _ xiè xie _",
+        "meaning": "Politely decline",
+        "result": "The waiter nods and moves down the aisle."
+      }
+    ]
+  },
+  "review_prompts": {
+    "水": "Which drink comes from the dispenser?",
+    "茶": "Which drink is made from leaves?",
+    "渴": "How do you feel when you need a drink?",
+    "饿": "Tell the cashier you’re hungry.",
+    "冰箱": "What keeps the drinks cold?",
+    "便利店": "What kind of shop did the receptionist recommend?",
+    "买": "What verb means to buy?"
+  }
+}

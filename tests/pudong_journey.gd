@@ -177,7 +177,7 @@ func _run() -> void:
 	assert(game.book.records[reviewed].level==1)
 	assert(game.book.matches("水","shui") and game.book.matches("水","shuǐ"))
 	assert(not game.book.matches("水","re"))
-	while game.stop < game.book.route.stops.size():
+	while game.stop < game.book.route.stops.size() and not game.book.file.get_value("book","first_night_complete",false):
 		var index: int = game.stop
 		if index==1:
 			game.destination = Vector2(560,234)
@@ -217,7 +217,8 @@ func _run() -> void:
 				_press("热水")
 				_press("To immigration")
 				await create_timer(.55).timeout
-				continue
+				await _onward()
+				break
 			if line[1]!="":
 				_press("Learn word")
 				if line[1]=="水":
@@ -280,7 +281,7 @@ func _run() -> void:
 	game = current_scene
 	assert(game.art.room=="hotel_room")
 	assert(game.art.traveller.get_image().get_data()==texture)
-	_press("Continue")
+	assert(game.chapter.stage=="bed")
 	_press("Phone")
 	_press("Practice vocabulary")
 	assert(game.review_active)
@@ -317,14 +318,17 @@ func _onward() -> void:
 				return
 			var target := Vector2(game.current.get("x",0),game.current.get("y",231))
 			if game.art.cleared:
+				# Exit behind the officer
 				target.y=177
+			elif room=="S03":
+				target.y=271
 			elif room=="hotel_corridor" and not src.begins_with("S12"):
 				target=Vector2(1032,218)
 			elif room=="hotel_room" and not src.begins_with("S12"):
 				if not game.art.phone_ringing:
 					await create_timer(.4).timeout
 					continue
-				target=Vector2(206,220)
+				target=Vector2(132,247)
 			elif room=="S05":
 				target.y=45 if src=="S06-exit" else 350
 			elif room=="maglev_platform" and game.maglev_phase==game.MaglevPhase.DOORS:

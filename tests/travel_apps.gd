@@ -78,10 +78,10 @@ func _run() -> void:
 	await create_timer(.7).timeout
 	assert(game.art.encounters.size()==9)
 	for item in game.art.encounters.duplicate():
-		game.art.feet = Vector2(game.Art.zone(item.section)*640+item.x,233)
+		game.art.feet = Vector2(game.Art.zone(item.section)*640+item.x,item.y+18)
 		game._update_interaction()
 		assert(game.encounter_index>=0)
-		if item.x==304:
+		if int(item.skin) in [9,12,15]:
 			await snap(item.section)
 		game._interact()
 		game.chat_primary.pressed.emit()
@@ -91,7 +91,9 @@ func _run() -> void:
 	game.art.feet = Vector2(1840,231)
 	game._interact()
 	await create_timer(.8).timeout
-	assert(game.stop==2 and game.art.room=="S03")
+	assert(game.chapter.stage=="welcome")
+	game.chapter.active=false
+	game.art.day.npc=[]
 	game.art.room="S09-night-street"
 	game.art.feet=Vector2(440,300)
 	game._night_walk("S12-night-street","SHANGHAI","Walk to the store",1680,240)
@@ -115,9 +117,12 @@ func _run() -> void:
 			await snap("street")
 		game._interact()
 		game.chat_primary.pressed.emit()
-		for w in neighbour.targets:
+		for beat in 16:
 			if game.ui.find_children("*","LineEdit",true,false).size():
-				break
+				if game.answer==neighbour.targets[1]:
+					break
+				game._typed(game.book.words[game.answer][0])
+				continue
 			for b in game.ui.find_children("*","Button",true,false):
 				if b.text=="Continue":
 					b.pressed.emit()
