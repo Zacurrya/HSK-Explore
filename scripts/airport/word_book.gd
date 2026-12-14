@@ -43,8 +43,14 @@ func learn(word: String) -> void:
 		records[word] = {"level":0, "due":0, "hits":0, "places":[]}
 		save()
 
-func grade(word: String, correct: bool, place: String) -> void:
+func grade(word: String, correct: bool, place: String, assisted := false) -> void:
 	var entry: Dictionary = records[word]
+	if correct and assisted:
+		entry["recognitions"] = int(entry.get("recognitions",0)) + 1
+		# Recognition is useful, but not independent retrieval. Offer it again soon.
+		entry.due = minf(float(entry.due),Time.get_unix_time_from_system()+60.0)
+		save()
+		return
 	if correct:
 		entry.hits += 1
 		if not entry.places.has(place):

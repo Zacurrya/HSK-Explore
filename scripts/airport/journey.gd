@@ -56,6 +56,7 @@ var tile_focus: Button
 var exercise_choices: Array
 var match_word := ""
 var match_missed := false
+var match_attempted: Dictionary = {}
 var phone_from_review := false
 var page := 0
 var book_only := false
@@ -66,6 +67,10 @@ var feedback: PanelContainer
 signal book_closed
 var current: Dictionary
 var answer := ""
+var recall_context: Dictionary = {}
+var recall_question: Array = []
+var recall_place := ""
+var recall_assisted := false
 var options: Array = []
 var callback: Callable
 
@@ -414,7 +419,7 @@ func _hud() -> void:
 		art.marker_y = 211 if maglev_phase==MaglevPhase.ATTENDANT else 193
 		if maglev_phase==MaglevPhase.TICKET:
 			art.marker_y = 147
-	art.encounters = [] if art.room=="S03" else book.route.get("encounters",[])
+	art.encounters = [] if art.room=="S03" else book.route.get("encounters",[]).filter(func(item): return not item.has("review") or (book.records.has(item.review) and item.get("requires",[]).all(func(word): return book.records.has(word))))
 	art.story_npc = current.source in ["S03","S04","S06"] or in_lobby or (current.source=="S08" and maglev_phase==MaglevPhase.ATTENDANT)
 	if art.cleared:
 		art.story_npc = false
@@ -671,14 +676,14 @@ func _chat(item: Dictionary) -> void:
 	_label(item.speaker,Rect2(118,240,404,18),11,MINT)
 	_label(item.text,Rect2(123,258,394,38),12)
 	if item.has("review"):
-		_button("Practise",Rect2(334,299,103,28),_recall.bind(item.review,item.prompt,_hud))
+		_button("Practise",Rect2(334,299,103,28),_recall.bind(item.review,item.prompt,_hud,[],item.get("context",{}),str(item.section)))
 	elif item.type == "blue":
 		_button("Learn optional word",Rect2(278,299,158,28),_side_word.bind(item),true)
 	_back(Vector2(120,301),_hud,item.type!="blue")
 
 func _side_word(item: Dictionary) -> void:
 	side_quiz = true
-	_teach(item.word,"What is the Mandarin word for coffee?")
+	_teach(item.word,"How do you say “%s”?" % item.meaning)
 
 func _interact() -> void:
 	if not walking:
@@ -791,7 +796,8 @@ func _question(after_action := false) -> void:
 		_beat(line[0],_service_offer)
 	elif line.size() > 3:
 		_panel(Rect2(53,232,534,105))
-		_label("PASSPORT OFFICER" if current.source=="S03" else ("CLERK" if current.source=="S04" else "RECEPTIONIST"),Rect2(65,238,510,20),12,MINT)
+		var speaker: String = current.get("speakers",{}).get(str(card), "PASSPORT OFFICER" if current.source=="S03" else ("CLERK" if current.source=="S04" else ("RAIL ATTENDANT" if current.source=="S07" else "RECEPTIONIST")))
+		_label(speaker,Rect2(65,238,510,20),12,MINT)
 		_label(line[3].replace("{name}",book.player_name if book.player_name else "traveller"),Rect2(65,258,510,35),17)
 		_button("Continue",Rect2(409,296,160,32),_begin_practice.bind(line[2],line[0]),true)
 	elif line[1] == "water":
@@ -977,15 +983,24 @@ func _listen(word: String, rect: Rect2, autoplay := false) -> void:
 		voice.play()
 
 func _begin_practice(word: String, prompt: String) -> void:
+	recall_context = {}
+	recall_question = []
+	recall_place = str(current.source)
+	recall_assisted = false
+	# Older saves may reach a newly added review without its earlier introduction.
+	if not book.records.has(word):
+		_teach(word,prompt)
+		return
 	if side_quiz:
 		_recall(word,prompt,_finish_side_word)
 		return
 	exercise = current.get("exercises",{}).get(str(card),{})
 	if exercise.is_empty():
-		_recall(word,prompt,_next)
+		_recall(word,prompt,_next,[],current.get("recalls",{}).get(str(card),{}))
 		return
 	answer = word
 	callback = _next
+	recall_assisted = true
 	match exercise.kind:
 		"missing":
 			_missing_word()
@@ -1006,6 +1021,7 @@ func _begin_practice(word: String, prompt: String) -> void:
 				exercise_choices.reverse()
 			match_word = ""
 			match_missed = false
+			match_attempted.clear()
 			_translation_match()
 
 func _finish_side_word() -> void:
@@ -1133,15 +1149,12 @@ func _translation_match(message := "Choose a Chinese word, then its meaning.") -
 	_panel(Rect2(58,113,524,224))
 	_label("MATCH THE TRANSLATION",Rect2(69,118,502,22),12,MINT)
 	_label(message,Rect2(69,142,502,32),14)
-	var first_available: bool = match_word.is_empty()
 	for i in exercise.words.size():
 		var word: String = exercise.words[i]
 		var translation: String = exercise_choices[i]
-		var left := _word_button(word,Rect2(77,177+i*40,227,37),_select_match.bind(word),first_available and not _is_matched(word))
+		var left := _word_button(word,Rect2(77,177+i*40,227,37),_select_match.bind(word),false)
 		if _is_matched(word) or word==match_word:
 			_label("✓" if _is_matched(word) else "›",Rect2(82,177+i*40,20,35),14,MINT)
-		if not _is_matched(word):
-			first_available = false
 		left.disabled = _is_matched(word)
 		var right := _button(book.words[translation][1],Rect2(331,177+i*40,232,34),_match_translation.bind(translation),not match_word.is_empty() and i==0 and not _is_matched(translation))
 		right.disabled = match_word.is_empty() or _is_matched(translation)
@@ -1155,6 +1168,9 @@ func _select_match(word: String) -> void:
 	_translation_match("Which meaning matches %s?" % word)
 
 func _match_translation(word: String) -> void:
+	if not match_attempted.has(match_word) and book.records.has(match_word):
+		match_attempted[match_word] = true
+		book.grade(match_word,match_word==word,str(current.source),true)
 	if match_word!=word:
 		match_missed = true
 		_translation_match("Try another meaning for %s." % match_word)
@@ -1162,13 +1178,16 @@ func _match_translation(word: String) -> void:
 	exercise_selection.append(word)
 	match_word = ""
 	if exercise_selection.size() == exercise.words.size():
-		_grade("" if match_missed else answer)
+		callback.call()
 	else:
 		_translation_match("Match another pair.")
 
 func _show_matches() -> void:
 	_clear()
-	book.grade(answer,false,current.source)
+	for word in exercise.words:
+		if not match_attempted.has(word) and book.records.has(word):
+			match_attempted[word] = true
+			book.grade(word,false,str(current.source))
 	_panel(Rect2(58,118,524,219))
 	_label("TRANSLATIONS",Rect2(69,128,502,24),12,MINT)
 	for index in exercise.words.size():
@@ -1177,14 +1196,20 @@ func _show_matches() -> void:
 		_label(book.words[word][1],Rect2(303,157+index*39,234,36),14)
 	_button("Continue",Rect2(222,287,196,40),callback,true)
 
-func _recall(word: String, prompt: String, done: Callable, question: Array = []) -> void:
+func _recall(word: String, prompt: String, done: Callable, question: Array = [], context: Dictionary = {}, place := "") -> void:
 	_clear()
 	answer = word
 	callback = done
-	if book.route.particles.has(word):
+	recall_context = context
+	recall_assisted = false
+	recall_place = place if not place.is_empty() else ("phone-review" if review_active else str(current.source))
+	if context.has("question"):
+		question = context.question
+	elif book.route.particles.has(word) and question.is_empty():
 		var lesson: Dictionary = book.route.particles[word]
 		question = [lesson.blank,lesson.clue]
 		prompt = lesson.prompt
+	recall_question = question.duplicate()
 	var top := 190 if not question.is_empty() else 232
 	_panel(Rect2(103,top,434,337-top))
 	_label("YOUR TURN",Rect2(110,top+4,420,18),11,MINT)
@@ -1216,10 +1241,10 @@ func _typed(value: String) -> void:
 
 func _choices() -> void:
 	_clear()
-	if book.route.particles.has(answer):
-		var lesson: Dictionary = book.route.particles[answer]
-		_frame("CHOOSE THE PARTICLE",lesson.prompt)
-		_ruby(lesson.blank,Rect2(65,225,510,39),17,11,lesson.clue)
+	recall_assisted = true
+	if not recall_question.is_empty():
+		_frame("CHOOSE THE WORD","Complete or interpret the sentence.")
+		_ruby(recall_question[0],Rect2(65,225,510,39),17,11,recall_question[1])
 	else:
 		_frame("CHOOSE THE WORD",book.words[answer][1])
 	options = book.records.keys()
@@ -1235,10 +1260,16 @@ func _choices() -> void:
 func _grade(chosen: String) -> void:
 	_clear()
 	var correct := chosen==answer
-	book.grade(answer,correct,current.source)
+	book.grade(answer,correct,recall_place if not recall_place.is_empty() else str(current.source),recall_assisted)
+	if not recall_context.is_empty():
+		_frame("THAT’S IT" if correct else "REMINDER", "Say the whole sentence." if correct else "Spend some time practising this word.")
+		_ruby(recall_context.filled,Rect2(65,235,510,39),18,11,recall_context.filled_reading)
+		_label(recall_context.meaning,Rect2(65,275,510,20),13,MINT)
+		_button("Continue",Rect2(400,296,166,33),callback,true)
+		return
 	if book.route.particles.has(answer):
 		var lesson: Dictionary = book.route.particles[answer]
-		_frame("THAT’S IT" if correct else "ONE MORE LOOK",lesson.rule)
+		_frame("THAT’S IT" if correct else "REMINDER",lesson.rule)
 		_ruby(lesson.filled,Rect2(65,235,510,39),18,11,lesson.filled_reading)
 		_label(lesson.translation,Rect2(65,275,510,20),13,MINT)
 		_button("Continue",Rect2(400,296,166,33),callback,true)
@@ -1248,10 +1279,10 @@ func _grade(chosen: String) -> void:
 		callback.call()
 		_success(remembered)
 		return
-	var message := "Read it aloud. This word will return in a minute."
+	var message := "Spend some time practising this word."
 	if not chosen.is_empty():
 		message = "%s means %s. Say this one again." % [chosen,book.words[chosen][1]]
-	_frame("ONE MORE LOOK",message)
+	_frame("REMINDER",message)
 	_word(answer)
 	_button("Continue",Rect2(222,292,196,40),callback,true)
 
@@ -1539,7 +1570,20 @@ func _hotel() -> void:
 	_clear()
 	_location_bar("HOTEL  •  RECEPTION")
 	_frame("CHECKED IN","Welcome, %s. Here’s your key. Your room is ready upstairs." % (book.player_name if book.player_name else "traveller"))
-	_button("Go to your room",Rect2(213,283,214,39),_settle_in,true)
+	_button("Go to your room",Rect2(325,283,214,39),_settle_in,true)
+	if book.records.has(book.route.hotel_optional.word):
+		_button("Ask about tomorrow",Rect2(102,283,214,39),_hotel_review)
+
+func _hotel_review() -> void:
+	var item: Dictionary = book.route.hotel_optional
+	_note(item.speaker,item.text,_recall.bind(item.word,item.prompt,_hotel_directions,[],{},"S09-hotel"),"Reply")
+
+func _hotel_directions() -> void:
+	var item: Dictionary = book.route.hotel_optional.followup
+	if not book.records.has(item.word):
+		_hotel()
+		return
+	_note("RECEPTIONIST",item.text,_recall.bind(item.word,item.prompt,_hotel,[],item.context,"S09-hotel"),"Try it")
 
 func _settle_in() -> void:
 	_clear()
