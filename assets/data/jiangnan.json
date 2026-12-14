@@ -1,78 +1,1467 @@
 {
   "bed": {
-    "area":"hotel_room", "room":"ROOM 1708", "objective":"Lie down on the bed", "target":[410,239],
-    "beats":[
-      ["sleep"],
-      ["thought","The hum of the air conditioner turns into the sound of water."],
-      ["dream"],
-      ["thought","I know that bridge. I’ve seen it behind Lin Tao on a hundred video calls."],
-      ["face",0,"Remember our first language exchange? You held up a spoon and I called it a fork."],
-      ["face",3,"You never let me forget it."],
-      ["thought","Tao’s my friend from China. Two years of talking online, and we’ve never met in person."],
-      ["ride",0,"I’ll show you my favourite streets. We can ride along the canal before breakfast."],
-      ["ride",1,"Or take my electric scooter. You’ll want to save your legs for the gardens."],
-      ["face",5,"You helped me find my way in English. Come to China and let me show you around."],
-      ["words","朋友","苏州"],
-      ["recall","朋友","How would you introduce Tao to someone?"],
-      ["words","等"],
-      ["line","LIN TAO",["我","在","苏州","等","你"],"I · at · Suzhou · wait for · you","I’ll be waiting for you in Suzhou."],
-      ["thought","That’s why I came. Tomorrow I’ll finally see him."]
-    ], "next":"wake"
+    "area": "hotel_room",
+    "room": "ROOM 1708",
+    "objective": "Lie down on the bed",
+    "target": [
+      410,
+      239
+    ],
+    "beats": [
+      [
+        "sleep"
+      ],
+      [
+        "thought",
+        "The hum of the air conditioner turns into the sound of water."
+      ],
+      [
+        "dream"
+      ],
+      [
+        "thought",
+        "I know that bridge. I’ve seen it behind Lin Tao on a hundred video calls."
+      ],
+      [
+        "face",
+        0,
+        "Remember our first language exchange? You held up a spoon and I called it a fork."
+      ],
+      [
+        "face",
+        3,
+        "You never let me forget it."
+      ],
+      [
+        "thought",
+        "Tao’s my friend from China. Two years of talking online, and we’ve never met in person."
+      ],
+      [
+        "ride",
+        0,
+        "I’ll show you my favourite streets. We can ride along the canal before breakfast."
+      ],
+      [
+        "ride",
+        1,
+        "Or take my electric scooter. You’ll want to save your legs for the gardens."
+      ],
+      [
+        "face",
+        5,
+        "You helped me find my way in English. Come to China and let me show you around."
+      ],
+      [
+        "words",
+        "朋友",
+        "苏州"
+      ],
+      [
+        "recall",
+        "朋友",
+        "How would you introduce Tao to someone?"
+      ],
+      [
+        "words",
+        "等"
+      ],
+      [
+        "line",
+        "LIN TAO",
+        [
+          "我",
+          "在",
+          "苏州",
+          "等",
+          "你"
+        ],
+        "I · at · Suzhou · wait for · you",
+        "I’ll be waiting for you in Suzhou."
+      ],
+      [
+        "thought",
+        "That’s why I came. Tomorrow I’ll finally see him."
+      ]
+    ],
+    "next": "wake"
   },
-  "wake":{
-    "area":"hotel_room","room":"ROOM 1708  •  MORNING","objective":"Leave room 1708","spawn":[319,235],"target":[157,215],
-    "intro":[["message","Did you get to Shanghai okay? If you’re free tonight, how about meeting in Suzhou?"],["thought","I’ve still got time for Yu Garden and a walk along the Bund before I see Tao.",["Yu Garden","the Bund"]],["say","YOU   ·   MESSAGE","Made it! I’ll catch an afternoon train. See you tonight!"]],
-    "beats":[["recall","苏州","Which city is Tao waiting in?"]],"next":"lift"
+  "wake": {
+    "area": "hotel_room",
+    "room": "ROOM 1708  •  MORNING",
+    "objective": "Leave room 1708",
+    "spawn": [
+      319,
+      235
+    ],
+    "target": [
+      157,
+      215
+    ],
+    "intro": [
+      [
+        "message",
+        "Did you get to Shanghai okay? If you’re free tonight, how about meeting in Suzhou?"
+      ],
+      [
+        "thought",
+        "I’ve still got time for Yu Garden and a walk along the Bund before I see Tao.",
+        [
+          "Yu Garden",
+          "the Bund"
+        ]
+      ],
+      [
+        "say",
+        "YOU   ·   MESSAGE",
+        "Made it! I’ll catch an afternoon train. See you tonight!"
+      ]
+    ],
+    "beats": [
+      [
+        "recall",
+        "苏州",
+        "Which city is Tao waiting in?"
+      ]
+    ],
+    "next": "lift"
   },
-  "lift":{"area":"hotel_corridor","room":"FLOOR 17","objective":"Take the lift to breakfast on 5F","spawn":[1032,235],"target":[31,242],"next":"breakfast"},
-  "lobby":{"area":"hotel_lobby","room":"RECEPTION","objective":"Return the key at reception","spawn":[550,245],"target":[320,215],
-    "beats":[["words","早上好"],["say","RECEPTION","Good morning! Checking out? The metro entrance is just down the street."],["recall","早上好","Greet the receptionist this morning."]],"next":"door"},
-  "door":{"area":"hotel_lobby","room":"RECEPTION","objective":"Walk out to East Nanjing Road","target":[320,304],"next":"street"},
-  "street":{"area":"day_street","room":"EAST NANJING ROAD","objective":"Walk to the metro entrance","spawn":[54,277],"target":[527,252],"stopper":223,
-    "beats":[["say","MRS CHEN","You’re holding the map upside down! Where are you headed?"],["thought","How do I say where I’m going?"],["words","去","豫园"],["say","MRS CHEN","Put the place right after the verb. You don’t need a separate word for “to”."],["line","MRS CHEN",["我","去","上海"],"I · go · Shanghai","I’m going to Shanghai."],["order","I’m going to Yu Garden.",["我","去","豫园"],"去"],["line","YOU",["我","去","豫园"],"I · go · Yu Garden","I’m going to Yu Garden."],["say","MRS CHEN","Line 10. It’s just one stop. Follow the purple signs."]],"next":"entry"},
-  "entry":{"area":"day_street","room":"EAST NANJING ROAD","objective":"Enter East Nanjing Road station","target":[527,252],"beats":[["words","入口"],["recall","入口","Which word marks the entrance?"]],"next":"hall"},
-  "hall":{"area":"day_hall","room":"LINE 10  •  CONCOURSE","objective":"Get a single ticket at the machine","spawn":[62,254],"target":[224,223],
-    "beats":[["recall","豫园","Type your garden destination."],["words","站"],["say","TICKET MACHINE","Single journey to Yuyuan Garden. Tap your ticket at the gate and keep it for the exit."]],"next":"gate"},
-  "gate":{"area":"day_hall","room":"LINE 10  •  CONCOURSE","objective":"Tap your ticket at the gates","target":[496,227],"next":"platform"},
-  "platform":{"area":"day_platform","room":"EAST NANJING ROAD","objective":"Board Line 10 for Yuyuan Garden","spawn":[54,245],"target":[448,219],
-    "beats":[["recall","站","What word means a station or stop?"]],"next":"train"},
-  "train":{"area":"day_train","room":"LINE 10  •  WESTBOUND","objective":"Walk to the doors for Yu Garden","spawn":[94,229],"target":[448,217],
-    "intro":[["say","ON BOARD","Next stop, Yuyuan Garden."]],"beats":[["words","出口"]],"next":"exit"},
-  "exit":{"area":"day_exit","room":"YUYUAN GARDEN STATION","objective":"Follow the exit stairs to the old city","spawn":[77,238],"target":[576,220],"beats":[["recall","出口","Which sign leads out of the station?"]],"next":"pond"},
-  "pond":{"area":"day_garden","room":"YU GARDEN","objective":"Walk along the koi pond","spawn":[40,267],"target":[534,234],"stopper":246,
-    "beats":[["say","MR WU","See that flash of gold? There’s a fish under the lotus leaves."],["words","鱼","看"],["recall","鱼","What did Mr Wu spot in the pond?"],["words","正在"],["say","MR WU","To describe something happening right now, put zhèngzài just before the action."],["line","MR WU",["我","正在","看","鱼"],"I · right now · watch · fish","I’m watching the fish."]],"next":"koi"},
-  "koi":{"area":"day_garden","room":"YU GARDEN","objective":"Watch the fish by the railing","target":[534,234],
-    "beats":[["blank","正在","我＿＿看鱼。","wǒ _ _ kàn yú _","I’m watching the fish right now."],["words","游泳"],["order","The fish is swimming.",["鱼","正在","游泳"],"正在"],["line","YOU",["鱼","正在","游泳"],"fish · right now · swim","The fish is swimming."],["message","Send me a picture when you get to the Bund. I miss the ferries!"]],"next":"leave_garden"},
-  "leave_garden":{"area":"day_garden","room":"YU GARDEN","objective":"Walk out toward the Bund","target":[609,294],"beats":[["words","外滩"],["thought","I’ll take a bike along the riverside path."]],"next":"cycle"},
-  "cycle":{"area":"day_cycle","room":"HUANGPU  •  RIVERSIDE PATH","objective":"Cycle to the Bund and return the bike","spawn":[72,270],"target":[592,268],"next":"bund"},
-  "bund":{"area":"day_bund","room":"THE BUND  •  HUANGPU","objective":"Find a view of the ferry","spawn":[33,250],"target":[363,223],
-    "beats":[["recall","外滩","Where did Tao ask for a photo?"],["thought","A ferry slips past the Pearl Tower. I’ll send Tao this view."],["words","河","船"],["order","I’m watching a boat.",["我","正在","看","船"],"正在"],["line","PHOTO SENT",["我","正在","看","船"],"I · right now · watch · boat","I’m watching a boat."],["message","Grandpa and I used to ride that ferry! Let me know when you’re on the train."]],"next":"return"},
-  "return":{"area":"day_bund","room":"THE BUND","objective":"Walk back to East Nanjing Road","target":[597,290],"beats":[["recall","河","What runs between the Bund and Pudong?"],["thought","Back at Line 10. This time I need a train marked Hongqiao Railway Station."]],"next":"west"},
-  "west":{"area":"day_platform","room":"LINE 10  •  HONGQIAO","objective":"Board for Hongqiao Railway Station","spawn":[68,254],"target":[448,218],"next":"west_train"},
-  "west_train":{"area":"day_train","room":"LINE 10  •  HONGQIAO","objective":"Get off at the railway station","spawn":[75,235],"target":[448,220],"beats":[["words","火车"]],"next":"rail"},
-  "rail": {"area": "day_transfer", "room": "HONGQIAO  •  B1", "objective": "Show your ID at the departures entrance →", "target": [790, 240], "beats": [["say", "STATION STAFF", "For the train to Suzhou, take the escalator to departures on 2F. May I see your travel document?"], ["recall", "护照", "Which document did you show at immigration?"], ["recall", "火车", "Which vehicle are you here to catch?"], ["order", "I’m going to Suzhou.", ["我", "去", "苏州"], "去"]], "next": "gate_pair", "spawn": [78, 248], "npc": [830, 202, 3]},
-  "gate_pair": {"area": "day_rail", "room": "HONGQIAO  •  2F", "objective": "Meet the visitor by gates 1A–2A →", "target": [632, 242], "beats": [["say", "ANA  •  SPAIN", "It’s my first train in China. Is the big number my gate or my coach?"], ["digits", "一", "二", "三"], ["ticket", "Ana", "Hangzhou", 2, "A", 1, "03F", "Which gate number should Ana follow?"], ["recall", "一", "Ana’s coach was 01. How do you say that number?"], ["say", "ANA", "Got it. The letter tells me which side of the hall to use. Thanks!"]], "next": "gate_four", "spawn": [82, 252], "npc": [663, 217, 1]},
-  "gate_four": {"area": "day_rail", "room": "HONGQIAO  •  2F", "objective": "Find the couple by gates 3A–4A →", "target": [1160, 242], "beats": [["say", "SAM  •  CANADA", "We have two tickets. Can you help us find our gates? Our trains leave eight minutes apart."], ["digits", "四", "五", "六"], ["ticket", "Sam", "Beijing", 4, "A", 6, "05D", "Read Sam’s gate number aloud, then type it."], ["recall", "张", "Which measure word goes between a number and “ticket”?"], ["ticket", "Jo", "Beijing", 6, "B", 4, "05A", "Which gate number does Jo need?"], ["say", "JO", "I’ll cross over to the B side. You’ve saved me a long walk!"]], "next": "rail_desk", "npc": [1190, 215, 2]},
-  "rail_desk": {"area": "day_rail", "room": "HONGQIAO  •  2F", "objective": "Ask the ticket clerk at the central desk →", "target": [1792, 242], "beats": [["say", "TICKET CLERK", "Suzhou? Let me check the departures board. Watch my hand for your gate number."], ["digits", "七", "八", "九"], ["eight", "TICKET CLERK", "A raised thumb and an outstretched index finger are a common way to show eight in China."], ["recall", "八", "Which number did the clerk show with one hand?"], ["say", "TICKET CLERK", "Gate 8A, on this side. Follow the blue signs to your right. Your seat is in coach 3."]], "next": "rail_visitor"},
-  "rail_visitor": {"area": "day_rail", "room": "HONGQIAO  •  2F", "objective": "Help the visitor by gates 5A–6A →", "target": [2210, 242], "beats": [["say", "AMINA  •  KENYA", "My train leaves soon. Can you tell me my gate number in Chinese so I can ask for directions?"], ["ticket", "Amina", "Wuxi", 9, "A", 7, "08C", "Which gate number should Amina ask for?"], ["thought", "Now, which gate did the clerk show me?"], ["recall", "八", "Recall your gate number for Suzhou."]], "next": "boarding", "npc": [2240, 212, 0]},
-  "boarding": {"area": "day_rail", "room": "HONGQIAO  •  2F", "objective": "Board at gate 8A on the A side →", "target": [2874, 242], "beats": [["say", "GATE STAFF", "Your passport matches the booking. Head down to platform 8 and look for coach 3."]], "next": "rail_platform"},
-  "rail_platform": {"area": "day_rail_platform", "room": "HONGQIAO  •  PLATFORM 8", "objective": "Walk to coach 3 for Suzhou →", "target": [1296, 231], "beats": [["ticket", "You", "Suzhou", 8, "A", 3, "06F", "Which coach number is on your booking?", "coach"], ["recall", "苏州", "Which city is printed on your ticket?"]], "next": "express", "spawn": [86, 255]},
-  "express":{"area":"day_express","room":"HIGH-SPEED RAIL","objective":"Collect your bag and get off at Suzhou","spawn":[86,244],"target":[542,217],
-    "intro":[["chapter","Canals at Dusk · The bullet train pulls out of Hongqiao."],["message","I’ll meet you by the stone bridge on Pingjiang Road. Look for the green jacket!"],["thought","The city gives way to canals and low rooftops. I wonder if his voice will sound different in person."]],
-    "beats":[["words","桥"],["thought","We’re here. I’ll look for the exit signs."]],"next":"suzhou_station"},
-  "suzhou_station":{"area":"day_suzhou_station","room":"SUZHOU STATION","objective":"Leave the station for Pingjiang Road","spawn":[75,263],"target":[557,217],"intro":[["thought","Tao’s pin is on Pingjiang Road. I’ll head to the old town."]],"next":"bridge"},
-  "bridge":{"area":"day_canal","room":"SUZHOU  •  PINGJIANG ROAD","objective":"Meet Lin Tao by the stone bridge","spawn":[48,265],"target":[440,226],
-    "beats":[["recall","桥","What landmark is Tao waiting beside?"],["face",2,"Wait. Is that really you?"],["face",1,"Your voice sounds exactly the same!"],["thought","All those calls, and for once neither of us has to say “Can you hear me?”"],["words","见面"],["face",7,"We finally get to meet in person. Ready for the grand tour?"],["recall","朋友","Introduce Tao as your friend."],["face",0,"Shuangta Market is that way, and the garden is up the canal. Pick whichever you want to see first." ]],"next":"together"},
-  "together":{"area":"day_canal","room":"SUZHOU  •  PINGJIANG ROAD","objective":"Explore the market or garden with Tao","target":[443,226],"arrivals":{"suzhou_market":[100,270],"suzhou_garden":[537,270]},
-    "exits":[{"x":42,"y":267,"to":"suzhou_market"},{"x":594,"y":264,"to":"suzhou_garden"}],
-    "beats":[["face",5,"Remember when I called a spoon a fork? I’ve been practising."],["recall","见面","How do you say ‘meet in person’?" ]],"next":"together"},
-  "suzhou_market":{"area":"day_suzhou_market","room":"SHUANGTA MARKET","objective":"Order noodles or take the lane to the garden","spawn":[90,275],"arrivals":{"suzhou_garden":[537,271]},"target":[300,227],"host":"NOODLE SELLER","repeat":"Bowl’s ready! Take a seat or carry on to the garden.",
-    "exits":[{"x":42,"y":264,"to":"together"},{"x":596,"y":266,"to":"suzhou_garden"}],
-    "beats":[["say","NOODLE SELLER","I sell noodles by the bowl."],["words","碗"],["say","NOODLE SELLER","Put the number before 碗, then name what goes in the bowl."],["blank","碗","我要一＿＿面条。","wǒ yào yì _ miàn tiáo _","I’d like one bowl of noodles."],["say","NOODLE SELLER","Coming right up. The lane on the right leads toward the garden."]],"next":"suzhou_market"},
-  "suzhou_garden":{"area":"day_suzhou_garden","room":"HUMBLE ADMINISTRATOR’S GARDEN","objective":"Ask about entry or follow the path to the pond","spawn":[92,273],"arrivals":{"suzhou_market":[537,271],"suzhou_pond":[310,251]},"target":[365,215],"host":"GARDEN VISITOR","repeat":"The lotus pond is through the moon gate. The market lane is to the east.",
-    "exits":[{"x":41,"y":264,"to":"together"},{"x":594,"y":266,"to":"suzhou_market"},{"x":315,"y":210,"to":"suzhou_pond"}],
-    "beats":[["say","GARDEN VISITOR","The moon gate marks the entrance to the pond path."],["blank","入口","这是＿＿。","zhè shì _ _ _","This is the entrance."],["say","GARDEN VISITOR","Take your time. The pond is just inside."]],"next":"suzhou_garden"},
-  "suzhou_pond":{"area":"day_suzhou_pond","room":"GARDEN  •  LOTUS POND","objective":"Describe what you see or return through the gate","spawn":[92,265],"target":[402,229],"host":"LIN TAO","repeat":"Let’s take one more look before we go.",
-    "exits":[{"x":42,"y":264,"to":"suzhou_garden"}],
-    "beats":[["say","LIN TAO","Look under the lotus leaves. Can you see what I’m watching?"],["blank","正在","我＿＿看鱼。","wǒ _ _ kàn yú _","I’m watching the fish right now."]],"next":"suzhou_pond"}
+  "lift": {
+    "area": "hotel_corridor",
+    "room": "FLOOR 17",
+    "objective": "Take the lift to breakfast on 5F",
+    "spawn": [
+      1032,
+      235
+    ],
+    "target": [
+      31,
+      242
+    ],
+    "next": "breakfast"
+  },
+  "lobby": {
+    "area": "hotel_lobby",
+    "room": "RECEPTION",
+    "objective": "Return the key at reception",
+    "spawn": [
+      550,
+      245
+    ],
+    "target": [
+      320,
+      215
+    ],
+    "beats": [
+      [
+        "words",
+        "早上好"
+      ],
+      [
+        "say",
+        "RECEPTION",
+        "Good morning! Checking out? The metro entrance is just down the street."
+      ],
+      [
+        "recall",
+        "早上好",
+        "Greet the receptionist this morning."
+      ]
+    ],
+    "next": "door"
+  },
+  "door": {
+    "area": "hotel_lobby",
+    "room": "RECEPTION",
+    "objective": "Walk out to East Nanjing Road",
+    "target": [
+      320,
+      304
+    ],
+    "next": "street"
+  },
+  "street": {
+    "area": "day_street",
+    "room": "EAST NANJING ROAD",
+    "objective": "Walk to the metro entrance",
+    "spawn": [
+      54,
+      277
+    ],
+    "target": [
+      527,
+      252
+    ],
+    "stopper": 223,
+    "beats": [
+      [
+        "say",
+        "MRS CHEN",
+        "You’re holding the map upside down! Where are you headed?"
+      ],
+      [
+        "thought",
+        "How do I say where I’m going?"
+      ],
+      [
+        "words",
+        "去",
+        "豫园"
+      ],
+      [
+        "say",
+        "MRS CHEN",
+        "Put the place right after the verb. You don’t need a separate word for “to”."
+      ],
+      [
+        "line",
+        "MRS CHEN",
+        [
+          "我",
+          "去",
+          "上海"
+        ],
+        "I · go · Shanghai",
+        "I’m going to Shanghai."
+      ],
+      [
+        "order",
+        "I’m going to Yu Garden.",
+        [
+          "我",
+          "去",
+          "豫园"
+        ],
+        "去"
+      ],
+      [
+        "line",
+        "YOU",
+        [
+          "我",
+          "去",
+          "豫园"
+        ],
+        "I · go · Yu Garden",
+        "I’m going to Yu Garden."
+      ],
+      [
+        "say",
+        "MRS CHEN",
+        "Line 10. It’s just one stop. Follow the purple signs."
+      ]
+    ],
+    "next": "entry"
+  },
+  "entry": {
+    "area": "day_street",
+    "room": "EAST NANJING ROAD",
+    "objective": "Enter East Nanjing Road station",
+    "target": [
+      527,
+      252
+    ],
+    "beats": [
+      [
+        "words",
+        "入口"
+      ],
+      [
+        "recall",
+        "入口",
+        "Which word marks the entrance?"
+      ]
+    ],
+    "next": "hall"
+  },
+  "hall": {
+    "area": "day_hall",
+    "room": "LINE 10  •  CONCOURSE",
+    "objective": "Get a single ticket at the machine",
+    "spawn": [
+      62,
+      254
+    ],
+    "target": [
+      224,
+      223
+    ],
+    "beats": [
+      [
+        "recall",
+        "豫园",
+        "Type your garden destination."
+      ],
+      [
+        "words",
+        "站"
+      ],
+      [
+        "say",
+        "TICKET MACHINE",
+        "Single journey to Yuyuan Garden. Tap your ticket at the gate and keep it for the exit."
+      ]
+    ],
+    "next": "gate"
+  },
+  "gate": {
+    "area": "day_hall",
+    "room": "LINE 10  •  CONCOURSE",
+    "objective": "Tap your ticket at the gates",
+    "target": [
+      496,
+      227
+    ],
+    "next": "platform"
+  },
+  "platform": {
+    "area": "day_platform",
+    "room": "EAST NANJING ROAD",
+    "objective": "Board Line 10 for Yuyuan Garden",
+    "spawn": [
+      54,
+      245
+    ],
+    "target": [
+      448,
+      219
+    ],
+    "beats": [
+      [
+        "recall",
+        "站",
+        "What word means a station or stop?"
+      ]
+    ],
+    "next": "train"
+  },
+  "train": {
+    "area": "day_train",
+    "room": "LINE 10  •  WESTBOUND",
+    "objective": "Walk to the doors for Yu Garden",
+    "spawn": [
+      94,
+      229
+    ],
+    "target": [
+      448,
+      217
+    ],
+    "intro": [
+      [
+        "say",
+        "ON BOARD",
+        "Next stop, Yuyuan Garden."
+      ]
+    ],
+    "beats": [
+      [
+        "words",
+        "出口"
+      ]
+    ],
+    "next": "exit"
+  },
+  "exit": {
+    "area": "day_exit",
+    "room": "YUYUAN GARDEN STATION",
+    "objective": "Follow the exit stairs to the old city",
+    "spawn": [
+      77,
+      238
+    ],
+    "target": [
+      576,
+      220
+    ],
+    "beats": [
+      [
+        "recall",
+        "出口",
+        "Which sign leads out of the station?"
+      ]
+    ],
+    "next": "pond"
+  },
+  "pond": {
+    "area": "day_garden",
+    "room": "YU GARDEN",
+    "objective": "Walk along the koi pond",
+    "spawn": [
+      40,
+      267
+    ],
+    "target": [
+      534,
+      234
+    ],
+    "stopper": 246,
+    "beats": [
+      [
+        "say",
+        "MR WU",
+        "See that flash of gold? There’s a fish under the lotus leaves."
+      ],
+      [
+        "words",
+        "鱼",
+        "看"
+      ],
+      [
+        "recall",
+        "鱼",
+        "What did Mr Wu spot in the pond?"
+      ],
+      [
+        "words",
+        "正在"
+      ],
+      [
+        "say",
+        "MR WU",
+        "To describe something happening right now, put zhèngzài just before the action."
+      ],
+      [
+        "line",
+        "MR WU",
+        [
+          "我",
+          "正在",
+          "看",
+          "鱼"
+        ],
+        "I · right now · watch · fish",
+        "I’m watching the fish."
+      ]
+    ],
+    "next": "koi"
+  },
+  "koi": {
+    "area": "day_garden",
+    "room": "YU GARDEN",
+    "objective": "Watch the fish by the railing",
+    "target": [
+      534,
+      234
+    ],
+    "beats": [
+      [
+        "blank",
+        "正在",
+        "我＿＿看鱼。",
+        "wǒ _ _ kàn yú _",
+        "I’m watching the fish right now."
+      ],
+      [
+        "words",
+        "游泳"
+      ],
+      [
+        "order",
+        "The fish is swimming.",
+        [
+          "鱼",
+          "正在",
+          "游泳"
+        ],
+        "正在"
+      ],
+      [
+        "line",
+        "YOU",
+        [
+          "鱼",
+          "正在",
+          "游泳"
+        ],
+        "fish · right now · swim",
+        "The fish is swimming."
+      ],
+      [
+        "message",
+        "Send me a picture when you get to the Bund. I miss the ferries!"
+      ]
+    ],
+    "next": "leave_garden"
+  },
+  "leave_garden": {
+    "area": "day_garden",
+    "room": "YU GARDEN",
+    "objective": "Walk out toward the Bund",
+    "target": [
+      609,
+      294
+    ],
+    "beats": [
+      [
+        "words",
+        "外滩"
+      ],
+      [
+        "thought",
+        "I’ll take a bike along the riverside path."
+      ]
+    ],
+    "next": "cycle"
+  },
+  "cycle": {
+    "area": "day_cycle",
+    "room": "HUANGPU  •  RIVERSIDE PATH",
+    "objective": "Cycle to the Bund and return the bike",
+    "spawn": [
+      72,
+      270
+    ],
+    "target": [
+      592,
+      268
+    ],
+    "next": "bund"
+  },
+  "bund": {
+    "area": "day_bund",
+    "room": "THE BUND  •  HUANGPU",
+    "objective": "Find a view of the ferry",
+    "spawn": [
+      33,
+      250
+    ],
+    "target": [
+      363,
+      223
+    ],
+    "beats": [
+      [
+        "recall",
+        "外滩",
+        "Where did Tao ask for a photo?"
+      ],
+      [
+        "thought",
+        "A ferry slips past the Pearl Tower. I’ll send Tao this view."
+      ],
+      [
+        "words",
+        "河",
+        "船"
+      ],
+      [
+        "order",
+        "I’m watching a boat.",
+        [
+          "我",
+          "正在",
+          "看",
+          "船"
+        ],
+        "正在"
+      ],
+      [
+        "line",
+        "PHOTO SENT",
+        [
+          "我",
+          "正在",
+          "看",
+          "船"
+        ],
+        "I · right now · watch · boat",
+        "I’m watching a boat."
+      ],
+      [
+        "message",
+        "Grandpa and I used to ride that ferry! Let me know when you’re on the train."
+      ]
+    ],
+    "next": "return"
+  },
+  "return": {
+    "area": "day_bund",
+    "room": "THE BUND",
+    "objective": "Walk back to East Nanjing Road",
+    "target": [
+      597,
+      290
+    ],
+    "beats": [
+      [
+        "recall",
+        "河",
+        "What runs between the Bund and Pudong?"
+      ],
+      [
+        "thought",
+        "Back at Line 10. This time I need a train marked Hongqiao Railway Station."
+      ]
+    ],
+    "next": "west"
+  },
+  "west": {
+    "area": "day_platform",
+    "room": "LINE 10  •  HONGQIAO",
+    "objective": "Board for Hongqiao Railway Station",
+    "spawn": [
+      68,
+      254
+    ],
+    "target": [
+      448,
+      218
+    ],
+    "next": "west_train"
+  },
+  "west_train": {
+    "area": "day_train",
+    "room": "LINE 10  •  HONGQIAO",
+    "objective": "Get off at the railway station",
+    "spawn": [
+      75,
+      235
+    ],
+    "target": [
+      448,
+      220
+    ],
+    "beats": [
+      [
+        "words",
+        "火车"
+      ]
+    ],
+    "next": "rail"
+  },
+  "rail": {
+    "area": "day_transfer",
+    "room": "HONGQIAO  •  B1",
+    "objective": "Show your ID at the departures entrance →",
+    "target": [
+      790,
+      240
+    ],
+    "beats": [
+      [
+        "say",
+        "STATION STAFF",
+        "For the train to Suzhou, take the escalator to departures on 2F. May I see your travel document?"
+      ],
+      [
+        "recall",
+        "护照",
+        "Which document did you show at immigration?"
+      ],
+      [
+        "recall",
+        "火车",
+        "Which vehicle are you here to catch?"
+      ],
+      [
+        "order",
+        "I’m going to Suzhou.",
+        [
+          "我",
+          "去",
+          "苏州"
+        ],
+        "去"
+      ]
+    ],
+    "next": "gate_pair",
+    "spawn": [
+      78,
+      248
+    ],
+    "npc": [
+      830,
+      202,
+      3
+    ]
+  },
+  "gate_pair": {
+    "area": "day_rail",
+    "room": "HONGQIAO  •  2F",
+    "objective": "Meet the visitor by gates 1A–2A →",
+    "target": [
+      632,
+      242
+    ],
+    "beats": [
+      [
+        "say",
+        "ANA  •  SPAIN",
+        "It’s my first train in China. Is the big number my gate or my coach?"
+      ],
+      [
+        "digits",
+        "一",
+        "二",
+        "三"
+      ],
+      [
+        "ticket",
+        "Ana",
+        "Hangzhou",
+        2,
+        "A",
+        1,
+        "03F",
+        "Which gate number should Ana follow?"
+      ],
+      [
+        "recall",
+        "一",
+        "Ana’s coach was 01. How do you say that number?"
+      ],
+      [
+        "say",
+        "ANA",
+        "Got it. The letter tells me which side of the hall to use. Thanks!"
+      ]
+    ],
+    "next": "gate_four",
+    "spawn": [
+      82,
+      252
+    ],
+    "npc": [
+      663,
+      217,
+      1
+    ]
+  },
+  "gate_four": {
+    "area": "day_rail",
+    "room": "HONGQIAO  •  2F",
+    "objective": "Find the couple by gates 3A–4A →",
+    "target": [
+      1160,
+      242
+    ],
+    "beats": [
+      [
+        "say",
+        "SAM  •  CANADA",
+        "We have two tickets. Can you help us find our gates? Our trains leave eight minutes apart."
+      ],
+      [
+        "digits",
+        "四",
+        "五",
+        "六"
+      ],
+      [
+        "ticket",
+        "Sam",
+        "Beijing",
+        4,
+        "A",
+        6,
+        "05D",
+        "Read Sam’s gate number aloud, then type it."
+      ],
+      [
+        "recall",
+        "张",
+        "Which measure word goes between a number and “ticket”?"
+      ],
+      [
+        "ticket",
+        "Jo",
+        "Beijing",
+        6,
+        "B",
+        4,
+        "05A",
+        "Which gate number does Jo need?"
+      ],
+      [
+        "say",
+        "JO",
+        "I’ll cross over to the B side. You’ve saved me a long walk!"
+      ]
+    ],
+    "next": "rail_desk",
+    "npc": [
+      1190,
+      215,
+      2
+    ]
+  },
+  "rail_desk": {
+    "area": "day_rail",
+    "room": "HONGQIAO  •  2F",
+    "objective": "Ask the ticket clerk at the central desk →",
+    "target": [
+      1792,
+      242
+    ],
+    "beats": [
+      [
+        "say",
+        "TICKET CLERK",
+        "Suzhou? Let me check the departures board. Watch my hand for your gate number."
+      ],
+      [
+        "digits",
+        "七",
+        "八",
+        "九"
+      ],
+      [
+        "eight",
+        "TICKET CLERK",
+        "A raised thumb and an outstretched index finger are a common way to show eight in China."
+      ],
+      [
+        "recall",
+        "八",
+        "Which number did the clerk show with one hand?"
+      ],
+      [
+        "say",
+        "TICKET CLERK",
+        "Gate 8A, on this side. Follow the blue signs to your right. Your seat is in coach 3."
+      ]
+    ],
+    "next": "rail_visitor"
+  },
+  "rail_visitor": {
+    "area": "day_rail",
+    "room": "HONGQIAO  •  2F",
+    "objective": "Help the visitor by gates 5A–6A →",
+    "target": [
+      2210,
+      242
+    ],
+    "beats": [
+      [
+        "say",
+        "AMINA  •  KENYA",
+        "My train leaves soon. Can you tell me my gate number in Chinese so I can ask for directions?"
+      ],
+      [
+        "ticket",
+        "Amina",
+        "Wuxi",
+        9,
+        "A",
+        7,
+        "08C",
+        "Which gate number should Amina ask for?"
+      ],
+      [
+        "thought",
+        "Now, which gate did the clerk show me?"
+      ],
+      [
+        "recall",
+        "八",
+        "Recall your gate number for Suzhou."
+      ]
+    ],
+    "next": "boarding",
+    "npc": [
+      2240,
+      212,
+      0
+    ]
+  },
+  "boarding": {
+    "area": "day_rail",
+    "room": "HONGQIAO  •  2F",
+    "objective": "Board at gate 8A on the A side →",
+    "target": [
+      2874,
+      242
+    ],
+    "beats": [
+      [
+        "say",
+        "GATE STAFF",
+        "Your passport matches the booking. Head down to platform 8 and look for coach 3."
+      ]
+    ],
+    "next": "rail_platform"
+  },
+  "rail_platform": {
+    "area": "day_rail_platform",
+    "room": "HONGQIAO  •  PLATFORM 8",
+    "objective": "Walk to coach 3 for Suzhou →",
+    "target": [
+      1296,
+      231
+    ],
+    "beats": [
+      [
+        "ticket",
+        "You",
+        "Suzhou",
+        8,
+        "A",
+        3,
+        "06F",
+        "Which coach number is on your booking?",
+        "coach"
+      ],
+      [
+        "recall",
+        "苏州",
+        "Which city is printed on your ticket?"
+      ]
+    ],
+    "next": "express",
+    "spawn": [
+      86,
+      255
+    ]
+  },
+  "express": {
+    "area": "day_express",
+    "room": "HIGH-SPEED RAIL",
+    "objective": "Collect your bag and get off at Suzhou",
+    "spawn": [
+      86,
+      244
+    ],
+    "target": [
+      542,
+      217
+    ],
+    "intro": [
+      [
+        "chapter",
+        "Canals at Dusk · The bullet train pulls out of Hongqiao."
+      ],
+      [
+        "message",
+        "I’ll meet you by the stone bridge on Pingjiang Road. Look for the green jacket!"
+      ],
+      [
+        "thought",
+        "The city gives way to canals and low rooftops. I wonder if his voice will sound different in person."
+      ]
+    ],
+    "beats": [
+      [
+        "words",
+        "桥"
+      ],
+      [
+        "thought",
+        "We’re here. I’ll look for the exit signs."
+      ]
+    ],
+    "next": "suzhou_station"
+  },
+  "suzhou_station": {
+    "area": "day_suzhou_station",
+    "room": "SUZHOU STATION",
+    "objective": "Leave the station for Pingjiang Road",
+    "spawn": [
+      75,
+      263
+    ],
+    "target": [
+      557,
+      217
+    ],
+    "intro": [
+      [
+        "thought",
+        "Tao’s pin is on Pingjiang Road. I’ll head to the old town."
+      ]
+    ],
+    "next": "bridge"
+  },
+  "bridge": {
+    "area": "day_canal",
+    "room": "SUZHOU  •  PINGJIANG ROAD",
+    "objective": "Meet Lin Tao by the stone bridge",
+    "spawn": [
+      48,
+      265
+    ],
+    "target": [
+      440,
+      226
+    ],
+    "beats": [
+      [
+        "recall",
+        "桥",
+        "What landmark is Tao waiting beside?"
+      ],
+      [
+        "face",
+        2,
+        "Wait. Is that really you?"
+      ],
+      [
+        "face",
+        1,
+        "Your voice sounds exactly the same!"
+      ],
+      [
+        "thought",
+        "All those calls, and for once neither of us has to say “Can you hear me?”"
+      ],
+      [
+        "words",
+        "见面"
+      ],
+      [
+        "face",
+        7,
+        "We finally get to meet in person. Ready for the grand tour?"
+      ],
+      [
+        "recall",
+        "朋友",
+        "Introduce Tao as your friend."
+      ],
+      [
+        "line",
+        "LIN TAO",
+        [
+          "他",
+          "在",
+          "看",
+          "船"
+        ],
+        "he · in the middle of · watch · boat",
+        "He is watching the boats."
+      ],
+      [
+        "line",
+        "LIN TAO",
+        [
+          "她",
+          "在",
+          "看",
+          "鱼"
+        ],
+        "she · in the middle of · watch · fish",
+        "She is watching the fish."
+      ],
+      [
+        "say",
+        "LIN TAO",
+        "See the man by the canal and the woman beside the water? In writing, their pronouns look different, even though they sound the same."
+      ],
+      [
+        "face",
+        0,
+        "Shuangta Market is that way, and the garden is up the canal. Pick whichever you want to see first."
+      ]
+    ],
+    "next": "together"
+  },
+  "together": {
+    "area": "day_canal",
+    "room": "SUZHOU  •  PINGJIANG ROAD",
+    "objective": "Explore the market or garden with Tao",
+    "target": [
+      443,
+      226
+    ],
+    "arrivals": {
+      "suzhou_market": [
+        100,
+        270
+      ],
+      "suzhou_garden": [
+        537,
+        270
+      ]
+    },
+    "exits": [
+      {
+        "x": 42,
+        "y": 267,
+        "to": "suzhou_market"
+      },
+      {
+        "x": 594,
+        "y": 264,
+        "to": "suzhou_garden"
+      }
+    ],
+    "beats": [
+      [
+        "face",
+        5,
+        "Remember when I called a spoon a fork? I’ve been practising."
+      ],
+      [
+        "recall",
+        "见面",
+        "How do you say ‘meet in person’?"
+      ]
+    ],
+    "next": "together"
+  },
+  "suzhou_market": {
+    "area": "day_suzhou_market",
+    "room": "SHUANGTA MARKET",
+    "objective": "Listen to customers and order Suzhou noodles",
+    "spawn": [
+      90,
+      275
+    ],
+    "arrivals": {
+      "suzhou_garden": [
+        537,
+        271
+      ]
+    },
+    "target": [
+      300,
+      227
+    ],
+    "host": "NOODLE SELLER",
+    "repeat": "Enjoy the noodles! The lane on the right leads toward the garden.",
+    "exits": [
+      {
+        "x": 42,
+        "y": 264,
+        "to": "together"
+      },
+      {
+        "x": 596,
+        "y": 266,
+        "to": "suzhou_garden"
+      }
+    ],
+    "beats": [
+      [
+        "thought",
+        "There’s a queue at the noodle counter. Tao and I listen to the customers ahead of us."
+      ],
+      [
+        "words",
+        "要",
+        "吃",
+        "面条"
+      ],
+      [
+        "line",
+        "CUSTOMER 1",
+        [
+          "我",
+          "要",
+          "面条",
+          "。"
+        ],
+        "I · want · noodles",
+        "I’d like noodles."
+      ],
+      [
+        "recall",
+        "要",
+        "Which familiar word expresses what the customer wants?"
+      ],
+      [
+        "say",
+        "LIN TAO",
+        "You used that word when asking for water in Shanghai. Listen to what the next customer says."
+      ],
+      [
+        "words",
+        "想"
+      ],
+      [
+        "line",
+        "CUSTOMER 2",
+        [
+          "我",
+          "想",
+          "吃",
+          "面条",
+          "。"
+        ],
+        "I · would like · eat · noodles",
+        "I’d like to eat noodles."
+      ],
+      [
+        "say",
+        "LIN TAO",
+        "Put the softer wish word before a verb. The same pattern works with eating, drinking, going somewhere or looking at something."
+      ],
+      [
+        "blank",
+        "想",
+        "我＿吃面条。",
+        "wǒ _ chī miàn tiáo _",
+        "I’d like to eat noodles."
+      ],
+      [
+        "blank",
+        "吃",
+        "我想＿面条。",
+        "wǒ xiǎng _ miàn tiáo _",
+        "I’d like to eat noodles."
+      ],
+      [
+        "line",
+        "CUSTOMER 3",
+        [
+          "想",
+          "吃",
+          "面条",
+          "。"
+        ],
+        "would like · eat · noodles",
+        "I’d like to eat noodles."
+      ],
+      [
+        "say",
+        "LIN TAO",
+        "Notice how she left out the word for ‘I’? When the listener knows who is speaking, you can leave the subject out. The shorter ordering phrase uses the familiar ‘want’ followed directly by the food."
+      ],
+      [
+        "line",
+        "CUSTOMER 3",
+        [
+          "要",
+          "面条",
+          "，",
+          "谢谢",
+          "。"
+        ],
+        "want · noodles · thank you",
+        "Noodles, please. Thank you."
+      ],
+      [
+        "order",
+        "Shorten the order to ‘Noodles, please.’",
+        [
+          "要",
+          "面条"
+        ],
+        "要"
+      ],
+      [
+        "words",
+        "碗"
+      ],
+      [
+        "recall",
+        "碗",
+        "Remember breakfast at the hotel. Which measure word counts bowls?"
+      ],
+      [
+        "order",
+        "Three bowls of noodles.",
+        [
+          "三",
+          "碗",
+          "面条"
+        ],
+        "碗"
+      ],
+      [
+        "say",
+        "NOODLE SELLER",
+        "This counter specialises in Suzhou-style noodles. Here’s the name on the menu."
+      ],
+      [
+        "words",
+        "苏式面"
+      ],
+      [
+        "recall",
+        "苏式面",
+        "What are the Suzhou-style noodles called?"
+      ],
+      [
+        "say",
+        "LIN TAO",
+        "Let me order for us. Listen for the new verb: to order food."
+      ],
+      [
+        "words",
+        "点"
+      ],
+      [
+        "line",
+        "LIN TAO",
+        [
+          "我",
+          "想",
+          "点",
+          "三",
+          "碗",
+          "苏式面",
+          "。"
+        ],
+        "I · would like · order · three · bowlfuls · Suzhou-style noodles",
+        "I’d like to order three bowls of Suzhou-style noodles."
+      ],
+      [
+        "blank",
+        "三",
+        "我想点＿碗苏式面。",
+        "wǒ xiǎng diǎn _ wǎn sū shì miàn _",
+        "How many bowls did Tao order?"
+      ],
+      [
+        "blank",
+        "碗",
+        "我要三＿苏式面。",
+        "wǒ yào sān _ sū shì miàn _",
+        "I’d like three bowls of Suzhou-style noodles."
+      ],
+      [
+        "blank",
+        "点",
+        "我想＿三碗苏式面。",
+        "wǒ xiǎng _ sān wǎn sū shì miàn _",
+        "I’d like to order three bowls of Suzhou-style noodles."
+      ],
+      [
+        "line",
+        "NOODLE SELLER",
+        [
+          "三",
+          "碗",
+          "苏式面",
+          "。"
+        ],
+        "three · bowlfuls · Suzhou-style noodles",
+        "Three bowls of Suzhou-style noodles."
+      ],
+      [
+        "say",
+        "LIN TAO",
+        "One bowl for you, two for me. What? I skipped lunch!"
+      ],
+      [
+        "say",
+        "NOODLE SELLER",
+        "Coming right up. The lane on the right leads toward the garden."
+      ]
+    ],
+    "next": "suzhou_market"
+  },
+  "suzhou_garden": {
+    "area": "day_suzhou_garden",
+    "room": "HUMBLE ADMINISTRATOR’S GARDEN",
+    "objective": "Ask about entry or follow the path to the pond",
+    "spawn": [
+      92,
+      273
+    ],
+    "arrivals": {
+      "suzhou_market": [
+        537,
+        271
+      ],
+      "suzhou_pond": [
+        310,
+        251
+      ]
+    },
+    "target": [
+      365,
+      215
+    ],
+    "host": "GARDEN VISITOR",
+    "repeat": "The lotus pond is through the moon gate. The market lane is to the east.",
+    "exits": [
+      {
+        "x": 41,
+        "y": 264,
+        "to": "together"
+      },
+      {
+        "x": 594,
+        "y": 266,
+        "to": "suzhou_market"
+      },
+      {
+        "x": 315,
+        "y": 210,
+        "to": "suzhou_pond"
+      }
+    ],
+    "beats": [
+      [
+        "say",
+        "GARDEN VISITOR",
+        "The moon gate marks the entrance to the pond path."
+      ],
+      [
+        "blank",
+        "入口",
+        "这是＿＿。",
+        "zhè shì _ _ _",
+        "This is the entrance."
+      ],
+      [
+        "say",
+        "GARDEN VISITOR",
+        "Take your time. The pond is just inside."
+      ]
+    ],
+    "next": "suzhou_garden"
+  },
+  "suzhou_pond": {
+    "area": "day_suzhou_pond",
+    "room": "GARDEN  •  LOTUS POND",
+    "objective": "Describe what you see or return through the gate",
+    "spawn": [
+      92,
+      265
+    ],
+    "target": [
+      402,
+      229
+    ],
+    "host": "LIN TAO",
+    "repeat": "Let’s take one more look before we go.",
+    "exits": [
+      {
+        "x": 42,
+        "y": 264,
+        "to": "suzhou_garden"
+      }
+    ],
+    "beats": [
+      [
+        "say",
+        "LIN TAO",
+        "Look under the lotus leaves. Can you see what I’m watching?"
+      ],
+      [
+        "blank",
+        "正在",
+        "我＿＿看鱼。",
+        "wǒ _ _ kàn yú _",
+        "I’m watching the fish right now."
+      ],
+      [
+        "words",
+        "想"
+      ],
+      [
+        "line",
+        "LIN TAO",
+        [
+          "我",
+          "想",
+          "看",
+          "鱼",
+          "。"
+        ],
+        "I · would like · watch · fish",
+        "I’d like to watch the fish."
+      ],
+      [
+        "blank",
+        "想",
+        "我＿看鱼。",
+        "wǒ _ kàn yú _",
+        "I’d like to watch the fish."
+      ]
+    ],
+    "next": "suzhou_pond"
+  }
 }
