@@ -311,6 +311,12 @@
           "The clerk points to your bag tag.",
           "particle",
           "的"
+        ],
+        [
+          "The clerk checks the airport on your baggage tag. What is its Mandarin name?",
+          "",
+          "浦东",
+          "“Which airport did you fly into?”"
         ]
       ]
     },
@@ -338,7 +344,8 @@
         [
           "The passenger picked up the wrong case. Complete ‘This is my bag.’",
           "",
-          "的"
+          "的",
+          "“Sorry, I picked up the wrong case. Is the yellow one yours?”"
         ]
       ],
       "recalls": {
@@ -351,6 +358,9 @@
           "filled_reading": "zhè shì wǒ de bāo _",
           "meaning": "This is my bag."
         }
+      },
+      "speakers": {
+        "3": "BAGGAGE PASSENGER"
       }
     },
     {
@@ -425,12 +435,19 @@
         [
           "The attendant asks whose boarding pass this is. Complete ‘my ticket’.",
           "",
-          "的"
+          "的",
+          "“May I see your boarding pass?”"
         ],
         [
           "You point at the ticket machine. The attendant says 要票？",
           "要",
           "Which word means ‘want’ or ‘would like’?"
+        ],
+        [
+          "The next group is buying three tickets. Recall the word for ‘three’.",
+          "",
+          "三",
+          "“How many in your group?”"
         ]
       ],
       "recalls": {
@@ -443,6 +460,9 @@
           "filled_reading": "wǒ de piào",
           "meaning": "my ticket"
         }
+      },
+      "speakers": {
+        "3": "RAIL ATTENDANT"
       }
     },
     {
@@ -469,7 +489,8 @@
         [
           "The attendant checks the ticket: complete ‘Is this your ticket?’",
           "",
-          "吗"
+          "吗",
+          "“Let me check your ticket before you get on.”"
         ],
         [
           "A waiter comes down the aisle.",
@@ -487,6 +508,9 @@
           "filled_reading": "zhè shì nǐ de piào ma _",
           "meaning": "Is this your ticket?"
         }
+      },
+      "speakers": {
+        "3": "RAIL ATTENDANT"
       }
     },
     {
@@ -509,6 +533,16 @@
           "去饭店。",
           "饭店",
           "Where are you staying tonight?"
+        ],
+        [
+          "The green sign says Line 2. What is the Mandarin number for two?",
+          "",
+          "二"
+        ],
+        [
+          "Your previous train was really fast. Recall the word for ‘fast’.",
+          "",
+          "快"
         ]
       ]
     },
@@ -541,7 +575,8 @@
         [
           "The receptionist offers you a drink. Complete ‘I want water.’",
           "",
-          "要"
+          "要",
+          "“Would you like something to drink?”"
         ],
         [
           "You point to the drink you want. What is the Mandarin word for water?",
@@ -551,17 +586,20 @@
         [
           "The receptionist needs the name on your booking. Which word means ‘name’?",
           "",
-          "名字"
+          "名字",
+          "“I’ll need the name on your booking.”"
         ],
         [
           "Complete the beginning of your introduction: ‘My name is…’",
           "",
-          "叫"
+          "叫",
+          "“Could you introduce yourself?”"
         ],
         [
           "The receptionist points to your luggage. Complete ‘This is my bag.’",
           "",
-          "的"
+          "的",
+          "“Is that your luggage?”"
         ]
       ],
       "recalls": {
@@ -592,6 +630,12 @@
           "filled_reading": "zhè shì wǒ de bāo _",
           "meaning": "This is my bag."
         }
+      },
+      "speakers": {
+        "2": "RECEPTIONIST",
+        "4": "RECEPTIONIST",
+        "5": "RECEPTIONIST",
+        "6": "RECEPTIONIST"
       }
     }
   ],
@@ -612,7 +656,7 @@
       "y": 204,
       "type": "blue",
       "speaker": "Traveller",
-      "text": "My ticket says 中国. Is that the country we just landed in? What does it say?",
+      "text": "The captain mentioned the country just before we landed. I only caught part of the announcement.",
       "review": "中国",
       "prompt": "How do you say ‘China’?"
     },
@@ -662,18 +706,22 @@
       "y": 200,
       "type": "blue",
       "speaker": "Rail staff",
-      "text": "Keep your bag with you at the station. Is this your bag?",
+      "text": "Could you check this bag is mine before I board?",
       "review": "吗",
-      "prompt": "Complete ‘Is this your bag?’",
+      "prompt": "Complete ‘Is this my bag?’",
       "context": {
         "question": [
-          "这是你的包＿？",
-          "zhè shì nǐ de bāo _ _"
+          "这是我的包＿？",
+          "zhè shì wǒ de bāo _ _"
         ],
-        "filled": "这是你的包吗？",
-        "filled_reading": "zhè shì nǐ de bāo ma _",
-        "meaning": "Is this your bag?"
-      }
+        "filled": "这是我的包吗？",
+        "filled_reading": "zhè shì wǒ de bāo ma _",
+        "meaning": "Is this my bag?"
+      },
+      "requires": [
+        "的",
+        "包"
+      ]
     }
   ],
   "learning_design": {
@@ -687,5 +735,11 @@
       "S09-hotel: transfer 要 to a request; recall name, self-introduction and ownership"
     ],
     "scope": "Playable Pudong checkpoint. Later shop, guest-room and street encounters are planned, not implemented in this branch."
+  },
+  "hotel_optional": {
+    "speaker": "RECEPTIONIST",
+    "text": "“If you’re going out tomorrow, the nearest metro station is just down the road.”",
+    "word": "地铁",
+    "prompt": "What is the Mandarin word for ‘metro’?"
   }
 }

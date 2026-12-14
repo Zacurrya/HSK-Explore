@@ -248,7 +248,7 @@ func _run() -> void:
 				await create_timer(3.3).timeout
 				assert(game.stop==3)
 				continue
-			if index==9 and game.card==3:
+			if index==9 and game.card==game.current.cards.size():
 				assert(game.walking and game.at_platform)
 				game.destination = Vector2(548,234)
 				for frame in 150:
@@ -325,14 +325,14 @@ func _run() -> void:
 					_press("吗   ma")
 				else:
 					game._typed("de" if line[2]=="的" else "ma")
-				assert(game.book.records[line[2]].hits==1)
+				assert(game.book.records[line[2]].hits==(0 if custom and line[2]=="吗" else 1))
 				_press("Continue")
 				continue
 			if line[1]=="service":
 				assert(game.art.serving)
 				_press("Continue")
 				var offer = game.book.understood(game.book.route.service.offer)
-				assert(offer.reading=="_ yào shuǐ _ _ ma _")
+				assert(offer.reading=="_ yào shuǐ _ _ _ ma _")
 				assert(not offer.meaning.contains("bag"))
 				_press("Listen in")
 				assert(game.art.awkward>=0)
@@ -383,14 +383,16 @@ func _run() -> void:
 						_press(game.book.words[word][1])
 					continue
 			assert(_find_button(game.ui,"Need a hint?")!=null)
-			_press("Need a hint?")
 			var choice: String = game.answer
-			if choice=="水" and not missed:
+			var wrong := choice=="水" and not missed
+			var contextual: bool = game.current.get("recalls",{}).has(str(game.card))
+			if wrong:
+				_press("Need a hint?")
 				choice = game.options.filter(func(w): return w!="水")[0]
 				missed = true
-			var wrong := choice != str(game.answer)
-			var contextual: bool = game.current.get("recalls",{}).has(str(game.card))
-			_press(choice+"   "+game.book.words[choice][0])
+				_press(choice+"   "+game.book.words[choice][0])
+			else:
+				game._typed(game.book.words[choice][0])
 			if missed and index==1:
 				assert(game.book.records["水"].level==0)
 			if wrong or contextual:
@@ -410,6 +412,12 @@ func _run() -> void:
 	assert(saved.records["吗"].places.has("S08"))
 	assert(saved.records["要"].places.has("S07") and saved.records["要"].places.has("S09-hotel"))
 	assert(saved.records["叫"].places.has("S03") and saved.records["叫"].places.has("S09-hotel"))
+	assert(saved.records["浦东"].places.has("S04") and saved.records["快"].places.has("S09-metro"))
+	assert(saved.records["饭店"].recognitions>=1)
+	_press("Ask about tomorrow")
+	_press("Reply")
+	game._typed("ditie")
+	assert(game.book.records["地铁"].places.has("S09-hotel"))
 	_press("Go to your room")
 	assert(game.art.room=="hotel_room")
 	var texture = game.art.traveller.get_image().get_data()
