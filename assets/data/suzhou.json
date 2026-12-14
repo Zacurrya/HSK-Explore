@@ -279,7 +279,7 @@
       "meaning": "friend",
       "cue": "Lin Tao's contact portrait",
       "hsk1_reference": true,
-      "first_stop": "SZ07",
+      "first_stop": "SZ03A",
       "voice_ids": [
         "word_670b-53cb_female",
         "word_670b-53cb_male"
@@ -328,6 +328,160 @@
         "word_60f3_female",
         "word_60f3_male"
       ]
+    },
+    "他": {
+      "pinyin": "tā",
+      "meaning": "he; him",
+      "cue": "Lin Tao points to the boatman",
+      "hsk1_reference": true,
+      "first_stop": "SZ03A",
+      "voice_ids": [
+        "word_4ed6_female",
+        "word_4ed6_male"
+      ]
+    },
+    "她": {
+      "pinyin": "tā",
+      "meaning": "she; her",
+      "cue": "Lin Tao points to the tea shop owner",
+      "hsk1_reference": true,
+      "first_stop": "SZ03A",
+      "voice_ids": [
+        "word_5979_female",
+        "word_5979_male"
+      ]
+    },
+    "你": {
+      "pinyin": "nǐ",
+      "meaning": "you",
+      "cue": "Lin Tao addresses player",
+      "hsk1_reference": true,
+      "first_stop": "SZ03B",
+      "voice_ids": [
+        "word_4f60_female",
+        "word_4f60_male"
+      ]
+    },
+    "们": {
+      "pinyin": "men",
+      "meaning": "plural suffix for people",
+      "cue": "Group silhouettes",
+      "hsk1_reference": true,
+      "first_stop": "SZ03B",
+      "voice_ids": [
+        "word_4eec_female",
+        "word_4eec_male"
+      ]
+    },
+    "我们": {
+      "pinyin": "wǒmen",
+      "meaning": "we; us",
+      "cue": "Player and Lin Tao",
+      "hsk1_reference": true,
+      "first_stop": "SZ03B",
+      "voice_ids": [
+        "word_6211-4eec_female",
+        "word_6211-4eec_male"
+      ]
+    },
+    "你们": {
+      "pinyin": "nǐmen",
+      "meaning": "you all",
+      "cue": "Both friends",
+      "hsk1_reference": true,
+      "first_stop": "SZ04A",
+      "voice_ids": [
+        "word_4f60-4eec_female",
+        "word_4f60-4eec_male"
+      ]
+    },
+    "他们": {
+      "pinyin": "tāmen",
+      "meaning": "they (male or mixed group)",
+      "cue": "Mixed group",
+      "hsk1_reference": true,
+      "first_stop": "SZ04A",
+      "voice_ids": [
+        "word_4ed6-4eec_female",
+        "word_4ed6-4eec_male"
+      ]
+    },
+    "她们": {
+      "pinyin": "tāmen",
+      "meaning": "they (female group)",
+      "cue": "Two women",
+      "hsk1_reference": true,
+      "first_stop": "SZ04A",
+      "voice_ids": [
+        "word_5979-4eec_female",
+        "word_5979-4eec_male"
+      ]
+    },
+    "左": {
+      "pinyin": "zuǒ",
+      "meaning": "left",
+      "cue": "Left-hand channel",
+      "hsk1_reference": false,
+      "first_stop": "SZ07A",
+      "voice_ids": [
+        "word_5de6_female",
+        "word_5de6_male"
+      ]
+    },
+    "右": {
+      "pinyin": "yòu",
+      "meaning": "right",
+      "cue": "Right-hand channel",
+      "hsk1_reference": false,
+      "first_stop": "SZ07A",
+      "voice_ids": [
+        "word_53f3_female",
+        "word_53f3_male"
+      ]
+    },
+    "船": {
+      "pinyin": "chuán",
+      "meaning": "boat",
+      "cue": "Wooden boat",
+      "hsk1_reference": false,
+      "first_stop": "SZ07A",
+      "voice_ids": [
+        "word_8239_female",
+        "word_8239_male"
+      ]
+    },
+    "看见": {
+      "pinyin": "kànjiàn",
+      "meaning": "see; catch sight of",
+      "cue": "Fish surface",
+      "hsk1_reference": true,
+      "first_stop": "SZ07B",
+      "voice_ids": [
+        "word_770b-89c1_female",
+        "word_770b-89c1_male"
+      ]
+    },
+    "鱼": {
+      "pinyin": "yú",
+      "meaning": "fish",
+      "cue": "Fish sprites",
+      "hsk1_reference": false,
+      "first_stop": "SZ07B",
+      "voice_ids": [
+        "word_9c7c_female",
+        "word_9c7c_male"
+      ]
+    },
+    "条": {
+      "pinyin": "tiáo",
+      "meaning": "classifier for fish and other long things",
+      "cue": "Individual fish",
+      "hsk1_reference": false,
+      "first_stop": "SZ07B",
+      "voice_ids": [
+        "word_6761_female",
+        "word_6761_male"
+      ]
     }
   },
   "stops": [
@@ -374,6 +528,20 @@
           "kind": "teach",
           "word": "苏州",
           "cue": "Phone map pin"
+        },
+        {
+          "kind": "character",
+          "glyph": "苏",
+          "parts": [
+            "艹",
+            "办"
+          ],
+          "explanation": "艹 is the grass component. 苏 here is a place-name character, not a meaning to guess.",
+          "recall": {
+            "question": "Which component is on top?",
+            "answer": "艹"
+          },
+          "graded": false
         },
         {
           "kind": "recall",
@@ -551,6 +719,20 @@
           "kind": "teach",
           "word": "火车",
           "cue": "Intercity train"
+        },
+        {
+          "kind": "character",
+          "glyph": "火车",
+          "parts": [
+            "火",
+            "车"
+          ],
+          "explanation": "Fire + vehicle forms the compound word train; each part is a separate character.",
+          "recall": {
+            "question": "Which character means vehicle?",
+            "answer": "车"
+          },
+          "graded": false
         },
         {
           "kind": "recall",
@@ -813,6 +995,268 @@
       ]
     },
     {
+      "id": "SZ03A",
+      "title": "Meet Lin Tao",
+      "location": "Canal bank",
+      "objective": "Find Lin Tao by the canal",
+      "npc": "lin_tao",
+      "grammar": "Third-person pronouns in context",
+      "cards": [
+        {
+          "kind": "dialogue",
+          "speaker": "lin_tao",
+          "hanzi": "你好！你来了！",
+          "pinyin": "Nǐ hǎo! Nǐ lái le!",
+          "english": "Hey! You made it!",
+          "literal": "hello · you · arrive · completed",
+          "tokens": [
+            "你好",
+            "！",
+            "你",
+            "来",
+            "了",
+            "！"
+          ],
+          "voice_id": "meet_hello",
+          "beat": 0
+        },
+        {
+          "kind": "recall",
+          "target": "你好",
+          "prompt": "Greet Lin Tao.",
+          "blank": "＿＿！",
+          "correction": {
+            "hanzi": "你好！",
+            "pinyin": "Nǐ hǎo!",
+            "english": "Hello!"
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "teach",
+          "word": "朋友",
+          "cue": "Lin Tao waves"
+        },
+        {
+          "kind": "recall",
+          "target": "朋友",
+          "prompt": "My friend.",
+          "blank": "我的＿＿",
+          "correction": {
+            "hanzi": "我的朋友",
+            "pinyin": "Wǒ de péngyou",
+            "english": "My friend"
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "teach",
+          "word": "他",
+          "cue": "Lin Tao points to the boatman"
+        },
+        {
+          "kind": "teach",
+          "word": "她",
+          "cue": "Lin Tao points to the tea shop owner"
+        },
+        {
+          "kind": "character",
+          "glyph": "他 / 她",
+          "parts": [
+            "亻",
+            "女",
+            "也"
+          ],
+          "explanation": "Both sound tā. 他 has 亻, the person component; 她 has 女, woman. Both share 也. 他 can refer to a male or sometimes unspecified gender; 她 to a female. Audio alone cannot distinguish the written forms.",
+          "recall": {
+            "question": "Which has 女?",
+            "answer": "她"
+          },
+          "graded": false
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "lin_tao",
+          "hanzi": "他在这里。她在那里。",
+          "pinyin": "Tā zài zhèlǐ. Tā zài nàlǐ.",
+          "english": "He is here. She is there.",
+          "literal": "he · at · here · she · at · there",
+          "tokens": [
+            "他",
+            "在",
+            "这里",
+            "。",
+            "她",
+            "在",
+            "那里",
+            "。"
+          ],
+          "voice_id": "meet_pronouns",
+          "beat": 0
+        },
+        {
+          "kind": "recall",
+          "target": "他",
+          "prompt": "Lin Tao points to the boatman. Write 'he'.",
+          "blank": "＿在这里。",
+          "correction": {
+            "hanzi": "他在这里。",
+            "pinyin": "Tā zài zhèlǐ.",
+            "english": "He is here."
+          },
+          "beat": 0,
+          "mode": "hanzi_only"
+        },
+        {
+          "kind": "recall",
+          "target": "她",
+          "prompt": "Lin Tao points to the tea shop owner. Write 'she'.",
+          "blank": "＿在那里。",
+          "correction": {
+            "hanzi": "她在那里。",
+            "pinyin": "Tā zài nàlǐ.",
+            "english": "She is there."
+          },
+          "beat": 0,
+          "mode": "hanzi_only"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "lin_tao",
+          "hanzi": "去喝茶吧！",
+          "pinyin": "Qù hē chá ba!",
+          "english": "Let's go for tea!",
+          "literal": "go · drink · tea · suggestion",
+          "tokens": [
+            "去",
+            "喝",
+            "茶",
+            "吧",
+            "！"
+          ],
+          "voice_id": "meet_tea",
+          "beat": 0
+        }
+      ]
+    },
+    {
+      "id": "SZ03B",
+      "title": "A group by the canal",
+      "location": "Canal walkway",
+      "objective": "Join Lin Tao's group",
+      "npc": "lin_tao",
+      "grammar": "Pronoun + 们",
+      "cards": [
+        {
+          "kind": "teach",
+          "word": "你",
+          "cue": "Lin Tao addresses player"
+        },
+        {
+          "kind": "teach",
+          "word": "们",
+          "cue": "Group silhouettes"
+        },
+        {
+          "kind": "character",
+          "glyph": "们",
+          "parts": [
+            "亻",
+            "门"
+          ],
+          "explanation": "亻 suggests people, 门 hints at sound. 们 has neutral tone and attaches to personal pronouns and some human nouns, not ordinary objects or counted nouns.",
+          "recall": {
+            "question": "Which part suggests people?",
+            "answer": "亻"
+          },
+          "graded": false
+        },
+        {
+          "kind": "teach",
+          "word": "我们",
+          "cue": "Player and Lin Tao"
+        },
+        {
+          "kind": "grammar",
+          "rule": "我 + 们 = 我们. 你 + 们 = 你们. 他 + 们 = 他们; 她 + 们 = 她们. 您 is polite singular; 您们 is uncommon. Use 你们 or 各位 for a group.",
+          "example": "我们去。",
+          "pinyin": "Wǒmen qù.",
+          "literal": "we · go",
+          "english": "We go."
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "lin_tao",
+          "hanzi": "我们去吧！",
+          "pinyin": "Wǒmen qù ba!",
+          "english": "Let's go!",
+          "literal": "we · go · suggestion",
+          "tokens": [
+            "我们",
+            "去",
+            "吧",
+            "！"
+          ],
+          "voice_id": "group_go",
+          "beat": 0
+        },
+        {
+          "kind": "recall",
+          "target": "们",
+          "prompt": "Make 'I' plural.",
+          "blank": "我＿",
+          "correction": {
+            "hanzi": "我们",
+            "pinyin": "Wǒmen",
+            "english": "We"
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "recall",
+          "target": "我们",
+          "prompt": "Lin Tao includes both of you.",
+          "blank": "＿＿去。",
+          "correction": {
+            "hanzi": "我们去。",
+            "pinyin": "Wǒmen qù.",
+            "english": "We go."
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "recall",
+          "target": "他",
+          "prompt": "Write the boatman's pronoun.",
+          "blank": "＿",
+          "correction": {
+            "hanzi": "他",
+            "pinyin": "Tā",
+            "english": "He"
+          },
+          "beat": 0,
+          "mode": "hanzi_only"
+        },
+        {
+          "kind": "recall",
+          "target": "她",
+          "prompt": "Write the tea shop owner's pronoun.",
+          "blank": "＿",
+          "correction": {
+            "hanzi": "她",
+            "pinyin": "Tā",
+            "english": "She"
+          },
+          "beat": 0,
+          "mode": "hanzi_only"
+        }
+      ]
+    },
+    {
       "id": "SZ04",
       "title": "Tea beside the water",
       "location": "Pingjiang Road-inspired tea stall",
@@ -844,6 +1288,21 @@
           "cue": "Cup of tea"
         },
         {
+          "kind": "character",
+          "glyph": "茶",
+          "parts": [
+            "艹",
+            "人",
+            "木"
+          ],
+          "explanation": "Notice the grass component above familiar shapes; this is a visual mnemonic, not an origin story.",
+          "recall": {
+            "question": "Which top component is shared with 苏?",
+            "answer": "艹"
+          },
+          "graded": false
+        },
+        {
           "kind": "recall",
           "prompt": "Name the drink.",
           "target": "茶",
@@ -860,6 +1319,20 @@
           "kind": "teach",
           "word": "喝",
           "cue": "Owner takes a sip"
+        },
+        {
+          "kind": "character",
+          "glyph": "喝",
+          "parts": [
+            "口",
+            "曷"
+          ],
+          "explanation": "口 hints at a mouth action; recall 叫 and 吗.",
+          "recall": {
+            "question": "What component does 喝 share with 叫?",
+            "answer": "口"
+          },
+          "graded": false
         },
         {
           "kind": "recall",
@@ -962,6 +1435,114 @@
       ]
     },
     {
+      "id": "SZ04A",
+      "title": "Who wants tea?",
+      "location": "Tea stall group table",
+      "objective": "Help the owner take orders",
+      "npc": "tea",
+      "grammar": "Plural pronouns with requests",
+      "cards": [
+        {
+          "kind": "teach",
+          "word": "你们",
+          "cue": "Both friends"
+        },
+        {
+          "kind": "teach",
+          "word": "他们",
+          "cue": "Mixed group"
+        },
+        {
+          "kind": "teach",
+          "word": "她们",
+          "cue": "Two women"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "tea",
+          "hanzi": "你们要喝茶吗？",
+          "pinyin": "Nǐmen yào hē chá ma?",
+          "english": "Would you two like tea?",
+          "literal": "you all · want · drink · tea · yes/no",
+          "tokens": [
+            "你们",
+            "要",
+            "喝",
+            "茶",
+            "吗",
+            "？"
+          ],
+          "voice_id": "tea_group",
+          "beat": 0
+        },
+        {
+          "kind": "recall",
+          "target": "你们",
+          "prompt": "Address both travellers.",
+          "blank": "＿＿要喝茶吗？",
+          "correction": {
+            "hanzi": "你们要喝茶吗？",
+            "pinyin": "Nǐmen yào hē chá ma?",
+            "english": "Would you all like tea?"
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "recall",
+          "target": "他们",
+          "prompt": "Write the mixed group's pronoun.",
+          "blank": "＿＿喝茶。",
+          "correction": {
+            "hanzi": "他们喝茶。",
+            "pinyin": "Tāmen hē chá.",
+            "english": "They drink tea."
+          },
+          "beat": 0,
+          "mode": "hanzi_only"
+        },
+        {
+          "kind": "recall",
+          "target": "她们",
+          "prompt": "Write the women's pronoun.",
+          "blank": "＿＿喝茶。",
+          "correction": {
+            "hanzi": "她们喝茶。",
+            "pinyin": "Tāmen hē chá.",
+            "english": "They drink tea."
+          },
+          "beat": 0,
+          "mode": "hanzi_only"
+        },
+        {
+          "kind": "recall",
+          "target": "我们",
+          "prompt": "Complete 'we want tea'.",
+          "blank": "＿＿要茶。",
+          "correction": {
+            "hanzi": "我们要茶。",
+            "pinyin": "Wǒmen yào chá.",
+            "english": "We want tea."
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "recall",
+          "target": "你",
+          "prompt": "Address one person.",
+          "blank": "＿要茶吗？",
+          "correction": {
+            "hanzi": "你要茶吗？",
+            "pinyin": "Nǐ yào chá ma?",
+            "english": "Do you want tea?"
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        }
+      ]
+    },
+    {
       "id": "SZ05",
       "title": "The canal market",
       "location": "Fictional canal-side market",
@@ -1035,6 +1616,20 @@
           "kind": "teach",
           "word": "钱",
           "cue": "Wallet"
+        },
+        {
+          "kind": "character",
+          "glyph": "钱",
+          "parts": [
+            "钅",
+            "戋"
+          ],
+          "explanation": "钅 suggests metal, as in 铁.",
+          "recall": {
+            "question": "Which component suggests metal?",
+            "answer": "钅"
+          },
+          "graded": false
         },
         {
           "kind": "recall",
@@ -1258,7 +1853,7 @@
     },
     {
       "id": "SZ07",
-      "title": "A friend across the canal",
+      "title": "The boat landing",
       "location": "Canal bank",
       "objective": "Find the bridge from Lin Tao's photo",
       "npc": "boatman",
@@ -1285,6 +1880,20 @@
           "kind": "teach",
           "word": "桥",
           "cue": "Stone bridge in his photo"
+        },
+        {
+          "kind": "character",
+          "glyph": "桥",
+          "parts": [
+            "木",
+            "乔"
+          ],
+          "explanation": "木 is a meaning clue; 乔 qiáo is a sound clue. Stone bridges are also 桥.",
+          "recall": {
+            "question": "Which part hints at sound?",
+            "answer": "乔"
+          },
+          "graded": false
         },
         {
           "kind": "recall",
@@ -1316,11 +1925,6 @@
           ],
           "voice_id": "sz07_3",
           "beat": 0
-        },
-        {
-          "kind": "teach",
-          "word": "朋友",
-          "cue": "Lin Tao's contact portrait"
         },
         {
           "kind": "recall",
@@ -1392,6 +1996,311 @@
           },
           "beat": 0,
           "mode": "typed_first"
+        }
+      ]
+    },
+    {
+      "id": "SZ07A",
+      "title": "Canal trial: steer",
+      "location": "Canal boat",
+      "objective": "Guide the boatman through two turns",
+      "npc": "boatman",
+      "grammar": "Left and right as short directions",
+      "cards": [
+        {
+          "kind": "dialogue",
+          "speaker": "boatman",
+          "hanzi": "往左还是往右？",
+          "pinyin": "Wǎng zuǒ háishi wǎng yòu?",
+          "english": "Left or right?",
+          "literal": "toward · left · or · toward · right",
+          "tokens": [
+            "往",
+            "左",
+            "还是",
+            "往",
+            "右",
+            "？"
+          ],
+          "voice_id": "boat_direction",
+          "beat": 0
+        },
+        {
+          "kind": "teach",
+          "word": "左",
+          "cue": "Left-hand channel"
+        },
+        {
+          "kind": "teach",
+          "word": "右",
+          "cue": "Right-hand channel"
+        },
+        {
+          "kind": "character",
+          "glyph": "左 / 右",
+          "parts": [
+            "工",
+            "口"
+          ],
+          "explanation": "左 has 工 below; 右 has 口 below. Use their visible difference as a memory aid.",
+          "recall": {
+            "question": "Which has 口 below?",
+            "answer": "右"
+          },
+          "graded": false
+        },
+        {
+          "kind": "recall",
+          "target": "左",
+          "prompt": "The safe channel bends left. Tell the boatman.",
+          "blank": "＿",
+          "correction": {
+            "hanzi": "左",
+            "pinyin": "Zuǒ",
+            "english": "Left"
+          },
+          "beat": 0,
+          "mode": "typed_first",
+          "world_action": "boat_turn_left",
+          "accept": [
+            "左",
+            "zuo",
+            "zuǒ",
+            "向左",
+            "往左"
+          ]
+        },
+        {
+          "kind": "recall",
+          "target": "右",
+          "prompt": "The next channel bends right.",
+          "blank": "＿",
+          "correction": {
+            "hanzi": "右",
+            "pinyin": "Yòu",
+            "english": "Right"
+          },
+          "beat": 0,
+          "mode": "typed_first",
+          "world_action": "boat_turn_right",
+          "accept": [
+            "右",
+            "you",
+            "yòu",
+            "向右",
+            "往右"
+          ]
+        },
+        {
+          "kind": "teach",
+          "word": "船",
+          "cue": "Wooden boat"
+        },
+        {
+          "kind": "recall",
+          "target": "船",
+          "prompt": "Name what you are riding.",
+          "blank": "＿",
+          "correction": {
+            "hanzi": "船",
+            "pinyin": "Chuán",
+            "english": "Boat"
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "recall",
+          "target": "桥",
+          "prompt": "Name the landmark ahead.",
+          "blank": "＿",
+          "correction": {
+            "hanzi": "桥",
+            "pinyin": "Qiáo",
+            "english": "Bridge"
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        }
+      ]
+    },
+    {
+      "id": "SZ07B",
+      "title": "Canal trial: what can you see?",
+      "location": "Canal boat",
+      "objective": "Spot and count fish",
+      "npc": "boatman",
+      "grammar": "看 versus 看见; number + 条 + 鱼",
+      "cards": [
+        {
+          "kind": "dialogue",
+          "speaker": "boatman",
+          "hanzi": "你看见什么了？",
+          "pinyin": "Nǐ kànjiàn shénme le?",
+          "english": "What did you see?",
+          "literal": "you · see · what · completed",
+          "tokens": [
+            "你",
+            "看见",
+            "什么",
+            "了",
+            "？"
+          ],
+          "voice_id": "boat_see",
+          "beat": 0
+        },
+        {
+          "kind": "teach",
+          "word": "看见",
+          "cue": "Fish surface"
+        },
+        {
+          "kind": "character",
+          "glyph": "看 / 见",
+          "parts": [
+            "手",
+            "目",
+            "见"
+          ],
+          "explanation": "看 contains a hand-like form over 目 (eye). This is a useful visual mnemonic for looking. 见 is the simplified character for seeing; it also occurs in 再见.",
+          "recall": {
+            "question": "Which component relates to eyes?",
+            "answer": "目"
+          },
+          "graded": false
+        },
+        {
+          "kind": "grammar",
+          "rule": "看 means look, watch or read; 看见 means actually seeing something.",
+          "example": "我看见桥了。",
+          "pinyin": "Wǒ kànjiàn qiáo le.",
+          "literal": "I · see · bridge · completed",
+          "english": "I can see the bridge now."
+        },
+        {
+          "kind": "teach",
+          "word": "鱼",
+          "cue": "Fish sprites"
+        },
+        {
+          "kind": "teach",
+          "word": "条",
+          "cue": "Individual fish"
+        },
+        {
+          "kind": "recall",
+          "target": "看见",
+          "prompt": "Complete 'I see fish'.",
+          "blank": "我＿＿鱼。",
+          "correction": {
+            "hanzi": "我看见鱼。",
+            "pinyin": "Wǒ kànjiàn yú.",
+            "english": "I see fish."
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "recall",
+          "target": "鱼",
+          "prompt": "Identify the animal.",
+          "blank": "＿",
+          "correction": {
+            "hanzi": "鱼",
+            "pinyin": "Yú",
+            "english": "Fish"
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "recall",
+          "target": "条",
+          "prompt": "Complete three fish.",
+          "blank": "三＿鱼",
+          "correction": {
+            "hanzi": "三条鱼",
+            "pinyin": "Sān tiáo yú",
+            "english": "Three fish"
+          },
+          "beat": 0,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "boatman",
+          "hanzi": "你看见几条鱼？",
+          "pinyin": "Nǐ kànjiàn jǐ tiáo yú?",
+          "english": "How many fish can you see?",
+          "literal": "you · see · how many · classifier · fish",
+          "tokens": [
+            "你",
+            "看见",
+            "几",
+            "条",
+            "鱼",
+            "？"
+          ],
+          "voice_id": "boat_count",
+          "beat": 0
+        },
+        {
+          "kind": "recall",
+          "target": "三",
+          "prompt": "Three visible fish swim past.",
+          "blank": "＿条鱼",
+          "correction": {
+            "hanzi": "三条鱼",
+            "pinyin": "Sān tiáo yú",
+            "english": "Three fish"
+          },
+          "beat": 0,
+          "mode": "typed_first",
+          "world_action": "count_fish",
+          "count": 3
+        },
+        {
+          "kind": "recall",
+          "target": "一",
+          "prompt": "One fish swims past.",
+          "blank": "＿条鱼",
+          "correction": {
+            "hanzi": "一条鱼",
+            "pinyin": "Yì tiáo yú",
+            "english": "One fish"
+          },
+          "beat": 0,
+          "mode": "typed_first",
+          "world_action": "count_fish",
+          "count": 1
+        },
+        {
+          "kind": "recall",
+          "target": "船",
+          "prompt": "Identify the object across the canal.",
+          "blank": "＿",
+          "correction": {
+            "hanzi": "船",
+            "pinyin": "Chuán",
+            "english": "Boat"
+          },
+          "beat": 0,
+          "mode": "typed_first",
+          "world_action": "identify_object"
+        },
+        {
+          "kind": "recall",
+          "target": "右",
+          "prompt": "Guide the boat to the right-hand landing.",
+          "blank": "＿",
+          "correction": {
+            "hanzi": "右",
+            "pinyin": "Yòu",
+            "english": "Right"
+          },
+          "beat": 0,
+          "mode": "typed_first",
+          "world_action": "boat_turn_right"
         }
       ]
     },
@@ -1905,6 +2814,227 @@
           },
           "beat": 8,
           "mode": "typed_first"
+        },
+        {
+          "kind": "recall",
+          "target": "们",
+          "prompt": "Make I plural.",
+          "blank": "我＿",
+          "correction": {
+            "hanzi": "我们",
+            "pinyin": "Wǒmen",
+            "english": "We"
+          },
+          "beat": 9,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "recall",
+          "target": "你们",
+          "prompt": "Address a group.",
+          "blank": "＿＿",
+          "correction": {
+            "hanzi": "你们",
+            "pinyin": "Nǐmen",
+            "english": "You all"
+          },
+          "beat": 9,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "recall",
+          "target": "他们",
+          "prompt": "Write the mixed group's pronoun.",
+          "blank": "＿＿",
+          "correction": {
+            "hanzi": "他们",
+            "pinyin": "Tāmen",
+            "english": "They"
+          },
+          "beat": 9,
+          "mode": "hanzi_only"
+        },
+        {
+          "kind": "recall",
+          "target": "她们",
+          "prompt": "Write the women's pronoun.",
+          "blank": "＿＿",
+          "correction": {
+            "hanzi": "她们",
+            "pinyin": "Tāmen",
+            "english": "They"
+          },
+          "beat": 9,
+          "mode": "hanzi_only"
+        },
+        {
+          "kind": "recall",
+          "target": "左",
+          "prompt": "Recall left from the boat.",
+          "blank": "＿",
+          "correction": {
+            "hanzi": "左",
+            "pinyin": "Zuǒ",
+            "english": "Left"
+          },
+          "beat": 9,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "recall",
+          "target": "看见",
+          "prompt": "Complete I see the bridge.",
+          "blank": "我＿＿桥。",
+          "correction": {
+            "hanzi": "我看见桥。",
+            "pinyin": "Wǒ kànjiàn qiáo.",
+            "english": "I see the bridge."
+          },
+          "beat": 9,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "recall",
+          "target": "鱼",
+          "prompt": "Name the animal you counted.",
+          "blank": "＿",
+          "correction": {
+            "hanzi": "鱼",
+            "pinyin": "Yú",
+            "english": "Fish"
+          },
+          "beat": 9,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "recall",
+          "target": "条",
+          "prompt": "Complete three fish.",
+          "blank": "三＿鱼",
+          "correction": {
+            "hanzi": "三条鱼",
+            "pinyin": "Sān tiáo yú",
+            "english": "Three fish"
+          },
+          "beat": 9,
+          "mode": "typed_first"
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "lin_tao",
+          "hanzi": "哈哈哈！",
+          "pinyin": "Hāhāhā!",
+          "english": "Hahaha!",
+          "literal": "laugh",
+          "tokens": [
+            "哈哈哈",
+            "！"
+          ],
+          "voice_id": "reveal_laugh",
+          "beat": 10,
+          "heard_only_story": true,
+          "translation_immediate": true
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "lin_tao",
+          "hanzi": "你真的以为我只是来陪你学中文的吗？",
+          "pinyin": "Nǐ zhēn de yǐwéi wǒ zhǐshì lái péi nǐ xué Zhōngwén de ma?",
+          "english": "Did you really think I was only your language-learning buddy?",
+          "literal": "you · really · think · I · merely · come · accompany · you · learn · Chinese · yes/no",
+          "tokens": [
+            "你",
+            "真的",
+            "以为",
+            "我",
+            "只是",
+            "来",
+            "陪",
+            "你",
+            "学",
+            "中文",
+            "的",
+            "吗",
+            "？"
+          ],
+          "voice_id": "reveal_buddy",
+          "beat": 10,
+          "heard_only_story": true,
+          "translation_immediate": true
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "lin_tao",
+          "hanzi": "这一切都是为了让你学会中文！",
+          "pinyin": "Zhè yíqiè dōu shì wèile ràng nǐ xuéhuì Zhōngwén!",
+          "english": "It was all a trick to get you to learn Chinese!",
+          "literal": "this · everything · all · is · in order to · let · you · learn · Chinese",
+          "tokens": [
+            "这",
+            "一切",
+            "都",
+            "是",
+            "为了",
+            "让",
+            "你",
+            "学会",
+            "中文",
+            "！"
+          ],
+          "voice_id": "reveal_trick",
+          "beat": 10,
+          "heard_only_story": true,
+          "translation_immediate": true
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "lin_tao",
+          "hanzi": "想打败我？那就去中国的每一个省！",
+          "pinyin": "Xiǎng dǎbài wǒ? Nà jiù qù Zhōngguó de měi yí ge shěng!",
+          "english": "Want to defeat me? Then visit every province in China!",
+          "literal": "want · defeat · me · then · go · China · of · every · one · classifier · province",
+          "tokens": [
+            "想",
+            "打败",
+            "我",
+            "？",
+            "那",
+            "就",
+            "去",
+            "中国",
+            "的",
+            "每",
+            "一",
+            "个",
+            "省",
+            "！"
+          ],
+          "voice_id": "reveal_challenge",
+          "beat": 10,
+          "heard_only_story": true,
+          "translation_immediate": true
+        },
+        {
+          "kind": "dialogue",
+          "speaker": "lin_tao",
+          "hanzi": "哈哈哈！我在香港等你！",
+          "pinyin": "Hāhāhā! Wǒ zài Xiānggǎng děng nǐ!",
+          "english": "Hahaha! I'll be waiting for you in Hong Kong!",
+          "literal": "laugh · I · at · Hong Kong · wait · you",
+          "tokens": [
+            "哈哈哈",
+            "！",
+            "我",
+            "在",
+            "香港",
+            "等",
+            "你",
+            "！"
+          ],
+          "voice_id": "reveal_hongkong",
+          "beat": 11,
+          "heard_only_story": true,
+          "translation_immediate": true
         }
       ]
     }
@@ -1947,14 +3077,45 @@
     "first_attempt": "Typed pinyin or Hanzi before hints. Grade only the targeted word. Correct hinted answers count as recognition, not independent recall.",
     "heard_only": "Natural lines may contain untaught words. Gloss known tokens only until translation reveal. Do not grade heard-only grammar.",
     "old_saves": "Offer a refresher for any missing prerequisite, then continue without grading the first introduction.",
-    "boss": "Lin Tao is a friend, not an opponent. Present all dialogue beats, select 6–8 recall prompts across travel, shopping, drinks, scenery and plans, prioritising weak targets. No new words at finale. Personal choice is ungraded; continue after misses. Offer unused prompts on replay.",
-    "future": "Reuse weak words in later encounters and phone review."
+    "boss": "Lin Tao is a theatrical rival; sample 6–8 weak targets across prior vocabulary, directions, sight and written pronouns. Reveal only after recall; advanced reveal dialogue is heard-only and translated, never assessed.",
+    "future": "Reuse weak words in later encounters and phone review.",
+    "hanzi": "Use Hanzi selection/typing for 他/她 and 他们/她们; audio or pinyin cannot differentiate."
   },
   "finale": {
     "location": "Fictional Pingjiang-inspired stone canal bridge",
-    "camera": "Straight-on; static background, water animation, Lin Tao, foreground railing, then dialogue UI",
+    "camera": "Existing Lin Tao avatar and actual customized player avatar face each other in straight-on bridge view behind railing. Cinematic shows Lin Tao only, no player hand or body.",
     "objective": "Meet Lin Tao",
     "trigger": "Orange speech bubble; interact at bridge, no automatic lock on walking past",
-    "end": "Lin Tao waves goodbye. Explore freely or return to Shanghai."
-  }
+    "end": "Helicopter extracts Lin Tao; unlock province journey and final meeting in Hong Kong; resume free exploration.",
+    "cutscene": [
+      {
+        "id": "rotor_approach",
+        "action": "Rotor sound approaches; canal ripples, willow leaves move, camera tilts up."
+      },
+      {
+        "id": "salute",
+        "action": "First-person low angle, no visible player body, Lin Tao already out of reach gripping rope with one hand, saluting with the other, hair and robe flowing, maniacal laugh."
+      },
+      {
+        "id": "farewell",
+        "action": "Same outfit and helicopter, further up and away, finishing salute with free arm extended; Hong Kong line plays; no baked UI."
+      },
+      {
+        "id": "exit",
+        "action": "Helicopter recedes; return to player sprite on bridge."
+      }
+    ]
+  },
+  "boat_miniboss": {
+    "stops": [
+      "SZ07A",
+      "SZ07B"
+    ],
+    "rules": [
+      "Boat waits on wrong answer and offers correction, no crash or timer.",
+      "Show actual safe turn relative to boat travel; fish count stays stable; use only introduced number targets.",
+      "Object identification uses introduced nouns."
+    ]
+  },
+  "character_policy": "Character cards are recognition, not word mastery; repeat shared components across chapters; no invented origins."
 }

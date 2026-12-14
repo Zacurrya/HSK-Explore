@@ -33,7 +33,8 @@
     "您好 is what you say to staff. 您 is normally used upward or to customers.",
     "块 is the everyday spoken word for 元.",
     "The active_recall entries are the playable cumulative route, not a claim that all authored HSK words are already taught. Planned post-hotel lessons should each retrieve at least two earlier targets, teach at most three new ones, and revisit one grammar pattern in a different context.",
-    "A correct answer after displaying choices is useful recognition, not independent recall. Track it separately and keep it due soon. Sentence ordering and matching are supported recognition; do not inflate typed-recall mastery."
+    "A correct answer after displaying choices is useful recognition, not independent recall. Track it separately and keep it due soon. Sentence ordering and matching are supported recognition; do not inflate typed-recall mastery.",
+    "他 and 她 are homophones; test written distinction using visual context, not spoken sound. 们 makes personal pronouns plural. 您 is polite singular; 您们 is uncommon and not a beginner target."
   ],
   "facts": [
     "The maglev runs between Pudong Airport and Longyang Road only.",
@@ -4186,5 +4187,41 @@
       ],
       "first_scene": null
     }
-  ]
+  ],
+  "character_learning": {
+    "policy": "Spiral components across chapters. Distinguish compounds from single-character components, meaning and sound clues from mnemonics; no invented etymologies. Grade component recognition separately from word retrieval.",
+    "hooks": [
+      {
+        "anchor": "S01",
+        "after": "中国",
+        "glyph": "国"
+      },
+      {
+        "anchor": "S02",
+        "after": "你好",
+        "glyph": "你"
+      },
+      {
+        "anchor": "S03",
+        "after": "叫",
+        "glyph": "叫"
+      },
+      {
+        "anchor": "S05",
+        "after": "吗",
+        "glyph": "吗"
+      },
+      {
+        "anchor": "S02-water",
+        "after": "水",
+        "glyph": "水"
+      },
+      {
+        "anchor": "S09-metro",
+        "after": "地铁",
+        "glyph": "铁"
+      }
+    ],
+    "continuation": "assets/data/suzhou.json"
+  }
 }
