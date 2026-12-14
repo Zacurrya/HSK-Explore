@@ -43,7 +43,12 @@ func open(host) -> void:
 			app.add_theme_stylebox_override(state,game.PixelUI.frame(shade,Color("#d9c6a8"),7))
 		game._label(apps[i],Rect2(x-10,y+39,82,18),11)
 	var line := "Pay  ¥%d  ·  %s" % [total,order] if total else (meal if meal else receipt)
-	game._label(line,Rect2(228,166,184,26),10)
+	if game.art.room=="day_suzhou_station":
+		game._button("Luggage locker  •  A12",Rect2(232,166,176,25),game.chapter.arrival.locker.bind(game))
+	elif game.art.room=="day_pingjiang":
+		game._button("Old town map",Rect2(232,166,176,25),game.chapter.arrival.map.bind(game))
+	else:
+		game._label(line,Rect2(228,166,184,26),10)
 	game._button("Practice vocabulary",Rect2(233,194,174,25),game._phone_practice,true)
 	var config := ConfigFile.new()
 	config.load("user://pronunciation.cfg")
@@ -57,6 +62,9 @@ func open(host) -> void:
 	game._button("Close phone",Rect2(249,300,142,26),game._return_to_place)
 
 func launch(app: int) -> void:
+	if app==0 and game.art.room=="day_station_rank":
+		game.chapter.arrival.book_taxi(game)
+		return
 	if app==3 and game.art.mounted_bike>=0:
 		game.art.bike_positions[game.art.mounted_bike] = game.art.feet
 		game.art.mounted_bike = -1

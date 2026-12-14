@@ -4,6 +4,9 @@ The player arrives at Suzhou Station, reads the exit signs and meets Lin Tao at 
 
 | Area | Route and objective |
 | --- | --- |
+| Suzhou Station | Store or retrieve the suitcase using locker A12 or the luggage app inside the station. Take the right exit. |
+| South Square | Use Taxi on the phone to call a cab and see the entrance cinematic, or take the walking route on the right. The station door is on the left. |
+| Southern approach | Follow the east bank north to meet Tao. Two bridges link Xuanqiao and Dingxiang alleys to the west bank. Return to the station from the southeast chevron. |
 | Pingjiang Road | Meet Tao. On the north bank go west for Shuangta noodles or east for the garden moon gate. Three stone bridges cross to the fruit stalls and canal painter on the south bank. |
 | Shuangta Market | Find the noodle counter and order a bowl. Leave through the alley to approach the garden from the market side, or return to the bridge. |
 | Garden entrance | Read the opening and closing signs and ask about entry. Take the passage to the pond or return to the market or bridge. |
@@ -14,6 +17,12 @@ The market and garden can be visited in either order. Each location has returnin
 The canal route takes its cue from the pedestrian lanes and waterside passages of Pingjiang Road. The garden uses a wall opening and lotus water court inspired by Suzhou’s classical gardens. [Pingjiang Road](https://www.travelchinaguide.com/attraction/jiangsu/suzhou/pingjiang-road.htm) · [Classical Gardens of Suzhou](https://whc.unesco.org/en/list/813/)
 
 The Shanghai shop uses the familiar counter, packaged food fixtures and chilled drinks wall of a 7-Eleven. Its compact plan leaves a clear route around the centre shelf. [7-Eleven food range](https://www.7-eleven.com/food)
+
+## Arrival and luggage
+
+The PIN uses four Chinese digits selected from the player's records. Read the characters on the phone, then type the digit sequence in Hanzi or pinyin from the Arabic numerals. Use Show my PIN for a reminder or use the saved code. This is ungraded practice. The code and luggage state persist in `visited_suzhou` until collection. The taxi and locker are fictional game services with no charge or external connection.
+
+The old town is a compressed walking map inspired by the canal, intersecting lanes and bridges described in the [Pingjiang Road guide](https://www.travelchinaguide.com/attraction/jiangsu/suzhou/pingjiang-road.htm). Street positions and the station connection are fictionalized. In the district, open Old town map on the phone to see your position and the five crossings. The southern approach runs north to the existing market and garden district.
 
 ## Exploring the two banks
 

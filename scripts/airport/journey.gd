@@ -758,6 +758,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			elif point.distance_to(Vector2(208,140))<36:
 				destination = Vector2(208,214)
 			return
+		if art.room=="day_station_rank":
+			point.y = minf(point.y,258)
 		if art.room in art.day.walks.rooms:
 			destination = art.day.walks.route(art.feet,point,art.day.exits)
 			return
@@ -870,6 +872,8 @@ func _process(delta: float) -> void:
 	var next := (art.feet + velocity*delta).clamp(Vector2(22,(186 if in_lobby else 185) if current.source=="S09-hotel" else 213),Vector2(art.limit(),313))
 	if art.room=="S09-night-street":
 		next = (art.feet+velocity*delta).clamp(Vector2(22,213),Vector2(1898,313))
+	if art.room=="day_station_rank":
+		next.y = minf(next.y,258)
 	if art.room=="S09-curb":
 		next.y = minf(next.y,276)
 	if art.room in ["S02-water","S03","maglev_link","maglev_platform","S09-metro"]:

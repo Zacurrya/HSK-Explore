@@ -954,7 +954,7 @@
   "suzhou_station": {
     "area": "day_suzhou_station",
     "room": "SUZHOU STATION",
-    "objective": "Leave the station for Pingjiang Road",
+    "objective": "Lockers on the left  •  Exit on the right",
     "spawn": [
       75,
       263
@@ -969,7 +969,26 @@
         "Tao’s pin is on Pingjiang Road. I’ll head to the old town."
       ]
     ],
-    "next": "bridge"
+    "next": "station_rank",
+    "exits": [
+      {
+        "x": 158,
+        "y": 219,
+        "to": "locker"
+      }
+    ],
+    "digits": [
+      "零",
+      "一",
+      "二",
+      "三",
+      "四",
+      "五",
+      "六",
+      "七",
+      "八",
+      "九"
+    ]
   },
   "bridge": {
     "area": "day_canal",
@@ -1096,6 +1115,10 @@
       "suzhou_garden": [
         1248,
         216
+      ],
+      "station_rank": [
+        906,
+        1216
       ]
     },
     "exits": [
@@ -1108,6 +1131,11 @@
         "x": 1248,
         "y": 176,
         "to": "suzhou_garden"
+      },
+      {
+        "x": 906,
+        "y": 1264,
+        "to": "station_rank"
       }
     ],
     "beats": [
@@ -1605,5 +1633,47 @@
       ]
     ],
     "next": "suzhou_pond"
+  },
+  "station_rank": {
+    "area": "day_station_rank",
+    "room": "SUZHOU  •  SOUTH SQUARE",
+    "objective": "Call a taxi by phone or walk east",
+    "spawn": [
+      180,
+      229
+    ],
+    "target": [
+      572,
+      237
+    ],
+    "exits": [
+      {
+        "x": 90,
+        "y": 218,
+        "to": "suzhou_station"
+      }
+    ],
+    "next": "south_end"
+  },
+  "south_end": {
+    "area": "day_pingjiang",
+    "room": "PINGJIANG  •  SOUTH END",
+    "objective": "Follow the east bank north to meet Tao",
+    "spawn": [
+      906,
+      1216
+    ],
+    "target": [
+      906,
+      480
+    ],
+    "exits": [
+      {
+        "x": 906,
+        "y": 1264,
+        "to": "station_rank"
+      }
+    ],
+    "next": "bridge"
   }
 }

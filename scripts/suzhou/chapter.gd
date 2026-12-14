@@ -17,11 +17,11 @@ func enter(route) -> void:
 	game = route.game
 	quiz.game = game
 	var day = game.art.day
-	day.departed = visited("complete") and route.stage!="bridge"
+	day.departed = route.stage=="south_end" or (visited("complete") and route.stage!="bridge")
 	day.suzhou.served = visited("suzhou_market")
 	if is_instance_valid(ambience):
 		ambience.queue_free()
-	if route.stage in ["bridge","together","suzhou_market","suzhou_pond"]:
+	if route.stage in ["bridge","south_end","together","suzhou_market","suzhou_pond"]:
 		ambience = AudioStreamPlayer.new()
 		game.add_child(ambience)
 		ambience.stream = preload("res://assets/audio/sfx/suzhou_shop.wav") if route.stage=="suzhou_market" else preload("res://assets/audio/sfx/suzhou_canal.wav")

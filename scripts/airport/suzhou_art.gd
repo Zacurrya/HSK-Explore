@@ -12,10 +12,12 @@ func paint(a) -> void:
 		tile.place(a,ATLAS,4,0,5,5,x,24)
 	for x in range(0,640,128):
 		for y in range(184,360,64):
-			tile.place(a,ATLAS,0,0,4,2,x,y)
+			a.day.district.tile(a,a.day.district.streets,0,0,x,y)
 	match a.room:
 		"day_suzhou_garden":
 			tile.place(a,ATLAS,14,0,5,5,240,29)
+			for x in [3,509]:
+				a.day.district.tile(a,a.day.district.streets,20,0,x,27)
 			for x in [63,482]:
 				tile.place(a,ATLAS,10,5,2,2,x,161)
 			if garden_host==null:

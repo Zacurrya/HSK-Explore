@@ -338,3 +338,61 @@ for x in range(0,128,16):
     for y in [5,56]:
         box(x+6,y,3,3,ink)
 save("pingjiang")
+
+# Station fittings and quays for the north-south canal.
+tile("locker",0,0,5,4)
+box(0,0,160,128,roof[0])
+for x in [3,41,79,117]:
+    for y in [3,63]:
+        box(x,y,37,59,roof[3],ink)
+        box(x+2,y+2,33,54,"#658399",roof[4])
+        box(x+3,y+3,30,2,"#acbfbd")
+        box(x+4,y+6,14,7,cream,ink)
+        for j in range(3):
+            box(x+9,y+44+3*j,19,1,roof[1])
+        box(x+27,y+20,7,17,roof[0])
+        box(x+29,y+22,3,4,"#90dfad")
+        box(x+29,y+29,2,6,roof[4])
+box(0,122,160,4,roof[2])
+tile("road",5,0,4,3)
+box(0,0,128,96,roof[2])
+for x in range(0,128,32):
+    box(x,0,32,10,roof[4],roof[1])
+    box(x+1,1,30,2,cream)
+box(0,15,128,3,honey)
+box(16,78,64,4,cream)
+tile("embankment",9,0,1,3)
+box(0,0,32,96,roof[1])
+for y in range(0,96,32):
+    box(2,y,28,31,roof[3],roof[0])
+    box(4,y,16,31,"#afa69a",roof[1])
+    box(5,y+1,3,29,cream)
+    box(1,y+4,24,19,roof[2],ink)
+    box(1,y,24,18,"#bdb7aa",ink)
+    box(4,y+2,18,3,cream)
+tile("crossing",10,0,7,4)
+for x in range(0,224,16):
+    box(x,10,16,108,rng.choice(["#b8a799","#c4b69f","#b9ac9e"]),shade)
+    box(x+1,11,2,106,"#e1ceb4")
+    box(x+2,48+rng.randrange(32),14,1,"#96857e")
+for y in [0,100]:
+    box(0,y,224,27,roof[2],ink)
+    box(0,y+5,224,12,"#bdb7aa",ink)
+    box(0,y+6,224,2,cream)
+    for x in range(0,224,32):
+        box(x,y,19,26,roof[4],ink)
+        box(x,y,19,15,"#beb5a6",ink)
+        box(x+2,y+2,15,3,cream)
+tile("station_windows",17,0,4,5)
+box(0,0,128,160,roof[1])
+for x in range(0,128,32):
+    for y in [12,82]:
+        box(x,y,32,70,roof[3],ink)
+        box(x+3,y+3,26,64,"#54808e",roof[4])
+        for j in range(25):
+            box(x+4+j,y+6+(24-j),1,10,"#7ba2a6")
+        box(x+2,y+49,28,4,roof[2])
+        box(x+4,y+52,24,11,"#446075")
+box(0,0,128,8,roof[4])
+box(0,153,128,4,roof[3])
+save("suzhou_routes")

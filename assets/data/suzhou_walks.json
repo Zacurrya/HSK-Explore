@@ -2,13 +2,13 @@
   "day_pingjiang": {
     "size": [
       1536,
-      544
+      1312
     ],
     "bounds": [
       22,
       176,
       1492,
-      350
+      1118
     ],
     "bridges": [
       288,
@@ -288,7 +288,70 @@
             "Which city are we in?"
           ]
         ]
+      },
+      {
+        "x": 538,
+        "y": 724,
+        "skin": 1,
+        "name": "TEA SHOP OWNER",
+        "intro": "We bring the tea over from the other bank.",
+        "checks": [
+          [
+            "桥",
+            "What links the two banks?"
+          ],
+          [
+            "茶",
+            "What drink is my shop known for?"
+          ]
+        ]
+      },
+      {
+        "x": 938,
+        "y": 1016,
+        "skin": 0,
+        "name": "CYCLIST",
+        "intro": "I ride down here for a bowl of noodles after work.",
+        "checks": [
+          [
+            "面条",
+            "What do I eat after work?"
+          ],
+          [
+            "碗",
+            "What holds my noodles?"
+          ]
+        ]
       }
+    ],
+    "crossings": [
+      768,
+      1056
+    ],
+    "blocks": [
+      544,
+      832,
+      1120
+    ],
+    "lanes": [
+      "XUANQIAO ALLEY",
+      "DINGXIANG ALLEY"
+    ],
+    "houses": [
+      "TEA",
+      "EMBROIDERY",
+      "FANS",
+      "PASTRIES",
+      "SILK",
+      "CALLIGRAPHY"
+    ],
+    "side_shops": [
+      "SILK",
+      "BOOKS",
+      "SWEETS",
+      "HERBS",
+      "PAPER",
+      "TEA"
     ]
   },
   "day_suzhou_market": {

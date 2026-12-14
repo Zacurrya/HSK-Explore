@@ -36,8 +36,26 @@ func draw(a) -> void:
 			terminal(a)
 		"day_transfer","day_rail","day_rail_platform":
 			a.hongqiao.hall(a)
+		"day_station_rank":
+			for x in range(0,640,128):
+				place(a,HSR,0,0,4,4,x,32)
+				for y in [160,224]:
+					district.tile(a,district.streets,0,0,x,y)
+				district.tile(a,district.routes,5,0,x,264)
+			for x in [152,408]:
+				district.tile(a,district.routes,17,0,x,0)
+			for x in [148,436]:
+				district.tile(a,district.streets,0,5,x,118)
+			place(a,HSR,12,4,2,4,58,46)
+			a._sign(52,84,"STATION")
+			a._sign(264,76,"SOUTH SQUARE  •  TAXI")
+			a._sign(504,120,"WALK TO TOWN →")
+			if pose=="taxi":
+				a.RainyArrival.cab(a,time+1.65)
+			return
 		"day_suzhou_station":
 			suzhou_station(a)
+			return
 		"day_pingjiang","day_suzhou_market":
 			district.paint(a)
 			return
@@ -210,6 +228,8 @@ func suzhou_station(a) -> void:
 			for j in [0,64]:
 				place(a,HSR,10,0,2,2,x+j,y)
 	place(a,HSR,12,4,2,4,523,57)
+	district.tile(a,district.routes,0,0,78,60)
+	a._sign(104,39,"LUGGAGE  •  A12")
 	a._sign(257,48,"苏州站  ·  SUZHOU STATION")
 	a._sign(522,85,"出口  /  EXIT")
 

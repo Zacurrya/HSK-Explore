@@ -24,6 +24,9 @@ func enter(room: String, feet: Vector2, day) -> void:
 	var b: Array = layout.bounds
 	bounds = Rect2(b[0],b[1],b[2],b[3])
 	if street:
+		for y in layout.blocks:
+			for x in [0,320,960,1344]:
+				blocks.append(Rect2(x-10,y-3,212,169))
 		for x in layout.stalls:
 			blocks.append(Rect2(x-12,425,152,54))
 		for x in layout.willows:
@@ -52,6 +55,11 @@ func enter(room: String, feet: Vector2, day) -> void:
 
 func walkable(p: Vector2) -> bool:
 	if not bounds.has_point(p):
+		return false
+	if street and p.y>=544 and p.x>598 and p.x<874:
+		for crossing in layout.crossings:
+			if absf(p.y-crossing)<=35:
+				return true
 		return false
 	if street and p.y>240 and p.y<440:
 		for bridge in layout.bridges:

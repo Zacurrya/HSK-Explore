@@ -64,6 +64,7 @@ func _canal(a, map: Dictionary) -> void:
 		tile(a,streets,6,5,x,409)
 	for x in map.flowers:
 		tile(a,streets,0,5,x,403)
+	_lanes(a,map,left)
 	a._sign(671,129,"←  NOODLES     •     GARDEN  →")
 	a._sign(694,410,"PINGJIANG ROAD")
 
@@ -96,3 +97,43 @@ func _noodles(a, map: Dictionary) -> void:
 	a._sign(252,28,"SHUANGTA NOODLES")
 	a._sign(287,390,"CANAL")
 	a._sign(564,246,"GARDEN")
+
+const ROUTES := preload("res://assets/tilesets/suzhou_routes.tres")
+var routes: TileSetAtlasSource = ROUTES.get_source(0)
+
+func _lanes(a, map: Dictionary, left: int) -> void:
+	var top := int(a.vertical_scroll())
+	if top<184:
+		return
+	var time: float = a.elapsed
+	for y in range(544,1312,64):
+		if y+64<top or y>top+360:
+			continue
+		for x in range(left,mini(left+768,1536),128):
+			tile(a,streets,0,0,x,y)
+	for y in range(544,1312,96):
+		for x in [640,704]:
+			tile(a,streets,4*(int(time*5)+y/96)%16,2,x,y)
+		for x in [608,832]:
+			tile(a,routes,9,0,x,y)
+	for i in 6:
+		var x := 656+i*28
+		var y := 550+int(fposmod(time*20+i*137,735))
+		a.draw_texture(FISH,Vector2(x,y))
+	for i in map.blocks.size():
+		var y := int(map.blocks[i])
+		for j in 2:
+			var x := 320 if j==0 else 960
+			tile(a,streets,6*((i+j)%3),7,x,y)
+			a.draw_string(a.TEXT,Vector2(x+48,y+65),map.houses[2*i+j],HORIZONTAL_ALIGNMENT_CENTER,96,10,a.GOLD)
+			var edge := 0 if j==0 else 1344
+			tile(a,streets,6*((i+j+1)%3),7,edge,y)
+			a.draw_string(a.TEXT,Vector2(edge+48,y+65),map.side_shops[2*i+j],HORIZONTAL_ALIGNMENT_CENTER,96,10,a.GOLD)
+			tile(a,streets,20,0,88 if j==0 else 1312,y+15)
+	for i in map.crossings.size():
+		var y := int(map.crossings[i])
+		tile(a,routes,10,0,624,y-64)
+		a._sign(684,y-87,map.lanes[i])
+	a._sign(819,1131,"SOUTH END")
+	a._sign(818,1151,"TO STATION ↓")
+	a._sign(786,552,"↑  STONE BRIDGE")

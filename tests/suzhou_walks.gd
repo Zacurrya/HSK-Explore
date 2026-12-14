@@ -44,6 +44,7 @@ func _run() -> void:
 						assert(g.book.words.has(word),word)
 	route.game = g
 	route.active = true
+	await _arrival()
 	route.enter("together")
 	await _snap("shops")
 	assert(not walks.walkable(Vector2(512,350)))
@@ -94,3 +95,79 @@ func _run() -> void:
 	await create_timer(1.5).timeout
 	print("Suzhou walking passed")
 	quit()
+
+func _press(caption: String) -> void:
+	for b in g.ui.find_children("*","Button",true,false):
+		if b.text==caption:
+			b.pressed.emit()
+			return
+	assert(false,caption)
+
+func _arrival() -> void:
+	for word in ["一","三","四","五"]:
+		g.book.learn(word)
+	route.enter("suzhou_station")
+	_press("Continue")
+	await _snap("station")
+	g.art.feet = Vector2(158,219)
+	g._interact()
+	await _snap("pin")
+	_press("Try from memory")
+	var pin: String = route.arrival.pin
+	var field = root.gui_get_focus_owner()
+	field.text_submitted.emit("wrong")
+	assert(g.art.picked)
+	await _snap("retry")
+	root.gui_get_focus_owner().text_submitted.emit(route.arrival.reading)
+	_press("Continue")
+	assert(not g.art.picked)
+	var loaded = preload("res://scripts/airport/word_book.gd").new()
+	assert(loaded.file.get_value("visited_suzhou","stored"))
+	assert(loaded.file.get_value("visited_suzhou","pin")==pin)
+	g.art.feet = Vector2(557,217)
+	g._interact()
+	await create_timer(.85).timeout
+	assert(route.stage=="station_rank" and not g.art.picked)
+	g._phone()
+	g.ui.get_node("Taxi").pressed.emit()
+	await _snap("booking")
+	_press("Call taxi")
+	await create_timer(2.65).timeout
+	await _snap("taxi")
+	await create_timer(1.1).timeout
+	await _snap("shot")
+	_press("Continue")
+	await create_timer(.85).timeout
+	assert(route.stage=="south_end" and g.art.day.departed)
+	await _snap("southend")
+	g._phone()
+	_press("Old town map")
+	await _snap("map")
+	_press("Close")
+	_walk(Vector2(736,1056))
+	await _snap("lane")
+	_walk(Vector2(265,768))
+	await _snap("alley")
+	_walk(Vector2(906,768))
+	_walk(Vector2(906,488))
+	g._interact()
+	await create_timer(.85).timeout
+	assert(route.stage=="bridge")
+	route.enter("together")
+	_walk(Vector2(906,1264))
+	g._interact()
+	await create_timer(.85).timeout
+	assert(route.stage=="station_rank")
+	g.art.feet = Vector2(90,218)
+	g._interact()
+	await create_timer(.85).timeout
+	g._phone()
+	_press("Luggage locker  •  A12")
+	root.gui_get_focus_owner().text_submitted.emit(pin)
+	_press("Continue")
+	assert(g.art.picked and not route.suzhou.visited("stored"))
+	route.enter("station_rank")
+	g.art.feet = Vector2(572,237)
+	g._interact()
+	await create_timer(.85).timeout
+	assert(route.stage=="together" and g.art.feet.y>1100)

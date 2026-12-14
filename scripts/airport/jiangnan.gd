@@ -1,6 +1,7 @@
 extends RefCounted
 ## Each stop owns its arrival, walking objective and interaction sequence.
 const Lessons := preload("res://scripts/suzhou/lessons.gd")
+var arrival := preload("res://scripts/suzhou/arrival.gd").new()
 var suzhou := preload("res://scripts/suzhou/chapter.gd").new()
 var stops: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/jiangnan.json"))
 var game
@@ -30,6 +31,8 @@ func start(host) -> void:
 
 func enter(id: String, restoring := false) -> void:
 	var previous_stop := stage
+	if id=="together":
+		game.book.file.set_value("visited_suzhou","reunited",true)
 	stage = id
 	data = stops[id]
 	var a = game.art
@@ -59,7 +62,7 @@ func enter(id: String, restoring := false) -> void:
 	elif restoring and a.room in a.hongqiao.WIDTH:
 		if spawn.is_empty():
 			a.feet = Vector2(data.target[0]-110,252)
-	elif restoring and id!="bed" and a.room not in a.day.walks.rooms:
+	elif restoring and id not in ["suzhou_station","station_rank","bridge","bed"] and a.room not in a.day.walks.rooms:
 		var p: Array = stops[previous(id)].target
 		a.feet = Vector2(p[0],p[1])
 	if game.stop==game.book.route.stops.size() and id!="bed":
@@ -68,7 +71,7 @@ func enter(id: String, restoring := false) -> void:
 		var music := "maglev" if a.room=="day_train" else "arrival"
 		if a.room=="day_cycle":
 			music = "riverside"
-		elif a.room in ["day_express","day_suzhou_station","day_canal","day_pingjiang","day_suzhou_pond","day_suzhou_garden","day_suzhou_market"]:
+		elif a.room in ["day_express","day_suzhou_station","day_station_rank","day_canal","day_pingjiang","day_suzhou_pond","day_suzhou_garden","day_suzhou_market"]:
 			music = "canal"
 		if not game.music.playing or not game.music.stream.resource_path.ends_with("canal_letters.ogg" if music=="canal" else music+"_loop.wav"):
 			game._music(music)
@@ -78,9 +81,14 @@ func enter(id: String, restoring := false) -> void:
 		a.face = 0
 	if game.stop==game.book.route.stops.size():
 		a.picked = id not in ["bed","wake","train","west_train","express"]
+		if suzhou.visited("stored"):
+			a.picked = false
 		game.book.file.set_value("book","jiangnan",stage)
 	game.book.save()
-	run(data.get("intro",[]),0,hud)
+	if id=="suzhou_station" and previous_stop=="station_rank":
+		hud()
+	else:
+		run(data.get("intro",[]),0,hud)
 
 func previous(id: String) -> String:
 	for key in stops:
@@ -139,10 +147,19 @@ func near_exit() -> String:
 
 func interact() -> void:
 	var exit := near_exit()
+	if exit=="locker":
+		arrival.locker(game)
+		return
 	if exit!="":
 		game._before_exit(_transition.bind(exit))
 		return
 	game._clear()
+	if stage in ["suzhou_station","south_end"]:
+		advance()
+		return
+	if stage=="station_rank":
+		arrival.travel(game,false)
+		return
 	if stage=="together":
 		if suzhou.ready():
 			suzhou.begin()
