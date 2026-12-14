@@ -8,9 +8,9 @@
 | --- | --- | --- |
 | 1 · Arrival | Pudong gate → moving walkway → water and optional gallery → arrivals guide → document hall → immigration → mezzanine → baggage services → information → reclaim → customs → Maglev → Shanghai hotel | Refill a bottle, prepare a passport, locate bags, count them with 个, ask about a ticket with 张 and recognise a fare in 块 |
 | 2 · Shanghai | Room 1708 → landline or early exit → reception → convenience store → return to bed → dream → breakfast → East Nanjing Road → Line 10 → Yu Garden → Bund → Hongqiao | Recall food and drinks, build compound words, tell a passer-by where you’re going with 去 and describe what’s happening with 正在 |
-| 3 · Canals at Dusk | Depart Shanghai Hongqiao on a high-speed train → Suzhou → Pingjiang Road bridge → meet Lin Tao → Shuangta Market or the garden loop | Read the destination, remember the landmark and introduce a friend |
+| 3 · Canals at Dusk | Depart Shanghai Hongqiao on a high-speed train → Suzhou → Pingjiang Road bridge → meet Lin Tao → market and garden in either order → canal ride → bridge finale | Order noodles, steer the boat, spot and count fish, and revisit Shanghai and Suzhou with Tao |
 
-The first glimpse of Suzhou is a dream. The player wakes in Shanghai. Chapter 3 starts aboard the departing train. After meeting Tao, follow the canal to Shuangta Market or the garden and loop back to the bridge. See the [Suzhou layout](SUZHOU.md).
+The first glimpse of Suzhou is a dream. The player wakes in Shanghai. Chapter 3 starts aboard the departing train. After meeting Tao, visit Shuangta Market and the lotus pond, then return to the bridge. The escape unlocks a journey passport and a route diagram. Future provinces and the Hong Kong finale remain in development. See the [Suzhou layout](SUZHOU.md).
 
 The airport follows the [Pudong international arrivals sequence](https://www.travelchinaguide.com/cityguides/shanghai/pudong-airport.htm). Immigration precedes bags and customs, with a separate transfer to rail. The gallery and desks are fictional. The hotel takes inspiration from the [Shanghai EDITION’s public areas on several floors](https://www.editionhotels.com/shanghai/restaurants-and-bars/). Floor 5 breakfast, the guest corridor and the street route are game locations. Both maps compress distances and omit real-world intermediate steps.
 

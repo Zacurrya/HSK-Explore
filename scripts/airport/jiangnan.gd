@@ -1,5 +1,7 @@
 extends RefCounted
 ## Each stop owns its arrival, walking objective and interaction sequence.
+const Lessons := preload("res://scripts/suzhou/lessons.gd")
+var suzhou := preload("res://scripts/suzhou/chapter.gd").new()
 var stops: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/jiangnan.json"))
 var game
 var stage := ""
@@ -33,6 +35,7 @@ func enter(id: String, restoring := false) -> void:
 	var a = game.art
 	a.room = data.area
 	a.day.stage = stage
+	suzhou.enter(self)
 	a.day.exits = data.get("exits",[])
 	a.mounted_bike = 0 if a.room=="day_cycle" else -1
 	a.day.npc = data.get("npc",[])
@@ -45,18 +48,18 @@ func enter(id: String, restoring := false) -> void:
 	a.day.started = a.elapsed
 	a.day.pose = ""
 	a.day.expression = 0
-	if id!="together" or restoring:
-		a.day.follow = Vector2(477,220)
+	a.day.follow = Vector2(477,220)
 	game.current = {"source":"J-"+id,"room":data.room,"objective":data.objective,"x":data.target[0],"y":data.target[1]}
 	var spawn: Array = data.get("arrivals",{}).get(previous_stop,data.get("spawn",[]))
 	if not spawn.is_empty():
 		a.feet = Vector2(spawn[0],spawn[1])
-	if a.room.begins_with("day_suzhou_") and a.room!="day_suzhou_station":
+	a.day.walks.enter(a.room,a.feet,a.day)
+	if a.room in ["day_suzhou_pond","day_suzhou_garden"]:
 		a.day.follow = a.feet + Vector2(-42,3)
 	elif restoring and a.room in a.hongqiao.WIDTH:
 		if spawn.is_empty():
 			a.feet = Vector2(data.target[0]-110,252)
-	elif restoring and id!="bed":
+	elif restoring and id!="bed" and a.room not in a.day.walks.rooms:
 		var p: Array = stops[previous(id)].target
 		a.feet = Vector2(p[0],p[1])
 	if game.stop==game.book.route.stops.size() and id!="bed":
@@ -65,7 +68,7 @@ func enter(id: String, restoring := false) -> void:
 		var music := "maglev" if a.room=="day_train" else "arrival"
 		if a.room=="day_cycle":
 			music = "riverside"
-		elif a.room in ["day_express","day_suzhou_station","day_canal","day_suzhou_pond","day_suzhou_garden","day_suzhou_market"]:
+		elif a.room in ["day_express","day_suzhou_station","day_canal","day_pingjiang","day_suzhou_pond","day_suzhou_garden","day_suzhou_market"]:
 			music = "canal"
 		if not game.music.playing or not game.music.stream.resource_path.ends_with("canal_letters.ogg" if music=="canal" else music+"_loop.wav"):
 			game._music(music)
@@ -86,34 +89,40 @@ func previous(id: String) -> String:
 	return "bed"
 
 func hud() -> void:
+	suzhou.objective()
 	game._hud()
 	var a = game.art
 	a.encounters = []
 	a.marker_y = game.current.y
-	a.story_npc = stage in ["bridge","together","lobby","rail_desk"] or data.has("npc")
-	if stage=="together":
-		game.current.x = a.day.follow.x
-		game.current.y = a.day.follow.y
-		a.marker = a.day.follow.x
-		a.marker_y = a.day.follow.y
+	a.story_npc = stage in ["bridge","lobby","rail_desk","suzhou_market","suzhou_garden"] or data.has("npc") or (stage=="together" and not suzhou.ready())
+	if stage=="together" and not suzhou.ready():
+		_track_tao()
 	game._update_interaction()
+
+func _track_tao() -> void:
+	var a = game.art
+	game.current.x = a.day.follow.x
+	game.current.y = a.day.follow.y
+	a.marker = a.day.follow.x
+	a.marker_y = a.day.follow.y
 
 func tick(delta: float) -> void:
 	var a = game.art
 	if data.has("stopper") and a.feet.x>=data.stopper:
 		interact()
-	elif stage=="together" or (a.room.begins_with("day_suzhou_") and a.room!="day_suzhou_station"):
+	elif a.room in a.day.walks.rooms:
+		if not a.day.departed:
+			a.day.walks.follow(a,delta)
+		if stage=="together" and not suzhou.ready():
+			_track_tao()
+	elif a.room in ["day_suzhou_pond","day_suzhou_garden"] and not a.day.departed:
 		var destination: Vector2 = a.feet
 		var before: Vector2 = a.day.follow
-		a.day.follow = before.move_toward(destination,minf(delta*145,maxf(0,before.distance_to(destination)-43)))
+		a.day.follow = before.move_toward(destination,minf(delta*145,maxf(0,before.distance_to(destination)-40)))
 		a.day.walking = before!=a.day.follow
 		if a.day.walking:
 			a.day.direction = 3 if destination.x>before.x else 1
-		if stage=="together":
-			game.current.x = a.day.follow.x
-			game.current.y = a.day.follow.y
-			a.marker = game.current.x
-			a.marker_y = game.current.y
+
 
 func near_visitor() -> Dictionary:
 	if active and game.art.room=="day_rail":
@@ -134,6 +143,12 @@ func interact() -> void:
 		game._before_exit(_transition.bind(exit))
 		return
 	game._clear()
+	if stage=="together":
+		if suzhou.ready():
+			suzhou.begin()
+		else:
+			run(data.beats,0,hud)
+		return
 	var a = game.art
 	if data.has("stopper"):
 		a.face = 3
@@ -145,7 +160,13 @@ func interact() -> void:
 	elif stage in ["gate","platform","rail","west"]:
 		Sound.play("gate")
 	if data.get("exits",[]).size()>0 and stage!="together":
-		if game.book.file.get_value("visited_suzhou",stage,false):
+		if data.has("tea") and suzhou.visited(stage) and not suzhou.visited("tea"):
+			run(data.tea,0,func():
+				game.book.file.set_value("visited_suzhou","tea",true)
+				game.book.save()
+				hud()
+			)
+		elif suzhou.visited(stage):
 			game._note(data.host,data.repeat,hud)
 		else:
 			run(data.get("beats",[]),0,func():
@@ -228,16 +249,16 @@ func run(beats: Array, index: int, done: Callable) -> void:
 		"blank": game._fill_blank(beat[1],beat.slice(2),next)
 		"recall": game._recall(beat[1],beat[2],next)
 		"order": game._bag_response_order(beat[1],beat[2],beat[3],next)
-		"line":
-			game._clear()
-			game._panel(Rect2(105,171,430,166))
-			game._label(beat[1],Rect2(119,177,402,18),12,game.MINT)
-			var sentence: Dictionary = game.book.understood(beat[2])
-			game._ruby(sentence.line,Rect2(125,198,380,48),21,12,sentence.reading)
-			game._listen(sentence.line,Rect2(481,206,30,26),true)
-			game._label(beat[3],Rect2(115,248,410,18),11,game.MINT)
-			game._label(beat[4],Rect2(115,269,410,26),13)
-			game._button("Continue",Rect2(427,302,92,25),next,true)
+		"hear":
+			if game.book.records.has("想"):
+				next.call()
+			else:
+				Lessons.dialogue(game,beat,next)
+		"line": Lessons.dialogue(game,beat,next)
+		"written": Lessons.written(game,beat,next)
+		"serve":
+			a.day.suzhou.served = true
+			next.call()
 
 # The three short sets explicitly revisit earlier numbers, even on existing saves.
 func digits(beat: Array, i: int, next: Callable) -> void:

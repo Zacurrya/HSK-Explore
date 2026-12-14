@@ -159,6 +159,7 @@ func _clear() -> void:
 	art.marker = 0
 	art.show_prompts = false
 	destination = Vector2.ZERO
+	art.day.walks.path.clear()
 	for child in ui.get_children():
 		ui.remove_child(child)
 		child.queue_free()
@@ -483,6 +484,8 @@ func _confirm() -> void:
 	fade.cross(_choose.bind(selected,true))
 
 func _choose(index: int, introduction := false) -> void:
+	if book.file.has_section("visited_suzhou"):
+		book.file.erase_section("visited_suzhou")
 	if book.file.has_section("bosses"):
 		book.file.erase_section("bosses")
 	book.avatar = index
@@ -755,6 +758,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			elif point.distance_to(Vector2(208,140))<36:
 				destination = Vector2(208,214)
 			return
+		if art.room in art.day.walks.rooms:
+			destination = art.day.walks.route(art.feet,point,art.day.exits)
+			return
 		if chapter.active:
 			destination = point.clamp(Vector2(25,213),Vector2(art.limit(),604 if art.room=="day_rail" else (501 if art.room=="day_documents" else 313)))
 			if (absf(point.x-current.x)<64 and (art.room!="day_rail" or point.y<300)) or (chapter.stage=="bed" and point.x>343):
@@ -835,7 +841,11 @@ func _process(delta: float) -> void:
 		direction += stick
 	direction += Vector2(int(Input.is_key_pressed(KEY_D))-int(Input.is_key_pressed(KEY_A)),int(Input.is_key_pressed(KEY_S))-int(Input.is_key_pressed(KEY_W)))
 	if direction != Vector2.ZERO:
+		art.day.walks.path.clear()
 		destination = Vector2.ZERO
+	elif not art.day.walks.path.is_empty():
+		destination = art.day.walks.waypoint(art.feet)
+		direction = art.feet.direction_to(destination) if destination!=Vector2.ZERO else Vector2.ZERO
 	elif destination != Vector2.ZERO:
 		if art.feet.distance_to(destination) < 4 or (art.room=="day_balcony" and absf(art.feet.x-destination.x)<4):
 			destination = Vector2.ZERO
@@ -934,6 +944,14 @@ func _process(delta: float) -> void:
 		next.y = clampf(next.y,214,259)
 	if art.room in ["day_street","day_cycle"]:
 		next.y = maxf(251,next.y)
+	if art.room in art.day.walks.rooms:
+		var motion := velocity*delta
+		if destination!=Vector2.ZERO:
+			motion = motion.limit_length(art.feet.distance_to(destination))
+		next = art.day.walks.move(art.feet,motion)
+		if next==art.feet and art.moving:
+			art.day.walks.path.clear()
+			destination = Vector2.ZERO
 	art.feet = next
 	if chapter.active:
 		chapter.tick(delta)
@@ -984,7 +1002,7 @@ func _update_interaction() -> void:
 	if _near() or encounter_index>=0:
 		checkpoint.object_word = ""
 		art.discovery = Vector2.ZERO
-	action.disabled = chapter.near_visitor().is_empty() and checkpoint.object_word.is_empty() and not _near() and encounter_index<0 and not (art.room=="S09-night-street" and (art.mounted_bike>=0 or art.nearby_bike()>=0))
+	action.disabled = art.day.walks.nearby(art.feet).is_empty() and chapter.near_visitor().is_empty() and checkpoint.object_word.is_empty() and not _near() and encounter_index<0 and not (art.room=="S09-night-street" and (art.mounted_bike>=0 or art.nearby_bike()>=0))
 	action.visible = not action.disabled
 	action.text = "A" if not Input.get_connected_joypads().is_empty() else "E"
 
@@ -1030,6 +1048,10 @@ func _interact() -> void:
 		_show_vocab_card(checkpoint.object_word,"Continue",_return_to_place)
 		return
 	if chapter.active:
+		var local := art.day.walks.nearby(art.feet)
+		if not local.is_empty():
+			art.day.walks.visit(self,local)
+			return
 		var visitor := chapter.near_visitor()
 		if not visitor.is_empty() and not _near():
 			chapter.run(visitor.beats,0,chapter.hud)
@@ -1336,6 +1358,8 @@ func _show_vocab_card(word: String, caption: String, next: Callable) -> void:
 			_recall(prior,"How do you say “%s”?" % book.words[prior][1],_show_vocab_card.bind(word,caption,next))
 			return
 		words_since_recall.append(word)
+		if book.route.components.has(word):
+			next = preload("res://scripts/suzhou/lessons.gd").components.bind(self,book.route.components[word],next)
 	_clear()
 	book.learn(word)
 	var panel := PanelContainer.new()
@@ -1440,8 +1464,8 @@ func _word_button(word: String, rect: Rect2, method: Callable, focus := false, l
 			column.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	return button
 
-func _listen(word: String, rect: Rect2, autoplay := false) -> void:
-	var clip := Pronunciation.clip(word)
+func _listen(word: String, rect: Rect2, autoplay := false, speech: AudioStream = null) -> void:
+	var clip := speech if speech else Pronunciation.clip(word)
 	if clip == null:
 		return
 	var voice := AudioStreamPlayer.new()
@@ -1778,18 +1802,21 @@ func _recall(word: String, prompt: String, done: Callable, question: Array = [])
 	_label(prompt,Rect2(112,top+5,416,30),14)
 	if not question.is_empty():
 		_ruby(question[0],Rect2(116,245,408,40),19,12,question[1])
+	_answer_field(_typed,_choices)
+
+func _answer_field(submit: Callable, hint_action: Callable) -> void:
 	var field := LineEdit.new()
 	field.placeholder_text = "Type pinyin or Hanzi"
 	field.position = Vector2(117,290)
 	field.size = Vector2(298,34)
 	field.max_length = 30
 	field.add_theme_font_size_override("font_size",14)
-	field.text_submitted.connect(_typed)
+	field.text_submitted.connect(submit)
 	ui.add_child(field)
 	field.grab_focus()
-	var hint := _button("Need a hint?",Rect2(419,290,107,34),_choices)
-	hint.accessibility_name = "Show answer choices"
-	hint.tooltip_text = "Switch to multiple choice"
+	var hint := _button("Need a hint?",Rect2(419,290,107,34),hint_action)
+	hint.accessibility_name = "Show a hint"
+	hint.tooltip_text = "Get help with this answer"
 	hint.add_theme_font_size_override("font_size",12)
 	for state in ["normal","hover","pressed"]:
 		hint.add_theme_stylebox_override(state,StyleBoxEmpty.new())
@@ -1820,15 +1847,16 @@ func _choices() -> void:
 	options.shuffle()
 	for i in range(options.size()):
 		var w: String = options[i]
-		_word_button(w,Rect2(65+172*i,272,164,44),_grade.bind(w),i==0,w+"   "+book.words[w][0])
+		_word_button(w,Rect2(65+172*i,272,164,44),_grade.bind(w,true),i==0,w+"   "+book.words[w][0])
 
-func _grade(chosen: String) -> void:
+func _grade(chosen: String, hinted := false) -> void:
 	words_since_recall.clear()
 	_clear()
 	var correct := chosen==answer
 	var place: String = art.room if art.room=="S09-night-street" else current.source
-	book.grade(answer,correct,place,not review_active and not book_only)
-	if correct and book.records[answer].erase("missed_sentence"):
+	if not (hinted and correct):
+		book.grade(answer,correct,place,not review_active and not book_only)
+	if correct and not hinted and book.records[answer].erase("missed_sentence"):
 		book.save()
 	if book.route.particles.has(answer):
 		var lesson: Dictionary = book.route.particles[answer]

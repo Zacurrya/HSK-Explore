@@ -123,3 +123,16 @@ Use a `blank` beat with the answer, sentence with full-width blanks, pinyin with
 - `data/checkpoints.json` maps a route source or `J-` stage ID to a boss. Each entry supplies the world position, traveller appearance, introduction and five sentence builders. Each round contains the English prompt, ordered word tiles, literal gloss and optional alternate orders. Use distinct tiles within each round and words introduced before the checkpoint. Three correct sentences unlock the exit. The `bosses` save section lasts for the current journey.
 - `data/object_words.json` maps a rendered room ID to lists of `[word, world_x, pointer_y, approach_y]`. The closest eligible fixture within 42 pixels of its approach point gets a white chevron when no story or conversation prompt is active. Each word must appear in the curriculum’s HSK 1 list and have a flashcard and both pronunciation clips.
 - Run `PUDONG_TEST=1 XDG_DATA_HOME=$(mktemp -d) godot --headless --script tests/checkpoints.gd` to check the vocabulary list, object discovery, baggage handoff, retries and saved unlocks.
+
+## Suzhou tile libraries
+
+Use the two Godot TileSet resources in `assets/tilesets` with nearest filtering on a 32 px grid. Keep the PNGs in `assets/art/props` at their original paths. Multi-cell pieces retain their full size. The game draws the same atlas regions through the journey renderer. Collisions are handled by the level scripts.
+
+| Library | Pieces |
+| --- | --- |
+| pingjiang | Stone paving, quay, stone crossing, willow, four shop and gate variants, fruit stall, planter, planks, lantern reflection and four river frames |
+| shuangta_noodles | Wooden floor, table with seats, counter, lattice wall, pantry, cooking range, utensils, rug, lantern, plant and four steam frames |
+
+Use river frames 0–3 at 5 fps and steam frames 0–3 at 6 fps. Shop names are added by the game. The separate sampan, koi and suzhou_bowl props allow movement and serving without redrawing the scenery.
+
+Run `python3 tools/draw_suzhou_tiles.py` with Pillow installed to rebuild the original atlases and resources. Add `--pieces /tmp/suzhou-pieces` to export the 30 transparent PNG pieces separately.

@@ -99,17 +99,14 @@ func status(word: String) -> String:
 	return "%s   ·   %s" % [stage, when]
 
 func matches(word: String, typed: String) -> bool:
-	var value := typed.strip_edges().to_lower().replace(" ", "")
-	if value == word:
-		return true
-	# Accept the common v and u: keyboard spellings of ü.
-	value = value.replace("u:","ü").replace("v","ü")
-	var expected: String = words[word][0].to_lower().replace(" ", "")
+	return typed.strip_edges()==word or normalize(typed)==normalize(words[word][0])
+
+func normalize(typed: String) -> String:
+	var value := typed.strip_edges().to_lower().replace(" ", "").replace("u:","ü").replace("v","ü")
 	for group in ["aāáǎà","eēéěè","iīíǐì","oōóǒò","uūúǔù","üǖǘǚǜ"]:
 		for accent in group:
-			expected = expected.replace(accent,group[0])
 			value = value.replace(accent,group[0])
-	return value == expected
+	return value
 
 func checkpoint() -> int:
 	var source: String = file.get_value("book","checkpoint","")

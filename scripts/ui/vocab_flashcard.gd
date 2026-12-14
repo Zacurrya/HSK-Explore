@@ -14,6 +14,9 @@ const SHOP := preload("res://assets/art/props/hotel_and_shop.png")
 const HOTEL := preload("res://assets/art/props/river_hotel.png")
 const NUMBERS := preload("res://assets/art/props/number_cards.png")
 const PICTURES := {
+	"苏式面": [preload("res://assets/art/props/suzhou_bowl.png"),Rect2(0,0,30,18)],
+	"看见": [preload("res://assets/art/props/koi.png"),Rect2(0,0,24,12)],
+	"坐": [preload("res://assets/art/props/sampan.png"),Rect2(0,0,166,40)],
 	"一": [NUMBERS,Rect2(0,0,112,64)],
 	"二": [NUMBERS,Rect2(112,0,112,64)],
 	"三": [NUMBERS,Rect2(224,0,112,64)],

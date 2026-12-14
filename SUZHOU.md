@@ -4,7 +4,7 @@ The player arrives at Suzhou Station, reads the exit signs and meets Lin Tao at 
 
 | Area | Route and objective |
 | --- | --- |
-| Pingjiang Road | Meet Tao. From the bridge, follow the canal north toward the garden or take a lane southwest toward Shuangta Market. |
+| Pingjiang Road | Meet Tao. On the north bank go west for Shuangta noodles or east for the garden moon gate. Three stone bridges cross to the fruit stalls and canal painter on the south bank. |
 | Shuangta Market | Find the noodle counter and order a bowl. Leave through the alley to approach the garden from the market side, or return to the bridge. |
 | Garden entrance | Read the opening and closing signs and ask about entry. Take the passage to the pond or return to the market or bridge. |
 | Garden pond | Find a view of the pavilion and describe what you see. Follow the path back to the entrance. |
@@ -15,13 +15,40 @@ The canal route takes its cue from the pedestrian lanes and waterside passages o
 
 The Shanghai shop uses the familiar counter, packaged food fixtures and chilled drinks wall of a 7-Eleven. Its compact plan leaves a clear route around the centre shelf. [7-Eleven food range](https://www.7-eleven.com/food)
 
+## Exploring the two banks
+
+Walk or tap to route around obstacles. Approach the locals with blue bubbles and interact to practice familiar words. A local with no matching words in the save offers conversation only. The central crossing leads to the boat after both visits. The other shops are street façades. The noodle shop has a playable interior with a canal exit at the bottom and a garden alley on the right.
+
+Edit the street and dining room layouts, local greetings and optional recall in `assets/data/suzhou_walks.json`. Keep exit positions in `jiangnan.json` aligned with the doors. The atlas regions are drawn in `scripts/suzhou/district_art.gd`. Footprints and tap routes live in `scripts/suzhou/walks.gd`.
+
 ## Cumulative restaurant encounter
 
-The existing Shuangta Market sequence extends the current Shanghai journey. Breakfast introduces 碗 alongside 面条; customers model 我要面条, 我想吃面条, 想吃面条 and 要面条. Tao orders 我想点三碗苏式面. Only 想, 苏式面 and 点 are new core targets at the counter on the intended route. Missing earlier targets get a refresher through the shared word queue. 苏式面 means Suzhou-style noodles (if vegetarian noodles were intended, use 素食面 instead). The garden can be visited first. If 想 is not yet learned, skip the optional transfer there; the restaurant remains its introduction. When the market is visited first, the garden reuses 想 with 看.
+The existing Shuangta Market sequence extends the current Shanghai journey. Breakfast introduces 吃 and 碗 alongside 面条; customers model 我要面条, 我想吃面条, 想吃面条 and 要面条. Tao orders 我想点三碗苏式面. Only 想, 苏式面 and 点 are new core targets at the counter on the intended route. Missing earlier targets get a refresher through the shared word queue. 苏式面 means Suzhou-style noodles (if vegetarian noodles were intended, use 素食面 instead). The garden can be visited first. If 想 is not yet learned, skip the optional transfer there; the restaurant remains its introduction. When the market is visited first, the garden reuses 想 with 看.
 
-## Subsequent draft beats (not yet playable)
+## Canal ride and stone bridge
 
-- Preserve station → bridge reunion and market/garden loop. Do not reintroduce 他、她、面条、鱼、看、船、去、朋友、苏州、火车、桥 as new vocabulary. Revisit Shanghai's pronoun contrast through written context, not sound. Introduce 们 in a group interaction, then practice 我们、你们、他们、她们 over multiple encounters; 您 is polite singular.
-- At the canal dock, teach 左 and 右 before steering. Reuse 船、鱼、看、正在 and 条 (if introduced via 面条). Introduce 看见 as the result of seeing, using 看 and 见 from 见面. Identify objects and count stable visible fish; no timer or crash penalty.
-- After the market and garden, the boat leads back to Lin Tao’s bridge challenge. Use existing Lin Tao and actual customized player sprites facing each other behind the railing. Reveal his ploy to teach Chinese, challenge the player to visit every province, and escape by helicopter with a no-player-body salute/farewell cinematic; final meeting in Hong Kong. Advanced plot speech is ungraded.
-- PR #8 remains an older design reference; do not merge its stale Shanghai files. Port remaining scenes using Jiangnan’s existing data and shared lesson mechanics. Runtime and audio verification remain pending.
+Finish the order and the pond conversation, then return to Pingjiang Road. The garden entrance conversation is optional. Visit the noodle seller again for tea. The boat has four bends, three sightings and three counts. Type Hanzi or pinyin and press Enter. For steering, a direction alone or with 往 or 向 works. For counting, give the whole phrase, such as 两条鱼 or liang tiao yu. A missed response stops the boat. Retry or choose “With help” to continue. Only the first independent attempt updates mastery.
+
+The eight bridge topics draw from learned words, preferring recent misses and due items. A topic without a known example drops out. The written pronoun prompt uses visible characters. The reveal and the farewell are ungraded. The optional tea and post-escape Hong Kong encounters reuse 想 away from the original order.
+
+The existing save section `visited_suzhou` tracks the market, pond, tea, boat and completion. Quitting during the ride returns to the dock. Quitting after landing lets the traveller start the bridge conversation again. After the escape, the bridge offers replay and free exploration. The phone opens the journey passport and schematic route map. The nationwide challenge is a story goal. No future city is required to resume exploring.
+
+## Files and artwork
+
+- Edit the walking encounters in `assets/data/jiangnan.json`, the boat and finale in `assets/data/suzhou.json`, and first-encounter visual notes in `assets/data/language.json`.
+- `scripts/suzhou/` contains the progression, world rendering, question selection and learning cards. The historical Shanghai and Pudong journey remains the entry point.
+- The source checkout at 08803a2 lacked the listed bridge pack, concept, alignment preview and cinematic files. The fallback uses the existing Jiangnan canal panorama, animated water strips and Waterfront railing. The bridge controller also accepts the named 640×360 background and foreground plus the 2560×360 river sheet under `assets/art/backgrounds/suzhou_bridge/`. Verify alignment with the original composite when available.
+- The two new cinematic stills are an alternate salute and its matching farewell. The controller prefers `lin_tao_salute_640.png` if supplied. Compare designs and regenerate the farewell against that original if needed.
+- Rebuild speech with `python tools/generate_suzhou_speech.py`. Run with `--list` to check the manifest without loading the model. In Godot, include the JSON and optional WAV files in exports. Character dialogue uses speaker assignments, while flashcards use the saved pronunciation preference. The canal, oar, restaurant and rotor effects are original synthesized audio.
+
+## Regression test
+
+Run from the project root after importing assets. Each command uses its own save directory.
+
+```sh
+PUDONG_TEST=1 XDG_DATA_HOME=$(mktemp -d) godot --headless --script tests/suzhou_walks.gd
+PUDONG_TEST=1 XDG_DATA_HOME=$(mktemp -d) godot --headless --script tests/suzhou.gd
+PUDONG_TEST=1 GARDEN_FIRST=1 XDG_DATA_HOME=$(mktemp -d) godot --headless --script tests/suzhou.gd
+```
+
+For screenshots, remove `--headless` on a rendered display and set `SNAP` to an absolute filename prefix.

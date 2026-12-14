@@ -1,0 +1,424 @@
+{
+  "day_pingjiang": {
+    "size": [
+      1536,
+      544
+    ],
+    "bounds": [
+      22,
+      176,
+      1492,
+      350
+    ],
+    "bridges": [
+      288,
+      768,
+      1248
+    ],
+    "shops": [
+      [
+        0,
+        "TEA HOUSE"
+      ],
+      [
+        1,
+        "NOODLES"
+      ],
+      [
+        2,
+        "SILK"
+      ],
+      [
+        0,
+        "BOOKS"
+      ],
+      [
+        2,
+        "INK & BRUSH"
+      ],
+      [
+        1,
+        "BAKERY"
+      ],
+      [
+        3,
+        "GARDEN"
+      ],
+      [
+        0,
+        "TEA LEAVES"
+      ]
+    ],
+    "willows": [
+      32,
+      552,
+      944,
+      1384
+    ],
+    "stalls": [
+      96,
+      864
+    ],
+    "flowers": [
+      368,
+      1104,
+      1408
+    ],
+    "locals": [
+      {
+        "x": 142,
+        "y": 192,
+        "skin": 0,
+        "name": "TEA MERCHANT",
+        "intro": "The leaves have just opened. I’ll pour you a little cup.",
+        "checks": [
+          [
+            "茶",
+            "Which drink am I making?"
+          ],
+          [
+            "喝",
+            "What do you do with the tea once it cools?"
+          ],
+          [
+            "水",
+            "Before adding leaves, what do I boil?"
+          ]
+        ]
+      },
+      {
+        "x": 472,
+        "y": 184,
+        "skin": 1,
+        "name": "SILK SELLER",
+        "intro": "A visitor has left a bag at my stall. Can you help?",
+        "checks": [
+          [
+            "包",
+            "What did the visitor leave behind?"
+          ],
+          [
+            "的",
+            "Link “you” to “bag” to ask if it belongs to them.",
+            "这是你＿包吗？",
+            "zhè shì nǐ _ bāo ma _",
+            [
+              "这",
+              "是",
+              "你",
+              "包",
+              "吗"
+            ]
+          ]
+        ]
+      },
+      {
+        "x": 652,
+        "y": 187,
+        "skin": 2,
+        "name": "BOOKSELLER",
+        "intro": "My friend and I met online. Today we’re finally meeting at the bookshop.",
+        "checks": [
+          [
+            "朋友",
+            "What word describes a friend?"
+          ],
+          [
+            "见面",
+            "Which word means meeting face to face?"
+          ],
+          [
+            "我们",
+            "Speak for both of us. Say “we”."
+          ]
+        ]
+      },
+      {
+        "x": 1056,
+        "y": 184,
+        "skin": 3,
+        "name": "BAKER",
+        "intro": "Fresh bread for the walk back along the canal?",
+        "checks": [
+          [
+            "面包",
+            "What came out of the oven?"
+          ],
+          [
+            "买",
+            "Which verb means to buy something?"
+          ],
+          [
+            "要",
+            "Ask for bread using the short, direct order.",
+            "＿面包，谢谢。",
+            "_ miàn bāo _ xiè xie _",
+            [
+              "面包",
+              "谢谢"
+            ]
+          ]
+        ]
+      },
+      {
+        "x": 1492,
+        "y": 185,
+        "skin": 0,
+        "name": "GARDEN GUIDE",
+        "intro": "The moon gate just west of here leads to the garden.",
+        "checks": [
+          [
+            "入口",
+            "What sign marks the way in?"
+          ],
+          [
+            "出口",
+            "What sign do you follow to leave?"
+          ],
+          [
+            "去",
+            "Complete “I want to go to Suzhou.”",
+            "我想＿苏州。",
+            "wǒ xiǎng _ sū zhōu _",
+            [
+              "我",
+              "想",
+              "苏州"
+            ]
+          ]
+        ]
+      },
+      {
+        "x": 236,
+        "y": 456,
+        "skin": 1,
+        "name": "FRUIT SELLER",
+        "intro": "My baskets came across the water this morning.",
+        "checks": [
+          [
+            "船",
+            "My baskets travelled by water. What carried them?"
+          ],
+          [
+            "桥",
+            "What stone crossing links these two banks?"
+          ],
+          [
+            "钱",
+            "What do you need to pay for fruit?"
+          ]
+        ]
+      },
+      {
+        "x": 496,
+        "y": 456,
+        "skin": 2,
+        "name": "CANAL PAINTER",
+        "intro": "The fish keep darting out from under the willow. I’m trying to sketch them.",
+        "checks": [
+          [
+            "鱼",
+            "What’s swimming near the boat?"
+          ],
+          [
+            "看",
+            "What verb means to look or watch?"
+          ],
+          [
+            "看见",
+            "I finally caught sight of a fish. What verb tells you I actually saw it?"
+          ],
+          [
+            "条",
+            "Finish “two fish” with the right counter.",
+            "两＿鱼",
+            "liǎng _ yú",
+            [
+              "两",
+              "鱼"
+            ]
+          ]
+        ]
+      },
+      {
+        "x": 1016,
+        "y": 456,
+        "skin": 3,
+        "name": "MARKET PORTER",
+        "intro": "I carry bowls to the noodle shop across the water.",
+        "checks": [
+          [
+            "碗",
+            "Which measure word counts my bowls?"
+          ],
+          [
+            "苏式面",
+            "What speciality did Tao order at the market?"
+          ],
+          [
+            "点",
+            "Help me order noodles.",
+            "我想＿面条。",
+            "wǒ xiǎng _ miàn tiáo _",
+            [
+              "我",
+              "想",
+              "面条"
+            ]
+          ]
+        ]
+      },
+      {
+        "x": 1320,
+        "y": 456,
+        "skin": 1,
+        "name": "VISITOR",
+        "intro": "I arrived here on the train from Shanghai. Have we met before?",
+        "checks": [
+          [
+            "火车",
+            "What did I ride here from Shanghai?"
+          ],
+          [
+            "站",
+            "Where does the train stop? Give the word for station."
+          ],
+          [
+            "苏州",
+            "Which city are we in?"
+          ]
+        ]
+      }
+    ]
+  },
+  "day_suzhou_market": {
+    "size": [
+      640,
+      448
+    ],
+    "bounds": [
+      22,
+      182,
+      596,
+      249
+    ],
+    "tables": [
+      [
+        48,
+        176
+      ],
+      [
+        464,
+        176
+      ],
+      [
+        48,
+        304
+      ],
+      [
+        464,
+        304
+      ]
+    ],
+    "locals": [
+      {
+        "x": 194,
+        "y": 206,
+        "skin": 0,
+        "name": "REGULAR",
+        "intro": "I always start with a simple order.",
+        "checks": [
+          [
+            "面条",
+            "What’s the general word for noodles?"
+          ],
+          [
+            "要",
+            "Order noodles directly.",
+            "我＿面条。",
+            "wǒ _ miàn tiáo _",
+            [
+              "我",
+              "面条"
+            ]
+          ]
+        ]
+      },
+      {
+        "x": 238,
+        "y": 206,
+        "skin": 1,
+        "name": "CUSTOMER",
+        "intro": "My lunch is getting cold. Let’s eat!",
+        "checks": [
+          [
+            "吃",
+            "Which verb goes with noodles?"
+          ],
+          [
+            "想",
+            "Use the softer wish before the action.",
+            "我＿吃面条。",
+            "wǒ _ chī miàn tiáo _",
+            [
+              "我",
+              "吃",
+              "面条"
+            ]
+          ]
+        ]
+      },
+      {
+        "x": 448,
+        "y": 206,
+        "skin": 2,
+        "name": "DINER",
+        "intro": "We share the table, but everyone gets a bowl.",
+        "checks": [
+          [
+            "碗",
+            "What counts servings of noodles in bowls?"
+          ],
+          [
+            "三",
+            "One for you and two for Tao. How many in total?"
+          ],
+          [
+            "她们",
+            "Two women have ordered noodles. Which written “they” refers to them?",
+            "written",
+            "他们"
+          ]
+        ]
+      },
+      {
+        "x": 438,
+        "y": 336,
+        "skin": 3,
+        "name": "SERVER",
+        "intro": "I’m taking drinks to the window table.",
+        "checks": [
+          [
+            "茶",
+            "What do we brew from leaves?"
+          ],
+          [
+            "杯子",
+            "What do you drink the tea from?"
+          ],
+          [
+            "喝",
+            "Complete the drink request.",
+            "我想＿茶。",
+            "wǒ xiǎng _ chá _",
+            [
+              "我",
+              "想",
+              "茶"
+            ]
+          ]
+        ]
+      }
+    ]
+  }
+}

@@ -78,7 +78,7 @@ func _run():
 			g._submit_sentence()
 			continue
 		for button in g.ui.find_children("*","Button",true,false):
-			if button.text=="Continue" and button.is_visible_in_tree():
+			if button.text in ["Continue","她"] and button.is_visible_in_tree():
 				button.pressed.emit()
 				break
 	push_error("Stopped in "+g.chapter.stage+" at "+str(g.art.feet))

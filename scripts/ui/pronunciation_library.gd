@@ -198,7 +198,11 @@ static func clip(word: String) -> AudioStream:
 		codepoints.append("%x" % word.unicode_at(index))
 	var pair: Array = CLIPS.get("-".join(codepoints),[])
 	if pair.is_empty():
-		return null
+		for gender in ["female","male"]:
+			var path := "res://assets/audio/voice/suzhou/word_%s_%s.wav" % ["-".join(codepoints),gender]
+			if not ResourceLoader.exists(path):
+				return null
+			pair.append(load(path))
 	var settings := ConfigFile.new()
 	settings.load("user://pronunciation.cfg")
 	var mode: String = settings.get_value("audio","voice","female")

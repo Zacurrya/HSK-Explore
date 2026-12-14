@@ -52,6 +52,8 @@ func open(host) -> void:
 	game._button("Pronunciation · "+title,Rect2(233,224,174,24),game._switch_voice.bind(voice))
 	game._button("Sound · "+("Off" if AudioServer.is_bus_mute(0) else "On"),Rect2(233,253,83,24),game._toggle_phone_sound)
 	game._button("Main menu",Rect2(322,253,85,24),game._menu)
+	if game.chapter.active and game.chapter.suzhou.visited("complete"):
+		game._button("Journey passport",Rect2(233,278,174,21),game.chapter.suzhou.passport)
 	game._button("Close phone",Rect2(249,300,142,26),game._return_to_place)
 
 func launch(app: int) -> void:

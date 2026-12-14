@@ -985,6 +985,11 @@
     ],
     "beats": [
       [
+        "words",
+        "桥",
+        "朋友"
+      ],
+      [
         "recall",
         "桥",
         "What landmark is Tao waiting beside?"
@@ -997,7 +1002,7 @@
       [
         "face",
         1,
-        "Your voice sounds exactly the same!"
+        "Two years of video calls, and your voice sounds exactly the same!"
       ],
       [
         "thought",
@@ -1020,7 +1025,18 @@
       [
         "say",
         "LIN TAO",
-        "Look at the boatman and the woman by the water in this photo I took earlier."
+        "The boatman is watching the boats. That woman is watching the fish. Here’s how I’d caption them."
+      ],
+      [
+        "words",
+        "他",
+        "她"
+      ],
+      [
+        "words",
+        "在",
+        "看",
+        "船"
       ],
       [
         "line",
@@ -1035,6 +1051,10 @@
         "He is watching the boats."
       ],
       [
+        "words",
+        "鱼"
+      ],
+      [
         "line",
         "LIN TAO",
         [
@@ -1047,9 +1067,10 @@
         "She is watching the fish."
       ],
       [
-        "say",
-        "LIN TAO",
-        "In writing, their pronouns look different, even though they sound the same. Remember the person and woman components from Shanghai?"
+        "written",
+        "她",
+        "他",
+        "Text me about the woman watching the fish. Which is “she”?"
       ],
       [
         "face",
@@ -1060,32 +1081,32 @@
     "next": "together"
   },
   "together": {
-    "area": "day_canal",
+    "area": "day_pingjiang",
     "room": "SUZHOU  •  PINGJIANG ROAD",
-    "objective": "Explore the market or garden with Tao",
+    "objective": "Noodles to the west  •  Garden to the east",
     "target": [
-      443,
-      226
+      768,
+      212
     ],
     "arrivals": {
       "suzhou_market": [
-        100,
-        270
+        288,
+        216
       ],
       "suzhou_garden": [
-        537,
-        270
+        1248,
+        216
       ]
     },
     "exits": [
       {
-        "x": 42,
-        "y": 267,
+        "x": 288,
+        "y": 176,
         "to": "suzhou_market"
       },
       {
-        "x": 594,
-        "y": 264,
+        "x": 1248,
+        "y": 176,
         "to": "suzhou_garden"
       }
     ],
@@ -1101,37 +1122,41 @@
         "How do you say ‘meet in person’?"
       ]
     ],
-    "next": "together"
+    "next": "together",
+    "spawn": [
+      768,
+      212
+    ]
   },
   "suzhou_market": {
     "area": "day_suzhou_market",
-    "room": "SHUANGTA MARKET",
+    "room": "SHUANGTA MARKET  •  NOODLE SHOP",
     "objective": "Listen to customers and order Suzhou noodles",
     "spawn": [
-      90,
-      275
+      320,
+      368
     ],
     "arrivals": {
       "suzhou_garden": [
-        537,
-        271
+        550,
+        284
       ]
     },
     "target": [
-      300,
-      227
+      320,
+      192
     ],
     "host": "NOODLE SELLER",
     "repeat": "Enjoy the noodles! The lane on the right leads toward the garden.",
     "exits": [
       {
-        "x": 42,
-        "y": 264,
+        "x": 320,
+        "y": 420,
         "to": "together"
       },
       {
-        "x": 596,
-        "y": 266,
+        "x": 606,
+        "y": 284,
         "to": "suzhou_garden"
       }
     ],
@@ -1139,6 +1164,11 @@
       [
         "thought",
         "There’s a queue at the noodle counter. Tao and I listen to the customers ahead of us."
+      ],
+      [
+        "words",
+        "我",
+        "谢谢"
       ],
       [
         "words",
@@ -1164,13 +1194,34 @@
         "Which familiar word expresses what the customer wants?"
       ],
       [
+        "recall",
+        "面条",
+        "What did the first customer order?"
+      ],
+      [
         "say",
         "LIN TAO",
-        "You used that word when asking for water in Shanghai. Listen to what the next customer says."
+        "Remember asking for water in Shanghai? Same “want”, different order. Listen to the next customer."
+      ],
+      [
+        "hear",
+        "CUSTOMER 2",
+        [
+          "我",
+          "想",
+          "吃",
+          "面条",
+          "。"
+        ]
       ],
       [
         "words",
         "想"
+      ],
+      [
+        "say",
+        "LIN TAO",
+        "Listen for the wish word just before the action."
       ],
       [
         "line",
@@ -1188,7 +1239,7 @@
       [
         "say",
         "LIN TAO",
-        "Put the softer wish word before a verb. The same pattern works with eating, drinking, going somewhere or looking at something."
+        "Now the cook knows what he’d like to eat. Your turn."
       ],
       [
         "blank",
@@ -1242,6 +1293,10 @@
           "面条"
         ],
         "要"
+      ],
+      [
+        "words",
+        "三"
       ],
       [
         "words",
@@ -1334,17 +1389,73 @@
         "Three bowls of Suzhou-style noodles."
       ],
       [
+        "serve"
+      ],
+      [
         "say",
         "LIN TAO",
         "One bowl for you, two for me. What? I skipped lunch!"
       ],
       [
+        "thought",
+        "Tao beams as I repeat his order. He looks even happier than when the bowls arrive."
+      ],
+      [
         "say",
         "NOODLE SELLER",
         "Coming right up. The lane on the right leads toward the garden."
+      ],
+      [
+        "say",
+        "LIN TAO",
+        "The two women from the queue have taken the window seats."
+      ],
+      [
+        "words",
+        "们",
+        "她们"
+      ],
+      [
+        "written",
+        "她们",
+        "她",
+        "Which would you write about both women?"
       ]
     ],
-    "next": "suzhou_market"
+    "next": "suzhou_market",
+    "tea": [
+      [
+        "say",
+        "NOODLE SELLER",
+        "Thirsty? There’s a pot on the counter."
+      ],
+      [
+        "words",
+        "喝",
+        "茶",
+        "想"
+      ],
+      [
+        "line",
+        "LIN TAO",
+        [
+          "我",
+          "想",
+          "喝",
+          "茶",
+          "。"
+        ],
+        "I · would like · drink · tea",
+        "I’d like to drink tea."
+      ],
+      [
+        "blank",
+        "喝",
+        "我想＿茶。",
+        "wǒ xiǎng _ chá _",
+        "I’d like to drink tea."
+      ]
+    ]
   },
   "suzhou_garden": {
     "area": "day_suzhou_garden",
@@ -1394,6 +1505,10 @@
         "The moon gate marks the entrance to the pond path."
       ],
       [
+        "words",
+        "入口"
+      ],
+      [
         "blank",
         "入口",
         "这是＿＿。",
@@ -1404,6 +1519,16 @@
         "say",
         "GARDEN VISITOR",
         "Take your time. The pond is just inside."
+      ],
+      [
+        "words",
+        "们",
+        "我们"
+      ],
+      [
+        "recall",
+        "我们",
+        "You and Tao want to enter together. Say “we”."
       ]
     ],
     "next": "suzhou_garden"
@@ -1434,6 +1559,16 @@
         "say",
         "LIN TAO",
         "Look under the lotus leaves. Can you see what I’m watching?"
+      ],
+      [
+        "words",
+        "我"
+      ],
+      [
+        "words",
+        "正在",
+        "看",
+        "鱼"
       ],
       [
         "blank",

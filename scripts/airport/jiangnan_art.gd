@@ -5,7 +5,10 @@ const RIDES := preload("res://assets/art/characters/lin_tao_rides.png")
 const WATERFRONT := preload("res://assets/art/props/waterfront.png")
 const PLATES := preload("res://assets/art/backgrounds/jiangnan.png")
 const HSR := preload("res://assets/art/props/high_speed_rail.png")
+var walks := preload("res://scripts/suzhou/walks.gd").new()
+var district := preload("res://scripts/suzhou/district_art.gd").new()
 var suzhou := preload("res://scripts/airport/suzhou_art.gd").new()
+var departed := false
 var exits: Array = []
 const METRO := preload("res://assets/art/props/shanghai_metro.png")
 const HOTEL := preload("res://assets/art/props/hotel_and_shop.png")
@@ -35,9 +38,13 @@ func draw(a) -> void:
 			a.hongqiao.hall(a)
 		"day_suzhou_station":
 			suzhou_station(a)
-		"day_suzhou_market","day_suzhou_garden","day_suzhou_pond":
+		"day_pingjiang","day_suzhou_market":
+			district.paint(a)
+			return
+		"day_suzhou_garden","day_suzhou_pond":
 			suzhou.paint(a)
-			tao(a,follow,direction,int(time*10)%4 if walking else 0)
+			if not departed:
+				tao(a,follow,direction,int(time*10)%4 if walking else 0)
 		"day_cycle":
 			a.draw_texture_rect(preload("res://assets/art/backgrounds/huangpu_cycleway.png"),Rect2(0,0,640,360),false)
 			a._sign(480,234,"外滩  /  THE BUND  →")
@@ -185,7 +192,7 @@ func riverside(a,t: float) -> void:
 			tao(a,Vector2(x,223),3,int(t*9)%4 if x<319 else 0)
 		else:
 			tao(a,Vector2(320,218),0,0,true)
-	elif a.room=="day_canal":
+	elif a.room=="day_canal" and not departed:
 		tao(a,follow,direction,int(t*10)%4 if walking else 0,pose=="face")
 
 func tao(a,at: Vector2,face: int,step: int,expressive := false) -> void:

@@ -38,6 +38,8 @@ var ticket_lift := 0.0
 var descending := false
 
 func vertical_scroll() -> float:
+	if room in day.walks.rooms:
+		return clampf(roundf(feet.y)-208,0,day.walks.rooms[room].size[1]-360)
 	if room=="day_rail":
 		return clampf(roundf((feet.y-252)*1.25),0,440)
 	if room=="day_documents":
@@ -61,6 +63,8 @@ func airport() -> bool:
 	return not room.begins_with("day_") and not room.begins_with("S09") and room not in ["maglev_cabin","maglev_link","maglev_platform","hotel_lobby","hotel_room","hotel_corridor","convenience_store"]
 
 func limit() -> float:
+	if room in day.walks.rooms:
+		return day.walks.rooms[room].size[0]-22
 	if room in hongqiao.WIDTH:
 		return hongqiao.WIDTH[room]-22
 	if room in ["link_walk","S09-night-street"]:
@@ -70,6 +74,8 @@ func limit() -> float:
 	return ROOMS.size()*640-22 if airport() else 618
 
 func scroll() -> float:
+	if room in day.walks.rooms:
+		return clampf(roundf(feet.x)-320,0,day.walks.rooms[room].size[0]-640)
 	if room in hongqiao.WIDTH:
 		return clampf(roundf(feet.x)-275,0,hongqiao.WIDTH[room]-640)
 	if room in ["S09-night-street","link_walk"]:
@@ -307,7 +313,11 @@ func _draw() -> void:
 		draw_string(TEXT,badge+Vector2(-24,-14),"BOSS",HORIZONTAL_ALIGNMENT_CENTER,48,10,GOLD)
 	elif marker > 0 and absf(marker-feet.x) < 470:
 		var point := Vector2(marker,marker_y-58)
-		if day.stage=="rail_desk":
+		if room=="day_suzhou_market":
+			point = Vector2(320,57)
+		elif room=="day_pingjiang" and not story_npc:
+			point = Vector2(marker,marker_y-10)
+		elif day.stage=="rail_desk":
 			point = Vector2(1808,87)
 		elif not day.npc.is_empty():
 			point = Vector2(day.npc[0],day.npc[1]-67)

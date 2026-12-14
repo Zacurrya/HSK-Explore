@@ -2,7 +2,7 @@ extends RefCounted
 
 const ATLAS := preload("res://assets/art/props/suzhou_old_town.png")
 const Traveller := preload("res://scripts/player/traveller.gd")
-var market_host: Texture2D
+var served := false
 var garden_host: Texture2D
 
 func paint(a) -> void:
@@ -14,14 +14,6 @@ func paint(a) -> void:
 		for y in range(184,360,64):
 			tile.place(a,ATLAS,0,0,4,2,x,y)
 	match a.room:
-		"day_suzhou_market":
-			tile.place(a,ATLAS,9,0,5,5,160,16)
-			tile.place(a,ATLAS,9,0,5,5,320,16)
-			tile.place(a,ATLAS,8,5,2,2,354,174)
-			if market_host==null:
-				market_host = Traveller.sheet(3,[3,0,4,0,0,0,2],preload("res://assets/art/characters/market_jacket.png"))
-			a._piece(Rect2(280,141,38,57),Rect2(0,0,64,96),market_host)
-			a._sign(248,45,"双塔市集  ·  SHUANGTA MARKET")
 		"day_suzhou_garden":
 			tile.place(a,ATLAS,14,0,5,5,240,29)
 			for x in [63,482]:
