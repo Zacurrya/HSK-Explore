@@ -7,24 +7,24 @@ const WINDOW_VIEW := "res://assets/art/backgrounds/pudong_window_night.png"
 const ARRIVAL_MUSIC := "res://assets/audio/music/music_night_gate_loop.wav"
 const NEXT_SCENE := "res://scenes/airport/journey.tscn"
 
-var view := TextureRect.new()
+@onready var view: TextureRect = $WindowView
 var guide := 0
 var page := 0
-var music: AudioStreamPlayer
-var card: PanelContainer
-var speaker: Label
-var english: Label
-var thought: Label
+@onready var music: AudioStreamPlayer = $Music
+@onready var card: PanelContainer = $HUD/Card
+@onready var speaker: Label = $HUD/Card/Margin/Body/Speaker
+@onready var english: Label = $HUD/Card/Margin/Body/English
+@onready var thought: Label = $HUD/Card/Margin/Body/Thought
 var message_line: Control
 const PinyinLine := preload("res://scripts/ui/pinyin_line.gd")
 const Flashcard := preload("res://scripts/ui/vocab_flashcard.gd")
 var vocabulary := false
-var body: VBoxContainer
+@onready var body: VBoxContainer = $HUD/Card/Margin/Body
 var flashcard: Control
-var back: Button
+@onready var back: Button = $HUD/Card/Margin/Body/Actions/Back
 var announced := false
-var next_button: Button
-var fade: ColorRect
+@onready var next_button: Button = $HUD/Card/Margin/Body/Actions/Next
+@onready var fade: ColorRect = $HUD/Fade
 
 var book := preload("res://scripts/airport/word_book.gd").new()
 var pages: Array = book.route.captain
@@ -57,83 +57,24 @@ func _ready() -> void:
 		basics.append(["TONE RECALL",questions[i][0],"Listen. Which tone do you hear?  %d / %d" % [i+1,questions.size()],questions[i][1],questions[i][2]])
 	get_window().content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
 	get_window().set_use_oversampling(false)
-	view.texture = preload(WINDOW_VIEW)
-	view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	view.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	view.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	view.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(view)
 	view.size = get_viewport_rect().size
 	get_viewport().size_changed.connect(func(): view.size = get_viewport_rect().size)
-
-	music = AudioStreamPlayer.new()
-	music.stream = load(ARRIVAL_MUSIC) as AudioStream
-	music.volume_db = -17.0
 	music.finished.connect(func(): music.play())
-	add_child(music)
 	music.play()
-
-	var hud := CanvasLayer.new()
-	hud.layer = 2
-	add_child(hud)
-
-	var caption := preload("res://scripts/ui/location_caption.gd").new("Pudong Airport")
-	hud.add_child(caption)
-	caption.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_RIGHT)
-	caption.offset_left = -250
-	caption.offset_right = -13
-	caption.offset_top = -26
-	caption.offset_bottom = -5
-
-	card = PanelContainer.new()
-	card.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	card.add_theme_stylebox_override("panel",PixelUI.card())
-	hud.add_child(card)
-	card.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	card.minimum_size_changed.connect(_position_card,CONNECT_DEFERRED)
 	get_viewport().size_changed.connect(_position_card)
-
-	var margin := MarginContainer.new()
-	for side in ["left", "top", "right", "bottom"]:
-		margin.add_theme_constant_override("margin_" + side, 16 if side in ["left","right"] else 9)
-	card.add_child(margin)
-	body = VBoxContainer.new()
-	body.add_theme_constant_override("separation", 3)
-	margin.add_child(body)
-
-	speaker = _label("", 10, Color("#9fe1c7"))
-	body.add_child(speaker)
-	english = _label("", 12, Color.WHITE)
-	english.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	english.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	body.add_child(english)
-	thought = _label(book.route.arrival_thought,12,Color("#ffbd7a"))
-	thought.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	thought.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	thought.custom_minimum_size.y = 48
-	thought.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	body.add_child(thought)
-	var row := HBoxContainer.new()
-	body.add_child(row)
-	back = preload("res://scripts/ui/card_history.gd").arrow(_previous_page)
-	row.add_child(back)
-	var spacer := Control.new()
-	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(spacer)
-	next_button = Button.new()
-	next_button.text = "NEXT"
-	next_button.custom_minimum_size = Vector2(80, 24)
+	thought.text = book.route.arrival_thought
+	# Style the saved controls with the shared raster UI helpers; no nodes are generated here.
+	var back_style := preload("res://scripts/ui/card_history.gd").arrow(_previous_page)
+	for state in ["normal","pressed","focus","hover"]:
+		back.add_theme_stylebox_override(state,back_style.get_theme_stylebox(state))
+	back.theme = back_style.theme
+	back_style.free()
+	back.pressed.connect(_previous_page)
 	PixelUI.primary(next_button)
 	next_button.pressed.connect(_next_page)
 	next_button.grab_focus.call_deferred()
-	row.add_child(next_button)
-
-	fade = ColorRect.new()
-	fade.color = Color.BLACK
 	fade.modulate.a = 1.0
-	fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	hud.add_child(fade)
 	var fade_tween := create_tween()
 	fade_tween.tween_property(fade, "modulate:a", 0.0, 0.7)
 	_show_page()

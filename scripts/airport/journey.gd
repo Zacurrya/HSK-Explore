@@ -10,14 +10,14 @@ const PAPER := Color.WHITE
 const THOUGHT := Color("#ffbd7a")
 const GOLD := Color("#ffcf76")
 const MINT := Color("#9ce6d8")
-var art := Art.new()
+@onready var art: Art = $World
 var book := Book.new()
 var checkpoint := preload("res://scripts/airport/checkpoint.gd").new()
 var chapter := preload("res://scripts/airport/jiangnan.gd").new()
 const History := preload("res://scripts/ui/card_history.gd")
 var history := History.new()
-var ui := Control.new()
-var music := AudioStreamPlayer.new()
+@onready var ui: Control = $Interface
+@onready var music: AudioStreamPlayer = $Music
 const Traveller := preload("res://scripts/player/traveller.gd")
 const COLORS := [
 	["Porcelain","Peach","Honey","Amber","Espresso"],
@@ -31,7 +31,8 @@ var draft_name: String = book.player_name
 var selected := 0
 const Passport := preload("res://scripts/ui/passport.gd")
 var passport: Passport
-var fade := preload("res://scripts/ui/scene_fade.gd").new()
+const SceneFade := preload("res://scripts/ui/scene_fade.gd")
+@onready var fade: SceneFade = $Fade
 var inspecting := false
 var name_input: LineEdit
 var at_platform := false
@@ -79,23 +80,15 @@ var callback: Callable
 var recall_question: Array = []
 var recall_prompt := ""
 
-var concourse_sound := AudioStreamPlayer.new()
+@onready var concourse_sound: AudioStreamPlayer = $ConcourseSound
 
 func _ready() -> void:
-	add_child(concourse_sound)
-	concourse_sound.stream = preload("res://assets/audio/sfx/terminal_steps.wav")
-	concourse_sound.volume_db = -17
 	concourse_sound.finished.connect(concourse_sound.play)
 	if not book_only:
 		get_window().content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
 		get_window().set_use_oversampling(false)
 	texture_filter = TEXTURE_FILTER_NEAREST
-	add_child(art)
 	art.neighbours = book.route.neighbourhood
-	add_child(fade)
-	add_child(ui)
-	add_child(music)
-	music.volume_db = -14
 	music.finished.connect(music.play)
 	get_viewport().size_changed.connect(_center)
 	_center()

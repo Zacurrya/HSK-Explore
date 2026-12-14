@@ -1,6 +1,126 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=10 format=3]
 
-[ext_resource type="Script" path="res://scripts/intro/flight_intro.gd" id="1_flight"]
+[ext_resource type="Script" path="res://scripts/intro/flight_intro.gd" id="Script"]
+[ext_resource type="Texture2D" path="res://assets/art/backgrounds/chapter_one.png" id="City"]
+[ext_resource type="Texture2D" path="res://assets/art/backgrounds/river_sky.png" id="Sky"]
+[ext_resource type="Texture2D" path="res://assets/art/vehicles/river_jet.png" id="Jet"]
+[ext_resource type="Shader" path="res://scripts/intro/river_sky.gdshader" id="SkyShader"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/river_lights.wav" id="Music"]
+
+[sub_resource type="ShaderMaterial" id="SkyMaterial"]
+shader = ExtResource("SkyShader")
+
+[sub_resource type="StyleBoxFlat" id="SkipNormal"]
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+bg_color = Color(0.078431, 0.133333, 0.239216, 0.690196)
+border_color = Color(0.839216, 0.713725, 0.470588, 1)
+corner_radius_top_left = 0
+corner_radius_top_right = 0
+corner_radius_bottom_left = 0
+corner_radius_bottom_right = 0
+
+[sub_resource type="StyleBoxFlat" id="SkipHover"]
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+bg_color = Color(0.235294, 0.286275, 0.376471, 1)
+border_color = Color(0.839216, 0.713725, 0.470588, 1)
+corner_radius_top_left = 0
+corner_radius_top_right = 0
+corner_radius_bottom_left = 0
+corner_radius_bottom_right = 0
 
 [node name="FlightIntro" type="Node2D"]
-script = ExtResource("1_flight")
+script = ExtResource("Script")
+texture_filter = 1
+
+[node name="City" type="TextureRect" parent="."]
+offset_left = -76
+offset_top = 35
+offset_right = 788
+offset_bottom = 395
+texture = ExtResource("City")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Sky" type="TextureRect" parent="."]
+offset_left = 0
+offset_top = 0
+offset_right = 640
+offset_bottom = 227
+texture = ExtResource("Sky")
+material = SubResource("SkyMaterial")
+expand_mode = 1
+mouse_filter = 2
+
+[node name="Plane" type="TextureRect" parent="."]
+offset_left = 264
+offset_top = 153
+offset_right = 375
+offset_bottom = 207
+texture = ExtResource("Jet")
+expand_mode = 1
+stretch_mode = 5
+texture_filter = 3
+mouse_filter = 2
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("Music")
+pitch_scale = 0.82
+volume_db = -42
+
+[node name="Engine" type="AudioStreamPlayer" parent="."]
+volume_db = -38
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+
+[node name="Heading" type="Control" parent="HUD"]
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Chapter" type="Label" parent="HUD/Heading"]
+anchor_left = 1
+anchor_right = 1
+anchor_top = 0
+anchor_bottom = 0
+offset_left = -360
+offset_top = 10
+offset_right = -13
+offset_bottom = 35
+text = "Chapter 1"
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(1, 0.94902, 0.839216, 1)
+horizontal_alignment = 2
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.090196, 0.133333, 0.207843, 1)
+theme_override_constants/outline_size = 3
+
+[node name="Skip" type="Button" parent="HUD"]
+offset_left = 14
+offset_top = 14
+offset_right = 76
+offset_bottom = 38
+focus_mode = 0
+text = "SKIP  ›"
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(1, 0.94902, 0.827451, 1)
+theme_override_styles/normal = SubResource("SkipNormal")
+theme_override_styles/hover = SubResource("SkipHover")
+
+[node name="Fade" type="ColorRect" parent="HUD"]
+anchor_right = 1
+anchor_bottom = 1
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+modulate = Color(1, 1, 1, 0)
+mouse_filter = 2

@@ -1,13 +1,17 @@
 extends CanvasLayer
 ## Runs the change under a fully opaque frame, then releases input.
-var veil := ColorRect.new()
+var veil: ColorRect
 var busy := false
 
 func _ready() -> void:
 	layer = 80
-	add_child(veil)
-	veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	veil.color = Color.BLACK
+	veil = get_node_or_null("Veil") as ColorRect
+	if veil == null:
+		veil = ColorRect.new()
+		veil.name = "Veil"
+		add_child(veil)
+		veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		veil.color = Color.BLACK
 	veil.hide()
 
 func _input(_event: InputEvent) -> void:
