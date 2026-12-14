@@ -15,8 +15,9 @@ const WESTBOUND := ["Longyang Road","Century Park","Shanghai Science and Technol
 const START := 19
 const END := 13
 
-static func paint(canvas: CanvasItem, at: Vector2, station: int) -> void:
-	canvas.draw_texture(BOARD,at)
+static func paint(canvas: CanvasItem, at: Vector2, station: int, show_board := true) -> void:
+	if show_board:
+		canvas.draw_texture(BOARD,at)
 	canvas.draw_string(FONT,at+Vector2(5,20),"2",HORIZONTAL_ALIGNMENT_CENTER,26,16,Color.WHITE)
 	canvas.draw_string(FONT,at+Vector2(39,19),"上海地铁   SHANGHAI METRO",HORIZONTAL_ALIGNMENT_LEFT,-1,11,Color.WHITE)
 	canvas.draw_string(FONT,at+Vector2(172,19),STOPS[station],HORIZONTAL_ALIGNMENT_RIGHT,75,11,GREEN)

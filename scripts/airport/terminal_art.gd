@@ -443,12 +443,22 @@ func _gate_attendant() -> void:
 		_piece(Rect2(at.x-18+leg*18,at.y-11,18,11-lift),Rect2(128+leg*64,729,64,39),PEOPLE)
 
 func _terminal(section: String) -> void:
+	if native_has("native_terminal_strip"):
+		if section=="S02":
+			_gate_attendant()
+		elif section=="S05":
+			_baggage_hall()
+		return
 	var metro := section in ["S09-metro","S09-exit"]
 	if section in ["S02","corridor"]:
 		_apron(section=="corridor")
 	elif metro:
-		_bay(5)
-		LineTwo.paint(self,Vector2(208,31),LineTwo.END if section=="S09-exit" else LineTwo.START)
+		if not native_has("native_line2"):
+			_bay(5)
+			LineTwo.paint(self,Vector2(208,31),LineTwo.END if section=="S09-exit" else LineTwo.START)
+		else:
+			# Only the station names and route indicator remain live on the authored board.
+			LineTwo.paint(self,Vector2(208,31),LineTwo.END if section=="S09-exit" else LineTwo.START,false)
 	elif section=="S05":
 		_bay(2)
 		_baggage_hall()
@@ -532,14 +542,14 @@ func _terminal_fixtures(section: String) -> void:
 # Existing raster carousel and luggage art, repeated in a walkable six-belt hall.
 func _baggage_hall() -> void:
 	layout_chunk("baggage_claim",_baggage_layout)
-	if not native_has("native_baggage_signs"):
+	if not native_has("native_baggage_signs") and not native_has("terminal_strip_baggage"):
 		_sign(18,8,"行李提取 / BAGGAGE RECLAIM")
 		_sign(400,8,"航班 / FLIGHT     转盘 / BELT")
 	for i in range(6):
 		var center := Vector2(160+320*(i%2),105+180*int(i/2))
 		if native_has("native_baggage_signs"):
 			center = location_point("Objectives/Belt"+str(i+1),center+Vector2(2560,0))-Vector2(2560,0)
-		if not native_has("native_baggage_signs"):
+		if not native_has("native_baggage_signs") and not native_has("terminal_strip_baggage"):
 			_sign(int(center.x)-28,int(center.y)-65,"BELT "+str(i+1))
 		for j in range(3):
 			if i==2 and j==2 and picked:
@@ -738,12 +748,13 @@ func _immigration_layout() -> void:
 			prop(23,x,y)
 
 func _descent() -> void:
-	paint_texture(preload("res://assets/art/backgrounds/baggage_level.png"),Vector2.ZERO)
-	_sign(9,4,"IMMIGRATION")
-	_sign(487,143,"BAGGAGE CLAIM  →")
-	for xx in [0,128]:
-		DayArt.place(self,DayArt.TERMINAL,8,15,4,2,xx-86,112)
-	DayArt.place(self,DayArt.TERMINAL,8,15,4,2,512,264)
+	if not native_has("native_descent"):
+		paint_texture(preload("res://assets/art/backgrounds/baggage_level.png"),Vector2.ZERO)
+		_sign(9,4,"IMMIGRATION")
+		_sign(487,143,"BAGGAGE CLAIM  →")
+		for xx in [0,128]:
+			DayArt.place(self,DayArt.TERMINAL,8,15,4,2,xx-86,112)
+		DayArt.place(self,DayArt.TERMINAL,8,15,4,2,512,264)
 	if marker>0:
 		_objective(Vector2(595,196))
 	var x := roundf(feet.x)
@@ -823,32 +834,33 @@ func _draw_bike(at: Vector2, _index: int, direction: int) -> void:
 	draw_set_transform(Vector2(-scroll(),0))
 
 func _concourse(area: int) -> void:
-	if area == 0:
-		for x in range(0,640,128):
-			DayArt.place(self,DayArt.METRO,10,0,4,1,x,0)
-			DayArt.place(self,DayArt.TERMINAL,16,15,4,4,x,32)
-		for x in [24,600]:
-			Tiles.paint(self,8,Vector2(x,53))
-	else:
-		_bay(4 if area==1 else 1)
-	_sign(15,22,["上海  /  SHANGHAI","茶  /  TEA","入境卡  /  ARRIVAL CARDS"][area])
-	_sign(404,22,"边防检查  /  IMMIGRATION  →")
-	match area:
-		0:
-			DayArt.place(self,DayArt.TERMINAL,4,17,8,2,192,61)
-			paint_string(TEXT,Vector2(212,84),"欢迎来到上海",HORIZONTAL_ALIGNMENT_CENTER,216,15,GOLD)
-			paint_string(TEXT,Vector2(212,100),"WELCOME TO SHANGHAI",HORIZONTAL_ALIGNMENT_CENTER,216,12,Color.WHITE)
-			prop(9,565,186)
-			prop(20,48,183)
-		1:
-			prop(9,191,181)
-			DayArt.place(self,DayArt.HOTEL,3,2,3,2,61,166)
-			_coffee_machine(Vector2(400,184))
-			prop(9,553,181)
-		2:
-			prop(12,201,179)
-			prop(12,393,179)
-			_portal(560,"边防检查")
+	if not native_has("native_link_walk"):
+		if area == 0:
+			for x in range(0,640,128):
+				DayArt.place(self,DayArt.METRO,10,0,4,1,x,0)
+				DayArt.place(self,DayArt.TERMINAL,16,15,4,4,x,32)
+			for x in [24,600]:
+				Tiles.paint(self,8,Vector2(x,53))
+		else:
+			_bay(4 if area==1 else 1)
+		_sign(15,22,["上海  /  SHANGHAI","茶  /  TEA","入境卡  /  ARRIVAL CARDS"][area])
+		_sign(404,22,"边防检查  /  IMMIGRATION  →")
+		match area:
+			0:
+				DayArt.place(self,DayArt.TERMINAL,4,17,8,2,192,61)
+				paint_string(TEXT,Vector2(212,84),"欢迎来到上海",HORIZONTAL_ALIGNMENT_CENTER,216,15,GOLD)
+				paint_string(TEXT,Vector2(212,100),"WELCOME TO SHANGHAI",HORIZONTAL_ALIGNMENT_CENTER,216,12,Color.WHITE)
+				prop(9,565,186)
+				prop(20,48,183)
+			1:
+				prop(9,191,181)
+				DayArt.place(self,DayArt.HOTEL,3,2,3,2,61,166)
+				_coffee_machine(Vector2(400,184))
+				prop(9,553,181)
+			2:
+				prop(12,201,179)
+				prop(12,393,179)
+				_portal(560,"边防检查")
 	for item in encounters:
 		if item.has("skin") and zone(item.section)==area:
 			var x := float(item.x)

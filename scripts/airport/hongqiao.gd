@@ -60,11 +60,12 @@ func hall(a) -> void:
 	var left: int = int(a.scroll())
 	var top: int = int(a.vertical_scroll())
 	var width: int = WIDTH[a.room]
-	for x in range(left/128*128,mini(width,left+768),128):
-		for y in range(192,top+361,128):
-			tile(a,x,y,0,192,128,128)
-	for x in range(left/256*256,mini(width,left+896),256):
-		tile(a,x,0,0,0,256,192)
+	if not a.native_has("native_hongqiao"):
+		for x in range(left/128*128,mini(width,left+768),128):
+			for y in range(192,top+361,128):
+				tile(a,x,y,0,192,128,128)
+		for x in range(left/256*256,mini(width,left+896),256):
+			tile(a,x,0,0,0,256,192)
 	if a.room=="day_rail_platform":
 		a.layout_chunk("hongqiao_platform",platform_layout.bind(a))
 		return

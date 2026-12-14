@@ -6,113 +6,125 @@ const RECIPES := "res://assets/data/editor_location_recipes.json"
 const OUTPUT := "res://scenes/world/locations/"
 
 func _run() -> void:
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUTPUT))
 	var recipes: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(RECIPES))
+	recipes.merge(JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/editor_transit_location_recipes.json")))
+	# Composite scenes are declared after their constituent sections by the recipe generator.
 	for key in recipes:
-		var path := OUTPUT+key+".tscn"
+		var path: String = OUTPUT+str(key)+".tscn"
 		if FileAccess.file_exists(path):
 			continue
-		var root := Node2D.new()
-		root.name = key.to_pascal_case()
-		root.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		var recipe: Dictionary = recipes[key]
-		root.set_meta("native_chunks",PackedStringArray(recipe.chunks))
-		root.set_meta("world_origin_x",recipe.origin)
-		root.set_meta("scroll_x",recipe.scroll)
-		var nodes := {}
-		for name in ["Environment","NPCs","Collisions","SpawnPoints","Objectives","Exits"]:
-			var group := Node2D.new()
-			attach(root,group,name,root)
-			nodes[name] = group
-		for item in recipe.nodes:
-			var parent: Node = nodes[item.parent]
-			var child: Node
-			var point := Vector2(item.x,item.y)
-			match item.kind:
-				"group","marker":
-					child = Marker2D.new() if item.kind=="marker" else Node2D.new()
-					child.position = point
-				"instance":
-					child = (load(item.p) as PackedScene).instantiate()
-					child.position = point
-				"texture":
-					var view := TextureRect.new()
-					var texture := load(item.p) as Texture2D
-					if item.region != null:
-						var crop := AtlasTexture.new()
-						crop.atlas = texture
-						crop.region = Rect2(item.region[0],item.region[1],item.region[2],item.region[3])
-						texture = crop
-					view.texture = texture
-					view.mouse_filter = Control.MOUSE_FILTER_IGNORE
-					view.position = point
-					if item.w != null:
-						view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-						view.size = Vector2(item.w,item.h)
-					child = view
-				"rect":
-					var box := ColorRect.new()
-					box.position = point
-					box.size = Vector2(item.w,item.h)
-					box.color = Color(item.c)
-					box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-					child = box
-				"collision":
-					var body := StaticBody2D.new()
-					body.position = point
-					body.collision_layer = 0
-					body.collision_mask = 0
-					attach(parent,body,item.name,root)
-					var shape := CollisionShape2D.new()
-					var bounds := RectangleShape2D.new()
-					bounds.size = Vector2(item.w,item.h)
-					shape.shape = bounds
-					attach(body,shape,"Shape",root)
-					nodes[item.name] = body
-					continue
-				"label","sign":
-					var label := Label.new()
-					label.text = item.t
-					label.add_theme_font_override("font",preload("res://assets/art/ui/fonts/noto_sc.otf"))
-					label.add_theme_font_size_override("font_size",item.size)
-					label.add_theme_color_override("font_color",Color(item.get("c","ffd37e")))
-					label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-					if item.kind=="sign":
-						var group := Node2D.new()
-						group.position = point
-						attach(parent,group,item.name,root)
-						var width := label.get_theme_font("font").get_string_size(item.t,HORIZONTAL_ALIGNMENT_LEFT,-1,item.size).x+18
-						var box := ColorRect.new()
-						box.color = Color("18243d")
-						box.size = Vector2(width,19)
-						box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-						attach(group,box,"Background",root)
-						var edge := ColorRect.new()
-						edge.color = Color("74859b")
-						edge.size = Vector2(width,1)
-						edge.mouse_filter = Control.MOUSE_FILTER_IGNORE
-						attach(group,edge,"Highlight",root)
-						label.position = Vector2(9,1)
-						attach(group,label,"Text",root)
-						nodes[item.name] = group
-						continue
-					label.position = point-Vector2(0,item.size)
-					if item.width != null:
-						label.size.x = item.width
-						label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-					child = label
-			if child != null:
-				attach(parent,child,item.name,root)
-				nodes[item.name] = child
-		var packed := PackedScene.new()
-		var error := packed.pack(root)
-		if error == OK:
-			error = ResourceSaver.save(packed,path)
-		root.free()
-		if error != OK:
-			push_error("Could not generate "+path+": "+error_string(error))
-		else:
-			print("Generated ",path)
+		# Defer composites until all referenced location scenes have been baked.
+		if key in ["pudong_terminal","link_walk"]:
+			continue
+		_generate(key,recipes[key])
+	for key in ["pudong_terminal","link_walk"]:
+		if not FileAccess.file_exists(OUTPUT+key+".tscn"):
+			_generate(key,recipes[key])
 	get_editor_interface().get_resource_filesystem().scan()
+
+func _generate(key: String, recipe: Dictionary) -> void:
+	var path := OUTPUT+key+".tscn"
+	var root := Node2D.new()
+	root.name = key.to_pascal_case()
+	root.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	root.set_meta("native_chunks",PackedStringArray(recipe.chunks))
+	root.set_meta("world_origin_x",recipe.origin)
+	root.set_meta("scroll_x",recipe.scroll)
+	var nodes := {}
+	for name in ["Environment","NPCs","Collisions","SpawnPoints","Objectives","Exits"]:
+		var group := Node2D.new()
+		attach(root,group,name,root)
+		nodes[name] = group
+	for item in recipe.nodes:
+		var parent: Node = nodes[item.parent]
+		var child: Node = null
+		var point := Vector2(item.x,item.y)
+		match item.kind:
+			"group","marker":
+				child = Marker2D.new() if item.kind=="marker" else Node2D.new()
+				child.position = point
+			"instance":
+				child = (load(item.p) as PackedScene).instantiate()
+				child.position = point
+			"texture":
+				var view := TextureRect.new()
+				var texture := load(item.p) as Texture2D
+				if item.region != null:
+					var crop := AtlasTexture.new()
+					crop.atlas = texture
+					crop.region = Rect2(item.region[0],item.region[1],item.region[2],item.region[3])
+					texture = crop
+				view.texture = texture
+				view.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				view.position = point
+				if item.w != null:
+					view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+					view.size = Vector2(item.w,item.h)
+				child = view
+			"rect":
+				var box := ColorRect.new()
+				box.position = point
+				box.size = Vector2(item.w,item.h)
+				box.color = Color("#"+str(item.c))
+				box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				child = box
+			"collision":
+				var body := StaticBody2D.new()
+				body.position = point
+				body.collision_layer = 0
+				body.collision_mask = 0
+				attach(parent,body,item.name,root)
+				var shape := CollisionShape2D.new()
+				var bounds := RectangleShape2D.new()
+				bounds.size = Vector2(item.w,item.h)
+				shape.shape = bounds
+				attach(body,shape,"Shape",root)
+				nodes[item.name] = body
+				continue
+			"label","sign":
+				var label := Label.new()
+				label.text = item.t
+				label.add_theme_font_override("font",preload("res://assets/art/ui/fonts/noto_sc.otf"))
+				label.add_theme_font_size_override("font_size",item.size)
+				label.add_theme_color_override("font_color",Color("#"+str(item.get("c","ffd37e"))))
+				label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				if item.kind=="sign":
+					var group := Node2D.new()
+					group.position = point
+					attach(parent,group,item.name,root)
+					var width := label.get_theme_font("font").get_string_size(item.t,HORIZONTAL_ALIGNMENT_LEFT,-1,item.size).x+18
+					var box := ColorRect.new()
+					box.color = Color("#18243d")
+					box.size = Vector2(width,19)
+					box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+					attach(group,box,"Background",root)
+					var edge := ColorRect.new()
+					edge.color = Color("#74859b")
+					edge.size = Vector2(width,1)
+					edge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+					attach(group,edge,"Highlight",root)
+					label.position = Vector2(9,1)
+					attach(group,label,"Text",root)
+					nodes[item.name] = group
+					continue
+				label.position = point-Vector2(0,item.size)
+				if item.width != null:
+					label.size.x = item.width
+					label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+				child = label
+		if child != null:
+			attach(parent,child,item.name,root)
+			nodes[item.name] = child
+	var packed := PackedScene.new()
+	var error := packed.pack(root)
+	if error == OK:
+		error = ResourceSaver.save(packed,path)
+	root.free()
+	if error != OK:
+		push_error("Could not generate "+path+": "+error_string(error))
+	else:
+		print("Generated ",path)
 
 func attach(parent: Node, child: Node, name: String, root: Node) -> void:
 	child.name = name

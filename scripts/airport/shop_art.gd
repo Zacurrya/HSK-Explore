@@ -7,6 +7,10 @@ const OBSTACLES := [
 	Rect2(221,163,181,31), Rect2(251,270,96,17)
 ]
 var clerk: Texture2D
+var obstacles: Array[Rect2] = []
+
+func set_obstacles(rectangles: Array[Rect2]) -> void:
+	obstacles = rectangles
 
 func collide(old: Vector2, target: Vector2) -> Vector2:
 	if _blocked(target):
@@ -18,7 +22,7 @@ func collide(old: Vector2, target: Vector2) -> Vector2:
 	return target
 
 func _blocked(at: Vector2) -> bool:
-	for obstacle in OBSTACLES:
+	for obstacle in obstacles if not obstacles.is_empty() else OBSTACLES:
 		if obstacle.grow(5).has_point(at):
 			return true
 	return false

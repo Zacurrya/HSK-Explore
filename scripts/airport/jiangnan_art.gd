@@ -133,6 +133,8 @@ func lounge(a) -> void:
 const LINE := preload("res://assets/art/props/line_ten.png")
 
 func station(a,time: float) -> void:
+	if a.native_has("native_metro"):
+		return
 	if a.room=="day_train":
 		station_layout(a,time,a.room,stage)
 		return
@@ -235,6 +237,8 @@ func suzhou_station(a) -> void:
 	a._sign(522,85,"出口  /  EXIT")
 
 func bullet(a,time: float) -> void:
+	if a.native_has("native_express"):
+		return
 	a.paint_rect(Rect2(0,0,640,360),Color("#1a1e29"))
 	var town := time >= 8
 	var view := PLATES if town else preload("res://assets/art/backgrounds/shanghai_riverside_panorama.png")

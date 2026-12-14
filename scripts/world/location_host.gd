@@ -10,6 +10,8 @@ func select(room: String, stage: String = "") -> void:
 	var key: String = ALIASES.get(room, room)
 	if room in ["day_hall","day_platform","day_exit"]:
 		key += "_exit" if stage=="exit" else "_normal"
+	elif room=="day_train":
+		key += "_west" if stage=="west_train" else "_normal"
 	if current_key==key:
 		return
 	current_key = key
@@ -43,12 +45,42 @@ func point(path: String, fallback: Vector2) -> Vector2:
 
 func sync_camera(art) -> void:
 	select(art.room,art.day.stage)
-	visible = is_instance_valid(current) and not (art.ticket_view or art.descending or art.desk or art.taxi_ride or art.ride>=0)
+	visible = is_instance_valid(current) and not (art.ticket_view or (art.descending and art.room!="day_balcony") or art.desk or art.taxi_ride or art.ride>=0)
 	if not visible:
 		return
 	var origin := float(current.get_meta("world_origin_x",0))
 	var horizontal: bool = current.get_meta("scroll_x",true)
 	position = Vector2(origin-art.scroll() if horizontal else 0.0,-art.vertical_scroll())
+	if has_chunk("native_terminal_strip"):
+		var jet := current.get_node_or_null("Environment/pudong_corridor/Environment/ApronJet") as TextureRect
+		if jet != null:
+			# The authored size and height stay fixed; only the aircraft motion changes.
+			jet.position.x = roundf(fposmod(art.elapsed*34,802))-158
+	if has_chunk("native_metro") and art.room=="day_train":
+		var pillars := current.get_node_or_null("Environment/MovingPillars") as Node2D
+		if pillars != null:
+			pillars.position.x = -int(fposmod((art.elapsed-art.day.started)*130,160))
+	if has_chunk("native_express"):
+		var elapsed: float = art.elapsed-art.day.started
+		var view: Texture2D = preload("res://assets/art/backgrounds/jiangnan.png") if elapsed>=8 else preload("res://assets/art/backgrounds/shanghai_riverside_panorama.png")
+		var index := 0
+		for child in current.get_node("Environment").get_children():
+			if child.name.begins_with("ExpressWindow") and child is TextureRect:
+				var window := child as TextureRect
+				var t := window.texture as AtlasTexture
+				if not window.has_meta("animated"):
+					t = t.duplicate() as AtlasTexture
+					window.texture = t
+					window.set_meta("animated",true)
+				t.atlas = view
+				t.region = Rect2(int(fposmod(elapsed*120+index*128,view.get_width()-128)),135 if elapsed>=8 else 108,128,57)
+				index += 1
+	if has_chunk("native_shop_clerk"):
+		art.shop.set_obstacles(collision_rects())
+	if has_chunk("native_hongqiao") and art.room=="day_rail":
+		var boxes := collision_rects()
+		if not boxes.is_empty():
+			art.hongqiao.blocks.assign(boxes)
 	if has_chunk("native_hotel_state"):
 		var window := current.get_node("Environment/WindowView") as TextureRect
 		var view: Texture2D = preload("res://assets/art/backgrounds/hotel_morning.png") if art.day.stage=="wake" else preload("res://assets/art/backgrounds/hotel_guest.png")
@@ -77,9 +109,21 @@ func sync_camera(art) -> void:
 			clerk.set_meta("initialized",true)
 	if has_chunk("native_pingjiang_full"):
 		var motion := current.get_node("Environment/CanalMotion") as Node2D
-		if not motion.draw.is_connected(_draw_canal.bind(motion,art)):
+		if not motion.has_meta("connected"):
 			motion.draw.connect(_draw_canal.bind(motion,art))
+			motion.set_meta("connected",true)
 		motion.queue_redraw()
+		var tick := int(art.elapsed*5)
+		for child in current.get_node("Environment").get_children():
+			if child is TextureRect and child.name.begins_with("Water"):
+				var water := child as TextureRect
+				var crop := water.texture as AtlasTexture
+				if not water.has_meta("animated"):
+					crop = crop.duplicate() as AtlasTexture
+					water.texture = crop
+					water.set_meta("animated",true)
+				var phase := int(water.position.y/96) if water.position.y>=544 else int(water.position.x/128)
+				crop.region = Rect2(128*((tick+phase)%4),64,128,96)
 	if current_key=="day_suzhou_market":
 		var cook := current.get_node("Environment/Cook") as TextureRect
 		if not cook.has_meta("initialized"):
@@ -89,6 +133,19 @@ func sync_camera(art) -> void:
 			cook.texture = t
 			cook.set_meta("initialized",true)
 
+func collision_rects() -> Array[Rect2]:
+	var boxes: Array[Rect2] = []
+	if not is_instance_valid(current):
+		return boxes
+	for body in current.get_node("Collisions").get_children():
+		var shape := body.get_node_or_null("Shape") as CollisionShape2D
+		if shape == null or shape.disabled or not shape.shape is RectangleShape2D:
+			continue
+		var size: Vector2 = (shape.shape as RectangleShape2D).size * shape.global_scale.abs()
+		var center := current.to_local(shape.global_position)
+		boxes.append(Rect2(center-size*0.5,size))
+	return boxes
+
 func sync_locals(layout: Dictionary) -> void:
 	if not has_chunk("native_market_locals"):
 		return
@@ -97,19 +154,18 @@ func sync_locals(layout: Dictionary) -> void:
 		if local != null:
 			layout.locals[i].x = local.position.x
 			layout.locals[i].y = local.position.y
+	if current_key=="day_suzhou_market":
+		var tables := []
+		for child in current.get_node("Environment").get_children():
+			if child.name.begins_with("DiningTable") and child is Control:
+				tables.append([child.position.x,child.position.y])
+		layout.tables = tables
 
 func _draw_canal(canvas: Node2D, art) -> void:
 	var t: float = art.elapsed
-	var water := preload("res://assets/art/props/pingjiang.png")
 	var fish := preload("res://assets/art/props/koi.png")
 	var boat := preload("res://assets/art/props/sampan.png")
 	var map: Dictionary = art.day.walks.rooms["day_pingjiang"]
-	for x in range(0,1536,128):
-		for y in [256,352]:
-			canvas.draw_texture_rect_region(water,Rect2(x,y,128,96),Rect2(128*((int(t*5)+x/128)%4),64,128,96))
-	for y in range(544,1312,96):
-		for x in [640,704]:
-			canvas.draw_texture_rect_region(water,Rect2(x,y,128,96),Rect2(128*((int(t*5)+y/96)%4),64,128,96))
 	for i in 12:
 		canvas.draw_texture(fish,Vector2(int(map.bridges[i%3])+roundi(124+48*sin(t*.55+i*3)),roundi(345+34*sin(t*.85+i))))
 	for i in 2:

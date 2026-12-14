@@ -44,6 +44,10 @@ func enter(id: String, restoring := false) -> void:
 			a.locations.sync_locals(a.day.walks.rooms[a.room])
 	suzhou.enter(self)
 	a.day.exits = data.get("exits",[])
+	for gate in a.day.exits:
+		var point: Vector2 = a.location_point("Exits/"+id+"_"+str(gate.to),Vector2(gate.x,gate.y))
+		gate.x = point.x
+		gate.y = point.y
 	a.mounted_bike = 0 if a.room=="day_cycle" else -1
 	a.day.npc = data.get("npc",[])
 	if a.room=="day_rail":
