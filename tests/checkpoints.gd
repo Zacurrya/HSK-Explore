@@ -70,13 +70,39 @@ func run() -> void:
 	g.art.feet = Vector2(2720,350)
 	g.art.picked = true
 	g._next_stop()
-	assert(g.walking and g.current.source=="S06-exit" and g.art.feet==Vector2(2720,350))
-	g._airport_departure_done()
-	assert(g.walking and g.art.room=="customs" and not g._near())
-	g.art.feet = Vector2(g.current.x-35,239)
+	assert(g.walking and g.current.source=="S06" and g.art.feet==Vector2(2720,350))
+	assert(g.art.room=="S05" and not g._near())
+	g.art.feet = Vector2(g.current.x+35,362)
 	g._update_interaction()
-	await snapshot("family")
-	assert(g._near() and g.current.source=="S06")
+	assert(g._near() and g.encounter_index==-1)
+	await snapshot("count")
+	g._finish_count()
+	assert(g.current.source=="S06-exit" and not g._near())
+	g._airport_departure_done()
+	assert(g.walking and g.current.source=="S07" and not g._near())
+	for word in ["你好","我","她","是"]:
+		g.book.learn(word)
+	g.art.feet = Vector2(3433,239)
+	g._update_interaction()
+	await snapshot("customs")
+	assert(g.encounter_index>=0 and not g.book.records.has("岁"))
+	g._interact()
+	press("Practice")
+	assert(g.answer=="你好")
+	g._typed("nihao")
+	press("Continue") # Five fingers
+	press("Continue") # Five
+	press("Continue") # Years old
+	await snapshot("age")
+	press("Continue")
+	press("Continue")
+	assert(g.exercise.tiles==["她","五","岁"])
+	for tile in g.exercise.tiles:
+		g._append_tile(tile)
+	press("Check")
+	press("Continue")
+	assert(g.book.records["岁"].hits==1)
+	assert(g.walking and g.current.source=="S07" and g.art.feet==Vector2(3433,239))
 	for id in g.checkpoint.bosses:
 		for question in g.checkpoint.bosses[id].rounds:
 			for word in question[1]:

@@ -49,8 +49,8 @@ static func zone(source: String) -> int:
 		"Forms": return 2
 		"S02-water": return 2
 		"S03","S04": return 3
-		"S05","S06-exit": return 4
-		"S06","customs": return 5
+		"S05","S06","S06-exit": return 4
+		"customs": return 5
 		"S07","S08": return 6
 	return 0
 
@@ -78,7 +78,7 @@ func scroll() -> float:
 	if room=="S02-water":
 		return clampf(roundf(feet.x)-254,640,1280)
 	if airport():
-		var left := 3200 if room in ["customs","S07","S08"] else 1920
+		var left := 3200 if room in ["S07","S08"] else 1920
 		return clampf(roundf(feet.x)-275,left,(ROOMS.size()-1)*640)
 	return 0
 
@@ -456,8 +456,6 @@ func _terminal(section: String) -> void:
 				prop(16,x,134)
 			person(2,0,217,189)
 			person(3,3,264,197,26)
-			for i in 3:
-				prop(18 if i==1 else 17,131+i*25,203)
 			person(3,0,394,188)
 			_customs_counter(Vector2(394,188))
 			prop(20,588,188)
@@ -493,8 +491,10 @@ func _baggage_hall() -> void:
 			var phase := fposmod(elapsed*.6+j*TAU/3+i,TAU)
 			prop(17+((j if i==2 else j+i)%3),center.x+105*cos(phase),center.y+25*sin(phase))
 		person(1,i%4,center.x+104,center.y+69,32)
-		if i==2 or i==3:
+		if i==2:
 			person(3,2,center.x-95,center.y+68)
+		if i==3:
+			person(2,0,center.x-95,center.y+68)
 	_sign(25,603,"问讯处 / INFORMATION  ←")
 	_sign(369,5,"←  海关 / CUSTOMS")
 	_piece(Rect2(272,0,96,40),Rect2(0,0,96,40),preload("res://assets/art/props/customs_exit.png"))

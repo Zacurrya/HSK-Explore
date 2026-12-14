@@ -109,10 +109,13 @@ func _ready() -> void:
 		book.learn(pair[1])
 	if resume and book.checkpoint() >= 0:
 		stop = book.checkpoint()
+		# The previous route put counting after the exit. Resume before it if still untaught.
+		if book.route.stops[stop].source=="S06-exit" and not book.records.has("个"):
+			stop = book.route.stops.find_custom(func(s): return s.source=="S06")
 		art.avatar = book.avatar
 		art.traveller = Traveller.sheet(book.avatar,book.look)
 		art.feet.x = Art.zone(book.route.stops[stop].source)*640+52
-		art.picked = stop >= book.route.stops.find_custom(func(s): return s.source == "S06-exit")
+		art.picked = stop >= book.route.stops.find_custom(func(s): return s.source == "S06")
 		_enter()
 		if book.file.get_value("book","checked_in",false):
 			stop = book.route.stops.size()
@@ -523,7 +526,7 @@ func _enter() -> void:
 	current.x += Art.zone(current.source)*640
 	book.remember(current.source)
 	card = 0
-	art.room = "S05" if current.source=="S06-exit" else current.source
+	art.room = "S05" if current.source in ["S06","S06-exit"] else current.source
 	if current.source=="S03":
 		art.feet = Vector2(2096,566)
 		art.face = 2
@@ -532,8 +535,6 @@ func _enter() -> void:
 		art.feet = Vector2(2201,250)
 	elif current.source=="S05":
 		art.feet = Vector2(2880,620)
-	elif current.source=="S06":
-		art.room = "customs"
 	elif current.source=="S02-water" and art.feet.x>640:
 		art.feet = Vector2(694,246)
 	if current.source=="S07" and not book.records.has("四十"):
@@ -562,7 +563,7 @@ func _hud() -> void:
 	art.traffic.populate("terminal" if art.room=="S02-water" else art.room)
 	music.volume_db = walking_music_db
 	art.marker = 0 if current.source=="S02" else current.x
-	if current.source in ["S05","S06-exit"]:
+	if current.source in ["S05","S06","S06-exit"]:
 		art.marker_y = 100.0 if current.source=="S06-exit" else 350.0
 	else:
 		art.marker_y = 193.0
@@ -710,7 +711,7 @@ func _near() -> bool:
 		return art.cab_time>=4.1 and art.feet.distance_to(Vector2(current.x,252))<53
 	if art.cleared:
 		return art.feet.distance_to(Vector2(current.x,177))<36
-	if current.source in ["S05","S06-exit"]:
+	if current.source in ["S05","S06","S06-exit"]:
 		return art.feet.distance_to(Vector2(current.x,45 if current.source=="S06-exit" else 350))<45
 	if current.source=="S03":
 		return absf(art.feet.x-current.x)<30 and absf(art.feet.y-271)<15
@@ -898,7 +899,7 @@ func _process(delta: float) -> void:
 			else:
 				next = next.clamp(Vector2(2061,265),Vector2(2130,585))
 		else:
-			next.x = maxf(next.x,3222 if current.source in ["S06","S07","S08"] else 1942)
+			next.x = maxf(next.x,3222 if current.source in ["S07","S08"] else 1942)
 			if current.source=="S07":
 				ui.get_node("Location").text = "PUDONG  •  CUSTOMS" if next.x<3840 else current.room
 				ui.get_node("Objective").text = "Follow the green channel to arrivals" if next.x<3840 else current.objective
@@ -996,6 +997,8 @@ func _chat(item: Dictionary) -> void:
 		_label(item.text,Rect2(123,258,394,38),12)
 	if item.type == "blue" and completed_blue_encounters.has(active_blue_key):
 		chat_primary = _button("Continue",Rect2(429,299,90,28),_hud,true)
+	elif item.has("beats"):
+		chat_primary = _button("Practice",Rect2(429,299,90,28),_side_lesson.bind(item.beats),true)
 	elif item.has("review"):
 		chat_primary = _button("Practice",Rect2(429,299,90,28),_recall.bind(item.review,item.prompt,_finish_side_word if item.type=="blue" else _hud),true)
 	elif item.type == "blue" and item.has("word"):
@@ -1003,6 +1006,10 @@ func _chat(item: Dictionary) -> void:
 	else:
 		chat_primary = _button("Continue",Rect2(429,299,90,28),_hud,true)
 	_back(Vector2(120,301),_hud,false)
+
+func _side_lesson(beats: Array) -> void:
+	chapter.game = self
+	chapter.run(beats,0,_finish_side_word)
 
 func _side_word(item: Dictionary) -> void:
 	side_quiz = true
