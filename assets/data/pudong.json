@@ -252,10 +252,25 @@
           "What did the officer ask for?"
         ],
         [
-          "Which country did you just enter?",
+          "The officer checks your arrival details. Which country have you just entered?",
           "",
           "中国",
           "“Thank you, {name}.”"
+        ],
+        [
+          "The officer points to your arrival city. What is its Mandarin name?",
+          "",
+          "上海"
+        ],
+        [
+          "“When you introduce yourself, start with wǒ.”",
+          "我",
+          "Which word means ‘I’ or ‘me’?"
+        ],
+        [
+          "“Wǒ jiào…” The officer gestures toward the name on your passport.",
+          "叫",
+          "What word means ‘to be called’?"
         ]
       ]
     },
@@ -319,8 +334,24 @@
           "A passenger checks the yellow case with you.",
           "particle",
           "吗"
+        ],
+        [
+          "The passenger picked up the wrong case. Complete ‘This is my bag.’",
+          "",
+          "的"
         ]
-      ]
+      ],
+      "recalls": {
+        "3": {
+          "question": [
+            "这是我＿包。",
+            "zhè shì wǒ _ bāo _"
+          ],
+          "filled": "这是我的包。",
+          "filled_reading": "zhè shì wǒ de bāo _",
+          "meaning": "This is my bag."
+        }
+      }
     },
     {
       "source": "S06",
@@ -331,12 +362,12 @@
         [
           "A child counts the blue bags. Just one!",
           "一",
-          "How many blue bags?"
+          "The child holds up one finger. How do you say ‘one’?"
         ],
         [
           "Now she counts the whole set. Three bags, including yours.",
           "三",
-          "How many bags altogether?"
+          "The family is ready to go. How many bags altogether?"
         ]
       ]
     },
@@ -390,8 +421,29 @@
           "How do you thank the attendant?",
           "",
           "谢谢"
+        ],
+        [
+          "The attendant asks whose boarding pass this is. Complete ‘my ticket’.",
+          "",
+          "的"
+        ],
+        [
+          "You point at the ticket machine. The attendant says 要票？",
+          "要",
+          "Which word means ‘want’ or ‘would like’?"
         ]
-      ]
+      ],
+      "recalls": {
+        "3": {
+          "question": [
+            "我＿票",
+            "wǒ _ piào"
+          ],
+          "filled": "我的票",
+          "filled_reading": "wǒ de piào",
+          "meaning": "my ticket"
+        }
+      }
     },
     {
       "source": "S08",
@@ -415,11 +467,27 @@
           "How is the train moving?"
         ],
         [
+          "The attendant checks the ticket: complete ‘Is this your ticket?’",
+          "",
+          "吗"
+        ],
+        [
           "A waiter comes down the aisle.",
           "service",
           ""
         ]
-      ]
+      ],
+      "recalls": {
+        "3": {
+          "question": [
+            "这是你的票＿？",
+            "zhè shì nǐ de piào _ _"
+          ],
+          "filled": "这是你的票吗？",
+          "filled_reading": "zhè shì nǐ de piào ma _",
+          "meaning": "Is this your ticket?"
+        }
+      }
     },
     {
       "source": "S09-metro",
@@ -466,32 +534,87 @@
           "饭店"
         ],
         [
-          "How do you greet the receptionist?",
+          "The receptionist looks up from the desk. How do you greet them?",
           "",
           "你好"
         ],
         [
-          "Ask for water.",
+          "The receptionist offers you a drink. Complete ‘I want water.’",
           "",
-          "水",
-          "“Can I get you something to drink?”"
+          "要"
+        ],
+        [
+          "You point to the drink you want. What is the Mandarin word for water?",
+          "",
+          "水"
+        ],
+        [
+          "The receptionist needs the name on your booking. Which word means ‘name’?",
+          "",
+          "名字"
+        ],
+        [
+          "Complete the beginning of your introduction: ‘My name is…’",
+          "",
+          "叫"
+        ],
+        [
+          "The receptionist points to your luggage. Complete ‘This is my bag.’",
+          "",
+          "的"
         ]
-      ]
+      ],
+      "recalls": {
+        "2": {
+          "question": [
+            "我＿水。",
+            "wǒ _ shuǐ _"
+          ],
+          "filled": "我要水。",
+          "filled_reading": "wǒ yào shuǐ _",
+          "meaning": "I want water."
+        },
+        "5": {
+          "question": [
+            "我＿…",
+            "wǒ _ _"
+          ],
+          "filled": "我叫…",
+          "filled_reading": "wǒ jiào _",
+          "meaning": "My name is…"
+        },
+        "6": {
+          "question": [
+            "这是我＿包。",
+            "zhè shì wǒ _ bāo _"
+          ],
+          "filled": "这是我的包。",
+          "filled_reading": "zhè shì wǒ de bāo _",
+          "meaning": "This is my bag."
+        }
+      }
     }
   ],
   "encounters": [
     {
-      "section":"customs","x":394,"y":184,"type":"blue","speaker":"Customs officer",
-      "text":"“Welcome to Shanghai. Do you remember how to say the city’s name?”",
-      "review":"上海","prompt":"How do you say “Shanghai”?"
+      "section": "customs",
+      "x": 394,
+      "y": 184,
+      "type": "blue",
+      "speaker": "Customs officer",
+      "text": "“Welcome to Shanghai. Do you remember how to say the city’s name?”",
+      "review": "上海",
+      "prompt": "How do you say “Shanghai”?"
     },
     {
       "section": "S02",
       "x": 393,
       "y": 204,
-      "type": "white",
+      "type": "blue",
       "speaker": "Traveller",
-      "text": "The moving walkway runs toward arrivals. Stand to the side if you need a moment."
+      "text": "My ticket says 中国. Is that the country we just landed in? What does it say?",
+      "review": "中国",
+      "prompt": "How do you say ‘China’?"
     },
     {
       "section": "S02",
@@ -508,25 +631,61 @@
       "section": "S03",
       "x": 330,
       "y": 212,
-      "type": "white",
+      "type": "blue",
       "speaker": "Traveller",
-      "text": "I keep my passport and boarding pass together until I’m through arrivals."
+      "text": "The officer asked me my name. You might hear the same word at the hotel.",
+      "review": "名字",
+      "prompt": "What is the Mandarin word for ‘name’?"
     },
     {
       "section": "S05",
       "x": 495,
       "y": 198,
-      "type": "white",
+      "type": "blue",
       "speaker": "Young passenger",
-      "text": "Lots of bags look alike. My dad ties a ribbon to ours."
+      "text": "Mine has a ribbon. Is that your bag? I can help you say it.",
+      "review": "的",
+      "prompt": "Complete ‘your bag’.",
+      "context": {
+        "question": [
+          "你＿包",
+          "nǐ _ bāo"
+        ],
+        "filled": "你的包",
+        "filled_reading": "nǐ de bāo",
+        "meaning": "your bag"
+      }
     },
     {
       "section": "S07",
       "x": 363,
       "y": 200,
-      "type": "white",
+      "type": "blue",
       "speaker": "Rail staff",
-      "text": "Keep your ticket handy until you reach the other end."
+      "text": "Keep your bag with you at the station. Is this your bag?",
+      "review": "吗",
+      "prompt": "Complete ‘Is this your bag?’",
+      "context": {
+        "question": [
+          "这是你的包＿？",
+          "zhè shì nǐ de bāo _ _"
+        ],
+        "filled": "这是你的包吗？",
+        "filled_reading": "zhè shì nǐ de bāo ma _",
+        "meaning": "Is this your bag?"
+      }
     }
-  ]
+  ],
+  "learning_design": {
+    "principle": "Introduce at most three target words per stop, retrieve before revealing choices, then reuse in a later real interaction. Supplemental encounters are optional and only appear once their target has been introduced.",
+    "grammar_progression": [
+      "S03: question word in place of answer; 我叫…",
+      "S04: location question and ownership 的",
+      "S05: ownership in a statement and yes/no 吗",
+      "S07: transfer 的 to tickets; introduce 要",
+      "S08: transfer 吗 to ticket checks; hear 要 and 水 in a drink offer",
+      "S09-hotel: transfer 要 to a request; recall name, self-introduction and ownership"
+    ],
+    "scope": "Playable Pudong checkpoint. Later shop, guest-room and street encounters are planned, not implemented in this branch."
+  }
 }

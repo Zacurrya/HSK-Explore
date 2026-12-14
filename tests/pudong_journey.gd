@@ -332,7 +332,7 @@ func _run() -> void:
 				assert(game.art.serving)
 				_press("Continue")
 				var offer = game.book.understood(game.book.route.service.offer)
-				assert(offer.reading=="_ _ shuǐ _ _ _ ma _")
+				assert(offer.reading=="_ yào shuǐ _ _ ma _")
 				assert(not offer.meaning.contains("bag"))
 				_press("Listen in")
 				assert(game.art.awkward>=0)
@@ -389,10 +389,11 @@ func _run() -> void:
 				choice = game.options.filter(func(w): return w!="水")[0]
 				missed = true
 			var wrong := choice != str(game.answer)
+			var contextual: bool = game.current.get("recalls",{}).has(str(game.card))
 			_press(choice+"   "+game.book.words[choice][0])
 			if missed and index==1:
 				assert(game.book.records["水"].level==0)
-			if wrong:
+			if wrong or contextual:
 				_press("Continue")
 			await process_frame
 		if index < 8 and index not in [1,2]:
@@ -401,10 +402,14 @@ func _run() -> void:
 	assert(saved.player_name == "Lin")
 	if custom:
 		assert(saved.look==[2,1,1,1,1])
-	assert(saved.records.has("二") and saved.records.size()==21 and saved.avatar==expected)
+	assert(saved.records.has("二") and saved.records.size()==24 and saved.avatar==expected)
 	assert(saved.records["水"].hits==2 and saved.records["水"].places.size()==2)
 	assert(saved.records["水"].due>Time.get_unix_time_from_system())
 	assert(saved.status("谢谢").begins_with("Familiar"))
+	assert(saved.records["的"].places.has("S05") and saved.records["的"].places.has("S07") and saved.records["的"].places.has("S09-hotel"))
+	assert(saved.records["吗"].places.has("S08"))
+	assert(saved.records["要"].places.has("S07") and saved.records["要"].places.has("S09-hotel"))
+	assert(saved.records["叫"].places.has("S03") and saved.records["叫"].places.has("S09-hotel"))
 	_press("Go to your room")
 	assert(game.art.room=="hotel_room")
 	var texture = game.art.traveller.get_image().get_data()
