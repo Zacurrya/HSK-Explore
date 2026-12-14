@@ -36,6 +36,8 @@ func enter(id: String, restoring := false) -> void:
 	a.day.exits = data.get("exits",[])
 	a.mounted_bike = 0 if a.room=="day_cycle" else -1
 	a.day.npc = data.get("npc",[])
+	if a.room=="day_rail":
+		a.hongqiao.passengers = [stops.gate_pair.npc, stops.gate_four.npc, [1231,215,1], stops.rail_visitor.npc]
 	a.day.walking = false
 	a.day.direction = 1
 	if data.has("stopper"):
@@ -51,6 +53,9 @@ func enter(id: String, restoring := false) -> void:
 		a.feet = Vector2(spawn[0],spawn[1])
 	if a.room.begins_with("day_suzhou_") and a.room!="day_suzhou_station":
 		a.day.follow = a.feet + Vector2(-42,3)
+	elif restoring and a.room in a.hongqiao.WIDTH:
+		if spawn.is_empty():
+			a.feet = Vector2(data.target[0]-110,252)
 	elif restoring and id!="bed":
 		var p: Array = stops[previous(id)].target
 		a.feet = Vector2(p[0],p[1])
@@ -85,7 +90,7 @@ func hud() -> void:
 	var a = game.art
 	a.encounters = []
 	a.marker_y = game.current.y
-	a.story_npc = stage in ["bridge","together","lobby"] or data.has("npc")
+	a.story_npc = stage in ["bridge","together","lobby","rail_desk"] or data.has("npc")
 	if stage=="together":
 		game.current.x = a.day.follow.x
 		game.current.y = a.day.follow.y
@@ -109,6 +114,13 @@ func tick(delta: float) -> void:
 			game.current.y = a.day.follow.y
 			a.marker = game.current.x
 			a.marker_y = game.current.y
+
+func near_visitor() -> Dictionary:
+	if active and game.art.room=="day_rail":
+		for visitor in game.art.hongqiao.visitors:
+			if game.art.feet.distance_to(Vector2(visitor.x,visitor.y))<52:
+				return visitor
+	return {}
 
 func near_exit() -> String:
 	for gate in data.get("exits",[]):
@@ -173,6 +185,9 @@ func run(beats: Array, index: int, done: Callable) -> void:
 	var next := run.bind(beats,index+1,done)
 	var a = game.art
 	match beat[0]:
+		"digits": digits(beat,1,next)
+		"ticket": ticket(beat,next)
+		"eight": hand_sign(beat,next)
 		"sleep":
 			game._clear()
 			game.fade.cross(func(): a.day.pose = "asleep",0.45)
@@ -218,3 +233,35 @@ func run(beats: Array, index: int, done: Callable) -> void:
 			game._label(beat[3],Rect2(115,248,410,18),11,game.MINT)
 			game._label(beat[4],Rect2(115,269,410,26),13)
 			game._button("Continue",Rect2(427,302,92,25),next,true)
+
+# The three short sets explicitly revisit earlier numbers, even on existing saves.
+func digits(beat: Array, i: int, next: Callable) -> void:
+	if i==beat.size():
+		next.call()
+		return
+	game._show_vocab_card(beat[i],"Continue",digits.bind(beat,i+1,next))
+
+func ticket(beat: Array, next: Callable) -> void:
+	var coach: bool = beat.size()>8 and beat[8]=="coach"
+	var n := int(beat[5] if coach else beat[3])
+	var word: String = "一二三四五六七八九"[n-1]
+	game._recall(word,beat[7],next)
+	var slip := TextureRect.new()
+	slip.texture = preload("res://assets/art/props/rail_ticket.png")
+	slip.position = Vector2(144,35)
+	slip.name = "Booking"
+	game.ui.add_child(slip)
+	game._label("%s    •    RAIL BOOKING" % beat[1],Rect2(157,39,326,22),12)
+	game._label("Hongqiao    →    "+beat[2],Rect2(152,62,250,40),16,game.INK)
+	game._label("Gate   %d%s      Coach   %02d      Seat   %s" % [beat[3],beat[4],beat[5],beat[6]],Rect2(150,107,340,26),13,game.INK)
+
+func hand_sign(beat: Array, next: Callable) -> void:
+	game._clear()
+	var icon := TextureRect.new()
+	icon.texture = preload("res://assets/art/props/hand_eight.png")
+	icon.position = Vector2(1820-game.art.scroll(),83-game.art.vertical_scroll())
+	game.ui.add_child(icon)
+	game._panel(Rect2(90,226,460,110))
+	game._label(beat[1],Rect2(104,233,432,20),12,game.MINT)
+	game._label(beat[2],Rect2(104,253,432,45),13)
+	game._button("Continue",Rect2(416,300,116,26),next,true)

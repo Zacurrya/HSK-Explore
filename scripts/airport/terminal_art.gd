@@ -20,6 +20,7 @@ var phone_ringing := false
 
 const DayArt := preload("res://scripts/airport/jiangnan_art.gd")
 var day := DayArt.new()
+var hongqiao := preload("res://scripts/airport/hongqiao.gd").new()
 var shop := preload("res://scripts/airport/shop_art.gd").new()
 var room := ""
 var feet := Vector2(52, 250)
@@ -37,6 +38,8 @@ var ticket_lift := 0.0
 var descending := false
 
 func vertical_scroll() -> float:
+	if room=="day_rail":
+		return clampf(roundf((feet.y-252)*1.25),0,440)
 	if room=="day_documents":
 		return clampf(roundf(feet.y)-244,0,192)
 	if room=="S09-night-street":
@@ -58,6 +61,8 @@ func airport() -> bool:
 	return not room.begins_with("day_") and not room.begins_with("S09") and room not in ["maglev_cabin","maglev_link","maglev_platform","hotel_lobby","hotel_room","hotel_corridor","convenience_store"]
 
 func limit() -> float:
+	if room in hongqiao.WIDTH:
+		return hongqiao.WIDTH[room]-22
 	if room in ["link_walk","S09-night-street"]:
 		return 1898
 	if room=="hotel_corridor":
@@ -65,6 +70,8 @@ func limit() -> float:
 	return ROOMS.size()*640-22 if airport() else 618
 
 func scroll() -> float:
+	if room in hongqiao.WIDTH:
+		return clampf(roundf(feet.x)-275,0,hongqiao.WIDTH[room]-640)
 	if room in ["S09-night-street","link_walk"]:
 		return clampf(roundf(feet.x)-275,0,1280)
 	if room=="hotel_corridor":
@@ -175,7 +182,7 @@ func _draw() -> void:
 	else:
 		_floor()
 		if room.begins_with("day_"):
-			draw_set_transform(Vector2(0,-vertical_scroll()))
+			draw_set_transform(Vector2(-offset,-vertical_scroll()))
 			day.draw(self)
 			if room=="day_dream":
 				return
@@ -300,7 +307,9 @@ func _draw() -> void:
 		draw_string(TEXT,badge+Vector2(-24,-14),"BOSS",HORIZONTAL_ALIGNMENT_CENTER,48,10,GOLD)
 	elif marker > 0 and absf(marker-feet.x) < 470:
 		var point := Vector2(marker,marker_y-58)
-		if not day.npc.is_empty():
+		if day.stage=="rail_desk":
+			point = Vector2(1808,87)
+		elif not day.npc.is_empty():
 			point = Vector2(day.npc[0],day.npc[1]-67)
 		elif room=="hotel_lobby" and day.stage=="lobby":
 			point = Vector2(320,91)

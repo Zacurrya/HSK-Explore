@@ -31,8 +31,10 @@ func draw(a) -> void:
 			a.draw_texture_rect(preload("res://assets/art/backgrounds/nanjing_morning.png"),Rect2(0,0,640,360),false)
 		"day_welcome","day_documents","day_claim":
 			terminal(a)
-		"day_rail","day_rail_platform","day_suzhou_station":
-			railway(a,a.room=="day_rail_platform")
+		"day_transfer","day_rail","day_rail_platform":
+			a.hongqiao.hall(a)
+		"day_suzhou_station":
+			suzhou_station(a)
 		"day_suzhou_market","day_suzhou_garden","day_suzhou_pond":
 			suzhou.paint(a)
 			tao(a,follow,direction,int(time*10)%4 if walking else 0)
@@ -50,7 +52,7 @@ func draw(a) -> void:
 	for gate in exits:
 		var caption: String = {"suzhou_market":"MARKET","suzhou_garden":"GARDEN","suzhou_pond":"POND","together":"CANAL"}.get(gate.to,"")
 		a._sign(clampi(int(gate.x)-27,6,581),int(gate.y)-38,caption,9)
-	if not npc.is_empty():
+	if not npc.is_empty() and a.room!="day_rail":
 		a.person(int(npc[2]),0,npc[0],npc[1],38)
 	if stage in ["street","pond","entry","koi"]:
 		var at := local_at.round()
@@ -131,7 +133,7 @@ func station(a,time: float) -> void:
 			wall = 12 if i in [0,3] else 8
 		elif platform:
 			wall = 4 if i%2==1 else 0
-		elif i==4 and a.room in ["day_exit","day_rail"]:
+		elif i==4 and a.room=="day_exit":
 			wall = 16
 		place(a,LINE,wall,0,4,3,x,96)
 		if wall==0 and not platform and i<4:
@@ -140,7 +142,7 @@ func station(a,time: float) -> void:
 				a.draw_texture_rect_region(LINE,Rect2(x,y,128,12),Rect2(0,66,128,12))
 		elif wall==0:
 			a.draw_string(a.TEXT,Vector2(x+14,132),"10",HORIZONTAL_ALIGNMENT_CENTER,16,10,Color.WHITE)
-			var stop := "HONGQIAO" if a.room=="day_rail" else ("YU GARDEN" if stage=="exit" else "E. NANJING RD")
+			var stop := ("YU GARDEN" if stage=="exit" else "E. NANJING RD")
 			a.draw_string(a.TEXT,Vector2(x+31,132),stop,HORIZONTAL_ALIGNMENT_CENTER,85,10,Color.WHITE)
 	for x in 20:
 		for y in range(6,12):
@@ -161,7 +163,7 @@ func station(a,time: float) -> void:
 		for x in [378,455]:
 			place(a,LINE,6,3,2,2,x,137)
 		a._sign(213,70,"TICKETS")
-		a._sign(410,70,"SUZHOU    •    GATE  6" if stage in ["rail","boarding"] else ("EXIT   →" if stage=="exit" else "LINE 10   →"))
+		a._sign(410,70,("EXIT   →" if stage=="exit" else "LINE 10   →"))
 		a.person(2,2,290,208)
 
 func riverside(a,t: float) -> void:
@@ -193,32 +195,16 @@ func tao(a,at: Vector2,face: int,step: int,expressive := false) -> void:
 		step = 4+int(expression/4)
 	a._piece(Rect2(at.round()-Vector2(width/2,width*1.5),Vector2(width,width*1.5)),Rect2(face*128,step*192,128,192),TAO)
 
-func railway(a, platform: bool) -> void:
+func suzhou_station(a) -> void:
 	a.draw_rect(Rect2(0,0,640,360),Color("#253448"))
 	for x in range(0,640,128):
 		place(a,HSR,0,0,4,4,x,33)
 		for y in range(177,360,64):
-			place(a,HSR,0 if platform and y==177 else 10,4 if platform and y==177 else 0,4 if platform and y==177 else 2,2,x,y)
-			if not platform or y!=177:
-				place(a,HSR,10,0,2,2,x+64,y)
-	if platform:
-		for x in [0,256,512]:
-			place(a,HSR,12,0,8,3,x,86)
-		place(a,HSR,12,4,2,4,500,50)
-		a.draw_rect(Rect2(518,67,28,96),Color("#243545"))
-		a.draw_rect(Rect2(520,112,24,51),Color("#374855"))
-		a.draw_rect(Rect2(516,161,32,5),Color("#d8ad5b"))
-		a._sign(243,48,"G TRAINS  ·  PLATFORM 6")
-	elif a.room=="day_suzhou_station":
-		place(a,HSR,12,4,2,4,523,57)
-		a._sign(257,48,"苏州站  ·  SUZHOU STATION")
-		a._sign(522,85,"出口  /  EXIT")
-	else:
-		place(a,HSR,4,4,4,2,86,125)
-		for x in [408,465,522]:
-			place(a,HSR,8,4,2,3,x,118)
-		a._sign(186,48,"上海虹桥  ·  SHANGHAI HONGQIAO")
-		a._sign(462,101,"GATE 6   →")
+			for j in [0,64]:
+				place(a,HSR,10,0,2,2,x+j,y)
+	place(a,HSR,12,4,2,4,523,57)
+	a._sign(257,48,"苏州站  ·  SUZHOU STATION")
+	a._sign(522,85,"出口  /  EXIT")
 
 func bullet(a,time: float) -> void:
 	a.draw_rect(Rect2(0,0,640,360),Color("#1a1e29"))

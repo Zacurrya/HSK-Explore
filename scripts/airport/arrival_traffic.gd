@@ -47,6 +47,13 @@ func populate(room: String) -> void:
 			var npc := Passenger.new(skins[i%skins.size()],79 if slow else 117,[Vector2(608,y),Vector2(1950,y)],Vector2(283,313) if slow else Vector2(214,264))
 			npc.feet.x = 694+128*i
 			people.append(npc)
+	elif room=="day_rail":
+		for i in 16:
+			var y: int = [275,425,558][i%3]
+			var ends := [-42,3626] if i%2==0 else [3626,-42]
+			var walker := Passenger.new(skins[i%8],54+i%4*7,[Vector2(ends[0],y),Vector2(ends[1],y)],Vector2(y-17,y+17))
+			walker.feet.x = i*224+76
+			people.append(walker)
 	elif room=="maglev_link":
 		people.append(Passenger.new(skins[5],69,[Vector2(-40,243),Vector2(546,243),Vector2(546,174)]))
 		people[0].feet.x = 363

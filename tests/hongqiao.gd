@@ -1,0 +1,104 @@
+extends SceneTree
+var g
+func _initialize() -> void:
+	call_deferred("run")
+
+func snap(id: String) -> void:
+	if OS.has_environment("SNAP"):
+		await process_frame
+		await process_frame
+		await RenderingServer.frame_post_draw
+		root.get_texture().get_image().save_png(OS.get_environment("SNAP")+id+".png")
+
+func finish() -> void:
+	for step in 24:
+		if g.walking or g.fade.busy:
+			return
+		var field = root.gui_get_focus_owner()
+		if field is LineEdit:
+			field.text_submitted.emit(g.book.words[g.answer][0])
+		elif g.ui.has_node("Slot0"):
+			for tile in g.exercise.tiles:
+				g._append_tile(tile)
+			g._submit_sentence()
+		else:
+			for b in g.ui.find_children("*","Button",true,false):
+				if b.text=="Continue":
+					b.pressed.emit()
+					break
+		await process_frame
+	assert(false,"Stuck in "+g.chapter.stage)
+
+func run() -> void:
+	if OS.get_environment("PUDONG_TEST")!="1" or FileAccess.file_exists("user://pudong_words.cfg"):
+		quit(2)
+		return
+	change_scene_to_file("res://scenes/airport/journey.tscn")
+	await scene_changed
+	g = current_scene
+	g._choose(0)
+	g.stop = g.book.route.stops.size()
+	g.chapter.active = true
+	g.chapter.game = g
+	for w in ["上海","我","的","包","在","哪儿","行李","要","热","茶","块","他","她","等","朋友","正在","买","票","入口","这","是","你","吗","那","不是","张"]:
+		g.book.learn(w)
+	for w in "一二三四五六七八九":
+		assert(g.book.words.has(w) and g.Pronunciation.clip(w)!=null and g.Flashcard.PICTURES.has(w))
+	var bookings := 0
+	for stop in g.chapter.stops.values()+g.art.hongqiao.visitors:
+		for beat in stop.get("beats",[]):
+			if beat[0]=="ticket":
+				assert(beat[2].to_upper()==g.art.hongqiao.DEST[int(beat[3])-1])
+				bookings += 1
+	assert(bookings>=7)
+	g.chapter.enter("rail")
+	await snap("transfer")
+	g.chapter.enter("gate_pair")
+	for stage in ["gate_pair","gate_four","rail_desk","rail_visitor"]:
+		assert(g.chapter.stage==stage)
+		g.art.feet = Vector2(g.current.x-25,245)
+		g._update_interaction()
+		await snap(stage)
+		g._interact()
+		await finish()
+	assert(g.chapter.stage=="boarding")
+	g.art.feet = Vector2(2860,242)
+	await snap("boarding")
+	for w in "一二三四五六七八九":
+		assert(g.book.records.has(w))
+	assert(g.book.records["八"].hits==2)
+	var hall = g.art.hongqiao
+	assert(hall.move(Vector2(92,311),Vector2(92,320)).y==311)
+	for guest in hall.visitors:
+		var pos := Vector2(guest.x+36,guest.y+7)
+		g.art.feet = pos
+		g._update_interaction()
+		assert(g.action.visible and g.chapter.near_visitor()==guest)
+		await snap(guest.speaker.left(3))
+		g._interact()
+		await finish()
+		assert(g.walking and g.chapter.stage=="boarding" and g.art.feet==pos)
+	for word in ["在","块","她","他","五","七","吗","不是"]:
+		assert(g.book.records[word].hits>0,word)
+	g.chapter.enter("rail_desk")
+	g.art.feet = Vector2(1792,242)
+	g.chapter.hand_sign(g.chapter.data.beats[2],g.chapter.hud)
+	await snap("eight")
+	g.chapter.hud()
+	g.chapter.enter("gate_four",true)
+	g.art.feet = Vector2(1135,242)
+	g.chapter.ticket(g.chapter.stops.gate_four.beats[2],g.chapter.hud)
+	assert(g.answer=="四")
+	await snap("ticket")
+	g._typed("liu")
+	assert(g.book.records["四"].lapsed)
+	await finish()
+	g._show_vocab_card("九","Continue",g.chapter.hud)
+	await snap("nine")
+	g.chapter.enter("rail_platform")
+	g.art.feet=Vector2(1280,234)
+	await snap("platform")
+	g.queue_free()
+	await create_timer(1.5).timeout
+	print("Hongqiao passed")
+	quit()

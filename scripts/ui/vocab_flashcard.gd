@@ -12,7 +12,17 @@ const MODERN_HOTEL := preload("res://assets/art/backgrounds/hotel_facing.png")
 const WATERFRONT := preload("res://assets/art/backgrounds/jiangnan.png")
 const SHOP := preload("res://assets/art/props/hotel_and_shop.png")
 const HOTEL := preload("res://assets/art/props/river_hotel.png")
+const NUMBERS := preload("res://assets/art/props/number_cards.png")
 const PICTURES := {
+	"一": [NUMBERS,Rect2(0,0,112,64)],
+	"二": [NUMBERS,Rect2(112,0,112,64)],
+	"三": [NUMBERS,Rect2(224,0,112,64)],
+	"四": [NUMBERS,Rect2(336,0,112,64)],
+	"五": [NUMBERS,Rect2(448,0,112,64)],
+	"六": [NUMBERS,Rect2(560,0,112,64)],
+	"七": [NUMBERS,Rect2(672,0,112,64)],
+	"八": [NUMBERS,Rect2(784,0,112,64)],
+	"九": [NUMBERS,Rect2(896,0,112,64)],
 	"电话": [HOTEL,Rect2(5,207,22,17)],
 	"火车": [preload("res://assets/art/props/high_speed_rail.png"),Rect2(384,0,256,94)],
 	"桌子": [HOTEL,Rect2(386,148,92,42)],
@@ -29,7 +39,6 @@ const PICTURES := {
 	"河": [WATERFRONT,Rect2(510,267,650,143)],
 	"行李": [preload("res://assets/art/props/rollers.png"),Rect2(0,0,66,32)],
 	"浦东": [preload("res://assets/art/backgrounds/pudong_window_night.png"), Rect2(640,290,640,500)],
-	"二": [preload("res://assets/art/props/two_fingers.png"), Rect2(0,0,48,48)],
 	"中国": [preload("res://assets/art/props/china_flag.png"), Rect2(0,0,150,100)],
 	"上海": [CITY, Rect2(0,352,352,320)],
 	"我们": [PEOPLE, Rect2(256,576,256,192)],
@@ -41,7 +50,7 @@ const PICTURES := {
 	"饭店": [MODERN_HOTEL, Rect2(520,0,1132,724)]
 }
 
-const TERMINAL_ICONS := {"椅子":9,"咖啡":21,"水":10,"热":10,"冷":10,"包":19,"一":18,"三":19,"票":13}
+const TERMINAL_ICONS := {"椅子":9,"咖啡":21,"水":10,"热":10,"冷":10,"包":19,"票":13}
 
 var definition := Label.new()
 var pronunciation := AudioStreamPlayer.new()

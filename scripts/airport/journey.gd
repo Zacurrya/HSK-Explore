@@ -756,8 +756,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				destination = Vector2(208,214)
 			return
 		if chapter.active:
-			destination = point.clamp(Vector2(25,213),Vector2(art.limit(),501 if art.room=="day_documents" else 313))
-			if absf(point.x-current.x)<64 or (chapter.stage=="bed" and point.x>343):
+			destination = point.clamp(Vector2(25,213),Vector2(art.limit(),604 if art.room=="day_rail" else (501 if art.room=="day_documents" else 313)))
+			if (absf(point.x-current.x)<64 and (art.room!="day_rail" or point.y<300)) or (chapter.stage=="bed" and point.x>343):
 				destination = Vector2(current.x,current.y)
 			return
 		if art.room=="hotel_corridor":
@@ -854,7 +854,7 @@ func _process(delta: float) -> void:
 	var velocity := direction.limit_length()*(260 if art.room=="S09-night-street" and art.mounted_bike>=0 else (230 if art.room=="day_cycle" else 146))
 	if art.room!="S02-water" or art.feet.x>=640:
 		art.traffic.advance(delta,art.feet)
-	if art.airport():
+	if art.airport() or art.room=="day_rail":
 		if art.room=="S02-water" and Rect2(704,210,1024,64).has_point(art.feet):
 			velocity.x += 76
 	var next := (art.feet + velocity*delta).clamp(Vector2(22,(186 if in_lobby else 185) if current.source=="S09-hotel" else 213),Vector2(art.limit(),313))
@@ -926,6 +926,10 @@ func _process(delta: float) -> void:
 			next.y = art.feet.y
 			if Rect2(234,219,174,33).has_point(next):
 				next.x = art.feet.x
+	if art.room=="day_rail":
+		next = art.hongqiao.move(art.feet,(art.feet+velocity*delta).clamp(Vector2(22,213),Vector2(art.limit(),604)))
+		if next==art.feet:
+			destination = Vector2.ZERO
 	if art.room=="day_express":
 		next.y = clampf(next.y,214,259)
 	if art.room in ["day_street","day_cycle"]:
@@ -980,7 +984,7 @@ func _update_interaction() -> void:
 	if _near() or encounter_index>=0:
 		checkpoint.object_word = ""
 		art.discovery = Vector2.ZERO
-	action.disabled = checkpoint.object_word.is_empty() and not _near() and encounter_index<0 and not (art.room=="S09-night-street" and (art.mounted_bike>=0 or art.nearby_bike()>=0))
+	action.disabled = chapter.near_visitor().is_empty() and checkpoint.object_word.is_empty() and not _near() and encounter_index<0 and not (art.room=="S09-night-street" and (art.mounted_bike>=0 or art.nearby_bike()>=0))
 	action.visible = not action.disabled
 	action.text = "A" if not Input.get_connected_joypads().is_empty() else "E"
 
@@ -1026,7 +1030,10 @@ func _interact() -> void:
 		_show_vocab_card(checkpoint.object_word,"Continue",_return_to_place)
 		return
 	if chapter.active:
-		if _near():
+		var visitor := chapter.near_visitor()
+		if not visitor.is_empty() and not _near():
+			chapter.run(visitor.beats,0,chapter.hud)
+		elif _near():
 			chapter.interact()
 		return
 	if art.room=="S09-night-street":
