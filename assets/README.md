@@ -15,26 +15,26 @@ Use descriptive lowercase names with underscores. Keep the original source art a
 
 ## Current assets
 
-- `art/backgrounds/shanghai_skyline_pixel_art.png` — the new wide Shanghai skyline used in the opening flight.
+- `art/backgrounds/shanghai_skyline_pixel_art.png` — wide Shanghai skyline art retained for reference; no scene loads it. The opening flight draws `art/backgrounds/chapter_one.png`.
 - `art/backgrounds/pudong_window_night.png` — airport-window view used for the pilot dialogue after landing.
 - `art/backgrounds/shanghai_maglev_night.png` — attached night Maglev scene, reserved for the airport-to-city arrival sequence.
-- `art/characters/traveller_legacy.png` and `art/characters/keeper_legacy.png` — small pixel sprites used in the Shanghai exploration scene.
-- `art/vehicles/passenger_jet_pixel.png` — the new plane sprite in the opening flight.
-- `art/vehicles/passenger_jet_pixel_transparent.png` — transparent cutout used in the opening flight.
+- `art/characters/keeper_legacy.png` — small pixel sprite for the tea keeper, used by `scripts/world/china_map_art.gd`.
+- `art/vehicles/passenger_jet_pixel.png` — earlier plane sprite retained for reference. The opening flight uses `art/vehicles/river_jet.png`.
+- `art/vehicles/passenger_jet_pixel_transparent.png` — transparent cutout for the same earlier sprite, retained for reference.
 - `art/vehicles/a320_side.png` and `art/vehicles/a320_shadow.png` — earlier aircraft assets retained for reference.
 - `art/ui/game_icon.png` — pixel-art application icon.
 - `data/curriculum_act1.json` — rough Act 1 curriculum and dialogue guide; keep it as source reference and verify textbook-derived content before extending it.
-- `audio/music/music_skyline_loop.wav`, `music_arrival_loop.wav`, `music_maglev_loop.wav` — scene music loops.
+- `audio/music/` holds the scene music loops: `river_lights.wav` (menu and flight), `music_night_gate_loop.wav`, `music_rain_loop.wav`, `music_maglev_loop.wav`, `music_riverside_loop.wav`, `music_arrival_loop.wav` and `canal_letters.ogg`. `music_skyline_loop.wav` is retained for reference and is not loaded.
 
 ## Pudong journey
 
 - `art/characters/pudong_people.png` uses 128×192 frames. Rows 0–2 are selectable travellers facing front, left, back and right. Row 3 contains the officer, attendant and two passengers.
-- `art/backgrounds/shanghai_city.png` and `tilesets/shanghai_city.tres` contain the multi-cell streetscape and hotel.
+- `art/backgrounds/shanghai_city.png` holds the multi-cell streetscape and hotel. `tilesets/shanghai_city.tres` is retained for tile editing.
 - `data/arrival_route.json` contains the arrival stops. Each card contains context, a word (empty for review) and a prompt (a word key for review). The water choice is a special interaction.
 
 ## Sound and navigation
 
-- The menu uses the original 24-second instrumental loop `audio/music/river_lights.wav`. The flight uses `audio/music/music_skyline_loop.wav` until landing or skip. Terminal and Maglev sequences retain their own music.
+- The menu and the flight use the original 24-second instrumental loop `audio/music/river_lights.wav`; the flight keeps it until landing or skip. Terminal and Maglev sequences retain their own music.
 - `audio/sfx/` contains short synthesized cues for the cabin chime, water pour, ticket reader, passing train, advancing dialogue and correct recall. The Sound autoload saves the mute setting in `user://sound.cfg`.
 - Continue resumes the current stop. Replay starts the flight again and preserves vocabulary history. Choosing a traveller starts a new route checkpoint.
 
@@ -101,19 +101,19 @@ All files below live in [data/](data). Keep stable IDs for saved stops. Add lear
 | `crossings.json` | Extra playable rooms inserted into the route, including arrivals and breakfast |
 | `jiangnan.json` | Bedtime, dream, Shanghai day trip, high-speed rail and meeting Tao |
 
-[WordBook](../scripts/airport/word_book.gd) merges the flight and arrival data by top-level key. Give each key one owner. The supplement overrides the base dictionary. For each new word add a tone-marked reading in [PinyinLine](../scripts/ui/pinyin_line.gd), an appropriate picture in [VocabFlashcard](../scripts/ui/vocab_flashcard.gd) and both voices in [PronunciationLibrary](../scripts/ui/pronunciation_library.gd). Compound definitions must have no cycles. A part with a different meaning in context needs an explicit note.
+[WordBook](../scripts/journey/word_book.gd) merges the flight and arrival data by top-level key. Give each key one owner. The supplement overrides the base dictionary. For each new word add a tone-marked reading in [PinyinLine](../scripts/ui/pinyin_line.gd), an appropriate picture in [VocabFlashcard](../scripts/ui/vocab_flashcard.gd) and both voices in [PronunciationLibrary](../scripts/ui/pronunciation_library.gd). Compound definitions must have no cycles. A part with a different meaning in context needs an explicit note.
 
-[Journey](../scripts/airport/journey.gd) handles input, the original stops and lesson cards. [Jiangnan](../scripts/airport/jiangnan.gd) reads the two room files. A room has an area, objective, target and next ID. Set a spawn when changing rooms. The optional intro runs on arrival. Beats run at the target. Use `words` to introduce, `line` with authored tokens and both translations to demonstrate, `recall` or `order` to test. Keep new vocabulary to three or fewer including unseen parts. Use a second encounter when a lesson would exceed the budget.
+[Journey](../scripts/journey/journey.gd) handles input, the original stops and lesson cards. [Jiangnan](../scripts/suzhou/jiangnan.gd) reads the two room files. A room has an area, objective, target and next ID. Set a spawn when changing rooms. The optional intro runs on arrival. Beats run at the target. Use `words` to introduce, `line` with authored tokens and both translations to demonstrate, `recall` or `order` to test. Keep new vocabulary to three or fewer including unseen parts. Use a second encounter when a lesson would exceed the budget.
 
 Use a `blank` beat with the answer, sentence with full-width blanks, pinyin with underscores for the missing syllables and an English translation. Reserve direct recall in conversations for in-context responses. Recall Guy offers optional practice for missed answers at room exits, with a sentence where available.
 
 ## New artwork and audio
 
-- [River Hotel](art/props/river_hotel.png) supplies the lobby, 5F lounge, 17F corridor and room 1708. [HotelArt](../scripts/airport/hotel_art.gd) combines shared walls, lift, runner, doors and furniture with the room’s window view and interactive props.
+- [River Hotel](art/props/river_hotel.png) supplies the lobby, 5F lounge, 17F corridor and room 1708. [HotelArt](../scripts/journey/hotel_art.gd) combines shared walls, lift, runner, doors and furniture with the room’s window view and interactive props.
 - [Line 10](art/props/line_ten.png) uses 128 × 96 wall and carriage modules, with separate machines, gates and map. [Waterfront](art/props/waterfront.png) has three six-row groups for Yu Garden, the Bund and Pingjiang Road. Each has five rail segments and a paving layer. The matching TileSets live in [tilesets/](tilesets).
 
-- [Airport atlas](art/props/airport_native.png) uses a 32 px grid. The top five fixture rows preserve older IDs. Rows 15–18 in grid coordinates contain automatic doors, balcony glass, decking, a welcome panel, lockers and wall panels. [TerminalTiles](../scripts/airport/terminal_tiles.gd) also resolves larger fixture sheets for the in-game view.
-- [Shanghai Metro](art/props/shanghai_metro.png) and [hotel and shops](art/props/hotel_and_shop.png) have matching resources in [tilesets/](tilesets). The window openings accept a separate backdrop. [JiangnanArt](../scripts/airport/jiangnan_art.gd) composes the new rooms and draws the moving scenery.
+- [Airport atlas](art/props/airport_native.png) uses a 32 px grid. The top five fixture rows preserve older IDs. Rows 15–18 in grid coordinates contain automatic doors, balcony glass, decking, a welcome panel, lockers and wall panels. [TerminalTiles](../scripts/journey/terminal_tiles.gd) also resolves larger fixture sheets for the in-game view.
+- [Shanghai Metro](art/props/shanghai_metro.png) and [hotel and shops](art/props/hotel_and_shop.png) have matching resources in [tilesets/](tilesets). The window openings accept a separate backdrop. [JiangnanArt](../scripts/suzhou/jiangnan_art.gd) composes the new rooms and draws the moving scenery.
 - [Lin Tao](art/characters/lin_tao.png) has four directions, four walking phases and two rows of expressions in 128 × 192 frames. [His rides](art/characters/lin_tao_rides.png) use eight 224 × 224 frames per row. The [rental bike](art/vehicles/shared_cycle.png) is a separate sprite for the selected traveller.
 - [Shop windows](art/props/shop_displays.png) contain two 45 × 65 panes per storefront. [Minibar](art/props/minibar.png) contains two 48 × 56 frames for the cabinet under the kettle.
 - [Canal Letters](audio/music/canal_letters.ogg) is an original piano and violin cue for the dream, rendered with FluidSynth and TimGM6mb. The game includes the recording only. The reference MP3 is absent from the distribution.

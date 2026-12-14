@@ -5,7 +5,7 @@ const PixelUI := preload("res://scripts/ui/pixel_ui.gd")
 
 const WINDOW_VIEW := "res://assets/art/backgrounds/pudong_window_night.png"
 const ARRIVAL_MUSIC := "res://assets/audio/music/music_night_gate_loop.wav"
-const NEXT_SCENE := "res://scenes/airport/journey.tscn"
+const NEXT_SCENE := "res://scenes/journey/journey.tscn"
 
 @onready var view: TextureRect = $WindowView
 var guide := 0
@@ -26,7 +26,7 @@ var announced := false
 @onready var next_button: Button = $HUD/Card/Margin/Body/Actions/Next
 @onready var fade: ColorRect = $HUD/Fade
 
-var book := preload("res://scripts/airport/word_book.gd").new()
+var book := preload("res://scripts/journey/word_book.gd").new()
 var pages: Array = book.route.captain
 var basics: Array = book.route.basics.duplicate(true)
 var tone_solved := false

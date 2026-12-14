@@ -3,7 +3,7 @@ extends SceneTree
 var game
 const Traveller := preload("res://scripts/player/traveller.gd")
 const AudioLibrary := preload("res://scripts/ui/pronunciation_library.gd")
-const Tiles = preload("res://scripts/airport/terminal_tiles.gd")
+const Tiles = preload("res://scripts/journey/terminal_tiles.gd")
 var missed := false
 
 func _initialize() -> void:
@@ -53,14 +53,14 @@ func _run() -> void:
 	for phase in 4:
 		var back := Traveller.EYE_LAYER.get_image().get_region(Rect2i(128,phase*96,64,96))
 		assert(back.get_used_rect().size==Vector2i.ZERO)
-	var all_words: Array = preload("res://scripts/airport/word_book.gd").new().words.keys()
+	var all_words: Array = preload("res://scripts/journey/word_book.gd").new().words.keys()
 	all_words.append_array(["热水","冷水","上","海"])
 	for word in all_words:
 		assert(AudioLibrary.clip(word) != null,"Missing pronunciation: "+word)
 	var lesson_font := preload("res://assets/art/ui/fonts/noto_sc.otf")
 	for glyph in "āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ上海磁浮行李提取哪儿您":
 		assert(lesson_font.has_char(glyph.unicode_at(0)), "Missing glyph: "+glyph)
-	var art := preload("res://scripts/airport/terminal_art.gd")
+	var art := preload("res://scripts/journey/terminal_art.gd")
 	assert(art.BAYS.get_size()==Vector2(640,6*160))
 	assert(art.PORTAL.get_size()==Vector2(128,192))
 	assert(art.RAIL_VIEW.get_width()==640)
@@ -275,7 +275,7 @@ func _run() -> void:
 			if wrong:
 				_press("Continue")
 			await process_frame
-	var saved = preload("res://scripts/airport/word_book.gd").new()
+	var saved = preload("res://scripts/journey/word_book.gd").new()
 	assert(saved.player_name == "Lin")
 	for key in ["他","她","这是","是","不是","要","不要","十","四十","块","张","个","瓶","护照","行李","面包","水瓶"]:
 		assert(saved.records[key].hits>=1,key)

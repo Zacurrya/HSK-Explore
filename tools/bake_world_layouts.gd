@@ -1,6 +1,6 @@
 extends SceneTree
 ## Headless, deterministic layout baker. Run through generate_world_layouts.gd.
-const Art := preload("res://scripts/airport/terminal_art.gd")
+const Art := preload("res://scripts/journey/terminal_art.gd")
 
 func _initialize() -> void:
 	call_deferred("_bake")
@@ -22,7 +22,7 @@ func _bake() -> void:
 			failures += 1
 			push_error("Failed to bake "+key+": "+error_string(error))
 	art.free()
-	var legacy := preload("res://scripts/china_map_art.gd").new()
+	var legacy := preload("res://scripts/world/china_map_art.gd").new()
 	error = legacy.bake_chunk("legacy_china_buildings",legacy._draw_details,path)
 	if error != OK:
 		failures += 1

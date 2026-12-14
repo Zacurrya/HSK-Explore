@@ -1,12 +1,11 @@
-[gd_scene load_steps=181 format=3]
+[gd_scene format=3 uid="uid://c2jafd3ais22m"]
 
-[ext_resource type="Font" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
-[ext_resource type="PackedScene" path="res://scenes/world/layouts/airport_floor.tscn" id="R2"]
-[ext_resource type="Texture2D" path="res://assets/art/props/airport_native.png" id="R3"]
-[ext_resource type="Texture2D" path="res://assets/art/props/shanghai_metro.png" id="R4"]
-[ext_resource type="Texture2D" path="res://assets/art/props/gate_furniture.png" id="R5"]
-[ext_resource type="Texture2D" path="res://assets/art/props/concourse.png" id="R6"]
-[ext_resource type="Texture2D" path="res://assets/art/characters/pudong_people.png" id="R7"]
+[ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
+[ext_resource type="Texture2D" uid="uid://bmcdf6b5wytqn" path="res://assets/art/props/airport_native.png" id="R3"]
+[ext_resource type="Texture2D" uid="uid://dcy4tv5ng2gqi" path="res://assets/art/props/shanghai_metro.png" id="R4"]
+[ext_resource type="Texture2D" uid="uid://dqftrk6i1vnev" path="res://assets/art/props/gate_furniture.png" id="R5"]
+[ext_resource type="Texture2D" uid="uid://bv0to8n7xhsb" path="res://assets/art/props/concourse.png" id="R6"]
+[ext_resource type="Texture2D" uid="uid://xtoob0one3u0" path="res://assets/art/characters/pudong_people.png" id="R7"]
 
 [sub_resource type="AtlasTexture" id="Atlas1"]
 atlas = ExtResource("R3")
@@ -636,10 +635,6 @@ region = Rect2(150, 49, 56, 52)
 atlas = ExtResource("R6")
 region = Rect2(150, 49, 56, 52)
 
-[sub_resource type="AtlasTexture" id="Atlas158"]
-atlas = ExtResource("R3")
-region = Rect2(256, 192, 64, 50)
-
 [sub_resource type="AtlasTexture" id="Atlas159"]
 atlas = ExtResource("R3")
 region = Rect2(256, 192, 64, 50)
@@ -656,1841 +651,2738 @@ region = Rect2(256, 0, 128, 192)
 atlas = ExtResource("R7")
 region = Rect2(384, 576, 128, 192)
 
-[sub_resource type="AtlasTexture" id="Atlas163"]
-atlas = ExtResource("R7")
-region = Rect2(256, 192, 128, 192)
-
 [sub_resource type="AtlasTexture" id="Atlas164"]
 atlas = ExtResource("R3")
 region = Rect2(256, 192, 64, 50)
-
-[sub_resource type="AtlasTexture" id="Atlas165"]
-atlas = ExtResource("R7")
-region = Rect2(256, 0, 128, 192)
 
 [sub_resource type="AtlasTexture" id="Atlas166"]
 atlas = ExtResource("R3")
 region = Rect2(256, 192, 64, 50)
 
-[sub_resource type="AtlasTexture" id="Atlas167"]
-atlas = ExtResource("R7")
-region = Rect2(256, 0, 128, 192)
-
 [sub_resource type="AtlasTexture" id="Atlas168"]
 atlas = ExtResource("R3")
 region = Rect2(256, 192, 64, 50)
 
-[sub_resource type="AtlasTexture" id="Atlas169"]
-atlas = ExtResource("R3")
-region = Rect2(384, 384, 14, 30)
-
-[sub_resource type="AtlasTexture" id="Atlas170"]
-atlas = ExtResource("R3")
-region = Rect2(384, 384, 14, 30)
-
-[sub_resource type="AtlasTexture" id="Atlas171"]
-atlas = ExtResource("R3")
-region = Rect2(384, 384, 14, 30)
-
-[sub_resource type="AtlasTexture" id="Atlas172"]
-atlas = ExtResource("R3")
-region = Rect2(384, 384, 14, 30)
-
-[sub_resource type="AtlasTexture" id="Atlas173"]
-atlas = ExtResource("R3")
-region = Rect2(384, 384, 14, 30)
-
-[node name="DayDocuments" type="Node2D"]
+[node name="DayDocuments" type="Node2D" unique_id=154596537]
 texture_filter = 1
 metadata/native_chunks = PackedStringArray("airport_floor", "day_documents")
 metadata/world_origin_x = 0
 metadata/scroll_x = true
 
-[node name="Environment" type="Node2D" parent="."]
+[node name="Environment" type="Node2D" parent="." unique_id=2025388261]
 
-
-[node name="NPCs" type="Node2D" parent="."]
-
-
-[node name="Collisions" type="Node2D" parent="."]
-
-
-[node name="SpawnPoints" type="Node2D" parent="."]
-
-
-[node name="Objectives" type="Node2D" parent="."]
-
-
-[node name="Exits" type="Node2D" parent="."]
-
-
-[node name="Background" type="ColorRect" parent="Environment"]
-offset_left = 0
-offset_top = 0
-offset_right = 640
-offset_bottom = 576
+[node name="Background" type="ColorRect" parent="Environment" unique_id=1043586876]
+offset_right = 640.0
+offset_bottom = 576.0
 mouse_filter = 2
 color = Color(0.094118, 0.141176, 0.239216, 1)
 
-[node name="AirportFloor" parent="Environment" instance=ExtResource("R2")]
-position = Vector2(0, 0)
-
-[node name="Wall" type="TextureRect" parent="Environment"]
-offset_left = 0
-offset_top = 32
-offset_right = 128
-offset_bottom = 160
+[node name="Wall" type="TextureRect" parent="Environment" unique_id=787110203]
+offset_top = 32.0
+offset_right = 128.0
+offset_bottom = 160.0
 mouse_filter = 2
 texture = SubResource("Atlas1")
 expand_mode = 1
 
-[node name="Trim" type="TextureRect" parent="Environment"]
-offset_left = 0
-offset_top = 0
-offset_right = 128
-offset_bottom = 32
+[node name="Trim" type="TextureRect" parent="Environment" unique_id=266803866]
+offset_right = 128.0
+offset_bottom = 32.0
 mouse_filter = 2
 texture = SubResource("Atlas2")
 expand_mode = 1
 
-[node name="Wall_2" type="TextureRect" parent="Environment"]
-offset_left = 128
-offset_top = 32
-offset_right = 256
-offset_bottom = 160
+[node name="Wall_2" type="TextureRect" parent="Environment" unique_id=1586208997]
+offset_left = 128.0
+offset_top = 32.0
+offset_right = 256.0
+offset_bottom = 160.0
 mouse_filter = 2
 texture = SubResource("Atlas3")
 expand_mode = 1
 
-[node name="Trim_2" type="TextureRect" parent="Environment"]
-offset_left = 128
-offset_top = 0
-offset_right = 256
-offset_bottom = 32
+[node name="Trim_2" type="TextureRect" parent="Environment" unique_id=1100818065]
+offset_left = 128.0
+offset_right = 256.0
+offset_bottom = 32.0
 mouse_filter = 2
 texture = SubResource("Atlas4")
 expand_mode = 1
 
-[node name="Wall_3" type="TextureRect" parent="Environment"]
-offset_left = 256
-offset_top = 32
-offset_right = 384
-offset_bottom = 160
+[node name="Wall_3" type="TextureRect" parent="Environment" unique_id=1111009113]
+offset_left = 256.0
+offset_top = 32.0
+offset_right = 384.0
+offset_bottom = 160.0
 mouse_filter = 2
 texture = SubResource("Atlas5")
 expand_mode = 1
 
-[node name="Trim_3" type="TextureRect" parent="Environment"]
-offset_left = 256
-offset_top = 0
-offset_right = 384
-offset_bottom = 32
+[node name="Trim_3" type="TextureRect" parent="Environment" unique_id=1140280608]
+offset_left = 256.0
+offset_right = 384.0
+offset_bottom = 32.0
 mouse_filter = 2
 texture = SubResource("Atlas6")
 expand_mode = 1
 
-[node name="Wall_4" type="TextureRect" parent="Environment"]
-offset_left = 384
-offset_top = 32
-offset_right = 512
-offset_bottom = 160
+[node name="Wall_4" type="TextureRect" parent="Environment" unique_id=1158812878]
+offset_left = 384.0
+offset_top = 32.0
+offset_right = 512.0
+offset_bottom = 160.0
 mouse_filter = 2
 texture = SubResource("Atlas7")
 expand_mode = 1
 
-[node name="Trim_4" type="TextureRect" parent="Environment"]
-offset_left = 384
-offset_top = 0
-offset_right = 512
-offset_bottom = 32
+[node name="Trim_4" type="TextureRect" parent="Environment" unique_id=1512775345]
+offset_left = 384.0
+offset_right = 512.0
+offset_bottom = 32.0
 mouse_filter = 2
 texture = SubResource("Atlas8")
 expand_mode = 1
 
-[node name="Wall_5" type="TextureRect" parent="Environment"]
-offset_left = 512
-offset_top = 32
-offset_right = 640
-offset_bottom = 160
+[node name="Wall_5" type="TextureRect" parent="Environment" unique_id=328311608]
+offset_left = 512.0
+offset_top = 32.0
+offset_right = 640.0
+offset_bottom = 160.0
 mouse_filter = 2
 texture = SubResource("Atlas9")
 expand_mode = 1
 
-[node name="Trim_5" type="TextureRect" parent="Environment"]
-offset_left = 512
-offset_top = 0
-offset_right = 640
-offset_bottom = 32
+[node name="Trim_5" type="TextureRect" parent="Environment" unique_id=43864062]
+offset_left = 512.0
+offset_right = 640.0
+offset_bottom = 32.0
 mouse_filter = 2
 texture = SubResource("Atlas10")
 expand_mode = 1
 
-[node name="Door" type="TextureRect" parent="Environment"]
-offset_left = 0
-offset_top = 32
-offset_right = 128
-offset_bottom = 160
+[node name="Immigration" type="Node2D" parent="Environment" unique_id=955919748]
+position = Vector2(14, 42)
+
+[node name="Door" type="TextureRect" parent="Environment/Immigration" unique_id=731764683]
+offset_left = 58.0
+offset_top = -10.0
+offset_right = 186.0
+offset_bottom = 118.0
 mouse_filter = 2
 texture = SubResource("Atlas11")
 expand_mode = 1
 
-[node name="Immigration" type="Node2D" parent="Environment"]
-position = Vector2(14, 42)
-
-[node name="Background" type="ColorRect" parent="Environment/Immigration"]
-offset_right = 81
-offset_bottom = 19
+[node name="Background" type="ColorRect" parent="Environment/Immigration/Door" unique_id=21666681]
+z_index = 1
+layout_mode = 0
+offset_left = 24.0
+offset_top = 8.0
+offset_right = 105.0
+offset_bottom = 27.0
 mouse_filter = 2
 color = Color(0.094118, 0.141176, 0.239216, 1)
 
-[node name="Highlight" type="ColorRect" parent="Environment/Immigration"]
-offset_right = 81
-offset_bottom = 1
-mouse_filter = 2
-color = Color(0.454902, 0.521569, 0.607843, 1)
-
-[node name="Text" type="Label" parent="Environment/Immigration"]
-offset_left = 9
-offset_top = 1
-mouse_filter = 2
+[node name="Text" type="Label" parent="Environment/Immigration/Door/Background" unique_id=1189792440]
+layout_mode = 0
+offset_left = 8.0
+offset_right = 73.0
+offset_bottom = 15.0
+theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
-theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 text = "IMMIGRATION"
 
-[node name="Floor" type="TextureRect" parent="Environment"]
-offset_left = 0
-offset_top = 352
-offset_right = 32
-offset_bottom = 384
+[node name="Floor" type="TextureRect" parent="Environment" unique_id=77682647]
+offset_top = 352.0
+offset_right = 32.0
+offset_bottom = 384.0
 mouse_filter = 2
 texture = SubResource("Atlas12")
 expand_mode = 1
 
-[node name="Floor_2" type="TextureRect" parent="Environment"]
-offset_left = 0
-offset_top = 384
-offset_right = 32
-offset_bottom = 416
+[node name="Floor_2" type="TextureRect" parent="Environment" unique_id=1310537290]
+offset_top = 384.0
+offset_right = 32.0
+offset_bottom = 416.0
 mouse_filter = 2
 texture = SubResource("Atlas13")
 expand_mode = 1
 
-[node name="Floor_3" type="TextureRect" parent="Environment"]
-offset_left = 0
-offset_top = 416
-offset_right = 32
-offset_bottom = 448
+[node name="Floor_3" type="TextureRect" parent="Environment" unique_id=1201535548]
+offset_top = 416.0
+offset_right = 32.0
+offset_bottom = 448.0
 mouse_filter = 2
 texture = SubResource("Atlas14")
 expand_mode = 1
 
-[node name="Floor_4" type="TextureRect" parent="Environment"]
-offset_left = 0
-offset_top = 448
-offset_right = 32
-offset_bottom = 480
+[node name="Floor_4" type="TextureRect" parent="Environment" unique_id=635645641]
+offset_top = 448.0
+offset_right = 32.0
+offset_bottom = 480.0
 mouse_filter = 2
 texture = SubResource("Atlas15")
 expand_mode = 1
 
-[node name="Floor_5" type="TextureRect" parent="Environment"]
-offset_left = 0
-offset_top = 480
-offset_right = 32
-offset_bottom = 512
+[node name="Floor_5" type="TextureRect" parent="Environment" unique_id=1605147144]
+offset_top = 480.0
+offset_right = 32.0
+offset_bottom = 512.0
 mouse_filter = 2
 texture = SubResource("Atlas16")
 expand_mode = 1
 
-[node name="Floor_6" type="TextureRect" parent="Environment"]
-offset_left = 0
-offset_top = 512
-offset_right = 32
-offset_bottom = 544
+[node name="Floor_6" type="TextureRect" parent="Environment" unique_id=631550274]
+offset_top = 512.0
+offset_right = 32.0
+offset_bottom = 544.0
 mouse_filter = 2
 texture = SubResource("Atlas17")
 expand_mode = 1
 
-[node name="Floor_7" type="TextureRect" parent="Environment"]
-offset_left = 0
-offset_top = 544
-offset_right = 32
-offset_bottom = 576
+[node name="Floor_7" type="TextureRect" parent="Environment" unique_id=1551345644]
+offset_top = 544.0
+offset_right = 32.0
+offset_bottom = 576.0
 mouse_filter = 2
 texture = SubResource("Atlas18")
 expand_mode = 1
 
-[node name="Floor_8" type="TextureRect" parent="Environment"]
-offset_left = 32
-offset_top = 352
-offset_right = 64
-offset_bottom = 384
+[node name="Floor_8" type="TextureRect" parent="Environment" unique_id=1096611658]
+offset_left = 32.0
+offset_top = 352.0
+offset_right = 64.0
+offset_bottom = 384.0
 mouse_filter = 2
 texture = SubResource("Atlas19")
 expand_mode = 1
 
-[node name="Floor_9" type="TextureRect" parent="Environment"]
-offset_left = 32
-offset_top = 384
-offset_right = 64
-offset_bottom = 416
+[node name="Floor_9" type="TextureRect" parent="Environment" unique_id=2060509926]
+offset_left = 32.0
+offset_top = 384.0
+offset_right = 64.0
+offset_bottom = 416.0
 mouse_filter = 2
 texture = SubResource("Atlas20")
 expand_mode = 1
 
-[node name="Floor_10" type="TextureRect" parent="Environment"]
-offset_left = 32
-offset_top = 416
-offset_right = 64
-offset_bottom = 448
+[node name="Floor_10" type="TextureRect" parent="Environment" unique_id=1775259005]
+offset_left = 32.0
+offset_top = 416.0
+offset_right = 64.0
+offset_bottom = 448.0
 mouse_filter = 2
 texture = SubResource("Atlas21")
 expand_mode = 1
 
-[node name="Floor_11" type="TextureRect" parent="Environment"]
-offset_left = 32
-offset_top = 448
-offset_right = 64
-offset_bottom = 480
+[node name="Floor_11" type="TextureRect" parent="Environment" unique_id=2066462901]
+offset_left = 32.0
+offset_top = 448.0
+offset_right = 64.0
+offset_bottom = 480.0
 mouse_filter = 2
 texture = SubResource("Atlas22")
 expand_mode = 1
 
-[node name="Floor_12" type="TextureRect" parent="Environment"]
-offset_left = 32
-offset_top = 480
-offset_right = 64
-offset_bottom = 512
+[node name="Floor_12" type="TextureRect" parent="Environment" unique_id=177975670]
+offset_left = 32.0
+offset_top = 480.0
+offset_right = 64.0
+offset_bottom = 512.0
 mouse_filter = 2
 texture = SubResource("Atlas23")
 expand_mode = 1
 
-[node name="Floor_13" type="TextureRect" parent="Environment"]
-offset_left = 32
-offset_top = 512
-offset_right = 64
-offset_bottom = 544
+[node name="Floor_13" type="TextureRect" parent="Environment" unique_id=1391184650]
+offset_left = 32.0
+offset_top = 512.0
+offset_right = 64.0
+offset_bottom = 544.0
 mouse_filter = 2
 texture = SubResource("Atlas24")
 expand_mode = 1
 
-[node name="Floor_14" type="TextureRect" parent="Environment"]
-offset_left = 32
-offset_top = 544
-offset_right = 64
-offset_bottom = 576
+[node name="Floor_14" type="TextureRect" parent="Environment" unique_id=2023843781]
+offset_left = 32.0
+offset_top = 544.0
+offset_right = 64.0
+offset_bottom = 576.0
 mouse_filter = 2
 texture = SubResource("Atlas25")
 expand_mode = 1
 
-[node name="Floor_15" type="TextureRect" parent="Environment"]
-offset_left = 64
-offset_top = 352
-offset_right = 96
-offset_bottom = 384
+[node name="Floor_15" type="TextureRect" parent="Environment" unique_id=547839317]
+offset_left = 64.0
+offset_top = 352.0
+offset_right = 96.0
+offset_bottom = 384.0
 mouse_filter = 2
 texture = SubResource("Atlas26")
 expand_mode = 1
 
-[node name="Floor_16" type="TextureRect" parent="Environment"]
-offset_left = 64
-offset_top = 384
-offset_right = 96
-offset_bottom = 416
+[node name="Floor_16" type="TextureRect" parent="Environment" unique_id=1400553599]
+offset_left = 64.0
+offset_top = 384.0
+offset_right = 96.0
+offset_bottom = 416.0
 mouse_filter = 2
 texture = SubResource("Atlas27")
 expand_mode = 1
 
-[node name="Floor_17" type="TextureRect" parent="Environment"]
-offset_left = 64
-offset_top = 416
-offset_right = 96
-offset_bottom = 448
+[node name="Floor_17" type="TextureRect" parent="Environment" unique_id=1744124441]
+offset_left = 64.0
+offset_top = 416.0
+offset_right = 96.0
+offset_bottom = 448.0
 mouse_filter = 2
 texture = SubResource("Atlas28")
 expand_mode = 1
 
-[node name="Floor_18" type="TextureRect" parent="Environment"]
-offset_left = 64
-offset_top = 448
-offset_right = 96
-offset_bottom = 480
+[node name="Floor_18" type="TextureRect" parent="Environment" unique_id=1013945988]
+offset_left = 64.0
+offset_top = 448.0
+offset_right = 96.0
+offset_bottom = 480.0
 mouse_filter = 2
 texture = SubResource("Atlas29")
 expand_mode = 1
 
-[node name="Floor_19" type="TextureRect" parent="Environment"]
-offset_left = 64
-offset_top = 480
-offset_right = 96
-offset_bottom = 512
+[node name="Floor_19" type="TextureRect" parent="Environment" unique_id=431951480]
+offset_left = 64.0
+offset_top = 480.0
+offset_right = 96.0
+offset_bottom = 512.0
 mouse_filter = 2
 texture = SubResource("Atlas30")
 expand_mode = 1
 
-[node name="Floor_20" type="TextureRect" parent="Environment"]
-offset_left = 64
-offset_top = 512
-offset_right = 96
-offset_bottom = 544
+[node name="Floor_20" type="TextureRect" parent="Environment" unique_id=689237008]
+offset_left = 64.0
+offset_top = 512.0
+offset_right = 96.0
+offset_bottom = 544.0
 mouse_filter = 2
 texture = SubResource("Atlas31")
 expand_mode = 1
 
-[node name="Floor_21" type="TextureRect" parent="Environment"]
-offset_left = 64
-offset_top = 544
-offset_right = 96
-offset_bottom = 576
+[node name="Floor_21" type="TextureRect" parent="Environment" unique_id=1266069699]
+offset_left = 64.0
+offset_top = 544.0
+offset_right = 96.0
+offset_bottom = 576.0
 mouse_filter = 2
 texture = SubResource("Atlas32")
 expand_mode = 1
 
-[node name="Floor_22" type="TextureRect" parent="Environment"]
-offset_left = 96
-offset_top = 352
-offset_right = 128
-offset_bottom = 384
+[node name="Floor_22" type="TextureRect" parent="Environment" unique_id=431049734]
+offset_left = 96.0
+offset_top = 352.0
+offset_right = 128.0
+offset_bottom = 384.0
 mouse_filter = 2
 texture = SubResource("Atlas33")
 expand_mode = 1
 
-[node name="Floor_23" type="TextureRect" parent="Environment"]
-offset_left = 96
-offset_top = 384
-offset_right = 128
-offset_bottom = 416
+[node name="Floor_23" type="TextureRect" parent="Environment" unique_id=1914713267]
+offset_left = 96.0
+offset_top = 384.0
+offset_right = 128.0
+offset_bottom = 416.0
 mouse_filter = 2
 texture = SubResource("Atlas34")
 expand_mode = 1
 
-[node name="Floor_24" type="TextureRect" parent="Environment"]
-offset_left = 96
-offset_top = 416
-offset_right = 128
-offset_bottom = 448
+[node name="Floor_24" type="TextureRect" parent="Environment" unique_id=1412206595]
+offset_left = 96.0
+offset_top = 416.0
+offset_right = 128.0
+offset_bottom = 448.0
 mouse_filter = 2
 texture = SubResource("Atlas35")
 expand_mode = 1
 
-[node name="Floor_25" type="TextureRect" parent="Environment"]
-offset_left = 96
-offset_top = 448
-offset_right = 128
-offset_bottom = 480
+[node name="Floor_25" type="TextureRect" parent="Environment" unique_id=1710284013]
+offset_left = 96.0
+offset_top = 448.0
+offset_right = 128.0
+offset_bottom = 480.0
 mouse_filter = 2
 texture = SubResource("Atlas36")
 expand_mode = 1
 
-[node name="Floor_26" type="TextureRect" parent="Environment"]
-offset_left = 96
-offset_top = 480
-offset_right = 128
-offset_bottom = 512
+[node name="Floor_26" type="TextureRect" parent="Environment" unique_id=1635423676]
+offset_left = 96.0
+offset_top = 480.0
+offset_right = 128.0
+offset_bottom = 512.0
 mouse_filter = 2
 texture = SubResource("Atlas37")
 expand_mode = 1
 
-[node name="Floor_27" type="TextureRect" parent="Environment"]
-offset_left = 96
-offset_top = 512
-offset_right = 128
-offset_bottom = 544
+[node name="Floor_27" type="TextureRect" parent="Environment" unique_id=1583192118]
+offset_left = 96.0
+offset_top = 512.0
+offset_right = 128.0
+offset_bottom = 544.0
 mouse_filter = 2
 texture = SubResource("Atlas38")
 expand_mode = 1
 
-[node name="Floor_28" type="TextureRect" parent="Environment"]
-offset_left = 96
-offset_top = 544
-offset_right = 128
-offset_bottom = 576
+[node name="Floor_28" type="TextureRect" parent="Environment" unique_id=331730719]
+offset_left = 96.0
+offset_top = 544.0
+offset_right = 128.0
+offset_bottom = 576.0
 mouse_filter = 2
 texture = SubResource("Atlas39")
 expand_mode = 1
 
-[node name="Floor_29" type="TextureRect" parent="Environment"]
-offset_left = 128
-offset_top = 352
-offset_right = 160
-offset_bottom = 384
+[node name="Floor_29" type="TextureRect" parent="Environment" unique_id=1322495798]
+offset_left = 128.0
+offset_top = 352.0
+offset_right = 160.0
+offset_bottom = 384.0
 mouse_filter = 2
 texture = SubResource("Atlas40")
 expand_mode = 1
 
-[node name="Floor_30" type="TextureRect" parent="Environment"]
-offset_left = 128
-offset_top = 384
-offset_right = 160
-offset_bottom = 416
+[node name="Floor_30" type="TextureRect" parent="Environment" unique_id=57040524]
+offset_left = 128.0
+offset_top = 384.0
+offset_right = 160.0
+offset_bottom = 416.0
 mouse_filter = 2
 texture = SubResource("Atlas41")
 expand_mode = 1
 
-[node name="Floor_31" type="TextureRect" parent="Environment"]
-offset_left = 128
-offset_top = 416
-offset_right = 160
-offset_bottom = 448
+[node name="Floor_31" type="TextureRect" parent="Environment" unique_id=579025571]
+offset_left = 128.0
+offset_top = 416.0
+offset_right = 160.0
+offset_bottom = 448.0
 mouse_filter = 2
 texture = SubResource("Atlas42")
 expand_mode = 1
 
-[node name="Floor_32" type="TextureRect" parent="Environment"]
-offset_left = 128
-offset_top = 448
-offset_right = 160
-offset_bottom = 480
+[node name="Floor_32" type="TextureRect" parent="Environment" unique_id=593317703]
+offset_left = 128.0
+offset_top = 448.0
+offset_right = 160.0
+offset_bottom = 480.0
 mouse_filter = 2
 texture = SubResource("Atlas43")
 expand_mode = 1
 
-[node name="Floor_33" type="TextureRect" parent="Environment"]
-offset_left = 128
-offset_top = 480
-offset_right = 160
-offset_bottom = 512
+[node name="Floor_33" type="TextureRect" parent="Environment" unique_id=391848311]
+offset_left = 128.0
+offset_top = 480.0
+offset_right = 160.0
+offset_bottom = 512.0
 mouse_filter = 2
 texture = SubResource("Atlas44")
 expand_mode = 1
 
-[node name="Floor_34" type="TextureRect" parent="Environment"]
-offset_left = 128
-offset_top = 512
-offset_right = 160
-offset_bottom = 544
+[node name="Floor_34" type="TextureRect" parent="Environment" unique_id=1446237773]
+offset_left = 128.0
+offset_top = 512.0
+offset_right = 160.0
+offset_bottom = 544.0
 mouse_filter = 2
 texture = SubResource("Atlas45")
 expand_mode = 1
 
-[node name="Floor_35" type="TextureRect" parent="Environment"]
-offset_left = 128
-offset_top = 544
-offset_right = 160
-offset_bottom = 576
+[node name="Floor_35" type="TextureRect" parent="Environment" unique_id=320217592]
+offset_left = 128.0
+offset_top = 544.0
+offset_right = 160.0
+offset_bottom = 576.0
 mouse_filter = 2
 texture = SubResource("Atlas46")
 expand_mode = 1
 
-[node name="Floor_36" type="TextureRect" parent="Environment"]
-offset_left = 160
-offset_top = 352
-offset_right = 192
-offset_bottom = 384
+[node name="Floor_36" type="TextureRect" parent="Environment" unique_id=1861243449]
+offset_left = 160.0
+offset_top = 352.0
+offset_right = 192.0
+offset_bottom = 384.0
 mouse_filter = 2
 texture = SubResource("Atlas47")
 expand_mode = 1
 
-[node name="Floor_37" type="TextureRect" parent="Environment"]
-offset_left = 160
-offset_top = 384
-offset_right = 192
-offset_bottom = 416
+[node name="Floor_37" type="TextureRect" parent="Environment" unique_id=1693342676]
+offset_left = 160.0
+offset_top = 384.0
+offset_right = 192.0
+offset_bottom = 416.0
 mouse_filter = 2
 texture = SubResource("Atlas48")
 expand_mode = 1
 
-[node name="Floor_38" type="TextureRect" parent="Environment"]
-offset_left = 160
-offset_top = 416
-offset_right = 192
-offset_bottom = 448
+[node name="Floor_38" type="TextureRect" parent="Environment" unique_id=1989393976]
+offset_left = 160.0
+offset_top = 416.0
+offset_right = 192.0
+offset_bottom = 448.0
 mouse_filter = 2
 texture = SubResource("Atlas49")
 expand_mode = 1
 
-[node name="Floor_39" type="TextureRect" parent="Environment"]
-offset_left = 160
-offset_top = 448
-offset_right = 192
-offset_bottom = 480
+[node name="Floor_39" type="TextureRect" parent="Environment" unique_id=1569705324]
+offset_left = 160.0
+offset_top = 448.0
+offset_right = 192.0
+offset_bottom = 480.0
 mouse_filter = 2
 texture = SubResource("Atlas50")
 expand_mode = 1
 
-[node name="Floor_40" type="TextureRect" parent="Environment"]
-offset_left = 160
-offset_top = 480
-offset_right = 192
-offset_bottom = 512
+[node name="Floor_40" type="TextureRect" parent="Environment" unique_id=637122426]
+offset_left = 160.0
+offset_top = 480.0
+offset_right = 192.0
+offset_bottom = 512.0
 mouse_filter = 2
 texture = SubResource("Atlas51")
 expand_mode = 1
 
-[node name="Floor_41" type="TextureRect" parent="Environment"]
-offset_left = 160
-offset_top = 512
-offset_right = 192
-offset_bottom = 544
+[node name="Floor_41" type="TextureRect" parent="Environment" unique_id=501210631]
+offset_left = 160.0
+offset_top = 512.0
+offset_right = 192.0
+offset_bottom = 544.0
 mouse_filter = 2
 texture = SubResource("Atlas52")
 expand_mode = 1
 
-[node name="Floor_42" type="TextureRect" parent="Environment"]
-offset_left = 160
-offset_top = 544
-offset_right = 192
-offset_bottom = 576
+[node name="Floor_42" type="TextureRect" parent="Environment" unique_id=2050777377]
+offset_left = 160.0
+offset_top = 544.0
+offset_right = 192.0
+offset_bottom = 576.0
 mouse_filter = 2
 texture = SubResource("Atlas53")
 expand_mode = 1
 
-[node name="Floor_43" type="TextureRect" parent="Environment"]
-offset_left = 192
-offset_top = 352
-offset_right = 224
-offset_bottom = 384
+[node name="Floor_43" type="TextureRect" parent="Environment" unique_id=1335822157]
+offset_left = 192.0
+offset_top = 352.0
+offset_right = 224.0
+offset_bottom = 384.0
 mouse_filter = 2
 texture = SubResource("Atlas54")
 expand_mode = 1
 
-[node name="Floor_44" type="TextureRect" parent="Environment"]
-offset_left = 192
-offset_top = 384
-offset_right = 224
-offset_bottom = 416
+[node name="Floor_44" type="TextureRect" parent="Environment" unique_id=1998845140]
+offset_left = 192.0
+offset_top = 384.0
+offset_right = 224.0
+offset_bottom = 416.0
 mouse_filter = 2
 texture = SubResource("Atlas55")
 expand_mode = 1
 
-[node name="Floor_45" type="TextureRect" parent="Environment"]
-offset_left = 192
-offset_top = 416
-offset_right = 224
-offset_bottom = 448
+[node name="Floor_45" type="TextureRect" parent="Environment" unique_id=1086261099]
+offset_left = 192.0
+offset_top = 416.0
+offset_right = 224.0
+offset_bottom = 448.0
 mouse_filter = 2
 texture = SubResource("Atlas56")
 expand_mode = 1
 
-[node name="Floor_46" type="TextureRect" parent="Environment"]
-offset_left = 192
-offset_top = 448
-offset_right = 224
-offset_bottom = 480
+[node name="Floor_46" type="TextureRect" parent="Environment" unique_id=1625117161]
+offset_left = 192.0
+offset_top = 448.0
+offset_right = 224.0
+offset_bottom = 480.0
 mouse_filter = 2
 texture = SubResource("Atlas57")
 expand_mode = 1
 
-[node name="Floor_47" type="TextureRect" parent="Environment"]
-offset_left = 192
-offset_top = 480
-offset_right = 224
-offset_bottom = 512
+[node name="Floor_47" type="TextureRect" parent="Environment" unique_id=1836014940]
+offset_left = 192.0
+offset_top = 480.0
+offset_right = 224.0
+offset_bottom = 512.0
 mouse_filter = 2
 texture = SubResource("Atlas58")
 expand_mode = 1
 
-[node name="Floor_48" type="TextureRect" parent="Environment"]
-offset_left = 192
-offset_top = 512
-offset_right = 224
-offset_bottom = 544
+[node name="Floor_48" type="TextureRect" parent="Environment" unique_id=160411553]
+offset_left = 192.0
+offset_top = 512.0
+offset_right = 224.0
+offset_bottom = 544.0
 mouse_filter = 2
 texture = SubResource("Atlas59")
 expand_mode = 1
 
-[node name="Floor_49" type="TextureRect" parent="Environment"]
-offset_left = 192
-offset_top = 544
-offset_right = 224
-offset_bottom = 576
+[node name="Floor_49" type="TextureRect" parent="Environment" unique_id=1446530825]
+offset_left = 192.0
+offset_top = 544.0
+offset_right = 224.0
+offset_bottom = 576.0
 mouse_filter = 2
 texture = SubResource("Atlas60")
 expand_mode = 1
 
-[node name="Floor_50" type="TextureRect" parent="Environment"]
-offset_left = 224
-offset_top = 352
-offset_right = 256
-offset_bottom = 384
+[node name="Floor_50" type="TextureRect" parent="Environment" unique_id=534174372]
+offset_left = 224.0
+offset_top = 352.0
+offset_right = 256.0
+offset_bottom = 384.0
 mouse_filter = 2
 texture = SubResource("Atlas61")
 expand_mode = 1
 
-[node name="Floor_51" type="TextureRect" parent="Environment"]
-offset_left = 224
-offset_top = 384
-offset_right = 256
-offset_bottom = 416
+[node name="Floor_51" type="TextureRect" parent="Environment" unique_id=432214360]
+offset_left = 224.0
+offset_top = 384.0
+offset_right = 256.0
+offset_bottom = 416.0
 mouse_filter = 2
 texture = SubResource("Atlas62")
 expand_mode = 1
 
-[node name="Floor_52" type="TextureRect" parent="Environment"]
-offset_left = 224
-offset_top = 416
-offset_right = 256
-offset_bottom = 448
+[node name="Floor_52" type="TextureRect" parent="Environment" unique_id=126003426]
+offset_left = 224.0
+offset_top = 416.0
+offset_right = 256.0
+offset_bottom = 448.0
 mouse_filter = 2
 texture = SubResource("Atlas63")
 expand_mode = 1
 
-[node name="Floor_53" type="TextureRect" parent="Environment"]
-offset_left = 224
-offset_top = 448
-offset_right = 256
-offset_bottom = 480
+[node name="Floor_53" type="TextureRect" parent="Environment" unique_id=1841084759]
+offset_left = 224.0
+offset_top = 448.0
+offset_right = 256.0
+offset_bottom = 480.0
 mouse_filter = 2
 texture = SubResource("Atlas64")
 expand_mode = 1
 
-[node name="Floor_54" type="TextureRect" parent="Environment"]
-offset_left = 224
-offset_top = 480
-offset_right = 256
-offset_bottom = 512
+[node name="Floor_54" type="TextureRect" parent="Environment" unique_id=1698886338]
+offset_left = 224.0
+offset_top = 480.0
+offset_right = 256.0
+offset_bottom = 512.0
 mouse_filter = 2
 texture = SubResource("Atlas65")
 expand_mode = 1
 
-[node name="Floor_55" type="TextureRect" parent="Environment"]
-offset_left = 224
-offset_top = 512
-offset_right = 256
-offset_bottom = 544
+[node name="Floor_55" type="TextureRect" parent="Environment" unique_id=869342887]
+offset_left = 224.0
+offset_top = 512.0
+offset_right = 256.0
+offset_bottom = 544.0
 mouse_filter = 2
 texture = SubResource("Atlas66")
 expand_mode = 1
 
-[node name="Floor_56" type="TextureRect" parent="Environment"]
-offset_left = 224
-offset_top = 544
-offset_right = 256
-offset_bottom = 576
+[node name="Floor_56" type="TextureRect" parent="Environment" unique_id=1636419394]
+offset_left = 224.0
+offset_top = 544.0
+offset_right = 256.0
+offset_bottom = 576.0
 mouse_filter = 2
 texture = SubResource("Atlas67")
 expand_mode = 1
 
-[node name="Floor_57" type="TextureRect" parent="Environment"]
-offset_left = 256
-offset_top = 352
-offset_right = 288
-offset_bottom = 384
+[node name="Floor_57" type="TextureRect" parent="Environment" unique_id=1473794090]
+offset_left = 256.0
+offset_top = 352.0
+offset_right = 288.0
+offset_bottom = 384.0
 mouse_filter = 2
 texture = SubResource("Atlas68")
 expand_mode = 1
 
-[node name="Floor_58" type="TextureRect" parent="Environment"]
-offset_left = 256
-offset_top = 384
-offset_right = 288
-offset_bottom = 416
+[node name="Floor_58" type="TextureRect" parent="Environment" unique_id=2021678352]
+offset_left = 256.0
+offset_top = 384.0
+offset_right = 288.0
+offset_bottom = 416.0
 mouse_filter = 2
 texture = SubResource("Atlas69")
 expand_mode = 1
 
-[node name="Floor_59" type="TextureRect" parent="Environment"]
-offset_left = 256
-offset_top = 416
-offset_right = 288
-offset_bottom = 448
+[node name="Floor_59" type="TextureRect" parent="Environment" unique_id=1286362217]
+offset_left = 256.0
+offset_top = 416.0
+offset_right = 288.0
+offset_bottom = 448.0
 mouse_filter = 2
 texture = SubResource("Atlas70")
 expand_mode = 1
 
-[node name="Floor_60" type="TextureRect" parent="Environment"]
-offset_left = 256
-offset_top = 448
-offset_right = 288
-offset_bottom = 480
+[node name="Floor_60" type="TextureRect" parent="Environment" unique_id=1644459248]
+offset_left = 256.0
+offset_top = 448.0
+offset_right = 288.0
+offset_bottom = 480.0
 mouse_filter = 2
 texture = SubResource("Atlas71")
 expand_mode = 1
 
-[node name="Floor_61" type="TextureRect" parent="Environment"]
-offset_left = 256
-offset_top = 480
-offset_right = 288
-offset_bottom = 512
+[node name="Floor_61" type="TextureRect" parent="Environment" unique_id=1533415778]
+offset_left = 256.0
+offset_top = 480.0
+offset_right = 288.0
+offset_bottom = 512.0
 mouse_filter = 2
 texture = SubResource("Atlas72")
 expand_mode = 1
 
-[node name="Floor_62" type="TextureRect" parent="Environment"]
-offset_left = 256
-offset_top = 512
-offset_right = 288
-offset_bottom = 544
+[node name="Floor_62" type="TextureRect" parent="Environment" unique_id=172264133]
+offset_left = 256.0
+offset_top = 512.0
+offset_right = 288.0
+offset_bottom = 544.0
 mouse_filter = 2
 texture = SubResource("Atlas73")
 expand_mode = 1
 
-[node name="Floor_63" type="TextureRect" parent="Environment"]
-offset_left = 256
-offset_top = 544
-offset_right = 288
-offset_bottom = 576
+[node name="Floor_63" type="TextureRect" parent="Environment" unique_id=1882185894]
+offset_left = 256.0
+offset_top = 544.0
+offset_right = 288.0
+offset_bottom = 576.0
 mouse_filter = 2
 texture = SubResource("Atlas74")
 expand_mode = 1
 
-[node name="Floor_64" type="TextureRect" parent="Environment"]
-offset_left = 288
-offset_top = 352
-offset_right = 320
-offset_bottom = 384
+[node name="Floor_64" type="TextureRect" parent="Environment" unique_id=1550368110]
+offset_left = 288.0
+offset_top = 352.0
+offset_right = 320.0
+offset_bottom = 384.0
 mouse_filter = 2
 texture = SubResource("Atlas75")
 expand_mode = 1
 
-[node name="Floor_65" type="TextureRect" parent="Environment"]
-offset_left = 288
-offset_top = 384
-offset_right = 320
-offset_bottom = 416
+[node name="Floor_65" type="TextureRect" parent="Environment" unique_id=2080073512]
+offset_left = 288.0
+offset_top = 384.0
+offset_right = 320.0
+offset_bottom = 416.0
 mouse_filter = 2
 texture = SubResource("Atlas76")
 expand_mode = 1
 
-[node name="Floor_66" type="TextureRect" parent="Environment"]
-offset_left = 288
-offset_top = 416
-offset_right = 320
-offset_bottom = 448
+[node name="Floor_66" type="TextureRect" parent="Environment" unique_id=73940649]
+offset_left = 288.0
+offset_top = 416.0
+offset_right = 320.0
+offset_bottom = 448.0
 mouse_filter = 2
 texture = SubResource("Atlas77")
 expand_mode = 1
 
-[node name="Floor_67" type="TextureRect" parent="Environment"]
-offset_left = 288
-offset_top = 448
-offset_right = 320
-offset_bottom = 480
+[node name="Floor_67" type="TextureRect" parent="Environment" unique_id=1122748959]
+offset_left = 288.0
+offset_top = 448.0
+offset_right = 320.0
+offset_bottom = 480.0
 mouse_filter = 2
 texture = SubResource("Atlas78")
 expand_mode = 1
 
-[node name="Floor_68" type="TextureRect" parent="Environment"]
-offset_left = 288
-offset_top = 480
-offset_right = 320
-offset_bottom = 512
+[node name="Floor_68" type="TextureRect" parent="Environment" unique_id=98421671]
+offset_left = 288.0
+offset_top = 480.0
+offset_right = 320.0
+offset_bottom = 512.0
 mouse_filter = 2
 texture = SubResource("Atlas79")
 expand_mode = 1
 
-[node name="Floor_69" type="TextureRect" parent="Environment"]
-offset_left = 288
-offset_top = 512
-offset_right = 320
-offset_bottom = 544
+[node name="Floor_69" type="TextureRect" parent="Environment" unique_id=367725536]
+offset_left = 288.0
+offset_top = 512.0
+offset_right = 320.0
+offset_bottom = 544.0
 mouse_filter = 2
 texture = SubResource("Atlas80")
 expand_mode = 1
 
-[node name="Floor_70" type="TextureRect" parent="Environment"]
-offset_left = 288
-offset_top = 544
-offset_right = 320
-offset_bottom = 576
+[node name="Floor_70" type="TextureRect" parent="Environment" unique_id=1614284012]
+offset_left = 288.0
+offset_top = 544.0
+offset_right = 320.0
+offset_bottom = 576.0
 mouse_filter = 2
 texture = SubResource("Atlas81")
 expand_mode = 1
 
-[node name="Floor_71" type="TextureRect" parent="Environment"]
-offset_left = 320
-offset_top = 352
-offset_right = 352
-offset_bottom = 384
+[node name="Floor_71" type="TextureRect" parent="Environment" unique_id=1464349174]
+offset_left = 320.0
+offset_top = 352.0
+offset_right = 352.0
+offset_bottom = 384.0
 mouse_filter = 2
 texture = SubResource("Atlas82")
 expand_mode = 1
 
-[node name="Floor_72" type="TextureRect" parent="Environment"]
-offset_left = 320
-offset_top = 384
-offset_right = 352
-offset_bottom = 416
+[node name="Floor_72" type="TextureRect" parent="Environment" unique_id=616651388]
+offset_left = 320.0
+offset_top = 384.0
+offset_right = 352.0
+offset_bottom = 416.0
 mouse_filter = 2
 texture = SubResource("Atlas83")
 expand_mode = 1
 
-[node name="Floor_73" type="TextureRect" parent="Environment"]
-offset_left = 320
-offset_top = 416
-offset_right = 352
-offset_bottom = 448
+[node name="Floor_73" type="TextureRect" parent="Environment" unique_id=367631754]
+offset_left = 320.0
+offset_top = 416.0
+offset_right = 352.0
+offset_bottom = 448.0
 mouse_filter = 2
 texture = SubResource("Atlas84")
 expand_mode = 1
 
-[node name="Floor_74" type="TextureRect" parent="Environment"]
-offset_left = 320
-offset_top = 448
-offset_right = 352
-offset_bottom = 480
+[node name="Floor_74" type="TextureRect" parent="Environment" unique_id=1597381237]
+offset_left = 320.0
+offset_top = 448.0
+offset_right = 352.0
+offset_bottom = 480.0
 mouse_filter = 2
 texture = SubResource("Atlas85")
 expand_mode = 1
 
-[node name="Floor_75" type="TextureRect" parent="Environment"]
-offset_left = 320
-offset_top = 480
-offset_right = 352
-offset_bottom = 512
+[node name="Floor_75" type="TextureRect" parent="Environment" unique_id=1804694183]
+offset_left = 320.0
+offset_top = 480.0
+offset_right = 352.0
+offset_bottom = 512.0
 mouse_filter = 2
 texture = SubResource("Atlas86")
 expand_mode = 1
 
-[node name="Floor_76" type="TextureRect" parent="Environment"]
-offset_left = 320
-offset_top = 512
-offset_right = 352
-offset_bottom = 544
+[node name="Floor_76" type="TextureRect" parent="Environment" unique_id=1701736198]
+offset_left = 320.0
+offset_top = 512.0
+offset_right = 352.0
+offset_bottom = 544.0
 mouse_filter = 2
 texture = SubResource("Atlas87")
 expand_mode = 1
 
-[node name="Floor_77" type="TextureRect" parent="Environment"]
-offset_left = 320
-offset_top = 544
-offset_right = 352
-offset_bottom = 576
+[node name="Floor_77" type="TextureRect" parent="Environment" unique_id=1813754718]
+offset_left = 320.0
+offset_top = 544.0
+offset_right = 352.0
+offset_bottom = 576.0
 mouse_filter = 2
 texture = SubResource("Atlas88")
 expand_mode = 1
 
-[node name="Floor_78" type="TextureRect" parent="Environment"]
-offset_left = 352
-offset_top = 352
-offset_right = 384
-offset_bottom = 384
+[node name="Floor_78" type="TextureRect" parent="Environment" unique_id=1328937575]
+offset_left = 352.0
+offset_top = 352.0
+offset_right = 384.0
+offset_bottom = 384.0
 mouse_filter = 2
 texture = SubResource("Atlas89")
 expand_mode = 1
 
-[node name="Floor_79" type="TextureRect" parent="Environment"]
-offset_left = 352
-offset_top = 384
-offset_right = 384
-offset_bottom = 416
+[node name="Floor_79" type="TextureRect" parent="Environment" unique_id=1171433186]
+offset_left = 352.0
+offset_top = 384.0
+offset_right = 384.0
+offset_bottom = 416.0
 mouse_filter = 2
 texture = SubResource("Atlas90")
 expand_mode = 1
 
-[node name="Floor_80" type="TextureRect" parent="Environment"]
-offset_left = 352
-offset_top = 416
-offset_right = 384
-offset_bottom = 448
+[node name="Floor_80" type="TextureRect" parent="Environment" unique_id=1140880055]
+offset_left = 352.0
+offset_top = 416.0
+offset_right = 384.0
+offset_bottom = 448.0
 mouse_filter = 2
 texture = SubResource("Atlas91")
 expand_mode = 1
 
-[node name="Floor_81" type="TextureRect" parent="Environment"]
-offset_left = 352
-offset_top = 448
-offset_right = 384
-offset_bottom = 480
+[node name="Floor_81" type="TextureRect" parent="Environment" unique_id=1219993478]
+offset_left = 352.0
+offset_top = 448.0
+offset_right = 384.0
+offset_bottom = 480.0
 mouse_filter = 2
 texture = SubResource("Atlas92")
 expand_mode = 1
 
-[node name="Floor_82" type="TextureRect" parent="Environment"]
-offset_left = 352
-offset_top = 480
-offset_right = 384
-offset_bottom = 512
+[node name="Floor_82" type="TextureRect" parent="Environment" unique_id=216629297]
+offset_left = 352.0
+offset_top = 480.0
+offset_right = 384.0
+offset_bottom = 512.0
 mouse_filter = 2
 texture = SubResource("Atlas93")
 expand_mode = 1
 
-[node name="Floor_83" type="TextureRect" parent="Environment"]
-offset_left = 352
-offset_top = 512
-offset_right = 384
-offset_bottom = 544
+[node name="Floor_83" type="TextureRect" parent="Environment" unique_id=2056801019]
+offset_left = 352.0
+offset_top = 512.0
+offset_right = 384.0
+offset_bottom = 544.0
 mouse_filter = 2
 texture = SubResource("Atlas94")
 expand_mode = 1
 
-[node name="Floor_84" type="TextureRect" parent="Environment"]
-offset_left = 352
-offset_top = 544
-offset_right = 384
-offset_bottom = 576
+[node name="Floor_84" type="TextureRect" parent="Environment" unique_id=1708029642]
+offset_left = 352.0
+offset_top = 544.0
+offset_right = 384.0
+offset_bottom = 576.0
 mouse_filter = 2
 texture = SubResource("Atlas95")
 expand_mode = 1
 
-[node name="Floor_85" type="TextureRect" parent="Environment"]
-offset_left = 384
-offset_top = 352
-offset_right = 416
-offset_bottom = 384
+[node name="Floor_85" type="TextureRect" parent="Environment" unique_id=745999473]
+offset_left = 384.0
+offset_top = 352.0
+offset_right = 416.0
+offset_bottom = 384.0
 mouse_filter = 2
 texture = SubResource("Atlas96")
 expand_mode = 1
 
-[node name="Floor_86" type="TextureRect" parent="Environment"]
-offset_left = 384
-offset_top = 384
-offset_right = 416
-offset_bottom = 416
+[node name="Floor_86" type="TextureRect" parent="Environment" unique_id=1129185369]
+offset_left = 384.0
+offset_top = 384.0
+offset_right = 416.0
+offset_bottom = 416.0
 mouse_filter = 2
 texture = SubResource("Atlas97")
 expand_mode = 1
 
-[node name="Floor_87" type="TextureRect" parent="Environment"]
-offset_left = 384
-offset_top = 416
-offset_right = 416
-offset_bottom = 448
+[node name="Floor_87" type="TextureRect" parent="Environment" unique_id=324995525]
+offset_left = 384.0
+offset_top = 416.0
+offset_right = 416.0
+offset_bottom = 448.0
 mouse_filter = 2
 texture = SubResource("Atlas98")
 expand_mode = 1
 
-[node name="Floor_88" type="TextureRect" parent="Environment"]
-offset_left = 384
-offset_top = 448
-offset_right = 416
-offset_bottom = 480
+[node name="Floor_88" type="TextureRect" parent="Environment" unique_id=597111058]
+offset_left = 384.0
+offset_top = 448.0
+offset_right = 416.0
+offset_bottom = 480.0
 mouse_filter = 2
 texture = SubResource("Atlas99")
 expand_mode = 1
 
-[node name="Floor_89" type="TextureRect" parent="Environment"]
-offset_left = 384
-offset_top = 480
-offset_right = 416
-offset_bottom = 512
+[node name="Floor_89" type="TextureRect" parent="Environment" unique_id=934620359]
+offset_left = 384.0
+offset_top = 480.0
+offset_right = 416.0
+offset_bottom = 512.0
 mouse_filter = 2
 texture = SubResource("Atlas100")
 expand_mode = 1
 
-[node name="Floor_90" type="TextureRect" parent="Environment"]
-offset_left = 384
-offset_top = 512
-offset_right = 416
-offset_bottom = 544
+[node name="Floor_90" type="TextureRect" parent="Environment" unique_id=1608313953]
+offset_left = 384.0
+offset_top = 512.0
+offset_right = 416.0
+offset_bottom = 544.0
 mouse_filter = 2
 texture = SubResource("Atlas101")
 expand_mode = 1
 
-[node name="Floor_91" type="TextureRect" parent="Environment"]
-offset_left = 384
-offset_top = 544
-offset_right = 416
-offset_bottom = 576
+[node name="Floor_91" type="TextureRect" parent="Environment" unique_id=1152999122]
+offset_left = 384.0
+offset_top = 544.0
+offset_right = 416.0
+offset_bottom = 576.0
 mouse_filter = 2
 texture = SubResource("Atlas102")
 expand_mode = 1
 
-[node name="Floor_92" type="TextureRect" parent="Environment"]
-offset_left = 416
-offset_top = 352
-offset_right = 448
-offset_bottom = 384
+[node name="Floor_92" type="TextureRect" parent="Environment" unique_id=1093979242]
+offset_left = 416.0
+offset_top = 352.0
+offset_right = 448.0
+offset_bottom = 384.0
 mouse_filter = 2
 texture = SubResource("Atlas103")
 expand_mode = 1
 
-[node name="Floor_93" type="TextureRect" parent="Environment"]
-offset_left = 416
-offset_top = 384
-offset_right = 448
-offset_bottom = 416
+[node name="Floor_93" type="TextureRect" parent="Environment" unique_id=951559272]
+offset_left = 416.0
+offset_top = 384.0
+offset_right = 448.0
+offset_bottom = 416.0
 mouse_filter = 2
 texture = SubResource("Atlas104")
 expand_mode = 1
 
-[node name="Floor_94" type="TextureRect" parent="Environment"]
-offset_left = 416
-offset_top = 416
-offset_right = 448
-offset_bottom = 448
+[node name="Floor_94" type="TextureRect" parent="Environment" unique_id=853630422]
+offset_left = 416.0
+offset_top = 416.0
+offset_right = 448.0
+offset_bottom = 448.0
 mouse_filter = 2
 texture = SubResource("Atlas105")
 expand_mode = 1
 
-[node name="Floor_95" type="TextureRect" parent="Environment"]
-offset_left = 416
-offset_top = 448
-offset_right = 448
-offset_bottom = 480
+[node name="Floor_95" type="TextureRect" parent="Environment" unique_id=1755099051]
+offset_left = 416.0
+offset_top = 448.0
+offset_right = 448.0
+offset_bottom = 480.0
 mouse_filter = 2
 texture = SubResource("Atlas106")
 expand_mode = 1
 
-[node name="Floor_96" type="TextureRect" parent="Environment"]
-offset_left = 416
-offset_top = 480
-offset_right = 448
-offset_bottom = 512
+[node name="Floor_96" type="TextureRect" parent="Environment" unique_id=248020816]
+offset_left = 416.0
+offset_top = 480.0
+offset_right = 448.0
+offset_bottom = 512.0
 mouse_filter = 2
 texture = SubResource("Atlas107")
 expand_mode = 1
 
-[node name="Floor_97" type="TextureRect" parent="Environment"]
-offset_left = 416
-offset_top = 512
-offset_right = 448
-offset_bottom = 544
+[node name="Floor_97" type="TextureRect" parent="Environment" unique_id=577252349]
+offset_left = 416.0
+offset_top = 512.0
+offset_right = 448.0
+offset_bottom = 544.0
 mouse_filter = 2
 texture = SubResource("Atlas108")
 expand_mode = 1
 
-[node name="Floor_98" type="TextureRect" parent="Environment"]
-offset_left = 416
-offset_top = 544
-offset_right = 448
-offset_bottom = 576
+[node name="Floor_98" type="TextureRect" parent="Environment" unique_id=2030752299]
+offset_left = 416.0
+offset_top = 544.0
+offset_right = 448.0
+offset_bottom = 576.0
 mouse_filter = 2
 texture = SubResource("Atlas109")
 expand_mode = 1
 
-[node name="Floor_99" type="TextureRect" parent="Environment"]
-offset_left = 448
-offset_top = 352
-offset_right = 480
-offset_bottom = 384
+[node name="Floor_99" type="TextureRect" parent="Environment" unique_id=1015738762]
+offset_left = 448.0
+offset_top = 352.0
+offset_right = 480.0
+offset_bottom = 384.0
 mouse_filter = 2
 texture = SubResource("Atlas110")
 expand_mode = 1
 
-[node name="Floor_100" type="TextureRect" parent="Environment"]
-offset_left = 448
-offset_top = 384
-offset_right = 480
-offset_bottom = 416
+[node name="Floor_100" type="TextureRect" parent="Environment" unique_id=1943095762]
+offset_left = 448.0
+offset_top = 384.0
+offset_right = 480.0
+offset_bottom = 416.0
 mouse_filter = 2
 texture = SubResource("Atlas111")
 expand_mode = 1
 
-[node name="Floor_101" type="TextureRect" parent="Environment"]
-offset_left = 448
-offset_top = 416
-offset_right = 480
-offset_bottom = 448
+[node name="Floor_101" type="TextureRect" parent="Environment" unique_id=15094368]
+offset_left = 448.0
+offset_top = 416.0
+offset_right = 480.0
+offset_bottom = 448.0
 mouse_filter = 2
 texture = SubResource("Atlas112")
 expand_mode = 1
 
-[node name="Floor_102" type="TextureRect" parent="Environment"]
-offset_left = 448
-offset_top = 448
-offset_right = 480
-offset_bottom = 480
+[node name="Floor_102" type="TextureRect" parent="Environment" unique_id=1926741809]
+offset_left = 448.0
+offset_top = 448.0
+offset_right = 480.0
+offset_bottom = 480.0
 mouse_filter = 2
 texture = SubResource("Atlas113")
 expand_mode = 1
 
-[node name="Floor_103" type="TextureRect" parent="Environment"]
-offset_left = 448
-offset_top = 480
-offset_right = 480
-offset_bottom = 512
+[node name="Floor_103" type="TextureRect" parent="Environment" unique_id=754956196]
+offset_left = 448.0
+offset_top = 480.0
+offset_right = 480.0
+offset_bottom = 512.0
 mouse_filter = 2
 texture = SubResource("Atlas114")
 expand_mode = 1
 
-[node name="Floor_104" type="TextureRect" parent="Environment"]
-offset_left = 448
-offset_top = 512
-offset_right = 480
-offset_bottom = 544
+[node name="Floor_104" type="TextureRect" parent="Environment" unique_id=7374839]
+offset_left = 448.0
+offset_top = 512.0
+offset_right = 480.0
+offset_bottom = 544.0
 mouse_filter = 2
 texture = SubResource("Atlas115")
 expand_mode = 1
 
-[node name="Floor_105" type="TextureRect" parent="Environment"]
-offset_left = 448
-offset_top = 544
-offset_right = 480
-offset_bottom = 576
+[node name="Floor_105" type="TextureRect" parent="Environment" unique_id=37130693]
+offset_left = 448.0
+offset_top = 544.0
+offset_right = 480.0
+offset_bottom = 576.0
 mouse_filter = 2
 texture = SubResource("Atlas116")
 expand_mode = 1
 
-[node name="Floor_106" type="TextureRect" parent="Environment"]
-offset_left = 480
-offset_top = 352
-offset_right = 512
-offset_bottom = 384
+[node name="Floor_106" type="TextureRect" parent="Environment" unique_id=921752930]
+offset_left = 480.0
+offset_top = 352.0
+offset_right = 512.0
+offset_bottom = 384.0
 mouse_filter = 2
 texture = SubResource("Atlas117")
 expand_mode = 1
 
-[node name="Floor_107" type="TextureRect" parent="Environment"]
-offset_left = 480
-offset_top = 384
-offset_right = 512
-offset_bottom = 416
+[node name="Floor_107" type="TextureRect" parent="Environment" unique_id=2057035963]
+offset_left = 480.0
+offset_top = 384.0
+offset_right = 512.0
+offset_bottom = 416.0
 mouse_filter = 2
 texture = SubResource("Atlas118")
 expand_mode = 1
 
-[node name="Floor_108" type="TextureRect" parent="Environment"]
-offset_left = 480
-offset_top = 416
-offset_right = 512
-offset_bottom = 448
+[node name="Floor_108" type="TextureRect" parent="Environment" unique_id=1309356872]
+offset_left = 480.0
+offset_top = 416.0
+offset_right = 512.0
+offset_bottom = 448.0
 mouse_filter = 2
 texture = SubResource("Atlas119")
 expand_mode = 1
 
-[node name="Floor_109" type="TextureRect" parent="Environment"]
-offset_left = 480
-offset_top = 448
-offset_right = 512
-offset_bottom = 480
+[node name="Floor_109" type="TextureRect" parent="Environment" unique_id=274330413]
+offset_left = 480.0
+offset_top = 448.0
+offset_right = 512.0
+offset_bottom = 480.0
 mouse_filter = 2
 texture = SubResource("Atlas120")
 expand_mode = 1
 
-[node name="Floor_110" type="TextureRect" parent="Environment"]
-offset_left = 480
-offset_top = 480
-offset_right = 512
-offset_bottom = 512
+[node name="Floor_110" type="TextureRect" parent="Environment" unique_id=1951453858]
+offset_left = 480.0
+offset_top = 480.0
+offset_right = 512.0
+offset_bottom = 512.0
 mouse_filter = 2
 texture = SubResource("Atlas121")
 expand_mode = 1
 
-[node name="Floor_111" type="TextureRect" parent="Environment"]
-offset_left = 480
-offset_top = 512
-offset_right = 512
-offset_bottom = 544
+[node name="Floor_111" type="TextureRect" parent="Environment" unique_id=28678694]
+offset_left = 480.0
+offset_top = 512.0
+offset_right = 512.0
+offset_bottom = 544.0
 mouse_filter = 2
 texture = SubResource("Atlas122")
 expand_mode = 1
 
-[node name="Floor_112" type="TextureRect" parent="Environment"]
-offset_left = 480
-offset_top = 544
-offset_right = 512
-offset_bottom = 576
+[node name="Floor_112" type="TextureRect" parent="Environment" unique_id=1937847940]
+offset_left = 480.0
+offset_top = 544.0
+offset_right = 512.0
+offset_bottom = 576.0
 mouse_filter = 2
 texture = SubResource("Atlas123")
 expand_mode = 1
 
-[node name="Floor_113" type="TextureRect" parent="Environment"]
-offset_left = 512
-offset_top = 352
-offset_right = 544
-offset_bottom = 384
+[node name="Floor_113" type="TextureRect" parent="Environment" unique_id=1859341908]
+offset_left = 512.0
+offset_top = 352.0
+offset_right = 544.0
+offset_bottom = 384.0
 mouse_filter = 2
 texture = SubResource("Atlas124")
 expand_mode = 1
 
-[node name="Floor_114" type="TextureRect" parent="Environment"]
-offset_left = 512
-offset_top = 384
-offset_right = 544
-offset_bottom = 416
+[node name="Floor_114" type="TextureRect" parent="Environment" unique_id=1042983333]
+offset_left = 512.0
+offset_top = 384.0
+offset_right = 544.0
+offset_bottom = 416.0
 mouse_filter = 2
 texture = SubResource("Atlas125")
 expand_mode = 1
 
-[node name="Floor_115" type="TextureRect" parent="Environment"]
-offset_left = 512
-offset_top = 416
-offset_right = 544
-offset_bottom = 448
+[node name="Floor_115" type="TextureRect" parent="Environment" unique_id=360593172]
+offset_left = 512.0
+offset_top = 416.0
+offset_right = 544.0
+offset_bottom = 448.0
 mouse_filter = 2
 texture = SubResource("Atlas126")
 expand_mode = 1
 
-[node name="Floor_116" type="TextureRect" parent="Environment"]
-offset_left = 512
-offset_top = 448
-offset_right = 544
-offset_bottom = 480
+[node name="Floor_116" type="TextureRect" parent="Environment" unique_id=350281241]
+offset_left = 512.0
+offset_top = 448.0
+offset_right = 544.0
+offset_bottom = 480.0
 mouse_filter = 2
 texture = SubResource("Atlas127")
 expand_mode = 1
 
-[node name="Floor_117" type="TextureRect" parent="Environment"]
-offset_left = 512
-offset_top = 480
-offset_right = 544
-offset_bottom = 512
+[node name="Floor_117" type="TextureRect" parent="Environment" unique_id=607466719]
+offset_left = 512.0
+offset_top = 480.0
+offset_right = 544.0
+offset_bottom = 512.0
 mouse_filter = 2
 texture = SubResource("Atlas128")
 expand_mode = 1
 
-[node name="Floor_118" type="TextureRect" parent="Environment"]
-offset_left = 512
-offset_top = 512
-offset_right = 544
-offset_bottom = 544
+[node name="Floor_118" type="TextureRect" parent="Environment" unique_id=651631002]
+offset_left = 512.0
+offset_top = 512.0
+offset_right = 544.0
+offset_bottom = 544.0
 mouse_filter = 2
 texture = SubResource("Atlas129")
 expand_mode = 1
 
-[node name="Floor_119" type="TextureRect" parent="Environment"]
-offset_left = 512
-offset_top = 544
-offset_right = 544
-offset_bottom = 576
+[node name="Floor_119" type="TextureRect" parent="Environment" unique_id=742827164]
+offset_left = 512.0
+offset_top = 544.0
+offset_right = 544.0
+offset_bottom = 576.0
 mouse_filter = 2
 texture = SubResource("Atlas130")
 expand_mode = 1
 
-[node name="Floor_120" type="TextureRect" parent="Environment"]
-offset_left = 544
-offset_top = 352
-offset_right = 576
-offset_bottom = 384
+[node name="Floor_120" type="TextureRect" parent="Environment" unique_id=1924838780]
+offset_left = 544.0
+offset_top = 352.0
+offset_right = 576.0
+offset_bottom = 384.0
 mouse_filter = 2
 texture = SubResource("Atlas131")
 expand_mode = 1
 
-[node name="Floor_121" type="TextureRect" parent="Environment"]
-offset_left = 544
-offset_top = 384
-offset_right = 576
-offset_bottom = 416
+[node name="Floor_121" type="TextureRect" parent="Environment" unique_id=97868892]
+offset_left = 544.0
+offset_top = 384.0
+offset_right = 576.0
+offset_bottom = 416.0
 mouse_filter = 2
 texture = SubResource("Atlas132")
 expand_mode = 1
 
-[node name="Floor_122" type="TextureRect" parent="Environment"]
-offset_left = 544
-offset_top = 416
-offset_right = 576
-offset_bottom = 448
+[node name="Floor_122" type="TextureRect" parent="Environment" unique_id=2069939003]
+offset_left = 544.0
+offset_top = 416.0
+offset_right = 576.0
+offset_bottom = 448.0
 mouse_filter = 2
 texture = SubResource("Atlas133")
 expand_mode = 1
 
-[node name="Floor_123" type="TextureRect" parent="Environment"]
-offset_left = 544
-offset_top = 448
-offset_right = 576
-offset_bottom = 480
+[node name="Floor_123" type="TextureRect" parent="Environment" unique_id=1835700827]
+offset_left = 544.0
+offset_top = 448.0
+offset_right = 576.0
+offset_bottom = 480.0
 mouse_filter = 2
 texture = SubResource("Atlas134")
 expand_mode = 1
 
-[node name="Floor_124" type="TextureRect" parent="Environment"]
-offset_left = 544
-offset_top = 480
-offset_right = 576
-offset_bottom = 512
+[node name="Floor_124" type="TextureRect" parent="Environment" unique_id=1704981444]
+offset_left = 544.0
+offset_top = 480.0
+offset_right = 576.0
+offset_bottom = 512.0
 mouse_filter = 2
 texture = SubResource("Atlas135")
 expand_mode = 1
 
-[node name="Floor_125" type="TextureRect" parent="Environment"]
-offset_left = 544
-offset_top = 512
-offset_right = 576
-offset_bottom = 544
+[node name="Floor_125" type="TextureRect" parent="Environment" unique_id=1700669937]
+offset_left = 544.0
+offset_top = 512.0
+offset_right = 576.0
+offset_bottom = 544.0
 mouse_filter = 2
 texture = SubResource("Atlas136")
 expand_mode = 1
 
-[node name="Floor_126" type="TextureRect" parent="Environment"]
-offset_left = 544
-offset_top = 544
-offset_right = 576
-offset_bottom = 576
+[node name="Floor_126" type="TextureRect" parent="Environment" unique_id=772866847]
+offset_left = 544.0
+offset_top = 544.0
+offset_right = 576.0
+offset_bottom = 576.0
 mouse_filter = 2
 texture = SubResource("Atlas137")
 expand_mode = 1
 
-[node name="Floor_127" type="TextureRect" parent="Environment"]
-offset_left = 576
-offset_top = 352
-offset_right = 608
-offset_bottom = 384
+[node name="Floor_127" type="TextureRect" parent="Environment" unique_id=766970691]
+offset_left = 576.0
+offset_top = 352.0
+offset_right = 608.0
+offset_bottom = 384.0
 mouse_filter = 2
 texture = SubResource("Atlas138")
 expand_mode = 1
 
-[node name="Floor_128" type="TextureRect" parent="Environment"]
-offset_left = 576
-offset_top = 384
-offset_right = 608
-offset_bottom = 416
+[node name="Floor_128" type="TextureRect" parent="Environment" unique_id=1611950310]
+offset_left = 576.0
+offset_top = 384.0
+offset_right = 608.0
+offset_bottom = 416.0
 mouse_filter = 2
 texture = SubResource("Atlas139")
 expand_mode = 1
 
-[node name="Floor_129" type="TextureRect" parent="Environment"]
-offset_left = 576
-offset_top = 416
-offset_right = 608
-offset_bottom = 448
+[node name="Floor_129" type="TextureRect" parent="Environment" unique_id=1590647652]
+offset_left = 576.0
+offset_top = 416.0
+offset_right = 608.0
+offset_bottom = 448.0
 mouse_filter = 2
 texture = SubResource("Atlas140")
 expand_mode = 1
 
-[node name="Floor_130" type="TextureRect" parent="Environment"]
-offset_left = 576
-offset_top = 448
-offset_right = 608
-offset_bottom = 480
+[node name="Floor_130" type="TextureRect" parent="Environment" unique_id=452900605]
+offset_left = 576.0
+offset_top = 448.0
+offset_right = 608.0
+offset_bottom = 480.0
 mouse_filter = 2
 texture = SubResource("Atlas141")
 expand_mode = 1
 
-[node name="Floor_131" type="TextureRect" parent="Environment"]
-offset_left = 576
-offset_top = 480
-offset_right = 608
-offset_bottom = 512
+[node name="Floor_131" type="TextureRect" parent="Environment" unique_id=50940703]
+offset_left = 576.0
+offset_top = 480.0
+offset_right = 608.0
+offset_bottom = 512.0
 mouse_filter = 2
 texture = SubResource("Atlas142")
 expand_mode = 1
 
-[node name="Floor_132" type="TextureRect" parent="Environment"]
-offset_left = 576
-offset_top = 512
-offset_right = 608
-offset_bottom = 544
+[node name="Floor_132" type="TextureRect" parent="Environment" unique_id=505493119]
+offset_left = 576.0
+offset_top = 512.0
+offset_right = 608.0
+offset_bottom = 544.0
 mouse_filter = 2
 texture = SubResource("Atlas143")
 expand_mode = 1
 
-[node name="Floor_133" type="TextureRect" parent="Environment"]
-offset_left = 576
-offset_top = 544
-offset_right = 608
-offset_bottom = 576
+[node name="Floor_133" type="TextureRect" parent="Environment" unique_id=1847278051]
+offset_left = 576.0
+offset_top = 544.0
+offset_right = 608.0
+offset_bottom = 576.0
 mouse_filter = 2
 texture = SubResource("Atlas144")
 expand_mode = 1
 
-[node name="Floor_134" type="TextureRect" parent="Environment"]
-offset_left = 608
-offset_top = 352
-offset_right = 640
-offset_bottom = 384
+[node name="Floor_134" type="TextureRect" parent="Environment" unique_id=1043403115]
+offset_left = 608.0
+offset_top = 352.0
+offset_right = 640.0
+offset_bottom = 384.0
 mouse_filter = 2
 texture = SubResource("Atlas145")
 expand_mode = 1
 
-[node name="Floor_135" type="TextureRect" parent="Environment"]
-offset_left = 608
-offset_top = 384
-offset_right = 640
-offset_bottom = 416
+[node name="Floor_135" type="TextureRect" parent="Environment" unique_id=1430698078]
+offset_left = 608.0
+offset_top = 384.0
+offset_right = 640.0
+offset_bottom = 416.0
 mouse_filter = 2
 texture = SubResource("Atlas146")
 expand_mode = 1
 
-[node name="Floor_136" type="TextureRect" parent="Environment"]
-offset_left = 608
-offset_top = 416
-offset_right = 640
-offset_bottom = 448
+[node name="Floor_136" type="TextureRect" parent="Environment" unique_id=156405609]
+offset_left = 608.0
+offset_top = 416.0
+offset_right = 640.0
+offset_bottom = 448.0
 mouse_filter = 2
 texture = SubResource("Atlas147")
 expand_mode = 1
 
-[node name="Floor_137" type="TextureRect" parent="Environment"]
-offset_left = 608
-offset_top = 448
-offset_right = 640
-offset_bottom = 480
+[node name="Floor_137" type="TextureRect" parent="Environment" unique_id=2060045756]
+offset_left = 608.0
+offset_top = 448.0
+offset_right = 640.0
+offset_bottom = 480.0
 mouse_filter = 2
 texture = SubResource("Atlas148")
 expand_mode = 1
 
-[node name="Floor_138" type="TextureRect" parent="Environment"]
-offset_left = 608
-offset_top = 480
-offset_right = 640
-offset_bottom = 512
+[node name="Floor_138" type="TextureRect" parent="Environment" unique_id=1403949451]
+offset_left = 608.0
+offset_top = 480.0
+offset_right = 640.0
+offset_bottom = 512.0
 mouse_filter = 2
 texture = SubResource("Atlas149")
 expand_mode = 1
 
-[node name="Floor_139" type="TextureRect" parent="Environment"]
-offset_left = 608
-offset_top = 512
-offset_right = 640
-offset_bottom = 544
+[node name="Floor_139" type="TextureRect" parent="Environment" unique_id=1683317218]
+offset_left = 608.0
+offset_top = 512.0
+offset_right = 640.0
+offset_bottom = 544.0
 mouse_filter = 2
 texture = SubResource("Atlas150")
 expand_mode = 1
 
-[node name="Floor_140" type="TextureRect" parent="Environment"]
-offset_left = 608
-offset_top = 544
-offset_right = 640
-offset_bottom = 576
+[node name="Floor_140" type="TextureRect" parent="Environment" unique_id=661093580]
+offset_left = 608.0
+offset_top = 544.0
+offset_right = 640.0
+offset_bottom = 576.0
 mouse_filter = 2
 texture = SubResource("Atlas151")
 expand_mode = 1
 
-[node name="Bench" type="TextureRect" parent="Environment"]
-offset_left = 17
-offset_top = 329
-offset_right = 113
-offset_bottom = 373
+[node name="Floor_141" type="TextureRect" parent="Environment" unique_id=1961103028]
+offset_left = 256.0
+offset_top = 192.0
+offset_right = 288.0
+offset_bottom = 224.0
+mouse_filter = 2
+texture = SubResource("Atlas126")
+expand_mode = 1
+
+[node name="Floor_148" type="TextureRect" parent="Environment" unique_id=164732955]
+offset_left = 256.0
+offset_top = 224.0
+offset_right = 288.0
+offset_bottom = 256.0
+mouse_filter = 2
+texture = SubResource("Atlas127")
+expand_mode = 1
+
+[node name="Floor_155" type="TextureRect" parent="Environment" unique_id=897539989]
+offset_left = 256.0
+offset_top = 256.0
+offset_right = 288.0
+offset_bottom = 288.0
+mouse_filter = 2
+texture = SubResource("Atlas128")
+expand_mode = 1
+
+[node name="Floor_162" type="TextureRect" parent="Environment" unique_id=902069219]
+offset_left = 256.0
+offset_top = 288.0
+offset_right = 288.0
+offset_bottom = 320.0
+mouse_filter = 2
+texture = SubResource("Atlas129")
+expand_mode = 1
+
+[node name="Floor_169" type="TextureRect" parent="Environment" unique_id=1146745997]
+offset_left = 256.0
+offset_top = 320.0
+offset_right = 288.0
+offset_bottom = 352.0
+mouse_filter = 2
+texture = SubResource("Atlas130")
+expand_mode = 1
+
+[node name="Floor_176" type="TextureRect" parent="Environment" unique_id=602352057]
+offset_left = 288.0
+offset_top = 192.0
+offset_right = 320.0
+offset_bottom = 224.0
+mouse_filter = 2
+texture = SubResource("Atlas133")
+expand_mode = 1
+
+[node name="Floor_183" type="TextureRect" parent="Environment" unique_id=1500723645]
+offset_left = 288.0
+offset_top = 224.0
+offset_right = 320.0
+offset_bottom = 256.0
+mouse_filter = 2
+texture = SubResource("Atlas134")
+expand_mode = 1
+
+[node name="Floor_190" type="TextureRect" parent="Environment" unique_id=383804779]
+offset_left = 288.0
+offset_top = 256.0
+offset_right = 320.0
+offset_bottom = 288.0
+mouse_filter = 2
+texture = SubResource("Atlas135")
+expand_mode = 1
+
+[node name="Floor_197" type="TextureRect" parent="Environment" unique_id=2054402141]
+offset_left = 288.0
+offset_top = 288.0
+offset_right = 320.0
+offset_bottom = 320.0
+mouse_filter = 2
+texture = SubResource("Atlas136")
+expand_mode = 1
+
+[node name="Floor_198" type="TextureRect" parent="Environment" unique_id=709109847]
+offset_left = 288.0
+offset_top = 320.0
+offset_right = 320.0
+offset_bottom = 352.0
+mouse_filter = 2
+texture = SubResource("Atlas137")
+expand_mode = 1
+
+[node name="Floor_199" type="TextureRect" parent="Environment" unique_id=1192523370]
+offset_left = 320.0
+offset_top = 192.0
+offset_right = 352.0
+offset_bottom = 224.0
+mouse_filter = 2
+texture = SubResource("Atlas140")
+expand_mode = 1
+
+[node name="Floor_200" type="TextureRect" parent="Environment" unique_id=1683950424]
+offset_left = 320.0
+offset_top = 224.0
+offset_right = 352.0
+offset_bottom = 256.0
+mouse_filter = 2
+texture = SubResource("Atlas141")
+expand_mode = 1
+
+[node name="Floor_201" type="TextureRect" parent="Environment" unique_id=666812880]
+offset_left = 320.0
+offset_top = 256.0
+offset_right = 352.0
+offset_bottom = 288.0
+mouse_filter = 2
+texture = SubResource("Atlas142")
+expand_mode = 1
+
+[node name="Floor_202" type="TextureRect" parent="Environment" unique_id=1961430061]
+offset_left = 320.0
+offset_top = 288.0
+offset_right = 352.0
+offset_bottom = 320.0
+mouse_filter = 2
+texture = SubResource("Atlas143")
+expand_mode = 1
+
+[node name="Floor_203" type="TextureRect" parent="Environment" unique_id=775459441]
+offset_left = 320.0
+offset_top = 320.0
+offset_right = 352.0
+offset_bottom = 352.0
+mouse_filter = 2
+texture = SubResource("Atlas144")
+expand_mode = 1
+
+[node name="Floor_204" type="TextureRect" parent="Environment" unique_id=469810327]
+offset_left = 352.0
+offset_top = 192.0
+offset_right = 384.0
+offset_bottom = 224.0
+mouse_filter = 2
+texture = SubResource("Atlas147")
+expand_mode = 1
+
+[node name="Floor_205" type="TextureRect" parent="Environment" unique_id=705846855]
+offset_left = 352.0
+offset_top = 224.0
+offset_right = 384.0
+offset_bottom = 256.0
+mouse_filter = 2
+texture = SubResource("Atlas148")
+expand_mode = 1
+
+[node name="Floor_206" type="TextureRect" parent="Environment" unique_id=97059933]
+offset_left = 352.0
+offset_top = 256.0
+offset_right = 384.0
+offset_bottom = 288.0
+mouse_filter = 2
+texture = SubResource("Atlas149")
+expand_mode = 1
+
+[node name="Floor_207" type="TextureRect" parent="Environment" unique_id=1544356453]
+offset_left = 352.0
+offset_top = 288.0
+offset_right = 384.0
+offset_bottom = 320.0
+mouse_filter = 2
+texture = SubResource("Atlas150")
+expand_mode = 1
+
+[node name="Floor_208" type="TextureRect" parent="Environment" unique_id=1752667094]
+offset_left = 352.0
+offset_top = 320.0
+offset_right = 384.0
+offset_bottom = 352.0
+mouse_filter = 2
+texture = SubResource("Atlas151")
+expand_mode = 1
+
+[node name="Floor_209" type="TextureRect" parent="Environment" unique_id=152670044]
+offset_left = 128.0
+offset_top = 192.0
+offset_right = 160.0
+offset_bottom = 224.0
+mouse_filter = 2
+texture = SubResource("Atlas126")
+expand_mode = 1
+
+[node name="Floor_210" type="TextureRect" parent="Environment" unique_id=1242159960]
+offset_left = 128.0
+offset_top = 224.0
+offset_right = 160.0
+offset_bottom = 256.0
+mouse_filter = 2
+texture = SubResource("Atlas127")
+expand_mode = 1
+
+[node name="Floor_211" type="TextureRect" parent="Environment" unique_id=1677734549]
+offset_left = 128.0
+offset_top = 256.0
+offset_right = 160.0
+offset_bottom = 288.0
+mouse_filter = 2
+texture = SubResource("Atlas128")
+expand_mode = 1
+
+[node name="Floor_212" type="TextureRect" parent="Environment" unique_id=683260983]
+offset_left = 128.0
+offset_top = 288.0
+offset_right = 160.0
+offset_bottom = 320.0
+mouse_filter = 2
+texture = SubResource("Atlas129")
+expand_mode = 1
+
+[node name="Floor_213" type="TextureRect" parent="Environment" unique_id=2016788134]
+offset_left = 128.0
+offset_top = 320.0
+offset_right = 160.0
+offset_bottom = 352.0
+mouse_filter = 2
+texture = SubResource("Atlas130")
+expand_mode = 1
+
+[node name="Floor_214" type="TextureRect" parent="Environment" unique_id=2126967467]
+offset_left = 160.0
+offset_top = 192.0
+offset_right = 192.0
+offset_bottom = 224.0
+mouse_filter = 2
+texture = SubResource("Atlas133")
+expand_mode = 1
+
+[node name="Floor_215" type="TextureRect" parent="Environment" unique_id=401592355]
+offset_left = 160.0
+offset_top = 224.0
+offset_right = 192.0
+offset_bottom = 256.0
+mouse_filter = 2
+texture = SubResource("Atlas134")
+expand_mode = 1
+
+[node name="Floor_216" type="TextureRect" parent="Environment" unique_id=157895886]
+offset_left = 160.0
+offset_top = 256.0
+offset_right = 192.0
+offset_bottom = 288.0
+mouse_filter = 2
+texture = SubResource("Atlas135")
+expand_mode = 1
+
+[node name="Floor_217" type="TextureRect" parent="Environment" unique_id=609360378]
+offset_left = 160.0
+offset_top = 288.0
+offset_right = 192.0
+offset_bottom = 320.0
+mouse_filter = 2
+texture = SubResource("Atlas136")
+expand_mode = 1
+
+[node name="Floor_218" type="TextureRect" parent="Environment" unique_id=1713430332]
+offset_left = 160.0
+offset_top = 320.0
+offset_right = 192.0
+offset_bottom = 352.0
+mouse_filter = 2
+texture = SubResource("Atlas137")
+expand_mode = 1
+
+[node name="Floor_219" type="TextureRect" parent="Environment" unique_id=1713209905]
+offset_left = 192.0
+offset_top = 192.0
+offset_right = 224.0
+offset_bottom = 224.0
+mouse_filter = 2
+texture = SubResource("Atlas140")
+expand_mode = 1
+
+[node name="Floor_220" type="TextureRect" parent="Environment" unique_id=96874458]
+offset_left = 192.0
+offset_top = 224.0
+offset_right = 224.0
+offset_bottom = 256.0
+mouse_filter = 2
+texture = SubResource("Atlas141")
+expand_mode = 1
+
+[node name="Floor_221" type="TextureRect" parent="Environment" unique_id=1632850008]
+offset_left = 192.0
+offset_top = 256.0
+offset_right = 224.0
+offset_bottom = 288.0
+mouse_filter = 2
+texture = SubResource("Atlas142")
+expand_mode = 1
+
+[node name="Floor_222" type="TextureRect" parent="Environment" unique_id=1098248576]
+offset_left = 192.0
+offset_top = 288.0
+offset_right = 224.0
+offset_bottom = 320.0
+mouse_filter = 2
+texture = SubResource("Atlas143")
+expand_mode = 1
+
+[node name="Floor_223" type="TextureRect" parent="Environment" unique_id=896350262]
+offset_left = 192.0
+offset_top = 320.0
+offset_right = 224.0
+offset_bottom = 352.0
+mouse_filter = 2
+texture = SubResource("Atlas144")
+expand_mode = 1
+
+[node name="Floor_224" type="TextureRect" parent="Environment" unique_id=23281843]
+offset_left = 224.0
+offset_top = 192.0
+offset_right = 256.0
+offset_bottom = 224.0
+mouse_filter = 2
+texture = SubResource("Atlas147")
+expand_mode = 1
+
+[node name="Floor_225" type="TextureRect" parent="Environment" unique_id=1985115393]
+offset_left = 224.0
+offset_top = 224.0
+offset_right = 256.0
+offset_bottom = 256.0
+mouse_filter = 2
+texture = SubResource("Atlas148")
+expand_mode = 1
+
+[node name="Floor_226" type="TextureRect" parent="Environment" unique_id=460955220]
+offset_left = 224.0
+offset_top = 256.0
+offset_right = 256.0
+offset_bottom = 288.0
+mouse_filter = 2
+texture = SubResource("Atlas149")
+expand_mode = 1
+
+[node name="Floor_227" type="TextureRect" parent="Environment" unique_id=178995138]
+offset_left = 224.0
+offset_top = 288.0
+offset_right = 256.0
+offset_bottom = 320.0
+mouse_filter = 2
+texture = SubResource("Atlas150")
+expand_mode = 1
+
+[node name="Floor_228" type="TextureRect" parent="Environment" unique_id=1090253288]
+offset_left = 224.0
+offset_top = 320.0
+offset_right = 256.0
+offset_bottom = 352.0
+mouse_filter = 2
+texture = SubResource("Atlas151")
+expand_mode = 1
+
+[node name="Floor_229" type="TextureRect" parent="Environment" unique_id=45733803]
+offset_top = 192.0
+offset_right = 32.0
+offset_bottom = 224.0
+mouse_filter = 2
+texture = SubResource("Atlas126")
+expand_mode = 1
+
+[node name="Floor_230" type="TextureRect" parent="Environment" unique_id=2103608892]
+offset_top = 224.0
+offset_right = 32.0
+offset_bottom = 256.0
+mouse_filter = 2
+texture = SubResource("Atlas127")
+expand_mode = 1
+
+[node name="Floor_231" type="TextureRect" parent="Environment" unique_id=261588872]
+offset_top = 256.0
+offset_right = 32.0
+offset_bottom = 288.0
+mouse_filter = 2
+texture = SubResource("Atlas128")
+expand_mode = 1
+
+[node name="Floor_232" type="TextureRect" parent="Environment" unique_id=1348900510]
+offset_top = 288.0
+offset_right = 32.0
+offset_bottom = 320.0
+mouse_filter = 2
+texture = SubResource("Atlas129")
+expand_mode = 1
+
+[node name="Floor_233" type="TextureRect" parent="Environment" unique_id=25333527]
+offset_top = 320.0
+offset_right = 32.0
+offset_bottom = 352.0
+mouse_filter = 2
+texture = SubResource("Atlas130")
+expand_mode = 1
+
+[node name="Floor_234" type="TextureRect" parent="Environment" unique_id=1835859461]
+offset_left = 32.0
+offset_top = 192.0
+offset_right = 64.0
+offset_bottom = 224.0
+mouse_filter = 2
+texture = SubResource("Atlas133")
+expand_mode = 1
+
+[node name="Floor_235" type="TextureRect" parent="Environment" unique_id=1013595585]
+offset_left = 32.0
+offset_top = 224.0
+offset_right = 64.0
+offset_bottom = 256.0
+mouse_filter = 2
+texture = SubResource("Atlas134")
+expand_mode = 1
+
+[node name="Floor_236" type="TextureRect" parent="Environment" unique_id=1267172510]
+offset_left = 32.0
+offset_top = 256.0
+offset_right = 64.0
+offset_bottom = 288.0
+mouse_filter = 2
+texture = SubResource("Atlas135")
+expand_mode = 1
+
+[node name="Floor_237" type="TextureRect" parent="Environment" unique_id=1684828938]
+offset_left = 32.0
+offset_top = 288.0
+offset_right = 64.0
+offset_bottom = 320.0
+mouse_filter = 2
+texture = SubResource("Atlas136")
+expand_mode = 1
+
+[node name="Floor_238" type="TextureRect" parent="Environment" unique_id=1819763051]
+offset_left = 32.0
+offset_top = 320.0
+offset_right = 64.0
+offset_bottom = 352.0
+mouse_filter = 2
+texture = SubResource("Atlas137")
+expand_mode = 1
+
+[node name="Floor_239" type="TextureRect" parent="Environment" unique_id=356763162]
+offset_left = 64.0
+offset_top = 192.0
+offset_right = 96.0
+offset_bottom = 224.0
+mouse_filter = 2
+texture = SubResource("Atlas140")
+expand_mode = 1
+
+[node name="Floor_240" type="TextureRect" parent="Environment" unique_id=502065081]
+offset_left = 64.0
+offset_top = 224.0
+offset_right = 96.0
+offset_bottom = 256.0
+mouse_filter = 2
+texture = SubResource("Atlas141")
+expand_mode = 1
+
+[node name="Floor_241" type="TextureRect" parent="Environment" unique_id=143525909]
+offset_left = 64.0
+offset_top = 256.0
+offset_right = 96.0
+offset_bottom = 288.0
+mouse_filter = 2
+texture = SubResource("Atlas142")
+expand_mode = 1
+
+[node name="Floor_242" type="TextureRect" parent="Environment" unique_id=764074215]
+offset_left = 64.0
+offset_top = 288.0
+offset_right = 96.0
+offset_bottom = 320.0
+mouse_filter = 2
+texture = SubResource("Atlas143")
+expand_mode = 1
+
+[node name="Floor_243" type="TextureRect" parent="Environment" unique_id=1897630482]
+offset_left = 64.0
+offset_top = 320.0
+offset_right = 96.0
+offset_bottom = 352.0
+mouse_filter = 2
+texture = SubResource("Atlas144")
+expand_mode = 1
+
+[node name="Floor_244" type="TextureRect" parent="Environment" unique_id=15398763]
+offset_left = 96.0
+offset_top = 192.0
+offset_right = 128.0
+offset_bottom = 224.0
+mouse_filter = 2
+texture = SubResource("Atlas147")
+expand_mode = 1
+
+[node name="Floor_249" type="TextureRect" parent="Environment" unique_id=1500768878]
+offset_top = 160.0
+offset_right = 32.0
+offset_bottom = 192.0
+mouse_filter = 2
+texture = SubResource("Atlas126")
+expand_mode = 1
+
+[node name="Floor_250" type="TextureRect" parent="Environment" unique_id=1054845597]
+offset_left = 32.0
+offset_top = 160.0
+offset_right = 64.0
+offset_bottom = 192.0
+mouse_filter = 2
+texture = SubResource("Atlas133")
+expand_mode = 1
+
+[node name="Floor_251" type="TextureRect" parent="Environment" unique_id=523317597]
+offset_left = 64.0
+offset_top = 160.0
+offset_right = 96.0
+offset_bottom = 192.0
+mouse_filter = 2
+texture = SubResource("Atlas140")
+expand_mode = 1
+
+[node name="Floor_252" type="TextureRect" parent="Environment" unique_id=562364487]
+offset_left = 96.0
+offset_top = 160.0
+offset_right = 128.0
+offset_bottom = 192.0
+mouse_filter = 2
+texture = SubResource("Atlas147")
+expand_mode = 1
+
+[node name="Floor_253" type="TextureRect" parent="Environment" unique_id=751485337]
+offset_left = 128.0
+offset_top = 160.0
+offset_right = 160.0
+offset_bottom = 192.0
+mouse_filter = 2
+texture = SubResource("Atlas126")
+expand_mode = 1
+
+[node name="Floor_254" type="TextureRect" parent="Environment" unique_id=1533139612]
+offset_left = 160.0
+offset_top = 160.0
+offset_right = 192.0
+offset_bottom = 192.0
+mouse_filter = 2
+texture = SubResource("Atlas133")
+expand_mode = 1
+
+[node name="Floor_255" type="TextureRect" parent="Environment" unique_id=1870680066]
+offset_left = 192.0
+offset_top = 160.0
+offset_right = 224.0
+offset_bottom = 192.0
+mouse_filter = 2
+texture = SubResource("Atlas140")
+expand_mode = 1
+
+[node name="Floor_256" type="TextureRect" parent="Environment" unique_id=148109963]
+offset_left = 224.0
+offset_top = 160.0
+offset_right = 256.0
+offset_bottom = 192.0
+mouse_filter = 2
+texture = SubResource("Atlas147")
+expand_mode = 1
+
+[node name="Floor_257" type="TextureRect" parent="Environment" unique_id=429284766]
+offset_left = 256.0
+offset_top = 160.0
+offset_right = 288.0
+offset_bottom = 192.0
+mouse_filter = 2
+texture = SubResource("Atlas126")
+expand_mode = 1
+
+[node name="Floor_258" type="TextureRect" parent="Environment" unique_id=2084015123]
+offset_left = 288.0
+offset_top = 160.0
+offset_right = 320.0
+offset_bottom = 192.0
+mouse_filter = 2
+texture = SubResource("Atlas133")
+expand_mode = 1
+
+[node name="Floor_259" type="TextureRect" parent="Environment" unique_id=864452950]
+offset_left = 320.0
+offset_top = 160.0
+offset_right = 352.0
+offset_bottom = 192.0
+mouse_filter = 2
+texture = SubResource("Atlas140")
+expand_mode = 1
+
+[node name="Floor_260" type="TextureRect" parent="Environment" unique_id=1561850286]
+offset_left = 352.0
+offset_top = 160.0
+offset_right = 384.0
+offset_bottom = 192.0
+mouse_filter = 2
+texture = SubResource("Atlas147")
+expand_mode = 1
+
+[node name="Floor_245" type="TextureRect" parent="Environment" unique_id=1698129602]
+offset_left = 96.0
+offset_top = 224.0
+offset_right = 128.0
+offset_bottom = 256.0
+mouse_filter = 2
+texture = SubResource("Atlas148")
+expand_mode = 1
+
+[node name="Floor_246" type="TextureRect" parent="Environment" unique_id=823663477]
+offset_left = 96.0
+offset_top = 256.0
+offset_right = 128.0
+offset_bottom = 288.0
+mouse_filter = 2
+texture = SubResource("Atlas149")
+expand_mode = 1
+
+[node name="Floor_247" type="TextureRect" parent="Environment" unique_id=2120608055]
+offset_left = 96.0
+offset_top = 288.0
+offset_right = 128.0
+offset_bottom = 320.0
+mouse_filter = 2
+texture = SubResource("Atlas150")
+expand_mode = 1
+
+[node name="Floor_248" type="TextureRect" parent="Environment" unique_id=420341885]
+offset_left = 96.0
+offset_top = 320.0
+offset_right = 128.0
+offset_bottom = 352.0
+mouse_filter = 2
+texture = SubResource("Atlas151")
+expand_mode = 1
+
+[node name="Floor_142" type="TextureRect" parent="Environment" unique_id=865518881]
+offset_left = 512.0
+offset_top = 160.0
+offset_right = 544.0
+offset_bottom = 192.0
+mouse_filter = 2
+texture = SubResource("Atlas125")
+expand_mode = 1
+
+[node name="Floor_143" type="TextureRect" parent="Environment" unique_id=1308725007]
+offset_left = 512.0
+offset_top = 192.0
+offset_right = 544.0
+offset_bottom = 224.0
+mouse_filter = 2
+texture = SubResource("Atlas126")
+expand_mode = 1
+
+[node name="Floor_144" type="TextureRect" parent="Environment" unique_id=1502192611]
+offset_left = 512.0
+offset_top = 224.0
+offset_right = 544.0
+offset_bottom = 256.0
+mouse_filter = 2
+texture = SubResource("Atlas127")
+expand_mode = 1
+
+[node name="Floor_145" type="TextureRect" parent="Environment" unique_id=1401574356]
+offset_left = 512.0
+offset_top = 256.0
+offset_right = 544.0
+offset_bottom = 288.0
+mouse_filter = 2
+texture = SubResource("Atlas128")
+expand_mode = 1
+
+[node name="Floor_146" type="TextureRect" parent="Environment" unique_id=1746539875]
+offset_left = 512.0
+offset_top = 288.0
+offset_right = 544.0
+offset_bottom = 320.0
+mouse_filter = 2
+texture = SubResource("Atlas129")
+expand_mode = 1
+
+[node name="Floor_147" type="TextureRect" parent="Environment" unique_id=119741273]
+offset_left = 512.0
+offset_top = 320.0
+offset_right = 544.0
+offset_bottom = 352.0
+mouse_filter = 2
+texture = SubResource("Atlas130")
+expand_mode = 1
+
+[node name="Floor_149" type="TextureRect" parent="Environment" unique_id=1890300845]
+offset_left = 544.0
+offset_top = 160.0
+offset_right = 576.0
+offset_bottom = 192.0
+mouse_filter = 2
+texture = SubResource("Atlas132")
+expand_mode = 1
+
+[node name="Floor_150" type="TextureRect" parent="Environment" unique_id=950527525]
+offset_left = 544.0
+offset_top = 192.0
+offset_right = 576.0
+offset_bottom = 224.0
+mouse_filter = 2
+texture = SubResource("Atlas133")
+expand_mode = 1
+
+[node name="Floor_151" type="TextureRect" parent="Environment" unique_id=759651324]
+offset_left = 544.0
+offset_top = 224.0
+offset_right = 576.0
+offset_bottom = 256.0
+mouse_filter = 2
+texture = SubResource("Atlas134")
+expand_mode = 1
+
+[node name="Floor_152" type="TextureRect" parent="Environment" unique_id=1034615183]
+offset_left = 544.0
+offset_top = 256.0
+offset_right = 576.0
+offset_bottom = 288.0
+mouse_filter = 2
+texture = SubResource("Atlas135")
+expand_mode = 1
+
+[node name="Floor_153" type="TextureRect" parent="Environment" unique_id=1601950558]
+offset_left = 544.0
+offset_top = 288.0
+offset_right = 576.0
+offset_bottom = 320.0
+mouse_filter = 2
+texture = SubResource("Atlas136")
+expand_mode = 1
+
+[node name="Floor_154" type="TextureRect" parent="Environment" unique_id=1083675593]
+offset_left = 544.0
+offset_top = 320.0
+offset_right = 576.0
+offset_bottom = 352.0
+mouse_filter = 2
+texture = SubResource("Atlas137")
+expand_mode = 1
+
+[node name="Floor_156" type="TextureRect" parent="Environment" unique_id=697494257]
+offset_left = 576.0
+offset_top = 160.0
+offset_right = 608.0
+offset_bottom = 192.0
+mouse_filter = 2
+texture = SubResource("Atlas139")
+expand_mode = 1
+
+[node name="Floor_157" type="TextureRect" parent="Environment" unique_id=1284972043]
+offset_left = 576.0
+offset_top = 192.0
+offset_right = 608.0
+offset_bottom = 224.0
+mouse_filter = 2
+texture = SubResource("Atlas140")
+expand_mode = 1
+
+[node name="Floor_158" type="TextureRect" parent="Environment" unique_id=1414772123]
+offset_left = 576.0
+offset_top = 224.0
+offset_right = 608.0
+offset_bottom = 256.0
+mouse_filter = 2
+texture = SubResource("Atlas141")
+expand_mode = 1
+
+[node name="Floor_159" type="TextureRect" parent="Environment" unique_id=643901286]
+offset_left = 576.0
+offset_top = 256.0
+offset_right = 608.0
+offset_bottom = 288.0
+mouse_filter = 2
+texture = SubResource("Atlas142")
+expand_mode = 1
+
+[node name="Floor_160" type="TextureRect" parent="Environment" unique_id=159487120]
+offset_left = 576.0
+offset_top = 288.0
+offset_right = 608.0
+offset_bottom = 320.0
+mouse_filter = 2
+texture = SubResource("Atlas143")
+expand_mode = 1
+
+[node name="Floor_161" type="TextureRect" parent="Environment" unique_id=440740032]
+offset_left = 576.0
+offset_top = 320.0
+offset_right = 608.0
+offset_bottom = 352.0
+mouse_filter = 2
+texture = SubResource("Atlas144")
+expand_mode = 1
+
+[node name="Floor_163" type="TextureRect" parent="Environment" unique_id=741102275]
+offset_left = 608.0
+offset_top = 160.0
+offset_right = 640.0
+offset_bottom = 192.0
+mouse_filter = 2
+texture = SubResource("Atlas146")
+expand_mode = 1
+
+[node name="Floor_164" type="TextureRect" parent="Environment" unique_id=1275119624]
+offset_left = 608.0
+offset_top = 192.0
+offset_right = 640.0
+offset_bottom = 224.0
+mouse_filter = 2
+texture = SubResource("Atlas147")
+expand_mode = 1
+
+[node name="Floor_165" type="TextureRect" parent="Environment" unique_id=6814456]
+offset_left = 608.0
+offset_top = 224.0
+offset_right = 640.0
+offset_bottom = 256.0
+mouse_filter = 2
+texture = SubResource("Atlas148")
+expand_mode = 1
+
+[node name="Floor_166" type="TextureRect" parent="Environment" unique_id=2054420181]
+offset_left = 608.0
+offset_top = 256.0
+offset_right = 640.0
+offset_bottom = 288.0
+mouse_filter = 2
+texture = SubResource("Atlas149")
+expand_mode = 1
+
+[node name="Floor_167" type="TextureRect" parent="Environment" unique_id=7997382]
+offset_left = 608.0
+offset_top = 288.0
+offset_right = 640.0
+offset_bottom = 320.0
+mouse_filter = 2
+texture = SubResource("Atlas150")
+expand_mode = 1
+
+[node name="Floor_168" type="TextureRect" parent="Environment" unique_id=1585164404]
+offset_left = 608.0
+offset_top = 320.0
+offset_right = 640.0
+offset_bottom = 352.0
+mouse_filter = 2
+texture = SubResource("Atlas151")
+expand_mode = 1
+
+[node name="Floor_170" type="TextureRect" parent="Environment" unique_id=1601749507]
+offset_left = 384.0
+offset_top = 160.0
+offset_right = 416.0
+offset_bottom = 192.0
+mouse_filter = 2
+texture = SubResource("Atlas125")
+expand_mode = 1
+
+[node name="Floor_171" type="TextureRect" parent="Environment" unique_id=1889480372]
+offset_left = 384.0
+offset_top = 192.0
+offset_right = 416.0
+offset_bottom = 224.0
+mouse_filter = 2
+texture = SubResource("Atlas126")
+expand_mode = 1
+
+[node name="Floor_172" type="TextureRect" parent="Environment" unique_id=5757936]
+offset_left = 384.0
+offset_top = 224.0
+offset_right = 416.0
+offset_bottom = 256.0
+mouse_filter = 2
+texture = SubResource("Atlas127")
+expand_mode = 1
+
+[node name="Floor_173" type="TextureRect" parent="Environment" unique_id=963131460]
+offset_left = 384.0
+offset_top = 256.0
+offset_right = 416.0
+offset_bottom = 288.0
+mouse_filter = 2
+texture = SubResource("Atlas128")
+expand_mode = 1
+
+[node name="Floor_174" type="TextureRect" parent="Environment" unique_id=1598246852]
+offset_left = 384.0
+offset_top = 288.0
+offset_right = 416.0
+offset_bottom = 320.0
+mouse_filter = 2
+texture = SubResource("Atlas129")
+expand_mode = 1
+
+[node name="Floor_175" type="TextureRect" parent="Environment" unique_id=1221954850]
+offset_left = 384.0
+offset_top = 320.0
+offset_right = 416.0
+offset_bottom = 352.0
+mouse_filter = 2
+texture = SubResource("Atlas130")
+expand_mode = 1
+
+[node name="Floor_177" type="TextureRect" parent="Environment" unique_id=2056433258]
+offset_left = 416.0
+offset_top = 160.0
+offset_right = 448.0
+offset_bottom = 192.0
+mouse_filter = 2
+texture = SubResource("Atlas132")
+expand_mode = 1
+
+[node name="Floor_178" type="TextureRect" parent="Environment" unique_id=1498741199]
+offset_left = 416.0
+offset_top = 192.0
+offset_right = 448.0
+offset_bottom = 224.0
+mouse_filter = 2
+texture = SubResource("Atlas133")
+expand_mode = 1
+
+[node name="Floor_179" type="TextureRect" parent="Environment" unique_id=469952498]
+offset_left = 416.0
+offset_top = 224.0
+offset_right = 448.0
+offset_bottom = 256.0
+mouse_filter = 2
+texture = SubResource("Atlas134")
+expand_mode = 1
+
+[node name="Floor_180" type="TextureRect" parent="Environment" unique_id=742565181]
+offset_left = 416.0
+offset_top = 256.0
+offset_right = 448.0
+offset_bottom = 288.0
+mouse_filter = 2
+texture = SubResource("Atlas135")
+expand_mode = 1
+
+[node name="Floor_181" type="TextureRect" parent="Environment" unique_id=962169635]
+offset_left = 416.0
+offset_top = 288.0
+offset_right = 448.0
+offset_bottom = 320.0
+mouse_filter = 2
+texture = SubResource("Atlas136")
+expand_mode = 1
+
+[node name="Floor_182" type="TextureRect" parent="Environment" unique_id=2080038099]
+offset_left = 416.0
+offset_top = 320.0
+offset_right = 448.0
+offset_bottom = 352.0
+mouse_filter = 2
+texture = SubResource("Atlas137")
+expand_mode = 1
+
+[node name="Floor_184" type="TextureRect" parent="Environment" unique_id=1483421004]
+offset_left = 448.0
+offset_top = 160.0
+offset_right = 480.0
+offset_bottom = 192.0
+mouse_filter = 2
+texture = SubResource("Atlas139")
+expand_mode = 1
+
+[node name="Floor_185" type="TextureRect" parent="Environment" unique_id=2079982738]
+offset_left = 448.0
+offset_top = 192.0
+offset_right = 480.0
+offset_bottom = 224.0
+mouse_filter = 2
+texture = SubResource("Atlas140")
+expand_mode = 1
+
+[node name="Floor_186" type="TextureRect" parent="Environment" unique_id=721780156]
+offset_left = 448.0
+offset_top = 224.0
+offset_right = 480.0
+offset_bottom = 256.0
+mouse_filter = 2
+texture = SubResource("Atlas141")
+expand_mode = 1
+
+[node name="Floor_187" type="TextureRect" parent="Environment" unique_id=11666405]
+offset_left = 448.0
+offset_top = 256.0
+offset_right = 480.0
+offset_bottom = 288.0
+mouse_filter = 2
+texture = SubResource("Atlas142")
+expand_mode = 1
+
+[node name="Floor_188" type="TextureRect" parent="Environment" unique_id=1920479912]
+offset_left = 448.0
+offset_top = 288.0
+offset_right = 480.0
+offset_bottom = 320.0
+mouse_filter = 2
+texture = SubResource("Atlas143")
+expand_mode = 1
+
+[node name="Floor_189" type="TextureRect" parent="Environment" unique_id=518063247]
+offset_left = 448.0
+offset_top = 320.0
+offset_right = 480.0
+offset_bottom = 352.0
+mouse_filter = 2
+texture = SubResource("Atlas144")
+expand_mode = 1
+
+[node name="Floor_191" type="TextureRect" parent="Environment" unique_id=634921510]
+offset_left = 480.0
+offset_top = 160.0
+offset_right = 512.0
+offset_bottom = 192.0
+mouse_filter = 2
+texture = SubResource("Atlas146")
+expand_mode = 1
+
+[node name="Floor_192" type="TextureRect" parent="Environment" unique_id=360904726]
+offset_left = 480.0
+offset_top = 192.0
+offset_right = 512.0
+offset_bottom = 224.0
+mouse_filter = 2
+texture = SubResource("Atlas147")
+expand_mode = 1
+
+[node name="Floor_193" type="TextureRect" parent="Environment" unique_id=1338260958]
+offset_left = 480.0
+offset_top = 224.0
+offset_right = 512.0
+offset_bottom = 256.0
+mouse_filter = 2
+texture = SubResource("Atlas148")
+expand_mode = 1
+
+[node name="Floor_194" type="TextureRect" parent="Environment" unique_id=912976433]
+offset_left = 480.0
+offset_top = 256.0
+offset_right = 512.0
+offset_bottom = 288.0
+mouse_filter = 2
+texture = SubResource("Atlas149")
+expand_mode = 1
+
+[node name="Floor_195" type="TextureRect" parent="Environment" unique_id=785637601]
+offset_left = 480.0
+offset_top = 288.0
+offset_right = 512.0
+offset_bottom = 320.0
+mouse_filter = 2
+texture = SubResource("Atlas150")
+expand_mode = 1
+
+[node name="Floor_196" type="TextureRect" parent="Environment" unique_id=1609623048]
+offset_left = 480.0
+offset_top = 320.0
+offset_right = 512.0
+offset_bottom = 352.0
+mouse_filter = 2
+texture = SubResource("Atlas151")
+expand_mode = 1
+
+[node name="Bench" type="TextureRect" parent="Environment" unique_id=1380645355]
+offset_left = 17.0
+offset_top = 329.0
+offset_right = 113.0
+offset_bottom = 373.0
 mouse_filter = 2
 texture = SubResource("Atlas152")
 expand_mode = 1
 
-[node name="Bench_2" type="TextureRect" parent="Environment"]
-offset_left = 17
-offset_top = 410
-offset_right = 113
-offset_bottom = 454
+[node name="Bench_2" type="TextureRect" parent="Environment" unique_id=651989276]
+offset_left = 17.0
+offset_top = 410.0
+offset_right = 113.0
+offset_bottom = 454.0
 mouse_filter = 2
 texture = SubResource("Atlas153")
 expand_mode = 1
 
-[node name="Bench_3" type="TextureRect" parent="Environment"]
-offset_left = 129
-offset_top = 329
-offset_right = 225
-offset_bottom = 373
+[node name="Bench_3" type="TextureRect" parent="Environment" unique_id=1614998622]
+offset_left = 129.0
+offset_top = 329.0
+offset_right = 225.0
+offset_bottom = 373.0
 mouse_filter = 2
 texture = SubResource("Atlas154")
 expand_mode = 1
 
-[node name="Bench_4" type="TextureRect" parent="Environment"]
-offset_left = 129
-offset_top = 410
-offset_right = 225
-offset_bottom = 454
+[node name="Bench_4" type="TextureRect" parent="Environment" unique_id=250244234]
+offset_left = 129.0
+offset_top = 410.0
+offset_right = 225.0
+offset_bottom = 454.0
 mouse_filter = 2
 texture = SubResource("Atlas155")
 expand_mode = 1
 
-[node name="Plant" type="TextureRect" parent="Environment"]
-offset_left = 220
-offset_top = 321
-offset_right = 276
-offset_bottom = 373
+[node name="Plant" type="TextureRect" parent="Environment" unique_id=1560244121]
+offset_left = 248.0
+offset_top = 320.0
+offset_right = 304.0
+offset_bottom = 372.0
 mouse_filter = 2
 texture = SubResource("Atlas156")
 expand_mode = 1
 
-[node name="Plant_2" type="TextureRect" parent="Environment"]
-offset_left = 220
-offset_top = 402
-offset_right = 276
-offset_bottom = 454
+[node name="Plant_2" type="TextureRect" parent="Environment" unique_id=1678100901]
+offset_left = 248.0
+offset_top = 400.0
+offset_right = 304.0
+offset_bottom = 452.0
 mouse_filter = 2
 texture = SubResource("Atlas157")
 expand_mode = 1
 
-[node name="Desk" type="TextureRect" parent="Environment"]
-offset_left = 329
-offset_top = 348
-offset_right = 393
-offset_bottom = 398
-mouse_filter = 2
-texture = SubResource("Atlas158")
-expand_mode = 1
-
-[node name="Desk_2" type="TextureRect" parent="Environment"]
-offset_left = 419
-offset_top = 348
-offset_right = 483
-offset_bottom = 398
+[node name="Desk_2" type="TextureRect" parent="Environment" unique_id=640814551]
+offset_left = 480.0
+offset_top = 136.0
+offset_right = 544.0
+offset_bottom = 186.0
 mouse_filter = 2
 texture = SubResource("Atlas159")
 expand_mode = 1
 
-[node name="Passenger" type="Node2D" parent="Environment"]
+[node name="Passenger" type="Node2D" parent="Environment" unique_id=449260432]
 position = Vector2(346, 418)
 
-[node name="PassengerShadow" type="ColorRect" parent="Environment/Passenger"]
-offset_left = -12.959999999999999
-offset_top = -3
-offset_right = 12.959999999999999
-offset_bottom = 2
+[node name="PassengerShadow" type="ColorRect" parent="Environment/Passenger" unique_id=1689233215]
+offset_left = -12.96
+offset_top = -3.0
+offset_right = 12.96
+offset_bottom = 2.0
 mouse_filter = 2
 color = Color(0.286275, 0.156863, 0.266667, 0.4)
 
-[node name="PassengerSprite" type="TextureRect" parent="Environment/Passenger"]
-offset_left = -18
-offset_top = -54
-offset_right = 18
-offset_bottom = 0
+[node name="PassengerSprite" type="TextureRect" parent="Environment/Passenger" unique_id=2068501830]
+offset_left = -18.0
+offset_top = -54.0
+offset_right = 18.0
 mouse_filter = 2
 texture = SubResource("Atlas160")
 expand_mode = 1
 
-[node name="Passenger_2" type="Node2D" parent="Environment"]
+[node name="Passenger_2" type="Node2D" parent="Environment" unique_id=1364054114]
 position = Vector2(440, 419)
 
-[node name="PassengerShadow_2" type="ColorRect" parent="Environment/Passenger_2"]
-offset_left = -12.959999999999999
-offset_top = -3
-offset_right = 12.959999999999999
-offset_bottom = 2
+[node name="PassengerShadow_2" type="ColorRect" parent="Environment/Passenger_2" unique_id=727587967]
+offset_left = -12.96
+offset_top = -3.0
+offset_right = 12.96
+offset_bottom = 2.0
 mouse_filter = 2
 color = Color(0.286275, 0.156863, 0.266667, 0.4)
 
-[node name="PassengerSprite_2" type="TextureRect" parent="Environment/Passenger_2"]
-offset_left = -18
-offset_top = -54
-offset_right = 18
-offset_bottom = 0
+[node name="PassengerSprite_2" type="TextureRect" parent="Environment/Passenger_2" unique_id=2140853332]
+offset_left = -18.0
+offset_top = -54.0
+offset_right = 18.0
 mouse_filter = 2
 texture = SubResource("Atlas161")
 expand_mode = 1
 
-[node name="Child" type="Node2D" parent="Environment"]
+[node name="Child" type="Node2D" parent="Environment" unique_id=808316917]
 position = Vector2(468, 434)
 
-[node name="ChildShadow" type="ColorRect" parent="Environment/Child"]
+[node name="ChildShadow" type="ColorRect" parent="Environment/Child" unique_id=1617796526]
 offset_left = -9.36
-offset_top = -3
+offset_top = -3.0
 offset_right = 9.36
-offset_bottom = 2
+offset_bottom = 2.0
 mouse_filter = 2
 color = Color(0.286275, 0.156863, 0.266667, 0.4)
 
-[node name="ChildSprite" type="TextureRect" parent="Environment/Child"]
-offset_left = -13
-offset_top = -39
-offset_right = 13
-offset_bottom = 0
+[node name="ChildSprite" type="TextureRect" parent="Environment/Child" unique_id=967205433]
+offset_left = -13.0
+offset_top = -39.0
+offset_right = 13.0
 mouse_filter = 2
 texture = SubResource("Atlas162")
 expand_mode = 1
 
-[node name="FormCheck" type="Node2D" parent="Environment"]
+[node name="FormCheck" type="Node2D" parent="Environment" unique_id=209685331]
 position = Vector2(333, 337)
 
-[node name="Background" type="ColorRect" parent="Environment/FormCheck"]
-offset_right = 75
-offset_bottom = 19
+[node name="Background" type="ColorRect" parent="Environment/FormCheck" unique_id=739843389]
+offset_left = 211.0
+offset_top = -257.0
+offset_right = 286.0
+offset_bottom = -238.0
 mouse_filter = 2
 color = Color(0.094118, 0.141176, 0.239216, 1)
 
-[node name="Highlight" type="ColorRect" parent="Environment/FormCheck"]
-offset_right = 75
-offset_bottom = 1
-mouse_filter = 2
-color = Color(0.454902, 0.521569, 0.607843, 1)
-
-[node name="Text" type="Label" parent="Environment/FormCheck"]
-offset_left = 9
-offset_top = 1
-mouse_filter = 2
+[node name="Text" type="Label" parent="Environment/FormCheck" unique_id=981706971]
+offset_left = 219.0
+offset_top = -257.0
+offset_right = 281.0
+offset_bottom = -242.0
+theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
-theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 text = "FORM CHECK"
 
-[node name="Immigration_2" type="Node2D" parent="Environment"]
+[node name="Immigration_2" type="Node2D" parent="Environment" unique_id=531654872]
 position = Vector2(23, 319)
 
-[node name="Background" type="ColorRect" parent="Environment/Immigration_2"]
-offset_right = 103
-offset_bottom = 19
-mouse_filter = 2
-color = Color(0.094118, 0.141176, 0.239216, 1)
-
-[node name="Highlight" type="ColorRect" parent="Environment/Immigration_2"]
-offset_right = 103
-offset_bottom = 1
+[node name="Highlight" type="ColorRect" parent="Environment/Immigration_2" unique_id=1377790042]
+offset_right = 103.0
+offset_bottom = 1.0
 mouse_filter = 2
 color = Color(0.454902, 0.521569, 0.607843, 1)
 
-[node name="Text" type="Label" parent="Environment/Immigration_2"]
-offset_left = 9
-offset_top = 1
-mouse_filter = 2
-theme_override_fonts/font = ExtResource("R1")
-theme_override_font_sizes/font_size = 10
-theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
-text = "IMMIGRATION  ↑"
-
-[node name="Assistant" type="Node2D" parent="Environment"]
+[node name="Assistant" type="Node2D" parent="Environment" unique_id=967964458]
 position = Vector2(298, 175)
 
-[node name="AssistantShadow" type="ColorRect" parent="Environment/Assistant"]
-offset_left = -12.959999999999999
-offset_top = -3
-offset_right = 12.959999999999999
-offset_bottom = 2
+[node name="AssistantShadow" type="ColorRect" parent="Environment/Assistant" unique_id=964165342]
+offset_left = -12.96
+offset_top = -3.0
+offset_right = 12.96
+offset_bottom = 2.0
 mouse_filter = 2
 color = Color(0.286275, 0.156863, 0.266667, 0.4)
 
-[node name="AssistantSprite" type="TextureRect" parent="Environment/Assistant"]
-offset_left = -18
-offset_top = -54
-offset_right = 18
-offset_bottom = 0
-mouse_filter = 2
-texture = SubResource("Atlas163")
-expand_mode = 1
-
-[node name="Desk_3" type="TextureRect" parent="Environment"]
-offset_left = 278
-offset_top = 135
-offset_right = 342
-offset_bottom = 185
+[node name="Desk_3" type="TextureRect" parent="Environment" unique_id=1664360501]
+offset_left = 278.0
+offset_top = 135.0
+offset_right = 342.0
+offset_bottom = 185.0
 mouse_filter = 2
 texture = SubResource("Atlas164")
 expand_mode = 1
 
-[node name="Assistant_2" type="Node2D" parent="Environment"]
+[node name="Assistant_2" type="Node2D" parent="Environment" unique_id=1502573149]
 position = Vector2(419, 175)
 
-[node name="AssistantShadow_2" type="ColorRect" parent="Environment/Assistant_2"]
-offset_left = -12.959999999999999
-offset_top = -3
-offset_right = 12.959999999999999
-offset_bottom = 2
+[node name="AssistantShadow_2" type="ColorRect" parent="Environment/Assistant_2" unique_id=745171685]
+offset_left = -12.96
+offset_top = -3.0
+offset_right = 12.96
+offset_bottom = 2.0
 mouse_filter = 2
 color = Color(0.286275, 0.156863, 0.266667, 0.4)
 
-[node name="AssistantSprite_2" type="TextureRect" parent="Environment/Assistant_2"]
-offset_left = -18
-offset_top = -54
-offset_right = 18
-offset_bottom = 0
-mouse_filter = 2
-texture = SubResource("Atlas165")
-expand_mode = 1
-
-[node name="Desk_4" type="TextureRect" parent="Environment"]
-offset_left = 399
-offset_top = 135
-offset_right = 463
-offset_bottom = 185
+[node name="Desk_4" type="TextureRect" parent="Environment" unique_id=1584832204]
+offset_left = 376.0
+offset_top = 136.0
+offset_right = 440.0
+offset_bottom = 186.0
 mouse_filter = 2
 texture = SubResource("Atlas166")
 expand_mode = 1
 
-[node name="Assistant_3" type="Node2D" parent="Environment"]
+[node name="Assistant_3" type="Node2D" parent="Environment" unique_id=1501273890]
 position = Vector2(540, 175)
 
-[node name="AssistantShadow_3" type="ColorRect" parent="Environment/Assistant_3"]
-offset_left = -12.959999999999999
-offset_top = -3
-offset_right = 12.959999999999999
-offset_bottom = 2
-mouse_filter = 2
-color = Color(0.286275, 0.156863, 0.266667, 0.4)
-
-[node name="AssistantSprite_3" type="TextureRect" parent="Environment/Assistant_3"]
-offset_left = -18
-offset_top = -54
-offset_right = 18
-offset_bottom = 0
-mouse_filter = 2
-texture = SubResource("Atlas167")
-expand_mode = 1
-
-[node name="Desk_5" type="TextureRect" parent="Environment"]
-offset_left = 520
-offset_top = 135
-offset_right = 584
-offset_bottom = 185
+[node name="Desk_5" type="TextureRect" parent="Environment" unique_id=815160765]
+offset_left = 568.0
+offset_top = 136.0
+offset_right = 632.0
+offset_bottom = 186.0
 mouse_filter = 2
 texture = SubResource("Atlas168")
 expand_mode = 1
 
-[node name="Assistance" type="Node2D" parent="Environment"]
+[node name="Assistance" type="Node2D" parent="Environment" unique_id=2076207192]
 position = Vector2(344, 74)
 
-[node name="Background" type="ColorRect" parent="Environment/Assistance"]
-offset_right = 150
-offset_bottom = 19
+[node name="Background" type="ColorRect" parent="Environment/Assistance" unique_id=1696011175]
+offset_right = 150.0
+offset_bottom = 19.0
 mouse_filter = 2
 color = Color(0.094118, 0.141176, 0.239216, 1)
 
-[node name="Highlight" type="ColorRect" parent="Environment/Assistance"]
-offset_right = 150
-offset_bottom = 1
+[node name="Highlight" type="ColorRect" parent="Environment/Assistance" unique_id=652413013]
+offset_right = 150.0
+offset_bottom = 1.0
 mouse_filter = 2
 color = Color(0.454902, 0.521569, 0.607843, 1)
 
-[node name="Text" type="Label" parent="Environment/Assistance"]
-offset_left = 9
-offset_top = 1
-mouse_filter = 2
+[node name="Text" type="Label" parent="Environment/Assistance" unique_id=939808991]
+offset_left = 9.0
+offset_top = 1.0
+theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
-theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 text = "ARRIVAL CARD ASSISTANCE"
 
-[node name="Barrier" type="TextureRect" parent="Environment"]
-offset_left = 237
-offset_top = 213
-offset_right = 251
-offset_bottom = 243
-mouse_filter = 2
-texture = SubResource("Atlas169")
-expand_mode = 1
+[node name="NPCs" type="Node2D" parent="." unique_id=684206482]
 
-[node name="Rope" type="ColorRect" parent="Environment"]
-offset_left = 244
-offset_top = 221
-offset_right = 282
-offset_bottom = 224
-mouse_filter = 2
-color = Color(0.705882, 0.372549, 0.34902, 1)
+[node name="Collisions" type="Node2D" parent="." unique_id=761906113]
 
-[node name="Barrier_2" type="TextureRect" parent="Environment"]
-offset_left = 275
-offset_top = 213
-offset_right = 289
-offset_bottom = 243
-mouse_filter = 2
-texture = SubResource("Atlas170")
-expand_mode = 1
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=1223995471]
 
-[node name="Rope_2" type="ColorRect" parent="Environment"]
-offset_left = 282
-offset_top = 221
-offset_right = 320
-offset_bottom = 224
-mouse_filter = 2
-color = Color(0.705882, 0.372549, 0.34902, 1)
-
-[node name="Barrier_3" type="TextureRect" parent="Environment"]
-offset_left = 313
-offset_top = 213
-offset_right = 327
-offset_bottom = 243
-mouse_filter = 2
-texture = SubResource("Atlas171")
-expand_mode = 1
-
-[node name="Rope_3" type="ColorRect" parent="Environment"]
-offset_left = 320
-offset_top = 221
-offset_right = 358
-offset_bottom = 224
-mouse_filter = 2
-color = Color(0.705882, 0.372549, 0.34902, 1)
-
-[node name="Barrier_4" type="TextureRect" parent="Environment"]
-offset_left = 351
-offset_top = 213
-offset_right = 365
-offset_bottom = 243
-mouse_filter = 2
-texture = SubResource("Atlas172")
-expand_mode = 1
-
-[node name="Rope_4" type="ColorRect" parent="Environment"]
-offset_left = 358
-offset_top = 221
-offset_right = 396
-offset_bottom = 224
-mouse_filter = 2
-color = Color(0.705882, 0.372549, 0.34902, 1)
-
-[node name="Barrier_5" type="TextureRect" parent="Environment"]
-offset_left = 389
-offset_top = 213
-offset_right = 403
-offset_bottom = 243
-mouse_filter = 2
-texture = SubResource("Atlas173")
-expand_mode = 1
-
-[node name="documents" type="Marker2D" parent="SpawnPoints"]
+[node name="documents" type="Marker2D" parent="SpawnPoints" unique_id=94256130]
 position = Vector2(567, 475)
 
-[node name="documents_2" type="Marker2D" parent="Objectives"]
+[node name="documents4" type="Marker2D" parent="SpawnPoints" unique_id=1002816308]
+position = Vector2(311, 251)
+
+[node name="documents5" type="Marker2D" parent="SpawnPoints" unique_id=329384435]
+position = Vector2(183, 251)
+
+[node name="documents6" type="Marker2D" parent="SpawnPoints" unique_id=375611410]
+position = Vector2(55, 251)
+
+[node name="documents2" type="Marker2D" parent="SpawnPoints" unique_id=1946520439]
+position = Vector2(567, 251)
+
+[node name="documents3" type="Marker2D" parent="SpawnPoints" unique_id=1844030866]
+position = Vector2(439, 251)
+
+[node name="Objectives" type="Node2D" parent="." unique_id=453085855]
+
+[node name="documents_2" type="Marker2D" parent="Objectives" unique_id=842795147]
 position = Vector2(183, 233)
 
-[node name="inspection" type="Marker2D" parent="Objectives"]
+[node name="inspection" type="Marker2D" parent="Objectives" unique_id=1391171016]
 position = Vector2(63, 218)
+
+[node name="inspection2" type="Marker2D" parent="Objectives" unique_id=1595281908]
+position = Vector2(63, 186)
+
+[node name="inspection3" type="Marker2D" parent="Objectives" unique_id=1113697905]
+position = Vector2(191, 186)
+
+[node name="inspection4" type="Marker2D" parent="Objectives" unique_id=1320979512]
+position = Vector2(319, 186)
+
+[node name="Exits" type="Node2D" parent="." unique_id=2027176085]

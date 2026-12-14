@@ -28,7 +28,7 @@ func _run() -> void:
 	if OS.get_environment("PUDONG_TEST")!="1" or FileAccess.file_exists("user://pudong_words.cfg"):
 		quit(2)
 		return
-	change_scene_to_file("res://scenes/airport/journey.tscn")
+	change_scene_to_file("res://scenes/journey/journey.tscn")
 	await scene_changed
 	g = current_scene
 	g._choose(1)
@@ -121,7 +121,7 @@ func _arrival() -> void:
 	root.gui_get_focus_owner().text_submitted.emit(route.arrival.reading)
 	_press("Continue")
 	assert(not g.art.picked)
-	var loaded = preload("res://scripts/airport/word_book.gd").new()
+	var loaded = preload("res://scripts/journey/word_book.gd").new()
 	assert(loaded.file.get_value("visited_suzhou","stored"))
 	assert(loaded.file.get_value("visited_suzhou","pin")==pin)
 	g.art.feet = Vector2(557,217)

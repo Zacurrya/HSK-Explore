@@ -13,7 +13,7 @@ func _run() -> void:
 	if OS.get_environment("PUDONG_TEST")!="1" or FileAccess.file_exists("user://pudong_words.cfg"):
 		quit(2)
 		return
-	change_scene_to_file("res://scenes/airport/journey.tscn")
+	change_scene_to_file("res://scenes/journey/journey.tscn")
 	await scene_changed
 	game = current_scene
 	game._choose(0)
@@ -152,7 +152,7 @@ func _run() -> void:
 		assert(game.book.file.get_value("street",neighbour.speaker,false))
 		game._night_walk_hud()
 	assert(game.book.file.get_section_keys("street").size()==7)
-	var saved = preload("res://scripts/airport/word_book.gd").new()
+	var saved = preload("res://scripts/journey/word_book.gd").new()
 	assert(saved.file.get_value("phone","spent")==32)
 	assert(saved.file.get_value("phone","recent").size()==3)
 	apps.at_shop(game)

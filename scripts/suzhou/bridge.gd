@@ -6,7 +6,7 @@ const ALT := preload("res://assets/art/cinematics/suzhou/alternate_salute.png")
 const FAREWELL := preload("res://assets/art/cinematics/suzhou/lin_tao_farewell.png")
 const HELI := preload("res://assets/art/props/canal_helicopter.png")
 const WILLOW := preload("res://assets/art/props/willow.png")
-const Day := preload("res://scripts/airport/jiangnan_art.gd")
+const Day := preload("res://scripts/suzhou/jiangnan_art.gd")
 var game
 var chapter
 var layers: Array[Node2D] = []

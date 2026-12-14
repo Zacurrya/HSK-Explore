@@ -1,7 +1,7 @@
 extends Control
 ## Static menu layout is baked in main_menu.tscn. Only behaviour belongs here.
-const Journey := preload("res://scenes/airport/journey.tscn")
-var book := preload("res://scripts/airport/word_book.gd").new()
+const Journey := preload("res://scenes/journey/journey.tscn")
+var book := preload("res://scripts/journey/word_book.gd").new()
 var opening := false
 var voice_settings := ConfigFile.new()
 var previous_focus: Control
