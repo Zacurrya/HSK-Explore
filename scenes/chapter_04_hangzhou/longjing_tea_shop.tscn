@@ -1,4 +1,6 @@
-[gd_scene load_steps=31 format=3]
+[gd_scene load_steps=32 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="GreyboxBubble"]
 
 [sub_resource type="RectangleShape2D" id="Rect_0"]
 size = Vector2(896, 96)
@@ -585,6 +587,14 @@ theme_override_font_sizes/font_size = 11
 text = "Tea Server"
 mouse_filter = 2
 
+[node name="InteractionBubble" parent="NPCs/tea_server" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "orange"
+dialogue_id = "hangzhou.story.tea_server.29"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("longjing_tea_shop")
+metadata/draft_encounter_ids = PackedStringArray("hangzhou.story.tea_server.29", "hangzhou.story.tea_server.31")
+
 [node name="tea_server" type="Marker2D" parent="Objectives"]
 position = Vector2(112, 232)
 metadata/dialogue_id = "hangzhou.story.tea_server.29"
@@ -609,6 +619,14 @@ offset_top = -62.0
 theme_override_font_sizes/font_size = 11
 text = "Breakfast Vendor"
 mouse_filter = 2
+
+[node name="InteractionBubble" parent="NPCs/breakfast_vendor" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "orange"
+dialogue_id = "hangzhou.story.breakfast_vendor.30"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("longjing_tea_shop")
+metadata/draft_encounter_ids = PackedStringArray("hangzhou.story.breakfast_vendor.30")
 
 [node name="breakfast_vendor" type="Marker2D" parent="Objectives"]
 position = Vector2(752, 200)
@@ -635,6 +653,14 @@ theme_override_font_sizes/font_size = 11
 text = "Tea Guests"
 mouse_filter = 2
 
+[node name="InteractionBubble" parent="NPCs/tea_guests" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "orange"
+dialogue_id = "hangzhou.story.tea_guests.32"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("longjing_tea_shop")
+metadata/draft_encounter_ids = PackedStringArray("hangzhou.story.tea_guests.32")
+
 [node name="tea_guests" type="Marker2D" parent="Objectives"]
 position = Vector2(176, 552)
 metadata/dialogue_id = "hangzhou.story.tea_guests.32"
@@ -659,6 +685,14 @@ offset_top = -62.0
 theme_override_font_sizes/font_size = 11
 text = "Gift Customer"
 mouse_filter = 2
+
+[node name="InteractionBubble" parent="NPCs/gift_customer" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "orange"
+dialogue_id = "hangzhou.story.gift_customer.33"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("longjing_tea_shop")
+metadata/draft_encounter_ids = PackedStringArray("hangzhou.story.gift_customer.33")
 
 [node name="gift_customer" type="Marker2D" parent="Objectives"]
 position = Vector2(784, 584)
@@ -685,6 +719,14 @@ theme_override_font_sizes/font_size = 11
 text = "Tea Vendor"
 mouse_filter = 2
 
+[node name="InteractionBubble" parent="NPCs/tea_vendor" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "orange"
+dialogue_id = "hangzhou.story.tea_vendor.34"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("longjing_tea_shop")
+metadata/draft_encounter_ids = PackedStringArray("hangzhou.story.tea_vendor.34", "hangzhou.story.tea_vendor.35")
+
 [node name="tea_vendor" type="Marker2D" parent="Objectives"]
 position = Vector2(496, 392)
 metadata/dialogue_id = "hangzhou.story.tea_vendor.34"
@@ -709,6 +751,14 @@ offset_top = -62.0
 theme_override_font_sizes/font_size = 11
 text = "Tea Master"
 mouse_filter = 2
+
+[node name="InteractionBubble" parent="NPCs/tea_master" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "orange"
+dialogue_id = "hangzhou.story.tea_master.36"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("longjing_tea_shop")
+metadata/draft_encounter_ids = PackedStringArray("hangzhou.story.tea_master.36")
 
 [node name="tea_master" type="Marker2D" parent="Objectives"]
 position = Vector2(304, 168)

@@ -1,4 +1,6 @@
-[gd_scene load_steps=31 format=3]
+[gd_scene load_steps=32 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="GreyboxBubble"]
 
 [sub_resource type="RectangleShape2D" id="Rect_0"]
 size = Vector2(896, 96)
@@ -597,6 +599,14 @@ theme_override_font_sizes/font_size = 11
 text = "Shelter Guest"
 mouse_filter = 2
 
+[node name="InteractionBubble" parent="NPCs/shelter_guest" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "orange"
+dialogue_id = "huangshan.story.shelter_guest.11"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("huangshan_shelter")
+metadata/draft_encounter_ids = PackedStringArray("huangshan.story.shelter_guest.11")
+
 [node name="shelter_guest" type="Marker2D" parent="Objectives"]
 position = Vector2(112, 232)
 metadata/dialogue_id = "huangshan.story.shelter_guest.11"
@@ -621,6 +631,14 @@ offset_top = -62.0
 theme_override_font_sizes/font_size = 11
 text = "Trail Guide"
 mouse_filter = 2
+
+[node name="InteractionBubble" parent="NPCs/trail_guide" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "orange"
+dialogue_id = "huangshan.story.trail_guide.12"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("huangshan_shelter")
+metadata/draft_encounter_ids = PackedStringArray("huangshan.story.trail_guide.12")
 
 [node name="trail_guide" type="Marker2D" parent="Objectives"]
 position = Vector2(720, 200)
@@ -647,6 +665,14 @@ theme_override_font_sizes/font_size = 11
 text = "Unwell Guest"
 mouse_filter = 2
 
+[node name="InteractionBubble" parent="NPCs/unwell_guest" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "orange"
+dialogue_id = "huangshan.story.unwell_guest.13"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("huangshan_shelter")
+metadata/draft_encounter_ids = PackedStringArray("huangshan.story.unwell_guest.13", "huangshan.story.unwell_guest.15")
+
 [node name="unwell_guest" type="Marker2D" parent="Objectives"]
 position = Vector2(176, 552)
 metadata/dialogue_id = "huangshan.story.unwell_guest.13"
@@ -672,6 +698,14 @@ theme_override_font_sizes/font_size = 11
 text = "Shelter Host"
 mouse_filter = 2
 
+[node name="InteractionBubble" parent="NPCs/shelter_host" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "orange"
+dialogue_id = "huangshan.story.shelter_host.16"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("huangshan_shelter")
+metadata/draft_encounter_ids = PackedStringArray("huangshan.story.shelter_host.16", "huangshan.story.shelter_host.18")
+
 [node name="shelter_host" type="Marker2D" parent="Objectives"]
 position = Vector2(784, 584)
 metadata/dialogue_id = "huangshan.story.shelter_host.16"
@@ -696,6 +730,14 @@ offset_top = -62.0
 theme_override_font_sizes/font_size = 11
 text = "Hiker"
 mouse_filter = 2
+
+[node name="InteractionBubble" parent="NPCs/hiker" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "orange"
+dialogue_id = "huangshan.story.hiker.17"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("huangshan_shelter")
+metadata/draft_encounter_ids = PackedStringArray("huangshan.story.hiker.17")
 
 [node name="hiker" type="Marker2D" parent="Objectives"]
 position = Vector2(496, 392)

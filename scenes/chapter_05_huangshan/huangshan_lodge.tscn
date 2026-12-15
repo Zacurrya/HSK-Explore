@@ -1,4 +1,6 @@
-[gd_scene load_steps=45 format=3]
+[gd_scene load_steps=46 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="GreyboxBubble"]
 
 [sub_resource type="RectangleShape2D" id="Rect_0"]
 size = Vector2(960, 64)
@@ -799,6 +801,14 @@ theme_override_font_sizes/font_size = 11
 text = "Equipment Clerk"
 mouse_filter = 2
 
+[node name="InteractionBubble" parent="NPCs/equipment_clerk" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "orange"
+dialogue_id = "huangshan.story.equipment_clerk.03"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("huangshan_lodge")
+metadata/draft_encounter_ids = PackedStringArray("huangshan.story.equipment_clerk.03")
+
 [node name="equipment_clerk" type="Marker2D" parent="Objectives"]
 position = Vector2(144, 232)
 metadata/dialogue_id = "huangshan.story.equipment_clerk.03"
@@ -823,6 +833,14 @@ offset_top = -62.0
 theme_override_font_sizes/font_size = 11
 text = "Hiker"
 mouse_filter = 2
+
+[node name="InteractionBubble" parent="NPCs/hiker" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "orange"
+dialogue_id = "huangshan.story.hiker.04"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("huangshan_lodge")
+metadata/draft_encounter_ids = PackedStringArray("huangshan.story.hiker.04")
 
 [node name="hiker" type="Marker2D" parent="Objectives"]
 position = Vector2(784, 232)
@@ -849,6 +867,14 @@ theme_override_font_sizes/font_size = 11
 text = "Lodge Helper"
 mouse_filter = 2
 
+[node name="InteractionBubble" parent="NPCs/lodge_helper" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "orange"
+dialogue_id = "huangshan.story.lodge_helper.06"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("huangshan_lodge")
+metadata/draft_encounter_ids = PackedStringArray("huangshan.story.lodge_helper.06")
+
 [node name="lodge_helper" type="Marker2D" parent="Objectives"]
 position = Vector2(176, 520)
 metadata/dialogue_id = "huangshan.story.lodge_helper.06"
@@ -873,6 +899,14 @@ offset_top = -62.0
 theme_override_font_sizes/font_size = 11
 text = "Lodge Host"
 mouse_filter = 2
+
+[node name="InteractionBubble" parent="NPCs/lodge_host" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "orange"
+dialogue_id = "huangshan.story.lodge_host.08"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("huangshan_lodge")
+metadata/draft_encounter_ids = PackedStringArray("huangshan.story.lodge_host.08", "huangshan.story.lodge_host.09")
 
 [node name="lodge_host" type="Marker2D" parent="Objectives"]
 position = Vector2(720, 616)
@@ -899,6 +933,14 @@ theme_override_font_sizes/font_size = 11
 text = "Room Attendant"
 mouse_filter = 2
 
+[node name="InteractionBubble" parent="NPCs/room_attendant" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "orange"
+dialogue_id = "huangshan.story.room_attendant.10"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("huangshan_lodge")
+metadata/draft_encounter_ids = PackedStringArray("huangshan.story.room_attendant.10")
+
 [node name="room_attendant" type="Marker2D" parent="Objectives"]
 position = Vector2(496, 392)
 metadata/dialogue_id = "huangshan.story.room_attendant.10"
@@ -923,6 +965,14 @@ offset_top = -62.0
 theme_override_font_sizes/font_size = 11
 text = "Lodge Cook"
 mouse_filter = 2
+
+[node name="InteractionBubble" parent="NPCs/lodge_cook" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "orange"
+dialogue_id = "huangshan.story.lodge_cook.19"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("huangshan_lodge")
+metadata/draft_encounter_ids = PackedStringArray("huangshan.story.lodge_cook.19")
 
 [node name="lodge_cook" type="Marker2D" parent="Objectives"]
 position = Vector2(336, 168)

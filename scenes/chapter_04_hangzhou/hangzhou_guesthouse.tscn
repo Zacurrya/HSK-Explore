@@ -1,4 +1,6 @@
-[gd_scene load_steps=45 format=3]
+[gd_scene load_steps=46 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="GreyboxBubble"]
 
 [sub_resource type="RectangleShape2D" id="Rect_0"]
 size = Vector2(960, 64)
@@ -799,6 +801,14 @@ theme_override_font_sizes/font_size = 11
 text = "Host Grandma"
 mouse_filter = 2
 
+[node name="InteractionBubble" parent="NPCs/host_grandma" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "orange"
+dialogue_id = "hangzhou.story.host_grandma.05"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("hangzhou_guesthouse")
+metadata/draft_encounter_ids = PackedStringArray("hangzhou.story.host_grandma.05", "hangzhou.story.host_grandma.06", "hangzhou.story.host_grandma.13", "hangzhou.story.host_grandma.15")
+
 [node name="host_grandma" type="Marker2D" parent="Objectives"]
 position = Vector2(144, 232)
 metadata/dialogue_id = "hangzhou.story.host_grandma.05"
@@ -823,6 +833,14 @@ offset_top = -62.0
 theme_override_font_sizes/font_size = 11
 text = "Returning Guest"
 mouse_filter = 2
+
+[node name="InteractionBubble" parent="NPCs/returning_guest" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "orange"
+dialogue_id = "hangzhou.story.returning_guest.07"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("hangzhou_guesthouse")
+metadata/draft_encounter_ids = PackedStringArray("hangzhou.story.returning_guest.07", "hangzhou.story.returning_guest.09")
 
 [node name="returning_guest" type="Marker2D" parent="Objectives"]
 position = Vector2(784, 232)
@@ -849,6 +867,14 @@ theme_override_font_sizes/font_size = 11
 text = "Calendar Keeper"
 mouse_filter = 2
 
+[node name="InteractionBubble" parent="NPCs/calendar_keeper" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "orange"
+dialogue_id = "hangzhou.story.calendar_keeper.08"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("hangzhou_guesthouse")
+metadata/draft_encounter_ids = PackedStringArray("hangzhou.story.calendar_keeper.08")
+
 [node name="calendar_keeper" type="Marker2D" parent="Objectives"]
 position = Vector2(176, 520)
 metadata/dialogue_id = "hangzhou.story.calendar_keeper.08"
@@ -873,6 +899,14 @@ offset_top = -62.0
 theme_override_font_sizes/font_size = 11
 text = "Host Grandpa"
 mouse_filter = 2
+
+[node name="InteractionBubble" parent="NPCs/host_grandpa" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "orange"
+dialogue_id = "hangzhou.story.host_grandpa.10"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("hangzhou_guesthouse")
+metadata/draft_encounter_ids = PackedStringArray("hangzhou.story.host_grandpa.10")
 
 [node name="host_grandpa" type="Marker2D" parent="Objectives"]
 position = Vector2(720, 616)
@@ -899,6 +933,14 @@ theme_override_font_sizes/font_size = 11
 text = "Breakfast Cook"
 mouse_filter = 2
 
+[node name="InteractionBubble" parent="NPCs/breakfast_cook" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "orange"
+dialogue_id = "hangzhou.story.breakfast_cook.11"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("hangzhou_guesthouse")
+metadata/draft_encounter_ids = PackedStringArray("hangzhou.story.breakfast_cook.11", "hangzhou.story.breakfast_cook.12")
+
 [node name="breakfast_cook" type="Marker2D" parent="Objectives"]
 position = Vector2(496, 392)
 metadata/dialogue_id = "hangzhou.story.breakfast_cook.11"
@@ -923,6 +965,14 @@ offset_top = -62.0
 theme_override_font_sizes/font_size = 11
 text = "Tired Guest"
 mouse_filter = 2
+
+[node name="InteractionBubble" parent="NPCs/tired_guest" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "orange"
+dialogue_id = "hangzhou.story.tired_guest.14"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("hangzhou_guesthouse")
+metadata/draft_encounter_ids = PackedStringArray("hangzhou.story.tired_guest.14")
 
 [node name="tired_guest" type="Marker2D" parent="Objectives"]
 position = Vector2(336, 168)
@@ -949,6 +999,14 @@ theme_override_font_sizes/font_size = 11
 text = "Host Daughter"
 mouse_filter = 2
 
+[node name="InteractionBubble" parent="NPCs/host_daughter" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "orange"
+dialogue_id = "hangzhou.story.host_daughter.16"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("hangzhou_guesthouse")
+metadata/draft_encounter_ids = PackedStringArray("hangzhou.story.host_daughter.16")
+
 [node name="host_daughter" type="Marker2D" parent="Objectives"]
 position = Vector2(656, 584)
 metadata/dialogue_id = "hangzhou.story.host_daughter.16"
@@ -973,6 +1031,14 @@ offset_top = -62.0
 theme_override_font_sizes/font_size = 11
 text = "Host Son"
 mouse_filter = 2
+
+[node name="InteractionBubble" parent="NPCs/host_son" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "orange"
+dialogue_id = "hangzhou.story.host_son.17"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("hangzhou_guesthouse")
+metadata/draft_encounter_ids = PackedStringArray("hangzhou.story.host_son.17")
 
 [node name="host_son" type="Marker2D" parent="Objectives"]
 position = Vector2(208, 392)
@@ -999,6 +1065,14 @@ theme_override_font_sizes/font_size = 11
 text = "Neighbour Parent"
 mouse_filter = 2
 
+[node name="InteractionBubble" parent="NPCs/neighbour_parent" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "orange"
+dialogue_id = "hangzhou.story.neighbour_parent.18"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("hangzhou_guesthouse")
+metadata/draft_encounter_ids = PackedStringArray("hangzhou.story.neighbour_parent.18")
+
 [node name="neighbour_parent" type="Marker2D" parent="Objectives"]
 position = Vector2(752, 392)
 metadata/dialogue_id = "hangzhou.story.neighbour_parent.18"
@@ -1023,6 +1097,14 @@ offset_top = -62.0
 theme_override_font_sizes/font_size = 11
 text = "Photo Guest"
 mouse_filter = 2
+
+[node name="InteractionBubble" parent="NPCs/photo_guest" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "orange"
+dialogue_id = "hangzhou.story.photo_guest.19"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("hangzhou_guesthouse")
+metadata/draft_encounter_ids = PackedStringArray("hangzhou.story.photo_guest.19")
 
 [node name="photo_guest" type="Marker2D" parent="Objectives"]
 position = Vector2(496, 232)

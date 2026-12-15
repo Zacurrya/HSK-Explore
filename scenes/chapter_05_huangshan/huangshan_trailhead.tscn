@@ -1,4 +1,6 @@
-[gd_scene load_steps=26 format=3]
+[gd_scene load_steps=27 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="GreyboxBubble"]
 
 [sub_resource type="RectangleShape2D" id="Rect_0"]
 size = Vector2(1024, 96)
@@ -510,6 +512,14 @@ theme_override_font_sizes/font_size = 11
 text = "Forecast Attendant"
 mouse_filter = 2
 
+[node name="InteractionBubble" parent="NPCs/forecast_attendant" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "orange"
+dialogue_id = "huangshan.story.forecast_attendant.01"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("huangshan_trailhead")
+metadata/draft_encounter_ids = PackedStringArray("huangshan.story.forecast_attendant.01")
+
 [node name="forecast_attendant" type="Marker2D" parent="Objectives"]
 position = Vector2(112, 168)
 metadata/dialogue_id = "huangshan.story.forecast_attendant.01"
@@ -534,6 +544,14 @@ offset_top = -62.0
 theme_override_font_sizes/font_size = 11
 text = "Hiker"
 mouse_filter = 2
+
+[node name="InteractionBubble" parent="NPCs/hiker" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "orange"
+dialogue_id = "huangshan.story.hiker.02"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("huangshan_trailhead")
+metadata/draft_encounter_ids = PackedStringArray("huangshan.story.hiker.02")
 
 [node name="hiker" type="Marker2D" parent="Objectives"]
 position = Vector2(816, 168)
@@ -560,6 +578,14 @@ theme_override_font_sizes/font_size = 11
 text = "Path Guide"
 mouse_filter = 2
 
+[node name="InteractionBubble" parent="NPCs/path_guide" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "orange"
+dialogue_id = "huangshan.story.path_guide.05"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("huangshan_trailhead")
+metadata/draft_encounter_ids = PackedStringArray("huangshan.story.path_guide.05")
+
 [node name="path_guide" type="Marker2D" parent="Objectives"]
 position = Vector2(176, 616)
 metadata/dialogue_id = "huangshan.story.path_guide.05"
@@ -584,6 +610,14 @@ offset_top = -62.0
 theme_override_font_sizes/font_size = 11
 text = "Trail Volunteer"
 mouse_filter = 2
+
+[node name="InteractionBubble" parent="NPCs/trail_volunteer" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "orange"
+dialogue_id = "huangshan.story.trail_volunteer.07"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("huangshan_trailhead")
+metadata/draft_encounter_ids = PackedStringArray("huangshan.story.trail_volunteer.07")
 
 [node name="trail_volunteer" type="Marker2D" parent="Objectives"]
 position = Vector2(848, 648)

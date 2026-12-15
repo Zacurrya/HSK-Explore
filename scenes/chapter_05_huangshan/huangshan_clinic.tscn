@@ -1,4 +1,6 @@
-[gd_scene load_steps=45 format=3]
+[gd_scene load_steps=46 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="GreyboxBubble"]
 
 [sub_resource type="RectangleShape2D" id="Rect_0"]
 size = Vector2(960, 64)
@@ -798,6 +800,14 @@ offset_top = -62.0
 theme_override_font_sizes/font_size = 11
 text = "Clinic Receptionist"
 mouse_filter = 2
+
+[node name="InteractionBubble" parent="NPCs/clinic_receptionist" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "orange"
+dialogue_id = "huangshan.story.clinic_receptionist.14"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("huangshan_clinic")
+metadata/draft_encounter_ids = PackedStringArray("huangshan.story.clinic_receptionist.14")
 
 [node name="clinic_receptionist" type="Marker2D" parent="Objectives"]
 position = Vector2(144, 232)

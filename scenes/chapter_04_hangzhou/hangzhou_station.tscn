@@ -1,4 +1,6 @@
-[gd_scene load_steps=35 format=3]
+[gd_scene load_steps=36 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="GreyboxBubble"]
 
 [sub_resource type="RectangleShape2D" id="Rect_0"]
 size = Vector2(1024, 64)
@@ -629,6 +631,14 @@ theme_override_font_sizes/font_size = 11
 text = "Station Clerk"
 mouse_filter = 2
 
+[node name="InteractionBubble" parent="NPCs/station_clerk" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "orange"
+dialogue_id = "hangzhou.story.station_clerk.01"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("hangzhou_station")
+metadata/draft_encounter_ids = PackedStringArray("hangzhou.story.station_clerk.01")
+
 [node name="station_clerk" type="Marker2D" parent="Objectives"]
 position = Vector2(144, 200)
 metadata/dialogue_id = "hangzhou.story.station_clerk.01"
@@ -654,6 +664,14 @@ theme_override_font_sizes/font_size = 11
 text = "Station Volunteer"
 mouse_filter = 2
 
+[node name="InteractionBubble" parent="NPCs/station_volunteer" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "orange"
+dialogue_id = "hangzhou.story.station_volunteer.02"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("hangzhou_station")
+metadata/draft_encounter_ids = PackedStringArray("hangzhou.story.station_volunteer.02")
+
 [node name="station_volunteer" type="Marker2D" parent="Objectives"]
 position = Vector2(880, 232)
 metadata/dialogue_id = "hangzhou.story.station_volunteer.02"
@@ -678,6 +696,14 @@ offset_top = -62.0
 theme_override_font_sizes/font_size = 11
 text = "Map Seller"
 mouse_filter = 2
+
+[node name="InteractionBubble" parent="NPCs/map_seller" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "orange"
+dialogue_id = "hangzhou.story.map_seller.03"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("hangzhou_station")
+metadata/draft_encounter_ids = PackedStringArray("hangzhou.story.map_seller.03")
 
 [node name="map_seller" type="Marker2D" parent="Objectives"]
 position = Vector2(176, 520)
