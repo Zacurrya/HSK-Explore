@@ -51,6 +51,12 @@ func point(path: String, fallback: Vector2) -> Vector2:
 	if not is_instance_valid(current):
 		return fallback
 	var marker := current.get_node_or_null(path) as Marker2D
+	# Older recipes uniquified names across groups, even though Godot only requires
+	# sibling names to be unique. Honour those authored objective markers too.
+	if marker == null and path.begins_with("Objectives/"):
+		var key := path.trim_prefix("Objectives/")
+		if current.has_node("SpawnPoints/"+key):
+			marker = current.get_node_or_null(path+"_2") as Marker2D
 	if marker == null:
 		return fallback
 	return current.to_local(marker.global_position)+Vector2(float(current.get_meta("world_origin_x",0)),0)

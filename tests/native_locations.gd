@@ -34,6 +34,10 @@ func _test() -> void:
 	assert(host.current.has_node("Environment/ReceptionDesk"))
 	var receptionist := host.current.get_node("Environment/Receptionist") as Node2D
 	assert(receptionist.position==Vector2(320,153))
+	assert(host.point("Objectives/lobby",Vector2.ZERO)==Vector2(320,215))
+	var objective := host.current.get_node("Objectives/lobby_2") as Marker2D
+	objective.position.x += 12
+	assert(host.point("Objectives/lobby",Vector2.ZERO)==Vector2(332,215))
 	host.select("S05")
 	assert(host.current_key=="baggage_claim")
 	assert(host.baggage_rect(0).size==Vector2(252,84))
