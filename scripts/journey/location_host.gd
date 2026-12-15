@@ -182,11 +182,9 @@ func region_rects(group: String) -> Array[Rect2]:
 func sync_locals(layout: Dictionary) -> void:
 	if not has_chunk("native_market_locals"):
 		return
-	for i in layout.get("locals",[]).size():
-		var local := current.get_node_or_null("NPCs/Local_"+str(i)) as Node2D
-		if local != null:
-			layout.locals[i].x = local.position.x
-			layout.locals[i].y = local.position.y
+	# Keep the existing authored content, but refresh coordinates from scene actors.
+	var locals := bind_dialogue(layout.get("locals",[]))
+	layout.locals = locals
 	if current_key=="day_suzhou_market":
 		var tables := []
 		for child in current.get_node("Environment").get_children():
@@ -254,3 +252,43 @@ func _sync_hotel(art) -> void:
 			minibar_atlas = minibar_atlas.duplicate() as AtlasTexture
 			minibar_atlas.region = region
 			minibar.texture = minibar_atlas
+
+# Dialogue identity and feet position come from authored nodes, not the JSON layout.
+func dialogue_node(id: String) -> Node2D:
+	if not is_instance_valid(current) or id.is_empty():
+		return null
+	return _find_dialogue_node(current,id)
+
+func _find_dialogue_node(node: Node, id: String) -> Node2D:
+	if node is Node2D and node.get_meta("dialogue_id","")==id:
+		return node
+	for child in node.get_children():
+		var found := _find_dialogue_node(child,id)
+		if found != null:
+			return found
+	return null
+
+func dialogue_position(node: Node2D) -> Vector2:
+	return current.to_local(node.global_position)+Vector2(float(current.get_meta("world_origin_x",0)),0)
+
+func bind_dialogue(items: Array, skins: Array = []) -> Array:
+	var bound: Array = []
+	for item in items:
+		var actor := dialogue_node(item.get("dialogue_id",""))
+		if actor == null:
+			continue
+		var copy: Dictionary = item.duplicate(true)
+		var at := dialogue_position(actor)
+		var zone := int({"Lounge":1,"Forms":2,"S02-water":2,"S03":3,"S04":3,"S05":4,"S06":4,"S06-exit":4,"customs":5,"S07":6,"S08":6}.get(copy.get("section",""),0))
+		copy.x = at.x-zone*640
+		copy.y = at.y
+		copy.native_actor = actor.get_meta("native_dialogue_sprite",false)
+		var index := int(actor.get_meta("skin_index",-1))
+		var sprite := actor.get_node_or_null("Sprite") as Sprite2D
+		if sprite != null and index>=0 and index<skins.size():
+			sprite.texture = skins[index]
+			sprite.region_rect = Rect2(0,0,64,96)
+			var width := 40.0 if copy.get("section","")=="S09-night-street" else 38.0
+			sprite.scale = Vector2.ONE*(width/64.0)
+		bound.append(copy)
+	return bound

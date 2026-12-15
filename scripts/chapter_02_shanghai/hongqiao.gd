@@ -82,8 +82,7 @@ func hall(a) -> void:
 			if a.show_prompts:
 				a._bubble(a.location_point("Environment/"+guest.stand+"/Bubble",at),"blue",a.feet.distance_to(at)<52)
 			continue
-		var skin: Texture2D = a.traffic.skins[int(guest.skin)]
-		a._piece(Rect2(at-Vector2(19,57),Vector2(38,57)),Rect2(0,0,64,96),a.Traveller.idle(skin,a.elapsed+guest.x))
+		# The visitor sprite is a native scene node; only draw its bubble here.
 		if a.show_prompts:
 			a._bubble(at-Vector2(0,64),"blue",a.feet.distance_to(at)<52)
 

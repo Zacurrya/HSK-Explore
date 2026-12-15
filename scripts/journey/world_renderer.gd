@@ -249,7 +249,7 @@ func _draw() -> void:
 			for i in 8:
 				_sign(640+160*i+32,80,["面馆  NOODLES","花店  FLOWERS","咖啡  COFFEE","书店  BOOKS","茶  TEA","面包  BAKERY","7-ELEVEN","药店  PHARMACY"][i])
 			for local in neighbours:
-				if night_price_guest and local.x==1036:
+				if local.get("native_actor",false) or (night_price_guest and local.x==1036):
 					continue
 				paint_rect(Rect2(local.x-14,local.y-3,28,5),Color("#10182c88"))
 				_piece(Rect2(local.x-20,local.y-60,40,60),Rect2(0,0,64,96),Traveller.idle(traffic.skins[int(local.skin)],elapsed+local.skin*1.2))
@@ -581,7 +581,7 @@ func _baggage_hall() -> void:
 		_sign(224,655,"NEW YORK   •   BELT 3")
 		_piece(Rect2(272,0,96,40),Rect2(0,0,96,40),preload("res://assets/art/props/customs_exit.png"))
 	for item in encounters:
-		if item.section=="S05":
+		if item.section=="S05" and not item.get("native_actor",false):
 			person(1,0,item.x,item.y)
 
 
@@ -891,7 +891,7 @@ func _concourse(area: int) -> void:
 				prop(12,393,179)
 				_portal(560,"边防检查")
 	for item in encounters:
-		if item.has("skin") and zone(item.section)==area:
+		if item.has("skin") and zone(item.section)==area and not item.get("native_actor",false):
 			var x := float(item.x)
 			paint_rect(Rect2(x-14,item.y-3,28,5),Color("#10182c88"))
 			_piece(Rect2(x-20,item.y-60,40,60),Rect2(0,0,64,96),Traveller.idle(traffic.skins[int(item.skin)],elapsed+item.skin*1.2))

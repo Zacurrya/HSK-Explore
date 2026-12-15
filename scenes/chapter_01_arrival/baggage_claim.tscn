@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://dcimoug3ycl16"]
 
+[ext_resource type="Texture2D" path="res://assets/art/characters/pudong_people.png" id="NPCPreviewSheet"]
 [ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
 [ext_resource type="PackedScene" path="res://scenes/shared/layouts/baggage_claim.tscn" id="R2"]
 
@@ -249,3 +250,42 @@ position = Vector2(480, 465)
 [node name="Exits" type="Node2D" parent="." unique_id=223995845]
 
 [editable path="Environment/BaggageLayout"]
+
+[node name="Actor_arrival_encounter_15" type="Node2D" parent="NPCs"]
+position = Vector2(320, 215)
+metadata/dialogue_id = "arrival.encounter.15"
+metadata/native_dialogue_sprite = true
+metadata/skin_index = -1
+[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_arrival_encounter_15"]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("NPCPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 192, 128, 192)
+
+[node name="Actor_arrival_encounter_16" type="Node2D" parent="NPCs"]
+position = Vector2(320, 395)
+metadata/dialogue_id = "arrival.encounter.16"
+metadata/native_dialogue_sprite = true
+metadata/skin_index = -1
+[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_arrival_encounter_16"]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("NPCPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 192, 128, 192)
+
+[node name="Actor_arrival_encounter_17" type="Node2D" parent="NPCs"]
+position = Vector2(320, 575)
+metadata/dialogue_id = "arrival.encounter.17"
+metadata/native_dialogue_sprite = true
+metadata/skin_index = -1
+[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_arrival_encounter_17"]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("NPCPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 192, 128, 192)

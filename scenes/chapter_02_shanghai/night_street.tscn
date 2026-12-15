@@ -1,5 +1,6 @@
-[gd_scene load_steps=25 format=3]
+[gd_scene load_steps=26 format=3]
 
+[ext_resource type="Texture2D" path="res://assets/art/characters/pudong_people.png" id="NPCPreviewSheet"]
 [ext_resource type="Font" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
 [ext_resource type="Texture2D" path="res://assets/art/backgrounds/hotel_walk.png" id="R2"]
 [ext_resource type="Texture2D" path="res://assets/art/backgrounds/hotel_facing.png" id="R3"]
@@ -407,3 +408,94 @@ offset_top = 219
 mouse_filter = 2
 texture = ExtResource("R4")
 expand_mode = 0
+
+[node name="Actor_shanghai_street_0" type="Node2D" parent="NPCs"]
+position = Vector2(714, 204)
+metadata/dialogue_id = "shanghai.street.0"
+metadata/native_dialogue_sprite = true
+metadata/skin_index = 8
+[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_shanghai_street_0"]
+texture_filter = 1
+position = Vector2(0, -30)
+scale = Vector2(0.3125, 0.3125)
+texture = ExtResource("NPCPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 192)
+
+[node name="Actor_shanghai_street_1" type="Node2D" parent="NPCs"]
+position = Vector2(875, 204)
+metadata/dialogue_id = "shanghai.street.1"
+metadata/native_dialogue_sprite = true
+metadata/skin_index = 9
+[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_shanghai_street_1"]
+texture_filter = 1
+position = Vector2(0, -30)
+scale = Vector2(0.3125, 0.3125)
+texture = ExtResource("NPCPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 192, 128, 192)
+
+[node name="Actor_shanghai_street_2" type="Node2D" parent="NPCs"]
+position = Vector2(1036, 204)
+metadata/dialogue_id = "shanghai.street.2"
+metadata/native_dialogue_sprite = true
+metadata/skin_index = 10
+[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_shanghai_street_2"]
+texture_filter = 1
+position = Vector2(0, -30)
+scale = Vector2(0.3125, 0.3125)
+texture = ExtResource("NPCPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 384, 128, 192)
+
+[node name="Actor_shanghai_street_3" type="Node2D" parent="NPCs"]
+position = Vector2(1195, 204)
+metadata/dialogue_id = "shanghai.street.3"
+metadata/native_dialogue_sprite = true
+metadata/skin_index = 11
+[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_shanghai_street_3"]
+texture_filter = 1
+position = Vector2(0, -30)
+scale = Vector2(0.3125, 0.3125)
+texture = ExtResource("NPCPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 576, 128, 192)
+
+[node name="Actor_shanghai_street_4" type="Node2D" parent="NPCs"]
+position = Vector2(1355, 204)
+metadata/dialogue_id = "shanghai.street.4"
+metadata/native_dialogue_sprite = true
+metadata/skin_index = 12
+[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_shanghai_street_4"]
+texture_filter = 1
+position = Vector2(0, -30)
+scale = Vector2(0.3125, 0.3125)
+texture = ExtResource("NPCPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 192)
+
+[node name="Actor_shanghai_street_5" type="Node2D" parent="NPCs"]
+position = Vector2(1515, 204)
+metadata/dialogue_id = "shanghai.street.5"
+metadata/native_dialogue_sprite = true
+metadata/skin_index = 13
+[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_shanghai_street_5"]
+texture_filter = 1
+position = Vector2(0, -30)
+scale = Vector2(0.3125, 0.3125)
+texture = ExtResource("NPCPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 192, 128, 192)
+
+[node name="Actor_shanghai_street_6" type="Node2D" parent="NPCs"]
+position = Vector2(1835, 204)
+metadata/dialogue_id = "shanghai.street.6"
+metadata/native_dialogue_sprite = true
+metadata/skin_index = 14
+[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_shanghai_street_6"]
+texture_filter = 1
+position = Vector2(0, -30)
+scale = Vector2(0.3125, 0.3125)
+texture = ExtResource("NPCPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 384, 128, 192)

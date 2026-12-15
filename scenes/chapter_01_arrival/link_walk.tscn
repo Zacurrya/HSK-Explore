@@ -1,5 +1,6 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
+[ext_resource type="Texture2D" path="res://assets/art/characters/pudong_people.png" id="NPCPreviewSheet"]
 [ext_resource type="Font" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
 [ext_resource type="PackedScene" path="res://scenes/chapter_01_arrival/parts/link_walk_section_0.tscn" id="R2"]
 [ext_resource type="PackedScene" path="res://scenes/chapter_01_arrival/parts/link_walk_section_1.tscn" id="R3"]
@@ -47,3 +48,120 @@ position = Vector2(640, 0)
 
 [node name="Section2" parent="Environment" instance=ExtResource("R4")]
 position = Vector2(1280, 0)
+
+[node name="Actor_arrival_encounter_0" type="Node2D" parent="NPCs"]
+position = Vector2(72, 231)
+metadata/dialogue_id = "arrival.encounter.0"
+metadata/native_dialogue_sprite = true
+metadata/skin_index = 8
+[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_arrival_encounter_0"]
+texture_filter = 1
+position = Vector2(0, -28.5)
+scale = Vector2(0.296875, 0.296875)
+texture = ExtResource("NPCPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 192)
+
+[node name="Actor_arrival_encounter_1" type="Node2D" parent="NPCs"]
+position = Vector2(279, 284)
+metadata/dialogue_id = "arrival.encounter.1"
+metadata/native_dialogue_sprite = true
+metadata/skin_index = 9
+[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_arrival_encounter_1"]
+texture_filter = 1
+position = Vector2(0, -28.5)
+scale = Vector2(0.296875, 0.296875)
+texture = ExtResource("NPCPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 192, 128, 192)
+
+[node name="Actor_arrival_encounter_2" type="Node2D" parent="NPCs"]
+position = Vector2(507, 206)
+metadata/dialogue_id = "arrival.encounter.2"
+metadata/native_dialogue_sprite = true
+metadata/skin_index = 10
+[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_arrival_encounter_2"]
+texture_filter = 1
+position = Vector2(0, -28.5)
+scale = Vector2(0.296875, 0.296875)
+texture = ExtResource("NPCPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 384, 128, 192)
+
+[node name="Actor_arrival_encounter_3" type="Node2D" parent="NPCs"]
+position = Vector2(741, 265)
+metadata/dialogue_id = "arrival.encounter.3"
+metadata/native_dialogue_sprite = true
+metadata/skin_index = 11
+[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_arrival_encounter_3"]
+texture_filter = 1
+position = Vector2(0, -28.5)
+scale = Vector2(0.296875, 0.296875)
+texture = ExtResource("NPCPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 576, 128, 192)
+
+[node name="Actor_arrival_encounter_4" type="Node2D" parent="NPCs"]
+position = Vector2(998, 213)
+metadata/dialogue_id = "arrival.encounter.4"
+metadata/native_dialogue_sprite = true
+metadata/skin_index = 12
+[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_arrival_encounter_4"]
+texture_filter = 1
+position = Vector2(0, -28.5)
+scale = Vector2(0.296875, 0.296875)
+texture = ExtResource("NPCPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 192)
+
+[node name="Actor_arrival_encounter_5" type="Node2D" parent="NPCs"]
+position = Vector2(1203, 292)
+metadata/dialogue_id = "arrival.encounter.5"
+metadata/native_dialogue_sprite = true
+metadata/skin_index = 13
+[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_arrival_encounter_5"]
+texture_filter = 1
+position = Vector2(0, -28.5)
+scale = Vector2(0.296875, 0.296875)
+texture = ExtResource("NPCPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 192, 128, 192)
+
+[node name="Actor_arrival_encounter_6" type="Node2D" parent="NPCs"]
+position = Vector2(1355, 219)
+metadata/dialogue_id = "arrival.encounter.6"
+metadata/native_dialogue_sprite = true
+metadata/skin_index = 14
+[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_arrival_encounter_6"]
+texture_filter = 1
+position = Vector2(0, -28.5)
+scale = Vector2(0.296875, 0.296875)
+texture = ExtResource("NPCPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 384, 128, 192)
+
+[node name="Actor_arrival_encounter_7" type="Node2D" parent="NPCs"]
+position = Vector2(1597, 305)
+metadata/dialogue_id = "arrival.encounter.7"
+metadata/native_dialogue_sprite = true
+metadata/skin_index = 15
+[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_arrival_encounter_7"]
+texture_filter = 1
+position = Vector2(0, -28.5)
+scale = Vector2(0.296875, 0.296875)
+texture = ExtResource("NPCPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 576, 128, 192)
+
+[node name="Actor_arrival_encounter_8" type="Node2D" parent="NPCs"]
+position = Vector2(1741, 231)
+metadata/dialogue_id = "arrival.encounter.8"
+metadata/native_dialogue_sprite = true
+metadata/skin_index = 16
+[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_arrival_encounter_8"]
+texture_filter = 1
+position = Vector2(0, -28.5)
+scale = Vector2(0.296875, 0.296875)
+texture = ExtResource("NPCPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 192)

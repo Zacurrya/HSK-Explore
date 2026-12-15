@@ -439,7 +439,8 @@ func _hud() -> void:
 			art.marker_y = 147
 	art.show_prompts = true
 	art.encounters = []
-	for item in book.route.encounters:
+	var authored_encounters: Array = art.locations.bind_dialogue(book.route.encounters,art.traffic.skins) if is_instance_valid(art.locations) else []
+	for item in authored_encounters:
 		if item.has("skin"):
 			if art.room=="link_walk" and book.records.has(item.review):
 				art.encounters.append(item)

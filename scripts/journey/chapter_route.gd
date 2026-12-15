@@ -69,11 +69,7 @@ func enter(id: String, restoring := false) -> void:
 	if a.room=="day_rail":
 		if id=="rail_desk":
 			target = a.location_point("Environment/TicketOffice/Talk",target)
-		for guest in a.hongqiao.visitors:
-			if guest.has("stand"):
-				var at: Vector2 = a.location_point("Environment/"+guest.stand+"/Talk",Vector2.ZERO)
-				guest.x = at.x
-				guest.y = at.y
+		a.hongqiao.visitors = a.locations.bind_dialogue(game.dialogue_catalog.entries.values().filter(func(item): return String(item.get("dialogue_id","")).begins_with("shanghai.hongqiao.")),a.traffic.skins)
 	game.current.x = target.x
 	game.current.y = target.y
 	var spawn: Array = data.get("arrivals",{}).get(previous_stop,data.get("spawn",[]))

@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://buwoq510scrr6"]
 
+[ext_resource type="Texture2D" path="res://assets/art/characters/pudong_people.png" id="NPCPreviewSheet"]
 [ext_resource type="PackedScene" path="res://scenes/chapter_01_arrival/parts/pudong_gate.tscn" id="R2"]
 [ext_resource type="PackedScene" path="res://scenes/chapter_01_arrival/parts/pudong_corridor.tscn" id="R3"]
 [ext_resource type="PackedScene" path="res://scenes/chapter_01_arrival/parts/pudong_rest_area.tscn" id="R4"]
@@ -72,3 +73,33 @@ position = Vector2(4285, 231)
 position = Vector2(4405, 231)
 
 [node name="Exits" type="Node2D" parent="." unique_id=2052117330]
+
+[node name="Actor_arrival_encounter_9" type="Node2D" parent="NPCs"]
+position = Vector2(3464, 197)
+metadata/dialogue_id = "arrival.encounter.9"
+metadata/native_dialogue_sprite = false
+
+[node name="Actor_arrival_encounter_10" type="Node2D" parent="NPCs"]
+position = Vector2(3594, 188)
+metadata/dialogue_id = "arrival.encounter.10"
+metadata/native_dialogue_sprite = false
+
+[node name="Actor_arrival_encounter_11" type="Node2D" parent="NPCs"]
+position = Vector2(393, 204)
+metadata/dialogue_id = "arrival.encounter.11"
+metadata/native_dialogue_sprite = false
+
+[node name="Actor_arrival_encounter_12" type="Node2D" parent="NPCs"]
+position = Vector2(447, 199)
+metadata/dialogue_id = "arrival.encounter.12"
+metadata/native_dialogue_sprite = false
+
+[node name="Actor_arrival_encounter_13" type="Node2D" parent="NPCs"]
+position = Vector2(2250, 212)
+metadata/dialogue_id = "arrival.encounter.13"
+metadata/native_dialogue_sprite = false
+
+[node name="Actor_arrival_encounter_14" type="Node2D" parent="NPCs"]
+position = Vector2(4203, 200)
+metadata/dialogue_id = "arrival.encounter.14"
+metadata/native_dialogue_sprite = false
