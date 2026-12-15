@@ -43,8 +43,9 @@ func _book() -> void:
 	if not words.is_empty():
 		game._button("Lanterns",Rect2(214,272,108,39),game.lanterns.open.bind(game))
 	game._button("Grammar",Rect2(330,272,107,39),game.lessons.menu.bind(game))
-	if not due.is_empty():
-		game._button("Review next",Rect2(445,272,134,39),_review_menu.bind(due[0]),true)
+	if not words.is_empty():
+		var review_word: String = due[0] if not due.is_empty() else words.pick_random()
+		game._button("Review next",Rect2(445,272,134,39),_review_menu.bind(review_word),true)
 	game._back(Vector2(58,279),_close_book,due.is_empty())
 
 func _turn(step: int) -> void:
@@ -289,6 +290,12 @@ func vocab_card(word: String, mode: String, done: Callable) -> void:
 				correct = value.strip_edges()!=word and game.book.normalize(value)==game.book.normalize(item[0])
 			else:
 				var meanings: Array = [item[1]]
+				var curriculum = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/curriculum_act1.json"))
+				if curriculum is Dictionary:
+					for entry in curriculum.get("hsk1_words",[]):
+						if entry.word == word:
+							meanings.append_array(entry.get("definitions",[]))
+							break
 				meanings.append_array(Lantern.ALIASES.get(word,[]))
 				correct = Lantern.english_matches(value,meanings)
 		var place: String = game.current.get("source","wordbook")
@@ -296,7 +303,7 @@ func vocab_card(word: String, mode: String, done: Callable) -> void:
 		game.words_since_recall.clear()
 		if correct:
 			Sound.play("right")
-		game._show_vocab_card(word,"Continue",done)
+		game.session_cards._show_vocab_card(word,"Continue",done,"CORRECT" if correct else "REMINDER")
 	card.answer_field.text_submitted.connect(submit)
 	check.pressed.connect(func(): submit.call(card.answer_field.text))
 	reveal.pressed.connect(func(): submit.call("",true))

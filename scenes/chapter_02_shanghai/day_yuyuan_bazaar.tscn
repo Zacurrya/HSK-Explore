@@ -217,3 +217,21 @@ position = Vector2(918, 264)
 
 [node name="bazaar_find" type="Marker2D" parent="SpawnPoints"]
 position = Vector2(45, 270)
+
+[node name="TeaDrinker" type="Node2D" parent="NPCs"]
+position = Vector2(410, 265)
+metadata/dialogue_id = "shanghai.fact.bazaar"
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/TeaDrinker"]
+position = Vector2(0, -30)
+scale = Vector2(0.3125, 0.3125)
+texture = ExtResource("E5")
+region_enabled = true
+region_rect = Rect2(0, 384, 128, 192)
+
+[node name="InteractionBubble" parent="NPCs/TeaDrinker" instance=ExtResource("E6")]
+position = Vector2(0, -62)
+kind = "white"
+dialogue_id = "shanghai.fact.bazaar"
+interaction_offset = Vector2(0, 72)
+room_keys = PackedStringArray("day_yuyuan_bazaar")

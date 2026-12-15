@@ -284,6 +284,10 @@ func _night_walk_interact() -> void:
 			_night_home_room()
 
 func _night_hunger_recall() -> void:
+	game.chapter.game = game
+	game.chapter.run(content.night_hunger_model,0,_night_hunger_order)
+
+func _night_hunger_order() -> void:
 	game._bag_response_order(content["night_hunger_recall_text_2"],content["night_hunger_recall_tokens_1"],content["night_hunger_recall_text_3"],_night_shop_direction)
 
 func _night_shop_direction() -> void:
@@ -312,13 +316,18 @@ func _night_shop_arrival() -> void:
 	)
 
 func _night_shop_order() -> void:
-	_night_shop_sentence()
+	game.chapter.game = game
+	game.chapter.run(content.night_shop_order_model,0,_night_shop_sentence)
 
 func _night_shop_sentence() -> void:
 	SentenceInput.show(game,content["night_shop_sentence_text_1"],content["night_shop_sentence_text_2"],content["night_shop_sentence_text_3"],_night_shop_price)
 
 func _night_shop_price() -> void:
-	game._queue_vocab(content["night_shop_price_tokens_1"],0,_night_price_recall)
+	game._queue_vocab(content["night_shop_price_tokens_1"],0,_night_price_model)
+
+func _night_price_model() -> void:
+	game.chapter.game = game
+	game.chapter.run(content.night_shop_price_model,0,_night_price_recall)
 
 func _night_price_recall() -> void:
 	game._recall(content["night_price_recall_text_1"],content["night_price_recall_text_2"],_night_finish)

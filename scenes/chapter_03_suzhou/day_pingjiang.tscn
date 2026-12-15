@@ -5303,3 +5303,57 @@ position = Vector2(906, 1264)
 
 [node name="south_end_station_rank" type="Marker2D" parent="Exits" unique_id=1298956525]
 position = Vector2(906, 1264)
+
+[node name="Resident" type="Node2D" parent="NPCs"]
+position = Vector2(385, 225)
+metadata/dialogue_id = "suzhou.fact.pingjiang_layout"
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Resident"]
+position = Vector2(0, -30)
+scale = Vector2(0.3125, 0.3125)
+texture = ExtResource("R4")
+region_enabled = true
+region_rect = Rect2(0, 576, 128, 192)
+
+[node name="InteractionBubble" parent="NPCs/Resident" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -62)
+kind = "white"
+dialogue_id = "suzhou.fact.pingjiang_layout"
+interaction_offset = Vector2(0, 72)
+room_keys = PackedStringArray("day_pingjiang")
+
+[node name="BoatEnthusiast" type="Node2D" parent="NPCs"]
+position = Vector2(1120, 220)
+metadata/dialogue_id = "suzhou.fact.canal_heritage"
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/BoatEnthusiast"]
+position = Vector2(0, -30)
+scale = Vector2(0.3125, 0.3125)
+texture = ExtResource("R4")
+region_enabled = true
+region_rect = Rect2(0, 768, 128, 192)
+
+[node name="InteractionBubble" parent="NPCs/BoatEnthusiast" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -62)
+kind = "white"
+dialogue_id = "suzhou.fact.canal_heritage"
+interaction_offset = Vector2(0, 72)
+room_keys = PackedStringArray("day_pingjiang")
+
+[node name="TourGuide" type="Node2D" parent="NPCs"]
+position = Vector2(340, 760)
+metadata/dialogue_id = "suzhou.fact.old_city"
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/TourGuide"]
+position = Vector2(0, -30)
+scale = Vector2(0.3125, 0.3125)
+texture = ExtResource("R4")
+region_enabled = true
+region_rect = Rect2(0, 384, 128, 192)
+
+[node name="InteractionBubble" parent="NPCs/TourGuide" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -62)
+kind = "white"
+dialogue_id = "suzhou.fact.old_city"
+interaction_offset = Vector2(0, 72)
+room_keys = PackedStringArray("day_pingjiang")

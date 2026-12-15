@@ -140,12 +140,17 @@ func _init(word: String, pinyin: String, meaning: String, recall_mode := "learn"
 		answer_field.custom_minimum_size = Vector2(210,32)
 		answer_field.add_theme_font_size_override("font_size",14)
 		add_child(answer_field)
+		if mode == "pinyin":
+			move_child(answer_field,word_row.get_index())
 	if mode != "pinyin":
 		_add_pronunciation(word,word_row)
+	else:
+		pronunciation.free()
 
 func _add_pronunciation(word: String, word_row: HBoxContainer) -> void:
 	var clip := preload("res://scripts/ui/pronunciation_library.gd").clip(word)
 	if clip == null:
+		pronunciation.free()
 		return
 	pronunciation.stream = clip
 	pronunciation.volume_db = -1.0

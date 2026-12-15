@@ -452,7 +452,7 @@ func sync_interaction_bubbles(art) -> void:
 			bubble.set_prompt(art.show_prompts and art.story_npc and art.day.stage==bubble.story_stage and art.boss.is_empty() and absf(art.feet.x-dialogue_position(bubble).x)<470,true,"orange")
 		elif not bubble.story_room.is_empty():
 			bubble.set_prompt(art.show_prompts and art.story_npc and art.marker>0 and bubble.story_room==art.room and art.boss.is_empty() and absf(art.feet.x-dialogue_position(bubble).x)<470,true,"orange")
-		elif id.begins_with("shanghai.fact."):
+		elif id.contains(".fact."):
 			var anchor := dialogue_position(bubble)+Vector2(bubble.interaction_offset)
 			var distance: float = art.feet.distance_to(anchor)
 			bubble.set_prompt(art.show_prompts and distance < 150,distance < float(bubble.interaction_radius),"white")
@@ -499,7 +499,7 @@ func nearby_fact(feet: Vector2) -> InteractionBubble:
 	var selected: InteractionBubble
 	var best := INF
 	for bubble in interaction_bubbles:
-		if not bubble.dialogue_id.begins_with("shanghai.fact."):
+		if not bubble.dialogue_id.contains(".fact."):
 			continue
 		var distance := feet.distance_to(dialogue_position(bubble)+Vector2(bubble.interaction_offset))
 		if distance < float(bubble.interaction_radius) and distance < best:
