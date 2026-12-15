@@ -1,6 +1,7 @@
 @tool
 extends EditorScript
 ## Explicit restore-only generator: no runtime layout creation or external art.
+const BUBBLE := preload("res://scenes/shared/interaction_bubble.tscn")
 const RECIPE := "res://tools/recipes/hsk1_greybox_locations.json"
 func _run() -> void:
 	var recipes: Array = JSON.parse_string(FileAccess.get_file_as_string(RECIPE))
@@ -70,6 +71,14 @@ func _run() -> void:
 					label.add_theme_font_size_override("font_size",11)
 					label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 					_attach(actor,label,"Name",root)
+					var bubble = BUBBLE.instantiate()
+					bubble.position = Vector2(0,-84)
+					bubble.interaction_offset = Vector2(0,84)
+					bubble.room_keys = PackedStringArray([recipe.id])
+					bubble.kind = item.get("bubble_kind","white" if item.ids.is_empty() else "orange")
+					bubble.dialogue_id = item.ids[0] if not item.ids.is_empty() else ""
+					bubble.set_meta("draft_encounter_ids",PackedStringArray(item.ids))
+					_attach(actor,bubble,"InteractionBubble",root)
 					continue
 			if child != null:
 				_attach(parent,child,item.name,root)

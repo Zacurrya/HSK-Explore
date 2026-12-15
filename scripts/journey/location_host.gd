@@ -446,6 +446,11 @@ func sync_interaction_bubbles(art) -> void:
 			nearby[item.dialogue_id] = ["blue",art.feet.distance_to(Vector2(item.x,item.y))<43]
 	for bubble in interaction_bubbles:
 		var id: String = bubble.dialogue_id
+		if current.get_meta("greybox",false) and bubble.has_meta("draft_encounter_ids"):
+			var draft_anchor := dialogue_position(bubble)+Vector2(bubble.interaction_offset)
+			var draft_distance: float = art.feet.distance_to(draft_anchor)
+			bubble.set_prompt(art.show_prompts and bubble.applies_to(art.room) and draft_distance < 150,draft_distance < float(bubble.interaction_radius))
+			continue
 		if not String(bubble.vocabulary_word).is_empty():
 			bubble.set_prompt(art.show_prompts and bubble.applies_to(art.room) and art.discovery!=Vector2.ZERO and dialogue_position(bubble).is_equal_approx(art.discovery))
 		elif not bubble.story_stage.is_empty():

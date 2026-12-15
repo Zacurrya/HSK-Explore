@@ -70,3 +70,9 @@ The 16 additional NPCs only review previously introduced vocabulary and grammar 
 ### Geographic revision
 
 See [WUHAN_GEOGRAPHY.md](WUHAN_GEOGRAPHY.md). Dream Plaza now has distinct A/B/C circulation, West/East Streets, a B-zone atrium and an additional L8 snow leisure draft; Optics Valley has the documented Modern–Spanish–Italian–German–French west-to-east sequence. The campus and tower approach use real geographical anchors. This supersedes the generic mall and street labels above. Exterior geography is source-backed; interiors and elevation connections remain compressed and fictional.
+
+### Dialogue and bubble revision
+
+All 37 chapters 4–7 greybox locations now include saved instances of the shared interaction bubble (orange required, blue optional, white ambient). Repeated encounters retain ordered IDs on the actor and bubble; no overlapping indicators. The restore-only generator preserves this setup. The location host supports proximity visibility when a greybox is selected. This is not a live story-route or dialogue dispatch integration: draft sequences remain separate from the main ChapterRoute until progression and known-token checks are implemented. The revised draft includes contextual production, explicit Hanzi component notes, and concrete review-only challenge prompts with accepted tokens. Run `godot --headless --script tests/hsk1_greybox_dialogue.gd` to validate the saved nodes and coverage; runtime lesson sequencing and audio remain untested.
+
+The ferry and Oriental Pearl Tower concept sheets are visual composition references only, not gameplay tile atlases. Preserve the ferry deck, plaza, lobby and observation deck designs when authoring future modular art; do not import the rejected atlases.
