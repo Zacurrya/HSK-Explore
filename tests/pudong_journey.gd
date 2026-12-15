@@ -1,9 +1,9 @@
 extends SceneTree
 ## Run with an isolated XDG_DATA_HOME. This exercises the real save/reload path.
 var game
-const Traveller := preload("res://scripts/player/traveller.gd")
+const Traveller := preload("res://scripts/characters/traveller.gd")
 const AudioLibrary := preload("res://scripts/ui/pronunciation_library.gd")
-const Tiles = preload("res://scripts/airport/terminal_tiles.gd")
+const Tiles = preload("res://scripts/chapter_01_arrival/terminal_tiles.gd")
 var missed := false
 
 func _initialize() -> void:
@@ -53,14 +53,14 @@ func _run() -> void:
 	for phase in 4:
 		var back := Traveller.EYE_LAYER.get_image().get_region(Rect2i(128,phase*96,64,96))
 		assert(back.get_used_rect().size==Vector2i.ZERO)
-	var all_words: Array = preload("res://scripts/airport/word_book.gd").new().words.keys()
+	var all_words: Array = preload("res://scripts/journey/word_book.gd").new().words.keys()
 	all_words.append_array(["热水","冷水","上","海"])
 	for word in all_words:
 		assert(AudioLibrary.clip(word) != null,"Missing pronunciation: "+word)
 	var lesson_font := preload("res://assets/art/ui/fonts/noto_sc.otf")
 	for glyph in "āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ上海磁浮行李提取哪儿您":
 		assert(lesson_font.has_char(glyph.unicode_at(0)), "Missing glyph: "+glyph)
-	var art := preload("res://scripts/airport/terminal_art.gd")
+	var art := preload("res://scripts/journey/terminal_art.gd")
 	assert(art.BAYS.get_size()==Vector2(640,6*160))
 	assert(art.PORTAL.get_size()==Vector2(128,192))
 	assert(art.RAIL_VIEW.get_width()==640)
@@ -77,7 +77,12 @@ func _run() -> void:
 	await scene_changed
 	current_scene.flight_time = 3.0
 	current_scene._process(0)
-	assert(current_scene.heading.modulate.a==1 and current_scene.plane.position==root.get_visible_rect().size/2)
+	var flight_frame := root.get_visible_rect().size
+	var factor: float = flight_frame.y/current_scene.VIEW_SIZE.y
+	var offset := Vector2((flight_frame.x-current_scene.VIEW_SIZE.x*factor)*0.5,0)
+	assert(current_scene.heading.modulate.a==1)
+	assert(current_scene.plane.position.is_equal_approx(current_scene.plane_authored_rect.position*factor+offset))
+	assert(current_scene.plane.size.is_equal_approx(current_scene.plane_authored_rect.size*factor))
 	assert(current_scene.music.playing)
 	current_scene._finish_flight()
 	await scene_changed
@@ -191,7 +196,7 @@ func _run() -> void:
 			_press("Continue")
 		if index==2:
 			assert(game.art.vertical_scroll()>200)
-		game.destination = Vector2(game.current.x,196 if index==10 else (270 if index==2 else 234))
+		game.destination = Vector2(game.current.x,196 if index==10 else (325 if index==2 else 234))
 		for frame in range(1500):
 			game._process(1.0/60)
 			if game.art.feet.distance_to(game.destination)<7:
@@ -275,7 +280,7 @@ func _run() -> void:
 			if wrong:
 				_press("Continue")
 			await process_frame
-	var saved = preload("res://scripts/airport/word_book.gd").new()
+	var saved = preload("res://scripts/journey/word_book.gd").new()
 	assert(saved.player_name == "Lin")
 	for key in ["他","她","这是","是","不是","要","不要","十","四十","块","张","个","瓶","护照","行李","面包","水瓶"]:
 		assert(saved.records[key].hits>=1,key)
@@ -334,7 +339,7 @@ func _onward() -> void:
 				# Exit behind the officer
 				target.y=177
 			elif room=="S03":
-				target.y=271
+				target.y=325
 			elif room=="hotel_corridor" and not src.begins_with("S12"):
 				target=Vector2(1032,218)
 			elif room=="hotel_room" and not src.begins_with("S12"):

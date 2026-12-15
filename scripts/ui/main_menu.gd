@@ -1,125 +1,69 @@
-extends Node2D
-
-const SKY := preload("res://assets/art/backgrounds/shanghai_menu.png")
-const Journey := preload("res://scenes/airport/journey.tscn")
-const PIXEL := preload("res://assets/art/ui/fonts/pixelify_sans.ttf")
-const GOLD := Color("#ffd189")
-const INK := Color("#14223d")
-var book := preload("res://scripts/airport/word_book.gd").new()
-var panorama := TextureRect.new()
-var menu := Control.new()
-var music := AudioStreamPlayer.new()
-var clock := Label.new()
-var sound_button: Button
-var words: Button
+extends Control
+## Static menu layout is baked in main_menu.tscn. Only behaviour belongs here.
+const Journey := preload("res://scenes/shared/journey.tscn")
+var book := preload("res://scripts/journey/word_book.gd").new()
 var opening := false
-var voice_button: Button
 var voice_settings := ConfigFile.new()
+var previous_focus: Control
+
+@onready var menu: Control = $Menu
+@onready var buttons: Control = $Menu/Buttons
+@onready var actions: Control = $Menu/Buttons/Actions
+@onready var continue_button: Button = $Menu/Buttons/ContinueButton
+@onready var new_game_button: Button = $Menu/Buttons/NewGameButton
+@onready var fresh_button: Button = $Menu/Buttons/FreshNewGameButton
+@onready var words: Button = $Menu/Buttons/Actions/PracticeButton
+@onready var sound_button: Button = $Menu/Buttons/Actions/SoundButton
+@onready var voice_button: Button = $Menu/Buttons/Actions/VoiceButton
+@onready var clock: Label = $Clock
+@onready var music: AudioStreamPlayer = $Music
+@onready var overlay: CanvasLayer = $NewGameOverlay
+@onready var cancel: Button = $NewGameOverlay/Center/Panel/Body/Actions/CancelButton
+@onready var confirm: Button = $NewGameOverlay/Center/Panel/Body/Actions/ConfirmButton
 
 func _ready() -> void:
 	get_window().content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
 	get_window().set_use_oversampling(false)
-	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	panorama.texture = SKY
-	panorama.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	panorama.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	panorama.show_behind_parent = true
-	var sky := ShaderMaterial.new()
-	sky.shader = preload("res://scripts/ui/shanghai_menu.gdshader")
-	sky.set_shader_parameter("clouds",preload("res://assets/art/backgrounds/shanghai_clouds.png"))
-	panorama.material = sky
-	add_child(panorama)
-	add_child(menu)
-	clock.size = Vector2(86,28)
-	clock.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	clock.add_theme_font_size_override("font_size",17)
-	clock.add_theme_color_override("font_color",Color("#fff5dc"))
-	clock.add_theme_color_override("font_outline_color",INK)
-	clock.add_theme_constant_override("outline_size",5)
-	clock.tooltip_text = "Shanghai local time"
-	add_child(clock)
-	var timer := Timer.new()
-	timer.wait_time = 1.0
-	timer.autostart = true
-	timer.timeout.connect(_update_clock)
-	add_child(timer)
+	resized.connect(_sync_shade)
+	_sync_shade()
+	$ClockTimer.timeout.connect(_update_clock)
+	$ClockTimer.start()
 	_update_clock()
-	get_viewport().size_changed.connect(_center)
-	menu.visibility_changed.connect(queue_redraw)
-	_center()
-	music.stream = preload("res://assets/audio/music/river_lights.wav")
-	music.volume_db = -13
 	music.finished.connect(music.play)
-	add_child(music)
 	music.play()
-	var saved := book.checkpoint()
-	if saved >= 0:
-		_button("Continue journey",157,_start.bind(true),true)
-		_button("New Game",191,_new_game)
-	else:
-		_button("New Game",175,_start.bind(false),true)
-	words = _button("Practice",225 if saved >= 0 else 209,_review)
+	var has_save := book.checkpoint() >= 0
+	continue_button.visible = has_save
+	new_game_button.visible = has_save
+	fresh_button.visible = not has_save
+	if not has_save:
+		# Preserve manual edits: offset the entire shared group relative to its authored position.
+		actions.position.y -= 16
+	continue_button.pressed.connect(_start.bind(true))
+	new_game_button.pressed.connect(_new_game)
+	fresh_button.pressed.connect(_start.bind(false))
+	words.pressed.connect(_review)
+	sound_button.pressed.connect(_toggle)
+	voice_button.pressed.connect(_cycle_voice)
+	cancel.pressed.connect(_cancel_new_game)
+	confirm.pressed.connect(_confirm_new_game)
+	overlay.hide()
 	_update_words()
-	sound_button = _button("",259 if saved >= 0 else 243,_toggle)
 	_sound_label()
 	voice_settings.load("user://pronunciation.cfg")
-	voice_button = _button("",293 if saved >= 0 else 277,_cycle_voice)
 	_voice_label()
+	if has_save:
+		continue_button.grab_focus()
+	else:
+		fresh_button.grab_focus()
 
-func _center() -> void:
-	panorama.size = get_viewport_rect().size
-	menu.position = ((get_viewport_rect().size-Vector2(640,360))/2).floor()
-	clock.position = Vector2(get_viewport_rect().size.x-106,14)
-	queue_redraw()
+func _sync_shade() -> void:
+	var material := $Shade.material as ShaderMaterial
+	if material:
+		material.set_shader_parameter("viewport_width", size.x)
 
 func _update_clock() -> void:
 	var now := Time.get_datetime_dict_from_unix_time(int(Time.get_unix_time_from_system())+8*3600)
 	clock.text = "%02d:%02d" % [now.hour,now.minute]
-
-func _draw() -> void:
-	var size := get_viewport_rect().size
-	for i in range(80):
-		var shade := INK
-		shade.a = clampf(1.08-(i*size.x/80-menu.position.x)/334,0,.96)
-		draw_rect(Rect2(i*size.x/80,0,ceilf(size.x/80),size.y),shade)
-	if not menu.visible and not has_node("NewGameOverlay"):
-		return
-	draw_set_transform(menu.position)
-	_wordmark("HSK",Vector2(38,72),58,Color("#fff3d7"))
-	_wordmark("EXPLORE",Vector2(39,111),39,GOLD)
-	draw_rect(Rect2(40,130,24,2),GOLD)
-	draw_string(ThemeDB.fallback_font,Vector2(72,136),"上海   /   SHANGHAI",HORIZONTAL_ALIGNMENT_LEFT,-1,13,GOLD)
-
-
-func _wordmark(title: String, at: Vector2, size: int, color: Color) -> void:
-	draw_string_outline(PIXEL,at+Vector2(0,3),title,HORIZONTAL_ALIGNMENT_LEFT,-1,size,4,Color("#0b1530"))
-	draw_string(PIXEL,at+Vector2(0,3),title,HORIZONTAL_ALIGNMENT_LEFT,-1,size,Color("#aa5853"))
-	draw_string(PIXEL,at,title,HORIZONTAL_ALIGNMENT_LEFT,-1,size,color)
-
-func _button(title: String, y: int, handler: Callable, primary := false) -> Button:
-	var b := Button.new()
-	b.position = Vector2(40,y)
-	b.size = Vector2(162,27)
-	b.text = title
-	b.add_theme_font_size_override("font_size",12)
-	b.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	for state in ["normal","hover","pressed","focus","disabled"]:
-		var box := StyleBoxTexture.new()
-		box.texture = preload("res://assets/art/ui/menu_cut.png")
-		box.set_texture_margin_all(7)
-		box.set_content_margin_all(2)
-		var active: bool = state in ["focus","hover","pressed"]
-		box.modulate_color = (Color("#ffe3ab") if active else GOLD) if primary else (Color("#446080") if active else Color("#253d60"))
-		if state == "disabled":
-			box.modulate_color = Color("#1c304c")
-		b.add_theme_stylebox_override(state,box)
-	for state in ["font_color","font_focus_color","font_hover_color","font_pressed_color"]:
-		b.add_theme_color_override(state,INK if primary else Color.WHITE)
-	b.pressed.connect(handler)
-	menu.add_child(b)
-	if primary:
-		b.grab_focus()
-	return b
 
 func _update_words() -> void:
 	words.disabled = book.records.is_empty()
@@ -159,7 +103,7 @@ func _start(resume: bool) -> void:
 		trip.resume = true
 		get_tree().change_scene_to_node(trip)
 	else:
-		get_tree().change_scene_to_file("res://scenes/intro/flight_intro.tscn")
+		get_tree().change_scene_to_file("res://scenes/chapter_01_arrival/flight_intro.tscn")
 
 
 func _voice_label() -> void:
@@ -174,64 +118,26 @@ func _cycle_voice() -> void:
 	_voice_label()
 
 func _new_game() -> void:
-	if opening or has_node("NewGameOverlay"):
+	if opening or overlay.visible:
 		return
-	var previous_focus := get_viewport().gui_get_focus_owner()
-	var overlay := CanvasLayer.new()
-	overlay.name = "NewGameOverlay"
-	overlay.layer = 20
-	add_child(overlay)
-	var shade := ColorRect.new()
-	shade.color = Color(0,0,0,0.58)
-	overlay.add_child(shade)
-	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var center := CenterContainer.new()
-	overlay.add_child(center)
-	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var panel := PanelContainer.new()
-	panel.custom_minimum_size.x = 280
-	var style := preload("res://scripts/ui/pixel_ui.gd").card()
-	style.set_content_margin_all(14)
-	panel.add_theme_stylebox_override("panel",style)
-	center.add_child(panel)
-	var body := VBoxContainer.new()
-	body.add_theme_constant_override("separation",10)
-	panel.add_child(body)
-	var heading := Label.new()
-	heading.text = "NEW GAME"
-	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	heading.add_theme_font_size_override("font_size",16)
-	heading.add_theme_color_override("font_color",Color("#9fe1c7"))
-	body.add_child(heading)
-	var warning := Label.new()
-	warning.text = "Start a new journey?\nYour story and vocabulary progress\nwill be reset."
-	warning.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	warning.add_theme_font_size_override("font_size",12)
-	warning.add_theme_color_override("font_color",Color("#fff3d7"))
-	body.add_child(warning)
-	var row := HBoxContainer.new()
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("separation",10)
-	body.add_child(row)
-	var cancel := _button("Cancel",0,func():
-		overlay.queue_free()
-		menu.show()
-		if is_instance_valid(previous_focus):
-			previous_focus.grab_focus()
-	)
-	cancel.reparent(row,false)
-	cancel.custom_minimum_size = Vector2(94,27)
-	var start := _button("New Game",0,func():
-		overlay.queue_free()
-		book.records.clear()
-		book.file.clear()
-		book.avatar = 0
-		book.player_name = ""
-		book.look = [1,0,0,0,0,0,0]
-		book.save()
-		_start(false)
-	,true)
-	start.reparent(row,false)
-	start.custom_minimum_size = Vector2(94,27)
-	menu.hide()
+	previous_focus = get_viewport().gui_get_focus_owner()
+	buttons.hide()
+	overlay.show()
 	cancel.grab_focus()
+
+func _cancel_new_game() -> void:
+	overlay.hide()
+	buttons.show()
+	if is_instance_valid(previous_focus):
+		previous_focus.grab_focus()
+
+func _confirm_new_game() -> void:
+	overlay.hide()
+	buttons.show()
+	book.records.clear()
+	book.file.clear()
+	book.avatar = 0
+	book.player_name = ""
+	book.look = [1,0,0,0,0,0,0]
+	book.save()
+	_start(false)

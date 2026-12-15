@@ -7,7 +7,7 @@ func _run() -> void:
 	if OS.get_environment("PUDONG_TEST")!="1" or FileAccess.file_exists("user://pudong_words.cfg"):
 		quit(2)
 		return
-	change_scene_to_file("res://scenes/airport/journey.tscn")
+	change_scene_to_file("res://scenes/shared/journey.tscn")
 	await scene_changed
 	var g = current_scene
 	g.book.look = [3,1,7,3,2,1,1]
@@ -72,7 +72,7 @@ func _run() -> void:
 				assert(rounds==7 and mapped)
 				assert(g.art.day.departed and g.art.visible and counts==3 and missed)
 				if replay:
-					assert(preload("res://scripts/airport/word_book.gd").new().file.get_value("visited_suzhou","complete"))
+					assert(preload("res://scripts/journey/word_book.gd").new().file.get_value("visited_suzhou","complete"))
 					g.queue_free()
 					Engine.time_scale = 1
 					await create_timer(1.5).timeout

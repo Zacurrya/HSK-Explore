@@ -33,14 +33,14 @@ func run() -> void:
 	if OS.get_environment("PUDONG_TEST")!="1" or FileAccess.file_exists("user://pudong_words.cfg"):
 		quit(2)
 		return
-	change_scene_to_file("res://scenes/airport/journey.tscn")
+	change_scene_to_file("res://scenes/shared/journey.tscn")
 	await scene_changed
 	g = current_scene
 	g._choose(0)
 	g.stop = g.book.route.stops.size()
 	g.chapter.active = true
 	g.chapter.game = g
-	for w in ["上海","我","的","包","在","哪儿","行李","要","热","茶","块","他","她","等","朋友","正在","买","票","入口","这","是","你","吗","那","不是","张"]:
+	for w in ["咖啡","上海","我","的","包","在","哪儿","行李","要","热","茶","块","他","她","等","朋友","正在","买","票","入口","这","是","你","吗","那","不是","张"]:
 		g.book.learn(w)
 	for w in "一二三四五六七八九":
 		assert(g.book.words.has(w) and g.Pronunciation.clip(w)!=null and g.Flashcard.PICTURES.has(w))
@@ -74,14 +74,15 @@ func run() -> void:
 		g.art.feet = pos
 		g._update_interaction()
 		assert(g.action.visible and g.chapter.near_visitor()==guest)
+		if OS.has_environment("SNAP"): await create_timer(1.6).timeout
 		await snap(guest.speaker.left(3))
 		g._interact()
 		await finish()
 		assert(g.walking and g.chapter.stage=="boarding" and g.art.feet==pos)
-	for word in ["在","块","她","他","五","七","吗","不是"]:
+	for word in ["想","面包","买","在","块","她","他","五","七","吗","不是"]:
 		assert(g.book.records[word].hits>0,word)
 	g.chapter.enter("rail_desk")
-	g.art.feet = Vector2(1792,242)
+	g.art.feet = Vector2(g.current.x,g.current.y)
 	g.chapter.hand_sign(g.chapter.data.beats[2],g.chapter.hud)
 	await snap("eight")
 	g.chapter.hud()

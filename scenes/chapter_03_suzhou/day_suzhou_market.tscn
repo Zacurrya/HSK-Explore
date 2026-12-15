@@ -1,0 +1,896 @@
+[gd_scene load_steps=60 format=3]
+
+[ext_resource type="Font" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
+[ext_resource type="Texture2D" path="res://assets/art/props/shuangta_noodles.png" id="R2"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/pudong_people.png" id="R3"]
+
+[sub_resource type="AtlasTexture" id="Atlas1"]
+atlas = ExtResource("R2")
+region = Rect2(0, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas2"]
+atlas = ExtResource("R2")
+region = Rect2(0, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas3"]
+atlas = ExtResource("R2")
+region = Rect2(0, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas4"]
+atlas = ExtResource("R2")
+region = Rect2(0, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas5"]
+atlas = ExtResource("R2")
+region = Rect2(0, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas6"]
+atlas = ExtResource("R2")
+region = Rect2(0, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas7"]
+atlas = ExtResource("R2")
+region = Rect2(448, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Atlas8"]
+atlas = ExtResource("R2")
+region = Rect2(0, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas9"]
+atlas = ExtResource("R2")
+region = Rect2(0, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas10"]
+atlas = ExtResource("R2")
+region = Rect2(0, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas11"]
+atlas = ExtResource("R2")
+region = Rect2(0, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas12"]
+atlas = ExtResource("R2")
+region = Rect2(0, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas13"]
+atlas = ExtResource("R2")
+region = Rect2(0, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas14"]
+atlas = ExtResource("R2")
+region = Rect2(576, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Atlas15"]
+atlas = ExtResource("R2")
+region = Rect2(0, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas16"]
+atlas = ExtResource("R2")
+region = Rect2(0, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas17"]
+atlas = ExtResource("R2")
+region = Rect2(0, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas18"]
+atlas = ExtResource("R2")
+region = Rect2(0, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas19"]
+atlas = ExtResource("R2")
+region = Rect2(0, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas20"]
+atlas = ExtResource("R2")
+region = Rect2(0, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas21"]
+atlas = ExtResource("R2")
+region = Rect2(448, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Atlas22"]
+atlas = ExtResource("R2")
+region = Rect2(0, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas23"]
+atlas = ExtResource("R2")
+region = Rect2(0, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas24"]
+atlas = ExtResource("R2")
+region = Rect2(0, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas25"]
+atlas = ExtResource("R2")
+region = Rect2(0, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas26"]
+atlas = ExtResource("R2")
+region = Rect2(0, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas27"]
+atlas = ExtResource("R2")
+region = Rect2(0, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas28"]
+atlas = ExtResource("R2")
+region = Rect2(576, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Atlas29"]
+atlas = ExtResource("R2")
+region = Rect2(0, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas30"]
+atlas = ExtResource("R2")
+region = Rect2(0, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas31"]
+atlas = ExtResource("R2")
+region = Rect2(0, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas32"]
+atlas = ExtResource("R2")
+region = Rect2(0, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas33"]
+atlas = ExtResource("R2")
+region = Rect2(0, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas34"]
+atlas = ExtResource("R2")
+region = Rect2(0, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas35"]
+atlas = ExtResource("R2")
+region = Rect2(448, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Atlas36"]
+atlas = ExtResource("R2")
+region = Rect2(704, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas37"]
+atlas = ExtResource("R2")
+region = Rect2(704, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas38"]
+atlas = ExtResource("R2")
+region = Rect2(704, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas39"]
+atlas = ExtResource("R2")
+region = Rect2(704, 0, 32, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas40"]
+atlas = ExtResource("R2")
+region = Rect2(704, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas41"]
+atlas = ExtResource("R2")
+region = Rect2(704, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas42"]
+atlas = ExtResource("R2")
+region = Rect2(0, 64, 128, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas43"]
+atlas = ExtResource("R3")
+region = Rect2(0, 576, 128, 192)
+
+[sub_resource type="AtlasTexture" id="Atlas44"]
+atlas = ExtResource("R2")
+region = Rect2(256, 0, 192, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas45"]
+atlas = ExtResource("R2")
+region = Rect2(256, 0, 192, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas46"]
+atlas = ExtResource("R2")
+region = Rect2(256, 64, 96, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas47"]
+atlas = ExtResource("R2")
+region = Rect2(256, 64, 96, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas48"]
+atlas = ExtResource("R2")
+region = Rect2(128, 0, 128, 96)
+
+[sub_resource type="AtlasTexture" id="Atlas49"]
+atlas = ExtResource("R2")
+region = Rect2(128, 0, 128, 96)
+
+[sub_resource type="AtlasTexture" id="Atlas50"]
+atlas = ExtResource("R2")
+region = Rect2(128, 0, 128, 96)
+
+[sub_resource type="AtlasTexture" id="Atlas51"]
+atlas = ExtResource("R2")
+region = Rect2(128, 0, 128, 96)
+
+[sub_resource type="AtlasTexture" id="Atlas52"]
+atlas = ExtResource("R2")
+region = Rect2(352, 64, 96, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas53"]
+atlas = ExtResource("R3")
+region = Rect2(0, 0, 128, 192)
+
+[sub_resource type="AtlasTexture" id="Atlas54"]
+atlas = ExtResource("R3")
+region = Rect2(0, 192, 128, 192)
+
+[sub_resource type="AtlasTexture" id="Atlas55"]
+atlas = ExtResource("R3")
+region = Rect2(0, 384, 128, 192)
+
+[sub_resource type="AtlasTexture" id="Atlas56"]
+atlas = ExtResource("R3")
+region = Rect2(0, 576, 128, 192)
+
+[node name="DaySuzhouMarket" type="Node2D"]
+texture_filter = 1
+metadata/native_chunks = PackedStringArray("airport_floor", "noodle_shop_shell", "noodle_shop_counter", "noodle_shop_tables", "native_market_locals")
+metadata/world_origin_x = 0
+metadata/scroll_x = true
+
+[node name="Environment" type="Node2D" parent="."]
+
+
+[node name="NPCs" type="Node2D" parent="."]
+
+
+[node name="Collisions" type="Node2D" parent="."]
+
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+
+[node name="Objectives" type="Node2D" parent="."]
+
+
+[node name="Exits" type="Node2D" parent="."]
+
+
+[node name="Background" type="ColorRect" parent="Environment"]
+offset_left = 0
+offset_top = 0
+offset_right = 640
+offset_bottom = 448
+mouse_filter = 2
+color = Color(0.094118, 0.141176, 0.239216, 1)
+
+[node name="Floor" type="TextureRect" parent="Environment"]
+offset_left = 0
+offset_top = 96
+offset_right = 128
+offset_bottom = 160
+mouse_filter = 2
+texture = SubResource("Atlas1")
+expand_mode = 1
+
+[node name="Floor_2" type="TextureRect" parent="Environment"]
+offset_left = 0
+offset_top = 160
+offset_right = 128
+offset_bottom = 224
+mouse_filter = 2
+texture = SubResource("Atlas2")
+expand_mode = 1
+
+[node name="Floor_3" type="TextureRect" parent="Environment"]
+offset_left = 0
+offset_top = 224
+offset_right = 128
+offset_bottom = 288
+mouse_filter = 2
+texture = SubResource("Atlas3")
+expand_mode = 1
+
+[node name="Floor_4" type="TextureRect" parent="Environment"]
+offset_left = 0
+offset_top = 288
+offset_right = 128
+offset_bottom = 352
+mouse_filter = 2
+texture = SubResource("Atlas4")
+expand_mode = 1
+
+[node name="Floor_5" type="TextureRect" parent="Environment"]
+offset_left = 0
+offset_top = 352
+offset_right = 128
+offset_bottom = 416
+mouse_filter = 2
+texture = SubResource("Atlas5")
+expand_mode = 1
+
+[node name="Floor_6" type="TextureRect" parent="Environment"]
+offset_left = 0
+offset_top = 416
+offset_right = 128
+offset_bottom = 480
+mouse_filter = 2
+texture = SubResource("Atlas6")
+expand_mode = 1
+
+[node name="Wall" type="TextureRect" parent="Environment"]
+offset_left = 0
+offset_top = 0
+offset_right = 128
+offset_bottom = 128
+mouse_filter = 2
+texture = SubResource("Atlas7")
+expand_mode = 1
+
+[node name="Floor_7" type="TextureRect" parent="Environment"]
+offset_left = 128
+offset_top = 96
+offset_right = 256
+offset_bottom = 160
+mouse_filter = 2
+texture = SubResource("Atlas8")
+expand_mode = 1
+
+[node name="Floor_8" type="TextureRect" parent="Environment"]
+offset_left = 128
+offset_top = 160
+offset_right = 256
+offset_bottom = 224
+mouse_filter = 2
+texture = SubResource("Atlas9")
+expand_mode = 1
+
+[node name="Floor_9" type="TextureRect" parent="Environment"]
+offset_left = 128
+offset_top = 224
+offset_right = 256
+offset_bottom = 288
+mouse_filter = 2
+texture = SubResource("Atlas10")
+expand_mode = 1
+
+[node name="Floor_10" type="TextureRect" parent="Environment"]
+offset_left = 128
+offset_top = 288
+offset_right = 256
+offset_bottom = 352
+mouse_filter = 2
+texture = SubResource("Atlas11")
+expand_mode = 1
+
+[node name="Floor_11" type="TextureRect" parent="Environment"]
+offset_left = 128
+offset_top = 352
+offset_right = 256
+offset_bottom = 416
+mouse_filter = 2
+texture = SubResource("Atlas12")
+expand_mode = 1
+
+[node name="Floor_12" type="TextureRect" parent="Environment"]
+offset_left = 128
+offset_top = 416
+offset_right = 256
+offset_bottom = 480
+mouse_filter = 2
+texture = SubResource("Atlas13")
+expand_mode = 1
+
+[node name="Wall_2" type="TextureRect" parent="Environment"]
+offset_left = 128
+offset_top = 0
+offset_right = 256
+offset_bottom = 128
+mouse_filter = 2
+texture = SubResource("Atlas14")
+expand_mode = 1
+
+[node name="Floor_13" type="TextureRect" parent="Environment"]
+offset_left = 256
+offset_top = 96
+offset_right = 384
+offset_bottom = 160
+mouse_filter = 2
+texture = SubResource("Atlas15")
+expand_mode = 1
+
+[node name="Floor_14" type="TextureRect" parent="Environment"]
+offset_left = 256
+offset_top = 160
+offset_right = 384
+offset_bottom = 224
+mouse_filter = 2
+texture = SubResource("Atlas16")
+expand_mode = 1
+
+[node name="Floor_15" type="TextureRect" parent="Environment"]
+offset_left = 256
+offset_top = 224
+offset_right = 384
+offset_bottom = 288
+mouse_filter = 2
+texture = SubResource("Atlas17")
+expand_mode = 1
+
+[node name="Floor_16" type="TextureRect" parent="Environment"]
+offset_left = 256
+offset_top = 288
+offset_right = 384
+offset_bottom = 352
+mouse_filter = 2
+texture = SubResource("Atlas18")
+expand_mode = 1
+
+[node name="Floor_17" type="TextureRect" parent="Environment"]
+offset_left = 256
+offset_top = 352
+offset_right = 384
+offset_bottom = 416
+mouse_filter = 2
+texture = SubResource("Atlas19")
+expand_mode = 1
+
+[node name="Floor_18" type="TextureRect" parent="Environment"]
+offset_left = 256
+offset_top = 416
+offset_right = 384
+offset_bottom = 480
+mouse_filter = 2
+texture = SubResource("Atlas20")
+expand_mode = 1
+
+[node name="Wall_3" type="TextureRect" parent="Environment"]
+offset_left = 256
+offset_top = 0
+offset_right = 384
+offset_bottom = 128
+mouse_filter = 2
+texture = SubResource("Atlas21")
+expand_mode = 1
+
+[node name="Floor_19" type="TextureRect" parent="Environment"]
+offset_left = 384
+offset_top = 96
+offset_right = 512
+offset_bottom = 160
+mouse_filter = 2
+texture = SubResource("Atlas22")
+expand_mode = 1
+
+[node name="Floor_20" type="TextureRect" parent="Environment"]
+offset_left = 384
+offset_top = 160
+offset_right = 512
+offset_bottom = 224
+mouse_filter = 2
+texture = SubResource("Atlas23")
+expand_mode = 1
+
+[node name="Floor_21" type="TextureRect" parent="Environment"]
+offset_left = 384
+offset_top = 224
+offset_right = 512
+offset_bottom = 288
+mouse_filter = 2
+texture = SubResource("Atlas24")
+expand_mode = 1
+
+[node name="Floor_22" type="TextureRect" parent="Environment"]
+offset_left = 384
+offset_top = 288
+offset_right = 512
+offset_bottom = 352
+mouse_filter = 2
+texture = SubResource("Atlas25")
+expand_mode = 1
+
+[node name="Floor_23" type="TextureRect" parent="Environment"]
+offset_left = 384
+offset_top = 352
+offset_right = 512
+offset_bottom = 416
+mouse_filter = 2
+texture = SubResource("Atlas26")
+expand_mode = 1
+
+[node name="Floor_24" type="TextureRect" parent="Environment"]
+offset_left = 384
+offset_top = 416
+offset_right = 512
+offset_bottom = 480
+mouse_filter = 2
+texture = SubResource("Atlas27")
+expand_mode = 1
+
+[node name="Wall_4" type="TextureRect" parent="Environment"]
+offset_left = 384
+offset_top = 0
+offset_right = 512
+offset_bottom = 128
+mouse_filter = 2
+texture = SubResource("Atlas28")
+expand_mode = 1
+
+[node name="Floor_25" type="TextureRect" parent="Environment"]
+offset_left = 512
+offset_top = 96
+offset_right = 640
+offset_bottom = 160
+mouse_filter = 2
+texture = SubResource("Atlas29")
+expand_mode = 1
+
+[node name="Floor_26" type="TextureRect" parent="Environment"]
+offset_left = 512
+offset_top = 160
+offset_right = 640
+offset_bottom = 224
+mouse_filter = 2
+texture = SubResource("Atlas30")
+expand_mode = 1
+
+[node name="Floor_27" type="TextureRect" parent="Environment"]
+offset_left = 512
+offset_top = 224
+offset_right = 640
+offset_bottom = 288
+mouse_filter = 2
+texture = SubResource("Atlas31")
+expand_mode = 1
+
+[node name="Floor_28" type="TextureRect" parent="Environment"]
+offset_left = 512
+offset_top = 288
+offset_right = 640
+offset_bottom = 352
+mouse_filter = 2
+texture = SubResource("Atlas32")
+expand_mode = 1
+
+[node name="Floor_29" type="TextureRect" parent="Environment"]
+offset_left = 512
+offset_top = 352
+offset_right = 640
+offset_bottom = 416
+mouse_filter = 2
+texture = SubResource("Atlas33")
+expand_mode = 1
+
+[node name="Floor_30" type="TextureRect" parent="Environment"]
+offset_left = 512
+offset_top = 416
+offset_right = 640
+offset_bottom = 480
+mouse_filter = 2
+texture = SubResource("Atlas34")
+expand_mode = 1
+
+[node name="Wall_5" type="TextureRect" parent="Environment"]
+offset_left = 512
+offset_top = 0
+offset_right = 640
+offset_bottom = 128
+mouse_filter = 2
+texture = SubResource("Atlas35")
+expand_mode = 1
+
+[node name="Lamp" type="TextureRect" parent="Environment"]
+offset_left = 18
+offset_top = 5
+offset_right = 50
+offset_bottom = 69
+mouse_filter = 2
+texture = SubResource("Atlas36")
+expand_mode = 1
+
+[node name="Lamp_2" type="TextureRect" parent="Environment"]
+offset_left = 99
+offset_top = 5
+offset_right = 131
+offset_bottom = 69
+mouse_filter = 2
+texture = SubResource("Atlas37")
+expand_mode = 1
+
+[node name="Lamp_3" type="TextureRect" parent="Environment"]
+offset_left = 518
+offset_top = 5
+offset_right = 550
+offset_bottom = 69
+mouse_filter = 2
+texture = SubResource("Atlas38")
+expand_mode = 1
+
+[node name="Lamp_4" type="TextureRect" parent="Environment"]
+offset_left = 599
+offset_top = 5
+offset_right = 631
+offset_bottom = 69
+mouse_filter = 2
+texture = SubResource("Atlas39")
+expand_mode = 1
+
+[node name="Plant" type="TextureRect" parent="Environment"]
+offset_left = 0
+offset_top = 116
+offset_right = 64
+offset_bottom = 180
+mouse_filter = 2
+texture = SubResource("Atlas40")
+expand_mode = 1
+
+[node name="Plant_2" type="TextureRect" parent="Environment"]
+offset_left = 576
+offset_top = 116
+offset_right = 640
+offset_bottom = 180
+mouse_filter = 2
+texture = SubResource("Atlas41")
+expand_mode = 1
+
+[node name="Kitchen" type="TextureRect" parent="Environment"]
+offset_left = 125
+offset_top = 77
+offset_right = 253
+offset_bottom = 141
+mouse_filter = 2
+texture = SubResource("Atlas42")
+expand_mode = 1
+
+[node name="Cook" type="TextureRect" parent="Environment"]
+offset_left = 301
+offset_top = 63
+offset_right = 339
+offset_bottom = 120
+mouse_filter = 2
+texture = SubResource("Atlas43")
+expand_mode = 1
+
+[node name="Counter" type="TextureRect" parent="Environment"]
+offset_left = 128
+offset_top = 103
+offset_right = 320
+offset_bottom = 167
+mouse_filter = 2
+texture = SubResource("Atlas44")
+expand_mode = 1
+
+[node name="Counter_2" type="TextureRect" parent="Environment"]
+offset_left = 320
+offset_top = 103
+offset_right = 512
+offset_bottom = 167
+mouse_filter = 2
+texture = SubResource("Atlas45")
+expand_mode = 1
+
+[node name="CounterTrim" type="TextureRect" parent="Environment"]
+offset_left = 140
+offset_top = 88
+offset_right = 236
+offset_bottom = 120
+mouse_filter = 2
+texture = SubResource("Atlas46")
+expand_mode = 1
+
+[node name="CounterTrim_2" type="TextureRect" parent="Environment"]
+offset_left = 404
+offset_top = 88
+offset_right = 500
+offset_bottom = 120
+mouse_filter = 2
+texture = SubResource("Atlas47")
+expand_mode = 1
+
+[node name="DiningTable" type="TextureRect" parent="Environment"]
+offset_left = 48
+offset_top = 176
+offset_right = 176
+offset_bottom = 272
+mouse_filter = 2
+texture = SubResource("Atlas48")
+expand_mode = 1
+
+[node name="DiningTable_2" type="TextureRect" parent="Environment"]
+offset_left = 464
+offset_top = 176
+offset_right = 592
+offset_bottom = 272
+mouse_filter = 2
+texture = SubResource("Atlas49")
+expand_mode = 1
+
+[node name="DiningTable_3" type="TextureRect" parent="Environment"]
+offset_left = 48
+offset_top = 304
+offset_right = 176
+offset_bottom = 400
+mouse_filter = 2
+texture = SubResource("Atlas50")
+expand_mode = 1
+
+[node name="DiningTable_4" type="TextureRect" parent="Environment"]
+offset_left = 464
+offset_top = 304
+offset_right = 592
+offset_bottom = 400
+mouse_filter = 2
+texture = SubResource("Atlas51")
+expand_mode = 1
+
+[node name="Entrance" type="TextureRect" parent="Environment"]
+offset_left = 272
+offset_top = 384
+offset_right = 368
+offset_bottom = 448
+mouse_filter = 2
+texture = SubResource("Atlas52")
+expand_mode = 1
+
+[node name="ShopSign" type="Node2D" parent="Environment"]
+position = Vector2(252, 28)
+
+[node name="Background" type="ColorRect" parent="Environment/ShopSign"]
+offset_right = 110
+offset_bottom = 19
+mouse_filter = 2
+color = Color(0.094118, 0.141176, 0.239216, 1)
+
+[node name="Highlight" type="ColorRect" parent="Environment/ShopSign"]
+offset_right = 110
+offset_bottom = 1
+mouse_filter = 2
+color = Color(0.454902, 0.521569, 0.607843, 1)
+
+[node name="Text" type="Label" parent="Environment/ShopSign"]
+offset_left = 9
+offset_top = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("R1")
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
+text = "SHUANGTA NOODLES"
+
+[node name="CanalSign" type="Node2D" parent="Environment"]
+position = Vector2(287, 390)
+
+[node name="Background" type="ColorRect" parent="Environment/CanalSign"]
+offset_right = 47
+offset_bottom = 19
+mouse_filter = 2
+color = Color(0.094118, 0.141176, 0.239216, 1)
+
+[node name="Highlight" type="ColorRect" parent="Environment/CanalSign"]
+offset_right = 47
+offset_bottom = 1
+mouse_filter = 2
+color = Color(0.454902, 0.521569, 0.607843, 1)
+
+[node name="Text" type="Label" parent="Environment/CanalSign"]
+offset_left = 9
+offset_top = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("R1")
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
+text = "CANAL"
+
+[node name="GardenSign" type="Node2D" parent="Environment"]
+position = Vector2(564, 246)
+
+[node name="Background" type="ColorRect" parent="Environment/GardenSign"]
+offset_right = 53
+offset_bottom = 19
+mouse_filter = 2
+color = Color(0.094118, 0.141176, 0.239216, 1)
+
+[node name="Highlight" type="ColorRect" parent="Environment/GardenSign"]
+offset_right = 53
+offset_bottom = 1
+mouse_filter = 2
+color = Color(0.454902, 0.521569, 0.607843, 1)
+
+[node name="Text" type="Label" parent="Environment/GardenSign"]
+offset_left = 9
+offset_top = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("R1")
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
+text = "GARDEN"
+
+[node name="Local_0" type="Node2D" parent="NPCs"]
+position = Vector2(194, 206)
+
+[node name="Local_0Shadow" type="ColorRect" parent="NPCs/Local_0"]
+offset_left = -12.959999999999999
+offset_top = -3
+offset_right = 12.959999999999999
+offset_bottom = 2
+mouse_filter = 2
+color = Color(0.286275, 0.156863, 0.266667, 0.4)
+
+[node name="Local_0Sprite" type="TextureRect" parent="NPCs/Local_0"]
+offset_left = -18
+offset_top = -54
+offset_right = 18
+offset_bottom = 0
+mouse_filter = 2
+texture = SubResource("Atlas53")
+expand_mode = 1
+
+[node name="Local_1" type="Node2D" parent="NPCs"]
+position = Vector2(238, 206)
+
+[node name="Local_1Shadow" type="ColorRect" parent="NPCs/Local_1"]
+offset_left = -12.959999999999999
+offset_top = -3
+offset_right = 12.959999999999999
+offset_bottom = 2
+mouse_filter = 2
+color = Color(0.286275, 0.156863, 0.266667, 0.4)
+
+[node name="Local_1Sprite" type="TextureRect" parent="NPCs/Local_1"]
+offset_left = -18
+offset_top = -54
+offset_right = 18
+offset_bottom = 0
+mouse_filter = 2
+texture = SubResource("Atlas54")
+expand_mode = 1
+
+[node name="Local_2" type="Node2D" parent="NPCs"]
+position = Vector2(448, 206)
+
+[node name="Local_2Shadow" type="ColorRect" parent="NPCs/Local_2"]
+offset_left = -12.959999999999999
+offset_top = -3
+offset_right = 12.959999999999999
+offset_bottom = 2
+mouse_filter = 2
+color = Color(0.286275, 0.156863, 0.266667, 0.4)
+
+[node name="Local_2Sprite" type="TextureRect" parent="NPCs/Local_2"]
+offset_left = -18
+offset_top = -54
+offset_right = 18
+offset_bottom = 0
+mouse_filter = 2
+texture = SubResource("Atlas55")
+expand_mode = 1
+
+[node name="Local_3" type="Node2D" parent="NPCs"]
+position = Vector2(438, 336)
+
+[node name="Local_3Shadow" type="ColorRect" parent="NPCs/Local_3"]
+offset_left = -12.959999999999999
+offset_top = -3
+offset_right = 12.959999999999999
+offset_bottom = 2
+mouse_filter = 2
+color = Color(0.286275, 0.156863, 0.266667, 0.4)
+
+[node name="Local_3Sprite" type="TextureRect" parent="NPCs/Local_3"]
+offset_left = -18
+offset_top = -54
+offset_right = 18
+offset_bottom = 0
+mouse_filter = 2
+texture = SubResource("Atlas56")
+expand_mode = 1
+
+[node name="suzhou_market" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(320, 368)
+
+[node name="suzhou_market_2" type="Marker2D" parent="Objectives"]
+position = Vector2(320, 192)
+
+[node name="suzhou_market_suzhou_garden" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(550, 284)
+
+[node name="suzhou_market_together" type="Marker2D" parent="Exits"]
+position = Vector2(320, 420)
+
+[node name="suzhou_market_suzhou_garden_2" type="Marker2D" parent="Exits"]
+position = Vector2(606, 284)

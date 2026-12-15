@@ -2,7 +2,7 @@ extends VBoxContainer
 const PixelUI := preload("res://scripts/ui/pixel_ui.gd")
 ## Shared, one-word presentation for vocabulary introductions.
 const PEOPLE := preload("res://assets/art/characters/pudong_people.png")
-const Tiles := preload("res://scripts/airport/terminal_tiles.gd")
+const Tiles := preload("res://scripts/chapter_01_arrival/terminal_tiles.gd")
 const CITY := preload("res://assets/art/backgrounds/shanghai_city.png")
 const TRAIN := preload("res://assets/art/backgrounds/shanghai_maglev_night.png")
 

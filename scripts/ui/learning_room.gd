@@ -16,20 +16,20 @@ var steps: Array[Dictionary] = []
 var step_index := 0
 var selected_correct := false
 var meaning_visible := false
-var card_mount: MarginContainer
-var card_body: VBoxContainer
+@onready var card_mount: MarginContainer = $Bottom
+@onready var card_body: VBoxContainer = $Bottom/Card/Margin/Body
 var flashcard: Control
-var speaker_label: Label
-var pinyin_label: Label
-var hanzi_label: Label
-var english_label: Label
-var prompt_label: Label
-var feedback_label: Label
-var answer_row: HBoxContainer
+@onready var speaker_label: Label = $Bottom/Card/Margin/Body/Speaker
+@onready var pinyin_label: Label = $Bottom/Card/Margin/Body/Pinyin
+@onready var hanzi_label: Label = $Bottom/Card/Margin/Body/Hanzi
+@onready var english_label: Label = $Bottom/Card/Margin/Body/English
+@onready var prompt_label: Label = $Bottom/Card/Margin/Body/Prompt
+@onready var feedback_label: Label = $Bottom/Card/Margin/Body/Feedback
+@onready var answer_row: HBoxContainer = $Bottom/Card/Margin/Body/Answers
 var answer_buttons: Array[Button] = []
-var reveal_button: Button
-var retry_button: Button
-var primary_button: Button
+@onready var reveal_button: Button = $Bottom/Card/Margin/Body/Actions/Reveal
+@onready var retry_button: Button = $Bottom/Card/Margin/Body/Actions/Retry
+@onready var primary_button: Button = $Bottom/Card/Margin/Body/Actions/Next
 
 
 func _ready() -> void:
@@ -102,90 +102,12 @@ func _build_steps() -> void:
 
 
 func _build_modal() -> void:
-	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var shade := ColorRect.new()
-	shade.color = Color(0.035,0.055,0.09,0.22)
-	shade.mouse_filter = Control.MOUSE_FILTER_STOP
-	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	add_child(shade)
-
-	var bottom := MarginContainer.new()
-	card_mount = bottom
-	bottom.anchor_left = 0.0
-	bottom.anchor_right = 1.0
-	bottom.anchor_top = 1.0
-	bottom.anchor_bottom = 1.0
-	bottom.offset_top = -174
-	bottom.offset_bottom = -8
-	bottom.add_theme_constant_override("margin_left", 8)
-	bottom.add_theme_constant_override("margin_right", 8)
-	add_child(bottom)
-
-	var card := PanelContainer.new()
-	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	card.custom_minimum_size = Vector2(0,0)
-	card.add_theme_stylebox_override("panel", _panel_style())
-	bottom.add_child(card)
-	var margin := MarginContainer.new()
-	for side in ["left","top","right","bottom"]:
-		margin.add_theme_constant_override("margin_" + side, 8)
-	card.add_child(margin)
-	var body := VBoxContainer.new()
-	card_body = body
-	body.add_theme_constant_override("separation", 2)
-	margin.add_child(body)
-
-	speaker_label = _label("",10,TEAL)
-	body.add_child(speaker_label)
-	pinyin_label = _label("",17,PAPER)
-	body.add_child(pinyin_label)
-	hanzi_label = _label("",20,GOLD)
-	body.add_child(hanzi_label)
-	english_label = _label("",11,MUTED)
-	body.add_child(english_label)
-	prompt_label = _label("",11,MUTED)
-	prompt_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	body.add_child(prompt_label)
-	answer_row = HBoxContainer.new()
-	answer_row.add_theme_constant_override("separation",6)
-	body.add_child(answer_row)
-	for i in range(2):
-		var button := Button.new()
-		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		button.custom_minimum_size = Vector2(0,38)
-		button.add_theme_font_size_override("font_size",12)
-		button.add_theme_color_override("font_color",INK)
-		button.add_theme_stylebox_override("normal",_flat_style(Color("#e9dfc8"),Color("#8ea8a0")))
-		button.pressed.connect(_on_answer.bind(i))
-		answer_buttons.append(button)
-		answer_row.add_child(button)
-	feedback_label = _label("",10,TEAL)
-	feedback_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	body.add_child(feedback_label)
-	var actions := HBoxContainer.new()
-	body.add_child(actions)
-	reveal_button = Button.new()
-	reveal_button.text = "SHOW ENGLISH"
-	reveal_button.add_theme_font_size_override("font_size",9)
-	reveal_button.add_theme_color_override("font_color",MUTED)
+	answer_buttons = [answer_row.get_node("Answer0") as Button, answer_row.get_node("Answer1") as Button]
+	for i in answer_buttons.size():
+		answer_buttons[i].pressed.connect(_on_answer.bind(i))
 	reveal_button.pressed.connect(_toggle_meaning)
-	actions.add_child(reveal_button)
-	var spacer := Control.new()
-	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	actions.add_child(spacer)
-	retry_button = Button.new()
-	retry_button.text = "TRY AGAIN"
-	retry_button.add_theme_font_size_override("font_size",9)
 	retry_button.pressed.connect(_retry)
-	actions.add_child(retry_button)
-	primary_button = Button.new()
-	primary_button.text = "NEXT"
-	primary_button.custom_minimum_size = Vector2(112,30)
-	primary_button.add_theme_font_size_override("font_size",10)
-	primary_button.add_theme_stylebox_override("normal",_flat_style(GOLD,Color("#9e6d4b")))
-	primary_button.add_theme_color_override("font_color",INK)
 	primary_button.pressed.connect(_advance)
-	actions.add_child(primary_button)
 
 
 func _show_step() -> void:

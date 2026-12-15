@@ -1,0 +1,103 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Font" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
+[ext_resource type="Texture2D" path="res://assets/art/backgrounds/hotel_walk.png" id="R2"]
+[ext_resource type="Texture2D" path="res://assets/art/backgrounds/hotel_facing.png" id="R3"]
+[ext_resource type="Texture2D" path="res://assets/art/props/tree_grate.png" id="R4"]
+
+
+
+[node name="HotelExterior" type="Node2D"]
+texture_filter = 1
+metadata/native_chunks = PackedStringArray("airport_floor", "hotel_exterior")
+metadata/world_origin_x = 0
+metadata/scroll_x = true
+
+[node name="Environment" type="Node2D" parent="."]
+
+
+[node name="NPCs" type="Node2D" parent="."]
+
+
+[node name="Collisions" type="Node2D" parent="."]
+
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+
+[node name="Objectives" type="Node2D" parent="."]
+
+
+[node name="Exits" type="Node2D" parent="."]
+
+
+[node name="NightBackground" type="ColorRect" parent="Environment"]
+offset_left = 0
+offset_top = 0
+offset_right = 640
+offset_bottom = 360
+mouse_filter = 2
+color = Color(0.082353, 0.137255, 0.219608, 1)
+
+[node name="Pavement" type="TextureRect" parent="Environment"]
+offset_left = 0
+offset_top = 168
+mouse_filter = 2
+texture = ExtResource("R2")
+expand_mode = 0
+
+[node name="HotelFacade" type="TextureRect" parent="Environment"]
+offset_left = 0
+offset_top = 0
+offset_right = 640
+offset_bottom = 192
+mouse_filter = 2
+texture = ExtResource("R3")
+expand_mode = 1
+
+[node name="HotelSignBackground" type="ColorRect" parent="Environment"]
+offset_left = 275
+offset_top = 104
+offset_right = 365
+offset_bottom = 122
+mouse_filter = 2
+color = Color(0.090196, 0.137255, 0.227451, 1)
+
+[node name="HotelSign" type="Label" parent="Environment"]
+offset_left = 275
+offset_top = 106
+offset_right = 365
+horizontal_alignment = 1
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("R1")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(1, 0.854902, 0.517647, 1)
+text = "H O T E L"
+
+[node name="TreeGrate" type="TextureRect" parent="Environment"]
+offset_left = 48
+offset_top = 248
+mouse_filter = 2
+texture = ExtResource("R4")
+expand_mode = 0
+
+[node name="TreeGrate_2" type="TextureRect" parent="Environment"]
+offset_left = 176
+offset_top = 216
+mouse_filter = 2
+texture = ExtResource("R4")
+expand_mode = 0
+
+[node name="TreeGrate_3" type="TextureRect" parent="Environment"]
+offset_left = 400
+offset_top = 216
+mouse_filter = 2
+texture = ExtResource("R4")
+expand_mode = 0
+
+[node name="TreeGrate_4" type="TextureRect" parent="Environment"]
+offset_left = 528
+offset_top = 248
+mouse_filter = 2
+texture = ExtResource("R4")
+expand_mode = 0

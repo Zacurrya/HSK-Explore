@@ -11,7 +11,7 @@ def main():
     p.add_argument("--list", action="store_true")
     p.add_argument("--force", action="store_true")
     args = p.parse_args()
-    manifest = json.loads((ROOT / "assets/data/suzhou_voice_manifest.json").read_text(encoding="utf-8"))
+    manifest = json.loads((ROOT / "assets/data/chapter_03_suzhou/suzhou_voice_manifest.json").read_text(encoding="utf-8"))
     clips = manifest["clips"]
     assert len({c["id"] for c in clips}) == len(clips)
     for c in clips:
