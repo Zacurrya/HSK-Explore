@@ -4,7 +4,7 @@ const SentenceInput := preload("res://scripts/ui/sentence_input.gd")
 
 @export var starting_stop := 0
 
-const Art := preload("res://scripts/journey/terminal_art.gd")
+const Art := preload("res://scripts/journey/world_renderer.gd")
 const Book := preload("res://scripts/journey/word_book.gd")
 const INK := Color("#17223a")
 const PAPER := Color.WHITE

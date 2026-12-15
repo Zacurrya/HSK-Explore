@@ -1,7 +1,7 @@
 extends RefCounted
 ## transit journey: feature logic; Journey retains session and UI ownership.
 var game
-const Art := preload("res://scripts/journey/terminal_art.gd")
+const Art := preload("res://scripts/journey/world_renderer.gd")
 const Pronunciation := preload("res://scripts/ui/pronunciation_library.gd")
 enum MaglevPhase { LINK, BRIDGE, TICKET, ATTENDANT, DOORS, CABIN }
 var content: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/chapter_01_arrival/transit_dialogue.json"))

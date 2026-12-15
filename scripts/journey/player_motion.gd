@@ -1,7 +1,7 @@
 extends RefCounted
 ## player motion: feature logic; Journey retains session and UI ownership.
 var game
-const Art := preload("res://scripts/journey/terminal_art.gd")
+const Art := preload("res://scripts/journey/world_renderer.gd")
 const MaglevPhase = preload("res://scripts/chapter_01_arrival/transit_journey.gd").MaglevPhase
 
 func _init(host) -> void:

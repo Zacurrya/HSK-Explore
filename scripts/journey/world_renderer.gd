@@ -18,7 +18,7 @@ var cab_time := 0.0
 var hotel_cab_start := -1.0
 var phone_ringing := false
 
-const DayArt := preload("res://scripts/journey/chapter_world_art.gd")
+const DayArt := preload("res://scripts/journey/regional_world_renderer.gd")
 var reader := preload("res://scripts/journey/metro_gate.gd").new()
 var day := DayArt.new()
 var hongqiao := preload("res://scripts/chapter_02_shanghai/hongqiao.gd").new()

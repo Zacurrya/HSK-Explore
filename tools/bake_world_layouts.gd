@@ -1,6 +1,6 @@
 extends SceneTree
 ## Headless, deterministic layout baker. Run through generate_world_layouts.gd.
-const Art := preload("res://scripts/journey/terminal_art.gd")
+const Art := preload("res://scripts/journey/world_renderer.gd")
 
 func _initialize() -> void:
 	call_deferred("_bake")

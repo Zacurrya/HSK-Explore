@@ -60,7 +60,7 @@ func _run() -> void:
 	var lesson_font := preload("res://assets/art/ui/fonts/noto_sc.otf")
 	for glyph in "āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ上海磁浮行李提取哪儿您":
 		assert(lesson_font.has_char(glyph.unicode_at(0)), "Missing glyph: "+glyph)
-	var art := preload("res://scripts/journey/terminal_art.gd")
+	var art := preload("res://scripts/journey/world_renderer.gd")
 	assert(art.BAYS.get_size()==Vector2(640,6*160))
 	assert(art.PORTAL.get_size()==Vector2(128,192))
 	assert(art.RAIL_VIEW.get_width()==640)
