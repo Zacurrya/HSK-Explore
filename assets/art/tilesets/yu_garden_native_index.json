@@ -1,0 +1,80 @@
+{
+  "source_png": "res://assets/tilesets/yu_garden.png",
+  "normalized_png": "res://assets/art/tilesets/yu_garden_native.png",
+  "tileset": "res://assets/tilesets/yu_garden.tres",
+  "source_id": 1,
+  "cell_size": 32,
+  "columns": 18,
+  "rows": 14,
+  "margin": 0,
+  "spacing": 0,
+  "empty_cells": [
+    [
+      17,
+      0
+    ]
+  ],
+  "rows_by_use": [
+    {
+      "row": 0,
+      "description": "Stone paving, mossy paving, diagonal paving, cobbles, soil, gravel, grass variants; col 17 empty."
+    },
+    {
+      "row": 1,
+      "description": "Paving/gravel to grass transitions; match visually before use."
+    },
+    {
+      "row": 2,
+      "description": "Open water variants and water with lotus leaves."
+    },
+    {
+      "row": 3,
+      "description": "Stone banks and pond corners; inspect orientation; some transitions span adjacent cells."
+    },
+    {
+      "row": 4,
+      "description": "Plaster wall runs, lattice panels, corners and dragon walls."
+    },
+    {
+      "row": 5,
+      "description": "Moon gate, wall runs and dragon wall variants."
+    },
+    {
+      "row": 6,
+      "description": "Covered corridor roofs, ridge turns and joins; pair with row 7."
+    },
+    {
+      "row": 7,
+      "description": "Corridor pillars, beams, railings and walkable openings."
+    },
+    {
+      "row": 8,
+      "description": "Stone and wood floors (cols 0–8), steps (9–12), rail/bridge transitions (13–17)."
+    },
+    {
+      "row": 9,
+      "description": "Stone bridge and rail assemblies; preserve adjoining segments."
+    },
+    {
+      "row": 10,
+      "description": "Wood railings, posts and lattice screens."
+    },
+    {
+      "row": 11,
+      "description": "Rockery bases, stone clusters and tall bamboo."
+    },
+    {
+      "row": 12,
+      "description": "Hedges, bushes, flowers and bamboo."
+    },
+    {
+      "row": 13,
+      "description": "Lotus leaves, flowers, reeds and ground plants."
+    }
+  ],
+  "notes": [
+    "Source 0 remains the previous placeholder atlas; source 1 is the normalized new artwork.",
+    "Original generated cells had inconsistent heights and drawn separators. Cropped and resampled to 32px nearest-neighbour; approximate alpha extraction may leave edge artifacts.",
+    "No automatic terrain peering or collision assigned. Existing level uses authored collision rectangles. Visually test joins before building new level."
+  ]
+}
