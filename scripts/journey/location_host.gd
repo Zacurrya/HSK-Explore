@@ -31,7 +31,12 @@ const GREYBOX_CHAPTERS := {
   "yellow_crane_floor_02": "chapter_07_wuhan",
   "yellow_crane_floor_03": "chapter_07_wuhan",
   "yellow_crane_floor_04": "chapter_07_wuhan",
-  "yellow_crane_floor_05": "chapter_07_wuhan"
+  "yellow_crane_floor_05": "chapter_07_wuhan",
+  "dream_plaza_ground_floor": "chapter_07_wuhan",
+  "dream_plaza_upper_gallery": "chapter_07_wuhan",
+  "dream_plaza_food_entertainment": "chapter_07_wuhan",
+  "optics_valley_pedestrian_street": "chapter_07_wuhan",
+  "optics_valley_skybridge": "chapter_07_wuhan"
 }
 const DIRECTORY := "res://scenes/"
 static func scene_path(key: String) -> String:

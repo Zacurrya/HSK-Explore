@@ -563,3 +563,27 @@ theme_override_colors/font_color = Color(0.7882, 0.8157, 0.8235, 1)
 theme_override_font_sizes/font_size = 12
 text = "Cross lane"
 mouse_filter = 2
+
+[node name="To_dream_plaza_ground_floor" type="Marker2D" parent="Exits"]
+position = Vector2(112, 336)
+metadata/destination = "dream_plaza_ground_floor"
+
+[node name="To_dream_plaza_ground_floorSign" type="Label" parent="Environment"]
+offset_left = 87.0
+offset_top = 344.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 12
+text = "Metro: Dream Plaza"
+mouse_filter = 2
+
+[node name="To_optics_valley_pedestrian_street" type="Marker2D" parent="Exits"]
+position = Vector2(784, 304)
+metadata/destination = "optics_valley_pedestrian_street"
+
+[node name="To_optics_valley_pedestrian_streetSign" type="Label" parent="Environment"]
+offset_left = 759.0
+offset_top = 312.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 12
+text = "Metro: Optics Valley"
+mouse_filter = 2

@@ -2207,6 +2207,1390 @@
         }
       ],
       "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "wuhan.optional.dream_plaza_ground_floor.directory_attendant",
+      "speaker": "Directory attendant",
+      "actor_id": "directory_attendant",
+      "location": "Dream Plaza - ground floor",
+      "required": false,
+      "status": "authored_dialogue_draft",
+      "targets": [],
+      "opening": "The visitor directory is right here. Need help finding a shop?",
+      "model": {
+        "tokens": [
+          "书店",
+          "在",
+          "那边"
+        ],
+        "literal": "bookstore · at · that side",
+        "natural": "The bookstore is over there."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "The visitor directory is right here. Need help finding a shop?"
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "书店",
+            "在",
+            "那边"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "书店",
+            "在",
+            "那边"
+          ],
+          "literal": "bookstore · at · that side",
+          "natural": "The bookstore is over there.",
+          "requires_known_tokens": true
+        },
+        {
+          "type": "context_production_draft",
+          "prompt": "Build the complete Mandarin sentence meaning “Where is the bookstore?”.",
+          "accepted_tokens": [
+            [
+              "书店",
+              "在",
+              "哪儿"
+            ]
+          ],
+          "requires_known_tokens": true,
+          "first_attempt_only": true
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "书店",
+            "在",
+            "那边"
+          ],
+          "literal": "bookstore · at · that side",
+          "natural": "The bookstore is over there."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "书店",
+            "在",
+            "哪儿"
+          ],
+          "context": "Optional review of introduced words only. Ask for one vocabulary item on a separate card; do not reveal the answer or require a new introduction.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Optional revisit; skip any exercise until its prerequisites have been introduced. Do not gate story progress or require purchase. Draft, not wired."
+    },
+    {
+      "dialogue_id": "wuhan.optional.dream_plaza_ground_floor.clothing_assistant",
+      "speaker": "Clothing assistant",
+      "actor_id": "clothing_assistant",
+      "location": "Dream Plaza - ground floor",
+      "required": false,
+      "status": "authored_dialogue_draft",
+      "targets": [],
+      "opening": "These shirts are on display today. How many would you like?",
+      "model": {
+        "tokens": [
+          "我",
+          "要",
+          "一",
+          "件",
+          "衣服"
+        ],
+        "literal": "I · want · one · classifier · clothing",
+        "natural": "I want one item of clothing."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "These shirts are on display today. How many would you like?"
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "我",
+            "要",
+            "一",
+            "件",
+            "衣服"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "我",
+            "要",
+            "一",
+            "件",
+            "衣服"
+          ],
+          "literal": "I · want · one · classifier · clothing",
+          "natural": "I want one item of clothing.",
+          "requires_known_tokens": true
+        },
+        {
+          "type": "context_production_draft",
+          "prompt": "Build the complete Mandarin sentence meaning “I want two items of clothing.”.",
+          "accepted_tokens": [
+            [
+              "我",
+              "要",
+              "两",
+              "件",
+              "衣服"
+            ]
+          ],
+          "requires_known_tokens": true,
+          "first_attempt_only": true
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "我",
+            "要",
+            "一",
+            "件",
+            "衣服"
+          ],
+          "literal": "I · want · one · classifier · clothing",
+          "natural": "I want one item of clothing."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "衣服",
+            "件",
+            "两"
+          ],
+          "context": "Optional review of introduced words only. Ask for one vocabulary item on a separate card; do not reveal the answer or require a new introduction.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Optional revisit; skip any exercise until its prerequisites have been introduced. Do not gate story progress or require purchase. Draft, not wired."
+    },
+    {
+      "dialogue_id": "wuhan.optional.dream_plaza_ground_floor.cashier",
+      "speaker": "Cashier",
+      "actor_id": "cashier",
+      "location": "Dream Plaza - ground floor",
+      "required": false,
+      "status": "authored_dialogue_draft",
+      "targets": [],
+      "opening": "Have a look at the price tags.",
+      "model": {
+        "tokens": [
+          "这个",
+          "十",
+          "元"
+        ],
+        "literal": "this one · ten · yuan",
+        "natural": "This one is ten yuan."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "Have a look at the price tags."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "这个",
+            "十",
+            "元"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "这个",
+            "十",
+            "元"
+          ],
+          "literal": "this one · ten · yuan",
+          "natural": "This one is ten yuan.",
+          "requires_known_tokens": true
+        },
+        {
+          "type": "context_production_draft",
+          "prompt": "Build the complete Mandarin sentence meaning “How much is this one?”.",
+          "accepted_tokens": [
+            [
+              "这个",
+              "多少",
+              "钱"
+            ]
+          ],
+          "requires_known_tokens": true,
+          "first_attempt_only": true
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "这个",
+            "十",
+            "元"
+          ],
+          "literal": "this one · ten · yuan",
+          "natural": "This one is ten yuan."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "贵",
+            "便宜",
+            "多少",
+            "钱"
+          ],
+          "context": "Optional review of introduced words only. Ask for one vocabulary item on a separate card; do not reveal the answer or require a new introduction.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Optional revisit; skip any exercise until its prerequisites have been introduced. Do not gate story progress or require purchase. Draft, not wired."
+    },
+    {
+      "dialogue_id": "wuhan.optional.dream_plaza_ground_floor.mall_visitor",
+      "speaker": "Mall visitor",
+      "actor_id": "mall_visitor",
+      "location": "Dream Plaza - ground floor",
+      "required": false,
+      "status": "authored_dialogue_draft",
+      "targets": [],
+      "opening": "I'm meeting a friend near the entrance.",
+      "model": {
+        "tokens": [
+          "我",
+          "在",
+          "这里",
+          "等",
+          "朋友"
+        ],
+        "literal": "I · at · here · wait for · friend",
+        "natural": "I am waiting for a friend here."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "I'm meeting a friend near the entrance."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "我",
+            "在",
+            "这里",
+            "等",
+            "朋友"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "我",
+            "在",
+            "这里",
+            "等",
+            "朋友"
+          ],
+          "literal": "I · at · here · wait for · friend",
+          "natural": "I am waiting for a friend here.",
+          "requires_known_tokens": true
+        },
+        {
+          "type": "context_production_draft",
+          "prompt": "Build the complete Mandarin sentence meaning “My friend is waiting for me here.”.",
+          "accepted_tokens": [
+            [
+              "我",
+              "朋友",
+              "在",
+              "这里",
+              "等",
+              "我"
+            ],
+            [
+              "我",
+              "的",
+              "朋友",
+              "在",
+              "这里",
+              "等",
+              "我"
+            ]
+          ],
+          "requires_known_tokens": true,
+          "first_attempt_only": true
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "我",
+            "在",
+            "这里",
+            "等",
+            "朋友"
+          ],
+          "literal": "I · at · here · wait for · friend",
+          "natural": "I am waiting for a friend here."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "这里",
+            "朋友",
+            "等"
+          ],
+          "context": "Optional review of introduced words only. Ask for one vocabulary item on a separate card; do not reveal the answer or require a new introduction.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Optional revisit; skip any exercise until its prerequisites have been introduced. Do not gate story progress or require purchase. Draft, not wired."
+    },
+    {
+      "dialogue_id": "wuhan.optional.dream_plaza_upper_gallery.bookshop_assistant",
+      "speaker": "Bookshop assistant",
+      "actor_id": "bookshop_assistant",
+      "location": "Dream Plaza - upper gallery",
+      "required": false,
+      "status": "authored_dialogue_draft",
+      "targets": [],
+      "opening": "The books are on this shelf.",
+      "model": {
+        "tokens": [
+          "我",
+          "想",
+          "买",
+          "一",
+          "本",
+          "书"
+        ],
+        "literal": "I · would like · buy · one · classifier · book",
+        "natural": "I would like to buy one book."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "The books are on this shelf."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "我",
+            "想",
+            "买",
+            "一",
+            "本",
+            "书"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "我",
+            "想",
+            "买",
+            "一",
+            "本",
+            "书"
+          ],
+          "literal": "I · would like · buy · one · classifier · book",
+          "natural": "I would like to buy one book.",
+          "requires_known_tokens": true
+        },
+        {
+          "type": "context_production_draft",
+          "prompt": "Build the complete Mandarin sentence meaning “I would like to buy two books.”.",
+          "accepted_tokens": [
+            [
+              "我",
+              "想",
+              "买",
+              "两",
+              "本",
+              "书"
+            ]
+          ],
+          "requires_known_tokens": true,
+          "first_attempt_only": true
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "我",
+            "想",
+            "买",
+            "一",
+            "本",
+            "书"
+          ],
+          "literal": "I · would like · buy · one · classifier · book",
+          "natural": "I would like to buy one book."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "书",
+            "本",
+            "买"
+          ],
+          "context": "Optional review of introduced words only. Ask for one vocabulary item on a separate card; do not reveal the answer or require a new introduction.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Optional revisit; skip any exercise until its prerequisites have been introduced. Do not gate story progress or require purchase. Draft, not wired."
+    },
+    {
+      "dialogue_id": "wuhan.optional.dream_plaza_upper_gallery.electronics_assistant",
+      "speaker": "Electronics assistant",
+      "actor_id": "electronics_assistant",
+      "location": "Dream Plaza - upper gallery",
+      "required": false,
+      "status": "authored_dialogue_draft",
+      "targets": [],
+      "opening": "Here are two of our new display models.",
+      "model": {
+        "tokens": [
+          "这个",
+          "手机",
+          "很",
+          "新"
+        ],
+        "literal": "this · phone · degree · new",
+        "natural": "This phone is new."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "Here are two of our new display models."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "这个",
+            "手机",
+            "很",
+            "新"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "这个",
+            "手机",
+            "很",
+            "新"
+          ],
+          "literal": "this · phone · degree · new",
+          "natural": "This phone is new.",
+          "requires_known_tokens": true
+        },
+        {
+          "type": "context_production_draft",
+          "prompt": "Build the complete Mandarin sentence meaning “This computer is new.”.",
+          "accepted_tokens": [
+            [
+              "这个",
+              "电脑",
+              "很",
+              "新"
+            ]
+          ],
+          "requires_known_tokens": true,
+          "first_attempt_only": true
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "这个",
+            "手机",
+            "很",
+            "新"
+          ],
+          "literal": "this · phone · degree · new",
+          "natural": "This phone is new."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "电脑",
+            "手机",
+            "电话"
+          ],
+          "context": "Optional review of introduced words only. Ask for one vocabulary item on a separate card; do not reveal the answer or require a new introduction.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Optional revisit; skip any exercise until its prerequisites have been introduced. Do not gate story progress or require purchase. Draft, not wired."
+    },
+    {
+      "dialogue_id": "wuhan.optional.dream_plaza_upper_gallery.cinema_visitor",
+      "speaker": "Cinema visitor",
+      "actor_id": "cinema_visitor",
+      "location": "Dream Plaza - upper gallery",
+      "required": false,
+      "status": "authored_dialogue_draft",
+      "targets": [],
+      "opening": "I'm thinking about seeing a film.",
+      "model": {
+        "tokens": [
+          "我",
+          "想",
+          "看",
+          "电影"
+        ],
+        "literal": "I · would like · watch · film",
+        "natural": "I would like to watch a film."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "I'm thinking about seeing a film."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "我",
+            "想",
+            "看",
+            "电影"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "我",
+            "想",
+            "看",
+            "电影"
+          ],
+          "literal": "I · would like · watch · film",
+          "natural": "I would like to watch a film.",
+          "requires_known_tokens": true
+        },
+        {
+          "type": "context_production_draft",
+          "prompt": "Build the complete Mandarin sentence meaning “What would you like to watch?”.",
+          "accepted_tokens": [
+            [
+              "你",
+              "想",
+              "看",
+              "什么"
+            ]
+          ],
+          "requires_known_tokens": true,
+          "first_attempt_only": true
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "我",
+            "想",
+            "看",
+            "电影"
+          ],
+          "literal": "I · would like · watch · film",
+          "natural": "I would like to watch a film."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "电影",
+            "几",
+            "点",
+            "想"
+          ],
+          "context": "Optional review of introduced words only. Ask for one vocabulary item on a separate card; do not reveal the answer or require a new introduction.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Optional revisit; skip any exercise until its prerequisites have been introduced. Do not gate story progress or require purchase. Draft, not wired."
+    },
+    {
+      "dialogue_id": "wuhan.optional.dream_plaza_food_entertainment.food_court_vendor",
+      "speaker": "Food court vendor",
+      "actor_id": "food_court_vendor",
+      "location": "Dream Plaza - food and leisure",
+      "required": false,
+      "status": "authored_dialogue_draft",
+      "targets": [],
+      "opening": "Take a look at today's menu.",
+      "model": {
+        "tokens": [
+          "我",
+          "想",
+          "吃",
+          "饺子"
+        ],
+        "literal": "I · would like · eat · dumplings",
+        "natural": "I would like to eat dumplings."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "Take a look at today's menu."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "我",
+            "想",
+            "吃",
+            "饺子"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "我",
+            "想",
+            "吃",
+            "饺子"
+          ],
+          "literal": "I · would like · eat · dumplings",
+          "natural": "I would like to eat dumplings.",
+          "requires_known_tokens": true
+        },
+        {
+          "type": "context_production_draft",
+          "prompt": "Build the complete Mandarin sentence meaning “I would like to eat rice.”.",
+          "accepted_tokens": [
+            [
+              "我",
+              "想",
+              "吃",
+              "米饭"
+            ]
+          ],
+          "requires_known_tokens": true,
+          "first_attempt_only": true
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "我",
+            "想",
+            "吃",
+            "饺子"
+          ],
+          "literal": "I · would like · eat · dumplings",
+          "natural": "I would like to eat dumplings."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "米饭",
+            "面条儿",
+            "饺子"
+          ],
+          "context": "Optional review of introduced words only. Ask for one vocabulary item on a separate card; do not reveal the answer or require a new introduction.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Optional revisit; skip any exercise until its prerequisites have been introduced. Do not gate story progress or require purchase. Draft, not wired."
+    },
+    {
+      "dialogue_id": "wuhan.optional.dream_plaza_food_entertainment.drink_vendor",
+      "speaker": "Drink vendor",
+      "actor_id": "drink_vendor",
+      "location": "Dream Plaza - food and leisure",
+      "required": false,
+      "status": "authored_dialogue_draft",
+      "targets": [],
+      "opening": "We have tea and milk at this counter.",
+      "model": {
+        "tokens": [
+          "我",
+          "要",
+          "一点儿",
+          "牛奶"
+        ],
+        "literal": "I · want · a little · milk",
+        "natural": "I want a little milk."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "We have tea and milk at this counter."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "我",
+            "要",
+            "一点儿",
+            "牛奶"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "我",
+            "要",
+            "一点儿",
+            "牛奶"
+          ],
+          "literal": "I · want · a little · milk",
+          "natural": "I want a little milk.",
+          "requires_known_tokens": true
+        },
+        {
+          "type": "context_production_draft",
+          "prompt": "Build the complete Mandarin sentence meaning “I want a little tea.”.",
+          "accepted_tokens": [
+            [
+              "我",
+              "要",
+              "一点儿",
+              "茶"
+            ]
+          ],
+          "requires_known_tokens": true,
+          "first_attempt_only": true
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "我",
+            "要",
+            "一点儿",
+            "牛奶"
+          ],
+          "literal": "I · want · a little · milk",
+          "natural": "I want a little milk."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "牛奶",
+            "一点儿",
+            "茶"
+          ],
+          "context": "Optional review of introduced words only. Ask for one vocabulary item on a separate card; do not reveal the answer or require a new introduction.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Optional revisit; skip any exercise until its prerequisites have been introduced. Do not gate story progress or require purchase. Draft, not wired."
+    },
+    {
+      "dialogue_id": "wuhan.optional.dream_plaza_food_entertainment.leisure_guest",
+      "speaker": "Leisure guest",
+      "actor_id": "leisure_guest",
+      "location": "Dream Plaza - food and leisure",
+      "required": false,
+      "status": "authored_dialogue_draft",
+      "targets": [],
+      "opening": "This is a nice place to spend the afternoon.",
+      "model": {
+        "tokens": [
+          "我",
+          "觉得",
+          "很",
+          "好玩儿"
+        ],
+        "literal": "I · think · degree · fun",
+        "natural": "I think it is fun."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "This is a nice place to spend the afternoon."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "我",
+            "觉得",
+            "很",
+            "好玩儿"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "我",
+            "觉得",
+            "很",
+            "好玩儿"
+          ],
+          "literal": "I · think · degree · fun",
+          "natural": "I think it is fun.",
+          "requires_known_tokens": true
+        },
+        {
+          "type": "context_production_draft",
+          "prompt": "Build the complete Mandarin sentence meaning “Let's go have fun.”.",
+          "accepted_tokens": [
+            [
+              "我们",
+              "去",
+              "玩",
+              "吧"
+            ]
+          ],
+          "requires_known_tokens": true,
+          "first_attempt_only": true
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "我",
+            "觉得",
+            "很",
+            "好玩儿"
+          ],
+          "literal": "I · think · degree · fun",
+          "natural": "I think it is fun."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "好玩儿",
+            "觉得",
+            "吧"
+          ],
+          "context": "Optional review of introduced words only. Ask for one vocabulary item on a separate card; do not reveal the answer or require a new introduction.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Optional revisit; skip any exercise until its prerequisites have been introduced. Do not gate story progress or require purchase. Draft, not wired."
+    },
+    {
+      "dialogue_id": "wuhan.optional.optics_valley_pedestrian_street.street_guide",
+      "speaker": "Street guide",
+      "actor_id": "street_guide",
+      "location": "Optics Valley - pedestrian streets",
+      "required": false,
+      "status": "authored_dialogue_draft",
+      "targets": [],
+      "opening": "The shops and restaurants branch off from this square.",
+      "model": {
+        "tokens": [
+          "商店",
+          "在",
+          "那边"
+        ],
+        "literal": "shop · at · that side",
+        "natural": "The shop is over there."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "The shops and restaurants branch off from this square."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "商店",
+            "在",
+            "那边"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "商店",
+            "在",
+            "那边"
+          ],
+          "literal": "shop · at · that side",
+          "natural": "The shop is over there.",
+          "requires_known_tokens": true
+        },
+        {
+          "type": "context_production_draft",
+          "prompt": "Build the complete Mandarin sentence meaning “Where is the cinema?”.",
+          "accepted_tokens": [
+            [
+              "电影院",
+              "在",
+              "哪儿"
+            ]
+          ],
+          "requires_known_tokens": true,
+          "first_attempt_only": true
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "商店",
+            "在",
+            "那边"
+          ],
+          "literal": "shop · at · that side",
+          "natural": "The shop is over there."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "左",
+            "右",
+            "那边"
+          ],
+          "context": "Optional review of introduced words only. Ask for one vocabulary item on a separate card; do not reveal the answer or require a new introduction.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Optional revisit; skip any exercise until its prerequisites have been introduced. Do not gate story progress or require purchase. Draft, not wired."
+    },
+    {
+      "dialogue_id": "wuhan.optional.optics_valley_pedestrian_street.snack_seller",
+      "speaker": "Snack seller",
+      "actor_id": "snack_seller",
+      "location": "Optics Valley - pedestrian streets",
+      "required": false,
+      "status": "authored_dialogue_draft",
+      "targets": [],
+      "opening": "The buns are ready. How many would you like?",
+      "model": {
+        "tokens": [
+          "我",
+          "要",
+          "一",
+          "个",
+          "包子"
+        ],
+        "literal": "I · want · one · classifier · steamed bun",
+        "natural": "I want one steamed bun."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "The buns are ready. How many would you like?"
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "我",
+            "要",
+            "一",
+            "个",
+            "包子"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "我",
+            "要",
+            "一",
+            "个",
+            "包子"
+          ],
+          "literal": "I · want · one · classifier · steamed bun",
+          "natural": "I want one steamed bun.",
+          "requires_known_tokens": true
+        },
+        {
+          "type": "context_production_draft",
+          "prompt": "Build the complete Mandarin sentence meaning “I want three steamed buns.”.",
+          "accepted_tokens": [
+            [
+              "我",
+              "要",
+              "三",
+              "个",
+              "包子"
+            ]
+          ],
+          "requires_known_tokens": true,
+          "first_attempt_only": true
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "我",
+            "要",
+            "一",
+            "个",
+            "包子"
+          ],
+          "literal": "I · want · one · classifier · steamed bun",
+          "natural": "I want one steamed bun."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "包子",
+            "个",
+            "多少"
+          ],
+          "context": "Optional review of introduced words only. Ask for one vocabulary item on a separate card; do not reveal the answer or require a new introduction.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Optional revisit; skip any exercise until its prerequisites have been introduced. Do not gate story progress or require purchase. Draft, not wired."
+    },
+    {
+      "dialogue_id": "wuhan.optional.optics_valley_pedestrian_street.student_shopper",
+      "speaker": "Student shopper",
+      "actor_id": "student_shopper",
+      "location": "Optics Valley - pedestrian streets",
+      "required": false,
+      "status": "authored_dialogue_draft",
+      "targets": [],
+      "opening": "I sometimes meet classmates here on Sundays.",
+      "model": {
+        "tokens": [
+          "我",
+          "星期天",
+          "去",
+          "商店"
+        ],
+        "literal": "I · Sunday · go · shop",
+        "natural": "I go to the shop on Sunday."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "I sometimes meet classmates here on Sundays."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "我",
+            "星期天",
+            "去",
+            "商店"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "我",
+            "星期天",
+            "去",
+            "商店"
+          ],
+          "literal": "I · Sunday · go · shop",
+          "natural": "I go to the shop on Sunday.",
+          "requires_known_tokens": true
+        },
+        {
+          "type": "context_production_draft",
+          "prompt": "Build the complete Mandarin sentence meaning “I also go to the shop on Sunday.”.",
+          "accepted_tokens": [
+            [
+              "星期天",
+              "我",
+              "也",
+              "去",
+              "商店"
+            ],
+            [
+              "我",
+              "星期天",
+              "也",
+              "去",
+              "商店"
+            ]
+          ],
+          "requires_known_tokens": true,
+          "first_attempt_only": true
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "我",
+            "星期天",
+            "去",
+            "商店"
+          ],
+          "literal": "I · Sunday · go · shop",
+          "natural": "I go to the shop on Sunday."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "同学",
+            "星期天",
+            "也"
+          ],
+          "context": "Optional review of introduced words only. Ask for one vocabulary item on a separate card; do not reveal the answer or require a new introduction.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Optional revisit; skip any exercise until its prerequisites have been introduced. Do not gate story progress or require purchase. Draft, not wired."
+    },
+    {
+      "dialogue_id": "wuhan.optional.optics_valley_pedestrian_street.street_musician",
+      "speaker": "Street musician",
+      "actor_id": "street_musician",
+      "location": "Optics Valley - pedestrian streets",
+      "required": false,
+      "status": "authored_dialogue_draft",
+      "targets": [],
+      "opening": "Listen to the song.",
+      "model": {
+        "tokens": [
+          "歌",
+          "很",
+          "好听"
+        ],
+        "literal": "song · degree · nice to hear",
+        "natural": "The song sounds nice."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "Listen to the song."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "歌",
+            "很",
+            "好听"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "歌",
+            "很",
+            "好听"
+          ],
+          "literal": "song · degree · nice to hear",
+          "natural": "The song sounds nice.",
+          "requires_known_tokens": true
+        },
+        {
+          "type": "context_production_draft",
+          "prompt": "Build the complete Mandarin sentence meaning “She is singing a song.”.",
+          "accepted_tokens": [
+            [
+              "她",
+              "正在",
+              "唱",
+              "歌"
+            ]
+          ],
+          "requires_known_tokens": true,
+          "first_attempt_only": true
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "歌",
+            "很",
+            "好听"
+          ],
+          "literal": "song · degree · nice to hear",
+          "natural": "The song sounds nice."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "歌",
+            "好听",
+            "唱"
+          ],
+          "context": "Optional review of introduced words only. Ask for one vocabulary item on a separate card; do not reveal the answer or require a new introduction.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Optional revisit; skip any exercise until its prerequisites have been introduced. Do not gate story progress or require purchase. Draft, not wired."
+    },
+    {
+      "dialogue_id": "wuhan.optional.optics_valley_skybridge.viewpoint_visitor",
+      "speaker": "Viewpoint visitor",
+      "actor_id": "viewpoint_visitor",
+      "location": "Optics Valley - elevated walkways",
+      "required": false,
+      "status": "authored_dialogue_draft",
+      "targets": [],
+      "opening": "Look down at the people in the plaza.",
+      "model": {
+        "tokens": [
+          "我",
+          "看见",
+          "了"
+        ],
+        "literal": "I · see · completed",
+        "natural": "I saw it."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "Look down at the people in the plaza."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "我",
+            "看见",
+            "了"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "我",
+            "看见",
+            "了"
+          ],
+          "literal": "I · see · completed",
+          "natural": "I saw it.",
+          "requires_known_tokens": true
+        },
+        {
+          "type": "context_production_draft",
+          "prompt": "Build the complete Mandarin sentence meaning “I am watching people.”.",
+          "accepted_tokens": [
+            [
+              "我",
+              "正在",
+              "看",
+              "人"
+            ]
+          ],
+          "requires_known_tokens": true,
+          "first_attempt_only": true
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "我",
+            "看见",
+            "了"
+          ],
+          "literal": "I · see · completed",
+          "natural": "I saw it."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "看",
+            "看见",
+            "漂亮"
+          ],
+          "context": "Optional review of introduced words only. Ask for one vocabulary item on a separate card; do not reveal the answer or require a new introduction.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Optional revisit; skip any exercise until its prerequisites have been introduced. Do not gate story progress or require purchase. Draft, not wired."
+    },
+    {
+      "dialogue_id": "wuhan.optional.optics_valley_skybridge.bridge_photographer",
+      "speaker": "Bridge photographer",
+      "actor_id": "bridge_photographer",
+      "location": "Optics Valley - elevated walkways",
+      "required": false,
+      "status": "authored_dialogue_draft",
+      "targets": [],
+      "opening": "This is my favourite view from the bridge.",
+      "model": {
+        "tokens": [
+          "这里",
+          "很",
+          "好看"
+        ],
+        "literal": "here · degree · nice to look at",
+        "natural": "It looks lovely here."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "This is my favourite view from the bridge."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "这里",
+            "很",
+            "好看"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "这里",
+            "很",
+            "好看"
+          ],
+          "literal": "here · degree · nice to look at",
+          "natural": "It looks lovely here.",
+          "requires_known_tokens": true
+        },
+        {
+          "type": "context_production_draft",
+          "prompt": "Build the complete Mandarin sentence meaning “I am here now.”.",
+          "accepted_tokens": [
+            [
+              "我",
+              "现在",
+              "在",
+              "这里"
+            ],
+            [
+              "现在",
+              "我",
+              "在",
+              "这里"
+            ]
+          ],
+          "requires_known_tokens": true,
+          "first_attempt_only": true
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "这里",
+            "很",
+            "好看"
+          ],
+          "literal": "here · degree · nice to look at",
+          "natural": "It looks lovely here."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "好看",
+            "现在",
+            "这里"
+          ],
+          "context": "Optional review of introduced words only. Ask for one vocabulary item on a separate card; do not reveal the answer or require a new introduction.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Optional revisit; skip any exercise until its prerequisites have been introduced. Do not gate story progress or require purchase. Draft, not wired."
     }
   ],
   "clue_after_boss": null

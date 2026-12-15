@@ -54,3 +54,15 @@ Generator-time flood fill checked the connected walkable cells of every new scen
 ### Follow-up vocabulary coverage
 
 All 215 distinct assigned core targets in chapters 4–7 have an immediate vocabulary recall and at least one later draft review-pool entry. The largest target group contains three items. This is coverage of authored opportunities, not proof of actual exposure, scheduling, grading or mastery. Added four previously missing delayed targets (再、一下、做、老师) and fifteen additional worked examples with separate production prompts. Prerequisite checks are still required before runtime assessments.
+
+## Wuhan modern commercial districts
+
+Added five optional, asset-free locations: Dream Plaza ground floor, upper gallery and food/leisure floor; Optics Valley pedestrian streets and elevated skybridge. The campus contains two optional metro destination markers, with reciprocal return markers; no physical adjacency is implied. Mall upper gallery has a non-walkable central atrium and two independent routes around it; the street has multiple plazas, cross lanes and two stair connections to the elevated level. These are compressed fictional layouts, not a surveyed reproduction or actual floor-directory information. Wushang Dream Plaza (武商梦时代) is reported at about 800,000 square metres total commercial building area by Wuhan government (https://www.wuhan.gov.cn/wwwz/ywwz_1/H_1/NWP/202205/t20220506_1966457.shtml); the city's official reporting also identifies World City Optics Valley Pedestrian Street (https://english.wuhan.gov.cn/H_1/NWP/202610/t20261010_2858464.shtml).
+
+- dream_plaza_ground_floor: 4 optional review NPCs, 3 planned exits.
+- dream_plaza_upper_gallery: 3 optional review NPCs, 3 planned exits.
+- dream_plaza_food_entertainment: 3 optional review NPCs, 1 planned exits.
+- optics_valley_pedestrian_street: 4 optional review NPCs, 3 planned exits.
+- optics_valley_skybridge: 2 optional review NPCs, 2 planned exits.
+
+The 16 additional NPCs only review previously introduced vocabulary and grammar (prices, classifiers, directions, food, social plans and progressive actions), with explicit accepted-token arrays and prerequisite gating required before integration. No required syllabus targets, new purchases, story flags or boss prerequisites added. Flood fill validated all walkable cells and placements; Godot import and actual transitions/interaction are not tested or implemented. Restore-only editor generator uses the updated recipe.

@@ -14213,6 +14213,40 @@
         "y": 292,
         "text": "Cross lane",
         "color": "c9d0d2"
+      },
+      {
+        "kind": "marker",
+        "parent": "Exits",
+        "name": "To_dream_plaza_ground_floor",
+        "x": 112,
+        "y": 336,
+        "destination": "dream_plaza_ground_floor"
+      },
+      {
+        "kind": "label",
+        "parent": "Environment",
+        "name": "To_dream_plaza_ground_floorSign",
+        "x": 87,
+        "y": 344,
+        "text": "Metro: Dream Plaza",
+        "color": "ffffff"
+      },
+      {
+        "kind": "marker",
+        "parent": "Exits",
+        "name": "To_optics_valley_pedestrian_street",
+        "x": 784,
+        "y": 304,
+        "destination": "optics_valley_pedestrian_street"
+      },
+      {
+        "kind": "label",
+        "parent": "Environment",
+        "name": "To_optics_valley_pedestrian_streetSign",
+        "x": 759,
+        "y": 312,
+        "text": "Metro: Optics Valley",
+        "color": "ffffff"
       }
     ]
   },
@@ -20459,6 +20493,3872 @@
         "y": 260,
         "text": "Teacher's gallery",
         "color": "c9d0d2"
+      }
+    ]
+  },
+  {
+    "id": "dream_plaza_ground_floor",
+    "path": "scenes/chapter_07_wuhan/dream_plaza_ground_floor.tscn",
+    "title": "Dream Plaza - ground floor",
+    "w": 1344,
+    "h": 960,
+    "nodes": [
+      {
+        "kind": "group",
+        "parent": ".",
+        "name": "Environment"
+      },
+      {
+        "kind": "group",
+        "parent": ".",
+        "name": "NPCs"
+      },
+      {
+        "kind": "group",
+        "parent": ".",
+        "name": "Collisions"
+      },
+      {
+        "kind": "group",
+        "parent": ".",
+        "name": "Walkable"
+      },
+      {
+        "kind": "group",
+        "parent": ".",
+        "name": "SpawnPoints"
+      },
+      {
+        "kind": "group",
+        "parent": ".",
+        "name": "Objectives"
+      },
+      {
+        "kind": "group",
+        "parent": ".",
+        "name": "Exits"
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Ground",
+        "x": 0,
+        "y": 0,
+        "w": 1344,
+        "h": 960,
+        "color": "303544"
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall0",
+        "x": 0,
+        "y": 0,
+        "w": 1344,
+        "h": 64
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall1",
+        "x": 0,
+        "y": 64,
+        "w": 64,
+        "h": 832
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor2",
+        "x": 64,
+        "y": 64,
+        "w": 1216,
+        "h": 64,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region2",
+        "x": 64,
+        "y": 64,
+        "w": 1216,
+        "h": 64
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall3",
+        "x": 1280,
+        "y": 64,
+        "w": 64,
+        "h": 832
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor4",
+        "x": 64,
+        "y": 128,
+        "w": 64,
+        "h": 64,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region4",
+        "x": 64,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall5",
+        "x": 128,
+        "y": 128,
+        "w": 160,
+        "h": 64
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor6",
+        "x": 288,
+        "y": 128,
+        "w": 640,
+        "h": 64,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region6",
+        "x": 288,
+        "y": 128,
+        "w": 640,
+        "h": 64
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall7",
+        "x": 928,
+        "y": 128,
+        "w": 192,
+        "h": 64
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor8",
+        "x": 1120,
+        "y": 128,
+        "w": 160,
+        "h": 64,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region8",
+        "x": 1120,
+        "y": 128,
+        "w": 160,
+        "h": 64
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor9",
+        "x": 64,
+        "y": 192,
+        "w": 1216,
+        "h": 96,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region9",
+        "x": 64,
+        "y": 192,
+        "w": 1216,
+        "h": 96
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor10",
+        "x": 64,
+        "y": 288,
+        "w": 384,
+        "h": 96,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region10",
+        "x": 64,
+        "y": 288,
+        "w": 384,
+        "h": 96
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall11",
+        "x": 448,
+        "y": 288,
+        "w": 128,
+        "h": 96
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor12",
+        "x": 576,
+        "y": 288,
+        "w": 192,
+        "h": 96,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region12",
+        "x": 576,
+        "y": 288,
+        "w": 192,
+        "h": 96
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall13",
+        "x": 768,
+        "y": 288,
+        "w": 288,
+        "h": 96
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor14",
+        "x": 1056,
+        "y": 288,
+        "w": 224,
+        "h": 288,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region14",
+        "x": 1056,
+        "y": 288,
+        "w": 224,
+        "h": 288
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor15",
+        "x": 64,
+        "y": 384,
+        "w": 960,
+        "h": 32,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region15",
+        "x": 64,
+        "y": 384,
+        "w": 960,
+        "h": 32
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall16",
+        "x": 1024,
+        "y": 384,
+        "w": 32,
+        "h": 192
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor17",
+        "x": 64,
+        "y": 416,
+        "w": 224,
+        "h": 256,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region17",
+        "x": 64,
+        "y": 416,
+        "w": 224,
+        "h": 256
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall18",
+        "x": 288,
+        "y": 416,
+        "w": 32,
+        "h": 160
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor19",
+        "x": 320,
+        "y": 416,
+        "w": 96,
+        "h": 96,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region19",
+        "x": 320,
+        "y": 416,
+        "w": 96,
+        "h": 96
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall20",
+        "x": 416,
+        "y": 416,
+        "w": 128,
+        "h": 96
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor21",
+        "x": 544,
+        "y": 416,
+        "w": 256,
+        "h": 96,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region21",
+        "x": 544,
+        "y": 416,
+        "w": 256,
+        "h": 96
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall22",
+        "x": 800,
+        "y": 416,
+        "w": 128,
+        "h": 96
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor23",
+        "x": 928,
+        "y": 416,
+        "w": 96,
+        "h": 96,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region23",
+        "x": 928,
+        "y": 416,
+        "w": 96,
+        "h": 96
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor24",
+        "x": 320,
+        "y": 512,
+        "w": 704,
+        "h": 64,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region24",
+        "x": 320,
+        "y": 512,
+        "w": 704,
+        "h": 64
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall25",
+        "x": 288,
+        "y": 576,
+        "w": 288,
+        "h": 96
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor26",
+        "x": 576,
+        "y": 576,
+        "w": 192,
+        "h": 96,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region26",
+        "x": 576,
+        "y": 576,
+        "w": 192,
+        "h": 96
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall27",
+        "x": 768,
+        "y": 576,
+        "w": 128,
+        "h": 96
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor28",
+        "x": 896,
+        "y": 576,
+        "w": 384,
+        "h": 96,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region28",
+        "x": 896,
+        "y": 576,
+        "w": 384,
+        "h": 96
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor29",
+        "x": 64,
+        "y": 672,
+        "w": 1216,
+        "h": 96,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region29",
+        "x": 64,
+        "y": 672,
+        "w": 1216,
+        "h": 96
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor30",
+        "x": 64,
+        "y": 768,
+        "w": 64,
+        "h": 64,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region30",
+        "x": 64,
+        "y": 768,
+        "w": 64,
+        "h": 64
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall31",
+        "x": 128,
+        "y": 768,
+        "w": 192,
+        "h": 64
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor32",
+        "x": 320,
+        "y": 768,
+        "w": 640,
+        "h": 64,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region32",
+        "x": 320,
+        "y": 768,
+        "w": 640,
+        "h": 64
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall33",
+        "x": 960,
+        "y": 768,
+        "w": 192,
+        "h": 64
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor34",
+        "x": 1152,
+        "y": 768,
+        "w": 128,
+        "h": 64,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region34",
+        "x": 1152,
+        "y": 768,
+        "w": 128,
+        "h": 64
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor35",
+        "x": 64,
+        "y": 832,
+        "w": 1216,
+        "h": 64,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region35",
+        "x": 64,
+        "y": 832,
+        "w": 1216,
+        "h": 64
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall36",
+        "x": 0,
+        "y": 896,
+        "w": 1344,
+        "h": 64
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Fixture0",
+        "x": 128,
+        "y": 128,
+        "w": 160,
+        "h": 64,
+        "color": "b1a18e"
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Fixture1",
+        "x": 928,
+        "y": 128,
+        "w": 192,
+        "h": 64,
+        "color": "b1a18e"
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Fixture2",
+        "x": 128,
+        "y": 768,
+        "w": 192,
+        "h": 64,
+        "color": "b1a18e"
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Fixture3",
+        "x": 960,
+        "y": 768,
+        "w": 192,
+        "h": 64,
+        "color": "b1a18e"
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Fixture4",
+        "x": 416,
+        "y": 416,
+        "w": 128,
+        "h": 96,
+        "color": "b1a18e"
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Fixture5",
+        "x": 800,
+        "y": 416,
+        "w": 128,
+        "h": 96,
+        "color": "b1a18e"
+      },
+      {
+        "kind": "label",
+        "parent": "Environment",
+        "name": "LocationLabel",
+        "x": 16,
+        "y": 8,
+        "text": "Dream Plaza - ground floor | GREYBOX",
+        "color": "ffffff"
+      },
+      {
+        "kind": "label",
+        "parent": "Environment",
+        "name": "Zone0",
+        "x": 104,
+        "y": 100,
+        "text": "North retail gallery",
+        "color": "e6e9e7"
+      },
+      {
+        "kind": "label",
+        "parent": "Environment",
+        "name": "Zone1",
+        "x": 104,
+        "y": 708,
+        "text": "South entry gallery",
+        "color": "e6e9e7"
+      },
+      {
+        "kind": "label",
+        "parent": "Environment",
+        "name": "Zone2",
+        "x": 104,
+        "y": 324,
+        "text": "West retail wing",
+        "color": "e6e9e7"
+      },
+      {
+        "kind": "label",
+        "parent": "Environment",
+        "name": "Zone3",
+        "x": 1096,
+        "y": 324,
+        "text": "East retail wing",
+        "color": "e6e9e7"
+      },
+      {
+        "kind": "label",
+        "parent": "Environment",
+        "name": "Zone4",
+        "x": 616,
+        "y": 324,
+        "text": "Atrium crossing",
+        "color": "e6e9e7"
+      },
+      {
+        "kind": "label",
+        "parent": "Environment",
+        "name": "Zone5",
+        "x": 360,
+        "y": 580,
+        "text": "Directory / escalators",
+        "color": "e6e9e7"
+      },
+      {
+        "kind": "marker",
+        "parent": "SpawnPoints",
+        "name": "Arrival",
+        "x": 688,
+        "y": 848
+      },
+      {
+        "kind": "marker",
+        "parent": "Exits",
+        "name": "To_wuhan_campus_1",
+        "x": 656,
+        "y": 784,
+        "destination": "wuhan_campus"
+      },
+      {
+        "kind": "label",
+        "parent": "Environment",
+        "name": "To_wuhan_campus_1Sign",
+        "x": 626,
+        "y": 792,
+        "text": "Metro to campus",
+        "color": "ffffff"
+      },
+      {
+        "kind": "marker",
+        "parent": "Exits",
+        "name": "To_dream_plaza_upper_gallery_2",
+        "x": 1136,
+        "y": 400,
+        "destination": "dream_plaza_upper_gallery"
+      },
+      {
+        "kind": "label",
+        "parent": "Environment",
+        "name": "To_dream_plaza_upper_gallery_2Sign",
+        "x": 1106,
+        "y": 408,
+        "text": "Escalator to upper gallery",
+        "color": "ffffff"
+      },
+      {
+        "kind": "marker",
+        "parent": "Exits",
+        "name": "To_dream_plaza_upper_gallery_3",
+        "x": 176,
+        "y": 400,
+        "destination": "dream_plaza_upper_gallery"
+      },
+      {
+        "kind": "label",
+        "parent": "Environment",
+        "name": "To_dream_plaza_upper_gallery_3Sign",
+        "x": 146,
+        "y": 408,
+        "text": "Lift to upper gallery",
+        "color": "ffffff"
+      },
+      {
+        "kind": "npc",
+        "parent": "NPCs",
+        "name": "directory_attendant",
+        "x": 176,
+        "y": 720,
+        "speaker": "Directory attendant",
+        "ids": [
+          "wuhan.optional.dream_plaza_ground_floor.directory_attendant"
+        ],
+        "zones": [
+          "Dream Plaza - ground floor"
+        ],
+        "color": "d9ad77"
+      },
+      {
+        "kind": "marker",
+        "parent": "Objectives",
+        "name": "directory_attendant",
+        "x": 176,
+        "y": 744,
+        "dialogue_id": "wuhan.optional.dream_plaza_ground_floor.directory_attendant"
+      },
+      {
+        "kind": "npc",
+        "parent": "NPCs",
+        "name": "clothing_assistant",
+        "x": 176,
+        "y": 240,
+        "speaker": "Clothing assistant",
+        "ids": [
+          "wuhan.optional.dream_plaza_ground_floor.clothing_assistant"
+        ],
+        "zones": [
+          "Dream Plaza - ground floor"
+        ],
+        "color": "d9ad77"
+      },
+      {
+        "kind": "marker",
+        "parent": "Objectives",
+        "name": "clothing_assistant",
+        "x": 176,
+        "y": 264,
+        "dialogue_id": "wuhan.optional.dream_plaza_ground_floor.clothing_assistant"
+      },
+      {
+        "kind": "npc",
+        "parent": "NPCs",
+        "name": "cashier",
+        "x": 1136,
+        "y": 208,
+        "speaker": "Cashier",
+        "ids": [
+          "wuhan.optional.dream_plaza_ground_floor.cashier"
+        ],
+        "zones": [
+          "Dream Plaza - ground floor"
+        ],
+        "color": "d9ad77"
+      },
+      {
+        "kind": "marker",
+        "parent": "Objectives",
+        "name": "cashier",
+        "x": 1136,
+        "y": 232,
+        "dialogue_id": "wuhan.optional.dream_plaza_ground_floor.cashier"
+      },
+      {
+        "kind": "npc",
+        "parent": "NPCs",
+        "name": "mall_visitor",
+        "x": 1168,
+        "y": 752,
+        "speaker": "Mall visitor",
+        "ids": [
+          "wuhan.optional.dream_plaza_ground_floor.mall_visitor"
+        ],
+        "zones": [
+          "Dream Plaza - ground floor"
+        ],
+        "color": "d9ad77"
+      },
+      {
+        "kind": "marker",
+        "parent": "Objectives",
+        "name": "mall_visitor",
+        "x": 1168,
+        "y": 776,
+        "dialogue_id": "wuhan.optional.dream_plaza_ground_floor.mall_visitor"
+      }
+    ]
+  },
+  {
+    "id": "dream_plaza_upper_gallery",
+    "path": "scenes/chapter_07_wuhan/dream_plaza_upper_gallery.tscn",
+    "title": "Dream Plaza - upper gallery",
+    "w": 1344,
+    "h": 960,
+    "nodes": [
+      {
+        "kind": "group",
+        "parent": ".",
+        "name": "Environment"
+      },
+      {
+        "kind": "group",
+        "parent": ".",
+        "name": "NPCs"
+      },
+      {
+        "kind": "group",
+        "parent": ".",
+        "name": "Collisions"
+      },
+      {
+        "kind": "group",
+        "parent": ".",
+        "name": "Walkable"
+      },
+      {
+        "kind": "group",
+        "parent": ".",
+        "name": "SpawnPoints"
+      },
+      {
+        "kind": "group",
+        "parent": ".",
+        "name": "Objectives"
+      },
+      {
+        "kind": "group",
+        "parent": ".",
+        "name": "Exits"
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Ground",
+        "x": 0,
+        "y": 0,
+        "w": 1344,
+        "h": 960,
+        "color": "303544"
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall0",
+        "x": 0,
+        "y": 0,
+        "w": 1344,
+        "h": 64
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall1",
+        "x": 0,
+        "y": 64,
+        "w": 64,
+        "h": 832
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor2",
+        "x": 64,
+        "y": 64,
+        "w": 1216,
+        "h": 64,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region2",
+        "x": 64,
+        "y": 64,
+        "w": 1216,
+        "h": 64
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall3",
+        "x": 1280,
+        "y": 64,
+        "w": 64,
+        "h": 832
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor4",
+        "x": 64,
+        "y": 128,
+        "w": 64,
+        "h": 64,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region4",
+        "x": 64,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall5",
+        "x": 128,
+        "y": 128,
+        "w": 128,
+        "h": 64
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor6",
+        "x": 256,
+        "y": 128,
+        "w": 832,
+        "h": 64,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region6",
+        "x": 256,
+        "y": 128,
+        "w": 832,
+        "h": 64
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall7",
+        "x": 1088,
+        "y": 128,
+        "w": 128,
+        "h": 64
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor8",
+        "x": 1216,
+        "y": 128,
+        "w": 64,
+        "h": 64,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region8",
+        "x": 1216,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor9",
+        "x": 64,
+        "y": 192,
+        "w": 1216,
+        "h": 96,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region9",
+        "x": 64,
+        "y": 192,
+        "w": 1216,
+        "h": 96
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor10",
+        "x": 64,
+        "y": 288,
+        "w": 416,
+        "h": 96,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region10",
+        "x": 64,
+        "y": 288,
+        "w": 416,
+        "h": 96
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall11",
+        "x": 480,
+        "y": 288,
+        "w": 576,
+        "h": 96
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor12",
+        "x": 1056,
+        "y": 288,
+        "w": 224,
+        "h": 288,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region12",
+        "x": 1056,
+        "y": 288,
+        "w": 224,
+        "h": 288
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor13",
+        "x": 64,
+        "y": 384,
+        "w": 224,
+        "h": 288,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region13",
+        "x": 64,
+        "y": 384,
+        "w": 224,
+        "h": 288
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall14",
+        "x": 288,
+        "y": 384,
+        "w": 768,
+        "h": 192
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall15",
+        "x": 288,
+        "y": 576,
+        "w": 576,
+        "h": 96
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor16",
+        "x": 864,
+        "y": 576,
+        "w": 416,
+        "h": 96,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region16",
+        "x": 864,
+        "y": 576,
+        "w": 416,
+        "h": 96
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor17",
+        "x": 64,
+        "y": 672,
+        "w": 1216,
+        "h": 96,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region17",
+        "x": 64,
+        "y": 672,
+        "w": 1216,
+        "h": 96
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor18",
+        "x": 64,
+        "y": 768,
+        "w": 64,
+        "h": 64,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region18",
+        "x": 64,
+        "y": 768,
+        "w": 64,
+        "h": 64
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall19",
+        "x": 128,
+        "y": 768,
+        "w": 128,
+        "h": 64
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor20",
+        "x": 256,
+        "y": 768,
+        "w": 800,
+        "h": 64,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region20",
+        "x": 256,
+        "y": 768,
+        "w": 800,
+        "h": 64
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall21",
+        "x": 1056,
+        "y": 768,
+        "w": 128,
+        "h": 64
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor22",
+        "x": 1184,
+        "y": 768,
+        "w": 96,
+        "h": 64,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region22",
+        "x": 1184,
+        "y": 768,
+        "w": 96,
+        "h": 64
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor23",
+        "x": 64,
+        "y": 832,
+        "w": 1216,
+        "h": 64,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region23",
+        "x": 64,
+        "y": 832,
+        "w": 1216,
+        "h": 64
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall24",
+        "x": 0,
+        "y": 896,
+        "w": 1344,
+        "h": 64
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Fixture0",
+        "x": 128,
+        "y": 128,
+        "w": 128,
+        "h": 64,
+        "color": "b1a18e"
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Fixture1",
+        "x": 1088,
+        "y": 128,
+        "w": 128,
+        "h": 64,
+        "color": "b1a18e"
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Fixture2",
+        "x": 128,
+        "y": 768,
+        "w": 128,
+        "h": 64,
+        "color": "b1a18e"
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Fixture3",
+        "x": 1056,
+        "y": 768,
+        "w": 128,
+        "h": 64,
+        "color": "b1a18e"
+      },
+      {
+        "kind": "label",
+        "parent": "Environment",
+        "name": "LocationLabel",
+        "x": 16,
+        "y": 8,
+        "text": "Dream Plaza - upper gallery | GREYBOX",
+        "color": "ffffff"
+      },
+      {
+        "kind": "label",
+        "parent": "Environment",
+        "name": "Zone0",
+        "x": 104,
+        "y": 100,
+        "text": "North shops",
+        "color": "e6e9e7"
+      },
+      {
+        "kind": "label",
+        "parent": "Environment",
+        "name": "Zone1",
+        "x": 104,
+        "y": 708,
+        "text": "South bridge gallery",
+        "color": "e6e9e7"
+      },
+      {
+        "kind": "label",
+        "parent": "Environment",
+        "name": "Zone2",
+        "x": 104,
+        "y": 356,
+        "text": "West balcony",
+        "color": "e6e9e7"
+      },
+      {
+        "kind": "label",
+        "parent": "Environment",
+        "name": "Zone3",
+        "x": 1096,
+        "y": 356,
+        "text": "East balcony",
+        "color": "e6e9e7"
+      },
+      {
+        "kind": "label",
+        "parent": "Environment",
+        "name": "Zone4",
+        "x": 456,
+        "y": 452,
+        "text": "Open atrium below (not walkable)",
+        "color": "e6e9e7"
+      },
+      {
+        "kind": "label",
+        "parent": "Environment",
+        "name": "Zone5",
+        "x": 936,
+        "y": 612,
+        "text": "East escalator lobby",
+        "color": "e6e9e7"
+      },
+      {
+        "kind": "marker",
+        "parent": "SpawnPoints",
+        "name": "Arrival",
+        "x": 688,
+        "y": 848
+      },
+      {
+        "kind": "marker",
+        "parent": "Exits",
+        "name": "To_dream_plaza_ground_floor_1",
+        "x": 176,
+        "y": 496,
+        "destination": "dream_plaza_ground_floor"
+      },
+      {
+        "kind": "label",
+        "parent": "Environment",
+        "name": "To_dream_plaza_ground_floor_1Sign",
+        "x": 146,
+        "y": 504,
+        "text": "Lift to ground floor",
+        "color": "ffffff"
+      },
+      {
+        "kind": "marker",
+        "parent": "Exits",
+        "name": "To_dream_plaza_ground_floor_2",
+        "x": 1136,
+        "y": 496,
+        "destination": "dream_plaza_ground_floor"
+      },
+      {
+        "kind": "label",
+        "parent": "Environment",
+        "name": "To_dream_plaza_ground_floor_2Sign",
+        "x": 1106,
+        "y": 504,
+        "text": "Escalator to ground floor",
+        "color": "ffffff"
+      },
+      {
+        "kind": "marker",
+        "parent": "Exits",
+        "name": "To_dream_plaza_food_entertainment_3",
+        "x": 656,
+        "y": 784,
+        "destination": "dream_plaza_food_entertainment"
+      },
+      {
+        "kind": "label",
+        "parent": "Environment",
+        "name": "To_dream_plaza_food_entertainment_3Sign",
+        "x": 626,
+        "y": 792,
+        "text": "Escalator to food and leisure",
+        "color": "ffffff"
+      },
+      {
+        "kind": "npc",
+        "parent": "NPCs",
+        "name": "bookshop_assistant",
+        "x": 176,
+        "y": 240,
+        "speaker": "Bookshop assistant",
+        "ids": [
+          "wuhan.optional.dream_plaza_upper_gallery.bookshop_assistant"
+        ],
+        "zones": [
+          "Dream Plaza - upper gallery"
+        ],
+        "color": "d9ad77"
+      },
+      {
+        "kind": "marker",
+        "parent": "Objectives",
+        "name": "bookshop_assistant",
+        "x": 176,
+        "y": 264,
+        "dialogue_id": "wuhan.optional.dream_plaza_upper_gallery.bookshop_assistant"
+      },
+      {
+        "kind": "npc",
+        "parent": "NPCs",
+        "name": "electronics_assistant",
+        "x": 1136,
+        "y": 240,
+        "speaker": "Electronics assistant",
+        "ids": [
+          "wuhan.optional.dream_plaza_upper_gallery.electronics_assistant"
+        ],
+        "zones": [
+          "Dream Plaza - upper gallery"
+        ],
+        "color": "d9ad77"
+      },
+      {
+        "kind": "marker",
+        "parent": "Objectives",
+        "name": "electronics_assistant",
+        "x": 1136,
+        "y": 264,
+        "dialogue_id": "wuhan.optional.dream_plaza_upper_gallery.electronics_assistant"
+      },
+      {
+        "kind": "npc",
+        "parent": "NPCs",
+        "name": "cinema_visitor",
+        "x": 1136,
+        "y": 720,
+        "speaker": "Cinema visitor",
+        "ids": [
+          "wuhan.optional.dream_plaza_upper_gallery.cinema_visitor"
+        ],
+        "zones": [
+          "Dream Plaza - upper gallery"
+        ],
+        "color": "d9ad77"
+      },
+      {
+        "kind": "marker",
+        "parent": "Objectives",
+        "name": "cinema_visitor",
+        "x": 1136,
+        "y": 744,
+        "dialogue_id": "wuhan.optional.dream_plaza_upper_gallery.cinema_visitor"
+      }
+    ]
+  },
+  {
+    "id": "dream_plaza_food_entertainment",
+    "path": "scenes/chapter_07_wuhan/dream_plaza_food_entertainment.tscn",
+    "title": "Dream Plaza - food and leisure",
+    "w": 1216,
+    "h": 896,
+    "nodes": [
+      {
+        "kind": "group",
+        "parent": ".",
+        "name": "Environment"
+      },
+      {
+        "kind": "group",
+        "parent": ".",
+        "name": "NPCs"
+      },
+      {
+        "kind": "group",
+        "parent": ".",
+        "name": "Collisions"
+      },
+      {
+        "kind": "group",
+        "parent": ".",
+        "name": "Walkable"
+      },
+      {
+        "kind": "group",
+        "parent": ".",
+        "name": "SpawnPoints"
+      },
+      {
+        "kind": "group",
+        "parent": ".",
+        "name": "Objectives"
+      },
+      {
+        "kind": "group",
+        "parent": ".",
+        "name": "Exits"
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Ground",
+        "x": 0,
+        "y": 0,
+        "w": 1216,
+        "h": 896,
+        "color": "303544"
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall0",
+        "x": 0,
+        "y": 0,
+        "w": 1216,
+        "h": 64
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall1",
+        "x": 0,
+        "y": 64,
+        "w": 64,
+        "h": 288
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor2",
+        "x": 64,
+        "y": 64,
+        "w": 448,
+        "h": 64,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region2",
+        "x": 64,
+        "y": 64,
+        "w": 448,
+        "h": 64
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall3",
+        "x": 512,
+        "y": 64,
+        "w": 192,
+        "h": 96
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor4",
+        "x": 704,
+        "y": 64,
+        "w": 448,
+        "h": 64,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region4",
+        "x": 704,
+        "y": 64,
+        "w": 448,
+        "h": 64
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall5",
+        "x": 1152,
+        "y": 64,
+        "w": 64,
+        "h": 288
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor6",
+        "x": 64,
+        "y": 128,
+        "w": 64,
+        "h": 96,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region6",
+        "x": 64,
+        "y": 128,
+        "w": 64,
+        "h": 96
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall7",
+        "x": 128,
+        "y": 128,
+        "w": 128,
+        "h": 96
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor8",
+        "x": 256,
+        "y": 128,
+        "w": 256,
+        "h": 32,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region8",
+        "x": 256,
+        "y": 128,
+        "w": 256,
+        "h": 32
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor9",
+        "x": 704,
+        "y": 128,
+        "w": 224,
+        "h": 32,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region9",
+        "x": 704,
+        "y": 128,
+        "w": 224,
+        "h": 32
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall10",
+        "x": 928,
+        "y": 128,
+        "w": 128,
+        "h": 96
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor11",
+        "x": 1056,
+        "y": 128,
+        "w": 96,
+        "h": 96,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region11",
+        "x": 1056,
+        "y": 128,
+        "w": 96,
+        "h": 96
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor12",
+        "x": 256,
+        "y": 160,
+        "w": 672,
+        "h": 64,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region12",
+        "x": 256,
+        "y": 160,
+        "w": 672,
+        "h": 64
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor13",
+        "x": 64,
+        "y": 224,
+        "w": 1088,
+        "h": 128,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region13",
+        "x": 64,
+        "y": 224,
+        "w": 1088,
+        "h": 128
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall14",
+        "x": 0,
+        "y": 352,
+        "w": 192,
+        "h": 192
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor15",
+        "x": 192,
+        "y": 352,
+        "w": 192,
+        "h": 32,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region15",
+        "x": 192,
+        "y": 352,
+        "w": 192,
+        "h": 32
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall16",
+        "x": 384,
+        "y": 352,
+        "w": 128,
+        "h": 32
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor17",
+        "x": 512,
+        "y": 352,
+        "w": 192,
+        "h": 32,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region17",
+        "x": 512,
+        "y": 352,
+        "w": 192,
+        "h": 32
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall18",
+        "x": 704,
+        "y": 352,
+        "w": 128,
+        "h": 32
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor19",
+        "x": 832,
+        "y": 352,
+        "w": 192,
+        "h": 96,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region19",
+        "x": 832,
+        "y": 352,
+        "w": 192,
+        "h": 96
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall20",
+        "x": 1024,
+        "y": 352,
+        "w": 192,
+        "h": 192
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor21",
+        "x": 192,
+        "y": 384,
+        "w": 224,
+        "h": 64,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region21",
+        "x": 192,
+        "y": 384,
+        "w": 224,
+        "h": 64
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall22",
+        "x": 416,
+        "y": 384,
+        "w": 96,
+        "h": 64
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor23",
+        "x": 512,
+        "y": 384,
+        "w": 224,
+        "h": 64,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region23",
+        "x": 512,
+        "y": 384,
+        "w": 224,
+        "h": 64
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall24",
+        "x": 736,
+        "y": 384,
+        "w": 96,
+        "h": 64
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor25",
+        "x": 192,
+        "y": 448,
+        "w": 832,
+        "h": 64,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region25",
+        "x": 192,
+        "y": 448,
+        "w": 832,
+        "h": 64
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor26",
+        "x": 192,
+        "y": 512,
+        "w": 192,
+        "h": 32,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region26",
+        "x": 192,
+        "y": 512,
+        "w": 192,
+        "h": 32
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall27",
+        "x": 384,
+        "y": 512,
+        "w": 128,
+        "h": 32
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor28",
+        "x": 512,
+        "y": 512,
+        "w": 192,
+        "h": 32,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region28",
+        "x": 512,
+        "y": 512,
+        "w": 192,
+        "h": 32
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall29",
+        "x": 704,
+        "y": 512,
+        "w": 128,
+        "h": 32
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor30",
+        "x": 832,
+        "y": 512,
+        "w": 192,
+        "h": 32,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region30",
+        "x": 832,
+        "y": 512,
+        "w": 192,
+        "h": 32
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall31",
+        "x": 0,
+        "y": 544,
+        "w": 64,
+        "h": 288
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor32",
+        "x": 64,
+        "y": 544,
+        "w": 1088,
+        "h": 128,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region32",
+        "x": 64,
+        "y": 544,
+        "w": 1088,
+        "h": 128
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall33",
+        "x": 1152,
+        "y": 544,
+        "w": 64,
+        "h": 288
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor34",
+        "x": 64,
+        "y": 672,
+        "w": 64,
+        "h": 96,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region34",
+        "x": 64,
+        "y": 672,
+        "w": 64,
+        "h": 96
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall35",
+        "x": 128,
+        "y": 672,
+        "w": 128,
+        "h": 96
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor36",
+        "x": 256,
+        "y": 672,
+        "w": 672,
+        "h": 96,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region36",
+        "x": 256,
+        "y": 672,
+        "w": 672,
+        "h": 96
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall37",
+        "x": 928,
+        "y": 672,
+        "w": 128,
+        "h": 96
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor38",
+        "x": 1056,
+        "y": 672,
+        "w": 96,
+        "h": 96,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region38",
+        "x": 1056,
+        "y": 672,
+        "w": 96,
+        "h": 96
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor39",
+        "x": 64,
+        "y": 768,
+        "w": 448,
+        "h": 64,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region39",
+        "x": 64,
+        "y": 768,
+        "w": 448,
+        "h": 64
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall40",
+        "x": 512,
+        "y": 768,
+        "w": 192,
+        "h": 64
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor41",
+        "x": 704,
+        "y": 768,
+        "w": 448,
+        "h": 64,
+        "color": "7e8795"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region41",
+        "x": 704,
+        "y": 768,
+        "w": 448,
+        "h": 64
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall42",
+        "x": 0,
+        "y": 832,
+        "w": 1216,
+        "h": 64
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Fixture0",
+        "x": 128,
+        "y": 128,
+        "w": 128,
+        "h": 96,
+        "color": "b1a18e"
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Fixture1",
+        "x": 928,
+        "y": 128,
+        "w": 128,
+        "h": 96,
+        "color": "b1a18e"
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Fixture2",
+        "x": 128,
+        "y": 672,
+        "w": 128,
+        "h": 96,
+        "color": "b1a18e"
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Fixture3",
+        "x": 928,
+        "y": 672,
+        "w": 128,
+        "h": 96,
+        "color": "b1a18e"
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Fixture4",
+        "x": 416,
+        "y": 384,
+        "w": 96,
+        "h": 64,
+        "color": "b1a18e"
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Fixture5",
+        "x": 736,
+        "y": 384,
+        "w": 96,
+        "h": 64,
+        "color": "b1a18e"
+      },
+      {
+        "kind": "label",
+        "parent": "Environment",
+        "name": "LocationLabel",
+        "x": 16,
+        "y": 8,
+        "text": "Dream Plaza - food and leisure | GREYBOX",
+        "color": "ffffff"
+      },
+      {
+        "kind": "label",
+        "parent": "Environment",
+        "name": "Zone0",
+        "x": 104,
+        "y": 100,
+        "text": "Food counters",
+        "color": "e6e9e7"
+      },
+      {
+        "kind": "label",
+        "parent": "Environment",
+        "name": "Zone1",
+        "x": 744,
+        "y": 100,
+        "text": "Leisure entrance",
+        "color": "e6e9e7"
+      },
+      {
+        "kind": "label",
+        "parent": "Environment",
+        "name": "Zone2",
+        "x": 104,
+        "y": 580,
+        "text": "Seating court",
+        "color": "e6e9e7"
+      },
+      {
+        "kind": "label",
+        "parent": "Environment",
+        "name": "Zone3",
+        "x": 744,
+        "y": 580,
+        "text": "Entertainment lobby",
+        "color": "e6e9e7"
+      },
+      {
+        "kind": "label",
+        "parent": "Environment",
+        "name": "Zone4",
+        "x": 520,
+        "y": 324,
+        "text": "Cross aisle",
+        "color": "e6e9e7"
+      },
+      {
+        "kind": "label",
+        "parent": "Environment",
+        "name": "Zone5",
+        "x": 488,
+        "y": 676,
+        "text": "Escalator hall",
+        "color": "e6e9e7"
+      },
+      {
+        "kind": "marker",
+        "parent": "SpawnPoints",
+        "name": "Arrival",
+        "x": 624,
+        "y": 720
+      },
+      {
+        "kind": "marker",
+        "parent": "Exits",
+        "name": "To_dream_plaza_upper_gallery_1",
+        "x": 720,
+        "y": 752,
+        "destination": "dream_plaza_upper_gallery"
+      },
+      {
+        "kind": "label",
+        "parent": "Environment",
+        "name": "To_dream_plaza_upper_gallery_1Sign",
+        "x": 690,
+        "y": 760,
+        "text": "Escalator to upper gallery",
+        "color": "ffffff"
+      },
+      {
+        "kind": "npc",
+        "parent": "NPCs",
+        "name": "food_court_vendor",
+        "x": 208,
+        "y": 272,
+        "speaker": "Food court vendor",
+        "ids": [
+          "wuhan.optional.dream_plaza_food_entertainment.food_court_vendor"
+        ],
+        "zones": [
+          "Dream Plaza - food and leisure"
+        ],
+        "color": "d9ad77"
+      },
+      {
+        "kind": "marker",
+        "parent": "Objectives",
+        "name": "food_court_vendor",
+        "x": 208,
+        "y": 296,
+        "dialogue_id": "wuhan.optional.dream_plaza_food_entertainment.food_court_vendor"
+      },
+      {
+        "kind": "npc",
+        "parent": "NPCs",
+        "name": "drink_vendor",
+        "x": 944,
+        "y": 272,
+        "speaker": "Drink vendor",
+        "ids": [
+          "wuhan.optional.dream_plaza_food_entertainment.drink_vendor"
+        ],
+        "zones": [
+          "Dream Plaza - food and leisure"
+        ],
+        "color": "d9ad77"
+      },
+      {
+        "kind": "marker",
+        "parent": "Objectives",
+        "name": "drink_vendor",
+        "x": 944,
+        "y": 296,
+        "dialogue_id": "wuhan.optional.dream_plaza_food_entertainment.drink_vendor"
+      },
+      {
+        "kind": "npc",
+        "parent": "NPCs",
+        "name": "leisure_guest",
+        "x": 880,
+        "y": 752,
+        "speaker": "Leisure guest",
+        "ids": [
+          "wuhan.optional.dream_plaza_food_entertainment.leisure_guest"
+        ],
+        "zones": [
+          "Dream Plaza - food and leisure"
+        ],
+        "color": "d9ad77"
+      },
+      {
+        "kind": "marker",
+        "parent": "Objectives",
+        "name": "leisure_guest",
+        "x": 880,
+        "y": 776,
+        "dialogue_id": "wuhan.optional.dream_plaza_food_entertainment.leisure_guest"
+      }
+    ]
+  },
+  {
+    "id": "optics_valley_pedestrian_street",
+    "path": "scenes/chapter_07_wuhan/optics_valley_pedestrian_street.tscn",
+    "title": "Optics Valley - pedestrian streets",
+    "w": 1472,
+    "h": 1088,
+    "nodes": [
+      {
+        "kind": "group",
+        "parent": ".",
+        "name": "Environment"
+      },
+      {
+        "kind": "group",
+        "parent": ".",
+        "name": "NPCs"
+      },
+      {
+        "kind": "group",
+        "parent": ".",
+        "name": "Collisions"
+      },
+      {
+        "kind": "group",
+        "parent": ".",
+        "name": "Walkable"
+      },
+      {
+        "kind": "group",
+        "parent": ".",
+        "name": "SpawnPoints"
+      },
+      {
+        "kind": "group",
+        "parent": ".",
+        "name": "Objectives"
+      },
+      {
+        "kind": "group",
+        "parent": ".",
+        "name": "Exits"
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Ground",
+        "x": 0,
+        "y": 0,
+        "w": 1472,
+        "h": 1088,
+        "color": "303e45"
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall0",
+        "x": 0,
+        "y": 0,
+        "w": 1472,
+        "h": 96
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall1",
+        "x": 0,
+        "y": 96,
+        "w": 64,
+        "h": 928
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor2",
+        "x": 64,
+        "y": 96,
+        "w": 1344,
+        "h": 64,
+        "color": "657f86"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region2",
+        "x": 64,
+        "y": 96,
+        "w": 1344,
+        "h": 64
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall3",
+        "x": 1408,
+        "y": 96,
+        "w": 64,
+        "h": 928
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor4",
+        "x": 64,
+        "y": 160,
+        "w": 96,
+        "h": 64,
+        "color": "657f86"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region4",
+        "x": 64,
+        "y": 160,
+        "w": 96,
+        "h": 64
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall5",
+        "x": 160,
+        "y": 160,
+        "w": 96,
+        "h": 64
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor6",
+        "x": 256,
+        "y": 160,
+        "w": 960,
+        "h": 64,
+        "color": "657f86"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region6",
+        "x": 256,
+        "y": 160,
+        "w": 960,
+        "h": 64
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall7",
+        "x": 1216,
+        "y": 160,
+        "w": 96,
+        "h": 64
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor8",
+        "x": 1312,
+        "y": 160,
+        "w": 96,
+        "h": 64,
+        "color": "657f86"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region8",
+        "x": 1312,
+        "y": 160,
+        "w": 96,
+        "h": 64
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor9",
+        "x": 64,
+        "y": 224,
+        "w": 1344,
+        "h": 64,
+        "color": "657f86"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region9",
+        "x": 64,
+        "y": 224,
+        "w": 1344,
+        "h": 64
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor10",
+        "x": 64,
+        "y": 288,
+        "w": 256,
+        "h": 128,
+        "color": "657f86"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region10",
+        "x": 64,
+        "y": 288,
+        "w": 256,
+        "h": 128
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall11",
+        "x": 320,
+        "y": 288,
+        "w": 64,
+        "h": 128
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor12",
+        "x": 384,
+        "y": 288,
+        "w": 192,
+        "h": 128,
+        "color": "657f86"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region12",
+        "x": 384,
+        "y": 288,
+        "w": 192,
+        "h": 128
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall13",
+        "x": 576,
+        "y": 288,
+        "w": 64,
+        "h": 128
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor14",
+        "x": 640,
+        "y": 288,
+        "w": 768,
+        "h": 128,
+        "color": "657f86"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region14",
+        "x": 640,
+        "y": 288,
+        "w": 768,
+        "h": 128
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor15",
+        "x": 64,
+        "y": 416,
+        "w": 1344,
+        "h": 64,
+        "color": "657f86"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region15",
+        "x": 64,
+        "y": 416,
+        "w": 1344,
+        "h": 64
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor16",
+        "x": 64,
+        "y": 480,
+        "w": 416,
+        "h": 96,
+        "color": "657f86"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region16",
+        "x": 64,
+        "y": 480,
+        "w": 416,
+        "h": 96
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall17",
+        "x": 480,
+        "y": 480,
+        "w": 96,
+        "h": 96
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor18",
+        "x": 576,
+        "y": 480,
+        "w": 352,
+        "h": 96,
+        "color": "657f86"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region18",
+        "x": 576,
+        "y": 480,
+        "w": 352,
+        "h": 96
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall19",
+        "x": 928,
+        "y": 480,
+        "w": 96,
+        "h": 96
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor20",
+        "x": 1024,
+        "y": 480,
+        "w": 384,
+        "h": 96,
+        "color": "657f86"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region20",
+        "x": 1024,
+        "y": 480,
+        "w": 384,
+        "h": 96
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor21",
+        "x": 64,
+        "y": 576,
+        "w": 1344,
+        "h": 64,
+        "color": "657f86"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region21",
+        "x": 64,
+        "y": 576,
+        "w": 1344,
+        "h": 64
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor22",
+        "x": 64,
+        "y": 640,
+        "w": 768,
+        "h": 160,
+        "color": "657f86"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region22",
+        "x": 64,
+        "y": 640,
+        "w": 768,
+        "h": 160
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall23",
+        "x": 832,
+        "y": 640,
+        "w": 64,
+        "h": 160
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor24",
+        "x": 896,
+        "y": 640,
+        "w": 192,
+        "h": 160,
+        "color": "657f86"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region24",
+        "x": 896,
+        "y": 640,
+        "w": 192,
+        "h": 160
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall25",
+        "x": 1088,
+        "y": 640,
+        "w": 64,
+        "h": 160
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor26",
+        "x": 1152,
+        "y": 640,
+        "w": 256,
+        "h": 160,
+        "color": "657f86"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region26",
+        "x": 1152,
+        "y": 640,
+        "w": 256,
+        "h": 160
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor27",
+        "x": 64,
+        "y": 800,
+        "w": 1344,
+        "h": 96,
+        "color": "657f86"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region27",
+        "x": 64,
+        "y": 800,
+        "w": 1344,
+        "h": 96
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor28",
+        "x": 64,
+        "y": 896,
+        "w": 96,
+        "h": 64,
+        "color": "657f86"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region28",
+        "x": 64,
+        "y": 896,
+        "w": 96,
+        "h": 64
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall29",
+        "x": 160,
+        "y": 896,
+        "w": 128,
+        "h": 64
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor30",
+        "x": 288,
+        "y": 896,
+        "w": 928,
+        "h": 64,
+        "color": "657f86"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region30",
+        "x": 288,
+        "y": 896,
+        "w": 928,
+        "h": 64
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall31",
+        "x": 1216,
+        "y": 896,
+        "w": 128,
+        "h": 64
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor32",
+        "x": 1344,
+        "y": 896,
+        "w": 64,
+        "h": 64,
+        "color": "657f86"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region32",
+        "x": 1344,
+        "y": 896,
+        "w": 64,
+        "h": 64
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor33",
+        "x": 64,
+        "y": 960,
+        "w": 1344,
+        "h": 64,
+        "color": "657f86"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region33",
+        "x": 64,
+        "y": 960,
+        "w": 1344,
+        "h": 64
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall34",
+        "x": 0,
+        "y": 1024,
+        "w": 1472,
+        "h": 64
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Fixture0",
+        "x": 160,
+        "y": 160,
+        "w": 96,
+        "h": 64,
+        "color": "9eac9d"
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Fixture1",
+        "x": 1216,
+        "y": 160,
+        "w": 96,
+        "h": 64,
+        "color": "9eac9d"
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Fixture2",
+        "x": 160,
+        "y": 896,
+        "w": 128,
+        "h": 64,
+        "color": "9eac9d"
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Fixture3",
+        "x": 1216,
+        "y": 896,
+        "w": 128,
+        "h": 64,
+        "color": "9eac9d"
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Fixture4",
+        "x": 480,
+        "y": 480,
+        "w": 96,
+        "h": 96,
+        "color": "9eac9d"
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Fixture5",
+        "x": 928,
+        "y": 480,
+        "w": 96,
+        "h": 96,
+        "color": "9eac9d"
+      },
+      {
+        "kind": "label",
+        "parent": "Environment",
+        "name": "LocationLabel",
+        "x": 16,
+        "y": 8,
+        "text": "Optics Valley - pedestrian streets | GREYBOX",
+        "color": "ffffff"
+      },
+      {
+        "kind": "label",
+        "parent": "Environment",
+        "name": "Zone0",
+        "x": 104,
+        "y": 132,
+        "text": "North themed street",
+        "color": "e6e9e7"
+      },
+      {
+        "kind": "label",
+        "parent": "Environment",
+        "name": "Zone1",
+        "x": 104,
+        "y": 836,
+        "text": "South market square",
+        "color": "e6e9e7"
+      },
+      {
+        "kind": "label",
+        "parent": "Environment",
+        "name": "Zone2",
+        "x": 104,
+        "y": 324,
+        "text": "West shopping lane",
+        "color": "e6e9e7"
+      },
+      {
+        "kind": "label",
+        "parent": "Environment",
+        "name": "Zone3",
+        "x": 1192,
+        "y": 324,
+        "text": "East restaurant lane",
+        "color": "e6e9e7"
+      },
+      {
+        "kind": "label",
+        "parent": "Environment",
+        "name": "Zone4",
+        "x": 648,
+        "y": 452,
+        "text": "Central plaza",
+        "color": "e6e9e7"
+      },
+      {
+        "kind": "label",
+        "parent": "Environment",
+        "name": "Zone5",
+        "x": 904,
+        "y": 676,
+        "text": "Skybridge stair lobby",
+        "color": "e6e9e7"
+      },
+      {
+        "kind": "marker",
+        "parent": "SpawnPoints",
+        "name": "Arrival",
+        "x": 752,
+        "y": 976
+      },
+      {
+        "kind": "marker",
+        "parent": "Exits",
+        "name": "To_wuhan_campus_1",
+        "x": 176,
+        "y": 848,
+        "destination": "wuhan_campus"
+      },
+      {
+        "kind": "label",
+        "parent": "Environment",
+        "name": "To_wuhan_campus_1Sign",
+        "x": 146,
+        "y": 856,
+        "text": "Metro to campus",
+        "color": "ffffff"
+      },
+      {
+        "kind": "marker",
+        "parent": "Exits",
+        "name": "To_optics_valley_skybridge_2",
+        "x": 1296,
+        "y": 560,
+        "destination": "optics_valley_skybridge"
+      },
+      {
+        "kind": "label",
+        "parent": "Environment",
+        "name": "To_optics_valley_skybridge_2Sign",
+        "x": 1266,
+        "y": 568,
+        "text": "Stairs to skybridge",
+        "color": "ffffff"
+      },
+      {
+        "kind": "marker",
+        "parent": "Exits",
+        "name": "To_optics_valley_skybridge_3",
+        "x": 464,
+        "y": 336,
+        "destination": "optics_valley_skybridge"
+      },
+      {
+        "kind": "label",
+        "parent": "Environment",
+        "name": "To_optics_valley_skybridge_3Sign",
+        "x": 434,
+        "y": 344,
+        "text": "West stairs to skybridge",
+        "color": "ffffff"
+      },
+      {
+        "kind": "npc",
+        "parent": "NPCs",
+        "name": "street_guide",
+        "x": 176,
+        "y": 336,
+        "speaker": "Street guide",
+        "ids": [
+          "wuhan.optional.optics_valley_pedestrian_street.street_guide"
+        ],
+        "zones": [
+          "Optics Valley - pedestrian streets"
+        ],
+        "color": "d9ad77"
+      },
+      {
+        "kind": "marker",
+        "parent": "Objectives",
+        "name": "street_guide",
+        "x": 176,
+        "y": 360,
+        "dialogue_id": "wuhan.optional.optics_valley_pedestrian_street.street_guide"
+      },
+      {
+        "kind": "npc",
+        "parent": "NPCs",
+        "name": "snack_seller",
+        "x": 1264,
+        "y": 400,
+        "speaker": "Snack seller",
+        "ids": [
+          "wuhan.optional.optics_valley_pedestrian_street.snack_seller"
+        ],
+        "zones": [
+          "Optics Valley - pedestrian streets"
+        ],
+        "color": "d9ad77"
+      },
+      {
+        "kind": "marker",
+        "parent": "Objectives",
+        "name": "snack_seller",
+        "x": 1264,
+        "y": 424,
+        "dialogue_id": "wuhan.optional.optics_valley_pedestrian_street.snack_seller"
+      },
+      {
+        "kind": "npc",
+        "parent": "NPCs",
+        "name": "student_shopper",
+        "x": 752,
+        "y": 496,
+        "speaker": "Student shopper",
+        "ids": [
+          "wuhan.optional.optics_valley_pedestrian_street.student_shopper"
+        ],
+        "zones": [
+          "Optics Valley - pedestrian streets"
+        ],
+        "color": "d9ad77"
+      },
+      {
+        "kind": "marker",
+        "parent": "Objectives",
+        "name": "student_shopper",
+        "x": 752,
+        "y": 520,
+        "dialogue_id": "wuhan.optional.optics_valley_pedestrian_street.student_shopper"
+      },
+      {
+        "kind": "npc",
+        "parent": "NPCs",
+        "name": "street_musician",
+        "x": 1232,
+        "y": 848,
+        "speaker": "Street musician",
+        "ids": [
+          "wuhan.optional.optics_valley_pedestrian_street.street_musician"
+        ],
+        "zones": [
+          "Optics Valley - pedestrian streets"
+        ],
+        "color": "d9ad77"
+      },
+      {
+        "kind": "marker",
+        "parent": "Objectives",
+        "name": "street_musician",
+        "x": 1232,
+        "y": 872,
+        "dialogue_id": "wuhan.optional.optics_valley_pedestrian_street.street_musician"
+      }
+    ]
+  },
+  {
+    "id": "optics_valley_skybridge",
+    "path": "scenes/chapter_07_wuhan/optics_valley_skybridge.tscn",
+    "title": "Optics Valley - elevated walkways",
+    "w": 1152,
+    "h": 736,
+    "nodes": [
+      {
+        "kind": "group",
+        "parent": ".",
+        "name": "Environment"
+      },
+      {
+        "kind": "group",
+        "parent": ".",
+        "name": "NPCs"
+      },
+      {
+        "kind": "group",
+        "parent": ".",
+        "name": "Collisions"
+      },
+      {
+        "kind": "group",
+        "parent": ".",
+        "name": "Walkable"
+      },
+      {
+        "kind": "group",
+        "parent": ".",
+        "name": "SpawnPoints"
+      },
+      {
+        "kind": "group",
+        "parent": ".",
+        "name": "Objectives"
+      },
+      {
+        "kind": "group",
+        "parent": ".",
+        "name": "Exits"
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Ground",
+        "x": 0,
+        "y": 0,
+        "w": 1152,
+        "h": 736,
+        "color": "303e45"
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall0",
+        "x": 0,
+        "y": 0,
+        "w": 1152,
+        "h": 96
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall1",
+        "x": 0,
+        "y": 96,
+        "w": 64,
+        "h": 544
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor2",
+        "x": 64,
+        "y": 96,
+        "w": 1024,
+        "h": 32,
+        "color": "657f86"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region2",
+        "x": 64,
+        "y": 96,
+        "w": 1024,
+        "h": 32
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall3",
+        "x": 1088,
+        "y": 96,
+        "w": 64,
+        "h": 544
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor4",
+        "x": 64,
+        "y": 128,
+        "w": 64,
+        "h": 64,
+        "color": "657f86"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region4",
+        "x": 64,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall5",
+        "x": 128,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor6",
+        "x": 192,
+        "y": 128,
+        "w": 896,
+        "h": 64,
+        "color": "657f86"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region6",
+        "x": 192,
+        "y": 128,
+        "w": 896,
+        "h": 64
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor7",
+        "x": 64,
+        "y": 192,
+        "w": 1024,
+        "h": 64,
+        "color": "657f86"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region7",
+        "x": 64,
+        "y": 192,
+        "w": 1024,
+        "h": 64
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor8",
+        "x": 64,
+        "y": 256,
+        "w": 192,
+        "h": 32,
+        "color": "657f86"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region8",
+        "x": 64,
+        "y": 256,
+        "w": 192,
+        "h": 32
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall9",
+        "x": 256,
+        "y": 256,
+        "w": 224,
+        "h": 32
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor10",
+        "x": 480,
+        "y": 256,
+        "w": 192,
+        "h": 224,
+        "color": "657f86"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region10",
+        "x": 480,
+        "y": 256,
+        "w": 192,
+        "h": 224
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall11",
+        "x": 672,
+        "y": 256,
+        "w": 224,
+        "h": 32
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor12",
+        "x": 896,
+        "y": 256,
+        "w": 192,
+        "h": 32,
+        "color": "657f86"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region12",
+        "x": 896,
+        "y": 256,
+        "w": 192,
+        "h": 32
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor13",
+        "x": 64,
+        "y": 288,
+        "w": 352,
+        "h": 128,
+        "color": "657f86"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region13",
+        "x": 64,
+        "y": 288,
+        "w": 352,
+        "h": 128
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall14",
+        "x": 416,
+        "y": 288,
+        "w": 64,
+        "h": 128
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall15",
+        "x": 672,
+        "y": 288,
+        "w": 64,
+        "h": 128
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor16",
+        "x": 736,
+        "y": 288,
+        "w": 352,
+        "h": 128,
+        "color": "657f86"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region16",
+        "x": 736,
+        "y": 288,
+        "w": 352,
+        "h": 128
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor17",
+        "x": 64,
+        "y": 416,
+        "w": 192,
+        "h": 64,
+        "color": "657f86"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region17",
+        "x": 64,
+        "y": 416,
+        "w": 192,
+        "h": 64
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall18",
+        "x": 256,
+        "y": 416,
+        "w": 224,
+        "h": 64
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall19",
+        "x": 672,
+        "y": 416,
+        "w": 224,
+        "h": 64
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor20",
+        "x": 896,
+        "y": 416,
+        "w": 192,
+        "h": 64,
+        "color": "657f86"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region20",
+        "x": 896,
+        "y": 416,
+        "w": 192,
+        "h": 64
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor21",
+        "x": 64,
+        "y": 480,
+        "w": 1024,
+        "h": 32,
+        "color": "657f86"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region21",
+        "x": 64,
+        "y": 480,
+        "w": 1024,
+        "h": 32
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor22",
+        "x": 64,
+        "y": 512,
+        "w": 896,
+        "h": 64,
+        "color": "657f86"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region22",
+        "x": 64,
+        "y": 512,
+        "w": 896,
+        "h": 64
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall23",
+        "x": 960,
+        "y": 512,
+        "w": 64,
+        "h": 64
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor24",
+        "x": 1024,
+        "y": 512,
+        "w": 64,
+        "h": 64,
+        "color": "657f86"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region24",
+        "x": 1024,
+        "y": 512,
+        "w": 64,
+        "h": 64
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Floor25",
+        "x": 64,
+        "y": 576,
+        "w": 1024,
+        "h": 64,
+        "color": "657f86"
+      },
+      {
+        "kind": "region",
+        "parent": "Walkable",
+        "name": "Region25",
+        "x": 64,
+        "y": 576,
+        "w": 1024,
+        "h": 64
+      },
+      {
+        "kind": "region",
+        "parent": "Collisions",
+        "name": "Wall26",
+        "x": 0,
+        "y": 640,
+        "w": 1152,
+        "h": 96
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Fixture0",
+        "x": 128,
+        "y": 128,
+        "w": 64,
+        "h": 64,
+        "color": "9eac9d"
+      },
+      {
+        "kind": "rect",
+        "parent": "Environment",
+        "name": "Fixture1",
+        "x": 960,
+        "y": 512,
+        "w": 64,
+        "h": 64,
+        "color": "9eac9d"
+      },
+      {
+        "kind": "label",
+        "parent": "Environment",
+        "name": "LocationLabel",
+        "x": 16,
+        "y": 8,
+        "text": "Optics Valley - elevated walkways | GREYBOX",
+        "color": "ffffff"
+      },
+      {
+        "kind": "label",
+        "parent": "Environment",
+        "name": "Zone0",
+        "x": 104,
+        "y": 132,
+        "text": "North elevated gallery",
+        "color": "e6e9e7"
+      },
+      {
+        "kind": "label",
+        "parent": "Environment",
+        "name": "Zone1",
+        "x": 104,
+        "y": 516,
+        "text": "South elevated gallery",
+        "color": "e6e9e7"
+      },
+      {
+        "kind": "label",
+        "parent": "Environment",
+        "name": "Zone2",
+        "x": 104,
+        "y": 292,
+        "text": "West stair landing",
+        "color": "e6e9e7"
+      },
+      {
+        "kind": "label",
+        "parent": "Environment",
+        "name": "Zone3",
+        "x": 936,
+        "y": 292,
+        "text": "East stair landing",
+        "color": "e6e9e7"
+      },
+      {
+        "kind": "label",
+        "parent": "Environment",
+        "name": "Zone4",
+        "x": 520,
+        "y": 324,
+        "text": "Central skybridge",
+        "color": "e6e9e7"
+      },
+      {
+        "kind": "marker",
+        "parent": "SpawnPoints",
+        "name": "Arrival",
+        "x": 592,
+        "y": 592
+      },
+      {
+        "kind": "marker",
+        "parent": "Exits",
+        "name": "To_optics_valley_pedestrian_street_1",
+        "x": 176,
+        "y": 368,
+        "destination": "optics_valley_pedestrian_street"
+      },
+      {
+        "kind": "label",
+        "parent": "Environment",
+        "name": "To_optics_valley_pedestrian_street_1Sign",
+        "x": 146,
+        "y": 376,
+        "text": "West stairs to street",
+        "color": "ffffff"
+      },
+      {
+        "kind": "marker",
+        "parent": "Exits",
+        "name": "To_optics_valley_pedestrian_street_2",
+        "x": 976,
+        "y": 368,
+        "destination": "optics_valley_pedestrian_street"
+      },
+      {
+        "kind": "label",
+        "parent": "Environment",
+        "name": "To_optics_valley_pedestrian_street_2Sign",
+        "x": 946,
+        "y": 376,
+        "text": "East stairs to street",
+        "color": "ffffff"
+      },
+      {
+        "kind": "npc",
+        "parent": "NPCs",
+        "name": "viewpoint_visitor",
+        "x": 592,
+        "y": 336,
+        "speaker": "Viewpoint visitor",
+        "ids": [
+          "wuhan.optional.optics_valley_skybridge.viewpoint_visitor"
+        ],
+        "zones": [
+          "Optics Valley - elevated walkways"
+        ],
+        "color": "d9ad77"
+      },
+      {
+        "kind": "marker",
+        "parent": "Objectives",
+        "name": "viewpoint_visitor",
+        "x": 592,
+        "y": 360,
+        "dialogue_id": "wuhan.optional.optics_valley_skybridge.viewpoint_visitor"
+      },
+      {
+        "kind": "npc",
+        "parent": "NPCs",
+        "name": "bridge_photographer",
+        "x": 912,
+        "y": 560,
+        "speaker": "Bridge photographer",
+        "ids": [
+          "wuhan.optional.optics_valley_skybridge.bridge_photographer"
+        ],
+        "zones": [
+          "Optics Valley - elevated walkways"
+        ],
+        "color": "d9ad77"
+      },
+      {
+        "kind": "marker",
+        "parent": "Objectives",
+        "name": "bridge_photographer",
+        "x": 912,
+        "y": 584,
+        "dialogue_id": "wuhan.optional.optics_valley_skybridge.bridge_photographer"
       }
     ]
   }
