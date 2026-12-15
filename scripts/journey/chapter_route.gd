@@ -121,15 +121,30 @@ func previous(id: String) -> String:
 			return key
 	return "bed"
 
+func tao_intro_pending() -> bool:
+	return stage=="together" and not suzhou.ready() and not suzhou.visited("tao_walk_review")
+
+func story_target_available() -> bool:
+	# The market and garden exits remain usable after Tao's one-time walk review.
+	return stage!="together" or suzhou.ready() or tao_intro_pending()
+
+func _finish_tao_walk_review() -> void:
+	game.book.file.set_value("visited_suzhou","tao_walk_review",true)
+	game.book.save()
+	game.art.day.pose = ""
+	hud()
+
 func hud() -> void:
 	suzhou.objective()
 	game._hud()
 	var a = game.art
 	a.encounters = []
 	a.marker_y = game.current.y
-	a.story_npc = stage in ["bridge","lobby","rail_desk","suzhou_market","suzhou_garden"] or data.has("npc") or (stage=="together" and not suzhou.ready())
-	if stage=="together" and not suzhou.ready():
+	a.story_npc = stage in ["bridge","lobby","rail_desk","suzhou_market","suzhou_garden"] or data.has("npc") or tao_intro_pending()
+	if tao_intro_pending():
 		_track_tao()
+	elif not story_target_available():
+		a.marker = 0
 	game._update_interaction()
 
 func _track_tao() -> void:
@@ -146,7 +161,7 @@ func tick(delta: float) -> void:
 	elif a.room in a.day.walks.rooms:
 		if not a.day.departed and a.room in ["day_pingjiang","day_suzhou_market"]:
 			a.day.walks.follow(a,delta)
-		if stage=="together" and not suzhou.ready():
+		if tao_intro_pending():
 			_track_tao()
 	elif a.room in ["day_suzhou_pond","day_suzhou_garden"] and not a.day.departed:
 		var destination: Vector2 = a.feet
@@ -188,8 +203,10 @@ func interact() -> void:
 	if stage=="together":
 		if suzhou.ready():
 			suzhou.begin()
+		elif tao_intro_pending():
+			run(data.beats,0,_finish_tao_walk_review)
 		else:
-			run(data.beats,0,hud)
+			hud()
 		return
 	var a = game.art
 	if data.has("stopper"):
