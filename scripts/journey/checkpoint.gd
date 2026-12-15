@@ -76,6 +76,22 @@ func _draw_stars(meter: Panel) -> void:
 			meter.draw_rect(Rect2(8+i*24,14,18,2),Color("#ff9380"))
 
 func begin() -> void:
+	if game.current.source=="S08":
+		var missing: Array = boss.get("recovery_words",[]).filter(func(word): return not game.book.records.has(word))
+		if not missing.is_empty():
+			game._queue_vocab(missing,0,_practice_first_boss)
+			return
+	_start_round()
+
+func _practice_first_boss() -> void:
+	var beats: Array = []
+	for question in boss.rounds:
+		beats.append(["line","OFFICER XU",question[1],question[2],question[0]])
+		beats.append(["order",question[0],question[1],question[1].back()])
+	game.chapter.game = game
+	game.chapter.run(beats,0,_start_round)
+
+func _start_round() -> void:
 	rounds = boss.rounds.duplicate()
 	rounds.shuffle()
 	score = 0

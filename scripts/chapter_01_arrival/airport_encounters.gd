@@ -22,6 +22,36 @@ func _passport_show_document() -> void:
 	game._label(game.book.route.arrival_steps.desk,Rect2(125,265,390,25),13)
 	game._button("Continue",Rect2(263,295,114,30),game._inspect_photo,true)
 
+func _run_beats(beats: Array, done: Callable) -> void:
+	game.chapter.game = game
+	game.chapter.run(beats,0,done)
+
+func queue_question_lesson(done: Callable) -> void:
+	_run_beats(content.queue_question_lesson,done)
+
+func queue_reply_lesson(done: Callable) -> void:
+	_run_beats(content.queue_reply_lesson,done)
+
+func name_question() -> void:
+	game._clear()
+	game._panel(Rect2(88,211,464,125))
+	game._label("PASSPORT OFFICER",Rect2(100,217,440,18),12,game.MINT)
+	game._annotated_dialogue(content.name_question_text,content.name_question_tokens,Rect2(99,238,442,57),19,12)
+	game._button("Continue",Rect2(410,298,126,29),_name_question_lesson,true)
+
+func _name_question_lesson() -> void:
+	_run_beats(content.name_question_lesson,_name_reply)
+
+func _name_reply() -> void:
+	game._note("PASSPORT OFFICER",content.name_answer_explanation,_name_reply_order)
+
+func _name_reply_order() -> void:
+	game._bag_response_order(content.name_reply_prompt,content.name_reply_tokens,"叫",_name_reply_done)
+
+func _name_reply_done() -> void:
+	var name: String = game.book.player_name if not game.book.player_name.is_empty() else "traveller"
+	game._note("YOU",String(content.name_reply_result) % name,game._next)
+
 func _passport_origin() -> void:
 	passport_prompt_id = game.book.begin_prompt()
 	game._night_dialogue("PASSPORT OFFICER",content["passport_origin_text_2"],content["passport_origin_text_3"],content["passport_origin_tokens_1"],_passport_origin_recall)
@@ -126,7 +156,7 @@ func _bag_man_explain() -> void:
 	game._note("ELDERLY MAN",content["bag_man_explain_text_1"],_identify_reply)
 
 func _identify_reply() -> void:
-	game.lessons.start(game,"identify",_bag_man_question.bind(true))
+	game.lessons.start(game,"identify",_run_beats.bind(content.bag_question_practice,_bag_man_question.bind(true)))
 
 func _bag_man_recall() -> void:
 	game._clear()
