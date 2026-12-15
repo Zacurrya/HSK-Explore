@@ -135,7 +135,8 @@ func sync_camera(art) -> void:
 					water.texture = crop
 					water.set_meta("animated",true)
 				var phase := int(water.position.y/96) if water.position.y>=544 else int(water.position.x/128)
-				crop.region = Rect2(128*((tick+phase)%4),64,128,96)
+				var frame_width := mini(128,roundi(water.size.x))
+				crop.region = Rect2(128*((tick+phase)%4)+(128-frame_width),64,frame_width,96)
 	if current_key=="day_suzhou_market":
 		var cook := current.get_node_or_null("Environment/Cook") as TextureRect
 		if cook != null and not cook.has_meta("initialized"):

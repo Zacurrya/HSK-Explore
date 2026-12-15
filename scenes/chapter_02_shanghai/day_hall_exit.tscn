@@ -575,15 +575,15 @@ region = Rect2(0, 0, 32, 32)
 
 [sub_resource type="AtlasTexture" id="Atlas143"]
 atlas = ExtResource("R2")
-region = Rect2(256, 96, 96, 64)
+region = Rect2(128, 96, 64, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas144"]
 atlas = ExtResource("R2")
-region = Rect2(128, 96, 64, 64)
+region = Rect2(192, 96, 64, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas145"]
 atlas = ExtResource("R2")
-region = Rect2(128, 96, 64, 64)
+region = Rect2(192, 96, 64, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas146"]
 atlas = ExtResource("R2")
@@ -2037,27 +2037,27 @@ texture = SubResource("Atlas142")
 expand_mode = 1
 
 [node name="TicketMachine" type="TextureRect" parent="Environment"]
-offset_left = 21
+offset_left = 37
 offset_top = 117
-offset_right = 117
+offset_right = 101
 offset_bottom = 181
 mouse_filter = 2
 texture = SubResource("Atlas143")
 expand_mode = 1
 
 [node name="Gate" type="TextureRect" parent="Environment"]
-offset_left = 191
+offset_left = 187
 offset_top = 130
-offset_right = 255
+offset_right = 251
 offset_bottom = 194
 mouse_filter = 2
 texture = SubResource("Atlas144")
 expand_mode = 1
 
 [node name="Gate_2" type="TextureRect" parent="Environment"]
-offset_left = 247
+offset_left = 251
 offset_top = 130
-offset_right = 311
+offset_right = 315
 offset_bottom = 194
 mouse_filter = 2
 texture = SubResource("Atlas145")

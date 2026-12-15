@@ -86,11 +86,11 @@ region = Rect2(0, 0, 256, 192)
 
 [sub_resource type="AtlasTexture" id="Atlas21"]
 atlas = ExtResource("R2")
-region = Rect2(512, 0, 256, 192)
+region = Rect2(0, 0, 256, 192)
 
 [sub_resource type="AtlasTexture" id="Atlas22"]
 atlas = ExtResource("R2")
-region = Rect2(768, 0, 256, 192)
+region = Rect2(770, 32, 254, 108)
 
 [sub_resource type="AtlasTexture" id="Atlas23"]
 atlas = ExtResource("R2")
@@ -309,12 +309,13 @@ text = "HONGQIAO   •   METRO"
 horizontal_alignment = 1
 
 [node name="DepartureBoard" type="TextureRect" parent="Environment" unique_id=1735860062]
-offset_left = 274.0
-offset_right = 530.0
-offset_bottom = 192.0
+offset_left = 276
+offset_right = 530
+offset_bottom = 140
 mouse_filter = 2
 texture = SubResource("Atlas22")
 expand_mode = 1
+offset_top = 32
 
 [node name="DepartureHeading" type="Label" parent="Environment" unique_id=1488813654]
 offset_left = 274.0

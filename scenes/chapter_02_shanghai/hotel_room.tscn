@@ -68,11 +68,11 @@ region = Rect2(0, 0, 48, 56)
 
 [sub_resource type="AtlasTexture" id="Atlas16"]
 atlas = ExtResource("R2")
-region = Rect2(256, 192, 64, 64)
+region = Rect2(264, 200, 48, 56)
 
 [sub_resource type="AtlasTexture" id="Atlas17"]
 atlas = ExtResource("R2")
-region = Rect2(256, 192, 64, 64)
+region = Rect2(264, 200, 48, 56)
 
 [sub_resource type="AtlasTexture" id="Atlas18"]
 atlas = ExtResource("R2")
@@ -273,18 +273,18 @@ texture = SubResource("Atlas15")
 expand_mode = 1
 
 [node name="BedsideTable" type="TextureRect" parent="Environment"]
-offset_left = 305
-offset_top = 124
-offset_right = 369
+offset_left = 315
+offset_top = 132
+offset_right = 363
 offset_bottom = 188
 mouse_filter = 2
 texture = SubResource("Atlas16")
 expand_mode = 1
 
 [node name="BedsideTable_2" type="TextureRect" parent="Environment"]
-offset_left = 451
-offset_top = 124
-offset_right = 515
+offset_left = 459
+offset_top = 132
+offset_right = 507
 offset_bottom = 188
 mouse_filter = 2
 texture = SubResource("Atlas17")
@@ -300,9 +300,9 @@ texture = SubResource("Atlas18")
 expand_mode = 1
 
 [node name="Bed" type="TextureRect" parent="Environment"]
-offset_left = 363
-offset_top = 146
-offset_right = 457
+offset_left = 362
+offset_top = 150
+offset_right = 458
 offset_bottom = 214
 mouse_filter = 2
 texture = ExtResource("R5")

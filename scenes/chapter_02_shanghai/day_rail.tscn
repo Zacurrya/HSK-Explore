@@ -624,11 +624,11 @@ region = Rect2(0, 0, 256, 192)
 
 [sub_resource type="AtlasTexture" id="Atlas155"]
 atlas = ExtResource("R2")
-region = Rect2(768, 0, 256, 192)
+region = Rect2(770, 32, 254, 108)
 
 [sub_resource type="AtlasTexture" id="Atlas158"]
 atlas = ExtResource("R2")
-region = Rect2(768, 0, 256, 192)
+region = Rect2(770, 32, 254, 108)
 
 [sub_resource type="AtlasTexture" id="Atlas159"]
 atlas = ExtResource("R2")
@@ -724,11 +724,11 @@ region = Rect2(44, 0, 22, 32)
 
 [sub_resource type="AtlasTexture" id="Atlas196"]
 atlas = ExtResource("R2")
-region = Rect2(768, 0, 256, 192)
+region = Rect2(770, 32, 254, 108)
 
 [sub_resource type="AtlasTexture" id="Atlas200"]
 atlas = ExtResource("R2")
-region = Rect2(768, 0, 256, 192)
+region = Rect2(770, 32, 254, 108)
 
 [sub_resource type="AtlasTexture" id="Atlas201"]
 atlas = ExtResource("R2")
@@ -2323,11 +2323,13 @@ texture = SubResource("Atlas154")
 expand_mode = 1
 
 [node name="DepartureBoard" type="TextureRect" parent="Environment" unique_id=174885115]
-offset_right = 256.0
-offset_bottom = 192.0
+offset_right = 256
+offset_bottom = 140
 mouse_filter = 2
 texture = SubResource("Atlas155")
 expand_mode = 1
+offset_left = 2
+offset_top = 32
 
 [node name="DepartureHeading" type="Label" parent="Environment" unique_id=1346273147]
 offset_top = 41.0
@@ -2499,10 +2501,10 @@ text = "4A/B"
 horizontal_alignment = 1
 
 [node name="DepartureBoard_2" type="TextureRect" parent="Environment" unique_id=232681154]
-offset_left = 128.0
-offset_top = 608.0
-offset_right = 384.0
-offset_bottom = 800.0
+offset_left = 130
+offset_top = 640
+offset_right = 384
+offset_bottom = 748
 mouse_filter = 2
 texture = SubResource("Atlas158")
 expand_mode = 1
@@ -3272,12 +3274,13 @@ texture = SubResource("Atlas195")
 expand_mode = 1
 
 [node name="DepartureBoard_3" type="TextureRect" parent="Environment" unique_id=1986312231]
-offset_left = 1536.0
-offset_right = 1792.0
-offset_bottom = 192.0
+offset_left = 1538
+offset_right = 1792
+offset_bottom = 140
 mouse_filter = 2
 texture = SubResource("Atlas196")
 expand_mode = 1
+offset_top = 32
 
 [node name="DepartureHeading_3" type="Label" parent="Environment" unique_id=966446138]
 offset_left = 1536.0
@@ -3450,10 +3453,10 @@ text = "9A/B"
 horizontal_alignment = 1
 
 [node name="DepartureBoard_4" type="TextureRect" parent="Environment" unique_id=1134043990]
-offset_left = 1664.0
-offset_top = 608.0
-offset_right = 1920.0
-offset_bottom = 800.0
+offset_left = 1666
+offset_top = 640
+offset_right = 1920
+offset_bottom = 748
 mouse_filter = 2
 texture = SubResource("Atlas200")
 expand_mode = 1
