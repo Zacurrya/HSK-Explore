@@ -1,4 +1,6 @@
-[gd_scene load_steps=44 format=3]
+[gd_scene load_steps=45 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="GreyboxBubble"]
 
 [sub_resource type="RectangleShape2D" id="Rect_0"]
 size = Vector2(1216, 64)
@@ -832,6 +834,14 @@ theme_override_font_sizes/font_size = 11
 text = "Food court vendor"
 mouse_filter = 2
 
+[node name="InteractionBubble" parent="NPCs/food_court_vendor" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "blue"
+dialogue_id = "wuhan.optional.dream_plaza_food_entertainment.food_court_vendor"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("dream_plaza_food_entertainment")
+metadata/draft_encounter_ids = PackedStringArray("wuhan.optional.dream_plaza_food_entertainment.food_court_vendor")
+
 [node name="food_court_vendor" type="Marker2D" parent="Objectives"]
 position = Vector2(208, 296)
 metadata/dialogue_id = "wuhan.optional.dream_plaza_food_entertainment.food_court_vendor"
@@ -857,6 +867,14 @@ theme_override_font_sizes/font_size = 11
 text = "Drink vendor"
 mouse_filter = 2
 
+[node name="InteractionBubble" parent="NPCs/drink_vendor" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "blue"
+dialogue_id = "wuhan.optional.dream_plaza_food_entertainment.drink_vendor"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("dream_plaza_food_entertainment")
+metadata/draft_encounter_ids = PackedStringArray("wuhan.optional.dream_plaza_food_entertainment.drink_vendor")
+
 [node name="drink_vendor" type="Marker2D" parent="Objectives"]
 position = Vector2(944, 296)
 metadata/dialogue_id = "wuhan.optional.dream_plaza_food_entertainment.drink_vendor"
@@ -881,6 +899,14 @@ offset_top = -62.0
 theme_override_font_sizes/font_size = 11
 text = "Leisure guest"
 mouse_filter = 2
+
+[node name="InteractionBubble" parent="NPCs/leisure_guest" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "blue"
+dialogue_id = "wuhan.optional.dream_plaza_food_entertainment.leisure_guest"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("dream_plaza_food_entertainment")
+metadata/draft_encounter_ids = PackedStringArray("wuhan.optional.dream_plaza_food_entertainment.leisure_guest")
 
 [node name="leisure_guest" type="Marker2D" parent="Objectives"]
 position = Vector2(880, 776)

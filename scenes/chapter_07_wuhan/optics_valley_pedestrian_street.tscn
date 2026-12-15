@@ -1,4 +1,6 @@
-[gd_scene load_steps=100 format=3]
+[gd_scene load_steps=101 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="GreyboxBubble"]
 
 [sub_resource type="RectangleShape2D" id="Rect_0"]
 size = Vector2(2624, 96)
@@ -1784,6 +1786,14 @@ theme_override_font_sizes/font_size = 11
 text = "Street guide"
 mouse_filter = 2
 
+[node name="InteractionBubble" parent="NPCs/street_guide" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "blue"
+dialogue_id = "wuhan.optional.optics_valley_pedestrian_street.street_guide"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("optics_valley_pedestrian_street")
+metadata/draft_encounter_ids = PackedStringArray("wuhan.optional.optics_valley_pedestrian_street.street_guide")
+
 [node name="street_guide" type="Marker2D" parent="Objectives"]
 position = Vector2(304, 616)
 metadata/dialogue_id = "wuhan.optional.optics_valley_pedestrian_street.street_guide"
@@ -1808,6 +1818,14 @@ offset_top = -62.0
 theme_override_font_sizes/font_size = 11
 text = "Snack seller"
 mouse_filter = 2
+
+[node name="InteractionBubble" parent="NPCs/snack_seller" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "blue"
+dialogue_id = "wuhan.optional.optics_valley_pedestrian_street.snack_seller"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("optics_valley_pedestrian_street")
+metadata/draft_encounter_ids = PackedStringArray("wuhan.optional.optics_valley_pedestrian_street.snack_seller")
 
 [node name="snack_seller" type="Marker2D" parent="Objectives"]
 position = Vector2(816, 616)
@@ -1834,6 +1852,14 @@ theme_override_font_sizes/font_size = 11
 text = "Student shopper"
 mouse_filter = 2
 
+[node name="InteractionBubble" parent="NPCs/student_shopper" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "blue"
+dialogue_id = "wuhan.optional.optics_valley_pedestrian_street.student_shopper"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("optics_valley_pedestrian_street")
+metadata/draft_encounter_ids = PackedStringArray("wuhan.optional.optics_valley_pedestrian_street.student_shopper")
+
 [node name="student_shopper" type="Marker2D" parent="Objectives"]
 position = Vector2(1328, 616)
 metadata/dialogue_id = "wuhan.optional.optics_valley_pedestrian_street.student_shopper"
@@ -1858,6 +1884,14 @@ offset_top = -62.0
 theme_override_font_sizes/font_size = 11
 text = "Street musician"
 mouse_filter = 2
+
+[node name="InteractionBubble" parent="NPCs/street_musician" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "blue"
+dialogue_id = "wuhan.optional.optics_valley_pedestrian_street.street_musician"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("optics_valley_pedestrian_street")
+metadata/draft_encounter_ids = PackedStringArray("wuhan.optional.optics_valley_pedestrian_street.street_musician")
 
 [node name="street_musician" type="Marker2D" parent="Objectives"]
 position = Vector2(1872, 616)

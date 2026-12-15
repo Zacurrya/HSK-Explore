@@ -1,4 +1,6 @@
-[gd_scene load_steps=28 format=3]
+[gd_scene load_steps=29 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="GreyboxBubble"]
 
 [sub_resource type="RectangleShape2D" id="Rect_0"]
 size = Vector2(1280, 96)
@@ -564,6 +566,14 @@ theme_override_font_sizes/font_size = 11
 text = "Viewpoint visitor"
 mouse_filter = 2
 
+[node name="InteractionBubble" parent="NPCs/viewpoint_visitor" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "blue"
+dialogue_id = "wuhan.optional.optics_valley_skybridge.viewpoint_visitor"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("optics_valley_skybridge")
+metadata/draft_encounter_ids = PackedStringArray("wuhan.optional.optics_valley_skybridge.viewpoint_visitor")
+
 [node name="viewpoint_visitor" type="Marker2D" parent="Objectives"]
 position = Vector2(656, 392)
 metadata/dialogue_id = "wuhan.optional.optics_valley_skybridge.viewpoint_visitor"
@@ -588,6 +598,14 @@ offset_top = -62.0
 theme_override_font_sizes/font_size = 11
 text = "Bridge photographer"
 mouse_filter = 2
+
+[node name="InteractionBubble" parent="NPCs/bridge_photographer" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "blue"
+dialogue_id = "wuhan.optional.optics_valley_skybridge.bridge_photographer"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("optics_valley_skybridge")
+metadata/draft_encounter_ids = PackedStringArray("wuhan.optional.optics_valley_skybridge.bridge_photographer")
 
 [node name="bridge_photographer" type="Marker2D" parent="Objectives"]
 position = Vector2(976, 584)

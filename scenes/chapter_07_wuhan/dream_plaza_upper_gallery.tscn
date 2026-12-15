@@ -1,4 +1,6 @@
-[gd_scene load_steps=39 format=3]
+[gd_scene load_steps=40 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="GreyboxBubble"]
 
 [sub_resource type="RectangleShape2D" id="Rect_0"]
 size = Vector2(1728, 96)
@@ -813,6 +815,14 @@ theme_override_font_sizes/font_size = 11
 text = "Bookshop assistant"
 mouse_filter = 2
 
+[node name="InteractionBubble" parent="NPCs/bookshop_assistant" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "blue"
+dialogue_id = "wuhan.optional.dream_plaza_upper_gallery.bookshop_assistant"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("dream_plaza_upper_gallery")
+metadata/draft_encounter_ids = PackedStringArray("wuhan.optional.dream_plaza_upper_gallery.bookshop_assistant")
+
 [node name="bookshop_assistant" type="Marker2D" parent="Objectives"]
 position = Vector2(400, 232)
 metadata/dialogue_id = "wuhan.optional.dream_plaza_upper_gallery.bookshop_assistant"
@@ -838,6 +848,14 @@ theme_override_font_sizes/font_size = 11
 text = "Electronics assistant"
 mouse_filter = 2
 
+[node name="InteractionBubble" parent="NPCs/electronics_assistant" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "blue"
+dialogue_id = "wuhan.optional.dream_plaza_upper_gallery.electronics_assistant"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("dream_plaza_upper_gallery")
+metadata/draft_encounter_ids = PackedStringArray("wuhan.optional.dream_plaza_upper_gallery.electronics_assistant")
+
 [node name="electronics_assistant" type="Marker2D" parent="Objectives"]
 position = Vector2(1328, 520)
 metadata/dialogue_id = "wuhan.optional.dream_plaza_upper_gallery.electronics_assistant"
@@ -862,6 +880,14 @@ offset_top = -62.0
 theme_override_font_sizes/font_size = 11
 text = "Cinema visitor"
 mouse_filter = 2
+
+[node name="InteractionBubble" parent="NPCs/cinema_visitor" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "blue"
+dialogue_id = "wuhan.optional.dream_plaza_upper_gallery.cinema_visitor"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("dream_plaza_upper_gallery")
+metadata/draft_encounter_ids = PackedStringArray("wuhan.optional.dream_plaza_upper_gallery.cinema_visitor")
 
 [node name="cinema_visitor" type="Marker2D" parent="Objectives"]
 position = Vector2(1552, 808)

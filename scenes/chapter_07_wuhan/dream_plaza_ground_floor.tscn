@@ -1,4 +1,6 @@
-[gd_scene load_steps=43 format=3]
+[gd_scene load_steps=44 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="GreyboxBubble"]
 
 [sub_resource type="RectangleShape2D" id="Rect_0"]
 size = Vector2(1728, 64)
@@ -925,6 +927,14 @@ theme_override_font_sizes/font_size = 11
 text = "Directory attendant"
 mouse_filter = 2
 
+[node name="InteractionBubble" parent="NPCs/directory_attendant" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "blue"
+dialogue_id = "wuhan.optional.dream_plaza_ground_floor.directory_attendant"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("dream_plaza_ground_floor")
+metadata/draft_encounter_ids = PackedStringArray("wuhan.optional.dream_plaza_ground_floor.directory_attendant")
+
 [node name="directory_attendant" type="Marker2D" parent="Objectives"]
 position = Vector2(848, 552)
 metadata/dialogue_id = "wuhan.optional.dream_plaza_ground_floor.directory_attendant"
@@ -949,6 +959,14 @@ offset_top = -62.0
 theme_override_font_sizes/font_size = 11
 text = "Clothing assistant"
 mouse_filter = 2
+
+[node name="InteractionBubble" parent="NPCs/clothing_assistant" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "blue"
+dialogue_id = "wuhan.optional.dream_plaza_ground_floor.clothing_assistant"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("dream_plaza_ground_floor")
+metadata/draft_encounter_ids = PackedStringArray("wuhan.optional.dream_plaza_ground_floor.clothing_assistant")
 
 [node name="clothing_assistant" type="Marker2D" parent="Objectives"]
 position = Vector2(432, 520)
@@ -975,6 +993,14 @@ theme_override_font_sizes/font_size = 11
 text = "Cashier"
 mouse_filter = 2
 
+[node name="InteractionBubble" parent="NPCs/cashier" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "blue"
+dialogue_id = "wuhan.optional.dream_plaza_ground_floor.cashier"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("dream_plaza_ground_floor")
+metadata/draft_encounter_ids = PackedStringArray("wuhan.optional.dream_plaza_ground_floor.cashier")
+
 [node name="cashier" type="Marker2D" parent="Objectives"]
 position = Vector2(1296, 648)
 metadata/dialogue_id = "wuhan.optional.dream_plaza_ground_floor.cashier"
@@ -999,6 +1025,14 @@ offset_top = -62.0
 theme_override_font_sizes/font_size = 11
 text = "Mall visitor"
 mouse_filter = 2
+
+[node name="InteractionBubble" parent="NPCs/mall_visitor" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "blue"
+dialogue_id = "wuhan.optional.dream_plaza_ground_floor.mall_visitor"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("dream_plaza_ground_floor")
+metadata/draft_encounter_ids = PackedStringArray("wuhan.optional.dream_plaza_ground_floor.mall_visitor")
 
 [node name="mall_visitor" type="Marker2D" parent="Objectives"]
 position = Vector2(1296, 296)

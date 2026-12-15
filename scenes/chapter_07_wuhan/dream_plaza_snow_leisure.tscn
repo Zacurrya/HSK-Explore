@@ -1,4 +1,6 @@
-[gd_scene load_steps=34 format=3]
+[gd_scene load_steps=35 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="GreyboxBubble"]
 
 [sub_resource type="RectangleShape2D" id="Rect_0"]
 size = Vector2(1344, 64)
@@ -682,6 +684,14 @@ theme_override_font_sizes/font_size = 11
 text = "Snow park visitor"
 mouse_filter = 2
 
+[node name="InteractionBubble" parent="NPCs/snow_visitor" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "blue"
+dialogue_id = "wuhan.optional.dream_plaza_snow_leisure.snow_visitor"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("dream_plaza_snow_leisure")
+metadata/draft_encounter_ids = PackedStringArray("wuhan.optional.dream_plaza_snow_leisure.snow_visitor")
+
 [node name="snow_visitor" type="Marker2D" parent="Objectives"]
 position = Vector2(176, 360)
 metadata/dialogue_id = "wuhan.optional.dream_plaza_snow_leisure.snow_visitor"
@@ -706,6 +716,14 @@ offset_top = -62.0
 theme_override_font_sizes/font_size = 11
 text = "Snow park attendant"
 mouse_filter = 2
+
+[node name="InteractionBubble" parent="NPCs/snow_attendant" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "blue"
+dialogue_id = "wuhan.optional.dream_plaza_snow_leisure.snow_attendant"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("dream_plaza_snow_leisure")
+metadata/draft_encounter_ids = PackedStringArray("wuhan.optional.dream_plaza_snow_leisure.snow_attendant")
 
 [node name="snow_attendant" type="Marker2D" parent="Objectives"]
 position = Vector2(1072, 232)

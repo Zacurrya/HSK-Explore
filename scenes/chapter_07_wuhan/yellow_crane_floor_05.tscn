@@ -1,4 +1,6 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="GreyboxBubble"]
 
 [sub_resource type="RectangleShape2D" id="Rect_0"]
 size = Vector2(768, 64)
@@ -383,6 +385,14 @@ offset_top = -62.0
 theme_override_font_sizes/font_size = 11
 text = "White Gold Teacher"
 mouse_filter = 2
+
+[node name="InteractionBubble" parent="NPCs/white_gold_teacher" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "orange"
+dialogue_id = "wuhan.story.white_gold_teacher.19"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("yellow_crane_floor_05")
+metadata/draft_encounter_ids = PackedStringArray("wuhan.story.white_gold_teacher.19")
 
 [node name="white_gold_teacher" type="Marker2D" parent="Objectives"]
 position = Vector2(144, 200)
