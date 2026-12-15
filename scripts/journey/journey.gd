@@ -706,7 +706,7 @@ func _near() -> bool:
 	if not checkpoint.boss.is_empty() and art.feet.distance_to(Vector2(checkpoint.boss.at[0],checkpoint.boss.at[1]))<45:
 		return true
 	if chapter.active:
-		return chapter.near_exit()!="" or art.feet.distance_to(Vector2(current.x,current.y))<42
+		return chapter.near_exit()!="" or (chapter.story_target_available() and art.feet.distance_to(Vector2(current.x,current.y))<42)
 	if current.get("source","") in ["S12-night-corridor","S12-night-home-room"]:
 		return art.feet.distance_to(Vector2(30,240))<35 or art.feet.distance_to(Vector2(1032,218))<35
 	if current.get("source","") in ["S12-night-lobby","S12-night-home-lift"]:
