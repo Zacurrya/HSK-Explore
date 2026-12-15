@@ -30,11 +30,13 @@ var book := preload("res://scripts/journey/word_book.gd").new()
 var pages: Array = book.route.captain
 var basics: Array = book.route.basics.duplicate(true)
 var tone_solved := false
+var tone_responses: Dictionary = {}
 var tone_choices: Array = book.route.tone_choices
 var tone_examples: Dictionary = book.route.tone_examples
 
 func _ready() -> void:
 	var questions: Array = book.route.tone_questions.duplicate(true)
+	# Four main tones, exactly one recognition question per tone. Neutral is exposure only.
 	questions.shuffle()
 	for i in questions.size():
 		basics.append(["TONE RECALL",questions[i][0],book.route.tone_recall_prompt % [i+1,questions.size()],questions[i][1],questions[i][2]])
@@ -322,11 +324,15 @@ func _tone_examples(contour: String, examples: Array) -> Control:
 					other.stop()
 		)
 		group.add_child(listen)
+	# Model the sound first, with no answer or memorisation required.
+	if not players.is_empty() and players[0].stream != null:
+		content.ready.connect(players[0].play,CONNECT_ONE_SHOT)
 	return content
 
 
 func _tone_recall(step: Array) -> Control:
-	tone_solved = false
+	var question_id := guide
+	tone_solved = tone_responses.has(question_id)
 	var content := VBoxContainer.new()
 	content.add_theme_constant_override("separation",5)
 	var player := AudioStreamPlayer.new()
@@ -364,24 +370,29 @@ func _tone_recall(step: Array) -> Control:
 		option.pressed.connect(func():
 			if tone_solved:
 				return
-			if i == int(step[4]):
-				tone_solved = true
-				feedback.text = "Correct! %s · %s" % [step[3],step[1]]
-				next_button.disabled = false
-				for child in choices.get_children():
-					child.disabled = true
-				next_button.grab_focus()
-			else:
-				feedback.text = "Not quite. Listen again and try another tone."
-				player.play()
+			var correct := i == int(step[4])
+			tone_responses[question_id] = correct
+			tone_solved = true
+			var template: String = book.route.tone_correct_feedback if correct else book.route.tone_reminder_feedback
+			feedback.text = template % [tone_choices[int(step[4])],step[1]]
+			next_button.disabled = false
+			for child in choices.get_children():
+				child.disabled = true
+			next_button.grab_focus()
 			_position_card.call_deferred()
 		)
 	content.add_child(feedback)
-	if player.stream != null:
-		content.ready.connect(player.play,CONNECT_ONE_SHOT)
-	else:
+	if player.stream == null:
 		tone_solved = true
-		feedback.text = "Audio unavailable. Continue to the next question."
+		feedback.text = book.route.tone_audio_unavailable
+	elif tone_solved:
+		var correct: bool = tone_responses[question_id]
+		var template: String = book.route.tone_correct_feedback if correct else book.route.tone_reminder_feedback
+		feedback.text = template % [tone_choices[int(step[4])],step[1]]
+	else:
+		content.ready.connect(player.play,CONNECT_ONE_SHOT)
+	if tone_solved:
 		for child in choices.get_children():
 			child.disabled = true
+	listen.disabled = player.stream == null
 	return content
