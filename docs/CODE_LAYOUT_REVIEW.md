@@ -11,6 +11,8 @@
 
 - Removed the ten obsolete root-level location copies and the parallel Suzhou station scene after checking their paths and scene UIDs against the surviving project resources. The active chapter scenes remain authoritative; older manual variants are recoverable in Git history.
 
+- Removed the disconnected prototype LearningRoom scene and script, plus the unused service NPC factory, interaction router, scene, dialogue and bubble scripts and their UID sidecars. Current Journey learning cards and NPC interactions remain intact. Checked path and script UID references before deletion. Retained intentional developer entry scenes, editor tools, curriculum reference artwork and dynamically loaded assets.
+
 ## Remaining migration priorities
 
 | Area | Finding | Next step |
