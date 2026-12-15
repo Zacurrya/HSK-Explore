@@ -2,6 +2,7 @@
 extends EditorScript
 ## Explicit editor-only rebuild of the Yu Garden expansion. Saved scene is authoritative.
 ## Run this on demand after editing tools/recipes/yu_garden.json; never runs in gameplay.
+## The recipe includes all 70 x 26 cells, including the original koi courtyard.
 const RECIPE := "res://tools/recipes/yu_garden.json"
 const OUTPUT := "res://scenes/chapter_02_shanghai/parts/yu_garden_expansion.tscn"
 const TILES := preload("res://assets/tilesets/yu_garden.tres")
@@ -29,7 +30,8 @@ func _run() -> void:
 		var layer := TileMapLayer.new()
 		layer.tile_set = TILES
 		for cell in recipe.layers[id]:
-			layer.set_cell(Vector2i(int(cell[0]),int(cell[1])),0,Vector2i(int(cell[2]),int(cell[3])))
+			var source_id := int(cell[4]) if cell.size() > 4 else 0
+			layer.set_cell(Vector2i(int(cell[0]),int(cell[1])),source_id,Vector2i(int(cell[2]),int(cell[3])))
 		attach(root,environment,layer,id)
 	for item in recipe.props:
 		var sprite := TextureRect.new()

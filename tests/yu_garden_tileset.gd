@@ -18,5 +18,20 @@ func _initialize() -> void:
 	var pixels := source.texture.get_image()
 	assert(pixels.get_pixel(0,0).a == 1.0)
 	assert(pixels.get_pixel(17*32+16,16).a == 0.0)
-	print("Yu Garden atlas grid and compatibility passed")
+	var garden := (load("res://scenes/chapter_02_shanghai/parts/yu_garden_expansion.tscn") as PackedScene).instantiate()
+	var ground := garden.get_node("Environment/Ground") as TileMapLayer
+	assert(ground.get_used_cells().size() == 70 * 26)
+	for layer in garden.get_node("Environment").get_children():
+		if layer is TileMapLayer:
+			for cell in layer.get_used_cells():
+				assert(layer.get_cell_source_id(cell) == 1)
+	var water := garden.get_node("Environment/Water") as TileMapLayer
+	assert(water.get_cell_source_id(Vector2i(30, 12)) == 1)
+	assert(water.get_cell_source_id(Vector2i(30, 14)) == -1)
+	assert(ground.get_cell_source_id(Vector2i(30, 14)) == 1)
+	assert(garden.has_node("NPCs/GARDEN_ROCKERY/InteractionBubble"))
+	assert(garden.has_node("NPCs/GARDEN_JADE/InteractionBubble"))
+	assert(garden.has_node("NPCs/GARDEN_PAVILION/InteractionBubble"))
+	garden.free()
+	print("Yu Garden atlas, native layers and compatibility passed")
 	quit()
