@@ -24,9 +24,17 @@ var object_word := ""
 
 func prepare(host) -> void:
 	game = host
-	boss = bosses.get(game.current.source,{})
+	boss = bosses.get(game.current.source,{}).duplicate(true)
 	if game.book.file.get_value("bosses",game.current.source,false):
 		boss = {}
+	if not boss.is_empty():
+		var actor = game.art.locations.dialogue_node("boss."+game.current.source)
+		if actor != null:
+			var at: Vector2 = game.art.locations.dialogue_position(actor)
+			boss.at = [at.x,at.y]
+			boss.source = game.current.source
+			boss.native_actor = true
+			game.art.locations.set_actor_sheet(actor,preload("res://scripts/characters/traveller.gd").sheet(3,boss.look),42)
 	game.art.boss = boss
 
 func nearby_object() -> void:

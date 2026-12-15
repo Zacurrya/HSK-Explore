@@ -74,8 +74,7 @@ func hall(a) -> void:
 		return
 	for bay in range(maxi(0,left/512),mini(7,(left+639)/512+1)):
 		a.layout_chunk("hongqiao_bay_"+str(bay),bay_layout.bind(a,bay))
-	for person in passengers:
-		a.person(int(person[2]),0,person[0],person[1],38)
+	# Required passengers are native NPC nodes.
 	for guest in visitors:
 		var at := Vector2(guest.x,guest.y)
 		if guest.has("stand"):

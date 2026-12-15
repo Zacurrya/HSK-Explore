@@ -77,6 +77,7 @@ func sync_camera(art) -> void:
 	visible = is_instance_valid(current) and not (art.ticket_view or (art.descending and art.room!="day_balcony") or art.desk or art.taxi_ride or art.ride>=0)
 	if not visible:
 		return
+	sync_story_actors(art)
 	var origin := float(current.get_meta("world_origin_x",0))
 	var horizontal: bool = current.get_meta("scroll_x",true)
 	position = Vector2(origin-art.scroll() if horizontal else 0.0,-art.vertical_scroll())
@@ -313,3 +314,39 @@ func crowd_route(actor: Node2D) -> PackedVector2Array:
 	for point in actor.get_meta("route",PackedVector2Array()):
 		result.append(point+Vector2(origin,0))
 	return result
+
+func set_actor_sheet(actor: Node2D, sheet: Texture2D, width: float, face: int = 0, frame: int = 0) -> void:
+	var sprite := actor.get_node_or_null("Sprite") as Sprite2D
+	if sprite == null or sheet == null:
+		return
+	sprite.texture = sheet
+	sprite.scale = Vector2.ONE*(width/64.0)
+	sprite.position.y = -width*.75
+	sprite.region_rect = Rect2(face*64,frame*96,64,96)
+
+func sync_story_actors(art) -> void:
+	if not is_instance_valid(current):
+		return
+	var group := current.get_node_or_null("NPCs")
+	if group == null:
+		return
+	for actor in group.get_children():
+		if not actor is Node2D:
+			continue
+		if actor.has_meta("story_local"):
+			var index: int = actor.get_meta("skin_index")
+			if index<art.traffic.skins.size():
+				var width: float = 40.0*art.street_scale(art.day.local_at.y) if art.room=="day_street" else 40.0
+				var origin := float(current.get_meta("world_origin_x",0))
+				actor.global_position = current.to_global(art.day.local_at-Vector2(origin,0))
+				set_actor_sheet(actor,art.traffic.skins[index],width,1,int((art.elapsed-art.day.started)*10)%4 if art.day.approaching else 0)
+		elif actor.has_meta("immigration_guest"):
+			var index: int = actor.get_meta("immigration_guest")
+			if index<art.traffic.immigration_guests.size():
+				set_actor_sheet(actor,art.traffic.immigration_guests[index],34,2)
+		elif actor.has_meta("animated_attendant"):
+			actor.visible = art.room=="S02"
+			var origin := float(current.get_meta("world_origin_x",0))
+			actor.global_position = current.to_global(art.attendant_feet-Vector2(origin,0))
+		elif actor.has_meta("boss_actor"):
+			actor.visible = not art.boss.is_empty() and String(actor.get_meta("dialogue_id"))=="boss."+String(art.boss.get("source",""))

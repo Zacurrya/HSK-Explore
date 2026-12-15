@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://b12ov4anmshm3"]
 
+[ext_resource type="Texture2D" path="res://assets/art/characters/pudong_people.png" id="StoryPreviewSheet"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/pudong_people.png" id="CrowdPreviewSheet"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/pudong_people.png" id="NPCPreviewSheet"]
 [ext_resource type="Texture2D" uid="uid://b083ibckd8vi3" path="res://assets/art/props/station_counters.png" id="4_xi3bl"]
@@ -5276,5 +5277,61 @@ texture_filter = 1
 position = Vector2(0, -27)
 scale = Vector2(0.28125, 0.28125)
 texture = ExtResource("CrowdPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 576, 128, 192)
+
+[node name="GatePair" type="Node2D" parent="NPCs"]
+position = Vector2(663, 217)
+metadata/dialogue_id = "shanghai.story.gate_pair"
+[node name="Sprite" type="Sprite2D" parent="NPCs/GatePair"]
+texture_filter = 1
+position = Vector2(0, -28.5)
+scale = Vector2(0.296875, 0.296875)
+texture = ExtResource("StoryPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 192, 128, 192)
+
+[node name="GateFour" type="Node2D" parent="NPCs"]
+position = Vector2(1190, 215)
+metadata/dialogue_id = "shanghai.story.gate_four"
+[node name="Sprite" type="Sprite2D" parent="NPCs/GateFour"]
+texture_filter = 1
+position = Vector2(0, -28.5)
+scale = Vector2(0.296875, 0.296875)
+texture = ExtResource("StoryPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 384, 128, 192)
+
+[node name="GateCompanion" type="Node2D" parent="NPCs"]
+position = Vector2(1231, 215)
+metadata/dialogue_id = "shanghai.story.gate_companion"
+[node name="Sprite" type="Sprite2D" parent="NPCs/GateCompanion"]
+texture_filter = 1
+position = Vector2(0, -28.5)
+scale = Vector2(0.296875, 0.296875)
+texture = ExtResource("StoryPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 192, 128, 192)
+
+[node name="RailVisitor" type="Node2D" parent="NPCs"]
+position = Vector2(2240, 212)
+metadata/dialogue_id = "shanghai.story.rail_visitor"
+[node name="Sprite" type="Sprite2D" parent="NPCs/RailVisitor"]
+texture_filter = 1
+position = Vector2(0, -28.5)
+scale = Vector2(0.296875, 0.296875)
+texture = ExtResource("StoryPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 192)
+
+[node name="ConductorLu" type="Node2D" parent="NPCs"]
+position = Vector2(2920, 213)
+metadata/dialogue_id = "boss.J-boarding"
+metadata/boss_actor = true
+[node name="Sprite" type="Sprite2D" parent="NPCs/ConductorLu"]
+texture_filter = 1
+position = Vector2(0, -31.5)
+scale = Vector2(0.328125, 0.328125)
+texture = ExtResource("StoryPreviewSheet")
 region_enabled = true
 region_rect = Rect2(0, 576, 128, 192)

@@ -417,6 +417,10 @@ func _hud() -> void:
 	history.pages.clear()
 	walking = true
 	art.traffic.populate("terminal" if art.room=="S02-water" else art.room,art.locations)
+	if art.room=="S02" and not art.attendant_walking:
+		var attendant = art.locations.dialogue_node("arrival.story.attendant")
+		if attendant != null:
+			art.attendant_feet = art.locations.dialogue_position(attendant)
 	music.volume_db = walking_music_db
 	art.marker = 0 if current.source=="S02" else current.x
 	if current.source in ["S05","S06","S06-exit"]:

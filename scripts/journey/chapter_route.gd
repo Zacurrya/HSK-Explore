@@ -51,13 +51,19 @@ func enter(id: String, restoring := false) -> void:
 		gate.x = point.x
 		gate.y = point.y
 	a.mounted_bike = 0 if a.room=="day_cycle" else -1
-	a.day.npc = data.get("npc",[])
+	a.day.npc = []
+	var story_actor = a.locations.dialogue_node("shanghai.story."+id)
+	if story_actor != null:
+		var at: Vector2 = a.locations.dialogue_position(story_actor)
+		a.day.npc = [at.x,at.y,0]
 	if a.room=="day_rail":
-		a.hongqiao.passengers = [stops.gate_pair.npc, stops.gate_four.npc, [1231,215,1], stops.rail_visitor.npc]
+		a.hongqiao.passengers = []
 	a.day.walking = false
 	a.day.direction = 1
 	if data.has("stopper"):
-		a.day.local_at = Vector2(data.stopper+148,244)
+		var local_actor = a.locations.dialogue_node("shanghai.story.mrs_chen" if a.room=="day_street" else "shanghai.story.mr_wu")
+		if local_actor != null:
+			a.day.local_at = a.locations.dialogue_position(local_actor)
 	a.day.started = a.elapsed
 	a.day.pose = ""
 	a.day.expression = 0

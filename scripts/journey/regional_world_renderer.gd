@@ -66,15 +66,7 @@ func draw(a) -> void:
 	for gate in exits:
 		var caption: String = {"suzhou_market":"MARKET","suzhou_garden":"GARDEN","suzhou_pond":"POND","together":"CANAL"}.get(gate.to,"")
 		a._sign(clampi(int(gate.x)-27,6,581),int(gate.y)-38,caption,9)
-	if not npc.is_empty() and a.room!="day_rail":
-		a.person(int(npc[2]),0,npc[0],npc[1],38)
-	if stage in ["street","pond","entry","koi"]:
-		var at := local_at.round()
-		var frame := int(time*10)%4 if approaching else 0
-		var size := Vector2(40,60)
-		if a.room=="day_street":
-			size = (size*a.street_scale(at.y)).round()
-		a._piece(Rect2(at-Vector2(size.x/2,size.y),size),Rect2(64,frame*96,64,96),a.traffic.skins[4 if stage in ["street","entry"] else 6])
+	# Named story actors are scene nodes, animated by LocationHost.
 
 func terminal(a) -> void:
 	a.layout_chunk(a.room,terminal_layout.bind(a,a.room))

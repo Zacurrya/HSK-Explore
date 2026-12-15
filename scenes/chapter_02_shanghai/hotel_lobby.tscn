@@ -1,5 +1,6 @@
-[gd_scene load_steps=43 format=3]
+[gd_scene load_steps=44 format=3]
 
+[ext_resource type="Texture2D" path="res://assets/art/characters/pudong_people.png" id="StoryPreviewSheet"]
 [ext_resource type="Font" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
 [ext_resource type="Texture2D" path="res://assets/art/props/river_hotel.png" id="R2"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/pudong_people.png" id="R3"]
@@ -614,3 +615,15 @@ position = Vector2(320, 215)
 
 [node name="door" type="Marker2D" parent="Objectives"]
 position = Vector2(320, 304)
+
+[node name="ManagerQiao" type="Node2D" parent="NPCs"]
+position = Vector2(365, 285)
+metadata/dialogue_id = "boss.J-door"
+metadata/boss_actor = true
+[node name="Sprite" type="Sprite2D" parent="NPCs/ManagerQiao"]
+texture_filter = 1
+position = Vector2(0, -31.5)
+scale = Vector2(0.328125, 0.328125)
+texture = ExtResource("StoryPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 576, 128, 192)

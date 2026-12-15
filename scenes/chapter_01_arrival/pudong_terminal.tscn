@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://buwoq510scrr6"]
 
+[ext_resource type="Texture2D" path="res://assets/art/characters/pudong_people.png" id="StoryPreviewSheet"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/pudong_people.png" id="CrowdPreviewSheet"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/pudong_people.png" id="NPCPreviewSheet"]
 [ext_resource type="PackedScene" path="res://scenes/chapter_01_arrival/parts/pudong_gate.tscn" id="R2"]
@@ -254,3 +255,27 @@ scale = Vector2(0.28125, 0.28125)
 texture = ExtResource("CrowdPreviewSheet")
 region_enabled = true
 region_rect = Rect2(0, 576, 128, 192)
+
+[node name="OfficerXu" type="Node2D" parent="NPCs"]
+position = Vector2(4432, 204)
+metadata/dialogue_id = "boss.S08"
+metadata/boss_actor = true
+[node name="Sprite" type="Sprite2D" parent="NPCs/OfficerXu"]
+texture_filter = 1
+position = Vector2(0, -31.5)
+scale = Vector2(0.328125, 0.328125)
+texture = ExtResource("StoryPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 576, 128, 192)
+
+[node name="ArrivalAttendant" type="Node2D" parent="NPCs"]
+position = Vector2(476, 173)
+metadata/dialogue_id = "arrival.story.attendant"
+metadata/animated_attendant = true
+[node name="Sprite" type="Sprite2D" parent="NPCs/ArrivalAttendant"]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("StoryPreviewSheet")
+region_enabled = true
+region_rect = Rect2(128, 576, 128, 192)

@@ -278,7 +278,7 @@ func _draw() -> void:
 		for i in bike_positions.size():
 			if i!=mounted_bike:
 				_draw_bike(bike_positions[i],i,3)
-	if not boss.is_empty():
+	if not boss.is_empty() and not boss.get("native_actor",false):
 		if not boss_skins.has(boss.name):
 			boss_skins[boss.name] = Traveller.sheet(3,boss.look)
 		var at := Vector2(boss.at[0],boss.at[1])
@@ -453,7 +453,7 @@ func _gate_attendant() -> void:
 func _terminal(section: String) -> void:
 	if native_has("native_terminal_strip"):
 		if section=="S02":
-			_gate_attendant()
+			pass # Attendant node is authored in Pudong terminal.
 		elif section=="S05":
 			_baggage_hall()
 		return
@@ -726,16 +726,7 @@ func _guest_room() -> void:
 
 func _immigration() -> void:
 	layout_chunk("immigration",_immigration_layout)
-	for j in 8:
-		for i in 3:
-			if j==7 and i==2:
-				continue
-			var at := Vector2(389+i*69+((j*7+i*5)%11)-5,222+j*40+((i*7+j*3)%10))
-			var outfit := traffic.immigration_guests[j*3+i]
-			if (j*3+i)%4==1:
-				prop(19,at.x+17,at.y-1)
-			paint_rect(Rect2(at.x-12,at.y-3,24,5),Color("#49284466"))
-			_piece(Rect2(at.x-17,at.y-51,34,51),Rect2(128,0,64,96),outfit)
+	# Stationary queue guests are authored scene sprites.
 	for i in 2:
 		var progress := clampf(traffic.queue_progress-i,0,1)
 		if progress>=1:
