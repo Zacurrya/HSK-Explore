@@ -782,3 +782,90 @@ theme_override_colors/font_color = Color(0.7882, 0.8157, 0.8235, 1)
 theme_override_font_sizes/font_size = 12
 text = "Central tables"
 mouse_filter = 2
+
+[node name="ambient_01" type="Node2D" parent="NPCs"]
+position = Vector2(336, 224)
+metadata/dialogue_id = "huangshan.fact.huangshan_shelter.ambient_01"
+metadata/dialogue_ids = PackedStringArray()
+metadata/locations = PackedStringArray("Fog shelter and courtyard")
+
+[node name="Body" type="Polygon2D" parent="NPCs/ambient_01"]
+polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
+color = Color(0.4431, 0.6078, 0.6980, 1)
+
+[node name="Head" type="Polygon2D" parent="NPCs/ambient_01"]
+polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
+color = Color(0.9137, 0.8000, 0.6667, 1)
+
+[node name="Name" type="Label" parent="NPCs/ambient_01"]
+offset_left = -45.0
+offset_top = -62.0
+theme_override_font_sizes/font_size = 11
+text = "Rainy-Day Visitor"
+mouse_filter = 2
+
+[node name="InteractionBubble" parent="NPCs/ambient_01" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "white"
+dialogue_id = "huangshan.fact.huangshan_shelter.ambient_01"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("huangshan_shelter")
+metadata/draft_encounter_ids = PackedStringArray()
+
+[node name="ambient_02" type="Node2D" parent="NPCs"]
+position = Vector2(560, 592)
+metadata/dialogue_id = "huangshan.fact.huangshan_shelter.ambient_02"
+metadata/dialogue_ids = PackedStringArray()
+metadata/locations = PackedStringArray("Fog shelter and courtyard")
+
+[node name="Body" type="Polygon2D" parent="NPCs/ambient_02"]
+polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
+color = Color(0.5490, 0.6667, 0.5176, 1)
+
+[node name="Head" type="Polygon2D" parent="NPCs/ambient_02"]
+polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
+color = Color(0.9137, 0.8000, 0.6667, 1)
+
+[node name="Name" type="Label" parent="NPCs/ambient_02"]
+offset_left = -45.0
+offset_top = -62.0
+theme_override_font_sizes/font_size = 11
+text = "Resting Hiker"
+mouse_filter = 2
+
+[node name="InteractionBubble" parent="NPCs/ambient_02" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "white"
+dialogue_id = "huangshan.fact.huangshan_shelter.ambient_02"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("huangshan_shelter")
+metadata/draft_encounter_ids = PackedStringArray()
+
+[node name="ambient_03" type="Node2D" parent="NPCs"]
+position = Vector2(816, 352)
+metadata/dialogue_id = "huangshan.fact.huangshan_shelter.ambient_03"
+metadata/dialogue_ids = PackedStringArray()
+metadata/locations = PackedStringArray("Fog shelter and courtyard")
+
+[node name="Body" type="Polygon2D" parent="NPCs/ambient_03"]
+polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
+color = Color(0.4706, 0.5843, 0.7412, 1)
+
+[node name="Head" type="Polygon2D" parent="NPCs/ambient_03"]
+polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
+color = Color(0.9137, 0.8000, 0.6667, 1)
+
+[node name="Name" type="Label" parent="NPCs/ambient_03"]
+offset_left = -45.0
+offset_top = -62.0
+theme_override_font_sizes/font_size = 11
+text = "Map Reader"
+mouse_filter = 2
+
+[node name="InteractionBubble" parent="NPCs/ambient_03" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "white"
+dialogue_id = "huangshan.fact.huangshan_shelter.ambient_03"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("huangshan_shelter")
+metadata/draft_encounter_ids = PackedStringArray()
