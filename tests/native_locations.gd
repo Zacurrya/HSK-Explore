@@ -95,7 +95,7 @@ func _test() -> void:
 	assert(host.point("Exits/station_rank_suzhou_station",Vector2.ZERO)==Vector2(216,218))
 	assert(host.current.has_node("Environment/StationEntrance"))
 	assert(host.current.has_node("Environment/OutdoorBench"))
-	for entry in [["day_yuyuan_bazaar","bazaar_find",960],["day_garden","garden_rockery",1920],["day_bund","bund_time",1920],["day_huangpu_ferry","ferry_cross",640],["day_lujiazui","lujiazui_tower",1280],["day_pearl_lobby","tower_ticket",640]]:
+	for entry in [["day_yuyuan_bazaar","bazaar_find",960],["day_garden","garden_rockery",2240],["day_bund","bund_time",1920],["day_huangpu_ferry","ferry_cross",640],["day_lujiazui","lujiazui_tower",1280],["day_pearl_lobby","tower_ticket",640]]:
 		host.select(entry[0])
 		assert(is_instance_valid(host.current),entry[0])
 		assert(host.authored_world_size().x==entry[2],entry[0])
@@ -106,7 +106,12 @@ func _test() -> void:
 		assert(host.dialogue_position(stage_bubble)==before+Vector2(12,0))
 	host.select("day_garden")
 	assert(host.authored_collisions().size()>=3)
-	assert(host.current.get_node("Environment/Expansion/Environment/GardenPaving") is TileMapLayer)
+	assert(host.current.get_node("Environment/Expansion/Environment/Ground") is TileMapLayer)
+	assert(host.current.get_node("Environment/Expansion/Environment/Architecture").get_used_cells().size()>100)
+	assert(host.current.get_node("Environment/Expansion/Environment/Ground").tile_set.resource_path=="res://assets/tilesets/yu_garden.tres")
+	assert(host.dialogue_node("shanghai.fact.garden_origin")!=null)
+	assert(host.nearby_fact(Vector2(704,310))!=null)
+	assert(host.point("Objectives/leave_garden",Vector2.ZERO)==Vector2(2180,720))
 	host.select("day_bund")
 	assert(host.current.get_node("Environment/Expansion/Environment/BundPaving") is TileMapLayer)
 	host.select("day_pearl_deck")
