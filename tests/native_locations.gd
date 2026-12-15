@@ -50,6 +50,9 @@ func _test() -> void:
 	host.select("day_suzhou_station")
 	assert(host.current.get_node("Environment/ConcourseFloor") is TileMapLayer)
 	assert(host.current.get_node("Environment/ConcourseFloor").get_used_cells().size()==40)
+	var bench := host.current.get_node("Environment/WaitingBench") as TextureRect
+	var plant := host.current.get_node("Environment/ConcoursePlant") as TextureRect
+	assert(not Rect2(bench.position,bench.size).intersects(Rect2(plant.position,plant.size)))
 	assert(host.point("Objectives/suzhou_station",Vector2.ZERO)==Vector2(557,217))
 	assert(host.point("Exits/suzhou_station_locker",Vector2.ZERO)==Vector2(158,219))
 	assert(host.point("SpawnPoints/suzhou_station_station_rank",Vector2.ZERO)==Vector2(557,263))
