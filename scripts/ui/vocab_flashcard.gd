@@ -1,6 +1,6 @@
 extends VBoxContainer
 const PixelUI := preload("res://scripts/ui/pixel_ui.gd")
-## Shared, one-word presentation for vocabulary introductions.
+## Shared, adaptive vocabulary presentation and active recall.
 const PEOPLE := preload("res://assets/art/characters/pudong_people.png")
 const Tiles := preload("res://scripts/chapter_01_arrival/terminal_tiles.gd")
 const CITY := preload("res://assets/art/backgrounds/shanghai_city.png")
@@ -57,12 +57,18 @@ const TERMINAL_ICONS := {"椅子":9,"咖啡":21,"水":10,"热":10,"冷":10,"包"
 
 var definition := Label.new()
 var pronunciation := AudioStreamPlayer.new()
+var answer_field: LineEdit
+var mode := "learn"
+var has_picture := false
 
-func _init(word: String, pinyin: String, meaning: String) -> void:
-	add_theme_constant_override("separation", 3)
-	if word == "名字" or PICTURES.has(word) or TERMINAL_ICONS.has(word):
+func _init(word: String, pinyin: String, meaning: String, recall_mode := "learn", show_picture := true, custom_picture: Texture2D = null) -> void:
+	mode = recall_mode
+	add_theme_constant_override("separation", 5)
+	if show_picture and (custom_picture != null or word == "名字" or PICTURES.has(word) or TERMINAL_ICONS.has(word)):
 		var region: Texture2D
-		if word == "名字":
+		if custom_picture != null:
+			region = custom_picture
+		elif word == "名字":
 			region = _name_badge()
 		elif TERMINAL_ICONS.has(word):
 			region = Tiles.icon(TERMINAL_ICONS[word])
@@ -82,12 +88,22 @@ func _init(word: String, pinyin: String, meaning: String) -> void:
 		image.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		image.custom_minimum_size.y = 68
 		add_child(image)
+		has_picture = true
 	var word_row := HBoxContainer.new()
 	word_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	word_row.add_theme_constant_override("separation",12)
 	add_child(word_row)
 	var ruby := preload("res://scripts/ui/pinyin_line.gd")
-	if pinyin.split(" ",false).size() == word.length() or ruby.SYLLABLES.has(word):
+	if mode == "pinyin":
+		# A bare Hanzi label is intentional here: the reading is the answer.
+		var characters := Label.new()
+		characters.text = word
+		characters.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		characters.add_theme_font_override("font",ruby.HANZI)
+		characters.add_theme_font_size_override("font_size",29)
+		characters.add_theme_color_override("font_color",Color("#ffd189"))
+		word_row.add_child(characters)
+	elif pinyin.split(" ",false).size() == word.length() or ruby.SYLLABLES.has(word):
 		word_row.add_child(ruby.new(word,pinyin,29,15))
 	else:
 		# Dictionary readings can be written as a single joined word.
@@ -113,8 +129,19 @@ func _init(word: String, pinyin: String, meaning: String) -> void:
 	definition.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	definition.add_theme_font_size_override("font_size",14)
 	definition.add_theme_color_override("font_color",Color("#9ce6d8"))
-	add_child(definition)
-	_add_pronunciation(word,word_row)
+	if mode != "english":
+		add_child(definition)
+	else:
+		definition.free()
+	if mode != "learn":
+		answer_field = LineEdit.new()
+		answer_field.placeholder_text = "Type English meaning" if mode == "english" else "Type pinyin"
+		answer_field.alignment = HORIZONTAL_ALIGNMENT_CENTER
+		answer_field.custom_minimum_size = Vector2(210,32)
+		answer_field.add_theme_font_size_override("font_size",14)
+		add_child(answer_field)
+	if mode != "pinyin":
+		_add_pronunciation(word,word_row)
 
 func _add_pronunciation(word: String, word_row: HBoxContainer) -> void:
 	var clip := preload("res://scripts/ui/pronunciation_library.gd").clip(word)
@@ -124,7 +151,8 @@ func _add_pronunciation(word: String, word_row: HBoxContainer) -> void:
 	pronunciation.volume_db = -1.0
 	add_child(pronunciation)
 	add_speaker(word_row,pronunciation)
-	ready.connect(pronunciation.play,CONNECT_ONE_SHOT)
+	if mode == "learn":
+		ready.connect(pronunciation.play,CONNECT_ONE_SHOT)
 
 static func add_speaker(row: HBoxContainer, player: AudioStreamPlayer) -> Button:
 	var speaker := audio_button(player)
@@ -151,10 +179,12 @@ static func audio_button(player: AudioStreamPlayer) -> Button:
 	return button
 
 func lesson_width() -> float:
+	if mode == "english":
+		return 288.0
 	var font := definition.get_theme_font("font")
 	var size := definition.get_theme_font_size("font_size")
 	var width := font.get_string_size(definition.text,HORIZONTAL_ALIGNMENT_LEFT,-1,size).x
-	return clampf(ceilf(width)+40,264,616)
+	return clampf(ceilf(width)+40,264 if has_picture else 224,480)
 
 
 static func _name_badge() -> Texture2D:
