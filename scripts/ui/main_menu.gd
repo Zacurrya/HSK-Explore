@@ -1,6 +1,6 @@
 extends Control
 ## Static menu layout is baked in main_menu.tscn. Only behaviour belongs here.
-const Journey := preload("res://scenes/journey/journey.tscn")
+const Journey := preload("res://scenes/shared/journey.tscn")
 var book := preload("res://scripts/journey/word_book.gd").new()
 var opening := false
 var voice_settings := ConfigFile.new()
@@ -103,7 +103,7 @@ func _start(resume: bool) -> void:
 		trip.resume = true
 		get_tree().change_scene_to_node(trip)
 	else:
-		get_tree().change_scene_to_file("res://scenes/intro/flight_intro.tscn")
+		get_tree().change_scene_to_file("res://scenes/chapter_01_arrival/flight_intro.tscn")
 
 
 func _voice_label() -> void:

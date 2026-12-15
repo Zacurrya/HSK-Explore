@@ -1,8 +1,8 @@
-extends "res://scripts/editor_support/layout_canvas.gd"
+extends "res://scripts/journey/layout_canvas.gd"
 
-const RainyArrival := preload("res://scripts/journey/rainy_arrival.gd")
+const RainyArrival := preload("res://scripts/chapter_01_arrival/rainy_arrival.gd")
 const PEOPLE := preload("res://assets/art/characters/pudong_people.png")
-const Tiles := preload("res://scripts/journey/terminal_tiles.gd")
+const Tiles := preload("res://scripts/chapter_01_arrival/terminal_tiles.gd")
 const WINDOW := preload("res://assets/art/backgrounds/pudong_window_night.png")
 const TRAIN := preload("res://assets/art/backgrounds/shanghai_maglev_night.png")
 const CITY := preload("res://assets/art/backgrounds/shanghai_city.png")
@@ -13,17 +13,17 @@ const PORTAL := preload("res://assets/art/props/terminal_portal.png")
 const SEAT := preload("res://assets/art/props/rail_seat.png")
 const RAIL_VIEW := preload("res://assets/art/backgrounds/rail_window.png")
 const GOLD := Color("#ffd37e")
-const LineTwo := preload("res://scripts/journey/line_two.gd")
+const LineTwo := preload("res://scripts/chapter_01_arrival/line_two.gd")
 var cab_time := 0.0
 var hotel_cab_start := -1.0
 var phone_ringing := false
 
-const DayArt := preload("res://scripts/suzhou/jiangnan_art.gd")
+const DayArt := preload("res://scripts/journey/jiangnan_art.gd")
 var reader := preload("res://scripts/journey/metro_gate.gd").new()
 var day := DayArt.new()
-var hongqiao := preload("res://scripts/journey/hongqiao.gd").new()
-var shop := preload("res://scripts/journey/shop_art.gd").new()
-const LocationHost := preload("res://scripts/world/location_host.gd")
+var hongqiao := preload("res://scripts/chapter_02_shanghai/hongqiao.gd").new()
+var shop := preload("res://scripts/chapter_02_shanghai/shop_art.gd").new()
+const LocationHost := preload("res://scripts/journey/location_host.gd")
 @onready var locations: LocationHost = get_node_or_null("Locations") as LocationHost
 var room := "":
 	set(value):
@@ -52,7 +52,7 @@ var traveller: Texture2D
 var step_time := 0.0
 const CARRIAGE_DOORS := [286,425,560]
 const ROOMS := ["S02","corridor","S02-water","S03","S05","customs","S07"]
-var traffic := preload("res://scripts/journey/arrival_traffic.gd").new()
+var traffic := preload("res://scripts/chapter_01_arrival/arrival_traffic.gd").new()
 var desk := false
 var cleared := false
 var ticket_view := false
@@ -143,7 +143,7 @@ var serving := false:
 var service_start := 0.0
 var waiter: Texture2D
 var cabin_sheets: Array[Texture2D] = []
-const Traveller := preload("res://scripts/player/traveller.gd")
+const Traveller := preload("res://scripts/characters/traveller.gd")
 var residential := false
 var story_npc := false
 
@@ -712,7 +712,7 @@ func _train() -> void:
 	paint_rect(Rect2(16,19,111,32),Color("#101630cf"))
 	paint_string(TEXT,Vector2(27,41),"%03d km/h" % int(300*smoothstep(0,4,ride)),HORIZONTAL_ALIGNMENT_LEFT,-1,17)
 
-var hotel := preload("res://scripts/journey/hotel_art.gd").new()
+var hotel := preload("res://scripts/chapter_02_shanghai/hotel_art.gd").new()
 var minibar_open := false
 
 func _lobby() -> void:

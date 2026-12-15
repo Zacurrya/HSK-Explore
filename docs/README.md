@@ -11,3 +11,32 @@ Design and process documents for HSK Explore. The two files that agents and cont
 | `main_menu_generation.md` | How to regenerate `scenes/ui/main_menu.tscn` from `tools/generate_main_menu.gd` |
 
 `assets/README.md` is the asset library index and lives with the assets it describes.
+
+## Project structure
+
+```text
+scenes/
+  chapter_01_arrival/    # Flight, arrival and Pudong; parts/ contains seamless subassemblies
+  chapter_02_shanghai/   # Hotel, Shanghai streets, metro and Hongqiao
+  chapter_03_suzhou/     # Express, station, canals, market and gardens
+  shared/                # Journey session, reusable NPC, compatibility layouts/
+  ui/                    # Main menu and learning interfaces
+  dev/                   # Debug entry scenes
+scripts/
+  chapter_01_arrival/    # Arrival-specific presentation and transit helpers
+  chapter_02_shanghai/   # Hotel, shops and Hongqiao
+  chapter_03_suzhou/     # Suzhou interactions, lessons and art
+  journey/               # Cross-chapter progression, renderer, location host and saves
+  characters/            # Player and reusable NPC behaviour
+  ui/                    # Menus, lesson widgets, audio and pronunciation
+assets/
+  art/                   # Shared source art, grouped by asset type
+  audio/                 # Music, effects, voice
+  tilesets/              # Native Godot TileSet resources
+  data/                  # Shared curriculum and routes, plus chapter subfolders
+tools/                   # Explicit editor generators and asset utilities
+  recipes/               # Editor-only generation inputs
+tests/                   # Regression and scene-loading tests
+```
+
+Keep stable gameplay IDs and reuse existing locations when revisiting them. Chapter ownership is a folder convention, not a transition rule. Open the chapter scene directly in the Local editor to change its layout; do not regenerate manually edited scenes. The shared compatibility layouts are not a second set of playable levels. Third-party `addons/` and original imported art/audio retain their paths.

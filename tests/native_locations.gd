@@ -1,13 +1,17 @@
 extends SceneTree
 ## Headless smoke test: all checked-in recipes resolve to actual PackedScene roots.
-const Host := preload("res://scripts/world/location_host.gd")
+const Host := preload("res://scripts/journey/location_host.gd")
 
 func _initialize() -> void:
 	call_deferred("_test")
 
 func _test() -> void:
-	var recipes: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/editor_location_recipes.json"))
-	recipes.merge(JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/editor_transit_location_recipes.json")))
+	var recipes: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tools/recipes/editor_location_recipes.json"))
+	recipes.merge(JSON.parse_string(FileAccess.get_file_as_string("res://tools/recipes/editor_transit_location_recipes.json")))
+	assert(Host.scene_path("pudong_terminal") == "res://scenes/chapter_01_arrival/pudong_terminal.tscn")
+	assert(Host.scene_path("pudong_gate") == "res://scenes/chapter_01_arrival/parts/pudong_gate.tscn")
+	assert(Host.scene_path("hotel_lobby") == "res://scenes/chapter_02_shanghai/hotel_lobby.tscn")
+	assert(Host.scene_path("day_pingjiang") == "res://scenes/chapter_03_suzhou/day_pingjiang.tscn")
 	var errors := 0
 	for key in recipes:
 		var path := Host.scene_path(key)

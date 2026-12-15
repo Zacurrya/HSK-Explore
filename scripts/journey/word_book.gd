@@ -33,7 +33,7 @@ func _init() -> void:
 		look[0] = clampi(look[0],0,4)
 		while look.size()<7:
 			look.append(0)
-		look[4] = clampi(look[4],0,preload("res://scripts/player/traveller.gd").SHIRTS.size()-1)
+		look[4] = clampi(look[4],0,preload("res://scripts/characters/traveller.gd").SHIRTS.size()-1)
 
 func save() -> void:
 	file.set_value("book","attempts",attempts)
