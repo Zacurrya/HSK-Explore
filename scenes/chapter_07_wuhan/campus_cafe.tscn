@@ -1,4 +1,6 @@
-[gd_scene load_steps=31 format=3]
+[gd_scene load_steps=32 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="GreyboxBubble"]
 
 [sub_resource type="RectangleShape2D" id="Rect_0"]
 size = Vector2(896, 96)
@@ -596,6 +598,14 @@ offset_top = -62.0
 theme_override_font_sizes/font_size = 11
 text = "Language Partner"
 mouse_filter = 2
+
+[node name="InteractionBubble" parent="NPCs/language_partner" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "orange"
+dialogue_id = "wuhan.story.language_partner.05"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("campus_cafe")
+metadata/draft_encounter_ids = PackedStringArray("wuhan.story.language_partner.05", "wuhan.story.language_partner.06")
 
 [node name="language_partner" type="Marker2D" parent="Objectives"]
 position = Vector2(112, 232)

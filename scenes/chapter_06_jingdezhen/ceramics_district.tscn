@@ -1,4 +1,6 @@
-[gd_scene load_steps=23 format=3]
+[gd_scene load_steps=24 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="GreyboxBubble"]
 
 [sub_resource type="RectangleShape2D" id="Rect_0"]
 size = Vector2(960, 64)
@@ -445,6 +447,14 @@ theme_override_font_sizes/font_size = 11
 text = "Customer On Phone"
 mouse_filter = 2
 
+[node name="InteractionBubble" parent="NPCs/customer_on_phone" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "orange"
+dialogue_id = "jingdezhen.story.customer_on_phone.11"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("ceramics_district")
+metadata/draft_encounter_ids = PackedStringArray("jingdezhen.story.customer_on_phone.11")
+
 [node name="customer_on_phone" type="Marker2D" parent="Objectives"]
 position = Vector2(144, 200)
 metadata/dialogue_id = "jingdezhen.story.customer_on_phone.11"
@@ -470,6 +480,14 @@ theme_override_font_sizes/font_size = 11
 text = "Delivery Driver"
 mouse_filter = 2
 
+[node name="InteractionBubble" parent="NPCs/delivery_driver" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "orange"
+dialogue_id = "jingdezhen.story.delivery_driver.12"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("ceramics_district")
+metadata/draft_encounter_ids = PackedStringArray("jingdezhen.story.delivery_driver.12")
+
 [node name="delivery_driver" type="Marker2D" parent="Objectives"]
 position = Vector2(816, 200)
 metadata/dialogue_id = "jingdezhen.story.delivery_driver.12"
@@ -494,6 +512,14 @@ offset_top = -62.0
 theme_override_font_sizes/font_size = 11
 text = "Showroom Customer"
 mouse_filter = 2
+
+[node name="InteractionBubble" parent="NPCs/showroom_customer" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "orange"
+dialogue_id = "jingdezhen.story.showroom_customer.13"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("ceramics_district")
+metadata/draft_encounter_ids = PackedStringArray("jingdezhen.story.showroom_customer.13")
 
 [node name="showroom_customer" type="Marker2D" parent="Objectives"]
 position = Vector2(176, 616)

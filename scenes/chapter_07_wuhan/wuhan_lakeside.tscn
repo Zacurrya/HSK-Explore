@@ -1,4 +1,6 @@
-[gd_scene load_steps=23 format=3]
+[gd_scene load_steps=24 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="GreyboxBubble"]
 
 [sub_resource type="RectangleShape2D" id="Rect_0"]
 size = Vector2(1088, 96)
@@ -445,6 +447,14 @@ theme_override_font_sizes/font_size = 11
 text = "Student Friend"
 mouse_filter = 2
 
+[node name="InteractionBubble" parent="NPCs/student_friend" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "orange"
+dialogue_id = "wuhan.story.student_friend.10"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("wuhan_lakeside")
+metadata/draft_encounter_ids = PackedStringArray("wuhan.story.student_friend.10", "wuhan.story.student_friend.11")
+
 [node name="student_friend" type="Marker2D" parent="Objectives"]
 position = Vector2(112, 200)
 metadata/dialogue_id = "wuhan.story.student_friend.10"
@@ -469,6 +479,14 @@ offset_top = -62.0
 theme_override_font_sizes/font_size = 11
 text = "Campus Musician"
 mouse_filter = 2
+
+[node name="InteractionBubble" parent="NPCs/campus_musician" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "orange"
+dialogue_id = "wuhan.story.campus_musician.13"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("wuhan_lakeside")
+metadata/draft_encounter_ids = PackedStringArray("wuhan.story.campus_musician.13")
 
 [node name="campus_musician" type="Marker2D" parent="Objectives"]
 position = Vector2(912, 200)

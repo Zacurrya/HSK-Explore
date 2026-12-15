@@ -1,4 +1,6 @@
-[gd_scene load_steps=23 format=3]
+[gd_scene load_steps=24 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="GreyboxBubble"]
 
 [sub_resource type="RectangleShape2D" id="Rect_0"]
 size = Vector2(960, 64)
@@ -445,6 +447,14 @@ theme_override_font_sizes/font_size = 11
 text = "Student Volunteer"
 mouse_filter = 2
 
+[node name="InteractionBubble" parent="NPCs/student_volunteer" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "orange"
+dialogue_id = "wuhan.story.student_volunteer.01"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("wuhan_campus")
+metadata/draft_encounter_ids = PackedStringArray("wuhan.story.student_volunteer.01")
+
 [node name="student_volunteer" type="Marker2D" parent="Objectives"]
 position = Vector2(144, 200)
 metadata/dialogue_id = "wuhan.story.student_volunteer.01"
@@ -469,6 +479,14 @@ offset_top = -62.0
 theme_override_font_sizes/font_size = 11
 text = "Student Friend"
 mouse_filter = 2
+
+[node name="InteractionBubble" parent="NPCs/student_friend" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "orange"
+dialogue_id = "wuhan.story.student_friend.02"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("wuhan_campus")
+metadata/draft_encounter_ids = PackedStringArray("wuhan.story.student_friend.02")
 
 [node name="student_friend" type="Marker2D" parent="Objectives"]
 position = Vector2(816, 200)
@@ -495,6 +513,14 @@ theme_override_font_sizes/font_size = 11
 text = "School Event Organiser"
 mouse_filter = 2
 
+[node name="InteractionBubble" parent="NPCs/school_event_organiser" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "orange"
+dialogue_id = "wuhan.story.school_event_organiser.03"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("wuhan_campus")
+metadata/draft_encounter_ids = PackedStringArray("wuhan.story.school_event_organiser.03")
+
 [node name="school_event_organiser" type="Marker2D" parent="Objectives"]
 position = Vector2(176, 616)
 metadata/dialogue_id = "wuhan.story.school_event_organiser.03"
@@ -519,6 +545,14 @@ offset_top = -62.0
 theme_override_font_sizes/font_size = 11
 text = "School Event Helper"
 mouse_filter = 2
+
+[node name="InteractionBubble" parent="NPCs/school_event_helper" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "orange"
+dialogue_id = "wuhan.story.school_event_helper.04"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("wuhan_campus")
+metadata/draft_encounter_ids = PackedStringArray("wuhan.story.school_event_helper.04")
 
 [node name="school_event_helper" type="Marker2D" parent="Objectives"]
 position = Vector2(784, 648)

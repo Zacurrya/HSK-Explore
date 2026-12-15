@@ -1,4 +1,6 @@
-[gd_scene load_steps=45 format=3]
+[gd_scene load_steps=46 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="GreyboxBubble"]
 
 [sub_resource type="RectangleShape2D" id="Rect_0"]
 size = Vector2(960, 64)
@@ -799,6 +801,14 @@ theme_override_font_sizes/font_size = 11
 text = "Workshop Manager"
 mouse_filter = 2
 
+[node name="InteractionBubble" parent="NPCs/workshop_manager" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "orange"
+dialogue_id = "jingdezhen.story.workshop_manager.01"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("porcelain_workshop")
+metadata/draft_encounter_ids = PackedStringArray("jingdezhen.story.workshop_manager.01")
+
 [node name="workshop_manager" type="Marker2D" parent="Objectives"]
 position = Vector2(144, 232)
 metadata/dialogue_id = "jingdezhen.story.workshop_manager.01"
@@ -823,6 +833,14 @@ offset_top = -62.0
 theme_override_font_sizes/font_size = 11
 text = "Workshop Assistant"
 mouse_filter = 2
+
+[node name="InteractionBubble" parent="NPCs/workshop_assistant" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "orange"
+dialogue_id = "jingdezhen.story.workshop_assistant.02"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("porcelain_workshop")
+metadata/draft_encounter_ids = PackedStringArray("jingdezhen.story.workshop_assistant.02")
 
 [node name="workshop_assistant" type="Marker2D" parent="Objectives"]
 position = Vector2(784, 232)
@@ -849,6 +867,14 @@ theme_override_font_sizes/font_size = 11
 text = "Tool Keeper"
 mouse_filter = 2
 
+[node name="InteractionBubble" parent="NPCs/tool_keeper" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "orange"
+dialogue_id = "jingdezhen.story.tool_keeper.03"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("porcelain_workshop")
+metadata/draft_encounter_ids = PackedStringArray("jingdezhen.story.tool_keeper.03")
+
 [node name="tool_keeper" type="Marker2D" parent="Objectives"]
 position = Vector2(176, 520)
 metadata/dialogue_id = "jingdezhen.story.tool_keeper.03"
@@ -874,6 +900,14 @@ theme_override_font_sizes/font_size = 11
 text = "Office Assistant"
 mouse_filter = 2
 
+[node name="InteractionBubble" parent="NPCs/office_assistant" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "orange"
+dialogue_id = "jingdezhen.story.office_assistant.04"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("porcelain_workshop")
+metadata/draft_encounter_ids = PackedStringArray("jingdezhen.story.office_assistant.04")
+
 [node name="office_assistant" type="Marker2D" parent="Objectives"]
 position = Vector2(720, 616)
 metadata/dialogue_id = "jingdezhen.story.office_assistant.04"
@@ -898,6 +932,14 @@ offset_top = -62.0
 theme_override_font_sizes/font_size = 11
 text = "Delivery Dispatcher"
 mouse_filter = 2
+
+[node name="InteractionBubble" parent="NPCs/delivery_dispatcher" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "orange"
+dialogue_id = "jingdezhen.story.delivery_dispatcher.10"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("porcelain_workshop")
+metadata/draft_encounter_ids = PackedStringArray("jingdezhen.story.delivery_dispatcher.10")
 
 [node name="delivery_dispatcher" type="Marker2D" parent="Objectives"]
 position = Vector2(496, 392)
