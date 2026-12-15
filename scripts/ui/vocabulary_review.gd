@@ -1,0 +1,232 @@
+extends RefCounted
+## vocabulary review; session owns persistent state and scene lifecycle.
+var game
+const PixelUI := preload("res://scripts/ui/pixel_ui.gd")
+const Ruby := preload("res://scripts/ui/pinyin_line.gd")
+const MINT := Color("#9ce6d8")
+const GOLD := Color("#ffcf76")
+const INK := Color("#17223a")
+const PAPER := Color.WHITE
+const THOUGHT := Color("#ffbd7a")
+const RECALL_CLOZES := {
+	"去":["我＿＿豫园。","wǒ _ yù yuán _","I’m going to Yu Garden."],
+	"在":["我＿＿上海。","wǒ _ shàng hǎi _","I’m in Shanghai."],
+	"正在":["我＿＿看鱼。","wǒ _ _ kàn yú _","I’m watching the fish right now."],
+	"水":["我要喝＿＿。","wǒ yào hē _ _","I want to drink water."],
+	"票":["这是我的＿＿。","zhè shì wǒ de _ _","This is my ticket."]
+}
+
+func _init(host) -> void:
+	game = host
+
+func _book() -> void:
+	game.words_since_recall.clear()
+	game.review_active = true
+	game._clear()
+	var words = game.book.records.keys()
+	var due = game.book.due()
+	var pages = maxi(1,ceili(words.size()/5.0))
+	game._panel(Rect2(37,31,566,298),false)
+	game._label("PRACTICE     /     %d seen     ·     %d due     /     %d of %d" % [words.size(),due.size(),game.page+1,pages],Rect2(45,42,550,23),15,GOLD)
+	for i in range(game.page*5,mini(game.page*5+5,words.size())):
+		var w: String = words[i]
+		var data: Array = game.book.words[w]
+		var y = 77+37*(i%5)
+		game._ruby(w,Rect2(58,y-2,132,36),16,10)
+		game._listen(w,Rect2(185,y+1,34,28))
+		game._label(data[1],Rect2(226,y,156,31),13)
+		game._label(game.book.status(w),Rect2(382,y,210,31),13)
+	game._button("‹",Rect2(116,272,42,39),_turn.bind(-1)).disabled = game.page==0
+	game._button("›",Rect2(164,272,42,39),_turn.bind(1)).disabled = game.page+1==pages
+	if not words.is_empty():
+		game._button("Lanterns",Rect2(214,272,108,39),game.lanterns.open.bind(game))
+	game._button("Grammar",Rect2(330,272,107,39),game.lessons.menu.bind(game))
+	if not due.is_empty():
+		game._button("Review next",Rect2(445,272,134,39),_recall.bind(due[0],"How do you say “%s”?" % game.book.words[due[0]][1],_book),true)
+	game._back(Vector2(58,279),_close_book,due.is_empty())
+
+func _turn(step: int) -> void:
+	game.page += step
+	_book()
+
+func _close_book() -> void:
+	game.review_active = false
+	if game.book_only:
+		game.book_closed.emit()
+	elif game.phone_from_review:
+		game.phone_from_review = false
+		game._phone()
+	else:
+		game._return_to_place()
+
+func _recall(word: String, prompt: String, done: Callable, question: Array = []) -> void:
+	game.learning_prompt_id = game.book.begin_prompt()
+	game._clear()
+	game.answer = word
+	game.callback = done
+	if question.is_empty() and game.book.route.particles.has(word):
+		var lesson: Dictionary = game.book.route.particles[word]
+		question = [lesson.blank,lesson.clue]
+		prompt = lesson.prompt
+	if not game.book.records.has(word):
+		game.book.learn(word)
+	game.recall_question = question
+	game.recall_prompt = prompt
+	var top = 188 if not question.is_empty() else 229
+	game._panel(Rect2(103,top,434,337-top))
+	game._label("FILL ONLY THE BLANK" if not question.is_empty() else "TYPE ONE MANDARIN WORD OR EXPRESSION",Rect2(112,top+5,416,18),11,MINT)
+	game._label(prompt,Rect2(112,top+23,416,36),13)
+	if not question.is_empty():
+		game._ruby(question[0],Rect2(116,245,408,40),19,12,question[1])
+	_answer_field(_typed,_choices)
+
+func _answer_field(submit: Callable, hint_action: Callable) -> void:
+	var field = LineEdit.new()
+	field.placeholder_text = "Type pinyin or Hanzi"
+	field.position = Vector2(117,290)
+	field.size = Vector2(298,34)
+	field.max_length = 30
+	field.add_theme_font_size_override("font_size",14)
+	field.text_submitted.connect(submit)
+	game.ui.add_child(field)
+	field.grab_focus()
+	var hint = game._button("Need a hint?",Rect2(419,290,107,34),hint_action)
+	hint.accessibility_name = "Show a hint"
+	hint.tooltip_text = "Get help with this answer"
+	hint.add_theme_font_size_override("font_size",12)
+	for state in ["normal","hover","pressed"]:
+		hint.add_theme_stylebox_override(state,StyleBoxEmpty.new())
+	hint.add_theme_color_override("font_color",Color.WHITE)
+	hint.add_theme_color_override("font_hover_color",GOLD)
+
+func _typed(value: String) -> void:
+	if value.strip_edges().is_empty():
+		return
+	_grade(game.answer if game.book.matches(game.answer,value) else "")
+
+func _choices() -> void:
+	game._clear()
+	if not game.recall_question.is_empty():
+		game._frame("FILL IN THE BLANK",game.recall_prompt.trim_prefix("Fill in the blank · "))
+		game._ruby(game.recall_question[0],Rect2(65,225,510,39),17,11,game.recall_question[1])
+	else:
+		game._frame("CHOOSE THE WORD",game.book.words[game.answer][1])
+	game.options = game.book.records.keys()
+	game.options.erase(game.answer)
+	game.options.shuffle()
+	game.options = game.options.slice(0,2)
+	game.options.append(game.answer)
+	game.options.shuffle()
+	for i in range(game.options.size()):
+		var w: String = game.options[i]
+		game._word_button(w,Rect2(65+172*i,272,164,44),_grade.bind(w,true),i==0,w+"   "+game.book.words[w][0])
+
+func _grade(chosen: String, hinted := false) -> void:
+	game.words_since_recall.clear()
+	game._clear()
+	var correct = chosen==game.answer
+	var place: String = game.art.room if game.art.room=="S09-night-street" else game.current.source
+	if not (hinted and correct):
+		game.book.grade(game.answer,correct,place,not game.review_active and not game.book_only,game.learning_prompt_id)
+	if correct and not hinted and game.book.records[game.answer].erase("missed_sentence"):
+		game.book.save()
+	if game.book.route.particles.has(game.answer):
+		var lesson: Dictionary = game.book.route.particles[game.answer]
+		game._frame("THAT’S IT" if correct else "REMINDER",lesson.rule)
+		if not game.recall_question.is_empty():
+			var completed: String = String(game.recall_question[0])
+			var blank := completed.find("＿")
+			if blank >= 0:
+				var end := blank
+				while end < completed.length() and completed[end] == "＿":
+					end += 1
+				completed = completed.substr(0,blank)+game.answer+completed.substr(end)
+			game._ruby(completed,Rect2(65,235,510,39),18,11)
+			if game.recall_question[0] == lesson.blank:
+				game._label(lesson.translation,Rect2(65,275,510,20),13,MINT)
+		else:
+			game._ruby(lesson.filled,Rect2(65,235,510,39),18,11,lesson.filled_reading)
+			game._label(lesson.translation,Rect2(65,275,510,20),13,MINT)
+		game._button("Continue",Rect2(400,296,166,33),game.callback,true)
+		return
+	if correct:
+		var remembered = game.answer
+		game.callback.call()
+		_success(remembered)
+		return
+	game._panel(Rect2(116,151,408,186))
+	game._label("REMINDER",Rect2(126,157,388,20),12,MINT)
+	game._label("Listen and try saying it once.",Rect2(126,180,388,26),14)
+	game._ruby(game.answer,Rect2(156,210,328,53),29,15,game.book.words[game.answer][0])
+	game._label(game.book.words[game.answer][1],Rect2(136,266,368,25),14,MINT)
+	game._listen(game.answer,Rect2(474,224,34,26),true)
+	game._button("Continue",Rect2(400,299,112,30),game.callback,true)
+
+func _success(word: String) -> void:
+	Sound.play("right")
+	if is_instance_valid(game.feedback):
+		game.feedback.queue_free()
+	game.feedback = PanelContainer.new()
+	var style = PixelUI.frame(MINT,MINT,5)
+	for side in [SIDE_TOP,SIDE_BOTTOM,SIDE_LEFT,SIDE_RIGHT]:
+		style.set_content_margin(side,5 if side in [SIDE_TOP,SIDE_BOTTOM] else 10)
+	game.feedback.add_theme_stylebox_override("panel",style)
+	game.feedback.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var row = HBoxContainer.new()
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_theme_constant_override("separation",10)
+	game.feedback.add_child(row)
+	row.add_child(Ruby.new(word,"",16,10,INK,INK))
+	var meaning = Label.new()
+	meaning.text = game.book.words[word][1]
+	meaning.add_theme_font_size_override("font_size",13)
+	meaning.add_theme_color_override("font_color",INK)
+	meaning.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(meaning)
+	game.add_child(game.feedback)
+	game.feedback.position = Vector2(320-game.feedback.get_combined_minimum_size().x/2,1 if game.review_active else 56)
+	var fade = game.feedback.create_tween()
+	fade.tween_interval(1.15)
+	fade.tween_property(game.feedback,"modulate:a",0.0,.25)
+	fade.tween_callback(game.feedback.queue_free)
+
+func _fill_blank(word: String, sentence: Array, done: Callable) -> void:
+	_recall(word,"Fill in the blank · "+sentence[2],done,[sentence[0],sentence[1]])
+
+func _exit_practice(words: Array, index: int, next: Callable) -> void:
+	if index==words.size():
+		next.call()
+		return
+	var word: String = words[index]
+	var advance = _exit_practice.bind(words,index+1,next)
+	var sentence: Array = game.book.records[word].get("missed_sentence",RECALL_CLOZES.get(word,[]))
+	if not sentence.is_empty():
+		_fill_blank(word,sentence,advance)
+	else:
+		_recall(word,"How do you say “%s”?" % game.book.words[word][1],advance)
+
+func _before_exit(proceed: Callable) -> void:
+	var misses: Array = game.book.records.keys().filter(func(word):
+		var entry: Dictionary = game.book.records[word]
+		var offered_here: bool = entry.get("last_exit_room","")==game.art.room
+		var waiting: bool = game.book.attempts<entry.get("last_exit_attempt",-5)+2
+		return game.book.words.has(word) and entry.get("lapsed",false) and not (offered_here and waiting)
+	)
+	if misses.is_empty() or game.art.room.is_empty():
+		proceed.call()
+		return
+	misses.sort_custom(func(a,b): return game.book.records[a].get("review_after",0)<game.book.records[b].get("review_after",0))
+	var selected = misses.slice(0,3)
+	for word in selected:
+		var entry: Dictionary = game.book.records[word]
+		entry.last_exit_room = game.art.room
+		entry.last_exit_attempt = game.book.attempts
+	game.book.save()
+	var next = func():
+		game.art.recall_visible = false
+		proceed.call()
+	game._clear()
+	game.art.recall_visible = true
+	game._note("RECALL GUY","Before you go, want to try a couple of things you missed?",_exit_practice.bind(selected,0,next))
+	game._button("Skip",Rect2(141,303,56,26),next)
+

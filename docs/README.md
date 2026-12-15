@@ -5,6 +5,8 @@ Design and process documents for HSK Explore. The two files that agents and cont
 | File | Covers |
 | --- | --- |
 | `ROADMAP.md` | Chapter progress, planned provinces and open design questions |
+| `SHANGHAI_EXPANSION.md` | Proposed expanded Yu Garden, ferry, Lujiazui and Oriental Pearl curriculum/story |
+| `NPC_DIALOGUE_ARCHITECTURE.md` | NPC placement, dialogue catalogue, learning tracking and migration status |
 | `SUZHOU.md` | Suzhou research notes, the old town layout and the canal route |
 | `TRAVEL_BUDGET.md` | In-game wallet, fares and receipts |
 | `models.md` | World-art rules: scale, framing, lighting and palette |
@@ -19,14 +21,14 @@ scenes/
   chapter_01_arrival/    # Flight, arrival and Pudong; parts/ contains seamless subassemblies
   chapter_02_shanghai/   # Hotel, Shanghai streets, metro and Hongqiao
   chapter_03_suzhou/     # Express, station, canals, market and gardens
-  shared/                # Journey session, reusable NPC, compatibility layouts/
+  shared/                # Game session host, reusable NPC, compatibility layouts/
   ui/                    # Main menu and learning interfaces
   dev/                   # Debug entry scenes
 scripts/
   chapter_01_arrival/    # Arrival-specific presentation and transit helpers
   chapter_02_shanghai/   # Hotel, shops and Hongqiao
-  chapter_03_suzhou/     # Suzhou interactions, lessons and art
-  journey/               # Cross-chapter progression, renderer, location host and saves
+  chapter_03_suzhou/     # Suzhou station arrival, district navigation, canal challenge and bridge cinematic
+  journey/               # Game session, cross-chapter progression, location host and saves
   characters/            # Player and reusable NPC behaviour
   ui/                    # Menus, lesson widgets, audio and pronunciation
 assets/

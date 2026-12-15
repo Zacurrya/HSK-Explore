@@ -74,16 +74,16 @@ func hall(a) -> void:
 		return
 	for bay in range(maxi(0,left/512),mini(7,(left+639)/512+1)):
 		a.layout_chunk("hongqiao_bay_"+str(bay),bay_layout.bind(a,bay))
-	for person in passengers:
-		a.person(int(person[2]),0,person[0],person[1],38)
+	# Required passengers are native NPC nodes.
 	for guest in visitors:
+		if is_instance_valid(a.locations) and a.locations.has_dialogue_bubble(guest.get("dialogue_id","")):
+			continue
 		var at := Vector2(guest.x,guest.y)
 		if guest.has("stand"):
 			if a.show_prompts:
 				a._bubble(a.location_point("Environment/"+guest.stand+"/Bubble",at),"blue",a.feet.distance_to(at)<52)
 			continue
-		var skin: Texture2D = a.traffic.skins[int(guest.skin)]
-		a._piece(Rect2(at-Vector2(19,57),Vector2(38,57)),Rect2(0,0,64,96),a.Traveller.idle(skin,a.elapsed+guest.x))
+		# The visitor sprite is a native scene node; only draw its bubble here.
 		if a.show_prompts:
 			a._bubble(at-Vector2(0,64),"blue",a.feet.distance_to(at)<52)
 

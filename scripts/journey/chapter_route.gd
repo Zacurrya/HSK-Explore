@@ -1,0 +1,354 @@
+extends RefCounted
+## Each stop owns its arrival, walking objective and interaction sequence.
+const Lessons := preload("res://scripts/ui/lesson_cards.gd")
+const Sequence := preload("res://scripts/journey/lesson_sequence.gd")
+var arrival := preload("res://scripts/chapter_03_suzhou/station_arrival.gd").new()
+var suzhou := preload("res://scripts/chapter_03_suzhou/suzhou_controller.gd").new()
+var stops: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/chapter_routes.json"))
+var game
+var stage := ""
+var data: Dictionary
+var active := false
+
+func _init() -> void:
+	stops.merge(JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/crossings.json")))
+
+func airport(host, id: String) -> void:
+	game = host
+	active = true
+	game._clear()
+	game.fade.cross(enter.bind(id))
+
+func start(host) -> void:
+	game = host
+	active = true
+	game.in_lobby = false
+	game.phone_delay = -1
+	game.art.picked = false
+	game.art.cleared = false
+	game.art.mounted_bike = -1
+	var saved: String = game.book.file.get_value("book","jiangnan","bed")
+	enter(saved if stops.has(saved) else "bed",true)
+
+func enter(id: String, restoring := false) -> void:
+	var previous_stop := stage
+	if id=="together":
+		game.book.file.set_value("visited_suzhou","reunited",true)
+	stage = id
+	data = stops[id]
+	var a = game.art
+	a.room = data.area
+	a.day.stage = stage
+	if is_instance_valid(a.locations):
+		a.locations.select(a.room,stage)
+		if a.room in a.day.walks.rooms:
+			a.locations.sync_locals(a.day.walks.rooms[a.room])
+	suzhou.enter(self)
+	a.reader.configure(data.get("reader",""),a.elapsed,restoring)
+	a.day.exits = data.get("exits",[])
+	for gate in a.day.exits:
+		var point: Vector2 = a.location_point("Exits/"+id+"_"+str(gate.to),Vector2(gate.x,gate.y))
+		gate.x = point.x
+		gate.y = point.y
+	a.mounted_bike = 0 if a.room=="day_cycle" else -1
+	a.day.npc = []
+	var story_actor = a.locations.dialogue_node("shanghai.story."+id)
+	if story_actor != null:
+		var at: Vector2 = a.locations.dialogue_position(story_actor)
+		a.day.npc = [at.x,at.y,0]
+	if a.room=="day_rail":
+		a.hongqiao.passengers = []
+	a.day.walking = false
+	a.day.direction = 1
+	if data.has("stopper"):
+		var local_actor = a.locations.dialogue_node("shanghai.story.mrs_chen" if a.room=="day_street" else "shanghai.story.mr_wu")
+		if local_actor != null:
+			a.day.local_at = a.locations.dialogue_position(local_actor)
+	a.day.started = a.elapsed
+	a.day.pose = ""
+	a.day.expression = 0
+	a.day.follow = Vector2(477,220)
+	game.current = {"source":"J-"+id,"room":data.room,"objective":data.objective,"x":data.target[0],"y":data.target[1]}
+	var target: Vector2 = a.location_point("Objectives/"+id,Vector2(game.current.x,game.current.y))
+	var stage_bubble = a.locations.story_bubble(a.room,id)
+	if stage_bubble != null and stage_bubble.story_stage==id:
+		target = a.locations.dialogue_position(stage_bubble)+stage_bubble.interaction_offset
+	if a.reader.state in ["machine","ticket"]:
+		target = a.reader.target(a)
+	if a.room=="day_rail":
+		if id=="rail_desk":
+			target = a.location_point("Environment/TicketOffice/Talk",target)
+		a.hongqiao.visitors = a.locations.bind_dialogue(game.dialogue_catalog.group("shanghai.hongqiao."),a.traffic.skins)
+	game.current.x = target.x
+	game.current.y = target.y
+	var spawn: Array = data.get("arrivals",{}).get(previous_stop,data.get("spawn",[]))
+	if not spawn.is_empty():
+		var spawn_name := id+"_"+previous_stop if data.get("arrivals",{}).has(previous_stop) else id
+		a.feet = a.location_point("SpawnPoints/"+spawn_name,Vector2(spawn[0],spawn[1]))
+	a.day.walks.enter(a.room,a.feet,a.day,a.locations)
+	if restoring and a.reader.state=="open":
+		a.feet = a.reader.target(a)
+	elif a.room in ["day_suzhou_pond","day_suzhou_garden"]:
+		a.day.follow = a.feet + Vector2(-42,3)
+	elif restoring and a.room in a.hongqiao.WIDTH:
+		if spawn.is_empty():
+			a.feet = Vector2(data.target[0]-110,252)
+	elif restoring and id not in ["suzhou_station","station_rank","bridge","bed"] and a.room not in a.day.walks.rooms:
+		var p: Array = stops[previous(id)].target
+		a.feet = Vector2(p[0],p[1])
+	if game.stop==game.book.route.stops.size() and id!="bed":
+		if is_instance_valid(game.rain_audio):
+			game.rain_audio.stop()
+		var music := "maglev" if a.room=="day_train" else "arrival"
+		if a.room=="day_cycle":
+			music = "riverside"
+		elif a.room.begins_with("day_suzhou") or a.room in ["day_express","day_station_rank","day_canal","day_pingjiang"]:
+			music = "canal"
+		if not game.music.playing or not game.music.stream.resource_path.ends_with("canal_letters.ogg" if music=="canal" else music+"_loop.wav"):
+			game._music(music)
+	if id in ["wake","lift"]:
+		a.hotel.guest = null
+	if id=="wake":
+		a.face = 0
+	if game.stop==game.book.route.stops.size():
+		a.picked = id not in ["bed","wake","train","west_train","express"]
+		if suzhou.visited("stored"):
+			a.picked = false
+		game.book.file.set_value("book","jiangnan",stage)
+	game.book.save()
+	if id=="suzhou_station" and previous_stop in ["station_rank","suzhou_waiting_room","suzhou_information"]:
+		hud()
+	else:
+		run(data.get("intro",[]),0,hud)
+
+func previous(id: String) -> String:
+	for key in stops:
+		if stops[key].next==id:
+			return key
+	return "bed"
+
+func tao_intro_pending() -> bool:
+	return stage=="together" and not suzhou.ready() and not suzhou.visited("tao_walk_review")
+
+func story_target_available() -> bool:
+	# The market and garden exits remain usable after Tao's one-time walk review.
+	return stage!="together" or suzhou.ready() or tao_intro_pending()
+
+func _finish_tao_walk_review() -> void:
+	game.book.file.set_value("visited_suzhou","tao_walk_review",true)
+	game.book.save()
+	game.art.day.pose = ""
+	hud()
+
+func hud() -> void:
+	suzhou.objective()
+	game._hud()
+	var a = game.art
+	a.encounters = []
+	a.marker_y = game.current.y
+	a.story_npc = stage in ["bridge","lobby","rail_desk","suzhou_market","suzhou_garden"] or data.has("npc") or tao_intro_pending() or a.locations.story_bubble(a.room,stage)!=null
+	if tao_intro_pending():
+		_track_tao()
+	elif not story_target_available():
+		a.marker = 0
+	game._update_interaction()
+
+func _track_tao() -> void:
+	var a = game.art
+	game.current.x = a.day.follow.x
+	game.current.y = a.day.follow.y
+	a.marker = a.day.follow.x
+	a.marker_y = a.day.follow.y
+
+func tick(delta: float) -> void:
+	var a = game.art
+	if data.has("stopper") and a.feet.x>=data.stopper:
+		interact()
+	elif a.room in a.day.walks.rooms:
+		if not a.day.departed and a.room in ["day_pingjiang","day_suzhou_market"]:
+			a.day.walks.follow(a,delta)
+		if tao_intro_pending():
+			_track_tao()
+	elif a.room in ["day_suzhou_pond","day_suzhou_garden"] and not a.day.departed:
+		var destination: Vector2 = a.feet
+		var before: Vector2 = a.day.follow
+		a.day.follow = before.move_toward(destination,minf(delta*145,maxf(0,before.distance_to(destination)-40)))
+		a.day.walking = before!=a.day.follow
+		if a.day.walking:
+			a.day.direction = 3 if destination.x>before.x else 1
+
+
+func near_visitor() -> Dictionary:
+	if active and game.art.room=="day_rail":
+		for visitor in game.art.hongqiao.visitors:
+			if game.art.feet.distance_to(Vector2(visitor.x,visitor.y))<52:
+				return visitor
+	return {}
+
+func near_exit() -> String:
+	for gate in data.get("exits",[]):
+		if game.art.feet.distance_to(Vector2(gate.x,gate.y))<32:
+			return gate.to
+	return ""
+
+func interact() -> void:
+	var exit := near_exit()
+	if exit=="locker":
+		arrival.locker(game)
+		return
+	if exit!="":
+		game._before_exit(_transition.bind(exit))
+		return
+	game._clear()
+	if stage in ["suzhou_station","south_end"]:
+		advance()
+		return
+	if stage=="station_rank":
+		arrival.travel(game,false)
+		return
+	if stage=="together":
+		if suzhou.ready():
+			suzhou.begin()
+		elif tao_intro_pending():
+			run(data.beats,0,_finish_tao_walk_review)
+		else:
+			hud()
+		return
+	var a = game.art
+	if data.has("stopper"):
+		a.face = 3
+		a.day.approaching = true
+		var tween: Tween = game.create_tween()
+		tween.tween_property(a.day,"local_at",Vector2(a.feet.x+48,a.feet.y-10),0.65)
+		await tween.finished
+		a.day.approaching = false
+	elif data.get("reader","")=="ticket" or stage in ["platform","rail","west"]:
+		Sound.play("gate")
+	if data.get("exits",[]).size()>0 and stage!="together":
+		if data.has("tea") and suzhou.visited(stage) and not suzhou.visited("tea"):
+			run(data.tea,0,func():
+				game.book.file.set_value("visited_suzhou","tea",true)
+				game.book.save()
+				hud()
+			)
+		elif suzhou.visited(stage):
+			game._note(data.host,data.repeat,hud)
+		else:
+			run(data.get("beats",[]),0,func():
+				game.book.file.set_value("visited_suzhou",stage,true)
+				game.book.save()
+				hud()
+			)
+		return
+	run(data.get("beats",[]),0,advance)
+
+func advance() -> void:
+	var id: String = data.next
+	if not stops.has(id) or stops[id].area!=data.area:
+		game._before_exit(_transition.bind(id))
+	else:
+		_transition(id)
+
+func _transition(id: String) -> void:
+	game._clear()
+	if id in ["immigration","information"]:
+		active = false
+		game.art.day.stage = ""
+		game.art.day.npc = []
+		game.stop += 1
+		game.fade.cross(game._enter)
+		return
+	if stops[id].area==data.area and id!="wake":
+		enter(id)
+	else:
+		game.fade.cross(enter.bind(id),0.75 if id=="wake" else 0.28)
+
+func run(beats: Array, index: int, done: Callable) -> void:
+	if index==beats.size():
+		done.call()
+		return
+	var beat: Array = beats[index]
+	var next := run.bind(beats,index+1,done)
+	if Sequence.dispatch(game,beat,next):
+		return
+	var a = game.art
+	match beat[0]:
+		"digits": digits(beat,1,next)
+		"ticket": ticket(beat,next)
+		"eight": hand_sign(beat,next)
+		"sleep":
+			game._clear()
+			game.fade.cross(func(): a.day.pose = "asleep",0.45)
+			await game.get_tree().create_timer(1.55).timeout
+			next.call()
+		"dream":
+			game._clear()
+			await game.fade.cross(func():
+				a.room = "day_dream"
+				a.day.pose = "walk"
+				a.day.started = a.elapsed
+				if is_instance_valid(game.rain_audio):
+					game.rain_audio.stop()
+				game.music.stream = preload("res://assets/audio/music/canal_letters.ogg")
+				game.music.volume_db = -10
+				game.music.play()
+			,0.65)
+			next.call()
+		"face":
+			a.day.pose = "face"
+			a.day.expression = int(beat[1])
+			game._note("LIN TAO",beat[2],next)
+		"ride":
+			a.day.pose = "bike" if beat[1]==0 else "moped"
+			a.day.started = a.elapsed
+			game._note("LIN TAO",beat[2],next)
+		"chapter":
+			game._note("CHAPTER 3",beat[1],next)
+		"message": game._tao_message(beat[1],next)
+		"if_known":
+			if game.book.records.has(beat[1]):
+				run(beat[2],0,next)
+			else:
+				next.call()
+		"hear":
+			if game.book.records.has("想"):
+				next.call()
+			else:
+				Lessons.dialogue(game,beat,next)
+		"serve":
+			a.day.suzhou.served = true
+			next.call()
+
+# The three short sets explicitly revisit earlier numbers, even on existing saves.
+func digits(beat: Array, i: int, next: Callable) -> void:
+	if i==beat.size():
+		next.call()
+		return
+	game._show_vocab_card(beat[i],"Continue",digits.bind(beat,i+1,next))
+
+func ticket(beat: Array, next: Callable) -> void:
+	var coach: bool = beat.size()>8 and beat[8]=="coach"
+	var n := int(beat[5] if coach else beat[3])
+	var word: String = "一二三四五六七八九"[n-1]
+	game._recall(word,beat[7],next)
+	var slip := TextureRect.new()
+	slip.texture = preload("res://assets/art/props/rail_ticket.png")
+	slip.position = Vector2(144,35)
+	slip.name = "Booking"
+	game.ui.add_child(slip)
+	game._label("%s    •    RAIL BOOKING" % beat[1],Rect2(157,39,326,22),12)
+	game._label("Hongqiao    →    "+beat[2],Rect2(152,62,250,40),16,game.INK)
+	game._label("Gate   %d%s      Coach   %02d      Seat   %s" % [beat[3],beat[4],beat[5],beat[6]],Rect2(150,107,340,26),13,game.INK)
+
+func hand_sign(beat: Array, next: Callable) -> void:
+	game._clear()
+	var icon := TextureRect.new()
+	icon.texture = preload("res://assets/art/props/hand_eight.png")
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.size = Vector2(30,28)
+	icon.position = game.art.location_point("Environment/TicketOffice/Gesture",Vector2.ZERO)-Vector2(game.art.scroll(),game.art.vertical_scroll())
+	game.ui.add_child(icon)
+	game._panel(Rect2(90,226,460,110))
+	game._label(beat[1],Rect2(104,233,432,20),12,game.MINT)
+	game._label(beat[2],Rect2(104,253,432,45),13)
+	game._button("Continue",Rect2(416,300,116,26),next,true)

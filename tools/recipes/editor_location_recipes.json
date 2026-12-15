@@ -15237,7 +15237,7 @@
         "x": 0,
         "y": 0,
         "w": 640,
-        "h": 360,
+        "h": 736,
         "c": "253448"
       },
       {
@@ -15574,7 +15574,7 @@
         "kind": "texture",
         "name": "StationWall",
         "parent": "Environment",
-        "p": "res://assets/art/props/high_speed_rail.png",
+        "p": "res://assets/art/props/hongqiao.png",
         "x": 0,
         "y": 33,
         "w": 128,
@@ -15591,7 +15591,7 @@
         "kind": "texture",
         "name": "StationWall_2",
         "parent": "Environment",
-        "p": "res://assets/art/props/high_speed_rail.png",
+        "p": "res://assets/art/props/hongqiao.png",
         "x": 128,
         "y": 33,
         "w": 128,
@@ -15608,7 +15608,7 @@
         "kind": "texture",
         "name": "StationWall_3",
         "parent": "Environment",
-        "p": "res://assets/art/props/high_speed_rail.png",
+        "p": "res://assets/art/props/hongqiao.png",
         "x": 256,
         "y": 33,
         "w": 128,
@@ -15625,7 +15625,7 @@
         "kind": "texture",
         "name": "StationWall_4",
         "parent": "Environment",
-        "p": "res://assets/art/props/high_speed_rail.png",
+        "p": "res://assets/art/props/hongqiao.png",
         "x": 384,
         "y": 33,
         "w": 128,
@@ -15642,7 +15642,7 @@
         "kind": "texture",
         "name": "StationWall_5",
         "parent": "Environment",
-        "p": "res://assets/art/props/high_speed_rail.png",
+        "p": "res://assets/art/props/hongqiao.png",
         "x": 512,
         "y": 33,
         "w": 128,
@@ -15659,16 +15659,16 @@
         "kind": "texture",
         "name": "Exit",
         "parent": "Environment",
-        "p": "res://assets/art/props/high_speed_rail.png",
-        "x": 523,
-        "y": 57,
-        "w": 64,
-        "h": 128,
+        "p": "res://assets/art/props/suzhou/station/Modern Station Glass Doors_ Entrance and Exit.png",
+        "x": 493,
+        "y": 101,
+        "w": 128,
+        "h": 86,
         "region": [
-          384,
-          128,
-          64,
-          128
+          762,
+          352,
+          636,
+          429
         ],
         "tint": null
       },
@@ -15711,7 +15711,7 @@
         "name": "ConcoursePlant",
         "parent": "Environment",
         "p": "res://assets/art/props/hongqiao.png",
-        "x": 455,
+        "x": 12,
         "y": 140,
         "w": 64,
         "h": 64,
@@ -15748,7 +15748,7 @@
         "name": "ExitSign",
         "parent": "Environment",
         "x": 510,
-        "y": 37,
+        "y": 75,
         "t": "出口  /  EXIT",
         "size": 10,
         "width": null
@@ -15769,7 +15769,7 @@
         "name": "ExitReading",
         "parent": "Environment",
         "x": 510,
-        "y": 34,
+        "y": 72,
         "t": "chū kǒu",
         "size": 10,
         "width": 90,
@@ -15780,7 +15780,7 @@
         "name": "suzhou_station",
         "parent": "SpawnPoints",
         "x": 75,
-        "y": 263
+        "y": 520
       },
       {
         "kind": "marker",
@@ -15802,6 +15802,619 @@
         "parent": "SpawnPoints",
         "x": 557,
         "y": 263
+      },
+      {
+        "kind": "rect",
+        "name": "LowerLevelBackdrop",
+        "parent": "Environment",
+        "x": 0,
+        "y": 360,
+        "w": 640,
+        "h": 376,
+        "c": "253448"
+      },
+      {
+        "kind": "texture",
+        "name": "LowerWestWall",
+        "parent": "Environment",
+        "p": "res://assets/art/props/hongqiao.png",
+        "x": 0,
+        "y": 352,
+        "w": 192,
+        "h": 128,
+        "region": [
+          0,
+          0,
+          192,
+          128
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "LowerEastWall",
+        "parent": "Environment",
+        "p": "res://assets/art/props/hongqiao.png",
+        "x": 448,
+        "y": 352,
+        "w": 192,
+        "h": 128,
+        "region": [
+          64,
+          0,
+          192,
+          128
+        ]
+      },
+      {
+        "kind": "tilemap",
+        "name": "LowerPlatformFloor",
+        "parent": "Environment",
+        "p": "res://assets/tilesets/high_speed_rail.tres",
+        "x": 16,
+        "y": 16,
+        "cells": [
+          [
+            0,
+            15,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            0,
+            17,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            2,
+            15,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            2,
+            17,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            4,
+            15,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            4,
+            17,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            6,
+            15,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            6,
+            17,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            8,
+            15,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            8,
+            17,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            10,
+            15,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            10,
+            17,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            12,
+            15,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            12,
+            17,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            14,
+            15,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            14,
+            17,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            16,
+            15,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            16,
+            17,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            18,
+            15,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            18,
+            17,
+            0,
+            10,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "kind": "tilemap",
+        "name": "EscalatorLanding",
+        "parent": "Environment",
+        "p": "res://assets/tilesets/high_speed_rail.tres",
+        "x": 16,
+        "y": 16,
+        "cells": [
+          [
+            6,
+            9,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            6,
+            11,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            6,
+            13,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            8,
+            9,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            8,
+            11,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            8,
+            13,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            10,
+            9,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            10,
+            11,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            10,
+            13,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            12,
+            9,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            12,
+            11,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            12,
+            13,
+            0,
+            10,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "Escalators",
+        "parent": "Environment",
+        "p": "res://assets/art/props/hongqiao.png",
+        "x": 192,
+        "y": 320,
+        "w": 256,
+        "h": 160,
+        "region": [
+          640,
+          192,
+          256,
+          160
+        ]
+      },
+      {
+        "kind": "label",
+        "name": "UpSign",
+        "parent": "Environment",
+        "x": 206,
+        "y": 350,
+        "t": "↑  EXIT",
+        "width": 112,
+        "size": 11,
+        "c": "fff0bd"
+      },
+      {
+        "kind": "label",
+        "name": "DownSign",
+        "parent": "Environment",
+        "x": 322,
+        "y": 350,
+        "t": "↓  PLATFORM",
+        "width": 112,
+        "size": 11,
+        "c": "fff0bd"
+      },
+      {
+        "kind": "texture",
+        "name": "WaitingRoomDoor",
+        "parent": "Environment",
+        "p": "res://assets/art/props/high_speed_rail.png",
+        "x": 32,
+        "y": 384,
+        "w": 64,
+        "h": 128,
+        "region": [
+          384,
+          128,
+          64,
+          128
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "InformationDoor",
+        "parent": "Environment",
+        "p": "res://assets/art/props/high_speed_rail.png",
+        "x": 544,
+        "y": 384,
+        "w": 64,
+        "h": 128,
+        "region": [
+          384,
+          128,
+          64,
+          128
+        ]
+      },
+      {
+        "kind": "label",
+        "name": "WaitingRoomSign",
+        "parent": "Environment",
+        "x": 0,
+        "y": 378,
+        "t": "WAITING ROOM",
+        "width": 128,
+        "size": 11,
+        "c": "fff0bd"
+      },
+      {
+        "kind": "label",
+        "name": "InformationSign",
+        "parent": "Environment",
+        "x": 512,
+        "y": 378,
+        "t": "INFORMATION",
+        "width": 128,
+        "size": 11,
+        "c": "fff0bd"
+      },
+      {
+        "kind": "texture",
+        "name": "PlatformEdge0",
+        "parent": "Environment",
+        "p": "res://assets/art/props/hongqiao.png",
+        "x": 0,
+        "y": 544,
+        "w": 128,
+        "h": 32,
+        "region": [
+          352,
+          320,
+          128,
+          32
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "PlatformEdge1",
+        "parent": "Environment",
+        "p": "res://assets/art/props/hongqiao.png",
+        "x": 128,
+        "y": 544,
+        "w": 128,
+        "h": 32,
+        "region": [
+          352,
+          320,
+          128,
+          32
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "PlatformEdge2",
+        "parent": "Environment",
+        "p": "res://assets/art/props/hongqiao.png",
+        "x": 256,
+        "y": 544,
+        "w": 128,
+        "h": 32,
+        "region": [
+          352,
+          320,
+          128,
+          32
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "PlatformEdge3",
+        "parent": "Environment",
+        "p": "res://assets/art/props/hongqiao.png",
+        "x": 384,
+        "y": 544,
+        "w": 128,
+        "h": 32,
+        "region": [
+          352,
+          320,
+          128,
+          32
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "PlatformEdge4",
+        "parent": "Environment",
+        "p": "res://assets/art/props/hongqiao.png",
+        "x": 512,
+        "y": 544,
+        "w": 128,
+        "h": 32,
+        "region": [
+          352,
+          320,
+          128,
+          32
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "TrainCoach0",
+        "parent": "Environment",
+        "p": "res://assets/art/props/hongqiao.png",
+        "x": 0,
+        "y": 576,
+        "w": 256,
+        "h": 160,
+        "region": [
+          0,
+          320,
+          256,
+          160
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "TrainCoach1",
+        "parent": "Environment",
+        "p": "res://assets/art/props/hongqiao.png",
+        "x": 256,
+        "y": 576,
+        "w": 256,
+        "h": 160,
+        "region": [
+          0,
+          320,
+          256,
+          160
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "TrainCoach2",
+        "parent": "Environment",
+        "p": "res://assets/art/props/hongqiao.png",
+        "x": 512,
+        "y": 576,
+        "w": 128,
+        "h": 160,
+        "region": [
+          0,
+          320,
+          128,
+          160
+        ]
+      },
+      {
+        "kind": "label",
+        "name": "PlatformSign",
+        "parent": "Environment",
+        "x": 202,
+        "y": 503,
+        "t": "SUZHOU  •  ARRIVALS",
+        "width": 236,
+        "size": 12,
+        "c": "fff0bd"
+      },
+      {
+        "kind": "collision",
+        "name": "UpperConcourse",
+        "parent": "Walkable",
+        "x": 320,
+        "y": 263,
+        "w": 596,
+        "h": 100
+      },
+      {
+        "kind": "collision",
+        "name": "UpEscalator",
+        "parent": "Walkable",
+        "x": 268,
+        "y": 404,
+        "w": 80,
+        "h": 216
+      },
+      {
+        "kind": "collision",
+        "name": "DownEscalator",
+        "parent": "Walkable",
+        "x": 368,
+        "y": 404,
+        "w": 84,
+        "h": 216
+      },
+      {
+        "kind": "collision",
+        "name": "LowerPlatform",
+        "parent": "Walkable",
+        "x": 320,
+        "y": 512,
+        "w": 596,
+        "h": 64
+      },
+      {
+        "kind": "marker",
+        "name": "suzhou_station_suzhou_waiting_room",
+        "parent": "Exits",
+        "x": 64,
+        "y": 520
+      },
+      {
+        "kind": "marker",
+        "name": "suzhou_station_suzhou_information",
+        "parent": "Exits",
+        "x": 576,
+        "y": 520
+      },
+      {
+        "kind": "marker",
+        "name": "suzhou_station_suzhou_waiting_room",
+        "parent": "SpawnPoints",
+        "x": 64,
+        "y": 520
+      },
+      {
+        "kind": "marker",
+        "name": "suzhou_station_suzhou_information",
+        "parent": "SpawnPoints",
+        "x": 576,
+        "y": 520
       }
     ]
   },
@@ -15828,7 +16441,7 @@
         "kind": "texture",
         "name": "StationWall",
         "parent": "Environment",
-        "p": "res://assets/art/props/high_speed_rail.png",
+        "p": "res://assets/art/props/hongqiao.png",
         "x": 0,
         "y": 32,
         "w": 128,
@@ -15896,7 +16509,7 @@
         "kind": "texture",
         "name": "StationWall_2",
         "parent": "Environment",
-        "p": "res://assets/art/props/high_speed_rail.png",
+        "p": "res://assets/art/props/hongqiao.png",
         "x": 128,
         "y": 32,
         "w": 128,
@@ -15964,7 +16577,7 @@
         "kind": "texture",
         "name": "StationWall_3",
         "parent": "Environment",
-        "p": "res://assets/art/props/high_speed_rail.png",
+        "p": "res://assets/art/props/hongqiao.png",
         "x": 256,
         "y": 32,
         "w": 128,
@@ -16032,7 +16645,7 @@
         "kind": "texture",
         "name": "StationWall_4",
         "parent": "Environment",
-        "p": "res://assets/art/props/high_speed_rail.png",
+        "p": "res://assets/art/props/hongqiao.png",
         "x": 384,
         "y": 32,
         "w": 128,
@@ -16100,7 +16713,7 @@
         "kind": "texture",
         "name": "StationWall_5",
         "parent": "Environment",
-        "p": "res://assets/art/props/high_speed_rail.png",
+        "p": "res://assets/art/props/hongqiao.png",
         "x": 512,
         "y": 32,
         "w": 128,
@@ -16166,45 +16779,11 @@
       },
       {
         "kind": "texture",
-        "name": "StationGate",
-        "parent": "Environment",
-        "p": "res://assets/art/props/suzhou_routes.png",
-        "x": 152,
-        "y": 0,
-        "w": 128,
-        "h": 160,
-        "region": [
-          544,
-          0,
-          128,
-          160
-        ],
-        "tint": null
-      },
-      {
-        "kind": "texture",
-        "name": "StationGate_2",
-        "parent": "Environment",
-        "p": "res://assets/art/props/suzhou_routes.png",
-        "x": 408,
-        "y": 0,
-        "w": 128,
-        "h": 160,
-        "region": [
-          544,
-          0,
-          128,
-          160
-        ],
-        "tint": null
-      },
-      {
-        "kind": "texture",
         "name": "Flowerbed",
         "parent": "Environment",
         "p": "res://assets/art/props/pingjiang.png",
-        "x": 148,
-        "y": 118,
+        "x": 8,
+        "y": 112,
         "w": 96,
         "h": 64,
         "region": [
@@ -16220,8 +16799,8 @@
         "name": "Flowerbed_2",
         "parent": "Environment",
         "p": "res://assets/art/props/pingjiang.png",
-        "x": 436,
-        "y": 118,
+        "x": 352,
+        "y": 112,
         "w": 96,
         "h": 64,
         "region": [
@@ -16233,49 +16812,12 @@
         "tint": null
       },
       {
-        "kind": "texture",
-        "name": "StationDoor",
-        "parent": "Environment",
-        "p": "res://assets/art/props/high_speed_rail.png",
-        "x": 58,
-        "y": 46,
-        "w": 64,
-        "h": 128,
-        "region": [
-          384,
-          128,
-          64,
-          128
-        ],
-        "tint": null
-      },
-      {
-        "kind": "sign",
-        "name": "StationSign",
-        "parent": "Environment",
-        "x": 52,
-        "y": 84,
-        "t": "STATION",
-        "size": 10,
-        "width": null
-      },
-      {
         "kind": "sign",
         "name": "TaxiSign",
         "parent": "Environment",
-        "x": 264,
-        "y": 76,
-        "t": "SOUTH SQUARE  •  TAXI",
-        "size": 10,
-        "width": null
-      },
-      {
-        "kind": "sign",
-        "name": "TownSign",
-        "parent": "Environment",
-        "x": 504,
-        "y": 120,
-        "t": "WALK TO TOWN →",
+        "x": 350,
+        "y": 48,
+        "t": "TAXI  •  PICKUP POINT",
         "size": 10,
         "width": null
       },
@@ -16283,7 +16825,7 @@
         "kind": "marker",
         "name": "station_rank",
         "parent": "SpawnPoints",
-        "x": 180,
+        "x": 216,
         "y": 229
       },
       {
@@ -16297,14 +16839,14 @@
         "kind": "marker",
         "name": "station_rank_suzhou_station",
         "parent": "Exits",
-        "x": 90,
+        "x": 216,
         "y": 218
       },
       {
         "kind": "marker",
         "name": "station_rank_suzhou_station",
         "parent": "SpawnPoints",
-        "x": 180,
+        "x": 216,
         "y": 229
       },
       {
@@ -16320,6 +16862,76 @@
         "parent": "SpawnPoints",
         "x": 550,
         "y": 237
+      },
+      {
+        "kind": "texture",
+        "name": "Flowerbed_3",
+        "parent": "Environment",
+        "p": "res://assets/art/props/pingjiang.png",
+        "x": 536,
+        "y": 112,
+        "w": 96,
+        "h": 64,
+        "region": [
+          0,
+          160,
+          96,
+          64
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "StationEntrance",
+        "parent": "Environment",
+        "p": "res://assets/art/props/suzhou/station/Modern Station Glass Doors_ Entrance and Exit.png",
+        "x": 124,
+        "y": 32,
+        "w": 184,
+        "h": 128,
+        "region": [
+          52,
+          352,
+          633,
+          429
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "OutdoorBench",
+        "parent": "Environment",
+        "p": "res://assets/art/props/general/Pixel Art Bench Sprite Sheet.png",
+        "x": 452,
+        "y": 138,
+        "w": 80,
+        "h": 40,
+        "region": [
+          96,
+          222,
+          1092,
+          548
+        ]
+      },
+      {
+        "kind": "label",
+        "name": "EntranceLabel",
+        "parent": "Environment",
+        "x": 124,
+        "y": 22,
+        "t": "苏州站  •  STATION",
+        "width": 184,
+        "size": 12,
+        "c": "fff0bd"
+      },
+      {
+        "kind": "label",
+        "name": "TownLabel",
+        "parent": "Environment",
+        "x": 504,
+        "y": 88,
+        "t": "WALK TO TOWN →",
+        "width": 103,
+        "size": 10,
+        "c": "fff0bd"
       }
     ]
   },
@@ -29842,6 +30454,844 @@
         "w": 16,
         "h": 1,
         "c": "ffb77143"
+      }
+    ]
+  },
+  "day_suzhou_waiting_room": {
+    "key": "day_suzhou_waiting_room",
+    "chunks": [
+      "airport_floor",
+      "native_suzhou_service"
+    ],
+    "origin": 0,
+    "scroll": true,
+    "nodes": [
+      {
+        "kind": "rect",
+        "name": "Background",
+        "parent": "Environment",
+        "x": 0,
+        "y": 0,
+        "w": 640,
+        "h": 360,
+        "c": "253448"
+      },
+      {
+        "kind": "tilemap",
+        "name": "ConcourseFloor",
+        "parent": "Environment",
+        "p": "res://assets/tilesets/high_speed_rail.tres",
+        "x": 16,
+        "y": 16,
+        "cells": [
+          [
+            0,
+            5,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            0,
+            7,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            0,
+            9,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            2,
+            5,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            2,
+            7,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            2,
+            9,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            4,
+            5,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            4,
+            7,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            4,
+            9,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            6,
+            5,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            6,
+            7,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            6,
+            9,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            8,
+            5,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            8,
+            7,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            8,
+            9,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            10,
+            5,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            10,
+            7,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            10,
+            9,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            12,
+            5,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            12,
+            7,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            12,
+            9,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            14,
+            5,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            14,
+            7,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            14,
+            9,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            16,
+            5,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            16,
+            7,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            16,
+            9,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            18,
+            5,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            18,
+            7,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            18,
+            9,
+            0,
+            10,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "WallWest",
+        "parent": "Environment",
+        "p": "res://assets/art/props/hongqiao.png",
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 192,
+        "region": [
+          0,
+          0,
+          256,
+          192
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "WallCentre",
+        "parent": "Environment",
+        "p": "res://assets/art/props/hongqiao.png",
+        "x": 256,
+        "y": 0,
+        "w": 256,
+        "h": 192,
+        "region": [
+          0,
+          0,
+          256,
+          192
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "WallEast",
+        "parent": "Environment",
+        "p": "res://assets/art/props/hongqiao.png",
+        "x": 512,
+        "y": 0,
+        "w": 128,
+        "h": 192,
+        "region": [
+          0,
+          0,
+          128,
+          192
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "BenchWest",
+        "parent": "Environment",
+        "p": "res://assets/art/props/hongqiao.png",
+        "x": 64,
+        "y": 140,
+        "w": 192,
+        "h": 64,
+        "region": [
+          128,
+          192,
+          192,
+          64
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "BenchEast",
+        "parent": "Environment",
+        "p": "res://assets/art/props/hongqiao.png",
+        "x": 320,
+        "y": 140,
+        "w": 192,
+        "h": 64,
+        "region": [
+          128,
+          192,
+          192,
+          64
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "ReturnDoor",
+        "parent": "Environment",
+        "p": "res://assets/art/props/high_speed_rail.png",
+        "x": 530,
+        "y": 57,
+        "w": 64,
+        "h": 128,
+        "region": [
+          384,
+          128,
+          64,
+          128
+        ]
+      },
+      {
+        "kind": "label",
+        "name": "RoomSign",
+        "parent": "Environment",
+        "x": 192,
+        "y": 132,
+        "t": "WAITING ROOM",
+        "width": 256,
+        "size": 13,
+        "c": "fff0bd"
+      },
+      {
+        "kind": "label",
+        "name": "ReturnSign",
+        "parent": "Environment",
+        "x": 508,
+        "y": 50,
+        "t": "PLATFORM",
+        "width": 112,
+        "size": 11,
+        "c": "fff0bd"
+      },
+      {
+        "kind": "collision",
+        "name": "RoomFloor",
+        "parent": "Walkable",
+        "x": 320,
+        "y": 263,
+        "w": 596,
+        "h": 100
+      },
+      {
+        "kind": "marker",
+        "name": "suzhou_waiting_room",
+        "parent": "SpawnPoints",
+        "x": 550,
+        "y": 263
+      },
+      {
+        "kind": "marker",
+        "name": "suzhou_waiting_room",
+        "parent": "Objectives",
+        "x": 320,
+        "y": 217
+      },
+      {
+        "kind": "marker",
+        "name": "suzhou_waiting_room_suzhou_station",
+        "parent": "Exits",
+        "x": 562,
+        "y": 217
+      }
+    ]
+  },
+  "day_suzhou_information": {
+    "key": "day_suzhou_information",
+    "chunks": [
+      "airport_floor",
+      "native_suzhou_service"
+    ],
+    "origin": 0,
+    "scroll": true,
+    "nodes": [
+      {
+        "kind": "rect",
+        "name": "Background",
+        "parent": "Environment",
+        "x": 0,
+        "y": 0,
+        "w": 640,
+        "h": 360,
+        "c": "253448"
+      },
+      {
+        "kind": "tilemap",
+        "name": "ConcourseFloor",
+        "parent": "Environment",
+        "p": "res://assets/tilesets/high_speed_rail.tres",
+        "x": 16,
+        "y": 16,
+        "cells": [
+          [
+            0,
+            5,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            0,
+            7,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            0,
+            9,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            2,
+            5,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            2,
+            7,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            2,
+            9,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            4,
+            5,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            4,
+            7,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            4,
+            9,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            6,
+            5,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            6,
+            7,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            6,
+            9,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            8,
+            5,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            8,
+            7,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            8,
+            9,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            10,
+            5,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            10,
+            7,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            10,
+            9,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            12,
+            5,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            12,
+            7,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            12,
+            9,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            14,
+            5,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            14,
+            7,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            14,
+            9,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            16,
+            5,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            16,
+            7,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            16,
+            9,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            18,
+            5,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            18,
+            7,
+            0,
+            10,
+            0,
+            0
+          ],
+          [
+            18,
+            9,
+            0,
+            10,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "WallWest",
+        "parent": "Environment",
+        "p": "res://assets/art/props/hongqiao.png",
+        "x": 0,
+        "y": 0,
+        "w": 256,
+        "h": 192,
+        "region": [
+          0,
+          0,
+          256,
+          192
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "WallCentre",
+        "parent": "Environment",
+        "p": "res://assets/art/props/hongqiao.png",
+        "x": 256,
+        "y": 0,
+        "w": 256,
+        "h": 192,
+        "region": [
+          0,
+          0,
+          256,
+          192
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "WallEast",
+        "parent": "Environment",
+        "p": "res://assets/art/props/hongqiao.png",
+        "x": 512,
+        "y": 0,
+        "w": 128,
+        "h": 192,
+        "region": [
+          0,
+          0,
+          128,
+          192
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "InformationCounter",
+        "parent": "Environment",
+        "p": "res://assets/art/props/hongqiao.png",
+        "x": 224,
+        "y": 140,
+        "w": 192,
+        "h": 64,
+        "region": [
+          320,
+          192,
+          192,
+          64
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "DepartureBoard",
+        "parent": "Environment",
+        "p": "res://assets/art/props/hongqiao.png",
+        "x": 192,
+        "y": 12,
+        "w": 254,
+        "h": 108,
+        "region": [
+          770,
+          32,
+          254,
+          108
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "ReturnDoor",
+        "parent": "Environment",
+        "p": "res://assets/art/props/high_speed_rail.png",
+        "x": 530,
+        "y": 57,
+        "w": 64,
+        "h": 128,
+        "region": [
+          384,
+          128,
+          64,
+          128
+        ]
+      },
+      {
+        "kind": "label",
+        "name": "RoomSign",
+        "parent": "Environment",
+        "x": 192,
+        "y": 132,
+        "t": "INFORMATION",
+        "width": 256,
+        "size": 13,
+        "c": "fff0bd"
+      },
+      {
+        "kind": "label",
+        "name": "ReturnSign",
+        "parent": "Environment",
+        "x": 508,
+        "y": 50,
+        "t": "PLATFORM",
+        "width": 112,
+        "size": 11,
+        "c": "fff0bd"
+      },
+      {
+        "kind": "collision",
+        "name": "RoomFloor",
+        "parent": "Walkable",
+        "x": 320,
+        "y": 263,
+        "w": 596,
+        "h": 100
+      },
+      {
+        "kind": "marker",
+        "name": "suzhou_information",
+        "parent": "SpawnPoints",
+        "x": 550,
+        "y": 263
+      },
+      {
+        "kind": "marker",
+        "name": "suzhou_information",
+        "parent": "Objectives",
+        "x": 320,
+        "y": 217
+      },
+      {
+        "kind": "marker",
+        "name": "suzhou_information_suzhou_station",
+        "parent": "Exits",
+        "x": 562,
+        "y": 217
       }
     ]
   }

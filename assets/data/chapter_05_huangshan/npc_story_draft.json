@@ -1,0 +1,2168 @@
+{
+  "status": "authored_dialogue_only_not_playable",
+  "chapter": 5,
+  "title": "Above the Clouds",
+  "city": "Huangshan, Anhui",
+  "teaching_contract": {
+    "max_new_words": 3,
+    "known_words_are_review": true,
+    "never_reveal_clue_english": true,
+    "model_then_independent_construction": true,
+    "delayed_review": "Use contextual review pools and the 300-word ledger; early evidence is not proof of learning. No new targets at bosses.",
+    "implementation": "Draft sequence schema intentionally not dispatched by runtime until scene, interaction, pronunciation, and prompt wiring are implemented."
+  },
+  "encounters": [
+    {
+      "dialogue_id": "huangshan.story.forecast_attendant.01",
+      "speaker": "Forecast Attendant",
+      "actor_id": "forecast_attendant",
+      "location": "Trailhead",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "天气",
+        "冷",
+        "热"
+      ],
+      "opening": "Before you walk, look at today's forecast. Is it cold or hot?",
+      "model": {
+        "tokens": [
+          "今天",
+          "天气",
+          "很",
+          "冷"
+        ],
+        "literal": "today · weather · very · cold",
+        "natural": "It's cold today."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "Before you walk, look at today's forecast. Is it cold or hot?"
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "今天",
+            "天气",
+            "很",
+            "冷"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "天气",
+              "pinyin": "tiānqì",
+              "meaning": "weather"
+            },
+            {
+              "word": "冷",
+              "pinyin": "lěng",
+              "meaning": "cold"
+            },
+            {
+              "word": "热",
+              "pinyin": "rè",
+              "meaning": "to warm up"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "天气",
+          "prompt": "What is the Mandarin for weather?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "冷",
+          "prompt": "What is the Mandarin for cold?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "热",
+          "prompt": "What is the Mandarin for to warm up?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "今天",
+            "天气",
+            "很",
+            "冷"
+          ],
+          "literal": "today · weather · very · cold",
+          "natural": "It's cold today."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Describe tomorrow's weather from a different icon."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "今天",
+            "天气",
+            "很",
+            "冷"
+          ],
+          "literal": "today · weather · very · cold",
+          "natural": "It's cold today."
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "huangshan.story.hiker.02",
+      "speaker": "Hiker",
+      "actor_id": "hiker",
+      "location": "Trailhead forecast",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "雨",
+        "下雨",
+        "雪"
+      ],
+      "opening": "Rain is falling in this picture; the other picture shows snow.",
+      "model": {
+        "tokens": [
+          "今天",
+          "下雨"
+        ],
+        "literal": "today · rain falls",
+        "natural": "It's raining today."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "Rain is falling in this picture; the other picture shows snow."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "今天",
+            "下雨"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "雨",
+              "pinyin": "yǔ",
+              "meaning": "rain"
+            },
+            {
+              "word": "下雨",
+              "pinyin": "xiàyǔ",
+              "meaning": "to rain"
+            },
+            {
+              "word": "雪",
+              "pinyin": "xuě",
+              "meaning": "snow"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "雨",
+          "prompt": "What is the Mandarin for rain?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "下雨",
+          "prompt": "What is the Mandarin for to rain?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "雪",
+          "prompt": "What is the Mandarin for snow?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "今天",
+            "下雨"
+          ],
+          "literal": "today · rain falls",
+          "natural": "It's raining today."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Match 雨 and 雪; explain 雨 above 雪 as a component. Choose a sheltered fictional route."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "今天",
+            "下雨"
+          ],
+          "literal": "today · rain falls",
+          "natural": "It's raining today."
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "huangshan.story.equipment_clerk.03",
+      "speaker": "Equipment Clerk",
+      "actor_id": "equipment_clerk",
+      "location": "Lodge shop",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "穿",
+        "衣服",
+        "件"
+      ],
+      "opening": "It's cold. Which clothes will you wear?",
+      "model": {
+        "tokens": [
+          "我",
+          "想",
+          "买",
+          "一",
+          "件",
+          "衣服"
+        ],
+        "literal": "I · want · buy · one · classifier · clothing",
+        "natural": "I'd like to buy an item of clothing."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "It's cold. Which clothes will you wear?"
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "我",
+            "想",
+            "买",
+            "一",
+            "件",
+            "衣服"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "穿",
+              "pinyin": "chuān",
+              "meaning": "to wear"
+            },
+            {
+              "word": "衣服",
+              "pinyin": "yīfu",
+              "meaning": "clothes"
+            },
+            {
+              "word": "件",
+              "pinyin": "jiàn",
+              "meaning": "item"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "穿",
+          "prompt": "What is the Mandarin for to wear?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "衣服",
+          "prompt": "What is the Mandarin for clothes?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "件",
+          "prompt": "What is the Mandarin for item?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "我",
+            "想",
+            "买",
+            "一",
+            "件",
+            "衣服"
+          ],
+          "literal": "I · want · buy · one · classifier · clothing",
+          "natural": "I'd like to buy an item of clothing."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Request two items of clothing; review prices and 件."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "我",
+            "想",
+            "买",
+            "一",
+            "件",
+            "衣服"
+          ],
+          "literal": "I · want · buy · one · classifier · clothing",
+          "natural": "I'd like to buy an item of clothing."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "天气",
+            "冷",
+            "热"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Lodge shop.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "huangshan.story.hiker.04",
+      "speaker": "Hiker",
+      "actor_id": "hiker",
+      "location": "Lodge shop",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "东西",
+        "新"
+      ],
+      "opening": "I left my new things here. Have you seen them?",
+      "model": {
+        "tokens": [
+          "这",
+          "件",
+          "衣服",
+          "很",
+          "新"
+        ],
+        "literal": "this · classifier · clothing · very · new",
+        "natural": "This item of clothing is new."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "I left my new things here. Have you seen them?"
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "这",
+            "件",
+            "衣服",
+            "很",
+            "新"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "东西",
+              "pinyin": "dōngxi",
+              "meaning": "thing"
+            },
+            {
+              "word": "新",
+              "pinyin": "xīn",
+              "meaning": "new"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "东西",
+          "prompt": "What is the Mandarin for thing?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "新",
+          "prompt": "What is the Mandarin for new?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "这",
+            "件",
+            "衣服",
+            "很",
+            "新"
+          ],
+          "literal": "this · classifier · clothing · very · new",
+          "natural": "This item of clothing is new."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Find the new item and describe the things on the shelf."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "这",
+            "件",
+            "衣服",
+            "很",
+            "新"
+          ],
+          "literal": "this · classifier · clothing · very · new",
+          "natural": "This item of clothing is new."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "雨",
+            "下雨",
+            "雪"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Lodge shop.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "huangshan.story.path_guide.05",
+      "speaker": "Path Guide",
+      "actor_id": "path_guide",
+      "location": "Trail junction",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "上",
+        "下",
+        "前"
+      ],
+      "opening": "The upper path is marked here. The shelter is ahead; the lower path is this way.",
+      "model": {
+        "tokens": [
+          "上",
+          "下",
+          "前"
+        ],
+        "literal": "up · down · front",
+        "natural": "Up, down, ahead (sign labels)."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "The upper path is marked here. The shelter is ahead; the lower path is this way."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "上",
+            "下",
+            "前"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "上",
+              "pinyin": "shàng",
+              "meaning": "(noun suffix) on; above"
+            },
+            {
+              "word": "下",
+              "pinyin": "xià",
+              "meaning": "below"
+            },
+            {
+              "word": "前",
+              "pinyin": "qián",
+              "meaning": "front"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "上",
+          "prompt": "What is the Mandarin for (noun suffix) on; above?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "下",
+          "prompt": "What is the Mandarin for below?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "前",
+          "prompt": "What is the Mandarin for front?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "上",
+            "下",
+            "前"
+          ],
+          "literal": "up · down · front",
+          "natural": "Up, down, ahead (sign labels)."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "First learn 前 and later combine with 边; use 上/下 on marked fictional paths."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "上",
+            "下",
+            "前"
+          ],
+          "literal": "up · down · front",
+          "natural": "Up, down, ahead (sign labels)."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "穿",
+            "衣服",
+            "件"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Trail junction.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "huangshan.story.lodge_helper.06",
+      "speaker": "Lodge Helper",
+      "actor_id": "lodge_helper",
+      "location": "Lodge entrance",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "后",
+        "里",
+        "外"
+      ],
+      "opening": "One friend is behind the lodge; another is inside.",
+      "model": {
+        "tokens": [
+          "里",
+          "外",
+          "后"
+        ],
+        "literal": "inside · outside · behind",
+        "natural": "Inside, outside, behind (sign labels)."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "One friend is behind the lodge; another is inside."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "里",
+            "外",
+            "后"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "后",
+              "pinyin": "hòu",
+              "meaning": "after"
+            },
+            {
+              "word": "里",
+              "pinyin": "lǐ",
+              "meaning": "inside"
+            },
+            {
+              "word": "外",
+              "pinyin": "wài",
+              "meaning": "outside"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "后",
+          "prompt": "What is the Mandarin for after?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "里",
+          "prompt": "What is the Mandarin for inside?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "外",
+          "prompt": "What is the Mandarin for outside?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "里",
+            "外",
+            "后"
+          ],
+          "literal": "inside · outside · behind",
+          "natural": "Inside, outside, behind (sign labels)."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Use 里 and 外 with known 在 before adding 边; identify the person behind the lodge."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "里",
+            "外",
+            "后"
+          ],
+          "literal": "inside · outside · behind",
+          "natural": "Inside, outside, behind (sign labels)."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "东西",
+            "新"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Lodge entrance.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "huangshan.story.trail_volunteer.07",
+      "speaker": "Trail Volunteer",
+      "actor_id": "trail_volunteer",
+      "location": "Shelter path",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "外边",
+        "边"
+      ],
+      "opening": "Wait outside the shelter. The group is on that side.",
+      "model": {
+        "tokens": [
+          "他",
+          "在",
+          "外边"
+        ],
+        "literal": "he · at · outside",
+        "natural": "He's outside."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "Wait outside the shelter. The group is on that side."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "他",
+            "在",
+            "外边"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "外边",
+              "pinyin": "wàibian",
+              "meaning": "outside"
+            },
+            {
+              "word": "边",
+              "pinyin": "biān",
+              "meaning": "side"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "外边",
+          "prompt": "What is the Mandarin for outside?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "边",
+          "prompt": "What is the Mandarin for side?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "他",
+            "在",
+            "外边"
+          ],
+          "literal": "he · at · outside",
+          "natural": "He's outside."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Give a different location using 前边 or 后边 after showing the compound meanings."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "他",
+            "在",
+            "外边"
+          ],
+          "literal": "he · at · outside",
+          "natural": "He's outside."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "上",
+            "下",
+            "前"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Shelter path.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "huangshan.story.lodge_host.08",
+      "speaker": "Lodge Host",
+      "actor_id": "lodge_host",
+      "location": "Departure board",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "半",
+        "一半",
+        "小时"
+      ],
+      "opening": "We have half an hour before the group leaves. Half the group is already here.",
+      "model": {
+        "tokens": [
+          "半",
+          "个",
+          "小时"
+        ],
+        "literal": "half · classifier · hour",
+        "natural": "Half an hour."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "We have half an hour before the group leaves. Half the group is already here."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "半",
+            "个",
+            "小时"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "半",
+              "pinyin": "bàn",
+              "meaning": "half"
+            },
+            {
+              "word": "一半",
+              "pinyin": "yībàn",
+              "meaning": "half"
+            },
+            {
+              "word": "小时",
+              "pinyin": "xiǎoshí",
+              "meaning": "hour"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "半",
+          "prompt": "What is the Mandarin for half?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "一半",
+          "prompt": "What is the Mandarin for half?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "小时",
+          "prompt": "What is the Mandarin for hour?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "半",
+            "个",
+            "小时"
+          ],
+          "literal": "half · classifier · hour",
+          "natural": "Half an hour."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Read one and a half hours and identify half of a group."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "半",
+            "个",
+            "小时"
+          ],
+          "literal": "half · classifier · hour",
+          "natural": "Half an hour."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "后",
+            "里",
+            "外"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Departure board.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "huangshan.story.lodge_host.09",
+      "speaker": "Lodge Host",
+      "actor_id": "lodge_host",
+      "location": "Departure board",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "分",
+        "时候",
+        "现在"
+      ],
+      "opening": "What time is it now? The group leaves at eight thirty.",
+      "model": {
+        "tokens": [
+          "现在",
+          "八",
+          "点",
+          "三",
+          "十",
+          "分"
+        ],
+        "literal": "now · eight · hour · thirty · minute",
+        "natural": "It's 8:30 now."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "What time is it now? The group leaves at eight thirty."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "现在",
+            "八",
+            "点",
+            "三",
+            "十",
+            "分"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "分",
+              "pinyin": "fēn",
+              "meaning": "minute (unit of time)"
+            },
+            {
+              "word": "时候",
+              "pinyin": "shíhou",
+              "meaning": "time"
+            },
+            {
+              "word": "现在",
+              "pinyin": "xiànzài",
+              "meaning": "now; at present; currently"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "分",
+          "prompt": "What is the Mandarin for minute (unit of time)?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "时候",
+          "prompt": "What is the Mandarin for time?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "现在",
+          "prompt": "What is the Mandarin for now; at present; currently?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "现在",
+            "八",
+            "点",
+            "三",
+            "十",
+            "分"
+          ],
+          "literal": "now · eight · hour · thirty · minute",
+          "natural": "It's 8:30 now."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Read a second clock; ask 什么时候 after demonstration; distinguish clock time from 正在."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "现在",
+            "八",
+            "点",
+            "三",
+            "十",
+            "分"
+          ],
+          "literal": "now · eight · hour · thirty · minute",
+          "natural": "It's 8:30 now."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "外边",
+            "边"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Departure board.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "huangshan.story.room_attendant.10",
+      "speaker": "Room Attendant",
+      "actor_id": "room_attendant",
+      "location": "Lodge room board",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "第",
+        "零"
+      ],
+      "opening": "Your group is first. The room code starts with zero.",
+      "model": {
+        "tokens": [
+          "第",
+          "一",
+          "个",
+          "房间"
+        ],
+        "literal": "ordinal · one · classifier · room",
+        "natural": "The first room."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "Your group is first. The room code starts with zero."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "第",
+            "一",
+            "个",
+            "房间"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "第",
+              "pinyin": "dì",
+              "meaning": "(before a number) first, second, third, etc."
+            },
+            {
+              "word": "零",
+              "pinyin": "líng",
+              "meaning": "(placed between two numbers to indicate a smaller quantity followed by a larger one)"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "第",
+          "prompt": "What is the Mandarin for (before a number) first, second, third, etc.?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "零",
+          "prompt": "What is the Mandarin for (placed between two numbers to indicate a smaller quantity followed by a larger one)?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "第",
+            "一",
+            "个",
+            "房间"
+          ],
+          "literal": "ordinal · one · classifier · room",
+          "natural": "The first room."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Identify the third room and read code 零八."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "第",
+            "一",
+            "个",
+            "房间"
+          ],
+          "literal": "ordinal · one · classifier · room",
+          "natural": "The first room."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "半",
+            "一半",
+            "小时"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Lodge room board.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "huangshan.story.shelter_guest.11",
+      "speaker": "Shelter Guest",
+      "actor_id": "shelter_guest",
+      "location": "Foggy trail shelter",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "听",
+        "听见",
+        "问"
+      ],
+      "opening": "Listen! Did you hear the voices? Ask the guide where the group is.",
+      "model": {
+        "tokens": [
+          "我",
+          "听见",
+          "了"
+        ],
+        "literal": "I · hear successfully · completed",
+        "natural": "I heard it."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "Listen! Did you hear the voices? Ask the guide where the group is."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "我",
+            "听见",
+            "了"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "听",
+              "pinyin": "tīng",
+              "meaning": "to listen to; to hear"
+            },
+            {
+              "word": "听见",
+              "pinyin": "tīngjiàn",
+              "meaning": "to hear"
+            },
+            {
+              "word": "问",
+              "pinyin": "wèn",
+              "meaning": "to ask; to inquire"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "听",
+          "prompt": "What is the Mandarin for to listen to; to hear?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "听见",
+          "prompt": "What is the Mandarin for to hear?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "问",
+          "prompt": "What is the Mandarin for to ask; to inquire?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "我",
+            "听见",
+            "了"
+          ],
+          "literal": "I · hear successfully · completed",
+          "natural": "I heard it."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Contrast 听 with 听见, and recall 看/看见; ask a known location question."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "我",
+            "听见",
+            "了"
+          ],
+          "literal": "I · hear successfully · completed",
+          "natural": "I heard it."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "分",
+            "时候",
+            "现在"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Foggy trail shelter.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "huangshan.story.trail_guide.12",
+      "speaker": "Trail Guide",
+      "actor_id": "trail_guide",
+      "location": "Shelter",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "问题",
+        "说",
+        "说话"
+      ],
+      "opening": "I have a question. Someone is speaking outside.",
+      "model": {
+        "tokens": [
+          "他",
+          "正在",
+          "说话"
+        ],
+        "literal": "he · in progress · speak",
+        "natural": "He's speaking right now."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "I have a question. Someone is speaking outside."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "他",
+            "正在",
+            "说话"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "问题",
+              "pinyin": "wèntí",
+              "meaning": "problem"
+            },
+            {
+              "word": "说",
+              "pinyin": "shuō",
+              "meaning": "to speak; to talk; to say"
+            },
+            {
+              "word": "说话",
+              "pinyin": "shuōhuà",
+              "meaning": "to speak"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "问题",
+          "prompt": "What is the Mandarin for problem?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "说",
+          "prompt": "What is the Mandarin for to speak; to talk; to say?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "说话",
+          "prompt": "What is the Mandarin for to speak?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "他",
+            "正在",
+            "说话"
+          ],
+          "literal": "he · in progress · speak",
+          "natural": "He's speaking right now."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Build a sentence describing who is speaking now; ask a question."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "他",
+            "正在",
+            "说话"
+          ],
+          "literal": "he · in progress · speak",
+          "natural": "He's speaking right now."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "第",
+            "零"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Shelter.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "huangshan.story.unwell_guest.13",
+      "speaker": "Unwell Guest",
+      "actor_id": "unwell_guest",
+      "location": "Shelter",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "病",
+        "生病",
+        "看病"
+      ],
+      "opening": "I feel ill. The lodge staff can help me find a doctor.",
+      "model": {
+        "tokens": [
+          "我",
+          "生病",
+          "了"
+        ],
+        "literal": "I · become ill · changed state",
+        "natural": "I've fallen ill."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "I feel ill. The lodge staff can help me find a doctor."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "我",
+            "生病",
+            "了"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "病",
+              "pinyin": "bìng",
+              "meaning": "to fall ill"
+            },
+            {
+              "word": "生病",
+              "pinyin": "shēngbìng",
+              "meaning": "to fall ill"
+            },
+            {
+              "word": "看病",
+              "pinyin": "kànbìng",
+              "meaning": "to visit a doctor"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "病",
+          "prompt": "What is the Mandarin for to fall ill?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "生病",
+          "prompt": "What is the Mandarin for to fall ill?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "看病",
+          "prompt": "What is the Mandarin for to visit a doctor?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "我",
+            "生病",
+            "了"
+          ],
+          "literal": "I · become ill · changed state",
+          "natural": "I've fallen ill."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Tell the lodge host that another guest is ill; identify 看病 in a sign."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "我",
+            "生病",
+            "了"
+          ],
+          "literal": "I · become ill · changed state",
+          "natural": "I've fallen ill."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "听",
+            "听见",
+            "问"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Shelter.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "huangshan.story.clinic_receptionist.14",
+      "speaker": "Clinic Receptionist",
+      "actor_id": "clinic_receptionist",
+      "location": "Fictional clinic",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "医生",
+        "医院",
+        "对不起"
+      ],
+      "opening": "Sorry about the wait. The doctor is here; the hospital is elsewhere.",
+      "model": {
+        "tokens": [
+          "医生",
+          "在",
+          "这里"
+        ],
+        "literal": "doctor · at · here",
+        "natural": "The doctor is here."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "Sorry about the wait. The doctor is here; the hospital is elsewhere."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "医生",
+            "在",
+            "这里"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "医生",
+              "pinyin": "yīshēng",
+              "meaning": "doctor"
+            },
+            {
+              "word": "医院",
+              "pinyin": "yīyuàn",
+              "meaning": "hospital"
+            },
+            {
+              "word": "对不起",
+              "pinyin": "duìbuqǐ",
+              "meaning": "I'm sorry; excuse me; I beg your pardon"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "医生",
+          "prompt": "What is the Mandarin for doctor?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "医院",
+          "prompt": "What is the Mandarin for hospital?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "对不起",
+          "prompt": "What is the Mandarin for I'm sorry; excuse me; I beg your pardon?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "医生",
+            "在",
+            "这里"
+          ],
+          "literal": "doctor · at · here",
+          "natural": "The doctor is here."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Ask where the doctor is; identify the hospital and practise an apology."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "医生",
+            "在",
+            "这里"
+          ],
+          "literal": "doctor · at · here",
+          "natural": "The doctor is here."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "问题",
+            "说",
+            "说话"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Fictional clinic.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "huangshan.story.unwell_guest.15",
+      "speaker": "Unwell Guest",
+      "actor_id": "unwell_guest",
+      "location": "Shelter return",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "没关系",
+        "没事"
+      ],
+      "opening": "It's okay. Thank you for finding someone to help.",
+      "model": {
+        "tokens": [
+          "没关系"
+        ],
+        "literal": "it doesn't matter",
+        "natural": "It's okay."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "It's okay. Thank you for finding someone to help."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "没关系"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "没关系",
+              "pinyin": "méiguānxi",
+              "meaning": "it doesn't matter"
+            },
+            {
+              "word": "没事",
+              "pinyin": "méishì",
+              "meaning": "to be all right (out of danger or trouble)"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "没关系",
+          "prompt": "What is the Mandarin for it doesn't matter?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "没事",
+          "prompt": "What is the Mandarin for to be all right (out of danger or trouble)?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "没关系"
+          ],
+          "literal": "it doesn't matter",
+          "natural": "It's okay."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Respond naturally to an apology and distinguish 没事 as reassurance."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "没关系"
+          ],
+          "literal": "it doesn't matter",
+          "natural": "It's okay."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "病",
+            "生病",
+            "看病"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Shelter return.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "huangshan.story.shelter_host.16",
+      "speaker": "Shelter Host",
+      "actor_id": "shelter_host",
+      "location": "Shelter desk",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "能",
+        "可以",
+        "会"
+      ],
+      "opening": "Can you help? You may rest here. My friend knows how to speak Chinese.",
+      "model": {
+        "tokens": [
+          "我",
+          "可以",
+          "休息",
+          "吗"
+        ],
+        "literal": "I · may · rest · question",
+        "natural": "May I rest?"
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "Can you help? You may rest here. My friend knows how to speak Chinese."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "我",
+            "可以",
+            "休息",
+            "吗"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "能",
+              "pinyin": "néng",
+              "meaning": "can"
+            },
+            {
+              "word": "可以",
+              "pinyin": "kěyǐ",
+              "meaning": "can"
+            },
+            {
+              "word": "会",
+              "pinyin": "huì",
+              "meaning": "to be likely to; to be sure to"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "能",
+          "prompt": "What is the Mandarin for can?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "可以",
+          "prompt": "What is the Mandarin for can?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "会",
+          "prompt": "What is the Mandarin for to be likely to; to be sure to?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "我",
+            "可以",
+            "休息",
+            "吗"
+          ],
+          "literal": "I · may · rest · question",
+          "natural": "May I rest?"
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Demonstrate 能 as ability/circumstance, 会 learned skill, 可以 permission; ask to rest or say you know how to speak."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "我",
+            "可以",
+            "休息",
+            "吗"
+          ],
+          "literal": "I · may · rest · question",
+          "natural": "May I rest?"
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "医生",
+            "医院",
+            "对不起"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Shelter desk.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "huangshan.story.hiker.17",
+      "speaker": "Hiker",
+      "actor_id": "hiker",
+      "location": "Shelter bench",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "不要",
+        "没有",
+        "有点儿"
+      ],
+      "opening": "I don't want more tea. I don't have any food, and I'm a little cold.",
+      "model": {
+        "tokens": [
+          "我",
+          "有点儿",
+          "冷"
+        ],
+        "literal": "I · a little · cold",
+        "natural": "I'm a little cold."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "I don't want more tea. I don't have any food, and I'm a little cold."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "我",
+            "有点儿",
+            "冷"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "不要",
+              "pinyin": "bùyào",
+              "meaning": "don't!; must not"
+            },
+            {
+              "word": "没有",
+              "pinyin": "méiyǒu",
+              "meaning": "doesn't exist"
+            },
+            {
+              "word": "有点儿",
+              "pinyin": "yǒudiǎnr",
+              "meaning": "slightly"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "不要",
+          "prompt": "What is the Mandarin for don't!; must not?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "没有",
+          "prompt": "What is the Mandarin for doesn't exist?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "有点儿",
+          "prompt": "What is the Mandarin for slightly?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "我",
+            "有点儿",
+            "冷"
+          ],
+          "literal": "I · a little · cold",
+          "natural": "I'm a little cold."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Contrast 没有 with 不要; describe a different weather condition."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "我",
+            "有点儿",
+            "冷"
+          ],
+          "literal": "I · a little · cold",
+          "natural": "I'm a little cold."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "没关系",
+            "没事"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Shelter bench.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "huangshan.story.shelter_host.18",
+      "speaker": "Shelter Host",
+      "actor_id": "shelter_host",
+      "location": "Shelter doorway",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "太"
+      ],
+      "opening": "It's too cold outside. We'll wait here.",
+      "model": {
+        "tokens": [
+          "外边",
+          "太",
+          "冷",
+          "了"
+        ],
+        "literal": "outside · too · cold · state particle",
+        "natural": "It's too cold outside."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "It's too cold outside. We'll wait here."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "外边",
+            "太",
+            "冷",
+            "了"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "太",
+              "pinyin": "tài",
+              "meaning": "too (much)"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "太",
+          "prompt": "What is the Mandarin for too (much)?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "外边",
+            "太",
+            "冷",
+            "了"
+          ],
+          "literal": "outside · too · cold · state particle",
+          "natural": "It's too cold outside."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Compare 有点儿热 and 太热了, demonstrating each before recall."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "外边",
+            "太",
+            "冷",
+            "了"
+          ],
+          "literal": "outside · too · cold · state particle",
+          "natural": "It's too cold outside."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "能",
+            "可以",
+            "会"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Shelter doorway.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "huangshan.story.lodge_cook.19",
+      "speaker": "Lodge Cook",
+      "actor_id": "lodge_cook",
+      "location": "Lodge kitchen",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "做"
+      ],
+      "opening": "Can you help make something for the group?",
+      "model": {
+        "tokens": [
+          "你",
+          "会",
+          "做",
+          "什么"
+        ],
+        "literal": "you · know how · make · what",
+        "natural": "What can you make?"
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "Can you help make something for the group?"
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "你",
+            "会",
+            "做",
+            "什么"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "做",
+              "pinyin": "zuò",
+              "meaning": "to do, to carry out, to hold an event"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "做",
+          "prompt": "What is the Mandarin for to do, to carry out, to hold an event?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "你",
+            "会",
+            "做",
+            "什么"
+          ],
+          "literal": "you · know how · make · what",
+          "natural": "What can you make?"
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Describe the action with 做; revisit 杯子 and learned ability."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "你",
+            "会",
+            "做",
+            "什么"
+          ],
+          "literal": "you · know how · make · what",
+          "natural": "What can you make?"
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "不要",
+            "没有",
+            "有点儿"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Lodge kitchen.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "huangshan.story.mountain_keeper.20",
+      "speaker": "Mountain Keeper",
+      "actor_id": "mountain_keeper",
+      "location": "Summit terrace",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [],
+      "opening": "Everyone is together again. You listened, asked and helped. I recognise that seal.",
+      "model": {
+        "tokens": [
+          "你",
+          "听见",
+          "了",
+          "吗"
+        ],
+        "literal": "you · heard · completed · question",
+        "natural": "Did you hear it?"
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "Everyone is together again. You listened, asked and helped. I recognise that seal."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "你",
+            "听见",
+            "了",
+            "吗"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "你",
+            "听见",
+            "了",
+            "吗"
+          ],
+          "literal": "you · heard · completed · question",
+          "natural": "Did you hear it?"
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Three trail tokens: location, departure time and a spoken request. Earn Anhui seal and clue 3."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "你",
+            "听见",
+            "了",
+            "吗"
+          ],
+          "literal": "you · heard · completed · question",
+          "natural": "Did you hear it?"
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "太"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Summit terrace.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    }
+  ],
+  "clue_after_boss": {
+    "zh": "去景德镇。她会做杯子。",
+    "py": "Qù Jǐngdézhèn. Tā huì zuò bēizi.",
+    "tokens": [
+      "去",
+      "景德镇",
+      "她",
+      "会",
+      "做",
+      "杯子"
+    ],
+    "developer_dependency": "Teach 会 and 做 at the lodge, 杯子 in Hangzhou. Match a ceramic cup maker's emblem."
+  }
+}

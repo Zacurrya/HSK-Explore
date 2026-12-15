@@ -1,5 +1,9 @@
 [gd_scene format=3 uid="uid://b12ov4anmshm3"]
 
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="InteractionBubble"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/pudong_people.png" id="StoryPreviewSheet"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/pudong_people.png" id="CrowdPreviewSheet"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/pudong_people.png" id="NPCPreviewSheet"]
 [ext_resource type="Texture2D" uid="uid://b083ibckd8vi3" path="res://assets/art/props/station_counters.png" id="4_xi3bl"]
 [ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
 [ext_resource type="Texture2D" uid="uid://cumedm54512k5" path="res://assets/art/props/hongqiao.png" id="R2"]
@@ -4674,6 +4678,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Talk" type="Marker2D" parent="Environment/Coffee" unique_id=717517345]
+metadata/dialogue_id = "shanghai.hongqiao.1"
 position = Vector2(0, 233)
 
 [node name="Bubble" type="Marker2D" parent="Environment/Coffee" unique_id=1460719366]
@@ -4732,6 +4737,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Talk" type="Marker2D" parent="Environment/Tea" unique_id=109121290]
+metadata/dialogue_id = "shanghai.hongqiao.2"
 position = Vector2(0, 233)
 
 [node name="Bubble" type="Marker2D" parent="Environment/Tea" unique_id=1586787855]
@@ -4969,3 +4975,404 @@ position = Vector2(2210, 242)
 position = Vector2(2874, 242)
 
 [node name="Exits" type="Node2D" parent="." unique_id=1683222339]
+
+[node name="Actor_shanghai_hongqiao_0" type="Node2D" parent="NPCs"]
+position = Vector2(352, 295)
+metadata/dialogue_id = "shanghai.hongqiao.0"
+metadata/native_dialogue_sprite = true
+metadata/skin_index = 4
+[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_shanghai_hongqiao_0"]
+texture_filter = 1
+position = Vector2(0, -28.5)
+scale = Vector2(0.296875, 0.296875)
+texture = ExtResource("NPCPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 192)
+
+[node name="Actor_shanghai_hongqiao_3" type="Node2D" parent="NPCs"]
+position = Vector2(1535, 285)
+metadata/dialogue_id = "shanghai.hongqiao.3"
+metadata/native_dialogue_sprite = true
+metadata/skin_index = 3
+[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_shanghai_hongqiao_3"]
+texture_filter = 1
+position = Vector2(0, -28.5)
+scale = Vector2(0.296875, 0.296875)
+texture = ExtResource("NPCPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 576, 128, 192)
+
+[node name="Actor_shanghai_hongqiao_4" type="Node2D" parent="NPCs"]
+position = Vector2(2096, 560)
+metadata/dialogue_id = "shanghai.hongqiao.4"
+metadata/native_dialogue_sprite = true
+metadata/skin_index = 5
+[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_shanghai_hongqiao_4"]
+texture_filter = 1
+position = Vector2(0, -28.5)
+scale = Vector2(0.296875, 0.296875)
+texture = ExtResource("NPCPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 192, 128, 192)
+
+[node name="Actor_shanghai_hongqiao_5" type="Node2D" parent="NPCs"]
+position = Vector2(2685, 431)
+metadata/dialogue_id = "shanghai.hongqiao.5"
+metadata/native_dialogue_sprite = true
+metadata/skin_index = 7
+[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_shanghai_hongqiao_5"]
+texture_filter = 1
+position = Vector2(0, -28.5)
+scale = Vector2(0.296875, 0.296875)
+texture = ExtResource("NPCPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 576, 128, 192)
+
+[node name="Actor_shanghai_hongqiao_6" type="Node2D" parent="NPCs"]
+position = Vector2(3150, 284)
+metadata/dialogue_id = "shanghai.hongqiao.6"
+metadata/native_dialogue_sprite = true
+metadata/skin_index = 4
+[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_shanghai_hongqiao_6"]
+texture_filter = 1
+position = Vector2(0, -28.5)
+scale = Vector2(0.296875, 0.296875)
+texture = ExtResource("NPCPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 192)
+
+[node name="Crowd_day_rail_0" type="Node2D" parent="NPCs"]
+position = Vector2(76, 275)
+metadata/crowd_room = "day_rail"
+metadata/skin_index = 0
+metadata/pace = 54.0
+metadata/route = PackedVector2Array(-42, 275, 3626, 275)
+metadata/lane = Vector2(258, 292)
+[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_0"]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("CrowdPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 192)
+
+[node name="Crowd_day_rail_1" type="Node2D" parent="NPCs"]
+position = Vector2(300, 425)
+metadata/crowd_room = "day_rail"
+metadata/skin_index = 1
+metadata/pace = 61.0
+metadata/route = PackedVector2Array(3626, 425, -42, 425)
+metadata/lane = Vector2(408, 442)
+[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_1"]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("CrowdPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 192, 128, 192)
+
+[node name="Crowd_day_rail_2" type="Node2D" parent="NPCs"]
+position = Vector2(524, 558)
+metadata/crowd_room = "day_rail"
+metadata/skin_index = 2
+metadata/pace = 68.0
+metadata/route = PackedVector2Array(-42, 558, 3626, 558)
+metadata/lane = Vector2(541, 575)
+[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_2"]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("CrowdPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 384, 128, 192)
+
+[node name="Crowd_day_rail_3" type="Node2D" parent="NPCs"]
+position = Vector2(748, 275)
+metadata/crowd_room = "day_rail"
+metadata/skin_index = 3
+metadata/pace = 75.0
+metadata/route = PackedVector2Array(3626, 275, -42, 275)
+metadata/lane = Vector2(258, 292)
+[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_3"]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("CrowdPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 576, 128, 192)
+
+[node name="Crowd_day_rail_4" type="Node2D" parent="NPCs"]
+position = Vector2(972, 425)
+metadata/crowd_room = "day_rail"
+metadata/skin_index = 4
+metadata/pace = 54.0
+metadata/route = PackedVector2Array(-42, 425, 3626, 425)
+metadata/lane = Vector2(408, 442)
+[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_4"]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("CrowdPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 192)
+
+[node name="Crowd_day_rail_5" type="Node2D" parent="NPCs"]
+position = Vector2(1196, 558)
+metadata/crowd_room = "day_rail"
+metadata/skin_index = 5
+metadata/pace = 61.0
+metadata/route = PackedVector2Array(3626, 558, -42, 558)
+metadata/lane = Vector2(541, 575)
+[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_5"]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("CrowdPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 192, 128, 192)
+
+[node name="Crowd_day_rail_6" type="Node2D" parent="NPCs"]
+position = Vector2(1420, 275)
+metadata/crowd_room = "day_rail"
+metadata/skin_index = 6
+metadata/pace = 68.0
+metadata/route = PackedVector2Array(-42, 275, 3626, 275)
+metadata/lane = Vector2(258, 292)
+[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_6"]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("CrowdPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 384, 128, 192)
+
+[node name="Crowd_day_rail_7" type="Node2D" parent="NPCs"]
+position = Vector2(1644, 425)
+metadata/crowd_room = "day_rail"
+metadata/skin_index = 7
+metadata/pace = 75.0
+metadata/route = PackedVector2Array(3626, 425, -42, 425)
+metadata/lane = Vector2(408, 442)
+[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_7"]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("CrowdPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 576, 128, 192)
+
+[node name="Crowd_day_rail_8" type="Node2D" parent="NPCs"]
+position = Vector2(1868, 558)
+metadata/crowd_room = "day_rail"
+metadata/skin_index = 0
+metadata/pace = 54.0
+metadata/route = PackedVector2Array(-42, 558, 3626, 558)
+metadata/lane = Vector2(541, 575)
+[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_8"]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("CrowdPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 192)
+
+[node name="Crowd_day_rail_9" type="Node2D" parent="NPCs"]
+position = Vector2(2092, 275)
+metadata/crowd_room = "day_rail"
+metadata/skin_index = 1
+metadata/pace = 61.0
+metadata/route = PackedVector2Array(3626, 275, -42, 275)
+metadata/lane = Vector2(258, 292)
+[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_9"]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("CrowdPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 192, 128, 192)
+
+[node name="Crowd_day_rail_10" type="Node2D" parent="NPCs"]
+position = Vector2(2316, 425)
+metadata/crowd_room = "day_rail"
+metadata/skin_index = 2
+metadata/pace = 68.0
+metadata/route = PackedVector2Array(-42, 425, 3626, 425)
+metadata/lane = Vector2(408, 442)
+[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_10"]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("CrowdPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 384, 128, 192)
+
+[node name="Crowd_day_rail_11" type="Node2D" parent="NPCs"]
+position = Vector2(2540, 558)
+metadata/crowd_room = "day_rail"
+metadata/skin_index = 3
+metadata/pace = 75.0
+metadata/route = PackedVector2Array(3626, 558, -42, 558)
+metadata/lane = Vector2(541, 575)
+[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_11"]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("CrowdPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 576, 128, 192)
+
+[node name="Crowd_day_rail_12" type="Node2D" parent="NPCs"]
+position = Vector2(2764, 275)
+metadata/crowd_room = "day_rail"
+metadata/skin_index = 4
+metadata/pace = 54.0
+metadata/route = PackedVector2Array(-42, 275, 3626, 275)
+metadata/lane = Vector2(258, 292)
+[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_12"]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("CrowdPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 192)
+
+[node name="Crowd_day_rail_13" type="Node2D" parent="NPCs"]
+position = Vector2(2988, 425)
+metadata/crowd_room = "day_rail"
+metadata/skin_index = 5
+metadata/pace = 61.0
+metadata/route = PackedVector2Array(3626, 425, -42, 425)
+metadata/lane = Vector2(408, 442)
+[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_13"]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("CrowdPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 192, 128, 192)
+
+[node name="Crowd_day_rail_14" type="Node2D" parent="NPCs"]
+position = Vector2(3212, 558)
+metadata/crowd_room = "day_rail"
+metadata/skin_index = 6
+metadata/pace = 68.0
+metadata/route = PackedVector2Array(-42, 558, 3626, 558)
+metadata/lane = Vector2(541, 575)
+[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_14"]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("CrowdPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 384, 128, 192)
+
+[node name="Crowd_day_rail_15" type="Node2D" parent="NPCs"]
+position = Vector2(3436, 275)
+metadata/crowd_room = "day_rail"
+metadata/skin_index = 7
+metadata/pace = 75.0
+metadata/route = PackedVector2Array(3626, 275, -42, 275)
+metadata/lane = Vector2(258, 292)
+[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_15"]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("CrowdPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 576, 128, 192)
+
+[node name="GatePair" type="Node2D" parent="NPCs"]
+position = Vector2(663, 217)
+metadata/dialogue_id = "shanghai.story.gate_pair"
+[node name="Sprite" type="Sprite2D" parent="NPCs/GatePair"]
+texture_filter = 1
+position = Vector2(0, -28.5)
+scale = Vector2(0.296875, 0.296875)
+texture = ExtResource("StoryPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 192, 128, 192)
+
+[node name="GateFour" type="Node2D" parent="NPCs"]
+position = Vector2(1190, 215)
+metadata/dialogue_id = "shanghai.story.gate_four"
+[node name="Sprite" type="Sprite2D" parent="NPCs/GateFour"]
+texture_filter = 1
+position = Vector2(0, -28.5)
+scale = Vector2(0.296875, 0.296875)
+texture = ExtResource("StoryPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 384, 128, 192)
+
+[node name="GateCompanion" type="Node2D" parent="NPCs"]
+position = Vector2(1231, 215)
+metadata/dialogue_id = "shanghai.story.gate_companion"
+[node name="Sprite" type="Sprite2D" parent="NPCs/GateCompanion"]
+texture_filter = 1
+position = Vector2(0, -28.5)
+scale = Vector2(0.296875, 0.296875)
+texture = ExtResource("StoryPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 192, 128, 192)
+
+[node name="RailVisitor" type="Node2D" parent="NPCs"]
+position = Vector2(2240, 212)
+metadata/dialogue_id = "shanghai.story.rail_visitor"
+[node name="Sprite" type="Sprite2D" parent="NPCs/RailVisitor"]
+texture_filter = 1
+position = Vector2(0, -28.5)
+scale = Vector2(0.296875, 0.296875)
+texture = ExtResource("StoryPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 192)
+
+[node name="ConductorLu" type="Node2D" parent="NPCs"]
+position = Vector2(2920, 213)
+metadata/dialogue_id = "boss.J-boarding"
+metadata/boss_actor = true
+[node name="Sprite" type="Sprite2D" parent="NPCs/ConductorLu"]
+texture_filter = 1
+position = Vector2(0, -31.5)
+scale = Vector2(0.328125, 0.328125)
+texture = ExtResource("StoryPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 576, 128, 192)
+
+[node name="InteractionBubble" parent="NPCs/Actor_shanghai_hongqiao_0" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -64)
+kind = "blue"
+dialogue_id = "shanghai.hongqiao.0"
+
+[node name="InteractionBubble" parent="Environment/Coffee/Bubble" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, 0)
+kind = "blue"
+dialogue_id = "shanghai.hongqiao.1"
+
+[node name="InteractionBubble" parent="Environment/Tea/Bubble" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, 0)
+kind = "blue"
+dialogue_id = "shanghai.hongqiao.2"
+
+[node name="InteractionBubble" parent="NPCs/Actor_shanghai_hongqiao_3" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -64)
+kind = "blue"
+dialogue_id = "shanghai.hongqiao.3"
+
+[node name="InteractionBubble" parent="NPCs/Actor_shanghai_hongqiao_4" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -64)
+kind = "blue"
+dialogue_id = "shanghai.hongqiao.4"
+
+[node name="InteractionBubble" parent="NPCs/Actor_shanghai_hongqiao_5" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -64)
+kind = "blue"
+dialogue_id = "shanghai.hongqiao.5"
+
+[node name="InteractionBubble" parent="NPCs/Actor_shanghai_hongqiao_6" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -64)
+kind = "blue"
+dialogue_id = "shanghai.hongqiao.6"
+
+[node name="InteractionBubble" parent="NPCs/ConductorLu" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -71)
+kind = "orange"
+dialogue_id = "boss.J-boarding"

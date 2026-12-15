@@ -1,0 +1,367 @@
+{
+  "passport_politeness_text_1": "你好 (nǐ hǎo) is an everyday greeting. 您好 (nín hǎo) is more respectful, especially with older people or in formal situations.",
+  "passport_greet_text_1": "您好",
+  "passport_greet_text_2": "Say hello to the officer (respectfully).",
+  "passport_origin_tokens_1": [
+    "你",
+    "是",
+    "哪",
+    "国",
+    "人"
+  ],
+  "passport_origin_text_2": "你是哪国人？",
+  "passport_origin_text_3": "nǐ shì nǎ guó rén _",
+  "passport_origin_recall_tokens_1": [
+    "你",
+    "是",
+    "哪",
+    "国",
+    "人",
+    "？"
+  ],
+  "passport_origin_recall_text_2": "你是哪国人？",
+  "passport_origin_recall_text_3": "What is the officer asking you?",
+  "passport_origin_answer_text_1": "Think back to the woman in the queue.",
+  "passport_origin_answer_tokens_2": [
+    "我",
+    "是",
+    "美国",
+    "人"
+  ],
+  "passport_origin_reply_tokens_1": [
+    "我",
+    "是",
+    "美国",
+    "人"
+  ],
+  "passport_origin_reply_text_2": "Say: I am from America.",
+  "passport_origin_reply_text_3": "美国",
+  "passport_origin_feedback_text_1": "我是美国人。",
+  "passport_origin_feedback_text_2": "wǒ shì měi guó rén _",
+  "passport_origin_feedback_text_3": "Literal: I be America person.",
+  "passport_origin_feedback_text_4": "I am from America.",
+  "passport_region_reaction_text_1": "Weird… your passport says you're ",
+  "passport_region_followup_text_1": "Well, at least my Chinese was right.",
+  "bag_man_question_tokens_1": [
+    "那",
+    "是",
+    "你",
+    "的",
+    "包",
+    "吗"
+  ],
+  "bag_man_question_text_2": "那是你的包吗？",
+  "bag_man_hesitate_text_1": "I glance at my suitcase. I recognise some words, but I'm not sure what he means.",
+  "bag_man_apology_text_1": "Oh, sorry! You're still learning Chinese, aren't you? Let me explain.",
+  "bag_man_words_tokens_1": [
+    "那",
+    "是",
+    "你",
+    "的",
+    "包"
+  ],
+  "bag_man_context_text_1": "那是你的包吗？",
+  "bag_man_context_text_2": "I was asking if that's your bag. Notice the extra character at the end?",
+  "bag_man_particle_tokens_1": [
+    "吗"
+  ],
+  "bag_man_explain_text_1": "Adding that particle to a statement turns it into a yes-or-no question.",
+  "bag_man_recall_text_1": "那是你的包＿？",
+  "bag_man_recall_text_2": "nà shì nǐ de bāo _ _",
+  "bag_man_recall_text_3": "Which particle makes this a yes-or-no question?",
+  "bag_man_answer_text_1": "The question particle goes at the end.",
+  "bag_man_answer_text_2": "I nod and take hold of my suitcase. He smiles.",
+  "bag_reply_tokens_1": [
+    "这",
+    "是",
+    "我",
+    "的",
+    "包"
+  ],
+  "bag_reply_text_2": "This is my bag.",
+  "bag_reply_text_3": "包",
+  "bag_water_question_tokens_1": [
+    "这",
+    "是",
+    "你",
+    "的",
+    "水瓶",
+    "吗"
+  ],
+  "bag_water_question_text_2": "这是你的水瓶吗？",
+  "bag_water_question_text_3": "zhè shì nǐ de shuǐ píng ma _",
+  "bag_water_reply_text_1": "Say: This is my water bottle.",
+  "bag_water_typed_text_1": "这是我的水瓶。",
+  "bag_water_typed_text_2": "zhè shì wǒ de shuǐ píng _",
+  "bag_water_hint_tokens_1": [
+    "这",
+    "是",
+    "我",
+    "的",
+    "水瓶"
+  ],
+  "bag_water_hint_text_2": "This is my water bottle.",
+  "bag_water_hint_text_3": "水瓶",
+  "passport_origin_choices": [
+    "Which country are you from?",
+    "What is your name?"
+  ],
+  "bag_context_reading_prefix": "nà shì nǐ de bāo ",
+  "particle_question": "吗",
+  "particle_possessive": "的",
+  "queue_question_lesson": [
+    [
+      "words",
+      "你",
+      "是"
+    ],
+    [
+      "line",
+      "PASSPORT OFFICER",
+      [
+        "你",
+        "是"
+      ],
+      "you · are",
+      "You are…"
+    ],
+    [
+      "words",
+      "哪",
+      "国",
+      "人"
+    ],
+    [
+      "recall",
+      "哪",
+      "Which word means ‘which’?"
+    ],
+    [
+      "line",
+      "PASSPORT OFFICER",
+      [
+        "哪",
+        "国",
+        "人"
+      ],
+      "which · country · person",
+      "A person from which country?"
+    ],
+    [
+      "say",
+      "",
+      "Start with who you are talking to, then 是, then the question phrase. The question word takes the place of the answer."
+    ],
+    [
+      "line",
+      "PASSPORT OFFICER",
+      [
+        "你",
+        "是",
+        "哪",
+        "国",
+        "人"
+      ],
+      "you · are · which · country · person",
+      "Where are you from?"
+    ],
+    [
+      "order",
+      "Where are you from?",
+      [
+        "你",
+        "是",
+        "哪",
+        "国",
+        "人"
+      ],
+      "哪"
+    ]
+  ],
+  "queue_reply_lesson": [
+    [
+      "words",
+      "我",
+      "法国",
+      "人"
+    ],
+    [
+      "line",
+      "WOMAN IN FRONT",
+      [
+        "法国",
+        "人"
+      ],
+      "France · person",
+      "French person"
+    ],
+    [
+      "line",
+      "WOMAN IN FRONT",
+      [
+        "我",
+        "是",
+        "法国",
+        "人"
+      ],
+      "I · am · France · person",
+      "I'm French."
+    ],
+    [
+      "order",
+      "I'm French.",
+      [
+        "我",
+        "是",
+        "法国",
+        "人"
+      ],
+      "法国"
+    ]
+  ],
+  "name_question_tokens": [
+    "你",
+    "叫",
+    "什么",
+    "名字"
+  ],
+  "name_question_text": "你叫什么名字？",
+  "name_question_lesson": [
+    [
+      "say",
+      "PASSPORT OFFICER",
+      "Sorry! I was asking for your name."
+    ],
+    [
+      "words",
+      "叫",
+      "什么"
+    ],
+    [
+      "line",
+      "PASSPORT OFFICER",
+      [
+        "你",
+        "叫"
+      ],
+      "you · are called",
+      "You are called…"
+    ],
+    [
+      "recall",
+      "叫",
+      "Which word means ‘to be called’?"
+    ],
+    [
+      "words",
+      "名字"
+    ],
+    [
+      "line",
+      "PASSPORT OFFICER",
+      [
+        "什么",
+        "名字"
+      ],
+      "what · name",
+      "What name?"
+    ],
+    [
+      "order",
+      "What name?",
+      [
+        "什么",
+        "名字"
+      ],
+      "什么"
+    ],
+    [
+      "say",
+      "PASSPORT OFFICER",
+      "Start with 你, then 叫. Put 什么 before 名字. The question word stays where the answer belongs."
+    ],
+    [
+      "line",
+      "PASSPORT OFFICER",
+      [
+        "你",
+        "叫",
+        "什么",
+        "名字"
+      ],
+      "you · are called · what · name",
+      "What's your name?"
+    ],
+    [
+      "order",
+      "What's your name?",
+      [
+        "你",
+        "叫",
+        "什么",
+        "名字"
+      ],
+      "名字"
+    ]
+  ],
+  "name_answer_explanation": "To answer, start with 我叫, followed by your own name.",
+  "name_reply_tokens": [
+    "我",
+    "叫"
+  ],
+  "name_reply_prompt": "Start your reply: I am called…",
+  "name_reply_result": "我叫%s。",
+  "bag_question_practice": [
+    [
+      "line",
+      "ELDERLY MAN",
+      [
+        "你",
+        "的",
+        "包"
+      ],
+      "you · possessive · bag",
+      "Your bag"
+    ],
+    [
+      "line",
+      "ELDERLY MAN",
+      [
+        "那",
+        "是",
+        "你",
+        "的",
+        "包"
+      ],
+      "that · is · your · bag",
+      "That is your bag"
+    ],
+    [
+      "line",
+      "ELDERLY MAN",
+      [
+        "那",
+        "是",
+        "你",
+        "的",
+        "包",
+        "吗"
+      ],
+      "that · is · you · possessive · bag · question",
+      "Is that your bag?"
+    ],
+    [
+      "order",
+      "Is that your bag?",
+      [
+        "那",
+        "是",
+        "你",
+        "的",
+        "包",
+        "吗"
+      ],
+      "吗"
+    ]
+  ]
+}

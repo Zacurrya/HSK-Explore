@@ -11,12 +11,26 @@ static func scene_path(key: String) -> String:
 	var folder := chapter+"/"
 	if key in ["pudong_gate","pudong_corridor","pudong_rest_area","pudong_information","pudong_baggage_passage","pudong_customs","pudong_rail_link","link_walk_section_0","link_walk_section_1","link_walk_section_2"]:
 		folder += "parts/"
-	return DIRECTORY+folder+key+".tscn"
+	var basename: String = SCENE_FILES.get(key,key)
+	return DIRECTORY+folder+basename+".tscn"
+
+## Stable curriculum/room keys are independent of descriptive scene filenames.
+const SCENE_FILES := {
+	"S09-metro":"longyang_road_platform",
+	"S09-exit":"east_nanjing_road_exit",
+	"day_exit_exit":"line_10_exit",
+	"day_hall_normal":"line_10_concourse",
+	"day_platform_normal":"line_10_platform",
+	"day_station_rank":"suzhou_south_square"
+}
 
 const ALIASES := {"S03":"immigration","S05":"baggage_claim","S09-night-street":"night_street","S09-hotel":"hotel_exterior","S09-curb":"nanjing_road_exit","S02":"pudong_terminal","S02-water":"pudong_terminal","S04":"pudong_terminal","S07":"pudong_terminal","S08":"pudong_terminal","customs":"pudong_terminal","corridor":"pudong_terminal"}
 var current: Node2D
 var current_key := ""
 var chunks := PackedStringArray()
+const InteractionBubble := preload("res://scripts/journey/interaction_bubble.gd")
+var interaction_bubbles: Array[InteractionBubble] = []
+var bubble_ids: Dictionary = {}
 
 func select(room: String, stage: String = "") -> void:
 	var key: String = ALIASES.get(room, room)
@@ -32,6 +46,8 @@ func select(room: String, stage: String = "") -> void:
 		current.queue_free()
 	current = null
 	chunks.clear()
+	interaction_bubbles.clear()
+	bubble_ids.clear()
 	if key.is_empty():
 		return
 	var path := scene_path(key)
@@ -43,6 +59,12 @@ func select(room: String, stage: String = "") -> void:
 	current = packed.instantiate() as Node2D
 	add_child(current)
 	chunks = current.get_meta("native_chunks",PackedStringArray())
+	for node in current.find_children("*","Node2D",true,false):
+		if node is InteractionBubble:
+			var bubble := node as InteractionBubble
+			interaction_bubbles.append(bubble)
+			if not bubble.dialogue_id.is_empty():
+				bubble_ids[bubble.dialogue_id] = bubble
 
 func has_chunk(key: String) -> bool:
 	return is_instance_valid(current) and key in chunks
@@ -51,6 +73,8 @@ func point(path: String, fallback: Vector2) -> Vector2:
 	if not is_instance_valid(current):
 		return fallback
 	var marker := current.get_node_or_null(path) as Marker2D
+	if marker == null:
+		marker = current.get_node_or_null("Environment/Expansion/"+path) as Marker2D
 	# Older recipes uniquified names across groups, even though Godot only requires
 	# sibling names to be unique. Honour those authored objective markers too.
 	if marker == null and path.begins_with("Objectives/"):
@@ -66,6 +90,8 @@ func sync_camera(art) -> void:
 	visible = is_instance_valid(current) and not (art.ticket_view or (art.descending and art.room!="day_balcony") or art.desk or art.taxi_ride or art.ride>=0)
 	if not visible:
 		return
+	sync_story_actors(art)
+	sync_interaction_bubbles(art)
 	var origin := float(current.get_meta("world_origin_x",0))
 	var horizontal: bool = current.get_meta("scroll_x",true)
 	position = Vector2(origin-art.scroll() if horizontal else 0.0,-art.vertical_scroll())
@@ -153,10 +179,13 @@ func sync_camera(art) -> void:
 			cook.set_meta("initialized",true)
 
 func collision_rects() -> Array[Rect2]:
+	return region_rects("Collisions")
+
+func region_rects(group: String) -> Array[Rect2]:
 	var boxes: Array[Rect2] = []
-	if not is_instance_valid(current):
+	if not is_instance_valid(current) or not current.has_node(group):
 		return boxes
-	for body in current.get_node("Collisions").get_children():
+	for body in current.get_node(group).get_children():
 		var shape := body.get_node_or_null("Shape") as CollisionShape2D
 		if shape == null or shape.disabled or not shape.shape is RectangleShape2D:
 			continue
@@ -168,11 +197,9 @@ func collision_rects() -> Array[Rect2]:
 func sync_locals(layout: Dictionary) -> void:
 	if not has_chunk("native_market_locals"):
 		return
-	for i in layout.get("locals",[]).size():
-		var local := current.get_node_or_null("NPCs/Local_"+str(i)) as Node2D
-		if local != null:
-			layout.locals[i].x = local.position.x
-			layout.locals[i].y = local.position.y
+	# Keep the existing authored content, but refresh coordinates from scene actors.
+	var locals := bind_dialogue(layout.get("locals",[]))
+	layout.locals = locals
 	if current_key=="day_suzhou_market":
 		var tables := []
 		for child in current.get_node("Environment").get_children():
@@ -240,3 +267,185 @@ func _sync_hotel(art) -> void:
 			minibar_atlas = minibar_atlas.duplicate() as AtlasTexture
 			minibar_atlas.region = region
 			minibar.texture = minibar_atlas
+
+# Dialogue identity and feet position come from authored nodes, not the JSON layout.
+func dialogue_node(id: String) -> Node2D:
+	if not is_instance_valid(current) or id.is_empty():
+		return null
+	var actor := _find_dialogue_node(current,id)
+	if actor != null:
+		return actor
+	var bubble = bubble_ids.get(id)
+	return bubble.get_parent() as Node2D if is_instance_valid(bubble) else null
+
+func _find_dialogue_node(node: Node, id: String) -> Node2D:
+	if node is Node2D and node.get_meta("dialogue_id","")==id:
+		return node
+	for child in node.get_children():
+		var found := _find_dialogue_node(child,id)
+		if found != null:
+			return found
+	return null
+
+func dialogue_position(node: Node2D) -> Vector2:
+	return current.to_local(node.global_position)+Vector2(float(current.get_meta("world_origin_x",0)),0)
+
+func bind_dialogue(items: Array, skins: Array = []) -> Array:
+	var bound: Array = []
+	for item in items:
+		var actor := dialogue_node(item.get("dialogue_id",""))
+		if actor == null:
+			continue
+		var copy: Dictionary = item.duplicate(true)
+		var at := dialogue_position(actor)
+		var zone := int({"Lounge":1,"Forms":2,"S02-water":2,"S03":3,"S04":3,"S05":4,"S06":4,"S06-exit":4,"customs":5,"S07":6,"S08":6}.get(copy.get("section",""),0))
+		copy.x = at.x-zone*640
+		copy.y = at.y
+		copy.native_actor = actor.get_meta("native_dialogue_sprite",false)
+		var index := int(actor.get_meta("skin_index",-1))
+		var sprite := actor.get_node_or_null("Sprite") as Sprite2D
+		if sprite != null and index>=0 and index<skins.size():
+			sprite.texture = skins[index]
+			sprite.region_rect = Rect2(0,0,64,96)
+			var width := 40.0 if copy.get("section","")=="S09-night-street" else 38.0
+			sprite.scale = Vector2.ONE*(width/64.0)
+		bound.append(copy)
+	return bound
+
+func crowd_nodes(room: String) -> Array[Node2D]:
+	var result: Array[Node2D] = []
+	if not is_instance_valid(current):
+		return result
+	var group := current.get_node_or_null("NPCs")
+	if group == null:
+		return result
+	for node in group.get_children():
+		if node is Node2D and node.has_meta("crowd_room"):
+			node.visible = node.get_meta("crowd_room")==room
+			if node.visible:
+				result.append(node)
+	return result
+
+func crowd_route(actor: Node2D) -> PackedVector2Array:
+	var result := PackedVector2Array()
+	var origin := float(current.get_meta("world_origin_x",0))
+	for point in actor.get_meta("route",PackedVector2Array()):
+		result.append(point+Vector2(origin,0))
+	return result
+
+func set_actor_sheet(actor: Node2D, sheet: Texture2D, width: float, face: int = 0, frame: int = 0) -> void:
+	var sprite := actor.get_node_or_null("Sprite") as Sprite2D
+	if sprite == null or sheet == null:
+		return
+	sprite.texture = sheet
+	sprite.scale = Vector2.ONE*(width/64.0)
+	sprite.position.y = -width*.75
+	sprite.region_rect = Rect2(face*64,frame*96,64,96)
+
+func sync_story_actors(art) -> void:
+	if not is_instance_valid(current):
+		return
+	var group := current.get_node_or_null("NPCs")
+	if group == null:
+		return
+	for actor in group.get_children():
+		if not actor is Node2D:
+			continue
+		if actor.has_meta("story_local"):
+			var index: int = actor.get_meta("skin_index")
+			if index<art.traffic.skins.size():
+				var width: float = 40.0*art.street_scale(art.day.local_at.y) if art.room=="day_street" else 40.0
+				var origin := float(current.get_meta("world_origin_x",0))
+				actor.global_position = current.to_global(art.day.local_at-Vector2(origin,0))
+				set_actor_sheet(actor,art.traffic.skins[index],width,1,int((art.elapsed-art.day.started)*10)%4 if art.day.approaching else 0)
+		elif actor.has_meta("immigration_guest"):
+			var index: int = actor.get_meta("immigration_guest")
+			if index<art.traffic.immigration_guests.size():
+				set_actor_sheet(actor,art.traffic.immigration_guests[index],34,2)
+		elif actor.has_meta("animated_attendant"):
+			actor.visible = art.room=="S02"
+			var origin := float(current.get_meta("world_origin_x",0))
+			actor.global_position = current.to_global(art.attendant_feet-Vector2(origin,0))
+		elif actor.has_meta("boss_actor"):
+			actor.visible = not art.boss.is_empty() and String(actor.get_meta("dialogue_id"))=="boss."+String(art.boss.get("source",""))
+
+func has_dialogue_bubble(id: String) -> bool:
+	return bubble_ids.has(id)
+
+func has_object_bubble(room: String) -> bool:
+	for bubble in interaction_bubbles:
+		if not String(bubble.vocabulary_word).is_empty() and bubble.applies_to(room):
+			return true
+	return false
+
+func nearby_object_bubble(room: String, feet: Vector2) -> InteractionBubble:
+	var nearest: InteractionBubble = null
+	var distance := INF
+	for bubble in interaction_bubbles:
+		if String(bubble.vocabulary_word).is_empty() or not bubble.applies_to(room):
+			continue
+		var anchor := dialogue_position(bubble)+Vector2(bubble.interaction_offset)
+		var gap := feet.distance_to(anchor)
+		if gap<distance and gap<float(bubble.interaction_radius):
+			nearest = bubble
+			distance = gap
+	return nearest
+
+func sync_interaction_bubbles(art) -> void:
+	var nearby: Dictionary = {}
+	for i in art.encounters.size():
+		var item: Dictionary = art.encounters[i]
+		var id: String = item.get("dialogue_id","")
+		nearby[id] = [item.get("type","white"),i==art.active_encounter]
+	if art.room=="day_rail":
+		for item in art.hongqiao.visitors:
+			nearby[item.dialogue_id] = ["blue",art.feet.distance_to(Vector2(item.x,item.y))<52]
+	if art.room in art.day.walks.rooms:
+		for item in art.day.walks.layout.get("locals",[]):
+			nearby[item.dialogue_id] = ["blue",art.feet.distance_to(Vector2(item.x,item.y))<43]
+	for bubble in interaction_bubbles:
+		var id: String = bubble.dialogue_id
+		if not String(bubble.vocabulary_word).is_empty():
+			bubble.set_prompt(art.show_prompts and bubble.applies_to(art.room) and art.discovery!=Vector2.ZERO and dialogue_position(bubble).is_equal_approx(art.discovery))
+		elif not bubble.story_stage.is_empty():
+			bubble.set_prompt(art.show_prompts and art.story_npc and art.day.stage==bubble.story_stage and art.boss.is_empty() and absf(art.feet.x-dialogue_position(bubble).x)<470,true,"orange")
+		elif not bubble.story_room.is_empty():
+			bubble.set_prompt(art.show_prompts and art.story_npc and art.marker>0 and bubble.story_room==art.room and art.boss.is_empty() and absf(art.feet.x-dialogue_position(bubble).x)<470,true,"orange")
+		elif id.begins_with("boss."):
+			bubble.set_prompt(art.show_prompts and not art.boss.is_empty() and id=="boss."+String(art.boss.get("source","")),true,"orange")
+		elif nearby.has(id):
+			var entry: Array = nearby[id]
+			var at := dialogue_position(bubble)
+			var in_range := absf(at.x-art.feet.x)<380
+			if art.room=="S05":
+				in_range = at.distance_to(art.feet)<160
+			bubble.set_prompt(art.show_prompts and in_range,entry[1],entry[0])
+		else:
+			bubble.set_prompt(false)
+
+func story_bubble(room: String, stage := "") -> InteractionBubble:
+	for bubble in interaction_bubbles:
+		if not stage.is_empty() and bubble.story_stage==stage:
+			return bubble
+	for bubble in interaction_bubbles:
+		if bubble.story_stage.is_empty() and bubble.story_room==room:
+			return bubble
+	return null
+
+func authored_world_size() -> Vector2:
+	if not is_instance_valid(current) or not current.has_meta("world_width"):
+		return Vector2.ZERO
+	return Vector2(float(current.get_meta("world_width")),float(current.get_meta("world_height",360)))
+
+func authored_collisions() -> Array[Rect2]:
+	var boxes := region_rects("Collisions")
+	if not is_instance_valid(current):
+		return boxes
+	var part := current.get_node_or_null("Environment/Expansion/Collisions")
+	if part != null:
+		for body in part.get_children():
+			var shape := body.get_node_or_null("Shape") as CollisionShape2D
+			if shape != null and shape.shape is RectangleShape2D:
+				var size: Vector2 = (shape.shape as RectangleShape2D).size * shape.global_scale.abs()
+				boxes.append(Rect2(current.to_local(shape.global_position)-size*.5,size))
+	return boxes

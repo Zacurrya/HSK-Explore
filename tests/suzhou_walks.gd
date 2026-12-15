@@ -46,6 +46,23 @@ func _run() -> void:
 	route.active = true
 	await _arrival()
 	route.enter("together")
+	# Tao's walking review is a one-time orange interaction, not a self-loop.
+	g.book.learn("见面")
+	assert(route.tao_intro_pending() and g.art.story_npc)
+	var old_feet: Vector2 = g.art.feet
+	g.art.feet = g.art.day.follow + Vector2(0,16)
+	route.interact()
+	_press("Continue")
+	var review_field = root.gui_get_focus_owner()
+	assert(review_field is LineEdit and g.answer=="见面")
+	review_field.text_submitted.emit("jian mian")
+	assert(g.walking and route.suzhou.visited("tao_walk_review"))
+	assert(not route.tao_intro_pending() and not route.story_target_available())
+	assert(not g.art.story_npc and g.art.marker==0 and not g._near())
+	assert(preload("res://scripts/journey/word_book.gd").new().file.get_value("visited_suzhou","tao_walk_review"))
+	route.enter("together")
+	assert(not g.art.story_npc and g.art.marker==0)
+	g.art.feet = old_feet
 	await _snap("shops")
 	assert(not walks.walkable(Vector2(512,350)))
 	assert(walks.move(Vector2(512,224),Vector2(0,300)).y<=240)
@@ -109,6 +126,19 @@ func _arrival() -> void:
 	route.enter("suzhou_station")
 	_press("Continue")
 	await _snap("station")
+	assert(g.art.feet==Vector2(75,520))
+	assert(not walks.walkable(Vector2(100,400)))
+	assert(walks.walkable(Vector2(268,400)))
+	assert(walks.walkable(Vector2(368,400)))
+	# The lower platform and upper concourse are connected without a scene change.
+	g.destination = walks.route(g.art.feet,Vector2(158,224),g.art.day.exits)
+	assert(not walks.path.is_empty())
+	for step in 1200:
+		g._process(.04)
+		assert(walks.walkable(g.art.feet))
+		if g.destination==Vector2.ZERO:
+			break
+	assert(g.art.feet.distance_to(Vector2(158,219))<12)
 	g.art.feet = Vector2(158,219)
 	g._interact()
 	await _snap("pin")
@@ -158,7 +188,7 @@ func _arrival() -> void:
 	g._interact()
 	await create_timer(.85).timeout
 	assert(route.stage=="station_rank")
-	g.art.feet = Vector2(90,218)
+	g.art.feet = Vector2(216,218)
 	g._interact()
 	await create_timer(.85).timeout
 	assert(route.stage=="suzhou_station" and g.art.feet==Vector2(557,263))

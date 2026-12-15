@@ -2,7 +2,8 @@
 
 All game art, audio, and authored content assets live under this directory. Keep source files here and use the existing Godot `.import` sidecars where Godot creates them.
 
-- `art/backgrounds/` — locations, panoramas, sky and parallax layers.
+- `art/backgrounds/` — playable locations, shared panoramas, sky and parallax layers.
+- `art/cinematics/` — cutscene-only backgrounds, close-ups, animation layers and reference artwork, grouped by chapter (`arrival/`, `suzhou/`). Shared gameplay tiles, props, characters and UI stay in their existing asset folders.
 - `art/characters/` — people and player sprites.
 - `art/vehicles/` — aircraft and other vehicles.
 - `art/props/` — objects used in scenes.
@@ -15,16 +16,14 @@ Use descriptive lowercase names with underscores. Keep the original source art a
 
 ## Current assets
 
-- `art/backgrounds/shanghai_skyline_pixel_art.png` — wide Shanghai skyline art retained for reference; no scene loads it. The opening flight draws `art/backgrounds/chapter_one.png`.
-- `art/backgrounds/pudong_window_night.png` — airport-window view used for the pilot dialogue after landing.
-- `art/backgrounds/shanghai_maglev_night.png` — attached night Maglev scene, reserved for the airport-to-city arrival sequence.
+- `art/cinematics/arrival/chapter_one.png` — the active opening-flight skyline; `river_jet.png` supplies the aircraft. Superseded, unreferenced skyline and aircraft artwork was removed from the working tree (available in Git history).
+- `art/cinematics/arrival/pudong_window_night.png` — airport-window view used for the pilot dialogue after landing.
+- `art/cinematics/arrival/shanghai_maglev_night.png` — night Maglev cinematic plate, also sampled for the train vocabulary card.
 - `art/characters/keeper_legacy.png` — small pixel sprite for the tea keeper, used by `scripts/journey/china_map_art.gd`.
-- `art/vehicles/passenger_jet_pixel.png` — earlier plane sprite retained for reference. The opening flight uses `art/vehicles/river_jet.png`.
-- `art/vehicles/passenger_jet_pixel_transparent.png` — transparent cutout for the same earlier sprite, retained for reference.
-- `art/vehicles/a320_side.png` and `art/vehicles/a320_shadow.png` — earlier aircraft assets retained for reference.
+- `art/cinematics/arrival/a320_shadow.png` — retained because the original curriculum guide references it.
 - `art/ui/game_icon.png` — pixel-art application icon.
 - `data/curriculum_act1.json` — rough Act 1 curriculum and dialogue guide; keep it as source reference and verify textbook-derived content before extending it.
-- `audio/music/` holds the scene music loops: `river_lights.wav` (menu and flight), `music_night_gate_loop.wav`, `music_rain_loop.wav`, `music_maglev_loop.wav`, `music_riverside_loop.wav`, `music_arrival_loop.wav` and `canal_letters.ogg`. `music_skyline_loop.wav` is retained for reference and is not loaded.
+- `audio/music/` holds the scene music loops: `river_lights.wav` (menu and flight), `music_night_gate_loop.wav`, `music_rain_loop.wav`, `music_maglev_loop.wav`, `music_riverside_loop.wav`, `music_arrival_loop.wav` and `canal_letters.ogg`. The superseded skyline loop is available in Git history; its name in the original curriculum guide is historical, not a runtime asset path.
 
 ## Pudong journey
 
@@ -66,7 +65,7 @@ Compose both presets and custom travellers from custom_body.png (five skin tints
 
 ## Shanghai transit scenes
 
-The menu displays the full 16:9 `art/backgrounds/shanghai_menu.png` behind the HSK Explore wordmark. The flight pans across `art/backgrounds/chapter_one.png`. The gameplay camera keeps a 16:9 frame, with a 640×360 layout at 3× for Full HD. The platform sprite starts at x=56 and its doors align with world x=286, 425 and 560. The 640×360 Maglev interior uses separate scenery, forward-facing seats, moving windows and seated characters. The forward taxi view uses its own windscreen mask for rain. The three cases in `art/props/rollers.png` share 22×32 frames across the carousel, player, bag picker and word cards.
+The menu displays the full 16:9 `art/backgrounds/shanghai_menu.png` behind the HSK Explore wordmark. The flight pans across `art/cinematics/arrival/chapter_one.png`. The gameplay camera keeps a 16:9 frame, with a 640×360 layout at 3× for Full HD. The platform sprite starts at x=56 and its doors align with world x=286, 425 and 560. The 640×360 Maglev interior uses separate scenery, forward-facing seats, moving windows and seated characters. The forward taxi view uses its own windscreen mask for rain. The three cases in `art/props/rollers.png` share 22×32 frames across the carousel, player, bag picker and word cards.
 
 Pixelify Sans is distributed with its SIL Open Font License in `art/ui/fonts/`. The HSK Explore wordmark uses Pixelify Sans. Menu controls, clock and lesson cards share the default UI font at game resolution. Environmental signs use a subset of Noto Sans CJK SC Regular (Adobe, SIL OFL 1.1, see `art/ui/fonts/noto_ofl.txt`). The subset includes the GB 2312 Hanzi set, project text and pinyin. Check coverage when adding words.
 
@@ -103,7 +102,7 @@ Runtime content lives in [data/](data), with chapter-specific files in their cha
 
 [WordBook](../scripts/journey/word_book.gd) merges the flight and arrival data by top-level key. Give each key one owner. The supplement overrides the base dictionary. For each new word add a tone-marked reading in [PinyinLine](../scripts/ui/pinyin_line.gd), an appropriate picture in [VocabFlashcard](../scripts/ui/vocab_flashcard.gd) and both voices in [PronunciationLibrary](../scripts/ui/pronunciation_library.gd). Compound definitions must have no cycles. A part with a different meaning in context needs an explicit note.
 
-[Journey](../scripts/journey/journey.gd) handles input, the original stops and lesson cards. [Jiangnan](../scripts/journey/jiangnan.gd) reads the two room files. A room has an area, objective, target and next ID. Set a spawn when changing rooms. The optional intro runs on arrival. Beats run at the target. Use `words` to introduce, `line` with authored tokens and both translations to demonstrate, `recall` or `order` to test. Keep new vocabulary to three or fewer including unseen parts. Use a second encounter when a lesson would exceed the budget.
+[Journey](../scripts/journey/game_session.gd) handles input, the original stops and lesson cards. [Jiangnan](../scripts/journey/chapter_route.gd) reads the two room files. A room has an area, objective, target and next ID. Set a spawn when changing rooms. The optional intro runs on arrival. Beats run at the target. Use `words` to introduce, `line` with authored tokens and both translations to demonstrate, `recall` or `order` to test. Keep new vocabulary to three or fewer including unseen parts. Use a second encounter when a lesson would exceed the budget.
 
 Use a `blank` beat with the answer, sentence with full-width blanks, pinyin with underscores for the missing syllables and an English translation. Reserve direct recall in conversations for in-context responses. Recall Guy offers optional practice for missed answers at room exits, with a sentence where available.
 
@@ -113,7 +112,7 @@ Use a `blank` beat with the answer, sentence with full-width blanks, pinyin with
 - [Line 10](art/props/line_ten.png) uses 128 × 96 wall and carriage modules, with separate machines, gates and map. [Waterfront](art/props/waterfront.png) has three six-row groups for Yu Garden, the Bund and Pingjiang Road. Each has five rail segments and a paving layer. The matching TileSets live in [tilesets/](tilesets).
 
 - [Airport atlas](art/props/airport_native.png) uses a 32 px grid. The top five fixture rows preserve older IDs. Rows 15–18 in grid coordinates contain automatic doors, balcony glass, decking, a welcome panel, lockers and wall panels. [TerminalTiles](../scripts/chapter_01_arrival/terminal_tiles.gd) also resolves larger fixture sheets for the in-game view.
-- [Shanghai Metro](art/props/shanghai_metro.png) and [hotel and shops](art/props/hotel_and_shop.png) have matching resources in [tilesets/](tilesets). The window openings accept a separate backdrop. [JiangnanArt](../scripts/journey/jiangnan_art.gd) composes the new rooms and draws the moving scenery.
+- [Shanghai Metro](art/props/shanghai_metro.png) and [hotel and shops](art/props/hotel_and_shop.png) have matching resources in [tilesets/](tilesets). The window openings accept a separate backdrop. [JiangnanArt](../scripts/journey/regional_world_renderer.gd) composes the new rooms and draws the moving scenery.
 - [Lin Tao](art/characters/lin_tao.png) has four directions, four walking phases and two rows of expressions in 128 × 192 frames. [His rides](art/characters/lin_tao_rides.png) use eight 224 × 224 frames per row. The [rental bike](art/vehicles/shared_cycle.png) is a separate sprite for the selected traveller.
 - [Shop windows](art/props/shop_displays.png) contain two 45 × 65 panes per storefront. [Minibar](art/props/minibar.png) contains two 48 × 56 frames for the cabinet under the kettle.
 - [Canal Letters](audio/music/canal_letters.ogg) is an original piano and violin cue for the dream, rendered with FluidSynth and TimGM6mb. The game includes the recording only. The reference MP3 is absent from the distribution.

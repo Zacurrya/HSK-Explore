@@ -60,7 +60,7 @@ func _run() -> void:
 	var lesson_font := preload("res://assets/art/ui/fonts/noto_sc.otf")
 	for glyph in "āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ上海磁浮行李提取哪儿您":
 		assert(lesson_font.has_char(glyph.unicode_at(0)), "Missing glyph: "+glyph)
-	var art := preload("res://scripts/journey/terminal_art.gd")
+	var art := preload("res://scripts/journey/world_renderer.gd")
 	assert(art.BAYS.get_size()==Vector2(640,6*160))
 	assert(art.PORTAL.get_size()==Vector2(128,192))
 	assert(art.RAIL_VIEW.get_width()==640)
@@ -87,12 +87,25 @@ func _run() -> void:
 	current_scene._finish_flight()
 	await scene_changed
 	await process_frame
+	var tone_steps: Array = current_scene.basics.filter(func(step): return step[0]=="TONE RECALL")
+	assert(tone_steps.size()==4)
+	var seen_tones := {}
+	for step in tone_steps:
+		assert(not seen_tones.has(step[4]))
+		seen_tones[step[4]] = true
+	var tested_wrong := false
 	for step in current_scene.basics:
 		assert(current_scene.speaker.text==step[0])
 		if step[0]=="TONE RECALL":
-			_key(KEY_1+int(step[4]))
+			var choice := int(step[4])
+			if not tested_wrong:
+				choice = (choice+1)%4
+				tested_wrong = true
+			_key(KEY_1+choice)
 			await process_frame
 			assert(current_scene.tone_solved)
+			assert(not current_scene.next_button.disabled)
+			assert(current_scene.tone_responses[current_scene.guide]==(choice==int(step[4])))
 		if step[0]=="PRONUNCIATION":
 			await process_frame
 			assert(root.gui_get_focus_owner().name=="Pronunciation")
@@ -399,7 +412,7 @@ func _onward() -> void:
 		var selected: Button=buttons[0]
 		if room=="S05" and buttons.size()==3 and selected.text=="":
 			selected=buttons[2]
-		for name in ["Which country are you from?","Where are you from?","¥40","Ask for water","Learn words","Learn word","Continue","Try it","的" if src.begins_with("S1") else "吗"]:
+		for name in ["Which country are you from?","Where are you from?","¥40","I want water, thank you.","Learn words","Learn word","Continue","Try it","的" if src.begins_with("S1") else "吗"]:
 			var found := _find_button(game.ui,name)
 			if found and found in buttons:
 				selected=found

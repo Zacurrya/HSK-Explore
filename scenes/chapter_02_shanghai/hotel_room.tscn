@@ -1,5 +1,6 @@
-[gd_scene load_steps=24 format=3]
+[gd_scene load_steps=25 format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="InteractionBubble"]
 [ext_resource type="Font" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
 [ext_resource type="Texture2D" path="res://assets/art/props/river_hotel.png" id="R2"]
 [ext_resource type="Texture2D" path="res://assets/art/backgrounds/hotel_guest.png" id="R3"]
@@ -319,3 +320,26 @@ position = Vector2(319, 235)
 
 [node name="wake_2" type="Marker2D" parent="Objectives"]
 position = Vector2(157, 215)
+
+[node name="Discoveries" type="Node2D" parent="."]
+
+[node name="ObjectWord_1" parent="Discoveries" instance=ExtResource("InteractionBubble")]
+position = Vector2(288, 131)
+kind = "white"
+vocabulary_word = "杯子"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("hotel_room")
+
+[node name="ObjectWord_2" parent="Discoveries" instance=ExtResource("InteractionBubble")]
+position = Vector2(242, 148)
+kind = "white"
+vocabulary_word = "桌子"
+interaction_offset = Vector2(0, 71)
+room_keys = PackedStringArray("hotel_room")
+
+[node name="ObjectWord_3" parent="Discoveries" instance=ExtResource("InteractionBubble")]
+position = Vector2(208, 134)
+kind = "white"
+vocabulary_word = "电话"
+interaction_offset = Vector2(0, 81)
+room_keys = PackedStringArray("hotel_room")

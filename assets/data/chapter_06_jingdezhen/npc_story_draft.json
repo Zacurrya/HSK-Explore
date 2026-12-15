@@ -1,0 +1,1632 @@
+{
+  "status": "authored_dialogue_only_not_playable",
+  "chapter": 6,
+  "title": "The Porcelain Letter",
+  "city": "Jingdezhen, Jiangxi",
+  "teaching_contract": {
+    "max_new_words": 3,
+    "known_words_are_review": true,
+    "never_reveal_clue_english": true,
+    "model_then_independent_construction": true,
+    "delayed_review": "Use contextual review pools and the 300-word ledger; early evidence is not proof of learning. No new targets at bosses.",
+    "implementation": "Draft sequence schema intentionally not dispatched by runtime until scene, interaction, pronunciation, and prompt wiring are implemented."
+  },
+  "encounters": [
+    {
+      "dialogue_id": "jingdezhen.story.workshop_manager.01",
+      "speaker": "Workshop Manager",
+      "actor_id": "workshop_manager",
+      "location": "Ceramics workshop",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "工作",
+        "公司",
+        "上班"
+      ],
+      "opening": "Would you like to help in our workshop? Work is optional, and you'll still be welcome here.",
+      "model": {
+        "tokens": [
+          "我",
+          "在",
+          "这里",
+          "工作"
+        ],
+        "literal": "I · at · here · work",
+        "natural": "I work here."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "Would you like to help in our workshop? Work is optional, and you'll still be welcome here."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "我",
+            "在",
+            "这里",
+            "工作"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "工作",
+              "pinyin": "gōngzuò",
+              "meaning": "work"
+            },
+            {
+              "word": "公司",
+              "pinyin": "gōngsī",
+              "meaning": "company; firm; corporation"
+            },
+            {
+              "word": "上班",
+              "pinyin": "shàngbān",
+              "meaning": "to go to work"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "工作",
+          "prompt": "What is the Mandarin for work?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "公司",
+          "prompt": "What is the Mandarin for company; firm; corporation?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "上班",
+          "prompt": "What is the Mandarin for to go to work?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "我",
+            "在",
+            "这里",
+            "工作"
+          ],
+          "literal": "I · at · here · work",
+          "natural": "I work here."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Ask when the manager starts work; identify the company sign."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "我",
+            "在",
+            "这里",
+            "工作"
+          ],
+          "literal": "I · at · here · work",
+          "natural": "I work here."
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "jingdezhen.story.workshop_assistant.02",
+      "speaker": "Workshop Assistant",
+      "actor_id": "workshop_assistant",
+      "location": "Workshop schedule",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "下班",
+        "忙",
+        "事"
+      ],
+      "opening": "I finish work at five. I'm busy now; there is something to do.",
+      "model": {
+        "tokens": [
+          "我",
+          "五",
+          "点",
+          "下班"
+        ],
+        "literal": "I · five · hour · finish work",
+        "natural": "I finish work at five."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "I finish work at five. I'm busy now; there is something to do."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "我",
+            "五",
+            "点",
+            "下班"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "下班",
+              "pinyin": "xiàbān",
+              "meaning": "to finish work; to get off work"
+            },
+            {
+              "word": "忙",
+              "pinyin": "máng",
+              "meaning": "busy"
+            },
+            {
+              "word": "事",
+              "pinyin": "shì",
+              "meaning": "thing"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "下班",
+          "prompt": "What is the Mandarin for to finish work; to get off work?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "忙",
+          "prompt": "What is the Mandarin for busy?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "事",
+          "prompt": "What is the Mandarin for thing?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "我",
+            "五",
+            "点",
+            "下班"
+          ],
+          "literal": "I · five · hour · finish work",
+          "natural": "I finish work at five."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Build an alternative schedule; contrast 上班/下班 and ask if a person is busy."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "我",
+            "五",
+            "点",
+            "下班"
+          ],
+          "literal": "I · five · hour · finish work",
+          "natural": "I finish work at five."
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "jingdezhen.story.tool_keeper.03",
+      "speaker": "Tool Keeper",
+      "actor_id": "tool_keeper",
+      "location": "Workshop benches",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "开",
+        "桌子",
+        "椅子"
+      ],
+      "opening": "Open the door; the cup is on the table, next to the chair.",
+      "model": {
+        "tokens": [
+          "杯子",
+          "在",
+          "桌子",
+          "上"
+        ],
+        "literal": "cup · at · table · on",
+        "natural": "The cup is on the table."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "Open the door; the cup is on the table, next to the chair."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "杯子",
+            "在",
+            "桌子",
+            "上"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "开",
+              "pinyin": "kāi",
+              "meaning": "to open (transitive or intransitive)"
+            },
+            {
+              "word": "桌子",
+              "pinyin": "zhuōzi",
+              "meaning": "table"
+            },
+            {
+              "word": "椅子",
+              "pinyin": "yǐzi",
+              "meaning": "chair"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "开",
+          "prompt": "What is the Mandarin for to open (transitive or intransitive)?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "桌子",
+          "prompt": "What is the Mandarin for table?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "椅子",
+          "prompt": "What is the Mandarin for chair?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "杯子",
+            "在",
+            "桌子",
+            "上"
+          ],
+          "literal": "cup · at · table · on",
+          "natural": "The cup is on the table."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Find a chair and open a labelled door; notice 木 in 桌 and 椅."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "杯子",
+            "在",
+            "桌子",
+            "上"
+          ],
+          "literal": "cup · at · table · on",
+          "natural": "The cup is on the table."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "工作",
+            "公司",
+            "上班"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Workshop benches.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "jingdezhen.story.office_assistant.04",
+      "speaker": "Office Assistant",
+      "actor_id": "office_assistant",
+      "location": "Workshop office",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "电脑",
+        "电话",
+        "手机"
+      ],
+      "opening": "Here are the computer, telephone and mobile phone.",
+      "model": {
+        "tokens": [
+          "手机",
+          "在",
+          "桌子",
+          "上"
+        ],
+        "literal": "mobile phone · at · table · on",
+        "natural": "The phone is on the table."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "Here are the computer, telephone and mobile phone."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "手机",
+            "在",
+            "桌子",
+            "上"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "电脑",
+              "pinyin": "diànnǎo",
+              "meaning": "computer"
+            },
+            {
+              "word": "电话",
+              "pinyin": "diànhuà",
+              "meaning": "telephone"
+            },
+            {
+              "word": "手机",
+              "pinyin": "shǒujī",
+              "meaning": "cell phone; mobile phone"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "电脑",
+          "prompt": "What is the Mandarin for computer?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "电话",
+          "prompt": "What is the Mandarin for telephone?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "手机",
+          "prompt": "What is the Mandarin for cell phone; mobile phone?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "手机",
+            "在",
+            "桌子",
+            "上"
+          ],
+          "literal": "mobile phone · at · table · on",
+          "natural": "The phone is on the table."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Locate the telephone and computer; compare 电 in 电话、电脑."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "手机",
+            "在",
+            "桌子",
+            "上"
+          ],
+          "literal": "mobile phone · at · table · on",
+          "natural": "The phone is on the table."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "下班",
+            "忙",
+            "事"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Workshop office.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "jingdezhen.story.ceramic_customer.05",
+      "speaker": "Ceramic Customer",
+      "actor_id": "ceramic_customer",
+      "location": "Showroom",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "非常",
+        "些",
+        "只"
+      ],
+      "opening": "These are very beautiful. I only want one; some other guests want several.",
+      "model": {
+        "tokens": [
+          "我",
+          "只",
+          "要",
+          "一",
+          "个",
+          "杯子"
+        ],
+        "literal": "I · only · want · one · classifier · cup",
+        "natural": "I only want one cup."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "These are very beautiful. I only want one; some other guests want several."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "我",
+            "只",
+            "要",
+            "一",
+            "个",
+            "杯子"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "非常",
+              "pinyin": "fēicháng",
+              "meaning": "very; really"
+            },
+            {
+              "word": "些",
+              "pinyin": "xiē",
+              "meaning": "classifier indicating a small amount or small number greater than 1: some, a few, several"
+            },
+            {
+              "word": "只",
+              "pinyin": "zhǐ",
+              "meaning": "only; merely; just"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "非常",
+          "prompt": "What is the Mandarin for very; really?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "些",
+          "prompt": "What is the Mandarin for classifier indicating a small amount or small number greater than 1: some, a few, several?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "只",
+          "prompt": "What is the Mandarin for only; merely; just?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "我",
+            "只",
+            "要",
+            "一",
+            "个",
+            "杯子"
+          ],
+          "literal": "I · only · want · one · classifier · cup",
+          "natural": "I only want one cup."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Use 只 as 'only', not the animal classifier; identify 一些 and describe a very beautiful cup."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "我",
+            "只",
+            "要",
+            "一",
+            "个",
+            "杯子"
+          ],
+          "literal": "I · only · want · one · classifier · cup",
+          "natural": "I only want one cup."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "开",
+            "桌子",
+            "椅子"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Showroom.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "jingdezhen.story.family_customer.06",
+      "speaker": "Family Customer",
+      "actor_id": "family_customer",
+      "location": "Showroom catalogue",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "口",
+        "本"
+      ],
+      "opening": "There are three people in my family. Could I see one sample book?",
+      "model": {
+        "tokens": [
+          "我",
+          "家",
+          "有",
+          "三",
+          "口",
+          "人"
+        ],
+        "literal": "I · family · has · three · family classifier · people",
+        "natural": "There are three people in my family."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "There are three people in my family. Could I see one sample book?"
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "我",
+            "家",
+            "有",
+            "三",
+            "口",
+            "人"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "口",
+              "pinyin": "kǒu",
+              "meaning": "a mouthful, a bite"
+            },
+            {
+              "word": "本",
+              "pinyin": "běn",
+              "meaning": "classifier for books, magazines and files"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "口",
+          "prompt": "What is the Mandarin for a mouthful, a bite?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "本",
+          "prompt": "What is the Mandarin for classifier for books, magazines and files?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "我",
+            "家",
+            "有",
+            "三",
+            "口",
+            "人"
+          ],
+          "literal": "I · family · has · three · family classifier · people",
+          "natural": "There are three people in my family."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Ask for a book after 书 is introduced; for now read the 本 classifier on a sample label and count a fictional family."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "我",
+            "家",
+            "有",
+            "三",
+            "口",
+            "人"
+          ],
+          "literal": "I · family · has · three · family classifier · people",
+          "natural": "There are three people in my family."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "电脑",
+            "电话",
+            "手机"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Showroom catalogue.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "jingdezhen.story.lunch_vendor.07",
+      "speaker": "Lunch Vendor",
+      "actor_id": "lunch_vendor",
+      "location": "Lunch shop",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "菜",
+        "饭",
+        "米饭"
+      ],
+      "opening": "The dishes are ready. Would you like rice?",
+      "model": {
+        "tokens": [
+          "我",
+          "想",
+          "吃",
+          "米饭"
+        ],
+        "literal": "I · would like · eat · rice",
+        "natural": "I'd like to eat rice."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "The dishes are ready. Would you like rice?"
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "我",
+            "想",
+            "吃",
+            "米饭"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "菜",
+              "pinyin": "cài",
+              "meaning": "vegetable; greens"
+            },
+            {
+              "word": "饭",
+              "pinyin": "fàn",
+              "meaning": "meal"
+            },
+            {
+              "word": "米饭",
+              "pinyin": "mǐfàn",
+              "meaning": "(cooked) rice"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "菜",
+          "prompt": "What is the Mandarin for vegetable; greens?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "饭",
+          "prompt": "What is the Mandarin for meal?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "米饭",
+          "prompt": "What is the Mandarin for (cooked) rice?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "我",
+            "想",
+            "吃",
+            "米饭"
+          ],
+          "literal": "I · would like · eat · rice",
+          "natural": "I'd like to eat rice."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Choose between rice and dishes; recall food from Shanghai."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "我",
+            "想",
+            "吃",
+            "米饭"
+          ],
+          "literal": "I · would like · eat · rice",
+          "natural": "I'd like to eat rice."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "非常",
+            "些",
+            "只"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Lunch shop.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "jingdezhen.story.lunch_customer.08",
+      "speaker": "Lunch Customer",
+      "actor_id": "lunch_customer",
+      "location": "Lunch shop",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "饺子",
+        "面条儿",
+        "好吃"
+      ],
+      "opening": "The dumplings are delicious, and I like noodles too.",
+      "model": {
+        "tokens": [
+          "饺子",
+          "很",
+          "好吃"
+        ],
+        "literal": "dumplings · very · tasty",
+        "natural": "The dumplings are delicious."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "The dumplings are delicious, and I like noodles too."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "饺子",
+            "很",
+            "好吃"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "饺子",
+              "pinyin": "jiǎozi",
+              "meaning": "dumpling"
+            },
+            {
+              "word": "面条儿",
+              "pinyin": "miàntiáor",
+              "meaning": "noodles"
+            },
+            {
+              "word": "好吃",
+              "pinyin": "hǎochī",
+              "meaning": "tasty; delicious"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "饺子",
+          "prompt": "What is the Mandarin for dumpling?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "面条儿",
+          "prompt": "What is the Mandarin for noodles?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "好吃",
+          "prompt": "What is the Mandarin for tasty; delicious?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "饺子",
+            "很",
+            "好吃"
+          ],
+          "literal": "dumplings · very · tasty",
+          "natural": "The dumplings are delicious."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Order noodles; connect 面条 and 面条儿 without claiming they are different foods."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "饺子",
+            "很",
+            "好吃"
+          ],
+          "literal": "dumplings · very · tasty",
+          "natural": "The dumplings are delicious."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "口",
+            "本"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Lunch shop.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "jingdezhen.story.lunch_cook.09",
+      "speaker": "Lunch Cook",
+      "actor_id": "lunch_cook",
+      "location": "Kitchen window",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "做饭"
+      ],
+      "opening": "I cook here every day.",
+      "model": {
+        "tokens": [
+          "我",
+          "正在",
+          "做饭"
+        ],
+        "literal": "I · currently · cook",
+        "natural": "I'm cooking right now."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "I cook here every day."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "我",
+            "正在",
+            "做饭"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "做饭",
+              "pinyin": "zuòfàn",
+              "meaning": "to prepare a meal"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "做饭",
+          "prompt": "What is the Mandarin for to prepare a meal?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "我",
+            "正在",
+            "做饭"
+          ],
+          "literal": "I · currently · cook",
+          "natural": "I'm cooking right now."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Describe another cook, placing time before 正在 when supplied."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "我",
+            "正在",
+            "做饭"
+          ],
+          "literal": "I · currently · cook",
+          "natural": "I'm cooking right now."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "菜",
+            "饭",
+            "米饭"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Kitchen window.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "jingdezhen.story.delivery_dispatcher.10",
+      "speaker": "Delivery Dispatcher",
+      "actor_id": "delivery_dispatcher",
+      "location": "Workshop dispatch",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "到",
+        "来",
+        "回"
+      ],
+      "opening": "Come here before you leave; tell me when you arrive, then return.",
+      "model": {
+        "tokens": [
+          "你",
+          "几",
+          "点",
+          "到"
+        ],
+        "literal": "you · what hour · arrive",
+        "natural": "What time will you arrive?"
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "Come here before you leave; tell me when you arrive, then return."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "你",
+            "几",
+            "点",
+            "到"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "到",
+              "pinyin": "dào",
+              "meaning": "to arrive, to reach"
+            },
+            {
+              "word": "来",
+              "pinyin": "lái",
+              "meaning": "to come"
+            },
+            {
+              "word": "回",
+              "pinyin": "huí",
+              "meaning": "to return"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "到",
+          "prompt": "What is the Mandarin for to arrive, to reach?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "来",
+          "prompt": "What is the Mandarin for to come?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "回",
+          "prompt": "What is the Mandarin for to return?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "你",
+            "几",
+            "点",
+            "到"
+          ],
+          "literal": "you · what hour · arrive",
+          "natural": "What time will you arrive?"
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Demonstrate 来/去/回 with movement arrows; give arrival time and return destination."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "你",
+            "几",
+            "点",
+            "到"
+          ],
+          "literal": "you · what hour · arrive",
+          "natural": "What time will you arrive?"
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "饺子",
+            "面条儿",
+            "好吃"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Workshop dispatch.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "jingdezhen.story.customer_on_phone.11",
+      "speaker": "Customer On Phone",
+      "actor_id": "customer_on_phone",
+      "location": "Delivery street",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "打电话",
+        "喂"
+      ],
+      "opening": "Hello? Are you calling about the cup?",
+      "model": {
+        "tokens": [
+          "喂",
+          "你",
+          "在",
+          "哪儿"
+        ],
+        "literal": "hello (phone) · you · at · where",
+        "natural": "Hello, where are you?"
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "Hello? Are you calling about the cup?"
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "喂",
+            "你",
+            "在",
+            "哪儿"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "打电话",
+              "pinyin": "dǎdiànhuà",
+              "meaning": "to make a telephone call"
+            },
+            {
+              "word": "喂",
+              "pinyin": "wèi",
+              "meaning": "to feed"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "打电话",
+          "prompt": "What is the Mandarin for to make a telephone call?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "喂",
+          "prompt": "What is the Mandarin for to feed?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "喂",
+            "你",
+            "在",
+            "哪儿"
+          ],
+          "literal": "hello (phone) · you · at · where",
+          "natural": "Hello, where are you?"
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Call the customer and tell them where you are; recall the hotel's landline encounter."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "喂",
+            "你",
+            "在",
+            "哪儿"
+          ],
+          "literal": "hello (phone) · you · at · where",
+          "natural": "Hello, where are you?"
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "做饭"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Delivery street.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "jingdezhen.story.delivery_driver.12",
+      "speaker": "Delivery Driver",
+      "actor_id": "delivery_driver",
+      "location": "Delivery street",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "开车",
+        "先生",
+        "女士"
+      ],
+      "opening": "The gentleman is driving; the lady is waiting for her delivery.",
+      "model": {
+        "tokens": [
+          "先生",
+          "正在",
+          "开车"
+        ],
+        "literal": "gentleman · currently · drive",
+        "natural": "The gentleman is driving."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "The gentleman is driving; the lady is waiting for her delivery."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "先生",
+            "正在",
+            "开车"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "开车",
+              "pinyin": "kāichē",
+              "meaning": "to drive a car (or train etc)"
+            },
+            {
+              "word": "先生",
+              "pinyin": "xiānsheng",
+              "meaning": "gentleman; sir; mister (Mr.)"
+            },
+            {
+              "word": "女士",
+              "pinyin": "nǚshì",
+              "meaning": "madam"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "开车",
+          "prompt": "What is the Mandarin for to drive a car (or train etc)?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "先生",
+          "prompt": "What is the Mandarin for gentleman; sir; mister (Mr.)?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "女士",
+          "prompt": "What is the Mandarin for madam?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "先生",
+            "正在",
+            "开车"
+          ],
+          "literal": "gentleman · currently · drive",
+          "natural": "The gentleman is driving."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Address a fictional customer politely; identify who is driving."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "先生",
+            "正在",
+            "开车"
+          ],
+          "literal": "gentleman · currently · drive",
+          "natural": "The gentleman is driving."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "到",
+            "来",
+            "回"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Delivery street.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "jingdezhen.story.showroom_customer.13",
+      "speaker": "Showroom Customer",
+      "actor_id": "showroom_customer",
+      "location": "Delivery handover",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "怎么样"
+      ],
+      "opening": "How is this cup? Is it what I ordered?",
+      "model": {
+        "tokens": [
+          "这个",
+          "杯子",
+          "怎么样"
+        ],
+        "literal": "this · cup · how is it",
+        "natural": "How is this cup?"
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "How is this cup? Is it what I ordered?"
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "这个",
+            "杯子",
+            "怎么样"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "怎么样",
+              "pinyin": "zěnmeyàng",
+              "meaning": "how?"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "怎么样",
+          "prompt": "What is the Mandarin for how??",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "这个",
+            "杯子",
+            "怎么样"
+          ],
+          "literal": "this · cup · how is it",
+          "natural": "How is this cup?"
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Give an ungraded opinion using 漂亮 or 好看; confirm the right quantity and price."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "这个",
+            "杯子",
+            "怎么样"
+          ],
+          "literal": "this · cup · how is it",
+          "natural": "How is this cup?"
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "打电话",
+            "喂"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Delivery handover.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "jingdezhen.story.apprentice.14",
+      "speaker": "Apprentice",
+      "actor_id": "apprentice",
+      "location": "Kiln courtyard",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "老师"
+      ],
+      "opening": "That's my teacher. Her teacher lives in Wuhan.",
+      "model": {
+        "tokens": [
+          "她",
+          "是",
+          "我",
+          "的",
+          "老师"
+        ],
+        "literal": "she · is · I · possessive · teacher",
+        "natural": "She is my teacher."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "That's my teacher. Her teacher lives in Wuhan."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "她",
+            "是",
+            "我",
+            "的",
+            "老师"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "老师",
+              "pinyin": "lǎoshī",
+              "meaning": "teacher"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "老师",
+          "prompt": "What is the Mandarin for teacher?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "她",
+            "是",
+            "我",
+            "的",
+            "老师"
+          ],
+          "literal": "she · is · I · possessive · teacher",
+          "natural": "She is my teacher."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Identify the teacher from another photo; recall 家人 and 谁. Preview 武汉 on a map without marking the boss."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "她",
+            "是",
+            "我",
+            "的",
+            "老师"
+          ],
+          "literal": "she · is · I · possessive · teacher",
+          "natural": "She is my teacher."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "开车",
+            "先生",
+            "女士"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Kiln courtyard.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "jingdezhen.story.porcelain_master.15",
+      "speaker": "Porcelain Master",
+      "actor_id": "porcelain_master",
+      "location": "Kiln courtyard",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [],
+      "opening": "Tao once visited this workshop. He wasn't very good at making cups! You've helped us more than he did.",
+      "model": {
+        "tokens": [
+          "你",
+          "会",
+          "做",
+          "杯子",
+          "吗"
+        ],
+        "literal": "you · know how · make · cup · question",
+        "natural": "Can you make cups?"
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "Tao once visited this workshop. He wasn't very good at making cups! You've helped us more than he did."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "你",
+            "会",
+            "做",
+            "杯子",
+            "吗"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "你",
+            "会",
+            "做",
+            "杯子",
+            "吗"
+          ],
+          "literal": "you · know how · make · cup · question",
+          "natural": "Can you make cups?"
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Three variable customer jobs: quantity/description, invoice and correct delivery. Award Jiangxi seal and clue 4. Optional Tao photograph."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "你",
+            "会",
+            "做",
+            "杯子",
+            "吗"
+          ],
+          "literal": "you · know how · make · cup · question",
+          "natural": "Can you make cups?"
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "怎么样"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Kiln courtyard.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    }
+  ],
+  "clue_after_boss": {
+    "zh": "去武汉。找黄鹤楼。我的老师在那儿等你。",
+    "py": "Qù Wǔhàn. Zhǎo Huánghè Lóu. Wǒ de lǎoshī zài nàr děng nǐ.",
+    "tokens": [
+      "去",
+      "武汉",
+      "找",
+      "黄鹤楼",
+      "我",
+      "的",
+      "老师",
+      "在",
+      "那儿",
+      "等",
+      "你"
+    ],
+    "developer_dependency": "Teach 老师 with apprentice before this clue; proper names in location atlas. Final boss is not named before arrival."
+  }
+}

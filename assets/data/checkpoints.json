@@ -1,38 +1,270 @@
 {
   "S08": {
-    "name": "Officer Xu", "objective": "Pass Officer Xu’s Maglev check",
-    "at": [4432, 204], "look": [2, 0, 4, 0, 0, 1, 2],
-    "intro": "Let’s make sure everyone has the right belongings.",
+    "name": "Officer Xu",
+    "objective": "Pass Officer Xu’s Maglev check",
+    "at": [
+      4432,
+      204
+    ],
+    "look": [
+      2,
+      0,
+      4,
+      0,
+      0,
+      1,
+      2
+    ],
+    "intro": "Let's check the short sentences you've already used at immigration and baggage reclaim.",
     "rounds": [
-      ["Is this your passport?", ["这","是","你","的","护照","吗"], "this · be · you · possessive · passport · question"],
-      ["Isn’t that my water bottle?", ["那","不是","我","的","水瓶","吗"], "that · isn’t · I · possessive · water bottle · question"],
-      ["Where are her three bags?", ["她","的","三","个","包","在","哪儿"], "she · possessive · three · counter · bag · at · where"],
-      ["Where is his Chinese passport?", ["他","的","中国","护照","在","哪儿"], "he · possessive · China · passport · at · where"],
-      ["Is this bag yours?", ["这","个","包","是","您","的","吗"], "this · counter · bag · be · you (polite) · possessive · question"]
+      [
+        "This is my bag.",
+        [
+          "这",
+          "是",
+          "我",
+          "的",
+          "包"
+        ],
+        "this · is · I · possessive · bag"
+      ],
+      [
+        "Is that your bag?",
+        [
+          "那",
+          "是",
+          "你",
+          "的",
+          "包",
+          "吗"
+        ],
+        "that · is · you · possessive · bag · question"
+      ],
+      [
+        "Where is this bag?",
+        [
+          "这个",
+          "包",
+          "在",
+          "哪儿"
+        ],
+        "this · bag · is at · where"
+      ],
+      [
+        "What's your name?",
+        [
+          "你",
+          "叫",
+          "什么",
+          "名字"
+        ],
+        "you · are called · what · name"
+      ],
+      [
+        "I am from America.",
+        [
+          "我",
+          "是",
+          "美国",
+          "人"
+        ],
+        "I · am · America · person"
+      ]
+    ],
+    "recovery_words": [
+      "这",
+      "是",
+      "我",
+      "的",
+      "包",
+      "那",
+      "你",
+      "吗",
+      "这个",
+      "在",
+      "哪儿",
+      "叫",
+      "什么",
+      "名字",
+      "美国",
+      "人"
     ]
   },
   "J-door": {
-    "name": "Manager Qiao", "objective": "Pass Manager Qiao’s checkout challenge",
-    "at": [365, 285], "look": [1, 2, 3, 2, 4, 0, 1],
+    "name": "Manager Qiao",
+    "objective": "Pass Manager Qiao’s checkout challenge",
+    "at": [
+      365,
+      285
+    ],
+    "look": [
+      1,
+      2,
+      3,
+      2,
+      4,
+      0,
+      1
+    ],
     "intro": "Before you head out, tell me about your stay and your plans.",
     "rounds": [
-      ["Is this your hotel?", ["这","是","你","的","饭店","吗"], "this · be · you · possessive · hotel · question"],
-      ["I’d like a bottle of cold water.", ["我","要","一","瓶","冷","水"], "I · want · one · bottle · cold · water"],
-      ["Is that your friend’s bag?", ["那","是","你","朋友","的","包","吗"], "that · be · your · friend · possessive · bag · question"],
-      ["My friend is waiting for you in Suzhou.", ["我","的","朋友","在","苏州","等","你"], "I · possessive · friend · at · Suzhou · wait for · you"],
-      ["Is your friend in Shanghai?", ["你","的","朋友","在","上海","吗"], "you · possessive · friend · at · Shanghai · question"]
+      [
+        "Is this your hotel?",
+        [
+          "这",
+          "是",
+          "你",
+          "的",
+          "饭店",
+          "吗"
+        ],
+        "this · be · you · possessive · hotel · question"
+      ],
+      [
+        "I’d like a bottle of cold water.",
+        [
+          "我",
+          "要",
+          "一",
+          "瓶",
+          "冷",
+          "水"
+        ],
+        "I · want · one · bottle · cold · water"
+      ],
+      [
+        "Is that your friend’s bag?",
+        [
+          "那",
+          "是",
+          "你",
+          "朋友",
+          "的",
+          "包",
+          "吗"
+        ],
+        "that · be · your · friend · possessive · bag · question"
+      ],
+      [
+        "My friend is waiting for you in Suzhou.",
+        [
+          "我",
+          "的",
+          "朋友",
+          "在",
+          "苏州",
+          "等",
+          "你"
+        ],
+        "I · possessive · friend · at · Suzhou · wait for · you"
+      ],
+      [
+        "Is your friend in Shanghai?",
+        [
+          "你",
+          "的",
+          "朋友",
+          "在",
+          "上海",
+          "吗"
+        ],
+        "you · possessive · friend · at · Shanghai · question"
+      ]
     ]
   },
   "J-boarding": {
-    "name": "Conductor Lu", "objective": "Meet Conductor Lu at gate 8A →",
-    "at": [2920, 213], "look": [3, 1, 5, 0, 3, 2, 0],
+    "name": "Conductor Lu",
+    "objective": "Meet Conductor Lu at gate 8A →",
+    "at": [
+      2920,
+      213
+    ],
+    "look": [
+      3,
+      1,
+      5,
+      0,
+      3,
+      2,
+      0
+    ],
     "intro": "Where are you headed? Tell me about the trip so far.",
     "rounds": [
-      ["I’d like one ticket to Suzhou.", ["我","要","一","张","去","苏州","的","票"], "I · want · one · counter · go · Suzhou · linking · ticket"],
-      ["Is your friend going to Shanghai?", ["你","的","朋友","去","上海","吗"], "you · possessive · friend · go · Shanghai · question"],
-      ["Her friend is watching fish right now.", ["她","的","朋友","正在","看","鱼"], "she · possessive · friend · right now · watch · fish"],
-      ["My friend is watching boats at the Bund.", ["我","的","朋友","在","外滩","看","船"], "I · possessive · friend · at · Bund · watch · boat", [["在","外滩","我","的","朋友","看","船"]]],
-      ["Is he waiting for you at the metro station?", ["他","在","地铁","站","等","你","吗"], "he · at · metro · station · wait for · you · question"]
+      [
+        "I’d like one ticket to Suzhou.",
+        [
+          "我",
+          "要",
+          "一",
+          "张",
+          "去",
+          "苏州",
+          "的",
+          "票"
+        ],
+        "I · want · one · counter · go · Suzhou · linking · ticket"
+      ],
+      [
+        "Is your friend going to Shanghai?",
+        [
+          "你",
+          "的",
+          "朋友",
+          "去",
+          "上海",
+          "吗"
+        ],
+        "you · possessive · friend · go · Shanghai · question"
+      ],
+      [
+        "Her friend is watching fish right now.",
+        [
+          "她",
+          "的",
+          "朋友",
+          "正在",
+          "看",
+          "鱼"
+        ],
+        "she · possessive · friend · right now · watch · fish"
+      ],
+      [
+        "My friend is watching boats at the Bund.",
+        [
+          "我",
+          "的",
+          "朋友",
+          "在",
+          "外滩",
+          "看",
+          "船"
+        ],
+        "I · possessive · friend · at · Bund · watch · boat",
+        [
+          [
+            "在",
+            "外滩",
+            "我",
+            "的",
+            "朋友",
+            "看",
+            "船"
+          ]
+        ]
+      ],
+      [
+        "Is he waiting for you at the metro station?",
+        [
+          "他",
+          "在",
+          "地铁",
+          "站",
+          "等",
+          "你",
+          "吗"
+        ],
+        "he · at · metro · station · wait for · you · question"
+      ]
     ]
   }
 }

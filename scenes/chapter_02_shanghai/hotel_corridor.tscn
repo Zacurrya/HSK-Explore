@@ -1,5 +1,6 @@
-[gd_scene load_steps=69 format=3]
+[gd_scene load_steps=70 format=3]
 
+[ext_resource type="Texture2D" path="res://assets/art/characters/pudong_people.png" id="CrowdPreviewSheet"]
 [ext_resource type="Font" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
 [ext_resource type="Texture2D" path="res://assets/art/props/river_hotel.png" id="R2"]
 
@@ -997,3 +998,18 @@ position = Vector2(1032, 235)
 
 [node name="lift_2" type="Marker2D" parent="Objectives"]
 position = Vector2(31, 242)
+
+[node name="Crowd_hotel_corridor_0" type="Node2D" parent="NPCs"]
+position = Vector2(-32, 248)
+metadata/crowd_room = "hotel_corridor"
+metadata/skin_index = -1
+metadata/pace = 71.0
+metadata/route = PackedVector2Array(-32, 248, 1140, 248)
+metadata/lane = Vector2(214, 267)
+[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_hotel_corridor_0"]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("CrowdPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 192)

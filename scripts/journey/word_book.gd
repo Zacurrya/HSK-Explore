@@ -5,6 +5,9 @@ const INTERVALS := [600, 86400, 259200, 604800, 1209600, 2592000]
 var words := {}
 var records := {}
 var attempts := 0
+var core_words: Dictionary = {}
+var _next_prompt := 0
+var _graded_prompts: Dictionary = {}
 var route: Dictionary
 var avatar := 0
 var player_name := ""
@@ -12,11 +15,13 @@ var look := [1,0,0,0,0,0,0]
 var file := ConfigFile.new()
 
 func _init() -> void:
-	for source in ["pudong","vocabulary","language","neighbours","services","arrival_route","counters"]:
+	for source in ["chapter_01_arrival/pudong","vocabulary","language","neighbours","services","chapter_01_arrival/arrival_route","counters"]:
 		var section: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/%s.json" % source))
 		route.merge(section)
 	route.parts = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/word_parts.json"))
 	var act: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/curriculum_act1.json"))
+	for item in act.get("hsk1_words",[]):
+		core_words[item.word] = true
 	for scene in act.scenes:
 		for item in scene.new_words:
 			words[item.word] = [item.pinyin, item.meaning]
@@ -49,7 +54,11 @@ func learn(word: String) -> void:
 		records[word] = {"level":0, "due":0, "hits":0, "places":[], "review_after":attempts+2}
 		save()
 
-func record_chapter_answer(correct: bool) -> void:
+func record_chapter_answer(correct: bool, prompt_id := 0) -> void:
+	if prompt_id>0:
+		if _graded_prompts.has(prompt_id):
+			return
+		_graded_prompts[prompt_id] = true
 	if file.has_section("chapter_1_complete"):
 		return
 	var key := "correct" if correct else "incorrect"
@@ -64,7 +73,14 @@ func chapter_one_summary() -> Dictionary:
 		save()
 	return {"words":file.get_value("chapter_1_complete","words",0),"correct":file.get_value("chapter_1_complete","correct",0),"incorrect":file.get_value("chapter_1_complete","incorrect",0)}
 
-func grade(word: String, correct: bool, place: String, count_chapter := true) -> void:
+func grade(word: String, correct: bool, place: String, count_chapter := true, prompt_id := 0) -> void:
+	if prompt_id>0:
+		if _graded_prompts.has(prompt_id):
+			return
+		_graded_prompts[prompt_id] = true
+	if not records.has(word):
+		push_warning("Cannot grade an unintroduced word: "+word)
+		return
 	if count_chapter:
 		record_chapter_answer(correct)
 	attempts += 1
@@ -157,3 +173,41 @@ func contextual_review(pool: Array) -> String:
 			best = w
 			priority = rank
 	return best
+
+# Prompt IDs are session-local; a new spaced retrieval gets a fresh ID.
+func begin_prompt() -> int:
+	_next_prompt += 1
+	return _next_prompt
+
+func encounter_completed(id: String) -> bool:
+	return bool(file.get_value("dialogue_completed",id,false))
+
+func complete_encounter(id: String) -> void:
+	if id.is_empty() or encounter_completed(id):
+		return
+	file.set_value("dialogue_completed",id,true)
+	save()
+
+func coverage() -> Dictionary:
+	var introduced := 0
+	var recalled := 0
+	var familiar := 0
+	for word in core_words:
+		if not records.has(word):
+			continue
+		introduced += 1
+		var entry: Dictionary = records[word]
+		if entry.get("hits",0)>0:
+			recalled += 1
+		if entry.get("level",0)>=3 and entry.get("places",[]).size()>=2:
+			familiar += 1
+	return {"total":core_words.size(),"introduced":introduced,"recalled":recalled,"familiar":familiar,"supplemental":records.size()-introduced}
+
+func sentence_practised(tokens: Array) -> bool:
+	return bool(file.get_value("sentence_practice","|".join(tokens),false))
+
+func record_sentence_practice(tokens: Array) -> void:
+	if tokens.is_empty() or sentence_practised(tokens):
+		return
+	file.set_value("sentence_practice","|".join(tokens),true)
+	save()

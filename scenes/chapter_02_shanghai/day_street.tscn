@@ -1,5 +1,6 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
+[ext_resource type="Texture2D" path="res://assets/art/characters/pudong_people.png" id="StoryPreviewSheet"]
 [ext_resource type="Font" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
 [ext_resource type="Texture2D" path="res://assets/art/backgrounds/nanjing_morning.png" id="R2"]
 
@@ -46,3 +47,16 @@ position = Vector2(527, 252)
 
 [node name="entry" type="Marker2D" parent="Objectives"]
 position = Vector2(527, 252)
+
+[node name="MrsChen" type="Node2D" parent="NPCs"]
+position = Vector2(371, 244)
+metadata/dialogue_id = "shanghai.story.mrs_chen"
+metadata/story_local = true
+metadata/skin_index = 4
+[node name="Sprite" type="Sprite2D" parent="NPCs/MrsChen"]
+texture_filter = 1
+position = Vector2(0, -30)
+scale = Vector2(0.3125, 0.3125)
+texture = ExtResource("StoryPreviewSheet")
+region_enabled = true
+region_rect = Rect2(128, 192, 128, 192)

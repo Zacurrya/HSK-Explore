@@ -24,15 +24,29 @@ var object_word := ""
 
 func prepare(host) -> void:
 	game = host
-	boss = bosses.get(game.current.source,{})
+	boss = bosses.get(game.current.source,{}).duplicate(true)
 	if game.book.file.get_value("bosses",game.current.source,false):
 		boss = {}
+	if not boss.is_empty():
+		var actor = game.art.locations.dialogue_node("boss."+game.current.source)
+		if actor != null:
+			var at: Vector2 = game.art.locations.dialogue_position(actor)
+			boss.at = [at.x,at.y]
+			boss.source = game.current.source
+			boss.native_actor = true
+			game.art.locations.set_actor_sheet(actor,preload("res://scripts/characters/traveller.gd").sheet(3,boss.look),42)
 	game.art.boss = boss
 
 func nearby_object() -> void:
 	var a = game.art
 	object_word = ""
 	a.discovery = Vector2.ZERO
+	if is_instance_valid(a.locations) and a.locations.has_object_bubble(a.room):
+		var bubble = a.locations.nearby_object_bubble(a.room,a.feet)
+		if bubble != null:
+			object_word = bubble.vocabulary_word
+			a.discovery = a.locations.dialogue_position(bubble)
+		return
 	var closest := 42.0
 	for spot in objects.get(a.room,[]):
 		var distance: float = a.feet.distance_to(Vector2(spot[1],spot[3]))
@@ -68,6 +82,28 @@ func _draw_stars(meter: Panel) -> void:
 			meter.draw_rect(Rect2(8+i*24,14,18,2),Color("#ff9380"))
 
 func begin() -> void:
+	if game.current.source=="S08":
+		var missing: Array = boss.get("recovery_words",[]).filter(func(word): return not game.book.records.has(word))
+		if not missing.is_empty():
+			game._queue_vocab(missing,0,_practice_first_boss)
+			return
+		_practice_first_boss()
+		return
+	_start_round()
+
+func _practice_first_boss() -> void:
+	var beats: Array = []
+	for question in boss.rounds:
+		if not game.book.sentence_practised(question[1]):
+			beats.append(["line","OFFICER XU",question[1],question[2],question[0]])
+			beats.append(["order",question[0],question[1],question[1].back()])
+	if beats.is_empty():
+		_start_round()
+		return
+	game.chapter.game = game
+	game.chapter.run(beats,0,_start_round)
+
+func _start_round() -> void:
 	rounds = boss.rounds.duplicate()
 	rounds.shuffle()
 	score = 0

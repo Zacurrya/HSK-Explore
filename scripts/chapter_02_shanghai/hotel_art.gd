@@ -45,9 +45,14 @@ func hall(a,breakfast:bool) -> void:
 
 func corridor(a) -> void:
 	a.layout_chunk("hotel_corridor",corridor_layout.bind(a))
-	if guest==null:
-		guest = Passenger.new(Traveller.sheet(3,[3,2,1,2,3,1,2]),71,PackedVector2Array([Vector2(-32,248),Vector2(1140,248)]),Vector2(214,267))
-	if guest.feet.y<=a.feet.y:
+	if guest==null and is_instance_valid(a.locations):
+		var actors: Array = a.locations.crowd_nodes("hotel_corridor")
+		if not actors.is_empty():
+			var actor: Node2D = actors[0]
+			guest = Passenger.new(Traveller.sheet(3,[3,2,1,2,3,1,2]),float(actor.get_meta("pace",71.0)),a.locations.crowd_route(actor),actor.get_meta("lane",Vector2(214,267)))
+			guest.feet = a.locations.dialogue_position(actor)
+			guest.bind_actor(actor,a.locations.current)
+	if guest!=null and guest.feet.y<=a.feet.y:
 		guest.paint(a)
 
 

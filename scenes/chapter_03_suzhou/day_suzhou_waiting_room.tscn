@@ -1,0 +1,159 @@
+[gd_scene load_steps=12 format=4]
+
+[ext_resource type="TileSet" path="res://assets/tilesets/high_speed_rail.tres" id="New1"]
+[ext_resource type="Texture2D" path="res://assets/art/props/hongqiao.png" id="New2"]
+[ext_resource type="Texture2D" path="res://assets/art/props/high_speed_rail.png" id="New3"]
+[ext_resource type="Font" path="res://assets/art/ui/fonts/noto_sc.otf" id="New4"]
+
+[sub_resource type="AtlasTexture" id="Extra2"]
+atlas = ExtResource("New2")
+region = Rect2(0, 0, 256, 192)
+
+[sub_resource type="AtlasTexture" id="Extra3"]
+atlas = ExtResource("New2")
+region = Rect2(0, 0, 256, 192)
+
+[sub_resource type="AtlasTexture" id="Extra4"]
+atlas = ExtResource("New2")
+region = Rect2(0, 0, 128, 192)
+
+[sub_resource type="AtlasTexture" id="Extra5"]
+atlas = ExtResource("New2")
+region = Rect2(128, 192, 192, 64)
+
+[sub_resource type="AtlasTexture" id="Extra6"]
+atlas = ExtResource("New2")
+region = Rect2(128, 192, 192, 64)
+
+[sub_resource type="AtlasTexture" id="Extra7"]
+atlas = ExtResource("New3")
+region = Rect2(384, 128, 64, 128)
+
+[sub_resource type="RectangleShape2D" id="Extra10"]
+size = Vector2(596, 100)
+
+[node name="DaySuzhouWaitingRoom" type="Node2D"]
+texture_filter = 1
+metadata/native_chunks = PackedStringArray("airport_floor", "native_suzhou_service")
+metadata/world_origin_x = 0
+metadata/scroll_x = true
+
+[node name="Environment" type="Node2D" parent="."]
+
+[node name="NPCs" type="Node2D" parent="."]
+
+[node name="Collisions" type="Node2D" parent="."]
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="Objectives" type="Node2D" parent="."]
+
+[node name="Exits" type="Node2D" parent="."]
+
+[node name="Walkable" type="Node2D" parent="."]
+
+[node name="Background" type="ColorRect" parent="Environment"]
+offset_left = 0
+offset_top = 0
+offset_right = 640
+offset_bottom = 360
+mouse_filter = 2
+color = Color(0.145098, 0.203922, 0.282353, 1)
+
+[node name="ConcourseFloor" type="TileMapLayer" parent="Environment"]
+position = Vector2(16, 16)
+tile_map_data = PackedByteArray("AAAAAAUAAAAKAAAAAAAAAAcAAAAKAAAAAAAAAAkAAAAKAAAAAAACAAUAAAAKAAAAAAACAAcAAAAKAAAAAAACAAkAAAAKAAAAAAAEAAUAAAAKAAAAAAAEAAcAAAAKAAAAAAAEAAkAAAAKAAAAAAAGAAUAAAAKAAAAAAAGAAcAAAAKAAAAAAAGAAkAAAAKAAAAAAAIAAUAAAAKAAAAAAAIAAcAAAAKAAAAAAAIAAkAAAAKAAAAAAAKAAUAAAAKAAAAAAAKAAcAAAAKAAAAAAAKAAkAAAAKAAAAAAAMAAUAAAAKAAAAAAAMAAcAAAAKAAAAAAAMAAkAAAAKAAAAAAAOAAUAAAAKAAAAAAAOAAcAAAAKAAAAAAAOAAkAAAAKAAAAAAAQAAUAAAAKAAAAAAAQAAcAAAAKAAAAAAAQAAkAAAAKAAAAAAASAAUAAAAKAAAAAAASAAcAAAAKAAAAAAASAAkAAAAKAAAAAAA=")
+tile_set = ExtResource("New1")
+
+[node name="WallWest" type="TextureRect" parent="Environment"]
+offset_left = 0
+offset_top = 0
+offset_right = 256
+offset_bottom = 192
+mouse_filter = 2
+texture = SubResource("Extra2")
+expand_mode = 1
+
+[node name="WallCentre" type="TextureRect" parent="Environment"]
+offset_left = 256
+offset_top = 0
+offset_right = 512
+offset_bottom = 192
+mouse_filter = 2
+texture = SubResource("Extra3")
+expand_mode = 1
+
+[node name="WallEast" type="TextureRect" parent="Environment"]
+offset_left = 512
+offset_top = 0
+offset_right = 640
+offset_bottom = 192
+mouse_filter = 2
+texture = SubResource("Extra4")
+expand_mode = 1
+
+[node name="BenchWest" type="TextureRect" parent="Environment"]
+offset_left = 64
+offset_top = 140
+offset_right = 256
+offset_bottom = 204
+mouse_filter = 2
+texture = SubResource("Extra5")
+expand_mode = 1
+
+[node name="BenchEast" type="TextureRect" parent="Environment"]
+offset_left = 320
+offset_top = 140
+offset_right = 512
+offset_bottom = 204
+mouse_filter = 2
+texture = SubResource("Extra6")
+expand_mode = 1
+
+[node name="ReturnDoor" type="TextureRect" parent="Environment"]
+offset_left = 530
+offset_top = 57
+offset_right = 594
+offset_bottom = 185
+mouse_filter = 2
+texture = SubResource("Extra7")
+expand_mode = 1
+
+[node name="RoomSign" type="Label" parent="Environment"]
+offset_left = 192
+offset_top = 119
+offset_right = 448
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("New4")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(1.000000, 0.941176, 0.741176, 1)
+text = "WAITING ROOM"
+horizontal_alignment = 1
+
+[node name="ReturnSign" type="Label" parent="Environment"]
+offset_left = 508
+offset_top = 39
+offset_right = 620
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("New4")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1.000000, 0.941176, 0.741176, 1)
+text = "PLATFORM"
+horizontal_alignment = 1
+
+[node name="RoomFloor" type="StaticBody2D" parent="Walkable"]
+position = Vector2(320, 263)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/RoomFloor"]
+shape = SubResource("Extra10")
+
+[node name="suzhou_waiting_room" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(550, 263)
+
+[node name="suzhou_waiting_room" type="Marker2D" parent="Objectives"]
+position = Vector2(320, 217)
+
+[node name="suzhou_waiting_room_suzhou_station" type="Marker2D" parent="Exits"]
+position = Vector2(562, 217)

@@ -1,5 +1,6 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=11 format=3]
 
+[ext_resource type="Texture2D" path="res://assets/art/characters/pudong_people.png" id="CrowdPreviewSheet"]
 [ext_resource type="Font" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
 [ext_resource type="TileSet" path="res://assets/tilesets/airport_native.tres" id="R2"]
 [ext_resource type="Texture2D" path="res://assets/art/backgrounds/terminal_bays.png" id="R3"]
@@ -149,3 +150,33 @@ offset_bottom = 174
 mouse_filter = 2
 texture = SubResource("Atlas3")
 expand_mode = 1
+
+[node name="Crowd_maglev_link_0" type="Node2D" parent="NPCs"]
+position = Vector2(363, 243)
+metadata/crowd_room = "maglev_link"
+metadata/skin_index = 5
+metadata/pace = 69.0
+metadata/route = PackedVector2Array(-40, 243, 546, 243, 546, 174)
+metadata/lane = Vector2(210, 313)
+[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_maglev_link_0"]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("CrowdPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 192, 128, 192)
+
+[node name="Crowd_maglev_link_1" type="Node2D" parent="NPCs"]
+position = Vector2(132, 292)
+metadata/crowd_room = "maglev_link"
+metadata/skin_index = 3
+metadata/pace = 55.0
+metadata/route = PackedVector2Array(690, 292, -35, 292)
+metadata/lane = Vector2(210, 313)
+[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_maglev_link_1"]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("CrowdPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 576, 128, 192)

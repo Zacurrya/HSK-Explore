@@ -1,0 +1,1919 @@
+{
+  "status": "authored_dialogue_only_not_playable",
+  "chapter": 7,
+  "title": "The Yellow Crane",
+  "city": "Wuhan, Hubei",
+  "teaching_contract": {
+    "max_new_words": 3,
+    "known_words_are_review": true,
+    "never_reveal_clue_english": true,
+    "model_then_independent_construction": true,
+    "delayed_review": "Use contextual review pools and the 300-word ledger; early evidence is not proof of learning. No new targets at bosses.",
+    "implementation": "Draft sequence schema intentionally not dispatched by runtime until scene, interaction, pronunciation, and prompt wiring are implemented."
+  },
+  "encounters": [
+    {
+      "dialogue_id": "wuhan.story.student_volunteer.01",
+      "speaker": "Student Volunteer",
+      "actor_id": "student_volunteer",
+      "location": "Wuhan campus district",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "认识",
+        "大学",
+        "大学生"
+      ],
+      "opening": "I'm a university student. Do you know the person on that crest?",
+      "model": {
+        "tokens": [
+          "你",
+          "认识",
+          "他",
+          "吗"
+        ],
+        "literal": "you · know · him · question",
+        "natural": "Do you know him?"
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "I'm a university student. Do you know the person on that crest?"
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "你",
+            "认识",
+            "他",
+            "吗"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "认识",
+              "pinyin": "rènshi",
+              "meaning": "to know"
+            },
+            {
+              "word": "大学",
+              "pinyin": "dàxué",
+              "meaning": "university"
+            },
+            {
+              "word": "大学生",
+              "pinyin": "dàxuéshēng",
+              "meaning": "university student; college student"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "认识",
+          "prompt": "What is the Mandarin for to know?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "大学",
+          "prompt": "What is the Mandarin for university?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "大学生",
+          "prompt": "What is the Mandarin for university student; college student?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "你",
+            "认识",
+            "他",
+            "吗"
+          ],
+          "literal": "you · know · him · question",
+          "natural": "Do you know him?"
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Ask if someone knows the teacher; identify university/student signs."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "你",
+            "认识",
+            "他",
+            "吗"
+          ],
+          "literal": "you · know · him · question",
+          "natural": "Do you know him?"
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "wuhan.story.student_friend.02",
+      "speaker": "Student Friend",
+      "actor_id": "student_friend",
+      "location": "Campus gate",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "学生",
+        "同学"
+      ],
+      "opening": "I'm a student here. This is my classmate.",
+      "model": {
+        "tokens": [
+          "他",
+          "是",
+          "我",
+          "的",
+          "同学"
+        ],
+        "literal": "he · is · I · possessive · classmate",
+        "natural": "He's my classmate."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "I'm a student here. This is my classmate."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "他",
+            "是",
+            "我",
+            "的",
+            "同学"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "学生",
+              "pinyin": "xuésheng",
+              "meaning": "student"
+            },
+            {
+              "word": "同学",
+              "pinyin": "tóngxué",
+              "meaning": "to study at the same school"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "学生",
+          "prompt": "What is the Mandarin for student?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "同学",
+          "prompt": "What is the Mandarin for to study at the same school?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "他",
+            "是",
+            "我",
+            "的",
+            "同学"
+          ],
+          "literal": "he · is · I · possessive · classmate",
+          "natural": "He's my classmate."
+        },
+        {
+          "type": "grammar_note",
+          "text": "Just like with a close friend or family member, the shorter form is natural for a classmate in everyday speech."
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "他",
+            "是",
+            "我",
+            "同学"
+          ],
+          "literal": "he · is · I · classmate",
+          "natural": "He is my classmate."
+        },
+        {
+          "type": "phrase_recall",
+          "prompt": "Translate ‘He is my classmate’ into Mandarin. Either form is correct.",
+          "accepted_tokens": [
+            [
+              "他",
+              "是",
+              "我",
+              "同学"
+            ],
+            [
+              "他",
+              "是",
+              "我",
+              "的",
+              "同学"
+            ]
+          ],
+          "first_attempt_only": true
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Introduce a classmate from a photo; compare 学 in 学生 and 大学."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "他",
+            "是",
+            "我",
+            "的",
+            "同学"
+          ],
+          "literal": "he · is · I · possessive · classmate",
+          "natural": "He's my classmate."
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "wuhan.story.school_event_organiser.03",
+      "speaker": "School Event Organiser",
+      "actor_id": "school_event_organiser",
+      "location": "Campus outreach event",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "学校",
+        "小学",
+        "中学"
+      ],
+      "opening": "These visitors are from a primary school and a secondary school.",
+      "model": {
+        "tokens": [
+          "这",
+          "是",
+          "小学"
+        ],
+        "literal": "this · is · primary school",
+        "natural": "This is a primary school."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "These visitors are from a primary school and a secondary school."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "这",
+            "是",
+            "小学"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "学校",
+              "pinyin": "xuéxiào",
+              "meaning": "school"
+            },
+            {
+              "word": "小学",
+              "pinyin": "xiǎoxué",
+              "meaning": "elementary school; primary school"
+            },
+            {
+              "word": "中学",
+              "pinyin": "zhōngxué",
+              "meaning": "middle school"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "学校",
+          "prompt": "What is the Mandarin for school?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "小学",
+          "prompt": "What is the Mandarin for elementary school; primary school?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "中学",
+          "prompt": "What is the Mandarin for middle school?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "这",
+            "是",
+            "小学"
+          ],
+          "literal": "this · is · primary school",
+          "natural": "This is a primary school."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Match the three institution signs to the illustrated visitors."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "这",
+            "是",
+            "小学"
+          ],
+          "literal": "this · is · primary school",
+          "natural": "This is a primary school."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "认识",
+            "大学",
+            "大学生"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Campus outreach event.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "wuhan.story.school_event_helper.04",
+      "speaker": "School Event Helper",
+      "actor_id": "school_event_helper",
+      "location": "Campus outreach event",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "小学生",
+        "中学生",
+        "上学"
+      ],
+      "opening": "The younger visitors are primary pupils; the older ones are secondary pupils.",
+      "model": {
+        "tokens": [
+          "她",
+          "是",
+          "中学生"
+        ],
+        "literal": "she · is · secondary pupil",
+        "natural": "She's a secondary school student."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "The younger visitors are primary pupils; the older ones are secondary pupils."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "她",
+            "是",
+            "中学生"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "小学生",
+              "pinyin": "xiǎoxuéshēng",
+              "meaning": "primary school student"
+            },
+            {
+              "word": "中学生",
+              "pinyin": "zhōngxuéshēng",
+              "meaning": "middle-school student"
+            },
+            {
+              "word": "上学",
+              "pinyin": "shàngxué",
+              "meaning": "to go to school"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "小学生",
+          "prompt": "What is the Mandarin for primary school student?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "中学生",
+          "prompt": "What is the Mandarin for middle-school student?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "上学",
+          "prompt": "What is the Mandarin for to go to school?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "她",
+            "是",
+            "中学生"
+          ],
+          "literal": "she · is · secondary pupil",
+          "natural": "She's a secondary school student."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Identify a primary pupil and say when a fictional child goes to school."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "她",
+            "是",
+            "中学生"
+          ],
+          "literal": "she · is · secondary pupil",
+          "natural": "She's a secondary school student."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "学生",
+            "同学"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Campus outreach event.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "wuhan.story.language_partner.05",
+      "speaker": "Language Partner",
+      "actor_id": "language_partner",
+      "location": "Campus café",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "汉语",
+        "中文",
+        "汉字"
+      ],
+      "opening": "You're learning Chinese! Look at these Chinese characters.",
+      "model": {
+        "tokens": [
+          "你",
+          "会",
+          "说",
+          "中文",
+          "吗"
+        ],
+        "literal": "you · know how · speak · Chinese · question",
+        "natural": "Can you speak Chinese?"
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "You're learning Chinese! Look at these Chinese characters."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "你",
+            "会",
+            "说",
+            "中文",
+            "吗"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "汉语",
+              "pinyin": "Hànyǔ",
+              "meaning": "Chinese language"
+            },
+            {
+              "word": "中文",
+              "pinyin": "Zhōngwén",
+              "meaning": "Chinese language"
+            },
+            {
+              "word": "汉字",
+              "pinyin": "hànzì",
+              "meaning": "Chinese character(s)"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "汉语",
+          "prompt": "What is the Mandarin for Chinese language?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "中文",
+          "prompt": "What is the Mandarin for Chinese language?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "汉字",
+          "prompt": "What is the Mandarin for Chinese character(s)?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "你",
+            "会",
+            "说",
+            "中文",
+            "吗"
+          ],
+          "literal": "you · know how · speak · Chinese · question",
+          "natural": "Can you speak Chinese?"
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Distinguish 汉语/中文 as language and 汉字 as characters; respond ungraded."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "你",
+            "会",
+            "说",
+            "中文",
+            "吗"
+          ],
+          "literal": "you · know how · speak · Chinese · question",
+          "natural": "Can you speak Chinese?"
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "学校",
+            "小学",
+            "中学"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Campus café.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "wuhan.story.language_partner.06",
+      "speaker": "Language Partner",
+      "actor_id": "language_partner",
+      "location": "Campus café",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "字",
+        "学",
+        "学习"
+      ],
+      "opening": "I study English. What are you studying?",
+      "model": {
+        "tokens": [
+          "我",
+          "学习",
+          "汉语"
+        ],
+        "literal": "I · study · Chinese",
+        "natural": "I'm studying Chinese."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "I study English. What are you studying?"
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "我",
+            "学习",
+            "汉语"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "字",
+              "pinyin": "zì",
+              "meaning": "character"
+            },
+            {
+              "word": "学",
+              "pinyin": "xué",
+              "meaning": "to learn"
+            },
+            {
+              "word": "学习",
+              "pinyin": "xuéxí",
+              "meaning": "to learn"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "字",
+          "prompt": "What is the Mandarin for character?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "学",
+          "prompt": "What is the Mandarin for to learn?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "学习",
+          "prompt": "What is the Mandarin for to learn?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "我",
+            "学习",
+            "汉语"
+          ],
+          "literal": "I · study · Chinese",
+          "natural": "I'm studying Chinese."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Use 学 with a subject and 学习 as study; identify a character from its components."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "我",
+            "学习",
+            "汉语"
+          ],
+          "literal": "I · study · Chinese",
+          "natural": "I'm studying Chinese."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "小学生",
+            "中学生",
+            "上学"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Campus café.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "wuhan.story.classroom_tutor.07",
+      "speaker": "Classroom Tutor",
+      "actor_id": "classroom_tutor",
+      "location": "Classroom",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "课",
+        "上课",
+        "下课"
+      ],
+      "opening": "Class starts at nine and finishes at ten.",
+      "model": {
+        "tokens": [
+          "我们",
+          "九",
+          "点",
+          "上课"
+        ],
+        "literal": "we · nine · hour · attend class",
+        "natural": "Our class starts at nine."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "Class starts at nine and finishes at ten."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "我们",
+            "九",
+            "点",
+            "上课"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "课",
+              "pinyin": "kè",
+              "meaning": "class"
+            },
+            {
+              "word": "上课",
+              "pinyin": "shàngkè",
+              "meaning": "to go to class"
+            },
+            {
+              "word": "下课",
+              "pinyin": "xiàkè",
+              "meaning": "to finish class"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "课",
+          "prompt": "What is the Mandarin for class?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "上课",
+          "prompt": "What is the Mandarin for to go to class?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "下课",
+          "prompt": "What is the Mandarin for to finish class?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "我们",
+            "九",
+            "点",
+            "上课"
+          ],
+          "literal": "we · nine · hour · attend class",
+          "natural": "Our class starts at nine."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Read a different timetable; recall 上班/下班 and time before action."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "我们",
+            "九",
+            "点",
+            "上课"
+          ],
+          "literal": "we · nine · hour · attend class",
+          "natural": "Our class starts at nine."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "汉语",
+            "中文",
+            "汉字"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Classroom.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "wuhan.story.classroom_tutor.08",
+      "speaker": "Classroom Tutor",
+      "actor_id": "classroom_tutor",
+      "location": "Classroom",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "读",
+        "读书",
+        "写"
+      ],
+      "opening": "Read this message, then write a short reply.",
+      "model": {
+        "tokens": [
+          "我",
+          "正在",
+          "读书"
+        ],
+        "literal": "I · currently · read books",
+        "natural": "I'm reading."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "Read this message, then write a short reply."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "我",
+            "正在",
+            "读书"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "读",
+              "pinyin": "dú",
+              "meaning": "to read"
+            },
+            {
+              "word": "读书",
+              "pinyin": "dúshū",
+              "meaning": "to read a book"
+            },
+            {
+              "word": "写",
+              "pinyin": "xiě",
+              "meaning": "to write"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "读",
+          "prompt": "What is the Mandarin for to read?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "读书",
+          "prompt": "What is the Mandarin for to read a book?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "写",
+          "prompt": "What is the Mandarin for to write?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "我",
+            "正在",
+            "读书"
+          ],
+          "literal": "I · currently · read books",
+          "natural": "I'm reading."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Distinguish reading aloud/reading books and writing; type a known character or sentence."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "我",
+            "正在",
+            "读书"
+          ],
+          "literal": "I · currently · read books",
+          "natural": "I'm reading."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "字",
+            "学",
+            "学习"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Classroom.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "wuhan.story.librarian.09",
+      "speaker": "Librarian",
+      "actor_id": "librarian",
+      "location": "Library",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "书",
+        "书店"
+      ],
+      "opening": "You can read books here; the bookstore is down the street.",
+      "model": {
+        "tokens": [
+          "我",
+          "想",
+          "买",
+          "一",
+          "本",
+          "书"
+        ],
+        "literal": "I · would like · buy · one · classifier · book",
+        "natural": "I'd like to buy a book."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "You can read books here; the bookstore is down the street."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "我",
+            "想",
+            "买",
+            "一",
+            "本",
+            "书"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "书",
+              "pinyin": "shū",
+              "meaning": "book"
+            },
+            {
+              "word": "书店",
+              "pinyin": "shūdiàn",
+              "meaning": "bookstore"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "书",
+          "prompt": "What is the Mandarin for book?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "书店",
+          "prompt": "What is the Mandarin for bookstore?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "我",
+            "想",
+            "买",
+            "一",
+            "本",
+            "书"
+          ],
+          "literal": "I · would like · buy · one · classifier · book",
+          "natural": "I'd like to buy a book."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Ask where the bookstore is, request two books and revisit 本."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "我",
+            "想",
+            "买",
+            "一",
+            "本",
+            "书"
+          ],
+          "literal": "I · would like · buy · one · classifier · book",
+          "natural": "I'd like to buy a book."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "课",
+            "上课",
+            "下课"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Library.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "wuhan.story.student_friend.10",
+      "speaker": "Student Friend",
+      "actor_id": "student_friend",
+      "location": "Lakeside",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "星期",
+        "星期日",
+        "星期天"
+      ],
+      "opening": "Are you free on Sunday? Both of these words mean Sunday.",
+      "model": {
+        "tokens": [
+          "星期天",
+          "你",
+          "去",
+          "吗"
+        ],
+        "literal": "Sunday · you · go · question",
+        "natural": "Are you going on Sunday?"
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "Are you free on Sunday? Both of these words mean Sunday."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "星期天",
+            "你",
+            "去",
+            "吗"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "星期",
+              "pinyin": "xīngqī",
+              "meaning": "week"
+            },
+            {
+              "word": "星期日",
+              "pinyin": "Xīngqīrì",
+              "meaning": "Sunday"
+            },
+            {
+              "word": "星期天",
+              "pinyin": "Xīngqītiān",
+              "meaning": "Sunday"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "星期",
+          "prompt": "What is the Mandarin for week?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "星期日",
+          "prompt": "What is the Mandarin for Sunday?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "星期天",
+          "prompt": "What is the Mandarin for Sunday?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "星期天",
+            "你",
+            "去",
+            "吗"
+          ],
+          "literal": "Sunday · you · go · question",
+          "natural": "Are you going on Sunday?"
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Read the fictional calendar and produce either Sunday term; accept subject-first time variant."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "星期天",
+            "你",
+            "去",
+            "吗"
+          ],
+          "literal": "Sunday · you · go · question",
+          "natural": "Are you going on Sunday?"
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "读",
+            "读书",
+            "写"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Lakeside.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "wuhan.story.student_friend.11",
+      "speaker": "Student Friend",
+      "actor_id": "student_friend",
+      "location": "Lakeside",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "玩",
+        "男朋友",
+        "女朋友"
+      ],
+      "opening": "Would you like to hang out? My friends are coming too; these photo captions distinguish boyfriend and girlfriend.",
+      "model": {
+        "tokens": [
+          "我们",
+          "去",
+          "玩",
+          "吧"
+        ],
+        "literal": "we · go · have fun · suggestion",
+        "natural": "Let's go hang out."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "Would you like to hang out? My friends are coming too; these photo captions distinguish boyfriend and girlfriend."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "我们",
+            "去",
+            "玩",
+            "吧"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "玩",
+              "pinyin": "wán",
+              "meaning": "to play"
+            },
+            {
+              "word": "男朋友",
+              "pinyin": "nánpéngyou",
+              "meaning": "boyfriend"
+            },
+            {
+              "word": "女朋友",
+              "pinyin": "nǚpéngyou",
+              "meaning": "girlfriend"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "玩",
+          "prompt": "What is the Mandarin for to play?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "男朋友",
+          "prompt": "What is the Mandarin for boyfriend?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "女朋友",
+          "prompt": "What is the Mandarin for girlfriend?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "我们",
+            "去",
+            "玩",
+            "吧"
+          ],
+          "literal": "we · go · have fun · suggestion",
+          "natural": "Let's go hang out."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Identify fictional relationships; personal invitations and relationship answers remain ungraded."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "我们",
+            "去",
+            "玩",
+            "吧"
+          ],
+          "literal": "we · go · have fun · suggestion",
+          "natural": "Let's go hang out."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "书",
+            "书店"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Lakeside.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "wuhan.story.cinema_attendant.12",
+      "speaker": "Cinema Attendant",
+      "actor_id": "cinema_attendant",
+      "location": "Campus cinema",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "电影",
+        "电影院",
+        "电视"
+      ],
+      "opening": "A film is showing at the cinema. We also have a TV in the lounge.",
+      "model": {
+        "tokens": [
+          "我",
+          "想",
+          "看",
+          "电影"
+        ],
+        "literal": "I · would like · watch · film",
+        "natural": "I'd like to watch a film."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "A film is showing at the cinema. We also have a TV in the lounge."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "我",
+            "想",
+            "看",
+            "电影"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "电影",
+              "pinyin": "diànyǐng",
+              "meaning": "movie; film"
+            },
+            {
+              "word": "电影院",
+              "pinyin": "diànyǐngyuàn",
+              "meaning": "cinema; movie theater"
+            },
+            {
+              "word": "电视",
+              "pinyin": "diànshì",
+              "meaning": "television; TV"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "电影",
+          "prompt": "What is the Mandarin for movie; film?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "电影院",
+          "prompt": "What is the Mandarin for cinema; movie theater?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "电视",
+          "prompt": "What is the Mandarin for television; TV?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "我",
+            "想",
+            "看",
+            "电影"
+          ],
+          "literal": "I · would like · watch · film",
+          "natural": "I'd like to watch a film."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Ask where the cinema is; distinguish watching a film from television."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "我",
+            "想",
+            "看",
+            "电影"
+          ],
+          "literal": "I · would like · watch · film",
+          "natural": "I'd like to watch a film."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "星期",
+            "星期日",
+            "星期天"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Campus cinema.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "wuhan.story.campus_musician.13",
+      "speaker": "Campus Musician",
+      "actor_id": "campus_musician",
+      "location": "Lakeside performance",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "唱",
+        "歌",
+        "好听"
+      ],
+      "opening": "My friend is singing a song. Does it sound nice?",
+      "model": {
+        "tokens": [
+          "歌",
+          "很",
+          "好听"
+        ],
+        "literal": "song · very · nice-sounding",
+        "natural": "The song sounds nice."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "My friend is singing a song. Does it sound nice?"
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "歌",
+            "很",
+            "好听"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "唱",
+              "pinyin": "chàng",
+              "meaning": "to sing"
+            },
+            {
+              "word": "歌",
+              "pinyin": "gē",
+              "meaning": "song"
+            },
+            {
+              "word": "好听",
+              "pinyin": "hǎotīng",
+              "meaning": "pleasant to hear"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "唱",
+          "prompt": "What is the Mandarin for to sing?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "歌",
+          "prompt": "What is the Mandarin for song?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "好听",
+          "prompt": "What is the Mandarin for pleasant to hear?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "歌",
+            "很",
+            "好听"
+          ],
+          "literal": "song · very · nice-sounding",
+          "natural": "The song sounds nice."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Prefer 这首歌 after supplemental 首 is taught, or 歌很好听. Describe the performance; distinguish 好看 and 好听."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "歌",
+            "很",
+            "好听"
+          ],
+          "literal": "song · very · nice-sounding",
+          "natural": "The song sounds nice."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "玩",
+            "男朋友",
+            "女朋友"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Lakeside performance.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "wuhan.story.student_friend.14",
+      "speaker": "Student Friend",
+      "actor_id": "student_friend",
+      "location": "River approach",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [],
+      "opening": "You came here following a clue, but you're not alone anymore. Let's find the tower together.",
+      "model": {
+        "tokens": [
+          "我们",
+          "去",
+          "哪儿"
+        ],
+        "literal": "we · go · where",
+        "natural": "Where are we going?"
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "You came here following a clue, but you're not alone anymore. Let's find the tower together."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "我们",
+            "去",
+            "哪儿"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "我们",
+            "去",
+            "哪儿"
+          ],
+          "literal": "we · go · where",
+          "natural": "Where are we going?"
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Ask locals where the tower is; recover missing prerequisite words in separate small errands."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "我们",
+            "去",
+            "哪儿"
+          ],
+          "literal": "we · go · where",
+          "natural": "Where are we going?"
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "电影",
+            "电影院",
+            "电视"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at River approach.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "wuhan.story.tower_ticket_clerk.15",
+      "speaker": "Tower Ticket Clerk",
+      "actor_id": "tower_ticket_clerk",
+      "location": "Tower ground floor",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [],
+      "opening": "Your ticket is ready. Read the time and find the person named on the card.",
+      "model": {
+        "tokens": [
+          "你",
+          "几",
+          "点",
+          "去"
+        ],
+        "literal": "you · what hour · go",
+        "natural": "What time are you going?"
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "Your ticket is ready. Read the time and find the person named on the card."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "你",
+            "几",
+            "点",
+            "去"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "你",
+            "几",
+            "点",
+            "去"
+          ],
+          "literal": "you · what hour · go",
+          "natural": "What time are you going?"
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Five variable review-only prompts: time, numbers, place, person and object."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "你",
+            "几",
+            "点",
+            "去"
+          ],
+          "literal": "you · what hour · go",
+          "natural": "What time are you going?"
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "唱",
+            "歌",
+            "好听"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Tower ground floor.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "wuhan.story.tower_curator.16",
+      "speaker": "Tower Curator",
+      "actor_id": "tower_curator",
+      "location": "Tower floor 2",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [],
+      "opening": "These exhibits have short messages. Can you match each message to its object?",
+      "model": {
+        "tokens": [
+          "杯子",
+          "在",
+          "桌子",
+          "上"
+        ],
+        "literal": "cup · at · table · on",
+        "natural": "The cup is on the table."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "These exhibits have short messages. Can you match each message to its object?"
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "杯子",
+            "在",
+            "桌子",
+            "上"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "杯子",
+            "在",
+            "桌子",
+            "上"
+          ],
+          "literal": "cup · at · table · on",
+          "natural": "The cup is on the table."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Read and match five known messages; no automatic answer gloss during assessment."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "杯子",
+            "在",
+            "桌子",
+            "上"
+          ],
+          "literal": "cup · at · table · on",
+          "natural": "The cup is on the table."
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "wuhan.story.tower_listener.17",
+      "speaker": "Tower Listener",
+      "actor_id": "tower_listener",
+      "location": "Tower floor 3",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [],
+      "opening": "Listen to the requests. You can replay them whenever you need.",
+      "model": {
+        "tokens": [
+          "你",
+          "想",
+          "喝",
+          "什么"
+        ],
+        "literal": "you · want · drink · what",
+        "natural": "What would you like to drink?"
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "Listen to the requests. You can replay them whenever you need."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "你",
+            "想",
+            "喝",
+            "什么"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "你",
+            "想",
+            "喝",
+            "什么"
+          ],
+          "literal": "you · want · drink · what",
+          "natural": "What would you like to drink?"
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Five spoken prompts using known food, directions, time, preferences and family; accessible replay."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "你",
+            "想",
+            "喝",
+            "什么"
+          ],
+          "literal": "you · want · drink · what",
+          "natural": "What would you like to drink?"
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "wuhan.story.tower_calligrapher.18",
+      "speaker": "Tower Calligrapher",
+      "actor_id": "tower_calligrapher",
+      "location": "Tower floor 4",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [],
+      "opening": "You've seen how characters work. Now put what you've learned together.",
+      "model": {
+        "tokens": [
+          "她",
+          "正在",
+          "写",
+          "字"
+        ],
+        "literal": "she · currently · write · character",
+        "natural": "She's writing characters."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "You've seen how characters work. Now put what you've learned together."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "她",
+            "正在",
+            "写",
+            "字"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "她",
+            "正在",
+            "写",
+            "字"
+          ],
+          "literal": "she · currently · write · character",
+          "natural": "She's writing characters."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Five sentence/character tasks using 的, pronouns, time placement, 看/看见 and 听/听见; no new grammar."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "她",
+            "正在",
+            "写",
+            "字"
+          ],
+          "literal": "she · currently · write · character",
+          "natural": "She's writing characters."
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "wuhan.story.white_gold_teacher.19",
+      "speaker": "White Gold Teacher",
+      "actor_id": "white_gold_teacher",
+      "location": "Tower floor 5",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [],
+      "opening": "You made it. Tao told me you would come. Tell me about your journey.",
+      "model": {
+        "tokens": [
+          "你",
+          "来",
+          "了"
+        ],
+        "literal": "you · come · completed",
+        "natural": "You've come."
+      },
+      "sequence": [
+        {
+          "type": "npc_context",
+          "text": "You made it. Tao told me you would come. Tell me about your journey."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "你",
+            "来",
+            "了"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "你",
+            "来",
+            "了"
+          ],
+          "literal": "you · come · completed",
+          "natural": "You've come."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Independent conversation: where the player came from, what they did, who they met, what they like and where they want to go. Accept equivalent known constructions. Reveal relationship to Tao, gold HSK 1 seal and sealed HSK 2 clue."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "你",
+            "来",
+            "了"
+          ],
+          "literal": "you · come · completed",
+          "natural": "You've come."
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    }
+  ],
+  "clue_after_boss": null
+}

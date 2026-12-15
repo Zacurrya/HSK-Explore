@@ -1,0 +1,193 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/backgrounds/jiangnan.png" id="E1"]
+[ext_resource type="TileSet" path="res://assets/tilesets/shanghai_waterfront_cells.tres" id="E2"]
+[ext_resource type="Texture2D" path="res://assets/art/backgrounds/shanghai_city.png" id="E3"]
+[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="E4"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/pudong_people.png" id="E5"]
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="E6"]
+
+[sub_resource type="AtlasTexture" id="S1"]
+atlas = ExtResource("E1")
+region = Rect2(0, 838, 1254, 412)
+
+[sub_resource type="AtlasTexture" id="S2"]
+atlas = ExtResource("E1")
+region = Rect2(0, 838, 1254, 412)
+
+[sub_resource type="AtlasTexture" id="S3"]
+atlas = ExtResource("E3")
+region = Rect2(1056, 0, 352, 352)
+
+[sub_resource type="AtlasTexture" id="S4"]
+atlas = ExtResource("E3")
+region = Rect2(0, 32, 320, 320)
+
+[node name="day_lujiazui" type="Node2D"]
+texture_filter = 1
+metadata/world_width = 1280
+metadata/world_height = 360
+metadata/scroll_x = true
+metadata/world_origin_x = 0
+metadata/native_chunks = PackedStringArray("airport_floor", "shanghai_native")
+
+[node name="Environment" type="Node2D" parent="."]
+
+[node name="NPCs" type="Node2D" parent="."]
+
+[node name="Collisions" type="Node2D" parent="."]
+
+[node name="Objectives" type="Node2D" parent="."]
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="Exits" type="Node2D" parent="."]
+
+[node name="Base" type="ColorRect" parent="Environment"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1280.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.223529, 0.301961, 0.349020, 1)
+
+[node name="Panorama_0" type="TextureRect" parent="Environment"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 211.0
+mouse_filter = 2
+texture = SubResource("S1")
+expand_mode = 1
+
+[node name="Panorama_640" type="TextureRect" parent="Environment"]
+offset_left = 640.0
+offset_top = 0.0
+offset_right = 1280.0
+offset_bottom = 211.0
+mouse_filter = 2
+texture = SubResource("S2")
+expand_mode = 1
+
+[node name="PudongPaving" type="TileMapLayer" parent="Environment"]
+position = Vector2(0, 211)
+tile_set = ExtResource("E2")
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAcAAAAAAAEAAAAAAAgAAAAAAAIAAAAAAAkAAAAAAAMAAAAAAAoAAAAAAAQAAAAAAAsAAAABAAAAAAABAAcAAAABAAEAAAABAAgAAAABAAIAAAABAAkAAAABAAMAAAABAAoAAAABAAQAAAABAAsAAAACAAAAAAACAAcAAAACAAEAAAACAAgAAAACAAIAAAACAAkAAAACAAMAAAACAAoAAAACAAQAAAACAAsAAAADAAAAAAADAAcAAAADAAEAAAADAAgAAAADAAIAAAADAAkAAAADAAMAAAADAAoAAAADAAQAAAADAAsAAAAEAAAAAAAEAAcAAAAEAAEAAAAEAAgAAAAEAAIAAAAEAAkAAAAEAAMAAAAEAAoAAAAEAAQAAAAEAAsAAAAFAAAAAAAFAAcAAAAFAAEAAAAFAAgAAAAFAAIAAAAFAAkAAAAFAAMAAAAFAAoAAAAFAAQAAAAFAAsAAAAGAAAAAAAGAAcAAAAGAAEAAAAGAAgAAAAGAAIAAAAGAAkAAAAGAAMAAAAGAAoAAAAGAAQAAAAGAAsAAAAHAAAAAAAHAAcAAAAHAAEAAAAHAAgAAAAHAAIAAAAHAAkAAAAHAAMAAAAHAAoAAAAHAAQAAAAHAAsAAAAIAAAAAAAIAAcAAAAIAAEAAAAIAAgAAAAIAAIAAAAIAAkAAAAIAAMAAAAIAAoAAAAIAAQAAAAIAAsAAAAJAAAAAAAJAAcAAAAJAAEAAAAJAAgAAAAJAAIAAAAJAAkAAAAJAAMAAAAJAAoAAAAJAAQAAAAJAAsAAAAKAAAAAAAKAAcAAAAKAAEAAAAKAAgAAAAKAAIAAAAKAAkAAAAKAAMAAAAKAAoAAAAKAAQAAAAKAAsAAAALAAAAAAALAAcAAAALAAEAAAALAAgAAAALAAIAAAALAAkAAAALAAMAAAALAAoAAAALAAQAAAALAAsAAAAMAAAAAAAMAAcAAAAMAAEAAAAMAAgAAAAMAAIAAAAMAAkAAAAMAAMAAAAMAAoAAAAMAAQAAAAMAAsAAAANAAAAAAANAAcAAAANAAEAAAANAAgAAAANAAIAAAANAAkAAAANAAMAAAANAAoAAAANAAQAAAANAAsAAAAOAAAAAAAOAAcAAAAOAAEAAAAOAAgAAAAOAAIAAAAOAAkAAAAOAAMAAAAOAAoAAAAOAAQAAAAOAAsAAAAPAAAAAAAPAAcAAAAPAAEAAAAPAAgAAAAPAAIAAAAPAAkAAAAPAAMAAAAPAAoAAAAPAAQAAAAPAAsAAAAQAAAAAAAQAAcAAAAQAAEAAAAQAAgAAAAQAAIAAAAQAAkAAAAQAAMAAAAQAAoAAAAQAAQAAAAQAAsAAAARAAAAAAARAAcAAAARAAEAAAARAAgAAAARAAIAAAARAAkAAAARAAMAAAARAAoAAAARAAQAAAARAAsAAAASAAAAAAASAAcAAAASAAEAAAASAAgAAAASAAIAAAASAAkAAAASAAMAAAASAAoAAAASAAQAAAASAAsAAAATAAAAAAATAAcAAAATAAEAAAATAAgAAAATAAIAAAATAAkAAAATAAMAAAATAAoAAAATAAQAAAATAAsAAAAUAAAAAAAAAAcAAAAUAAEAAAAAAAgAAAAUAAIAAAAAAAkAAAAUAAMAAAAAAAoAAAAUAAQAAAAAAAsAAAAVAAAAAAABAAcAAAAVAAEAAAABAAgAAAAVAAIAAAABAAkAAAAVAAMAAAABAAoAAAAVAAQAAAABAAsAAAAWAAAAAAACAAcAAAAWAAEAAAACAAgAAAAWAAIAAAACAAkAAAAWAAMAAAACAAoAAAAWAAQAAAACAAsAAAAXAAAAAAADAAcAAAAXAAEAAAADAAgAAAAXAAIAAAADAAkAAAAXAAMAAAADAAoAAAAXAAQAAAADAAsAAAAYAAAAAAAEAAcAAAAYAAEAAAAEAAgAAAAYAAIAAAAEAAkAAAAYAAMAAAAEAAoAAAAYAAQAAAAEAAsAAAAZAAAAAAAFAAcAAAAZAAEAAAAFAAgAAAAZAAIAAAAFAAkAAAAZAAMAAAAFAAoAAAAZAAQAAAAFAAsAAAAaAAAAAAAGAAcAAAAaAAEAAAAGAAgAAAAaAAIAAAAGAAkAAAAaAAMAAAAGAAoAAAAaAAQAAAAGAAsAAAAbAAAAAAAHAAcAAAAbAAEAAAAHAAgAAAAbAAIAAAAHAAkAAAAbAAMAAAAHAAoAAAAbAAQAAAAHAAsAAAAcAAAAAAAIAAcAAAAcAAEAAAAIAAgAAAAcAAIAAAAIAAkAAAAcAAMAAAAIAAoAAAAcAAQAAAAIAAsAAAAdAAAAAAAJAAcAAAAdAAEAAAAJAAgAAAAdAAIAAAAJAAkAAAAdAAMAAAAJAAoAAAAdAAQAAAAJAAsAAAAeAAAAAAAKAAcAAAAeAAEAAAAKAAgAAAAeAAIAAAAKAAkAAAAeAAMAAAAKAAoAAAAeAAQAAAAKAAsAAAAfAAAAAAALAAcAAAAfAAEAAAALAAgAAAAfAAIAAAALAAkAAAAfAAMAAAALAAoAAAAfAAQAAAALAAsAAAAgAAAAAAAMAAcAAAAgAAEAAAAMAAgAAAAgAAIAAAAMAAkAAAAgAAMAAAAMAAoAAAAgAAQAAAAMAAsAAAAhAAAAAAANAAcAAAAhAAEAAAANAAgAAAAhAAIAAAANAAkAAAAhAAMAAAANAAoAAAAhAAQAAAANAAsAAAAiAAAAAAAOAAcAAAAiAAEAAAAOAAgAAAAiAAIAAAAOAAkAAAAiAAMAAAAOAAoAAAAiAAQAAAAOAAsAAAAjAAAAAAAPAAcAAAAjAAEAAAAPAAgAAAAjAAIAAAAPAAkAAAAjAAMAAAAPAAoAAAAjAAQAAAAPAAsAAAAkAAAAAAAQAAcAAAAkAAEAAAAQAAgAAAAkAAIAAAAQAAkAAAAkAAMAAAAQAAoAAAAkAAQAAAAQAAsAAAAlAAAAAAARAAcAAAAlAAEAAAARAAgAAAAlAAIAAAARAAkAAAAlAAMAAAARAAoAAAAlAAQAAAARAAsAAAAmAAAAAAASAAcAAAAmAAEAAAASAAgAAAAmAAIAAAASAAkAAAAmAAMAAAASAAoAAAAmAAQAAAASAAsAAAAnAAAAAAATAAcAAAAnAAEAAAATAAgAAAAnAAIAAAATAAkAAAAnAAMAAAATAAoAAAAnAAQAAAATAAsAAAA=")
+
+[node name="TowerSkyline" type="TextureRect" parent="Environment"]
+offset_left = 680.0
+offset_top = 0.0
+offset_right = 856.0
+offset_bottom = 192.0
+mouse_filter = 2
+texture = SubResource("S3")
+expand_mode = 1
+
+[node name="Office" type="TextureRect" parent="Environment"]
+offset_left = 930.0
+offset_top = 0.0
+offset_right = 1106.0
+offset_bottom = 192.0
+mouse_filter = 2
+texture = SubResource("S4")
+expand_mode = 1
+
+[node name="ElevatedWalkway" type="ColorRect" parent="Environment"]
+offset_left = 450.0
+offset_top = 145.0
+offset_right = 880.0
+offset_bottom = 174.0
+mouse_filter = 2
+color = Color(0.721569, 0.776471, 0.780392, 1)
+
+[node name="WalkwayPillarA" type="ColorRect" parent="Environment"]
+offset_left = 485.0
+offset_top = 174.0
+offset_right = 497.0
+offset_bottom = 211.0
+mouse_filter = 2
+color = Color(0.537255, 0.615686, 0.627451, 1)
+
+[node name="WalkwayPillarB" type="ColorRect" parent="Environment"]
+offset_left = 835.0
+offset_top = 174.0
+offset_right = 847.0
+offset_bottom = 211.0
+mouse_filter = 2
+color = Color(0.537255, 0.615686, 0.627451, 1)
+
+[node name="DongchangSign" type="Label" parent="Environment"]
+offset_left = 30.0
+offset_top = 170.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("E4")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.18, 0.22, 1)
+theme_override_constants/outline_size = 3
+text = "东昌路 · DONGCHANG ROAD"
+
+[node name="LujiazuiSign" type="Label" parent="Environment"]
+offset_left = 680.0
+offset_top = 185.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("E4")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.18, 0.22, 1)
+theme_override_constants/outline_size = 3
+text = "陆家嘴 · LUJIAZUI"
+
+[node name="MetroSign" type="Label" parent="Environment"]
+offset_left = 1085.0
+offset_top = 190.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("E4")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.18, 0.22, 1)
+theme_override_constants/outline_size = 3
+text = "地铁 · LINE 2"
+
+[node name="LUJIAZUI_ARRIVAL" type="Node2D" parent="NPCs"]
+position = Vector2(240, 242)
+metadata/dialogue_id = "shanghai.story.lujiazui_arrival"
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/LUJIAZUI_ARRIVAL"]
+position = Vector2(0, -30)
+scale = Vector2(0.3125, 0.3125)
+texture = ExtResource("E5")
+region_enabled = true
+region_rect = Rect2(0, 192, 128, 192)
+
+[node name="InteractionBubble" parent="NPCs/LUJIAZUI_ARRIVAL" instance=ExtResource("E6")]
+position = Vector2(0, -62)
+kind = "orange"
+story_stage = "lujiazui_arrival"
+interaction_offset = Vector2(0, 72)
+
+[node name="LUJIAZUI_TOWER" type="Node2D" parent="NPCs"]
+position = Vector2(1010, 245)
+metadata/dialogue_id = "shanghai.story.lujiazui_tower"
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/LUJIAZUI_TOWER"]
+position = Vector2(0, -30)
+scale = Vector2(0.3125, 0.3125)
+texture = ExtResource("E5")
+region_enabled = true
+region_rect = Rect2(0, 384, 128, 192)
+
+[node name="InteractionBubble" parent="NPCs/LUJIAZUI_TOWER" instance=ExtResource("E6")]
+position = Vector2(0, -62)
+kind = "orange"
+story_stage = "lujiazui_tower"
+interaction_offset = Vector2(0, 72)
+
+[node name="pudong_return" type="Marker2D" parent="Objectives"]
+position = Vector2(1180, 290)
+
+[node name="lujiazui_arrival" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(40, 270)
+
+[node name="pudong_return" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(1050, 280)

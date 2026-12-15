@@ -1,9 +1,9 @@
 extends Node2D
 ## Flight with a fading chapter heading. Skip or finish transitions through a fade.
 
-const CITY := preload("res://assets/art/backgrounds/chapter_one.png")
-const SKY := preload("res://assets/art/backgrounds/river_sky.png")
-const JET := preload("res://assets/art/vehicles/river_jet.png")
+const CITY := preload("res://assets/art/cinematics/arrival/chapter_one.png")
+const SKY := preload("res://assets/art/cinematics/arrival/river_sky.png")
+const JET := preload("res://assets/art/cinematics/arrival/river_jet.png")
 const VIEW_SIZE := Vector2(640, 360)
 const INTRO_DURATION := 10.5
 const PLANE_WIDTH := 111.0

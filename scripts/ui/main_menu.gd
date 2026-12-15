@@ -5,6 +5,20 @@ var book := preload("res://scripts/journey/word_book.gd").new()
 var opening := false
 var voice_settings := ConfigFile.new()
 var previous_focus: Control
+# Future chapters set book.chapter when implemented. Existing saves derive the
+# current chapter from the real route checkpoint, not the vocabulary count.
+const SUZHOU_STOPS := ["express","suzhou_station","station_rank","south_end","bridge","together","suzhou_market","suzhou_garden","suzhou_pond","suzhou_waiting_room","suzhou_information"]
+const MENU_DIR := "res://assets/art/backgrounds/chapter_menus/"
+const MENU_THEMES := {
+	1: ["pudong","浦东   /   PUDONG","14223d","ffd18b","res://assets/art/cinematics/arrival/pudong_window_night.png"],
+	2: ["shanghai","上海   /   SHANGHAI","231b42","ffce91","res://assets/art/backgrounds/shanghai_menu.png"],
+	3: ["suzhou","苏州   /   SUZHOU","422139","ffc17f","res://assets/art/cinematics/suzhou/bridge/suzhou_canal_background.png"],
+	4: ["hangzhou","杭州   /   HANGZHOU","153e38","d4e5a0",""],
+	5: ["huangshan","黄山   /   HUANGSHAN","252f46","d9d9f7",""],
+	6: ["jingdezhen","景德镇   /   JINGDEZHEN","252d50","e7d5ae",""],
+	7: ["wuhan","武汉   /   WUHAN","422439","ffd078",""],
+	8: ["beijing","北京   /   BEIJING","452323","ffdb8c",""],
+}
 
 @onready var menu: Control = $Menu
 @onready var buttons: Control = $Menu/Buttons
@@ -26,6 +40,7 @@ func _ready() -> void:
 	get_window().set_use_oversampling(false)
 	resized.connect(_sync_shade)
 	_sync_shade()
+	_apply_chapter_theme()
 	$ClockTimer.timeout.connect(_update_clock)
 	$ClockTimer.start()
 	_update_clock()
@@ -55,6 +70,47 @@ func _ready() -> void:
 		continue_button.grab_focus()
 	else:
 		fresh_button.grab_focus()
+
+func _menu_chapter() -> int:
+	if book.checkpoint()<0:
+		return 1
+	var explicit := int(book.file.get_value("book","chapter",0))
+	if explicit>=4 and explicit<=8:
+		return explicit
+	if book.file.get_value("book","first_night_complete",false):
+		var saved: String = book.file.get_value("book","jiangnan","bed")
+		return 3 if saved in SUZHOU_STOPS else 2
+	if book.file.get_value("book","settled_in",false):
+		return 2
+	return 1
+
+func _apply_chapter_theme() -> void:
+	var chapter_id := _menu_chapter()
+	var entry: Array = MENU_THEMES[chapter_id]
+	var path: String = MENU_DIR+str(entry[0])+"_menu.png"
+	var panorama: TextureRect = $Panorama
+	var shade: ShaderMaterial = $Shade.material as ShaderMaterial
+	var accent := Color(str(entry[3]))
+	var tone := Color(str(entry[2]))
+	if shade:
+		shade.set_shader_parameter("shade_color",tone)
+	$Menu/Wordmark/Location.text = entry[1]
+	$Menu/Wordmark/Location.add_theme_color_override("font_color",accent)
+	$Menu/Wordmark/Explore.add_theme_color_override("font_color",accent)
+	$Menu/Wordmark/Accent.color = accent
+	clock.tooltip_text = "China local time"
+	if not ResourceLoader.exists(path):
+		path = entry[4]
+		if chapter_id==3 and not ResourceLoader.exists(path):
+			path = "res://assets/art/cinematics/suzhou/lin_tao_farewell.png"
+	# Keep the original animated Shanghai sky when its new static image is absent.
+	if path.is_empty() or not ResourceLoader.exists(path) or path.ends_with("/backgrounds/shanghai_menu.png"):
+		return
+	var texture := load(path) as Texture2D
+	if texture:
+		panorama.material = null
+		panorama.texture = texture
+		panorama.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 
 func _sync_shade() -> void:
 	var material := $Shade.material as ShaderMaterial

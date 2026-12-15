@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://assets/art/characters/pudong_people.png" id="StoryPreviewSheet"]
 [ext_resource type="Texture2D" path="res://assets/art/props/metro_reader.png" id="3_jpadt"]
 [ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
 [ext_resource type="Texture2D" path="res://assets/art/props/hongqiao.png" id="R2"]
@@ -624,3 +625,14 @@ position = Vector2(78, 248)
 position = Vector2(790, 240)
 
 [node name="Exits" type="Node2D" parent="." unique_id=1251377963]
+
+[node name="RailStaff" type="Node2D" parent="NPCs"]
+position = Vector2(830, 202)
+metadata/dialogue_id = "shanghai.story.rail"
+[node name="Sprite" type="Sprite2D" parent="NPCs/RailStaff"]
+texture_filter = 1
+position = Vector2(0, -28.5)
+scale = Vector2(0.296875, 0.296875)
+texture = ExtResource("StoryPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 576, 128, 192)

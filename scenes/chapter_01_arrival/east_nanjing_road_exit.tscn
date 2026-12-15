@@ -1,0 +1,233 @@
+[gd_scene format=3 uid="uid://bk4gylhkhgcqh"]
+
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="InteractionBubble"]
+[ext_resource type="Texture2D" uid="uid://b7d2tt3b2g2uc" path="res://assets/art/props/metro_reader.png" id="9_h1b6t"]
+[ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
+[ext_resource type="TileSet" path="res://assets/tilesets/airport_native.tres" id="R2"]
+[ext_resource type="Texture2D" uid="uid://cgcoy4pcliqe" path="res://assets/art/backgrounds/terminal_bays.png" id="R3"]
+[ext_resource type="Texture2D" uid="uid://d34nquwlrg766" path="res://assets/art/props/line_2.png" id="R4"]
+[ext_resource type="Texture2D" uid="uid://dqftrk6i1vnev" path="res://assets/art/props/gate_furniture.png" id="R5"]
+[ext_resource type="Texture2D" uid="uid://bv0to8n7xhsb" path="res://assets/art/props/concourse.png" id="R6"]
+[ext_resource type="Texture2D" uid="uid://xtoob0one3u0" path="res://assets/art/characters/pudong_people.png" id="R8"]
+[ext_resource type="Texture2D" uid="uid://bex8ggctaifk8" path="res://assets/art/props/terminal_portal.png" id="R9"]
+
+[sub_resource type="AtlasTexture" id="Atlas1"]
+atlas = ExtResource("R3")
+region = Rect2(0, 800, 640, 160)
+
+[sub_resource type="AtlasTexture" id="Atlas2"]
+atlas = ExtResource("R5")
+region = Rect2(0, 0, 192, 88)
+
+[sub_resource type="AtlasTexture" id="Atlas3"]
+atlas = ExtResource("R6")
+region = Rect2(150, 49, 56, 52)
+
+[sub_resource type="AtlasTexture" id="Atlas5"]
+atlas = ExtResource("R8")
+region = Rect2(0, 576, 128, 192)
+
+[node name="S09Exit" type="Node2D" unique_id=1171310944]
+texture_filter = 1
+metadata/native_chunks = PackedStringArray("airport_floor", "terminal_s09_exit", "native_line2")
+metadata/world_origin_x = 0
+metadata/scroll_x = true
+metadata/transit_v1 = true
+
+[node name="Environment" type="Node2D" parent="." unique_id=1109020551]
+
+[node name="Background" type="ColorRect" parent="Environment" unique_id=1673881965]
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.094118, 0.141176, 0.239216, 1)
+
+[node name="AirportFloor" type="TileMapLayer" parent="Environment" unique_id=787524683]
+texture_filter = 1
+tile_map_data = PackedByteArray("AAAAAAQAAAAIAAAAAAAAAAUAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAgAAAAEAAAAAAAAAAkAAAAMAAAAAAAAAAoAAAAAAAAAAAAAAAsAAAAAAAAAAAABAAQAAAAIAAAAAAABAAUAAAAAAAAAAAABAAYAAAAAAAAAAAABAAcAAAAEAAAAAAABAAgAAAAAAAAAAAABAAkAAAAMAAAAAAABAAoAAAAAAAAAAAABAAsAAAAEAAAAAAACAAQAAAAIAAAAAAACAAUAAAAAAAAAAAACAAYAAAAEAAAAAAACAAcAAAAAAAAAAAACAAgAAAAAAAAAAAACAAkAAAAMAAAAAAACAAoAAAAEAAAAAAACAAsAAAAAAAAAAAADAAQAAAAIAAAAAAADAAUAAAAEAAAAAAADAAYAAAAAAAAAAAADAAcAAAAAAAAAAAADAAgAAAAAAAAAAAADAAkAAAAMAAAAAAADAAoAAAAAAAAAAAADAAsAAAAAAAAAAAAEAAQAAAAIAAAAAAAEAAUAAAAAAAAAAAAEAAYAAAAAAAAAAAAEAAcAAAAAAAAAAAAEAAgAAAAEAAAAAAAEAAkAAAAMAAAAAAAEAAoAAAAAAAAAAAAEAAsAAAAAAAAAAAAFAAQAAAAIAAAAAAAFAAUAAAAAAAAAAAAFAAYAAAAAAAAAAAAFAAcAAAAEAAAAAAAFAAgAAAAAAAAAAAAFAAkAAAAMAAAAAAAFAAoAAAAAAAAAAAAFAAsAAAAEAAAAAAAGAAQAAAAIAAAAAAAGAAUAAAAAAAAAAAAGAAYAAAAEAAAAAAAGAAcAAAAAAAAAAAAGAAgAAAAAAAAAAAAGAAkAAAAMAAAAAAAGAAoAAAAEAAAAAAAGAAsAAAAAAAAAAAAHAAQAAAAIAAAAAAAHAAUAAAAEAAAAAAAHAAYAAAAAAAAAAAAHAAcAAAAAAAAAAAAHAAgAAAAAAAAAAAAHAAkAAAAMAAAAAAAHAAoAAAAAAAAAAAAHAAsAAAAAAAAAAAAIAAQAAAAIAAAAAAAIAAUAAAAAAAAAAAAIAAYAAAAAAAAAAAAIAAcAAAAAAAAAAAAIAAgAAAAEAAAAAAAIAAkAAAAMAAAAAAAIAAoAAAAAAAAAAAAIAAsAAAAAAAAAAAAJAAQAAAAIAAAAAAAJAAUAAAAAAAAAAAAJAAYAAAAAAAAAAAAJAAcAAAAEAAAAAAAJAAgAAAAAAAAAAAAJAAkAAAAMAAAAAAAJAAoAAAAAAAAAAAAJAAsAAAAEAAAAAAAKAAQAAAAIAAAAAAAKAAUAAAAAAAAAAAAKAAYAAAAEAAAAAAAKAAcAAAAAAAAAAAAKAAgAAAAAAAAAAAAKAAkAAAAMAAAAAAAKAAoAAAAEAAAAAAAKAAsAAAAAAAAAAAALAAQAAAAIAAAAAAALAAUAAAAEAAAAAAALAAYAAAAAAAAAAAALAAcAAAAAAAAAAAALAAgAAAAAAAAAAAALAAkAAAAMAAAAAAALAAoAAAAAAAAAAAALAAsAAAAAAAAAAAAMAAQAAAAIAAAAAAAMAAUAAAAAAAAAAAAMAAYAAAAAAAAAAAAMAAcAAAAAAAAAAAAMAAgAAAAEAAAAAAAMAAkAAAAMAAAAAAAMAAoAAAAAAAAAAAAMAAsAAAAAAAAAAAANAAQAAAAIAAAAAAANAAUAAAAAAAAAAAANAAYAAAAAAAAAAAANAAcAAAAEAAAAAAANAAgAAAAAAAAAAAANAAkAAAAMAAAAAAANAAoAAAAAAAAAAAANAAsAAAAEAAAAAAAOAAQAAAAIAAAAAAAOAAUAAAAAAAAAAAAOAAYAAAAEAAAAAAAOAAcAAAAAAAAAAAAOAAgAAAAAAAAAAAAOAAkAAAAMAAAAAAAOAAoAAAAEAAAAAAAOAAsAAAAAAAAAAAAPAAQAAAAIAAAAAAAPAAUAAAAEAAAAAAAPAAYAAAAAAAAAAAAPAAcAAAAAAAAAAAAPAAgAAAAAAAAAAAAPAAkAAAAMAAAAAAAPAAoAAAAAAAAAAAAPAAsAAAAAAAAAAAAQAAQAAAAIAAAAAAAQAAUAAAAAAAAAAAAQAAYAAAAAAAAAAAAQAAcAAAAAAAAAAAAQAAgAAAAEAAAAAAAQAAkAAAAMAAAAAAAQAAoAAAAAAAAAAAAQAAsAAAAAAAAAAAARAAQAAAAIAAAAAAARAAUAAAAAAAAAAAARAAYAAAAAAAAAAAARAAcAAAAEAAAAAAARAAgAAAAAAAAAAAARAAkAAAAMAAAAAAARAAoAAAAAAAAAAAARAAsAAAAEAAAAAAASAAQAAAAIAAAAAAASAAUAAAAAAAAAAAASAAYAAAAEAAAAAAASAAcAAAAAAAAAAAASAAgAAAAAAAAAAAASAAkAAAAMAAAAAAASAAoAAAAEAAAAAAASAAsAAAAAAAAAAAATAAQAAAAIAAAAAAATAAUAAAAEAAAAAAATAAYAAAAAAAAAAAATAAcAAAAAAAAAAAATAAgAAAAAAAAAAAATAAkAAAAMAAAAAAATAAoAAAAAAAAAAAATAAsAAAAAAAAAAAA=")
+tile_set = ExtResource("R2")
+position = Vector2(0, 0)
+
+[node name="TerminalWall" type="TextureRect" parent="Environment" unique_id=1720944652]
+offset_right = 640.0
+offset_bottom = 160.0
+mouse_filter = 2
+texture = SubResource("Atlas1")
+expand_mode = 1
+
+[node name="RouteBoard" type="TextureRect" parent="Environment" unique_id=1675723324]
+offset_left = 208.0
+offset_top = 31.0
+mouse_filter = 2
+texture = ExtResource("R4")
+
+[node name="Bench" type="TextureRect" parent="Environment" unique_id=1377840514]
+offset_left = 72.0
+offset_top = 139.0
+offset_right = 168.0
+offset_bottom = 183.0
+mouse_filter = 2
+texture = SubResource("Atlas2")
+expand_mode = 1
+
+[node name="Plant" type="TextureRect" parent="Environment" unique_id=1735216738]
+offset_left = 9.0
+offset_top = 129.0
+offset_right = 65.0
+offset_bottom = 181.0
+mouse_filter = 2
+texture = SubResource("Atlas3")
+expand_mode = 1
+
+[node name="Passenger" type="Node2D" parent="Environment" unique_id=751247901]
+position = Vector2(363, 200)
+
+[node name="PassengerShadow" type="ColorRect" parent="Environment/Passenger" unique_id=1362461041]
+offset_left = -12.96
+offset_top = -3.0
+offset_right = 12.96
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.286275, 0.156863, 0.266667, 0.4)
+
+[node name="PassengerSprite" type="TextureRect" parent="Environment/Passenger" unique_id=925735687]
+offset_left = -18.0
+offset_top = -54.0
+offset_right = 18.0
+mouse_filter = 2
+texture = SubResource("Atlas5")
+expand_mode = 1
+
+[node name="Portal" type="TextureRect" parent="Environment" unique_id=82349235]
+offset_left = 484.0
+mouse_filter = 2
+texture = ExtResource("R9")
+
+[node name="PortalText" type="Label" parent="Environment" unique_id=1174156305]
+offset_left = 494.0
+offset_top = 39.0
+offset_right = 602.0
+theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
+theme_override_fonts/font = ExtResource("R1")
+theme_override_font_sizes/font_size = 11
+text = "出口   /   EXIT"
+horizontal_alignment = 1
+
+[node name="Reader" type="Node2D" parent="Environment" unique_id=482637563]
+position = Vector2(432, 234)
+
+[node name="Tap" type="Marker2D" parent="Environment/Reader" unique_id=1327998584]
+position = Vector2(-41, 0)
+
+[node name="Pad" type="Marker2D" parent="Environment/Reader" unique_id=966889672]
+position = Vector2(-31, -12)
+
+[node name="LaneStart" type="Marker2D" parent="Environment/Reader" unique_id=1801503473]
+position = Vector2(-24, -20)
+
+[node name="LaneEnd" type="Marker2D" parent="Environment/Reader" unique_id=1058953450]
+position = Vector2(24, 24)
+
+[node name="Top" type="Sprite2D" parent="Environment/Reader" unique_id=979447724]
+z_index = 1
+position = Vector2(-32, -86)
+texture = ExtResource("9_h1b6t")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 64)
+region_filter_clip_enabled = true
+
+[node name="Bottom" type="Sprite2D" parent="Environment/Reader" unique_id=881675377]
+position = Vector2(-32, -20)
+texture = ExtResource("9_h1b6t")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 64)
+region_filter_clip_enabled = true
+
+[node name="Rail33" type="Sprite2D" parent="Environment/Reader" unique_id=189342465]
+position = Vector2(-16, 30)
+texture = ExtResource("9_h1b6t")
+centered = false
+region_enabled = true
+region_rect = Rect2(96, 0, 32, 32)
+region_filter_clip_enabled = true
+
+[node name="Rail36" type="Sprite2D" parent="Environment/Reader" unique_id=838172053]
+position = Vector2(-16, -82)
+texture = ExtResource("9_h1b6t")
+centered = false
+region_enabled = true
+region_rect = Rect2(96, 0, 32, 32)
+region_filter_clip_enabled = true
+
+[node name="Rail34" type="Sprite2D" parent="Environment/Reader" unique_id=2040818228]
+position = Vector2(-16, 86)
+texture = ExtResource("9_h1b6t")
+centered = false
+region_enabled = true
+region_rect = Rect2(96, 0, 32, 32)
+region_filter_clip_enabled = true
+
+[node name="Rail35" type="Sprite2D" parent="Environment/Reader" unique_id=1613643846]
+position = Vector2(-16, 118)
+texture = ExtResource("9_h1b6t")
+centered = false
+region_enabled = true
+region_rect = Rect2(96, 0, 32, 32)
+region_filter_clip_enabled = true
+
+[node name="Rail65" type="Sprite2D" parent="Environment/Reader" unique_id=812476442]
+position = Vector2(-16, 54)
+texture = ExtResource("9_h1b6t")
+centered = false
+region_enabled = true
+region_rect = Rect2(96, 0, 32, 32)
+region_filter_clip_enabled = true
+
+[node name="Flap" type="Sprite2D" parent="Environment/Reader" unique_id=648249080]
+position = Vector2(-5, -49)
+texture = ExtResource("9_h1b6t")
+centered = false
+region_enabled = true
+region_rect = Rect2(66, 0, 10, 25)
+region_filter_clip_enabled = true
+
+[node name="Lower" type="Sprite2D" parent="Environment/Reader" unique_id=1648692139]
+position = Vector2(5, -2)
+rotation = 3.1415927
+texture = ExtResource("9_h1b6t")
+centered = false
+flip_v = true
+region_enabled = true
+region_rect = Rect2(66, 0, 10, 25)
+region_filter_clip_enabled = true
+
+[node name="Lamp0" type="Polygon2D" parent="Environment/Reader" unique_id=1613989236]
+position = Vector2(-26, -67)
+color = Color(1, 0.76862746, 0.35686275, 1)
+polygon = PackedVector2Array(0, 0, 12, 0, 12, 3, 0, 3)
+
+[node name="Lamp66" type="Polygon2D" parent="Environment/Reader" unique_id=1721015482]
+position = Vector2(-26, -1)
+color = Color(1, 0.76862746, 0.35686275, 1)
+polygon = PackedVector2Array(0, 0, 12, 0, 12, 3, 0, 3)
+
+[node name="NPCs" type="Node2D" parent="." unique_id=1001845887]
+
+[node name="Collisions" type="Node2D" parent="." unique_id=560324800]
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=104536596]
+
+[node name="Objectives" type="Node2D" parent="." unique_id=2106702597]
+
+[node name="Exits" type="Node2D" parent="." unique_id=46726666]
+
+[node name="Discoveries" type="Node2D" parent="."]
+
+[node name="ObjectWord_1" parent="Discoveries" instance=ExtResource("InteractionBubble")]
+position = Vector2(120, 128)
+kind = "white"
+vocabulary_word = "椅子"
+interaction_offset = Vector2(0, 92)
+room_keys = PackedStringArray("S09-exit")

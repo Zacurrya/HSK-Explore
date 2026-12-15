@@ -1,5 +1,6 @@
-[gd_scene load_steps=376 format=3]
+[gd_scene load_steps=377 format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="InteractionBubble"]
 [ext_resource type="Font" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
 [ext_resource type="Texture2D" path="res://assets/art/props/pingjiang.png" id="R2"]
 [ext_resource type="Texture2D" path="res://assets/art/props/suzhou_routes.png" id="R3"]
@@ -5153,6 +5154,8 @@ theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 text = "PINGJIANG ROAD"
 
 [node name="Local_0" type="Node2D" parent="NPCs"]
+metadata/dialogue_id = "suzhou.day_pingjiang.0"
+metadata/native_dialogue_sprite = true
 position = Vector2(142, 192)
 
 [node name="Local_0Shadow" type="ColorRect" parent="NPCs/Local_0"]
@@ -5173,6 +5176,8 @@ texture = SubResource("Atlas361")
 expand_mode = 1
 
 [node name="Local_1" type="Node2D" parent="NPCs"]
+metadata/dialogue_id = "suzhou.day_pingjiang.1"
+metadata/native_dialogue_sprite = true
 position = Vector2(472, 184)
 
 [node name="Local_1Shadow" type="ColorRect" parent="NPCs/Local_1"]
@@ -5193,6 +5198,8 @@ texture = SubResource("Atlas362")
 expand_mode = 1
 
 [node name="Local_2" type="Node2D" parent="NPCs"]
+metadata/dialogue_id = "suzhou.day_pingjiang.2"
+metadata/native_dialogue_sprite = true
 position = Vector2(652, 187)
 
 [node name="Local_2Shadow" type="ColorRect" parent="NPCs/Local_2"]
@@ -5213,6 +5220,8 @@ texture = SubResource("Atlas363")
 expand_mode = 1
 
 [node name="Local_3" type="Node2D" parent="NPCs"]
+metadata/dialogue_id = "suzhou.day_pingjiang.3"
+metadata/native_dialogue_sprite = true
 position = Vector2(1056, 184)
 
 [node name="Local_3Shadow" type="ColorRect" parent="NPCs/Local_3"]
@@ -5233,6 +5242,8 @@ texture = SubResource("Atlas364")
 expand_mode = 1
 
 [node name="Local_4" type="Node2D" parent="NPCs"]
+metadata/dialogue_id = "suzhou.day_pingjiang.4"
+metadata/native_dialogue_sprite = true
 position = Vector2(1492, 185)
 
 [node name="Local_4Shadow" type="ColorRect" parent="NPCs/Local_4"]
@@ -5253,6 +5264,8 @@ texture = SubResource("Atlas365")
 expand_mode = 1
 
 [node name="Local_5" type="Node2D" parent="NPCs"]
+metadata/dialogue_id = "suzhou.day_pingjiang.5"
+metadata/native_dialogue_sprite = true
 position = Vector2(236, 456)
 
 [node name="Local_5Shadow" type="ColorRect" parent="NPCs/Local_5"]
@@ -5273,6 +5286,8 @@ texture = SubResource("Atlas366")
 expand_mode = 1
 
 [node name="Local_6" type="Node2D" parent="NPCs"]
+metadata/dialogue_id = "suzhou.day_pingjiang.6"
+metadata/native_dialogue_sprite = true
 position = Vector2(496, 456)
 
 [node name="Local_6Shadow" type="ColorRect" parent="NPCs/Local_6"]
@@ -5293,6 +5308,8 @@ texture = SubResource("Atlas367")
 expand_mode = 1
 
 [node name="Local_7" type="Node2D" parent="NPCs"]
+metadata/dialogue_id = "suzhou.day_pingjiang.7"
+metadata/native_dialogue_sprite = true
 position = Vector2(1016, 456)
 
 [node name="Local_7Shadow" type="ColorRect" parent="NPCs/Local_7"]
@@ -5313,6 +5330,8 @@ texture = SubResource("Atlas368")
 expand_mode = 1
 
 [node name="Local_8" type="Node2D" parent="NPCs"]
+metadata/dialogue_id = "suzhou.day_pingjiang.8"
+metadata/native_dialogue_sprite = true
 position = Vector2(1320, 456)
 
 [node name="Local_8Shadow" type="ColorRect" parent="NPCs/Local_8"]
@@ -5333,6 +5352,8 @@ texture = SubResource("Atlas369")
 expand_mode = 1
 
 [node name="Local_9" type="Node2D" parent="NPCs"]
+metadata/dialogue_id = "suzhou.day_pingjiang.9"
+metadata/native_dialogue_sprite = true
 position = Vector2(538, 724)
 
 [node name="Local_9Shadow" type="ColorRect" parent="NPCs/Local_9"]
@@ -5353,6 +5374,8 @@ texture = SubResource("Atlas370")
 expand_mode = 1
 
 [node name="Local_10" type="Node2D" parent="NPCs"]
+metadata/dialogue_id = "suzhou.day_pingjiang.10"
+metadata/native_dialogue_sprite = true
 position = Vector2(938, 1016)
 
 [node name="Local_10Shadow" type="ColorRect" parent="NPCs/Local_10"]
@@ -5404,3 +5427,58 @@ position = Vector2(906, 480)
 
 [node name="south_end_station_rank" type="Marker2D" parent="Exits"]
 position = Vector2(906, 1264)
+
+[node name="InteractionBubble" parent="NPCs/Local_0" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -59)
+kind = "blue"
+dialogue_id = "suzhou.day_pingjiang.0"
+
+[node name="InteractionBubble" parent="NPCs/Local_1" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -59)
+kind = "blue"
+dialogue_id = "suzhou.day_pingjiang.1"
+
+[node name="InteractionBubble" parent="NPCs/Local_2" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -59)
+kind = "blue"
+dialogue_id = "suzhou.day_pingjiang.2"
+
+[node name="InteractionBubble" parent="NPCs/Local_3" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -59)
+kind = "blue"
+dialogue_id = "suzhou.day_pingjiang.3"
+
+[node name="InteractionBubble" parent="NPCs/Local_4" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -59)
+kind = "blue"
+dialogue_id = "suzhou.day_pingjiang.4"
+
+[node name="InteractionBubble" parent="NPCs/Local_5" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -59)
+kind = "blue"
+dialogue_id = "suzhou.day_pingjiang.5"
+
+[node name="InteractionBubble" parent="NPCs/Local_6" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -59)
+kind = "blue"
+dialogue_id = "suzhou.day_pingjiang.6"
+
+[node name="InteractionBubble" parent="NPCs/Local_7" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -59)
+kind = "blue"
+dialogue_id = "suzhou.day_pingjiang.7"
+
+[node name="InteractionBubble" parent="NPCs/Local_8" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -59)
+kind = "blue"
+dialogue_id = "suzhou.day_pingjiang.8"
+
+[node name="InteractionBubble" parent="NPCs/Local_9" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -59)
+kind = "blue"
+dialogue_id = "suzhou.day_pingjiang.9"
+
+[node name="InteractionBubble" parent="NPCs/Local_10" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -59)
+kind = "blue"
+dialogue_id = "suzhou.day_pingjiang.10"

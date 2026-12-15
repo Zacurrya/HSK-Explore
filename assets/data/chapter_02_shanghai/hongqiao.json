@@ -1,44 +1,300 @@
 {
   "visitors": [
-    {"speaker":"Porter","x":352,"y":295,"skin":4,"beats":[
-      ["say","PORTER","A traveller has lost her suitcase. Help her ask for it."],
-      ["order","Where is my bag?",["我","的","包","在","哪儿"],"在"],
-      ["recall","行李","What word would you look for on a luggage sign?"]]},
-    {"speaker":"Coffee seller","stand":"Coffee","beats":[
-      ["say","BARISTA","Coffee for the train? We also have the bread you saw at the convenience store."],
-      ["words","面包","买"],
-      ["recall","面包","What was the bakery item at 7-Eleven?"],
-      ["recall","买","Which verb means to buy?"],
-      ["words","想"],
-      ["line","BARISTA",["我","想","买","面包"],"I · would like to · buy · bread","I’d like to buy bread."],
-      ["recall","咖啡","What drink is the barista brewing?"],
-      ["order","I’d like to buy coffee.",["我","想","买","咖啡"],"想"]]},
-    {"speaker":"Tea seller","stand":"Tea","beats":[
-      ["say","TEA SELLER","Hot tea for the journey? It’s four yuan. You can ask for it just like you did at the shop."],
-      ["words","买","想"],
-      ["recall","茶","What drink did you see in the minibar?"],
-      ["line","TEA SELLER",["我","想","买","茶"],"I · would like to · buy · tea","I’d like to buy tea."],
-      ["order","I’d like to buy hot tea.",["我","想","买","热","茶"],"想"],
-      ["recall","块","Which everyday unit did the 7-Eleven cashier use for yuan?"],
-      ["words","四"],
-      ["order","Four yuan.",["四","块"],"四"]]},
-    {"speaker":"Guide","x":1535,"y":285,"skin":3,"beats":[
-      ["say","GUIDE","A woman is waiting in Shanghai for her friend. A man is buying a ticket. Help me label the photos."],
-      ["order","She’s waiting for a friend in Shanghai.",["她","在","上海","等","朋友"],"她"],
-      ["order","He’s buying a ticket right now.",["他","正在","买","票"],"他"]]},
-    {"speaker":"Maya • India","x":2096,"y":560,"skin":5,"beats":[
-      ["say","MAYA","I’m near the B gates. Can you read the gate number on my booking?"],
-      ["words","五"],
-      ["ticket","Maya","Hefei",5,"B",3,"07F","Which gate number does Maya need?"],
-      ["recall","入口","Which sign means entrance?"]]},
-    {"speaker":"Eli • Australia","x":2685,"y":431,"skin":7,"beats":[
-      ["say","ELI","The seat and the gate both have a seven on my booking. Which is which?"],
-      ["words","七"],
-      ["ticket","Eli","Nanjing",7,"B",2,"07A","Which gate number does Eli need?"],
-      ["recall","哪儿","Which word asks where?"]]},
-    {"speaker":"Rail volunteer","x":3150,"y":284,"skin":4,"beats":[
-      ["say","VOLUNTEER","Someone left a ticket on the bench. Ask the traveller if it’s hers."],
-      ["order","Is this your ticket?",["这","是","你","的","票","吗"],"吗"],
-      ["order","That isn’t my ticket.",["那","不是","我","的","票"],"不是"]]}
+    {
+      "speaker": "Porter",
+      "x": 352,
+      "y": 295,
+      "skin": 4,
+      "beats": [
+        [
+          "say",
+          "PORTER",
+          "A traveller has lost her suitcase. Build the question ‘Where is my bag?’ using the tiles."
+        ],
+        [
+          "order",
+          "Where is my bag?",
+          [
+            "我",
+            "的",
+            "包",
+            "在",
+            "哪儿"
+          ],
+          "在"
+        ],
+        [
+          "recall",
+          "行李",
+          "Type the Mandarin word for ‘luggage’."
+        ]
+      ],
+      "dialogue_id": "shanghai.hongqiao.0"
+    },
+    {
+      "speaker": "Coffee seller",
+      "stand": "Coffee",
+      "beats": [
+        [
+          "say",
+          "BARISTA",
+          "Coffee for the train? We also have the bread you saw at the convenience store."
+        ],
+        [
+          "words",
+          "面包",
+          "买"
+        ],
+        [
+          "recall",
+          "面包",
+          "Type the Mandarin word for ‘bread’."
+        ],
+        [
+          "recall",
+          "买",
+          "Which verb means to buy?"
+        ],
+        [
+          "words",
+          "想"
+        ],
+        [
+          "line",
+          "BARISTA",
+          [
+            "我",
+            "想",
+            "买",
+            "面包"
+          ],
+          "I · would like to · buy · bread",
+          "I’d like to buy bread."
+        ],
+        [
+          "recall",
+          "咖啡",
+          "Type the Mandarin word for ‘coffee’."
+        ],
+        [
+          "order",
+          "I’d like to buy coffee.",
+          [
+            "我",
+            "想",
+            "买",
+            "咖啡"
+          ],
+          "想"
+        ]
+      ],
+      "dialogue_id": "shanghai.hongqiao.1"
+    },
+    {
+      "speaker": "Tea seller",
+      "stand": "Tea",
+      "beats": [
+        [
+          "say",
+          "TEA SELLER",
+          "Hot tea for the journey? It’s four yuan. You can ask for it just like you did at the shop."
+        ],
+        [
+          "words",
+          "买",
+          "想"
+        ],
+        [
+          "recall",
+          "茶",
+          "Type the Mandarin word for ‘tea’."
+        ],
+        [
+          "line",
+          "TEA SELLER",
+          [
+            "我",
+            "想",
+            "买",
+            "茶"
+          ],
+          "I · would like to · buy · tea",
+          "I’d like to buy tea."
+        ],
+        [
+          "order",
+          "I’d like to buy hot tea.",
+          [
+            "我",
+            "想",
+            "买",
+            "热",
+            "茶"
+          ],
+          "想"
+        ],
+        [
+          "recall",
+          "块",
+          "Which everyday unit did the 7-Eleven cashier use for yuan?"
+        ],
+        [
+          "words",
+          "四"
+        ],
+        [
+          "order",
+          "Four yuan.",
+          [
+            "四",
+            "块"
+          ],
+          "四"
+        ]
+      ],
+      "dialogue_id": "shanghai.hongqiao.2"
+    },
+    {
+      "speaker": "Guide",
+      "x": 1535,
+      "y": 285,
+      "skin": 3,
+      "beats": [
+        [
+          "say",
+          "GUIDE",
+          "A woman is waiting in Shanghai for her friend. A man is buying a ticket. Help me label the photos."
+        ],
+        [
+          "order",
+          "She’s waiting for a friend in Shanghai.",
+          [
+            "她",
+            "在",
+            "上海",
+            "等",
+            "朋友"
+          ],
+          "她"
+        ],
+        [
+          "order",
+          "He’s buying a ticket right now.",
+          [
+            "他",
+            "正在",
+            "买",
+            "票"
+          ],
+          "他"
+        ]
+      ],
+      "dialogue_id": "shanghai.hongqiao.3"
+    },
+    {
+      "speaker": "Maya • India",
+      "x": 2096,
+      "y": 560,
+      "skin": 5,
+      "beats": [
+        [
+          "say",
+          "MAYA",
+          "I’m near the B gates. Can you read the gate number on my booking?"
+        ],
+        [
+          "words",
+          "五"
+        ],
+        [
+          "ticket",
+          "Maya",
+          "Hefei",
+          5,
+          "B",
+          3,
+          "07F",
+          "Which gate number does Maya need?"
+        ],
+        [
+          "recall",
+          "入口",
+          "Which sign means entrance?"
+        ]
+      ],
+      "dialogue_id": "shanghai.hongqiao.4"
+    },
+    {
+      "speaker": "Eli • Australia",
+      "x": 2685,
+      "y": 431,
+      "skin": 7,
+      "beats": [
+        [
+          "say",
+          "ELI",
+          "The seat and the gate both have a seven on my booking. Which is which?"
+        ],
+        [
+          "words",
+          "七"
+        ],
+        [
+          "ticket",
+          "Eli",
+          "Nanjing",
+          7,
+          "B",
+          2,
+          "07A",
+          "Which gate number does Eli need?"
+        ],
+        [
+          "recall",
+          "哪儿",
+          "Which word asks where?"
+        ]
+      ],
+      "dialogue_id": "shanghai.hongqiao.5"
+    },
+    {
+      "speaker": "Rail volunteer",
+      "x": 3150,
+      "y": 284,
+      "skin": 4,
+      "beats": [
+        [
+          "say",
+          "VOLUNTEER",
+          "Someone left a ticket on the bench. Ask the traveller if it’s hers."
+        ],
+        [
+          "order",
+          "Is this your ticket?",
+          [
+            "这",
+            "是",
+            "你",
+            "的",
+            "票",
+            "吗"
+          ],
+          "吗"
+        ],
+        [
+          "order",
+          "That isn’t my ticket.",
+          [
+            "那",
+            "不是",
+            "我",
+            "的",
+            "票"
+          ],
+          "不是"
+        ]
+      ],
+      "dialogue_id": "shanghai.hongqiao.6"
+    }
   ]
 }
