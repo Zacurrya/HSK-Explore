@@ -139,6 +139,50 @@
       [
         "thought",
         "That’s why I came. Tomorrow I’ll finally see him."
+      ],
+      [
+        "line",
+        "LIN TAO",
+        [
+          "我",
+          "的",
+          "朋友",
+          "在",
+          "苏州"
+        ],
+        "I · linking · friend · at · Suzhou",
+        "My friend is in Suzhou."
+      ],
+      [
+        "order",
+        "My friend is in Suzhou (use the shorter form).",
+        [
+          "我",
+          "朋友",
+          "在",
+          "苏州"
+        ],
+        "朋友"
+      ],
+      [
+        "compose",
+        "My friend is in Shanghai.",
+        [
+          "我",
+          "朋友",
+          "在",
+          "上海"
+        ],
+        "朋友",
+        [
+          [
+            "我",
+            "的",
+            "朋友",
+            "在",
+            "上海"
+          ]
+        ]
       ]
     ],
     "next": "wake"
@@ -179,6 +223,11 @@
         "recall",
         "苏州",
         "Type the Mandarin name of Suzhou, the city where Tao is waiting."
+      ],
+      [
+        "vocab_recall",
+        "朋友",
+        "english"
       ]
     ],
     "next": "lift"
@@ -223,6 +272,56 @@
         "recall",
         "早上好",
         "Type the Mandarin morning greeting, ‘good morning’."
+      ],
+      [
+        "line",
+        "YOU",
+        [
+          "你",
+          "朋友",
+          "的",
+          "包"
+        ],
+        "you · friend · linking · bag",
+        "Your friend's bag."
+      ],
+      [
+        "order",
+        "Your friend's bag (omit the particle between you and friend).",
+        [
+          "你",
+          "朋友",
+          "的",
+          "包"
+        ],
+        "朋友"
+      ],
+      [
+        "line",
+        "YOU",
+        [
+          "你",
+          "的",
+          "朋友",
+          "在",
+          "上海",
+          "吗"
+        ],
+        "you · linking · friend · at · Shanghai · question",
+        "Is your friend in Shanghai?"
+      ],
+      [
+        "order",
+        "Is your friend in Shanghai?",
+        [
+          "你",
+          "的",
+          "朋友",
+          "在",
+          "上海",
+          "吗"
+        ],
+        "吗"
       ]
     ],
     "next": "door"
@@ -303,6 +402,17 @@
         "I’m going to Yu Garden."
       ],
       [
+        "compose",
+        "I'm going to Suzhou.",
+        [
+          "我",
+          "去",
+          "苏州"
+        ],
+        "去",
+        []
+      ],
+      [
         "say",
         "MRS CHEN",
         "Line 10. It’s just one stop. Follow the purple signs."
@@ -357,6 +467,25 @@
         "say",
         "TICKET MACHINE",
         "Single journey to Yuyuan Garden. Tap your ticket at the gate and keep it for the exit."
+      ],
+      [
+        "line",
+        "TICKET MACHINE",
+        [
+          "豫园",
+          "站"
+        ],
+        "Yu Garden · station",
+        "Yu Garden Station."
+      ],
+      [
+        "order",
+        "Yu Garden Station.",
+        [
+          "豫园",
+          "站"
+        ],
+        "站"
       ]
     ],
     "next": "gate",
@@ -390,6 +519,18 @@
         "recall",
         "站",
         "What word means a station or stop?"
+      ],
+      [
+        "compose",
+        "Where is Yu Garden Station?",
+        [
+          "豫园",
+          "站",
+          "在",
+          "哪儿"
+        ],
+        "哪儿",
+        []
       ]
     ],
     "next": "train"
@@ -519,6 +660,23 @@
           "鱼"
         ],
         "正在"
+      ],
+      [
+        "vocab_recall",
+        "鱼",
+        "pinyin"
+      ],
+      [
+        "compose",
+        "I'm watching fish.",
+        [
+          "我",
+          "正在",
+          "看",
+          "鱼"
+        ],
+        "正在",
+        []
       ]
     ],
     "next": "koi"
@@ -546,7 +704,7 @@
       [
         "say",
         "MR WU",
-        "The fish is doing the action now. The order stays the same even when the subject changes."
+        "Look, that fish is swimming away! In Mandarin the same progressive marker works with a fish as with a person."
       ],
       [
         "line",
@@ -568,6 +726,17 @@
           "游泳"
         ],
         "正在"
+      ],
+      [
+        "compose",
+        "The fish is swimming. Use the progressive marker.",
+        [
+          "鱼",
+          "正在",
+          "游泳"
+        ],
+        "游泳",
+        []
       ]
     ],
     "next": "garden_rockery"
@@ -685,6 +854,18 @@
       [
         "message",
         "Grandpa and I used to ride that ferry! Have you been across to Pudong yet?"
+      ],
+      [
+        "compose",
+        "I'm watching the river right now.",
+        [
+          "我",
+          "正在",
+          "看",
+          "河"
+        ],
+        "正在",
+        []
       ]
     ],
     "next": "bund_time"
@@ -1006,6 +1187,123 @@
         "eight",
         "TICKET CLERK",
         "A raised thumb and an outstretched index finger are a common way to show eight in China."
+      ],
+      [
+        "words",
+        "他",
+        "她"
+      ],
+      [
+        "line",
+        "TICKET CLERK",
+        [
+          "她",
+          "的",
+          "朋友",
+          "正在",
+          "看",
+          "鱼"
+        ],
+        "she · linking · friend · in progress · watch · fish",
+        "Her friend is watching fish right now."
+      ],
+      [
+        "order",
+        "Her friend is watching fish right now.",
+        [
+          "她",
+          "的",
+          "朋友",
+          "正在",
+          "看",
+          "鱼"
+        ],
+        "正在"
+      ],
+      [
+        "line",
+        "TICKET CLERK",
+        [
+          "他",
+          "在",
+          "地铁",
+          "站",
+          "等",
+          "你",
+          "吗"
+        ],
+        "he · at · metro · station · wait · you · question",
+        "Is he waiting for you at the metro station?"
+      ],
+      [
+        "order",
+        "Is he waiting for you at the metro station?",
+        [
+          "他",
+          "在",
+          "地铁",
+          "站",
+          "等",
+          "你",
+          "吗"
+        ],
+        "吗"
+      ],
+      [
+        "line",
+        "TICKET CLERK",
+        [
+          "你",
+          "的",
+          "朋友",
+          "去",
+          "上海",
+          "吗"
+        ],
+        "you · linking · friend · go · Shanghai · question",
+        "Is your friend going to Shanghai?"
+      ],
+      [
+        "order",
+        "Is your friend going to Shanghai?",
+        [
+          "你",
+          "的",
+          "朋友",
+          "去",
+          "上海",
+          "吗"
+        ],
+        "吗"
+      ],
+      [
+        "line",
+        "YOU",
+        [
+          "我",
+          "的",
+          "朋友",
+          "在",
+          "外滩",
+          "看",
+          "船"
+        ],
+        "I · linking · friend · at · Bund · watch · boat",
+        "My friend is watching boats at the Bund."
+      ],
+      [
+        "order",
+        "My friend is watching boats at the Bund.",
+        [
+          "我",
+          "的",
+          "朋友",
+          "在",
+          "外滩",
+          "看",
+          "船"
+        ],
+        "朋友"
       ],
       [
         "recall",
@@ -1378,6 +1676,25 @@
         "face",
         0,
         "Shuangta Market is that way, and the garden is up the canal. Pick whichever you want to see first."
+      ],
+      [
+        "compose",
+        "She is watching boats.",
+        [
+          "她",
+          "在",
+          "看",
+          "船"
+        ],
+        "她",
+        [
+          [
+            "她",
+            "正在",
+            "看",
+            "船"
+          ]
+        ]
       ]
     ],
     "next": "together"
@@ -1725,6 +2042,28 @@
         "Tao beams as I repeat his order. He looks even happier than when the bowls arrive."
       ],
       [
+        "compose",
+        "I'd like to order one bowl of noodles.",
+        [
+          "我",
+          "想",
+          "点",
+          "一",
+          "碗",
+          "面条"
+        ],
+        "点",
+        [
+          [
+            "想",
+            "点",
+            "一",
+            "碗",
+            "面条"
+          ]
+        ]
+      ],
+      [
         "say",
         "NOODLE SELLER",
         "Coming right up. The lane on the right leads toward the garden."
@@ -1863,6 +2202,28 @@
         "recall",
         "我们",
         "Type the Mandarin pronoun ‘we’."
+      ],
+      [
+        "line",
+        "YOU",
+        [
+          "我们",
+          "去",
+          "豫园"
+        ],
+        "we · go · Yu Garden",
+        "We're going to Yu Garden."
+      ],
+      [
+        "compose",
+        "We're going to Suzhou.",
+        [
+          "我们",
+          "去",
+          "苏州"
+        ],
+        "我们",
+        []
       ]
     ],
     "next": "suzhou_garden"
@@ -2220,6 +2581,17 @@
           "入口"
         ],
         "找"
+      ],
+      [
+        "compose",
+        "I'm looking for the exit.",
+        [
+          "我",
+          "找",
+          "出口"
+        ],
+        "找",
+        []
       ]
     ],
     "next": "bazaar_bridge",
@@ -2267,6 +2639,17 @@
           "那边"
         ],
         "那边"
+      ],
+      [
+        "compose",
+        "The exit is over here.",
+        [
+          "出口",
+          "在",
+          "这边"
+        ],
+        "这边",
+        []
       ],
       [
         "say",
@@ -2339,7 +2722,7 @@
       [
         "say",
         "GARDEN GUIDE",
-        "You can use 的 to link a place and something associated with it. The garden doesn't have to own the fish."
+        "These fish live here in the garden. The linking particle can connect a place to something associated with it, not just ownership."
       ],
       [
         "line",
@@ -2357,6 +2740,21 @@
         "The fish at Yu Garden.",
         [
           "豫园",
+          "的",
+          "鱼"
+        ],
+        "的"
+      ],
+      [
+        "vocab_recall",
+        "好看",
+        "english"
+      ],
+      [
+        "order",
+        "Shanghai's fish.",
+        [
+          "上海",
           "的",
           "鱼"
         ],
@@ -2434,6 +2832,17 @@
         "recall",
         "的",
         "Type the linking particle used between a description and a noun."
+      ],
+      [
+        "compose",
+        "Yu Garden is beautiful.",
+        [
+          "豫园",
+          "很",
+          "漂亮"
+        ],
+        "漂亮",
+        []
       ]
     ],
     "next": "garden_pavilion"
@@ -2450,7 +2859,7 @@
       [
         "say",
         "GARDEN VISITOR",
-        "How would you describe the view to your friend?"
+        "It's a lovely spot for a photo. What would you tell Tao about the fish?"
       ],
       [
         "recall",
@@ -2477,6 +2886,52 @@
           "鱼"
         ],
         "的"
+      ],
+      [
+        "line",
+        "YOU",
+        [
+          "我",
+          "正在",
+          "看",
+          "漂亮",
+          "的",
+          "鱼"
+        ],
+        "I · in progress · watch · beautiful · linking · fish",
+        "I'm watching beautiful fish."
+      ],
+      [
+        "order",
+        "I'm watching beautiful fish.",
+        [
+          "我",
+          "正在",
+          "看",
+          "漂亮",
+          "的",
+          "鱼"
+        ],
+        "的"
+      ],
+      [
+        "compose",
+        "I'm watching the fish at Yu Garden.",
+        [
+          "我",
+          "正在",
+          "看",
+          "豫园",
+          "的",
+          "鱼"
+        ],
+        "正在",
+        []
+      ],
+      [
+        "vocab_recall",
+        "漂亮",
+        "pinyin"
       ],
       [
         "say",
@@ -2564,6 +3019,27 @@
             "我",
             "去",
             "浦东"
+          ]
+        ]
+      ],
+      [
+        "compose",
+        "I'm going to Suzhou this afternoon.",
+        [
+          "我",
+          "今天",
+          "下午",
+          "去",
+          "苏州"
+        ],
+        "下午",
+        [
+          [
+            "今天",
+            "下午",
+            "我",
+            "去",
+            "苏州"
           ]
         ]
       ],
@@ -2678,6 +3154,25 @@
             "鱼"
           ]
         ]
+      ],
+      [
+        "compose",
+        "I'm at Yu Garden now.",
+        [
+          "我",
+          "现在",
+          "在",
+          "豫园"
+        ],
+        "现在",
+        [
+          [
+            "现在",
+            "我",
+            "在",
+            "豫园"
+          ]
+        ]
       ]
     ],
     "next": "ferry_ticket"
@@ -2694,7 +3189,7 @@
       [
         "say",
         "FERRY CLERK",
-        "This ferry goes across the river to Dongchang Road. You can take a pedestrian ticket."
+        "Taking the ferry to Dongchang Road? A passenger ticket is all you need."
       ],
       [
         "words",
@@ -2753,6 +3248,53 @@
         "的"
       ],
       [
+        "line",
+        "FERRY CLERK",
+        [
+          "我",
+          "要",
+          "一",
+          "张",
+          "去",
+          "浦东",
+          "的",
+          "票"
+        ],
+        "I · want · one · counter · go · Pudong · linking · ticket",
+        "I'd like one ticket to Pudong."
+      ],
+      [
+        "order",
+        "I'd like one ticket to Pudong.",
+        [
+          "我",
+          "要",
+          "一",
+          "张",
+          "去",
+          "浦东",
+          "的",
+          "票"
+        ],
+        "张"
+      ],
+      [
+        "compose",
+        "I'd like one ticket to Shanghai.",
+        [
+          "我",
+          "要",
+          "一",
+          "张",
+          "去",
+          "上海",
+          "的",
+          "票"
+        ],
+        "的",
+        []
+      ],
+      [
         "say",
         "FERRY CLERK",
         "Here's your ticket. Keep it until you're on the boat."
@@ -2786,6 +3328,20 @@
       265
     ],
     "beats": [
+      [
+        "words",
+        "坐"
+      ],
+      [
+        "line",
+        "FERRY STAFF",
+        [
+          "坐",
+          "船"
+        ],
+        "ride · boat",
+        "Ride a boat."
+      ],
       [
         "line",
         "YOU",
@@ -2834,6 +3390,19 @@
         "recall",
         "到",
         "Which verb means to arrive?"
+      ],
+      [
+        "compose",
+        "I'm going to Shanghai by boat.",
+        [
+          "我",
+          "坐",
+          "船",
+          "去",
+          "上海"
+        ],
+        "坐",
+        []
       ]
     ],
     "next": "lujiazui_arrival",
@@ -2880,6 +3449,17 @@
           "那边"
         ],
         "那边"
+      ],
+      [
+        "compose",
+        "The Bund is over there.",
+        [
+          "外滩",
+          "在",
+          "那边"
+        ],
+        "那边",
+        []
       ]
     ],
     "next": "lujiazui_tower",
@@ -3005,6 +3585,38 @@
       [
         "message",
         "You actually crossed the river? Not bad! Don’t miss your train. I’ll see you in Suzhou."
+      ],
+      [
+        "compose",
+        "Yu Garden is lovely.",
+        [
+          "豫园",
+          "很",
+          "好看"
+        ],
+        "好看",
+        []
+      ],
+      [
+        "compose",
+        "I'm watching boats at the Bund.",
+        [
+          "我",
+          "在",
+          "外滩",
+          "看",
+          "船"
+        ],
+        "在",
+        [
+          [
+            "在",
+            "外滩",
+            "我",
+            "看",
+            "船"
+          ]
+        ]
       ]
     ],
     "next": "tower_exit",
