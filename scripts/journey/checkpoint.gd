@@ -87,13 +87,19 @@ func begin() -> void:
 		if not missing.is_empty():
 			game._queue_vocab(missing,0,_practice_first_boss)
 			return
+		_practice_first_boss()
+		return
 	_start_round()
 
 func _practice_first_boss() -> void:
 	var beats: Array = []
 	for question in boss.rounds:
-		beats.append(["line","OFFICER XU",question[1],question[2],question[0]])
-		beats.append(["order",question[0],question[1],question[1].back()])
+		if not game.book.sentence_practised(question[1]):
+			beats.append(["line","OFFICER XU",question[1],question[2],question[0]])
+			beats.append(["order",question[0],question[1],question[1].back()])
+	if beats.is_empty():
+		_start_round()
+		return
 	game.chapter.game = game
 	game.chapter.run(beats,0,_start_round)
 

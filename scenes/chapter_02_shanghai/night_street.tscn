@@ -1,5 +1,6 @@
-[gd_scene load_steps=26 format=3]
+[gd_scene load_steps=27 format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="InteractionBubble"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/pudong_people.png" id="NPCPreviewSheet"]
 [ext_resource type="Font" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
 [ext_resource type="Texture2D" path="res://assets/art/backgrounds/hotel_walk.png" id="R2"]
@@ -499,3 +500,38 @@ scale = Vector2(0.3125, 0.3125)
 texture = ExtResource("NPCPreviewSheet")
 region_enabled = true
 region_rect = Rect2(0, 384, 128, 192)
+
+[node name="InteractionBubble" parent="NPCs/Actor_shanghai_street_0" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -58)
+kind = "blue"
+dialogue_id = "shanghai.street.0"
+
+[node name="InteractionBubble" parent="NPCs/Actor_shanghai_street_1" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -58)
+kind = "blue"
+dialogue_id = "shanghai.street.1"
+
+[node name="InteractionBubble" parent="NPCs/Actor_shanghai_street_2" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -58)
+kind = "blue"
+dialogue_id = "shanghai.street.2"
+
+[node name="InteractionBubble" parent="NPCs/Actor_shanghai_street_3" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -58)
+kind = "blue"
+dialogue_id = "shanghai.street.3"
+
+[node name="InteractionBubble" parent="NPCs/Actor_shanghai_street_4" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -58)
+kind = "blue"
+dialogue_id = "shanghai.street.4"
+
+[node name="InteractionBubble" parent="NPCs/Actor_shanghai_street_5" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -58)
+kind = "blue"
+dialogue_id = "shanghai.street.5"
+
+[node name="InteractionBubble" parent="NPCs/Actor_shanghai_street_6" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -58)
+kind = "blue"
+dialogue_id = "shanghai.street.6"

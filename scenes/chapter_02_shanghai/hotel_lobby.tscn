@@ -651,3 +651,8 @@ kind = "white"
 vocabulary_word = "电脑"
 interaction_offset = Vector2(0, 115)
 room_keys = PackedStringArray("hotel_lobby")
+
+[node name="InteractionBubble" parent="NPCs/ManagerQiao" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -71)
+kind = "orange"
+dialogue_id = "boss.J-door"

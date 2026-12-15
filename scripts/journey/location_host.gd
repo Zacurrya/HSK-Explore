@@ -270,7 +270,11 @@ func _sync_hotel(art) -> void:
 func dialogue_node(id: String) -> Node2D:
 	if not is_instance_valid(current) or id.is_empty():
 		return null
-	return _find_dialogue_node(current,id)
+	var actor := _find_dialogue_node(current,id)
+	if actor != null:
+		return actor
+	var bubble = bubble_ids.get(id)
+	return bubble.get_parent() as Node2D if is_instance_valid(bubble) else null
 
 func _find_dialogue_node(node: Node, id: String) -> Node2D:
 	if node is Node2D and node.get_meta("dialogue_id","")==id:
@@ -372,8 +376,8 @@ func has_object_bubble(room: String) -> bool:
 			return true
 	return false
 
-func nearby_object_bubble(room: String, feet: Vector2) -> Node2D:
-	var nearest: Node2D = null
+func nearby_object_bubble(room: String, feet: Vector2) -> InteractionBubble:
+	var nearest: InteractionBubble = null
 	var distance := INF
 	for bubble in interaction_bubbles:
 		if String(bubble.vocabulary_word).is_empty() or not bubble.applies_to(room):
