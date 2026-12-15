@@ -1,5 +1,5 @@
 {
-  "status": "authored_dialogue_only_not_playable",
+  "status": "authored_dialogue_and_native_greybox_draft_not_runtime_wired",
   "chapter": 5,
   "title": "Above the Clouds",
   "city": "Huangshan, Anhui",
@@ -62,12 +62,12 @@
             {
               "word": "冷",
               "pinyin": "lěng",
-              "meaning": "cold"
+              "meaning": "cold (temperature)"
             },
             {
               "word": "热",
               "pinyin": "rè",
-              "meaning": "to warm up"
+              "meaning": "hot (temperature)"
             }
           ],
           "skip_if_introduced": true
@@ -75,19 +75,19 @@
         {
           "type": "recall",
           "word": "天气",
-          "prompt": "What is the Mandarin for weather?",
+          "prompt": "Type the Mandarin word for “weather” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "冷",
-          "prompt": "What is the Mandarin for cold?",
+          "prompt": "Type the Mandarin word for “cold (temperature)” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "热",
-          "prompt": "What is the Mandarin for to warm up?",
+          "prompt": "Type the Mandarin word for “hot (temperature)” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -102,8 +102,19 @@
           "natural": "It's cold today."
         },
         {
-          "type": "independent_context",
-          "prompt": "Describe tomorrow's weather from a different icon."
+          "type": "context_production_draft",
+          "designer_activity": "Describe tomorrow's weather from a different icon.",
+          "prompt": "Build the complete Mandarin sentence meaning “It is hot today.”.",
+          "accepted_tokens": [
+            [
+              "今天",
+              "天气",
+              "很",
+              "热"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -115,6 +126,16 @@
           ],
           "literal": "today · weather · very · cold",
           "natural": "It's cold today."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "茶",
+            "时间",
+            "家人"
+          ],
+          "context": "Separate review card: show the corresponding familiar object, sign or situation; ask for one Mandarin word with its English meaning, without showing the answer.",
+          "first_attempt_only": true
         }
       ],
       "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
@@ -178,19 +199,19 @@
         {
           "type": "recall",
           "word": "雨",
-          "prompt": "What is the Mandarin for rain?",
+          "prompt": "Type the Mandarin word for “rain” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "下雨",
-          "prompt": "What is the Mandarin for to rain?",
+          "prompt": "Type the Mandarin word for “to rain” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "雪",
-          "prompt": "What is the Mandarin for snow?",
+          "prompt": "Type the Mandarin word for “snow” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -203,8 +224,22 @@
           "natural": "It's raining today."
         },
         {
-          "type": "independent_context",
-          "prompt": "Match 雨 and 雪; explain 雨 above 雪 as a component. Choose a sheltered fictional route."
+          "type": "grammar_note",
+          "text": "The rain component is at the top of the snow character. The lower portion distinguishes it.",
+          "presentation": "separate teaching card; annotate Hanzi when examples are displayed"
+        },
+        {
+          "type": "context_production_draft",
+          "designer_activity": "Match 雨 and 雪; explain 雨 above 雪 as a component. Choose a sheltered fictional route.",
+          "prompt": "Type the Mandarin word or phrase meaning “It's raining today.”.",
+          "accepted_tokens": [
+            [
+              "今天",
+              "下雨"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -214,6 +249,14 @@
           ],
           "literal": "today · rain falls",
           "natural": "It's raining today."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "时间"
+          ],
+          "context": "Separate review card: show the corresponding familiar object, sign or situation; ask for one Mandarin word with its English meaning, without showing the answer.",
+          "first_attempt_only": true
         }
       ],
       "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
@@ -285,19 +328,19 @@
         {
           "type": "recall",
           "word": "穿",
-          "prompt": "What is the Mandarin for to wear?",
+          "prompt": "Type the Mandarin word for “to wear” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "衣服",
-          "prompt": "What is the Mandarin for clothes?",
+          "prompt": "Type the Mandarin word for “clothes” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "件",
-          "prompt": "What is the Mandarin for item?",
+          "prompt": "Type the Mandarin word for “item” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -314,8 +357,26 @@
           "natural": "I'd like to buy an item of clothing."
         },
         {
-          "type": "independent_context",
-          "prompt": "Request two items of clothing; review prices and 件."
+          "type": "grammar_note",
+          "text": "Compare the clothing character with its shortened left-side component when encountered in clothing vocabulary. Use number + classifier + noun.",
+          "presentation": "separate teaching card; annotate Hanzi when examples are displayed"
+        },
+        {
+          "type": "context_production_draft",
+          "designer_activity": "Request two items of clothing; review prices and 件.",
+          "prompt": "Build the complete Mandarin sentence meaning “I want to buy two items of clothing.”.",
+          "accepted_tokens": [
+            [
+              "我",
+              "想",
+              "买",
+              "两",
+              "件",
+              "衣服"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -402,13 +463,13 @@
         {
           "type": "recall",
           "word": "东西",
-          "prompt": "What is the Mandarin for thing?",
+          "prompt": "Type the Mandarin word for “thing” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "新",
-          "prompt": "What is the Mandarin for new?",
+          "prompt": "Type the Mandarin word for “new” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -424,8 +485,20 @@
           "natural": "This item of clothing is new."
         },
         {
-          "type": "independent_context",
-          "prompt": "Find the new item and describe the things on the shelf."
+          "type": "context_production_draft",
+          "designer_activity": "Find the new item and describe the things on the shelf.",
+          "prompt": "Build the complete Mandarin sentence meaning “This item of clothing is new.”.",
+          "accepted_tokens": [
+            [
+              "这",
+              "件",
+              "衣服",
+              "很",
+              "新"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -513,19 +586,19 @@
         {
           "type": "recall",
           "word": "上",
-          "prompt": "What is the Mandarin for (noun suffix) on; above?",
+          "prompt": "Type the Mandarin word for “(noun suffix) on; above” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "下",
-          "prompt": "What is the Mandarin for below?",
+          "prompt": "Type the Mandarin word for “below” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "前",
-          "prompt": "What is the Mandarin for front?",
+          "prompt": "Type the Mandarin word for “front” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -539,8 +612,21 @@
           "natural": "Up, down, ahead (sign labels)."
         },
         {
-          "type": "independent_context",
-          "prompt": "First learn 前 and later combine with 边; use 上/下 on marked fictional paths."
+          "type": "grammar_note",
+          "text": "The up/down characters can be remembered by the stroke above or below a reference line.",
+          "presentation": "separate teaching card; annotate Hanzi when examples are displayed"
+        },
+        {
+          "type": "context_production_draft",
+          "designer_activity": "First learn 前 and later combine with 边; use 上/下 on marked fictional paths.",
+          "prompt": "Type the Mandarin word or phrase meaning “Type the direction word meaning down.”.",
+          "accepted_tokens": [
+            [
+              "下"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -626,19 +712,19 @@
         {
           "type": "recall",
           "word": "后",
-          "prompt": "What is the Mandarin for after?",
+          "prompt": "Type the Mandarin word for “after” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "里",
-          "prompt": "What is the Mandarin for inside?",
+          "prompt": "Type the Mandarin word for “inside” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "外",
-          "prompt": "What is the Mandarin for outside?",
+          "prompt": "Type the Mandarin word for “outside” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -652,8 +738,16 @@
           "natural": "Inside, outside, behind (sign labels)."
         },
         {
-          "type": "independent_context",
-          "prompt": "Use 里 and 外 with known 在 before adding 边; identify the person behind the lodge."
+          "type": "context_production_draft",
+          "designer_activity": "Use 里 and 外 with known 在 before adding 边; identify the person behind the lodge.",
+          "prompt": "Type the Mandarin word or phrase meaning “Type the position word meaning inside.”.",
+          "accepted_tokens": [
+            [
+              "里"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -732,13 +826,13 @@
         {
           "type": "recall",
           "word": "外边",
-          "prompt": "What is the Mandarin for outside?",
+          "prompt": "Type the Mandarin word for “outside” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "边",
-          "prompt": "What is the Mandarin for side?",
+          "prompt": "Type the Mandarin word for “side” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -752,8 +846,23 @@
           "natural": "He's outside."
         },
         {
-          "type": "independent_context",
-          "prompt": "Give a different location using 前边 or 后边 after showing the compound meanings."
+          "type": "grammar_note",
+          "text": "Position words follow the noun they locate; use zai before the place phrase.",
+          "presentation": "separate teaching card; annotate Hanzi when examples are displayed"
+        },
+        {
+          "type": "context_production_draft",
+          "designer_activity": "Give a different location using 前边 or 后边 after showing the compound meanings.",
+          "prompt": "Build the complete Mandarin sentence meaning “He's outside.”.",
+          "accepted_tokens": [
+            [
+              "他",
+              "在",
+              "外边"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -839,19 +948,19 @@
         {
           "type": "recall",
           "word": "半",
-          "prompt": "What is the Mandarin for half?",
+          "prompt": "Type the Mandarin word for “half” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "一半",
-          "prompt": "What is the Mandarin for half?",
+          "prompt": "Type the Mandarin word for “half” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "小时",
-          "prompt": "What is the Mandarin for hour?",
+          "prompt": "Type the Mandarin word for “hour” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -865,8 +974,18 @@
           "natural": "Half an hour."
         },
         {
-          "type": "independent_context",
-          "prompt": "Read one and a half hours and identify half of a group."
+          "type": "context_production_draft",
+          "designer_activity": "Read one and a half hours and identify half of a group.",
+          "prompt": "Build the complete Mandarin sentence meaning “Half an hour.”.",
+          "accepted_tokens": [
+            [
+              "半",
+              "个",
+              "小时"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -958,19 +1077,19 @@
         {
           "type": "recall",
           "word": "分",
-          "prompt": "What is the Mandarin for minute (unit of time)?",
+          "prompt": "Type the Mandarin word for “minute (unit of time)” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "时候",
-          "prompt": "What is the Mandarin for time?",
+          "prompt": "Type the Mandarin word for “time” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "现在",
-          "prompt": "What is the Mandarin for now; at present; currently?",
+          "prompt": "Type the Mandarin word for “now; at present; currently” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -987,8 +1106,26 @@
           "natural": "It's 8:30 now."
         },
         {
-          "type": "independent_context",
-          "prompt": "Read a second clock; ask 什么时候 after demonstration; distinguish clock time from 正在."
+          "type": "grammar_note",
+          "text": "Clock time and ongoing action are different. Half past eight is a time, not a progressive marker.",
+          "presentation": "separate teaching card; annotate Hanzi when examples are displayed"
+        },
+        {
+          "type": "context_production_draft",
+          "designer_activity": "Read a second clock; ask 什么时候 after demonstration; distinguish clock time from 正在.",
+          "prompt": "Build the complete Mandarin sentence meaning “It's 8:30 now.”.",
+          "accepted_tokens": [
+            [
+              "现在",
+              "八",
+              "点",
+              "三",
+              "十",
+              "分"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -1072,13 +1209,13 @@
         {
           "type": "recall",
           "word": "第",
-          "prompt": "What is the Mandarin for (before a number) first, second, third, etc.?",
+          "prompt": "Type the Mandarin word for “(before a number) first, second, third, etc.” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "零",
-          "prompt": "What is the Mandarin for (placed between two numbers to indicate a smaller quantity followed by a larger one)?",
+          "prompt": "Type the Mandarin word for “(placed between two numbers to indicate a smaller quantity followed by a larger one)” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -1093,8 +1230,19 @@
           "natural": "The first room."
         },
         {
-          "type": "independent_context",
-          "prompt": "Identify the third room and read code 零八."
+          "type": "context_production_draft",
+          "designer_activity": "Identify the third room and read code 零八.",
+          "prompt": "Build the complete Mandarin sentence meaning “The first room.”.",
+          "accepted_tokens": [
+            [
+              "第",
+              "一",
+              "个",
+              "房间"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -1181,19 +1329,19 @@
         {
           "type": "recall",
           "word": "听",
-          "prompt": "What is the Mandarin for to listen to; to hear?",
+          "prompt": "Type the Mandarin word for “to listen to; to hear” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "听见",
-          "prompt": "What is the Mandarin for to hear?",
+          "prompt": "Type the Mandarin word for “to hear” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "问",
-          "prompt": "What is the Mandarin for to ask; to inquire?",
+          "prompt": "Type the Mandarin word for “to ask; to inquire” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -1207,8 +1355,23 @@
           "natural": "I heard it."
         },
         {
-          "type": "independent_context",
-          "prompt": "Contrast 听 with 听见, and recall 看/看见; ask a known location question."
+          "type": "grammar_note",
+          "text": "Listening is an action; hearing is the successful result. Compare looking versus seeing. The mouth component in the listening character is a useful visual cue.",
+          "presentation": "separate teaching card; annotate Hanzi when examples are displayed"
+        },
+        {
+          "type": "context_production_draft",
+          "designer_activity": "Contrast 听 with 听见, and recall 看/看见; ask a known location question.",
+          "prompt": "Build the complete Mandarin sentence meaning “I heard it.”.",
+          "accepted_tokens": [
+            [
+              "我",
+              "听见",
+              "了"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -1294,19 +1457,19 @@
         {
           "type": "recall",
           "word": "问题",
-          "prompt": "What is the Mandarin for problem?",
+          "prompt": "Type the Mandarin word for “problem” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "说",
-          "prompt": "What is the Mandarin for to speak; to talk; to say?",
+          "prompt": "Type the Mandarin word for “to speak; to talk; to say” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "说话",
-          "prompt": "What is the Mandarin for to speak?",
+          "prompt": "Type the Mandarin word for “to speak” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -1320,8 +1483,18 @@
           "natural": "He's speaking right now."
         },
         {
-          "type": "independent_context",
-          "prompt": "Build a sentence describing who is speaking now; ask a question."
+          "type": "context_production_draft",
+          "designer_activity": "Build a sentence describing who is speaking now; ask a question.",
+          "prompt": "Build the complete Mandarin sentence meaning “He's speaking right now.”.",
+          "accepted_tokens": [
+            [
+              "他",
+              "正在",
+              "说话"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -1406,19 +1579,19 @@
         {
           "type": "recall",
           "word": "病",
-          "prompt": "What is the Mandarin for to fall ill?",
+          "prompt": "Type the Mandarin word for “to fall ill” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "生病",
-          "prompt": "What is the Mandarin for to fall ill?",
+          "prompt": "Type the Mandarin word for “to fall ill” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "看病",
-          "prompt": "What is the Mandarin for to visit a doctor?",
+          "prompt": "Type the Mandarin word for “to visit a doctor” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -1432,8 +1605,23 @@
           "natural": "I've fallen ill."
         },
         {
-          "type": "independent_context",
-          "prompt": "Tell the lodge host that another guest is ill; identify 看病 in a sign."
+          "type": "grammar_note",
+          "text": "The sentence-final particle here marks a new situation. Negated completed events normally use mei, without the completion particle.",
+          "presentation": "separate teaching card; annotate Hanzi when examples are displayed"
+        },
+        {
+          "type": "context_production_draft",
+          "designer_activity": "Tell the lodge host that another guest is ill; identify 看病 in a sign.",
+          "prompt": "Build the complete Mandarin sentence meaning “I've fallen ill.”.",
+          "accepted_tokens": [
+            [
+              "我",
+              "生病",
+              "了"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -1519,19 +1707,19 @@
         {
           "type": "recall",
           "word": "医生",
-          "prompt": "What is the Mandarin for doctor?",
+          "prompt": "Type the Mandarin word for “doctor” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "医院",
-          "prompt": "What is the Mandarin for hospital?",
+          "prompt": "Type the Mandarin word for “hospital” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "对不起",
-          "prompt": "What is the Mandarin for I'm sorry; excuse me; I beg your pardon?",
+          "prompt": "Type the Mandarin word for “I'm sorry; excuse me; I beg your pardon” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -1545,8 +1733,18 @@
           "natural": "The doctor is here."
         },
         {
-          "type": "independent_context",
-          "prompt": "Ask where the doctor is; identify the hospital and practise an apology."
+          "type": "context_production_draft",
+          "designer_activity": "Ask where the doctor is; identify the hospital and practise an apology.",
+          "prompt": "Build the complete Mandarin sentence meaning “The doctor is here.”.",
+          "accepted_tokens": [
+            [
+              "医生",
+              "在",
+              "这里"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -1622,13 +1820,13 @@
         {
           "type": "recall",
           "word": "没关系",
-          "prompt": "What is the Mandarin for it doesn't matter?",
+          "prompt": "Type the Mandarin word for “it doesn't matter” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "没事",
-          "prompt": "What is the Mandarin for to be all right (out of danger or trouble)?",
+          "prompt": "Type the Mandarin word for “to be all right (out of danger or trouble)” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -1640,8 +1838,16 @@
           "natural": "It's okay."
         },
         {
-          "type": "independent_context",
-          "prompt": "Respond naturally to an apology and distinguish 没事 as reassurance."
+          "type": "context_production_draft",
+          "designer_activity": "Respond naturally to an apology and distinguish 没事 as reassurance.",
+          "prompt": "Type the Mandarin word or phrase meaning “It's okay.”.",
+          "accepted_tokens": [
+            [
+              "没关系"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -1727,19 +1933,19 @@
         {
           "type": "recall",
           "word": "能",
-          "prompt": "What is the Mandarin for can?",
+          "prompt": "Type the Mandarin word for “can” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "可以",
-          "prompt": "What is the Mandarin for can?",
+          "prompt": "Type the Mandarin word for “can” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "会",
-          "prompt": "What is the Mandarin for to be likely to; to be sure to?",
+          "prompt": "Type the Mandarin word for “to be likely to; to be sure to” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -1754,8 +1960,24 @@
           "natural": "May I rest?"
         },
         {
-          "type": "independent_context",
-          "prompt": "Demonstrate 能 as ability/circumstance, 会 learned skill, 可以 permission; ask to rest or say you know how to speak."
+          "type": "grammar_note",
+          "text": "Learned skill, ability in the circumstances, and permission are distinct uses. Model each before asking a new question.",
+          "presentation": "separate teaching card; annotate Hanzi when examples are displayed"
+        },
+        {
+          "type": "context_production_draft",
+          "designer_activity": "Demonstrate 能 as ability/circumstance, 会 learned skill, 可以 permission; ask to rest or say you know how to speak.",
+          "prompt": "Build the complete Mandarin sentence meaning “May I rest?”.",
+          "accepted_tokens": [
+            [
+              "我",
+              "可以",
+              "休息",
+              "吗"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -1842,19 +2064,19 @@
         {
           "type": "recall",
           "word": "不要",
-          "prompt": "What is the Mandarin for don't!; must not?",
+          "prompt": "Type the Mandarin word for “don't!; must not” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "没有",
-          "prompt": "What is the Mandarin for doesn't exist?",
+          "prompt": "Type the Mandarin word for “doesn't exist” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "有点儿",
-          "prompt": "What is the Mandarin for slightly?",
+          "prompt": "Type the Mandarin word for “slightly” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -1868,8 +2090,18 @@
           "natural": "I'm a little cold."
         },
         {
-          "type": "independent_context",
-          "prompt": "Contrast 没有 with 不要; describe a different weather condition."
+          "type": "context_production_draft",
+          "designer_activity": "Contrast 没有 with 不要; describe a different weather condition.",
+          "prompt": "Build the complete Mandarin sentence meaning “I'm a little cold.”.",
+          "accepted_tokens": [
+            [
+              "我",
+              "有点儿",
+              "冷"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -1944,7 +2176,7 @@
         {
           "type": "recall",
           "word": "太",
-          "prompt": "What is the Mandarin for too (much)?",
+          "prompt": "Type the Mandarin word for “too (much)” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -1959,8 +2191,24 @@
           "natural": "It's too cold outside."
         },
         {
-          "type": "independent_context",
-          "prompt": "Compare 有点儿热 and 太热了, demonstrating each before recall."
+          "type": "grammar_note",
+          "text": "A little cold is a mild description; too cold is a stronger evaluation. The final particle can mark the current situation.",
+          "presentation": "separate teaching card; annotate Hanzi when examples are displayed"
+        },
+        {
+          "type": "context_production_draft",
+          "designer_activity": "Compare 有点儿热 and 太热了, demonstrating each before recall.",
+          "prompt": "Build the complete Mandarin sentence meaning “It's too cold outside.”.",
+          "accepted_tokens": [
+            [
+              "外边",
+              "太",
+              "冷",
+              "了"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -2037,7 +2285,7 @@
         {
           "type": "recall",
           "word": "做",
-          "prompt": "What is the Mandarin for to do, to carry out, to hold an event?",
+          "prompt": "Type the Mandarin word for “to do, to carry out, to hold an event” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -2052,8 +2300,19 @@
           "natural": "What can you make?"
         },
         {
-          "type": "independent_context",
-          "prompt": "Describe the action with 做; revisit 杯子 and learned ability."
+          "type": "context_production_draft",
+          "designer_activity": "Describe the action with 做; revisit 杯子 and learned ability.",
+          "prompt": "Build the complete Mandarin sentence meaning “What can you make?”.",
+          "accepted_tokens": [
+            [
+              "你",
+              "会",
+              "做",
+              "什么"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -2126,8 +2385,10 @@
           "natural": "Did you hear it?"
         },
         {
-          "type": "independent_context",
-          "prompt": "Three trail tokens: location, departure time and a spoken request. Earn Anhui seal and clue 3."
+          "type": "review_activity_draft",
+          "designer_activity": "Three trail tokens: location, departure time and a spoken request. Earn Anhui seal and clue 3.",
+          "prompt": "Review: respond to a familiar spoken request.",
+          "grading": "author variable tasks before runtime; no automatic score"
         },
         {
           "type": "npc_resolution",

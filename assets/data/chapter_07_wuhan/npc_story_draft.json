@@ -1,5 +1,5 @@
 {
-  "status": "authored_dialogue_only_not_playable",
+  "status": "authored_dialogue_and_native_greybox_draft_not_runtime_wired",
   "chapter": 7,
   "title": "The Yellow Crane",
   "city": "Wuhan, Hubei",
@@ -75,19 +75,19 @@
         {
           "type": "recall",
           "word": "认识",
-          "prompt": "What is the Mandarin for to know?",
+          "prompt": "Type the Mandarin word for “to know” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "大学",
-          "prompt": "What is the Mandarin for university?",
+          "prompt": "Type the Mandarin word for “university” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "大学生",
-          "prompt": "What is the Mandarin for university student; college student?",
+          "prompt": "Type the Mandarin word for “university student; college student” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -102,8 +102,19 @@
           "natural": "Do you know him?"
         },
         {
-          "type": "independent_context",
-          "prompt": "Ask if someone knows the teacher; identify university/student signs."
+          "type": "context_production_draft",
+          "designer_activity": "Ask if someone knows the teacher; identify university/student signs.",
+          "prompt": "Build the complete Mandarin sentence meaning “Do you know him?”.",
+          "accepted_tokens": [
+            [
+              "你",
+              "认识",
+              "他",
+              "吗"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -115,6 +126,16 @@
           ],
           "literal": "you · know · him · question",
           "natural": "Do you know him?"
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "工作",
+            "杯子",
+            "电话"
+          ],
+          "context": "Separate review card: show the corresponding familiar object, sign or situation; ask for one Mandarin word with its English meaning, without showing the answer.",
+          "first_attempt_only": true
         }
       ],
       "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
@@ -178,13 +199,13 @@
         {
           "type": "recall",
           "word": "学生",
-          "prompt": "What is the Mandarin for student?",
+          "prompt": "Type the Mandarin word for “student” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "同学",
-          "prompt": "What is the Mandarin for to study at the same school?",
+          "prompt": "Type the Mandarin word for “to study at the same school” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -235,8 +256,26 @@
           "first_attempt_only": true
         },
         {
-          "type": "independent_context",
-          "prompt": "Introduce a classmate from a photo; compare 学 in 学生 and 大学."
+          "type": "context_production_draft",
+          "designer_activity": "Introduce a classmate from a photo; compare 学 in 学生 and 大学.",
+          "prompt": "Build the complete Mandarin sentence meaning “He's my classmate.”.",
+          "accepted_tokens": [
+            [
+              "他",
+              "是",
+              "我",
+              "的",
+              "同学"
+            ],
+            [
+              "他",
+              "是",
+              "我",
+              "同学"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -249,6 +288,14 @@
           ],
           "literal": "he · is · I · possessive · classmate",
           "natural": "He's my classmate."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "杯子"
+          ],
+          "context": "Separate review card: show the corresponding familiar object, sign or situation; ask for one Mandarin word with its English meaning, without showing the answer.",
+          "first_attempt_only": true
         }
       ],
       "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
@@ -314,19 +361,19 @@
         {
           "type": "recall",
           "word": "学校",
-          "prompt": "What is the Mandarin for school?",
+          "prompt": "Type the Mandarin word for “school” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "小学",
-          "prompt": "What is the Mandarin for elementary school; primary school?",
+          "prompt": "Type the Mandarin word for “elementary school; primary school” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "中学",
-          "prompt": "What is the Mandarin for middle school?",
+          "prompt": "Type the Mandarin word for “middle school” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -340,8 +387,18 @@
           "natural": "This is a primary school."
         },
         {
-          "type": "independent_context",
-          "prompt": "Match the three institution signs to the illustrated visitors."
+          "type": "context_production_draft",
+          "designer_activity": "Match the three institution signs to the illustrated visitors.",
+          "prompt": "Build the complete Mandarin sentence meaning “This is a primary school.”.",
+          "accepted_tokens": [
+            [
+              "这",
+              "是",
+              "小学"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -427,19 +484,19 @@
         {
           "type": "recall",
           "word": "小学生",
-          "prompt": "What is the Mandarin for primary school student?",
+          "prompt": "Type the Mandarin word for “primary school student” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "中学生",
-          "prompt": "What is the Mandarin for middle-school student?",
+          "prompt": "Type the Mandarin word for “middle-school student” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "上学",
-          "prompt": "What is the Mandarin for to go to school?",
+          "prompt": "Type the Mandarin word for “to go to school” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -453,8 +510,18 @@
           "natural": "She's a secondary school student."
         },
         {
-          "type": "independent_context",
-          "prompt": "Identify a primary pupil and say when a fictional child goes to school."
+          "type": "context_production_draft",
+          "designer_activity": "Identify a primary pupil and say when a fictional child goes to school.",
+          "prompt": "Build the complete Mandarin sentence meaning “She's a secondary school student.”.",
+          "accepted_tokens": [
+            [
+              "她",
+              "是",
+              "中学生"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -543,19 +610,19 @@
         {
           "type": "recall",
           "word": "汉语",
-          "prompt": "What is the Mandarin for Chinese language?",
+          "prompt": "Type the Mandarin word for “Chinese language” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "中文",
-          "prompt": "What is the Mandarin for Chinese language?",
+          "prompt": "Type the Mandarin word for “Chinese language” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "汉字",
-          "prompt": "What is the Mandarin for Chinese character(s)?",
+          "prompt": "Type the Mandarin word for “Chinese character(s)” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -571,8 +638,25 @@
           "natural": "Can you speak Chinese?"
         },
         {
-          "type": "independent_context",
-          "prompt": "Distinguish 汉语/中文 as language and 汉字 as characters; respond ungraded."
+          "type": "grammar_note",
+          "text": "Chinese language and written characters are different terms; do not assume a shared character gives the whole meaning.",
+          "presentation": "separate teaching card; annotate Hanzi when examples are displayed"
+        },
+        {
+          "type": "context_production_draft",
+          "designer_activity": "Distinguish 汉语/中文 as language and 汉字 as characters; respond ungraded.",
+          "prompt": "Build the complete Mandarin sentence meaning “Can you speak Chinese?”.",
+          "accepted_tokens": [
+            [
+              "你",
+              "会",
+              "说",
+              "中文",
+              "吗"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -660,19 +744,19 @@
         {
           "type": "recall",
           "word": "字",
-          "prompt": "What is the Mandarin for character?",
+          "prompt": "Type the Mandarin word for “character” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "学",
-          "prompt": "What is the Mandarin for to learn?",
+          "prompt": "Type the Mandarin word for “to learn” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "学习",
-          "prompt": "What is the Mandarin for to learn?",
+          "prompt": "Type the Mandarin word for “to learn” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -686,8 +770,23 @@
           "natural": "I'm studying Chinese."
         },
         {
-          "type": "independent_context",
-          "prompt": "Use 学 with a subject and 学习 as study; identify a character from its components."
+          "type": "grammar_note",
+          "text": "Study occurs in the words for school, student and learning. Compare the characters before practising whole words.",
+          "presentation": "separate teaching card; annotate Hanzi when examples are displayed"
+        },
+        {
+          "type": "context_production_draft",
+          "designer_activity": "Use 学 with a subject and 学习 as study; identify a character from its components.",
+          "prompt": "Build the complete Mandarin sentence meaning “I'm studying Chinese.”.",
+          "accepted_tokens": [
+            [
+              "我",
+              "学习",
+              "汉语"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -775,19 +874,19 @@
         {
           "type": "recall",
           "word": "课",
-          "prompt": "What is the Mandarin for class?",
+          "prompt": "Type the Mandarin word for “class” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "上课",
-          "prompt": "What is the Mandarin for to go to class?",
+          "prompt": "Type the Mandarin word for “to go to class” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "下课",
-          "prompt": "What is the Mandarin for to finish class?",
+          "prompt": "Type the Mandarin word for “to finish class” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -802,8 +901,24 @@
           "natural": "Our class starts at nine."
         },
         {
-          "type": "independent_context",
-          "prompt": "Read a different timetable; recall 上班/下班 and time before action."
+          "type": "grammar_note",
+          "text": "Time goes before the action; compare starting/finishing class to starting/finishing work.",
+          "presentation": "separate teaching card; annotate Hanzi when examples are displayed"
+        },
+        {
+          "type": "context_production_draft",
+          "designer_activity": "Read a different timetable; recall 上班/下班 and time before action.",
+          "prompt": "Build the complete Mandarin sentence meaning “Our class starts at nine.”.",
+          "accepted_tokens": [
+            [
+              "我们",
+              "九",
+              "点",
+              "上课"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -890,19 +1005,19 @@
         {
           "type": "recall",
           "word": "读",
-          "prompt": "What is the Mandarin for to read?",
+          "prompt": "Type the Mandarin word for “to read” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "读书",
-          "prompt": "What is the Mandarin for to read a book?",
+          "prompt": "Type the Mandarin word for “to read a book” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "写",
-          "prompt": "What is the Mandarin for to write?",
+          "prompt": "Type the Mandarin word for “to write” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -916,8 +1031,23 @@
           "natural": "I'm reading."
         },
         {
-          "type": "independent_context",
-          "prompt": "Distinguish reading aloud/reading books and writing; type a known character or sentence."
+          "type": "grammar_note",
+          "text": "Reading and writing are distinct actions. Compare the reading character's speech component with the book character.",
+          "presentation": "separate teaching card; annotate Hanzi when examples are displayed"
+        },
+        {
+          "type": "context_production_draft",
+          "designer_activity": "Distinguish reading aloud/reading books and writing; type a known character or sentence.",
+          "prompt": "Build the complete Mandarin sentence meaning “I'm reading.”.",
+          "accepted_tokens": [
+            [
+              "我",
+              "正在",
+              "读书"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -1003,13 +1133,13 @@
         {
           "type": "recall",
           "word": "书",
-          "prompt": "What is the Mandarin for book?",
+          "prompt": "Type the Mandarin word for “book” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "书店",
-          "prompt": "What is the Mandarin for bookstore?",
+          "prompt": "Type the Mandarin word for “bookstore” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -1026,8 +1156,21 @@
           "natural": "I'd like to buy a book."
         },
         {
-          "type": "independent_context",
-          "prompt": "Ask where the bookstore is, request two books and revisit 本."
+          "type": "context_production_draft",
+          "designer_activity": "Ask where the bookstore is, request two books and revisit 本.",
+          "prompt": "Build the complete Mandarin sentence meaning “I'd like to buy a book.”.",
+          "accepted_tokens": [
+            [
+              "我",
+              "想",
+              "买",
+              "一",
+              "本",
+              "书"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -1118,19 +1261,19 @@
         {
           "type": "recall",
           "word": "星期",
-          "prompt": "What is the Mandarin for week?",
+          "prompt": "Type the Mandarin word for “week” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "星期日",
-          "prompt": "What is the Mandarin for Sunday?",
+          "prompt": "Type the Mandarin word for “Sunday” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "星期天",
-          "prompt": "What is the Mandarin for Sunday?",
+          "prompt": "Type the Mandarin word for “Sunday” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -1145,8 +1288,24 @@
           "natural": "Are you going on Sunday?"
         },
         {
-          "type": "independent_context",
-          "prompt": "Read the fictional calendar and produce either Sunday term; accept subject-first time variant."
+          "type": "grammar_note",
+          "text": "Weekday expressions can precede the subject or come after it, before the verb. Both Sunday terms are valid.",
+          "presentation": "separate teaching card; annotate Hanzi when examples are displayed"
+        },
+        {
+          "type": "context_production_draft",
+          "designer_activity": "Read the fictional calendar and produce either Sunday term; accept subject-first time variant.",
+          "prompt": "Build the complete Mandarin sentence meaning “Are you going on Sunday?”.",
+          "accepted_tokens": [
+            [
+              "星期天",
+              "你",
+              "去",
+              "吗"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -1235,19 +1394,19 @@
         {
           "type": "recall",
           "word": "玩",
-          "prompt": "What is the Mandarin for to play?",
+          "prompt": "Type the Mandarin word for “to play” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "男朋友",
-          "prompt": "What is the Mandarin for boyfriend?",
+          "prompt": "Type the Mandarin word for “boyfriend” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "女朋友",
-          "prompt": "What is the Mandarin for girlfriend?",
+          "prompt": "Type the Mandarin word for “girlfriend” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -1262,8 +1421,19 @@
           "natural": "Let's go hang out."
         },
         {
-          "type": "independent_context",
-          "prompt": "Identify fictional relationships; personal invitations and relationship answers remain ungraded."
+          "type": "context_production_draft",
+          "designer_activity": "Identify fictional relationships; personal invitations and relationship answers remain ungraded.",
+          "prompt": "Build the complete Mandarin sentence meaning “Let's go hang out.”.",
+          "accepted_tokens": [
+            [
+              "我们",
+              "去",
+              "玩",
+              "吧"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -1351,19 +1521,19 @@
         {
           "type": "recall",
           "word": "电影",
-          "prompt": "What is the Mandarin for movie; film?",
+          "prompt": "Type the Mandarin word for “movie; film” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "电影院",
-          "prompt": "What is the Mandarin for cinema; movie theater?",
+          "prompt": "Type the Mandarin word for “cinema; movie theater” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "电视",
-          "prompt": "What is the Mandarin for television; TV?",
+          "prompt": "Type the Mandarin word for “television; TV” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -1378,8 +1548,19 @@
           "natural": "I'd like to watch a film."
         },
         {
-          "type": "independent_context",
-          "prompt": "Ask where the cinema is; distinguish watching a film from television."
+          "type": "context_production_draft",
+          "designer_activity": "Ask where the cinema is; distinguish watching a film from television.",
+          "prompt": "Build the complete Mandarin sentence meaning “I'd like to watch a film.”.",
+          "accepted_tokens": [
+            [
+              "我",
+              "想",
+              "看",
+              "电影"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -1466,19 +1647,19 @@
         {
           "type": "recall",
           "word": "唱",
-          "prompt": "What is the Mandarin for to sing?",
+          "prompt": "Type the Mandarin word for “to sing” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "歌",
-          "prompt": "What is the Mandarin for song?",
+          "prompt": "Type the Mandarin word for “song” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "好听",
-          "prompt": "What is the Mandarin for pleasant to hear?",
+          "prompt": "Type the Mandarin word for “pleasant to hear” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -1492,8 +1673,23 @@
           "natural": "The song sounds nice."
         },
         {
-          "type": "independent_context",
-          "prompt": "Prefer 这首歌 after supplemental 首 is taught, or 歌很好听. Describe the performance; distinguish 好看 and 好听."
+          "type": "grammar_note",
+          "text": "Use good-to-hear for sound and good-to-look-at for appearance.",
+          "presentation": "separate teaching card; annotate Hanzi when examples are displayed"
+        },
+        {
+          "type": "context_production_draft",
+          "designer_activity": "Prefer 这首歌 after supplemental 首 is taught, or 歌很好听. Describe the performance; distinguish 好看 and 好听.",
+          "prompt": "Build the complete Mandarin sentence meaning “The song sounds nice.”.",
+          "accepted_tokens": [
+            [
+              "歌",
+              "很",
+              "好听"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -1562,8 +1758,10 @@
           "natural": "Where are we going?"
         },
         {
-          "type": "independent_context",
-          "prompt": "Ask locals where the tower is; recover missing prerequisite words in separate small errands."
+          "type": "review_activity_draft",
+          "designer_activity": "Ask locals where the tower is; recover missing prerequisite words in separate small errands.",
+          "prompt": "Where are we going?",
+          "grading": "author variable tasks before runtime; no automatic score"
         },
         {
           "type": "npc_resolution",
@@ -1635,8 +1833,10 @@
           "natural": "What time are you going?"
         },
         {
-          "type": "independent_context",
-          "prompt": "Five variable review-only prompts: time, numbers, place, person and object."
+          "type": "review_activity_draft",
+          "designer_activity": "Five variable review-only prompts: time, numbers, place, person and object.",
+          "prompt": "What time are you going?",
+          "grading": "author variable tasks before runtime; no automatic score"
         },
         {
           "type": "npc_resolution",
@@ -1709,8 +1909,10 @@
           "natural": "The cup is on the table."
         },
         {
-          "type": "independent_context",
-          "prompt": "Read and match five known messages; no automatic answer gloss during assessment."
+          "type": "review_activity_draft",
+          "designer_activity": "Read and match five known messages; no automatic answer gloss during assessment.",
+          "prompt": "The cup is on the table.",
+          "grading": "author variable tasks before runtime; no automatic score"
         },
         {
           "type": "npc_resolution",
@@ -1722,6 +1924,16 @@
           ],
           "literal": "cup · at · table · on",
           "natural": "The cup is on the table."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "唱",
+            "歌",
+            "好听"
+          ],
+          "context": "Separate review card: show the corresponding familiar object, sign or situation; ask for one Mandarin word with its English meaning, without showing the answer.",
+          "first_attempt_only": true
         }
       ],
       "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
@@ -1773,8 +1985,10 @@
           "natural": "What would you like to drink?"
         },
         {
-          "type": "independent_context",
-          "prompt": "Five spoken prompts using known food, directions, time, preferences and family; accessible replay."
+          "type": "review_activity_draft",
+          "designer_activity": "Five spoken prompts using known food, directions, time, preferences and family; accessible replay.",
+          "prompt": "What would you like to drink?",
+          "grading": "author variable tasks before runtime; no automatic score"
         },
         {
           "type": "npc_resolution",
@@ -1837,8 +2051,10 @@
           "natural": "She's writing characters."
         },
         {
-          "type": "independent_context",
-          "prompt": "Five sentence/character tasks using 的, pronouns, time placement, 看/看见 and 听/听见; no new grammar."
+          "type": "review_activity_draft",
+          "designer_activity": "Five sentence/character tasks using 的, pronouns, time placement, 看/看见 and 听/听见; no new grammar.",
+          "prompt": "She is writing characters.",
+          "grading": "author variable tasks before runtime; no automatic score"
         },
         {
           "type": "npc_resolution",
@@ -1898,8 +2114,10 @@
           "natural": "You've come."
         },
         {
-          "type": "independent_context",
-          "prompt": "Independent conversation: where the player came from, what they did, who they met, what they like and where they want to go. Accept equivalent known constructions. Reveal relationship to Tao, gold HSK 1 seal and sealed HSK 2 clue."
+          "type": "review_activity_draft",
+          "designer_activity": "Independent conversation: where the player came from, what they did, who they met, what they like and where they want to go. Accept equivalent known constructions. Reveal relationship to Tao, gold HSK 1 seal and sealed HSK 2 clue.",
+          "prompt": "Review: introduce yourself and explain your journey.",
+          "grading": "author variable tasks before runtime; no automatic score"
         },
         {
           "type": "npc_resolution",

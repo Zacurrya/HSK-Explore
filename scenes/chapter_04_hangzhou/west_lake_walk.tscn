@@ -1,0 +1,540 @@
+[gd_scene load_steps=23 format=3]
+
+[sub_resource type="RectangleShape2D" id="Rect_0"]
+size = Vector2(1088, 96)
+
+[sub_resource type="RectangleShape2D" id="Rect_1"]
+size = Vector2(64, 544)
+
+[sub_resource type="RectangleShape2D" id="Rect_2"]
+size = Vector2(960, 32)
+
+[sub_resource type="RectangleShape2D" id="Rect_3"]
+size = Vector2(64, 544)
+
+[sub_resource type="RectangleShape2D" id="Rect_4"]
+size = Vector2(96, 64)
+
+[sub_resource type="RectangleShape2D" id="Rect_5"]
+size = Vector2(96, 64)
+
+[sub_resource type="RectangleShape2D" id="Rect_6"]
+size = Vector2(768, 64)
+
+[sub_resource type="RectangleShape2D" id="Rect_7"]
+size = Vector2(960, 64)
+
+[sub_resource type="RectangleShape2D" id="Rect_8"]
+size = Vector2(160, 224)
+
+[sub_resource type="RectangleShape2D" id="Rect_9"]
+size = Vector2(160, 96)
+
+[sub_resource type="RectangleShape2D" id="Rect_10"]
+size = Vector2(256, 96)
+
+[sub_resource type="RectangleShape2D" id="Rect_11"]
+size = Vector2(224, 96)
+
+[sub_resource type="RectangleShape2D" id="Rect_12"]
+size = Vector2(160, 224)
+
+[sub_resource type="RectangleShape2D" id="Rect_13"]
+size = Vector2(224, 128)
+
+[sub_resource type="RectangleShape2D" id="Rect_14"]
+size = Vector2(128, 128)
+
+[sub_resource type="RectangleShape2D" id="Rect_15"]
+size = Vector2(288, 128)
+
+[sub_resource type="RectangleShape2D" id="Rect_16"]
+size = Vector2(960, 64)
+
+[sub_resource type="RectangleShape2D" id="Rect_17"]
+size = Vector2(736, 64)
+
+[sub_resource type="RectangleShape2D" id="Rect_18"]
+size = Vector2(96, 64)
+
+[sub_resource type="RectangleShape2D" id="Rect_19"]
+size = Vector2(128, 64)
+
+[sub_resource type="RectangleShape2D" id="Rect_20"]
+size = Vector2(960, 32)
+
+[sub_resource type="RectangleShape2D" id="Rect_21"]
+size = Vector2(1088, 96)
+
+[node name="west_lake_walk" type="Node2D"]
+texture_filter = 1
+metadata/world_width = 1088
+metadata/world_height = 736
+metadata/greybox = true
+
+[node name="Environment" type="Node2D" parent="."]
+
+
+[node name="NPCs" type="Node2D" parent="."]
+
+
+[node name="Collisions" type="Node2D" parent="."]
+
+
+[node name="Walkable" type="Node2D" parent="."]
+
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+
+[node name="Objectives" type="Node2D" parent="."]
+
+
+[node name="Exits" type="Node2D" parent="."]
+
+
+[node name="Ground" type="ColorRect" parent="Environment"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1088.0
+offset_bottom = 736.0
+mouse_filter = 2
+color = Color(0.1882, 0.2235, 0.2667, 1)
+
+[node name="Wall0" type="StaticBody2D" parent="Collisions"]
+position = Vector2(544, 48)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall0"]
+shape = SubResource("Rect_0")
+
+[node name="Wall1" type="StaticBody2D" parent="Collisions"]
+position = Vector2(32, 368)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall1"]
+shape = SubResource("Rect_1")
+
+[node name="Floor2" type="ColorRect" parent="Environment"]
+offset_left = 64.0
+offset_top = 96.0
+offset_right = 1024.0
+offset_bottom = 128.0
+mouse_filter = 2
+color = Color(0.3255, 0.3922, 0.4157, 1)
+
+[node name="Region2" type="StaticBody2D" parent="Walkable"]
+position = Vector2(544, 112)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region2"]
+shape = SubResource("Rect_2")
+
+[node name="Wall3" type="StaticBody2D" parent="Collisions"]
+position = Vector2(1056, 368)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall3"]
+shape = SubResource("Rect_3")
+
+[node name="Floor4" type="ColorRect" parent="Environment"]
+offset_left = 64.0
+offset_top = 128.0
+offset_right = 160.0
+offset_bottom = 192.0
+mouse_filter = 2
+color = Color(0.3255, 0.3922, 0.4157, 1)
+
+[node name="Region4" type="StaticBody2D" parent="Walkable"]
+position = Vector2(112, 160)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region4"]
+shape = SubResource("Rect_4")
+
+[node name="Wall5" type="StaticBody2D" parent="Collisions"]
+position = Vector2(208, 160)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall5"]
+shape = SubResource("Rect_5")
+
+[node name="Floor6" type="ColorRect" parent="Environment"]
+offset_left = 256.0
+offset_top = 128.0
+offset_right = 1024.0
+offset_bottom = 192.0
+mouse_filter = 2
+color = Color(0.3255, 0.3922, 0.4157, 1)
+
+[node name="Region6" type="StaticBody2D" parent="Walkable"]
+position = Vector2(640, 160)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region6"]
+shape = SubResource("Rect_6")
+
+[node name="Floor7" type="ColorRect" parent="Environment"]
+offset_left = 64.0
+offset_top = 192.0
+offset_right = 1024.0
+offset_bottom = 256.0
+mouse_filter = 2
+color = Color(0.3255, 0.3922, 0.4157, 1)
+
+[node name="Region7" type="StaticBody2D" parent="Walkable"]
+position = Vector2(544, 224)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region7"]
+shape = SubResource("Rect_7")
+
+[node name="Floor8" type="ColorRect" parent="Environment"]
+offset_left = 64.0
+offset_top = 256.0
+offset_right = 224.0
+offset_bottom = 480.0
+mouse_filter = 2
+color = Color(0.3255, 0.3922, 0.4157, 1)
+
+[node name="Region8" type="StaticBody2D" parent="Walkable"]
+position = Vector2(144, 368)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region8"]
+shape = SubResource("Rect_8")
+
+[node name="Wall9" type="StaticBody2D" parent="Collisions"]
+position = Vector2(304, 304)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall9"]
+shape = SubResource("Rect_9")
+
+[node name="Floor10" type="ColorRect" parent="Environment"]
+offset_left = 384.0
+offset_top = 256.0
+offset_right = 640.0
+offset_bottom = 352.0
+mouse_filter = 2
+color = Color(0.3255, 0.3922, 0.4157, 1)
+
+[node name="Region10" type="StaticBody2D" parent="Walkable"]
+position = Vector2(512, 304)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region10"]
+shape = SubResource("Rect_10")
+
+[node name="Wall11" type="StaticBody2D" parent="Collisions"]
+position = Vector2(752, 304)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall11"]
+shape = SubResource("Rect_11")
+
+[node name="Floor12" type="ColorRect" parent="Environment"]
+offset_left = 864.0
+offset_top = 256.0
+offset_right = 1024.0
+offset_bottom = 480.0
+mouse_filter = 2
+color = Color(0.3255, 0.3922, 0.4157, 1)
+
+[node name="Region12" type="StaticBody2D" parent="Walkable"]
+position = Vector2(944, 368)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region12"]
+shape = SubResource("Rect_12")
+
+[node name="Wall13" type="StaticBody2D" parent="Collisions"]
+position = Vector2(336, 416)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall13"]
+shape = SubResource("Rect_13")
+
+[node name="Floor14" type="ColorRect" parent="Environment"]
+offset_left = 448.0
+offset_top = 352.0
+offset_right = 576.0
+offset_bottom = 480.0
+mouse_filter = 2
+color = Color(0.3255, 0.3922, 0.4157, 1)
+
+[node name="Region14" type="StaticBody2D" parent="Walkable"]
+position = Vector2(512, 416)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region14"]
+shape = SubResource("Rect_14")
+
+[node name="Wall15" type="StaticBody2D" parent="Collisions"]
+position = Vector2(720, 416)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall15"]
+shape = SubResource("Rect_15")
+
+[node name="Floor16" type="ColorRect" parent="Environment"]
+offset_left = 64.0
+offset_top = 480.0
+offset_right = 1024.0
+offset_bottom = 544.0
+mouse_filter = 2
+color = Color(0.3255, 0.3922, 0.4157, 1)
+
+[node name="Region16" type="StaticBody2D" parent="Walkable"]
+position = Vector2(544, 512)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region16"]
+shape = SubResource("Rect_16")
+
+[node name="Floor17" type="ColorRect" parent="Environment"]
+offset_left = 64.0
+offset_top = 544.0
+offset_right = 800.0
+offset_bottom = 608.0
+mouse_filter = 2
+color = Color(0.3255, 0.3922, 0.4157, 1)
+
+[node name="Region17" type="StaticBody2D" parent="Walkable"]
+position = Vector2(432, 576)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region17"]
+shape = SubResource("Rect_17")
+
+[node name="Wall18" type="StaticBody2D" parent="Collisions"]
+position = Vector2(848, 576)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall18"]
+shape = SubResource("Rect_18")
+
+[node name="Floor19" type="ColorRect" parent="Environment"]
+offset_left = 896.0
+offset_top = 544.0
+offset_right = 1024.0
+offset_bottom = 608.0
+mouse_filter = 2
+color = Color(0.3255, 0.3922, 0.4157, 1)
+
+[node name="Region19" type="StaticBody2D" parent="Walkable"]
+position = Vector2(960, 576)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region19"]
+shape = SubResource("Rect_19")
+
+[node name="Floor20" type="ColorRect" parent="Environment"]
+offset_left = 64.0
+offset_top = 608.0
+offset_right = 1024.0
+offset_bottom = 640.0
+mouse_filter = 2
+color = Color(0.3255, 0.3922, 0.4157, 1)
+
+[node name="Region20" type="StaticBody2D" parent="Walkable"]
+position = Vector2(544, 624)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region20"]
+shape = SubResource("Rect_20")
+
+[node name="Wall21" type="StaticBody2D" parent="Collisions"]
+position = Vector2(544, 688)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall21"]
+shape = SubResource("Rect_21")
+
+[node name="Fixture0" type="ColorRect" parent="Environment"]
+offset_left = 160.0
+offset_top = 128.0
+offset_right = 256.0
+offset_bottom = 192.0
+mouse_filter = 2
+color = Color(0.4667, 0.5294, 0.5451, 1)
+
+[node name="Fixture1" type="ColorRect" parent="Environment"]
+offset_left = 800.0
+offset_top = 544.0
+offset_right = 896.0
+offset_bottom = 608.0
+mouse_filter = 2
+color = Color(0.4667, 0.5294, 0.5451, 1)
+
+[node name="LocationLabel" type="Label" parent="Environment"]
+offset_left = 16.0
+offset_top = 8.0
+theme_override_colors/font_color = Color(1.0000, 1.0000, 1.0000, 1)
+theme_override_font_sizes/font_size = 12
+text = "West Lake promenade  |  GREYBOX"
+mouse_filter = 2
+
+[node name="Arrival" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(560, 592)
+
+[node name="Previous" type="Marker2D" parent="Exits"]
+position = Vector2(112, 592)
+metadata/destination = "hangzhou_guesthouse"
+
+[node name="PreviousSign" type="Label" parent="Environment"]
+offset_left = 72.0
+offset_top = 600.0
+theme_override_colors/font_color = Color(1.0000, 1.0000, 1.0000, 1)
+theme_override_font_sizes/font_size = 12
+text = "Previous"
+mouse_filter = 2
+
+[node name="Next" type="Marker2D" parent="Exits"]
+position = Vector2(976, 144)
+metadata/destination = "longjing_tea_village"
+
+[node name="NextSign" type="Label" parent="Environment"]
+offset_left = 936.0
+offset_top = 152.0
+theme_override_colors/font_color = Color(1.0000, 1.0000, 1.0000, 1)
+theme_override_font_sizes/font_size = 12
+text = "Next"
+mouse_filter = 2
+
+[node name="dog_walker" type="Node2D" parent="NPCs"]
+position = Vector2(112, 176)
+metadata/dialogue_id = "hangzhou.story.dog_walker.20"
+metadata/dialogue_ids = PackedStringArray("hangzhou.story.dog_walker.20")
+metadata/locations = PackedStringArray("West Lake path")
+
+[node name="Body" type="Polygon2D" parent="NPCs/dog_walker"]
+polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
+color = Color(0.8392, 0.6392, 0.4235, 1)
+
+[node name="Head" type="Polygon2D" parent="NPCs/dog_walker"]
+polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
+color = Color(0.9137, 0.8000, 0.6667, 1)
+
+[node name="Name" type="Label" parent="NPCs/dog_walker"]
+offset_left = -45.0
+offset_top = -62.0
+theme_override_font_sizes/font_size = 11
+text = "Dog Walker"
+mouse_filter = 2
+
+[node name="dog_walker" type="Marker2D" parent="Objectives"]
+position = Vector2(112, 200)
+metadata/dialogue_id = "hangzhou.story.dog_walker.20"
+
+[node name="lake_photographer" type="Node2D" parent="NPCs"]
+position = Vector2(912, 176)
+metadata/dialogue_id = "hangzhou.story.lake_photographer.21"
+metadata/dialogue_ids = PackedStringArray("hangzhou.story.lake_photographer.21")
+metadata/locations = PackedStringArray("West Lake viewpoint")
+
+[node name="Body" type="Polygon2D" parent="NPCs/lake_photographer"]
+polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
+color = Color(0.8392, 0.6392, 0.4235, 1)
+
+[node name="Head" type="Polygon2D" parent="NPCs/lake_photographer"]
+polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
+color = Color(0.9137, 0.8000, 0.6667, 1)
+
+[node name="Name" type="Label" parent="NPCs/lake_photographer"]
+offset_left = -45.0
+offset_top = -62.0
+theme_override_font_sizes/font_size = 11
+text = "Lake Photographer"
+mouse_filter = 2
+
+[node name="lake_photographer" type="Marker2D" parent="Objectives"]
+position = Vector2(912, 200)
+metadata/dialogue_id = "hangzhou.story.lake_photographer.21"
+
+[node name="boat_visitor" type="Node2D" parent="NPCs"]
+position = Vector2(176, 560)
+metadata/dialogue_id = "hangzhou.story.boat_visitor.22"
+metadata/dialogue_ids = PackedStringArray("hangzhou.story.boat_visitor.22")
+metadata/locations = PackedStringArray("West Lake viewpoint")
+
+[node name="Body" type="Polygon2D" parent="NPCs/boat_visitor"]
+polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
+color = Color(0.8392, 0.6392, 0.4235, 1)
+
+[node name="Head" type="Polygon2D" parent="NPCs/boat_visitor"]
+polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
+color = Color(0.9137, 0.8000, 0.6667, 1)
+
+[node name="Name" type="Label" parent="NPCs/boat_visitor"]
+offset_left = -45.0
+offset_top = -62.0
+theme_override_font_sizes/font_size = 11
+text = "Boat Visitor"
+mouse_filter = 2
+
+[node name="boat_visitor" type="Marker2D" parent="Objectives"]
+position = Vector2(176, 584)
+metadata/dialogue_id = "hangzhou.story.boat_visitor.22"
+
+[node name="Zone0" type="Label" parent="Environment"]
+offset_left = 72.0
+offset_top = 100.0
+theme_override_colors/font_color = Color(0.7882, 0.8157, 0.8235, 1)
+theme_override_font_sizes/font_size = 12
+text = "Upper terrace"
+mouse_filter = 2
+
+[node name="Zone1" type="Label" parent="Environment"]
+offset_left = 72.0
+offset_top = 484.0
+theme_override_colors/font_color = Color(0.7882, 0.8157, 0.8235, 1)
+theme_override_font_sizes/font_size = 12
+text = "Lower promenade"
+mouse_filter = 2
+
+[node name="Zone2" type="Label" parent="Environment"]
+offset_left = 72.0
+offset_top = 196.0
+theme_override_colors/font_color = Color(0.7882, 0.8157, 0.8235, 1)
+theme_override_font_sizes/font_size = 12
+text = "West path"
+mouse_filter = 2
+
+[node name="Zone3" type="Label" parent="Environment"]
+offset_left = 872.0
+offset_top = 196.0
+theme_override_colors/font_color = Color(0.7882, 0.8157, 0.8235, 1)
+theme_override_font_sizes/font_size = 12
+text = "East path"
+mouse_filter = 2
+
+[node name="Zone4" type="Label" parent="Environment"]
+offset_left = 392.0
+offset_top = 228.0
+theme_override_colors/font_color = Color(0.7882, 0.8157, 0.8235, 1)
+theme_override_font_sizes/font_size = 12
+text = "Viewpoint"
+mouse_filter = 2

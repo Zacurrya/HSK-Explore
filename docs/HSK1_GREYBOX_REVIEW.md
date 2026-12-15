@@ -1,0 +1,52 @@
+# Seven-chapter HSK 1 greybox pass
+
+Chapters 1–3 retain their existing native scenes and art; their live lesson arrays were revised rather than replaced. Chapters 4–7 are asset-free native scene drafts (not connected to the story runtime). All 90 authored draft encounters are mapped to scene NPCs, with repeated actors consolidated per scene and every dialogue ID retained. Rail arrival placeholders are ambient and ungraded. No real-world interior or mountain route is represented; these are fictional floor plans. Existing art is not referenced by the new scenes.
+
+Open the saved .tscn files in the Godot Local editor. Each scene contains native editable floor geometry, collision and walkable regions, spawn and exit markers, and placeholder NPCs. Exit markers are planning links, not functional transitions; the shared host resolves the new keys but the existing route has not been changed. Floors 1–5 of the tower are separate transition scenes. Contiguous rooms, paths, courtyards and corridors remain in the same scene. The draft layouts use different topology families with two-axis circulation, central obstacles and alternative routes; rooms are intentionally untextured. The editor generator tools/generate_hsk1_greyboxes.gd restores missing scenes only. Recipe coordinates are not loaded at runtime.
+
+## Curriculum audit
+
+- Arrival: early component recognition (country, person, mouth), question-word recall before full question, independent possession phrase. Existing first boss is already restricted to rehearsed one-clause patterns. Clarify the single-word water prompt.
+- Shanghai: the dream already teaches optional de with close relations; add independent waiting/location construction. Garden and Bund already teach descriptive/associative de, time placement and ongoing actions; add transfer recalls. Model the ticket classifier phrase before the longer ticket construction.
+- Suzhou: written he/she component contrast and a separate pronoun sentence; explicit plural suffix teaching and look/see contrast; add a complete restaurant sentence after fill-in practice. Clarify single-word blank prompts in the finale. The current live finale still names Hong Kong; changing it safely requires cinematic, stamp-book, clue and travel-state migration, so the drafted Beijing/Hangzhou route is not linked prematurely.
+- Chapters 4–7: reviewed all 90 encounters. Their target groups contain 0–3 entries; however new target count must be calculated against WordBook. Original independent-context prompts were design activities, not reliably gradeable, sometimes containing the answer. Keep these as designer_activity, add explicitly scoped production drafts and accepted token arrays when possible, and retain the variable boss activities as ungraded design until their fixtures and validators exist. Added focused character/grammar notes and early cross-chapter delayed review pools. Some production drafts rehearse the model rather than transfer to a new context; these need fixture-driven variants. Do not claim all 300 words have runtime exposure or recall. The existing 85-word recovery ledger is still required. Validate every token and compound, alternative word order, and every meaning before runtime registration. Model/recall cards must remain separate; unknown compounds must be taught before they appear in a graded sentence. Never display designer_activity or English clue solutions to the learner.
+
+## Native location index
+
+| Chapter | Scene | NPC placeholders | Draft encounter IDs |
+|---|---|---:|---:|
+| 4 | hangzhou_station | 3 | 3 |
+| 4 | hangzhou_guesthouse_lane | 1 | 1 |
+| 4 | hangzhou_guesthouse | 10 | 15 |
+| 4 | west_lake_walk | 3 | 3 |
+| 4 | longjing_tea_village | 5 | 6 |
+| 4 | longjing_tea_shop | 6 | 8 |
+| 5 | huangshan_rail_arrival | 1 | 0 |
+| 5 | huangshan_lodge | 6 | 7 |
+| 5 | huangshan_trailhead | 4 | 4 |
+| 5 | huangshan_shelter | 5 | 7 |
+| 5 | huangshan_clinic | 1 | 1 |
+| 5 | huangshan_summit | 1 | 1 |
+| 6 | jingdezhen_station | 1 | 0 |
+| 6 | ceramics_district | 3 | 3 |
+| 6 | porcelain_workshop | 5 | 5 |
+| 6 | porcelain_showroom | 2 | 2 |
+| 6 | jingdezhen_lunch_shop | 3 | 3 |
+| 6 | kiln_courtyard | 2 | 2 |
+| 7 | wuhan_station | 1 | 0 |
+| 7 | wuhan_campus | 4 | 4 |
+| 7 | campus_cafe | 1 | 2 |
+| 7 | campus_classroom | 1 | 2 |
+| 7 | wuhan_library | 1 | 1 |
+| 7 | wuhan_lakeside | 2 | 3 |
+| 7 | campus_cinema | 1 | 1 |
+| 7 | yellow_crane_approach | 1 | 1 |
+| 7 | yellow_crane_floor_01 | 1 | 1 |
+| 7 | yellow_crane_floor_02 | 1 | 1 |
+| 7 | yellow_crane_floor_03 | 1 | 1 |
+| 7 | yellow_crane_floor_04 | 1 | 1 |
+| 7 | yellow_crane_floor_05 | 1 | 1 |
+
+## Verification
+
+Generator-time flood fill checked the connected walkable cells of every new scene; each actor and exit was assigned a distinct clear interior tile. Native Godot import, editor visual inspection, actual collision/player movement, transitions, dialogue adapter, voice/audio, and runtime tests have not been executed. Current chapter 1–3 save keys and scene geometry are unchanged. Run native_locations and chapter regressions before merging into a release. No new asset dependencies or runtime drawing code are introduced.

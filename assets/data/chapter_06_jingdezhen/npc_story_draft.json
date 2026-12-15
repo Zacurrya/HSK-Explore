@@ -1,5 +1,5 @@
 {
-  "status": "authored_dialogue_only_not_playable",
+  "status": "authored_dialogue_and_native_greybox_draft_not_runtime_wired",
   "chapter": 6,
   "title": "The Porcelain Letter",
   "city": "Jingdezhen, Jiangxi",
@@ -75,19 +75,19 @@
         {
           "type": "recall",
           "word": "工作",
-          "prompt": "What is the Mandarin for work?",
+          "prompt": "Type the Mandarin word for “work” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "公司",
-          "prompt": "What is the Mandarin for company; firm; corporation?",
+          "prompt": "Type the Mandarin word for “company; firm; corporation” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "上班",
-          "prompt": "What is the Mandarin for to go to work?",
+          "prompt": "Type the Mandarin word for “to go to work” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -102,8 +102,24 @@
           "natural": "I work here."
         },
         {
-          "type": "independent_context",
-          "prompt": "Ask when the manager starts work; identify the company sign."
+          "type": "grammar_note",
+          "text": "Compare work and its first character; the compound has its own meaning. Place before action.",
+          "presentation": "separate teaching card; annotate Hanzi when examples are displayed"
+        },
+        {
+          "type": "context_production_draft",
+          "designer_activity": "Ask when the manager starts work; identify the company sign.",
+          "prompt": "Build the complete Mandarin sentence meaning “I work here.”.",
+          "accepted_tokens": [
+            [
+              "我",
+              "在",
+              "这里",
+              "工作"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -115,6 +131,16 @@
           ],
           "literal": "I · at · here · work",
           "natural": "I work here."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "天气",
+            "可以",
+            "前"
+          ],
+          "context": "Separate review card: show the corresponding familiar object, sign or situation; ask for one Mandarin word with its English meaning, without showing the answer.",
+          "first_attempt_only": true
         }
       ],
       "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
@@ -182,19 +208,19 @@
         {
           "type": "recall",
           "word": "下班",
-          "prompt": "What is the Mandarin for to finish work; to get off work?",
+          "prompt": "Type the Mandarin word for “to finish work; to get off work” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "忙",
-          "prompt": "What is the Mandarin for busy?",
+          "prompt": "Type the Mandarin word for “busy” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "事",
-          "prompt": "What is the Mandarin for thing?",
+          "prompt": "Type the Mandarin word for “thing” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -209,8 +235,19 @@
           "natural": "I finish work at five."
         },
         {
-          "type": "independent_context",
-          "prompt": "Build an alternative schedule; contrast 上班/下班 and ask if a person is busy."
+          "type": "context_production_draft",
+          "designer_activity": "Build an alternative schedule; contrast 上班/下班 and ask if a person is busy.",
+          "prompt": "Build the complete Mandarin sentence meaning “I finish work at five.”.",
+          "accepted_tokens": [
+            [
+              "我",
+              "五",
+              "点",
+              "下班"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -222,6 +259,14 @@
           ],
           "literal": "I · five · hour · finish work",
           "natural": "I finish work at five."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "可以"
+          ],
+          "context": "Separate review card: show the corresponding familiar object, sign or situation; ask for one Mandarin word with its English meaning, without showing the answer.",
+          "first_attempt_only": true
         }
       ],
       "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
@@ -289,19 +334,19 @@
         {
           "type": "recall",
           "word": "开",
-          "prompt": "What is the Mandarin for to open (transitive or intransitive)?",
+          "prompt": "Type the Mandarin word for “to open (transitive or intransitive)” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "桌子",
-          "prompt": "What is the Mandarin for table?",
+          "prompt": "Type the Mandarin word for “table” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "椅子",
-          "prompt": "What is the Mandarin for chair?",
+          "prompt": "Type the Mandarin word for “chair” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -316,8 +361,24 @@
           "natural": "The cup is on the table."
         },
         {
-          "type": "independent_context",
-          "prompt": "Find a chair and open a labelled door; notice 木 in 桌 and 椅."
+          "type": "grammar_note",
+          "text": "The wood component occurs in table and chair. One character component can suggest a category without giving the full meaning.",
+          "presentation": "separate teaching card; annotate Hanzi when examples are displayed"
+        },
+        {
+          "type": "context_production_draft",
+          "designer_activity": "Find a chair and open a labelled door; notice 木 in 桌 and 椅.",
+          "prompt": "Build the complete Mandarin sentence meaning “The cup is on the table.”.",
+          "accepted_tokens": [
+            [
+              "杯子",
+              "在",
+              "桌子",
+              "上"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -406,19 +467,19 @@
         {
           "type": "recall",
           "word": "电脑",
-          "prompt": "What is the Mandarin for computer?",
+          "prompt": "Type the Mandarin word for “computer” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "电话",
-          "prompt": "What is the Mandarin for telephone?",
+          "prompt": "Type the Mandarin word for “telephone” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "手机",
-          "prompt": "What is the Mandarin for cell phone; mobile phone?",
+          "prompt": "Type the Mandarin word for “cell phone; mobile phone” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -433,8 +494,24 @@
           "natural": "The phone is on the table."
         },
         {
-          "type": "independent_context",
-          "prompt": "Locate the telephone and computer; compare 电 in 电话、电脑."
+          "type": "grammar_note",
+          "text": "Electricity is shared by telephone and computer. Compare the other characters to distinguish the words.",
+          "presentation": "separate teaching card; annotate Hanzi when examples are displayed"
+        },
+        {
+          "type": "context_production_draft",
+          "designer_activity": "Locate the telephone and computer; compare 电 in 电话、电脑.",
+          "prompt": "Build the complete Mandarin sentence meaning “The phone is on the table.”.",
+          "accepted_tokens": [
+            [
+              "手机",
+              "在",
+              "桌子",
+              "上"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -527,19 +604,19 @@
         {
           "type": "recall",
           "word": "非常",
-          "prompt": "What is the Mandarin for very; really?",
+          "prompt": "Type the Mandarin word for “very; really” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "些",
-          "prompt": "What is the Mandarin for classifier indicating a small amount or small number greater than 1: some, a few, several?",
+          "prompt": "Type the Mandarin word for “classifier indicating a small amount or small number greater than 1: some, a few, several” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "只",
-          "prompt": "What is the Mandarin for only; merely; just?",
+          "prompt": "Type the Mandarin word for “only; merely; just” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -556,8 +633,21 @@
           "natural": "I only want one cup."
         },
         {
-          "type": "independent_context",
-          "prompt": "Use 只 as 'only', not the animal classifier; identify 一些 and describe a very beautiful cup."
+          "type": "context_production_draft",
+          "designer_activity": "Use 只 as 'only', not the animal classifier; identify 一些 and describe a very beautiful cup.",
+          "prompt": "Build the complete Mandarin sentence meaning “I only want one cup.”.",
+          "accepted_tokens": [
+            [
+              "我",
+              "只",
+              "要",
+              "一",
+              "个",
+              "杯子"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -646,13 +736,13 @@
         {
           "type": "recall",
           "word": "口",
-          "prompt": "What is the Mandarin for a mouthful, a bite?",
+          "prompt": "Type the Mandarin word for “a mouthful, a bite” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "本",
-          "prompt": "What is the Mandarin for classifier for books, magazines and files?",
+          "prompt": "Type the Mandarin word for “classifier for books, magazines and files” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -669,8 +759,26 @@
           "natural": "There are three people in my family."
         },
         {
-          "type": "independent_context",
-          "prompt": "Ask for a book after 书 is introduced; for now read the 本 classifier on a sample label and count a fictional family."
+          "type": "grammar_note",
+          "text": "Use the mouth classifier for people in a household; the book classifier is used for bound volumes. Do not require an unknown book noun yet.",
+          "presentation": "separate teaching card; annotate Hanzi when examples are displayed"
+        },
+        {
+          "type": "context_production_draft",
+          "designer_activity": "Ask for a book after 书 is introduced; for now read the 本 classifier on a sample label and count a fictional family.",
+          "prompt": "Build the complete Mandarin sentence meaning “There are three people in my family.”.",
+          "accepted_tokens": [
+            [
+              "我",
+              "家",
+              "有",
+              "三",
+              "口",
+              "人"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -761,19 +869,19 @@
         {
           "type": "recall",
           "word": "菜",
-          "prompt": "What is the Mandarin for vegetable; greens?",
+          "prompt": "Type the Mandarin word for “vegetable; greens” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "饭",
-          "prompt": "What is the Mandarin for meal?",
+          "prompt": "Type the Mandarin word for “meal” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "米饭",
-          "prompt": "What is the Mandarin for (cooked) rice?",
+          "prompt": "Type the Mandarin word for “(cooked) rice” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -788,8 +896,19 @@
           "natural": "I'd like to eat rice."
         },
         {
-          "type": "independent_context",
-          "prompt": "Choose between rice and dishes; recall food from Shanghai."
+          "type": "context_production_draft",
+          "designer_activity": "Choose between rice and dishes; recall food from Shanghai.",
+          "prompt": "Build the complete Mandarin sentence meaning “I'd like to eat rice.”.",
+          "accepted_tokens": [
+            [
+              "我",
+              "想",
+              "吃",
+              "米饭"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -876,19 +995,19 @@
         {
           "type": "recall",
           "word": "饺子",
-          "prompt": "What is the Mandarin for dumpling?",
+          "prompt": "Type the Mandarin word for “dumpling” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "面条儿",
-          "prompt": "What is the Mandarin for noodles?",
+          "prompt": "Type the Mandarin word for “noodles” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "好吃",
-          "prompt": "What is the Mandarin for tasty; delicious?",
+          "prompt": "Type the Mandarin word for “tasty; delicious” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -902,8 +1021,18 @@
           "natural": "The dumplings are delicious."
         },
         {
-          "type": "independent_context",
-          "prompt": "Order noodles; connect 面条 and 面条儿 without claiming they are different foods."
+          "type": "context_production_draft",
+          "designer_activity": "Order noodles; connect 面条 and 面条儿 without claiming they are different foods.",
+          "prompt": "Build the complete Mandarin sentence meaning “The dumplings are delicious.”.",
+          "accepted_tokens": [
+            [
+              "饺子",
+              "很",
+              "好吃"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -976,7 +1105,7 @@
         {
           "type": "recall",
           "word": "做饭",
-          "prompt": "What is the Mandarin for to prepare a meal?",
+          "prompt": "Type the Mandarin word for “to prepare a meal” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -990,8 +1119,23 @@
           "natural": "I'm cooking right now."
         },
         {
-          "type": "independent_context",
-          "prompt": "Describe another cook, placing time before 正在 when supplied."
+          "type": "grammar_note",
+          "text": "Cooking is a verb-object expression. Put time before the progressive marker and the marker before the action.",
+          "presentation": "separate teaching card; annotate Hanzi when examples are displayed"
+        },
+        {
+          "type": "context_production_draft",
+          "designer_activity": "Describe another cook, placing time before 正在 when supplied.",
+          "prompt": "Build the complete Mandarin sentence meaning “I'm cooking right now.”.",
+          "accepted_tokens": [
+            [
+              "我",
+              "正在",
+              "做饭"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -1079,19 +1223,19 @@
         {
           "type": "recall",
           "word": "到",
-          "prompt": "What is the Mandarin for to arrive, to reach?",
+          "prompt": "Type the Mandarin word for “to arrive, to reach” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "来",
-          "prompt": "What is the Mandarin for to come?",
+          "prompt": "Type the Mandarin word for “to come” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "回",
-          "prompt": "What is the Mandarin for to return?",
+          "prompt": "Type the Mandarin word for “to return” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -1106,8 +1250,24 @@
           "natural": "What time will you arrive?"
         },
         {
-          "type": "independent_context",
-          "prompt": "Demonstrate 来/去/回 with movement arrows; give arrival time and return destination."
+          "type": "grammar_note",
+          "text": "Come is motion towards the reference point, go away from it, return to a previous place; arrive names the destination or arrival time.",
+          "presentation": "separate teaching card; annotate Hanzi when examples are displayed"
+        },
+        {
+          "type": "context_production_draft",
+          "designer_activity": "Demonstrate 来/去/回 with movement arrows; give arrival time and return destination.",
+          "prompt": "Build the complete Mandarin sentence meaning “What time will you arrive?”.",
+          "accepted_tokens": [
+            [
+              "你",
+              "几",
+              "点",
+              "到"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -1190,13 +1350,13 @@
         {
           "type": "recall",
           "word": "打电话",
-          "prompt": "What is the Mandarin for to make a telephone call?",
+          "prompt": "Type the Mandarin word for “to make a telephone call” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "喂",
-          "prompt": "What is the Mandarin for to feed?",
+          "prompt": "Type the Mandarin word for “to feed” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -1211,8 +1371,24 @@
           "natural": "Hello, where are you?"
         },
         {
-          "type": "independent_context",
-          "prompt": "Call the customer and tell them where you are; recall the hotel's landline encounter."
+          "type": "grammar_note",
+          "text": "Compare the speech component in characters related to speech; phone is a compound, not the literal sum of every meaning.",
+          "presentation": "separate teaching card; annotate Hanzi when examples are displayed"
+        },
+        {
+          "type": "context_production_draft",
+          "designer_activity": "Call the customer and tell them where you are; recall the hotel's landline encounter.",
+          "prompt": "Build the complete Mandarin sentence meaning “Hello, where are you?”.",
+          "accepted_tokens": [
+            [
+              "喂",
+              "你",
+              "在",
+              "哪儿"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -1297,19 +1473,19 @@
         {
           "type": "recall",
           "word": "开车",
-          "prompt": "What is the Mandarin for to drive a car (or train etc)?",
+          "prompt": "Type the Mandarin word for “to drive a car (or train etc)” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "先生",
-          "prompt": "What is the Mandarin for gentleman; sir; mister (Mr.)?",
+          "prompt": "Type the Mandarin word for “gentleman; sir; mister (Mr.)” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "女士",
-          "prompt": "What is the Mandarin for madam?",
+          "prompt": "Type the Mandarin word for “madam” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -1323,8 +1499,18 @@
           "natural": "The gentleman is driving."
         },
         {
-          "type": "independent_context",
-          "prompt": "Address a fictional customer politely; identify who is driving."
+          "type": "context_production_draft",
+          "designer_activity": "Address a fictional customer politely; identify who is driving.",
+          "prompt": "Build the complete Mandarin sentence meaning “The gentleman is driving.”.",
+          "accepted_tokens": [
+            [
+              "先生",
+              "正在",
+              "开车"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -1398,7 +1584,7 @@
         {
           "type": "recall",
           "word": "怎么样",
-          "prompt": "What is the Mandarin for how??",
+          "prompt": "Type the Mandarin word for “how?” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -1412,8 +1598,18 @@
           "natural": "How is this cup?"
         },
         {
-          "type": "independent_context",
-          "prompt": "Give an ungraded opinion using 漂亮 or 好看; confirm the right quantity and price."
+          "type": "context_production_draft",
+          "designer_activity": "Give an ungraded opinion using 漂亮 or 好看; confirm the right quantity and price.",
+          "prompt": "Build the complete Mandarin sentence meaning “How is this cup?”.",
+          "accepted_tokens": [
+            [
+              "这个",
+              "杯子",
+              "怎么样"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -1490,7 +1686,7 @@
         {
           "type": "recall",
           "word": "老师",
-          "prompt": "What is the Mandarin for teacher?",
+          "prompt": "Type the Mandarin word for “teacher” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -1506,8 +1702,20 @@
           "natural": "She is my teacher."
         },
         {
-          "type": "independent_context",
-          "prompt": "Identify the teacher from another photo; recall 家人 and 谁. Preview 武汉 on a map without marking the boss."
+          "type": "context_production_draft",
+          "designer_activity": "Identify the teacher from another photo; recall 家人 and 谁. Preview 武汉 on a map without marking the boss.",
+          "prompt": "Build the complete Mandarin sentence meaning “She is my teacher.”.",
+          "accepted_tokens": [
+            [
+              "她",
+              "是",
+              "我",
+              "的",
+              "老师"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -1584,8 +1792,10 @@
           "natural": "Can you make cups?"
         },
         {
-          "type": "independent_context",
-          "prompt": "Three variable customer jobs: quantity/description, invoice and correct delivery. Award Jiangxi seal and clue 4. Optional Tao photograph."
+          "type": "review_activity_draft",
+          "designer_activity": "Three variable customer jobs: quantity/description, invoice and correct delivery. Award Jiangxi seal and clue 4. Optional Tao photograph.",
+          "prompt": "Review: confirm an order and delivery location.",
+          "grading": "author variable tasks before runtime; no automatic score"
         },
         {
           "type": "npc_resolution",

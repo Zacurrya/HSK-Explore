@@ -1,5 +1,5 @@
 {
-  "status": "authored_dialogue_only_not_playable",
+  "status": "authored_dialogue_and_native_greybox_draft_not_runtime_wired",
   "chapter": 4,
   "title": "A Journey of Your Own",
   "city": "Hangzhou, Zhejiang",
@@ -79,19 +79,19 @@
         {
           "type": "recall",
           "word": "找",
-          "prompt": "What is the Mandarin for to look for?",
+          "prompt": "Type the Mandarin word for “to look for” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "知道",
-          "prompt": "What is the Mandarin for to know; to become aware of?",
+          "prompt": "Type the Mandarin word for “to know; to become aware of” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "那",
-          "prompt": "What is the Mandarin for that, those?",
+          "prompt": "Type the Mandarin word for “that, those” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -108,8 +108,26 @@
           "natural": "I don't know that person."
         },
         {
-          "type": "independent_context",
-          "prompt": "Ask the clerk if they know Tao: 你知道林涛吗？"
+          "type": "grammar_note",
+          "text": "A question word takes the place of the missing answer; a yes/no question adds ma at the end. Review demonstrative + classifier + noun.",
+          "presentation": "separate teaching card; annotate Hanzi when examples are displayed"
+        },
+        {
+          "type": "context_production_draft",
+          "designer_activity": "Ask the clerk if they know Tao",
+          "prompt": "Build the complete Mandarin sentence meaning “Do you know that person?”.",
+          "accepted_tokens": [
+            [
+              "你",
+              "知道",
+              "那",
+              "个",
+              "人",
+              "吗"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -123,6 +141,16 @@
           ],
           "literal": "I · not · know · that · classifier · person",
           "natural": "I don't know that person."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "票",
+            "包",
+            "水"
+          ],
+          "context": "Separate review card: show the corresponding familiar object, sign or situation; ask for one Mandarin word with its English meaning, without showing the answer.",
+          "first_attempt_only": true
         }
       ],
       "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
@@ -188,19 +216,19 @@
         {
           "type": "recall",
           "word": "那边",
-          "prompt": "What is the Mandarin for over there?",
+          "prompt": "Type the Mandarin word for “over there” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "那里",
-          "prompt": "What is the Mandarin for there; that place?",
+          "prompt": "Type the Mandarin word for “there; that place” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "这里",
-          "prompt": "What is the Mandarin for here?",
+          "prompt": "Type the Mandarin word for “here” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -214,8 +242,18 @@
           "natural": "The vehicle is over there."
         },
         {
-          "type": "independent_context",
-          "prompt": "Point out a taxi over there; describe where you are now."
+          "type": "context_production_draft",
+          "designer_activity": "Point out a taxi over there; describe where you are now.",
+          "prompt": "Build the complete Mandarin sentence meaning “The vehicle is over there.”.",
+          "accepted_tokens": [
+            [
+              "车",
+              "在",
+              "那边"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -226,6 +264,14 @@
           ],
           "literal": "vehicle · at · over there",
           "natural": "The vehicle is over there."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "包"
+          ],
+          "context": "Separate review card: show the corresponding familiar object, sign or situation; ask for one Mandarin word with its English meaning, without showing the answer.",
+          "first_attempt_only": true
         }
       ],
       "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
@@ -293,19 +339,19 @@
         {
           "type": "recall",
           "word": "这儿",
-          "prompt": "What is the Mandarin for here?",
+          "prompt": "Type the Mandarin word for “here” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "这边",
-          "prompt": "What is the Mandarin for this side?",
+          "prompt": "Type the Mandarin word for “this side” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "哪个",
-          "prompt": "What is the Mandarin for which?",
+          "prompt": "Type the Mandarin word for “which” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -320,8 +366,19 @@
           "natural": "Where do you want to go?"
         },
         {
-          "type": "independent_context",
-          "prompt": "Ask which exit the traveller needs, then point to this side."
+          "type": "context_production_draft",
+          "designer_activity": "Ask which exit the traveller needs, then point to this side.",
+          "prompt": "Build the complete Mandarin sentence meaning “Where do you want to go?”.",
+          "accepted_tokens": [
+            [
+              "你",
+              "要",
+              "去",
+              "哪儿"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -410,19 +467,19 @@
         {
           "type": "recall",
           "word": "哪里",
-          "prompt": "What is the Mandarin for where??",
+          "prompt": "Type the Mandarin word for “where?” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "谁",
-          "prompt": "What is the Mandarin for who?",
+          "prompt": "Type the Mandarin word for “who” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "怎么",
-          "prompt": "What is the Mandarin for how??",
+          "prompt": "Type the Mandarin word for “how?” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -437,8 +494,24 @@
           "natural": "Who are you looking for?"
         },
         {
-          "type": "independent_context",
-          "prompt": "Ask where the tea seller is; ask how to get there. Teach 怎么去 as a phrase before production."
+          "type": "grammar_note",
+          "text": "For who/where/how questions, keep the question word where the missing information belongs. Demonstrate a single question before combining clauses.",
+          "presentation": "separate teaching card; annotate Hanzi when examples are displayed"
+        },
+        {
+          "type": "context_production_draft",
+          "designer_activity": "Ask where the tea seller is; ask how to get there. Teach 怎么去 as a phrase before production.",
+          "prompt": "Build the complete Mandarin sentence meaning “Who are you looking for?”.",
+          "accepted_tokens": [
+            [
+              "你",
+              "想",
+              "找",
+              "谁"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -529,19 +602,19 @@
         {
           "type": "recall",
           "word": "住",
-          "prompt": "What is the Mandarin for to live, to stay?",
+          "prompt": "Type the Mandarin word for “to live, to stay” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "房间",
-          "prompt": "What is the Mandarin for room?",
+          "prompt": "Type the Mandarin word for “room” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "天",
-          "prompt": "What is the Mandarin for day?",
+          "prompt": "Type the Mandarin word for “day” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -557,8 +630,20 @@
           "natural": "How many days would you like to stay?"
         },
         {
-          "type": "independent_context",
-          "prompt": "Tell her you will stay two days; personal choice is ungraded."
+          "type": "context_production_draft",
+          "designer_activity": "Tell her you will stay two days; personal choice is ungraded.",
+          "prompt": "Build the complete Mandarin sentence meaning “I would like to stay two days.”.",
+          "accepted_tokens": [
+            [
+              "我",
+              "想",
+              "住",
+              "两",
+              "天"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -652,19 +737,19 @@
         {
           "type": "recall",
           "word": "时间",
-          "prompt": "What is the Mandarin for (concept of) time?",
+          "prompt": "Type the Mandarin word for “(concept of) time” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "号",
-          "prompt": "What is the Mandarin for ordinal number?",
+          "prompt": "Type the Mandarin word for “ordinal number” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "今天",
-          "prompt": "What is the Mandarin for today?",
+          "prompt": "Type the Mandarin word for “today” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -681,8 +766,23 @@
           "natural": "Today you're staying in room three."
         },
         {
-          "type": "independent_context",
-          "prompt": "Read the room number on a different key; use 今天 before the action."
+          "type": "grammar_note",
+          "text": "Time normally comes before the action, either before or after the subject. A room number is a label, not a quantity.",
+          "presentation": "separate teaching card; annotate Hanzi when examples are displayed"
+        },
+        {
+          "type": "context_production_draft",
+          "designer_activity": "Read the room number on a different key; use 今天 before the action.",
+          "prompt": "Type the Mandarin word or phrase meaning “Room number three.”.",
+          "accepted_tokens": [
+            [
+              "三",
+              "号",
+              "房间"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -773,19 +873,19 @@
         {
           "type": "recall",
           "word": "明天",
-          "prompt": "What is the Mandarin for tomorrow?",
+          "prompt": "Type the Mandarin word for “tomorrow” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "昨天",
-          "prompt": "What is the Mandarin for yesterday?",
+          "prompt": "Type the Mandarin word for “yesterday” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "日",
-          "prompt": "What is the Mandarin for sun?",
+          "prompt": "Type the Mandarin word for “sun” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -800,8 +900,19 @@
           "natural": "Are you going tomorrow?"
         },
         {
-          "type": "independent_context",
-          "prompt": "Match yesterday/today/tomorrow to three calendar cards and read a date."
+          "type": "context_production_draft",
+          "designer_activity": "Match yesterday/today/tomorrow to three calendar cards and read a date.",
+          "prompt": "Build the complete Mandarin sentence meaning “Are you going tomorrow?”.",
+          "accepted_tokens": [
+            [
+              "你",
+              "明天",
+              "去",
+              "吗"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -884,19 +995,19 @@
         {
           "type": "recall",
           "word": "月",
-          "prompt": "What is the Mandarin for month?",
+          "prompt": "Type the Mandarin word for “month” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "年",
-          "prompt": "What is the Mandarin for year?",
+          "prompt": "Type the Mandarin word for “year” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "今年",
-          "prompt": "What is the Mandarin for this year?",
+          "prompt": "Type the Mandarin word for “this year” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -908,8 +1019,16 @@
           "natural": "This year (calendar heading)."
         },
         {
-          "type": "independent_context",
-          "prompt": "Read the month and year from a fictional calendar; digits are labels, not new words."
+          "type": "context_production_draft",
+          "designer_activity": "Read the month and year from a fictional calendar; digits are labels, not new words.",
+          "prompt": "Type the Mandarin word or phrase meaning “This year.”.",
+          "accepted_tokens": [
+            [
+              "今年"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -989,13 +1108,13 @@
         {
           "type": "recall",
           "word": "去年",
-          "prompt": "What is the Mandarin for last year?",
+          "prompt": "Type the Mandarin word for “last year” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "明年",
-          "prompt": "What is the Mandarin for next year?",
+          "prompt": "Type the Mandarin word for “next year” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -1010,8 +1129,27 @@
           "natural": "I want to go next year."
         },
         {
-          "type": "independent_context",
-          "prompt": "Say where a fictional visitor wants to go next year; recall last year using a calendar."
+          "type": "context_production_draft",
+          "designer_activity": "Say where a fictional visitor wants to go next year; recall last year using a calendar.",
+          "prompt": "Build the complete Mandarin sentence meaning “Next year I want to go to Suzhou.”.",
+          "accepted_tokens": [
+            [
+              "明年",
+              "我",
+              "想",
+              "去",
+              "苏州"
+            ],
+            [
+              "我",
+              "明年",
+              "想",
+              "去",
+              "苏州"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -1098,19 +1236,19 @@
         {
           "type": "recall",
           "word": "起床",
-          "prompt": "What is the Mandarin for to get out of bed; to get up?",
+          "prompt": "Type the Mandarin word for “to get out of bed; to get up” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "早",
-          "prompt": "What is the Mandarin for early?",
+          "prompt": "Type the Mandarin word for “early” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "早上",
-          "prompt": "What is the Mandarin for early morning?",
+          "prompt": "Type the Mandarin word for “early morning” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -1124,8 +1262,23 @@
           "natural": "I get up in the morning."
         },
         {
-          "type": "independent_context",
-          "prompt": "Describe when Grandpa gets up; contrast 早 and 早上."
+          "type": "grammar_note",
+          "text": "Time before the verb. A time word tells when; a progressive marker tells whether the action is in progress.",
+          "presentation": "separate teaching card; annotate Hanzi when examples are displayed"
+        },
+        {
+          "type": "context_production_draft",
+          "designer_activity": "Describe when Grandpa gets up; contrast 早 and 早上.",
+          "prompt": "Build the complete Mandarin sentence meaning “I get up in the morning.”.",
+          "accepted_tokens": [
+            [
+              "我",
+              "早上",
+              "起床"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -1213,19 +1366,19 @@
         {
           "type": "recall",
           "word": "早饭",
-          "prompt": "What is the Mandarin for breakfast?",
+          "prompt": "Type the Mandarin word for “breakfast” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "上午",
-          "prompt": "What is the Mandarin for morning?",
+          "prompt": "Type the Mandarin word for “morning” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "中午",
-          "prompt": "What is the Mandarin for noon?",
+          "prompt": "Type the Mandarin word for “noon” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -1240,8 +1393,19 @@
           "natural": "I drink tea in the morning."
         },
         {
-          "type": "independent_context",
-          "prompt": "Arrange breakfast in the morning and a visit at noon."
+          "type": "context_production_draft",
+          "designer_activity": "Arrange breakfast in the morning and a visit at noon.",
+          "prompt": "Build the complete Mandarin sentence meaning “I drink tea in the morning.”.",
+          "accepted_tokens": [
+            [
+              "我",
+              "上午",
+              "喝",
+              "茶"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -1329,19 +1493,19 @@
         {
           "type": "recall",
           "word": "午饭",
-          "prompt": "What is the Mandarin for lunch?",
+          "prompt": "Type the Mandarin word for “lunch” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "下午",
-          "prompt": "What is the Mandarin for afternoon?",
+          "prompt": "Type the Mandarin word for “afternoon” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "晚",
-          "prompt": "What is the Mandarin for evening?",
+          "prompt": "Type the Mandarin word for “evening” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -1356,8 +1520,19 @@
           "natural": "I eat lunch at noon."
         },
         {
-          "type": "independent_context",
-          "prompt": "Build 'I eat lunch in the afternoon'; identify the late guest."
+          "type": "context_production_draft",
+          "designer_activity": "Build 'I eat lunch in the afternoon'; identify the late guest.",
+          "prompt": "Build the complete Mandarin sentence meaning “I eat lunch at noon.”.",
+          "accepted_tokens": [
+            [
+              "我",
+              "中午",
+              "吃",
+              "午饭"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -1444,19 +1619,19 @@
         {
           "type": "recall",
           "word": "晚饭",
-          "prompt": "What is the Mandarin for evening meal?",
+          "prompt": "Type the Mandarin word for “evening meal” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "睡",
-          "prompt": "What is the Mandarin for to sleep?",
+          "prompt": "Type the Mandarin word for “to sleep” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "睡觉",
-          "prompt": "What is the Mandarin for to go to bed?",
+          "prompt": "Type the Mandarin word for “to go to bed” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -1470,8 +1645,18 @@
           "natural": "I sleep at night."
         },
         {
-          "type": "independent_context",
-          "prompt": "Contrast 睡 and 睡觉; schedule dinner and bedtime."
+          "type": "context_production_draft",
+          "designer_activity": "Contrast 睡 and 睡觉; schedule dinner and bedtime.",
+          "prompt": "Build the complete Mandarin sentence meaning “I sleep at night.”.",
+          "accepted_tokens": [
+            [
+              "我",
+              "晚上",
+              "睡觉"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -1551,13 +1736,13 @@
         {
           "type": "recall",
           "word": "白天",
-          "prompt": "What is the Mandarin for daytime?",
+          "prompt": "Type the Mandarin word for “daytime” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "休息",
-          "prompt": "What is the Mandarin for rest?",
+          "prompt": "Type the Mandarin word for “rest” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -1571,8 +1756,18 @@
           "natural": "I rest during the day."
         },
         {
-          "type": "independent_context",
-          "prompt": "Say when you rest and recall yesterday/tomorrow in a different schedule."
+          "type": "context_production_draft",
+          "designer_activity": "Say when you rest and recall yesterday/tomorrow in a different schedule.",
+          "prompt": "Build the complete Mandarin sentence meaning “I rest during the day.”.",
+          "accepted_tokens": [
+            [
+              "我",
+              "白天",
+              "休息"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -1662,19 +1857,19 @@
         {
           "type": "recall",
           "word": "家",
-          "prompt": "What is the Mandarin for home?",
+          "prompt": "Type the Mandarin word for “home” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "家人",
-          "prompt": "What is the Mandarin for family member?",
+          "prompt": "Type the Mandarin word for “family member” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "爸爸",
-          "prompt": "What is the Mandarin for (coll.) father; dad?",
+          "prompt": "Type the Mandarin word for “(coll.) father; dad” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -1721,8 +1916,26 @@
           "first_attempt_only": true
         },
         {
-          "type": "independent_context",
-          "prompt": "Describe a fictional family photo without using your own family details."
+          "type": "context_production_draft",
+          "designer_activity": "Describe a fictional family photo without using your own family details.",
+          "prompt": "Build the complete Mandarin sentence meaning “He is my father.”.",
+          "accepted_tokens": [
+            [
+              "他",
+              "是",
+              "我",
+              "的",
+              "爸爸"
+            ],
+            [
+              "他",
+              "是",
+              "我",
+              "爸爸"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -1814,19 +2027,19 @@
         {
           "type": "recall",
           "word": "妈妈",
-          "prompt": "What is the Mandarin for mama?",
+          "prompt": "Type the Mandarin word for “mama” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "哥哥",
-          "prompt": "What is the Mandarin for older brother?",
+          "prompt": "Type the Mandarin word for “older brother” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "姐姐",
-          "prompt": "What is the Mandarin for older sister?",
+          "prompt": "Type the Mandarin word for “older sister” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -1877,8 +2090,20 @@
           "first_attempt_only": true
         },
         {
-          "type": "independent_context",
-          "prompt": "Identify the mother and older brother in another photo; compare 女 in 妈 and 姐."
+          "type": "context_production_draft",
+          "designer_activity": "Identify the mother and older brother in another photo; compare 女 in 妈 and 姐.",
+          "prompt": "Build the complete Mandarin sentence meaning “She is my older sister.”.",
+          "accepted_tokens": [
+            [
+              "她",
+              "是",
+              "我",
+              "的",
+              "姐姐"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -1969,19 +2194,19 @@
         {
           "type": "recall",
           "word": "弟弟",
-          "prompt": "What is the Mandarin for younger brother?",
+          "prompt": "Type the Mandarin word for “younger brother” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "妹妹",
-          "prompt": "What is the Mandarin for younger sister?",
+          "prompt": "Type the Mandarin word for “younger sister” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "儿子",
-          "prompt": "What is the Mandarin for son?",
+          "prompt": "Type the Mandarin word for “son” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -2025,8 +2250,20 @@
           "first_attempt_only": true
         },
         {
-          "type": "independent_context",
-          "prompt": "Label the younger sister and son; contrast 哥哥/弟弟 and 姐姐/妹妹."
+          "type": "context_production_draft",
+          "designer_activity": "Label the younger sister and son; contrast 哥哥/弟弟 and 姐姐/妹妹.",
+          "prompt": "Build the complete Mandarin sentence meaning “He is my younger brother.”.",
+          "accepted_tokens": [
+            [
+              "他",
+              "是",
+              "我",
+              "的",
+              "弟弟"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -2118,19 +2355,19 @@
         {
           "type": "recall",
           "word": "女儿",
-          "prompt": "What is the Mandarin for daughter?",
+          "prompt": "Type the Mandarin word for “daughter” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "孩子",
-          "prompt": "What is the Mandarin for child?",
+          "prompt": "Type the Mandarin word for “child” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "小朋友",
-          "prompt": "What is the Mandarin for child; kid (used to refer to a child, or by an adult to address a child, or, in Taiwan, to refer to sb's own child)?",
+          "prompt": "Type the Mandarin word for “child; kid (used to refer to a child, or by an adult to address a child, or, in Taiwan, to refer to sb's own child)” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -2173,8 +2410,20 @@
           "first_attempt_only": true
         },
         {
-          "type": "independent_context",
-          "prompt": "Identify which picture shows a child and which a young friend; recall parents."
+          "type": "context_production_draft",
+          "designer_activity": "Identify which picture shows a child and which a young friend; recall parents.",
+          "prompt": "Build the complete Mandarin sentence meaning “She is my daughter.”.",
+          "accepted_tokens": [
+            [
+              "她",
+              "是",
+              "我",
+              "的",
+              "女儿"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -2241,7 +2490,7 @@
             {
               "word": "男",
               "pinyin": "nán",
-              "meaning": "(bound form) male"
+              "meaning": "male"
             },
             {
               "word": "女",
@@ -2254,13 +2503,13 @@
         {
           "type": "recall",
           "word": "男",
-          "prompt": "What is the Mandarin for (bound form) male?",
+          "prompt": "Type the Mandarin word for “male” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "女",
-          "prompt": "What is the Mandarin for female?",
+          "prompt": "Type the Mandarin word for “female” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -2273,8 +2522,21 @@
           "natural": "Male, female (photo labels)."
         },
         {
-          "type": "independent_context",
-          "prompt": "Use illustrated 男/女 signs; distinguish written 他 and 她. Teach nominalized 的 before the example."
+          "type": "grammar_note",
+          "text": "Compare the left person and woman components in the written he/she pronouns. Both sound tā.",
+          "presentation": "separate teaching card; annotate Hanzi when examples are displayed"
+        },
+        {
+          "type": "context_production_draft",
+          "designer_activity": "Use illustrated 男/女 signs; distinguish written 他 and 她. Teach nominalized 的 before the example.",
+          "prompt": "Type the Mandarin word or phrase meaning “Type the word for female.”.",
+          "accepted_tokens": [
+            [
+              "女"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -2363,19 +2625,19 @@
         {
           "type": "recall",
           "word": "狗",
-          "prompt": "What is the Mandarin for dog?",
+          "prompt": "Type the Mandarin word for “dog” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "猫",
-          "prompt": "What is the Mandarin for cat?",
+          "prompt": "Type the Mandarin word for “cat” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "它",
-          "prompt": "What is the Mandarin for it?",
+          "prompt": "Type the Mandarin word for “it” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -2391,8 +2653,25 @@
           "natural": "It's my dog."
         },
         {
-          "type": "independent_context",
-          "prompt": "Identify the cat with 它; contrast 他、她、它."
+          "type": "grammar_note",
+          "text": "He, she and it share the pronunciation tā but have different written forms. It is usually used for animals or objects.",
+          "presentation": "separate teaching card; annotate Hanzi when examples are displayed"
+        },
+        {
+          "type": "context_production_draft",
+          "designer_activity": "Identify the cat with 它; contrast 他、她、它.",
+          "prompt": "Build the complete Mandarin sentence meaning “It is my cat.”.",
+          "accepted_tokens": [
+            [
+              "它",
+              "是",
+              "我",
+              "的",
+              "猫"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -2480,19 +2759,19 @@
         {
           "type": "recall",
           "word": "它们",
-          "prompt": "What is the Mandarin for they; them?",
+          "prompt": "Type the Mandarin word for “they; them” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "漂亮",
-          "prompt": "What is the Mandarin for pretty; beautiful?",
+          "prompt": "Type the Mandarin word for “pretty; beautiful” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "好看",
-          "prompt": "What is the Mandarin for good-looking; nice-looking?",
+          "prompt": "Type the Mandarin word for “good-looking; nice-looking” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -2506,8 +2785,23 @@
           "natural": "They look lovely."
         },
         {
-          "type": "independent_context",
-          "prompt": "Describe the lake and choose between 它 and 它们; construct 漂亮的猫 versus 猫很漂亮."
+          "type": "grammar_note",
+          "text": "The suffix men forms plural personal pronouns. Contrast a descriptive noun phrase with a complete adjective predicate.",
+          "presentation": "separate teaching card; annotate Hanzi when examples are displayed"
+        },
+        {
+          "type": "context_production_draft",
+          "designer_activity": "Describe the lake and choose between 它 and 它们; construct 漂亮的猫 versus 猫很漂亮.",
+          "prompt": "Build the complete Mandarin sentence meaning “They look lovely.”.",
+          "accepted_tokens": [
+            [
+              "它们",
+              "很",
+              "好看"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -2594,19 +2888,19 @@
         {
           "type": "recall",
           "word": "好玩儿",
-          "prompt": "What is the Mandarin for amusing?",
+          "prompt": "Type the Mandarin word for “amusing” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "觉得",
-          "prompt": "What is the Mandarin for to think that ...; to feel that ...?",
+          "prompt": "Type the Mandarin word for “to think that ...; to feel that ...” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "高兴",
-          "prompt": "What is the Mandarin for happy?",
+          "prompt": "Type the Mandarin word for “happy” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -2621,8 +2915,19 @@
           "natural": "I think it's fun."
         },
         {
-          "type": "independent_context",
-          "prompt": "Describe a fictional visitor as happy; state an ungraded opinion about the boat."
+          "type": "context_production_draft",
+          "designer_activity": "Describe a fictional visitor as happy; state an ungraded opinion about the boat.",
+          "prompt": "Build the complete Mandarin sentence meaning “I think it's fun.”.",
+          "accepted_tokens": [
+            [
+              "我",
+              "觉得",
+              "很",
+              "好玩儿"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -2713,19 +3018,19 @@
         {
           "type": "recall",
           "word": "爱",
-          "prompt": "What is the Mandarin for to love; to be fond of; to like?",
+          "prompt": "Type the Mandarin word for “to love; to be fond of; to like” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "也",
-          "prompt": "What is the Mandarin for also, too, as well?",
+          "prompt": "Type the Mandarin word for “also, too, as well” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "都",
-          "prompt": "What is the Mandarin for all; both; entirely?",
+          "prompt": "Type the Mandarin word for “all; both; entirely” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -2741,8 +3046,25 @@
           "natural": "We all love drinking tea."
         },
         {
-          "type": "independent_context",
-          "prompt": "Say two people both like tea, then that you also like it; contrast 都 and 也."
+          "type": "grammar_note",
+          "text": "Put all/both or also before the verb; join two nouns with and, not two independent clauses.",
+          "presentation": "separate teaching card; annotate Hanzi when examples are displayed"
+        },
+        {
+          "type": "context_production_draft",
+          "designer_activity": "Say two people both like tea, then that you also like it; contrast 都 and 也.",
+          "prompt": "Build the complete Mandarin sentence meaning “We all love drinking tea.”.",
+          "accepted_tokens": [
+            [
+              "我们",
+              "都",
+              "爱",
+              "喝",
+              "茶"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -2824,7 +3146,7 @@
         {
           "type": "recall",
           "word": "和",
-          "prompt": "What is the Mandarin for (joining two nouns) and; together with; with?",
+          "prompt": "Type the Mandarin word for “(joining two nouns) and; together with; with” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -2841,8 +3163,26 @@
           "natural": "My older sister and I both love tea."
         },
         {
-          "type": "independent_context",
-          "prompt": "Join two nouns with 和; recall 茶 and plant-related 艹. Tea picking is optional."
+          "type": "grammar_note",
+          "text": "The grass component at the top of tea also appears in many plant-related characters. It is a clue, not a universal rule.",
+          "presentation": "separate teaching card; annotate Hanzi when examples are displayed"
+        },
+        {
+          "type": "context_production_draft",
+          "designer_activity": "Join two nouns with 和; recall 茶 and plant-related 艹. Tea picking is optional.",
+          "prompt": "Build the complete Mandarin sentence meaning “My older sister and I both love tea.”.",
+          "accepted_tokens": [
+            [
+              "我",
+              "和",
+              "姐姐",
+              "都",
+              "爱",
+              "茶"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -2931,19 +3271,19 @@
         {
           "type": "recall",
           "word": "店",
-          "prompt": "What is the Mandarin for inn; old-style hotel?",
+          "prompt": "Type the Mandarin word for “inn; old-style hotel” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "商店",
-          "prompt": "What is the Mandarin for store; shop?",
+          "prompt": "Type the Mandarin word for “store; shop” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "超市",
-          "prompt": "What is the Mandarin for supermarket (abbr. for 超级市场)?",
+          "prompt": "Type the Mandarin word for “supermarket (abbr. for 超级市场)” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -2957,8 +3297,18 @@
           "natural": "The shop is over there."
         },
         {
-          "type": "independent_context",
-          "prompt": "Direct another visitor to the supermarket; distinguish store types."
+          "type": "context_production_draft",
+          "designer_activity": "Direct another visitor to the supermarket; distinguish store types.",
+          "prompt": "Build the complete Mandarin sentence meaning “The supermarket is over there.”.",
+          "accepted_tokens": [
+            [
+              "超市",
+              "在",
+              "那边"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -3046,19 +3396,19 @@
         {
           "type": "recall",
           "word": "卖",
-          "prompt": "What is the Mandarin for to sell?",
+          "prompt": "Type the Mandarin word for “to sell” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "贵",
-          "prompt": "What is the Mandarin for expensive?",
+          "prompt": "Type the Mandarin word for “expensive” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "便宜",
-          "prompt": "What is the Mandarin for cheap; inexpensive?",
+          "prompt": "Type the Mandarin word for “cheap; inexpensive” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -3073,8 +3423,22 @@
           "natural": "This one is expensive; that one is cheap."
         },
         {
-          "type": "independent_context",
-          "prompt": "First practise each clause separately, then compare the two displayed prices."
+          "type": "grammar_note",
+          "text": "Practise the two price statements separately before contrasting them.",
+          "presentation": "separate teaching card; annotate Hanzi when examples are displayed"
+        },
+        {
+          "type": "context_production_draft",
+          "designer_activity": "First practise each clause separately, then compare the two displayed prices.",
+          "prompt": "Type the Mandarin word or phrase meaning “This one is expensive.”.",
+          "accepted_tokens": [
+            [
+              "这个",
+              "贵"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -3159,19 +3523,19 @@
         {
           "type": "recall",
           "word": "元",
-          "prompt": "What is the Mandarin for currency unit (esp. Chinese yuan)?",
+          "prompt": "Type the Mandarin word for “currency unit (esp. Chinese yuan)” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "少",
-          "prompt": "What is the Mandarin for less?",
+          "prompt": "Type the Mandarin word for “less” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "多",
-          "prompt": "What is the Mandarin for many; much; more; a lot of?",
+          "prompt": "Type the Mandarin word for “many; much; more; a lot of” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -3185,8 +3549,18 @@
           "natural": "This one is ten yuan."
         },
         {
-          "type": "independent_context",
-          "prompt": "Read a price using 元 and 块; choose more or less tea."
+          "type": "context_production_draft",
+          "designer_activity": "Read a price using 元 and 块; choose more or less tea.",
+          "prompt": "Build the complete Mandarin sentence meaning “This one is ten yuan.”.",
+          "accepted_tokens": [
+            [
+              "这个",
+              "十",
+              "元"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -3260,7 +3634,7 @@
         {
           "type": "recall",
           "word": "千",
-          "prompt": "What is the Mandarin for thousand?",
+          "prompt": "Type the Mandarin word for “thousand” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -3274,8 +3648,23 @@
           "natural": "One thousand yuan."
         },
         {
-          "type": "independent_context",
-          "prompt": "Read 100 and 1000 from different fictional receipts; no purchase required."
+          "type": "grammar_note",
+          "text": "Compare the shape of thousand with ten; build numbers from place values.",
+          "presentation": "separate teaching card; annotate Hanzi when examples are displayed"
+        },
+        {
+          "type": "context_production_draft",
+          "designer_activity": "Read 100 and 1000 from different fictional receipts; no purchase required.",
+          "prompt": "Build the complete Mandarin sentence meaning “One thousand yuan.”.",
+          "accepted_tokens": [
+            [
+              "一",
+              "千",
+              "元"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -3367,19 +3756,19 @@
         {
           "type": "recall",
           "word": "杯子",
-          "prompt": "What is the Mandarin for cup?",
+          "prompt": "Type the Mandarin word for “cup” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "牛奶",
-          "prompt": "What is the Mandarin for cow's milk?",
+          "prompt": "Type the Mandarin word for “cow's milk” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "包子",
-          "prompt": "What is the Mandarin for baozi; bao (steamed stuffed bun)?",
+          "prompt": "Type the Mandarin word for “baozi; bao (steamed stuffed bun)” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -3396,8 +3785,20 @@
           "natural": "I'd like to eat a steamed bun."
         },
         {
-          "type": "independent_context",
-          "prompt": "Bring the cup and milk, then order two buns."
+          "type": "context_production_draft",
+          "designer_activity": "Bring the cup and milk, then order two buns.",
+          "prompt": "Build the complete Mandarin sentence meaning “I want two buns.”.",
+          "accepted_tokens": [
+            [
+              "我",
+              "要",
+              "两",
+              "个",
+              "包子"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -3488,19 +3889,19 @@
         {
           "type": "recall",
           "word": "鸡蛋",
-          "prompt": "What is the Mandarin for (chicken) egg?",
+          "prompt": "Type the Mandarin word for “(chicken) egg” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "苹果",
-          "prompt": "What is the Mandarin for apple?",
+          "prompt": "Type the Mandarin word for “apple” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "水果",
-          "prompt": "What is the Mandarin for fruit?",
+          "prompt": "Type the Mandarin word for “fruit” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -3515,8 +3916,19 @@
           "natural": "I'd like to eat an apple."
         },
         {
-          "type": "independent_context",
-          "prompt": "Select an egg and a fruit, then request two apples."
+          "type": "context_production_draft",
+          "designer_activity": "Select an egg and a fruit, then request two apples.",
+          "prompt": "Build the complete Mandarin sentence meaning “I'd like to eat an apple.”.",
+          "accepted_tokens": [
+            [
+              "我",
+              "想",
+              "吃",
+              "苹果"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -3603,19 +4015,19 @@
         {
           "type": "recall",
           "word": "一点儿",
-          "prompt": "What is the Mandarin for a bit, a little bit?",
+          "prompt": "Type the Mandarin word for “a bit, a little bit” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "一些",
-          "prompt": "What is the Mandarin for some; a few; a little; (following an adjective) slightly ...er?",
+          "prompt": "Type the Mandarin word for “some; a few; a little; (following an adjective) slightly ...er” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "有些",
-          "prompt": "What is the Mandarin for some?",
+          "prompt": "Type the Mandarin word for “some” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -3630,8 +4042,24 @@
           "natural": "I'd like a little milk."
         },
         {
-          "type": "independent_context",
-          "prompt": "Distinguish 一点儿 and 一些 by serving size; identify 有些人 as some people."
+          "type": "grammar_note",
+          "text": "A little describes a small amount; some describes an indefinite amount or number. Use the menu/serving context.",
+          "presentation": "separate teaching card; annotate Hanzi when examples are displayed"
+        },
+        {
+          "type": "context_production_draft",
+          "designer_activity": "Distinguish 一点儿 and 一些 by serving size; identify 有些人 as some people.",
+          "prompt": "Build the complete Mandarin sentence meaning “I'd like a little milk.”.",
+          "accepted_tokens": [
+            [
+              "我",
+              "要",
+              "一点儿",
+              "牛奶"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -3710,7 +4138,7 @@
         {
           "type": "recall",
           "word": "有的",
-          "prompt": "What is the Mandarin for (there are) some (who are...)?",
+          "prompt": "Type the Mandarin word for “(there are) some (who are...)” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -3726,8 +4154,20 @@
           "natural": "Some people want to drink tea."
         },
         {
-          "type": "independent_context",
-          "prompt": "Use 有的人 with a second drink; recall 都/也 without implying everyone wants the same thing."
+          "type": "context_production_draft",
+          "designer_activity": "Use 有的人 with a second drink; recall 都/也 without implying everyone wants the same thing.",
+          "prompt": "Build the complete Mandarin sentence meaning “Some people want to drink tea.”.",
+          "accepted_tokens": [
+            [
+              "有的",
+              "人",
+              "想",
+              "喝",
+              "茶"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -3815,19 +4255,19 @@
         {
           "type": "recall",
           "word": "哪些",
-          "prompt": "What is the Mandarin for which ones??",
+          "prompt": "Type the Mandarin word for “which ones?” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "那些",
-          "prompt": "What is the Mandarin for those?",
+          "prompt": "Type the Mandarin word for “those” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "这些",
-          "prompt": "What is the Mandarin for these?",
+          "prompt": "Type the Mandarin word for “these” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -3841,8 +4281,18 @@
           "natural": "Which ones do you like?"
         },
         {
-          "type": "independent_context",
-          "prompt": "Point to these and those cups; choose favourites ungraded."
+          "type": "context_production_draft",
+          "designer_activity": "Point to these and those cups; choose favourites ungraded.",
+          "prompt": "Build the complete Mandarin sentence meaning “Which ones do you like?”.",
+          "accepted_tokens": [
+            [
+              "你",
+              "喜欢",
+              "哪些"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -3932,19 +4382,19 @@
         {
           "type": "recall",
           "word": "呢",
-          "prompt": "What is the Mandarin for what about ...?, where is ...??",
+          "prompt": "Type the Mandarin word for “what about ...?, where is ...?” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "吧",
-          "prompt": "What is the Mandarin for (marks a suggestion)?",
+          "prompt": "Type the Mandarin word for “(marks a suggestion)” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "还",
-          "prompt": "What is the Mandarin for still?",
+          "prompt": "Type the Mandarin word for “still” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -3960,8 +4410,25 @@
           "natural": "I want tea. What about you?"
         },
         {
-          "type": "independent_context",
-          "prompt": "Practise the question separately, then use 吧 to suggest tea and 还 to add milk."
+          "type": "grammar_note",
+          "text": "The follow-up particle asks about the other person; the suggestion particle softens a proposal. Practise each independently.",
+          "presentation": "separate teaching card; annotate Hanzi when examples are displayed"
+        },
+        {
+          "type": "context_production_draft",
+          "designer_activity": "Practise the question separately, then use 吧 to suggest tea and 还 to add milk.",
+          "prompt": "Build the complete Mandarin sentence meaning “I want tea. What about you?”.",
+          "accepted_tokens": [
+            [
+              "我",
+              "要",
+              "茶",
+              "你",
+              "呢"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -4041,13 +4508,13 @@
         {
           "type": "recall",
           "word": "再",
-          "prompt": "What is the Mandarin for further; beyond this point of time?",
+          "prompt": "Type the Mandarin word for “further; beyond this point of time” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "一下",
-          "prompt": "What is the Mandarin for (after a verb) briefly, a little, try?",
+          "prompt": "Type the Mandarin word for “(after a verb) briefly, a little, try” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -4061,8 +4528,18 @@
           "natural": "Take another look."
         },
         {
-          "type": "independent_context",
-          "prompt": "Ask to look again; contrast 再 as future repetition with the earlier command."
+          "type": "context_production_draft",
+          "designer_activity": "Ask to look again; contrast 再 as future repetition with the earlier command.",
+          "prompt": "Build the complete Mandarin sentence meaning “Take another look.”.",
+          "accepted_tokens": [
+            [
+              "再",
+              "看",
+              "一下"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "npc_resolution",
@@ -4134,8 +4611,10 @@
           "natural": "What would you like to drink?"
         },
         {
-          "type": "independent_context",
-          "prompt": "Three independent variable orders: drink and quantity; price; time. Review family pronouns and 的. Award Zhejiang seal and clue 2."
+          "type": "review_activity_draft",
+          "designer_activity": "Three independent variable orders: drink and quantity; price; time. Review family pronouns and 的. Award Zhejiang seal and clue 2.",
+          "prompt": "Review: order a drink from a displayed menu.",
+          "grading": "author variable tasks before runtime; no automatic score"
         },
         {
           "type": "npc_resolution",

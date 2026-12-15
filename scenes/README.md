@@ -25,3 +25,7 @@ Also run the existing journey regression tests and manually check the transition
 Use `LocationHost.scene_path` to resolve a location by key. After generating missing scenes, run `tools/update_transit.gd` from the Godot script editor to migrate original transit fixtures. It skips updated scenes. Keep the affected scenes closed during migration. Move a Reader group with its Tap, Pad and lane markers. The coffee, tea and ticket counters each own their interaction marker. The two shops share the departures hall because the player can reach both on foot without a transition.
 
 `chapter_01_arrival/parts/` contains the continuous terminal and link-walk subassemblies. Open their parent location to edit the complete walkable environment. `shared/layouts/` contains older compatibility layouts, not additional gameplay scenes. `shared/journey.tscn` is the persistent session; `ui/` holds reusable full-screen interfaces. Stable location keys are independent of file paths.
+
+## Chapters 4–7 greybox draft
+
+See [HSK1_GREYBOX_REVIEW](../docs/HSK1_GREYBOX_REVIEW.md) for location index and limitations. Open the native scenes directly in the editor. Use tools/generate_hsk1_greyboxes.gd to restore missing drafts; the main route is not yet linked. New scenes use only native placeholder shapes, no existing artwork.

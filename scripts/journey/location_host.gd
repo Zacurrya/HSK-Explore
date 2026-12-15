@@ -1,7 +1,42 @@
 extends Node2D
 ## Loads the authored location as an actual child scene. Static transforms belong to the scene.
+const GREYBOX_CHAPTERS := {
+  "hangzhou_station": "chapter_04_hangzhou",
+  "hangzhou_guesthouse_lane": "chapter_04_hangzhou",
+  "hangzhou_guesthouse": "chapter_04_hangzhou",
+  "west_lake_walk": "chapter_04_hangzhou",
+  "longjing_tea_village": "chapter_04_hangzhou",
+  "longjing_tea_shop": "chapter_04_hangzhou",
+  "huangshan_rail_arrival": "chapter_05_huangshan",
+  "huangshan_lodge": "chapter_05_huangshan",
+  "huangshan_trailhead": "chapter_05_huangshan",
+  "huangshan_shelter": "chapter_05_huangshan",
+  "huangshan_clinic": "chapter_05_huangshan",
+  "huangshan_summit": "chapter_05_huangshan",
+  "jingdezhen_station": "chapter_06_jingdezhen",
+  "ceramics_district": "chapter_06_jingdezhen",
+  "porcelain_workshop": "chapter_06_jingdezhen",
+  "porcelain_showroom": "chapter_06_jingdezhen",
+  "jingdezhen_lunch_shop": "chapter_06_jingdezhen",
+  "kiln_courtyard": "chapter_06_jingdezhen",
+  "wuhan_station": "chapter_07_wuhan",
+  "wuhan_campus": "chapter_07_wuhan",
+  "campus_cafe": "chapter_07_wuhan",
+  "campus_classroom": "chapter_07_wuhan",
+  "wuhan_library": "chapter_07_wuhan",
+  "wuhan_lakeside": "chapter_07_wuhan",
+  "campus_cinema": "chapter_07_wuhan",
+  "yellow_crane_approach": "chapter_07_wuhan",
+  "yellow_crane_floor_01": "chapter_07_wuhan",
+  "yellow_crane_floor_02": "chapter_07_wuhan",
+  "yellow_crane_floor_03": "chapter_07_wuhan",
+  "yellow_crane_floor_04": "chapter_07_wuhan",
+  "yellow_crane_floor_05": "chapter_07_wuhan"
+}
 const DIRECTORY := "res://scenes/"
 static func scene_path(key: String) -> String:
+	if GREYBOX_CHAPTERS.has(key):
+		return DIRECTORY+String(GREYBOX_CHAPTERS[key])+"/"+key+".tscn"
 	var chapter := "chapter_02_shanghai"
 	if key.begins_with("day_suzhou") or key in ["day_pingjiang","day_station_rank","day_express","day_canal"]:
 		chapter = "chapter_03_suzhou"
