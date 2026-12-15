@@ -7,6 +7,7 @@ var prompt: String
 var context: Array
 var done: Callable
 var graded := false
+var prompt_id := 0
 var steering := false
 
 func ask(tokens: Array, word: String, task: String, clue: Array, next: Callable, turn := false) -> void:
@@ -16,6 +17,7 @@ func ask(tokens: Array, word: String, task: String, clue: Array, next: Callable,
 	context = clue
 	done = next
 	graded = false
+	prompt_id = game.book.begin_prompt()
 	steering = turn
 	_show()
 
@@ -53,7 +55,7 @@ func _submit(value: String) -> void:
 
 func _feedback(ok: bool) -> void:
 	if not graded:
-		game.book.grade(target,ok,game.current.source,false)
+		game.book.grade(target,ok,game.current.source,false,prompt_id)
 		graded = true
 	game.words_since_recall.clear()
 	game._clear()

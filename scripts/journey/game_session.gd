@@ -67,7 +67,8 @@ var action: Button
 var chat_primary: Button
 var encounter_index := -1
 var side_quiz := false
-var completed_blue_encounters: Dictionary = {}
+var completed_blue_encounters: Dictionary = {} # Legacy test-facing cache; persistent truth is WordBook.
+var dialogue_catalog := preload("res://scripts/journey/dialogue_catalog.gd").new()
 var active_blue_key := ""
 var dismissed_encounter_x := -1000.0
 var exercise: Dictionary
@@ -805,6 +806,7 @@ func _begin_practice(word: String, prompt: String) -> void:
 
 func _finish_side_word() -> void:
 	completed_blue_encounters[active_blue_key] = true
+	book.complete_encounter(active_blue_key)
 	side_quiz = false
 	_hud()
 

@@ -190,7 +190,7 @@ func _night_walk_hud() -> void:
 			if game.art.night_price_guest and absf(local.x-1036)<80:
 				continue
 			var entry: Dictionary = local.duplicate()
-			if game.book.file.get_value("street",entry.speaker,false):
+			if preload("res://scripts/journey/dialogue_catalog.gd").completed(game.book,entry):
 				entry.type = "white"
 			game.art.encounters.append(entry)
 	game._update_interaction()
@@ -210,6 +210,7 @@ func _local_recall(person: Dictionary, index: int) -> void:
 		var word: String = person.targets[person.targets.size()-1-index]
 		game._recall(word,person.questions[index],_local_recall.bind(person,index+1))
 		return
+	preload("res://scripts/journey/dialogue_catalog.gd").complete(game.book,person)
 	game.book.file.set_value("street",person.speaker,true)
 	game.book.save()
 	var count = game.book.file.get_section_keys("street").size()

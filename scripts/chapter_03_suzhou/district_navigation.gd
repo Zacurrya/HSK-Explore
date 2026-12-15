@@ -171,19 +171,22 @@ func visit(game, person: Dictionary) -> void:
 		return
 	var pool := checks.keys()
 	if pool.size()>1:
-		pool.erase(last.get(person.name,""))
+		pool.erase(last.get(person.dialogue_id,""))
 	var word: String = book.contextual_review(pool)
 	if word.is_empty():
 		word = pool.pick_random()
 	var task: Array = checks[word]
+	var finish := func():
+		preload("res://scripts/journey/dialogue_catalog.gd").complete(game.book,person)
+		back.call()
 	var practice := func():
-		last[person.name] = word
+		last[person.dialogue_id] = word
 		if task.size()==2:
-			game._recall(word,task[1],back)
+			game._recall(word,task[1],finish)
 		elif task[2]=="written":
-			game.chapter.Lessons.written(game,["written",word,task[3],task[1]],back)
+			game.chapter.Lessons.written(game,["written",word,task[3],task[1]],finish)
 		else:
-			game._recall(word,task[1],back,[task[2],task[3]])
+			game._recall(word,task[1],finish,[task[2],task[3]])
 	game._clear()
 	game._panel(Rect2(107,209,426,128))
 	game._label(person.name,Rect2(118,216,404,20),12,game.MINT)

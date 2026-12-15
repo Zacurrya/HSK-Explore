@@ -3,6 +3,7 @@ extends RefCounted
 var game
 const Art := preload("res://scripts/journey/world_renderer.gd")
 const MaglevPhase = preload("res://scripts/chapter_01_arrival/transit_journey.gd").MaglevPhase
+const Dialogue := preload("res://scripts/journey/dialogue_catalog.gd")
 const MINT := Color("#9ce6d8")
 
 func _init(host) -> void:
@@ -87,7 +88,7 @@ func _interact() -> void:
 			return
 		var visitor = game.chapter.near_visitor()
 		if not visitor.is_empty() and not _near():
-			game.chapter.run(visitor.beats,0,game.chapter.hud)
+			Dialogue.run(game,visitor,game.chapter.hud)
 		elif _near():
 			game.chapter.interact()
 		return
@@ -168,7 +169,7 @@ func _interact() -> void:
 			game._question()
 
 func _chat(item: Dictionary) -> void:
-	game.active_blue_key = "%s:%s" % [item.section,item.x]
+	game.active_blue_key = Dialogue.id_for(item)
 	game.dismissed_encounter_x = Art.zone(item.section)*640+item.x
 	game._clear()
 	game._panel(Rect2(108,235,424,100))
@@ -178,7 +179,7 @@ func _chat(item: Dictionary) -> void:
 		game._label(item.meaning,Rect2(123,296,280,26),11)
 	else:
 		game._label(item.text,Rect2(123,258,394,38),12)
-	if item.type == "blue" and game.completed_blue_encounters.has(game.active_blue_key):
+	if item.type == "blue" and Dialogue.completed(game.book,item):
 		game.chat_primary = game._button("Continue",Rect2(429,299,90,28),game._hud,true)
 	elif item.has("beats"):
 		game.chat_primary = game._button("Practice",Rect2(429,299,90,28),_side_lesson.bind(item.beats),true)
@@ -196,5 +197,5 @@ func _side_lesson(beats: Array) -> void:
 
 func _side_word(item: Dictionary) -> void:
 	game.side_quiz = true
-	game._teach(item.word,"What is the Mandarin word for coffee?")
+	game._teach(item.word,item.get("prompt","How do you say “%s”?" % game.book.words[item.word][1]))
 

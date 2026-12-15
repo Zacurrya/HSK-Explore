@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "path": "res://assets/data/neighbours.json",
+      "collections": [
+        "encounters",
+        "neighbourhood"
+      ]
+    },
+    {
+      "path": "res://assets/data/chapter_02_shanghai/hongqiao.json",
+      "collections": [
+        "visitors"
+      ]
+    },
+    {
+      "path": "res://assets/data/chapter_03_suzhou/suzhou_walks.json",
+      "nested": "locals"
+    }
+  ],
+  "sequence_sources": [
+    "res://assets/data/chapter_routes.json",
+    "res://assets/data/crossings.json",
+    "res://assets/data/chapter_03_suzhou/suzhou.json"
+  ],
+  "legacy_text_sources": [
+    "res://assets/data/chapter_01_arrival/airport_dialogue.json",
+    "res://assets/data/chapter_01_arrival/taxi_dialogue.json",
+    "res://assets/data/chapter_01_arrival/transit_dialogue.json",
+    "res://assets/data/chapter_02_shanghai/hotel_dialogue.json"
+  ]
+}

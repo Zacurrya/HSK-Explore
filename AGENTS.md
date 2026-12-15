@@ -75,3 +75,8 @@ Keep narration, spoken lines, individual vocabulary, grammar notes, example sent
 - Use descriptive feature filenames: game_session.gd owns session coordination, interaction_controller.gd owns interaction dispatch, traveller_customisation.gd owns character setup, session_cards.gd owns shared cards and vocabulary_review.gd owns recall/review. Keep runtime location IDs stable when renaming files and move .uid sidecars with scripts.
 
 - Use descriptive filenames for location-specific behavior and cinematic controllers; avoid generic chapter.gd, arrival.gd or art.gd names. Keep shared route data in assets/data/chapter_routes.json; do not rename existing saved room/stage keys when renaming files.
+
+## NPC dialogue and tracking
+
+- Use saved NPC nodes in the location scene (NPCs group or a fixture's authored NPC child); each interactive character has a stable dialogue_id. Never spawn, position or redraw static NPCs from dialogue coordinates in runtime code. Editor tools may create and save them; moving the node must move the interaction and bubble. Moving actors may animate from editor-authored starting positions/waypoints, not invented runtime coordinates. Migrate legacy rendering before claiming full compliance.
+- Register new dialogue data in assets/data/dialogue_catalog.json; common beat syntax is scripts/journey/lesson_sequence.gd. Dialogue IDs do not include coordinates or display names. Separate content, NPC placement and completion. WordBook is the only learning and encounter progress writer; do not introduce another vocabulary save or session-local completion flag. Use first-attempt prompt IDs for retries and keep HSK core and supplemental counts separate. Repeatable optional reviews remain available after first completion.
