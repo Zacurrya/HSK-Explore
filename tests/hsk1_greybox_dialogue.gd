@@ -15,6 +15,8 @@ func _initialize() -> void:
 					assert(not beat.accepted_tokens.is_empty())
 					assert(beat.requires_known_tokens)
 	var covered := {}
+	var catalog := preload("res://scripts/journey/dialogue_catalog.gd").new()
+	var ambient := {}
 	for recipe in recipes:
 		var root := (load("res://"+String(recipe.path)) as PackedScene).instantiate()
 		for item in recipe.nodes:
@@ -26,10 +28,17 @@ func _initialize() -> void:
 			assert(bubble.applies_to(recipe.id))
 			assert(bubble.get_meta("draft_encounter_ids") == PackedStringArray(item.ids))
 			assert(bubble.position + bubble.interaction_offset == Vector2.ZERO)
+			if item.has("ambient_id"):
+				assert(bubble.kind == "white" and bubble.dialogue_id == item.ambient_id)
+				assert(actor.get_meta("dialogue_id") == item.ambient_id)
+				assert(not catalog.get_entry(item.ambient_id).is_empty())
+				assert(not ambient.has(item.ambient_id))
+				ambient[item.ambient_id] = true
 			for id in item.ids:
 				assert(entries.has(id))
 				covered[id] = true
 		root.free()
 	assert(covered.size() == entries.size())
-	print("Greybox encounter IDs, exercises and native speech bubbles passed")
+	assert(ambient.size() == 118)
+	print("Greybox encounter IDs, exercises, ambient dialogue and native speech bubbles passed")
 	quit()

@@ -59,7 +59,7 @@ func _run() -> void:
 				"npc":
 					var actor := Node2D.new()
 					actor.position = Vector2(item.x,item.y)
-					actor.set_meta("dialogue_id",item.ids[0] if not item.ids.is_empty() else "")
+					actor.set_meta("dialogue_id",item.get("ambient_id",item.ids[0] if not item.ids.is_empty() else ""))
 					actor.set_meta("dialogue_ids",PackedStringArray(item.ids))
 					actor.set_meta("locations",PackedStringArray(item.zones))
 					_attach(parent,actor,item.name,root)
@@ -76,7 +76,7 @@ func _run() -> void:
 					bubble.interaction_offset = Vector2(0,84)
 					bubble.room_keys = PackedStringArray([recipe.id])
 					bubble.kind = item.get("bubble_kind","white" if item.ids.is_empty() else "orange")
-					bubble.dialogue_id = item.ids[0] if not item.ids.is_empty() else ""
+					bubble.dialogue_id = item.get("ambient_id",item.ids[0] if not item.ids.is_empty() else "")
 					bubble.set_meta("draft_encounter_ids",PackedStringArray(item.ids))
 					_attach(actor,bubble,"InteractionBubble",root)
 					continue
