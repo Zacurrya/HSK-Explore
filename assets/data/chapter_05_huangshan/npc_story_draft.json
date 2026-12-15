@@ -9,7 +9,8 @@
     "never_reveal_clue_english": true,
     "model_then_independent_construction": true,
     "delayed_review": "Use contextual review pools and the 300-word ledger; early evidence is not proof of learning. No new targets at bosses.",
-    "implementation": "Draft sequence schema intentionally not dispatched by runtime until scene, interaction, pronunciation, and prompt wiring are implemented."
+    "implementation": "Draft sequence schema intentionally not dispatched by runtime until scene, interaction, pronunciation, and prompt wiring are implemented.",
+    "dialogue_revision": "Natural NPC context, separate grammar and Hanzi notes, model before independent production, and delayed recall. Runtime must check introduced tokens and never make optional practice a story gate."
   },
   "encounters": [
     {
@@ -103,8 +104,7 @@
         },
         {
           "type": "context_production_draft",
-          "designer_activity": "Describe tomorrow's weather from a different icon.",
-          "prompt": "Build the complete Mandarin sentence meaning “It is hot today.”.",
+          "prompt": "Build the complete Mandarin sentence meaning “It is hot today.”",
           "accepted_tokens": [
             [
               "今天",
@@ -134,8 +134,9 @@
             "时间",
             "家人"
           ],
-          "context": "Separate review card: show the corresponding familiar object, sign or situation; ask for one Mandarin word with its English meaning, without showing the answer.",
-          "first_attempt_only": true
+          "context": "Ask for one already introduced Mandarin vocabulary item from the pool, without displaying its answer. Rotate the pool on later encounters; skip unknown items.",
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         }
       ],
       "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
@@ -230,11 +231,10 @@
         },
         {
           "type": "context_production_draft",
-          "designer_activity": "Match 雨 and 雪; explain 雨 above 雪 as a component. Choose a sheltered fictional route.",
-          "prompt": "Type the Mandarin word or phrase meaning “It's raining today.”.",
+          "prompt": "The forecast shows rain tomorrow. Say “It will rain tomorrow.”",
           "accepted_tokens": [
             [
-              "今天",
+              "明天",
               "下雨"
             ]
           ],
@@ -255,8 +255,9 @@
           "pool": [
             "时间"
           ],
-          "context": "Separate review card: show the corresponding familiar object, sign or situation; ask for one Mandarin word with its English meaning, without showing the answer.",
-          "first_attempt_only": true
+          "context": "Ask for one already introduced Mandarin vocabulary item from the pool, without displaying its answer. Rotate the pool on later encounters; skip unknown items.",
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         }
       ],
       "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
@@ -363,8 +364,7 @@
         },
         {
           "type": "context_production_draft",
-          "designer_activity": "Request two items of clothing; review prices and 件.",
-          "prompt": "Build the complete Mandarin sentence meaning “I want to buy two items of clothing.”.",
+          "prompt": "Build the complete Mandarin sentence meaning “I want to buy two items of clothing.”",
           "accepted_tokens": [
             [
               "我",
@@ -398,8 +398,9 @@
             "冷",
             "热"
           ],
-          "context": "Use one due item from the earlier encounter in a new exchange at Lodge shop.",
-          "first_attempt_only": true
+          "context": "Ask for one already introduced Mandarin vocabulary item from the pool, without displaying its answer. Rotate the pool on later encounters; skip unknown items.",
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         }
       ],
       "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
@@ -486,11 +487,10 @@
         },
         {
           "type": "context_production_draft",
-          "designer_activity": "Find the new item and describe the things on the shelf.",
-          "prompt": "Build the complete Mandarin sentence meaning “This item of clothing is new.”.",
+          "prompt": "Point to the other garment and say “That item of clothing is new.”",
           "accepted_tokens": [
             [
-              "这",
+              "那",
               "件",
               "衣服",
               "很",
@@ -519,8 +519,9 @@
             "下雨",
             "雪"
           ],
-          "context": "Use one due item from the earlier encounter in a new exchange at Lodge shop.",
-          "first_attempt_only": true
+          "context": "Ask for one already introduced Mandarin vocabulary item from the pool, without displaying its answer. Rotate the pool on later encounters; skip unknown items.",
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         }
       ],
       "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
@@ -613,12 +614,11 @@
         },
         {
           "type": "grammar_note",
-          "text": "The up/down characters can be remembered by the stroke above or below a reference line.",
+          "text": "上 and 下 are directional characters: the short mark is above or below the horizontal reference line.",
           "presentation": "separate teaching card; annotate Hanzi when examples are displayed"
         },
         {
           "type": "context_production_draft",
-          "designer_activity": "First learn 前 and later combine with 边; use 上/下 on marked fictional paths.",
           "prompt": "Type the single Mandarin direction character meaning ‘down’.",
           "accepted_tokens": [
             [
@@ -645,8 +645,9 @@
             "衣服",
             "件"
           ],
-          "context": "Use one due item from the earlier encounter in a new exchange at Trail junction.",
-          "first_attempt_only": true
+          "context": "Ask for one already introduced Mandarin vocabulary item from the pool, without displaying its answer. Rotate the pool on later encounters; skip unknown items.",
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         }
       ],
       "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
@@ -739,7 +740,6 @@
         },
         {
           "type": "context_production_draft",
-          "designer_activity": "Use 里 and 外 with known 在 before adding 边; identify the person behind the lodge.",
           "prompt": "Type the single Mandarin position character meaning ‘inside’.",
           "accepted_tokens": [
             [
@@ -765,8 +765,9 @@
             "东西",
             "新"
           ],
-          "context": "Use one due item from the earlier encounter in a new exchange at Lodge entrance.",
-          "first_attempt_only": true
+          "context": "Ask for one already introduced Mandarin vocabulary item from the pool, without displaying its answer. Rotate the pool on later encounters; skip unknown items.",
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         }
       ],
       "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
@@ -847,7 +848,7 @@
         },
         {
           "type": "grammar_note",
-          "text": "Position words follow the noun they locate; use zai before the place phrase.",
+          "text": "Place 在 before the location: 他在外边。Put 里 after the noun for inside: 她在房间里。",
           "presentation": "separate teaching card; annotate Hanzi when examples are displayed"
         },
         {
@@ -878,11 +879,18 @@
         },
         {
           "type": "context_production_draft",
-          "designer_activity": "Give a different location using 前边 or 后边 after showing the compound meanings.",
-          "prompt": "Build the complete Mandarin sentence meaning “He's outside.”.",
+          "prompt": "Tell the volunteer “My friend is outside.”",
           "accepted_tokens": [
             [
-              "他",
+              "我",
+              "朋友",
+              "在",
+              "外边"
+            ],
+            [
+              "我",
+              "的",
+              "朋友",
               "在",
               "外边"
             ]
@@ -907,8 +915,9 @@
             "下",
             "前"
           ],
-          "context": "Use one due item from the earlier encounter in a new exchange at Shelter path.",
-          "first_attempt_only": true
+          "context": "Ask for one already introduced Mandarin vocabulary item from the pool, without displaying its answer. Rotate the pool on later encounters; skip unknown items.",
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         }
       ],
       "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
@@ -1001,11 +1010,10 @@
         },
         {
           "type": "context_production_draft",
-          "designer_activity": "Read one and a half hours and identify half of a group.",
-          "prompt": "Build the complete Mandarin sentence meaning “Half an hour.”.",
+          "prompt": "Say “One hour.” (duration phrase)",
           "accepted_tokens": [
             [
-              "半",
+              "一",
               "个",
               "小时"
             ]
@@ -1030,8 +1038,9 @@
             "里",
             "外"
           ],
-          "context": "Use one due item from the earlier encounter in a new exchange at Departure board.",
-          "first_attempt_only": true
+          "context": "Ask for one already introduced Mandarin vocabulary item from the pool, without displaying its answer. Rotate the pool on later encounters; skip unknown items.",
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         }
       ],
       "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
@@ -1138,12 +1147,17 @@
         },
         {
           "type": "context_production_draft",
-          "designer_activity": "Read a second clock; ask 什么时候 after demonstration; distinguish clock time from 正在.",
-          "prompt": "Build the complete Mandarin sentence meaning “It's 8:30 now.”.",
+          "prompt": "Read the other clock: “It's nine thirty now.”",
           "accepted_tokens": [
             [
               "现在",
-              "八",
+              "九",
+              "点",
+              "半"
+            ],
+            [
+              "现在",
+              "九",
               "点",
               "三",
               "十",
@@ -1172,8 +1186,9 @@
             "外边",
             "边"
           ],
-          "context": "Use one due item from the earlier encounter in a new exchange at Departure board.",
-          "first_attempt_only": true
+          "context": "Ask for one already introduced Mandarin vocabulary item from the pool, without displaying its answer. Rotate the pool on later encounters; skip unknown items.",
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         }
       ],
       "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
@@ -1257,12 +1272,11 @@
         },
         {
           "type": "context_production_draft",
-          "designer_activity": "Identify the third room and read code 零八.",
-          "prompt": "Build the complete Mandarin sentence meaning “The first room.”.",
+          "prompt": "Point at the next room and say “The second room.” (short phrase)",
           "accepted_tokens": [
             [
               "第",
-              "一",
+              "二",
               "个",
               "房间"
             ]
@@ -1288,8 +1302,9 @@
             "一半",
             "小时"
           ],
-          "context": "Use one due item from the earlier encounter in a new exchange at Lodge room board.",
-          "first_attempt_only": true
+          "context": "Ask for one already introduced Mandarin vocabulary item from the pool, without displaying its answer. Rotate the pool on later encounters; skip unknown items.",
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         }
       ],
       "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
@@ -1382,13 +1397,12 @@
         },
         {
           "type": "grammar_note",
-          "text": "Listening is an action; hearing is the successful result. Compare looking versus seeing. The mouth component in the listening character is a useful visual cue.",
+          "text": "听 is listening; 听见 means actually hearing. 见 signals successful perception, as in 看见. 了 in 我听见了 marks the completed event.",
           "presentation": "separate teaching card; annotate Hanzi when examples are displayed"
         },
         {
           "type": "context_production_draft",
-          "designer_activity": "Contrast 听 with 听见, and recall 看/看见; ask a known location question.",
-          "prompt": "Build the complete Mandarin sentence meaning “I heard it.”.",
+          "prompt": "Build the complete Mandarin sentence meaning “I heard it.”",
           "accepted_tokens": [
             [
               "我",
@@ -1416,8 +1430,9 @@
             "时候",
             "现在"
           ],
-          "context": "Use one due item from the earlier encounter in a new exchange at Foggy trail shelter.",
-          "first_attempt_only": true
+          "context": "Ask for one already introduced Mandarin vocabulary item from the pool, without displaying its answer. Rotate the pool on later encounters; skip unknown items.",
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         }
       ],
       "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
@@ -1510,11 +1525,10 @@
         },
         {
           "type": "context_production_draft",
-          "designer_activity": "Build a sentence describing who is speaking now; ask a question.",
-          "prompt": "Build the complete Mandarin sentence meaning “He's speaking right now.”.",
+          "prompt": "Point to the woman and say “She is speaking right now.”",
           "accepted_tokens": [
             [
-              "他",
+              "她",
               "正在",
               "说话"
             ]
@@ -1538,8 +1552,9 @@
             "第",
             "零"
           ],
-          "context": "Use one due item from the earlier encounter in a new exchange at Shelter.",
-          "first_attempt_only": true
+          "context": "Ask for one already introduced Mandarin vocabulary item from the pool, without displaying its answer. Rotate the pool on later encounters; skip unknown items.",
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         }
       ],
       "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
@@ -1637,11 +1652,18 @@
         },
         {
           "type": "context_production_draft",
-          "designer_activity": "Tell the lodge host that another guest is ill; identify 看病 in a sign.",
-          "prompt": "Build the complete Mandarin sentence meaning “I've fallen ill.”.",
+          "prompt": "Tell the receptionist “My friend has fallen ill.”",
           "accepted_tokens": [
             [
               "我",
+              "朋友",
+              "生病",
+              "了"
+            ],
+            [
+              "我",
+              "的",
+              "朋友",
               "生病",
               "了"
             ]
@@ -1666,8 +1688,9 @@
             "听见",
             "问"
           ],
-          "context": "Use one due item from the earlier encounter in a new exchange at Shelter.",
-          "first_attempt_only": true
+          "context": "Ask for one already introduced Mandarin vocabulary item from the pool, without displaying its answer. Rotate the pool on later encounters; skip unknown items.",
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         }
       ],
       "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
@@ -1759,14 +1782,29 @@
           "natural": "The doctor is here."
         },
         {
+          "type": "model",
+          "tokens": [
+            "医生",
+            "在",
+            "这里"
+          ],
+          "literal": "doctor · at · here",
+          "natural": "The doctor is here.",
+          "requires_known_tokens": true
+        },
+        {
           "type": "context_production_draft",
-          "designer_activity": "Ask where the doctor is; identify the hospital and practise an apology.",
-          "prompt": "Build the complete Mandarin sentence meaning “The doctor is here.”.",
+          "prompt": "Ask “Where is the doctor?”",
           "accepted_tokens": [
             [
               "医生",
               "在",
-              "这里"
+              "哪儿"
+            ],
+            [
+              "医生",
+              "在",
+              "哪里"
             ]
           ],
           "first_attempt_only": true,
@@ -1789,8 +1827,9 @@
             "说",
             "说话"
           ],
-          "context": "Use one due item from the earlier encounter in a new exchange at Fictional clinic.",
-          "first_attempt_only": true
+          "context": "Ask for one already introduced Mandarin vocabulary item from the pool, without displaying its answer. Rotate the pool on later encounters; skip unknown items.",
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         }
       ],
       "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
@@ -1865,8 +1904,7 @@
         },
         {
           "type": "context_production_draft",
-          "designer_activity": "Respond naturally to an apology and distinguish 没事 as reassurance.",
-          "prompt": "Type the Mandarin word or phrase meaning “It's okay.”.",
+          "prompt": "Type the Mandarin word or phrase meaning “It's okay.”",
           "accepted_tokens": [
             [
               "没关系"
@@ -1890,8 +1928,9 @@
             "生病",
             "看病"
           ],
-          "context": "Use one due item from the earlier encounter in a new exchange at Shelter return.",
-          "first_attempt_only": true
+          "context": "Ask for one already introduced Mandarin vocabulary item from the pool, without displaying its answer. Rotate the pool on later encounters; skip unknown items.",
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         }
       ],
       "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
@@ -1987,7 +2026,7 @@
         },
         {
           "type": "grammar_note",
-          "text": "Learned skill, ability in the circumstances, and permission are distinct uses. Model each before asking a new question.",
+          "text": "可以 asks permission; 能 often concerns ability or circumstances; 会 can mean a learned skill. Practise 我可以休息吗？ first.",
           "presentation": "separate teaching card; annotate Hanzi when examples are displayed"
         },
         {
@@ -2017,13 +2056,13 @@
         },
         {
           "type": "context_production_draft",
-          "designer_activity": "Demonstrate 能 as ability/circumstance, 会 learned skill, 可以 permission; ask to rest or say you know how to speak.",
-          "prompt": "Build the complete Mandarin sentence meaning “May I rest?”.",
+          "prompt": "Ask the host “May I drink water?”",
           "accepted_tokens": [
             [
               "我",
               "可以",
-              "休息",
+              "喝",
+              "水",
               "吗"
             ]
           ],
@@ -2048,8 +2087,9 @@
             "医院",
             "对不起"
           ],
-          "context": "Use one due item from the earlier encounter in a new exchange at Shelter desk.",
-          "first_attempt_only": true
+          "context": "Ask for one already introduced Mandarin vocabulary item from the pool, without displaying its answer. Rotate the pool on later encounters; skip unknown items.",
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         }
       ],
       "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
@@ -2166,13 +2206,12 @@
         },
         {
           "type": "context_production_draft",
-          "designer_activity": "Contrast 没有 with 不要; describe a different weather condition.",
-          "prompt": "Build the complete Mandarin sentence meaning “I'm a little cold.”.",
+          "prompt": "Tell the hiker “I'm a little hot.”",
           "accepted_tokens": [
             [
               "我",
               "有点儿",
-              "冷"
+              "热"
             ]
           ],
           "first_attempt_only": true,
@@ -2194,8 +2233,9 @@
             "没关系",
             "没事"
           ],
-          "context": "Use one due item from the earlier encounter in a new exchange at Shelter bench.",
-          "first_attempt_only": true
+          "context": "Ask for one already introduced Mandarin vocabulary item from the pool, without displaying its answer. Rotate the pool on later encounters; skip unknown items.",
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         }
       ],
       "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
@@ -2296,13 +2336,12 @@
         },
         {
           "type": "context_production_draft",
-          "designer_activity": "Compare 有点儿热 and 太热了, demonstrating each before recall.",
-          "prompt": "Build the complete Mandarin sentence meaning “It's too cold outside.”.",
+          "prompt": "Describe the weather instead: “It's too hot today.”",
           "accepted_tokens": [
             [
-              "外边",
+              "今天",
               "太",
-              "冷",
+              "热",
               "了"
             ]
           ],
@@ -2327,8 +2366,9 @@
             "可以",
             "会"
           ],
-          "context": "Use one due item from the earlier encounter in a new exchange at Shelter doorway.",
-          "first_attempt_only": true
+          "context": "Ask for one already introduced Mandarin vocabulary item from the pool, without displaying its answer. Rotate the pool on later encounters; skip unknown items.",
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         }
       ],
       "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
@@ -2400,14 +2440,14 @@
         },
         {
           "type": "context_production_draft",
-          "designer_activity": "Describe the action with 做; revisit 杯子 and learned ability.",
-          "prompt": "Build the complete Mandarin sentence meaning “What can you make?”.",
+          "prompt": "Ask the cook “Can you make tea?”",
           "accepted_tokens": [
             [
               "你",
               "会",
               "做",
-              "什么"
+              "茶",
+              "吗"
             ]
           ],
           "first_attempt_only": true,
@@ -2431,8 +2471,9 @@
             "没有",
             "有点儿"
           ],
-          "context": "Use one due item from the earlier encounter in a new exchange at Lodge kitchen.",
-          "first_attempt_only": true
+          "context": "Ask for one already introduced Mandarin vocabulary item from the pool, without displaying its answer. Rotate the pool on later encounters; skip unknown items.",
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         }
       ],
       "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
@@ -2484,10 +2525,69 @@
           "natural": "Did you hear it?"
         },
         {
-          "type": "review_activity_draft",
-          "designer_activity": "Three trail tokens: location, departure time and a spoken request. Earn Anhui seal and clue 3.",
-          "prompt": "Review: respond to a familiar spoken request.",
-          "grading": "author variable tasks before runtime; no automatic score"
+          "type": "context_production_draft",
+          "prompt": "Say “My friend is in the room.”",
+          "accepted_tokens": [
+            [
+              "我",
+              "朋友",
+              "在",
+              "房间",
+              "里"
+            ],
+            [
+              "我",
+              "的",
+              "朋友",
+              "在",
+              "房间",
+              "里"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true,
+          "review_only": true,
+          "feedback": "Show correction after attempt; offer practice before retry. Never introduce new vocabulary during assessment."
+        },
+        {
+          "type": "context_production_draft",
+          "prompt": "Read the departure clock: “It's eight thirty now.”",
+          "accepted_tokens": [
+            [
+              "现在",
+              "八",
+              "点",
+              "半"
+            ],
+            [
+              "现在",
+              "八",
+              "点",
+              "三",
+              "十",
+              "分"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true,
+          "review_only": true,
+          "feedback": "Show correction after attempt; offer practice before retry. Never introduce new vocabulary during assessment."
+        },
+        {
+          "type": "context_production_draft",
+          "prompt": "Ask “May I rest?”",
+          "accepted_tokens": [
+            [
+              "我",
+              "可以",
+              "休息",
+              "吗"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true,
+          "review_only": true,
+          "feedback": "Show correction after attempt; offer practice before retry. Never introduce new vocabulary during assessment."
         },
         {
           "type": "npc_resolution",
@@ -2505,16 +2605,18 @@
           "pool": [
             "太"
           ],
-          "context": "Use one due item from the earlier encounter in a new exchange at Summit terrace.",
-          "first_attempt_only": true
+          "context": "Ask for one already introduced Mandarin vocabulary item from the pool, without displaying its answer. Rotate the pool on later encounters; skip unknown items.",
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "delayed_recall",
           "pool": [
             "做"
           ],
-          "context": "The keeper asks about a craft. Ask for the one Mandarin verb meaning ‘make / do’.",
-          "first_attempt_only": true
+          "context": "Ask for one already introduced Mandarin vocabulary item from the pool, without displaying its answer. Rotate the pool on later encounters; skip unknown items.",
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         }
       ],
       "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
