@@ -37,3 +37,9 @@ Run headless project import plus tests/pudong_journey.gd (default and CUSTOM=1),
 - Authored literal dialogue, questions, pinyin and token arrays in migrated controllers and taxi are now in chapter-specific JSON. Tone guidance, examples and questions live in chapter 1 pudong.json. Generic UI labels and several mixed dynamic prompts remain in code; migration is not exhaustive. Fixed stale arrival data paths in WordBook.
 - Legacy drawing remains because layout_canvas.gd still has both painter and baked-replay paths and only two shared baked layout files remain. Native location tests inspect recipe roots and specific geometry, but do not prove fallback coverage for every runtime mode. Do not delete those paths blindly. Future removal requires per-room visual parity and explicit native chunk checks, particularly moving/foreground layers.
 - Validation: static method/JSON reference checks performed during extraction; Godot import, gameplay, visual parity, and full regression suite not executed from this connector.
+
+### Follow-up checks
+
+- The Maglev phase enum is now owned by the transit controller and shared by Journey/player movement. Shared sentence and UI helpers are imported by feature controllers directly.
+- Added a debug-only, once-per-chunk warning whenever legacy layout drawing is actually reached; use it with the existing visual tests to identify the remaining fallback calls without flooding the log. No fallback geometry was removed.
+- Added tests/runtime_architecture.gd to load the real Journey, verify feature delegation and arrival data, and exercise shared sentence normalization and the moved translation card. Execute with a disposable user-data directory. This is a test addition, not a recorded passing run.

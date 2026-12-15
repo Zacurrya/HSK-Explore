@@ -1,6 +1,7 @@
 extends RefCounted
 ## airport encounters: feature logic; Journey retains session and UI ownership.
 var game
+const SentenceInput := preload("res://scripts/ui/sentence_input.gd")
 var content: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/chapter_01_arrival/airport_dialogue.json"))
 
 func _init(host) -> void:
@@ -28,10 +29,10 @@ func _passport_origin_recall() -> void:
 	game._label("PASSPORT OFFICER",Rect2(98,196,444,18),12,game.MINT)
 	game._ruby(content["passport_origin_recall_text_2"],Rect2(98,218,444,43),19,12,game.book.understood(content["passport_origin_recall_tokens_1"]).reading)
 	game._label(content["passport_origin_recall_text_3"],Rect2(98,263,444,21),13)
-	var answers = ["Which country are you from?","What is your name?"]
+	var answers: Array = content.passport_origin_choices.duplicate()
 	answers.shuffle()
 	for i in range(2):
-		game._button(answers[i],Rect2(108+i*218,291,206,30),_passport_origin_answer.bind(answers[i]=="Which country are you from?"))
+		game._button(answers[i],Rect2(108+i*218,291,206,30),_passport_origin_answer.bind(answers[i]==content.passport_origin_choices[0]))
 
 func _passport_origin_answer(correct: bool) -> void:
 	game.book.record_chapter_answer(correct)
@@ -109,7 +110,7 @@ func _bag_man_context() -> void:
 	game._clear()
 	game._panel(Rect2(53,190,534,147))
 	game._label("ELDERLY MAN",Rect2(65,196,510,20),12,game.MINT)
-	var reading = "nà shì nǐ de bāo "+("ma" if game.book.records.has("吗") else "?")+" _"
+	var reading = String(content.bag_context_reading_prefix)+("ma" if game.book.records.has("吗") else "?")+" _"
 	game._ruby(content["bag_man_context_text_1"],Rect2(65,220,510,45),19,12,reading)
 	game._label(content["bag_man_context_text_2"],Rect2(65,267,510,30),13)
 	game._button("Continue",Rect2(394,300,174,28),_bag_man_particle,true)
@@ -129,11 +130,11 @@ func _bag_man_recall() -> void:
 	game._label("YOUR TURN",Rect2(98,196,444,18),12,game.MINT)
 	game._ruby(content["bag_man_recall_text_1"],Rect2(98,218,444,43),19,12,content["bag_man_recall_text_2"])
 	game._label(content["bag_man_recall_text_3"],Rect2(98,263,444,21),13)
-	game._word_button("吗",Rect2(185,286,120,40),_bag_man_answer.bind(true),false,"","ma")
-	game._word_button("的",Rect2(335,286,120,40),_bag_man_answer.bind(false),false,"","de")
+	game._word_button(content.particle_question,Rect2(185,286,120,40),_bag_man_answer.bind(true),false,"","ma")
+	game._word_button(content.particle_possessive,Rect2(335,286,120,40),_bag_man_answer.bind(false),false,"","de")
 
 func _bag_man_answer(correct: bool) -> void:
-	game.book.grade("吗",correct,game.current.source,not game.review_active and not game.book_only)
+	game.book.grade(content.particle_question,correct,game.current.source,not game.review_active and not game.book_only)
 	if not correct:
 		game._note("ELDERLY MAN",content["bag_man_answer_text_1"],_bag_man_recall,"Try again")
 		return
@@ -164,7 +165,7 @@ func _bag_water_reply() -> void:
 	game._button("Need a hint?",Rect2(419,286,107,34),_bag_water_hint)
 
 func _bag_water_typed(value: String) -> void:
-	game.SentenceInput.submit(value,game,content["bag_water_typed_text_1"],content["bag_water_typed_text_2"],_bag_man_recall)
+	SentenceInput.submit(value,game,content["bag_water_typed_text_1"],content["bag_water_typed_text_2"],_bag_man_recall)
 
 func _bag_water_hint() -> void:
 	game._bag_response_order(content["bag_water_hint_text_2"],content["bag_water_hint_tokens_1"],content["bag_water_hint_text_3"],_bag_man_recall)

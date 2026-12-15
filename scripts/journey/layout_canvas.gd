@@ -5,6 +5,7 @@ extends Node2D
 const LAYOUT_DIR := "res://scenes/shared/layouts/"
 const AIRPORT_TILES := preload("res://assets/tilesets/airport_native.tres")
 var _layout_cache: Dictionary = {}
+var _reported_runtime_fallbacks: Dictionary = {}
 var _bake_root: Node2D
 var _tile_batch: TileMapLayer
 
@@ -12,6 +13,9 @@ func layout_chunk(key: String, painter: Callable) -> void:
 	if _bake_root != null:
 		painter.call()
 		return
+	if OS.is_debug_build() and not _reported_runtime_fallbacks.has(key):
+		_reported_runtime_fallbacks[key] = true
+		push_warning("Legacy runtime layout fallback: %s; verify native scene coverage before removing." % key)
 	if not _layout_cache.has(key):
 		var path := LAYOUT_DIR + key + ".tscn"
 		var packed: PackedScene = load(path) as PackedScene if ResourceLoader.exists(path) else null

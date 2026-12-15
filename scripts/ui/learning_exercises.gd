@@ -1,6 +1,8 @@
 extends RefCounted
 ## learning exercises: feature logic; Journey retains session and UI ownership.
 var game
+const Ruby := preload("res://scripts/ui/pinyin_line.gd")
+const PixelUI := preload("res://scripts/ui/pixel_ui.gd")
 
 func _init(host) -> void:
 	game = host
@@ -10,7 +12,7 @@ func _tile_width(word: String) -> float:
 		return 39
 	if game.tile_widths.has(word):
 		return game.tile_widths[word]
-	var glyph = game.Ruby.new(word,"",game.TILE_HANZI,game.TILE_PINYIN)
+	var glyph = Ruby.new(word,"",game.TILE_HANZI,game.TILE_PINYIN)
 	var width = maxf(36,ceilf(glyph.get_combined_minimum_size().x)+10)
 	glyph.free()
 	game.tile_widths[word] = width
@@ -55,7 +57,7 @@ func _sentence_order() -> void:
 		if tile.is_empty():
 			slot = game._button("",rect,func(): pass)
 			slot.focus_mode = Control.FOCUS_NONE
-			slot.add_theme_stylebox_override("normal",game.PixelUI.frame(Color("#0b162c"),Color("#627699"),4))
+			slot.add_theme_stylebox_override("normal",PixelUI.frame(Color("#0b162c"),Color("#627699"),4))
 		else:
 			slot = game._word_button(tile,rect,_place_tile.bind("",i))
 		slot.name = "Slot"+str(i)
@@ -88,7 +90,7 @@ func _drag_word(_at: Vector2, button: Button, word: String) -> Variant:
 	var preview = PanelContainer.new()
 	preview.add_theme_stylebox_override("panel",button.get_theme_stylebox("focus"))
 	preview.custom_minimum_size = button.size
-	preview.add_child(game.Ruby.new(word,"",game.TILE_HANZI,game.TILE_PINYIN,game.PAPER,game.MINT))
+	preview.add_child(Ruby.new(word,"",game.TILE_HANZI,game.TILE_PINYIN,game.PAPER,game.MINT))
 	button.set_drag_preview(preview)
 	return word
 

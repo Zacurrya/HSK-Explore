@@ -54,7 +54,7 @@ func _taxi_country() -> void:
 	game._recall(content["taxi_country_text_1"],content["taxi_country_text_2"],_taxi_origin_sentence)
 
 func _taxi_origin_sentence() -> void:
-	_taxi_sentence("Reply: I am American.","我是美国人。","wǒ shì měi guó rén _",_taxi_speak)
+	_taxi_sentence(content["origin_reply"][0],content["origin_reply"][1],content["origin_reply"][2],_taxi_speak)
 
 func _taxi_speak() -> void:
 	game.current.source = game.book.route.taxi.source
@@ -74,11 +74,11 @@ func _taxi_recall_ma() -> void:
 	game._panel(Rect2(88,190,464,147))
 	game._label(content["taxi_recall_ma_text_1"],Rect2(98,198,444,24),13)
 	game._ruby(content["taxi_recall_ma_text_2"],Rect2(98,228,444,43),19,12,content["taxi_recall_ma_text_3"])
-	game._word_button("吗",Rect2(108,283,206,40),_taxi_ma_answer.bind(true),false,"","ma")
-	game._word_button("的",Rect2(326,283,206,40),_taxi_ma_answer.bind(false),false,"","de")
+	game._word_button(content.particle_question,Rect2(108,283,206,40),_taxi_ma_answer.bind(true),false,"","ma")
+	game._word_button(content.particle_possessive,Rect2(326,283,206,40),_taxi_ma_answer.bind(false),false,"","de")
 
 func _taxi_ma_answer(correct: bool) -> void:
-	game.book.grade("吗",correct,game.current.source,false)
+	game.book.grade(content.particle_question,correct,game.current.source,false)
 	game._clear()
 	game._panel(Rect2(88,190,464,147))
 	game._ruby(content["taxi_ma_answer_text_1"],Rect2(98,199,444,43),19,12,content["taxi_ma_answer_text_2"])
@@ -87,7 +87,7 @@ func _taxi_ma_answer(correct: bool) -> void:
 	game._button("Continue",Rect2(394,298,148,30),_taxi_question_sentence,true)
 
 func _taxi_question_sentence() -> void:
-	_taxi_sentence("Write: Do you speak Chinese?","你说中文吗？","nǐ shuō zhōng wén ma _",_taxi_name)
+	_taxi_sentence(content["language_question"][0],content["language_question"][1],content["language_question"][2],_taxi_name)
 
 func _taxi_name() -> void:
 	var line: Array = game.book.route.taxi.name
@@ -95,7 +95,7 @@ func _taxi_name() -> void:
 	game._recall(line[3],line[2],_taxi_name_sentence,line)
 
 func _taxi_name_sentence() -> void:
-	_taxi_sentence("Write: What is your name?","你叫什么名字？","nǐ jiào shén me míng zi _",_taxi_reply)
+	_taxi_sentence(content["name_question"][0],content["name_question"][1],content["name_question"][2],_taxi_reply)
 
 func _taxi_sentence(prompt: String, sentence: String, reading: String, done: Callable) -> void:
 	SentenceInput.show(game,prompt,sentence,reading,done)

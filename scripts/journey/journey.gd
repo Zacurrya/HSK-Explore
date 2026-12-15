@@ -47,7 +47,7 @@ var rain_audio: AudioStreamPlayer
 var in_lobby := false
 var phone_delay := -1.0
 var phone_audio: AudioStreamPlayer
-enum MaglevPhase { LINK, BRIDGE, TICKET, ATTENDANT, DOORS, CABIN }
+const MaglevPhase = preload("res://scripts/chapter_01_arrival/transit_journey.gd").MaglevPhase
 var maglev_phase := MaglevPhase.TICKET
 var attendant_voice: AudioStreamPlayer
 var walking_music_db := -14.0
@@ -1347,7 +1347,7 @@ func _submit_sentence() -> void:
 	learning_exercises._submit_sentence()
 
 func _translation_match(message := "Choose a Chinese word, then its meaning.") -> void:
-	learning_exercises._translation_match(message,then)
+	learning_exercises._translation_match(message)
 
 func _is_matched(word: String) -> bool:
 	return learning_exercises._is_matched(word)

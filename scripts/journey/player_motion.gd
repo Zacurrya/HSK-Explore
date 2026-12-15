@@ -1,6 +1,8 @@
 extends RefCounted
 ## player motion: feature logic; Journey retains session and UI ownership.
 var game
+const Art := preload("res://scripts/journey/terminal_art.gd")
+const MaglevPhase = preload("res://scripts/chapter_01_arrival/transit_journey.gd").MaglevPhase
 
 func _init(host) -> void:
 	game = host
@@ -29,7 +31,7 @@ func tick(delta: float) -> void:
 			game.art.ride = -1
 			game.art.room = "maglev_cabin"
 			game.art.feet = Vector2(266,209)
-			game.maglev_phase = game.MaglevPhase.CABIN
+			game.maglev_phase = MaglevPhase.CABIN
 			game._question()
 		return
 	if not game.walking:
@@ -84,7 +86,7 @@ func tick(delta: float) -> void:
 	if game.art.room in ["S02-water","S03","maglev_link","maglev_platform","S09-metro"]:
 		next = game.art.traffic.resolve(game.art.feet,next,game.current.source=="S03")
 	if game.art.room in ["S09-hotel","S09-night-street"]:
-		next = game.Art.RainyArrival.tree_collision(game.art.feet,next)
+		next = Art.RainyArrival.tree_collision(game.art.feet,next)
 		if next.distance_to(game.art.feet)<0.01:
 			game.destination = Vector2.ZERO
 	if game.art.room=="convenience_store":
@@ -248,7 +250,7 @@ func handle_input(event: InputEvent) -> void:
 				game.destination = Vector2(game.current.x,game.current.y) if point.y<game.current.y+7 else point.clamp(Vector2(2066,game.current.y-3),Vector2(2126,585))
 			return
 		for item in game.art.encounters:
-			var npc_x: float = game.Art.zone(item.section)*640+item.x
+			var npc_x: float = Art.zone(item.section)*640+item.x
 			if game.art.airport() and absf(point.x-npc_x)<19 and point.y>item.y-65 and point.y<item.y+7:
 				game.destination = Vector2(npc_x-29,item.y+12) if game.art.room=="link_walk" else Vector2(npc_x,231)
 				return

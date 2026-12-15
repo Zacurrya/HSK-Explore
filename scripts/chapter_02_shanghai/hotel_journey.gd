@@ -1,6 +1,7 @@
 extends RefCounted
 ## hotel journey: feature logic; Journey retains session and UI ownership.
 var game
+const SentenceInput := preload("res://scripts/ui/sentence_input.gd")
 var content: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/chapter_02_shanghai/hotel_dialogue.json"))
 
 func _init(host) -> void:
@@ -140,8 +141,8 @@ func _night_possessive() -> void:
 	game._label("YOUR TURN",Rect2(65,190,510,20),12,game.MINT)
 	game._label(content["night_possessive_text_1"],Rect2(65,211,510,23),15)
 	game._ruby(content["night_possessive_text_2"],Rect2(65,236,510,43),19,12,content["night_possessive_text_3"])
-	var left = game._word_button("的",Rect2(120,283,175,43),_night_possessive_answer.bind(true),false,"","de")
-	var right = game._word_button("吗",Rect2(345,283,175,43),_night_possessive_answer.bind(false),false,"","ma")
+	var left = game._word_button(content.particle_possessive,Rect2(120,283,175,43),_night_possessive_answer.bind(true),false,"","de")
+	var right = game._word_button(content.particle_question,Rect2(345,283,175,43),_night_possessive_answer.bind(false),false,"","ma")
 	left.focus_neighbor_right = left.get_path_to(right)
 	right.focus_neighbor_left = right.get_path_to(left)
 	left.focus_neighbor_left = left.get_path_to(left)
@@ -149,7 +150,7 @@ func _night_possessive() -> void:
 	game.tile_focus = left
 
 func _night_possessive_answer(correct: bool) -> void:
-	game.book.grade("的",correct,game.current.source,not game.review_active and not game.book_only)
+	game.book.grade(content.particle_possessive,correct,game.current.source,not game.review_active and not game.book_only)
 	game._clear()
 	game._panel(Rect2(53,184,534,153))
 	game._label("THAT’S IT" if correct else "REMINDER",Rect2(65,190,510,20),12,game.MINT)
@@ -309,7 +310,7 @@ func _night_shop_order() -> void:
 	_night_shop_sentence()
 
 func _night_shop_sentence() -> void:
-	game.SentenceInput.show(game,content["night_shop_sentence_text_1"],content["night_shop_sentence_text_2"],content["night_shop_sentence_text_3"],_night_shop_price)
+	SentenceInput.show(game,content["night_shop_sentence_text_1"],content["night_shop_sentence_text_2"],content["night_shop_sentence_text_3"],_night_shop_price)
 
 func _night_shop_price() -> void:
 	game._queue_vocab(content["night_shop_price_tokens_1"],0,_night_price_recall)
@@ -327,7 +328,7 @@ func _night_paid() -> void:
 	game._clear()
 	game._panel(Rect2(147,199,346,136))
 	game._label("CHECKOUT",Rect2(163,209,314,24),12,game.MINT)
-	game._label(content["night_paid_text_1"] % int(game.book.route.phone_prices[content["night_paid_text_2"]]),Rect2(160,237,320,33),15)
+	game._label(content["night_paid_text_1"] % int(game.book.route.phone_prices["Bread and water"]),Rect2(160,237,320,33),15)
 	game._button("Pay by phone",Rect2(176,283,138,32),game.phone_apps.at_shop.bind(game),true)
 	game._button("Cash",Rect2(328,283,136,32),_night_shop_exit)
 
@@ -352,7 +353,7 @@ func _night_price_guest() -> void:
 	game._night_dialogue("PASSERBY",content["night_price_guest_text_2"],content["night_price_guest_text_3"],content["night_price_guest_tokens_1"],_night_price_guest_answer)
 
 func _night_price_guest_answer() -> void:
-	game.SentenceInput.show(game,content["night_price_guest_answer_text_1"],content["night_price_guest_answer_text_2"],content["night_price_guest_answer_text_3"],_night_price_guest_done)
+	SentenceInput.show(game,content["night_price_guest_answer_text_1"],content["night_price_guest_answer_text_2"],content["night_price_guest_answer_text_3"],_night_price_guest_done)
 
 func _night_price_guest_done() -> void:
 	game._note("PASSERBY",content["night_price_guest_done_text_1"],_night_continue_home)

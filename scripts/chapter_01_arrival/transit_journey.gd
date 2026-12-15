@@ -1,29 +1,32 @@
 extends RefCounted
 ## transit journey: feature logic; Journey retains session and UI ownership.
 var game
+const Art := preload("res://scripts/journey/terminal_art.gd")
+const Pronunciation := preload("res://scripts/ui/pronunciation_library.gd")
+enum MaglevPhase { LINK, BRIDGE, TICKET, ATTENDANT, DOORS, CABIN }
 var content: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/chapter_01_arrival/transit_dialogue.json"))
 
 func _init(host) -> void:
 	game = host
 
 func _near_carriage() -> int:
-	for index in game.Art.CARRIAGE_DOORS.size():
-		if game.art.feet.distance_to(Vector2(game.Art.CARRIAGE_DOORS[index],231)) < 50:
+	for index in Art.CARRIAGE_DOORS.size():
+		if game.art.feet.distance_to(Vector2(Art.CARRIAGE_DOORS[index],231)) < 50:
 			return index+1
 	return 0
 
 func _maglev_interact() -> void:
 	match game.maglev_phase:
-		game.MaglevPhase.LINK:
-			game.maglev_phase = game.MaglevPhase.BRIDGE
+		MaglevPhase.LINK:
+			game.maglev_phase = MaglevPhase.BRIDGE
 			game.art.room = "maglev_link"
 			game.art.feet = Vector2(64,239)
 			game.current.x = 546
 			game.current.room = "PUDONG  •  TERMINAL LINK"
 			game.current.objective = "Follow the signs between T1 and T2 to the station"
 			game._hud()
-		game.MaglevPhase.BRIDGE:
-			game.maglev_phase = game.MaglevPhase.TICKET
+		MaglevPhase.BRIDGE:
+			game.maglev_phase = MaglevPhase.TICKET
 			game.art.room = "maglev_platform"
 			game.art.feet = Vector2(52,250)
 			game.current.x = 96
@@ -31,12 +34,12 @@ func _maglev_interact() -> void:
 			game.current.objective = "Look out at the Maglev platform"
 			game._hud()
 			_maglev_interact()
-		game.MaglevPhase.TICKET:
+		MaglevPhase.TICKET:
 			game._clear()
 			await game.fade.cross(func(): game.art.ticket_view = true)
 			await game.get_tree().create_timer(.8).timeout
 			_ticket_closeup()
-		game.MaglevPhase.ATTENDANT:
+		MaglevPhase.ATTENDANT:
 			game._clear()
 			game._panel(Rect2(173,220,294,117))
 			game._ruby(game.current.cards[1][0],Rect2(305,231,96,48),24,14,content["maglev_interact_text_1"])
@@ -48,7 +51,7 @@ func _maglev_interact() -> void:
 			game._button("Hear again",Rect2(187,292,126,32),_say_two)
 			game._button("Learn word",Rect2(326,292,126,32),game._teach.bind("二",game.current.cards[1][2]),true)
 			_say_two()
-		game.MaglevPhase.DOORS:
+		MaglevPhase.DOORS:
 			var carriage = _near_carriage()
 			if carriage == 2:
 				game._clear()
@@ -75,14 +78,14 @@ func _say_two() -> void:
 	if not is_instance_valid(game.attendant_voice):
 		game.attendant_voice = AudioStreamPlayer.new()
 		game.add_child(game.attendant_voice)
-	game.attendant_voice.stream = game.Pronunciation.clip("二")
+	game.attendant_voice.stream = Pronunciation.clip("二")
 	game.attendant_voice.play()
 
 func _board_metro() -> void:
 	game._clear()
 	game._panel(Rect2(128,82,384,253))
 	game._label(content["board_metro_text_1"],Rect2(139,89,362,23),12,game.MINT)
-	game._label(game.Art.LineTwo.itinerary(),Rect2(138,115,364,166),12)
+	game._label(Art.LineTwo.itinerary(),Rect2(138,115,364,166),12)
 	game._button("Get off at East Nanjing Road",Rect2(186,291,268,32),_arrive,true)
 
 func _arrive() -> void:
