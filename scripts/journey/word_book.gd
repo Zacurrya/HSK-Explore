@@ -54,7 +54,11 @@ func learn(word: String) -> void:
 		records[word] = {"level":0, "due":0, "hits":0, "places":[], "review_after":attempts+2}
 		save()
 
-func record_chapter_answer(correct: bool) -> void:
+func record_chapter_answer(correct: bool, prompt_id := 0) -> void:
+	if prompt_id>0:
+		if _graded_prompts.has(prompt_id):
+			return
+		_graded_prompts[prompt_id] = true
 	if file.has_section("chapter_1_complete"):
 		return
 	var key := "correct" if correct else "incorrect"

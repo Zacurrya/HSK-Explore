@@ -60,6 +60,7 @@ func _close_book() -> void:
 		game._return_to_place()
 
 func _recall(word: String, prompt: String, done: Callable, question: Array = []) -> void:
+	game.learning_prompt_id = game.book.begin_prompt()
 	game._clear()
 	game.answer = word
 	game.callback = done
@@ -129,7 +130,7 @@ func _grade(chosen: String, hinted := false) -> void:
 	var correct = chosen==game.answer
 	var place: String = game.art.room if game.art.room=="S09-night-street" else game.current.source
 	if not (hinted and correct):
-		game.book.grade(game.answer,correct,place,not game.review_active and not game.book_only)
+		game.book.grade(game.answer,correct,place,not game.review_active and not game.book_only,game.learning_prompt_id)
 	if correct and not hinted and game.book.records[game.answer].erase("missed_sentence"):
 		game.book.save()
 	if game.book.route.particles.has(game.answer):

@@ -45,3 +45,10 @@ static func run(game, item: Dictionary, done: Callable) -> void:
 		done.call()
 	game.chapter.game = game
 	game.chapter.run(item.get("beats",[]),0,finish)
+
+func group(prefix: String) -> Array:
+	var result: Array = []
+	for id in entries:
+		if String(id).begins_with(prefix):
+			result.append(get_entry(id))
+	return result

@@ -1,6 +1,8 @@
 extends RefCounted
 ## airport encounters: feature logic; Journey retains session and UI ownership.
 var game
+var bag_prompt_id := 0
+var passport_prompt_id := 0
 const SentenceInput := preload("res://scripts/ui/sentence_input.gd")
 var content: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/chapter_01_arrival/airport_dialogue.json"))
 
@@ -21,6 +23,7 @@ func _passport_show_document() -> void:
 	game._button("Continue",Rect2(263,295,114,30),game._inspect_photo,true)
 
 func _passport_origin() -> void:
+	passport_prompt_id = game.book.begin_prompt()
 	game._night_dialogue("PASSPORT OFFICER",content["passport_origin_text_2"],content["passport_origin_text_3"],content["passport_origin_tokens_1"],_passport_origin_recall)
 
 func _passport_origin_recall() -> void:
@@ -35,7 +38,7 @@ func _passport_origin_recall() -> void:
 		game._button(answers[i],Rect2(108+i*218,291,206,30),_passport_origin_answer.bind(answers[i]==content.passport_origin_choices[0]))
 
 func _passport_origin_answer(correct: bool) -> void:
-	game.book.record_chapter_answer(correct)
+	game.book.record_chapter_answer(correct,passport_prompt_id)
 	if not correct:
 		game._note("",content["passport_origin_answer_text_1"],_passport_origin_recall,"Try again")
 		return
@@ -87,6 +90,7 @@ func _passport_region_followup() -> void:
 	game._note("",content["passport_region_followup_text_1"],game._leave_desk,"Continue",Color("#f3dfbd"))
 
 func _collected_yellow_bag() -> void:
+	bag_prompt_id = game.book.begin_prompt()
 	game.art.picked = true
 	_bag_man_question(false)
 
@@ -134,7 +138,7 @@ func _bag_man_recall() -> void:
 	game._word_button(content.particle_possessive,Rect2(335,286,120,40),_bag_man_answer.bind(false),false,"","de")
 
 func _bag_man_answer(correct: bool) -> void:
-	game.book.grade(content.particle_question,correct,game.current.source,not game.review_active and not game.book_only)
+	game.book.grade(content.particle_question,correct,game.current.source,not game.review_active and not game.book_only,bag_prompt_id)
 	if not correct:
 		game._note("ELDERLY MAN",content["bag_man_answer_text_1"],_bag_man_recall,"Try again")
 		return

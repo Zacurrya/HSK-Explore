@@ -125,7 +125,7 @@ func _submit_sentence() -> void:
 		game._grade(game.answer)
 		return
 	game._clear()
-	game.book.grade(game.answer,false,game.current.source,not game.review_active and not game.book_only)
+	game.book.grade(game.answer,false,game.current.source,not game.review_active and not game.book_only,game.learning_prompt_id)
 	var gap: Array = game.exercise.tiles.duplicate()
 	var index = gap.find(game.answer)
 	if index>=0:
@@ -182,7 +182,7 @@ func _match_translation(word: String) -> void:
 
 func _show_matches() -> void:
 	game._clear()
-	game.book.grade(game.answer,false,game.current.source,not game.review_active and not game.book_only)
+	game.book.grade(game.answer,false,game.current.source,not game.review_active and not game.book_only,game.learning_prompt_id)
 	game._panel(Rect2(58,118,524,219))
 	game._label("TRANSLATIONS",Rect2(69,128,502,24),12,game.MINT)
 	for index in game.exercise.words.size():
@@ -193,6 +193,7 @@ func _show_matches() -> void:
 
 
 func _bag_response_order(prompt: String, tiles: Array, word: String, done: Callable) -> void:
+	game.learning_prompt_id = game.book.begin_prompt()
 	game.exercise = {"kind":"order","meaning":prompt,"tiles":tiles}
 	game.answer = word
 	game.callback = done
@@ -207,6 +208,7 @@ func _bag_response_order(prompt: String, tiles: Array, word: String, done: Calla
 
 
 func _begin_practice(word: String, prompt: String) -> void:
+	game.learning_prompt_id = game.book.begin_prompt()
 	if game.side_quiz:
 		game._recall(word,prompt,game._finish_side_word)
 		return

@@ -49,3 +49,7 @@ Run headless project import plus tests/pudong_journey.gd (default and CUSTOM=1),
 The former journey.gd is now game_session.gd. The native shared Journey scene retains its stable path and root node name. The script UID is preserved. Extracted 48 additional methods to traveller customisation, session cards, vocabulary review, interactions and the existing exercise controller. Public callbacks continue to delegate to preserve existing tests and scene behavior. The old 3,027-line file has now become a 1401-line coordinator. The native world layouts, save keys and chapter IDs have not been changed. Unknown compounds in contextual dialogue are matched at their authored word boundary before deciding whether to show pronunciation; previously a known component could leak the reading of an unknown compound.
 
 The controller extraction still shares session state through its host; it is not a complete dependency-inversion rewrite. Godot import and visual regression tests must still be run.
+
+## NPC ownership migration
+
+See [NPC dialogue architecture](NPC_DIALOGUE_ARCHITECTURE.md) for the migrated scene actors, shared dialogue IDs and WordBook progress API, remaining legacy paths, and verification checklist.

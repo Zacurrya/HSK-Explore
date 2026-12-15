@@ -186,7 +186,7 @@ func _night_walk_hud() -> void:
 		game.art.marker_y = 165
 	game.art.encounters = []
 	if game.art.room=="S09-night-street":
-		game.art.neighbours = game.art.locations.bind_dialogue(game.book.route.neighbourhood,game.art.traffic.skins)
+		game.art.neighbours = game.art.locations.bind_dialogue(game.dialogue_catalog.group("shanghai.street."),game.art.traffic.skins)
 		for local in game.art.neighbours:
 			var actor = game.art.locations.dialogue_node(local.dialogue_id)
 			if actor != null:

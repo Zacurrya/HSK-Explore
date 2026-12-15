@@ -87,6 +87,7 @@ var feedback: PanelContainer
 signal book_closed
 var current: Dictionary
 var answer := ""
+var learning_prompt_id := 0
 var options: Array = []
 var callback: Callable
 var recall_question: Array = []
@@ -443,7 +444,7 @@ func _hud() -> void:
 			art.marker_y = 147
 	art.show_prompts = true
 	art.encounters = []
-	var authored_encounters: Array = art.locations.bind_dialogue(book.route.encounters,art.traffic.skins) if is_instance_valid(art.locations) else []
+	var authored_encounters: Array = art.locations.bind_dialogue(dialogue_catalog.group("arrival.encounter."),art.traffic.skins) if is_instance_valid(art.locations) else []
 	for item in authored_encounters:
 		if item.has("skin"):
 			if art.room=="link_walk" and book.records.has(item.review):
