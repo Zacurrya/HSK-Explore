@@ -962,7 +962,7 @@
     "intro": [
       [
         "thought",
-        "Tao’s pin is on Pingjiang Road. I’ll head to the old town."
+        "Tao’s pin is on Pingjiang Road. I recognise the exit sign from Shanghai. I can leave my suitcase in the locker first, or head straight outside."
       ]
     ],
     "next": "station_rank",
@@ -984,7 +984,13 @@
       "七",
       "八",
       "九"
-    ]
+    ],
+    "arrivals": {
+      "station_rank": [
+        557,
+        263
+      ]
+    }
   },
   "bridge": {
     "area": "day_canal",
@@ -1649,7 +1655,13 @@
         "to": "suzhou_station"
       }
     ],
-    "next": "south_end"
+    "next": "south_end",
+    "arrivals": {
+      "suzhou_station": [
+        180,
+        229
+      ]
+    }
   },
   "south_end": {
     "area": "day_pingjiang",

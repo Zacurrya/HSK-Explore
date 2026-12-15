@@ -287,8 +287,8 @@ func layout_jobs(a) -> Dictionary:
 	for room_id in ["day_welcome","day_documents","day_claim"]:
 		jobs[room_id] = terminal_layout.bind(a,room_id)
 	for room_id in ["day_hall","day_platform","day_exit"]:
-		for mode in ["exit","normal"]:
-			jobs["metro_"+room_id+"_"+mode] = station_layout.bind(a,0.0,room_id,mode)
+		var mode := "exit" if room_id=="day_exit" else "normal"
+		jobs["metro_"+room_id+"_"+mode] = station_layout.bind(a,0.0,room_id,mode)
 	for room_id in ["day_garden","day_bund","day_canal","day_dream"]:
 		jobs["riverside_"+room_id] = riverside_layout.bind(a,room_id)
 	jobs.merge(district.layout_jobs(a))

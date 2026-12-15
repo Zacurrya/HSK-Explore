@@ -47,6 +47,13 @@ func _generate(key: String, recipe: Dictionary) -> void:
 			"instance":
 				child = (load(item.p) as PackedScene).instantiate()
 				(child as Node2D).position = point
+			"tilemap":
+				var tiles := TileMapLayer.new()
+				tiles.tile_set = load(item.p) as TileSet
+				tiles.position = point
+				for cell in item.cells:
+					tiles.set_cell(Vector2i(cell[0],cell[1]),int(cell[2]),Vector2i(cell[3],cell[4]),int(cell[5]))
+				child = tiles
 			"texture":
 				var view := TextureRect.new()
 				var texture := load(item.p) as Texture2D
