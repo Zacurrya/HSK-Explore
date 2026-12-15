@@ -251,7 +251,7 @@ func _sentence_feedback(correct: bool, sentence: String, reading: String, done: 
 	_ruby(sentence,Rect2(108,247,424,45),20,12,reading)
 	_button("Continue",Rect2(410,301,120,28),done,true)
 
-func _show_vocab_card(word: String, caption: String, next: Callable) -> void:
+func _show_vocab_card(word: String, caption: String, next: Callable, feedback_title := "") -> void:
 	if not game.book.records.has(word):
 		if game.words_since_recall.size()>=3:
 			var prior: String = game.words_since_recall.front()
@@ -274,6 +274,13 @@ func _show_vocab_card(word: String, caption: String, next: Callable) -> void:
 	stack.add_theme_constant_override("separation",8)
 	panel.add_child(stack)
 	var item: Array = game.book.words[word]
+	if not feedback_title.is_empty():
+		var heading := Label.new()
+		heading.text = feedback_title
+		heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		heading.add_theme_font_size_override("font_size",11)
+		heading.add_theme_color_override("font_color",MINT)
+		stack.add_child(heading)
 	var flashcard = Flashcard.new(word,item[0],item[1])
 	stack.add_child(flashcard)
 	panel.custom_minimum_size.x = flashcard.lesson_width()
