@@ -738,7 +738,7 @@ func _service_choices() -> void:
 	art.whispering = false
 	_clear()
 	_panel(Rect2(27,221,586,116))
-	_label("What would you like? Say it first.",Rect2(45,226,550,22),14,MINT)
+	_label("Choose a complete Mandarin reply to the attendant.",Rect2(45,226,550,22),14,MINT)
 	var responses: Array = book.route.service.responses
 	for i in responses.size():
 		var reply: Dictionary = responses[i]
@@ -954,7 +954,7 @@ func _thanks_explanation() -> void:
 	_button("Continue",Rect2(438,304,112,26),_thanks_clerk_recall,true)
 
 func _thanks_clerk_recall() -> void:
-	_recall("谢谢您","Thank the clerk (using respectful ‘you’).",_next)
+	_recall("谢谢您","Type ‘thank you’ followed by the respectful pronoun ‘you’.",_next)
 
 func _next() -> void:
 	if current.source=="S04" and card==2 and not book.records.has("谢谢你"):
