@@ -39,8 +39,21 @@
       },
       "sequence": [
         {
-          "type": "npc_opening",
+          "type": "npc_context",
           "text": "Looking for someone? Let me see that crest. I don't know that man, but the tea village may help."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "我",
+            "不",
+            "知道",
+            "那",
+            "个",
+            "人"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
         },
         {
           "type": "vocabulary",
@@ -66,19 +79,19 @@
         {
           "type": "recall",
           "word": "找",
-          "prompt": "Without looking at the card, what is the Mandarin for to look for?",
+          "prompt": "What is the Mandarin for to look for?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "知道",
-          "prompt": "Without looking at the card, what is the Mandarin for to know; to become aware of?",
+          "prompt": "What is the Mandarin for to know; to become aware of?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "那",
-          "prompt": "Without looking at the card, what is the Mandarin for that, those?",
+          "prompt": "What is the Mandarin for that, those?",
           "first_attempt_only": true
         },
         {
@@ -138,8 +151,18 @@
       },
       "sequence": [
         {
-          "type": "npc_opening",
+          "type": "npc_context",
           "text": "The bus stop is over there; you're here at the station."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "车",
+            "在",
+            "那边"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
         },
         {
           "type": "vocabulary",
@@ -165,19 +188,19 @@
         {
           "type": "recall",
           "word": "那边",
-          "prompt": "Without looking at the card, what is the Mandarin for over there?",
+          "prompt": "What is the Mandarin for over there?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "那里",
-          "prompt": "Without looking at the card, what is the Mandarin for there; that place?",
+          "prompt": "What is the Mandarin for there; that place?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "这里",
-          "prompt": "Without looking at the card, what is the Mandarin for here?",
+          "prompt": "What is the Mandarin for here?",
           "first_attempt_only": true
         },
         {
@@ -232,8 +255,19 @@
       },
       "sequence": [
         {
-          "type": "npc_opening",
+          "type": "npc_context",
           "text": "There are two exits. Which one are you looking for? This way leads to the street."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "你",
+            "要",
+            "去",
+            "哪儿"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
         },
         {
           "type": "vocabulary",
@@ -259,19 +293,19 @@
         {
           "type": "recall",
           "word": "这儿",
-          "prompt": "Without looking at the card, what is the Mandarin for here?",
+          "prompt": "What is the Mandarin for here?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "这边",
-          "prompt": "Without looking at the card, what is the Mandarin for this side?",
+          "prompt": "What is the Mandarin for this side?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "哪个",
-          "prompt": "Without looking at the card, what is the Mandarin for which?",
+          "prompt": "What is the Mandarin for which?",
           "first_attempt_only": true
         },
         {
@@ -338,8 +372,19 @@
       },
       "sequence": [
         {
-          "type": "npc_opening",
+          "type": "npc_context",
           "text": "I'm visiting too! Who are you looking for? How are you getting there?"
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "你",
+            "想",
+            "找",
+            "谁"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
         },
         {
           "type": "vocabulary",
@@ -365,19 +410,19 @@
         {
           "type": "recall",
           "word": "哪里",
-          "prompt": "Without looking at the card, what is the Mandarin for where??",
+          "prompt": "What is the Mandarin for where??",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "谁",
-          "prompt": "Without looking at the card, what is the Mandarin for who?",
+          "prompt": "What is the Mandarin for who?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "怎么",
-          "prompt": "Without looking at the card, what is the Mandarin for how??",
+          "prompt": "What is the Mandarin for how??",
           "first_attempt_only": true
         },
         {
@@ -445,8 +490,20 @@
       },
       "sequence": [
         {
-          "type": "npc_opening",
+          "type": "npc_context",
           "text": "Welcome! My spare room is upstairs. How many days will you stay?"
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "你",
+            "想",
+            "住",
+            "几",
+            "天"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
         },
         {
           "type": "vocabulary",
@@ -472,19 +529,19 @@
         {
           "type": "recall",
           "word": "住",
-          "prompt": "Without looking at the card, what is the Mandarin for to live, to stay?",
+          "prompt": "What is the Mandarin for to live, to stay?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "房间",
-          "prompt": "Without looking at the card, what is the Mandarin for room?",
+          "prompt": "What is the Mandarin for room?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "天",
-          "prompt": "Without looking at the card, what is the Mandarin for day?",
+          "prompt": "What is the Mandarin for day?",
           "first_attempt_only": true
         },
         {
@@ -555,8 +612,21 @@
       },
       "sequence": [
         {
-          "type": "npc_opening",
+          "type": "npc_context",
           "text": "Here is room number three. Today you can rest; look at the check-in card."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "今天",
+            "你",
+            "住",
+            "三",
+            "号",
+            "房间"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
         },
         {
           "type": "vocabulary",
@@ -582,19 +652,19 @@
         {
           "type": "recall",
           "word": "时间",
-          "prompt": "Without looking at the card, what is the Mandarin for (concept of) time?",
+          "prompt": "What is the Mandarin for (concept of) time?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "号",
-          "prompt": "Without looking at the card, what is the Mandarin for ordinal number?",
+          "prompt": "What is the Mandarin for ordinal number?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "今天",
-          "prompt": "Without looking at the card, what is the Mandarin for today?",
+          "prompt": "What is the Mandarin for today?",
           "first_attempt_only": true
         },
         {
@@ -665,8 +735,19 @@
       },
       "sequence": [
         {
-          "type": "npc_opening",
+          "type": "npc_context",
           "text": "I arrived yesterday. Are you visiting the tea village tomorrow?"
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "你",
+            "明天",
+            "去",
+            "吗"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
         },
         {
           "type": "vocabulary",
@@ -692,19 +773,19 @@
         {
           "type": "recall",
           "word": "明天",
-          "prompt": "Without looking at the card, what is the Mandarin for tomorrow?",
+          "prompt": "What is the Mandarin for tomorrow?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "昨天",
-          "prompt": "Without looking at the card, what is the Mandarin for yesterday?",
+          "prompt": "What is the Mandarin for yesterday?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "日",
-          "prompt": "Without looking at the card, what is the Mandarin for sun?",
+          "prompt": "What is the Mandarin for sun?",
           "first_attempt_only": true
         },
         {
@@ -768,8 +849,16 @@
       },
       "sequence": [
         {
-          "type": "npc_opening",
+          "type": "npc_context",
           "text": "My family has kept this guesthouse for years. Here's this year's calendar."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "今年"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
         },
         {
           "type": "vocabulary",
@@ -795,19 +884,19 @@
         {
           "type": "recall",
           "word": "月",
-          "prompt": "Without looking at the card, what is the Mandarin for month?",
+          "prompt": "What is the Mandarin for month?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "年",
-          "prompt": "Without looking at the card, what is the Mandarin for year?",
+          "prompt": "What is the Mandarin for year?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "今年",
-          "prompt": "Without looking at the card, what is the Mandarin for this year?",
+          "prompt": "What is the Mandarin for this year?",
           "first_attempt_only": true
         },
         {
@@ -867,8 +956,19 @@
       },
       "sequence": [
         {
-          "type": "npc_opening",
+          "type": "npc_context",
           "text": "This was my photo from last year. I want to return next year."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "我",
+            "明年",
+            "想",
+            "去"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
         },
         {
           "type": "vocabulary",
@@ -889,13 +989,13 @@
         {
           "type": "recall",
           "word": "去年",
-          "prompt": "Without looking at the card, what is the Mandarin for last year?",
+          "prompt": "What is the Mandarin for last year?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "明年",
-          "prompt": "Without looking at the card, what is the Mandarin for next year?",
+          "prompt": "What is the Mandarin for next year?",
           "first_attempt_only": true
         },
         {
@@ -961,8 +1061,18 @@
       },
       "sequence": [
         {
-          "type": "npc_opening",
+          "type": "npc_context",
           "text": "Morning! I get up early. Tea is already waiting."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "我",
+            "早上",
+            "起床"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
         },
         {
           "type": "vocabulary",
@@ -988,19 +1098,19 @@
         {
           "type": "recall",
           "word": "起床",
-          "prompt": "Without looking at the card, what is the Mandarin for to get out of bed; to get up?",
+          "prompt": "What is the Mandarin for to get out of bed; to get up?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "早",
-          "prompt": "Without looking at the card, what is the Mandarin for early?",
+          "prompt": "What is the Mandarin for early?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "早上",
-          "prompt": "Without looking at the card, what is the Mandarin for early morning?",
+          "prompt": "What is the Mandarin for early morning?",
           "first_attempt_only": true
         },
         {
@@ -1065,8 +1175,19 @@
       },
       "sequence": [
         {
-          "type": "npc_opening",
+          "type": "npc_context",
           "text": "Breakfast is ready. The tea seller is usually here in the morning, not at noon."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "我",
+            "上午",
+            "喝",
+            "茶"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
         },
         {
           "type": "vocabulary",
@@ -1092,19 +1213,19 @@
         {
           "type": "recall",
           "word": "早饭",
-          "prompt": "Without looking at the card, what is the Mandarin for breakfast?",
+          "prompt": "What is the Mandarin for breakfast?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "上午",
-          "prompt": "Without looking at the card, what is the Mandarin for morning?",
+          "prompt": "What is the Mandarin for morning?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "中午",
-          "prompt": "Without looking at the card, what is the Mandarin for noon?",
+          "prompt": "What is the Mandarin for noon?",
           "first_attempt_only": true
         },
         {
@@ -1170,8 +1291,19 @@
       },
       "sequence": [
         {
-          "type": "npc_opening",
+          "type": "npc_context",
           "text": "I serve lunch at noon. Come back in the afternoon if you like."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "我",
+            "中午",
+            "吃",
+            "午饭"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
         },
         {
           "type": "vocabulary",
@@ -1197,19 +1329,19 @@
         {
           "type": "recall",
           "word": "午饭",
-          "prompt": "Without looking at the card, what is the Mandarin for lunch?",
+          "prompt": "What is the Mandarin for lunch?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "下午",
-          "prompt": "Without looking at the card, what is the Mandarin for afternoon?",
+          "prompt": "What is the Mandarin for afternoon?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "晚",
-          "prompt": "Without looking at the card, what is the Mandarin for evening?",
+          "prompt": "What is the Mandarin for evening?",
           "first_attempt_only": true
         },
         {
@@ -1275,8 +1407,18 @@
       },
       "sequence": [
         {
-          "type": "npc_opening",
+          "type": "npc_context",
           "text": "Dinner is later. After that the children go to sleep."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "我",
+            "晚上",
+            "睡觉"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
         },
         {
           "type": "vocabulary",
@@ -1302,19 +1444,19 @@
         {
           "type": "recall",
           "word": "晚饭",
-          "prompt": "Without looking at the card, what is the Mandarin for evening meal?",
+          "prompt": "What is the Mandarin for evening meal?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "睡",
-          "prompt": "Without looking at the card, what is the Mandarin for to sleep?",
+          "prompt": "What is the Mandarin for to sleep?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "睡觉",
-          "prompt": "Without looking at the card, what is the Mandarin for to go to bed?",
+          "prompt": "What is the Mandarin for to go to bed?",
           "first_attempt_only": true
         },
         {
@@ -1377,8 +1519,18 @@
       },
       "sequence": [
         {
-          "type": "npc_opening",
+          "type": "npc_context",
           "text": "I've been walking all day. I'll rest before dinner."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "我",
+            "白天",
+            "休息"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
         },
         {
           "type": "vocabulary",
@@ -1399,13 +1551,13 @@
         {
           "type": "recall",
           "word": "白天",
-          "prompt": "Without looking at the card, what is the Mandarin for daytime?",
+          "prompt": "What is the Mandarin for daytime?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "休息",
-          "prompt": "Without looking at the card, what is the Mandarin for rest?",
+          "prompt": "What is the Mandarin for rest?",
           "first_attempt_only": true
         },
         {
@@ -1471,8 +1623,20 @@
       },
       "sequence": [
         {
-          "type": "npc_opening",
+          "type": "npc_context",
           "text": "This is my home. These photos are of my family; that is my father."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "他",
+            "是",
+            "我",
+            "的",
+            "爸爸"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
         },
         {
           "type": "vocabulary",
@@ -1498,19 +1662,19 @@
         {
           "type": "recall",
           "word": "家",
-          "prompt": "Without looking at the card, what is the Mandarin for home?",
+          "prompt": "What is the Mandarin for home?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "家人",
-          "prompt": "Without looking at the card, what is the Mandarin for family member?",
+          "prompt": "What is the Mandarin for family member?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "爸爸",
-          "prompt": "Without looking at the card, what is the Mandarin for (coll.) father; dad?",
+          "prompt": "What is the Mandarin for (coll.) father; dad?",
           "first_attempt_only": true
         },
         {
@@ -1580,8 +1744,20 @@
       },
       "sequence": [
         {
-          "type": "npc_opening",
+          "type": "npc_context",
           "text": "That's my mum. My older brother and sister are in the photo too."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "她",
+            "是",
+            "我",
+            "的",
+            "姐姐"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
         },
         {
           "type": "vocabulary",
@@ -1607,19 +1783,19 @@
         {
           "type": "recall",
           "word": "妈妈",
-          "prompt": "Without looking at the card, what is the Mandarin for mama?",
+          "prompt": "What is the Mandarin for mama?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "哥哥",
-          "prompt": "Without looking at the card, what is the Mandarin for older brother?",
+          "prompt": "What is the Mandarin for older brother?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "姐姐",
-          "prompt": "Without looking at the card, what is the Mandarin for older sister?",
+          "prompt": "What is the Mandarin for older sister?",
           "first_attempt_only": true
         },
         {
@@ -1688,8 +1864,20 @@
       },
       "sequence": [
         {
-          "type": "npc_opening",
+          "type": "npc_context",
           "text": "I'm her son. That's my younger brother and my younger sister."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "他",
+            "是",
+            "我",
+            "的",
+            "弟弟"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
         },
         {
           "type": "vocabulary",
@@ -1715,19 +1903,19 @@
         {
           "type": "recall",
           "word": "弟弟",
-          "prompt": "Without looking at the card, what is the Mandarin for younger brother?",
+          "prompt": "What is the Mandarin for younger brother?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "妹妹",
-          "prompt": "Without looking at the card, what is the Mandarin for younger sister?",
+          "prompt": "What is the Mandarin for younger sister?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "儿子",
-          "prompt": "Without looking at the card, what is the Mandarin for son?",
+          "prompt": "What is the Mandarin for son?",
           "first_attempt_only": true
         },
         {
@@ -1797,8 +1985,20 @@
       },
       "sequence": [
         {
-          "type": "npc_opening",
+          "type": "npc_context",
           "text": "My daughter is playing with the other children."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "她",
+            "是",
+            "我",
+            "的",
+            "女儿"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
         },
         {
           "type": "vocabulary",
@@ -1824,19 +2024,19 @@
         {
           "type": "recall",
           "word": "女儿",
-          "prompt": "Without looking at the card, what is the Mandarin for daughter?",
+          "prompt": "What is the Mandarin for daughter?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "孩子",
-          "prompt": "Without looking at the card, what is the Mandarin for child?",
+          "prompt": "What is the Mandarin for child?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "小朋友",
-          "prompt": "Without looking at the card, what is the Mandarin for child; kid (used to refer to a child, or by an adult to address a child, or, in Taiwan, to refer to sb's own child)?",
+          "prompt": "What is the Mandarin for child; kid (used to refer to a child, or by an adult to address a child, or, in Taiwan, to refer to sb's own child)?",
           "first_attempt_only": true
         },
         {
@@ -1894,20 +2094,25 @@
       "opening": "This photo has a man and a woman. Which person do you mean?",
       "model": {
         "tokens": [
-          "那",
-          "个",
-          "人",
-          "是",
-          "女",
-          "的"
+          "男",
+          "女"
         ],
-        "literal": "that · classifier · person · is · female · nominalizer",
-        "natural": "That person is female."
+        "literal": "male · female",
+        "natural": "Male, female (photo labels)."
       },
       "sequence": [
         {
-          "type": "npc_opening",
+          "type": "npc_context",
           "text": "This photo has a man and a woman. Which person do you mean?"
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "男",
+            "女"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
         },
         {
           "type": "vocabulary",
@@ -1928,27 +2133,23 @@
         {
           "type": "recall",
           "word": "男",
-          "prompt": "Without looking at the card, what is the Mandarin for (bound form) male?",
+          "prompt": "What is the Mandarin for (bound form) male?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "女",
-          "prompt": "Without looking at the card, what is the Mandarin for female?",
+          "prompt": "What is the Mandarin for female?",
           "first_attempt_only": true
         },
         {
           "type": "model",
           "tokens": [
-            "那",
-            "个",
-            "人",
-            "是",
-            "女",
-            "的"
+            "男",
+            "女"
           ],
-          "literal": "that · classifier · person · is · female · nominalizer",
-          "natural": "That person is female."
+          "literal": "male · female",
+          "natural": "Male, female (photo labels)."
         },
         {
           "type": "independent_context",
@@ -1957,15 +2158,11 @@
         {
           "type": "npc_resolution",
           "tokens": [
-            "那",
-            "个",
-            "人",
-            "是",
-            "女",
-            "的"
+            "男",
+            "女"
           ],
-          "literal": "that · classifier · person · is · female · nominalizer",
-          "natural": "That person is female."
+          "literal": "male · female",
+          "natural": "Male, female (photo labels)."
         },
         {
           "type": "delayed_recall",
@@ -2006,8 +2203,20 @@
       },
       "sequence": [
         {
-          "type": "npc_opening",
+          "type": "npc_context",
           "text": "My dog is friendly; that cat prefers the shade."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "它",
+            "是",
+            "我",
+            "的",
+            "狗"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
         },
         {
           "type": "vocabulary",
@@ -2033,19 +2242,19 @@
         {
           "type": "recall",
           "word": "狗",
-          "prompt": "Without looking at the card, what is the Mandarin for dog?",
+          "prompt": "What is the Mandarin for dog?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "猫",
-          "prompt": "Without looking at the card, what is the Mandarin for cat?",
+          "prompt": "What is the Mandarin for cat?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "它",
-          "prompt": "Without looking at the card, what is the Mandarin for it?",
+          "prompt": "What is the Mandarin for it?",
           "first_attempt_only": true
         },
         {
@@ -2113,8 +2322,18 @@
       },
       "sequence": [
         {
-          "type": "npc_opening",
+          "type": "npc_context",
           "text": "Look at the two cats. The lake is beautiful too."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "它们",
+            "很",
+            "好看"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
         },
         {
           "type": "vocabulary",
@@ -2140,19 +2359,19 @@
         {
           "type": "recall",
           "word": "它们",
-          "prompt": "Without looking at the card, what is the Mandarin for they; them?",
+          "prompt": "What is the Mandarin for they; them?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "漂亮",
-          "prompt": "Without looking at the card, what is the Mandarin for pretty; beautiful?",
+          "prompt": "What is the Mandarin for pretty; beautiful?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "好看",
-          "prompt": "Without looking at the card, what is the Mandarin for good-looking; nice-looking?",
+          "prompt": "What is the Mandarin for good-looking; nice-looking?",
           "first_attempt_only": true
         },
         {
@@ -2216,8 +2435,19 @@
       },
       "sequence": [
         {
-          "type": "npc_opening",
+          "type": "npc_context",
           "text": "I enjoyed the boat ride. What did you think?"
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "我",
+            "觉得",
+            "很",
+            "好玩儿"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
         },
         {
           "type": "vocabulary",
@@ -2243,19 +2473,19 @@
         {
           "type": "recall",
           "word": "好玩儿",
-          "prompt": "Without looking at the card, what is the Mandarin for amusing?",
+          "prompt": "What is the Mandarin for amusing?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "觉得",
-          "prompt": "Without looking at the card, what is the Mandarin for to think that ...; to feel that ...?",
+          "prompt": "What is the Mandarin for to think that ...; to feel that ...?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "高兴",
-          "prompt": "Without looking at the card, what is the Mandarin for happy?",
+          "prompt": "What is the Mandarin for happy?",
           "first_attempt_only": true
         },
         {
@@ -2323,8 +2553,20 @@
       },
       "sequence": [
         {
-          "type": "npc_opening",
+          "type": "npc_context",
           "text": "I love tea. My family likes it too; we all drink it."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "我们",
+            "都",
+            "爱",
+            "喝",
+            "茶"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
         },
         {
           "type": "vocabulary",
@@ -2350,19 +2592,19 @@
         {
           "type": "recall",
           "word": "爱",
-          "prompt": "Without looking at the card, what is the Mandarin for to love; to be fond of; to like?",
+          "prompt": "What is the Mandarin for to love; to be fond of; to like?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "也",
-          "prompt": "Without looking at the card, what is the Mandarin for also, too, as well?",
+          "prompt": "What is the Mandarin for also, too, as well?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "都",
-          "prompt": "Without looking at the card, what is the Mandarin for all; both; entirely?",
+          "prompt": "What is the Mandarin for all; both; entirely?",
           "first_attempt_only": true
         },
         {
@@ -2431,8 +2673,21 @@
       },
       "sequence": [
         {
-          "type": "npc_opening",
+          "type": "npc_context",
           "text": "Pick tea with me? My sister and I work here."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "我",
+            "和",
+            "姐姐",
+            "都",
+            "爱",
+            "茶"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
         },
         {
           "type": "vocabulary",
@@ -2448,7 +2703,7 @@
         {
           "type": "recall",
           "word": "和",
-          "prompt": "Without looking at the card, what is the Mandarin for (joining two nouns) and; together with; with?",
+          "prompt": "What is the Mandarin for (joining two nouns) and; together with; with?",
           "first_attempt_only": true
         },
         {
@@ -2518,8 +2773,18 @@
       },
       "sequence": [
         {
-          "type": "npc_opening",
+          "type": "npc_context",
           "text": "The little shop sells tea. There's a supermarket further down the road."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "商店",
+            "在",
+            "那边"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
         },
         {
           "type": "vocabulary",
@@ -2545,19 +2810,19 @@
         {
           "type": "recall",
           "word": "店",
-          "prompt": "Without looking at the card, what is the Mandarin for inn; old-style hotel?",
+          "prompt": "What is the Mandarin for inn; old-style hotel?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "商店",
-          "prompt": "Without looking at the card, what is the Mandarin for store; shop?",
+          "prompt": "What is the Mandarin for store; shop?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "超市",
-          "prompt": "Without looking at the card, what is the Mandarin for supermarket (abbr. for 超级市场)?",
+          "prompt": "What is the Mandarin for supermarket (abbr. for 超级市场)?",
           "first_attempt_only": true
         },
         {
@@ -2622,8 +2887,19 @@
       },
       "sequence": [
         {
-          "type": "npc_opening",
+          "type": "npc_context",
           "text": "I sell tea here. This one is expensive; that one is cheaper."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "这个",
+            "贵",
+            "那个",
+            "便宜"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
         },
         {
           "type": "vocabulary",
@@ -2649,19 +2925,19 @@
         {
           "type": "recall",
           "word": "卖",
-          "prompt": "Without looking at the card, what is the Mandarin for to sell?",
+          "prompt": "What is the Mandarin for to sell?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "贵",
-          "prompt": "Without looking at the card, what is the Mandarin for expensive?",
+          "prompt": "What is the Mandarin for expensive?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "便宜",
-          "prompt": "Without looking at the card, what is the Mandarin for cheap; inexpensive?",
+          "prompt": "What is the Mandarin for cheap; inexpensive?",
           "first_attempt_only": true
         },
         {
@@ -2725,8 +3001,18 @@
       },
       "sequence": [
         {
-          "type": "npc_opening",
+          "type": "npc_context",
           "text": "The receipt uses yuan. This bag has more tea; that has less."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "这个",
+            "十",
+            "元"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
         },
         {
           "type": "vocabulary",
@@ -2752,19 +3038,19 @@
         {
           "type": "recall",
           "word": "元",
-          "prompt": "Without looking at the card, what is the Mandarin for currency unit (esp. Chinese yuan)?",
+          "prompt": "What is the Mandarin for currency unit (esp. Chinese yuan)?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "少",
-          "prompt": "Without looking at the card, what is the Mandarin for less?",
+          "prompt": "What is the Mandarin for less?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "多",
-          "prompt": "Without looking at the card, what is the Mandarin for many; much; more; a lot of?",
+          "prompt": "What is the Mandarin for many; much; more; a lot of?",
           "first_attempt_only": true
         },
         {
@@ -2826,8 +3112,18 @@
       },
       "sequence": [
         {
-          "type": "npc_opening",
+          "type": "npc_context",
           "text": "The large order on this invoice costs a thousand yuan."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "一",
+            "千",
+            "元"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
         },
         {
           "type": "vocabulary",
@@ -2843,7 +3139,7 @@
         {
           "type": "recall",
           "word": "千",
-          "prompt": "Without looking at the card, what is the Mandarin for thousand?",
+          "prompt": "What is the Mandarin for thousand?",
           "first_attempt_only": true
         },
         {
@@ -2900,18 +3196,31 @@
         "tokens": [
           "我",
           "想",
-          "要",
+          "吃",
           "一",
           "个",
           "包子"
         ],
-        "literal": "I · would like · want · one · classifier · bun",
-        "natural": "I'd like a steamed bun."
+        "literal": "I · would like · eat · one · classifier · bun",
+        "natural": "I'd like to eat a steamed bun."
       },
       "sequence": [
         {
-          "type": "npc_opening",
+          "type": "npc_context",
           "text": "Could you bring a cup, some milk and a steamed bun?"
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "我",
+            "想",
+            "吃",
+            "一",
+            "个",
+            "包子"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
         },
         {
           "type": "vocabulary",
@@ -2937,19 +3246,19 @@
         {
           "type": "recall",
           "word": "杯子",
-          "prompt": "Without looking at the card, what is the Mandarin for cup?",
+          "prompt": "What is the Mandarin for cup?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "牛奶",
-          "prompt": "Without looking at the card, what is the Mandarin for cow's milk?",
+          "prompt": "What is the Mandarin for cow's milk?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "包子",
-          "prompt": "Without looking at the card, what is the Mandarin for baozi; bao (steamed stuffed bun)?",
+          "prompt": "What is the Mandarin for baozi; bao (steamed stuffed bun)?",
           "first_attempt_only": true
         },
         {
@@ -2957,13 +3266,13 @@
           "tokens": [
             "我",
             "想",
-            "要",
+            "吃",
             "一",
             "个",
             "包子"
           ],
-          "literal": "I · would like · want · one · classifier · bun",
-          "natural": "I'd like a steamed bun."
+          "literal": "I · would like · eat · one · classifier · bun",
+          "natural": "I'd like to eat a steamed bun."
         },
         {
           "type": "independent_context",
@@ -2974,13 +3283,13 @@
           "tokens": [
             "我",
             "想",
-            "要",
+            "吃",
             "一",
             "个",
             "包子"
           ],
-          "literal": "I · would like · want · one · classifier · bun",
-          "natural": "I'd like a steamed bun."
+          "literal": "I · would like · eat · one · classifier · bun",
+          "natural": "I'd like to eat a steamed bun."
         },
         {
           "type": "delayed_recall",
@@ -3020,8 +3329,19 @@
       },
       "sequence": [
         {
-          "type": "npc_opening",
+          "type": "npc_context",
           "text": "We also have eggs and apples. Apples are fruit."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "我",
+            "想",
+            "吃",
+            "苹果"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
         },
         {
           "type": "vocabulary",
@@ -3047,19 +3367,19 @@
         {
           "type": "recall",
           "word": "鸡蛋",
-          "prompt": "Without looking at the card, what is the Mandarin for (chicken) egg?",
+          "prompt": "What is the Mandarin for (chicken) egg?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "苹果",
-          "prompt": "Without looking at the card, what is the Mandarin for apple?",
+          "prompt": "What is the Mandarin for apple?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "水果",
-          "prompt": "Without looking at the card, what is the Mandarin for fruit?",
+          "prompt": "What is the Mandarin for fruit?",
           "first_attempt_only": true
         },
         {
@@ -3124,8 +3444,19 @@
       },
       "sequence": [
         {
-          "type": "npc_opening",
+          "type": "npc_context",
           "text": "A little milk for this guest; some fruit for the others."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "我",
+            "要",
+            "一点儿",
+            "牛奶"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
         },
         {
           "type": "vocabulary",
@@ -3151,19 +3482,19 @@
         {
           "type": "recall",
           "word": "一点儿",
-          "prompt": "Without looking at the card, what is the Mandarin for a bit, a little bit?",
+          "prompt": "What is the Mandarin for a bit, a little bit?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "一些",
-          "prompt": "Without looking at the card, what is the Mandarin for some; a few; a little; (following an adjective) slightly ...er?",
+          "prompt": "What is the Mandarin for some; a few; a little; (following an adjective) slightly ...er?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "有些",
-          "prompt": "Without looking at the card, what is the Mandarin for some?",
+          "prompt": "What is the Mandarin for some?",
           "first_attempt_only": true
         },
         {
@@ -3229,8 +3560,20 @@
       },
       "sequence": [
         {
-          "type": "npc_opening",
+          "type": "npc_context",
           "text": "Some guests want tea; some want milk."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "有的",
+            "人",
+            "想",
+            "喝",
+            "茶"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
         },
         {
           "type": "vocabulary",
@@ -3246,7 +3589,7 @@
         {
           "type": "recall",
           "word": "有的",
-          "prompt": "Without looking at the card, what is the Mandarin for (there are) some (who are...)?",
+          "prompt": "What is the Mandarin for (there are) some (who are...)?",
           "first_attempt_only": true
         },
         {
@@ -3314,8 +3657,18 @@
       },
       "sequence": [
         {
-          "type": "npc_opening",
+          "type": "npc_context",
           "text": "Which of these cups should I buy? Those over there are cheaper."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "你",
+            "喜欢",
+            "哪些"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
         },
         {
           "type": "vocabulary",
@@ -3341,19 +3694,19 @@
         {
           "type": "recall",
           "word": "哪些",
-          "prompt": "Without looking at the card, what is the Mandarin for which ones??",
+          "prompt": "What is the Mandarin for which ones??",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "那些",
-          "prompt": "Without looking at the card, what is the Mandarin for those?",
+          "prompt": "What is the Mandarin for those?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "这些",
-          "prompt": "Without looking at the card, what is the Mandarin for these?",
+          "prompt": "What is the Mandarin for these?",
           "first_attempt_only": true
         },
         {
@@ -3419,8 +3772,20 @@
       },
       "sequence": [
         {
-          "type": "npc_opening",
+          "type": "npc_context",
           "text": "I want tea. What about you? Let's have tea, then."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "我",
+            "要",
+            "茶",
+            "你",
+            "呢"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
         },
         {
           "type": "vocabulary",
@@ -3446,19 +3811,19 @@
         {
           "type": "recall",
           "word": "呢",
-          "prompt": "Without looking at the card, what is the Mandarin for what about ...?, where is ...??",
+          "prompt": "What is the Mandarin for what about ...?, where is ...??",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "吧",
-          "prompt": "Without looking at the card, what is the Mandarin for (marks a suggestion)?",
+          "prompt": "What is the Mandarin for (marks a suggestion)?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "还",
-          "prompt": "Without looking at the card, what is the Mandarin for still?",
+          "prompt": "What is the Mandarin for still?",
           "first_attempt_only": true
         },
         {
@@ -3523,8 +3888,18 @@
       },
       "sequence": [
         {
-          "type": "npc_opening",
+          "type": "npc_context",
           "text": "Have another look at the seal. You can read it again."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "再",
+            "看",
+            "一下"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
         },
         {
           "type": "vocabulary",
@@ -3545,13 +3920,13 @@
         {
           "type": "recall",
           "word": "再",
-          "prompt": "Without looking at the card, what is the Mandarin for further; beyond this point of time?",
+          "prompt": "What is the Mandarin for further; beyond this point of time?",
           "first_attempt_only": true
         },
         {
           "type": "recall",
           "word": "一下",
-          "prompt": "Without looking at the card, what is the Mandarin for (after a verb) briefly, a little, try?",
+          "prompt": "What is the Mandarin for (after a verb) briefly, a little, try?",
           "first_attempt_only": true
         },
         {
@@ -3612,8 +3987,19 @@
       },
       "sequence": [
         {
-          "type": "npc_opening",
+          "type": "npc_context",
           "text": "That seal! Tao told me someone might arrive. Help my guests with their orders, and I'll show you what he left."
+        },
+        {
+          "type": "npc_initial_utterance",
+          "tokens": [
+            "你",
+            "想",
+            "喝",
+            "什么"
+          ],
+          "mask_unknown": true,
+          "hide_full_gloss": true
         },
         {
           "type": "model",
