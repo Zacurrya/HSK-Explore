@@ -87,12 +87,25 @@ func _run() -> void:
 	current_scene._finish_flight()
 	await scene_changed
 	await process_frame
+	var tone_steps: Array = current_scene.basics.filter(func(step): return step[0]=="TONE RECALL")
+	assert(tone_steps.size()==4)
+	var seen_tones := {}
+	for step in tone_steps:
+		assert(not seen_tones.has(step[4]))
+		seen_tones[step[4]] = true
+	var tested_wrong := false
 	for step in current_scene.basics:
 		assert(current_scene.speaker.text==step[0])
 		if step[0]=="TONE RECALL":
-			_key(KEY_1+int(step[4]))
+			var choice := int(step[4])
+			if not tested_wrong:
+				choice = (choice+1)%4
+				tested_wrong = true
+			_key(KEY_1+choice)
 			await process_frame
 			assert(current_scene.tone_solved)
+			assert(not current_scene.next_button.disabled)
+			assert(current_scene.tone_responses[current_scene.guide]==(choice==int(step[4])))
 		if step[0]=="PRONUNCIATION":
 			await process_frame
 			assert(root.gui_get_focus_owner().name=="Pronunciation")

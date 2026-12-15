@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://08jcgjxvnvmv"]
 
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="InteractionBubble"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/pudong_people.png" id="DialoguePeople"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/pudong_people.png" id="StoryPreviewSheet"]
 [ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
 [ext_resource type="Texture2D" uid="uid://bmcdf6b5wytqn" path="res://assets/art/props/airport_native.png" id="R2"]
@@ -5171,3 +5173,27 @@ scale = Vector2(0.265625, 0.265625)
 texture = ExtResource("StoryPreviewSheet")
 region_enabled = true
 region_rect = Rect2(256, 384, 128, 192)
+
+[node name="PassportQueueTraveller" type="Node2D" parent="NPCs"]
+position = Vector2(330, 212)
+metadata/dialogue_id = "arrival.encounter.13"
+metadata/native_dialogue_sprite = true
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/PassportQueueTraveller"]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("DialoguePeople")
+region_enabled = true
+region_rect = Rect2(0, 192, 128, 192)
+
+[node name="InteractionBubble" parent="NPCs/PassportQueueTraveller" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -58)
+kind = "white"
+dialogue_id = "arrival.encounter.13"
+
+[node name="StoryBubble" parent="Environment/ImmigrationOfficer" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -61)
+kind = "orange"
+story_room = "S03"
+interaction_offset = Vector2(0, 0)

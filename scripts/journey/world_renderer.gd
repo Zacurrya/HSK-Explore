@@ -338,7 +338,8 @@ func _draw() -> void:
 		RainyArrival.rain(self,elapsed)
 	if show_prompts and not boss.is_empty():
 		var badge := Vector2(boss.at[0],boss.at[1]-71)
-		_bubble(badge,"orange",true)
+		if not is_instance_valid(locations) or not locations.has_dialogue_bubble("boss."+String(boss.get("source",""))):
+			_bubble(badge,"orange",true)
 		paint_rect(Rect2(badge.x-17,badge.y-24,34,13),NIGHT)
 		paint_string(TEXT,badge+Vector2(-24,-14),"BOSS",HORIZONTAL_ALIGNMENT_CENTER,48,10,GOLD)
 	elif marker > 0 and absf(marker-feet.x) < 470:
@@ -358,7 +359,8 @@ func _draw() -> void:
 		elif room=="hotel_room" and phone_ringing:
 			point = Vector2(208,115)
 		if story_npc:
-			_bubble(point,"orange",active_encounter<0)
+			if not is_instance_valid(locations) or locations.story_bubble(room)==null:
+				_bubble(point,"orange",active_encounter<0)
 		else:
 			_objective(point)
 	elif room=="maglev_platform" and marker == -1:
@@ -366,12 +368,14 @@ func _draw() -> void:
 			_objective(Vector2(door,36))
 	if not show_prompts:
 		return
-	if discovery!=Vector2.ZERO:
+	if discovery!=Vector2.ZERO and (not is_instance_valid(locations) or not locations.has_object_bubble(room)):
 		_objective(discovery,Color.WHITE)
 	for exit in day.exits:
 		_objective(Vector2(exit.x,exit.y-11))
 	for index in encounters.size():
 		var item: Dictionary = encounters[index]
+		if is_instance_valid(locations) and locations.has_dialogue_bubble(item.get("dialogue_id","")):
+			continue
 		if item.section==room or airport():
 			var x := float(item.x)+zone(item.section)*640
 			if (Vector2(x,item.y).distance_to(feet)<100 if room=="S05" else absf(x-feet.x)<380):

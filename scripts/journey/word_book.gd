@@ -202,3 +202,12 @@ func coverage() -> Dictionary:
 		if entry.get("level",0)>=3 and entry.get("places",[]).size()>=2:
 			familiar += 1
 	return {"total":core_words.size(),"introduced":introduced,"recalled":recalled,"familiar":familiar,"supplemental":records.size()-introduced}
+
+func sentence_practised(tokens: Array) -> bool:
+	return bool(file.get_value("sentence_practice","|".join(tokens),false))
+
+func record_sentence_practice(tokens: Array) -> void:
+	if tokens.is_empty() or sentence_practised(tokens):
+		return
+	file.set_value("sentence_practice","|".join(tokens),true)
+	save()

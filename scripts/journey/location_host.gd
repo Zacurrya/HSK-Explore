@@ -28,6 +28,9 @@ const ALIASES := {"S03":"immigration","S05":"baggage_claim","S09-night-street":"
 var current: Node2D
 var current_key := ""
 var chunks := PackedStringArray()
+const InteractionBubble := preload("res://scripts/journey/interaction_bubble.gd")
+var interaction_bubbles: Array[InteractionBubble] = []
+var bubble_ids: Dictionary = {}
 
 func select(room: String, stage: String = "") -> void:
 	var key: String = ALIASES.get(room, room)
@@ -43,6 +46,8 @@ func select(room: String, stage: String = "") -> void:
 		current.queue_free()
 	current = null
 	chunks.clear()
+	interaction_bubbles.clear()
+	bubble_ids.clear()
 	if key.is_empty():
 		return
 	var path := scene_path(key)
@@ -54,6 +59,12 @@ func select(room: String, stage: String = "") -> void:
 	current = packed.instantiate() as Node2D
 	add_child(current)
 	chunks = current.get_meta("native_chunks",PackedStringArray())
+	for node in current.find_children("*","Node2D",true,false):
+		if node is InteractionBubble:
+			var bubble := node as InteractionBubble
+			interaction_bubbles.append(bubble)
+			if not bubble.dialogue_id.is_empty():
+				bubble_ids[bubble.dialogue_id] = bubble
 
 func has_chunk(key: String) -> bool:
 	return is_instance_valid(current) and key in chunks
@@ -78,6 +89,7 @@ func sync_camera(art) -> void:
 	if not visible:
 		return
 	sync_story_actors(art)
+	sync_interaction_bubbles(art)
 	var origin := float(current.get_meta("world_origin_x",0))
 	var horizontal: bool = current.get_meta("scroll_x",true)
 	position = Vector2(origin-art.scroll() if horizontal else 0.0,-art.vertical_scroll())
@@ -258,7 +270,11 @@ func _sync_hotel(art) -> void:
 func dialogue_node(id: String) -> Node2D:
 	if not is_instance_valid(current) or id.is_empty():
 		return null
-	return _find_dialogue_node(current,id)
+	var actor := _find_dialogue_node(current,id)
+	if actor != null:
+		return actor
+	var bubble = bubble_ids.get(id)
+	return bubble.get_parent() as Node2D if is_instance_valid(bubble) else null
 
 func _find_dialogue_node(node: Node, id: String) -> Node2D:
 	if node is Node2D and node.get_meta("dialogue_id","")==id:
@@ -350,3 +366,61 @@ func sync_story_actors(art) -> void:
 			actor.global_position = current.to_global(art.attendant_feet-Vector2(origin,0))
 		elif actor.has_meta("boss_actor"):
 			actor.visible = not art.boss.is_empty() and String(actor.get_meta("dialogue_id"))=="boss."+String(art.boss.get("source",""))
+
+func has_dialogue_bubble(id: String) -> bool:
+	return bubble_ids.has(id)
+
+func has_object_bubble(room: String) -> bool:
+	for bubble in interaction_bubbles:
+		if not String(bubble.vocabulary_word).is_empty() and bubble.applies_to(room):
+			return true
+	return false
+
+func nearby_object_bubble(room: String, feet: Vector2) -> InteractionBubble:
+	var nearest: InteractionBubble = null
+	var distance := INF
+	for bubble in interaction_bubbles:
+		if String(bubble.vocabulary_word).is_empty() or not bubble.applies_to(room):
+			continue
+		var anchor := dialogue_position(bubble)+Vector2(bubble.interaction_offset)
+		var gap := feet.distance_to(anchor)
+		if gap<distance and gap<float(bubble.interaction_radius):
+			nearest = bubble
+			distance = gap
+	return nearest
+
+func sync_interaction_bubbles(art) -> void:
+	var nearby: Dictionary = {}
+	for i in art.encounters.size():
+		var item: Dictionary = art.encounters[i]
+		var id: String = item.get("dialogue_id","")
+		nearby[id] = [item.get("type","white"),i==art.active_encounter]
+	if art.room=="day_rail":
+		for item in art.hongqiao.visitors:
+			nearby[item.dialogue_id] = ["blue",art.feet.distance_to(Vector2(item.x,item.y))<52]
+	if art.room in art.day.walks.rooms:
+		for item in art.day.walks.layout.get("locals",[]):
+			nearby[item.dialogue_id] = ["blue",art.feet.distance_to(Vector2(item.x,item.y))<43]
+	for bubble in interaction_bubbles:
+		var id: String = bubble.dialogue_id
+		if not String(bubble.vocabulary_word).is_empty():
+			bubble.set_prompt(art.show_prompts and bubble.applies_to(art.room) and art.discovery!=Vector2.ZERO and dialogue_position(bubble).is_equal_approx(art.discovery))
+		elif not bubble.story_room.is_empty():
+			bubble.set_prompt(art.show_prompts and art.story_npc and art.marker>0 and bubble.story_room==art.room and art.boss.is_empty() and absf(art.feet.x-dialogue_position(bubble).x)<470,true,"orange")
+		elif id.begins_with("boss."):
+			bubble.set_prompt(art.show_prompts and not art.boss.is_empty() and id=="boss."+String(art.boss.get("source","")),true,"orange")
+		elif nearby.has(id):
+			var entry: Array = nearby[id]
+			var at := dialogue_position(bubble)
+			var in_range := absf(at.x-art.feet.x)<380
+			if art.room=="S05":
+				in_range = at.distance_to(art.feet)<160
+			bubble.set_prompt(art.show_prompts and in_range,entry[1],entry[0])
+		else:
+			bubble.set_prompt(false)
+
+func story_bubble(room: String) -> InteractionBubble:
+	for bubble in interaction_bubbles:
+		if bubble.story_room==room:
+			return bubble
+	return null

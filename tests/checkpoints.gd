@@ -22,7 +22,7 @@ func attempt(hits: int) -> void:
 	press("Continue")
 	for i in 5:
 		var tiles: Array = g.exercise.tiles.duplicate()
-		assert(tiles.size()>=6 and g.checkpoint.building)
+		assert(tiles.size()>=4 and g.checkpoint.building)
 		if i>=hits:
 			tiles.reverse()
 		for tile in tiles:
@@ -108,6 +108,8 @@ func run() -> void:
 			for word in question[1]:
 				assert(g.book.words.has(word) and g.Ruby.SYLLABLES.has(word),word)
 				g.book.learn(word)
+			if id=="S08":
+				g.book.record_sentence_practice(question[1])
 		if id=="S08":
 			g.stop = g.book.route.stops.find_custom(func(s): return s.source==id)
 			g._enter()

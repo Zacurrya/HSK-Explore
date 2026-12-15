@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://b12ov4anmshm3"]
 
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="InteractionBubble"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/pudong_people.png" id="StoryPreviewSheet"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/pudong_people.png" id="CrowdPreviewSheet"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/pudong_people.png" id="NPCPreviewSheet"]
@@ -5335,3 +5336,43 @@ scale = Vector2(0.328125, 0.328125)
 texture = ExtResource("StoryPreviewSheet")
 region_enabled = true
 region_rect = Rect2(0, 576, 128, 192)
+
+[node name="InteractionBubble" parent="NPCs/Actor_shanghai_hongqiao_0" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -64)
+kind = "blue"
+dialogue_id = "shanghai.hongqiao.0"
+
+[node name="InteractionBubble" parent="Environment/Coffee/Bubble" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, 0)
+kind = "blue"
+dialogue_id = "shanghai.hongqiao.1"
+
+[node name="InteractionBubble" parent="Environment/Tea/Bubble" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, 0)
+kind = "blue"
+dialogue_id = "shanghai.hongqiao.2"
+
+[node name="InteractionBubble" parent="NPCs/Actor_shanghai_hongqiao_3" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -64)
+kind = "blue"
+dialogue_id = "shanghai.hongqiao.3"
+
+[node name="InteractionBubble" parent="NPCs/Actor_shanghai_hongqiao_4" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -64)
+kind = "blue"
+dialogue_id = "shanghai.hongqiao.4"
+
+[node name="InteractionBubble" parent="NPCs/Actor_shanghai_hongqiao_5" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -64)
+kind = "blue"
+dialogue_id = "shanghai.hongqiao.5"
+
+[node name="InteractionBubble" parent="NPCs/Actor_shanghai_hongqiao_6" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -64)
+kind = "blue"
+dialogue_id = "shanghai.hongqiao.6"
+
+[node name="InteractionBubble" parent="NPCs/ConductorLu" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -71)
+kind = "orange"
+dialogue_id = "boss.J-boarding"

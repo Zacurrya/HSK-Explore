@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://d1lv3l6uk64r5"]
 
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="InteractionBubble"]
 [ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
 [ext_resource type="Texture2D" uid="uid://diy76jxt25viy" path="res://assets/art/props/seven_eleven.png" id="R2"]
 [ext_resource type="Texture2D" uid="uid://xtoob0one3u0" path="res://assets/art/characters/pudong_people.png" id="R3"]
@@ -789,3 +790,19 @@ position = Vector2(320, 308)
 [node name="Objectives" type="Node2D" parent="." unique_id=1137284546]
 
 [node name="Exits" type="Node2D" parent="." unique_id=1496898436]
+
+[node name="Discoveries" type="Node2D" parent="."]
+
+[node name="ObjectWord_1" parent="Discoveries" instance=ExtResource("InteractionBubble")]
+position = Vector2(500, 101)
+kind = "white"
+vocabulary_word = "水"
+interaction_offset = Vector2(0, 123)
+room_keys = PackedStringArray("convenience_store")
+
+[node name="ObjectWord_2" parent="Discoveries" instance=ExtResource("InteractionBubble")]
+position = Vector2(109, 131)
+kind = "white"
+vocabulary_word = "面包"
+interaction_offset = Vector2(0, 124)
+room_keys = PackedStringArray("convenience_store")

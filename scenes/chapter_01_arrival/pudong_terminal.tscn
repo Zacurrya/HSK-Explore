@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://buwoq510scrr6"]
 
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="InteractionBubble"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/pudong_people.png" id="DialoguePeople"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/pudong_people.png" id="StoryPreviewSheet"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/pudong_people.png" id="CrowdPreviewSheet"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/pudong_people.png" id="NPCPreviewSheet"]
@@ -79,32 +81,27 @@ position = Vector2(4405, 231)
 [node name="Actor_arrival_encounter_9" type="Node2D" parent="NPCs"]
 position = Vector2(3464, 197)
 metadata/dialogue_id = "arrival.encounter.9"
-metadata/native_dialogue_sprite = false
+metadata/native_dialogue_sprite = true
 
 [node name="Actor_arrival_encounter_10" type="Node2D" parent="NPCs"]
 position = Vector2(3594, 188)
 metadata/dialogue_id = "arrival.encounter.10"
-metadata/native_dialogue_sprite = false
+metadata/native_dialogue_sprite = true
 
 [node name="Actor_arrival_encounter_11" type="Node2D" parent="NPCs"]
 position = Vector2(393, 204)
 metadata/dialogue_id = "arrival.encounter.11"
-metadata/native_dialogue_sprite = false
+metadata/native_dialogue_sprite = true
 
 [node name="Actor_arrival_encounter_12" type="Node2D" parent="NPCs"]
 position = Vector2(447, 199)
 metadata/dialogue_id = "arrival.encounter.12"
-metadata/native_dialogue_sprite = false
-
-[node name="Actor_arrival_encounter_13" type="Node2D" parent="NPCs"]
-position = Vector2(2250, 212)
-metadata/dialogue_id = "arrival.encounter.13"
-metadata/native_dialogue_sprite = false
+metadata/native_dialogue_sprite = true
 
 [node name="Actor_arrival_encounter_14" type="Node2D" parent="NPCs"]
 position = Vector2(4203, 200)
 metadata/dialogue_id = "arrival.encounter.14"
-metadata/native_dialogue_sprite = false
+metadata/native_dialogue_sprite = true
 
 [node name="Crowd_S02_0" type="Node2D" parent="NPCs"]
 position = Vector2(208, 256)
@@ -279,3 +276,110 @@ scale = Vector2(0.28125, 0.28125)
 texture = ExtResource("StoryPreviewSheet")
 region_enabled = true
 region_rect = Rect2(128, 576, 128, 192)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_arrival_encounter_9"]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("DialoguePeople")
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 192)
+
+[node name="InteractionBubble" parent="NPCs/Actor_arrival_encounter_9" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -58)
+kind = "blue"
+dialogue_id = "arrival.encounter.9"
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_arrival_encounter_10"]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("DialoguePeople")
+region_enabled = true
+region_rect = Rect2(0, 576, 128, 192)
+
+[node name="InteractionBubble" parent="NPCs/Actor_arrival_encounter_10" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -58)
+kind = "white"
+dialogue_id = "arrival.encounter.10"
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_arrival_encounter_11"]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("DialoguePeople")
+region_enabled = true
+region_rect = Rect2(0, 192, 128, 192)
+
+[node name="InteractionBubble" parent="NPCs/Actor_arrival_encounter_11" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -58)
+kind = "white"
+dialogue_id = "arrival.encounter.11"
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_arrival_encounter_12"]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("DialoguePeople")
+region_enabled = true
+region_rect = Rect2(0, 384, 128, 192)
+
+[node name="InteractionBubble" parent="NPCs/Actor_arrival_encounter_12" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -58)
+kind = "blue"
+dialogue_id = "arrival.encounter.12"
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_arrival_encounter_14"]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("DialoguePeople")
+region_enabled = true
+region_rect = Rect2(0, 576, 128, 192)
+
+[node name="InteractionBubble" parent="NPCs/Actor_arrival_encounter_14" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -58)
+kind = "white"
+dialogue_id = "arrival.encounter.14"
+
+[node name="InteractionBubble" parent="NPCs/OfficerXu" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -71)
+kind = "orange"
+dialogue_id = "boss.S08"
+
+[node name="Discoveries" type="Node2D" parent="."]
+
+[node name="ObjectWord_1" parent="Discoveries" instance=ExtResource("InteractionBubble")]
+position = Vector2(62, 126)
+kind = "white"
+vocabulary_word = "椅子"
+interaction_offset = Vector2(0, 93)
+room_keys = PackedStringArray("S02", "S02-water")
+
+[node name="ObjectWord_2" parent="Discoveries" instance=ExtResource("InteractionBubble")]
+position = Vector2(1634, 111)
+kind = "white"
+vocabulary_word = "椅子"
+interaction_offset = Vector2(0, 109)
+room_keys = PackedStringArray("S02-water")
+
+[node name="ObjectWord_3" parent="Discoveries" instance=ExtResource("InteractionBubble")]
+position = Vector2(2045, 120)
+kind = "white"
+vocabulary_word = "椅子"
+interaction_offset = Vector2(0, 101)
+room_keys = PackedStringArray("S04")
+
+[node name="ObjectWord_4" parent="Discoveries" instance=ExtResource("InteractionBubble")]
+position = Vector2(2498, 154)
+kind = "white"
+vocabulary_word = "椅子"
+interaction_offset = Vector2(0, 68)
+room_keys = PackedStringArray("S04")
+
+[node name="ObjectWord_5" parent="Discoveries" instance=ExtResource("InteractionBubble")]
+position = Vector2(3961, 126)
+kind = "white"
+vocabulary_word = "椅子"
+interaction_offset = Vector2(0, 95)
+room_keys = PackedStringArray("S07", "S08")

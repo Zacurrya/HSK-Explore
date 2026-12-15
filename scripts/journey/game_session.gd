@@ -218,7 +218,7 @@ func _inspection(reviewed: bool = false) -> void:
 	_label("PASSPORT OFFICER → WOMAN IN FRONT",Rect2(130,211,380,18),12,MINT)
 	_ruby("你是哪国人？",Rect2(130,233,380,42),19,12,_queue_reading(["你","是","哪","国","人","？"]))
 	_label("Where are you from?" if reviewed else "",Rect2(130,276,380,22),13)
-	_button("Continue",Rect2(264,302,112,28),_queue_reply if reviewed else _queue_vocab.bind(["你","是","哪","国","人"],0,_inspection.bind(true)),true)
+	_button("Continue",Rect2(264,302,112,28),_queue_reply if reviewed else airport_encounters.queue_question_lesson.bind(_inspection.bind(true)),true)
 
 
 func _queue_reply(reviewed: bool = false) -> void:
@@ -227,7 +227,7 @@ func _queue_reply(reviewed: bool = false) -> void:
 	_label("WOMAN IN FRONT",Rect2(130,211,380,18),12,MINT)
 	_ruby("我是法国人。",Rect2(130,233,380,42),19,12,_queue_reading(["我","是","法国","人","。"]))
 	_label("I'm from France." if reviewed else "",Rect2(130,276,380,22),13)
-	_button("Continue",Rect2(264,302,112,28),_queue_check if reviewed else _queue_vocab.bind(["我","是","法国","人"],0,_queue_reply.bind(true)),true)
+	_button("Continue",Rect2(264,302,112,28),_queue_check if reviewed else airport_encounters.queue_reply_lesson.bind(_queue_reply.bind(true)),true)
 
 
 func _queue_reading(words: Array) -> String:
@@ -449,7 +449,7 @@ func _hud() -> void:
 		if item.has("skin"):
 			if art.room=="link_walk" and book.records.has(item.review):
 				art.encounters.append(item)
-		elif art.room not in ["S03","link_walk"] and (item.section=="S05")== (art.room=="S05"):
+		elif art.room!="link_walk" and (item.section=="S05")== (art.room=="S05"):
 			art.encounters.append(item)
 	art.story_npc = current.get("at_guide",false) or current.source in ["S03","S04","S06"] or in_lobby or (current.source=="S08" and maglev_phase==MaglevPhase.ATTENDANT)
 	if art.cleared:
@@ -457,6 +457,14 @@ func _hud() -> void:
 		art.marker_y = 177
 	if current.source=="S08" and maglev_phase==MaglevPhase.DOORS:
 		art.marker = -1
+	# The counter/guide interaction follows the scene actor, not its old fixed coordinates.
+	if current.source=="S04" or (current.source=="S07" and current.get("at_guide",false)) or current.source=="S06":
+		var story_bubble = art.locations.story_bubble(art.room)
+		if story_bubble != null:
+			var at: Vector2 = art.locations.dialogue_position(story_bubble)+story_bubble.interaction_offset
+			current.x = at.x
+			current.y = at.y
+			art.marker = at.x
 	checkpoint.prepare(self)
 	var objective := Label.new()
 	objective.name = "Objective"
@@ -615,6 +623,9 @@ func _beat(text: String, then: Callable, caption := "Continue") -> void:
 	session_cards._beat(text,then,caption)
 
 func _question(after_action := false) -> void:
+	if current.source=="S03" and card==1 and not after_action:
+		airport_encounters.name_question()
+		return
 	_clear()
 	if current.source=="S04" and card==1 and not book.records.has("在"):
 		_show_vocab_card("在","Continue",_question.bind(true))

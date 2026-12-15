@@ -121,7 +121,8 @@ func _submit_sentence() -> void:
 	if game.checkpoint.building:
 		game.checkpoint.submit()
 		return
-	if game.exercise_selection==game.exercise.tiles:
+	game.book.record_sentence_practice(game.exercise.tiles)
+	if game.exercise_selection==game.exercise.tiles or game.exercise_selection in game.exercise.get("alternatives",[]):
 		game._grade(game.answer)
 		return
 	game._clear()

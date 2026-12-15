@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://1wenkg8sjuel"]
 
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="InteractionBubble"]
 [ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
 [ext_resource type="Texture2D" uid="uid://eaaaabs7n0eh" path="res://assets/art/props/river_hotel.png" id="R2"]
 
@@ -534,3 +535,12 @@ position = Vector2(431, 225)
 position = Vector2(55, 227)
 
 [node name="Exits" type="Node2D" parent="." unique_id=1138640826]
+
+[node name="Discoveries" type="Node2D" parent="."]
+
+[node name="ObjectWord_1" parent="Discoveries" instance=ExtResource("InteractionBubble")]
+position = Vector2(159, 151)
+kind = "white"
+vocabulary_word = "桌子"
+interaction_offset = Vector2(0, 67)
+room_keys = PackedStringArray("day_lounge")

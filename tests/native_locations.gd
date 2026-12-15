@@ -46,6 +46,11 @@ func _test() -> void:
 			place.free()
 	var host := Host.new()
 	root.add_child(host)
+	for key in ["pudong_gate","pudong_corridor","pudong_rest_area","pudong_information","pudong_baggage_passage","pudong_customs","pudong_rail_link","day_claim","day_welcome","maglev_platform","S09-metro","S09-exit"]:
+		host.select(key)
+		assert(is_instance_valid(host.current),key)
+		var restored := host.current.get_node_or_null("Environment/AirportFloor") as TileMapLayer
+		assert(restored!=null and restored.get_used_cells().size()>=160,key)
 	host.select("hotel_lobby")
 	assert(host.has_chunk("hotel_reception"))
 	assert(host.current.has_node("Environment/Receptionist"))
