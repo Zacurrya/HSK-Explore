@@ -1,7 +1,6 @@
 [gd_scene format=4 uid="uid://c5vkucwgbuqu6"]
 
 [ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
-[ext_resource type="Texture2D" uid="uid://dpb7h463psnjq" path="res://assets/art/props/high_speed_rail.png" id="R2"]
 [ext_resource type="Texture2D" uid="uid://blok1k1lt2wes" path="res://assets/art/props/suzhou_routes.png" id="R3"]
 [ext_resource type="TileSet" uid="uid://bonycuoh2pk3t" path="res://assets/tilesets/high_speed_rail.tres" id="R4"]
 [ext_resource type="Texture2D" uid="uid://cumedm54512k5" path="res://assets/art/props/hongqiao.png" id="R5"]
@@ -50,14 +49,6 @@ region = Rect2(64, 0, 192, 128)
 [sub_resource type="AtlasTexture" id="Extra5"]
 atlas = ExtResource("R5")
 region = Rect2(640, 192, 256, 160)
-
-[sub_resource type="AtlasTexture" id="Extra8"]
-atlas = ExtResource("R2")
-region = Rect2(384, 128, 64, 128)
-
-[sub_resource type="AtlasTexture" id="Extra9"]
-atlas = ExtResource("R2")
-region = Rect2(384, 128, 64, 128)
 
 [sub_resource type="AtlasTexture" id="Extra12"]
 atlas = ExtResource("R5")
@@ -368,24 +359,6 @@ theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 11
 text = "↓  PLATFORM"
 horizontal_alignment = 1
-
-[node name="WaitingRoomDoor" type="TextureRect" parent="Environment" unique_id=793276571]
-offset_left = 32.0
-offset_top = 384.0
-offset_right = 96.0
-offset_bottom = 512.0
-mouse_filter = 2
-texture = SubResource("Extra8")
-expand_mode = 1
-
-[node name="InformationDoor" type="TextureRect" parent="Environment" unique_id=1233839729]
-offset_left = 544.0
-offset_top = 384.0
-offset_right = 608.0
-offset_bottom = 512.0
-mouse_filter = 2
-texture = SubResource("Extra9")
-expand_mode = 1
 
 [node name="PlatformEdge0" type="TextureRect" parent="Environment" unique_id=1307637421]
 offset_top = 544.0
