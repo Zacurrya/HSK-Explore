@@ -21,6 +21,10 @@ var chapter := preload("res://scripts/journey/chapter_route.gd").new()
 @onready var transit_journey := preload("res://scripts/chapter_01_arrival/transit_journey.gd").new(self)
 @onready var player_motion := preload("res://scripts/journey/player_motion.gd").new(self)
 @onready var learning_exercises := preload("res://scripts/ui/learning_exercises.gd").new(self)
+@onready var traveller_customisation := preload("res://scripts/ui/traveller_customisation.gd").new(self)
+@onready var session_cards := preload("res://scripts/ui/session_cards.gd").new(self)
+@onready var vocabulary_review := preload("res://scripts/ui/vocabulary_review.gd").new(self)
+@onready var interactions := preload("res://scripts/journey/interaction_controller.gd").new(self)
 const History := preload("res://scripts/ui/card_history.gd")
 var history := History.new()
 @onready var ui: Control = $Interface
@@ -165,190 +169,46 @@ func _clear() -> void:
 		child.queue_free()
 
 func _panel(rect: Rect2, readable := true) -> void:
-	var panel := Panel.new()
-	panel.position = rect.position
-	panel.size = rect.size
-	var style := PixelUI.card()
-	panel.add_theme_stylebox_override("panel",style)
-	ui.add_child(panel)
-	if readable:
-		history.attach(ui,panel)
+	session_cards._panel(rect,readable)
 
 func _label(value: String, rect: Rect2, font_size := 14, tint := PAPER) -> void:
-	var label := Label.new()
-	label.position = rect.position
-	label.size = rect.size
-	label.text = value
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.add_theme_font_size_override("font_size",font_size)
-	label.add_theme_color_override("font_color",tint)
-	ui.add_child(label)
+	session_cards._label(value,rect,font_size,tint)
 
 func _back(at: Vector2, handler: Callable, focused := false) -> Button:
-	var button := History.arrow(handler)
-	button.position = at
-	ui.add_child(button)
-	if focused:
-		button.grab_focus()
-	return button
+	return session_cards._back(at,handler,focused)
 
 func _button(value: String, rect: Rect2, handler: Callable, focus := false) -> Button:
-	var button := Button.new()
-	button.text = value
-	button.position = rect.position
-	button.add_theme_font_size_override("font_size",12 if rect.size.y<33 else 14)
-	for state in ["normal","hover","pressed","focus"]:
-		var fill := Color("#283e60") if state=="normal" else Color("#405c7d")
-		if focus and rect.size.y <= 45:
-			fill = GOLD if state=="normal" else Color("#ffe1ab")
-			for color in ["font_color","font_hover_color","font_focus_color","font_pressed_color"]:
-				button.add_theme_color_override(color, INK)
-		var edge := GOLD if state=="focus" else Color("#627699")
-		var style := PixelUI.frame(fill,edge,4,2 if state=="focus" else 1)
-		button.add_theme_stylebox_override(state,style)
-	button.size = rect.size
-	button.pressed.connect(handler)
-	ui.add_child(button)
-	if focus:
-		button.grab_focus()
-	return button
+	return session_cards._button(value,rect,handler,focus)
 
 func _picture(texture: Texture2D, at: Vector2) -> TextureRect:
-	var view := TextureRect.new()
-	view.texture = texture
-	view.position = at
-	view.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	ui.add_child(view)
-	return view
+	return session_cards._picture(texture,at)
 
 func _footwell(dim := false) -> void:
-	var shot := _picture(preload("res://assets/art/cinematics/arrival/cabin_footwell.png"),Vector2.ZERO)
-	shot.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	shot.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	shot.size = Vector2(640,360)
-	if dim:
-		shot.modulate = Color("#807c88")
+	traveller_customisation._footwell(dim)
 
 func _bag() -> void:
-	_clear()
-	_footwell()
-	var curtain := ColorRect.new()
-	curtain.color = Color.BLACK
-	curtain.size = Vector2(640,360)
-	curtain.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	curtain.z_index = 20
-	ui.add_child(curtain)
-	create_tween().tween_property(curtain,"modulate:a",0.0,0.45)
-	_panel(Rect2(96,249,448,86))
-	_label(book.route.arrival_steps.bag,Rect2(108,255,424,28),13,THOUGHT)
-	_button("Open bag",Rect2(249,291,142,32),_take_passport,true)
+	traveller_customisation._bag()
 
 func _take_passport() -> void:
-	_clear()
-	_footwell(true)
-	Sound.play("page")
-	passport = Passport.new()
-	ui.add_child(passport)
-	passport.position = Vector2(-46,54)
-	passport.closed()
-	Passport.style_button(_button("Open passport",Rect2(247,278,146,28),_open_passport,true),true)
+	traveller_customisation._take_passport()
 
 func _open_passport() -> void:
-	ui.get_child(-1).hide()
-	Sound.play("page")
-	create_tween().tween_property(passport,"position:x",76,.35)
-	await passport.unfold()
-	_select()
+	await traveller_customisation._open_passport()
 
 func _booklet() -> void:
-	_clear()
-	_footwell(true)
-	passport = Passport.new()
-	ui.add_child(passport)
-	passport.position = Vector2(76,49)
-	passport.opened()
+	traveller_customisation._booklet()
 
 func _select() -> void:
-	_booklet()
-	passport.identity(Traveller.sheet(book.avatar,draft),draft_name)
-	_label("Choose your traveller",Rect2(326,55,225,25),14,INK)
-	for i in 4:
-		var b := _button(["Indigo","Coral","Sunflower","Custom"][i],Rect2(338+(i%2)*102,89+int(i/2)*76,96,72),_edit.bind(i),i==book.avatar)
-		Passport.style_button(b)
-		b.icon = Traveller.headshot(Traveller.sheet(i,draft))
-		b.expand_icon = true
-		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		b.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
-		if i==3:
-			var shader := Shader.new()
-			shader.code = "shader_type canvas_item; void fragment(){float gray=dot(COLOR.rgb,vec3(.3,.6,.1));COLOR.rgb=vec3(gray);}"
-			var mat := ShaderMaterial.new()
-			mat.shader = shader
-			b.material = mat
-			var badge := Label.new()
-			badge.text = "?"
-			badge.position = Vector2(42,12)
-			badge.add_theme_font_size_override("font_size",20)
-			badge.add_theme_constant_override("outline_size",4)
-			badge.add_theme_color_override("font_outline_color",INK)
-			badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			b.add_child(badge)
+	traveller_customisation._select()
 
 func _edit(index: int) -> void:
-	_booklet()
-	selected = index
-	_label("Custom traveller" if index==3 else "Traveller details",Rect2(326,54,225,26),14,INK)
-	name_input = LineEdit.new()
-	name_input.position = Vector2(116,213)
-	name_input.add_theme_font_size_override("font_size",12)
-	name_input.add_theme_stylebox_override("normal",Passport.paper_style(false))
-	name_input.add_theme_stylebox_override("focus",Passport.paper_style(true))
-	name_input.add_theme_color_override("font_color",INK)
-	name_input.add_theme_color_override("font_placeholder_color",Color("#53696a"))
-	name_input.add_theme_color_override("caret_color",INK)
-	name_input.alignment = HORIZONTAL_ALIGNMENT_CENTER
-	name_input.max_length = 16
-	name_input.placeholder_text = "Your name"
-	name_input.text = draft_name
-	name_input.text_changed.connect(func(value): draft_name = value)
-	name_input.text_submitted.connect(func(_value): _confirm())
-	ui.add_child(name_input)
-	name_input.size = Vector2(164,23)
-	if index==3:
-		for i in OPTIONS.size():
-			var y := 84+i*22
-			_label(["Skin","Eyes","Hair style","Hair colour","Shirt style","Eye shape","Brows"][i],Rect2(325,y,71,29),11,INK)
-			Passport.style_button(_button("‹",Rect2(399,y+4,26,20),_cycle.bind(i,-1)))
-			Passport.style_button(_button("›",Rect2(518,y+4,26,20),_cycle.bind(i,1)))
-			var value := Label.new()
-			value.name = "Option"+str(i)
-			value.position = Vector2(428,y)
-			value.size = Vector2(87,29)
-			value.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			value.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-			value.add_theme_font_size_override("font_size",12)
-			value.add_theme_color_override("font_color",INK)
-			ui.add_child(value)
-	else:
-		_label("Enter your name under the photo.",Rect2(342,119,190,62),14,INK)
-	Passport.style_button(_back(Vector2(84,273),_select),true)
-	Passport.style_button(_button("Start journey",Rect2(427,273,126,26),_confirm),true)
-	_refresh_preview()
-	name_input.grab_focus()
-	name_input.select_all()
+	traveller_customisation._edit(index)
 
 func _cycle(slot: int, amount: int) -> void:
-	draft[slot] = posmod(draft[slot]+amount,OPTIONS[slot].size())
-	_refresh_preview()
+	traveller_customisation._cycle(slot,amount)
 
 func _refresh_preview() -> void:
-	passport.identity(Traveller.sheet(selected,draft),"")
-	if selected==3:
-		for i in OPTIONS.size():
-			var label := ui.get_node("Option"+str(i)) as Label
-			label.text = OPTIONS[i][draft[i]] if i in [2,4,5,6] else COLORS[i][draft[i]]
+	traveller_customisation._refresh_preview()
 
 func _inspection(reviewed: bool = false) -> void:
 	_clear()
@@ -477,33 +337,10 @@ func _leave_desk() -> void:
 		_question()
 
 func _confirm() -> void:
-	draft_name = name_input.text.strip_edges()
-	if draft_name.is_empty():
-		name_input.clear()
-		name_input.placeholder_text = "Please enter your name"
-		name_input.grab_focus()
-		return
-	book.player_name = draft_name
-	book.look = draft.duplicate()
-	_clear()
-	fade.cross(_choose.bind(selected,true))
+	traveller_customisation._confirm()
 
 func _choose(index: int, introduction := false) -> void:
-	if book.file.has_section("visited_suzhou"):
-		book.file.erase_section("visited_suzhou")
-	if book.file.has_section("bosses"):
-		book.file.erase_section("bosses")
-	book.avatar = index
-	art.avatar = index
-	art.traveller = Traveller.sheet(index,book.look)
-	book.file.set_value("book","checked_in",false)
-	book.file.set_value("book","settled_in",false)
-	book.file.set_value("book","first_night_complete",false)
-	book.file.set_value("book","jiangnan","bed")
-	Sound.play("page")
-	_enter()
-	if introduction and current.source=="S02":
-		_bubble_guide()
+	traveller_customisation._choose(index,introduction)
 
 func _bubble_guide() -> void:
 	_clear()
@@ -705,41 +542,7 @@ func _menu() -> void:
 	get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn")
 
 func _near() -> bool:
-	if not checkpoint.boss.is_empty() and art.feet.distance_to(Vector2(checkpoint.boss.at[0],checkpoint.boss.at[1]))<45:
-		return true
-	if chapter.active:
-		return chapter.near_exit()!="" or (chapter.story_target_available() and art.feet.distance_to(Vector2(current.x,current.y))<42)
-	if current.get("source","") in ["S12-night-corridor","S12-night-home-room"]:
-		return art.feet.distance_to(Vector2(30,240))<35 or art.feet.distance_to(Vector2(1032,218))<35
-	if current.get("source","") in ["S12-night-lobby","S12-night-home-lift"]:
-		return art.feet.distance_to(Vector2(320,300))<35 or art.feet.distance_to(Vector2(550,240))<35
-	if current.get("source","") in ["S12-night-street","S12-night-home"]:
-		return art.feet.distance_to(Vector2(320,215))<35 or art.feet.distance_to(Vector2(1680,240))<35
-	if current.get("source","").begins_with("S12-night"):
-		return art.feet.distance_to(Vector2(current.x,current.get("y",230)))<35
-	if current.get("filled",false):
-		return art.feet.distance_to(Vector2(current.x,250))<30
-	if current.source=="S02":
-		return false
-	if art.room=="hotel_corridor":
-		return art.feet.x>100 and absf(art.feet.y-218)<30 and absf(art.feet.x-(roundf(art.feet.x/128.0)*128))<24
-	if art.room=="hotel_room":
-		return art.feet.distance_to(Vector2(157,215))<35 or (art.phone_ringing and art.feet.distance_to(Vector2(208,214))<40)
-	if art.room in ["S09-metro","S09-exit"]:
-		var aim := Vector2(current.x,234) if art.reader.state=="open" else art.reader.target(art)
-		return art.feet.distance_to(aim)<38
-	if art.room=="S09-curb":
-		return art.cab_time>=4.1 and art.feet.distance_to(Vector2(current.x,252))<53
-	if art.cleared:
-		return art.feet.distance_to(Vector2(current.x,177))<36
-	if current.source in ["S05","S06","S06-exit"]:
-		return art.feet.distance_to(Vector2(current.x,45 if current.source=="S06-exit" else 350))<45
-	if current.source=="S03":
-		return absf(art.feet.x-current.x)<30 and absf(art.feet.y-current.y)<15
-	if current.source == "S08" and maglev_phase == MaglevPhase.DOORS:
-		return _near_carriage() != 0
-	var target_y := (194 if in_lobby else 196) if current.source=="S09-hotel" else 231
-	return art.feet.distance_to(Vector2(current.x,target_y)) < (38 if current.source=="S09-hotel" else 65)
+	return interactions._near()
 
 func _unhandled_input(event: InputEvent) -> void:
 	player_motion.handle_input(event)
@@ -765,157 +568,19 @@ func _enter_corridor() -> void:
 	_note("",book.route.arrival_steps.thirst,_hud,"Continue",THOUGHT)
 
 func _update_interaction() -> void:
-	encounter_index = -1
-	var closest := absf(art.feet.x-current.x) if _near() else INF
-	if art.airport() or art.room=="S09-night-street":
-		for index in art.encounters.size():
-			var item: Dictionary = art.encounters[index]
-			var x: float = Art.zone(item.section)*640+item.x
-			var distance := art.feet.distance_to(Vector2(x,item.y)) if art.room in ["S05","S09-night-street","link_walk"] else absf(art.feet.x-x)
-			if absf(art.feet.x-dismissed_encounter_x)>=55:
-				dismissed_encounter_x = -1000.0
-			if is_equal_approx(x,dismissed_encounter_x):
-				continue
-			var radius := 56 if art.room in ["S09-night-street","link_walk"] else 43
-			if distance < radius and distance < closest:
-				closest = distance
-				encounter_index = index
-	art.active_encounter = encounter_index
-	checkpoint.nearby_object()
-	if _near() or encounter_index>=0:
-		checkpoint.object_word = ""
-		art.discovery = Vector2.ZERO
-	action.disabled = art.day.walks.nearby(art.feet).is_empty() and chapter.near_visitor().is_empty() and checkpoint.object_word.is_empty() and not _near() and encounter_index<0 and not (art.room=="S09-night-street" and (art.mounted_bike>=0 or art.nearby_bike()>=0))
-	action.visible = not action.disabled
-	action.text = "A" if not Input.get_connected_joypads().is_empty() else "E"
+	interactions._update_interaction()
 
 func _chat(item: Dictionary) -> void:
-	active_blue_key = "%s:%s" % [item.section,item.x]
-	dismissed_encounter_x = Art.zone(item.section)*640+item.x
-	_clear()
-	_panel(Rect2(108,235,424,100))
-	_label(item.speaker,Rect2(118,240,404,18),11,MINT)
-	if item.has("reading"):
-		_ruby(item.text,Rect2(123,255,394,43),18,11,item.reading)
-		_label(item.meaning,Rect2(123,296,280,26),11)
-	else:
-		_label(item.text,Rect2(123,258,394,38),12)
-	if item.type == "blue" and completed_blue_encounters.has(active_blue_key):
-		chat_primary = _button("Continue",Rect2(429,299,90,28),_hud,true)
-	elif item.has("beats"):
-		chat_primary = _button("Practice",Rect2(429,299,90,28),_side_lesson.bind(item.beats),true)
-	elif item.has("review"):
-		chat_primary = _button("Practice",Rect2(429,299,90,28),_recall.bind(item.review,item.prompt,_finish_side_word if item.type=="blue" else _hud),true)
-	elif item.type == "blue" and item.has("word"):
-		chat_primary = _button("Learn optional word",Rect2(361,299,158,28),_side_word.bind(item),true)
-	else:
-		chat_primary = _button("Continue",Rect2(429,299,90,28),_hud,true)
-	_back(Vector2(120,301),_hud,false)
+	interactions._chat(item)
 
 func _side_lesson(beats: Array) -> void:
-	chapter.game = self
-	chapter.run(beats,0,_finish_side_word)
+	interactions._side_lesson(beats)
 
 func _side_word(item: Dictionary) -> void:
-	side_quiz = true
-	_teach(item.word,"What is the Mandarin word for coffee?")
+	interactions._side_word(item)
 
 func _interact() -> void:
-	if not walking:
-		return
-	_update_interaction()
-	if not checkpoint.boss.is_empty() and _near():
-		checkpoint.begin()
-		return
-	if not checkpoint.object_word.is_empty():
-		_show_vocab_card(checkpoint.object_word,"Continue",_return_to_place)
-		return
-	if chapter.active:
-		var local := art.day.walks.nearby(art.feet)
-		if not local.is_empty():
-			art.day.walks.visit(self,local)
-			return
-		var visitor := chapter.near_visitor()
-		if not visitor.is_empty() and not _near():
-			chapter.run(visitor.beats,0,chapter.hud)
-		elif _near():
-			chapter.interact()
-		return
-	if art.room=="S09-night-street":
-		if art.mounted_bike>=0:
-			art.bike_positions[art.mounted_bike] = art.feet
-			art.mounted_bike = -1
-			_update_interaction()
-			return
-		var bike := art.nearby_bike()
-		if bike>=0 and not _near():
-			phone_apps.game = self
-			phone_apps.launch(3)
-			return
-	if encounter_index>=0:
-		if art.room=="S09-night-street":
-			_meet_neighbour(art.encounters[encounter_index])
-			return
-		_chat(art.encounters[encounter_index])
-		return
-	if _near():
-		art.face = 2
-		if art.room in ["S09-metro","S09-exit"] and art.reader.state=="ticket":
-			Sound.play("gate")
-			art.reader.configure("open",art.elapsed)
-			current.x = 548
-			current.objective = current.board if at_platform else current.outside
-			_hud()
-			return
-		Sound.play("gate" if current.source in ["S06-exit","S08"] else "page")
-		if current.get("source","").begins_with("S12-night"):
-			_night_walk_interact()
-		elif art.room=="hotel_corridor":
-			_inspect_hotel_door()
-		elif art.room=="hotel_room":
-			if art.feet.distance_to(Vector2(157,215))<35:
-				phone_delay = -1.0
-				art.phone_ringing = false
-				if is_instance_valid(phone_audio):
-					phone_audio.stop()
-				_leave_room_early()
-				return
-			art.phone_ringing = false
-			if is_instance_valid(phone_audio):
-				phone_audio.stop()
-			_night_phone()
-		elif current.get("at_guide",false):
-			chapter.game = self
-			chapter.run(book.route.discount_lesson,0,_enter)
-		elif art.room=="S09-exit":
-			_clear()
-			_cross_exit(_outside)
-		elif art.room=="S09-curb":
-			_clear()
-			_cross_exit(_take_taxi)
-		elif at_platform:
-			_board_metro()
-		elif current.source == "S08":
-			if maglev_phase in [MaglevPhase.LINK,MaglevPhase.BRIDGE] or (maglev_phase==MaglevPhase.DOORS and _near_carriage()==2):
-				_before_exit(_maglev_interact)
-			else:
-				_maglev_interact()
-		elif current.source == "S09-hotel" and not in_lobby:
-			_enter_lobby()
-		elif art.cleared:
-			_descend()
-		elif current.get("filled",false):
-			_route_choice()
-		elif current.source=="link_walk":
-			_before_exit(chapter.airport.bind(self,"welcome"))
-		elif current.source == "S03":
-			_inspection()
-		elif current.source == "S05":
-			_pick_bag()
-		elif current.source=="S06-exit":
-			_cross_exit(_airport_departure_done,0.45)
-		else:
-			_question()
+	interactions._interact()
 
 func _pick_bag(retry := false) -> void:
 	_clear()
@@ -937,67 +602,10 @@ func _fare(retry := false) -> void:
 	_button("¥%d" % (standard-discount),Rect2(333,268,185,45),_question)
 
 func _note(title: String, text: String, then: Callable, caption := "Continue", tint := PAPER, highlights: Array = []) -> void:
-	_clear()
-	var panel := PanelContainer.new()
-	var style := PixelUI.card()
-	for side in [SIDE_LEFT,SIDE_TOP,SIDE_RIGHT,SIDE_BOTTOM]:
-		style.set_content_margin(side,8)
-	panel.add_theme_stylebox_override("panel",style)
-	panel.custom_minimum_size.x = clampf(text.length()*6+28,258,380)
-	panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	ui.add_child(panel)
-	if caption!="Back":
-		history.attach(ui,panel)
-	var stack := VBoxContainer.new()
-	panel.add_child(stack)
-	for line in [title,text]:
-		if line.is_empty():
-			continue
-		if tint==THOUGHT and line==text and not highlights.is_empty():
-			var body := RichTextLabel.new()
-			body.fit_content = true
-			body.scroll_active = false
-			body.bbcode_enabled = true
-			body.custom_minimum_size.x = panel.custom_minimum_size.x-16
-			body.add_theme_font_size_override("normal_font_size",12)
-			body.add_theme_color_override("default_color",THOUGHT)
-			var marked: String = line
-			for place in highlights:
-				marked = marked.replace(place,"[color=#99e5cd]"+place+"[/color]")
-			body.text = "[center]"+marked+"[/center]"
-			stack.add_child(body)
-			continue
-		var label := Label.new()
-		label.text = line
-		label.custom_minimum_size.x = panel.custom_minimum_size.x-16
-		label.size.x = label.custom_minimum_size.x
-		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		label.add_theme_font_size_override("font_size",11 if line==title else 12)
-		label.add_theme_color_override("font_color",MINT if line==title else tint)
-		stack.add_child(label)
-	var button: Button
-	if caption=="Back":
-		button = History.arrow(then)
-		stack.add_child(button)
-		button.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	else:
-		button = _button(caption,Rect2(0,0,82,24),then)
-		PixelUI.primary(button)
-		button.reparent(stack,false)
-		button.size_flags_horizontal = Control.SIZE_SHRINK_END
-		button.custom_minimum_size = Vector2(82,24)
-	button.add_theme_font_size_override("font_size",11)
-	button.grab_focus()
-	panel.minimum_size_changed.connect(panel.reset_size,CONNECT_DEFERRED)
-	panel.reset_size()
-	var anchor := func():
-		panel.position = Vector2(320-panel.size.x/2,336-panel.size.y)
-	panel.resized.connect(anchor)
-	anchor.call()
+	session_cards._note(title,text,then,caption,tint,highlights)
 
 func _beat(text: String, then: Callable, caption := "Continue") -> void:
-	_note("",text,then,caption)
+	session_cards._beat(text,then,caption)
 
 func _question(after_action := false) -> void:
 	_clear()
@@ -1142,47 +750,7 @@ func _teach(word: String, prompt: String) -> void:
 var words_since_recall: Array[String] = []
 
 func _show_vocab_card(word: String, caption: String, next: Callable) -> void:
-	if not book.records.has(word):
-		if words_since_recall.size()>=3:
-			var prior: String = words_since_recall.front()
-			_recall(prior,"How do you say “%s”?" % book.words[prior][1],_show_vocab_card.bind(word,caption,next))
-			return
-		words_since_recall.append(word)
-		if book.route.components.has(word):
-			next = preload("res://scripts/ui/lesson_cards.gd").components.bind(self,book.route.components[word],next)
-	_clear()
-	book.learn(word)
-	var panel := PanelContainer.new()
-	panel.position.y = 80
-	var style := PixelUI.card()
-	for side in [SIDE_LEFT,SIDE_TOP,SIDE_RIGHT,SIDE_BOTTOM]:
-		style.set_content_margin(side,16 if side in [SIDE_LEFT,SIDE_RIGHT] else 10)
-	panel.add_theme_stylebox_override("panel",style)
-	ui.add_child(panel)
-	history.attach(ui,panel)
-	var stack := VBoxContainer.new()
-	stack.add_theme_constant_override("separation",8)
-	panel.add_child(stack)
-	var item: Array = book.words[word]
-	var flashcard := Flashcard.new(word,item[0],item[1])
-	stack.add_child(flashcard)
-	panel.custom_minimum_size.x = flashcard.lesson_width()
-	var proceed := Button.new()
-	proceed.text = caption
-	PixelUI.primary(proceed)
-	proceed.custom_minimum_size = Vector2(82,24)
-	proceed.size_flags_horizontal = Control.SIZE_SHRINK_END
-	proceed.pressed.connect(next)
-	stack.add_child(proceed)
-	var position_card := func():
-		if is_instance_valid(panel) and not panel.is_queued_for_deletion():
-			panel.reset_size()
-			panel.position = Vector2(floorf((640-panel.size.x)/2),337-panel.size.y)
-	panel.minimum_size_changed.connect(position_card)
-	position_card.call()
-	proceed.grab_focus()
-
-
+	session_cards._show_vocab_card(word,caption,next)
 
 func _drink(value: String) -> void:
 	_clear()
@@ -1218,87 +786,22 @@ func _visit_gallery() -> void:
 	)
 
 func _frame(title: String, body: String) -> void:
-	_panel(Rect2(53,160,534,177))
-	_label(title,Rect2(55,163,530,22),12,MINT)
-	var rule := ColorRect.new()
-	rule.color = Color("#405878")
-	rule.position = Vector2(66,189)
-	rule.size = Vector2(508,1)
-	ui.add_child(rule)
-	_label(body,Rect2(60,193,520,45),14)
+	session_cards._frame(title,body)
 
 func _word(word: String) -> void:
-	_ruby(word,Rect2(86,235,278,49),25,14)
-	_label(book.words[word][1],Rect2(377,239,150,46),15,MINT)
-	_listen(word,Rect2(530,246,35,28),true)
+	session_cards._word(word)
 
 func _ruby(word: String, rect: Rect2, hanzi_size := 19, pinyin_size := 12, reading := "") -> void:
-	var annotation := Ruby.new(word,reading,hanzi_size,pinyin_size)
-	annotation.position = rect.position
-	annotation.size = rect.size
-	ui.add_child(annotation)
+	session_cards._ruby(word,rect,hanzi_size,pinyin_size,reading)
 
 func _word_button(word: String, rect: Rect2, method: Callable, focus := false, label := "", reading := "") -> Button:
-	var button := _button(word if label.is_empty() else label,rect,method,focus)
-	for state in ["font_color","font_focus_color","font_hover_color","font_pressed_color","font_disabled_color"]:
-		button.add_theme_color_override(state,Color.TRANSPARENT)
-	var ink := INK if focus else PAPER
-	var tile := rect.size.y == TILE_HEIGHT
-	var ruby := Ruby.new(word,reading,TILE_HANZI if tile else mini(17,int(rect.size.y)-19),TILE_PINYIN if tile else 10,ink,ink)
-	button.add_child(ruby)
-	ruby.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	# Center the combined reading and character stack, not just its columns horizontally.
-	for column in ruby.get_children():
-		if column is VBoxContainer:
-			column.alignment = BoxContainer.ALIGNMENT_CENTER
-			column.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	return button
+	return session_cards._word_button(word,rect,method,focus,label,reading)
 
 func _listen(word: String, rect: Rect2, autoplay := false, speech: AudioStream = null) -> void:
-	var clip := speech if speech else Pronunciation.clip(word)
-	if clip == null:
-		return
-	var voice := AudioStreamPlayer.new()
-	voice.stream = clip
-	ui.add_child(voice)
-	var button := Flashcard.audio_button(voice)
-	button.position = rect.position
-	button.size = rect.size
-	ui.add_child(button)
-	if autoplay:
-		voice.play()
+	session_cards._listen(word,rect,autoplay,speech)
 
 func _begin_practice(word: String, prompt: String) -> void:
-	if side_quiz:
-		_recall(word,prompt,_finish_side_word)
-		return
-	exercise = current.get("exercises",{}).get(str(card),{})
-	if exercise.is_empty():
-		_recall(word,prompt,_next)
-		return
-	answer = word
-	callback = _next
-	match exercise.kind:
-		"missing":
-			_missing_word()
-		"order":
-			exercise_selection = []
-			exercise_selection.resize(exercise.tiles.size())
-			exercise_selection.fill("")
-			exercise_choices = exercise.tiles.duplicate()
-			exercise_choices.shuffle()
-			if exercise_choices == exercise.tiles:
-				exercise_choices.reverse()
-			_sentence_order()
-		"match":
-			exercise_selection = []
-			exercise_choices = exercise.words.duplicate()
-			exercise_choices.shuffle()
-			if exercise_choices == exercise.words:
-				exercise_choices.reverse()
-			match_word = ""
-			match_missed = false
-			_translation_match()
+	learning_exercises._begin_practice(word,prompt)
 
 func _finish_side_word() -> void:
 	completed_blue_encounters[active_blue_key] = true
@@ -1306,12 +809,7 @@ func _finish_side_word() -> void:
 	_hud()
 
 func _missing_word() -> void:
-	_clear()
-	_frame("MISSING WORD",exercise.meaning)
-	_ruby(exercise.sentence,Rect2(78,228,484,43),24,12)
-	for i in exercise.choices.size():
-		var word: String = exercise.choices[i]
-		_word_button(word,Rect2(65+i*171,279,165,40),_grade.bind(word),i==0)
+	learning_exercises._missing_word()
 
 const TILE_HEIGHT := 35
 const TILE_HANZI := 14
@@ -1376,44 +874,13 @@ func _cross_exit(change: Callable, seconds := 0.18) -> void:
 	)
 
 func _before_exit(proceed: Callable) -> void:
-	var misses: Array = book.records.keys().filter(func(word):
-		var entry: Dictionary = book.records[word]
-		var offered_here: bool = entry.get("last_exit_room","")==art.room
-		var waiting: bool = book.attempts<entry.get("last_exit_attempt",-5)+2
-		return book.words.has(word) and entry.get("lapsed",false) and not (offered_here and waiting)
-	)
-	if misses.is_empty() or art.room.is_empty():
-		proceed.call()
-		return
-	misses.sort_custom(func(a,b): return book.records[a].get("review_after",0)<book.records[b].get("review_after",0))
-	var selected := misses.slice(0,3)
-	for word in selected:
-		var entry: Dictionary = book.records[word]
-		entry.last_exit_room = art.room
-		entry.last_exit_attempt = book.attempts
-	book.save()
-	var next := func():
-		art.recall_visible = false
-		proceed.call()
-	_clear()
-	art.recall_visible = true
-	_note("RECALL GUY","Before you go, want to try a couple of things you missed?",_exit_practice.bind(selected,0,next))
-	_button("Skip",Rect2(141,303,56,26),next)
+	vocabulary_review._before_exit(proceed)
 
 func _exit_practice(words: Array, index: int, next: Callable) -> void:
-	if index==words.size():
-		next.call()
-		return
-	var word: String = words[index]
-	var advance := _exit_practice.bind(words,index+1,next)
-	var sentence: Array = book.records[word].get("missed_sentence",RECALL_CLOZES.get(word,[]))
-	if not sentence.is_empty():
-		_fill_blank(word,sentence,advance)
-	else:
-		_recall(word,"How do you say “%s”?" % book.words[word][1],advance)
+	vocabulary_review._exit_practice(words,index,next)
 
 func _fill_blank(word: String, sentence: Array, done: Callable) -> void:
-	_recall(word,"Fill in the blank · "+sentence[2],done,[sentence[0],sentence[1]])
+	vocabulary_review._fill_blank(word,sentence,done)
 
 func _tao_message(message: String, next: Callable) -> void:
 	_clear()
@@ -1434,126 +901,22 @@ func _tao_message(message: String, next: Callable) -> void:
 	_button("Continue",Rect2(357,291,98,25),next,true)
 
 func _recall(word: String, prompt: String, done: Callable, question: Array = []) -> void:
-	_clear()
-	answer = word
-	callback = done
-	if question.is_empty() and book.route.particles.has(word):
-		var lesson: Dictionary = book.route.particles[word]
-		question = [lesson.blank,lesson.clue]
-		prompt = lesson.prompt
-	if not book.records.has(word):
-		book.learn(word)
-	recall_question = question
-	recall_prompt = prompt
-	var top := 210 if not question.is_empty() else 252
-	_panel(Rect2(103,top,434,337-top))
-	_label(prompt,Rect2(112,top+5,416,30),14)
-	if not question.is_empty():
-		_ruby(question[0],Rect2(116,245,408,40),19,12,question[1])
-	_answer_field(_typed,_choices)
+	vocabulary_review._recall(word,prompt,done,question)
 
 func _answer_field(submit: Callable, hint_action: Callable) -> void:
-	var field := LineEdit.new()
-	field.placeholder_text = "Type pinyin or Hanzi"
-	field.position = Vector2(117,290)
-	field.size = Vector2(298,34)
-	field.max_length = 30
-	field.add_theme_font_size_override("font_size",14)
-	field.text_submitted.connect(submit)
-	ui.add_child(field)
-	field.grab_focus()
-	var hint := _button("Need a hint?",Rect2(419,290,107,34),hint_action)
-	hint.accessibility_name = "Show a hint"
-	hint.tooltip_text = "Get help with this answer"
-	hint.add_theme_font_size_override("font_size",12)
-	for state in ["normal","hover","pressed"]:
-		hint.add_theme_stylebox_override(state,StyleBoxEmpty.new())
-	hint.add_theme_color_override("font_color",Color.WHITE)
-	hint.add_theme_color_override("font_hover_color",GOLD)
+	vocabulary_review._answer_field(submit,hint_action)
 
 func _typed(value: String) -> void:
-	if value.strip_edges().is_empty():
-		return
-	_grade(answer if book.matches(answer,value) else "")
+	vocabulary_review._typed(value)
 
 func _choices() -> void:
-	_clear()
-	if book.route.particles.has(answer):
-		var lesson: Dictionary = book.route.particles[answer]
-		_frame("CHOOSE THE PARTICLE",lesson.prompt)
-		_ruby(lesson.blank,Rect2(65,225,510,39),17,11,lesson.clue)
-	elif not recall_question.is_empty():
-		_frame("FILL IN THE BLANK",recall_prompt.trim_prefix("Fill in the blank · "))
-		_ruby(recall_question[0],Rect2(65,225,510,39),17,11,recall_question[1])
-	else:
-		_frame("CHOOSE THE WORD",book.words[answer][1])
-	options = book.records.keys()
-	options.erase(answer)
-	options.shuffle()
-	options = options.slice(0,2)
-	options.append(answer)
-	options.shuffle()
-	for i in range(options.size()):
-		var w: String = options[i]
-		_word_button(w,Rect2(65+172*i,272,164,44),_grade.bind(w,true),i==0,w+"   "+book.words[w][0])
+	vocabulary_review._choices()
 
 func _grade(chosen: String, hinted := false) -> void:
-	words_since_recall.clear()
-	_clear()
-	var correct := chosen==answer
-	var place: String = art.room if art.room=="S09-night-street" else current.source
-	if not (hinted and correct):
-		book.grade(answer,correct,place,not review_active and not book_only)
-	if correct and not hinted and book.records[answer].erase("missed_sentence"):
-		book.save()
-	if book.route.particles.has(answer):
-		var lesson: Dictionary = book.route.particles[answer]
-		_frame("THAT’S IT" if correct else "REMINDER",lesson.rule)
-		_ruby(lesson.filled,Rect2(65,235,510,39),18,11,lesson.filled_reading)
-		_label(lesson.translation,Rect2(65,275,510,20),13,MINT)
-		_button("Continue",Rect2(400,296,166,33),callback,true)
-		return
-	if correct:
-		var remembered := answer
-		callback.call()
-		_success(remembered)
-		return
-	_panel(Rect2(116,151,408,186))
-	_label("REMINDER",Rect2(126,157,388,20),12,MINT)
-	_label("Listen and try saying it once.",Rect2(126,180,388,26),14)
-	_ruby(answer,Rect2(156,210,328,53),29,15,book.words[answer][0])
-	_label(book.words[answer][1],Rect2(136,266,368,25),14,MINT)
-	_listen(answer,Rect2(474,224,34,26),true)
-	_button("Continue",Rect2(400,299,112,30),callback,true)
- 
+	vocabulary_review._grade(chosen,hinted)
 
 func _success(word: String) -> void:
-	Sound.play("right")
-	if is_instance_valid(feedback):
-		feedback.queue_free()
-	feedback = PanelContainer.new()
-	var style := PixelUI.frame(MINT,MINT,5)
-	for side in [SIDE_TOP,SIDE_BOTTOM,SIDE_LEFT,SIDE_RIGHT]:
-		style.set_content_margin(side,5 if side in [SIDE_TOP,SIDE_BOTTOM] else 10)
-	feedback.add_theme_stylebox_override("panel",style)
-	feedback.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var row := HBoxContainer.new()
-	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.add_theme_constant_override("separation",10)
-	feedback.add_child(row)
-	row.add_child(Ruby.new(word,"",16,10,INK,INK))
-	var meaning := Label.new()
-	meaning.text = book.words[word][1]
-	meaning.add_theme_font_size_override("font_size",13)
-	meaning.add_theme_color_override("font_color",INK)
-	meaning.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.add_child(meaning)
-	add_child(feedback)
-	feedback.position = Vector2(320-feedback.get_combined_minimum_size().x/2,1 if review_active else 56)
-	var fade := feedback.create_tween()
-	fade.tween_interval(1.15)
-	fade.tween_property(feedback,"modulate:a",0.0,.25)
-	fade.tween_callback(feedback.queue_free)
+	vocabulary_review._success(word)
 
 func _descend() -> void:
 	_clear()
@@ -1774,48 +1137,16 @@ func _ring_hotel_phone() -> void:
 	hotel_journey._ring_hotel_phone()
 
 func _close_book() -> void:
-	review_active = false
-	if book_only:
-		book_closed.emit()
-	elif phone_from_review:
-		phone_from_review = false
-		_phone()
-	else:
-		_return_to_place()
+	vocabulary_review._close_book()
 
 var lessons := preload("res://scripts/ui/mini_lessons.gd").new()
 var lanterns := preload("res://scripts/ui/lantern_practice.gd").new()
 
 func _book() -> void:
-	words_since_recall.clear()
-	review_active = true
-	_clear()
-	var words := book.records.keys()
-	var due := book.due()
-	var pages := maxi(1,ceili(words.size()/5.0))
-	_panel(Rect2(37,31,566,298),false)
-	_label("PRACTICE     /     %d seen     ·     %d due     /     %d of %d" % [words.size(),due.size(),page+1,pages],Rect2(45,42,550,23),15,GOLD)
-	for i in range(page*5,mini(page*5+5,words.size())):
-		var w: String = words[i]
-		var data: Array = book.words[w]
-		var y := 77+37*(i%5)
-		_ruby(w,Rect2(58,y-2,132,36),16,10)
-		_listen(w,Rect2(185,y+1,34,28))
-		_label(data[1],Rect2(226,y,156,31),13)
-		_label(book.status(w),Rect2(382,y,210,31),13)
-	_button("‹",Rect2(116,272,42,39),_turn.bind(-1)).disabled = page==0
-	_button("›",Rect2(164,272,42,39),_turn.bind(1)).disabled = page+1==pages
-	if not words.is_empty():
-		_button("Lanterns",Rect2(214,272,108,39),lanterns.open.bind(self))
-	_button("Grammar",Rect2(330,272,107,39),lessons.menu.bind(self))
-	if not due.is_empty():
-		_button("Review next",Rect2(445,272,134,39),_recall.bind(due[0],"How do you say “%s”?" % book.words[due[0]][1],_book),true)
-	_back(Vector2(58,279),_close_book,due.is_empty())
+	vocabulary_review._book()
 
 func _turn(step: int) -> void:
-	page += step
-	_book()
-
+	vocabulary_review._turn(step)
 
 # Experimental continuation: use the same vocabulary book and first-attempt recall.
 func _night_phone() -> void:
@@ -1957,20 +1288,7 @@ func _airport_departure_done() -> void:
 
 # Untranslated dialogue, then standalone cards, then the same sentence again.
 func _night_dialogue(speaker: String, sentence: String, reading: String, words: Array, next: Callable, reviewed := false) -> void:
-	_clear()
-	_panel(Rect2(53,211,534,126))
-	_label(speaker,Rect2(65,217,510,20),12,MINT)
-	_annotated_dialogue(sentence,words,Rect2(65,235,510,60),19,12)
-	var unseen := false
-	for word in words:
-		if not book.records.has(word):
-			unseen = true
-			break
-	if unseen and not reviewed:
-		_button("Learn words",Rect2(394,299,174,30),_queue_vocab.bind(words,0,_night_dialogue.bind(speaker,sentence,reading,words,next,true)),true)
-	else:
-		_button("Continue",Rect2(394,299,174,30),next,true)
-
+	session_cards._night_dialogue(speaker,sentence,reading,words,next,reviewed)
 
 # Feet-based collision, with axis separation so the player can slide along the bed.
 func _hotel_bed_collision(previous: Vector2, target: Vector2) -> Vector2:
@@ -2058,67 +1376,18 @@ func _bag_water_typed(value: String) -> void:
 	airport_encounters._bag_water_typed(value)
 
 func _sentence_feedback(correct: bool, sentence: String, reading: String, done: Callable) -> void:
-	_clear()
-	_panel(Rect2(96,205,448,132))
-	_label("Correct!" if correct else "Not quite. The correct answer is:",Rect2(108,212,424,30),14,MINT if correct else THOUGHT)
-	_ruby(sentence,Rect2(108,247,424,45),20,12,reading)
-	_button("Continue",Rect2(410,301,120,28),done,true)
+	session_cards._sentence_feedback(correct,sentence,reading,done)
 
 func _bag_water_hint() -> void:
 	airport_encounters._bag_water_hint()
 
 func _bag_response_order(prompt: String, tiles: Array, word: String, done: Callable) -> void:
-	exercise = {"kind":"order","meaning":prompt,"tiles":tiles}
-	answer = word
-	callback = done
-	exercise_selection = []
-	exercise_selection.resize(tiles.size())
-	exercise_selection.fill("")
-	exercise_choices = tiles.duplicate()
-	exercise_choices.shuffle()
-	if exercise_choices == tiles:
-		exercise_choices.reverse()
-	_sentence_order()
+	learning_exercises._bag_response_order(prompt,tiles,word,done)
 
 
 # Contextual dialogue: only learned words receive readings and aligned glosses.
 func _annotated_dialogue(sentence: String, words: Array, rect: Rect2, hanzi_size: int, pinyin_size: int) -> void:
-	var row := HBoxContainer.new()
-	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	row.add_theme_constant_override("separation",3)
-	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var candidates := words.duplicate()
-	candidates.sort_custom(func(a,b): return String(a).length()>String(b).length())
-	var index := 0
-	while index < sentence.length():
-		var token := sentence.substr(index,1)
-		var known := false
-		for candidate in candidates:
-			if book.records.has(candidate) and book.words.has(candidate) and Ruby.SYLLABLES.has(candidate) and sentence.substr(index,String(candidate).length())==candidate:
-				token = candidate
-				known = true
-				break
-		var reading := PackedStringArray()
-		if known:
-			reading = PackedStringArray(Ruby.SYLLABLES[token])
-		else:
-			reading.append("_" if token in "，。！？、；：,.!?;: " else "?")
-		var group := VBoxContainer.new()
-		group.add_theme_constant_override("separation",0)
-		group.add_child(Ruby.new(token," ".join(reading),hanzi_size,pinyin_size))
-		var gloss := Label.new()
-		gloss.text = String(book.words[token][1]) if known else ""
-		if known and token in ["那","是","你","的","包","吗"]:
-			gloss.text = {"那":"that","是":"be","你":"you","的":"'s","包":"bag","吗":"?"}[token]
-		gloss.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		gloss.add_theme_font_size_override("font_size",10)
-		group.add_child(gloss)
-		row.add_child(group)
-		index += token.length()
-	ui.add_child(row)
-	row.position = rect.position
-	row.size = rect.size
-
+	session_cards._annotated_dialogue(sentence,words,rect,hanzi_size,pinyin_size)
 
 func _finish_count() -> void:
 	stop += 1

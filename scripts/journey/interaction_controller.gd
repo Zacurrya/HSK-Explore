@@ -1,0 +1,200 @@
+extends RefCounted
+## interactions; session owns persistent state and scene lifecycle.
+var game
+const Art := preload("res://scripts/journey/terminal_art.gd")
+const MaglevPhase = preload("res://scripts/chapter_01_arrival/transit_journey.gd").MaglevPhase
+const MINT := Color("#9ce6d8")
+
+func _init(host) -> void:
+	game = host
+
+func _near() -> bool:
+	if not game.checkpoint.boss.is_empty() and game.art.feet.distance_to(Vector2(game.checkpoint.boss.at[0],game.checkpoint.boss.at[1]))<45:
+		return true
+	if game.chapter.active:
+		return game.chapter.near_exit()!="" or (game.chapter.story_target_available() and game.art.feet.distance_to(Vector2(game.current.x,game.current.y))<42)
+	if game.current.get("source","") in ["S12-night-corridor","S12-night-home-room"]:
+		return game.art.feet.distance_to(Vector2(30,240))<35 or game.art.feet.distance_to(Vector2(1032,218))<35
+	if game.current.get("source","") in ["S12-night-lobby","S12-night-home-lift"]:
+		return game.art.feet.distance_to(Vector2(320,300))<35 or game.art.feet.distance_to(Vector2(550,240))<35
+	if game.current.get("source","") in ["S12-night-street","S12-night-home"]:
+		return game.art.feet.distance_to(Vector2(320,215))<35 or game.art.feet.distance_to(Vector2(1680,240))<35
+	if game.current.get("source","").begins_with("S12-night"):
+		return game.art.feet.distance_to(Vector2(game.current.x,game.current.get("y",230)))<35
+	if game.current.get("filled",false):
+		return game.art.feet.distance_to(Vector2(game.current.x,250))<30
+	if game.current.source=="S02":
+		return false
+	if game.art.room=="hotel_corridor":
+		return game.art.feet.x>100 and absf(game.art.feet.y-218)<30 and absf(game.art.feet.x-(roundf(game.art.feet.x/128.0)*128))<24
+	if game.art.room=="hotel_room":
+		return game.art.feet.distance_to(Vector2(157,215))<35 or (game.art.phone_ringing and game.art.feet.distance_to(Vector2(208,214))<40)
+	if game.art.room in ["S09-metro","S09-exit"]:
+		var aim = Vector2(game.current.x,234) if game.art.reader.state=="open" else game.art.reader.target(game.art)
+		return game.art.feet.distance_to(aim)<38
+	if game.art.room=="S09-curb":
+		return game.art.cab_time>=4.1 and game.art.feet.distance_to(Vector2(game.current.x,252))<53
+	if game.art.cleared:
+		return game.art.feet.distance_to(Vector2(game.current.x,177))<36
+	if game.current.source in ["S05","S06","S06-exit"]:
+		return game.art.feet.distance_to(Vector2(game.current.x,45 if game.current.source=="S06-exit" else 350))<45
+	if game.current.source=="S03":
+		return absf(game.art.feet.x-game.current.x)<30 and absf(game.art.feet.y-game.current.y)<15
+	if game.current.source == "S08" and game.maglev_phase == MaglevPhase.DOORS:
+		return game._near_carriage() != 0
+	var target_y = (194 if game.in_lobby else 196) if game.current.source=="S09-hotel" else 231
+	return game.art.feet.distance_to(Vector2(game.current.x,target_y)) < (38 if game.current.source=="S09-hotel" else 65)
+
+func _update_interaction() -> void:
+	game.encounter_index = -1
+	var closest = absf(game.art.feet.x-game.current.x) if _near() else INF
+	if game.art.airport() or game.art.room=="S09-night-street":
+		for index in game.art.encounters.size():
+			var item: Dictionary = game.art.encounters[index]
+			var x: float = Art.zone(item.section)*640+item.x
+			var distance = game.art.feet.distance_to(Vector2(x,item.y)) if game.art.room in ["S05","S09-night-street","link_walk"] else absf(game.art.feet.x-x)
+			if absf(game.art.feet.x-game.dismissed_encounter_x)>=55:
+				game.dismissed_encounter_x = -1000.0
+			if is_equal_approx(x,game.dismissed_encounter_x):
+				continue
+			var radius = 56 if game.art.room in ["S09-night-street","link_walk"] else 43
+			if distance < radius and distance < closest:
+				closest = distance
+				game.encounter_index = index
+	game.art.active_encounter = game.encounter_index
+	game.checkpoint.nearby_object()
+	if _near() or game.encounter_index>=0:
+		game.checkpoint.object_word = ""
+		game.art.discovery = Vector2.ZERO
+	game.action.disabled = game.art.day.walks.nearby(game.art.feet).is_empty() and game.chapter.near_visitor().is_empty() and game.checkpoint.object_word.is_empty() and not _near() and game.encounter_index<0 and not (game.art.room=="S09-night-street" and (game.art.mounted_bike>=0 or game.art.nearby_bike()>=0))
+	game.action.visible = not game.action.disabled
+	game.action.text = "A" if not Input.get_connected_joypads().is_empty() else "E"
+
+func _interact() -> void:
+	if not game.walking:
+		return
+	_update_interaction()
+	if not game.checkpoint.boss.is_empty() and _near():
+		game.checkpoint.begin()
+		return
+	if not game.checkpoint.object_word.is_empty():
+		game._show_vocab_card(game.checkpoint.object_word,"Continue",game._return_to_place)
+		return
+	if game.chapter.active:
+		var local = game.art.day.walks.nearby(game.art.feet)
+		if not local.is_empty():
+			game.art.day.walks.visit(game,local)
+			return
+		var visitor = game.chapter.near_visitor()
+		if not visitor.is_empty() and not _near():
+			game.chapter.run(visitor.beats,0,game.chapter.hud)
+		elif _near():
+			game.chapter.interact()
+		return
+	if game.art.room=="S09-night-street":
+		if game.art.mounted_bike>=0:
+			game.art.bike_positions[game.art.mounted_bike] = game.art.feet
+			game.art.mounted_bike = -1
+			_update_interaction()
+			return
+		var bike = game.art.nearby_bike()
+		if bike>=0 and not _near():
+			game.phone_apps.game = game
+			game.phone_apps.launch(3)
+			return
+	if game.encounter_index>=0:
+		if game.art.room=="S09-night-street":
+			game._meet_neighbour(game.art.encounters[game.encounter_index])
+			return
+		_chat(game.art.encounters[game.encounter_index])
+		return
+	if _near():
+		game.art.face = 2
+		if game.art.room in ["S09-metro","S09-exit"] and game.art.reader.state=="ticket":
+			Sound.play("gate")
+			game.art.reader.configure("open",game.art.elapsed)
+			game.current.x = 548
+			game.current.objective = game.current.board if game.at_platform else game.current.outside
+			game._hud()
+			return
+		Sound.play("gate" if game.current.source in ["S06-exit","S08"] else "page")
+		if game.current.get("source","").begins_with("S12-night"):
+			game._night_walk_interact()
+		elif game.art.room=="hotel_corridor":
+			game._inspect_hotel_door()
+		elif game.art.room=="hotel_room":
+			if game.art.feet.distance_to(Vector2(157,215))<35:
+				game.phone_delay = -1.0
+				game.art.phone_ringing = false
+				if is_instance_valid(game.phone_audio):
+					game.phone_audio.stop()
+				game._leave_room_early()
+				return
+			game.art.phone_ringing = false
+			if is_instance_valid(game.phone_audio):
+				game.phone_audio.stop()
+			game._night_phone()
+		elif game.current.get("at_guide",false):
+			game.chapter.game = game
+			game.chapter.run(game.book.route.discount_lesson,0,game._enter)
+		elif game.art.room=="S09-exit":
+			game._clear()
+			game._cross_exit(game._outside)
+		elif game.art.room=="S09-curb":
+			game._clear()
+			game._cross_exit(game._take_taxi)
+		elif game.at_platform:
+			game._board_metro()
+		elif game.current.source == "S08":
+			if game.maglev_phase in [MaglevPhase.LINK,MaglevPhase.BRIDGE] or (game.maglev_phase==MaglevPhase.DOORS and game._near_carriage()==2):
+				game._before_exit(game._maglev_interact)
+			else:
+				game._maglev_interact()
+		elif game.current.source == "S09-hotel" and not game.in_lobby:
+			game._enter_lobby()
+		elif game.art.cleared:
+			game._descend()
+		elif game.current.get("filled",false):
+			game._route_choice()
+		elif game.current.source=="link_walk":
+			game._before_exit(game.chapter.airport.bind(game,"welcome"))
+		elif game.current.source == "S03":
+			game._inspection()
+		elif game.current.source == "S05":
+			game._pick_bag()
+		elif game.current.source=="S06-exit":
+			game._cross_exit(game._airport_departure_done,0.45)
+		else:
+			game._question()
+
+func _chat(item: Dictionary) -> void:
+	game.active_blue_key = "%s:%s" % [item.section,item.x]
+	game.dismissed_encounter_x = Art.zone(item.section)*640+item.x
+	game._clear()
+	game._panel(Rect2(108,235,424,100))
+	game._label(item.speaker,Rect2(118,240,404,18),11,MINT)
+	if item.has("reading"):
+		game._ruby(item.text,Rect2(123,255,394,43),18,11,item.reading)
+		game._label(item.meaning,Rect2(123,296,280,26),11)
+	else:
+		game._label(item.text,Rect2(123,258,394,38),12)
+	if item.type == "blue" and game.completed_blue_encounters.has(game.active_blue_key):
+		game.chat_primary = game._button("Continue",Rect2(429,299,90,28),game._hud,true)
+	elif item.has("beats"):
+		game.chat_primary = game._button("Practice",Rect2(429,299,90,28),_side_lesson.bind(item.beats),true)
+	elif item.has("review"):
+		game.chat_primary = game._button("Practice",Rect2(429,299,90,28),game._recall.bind(item.review,item.prompt,game._finish_side_word if item.type=="blue" else game._hud),true)
+	elif item.type == "blue" and item.has("word"):
+		game.chat_primary = game._button("Learn optional word",Rect2(361,299,158,28),_side_word.bind(item),true)
+	else:
+		game.chat_primary = game._button("Continue",Rect2(429,299,90,28),game._hud,true)
+	game._back(Vector2(120,301),game._hud,false)
+
+func _side_lesson(beats: Array) -> void:
+	game.chapter.game = game
+	game.chapter.run(beats,0,game._finish_side_word)
+
+func _side_word(item: Dictionary) -> void:
+	game.side_quiz = true
+	game._teach(item.word,"What is the Mandarin word for coffee?")
+

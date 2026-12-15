@@ -19,14 +19,14 @@ scenes/
   chapter_01_arrival/    # Flight, arrival and Pudong; parts/ contains seamless subassemblies
   chapter_02_shanghai/   # Hotel, Shanghai streets, metro and Hongqiao
   chapter_03_suzhou/     # Express, station, canals, market and gardens
-  shared/                # Journey session, reusable NPC, compatibility layouts/
+  shared/                # Game session host, reusable NPC, compatibility layouts/
   ui/                    # Main menu and learning interfaces
   dev/                   # Debug entry scenes
 scripts/
   chapter_01_arrival/    # Arrival-specific presentation and transit helpers
   chapter_02_shanghai/   # Hotel, shops and Hongqiao
   chapter_03_suzhou/     # Suzhou interactions, lessons and art
-  journey/               # Cross-chapter progression, renderer, location host and saves
+  journey/               # Game session, cross-chapter progression, location host and saves
   characters/            # Player and reusable NPC behaviour
   ui/                    # Menus, lesson widgets, audio and pronunciation
 assets/

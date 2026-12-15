@@ -43,3 +43,9 @@ Run headless project import plus tests/pudong_journey.gd (default and CUSTOM=1),
 - The Maglev phase enum is now owned by the transit controller and shared by Journey/player movement. Shared sentence and UI helpers are imported by feature controllers directly.
 - Added a debug-only, once-per-chunk warning whenever legacy layout drawing is actually reached; use it with the existing visual tests to identify the remaining fallback calls without flooding the log. No fallback geometry was removed.
 - Added tests/runtime_architecture.gd to load the real Journey, verify feature delegation and arrival data, and exercise shared sentence normalization and the moved translation card. Execute with a disposable user-data directory. This is a test addition, not a recorded passing run.
+
+## Session naming and further extraction
+
+The former journey.gd is now game_session.gd. The native shared Journey scene retains its stable path and root node name. The script UID is preserved. Extracted 48 additional methods to traveller customisation, session cards, vocabulary review, interactions and the existing exercise controller. Public callbacks continue to delegate to preserve existing tests and scene behavior. The old 3,027-line file has now become a 1401-line coordinator. The native world layouts, save keys and chapter IDs have not been changed. Unknown compounds in contextual dialogue are matched at their authored word boundary before deciding whether to show pronunciation; previously a known component could leak the reading of an unknown compound.
+
+The controller extraction still shares session state through its host; it is not a complete dependency-inversion rewrite. Godot import and visual regression tests must still be run.

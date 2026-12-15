@@ -191,3 +191,59 @@ func _show_matches() -> void:
 		game._label(game.book.words[word][1],Rect2(303,157+index*39,234,36),14)
 	game._button("Continue",Rect2(222,287,196,40),game.callback,true)
 
+
+func _bag_response_order(prompt: String, tiles: Array, word: String, done: Callable) -> void:
+	game.exercise = {"kind":"order","meaning":prompt,"tiles":tiles}
+	game.answer = word
+	game.callback = done
+	game.exercise_selection = []
+	game.exercise_selection.resize(tiles.size())
+	game.exercise_selection.fill("")
+	game.exercise_choices = tiles.duplicate()
+	game.exercise_choices.shuffle()
+	if game.exercise_choices == tiles:
+		game.exercise_choices.reverse()
+	_sentence_order()
+
+
+func _begin_practice(word: String, prompt: String) -> void:
+	if game.side_quiz:
+		game._recall(word,prompt,game._finish_side_word)
+		return
+	game.exercise = game.current.get("exercises",{}).get(str(game.card),{})
+	if game.exercise.is_empty():
+		game._recall(word,prompt,game._next)
+		return
+	game.answer = word
+	game.callback = game._next
+	match game.exercise.kind:
+		"missing":
+			_missing_word()
+		"order":
+			game.exercise_selection = []
+			game.exercise_selection.resize(game.exercise.tiles.size())
+			game.exercise_selection.fill("")
+			game.exercise_choices = game.exercise.tiles.duplicate()
+			game.exercise_choices.shuffle()
+			if game.exercise_choices == game.exercise.tiles:
+				game.exercise_choices.reverse()
+			_sentence_order()
+		"match":
+			game.exercise_selection = []
+			game.exercise_choices = game.exercise.words.duplicate()
+			game.exercise_choices.shuffle()
+			if game.exercise_choices == game.exercise.words:
+				game.exercise_choices.reverse()
+			game.match_word = ""
+			game.match_missed = false
+			_translation_match()
+
+
+func _missing_word() -> void:
+	game._clear()
+	game._frame("MISSING WORD",game.exercise.meaning)
+	game._ruby(game.exercise.sentence,Rect2(78,228,484,43),24,12)
+	for i in game.exercise.choices.size():
+		var word: String = game.exercise.choices[i]
+		game._word_button(word,Rect2(65+i*171,279,165,40),game._grade.bind(word),i==0)
+

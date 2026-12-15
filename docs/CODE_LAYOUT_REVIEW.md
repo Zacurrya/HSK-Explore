@@ -17,7 +17,7 @@
 
 | Area | Finding | Next step |
 | --- | --- | --- |
-| Journey | More than 3,000 lines; mixes movement, HUD, immigration, hotel, shop, lessons, save/session state | Extract arrival passport flow, hotel/night shopping flow, then movement and lesson widgets in isolated, tested changes |
+| Game session | 1401 lines after extracting feature controllers | Reduce compatibility delegates after checking call sites; keep session orchestration and state here |
 | TerminalArt | Large renderer with native and procedural compatibility paths | Extract chapter-specific transit rendering and migrate static geometry to native nodes before removing fallbacks |
 | LocationHost | Camera, animation, native fixture lookups and chapter-specific animation in one file | Move animation adapters into chapter scripts; keep host responsible for scene loading, camera and markers |
 | PronunciationLibrary | Large generated vocabulary/audio mapping | Separate generated data from lookup and playback |
