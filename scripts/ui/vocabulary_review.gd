@@ -3,6 +3,8 @@ extends RefCounted
 var game
 const PixelUI := preload("res://scripts/ui/pixel_ui.gd")
 const Ruby := preload("res://scripts/ui/pinyin_line.gd")
+const Flashcard := preload("res://scripts/ui/vocab_flashcard.gd")
+const Lantern := preload("res://scripts/ui/lantern_practice.gd")
 const MINT := Color("#9ce6d8")
 const GOLD := Color("#ffcf76")
 const INK := Color("#17223a")
@@ -42,7 +44,7 @@ func _book() -> void:
 		game._button("Lanterns",Rect2(214,272,108,39),game.lanterns.open.bind(game))
 	game._button("Grammar",Rect2(330,272,107,39),game.lessons.menu.bind(game))
 	if not due.is_empty():
-		game._button("Review next",Rect2(445,272,134,39),_recall.bind(due[0],"How do you say “%s”?" % game.book.words[due[0]][1],_book),true)
+		game._button("Review next",Rect2(445,272,134,39),_review_menu.bind(due[0]),true)
 	game._back(Vector2(58,279),_close_book,due.is_empty())
 
 func _turn(step: int) -> void:
@@ -230,3 +232,78 @@ func _before_exit(proceed: Callable) -> void:
 	game._note("RECALL GUY","Before you go, want to try a couple of things you missed?",_exit_practice.bind(selected,0,next))
 	game._button("Skip",Rect2(141,303,56,26),next)
 
+
+func _review_menu(word: String) -> void:
+	game._clear()
+	game._panel(Rect2(138,103,364,234),false)
+	game._label("HOW WOULD YOU LIKE TO PRACTISE?",Rect2(150,114,340,30),12,MINT)
+	game._button("Recall the Mandarin",Rect2(166,153,308,36),_recall.bind(word,"Type the Mandarin for “%s”." % game.book.words[word][1],_book),true)
+	game._button("Recall the English meaning",Rect2(166,198,308,36),vocab_card.bind(word,"english",_book))
+	game._button("Recall the pinyin",Rect2(166,243,308,36),vocab_card.bind(word,"pinyin",_book))
+	game._back(Vector2(151,300),_book)
+
+func vocab_card(word: String, mode: String, done: Callable) -> void:
+	if not game.book.records.has(word) or not game.book.words.has(word):
+		done.call()
+		return
+	game._clear()
+	var item: Array = game.book.words[word]
+	var prompt_id: int = game.book.begin_prompt()
+	var panel := PanelContainer.new()
+	var style = PixelUI.card()
+	for side in [SIDE_LEFT,SIDE_TOP,SIDE_RIGHT,SIDE_BOTTOM]:
+		style.set_content_margin(side,12)
+	panel.add_theme_stylebox_override("panel",style)
+	game.ui.add_child(panel)
+	var stack := VBoxContainer.new()
+	stack.add_theme_constant_override("separation",6)
+	panel.add_child(stack)
+	var heading := Label.new()
+	heading.text = "RECALL THE ENGLISH MEANING" if mode == "english" else "RECALL THE PINYIN"
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	heading.add_theme_font_size_override("font_size",11)
+	heading.add_theme_color_override("font_color",MINT)
+	stack.add_child(heading)
+	# Images are optional and omitted for English recall so they cannot give the answer away.
+	var card := Flashcard.new(word,item[0],item[1],mode,mode!="english")
+	stack.add_child(card)
+	panel.custom_minimum_size.x = card.lesson_width()
+	var actions := HBoxContainer.new()
+	actions.alignment = BoxContainer.ALIGNMENT_END
+	stack.add_child(actions)
+	var reveal := Button.new()
+	reveal.text = "Show answer"
+	actions.add_child(reveal)
+	var check := Button.new()
+	check.text = "Check"
+	PixelUI.primary(check)
+	actions.add_child(check)
+	var answered := [false]
+	var submit := func(value: String, revealed: bool = false):
+		if answered[0] or (value.strip_edges().is_empty() and not revealed):
+			return
+		answered[0] = true
+		var correct := false
+		if not revealed:
+			if mode == "pinyin":
+				correct = value.strip_edges()!=word and game.book.normalize(value)==game.book.normalize(item[0])
+			else:
+				var meanings: Array = [item[1]]
+				meanings.append_array(Lantern.ALIASES.get(word,[]))
+				correct = Lantern.english_matches(value,meanings)
+		var place: String = game.current.get("source","wordbook")
+		game.book.grade(word,correct,place,not game.review_active and not game.book_only,prompt_id)
+		game.words_since_recall.clear()
+		if correct:
+			Sound.play("right")
+		game._show_vocab_card(word,"Continue",done)
+	card.answer_field.text_submitted.connect(submit)
+	check.pressed.connect(func(): submit.call(card.answer_field.text))
+	reveal.pressed.connect(func(): submit.call("",true))
+	var anchor := func():
+		if is_instance_valid(panel) and not panel.is_queued_for_deletion():
+			panel.reset_size()
+			panel.position = Vector2(floorf((640-panel.size.x)/2),337-panel.size.y)
+	panel.minimum_size_changed.connect(anchor)
+	anchor.call()
+	card.answer_field.grab_focus()
