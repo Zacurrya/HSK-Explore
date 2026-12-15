@@ -9,6 +9,8 @@
 - South Square had two identical door sprites at the same position and an uncropped bench sheet at the origin. The entrance and bench are now named native texture nodes with explicit atlas regions, and the entry marker follows the actual door. The upper concourse uses the matching outward-facing door.
 - New locations and the station expansion have editor recipes; the generator only creates missing scenes. Existing manual scenes are not regenerated.
 
+- Removed the ten obsolete root-level location copies and the parallel Suzhou station scene after checking their paths and scene UIDs against the surviving project resources. The active chapter scenes remain authoritative; older manual variants are recoverable in Git history.
+
 ## Remaining migration priorities
 
 | Area | Finding | Next step |
@@ -17,7 +19,6 @@
 | TerminalArt | Large renderer with native and procedural compatibility paths | Extract chapter-specific transit rendering and migrate static geometry to native nodes before removing fallbacks |
 | LocationHost | Camera, animation, native fixture lookups and chapter-specific animation in one file | Move animation adapters into chapter scripts; keep host responsible for scene loading, camera and markers |
 | PronunciationLibrary | Large generated vocabulary/audio mapping | Separate generated data from lookup and playback |
-| Legacy root scenes | Ten `scenes/day_*.tscn` copies and a second station scene under `scenes/world/locations/` are outside the active chapter path convention | Compare manual edits and resource UIDs before removing; they were deliberately retained because some copies differ from active scenes |
 | Airport / metro | Large scenes with individual TextureRects and older compatibility chunks | Continue TileMapLayer migration, verify walkable bounds and fixture overlaps in Godot |
 | Shanghai / Suzhou | Some backgrounds are reused as wall plates; station wall now uses the existing Hongqiao window atlas instead of a floor crop | Inspect in editor at 640 × 360, check door, train edge and escalator alignment, then refine assets |
 

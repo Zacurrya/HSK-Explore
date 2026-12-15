@@ -16,16 +16,14 @@ Use descriptive lowercase names with underscores. Keep the original source art a
 
 ## Current assets
 
-- `art/cinematics/arrival/shanghai_skyline_pixel_art.png` — wide Shanghai skyline art retained for reference; no scene loads it. The opening flight draws `art/cinematics/arrival/chapter_one.png`.
+- `art/cinematics/arrival/chapter_one.png` — the active opening-flight skyline; `river_jet.png` supplies the aircraft. Superseded, unreferenced skyline and aircraft artwork was removed from the working tree (available in Git history).
 - `art/cinematics/arrival/pudong_window_night.png` — airport-window view used for the pilot dialogue after landing.
 - `art/cinematics/arrival/shanghai_maglev_night.png` — night Maglev cinematic plate, also sampled for the train vocabulary card.
 - `art/characters/keeper_legacy.png` — small pixel sprite for the tea keeper, used by `scripts/journey/china_map_art.gd`.
-- `art/cinematics/arrival/passenger_jet_pixel.png` — earlier plane sprite retained for reference. The opening flight uses `art/cinematics/arrival/river_jet.png`.
-- `art/cinematics/arrival/passenger_jet_pixel_transparent.png` — transparent cutout for the same earlier sprite, retained for reference.
-- `art/cinematics/arrival/a320_side.png` and `art/cinematics/arrival/a320_shadow.png` — earlier aircraft assets retained for reference.
+- `art/cinematics/arrival/a320_shadow.png` — retained because the original curriculum guide references it.
 - `art/ui/game_icon.png` — pixel-art application icon.
 - `data/curriculum_act1.json` — rough Act 1 curriculum and dialogue guide; keep it as source reference and verify textbook-derived content before extending it.
-- `audio/music/` holds the scene music loops: `river_lights.wav` (menu and flight), `music_night_gate_loop.wav`, `music_rain_loop.wav`, `music_maglev_loop.wav`, `music_riverside_loop.wav`, `music_arrival_loop.wav` and `canal_letters.ogg`. `music_skyline_loop.wav` is retained for reference and is not loaded.
+- `audio/music/` holds the scene music loops: `river_lights.wav` (menu and flight), `music_night_gate_loop.wav`, `music_rain_loop.wav`, `music_maglev_loop.wav`, `music_riverside_loop.wav`, `music_arrival_loop.wav` and `canal_letters.ogg`. The superseded skyline loop is available in Git history; its name in the original curriculum guide is historical, not a runtime asset path.
 
 ## Pudong journey
 

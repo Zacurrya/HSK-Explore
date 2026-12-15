@@ -15,6 +15,10 @@ func _test() -> void:
 	assert(Host.scene_path("S09-metro").ends_with("/longyang_road_platform.tscn"))
 	assert(Host.scene_path("day_exit_exit").ends_with("/line_10_exit.tscn"))
 	assert(Host.scene_path("day_station_rank").ends_with("/suzhou_south_square.tscn"))
+	# The chapter folders are authoritative; do not recreate legacy location copies.
+	for filename in DirAccess.get_files_at("res://scenes"):
+		assert(not (filename.begins_with("day_") and filename.ends_with(".tscn")), "Legacy root scene: "+filename)
+	assert(not ResourceLoader.exists("res://scenes/world/locations/chapter_03_suzhou/day_suzhou_station.tscn"))
 	var errors := 0
 	for key in recipes:
 		var path := Host.scene_path(key)
