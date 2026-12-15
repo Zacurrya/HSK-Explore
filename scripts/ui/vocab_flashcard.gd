@@ -1,7 +1,7 @@
 extends VBoxContainer
 const PixelUI := preload("res://scripts/ui/pixel_ui.gd")
 ## Shared, adaptive vocabulary presentation and active recall.
-const PEOPLE := preload("res://assets/art/characters/pudong_people.png")
+const PEOPLE := preload("res://assets/art/characters/crowds/pudong_people.png")
 const Tiles := preload("res://scripts/chapter_01_arrival/terminal_tiles.gd")
 const CITY := preload("res://assets/art/backgrounds/shanghai_city.png")
 const TRAIN := preload("res://assets/art/cinematics/arrival/shanghai_maglev_night.png")
@@ -34,7 +34,7 @@ const PICTURES := {
 	"水瓶": [SHOP,Rect2(8,154,12,25)],
 	"瓶": [SHOP,Rect2(8,154,12,25)],
 	"面包": [SHOP,Rect2(135,138,111,62)],
-	"朋友": [preload("res://assets/art/characters/lin_tao.png"),Rect2(128,768,128,192)],
+	"朋友": [preload("res://assets/art/characters/story/lin_tao.png"),Rect2(128,768,128,192)],
 	"苏州": [WATERFRONT,Rect2(35,4,1190,405)],
 	"桥": [WATERFRONT,Rect2(842,104,410,255)],
 	"豫园": [WATERFRONT,Rect2(273,427,708,402)],

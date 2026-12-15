@@ -1,7 +1,7 @@
 extends RefCounted
 
-const TAO := preload("res://assets/art/characters/lin_tao.png")
-const RIDES := preload("res://assets/art/characters/lin_tao_rides.png")
+const TAO := preload("res://assets/art/characters/story/lin_tao.png")
+const RIDES := preload("res://assets/art/characters/story/lin_tao_rides.png")
 const WATERFRONT := preload("res://assets/art/props/waterfront.png")
 const PLATES := preload("res://assets/art/backgrounds/jiangnan.png")
 const HSR := preload("res://assets/art/props/high_speed_rail.png")

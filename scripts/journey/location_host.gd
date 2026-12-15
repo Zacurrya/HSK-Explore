@@ -181,14 +181,6 @@ func sync_camera(art) -> void:
 		art.hongqiao.blocks.assign(collision_rects())
 	if has_chunk("native_hotel_state"):
 		_sync_hotel(art)
-	if has_chunk("native_shop_clerk"):
-		var clerk := current.get_node_or_null("Environment/Cashier") as TextureRect
-		if clerk != null and not clerk.has_meta("initialized"):
-			var t := AtlasTexture.new()
-			t.atlas = art.Traveller.sheet(3,[2,1,0,0,0,1,0],preload("res://assets/art/characters/store_uniform.png"))
-			t.region = Rect2(0,0,64,96)
-			clerk.texture = t
-			clerk.set_meta("initialized",true)
 	if has_chunk("native_pingjiang_full"):
 		var motion := current.get_node_or_null("Environment/CanalMotion") as Node2D
 		if motion != null and not motion.has_meta("connected"):
@@ -210,14 +202,6 @@ func sync_camera(art) -> void:
 				var phase := int(water.position.y/96) if water.position.y>=544 else int(water.position.x/128)
 				var frame_width := mini(128,roundi(water.size.x))
 				crop.region = Rect2(128*((tick+phase)%4)+(128-frame_width),64,frame_width,96)
-	if current_key=="day_suzhou_market":
-		var cook := current.get_node_or_null("Environment/Cook") as TextureRect
-		if cook != null and not cook.has_meta("initialized"):
-			var t := AtlasTexture.new()
-			t.atlas = art.Traveller.sheet(3,[3,0,4,0,0,0,2],preload("res://assets/art/characters/market_jacket.png"))
-			t.region = Rect2(0,0,64,96)
-			cook.texture = t
-			cook.set_meta("initialized",true)
 
 func collision_rects() -> Array[Rect2]:
 	return region_rects("Collisions")

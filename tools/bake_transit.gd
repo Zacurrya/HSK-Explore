@@ -3,7 +3,7 @@ extends SceneTree
 const Host := preload("res://scripts/journey/location_host.gd")
 const READER := preload("res://assets/art/props/metro_reader.png")
 const COUNTERS := preload("res://assets/art/props/station_counters.png")
-const PEOPLE := preload("res://assets/art/characters/pudong_people.png")
+const PEOPLE := preload("res://assets/art/characters/crowds/pudong_people.png")
 const FONT := preload("res://assets/art/ui/fonts/noto_sc.otf")
 var place: Node2D
 

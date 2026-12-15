@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://c32d382fjscmx"]
 
+[ext_resource type="Script" path="res://scripts/characters/worker_preview.gd" id="Worker"]
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="InteractionBubble"]
 [ext_resource type="Texture2D" uid="uid://bwg7bwydiyhaa" path="res://assets/art/props/shuangta_noodles.png" id="R2"]
-[ext_resource type="Texture2D" uid="uid://xtoob0one3u0" path="res://assets/art/characters/pudong_people.png" id="R3"]
+[ext_resource type="Texture2D" uid="uid://xtoob0one3u0" path="res://assets/art/characters/crowds/pudong_people.png" id="R3"]
 
 [sub_resource type="AtlasTexture" id="Atlas1"]
 atlas = ExtResource("R2")
@@ -171,10 +172,6 @@ region = Rect2(704, 64, 64, 64)
 [sub_resource type="AtlasTexture" id="Atlas42"]
 atlas = ExtResource("R2")
 region = Rect2(0, 64, 128, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas43"]
-atlas = ExtResource("R3")
-region = Rect2(0, 576, 128, 192)
 
 [sub_resource type="AtlasTexture" id="Atlas44"]
 atlas = ExtResource("R2")
@@ -662,7 +659,13 @@ offset_top = 63.0
 offset_right = 339.0
 offset_bottom = 120.0
 mouse_filter = 2
-texture = SubResource("Atlas43")
+script = ExtResource("Worker")
+uniform = "chef"
+skin = 3
+eye_colour = 0
+hairstyle = 4
+eyes = 0
+brows = 2
 expand_mode = 1
 
 [node name="Counter" type="TextureRect" parent="Environment" unique_id=759571114]

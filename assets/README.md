@@ -19,7 +19,7 @@ Use descriptive lowercase names with underscores. Keep the original source art a
 - `art/cinematics/arrival/chapter_one.png` — the active opening-flight skyline; `river_jet.png` supplies the aircraft. Superseded, unreferenced skyline and aircraft artwork was removed from the working tree (available in Git history).
 - `art/cinematics/arrival/pudong_window_night.png` — airport-window view used for the pilot dialogue after landing.
 - `art/cinematics/arrival/shanghai_maglev_night.png` — night Maglev cinematic plate, also sampled for the train vocabulary card.
-- `art/characters/keeper_legacy.png` — small pixel sprite for the tea keeper, used by `scripts/journey/china_map_art.gd`.
+- `art/characters/story/keeper_legacy.png` — small pixel sprite for the tea keeper, used by `scripts/journey/china_map_art.gd`.
 - `art/cinematics/arrival/a320_shadow.png` — retained because the original curriculum guide references it.
 - `art/ui/game_icon.png` — pixel-art application icon.
 - `data/curriculum_act1.json` — rough Act 1 curriculum and dialogue guide; keep it as source reference and verify textbook-derived content before extending it.
@@ -27,7 +27,7 @@ Use descriptive lowercase names with underscores. Keep the original source art a
 
 ## Pudong journey
 
-- `art/characters/pudong_people.png` uses 128×192 frames. Rows 0–2 are selectable travellers facing front, left, back and right. Row 3 contains the officer, attendant and two passengers.
+- `art/characters/crowds/pudong_people.png` uses 128×192 frames. Rows 0–2 are selectable travellers facing front, left, back and right. Row 3 contains the officer, attendant and two passengers.
 - `art/backgrounds/shanghai_city.png` holds the multi-cell streetscape and hotel. `tilesets/shanghai_city.tres` is retained for tile editing.
 - `data/chapter_01_arrival/arrival_route.json` contains the arrival stops. Each card contains context, a word (empty for review) and a prompt (a word key for review). The water choice is a special interaction.
 
@@ -113,7 +113,7 @@ Use a `blank` beat with the answer, sentence with full-width blanks, pinyin with
 
 - [Airport atlas](art/props/airport_native.png) uses a 32 px grid. The top five fixture rows preserve older IDs. Rows 15–18 in grid coordinates contain automatic doors, balcony glass, decking, a welcome panel, lockers and wall panels. [TerminalTiles](../scripts/chapter_01_arrival/terminal_tiles.gd) also resolves larger fixture sheets for the in-game view.
 - [Shanghai Metro](art/props/shanghai_metro.png) and [hotel and shops](art/props/hotel_and_shop.png) have matching resources in [tilesets/](tilesets). The window openings accept a separate backdrop. [JiangnanArt](../scripts/journey/regional_world_renderer.gd) composes the new rooms and draws the moving scenery.
-- [Lin Tao](art/characters/lin_tao.png) has four directions, four walking phases and two rows of expressions in 128 × 192 frames. [His rides](art/characters/lin_tao_rides.png) use eight 224 × 224 frames per row. The [rental bike](art/vehicles/shared_cycle.png) is a separate sprite for the selected traveller.
+- [Lin Tao](art/characters/story/lin_tao.png) has four directions, four walking phases and two rows of expressions in 128 × 192 frames. [His rides](art/characters/story/lin_tao_rides.png) use eight 224 × 224 frames per row. The [rental bike](art/vehicles/shared_cycle.png) is a separate sprite for the selected traveller.
 - [Shop windows](art/props/shop_displays.png) contain two 45 × 65 panes per storefront. [Minibar](art/props/minibar.png) contains two 48 × 56 frames for the cabinet under the kettle.
 - [Canal Letters](audio/music/canal_letters.ogg) is an original piano and violin cue for the dream, rendered with FluidSynth and TimGM6mb. The game includes the recording only. The reference MP3 is absent from the distribution.
 
@@ -138,3 +138,22 @@ Use river frames 0–3 at 5 fps and steam frames 0–3 at 6 fps. Shop names are 
 Run `python3 tools/draw_suzhou_tiles.py` with Pillow installed to rebuild the original atlases and resources. Add `--pieces /tmp/suzhou-pieces` to export the 35 PNG pieces separately.
 
 The original pixel-art establishing shot in `art/cinematics/suzhou/pingjiang_entrance.png` is shown on arrival by taxi. The old town uses native atlas tiles for play.
+
+## Modular workwear
+
+Open the cashier in `chapter_02_shanghai/convenience_store.tscn` or the cook in `chapter_03_suzhou/day_suzhou_market.tscn`. Edit Uniform, Hat, Facing and appearance fields in the Inspector. For a new worker use a TextureRect with Expand Mode set to Ignore Size, attach `scripts/characters/worker_preview.gd`, and set the desired dimensions (38×57 for these shop workers). Preserve the parent actor's interaction and dialogue ID. Moving characters can pass `Workwear.sheet(role, look)` to WalkingPassenger, using the same seven appearance indices as Traveller.
+
+Under `art/characters/`, the categories are body, eyes, eyebrows, hair, tops, bottoms, footwear, traditional, uniforms, headwear, crowds, story and npcs. The last three contain existing complete sprites. Workwear shares a 64×96 cell grid, columns down/left/up/right, four strides per role. Headwear uses one row per style. Regenerate the two PNGs explicitly with `godot --headless --script tools/build_workwear.gd`, reimport, and run `godot --headless --script tests/workwear.gd`. Set WORKWEAR_PREVIEW to an absolute PNG path for a contact sheet.
+
+Preview rows (left / right), read from the top:
+
+1. 7-Eleven / Lawson
+2. FamilyMart / barista
+3. Restaurant server / chef
+4. Janitor / construction
+5. Florist / courier
+6. Gardener / housekeeping
+7. Hotel porter / railway staff
+8. Bakery / tea shop
+
+The shop colours are stylised for readability. These layers cover standing and walking only.

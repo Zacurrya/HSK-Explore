@@ -1,7 +1,7 @@
 extends "res://scripts/journey/layout_canvas.gd"
 
 const RainyArrival := preload("res://scripts/chapter_01_arrival/rainy_arrival.gd")
-const PEOPLE := preload("res://assets/art/characters/pudong_people.png")
+const PEOPLE := preload("res://assets/art/characters/crowds/pudong_people.png")
 const Tiles := preload("res://scripts/chapter_01_arrival/terminal_tiles.gd")
 const WINDOW := preload("res://assets/art/cinematics/arrival/pudong_window_night.png")
 const TRAIN := preload("res://assets/art/cinematics/arrival/shanghai_maglev_night.png")
@@ -692,7 +692,7 @@ func _seated(x: int,row: int,col: int) -> void:
 	var small := row==3 and col==3
 	var size := Vector2(32,31) if small else Vector2(38,42)
 	var at := Vector2(x-size.x/2,142-size.y)
-	paint_texture(preload("res://assets/art/characters/seated_legs.png"),Vector2(x-4,138))
+	paint_texture(preload("res://assets/art/characters/body/seated_legs.png"),Vector2(x-4,138))
 	var index := (4 if small else 3) if row==3 else row
 	var sheet := traveller if row<0 else cabin_sheets[index]
 	var direction := 3 if row==3 else col

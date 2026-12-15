@@ -6,7 +6,7 @@ extends EditorScript
 const RECIPE := "res://tools/recipes/yu_garden.json"
 const OUTPUT := "res://scenes/chapter_02_shanghai/parts/yu_garden_expansion.tscn"
 const TILES := preload("res://assets/tilesets/yu_garden.tres")
-const PEOPLE := preload("res://assets/art/characters/pudong_people.png")
+const PEOPLE := preload("res://assets/art/characters/crowds/pudong_people.png")
 const BUBBLE := preload("res://scenes/shared/interaction_bubble.tscn")
 
 func attach(root: Node, parent: Node, node: Node, id: String) -> void:

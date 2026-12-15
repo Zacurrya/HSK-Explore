@@ -9,7 +9,7 @@ func paint(a) -> void:
 	a.layout_chunk(a.room,fixtures.bind(a,a.room))
 	if a.room=="day_suzhou_garden":
 		if garden_host==null:
-			garden_host = Traveller.sheet(3,[1,0,3,0,0,1,1],preload("res://assets/art/characters/garden_hanfu.png"))
+			garden_host = Traveller.sheet(3,[1,0,3,0,0,1,1],preload("res://assets/art/characters/traditional/garden_hanfu.png"))
 		a._piece(Rect2(342,145,38,57),Rect2(0,0,64,96),garden_host)
 
 func fixtures(a, room_id: String) -> void:

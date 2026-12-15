@@ -2,7 +2,7 @@ extends "res://scripts/journey/layout_canvas.gd"
 
 const TILE := 16
 const WORLD_SIZE := Vector2(1280, 720)
-const TEA_KEEPER := preload("res://assets/art/characters/keeper_legacy.png")
+const TEA_KEEPER := preload("res://assets/art/characters/story/keeper_legacy.png")
 
 
 func _ready() -> void:

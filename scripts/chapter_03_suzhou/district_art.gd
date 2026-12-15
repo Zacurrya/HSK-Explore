@@ -90,7 +90,7 @@ func _noodles(a, map: Dictionary) -> void:
 	for i in 3:
 		tile(a,shop,(int(a.elapsed*6)+i)%4,4,134+i*41,60)
 	if cook==null:
-		cook = a.Traveller.sheet(3,[3,0,4,0,0,0,2],preload("res://assets/art/characters/market_jacket.png"))
+		cook = preload("res://scripts/characters/workwear.gd").sheet("chef",[3,0,4,0,0,0,2])
 	if not a.native_has("native_market_locals"):
 		a._piece(Rect2(301,63,38,57),Rect2(0,0,64,96),cook)
 	a.layout_chunk("noodle_shop_counter",noodles_counter.bind(a))

@@ -33,7 +33,7 @@ func _blocked(at: Vector2) -> bool:
 func paint(a) -> void:
 	a.layout_chunk("convenience_store_shell",shell.bind(a))
 	if clerk==null:
-		clerk = Traveller.sheet(3,[2,1,0,0,0,1,0],preload("res://assets/art/characters/store_uniform.png"))
+		clerk = preload("res://scripts/characters/workwear.gd").sheet("seven_eleven",[2,1,0,0,0,1,0])
 	if not a.native_has("native_shop_clerk"):
 		a._piece(Rect2(292,121,38,57),Rect2(0,0,64,96),clerk)
 	a.layout_chunk("convenience_store_fixtures",fixtures.bind(a))

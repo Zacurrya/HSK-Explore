@@ -1,18 +1,19 @@
+@tool
 extends RefCounted
 ## Compose once per appearance. Columns are directions, rows are stride phases.
 const PRESETS := [[1,0,0,0],[1,0,1,1],[4,0,2,0]]
-const BODY_LAYER := preload("res://assets/art/characters/custom_body.png")
-const TOPS := preload("res://assets/art/characters/tops.png")
-const SHIRT_SHEET := preload("res://assets/art/characters/shirt_styles.png")
+const BODY_LAYER := preload("res://assets/art/characters/body/custom_body.png")
+const TOPS := preload("res://assets/art/characters/tops/tops.png")
+const SHIRT_SHEET := preload("res://assets/art/characters/tops/shirt_styles.png")
 const SHIRTS := ["Jacket","Stripes","Varsity","Hoodie","Flannel"]
-const TROUSERS := preload("res://assets/art/characters/trousers.png")
-const SHOES := preload("res://assets/art/characters/shoes.png")
-const EYE_LAYER := preload("res://assets/art/characters/eye_shapes.png")
-const BROWS := preload("res://assets/art/characters/eyebrows.png")
+const TROUSERS := preload("res://assets/art/characters/bottoms/trousers.png")
+const SHOES := preload("res://assets/art/characters/footwear/shoes.png")
+const EYE_LAYER := preload("res://assets/art/characters/eyes/eye_shapes.png")
+const BROWS := preload("res://assets/art/characters/eyebrows/eyebrows.png")
 const SHAPES := ["Round","Soft","Almond"]
 const ARCHES := ["Straight","Arched","Bold","None"]
-const HAIR_LAYER := preload("res://assets/art/characters/custom_hair.png")
-const EXTRA_HAIR := preload("res://assets/art/characters/extra_hair.png")
+const HAIR_LAYER := preload("res://assets/art/characters/hair/custom_hair.png")
+const EXTRA_HAIR := preload("res://assets/art/characters/hair/extra_hair.png")
 const SKINS := ["ffe1c0","f6ba8d","db9364","b46a44","713930"]
 const EYES := ["462f28","47828a","558050","627bcc","996134"]
 const HAIR := ["332534","754637","b35136","edb965","a09cae","423a78"]

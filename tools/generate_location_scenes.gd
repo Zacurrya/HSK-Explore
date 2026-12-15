@@ -62,7 +62,17 @@ func _generate(key: String, recipe: Dictionary) -> void:
 					crop.atlas = texture
 					crop.region = Rect2(item.region[0],item.region[1],item.region[2],item.region[3])
 					texture = crop
-				view.texture = texture
+				if item.has("uniform"):
+					view.set_script(preload("res://scripts/characters/worker_preview.gd"))
+					view.set("uniform",item.uniform)
+					if item.uniform=="chef":
+						view.set("skin",3)
+						view.set("eye_colour",0)
+						view.set("hairstyle",4)
+						view.set("eyes",0)
+						view.set("brows",2)
+				else:
+					view.texture = texture
 				if item.has("shader"):
 					var material := ShaderMaterial.new()
 					material.shader = load(item.shader) as Shader

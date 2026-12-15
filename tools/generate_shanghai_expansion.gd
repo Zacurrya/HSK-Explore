@@ -5,7 +5,7 @@ extends EditorScript
 const RECIPE := "res://tools/recipes/shanghai_expansion.json"
 const TILES := preload("res://assets/tilesets/shanghai_waterfront_cells.tres")
 const BUBBLE := preload("res://scenes/shared/interaction_bubble.tscn")
-const PEOPLE := preload("res://assets/art/characters/pudong_people.png")
+const PEOPLE := preload("res://assets/art/characters/crowds/pudong_people.png")
 const FONT := preload("res://assets/art/ui/fonts/noto_sc.otf")
 
 func _run() -> void:
