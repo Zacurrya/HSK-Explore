@@ -41,6 +41,8 @@ func draw(a) -> void:
 			if pose=="taxi":
 				a.RainyArrival.cab(a,time+1.65)
 			return
+		"day_suzhou_waiting_room","day_suzhou_information":
+			return # Native editor-authored station service rooms.
 		"day_suzhou_station":
 			a.layout_chunk("suzhou_station",suzhou_station.bind(a))
 			return

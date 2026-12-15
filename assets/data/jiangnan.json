@@ -950,10 +950,10 @@
   "suzhou_station": {
     "area": "day_suzhou_station",
     "room": "SUZHOU STATION",
-    "objective": "Lockers on the left  •  Exit on the right",
+    "objective": "Take the escalator up to the exit • Lockers upstairs",
     "spawn": [
       75,
-      263
+      520
     ],
     "target": [
       557,
@@ -962,7 +962,7 @@
     "intro": [
       [
         "thought",
-        "Tao’s pin is on Pingjiang Road. I recognise the exit sign from Shanghai. I can leave my suitcase in the locker first, or head straight outside."
+        "Tao’s pin is on Pingjiang Road. I’ll take the escalator up to the exit. I can leave my suitcase in the locker upstairs first."
       ]
     ],
     "next": "station_rank",
@@ -971,6 +971,16 @@
         "x": 158,
         "y": 219,
         "to": "locker"
+      },
+      {
+        "x": 64,
+        "y": 520,
+        "to": "suzhou_waiting_room"
+      },
+      {
+        "x": 576,
+        "y": 520,
+        "to": "suzhou_information"
       }
     ],
     "digits": [
@@ -989,6 +999,14 @@
       "station_rank": [
         557,
         263
+      ],
+      "suzhou_waiting_room": [
+        64,
+        520
+      ],
+      "suzhou_information": [
+        576,
+        520
       ]
     }
   },
@@ -1793,5 +1811,89 @@
       234
     ],
     "next": "rail"
+  },
+  "suzhou_waiting_room": {
+    "area": "day_suzhou_waiting_room",
+    "room": "SUZHOU STATION  •  WAITING ROOM",
+    "objective": "Take a seat or return to the platform",
+    "spawn": [
+      550,
+      263
+    ],
+    "target": [
+      320,
+      217
+    ],
+    "intro": [
+      [
+        "thought",
+        "A quiet place to rest before the next train."
+      ]
+    ],
+    "beats": [
+      [
+        "if_known",
+        "水",
+        [
+          [
+            "recall",
+            "水",
+            "Which word would you use to ask for water?"
+          ]
+        ]
+      ]
+    ],
+    "host": "WAITING ROOM",
+    "repeat": "A quiet place to rest before the next train.",
+    "next": "suzhou_station",
+    "exits": [
+      {
+        "x": 562,
+        "y": 217,
+        "to": "suzhou_station"
+      }
+    ]
+  },
+  "suzhou_information": {
+    "area": "day_suzhou_information",
+    "room": "SUZHOU STATION  •  INFORMATION",
+    "objective": "Check the station information or return to the platform",
+    "spawn": [
+      550,
+      263
+    ],
+    "target": [
+      320,
+      217
+    ],
+    "intro": [
+      [
+        "thought",
+        "The staff point towards the exit upstairs."
+      ]
+    ],
+    "beats": [
+      [
+        "if_known",
+        "出口",
+        [
+          [
+            "recall",
+            "出口",
+            "Which sign should you follow to leave the station?"
+          ]
+        ]
+      ]
+    ],
+    "host": "INFORMATION",
+    "repeat": "The staff point towards the exit upstairs.",
+    "next": "suzhou_station",
+    "exits": [
+      {
+        "x": 562,
+        "y": 217,
+        "to": "suzhou_station"
+      }
+    ]
   }
 }

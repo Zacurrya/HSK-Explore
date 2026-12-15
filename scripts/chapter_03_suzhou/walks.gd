@@ -7,22 +7,30 @@ var rooms: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://a
 var layout: Dictionary
 var bounds: Rect2
 var blocks: Array[Rect2] = []
+var regions: Array[Rect2] = []
+var room_key := ""
 var grid := AStarGrid2D.new()
 var path := PackedVector2Array()
 var trail: Array[Vector2] = []
 var last := {}
 var street := false
 
-func enter(room: String, feet: Vector2, day) -> void:
+func enter(room: String, feet: Vector2, day, host = null) -> void:
+	room_key = room
 	layout = rooms.get(room,{})
 	path.clear()
 	trail.clear()
 	blocks.clear()
+	regions.clear()
+	street = false
 	if layout.is_empty():
 		return
 	street = room==STREET
 	var b: Array = layout.bounds
 	bounds = Rect2(b[0],b[1],b[2],b[3])
+	if layout.get("native_regions",false) and is_instance_valid(host):
+		regions.assign(host.region_rects("Walkable"))
+		blocks.assign(host.collision_rects())
 	if street:
 		for y in layout.blocks:
 			for x in [0,320,960,1344]:
@@ -54,7 +62,10 @@ func enter(room: String, feet: Vector2, day) -> void:
 	trail.append(feet)
 
 func walkable(p: Vector2) -> bool:
-	if not bounds.has_point(p):
+	if not regions.is_empty():
+		if not regions.any(func(region): return region.has_point(p)):
+			return false
+	elif not bounds.has_point(p):
 		return false
 	if street and p.y>=544 and p.x>598 and p.x<874:
 		for crossing in layout.crossings:
@@ -101,7 +112,7 @@ func route(feet: Vector2, point: Vector2, exits: Array) -> Vector2:
 	for person in layout.locals:
 		if Rect2(person.x-17,person.y-55,34,61).has_point(point):
 			point = Vector2(person.x,person.y+26)
-	if not street and Rect2(266,47,108,123).has_point(point):
+	if room_key==SHOP and Rect2(266,47,108,123).has_point(point):
 		point = Vector2(320,192)
 	path = grid.get_point_path(_nearest(feet),_nearest(point))
 	return waypoint(feet)

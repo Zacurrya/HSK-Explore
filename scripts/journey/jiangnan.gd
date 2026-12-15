@@ -79,7 +79,7 @@ func enter(id: String, restoring := false) -> void:
 	if not spawn.is_empty():
 		var spawn_name := id+"_"+previous_stop if data.get("arrivals",{}).has(previous_stop) else id
 		a.feet = a.location_point("SpawnPoints/"+spawn_name,Vector2(spawn[0],spawn[1]))
-	a.day.walks.enter(a.room,a.feet,a.day)
+	a.day.walks.enter(a.room,a.feet,a.day,a.locations)
 	if restoring and a.reader.state=="open":
 		a.feet = a.reader.target(a)
 	elif a.room in ["day_suzhou_pond","day_suzhou_garden"]:
@@ -96,7 +96,7 @@ func enter(id: String, restoring := false) -> void:
 		var music := "maglev" if a.room=="day_train" else "arrival"
 		if a.room=="day_cycle":
 			music = "riverside"
-		elif a.room in ["day_express","day_suzhou_station","day_station_rank","day_canal","day_pingjiang","day_suzhou_pond","day_suzhou_garden","day_suzhou_market"]:
+		elif a.room.begins_with("day_suzhou") or a.room in ["day_express","day_station_rank","day_canal","day_pingjiang"]:
 			music = "canal"
 		if not game.music.playing or not game.music.stream.resource_path.ends_with("canal_letters.ogg" if music=="canal" else music+"_loop.wav"):
 			game._music(music)
@@ -110,7 +110,7 @@ func enter(id: String, restoring := false) -> void:
 			a.picked = false
 		game.book.file.set_value("book","jiangnan",stage)
 	game.book.save()
-	if id=="suzhou_station" and previous_stop=="station_rank":
+	if id=="suzhou_station" and previous_stop in ["station_rank","suzhou_waiting_room","suzhou_information"]:
 		hud()
 	else:
 		run(data.get("intro",[]),0,hud)
@@ -144,7 +144,7 @@ func tick(delta: float) -> void:
 	if data.has("stopper") and a.feet.x>=data.stopper:
 		interact()
 	elif a.room in a.day.walks.rooms:
-		if not a.day.departed:
+		if not a.day.departed and a.room in ["day_pingjiang","day_suzhou_market"]:
 			a.day.walks.follow(a,delta)
 		if stage=="together" and not suzhou.ready():
 			_track_tao()

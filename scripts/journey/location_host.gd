@@ -153,10 +153,13 @@ func sync_camera(art) -> void:
 			cook.set_meta("initialized",true)
 
 func collision_rects() -> Array[Rect2]:
+	return region_rects("Collisions")
+
+func region_rects(group: String) -> Array[Rect2]:
 	var boxes: Array[Rect2] = []
-	if not is_instance_valid(current):
+	if not is_instance_valid(current) or not current.has_node(group):
 		return boxes
-	for body in current.get_node("Collisions").get_children():
+	for body in current.get_node(group).get_children():
 		var shape := body.get_node_or_null("Shape") as CollisionShape2D
 		if shape == null or shape.disabled or not shape.shape is RectangleShape2D:
 			continue

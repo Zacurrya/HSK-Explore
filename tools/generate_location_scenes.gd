@@ -32,7 +32,7 @@ func _generate(key: String, recipe: Dictionary) -> void:
 	root.set_meta("world_origin_x",recipe.origin)
 	root.set_meta("scroll_x",recipe.scroll)
 	var nodes := {}
-	for name in ["Environment","NPCs","Collisions","SpawnPoints","Objectives","Exits"]:
+	for name in ["Environment","NPCs","Collisions","SpawnPoints","Objectives","Exits","Walkable"]:
 		var group := Node2D.new()
 		attach(root,group,name,root)
 		nodes[name] = group

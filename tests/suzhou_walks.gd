@@ -109,6 +109,19 @@ func _arrival() -> void:
 	route.enter("suzhou_station")
 	_press("Continue")
 	await _snap("station")
+	assert(g.art.feet==Vector2(75,520))
+	assert(not walks.walkable(Vector2(100,400)))
+	assert(walks.walkable(Vector2(268,400)))
+	assert(walks.walkable(Vector2(368,400)))
+	# The lower platform and upper concourse are connected without a scene change.
+	g.destination = walks.route(g.art.feet,Vector2(158,224),g.art.day.exits)
+	assert(not walks.path.is_empty())
+	for step in 1200:
+		g._process(.04)
+		assert(walks.walkable(g.art.feet))
+		if g.destination==Vector2.ZERO:
+			break
+	assert(g.art.feet.distance_to(Vector2(158,219))<12)
 	g.art.feet = Vector2(158,219)
 	g._interact()
 	await _snap("pin")
