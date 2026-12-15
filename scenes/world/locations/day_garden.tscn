@@ -1,0 +1,127 @@
+[gd_scene format=3 uid="uid://nhb3wevom1rs"]
+
+[ext_resource type="Texture2D" uid="uid://bxqko6nqkm17w" path="res://assets/art/backgrounds/jiangnan.png" id="R2"]
+[ext_resource type="Texture2D" uid="uid://25u285utkb5c" path="res://assets/art/props/waterfront.png" id="R3"]
+
+[sub_resource type="AtlasTexture" id="Atlas1"]
+atlas = ExtResource("R2")
+region = Rect2(0, 420, 1254, 412)
+
+[sub_resource type="AtlasTexture" id="Atlas2"]
+atlas = ExtResource("R3")
+region = Rect2(0, 0, 128, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas3"]
+atlas = ExtResource("R3")
+region = Rect2(128, 0, 128, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas4"]
+atlas = ExtResource("R3")
+region = Rect2(256, 0, 128, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas5"]
+atlas = ExtResource("R3")
+region = Rect2(384, 0, 128, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas6"]
+atlas = ExtResource("R3")
+region = Rect2(512, 0, 128, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas7"]
+atlas = ExtResource("R3")
+region = Rect2(0, 32, 640, 160)
+
+[node name="DayGarden" type="Node2D" unique_id=973553930]
+texture_filter = 1
+metadata/native_chunks = PackedStringArray("airport_floor", "riverside_day_garden")
+metadata/world_origin_x = 0
+metadata/scroll_x = true
+
+[node name="Environment" type="Node2D" parent="." unique_id=664777362]
+
+[node name="Background" type="ColorRect" parent="Environment" unique_id=1641775075]
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.094118, 0.141176, 0.239216, 1)
+
+[node name="Panorama" type="TextureRect" parent="Environment" unique_id=1768094455]
+offset_right = 640.0
+offset_bottom = 211.0
+mouse_filter = 2
+texture = SubResource("Atlas1")
+expand_mode = 1
+
+[node name="Railing" type="TextureRect" parent="Environment" unique_id=334284535]
+offset_top = 179.0
+offset_right = 128.0
+offset_bottom = 211.0
+mouse_filter = 2
+texture = SubResource("Atlas2")
+expand_mode = 1
+
+[node name="Railing_2" type="TextureRect" parent="Environment" unique_id=240824467]
+offset_left = 128.0
+offset_top = 179.0
+offset_right = 256.0
+offset_bottom = 211.0
+mouse_filter = 2
+texture = SubResource("Atlas3")
+expand_mode = 1
+
+[node name="Railing_3" type="TextureRect" parent="Environment" unique_id=1001176162]
+offset_left = 256.0
+offset_top = 179.0
+offset_right = 384.0
+offset_bottom = 211.0
+mouse_filter = 2
+texture = SubResource("Atlas4")
+expand_mode = 1
+
+[node name="Railing_4" type="TextureRect" parent="Environment" unique_id=1064944459]
+offset_left = 384.0
+offset_top = 179.0
+offset_right = 512.0
+offset_bottom = 211.0
+mouse_filter = 2
+texture = SubResource("Atlas5")
+expand_mode = 1
+
+[node name="Railing_5" type="TextureRect" parent="Environment" unique_id=401942107]
+offset_left = 512.0
+offset_top = 179.0
+offset_right = 640.0
+offset_bottom = 211.0
+mouse_filter = 2
+texture = SubResource("Atlas6")
+expand_mode = 1
+
+[node name="Walkway" type="TextureRect" parent="Environment" unique_id=755163973]
+offset_top = 211.0
+offset_right = 640.0
+offset_bottom = 371.0
+mouse_filter = 2
+texture = SubResource("Atlas7")
+expand_mode = 1
+
+[node name="NPCs" type="Node2D" parent="." unique_id=50433721]
+
+[node name="Collisions" type="Node2D" parent="." unique_id=852161350]
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=1943837514]
+
+[node name="pond" type="Marker2D" parent="SpawnPoints" unique_id=74988087]
+position = Vector2(40, 267)
+
+[node name="Objectives" type="Node2D" parent="." unique_id=779594472]
+
+[node name="pond_2" type="Marker2D" parent="Objectives" unique_id=1039873149]
+position = Vector2(534, 234)
+
+[node name="koi" type="Marker2D" parent="Objectives" unique_id=582326191]
+position = Vector2(534, 234)
+
+[node name="leave_garden" type="Marker2D" parent="Objectives" unique_id=1994603914]
+position = Vector2(609, 294)
+
+[node name="Exits" type="Node2D" parent="." unique_id=114201793]

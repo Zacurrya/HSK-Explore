@@ -1,151 +1,131 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene format=3 uid="uid://blvekpmoklsdh"]
 
-[ext_resource type="Font" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
-[ext_resource type="PackedScene" path="res://scenes/world/layouts/airport_floor.tscn" id="R2"]
-[ext_resource type="Texture2D" path="res://assets/art/backgrounds/apron_evening.png" id="R3"]
-[ext_resource type="Texture2D" path="res://assets/art/backgrounds/airport_skyline.png" id="R4"]
-[ext_resource type="Texture2D" path="res://assets/art/backgrounds/apron_towers.png" id="R5"]
-[ext_resource type="Texture2D" path="res://assets/art/vehicles/apron_jet.png" id="R6"]
-[ext_resource type="Texture2D" path="res://assets/art/backgrounds/apron_lights.png" id="R7"]
-[ext_resource type="Texture2D" path="res://assets/art/backgrounds/apron_frame.png" id="R8"]
+[ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
+[ext_resource type="PackedScene" uid="uid://d2d137p1pt2pd" path="res://scenes/world/layouts/airport_floor.tscn" id="R2"]
+[ext_resource type="Texture2D" uid="uid://d27p43y7603sn" path="res://assets/art/backgrounds/apron_evening.png" id="R3"]
+[ext_resource type="Texture2D" uid="uid://gcmuih0u4jur" path="res://assets/art/backgrounds/airport_skyline.png" id="R4"]
+[ext_resource type="Texture2D" uid="uid://ve7lhce6prri" path="res://assets/art/backgrounds/apron_towers.png" id="R5"]
+[ext_resource type="Texture2D" uid="uid://w683jlk5hx2b" path="res://assets/art/vehicles/apron_jet.png" id="R6"]
+[ext_resource type="Texture2D" uid="uid://byyswifrieobg" path="res://assets/art/backgrounds/apron_lights.png" id="R7"]
+[ext_resource type="Texture2D" uid="uid://yx1sdcbie00f" path="res://assets/art/backgrounds/apron_frame.png" id="R8"]
 
 [sub_resource type="AtlasTexture" id="Atlas1"]
 atlas = ExtResource("R6")
 region = Rect2(0, 0, 304, 126)
 
-[node name="PudongCorridor" type="Node2D"]
+[node name="PudongCorridor" type="Node2D" unique_id=563204084]
 texture_filter = 1
 metadata/native_chunks = PackedStringArray()
 metadata/world_origin_x = 0
 metadata/scroll_x = true
 
-[node name="Environment" type="Node2D" parent="."]
+[node name="Environment" type="Node2D" parent="." unique_id=1179648103]
 
-
-[node name="NPCs" type="Node2D" parent="."]
-
-
-[node name="Collisions" type="Node2D" parent="."]
-
-
-[node name="SpawnPoints" type="Node2D" parent="."]
-
-
-[node name="Objectives" type="Node2D" parent="."]
-
-
-[node name="Exits" type="Node2D" parent="."]
-
-
-[node name="Background" type="ColorRect" parent="Environment"]
-offset_left = 0
-offset_top = 0
-offset_right = 640
-offset_bottom = 360
+[node name="Background" type="ColorRect" parent="Environment" unique_id=924729073]
+offset_right = 640.0
+offset_bottom = 360.0
 mouse_filter = 2
 color = Color(0.094118, 0.141176, 0.239216, 1)
 
-[node name="AirportFloor" parent="Environment" instance=ExtResource("R2")]
-position = Vector2(0, 0)
+[node name="AirportFloor" parent="Environment" unique_id=1817181579 instance=ExtResource("R2")]
 
-[node name="apron_evening" type="TextureRect" parent="Environment"]
-offset_left = 0
-offset_top = 0
-offset_right = 640
-offset_bottom = 160
+[node name="apron_evening" type="TextureRect" parent="Environment" unique_id=1603558650]
+offset_right = 640.0
+offset_bottom = 160.0
 mouse_filter = 2
 texture = ExtResource("R3")
 expand_mode = 1
 
-[node name="airport_skyline" type="TextureRect" parent="Environment"]
-offset_left = 0
-offset_top = 29
-offset_right = 640
-offset_bottom = 101
+[node name="airport_skyline" type="TextureRect" parent="Environment" unique_id=1992742625]
+offset_top = 29.0
+offset_right = 640.0
+offset_bottom = 101.0
 mouse_filter = 2
 texture = ExtResource("R4")
 expand_mode = 1
 
-[node name="apron_towers" type="TextureRect" parent="Environment"]
-offset_left = 0
-offset_top = 0
-offset_right = 640
-offset_bottom = 160
+[node name="apron_towers" type="TextureRect" parent="Environment" unique_id=790935457]
+offset_right = 640.0
+offset_bottom = 160.0
 mouse_filter = 2
 texture = ExtResource("R5")
 expand_mode = 1
 
-[node name="ApronJet" type="TextureRect" parent="Environment"]
-offset_left = 84
-offset_top = 75
-offset_right = 236
-offset_bottom = 138
+[node name="ApronJet" type="TextureRect" parent="Environment" unique_id=1578136028]
+offset_left = 84.0
+offset_top = 75.0
+offset_right = 236.0
+offset_bottom = 138.0
 mouse_filter = 2
 texture = SubResource("Atlas1")
 expand_mode = 1
 
-[node name="apron_lights" type="TextureRect" parent="Environment"]
-offset_left = 0
-offset_top = 0
-offset_right = 640
-offset_bottom = 160
+[node name="apron_lights" type="TextureRect" parent="Environment" unique_id=1443654837]
+offset_right = 640.0
+offset_bottom = 160.0
 mouse_filter = 2
 texture = ExtResource("R7")
 expand_mode = 1
 
-[node name="apron_frame" type="TextureRect" parent="Environment"]
-offset_left = 0
-offset_top = 0
-offset_right = 640
-offset_bottom = 160
+[node name="apron_frame" type="TextureRect" parent="Environment" unique_id=2044477982]
+offset_right = 640.0
+offset_bottom = 160.0
 mouse_filter = 2
 texture = ExtResource("R8")
 expand_mode = 1
 
-[node name="Arrivals" type="Node2D" parent="Environment"]
+[node name="Arrivals" type="Node2D" parent="Environment" unique_id=101203318]
 position = Vector2(50, 41)
 
-[node name="Background" type="ColorRect" parent="Environment/Arrivals"]
-offset_right = 145
-offset_bottom = 19
+[node name="Background" type="ColorRect" parent="Environment/Arrivals" unique_id=2101166646]
+offset_right = 118.0
+offset_bottom = 19.0
 mouse_filter = 2
 color = Color(0.094118, 0.141176, 0.239216, 1)
 
-[node name="Highlight" type="ColorRect" parent="Environment/Arrivals"]
-offset_right = 145
-offset_bottom = 1
+[node name="Highlight" type="ColorRect" parent="Environment/Arrivals" unique_id=246506842]
+offset_right = 145.0
+offset_bottom = 1.0
 mouse_filter = 2
 color = Color(0.454902, 0.521569, 0.607843, 1)
 
-[node name="Text" type="Label" parent="Environment/Arrivals"]
-offset_left = 9
-offset_top = 1
-mouse_filter = 2
+[node name="Text" type="Label" parent="Environment/Arrivals" unique_id=1280596804]
+offset_left = 9.0
+offset_top = 1.0
+theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
-theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 text = "到达  /  ARRIVALS    →"
 
-[node name="Immigration" type="Node2D" parent="Environment"]
+[node name="Immigration" type="Node2D" parent="Environment" unique_id=622411360]
 position = Vector2(394, 41)
 
-[node name="Background" type="ColorRect" parent="Environment/Immigration"]
-offset_right = 182
-offset_bottom = 19
+[node name="Background" type="ColorRect" parent="Environment/Immigration" unique_id=289744212]
+offset_right = 150.0
+offset_bottom = 19.0
 mouse_filter = 2
 color = Color(0.094118, 0.141176, 0.239216, 1)
 
-[node name="Highlight" type="ColorRect" parent="Environment/Immigration"]
-offset_right = 182
-offset_bottom = 1
+[node name="Highlight" type="ColorRect" parent="Environment/Immigration" unique_id=336236705]
+offset_right = 182.0
+offset_bottom = 1.0
 mouse_filter = 2
 color = Color(0.454902, 0.521569, 0.607843, 1)
 
-[node name="Text" type="Label" parent="Environment/Immigration"]
-offset_left = 9
-offset_top = 1
-mouse_filter = 2
+[node name="Text" type="Label" parent="Environment/Immigration" unique_id=806427843]
+offset_left = 9.0
+offset_top = 1.0
+theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
-theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 text = "边防检查  /  IMMIGRATION    →"
+
+[node name="NPCs" type="Node2D" parent="." unique_id=966993052]
+
+[node name="Collisions" type="Node2D" parent="." unique_id=831535431]
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=838223517]
+
+[node name="Objectives" type="Node2D" parent="." unique_id=930920747]
+
+[node name="Exits" type="Node2D" parent="." unique_id=800779749]

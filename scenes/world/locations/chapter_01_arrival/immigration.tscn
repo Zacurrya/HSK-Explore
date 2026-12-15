@@ -1,10 +1,10 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://08jcgjxvnvmv"]
 
-[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
-[ext_resource type="Texture2D" path="res://assets/art/props/airport_native.png" id="R2"]
-[ext_resource type="Texture2D" path="res://assets/art/backgrounds/terminal_bays.png" id="R3"]
-[ext_resource type="Texture2D" path="res://assets/art/props/terminal_portal.png" id="R4"]
-[ext_resource type="Texture2D" path="res://assets/art/characters/pudong_people.png" id="R5"]
+[ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
+[ext_resource type="Texture2D" uid="uid://bmcdf6b5wytqn" path="res://assets/art/props/airport_native.png" id="R2"]
+[ext_resource type="Texture2D" uid="uid://cgcoy4pcliqe" path="res://assets/art/backgrounds/terminal_bays.png" id="R3"]
+[ext_resource type="Texture2D" uid="uid://bex8ggctaifk8" path="res://assets/art/props/terminal_portal.png" id="R4"]
+[ext_resource type="Texture2D" uid="uid://xtoob0one3u0" path="res://assets/art/characters/pudong_people.png" id="R5"]
 
 [sub_resource type="AtlasTexture" id="Atlas1"]
 atlas = ExtResource("R2")
@@ -4345,9 +4345,9 @@ texture = ExtResource("R4")
 offset_left = 210.0
 offset_top = 39.0
 offset_right = 318.0
+theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 11
-theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 text = "出口 / EXIT"
 horizontal_alignment = 1
 
@@ -4427,23 +4427,23 @@ color = Color(1, 0.827451, 0.494118, 1)
 position = Vector2(76, 46)
 
 [node name="Background" type="ColorRect" parent="Environment/Foreigners" unique_id=607537032]
-offset_right = 134.0
+offset_right = 108.0
 offset_bottom = 19.0
 mouse_filter = 2
 color = Color(0.094118, 0.141176, 0.239216, 1)
 
 [node name="Highlight" type="ColorRect" parent="Environment/Foreigners" unique_id=672694433]
-offset_right = 134.0
-offset_bottom = 1.0
+offset_right = 108.0
+offset_bottom = 2.0
 mouse_filter = 2
 color = Color(0.454902, 0.521569, 0.607843, 1)
 
 [node name="Text" type="Label" parent="Environment/Foreigners" unique_id=274713711]
 offset_left = 9.0
 offset_top = 1.0
+theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
-theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 text = "外国人  /  Foreigners"
 
 [node name="ChineseCitizens" type="Node2D" parent="Environment" unique_id=1575529065]
@@ -4464,9 +4464,9 @@ color = Color(0.454902, 0.521569, 0.607843, 1)
 [node name="Text" type="Label" parent="Environment/ChineseCitizens" unique_id=751389978]
 offset_left = 9.0
 offset_top = 1.0
+theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
-theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 text = "中国公民  /  Chinese citizens"
 
 [node name="ForeignersQueue" type="Node2D" parent="Environment" unique_id=1000027179]
@@ -4487,9 +4487,9 @@ color = Color(0.454902, 0.521569, 0.607843, 1)
 [node name="Text" type="Label" parent="Environment/ForeignersQueue" unique_id=480362252]
 offset_left = 9.0
 offset_top = 1.0
+theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
-theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 text = "外国人  /  Foreigners   ↑"
 
 [node name="ChineseQueue" type="Node2D" parent="Environment" unique_id=1094384625]
@@ -4510,9 +4510,9 @@ color = Color(0.454902, 0.521569, 0.607843, 1)
 [node name="Text" type="Label" parent="Environment/ChineseQueue" unique_id=1410755985]
 offset_left = 9.0
 offset_top = 1.0
+theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
-theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 text = "中国人  /  Zhōngguó rén   ↑"
 
 [node name="QueueBarrier" type="ColorRect" parent="Environment" unique_id=1150952841]

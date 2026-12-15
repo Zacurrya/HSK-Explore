@@ -1,15 +1,15 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://e2m2fg3gqw4e"]
 
-[ext_resource type="Texture2D" path="res://assets/art/props/line_ten.png" id="10_0rc7x"]
-[ext_resource type="Texture2D" path="res://assets/art/props/metro_reader.png" id="10_e28pc"]
-[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
-[ext_resource type="PackedScene" path="res://scenes/world/layouts/airport_floor.tscn" id="R2"]
-[ext_resource type="Texture2D" path="res://assets/art/backgrounds/terminal_bays.png" id="R3"]
-[ext_resource type="Texture2D" path="res://assets/art/props/line_2.png" id="R4"]
-[ext_resource type="Texture2D" path="res://assets/art/props/gate_furniture.png" id="R5"]
-[ext_resource type="Texture2D" path="res://assets/art/props/concourse.png" id="R6"]
-[ext_resource type="Texture2D" path="res://assets/art/props/ticket_kiosk.png" id="R7"]
-[ext_resource type="Texture2D" path="res://assets/art/characters/pudong_people.png" id="R8"]
+[ext_resource type="Texture2D" uid="uid://nvao8spcyich" path="res://assets/art/props/line_ten.png" id="10_0rc7x"]
+[ext_resource type="Texture2D" uid="uid://b7d2tt3b2g2uc" path="res://assets/art/props/metro_reader.png" id="10_e28pc"]
+[ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
+[ext_resource type="PackedScene" uid="uid://d2d137p1pt2pd" path="res://scenes/world/layouts/airport_floor.tscn" id="R2"]
+[ext_resource type="Texture2D" uid="uid://cgcoy4pcliqe" path="res://assets/art/backgrounds/terminal_bays.png" id="R3"]
+[ext_resource type="Texture2D" uid="uid://d34nquwlrg766" path="res://assets/art/props/line_2.png" id="R4"]
+[ext_resource type="Texture2D" uid="uid://dqftrk6i1vnev" path="res://assets/art/props/gate_furniture.png" id="R5"]
+[ext_resource type="Texture2D" uid="uid://bv0to8n7xhsb" path="res://assets/art/props/concourse.png" id="R6"]
+[ext_resource type="Texture2D" uid="uid://qalvorhku3ip" path="res://assets/art/props/ticket_kiosk.png" id="R7"]
+[ext_resource type="Texture2D" uid="uid://xtoob0one3u0" path="res://assets/art/characters/pudong_people.png" id="R8"]
 
 [sub_resource type="AtlasTexture" id="Atlas1"]
 atlas = ExtResource("R3")
@@ -47,8 +47,7 @@ offset_bottom = 360.0
 mouse_filter = 2
 color = Color(0.094118, 0.141176, 0.239216, 1)
 
-[node name="AirportFloor" type="Node2D" parent="Environment" unique_id=70907711 instance=ExtResource("R2")]
-texture_filter = 1
+[node name="AirportFloor" parent="Environment" unique_id=70907711 instance=ExtResource("R2")]
 
 [node name="TerminalWall" type="TextureRect" parent="Environment" unique_id=622063350]
 offset_right = 640.0
@@ -116,8 +115,10 @@ expand_mode = 1
 position = Vector2(482, 42)
 
 [node name="Background" type="ColorRect" parent="Environment/Westbound" unique_id=706166559]
-offset_right = 104.0
-offset_bottom = 19.0
+offset_left = 30.0
+offset_top = 6.0
+offset_right = 126.0
+offset_bottom = 25.0
 mouse_filter = 2
 color = Color(0.094118, 0.141176, 0.239216, 1)
 
@@ -128,11 +129,13 @@ mouse_filter = 2
 color = Color(0.454902, 0.521569, 0.607843, 1)
 
 [node name="Text" type="Label" parent="Environment/Westbound" unique_id=1082011026]
-offset_left = 9.0
-offset_top = 1.0
+offset_left = 38.0
+offset_top = 6.0
+offset_right = 119.0
+offset_bottom = 21.0
+theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
-theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 text = "2  /  WESTBOUND"
 
 [node name="Reader" type="Node2D" parent="Environment" unique_id=622432872]
@@ -182,6 +185,22 @@ region_enabled = true
 region_rect = Rect2(96, 0, 32, 32)
 region_filter_clip_enabled = true
 
+[node name="Rail66" type="Sprite2D" parent="Environment/Reader" unique_id=1864391796]
+position = Vector2(-16, 94)
+texture = ExtResource("10_e28pc")
+centered = false
+region_enabled = true
+region_rect = Rect2(96, 0, 32, 32)
+region_filter_clip_enabled = true
+
+[node name="Rail67" type="Sprite2D" parent="Environment/Reader" unique_id=1459989692]
+position = Vector2(-16, 118)
+texture = ExtResource("10_e28pc")
+centered = false
+region_enabled = true
+region_rect = Rect2(96, 0, 32, 32)
+region_filter_clip_enabled = true
+
 [node name="Flap" type="Sprite2D" parent="Environment/Reader" unique_id=166708147]
 position = Vector2(-5, -49)
 texture = ExtResource("10_e28pc")
@@ -211,7 +230,7 @@ color = Color(1, 0.76862746, 0.35686275, 1)
 polygon = PackedVector2Array(0, 0, 12, 0, 12, 3, 0, 3)
 
 [node name="PlatformStairs" type="Sprite2D" parent="Environment" unique_id=169117136]
-position = Vector2(508, 96)
+position = Vector2(496, 64)
 texture = ExtResource("10_0rc7x")
 centered = false
 region_enabled = true

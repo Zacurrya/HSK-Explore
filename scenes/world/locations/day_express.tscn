@@ -1,0 +1,501 @@
+[gd_scene format=3 uid="uid://dly0u8a12vk7s"]
+
+[ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
+[ext_resource type="Texture2D" uid="uid://bfl7haoyxmole" path="res://assets/art/backgrounds/shanghai_riverside_panorama.png" id="R2"]
+[ext_resource type="Texture2D" uid="uid://dpb7h463psnjq" path="res://assets/art/props/high_speed_rail.png" id="R3"]
+
+[sub_resource type="AtlasTexture" id="Atlas1"]
+atlas = ExtResource("R2")
+region = Rect2(0, 108, 128, 57)
+
+[sub_resource type="AtlasTexture" id="Atlas2"]
+atlas = ExtResource("R3")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Atlas3"]
+atlas = ExtResource("R3")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas4"]
+atlas = ExtResource("R3")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas5"]
+atlas = ExtResource("R3")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas6"]
+atlas = ExtResource("R3")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas11"]
+atlas = ExtResource("R3")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas12"]
+atlas = ExtResource("R3")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas13"]
+atlas = ExtResource("R2")
+region = Rect2(0, 108, 128, 57)
+
+[sub_resource type="AtlasTexture" id="Atlas14"]
+atlas = ExtResource("R3")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Atlas15"]
+atlas = ExtResource("R3")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas16"]
+atlas = ExtResource("R3")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas17"]
+atlas = ExtResource("R3")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas18"]
+atlas = ExtResource("R3")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas23"]
+atlas = ExtResource("R3")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas25"]
+atlas = ExtResource("R2")
+region = Rect2(0, 108, 128, 57)
+
+[sub_resource type="AtlasTexture" id="Atlas26"]
+atlas = ExtResource("R3")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Atlas27"]
+atlas = ExtResource("R3")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas28"]
+atlas = ExtResource("R3")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas29"]
+atlas = ExtResource("R3")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas30"]
+atlas = ExtResource("R3")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas35"]
+atlas = ExtResource("R3")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas36"]
+atlas = ExtResource("R3")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas37"]
+atlas = ExtResource("R2")
+region = Rect2(0, 108, 128, 57)
+
+[sub_resource type="AtlasTexture" id="Atlas38"]
+atlas = ExtResource("R3")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Atlas39"]
+atlas = ExtResource("R3")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas40"]
+atlas = ExtResource("R3")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas41"]
+atlas = ExtResource("R3")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas42"]
+atlas = ExtResource("R3")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas47"]
+atlas = ExtResource("R3")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas49"]
+atlas = ExtResource("R3")
+region = Rect2(384, 128, 64, 128)
+
+[node name="DayExpress" type="Node2D" unique_id=1843514105]
+texture_filter = 1
+metadata/native_chunks = PackedStringArray("airport_floor", "native_express")
+metadata/world_origin_x = 0
+metadata/scroll_x = true
+
+[node name="Environment" type="Node2D" parent="." unique_id=636486422]
+
+[node name="Background" type="ColorRect" parent="Environment" unique_id=1820713524]
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.101961, 0.117647, 0.160784, 1)
+
+[node name="ExpressWindow" type="TextureRect" parent="Environment" unique_id=1179788255]
+offset_left = 64.0
+offset_top = 65.0
+offset_right = 192.0
+offset_bottom = 122.0
+mouse_filter = 2
+texture = SubResource("Atlas1")
+expand_mode = 1
+
+[node name="CabinWall" type="TextureRect" parent="Environment" unique_id=1759233793]
+offset_left = 64.0
+offset_top = 32.0
+offset_right = 192.0
+offset_bottom = 160.0
+mouse_filter = 2
+texture = SubResource("Atlas2")
+expand_mode = 1
+
+[node name="Floor" type="TextureRect" parent="Environment" unique_id=1120265095]
+offset_left = 64.0
+offset_top = 160.0
+offset_right = 128.0
+offset_bottom = 224.0
+mouse_filter = 2
+texture = SubResource("Atlas3")
+expand_mode = 1
+
+[node name="Floor_2" type="TextureRect" parent="Environment" unique_id=138109131]
+offset_left = 128.0
+offset_top = 160.0
+offset_right = 192.0
+offset_bottom = 224.0
+mouse_filter = 2
+texture = SubResource("Atlas4")
+expand_mode = 1
+
+[node name="Floor_3" type="TextureRect" parent="Environment" unique_id=823244420]
+offset_left = 64.0
+offset_top = 224.0
+offset_right = 128.0
+offset_bottom = 288.0
+mouse_filter = 2
+texture = SubResource("Atlas5")
+expand_mode = 1
+
+[node name="Floor_4" type="TextureRect" parent="Environment" unique_id=1137235819]
+offset_left = 128.0
+offset_top = 224.0
+offset_right = 192.0
+offset_bottom = 288.0
+mouse_filter = 2
+texture = SubResource("Atlas6")
+expand_mode = 1
+
+[node name="Seat" type="TextureRect" parent="Environment" unique_id=950846762]
+offset_left = 64.0
+offset_top = 128.0
+offset_right = 128.0
+offset_bottom = 192.0
+mouse_filter = 2
+texture = SubResource("Atlas11")
+expand_mode = 1
+
+[node name="Seat_2" type="TextureRect" parent="Environment" unique_id=543668539]
+offset_left = 128.0
+offset_top = 128.0
+offset_right = 192.0
+offset_bottom = 192.0
+mouse_filter = 2
+texture = SubResource("Atlas12")
+expand_mode = 1
+
+[node name="ExpressWindow_2" type="TextureRect" parent="Environment" unique_id=1799289062]
+offset_left = 192.0
+offset_top = 65.0
+offset_right = 320.0
+offset_bottom = 122.0
+mouse_filter = 2
+texture = SubResource("Atlas13")
+expand_mode = 1
+
+[node name="CabinWall_2" type="TextureRect" parent="Environment" unique_id=1241362221]
+offset_left = 192.0
+offset_top = 32.0
+offset_right = 320.0
+offset_bottom = 160.0
+mouse_filter = 2
+texture = SubResource("Atlas14")
+expand_mode = 1
+
+[node name="Floor_9" type="TextureRect" parent="Environment" unique_id=136261580]
+offset_left = 192.0
+offset_top = 160.0
+offset_right = 256.0
+offset_bottom = 224.0
+mouse_filter = 2
+texture = SubResource("Atlas15")
+expand_mode = 1
+
+[node name="Floor_10" type="TextureRect" parent="Environment" unique_id=1418413357]
+offset_left = 256.0
+offset_top = 160.0
+offset_right = 320.0
+offset_bottom = 224.0
+mouse_filter = 2
+texture = SubResource("Atlas16")
+expand_mode = 1
+
+[node name="Floor_11" type="TextureRect" parent="Environment" unique_id=1137584475]
+offset_left = 192.0
+offset_top = 224.0
+offset_right = 256.0
+offset_bottom = 288.0
+mouse_filter = 2
+texture = SubResource("Atlas17")
+expand_mode = 1
+
+[node name="Floor_12" type="TextureRect" parent="Environment" unique_id=1494224692]
+offset_left = 256.0
+offset_top = 224.0
+offset_right = 320.0
+offset_bottom = 288.0
+mouse_filter = 2
+texture = SubResource("Atlas18")
+expand_mode = 1
+
+[node name="Seat_3" type="TextureRect" parent="Environment" unique_id=1594144350]
+offset_left = 192.0
+offset_top = 128.0
+offset_right = 256.0
+offset_bottom = 192.0
+mouse_filter = 2
+texture = SubResource("Atlas23")
+expand_mode = 1
+
+[node name="ExpressWindow_3" type="TextureRect" parent="Environment" unique_id=180857308]
+offset_left = 320.0
+offset_top = 65.0
+offset_right = 448.0
+offset_bottom = 122.0
+mouse_filter = 2
+texture = SubResource("Atlas25")
+expand_mode = 1
+
+[node name="CabinWall_3" type="TextureRect" parent="Environment" unique_id=1104561972]
+offset_left = 320.0
+offset_top = 32.0
+offset_right = 448.0
+offset_bottom = 160.0
+mouse_filter = 2
+texture = SubResource("Atlas26")
+expand_mode = 1
+
+[node name="Floor_17" type="TextureRect" parent="Environment" unique_id=2024069389]
+offset_left = 320.0
+offset_top = 160.0
+offset_right = 384.0
+offset_bottom = 224.0
+mouse_filter = 2
+texture = SubResource("Atlas27")
+expand_mode = 1
+
+[node name="Floor_18" type="TextureRect" parent="Environment" unique_id=1605089685]
+offset_left = 384.0
+offset_top = 160.0
+offset_right = 448.0
+offset_bottom = 224.0
+mouse_filter = 2
+texture = SubResource("Atlas28")
+expand_mode = 1
+
+[node name="Floor_19" type="TextureRect" parent="Environment" unique_id=835996916]
+offset_left = 320.0
+offset_top = 224.0
+offset_right = 384.0
+offset_bottom = 288.0
+mouse_filter = 2
+texture = SubResource("Atlas29")
+expand_mode = 1
+
+[node name="Floor_20" type="TextureRect" parent="Environment" unique_id=1587125074]
+offset_left = 384.0
+offset_top = 224.0
+offset_right = 448.0
+offset_bottom = 288.0
+mouse_filter = 2
+texture = SubResource("Atlas30")
+expand_mode = 1
+
+[node name="Seat_5" type="TextureRect" parent="Environment" unique_id=628887702]
+offset_left = 320.0
+offset_top = 128.0
+offset_right = 384.0
+offset_bottom = 192.0
+mouse_filter = 2
+texture = SubResource("Atlas35")
+expand_mode = 1
+
+[node name="Seat_6" type="TextureRect" parent="Environment" unique_id=107033569]
+offset_left = 384.0
+offset_top = 128.0
+offset_right = 448.0
+offset_bottom = 192.0
+mouse_filter = 2
+texture = SubResource("Atlas36")
+expand_mode = 1
+
+[node name="ExpressWindow_4" type="TextureRect" parent="Environment" unique_id=1236616598]
+offset_left = 448.0
+offset_top = 65.0
+offset_right = 576.0
+offset_bottom = 122.0
+mouse_filter = 2
+texture = SubResource("Atlas37")
+expand_mode = 1
+
+[node name="CabinWall_4" type="TextureRect" parent="Environment" unique_id=1025736248]
+offset_left = 448.0
+offset_top = 32.0
+offset_right = 576.0
+offset_bottom = 160.0
+mouse_filter = 2
+texture = SubResource("Atlas38")
+expand_mode = 1
+
+[node name="Floor_25" type="TextureRect" parent="Environment" unique_id=1572845922]
+offset_left = 448.0
+offset_top = 160.0
+offset_right = 512.0
+offset_bottom = 224.0
+mouse_filter = 2
+texture = SubResource("Atlas39")
+expand_mode = 1
+
+[node name="Floor_26" type="TextureRect" parent="Environment" unique_id=1921847809]
+offset_left = 512.0
+offset_top = 160.0
+offset_right = 576.0
+offset_bottom = 224.0
+mouse_filter = 2
+texture = SubResource("Atlas40")
+expand_mode = 1
+
+[node name="Floor_27" type="TextureRect" parent="Environment" unique_id=454516662]
+offset_left = 448.0
+offset_top = 224.0
+offset_right = 512.0
+offset_bottom = 288.0
+mouse_filter = 2
+texture = SubResource("Atlas41")
+expand_mode = 1
+
+[node name="Floor_28" type="TextureRect" parent="Environment" unique_id=1239950506]
+offset_left = 512.0
+offset_top = 224.0
+offset_right = 576.0
+offset_bottom = 288.0
+mouse_filter = 2
+texture = SubResource("Atlas42")
+expand_mode = 1
+
+[node name="Seat_7" type="TextureRect" parent="Environment" unique_id=508901250]
+offset_left = 448.0
+offset_top = 128.0
+offset_right = 512.0
+offset_bottom = 192.0
+mouse_filter = 2
+texture = SubResource("Atlas47")
+expand_mode = 1
+
+[node name="CabinDoor" type="TextureRect" parent="Environment" unique_id=1669153772]
+offset_left = 512.0
+offset_top = 40.0
+offset_right = 576.0
+offset_bottom = 168.0
+mouse_filter = 2
+texture = SubResource("Atlas49")
+expand_mode = 1
+
+[node name="CabinDoor2" type="TextureRect" parent="Environment" unique_id=395174657]
+offset_left = 256.0
+offset_top = 40.0
+offset_right = 320.0
+offset_bottom = 168.0
+mouse_filter = 2
+texture = SubResource("Atlas49")
+expand_mode = 1
+
+[node name="Route" type="Node2D" parent="Environment" unique_id=1524094109]
+position = Vector2(215, 33)
+
+[node name="Background" type="ColorRect" parent="Environment/Route" unique_id=962239216]
+offset_left = 121.0
+offset_top = 7.0
+offset_right = 289.0
+offset_bottom = 26.0
+mouse_filter = 2
+color = Color(0.094118, 0.141176, 0.239216, 1)
+
+[node name="Highlight" type="ColorRect" parent="Environment/Route" unique_id=65731063]
+offset_right = 180.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(0.454902, 0.521569, 0.607843, 1)
+
+[node name="Text" type="Label" parent="Environment/Route" unique_id=1657322627]
+offset_left = 129.0
+offset_top = 9.0
+offset_right = 281.0
+offset_bottom = 24.0
+theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
+theme_override_fonts/font = ExtResource("R1")
+theme_override_font_sizes/font_size = 10
+text = "高铁  ·  HONGQIAO  →  SUZHOU"
+
+[node name="Route2" type="Node2D" parent="Environment" unique_id=1522477019]
+position = Vector2(-43, 33)
+
+[node name="Background" type="ColorRect" parent="Environment/Route2" unique_id=275467713]
+offset_left = 121.0
+offset_top = 7.0
+offset_right = 289.0
+offset_bottom = 26.0
+mouse_filter = 2
+color = Color(0.094118, 0.141176, 0.239216, 1)
+
+[node name="Highlight" type="ColorRect" parent="Environment/Route2" unique_id=1451103095]
+offset_right = 180.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(0.454902, 0.521569, 0.607843, 1)
+
+[node name="Text" type="Label" parent="Environment/Route2" unique_id=1429774396]
+offset_left = 129.0
+offset_top = 9.0
+offset_right = 281.0
+offset_bottom = 24.0
+theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
+theme_override_fonts/font = ExtResource("R1")
+theme_override_font_sizes/font_size = 10
+text = "高铁  ·  HONGQIAO  →  SUZHOU"
+
+[node name="NPCs" type="Node2D" parent="." unique_id=1186121096]
+
+[node name="Collisions" type="Node2D" parent="." unique_id=1562885674]
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=2048540386]
+
+[node name="express" type="Marker2D" parent="SpawnPoints" unique_id=1758462550]
+position = Vector2(86, 244)
+
+[node name="Objectives" type="Node2D" parent="." unique_id=196392214]
+
+[node name="express_2" type="Marker2D" parent="Objectives" unique_id=1508451859]
+position = Vector2(542, 217)
+
+[node name="Exits" type="Node2D" parent="." unique_id=1300989420]

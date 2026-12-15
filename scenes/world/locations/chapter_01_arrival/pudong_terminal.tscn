@@ -1,86 +1,74 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene format=3 uid="uid://buwoq510scrr6"]
 
-[ext_resource type="Font" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
-[ext_resource type="PackedScene" path="res://scenes/world/locations/chapter_01_arrival/pudong_gate.tscn" id="R2"]
-[ext_resource type="PackedScene" path="res://scenes/world/locations/chapter_01_arrival/pudong_corridor.tscn" id="R3"]
-[ext_resource type="PackedScene" path="res://scenes/world/locations/chapter_01_arrival/pudong_rest_area.tscn" id="R4"]
-[ext_resource type="PackedScene" path="res://scenes/world/locations/chapter_01_arrival/pudong_information.tscn" id="R5"]
+[ext_resource type="PackedScene" uid="uid://dyo10qpcnmuix" path="res://scenes/world/locations/chapter_01_arrival/pudong_gate.tscn" id="R2"]
+[ext_resource type="PackedScene" uid="uid://blvekpmoklsdh" path="res://scenes/world/locations/chapter_01_arrival/pudong_corridor.tscn" id="R3"]
+[ext_resource type="PackedScene" uid="uid://cvvd6tsjiksxo" path="res://scenes/world/locations/chapter_01_arrival/pudong_rest_area.tscn" id="R4"]
+[ext_resource type="PackedScene" uid="uid://b6opjmu4r58w2" path="res://scenes/world/locations/chapter_01_arrival/pudong_information.tscn" id="R5"]
 [ext_resource type="PackedScene" path="res://scenes/world/locations/chapter_01_arrival/pudong_baggage_passage.tscn" id="R6"]
-[ext_resource type="PackedScene" path="res://scenes/world/locations/chapter_01_arrival/pudong_customs.tscn" id="R7"]
-[ext_resource type="PackedScene" path="res://scenes/world/locations/chapter_01_arrival/pudong_rail_link.tscn" id="R8"]
+[ext_resource type="PackedScene" uid="uid://bfhouwhkp1j3m" path="res://scenes/world/locations/chapter_01_arrival/pudong_customs.tscn" id="R7"]
+[ext_resource type="PackedScene" uid="uid://b4kjg161012nt" path="res://scenes/world/locations/chapter_01_arrival/pudong_rail_link.tscn" id="R8"]
 
-
-
-[node name="PudongTerminal" type="Node2D"]
+[node name="PudongTerminal" type="Node2D" unique_id=951012312]
 texture_filter = 1
 metadata/native_chunks = PackedStringArray("airport_floor", "native_terminal_strip", "terminal_s02", "terminal_corridor", "terminal_s02_water", "terminal_s03", "terminal_customs", "terminal_s07", "baggage_claim", "terminal_strip_baggage")
 metadata/world_origin_x = 0
 metadata/scroll_x = true
 
-[node name="Environment" type="Node2D" parent="."]
+[node name="Environment" type="Node2D" parent="." unique_id=1659827761]
 
-
-[node name="NPCs" type="Node2D" parent="."]
-
-
-[node name="Collisions" type="Node2D" parent="."]
-
-
-[node name="SpawnPoints" type="Node2D" parent="."]
-
-
-[node name="Objectives" type="Node2D" parent="."]
-
-
-[node name="Exits" type="Node2D" parent="."]
-
-
-[node name="Background" type="ColorRect" parent="Environment"]
-offset_left = 0
-offset_top = 0
-offset_right = 4480
-offset_bottom = 360
+[node name="Background" type="ColorRect" parent="Environment" unique_id=1257775934]
+offset_right = 4480.0
+offset_bottom = 360.0
 mouse_filter = 2
 color = Color(0.094118, 0.141176, 0.239216, 1)
 
-[node name="pudong_gate" parent="Environment" instance=ExtResource("R2")]
-position = Vector2(0, 0)
+[node name="pudong_gate" parent="Environment" unique_id=872536188 instance=ExtResource("R2")]
 
-[node name="pudong_corridor" parent="Environment" instance=ExtResource("R3")]
+[node name="pudong_corridor" parent="Environment" unique_id=1309841576 instance=ExtResource("R3")]
 position = Vector2(640, 0)
 
-[node name="pudong_rest_area" parent="Environment" instance=ExtResource("R4")]
-position = Vector2(1280, 0)
+[node name="pudong_rest_area" parent="Environment" unique_id=1722008938 instance=ExtResource("R4")]
+position = Vector2(1264, 0)
 
-[node name="pudong_information" parent="Environment" instance=ExtResource("R5")]
+[node name="pudong_information" parent="Environment" unique_id=2009390212 instance=ExtResource("R5")]
 position = Vector2(1920, 0)
 
-[node name="pudong_baggage_passage" parent="Environment" instance=ExtResource("R6")]
+[node name="pudong_baggage_passage" parent="Environment" unique_id=355833631 instance=ExtResource("R6")]
 position = Vector2(2560, 0)
 
-[node name="pudong_customs" parent="Environment" instance=ExtResource("R7")]
+[node name="pudong_customs" parent="Environment" unique_id=901546093 instance=ExtResource("R7")]
 position = Vector2(3200, 0)
 
-[node name="pudong_rail_link" parent="Environment" instance=ExtResource("R8")]
+[node name="pudong_rail_link" parent="Environment" unique_id=602791286 instance=ExtResource("R8")]
 position = Vector2(3840, 0)
 
-[node name="S02" type="Marker2D" parent="Objectives"]
-position = Vector2(560, 231)
+[node name="NPCs" type="Node2D" parent="." unique_id=2083516152]
 
-[node name="S02_water" type="Marker2D" parent="Objectives"]
-position = Vector2(1799, 231)
+[node name="Collisions" type="Node2D" parent="." unique_id=968182614]
 
-[node name="S04" type="Marker2D" parent="Objectives"]
-position = Vector2(2395, 231)
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=281964500]
 
-[node name="S07" type="Marker2D" parent="Objectives"]
-position = Vector2(4285, 231)
-
-[node name="S08" type="Marker2D" parent="Objectives"]
-position = Vector2(4405, 231)
-
-[node name="InformationArrival" type="Marker2D" parent="SpawnPoints"]
+[node name="InformationArrival" type="Marker2D" parent="SpawnPoints" unique_id=1418398494]
 position = Vector2(2201, 250)
 
-[node name="RestAreaArrival" type="Marker2D" parent="SpawnPoints"]
+[node name="RestAreaArrival" type="Marker2D" parent="SpawnPoints" unique_id=1636894802]
 position = Vector2(694, 246)
+
+[node name="Objectives" type="Node2D" parent="." unique_id=1975712345]
+
+[node name="S02" type="Marker2D" parent="Objectives" unique_id=638621600]
+position = Vector2(560, 231)
+
+[node name="S02_water" type="Marker2D" parent="Objectives" unique_id=1893993061]
+position = Vector2(1799, 231)
+
+[node name="S04" type="Marker2D" parent="Objectives" unique_id=1182864980]
+position = Vector2(2395, 231)
+
+[node name="S07" type="Marker2D" parent="Objectives" unique_id=1791201543]
+position = Vector2(4285, 231)
+
+[node name="S08" type="Marker2D" parent="Objectives" unique_id=1734822422]
+position = Vector2(4405, 231)
+
+[node name="Exits" type="Node2D" parent="." unique_id=2052117330]
