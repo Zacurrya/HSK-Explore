@@ -33,11 +33,15 @@ func _test() -> void:
 		host.select(room)
 		var actor := host.dialogue_node(cases[room])
 		assert(actor!=null,room)
+		assert(host.has_dialogue_bubble(cases[room]),room)
+		var bubble = host.bubble_ids[cases[room]]
+		var bubble_before: Vector2 = host.dialogue_position(bubble)
 		var before := host.dialogue_position(actor)
 		actor.position += Vector2(12,6)
 		var bound := host.bind_dialogue([catalog.get_entry(cases[room])])
 		assert(bound.size()==1)
 		assert(host.dialogue_position(actor)==before+Vector2(12,6))
+		assert(host.dialogue_position(bubble)==bubble_before+Vector2(12,6))
 		var previous := actor.position
 		actor.position -= Vector2(12,6)
 		assert(actor.position!=previous)
@@ -46,6 +50,11 @@ func _test() -> void:
 	host.select("pudong_terminal")
 	assert(host.crowd_nodes("terminal").size()==8)
 	assert(host.dialogue_node("boss.S08")!=null)
+	var object = host.nearby_object_bubble("S02",Vector2(62,219))
+	assert(object!=null and object.vocabulary_word=="椅子")
+	object.position.x += 100
+	assert(host.nearby_object_bubble("S02",Vector2(62,219))==null)
+	assert(host.nearby_object_bubble("S02",Vector2(162,219))==object)
 	host.free()
 	print("NPC catalogue, native placement and learning progress smoke test passed")
 	quit()

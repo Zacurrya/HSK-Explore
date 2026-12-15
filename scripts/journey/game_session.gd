@@ -457,6 +457,14 @@ func _hud() -> void:
 		art.marker_y = 177
 	if current.source=="S08" and maglev_phase==MaglevPhase.DOORS:
 		art.marker = -1
+	# The counter/guide interaction follows the scene actor, not its old fixed coordinates.
+	if current.source=="S04" or (current.source=="S07" and current.get("at_guide",false)) or current.source=="S06":
+		var story_bubble = art.locations.story_bubble(art.room)
+		if story_bubble != null:
+			var at: Vector2 = art.locations.dialogue_position(story_bubble)+story_bubble.interaction_offset
+			current.x = at.x
+			current.y = at.y
+			art.marker = at.x
 	checkpoint.prepare(self)
 	var objective := Label.new()
 	objective.name = "Objective"

@@ -405,6 +405,8 @@ func sync_interaction_bubbles(art) -> void:
 		var id: String = bubble.dialogue_id
 		if not String(bubble.vocabulary_word).is_empty():
 			bubble.set_prompt(art.show_prompts and bubble.applies_to(art.room) and art.discovery!=Vector2.ZERO and dialogue_position(bubble).is_equal_approx(art.discovery))
+		elif not bubble.story_room.is_empty():
+			bubble.set_prompt(art.show_prompts and art.story_npc and art.marker>0 and bubble.story_room==art.room and art.boss.is_empty() and absf(art.feet.x-dialogue_position(bubble).x)<470,true,"orange")
 		elif id.begins_with("boss."):
 			bubble.set_prompt(art.show_prompts and not art.boss.is_empty() and id=="boss."+String(art.boss.get("source","")),true,"orange")
 		elif nearby.has(id):
@@ -416,3 +418,9 @@ func sync_interaction_bubbles(art) -> void:
 			bubble.set_prompt(art.show_prompts and in_range,entry[1],entry[0])
 		else:
 			bubble.set_prompt(false)
+
+func story_bubble(room: String) -> InteractionBubble:
+	for bubble in interaction_bubbles:
+		if bubble.story_room==room:
+			return bubble
+	return null

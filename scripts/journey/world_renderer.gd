@@ -359,7 +359,8 @@ func _draw() -> void:
 		elif room=="hotel_room" and phone_ringing:
 			point = Vector2(208,115)
 		if story_npc:
-			_bubble(point,"orange",active_encounter<0)
+			if not is_instance_valid(locations) or locations.story_bubble(room)==null:
+				_bubble(point,"orange",active_encounter<0)
 		else:
 			_objective(point)
 	elif room=="maglev_platform" and marker == -1:

@@ -38,12 +38,12 @@ func _near() -> bool:
 	if game.art.cleared:
 		return game.art.feet.distance_to(Vector2(game.current.x,177))<36
 	if game.current.source in ["S05","S06","S06-exit"]:
-		return game.art.feet.distance_to(Vector2(game.current.x,45 if game.current.source=="S06-exit" else 350))<45
+		return game.art.feet.distance_to(Vector2(game.current.x,45 if game.current.source=="S06-exit" else game.current.get("y",350)))<45
 	if game.current.source=="S03":
 		return absf(game.art.feet.x-game.current.x)<30 and absf(game.art.feet.y-game.current.y)<15
 	if game.current.source == "S08" and game.maglev_phase == MaglevPhase.DOORS:
 		return game._near_carriage() != 0
-	var target_y = (194 if game.in_lobby else 196) if game.current.source=="S09-hotel" else 231
+	var target_y = (194 if game.in_lobby else 196) if game.current.source=="S09-hotel" else game.current.get("y",231)
 	return game.art.feet.distance_to(Vector2(game.current.x,target_y)) < (38 if game.current.source=="S09-hotel" else 65)
 
 func _update_interaction() -> void:

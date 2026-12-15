@@ -656,3 +656,9 @@ room_keys = PackedStringArray("hotel_lobby")
 position = Vector2(0, -71)
 kind = "orange"
 dialogue_id = "boss.J-door"
+
+[node name="StoryBubble" parent="Environment/Receptionist" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -62)
+kind = "orange"
+story_room = "hotel_lobby"
+interaction_offset = Vector2(0, 0)

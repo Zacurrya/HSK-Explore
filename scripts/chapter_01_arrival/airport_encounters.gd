@@ -50,7 +50,13 @@ func _name_reply_order() -> void:
 
 func _name_reply_done() -> void:
 	var name: String = game.book.player_name if not game.book.player_name.is_empty() else "traveller"
-	game._note("YOU",String(content.name_reply_result) % name,game._next)
+	game._clear()
+	game._panel(Rect2(110,190,420,147))
+	game._label("YOU",Rect2(120,196,400,18),12,game.MINT)
+	game._ruby("我叫",Rect2(120,217,400,43),19,12,"wǒ jiào")
+	game._label(String(content.name_reply_result) % name,Rect2(120,263,400,20),15)
+	game._label("My name is "+name+".",Rect2(120,283,400,17),12,game.MINT)
+	game._button("Continue",Rect2(263,303,114,26),game._next,true)
 
 func _passport_origin() -> void:
 	passport_prompt_id = game.book.begin_prompt()
