@@ -11,6 +11,8 @@ const FONT := preload("res://assets/art/ui/fonts/noto_sc.otf")
 func _run() -> void:
 	var recipes: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(RECIPE))
 	for recipe in recipes.values():
+		if String(recipe.path).ends_with("/yu_garden_expansion.tscn"):
+			continue # Dedicated generate_yu_garden.gd owns this scene.
 		if FileAccess.file_exists(recipe.path):
 			continue
 		_generate(recipe)
