@@ -48,7 +48,7 @@ func _steer(i: int) -> void:
 	if i>=2:
 		var sentence: Dictionary = game.book.understood(data.choice.back()[2])
 		clue = [sentence.line,sentence.reading]
-	quiz.ask([word],word,"Follow the open water. Call the turn.",clue,_row.bind(_bend.bind(i+1)),true)
+	quiz.ask([word],word,"Type the Mandarin direction: left or right, following the open water.",clue,_row.bind(_bend.bind(i+1)),true)
 	if i>=2:
 		_voice(clue[0])
 
@@ -66,7 +66,7 @@ func _observe(i: int) -> void:
 
 func _identify(i: int) -> void:
 	var line: Dictionary = game.book.understood(data.look.back()[2])
-	quiz.ask([subject],subject,"Name what’s passing on the far bank.",[line.line,line.reading],_row.bind(_observe.bind(i+1)))
+	quiz.ask([subject],subject,"Type only the Mandarin noun for the object passing on the far bank.",[line.line,line.reading],_row.bind(_observe.bind(i+1)))
 	_voice(line.line)
 
 func _count(i: int) -> void:
@@ -79,7 +79,7 @@ func _count(i: int) -> void:
 	var word: String = pool.pick_random()
 	fish = NUMBERS.find(word)+1
 	var line: Dictionary = game.book.understood(data.count.back()[2])
-	quiz.ask([word,"条","鱼"],word,"Give the full count, including counter and animal.",[line.line,line.reading],_row.bind(_count.bind(i+1)))
+	quiz.ask([word,"条","鱼"],word,"Type the number + measure word + fish in Mandarin.",[line.line,line.reading],_row.bind(_count.bind(i+1)))
 	_voice(line.line)
 
 func _row(next: Callable) -> void:
