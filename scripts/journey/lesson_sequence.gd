@@ -1,6 +1,7 @@
 extends RefCounted
 ## Common authored lesson beats; location scripts retain world-specific actions.
 const Cards := preload("res://scripts/ui/lesson_cards.gd")
+const SentenceInput := preload("res://scripts/ui/sentence_input.gd")
 
 static func dispatch(game, beat: Array, next: Callable) -> bool:
 	match beat[0]:
@@ -10,6 +11,7 @@ static func dispatch(game, beat: Array, next: Callable) -> bool:
 		"blank": game._fill_blank(beat[1],beat.slice(2),next)
 		"recall": game._recall(beat[1],beat[2],next)
 		"vocab_recall": game.vocabulary_review.vocab_card(beat[1],beat[2],next)
+		"compose": SentenceInput.compose(game,beat,next)
 		"order":
 			game._bag_response_order(beat[1],beat[2],beat[3],next)
 			if beat.size()>4:
