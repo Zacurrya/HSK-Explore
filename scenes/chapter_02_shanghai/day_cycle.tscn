@@ -1,69 +1,43 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3 uid="uid://byc35xmdrsce1"]
 
-[ext_resource type="Font" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
-[ext_resource type="Texture2D" path="res://assets/art/backgrounds/huangpu_cycleway.png" id="R2"]
+[ext_resource type="Texture2D" uid="uid://ce5epebdc0ox1" path="res://assets/art/backgrounds/huangpu_cycleway.png" id="R2"]
 
-
-
-[node name="DayCycle" type="Node2D"]
+[node name="DayCycle" type="Node2D" unique_id=531265008]
 texture_filter = 1
 metadata/native_chunks = PackedStringArray("airport_floor", "shanghai_cycleway")
 metadata/world_origin_x = 0
 metadata/scroll_x = true
 
-[node name="Environment" type="Node2D" parent="."]
+[node name="Environment" type="Node2D" parent="." unique_id=205210096]
 
-
-[node name="NPCs" type="Node2D" parent="."]
-
-
-[node name="Collisions" type="Node2D" parent="."]
-
-
-[node name="SpawnPoints" type="Node2D" parent="."]
-
-
-[node name="Objectives" type="Node2D" parent="."]
-
-
-[node name="Exits" type="Node2D" parent="."]
-
-
-[node name="Cycleway" type="TextureRect" parent="Environment"]
-offset_left = 0
-offset_top = 0
-offset_right = 640
-offset_bottom = 360
+[node name="Cycleway" type="TextureRect" parent="Environment" unique_id=174407106]
+offset_right = 640.0
+offset_bottom = 360.0
 mouse_filter = 2
 texture = ExtResource("R2")
 expand_mode = 1
 
-[node name="BundSign" type="Node2D" parent="Environment"]
+[node name="BundSign" type="Node2D" parent="Environment" unique_id=574531555]
 position = Vector2(480, 234)
 
-[node name="Background" type="ColorRect" parent="Environment/BundSign"]
-offset_right = 134
-offset_bottom = 19
-mouse_filter = 2
-color = Color(0.094118, 0.141176, 0.239216, 1)
-
-[node name="Highlight" type="ColorRect" parent="Environment/BundSign"]
-offset_right = 134
-offset_bottom = 1
+[node name="Highlight" type="ColorRect" parent="Environment/BundSign" unique_id=1935202183]
+offset_right = 134.0
+offset_bottom = 1.0
 mouse_filter = 2
 color = Color(0.454902, 0.521569, 0.607843, 1)
 
-[node name="Text" type="Label" parent="Environment/BundSign"]
-offset_left = 9
-offset_top = 1
-mouse_filter = 2
-theme_override_fonts/font = ExtResource("R1")
-theme_override_font_sizes/font_size = 10
-theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
-text = "外滩  /  THE BUND  →"
+[node name="NPCs" type="Node2D" parent="." unique_id=1386977663]
 
-[node name="cycle" type="Marker2D" parent="SpawnPoints"]
+[node name="Collisions" type="Node2D" parent="." unique_id=1222207528]
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=1011431850]
+
+[node name="cycle" type="Marker2D" parent="SpawnPoints" unique_id=548181451]
 position = Vector2(72, 270)
 
-[node name="cycle_2" type="Marker2D" parent="Objectives"]
+[node name="Objectives" type="Node2D" parent="." unique_id=777706900]
+
+[node name="cycle_2" type="Marker2D" parent="Objectives" unique_id=2046295807]
 position = Vector2(592, 268)
+
+[node name="Exits" type="Node2D" parent="." unique_id=866166435]

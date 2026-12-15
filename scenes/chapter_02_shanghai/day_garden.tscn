@@ -1,11 +1,10 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene format=3 uid="uid://ch8qxedkweuqp"]
 
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="GardenBubble"]
+[ext_resource type="Texture2D" uid="uid://bxqko6nqkm17w" path="res://assets/art/backgrounds/jiangnan.png" id="R2"]
+[ext_resource type="Texture2D" uid="uid://25u285utkb5c" path="res://assets/art/props/waterfront.png" id="R3"]
 [ext_resource type="PackedScene" path="res://scenes/chapter_02_shanghai/parts/yu_garden_expansion.tscn" id="ShanghaiExpansion"]
-[ext_resource type="Texture2D" path="res://assets/art/characters/pudong_people.png" id="StoryPreviewSheet"]
-[ext_resource type="Font" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
-[ext_resource type="Texture2D" path="res://assets/art/backgrounds/jiangnan.png" id="R2"]
-[ext_resource type="Texture2D" path="res://assets/art/props/waterfront.png" id="R3"]
+[ext_resource type="Texture2D" uid="uid://xtoob0one3u0" path="res://assets/art/characters/pudong_people.png" id="StoryPreviewSheet"]
 
 [sub_resource type="AtlasTexture" id="Atlas1"]
 atlas = ExtResource("R2")
@@ -35,7 +34,7 @@ region = Rect2(512, 0, 128, 32)
 atlas = ExtResource("R3")
 region = Rect2(0, 32, 640, 160)
 
-[node name="DayGarden" type="Node2D"]
+[node name="DayGarden" type="Node2D" unique_id=48865306]
 texture_filter = 1
 metadata/native_chunks = PackedStringArray("airport_floor", "riverside_day_garden", "shanghai_native")
 metadata/world_origin_x = 0
@@ -43,112 +42,84 @@ metadata/scroll_x = true
 metadata/world_width = 1920
 metadata/world_height = 627
 
-[node name="Environment" type="Node2D" parent="."]
+[node name="Environment" type="Node2D" parent="." unique_id=1792871979]
 
-
-[node name="NPCs" type="Node2D" parent="."]
-
-
-[node name="Collisions" type="Node2D" parent="."]
-
-
-[node name="SpawnPoints" type="Node2D" parent="."]
-
-
-[node name="Objectives" type="Node2D" parent="."]
-
-
-[node name="Exits" type="Node2D" parent="."]
-
-
-[node name="Background" type="ColorRect" parent="Environment"]
-offset_left = 0
-offset_top = 0
-offset_right = 640
-offset_bottom = 360
+[node name="Background" type="ColorRect" parent="Environment" unique_id=602164429]
+offset_right = 640.0
+offset_bottom = 360.0
 mouse_filter = 2
 color = Color(0.094118, 0.141176, 0.239216, 1)
 
-[node name="Panorama" type="TextureRect" parent="Environment"]
-offset_left = 0
-offset_top = 0
-offset_right = 640
-offset_bottom = 211
+[node name="Panorama" type="TextureRect" parent="Environment" unique_id=1183971834]
+offset_right = 640.0
+offset_bottom = 211.0
 mouse_filter = 2
 texture = SubResource("Atlas1")
 expand_mode = 1
 
-[node name="Railing" type="TextureRect" parent="Environment"]
-offset_left = 0
-offset_top = 179
-offset_right = 128
-offset_bottom = 211
+[node name="Railing" type="TextureRect" parent="Environment" unique_id=1793972314]
+offset_top = 179.0
+offset_right = 128.0
+offset_bottom = 211.0
 mouse_filter = 2
 texture = SubResource("Atlas2")
 expand_mode = 1
 
-[node name="Railing_2" type="TextureRect" parent="Environment"]
-offset_left = 128
-offset_top = 179
-offset_right = 256
-offset_bottom = 211
+[node name="Railing_2" type="TextureRect" parent="Environment" unique_id=1945911909]
+offset_left = 128.0
+offset_top = 179.0
+offset_right = 256.0
+offset_bottom = 211.0
 mouse_filter = 2
 texture = SubResource("Atlas3")
 expand_mode = 1
 
-[node name="Railing_3" type="TextureRect" parent="Environment"]
-offset_left = 256
-offset_top = 179
-offset_right = 384
-offset_bottom = 211
+[node name="Railing_3" type="TextureRect" parent="Environment" unique_id=282640296]
+offset_left = 256.0
+offset_top = 179.0
+offset_right = 384.0
+offset_bottom = 211.0
 mouse_filter = 2
 texture = SubResource("Atlas4")
 expand_mode = 1
 
-[node name="Railing_4" type="TextureRect" parent="Environment"]
-offset_left = 384
-offset_top = 179
-offset_right = 512
-offset_bottom = 211
+[node name="Railing_4" type="TextureRect" parent="Environment" unique_id=2095717806]
+offset_left = 384.0
+offset_top = 179.0
+offset_right = 512.0
+offset_bottom = 211.0
 mouse_filter = 2
 texture = SubResource("Atlas5")
 expand_mode = 1
 
-[node name="Railing_5" type="TextureRect" parent="Environment"]
-offset_left = 512
-offset_top = 179
-offset_right = 640
-offset_bottom = 211
+[node name="Railing_5" type="TextureRect" parent="Environment" unique_id=1408878576]
+offset_left = 512.0
+offset_top = 179.0
+offset_right = 640.0
+offset_bottom = 211.0
 mouse_filter = 2
 texture = SubResource("Atlas6")
 expand_mode = 1
 
-[node name="Walkway" type="TextureRect" parent="Environment"]
-offset_left = 0
-offset_top = 211
-offset_right = 640
-offset_bottom = 371
+[node name="Walkway" type="TextureRect" parent="Environment" unique_id=519318017]
+offset_top = 211.0
+offset_right = 640.0
+offset_bottom = 371.0
 mouse_filter = 2
 texture = SubResource("Atlas7")
 expand_mode = 1
 
-[node name="pond" type="Marker2D" parent="SpawnPoints"]
-position = Vector2(40, 267)
+[node name="Expansion" parent="Environment" unique_id=1523887949 instance=ExtResource("ShanghaiExpansion")]
+position = Vector2(-56, 16)
 
-[node name="pond_2" type="Marker2D" parent="Objectives"]
-position = Vector2(534, 234)
+[node name="NPCs" type="Node2D" parent="." unique_id=2103395856]
 
-[node name="koi" type="Marker2D" parent="Objectives"]
-position = Vector2(534, 234)
-
-[node name="leave_garden" type="Marker2D" parent="Objectives"]
-position = Vector2(1880, 290)
-
-[node name="MrWu" type="Node2D" parent="NPCs"]
+[node name="MrWu" type="Node2D" parent="NPCs" unique_id=218093291]
 position = Vector2(534, 234)
 metadata/dialogue_id = "shanghai.story.mr_wu"
 metadata/skin_index = 6
-[node name="Sprite" type="Sprite2D" parent="NPCs/MrWu"]
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/MrWu" unique_id=1599346587]
 texture_filter = 1
 position = Vector2(0, -30)
 scale = Vector2(0.3125, 0.3125)
@@ -156,16 +127,36 @@ texture = ExtResource("StoryPreviewSheet")
 region_enabled = true
 region_rect = Rect2(128, 384, 128, 192)
 
-[node name="Expansion" parent="Environment" instance=ExtResource("ShanghaiExpansion")]
-
-[node name="Bubble_pond" parent="NPCs/MrWu" instance=ExtResource("GardenBubble")]
+[node name="Bubble_pond" parent="NPCs/MrWu" unique_id=1685142462 instance=ExtResource("GardenBubble")]
 position = Vector2(0, -62)
 kind = "orange"
 story_stage = "pond"
 interaction_offset = Vector2(0, 72)
+room_keys = PackedStringArray()
 
-[node name="Bubble_koi" parent="NPCs/MrWu" instance=ExtResource("GardenBubble")]
+[node name="Bubble_koi" parent="NPCs/MrWu" unique_id=1966929458 instance=ExtResource("GardenBubble")]
 position = Vector2(0, -62)
 kind = "orange"
 story_stage = "koi"
 interaction_offset = Vector2(0, 72)
+room_keys = PackedStringArray()
+
+[node name="Collisions" type="Node2D" parent="." unique_id=1424524919]
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=801034501]
+
+[node name="pond" type="Marker2D" parent="SpawnPoints" unique_id=652425481]
+position = Vector2(40, 267)
+
+[node name="Objectives" type="Node2D" parent="." unique_id=1274147889]
+
+[node name="pond_2" type="Marker2D" parent="Objectives" unique_id=1106024622]
+position = Vector2(534, 234)
+
+[node name="koi" type="Marker2D" parent="Objectives" unique_id=2060995507]
+position = Vector2(534, 234)
+
+[node name="leave_garden" type="Marker2D" parent="Objectives" unique_id=291349890]
+position = Vector2(1880, 290)
+
+[node name="Exits" type="Node2D" parent="." unique_id=1544187559]

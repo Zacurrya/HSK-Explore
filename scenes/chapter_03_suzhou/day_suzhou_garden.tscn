@@ -1,8 +1,8 @@
-[gd_scene load_steps=28 format=3]
+[gd_scene format=3 uid="uid://cxt1sh5xq8rsw"]
 
-[ext_resource type="Font" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
-[ext_resource type="Texture2D" path="res://assets/art/props/suzhou_old_town.png" id="R2"]
-[ext_resource type="Texture2D" path="res://assets/art/props/pingjiang.png" id="R3"]
+[ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
+[ext_resource type="Texture2D" uid="uid://cwlhnpe2tqma2" path="res://assets/art/props/suzhou_old_town.png" id="R2"]
+[ext_resource type="Texture2D" uid="uid://dmkecyqe4jye7" path="res://assets/art/props/pingjiang.png" id="R3"]
 
 [sub_resource type="AtlasTexture" id="Atlas1"]
 atlas = ExtResource("R2")
@@ -100,295 +100,281 @@ region = Rect2(320, 160, 64, 64)
 atlas = ExtResource("R2")
 region = Rect2(320, 160, 64, 64)
 
-[node name="DaySuzhouGarden" type="Node2D"]
+[node name="DaySuzhouGarden" type="Node2D" unique_id=69902087]
 texture_filter = 1
 metadata/native_chunks = PackedStringArray("airport_floor", "day_suzhou_garden")
 metadata/world_origin_x = 0
 metadata/scroll_x = true
 
-[node name="Environment" type="Node2D" parent="."]
+[node name="Environment" type="Node2D" parent="." unique_id=1369503296]
 
-
-[node name="NPCs" type="Node2D" parent="."]
-
-
-[node name="Collisions" type="Node2D" parent="."]
-
-
-[node name="SpawnPoints" type="Node2D" parent="."]
-
-
-[node name="Objectives" type="Node2D" parent="."]
-
-
-[node name="Exits" type="Node2D" parent="."]
-
-
-[node name="Background" type="ColorRect" parent="Environment"]
-offset_left = 0
-offset_top = 0
-offset_right = 640
-offset_bottom = 360
+[node name="Background" type="ColorRect" parent="Environment" unique_id=177658256]
+offset_right = 640.0
+offset_bottom = 360.0
 mouse_filter = 2
 color = Color(0.184314, 0.172549, 0.270588, 1)
 
-[node name="GardenWall" type="TextureRect" parent="Environment"]
-offset_left = 0
-offset_top = 24
-offset_right = 160
-offset_bottom = 184
+[node name="GardenWall" type="TextureRect" parent="Environment" unique_id=1477900191]
+offset_top = 24.0
+offset_right = 160.0
+offset_bottom = 184.0
 mouse_filter = 2
 texture = SubResource("Atlas1")
 expand_mode = 1
 
-[node name="GardenWall_2" type="TextureRect" parent="Environment"]
-offset_left = 160
-offset_top = 24
-offset_right = 320
-offset_bottom = 184
+[node name="GardenWall_2" type="TextureRect" parent="Environment" unique_id=1389729596]
+offset_left = 160.0
+offset_top = 24.0
+offset_right = 320.0
+offset_bottom = 184.0
 mouse_filter = 2
 texture = SubResource("Atlas2")
 expand_mode = 1
 
-[node name="GardenWall_3" type="TextureRect" parent="Environment"]
-offset_left = 320
-offset_top = 24
-offset_right = 480
-offset_bottom = 184
+[node name="GardenWall_3" type="TextureRect" parent="Environment" unique_id=1163299831]
+offset_left = 320.0
+offset_top = 24.0
+offset_right = 480.0
+offset_bottom = 184.0
 mouse_filter = 2
 texture = SubResource("Atlas3")
 expand_mode = 1
 
-[node name="GardenWall_4" type="TextureRect" parent="Environment"]
-offset_left = 480
-offset_top = 24
-offset_right = 640
-offset_bottom = 184
+[node name="GardenWall_4" type="TextureRect" parent="Environment" unique_id=1069039240]
+offset_left = 480.0
+offset_top = 24.0
+offset_right = 640.0
+offset_bottom = 184.0
 mouse_filter = 2
 texture = SubResource("Atlas4")
 expand_mode = 1
 
-[node name="Path" type="TextureRect" parent="Environment"]
-offset_left = 0
-offset_top = 184
-offset_right = 128
-offset_bottom = 248
+[node name="Path" type="TextureRect" parent="Environment" unique_id=1492747416]
+offset_top = 184.0
+offset_right = 128.0
+offset_bottom = 248.0
 mouse_filter = 2
 texture = SubResource("Atlas5")
 expand_mode = 1
 
-[node name="Path_2" type="TextureRect" parent="Environment"]
-offset_left = 0
-offset_top = 248
-offset_right = 128
-offset_bottom = 312
+[node name="Path_2" type="TextureRect" parent="Environment" unique_id=947567884]
+offset_top = 248.0
+offset_right = 128.0
+offset_bottom = 312.0
 mouse_filter = 2
 texture = SubResource("Atlas6")
 expand_mode = 1
 
-[node name="Path_3" type="TextureRect" parent="Environment"]
-offset_left = 0
-offset_top = 312
-offset_right = 128
-offset_bottom = 376
+[node name="Path_3" type="TextureRect" parent="Environment" unique_id=1776474718]
+offset_top = 312.0
+offset_right = 128.0
+offset_bottom = 376.0
 mouse_filter = 2
 texture = SubResource("Atlas7")
 expand_mode = 1
 
-[node name="Path_4" type="TextureRect" parent="Environment"]
-offset_left = 128
-offset_top = 184
-offset_right = 256
-offset_bottom = 248
+[node name="Path_4" type="TextureRect" parent="Environment" unique_id=730584645]
+offset_left = 128.0
+offset_top = 184.0
+offset_right = 256.0
+offset_bottom = 248.0
 mouse_filter = 2
 texture = SubResource("Atlas8")
 expand_mode = 1
 
-[node name="Path_5" type="TextureRect" parent="Environment"]
-offset_left = 128
-offset_top = 248
-offset_right = 256
-offset_bottom = 312
+[node name="Path_5" type="TextureRect" parent="Environment" unique_id=1885771477]
+offset_left = 128.0
+offset_top = 248.0
+offset_right = 256.0
+offset_bottom = 312.0
 mouse_filter = 2
 texture = SubResource("Atlas9")
 expand_mode = 1
 
-[node name="Path_6" type="TextureRect" parent="Environment"]
-offset_left = 128
-offset_top = 312
-offset_right = 256
-offset_bottom = 376
+[node name="Path_6" type="TextureRect" parent="Environment" unique_id=1133581711]
+offset_left = 128.0
+offset_top = 312.0
+offset_right = 256.0
+offset_bottom = 376.0
 mouse_filter = 2
 texture = SubResource("Atlas10")
 expand_mode = 1
 
-[node name="Path_7" type="TextureRect" parent="Environment"]
-offset_left = 256
-offset_top = 184
-offset_right = 384
-offset_bottom = 248
+[node name="Path_7" type="TextureRect" parent="Environment" unique_id=397906934]
+offset_left = 256.0
+offset_top = 184.0
+offset_right = 384.0
+offset_bottom = 248.0
 mouse_filter = 2
 texture = SubResource("Atlas11")
 expand_mode = 1
 
-[node name="Path_8" type="TextureRect" parent="Environment"]
-offset_left = 256
-offset_top = 248
-offset_right = 384
-offset_bottom = 312
+[node name="Path_8" type="TextureRect" parent="Environment" unique_id=399415622]
+offset_left = 256.0
+offset_top = 248.0
+offset_right = 384.0
+offset_bottom = 312.0
 mouse_filter = 2
 texture = SubResource("Atlas12")
 expand_mode = 1
 
-[node name="Path_9" type="TextureRect" parent="Environment"]
-offset_left = 256
-offset_top = 312
-offset_right = 384
-offset_bottom = 376
+[node name="Path_9" type="TextureRect" parent="Environment" unique_id=2094918923]
+offset_left = 256.0
+offset_top = 312.0
+offset_right = 384.0
+offset_bottom = 376.0
 mouse_filter = 2
 texture = SubResource("Atlas13")
 expand_mode = 1
 
-[node name="Path_10" type="TextureRect" parent="Environment"]
-offset_left = 384
-offset_top = 184
-offset_right = 512
-offset_bottom = 248
+[node name="Path_10" type="TextureRect" parent="Environment" unique_id=871508391]
+offset_left = 384.0
+offset_top = 184.0
+offset_right = 512.0
+offset_bottom = 248.0
 mouse_filter = 2
 texture = SubResource("Atlas14")
 expand_mode = 1
 
-[node name="Path_11" type="TextureRect" parent="Environment"]
-offset_left = 384
-offset_top = 248
-offset_right = 512
-offset_bottom = 312
+[node name="Path_11" type="TextureRect" parent="Environment" unique_id=292640237]
+offset_left = 384.0
+offset_top = 248.0
+offset_right = 512.0
+offset_bottom = 312.0
 mouse_filter = 2
 texture = SubResource("Atlas15")
 expand_mode = 1
 
-[node name="Path_12" type="TextureRect" parent="Environment"]
-offset_left = 384
-offset_top = 312
-offset_right = 512
-offset_bottom = 376
+[node name="Path_12" type="TextureRect" parent="Environment" unique_id=1595882974]
+offset_left = 384.0
+offset_top = 312.0
+offset_right = 512.0
+offset_bottom = 376.0
 mouse_filter = 2
 texture = SubResource("Atlas16")
 expand_mode = 1
 
-[node name="Path_13" type="TextureRect" parent="Environment"]
-offset_left = 512
-offset_top = 184
-offset_right = 640
-offset_bottom = 248
+[node name="Path_13" type="TextureRect" parent="Environment" unique_id=1273171410]
+offset_left = 512.0
+offset_top = 184.0
+offset_right = 640.0
+offset_bottom = 248.0
 mouse_filter = 2
 texture = SubResource("Atlas17")
 expand_mode = 1
 
-[node name="Path_14" type="TextureRect" parent="Environment"]
-offset_left = 512
-offset_top = 248
-offset_right = 640
-offset_bottom = 312
+[node name="Path_14" type="TextureRect" parent="Environment" unique_id=1685167354]
+offset_left = 512.0
+offset_top = 248.0
+offset_right = 640.0
+offset_bottom = 312.0
 mouse_filter = 2
 texture = SubResource("Atlas18")
 expand_mode = 1
 
-[node name="Path_15" type="TextureRect" parent="Environment"]
-offset_left = 512
-offset_top = 312
-offset_right = 640
-offset_bottom = 376
+[node name="Path_15" type="TextureRect" parent="Environment" unique_id=153412502]
+offset_left = 512.0
+offset_top = 312.0
+offset_right = 640.0
+offset_bottom = 376.0
 mouse_filter = 2
 texture = SubResource("Atlas19")
 expand_mode = 1
 
-[node name="GardenGate" type="TextureRect" parent="Environment"]
-offset_left = 240
-offset_top = 29
-offset_right = 400
-offset_bottom = 189
+[node name="GardenGate" type="TextureRect" parent="Environment" unique_id=622089301]
+offset_left = 240.0
+offset_top = 29.0
+offset_right = 400.0
+offset_bottom = 189.0
 mouse_filter = 2
 texture = SubResource("Atlas20")
 expand_mode = 1
 
-[node name="Willow" type="TextureRect" parent="Environment"]
-offset_left = 3
-offset_top = 27
-offset_right = 131
-offset_bottom = 187
+[node name="Willow" type="TextureRect" parent="Environment" unique_id=650061882]
+offset_top = 64.0
+offset_right = 128.0
+offset_bottom = 224.0
 mouse_filter = 2
 texture = SubResource("Atlas21")
 expand_mode = 1
 
-[node name="Willow_2" type="TextureRect" parent="Environment"]
-offset_left = 509
-offset_top = 27
-offset_right = 637
-offset_bottom = 187
+[node name="Willow_2" type="TextureRect" parent="Environment" unique_id=2141808980]
+offset_left = 506.0
+offset_top = 64.0
+offset_right = 634.0
+offset_bottom = 224.0
 mouse_filter = 2
 texture = SubResource("Atlas22")
 expand_mode = 1
 
-[node name="Planter" type="TextureRect" parent="Environment"]
-offset_left = 63
-offset_top = 161
-offset_right = 127
-offset_bottom = 225
+[node name="Planter" type="TextureRect" parent="Environment" unique_id=2018345686]
+offset_left = 63.0
+offset_top = 161.0
+offset_right = 127.0
+offset_bottom = 225.0
 mouse_filter = 2
 texture = SubResource("Atlas23")
 expand_mode = 1
 
-[node name="Planter_2" type="TextureRect" parent="Environment"]
-offset_left = 482
-offset_top = 161
-offset_right = 546
-offset_bottom = 225
+[node name="Planter_2" type="TextureRect" parent="Environment" unique_id=2136349804]
+offset_left = 482.0
+offset_top = 161.0
+offset_right = 546.0
+offset_bottom = 225.0
 mouse_filter = 2
 texture = SubResource("Atlas24")
 expand_mode = 1
 
-[node name="GardenSign" type="Node2D" parent="Environment"]
+[node name="GardenSign" type="Node2D" parent="Environment" unique_id=914572534]
 position = Vector2(240, 51)
 
-[node name="Background" type="ColorRect" parent="Environment/GardenSign"]
-offset_right = 163
-offset_bottom = 19
+[node name="Background" type="ColorRect" parent="Environment/GardenSign" unique_id=226638517]
+offset_right = 163.0
+offset_bottom = 19.0
 mouse_filter = 2
 color = Color(0.094118, 0.141176, 0.239216, 1)
 
-[node name="Highlight" type="ColorRect" parent="Environment/GardenSign"]
-offset_right = 163
-offset_bottom = 1
+[node name="Highlight" type="ColorRect" parent="Environment/GardenSign" unique_id=850723666]
+offset_right = 163.0
+offset_bottom = 1.0
 mouse_filter = 2
 color = Color(0.454902, 0.521569, 0.607843, 1)
 
-[node name="Text" type="Label" parent="Environment/GardenSign"]
-offset_left = 9
-offset_top = 1
-mouse_filter = 2
+[node name="Text" type="Label" parent="Environment/GardenSign" unique_id=471529955]
+offset_left = 9.0
+offset_top = 1.0
+theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
-theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 text = "拙政园  ·  GARDEN ENTRANCE"
 
-[node name="suzhou_garden" type="Marker2D" parent="SpawnPoints"]
+[node name="NPCs" type="Node2D" parent="." unique_id=1355599165]
+
+[node name="Collisions" type="Node2D" parent="." unique_id=1398595339]
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=1010899429]
+
+[node name="suzhou_garden" type="Marker2D" parent="SpawnPoints" unique_id=99823474]
 position = Vector2(92, 273)
 
-[node name="suzhou_garden_2" type="Marker2D" parent="Objectives"]
-position = Vector2(365, 215)
-
-[node name="suzhou_garden_suzhou_market" type="Marker2D" parent="SpawnPoints"]
+[node name="suzhou_garden_suzhou_market" type="Marker2D" parent="SpawnPoints" unique_id=732914735]
 position = Vector2(537, 271)
 
-[node name="suzhou_garden_suzhou_pond" type="Marker2D" parent="SpawnPoints"]
+[node name="suzhou_garden_suzhou_pond" type="Marker2D" parent="SpawnPoints" unique_id=1122927966]
 position = Vector2(310, 251)
 
-[node name="suzhou_garden_together" type="Marker2D" parent="Exits"]
+[node name="Objectives" type="Node2D" parent="." unique_id=892530679]
+
+[node name="suzhou_garden_2" type="Marker2D" parent="Objectives" unique_id=1864134453]
+position = Vector2(365, 215)
+
+[node name="Exits" type="Node2D" parent="." unique_id=991177936]
+
+[node name="suzhou_garden_together" type="Marker2D" parent="Exits" unique_id=131807859]
 position = Vector2(41, 264)
 
-[node name="suzhou_garden_suzhou_market_2" type="Marker2D" parent="Exits"]
+[node name="suzhou_garden_suzhou_market_2" type="Marker2D" parent="Exits" unique_id=1245259535]
 position = Vector2(594, 266)
 
-[node name="suzhou_garden_suzhou_pond_2" type="Marker2D" parent="Exits"]
+[node name="suzhou_garden_suzhou_pond_2" type="Marker2D" parent="Exits" unique_id=1896594269]
 position = Vector2(315, 210)

@@ -1,11 +1,10 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene format=4 uid="uid://cfvp184vkkai2"]
 
-[ext_resource type="Font" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
-[ext_resource type="TileSet" path="res://assets/tilesets/airport_native.tres" id="R2"]
-[ext_resource type="Texture2D" path="res://assets/art/backgrounds/terminal_bays.png" id="R3"]
-[ext_resource type="Texture2D" path="res://assets/art/props/gate_furniture.png" id="R4"]
-[ext_resource type="Texture2D" path="res://assets/art/props/station_counters.png" id="R5"]
-[ext_resource type="Texture2D" path="res://assets/art/props/airport_coffee.png" id="R6"]
+[ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
+[ext_resource type="TileSet" uid="uid://bi2chag7knvs5" path="res://assets/tilesets/airport_native.tres" id="R2"]
+[ext_resource type="Texture2D" uid="uid://cgcoy4pcliqe" path="res://assets/art/backgrounds/terminal_bays.png" id="R3"]
+[ext_resource type="Texture2D" uid="uid://dqftrk6i1vnev" path="res://assets/art/props/gate_furniture.png" id="R4"]
+[ext_resource type="Texture2D" uid="uid://b083ibckd8vi3" path="res://assets/art/props/station_counters.png" id="R5"]
 
 [sub_resource type="AtlasTexture" id="Atlas1"]
 atlas = ExtResource("R3")
@@ -23,131 +22,156 @@ region = Rect2(512, 48, 256, 144)
 atlas = ExtResource("R4")
 region = Rect2(0, 0, 192, 88)
 
-[node name="LinkWalkSection_1" type="Node2D"]
+[node name="LinkWalkSection_1" type="Node2D" unique_id=1852867752]
 texture_filter = 1
 metadata/native_chunks = PackedStringArray()
 metadata/world_origin_x = 0
 metadata/scroll_x = true
 
-[node name="Environment" type="Node2D" parent="."]
+[node name="Environment" type="Node2D" parent="." unique_id=1826163282]
 
-
-[node name="NPCs" type="Node2D" parent="."]
-
-
-[node name="Collisions" type="Node2D" parent="."]
-
-
-[node name="SpawnPoints" type="Node2D" parent="."]
-
-
-[node name="Objectives" type="Node2D" parent="."]
-
-
-[node name="Exits" type="Node2D" parent="."]
-
-
-[node name="Background" type="ColorRect" parent="Environment"]
-offset_left = 0
-offset_top = 0
-offset_right = 640
-offset_bottom = 360
+[node name="Background" type="ColorRect" parent="Environment" unique_id=388213380]
+offset_right = 640.0
+offset_bottom = 360.0
 mouse_filter = 2
 color = Color(0.094118, 0.141176, 0.239216, 1)
 
-[node name="AirportFloor" type="TileMapLayer" parent="Environment"]
+[node name="AirportFloor" type="TileMapLayer" parent="Environment" unique_id=1556662989]
 texture_filter = 1
 tile_map_data = PackedByteArray("AAAAAAQAAAAIAAAAAAAAAAUAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAgAAAAEAAAAAAAAAAkAAAAMAAAAAAAAAAoAAAAAAAAAAAAAAAsAAAAAAAAAAAABAAQAAAAIAAAAAAABAAUAAAAAAAAAAAABAAYAAAAAAAAAAAABAAcAAAAEAAAAAAABAAgAAAAAAAAAAAABAAkAAAAMAAAAAAABAAoAAAAAAAAAAAABAAsAAAAEAAAAAAACAAQAAAAIAAAAAAACAAUAAAAAAAAAAAACAAYAAAAEAAAAAAACAAcAAAAAAAAAAAACAAgAAAAAAAAAAAACAAkAAAAMAAAAAAACAAoAAAAEAAAAAAACAAsAAAAAAAAAAAADAAQAAAAIAAAAAAADAAUAAAAEAAAAAAADAAYAAAAAAAAAAAADAAcAAAAAAAAAAAADAAgAAAAAAAAAAAADAAkAAAAMAAAAAAADAAoAAAAAAAAAAAADAAsAAAAAAAAAAAAEAAQAAAAIAAAAAAAEAAUAAAAAAAAAAAAEAAYAAAAAAAAAAAAEAAcAAAAAAAAAAAAEAAgAAAAEAAAAAAAEAAkAAAAMAAAAAAAEAAoAAAAAAAAAAAAEAAsAAAAAAAAAAAAFAAQAAAAIAAAAAAAFAAUAAAAAAAAAAAAFAAYAAAAAAAAAAAAFAAcAAAAEAAAAAAAFAAgAAAAAAAAAAAAFAAkAAAAMAAAAAAAFAAoAAAAAAAAAAAAFAAsAAAAEAAAAAAAGAAQAAAAIAAAAAAAGAAUAAAAAAAAAAAAGAAYAAAAEAAAAAAAGAAcAAAAAAAAAAAAGAAgAAAAAAAAAAAAGAAkAAAAMAAAAAAAGAAoAAAAEAAAAAAAGAAsAAAAAAAAAAAAHAAQAAAAIAAAAAAAHAAUAAAAEAAAAAAAHAAYAAAAAAAAAAAAHAAcAAAAAAAAAAAAHAAgAAAAAAAAAAAAHAAkAAAAMAAAAAAAHAAoAAAAAAAAAAAAHAAsAAAAAAAAAAAAIAAQAAAAIAAAAAAAIAAUAAAAAAAAAAAAIAAYAAAAAAAAAAAAIAAcAAAAAAAAAAAAIAAgAAAAEAAAAAAAIAAkAAAAMAAAAAAAIAAoAAAAAAAAAAAAIAAsAAAAAAAAAAAAJAAQAAAAIAAAAAAAJAAUAAAAAAAAAAAAJAAYAAAAAAAAAAAAJAAcAAAAEAAAAAAAJAAgAAAAAAAAAAAAJAAkAAAAMAAAAAAAJAAoAAAAAAAAAAAAJAAsAAAAEAAAAAAAKAAQAAAAIAAAAAAAKAAUAAAAAAAAAAAAKAAYAAAAEAAAAAAAKAAcAAAAAAAAAAAAKAAgAAAAAAAAAAAAKAAkAAAAMAAAAAAAKAAoAAAAEAAAAAAAKAAsAAAAAAAAAAAALAAQAAAAIAAAAAAALAAUAAAAEAAAAAAALAAYAAAAAAAAAAAALAAcAAAAAAAAAAAALAAgAAAAAAAAAAAALAAkAAAAMAAAAAAALAAoAAAAAAAAAAAALAAsAAAAAAAAAAAAMAAQAAAAIAAAAAAAMAAUAAAAAAAAAAAAMAAYAAAAAAAAAAAAMAAcAAAAAAAAAAAAMAAgAAAAEAAAAAAAMAAkAAAAMAAAAAAAMAAoAAAAAAAAAAAAMAAsAAAAAAAAAAAANAAQAAAAIAAAAAAANAAUAAAAAAAAAAAANAAYAAAAAAAAAAAANAAcAAAAEAAAAAAANAAgAAAAAAAAAAAANAAkAAAAMAAAAAAANAAoAAAAAAAAAAAANAAsAAAAEAAAAAAAOAAQAAAAIAAAAAAAOAAUAAAAAAAAAAAAOAAYAAAAEAAAAAAAOAAcAAAAAAAAAAAAOAAgAAAAAAAAAAAAOAAkAAAAMAAAAAAAOAAoAAAAEAAAAAAAOAAsAAAAAAAAAAAAPAAQAAAAIAAAAAAAPAAUAAAAEAAAAAAAPAAYAAAAAAAAAAAAPAAcAAAAAAAAAAAAPAAgAAAAAAAAAAAAPAAkAAAAMAAAAAAAPAAoAAAAAAAAAAAAPAAsAAAAAAAAAAAAQAAQAAAAIAAAAAAAQAAUAAAAAAAAAAAAQAAYAAAAAAAAAAAAQAAcAAAAAAAAAAAAQAAgAAAAEAAAAAAAQAAkAAAAMAAAAAAAQAAoAAAAAAAAAAAAQAAsAAAAAAAAAAAARAAQAAAAIAAAAAAARAAUAAAAAAAAAAAARAAYAAAAAAAAAAAARAAcAAAAEAAAAAAARAAgAAAAAAAAAAAARAAkAAAAMAAAAAAARAAoAAAAAAAAAAAARAAsAAAAEAAAAAAASAAQAAAAIAAAAAAASAAUAAAAAAAAAAAASAAYAAAAEAAAAAAASAAcAAAAAAAAAAAASAAgAAAAAAAAAAAASAAkAAAAMAAAAAAASAAoAAAAEAAAAAAASAAsAAAAAAAAAAAATAAQAAAAIAAAAAAATAAUAAAAEAAAAAAATAAYAAAAAAAAAAAATAAcAAAAAAAAAAAATAAgAAAAAAAAAAAATAAkAAAAMAAAAAAATAAoAAAAAAAAAAAATAAsAAAAAAAAAAAA=")
 tile_set = ExtResource("R2")
-position = Vector2(0, 0)
 
-[node name="TerminalWall" type="TextureRect" parent="Environment"]
-offset_left = 0
-offset_top = 0
-offset_right = 640
-offset_bottom = 160
+[node name="TerminalWall" type="TextureRect" parent="Environment" unique_id=1325126201]
+offset_right = 640.0
+offset_bottom = 160.0
 mouse_filter = 2
 texture = SubResource("Atlas1")
 expand_mode = 1
 
-[node name="AreaSign" type="Node2D" parent="Environment"]
+[node name="AreaSign" type="Node2D" parent="Environment" unique_id=478124025]
 position = Vector2(15, 22)
 
-[node name="Background" type="ColorRect" parent="Environment/AreaSign"]
-offset_right = 74
-offset_bottom = 19
+[node name="Background" type="ColorRect" parent="Environment/AreaSign" unique_id=210327989]
+offset_left = 489.0
+offset_top = 42.0
+offset_right = 569.0
+offset_bottom = 61.0
 mouse_filter = 2
 color = Color(0.094118, 0.141176, 0.239216, 1)
 
-[node name="Highlight" type="ColorRect" parent="Environment/AreaSign"]
-offset_right = 74
-offset_bottom = 1
+[node name="Highlight" type="ColorRect" parent="Environment/AreaSign" unique_id=1884761943]
+offset_right = 74.0
+offset_bottom = 1.0
 mouse_filter = 2
 color = Color(0.454902, 0.521569, 0.607843, 1)
 
-[node name="Text" type="Label" parent="Environment/AreaSign"]
-offset_left = 9
-offset_top = 1
-mouse_filter = 2
+[node name="Text" type="Label" parent="Environment/AreaSign" unique_id=417209536]
+offset_left = 509.0
+offset_top = 43.0
+offset_right = 550.0
+offset_bottom = 58.0
+theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
-theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 text = "茶  /  TEA"
 
-[node name="Immigration" type="Node2D" parent="Environment"]
+[node name="Immigration" type="Node2D" parent="Environment" unique_id=596517202]
 position = Vector2(404, 22)
 
-[node name="Background" type="ColorRect" parent="Environment/Immigration"]
-offset_right = 171
-offset_bottom = 19
+[node name="Background" type="ColorRect" parent="Environment/Immigration" unique_id=439933388]
+offset_left = -252.0
+offset_top = 2.0
+offset_right = -92.0
+offset_bottom = 21.0
 mouse_filter = 2
 color = Color(0.094118, 0.141176, 0.239216, 1)
 
-[node name="Highlight" type="ColorRect" parent="Environment/Immigration"]
-offset_right = 171
-offset_bottom = 1
+[node name="Highlight" type="ColorRect" parent="Environment/Immigration" unique_id=1336500679]
+offset_left = -252.0
+offset_right = -92.0
+offset_bottom = 2.0
 mouse_filter = 2
 color = Color(0.454902, 0.521569, 0.607843, 1)
 
-[node name="Text" type="Label" parent="Environment/Immigration"]
-offset_left = 9
-offset_top = 1
-mouse_filter = 2
+[node name="Text" type="Label" parent="Environment/Immigration" unique_id=358188566]
+offset_left = -236.0
+offset_top = 2.0
+offset_right = -104.0
+offset_bottom = 17.0
+theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
-theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 text = "边防检查  /  IMMIGRATION  →"
 
-[node name="Bench" type="TextureRect" parent="Environment"]
-offset_left = 176
-offset_top = 137
-offset_right = 272
-offset_bottom = 181
+[node name="Bench" type="TextureRect" parent="Environment" unique_id=104243739]
+offset_left = 168.0
+offset_top = 136.0
+offset_right = 264.0
+offset_bottom = 180.0
 mouse_filter = 2
 texture = SubResource("Atlas2")
 expand_mode = 1
 
-[node name="TeaCounter" type="TextureRect" parent="Environment"]
-offset_left = 32
-offset_top = 102
-offset_right = 160
-offset_bottom = 174
+[node name="Bench2" type="TextureRect" parent="Environment" unique_id=1876254082]
+offset_left = 296.0
+offset_top = 136.0
+offset_right = 392.0
+offset_bottom = 180.0
+mouse_filter = 2
+texture = SubResource("Atlas2")
+expand_mode = 1
+
+[node name="TeaCounter" type="TextureRect" parent="Environment" unique_id=1298696587]
+offset_left = 480.0
+offset_top = 88.0
+offset_right = 608.0
+offset_bottom = 160.0
 mouse_filter = 2
 texture = SubResource("Atlas3")
 expand_mode = 1
 
-[node name="CoffeeMachine" type="TextureRect" parent="Environment"]
-offset_left = 368
-offset_top = 92
-mouse_filter = 2
-texture = ExtResource("R6")
-expand_mode = 0
-
-[node name="Bench_2" type="TextureRect" parent="Environment"]
-offset_left = 505
-offset_top = 137
-offset_right = 601
-offset_bottom = 181
+[node name="Bench_2" type="TextureRect" parent="Environment" unique_id=255017303]
+offset_left = 48.0
+offset_top = 136.0
+offset_right = 144.0
+offset_bottom = 180.0
 mouse_filter = 2
 texture = SubResource("Atlas4")
 expand_mode = 1
+
+[node name="Bench3" type="TextureRect" parent="Environment" unique_id=323303960]
+offset_left = 168.0
+offset_top = 184.0
+offset_right = 264.0
+offset_bottom = 228.0
+mouse_filter = 2
+texture = SubResource("Atlas2")
+expand_mode = 1
+
+[node name="Bench4" type="TextureRect" parent="Environment" unique_id=440163872]
+offset_left = 296.0
+offset_top = 184.0
+offset_right = 392.0
+offset_bottom = 228.0
+mouse_filter = 2
+texture = SubResource("Atlas2")
+expand_mode = 1
+
+[node name="Bench_3" type="TextureRect" parent="Environment" unique_id=101879331]
+offset_left = 48.0
+offset_top = 184.0
+offset_right = 144.0
+offset_bottom = 228.0
+mouse_filter = 2
+texture = SubResource("Atlas4")
+expand_mode = 1
+
+[node name="NPCs" type="Node2D" parent="." unique_id=1299204710]
+
+[node name="Collisions" type="Node2D" parent="." unique_id=1590061767]
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=2095859599]
+
+[node name="Objectives" type="Node2D" parent="." unique_id=1010057490]
+
+[node name="Exits" type="Node2D" parent="." unique_id=187622602]

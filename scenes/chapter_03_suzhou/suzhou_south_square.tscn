@@ -2,12 +2,9 @@
 
 [ext_resource type="Texture2D" uid="uid://cp43o3akxbwr5" path="res://assets/art/props/suzhou/station/Modern Station Glass Doors_ Entrance and Exit.png" id="5_b5wcb"]
 [ext_resource type="Texture2D" uid="uid://dbk0n1nq16bt7" path="res://assets/art/props/general/Pixel Art Bench Sprite Sheet.png" id="6_apakk"]
-[ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
-[ext_resource type="Texture2D" uid="uid://dpb7h463psnjq" path="res://assets/art/props/high_speed_rail.png" id="R2"]
 [ext_resource type="Texture2D" uid="uid://dmkecyqe4jye7" path="res://assets/art/props/pingjiang.png" id="R3"]
 [ext_resource type="Texture2D" uid="uid://blok1k1lt2wes" path="res://assets/art/props/suzhou_routes.png" id="R4"]
-
-[ext_resource type="Texture2D" path="res://assets/art/props/hongqiao.png" id="StationFacade"]
+[ext_resource type="Texture2D" uid="uid://cumedm54512k5" path="res://assets/art/props/hongqiao.png" id="StationFacade"]
 
 [sub_resource type="AtlasTexture" id="Atlas1"]
 atlas = ExtResource("StationFacade")
@@ -57,13 +54,13 @@ region = Rect2(0, 0, 128, 64)
 atlas = ExtResource("R4")
 region = Rect2(160, 0, 128, 96)
 
-[sub_resource type="AtlasTexture" id="Atlas13"]
-atlas = ExtResource("StationFacade")
-region = Rect2(0, 0, 128, 128)
-
 [sub_resource type="AtlasTexture" id="Atlas14"]
 atlas = ExtResource("R3")
 region = Rect2(0, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas13"]
+atlas = ExtResource("StationFacade")
+region = Rect2(0, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="Atlas15"]
 atlas = ExtResource("R3")
@@ -73,13 +70,13 @@ region = Rect2(0, 0, 128, 64)
 atlas = ExtResource("R4")
 region = Rect2(160, 0, 128, 96)
 
-[sub_resource type="AtlasTexture" id="Atlas17"]
-atlas = ExtResource("StationFacade")
-region = Rect2(0, 0, 128, 128)
-
 [sub_resource type="AtlasTexture" id="Atlas18"]
 atlas = ExtResource("R3")
 region = Rect2(0, 0, 128, 64)
+
+[sub_resource type="AtlasTexture" id="Atlas17"]
+atlas = ExtResource("StationFacade")
+region = Rect2(0, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="Atlas19"]
 atlas = ExtResource("R3")
@@ -113,16 +110,10 @@ metadata/scroll_x = true
 
 [node name="Environment" type="Node2D" parent="." unique_id=1619537941]
 
-[node name="Background" type="ColorRect" parent="Environment" unique_id=1206906391]
-offset_right = 640.0
-offset_bottom = 360.0
-mouse_filter = 2
-color = Color(0.094118, 0.141176, 0.239216, 1)
-
 [node name="StationWall" type="TextureRect" parent="Environment" unique_id=314482737]
-offset_top = 32.0
+offset_top = 1.0
 offset_right = 128.0
-offset_bottom = 160.0
+offset_bottom = 129.0
 mouse_filter = 2
 texture = SubResource("Atlas1")
 expand_mode = 1
@@ -189,9 +180,17 @@ expand_mode = 1
 
 [node name="StationWall_3" type="TextureRect" parent="Environment" unique_id=1983984112]
 offset_left = 256.0
-offset_top = 32.0
+offset_top = 1.0
 offset_right = 384.0
-offset_bottom = 160.0
+offset_bottom = 129.0
+mouse_filter = 2
+texture = SubResource("Atlas9")
+expand_mode = 1
+
+[node name="StationWall_9" type="TextureRect" parent="Environment" unique_id=1538054947]
+offset_left = 128.0
+offset_right = 256.0
+offset_bottom = 128.0
 mouse_filter = 2
 texture = SubResource("Atlas9")
 expand_mode = 1
@@ -223,15 +222,6 @@ mouse_filter = 2
 texture = SubResource("Atlas12")
 expand_mode = 1
 
-[node name="StationWall_4" type="TextureRect" parent="Environment" unique_id=157057974]
-offset_left = 384.0
-offset_top = 32.0
-offset_right = 512.0
-offset_bottom = 160.0
-mouse_filter = 2
-texture = SubResource("Atlas13")
-expand_mode = 1
-
 [node name="Pavement_7" type="TextureRect" parent="Environment" unique_id=901426274]
 offset_left = 384.0
 offset_top = 160.0
@@ -239,6 +229,15 @@ offset_right = 512.0
 offset_bottom = 224.0
 mouse_filter = 2
 texture = SubResource("Atlas14")
+expand_mode = 1
+
+[node name="StationWall_4" type="TextureRect" parent="Environment" unique_id=157057974]
+offset_left = 384.0
+offset_top = 1.0
+offset_right = 512.0
+offset_bottom = 129.0
+mouse_filter = 2
+texture = SubResource("Atlas13")
 expand_mode = 1
 
 [node name="Pavement_8" type="TextureRect" parent="Environment" unique_id=1175116778]
@@ -259,15 +258,6 @@ mouse_filter = 2
 texture = SubResource("Atlas16")
 expand_mode = 1
 
-[node name="StationWall_5" type="TextureRect" parent="Environment" unique_id=1463358367]
-offset_left = 512.0
-offset_top = 32.0
-offset_right = 640.0
-offset_bottom = 160.0
-mouse_filter = 2
-texture = SubResource("Atlas17")
-expand_mode = 1
-
 [node name="Pavement_9" type="TextureRect" parent="Environment" unique_id=1775308863]
 offset_left = 512.0
 offset_top = 160.0
@@ -275,6 +265,54 @@ offset_right = 640.0
 offset_bottom = 224.0
 mouse_filter = 2
 texture = SubResource("Atlas18")
+expand_mode = 1
+
+[node name="StationWall_5" type="TextureRect" parent="Environment" unique_id=1463358367]
+offset_left = 512.0
+offset_top = 1.0
+offset_right = 640.0
+offset_bottom = 129.0
+mouse_filter = 2
+texture = SubResource("Atlas17")
+expand_mode = 1
+
+[node name="StationWall2" type="TextureRect" parent="Environment" unique_id=1354237503]
+z_index = -1
+offset_top = 36.0
+offset_right = 128.0
+offset_bottom = 164.0
+mouse_filter = 2
+texture = SubResource("Atlas1")
+expand_mode = 1
+
+[node name="StationWall_6" type="TextureRect" parent="Environment" unique_id=266435444]
+z_index = -1
+offset_left = 256.0
+offset_top = 37.0
+offset_right = 384.0
+offset_bottom = 165.0
+mouse_filter = 2
+texture = SubResource("Atlas9")
+expand_mode = 1
+
+[node name="StationWall_7" type="TextureRect" parent="Environment" unique_id=817118476]
+z_index = -1
+offset_left = 384.0
+offset_top = 36.0
+offset_right = 512.0
+offset_bottom = 164.0
+mouse_filter = 2
+texture = SubResource("Atlas13")
+expand_mode = 1
+
+[node name="StationWall_8" type="TextureRect" parent="Environment" unique_id=1697236970]
+z_index = -1
+offset_left = 512.0
+offset_top = 36.0
+offset_right = 640.0
+offset_bottom = 164.0
+mouse_filter = 2
+texture = SubResource("Atlas17")
 expand_mode = 1
 
 [node name="Pavement_10" type="TextureRect" parent="Environment" unique_id=431870073]
@@ -305,9 +343,9 @@ texture = SubResource("Atlas23")
 expand_mode = 1
 
 [node name="Flowerbed_2" type="TextureRect" parent="Environment" unique_id=319112867]
-offset_left = 352.0
+offset_left = 336.0
 offset_top = 112.0
-offset_right = 448.0
+offset_right = 432.0
 offset_bottom = 176.0
 mouse_filter = 2
 texture = SubResource("Atlas24")
@@ -334,77 +372,39 @@ color = Color(0.454902, 0.521569, 0.607843, 1)
 [node name="TaxiSign" type="Node2D" parent="Environment" unique_id=284017142]
 position = Vector2(350, 48)
 
-[node name="Background" type="ColorRect" parent="Environment/TaxiSign" unique_id=1149092716]
-offset_left = 232.0
-offset_top = -36.0
-offset_right = 320.0
-offset_bottom = -17.0
-mouse_filter = 2
-color = Color(0.094118, 0.141176, 0.239216, 1)
-
 [node name="Highlight" type="ColorRect" parent="Environment/TaxiSign" unique_id=691818346]
 offset_right = 143.0
 offset_bottom = 1.0
 mouse_filter = 2
 color = Color(0.454902, 0.521569, 0.607843, 1)
 
-[node name="Text" type="Label" parent="Environment/TaxiSign" unique_id=12080463]
-offset_left = 9.0
-offset_top = 1.0
-offset_right = 134.0
-offset_bottom = 19.0
-theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
-theme_override_fonts/font = ExtResource("R1")
-theme_override_font_sizes/font_size = 10
-text = "TAXI  •  PICKUP POINT"
-
 [node name="TownSign" type="Node2D" parent="Environment" unique_id=1429634103]
 position = Vector2(504, 76)
 
 [node name="Highlight" type="ColorRect" parent="Environment/TownSign" unique_id=544424250]
+offset_top = -31.0
 offset_right = 103.0
-offset_bottom = 1.0
+offset_bottom = -30.0
 mouse_filter = 2
 color = Color(0.454902, 0.521569, 0.607843, 1)
 
-[node name="StationEntrance" type="TextureRect" parent="Environment"]
-offset_left = 124
-offset_top = 32
-offset_right = 308
-offset_bottom = 160
+[node name="StationEntrance" type="TextureRect" parent="Environment" unique_id=869652187]
+offset_left = 124.0
+offset_top = 32.0
+offset_right = 308.0
+offset_bottom = 160.0
 mouse_filter = 2
 texture = SubResource("AtlasTexture_apakk")
 expand_mode = 1
 
-[node name="OutdoorBench" type="TextureRect" parent="Environment"]
-offset_left = 452
-offset_top = 138
-offset_right = 532
-offset_bottom = 178
+[node name="OutdoorBench" type="TextureRect" parent="Environment" unique_id=950472837]
+offset_left = 448.0
+offset_top = 136.0
+offset_right = 528.0
+offset_bottom = 176.0
 mouse_filter = 2
 texture = SubResource("AtlasTexture_o5gfl")
 expand_mode = 1
-
-[node name="EntranceLabel" type="Label" parent="Environment"]
-offset_left = 124
-offset_top = 10
-offset_right = 308
-mouse_filter = 2
-theme_override_fonts/font = ExtResource("R1")
-theme_override_font_sizes/font_size = 12
-theme_override_colors/font_color = Color(1, 0.941176, 0.741176, 1)
-text = "苏州站  •  STATION"
-horizontal_alignment = 1
-
-[node name="TownLabel" type="Label" parent="Environment"]
-offset_left = 504
-offset_top = 78
-offset_right = 607
-mouse_filter = 2
-theme_override_fonts/font = ExtResource("R1")
-theme_override_font_sizes/font_size = 10
-theme_override_colors/font_color = Color(1, 0.941176, 0.741176, 1)
-text = "WALK TO TOWN →"
 
 [node name="NPCs" type="Node2D" parent="." unique_id=1385620261]
 
@@ -415,6 +415,15 @@ text = "WALK TO TOWN →"
 [node name="station_rank" type="Marker2D" parent="SpawnPoints" unique_id=1477540567]
 position = Vector2(216, 229)
 
+[node name="station_rank_suzhou_station" type="Marker2D" parent="SpawnPoints" unique_id=1831771973]
+position = Vector2(216, 229)
+
+[node name="station_rank_south_end" type="Marker2D" parent="SpawnPoints" unique_id=1665667448]
+position = Vector2(550, 237)
+
+[node name="station_rank_together" type="Marker2D" parent="SpawnPoints" unique_id=179720608]
+position = Vector2(550, 237)
+
 [node name="Objectives" type="Node2D" parent="." unique_id=782663571]
 
 [node name="station_rank" type="Marker2D" parent="Objectives" unique_id=581669994]
@@ -424,13 +433,3 @@ position = Vector2(572, 237)
 
 [node name="station_rank_suzhou_station" type="Marker2D" parent="Exits" unique_id=1297335714]
 position = Vector2(216, 218)
-
-[node name="station_rank_suzhou_station" type="Marker2D" parent="SpawnPoints"]
-position = Vector2(216, 229)
-
-[node name="station_rank_south_end" type="Marker2D" parent="SpawnPoints"]
-position = Vector2(550, 237)
-
-[node name="station_rank_together" type="Marker2D" parent="SpawnPoints"]
-position = Vector2(550, 237)
-
