@@ -171,7 +171,7 @@ func _arrival() -> void:
 	g._interact()
 	await create_timer(.85).timeout
 	assert(route.stage=="station_rank")
-	g.art.feet = Vector2(90,218)
+	g.art.feet = Vector2(216,218)
 	g._interact()
 	await create_timer(.85).timeout
 	assert(route.stage=="suzhou_station" and g.art.feet==Vector2(557,263))

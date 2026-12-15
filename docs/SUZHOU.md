@@ -20,7 +20,7 @@ The Shanghai shop uses the familiar counter, packaged food fixtures and chilled 
 
 ## Arrival and luggage
 
-The saved `day_suzhou_station.tscn` is the editable concourse. Its floor is a TileMapLayer using the rail atlas on a 32 px grid; the wall, waiting bench, plant, locker and exit are native scene nodes. The station and South Square are separate transition locations. The station reuses 苏州, 站 and 出口 from Shanghai; the locker remains optional number recall, with no new required vocabulary. Return from South Square spawns beside the exit rather than at the original train arrival position.
+The saved `day_suzhou_station.tscn` is the editable two-floor station. Arrive on the lower train platform, walk up either escalator lane to the upper concourse, and leave through the matching glass doors. Native Walkable rectangles constrain the platform, escalators and concourse. The waiting room and information office are optional doorway transitions; their review prompts only use known words. The floors use TileMapLayers on the 32 px grid. South Square (`suzhou_south_square.tscn`) uses the matching entrance artwork and cropped outdoor bench. The station and South Square are separate transition locations. The station reuses 苏州, 站 and 出口 from Shanghai; the locker remains optional number recall, with no new required vocabulary. Return from South Square spawns beside the exit rather than at the original train arrival position.
 
 The station recipe in `tools/recipes/editor_location_recipes.json` is kept in sync for explicit regeneration of missing scenes.
 

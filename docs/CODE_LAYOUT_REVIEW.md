@@ -6,6 +6,7 @@
 - `chapter_route.gd` and `chapter_world_art.gd` describe the shared cross-chapter route and renderer more accurately than `jiangnan.gd` / `jiangnan_art.gd`.
 - Shanghai taxi dialogue, sentence normalization and answer checks are now in `scripts/chapter_01_arrival/taxi_dialogue.gd`; Journey keeps forwarding methods for existing callers.
 - Suzhou Station is a single continuous 640 × 736 location: lower arrivals platform, two walkable escalator lanes, upper concourse with luggage locker and exit. Waiting room and information office are separate enclosed locations with doorway transitions and optional recall of known words. Native Walkable rectangles define the path, including the inaccessible gaps and platform edge. Existing station fixtures and exit/locker markers remain on the upper floor.
+- South Square had two identical door sprites at the same position and an uncropped bench sheet at the origin. The entrance and bench are now named native texture nodes with explicit atlas regions, and the entry marker follows the actual door. The upper concourse uses the matching outward-facing door.
 - New locations and the station expansion have editor recipes; the generator only creates missing scenes. Existing manual scenes are not regenerated.
 
 ## Remaining migration priorities

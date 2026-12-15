@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=3]
+[gd_scene load_steps=29 format=3]
 
 [ext_resource type="Font" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
 [ext_resource type="Texture2D" path="res://assets/art/props/high_speed_rail.png" id="R2"]
@@ -6,13 +6,15 @@
 [ext_resource type="TileSet" path="res://assets/tilesets/high_speed_rail.tres" id="R4"]
 [ext_resource type="Texture2D" path="res://assets/art/props/hongqiao.png" id="R5"]
 
+[ext_resource type="Texture2D" path="res://assets/art/props/suzhou/station/Modern Station Glass Doors_ Entrance and Exit.png" id="StationDoors"]
+
 [sub_resource type="AtlasTexture" id="Atlas1"]
 atlas = ExtResource("R5")
 region = Rect2(0, 0, 128, 128)
 
 [sub_resource type="AtlasTexture" id="Atlas36"]
-atlas = ExtResource("R2")
-region = Rect2(384, 128, 64, 128)
+atlas = ExtResource("StationDoors")
+region = Rect2(762, 352, 636, 429)
 
 [sub_resource type="AtlasTexture" id="Atlas37"]
 atlas = ExtResource("R3")
@@ -175,10 +177,10 @@ texture = SubResource("Atlas1")
 expand_mode = 1
 
 [node name="Exit" type="TextureRect" parent="Environment"]
-offset_left = 523
-offset_top = 57
-offset_right = 587
-offset_bottom = 185
+offset_left = 493
+offset_top = 101
+offset_right = 621
+offset_bottom = 187
 mouse_filter = 2
 texture = SubResource("Atlas36")
 expand_mode = 1
@@ -202,9 +204,9 @@ texture = SubResource("BenchAtlas")
 expand_mode = 1
 
 [node name="ConcoursePlant" type="TextureRect" parent="Environment"]
-offset_left = 455
+offset_left = 12
 offset_top = 140
-offset_right = 519
+offset_right = 76
 offset_bottom = 204
 mouse_filter = 2
 texture = SubResource("PlantAtlas")
@@ -259,7 +261,7 @@ theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 text = "苏州站  ·  SUZHOU STATION"
 
 [node name="ExitSign" type="Node2D" parent="Environment"]
-position = Vector2(510, 37)
+position = Vector2(510, 75)
 
 [node name="Background" type="ColorRect" parent="Environment/ExitSign"]
 offset_right = 90
@@ -295,7 +297,7 @@ horizontal_alignment = 1
 
 [node name="ExitReading" type="Label" parent="Environment"]
 offset_left = 510
-offset_top = 24
+offset_top = 62
 offset_right = 600
 mouse_filter = 2
 theme_override_fonts/font = ExtResource("R1")
