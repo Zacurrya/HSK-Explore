@@ -1,0 +1,219 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/backgrounds/jiangnan.png" id="E1"]
+[ext_resource type="TileSet" path="res://assets/tilesets/shanghai_waterfront_cells.tres" id="E2"]
+[ext_resource type="Texture2D" path="res://assets/art/props/suzhou_old_town.png" id="E3"]
+[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="E4"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/pudong_people.png" id="E5"]
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="E6"]
+
+[sub_resource type="AtlasTexture" id="S1"]
+atlas = ExtResource("E1")
+region = Rect2(0, 420, 1254, 412)
+
+[sub_resource type="AtlasTexture" id="S2"]
+atlas = ExtResource("E1")
+region = Rect2(0, 420, 1254, 412)
+
+[sub_resource type="AtlasTexture" id="S3"]
+atlas = ExtResource("E3")
+region = Rect2(128, 0, 160, 160)
+
+[sub_resource type="AtlasTexture" id="S4"]
+atlas = ExtResource("E3")
+region = Rect2(288, 0, 160, 160)
+
+[sub_resource type="AtlasTexture" id="S5"]
+atlas = ExtResource("E3")
+region = Rect2(448, 0, 160, 160)
+
+[node name="day_yuyuan_bazaar" type="Node2D"]
+texture_filter = 1
+metadata/world_width = 960
+metadata/world_height = 360
+metadata/scroll_x = true
+metadata/world_origin_x = 0
+metadata/native_chunks = PackedStringArray("airport_floor", "shanghai_native")
+
+[node name="Environment" type="Node2D" parent="."]
+
+[node name="NPCs" type="Node2D" parent="."]
+
+[node name="Collisions" type="Node2D" parent="."]
+
+[node name="Objectives" type="Node2D" parent="."]
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="Exits" type="Node2D" parent="."]
+
+[node name="Base" type="ColorRect" parent="Environment"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 960.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.137255, 0.231373, 0.235294, 1)
+
+[node name="Panorama_0" type="TextureRect" parent="Environment"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 211.0
+mouse_filter = 2
+texture = SubResource("S1")
+expand_mode = 1
+
+[node name="Panorama_640" type="TextureRect" parent="Environment"]
+offset_left = 640.0
+offset_top = 0.0
+offset_right = 960.0
+offset_bottom = 211.0
+mouse_filter = 2
+texture = SubResource("S2")
+expand_mode = 1
+
+[node name="BazaarPaving" type="TileMapLayer" parent="Environment"]
+position = Vector2(0, 211)
+tile_set = ExtResource("E2")
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAEAAAAAAAEAAAAAAAIAAAAAAAIAAAAAAAMAAAAAAAMAAAAAAAQAAAAAAAQAAAAAAAUAAAABAAAAAAABAAEAAAABAAEAAAABAAIAAAABAAIAAAABAAMAAAABAAMAAAABAAQAAAABAAQAAAABAAUAAAACAAAAAAACAAEAAAACAAEAAAACAAIAAAACAAIAAAACAAMAAAACAAMAAAACAAQAAAACAAQAAAACAAUAAAADAAAAAAADAAEAAAADAAEAAAADAAIAAAADAAIAAAADAAMAAAADAAMAAAADAAQAAAADAAQAAAADAAUAAAAEAAAAAAAEAAEAAAAEAAEAAAAEAAIAAAAEAAIAAAAEAAMAAAAEAAMAAAAEAAQAAAAEAAQAAAAEAAUAAAAFAAAAAAAFAAEAAAAFAAEAAAAFAAIAAAAFAAIAAAAFAAMAAAAFAAMAAAAFAAQAAAAFAAQAAAAFAAUAAAAGAAAAAAAGAAEAAAAGAAEAAAAGAAIAAAAGAAIAAAAGAAMAAAAGAAMAAAAGAAQAAAAGAAQAAAAGAAUAAAAHAAAAAAAHAAEAAAAHAAEAAAAHAAIAAAAHAAIAAAAHAAMAAAAHAAMAAAAHAAQAAAAHAAQAAAAHAAUAAAAIAAAAAAAIAAEAAAAIAAEAAAAIAAIAAAAIAAIAAAAIAAMAAAAIAAMAAAAIAAQAAAAIAAQAAAAIAAUAAAAJAAAAAAAJAAEAAAAJAAEAAAAJAAIAAAAJAAIAAAAJAAMAAAAJAAMAAAAJAAQAAAAJAAQAAAAJAAUAAAAKAAAAAAAKAAEAAAAKAAEAAAAKAAIAAAAKAAIAAAAKAAMAAAAKAAMAAAAKAAQAAAAKAAQAAAAKAAUAAAALAAAAAAALAAEAAAALAAEAAAALAAIAAAALAAIAAAALAAMAAAALAAMAAAALAAQAAAALAAQAAAALAAUAAAAMAAAAAAAMAAEAAAAMAAEAAAAMAAIAAAAMAAIAAAAMAAMAAAAMAAMAAAAMAAQAAAAMAAQAAAAMAAUAAAANAAAAAAANAAEAAAANAAEAAAANAAIAAAANAAIAAAANAAMAAAANAAMAAAANAAQAAAANAAQAAAANAAUAAAAOAAAAAAAOAAEAAAAOAAEAAAAOAAIAAAAOAAIAAAAOAAMAAAAOAAMAAAAOAAQAAAAOAAQAAAAOAAUAAAAPAAAAAAAPAAEAAAAPAAEAAAAPAAIAAAAPAAIAAAAPAAMAAAAPAAMAAAAPAAQAAAAPAAQAAAAPAAUAAAAQAAAAAAAQAAEAAAAQAAEAAAAQAAIAAAAQAAIAAAAQAAMAAAAQAAMAAAAQAAQAAAAQAAQAAAAQAAUAAAARAAAAAAARAAEAAAARAAEAAAARAAIAAAARAAIAAAARAAMAAAARAAMAAAARAAQAAAARAAQAAAARAAUAAAASAAAAAAASAAEAAAASAAEAAAASAAIAAAASAAIAAAASAAMAAAASAAMAAAASAAQAAAASAAQAAAASAAUAAAATAAAAAAATAAEAAAATAAEAAAATAAIAAAATAAIAAAATAAMAAAATAAMAAAATAAQAAAATAAQAAAATAAUAAAAUAAAAAAAAAAEAAAAUAAEAAAAAAAIAAAAUAAIAAAAAAAMAAAAUAAMAAAAAAAQAAAAUAAQAAAAAAAUAAAAVAAAAAAABAAEAAAAVAAEAAAABAAIAAAAVAAIAAAABAAMAAAAVAAMAAAABAAQAAAAVAAQAAAABAAUAAAAWAAAAAAACAAEAAAAWAAEAAAACAAIAAAAWAAIAAAACAAMAAAAWAAMAAAACAAQAAAAWAAQAAAACAAUAAAAXAAAAAAADAAEAAAAXAAEAAAADAAIAAAAXAAIAAAADAAMAAAAXAAMAAAADAAQAAAAXAAQAAAADAAUAAAAYAAAAAAAEAAEAAAAYAAEAAAAEAAIAAAAYAAIAAAAEAAMAAAAYAAMAAAAEAAQAAAAYAAQAAAAEAAUAAAAZAAAAAAAFAAEAAAAZAAEAAAAFAAIAAAAZAAIAAAAFAAMAAAAZAAMAAAAFAAQAAAAZAAQAAAAFAAUAAAAaAAAAAAAGAAEAAAAaAAEAAAAGAAIAAAAaAAIAAAAGAAMAAAAaAAMAAAAGAAQAAAAaAAQAAAAGAAUAAAAbAAAAAAAHAAEAAAAbAAEAAAAHAAIAAAAbAAIAAAAHAAMAAAAbAAMAAAAHAAQAAAAbAAQAAAAHAAUAAAAcAAAAAAAIAAEAAAAcAAEAAAAIAAIAAAAcAAIAAAAIAAMAAAAcAAMAAAAIAAQAAAAcAAQAAAAIAAUAAAAdAAAAAAAJAAEAAAAdAAEAAAAJAAIAAAAdAAIAAAAJAAMAAAAdAAMAAAAJAAQAAAAdAAQAAAAJAAUAAAA=")
+
+[node name="Teahouse" type="TextureRect" parent="Environment"]
+offset_left = 130.0
+offset_top = 26.0
+offset_right = 290.0
+offset_bottom = 186.0
+mouse_filter = 2
+texture = SubResource("S3")
+expand_mode = 1
+
+[node name="OldTownFacade" type="TextureRect" parent="Environment"]
+offset_left = 405.0
+offset_top = 30.0
+offset_right = 565.0
+offset_bottom = 190.0
+mouse_filter = 2
+texture = SubResource("S4")
+expand_mode = 1
+
+[node name="Gate" type="TextureRect" parent="Environment"]
+offset_left = 790.0
+offset_top = 36.0
+offset_right = 950.0
+offset_bottom = 196.0
+mouse_filter = 2
+texture = SubResource("S5")
+expand_mode = 1
+
+[node name="BridgeWater" type="ColorRect" parent="Environment"]
+offset_left = 410.0
+offset_top = 175.0
+offset_right = 698.0
+offset_bottom = 211.0
+mouse_filter = 2
+color = Color(0.329412, 0.505882, 0.517647, 1)
+
+[node name="BridgeTurn0" type="ColorRect" parent="Environment"]
+offset_left = 418.0
+offset_top = 180.0
+offset_right = 490.0
+offset_bottom = 192.0
+mouse_filter = 2
+color = Color(0.772549, 0.705882, 0.603922, 1)
+
+[node name="BridgeTurn1" type="ColorRect" parent="Environment"]
+offset_left = 481.0
+offset_top = 191.0
+offset_right = 553.0
+offset_bottom = 203.0
+mouse_filter = 2
+color = Color(0.772549, 0.705882, 0.603922, 1)
+
+[node name="BridgeTurn2" type="ColorRect" parent="Environment"]
+offset_left = 544.0
+offset_top = 180.0
+offset_right = 616.0
+offset_bottom = 192.0
+mouse_filter = 2
+color = Color(0.772549, 0.705882, 0.603922, 1)
+
+[node name="BridgeTurn3" type="ColorRect" parent="Environment"]
+offset_left = 607.0
+offset_top = 191.0
+offset_right = 679.0
+offset_bottom = 203.0
+mouse_filter = 2
+color = Color(0.772549, 0.705882, 0.603922, 1)
+
+[node name="BazaarSign" type="Label" parent="Environment"]
+offset_left = 35.0
+offset_top = 24.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("E4")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.18, 0.22, 1)
+theme_override_constants/outline_size = 3
+text = "豫园 · YUYUAN BAZAAR"
+
+[node name="BridgeSign" type="Label" parent="Environment"]
+offset_left = 480.0
+offset_top = 148.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("E4")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.18, 0.22, 1)
+theme_override_constants/outline_size = 3
+text = "九曲桥 · NINE-TURN BRIDGE"
+
+[node name="GateSign" type="Label" parent="Environment"]
+offset_left = 760.0
+offset_top = 195.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("E4")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.18, 0.22, 1)
+theme_override_constants/outline_size = 3
+text = "入口 · GARDEN ENTRANCE"
+
+[node name="BAZAAR_FIND" type="Node2D" parent="NPCs"]
+position = Vector2(210, 240)
+metadata/dialogue_id = "shanghai.story.bazaar_find"
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/BAZAAR_FIND"]
+position = Vector2(0, -30)
+scale = Vector2(0.3125, 0.3125)
+texture = ExtResource("E5")
+region_enabled = true
+region_rect = Rect2(0, 384, 128, 192)
+
+[node name="InteractionBubble" parent="NPCs/BAZAAR_FIND" instance=ExtResource("E6")]
+position = Vector2(0, -62)
+kind = "orange"
+story_stage = "bazaar_find"
+interaction_offset = Vector2(0, 72)
+
+[node name="BAZAAR_BRIDGE" type="Node2D" parent="NPCs"]
+position = Vector2(650, 240)
+metadata/dialogue_id = "shanghai.story.bazaar_bridge"
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/BAZAAR_BRIDGE"]
+position = Vector2(0, -30)
+scale = Vector2(0.3125, 0.3125)
+texture = ExtResource("E5")
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 192)
+
+[node name="InteractionBubble" parent="NPCs/BAZAAR_BRIDGE" instance=ExtResource("E6")]
+position = Vector2(0, -62)
+kind = "orange"
+story_stage = "bazaar_bridge"
+interaction_offset = Vector2(0, 72)
+
+[node name="bazaar_gate" type="Marker2D" parent="Objectives"]
+position = Vector2(918, 264)
+
+[node name="bazaar_find" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(45, 270)

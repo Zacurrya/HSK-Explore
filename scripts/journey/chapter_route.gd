@@ -70,6 +70,9 @@ func enter(id: String, restoring := false) -> void:
 	a.day.follow = Vector2(477,220)
 	game.current = {"source":"J-"+id,"room":data.room,"objective":data.objective,"x":data.target[0],"y":data.target[1]}
 	var target: Vector2 = a.location_point("Objectives/"+id,Vector2(game.current.x,game.current.y))
+	var stage_bubble = a.locations.story_bubble(a.room,id)
+	if stage_bubble != null and stage_bubble.story_stage==id:
+		target = a.locations.dialogue_position(stage_bubble)+stage_bubble.interaction_offset
 	if a.reader.state in ["machine","ticket"]:
 		target = a.reader.target(a)
 	if a.room=="day_rail":
@@ -143,7 +146,7 @@ func hud() -> void:
 	var a = game.art
 	a.encounters = []
 	a.marker_y = game.current.y
-	a.story_npc = stage in ["bridge","lobby","rail_desk","suzhou_market","suzhou_garden"] or data.has("npc") or tao_intro_pending()
+	a.story_npc = stage in ["bridge","lobby","rail_desk","suzhou_market","suzhou_garden"] or data.has("npc") or tao_intro_pending() or a.locations.story_bubble(a.room,stage)!=null
 	if tao_intro_pending():
 		_track_tao()
 	elif not story_target_available():

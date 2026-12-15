@@ -405,6 +405,8 @@ func sync_interaction_bubbles(art) -> void:
 		var id: String = bubble.dialogue_id
 		if not String(bubble.vocabulary_word).is_empty():
 			bubble.set_prompt(art.show_prompts and bubble.applies_to(art.room) and art.discovery!=Vector2.ZERO and dialogue_position(bubble).is_equal_approx(art.discovery))
+		elif not bubble.story_stage.is_empty():
+			bubble.set_prompt(art.show_prompts and art.story_npc and art.day.stage==bubble.story_stage and art.boss.is_empty() and absf(art.feet.x-dialogue_position(bubble).x)<470,true,"orange")
 		elif not bubble.story_room.is_empty():
 			bubble.set_prompt(art.show_prompts and art.story_npc and art.marker>0 and bubble.story_room==art.room and art.boss.is_empty() and absf(art.feet.x-dialogue_position(bubble).x)<470,true,"orange")
 		elif id.begins_with("boss."):
@@ -419,8 +421,29 @@ func sync_interaction_bubbles(art) -> void:
 		else:
 			bubble.set_prompt(false)
 
-func story_bubble(room: String) -> InteractionBubble:
+func story_bubble(room: String, stage := "") -> InteractionBubble:
 	for bubble in interaction_bubbles:
-		if bubble.story_room==room:
+		if not stage.is_empty() and bubble.story_stage==stage:
+			return bubble
+	for bubble in interaction_bubbles:
+		if bubble.story_stage.is_empty() and bubble.story_room==room:
 			return bubble
 	return null
+
+func authored_world_size() -> Vector2:
+	if not is_instance_valid(current) or not current.has_meta("world_width"):
+		return Vector2.ZERO
+	return Vector2(float(current.get_meta("world_width")),float(current.get_meta("world_height",360)))
+
+func authored_collisions() -> Array[Rect2]:
+	var boxes := region_rects("Collisions")
+	if not is_instance_valid(current):
+		return boxes
+	var part := current.get_node_or_null("Expansion/Collisions")
+	if part != null:
+		for body in part.get_children():
+			var shape := body.get_node_or_null("Shape") as CollisionShape2D
+			if shape != null and shape.shape is RectangleShape2D:
+				var size: Vector2 = (shape.shape as RectangleShape2D).size * shape.global_scale.abs()
+				boxes.append(Rect2(current.to_local(shape.global_position)-size*.5,size))
+	return boxes

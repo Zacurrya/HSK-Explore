@@ -60,6 +60,8 @@ var ticket_lift := 0.0
 var descending := false
 
 func vertical_scroll() -> float:
+	if is_instance_valid(locations) and locations.authored_world_size()!=Vector2.ZERO:
+		return clampf(roundf(feet.y)-230,0,maxf(0,locations.authored_world_size().y-360))
 	if room in day.walks.rooms:
 		return clampf(roundf(feet.y)-208,0,day.walks.rooms[room].size[1]-360)
 	if room=="day_rail":
@@ -85,6 +87,8 @@ func airport() -> bool:
 	return not room.begins_with("day_") and not room.begins_with("S09") and room not in ["maglev_cabin","maglev_link","maglev_platform","hotel_lobby","hotel_room","hotel_corridor","convenience_store"]
 
 func limit() -> float:
+	if is_instance_valid(locations) and locations.authored_world_size()!=Vector2.ZERO:
+		return locations.authored_world_size().x-22
 	if room in day.walks.rooms:
 		return day.walks.rooms[room].size[0]-22
 	if room in hongqiao.WIDTH:
@@ -96,6 +100,8 @@ func limit() -> float:
 	return ROOMS.size()*640-22 if airport() else 618
 
 func scroll() -> float:
+	if is_instance_valid(locations) and locations.authored_world_size()!=Vector2.ZERO:
+		return clampf(roundf(feet.x)-320,0,maxf(0,locations.authored_world_size().x-640))
 	if room in day.walks.rooms:
 		return clampf(roundf(feet.x)-320,0,day.walks.rooms[room].size[0]-640)
 	if room in hongqiao.WIDTH:
@@ -359,7 +365,7 @@ func _draw() -> void:
 		elif room=="hotel_room" and phone_ringing:
 			point = Vector2(208,115)
 		if story_npc:
-			if not is_instance_valid(locations) or locations.story_bubble(room)==null:
+			if not is_instance_valid(locations) or locations.story_bubble(room,day.stage)==null:
 				_bubble(point,"orange",active_encounter<0)
 		else:
 			_objective(point)

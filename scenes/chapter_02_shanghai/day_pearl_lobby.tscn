@@ -1,0 +1,123 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="TileSet" path="res://assets/tilesets/shanghai_waterfront_cells.tres" id="E1"]
+[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="E2"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/pudong_people.png" id="E3"]
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="E4"]
+
+
+
+[node name="day_pearl_lobby" type="Node2D"]
+texture_filter = 1
+metadata/world_width = 640
+metadata/world_height = 360
+metadata/scroll_x = true
+metadata/world_origin_x = 0
+metadata/native_chunks = PackedStringArray("airport_floor", "shanghai_native")
+
+[node name="Environment" type="Node2D" parent="."]
+
+[node name="NPCs" type="Node2D" parent="."]
+
+[node name="Collisions" type="Node2D" parent="."]
+
+[node name="Objectives" type="Node2D" parent="."]
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="Exits" type="Node2D" parent="."]
+
+[node name="LobbyWall" type="ColorRect" parent="Environment"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.831373, 0.819608, 0.741176, 1)
+
+[node name="WindowWall" type="ColorRect" parent="Environment"]
+offset_left = 0.0
+offset_top = 18.0
+offset_right = 640.0
+offset_bottom = 184.0
+mouse_filter = 2
+color = Color(0.450980, 0.600000, 0.658824, 1)
+
+[node name="LobbyFloor" type="TileMapLayer" parent="Environment"]
+position = Vector2(0, 211)
+tile_set = ExtResource("E1")
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAcAAAAAAAEAAAAAAAgAAAAAAAIAAAAAAAkAAAAAAAMAAAAAAAoAAAAAAAQAAAAAAAsAAAABAAAAAAABAAcAAAABAAEAAAABAAgAAAABAAIAAAABAAkAAAABAAMAAAABAAoAAAABAAQAAAABAAsAAAACAAAAAAACAAcAAAACAAEAAAACAAgAAAACAAIAAAACAAkAAAACAAMAAAACAAoAAAACAAQAAAACAAsAAAADAAAAAAADAAcAAAADAAEAAAADAAgAAAADAAIAAAADAAkAAAADAAMAAAADAAoAAAADAAQAAAADAAsAAAAEAAAAAAAEAAcAAAAEAAEAAAAEAAgAAAAEAAIAAAAEAAkAAAAEAAMAAAAEAAoAAAAEAAQAAAAEAAsAAAAFAAAAAAAFAAcAAAAFAAEAAAAFAAgAAAAFAAIAAAAFAAkAAAAFAAMAAAAFAAoAAAAFAAQAAAAFAAsAAAAGAAAAAAAGAAcAAAAGAAEAAAAGAAgAAAAGAAIAAAAGAAkAAAAGAAMAAAAGAAoAAAAGAAQAAAAGAAsAAAAHAAAAAAAHAAcAAAAHAAEAAAAHAAgAAAAHAAIAAAAHAAkAAAAHAAMAAAAHAAoAAAAHAAQAAAAHAAsAAAAIAAAAAAAIAAcAAAAIAAEAAAAIAAgAAAAIAAIAAAAIAAkAAAAIAAMAAAAIAAoAAAAIAAQAAAAIAAsAAAAJAAAAAAAJAAcAAAAJAAEAAAAJAAgAAAAJAAIAAAAJAAkAAAAJAAMAAAAJAAoAAAAJAAQAAAAJAAsAAAAKAAAAAAAKAAcAAAAKAAEAAAAKAAgAAAAKAAIAAAAKAAkAAAAKAAMAAAAKAAoAAAAKAAQAAAAKAAsAAAALAAAAAAALAAcAAAALAAEAAAALAAgAAAALAAIAAAALAAkAAAALAAMAAAALAAoAAAALAAQAAAALAAsAAAAMAAAAAAAMAAcAAAAMAAEAAAAMAAgAAAAMAAIAAAAMAAkAAAAMAAMAAAAMAAoAAAAMAAQAAAAMAAsAAAANAAAAAAANAAcAAAANAAEAAAANAAgAAAANAAIAAAANAAkAAAANAAMAAAANAAoAAAANAAQAAAANAAsAAAAOAAAAAAAOAAcAAAAOAAEAAAAOAAgAAAAOAAIAAAAOAAkAAAAOAAMAAAAOAAoAAAAOAAQAAAAOAAsAAAAPAAAAAAAPAAcAAAAPAAEAAAAPAAgAAAAPAAIAAAAPAAkAAAAPAAMAAAAPAAoAAAAPAAQAAAAPAAsAAAAQAAAAAAAQAAcAAAAQAAEAAAAQAAgAAAAQAAIAAAAQAAkAAAAQAAMAAAAQAAoAAAAQAAQAAAAQAAsAAAARAAAAAAARAAcAAAARAAEAAAARAAgAAAARAAIAAAARAAkAAAARAAMAAAARAAoAAAARAAQAAAARAAsAAAASAAAAAAASAAcAAAASAAEAAAASAAgAAAASAAIAAAASAAkAAAASAAMAAAASAAoAAAASAAQAAAASAAsAAAATAAAAAAATAAcAAAATAAEAAAATAAgAAAATAAIAAAATAAkAAAATAAMAAAATAAoAAAATAAQAAAATAAsAAAA=")
+
+[node name="LiftFrame" type="ColorRect" parent="Environment"]
+offset_left = 450.0
+offset_top = 52.0
+offset_right = 596.0
+offset_bottom = 195.0
+mouse_filter = 2
+color = Color(0.486275, 0.549020, 0.576471, 1)
+
+[node name="LiftDoorLeft" type="ColorRect" parent="Environment"]
+offset_left = 459.0
+offset_top = 61.0
+offset_right = 522.0
+offset_bottom = 187.0
+mouse_filter = 2
+color = Color(0.756863, 0.788235, 0.792157, 1)
+
+[node name="LiftDoorRight" type="ColorRect" parent="Environment"]
+offset_left = 524.0
+offset_top = 61.0
+offset_right = 587.0
+offset_bottom = 187.0
+mouse_filter = 2
+color = Color(0.756863, 0.788235, 0.792157, 1)
+
+[node name="Counter" type="ColorRect" parent="Environment"]
+offset_left = 105.0
+offset_top = 162.0
+offset_right = 280.0
+offset_bottom = 229.0
+mouse_filter = 2
+color = Color(0.505882, 0.490196, 0.462745, 1)
+
+[node name="LobbySign" type="Label" parent="Environment"]
+offset_left = 20.0
+offset_top = 30.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("E2")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.18, 0.22, 1)
+theme_override_constants/outline_size = 3
+text = "东方明珠塔 · ORIENTAL PEARL TOWER"
+
+[node name="LiftSign" type="Label" parent="Environment"]
+offset_left = 480.0
+offset_top = 38.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("E2")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.18, 0.22, 1)
+theme_override_constants/outline_size = 3
+text = "↑ 上     ↓ 下"
+
+[node name="TOWER_TICKET" type="Node2D" parent="NPCs"]
+position = Vector2(460, 245)
+metadata/dialogue_id = "shanghai.story.tower_ticket"
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/TOWER_TICKET"]
+position = Vector2(0, -30)
+scale = Vector2(0.3125, 0.3125)
+texture = ExtResource("E3")
+region_enabled = true
+region_rect = Rect2(0, 576, 128, 192)
+
+[node name="InteractionBubble" parent="NPCs/TOWER_TICKET" instance=ExtResource("E4")]
+position = Vector2(0, -62)
+kind = "orange"
+story_stage = "tower_ticket"
+interaction_offset = Vector2(0, 72)
+
+[node name="tower_ticket" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(55, 265)

@@ -113,7 +113,7 @@
       [
         "say",
         "YOU   ·   MESSAGE",
-        "Made it! I’ll catch an afternoon train. See you tonight!"
+        "Made it! I’ll catch an evening train. See you tonight!"
       ]
     ],
     "beats": [
@@ -378,7 +378,7 @@
         "Which sign leads out of the station?"
       ]
     ],
-    "next": "pond",
+    "next": "bazaar_find",
     "reader": "open"
   },
   "pond": {
@@ -391,9 +391,8 @@
     ],
     "target": [
       534,
-      234
+      244
     ],
-    "stopper": 246,
     "beats": [
       [
         "say",
@@ -472,7 +471,7 @@
     "objective": "Watch the fish by the railing",
     "target": [
       534,
-      234
+      244
     ],
     "beats": [
       [
@@ -524,15 +523,15 @@
         "The fish is swimming."
       ]
     ],
-    "next": "leave_garden"
+    "next": "garden_rockery"
   },
   "leave_garden": {
     "area": "day_garden",
     "room": "YU GARDEN",
     "objective": "Walk out toward the Bund",
     "target": [
-      609,
-      294
+      1880,
+      290
     ],
     "beats": [
       [
@@ -638,10 +637,10 @@
       ],
       [
         "message",
-        "Grandpa and I used to ride that ferry! Let me know when you’re on the train."
+        "Grandpa and I used to ride that ferry! Have you been across to Pudong yet?"
       ]
     ],
-    "next": "return"
+    "next": "bund_time"
   },
   "return": {
     "area": "day_bund",
@@ -1840,6 +1839,34 @@
       [
         "say",
         "TICKET MACHINE",
+        "The next train is to Suzhou. Remember that 去 + place + 的 + 票 describes a ticket by its destination."
+      ],
+      [
+        "line",
+        "TICKET MACHINE",
+        [
+          "去",
+          "苏州",
+          "的",
+          "票"
+        ],
+        "go · Suzhou · linking · ticket",
+        "A ticket to Suzhou."
+      ],
+      [
+        "order",
+        "A ticket to Suzhou.",
+        [
+          "去",
+          "苏州",
+          "的",
+          "票"
+        ],
+        "的"
+      ],
+      [
+        "say",
+        "TICKET MACHINE",
         "Single journey to Hongqiao Railway Station. Keep your ticket for the exit."
       ]
     ],
@@ -1964,6 +1991,873 @@
         "y": 217,
         "to": "suzhou_station"
       }
+    ]
+  },
+  "bazaar_find": {
+    "area": "day_yuyuan_bazaar",
+    "room": "YUYUAN BAZAAR",
+    "objective": "Help the visitor find the garden entrance",
+    "target": [
+      210,
+      250
+    ],
+    "beats": [
+      [
+        "say",
+        "VISITOR",
+        "I’m looking for the entrance. Have you found it?"
+      ],
+      [
+        "words",
+        "找"
+      ],
+      [
+        "line",
+        "VISITOR",
+        [
+          "我",
+          "找",
+          "入口"
+        ],
+        "I · look for · entrance",
+        "I'm looking for the entrance."
+      ],
+      [
+        "order",
+        "I'm looking for the entrance.",
+        [
+          "我",
+          "找",
+          "入口"
+        ],
+        "找"
+      ]
+    ],
+    "next": "bazaar_bridge",
+    "spawn": [
+      45,
+      270
+    ]
+  },
+  "bazaar_bridge": {
+    "area": "day_yuyuan_bazaar",
+    "room": "YUYUAN BAZAAR • NINE-TURN BRIDGE",
+    "objective": "Point out the entrance beside the teahouse",
+    "target": [
+      650,
+      250
+    ],
+    "beats": [
+      [
+        "words",
+        "这边",
+        "那边"
+      ],
+      [
+        "say",
+        "VISITOR",
+        "这 and 那 point to this and that. Add 边 to talk about this side or that side."
+      ],
+      [
+        "line",
+        "VISITOR",
+        [
+          "入口",
+          "在",
+          "这边"
+        ],
+        "entrance · at · this side",
+        "The entrance is over here."
+      ],
+      [
+        "order",
+        "The entrance is over there.",
+        [
+          "入口",
+          "在",
+          "那边"
+        ],
+        "那边"
+      ],
+      [
+        "say",
+        "VISITOR",
+        "Thank you! The ticketed garden is through the gate beyond the public teahouse."
+      ]
+    ],
+    "next": "bazaar_gate"
+  },
+  "bazaar_gate": {
+    "area": "day_yuyuan_bazaar",
+    "room": "YUYUAN BAZAAR",
+    "objective": "Enter the classical garden",
+    "target": [
+      918,
+      264
+    ],
+    "beats": [
+      [
+        "recall",
+        "入口",
+        "Which sign marks the entrance?"
+      ],
+      [
+        "thought",
+        "Beyond the bustling bazaar, the garden is quiet."
+      ]
+    ],
+    "next": "pond"
+  },
+  "garden_rockery": {
+    "area": "day_garden",
+    "room": "YU GARDEN • GRAND ROCKERY",
+    "objective": "Explore the rockery and meet the guide",
+    "target": [
+      1000,
+      252
+    ],
+    "beats": [
+      [
+        "say",
+        "GARDEN GUIDE",
+        "These rocks were arranged to make a miniature mountain."
+      ],
+      [
+        "words",
+        "好看"
+      ],
+      [
+        "line",
+        "GARDEN GUIDE",
+        [
+          "豫园",
+          "很",
+          "好看"
+        ],
+        "Yu Garden · very · nice-looking",
+        "Yu Garden is lovely."
+      ],
+      [
+        "order",
+        "Yu Garden is lovely.",
+        [
+          "豫园",
+          "很",
+          "好看"
+        ],
+        "好看"
+      ],
+      [
+        "say",
+        "GARDEN GUIDE",
+        "You can use 的 to link a place and something associated with it. The garden doesn't have to own the fish."
+      ],
+      [
+        "line",
+        "GARDEN GUIDE",
+        [
+          "豫园",
+          "的",
+          "鱼"
+        ],
+        "Yu Garden · linking · fish",
+        "The fish at Yu Garden."
+      ],
+      [
+        "order",
+        "The fish at Yu Garden.",
+        [
+          "豫园",
+          "的",
+          "鱼"
+        ],
+        "的"
+      ]
+    ],
+    "next": "garden_jade"
+  },
+  "garden_jade": {
+    "area": "day_garden",
+    "room": "YU GARDEN • JADE ROCK",
+    "objective": "Find the Jade Rock and describe the view",
+    "target": [
+      1490,
+      430
+    ],
+    "beats": [
+      [
+        "say",
+        "VISITOR",
+        "I love the shapes in these rocks. The holes and winding paths are part of the garden design."
+      ],
+      [
+        "words",
+        "漂亮"
+      ],
+      [
+        "line",
+        "VISITOR",
+        [
+          "鱼",
+          "很",
+          "漂亮"
+        ],
+        "fish · very · beautiful",
+        "The fish are beautiful."
+      ],
+      [
+        "order",
+        "The fish are beautiful.",
+        [
+          "鱼",
+          "很",
+          "漂亮"
+        ],
+        "漂亮"
+      ],
+      [
+        "say",
+        "VISITOR",
+        "To describe a noun, put the description before 的 and the noun after it. Compare 鱼很漂亮 (the fish are beautiful) with 漂亮的鱼 (beautiful fish)."
+      ],
+      [
+        "line",
+        "VISITOR",
+        [
+          "漂亮",
+          "的",
+          "鱼"
+        ],
+        "beautiful · linking · fish",
+        "Beautiful fish."
+      ],
+      [
+        "order",
+        "Beautiful fish.",
+        [
+          "漂亮",
+          "的",
+          "鱼"
+        ],
+        "的"
+      ]
+    ],
+    "next": "garden_pavilion"
+  },
+  "garden_pavilion": {
+    "area": "day_garden",
+    "room": "YU GARDEN • PAVILION",
+    "objective": "Find the pavilion and describe what you are doing",
+    "target": [
+      1760,
+      250
+    ],
+    "beats": [
+      [
+        "say",
+        "GARDEN VISITOR",
+        "How would you describe the view to your friend?"
+      ],
+      [
+        "recall",
+        "漂亮",
+        "Which word means beautiful?"
+      ],
+      [
+        "order",
+        "I'm watching the fish right now.",
+        [
+          "我",
+          "正在",
+          "看",
+          "鱼"
+        ],
+        "正在"
+      ],
+      [
+        "order",
+        "The fish at Yu Garden.",
+        [
+          "豫园",
+          "的",
+          "鱼"
+        ],
+        "的"
+      ],
+      [
+        "say",
+        "GARDEN VISITOR",
+        "The covered path leads to the exit. Enjoy the Bund!"
+      ]
+    ],
+    "next": "leave_garden"
+  },
+  "bund_time": {
+    "area": "day_bund",
+    "room": "THE BUND • PROMENADE",
+    "objective": "Meet the visitor by the historic waterfront",
+    "target": [
+      980,
+      252
+    ],
+    "beats": [
+      [
+        "say",
+        "VISITOR",
+        "I'm going to Pudong this afternoon. When are you going?"
+      ],
+      [
+        "words",
+        "今天",
+        "下午"
+      ],
+      [
+        "line",
+        "VISITOR",
+        [
+          "今天",
+          "下午"
+        ],
+        "today · afternoon",
+        "This afternoon."
+      ],
+      [
+        "order",
+        "This afternoon.",
+        [
+          "今天",
+          "下午"
+        ],
+        "下午"
+      ],
+      [
+        "say",
+        "VISITOR",
+        "Place the time before the action. It can go before or after the subject."
+      ],
+      [
+        "words",
+        "浦东"
+      ],
+      [
+        "line",
+        "VISITOR",
+        [
+          "我",
+          "今天",
+          "下午",
+          "去",
+          "浦东"
+        ],
+        "I · today · afternoon · go · Pudong",
+        "I'm going to Pudong this afternoon."
+      ],
+      [
+        "order",
+        "I'm going to Pudong this afternoon.",
+        [
+          "我",
+          "今天",
+          "下午",
+          "去",
+          "浦东"
+        ],
+        "下午",
+        [
+          [
+            "今天",
+            "下午",
+            "我",
+            "去",
+            "浦东"
+          ]
+        ]
+      ],
+      [
+        "say",
+        "VISITOR",
+        "The ferry pier is further along the promenade."
+      ]
+    ],
+    "next": "bund_now"
+  },
+  "bund_now": {
+    "area": "day_bund",
+    "room": "THE BUND • RIVER TERRACE",
+    "objective": "Describe what you are doing at the river terrace",
+    "target": [
+      1420,
+      425
+    ],
+    "beats": [
+      [
+        "words",
+        "现在"
+      ],
+      [
+        "say",
+        "VISITOR",
+        "现在 means now. 正在 marks an action in progress; put it before the verb."
+      ],
+      [
+        "line",
+        "VISITOR",
+        [
+          "我",
+          "现在",
+          "在",
+          "外滩"
+        ],
+        "I · now · at · the Bund",
+        "I'm at the Bund now."
+      ],
+      [
+        "order",
+        "I'm at the Bund now.",
+        [
+          "我",
+          "现在",
+          "在",
+          "外滩"
+        ],
+        "现在",
+        [
+          [
+            "现在",
+            "我",
+            "在",
+            "外滩"
+          ]
+        ]
+      ],
+      [
+        "line",
+        "VISITOR",
+        [
+          "我",
+          "现在",
+          "正在",
+          "看",
+          "船"
+        ],
+        "I · now · in progress · watch · boat",
+        "I'm watching a boat now."
+      ],
+      [
+        "order",
+        "I'm watching a boat now.",
+        [
+          "我",
+          "现在",
+          "正在",
+          "看",
+          "船"
+        ],
+        "正在",
+        [
+          [
+            "现在",
+            "我",
+            "正在",
+            "看",
+            "船"
+          ]
+        ]
+      ]
+    ],
+    "next": "ferry_ticket"
+  },
+  "ferry_ticket": {
+    "area": "day_bund",
+    "room": "THE BUND • EAST JINLING ROAD PIER",
+    "objective": "Ask for a ticket across the Huangpu",
+    "target": [
+      1780,
+      252
+    ],
+    "beats": [
+      [
+        "say",
+        "FERRY CLERK",
+        "This ferry goes across the river to Dongchang Road. You can take a pedestrian ticket."
+      ],
+      [
+        "words",
+        "张",
+        "要"
+      ],
+      [
+        "line",
+        "FERRY CLERK",
+        [
+          "一",
+          "张",
+          "票"
+        ],
+        "one · flat-object counter · ticket",
+        "One ticket."
+      ],
+      [
+        "order",
+        "I'd like one ticket.",
+        [
+          "我",
+          "要",
+          "一",
+          "张",
+          "票"
+        ],
+        "张"
+      ],
+      [
+        "say",
+        "FERRY CLERK",
+        "A destination phrase can describe the ticket: 去浦东的票. The whole phrase before 的 tells you which ticket."
+      ],
+      [
+        "line",
+        "FERRY CLERK",
+        [
+          "去",
+          "浦东",
+          "的",
+          "票"
+        ],
+        "go · Pudong · linking · ticket",
+        "A ticket to Pudong."
+      ],
+      [
+        "order",
+        "A ticket to Pudong.",
+        [
+          "去",
+          "浦东",
+          "的",
+          "票"
+        ],
+        "的"
+      ],
+      [
+        "say",
+        "FERRY CLERK",
+        "Here's your ticket. Keep it until you're on the boat."
+      ]
+    ],
+    "next": "ferry_board"
+  },
+  "ferry_board": {
+    "area": "day_bund",
+    "room": "THE BUND • EAST JINLING ROAD PIER",
+    "objective": "Board the pedestrian ferry",
+    "target": [
+      1880,
+      290
+    ],
+    "beats": [
+      [
+        "recall",
+        "船",
+        "What are you boarding?"
+      ]
+    ],
+    "next": "ferry_cross"
+  },
+  "ferry_cross": {
+    "area": "day_huangpu_ferry",
+    "room": "HUANGPU • DONGJIN FERRY",
+    "objective": "Walk to the other side of the ferry deck",
+    "target": [
+      535,
+      265
+    ],
+    "beats": [
+      [
+        "line",
+        "YOU",
+        [
+          "我",
+          "坐",
+          "船",
+          "去",
+          "浦东"
+        ],
+        "I · ride · boat · go · Pudong",
+        "I'm going to Pudong by boat."
+      ],
+      [
+        "order",
+        "I'm going to Pudong by boat.",
+        [
+          "我",
+          "坐",
+          "船",
+          "去",
+          "浦东"
+        ],
+        "坐"
+      ],
+      [
+        "thought",
+        "The historic buildings drift away behind us. Pudong is getting closer."
+      ],
+      [
+        "words",
+        "到"
+      ],
+      [
+        "line",
+        "FERRY STAFF",
+        [
+          "到",
+          "浦东",
+          "了"
+        ],
+        "arrive · Pudong · change particle",
+        "We've arrived in Pudong."
+      ],
+      [
+        "recall",
+        "到",
+        "Which verb means to arrive?"
+      ]
+    ],
+    "next": "lujiazui_arrival",
+    "spawn": [
+      45,
+      265
+    ]
+  },
+  "lujiazui_arrival": {
+    "area": "day_lujiazui",
+    "room": "PUDONG • DONGCHANG ROAD",
+    "objective": "Find the way to Lujiazui",
+    "target": [
+      240,
+      252
+    ],
+    "beats": [
+      [
+        "words",
+        "陆家嘴"
+      ],
+      [
+        "say",
+        "LOCAL",
+        "Follow the waterfront path toward the Pearl Tower."
+      ],
+      [
+        "line",
+        "LOCAL",
+        [
+          "陆家嘴",
+          "在",
+          "那边"
+        ],
+        "Lujiazui · at · that side",
+        "Lujiazui is over there."
+      ],
+      [
+        "order",
+        "Lujiazui is over there.",
+        [
+          "陆家嘴",
+          "在",
+          "那边"
+        ],
+        "那边"
+      ]
+    ],
+    "next": "lujiazui_tower",
+    "spawn": [
+      40,
+      270
+    ]
+  },
+  "lujiazui_tower": {
+    "area": "day_lujiazui",
+    "room": "LUJIAZUI • PEARL TOWER PLAZA",
+    "objective": "Find the Oriental Pearl Tower entrance",
+    "target": [
+      1010,
+      255
+    ],
+    "beats": [
+      [
+        "words",
+        "东方明珠塔"
+      ],
+      [
+        "line",
+        "LOCAL",
+        [
+          "东方明珠塔",
+          "在",
+          "这边"
+        ],
+        "Oriental Pearl Tower · at · this side",
+        "The Oriental Pearl Tower is over here."
+      ],
+      [
+        "order",
+        "The Oriental Pearl Tower is over here.",
+        [
+          "东方明珠塔",
+          "在",
+          "这边"
+        ],
+        "这边"
+      ]
+    ],
+    "next": "tower_ticket"
+  },
+  "tower_ticket": {
+    "area": "day_pearl_lobby",
+    "room": "ORIENTAL PEARL TOWER • LOBBY",
+    "objective": "Ask for a ticket and take the lift",
+    "target": [
+      460,
+      255
+    ],
+    "beats": [
+      [
+        "order",
+        "I'd like one ticket.",
+        [
+          "我",
+          "要",
+          "一",
+          "张",
+          "票"
+        ],
+        "张"
+      ],
+      [
+        "words",
+        "上",
+        "下"
+      ],
+      [
+        "say",
+        "ATTENDANT",
+        "上 means up or above; 下 means down or below. The lift goes up to the observation level."
+      ],
+      [
+        "recall",
+        "上",
+        "Which character means up?"
+      ]
+    ],
+    "next": "tower_view",
+    "spawn": [
+      55,
+      265
+    ]
+  },
+  "tower_view": {
+    "area": "day_pearl_deck",
+    "room": "ORIENTAL PEARL TOWER • OBSERVATION DECK",
+    "objective": "Look out towards the Bund",
+    "target": [
+      350,
+      245
+    ],
+    "beats": [
+      [
+        "thought",
+        "Yesterday I was looking at Shanghai from a plane. Now I can describe what I see."
+      ],
+      [
+        "line",
+        "YOU",
+        [
+          "上海",
+          "很",
+          "漂亮"
+        ],
+        "Shanghai · very · beautiful",
+        "Shanghai is beautiful."
+      ],
+      [
+        "order",
+        "The Bund is over there.",
+        [
+          "外滩",
+          "在",
+          "那边"
+        ],
+        "那边"
+      ],
+      [
+        "message",
+        "You actually crossed the river? Not bad! Don’t miss your train. I’ll see you in Suzhou."
+      ]
+    ],
+    "next": "tower_exit",
+    "spawn": [
+      80,
+      260
+    ]
+  },
+  "tower_exit": {
+    "area": "day_pearl_deck",
+    "room": "ORIENTAL PEARL TOWER • OBSERVATION DECK",
+    "objective": "Return to the lift",
+    "target": [
+      590,
+      270
+    ],
+    "beats": [
+      [
+        "recall",
+        "下",
+        "Which character means down?"
+      ],
+      [
+        "words",
+        "回"
+      ],
+      [
+        "line",
+        "YOU",
+        [
+          "我",
+          "回",
+          "饭店"
+        ],
+        "I · return · hotel",
+        "I'm going back to the hotel."
+      ],
+      [
+        "say",
+        "YOU",
+        "回 means return to a place you've been before. I'm going back towards East Nanjing Road."
+      ]
+    ],
+    "next": "pudong_return"
+  },
+  "pudong_return": {
+    "area": "day_lujiazui",
+    "room": "LUJIAZUI • METRO ENTRANCE",
+    "objective": "Take Line 2 back towards East Nanjing Road",
+    "target": [
+      1180,
+      290
+    ],
+    "beats": [
+      [
+        "recall",
+        "回",
+        "How do you say return?"
+      ],
+      [
+        "thought",
+        "Line 2 takes me back to East Nanjing Road. From there I can transfer to Line 10 for Hongqiao. My ticket covers the metro journey."
+      ]
+    ],
+    "next": "west_hall",
+    "spawn": [
+      1050,
+      280
     ]
   }
 }

@@ -1,0 +1,1537 @@
+{
+  "day_yuyuan_bazaar": {
+    "path": "res://scenes/chapter_02_shanghai/day_yuyuan_bazaar.tscn",
+    "width": 960,
+    "height": 360,
+    "chunk": "shanghai_native",
+    "nodes": [
+      {
+        "kind": "rect",
+        "name": "Base",
+        "x": 0,
+        "y": 0,
+        "w": 960,
+        "h": 360,
+        "color": "#233b3c"
+      },
+      {
+        "kind": "texture",
+        "name": "Panorama_0",
+        "path": "res://assets/art/backgrounds/jiangnan.png",
+        "x": 0,
+        "y": 0,
+        "w": 640,
+        "h": 211,
+        "region": [
+          0,
+          420,
+          1254,
+          412
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "Panorama_640",
+        "path": "res://assets/art/backgrounds/jiangnan.png",
+        "x": 640,
+        "y": 0,
+        "w": 320,
+        "h": 211,
+        "region": [
+          0,
+          420,
+          1254,
+          412
+        ]
+      },
+      {
+        "kind": "tilemap",
+        "name": "BazaarPaving",
+        "x": 0,
+        "y": 211,
+        "cols": 30,
+        "rows": 5,
+        "style": 0
+      },
+      {
+        "kind": "texture",
+        "name": "Teahouse",
+        "path": "res://assets/art/props/suzhou_old_town.png",
+        "x": 130,
+        "y": 26,
+        "w": 160,
+        "h": 160,
+        "region": [
+          128,
+          0,
+          160,
+          160
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "OldTownFacade",
+        "path": "res://assets/art/props/suzhou_old_town.png",
+        "x": 405,
+        "y": 30,
+        "w": 160,
+        "h": 160,
+        "region": [
+          288,
+          0,
+          160,
+          160
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "Gate",
+        "path": "res://assets/art/props/suzhou_old_town.png",
+        "x": 790,
+        "y": 36,
+        "w": 160,
+        "h": 160,
+        "region": [
+          448,
+          0,
+          160,
+          160
+        ]
+      },
+      {
+        "kind": "rect",
+        "name": "BridgeWater",
+        "x": 410,
+        "y": 175,
+        "w": 288,
+        "h": 36,
+        "color": "#548184"
+      },
+      {
+        "kind": "rect",
+        "name": "BridgeTurn0",
+        "x": 418,
+        "y": 180,
+        "w": 72,
+        "h": 12,
+        "color": "#c5b49a"
+      },
+      {
+        "kind": "rect",
+        "name": "BridgeTurn1",
+        "x": 481,
+        "y": 191,
+        "w": 72,
+        "h": 12,
+        "color": "#c5b49a"
+      },
+      {
+        "kind": "rect",
+        "name": "BridgeTurn2",
+        "x": 544,
+        "y": 180,
+        "w": 72,
+        "h": 12,
+        "color": "#c5b49a"
+      },
+      {
+        "kind": "rect",
+        "name": "BridgeTurn3",
+        "x": 607,
+        "y": 191,
+        "w": 72,
+        "h": 12,
+        "color": "#c5b49a"
+      },
+      {
+        "kind": "label",
+        "name": "BazaarSign",
+        "x": 35,
+        "y": 24,
+        "text": "豫园 · YUYUAN BAZAAR"
+      },
+      {
+        "kind": "label",
+        "name": "BridgeSign",
+        "x": 480,
+        "y": 148,
+        "text": "九曲桥 · NINE-TURN BRIDGE"
+      },
+      {
+        "kind": "label",
+        "name": "GateSign",
+        "x": 760,
+        "y": 195,
+        "text": "入口 · GARDEN ENTRANCE"
+      },
+      {
+        "kind": "actor",
+        "name": "BAZAAR_FIND",
+        "stage": "bazaar_find",
+        "x": 210,
+        "y": 240,
+        "row": 2
+      },
+      {
+        "kind": "actor",
+        "name": "BAZAAR_BRIDGE",
+        "stage": "bazaar_bridge",
+        "x": 650,
+        "y": 240,
+        "row": 0
+      },
+      {
+        "kind": "marker",
+        "name": "bazaar_gate",
+        "x": 918,
+        "y": 264,
+        "group": "Objectives"
+      },
+      {
+        "kind": "marker",
+        "name": "bazaar_find",
+        "x": 45,
+        "y": 270,
+        "group": "SpawnPoints"
+      }
+    ]
+  },
+  "yu_garden_expansion": {
+    "path": "res://scenes/chapter_02_shanghai/parts/yu_garden_expansion.tscn",
+    "width": 1920,
+    "height": 627,
+    "part": true,
+    "nodes": [
+      {
+        "kind": "tilemap",
+        "name": "GardenPaving",
+        "x": 0,
+        "y": 211,
+        "cols": 60,
+        "rows": 13,
+        "style": 0
+      },
+      {
+        "kind": "texture",
+        "name": "Panorama_640",
+        "path": "res://assets/art/backgrounds/jiangnan.png",
+        "x": 640,
+        "y": 0,
+        "w": 640,
+        "h": 211,
+        "region": [
+          0,
+          420,
+          1254,
+          412
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "Panorama_1280",
+        "path": "res://assets/art/backgrounds/jiangnan.png",
+        "x": 1280,
+        "y": 0,
+        "w": 640,
+        "h": 211,
+        "region": [
+          0,
+          420,
+          1254,
+          412
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "Rail_640_179",
+        "path": "res://assets/art/props/waterfront.png",
+        "x": 640,
+        "y": 179,
+        "w": 128,
+        "h": 32,
+        "region": [
+          0,
+          0,
+          128,
+          32
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "Rail_768_179",
+        "path": "res://assets/art/props/waterfront.png",
+        "x": 768,
+        "y": 179,
+        "w": 128,
+        "h": 32,
+        "region": [
+          128,
+          0,
+          128,
+          32
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "Rail_896_179",
+        "path": "res://assets/art/props/waterfront.png",
+        "x": 896,
+        "y": 179,
+        "w": 128,
+        "h": 32,
+        "region": [
+          256,
+          0,
+          128,
+          32
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "Rail_1024_179",
+        "path": "res://assets/art/props/waterfront.png",
+        "x": 1024,
+        "y": 179,
+        "w": 128,
+        "h": 32,
+        "region": [
+          384,
+          0,
+          128,
+          32
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "Rail_1152_179",
+        "path": "res://assets/art/props/waterfront.png",
+        "x": 1152,
+        "y": 179,
+        "w": 128,
+        "h": 32,
+        "region": [
+          512,
+          0,
+          128,
+          32
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "Rail_1280_179",
+        "path": "res://assets/art/props/waterfront.png",
+        "x": 1280,
+        "y": 179,
+        "w": 128,
+        "h": 32,
+        "region": [
+          0,
+          0,
+          128,
+          32
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "Rail_1408_179",
+        "path": "res://assets/art/props/waterfront.png",
+        "x": 1408,
+        "y": 179,
+        "w": 128,
+        "h": 32,
+        "region": [
+          128,
+          0,
+          128,
+          32
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "Rail_1536_179",
+        "path": "res://assets/art/props/waterfront.png",
+        "x": 1536,
+        "y": 179,
+        "w": 128,
+        "h": 32,
+        "region": [
+          256,
+          0,
+          128,
+          32
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "Rail_1664_179",
+        "path": "res://assets/art/props/waterfront.png",
+        "x": 1664,
+        "y": 179,
+        "w": 128,
+        "h": 32,
+        "region": [
+          384,
+          0,
+          128,
+          32
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "Rail_1792_179",
+        "path": "res://assets/art/props/waterfront.png",
+        "x": 1792,
+        "y": 179,
+        "w": 128,
+        "h": 32,
+        "region": [
+          512,
+          0,
+          128,
+          32
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "RockeryPavilion",
+        "path": "res://assets/art/props/suzhou_old_town.png",
+        "x": 855,
+        "y": 40,
+        "w": 160,
+        "h": 160,
+        "region": [
+          128,
+          0,
+          160,
+          160
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "MoonGate",
+        "path": "res://assets/art/props/suzhou_old_town.png",
+        "x": 1210,
+        "y": 44,
+        "w": 160,
+        "h": 160,
+        "region": [
+          448,
+          0,
+          160,
+          160
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "EastPavilion",
+        "path": "res://assets/art/props/suzhou_old_town.png",
+        "x": 1610,
+        "y": 30,
+        "w": 160,
+        "h": 160,
+        "region": [
+          288,
+          0,
+          160,
+          160
+        ]
+      },
+      {
+        "kind": "rect",
+        "name": "LowerPond",
+        "x": 745,
+        "y": 342,
+        "w": 405,
+        "h": 151,
+        "color": "#507d7a"
+      },
+      {
+        "kind": "rect",
+        "name": "PondBorderNorth",
+        "x": 737,
+        "y": 334,
+        "w": 421,
+        "h": 8,
+        "color": "#c7b899"
+      },
+      {
+        "kind": "rect",
+        "name": "PondBorderSouth",
+        "x": 737,
+        "y": 493,
+        "w": 421,
+        "h": 8,
+        "color": "#c7b899"
+      },
+      {
+        "kind": "rect",
+        "name": "PondBorderWest",
+        "x": 737,
+        "y": 342,
+        "w": 8,
+        "h": 151,
+        "color": "#c7b899"
+      },
+      {
+        "kind": "rect",
+        "name": "PondBorderEast",
+        "x": 1150,
+        "y": 342,
+        "w": 8,
+        "h": 151,
+        "color": "#c7b899"
+      },
+      {
+        "kind": "collision",
+        "name": "Pond",
+        "x": 947,
+        "y": 417,
+        "w": 422,
+        "h": 168
+      },
+      {
+        "kind": "texture",
+        "name": "Willow",
+        "path": "res://assets/art/props/pingjiang.png",
+        "x": 710,
+        "y": 278,
+        "w": 128,
+        "h": 160,
+        "region": [
+          640,
+          0,
+          128,
+          160
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "WillowEast",
+        "path": "res://assets/art/props/pingjiang.png",
+        "x": 1100,
+        "y": 278,
+        "w": 128,
+        "h": 160,
+        "region": [
+          640,
+          0,
+          128,
+          160
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "CoveredWalk",
+        "path": "res://assets/art/props/suzhou_old_town.png",
+        "x": 1250,
+        "y": 305,
+        "w": 128,
+        "h": 96,
+        "region": [
+          0,
+          64,
+          128,
+          96
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "LowerPavilion",
+        "path": "res://assets/art/props/suzhou_old_town.png",
+        "x": 1600,
+        "y": 355,
+        "w": 160,
+        "h": 160,
+        "region": [
+          128,
+          0,
+          160,
+          160
+        ]
+      },
+      {
+        "kind": "label",
+        "name": "RockerySign",
+        "x": 815,
+        "y": 189,
+        "text": "大假山 · GRAND ROCKERY"
+      },
+      {
+        "kind": "label",
+        "name": "JadeRockSign",
+        "x": 1375,
+        "y": 390,
+        "text": "玉玲珑 · JADE ROCK"
+      },
+      {
+        "kind": "label",
+        "name": "PavilionSign",
+        "x": 1630,
+        "y": 191,
+        "text": "PAVILION"
+      },
+      {
+        "kind": "actor",
+        "name": "GARDEN_ROCKERY",
+        "stage": "garden_rockery",
+        "x": 1000,
+        "y": 242,
+        "row": 3
+      },
+      {
+        "kind": "actor",
+        "name": "GARDEN_JADE",
+        "stage": "garden_jade",
+        "x": 1490,
+        "y": 420,
+        "row": 1
+      },
+      {
+        "kind": "actor",
+        "name": "GARDEN_PAVILION",
+        "stage": "garden_pavilion",
+        "x": 1760,
+        "y": 240,
+        "row": 2
+      },
+      {
+        "kind": "marker",
+        "name": "leave_garden",
+        "x": 1880,
+        "y": 290,
+        "group": "Objectives"
+      },
+      {
+        "kind": "collision",
+        "name": "PavilionBase",
+        "x": 1680,
+        "y": 490,
+        "w": 120,
+        "h": 45
+      },
+      {
+        "kind": "rect",
+        "name": "RockBase",
+        "x": 1330,
+        "y": 410,
+        "w": 93,
+        "h": 55,
+        "color": "#747e72"
+      },
+      {
+        "kind": "rect",
+        "name": "RockMiddle",
+        "x": 1345,
+        "y": 369,
+        "w": 65,
+        "h": 54,
+        "color": "#929b86"
+      },
+      {
+        "kind": "rect",
+        "name": "RockTop",
+        "x": 1362,
+        "y": 344,
+        "w": 36,
+        "h": 32,
+        "color": "#b4b8a0"
+      },
+      {
+        "kind": "rect",
+        "name": "RockHoleA",
+        "x": 1361,
+        "y": 382,
+        "w": 13,
+        "h": 14,
+        "color": "#405b50"
+      },
+      {
+        "kind": "rect",
+        "name": "RockHoleB",
+        "x": 1384,
+        "y": 404,
+        "w": 10,
+        "h": 15,
+        "color": "#405b50"
+      },
+      {
+        "kind": "rect",
+        "name": "RockShadow",
+        "x": 1330,
+        "y": 461,
+        "w": 94,
+        "h": 5,
+        "color": "#4b6153"
+      },
+      {
+        "kind": "rect",
+        "name": "RockeryBase",
+        "x": 855,
+        "y": 260,
+        "w": 100,
+        "h": 48,
+        "color": "#747e72"
+      },
+      {
+        "kind": "rect",
+        "name": "RockeryPeakA",
+        "x": 870,
+        "y": 223,
+        "w": 27,
+        "h": 45,
+        "color": "#9ea28e"
+      },
+      {
+        "kind": "rect",
+        "name": "RockeryPeakB",
+        "x": 907,
+        "y": 239,
+        "w": 40,
+        "h": 40,
+        "color": "#8c9582"
+      },
+      {
+        "kind": "collision",
+        "name": "JadeRockBase",
+        "x": 1376,
+        "y": 456,
+        "w": 94,
+        "h": 24
+      },
+      {
+        "kind": "collision",
+        "name": "RockeryBaseCollision",
+        "x": 905,
+        "y": 294,
+        "w": 100,
+        "h": 25
+      }
+    ]
+  },
+  "bund_promenade_expansion": {
+    "path": "res://scenes/chapter_02_shanghai/parts/bund_promenade_expansion.tscn",
+    "width": 1920,
+    "height": 531,
+    "part": true,
+    "nodes": [
+      {
+        "kind": "tilemap",
+        "name": "BundPaving",
+        "x": 0,
+        "y": 211,
+        "cols": 60,
+        "rows": 10,
+        "style": 1
+      },
+      {
+        "kind": "texture",
+        "name": "Panorama_640",
+        "path": "res://assets/art/backgrounds/jiangnan.png",
+        "x": 640,
+        "y": 0,
+        "w": 640,
+        "h": 211,
+        "region": [
+          0,
+          838,
+          1254,
+          412
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "Panorama_1280",
+        "path": "res://assets/art/backgrounds/jiangnan.png",
+        "x": 1280,
+        "y": 0,
+        "w": 640,
+        "h": 211,
+        "region": [
+          0,
+          838,
+          1254,
+          412
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "Rail_640_179",
+        "path": "res://assets/art/props/waterfront.png",
+        "x": 640,
+        "y": 179,
+        "w": 128,
+        "h": 32,
+        "region": [
+          0,
+          192,
+          128,
+          32
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "Rail_768_179",
+        "path": "res://assets/art/props/waterfront.png",
+        "x": 768,
+        "y": 179,
+        "w": 128,
+        "h": 32,
+        "region": [
+          128,
+          192,
+          128,
+          32
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "Rail_896_179",
+        "path": "res://assets/art/props/waterfront.png",
+        "x": 896,
+        "y": 179,
+        "w": 128,
+        "h": 32,
+        "region": [
+          256,
+          192,
+          128,
+          32
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "Rail_1024_179",
+        "path": "res://assets/art/props/waterfront.png",
+        "x": 1024,
+        "y": 179,
+        "w": 128,
+        "h": 32,
+        "region": [
+          384,
+          192,
+          128,
+          32
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "Rail_1152_179",
+        "path": "res://assets/art/props/waterfront.png",
+        "x": 1152,
+        "y": 179,
+        "w": 128,
+        "h": 32,
+        "region": [
+          512,
+          192,
+          128,
+          32
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "Rail_1280_179",
+        "path": "res://assets/art/props/waterfront.png",
+        "x": 1280,
+        "y": 179,
+        "w": 128,
+        "h": 32,
+        "region": [
+          0,
+          192,
+          128,
+          32
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "Rail_1408_179",
+        "path": "res://assets/art/props/waterfront.png",
+        "x": 1408,
+        "y": 179,
+        "w": 128,
+        "h": 32,
+        "region": [
+          128,
+          192,
+          128,
+          32
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "Rail_1536_179",
+        "path": "res://assets/art/props/waterfront.png",
+        "x": 1536,
+        "y": 179,
+        "w": 128,
+        "h": 32,
+        "region": [
+          256,
+          192,
+          128,
+          32
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "Rail_1664_179",
+        "path": "res://assets/art/props/waterfront.png",
+        "x": 1664,
+        "y": 179,
+        "w": 128,
+        "h": 32,
+        "region": [
+          384,
+          192,
+          128,
+          32
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "Rail_1792_179",
+        "path": "res://assets/art/props/waterfront.png",
+        "x": 1792,
+        "y": 179,
+        "w": 128,
+        "h": 32,
+        "region": [
+          512,
+          192,
+          128,
+          32
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "PromenadeTree",
+        "path": "res://assets/art/props/pingjiang.png",
+        "x": 785,
+        "y": 295,
+        "w": 128,
+        "h": 160,
+        "region": [
+          640,
+          0,
+          128,
+          160
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "PromenadeTreeEast",
+        "path": "res://assets/art/props/pingjiang.png",
+        "x": 1080,
+        "y": 295,
+        "w": 128,
+        "h": 160,
+        "region": [
+          640,
+          0,
+          128,
+          160
+        ]
+      },
+      {
+        "kind": "rect",
+        "name": "TerraceEdge",
+        "x": 640,
+        "y": 350,
+        "w": 1280,
+        "h": 12,
+        "color": "#c5b9a3"
+      },
+      {
+        "kind": "rect",
+        "name": "PierShelterRoof",
+        "x": 1640,
+        "y": 113,
+        "w": 250,
+        "h": 30,
+        "color": "#354e5a"
+      },
+      {
+        "kind": "rect",
+        "name": "PierShelter",
+        "x": 1660,
+        "y": 143,
+        "w": 215,
+        "h": 68,
+        "color": "#c4d0c5"
+      },
+      {
+        "kind": "rect",
+        "name": "PierWindow",
+        "x": 1673,
+        "y": 151,
+        "w": 187,
+        "h": 35,
+        "color": "#638b9d"
+      },
+      {
+        "kind": "rect",
+        "name": "TicketDesk",
+        "x": 1700,
+        "y": 195,
+        "w": 145,
+        "h": 34,
+        "color": "#827a6a"
+      },
+      {
+        "kind": "rect",
+        "name": "DockRamp",
+        "x": 1820,
+        "y": 300,
+        "w": 100,
+        "h": 82,
+        "color": "#b3a08b"
+      },
+      {
+        "kind": "label",
+        "name": "BundSign",
+        "x": 760,
+        "y": 190,
+        "text": "外滩 · THE BUND"
+      },
+      {
+        "kind": "label",
+        "name": "TerraceSign",
+        "x": 1240,
+        "y": 373,
+        "text": "黄浦江 · RIVER TERRACE"
+      },
+      {
+        "kind": "label",
+        "name": "FerrySign",
+        "x": 1640,
+        "y": 86,
+        "text": "东金陵路渡口 · FERRY PIER"
+      },
+      {
+        "kind": "actor",
+        "name": "BUND_TIME",
+        "stage": "bund_time",
+        "x": 980,
+        "y": 242,
+        "row": 0
+      },
+      {
+        "kind": "actor",
+        "name": "BUND_NOW",
+        "stage": "bund_now",
+        "x": 1420,
+        "y": 415,
+        "row": 2
+      },
+      {
+        "kind": "actor",
+        "name": "FERRY_TICKET",
+        "stage": "ferry_ticket",
+        "x": 1780,
+        "y": 242,
+        "row": 3
+      },
+      {
+        "kind": "marker",
+        "name": "ferry_board",
+        "x": 1880,
+        "y": 290,
+        "group": "Objectives"
+      }
+    ]
+  },
+  "day_huangpu_ferry": {
+    "path": "res://scenes/chapter_02_shanghai/day_huangpu_ferry.tscn",
+    "width": 640,
+    "height": 360,
+    "chunk": "shanghai_native",
+    "nodes": [
+      {
+        "kind": "rect",
+        "name": "River",
+        "x": 0,
+        "y": 0,
+        "w": 640,
+        "h": 360,
+        "color": "#547c88"
+      },
+      {
+        "kind": "texture",
+        "name": "Panorama_0",
+        "path": "res://assets/art/backgrounds/jiangnan.png",
+        "x": 0,
+        "y": 0,
+        "w": 640,
+        "h": 211,
+        "region": [
+          0,
+          838,
+          1254,
+          412
+        ]
+      },
+      {
+        "kind": "rect",
+        "name": "Deck",
+        "x": 0,
+        "y": 210,
+        "w": 640,
+        "h": 150,
+        "color": "#a6a59c"
+      },
+      {
+        "kind": "tilemap",
+        "name": "DeckTiles",
+        "x": 0,
+        "y": 211,
+        "cols": 20,
+        "rows": 5,
+        "style": 1
+      },
+      {
+        "kind": "rect",
+        "name": "BoatCabin",
+        "x": 16,
+        "y": 58,
+        "w": 190,
+        "h": 139,
+        "color": "#e0dfcf"
+      },
+      {
+        "kind": "rect",
+        "name": "CabinWindows",
+        "x": 32,
+        "y": 87,
+        "w": 155,
+        "h": 53,
+        "color": "#577985"
+      },
+      {
+        "kind": "rect",
+        "name": "Rail",
+        "x": 0,
+        "y": 197,
+        "w": 640,
+        "h": 12,
+        "color": "#d5d9d1"
+      },
+      {
+        "kind": "label",
+        "name": "FerryName",
+        "x": 26,
+        "y": 40,
+        "text": "东金线 · HUANGPU FERRY"
+      },
+      {
+        "kind": "actor",
+        "name": "FERRY_CROSS",
+        "stage": "ferry_cross",
+        "x": 535,
+        "y": 255,
+        "row": 3
+      },
+      {
+        "kind": "marker",
+        "name": "ferry_cross",
+        "x": 45,
+        "y": 265,
+        "group": "SpawnPoints"
+      }
+    ]
+  },
+  "day_lujiazui": {
+    "path": "res://scenes/chapter_02_shanghai/day_lujiazui.tscn",
+    "width": 1280,
+    "height": 360,
+    "chunk": "shanghai_native",
+    "nodes": [
+      {
+        "kind": "rect",
+        "name": "Base",
+        "x": 0,
+        "y": 0,
+        "w": 1280,
+        "h": 360,
+        "color": "#394d59"
+      },
+      {
+        "kind": "texture",
+        "name": "Panorama_0",
+        "path": "res://assets/art/backgrounds/jiangnan.png",
+        "x": 0,
+        "y": 0,
+        "w": 640,
+        "h": 211,
+        "region": [
+          0,
+          838,
+          1254,
+          412
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "Panorama_640",
+        "path": "res://assets/art/backgrounds/jiangnan.png",
+        "x": 640,
+        "y": 0,
+        "w": 640,
+        "h": 211,
+        "region": [
+          0,
+          838,
+          1254,
+          412
+        ]
+      },
+      {
+        "kind": "tilemap",
+        "name": "PudongPaving",
+        "x": 0,
+        "y": 211,
+        "cols": 40,
+        "rows": 5,
+        "style": 1
+      },
+      {
+        "kind": "texture",
+        "name": "TowerSkyline",
+        "path": "res://assets/art/backgrounds/shanghai_city.png",
+        "x": 680,
+        "y": 0,
+        "w": 176,
+        "h": 192,
+        "region": [
+          1056,
+          0,
+          352,
+          352
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "Office",
+        "path": "res://assets/art/backgrounds/shanghai_city.png",
+        "x": 930,
+        "y": 0,
+        "w": 176,
+        "h": 192,
+        "region": [
+          0,
+          32,
+          320,
+          320
+        ]
+      },
+      {
+        "kind": "rect",
+        "name": "ElevatedWalkway",
+        "x": 450,
+        "y": 145,
+        "w": 430,
+        "h": 29,
+        "color": "#b8c6c7"
+      },
+      {
+        "kind": "rect",
+        "name": "WalkwayPillarA",
+        "x": 485,
+        "y": 174,
+        "w": 12,
+        "h": 37,
+        "color": "#899da0"
+      },
+      {
+        "kind": "rect",
+        "name": "WalkwayPillarB",
+        "x": 835,
+        "y": 174,
+        "w": 12,
+        "h": 37,
+        "color": "#899da0"
+      },
+      {
+        "kind": "label",
+        "name": "DongchangSign",
+        "x": 30,
+        "y": 170,
+        "text": "东昌路 · DONGCHANG ROAD"
+      },
+      {
+        "kind": "label",
+        "name": "LujiazuiSign",
+        "x": 680,
+        "y": 185,
+        "text": "陆家嘴 · LUJIAZUI"
+      },
+      {
+        "kind": "label",
+        "name": "MetroSign",
+        "x": 1085,
+        "y": 190,
+        "text": "地铁 · LINE 2"
+      },
+      {
+        "kind": "actor",
+        "name": "LUJIAZUI_ARRIVAL",
+        "stage": "lujiazui_arrival",
+        "x": 240,
+        "y": 242,
+        "row": 1
+      },
+      {
+        "kind": "actor",
+        "name": "LUJIAZUI_TOWER",
+        "stage": "lujiazui_tower",
+        "x": 1010,
+        "y": 245,
+        "row": 2
+      },
+      {
+        "kind": "marker",
+        "name": "pudong_return",
+        "x": 1180,
+        "y": 290,
+        "group": "Objectives"
+      },
+      {
+        "kind": "marker",
+        "name": "lujiazui_arrival",
+        "x": 40,
+        "y": 270,
+        "group": "SpawnPoints"
+      },
+      {
+        "kind": "marker",
+        "name": "pudong_return",
+        "x": 1050,
+        "y": 280,
+        "group": "SpawnPoints"
+      }
+    ]
+  },
+  "day_pearl_lobby": {
+    "path": "res://scenes/chapter_02_shanghai/day_pearl_lobby.tscn",
+    "width": 640,
+    "height": 360,
+    "chunk": "shanghai_native",
+    "nodes": [
+      {
+        "kind": "rect",
+        "name": "LobbyWall",
+        "x": 0,
+        "y": 0,
+        "w": 640,
+        "h": 360,
+        "color": "#d4d1bd"
+      },
+      {
+        "kind": "rect",
+        "name": "WindowWall",
+        "x": 0,
+        "y": 18,
+        "w": 640,
+        "h": 166,
+        "color": "#7399a8"
+      },
+      {
+        "kind": "tilemap",
+        "name": "LobbyFloor",
+        "x": 0,
+        "y": 211,
+        "cols": 20,
+        "rows": 5,
+        "style": 1
+      },
+      {
+        "kind": "rect",
+        "name": "LiftFrame",
+        "x": 450,
+        "y": 52,
+        "w": 146,
+        "h": 143,
+        "color": "#7c8c93"
+      },
+      {
+        "kind": "rect",
+        "name": "LiftDoorLeft",
+        "x": 459,
+        "y": 61,
+        "w": 63,
+        "h": 126,
+        "color": "#c1c9ca"
+      },
+      {
+        "kind": "rect",
+        "name": "LiftDoorRight",
+        "x": 524,
+        "y": 61,
+        "w": 63,
+        "h": 126,
+        "color": "#c1c9ca"
+      },
+      {
+        "kind": "rect",
+        "name": "Counter",
+        "x": 105,
+        "y": 162,
+        "w": 175,
+        "h": 67,
+        "color": "#817d76"
+      },
+      {
+        "kind": "label",
+        "name": "LobbySign",
+        "x": 20,
+        "y": 30,
+        "text": "东方明珠塔 · ORIENTAL PEARL TOWER"
+      },
+      {
+        "kind": "label",
+        "name": "LiftSign",
+        "x": 480,
+        "y": 38,
+        "text": "↑ 上     ↓ 下"
+      },
+      {
+        "kind": "actor",
+        "name": "TOWER_TICKET",
+        "stage": "tower_ticket",
+        "x": 460,
+        "y": 245,
+        "row": 3
+      },
+      {
+        "kind": "marker",
+        "name": "tower_ticket",
+        "x": 55,
+        "y": 265,
+        "group": "SpawnPoints"
+      }
+    ]
+  },
+  "day_pearl_deck": {
+    "path": "res://scenes/chapter_02_shanghai/day_pearl_deck.tscn",
+    "width": 640,
+    "height": 360,
+    "chunk": "shanghai_native",
+    "nodes": [
+      {
+        "kind": "rect",
+        "name": "DeckWall",
+        "x": 0,
+        "y": 0,
+        "w": 640,
+        "h": 360,
+        "color": "#304e60"
+      },
+      {
+        "kind": "texture",
+        "name": "Panorama_0",
+        "path": "res://assets/art/backgrounds/jiangnan.png",
+        "x": 0,
+        "y": 0,
+        "w": 640,
+        "h": 211,
+        "region": [
+          0,
+          838,
+          1254,
+          412
+        ]
+      },
+      {
+        "kind": "tilemap",
+        "name": "ObservationFloor",
+        "x": 0,
+        "y": 211,
+        "cols": 20,
+        "rows": 5,
+        "style": 1
+      },
+      {
+        "kind": "rect",
+        "name": "WindowFrame0",
+        "x": 0,
+        "y": 0,
+        "w": 8,
+        "h": 211,
+        "color": "#40505d"
+      },
+      {
+        "kind": "rect",
+        "name": "WindowFrame128",
+        "x": 128,
+        "y": 0,
+        "w": 8,
+        "h": 211,
+        "color": "#40505d"
+      },
+      {
+        "kind": "rect",
+        "name": "WindowFrame256",
+        "x": 256,
+        "y": 0,
+        "w": 8,
+        "h": 211,
+        "color": "#40505d"
+      },
+      {
+        "kind": "rect",
+        "name": "WindowFrame384",
+        "x": 384,
+        "y": 0,
+        "w": 8,
+        "h": 211,
+        "color": "#40505d"
+      },
+      {
+        "kind": "rect",
+        "name": "WindowFrame512",
+        "x": 512,
+        "y": 0,
+        "w": 8,
+        "h": 211,
+        "color": "#40505d"
+      },
+      {
+        "kind": "rect",
+        "name": "WindowSill",
+        "x": 0,
+        "y": 193,
+        "w": 640,
+        "h": 18,
+        "color": "#c3c6bc"
+      },
+      {
+        "kind": "label",
+        "name": "DeckSign",
+        "x": 16,
+        "y": 20,
+        "text": "东方明珠塔 · OBSERVATION DECK"
+      },
+      {
+        "kind": "marker",
+        "name": "tower_view",
+        "x": 350,
+        "y": 245,
+        "group": "Objectives"
+      },
+      {
+        "kind": "marker",
+        "name": "tower_exit",
+        "x": 590,
+        "y": 270,
+        "group": "Objectives"
+      },
+      {
+        "kind": "marker",
+        "name": "tower_view",
+        "x": 80,
+        "y": 260,
+        "group": "SpawnPoints"
+      }
+    ]
+  }
+}

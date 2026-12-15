@@ -28,6 +28,8 @@ static func place(a, tex: Texture2D, col: int, row: int, w: int, h: int, x: int,
 	a.paint_texture_rect_region(tex,Rect2(x,y,w*32,h*32),Rect2(col*32,row*32,w*32,h*32))
 
 func draw(a) -> void:
+	if a.native_has("shanghai_native"):
+		return
 	var time: float = a.elapsed-started
 	match a.room:
 		"day_street":

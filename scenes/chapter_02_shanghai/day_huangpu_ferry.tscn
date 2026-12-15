@@ -1,0 +1,116 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/backgrounds/jiangnan.png" id="E1"]
+[ext_resource type="TileSet" path="res://assets/tilesets/shanghai_waterfront_cells.tres" id="E2"]
+[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="E3"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/pudong_people.png" id="E4"]
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="E5"]
+
+[sub_resource type="AtlasTexture" id="S1"]
+atlas = ExtResource("E1")
+region = Rect2(0, 838, 1254, 412)
+
+[node name="day_huangpu_ferry" type="Node2D"]
+texture_filter = 1
+metadata/world_width = 640
+metadata/world_height = 360
+metadata/scroll_x = true
+metadata/world_origin_x = 0
+metadata/native_chunks = PackedStringArray("airport_floor", "shanghai_native")
+
+[node name="Environment" type="Node2D" parent="."]
+
+[node name="NPCs" type="Node2D" parent="."]
+
+[node name="Collisions" type="Node2D" parent="."]
+
+[node name="Objectives" type="Node2D" parent="."]
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="Exits" type="Node2D" parent="."]
+
+[node name="River" type="ColorRect" parent="Environment"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.329412, 0.486275, 0.533333, 1)
+
+[node name="Panorama_0" type="TextureRect" parent="Environment"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 211.0
+mouse_filter = 2
+texture = SubResource("S1")
+expand_mode = 1
+
+[node name="Deck" type="ColorRect" parent="Environment"]
+offset_left = 0.0
+offset_top = 210.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.650980, 0.647059, 0.611765, 1)
+
+[node name="DeckTiles" type="TileMapLayer" parent="Environment"]
+position = Vector2(0, 211)
+tile_set = ExtResource("E2")
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAcAAAAAAAEAAAAAAAgAAAAAAAIAAAAAAAkAAAAAAAMAAAAAAAoAAAAAAAQAAAAAAAsAAAABAAAAAAABAAcAAAABAAEAAAABAAgAAAABAAIAAAABAAkAAAABAAMAAAABAAoAAAABAAQAAAABAAsAAAACAAAAAAACAAcAAAACAAEAAAACAAgAAAACAAIAAAACAAkAAAACAAMAAAACAAoAAAACAAQAAAACAAsAAAADAAAAAAADAAcAAAADAAEAAAADAAgAAAADAAIAAAADAAkAAAADAAMAAAADAAoAAAADAAQAAAADAAsAAAAEAAAAAAAEAAcAAAAEAAEAAAAEAAgAAAAEAAIAAAAEAAkAAAAEAAMAAAAEAAoAAAAEAAQAAAAEAAsAAAAFAAAAAAAFAAcAAAAFAAEAAAAFAAgAAAAFAAIAAAAFAAkAAAAFAAMAAAAFAAoAAAAFAAQAAAAFAAsAAAAGAAAAAAAGAAcAAAAGAAEAAAAGAAgAAAAGAAIAAAAGAAkAAAAGAAMAAAAGAAoAAAAGAAQAAAAGAAsAAAAHAAAAAAAHAAcAAAAHAAEAAAAHAAgAAAAHAAIAAAAHAAkAAAAHAAMAAAAHAAoAAAAHAAQAAAAHAAsAAAAIAAAAAAAIAAcAAAAIAAEAAAAIAAgAAAAIAAIAAAAIAAkAAAAIAAMAAAAIAAoAAAAIAAQAAAAIAAsAAAAJAAAAAAAJAAcAAAAJAAEAAAAJAAgAAAAJAAIAAAAJAAkAAAAJAAMAAAAJAAoAAAAJAAQAAAAJAAsAAAAKAAAAAAAKAAcAAAAKAAEAAAAKAAgAAAAKAAIAAAAKAAkAAAAKAAMAAAAKAAoAAAAKAAQAAAAKAAsAAAALAAAAAAALAAcAAAALAAEAAAALAAgAAAALAAIAAAALAAkAAAALAAMAAAALAAoAAAALAAQAAAALAAsAAAAMAAAAAAAMAAcAAAAMAAEAAAAMAAgAAAAMAAIAAAAMAAkAAAAMAAMAAAAMAAoAAAAMAAQAAAAMAAsAAAANAAAAAAANAAcAAAANAAEAAAANAAgAAAANAAIAAAANAAkAAAANAAMAAAANAAoAAAANAAQAAAANAAsAAAAOAAAAAAAOAAcAAAAOAAEAAAAOAAgAAAAOAAIAAAAOAAkAAAAOAAMAAAAOAAoAAAAOAAQAAAAOAAsAAAAPAAAAAAAPAAcAAAAPAAEAAAAPAAgAAAAPAAIAAAAPAAkAAAAPAAMAAAAPAAoAAAAPAAQAAAAPAAsAAAAQAAAAAAAQAAcAAAAQAAEAAAAQAAgAAAAQAAIAAAAQAAkAAAAQAAMAAAAQAAoAAAAQAAQAAAAQAAsAAAARAAAAAAARAAcAAAARAAEAAAARAAgAAAARAAIAAAARAAkAAAARAAMAAAARAAoAAAARAAQAAAARAAsAAAASAAAAAAASAAcAAAASAAEAAAASAAgAAAASAAIAAAASAAkAAAASAAMAAAASAAoAAAASAAQAAAASAAsAAAATAAAAAAATAAcAAAATAAEAAAATAAgAAAATAAIAAAATAAkAAAATAAMAAAATAAoAAAATAAQAAAATAAsAAAA=")
+
+[node name="BoatCabin" type="ColorRect" parent="Environment"]
+offset_left = 16.0
+offset_top = 58.0
+offset_right = 206.0
+offset_bottom = 197.0
+mouse_filter = 2
+color = Color(0.878431, 0.874510, 0.811765, 1)
+
+[node name="CabinWindows" type="ColorRect" parent="Environment"]
+offset_left = 32.0
+offset_top = 87.0
+offset_right = 187.0
+offset_bottom = 140.0
+mouse_filter = 2
+color = Color(0.341176, 0.474510, 0.521569, 1)
+
+[node name="Rail" type="ColorRect" parent="Environment"]
+offset_left = 0.0
+offset_top = 197.0
+offset_right = 640.0
+offset_bottom = 209.0
+mouse_filter = 2
+color = Color(0.835294, 0.850980, 0.819608, 1)
+
+[node name="FerryName" type="Label" parent="Environment"]
+offset_left = 26.0
+offset_top = 40.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("E3")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.18, 0.22, 1)
+theme_override_constants/outline_size = 3
+text = "东金线 · HUANGPU FERRY"
+
+[node name="FERRY_CROSS" type="Node2D" parent="NPCs"]
+position = Vector2(535, 255)
+metadata/dialogue_id = "shanghai.story.ferry_cross"
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/FERRY_CROSS"]
+position = Vector2(0, -30)
+scale = Vector2(0.3125, 0.3125)
+texture = ExtResource("E4")
+region_enabled = true
+region_rect = Rect2(0, 576, 128, 192)
+
+[node name="InteractionBubble" parent="NPCs/FERRY_CROSS" instance=ExtResource("E5")]
+position = Vector2(0, -62)
+kind = "orange"
+story_stage = "ferry_cross"
+interaction_offset = Vector2(0, 72)
+
+[node name="ferry_cross" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(45, 265)

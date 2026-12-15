@@ -7,6 +7,7 @@ extends Node2D
 		_refresh()
 @export var dialogue_id: String = ""
 @export var story_room: String = ""
+@export var story_stage: String = ""
 @export var vocabulary_word: String = ""
 @export var interaction_offset := Vector2.ZERO
 @export var room_keys: PackedStringArray = PackedStringArray()

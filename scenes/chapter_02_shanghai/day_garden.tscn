@@ -1,5 +1,7 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=14 format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="GardenBubble"]
+[ext_resource type="PackedScene" path="res://scenes/chapter_02_shanghai/parts/yu_garden_expansion.tscn" id="ShanghaiExpansion"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/pudong_people.png" id="StoryPreviewSheet"]
 [ext_resource type="Font" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
 [ext_resource type="Texture2D" path="res://assets/art/backgrounds/jiangnan.png" id="R2"]
@@ -35,9 +37,11 @@ region = Rect2(0, 32, 640, 160)
 
 [node name="DayGarden" type="Node2D"]
 texture_filter = 1
-metadata/native_chunks = PackedStringArray("airport_floor", "riverside_day_garden")
+metadata/native_chunks = PackedStringArray("airport_floor", "riverside_day_garden", "shanghai_native")
 metadata/world_origin_x = 0
 metadata/scroll_x = true
+metadata/world_width = 1920
+metadata/world_height = 627
 
 [node name="Environment" type="Node2D" parent="."]
 
@@ -138,12 +142,11 @@ position = Vector2(534, 234)
 position = Vector2(534, 234)
 
 [node name="leave_garden" type="Marker2D" parent="Objectives"]
-position = Vector2(609, 294)
+position = Vector2(1880, 290)
 
 [node name="MrWu" type="Node2D" parent="NPCs"]
-position = Vector2(394, 244)
+position = Vector2(534, 234)
 metadata/dialogue_id = "shanghai.story.mr_wu"
-metadata/story_local = true
 metadata/skin_index = 6
 [node name="Sprite" type="Sprite2D" parent="NPCs/MrWu"]
 texture_filter = 1
@@ -152,3 +155,17 @@ scale = Vector2(0.3125, 0.3125)
 texture = ExtResource("StoryPreviewSheet")
 region_enabled = true
 region_rect = Rect2(128, 384, 128, 192)
+
+[node name="Expansion" parent="." instance=ExtResource("ShanghaiExpansion")]
+
+[node name="Bubble_pond" parent="NPCs/MrWu" instance=ExtResource("GardenBubble")]
+position = Vector2(0, -62)
+kind = "orange"
+story_stage = "pond"
+interaction_offset = Vector2(0, 72)
+
+[node name="Bubble_koi" parent="NPCs/MrWu" instance=ExtResource("GardenBubble")]
+position = Vector2(0, -62)
+kind = "orange"
+story_stage = "koi"
+interaction_offset = Vector2(0, 72)
