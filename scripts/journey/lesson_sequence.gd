@@ -9,6 +9,7 @@ static func dispatch(game, beat: Array, next: Callable) -> bool:
 		"words": game._queue_vocab(beat.slice(1),0,next)
 		"blank": game._fill_blank(beat[1],beat.slice(2),next)
 		"recall": game._recall(beat[1],beat[2],next)
+		"vocab_recall": game.vocabulary_review.vocab_card(beat[1],beat[2],next)
 		"order":
 			game._bag_response_order(beat[1],beat[2],beat[3],next)
 			if beat.size()>4:
