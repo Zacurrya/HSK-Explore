@@ -2,7 +2,7 @@ extends RefCounted
 const Lessons := preload("res://scripts/ui/lesson_cards.gd")
 const SAVE := "visited_suzhou"
 var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/chapter_03_suzhou/suzhou.json"))
-var quiz := preload("res://scripts/chapter_03_suzhou/challenge.gd").new()
+var quiz := preload("res://scripts/chapter_03_suzhou/suzhou_recall.gd").new()
 var game
 var view: Node2D
 var ambience: AudioStreamPlayer
@@ -67,7 +67,7 @@ func _board() -> void:
 	game.art.hide()
 	game.ui.z_index = 4
 	game.current.source = "J-canal"
-	view = preload("res://scripts/chapter_03_suzhou/canal.gd").new()
+	view = preload("res://scripts/chapter_03_suzhou/canal_challenge.gd").new()
 	game.add_child(view)
 	view.start(self)
 
@@ -87,7 +87,7 @@ func _bridge(replay := false) -> void:
 		game.art.hide()
 		game.ui.z_index = 4
 		game.current.source = "J-stone-bridge"
-		view = preload("res://scripts/chapter_03_suzhou/bridge.gd").new()
+		view = preload("res://scripts/chapter_03_suzhou/bridge_cinematic.gd").new()
 		game.add_child(view)
 		view.start(self)
 	,.45)

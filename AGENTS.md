@@ -73,3 +73,5 @@ Keep narration, spoken lines, individual vocabulary, grammar notes, example sent
 - Feature controllers should own their chapter interactions; Journey compatibility callbacks delegate to them. Keep player input/movement in player_motion.gd and exercise presentation in learning_exercises.gd. Store authored text in the corresponding chapter JSON, with stable descriptive keys and explicit token arrays. Do not add new static runtime drawing fallbacks.
 
 - Use descriptive feature filenames: game_session.gd owns session coordination, interaction_controller.gd owns interaction dispatch, traveller_customisation.gd owns character setup, session_cards.gd owns shared cards and vocabulary_review.gd owns recall/review. Keep runtime location IDs stable when renaming files and move .uid sidecars with scripts.
+
+- Use descriptive filenames for location-specific behavior and cinematic controllers; avoid generic chapter.gd, arrival.gd or art.gd names. Keep shared route data in assets/data/chapter_routes.json; do not rename existing saved room/stage keys when renaming files.

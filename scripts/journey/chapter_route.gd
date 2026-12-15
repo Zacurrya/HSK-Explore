@@ -2,9 +2,9 @@ extends RefCounted
 ## Each stop owns its arrival, walking objective and interaction sequence.
 const Lessons := preload("res://scripts/ui/lesson_cards.gd")
 const Sequence := preload("res://scripts/journey/lesson_sequence.gd")
-var arrival := preload("res://scripts/chapter_03_suzhou/arrival.gd").new()
-var suzhou := preload("res://scripts/chapter_03_suzhou/chapter.gd").new()
-var stops: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/jiangnan.json"))
+var arrival := preload("res://scripts/chapter_03_suzhou/station_arrival.gd").new()
+var suzhou := preload("res://scripts/chapter_03_suzhou/suzhou_controller.gd").new()
+var stops: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/chapter_routes.json"))
 var game
 var stage := ""
 var data: Dictionary

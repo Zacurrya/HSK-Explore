@@ -25,7 +25,7 @@ scenes/
 scripts/
   chapter_01_arrival/    # Arrival-specific presentation and transit helpers
   chapter_02_shanghai/   # Hotel, shops and Hongqiao
-  chapter_03_suzhou/     # Suzhou interactions, lessons and art
+  chapter_03_suzhou/     # Suzhou station arrival, district navigation, canal challenge and bridge cinematic
   journey/               # Game session, cross-chapter progression, location host and saves
   characters/            # Player and reusable NPC behaviour
   ui/                    # Menus, lesson widgets, audio and pronunciation
