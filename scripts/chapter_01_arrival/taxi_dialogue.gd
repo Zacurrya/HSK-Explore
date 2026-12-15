@@ -1,6 +1,7 @@
 extends RefCounted
 ## Shanghai taxi conversation and sentence checks. Journey retains session and UI ownership.
 var game
+const SentenceInput := preload("res://scripts/ui/sentence_input.gd")
 
 func _init(host) -> void:
 	game = host
@@ -96,34 +97,16 @@ func _taxi_name_sentence() -> void:
 	_taxi_sentence("Write: What is your name?","你叫什么名字？","nǐ jiào shén me míng zi _",_taxi_reply)
 
 func _taxi_sentence(prompt: String, sentence: String, reading: String, done: Callable) -> void:
-	game._clear()
-	game._panel(Rect2(88,235,464,102))
-	game._label(prompt,Rect2(98,242,444,36),14)
-	var field := LineEdit.new()
-	field.placeholder_text = "Type pinyin or Hanzi"
-	field.position = Vector2(102,286)
-	field.size = Vector2(310,34)
-	field.add_theme_font_size_override("font_size",14)
-	game.ui.add_child(field)
-	field.text_submitted.connect(_taxi_sentence_check.bind(sentence,reading,done))
-	game._button("Check",Rect2(420,286,118,34),func(): _taxi_sentence_check(field.text,sentence,reading,done),true)
-	field.grab_focus()
+	SentenceInput.show(game,prompt,sentence,reading,done)
+
 
 func _taxi_normalize(value: String) -> String:
-	var result := value.strip_edges().to_lower()
-	for mark in [" ","。","？","?","！","!",".",",","，","_","\u0027"]:
-		result = result.replace(mark,"")
-	for group in ["aāáǎà","eēéěè","iīíǐì","oōóǒò","uūúǔù","üǖǘǚǜ"]:
-		for accent in group:
-			result = result.replace(accent,group[0])
-	return result
+	return SentenceInput.normalize(game.book,value)
+
 
 func _taxi_sentence_check(value: String, sentence: String, reading: String, done: Callable) -> void:
-	var typed := _taxi_normalize(value)
-	if typed.is_empty():
-		return
-	var correct := typed in [_taxi_normalize(sentence),_taxi_normalize(reading)]
-	game._sentence_feedback(correct,sentence,reading,done)
+	SentenceInput.submit(value,game,sentence,reading,done)
+
 
 func _taxi_reply() -> void:
 	game._clear()

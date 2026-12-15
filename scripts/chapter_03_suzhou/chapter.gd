@@ -1,5 +1,5 @@
 extends RefCounted
-const Lessons := preload("res://scripts/chapter_03_suzhou/lessons.gd")
+const Lessons := preload("res://scripts/ui/lesson_cards.gd")
 const SAVE := "visited_suzhou"
 var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/chapter_03_suzhou/suzhou.json"))
 var quiz := preload("res://scripts/chapter_03_suzhou/challenge.gd").new()

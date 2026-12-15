@@ -1,5 +1,6 @@
 extends Node2D
 const PixelUI := preload("res://scripts/ui/pixel_ui.gd")
+const SentenceInput := preload("res://scripts/ui/sentence_input.gd")
 
 @export var starting_stop := 0
 
@@ -1393,7 +1394,7 @@ func _show_vocab_card(word: String, caption: String, next: Callable) -> void:
 			return
 		words_since_recall.append(word)
 		if book.route.components.has(word):
-			next = preload("res://scripts/chapter_03_suzhou/lessons.gd").components.bind(self,book.route.components[word],next)
+			next = preload("res://scripts/ui/lesson_cards.gd").components.bind(self,book.route.components[word],next)
 	_clear()
 	book.learn(word)
 	var panel := PanelContainer.new()
@@ -2192,13 +2193,16 @@ func _taxi_name_sentence() -> void:
 	taxi_dialogue._taxi_name_sentence()
 
 func _taxi_sentence(prompt: String, sentence: String, reading: String, done: Callable) -> void:
-	taxi_dialogue._taxi_sentence(prompt, sentence, reading, done)
+	SentenceInput.show(self,prompt,sentence,reading,done)
+
 
 func _taxi_normalize(value: String) -> String:
-	return taxi_dialogue._taxi_normalize(value)
+	return SentenceInput.normalize(book,value)
+
 
 func _taxi_sentence_check(value: String, sentence: String, reading: String, done: Callable) -> void:
-	taxi_dialogue._taxi_sentence_check(value, sentence, reading, done)
+	SentenceInput.submit(value,self,sentence,reading,done)
+
 
 func _taxi_reply() -> void:
 	await taxi_dialogue._taxi_reply()
@@ -2593,7 +2597,7 @@ func _night_shop_order() -> void:
 
 
 func _night_shop_sentence() -> void:
-	_taxi_sentence("Say: I want bread and water.","我要面包和水。","wǒ yào miàn bāo hé shuǐ _",_night_shop_price)
+	SentenceInput.show(self,"Say: I want bread and water.","我要面包和水。","wǒ yào miàn bāo hé shuǐ _",_night_shop_price)
 
 
 func _night_shop_price() -> void:
@@ -2645,7 +2649,7 @@ func _night_price_guest() -> void:
 
 
 func _night_price_guest_answer() -> void:
-	_taxi_sentence("Reply: Five yuan.","五块。","wǔ kuài _",_night_price_guest_done)
+	SentenceInput.show(self,"Reply: Five yuan.","五块。","wǔ kuài _",_night_price_guest_done)
 
 
 func _night_price_guest_done() -> void:
@@ -2937,16 +2941,7 @@ func _bag_water_reply() -> void:
 
 
 func _bag_water_typed(value: String) -> void:
-	var typed := value.strip_edges().to_lower().replace(" ","").replace("。","").replace(".","")
-	if typed.is_empty():
-		return
-	for group in ["aāáǎà","eēéěè","iīíǐì","oōóǒò","uūúǔù","üǖǘǚǜ"]:
-		for accent in group:
-			typed = typed.replace(accent,group[0])
-	if typed == "这是我的水瓶" or typed == "zheshiwodeshuiping":
-		_sentence_feedback(true,"这是我的水瓶。","zhè shì wǒ de shuǐ píng _",_bag_man_recall)
-	else:
-		_sentence_feedback(false,"这是我的水瓶。","zhè shì wǒ de shuǐ píng _",_bag_man_recall)
+	SentenceInput.submit(value,self,"这是我的水瓶。","zhè shì wǒ de shuǐ píng _",_bag_man_recall)
 
 
 func _sentence_feedback(correct: bool, sentence: String, reading: String, done: Callable) -> void:

@@ -1,6 +1,7 @@
 extends RefCounted
 ## Each stop owns its arrival, walking objective and interaction sequence.
-const Lessons := preload("res://scripts/chapter_03_suzhou/lessons.gd")
+const Lessons := preload("res://scripts/ui/lesson_cards.gd")
+const Sequence := preload("res://scripts/journey/lesson_sequence.gd")
 var arrival := preload("res://scripts/chapter_03_suzhou/arrival.gd").new()
 var suzhou := preload("res://scripts/chapter_03_suzhou/chapter.gd").new()
 var stops: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/jiangnan.json"))
@@ -263,6 +264,8 @@ func run(beats: Array, index: int, done: Callable) -> void:
 		return
 	var beat: Array = beats[index]
 	var next := run.bind(beats,index+1,done)
+	if Sequence.dispatch(game,beat,next):
+		return
 	var a = game.art
 	match beat[0]:
 		"digits": digits(beat,1,next)
@@ -296,25 +299,17 @@ func run(beats: Array, index: int, done: Callable) -> void:
 			game._note("LIN TAO",beat[2],next)
 		"chapter":
 			game._note("CHAPTER 3",beat[1],next)
-		"thought": game._note("",beat[1],next,"Continue",game.THOUGHT,beat[2] if beat.size()>2 else [])
-		"say": game._note(beat[1],beat[2],next)
 		"message": game._tao_message(beat[1],next)
-		"words": game._queue_vocab(beat.slice(1),0,next)
 		"if_known":
 			if game.book.records.has(beat[1]):
 				run(beat[2],0,next)
 			else:
 				next.call()
-		"blank": game._fill_blank(beat[1],beat.slice(2),next)
-		"recall": game._recall(beat[1],beat[2],next)
-		"order": game._bag_response_order(beat[1],beat[2],beat[3],next)
 		"hear":
 			if game.book.records.has("想"):
 				next.call()
 			else:
 				Lessons.dialogue(game,beat,next)
-		"line": Lessons.dialogue(game,beat,next)
-		"written": Lessons.written(game,beat,next)
 		"serve":
 			a.day.suzhou.served = true
 			next.call()

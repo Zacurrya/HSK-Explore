@@ -1,23 +1,9 @@
 extends RefCounted
-## Reuse journey cards. Character speech never depends on the selected study voice.
-static var voices := {}
+## Shared dialogue, component and written-recall cards.
+const CharacterSpeech := preload("res://scripts/ui/character_speech.gd")
 
 static func speech(game, text: String, rect: Rect2) -> bool:
-	if voices.is_empty():
-		var manifest: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/chapter_03_suzhou/suzhou_voice_manifest.json"))
-		for clip in manifest.clips:
-			if clip.speaker!="vocabulary":
-				voices[clip.text] = "res://"+clip.path
-	if not voices.has(text) or not ResourceLoader.exists(voices[text]):
-		return false
-	if rect.has_area():
-		game._listen(text,rect,true,load(voices[text]))
-	else:
-		var audio := AudioStreamPlayer.new()
-		audio.stream = load(voices[text])
-		game.ui.add_child(audio)
-		audio.play()
-	return true
+	return CharacterSpeech.speech(game,text,rect)
 
 static func components(game, item: Array, next: Callable) -> void:
 	game._clear()

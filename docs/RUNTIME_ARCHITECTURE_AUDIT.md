@@ -1,0 +1,32 @@
+# Runtime ownership audit
+
+The inventory at the start of this audit contained 57 project-owned GDScript files (42 runtime, 9 tests, 6 editor tools; third-party addons excluded). All were inspected at least at function/signature and content-call level. This is a static review, not proof that every scene or interaction works.
+
+## Boundaries
+
+| Responsibility | Owner |
+| --- | --- |
+| Static geometry, collisions, markers, layouts | scenes/chapter_*; editor-only tools and recipes |
+| Scene loading and camera | scripts/journey/location_host.gd |
+| Session, save, transitions | Journey host, word_book.gd, chapter_route.gd |
+| Authored dialogue and lesson targets | assets/data, chapter-specific data |
+| Common beat dispatch | scripts/journey/lesson_sequence.gd |
+| Shared dialogue, written recall and components | scripts/ui/lesson_cards.gd |
+| Character voices | scripts/ui/character_speech.gd; manifest registry |
+| Whole-sentence typed input and matching | scripts/ui/sentence_input.gd |
+| Character rendering | scripts/characters |
+| Chapter-specific world actions and cinematics | scripts/chapter_* |
+
+## Remaining issues (not yet migrated)
+
+- journey.gd was 3,027 lines. It remains the active script of scenes/shared/journey.tscn; it is not the editor scene generator. Move airport inspection, baggage, hotel/night walk, transport, player input/movement, and exercise state into cohesive controllers incrementally. Keep public callbacks while migrating. Do not make a new monolith or split solely by line count.
+- taxi_dialogue.gd and journey.gd still contain authored dialogue and exercise prompts. arrival_window.gd contains tone lesson content in code; migrate these into chapter data, using the existing services/pudong data keys and preserving exact word boundaries and text.
+- The Suzhou route is largely data-driven but the chapter route still owns special beats, and the Suzhou voice/challenge files contain chapter-specific behavior. Keep story-specific steering and cinematics local; shared learning UI stays shared.
+- terminal_art.gd retains native-chunk checks and procedural fallback drawing. Audit actual native scene coverage and screenshot comparisons before deleting fallback code. Some dynamic effects and editor bake helpers are legitimate and must remain.
+- Several UI cards are assembled at runtime, including custom exercises. Static layouts should become authored reusable native Control scenes over time, without changing current lesson order or geometry.
+- Generic dialogue variants (annotated/overheard vs fully explained), recall feedback and grading paths still need parity review. Avoid changing learning behavior merely to unify code.
+- Tests and editor tools are separate from runtime; keep explicit generation non-destructive. Preserve existing saved keys and scene UIDs.
+
+## Validation
+
+Run headless project import plus tests/pudong_journey.gd (default and CUSTOM=1), tests/jiangnan.gd, tests/suzhou.gd, tests/suzhou_walks.gd, tests/travel_apps.gd and tests/native_locations.gd with independent fresh saves; compare rendered screenshots at 640x360 and 1920x1080. These checks were not executed in the remote-only audit. Test tone marks, punctuation, Hanzi and pinyin sentence input, unknown compounds, and one-time story interactions.

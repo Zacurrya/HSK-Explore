@@ -96,7 +96,7 @@ func bridge(rounds: Array, index: int, finish: Callable) -> void:
 	var item: Array = rounds[index]
 	var next := bridge.bind(rounds,index+1,finish)
 	if item[1] in ["他","她"]:
-		preload("res://scripts/chapter_03_suzhou/lessons.gd").written(game,["written",item[1],"她" if item[1]=="他" else "他",item[2]],next)
+		preload("res://scripts/ui/lesson_cards.gd").written(game,["written",item[1],"她" if item[1]=="他" else "他",item[2]],next)
 		return
 	var blank: Array = item[0].duplicate()
 	blank[blank.find(item[1])] = "＿".repeat(item[1].length())
