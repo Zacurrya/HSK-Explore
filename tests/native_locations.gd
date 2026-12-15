@@ -1,13 +1,17 @@
 extends SceneTree
 ## Headless smoke test: all checked-in recipes resolve to actual PackedScene roots.
-const Host := preload("res://scripts/world/location_host.gd")
+const Host := preload("res://scripts/journey/location_host.gd")
 
 func _initialize() -> void:
 	call_deferred("_test")
 
 func _test() -> void:
-	var recipes: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/editor_location_recipes.json"))
-	recipes.merge(JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/editor_transit_location_recipes.json")))
+	var recipes: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tools/recipes/editor_location_recipes.json"))
+	recipes.merge(JSON.parse_string(FileAccess.get_file_as_string("res://tools/recipes/editor_transit_location_recipes.json")))
+	assert(Host.scene_path("pudong_terminal") == "res://scenes/chapter_01_arrival/pudong_terminal.tscn")
+	assert(Host.scene_path("pudong_gate") == "res://scenes/chapter_01_arrival/parts/pudong_gate.tscn")
+	assert(Host.scene_path("hotel_lobby") == "res://scenes/chapter_02_shanghai/hotel_lobby.tscn")
+	assert(Host.scene_path("day_pingjiang") == "res://scenes/chapter_03_suzhou/day_pingjiang.tscn")
 	var errors := 0
 	for key in recipes:
 		var path := Host.scene_path(key)
@@ -21,6 +25,17 @@ func _test() -> void:
 			push_error("Invalid native location "+path)
 			errors += 1
 		if place != null:
+			for item in recipes[key].nodes:
+				if item.kind != "tilemap" or item.name != "AirportFloor":
+					continue
+				var floor_layer := place.get_node_or_null("Environment/AirportFloor") as TileMapLayer
+				assert(floor_layer != null and floor_layer.tile_set != null)
+				assert(floor_layer.tile_set.resource_path == "res://assets/tilesets/airport_native.tres")
+				assert(floor_layer.get_used_cells().size() == item.cells.size())
+				for cell in item.cells:
+					var at := Vector2i(cell[0],cell[1])
+					assert(floor_layer.get_cell_source_id(at) == int(cell[2]))
+					assert(floor_layer.get_cell_atlas_coords(at) == Vector2i(cell[3],cell[4]))
 			place.free()
 	var host := Host.new()
 	root.add_child(host)
@@ -30,6 +45,10 @@ func _test() -> void:
 	assert(host.current.has_node("Environment/ReceptionDesk"))
 	var receptionist := host.current.get_node("Environment/Receptionist") as Node2D
 	assert(receptionist.position==Vector2(320,153))
+	assert(host.point("Objectives/lobby",Vector2.ZERO)==Vector2(320,215))
+	var objective := host.current.get_node("Objectives/lobby_2") as Marker2D
+	objective.position.x += 12
+	assert(host.point("Objectives/lobby",Vector2.ZERO)==Vector2(332,215))
 	host.select("S05")
 	assert(host.current_key=="baggage_claim")
 	assert(host.baggage_rect(0).size==Vector2(252,84))
@@ -43,6 +62,17 @@ func _test() -> void:
 	host.select("S02")
 	assert(host.current.has_node("Environment/pudong_gate"))
 	assert(host.current.has_node("Environment/pudong_customs"))
+	host.select("day_suzhou_station")
+	assert(host.current.get_node("Environment/ConcourseFloor") is TileMapLayer)
+	assert(host.current.get_node("Environment/ConcourseFloor").get_used_cells().size()==40)
+	var bench := host.current.get_node("Environment/WaitingBench") as TextureRect
+	var plant := host.current.get_node("Environment/ConcoursePlant") as TextureRect
+	assert(not Rect2(bench.position,bench.size).intersects(Rect2(plant.position,plant.size)))
+	assert(host.point("Objectives/suzhou_station",Vector2.ZERO)==Vector2(557,217))
+	assert(host.point("Exits/suzhou_station_locker",Vector2.ZERO)==Vector2(158,219))
+	assert(host.point("SpawnPoints/suzhou_station_station_rank",Vector2.ZERO)==Vector2(557,263))
+	host.select("day_station_rank")
+	assert(host.point("Objectives/station_rank",Vector2.ZERO)==Vector2(572,237))
 	host.select("day_train","west_train")
 	assert(host.current_key=="day_train_west")
 	host.free()

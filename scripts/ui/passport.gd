@@ -1,7 +1,7 @@
 extends Control
 const PixelUI := preload("res://scripts/ui/pixel_ui.gd")
 ## The same booklet is used for enrolment and inspection. Local size 488×210.
-const Traveller := preload("res://scripts/player/traveller.gd")
+const Traveller := preload("res://scripts/characters/traveller.gd")
 const COVER := preload("res://assets/art/ui/passport_cover.png")
 const PAGES := preload("res://assets/art/ui/passport_open.png")
 const INK := Color("#263553")

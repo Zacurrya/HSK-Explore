@@ -2,12 +2,12 @@
 extends EditorScript
 ## Explicitly regenerate missing native scenes from editor-only recipes.
 ## Never replace a manually edited scene. The runtime never reads these recipes.
-const RECIPES := "res://assets/data/editor_location_recipes.json"
-const Host := preload("res://scripts/world/location_host.gd")
+const RECIPES := "res://tools/recipes/editor_location_recipes.json"
+const Host := preload("res://scripts/journey/location_host.gd")
 
 func _run() -> void:
 	var recipes: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(RECIPES))
-	recipes.merge(JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/editor_transit_location_recipes.json")))
+	recipes.merge(JSON.parse_string(FileAccess.get_file_as_string("res://tools/recipes/editor_transit_location_recipes.json")))
 	# Composite scenes are declared after their constituent sections by the recipe generator.
 	for key in recipes:
 		var path: String = Host.scene_path(key)
@@ -47,6 +47,13 @@ func _generate(key: String, recipe: Dictionary) -> void:
 			"instance":
 				child = (load(item.p) as PackedScene).instantiate()
 				(child as Node2D).position = point
+			"tilemap":
+				var tiles := TileMapLayer.new()
+				tiles.tile_set = load(item.p) as TileSet
+				tiles.position = point
+				for cell in item.cells:
+					tiles.set_cell(Vector2i(cell[0],cell[1]),int(cell[2]),Vector2i(cell[3],cell[4]),int(cell[5]))
+				child = tiles
 			"texture":
 				var view := TextureRect.new()
 				var texture := load(item.p) as Texture2D
@@ -56,6 +63,12 @@ func _generate(key: String, recipe: Dictionary) -> void:
 					crop.region = Rect2(item.region[0],item.region[1],item.region[2],item.region[3])
 					texture = crop
 				view.texture = texture
+				if item.has("shader"):
+					var material := ShaderMaterial.new()
+					material.shader = load(item.shader) as Shader
+					for parameter in item.get("shader_params",{}):
+						material.set_shader_parameter(parameter,item.shader_params[parameter])
+					view.material = material
 				view.mouse_filter = Control.MOUSE_FILTER_IGNORE
 				view.position = point
 				if item.w != null:

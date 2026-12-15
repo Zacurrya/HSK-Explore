@@ -13,12 +13,12 @@ const MINT := Color("#9ce6d8")
 @onready var art: Art = $World
 var book := Book.new()
 var checkpoint := preload("res://scripts/journey/checkpoint.gd").new()
-var chapter := preload("res://scripts/suzhou/jiangnan.gd").new()
+var chapter := preload("res://scripts/journey/jiangnan.gd").new()
 const History := preload("res://scripts/ui/card_history.gd")
 var history := History.new()
 @onready var ui: Control = $Interface
 @onready var music: AudioStreamPlayer = $Music
-const Traveller := preload("res://scripts/player/traveller.gd")
+const Traveller := preload("res://scripts/characters/traveller.gd")
 const COLORS := [
 	["Porcelain","Peach","Honey","Amber","Espresso"],
 	["Brown","Teal","Green","Blue","Hazel"],
@@ -1392,7 +1392,7 @@ func _show_vocab_card(word: String, caption: String, next: Callable) -> void:
 			return
 		words_since_recall.append(word)
 		if book.route.components.has(word):
-			next = preload("res://scripts/suzhou/lessons.gd").components.bind(self,book.route.components[word],next)
+			next = preload("res://scripts/chapter_03_suzhou/lessons.gd").components.bind(self,book.route.components[word],next)
 	_clear()
 	book.learn(word)
 	var panel := PanelContainer.new()

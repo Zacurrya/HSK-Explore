@@ -28,7 +28,7 @@ func _run() -> void:
 	if OS.get_environment("PUDONG_TEST")!="1" or FileAccess.file_exists("user://pudong_words.cfg"):
 		quit(2)
 		return
-	change_scene_to_file("res://scenes/journey/journey.tscn")
+	change_scene_to_file("res://scenes/shared/journey.tscn")
 	await scene_changed
 	g = current_scene
 	g._choose(1)
@@ -161,6 +161,7 @@ func _arrival() -> void:
 	g.art.feet = Vector2(90,218)
 	g._interact()
 	await create_timer(.85).timeout
+	assert(route.stage=="suzhou_station" and g.art.feet==Vector2(557,263))
 	g._phone()
 	_press("Luggage locker  •  A12")
 	root.gui_get_focus_owner().text_submitted.emit(pin)

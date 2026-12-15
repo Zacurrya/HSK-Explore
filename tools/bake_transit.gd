@@ -1,6 +1,6 @@
 extends SceneTree
 ## Editor utility only. Change the named fixtures once per scene.
-const Host := preload("res://scripts/world/location_host.gd")
+const Host := preload("res://scripts/journey/location_host.gd")
 const READER := preload("res://assets/art/props/metro_reader.png")
 const COUNTERS := preload("res://assets/art/props/station_counters.png")
 const PEOPLE := preload("res://assets/art/characters/pudong_people.png")

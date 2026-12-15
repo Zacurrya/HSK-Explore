@@ -20,6 +20,10 @@ The Shanghai shop uses the familiar counter, packaged food fixtures and chilled 
 
 ## Arrival and luggage
 
+The saved `day_suzhou_station.tscn` is the editable concourse. Its floor is a TileMapLayer using the rail atlas on a 32 px grid; the wall, waiting bench, plant, locker and exit are native scene nodes. The station and South Square are separate transition locations. The station reuses 苏州, 站 and 出口 from Shanghai; the locker remains optional number recall, with no new required vocabulary. Return from South Square spawns beside the exit rather than at the original train arrival position.
+
+The station recipe in `tools/recipes/editor_location_recipes.json` is kept in sync for explicit regeneration of missing scenes.
+
 The PIN uses four Chinese digits selected from the player's records. Read the characters on the phone, then type the digit sequence in Hanzi or pinyin from the Arabic numerals. Use Show my PIN for a reminder or use the saved code. This is ungraded practice. The code and luggage state persist in `visited_suzhou` until collection. The taxi and locker are fictional game services with no charge or external connection.
 
 The old town is a compressed walking map inspired by the canal, intersecting lanes and bridges described in the [Pingjiang Road guide](https://www.travelchinaguide.com/attraction/jiangsu/suzhou/pingjiang-road.htm). Street positions and the station connection are fictionalized. In the district, open Old town map on the phone to see your position and the five crossings. The southern approach runs north to the existing market and garden district.
@@ -28,7 +32,7 @@ The old town is a compressed walking map inspired by the canal, intersecting lan
 
 Walk or tap to route around obstacles. Approach the locals with blue bubbles and interact to practice familiar words. A local with no matching words in the save offers conversation only. The central crossing leads to the boat after both visits. The other shops are street façades. The noodle shop has a playable interior with a canal exit at the bottom and a garden alley on the right.
 
-Edit the street and dining room layouts, local greetings and optional recall in `assets/data/suzhou_walks.json`. Keep exit positions in `jiangnan.json` aligned with the doors. The atlas regions are drawn in `scripts/suzhou/district_art.gd`. Footprints and tap routes live in `scripts/suzhou/walks.gd`.
+Edit the street and dining room layouts, local greetings and optional recall in `assets/data/chapter_03_suzhou/suzhou_walks.json`. Keep exit positions in `jiangnan.json` aligned with the doors. The atlas regions are drawn in `scripts/chapter_03_suzhou/district_art.gd`. Footprints and tap routes live in `scripts/chapter_03_suzhou/walks.gd`.
 
 ## Cumulative restaurant encounter
 
@@ -44,8 +48,8 @@ The existing save section `visited_suzhou` tracks the market, pond, tea, boat an
 
 ## Files and artwork
 
-- Edit the walking encounters in `assets/data/jiangnan.json`, the boat and finale in `assets/data/suzhou.json`, and first-encounter visual notes in `assets/data/language.json`.
-- `scripts/suzhou/` contains the progression, world rendering, question selection and learning cards. The historical Shanghai and Pudong journey remains the entry point.
+- Edit the walking encounters in `assets/data/jiangnan.json`, the boat and finale in `assets/data/chapter_03_suzhou/suzhou.json`, and first-encounter visual notes in `assets/data/language.json`.
+- `scripts/chapter_03_suzhou/` contains the progression, world rendering, question selection and learning cards. The historical Shanghai and Pudong journey remains the entry point.
 - The source checkout at 08803a2 lacked the listed bridge pack, concept, alignment preview and cinematic files. The fallback uses the existing Jiangnan canal panorama, animated water strips and Waterfront railing. The bridge controller also accepts the named 640×360 background and foreground plus the 2560×360 river sheet under `assets/art/backgrounds/suzhou_bridge/`. Verify alignment with the original composite when available.
 - The two new cinematic stills are an alternate salute and its matching farewell. The controller prefers `lin_tao_salute_640.png` if supplied. Compare designs and regenerate the farewell against that original if needed.
 - Rebuild speech with `python tools/generate_suzhou_speech.py`. Run with `--list` to check the manifest without loading the model. In Godot, include the JSON and optional WAV files in exports. Character dialogue uses speaker assignments, while flashcards use the saved pronunciation preference. The canal, oar, restaurant and rotor effects are original synthesized audio.

@@ -1,0 +1,242 @@
+extends Node2D
+## Loads the authored location as an actual child scene. Static transforms belong to the scene.
+const DIRECTORY := "res://scenes/"
+static func scene_path(key: String) -> String:
+	var chapter := "chapter_02_shanghai"
+	if key.begins_with("day_suzhou") or key in ["day_pingjiang","day_station_rank","day_express","day_canal"]:
+		chapter = "chapter_03_suzhou"
+	elif key.begins_with("S09") or key.begins_with("pudong") or key.begins_with("link") or key.begins_with("maglev") or key in ["immigration","baggage_claim","day_welcome","day_documents","day_claim","day_balcony","nanjing_road_exit"]:
+		chapter = "chapter_01_arrival"
+	# Continuous terminal sections are subassemblies, not transition destinations.
+	var folder := chapter+"/"
+	if key in ["pudong_gate","pudong_corridor","pudong_rest_area","pudong_information","pudong_baggage_passage","pudong_customs","pudong_rail_link","link_walk_section_0","link_walk_section_1","link_walk_section_2"]:
+		folder += "parts/"
+	return DIRECTORY+folder+key+".tscn"
+
+const ALIASES := {"S03":"immigration","S05":"baggage_claim","S09-night-street":"night_street","S09-hotel":"hotel_exterior","S09-curb":"nanjing_road_exit","S02":"pudong_terminal","S02-water":"pudong_terminal","S04":"pudong_terminal","S07":"pudong_terminal","S08":"pudong_terminal","customs":"pudong_terminal","corridor":"pudong_terminal"}
+var current: Node2D
+var current_key := ""
+var chunks := PackedStringArray()
+
+func select(room: String, stage: String = "") -> void:
+	var key: String = ALIASES.get(room, room)
+	if room in ["day_hall","day_platform","day_exit"]:
+		key += "_exit" if room=="day_exit" else "_normal"
+	elif room=="day_train":
+		key += "_west" if stage=="west_train" else "_normal"
+	if current_key==key:
+		return
+	current_key = key
+	if is_instance_valid(current):
+		remove_child(current)
+		current.queue_free()
+	current = null
+	chunks.clear()
+	if key.is_empty():
+		return
+	var path := scene_path(key)
+	if not ResourceLoader.exists(path):
+		return
+	var packed := load(path) as PackedScene
+	if packed == null:
+		return
+	current = packed.instantiate() as Node2D
+	add_child(current)
+	chunks = current.get_meta("native_chunks",PackedStringArray())
+
+func has_chunk(key: String) -> bool:
+	return is_instance_valid(current) and key in chunks
+
+func point(path: String, fallback: Vector2) -> Vector2:
+	if not is_instance_valid(current):
+		return fallback
+	var marker := current.get_node_or_null(path) as Marker2D
+	# Older recipes uniquified names across groups, even though Godot only requires
+	# sibling names to be unique. Honour those authored objective markers too.
+	if marker == null and path.begins_with("Objectives/"):
+		var key := path.trim_prefix("Objectives/")
+		if current.has_node("SpawnPoints/"+key):
+			marker = current.get_node_or_null(path+"_2") as Marker2D
+	if marker == null:
+		return fallback
+	return current.to_local(marker.global_position)+Vector2(float(current.get_meta("world_origin_x",0)),0)
+
+func sync_camera(art) -> void:
+	select(art.room,art.day.stage)
+	visible = is_instance_valid(current) and not (art.ticket_view or (art.descending and art.room!="day_balcony") or art.desk or art.taxi_ride or art.ride>=0)
+	if not visible:
+		return
+	var origin := float(current.get_meta("world_origin_x",0))
+	var horizontal: bool = current.get_meta("scroll_x",true)
+	position = Vector2(origin-art.scroll() if horizontal else 0.0,-art.vertical_scroll())
+	if has_chunk("native_terminal_strip"):
+		var jet := current.get_node_or_null("Environment/pudong_corridor/Environment/ApronJet") as TextureRect
+		if jet != null:
+			# The authored size and height stay fixed; only the aircraft motion changes.
+			var x := roundf(fposmod(art.elapsed*34,802))-158
+			if not jet.has_meta("base_size"):
+				jet.set_meta("base_size",jet.size)
+				jet.texture = jet.texture.duplicate()
+			var base_size: Vector2 = jet.get_meta("base_size")
+			var left := maxf(0,-x)
+			var width := minf(base_size.x-left,640-x-left)
+			jet.visible = width>0
+			if width>0:
+				var crop := jet.texture as AtlasTexture
+				jet.position.x = x+left
+				jet.size.x = width
+				if crop != null:
+					crop.region = Rect2(left*304/base_size.x,0,width*304/base_size.x,126)
+	if has_chunk("native_metro") and art.room=="day_train":
+		var pillars := current.get_node_or_null("Environment/MovingPillars") as Node2D
+		if pillars != null:
+			pillars.position.x = -int(fposmod((art.elapsed-art.day.started)*130,160))
+	if has_chunk("native_express"):
+		var elapsed: float = art.elapsed-art.day.started
+		var view: Texture2D = preload("res://assets/art/backgrounds/jiangnan.png") if elapsed>=8 else preload("res://assets/art/backgrounds/shanghai_riverside_panorama.png")
+		var index := 0
+		for child in current.get_node("Environment").get_children():
+			if child.name.begins_with("ExpressWindow") and child is TextureRect:
+				var window := child as TextureRect
+				var t := window.texture as AtlasTexture
+				if t == null:
+					continue
+				if not window.has_meta("animated"):
+					t = t.duplicate() as AtlasTexture
+					window.texture = t
+					window.set_meta("animated",true)
+				t.atlas = view
+				t.region = Rect2(int(fposmod(elapsed*120+index*128,view.get_width()-128)),135 if elapsed>=8 else 108,128,57)
+				index += 1
+	if has_chunk("native_shop_clerk"):
+		art.shop.set_obstacles(collision_rects())
+	if has_chunk("native_hongqiao") and art.room=="day_rail":
+		art.hongqiao.blocks.assign(collision_rects())
+	if has_chunk("native_hotel_state"):
+		_sync_hotel(art)
+	if has_chunk("native_shop_clerk"):
+		var clerk := current.get_node_or_null("Environment/Cashier") as TextureRect
+		if clerk != null and not clerk.has_meta("initialized"):
+			var t := AtlasTexture.new()
+			t.atlas = art.Traveller.sheet(3,[2,1,0,0,0,1,0],preload("res://assets/art/characters/store_uniform.png"))
+			t.region = Rect2(0,0,64,96)
+			clerk.texture = t
+			clerk.set_meta("initialized",true)
+	if has_chunk("native_pingjiang_full"):
+		var motion := current.get_node_or_null("Environment/CanalMotion") as Node2D
+		if motion != null and not motion.has_meta("connected"):
+			motion.draw.connect(_draw_canal.bind(motion,art))
+			motion.set_meta("connected",true)
+		if motion != null:
+			motion.queue_redraw()
+		var tick := int(art.elapsed*5)
+		for child in current.get_node("Environment").get_children():
+			if child is TextureRect and child.name.begins_with("Water"):
+				var water := child as TextureRect
+				var crop := water.texture as AtlasTexture
+				if crop == null:
+					continue
+				if not water.has_meta("animated"):
+					crop = crop.duplicate() as AtlasTexture
+					water.texture = crop
+					water.set_meta("animated",true)
+				var phase := int(water.position.y/96) if water.position.y>=544 else int(water.position.x/128)
+				var frame_width := mini(128,roundi(water.size.x))
+				crop.region = Rect2(128*((tick+phase)%4)+(128-frame_width),64,frame_width,96)
+	if current_key=="day_suzhou_market":
+		var cook := current.get_node_or_null("Environment/Cook") as TextureRect
+		if cook != null and not cook.has_meta("initialized"):
+			var t := AtlasTexture.new()
+			t.atlas = art.Traveller.sheet(3,[3,0,4,0,0,0,2],preload("res://assets/art/characters/market_jacket.png"))
+			t.region = Rect2(0,0,64,96)
+			cook.texture = t
+			cook.set_meta("initialized",true)
+
+func collision_rects() -> Array[Rect2]:
+	var boxes: Array[Rect2] = []
+	if not is_instance_valid(current):
+		return boxes
+	for body in current.get_node("Collisions").get_children():
+		var shape := body.get_node_or_null("Shape") as CollisionShape2D
+		if shape == null or shape.disabled or not shape.shape is RectangleShape2D:
+			continue
+		var size: Vector2 = (shape.shape as RectangleShape2D).size * shape.global_scale.abs()
+		var center := current.to_local(shape.global_position)
+		boxes.append(Rect2(center-size*0.5,size))
+	return boxes
+
+func sync_locals(layout: Dictionary) -> void:
+	if not has_chunk("native_market_locals"):
+		return
+	for i in layout.get("locals",[]).size():
+		var local := current.get_node_or_null("NPCs/Local_"+str(i)) as Node2D
+		if local != null:
+			layout.locals[i].x = local.position.x
+			layout.locals[i].y = local.position.y
+	if current_key=="day_suzhou_market":
+		var tables := []
+		for child in current.get_node("Environment").get_children():
+			if child.name.begins_with("DiningTable") and child is Control:
+				tables.append([child.position.x,child.position.y])
+		layout.tables = tables
+
+func _draw_canal(canvas: Node2D, art) -> void:
+	var t: float = art.elapsed
+	var fish := preload("res://assets/art/props/koi.png")
+	var boat := preload("res://assets/art/props/sampan.png")
+	var map: Dictionary = art.day.walks.rooms["day_pingjiang"]
+	for i in 12:
+		canvas.draw_texture(fish,Vector2(int(map.bridges[i%3])+roundi(124+48*sin(t*.55+i*3)),roundi(345+34*sin(t*.85+i))))
+	for i in 2:
+		canvas.draw_texture(boat,Vector2(roundi(fposmod(t*29+846*i+460,1770))-180,306+i*52+roundi(sin(t*2)*2)))
+	for i in 6:
+		canvas.draw_texture(fish,Vector2(656+i*28,550+int(fposmod(t*20+i*137,735))))
+
+# Native fixture geometry is also the source for the existing movement solver.
+func baggage_rect(index: int) -> Rect2:
+	var center := Vector2(160+320*(index%2),105+180*int(index/2))
+	var fallback := Rect2(center-Vector2(126,42),Vector2(252,84))
+	if not is_instance_valid(current):
+		return fallback
+	var layout_path := "Environment/BaggageLayout"
+	if current_key=="pudong_terminal":
+		layout_path = "Environment/pudong_baggage_passage/Environment/BaggageHall/Environment/BaggageLayout"
+	var layout := current.get_node_or_null(layout_path) as Node2D
+	if layout == null:
+		return fallback
+	var carousel := layout.get_node_or_null("Carousel"+str(index+1)) as TextureRect
+	if carousel == null:
+		return Rect2()
+	return Rect2(layout.to_local(carousel.global_position),carousel.size*carousel.scale.abs())
+
+func _sync_hotel(art) -> void:
+	var window := current.get_node_or_null("Environment/WindowView") as TextureRect
+	if window != null and window.texture is AtlasTexture:
+		var window_atlas := window.texture as AtlasTexture
+		if not window.has_meta("night_atlas"):
+			window_atlas = window_atlas.duplicate() as AtlasTexture
+			# Normalise the original reference crop only if it is the default recipe.
+			if window_atlas.atlas.resource_path=="res://assets/art/backgrounds/hotel_guest.png" and window_atlas.region==Rect2(108,15,149,126):
+				var factor := window_atlas.atlas.get_size()/Vector2(640,360)
+				window_atlas.region = Rect2(Vector2(108,15)*factor,Vector2(149,126)*factor)
+			window.set_meta("night_atlas",window_atlas)
+			window.texture = window_atlas
+		var night := window.get_meta("night_atlas") as AtlasTexture
+		var morning: Texture2D = preload("res://assets/art/backgrounds/hotel_morning.png")
+		if art.day.stage=="wake":
+			if (window.texture as AtlasTexture).atlas != morning:
+				var day_atlas := night.duplicate() as AtlasTexture
+				day_atlas.atlas = morning
+				var factor := morning.get_size()/night.atlas.get_size()
+				day_atlas.region = Rect2(night.region.position*factor,night.region.size*factor)
+				window.texture = day_atlas
+		elif window.texture != night:
+			window.texture = night
+	var minibar := current.get_node_or_null("Environment/Minibar") as TextureRect
+	if minibar != null and minibar.texture is AtlasTexture:
+		var minibar_atlas := minibar.texture as AtlasTexture
+		var region := Rect2(48 if art.minibar_open else 0,0,48,56)
+		if minibar_atlas.region != region:
+			minibar_atlas = minibar_atlas.duplicate() as AtlasTexture
+			minibar_atlas.region = region
+			minibar.texture = minibar_atlas

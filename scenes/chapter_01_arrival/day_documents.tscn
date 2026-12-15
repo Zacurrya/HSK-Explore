@@ -1,0 +1,767 @@
+[gd_scene format=3 uid="uid://c2jafd3ais22m"]
+
+[ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
+[ext_resource type="Texture2D" uid="uid://bmcdf6b5wytqn" path="res://assets/art/props/airport_native.png" id="R3"]
+[ext_resource type="Texture2D" uid="uid://dcy4tv5ng2gqi" path="res://assets/art/props/shanghai_metro.png" id="R4"]
+[ext_resource type="Texture2D" uid="uid://dqftrk6i1vnev" path="res://assets/art/props/gate_furniture.png" id="R5"]
+[ext_resource type="Texture2D" uid="uid://bv0to8n7xhsb" path="res://assets/art/props/concourse.png" id="R6"]
+[ext_resource type="Texture2D" uid="uid://xtoob0one3u0" path="res://assets/art/characters/pudong_people.png" id="R7"]
+
+[ext_resource type="TileSet" path="res://assets/tilesets/airport_native.tres" id="AirportTiles"]
+
+[sub_resource type="AtlasTexture" id="Atlas1"]
+atlas = ExtResource("R3")
+region = Rect2(512, 480, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Atlas2"]
+atlas = ExtResource("R4")
+region = Rect2(320, 0, 128, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas3"]
+atlas = ExtResource("R3")
+region = Rect2(512, 480, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Atlas4"]
+atlas = ExtResource("R4")
+region = Rect2(320, 0, 128, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas5"]
+atlas = ExtResource("R3")
+region = Rect2(512, 480, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Atlas6"]
+atlas = ExtResource("R4")
+region = Rect2(320, 0, 128, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas7"]
+atlas = ExtResource("R3")
+region = Rect2(512, 480, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Atlas8"]
+atlas = ExtResource("R4")
+region = Rect2(320, 0, 128, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas9"]
+atlas = ExtResource("R3")
+region = Rect2(512, 480, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Atlas10"]
+atlas = ExtResource("R4")
+region = Rect2(320, 0, 128, 32)
+
+[sub_resource type="AtlasTexture" id="Atlas11"]
+atlas = ExtResource("R3")
+region = Rect2(0, 480, 128, 128)
+
+[sub_resource type="AtlasTexture" id="Atlas152"]
+atlas = ExtResource("R5")
+region = Rect2(0, 0, 192, 88)
+
+[sub_resource type="AtlasTexture" id="Atlas153"]
+atlas = ExtResource("R5")
+region = Rect2(0, 0, 192, 88)
+
+[sub_resource type="AtlasTexture" id="Atlas154"]
+atlas = ExtResource("R5")
+region = Rect2(0, 0, 192, 88)
+
+[sub_resource type="AtlasTexture" id="Atlas155"]
+atlas = ExtResource("R5")
+region = Rect2(0, 0, 192, 88)
+
+[sub_resource type="AtlasTexture" id="Atlas156"]
+atlas = ExtResource("R6")
+region = Rect2(150, 49, 56, 52)
+
+[sub_resource type="AtlasTexture" id="Atlas157"]
+atlas = ExtResource("R6")
+region = Rect2(150, 49, 56, 52)
+
+[sub_resource type="AtlasTexture" id="Atlas159"]
+atlas = ExtResource("R3")
+region = Rect2(256, 192, 64, 50)
+
+[sub_resource type="AtlasTexture" id="Atlas160"]
+atlas = ExtResource("R7")
+region = Rect2(256, 192, 128, 192)
+
+[sub_resource type="AtlasTexture" id="Atlas161"]
+atlas = ExtResource("R7")
+region = Rect2(256, 0, 128, 192)
+
+[sub_resource type="AtlasTexture" id="Atlas162"]
+atlas = ExtResource("R7")
+region = Rect2(384, 576, 128, 192)
+
+[sub_resource type="AtlasTexture" id="Atlas164"]
+atlas = ExtResource("R3")
+region = Rect2(256, 192, 64, 50)
+
+[sub_resource type="AtlasTexture" id="Atlas166"]
+atlas = ExtResource("R3")
+region = Rect2(256, 192, 64, 50)
+
+[sub_resource type="AtlasTexture" id="Atlas168"]
+atlas = ExtResource("R3")
+region = Rect2(256, 192, 64, 50)
+
+[node name="DayDocuments" type="Node2D" unique_id=154596537]
+texture_filter = 1
+metadata/native_chunks = PackedStringArray("airport_floor", "day_documents")
+metadata/world_origin_x = 0
+metadata/scroll_x = true
+
+[node name="Environment" type="Node2D" parent="." unique_id=2025388261]
+
+[node name="Background" type="ColorRect" parent="Environment" unique_id=1043586876]
+offset_right = 640.0
+offset_bottom = 576.0
+mouse_filter = 2
+color = Color(0.094118, 0.141176, 0.239216, 1)
+
+[node name="Wall" type="TextureRect" parent="Environment" unique_id=787110203]
+offset_top = 32.0
+offset_right = 128.0
+offset_bottom = 160.0
+mouse_filter = 2
+texture = SubResource("Atlas1")
+expand_mode = 1
+
+[node name="Trim" type="TextureRect" parent="Environment" unique_id=266803866]
+offset_right = 128.0
+offset_bottom = 32.0
+mouse_filter = 2
+texture = SubResource("Atlas2")
+expand_mode = 1
+
+[node name="Wall_2" type="TextureRect" parent="Environment" unique_id=1586208997]
+offset_left = 128.0
+offset_top = 32.0
+offset_right = 256.0
+offset_bottom = 160.0
+mouse_filter = 2
+texture = SubResource("Atlas3")
+expand_mode = 1
+
+[node name="Trim_2" type="TextureRect" parent="Environment" unique_id=1100818065]
+offset_left = 128.0
+offset_right = 256.0
+offset_bottom = 32.0
+mouse_filter = 2
+texture = SubResource("Atlas4")
+expand_mode = 1
+
+[node name="Wall_3" type="TextureRect" parent="Environment" unique_id=1111009113]
+offset_left = 256.0
+offset_top = 32.0
+offset_right = 384.0
+offset_bottom = 160.0
+mouse_filter = 2
+texture = SubResource("Atlas5")
+expand_mode = 1
+
+[node name="Trim_3" type="TextureRect" parent="Environment" unique_id=1140280608]
+offset_left = 256.0
+offset_right = 384.0
+offset_bottom = 32.0
+mouse_filter = 2
+texture = SubResource("Atlas6")
+expand_mode = 1
+
+[node name="Wall_4" type="TextureRect" parent="Environment" unique_id=1158812878]
+offset_left = 384.0
+offset_top = 32.0
+offset_right = 512.0
+offset_bottom = 160.0
+mouse_filter = 2
+texture = SubResource("Atlas7")
+expand_mode = 1
+
+[node name="Trim_4" type="TextureRect" parent="Environment" unique_id=1512775345]
+offset_left = 384.0
+offset_right = 512.0
+offset_bottom = 32.0
+mouse_filter = 2
+texture = SubResource("Atlas8")
+expand_mode = 1
+
+[node name="Wall_5" type="TextureRect" parent="Environment" unique_id=328311608]
+offset_left = 512.0
+offset_top = 32.0
+offset_right = 640.0
+offset_bottom = 160.0
+mouse_filter = 2
+texture = SubResource("Atlas9")
+expand_mode = 1
+
+[node name="Trim_5" type="TextureRect" parent="Environment" unique_id=43864062]
+offset_left = 512.0
+offset_right = 640.0
+offset_bottom = 32.0
+mouse_filter = 2
+texture = SubResource("Atlas10")
+expand_mode = 1
+
+[node name="Immigration" type="Node2D" parent="Environment" unique_id=955919748]
+position = Vector2(14, 42)
+
+[node name="Door" type="TextureRect" parent="Environment/Immigration" unique_id=731764683]
+offset_left = 58.0
+offset_top = -10.0
+offset_right = 186.0
+offset_bottom = 118.0
+mouse_filter = 2
+texture = SubResource("Atlas11")
+expand_mode = 1
+
+[node name="Background" type="ColorRect" parent="Environment/Immigration/Door" unique_id=21666681]
+z_index = 1
+layout_mode = 0
+offset_left = 24.0
+offset_top = 8.0
+offset_right = 105.0
+offset_bottom = 27.0
+mouse_filter = 2
+color = Color(0.094118, 0.141176, 0.239216, 1)
+
+[node name="Text" type="Label" parent="Environment/Immigration/Door/Background" unique_id=1189792440]
+layout_mode = 0
+offset_left = 8.0
+offset_right = 73.0
+offset_bottom = 15.0
+theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
+theme_override_fonts/font = ExtResource("R1")
+theme_override_font_sizes/font_size = 10
+text = "IMMIGRATION"
+
+[node name="AirportFloor" type="TileMapLayer" parent="Environment"]
+texture_filter = 1
+tile_map_data = PackedByteArray("AAAAAAsAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA4AAAAAAAAAAAAAAA8AAAAAAAAAAAAAABAAAAAAAAAAAAAAABEAAAAAAAAAAAABAAsAAAAAAAAAAAABAAwAAAAAAAAAAAABAA0AAAAAAAAAAAABAA4AAAAAAAAAAAABAA8AAAAAAAAAAAABABAAAAAAAAAAAAABABEAAAAAAAAAAAACAAsAAAAAAAAAAAACAAwAAAAAAAAAAAACAA0AAAAAAAAAAAACAA4AAAAAAAAAAAACAA8AAAAAAAAAAAACABAAAAAAAAAAAAACABEAAAAAAAAAAAADAAsAAAAAAAAAAAADAAwAAAAAAAAAAAADAA0AAAAAAAAAAAADAA4AAAAAAAAAAAADAA8AAAAAAAAAAAADABAAAAAAAAAAAAADABEAAAAAAAAAAAAEAAsAAAAAAAAAAAAEAAwAAAAAAAAAAAAEAA0AAAAAAAAAAAAEAA4AAAAAAAAAAAAEAA8AAAAAAAAAAAAEABAAAAAAAAAAAAAEABEAAAAAAAAAAAAFAAsAAAAAAAAAAAAFAAwAAAAAAAAAAAAFAA0AAAAAAAAAAAAFAA4AAAAAAAAAAAAFAA8AAAAAAAAAAAAFABAAAAAAAAAAAAAFABEAAAAAAAAAAAAGAAsAAAAAAAAAAAAGAAwAAAAAAAAAAAAGAA0AAAAAAAAAAAAGAA4AAAAAAAAAAAAGAA8AAAAAAAAAAAAGABAAAAAAAAAAAAAGABEAAAAAAAAAAAAHAAsAAAAAAAAAAAAHAAwAAAAAAAAAAAAHAA0AAAAAAAAAAAAHAA4AAAAAAAAAAAAHAA8AAAAAAAAAAAAHABAAAAAAAAAAAAAHABEAAAAAAAAAAAAIAAsAAAAAAAAAAAAIAAwAAAAAAAAAAAAIAA0AAAAAAAAAAAAIAA4AAAAAAAAAAAAIAA8AAAAAAAAAAAAIABAAAAAAAAAAAAAIABEAAAAAAAAAAAAJAAsAAAAAAAAAAAAJAAwAAAAAAAAAAAAJAA0AAAAAAAAAAAAJAA4AAAAAAAAAAAAJAA8AAAAAAAAAAAAJABAAAAAAAAAAAAAJABEAAAAAAAAAAAAKAAsAAAAAAAAAAAAKAAwAAAAAAAAAAAAKAA0AAAAAAAAAAAAKAA4AAAAAAAAAAAAKAA8AAAAAAAAAAAAKABAAAAAAAAAAAAAKABEAAAAAAAAAAAALAAsAAAAAAAAAAAALAAwAAAAAAAAAAAALAA0AAAAAAAAAAAALAA4AAAAAAAAAAAALAA8AAAAAAAAAAAALABAAAAAAAAAAAAALABEAAAAAAAAAAAAMAAsAAAAAAAAAAAAMAAwAAAAAAAAAAAAMAA0AAAAAAAAAAAAMAA4AAAAAAAAAAAAMAA8AAAAAAAAAAAAMABAAAAAAAAAAAAAMABEAAAAAAAAAAAANAAsAAAAAAAAAAAANAAwAAAAAAAAAAAANAA0AAAAAAAAAAAANAA4AAAAAAAAAAAANAA8AAAAAAAAAAAANABAAAAAAAAAAAAANABEAAAAAAAAAAAAOAAsAAAAAAAAAAAAOAAwAAAAAAAAAAAAOAA0AAAAAAAAAAAAOAA4AAAAAAAAAAAAOAA8AAAAAAAAAAAAOABAAAAAAAAAAAAAOABEAAAAAAAAAAAAPAAsAAAAAAAAAAAAPAAwAAAAAAAAAAAAPAA0AAAAAAAAAAAAPAA4AAAAAAAAAAAAPAA8AAAAAAAAAAAAPABAAAAAAAAAAAAAPABEAAAAAAAAAAAAQAAsAAAAAAAAAAAAQAAwAAAAAAAAAAAAQAA0AAAAAAAAAAAAQAA4AAAAAAAAAAAAQAA8AAAAAAAAAAAAQABAAAAAAAAAAAAAQABEAAAAAAAAAAAARAAsAAAAAAAAAAAARAAwAAAAAAAAAAAARAA0AAAAAAAAAAAARAA4AAAAAAAAAAAARAA8AAAAAAAAAAAARABAAAAAAAAAAAAARABEAAAAAAAAAAAASAAsAAAAAAAAAAAASAAwAAAAAAAAAAAASAA0AAAAAAAAAAAASAA4AAAAAAAAAAAASAA8AAAAAAAAAAAASABAAAAAAAAAAAAASABEAAAAAAAAAAAATAAsAAAAAAAAAAAATAAwAAAAAAAAAAAATAA0AAAAAAAAAAAATAA4AAAAAAAAAAAATAA8AAAAAAAAAAAATABAAAAAAAAAAAAATABEAAAAAAAAAAAAIAAYAAAAAAAAAAAAIAAcAAAAAAAAAAAAIAAgAAAAAAAAAAAAIAAkAAAAAAAAAAAAIAAoAAAAAAAAAAAAJAAYAAAAAAAAAAAAJAAcAAAAAAAAAAAAJAAgAAAAAAAAAAAAJAAkAAAAAAAAAAAAJAAoAAAAAAAAAAAAKAAYAAAAAAAAAAAAKAAcAAAAAAAAAAAAKAAgAAAAAAAAAAAAKAAkAAAAAAAAAAAAKAAoAAAAAAAAAAAALAAYAAAAAAAAAAAALAAcAAAAAAAAAAAALAAgAAAAAAAAAAAALAAkAAAAAAAAAAAALAAoAAAAAAAAAAAAEAAYAAAAAAAAAAAAEAAcAAAAAAAAAAAAEAAgAAAAAAAAAAAAEAAkAAAAAAAAAAAAEAAoAAAAAAAAAAAAFAAYAAAAAAAAAAAAFAAcAAAAAAAAAAAAFAAgAAAAAAAAAAAAFAAkAAAAAAAAAAAAFAAoAAAAAAAAAAAAGAAYAAAAAAAAAAAAGAAcAAAAAAAAAAAAGAAgAAAAAAAAAAAAGAAkAAAAAAAAAAAAGAAoAAAAAAAAAAAAHAAYAAAAAAAAAAAAHAAcAAAAAAAAAAAAHAAgAAAAAAAAAAAAHAAkAAAAAAAAAAAAHAAoAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAAoAAAAAAAAAAAABAAYAAAAAAAAAAAABAAcAAAAAAAAAAAABAAgAAAAAAAAAAAABAAkAAAAAAAAAAAABAAoAAAAAAAAAAAACAAYAAAAAAAAAAAACAAcAAAAAAAAAAAACAAgAAAAAAAAAAAACAAkAAAAAAAAAAAACAAoAAAAAAAAAAAADAAYAAAAAAAAAAAAAAAUAAAAAAAAAAAABAAUAAAAAAAAAAAACAAUAAAAAAAAAAAADAAUAAAAAAAAAAAAEAAUAAAAAAAAAAAAFAAUAAAAAAAAAAAAGAAUAAAAAAAAAAAAHAAUAAAAAAAAAAAAIAAUAAAAAAAAAAAAJAAUAAAAAAAAAAAAKAAUAAAAAAAAAAAALAAUAAAAAAAAAAAADAAcAAAAAAAAAAAADAAgAAAAAAAAAAAADAAkAAAAAAAAAAAADAAoAAAAAAAAAAAAQAAUAAAAAAAAAAAAQAAYAAAAAAAAAAAAQAAcAAAAAAAAAAAAQAAgAAAAAAAAAAAAQAAkAAAAAAAAAAAAQAAoAAAAAAAAAAAARAAUAAAAAAAAAAAARAAYAAAAAAAAAAAARAAcAAAAAAAAAAAARAAgAAAAAAAAAAAARAAkAAAAAAAAAAAARAAoAAAAAAAAAAAASAAUAAAAAAAAAAAASAAYAAAAAAAAAAAASAAcAAAAAAAAAAAASAAgAAAAAAAAAAAASAAkAAAAAAAAAAAASAAoAAAAAAAAAAAATAAUAAAAAAAAAAAATAAYAAAAAAAAAAAATAAcAAAAAAAAAAAATAAgAAAAAAAAAAAATAAkAAAAAAAAAAAATAAoAAAAAAAAAAAAMAAUAAAAAAAAAAAAMAAYAAAAAAAAAAAAMAAcAAAAAAAAAAAAMAAgAAAAAAAAAAAAMAAkAAAAAAAAAAAAMAAoAAAAAAAAAAAANAAUAAAAAAAAAAAANAAYAAAAAAAAAAAANAAcAAAAAAAAAAAANAAgAAAAAAAAAAAANAAkAAAAAAAAAAAANAAoAAAAAAAAAAAAOAAUAAAAAAAAAAAAOAAYAAAAAAAAAAAAOAAcAAAAAAAAAAAAOAAgAAAAAAAAAAAAOAAkAAAAAAAAAAAAOAAoAAAAAAAAAAAAPAAUAAAAAAAAAAAAPAAYAAAAAAAAAAAAPAAcAAAAAAAAAAAAPAAgAAAAAAAAAAAAPAAkAAAAAAAAAAAAPAAoAAAAAAAAAAAA=")
+tile_set = ExtResource("AirportTiles")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[node name="Bench" type="TextureRect" parent="Environment" unique_id=1380645355]
+offset_left = 17.0
+offset_top = 329.0
+offset_right = 113.0
+offset_bottom = 373.0
+mouse_filter = 2
+texture = SubResource("Atlas152")
+expand_mode = 1
+
+[node name="Bench_2" type="TextureRect" parent="Environment" unique_id=651989276]
+offset_left = 17.0
+offset_top = 410.0
+offset_right = 113.0
+offset_bottom = 454.0
+mouse_filter = 2
+texture = SubResource("Atlas153")
+expand_mode = 1
+
+[node name="Bench_3" type="TextureRect" parent="Environment" unique_id=1614998622]
+offset_left = 129.0
+offset_top = 329.0
+offset_right = 225.0
+offset_bottom = 373.0
+mouse_filter = 2
+texture = SubResource("Atlas154")
+expand_mode = 1
+
+[node name="Bench_4" type="TextureRect" parent="Environment" unique_id=250244234]
+offset_left = 129.0
+offset_top = 410.0
+offset_right = 225.0
+offset_bottom = 454.0
+mouse_filter = 2
+texture = SubResource("Atlas155")
+expand_mode = 1
+
+[node name="Plant" type="TextureRect" parent="Environment" unique_id=1560244121]
+offset_left = 248.0
+offset_top = 320.0
+offset_right = 304.0
+offset_bottom = 372.0
+mouse_filter = 2
+texture = SubResource("Atlas156")
+expand_mode = 1
+
+[node name="Plant_2" type="TextureRect" parent="Environment" unique_id=1678100901]
+offset_left = 248.0
+offset_top = 400.0
+offset_right = 304.0
+offset_bottom = 452.0
+mouse_filter = 2
+texture = SubResource("Atlas157")
+expand_mode = 1
+
+[node name="Desk_2" type="TextureRect" parent="Environment" unique_id=640814551]
+offset_left = 480.0
+offset_top = 136.0
+offset_right = 544.0
+offset_bottom = 186.0
+mouse_filter = 2
+texture = SubResource("Atlas159")
+expand_mode = 1
+
+[node name="Passenger" type="Node2D" parent="Environment" unique_id=449260432]
+position = Vector2(346, 418)
+
+[node name="PassengerShadow" type="ColorRect" parent="Environment/Passenger" unique_id=1689233215]
+offset_left = -12.96
+offset_top = -3.0
+offset_right = 12.96
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.286275, 0.156863, 0.266667, 0.4)
+
+[node name="PassengerSprite" type="TextureRect" parent="Environment/Passenger" unique_id=2068501830]
+offset_left = -18.0
+offset_top = -54.0
+offset_right = 18.0
+mouse_filter = 2
+texture = SubResource("Atlas160")
+expand_mode = 1
+
+[node name="Passenger_2" type="Node2D" parent="Environment" unique_id=1364054114]
+position = Vector2(440, 419)
+
+[node name="PassengerShadow_2" type="ColorRect" parent="Environment/Passenger_2" unique_id=727587967]
+offset_left = -12.96
+offset_top = -3.0
+offset_right = 12.96
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.286275, 0.156863, 0.266667, 0.4)
+
+[node name="PassengerSprite_2" type="TextureRect" parent="Environment/Passenger_2" unique_id=2140853332]
+offset_left = -18.0
+offset_top = -54.0
+offset_right = 18.0
+mouse_filter = 2
+texture = SubResource("Atlas161")
+expand_mode = 1
+
+[node name="Child" type="Node2D" parent="Environment" unique_id=808316917]
+position = Vector2(468, 434)
+
+[node name="ChildShadow" type="ColorRect" parent="Environment/Child" unique_id=1617796526]
+offset_left = -9.36
+offset_top = -3.0
+offset_right = 9.36
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.286275, 0.156863, 0.266667, 0.4)
+
+[node name="ChildSprite" type="TextureRect" parent="Environment/Child" unique_id=967205433]
+offset_left = -13.0
+offset_top = -39.0
+offset_right = 13.0
+mouse_filter = 2
+texture = SubResource("Atlas162")
+expand_mode = 1
+
+[node name="FormCheck" type="Node2D" parent="Environment" unique_id=209685331]
+position = Vector2(333, 337)
+
+[node name="Background" type="ColorRect" parent="Environment/FormCheck" unique_id=739843389]
+offset_left = 211.0
+offset_top = -257.0
+offset_right = 286.0
+offset_bottom = -238.0
+mouse_filter = 2
+color = Color(0.094118, 0.141176, 0.239216, 1)
+
+[node name="Text" type="Label" parent="Environment/FormCheck" unique_id=981706971]
+offset_left = 219.0
+offset_top = -257.0
+offset_right = 281.0
+offset_bottom = -242.0
+theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
+theme_override_fonts/font = ExtResource("R1")
+theme_override_font_sizes/font_size = 10
+text = "FORM CHECK"
+
+[node name="Immigration_2" type="Node2D" parent="Environment" unique_id=531654872]
+position = Vector2(23, 319)
+
+[node name="Highlight" type="ColorRect" parent="Environment/Immigration_2" unique_id=1377790042]
+offset_right = 103.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(0.454902, 0.521569, 0.607843, 1)
+
+[node name="Assistant" type="Node2D" parent="Environment" unique_id=967964458]
+position = Vector2(298, 175)
+
+[node name="AssistantShadow" type="ColorRect" parent="Environment/Assistant" unique_id=964165342]
+offset_left = -12.96
+offset_top = -3.0
+offset_right = 12.96
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.286275, 0.156863, 0.266667, 0.4)
+
+[node name="Desk_3" type="TextureRect" parent="Environment" unique_id=1664360501]
+offset_left = 278.0
+offset_top = 135.0
+offset_right = 342.0
+offset_bottom = 185.0
+mouse_filter = 2
+texture = SubResource("Atlas164")
+expand_mode = 1
+
+[node name="Assistant_2" type="Node2D" parent="Environment" unique_id=1502573149]
+position = Vector2(419, 175)
+
+[node name="AssistantShadow_2" type="ColorRect" parent="Environment/Assistant_2" unique_id=745171685]
+offset_left = -12.96
+offset_top = -3.0
+offset_right = 12.96
+offset_bottom = 2.0
+mouse_filter = 2
+color = Color(0.286275, 0.156863, 0.266667, 0.4)
+
+[node name="Desk_4" type="TextureRect" parent="Environment" unique_id=1584832204]
+offset_left = 376.0
+offset_top = 136.0
+offset_right = 440.0
+offset_bottom = 186.0
+mouse_filter = 2
+texture = SubResource("Atlas166")
+expand_mode = 1
+
+[node name="Assistant_3" type="Node2D" parent="Environment" unique_id=1501273890]
+position = Vector2(540, 175)
+
+[node name="Desk_5" type="TextureRect" parent="Environment" unique_id=815160765]
+offset_left = 568.0
+offset_top = 136.0
+offset_right = 632.0
+offset_bottom = 186.0
+mouse_filter = 2
+texture = SubResource("Atlas168")
+expand_mode = 1
+
+[node name="Assistance" type="Node2D" parent="Environment" unique_id=2076207192]
+position = Vector2(344, 74)
+
+[node name="Background" type="ColorRect" parent="Environment/Assistance" unique_id=1696011175]
+offset_right = 150.0
+offset_bottom = 19.0
+mouse_filter = 2
+color = Color(0.094118, 0.141176, 0.239216, 1)
+
+[node name="Highlight" type="ColorRect" parent="Environment/Assistance" unique_id=652413013]
+offset_right = 150.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(0.454902, 0.521569, 0.607843, 1)
+
+[node name="Text" type="Label" parent="Environment/Assistance" unique_id=939808991]
+offset_left = 9.0
+offset_top = 1.0
+theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
+theme_override_fonts/font = ExtResource("R1")
+theme_override_font_sizes/font_size = 10
+text = "ARRIVAL CARD ASSISTANCE"
+
+[node name="NPCs" type="Node2D" parent="." unique_id=684206482]
+
+[node name="Collisions" type="Node2D" parent="." unique_id=761906113]
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=1223995471]
+
+[node name="documents" type="Marker2D" parent="SpawnPoints" unique_id=94256130]
+position = Vector2(567, 475)
+
+[node name="documents4" type="Marker2D" parent="SpawnPoints" unique_id=1002816308]
+position = Vector2(311, 251)
+
+[node name="documents5" type="Marker2D" parent="SpawnPoints" unique_id=329384435]
+position = Vector2(183, 251)
+
+[node name="documents6" type="Marker2D" parent="SpawnPoints" unique_id=375611410]
+position = Vector2(55, 251)
+
+[node name="documents2" type="Marker2D" parent="SpawnPoints" unique_id=1946520439]
+position = Vector2(567, 251)
+
+[node name="documents3" type="Marker2D" parent="SpawnPoints" unique_id=1844030866]
+position = Vector2(439, 251)
+
+[node name="Objectives" type="Node2D" parent="." unique_id=453085855]
+
+[node name="documents_2" type="Marker2D" parent="Objectives" unique_id=842795147]
+position = Vector2(183, 233)
+
+[node name="inspection" type="Marker2D" parent="Objectives" unique_id=1391171016]
+position = Vector2(63, 218)
+
+[node name="inspection2" type="Marker2D" parent="Objectives" unique_id=1595281908]
+position = Vector2(63, 186)
+
+[node name="inspection3" type="Marker2D" parent="Objectives" unique_id=1113697905]
+position = Vector2(191, 186)
+
+[node name="inspection4" type="Marker2D" parent="Objectives" unique_id=1320979512]
+position = Vector2(319, 186)
+
+[node name="Exits" type="Node2D" parent="." unique_id=2027176085]
