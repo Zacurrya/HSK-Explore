@@ -1,6 +1,6 @@
 extends RefCounted
 ## The taxi image stays still. The rain is drawn in front of it, clipped to the glass.
-const TAXI := preload("res://assets/art/backgrounds/bund_taxi_night.png")
+const TAXI := preload("res://assets/art/cinematics/arrival/bund_taxi_night.png")
 const HOTEL := preload("res://assets/art/backgrounds/hotel_facing.png")
 const TILES := preload("res://assets/art/props/rainy_street_tiles.png")
 const FOLIAGE := preload("res://assets/art/props/street_trees.png")
@@ -12,7 +12,7 @@ static var windscreen := PackedVector2Array([Vector2(45,41),Vector2(251,29),Vect
 
 static func taxi(canvas: Node2D, elapsed: float, residential: bool) -> void:
 	if residential:
-		canvas.draw_texture_rect(preload("res://assets/art/backgrounds/residential_taxi.png"),Rect2(0,0,640,360),false)
+		canvas.draw_texture_rect(preload("res://assets/art/cinematics/arrival/residential_taxi.png"),Rect2(0,0,640,360),false)
 		rain(canvas,elapsed,true,windscreen)
 		return
 	canvas.draw_texture(TAXI,Vector2.ZERO)

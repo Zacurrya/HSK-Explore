@@ -3,7 +3,7 @@ const PixelUI := preload("res://scripts/ui/pixel_ui.gd")
 ## A quiet window-side arrival moment. The captain's announcement provides context;
 ## the vocabulary card highlights useful words without making the pilot a teacher.
 
-const WINDOW_VIEW := "res://assets/art/backgrounds/pudong_window_night.png"
+const WINDOW_VIEW := "res://assets/art/cinematics/arrival/pudong_window_night.png"
 const ARRIVAL_MUSIC := "res://assets/audio/music/music_night_gate_loop.wav"
 const NEXT_SCENE := "res://scenes/shared/journey.tscn"
 
@@ -225,7 +225,7 @@ func _next_page() -> void:
 			next_button.disabled = true
 			back.disabled = true
 			await create_tween().tween_property(fade,"modulate:a",1.0,0.28).finished
-			view.texture = preload("res://assets/art/backgrounds/cabin_forward.png")
+			view.texture = preload("res://assets/art/cinematics/arrival/cabin_forward.png")
 			_show_page()
 			if not announced:
 				announced = true

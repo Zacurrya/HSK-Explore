@@ -3,8 +3,8 @@ extends "res://scripts/journey/layout_canvas.gd"
 const RainyArrival := preload("res://scripts/chapter_01_arrival/rainy_arrival.gd")
 const PEOPLE := preload("res://assets/art/characters/pudong_people.png")
 const Tiles := preload("res://scripts/chapter_01_arrival/terminal_tiles.gd")
-const WINDOW := preload("res://assets/art/backgrounds/pudong_window_night.png")
-const TRAIN := preload("res://assets/art/backgrounds/shanghai_maglev_night.png")
+const WINDOW := preload("res://assets/art/cinematics/arrival/pudong_window_night.png")
+const TRAIN := preload("res://assets/art/cinematics/arrival/shanghai_maglev_night.png")
 const CITY := preload("res://assets/art/backgrounds/shanghai_city.png")
 const NIGHT := Color("#18243d")
 const TEXT := preload("res://assets/art/ui/fonts/noto_sc.otf")
@@ -182,7 +182,7 @@ func _draw() -> void:
 		_descent()
 		return
 	if desk:
-		paint_texture(preload("res://assets/art/backgrounds/immigration_desk.png"),Vector2.ZERO)
+		paint_texture(preload("res://assets/art/cinematics/arrival/immigration_desk.png"),Vector2.ZERO)
 		return
 	if taxi_ride:
 		RainyArrival.taxi(self,elapsed,residential)
@@ -693,7 +693,7 @@ func _seated(x: int,row: int,col: int) -> void:
 	_piece(Rect2(x-24,138,36,5),Rect2(10,31,36,4),SEAT)
 
 func _train() -> void:
-	var panorama := preload("res://assets/art/backgrounds/pudong_rail_panorama.png")
+	var panorama := preload("res://assets/art/cinematics/arrival/pudong_rail_panorama.png")
 	var pan := roundf(320*clampf(ride/6,0,1))
 	_piece(Rect2(0,0,640,242),Rect2(pan,0,1280,484),panorama)
 	_piece(Rect2(0,242,640,10),Rect2(0,699,144,57),TRAIN)

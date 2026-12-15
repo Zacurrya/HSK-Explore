@@ -1,10 +1,10 @@
 extends Node2D
 ## The four world layers share the viewport origin. UI belongs to Journey at z=4.
-const ROOT := "res://assets/art/backgrounds/suzhou_bridge/"
+const ROOT := "res://assets/art/cinematics/suzhou/bridge/"
 const SALUTE := "res://assets/art/cinematics/suzhou/lin_tao_salute_640.png"
 const ALT := preload("res://assets/art/cinematics/suzhou/alternate_salute.png")
 const FAREWELL := preload("res://assets/art/cinematics/suzhou/lin_tao_farewell.png")
-const HELI := preload("res://assets/art/props/canal_helicopter.png")
+const HELI := preload("res://assets/art/cinematics/suzhou/canal_helicopter.png")
 const WILLOW := preload("res://assets/art/props/willow.png")
 const Day := preload("res://scripts/journey/jiangnan_art.gd")
 var game
@@ -15,8 +15,8 @@ var clock := 0.0
 var river_time := 0.0
 var dusk := 0.0
 var expression := -1
-const ROBE := preload("res://assets/art/props/tao_robe.png")
-const GRIP := preload("res://assets/art/props/tao_grip.png")
+const ROBE := preload("res://assets/art/cinematics/suzhou/tao_robe.png")
+const GRIP := preload("res://assets/art/cinematics/suzhou/tao_grip.png")
 var wind := 0.0
 var lift := 0.0
 var rope := 0.0

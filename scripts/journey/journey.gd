@@ -217,7 +217,7 @@ func _picture(texture: Texture2D, at: Vector2) -> TextureRect:
 	return view
 
 func _footwell(dim := false) -> void:
-	var shot := _picture(preload("res://assets/art/backgrounds/cabin_footwell.png"),Vector2.ZERO)
+	var shot := _picture(preload("res://assets/art/cinematics/arrival/cabin_footwell.png"),Vector2.ZERO)
 	shot.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	shot.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	shot.size = Vector2(640,360)

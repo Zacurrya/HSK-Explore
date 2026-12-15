@@ -4,7 +4,7 @@ const PixelUI := preload("res://scripts/ui/pixel_ui.gd")
 const PEOPLE := preload("res://assets/art/characters/pudong_people.png")
 const Tiles := preload("res://scripts/chapter_01_arrival/terminal_tiles.gd")
 const CITY := preload("res://assets/art/backgrounds/shanghai_city.png")
-const TRAIN := preload("res://assets/art/backgrounds/shanghai_maglev_night.png")
+const TRAIN := preload("res://assets/art/cinematics/arrival/shanghai_maglev_night.png")
 
 
 const MODERN_HOTEL := preload("res://assets/art/backgrounds/hotel_facing.png")
@@ -41,7 +41,7 @@ const PICTURES := {
 	"外滩": [WATERFRONT,Rect2(20,847,1214,402)],
 	"河": [WATERFRONT,Rect2(510,267,650,143)],
 	"行李": [preload("res://assets/art/props/rollers.png"),Rect2(0,0,66,32)],
-	"浦东": [preload("res://assets/art/backgrounds/pudong_window_night.png"), Rect2(640,290,640,500)],
+	"浦东": [preload("res://assets/art/cinematics/arrival/pudong_window_night.png"), Rect2(640,290,640,500)],
 	"中国": [preload("res://assets/art/props/china_flag.png"), Rect2(0,0,150,100)],
 	"上海": [CITY, Rect2(0,352,352,320)],
 	"我们": [PEOPLE, Rect2(256,576,256,192)],

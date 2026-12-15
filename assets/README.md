@@ -2,7 +2,8 @@
 
 All game art, audio, and authored content assets live under this directory. Keep source files here and use the existing Godot `.import` sidecars where Godot creates them.
 
-- `art/backgrounds/` — locations, panoramas, sky and parallax layers.
+- `art/backgrounds/` — playable locations, shared panoramas, sky and parallax layers.
+- `art/cinematics/` — cutscene-only backgrounds, close-ups, animation layers and reference artwork, grouped by chapter (`arrival/`, `suzhou/`). Shared gameplay tiles, props, characters and UI stay in their existing asset folders.
 - `art/characters/` — people and player sprites.
 - `art/vehicles/` — aircraft and other vehicles.
 - `art/props/` — objects used in scenes.
@@ -15,13 +16,13 @@ Use descriptive lowercase names with underscores. Keep the original source art a
 
 ## Current assets
 
-- `art/backgrounds/shanghai_skyline_pixel_art.png` — wide Shanghai skyline art retained for reference; no scene loads it. The opening flight draws `art/backgrounds/chapter_one.png`.
-- `art/backgrounds/pudong_window_night.png` — airport-window view used for the pilot dialogue after landing.
-- `art/backgrounds/shanghai_maglev_night.png` — attached night Maglev scene, reserved for the airport-to-city arrival sequence.
+- `art/cinematics/arrival/shanghai_skyline_pixel_art.png` — wide Shanghai skyline art retained for reference; no scene loads it. The opening flight draws `art/cinematics/arrival/chapter_one.png`.
+- `art/cinematics/arrival/pudong_window_night.png` — airport-window view used for the pilot dialogue after landing.
+- `art/cinematics/arrival/shanghai_maglev_night.png` — night Maglev cinematic plate, also sampled for the train vocabulary card.
 - `art/characters/keeper_legacy.png` — small pixel sprite for the tea keeper, used by `scripts/journey/china_map_art.gd`.
-- `art/vehicles/passenger_jet_pixel.png` — earlier plane sprite retained for reference. The opening flight uses `art/vehicles/river_jet.png`.
-- `art/vehicles/passenger_jet_pixel_transparent.png` — transparent cutout for the same earlier sprite, retained for reference.
-- `art/vehicles/a320_side.png` and `art/vehicles/a320_shadow.png` — earlier aircraft assets retained for reference.
+- `art/cinematics/arrival/passenger_jet_pixel.png` — earlier plane sprite retained for reference. The opening flight uses `art/cinematics/arrival/river_jet.png`.
+- `art/cinematics/arrival/passenger_jet_pixel_transparent.png` — transparent cutout for the same earlier sprite, retained for reference.
+- `art/cinematics/arrival/a320_side.png` and `art/cinematics/arrival/a320_shadow.png` — earlier aircraft assets retained for reference.
 - `art/ui/game_icon.png` — pixel-art application icon.
 - `data/curriculum_act1.json` — rough Act 1 curriculum and dialogue guide; keep it as source reference and verify textbook-derived content before extending it.
 - `audio/music/` holds the scene music loops: `river_lights.wav` (menu and flight), `music_night_gate_loop.wav`, `music_rain_loop.wav`, `music_maglev_loop.wav`, `music_riverside_loop.wav`, `music_arrival_loop.wav` and `canal_letters.ogg`. `music_skyline_loop.wav` is retained for reference and is not loaded.
@@ -66,7 +67,7 @@ Compose both presets and custom travellers from custom_body.png (five skin tints
 
 ## Shanghai transit scenes
 
-The menu displays the full 16:9 `art/backgrounds/shanghai_menu.png` behind the HSK Explore wordmark. The flight pans across `art/backgrounds/chapter_one.png`. The gameplay camera keeps a 16:9 frame, with a 640×360 layout at 3× for Full HD. The platform sprite starts at x=56 and its doors align with world x=286, 425 and 560. The 640×360 Maglev interior uses separate scenery, forward-facing seats, moving windows and seated characters. The forward taxi view uses its own windscreen mask for rain. The three cases in `art/props/rollers.png` share 22×32 frames across the carousel, player, bag picker and word cards.
+The menu displays the full 16:9 `art/backgrounds/shanghai_menu.png` behind the HSK Explore wordmark. The flight pans across `art/cinematics/arrival/chapter_one.png`. The gameplay camera keeps a 16:9 frame, with a 640×360 layout at 3× for Full HD. The platform sprite starts at x=56 and its doors align with world x=286, 425 and 560. The 640×360 Maglev interior uses separate scenery, forward-facing seats, moving windows and seated characters. The forward taxi view uses its own windscreen mask for rain. The three cases in `art/props/rollers.png` share 22×32 frames across the carousel, player, bag picker and word cards.
 
 Pixelify Sans is distributed with its SIL Open Font License in `art/ui/fonts/`. The HSK Explore wordmark uses Pixelify Sans. Menu controls, clock and lesson cards share the default UI font at game resolution. Environmental signs use a subset of Noto Sans CJK SC Regular (Adobe, SIL OFL 1.1, see `art/ui/fonts/noto_ofl.txt`). The subset includes the GB 2312 Hanzi set, project text and pinyin. Check coverage when adding words.
 
