@@ -73,6 +73,8 @@ func point(path: String, fallback: Vector2) -> Vector2:
 	if not is_instance_valid(current):
 		return fallback
 	var marker := current.get_node_or_null(path) as Marker2D
+	if marker == null:
+		marker = current.get_node_or_null("Environment/Expansion/"+path) as Marker2D
 	# Older recipes uniquified names across groups, even though Godot only requires
 	# sibling names to be unique. Honour those authored objective markers too.
 	if marker == null and path.begins_with("Objectives/"):
@@ -439,7 +441,7 @@ func authored_collisions() -> Array[Rect2]:
 	var boxes := region_rects("Collisions")
 	if not is_instance_valid(current):
 		return boxes
-	var part := current.get_node_or_null("Expansion/Collisions")
+	var part := current.get_node_or_null("Environment/Expansion/Collisions")
 	if part != null:
 		for body in part.get_children():
 			var shape := body.get_node_or_null("Shape") as CollisionShape2D

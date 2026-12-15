@@ -168,12 +168,12 @@ func tick(delta: float) -> void:
 			game.destination = Vector2.ZERO
 	if is_instance_valid(game.art.locations) and game.art.locations.authored_world_size()!=Vector2.ZERO:
 		var size: Vector2 = game.art.locations.authored_world_size()
-		var from: Vector2 = game.art.feet
-		var proposed: Vector2 = (from+velocity*delta).clamp(Vector2(22,213),size-Vector2(22,35))
-		next = from
+		var origin: Vector2 = game.art.feet
+		var proposed: Vector2 = (origin+velocity*delta).clamp(Vector2(22,213),size-Vector2(22,35))
+		next = origin
 		var obstacles: Array[Rect2] = game.art.locations.authored_collisions()
 		for axis in [0,1]:
-			var candidate := next
+			var candidate: Vector2 = next
 			candidate[axis] = proposed[axis]
 			var blocked := false
 			for box in obstacles:

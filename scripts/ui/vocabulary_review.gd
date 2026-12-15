@@ -105,7 +105,7 @@ func _typed(value: String) -> void:
 
 func _choices() -> void:
 	game._clear()
-	if game.book.route.particles.has(game.answer):
+	if game.book.route.particles.has(game.answer) :
 		var lesson: Dictionary = game.book.route.particles[game.answer]
 		game._frame("CHOOSE THE PARTICLE",lesson.prompt)
 		game._ruby(lesson.blank,Rect2(65,225,510,39),17,11,lesson.clue)

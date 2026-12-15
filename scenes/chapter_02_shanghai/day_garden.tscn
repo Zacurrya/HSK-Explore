@@ -156,7 +156,7 @@ texture = ExtResource("StoryPreviewSheet")
 region_enabled = true
 region_rect = Rect2(128, 384, 128, 192)
 
-[node name="Expansion" parent="." instance=ExtResource("ShanghaiExpansion")]
+[node name="Expansion" parent="Environment" instance=ExtResource("ShanghaiExpansion")]
 
 [node name="Bubble_pond" parent="NPCs/MrWu" instance=ExtResource("GardenBubble")]
 position = Vector2(0, -62)

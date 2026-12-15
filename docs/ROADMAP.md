@@ -7,7 +7,7 @@
 | Chapter | Journey | Language in context |
 | --- | --- | --- |
 | 1 · Arrival | Pudong gate → moving walkway → water and optional gallery → arrivals guide → document hall → immigration → mezzanine → baggage services → information → reclaim → customs → Maglev → Shanghai hotel | Refill a bottle, prepare a passport, locate bags, count them with 个, ask about a ticket with 张 and recognise a fare in 块 |
-| 2 · Shanghai | Room 1708 → landline or early exit → reception → convenience store → return to bed → dream → breakfast → East Nanjing Road → Line 10 → Yu Garden → Bund → Hongqiao | Recall food and drinks, build compound words, tell a passer-by where you’re going with 去 and describe what’s happening with 正在 |
+| 2 · Shanghai | Room 1708 → landline or early exit → reception → convenience store → return to bed → dream → breakfast → East Nanjing Road → Line 10 → Yuyuan Bazaar → Yu Garden → Bund → Huangpu ferry → Lujiazui → Oriental Pearl Tower → Line 10 transfer → Hongqiao | Recall food and drinks, build compound words, tell a passer-by where you’re going with 去 and describe what’s happening with 正在 |
 | 3 · Canals at Dusk | Depart Shanghai Hongqiao on a high-speed train → Suzhou Station lockers → walk or call a taxi → Pingjiang Road bridge → meet Lin Tao → market and garden in either order → canal ride → bridge finale | Order noodles, steer the boat, spot and count fish, and revisit Shanghai and Suzhou with Tao |
 
 The first glimpse of Suzhou is a dream. The player wakes in Shanghai. Chapter 3 starts aboard the departing train. After meeting Tao, visit Shuangta Market and the lotus pond, then return to the bridge. The current escape unlocks a journey passport and a route diagram. The planned revision replaces it with a souvenir stamp book and chained Mandarin-only clues; the ultimate confrontation moves to Beijing's Forbidden City. See the planned continuation below. See the [Suzhou layout](SUZHOU.md).
@@ -35,9 +35,9 @@ A fresh main-route run through the first hotel night counted distinct graded loc
 5. **Travel depth.** The station locker and taxi ride to Pingjiang Road are playable. Verify routes, fares and geography before treating them as travel guidance. Carry the same wallet and receipts across transport and shops as described in [the budget plan](TRAVEL_BUDGET.md).
 6. **Next story beats.** Implement the revised Suzhou escape and stamp book, then the chained Hangzhou → Huangshan → Jingdezhen → Wuhan chapters below. The older joint-travel proposal is superseded by Tao's departure.
 
-## Proposed Shanghai expansion (not yet playable)
+## Shanghai expansion (native scenes authored; playtesting pending)
 
-See [Two sides of Shanghai](SHANGHAI_EXPANSION.md): expand Yu Garden, take the Dongjin ferry across the Huangpu to Pudong, explore Lujiazui and visit the Oriental Pearl Tower before travelling to Hongqiao. Preserve the Suzhou reveal and the existing 300-word curriculum; the new chapter 2 allocations are proposals pending implementation.
+See [Two sides of Shanghai](SHANGHAI_EXPANSION.md): expand Yu Garden, take the Dongjin ferry across the Huangpu to Pudong, explore Lujiazui and visit the Oriental Pearl Tower before travelling to Hongqiao. Preserve the Suzhou reveal and the existing 300-word curriculum; the new Chapter 2 word beats are recorded as early evidence in the 300-word ledger; later encounters remain recovery opportunities. The ferry motion, elevated tower cinematic and playable Line 2 segment still need polish.
 
 ## Planned HSK 1 continuation (not yet playable)
 

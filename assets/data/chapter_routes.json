@@ -486,27 +486,6 @@
         "游泳"
       ],
       [
-        "order",
-        "The fish is swimming.",
-        [
-          "鱼",
-          "正在",
-          "游泳"
-        ],
-        "正在"
-      ],
-      [
-        "line",
-        "YOU",
-        [
-          "鱼",
-          "正在",
-          "游泳"
-        ],
-        "fish · right now · swim",
-        "The fish is swimming."
-      ],
-      [
         "say",
         "MR WU",
         "The fish is doing the action now. The order stays the same even when the subject changes."
@@ -521,6 +500,16 @@
         ],
         "fish · right now · swim",
         "The fish is swimming."
+      ],
+      [
+        "order",
+        "The fish is swimming.",
+        [
+          "鱼",
+          "正在",
+          "游泳"
+        ],
+        "正在"
       ]
     ],
     "next": "garden_rockery"
@@ -587,6 +576,18 @@
         "船"
       ],
       [
+        "line",
+        "YOU",
+        [
+          "我",
+          "正在",
+          "看",
+          "船"
+        ],
+        "I · right now · watch · boat",
+        "I'm watching a boat."
+      ],
+      [
         "order",
         "I’m watching a boat.",
         [
@@ -622,18 +623,6 @@
           "河"
         ],
         "的"
-      ],
-      [
-        "line",
-        "PHOTO SENT",
-        [
-          "我",
-          "正在",
-          "看",
-          "船"
-        ],
-        "I · right now · watch · boat",
-        "I’m watching a boat."
       ],
       [
         "message",
@@ -863,6 +852,70 @@
         "say",
         "TICKET CLERK",
         "Suzhou? Let me check the departures board. Watch my hand for your gate number."
+      ],
+      [
+        "words",
+        "要",
+        "张"
+      ],
+      [
+        "say",
+        "TICKET CLERK",
+        "The whole phrase before 的 can describe a ticket. Put 去 + destination before 的票."
+      ],
+      [
+        "line",
+        "TICKET CLERK",
+        [
+          "去",
+          "苏州",
+          "的",
+          "票"
+        ],
+        "go · Suzhou · linking · ticket",
+        "A ticket to Suzhou."
+      ],
+      [
+        "order",
+        "A ticket to Suzhou.",
+        [
+          "去",
+          "苏州",
+          "的",
+          "票"
+        ],
+        "的"
+      ],
+      [
+        "line",
+        "TICKET CLERK",
+        [
+          "我",
+          "要",
+          "一",
+          "张",
+          "去",
+          "苏州",
+          "的",
+          "票"
+        ],
+        "I · want · one · counter · go · Suzhou · linking · ticket",
+        "I'd like one ticket to Suzhou."
+      ],
+      [
+        "order",
+        "I'd like one ticket to Suzhou.",
+        [
+          "我",
+          "要",
+          "一",
+          "张",
+          "去",
+          "苏州",
+          "的",
+          "票"
+        ],
+        "的"
       ],
       [
         "digits",
@@ -1839,34 +1892,6 @@
       [
         "say",
         "TICKET MACHINE",
-        "The next train is to Suzhou. Remember that 去 + place + 的 + 票 describes a ticket by its destination."
-      ],
-      [
-        "line",
-        "TICKET MACHINE",
-        [
-          "去",
-          "苏州",
-          "的",
-          "票"
-        ],
-        "go · Suzhou · linking · ticket",
-        "A ticket to Suzhou."
-      ],
-      [
-        "order",
-        "A ticket to Suzhou.",
-        [
-          "去",
-          "苏州",
-          "的",
-          "票"
-        ],
-        "的"
-      ],
-      [
-        "say",
-        "TICKET MACHINE",
         "Single journey to Hongqiao Railway Station. Keep your ticket for the exit."
       ]
     ],
@@ -2817,20 +2842,30 @@
         "回"
       ],
       [
+        "say",
+        "YOU",
+        "回 means to return. Add 去 after it to say that you're going back."
+      ],
+      [
         "line",
         "YOU",
         [
           "我",
           "回",
-          "饭店"
+          "去"
         ],
-        "I · return · hotel",
-        "I'm going back to the hotel."
+        "I · return · go",
+        "I'm going back."
       ],
       [
-        "say",
-        "YOU",
-        "回 means return to a place you've been before. I'm going back towards East Nanjing Road."
+        "order",
+        "I'm going back.",
+        [
+          "我",
+          "回",
+          "去"
+        ],
+        "回"
       ]
     ],
     "next": "pudong_return"
@@ -2851,13 +2886,34 @@
       ],
       [
         "thought",
-        "Line 2 takes me back to East Nanjing Road. From there I can transfer to Line 10 for Hongqiao. My ticket covers the metro journey."
+        "I’ll take Line 2 back under the Huangpu, then transfer to Line 10 at East Nanjing Road."
       ]
     ],
-    "next": "west_hall",
+    "next": "west_transfer",
     "spawn": [
       1050,
       280
     ]
+  },
+  "west_transfer": {
+    "area": "day_hall",
+    "room": "EAST NANJING ROAD • LINE 10 TRANSFER",
+    "objective": "Continue to the Line 10 platform for Hongqiao",
+    "spawn": [
+      412,
+      254
+    ],
+    "target": [
+      565,
+      231
+    ],
+    "reader": "open",
+    "beats": [
+      [
+        "thought",
+        "I’m already inside the paid area. No second metro ticket needed."
+      ]
+    ],
+    "next": "west"
   }
 }

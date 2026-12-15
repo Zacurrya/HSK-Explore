@@ -34,7 +34,7 @@ func _run():
 	Engine.time_scale = 5
 	var seen := {}
 	var visited := {}
-	for step in 3800:
+	for step in 8500:
 		await process_frame
 		if g.fade.busy:
 			continue
@@ -44,12 +44,14 @@ func _run():
 			print("Reached ",id)
 		assert(g.words_since_recall.size()<=3)
 		if id=="together":
-			for w in ["去","正在","朋友","桥","苏州","面条"]:
+			for w in ["去","正在","朋友","桥","苏州","面条","的","找","这边","那边","漂亮","下午","现在","回"]:
 				assert(g.book.records[w].hits>0,w)
 			assert("J-exit" in g.book.records["出口"].places)
 			assert("J-bridge" in g.book.records["桥"].places)
 			assert("J-bund" in g.book.records["外滩"].places)
 			assert(visited.has("rail") and visited.has("express"))
+			for stop in ["bazaar_find","garden_rockery","garden_jade","bund_time","bund_now","ferry_ticket","ferry_cross","lujiazui_tower","tower_view","west_transfer"]:
+				assert(visited.has(stop),stop)
 			assert(g.book.file.get_value("book","jiangnan")=="together")
 			g.queue_free()
 			Engine.time_scale=1

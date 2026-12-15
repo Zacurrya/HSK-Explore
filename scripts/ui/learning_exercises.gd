@@ -123,8 +123,21 @@ func _submit_sentence() -> void:
 		return
 	game.book.record_sentence_practice(game.exercise.tiles)
 	if game.exercise_selection==game.exercise.tiles or game.exercise_selection in game.exercise.get("alternatives",[]):
-		game._grade(game.answer)
+		if game.book.route.particles.has(game.answer):
+			# Show the sentence the learner actually built, not an unrelated particle flashcard.
+			var solution: Dictionary = game.book.understood(game.exercise_selection)
+			var meaning: String = game.exercise.get("meaning","")
+			game.words_since_recall.clear()
+			game.book.grade(game.answer,true,game.current.source,not game.review_active and not game.book_only,game.learning_prompt_id)
+			game._clear()
+			game._frame("THAT’S IT","")
+			game._ruby(solution.line,Rect2(80,231,480,43),18,11,solution.reading)
+			game._label(meaning,Rect2(75,275,490,22),13,game.MINT)
+			game._button("Continue",Rect2(400,296,166,33),game.callback,true)
+		else:
+			game._grade(game.answer)
 		return
+	game.words_since_recall.clear()
 	game._clear()
 	game.book.grade(game.answer,false,game.current.source,not game.review_active and not game.book_only,game.learning_prompt_id)
 	var gap: Array = game.exercise.tiles.duplicate()
