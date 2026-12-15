@@ -1,0 +1,270 @@
+extends RefCounted
+## player motion: feature logic; Journey retains session and UI ownership.
+var game
+
+func _init(host) -> void:
+	game = host
+
+func tick(delta: float) -> void:
+	var audible = false
+	for passenger in game.art.traffic.people:
+		if absf(passenger.feet.x-game.art.feet.x)<310 and absf(passenger.feet.y-game.art.feet.y)<110:
+			audible = true
+			break
+	if not game.book_only and game.walking and audible:
+		if not game.concourse_sound.playing:
+			game.concourse_sound.play()
+		game.concourse_sound.volume_db = move_toward(game.concourse_sound.volume_db,-17 if game.walking else -32,delta*52)
+	elif game.concourse_sound.playing:
+		game.concourse_sound.stop()
+	if game.fade.busy:
+		return
+	if game.walking and game.art.room=="hotel_room" and game.phone_delay>=0:
+		game.phone_delay -= delta
+		if game.phone_delay<=0:
+			game._note("","The phone on the desk is ringing.",game._night_call_prompt)
+	if game.art.ride >= 0:
+		game.art.ride += delta
+		if game.art.ride >= 6:
+			game.art.ride = -1
+			game.art.room = "maglev_cabin"
+			game.art.feet = Vector2(266,209)
+			game.maglev_phase = game.MaglevPhase.CABIN
+			game._question()
+		return
+	if not game.walking:
+		return
+	if game.art.room=="S09-curb":
+		game.art.cab_time += delta
+		if game.art.cab_time>=4.1:
+			game.art.marker = game.current.x
+			game.art.marker_y = 298
+			game.ui.get_node("Objective").text = "Get in the taxi"
+		else:
+			game.art.marker = 0
+	var direction = Input.get_vector("ui_left","ui_right","ui_up","ui_down")
+	var stick = Vector2(Input.get_joy_axis(0,JOY_AXIS_LEFT_X),Input.get_joy_axis(0,JOY_AXIS_LEFT_Y))
+	if stick.length()>0.25:
+		direction += stick
+	direction += Vector2(int(Input.is_key_pressed(KEY_D))-int(Input.is_key_pressed(KEY_A)),int(Input.is_key_pressed(KEY_S))-int(Input.is_key_pressed(KEY_W)))
+	if direction != Vector2.ZERO:
+		game.art.day.walks.path.clear()
+		game.destination = Vector2.ZERO
+	elif not game.art.day.walks.path.is_empty():
+		game.destination = game.art.day.walks.waypoint(game.art.feet)
+		direction = game.art.feet.direction_to(game.destination) if game.destination!=Vector2.ZERO else Vector2.ZERO
+	elif game.destination != Vector2.ZERO:
+		if game.art.feet.distance_to(game.destination) < 4 or (game.art.room=="day_balcony" and absf(game.art.feet.x-game.destination.x)<4):
+			game.destination = Vector2.ZERO
+		else:
+			direction = game.art.feet.direction_to(game.destination)
+			if game.art.room=="day_balcony":
+				direction = Vector2(signf(game.destination.x-game.art.feet.x),0)
+	if game.art.room=="day_balcony" and direction.x==0:
+		direction = Vector2(direction.y,0)
+	game.art.moving = direction != Vector2.ZERO
+	if game.art.moving:
+		if absf(direction.x)>absf(direction.y):
+			game.art.face = 3 if direction.x>0 else 1
+		else:
+			game.art.face = 0 if direction.y>0 else 2
+	var velocity = direction.limit_length()*(260 if game.art.room=="S09-night-street" and game.art.mounted_bike>=0 else (230 if game.art.room=="day_cycle" else 146))
+	if game.art.room!="S02-water" or game.art.feet.x>=640:
+		game.art.traffic.advance(delta,game.art.feet)
+	if game.art.airport() or game.art.room=="day_rail":
+		if game.art.room=="S02-water" and Rect2(704,210,1024,64).has_point(game.art.feet):
+			velocity.x += 76
+	var next = (game.art.feet + velocity*delta).clamp(Vector2(22,(186 if game.in_lobby else 185) if game.current.source=="S09-hotel" else 213),Vector2(game.art.limit(),313))
+	if game.art.room=="S09-night-street":
+		next = (game.art.feet+velocity*delta).clamp(Vector2(22,213),Vector2(1898,313))
+	if game.art.room=="day_station_rank":
+		next.y = minf(next.y,258)
+	if game.art.room=="S09-curb":
+		next.y = minf(next.y,276)
+	if game.art.room in ["S02-water","S03","maglev_link","maglev_platform","S09-metro"]:
+		next = game.art.traffic.resolve(game.art.feet,next,game.current.source=="S03")
+	if game.art.room in ["S09-hotel","S09-night-street"]:
+		next = game.Art.RainyArrival.tree_collision(game.art.feet,next)
+		if next.distance_to(game.art.feet)<0.01:
+			game.destination = Vector2.ZERO
+	if game.art.room=="convenience_store":
+		next = game.art.shop.collide(game.art.feet,next)
+	if game.art.room=="hotel_room":
+		next = _hotel_bed_collision(game.art.feet,next.clamp(Vector2(144,201),Vector2(495,290)))
+		if next.distance_to(game.art.feet)<0.01 and game.destination != Vector2.ZERO and not (game.chapter.active and game.chapter.stage=="bed"):
+			game.destination = Vector2.ZERO
+	if game.art.airport():
+		if game.current.source=="S02":
+			if next.x>=game.current.x-34:
+				game.art.feet = Vector2(game.current.x-34,next.y)
+				game._meet_attendant()
+				return
+		elif game.current.source=="S02-water":
+			if game.art.feet.x<640 and next.x>=544:
+				game._cross_exit(game._enter_corridor)
+				return
+			next.x = clampf(next.x,665 if game.art.feet.x>=640 else 22,1900)
+			var steps: Dictionary = game.book.route.arrival_steps
+			game.ui.get_node("Objective").text = steps.gate if next.x<640 else (steps.corridor if next.x<1728 else game.current.objective)
+			game.ui.get_node("Location").text = "GATE  •  PUDONG" if next.x<640 else ("ARRIVALS  •  LINK" if next.x<1728 else game.current.room)
+		elif game.current.source=="link_walk":
+			game.ui.get_node("Location").text = "ARRIVALS  •  "+game.current.areas[int(next.x/640)]
+		elif game.current.source=="S03":
+			next = game.art.feet+velocity*delta
+			if game.art.cleared:
+				next = next.clamp(Vector2(2096,166),Vector2(2210,225))
+				if next.x<2134:
+					next.y = maxf(next.y,205)
+			else:
+				next = next.clamp(Vector2(2061,game.current.y-3),Vector2(2130,585))
+		else:
+			next.x = maxf(next.x,3222 if game.current.source in ["S07","S08"] else 1942)
+			if game.current.source=="S07":
+				game.ui.get_node("Location").text = "PUDONG  •  CUSTOMS" if next.x<3840 else game.current.room
+				game.ui.get_node("Objective").text = "Follow the green channel to arrivals" if next.x<3840 else game.current.objective
+	if game.art.room=="hotel_corridor":
+		next = next.clamp(Vector2(22,213),Vector2(1054,270))
+	if game.art.room=="S05":
+		next = (game.art.feet+velocity*delta).clamp(Vector2(2582,45),Vector2(3178,690))
+		for i in range(6):
+			var center = Vector2(2720+320*(i%2),105+180*int(i/2))
+			var obstacle = Rect2(center-Vector2(126,42),Vector2(252,84))
+			if is_instance_valid(game.art.locations) and game.art.locations.has_chunk("native_baggage_signs"):
+				obstacle = game.art.locations.baggage_rect(i)
+				obstacle.position.x += 2560
+			if obstacle.has_point(next):
+				if not obstacle.has_point(Vector2(game.art.feet.x,next.y)):
+					next.x = game.art.feet.x
+				elif not obstacle.has_point(Vector2(next.x,game.art.feet.y)):
+					next.y = game.art.feet.y
+				else:
+					next = game.art.feet
+	if game.art.room=="day_balcony":
+		next.x = clampf(next.x,44,596)
+		next.y = 112+clampf((next.x-156)*.5,0,152)
+	if game.art.room=="day_documents":
+		next = (game.art.feet+velocity*delta).clamp(Vector2(24,213),Vector2(616,501))
+		if Rect2(234,219,174,33).has_point(next):
+			next.y = game.art.feet.y
+			if Rect2(234,219,174,33).has_point(next):
+				next.x = game.art.feet.x
+	if game.art.room=="day_rail":
+		next = game.art.hongqiao.move(game.art.feet,(game.art.feet+velocity*delta).clamp(Vector2(22,213),Vector2(game.art.limit(),604)))
+		if next==game.art.feet:
+			game.destination = Vector2.ZERO
+	if game.art.room=="day_express":
+		next.y = clampf(next.y,214,259)
+	if game.art.room in ["day_street","day_cycle"]:
+		next.y = maxf(251,next.y)
+	if game.art.room in game.art.day.walks.rooms:
+		var motion = velocity*delta
+		if game.destination!=Vector2.ZERO:
+			motion = motion.limit_length(game.art.feet.distance_to(game.destination))
+		next = game.art.day.walks.move(game.art.feet,motion)
+		if next==game.art.feet and game.art.moving:
+			game.art.day.walks.path.clear()
+			game.destination = Vector2.ZERO
+	if game.art.room in game.art.reader.ROOMS:
+		next = game.art.reader.resolve(game.art,next)
+		if next==game.art.feet and game.art.reader.state!="open":
+			game.destination = Vector2.ZERO
+	game.art.feet = next
+	if game.chapter.active:
+		game.chapter.tick(delta)
+		if not game.walking:
+			return
+	if game.current.source=="S12-night-price-guest" and game.art.feet.x <= 1072 and game.art.feet.y<320:
+		game._night_price_guest()
+		return
+	game._update_interaction()
+	if direction != Vector2.ZERO and game.get_viewport().gui_get_focus_owner() != null:
+		game.get_viewport().gui_get_focus_owner().release_focus()
+
+func handle_input(event: InputEvent) -> void:
+	if not game.walking and not game.fade.busy and is_instance_valid(game.chat_primary):
+		if event.is_action_pressed("ui_accept") or (event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_E):
+			game.get_viewport().set_input_as_handled()
+			game.chat_primary.pressed.emit()
+			return
+	# Leave tiles neutral until a keyboard/controller player starts navigating.
+	if is_instance_valid(game.tile_focus) and not game.get_viewport().gui_get_focus_owner():
+		for direction in ["ui_left","ui_right","ui_up","ui_down","ui_focus_next"]:
+			if event.is_action_pressed(direction):
+				var initial = game.tile_focus
+				if event.is_action_pressed("ui_right") and not game.tile_focus.focus_neighbor_right.is_empty():
+					var neighbor = game.tile_focus.get_node_or_null(game.tile_focus.focus_neighbor_right) as Button
+					if is_instance_valid(neighbor):
+						initial = neighbor
+				initial.grab_focus()
+				game.get_viewport().set_input_as_handled()
+				return
+	if not game.walking or game.fade.busy:
+		return
+	if event is InputEventJoypadButton and event.pressed and event.button_index == JOY_BUTTON_Y:
+		game._book()
+	elif event.is_action_pressed("ui_accept") or (event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_E):
+		game._interact()
+	elif event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_V:
+		game._book()
+	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		var point = game.get_local_mouse_position()+Vector2(game.art.scroll(),game.art.vertical_scroll())
+		if game.art.room=="hotel_room":
+			game.destination = point.clamp(Vector2(144,207),Vector2(495,290))
+			if game.current.has("y") and absf(point.x-game.current.x)<48:
+				game.destination = Vector2(game.current.x,game.current.y)
+			elif point.distance_to(Vector2(208,140))<36:
+				game.destination = Vector2(208,214)
+			return
+		if game.art.room=="day_station_rank":
+			point.y = minf(point.y,258)
+		if game.art.room in game.art.day.walks.rooms:
+			game.destination = game.art.day.walks.route(game.art.feet,point,game.art.day.exits)
+			return
+		if game.chapter.active:
+			game.destination = point.clamp(Vector2(25,213),Vector2(game.art.limit(),604 if game.art.room=="day_rail" else (501 if game.art.room=="day_documents" else 313)))
+			if (absf(point.x-game.current.x)<64 and (game.art.room!="day_rail" or point.y<300)) or (game.chapter.stage=="bed" and point.x>343):
+				game.destination = Vector2(game.current.x,game.current.y)
+			return
+		if game.art.room=="hotel_corridor":
+			game.destination = point.clamp(Vector2(22,213),Vector2(1054,270))
+			return
+		if game.art.room=="S09-night-street":
+			for neighbour in game.art.neighbours:
+				if absf(neighbour.x-point.x)<22 and point.y<=neighbour.y:
+					game.destination = Vector2(neighbour.x-32,241)
+					return
+			game.destination = point.clamp(Vector2(22,213),Vector2(1898,313))
+			return
+		if game.current.get("source","").begins_with("S12-night"):
+			game.destination = point.clamp(Vector2(22,213),Vector2(game.art.limit(),313))
+			return
+		if game.art.room=="S05":
+			game.destination = point.clamp(Vector2(2582,45),Vector2(3178,690))
+			return
+		if game.art.room=="S03":
+			if game.art.cleared:
+				game.destination = Vector2(game.current.x,174)
+			else:
+				game.destination = Vector2(game.current.x,game.current.y) if point.y<game.current.y+7 else point.clamp(Vector2(2066,game.current.y-3),Vector2(2126,585))
+			return
+		for item in game.art.encounters:
+			var npc_x: float = game.Art.zone(item.section)*640+item.x
+			if game.art.airport() and absf(point.x-npc_x)<19 and point.y>item.y-65 and point.y<item.y+7:
+				game.destination = Vector2(npc_x-29,item.y+12) if game.art.room=="link_walk" else Vector2(npc_x,231)
+				return
+		if absf(point.x-game.current.x)<56 and point.y<254:
+			game.destination = Vector2(game.current.x,(194 if game.in_lobby else 196) if game.current.source=="S09-hotel" else (270 if game.current.source=="S03" else 234))
+		else:
+			game.destination = point.clamp(Vector2(22,(186 if game.in_lobby else 185) if game.current.source=="S09-hotel" else 213),Vector2(game.art.limit(),313))
+
+func _hotel_bed_collision(previous: Vector2, target: Vector2) -> Vector2:
+	var bed = Rect2(363,146,94,68).grow(5)
+	var result = previous
+	var horizontal = Vector2(target.x,previous.y)
+	if not bed.has_point(horizontal):
+		result.x = target.x
+	var vertical = Vector2(result.x,target.y)
+	if not bed.has_point(vertical):
+		result.y = target.y
+	return result
+

@@ -30,3 +30,10 @@ The inventory at the start of this audit contained 57 project-owned GDScript fil
 ## Validation
 
 Run headless project import plus tests/pudong_journey.gd (default and CUSTOM=1), tests/jiangnan.gd, tests/suzhou.gd, tests/suzhou_walks.gd, tests/travel_apps.gd and tests/native_locations.gd with independent fresh saves; compare rendered screenshots at 640x360 and 1920x1080. These checks were not executed in the remote-only audit. Test tone marks, punctuation, Hanzi and pinyin sentence input, unknown compounds, and one-time story interactions.
+
+## Follow-up extraction
+
+- Extracted 109 feature methods from Journey into hotel, airport encounters, transit, player motion and learning exercises controllers. Journey retains compatibility callbacks and save/session state. Existing scene paths, chapter keys and native scene layouts are unchanged. Player input/motion uses the same authored collision/marker hooks.
+- Authored literal dialogue, questions, pinyin and token arrays in migrated controllers and taxi are now in chapter-specific JSON. Tone guidance, examples and questions live in chapter 1 pudong.json. Generic UI labels and several mixed dynamic prompts remain in code; migration is not exhaustive. Fixed stale arrival data paths in WordBook.
+- Legacy drawing remains because layout_canvas.gd still has both painter and baked-replay paths and only two shared baked layout files remain. Native location tests inspect recipe roots and specific geometry, but do not prove fallback coverage for every runtime mode. Do not delete those paths blindly. Future removal requires per-room visual parity and explicit native chunk checks, particularly moving/foreground layers.
+- Validation: static method/JSON reference checks performed during extraction; Godot import, gameplay, visual parity, and full regression suite not executed from this connector.

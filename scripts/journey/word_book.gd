@@ -12,7 +12,7 @@ var look := [1,0,0,0,0,0,0]
 var file := ConfigFile.new()
 
 func _init() -> void:
-	for source in ["pudong","vocabulary","language","neighbours","services","arrival_route","counters"]:
+	for source in ["chapter_01_arrival/pudong","vocabulary","language","neighbours","services","chapter_01_arrival/arrival_route","counters"]:
 		var section: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/%s.json" % source))
 		route.merge(section)
 	route.parts = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/word_parts.json"))

@@ -1,46 +1,167 @@
 {
   "basics": [
-	[
-	  "HANZI",
-	  "中",
+    [
+      "HANZI",
+      "中",
       "Chinese characters are called hanzi. Here’s one:"
-	],
-	[
-	  "PINYIN",
-	  "zhōng",
+    ],
+    [
+      "PINYIN",
+      "zhōng",
       "Pinyin shows pronunciation. Look above the hanzi to see how it sounds."
-	],
-	[
-	  "PRONUNCIATION",
-	  "一",
+    ],
+    [
+      "PRONUNCIATION",
+      "一",
       "Try pressing the speaker to hear how to say “one” in Chinese."
-	],
-	[
-	  "TONES",
-	  "ā     á     ǎ     à",
-      "The mark shows how your voice moves. Try the four tones in order."
-	],
-	[
-	  "NEUTRAL TONE",
-	  "xiè  xie",
-      "No tonal mark? Say that syllable lightly, like the second sound in “thank you”. This is called the neutral tone"
-	]
+    ],
+    [
+      "TONES",
+      "ā   á   ǎ   à",
+      "Pitch can change a word’s meaning. Listen to each tone and imitate the movement."
+    ],
+    [
+      "FIRST TONE",
+      "ā  →",
+      "Keep your voice high and steady, like holding a sung note."
+    ],
+    [
+      "SECOND TONE",
+      "á  ↗",
+      "Start in the middle and rise, like saying ‘Really?’ in surprise."
+    ],
+    [
+      "THIRD TONE",
+      "ǎ  ↘↗",
+      "Dip low, then rise when saying it alone, a little like a doubtful ‘Well…?’ In conversation it often stays low."
+    ],
+    [
+      "FOURTH TONE",
+      "à  ↘",
+      "Start high and fall sharply, like a sudden ‘Ow!’ with falling pitch."
+    ],
+    [
+      "NEUTRAL TONE",
+      "a",
+      "Keep the unmarked syllable short and light, like the unstressed end of ‘sofa’."
+    ]
   ],
   "chapter_title": "A River of Stars",
   "arrival_thought": "Shànghǎi, Zhōngguó, Pǔdōng… That’s all I caught.\nI really should’ve studied Chinese before I got on that plane.",
   "arrival_summary": "欢迎来到中国上海浦东国际机场。",
   "captain": [
-	[
-	  "各位旅客，欢迎来到中国。",
+    [
+      "各位旅客，欢迎来到中国。",
       "中国"
-	],
-	[
-	  "本次航班已抵达上海。",
+    ],
+    [
+      "本次航班已抵达上海。",
       "上海"
-	],
-	[
-	  "这里是浦东国际机场。",
+    ],
+    [
+      "这里是浦东国际机场。",
       "浦东"
-	]
-  ]
+    ]
+  ],
+  "tone_choices": [
+    "1 · High",
+    "2 · Rising",
+    "3 · Low / dipping",
+    "4 · Falling"
+  ],
+  "tone_examples": {
+    "FIRST TONE": [
+      [
+        "三",
+        "sān"
+      ],
+      [
+        "包",
+        "bāo"
+      ]
+    ],
+    "SECOND TONE": [
+      [
+        "人",
+        "rén"
+      ],
+      [
+        "国",
+        "guó"
+      ]
+    ],
+    "THIRD TONE": [
+      [
+        "水",
+        "shuǐ"
+      ],
+      [
+        "五",
+        "wǔ"
+      ]
+    ],
+    "FOURTH TONE": [
+      [
+        "票",
+        "piào"
+      ],
+      [
+        "四",
+        "sì"
+      ]
+    ],
+    "NEUTRAL TONE": [
+      [
+        "谢谢",
+        "xiè xie"
+      ],
+      [
+        "名字",
+        "míng zi"
+      ]
+    ]
+  },
+  "tone_questions": [
+    [
+      "包",
+      "bāo",
+      0
+    ],
+    [
+      "国",
+      "guó",
+      1
+    ],
+    [
+      "水",
+      "shuǐ",
+      2
+    ],
+    [
+      "票",
+      "piào",
+      3
+    ],
+    [
+      "三",
+      "sān",
+      0
+    ],
+    [
+      "人",
+      "rén",
+      1
+    ],
+    [
+      "五",
+      "wǔ",
+      2
+    ],
+    [
+      "四",
+      "sì",
+      3
+    ]
+  ],
+  "tone_recall_prompt": "Listen. Which tone do you hear?  %d / %d"
 }

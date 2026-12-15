@@ -30,31 +30,14 @@ var book := preload("res://scripts/journey/word_book.gd").new()
 var pages: Array = book.route.captain
 var basics: Array = book.route.basics.duplicate(true)
 var tone_solved := false
-const TONE_CHOICES := ["1 · High","2 · Rising","3 · Low / dipping","4 · Falling"]
-
-const TONE_EXAMPLES := {
-	"FIRST TONE": [["三","sān"],["包","bāo"]],
-	"SECOND TONE": [["人","rén"],["国","guó"]],
-	"THIRD TONE": [["水","shuǐ"],["五","wǔ"]],
-	"FOURTH TONE": [["票","piào"],["四","sì"]],
-	"NEUTRAL TONE": [["谢谢","xiè xie"],["名字","míng zi"]]
-}
+var tone_choices: Array = book.route.tone_choices
+var tone_examples: Dictionary = book.route.tone_examples
 
 func _ready() -> void:
-	basics.remove_at(3)
-	basics.remove_at(3)
-	basics.append_array([
-		["TONES","ā   á   ǎ   à","Pitch can change a word’s meaning. Listen to each tone and imitate the movement."],
-		["FIRST TONE","ā  →","Keep your voice high and steady, like holding a sung note."],
-		["SECOND TONE","á  ↗","Start in the middle and rise, like saying ‘Really?’ in surprise."],
-		["THIRD TONE","ǎ  ↘↗","Dip low, then rise when saying it alone, a little like a doubtful ‘Well…?’ In conversation it often stays low."],
-		["FOURTH TONE","à  ↘","Start high and fall sharply, like a sudden ‘Ow!’ with falling pitch."],
-		["NEUTRAL TONE","a","Keep the unmarked syllable short and light, like the unstressed end of ‘sofa’."]
-	])
-	var questions := [["包","bāo",0],["国","guó",1],["水","shuǐ",2],["票","piào",3],["三","sān",0],["人","rén",1],["五","wǔ",2],["四","sì",3]]
+	var questions: Array = book.route.tone_questions.duplicate(true)
 	questions.shuffle()
 	for i in questions.size():
-		basics.append(["TONE RECALL",questions[i][0],"Listen. Which tone do you hear?  %d / %d" % [i+1,questions.size()],questions[i][1],questions[i][2]])
+		basics.append(["TONE RECALL",questions[i][0],book.route.tone_recall_prompt % [i+1,questions.size()],questions[i][1],questions[i][2]])
 	get_window().content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
 	get_window().set_use_oversampling(false)
 	view.size = get_viewport_rect().size
@@ -130,8 +113,8 @@ func _show_page() -> void:
 			message_line = row
 		elif step[0] == "TONE RECALL":
 			message_line = _tone_recall(step)
-		elif TONE_EXAMPLES.has(step[0]):
-			message_line = _tone_examples(step[1],TONE_EXAMPLES[step[0]])
+		elif tone_examples.has(step[0]):
+			message_line = _tone_examples(step[1],tone_examples[step[0]])
 		else:
 			var example := _label(step[1],18,Color("#ffd079"))
 			example.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -361,9 +344,9 @@ func _tone_recall(step: Array) -> Control:
 	var feedback := _label("",12,Color("#ffbd7a"))
 	feedback.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	feedback.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	for i in TONE_CHOICES.size():
+	for i in tone_choices.size():
 		var option := Button.new()
-		option.text = TONE_CHOICES[i]
+		option.text = tone_choices[i]
 		var shortcut := Shortcut.new()
 		var number := InputEventKey.new()
 		number.keycode = KEY_1 + i

@@ -1,0 +1,171 @@
+extends RefCounted
+## airport encounters: feature logic; Journey retains session and UI ownership.
+var game
+var content: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/chapter_01_arrival/airport_dialogue.json"))
+
+func _init(host) -> void:
+	game = host
+
+func _passport_politeness() -> void:
+	game._note("",content["passport_politeness_text_1"],_passport_greet)
+
+func _passport_greet() -> void:
+	game._recall(content["passport_greet_text_1"],content["passport_greet_text_2"],_passport_show_document)
+
+func _passport_show_document() -> void:
+	game._clear()
+	await game.fade.cross(game._place_passport)
+	game._panel(Rect2(117,260,406,75))
+	game._label(game.book.route.arrival_steps.desk,Rect2(125,265,390,25),13)
+	game._button("Continue",Rect2(263,295,114,30),game._inspect_photo,true)
+
+func _passport_origin() -> void:
+	game._night_dialogue("PASSPORT OFFICER",content["passport_origin_text_2"],content["passport_origin_text_3"],content["passport_origin_tokens_1"],_passport_origin_recall)
+
+func _passport_origin_recall() -> void:
+	game._clear()
+	game._panel(Rect2(88,190,464,147))
+	game._label("PASSPORT OFFICER",Rect2(98,196,444,18),12,game.MINT)
+	game._ruby(content["passport_origin_recall_text_2"],Rect2(98,218,444,43),19,12,game.book.understood(content["passport_origin_recall_tokens_1"]).reading)
+	game._label(content["passport_origin_recall_text_3"],Rect2(98,263,444,21),13)
+	var answers = ["Which country are you from?","What is your name?"]
+	answers.shuffle()
+	for i in range(2):
+		game._button(answers[i],Rect2(108+i*218,291,206,30),_passport_origin_answer.bind(answers[i]=="Which country are you from?"))
+
+func _passport_origin_answer(correct: bool) -> void:
+	game.book.record_chapter_answer(correct)
+	if not correct:
+		game._note("",content["passport_origin_answer_text_1"],_passport_origin_recall,"Try again")
+		return
+	game._queue_vocab(content["passport_origin_answer_tokens_2"],0,_passport_origin_reply)
+
+func _passport_origin_reply() -> void:
+	game._bag_response_order(content["passport_origin_reply_text_2"],content["passport_origin_reply_tokens_1"],content["passport_origin_reply_text_3"],_passport_origin_feedback)
+
+func _passport_origin_feedback() -> void:
+	game._clear()
+	game._panel(Rect2(110,190,420,147))
+	game._label("YOUR REPLY",Rect2(120,196,400,18),12,game.MINT)
+	game._ruby(content["passport_origin_feedback_text_1"],Rect2(120,217,400,43),19,12,content["passport_origin_feedback_text_2"])
+	game._label(content["passport_origin_feedback_text_3"],Rect2(120,262,400,17),11,game.MINT)
+	game._label(content["passport_origin_feedback_text_4"],Rect2(120,280,400,18),13)
+	game._button("Continue",Rect2(263,303,114,26),_passport_region_reaction,true)
+
+func _passport_region_reaction() -> void:
+	# Local OS region only: no network request, GPS or saved location.
+	# Locale is a fictional passport hint, not evidence of citizenship.
+	var locale = OS.get_locale().replace("-", "_").split(".")[0].split("@")[0]
+	var region = ""
+	var parts = locale.split("_")
+	for i in range(1, parts.size()):
+		if parts[i].length() == 2:
+			region = parts[i].to_upper()
+			break
+	var nationalities = {
+		"GB":"British","IE":"Irish","CA":"Canadian","AU":"Australian",
+		"NZ":"New Zealand","FR":"French","DE":"German","ES":"Spanish",
+		"IT":"Italian","PT":"Portuguese","NL":"Dutch","BE":"Belgian",
+		"SK":"Slovak","CZ":"Czech","PL":"Polish","SE":"Swedish",
+		"NO":"Norwegian","DK":"Danish","FI":"Finnish","CH":"Swiss",
+		"AT":"Austrian","GR":"Greek","RO":"Romanian","HU":"Hungarian",
+		"IN":"Indian","PK":"Pakistani","BD":"Bangladeshi","JP":"Japanese",
+		"KR":"South Korean","SG":"Singaporean","MY":"Malaysian",
+		"PH":"Filipino","TH":"Thai","VN":"Vietnamese","ID":"Indonesian",
+		"CN":"Chinese","BR":"Brazilian","MX":"Mexican","AR":"Argentinian",
+		"ZA":"South African","NG":"Nigerian","KE":"Kenyan","EG":"Egyptian",
+		"TR":"Turkish","SA":"Saudi Arabian","AE":"Emirati","UA":"Ukrainian"
+	}
+	if region == "US" or not nationalities.has(region):
+		game._leave_desk()
+		return
+	var nationality: String = nationalities[region]
+	game._note("PASSPORT OFFICER",content["passport_region_reaction_text_1"]+nationality+".",_passport_region_followup)
+
+func _passport_region_followup() -> void:
+	game._note("",content["passport_region_followup_text_1"],game._leave_desk,"Continue",Color("#f3dfbd"))
+
+func _collected_yellow_bag() -> void:
+	game.art.picked = true
+	_bag_man_question(false)
+
+func _bag_man_question(reviewed: bool) -> void:
+	game._clear()
+	game._panel(Rect2(53,211,534,126))
+	game._label("ELDERLY MAN",Rect2(65,217,510,20),12,game.MINT)
+	game._annotated_dialogue(content["bag_man_question_text_2"],content["bag_man_question_tokens_1"],Rect2(65,237,510,60),19,12)
+	game._button("Continue",Rect2(448,299,120,28),_bag_reply_words if reviewed else _bag_man_hesitate,true)
+
+func _bag_man_hesitate() -> void:
+	game._note("",content["bag_man_hesitate_text_1"],_bag_man_apology)
+
+func _bag_man_apology() -> void:
+	game._note("ELDERLY MAN",content["bag_man_apology_text_1"],_bag_man_words)
+
+func _bag_man_words() -> void:
+	game._queue_vocab(content["bag_man_words_tokens_1"],0,_bag_man_context)
+
+func _bag_man_context() -> void:
+	game._clear()
+	game._panel(Rect2(53,190,534,147))
+	game._label("ELDERLY MAN",Rect2(65,196,510,20),12,game.MINT)
+	var reading = "nà shì nǐ de bāo "+("ma" if game.book.records.has("吗") else "?")+" _"
+	game._ruby(content["bag_man_context_text_1"],Rect2(65,220,510,45),19,12,reading)
+	game._label(content["bag_man_context_text_2"],Rect2(65,267,510,30),13)
+	game._button("Continue",Rect2(394,300,174,28),_bag_man_particle,true)
+
+func _bag_man_particle() -> void:
+	game._queue_vocab(content["bag_man_particle_tokens_1"],0,_bag_man_explain)
+
+func _bag_man_explain() -> void:
+	game._note("ELDERLY MAN",content["bag_man_explain_text_1"],_identify_reply)
+
+func _identify_reply() -> void:
+	game.lessons.start(game,"identify",_bag_man_question.bind(true))
+
+func _bag_man_recall() -> void:
+	game._clear()
+	game._panel(Rect2(88,190,464,147))
+	game._label("YOUR TURN",Rect2(98,196,444,18),12,game.MINT)
+	game._ruby(content["bag_man_recall_text_1"],Rect2(98,218,444,43),19,12,content["bag_man_recall_text_2"])
+	game._label(content["bag_man_recall_text_3"],Rect2(98,263,444,21),13)
+	game._word_button("吗",Rect2(185,286,120,40),_bag_man_answer.bind(true),false,"","ma")
+	game._word_button("的",Rect2(335,286,120,40),_bag_man_answer.bind(false),false,"","de")
+
+func _bag_man_answer(correct: bool) -> void:
+	game.book.grade("吗",correct,game.current.source,not game.review_active and not game.book_only)
+	if not correct:
+		game._note("ELDERLY MAN",content["bag_man_answer_text_1"],_bag_man_recall,"Try again")
+		return
+	game._note("",content["bag_man_answer_text_2"],game._next_stop)
+
+func _bag_reply_words() -> void:
+	game.lessons.start(game,"point",_bag_reply)
+
+func _bag_reply() -> void:
+	game._bag_response_order(content["bag_reply_text_2"],content["bag_reply_tokens_1"],content["bag_reply_text_3"],_bag_water_question)
+
+func _bag_water_question() -> void:
+	game._night_dialogue("ELDERLY MAN",content["bag_water_question_text_2"],content["bag_water_question_text_3"],content["bag_water_question_tokens_1"],_bag_water_reply)
+
+func _bag_water_reply() -> void:
+	game._clear()
+	game._panel(Rect2(103,245,434,92))
+	game._label(content["bag_water_reply_text_1"],Rect2(112,250,416,28),14)
+	var field = LineEdit.new()
+	field.placeholder_text = "Type pinyin or Hanzi"
+	field.position = Vector2(117,286)
+	field.size = Vector2(298,34)
+	field.max_length = 80
+	field.add_theme_font_size_override("font_size",14)
+	field.text_submitted.connect(_bag_water_typed)
+	game.ui.add_child(field)
+	field.grab_focus()
+	game._button("Need a hint?",Rect2(419,286,107,34),_bag_water_hint)
+
+func _bag_water_typed(value: String) -> void:
+	game.SentenceInput.submit(value,game,content["bag_water_typed_text_1"],content["bag_water_typed_text_2"],_bag_man_recall)
+
+func _bag_water_hint() -> void:
+	game._bag_response_order(content["bag_water_hint_text_2"],content["bag_water_hint_tokens_1"],content["bag_water_hint_text_3"],_bag_man_recall)
+
