@@ -53,7 +53,7 @@ Explicitly distinguish 呢, 吧, 的, 了 and 们 by sentence role rather than m
 | Station & clue recovery | 找、知道、那 / 那边、那里、这里 / 这儿、这边、哪个 / 哪里、谁、怎么 | Ask a clerk where to go, identify a person and match directions. Teach 找 in Suzhou before clue 1; Hangzhou revisits it. |
 | Guesthouse check-in | 住、房间、天 / 时间、号、今天 / 明天、昨天、日 / 月、年、今年 / 去年、明年 | Confirm length of stay, read calendar and room number, talk to guests arriving on different days. |
 | Breakfast & household routine | 起床、早、早上 / 早饭、上午、中午 / 午饭、下午、晚 / 晚饭、睡、睡觉 / 白天、休息 | Observe daily routine; arrange breakfast and evening return; use time before verb. |
-| Family table | 家、家人、爸爸 / 妈妈、哥哥、姐姐 / 弟弟、妹妹、儿子 / 女儿、孩子、小朋友 / 男、女 | Match family photos, introduce household members, ask who lives here. |
+| Family table | 家、家人、爸爸 / 妈妈、哥哥、姐姐 / 弟弟、妹妹、儿子 / 女儿、孩子、小朋友 / 男、女 | Match family photos, introduce household members, ask who lives here. Demonstrate both 我的爸爸 and 我爸爸; accept both in open recall. Contrast with 我的包. Revisit shorter forms with mother and siblings, then classmates in Wuhan. |
 | Lakeside & neighbours | 狗、猫、它 / 它们、漂亮、好看 / 好玩儿、觉得、高兴 / 爱、也、都 / 和 | Identify pets, discuss preferences and describe the lake; contrast 他/她/它 and plural 们. |
 | Tea village & shops | 店、商店、超市 / 卖、贵、便宜 / 元、少、多 / 千 | Compare tea prices, ask for quantities and read receipts; revisit 块 and 百. |
 | Tea serving and orders | 杯子、牛奶、包子 / 鸡蛋、苹果、水果 / 一点儿、一些、有些 / 有的 | Help serve tea and breakfast; distinguish quantities. |
