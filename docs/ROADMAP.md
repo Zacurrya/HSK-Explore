@@ -35,6 +35,10 @@ A fresh main-route run through the first hotel night counted distinct graded loc
 5. **Travel depth.** The station locker and taxi ride to Pingjiang Road are playable. Verify routes, fares and geography before treating them as travel guidance. Carry the same wallet and receipts across transport and shops as described in [the budget plan](TRAVEL_BUDGET.md).
 6. **Next story beats.** Implement the revised Suzhou escape and stamp book, then the chained Hangzhou → Huangshan → Jingdezhen → Wuhan chapters below. The older joint-travel proposal is superseded by Tao's departure.
 
+## Proposed Shanghai expansion (not yet playable)
+
+See [Two sides of Shanghai](SHANGHAI_EXPANSION.md): expand Yu Garden, take the Dongjin ferry across the Huangpu to Pudong, explore Lujiazui and visit the Oriental Pearl Tower before travelling to Hongqiao. Preserve the Suzhou reveal and the existing 300-word curriculum; the new chapter 2 allocations are proposals pending implementation.
+
 ## Planned HSK 1 continuation (not yet playable)
 
 Detailed [curriculum and story specification](HSK1_CHAPTERS_04_07.md) and [300-word coverage ledger](../assets/data/hsk1_chapters_04_07_plan.json).

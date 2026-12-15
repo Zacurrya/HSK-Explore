@@ -5,6 +5,7 @@ Design and process documents for HSK Explore. The two files that agents and cont
 | File | Covers |
 | --- | --- |
 | `ROADMAP.md` | Chapter progress, planned provinces and open design questions |
+| `SHANGHAI_EXPANSION.md` | Proposed expanded Yu Garden, ferry, Lujiazui and Oriental Pearl curriculum/story |
 | `SUZHOU.md` | Suzhou research notes, the old town layout and the canal route |
 | `TRAVEL_BUDGET.md` | In-game wallet, fares and receipts |
 | `models.md` | World-art rules: scale, framing, lighting and palette |
