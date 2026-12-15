@@ -1690,6 +1690,37 @@
           "natural": "He is my father."
         },
         {
+          "type": "grammar_note",
+          "text": "Remember how Tao said ‘my friend’ without de? We often do the same with close family members. Both versions are correct."
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "他",
+            "是",
+            "我",
+            "爸爸"
+          ],
+          "literal": "he · is · I · father",
+          "natural": "He is my father."
+        },
+        {
+          "type": "phrase_recall",
+          "prompt": "Translate ‘My father’ into Mandarin. You may include or omit the possession particle.",
+          "accepted_tokens": [
+            [
+              "我",
+              "爸爸"
+            ],
+            [
+              "我",
+              "的",
+              "爸爸"
+            ]
+          ],
+          "first_attempt_only": true
+        },
+        {
           "type": "independent_context",
           "prompt": "Describe a fictional family photo without using your own family details."
         },
@@ -1809,6 +1840,41 @@
           ],
           "literal": "she · is · I · possessive · older sister",
           "natural": "She is my older sister."
+        },
+        {
+          "type": "grammar_note",
+          "text": "The shorter form works for mum and siblings too. With ordinary possessions, keep the particle."
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "她",
+            "是",
+            "我",
+            "姐姐"
+          ],
+          "literal": "she · is · I · older sister",
+          "natural": "She is my older sister."
+        },
+        {
+          "type": "phrase_recall",
+          "prompt": "Translate ‘She is my mother’ into Mandarin. Either possessive form is correct.",
+          "accepted_tokens": [
+            [
+              "她",
+              "是",
+              "我",
+              "妈妈"
+            ],
+            [
+              "她",
+              "是",
+              "我",
+              "的",
+              "妈妈"
+            ]
+          ],
+          "first_attempt_only": true
         },
         {
           "type": "independent_context",
@@ -1931,6 +1997,34 @@
           "natural": "He is my younger brother."
         },
         {
+          "type": "grammar_note",
+          "text": "Use either version for a close family member; the shorter one is common in conversation."
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "他",
+            "是",
+            "我",
+            "弟弟"
+          ],
+          "literal": "he · is · I · younger brother",
+          "natural": "He is my younger brother."
+        },
+        {
+          "type": "phrase_recall",
+          "prompt": "Translate ‘He is my younger brother’ into Mandarin, using the shorter form without the linking particle.",
+          "accepted_tokens": [
+            [
+              "他",
+              "是",
+              "我",
+              "弟弟"
+            ]
+          ],
+          "first_attempt_only": true
+        },
+        {
           "type": "independent_context",
           "prompt": "Label the younger sister and son; contrast 哥哥/弟弟 and 姐姐/妹妹."
         },
@@ -2050,6 +2144,33 @@
           ],
           "literal": "she · is · I · possessive · daughter",
           "natural": "She is my daughter."
+        },
+        {
+          "type": "grammar_note",
+          "text": "Now compare a family relationship with an object: the linking particle is normally kept with the object."
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "她",
+            "是",
+            "我",
+            "女儿"
+          ],
+          "literal": "she · is · I · daughter",
+          "natural": "She is my daughter."
+        },
+        {
+          "type": "phrase_recall",
+          "prompt": "Translate ‘My bag’ into Mandarin, including the possession particle.",
+          "accepted_tokens": [
+            [
+              "我",
+              "的",
+              "包"
+            ]
+          ],
+          "first_attempt_only": true
         },
         {
           "type": "independent_context",
