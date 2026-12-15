@@ -2,9 +2,9 @@ extends RefCounted
 ## Optional English meaning retrieval. No story grades; missed lanterns get a correction.
 const FONT := preload("res://assets/art/ui/fonts/noto_sc.otf")
 const LANES := [199.0, 320.0, 441.0]
-const START_Y := 99.0
-const END_Y := 225.0
-const SPEEDS := [13.0, 17.0, 21.0, 25.0]
+const START_Y := 113.0
+const END_Y := 214.0
+const SPEEDS := [10.0, 13.0, 17.0, 20.0]
 const ALIASES := {
 	"你好": ["hello", "hi"], "谢谢": ["thank you", "thanks"],
 	"再见": ["goodbye", "bye"], "不客气": ["you're welcome", "you are welcome"],
@@ -35,6 +35,7 @@ var status: Label
 var timer: Timer
 var last_tick := 0
 var spawn_wait := 0.0
+var feedback_left := 0.0
 var speed_index := 0
 var definitions: Dictionary = {}
 
@@ -65,7 +66,8 @@ func start(speed: bool, audio := false, retry: Array = []) -> void:
 	hits = 0
 	elapsed = 0.0
 	speed_index = 0
-	spawn_wait = 0.0
+	spawn_wait = 1.75
+	feedback_left = 0.0
 	game._clear()
 	if deck.is_empty():
 		_finish()
@@ -94,7 +96,7 @@ func start(speed: bool, audio := false, retry: Array = []) -> void:
 	game.ui.add_child(field)
 	field.text_submitted.connect(_submit)
 	game._button("Submit",Rect2(404,267,80,33),_send)
-	game._button("Reveal",Rect2(274,306,92,24),_reveal)
+	game._button("Skip",Rect2(274,306,92,24),_reveal)
 	game._back(Vector2(134,306),_leave)
 	field.grab_focus()
 	running = true
@@ -197,6 +199,7 @@ func _tick() -> void:
 	var delta := minf(float(now-last_tick)/1000.0,0.25)
 	last_tick = now
 	elapsed += delta
+	feedback_left = maxf(0.0,feedback_left-delta)
 	if timed:
 		for i in range(active.size()-1,-1,-1):
 			var item: Dictionary = active[i]
@@ -214,7 +217,7 @@ func _tick() -> void:
 	_refresh()
 
 func _refresh() -> void:
-	if is_instance_valid(status):
+	if is_instance_valid(status) and feedback_left <= 0.0:
 		status.text = "%d lit  ·  %d missed" % [hits,missed.size()]
 
 func _send() -> void:
@@ -232,6 +235,7 @@ func _submit(value: String) -> void:
 			selected = i
 			lowest = float(item.node.position.y)
 	if selected >= 0:
+		feedback_left = 0.0
 		_remove(selected,true)
 		field.clear()
 		if not timed:
@@ -244,6 +248,7 @@ func _submit(value: String) -> void:
 	else:
 		# A typed answer is ambiguous when several lanterns are visible.
 		# Do not consume an unrelated lantern; let the player correct it.
+		feedback_left = 1.4
 		status.text = "No match — try again"
 		if not timed:
 			_remove(0,false)
