@@ -892,3 +892,119 @@ metadata/draft_encounter_ids = PackedStringArray("wuhan.optional.dream_plaza_upp
 [node name="cinema_visitor" type="Marker2D" parent="Objectives"]
 position = Vector2(1552, 808)
 metadata/dialogue_id = "wuhan.optional.dream_plaza_upper_gallery.cinema_visitor"
+
+[node name="ambient_01" type="Node2D" parent="NPCs"]
+position = Vector2(80, 560)
+metadata/dialogue_id = "wuhan.fact.dream_plaza_upper_gallery.ambient_01"
+metadata/dialogue_ids = PackedStringArray()
+metadata/locations = PackedStringArray("Wushang Dream Plaza | representative upper gallery")
+
+[node name="Body" type="Polygon2D" parent="NPCs/ambient_01"]
+polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
+color = Color(0.7725, 0.6706, 0.4471, 1)
+
+[node name="Head" type="Polygon2D" parent="NPCs/ambient_01"]
+polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
+color = Color(0.9137, 0.8000, 0.6667, 1)
+
+[node name="Name" type="Label" parent="NPCs/ambient_01"]
+offset_left = -45.0
+offset_top = -62.0
+theme_override_font_sizes/font_size = 11
+text = "Book Lover"
+mouse_filter = 2
+
+[node name="InteractionBubble" parent="NPCs/ambient_01" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "white"
+dialogue_id = "wuhan.fact.dream_plaza_upper_gallery.ambient_01"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("dream_plaza_upper_gallery")
+metadata/draft_encounter_ids = PackedStringArray()
+
+[node name="ambient_02" type="Node2D" parent="NPCs"]
+position = Vector2(304, 560)
+metadata/dialogue_id = "wuhan.fact.dream_plaza_upper_gallery.ambient_02"
+metadata/dialogue_ids = PackedStringArray()
+metadata/locations = PackedStringArray("Wushang Dream Plaza | representative upper gallery")
+
+[node name="Body" type="Polygon2D" parent="NPCs/ambient_02"]
+polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
+color = Color(0.4431, 0.6078, 0.6980, 1)
+
+[node name="Head" type="Polygon2D" parent="NPCs/ambient_02"]
+polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
+color = Color(0.9137, 0.8000, 0.6667, 1)
+
+[node name="Name" type="Label" parent="NPCs/ambient_02"]
+offset_left = -45.0
+offset_top = -62.0
+theme_override_font_sizes/font_size = 11
+text = "Electronics Fan"
+mouse_filter = 2
+
+[node name="InteractionBubble" parent="NPCs/ambient_02" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "white"
+dialogue_id = "wuhan.fact.dream_plaza_upper_gallery.ambient_02"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("dream_plaza_upper_gallery")
+metadata/draft_encounter_ids = PackedStringArray()
+
+[node name="ambient_03" type="Node2D" parent="NPCs"]
+position = Vector2(656, 560)
+metadata/dialogue_id = "wuhan.fact.dream_plaza_upper_gallery.ambient_03"
+metadata/dialogue_ids = PackedStringArray()
+metadata/locations = PackedStringArray("Wushang Dream Plaza | representative upper gallery")
+
+[node name="Body" type="Polygon2D" parent="NPCs/ambient_03"]
+polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
+color = Color(0.5490, 0.6667, 0.5176, 1)
+
+[node name="Head" type="Polygon2D" parent="NPCs/ambient_03"]
+polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
+color = Color(0.9137, 0.8000, 0.6667, 1)
+
+[node name="Name" type="Label" parent="NPCs/ambient_03"]
+offset_left = -45.0
+offset_top = -62.0
+theme_override_font_sizes/font_size = 11
+text = "Gallery Visitor"
+mouse_filter = 2
+
+[node name="InteractionBubble" parent="NPCs/ambient_03" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "white"
+dialogue_id = "wuhan.fact.dream_plaza_upper_gallery.ambient_03"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("dream_plaza_upper_gallery")
+metadata/draft_encounter_ids = PackedStringArray()
+
+[node name="ambient_04" type="Node2D" parent="NPCs"]
+position = Vector2(976, 560)
+metadata/dialogue_id = "wuhan.fact.dream_plaza_upper_gallery.ambient_04"
+metadata/dialogue_ids = PackedStringArray()
+metadata/locations = PackedStringArray("Wushang Dream Plaza | representative upper gallery")
+
+[node name="Body" type="Polygon2D" parent="NPCs/ambient_04"]
+polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
+color = Color(0.4706, 0.5843, 0.7412, 1)
+
+[node name="Head" type="Polygon2D" parent="NPCs/ambient_04"]
+polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
+color = Color(0.9137, 0.8000, 0.6667, 1)
+
+[node name="Name" type="Label" parent="NPCs/ambient_04"]
+offset_left = -45.0
+offset_top = -62.0
+theme_override_font_sizes/font_size = 11
+text = "Shopping Companion"
+mouse_filter = 2
+
+[node name="InteractionBubble" parent="NPCs/ambient_04" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -84)
+kind = "white"
+dialogue_id = "wuhan.fact.dream_plaza_upper_gallery.ambient_04"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("dream_plaza_upper_gallery")
+metadata/draft_encounter_ids = PackedStringArray()
