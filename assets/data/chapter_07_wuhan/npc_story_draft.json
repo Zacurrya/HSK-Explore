@@ -256,6 +256,32 @@
           "first_attempt_only": true
         },
         {
+          "type": "model",
+          "tokens": [
+            "他",
+            "是",
+            "我",
+            "同学"
+          ],
+          "literal": "he · is · I · classmate",
+          "natural": "He is my classmate.",
+          "requires_known_tokens": true
+        },
+        {
+          "type": "context_production_draft",
+          "prompt": "Build the Mandarin sentence meaning “She is my classmate (use the shorter form).” using learned words.",
+          "accepted_tokens": [
+            [
+              "她",
+              "是",
+              "我",
+              "同学"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
+        },
+        {
           "type": "context_production_draft",
           "designer_activity": "Introduce a classmate from a photo; compare 学 in 学生 and 大学.",
           "prompt": "Build the complete Mandarin sentence meaning “He's my classmate.”.",
@@ -906,6 +932,32 @@
           "presentation": "separate teaching card; annotate Hanzi when examples are displayed"
         },
         {
+          "type": "model",
+          "tokens": [
+            "我",
+            "九",
+            "点",
+            "下课"
+          ],
+          "literal": "I · nine · o'clock · finish class",
+          "natural": "I finish class at nine.",
+          "requires_known_tokens": true
+        },
+        {
+          "type": "context_production_draft",
+          "prompt": "Build the Mandarin sentence meaning “I finish class at ten.” using learned words.",
+          "accepted_tokens": [
+            [
+              "我",
+              "十",
+              "点",
+              "下课"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
+        },
+        {
           "type": "context_production_draft",
           "designer_activity": "Read a different timetable; recall 上班/下班 and time before action.",
           "prompt": "Build the complete Mandarin sentence meaning “Our class starts at nine.”.",
@@ -1154,6 +1206,30 @@
           ],
           "literal": "I · would like · buy · one · classifier · book",
           "natural": "I'd like to buy a book."
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "一",
+            "本",
+            "书"
+          ],
+          "literal": "one · classifier · book",
+          "natural": "One book.",
+          "requires_known_tokens": true
+        },
+        {
+          "type": "context_production_draft",
+          "prompt": "Build the Mandarin phrase meaning “Two books.” using learned words.",
+          "accepted_tokens": [
+            [
+              "两",
+              "本",
+              "书"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "context_production_draft",

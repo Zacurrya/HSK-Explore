@@ -50,3 +50,7 @@ Open the saved .tscn files in the Godot Local editor. Each scene contains native
 ## Verification
 
 Generator-time flood fill checked the connected walkable cells of every new scene; each actor and exit was assigned a distinct clear interior tile. Native Godot import, editor visual inspection, actual collision/player movement, transitions, dialogue adapter, voice/audio, and runtime tests have not been executed. Current chapter 1–3 save keys and scene geometry are unchanged. Run native_locations and chapter regressions before merging into a release. No new asset dependencies or runtime drawing code are introduced.
+
+### Follow-up vocabulary coverage
+
+All 215 distinct assigned core targets in chapters 4–7 have an immediate vocabulary recall and at least one later draft review-pool entry. The largest target group contains three items. This is coverage of authored opportunities, not proof of actual exposure, scheduling, grading or mastery. Added four previously missing delayed targets (再、一下、做、老师) and fifteen additional worked examples with separate production prompts. Prerequisite checks are still required before runtime assessments.

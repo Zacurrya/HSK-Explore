@@ -107,6 +107,32 @@
           "presentation": "separate teaching card; annotate Hanzi when examples are displayed"
         },
         {
+          "type": "model",
+          "tokens": [
+            "我",
+            "八",
+            "点",
+            "上班"
+          ],
+          "literal": "I · eight · o'clock · start work",
+          "natural": "I start work at eight.",
+          "requires_known_tokens": true
+        },
+        {
+          "type": "context_production_draft",
+          "prompt": "Build the Mandarin sentence meaning “I start work at nine.” using learned words.",
+          "accepted_tokens": [
+            [
+              "我",
+              "九",
+              "点",
+              "上班"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
+        },
+        {
           "type": "context_production_draft",
           "designer_activity": "Ask when the manager starts work; identify the company sign.",
           "prompt": "Build the complete Mandarin sentence meaning “I work here.”.",
@@ -1124,6 +1150,38 @@
           "presentation": "separate teaching card; annotate Hanzi when examples are displayed"
         },
         {
+          "type": "model",
+          "tokens": [
+            "我",
+            "现在",
+            "正在",
+            "做饭"
+          ],
+          "literal": "I · now · in progress · cook",
+          "natural": "I am cooking right now.",
+          "requires_known_tokens": true
+        },
+        {
+          "type": "context_production_draft",
+          "prompt": "Build the Mandarin sentence meaning “I am cooking right now.” using learned words.",
+          "accepted_tokens": [
+            [
+              "现在",
+              "我",
+              "正在",
+              "做饭"
+            ],
+            [
+              "我",
+              "现在",
+              "正在",
+              "做饭"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
+        },
+        {
           "type": "context_production_draft",
           "designer_activity": "Describe another cook, placing time before 正在 when supplied.",
           "prompt": "Build the complete Mandarin sentence meaning “I'm cooking right now.”.",
@@ -1253,6 +1311,32 @@
           "type": "grammar_note",
           "text": "Come is motion towards the reference point, go away from it, return to a previous place; arrive names the destination or arrival time.",
           "presentation": "separate teaching card; annotate Hanzi when examples are displayed"
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "我",
+            "五",
+            "点",
+            "到"
+          ],
+          "literal": "I · five · o'clock · arrive",
+          "natural": "I arrive at five.",
+          "requires_known_tokens": true
+        },
+        {
+          "type": "context_production_draft",
+          "prompt": "Build the Mandarin sentence meaning “I arrive at six.” using learned words.",
+          "accepted_tokens": [
+            [
+              "我",
+              "六",
+              "点",
+              "到"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "context_production_draft",
@@ -1815,6 +1899,14 @@
             "怎么样"
           ],
           "context": "Use one due item from the earlier encounter in a new exchange at Kiln courtyard.",
+          "first_attempt_only": true
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "老师"
+          ],
+          "context": "Show a second photo of an apprentice and their teacher. Ask for the Mandarin word meaning ‘teacher’.",
           "first_attempt_only": true
         }
       ],

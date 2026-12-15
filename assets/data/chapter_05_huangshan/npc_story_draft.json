@@ -619,7 +619,7 @@
         {
           "type": "context_production_draft",
           "designer_activity": "First learn 前 and later combine with 边; use 上/下 on marked fictional paths.",
-          "prompt": "Type the Mandarin word or phrase meaning “Type the direction word meaning down.”.",
+          "prompt": "Type the single Mandarin direction character meaning ‘down’.",
           "accepted_tokens": [
             [
               "下"
@@ -740,7 +740,7 @@
         {
           "type": "context_production_draft",
           "designer_activity": "Use 里 and 外 with known 在 before adding 边; identify the person behind the lodge.",
-          "prompt": "Type the Mandarin word or phrase meaning “Type the position word meaning inside.”.",
+          "prompt": "Type the single Mandarin position character meaning ‘inside’.",
           "accepted_tokens": [
             [
               "里"
@@ -849,6 +849,32 @@
           "type": "grammar_note",
           "text": "Position words follow the noun they locate; use zai before the place phrase.",
           "presentation": "separate teaching card; annotate Hanzi when examples are displayed"
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "他",
+            "在",
+            "房间",
+            "里"
+          ],
+          "literal": "he · at · room · inside",
+          "natural": "He is in the room.",
+          "requires_known_tokens": true
+        },
+        {
+          "type": "context_production_draft",
+          "prompt": "Build the Mandarin sentence meaning “She is in the room.” using learned words.",
+          "accepted_tokens": [
+            [
+              "她",
+              "在",
+              "房间",
+              "里"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "context_production_draft",
@@ -1965,6 +1991,31 @@
           "presentation": "separate teaching card; annotate Hanzi when examples are displayed"
         },
         {
+          "type": "model",
+          "tokens": [
+            "我",
+            "会",
+            "游泳"
+          ],
+          "literal": "I · can (learned skill) · swim",
+          "natural": "I can swim.",
+          "requires_known_tokens": true
+        },
+        {
+          "type": "context_production_draft",
+          "prompt": "Build the Mandarin sentence meaning “May I rest?” using learned words.",
+          "accepted_tokens": [
+            [
+              "我",
+              "可以",
+              "休息",
+              "吗"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
+        },
+        {
           "type": "context_production_draft",
           "designer_activity": "Demonstrate 能 as ability/circumstance, 会 learned skill, 可以 permission; ask to rest or say you know how to speak.",
           "prompt": "Build the complete Mandarin sentence meaning “May I rest?”.",
@@ -2090,6 +2141,30 @@
           "natural": "I'm a little cold."
         },
         {
+          "type": "model",
+          "tokens": [
+            "我",
+            "没有",
+            "水"
+          ],
+          "literal": "I · not-have · water",
+          "natural": "I don't have water.",
+          "requires_known_tokens": true
+        },
+        {
+          "type": "context_production_draft",
+          "prompt": "Build the Mandarin phrase meaning “I don't have tea.” using learned words.",
+          "accepted_tokens": [
+            [
+              "我",
+              "没有",
+              "茶"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
+        },
+        {
           "type": "context_production_draft",
           "designer_activity": "Contrast 没有 with 不要; describe a different weather condition.",
           "prompt": "Build the complete Mandarin sentence meaning “I'm a little cold.”.",
@@ -2194,6 +2269,30 @@
           "type": "grammar_note",
           "text": "A little cold is a mild description; too cold is a stronger evaluation. The final particle can mark the current situation.",
           "presentation": "separate teaching card; annotate Hanzi when examples are displayed"
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "我",
+            "有点儿",
+            "冷"
+          ],
+          "literal": "I · a little · cold",
+          "natural": "I am a little cold.",
+          "requires_known_tokens": true
+        },
+        {
+          "type": "context_production_draft",
+          "prompt": "Build the Mandarin phrase meaning “I am a little hot.” using learned words.",
+          "accepted_tokens": [
+            [
+              "我",
+              "有点儿",
+              "热"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "context_production_draft",
@@ -2407,6 +2506,14 @@
             "太"
           ],
           "context": "Use one due item from the earlier encounter in a new exchange at Summit terrace.",
+          "first_attempt_only": true
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "做"
+          ],
+          "context": "The keeper asks about a craft. Ask for the one Mandarin verb meaning ‘make / do’.",
           "first_attempt_only": true
         }
       ],

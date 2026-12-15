@@ -1916,6 +1916,29 @@
           "first_attempt_only": true
         },
         {
+          "type": "model",
+          "tokens": [
+            "我",
+            "的",
+            "爸爸"
+          ],
+          "literal": "I · linking · father",
+          "natural": "My father.",
+          "requires_known_tokens": true
+        },
+        {
+          "type": "context_production_draft",
+          "prompt": "Build the Mandarin phrase meaning “My father (use the shorter form).” using learned words.",
+          "accepted_tokens": [
+            [
+              "我",
+              "爸爸"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
+        },
+        {
           "type": "context_production_draft",
           "designer_activity": "Describe a fictional family photo without using your own family details.",
           "prompt": "Build the complete Mandarin sentence meaning “He is my father.”.",
@@ -2529,7 +2552,7 @@
         {
           "type": "context_production_draft",
           "designer_activity": "Use illustrated 男/女 signs; distinguish written 他 and 她. Teach nominalized 的 before the example.",
-          "prompt": "Type the Mandarin word or phrase meaning “Type the word for female.”.",
+          "prompt": "Type the single Mandarin character meaning ‘female’.",
           "accepted_tokens": [
             [
               "女"
@@ -2788,6 +2811,30 @@
           "type": "grammar_note",
           "text": "The suffix men forms plural personal pronouns. Contrast a descriptive noun phrase with a complete adjective predicate.",
           "presentation": "separate teaching card; annotate Hanzi when examples are displayed"
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "猫",
+            "很",
+            "漂亮"
+          ],
+          "literal": "cat · degree · beautiful",
+          "natural": "The cat is beautiful.",
+          "requires_known_tokens": true
+        },
+        {
+          "type": "context_production_draft",
+          "prompt": "Build the Mandarin phrase meaning “Beautiful cat.” using learned words.",
+          "accepted_tokens": [
+            [
+              "漂亮",
+              "的",
+              "猫"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "context_production_draft",
@@ -3051,6 +3098,34 @@
           "presentation": "separate teaching card; annotate Hanzi when examples are displayed"
         },
         {
+          "type": "model",
+          "tokens": [
+            "我",
+            "也",
+            "爱",
+            "喝",
+            "茶"
+          ],
+          "literal": "I · also · love · drink · tea",
+          "natural": "I also love drinking tea.",
+          "requires_known_tokens": true
+        },
+        {
+          "type": "context_production_draft",
+          "prompt": "Build the Mandarin sentence meaning “We all love drinking tea.” using learned words.",
+          "accepted_tokens": [
+            [
+              "我们",
+              "都",
+              "爱",
+              "喝",
+              "茶"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
+        },
+        {
           "type": "context_production_draft",
           "designer_activity": "Say two people both like tea, then that you also like it; contrast 都 and 也.",
           "prompt": "Build the complete Mandarin sentence meaning “We all love drinking tea.”.",
@@ -3166,6 +3241,30 @@
           "type": "grammar_note",
           "text": "The grass component at the top of tea also appears in many plant-related characters. It is a clue, not a universal rule.",
           "presentation": "separate teaching card; annotate Hanzi when examples are displayed"
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "我",
+            "和",
+            "妈妈"
+          ],
+          "literal": "I · and · mother",
+          "natural": "My mother and I.",
+          "requires_known_tokens": true
+        },
+        {
+          "type": "context_production_draft",
+          "prompt": "Build the Mandarin phrase meaning “My father and I.” using learned words.",
+          "accepted_tokens": [
+            [
+              "我",
+              "和",
+              "爸爸"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
         },
         {
           "type": "context_production_draft",
@@ -4415,6 +4514,32 @@
           "presentation": "separate teaching card; annotate Hanzi when examples are displayed"
         },
         {
+          "type": "model",
+          "tokens": [
+            "我们",
+            "喝",
+            "茶",
+            "吧"
+          ],
+          "literal": "we · drink · tea · suggestion",
+          "natural": "Let's drink tea.",
+          "requires_known_tokens": true
+        },
+        {
+          "type": "context_production_draft",
+          "prompt": "Build the Mandarin sentence meaning “Let's drink milk.” using learned words.",
+          "accepted_tokens": [
+            [
+              "我们",
+              "喝",
+              "牛奶",
+              "吧"
+            ]
+          ],
+          "first_attempt_only": true,
+          "requires_known_tokens": true
+        },
+        {
           "type": "context_production_draft",
           "designer_activity": "Practise the question separately, then use 吧 to suggest tea and 还 to add milk.",
           "prompt": "Build the complete Mandarin sentence meaning “I want tea. What about you?”.",
@@ -4635,6 +4760,15 @@
             "还"
           ],
           "context": "Use one due item from the earlier encounter in a new exchange at Tea shop.",
+          "first_attempt_only": true
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "再",
+            "一下"
+          ],
+          "context": "The tea master asks you to look at the menu one more time. Ask for the single repetition word meaning ‘again’ or the expression meaning ‘briefly’ after a verb.",
           "first_attempt_only": true
         }
       ],
