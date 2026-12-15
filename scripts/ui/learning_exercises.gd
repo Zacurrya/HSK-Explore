@@ -30,10 +30,11 @@ func _sentence_order() -> void:
 		panel_width = maxf(390,panel_width)
 	elif game.current.source=="S05":
 		panel_width = maxf(panel_width,360)
-	panel_width = minf(panel_width,540.0)
+	panel_width = clampf(panel_width,360.0,540.0)
 	var left = (640-panel_width)/2
-	game._panel(Rect2(left,173,panel_width,164))
-	game._label(game.exercise.meaning,Rect2(left+10,179,panel_width-20,21),14)
+	game._panel(Rect2(left,151,panel_width,186))
+	game._label("ARRANGE THE TILES IN MANDARIN",Rect2(left+10,155,panel_width-20,18),11,game.MINT)
+	game._label(game.exercise.meaning,Rect2(left+10,174,panel_width-20,29 if not game.checkpoint.building else 23),13)
 	if game.checkpoint.building:
 		game.checkpoint.frame_card()
 		game._label(game.checkpoint.boss.name,Rect2(left+10,199,panel_width-20,18),11,game.GOLD)
@@ -257,7 +258,7 @@ func _begin_practice(word: String, prompt: String) -> void:
 
 func _missing_word() -> void:
 	game._clear()
-	game._frame("MISSING WORD",game.exercise.meaning)
+	game._frame("CHOOSE THE WORD FOR THE BLANK",game.exercise.meaning)
 	game._ruby(game.exercise.sentence,Rect2(78,228,484,43),24,12)
 	for i in game.exercise.choices.size():
 		var word: String = game.exercise.choices[i]
