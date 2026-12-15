@@ -72,9 +72,10 @@ func _recall(word: String, prompt: String, done: Callable, question: Array = [])
 		game.book.learn(word)
 	game.recall_question = question
 	game.recall_prompt = prompt
-	var top = 210 if not question.is_empty() else 252
+	var top = 188 if not question.is_empty() else 229
 	game._panel(Rect2(103,top,434,337-top))
-	game._label(prompt,Rect2(112,top+5,416,30),14)
+	game._label("FILL ONLY THE BLANK" if not question.is_empty() else "TYPE ONE MANDARIN WORD OR EXPRESSION",Rect2(112,top+5,416,18),11,MINT)
+	game._label(prompt,Rect2(112,top+23,416,36),13)
 	if not question.is_empty():
 		game._ruby(question[0],Rect2(116,245,408,40),19,12,question[1])
 	_answer_field(_typed,_choices)
@@ -105,11 +106,7 @@ func _typed(value: String) -> void:
 
 func _choices() -> void:
 	game._clear()
-	if game.book.route.particles.has(game.answer) :
-		var lesson: Dictionary = game.book.route.particles[game.answer]
-		game._frame("CHOOSE THE PARTICLE",lesson.prompt)
-		game._ruby(lesson.blank,Rect2(65,225,510,39),17,11,lesson.clue)
-	elif not game.recall_question.is_empty():
+	if not game.recall_question.is_empty():
 		game._frame("FILL IN THE BLANK",game.recall_prompt.trim_prefix("Fill in the blank · "))
 		game._ruby(game.recall_question[0],Rect2(65,225,510,39),17,11,game.recall_question[1])
 	else:
@@ -136,8 +133,20 @@ func _grade(chosen: String, hinted := false) -> void:
 	if game.book.route.particles.has(game.answer):
 		var lesson: Dictionary = game.book.route.particles[game.answer]
 		game._frame("THAT’S IT" if correct else "REMINDER",lesson.rule)
-		game._ruby(lesson.filled,Rect2(65,235,510,39),18,11,lesson.filled_reading)
-		game._label(lesson.translation,Rect2(65,275,510,20),13,MINT)
+		if not game.recall_question.is_empty():
+			var completed: String = String(game.recall_question[0])
+			var blank := completed.find("＿")
+			if blank >= 0:
+				var end := blank
+				while end < completed.length() and completed[end] == "＿":
+					end += 1
+				completed = completed.substr(0,blank)+game.answer+completed.substr(end)
+			game._ruby(completed,Rect2(65,235,510,39),18,11)
+			if game.recall_question[0] == lesson.blank:
+				game._label(lesson.translation,Rect2(65,275,510,20),13,MINT)
+		else:
+			game._ruby(lesson.filled,Rect2(65,235,510,39),18,11,lesson.filled_reading)
+			game._label(lesson.translation,Rect2(65,275,510,20),13,MINT)
 		game._button("Continue",Rect2(400,296,166,33),game.callback,true)
 		return
 	if correct:
