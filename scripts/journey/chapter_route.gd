@@ -93,6 +93,13 @@ func enter(id: String, restoring := false) -> void:
 	elif restoring and a.room in a.hongqiao.WIDTH:
 		if spawn.is_empty():
 			a.feet = Vector2(data.target[0]-110,252)
+	elif restoring and a.room in ["day_pearl_lobby","day_pearl_deck"]:
+		# A room-change checkpoint must resume at this room's authored arrival,
+		# not at a coordinate from the previous floor.
+		var previous_id := previous(id)
+		if stops[previous_id].area==a.room:
+			var p: Array = stops[previous_id].target
+			a.feet = a.location_point("Objectives/"+previous_id,Vector2(p[0],p[1]))
 	elif restoring and id not in ["suzhou_station","station_rank","bridge","bed"] and a.room not in a.day.walks.rooms:
 		var p: Array = stops[previous(id)].target
 		a.feet = Vector2(p[0],p[1])

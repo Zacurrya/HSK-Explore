@@ -1313,225 +1313,1323 @@
   },
   "day_pearl_lobby": {
     "path": "res://scenes/chapter_02_shanghai/day_pearl_lobby.tscn",
-    "width": 640,
-    "height": 360,
+    "width": 960,
+    "height": 576,
     "chunk": "shanghai_native",
     "nodes": [
-      {
-        "kind": "rect",
-        "name": "LobbyWall",
-        "x": 0,
-        "y": 0,
-        "w": 640,
-        "h": 360,
-        "color": "#d4d1bd"
-      },
-      {
-        "kind": "rect",
-        "name": "WindowWall",
-        "x": 0,
-        "y": 18,
-        "w": 640,
-        "h": 166,
-        "color": "#7399a8"
-      },
       {
         "kind": "tilemap",
         "name": "LobbyFloor",
         "x": 0,
-        "y": 211,
-        "cols": 20,
-        "rows": 5,
-        "style": 1
+        "y": 0,
+        "cols": 30,
+        "rows": 18,
+        "tileset_path": "res://assets/tilesets/pearl_tower_floor.tres",
+        "atlas": [
+          0,
+          0
+        ],
+        "variants": 4
       },
       {
-        "kind": "rect",
-        "name": "LiftFrame",
-        "x": 450,
-        "y": 52,
-        "w": 146,
-        "h": 143,
-        "color": "#7c8c93"
-      },
-      {
-        "kind": "rect",
-        "name": "LiftDoorLeft",
-        "x": 459,
-        "y": 61,
-        "w": 63,
-        "h": 126,
-        "color": "#c1c9ca"
-      },
-      {
-        "kind": "rect",
-        "name": "LiftDoorRight",
-        "x": 524,
-        "y": 61,
-        "w": 63,
-        "h": 126,
-        "color": "#c1c9ca"
-      },
-      {
-        "kind": "rect",
-        "name": "Counter",
-        "x": 105,
-        "y": 162,
-        "w": 175,
-        "h": 67,
-        "color": "#817d76"
-      },
-      {
-        "kind": "label",
-        "name": "LobbySign",
-        "x": 20,
-        "y": 30,
-        "text": "东方明珠塔 · ORIENTAL PEARL TOWER"
-      },
-      {
-        "kind": "label",
-        "name": "LiftSign",
-        "x": 480,
-        "y": 38,
-        "text": "↑ 上     ↓ 下"
-      },
-      {
-        "kind": "actor",
-        "name": "TOWER_TICKET",
-        "stage": "tower_ticket",
-        "x": 460,
-        "y": 245,
-        "row": 3
-      },
-      {
-        "kind": "marker",
-        "name": "tower_ticket",
-        "x": 55,
-        "y": 265,
-        "group": "SpawnPoints"
-      }
-    ]
-  },
-  "day_pearl_deck": {
-    "path": "res://scenes/chapter_02_shanghai/day_pearl_deck.tscn",
-    "width": 640,
-    "height": 360,
-    "chunk": "shanghai_native",
-    "nodes": [
-      {
-        "kind": "rect",
-        "name": "DeckWall",
+        "kind": "tilemap",
+        "name": "RearStoneWall",
         "x": 0,
         "y": 0,
-        "w": 640,
-        "h": 360,
-        "color": "#304e60"
+        "cols": 30,
+        "rows": 6,
+        "tileset_path": "res://assets/tilesets/pearl_tower_floor.tres",
+        "atlas": [
+          6,
+          1
+        ],
+        "variants": 1
+      },
+      {
+        "kind": "tilemap",
+        "name": "RearWallBase",
+        "x": 0,
+        "y": 160,
+        "cols": 30,
+        "rows": 1,
+        "tileset_path": "res://assets/tilesets/pearl_tower_floor.tres",
+        "atlas": [
+          3,
+          1
+        ],
+        "variants": 1
+      },
+      {
+        "kind": "tilemap",
+        "name": "TicketQueueCarpet",
+        "x": 112,
+        "y": 224,
+        "cols": 7,
+        "rows": 5,
+        "tileset_path": "res://assets/tilesets/pearl_tower_floor.tres",
+        "atlas": [
+          0,
+          1
+        ],
+        "variants": 1
+      },
+      {
+        "kind": "tilemap",
+        "name": "EntryCarpet",
+        "x": 32,
+        "y": 416,
+        "cols": 3,
+        "rows": 5,
+        "tileset_path": "res://assets/tilesets/pearl_tower_floor.tres",
+        "atlas": [
+          0,
+          1
+        ],
+        "variants": 1
+      },
+      {
+        "kind": "tilemap",
+        "name": "CoreTrim",
+        "x": 448,
+        "y": 320,
+        "cols": 6,
+        "rows": 4,
+        "tileset_path": "res://assets/tilesets/pearl_tower_floor.tres",
+        "atlas": [
+          1,
+          1
+        ],
+        "variants": 1
+      },
+      {
+        "kind": "tilemap",
+        "name": "CorePanels",
+        "x": 464,
+        "y": 336,
+        "cols": 5,
+        "rows": 3,
+        "tileset_path": "res://assets/tilesets/pearl_tower_floor.tres",
+        "atlas": [
+          3,
+          1
+        ],
+        "variants": 1
       },
       {
         "kind": "texture",
-        "name": "Panorama_0",
-        "path": "res://assets/art/backgrounds/jiangnan.png",
+        "name": "LobbyWindow0",
+        "path": "res://assets/art/props/airport_native.png",
         "x": 0,
-        "y": 0,
-        "w": 640,
-        "h": 211,
+        "y": 32,
+        "w": 128,
+        "h": 96,
         "region": [
           0,
-          838,
-          1254,
-          412
+          96,
+          128,
+          96
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "LobbyWindow1",
+        "path": "res://assets/art/props/airport_native.png",
+        "x": 352,
+        "y": 32,
+        "w": 128,
+        "h": 96,
+        "region": [
+          0,
+          96,
+          128,
+          96
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "LobbyWindow2",
+        "path": "res://assets/art/props/airport_native.png",
+        "x": 512,
+        "y": 32,
+        "w": 128,
+        "h": 96,
+        "region": [
+          0,
+          96,
+          128,
+          96
+        ]
+      },
+      {
+        "kind": "texture",
+        "name": "TicketOffice",
+        "path": "res://assets/art/props/station_counters.png",
+        "x": 96,
+        "y": 56,
+        "w": 256,
+        "h": 192,
+        "region": [
+          0,
+          0,
+          256,
+          192
         ]
       },
       {
         "kind": "tilemap",
-        "name": "ObservationFloor",
-        "x": 0,
-        "y": 211,
-        "cols": 20,
+        "name": "LiftCladding0",
+        "x": 688,
+        "y": 32,
+        "cols": 4,
         "rows": 5,
-        "style": 1
+        "tileset_path": "res://assets/tilesets/pearl_tower_floor.tres",
+        "atlas": [
+          3,
+          1
+        ],
+        "variants": 1
       },
       {
-        "kind": "rect",
-        "name": "WindowFrame0",
-        "x": 0,
-        "y": 0,
-        "w": 8,
-        "h": 211,
-        "color": "#40505d"
-      },
-      {
-        "kind": "rect",
-        "name": "WindowFrame128",
-        "x": 128,
-        "y": 0,
-        "w": 8,
-        "h": 211,
-        "color": "#40505d"
-      },
-      {
-        "kind": "rect",
-        "name": "WindowFrame256",
-        "x": 256,
-        "y": 0,
-        "w": 8,
-        "h": 211,
-        "color": "#40505d"
-      },
-      {
-        "kind": "rect",
-        "name": "WindowFrame384",
-        "x": 384,
-        "y": 0,
-        "w": 8,
-        "h": 211,
-        "color": "#40505d"
-      },
-      {
-        "kind": "rect",
-        "name": "WindowFrame512",
-        "x": 512,
-        "y": 0,
-        "w": 8,
-        "h": 211,
-        "color": "#40505d"
-      },
-      {
-        "kind": "rect",
-        "name": "WindowSill",
-        "x": 0,
-        "y": 193,
-        "w": 640,
-        "h": 18,
-        "color": "#c3c6bc"
+        "kind": "texture",
+        "name": "Lift0",
+        "path": "res://assets/art/props/hotel_and_shop.png",
+        "x": 704,
+        "y": 56,
+        "w": 96,
+        "h": 128,
+        "region": [
+          0,
+          0,
+          96,
+          128
+        ]
       },
       {
         "kind": "label",
-        "name": "DeckSign",
+        "name": "LiftSign0",
+        "x": 720,
+        "y": 34,
+        "text": "LIFT  1"
+      },
+      {
+        "kind": "tilemap",
+        "name": "LiftCladding1",
+        "x": 816,
+        "y": 32,
+        "cols": 4,
+        "rows": 5,
+        "tileset_path": "res://assets/tilesets/pearl_tower_floor.tres",
+        "atlas": [
+          3,
+          1
+        ],
+        "variants": 1
+      },
+      {
+        "kind": "texture",
+        "name": "Lift1",
+        "path": "res://assets/art/props/hotel_and_shop.png",
+        "x": 832,
+        "y": 56,
+        "w": 96,
+        "h": 128,
+        "region": [
+          0,
+          0,
+          96,
+          128
+        ]
+      },
+      {
+        "kind": "label",
+        "name": "LiftSign1",
+        "x": 848,
+        "y": 34,
+        "text": "LIFT  2"
+      },
+      {
+        "kind": "texture",
+        "name": "TicketKioskWest",
+        "path": "res://assets/art/props/ticket_kiosk.png",
+        "x": 32,
+        "y": 128,
+        "w": 56,
+        "h": 80
+      },
+      {
+        "kind": "texture",
+        "name": "TicketKioskEast",
+        "path": "res://assets/art/props/ticket_kiosk.png",
+        "x": 416,
+        "y": 128,
+        "w": 56,
+        "h": 80
+      },
+      {
+        "kind": "texture",
+        "name": "QueuePost0",
+        "path": "res://assets/art/props/airport_native.png",
+        "x": 112,
+        "y": 278,
+        "w": 18,
+        "h": 32,
+        "region": [
+          384,
+          384,
+          18,
+          32
+        ]
+      },
+      {
+        "kind": "collision",
+        "name": "QueuePost0",
+        "x": 121.0,
+        "y": 305.0,
+        "w": 10,
+        "h": 10
+      },
+      {
+        "kind": "texture",
+        "name": "QueuePost1",
+        "path": "res://assets/art/props/airport_native.png",
+        "x": 112,
+        "y": 342,
+        "w": 18,
+        "h": 32,
+        "region": [
+          384,
+          384,
+          18,
+          32
+        ]
+      },
+      {
+        "kind": "collision",
+        "name": "QueuePost1",
+        "x": 121.0,
+        "y": 369.0,
+        "w": 10,
+        "h": 10
+      },
+      {
+        "kind": "texture",
+        "name": "QueuePost2",
+        "path": "res://assets/art/props/airport_native.png",
+        "x": 324,
+        "y": 278,
+        "w": 18,
+        "h": 32,
+        "region": [
+          384,
+          384,
+          18,
+          32
+        ]
+      },
+      {
+        "kind": "collision",
+        "name": "QueuePost2",
+        "x": 333.0,
+        "y": 305.0,
+        "w": 10,
+        "h": 10
+      },
+      {
+        "kind": "texture",
+        "name": "QueuePost3",
+        "path": "res://assets/art/props/airport_native.png",
+        "x": 324,
+        "y": 342,
+        "w": 18,
+        "h": 32,
+        "region": [
+          384,
+          384,
+          18,
+          32
+        ]
+      },
+      {
+        "kind": "collision",
+        "name": "QueuePost3",
+        "x": 333.0,
+        "y": 369.0,
+        "w": 10,
+        "h": 10
+      },
+      {
+        "kind": "texture",
+        "name": "ExhibitionDisplay",
+        "path": "res://assets/art/props/station_counters.png",
+        "x": 464,
+        "y": 304,
+        "w": 160,
+        "h": 120,
+        "region": [
+          256,
+          32,
+          256,
+          160
+        ]
+      },
+      {
+        "kind": "collision",
+        "name": "ExhibitionIsland",
+        "x": 544.0,
+        "y": 388.0,
+        "w": 160,
+        "h": 88
+      },
+      {
+        "kind": "texture",
+        "name": "CorePlant0",
+        "path": "res://assets/art/props/airport_native.png",
+        "x": 448,
+        "y": 400,
+        "w": 32,
+        "h": 32,
+        "region": [
+          0,
+          384,
+          32,
+          32
+        ]
+      },
+      {
+        "kind": "collision",
+        "name": "CorePlant0",
+        "x": 464.0,
+        "y": 428.0,
+        "w": 26,
+        "h": 12
+      },
+      {
+        "kind": "texture",
+        "name": "CorePlant1",
+        "path": "res://assets/art/props/airport_native.png",
+        "x": 624,
+        "y": 400,
+        "w": 32,
+        "h": 32,
+        "region": [
+          0,
+          384,
+          32,
+          32
+        ]
+      },
+      {
+        "kind": "collision",
+        "name": "CorePlant1",
+        "x": 640.0,
+        "y": 428.0,
+        "w": 26,
+        "h": 12
+      },
+      {
+        "kind": "texture",
+        "name": "LobbyBench0",
+        "path": "res://assets/art/props/airport_native.png",
+        "x": 704,
+        "y": 384,
+        "w": 72,
+        "h": 32,
+        "region": [
+          512,
+          96,
+          96,
+          32
+        ]
+      },
+      {
+        "kind": "collision",
+        "name": "LobbyBench0",
+        "x": 740.0,
+        "y": 410.0,
+        "w": 72,
+        "h": 20
+      },
+      {
+        "kind": "texture",
+        "name": "LobbyBench1",
+        "path": "res://assets/art/props/airport_native.png",
+        "x": 832,
+        "y": 384,
+        "w": 72,
+        "h": 32,
+        "region": [
+          512,
+          96,
+          96,
+          32
+        ]
+      },
+      {
+        "kind": "collision",
+        "name": "LobbyBench1",
+        "x": 868.0,
+        "y": 410.0,
+        "w": 72,
+        "h": 20
+      },
+      {
+        "kind": "texture",
+        "name": "LobbyPlanter0",
+        "path": "res://assets/art/props/airport_native.png",
+        "x": 32,
+        "y": 320,
+        "w": 32,
+        "h": 32,
+        "region": [
+          0,
+          384,
+          32,
+          32
+        ]
+      },
+      {
+        "kind": "collision",
+        "name": "LobbyPlanter0",
+        "x": 48.0,
+        "y": 346.0,
+        "w": 28,
+        "h": 12
+      },
+      {
+        "kind": "texture",
+        "name": "LobbyPlanter1",
+        "path": "res://assets/art/props/airport_native.png",
+        "x": 908,
+        "y": 214,
+        "w": 32,
+        "h": 32,
+        "region": [
+          0,
+          384,
+          32,
+          32
+        ]
+      },
+      {
+        "kind": "collision",
+        "name": "LobbyPlanter1",
+        "x": 924.0,
+        "y": 240.0,
+        "w": 28,
+        "h": 12
+      },
+      {
+        "kind": "texture",
+        "name": "LobbyPlanter2",
+        "path": "res://assets/art/props/airport_native.png",
+        "x": 900,
+        "y": 512,
+        "w": 32,
+        "h": 32,
+        "region": [
+          0,
+          384,
+          32,
+          32
+        ]
+      },
+      {
+        "kind": "collision",
+        "name": "LobbyPlanter2",
+        "x": 916.0,
+        "y": 538.0,
+        "w": 28,
+        "h": 12
+      },
+      {
+        "kind": "texture",
+        "name": "LobbyPlanter3",
+        "path": "res://assets/art/props/airport_native.png",
         "x": 16,
-        "y": 20,
-        "text": "东方明珠塔 · OBSERVATION DECK"
+        "y": 208,
+        "w": 32,
+        "h": 32,
+        "region": [
+          0,
+          384,
+          32,
+          32
+        ]
+      },
+      {
+        "kind": "collision",
+        "name": "LobbyPlanter3",
+        "x": 32.0,
+        "y": 234.0,
+        "w": 28,
+        "h": 12
+      },
+      {
+        "kind": "collision",
+        "name": "TicketOfficeCounter",
+        "x": 224.0,
+        "y": 213.0,
+        "w": 256,
+        "h": 42
+      },
+      {
+        "kind": "collision",
+        "name": "KioskWest",
+        "x": 60.0,
+        "y": 197.0,
+        "w": 56,
+        "h": 26
+      },
+      {
+        "kind": "collision",
+        "name": "KioskEast",
+        "x": 444.0,
+        "y": 197.0,
+        "w": 56,
+        "h": 26
+      },
+      {
+        "kind": "label",
+        "name": "LobbyTitle",
+        "x": 20,
+        "y": 12,
+        "text": "ORIENTAL PEARL TOWER"
+      },
+      {
+        "kind": "label",
+        "name": "TicketTitle",
+        "x": 160,
+        "y": 52,
+        "text": "TICKETS"
+      },
+      {
+        "kind": "label",
+        "name": "ExhibitSign",
+        "x": 488,
+        "y": 312,
+        "text": "EXHIBITS"
+      },
+      {
+        "kind": "label",
+        "name": "EntrySign",
+        "x": 20,
+        "y": 548,
+        "text": "ENTRANCE"
+      },
+      {
+        "kind": "label",
+        "name": "WaitingSign",
+        "x": 736,
+        "y": 368,
+        "text": "WAITING AREA"
+      },
+      {
+        "kind": "actor",
+        "name": "TOWER_TICKET",
+        "x": 372,
+        "y": 248,
+        "row": 3,
+        "column": 0,
+        "stage": "tower_ticket"
+      },
+      {
+        "kind": "actor",
+        "name": "LobbyVisitor",
+        "x": 94,
+        "y": 390,
+        "row": 1,
+        "column": 1,
+        "dialogue_id": "shanghai.fact.tower_sightseeing"
+      },
+      {
+        "kind": "actor",
+        "name": "QueueVisitor",
+        "x": 222,
+        "y": 326,
+        "row": 3,
+        "column": 2,
+        "ambient": true,
+        "dialogue_id": ""
+      },
+      {
+        "kind": "actor",
+        "name": "ExhibitVisitor",
+        "x": 650,
+        "y": 465,
+        "row": 2,
+        "column": 0,
+        "ambient": true,
+        "dialogue_id": ""
+      },
+      {
+        "kind": "actor",
+        "name": "WaitingVisitor",
+        "x": 788,
+        "y": 455,
+        "row": 0,
+        "column": 2,
+        "ambient": true,
+        "dialogue_id": ""
+      },
+      {
+        "kind": "marker",
+        "name": "tower_ticket",
+        "group": "SpawnPoints",
+        "x": 80,
+        "y": 490
+      },
+      {
+        "kind": "marker",
+        "name": "tower_ticket",
+        "group": "Objectives",
+        "x": 372,
+        "y": 258
+      },
+      {
+        "kind": "marker",
+        "name": "tower_lift",
+        "group": "Objectives",
+        "x": 880,
+        "y": 235
+      },
+      {
+        "kind": "marker",
+        "name": "tower_lift",
+        "group": "Exits",
+        "x": 880,
+        "y": 235
+      }
+    ],
+    "click_navigation": true
+  },
+  "day_pearl_deck": {
+    "path": "res://scenes/chapter_02_shanghai/day_pearl_deck.tscn",
+    "width": 960,
+    "height": 576,
+    "chunk": "shanghai_native",
+    "nodes": [
+      {
+        "kind": "tilemap",
+        "name": "DeckFloor",
+        "x": 0,
+        "y": 0,
+        "cols": 30,
+        "rows": 18,
+        "tileset_path": "res://assets/tilesets/pearl_tower_floor.tres",
+        "atlas": [
+          4,
+          0
+        ],
+        "variants": 4
+      },
+      {
+        "kind": "tilemap",
+        "name": "DeckWall",
+        "x": 0,
+        "y": 0,
+        "cols": 30,
+        "rows": 6,
+        "tileset_path": "res://assets/tilesets/pearl_tower_floor.tres",
+        "atlas": [
+          4,
+          1
+        ],
+        "variants": 1
+      },
+      {
+        "kind": "texture",
+        "name": "BundView",
+        "path": "res://assets/art/backgrounds/shanghai_riverside_panorama.png",
+        "x": 12,
+        "y": 24,
+        "w": 936,
+        "h": 136,
+        "region": [
+          320,
+          258,
+          2240,
+          282
+        ]
+      },
+      {
+        "kind": "rect",
+        "name": "WindowColumn0",
+        "x": 0,
+        "y": 16,
+        "w": 10,
+        "h": 156,
+        "color": "#405365"
+      },
+      {
+        "kind": "rect",
+        "name": "WindowColumnHighlight0",
+        "x": 1,
+        "y": 16,
+        "w": 3,
+        "h": 156,
+        "color": "#8296a4"
+      },
+      {
+        "kind": "rect",
+        "name": "WindowColumn1",
+        "x": 120,
+        "y": 16,
+        "w": 10,
+        "h": 156,
+        "color": "#405365"
+      },
+      {
+        "kind": "rect",
+        "name": "WindowColumnHighlight1",
+        "x": 121,
+        "y": 16,
+        "w": 3,
+        "h": 156,
+        "color": "#8296a4"
+      },
+      {
+        "kind": "rect",
+        "name": "WindowColumn2",
+        "x": 240,
+        "y": 16,
+        "w": 10,
+        "h": 156,
+        "color": "#405365"
+      },
+      {
+        "kind": "rect",
+        "name": "WindowColumnHighlight2",
+        "x": 241,
+        "y": 16,
+        "w": 3,
+        "h": 156,
+        "color": "#8296a4"
+      },
+      {
+        "kind": "rect",
+        "name": "WindowColumn3",
+        "x": 360,
+        "y": 16,
+        "w": 10,
+        "h": 156,
+        "color": "#405365"
+      },
+      {
+        "kind": "rect",
+        "name": "WindowColumnHighlight3",
+        "x": 361,
+        "y": 16,
+        "w": 3,
+        "h": 156,
+        "color": "#8296a4"
+      },
+      {
+        "kind": "rect",
+        "name": "WindowColumn4",
+        "x": 480,
+        "y": 16,
+        "w": 10,
+        "h": 156,
+        "color": "#405365"
+      },
+      {
+        "kind": "rect",
+        "name": "WindowColumnHighlight4",
+        "x": 481,
+        "y": 16,
+        "w": 3,
+        "h": 156,
+        "color": "#8296a4"
+      },
+      {
+        "kind": "rect",
+        "name": "WindowColumn5",
+        "x": 600,
+        "y": 16,
+        "w": 10,
+        "h": 156,
+        "color": "#405365"
+      },
+      {
+        "kind": "rect",
+        "name": "WindowColumnHighlight5",
+        "x": 601,
+        "y": 16,
+        "w": 3,
+        "h": 156,
+        "color": "#8296a4"
+      },
+      {
+        "kind": "rect",
+        "name": "WindowColumn6",
+        "x": 720,
+        "y": 16,
+        "w": 10,
+        "h": 156,
+        "color": "#405365"
+      },
+      {
+        "kind": "rect",
+        "name": "WindowColumnHighlight6",
+        "x": 721,
+        "y": 16,
+        "w": 3,
+        "h": 156,
+        "color": "#8296a4"
+      },
+      {
+        "kind": "rect",
+        "name": "WindowColumn7",
+        "x": 840,
+        "y": 16,
+        "w": 10,
+        "h": 156,
+        "color": "#405365"
+      },
+      {
+        "kind": "rect",
+        "name": "WindowColumnHighlight7",
+        "x": 841,
+        "y": 16,
+        "w": 3,
+        "h": 156,
+        "color": "#8296a4"
+      },
+      {
+        "kind": "rect",
+        "name": "WindowRightEdge",
+        "x": 950,
+        "y": 16,
+        "w": 10,
+        "h": 156,
+        "color": "#405365"
+      },
+      {
+        "kind": "tilemap",
+        "name": "WindowSill",
+        "x": 0,
+        "y": 160,
+        "cols": 30,
+        "rows": 1,
+        "tileset_path": "res://assets/tilesets/pearl_tower_floor.tres",
+        "atlas": [
+          2,
+          1
+        ],
+        "variants": 1
+      },
+      {
+        "kind": "tilemap",
+        "name": "WindowTrim",
+        "x": 0,
+        "y": 192,
+        "cols": 30,
+        "rows": 1,
+        "tileset_path": "res://assets/tilesets/pearl_tower_floor.tres",
+        "atlas": [
+          7,
+          1
+        ],
+        "variants": 1
+      },
+      {
+        "kind": "texture",
+        "name": "PanoramaRail",
+        "path": "res://assets/art/props/glass_rail.png",
+        "x": 0,
+        "y": 170,
+        "w": 960,
+        "h": 34
+      },
+      {
+        "kind": "tilemap",
+        "name": "GlassBayBorder",
+        "x": 704,
+        "y": 256,
+        "cols": 7,
+        "rows": 4,
+        "tileset_path": "res://assets/tilesets/pearl_tower_floor.tres",
+        "atlas": [
+          7,
+          1
+        ],
+        "variants": 1
+      },
+      {
+        "kind": "tilemap",
+        "name": "GlassViewingFloor",
+        "x": 720,
+        "y": 272,
+        "cols": 6,
+        "rows": 3,
+        "tileset_path": "res://assets/tilesets/pearl_tower_floor.tres",
+        "atlas": [
+          5,
+          1
+        ],
+        "variants": 1
+      },
+      {
+        "kind": "tilemap",
+        "name": "DisplayIslandBase",
+        "x": 320,
+        "y": 352,
+        "cols": 6,
+        "rows": 3,
+        "tileset_path": "res://assets/tilesets/pearl_tower_floor.tres",
+        "atlas": [
+          1,
+          1
+        ],
+        "variants": 1
+      },
+      {
+        "kind": "tilemap",
+        "name": "DisplayIslandPanels",
+        "x": 336,
+        "y": 368,
+        "cols": 5,
+        "rows": 2,
+        "tileset_path": "res://assets/tilesets/pearl_tower_floor.tres",
+        "atlas": [
+          4,
+          1
+        ],
+        "variants": 1
+      },
+      {
+        "kind": "texture",
+        "name": "HistoryDisplay",
+        "path": "res://assets/art/props/station_counters.png",
+        "x": 336,
+        "y": 316,
+        "w": 160,
+        "h": 112,
+        "region": [
+          512,
+          32,
+          256,
+          160
+        ]
+      },
+      {
+        "kind": "collision",
+        "name": "DisplayIsland",
+        "x": 416.0,
+        "y": 391.0,
+        "w": 160,
+        "h": 82
+      },
+      {
+        "kind": "texture",
+        "name": "DeckBench0",
+        "path": "res://assets/art/props/airport_native.png",
+        "x": 96,
+        "y": 400,
+        "w": 96,
+        "h": 32,
+        "region": [
+          512,
+          96,
+          96,
+          32
+        ]
+      },
+      {
+        "kind": "collision",
+        "name": "DeckBench0",
+        "x": 144.0,
+        "y": 425.0,
+        "w": 96,
+        "h": 18
+      },
+      {
+        "kind": "texture",
+        "name": "DeckBench1",
+        "path": "res://assets/art/props/airport_native.png",
+        "x": 96,
+        "y": 464,
+        "w": 96,
+        "h": 32,
+        "region": [
+          512,
+          96,
+          96,
+          32
+        ]
+      },
+      {
+        "kind": "collision",
+        "name": "DeckBench1",
+        "x": 144.0,
+        "y": 489.0,
+        "w": 96,
+        "h": 18
+      },
+      {
+        "kind": "texture",
+        "name": "DeckBench2",
+        "path": "res://assets/art/props/airport_native.png",
+        "x": 560,
+        "y": 448,
+        "w": 96,
+        "h": 32,
+        "region": [
+          512,
+          96,
+          96,
+          32
+        ]
+      },
+      {
+        "kind": "collision",
+        "name": "DeckBench2",
+        "x": 608.0,
+        "y": 473.0,
+        "w": 96,
+        "h": 18
+      },
+      {
+        "kind": "texture",
+        "name": "DeckPlanter0",
+        "path": "res://assets/art/props/airport_native.png",
+        "x": 32,
+        "y": 360,
+        "w": 32,
+        "h": 32,
+        "region": [
+          0,
+          384,
+          32,
+          32
+        ]
+      },
+      {
+        "kind": "collision",
+        "name": "DeckPlanter0",
+        "x": 48.0,
+        "y": 386.0,
+        "w": 28,
+        "h": 12
+      },
+      {
+        "kind": "texture",
+        "name": "DeckPlanter1",
+        "path": "res://assets/art/props/airport_native.png",
+        "x": 284,
+        "y": 382,
+        "w": 32,
+        "h": 32,
+        "region": [
+          0,
+          384,
+          32,
+          32
+        ]
+      },
+      {
+        "kind": "collision",
+        "name": "DeckPlanter1",
+        "x": 300.0,
+        "y": 408.0,
+        "w": 28,
+        "h": 12
+      },
+      {
+        "kind": "texture",
+        "name": "DeckPlanter2",
+        "path": "res://assets/art/props/airport_native.png",
+        "x": 530,
+        "y": 400,
+        "w": 32,
+        "h": 32,
+        "region": [
+          0,
+          384,
+          32,
+          32
+        ]
+      },
+      {
+        "kind": "collision",
+        "name": "DeckPlanter2",
+        "x": 546.0,
+        "y": 426.0,
+        "w": 28,
+        "h": 12
+      },
+      {
+        "kind": "texture",
+        "name": "DeckPlanter3",
+        "path": "res://assets/art/props/airport_native.png",
+        "x": 918,
+        "y": 384,
+        "w": 32,
+        "h": 32,
+        "region": [
+          0,
+          384,
+          32,
+          32
+        ]
+      },
+      {
+        "kind": "collision",
+        "name": "DeckPlanter3",
+        "x": 934.0,
+        "y": 410.0,
+        "w": 28,
+        "h": 12
+      },
+      {
+        "kind": "tilemap",
+        "name": "LiftCoreWall",
+        "x": 768,
+        "y": 416,
+        "cols": 6,
+        "rows": 4,
+        "tileset_path": "res://assets/tilesets/pearl_tower_floor.tres",
+        "atlas": [
+          2,
+          1
+        ],
+        "variants": 1
+      },
+      {
+        "kind": "texture",
+        "name": "ReturnLift",
+        "path": "res://assets/art/props/hotel_and_shop.png",
+        "x": 800,
+        "y": 416,
+        "w": 96,
+        "h": 128,
+        "region": [
+          0,
+          0,
+          96,
+          128
+        ]
+      },
+      {
+        "kind": "collision",
+        "name": "LiftCore",
+        "x": 864.0,
+        "y": 459.0,
+        "w": 192,
+        "h": 86
+      },
+      {
+        "kind": "label",
+        "name": "DeckTitle",
+        "x": 20,
+        "y": 6,
+        "text": "OBSERVATION DECK"
+      },
+      {
+        "kind": "label",
+        "name": "ViewSign",
+        "x": 390,
+        "y": 204,
+        "text": "BUND VIEW"
+      },
+      {
+        "kind": "label",
+        "name": "GlassSign",
+        "x": 735,
+        "y": 238,
+        "text": "GLASS VIEWING BAY"
+      },
+      {
+        "kind": "label",
+        "name": "ReturnLiftSign",
+        "x": 806,
+        "y": 400,
+        "text": "LIFT DOWN"
+      },
+      {
+        "kind": "label",
+        "name": "RestAreaSign",
+        "x": 98,
+        "y": 382,
+        "text": "REST AREA"
+      },
+      {
+        "kind": "actor",
+        "name": "DeckGuide",
+        "x": 224,
+        "y": 270,
+        "row": 3,
+        "column": 1,
+        "dialogue_id": "shanghai.fact.tower_view"
+      },
+      {
+        "kind": "actor",
+        "name": "WindowVisitor",
+        "x": 600,
+        "y": 252,
+        "row": 1,
+        "column": 0,
+        "ambient": true,
+        "dialogue_id": ""
+      },
+      {
+        "kind": "actor",
+        "name": "GlassVisitor",
+        "x": 796,
+        "y": 318,
+        "row": 0,
+        "column": 2,
+        "dialogue_id": "shanghai.fact.tower_glass"
+      },
+      {
+        "kind": "actor",
+        "name": "PhotoVisitor",
+        "x": 280,
+        "y": 294,
+        "row": 2,
+        "column": 1,
+        "ambient": true,
+        "dialogue_id": ""
+      },
+      {
+        "kind": "actor",
+        "name": "RestingVisitor",
+        "x": 224,
+        "y": 485,
+        "row": 3,
+        "column": 0,
+        "ambient": true,
+        "dialogue_id": ""
       },
       {
         "kind": "marker",
         "name": "tower_view",
-        "x": 350,
-        "y": 245,
-        "group": "Objectives"
+        "group": "Objectives",
+        "x": 480,
+        "y": 242
       },
       {
         "kind": "marker",
         "name": "tower_exit",
-        "x": 590,
-        "y": 270,
-        "group": "Objectives"
+        "group": "Objectives",
+        "x": 846,
+        "y": 530
       },
       {
         "kind": "marker",
         "name": "tower_view",
-        "x": 80,
-        "y": 260,
-        "group": "SpawnPoints"
+        "group": "SpawnPoints",
+        "x": 846,
+        "y": 530
+      },
+      {
+        "kind": "marker",
+        "name": "tower_exit",
+        "group": "Exits",
+        "x": 846,
+        "y": 530
       }
-    ]
+    ],
+    "click_navigation": true
   }
 }

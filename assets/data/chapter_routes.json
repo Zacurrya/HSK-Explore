@@ -3633,10 +3633,10 @@
   "tower_ticket": {
     "area": "day_pearl_lobby",
     "room": "ORIENTAL PEARL TOWER • LOBBY",
-    "objective": "Ask for a ticket and take the lift",
+    "objective": "Ask for a ticket at the counter",
     "target": [
-      460,
-      255
+      372,
+      258
     ],
     "beats": [
       [
@@ -3660,26 +3660,38 @@
         "say",
         "ATTENDANT",
         "上 means up or above; 下 means down or below. The lift goes up to the observation level."
-      ],
+      ]
+    ],
+    "next": "tower_lift",
+    "spawn": [
+      80,
+      490
+    ]
+  },
+  "tower_lift": {
+    "area": "day_pearl_lobby",
+    "room": "ORIENTAL PEARL TOWER • LOBBY",
+    "objective": "Walk to the lift",
+    "target": [
+      880,
+      235
+    ],
+    "beats": [
       [
         "recall",
         "上",
         "Which character means up?"
       ]
     ],
-    "next": "tower_view",
-    "spawn": [
-      55,
-      265
-    ]
+    "next": "tower_view"
   },
   "tower_view": {
     "area": "day_pearl_deck",
     "room": "ORIENTAL PEARL TOWER • OBSERVATION DECK",
     "objective": "Look out towards the Bund",
     "target": [
-      350,
-      245
+      480,
+      242
     ],
     "beats": [
       [
@@ -3746,8 +3758,8 @@
     ],
     "next": "tower_exit",
     "spawn": [
-      80,
-      260
+      846,
+      530
     ]
   },
   "tower_exit": {
@@ -3755,8 +3767,8 @@
     "room": "ORIENTAL PEARL TOWER • OBSERVATION DECK",
     "objective": "Return to the lift",
     "target": [
-      590,
-      270
+      846,
+      530
     ],
     "beats": [
       [

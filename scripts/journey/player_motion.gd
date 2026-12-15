@@ -169,7 +169,10 @@ func tick(delta: float) -> void:
 	if is_instance_valid(game.art.locations) and game.art.locations.authored_world_size()!=Vector2.ZERO:
 		var size: Vector2 = game.art.locations.authored_world_size()
 		var origin: Vector2 = game.art.feet
-		var proposed: Vector2 = (origin+velocity*delta).clamp(Vector2(22,213),size-Vector2(22,35))
+		var motion: Vector2 = velocity*delta
+		if not game.art.day.walks.path.is_empty() and game.art.locations.uses_native_click_navigation():
+			motion = motion.limit_length(origin.distance_to(game.destination))
+		var proposed: Vector2 = (origin+motion).clamp(Vector2(22,213),size-Vector2(22,35))
 		next = origin
 		var obstacles: Array[Rect2] = game.art.locations.authored_collisions()
 		for axis in [0,1]:
@@ -242,6 +245,9 @@ func handle_input(event: InputEvent) -> void:
 			game.destination = point.clamp(Vector2(22,213),game.art.locations.authored_world_size()-Vector2(22,35))
 			if point.distance_to(Vector2(game.current.x,game.current.y-45))<70:
 				game.destination = Vector2(game.current.x,game.current.y)
+			if game.art.locations.uses_native_click_navigation():
+				game.art.day.walks.path = game.art.locations.authored_walk_path(game.art.feet,game.destination)
+				game.destination = game.art.day.walks.waypoint(game.art.feet)
 			return
 		if game.chapter.active:
 			game.destination = point.clamp(Vector2(25,213),Vector2(game.art.limit(),604 if game.art.room=="day_rail" else (501 if game.art.room=="day_documents" else 313)))

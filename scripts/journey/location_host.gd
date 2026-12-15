@@ -511,3 +511,52 @@ func nearby_fact(feet: Vector2) -> InteractionBubble:
 			selected = bubble
 			best = distance
 	return selected
+
+## Click routes are derived from native authored rectangles, not duplicated maps.
+## Opt-in for larger Shanghai locations with winding walking routes.
+func uses_native_click_navigation() -> bool:
+	return is_instance_valid(current) and current.get_meta("native_click_navigation",false)
+
+func authored_walk_path(feet: Vector2, target: Vector2) -> PackedVector2Array:
+	if not uses_native_click_navigation():
+		return PackedVector2Array()
+	const STEP := 8
+	var size := authored_world_size()
+	var walk_bounds := Rect2(Vector2(22,213),size-Vector2(44,248))
+	var grid := AStarGrid2D.new()
+	grid.region = Rect2i(0,0,ceili(size.x/STEP),ceili(size.y/STEP))
+	grid.cell_size = Vector2(STEP,STEP)
+	grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
+	grid.update()
+	var obstacles := authored_collisions()
+	for y in grid.region.size.y:
+		for x in grid.region.size.x:
+			var point := Vector2(x,y)*STEP
+			var blocked := not walk_bounds.has_point(point)
+			if not blocked:
+				for box in obstacles:
+					# Same clearance as the movement solver, plus one pixel.
+					if box.grow(6).has_point(point):
+						blocked = true
+						break
+			if blocked:
+				grid.set_point_solid(Vector2i(x,y))
+	var start := _nearest_native_walk_cell(grid,feet,STEP)
+	var end := _nearest_native_walk_cell(grid,target,STEP)
+	if start.x<0 or end.x<0:
+		return PackedVector2Array()
+	return grid.get_point_path(start,end)
+
+func _nearest_native_walk_cell(grid: AStarGrid2D, point: Vector2, step: int) -> Vector2i:
+	var best := Vector2i(-1,-1)
+	var distance := INF
+	# Choose the nearest clear grid cell; clicking a blocked obstacle can use
+	# the closest accessible edge rather than tunnelling into the fixture.
+	for y in grid.region.size.y:
+		for x in grid.region.size.x:
+			var cell := Vector2i(x,y)
+			var gap := point.distance_squared_to(Vector2(cell)*step)
+			if gap<distance and not grid.is_point_solid(cell):
+				distance = gap
+				best = cell
+	return best

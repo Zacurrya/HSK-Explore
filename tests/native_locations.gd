@@ -38,7 +38,7 @@ func _test() -> void:
 				var floor_layer := place.get_node_or_null("Environment/AirportFloor") as TileMapLayer
 				assert(floor_layer != null and floor_layer.tile_set != null)
 				assert(floor_layer.tile_set.resource_path == "res://assets/tilesets/airport_native.tres")
-				assert(floor_layer.get_used_cells().size() == item.cells.size())
+				assert(floor_layer.get_used_cells().size() == item.cells.size(),str(key)+" actual "+str(floor_layer.get_used_cells().size())+" recipe "+str(item.cells.size()))
 				for cell in item.cells:
 					var at := Vector2i(cell[0],cell[1])
 					assert(floor_layer.get_cell_source_id(at) == int(cell[2]))
@@ -95,7 +95,7 @@ func _test() -> void:
 	assert(host.point("Exits/station_rank_suzhou_station",Vector2.ZERO)==Vector2(216,218))
 	assert(host.current.has_node("Environment/StationEntrance"))
 	assert(host.current.has_node("Environment/OutdoorBench"))
-	for entry in [["day_yuyuan_bazaar","bazaar_find",960],["day_garden","garden_rockery",2240],["day_bund","bund_time",1920],["day_huangpu_ferry","ferry_cross",640],["day_lujiazui","lujiazui_tower",1280],["day_pearl_lobby","tower_ticket",640]]:
+	for entry in [["day_yuyuan_bazaar","bazaar_find",960],["day_garden","garden_rockery",2240],["day_bund","bund_time",1920],["day_huangpu_ferry","ferry_cross",640],["day_lujiazui","lujiazui_tower",1280],["day_pearl_lobby","tower_ticket",960]]:
 		host.select(entry[0])
 		assert(is_instance_valid(host.current),entry[0])
 		assert(host.authored_world_size().x==entry[2],entry[0])
@@ -116,6 +116,9 @@ func _test() -> void:
 	assert(host.current.get_node("Environment/Expansion/Environment/BundPaving") is TileMapLayer)
 	host.select("day_pearl_deck")
 	assert(is_instance_valid(host.current))
+	assert(host.authored_world_size()==Vector2(960,576))
+	assert(host.current.get_node("Environment/GlassViewingFloor") is TileMapLayer)
+	assert(host.dialogue_node("shanghai.fact.tower_view")!=null)
 	host.select("day_train","west_train")
 	assert(host.current_key=="day_train_west")
 	host.free()

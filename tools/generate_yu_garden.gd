@@ -65,7 +65,7 @@ func _run() -> void:
 		var sprite := Sprite2D.new()
 		sprite.texture = PEOPLE
 		sprite.region_enabled = true
-		sprite.region_rect = Rect2(0,int(item[5])*192,128,192)
+		sprite.region_rect = actor_sprite_region(int(item[5]))
 		sprite.position = Vector2(0,-30)
 		sprite.scale = Vector2.ONE*0.3125
 		attach(root,actor,sprite,"Sprite")
@@ -103,3 +103,10 @@ func _run() -> void:
 		push_error("Yu Garden regeneration failed: "+str(result))
 	else:
 		get_editor_interface().get_resource_filesystem().scan()
+
+## The source sheet has four rows. Older recipe IDs 4–6 identify
+## different characters/poses, not additional atlas rows.
+static func actor_sprite_region(index: int) -> Rect2:
+	var cells := [Vector2i(0,0),Vector2i(0,1),Vector2i(0,2),Vector2i(2,3),Vector2i(2,3),Vector2i(1,0),Vector2i(3,2)]
+	var cell: Vector2i = cells[clampi(index,0,cells.size()-1)]
+	return Rect2(Vector2(cell)*Vector2(128,192),Vector2(128,192))
