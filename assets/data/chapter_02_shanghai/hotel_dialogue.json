@@ -19,7 +19,7 @@
   "night_water_recall_text_1": "水",
   "night_water_recall_text_2": "Type the Mandarin word for ‘water’, not a sentence.",
   "night_hungry_reply_text_1": "饿",
-  "night_hungry_reply_text_2": "Type the Mandarin word for ‘hungry’.",
+  "night_hungry_reply_text_2": "Type the Mandarin adjective ‘hungry’.",
   "night_tea_and_tokens_1": [
     "茶"
   ],
@@ -73,7 +73,7 @@
     "便利店"
   ],
   "night_shop_walk_text_1": "There’s a convenience store just down the street, to your right.",
-  "night_shop_sentence_text_1": "Say: I want bread and water.",
+  "night_shop_sentence_text_1": "I want bread and water.",
   "night_shop_sentence_text_2": "我要面包和水。",
   "night_shop_sentence_text_3": "wǒ yào miàn bāo hé shuǐ _",
   "night_shop_price_tokens_1": [
@@ -112,5 +112,107 @@
     "了"
   ],
   "particle_question": "吗",
-  "particle_possessive": "的"
+  "particle_possessive": "的",
+  "night_shop_price_model": [
+    [
+      "line",
+      "YOU",
+      [
+        "多少",
+        "钱"
+      ],
+      "how much · money",
+      "How much does it cost?"
+    ],
+    [
+      "order",
+      "How much does it cost?",
+      [
+        "多少",
+        "钱"
+      ],
+      "多少"
+    ],
+    [
+      "compose",
+      "How much is the water?",
+      [
+        "水",
+        "多少",
+        "钱"
+      ],
+      "多少",
+      []
+    ]
+  ],
+  "night_shop_order_model": [
+    [
+      "line",
+      "YOU",
+      [
+        "我",
+        "要",
+        "面包"
+      ],
+      "I · want · bread",
+      "I'd like bread."
+    ],
+    [
+      "line",
+      "YOU",
+      [
+        "面包",
+        "和",
+        "水"
+      ],
+      "bread · and · water",
+      "Bread and water."
+    ],
+    [
+      "order",
+      "Bread and water.",
+      [
+        "面包",
+        "和",
+        "水"
+      ],
+      "和"
+    ],
+    [
+      "line",
+      "YOU",
+      [
+        "我",
+        "要",
+        "面包",
+        "和",
+        "水"
+      ],
+      "I · want · bread · and · water",
+      "I want bread and water."
+    ]
+  ],
+  "night_hunger_model": [
+    [
+      "line",
+      "YOU",
+      [
+        "我",
+        "饿"
+      ],
+      "I · hungry",
+      "I'm hungry."
+    ],
+    [
+      "line",
+      "YOU",
+      [
+        "我",
+        "饿",
+        "了"
+      ],
+      "I · hungry · changed state",
+      "I'm hungry now."
+    ]
+  ]
 }
