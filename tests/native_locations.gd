@@ -25,6 +25,17 @@ func _test() -> void:
 			push_error("Invalid native location "+path)
 			errors += 1
 		if place != null:
+			for item in recipes[key].nodes:
+				if item.kind != "tilemap" or item.name != "AirportFloor":
+					continue
+				var floor_layer := place.get_node_or_null("Environment/AirportFloor") as TileMapLayer
+				assert(floor_layer != null and floor_layer.tile_set != null)
+				assert(floor_layer.tile_set.resource_path == "res://assets/tilesets/airport_native.tres")
+				assert(floor_layer.get_used_cells().size() == item.cells.size())
+				for cell in item.cells:
+					var at := Vector2i(cell[0],cell[1])
+					assert(floor_layer.get_cell_source_id(at) == int(cell[2]))
+					assert(floor_layer.get_cell_atlas_coords(at) == Vector2i(cell[3],cell[4]))
 			place.free()
 	var host := Host.new()
 	root.add_child(host)

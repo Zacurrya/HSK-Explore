@@ -406,7 +406,8 @@ static func draw_bubble(canvas: CanvasItem, at: Vector2, kind: String, active :=
 		canvas.draw_rect(Rect2(point+Vector2(i-1,-1),Vector2(2,2)),NIGHT)
 
 func _floor() -> void:
-	layout_chunk("airport_floor",_floor_paint)
+	if not native_has("airport_floor"):
+		_floor_paint()
 
 func _floor_paint() -> void:
 	for x in 20:
@@ -902,7 +903,6 @@ func street_scale(y:float) -> float:
 ## Explicit, deterministic editor-bake jobs. No story state is written.
 func layout_jobs() -> Dictionary:
 	var jobs := {
-		"airport_floor": _floor_paint,
 		"baggage_claim": _baggage_layout,
 		"immigration": _immigration_layout,
 		"maglev_link": _terminal_link_paint,
