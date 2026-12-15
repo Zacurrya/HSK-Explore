@@ -416,7 +416,7 @@ func _hud() -> void:
 	_clear()
 	history.pages.clear()
 	walking = true
-	art.traffic.populate("terminal" if art.room=="S02-water" else art.room)
+	art.traffic.populate("terminal" if art.room=="S02-water" else art.room,art.locations)
 	music.volume_db = walking_music_db
 	art.marker = 0 if current.source=="S02" else current.x
 	if current.source in ["S05","S06","S06-exit"]:

@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://c2jafd3ais22m"]
 
+[ext_resource type="Texture2D" path="res://assets/art/characters/pudong_people.png" id="CrowdPreviewSheet"]
 [ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
 [ext_resource type="Texture2D" uid="uid://bmcdf6b5wytqn" path="res://assets/art/props/airport_native.png" id="R3"]
 [ext_resource type="Texture2D" uid="uid://dcy4tv5ng2gqi" path="res://assets/art/props/shanghai_metro.png" id="R4"]
@@ -765,3 +766,33 @@ position = Vector2(191, 186)
 position = Vector2(319, 186)
 
 [node name="Exits" type="Node2D" parent="." unique_id=2027176085]
+
+[node name="Crowd_day_documents_0" type="Node2D" parent="NPCs"]
+position = Vector2(208, 256)
+metadata/crowd_room = "day_documents"
+metadata/skin_index = 4
+metadata/pace = 56.0
+metadata/route = PackedVector2Array(-44, 256, 684, 256)
+metadata/lane = Vector2(237, 313)
+[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_documents_0"]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("CrowdPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 192)
+
+[node name="Crowd_day_documents_1" type="Node2D" parent="NPCs"]
+position = Vector2(448, 298)
+metadata/crowd_room = "day_documents"
+metadata/skin_index = 5
+metadata/pace = 69.0
+metadata/route = PackedVector2Array(684, 298, -44, 298)
+metadata/lane = Vector2(237, 313)
+[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_documents_1"]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("CrowdPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 192, 128, 192)

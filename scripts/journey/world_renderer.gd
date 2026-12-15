@@ -310,7 +310,7 @@ func _draw() -> void:
 		paint_texture_rect(preload("res://assets/art/ui/phone_icon.png"),Rect2(pocket,Vector2(16,16)),false)
 		for mark in [-1,1]:
 			paint_line(pocket+Vector2(8+mark*11,2),pocket+Vector2(8+mark*14,-2),GOLD,1)
-	if room=="hotel_corridor" and hotel.guest.feet.y>feet.y:
+	if room=="hotel_corridor" and hotel.guest!=null and hotel.guest.feet.y>feet.y:
 		hotel.guest.paint(self)
 	if room=="day_express":
 		for x in range(64,576,64):

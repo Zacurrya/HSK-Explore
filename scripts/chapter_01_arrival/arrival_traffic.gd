@@ -12,7 +12,7 @@ var immigration_guests: Array[Texture2D] = []
 var queue_progress := 0.0
 var area := ""
 
-func populate(room: String) -> void:
+func populate(room: String, host = null) -> void:
 	if area==room:
 		return
 	area = room
@@ -33,41 +33,18 @@ func populate(room: String) -> void:
 			skins.append(Traveller.sheet(3,[i%5,(i+1)%5,i%3,(2*i+1)%5,1+i%4,(i/3)%3,(i+1)%4]))
 	if room=="S03":
 		queue_progress = 0.0
-	if room in ["S02","link_walk","day_welcome","day_documents","day_claim"]:
-		var width := 1920.0 if room=="link_walk" else 640.0
-		for i in 2:
-			var lane_y := 256.0 + i*42
-			var left := Vector2(-44,lane_y)
-			var right := Vector2(width+44,lane_y)
-			var passenger := Passenger.new(skins[4+i],56+13*i,[left,right] if i==0 else [right,left],Vector2(237,313))
-			passenger.feet.x = 208+240*i
+	if is_instance_valid(host):
+		for actor in host.crowd_nodes(room):
+			var index: int = actor.get_meta("skin_index",0)
+			if index<0 or index>=skins.size():
+				continue
+			var route: PackedVector2Array = host.crowd_route(actor)
+			if route.size()<2:
+				continue
+			var passenger := Passenger.new(skins[index],float(actor.get_meta("pace",60.0)),route,actor.get_meta("lane",Vector2(210,313)))
+			passenger.feet = host.dialogue_position(actor)
+			passenger.bind_actor(actor,host.current)
 			people.append(passenger)
-	elif room=="terminal":
-		for i in 8:
-			var y: int = [227,301,255,235][i%4]
-			var slow := y>280
-			var npc := Passenger.new(skins[i%skins.size()],79 if slow else 117,[Vector2(608,y),Vector2(1950,y)],Vector2(283,313) if slow else Vector2(214,264))
-			npc.feet.x = 694+128*i
-			people.append(npc)
-	elif room=="day_rail":
-		for i in 16:
-			var y: int = [275,425,558][i%3]
-			var ends := [-42,3626] if i%2==0 else [3626,-42]
-			var walker := Passenger.new(skins[i%8],54+i%4*7,[Vector2(ends[0],y),Vector2(ends[1],y)],Vector2(y-17,y+17))
-			walker.feet.x = i*224+76
-			people.append(walker)
-	elif room=="maglev_link":
-		people.append(Passenger.new(skins[5],69,[Vector2(-40,243),Vector2(546,243),Vector2(546,174)]))
-		people[0].feet.x = 363
-		people.append(Passenger.new(skins[3],55,[Vector2(690,292),Vector2(-35,292)]))
-		people[1].feet.x = 132
-	elif room=="S09-metro":
-		people.append(Passenger.new(skins[6],65,[Vector2(35,293),Vector2(348,293)]))
-	elif room=="maglev_platform":
-		var door := 425
-		people.append(Passenger.new(skins[2],63,[Vector2(-38,251),Vector2(door,251),Vector2(door,178)]))
-		people[0].feet.x = 200
-		people.append(Passenger.new(skins[6],78,[Vector2(705,299),Vector2(-40,299)]))
 
 func advance(delta: float, player: Vector2) -> void:
 	time += delta

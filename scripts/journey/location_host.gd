@@ -292,3 +292,24 @@ func bind_dialogue(items: Array, skins: Array = []) -> Array:
 			sprite.scale = Vector2.ONE*(width/64.0)
 		bound.append(copy)
 	return bound
+
+func crowd_nodes(room: String) -> Array[Node2D]:
+	var result: Array[Node2D] = []
+	if not is_instance_valid(current):
+		return result
+	var group := current.get_node_or_null("NPCs")
+	if group == null:
+		return result
+	for node in group.get_children():
+		if node is Node2D and node.has_meta("crowd_room"):
+			node.visible = node.get_meta("crowd_room")==room
+			if node.visible:
+				result.append(node)
+	return result
+
+func crowd_route(actor: Node2D) -> PackedVector2Array:
+	var result := PackedVector2Array()
+	var origin := float(current.get_meta("world_origin_x",0))
+	for point in actor.get_meta("route",PackedVector2Array()):
+		result.append(point+Vector2(origin,0))
+	return result

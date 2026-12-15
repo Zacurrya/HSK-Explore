@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://e2m2fg3gqw4e"]
 
+[ext_resource type="Texture2D" path="res://assets/art/characters/pudong_people.png" id="CrowdPreviewSheet"]
 [ext_resource type="Texture2D" uid="uid://nvao8spcyich" path="res://assets/art/props/line_ten.png" id="10_0rc7x"]
 [ext_resource type="Texture2D" uid="uid://b7d2tt3b2g2uc" path="res://assets/art/props/metro_reader.png" id="10_e28pc"]
 [ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
@@ -246,3 +247,18 @@ region_filter_clip_enabled = true
 [node name="Objectives" type="Node2D" parent="." unique_id=1036680754]
 
 [node name="Exits" type="Node2D" parent="." unique_id=1457256488]
+
+[node name="Crowd_S09_metro_0" type="Node2D" parent="NPCs"]
+position = Vector2(35, 293)
+metadata/crowd_room = "S09-metro"
+metadata/skin_index = 6
+metadata/pace = 65.0
+metadata/route = PackedVector2Array(35, 293, 348, 293)
+metadata/lane = Vector2(210, 313)
+[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_S09_metro_0"]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("CrowdPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 384, 128, 192)

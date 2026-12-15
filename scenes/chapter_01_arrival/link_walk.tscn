@@ -1,5 +1,6 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
+[ext_resource type="Texture2D" path="res://assets/art/characters/pudong_people.png" id="CrowdPreviewSheet"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/pudong_people.png" id="NPCPreviewSheet"]
 [ext_resource type="Font" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
 [ext_resource type="PackedScene" path="res://scenes/chapter_01_arrival/parts/link_walk_section_0.tscn" id="R2"]
@@ -165,3 +166,33 @@ scale = Vector2(0.296875, 0.296875)
 texture = ExtResource("NPCPreviewSheet")
 region_enabled = true
 region_rect = Rect2(0, 0, 128, 192)
+
+[node name="Crowd_link_walk_0" type="Node2D" parent="NPCs"]
+position = Vector2(208, 256)
+metadata/crowd_room = "link_walk"
+metadata/skin_index = 4
+metadata/pace = 56.0
+metadata/route = PackedVector2Array(-44, 256, 1964, 256)
+metadata/lane = Vector2(237, 313)
+[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_link_walk_0"]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("CrowdPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 192)
+
+[node name="Crowd_link_walk_1" type="Node2D" parent="NPCs"]
+position = Vector2(448, 298)
+metadata/crowd_room = "link_walk"
+metadata/skin_index = 5
+metadata/pace = 69.0
+metadata/route = PackedVector2Array(1964, 298, -44, 298)
+metadata/lane = Vector2(237, 313)
+[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_link_walk_1"]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("CrowdPreviewSheet")
+region_enabled = true
+region_rect = Rect2(0, 192, 128, 192)

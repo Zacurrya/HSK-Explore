@@ -9,6 +9,8 @@ var lane: Vector2
 var goal := 1
 var distance := 0.0
 var face := 3
+var actor: Node2D
+var actor_root: Node2D
 
 func _init(sprite: Texture2D, pace: float, route: PackedVector2Array, limits := Vector2(210,313)) -> void:
 	assert(route.size()>=2 and pace>0)
@@ -58,7 +60,26 @@ func advance(delta: float, player: Vector2, others: Array) -> void:
 	distance += motion.length()
 	face = (3 if motion.x>0 else 1) if horizontal else (0 if motion.y>0 else 2)
 	feet = next
+	_sync_actor()
 
 func paint(canvas: Node2D) -> void:
+	if is_instance_valid(actor):
+		return # Saved scene actor handles rendering.
 	var frame := int(distance/10)%4
 	canvas.draw_texture_rect_region(look,Rect2(feet.round()-Vector2(18,54),Vector2(36,54)),Rect2(face*64,96*frame,64,96))
+
+func bind_actor(node: Node2D, root: Node2D) -> void:
+	actor = node
+	actor_root = root
+	_sync_actor()
+
+func _sync_actor() -> void:
+	if not is_instance_valid(actor) or not is_instance_valid(actor_root):
+		return
+	var origin := float(actor_root.get_meta("world_origin_x",0))
+	actor.global_position = actor_root.to_global(feet-Vector2(origin,0))
+	var sprite := actor.get_node_or_null("Sprite") as Sprite2D
+	if sprite != null:
+		sprite.texture = look
+		sprite.scale = Vector2.ONE*(36.0/64.0)
+		sprite.region_rect = Rect2(face*64,int(distance/10)%4*96,64,96)
