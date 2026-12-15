@@ -1,0 +1,3676 @@
+{
+  "status": "authored_dialogue_only_not_playable",
+  "chapter": 4,
+  "title": "A Journey of Your Own",
+  "city": "Hangzhou, Zhejiang",
+  "teaching_contract": {
+    "max_new_words": 3,
+    "known_words_are_review": true,
+    "never_reveal_clue_english": true,
+    "model_then_independent_construction": true,
+    "delayed_review": "Use contextual review pools and the 300-word ledger; early evidence is not proof of learning. No new targets at bosses.",
+    "implementation": "Draft sequence schema intentionally not dispatched by runtime until scene, interaction, pronunciation, and prompt wiring are implemented."
+  },
+  "encounters": [
+    {
+      "dialogue_id": "hangzhou.story.station_clerk.01",
+      "speaker": "Station Clerk",
+      "actor_id": "station_clerk",
+      "location": "Hangzhou station",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "找",
+        "知道",
+        "那"
+      ],
+      "opening": "Looking for someone? Let me see that crest. I don't know that man, but the tea village may help.",
+      "model": {
+        "tokens": [
+          "我",
+          "不",
+          "知道",
+          "那",
+          "个",
+          "人"
+        ],
+        "literal": "I · not · know · that · classifier · person",
+        "natural": "I don't know that person."
+      },
+      "sequence": [
+        {
+          "type": "npc_opening",
+          "text": "Looking for someone? Let me see that crest. I don't know that man, but the tea village may help."
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "找",
+              "pinyin": "zhǎo",
+              "meaning": "to look for"
+            },
+            {
+              "word": "知道",
+              "pinyin": "zhīdào",
+              "meaning": "to know; to become aware of"
+            },
+            {
+              "word": "那",
+              "pinyin": "nà",
+              "meaning": "that, those"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "找",
+          "prompt": "Without looking at the card, what is the Mandarin for to look for?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "知道",
+          "prompt": "Without looking at the card, what is the Mandarin for to know; to become aware of?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "那",
+          "prompt": "Without looking at the card, what is the Mandarin for that, those?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "我",
+            "不",
+            "知道",
+            "那",
+            "个",
+            "人"
+          ],
+          "literal": "I · not · know · that · classifier · person",
+          "natural": "I don't know that person."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Ask the clerk if they know Tao: 你知道林涛吗？"
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "我",
+            "不",
+            "知道",
+            "那",
+            "个",
+            "人"
+          ],
+          "literal": "I · not · know · that · classifier · person",
+          "natural": "I don't know that person."
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "hangzhou.story.station_volunteer.02",
+      "speaker": "Station Volunteer",
+      "actor_id": "station_volunteer",
+      "location": "Station exit",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "那边",
+        "那里",
+        "这里"
+      ],
+      "opening": "The bus stop is over there; you're here at the station.",
+      "model": {
+        "tokens": [
+          "车",
+          "在",
+          "那边"
+        ],
+        "literal": "vehicle · at · over there",
+        "natural": "The vehicle is over there."
+      },
+      "sequence": [
+        {
+          "type": "npc_opening",
+          "text": "The bus stop is over there; you're here at the station."
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "那边",
+              "pinyin": "nàbian",
+              "meaning": "over there"
+            },
+            {
+              "word": "那里",
+              "pinyin": "nàli",
+              "meaning": "there; that place"
+            },
+            {
+              "word": "这里",
+              "pinyin": "zhèlǐ",
+              "meaning": "here"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "那边",
+          "prompt": "Without looking at the card, what is the Mandarin for over there?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "那里",
+          "prompt": "Without looking at the card, what is the Mandarin for there; that place?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "这里",
+          "prompt": "Without looking at the card, what is the Mandarin for here?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "车",
+            "在",
+            "那边"
+          ],
+          "literal": "vehicle · at · over there",
+          "natural": "The vehicle is over there."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Point out a taxi over there; describe where you are now."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "车",
+            "在",
+            "那边"
+          ],
+          "literal": "vehicle · at · over there",
+          "natural": "The vehicle is over there."
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "hangzhou.story.map_seller.03",
+      "speaker": "Map Seller",
+      "actor_id": "map_seller",
+      "location": "Station concourse",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "这儿",
+        "这边",
+        "哪个"
+      ],
+      "opening": "There are two exits. Which one are you looking for? This way leads to the street.",
+      "model": {
+        "tokens": [
+          "你",
+          "要",
+          "去",
+          "哪儿"
+        ],
+        "literal": "you · want · go · where",
+        "natural": "Where do you want to go?"
+      },
+      "sequence": [
+        {
+          "type": "npc_opening",
+          "text": "There are two exits. Which one are you looking for? This way leads to the street."
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "这儿",
+              "pinyin": "zhèr",
+              "meaning": "here"
+            },
+            {
+              "word": "这边",
+              "pinyin": "zhèbiān",
+              "meaning": "this side"
+            },
+            {
+              "word": "哪个",
+              "pinyin": "nǎge",
+              "meaning": "which"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "这儿",
+          "prompt": "Without looking at the card, what is the Mandarin for here?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "这边",
+          "prompt": "Without looking at the card, what is the Mandarin for this side?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "哪个",
+          "prompt": "Without looking at the card, what is the Mandarin for which?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "你",
+            "要",
+            "去",
+            "哪儿"
+          ],
+          "literal": "you · want · go · where",
+          "natural": "Where do you want to go?"
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Ask which exit the traveller needs, then point to this side."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "你",
+            "要",
+            "去",
+            "哪儿"
+          ],
+          "literal": "you · want · go · where",
+          "natural": "Where do you want to go?"
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "找",
+            "知道",
+            "那"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Station concourse.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "hangzhou.story.guesthouse_guest.04",
+      "speaker": "Guesthouse Guest",
+      "actor_id": "guesthouse_guest",
+      "location": "Guesthouse lane",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "哪里",
+        "谁",
+        "怎么"
+      ],
+      "opening": "I'm visiting too! Who are you looking for? How are you getting there?",
+      "model": {
+        "tokens": [
+          "你",
+          "想",
+          "找",
+          "谁"
+        ],
+        "literal": "you · would like · look for · who",
+        "natural": "Who are you looking for?"
+      },
+      "sequence": [
+        {
+          "type": "npc_opening",
+          "text": "I'm visiting too! Who are you looking for? How are you getting there?"
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "哪里",
+              "pinyin": "nǎlǐ",
+              "meaning": "where?"
+            },
+            {
+              "word": "谁",
+              "pinyin": "shuí",
+              "meaning": "who"
+            },
+            {
+              "word": "怎么",
+              "pinyin": "zěnme",
+              "meaning": "how?"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "哪里",
+          "prompt": "Without looking at the card, what is the Mandarin for where??",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "谁",
+          "prompt": "Without looking at the card, what is the Mandarin for who?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "怎么",
+          "prompt": "Without looking at the card, what is the Mandarin for how??",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "你",
+            "想",
+            "找",
+            "谁"
+          ],
+          "literal": "you · would like · look for · who",
+          "natural": "Who are you looking for?"
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Ask where the tea seller is; ask how to get there. Teach 怎么去 as a phrase before production."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "你",
+            "想",
+            "找",
+            "谁"
+          ],
+          "literal": "you · would like · look for · who",
+          "natural": "Who are you looking for?"
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "那边",
+            "那里",
+            "这里"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Guesthouse lane.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "hangzhou.story.host_grandma.05",
+      "speaker": "Host Grandma",
+      "actor_id": "host_grandma",
+      "location": "Guesthouse desk",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "住",
+        "房间",
+        "天"
+      ],
+      "opening": "Welcome! My spare room is upstairs. How many days will you stay?",
+      "model": {
+        "tokens": [
+          "你",
+          "想",
+          "住",
+          "几",
+          "天"
+        ],
+        "literal": "you · want · stay · how many · days",
+        "natural": "How many days would you like to stay?"
+      },
+      "sequence": [
+        {
+          "type": "npc_opening",
+          "text": "Welcome! My spare room is upstairs. How many days will you stay?"
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "住",
+              "pinyin": "zhù",
+              "meaning": "to live, to stay"
+            },
+            {
+              "word": "房间",
+              "pinyin": "fángjiān",
+              "meaning": "room"
+            },
+            {
+              "word": "天",
+              "pinyin": "tiān",
+              "meaning": "day"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "住",
+          "prompt": "Without looking at the card, what is the Mandarin for to live, to stay?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "房间",
+          "prompt": "Without looking at the card, what is the Mandarin for room?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "天",
+          "prompt": "Without looking at the card, what is the Mandarin for day?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "你",
+            "想",
+            "住",
+            "几",
+            "天"
+          ],
+          "literal": "you · want · stay · how many · days",
+          "natural": "How many days would you like to stay?"
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Tell her you will stay two days; personal choice is ungraded."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "你",
+            "想",
+            "住",
+            "几",
+            "天"
+          ],
+          "literal": "you · want · stay · how many · days",
+          "natural": "How many days would you like to stay?"
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "这儿",
+            "这边",
+            "哪个"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Guesthouse desk.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "hangzhou.story.host_grandma.06",
+      "speaker": "Host Grandma",
+      "actor_id": "host_grandma",
+      "location": "Guesthouse key handover",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "时间",
+        "号",
+        "今天"
+      ],
+      "opening": "Here is room number three. Today you can rest; look at the check-in card.",
+      "model": {
+        "tokens": [
+          "今天",
+          "你",
+          "住",
+          "三",
+          "号",
+          "房间"
+        ],
+        "literal": "today · you · stay · three · number · room",
+        "natural": "Today you're staying in room three."
+      },
+      "sequence": [
+        {
+          "type": "npc_opening",
+          "text": "Here is room number three. Today you can rest; look at the check-in card."
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "时间",
+              "pinyin": "shíjiān",
+              "meaning": "(concept of) time"
+            },
+            {
+              "word": "号",
+              "pinyin": "hào",
+              "meaning": "ordinal number"
+            },
+            {
+              "word": "今天",
+              "pinyin": "jīntiān",
+              "meaning": "today"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "时间",
+          "prompt": "Without looking at the card, what is the Mandarin for (concept of) time?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "号",
+          "prompt": "Without looking at the card, what is the Mandarin for ordinal number?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "今天",
+          "prompt": "Without looking at the card, what is the Mandarin for today?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "今天",
+            "你",
+            "住",
+            "三",
+            "号",
+            "房间"
+          ],
+          "literal": "today · you · stay · three · number · room",
+          "natural": "Today you're staying in room three."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Read the room number on a different key; use 今天 before the action."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "今天",
+            "你",
+            "住",
+            "三",
+            "号",
+            "房间"
+          ],
+          "literal": "today · you · stay · three · number · room",
+          "natural": "Today you're staying in room three."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "哪里",
+            "谁",
+            "怎么"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Guesthouse key handover.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "hangzhou.story.returning_guest.07",
+      "speaker": "Returning Guest",
+      "actor_id": "returning_guest",
+      "location": "Guesthouse calendar",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "明天",
+        "昨天",
+        "日"
+      ],
+      "opening": "I arrived yesterday. Are you visiting the tea village tomorrow?",
+      "model": {
+        "tokens": [
+          "你",
+          "明天",
+          "去",
+          "吗"
+        ],
+        "literal": "you · tomorrow · go · question",
+        "natural": "Are you going tomorrow?"
+      },
+      "sequence": [
+        {
+          "type": "npc_opening",
+          "text": "I arrived yesterday. Are you visiting the tea village tomorrow?"
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "明天",
+              "pinyin": "míngtiān",
+              "meaning": "tomorrow"
+            },
+            {
+              "word": "昨天",
+              "pinyin": "zuótiān",
+              "meaning": "yesterday"
+            },
+            {
+              "word": "日",
+              "pinyin": "rì",
+              "meaning": "sun"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "明天",
+          "prompt": "Without looking at the card, what is the Mandarin for tomorrow?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "昨天",
+          "prompt": "Without looking at the card, what is the Mandarin for yesterday?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "日",
+          "prompt": "Without looking at the card, what is the Mandarin for sun?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "你",
+            "明天",
+            "去",
+            "吗"
+          ],
+          "literal": "you · tomorrow · go · question",
+          "natural": "Are you going tomorrow?"
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Match yesterday/today/tomorrow to three calendar cards and read a date."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "你",
+            "明天",
+            "去",
+            "吗"
+          ],
+          "literal": "you · tomorrow · go · question",
+          "natural": "Are you going tomorrow?"
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "住",
+            "房间",
+            "天"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Guesthouse calendar.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "hangzhou.story.calendar_keeper.08",
+      "speaker": "Calendar Keeper",
+      "actor_id": "calendar_keeper",
+      "location": "Guesthouse calendar",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "月",
+        "年",
+        "今年"
+      ],
+      "opening": "My family has kept this guesthouse for years. Here's this year's calendar.",
+      "model": {
+        "tokens": [
+          "今年"
+        ],
+        "literal": "this year",
+        "natural": "This year (calendar heading)."
+      },
+      "sequence": [
+        {
+          "type": "npc_opening",
+          "text": "My family has kept this guesthouse for years. Here's this year's calendar."
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "月",
+              "pinyin": "yuè",
+              "meaning": "month"
+            },
+            {
+              "word": "年",
+              "pinyin": "nián",
+              "meaning": "year"
+            },
+            {
+              "word": "今年",
+              "pinyin": "jīnnián",
+              "meaning": "this year"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "月",
+          "prompt": "Without looking at the card, what is the Mandarin for month?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "年",
+          "prompt": "Without looking at the card, what is the Mandarin for year?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "今年",
+          "prompt": "Without looking at the card, what is the Mandarin for this year?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "今年"
+          ],
+          "literal": "this year",
+          "natural": "This year (calendar heading)."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Read the month and year from a fictional calendar; digits are labels, not new words."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "今年"
+          ],
+          "literal": "this year",
+          "natural": "This year (calendar heading)."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "时间",
+            "号",
+            "今天"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Guesthouse calendar.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "hangzhou.story.returning_guest.09",
+      "speaker": "Returning Guest",
+      "actor_id": "returning_guest",
+      "location": "Guesthouse photo wall",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "去年",
+        "明年"
+      ],
+      "opening": "This was my photo from last year. I want to return next year.",
+      "model": {
+        "tokens": [
+          "我",
+          "明年",
+          "想",
+          "去"
+        ],
+        "literal": "I · next year · want · go",
+        "natural": "I want to go next year."
+      },
+      "sequence": [
+        {
+          "type": "npc_opening",
+          "text": "This was my photo from last year. I want to return next year."
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "去年",
+              "pinyin": "qùnián",
+              "meaning": "last year"
+            },
+            {
+              "word": "明年",
+              "pinyin": "míngnián",
+              "meaning": "next year"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "去年",
+          "prompt": "Without looking at the card, what is the Mandarin for last year?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "明年",
+          "prompt": "Without looking at the card, what is the Mandarin for next year?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "我",
+            "明年",
+            "想",
+            "去"
+          ],
+          "literal": "I · next year · want · go",
+          "natural": "I want to go next year."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Say where a fictional visitor wants to go next year; recall last year using a calendar."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "我",
+            "明年",
+            "想",
+            "去"
+          ],
+          "literal": "I · next year · want · go",
+          "natural": "I want to go next year."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "明天",
+            "昨天",
+            "日"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Guesthouse photo wall.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "hangzhou.story.host_grandpa.10",
+      "speaker": "Host Grandpa",
+      "actor_id": "host_grandpa",
+      "location": "Breakfast corridor",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "起床",
+        "早",
+        "早上"
+      ],
+      "opening": "Morning! I get up early. Tea is already waiting.",
+      "model": {
+        "tokens": [
+          "我",
+          "早上",
+          "起床"
+        ],
+        "literal": "I · morning · get up",
+        "natural": "I get up in the morning."
+      },
+      "sequence": [
+        {
+          "type": "npc_opening",
+          "text": "Morning! I get up early. Tea is already waiting."
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "起床",
+              "pinyin": "qǐchuáng",
+              "meaning": "to get out of bed; to get up"
+            },
+            {
+              "word": "早",
+              "pinyin": "zǎo",
+              "meaning": "early"
+            },
+            {
+              "word": "早上",
+              "pinyin": "zǎoshang",
+              "meaning": "early morning"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "起床",
+          "prompt": "Without looking at the card, what is the Mandarin for to get out of bed; to get up?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "早",
+          "prompt": "Without looking at the card, what is the Mandarin for early?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "早上",
+          "prompt": "Without looking at the card, what is the Mandarin for early morning?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "我",
+            "早上",
+            "起床"
+          ],
+          "literal": "I · morning · get up",
+          "natural": "I get up in the morning."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Describe when Grandpa gets up; contrast 早 and 早上."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "我",
+            "早上",
+            "起床"
+          ],
+          "literal": "I · morning · get up",
+          "natural": "I get up in the morning."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "月",
+            "年",
+            "今年"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Breakfast corridor.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "hangzhou.story.breakfast_cook.11",
+      "speaker": "Breakfast Cook",
+      "actor_id": "breakfast_cook",
+      "location": "Kitchen",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "早饭",
+        "上午",
+        "中午"
+      ],
+      "opening": "Breakfast is ready. The tea seller is usually here in the morning, not at noon.",
+      "model": {
+        "tokens": [
+          "我",
+          "上午",
+          "喝",
+          "茶"
+        ],
+        "literal": "I · morning · drink · tea",
+        "natural": "I drink tea in the morning."
+      },
+      "sequence": [
+        {
+          "type": "npc_opening",
+          "text": "Breakfast is ready. The tea seller is usually here in the morning, not at noon."
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "早饭",
+              "pinyin": "zǎofàn",
+              "meaning": "breakfast"
+            },
+            {
+              "word": "上午",
+              "pinyin": "shàngwǔ",
+              "meaning": "morning"
+            },
+            {
+              "word": "中午",
+              "pinyin": "zhōngwǔ",
+              "meaning": "noon"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "早饭",
+          "prompt": "Without looking at the card, what is the Mandarin for breakfast?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "上午",
+          "prompt": "Without looking at the card, what is the Mandarin for morning?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "中午",
+          "prompt": "Without looking at the card, what is the Mandarin for noon?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "我",
+            "上午",
+            "喝",
+            "茶"
+          ],
+          "literal": "I · morning · drink · tea",
+          "natural": "I drink tea in the morning."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Arrange breakfast in the morning and a visit at noon."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "我",
+            "上午",
+            "喝",
+            "茶"
+          ],
+          "literal": "I · morning · drink · tea",
+          "natural": "I drink tea in the morning."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "去年",
+            "明年"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Kitchen.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "hangzhou.story.breakfast_cook.12",
+      "speaker": "Breakfast Cook",
+      "actor_id": "breakfast_cook",
+      "location": "Kitchen table",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "午饭",
+        "下午",
+        "晚"
+      ],
+      "opening": "I serve lunch at noon. Come back in the afternoon if you like.",
+      "model": {
+        "tokens": [
+          "我",
+          "中午",
+          "吃",
+          "午饭"
+        ],
+        "literal": "I · noon · eat · lunch",
+        "natural": "I eat lunch at noon."
+      },
+      "sequence": [
+        {
+          "type": "npc_opening",
+          "text": "I serve lunch at noon. Come back in the afternoon if you like."
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "午饭",
+              "pinyin": "wǔfàn",
+              "meaning": "lunch"
+            },
+            {
+              "word": "下午",
+              "pinyin": "xiàwǔ",
+              "meaning": "afternoon"
+            },
+            {
+              "word": "晚",
+              "pinyin": "wǎn",
+              "meaning": "evening"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "午饭",
+          "prompt": "Without looking at the card, what is the Mandarin for lunch?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "下午",
+          "prompt": "Without looking at the card, what is the Mandarin for afternoon?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "晚",
+          "prompt": "Without looking at the card, what is the Mandarin for evening?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "我",
+            "中午",
+            "吃",
+            "午饭"
+          ],
+          "literal": "I · noon · eat · lunch",
+          "natural": "I eat lunch at noon."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Build 'I eat lunch in the afternoon'; identify the late guest."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "我",
+            "中午",
+            "吃",
+            "午饭"
+          ],
+          "literal": "I · noon · eat · lunch",
+          "natural": "I eat lunch at noon."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "起床",
+            "早",
+            "早上"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Kitchen table.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "hangzhou.story.host_grandma.13",
+      "speaker": "Host Grandma",
+      "actor_id": "host_grandma",
+      "location": "Evening meal board",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "晚饭",
+        "睡",
+        "睡觉"
+      ],
+      "opening": "Dinner is later. After that the children go to sleep.",
+      "model": {
+        "tokens": [
+          "我",
+          "晚上",
+          "睡觉"
+        ],
+        "literal": "I · evening · sleep",
+        "natural": "I sleep at night."
+      },
+      "sequence": [
+        {
+          "type": "npc_opening",
+          "text": "Dinner is later. After that the children go to sleep."
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "晚饭",
+              "pinyin": "wǎnfàn",
+              "meaning": "evening meal"
+            },
+            {
+              "word": "睡",
+              "pinyin": "shuì",
+              "meaning": "to sleep"
+            },
+            {
+              "word": "睡觉",
+              "pinyin": "shuìjiào",
+              "meaning": "to go to bed"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "晚饭",
+          "prompt": "Without looking at the card, what is the Mandarin for evening meal?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "睡",
+          "prompt": "Without looking at the card, what is the Mandarin for to sleep?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "睡觉",
+          "prompt": "Without looking at the card, what is the Mandarin for to go to bed?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "我",
+            "晚上",
+            "睡觉"
+          ],
+          "literal": "I · evening · sleep",
+          "natural": "I sleep at night."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Contrast 睡 and 睡觉; schedule dinner and bedtime."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "我",
+            "晚上",
+            "睡觉"
+          ],
+          "literal": "I · evening · sleep",
+          "natural": "I sleep at night."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "早饭",
+            "上午",
+            "中午"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Evening meal board.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "hangzhou.story.tired_guest.14",
+      "speaker": "Tired Guest",
+      "actor_id": "tired_guest",
+      "location": "Guesthouse courtyard",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "白天",
+        "休息"
+      ],
+      "opening": "I've been walking all day. I'll rest before dinner.",
+      "model": {
+        "tokens": [
+          "我",
+          "白天",
+          "休息"
+        ],
+        "literal": "I · daytime · rest",
+        "natural": "I rest during the day."
+      },
+      "sequence": [
+        {
+          "type": "npc_opening",
+          "text": "I've been walking all day. I'll rest before dinner."
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "白天",
+              "pinyin": "báitiān",
+              "meaning": "daytime"
+            },
+            {
+              "word": "休息",
+              "pinyin": "xiūxi",
+              "meaning": "rest"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "白天",
+          "prompt": "Without looking at the card, what is the Mandarin for daytime?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "休息",
+          "prompt": "Without looking at the card, what is the Mandarin for rest?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "我",
+            "白天",
+            "休息"
+          ],
+          "literal": "I · daytime · rest",
+          "natural": "I rest during the day."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Say when you rest and recall yesterday/tomorrow in a different schedule."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "我",
+            "白天",
+            "休息"
+          ],
+          "literal": "I · daytime · rest",
+          "natural": "I rest during the day."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "午饭",
+            "下午",
+            "晚"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Guesthouse courtyard.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "hangzhou.story.host_grandma.15",
+      "speaker": "Host Grandma",
+      "actor_id": "host_grandma",
+      "location": "Family photo table",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "家",
+        "家人",
+        "爸爸"
+      ],
+      "opening": "This is my home. These photos are of my family; that is my father.",
+      "model": {
+        "tokens": [
+          "他",
+          "是",
+          "我",
+          "的",
+          "爸爸"
+        ],
+        "literal": "he · is · I · possessive · father",
+        "natural": "He is my father."
+      },
+      "sequence": [
+        {
+          "type": "npc_opening",
+          "text": "This is my home. These photos are of my family; that is my father."
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "家",
+              "pinyin": "jiā",
+              "meaning": "home"
+            },
+            {
+              "word": "家人",
+              "pinyin": "jiārén",
+              "meaning": "family member"
+            },
+            {
+              "word": "爸爸",
+              "pinyin": "bàba",
+              "meaning": "(coll.) father; dad"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "家",
+          "prompt": "Without looking at the card, what is the Mandarin for home?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "家人",
+          "prompt": "Without looking at the card, what is the Mandarin for family member?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "爸爸",
+          "prompt": "Without looking at the card, what is the Mandarin for (coll.) father; dad?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "他",
+            "是",
+            "我",
+            "的",
+            "爸爸"
+          ],
+          "literal": "he · is · I · possessive · father",
+          "natural": "He is my father."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Describe a fictional family photo without using your own family details."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "他",
+            "是",
+            "我",
+            "的",
+            "爸爸"
+          ],
+          "literal": "he · is · I · possessive · father",
+          "natural": "He is my father."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "晚饭",
+            "睡",
+            "睡觉"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Family photo table.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "hangzhou.story.host_daughter.16",
+      "speaker": "Host Daughter",
+      "actor_id": "host_daughter",
+      "location": "Family photo table",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "妈妈",
+        "哥哥",
+        "姐姐"
+      ],
+      "opening": "That's my mum. My older brother and sister are in the photo too.",
+      "model": {
+        "tokens": [
+          "她",
+          "是",
+          "我",
+          "的",
+          "姐姐"
+        ],
+        "literal": "she · is · I · possessive · older sister",
+        "natural": "She is my older sister."
+      },
+      "sequence": [
+        {
+          "type": "npc_opening",
+          "text": "That's my mum. My older brother and sister are in the photo too."
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "妈妈",
+              "pinyin": "māma",
+              "meaning": "mama"
+            },
+            {
+              "word": "哥哥",
+              "pinyin": "gēge",
+              "meaning": "older brother"
+            },
+            {
+              "word": "姐姐",
+              "pinyin": "jiějie",
+              "meaning": "older sister"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "妈妈",
+          "prompt": "Without looking at the card, what is the Mandarin for mama?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "哥哥",
+          "prompt": "Without looking at the card, what is the Mandarin for older brother?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "姐姐",
+          "prompt": "Without looking at the card, what is the Mandarin for older sister?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "她",
+            "是",
+            "我",
+            "的",
+            "姐姐"
+          ],
+          "literal": "she · is · I · possessive · older sister",
+          "natural": "She is my older sister."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Identify the mother and older brother in another photo; compare 女 in 妈 and 姐."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "她",
+            "是",
+            "我",
+            "的",
+            "姐姐"
+          ],
+          "literal": "she · is · I · possessive · older sister",
+          "natural": "She is my older sister."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "白天",
+            "休息"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Family photo table.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "hangzhou.story.host_son.17",
+      "speaker": "Host Son",
+      "actor_id": "host_son",
+      "location": "Courtyard",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "弟弟",
+        "妹妹",
+        "儿子"
+      ],
+      "opening": "I'm her son. That's my younger brother and my younger sister.",
+      "model": {
+        "tokens": [
+          "他",
+          "是",
+          "我",
+          "的",
+          "弟弟"
+        ],
+        "literal": "he · is · I · possessive · younger brother",
+        "natural": "He is my younger brother."
+      },
+      "sequence": [
+        {
+          "type": "npc_opening",
+          "text": "I'm her son. That's my younger brother and my younger sister."
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "弟弟",
+              "pinyin": "dìdi",
+              "meaning": "younger brother"
+            },
+            {
+              "word": "妹妹",
+              "pinyin": "mèimei",
+              "meaning": "younger sister"
+            },
+            {
+              "word": "儿子",
+              "pinyin": "érzi",
+              "meaning": "son"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "弟弟",
+          "prompt": "Without looking at the card, what is the Mandarin for younger brother?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "妹妹",
+          "prompt": "Without looking at the card, what is the Mandarin for younger sister?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "儿子",
+          "prompt": "Without looking at the card, what is the Mandarin for son?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "他",
+            "是",
+            "我",
+            "的",
+            "弟弟"
+          ],
+          "literal": "he · is · I · possessive · younger brother",
+          "natural": "He is my younger brother."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Label the younger sister and son; contrast 哥哥/弟弟 and 姐姐/妹妹."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "他",
+            "是",
+            "我",
+            "的",
+            "弟弟"
+          ],
+          "literal": "he · is · I · possessive · younger brother",
+          "natural": "He is my younger brother."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "家",
+            "家人",
+            "爸爸"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Courtyard.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "hangzhou.story.neighbour_parent.18",
+      "speaker": "Neighbour Parent",
+      "actor_id": "neighbour_parent",
+      "location": "Courtyard",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "女儿",
+        "孩子",
+        "小朋友"
+      ],
+      "opening": "My daughter is playing with the other children.",
+      "model": {
+        "tokens": [
+          "她",
+          "是",
+          "我",
+          "的",
+          "女儿"
+        ],
+        "literal": "she · is · I · possessive · daughter",
+        "natural": "She is my daughter."
+      },
+      "sequence": [
+        {
+          "type": "npc_opening",
+          "text": "My daughter is playing with the other children."
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "女儿",
+              "pinyin": "nǚér",
+              "meaning": "daughter"
+            },
+            {
+              "word": "孩子",
+              "pinyin": "háizi",
+              "meaning": "child"
+            },
+            {
+              "word": "小朋友",
+              "pinyin": "xiǎopéngyǒu",
+              "meaning": "child; kid (used to refer to a child, or by an adult to address a child, or, in Taiwan, to refer to sb's own child)"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "女儿",
+          "prompt": "Without looking at the card, what is the Mandarin for daughter?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "孩子",
+          "prompt": "Without looking at the card, what is the Mandarin for child?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "小朋友",
+          "prompt": "Without looking at the card, what is the Mandarin for child; kid (used to refer to a child, or by an adult to address a child, or, in Taiwan, to refer to sb's own child)?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "她",
+            "是",
+            "我",
+            "的",
+            "女儿"
+          ],
+          "literal": "she · is · I · possessive · daughter",
+          "natural": "She is my daughter."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Identify which picture shows a child and which a young friend; recall parents."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "她",
+            "是",
+            "我",
+            "的",
+            "女儿"
+          ],
+          "literal": "she · is · I · possessive · daughter",
+          "natural": "She is my daughter."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "妈妈",
+            "哥哥",
+            "姐姐"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Courtyard.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "hangzhou.story.photo_guest.19",
+      "speaker": "Photo Guest",
+      "actor_id": "photo_guest",
+      "location": "Courtyard",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "男",
+        "女"
+      ],
+      "opening": "This photo has a man and a woman. Which person do you mean?",
+      "model": {
+        "tokens": [
+          "那",
+          "个",
+          "人",
+          "是",
+          "女",
+          "的"
+        ],
+        "literal": "that · classifier · person · is · female · nominalizer",
+        "natural": "That person is female."
+      },
+      "sequence": [
+        {
+          "type": "npc_opening",
+          "text": "This photo has a man and a woman. Which person do you mean?"
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "男",
+              "pinyin": "nán",
+              "meaning": "(bound form) male"
+            },
+            {
+              "word": "女",
+              "pinyin": "nǚ",
+              "meaning": "female"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "男",
+          "prompt": "Without looking at the card, what is the Mandarin for (bound form) male?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "女",
+          "prompt": "Without looking at the card, what is the Mandarin for female?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "那",
+            "个",
+            "人",
+            "是",
+            "女",
+            "的"
+          ],
+          "literal": "that · classifier · person · is · female · nominalizer",
+          "natural": "That person is female."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Use illustrated 男/女 signs; distinguish written 他 and 她. Teach nominalized 的 before the example."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "那",
+            "个",
+            "人",
+            "是",
+            "女",
+            "的"
+          ],
+          "literal": "that · classifier · person · is · female · nominalizer",
+          "natural": "That person is female."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "弟弟",
+            "妹妹",
+            "儿子"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Courtyard.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "hangzhou.story.dog_walker.20",
+      "speaker": "Dog Walker",
+      "actor_id": "dog_walker",
+      "location": "West Lake path",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "狗",
+        "猫",
+        "它"
+      ],
+      "opening": "My dog is friendly; that cat prefers the shade.",
+      "model": {
+        "tokens": [
+          "它",
+          "是",
+          "我",
+          "的",
+          "狗"
+        ],
+        "literal": "it · is · I · possessive · dog",
+        "natural": "It's my dog."
+      },
+      "sequence": [
+        {
+          "type": "npc_opening",
+          "text": "My dog is friendly; that cat prefers the shade."
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "狗",
+              "pinyin": "gǒu",
+              "meaning": "dog"
+            },
+            {
+              "word": "猫",
+              "pinyin": "māo",
+              "meaning": "cat"
+            },
+            {
+              "word": "它",
+              "pinyin": "tā",
+              "meaning": "it"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "狗",
+          "prompt": "Without looking at the card, what is the Mandarin for dog?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "猫",
+          "prompt": "Without looking at the card, what is the Mandarin for cat?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "它",
+          "prompt": "Without looking at the card, what is the Mandarin for it?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "它",
+            "是",
+            "我",
+            "的",
+            "狗"
+          ],
+          "literal": "it · is · I · possessive · dog",
+          "natural": "It's my dog."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Identify the cat with 它; contrast 他、她、它."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "它",
+            "是",
+            "我",
+            "的",
+            "狗"
+          ],
+          "literal": "it · is · I · possessive · dog",
+          "natural": "It's my dog."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "女儿",
+            "孩子",
+            "小朋友"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at West Lake path.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "hangzhou.story.lake_photographer.21",
+      "speaker": "Lake Photographer",
+      "actor_id": "lake_photographer",
+      "location": "West Lake viewpoint",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "它们",
+        "漂亮",
+        "好看"
+      ],
+      "opening": "Look at the two cats. The lake is beautiful too.",
+      "model": {
+        "tokens": [
+          "它们",
+          "很",
+          "好看"
+        ],
+        "literal": "they · very · good-looking",
+        "natural": "They look lovely."
+      },
+      "sequence": [
+        {
+          "type": "npc_opening",
+          "text": "Look at the two cats. The lake is beautiful too."
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "它们",
+              "pinyin": "tāmen",
+              "meaning": "they; them"
+            },
+            {
+              "word": "漂亮",
+              "pinyin": "piàoliang",
+              "meaning": "pretty; beautiful"
+            },
+            {
+              "word": "好看",
+              "pinyin": "hǎokàn",
+              "meaning": "good-looking; nice-looking"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "它们",
+          "prompt": "Without looking at the card, what is the Mandarin for they; them?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "漂亮",
+          "prompt": "Without looking at the card, what is the Mandarin for pretty; beautiful?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "好看",
+          "prompt": "Without looking at the card, what is the Mandarin for good-looking; nice-looking?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "它们",
+            "很",
+            "好看"
+          ],
+          "literal": "they · very · good-looking",
+          "natural": "They look lovely."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Describe the lake and choose between 它 and 它们; construct 漂亮的猫 versus 猫很漂亮."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "它们",
+            "很",
+            "好看"
+          ],
+          "literal": "they · very · good-looking",
+          "natural": "They look lovely."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "男",
+            "女"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at West Lake viewpoint.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "hangzhou.story.boat_visitor.22",
+      "speaker": "Boat Visitor",
+      "actor_id": "boat_visitor",
+      "location": "West Lake viewpoint",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "好玩儿",
+        "觉得",
+        "高兴"
+      ],
+      "opening": "I enjoyed the boat ride. What did you think?",
+      "model": {
+        "tokens": [
+          "我",
+          "觉得",
+          "很",
+          "好玩儿"
+        ],
+        "literal": "I · think · very · fun",
+        "natural": "I think it's fun."
+      },
+      "sequence": [
+        {
+          "type": "npc_opening",
+          "text": "I enjoyed the boat ride. What did you think?"
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "好玩儿",
+              "pinyin": "hǎowánr",
+              "meaning": "amusing"
+            },
+            {
+              "word": "觉得",
+              "pinyin": "juéde",
+              "meaning": "to think that ...; to feel that ..."
+            },
+            {
+              "word": "高兴",
+              "pinyin": "gāoxìng",
+              "meaning": "happy"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "好玩儿",
+          "prompt": "Without looking at the card, what is the Mandarin for amusing?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "觉得",
+          "prompt": "Without looking at the card, what is the Mandarin for to think that ...; to feel that ...?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "高兴",
+          "prompt": "Without looking at the card, what is the Mandarin for happy?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "我",
+            "觉得",
+            "很",
+            "好玩儿"
+          ],
+          "literal": "I · think · very · fun",
+          "natural": "I think it's fun."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Describe a fictional visitor as happy; state an ungraded opinion about the boat."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "我",
+            "觉得",
+            "很",
+            "好玩儿"
+          ],
+          "literal": "I · think · very · fun",
+          "natural": "I think it's fun."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "狗",
+            "猫",
+            "它"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at West Lake viewpoint.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "hangzhou.story.tea_picker.23",
+      "speaker": "Tea Picker",
+      "actor_id": "tea_picker",
+      "location": "Tea village path",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "爱",
+        "也",
+        "都"
+      ],
+      "opening": "I love tea. My family likes it too; we all drink it.",
+      "model": {
+        "tokens": [
+          "我们",
+          "都",
+          "爱",
+          "喝",
+          "茶"
+        ],
+        "literal": "we · all · love · drink · tea",
+        "natural": "We all love drinking tea."
+      },
+      "sequence": [
+        {
+          "type": "npc_opening",
+          "text": "I love tea. My family likes it too; we all drink it."
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "爱",
+              "pinyin": "ài",
+              "meaning": "to love; to be fond of; to like"
+            },
+            {
+              "word": "也",
+              "pinyin": "yě",
+              "meaning": "also, too, as well"
+            },
+            {
+              "word": "都",
+              "pinyin": "dōu",
+              "meaning": "all; both; entirely"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "爱",
+          "prompt": "Without looking at the card, what is the Mandarin for to love; to be fond of; to like?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "也",
+          "prompt": "Without looking at the card, what is the Mandarin for also, too, as well?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "都",
+          "prompt": "Without looking at the card, what is the Mandarin for all; both; entirely?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "我们",
+            "都",
+            "爱",
+            "喝",
+            "茶"
+          ],
+          "literal": "we · all · love · drink · tea",
+          "natural": "We all love drinking tea."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Say two people both like tea, then that you also like it; contrast 都 and 也."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "我们",
+            "都",
+            "爱",
+            "喝",
+            "茶"
+          ],
+          "literal": "we · all · love · drink · tea",
+          "natural": "We all love drinking tea."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "它们",
+            "漂亮",
+            "好看"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Tea village path.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "hangzhou.story.tea_picker.24",
+      "speaker": "Tea Picker",
+      "actor_id": "tea_picker",
+      "location": "Tea village field",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "和"
+      ],
+      "opening": "Pick tea with me? My sister and I work here.",
+      "model": {
+        "tokens": [
+          "我",
+          "和",
+          "姐姐",
+          "都",
+          "爱",
+          "茶"
+        ],
+        "literal": "I · and · older sister · all · love · tea",
+        "natural": "My older sister and I both love tea."
+      },
+      "sequence": [
+        {
+          "type": "npc_opening",
+          "text": "Pick tea with me? My sister and I work here."
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "和",
+              "pinyin": "hé",
+              "meaning": "(joining two nouns) and; together with; with"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "和",
+          "prompt": "Without looking at the card, what is the Mandarin for (joining two nouns) and; together with; with?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "我",
+            "和",
+            "姐姐",
+            "都",
+            "爱",
+            "茶"
+          ],
+          "literal": "I · and · older sister · all · love · tea",
+          "natural": "My older sister and I both love tea."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Join two nouns with 和; recall 茶 and plant-related 艹. Tea picking is optional."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "我",
+            "和",
+            "姐姐",
+            "都",
+            "爱",
+            "茶"
+          ],
+          "literal": "I · and · older sister · all · love · tea",
+          "natural": "My older sister and I both love tea."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "好玩儿",
+            "觉得",
+            "高兴"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Tea village field.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "hangzhou.story.shopkeeper.25",
+      "speaker": "Shopkeeper",
+      "actor_id": "shopkeeper",
+      "location": "Village shops",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "店",
+        "商店",
+        "超市"
+      ],
+      "opening": "The little shop sells tea. There's a supermarket further down the road.",
+      "model": {
+        "tokens": [
+          "商店",
+          "在",
+          "那边"
+        ],
+        "literal": "shop · at · over there",
+        "natural": "The shop is over there."
+      },
+      "sequence": [
+        {
+          "type": "npc_opening",
+          "text": "The little shop sells tea. There's a supermarket further down the road."
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "店",
+              "pinyin": "diàn",
+              "meaning": "inn; old-style hotel"
+            },
+            {
+              "word": "商店",
+              "pinyin": "shāngdiàn",
+              "meaning": "store; shop"
+            },
+            {
+              "word": "超市",
+              "pinyin": "chāoshì",
+              "meaning": "supermarket (abbr. for 超级市场)"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "店",
+          "prompt": "Without looking at the card, what is the Mandarin for inn; old-style hotel?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "商店",
+          "prompt": "Without looking at the card, what is the Mandarin for store; shop?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "超市",
+          "prompt": "Without looking at the card, what is the Mandarin for supermarket (abbr. for 超级市场)?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "商店",
+            "在",
+            "那边"
+          ],
+          "literal": "shop · at · over there",
+          "natural": "The shop is over there."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Direct another visitor to the supermarket; distinguish store types."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "商店",
+            "在",
+            "那边"
+          ],
+          "literal": "shop · at · over there",
+          "natural": "The shop is over there."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "爱",
+            "也",
+            "都"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Village shops.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "hangzhou.story.tea_vendor.26",
+      "speaker": "Tea Vendor",
+      "actor_id": "tea_vendor",
+      "location": "Tea stalls",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "卖",
+        "贵",
+        "便宜"
+      ],
+      "opening": "I sell tea here. This one is expensive; that one is cheaper.",
+      "model": {
+        "tokens": [
+          "这个",
+          "贵",
+          "那个",
+          "便宜"
+        ],
+        "literal": "this one · expensive · that one · cheap",
+        "natural": "This one is expensive; that one is cheap."
+      },
+      "sequence": [
+        {
+          "type": "npc_opening",
+          "text": "I sell tea here. This one is expensive; that one is cheaper."
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "卖",
+              "pinyin": "mài",
+              "meaning": "to sell"
+            },
+            {
+              "word": "贵",
+              "pinyin": "guì",
+              "meaning": "expensive"
+            },
+            {
+              "word": "便宜",
+              "pinyin": "piányi",
+              "meaning": "cheap; inexpensive"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "卖",
+          "prompt": "Without looking at the card, what is the Mandarin for to sell?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "贵",
+          "prompt": "Without looking at the card, what is the Mandarin for expensive?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "便宜",
+          "prompt": "Without looking at the card, what is the Mandarin for cheap; inexpensive?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "这个",
+            "贵",
+            "那个",
+            "便宜"
+          ],
+          "literal": "this one · expensive · that one · cheap",
+          "natural": "This one is expensive; that one is cheap."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "First practise each clause separately, then compare the two displayed prices."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "这个",
+            "贵",
+            "那个",
+            "便宜"
+          ],
+          "literal": "this one · expensive · that one · cheap",
+          "natural": "This one is expensive; that one is cheap."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "和"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Tea stalls.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "hangzhou.story.receipt_clerk.27",
+      "speaker": "Receipt Clerk",
+      "actor_id": "receipt_clerk",
+      "location": "Tea stalls",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "元",
+        "少",
+        "多"
+      ],
+      "opening": "The receipt uses yuan. This bag has more tea; that has less.",
+      "model": {
+        "tokens": [
+          "这个",
+          "十",
+          "元"
+        ],
+        "literal": "this one · ten · yuan",
+        "natural": "This one is ten yuan."
+      },
+      "sequence": [
+        {
+          "type": "npc_opening",
+          "text": "The receipt uses yuan. This bag has more tea; that has less."
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "元",
+              "pinyin": "yuán",
+              "meaning": "currency unit (esp. Chinese yuan)"
+            },
+            {
+              "word": "少",
+              "pinyin": "shǎo",
+              "meaning": "less"
+            },
+            {
+              "word": "多",
+              "pinyin": "duō",
+              "meaning": "many; much; more; a lot of"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "元",
+          "prompt": "Without looking at the card, what is the Mandarin for currency unit (esp. Chinese yuan)?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "少",
+          "prompt": "Without looking at the card, what is the Mandarin for less?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "多",
+          "prompt": "Without looking at the card, what is the Mandarin for many; much; more; a lot of?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "这个",
+            "十",
+            "元"
+          ],
+          "literal": "this one · ten · yuan",
+          "natural": "This one is ten yuan."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Read a price using 元 and 块; choose more or less tea."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "这个",
+            "十",
+            "元"
+          ],
+          "literal": "this one · ten · yuan",
+          "natural": "This one is ten yuan."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "店",
+            "商店",
+            "超市"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Tea stalls.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "hangzhou.story.tea_wholesaler.28",
+      "speaker": "Tea Wholesaler",
+      "actor_id": "tea_wholesaler",
+      "location": "Tea stalls",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "千"
+      ],
+      "opening": "The large order on this invoice costs a thousand yuan.",
+      "model": {
+        "tokens": [
+          "一",
+          "千",
+          "元"
+        ],
+        "literal": "one · thousand · yuan",
+        "natural": "One thousand yuan."
+      },
+      "sequence": [
+        {
+          "type": "npc_opening",
+          "text": "The large order on this invoice costs a thousand yuan."
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "千",
+              "pinyin": "qiān",
+              "meaning": "thousand"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "千",
+          "prompt": "Without looking at the card, what is the Mandarin for thousand?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "一",
+            "千",
+            "元"
+          ],
+          "literal": "one · thousand · yuan",
+          "natural": "One thousand yuan."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Read 100 and 1000 from different fictional receipts; no purchase required."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "一",
+            "千",
+            "元"
+          ],
+          "literal": "one · thousand · yuan",
+          "natural": "One thousand yuan."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "卖",
+            "贵",
+            "便宜"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Tea stalls.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "hangzhou.story.tea_server.29",
+      "speaker": "Tea Server",
+      "actor_id": "tea_server",
+      "location": "Tea tasting table",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "杯子",
+        "牛奶",
+        "包子"
+      ],
+      "opening": "Could you bring a cup, some milk and a steamed bun?",
+      "model": {
+        "tokens": [
+          "我",
+          "想",
+          "要",
+          "一",
+          "个",
+          "包子"
+        ],
+        "literal": "I · would like · want · one · classifier · bun",
+        "natural": "I'd like a steamed bun."
+      },
+      "sequence": [
+        {
+          "type": "npc_opening",
+          "text": "Could you bring a cup, some milk and a steamed bun?"
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "杯子",
+              "pinyin": "bēizi",
+              "meaning": "cup"
+            },
+            {
+              "word": "牛奶",
+              "pinyin": "niúnǎi",
+              "meaning": "cow's milk"
+            },
+            {
+              "word": "包子",
+              "pinyin": "bāozi",
+              "meaning": "baozi; bao (steamed stuffed bun)"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "杯子",
+          "prompt": "Without looking at the card, what is the Mandarin for cup?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "牛奶",
+          "prompt": "Without looking at the card, what is the Mandarin for cow's milk?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "包子",
+          "prompt": "Without looking at the card, what is the Mandarin for baozi; bao (steamed stuffed bun)?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "我",
+            "想",
+            "要",
+            "一",
+            "个",
+            "包子"
+          ],
+          "literal": "I · would like · want · one · classifier · bun",
+          "natural": "I'd like a steamed bun."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Bring the cup and milk, then order two buns."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "我",
+            "想",
+            "要",
+            "一",
+            "个",
+            "包子"
+          ],
+          "literal": "I · would like · want · one · classifier · bun",
+          "natural": "I'd like a steamed bun."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "元",
+            "少",
+            "多"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Tea tasting table.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "hangzhou.story.breakfast_vendor.30",
+      "speaker": "Breakfast Vendor",
+      "actor_id": "breakfast_vendor",
+      "location": "Tea tasting table",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "鸡蛋",
+        "苹果",
+        "水果"
+      ],
+      "opening": "We also have eggs and apples. Apples are fruit.",
+      "model": {
+        "tokens": [
+          "我",
+          "想",
+          "吃",
+          "苹果"
+        ],
+        "literal": "I · would like · eat · apple",
+        "natural": "I'd like to eat an apple."
+      },
+      "sequence": [
+        {
+          "type": "npc_opening",
+          "text": "We also have eggs and apples. Apples are fruit."
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "鸡蛋",
+              "pinyin": "jīdàn",
+              "meaning": "(chicken) egg"
+            },
+            {
+              "word": "苹果",
+              "pinyin": "píngguǒ",
+              "meaning": "apple"
+            },
+            {
+              "word": "水果",
+              "pinyin": "shuǐguǒ",
+              "meaning": "fruit"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "鸡蛋",
+          "prompt": "Without looking at the card, what is the Mandarin for (chicken) egg?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "苹果",
+          "prompt": "Without looking at the card, what is the Mandarin for apple?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "水果",
+          "prompt": "Without looking at the card, what is the Mandarin for fruit?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "我",
+            "想",
+            "吃",
+            "苹果"
+          ],
+          "literal": "I · would like · eat · apple",
+          "natural": "I'd like to eat an apple."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Select an egg and a fruit, then request two apples."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "我",
+            "想",
+            "吃",
+            "苹果"
+          ],
+          "literal": "I · would like · eat · apple",
+          "natural": "I'd like to eat an apple."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "千"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Tea tasting table.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "hangzhou.story.tea_server.31",
+      "speaker": "Tea Server",
+      "actor_id": "tea_server",
+      "location": "Tea tasting table",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "一点儿",
+        "一些",
+        "有些"
+      ],
+      "opening": "A little milk for this guest; some fruit for the others.",
+      "model": {
+        "tokens": [
+          "我",
+          "要",
+          "一点儿",
+          "牛奶"
+        ],
+        "literal": "I · want · a little · milk",
+        "natural": "I'd like a little milk."
+      },
+      "sequence": [
+        {
+          "type": "npc_opening",
+          "text": "A little milk for this guest; some fruit for the others."
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "一点儿",
+              "pinyin": "yīdiǎnr",
+              "meaning": "a bit, a little bit"
+            },
+            {
+              "word": "一些",
+              "pinyin": "yīxiē",
+              "meaning": "some; a few; a little; (following an adjective) slightly ...er"
+            },
+            {
+              "word": "有些",
+              "pinyin": "yǒuxiē",
+              "meaning": "some"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "一点儿",
+          "prompt": "Without looking at the card, what is the Mandarin for a bit, a little bit?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "一些",
+          "prompt": "Without looking at the card, what is the Mandarin for some; a few; a little; (following an adjective) slightly ...er?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "有些",
+          "prompt": "Without looking at the card, what is the Mandarin for some?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "我",
+            "要",
+            "一点儿",
+            "牛奶"
+          ],
+          "literal": "I · want · a little · milk",
+          "natural": "I'd like a little milk."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Distinguish 一点儿 and 一些 by serving size; identify 有些人 as some people."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "我",
+            "要",
+            "一点儿",
+            "牛奶"
+          ],
+          "literal": "I · want · a little · milk",
+          "natural": "I'd like a little milk."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "杯子",
+            "牛奶",
+            "包子"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Tea tasting table.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "hangzhou.story.tea_guests.32",
+      "speaker": "Tea Guests",
+      "actor_id": "tea_guests",
+      "location": "Tea tasting table",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "有的"
+      ],
+      "opening": "Some guests want tea; some want milk.",
+      "model": {
+        "tokens": [
+          "有的",
+          "人",
+          "想",
+          "喝",
+          "茶"
+        ],
+        "literal": "some · people · want · drink · tea",
+        "natural": "Some people want to drink tea."
+      },
+      "sequence": [
+        {
+          "type": "npc_opening",
+          "text": "Some guests want tea; some want milk."
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "有的",
+              "pinyin": "yǒude",
+              "meaning": "(there are) some (who are...)"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "有的",
+          "prompt": "Without looking at the card, what is the Mandarin for (there are) some (who are...)?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "有的",
+            "人",
+            "想",
+            "喝",
+            "茶"
+          ],
+          "literal": "some · people · want · drink · tea",
+          "natural": "Some people want to drink tea."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Use 有的人 with a second drink; recall 都/也 without implying everyone wants the same thing."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "有的",
+            "人",
+            "想",
+            "喝",
+            "茶"
+          ],
+          "literal": "some · people · want · drink · tea",
+          "natural": "Some people want to drink tea."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "鸡蛋",
+            "苹果",
+            "水果"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Tea tasting table.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "hangzhou.story.gift_customer.33",
+      "speaker": "Gift Customer",
+      "actor_id": "gift_customer",
+      "location": "Tea shop",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "哪些",
+        "那些",
+        "这些"
+      ],
+      "opening": "Which of these cups should I buy? Those over there are cheaper.",
+      "model": {
+        "tokens": [
+          "你",
+          "喜欢",
+          "哪些"
+        ],
+        "literal": "you · like · which ones",
+        "natural": "Which ones do you like?"
+      },
+      "sequence": [
+        {
+          "type": "npc_opening",
+          "text": "Which of these cups should I buy? Those over there are cheaper."
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "哪些",
+              "pinyin": "nǎxiē",
+              "meaning": "which ones?"
+            },
+            {
+              "word": "那些",
+              "pinyin": "nàxiē",
+              "meaning": "those"
+            },
+            {
+              "word": "这些",
+              "pinyin": "zhèxiē",
+              "meaning": "these"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "哪些",
+          "prompt": "Without looking at the card, what is the Mandarin for which ones??",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "那些",
+          "prompt": "Without looking at the card, what is the Mandarin for those?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "这些",
+          "prompt": "Without looking at the card, what is the Mandarin for these?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "你",
+            "喜欢",
+            "哪些"
+          ],
+          "literal": "you · like · which ones",
+          "natural": "Which ones do you like?"
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Point to these and those cups; choose favourites ungraded."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "你",
+            "喜欢",
+            "哪些"
+          ],
+          "literal": "you · like · which ones",
+          "natural": "Which ones do you like?"
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "一点儿",
+            "一些",
+            "有些"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Tea shop.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "hangzhou.story.tea_vendor.34",
+      "speaker": "Tea Vendor",
+      "actor_id": "tea_vendor",
+      "location": "Tea shop",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "呢",
+        "吧",
+        "还"
+      ],
+      "opening": "I want tea. What about you? Let's have tea, then.",
+      "model": {
+        "tokens": [
+          "我",
+          "要",
+          "茶",
+          "你",
+          "呢"
+        ],
+        "literal": "I · want · tea · you · what about",
+        "natural": "I want tea. What about you?"
+      },
+      "sequence": [
+        {
+          "type": "npc_opening",
+          "text": "I want tea. What about you? Let's have tea, then."
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "呢",
+              "pinyin": "ne",
+              "meaning": "what about ...?, where is ...?"
+            },
+            {
+              "word": "吧",
+              "pinyin": "ba",
+              "meaning": "(marks a suggestion)"
+            },
+            {
+              "word": "还",
+              "pinyin": "hái",
+              "meaning": "still"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "呢",
+          "prompt": "Without looking at the card, what is the Mandarin for what about ...?, where is ...??",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "吧",
+          "prompt": "Without looking at the card, what is the Mandarin for (marks a suggestion)?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "还",
+          "prompt": "Without looking at the card, what is the Mandarin for still?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "我",
+            "要",
+            "茶",
+            "你",
+            "呢"
+          ],
+          "literal": "I · want · tea · you · what about",
+          "natural": "I want tea. What about you?"
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Practise the question separately, then use 吧 to suggest tea and 还 to add milk."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "我",
+            "要",
+            "茶",
+            "你",
+            "呢"
+          ],
+          "literal": "I · want · tea · you · what about",
+          "natural": "I want tea. What about you?"
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "有的"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Tea shop.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "hangzhou.story.tea_vendor.35",
+      "speaker": "Tea Vendor",
+      "actor_id": "tea_vendor",
+      "location": "Tea shop",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [
+        "再",
+        "一下"
+      ],
+      "opening": "Have another look at the seal. You can read it again.",
+      "model": {
+        "tokens": [
+          "再",
+          "看",
+          "一下"
+        ],
+        "literal": "again · look · briefly",
+        "natural": "Take another look."
+      },
+      "sequence": [
+        {
+          "type": "npc_opening",
+          "text": "Have another look at the seal. You can read it again."
+        },
+        {
+          "type": "vocabulary",
+          "words": [
+            {
+              "word": "再",
+              "pinyin": "zài",
+              "meaning": "further; beyond this point of time"
+            },
+            {
+              "word": "一下",
+              "pinyin": "yīxià",
+              "meaning": "(after a verb) briefly, a little, try"
+            }
+          ],
+          "skip_if_introduced": true
+        },
+        {
+          "type": "recall",
+          "word": "再",
+          "prompt": "Without looking at the card, what is the Mandarin for further; beyond this point of time?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "一下",
+          "prompt": "Without looking at the card, what is the Mandarin for (after a verb) briefly, a little, try?",
+          "first_attempt_only": true
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "再",
+            "看",
+            "一下"
+          ],
+          "literal": "again · look · briefly",
+          "natural": "Take another look."
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Ask to look again; contrast 再 as future repetition with the earlier command."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "再",
+            "看",
+            "一下"
+          ],
+          "literal": "again · look · briefly",
+          "natural": "Take another look."
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "哪些",
+            "那些",
+            "这些"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Tea shop.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    },
+    {
+      "dialogue_id": "hangzhou.story.tea_master.36",
+      "speaker": "Tea Master",
+      "actor_id": "tea_master",
+      "location": "Tea shop",
+      "required": true,
+      "status": "authored_dialogue_draft",
+      "targets": [],
+      "opening": "That seal! Tao told me someone might arrive. Help my guests with their orders, and I'll show you what he left.",
+      "model": {
+        "tokens": [
+          "你",
+          "想",
+          "喝",
+          "什么"
+        ],
+        "literal": "you · would like · drink · what",
+        "natural": "What would you like to drink?"
+      },
+      "sequence": [
+        {
+          "type": "npc_opening",
+          "text": "That seal! Tao told me someone might arrive. Help my guests with their orders, and I'll show you what he left."
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "你",
+            "想",
+            "喝",
+            "什么"
+          ],
+          "literal": "you · would like · drink · what",
+          "natural": "What would you like to drink?"
+        },
+        {
+          "type": "independent_context",
+          "prompt": "Three independent variable orders: drink and quantity; price; time. Review family pronouns and 的. Award Zhejiang seal and clue 2."
+        },
+        {
+          "type": "npc_resolution",
+          "tokens": [
+            "你",
+            "想",
+            "喝",
+            "什么"
+          ],
+          "literal": "you · would like · drink · what",
+          "natural": "What would you like to drink?"
+        },
+        {
+          "type": "delayed_recall",
+          "pool": [
+            "呢",
+            "吧",
+            "还"
+          ],
+          "context": "Use one due item from the earlier encounter in a new exchange at Tea shop.",
+          "first_attempt_only": true
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+    }
+  ],
+  "clue_after_boss": {
+    "zh": "去黄山。那儿有一个人。他在等你。",
+    "py": "Qù Huángshān. Nàr yǒu yí ge rén. Tā zài děng nǐ.",
+    "tokens": [
+      "去",
+      "黄山",
+      "那儿",
+      "有",
+      "一",
+      "个",
+      "人",
+      "他",
+      "在",
+      "等",
+      "你"
+    ],
+    "developer_dependency": "The reverse carries the mountain keeper's crest; locals can point to a matching crest. 等 is a story word from the Shanghai dream; ensure its required introduction."
+  }
+}
