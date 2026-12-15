@@ -635,13 +635,15 @@ func _platform_paint() -> void:
 func _cabin() -> void:
 	if not native_has("native_maglev_cabin"):
 		paint_texture(preload("res://assets/art/backgrounds/maglev_interior.png"),Vector2.ZERO)
-	# All windows look onto the same moving strip. Keep the trim fixed.
-	for x in [17,177,337,497]:
-		var start: int = (x+int(elapsed*135)) % 640
-		var width := mini(126,640-start)
-		_piece(Rect2(x,64,width,56),Rect2(start,0,width,56),RAIL_VIEW)
-		if width<126:
-			_piece(Rect2(x+width,64,126-width,56),Rect2(0,0,126-width,56),RAIL_VIEW)
+	# Native windows animate in their authored layer, behind the seats.
+	if not native_has("native_maglev_cabin"):
+		# All windows look onto the same moving strip. Keep the trim fixed.
+		for x in [17,177,337,497]:
+			var start: int = (x+int(elapsed*135)) % 640
+			var width := mini(126,640-start)
+			_piece(Rect2(x,64,width,56),Rect2(start,0,width,56),RAIL_VIEW)
+			if width<126:
+				_piece(Rect2(x+width,64,126-width,56),Rect2(0,0,126-width,56),RAIL_VIEW)
 	if not native_has("native_maglev_cabin"):
 		for x in range(8,640,80):
 			_piece(Rect2(x,105,80,64),Rect2(0,0,80,64),SEAT)

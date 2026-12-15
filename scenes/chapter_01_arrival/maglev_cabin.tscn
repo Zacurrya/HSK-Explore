@@ -1,25 +1,26 @@
-[gd_scene load_steps=25 format=3]
+[gd_scene load_steps=26 format=3]
 
 [ext_resource type="Font" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
 [ext_resource type="Texture2D" path="res://assets/art/backgrounds/maglev_interior.png" id="R2"]
 [ext_resource type="Texture2D" path="res://assets/art/backgrounds/rail_window.png" id="R3"]
 [ext_resource type="Texture2D" path="res://assets/art/props/rail_seat.png" id="R4"]
+[ext_resource type="Shader" path="res://scripts/chapter_01_arrival/maglev_window.gdshader" id="WindowShader"]
 
-[sub_resource type="AtlasTexture" id="Atlas1"]
-atlas = ExtResource("R3")
-region = Rect2(0, 0, 126, 56)
+[sub_resource type="ShaderMaterial" id="WindowMaterial1"]
+shader = ExtResource("WindowShader")
+shader_parameter/phase = 0.0265625
 
-[sub_resource type="AtlasTexture" id="Atlas2"]
-atlas = ExtResource("R3")
-region = Rect2(0, 0, 126, 56)
+[sub_resource type="ShaderMaterial" id="WindowMaterial2"]
+shader = ExtResource("WindowShader")
+shader_parameter/phase = 0.2765625
 
-[sub_resource type="AtlasTexture" id="Atlas3"]
-atlas = ExtResource("R3")
-region = Rect2(0, 0, 126, 56)
+[sub_resource type="ShaderMaterial" id="WindowMaterial3"]
+shader = ExtResource("WindowShader")
+shader_parameter/phase = 0.5265625
 
-[sub_resource type="AtlasTexture" id="Atlas4"]
-atlas = ExtResource("R3")
-region = Rect2(0, 0, 126, 56)
+[sub_resource type="ShaderMaterial" id="WindowMaterial4"]
+shader = ExtResource("WindowShader")
+shader_parameter/phase = 0.7765625
 
 [sub_resource type="AtlasTexture" id="Atlas5"]
 atlas = ExtResource("R4")
@@ -130,7 +131,8 @@ offset_top = 64
 offset_right = 143
 offset_bottom = 120
 mouse_filter = 2
-texture = SubResource("Atlas1")
+material = SubResource("WindowMaterial1")
+texture = ExtResource("R3")
 expand_mode = 1
 
 [node name="Window_2" type="TextureRect" parent="Environment"]
@@ -139,7 +141,8 @@ offset_top = 64
 offset_right = 303
 offset_bottom = 120
 mouse_filter = 2
-texture = SubResource("Atlas2")
+material = SubResource("WindowMaterial2")
+texture = ExtResource("R3")
 expand_mode = 1
 
 [node name="Window_3" type="TextureRect" parent="Environment"]
@@ -148,7 +151,8 @@ offset_top = 64
 offset_right = 463
 offset_bottom = 120
 mouse_filter = 2
-texture = SubResource("Atlas3")
+material = SubResource("WindowMaterial3")
+texture = ExtResource("R3")
 expand_mode = 1
 
 [node name="Window_4" type="TextureRect" parent="Environment"]
@@ -157,7 +161,8 @@ offset_top = 64
 offset_right = 623
 offset_bottom = 120
 mouse_filter = 2
-texture = SubResource("Atlas4")
+material = SubResource("WindowMaterial4")
+texture = ExtResource("R3")
 expand_mode = 1
 
 [node name="Seat" type="TextureRect" parent="Environment"]

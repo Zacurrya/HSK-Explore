@@ -606,7 +606,7 @@
         "name": "Plant",
         "parent": "Environment",
         "p": "res://assets/art/props/river_hotel.png",
-        "x": 580,
+        "x": 432,
         "y": 132,
         "w": 64,
         "h": 64,
@@ -641,7 +641,7 @@
         "parent": "Environment",
         "p": "res://assets/art/props/river_hotel.png",
         "x": 47,
-        "y": 151,
+        "y": 163,
         "w": 96,
         "h": 64,
         "region": [
@@ -657,7 +657,7 @@
         "name": "Plant_2",
         "parent": "Environment",
         "p": "res://assets/art/props/river_hotel.png",
-        "x": 153,
+        "x": 169,
         "y": 113,
         "w": 64,
         "h": 64,
@@ -1374,7 +1374,7 @@
         "name": "Plant",
         "parent": "Environment",
         "p": "res://assets/art/props/river_hotel.png",
-        "x": 580,
+        "x": 560,
         "y": 132,
         "w": 64,
         "h": 64,
@@ -1442,8 +1442,8 @@
         "name": "Table_4",
         "parent": "Environment",
         "p": "res://assets/art/props/river_hotel.png",
-        "x": 111,
-        "y": 135,
+        "x": 40,
+        "y": 263,
         "w": 96,
         "h": 64,
         "region": [
@@ -1459,8 +1459,8 @@
         "name": "Sofa",
         "parent": "Environment",
         "p": "res://assets/art/props/river_hotel.png",
-        "x": 495,
-        "y": 97,
+        "x": 24,
+        "y": 210,
         "w": 128,
         "h": 64,
         "region": [
@@ -3063,15 +3063,15 @@
         "name": "BedsideTable",
         "parent": "Environment",
         "p": "res://assets/art/props/river_hotel.png",
-        "x": 305,
-        "y": 124,
-        "w": 64,
-        "h": 64,
+        "x": 315,
+        "y": 132,
+        "w": 48,
+        "h": 56,
         "region": [
-          256,
-          192,
-          64,
-          64
+          264,
+          200,
+          48,
+          56
         ],
         "tint": null
       },
@@ -3080,15 +3080,15 @@
         "name": "BedsideTable_2",
         "parent": "Environment",
         "p": "res://assets/art/props/river_hotel.png",
-        "x": 451,
-        "y": 124,
-        "w": 64,
-        "h": 64,
+        "x": 459,
+        "y": 132,
+        "w": 48,
+        "h": 56,
         "region": [
-          256,
-          192,
-          64,
-          64
+          264,
+          200,
+          48,
+          56
         ],
         "tint": null
       },
@@ -3114,10 +3114,10 @@
         "name": "Bed",
         "parent": "Environment",
         "p": "res://assets/art/props/guest_bed.png",
-        "x": 363,
-        "y": 146,
-        "w": 94,
-        "h": 68,
+        "x": 362,
+        "y": 150,
+        "w": 96,
+        "h": 64,
         "region": null,
         "tint": null
       },
@@ -4012,7 +4012,7 @@
         "p": "res://assets/art/props/seven_eleven.png",
         "x": 208,
         "y": 139,
-        "w": 128,
+        "w": 115,
         "h": 64,
         "region": [
           0,
@@ -4027,9 +4027,9 @@
         "name": "Counter_2",
         "parent": "Environment",
         "p": "res://assets/art/props/seven_eleven.png",
-        "x": 310,
+        "x": 323,
         "y": 139,
-        "w": 128,
+        "w": 115,
         "h": 64,
         "region": [
           0,
@@ -11614,13 +11614,12 @@
         "y": 64,
         "w": 126,
         "h": 56,
-        "region": [
-          0,
-          0,
-          126,
-          56
-        ],
-        "tint": null
+        "region": null,
+        "tint": null,
+        "shader": "res://scripts/chapter_01_arrival/maglev_window.gdshader",
+        "shader_params": {
+          "phase": 0.0265625
+        }
       },
       {
         "kind": "texture",
@@ -11631,13 +11630,12 @@
         "y": 64,
         "w": 126,
         "h": 56,
-        "region": [
-          0,
-          0,
-          126,
-          56
-        ],
-        "tint": null
+        "region": null,
+        "tint": null,
+        "shader": "res://scripts/chapter_01_arrival/maglev_window.gdshader",
+        "shader_params": {
+          "phase": 0.2765625
+        }
       },
       {
         "kind": "texture",
@@ -11648,13 +11646,12 @@
         "y": 64,
         "w": 126,
         "h": 56,
-        "region": [
-          0,
-          0,
-          126,
-          56
-        ],
-        "tint": null
+        "region": null,
+        "tint": null,
+        "shader": "res://scripts/chapter_01_arrival/maglev_window.gdshader",
+        "shader_params": {
+          "phase": 0.5265625
+        }
       },
       {
         "kind": "texture",
@@ -11665,13 +11662,12 @@
         "y": 64,
         "w": 126,
         "h": 56,
-        "region": [
-          0,
-          0,
-          126,
-          56
-        ],
-        "tint": null
+        "region": null,
+        "tint": null,
+        "shader": "res://scripts/chapter_01_arrival/maglev_window.gdshader",
+        "shader_params": {
+          "phase": 0.7765625
+        }
       },
       {
         "kind": "texture",
@@ -19698,14 +19694,14 @@
         "name": "Water_26",
         "parent": "Environment",
         "p": "res://assets/art/props/pingjiang.png",
-        "x": 704,
+        "x": 768,
         "y": 544,
-        "w": 128,
+        "w": 64,
         "h": 96,
         "region": [
-          0,
           64,
-          128,
+          64,
+          64,
           96
         ],
         "tint": null
@@ -19766,14 +19762,14 @@
         "name": "Water_28",
         "parent": "Environment",
         "p": "res://assets/art/props/pingjiang.png",
-        "x": 704,
+        "x": 768,
         "y": 640,
-        "w": 128,
+        "w": 64,
         "h": 96,
         "region": [
-          0,
           64,
-          128,
+          64,
+          64,
           96
         ],
         "tint": null
@@ -19834,14 +19830,14 @@
         "name": "Water_30",
         "parent": "Environment",
         "p": "res://assets/art/props/pingjiang.png",
-        "x": 704,
+        "x": 768,
         "y": 736,
-        "w": 128,
+        "w": 64,
         "h": 96,
         "region": [
-          0,
           64,
-          128,
+          64,
+          64,
           96
         ],
         "tint": null
@@ -19902,14 +19898,14 @@
         "name": "Water_32",
         "parent": "Environment",
         "p": "res://assets/art/props/pingjiang.png",
-        "x": 704,
+        "x": 768,
         "y": 832,
-        "w": 128,
+        "w": 64,
         "h": 96,
         "region": [
-          0,
           64,
-          128,
+          64,
+          64,
           96
         ],
         "tint": null
@@ -19970,14 +19966,14 @@
         "name": "Water_34",
         "parent": "Environment",
         "p": "res://assets/art/props/pingjiang.png",
-        "x": 704,
+        "x": 768,
         "y": 928,
-        "w": 128,
+        "w": 64,
         "h": 96,
         "region": [
-          0,
           64,
-          128,
+          64,
+          64,
           96
         ],
         "tint": null
@@ -20038,14 +20034,14 @@
         "name": "Water_36",
         "parent": "Environment",
         "p": "res://assets/art/props/pingjiang.png",
-        "x": 704,
+        "x": 768,
         "y": 1024,
-        "w": 128,
+        "w": 64,
         "h": 96,
         "region": [
-          0,
           64,
-          128,
+          64,
+          64,
           96
         ],
         "tint": null
@@ -20106,14 +20102,14 @@
         "name": "Water_38",
         "parent": "Environment",
         "p": "res://assets/art/props/pingjiang.png",
-        "x": 704,
+        "x": 768,
         "y": 1120,
-        "w": 128,
+        "w": 64,
         "h": 96,
         "region": [
-          0,
           64,
-          128,
+          64,
+          64,
           96
         ],
         "tint": null
@@ -20174,14 +20170,14 @@
         "name": "Water_40",
         "parent": "Environment",
         "p": "res://assets/art/props/pingjiang.png",
-        "x": 704,
+        "x": 768,
         "y": 1216,
-        "w": 128,
+        "w": 64,
         "h": 96,
         "region": [
-          0,
           64,
-          128,
+          64,
+          64,
           96
         ],
         "tint": null

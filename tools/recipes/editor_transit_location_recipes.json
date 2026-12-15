@@ -435,7 +435,7 @@
         "name": "Restrooms",
         "parent": "Environment",
         "p": "res://assets/art/props/restrooms.png",
-        "x": 538,
+        "x": 544,
         "y": 75,
         "w": 96,
         "h": 112,
@@ -2010,7 +2010,7 @@
         "name": "Bench",
         "parent": "Environment",
         "p": "res://assets/art/props/gate_furniture.png",
-        "x": 143,
+        "x": 176,
         "y": 137,
         "w": 96,
         "h": 44,
@@ -2026,16 +2026,16 @@
         "kind": "texture",
         "name": "TeaCounter",
         "parent": "Environment",
-        "p": "res://assets/art/props/hotel_and_shop.png",
-        "x": 61,
-        "y": 166,
-        "w": 96,
-        "h": 64,
+        "p": "res://assets/art/props/station_counters.png",
+        "x": 32,
+        "y": 102,
+        "w": 128,
+        "h": 72,
         "region": [
-          96,
-          64,
-          96,
-          64
+          512,
+          48,
+          256,
+          144
         ],
         "tint": null
       },
@@ -11742,25 +11742,8 @@
         "name": "TicketMachine",
         "parent": "Environment",
         "p": "res://assets/art/props/line_ten.png",
-        "x": 21,
+        "x": 37,
         "y": 117,
-        "w": 96,
-        "h": 64,
-        "region": [
-          256,
-          96,
-          96,
-          64
-        ],
-        "tint": null
-      },
-      {
-        "kind": "texture",
-        "name": "Gate",
-        "parent": "Environment",
-        "p": "res://assets/art/props/line_ten.png",
-        "x": 191,
-        "y": 130,
         "w": 64,
         "h": 64,
         "region": [
@@ -11773,15 +11756,32 @@
       },
       {
         "kind": "texture",
-        "name": "Gate_2",
+        "name": "Gate",
         "parent": "Environment",
         "p": "res://assets/art/props/line_ten.png",
-        "x": 247,
+        "x": 187,
         "y": 130,
         "w": 64,
         "h": 64,
         "region": [
-          128,
+          192,
+          96,
+          64,
+          64
+        ],
+        "tint": null
+      },
+      {
+        "kind": "texture",
+        "name": "Gate_2",
+        "parent": "Environment",
+        "p": "res://assets/art/props/line_ten.png",
+        "x": 251,
+        "y": 130,
+        "w": 64,
+        "h": 64,
+        "region": [
+          192,
           96,
           64,
           64
@@ -20237,25 +20237,8 @@
         "name": "TicketMachine",
         "parent": "Environment",
         "p": "res://assets/art/props/line_ten.png",
-        "x": 21,
+        "x": 37,
         "y": 117,
-        "w": 96,
-        "h": 64,
-        "region": [
-          256,
-          96,
-          96,
-          64
-        ],
-        "tint": null
-      },
-      {
-        "kind": "texture",
-        "name": "Gate",
-        "parent": "Environment",
-        "p": "res://assets/art/props/line_ten.png",
-        "x": 191,
-        "y": 130,
         "w": 64,
         "h": 64,
         "region": [
@@ -20268,15 +20251,32 @@
       },
       {
         "kind": "texture",
-        "name": "Gate_2",
+        "name": "Gate",
         "parent": "Environment",
         "p": "res://assets/art/props/line_ten.png",
-        "x": 247,
+        "x": 187,
         "y": 130,
         "w": 64,
         "h": 64,
         "region": [
-          128,
+          192,
+          96,
+          64,
+          64
+        ],
+        "tint": null
+      },
+      {
+        "kind": "texture",
+        "name": "Gate_2",
+        "parent": "Environment",
+        "p": "res://assets/art/props/line_ten.png",
+        "x": 251,
+        "y": 130,
+        "w": 64,
+        "h": 64,
+        "region": [
+          192,
           96,
           64,
           64
@@ -28373,7 +28373,7 @@
         "w": 256,
         "h": 192,
         "region": [
-          512,
+          0,
           0,
           256,
           192
@@ -28396,15 +28396,15 @@
         "name": "DepartureBoard",
         "parent": "Environment",
         "p": "res://assets/art/props/hongqiao.png",
-        "x": 274,
-        "y": 0,
-        "w": 256,
-        "h": 192,
+        "x": 276,
+        "y": 32,
+        "w": 254,
+        "h": 108,
         "region": [
-          768,
-          0,
-          256,
-          192
+          770,
+          32,
+          254,
+          108
         ],
         "tint": null
       },
@@ -31335,15 +31335,15 @@
         "name": "DepartureBoard",
         "parent": "Environment",
         "p": "res://assets/art/props/hongqiao.png",
-        "x": 0,
-        "y": 0,
-        "w": 256,
-        "h": 192,
+        "x": 2,
+        "y": 32,
+        "w": 254,
+        "h": 108,
         "region": [
-          768,
-          0,
-          256,
-          192
+          770,
+          32,
+          254,
+          108
         ],
         "tint": null
       },
@@ -31591,19 +31591,39 @@
         "c": "fff8e3"
       },
       {
+        "kind": "rect",
+        "name": "DepartureBoard_2SupportLeft",
+        "parent": "Environment",
+        "x": 155,
+        "y": 748,
+        "w": 4,
+        "h": 42,
+        "c": "576b82"
+      },
+      {
+        "kind": "rect",
+        "name": "DepartureBoard_2SupportRight",
+        "parent": "Environment",
+        "x": 357,
+        "y": 748,
+        "w": 4,
+        "h": 42,
+        "c": "576b82"
+      },
+      {
         "kind": "texture",
         "name": "DepartureBoard_2",
         "parent": "Environment",
         "p": "res://assets/art/props/hongqiao.png",
-        "x": 128,
-        "y": 608,
-        "w": 256,
-        "h": 192,
+        "x": 130,
+        "y": 640,
+        "w": 254,
+        "h": 108,
         "region": [
-          768,
-          0,
-          256,
-          192
+          770,
+          32,
+          254,
+          108
         ],
         "tint": null
       },
@@ -32772,15 +32792,15 @@
         "name": "DepartureBoard_3",
         "parent": "Environment",
         "p": "res://assets/art/props/hongqiao.png",
-        "x": 1536,
-        "y": 0,
-        "w": 256,
-        "h": 192,
+        "x": 1538,
+        "y": 32,
+        "w": 254,
+        "h": 108,
         "region": [
-          768,
-          0,
-          256,
-          192
+          770,
+          32,
+          254,
+          108
         ],
         "tint": null
       },
@@ -33062,19 +33082,39 @@
         "c": "ffda63"
       },
       {
+        "kind": "rect",
+        "name": "DepartureBoard_4SupportLeft",
+        "parent": "Environment",
+        "x": 1691,
+        "y": 748,
+        "w": 4,
+        "h": 42,
+        "c": "576b82"
+      },
+      {
+        "kind": "rect",
+        "name": "DepartureBoard_4SupportRight",
+        "parent": "Environment",
+        "x": 1893,
+        "y": 748,
+        "w": 4,
+        "h": 42,
+        "c": "576b82"
+      },
+      {
         "kind": "texture",
         "name": "DepartureBoard_4",
         "parent": "Environment",
         "p": "res://assets/art/props/hongqiao.png",
-        "x": 1664,
-        "y": 608,
-        "w": 256,
-        "h": 192,
+        "x": 1666,
+        "y": 640,
+        "w": 254,
+        "h": 108,
         "region": [
-          768,
-          0,
-          256,
-          192
+          770,
+          32,
+          254,
+          108
         ],
         "tint": null
       },
@@ -35784,6 +35824,142 @@
         "w": 640,
         "h": 360,
         "c": "1a1e29"
+      },
+      {
+        "kind": "texture",
+        "name": "EdgeFloor_0_160",
+        "parent": "Environment",
+        "p": "res://assets/art/props/high_speed_rail.png",
+        "x": 0,
+        "y": 160,
+        "w": 64,
+        "h": 64,
+        "region": [
+          320,
+          0,
+          64,
+          64
+        ],
+        "tint": null
+      },
+      {
+        "kind": "texture",
+        "name": "EdgeFloor_0_224",
+        "parent": "Environment",
+        "p": "res://assets/art/props/high_speed_rail.png",
+        "x": 0,
+        "y": 224,
+        "w": 64,
+        "h": 64,
+        "region": [
+          320,
+          0,
+          64,
+          64
+        ],
+        "tint": null
+      },
+      {
+        "kind": "texture",
+        "name": "EdgeFloor_0_288",
+        "parent": "Environment",
+        "p": "res://assets/art/props/high_speed_rail.png",
+        "x": 0,
+        "y": 288,
+        "w": 64,
+        "h": 64,
+        "region": [
+          320,
+          0,
+          64,
+          64
+        ],
+        "tint": null
+      },
+      {
+        "kind": "texture",
+        "name": "EdgeFloor_0_352",
+        "parent": "Environment",
+        "p": "res://assets/art/props/high_speed_rail.png",
+        "x": 0,
+        "y": 352,
+        "w": 64,
+        "h": 8,
+        "region": [
+          320,
+          0,
+          64,
+          64
+        ],
+        "tint": null
+      },
+      {
+        "kind": "texture",
+        "name": "EdgeFloor_576_160",
+        "parent": "Environment",
+        "p": "res://assets/art/props/high_speed_rail.png",
+        "x": 576,
+        "y": 160,
+        "w": 64,
+        "h": 64,
+        "region": [
+          320,
+          0,
+          64,
+          64
+        ],
+        "tint": null
+      },
+      {
+        "kind": "texture",
+        "name": "EdgeFloor_576_224",
+        "parent": "Environment",
+        "p": "res://assets/art/props/high_speed_rail.png",
+        "x": 576,
+        "y": 224,
+        "w": 64,
+        "h": 64,
+        "region": [
+          320,
+          0,
+          64,
+          64
+        ],
+        "tint": null
+      },
+      {
+        "kind": "texture",
+        "name": "EdgeFloor_576_288",
+        "parent": "Environment",
+        "p": "res://assets/art/props/high_speed_rail.png",
+        "x": 576,
+        "y": 288,
+        "w": 64,
+        "h": 64,
+        "region": [
+          320,
+          0,
+          64,
+          64
+        ],
+        "tint": null
+      },
+      {
+        "kind": "texture",
+        "name": "EdgeFloor_576_352",
+        "parent": "Environment",
+        "p": "res://assets/art/props/high_speed_rail.png",
+        "x": 576,
+        "y": 352,
+        "w": 64,
+        "h": 8,
+        "region": [
+          320,
+          0,
+          64,
+          64
+        ],
+        "tint": null
       },
       {
         "kind": "texture",

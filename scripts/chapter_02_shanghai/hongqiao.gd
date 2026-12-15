@@ -36,7 +36,7 @@ func text(a,x:int,y:int,width:int,label:String,size:=11,color:=WHITE) -> void:
 	a.paint_string(a.TEXT,Vector2(x,y),label,HORIZONTAL_ALIGNMENT_CENTER,width,size,color)
 
 func board(a,x:int,y:int,start:int) -> void:
-	tile(a,x,y,768,0,256,192)
+	tile(a,x+2,y+32,770,32,254,108)
 	text(a,x,y+52,256,"DEPARTURES     •     HONGQIAO",11,GOLD)
 	for row in 4:
 		var n := (start+row)%10

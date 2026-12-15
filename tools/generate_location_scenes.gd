@@ -56,6 +56,12 @@ func _generate(key: String, recipe: Dictionary) -> void:
 					crop.region = Rect2(item.region[0],item.region[1],item.region[2],item.region[3])
 					texture = crop
 				view.texture = texture
+				if item.has("shader"):
+					var material := ShaderMaterial.new()
+					material.shader = load(item.shader) as Shader
+					for parameter in item.get("shader_params",{}):
+						material.set_shader_parameter(parameter,item.shader_params[parameter])
+					view.material = material
 				view.mouse_filter = Control.MOUSE_FILTER_IGNORE
 				view.position = point
 				if item.w != null:
