@@ -1,5 +1,6 @@
-[gd_scene load_steps=62 format=3]
+[gd_scene load_steps=63 format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="InteractionBubble"]
 [ext_resource type="Font" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
 [ext_resource type="Texture2D" path="res://assets/art/props/hongqiao.png" id="R2"]
 
@@ -912,3 +913,33 @@ position = Vector2(86, 255)
 
 [node name="rail_platform_2" type="Marker2D" parent="Objectives"]
 position = Vector2(1296, 231)
+
+[node name="Discoveries" type="Node2D" parent="."]
+
+[node name="ObjectWord_1" parent="Discoveries" instance=ExtResource("InteractionBubble")]
+position = Vector2(123, 75)
+kind = "white"
+vocabulary_word = "火车"
+interaction_offset = Vector2(0, 145)
+room_keys = PackedStringArray("day_rail_platform")
+
+[node name="ObjectWord_2" parent="Discoveries" instance=ExtResource("InteractionBubble")]
+position = Vector2(376, 75)
+kind = "white"
+vocabulary_word = "火车"
+interaction_offset = Vector2(0, 145)
+room_keys = PackedStringArray("day_rail_platform")
+
+[node name="ObjectWord_3" parent="Discoveries" instance=ExtResource("InteractionBubble")]
+position = Vector2(888, 75)
+kind = "white"
+vocabulary_word = "火车"
+interaction_offset = Vector2(0, 145)
+room_keys = PackedStringArray("day_rail_platform")
+
+[node name="ObjectWord_4" parent="Discoveries" instance=ExtResource("InteractionBubble")]
+position = Vector2(1550, 75)
+kind = "white"
+vocabulary_word = "火车"
+interaction_offset = Vector2(0, 145)
+room_keys = PackedStringArray("day_rail_platform")

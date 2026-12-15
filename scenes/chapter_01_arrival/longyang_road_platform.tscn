@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://e2m2fg3gqw4e"]
 
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="InteractionBubble"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/pudong_people.png" id="CrowdPreviewSheet"]
 [ext_resource type="Texture2D" uid="uid://nvao8spcyich" path="res://assets/art/props/line_ten.png" id="10_0rc7x"]
 [ext_resource type="Texture2D" uid="uid://b7d2tt3b2g2uc" path="res://assets/art/props/metro_reader.png" id="10_e28pc"]
@@ -266,3 +267,12 @@ scale = Vector2(0.28125, 0.28125)
 texture = ExtResource("CrowdPreviewSheet")
 region_enabled = true
 region_rect = Rect2(0, 384, 128, 192)
+
+[node name="Discoveries" type="Node2D" parent="."]
+
+[node name="ObjectWord_1" parent="Discoveries" instance=ExtResource("InteractionBubble")]
+position = Vector2(120, 128)
+kind = "white"
+vocabulary_word = "椅子"
+interaction_offset = Vector2(0, 92)
+room_keys = PackedStringArray("S09-metro")

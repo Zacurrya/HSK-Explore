@@ -346,3 +346,40 @@ dialogue_id = "arrival.encounter.14"
 position = Vector2(0, -71)
 kind = "orange"
 dialogue_id = "boss.S08"
+
+[node name="Discoveries" type="Node2D" parent="."]
+
+[node name="ObjectWord_1" parent="Discoveries" instance=ExtResource("InteractionBubble")]
+position = Vector2(62, 126)
+kind = "white"
+vocabulary_word = "椅子"
+interaction_offset = Vector2(0, 93)
+room_keys = PackedStringArray("S02", "S02-water")
+
+[node name="ObjectWord_2" parent="Discoveries" instance=ExtResource("InteractionBubble")]
+position = Vector2(1634, 111)
+kind = "white"
+vocabulary_word = "椅子"
+interaction_offset = Vector2(0, 109)
+room_keys = PackedStringArray("S02-water")
+
+[node name="ObjectWord_3" parent="Discoveries" instance=ExtResource("InteractionBubble")]
+position = Vector2(2045, 120)
+kind = "white"
+vocabulary_word = "椅子"
+interaction_offset = Vector2(0, 101)
+room_keys = PackedStringArray("S04")
+
+[node name="ObjectWord_4" parent="Discoveries" instance=ExtResource("InteractionBubble")]
+position = Vector2(2498, 154)
+kind = "white"
+vocabulary_word = "椅子"
+interaction_offset = Vector2(0, 68)
+room_keys = PackedStringArray("S04")
+
+[node name="ObjectWord_5" parent="Discoveries" instance=ExtResource("InteractionBubble")]
+position = Vector2(3961, 126)
+kind = "white"
+vocabulary_word = "椅子"
+interaction_offset = Vector2(0, 95)
+room_keys = PackedStringArray("S07", "S08")

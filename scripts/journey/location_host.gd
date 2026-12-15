@@ -28,7 +28,8 @@ const ALIASES := {"S03":"immigration","S05":"baggage_claim","S09-night-street":"
 var current: Node2D
 var current_key := ""
 var chunks := PackedStringArray()
-var interaction_bubbles: Array[Node2D] = []
+const InteractionBubble := preload("res://scripts/journey/interaction_bubble.gd")
+var interaction_bubbles: Array[InteractionBubble] = []
 var bubble_ids: Dictionary = {}
 
 func select(room: String, stage: String = "") -> void:
@@ -59,10 +60,11 @@ func select(room: String, stage: String = "") -> void:
 	add_child(current)
 	chunks = current.get_meta("native_chunks",PackedStringArray())
 	for node in current.find_children("*","Node2D",true,false):
-		if node.has_method("set_prompt") and node.has_method("applies_to"):
-			interaction_bubbles.append(node)
-			if not String(node.dialogue_id).is_empty():
-				bubble_ids[node.dialogue_id] = node
+		if node is InteractionBubble:
+			var bubble := node as InteractionBubble
+			interaction_bubbles.append(bubble)
+			if not bubble.dialogue_id.is_empty():
+				bubble_ids[bubble.dialogue_id] = bubble
 
 func has_chunk(key: String) -> bool:
 	return is_instance_valid(current) and key in chunks

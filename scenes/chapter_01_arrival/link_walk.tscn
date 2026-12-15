@@ -242,3 +242,26 @@ dialogue_id = "arrival.encounter.7"
 position = Vector2(0, -58)
 kind = "blue"
 dialogue_id = "arrival.encounter.8"
+
+[node name="Discoveries" type="Node2D" parent="."]
+
+[node name="ObjectWord_1" parent="Discoveries" instance=ExtResource("InteractionBubble")]
+position = Vector2(565, 131)
+kind = "white"
+vocabulary_word = "椅子"
+interaction_offset = Vector2(0, 90)
+room_keys = PackedStringArray("link_walk")
+
+[node name="ObjectWord_2" parent="Discoveries" instance=ExtResource("InteractionBubble")]
+position = Vector2(831, 126)
+kind = "white"
+vocabulary_word = "椅子"
+interaction_offset = Vector2(0, 95)
+room_keys = PackedStringArray("link_walk")
+
+[node name="ObjectWord_3" parent="Discoveries" instance=ExtResource("InteractionBubble")]
+position = Vector2(1193, 126)
+kind = "white"
+vocabulary_word = "椅子"
+interaction_offset = Vector2(0, 95)
+room_keys = PackedStringArray("link_walk")

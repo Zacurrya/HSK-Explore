@@ -1,5 +1,6 @@
-[gd_scene load_steps=44 format=3]
+[gd_scene load_steps=45 format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="InteractionBubble"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/pudong_people.png" id="StoryPreviewSheet"]
 [ext_resource type="Font" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
 [ext_resource type="Texture2D" path="res://assets/art/props/river_hotel.png" id="R2"]
@@ -627,3 +628,26 @@ scale = Vector2(0.328125, 0.328125)
 texture = ExtResource("StoryPreviewSheet")
 region_enabled = true
 region_rect = Rect2(0, 576, 128, 192)
+
+[node name="Discoveries" type="Node2D" parent="."]
+
+[node name="ObjectWord_1" parent="Discoveries" instance=ExtResource("InteractionBubble")]
+position = Vector2(95, 165)
+kind = "white"
+vocabulary_word = "桌子"
+interaction_offset = Vector2(0, 63)
+room_keys = PackedStringArray("hotel_lobby")
+
+[node name="ObjectWord_2" parent="Discoveries" instance=ExtResource("InteractionBubble")]
+position = Vector2(257, 103)
+kind = "white"
+vocabulary_word = "电脑"
+interaction_offset = Vector2(0, 115)
+room_keys = PackedStringArray("hotel_lobby")
+
+[node name="ObjectWord_3" parent="Discoveries" instance=ExtResource("InteractionBubble")]
+position = Vector2(381, 103)
+kind = "white"
+vocabulary_word = "电脑"
+interaction_offset = Vector2(0, 115)
+room_keys = PackedStringArray("hotel_lobby")
