@@ -1,6 +1,7 @@
 extends RefCounted
 ## interactions; session owns persistent state and scene lifecycle.
 var game
+var nearby_fact: Dictionary = {}
 const Art := preload("res://scripts/journey/world_renderer.gd")
 const MaglevPhase = preload("res://scripts/chapter_01_arrival/transit_journey.gd").MaglevPhase
 const Dialogue := preload("res://scripts/journey/dialogue_catalog.gd")
@@ -48,6 +49,11 @@ func _near() -> bool:
 
 func _update_interaction() -> void:
 	game.encounter_index = -1
+	nearby_fact = {}
+	if game.chapter.active and not _near():
+		var fact = game.art.locations.nearby_fact(game.art.feet)
+		if fact != null:
+			nearby_fact = game.dialogue_catalog.get_entry(fact.dialogue_id)
 	var closest = absf(game.art.feet.x-game.current.x) if _near() else INF
 	if game.art.airport() or game.art.room=="S09-night-street":
 		for index in game.art.encounters.size():
@@ -67,7 +73,7 @@ func _update_interaction() -> void:
 	if _near() or game.encounter_index>=0:
 		game.checkpoint.object_word = ""
 		game.art.discovery = Vector2.ZERO
-	game.action.disabled = game.art.day.walks.nearby(game.art.feet).is_empty() and game.chapter.near_visitor().is_empty() and game.checkpoint.object_word.is_empty() and not _near() and game.encounter_index<0 and not (game.art.room=="S09-night-street" and (game.art.mounted_bike>=0 or game.art.nearby_bike()>=0))
+	game.action.disabled = nearby_fact.is_empty() and game.art.day.walks.nearby(game.art.feet).is_empty() and game.chapter.near_visitor().is_empty() and game.checkpoint.object_word.is_empty() and not _near() and game.encounter_index<0 and not (game.art.room=="S09-night-street" and (game.art.mounted_bike>=0 or game.art.nearby_bike()>=0))
 	game.action.visible = not game.action.disabled
 	game.action.text = "A" if not Input.get_connected_joypads().is_empty() else "E"
 
@@ -77,6 +83,9 @@ func _interact() -> void:
 	_update_interaction()
 	if not game.checkpoint.boss.is_empty() and _near():
 		game.checkpoint.begin()
+		return
+	if not nearby_fact.is_empty():
+		Dialogue.run(game,nearby_fact,game.chapter.hud)
 		return
 	if not game.checkpoint.object_word.is_empty():
 		game._show_vocab_card(game.checkpoint.object_word,"Continue",game._return_to_place)
