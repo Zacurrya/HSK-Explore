@@ -11,7 +11,18 @@ static func scene_path(key: String) -> String:
 	var folder := chapter+"/"
 	if key in ["pudong_gate","pudong_corridor","pudong_rest_area","pudong_information","pudong_baggage_passage","pudong_customs","pudong_rail_link","link_walk_section_0","link_walk_section_1","link_walk_section_2"]:
 		folder += "parts/"
-	return DIRECTORY+folder+key+".tscn"
+	var basename: String = SCENE_FILES.get(key,key)
+	return DIRECTORY+folder+basename+".tscn"
+
+## Stable curriculum/room keys are independent of descriptive scene filenames.
+const SCENE_FILES := {
+	"S09-metro":"longyang_road_platform",
+	"S09-exit":"east_nanjing_road_exit",
+	"day_exit_exit":"line_10_exit",
+	"day_hall_normal":"line_10_concourse",
+	"day_platform_normal":"line_10_platform",
+	"day_station_rank":"suzhou_south_square"
+}
 
 const ALIASES := {"S03":"immigration","S05":"baggage_claim","S09-night-street":"night_street","S09-hotel":"hotel_exterior","S09-curb":"nanjing_road_exit","S02":"pudong_terminal","S02-water":"pudong_terminal","S04":"pudong_terminal","S07":"pudong_terminal","S08":"pudong_terminal","customs":"pudong_terminal","corridor":"pudong_terminal"}
 var current: Node2D

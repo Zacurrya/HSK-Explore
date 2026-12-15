@@ -12,6 +12,9 @@ func _test() -> void:
 	assert(Host.scene_path("pudong_gate") == "res://scenes/chapter_01_arrival/parts/pudong_gate.tscn")
 	assert(Host.scene_path("hotel_lobby") == "res://scenes/chapter_02_shanghai/hotel_lobby.tscn")
 	assert(Host.scene_path("day_pingjiang") == "res://scenes/chapter_03_suzhou/day_pingjiang.tscn")
+	assert(Host.scene_path("S09-metro").ends_with("/longyang_road_platform.tscn"))
+	assert(Host.scene_path("day_exit_exit").ends_with("/line_10_exit.tscn"))
+	assert(Host.scene_path("day_station_rank").ends_with("/suzhou_south_square.tscn"))
 	var errors := 0
 	for key in recipes:
 		var path := Host.scene_path(key)

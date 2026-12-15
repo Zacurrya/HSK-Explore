@@ -1,0 +1,25 @@
+# Code and level layout review
+
+## Implemented
+
+- Descriptive scene filenames replace six legacy lesson-code or ambiguous variant filenames. LocationHost keeps the original room keys, so saved stops, curriculum data, renderer routing and generator recipes remain compatible.
+- `chapter_route.gd` and `chapter_world_art.gd` describe the shared cross-chapter route and renderer more accurately than `jiangnan.gd` / `jiangnan_art.gd`.
+- Shanghai taxi dialogue, sentence normalization and answer checks are now in `scripts/chapter_01_arrival/taxi_dialogue.gd`; Journey keeps forwarding methods for existing callers.
+- Suzhou Station is a single continuous 640 × 736 location: lower arrivals platform, two walkable escalator lanes, upper concourse with luggage locker and exit. Waiting room and information office are separate enclosed locations with doorway transitions and optional recall of known words. Native Walkable rectangles define the path, including the inaccessible gaps and platform edge. Existing station fixtures and exit/locker markers remain on the upper floor.
+- New locations and the station expansion have editor recipes; the generator only creates missing scenes. Existing manual scenes are not regenerated.
+
+## Remaining migration priorities
+
+| Area | Finding | Next step |
+| --- | --- | --- |
+| Journey | More than 3,000 lines; mixes movement, HUD, immigration, hotel, shop, lessons, save/session state | Extract arrival passport flow, hotel/night shopping flow, then movement and lesson widgets in isolated, tested changes |
+| TerminalArt | Large renderer with native and procedural compatibility paths | Extract chapter-specific transit rendering and migrate static geometry to native nodes before removing fallbacks |
+| LocationHost | Camera, animation, native fixture lookups and chapter-specific animation in one file | Move animation adapters into chapter scripts; keep host responsible for scene loading, camera and markers |
+| PronunciationLibrary | Large generated vocabulary/audio mapping | Separate generated data from lookup and playback |
+| Legacy root scenes | Ten `scenes/day_*.tscn` copies and a second station scene under `scenes/world/locations/` are outside the active chapter path convention | Compare manual edits and resource UIDs before removing; they were deliberately retained because some copies differ from active scenes |
+| Airport / metro | Large scenes with individual TextureRects and older compatibility chunks | Continue TileMapLayer migration, verify walkable bounds and fixture overlaps in Godot |
+| Shanghai / Suzhou | Some backgrounds are reused as wall plates; station wall now uses the existing Hongqiao window atlas instead of a floor crop | Inspect in editor at 640 × 360, check door, train edge and escalator alignment, then refine assets |
+
+## Validation
+
+Run `godot --headless --script tests/native_locations.gd` and `PUDONG_TEST=1 XDG_DATA_HOME=$(mktemp -d) godot --headless --script tests/suzhou_walks.gd`. Also run the Pudong journey and taxi regression before further extraction. Escalators are walkable connections, not motorized conveyors. Godot visual and runtime tests are still required.
