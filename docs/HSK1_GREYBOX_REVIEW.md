@@ -66,3 +66,7 @@ Added five optional, asset-free locations: Dream Plaza ground floor, upper galle
 - optics_valley_skybridge: 2 optional review NPCs, 2 planned exits.
 
 The 16 additional NPCs only review previously introduced vocabulary and grammar (prices, classifiers, directions, food, social plans and progressive actions), with explicit accepted-token arrays and prerequisite gating required before integration. No required syllabus targets, new purchases, story flags or boss prerequisites added. Flood fill validated all walkable cells and placements; Godot import and actual transitions/interaction are not tested or implemented. Restore-only editor generator uses the updated recipe.
+
+### Geographic revision
+
+See [WUHAN_GEOGRAPHY.md](WUHAN_GEOGRAPHY.md). Dream Plaza now has distinct A/B/C circulation, West/East Streets, a B-zone atrium and an additional L8 snow leisure draft; Optics Valley has the documented Modern–Spanish–Italian–German–French west-to-east sequence. The campus and tower approach use real geographical anchors. This supersedes the generic mall and street labels above. Exterior geography is source-backed; interiors and elevation connections remain compressed and fictional.

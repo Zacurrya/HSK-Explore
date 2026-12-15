@@ -1,84 +1,123 @@
-[gd_scene load_steps=26 format=3]
+[gd_scene load_steps=39 format=3]
 
 [sub_resource type="RectangleShape2D" id="Rect_0"]
-size = Vector2(1344, 64)
+size = Vector2(1728, 96)
 
 [sub_resource type="RectangleShape2D" id="Rect_1"]
-size = Vector2(64, 832)
+size = Vector2(64, 768)
 
 [sub_resource type="RectangleShape2D" id="Rect_2"]
-size = Vector2(1216, 64)
+size = Vector2(448, 96)
 
 [sub_resource type="RectangleShape2D" id="Rect_3"]
-size = Vector2(64, 832)
+size = Vector2(128, 96)
 
 [sub_resource type="RectangleShape2D" id="Rect_4"]
-size = Vector2(64, 64)
+size = Vector2(448, 96)
 
 [sub_resource type="RectangleShape2D" id="Rect_5"]
-size = Vector2(128, 64)
+size = Vector2(128, 96)
 
 [sub_resource type="RectangleShape2D" id="Rect_6"]
-size = Vector2(832, 64)
+size = Vector2(448, 96)
 
 [sub_resource type="RectangleShape2D" id="Rect_7"]
-size = Vector2(128, 64)
+size = Vector2(64, 768)
 
 [sub_resource type="RectangleShape2D" id="Rect_8"]
-size = Vector2(64, 64)
+size = Vector2(1600, 64)
 
 [sub_resource type="RectangleShape2D" id="Rect_9"]
-size = Vector2(1216, 96)
+size = Vector2(64, 160)
 
 [sub_resource type="RectangleShape2D" id="Rect_10"]
-size = Vector2(416, 96)
+size = Vector2(224, 160)
 
 [sub_resource type="RectangleShape2D" id="Rect_11"]
-size = Vector2(576, 96)
+size = Vector2(960, 64)
 
 [sub_resource type="RectangleShape2D" id="Rect_12"]
-size = Vector2(224, 288)
+size = Vector2(224, 160)
 
 [sub_resource type="RectangleShape2D" id="Rect_13"]
-size = Vector2(224, 288)
+size = Vector2(128, 160)
 
 [sub_resource type="RectangleShape2D" id="Rect_14"]
-size = Vector2(768, 192)
+size = Vector2(160, 96)
 
 [sub_resource type="RectangleShape2D" id="Rect_15"]
-size = Vector2(576, 96)
+size = Vector2(128, 384)
 
 [sub_resource type="RectangleShape2D" id="Rect_16"]
-size = Vector2(416, 96)
+size = Vector2(128, 320)
 
 [sub_resource type="RectangleShape2D" id="Rect_17"]
-size = Vector2(1216, 96)
+size = Vector2(192, 320)
 
 [sub_resource type="RectangleShape2D" id="Rect_18"]
-size = Vector2(64, 64)
+size = Vector2(128, 320)
 
 [sub_resource type="RectangleShape2D" id="Rect_19"]
-size = Vector2(128, 64)
+size = Vector2(128, 384)
 
 [sub_resource type="RectangleShape2D" id="Rect_20"]
-size = Vector2(800, 64)
+size = Vector2(96, 96)
 
 [sub_resource type="RectangleShape2D" id="Rect_21"]
-size = Vector2(128, 64)
+size = Vector2(448, 160)
 
 [sub_resource type="RectangleShape2D" id="Rect_22"]
-size = Vector2(96, 64)
+size = Vector2(448, 160)
 
 [sub_resource type="RectangleShape2D" id="Rect_23"]
-size = Vector2(1216, 64)
+size = Vector2(64, 160)
 
 [sub_resource type="RectangleShape2D" id="Rect_24"]
-size = Vector2(1344, 64)
+size = Vector2(224, 160)
+
+[sub_resource type="RectangleShape2D" id="Rect_25"]
+size = Vector2(160, 128)
+
+[sub_resource type="RectangleShape2D" id="Rect_26"]
+size = Vector2(96, 128)
+
+[sub_resource type="RectangleShape2D" id="Rect_27"]
+size = Vector2(224, 160)
+
+[sub_resource type="RectangleShape2D" id="Rect_28"]
+size = Vector2(128, 160)
+
+[sub_resource type="RectangleShape2D" id="Rect_29"]
+size = Vector2(448, 64)
+
+[sub_resource type="RectangleShape2D" id="Rect_30"]
+size = Vector2(960, 32)
+
+[sub_resource type="RectangleShape2D" id="Rect_31"]
+size = Vector2(1600, 96)
+
+[sub_resource type="RectangleShape2D" id="Rect_32"]
+size = Vector2(448, 32)
+
+[sub_resource type="RectangleShape2D" id="Rect_33"]
+size = Vector2(128, 32)
+
+[sub_resource type="RectangleShape2D" id="Rect_34"]
+size = Vector2(448, 32)
+
+[sub_resource type="RectangleShape2D" id="Rect_35"]
+size = Vector2(128, 32)
+
+[sub_resource type="RectangleShape2D" id="Rect_36"]
+size = Vector2(448, 32)
+
+[sub_resource type="RectangleShape2D" id="Rect_37"]
+size = Vector2(1728, 160)
 
 [node name="dream_plaza_upper_gallery" type="Node2D"]
 texture_filter = 1
-metadata/world_width = 1344
-metadata/world_height = 960
+metadata/world_width = 1728
+metadata/world_height = 1024
 metadata/greybox = true
 
 [node name="Environment" type="Node2D" parent="."]
@@ -105,13 +144,13 @@ metadata/greybox = true
 [node name="Ground" type="ColorRect" parent="Environment"]
 offset_left = 0.0
 offset_top = 0.0
-offset_right = 1344.0
-offset_bottom = 960.0
+offset_right = 1728.0
+offset_bottom = 1024.0
 mouse_filter = 2
 color = Color(0.1882, 0.2078, 0.2667, 1)
 
 [node name="Wall0" type="StaticBody2D" parent="Collisions"]
-position = Vector2(672, 32)
+position = Vector2(864, 48)
 collision_layer = 1
 collision_mask = 0
 
@@ -128,14 +167,14 @@ shape = SubResource("Rect_1")
 
 [node name="Floor2" type="ColorRect" parent="Environment"]
 offset_left = 64.0
-offset_top = 64.0
-offset_right = 1280.0
-offset_bottom = 128.0
+offset_top = 96.0
+offset_right = 512.0
+offset_bottom = 192.0
 mouse_filter = 2
 color = Color(0.4941, 0.5294, 0.5843, 1)
 
 [node name="Region2" type="StaticBody2D" parent="Walkable"]
-position = Vector2(672, 96)
+position = Vector2(288, 144)
 collision_layer = 0
 collision_mask = 0
 
@@ -143,7 +182,7 @@ collision_mask = 0
 shape = SubResource("Rect_2")
 
 [node name="Wall3" type="StaticBody2D" parent="Collisions"]
-position = Vector2(1312, 480)
+position = Vector2(576, 144)
 collision_layer = 1
 collision_mask = 0
 
@@ -151,15 +190,15 @@ collision_mask = 0
 shape = SubResource("Rect_3")
 
 [node name="Floor4" type="ColorRect" parent="Environment"]
-offset_left = 64.0
-offset_top = 128.0
-offset_right = 128.0
+offset_left = 640.0
+offset_top = 96.0
+offset_right = 1088.0
 offset_bottom = 192.0
 mouse_filter = 2
 color = Color(0.4941, 0.5294, 0.5843, 1)
 
 [node name="Region4" type="StaticBody2D" parent="Walkable"]
-position = Vector2(96, 160)
+position = Vector2(864, 144)
 collision_layer = 0
 collision_mask = 0
 
@@ -167,7 +206,7 @@ collision_mask = 0
 shape = SubResource("Rect_4")
 
 [node name="Wall5" type="StaticBody2D" parent="Collisions"]
-position = Vector2(192, 160)
+position = Vector2(1152, 144)
 collision_layer = 1
 collision_mask = 0
 
@@ -175,15 +214,15 @@ collision_mask = 0
 shape = SubResource("Rect_5")
 
 [node name="Floor6" type="ColorRect" parent="Environment"]
-offset_left = 256.0
-offset_top = 128.0
-offset_right = 1088.0
+offset_left = 1216.0
+offset_top = 96.0
+offset_right = 1664.0
 offset_bottom = 192.0
 mouse_filter = 2
 color = Color(0.4941, 0.5294, 0.5843, 1)
 
 [node name="Region6" type="StaticBody2D" parent="Walkable"]
-position = Vector2(672, 160)
+position = Vector2(1440, 144)
 collision_layer = 0
 collision_mask = 0
 
@@ -191,7 +230,7 @@ collision_mask = 0
 shape = SubResource("Rect_6")
 
 [node name="Wall7" type="StaticBody2D" parent="Collisions"]
-position = Vector2(1152, 160)
+position = Vector2(1696, 480)
 collision_layer = 1
 collision_mask = 0
 
@@ -199,15 +238,15 @@ collision_mask = 0
 shape = SubResource("Rect_7")
 
 [node name="Floor8" type="ColorRect" parent="Environment"]
-offset_left = 1216.0
-offset_top = 128.0
-offset_right = 1280.0
-offset_bottom = 192.0
+offset_left = 64.0
+offset_top = 192.0
+offset_right = 1664.0
+offset_bottom = 256.0
 mouse_filter = 2
 color = Color(0.4941, 0.5294, 0.5843, 1)
 
 [node name="Region8" type="StaticBody2D" parent="Walkable"]
-position = Vector2(1248, 160)
+position = Vector2(864, 224)
 collision_layer = 0
 collision_mask = 0
 
@@ -216,86 +255,86 @@ shape = SubResource("Rect_8")
 
 [node name="Floor9" type="ColorRect" parent="Environment"]
 offset_left = 64.0
-offset_top = 192.0
-offset_right = 1280.0
-offset_bottom = 288.0
+offset_top = 256.0
+offset_right = 128.0
+offset_bottom = 416.0
 mouse_filter = 2
 color = Color(0.4941, 0.5294, 0.5843, 1)
 
 [node name="Region9" type="StaticBody2D" parent="Walkable"]
-position = Vector2(672, 240)
+position = Vector2(96, 336)
 collision_layer = 0
 collision_mask = 0
 
 [node name="Shape" type="CollisionShape2D" parent="Walkable/Region9"]
 shape = SubResource("Rect_9")
 
-[node name="Floor10" type="ColorRect" parent="Environment"]
-offset_left = 64.0
-offset_top = 288.0
-offset_right = 480.0
-offset_bottom = 384.0
-mouse_filter = 2
-color = Color(0.4941, 0.5294, 0.5843, 1)
-
-[node name="Region10" type="StaticBody2D" parent="Walkable"]
-position = Vector2(272, 336)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region10"]
-shape = SubResource("Rect_10")
-
-[node name="Wall11" type="StaticBody2D" parent="Collisions"]
-position = Vector2(768, 336)
+[node name="Wall10" type="StaticBody2D" parent="Collisions"]
+position = Vector2(240, 336)
 collision_layer = 1
 collision_mask = 0
 
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall11"]
-shape = SubResource("Rect_11")
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall10"]
+shape = SubResource("Rect_10")
 
-[node name="Floor12" type="ColorRect" parent="Environment"]
-offset_left = 1056.0
-offset_top = 288.0
-offset_right = 1280.0
-offset_bottom = 576.0
+[node name="Floor11" type="ColorRect" parent="Environment"]
+offset_left = 352.0
+offset_top = 256.0
+offset_right = 1312.0
+offset_bottom = 320.0
 mouse_filter = 2
 color = Color(0.4941, 0.5294, 0.5843, 1)
 
-[node name="Region12" type="StaticBody2D" parent="Walkable"]
-position = Vector2(1168, 432)
+[node name="Region11" type="StaticBody2D" parent="Walkable"]
+position = Vector2(832, 288)
 collision_layer = 0
 collision_mask = 0
 
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region12"]
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region11"]
+shape = SubResource("Rect_11")
+
+[node name="Wall12" type="StaticBody2D" parent="Collisions"]
+position = Vector2(1424, 336)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall12"]
 shape = SubResource("Rect_12")
 
 [node name="Floor13" type="ColorRect" parent="Environment"]
-offset_left = 64.0
-offset_top = 384.0
-offset_right = 288.0
-offset_bottom = 672.0
+offset_left = 1536.0
+offset_top = 256.0
+offset_right = 1664.0
+offset_bottom = 416.0
 mouse_filter = 2
 color = Color(0.4941, 0.5294, 0.5843, 1)
 
 [node name="Region13" type="StaticBody2D" parent="Walkable"]
-position = Vector2(176, 528)
+position = Vector2(1600, 336)
 collision_layer = 0
 collision_mask = 0
 
 [node name="Shape" type="CollisionShape2D" parent="Walkable/Region13"]
 shape = SubResource("Rect_13")
 
-[node name="Wall14" type="StaticBody2D" parent="Collisions"]
-position = Vector2(672, 480)
-collision_layer = 1
+[node name="Floor14" type="ColorRect" parent="Environment"]
+offset_left = 352.0
+offset_top = 320.0
+offset_right = 512.0
+offset_bottom = 416.0
+mouse_filter = 2
+color = Color(0.4941, 0.5294, 0.5843, 1)
+
+[node name="Region14" type="StaticBody2D" parent="Walkable"]
+position = Vector2(432, 368)
+collision_layer = 0
 collision_mask = 0
 
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall14"]
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region14"]
 shape = SubResource("Rect_14")
 
 [node name="Wall15" type="StaticBody2D" parent="Collisions"]
-position = Vector2(576, 624)
+position = Vector2(576, 512)
 collision_layer = 1
 collision_mask = 0
 
@@ -303,47 +342,39 @@ collision_mask = 0
 shape = SubResource("Rect_15")
 
 [node name="Floor16" type="ColorRect" parent="Environment"]
-offset_left = 864.0
-offset_top = 576.0
-offset_right = 1280.0
-offset_bottom = 672.0
+offset_left = 640.0
+offset_top = 320.0
+offset_right = 768.0
+offset_bottom = 640.0
 mouse_filter = 2
 color = Color(0.4941, 0.5294, 0.5843, 1)
 
 [node name="Region16" type="StaticBody2D" parent="Walkable"]
-position = Vector2(1072, 624)
+position = Vector2(704, 480)
 collision_layer = 0
 collision_mask = 0
 
 [node name="Shape" type="CollisionShape2D" parent="Walkable/Region16"]
 shape = SubResource("Rect_16")
 
-[node name="Floor17" type="ColorRect" parent="Environment"]
-offset_left = 64.0
-offset_top = 672.0
-offset_right = 1280.0
-offset_bottom = 768.0
-mouse_filter = 2
-color = Color(0.4941, 0.5294, 0.5843, 1)
-
-[node name="Region17" type="StaticBody2D" parent="Walkable"]
-position = Vector2(672, 720)
-collision_layer = 0
+[node name="Wall17" type="StaticBody2D" parent="Collisions"]
+position = Vector2(864, 480)
+collision_layer = 1
 collision_mask = 0
 
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region17"]
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall17"]
 shape = SubResource("Rect_17")
 
 [node name="Floor18" type="ColorRect" parent="Environment"]
-offset_left = 64.0
-offset_top = 768.0
-offset_right = 128.0
-offset_bottom = 832.0
+offset_left = 960.0
+offset_top = 320.0
+offset_right = 1088.0
+offset_bottom = 640.0
 mouse_filter = 2
 color = Color(0.4941, 0.5294, 0.5843, 1)
 
 [node name="Region18" type="StaticBody2D" parent="Walkable"]
-position = Vector2(96, 800)
+position = Vector2(1024, 480)
 collision_layer = 0
 collision_mask = 0
 
@@ -351,7 +382,7 @@ collision_mask = 0
 shape = SubResource("Rect_18")
 
 [node name="Wall19" type="StaticBody2D" parent="Collisions"]
-position = Vector2(192, 800)
+position = Vector2(1152, 512)
 collision_layer = 1
 collision_mask = 0
 
@@ -359,39 +390,47 @@ collision_mask = 0
 shape = SubResource("Rect_19")
 
 [node name="Floor20" type="ColorRect" parent="Environment"]
-offset_left = 256.0
-offset_top = 768.0
-offset_right = 1056.0
-offset_bottom = 832.0
+offset_left = 1216.0
+offset_top = 320.0
+offset_right = 1312.0
+offset_bottom = 416.0
 mouse_filter = 2
 color = Color(0.4941, 0.5294, 0.5843, 1)
 
 [node name="Region20" type="StaticBody2D" parent="Walkable"]
-position = Vector2(656, 800)
+position = Vector2(1264, 368)
 collision_layer = 0
 collision_mask = 0
 
 [node name="Shape" type="CollisionShape2D" parent="Walkable/Region20"]
 shape = SubResource("Rect_20")
 
-[node name="Wall21" type="StaticBody2D" parent="Collisions"]
-position = Vector2(1120, 800)
-collision_layer = 1
+[node name="Floor21" type="ColorRect" parent="Environment"]
+offset_left = 64.0
+offset_top = 416.0
+offset_right = 512.0
+offset_bottom = 576.0
+mouse_filter = 2
+color = Color(0.4941, 0.5294, 0.5843, 1)
+
+[node name="Region21" type="StaticBody2D" parent="Walkable"]
+position = Vector2(288, 496)
+collision_layer = 0
 collision_mask = 0
 
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall21"]
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region21"]
 shape = SubResource("Rect_21")
 
 [node name="Floor22" type="ColorRect" parent="Environment"]
-offset_left = 1184.0
-offset_top = 768.0
-offset_right = 1280.0
-offset_bottom = 832.0
+offset_left = 1216.0
+offset_top = 416.0
+offset_right = 1664.0
+offset_bottom = 576.0
 mouse_filter = 2
 color = Color(0.4941, 0.5294, 0.5843, 1)
 
 [node name="Region22" type="StaticBody2D" parent="Walkable"]
-position = Vector2(1232, 800)
+position = Vector2(1440, 496)
 collision_layer = 0
 collision_mask = 0
 
@@ -400,14 +439,14 @@ shape = SubResource("Rect_22")
 
 [node name="Floor23" type="ColorRect" parent="Environment"]
 offset_left = 64.0
-offset_top = 832.0
-offset_right = 1280.0
-offset_bottom = 896.0
+offset_top = 576.0
+offset_right = 128.0
+offset_bottom = 736.0
 mouse_filter = 2
 color = Color(0.4941, 0.5294, 0.5843, 1)
 
 [node name="Region23" type="StaticBody2D" parent="Walkable"]
-position = Vector2(672, 864)
+position = Vector2(96, 656)
 collision_layer = 0
 collision_mask = 0
 
@@ -415,42 +454,226 @@ collision_mask = 0
 shape = SubResource("Rect_23")
 
 [node name="Wall24" type="StaticBody2D" parent="Collisions"]
-position = Vector2(672, 928)
+position = Vector2(240, 656)
 collision_layer = 1
 collision_mask = 0
 
 [node name="Shape" type="CollisionShape2D" parent="Collisions/Wall24"]
 shape = SubResource("Rect_24")
 
+[node name="Floor25" type="ColorRect" parent="Environment"]
+offset_left = 352.0
+offset_top = 576.0
+offset_right = 512.0
+offset_bottom = 704.0
+mouse_filter = 2
+color = Color(0.4941, 0.5294, 0.5843, 1)
+
+[node name="Region25" type="StaticBody2D" parent="Walkable"]
+position = Vector2(432, 640)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region25"]
+shape = SubResource("Rect_25")
+
+[node name="Floor26" type="ColorRect" parent="Environment"]
+offset_left = 1216.0
+offset_top = 576.0
+offset_right = 1312.0
+offset_bottom = 704.0
+mouse_filter = 2
+color = Color(0.4941, 0.5294, 0.5843, 1)
+
+[node name="Region26" type="StaticBody2D" parent="Walkable"]
+position = Vector2(1264, 640)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region26"]
+shape = SubResource("Rect_26")
+
+[node name="Wall27" type="StaticBody2D" parent="Collisions"]
+position = Vector2(1424, 656)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall27"]
+shape = SubResource("Rect_27")
+
+[node name="Floor28" type="ColorRect" parent="Environment"]
+offset_left = 1536.0
+offset_top = 576.0
+offset_right = 1664.0
+offset_bottom = 736.0
+mouse_filter = 2
+color = Color(0.4941, 0.5294, 0.5843, 1)
+
+[node name="Region28" type="StaticBody2D" parent="Walkable"]
+position = Vector2(1600, 656)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region28"]
+shape = SubResource("Rect_28")
+
+[node name="Floor29" type="ColorRect" parent="Environment"]
+offset_left = 640.0
+offset_top = 640.0
+offset_right = 1088.0
+offset_bottom = 704.0
+mouse_filter = 2
+color = Color(0.4941, 0.5294, 0.5843, 1)
+
+[node name="Region29" type="StaticBody2D" parent="Walkable"]
+position = Vector2(864, 672)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region29"]
+shape = SubResource("Rect_29")
+
+[node name="Floor30" type="ColorRect" parent="Environment"]
+offset_left = 352.0
+offset_top = 704.0
+offset_right = 1312.0
+offset_bottom = 736.0
+mouse_filter = 2
+color = Color(0.4941, 0.5294, 0.5843, 1)
+
+[node name="Region30" type="StaticBody2D" parent="Walkable"]
+position = Vector2(832, 720)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region30"]
+shape = SubResource("Rect_30")
+
+[node name="Floor31" type="ColorRect" parent="Environment"]
+offset_left = 64.0
+offset_top = 736.0
+offset_right = 1664.0
+offset_bottom = 832.0
+mouse_filter = 2
+color = Color(0.4941, 0.5294, 0.5843, 1)
+
+[node name="Region31" type="StaticBody2D" parent="Walkable"]
+position = Vector2(864, 784)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region31"]
+shape = SubResource("Rect_31")
+
+[node name="Floor32" type="ColorRect" parent="Environment"]
+offset_left = 64.0
+offset_top = 832.0
+offset_right = 512.0
+offset_bottom = 864.0
+mouse_filter = 2
+color = Color(0.4941, 0.5294, 0.5843, 1)
+
+[node name="Region32" type="StaticBody2D" parent="Walkable"]
+position = Vector2(288, 848)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region32"]
+shape = SubResource("Rect_32")
+
+[node name="Wall33" type="StaticBody2D" parent="Collisions"]
+position = Vector2(576, 848)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall33"]
+shape = SubResource("Rect_33")
+
+[node name="Floor34" type="ColorRect" parent="Environment"]
+offset_left = 640.0
+offset_top = 832.0
+offset_right = 1088.0
+offset_bottom = 864.0
+mouse_filter = 2
+color = Color(0.4941, 0.5294, 0.5843, 1)
+
+[node name="Region34" type="StaticBody2D" parent="Walkable"]
+position = Vector2(864, 848)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region34"]
+shape = SubResource("Rect_34")
+
+[node name="Wall35" type="StaticBody2D" parent="Collisions"]
+position = Vector2(1152, 848)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall35"]
+shape = SubResource("Rect_35")
+
+[node name="Floor36" type="ColorRect" parent="Environment"]
+offset_left = 1216.0
+offset_top = 832.0
+offset_right = 1664.0
+offset_bottom = 864.0
+mouse_filter = 2
+color = Color(0.4941, 0.5294, 0.5843, 1)
+
+[node name="Region36" type="StaticBody2D" parent="Walkable"]
+position = Vector2(1440, 848)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region36"]
+shape = SubResource("Rect_36")
+
+[node name="Wall37" type="StaticBody2D" parent="Collisions"]
+position = Vector2(864, 944)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall37"]
+shape = SubResource("Rect_37")
+
 [node name="Fixture0" type="ColorRect" parent="Environment"]
 offset_left = 128.0
-offset_top = 128.0
-offset_right = 256.0
-offset_bottom = 192.0
+offset_top = 256.0
+offset_right = 352.0
+offset_bottom = 416.0
 mouse_filter = 2
 color = Color(0.6941, 0.6314, 0.5569, 1)
 
 [node name="Fixture1" type="ColorRect" parent="Environment"]
-offset_left = 1088.0
-offset_top = 128.0
-offset_right = 1216.0
-offset_bottom = 192.0
+offset_left = 128.0
+offset_top = 576.0
+offset_right = 352.0
+offset_bottom = 736.0
 mouse_filter = 2
 color = Color(0.6941, 0.6314, 0.5569, 1)
 
 [node name="Fixture2" type="ColorRect" parent="Environment"]
-offset_left = 128.0
-offset_top = 768.0
-offset_right = 256.0
-offset_bottom = 832.0
+offset_left = 768.0
+offset_top = 320.0
+offset_right = 960.0
+offset_bottom = 640.0
 mouse_filter = 2
 color = Color(0.6941, 0.6314, 0.5569, 1)
 
 [node name="Fixture3" type="ColorRect" parent="Environment"]
-offset_left = 1056.0
-offset_top = 768.0
-offset_right = 1184.0
-offset_bottom = 832.0
+offset_left = 1312.0
+offset_top = 256.0
+offset_right = 1536.0
+offset_bottom = 416.0
+mouse_filter = 2
+color = Color(0.6941, 0.6314, 0.5569, 1)
+
+[node name="Fixture4" type="ColorRect" parent="Environment"]
+offset_left = 1312.0
+offset_top = 576.0
+offset_right = 1536.0
+offset_bottom = 736.0
 mouse_filter = 2
 color = Color(0.6941, 0.6314, 0.5569, 1)
 
@@ -459,98 +682,118 @@ offset_left = 16.0
 offset_top = 8.0
 theme_override_colors/font_color = Color(1.0000, 1.0000, 1.0000, 1)
 theme_override_font_sizes/font_size = 12
-text = "Dream Plaza - upper gallery | GREYBOX"
+text = "Wushang Dream Plaza | representative upper gallery | GREYBOX"
 mouse_filter = 2
 
 [node name="Zone0" type="Label" parent="Environment"]
 offset_left = 104.0
-offset_top = 100.0
+offset_top = 132.0
 theme_override_colors/font_color = Color(0.9020, 0.9137, 0.9059, 1)
 theme_override_font_sizes/font_size = 12
-text = "North shops"
+text = "Zone A | retail loop"
 mouse_filter = 2
 
 [node name="Zone1" type="Label" parent="Environment"]
-offset_left = 104.0
-offset_top = 708.0
+offset_left = 680.0
+offset_top = 132.0
 theme_override_colors/font_color = Color(0.9020, 0.9137, 0.9059, 1)
 theme_override_font_sizes/font_size = 12
-text = "South bridge gallery"
+text = "Zone B | atrium balcony"
 mouse_filter = 2
 
 [node name="Zone2" type="Label" parent="Environment"]
-offset_left = 104.0
-offset_top = 356.0
+offset_left = 1256.0
+offset_top = 132.0
 theme_override_colors/font_color = Color(0.9020, 0.9137, 0.9059, 1)
 theme_override_font_sizes/font_size = 12
-text = "West balcony"
+text = "Zone C | retail loop"
 mouse_filter = 2
 
 [node name="Zone3" type="Label" parent="Environment"]
-offset_left = 1096.0
-offset_top = 356.0
+offset_left = 776.0
+offset_top = 420.0
 theme_override_colors/font_color = Color(0.9020, 0.9137, 0.9059, 1)
 theme_override_font_sizes/font_size = 12
-text = "East balcony"
+text = "B-zone atrium void | egg-shaped canopy"
 mouse_filter = 2
 
 [node name="Zone4" type="Label" parent="Environment"]
-offset_left = 456.0
-offset_top = 452.0
+offset_left = 520.0
+offset_top = 388.0
 theme_override_colors/font_color = Color(0.9020, 0.9137, 0.9059, 1)
 theme_override_font_sizes/font_size = 12
-text = "Open atrium below (not walkable)"
+text = "West Street below"
 mouse_filter = 2
 
 [node name="Zone5" type="Label" parent="Environment"]
-offset_left = 936.0
-offset_top = 612.0
+offset_left = 1096.0
+offset_top = 388.0
 theme_override_colors/font_color = Color(0.9020, 0.9137, 0.9059, 1)
 theme_override_font_sizes/font_size = 12
-text = "East escalator lobby"
+text = "East Street below"
+mouse_filter = 2
+
+[node name="Zone6" type="Label" parent="Environment"]
+offset_left = 520.0
+offset_top = 196.0
+theme_override_colors/font_color = Color(0.9020, 0.9137, 0.9059, 1)
+theme_override_font_sizes/font_size = 12
+text = "Representative connecting bridges"
 mouse_filter = 2
 
 [node name="Arrival" type="Marker2D" parent="SpawnPoints"]
-position = Vector2(688, 848)
+position = Vector2(848, 784)
 
 [node name="To_dream_plaza_ground_floor_1" type="Marker2D" parent="Exits"]
-position = Vector2(176, 496)
+position = Vector2(848, 240)
 metadata/destination = "dream_plaza_ground_floor"
 
 [node name="To_dream_plaza_ground_floor_1Sign" type="Label" parent="Environment"]
-offset_left = 146.0
-offset_top = 504.0
+offset_left = 818.0
+offset_top = 248.0
 theme_override_colors/font_color = Color(1.0000, 1.0000, 1.0000, 1)
 theme_override_font_sizes/font_size = 12
-text = "Lift to ground floor"
+text = "B-zone lift to L1"
 mouse_filter = 2
 
 [node name="To_dream_plaza_ground_floor_2" type="Marker2D" parent="Exits"]
-position = Vector2(1136, 496)
+position = Vector2(1456, 784)
 metadata/destination = "dream_plaza_ground_floor"
 
 [node name="To_dream_plaza_ground_floor_2Sign" type="Label" parent="Environment"]
-offset_left = 1106.0
-offset_top = 504.0
-theme_override_colors/font_color = Color(1.0000, 1.0000, 1.0000, 1)
-theme_override_font_sizes/font_size = 12
-text = "Escalator to ground floor"
-mouse_filter = 2
-
-[node name="To_dream_plaza_food_entertainment_3" type="Marker2D" parent="Exits"]
-position = Vector2(656, 784)
-metadata/destination = "dream_plaza_food_entertainment"
-
-[node name="To_dream_plaza_food_entertainment_3Sign" type="Label" parent="Environment"]
-offset_left = 626.0
+offset_left = 1426.0
 offset_top = 792.0
 theme_override_colors/font_color = Color(1.0000, 1.0000, 1.0000, 1)
 theme_override_font_sizes/font_size = 12
-text = "Escalator to food and leisure"
+text = "Escalator to L1"
+mouse_filter = 2
+
+[node name="To_dream_plaza_food_entertainment_3" type="Marker2D" parent="Exits"]
+position = Vector2(1456, 176)
+metadata/destination = "dream_plaza_food_entertainment"
+
+[node name="To_dream_plaza_food_entertainment_3Sign" type="Label" parent="Environment"]
+offset_left = 1426.0
+offset_top = 184.0
+theme_override_colors/font_color = Color(1.0000, 1.0000, 1.0000, 1)
+theme_override_font_sizes/font_size = 12
+text = "L3 | WS Dream Park entrance"
+mouse_filter = 2
+
+[node name="To_dream_plaza_snow_leisure" type="Marker2D" parent="Exits"]
+position = Vector2(720, 752)
+metadata/destination = "dream_plaza_snow_leisure"
+
+[node name="To_dream_plaza_snow_leisureSign" type="Label" parent="Environment"]
+offset_left = 690.0
+offset_top = 760.0
+theme_override_colors/font_color = Color(1.0000, 1.0000, 1.0000, 1)
+theme_override_font_sizes/font_size = 12
+text = "B-zone sightseeing lift | L8 snow park"
 mouse_filter = 2
 
 [node name="bookshop_assistant" type="Node2D" parent="NPCs"]
-position = Vector2(176, 240)
+position = Vector2(400, 208)
 metadata/dialogue_id = "wuhan.optional.dream_plaza_upper_gallery.bookshop_assistant"
 metadata/dialogue_ids = PackedStringArray("wuhan.optional.dream_plaza_upper_gallery.bookshop_assistant")
 metadata/locations = PackedStringArray("Dream Plaza - upper gallery")
@@ -571,11 +814,11 @@ text = "Bookshop assistant"
 mouse_filter = 2
 
 [node name="bookshop_assistant" type="Marker2D" parent="Objectives"]
-position = Vector2(176, 264)
+position = Vector2(400, 232)
 metadata/dialogue_id = "wuhan.optional.dream_plaza_upper_gallery.bookshop_assistant"
 
 [node name="electronics_assistant" type="Node2D" parent="NPCs"]
-position = Vector2(1136, 240)
+position = Vector2(1328, 496)
 metadata/dialogue_id = "wuhan.optional.dream_plaza_upper_gallery.electronics_assistant"
 metadata/dialogue_ids = PackedStringArray("wuhan.optional.dream_plaza_upper_gallery.electronics_assistant")
 metadata/locations = PackedStringArray("Dream Plaza - upper gallery")
@@ -596,11 +839,11 @@ text = "Electronics assistant"
 mouse_filter = 2
 
 [node name="electronics_assistant" type="Marker2D" parent="Objectives"]
-position = Vector2(1136, 264)
+position = Vector2(1328, 520)
 metadata/dialogue_id = "wuhan.optional.dream_plaza_upper_gallery.electronics_assistant"
 
 [node name="cinema_visitor" type="Node2D" parent="NPCs"]
-position = Vector2(1136, 720)
+position = Vector2(1552, 784)
 metadata/dialogue_id = "wuhan.optional.dream_plaza_upper_gallery.cinema_visitor"
 metadata/dialogue_ids = PackedStringArray("wuhan.optional.dream_plaza_upper_gallery.cinema_visitor")
 metadata/locations = PackedStringArray("Dream Plaza - upper gallery")
@@ -621,5 +864,5 @@ text = "Cinema visitor"
 mouse_filter = 2
 
 [node name="cinema_visitor" type="Marker2D" parent="Objectives"]
-position = Vector2(1136, 744)
+position = Vector2(1552, 808)
 metadata/dialogue_id = "wuhan.optional.dream_plaza_upper_gallery.cinema_visitor"

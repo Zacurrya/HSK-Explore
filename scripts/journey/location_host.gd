@@ -35,6 +35,7 @@ const GREYBOX_CHAPTERS := {
   "dream_plaza_ground_floor": "chapter_07_wuhan",
   "dream_plaza_upper_gallery": "chapter_07_wuhan",
   "dream_plaza_food_entertainment": "chapter_07_wuhan",
+  "dream_plaza_snow_leisure": "chapter_07_wuhan",
   "optics_valley_pedestrian_street": "chapter_07_wuhan",
   "optics_valley_skybridge": "chapter_07_wuhan"
 }
