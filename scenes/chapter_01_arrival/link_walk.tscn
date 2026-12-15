@@ -1,5 +1,6 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="InteractionBubble"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/pudong_people.png" id="CrowdPreviewSheet"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/pudong_people.png" id="NPCPreviewSheet"]
 [ext_resource type="Font" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
@@ -196,3 +197,48 @@ scale = Vector2(0.28125, 0.28125)
 texture = ExtResource("CrowdPreviewSheet")
 region_enabled = true
 region_rect = Rect2(0, 192, 128, 192)
+
+[node name="InteractionBubble" parent="NPCs/Actor_arrival_encounter_0" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -58)
+kind = "blue"
+dialogue_id = "arrival.encounter.0"
+
+[node name="InteractionBubble" parent="NPCs/Actor_arrival_encounter_1" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -58)
+kind = "blue"
+dialogue_id = "arrival.encounter.1"
+
+[node name="InteractionBubble" parent="NPCs/Actor_arrival_encounter_2" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -58)
+kind = "blue"
+dialogue_id = "arrival.encounter.2"
+
+[node name="InteractionBubble" parent="NPCs/Actor_arrival_encounter_3" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -58)
+kind = "blue"
+dialogue_id = "arrival.encounter.3"
+
+[node name="InteractionBubble" parent="NPCs/Actor_arrival_encounter_4" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -58)
+kind = "blue"
+dialogue_id = "arrival.encounter.4"
+
+[node name="InteractionBubble" parent="NPCs/Actor_arrival_encounter_5" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -58)
+kind = "blue"
+dialogue_id = "arrival.encounter.5"
+
+[node name="InteractionBubble" parent="NPCs/Actor_arrival_encounter_6" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -58)
+kind = "blue"
+dialogue_id = "arrival.encounter.6"
+
+[node name="InteractionBubble" parent="NPCs/Actor_arrival_encounter_7" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -58)
+kind = "blue"
+dialogue_id = "arrival.encounter.7"
+
+[node name="InteractionBubble" parent="NPCs/Actor_arrival_encounter_8" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -58)
+kind = "blue"
+dialogue_id = "arrival.encounter.8"

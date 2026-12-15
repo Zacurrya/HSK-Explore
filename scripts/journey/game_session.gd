@@ -449,7 +449,7 @@ func _hud() -> void:
 		if item.has("skin"):
 			if art.room=="link_walk" and book.records.has(item.review):
 				art.encounters.append(item)
-		elif art.room not in ["S03","link_walk"] and (item.section=="S05")== (art.room=="S05"):
+		elif art.room!="link_walk" and (item.section=="S05")== (art.room=="S05"):
 			art.encounters.append(item)
 	art.story_npc = current.get("at_guide",false) or current.source in ["S03","S04","S06"] or in_lobby or (current.source=="S08" and maglev_phase==MaglevPhase.ATTENDANT)
 	if art.cleared:

@@ -26,6 +26,8 @@ func paint(a) -> void:
 		a.day.tao(a,a.day.follow,a.day.direction,int(a.elapsed*10)%4 if a.day.walking else 0)
 	if a.show_prompts:
 		for person in layout.locals:
+			if is_instance_valid(a.locations) and a.locations.has_dialogue_bubble(person.get("dialogue_id","")):
+				continue
 			var point := Vector2(person.x,person.y)
 			a._bubble(point-Vector2(0,59),"blue",point.distance_to(a.feet)<43)
 

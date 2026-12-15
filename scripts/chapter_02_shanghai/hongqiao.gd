@@ -76,6 +76,8 @@ func hall(a) -> void:
 		a.layout_chunk("hongqiao_bay_"+str(bay),bay_layout.bind(a,bay))
 	# Required passengers are native NPC nodes.
 	for guest in visitors:
+		if is_instance_valid(a.locations) and a.locations.has_dialogue_bubble(guest.get("dialogue_id","")):
+			continue
 		var at := Vector2(guest.x,guest.y)
 		if guest.has("stand"):
 			if a.show_prompts:

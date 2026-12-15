@@ -41,6 +41,12 @@ func nearby_object() -> void:
 	var a = game.art
 	object_word = ""
 	a.discovery = Vector2.ZERO
+	if is_instance_valid(a.locations) and a.locations.has_object_bubble(a.room):
+		var bubble = a.locations.nearby_object_bubble(a.room,a.feet)
+		if bubble != null:
+			object_word = bubble.vocabulary_word
+			a.discovery = a.locations.dialogue_position(bubble)
+		return
 	var closest := 42.0
 	for spot in objects.get(a.room,[]):
 		var distance: float = a.feet.distance_to(Vector2(spot[1],spot[3]))
