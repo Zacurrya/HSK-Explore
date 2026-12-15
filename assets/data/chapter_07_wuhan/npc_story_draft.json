@@ -200,6 +200,41 @@
           "natural": "He's my classmate."
         },
         {
+          "type": "grammar_note",
+          "text": "Just like with a close friend or family member, the shorter form is natural for a classmate in everyday speech."
+        },
+        {
+          "type": "model",
+          "tokens": [
+            "他",
+            "是",
+            "我",
+            "同学"
+          ],
+          "literal": "he · is · I · classmate",
+          "natural": "He is my classmate."
+        },
+        {
+          "type": "phrase_recall",
+          "prompt": "Translate ‘He is my classmate’ into Mandarin. Either form is correct.",
+          "accepted_tokens": [
+            [
+              "他",
+              "是",
+              "我",
+              "同学"
+            ],
+            [
+              "他",
+              "是",
+              "我",
+              "的",
+              "同学"
+            ]
+          ],
+          "first_attempt_only": true
+        },
+        {
           "type": "independent_context",
           "prompt": "Introduce a classmate from a photo; compare 学 in 学生 and 大学."
         },
