@@ -9,7 +9,10 @@ static func dispatch(game, beat: Array, next: Callable) -> bool:
 		"words": game._queue_vocab(beat.slice(1),0,next)
 		"blank": game._fill_blank(beat[1],beat.slice(2),next)
 		"recall": game._recall(beat[1],beat[2],next)
-		"order": game._bag_response_order(beat[1],beat[2],beat[3],next)
+		"order":
+			game._bag_response_order(beat[1],beat[2],beat[3],next)
+			if beat.size()>4:
+				game.exercise["alternatives"] = beat[4]
 		"line": Cards.dialogue(game,beat,next)
 		"written": Cards.written(game,beat,next)
 		_: return false

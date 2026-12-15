@@ -398,7 +398,7 @@
       [
         "say",
         "MR WU",
-        "See that flash of gold? There’s a fish under the lotus leaves."
+        "See that flash of gold under the lotus leaves?"
       ],
       [
         "words",
@@ -408,7 +408,28 @@
       [
         "recall",
         "鱼",
-        "What did Mr Wu spot in the pond?"
+        "What is swimming in the pond?"
+      ],
+      [
+        "line",
+        "MR WU",
+        [
+          "我",
+          "看",
+          "鱼"
+        ],
+        "I · watch · fish",
+        "I watch fish."
+      ],
+      [
+        "order",
+        "I watch fish.",
+        [
+          "我",
+          "看",
+          "鱼"
+        ],
+        "看"
       ],
       [
         "words",
@@ -417,7 +438,7 @@
       [
         "say",
         "MR WU",
-        "To describe something happening right now, put zhèngzài just before the action."
+        "Use subject + 正在 + action. 正在 says the action is happening right now; it goes before the verb, not at the end."
       ],
       [
         "line",
@@ -430,6 +451,17 @@
         ],
         "I · right now · watch · fish",
         "I’m watching the fish."
+      ],
+      [
+        "order",
+        "I’m watching the fish.",
+        [
+          "我",
+          "正在",
+          "看",
+          "鱼"
+        ],
+        "正在"
       ]
     ],
     "next": "koi"
@@ -476,8 +508,20 @@
         "The fish is swimming."
       ],
       [
-        "message",
-        "Send me a picture when you get to the Bund. I miss the ferries!"
+        "say",
+        "MR WU",
+        "The fish is doing the action now. The order stays the same even when the subject changes."
+      ],
+      [
+        "line",
+        "MR WU",
+        [
+          "鱼",
+          "正在",
+          "游泳"
+        ],
+        "fish · right now · swim",
+        "The fish is swimming."
       ]
     ],
     "next": "leave_garden"
@@ -553,6 +597,32 @@
           "船"
         ],
         "正在"
+      ],
+      [
+        "say",
+        "YOU",
+        "The river here is part of Shanghai. 的 links a place to a noun, too."
+      ],
+      [
+        "line",
+        "YOU",
+        [
+          "上海",
+          "的",
+          "河"
+        ],
+        "Shanghai · linking · river",
+        "Shanghai's river."
+      ],
+      [
+        "order",
+        "Shanghai's river",
+        [
+          "上海",
+          "的",
+          "河"
+        ],
+        "的"
       ],
       [
         "line",
