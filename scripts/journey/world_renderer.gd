@@ -293,8 +293,8 @@ func _draw() -> void:
 		paint_rect(Rect2(at.x-15,at.y-3,30,5),Color("#10182c88"))
 		_piece(Rect2(at.x-21,at.y-63,42,63),Rect2(0,0,64,96),Traveller.idle(boss_skins[boss.name],elapsed))
 	var ground := feet.round()
-	if room=="day_street":
-		var zoom := street_scale(ground.y)
+	if room in ["day_street","day_bund"]:
+		var zoom := street_scale(ground.y) if room=="day_street" else clampf(0.85+(ground.y-213.0)/420.0,0.85,1.5)
 		draw_set_transform(ground*(1.0-zoom),0,Vector2.ONE*zoom)
 	paint_rect(Rect2(ground.x-13,ground.y-3,26,5),Color("#39283969"))
 	if room in ["S09-night-street","day_cycle"] and mounted_bike>=0:
@@ -304,7 +304,7 @@ func _draw() -> void:
 		_piece(Rect2(ground-Vector2(20,60 if mounted_bike<0 else 72),Vector2(40,60)),Rect2(face*64,phase*96,64,96),Traveller.idle(traveller,elapsed) if not moving else traveller)
 	if picked:
 		prop(19,ground.x-20,ground.y-1)
-	if room=="day_street":
+	if room in ["day_street","day_bund"]:
 		draw_set_transform(Vector2.ZERO)
 	if room in reader.ROOMS:
 		reader.paint(self)
