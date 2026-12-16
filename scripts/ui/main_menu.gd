@@ -59,6 +59,7 @@ func _ready() -> void:
 	words.pressed.connect(_review)
 	sound_button.pressed.connect(_toggle)
 	voice_button.pressed.connect(_cycle_voice)
+	$Menu/Buttons/Actions/ExitButton.pressed.connect(_exit_game)
 	cancel.pressed.connect(_cancel_new_game)
 	confirm.pressed.connect(_confirm_new_game)
 	overlay.hide()
@@ -197,3 +198,7 @@ func _confirm_new_game() -> void:
 	book.look = [1,0,0,0,0,0,0]
 	book.save()
 	_start(false)
+
+func _exit_game() -> void:
+	if not opening and not overlay.visible:
+		get_tree().quit()
