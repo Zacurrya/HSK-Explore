@@ -269,7 +269,7 @@ func _night_walk_interact() -> void:
 		"S12-night-bread":
 			game._queue_vocab(content["night_walk_interact_tokens_7"],0,_night_walk.bind("S12-night-water","7-ELEVEN",content["night_walk_interact_text_8"],518,228))
 		"S12-night-water":
-			game._recall(content["night_walk_interact_text_9"],content["night_walk_interact_text_10"],_night_walk.bind("S12-night-cashier","7-ELEVEN",content["night_walk_interact_text_11"],398,222))
+			game._recall(content["night_walk_interact_text_9"],content["night_walk_interact_text_10"],_night_water_shelf)
 		"S12-night-cashier":
 			game._recall(content["night_walk_interact_text_13"],content["night_walk_interact_text_14"],game._queue_vocab.bind(content["night_walk_interact_tokens_12"],0,_night_shop_order))
 		"S12-night-shop-exit":
@@ -314,6 +314,9 @@ func _night_shop_arrival() -> void:
 			game.rain_audio.stop()
 		_night_walk("S12-night-bread","7-ELEVEN","Collect bread from the shelf",155,261)
 	)
+
+func _night_water_shelf() -> void:
+	game._note("",content["night_water_shelf_text"],game._queue_vocab.bind(content["night_water_shelf_tokens"],0,_night_walk.bind("S12-night-cashier","7-ELEVEN",content["night_walk_interact_text_11"],398,222)))
 
 func _night_shop_order() -> void:
 	game.chapter.game = game

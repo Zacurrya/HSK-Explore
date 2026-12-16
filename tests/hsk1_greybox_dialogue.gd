@@ -9,7 +9,18 @@ func _initialize() -> void:
 		for encounter in data.encounters:
 			assert(not entries.has(encounter.dialogue_id))
 			entries[encounter.dialogue_id] = encounter
-			for beat in encounter.sequence:
+			# Deferred drills must not lengthen the required NPC exchange.
+			if encounter.has("deferred_review"):
+				var immediate_recalls := 0
+				var immediate_productions := 0
+				for beat in encounter.sequence:
+					if beat.type in ["recall","phrase_recall"]:
+						immediate_recalls += 1
+					if beat.type == "context_production_draft":
+						immediate_productions += 1
+					assert(beat.type != "delayed_recall")
+				assert(immediate_recalls <= 1 and immediate_productions <= 1)
+			for beat in encounter.sequence + encounter.get("deferred_review",[]):
 				if beat.type == "context_production_draft":
 					assert(not beat.prompt.is_empty())
 					assert(not beat.accepted_tokens.is_empty())
