@@ -102,6 +102,9 @@ func _answer_field(submit: Callable, hint_action: Callable) -> void:
 	field.add_theme_font_size_override("font_size",14)
 	field.keep_editing_on_text_submit = true
 	field.text_submitted.connect(submit)
+	field.text_changed.connect(func(value: String):
+		if not value.strip_edges().is_empty() and game.book.matches(game.answer,value):
+			submit.call(value))
 	game.ui.add_child(field)
 	if Flashcard.touch_keyboard_enabled():
 		Flashcard.configure_touch_field(field)
@@ -118,11 +121,11 @@ func _answer_field(submit: Callable, hint_action: Callable) -> void:
 	if Flashcard.touch_keyboard_enabled():
 		for child in game.ui.get_children():
 			if child is Control and child.position.y >= 180:
-				child.position.y -= 112
+				child.position.y -= 135
 		var keyboard := Flashcard.make_touch_keyboard(field)
 		game.ui.add_child(keyboard)
-		keyboard.position = Vector2(103,231)
-		keyboard.size.x = 434
+		keyboard.position = Vector2(4,219)
+		keyboard.size.x = 632
 
 func _typed(value: String) -> void:
 	if value.strip_edges().is_empty():
@@ -302,6 +305,21 @@ func vocab_card(word: String, mode: String, done: Callable) -> void:
 	PixelUI.primary(check)
 	actions.add_child(check)
 	card.answer_field.keep_editing_on_text_submit = true
+	var matches := func(value: String) -> bool:
+		if value.strip_edges().is_empty():
+			return false
+		if mode == "pinyin":
+			return value.strip_edges()!=word and game.book.normalize(value)==game.book.normalize(item[0])
+		else:
+			var meanings: Array = [item[1]]
+			var curriculum = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/curriculum_act1.json"))
+			if curriculum is Dictionary:
+				for entry in curriculum.get("hsk1_words",[]):
+					if entry.word == word:
+						meanings.append_array(entry.get("definitions",[]))
+						break
+			meanings.append_array(Lantern.ALIASES.get(word,[]))
+			return Lantern.english_matches(value,meanings)
 	var answered := [false]
 	var submit := func(value: String, revealed: bool = false):
 		if answered[0]:
@@ -312,20 +330,7 @@ func vocab_card(word: String, mode: String, done: Callable) -> void:
 				card.answer_field.edit()
 			return
 		answered[0] = true
-		var correct := false
-		if not revealed:
-			if mode == "pinyin":
-				correct = value.strip_edges()!=word and game.book.normalize(value)==game.book.normalize(item[0])
-			else:
-				var meanings: Array = [item[1]]
-				var curriculum = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/curriculum_act1.json"))
-				if curriculum is Dictionary:
-					for entry in curriculum.get("hsk1_words",[]):
-						if entry.word == word:
-							meanings.append_array(entry.get("definitions",[]))
-							break
-				meanings.append_array(Lantern.ALIASES.get(word,[]))
-				correct = Lantern.english_matches(value,meanings)
+		var correct: bool = not revealed and matches.call(value)
 		var place: String = game.current.get("source","wordbook")
 		game.book.grade(word,correct,place,not game.review_active and not game.book_only,prompt_id)
 		game.words_since_recall.clear()
@@ -333,12 +338,20 @@ func vocab_card(word: String, mode: String, done: Callable) -> void:
 			Sound.play("right")
 		game.session_cards._show_vocab_card(word,"Continue",done,"CORRECT" if correct else "REMINDER")
 	card.answer_field.text_submitted.connect(submit)
+	card.answer_field.text_changed.connect(func(value: String):
+		if matches.call(value):
+			submit.call(value))
 	check.pressed.connect(func(): submit.call(card.answer_field.text))
 	reveal.pressed.connect(func(): submit.call("",true))
+	if Flashcard.touch_keyboard_enabled():
+		var keyboard := Flashcard.make_touch_keyboard(card.answer_field)
+		game.ui.add_child(keyboard)
+		keyboard.position = Vector2(4,219)
+		keyboard.size.x = 632
 	var anchor := func():
 		if is_instance_valid(panel) and not panel.is_queued_for_deletion():
 			panel.reset_size()
-			panel.position = Vector2(floorf((640-panel.size.x)/2),337-panel.size.y)
+			panel.position = Vector2(floorf((640-panel.size.x)/2),(213 if Flashcard.touch_keyboard_enabled() else 337)-panel.size.y)
 	panel.minimum_size_changed.connect(anchor)
 	anchor.call()
 	if not Flashcard.touch_keyboard_enabled():
