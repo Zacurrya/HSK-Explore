@@ -96,3 +96,19 @@ func draw_side(canvas: Node2D, until := 320.0) -> void:
 
 func rail(canvas: Node2D) -> void:
 	canvas.draw_texture(preload("res://assets/art/props/glass_rail.png"),Vector2(START,241))
+
+# Dynamic foot-box collisions without the airport travelator lane restrictions.
+func resolve_people(old: Vector2, target: Vector2) -> Vector2:
+	var result := old
+	for axis in [0,1]:
+		var candidate := result
+		candidate[axis] = target[axis]
+		var blocked := false
+		for npc in people:
+			if Passenger.overlaps(candidate,npc.feet):
+				if not Passenger.overlaps(result,npc.feet) or candidate.distance_squared_to(npc.feet) <= result.distance_squared_to(npc.feet):
+					blocked = true
+					break
+		if not blocked:
+			result = candidate
+	return result
