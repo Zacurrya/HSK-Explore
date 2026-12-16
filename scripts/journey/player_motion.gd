@@ -82,7 +82,14 @@ func tick(delta: float) -> void:
 			game.art.face = 3 if direction.x>0 else 1
 		else:
 			game.art.face = 0 if direction.y>0 else 2
-	var velocity = direction.limit_length()*(260 if game.art.room=="S09-night-street" and game.art.mounted_bike>=0 else (230 if game.art.room=="day_cycle" else 146))
+	var speed := 146.0
+	if game.art.room=="S09-night-street" and game.art.mounted_bike>=0:
+		speed = 260.0
+	elif game.art.room=="day_cycle":
+		speed = 230.0
+	elif game.art.room=="day_bund":
+		speed = 96.0 * clampf(0.85+(game.art.feet.y-213.0)/420.0,0.85,1.5)
+	var velocity = direction.limit_length()*speed
 	if game.art.room!="S02-water" or game.art.feet.x>=640:
 		game.art.traffic.advance(delta,game.art.feet)
 	if game.art.airport() or game.art.room=="day_rail":
