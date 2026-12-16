@@ -1264,9 +1264,6 @@ func _night_finish() -> void:
 func _night_bread_price() -> void:
 	hotel_journey._night_bread_price()
 
-func _night_paid() -> void:
-	hotel_journey._night_paid()
-
 func _night_shop_exit() -> void:
 	hotel_journey._night_shop_exit()
 

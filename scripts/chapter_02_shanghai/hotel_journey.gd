@@ -336,15 +336,7 @@ func _night_finish() -> void:
 	game._night_dialogue("CASHIER",content["night_finish_text_2"],content["night_finish_text_3"],content["night_finish_tokens_1"],_night_bread_price)
 
 func _night_bread_price() -> void:
-	game._note("CASHIER",content["night_bread_price_text_1"],_night_paid)
-
-func _night_paid() -> void:
-	game._clear()
-	game._panel(Rect2(147,199,346,136))
-	game._label("CHECKOUT",Rect2(163,209,314,24),12,game.MINT)
-	game._label(content["night_paid_text_1"] % int(game.book.route.phone_prices["Bread and water"]),Rect2(160,237,320,33),15)
-	game._button("Pay by phone",Rect2(176,283,138,32),game.phone_apps.at_shop.bind(game),true)
-	game._button("Cash",Rect2(328,283,136,32),_night_shop_exit)
+	game._note("CASHIER",content["night_bread_price_text_1"],_night_shop_exit)
 
 func _night_shop_exit() -> void:
 	_night_walk("S12-night-shop-exit","7-ELEVEN","Walk back to the hotel",320,307)

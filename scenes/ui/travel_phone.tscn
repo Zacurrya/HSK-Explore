@@ -1,0 +1,561 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/ui/travel_apps.png" id="Icons"]
+
+[sub_resource type="StyleBoxFlat" id="Body"]
+bg_color = Color(0.0980, 0.1098, 0.1412, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4667, 0.4941, 0.5216, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+corner_detail = 2
+
+[sub_resource type="StyleBoxFlat" id="Screen"]
+bg_color = Color(0.0941, 0.2000, 0.2392, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.0314, 0.0549, 0.0824, 1)
+corner_radius_top_left = 13
+corner_radius_top_right = 13
+corner_radius_bottom_right = 13
+corner_radius_bottom_left = 13
+corner_detail = 2
+
+[sub_resource type="StyleBoxFlat" id="Button"]
+bg_color = Color(0.1569, 0.2745, 0.3137, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3216, 0.4471, 0.4784, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 2
+
+[sub_resource type="StyleBoxFlat" id="Focus"]
+bg_color = Color(0.2275, 0.3569, 0.3922, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.9608, 0.8118, 0.5098, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 2
+
+[sub_resource type="StyleBoxFlat" id="Taxi"]
+bg_color = Color(0.6471, 0.4118, 0.2039, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.9412, 0.7569, 0.4863, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+corner_detail = 2
+
+[sub_resource type="StyleBoxFlat" id="Food"]
+bg_color = Color(0.6510, 0.2980, 0.3490, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.9373, 0.6118, 0.6157, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+corner_detail = 2
+
+[sub_resource type="StyleBoxFlat" id="Bike"]
+bg_color = Color(0.2275, 0.4667, 0.3686, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5686, 0.8706, 0.7333, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+corner_detail = 2
+
+[sub_resource type="StyleBoxFlat" id="Action"]
+bg_color = Color(0.1882, 0.4902, 0.4392, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.4667, 0.7843, 0.6980, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 2
+
+[sub_resource type="StyleBoxFlat" id="PrimaryFocus"]
+bg_color = Color(0.2235, 0.6039, 0.5294, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1.0000, 0.8627, 0.5882, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+corner_detail = 2
+
+[sub_resource type="AtlasTexture" id="TaxiIcon"]
+atlas = ExtResource("Icons")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="FoodIcon"]
+atlas = ExtResource("Icons")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="BikeIcon"]
+atlas = ExtResource("Icons")
+region = Rect2(72, 0, 24, 24)
+
+[node name="TravelPhone" type="Control"]
+offset_left = 222.0
+offset_top = 6.0
+offset_right = 418.0
+offset_bottom = 354.0
+mouse_filter = 2
+
+[node name="Handset" type="Panel" parent="."]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 196.0
+offset_bottom = 348.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Body")
+
+[node name="Display" type="Panel" parent="."]
+offset_left = 7.0
+offset_top = 7.0
+offset_right = 189.0
+offset_bottom = 341.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Screen")
+
+[node name="Power" type="ColorRect" parent="."]
+offset_left = 195.0
+offset_top = 68.0
+offset_right = 198.0
+offset_bottom = 106.0
+mouse_filter = 2
+color = Color(0.4667, 0.4941, 0.5216, 1)
+
+[node name="Volume" type="ColorRect" parent="."]
+offset_left = -2.0
+offset_top = 56.0
+offset_right = 1.0
+offset_bottom = 78.0
+mouse_filter = 2
+color = Color(0.4667, 0.4941, 0.5216, 1)
+
+[node name="VolumeDown" type="ColorRect" parent="."]
+offset_left = -2.0
+offset_top = 82.0
+offset_right = 1.0
+offset_bottom = 104.0
+mouse_filter = 2
+color = Color(0.4667, 0.4941, 0.5216, 1)
+
+[node name="Speaker" type="ColorRect" parent="."]
+offset_left = 87.0
+offset_top = 11.0
+offset_right = 109.0
+offset_bottom = 13.0
+mouse_filter = 2
+color = Color(0.0314, 0.0549, 0.0824, 1)
+
+[node name="Camera" type="ColorRect" parent="."]
+offset_left = 114.0
+offset_top = 10.0
+offset_right = 118.0
+offset_bottom = 14.0
+mouse_filter = 2
+color = Color(0.0314, 0.0549, 0.0824, 1)
+
+[node name="Time" type="Label" parent="."]
+offset_left = 16.0
+offset_top = 19.0
+offset_right = 58.0
+offset_bottom = 36.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.9333, 0.9569, 0.9294, 1)
+theme_override_font_sizes/font_size = 11
+text = "9:41"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Signal1" type="ColorRect" parent="."]
+offset_left = 145.0
+offset_top = 29.0
+offset_right = 148.0
+offset_bottom = 33.0
+mouse_filter = 2
+color = Color(0.8627, 0.9255, 0.8902, 1)
+
+[node name="Signal2" type="ColorRect" parent="."]
+offset_left = 150.0
+offset_top = 26.0
+offset_right = 153.0
+offset_bottom = 33.0
+mouse_filter = 2
+color = Color(0.8627, 0.9255, 0.8902, 1)
+
+[node name="Signal3" type="ColorRect" parent="."]
+offset_left = 155.0
+offset_top = 23.0
+offset_right = 158.0
+offset_bottom = 33.0
+mouse_filter = 2
+color = Color(0.8627, 0.9255, 0.8902, 1)
+
+[node name="Battery" type="ColorRect" parent="."]
+offset_left = 165.0
+offset_top = 23.0
+offset_right = 178.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0.8627, 0.9255, 0.8902, 1)
+
+[node name="BatteryInterior" type="ColorRect" parent="."]
+offset_left = 166.0
+offset_top = 24.0
+offset_right = 177.0
+offset_bottom = 31.0
+mouse_filter = 2
+color = Color(0.0941, 0.2000, 0.2392, 1)
+
+[node name="BatteryCharge" type="ColorRect" parent="."]
+offset_left = 167.0
+offset_top = 25.0
+offset_right = 175.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(0.8627, 0.9255, 0.8902, 1)
+
+[node name="BatteryTip" type="ColorRect" parent="."]
+offset_left = 178.0
+offset_top = 26.0
+offset_right = 180.0
+offset_bottom = 29.0
+mouse_filter = 2
+color = Color(0.8627, 0.9255, 0.8902, 1)
+
+[node name="Divider" type="ColorRect" parent="."]
+offset_left = 16.0
+offset_top = 39.0
+offset_right = 180.0
+offset_bottom = 40.0
+mouse_filter = 2
+color = Color(0.2510, 0.3804, 0.4157, 1)
+
+[node name="Home" type="Control" parent="."]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 196.0
+offset_bottom = 348.0
+mouse_filter = 2
+
+[node name="Heading" type="Label" parent="Home"]
+offset_left = 16.0
+offset_top = 44.0
+offset_right = 180.0
+offset_bottom = 61.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.7804, 0.8902, 0.8471, 1)
+theme_override_font_sizes/font_size = 14
+text = "Travel"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Taxi" type="Button" parent="Home"]
+offset_left = 19.0
+offset_top = 67.0
+offset_right = 63.0
+offset_bottom = 111.0
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("Taxi")
+theme_override_styles/hover = SubResource("Focus")
+theme_override_styles/pressed = SubResource("Focus")
+theme_override_styles/focus = SubResource("Focus")
+text = ""
+icon = SubResource("TaxiIcon")
+icon_alignment = 1
+accessibility_name = "Taxi"
+tooltip_text = "Taxi"
+
+[node name="TaxiLabel" type="Label" parent="Home"]
+offset_left = 14.0
+offset_top = 112.0
+offset_right = 68.0
+offset_bottom = 131.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.9333, 0.9569, 0.9294, 1)
+theme_override_font_sizes/font_size = 10
+text = "Taxi"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Food" type="Button" parent="Home"]
+offset_left = 76.0
+offset_top = 67.0
+offset_right = 120.0
+offset_bottom = 111.0
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("Food")
+theme_override_styles/hover = SubResource("Focus")
+theme_override_styles/pressed = SubResource("Focus")
+theme_override_styles/focus = SubResource("Focus")
+text = ""
+icon = SubResource("FoodIcon")
+icon_alignment = 1
+accessibility_name = "Food"
+tooltip_text = "Food"
+
+[node name="FoodLabel" type="Label" parent="Home"]
+offset_left = 71.0
+offset_top = 112.0
+offset_right = 125.0
+offset_bottom = 131.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.9333, 0.9569, 0.9294, 1)
+theme_override_font_sizes/font_size = 10
+text = "Food"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Bike" type="Button" parent="Home"]
+offset_left = 133.0
+offset_top = 67.0
+offset_right = 177.0
+offset_bottom = 111.0
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("Bike")
+theme_override_styles/hover = SubResource("Focus")
+theme_override_styles/pressed = SubResource("Focus")
+theme_override_styles/focus = SubResource("Focus")
+text = ""
+icon = SubResource("BikeIcon")
+icon_alignment = 1
+accessibility_name = "Bike"
+tooltip_text = "Bike"
+
+[node name="BikeLabel" type="Label" parent="Home"]
+offset_left = 128.0
+offset_top = 112.0
+offset_right = 182.0
+offset_bottom = 131.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.9333, 0.9569, 0.9294, 1)
+theme_override_font_sizes/font_size = 10
+text = "Bike hire"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Delivery" type="Label" parent="Home"]
+offset_left = 16.0
+offset_top = 136.0
+offset_right = 180.0
+offset_bottom = 155.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.7804, 0.8902, 0.8471, 1)
+theme_override_font_sizes/font_size = 10
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Local" type="Button" parent="Home"]
+offset_left = 16.0
+offset_top = 157.0
+offset_right = 180.0
+offset_bottom = 179.0
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("Button")
+theme_override_styles/hover = SubResource("Focus")
+theme_override_styles/pressed = SubResource("Focus")
+theme_override_styles/focus = SubResource("Focus")
+text = ""
+
+[node name="Settings" type="Label" parent="Home"]
+offset_left = 16.0
+offset_top = 183.0
+offset_right = 180.0
+offset_bottom = 201.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.7804, 0.8902, 0.8471, 1)
+theme_override_font_sizes/font_size = 11
+text = "Study & settings"
+horizontal_alignment = 0
+vertical_alignment = 1
+
+[node name="Practice" type="Button" parent="Home"]
+offset_left = 16.0
+offset_top = 204.0
+offset_right = 180.0
+offset_bottom = 227.0
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("Action")
+theme_override_styles/hover = SubResource("PrimaryFocus")
+theme_override_styles/pressed = SubResource("PrimaryFocus")
+theme_override_styles/focus = SubResource("PrimaryFocus")
+text = "Practice vocabulary"
+
+[node name="Voice" type="Button" parent="Home"]
+offset_left = 16.0
+offset_top = 230.0
+offset_right = 180.0
+offset_bottom = 253.0
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("Button")
+theme_override_styles/hover = SubResource("Focus")
+theme_override_styles/pressed = SubResource("Focus")
+theme_override_styles/focus = SubResource("Focus")
+text = "Pronunciation · Woman"
+
+[node name="Sound" type="Button" parent="Home"]
+offset_left = 16.0
+offset_top = 256.0
+offset_right = 96.0
+offset_bottom = 279.0
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("Button")
+theme_override_styles/hover = SubResource("Focus")
+theme_override_styles/pressed = SubResource("Focus")
+theme_override_styles/focus = SubResource("Focus")
+text = "Sound · On"
+
+[node name="Menu" type="Button" parent="Home"]
+offset_left = 100.0
+offset_top = 256.0
+offset_right = 180.0
+offset_bottom = 279.0
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("Button")
+theme_override_styles/hover = SubResource("Focus")
+theme_override_styles/pressed = SubResource("Focus")
+theme_override_styles/focus = SubResource("Focus")
+text = "Main menu"
+
+[node name="Passport" type="Button" parent="Home"]
+offset_left = 16.0
+offset_top = 282.0
+offset_right = 180.0
+offset_bottom = 305.0
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("Button")
+theme_override_styles/hover = SubResource("Focus")
+theme_override_styles/pressed = SubResource("Focus")
+theme_override_styles/focus = SubResource("Focus")
+text = "Journey passport"
+
+[node name="Close" type="Button" parent="Home"]
+offset_left = 38.0
+offset_top = 308.0
+offset_right = 158.0
+offset_bottom = 333.0
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("Button")
+theme_override_styles/hover = SubResource("Focus")
+theme_override_styles/pressed = SubResource("Focus")
+theme_override_styles/focus = SubResource("Focus")
+text = "Close phone"
+
+[node name="Detail" type="Control" parent="."]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 196.0
+offset_bottom = 348.0
+visible = false
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Detail"]
+offset_left = 16.0
+offset_top = 49.0
+offset_right = 180.0
+offset_bottom = 73.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.7804, 0.8902, 0.8471, 1)
+theme_override_font_sizes/font_size = 16
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Body" type="Label" parent="Detail"]
+offset_left = 19.0
+offset_top = 85.0
+offset_right = 177.0
+offset_bottom = 181.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.9333, 0.9569, 0.9294, 1)
+theme_override_font_sizes/font_size = 14
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="First" type="Button" parent="Detail"]
+offset_left = 16.0
+offset_top = 194.0
+offset_right = 180.0
+offset_bottom = 226.0
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("Action")
+theme_override_styles/hover = SubResource("PrimaryFocus")
+theme_override_styles/pressed = SubResource("PrimaryFocus")
+theme_override_styles/focus = SubResource("PrimaryFocus")
+text = ""
+
+[node name="Second" type="Button" parent="Detail"]
+offset_left = 16.0
+offset_top = 234.0
+offset_right = 180.0
+offset_bottom = 264.0
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("Button")
+theme_override_styles/hover = SubResource("Focus")
+theme_override_styles/pressed = SubResource("Focus")
+theme_override_styles/focus = SubResource("Focus")
+text = ""
+
+[node name="Back" type="Button" parent="Detail"]
+offset_left = 38.0
+offset_top = 308.0
+offset_right = 158.0
+offset_bottom = 333.0
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("Button")
+theme_override_styles/hover = SubResource("Focus")
+theme_override_styles/pressed = SubResource("Focus")
+theme_override_styles/focus = SubResource("Focus")
+text = "Back"
+
+[node name="HomeIndicator" type="ColorRect" parent="."]
+offset_left = 73.0
+offset_top = 335.0
+offset_right = 123.0
+offset_bottom = 337.0
+mouse_filter = 2
+color = Color(0.8392, 0.8824, 0.8667, 1)

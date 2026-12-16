@@ -110,7 +110,7 @@ func _interact() -> void:
 		var bike = game.art.nearby_bike()
 		if bike>=0 and not _near():
 			game.phone_apps.game = game
-			game.phone_apps.launch(3)
+			game.phone_apps.launch(2)
 			return
 	if game.encounter_index>=0:
 		if game.art.room=="S09-night-street":

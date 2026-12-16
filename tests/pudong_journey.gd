@@ -297,7 +297,7 @@ func _run() -> void:
 	assert(saved.player_name == "Lin")
 	for key in ["他","她","这是","是","不是","要","不要","十","四十","块","张","个","瓶","护照","行李","面包","水瓶"]:
 		assert(saved.records[key].hits>=1,key)
-	assert(saved.file.get_value("phone","spent",0)==(10 if custom else 0))
+	assert(saved.file.get_value("phone","spent",0)==0)
 	if custom:
 		assert(saved.look==[2,1,1,1,1,1,1])
 	assert(saved.records.has("二") and saved.records.size()>=21 and saved.avatar==expected)
@@ -403,9 +403,7 @@ func _onward() -> void:
 				_press(w)
 				_press(game.book.words[w][1])
 			continue
-		if _find_button(game.ui,"Pay by phone"):
-			_press("Pay by phone" if OS.get_environment("CUSTOM")=="1" else "Cash")
-			continue
+		assert(_find_button(game.ui,"Pay by phone")==null)
 		if game.lessons.target:
 			_press(game.lessons.target)
 			continue
