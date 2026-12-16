@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://08jcgjxvnvmv"]
 
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
+
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="InteractionBubble"]
 [ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
 [ext_resource type="Texture2D" uid="uid://bmcdf6b5wytqn" path="res://assets/art/props/airport_native.png" id="R2"]
@@ -4921,10 +4923,10 @@ metadata/immigration_guest = 0
 [node name="Sprite" type="Sprite2D" parent="NPCs/ImmigrationGuest0" unique_id=221433777]
 texture_filter = 1
 position = Vector2(0, -25.5)
-scale = Vector2(0.265625, 0.265625)
-texture = ExtResource("R5")
+scale = Vector2(0.53125, 0.53125)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(256, 0, 128, 192)
+region_rect = Rect2(128, 2496, 64, 96)
 
 [node name="ImmigrationGuest1" type="Node2D" parent="NPCs" unique_id=842919257]
 position = Vector2(458, 229)
@@ -4933,10 +4935,10 @@ metadata/immigration_guest = 1
 [node name="Sprite" type="Sprite2D" parent="NPCs/ImmigrationGuest1" unique_id=1296151624]
 texture_filter = 1
 position = Vector2(0, -25.5)
-scale = Vector2(0.265625, 0.265625)
-texture = ExtResource("R5")
+scale = Vector2(0.53125, 0.53125)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(256, 192, 128, 192)
+region_rect = Rect2(128, 2304, 64, 96)
 
 [node name="ImmigrationGuest2" type="Node2D" parent="NPCs" unique_id=1376838288]
 position = Vector2(532, 226)
@@ -4945,10 +4947,10 @@ metadata/immigration_guest = 2
 [node name="Sprite" type="Sprite2D" parent="NPCs/ImmigrationGuest2" unique_id=474910958]
 texture_filter = 1
 position = Vector2(0, -25.5)
-scale = Vector2(0.265625, 0.265625)
-texture = ExtResource("R5")
+scale = Vector2(0.53125, 0.53125)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(256, 384, 128, 192)
+region_rect = Rect2(128, 2112, 64, 96)
 
 [node name="ImmigrationGuest3" type="Node2D" parent="NPCs" unique_id=335845383]
 position = Vector2(391, 265)
@@ -4957,10 +4959,10 @@ metadata/immigration_guest = 3
 [node name="Sprite" type="Sprite2D" parent="NPCs/ImmigrationGuest3" unique_id=446784259]
 texture_filter = 1
 position = Vector2(-1, -18)
-scale = Vector2(0.265625, 0.265625)
-texture = ExtResource("R5")
+scale = Vector2(0.53125, 0.53125)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(256, 576, 128, 192)
+region_rect = Rect2(128, 2688, 64, 96)
 
 [node name="ImmigrationGuest4" type="Node2D" parent="NPCs" unique_id=718679387]
 position = Vector2(454, 262)
@@ -4969,10 +4971,10 @@ metadata/immigration_guest = 4
 [node name="Sprite" type="Sprite2D" parent="NPCs/ImmigrationGuest4" unique_id=1678757243]
 texture_filter = 1
 position = Vector2(0, -25.5)
-scale = Vector2(0.265625, 0.265625)
-texture = ExtResource("R5")
+scale = Vector2(0.53125, 0.53125)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(256, 0, 128, 192)
+region_rect = Rect2(128, 2208, 64, 96)
 
 [node name="ImmigrationGuest5" type="Node2D" parent="NPCs" unique_id=1470326082]
 position = Vector2(528, 269)
@@ -4981,10 +4983,10 @@ metadata/immigration_guest = 5
 [node name="Sprite" type="Sprite2D" parent="NPCs/ImmigrationGuest5" unique_id=992379918]
 texture_filter = 1
 position = Vector2(0, -25.5)
-scale = Vector2(0.265625, 0.265625)
-texture = ExtResource("R5")
+scale = Vector2(0.53125, 0.53125)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(256, 192, 128, 192)
+region_rect = Rect2(128, 2400, 64, 96)
 
 [node name="ImmigrationGuest6" type="Node2D" parent="NPCs" unique_id=1149637331]
 position = Vector2(387, 308)
@@ -4993,10 +4995,10 @@ metadata/immigration_guest = 6
 [node name="Sprite" type="Sprite2D" parent="NPCs/ImmigrationGuest6" unique_id=440511069]
 texture_filter = 1
 position = Vector2(0, -25.5)
-scale = Vector2(0.265625, 0.265625)
-texture = ExtResource("R5")
+scale = Vector2(0.53125, 0.53125)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(256, 384, 128, 192)
+region_rect = Rect2(128, 2592, 64, 96)
 
 [node name="ImmigrationGuest7" type="Node2D" parent="NPCs" unique_id=691502844]
 position = Vector2(461, 305)
@@ -5009,10 +5011,10 @@ metadata/immigration_guest = 8
 [node name="Sprite" type="Sprite2D" parent="NPCs/ImmigrationGuest8" unique_id=2061241635]
 texture_filter = 1
 position = Vector2(0, -25.5)
-scale = Vector2(0.265625, 0.265625)
-texture = ExtResource("R5")
+scale = Vector2(0.53125, 0.53125)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(256, 0, 128, 192)
+region_rect = Rect2(128, 2688, 64, 96)
 
 [node name="ImmigrationGuest9" type="Node2D" parent="NPCs" unique_id=314427212]
 position = Vector2(394, 351)
@@ -5021,10 +5023,10 @@ metadata/immigration_guest = 9
 [node name="Sprite" type="Sprite2D" parent="NPCs/ImmigrationGuest9" unique_id=1725768678]
 texture_filter = 1
 position = Vector2(0, -25.5)
-scale = Vector2(0.265625, 0.265625)
-texture = ExtResource("R5")
+scale = Vector2(0.53125, 0.53125)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(256, 192, 128, 192)
+region_rect = Rect2(128, 2496, 64, 96)
 
 [node name="ImmigrationGuest10" type="Node2D" parent="NPCs" unique_id=1300172638]
 position = Vector2(457, 348)
@@ -5033,10 +5035,10 @@ metadata/immigration_guest = 10
 [node name="Sprite" type="Sprite2D" parent="NPCs/ImmigrationGuest10" unique_id=944663087]
 texture_filter = 1
 position = Vector2(0, -25.5)
-scale = Vector2(0.265625, 0.265625)
-texture = ExtResource("R5")
+scale = Vector2(0.53125, 0.53125)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(256, 384, 128, 192)
+region_rect = Rect2(128, 2304, 64, 96)
 
 [node name="ImmigrationGuest11" type="Node2D" parent="NPCs" unique_id=1706813676]
 position = Vector2(531, 345)
@@ -5049,10 +5051,10 @@ metadata/immigration_guest = 12
 [node name="Sprite" type="Sprite2D" parent="NPCs/ImmigrationGuest12" unique_id=985566338]
 texture_filter = 1
 position = Vector2(0, -25.5)
-scale = Vector2(0.265625, 0.265625)
-texture = ExtResource("R5")
+scale = Vector2(0.53125, 0.53125)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(256, 0, 128, 192)
+region_rect = Rect2(128, 2304, 64, 96)
 
 [node name="ImmigrationGuest13" type="Node2D" parent="NPCs" unique_id=334162471]
 position = Vector2(453, 391)
@@ -5061,10 +5063,10 @@ metadata/immigration_guest = 13
 [node name="Sprite" type="Sprite2D" parent="NPCs/ImmigrationGuest13" unique_id=1854410698]
 texture_filter = 1
 position = Vector2(0, -25.5)
-scale = Vector2(0.265625, 0.265625)
-texture = ExtResource("R5")
+scale = Vector2(0.53125, 0.53125)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(256, 192, 128, 192)
+region_rect = Rect2(128, 2496, 64, 96)
 
 [node name="ImmigrationGuest14" type="Node2D" parent="NPCs" unique_id=2045956103]
 position = Vector2(527, 388)
@@ -5073,10 +5075,10 @@ metadata/immigration_guest = 14
 [node name="Sprite" type="Sprite2D" parent="NPCs/ImmigrationGuest14" unique_id=1188670786]
 texture_filter = 1
 position = Vector2(0, -25.5)
-scale = Vector2(0.265625, 0.265625)
-texture = ExtResource("R5")
+scale = Vector2(0.53125, 0.53125)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(256, 384, 128, 192)
+region_rect = Rect2(128, 2400, 64, 96)
 
 [node name="ImmigrationGuest15" type="Node2D" parent="NPCs" unique_id=136170284]
 position = Vector2(386, 427)
@@ -5089,10 +5091,10 @@ metadata/immigration_guest = 16
 [node name="Sprite" type="Sprite2D" parent="NPCs/ImmigrationGuest16" unique_id=2101568867]
 texture_filter = 1
 position = Vector2(0, -25.5)
-scale = Vector2(0.265625, 0.265625)
-texture = ExtResource("R5")
+scale = Vector2(0.53125, 0.53125)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(256, 0, 128, 192)
+region_rect = Rect2(128, 2784, 64, 96)
 
 [node name="ImmigrationGuest17" type="Node2D" parent="NPCs" unique_id=1096559131]
 position = Vector2(523, 431)
@@ -5101,10 +5103,10 @@ metadata/immigration_guest = 17
 [node name="Sprite" type="Sprite2D" parent="NPCs/ImmigrationGuest17" unique_id=2004364949]
 texture_filter = 1
 position = Vector2(0, -25.5)
-scale = Vector2(0.265625, 0.265625)
-texture = ExtResource("R5")
+scale = Vector2(0.53125, 0.53125)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(256, 192, 128, 192)
+region_rect = Rect2(128, 2592, 64, 96)
 
 [node name="ImmigrationGuest18" type="Node2D" parent="NPCs" unique_id=970728480]
 position = Vector2(393, 470)
@@ -5113,10 +5115,10 @@ metadata/immigration_guest = 18
 [node name="Sprite" type="Sprite2D" parent="NPCs/ImmigrationGuest18" unique_id=1166809679]
 texture_filter = 1
 position = Vector2(0, -25.5)
-scale = Vector2(0.265625, 0.265625)
-texture = ExtResource("R5")
+scale = Vector2(0.53125, 0.53125)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(256, 384, 128, 192)
+region_rect = Rect2(128, 2880, 64, 96)
 
 [node name="ImmigrationGuest19" type="Node2D" parent="NPCs" unique_id=1123344277]
 position = Vector2(456, 467)
@@ -5129,10 +5131,10 @@ metadata/immigration_guest = 20
 [node name="Sprite" type="Sprite2D" parent="NPCs/ImmigrationGuest20" unique_id=1218996220]
 texture_filter = 1
 position = Vector2(0, -25.5)
-scale = Vector2(0.265625, 0.265625)
-texture = ExtResource("R5")
+scale = Vector2(0.53125, 0.53125)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(256, 0, 128, 192)
+region_rect = Rect2(128, 2208, 64, 96)
 
 [node name="ImmigrationGuest21" type="Node2D" parent="NPCs" unique_id=1927229197]
 position = Vector2(389, 503)
@@ -5141,10 +5143,10 @@ metadata/immigration_guest = 21
 [node name="Sprite" type="Sprite2D" parent="NPCs/ImmigrationGuest21" unique_id=1899547927]
 texture_filter = 1
 position = Vector2(0, -25.5)
-scale = Vector2(0.265625, 0.265625)
-texture = ExtResource("R5")
+scale = Vector2(0.53125, 0.53125)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(256, 192, 128, 192)
+region_rect = Rect2(128, 2784, 64, 96)
 
 [node name="ImmigrationGuest22" type="Node2D" parent="NPCs" unique_id=2056397151]
 position = Vector2(463, 510)
@@ -5153,10 +5155,10 @@ metadata/immigration_guest = 22
 [node name="Sprite" type="Sprite2D" parent="NPCs/ImmigrationGuest22" unique_id=1045626575]
 texture_filter = 1
 position = Vector2(0, -25.5)
-scale = Vector2(0.265625, 0.265625)
-texture = ExtResource("R5")
+scale = Vector2(0.53125, 0.53125)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(256, 384, 128, 192)
+region_rect = Rect2(128, 2976, 64, 96)
 
 [node name="PassportQueueTraveller" type="Node2D" parent="NPCs" unique_id=1481513898]
 position = Vector2(330, 212)
@@ -5166,10 +5168,10 @@ metadata/native_dialogue_sprite = true
 [node name="Sprite" type="Sprite2D" parent="NPCs/PassportQueueTraveller" unique_id=1232499715]
 texture_filter = 1
 position = Vector2(-98, 260)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("R5")
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 192, 128, 192)
+region_rect = Rect2(0, 2016, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/PassportQueueTraveller" unique_id=1967553674 instance=ExtResource("InteractionBubble")]
 position = Vector2(-82, 236)

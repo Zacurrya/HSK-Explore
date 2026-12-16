@@ -1,13 +1,14 @@
 [gd_scene format=3 uid="uid://c2jafd3ais22m"]
+[ext_resource type="Texture2D" uid="uid://xtoob0one3u0" path="res://assets/art/characters/crowds/pudong_people.png" id="R7"]
+
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
 
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="InteractionBubble"]
-[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/pudong_people.png" id="CrowdPreviewSheet"]
 [ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
 [ext_resource type="Texture2D" uid="uid://bmcdf6b5wytqn" path="res://assets/art/props/airport_native.png" id="R3"]
 [ext_resource type="Texture2D" uid="uid://dcy4tv5ng2gqi" path="res://assets/art/props/shanghai_metro.png" id="R4"]
 [ext_resource type="Texture2D" uid="uid://dqftrk6i1vnev" path="res://assets/art/props/gate_furniture.png" id="R5"]
 [ext_resource type="Texture2D" uid="uid://bv0to8n7xhsb" path="res://assets/art/props/concourse.png" id="R6"]
-[ext_resource type="Texture2D" uid="uid://xtoob0one3u0" path="res://assets/art/characters/crowds/pudong_people.png" id="R7"]
 
 [ext_resource type="TileSet" path="res://assets/tilesets/airport_native.tres" id="AirportTiles"]
 
@@ -778,10 +779,10 @@ metadata/lane = Vector2(237, 313)
 [node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_documents_0"]
 texture_filter = 1
 position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("CrowdPreviewSheet")
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 0, 128, 192)
+region_rect = Rect2(0, 2784, 64, 96)
 
 [node name="Crowd_day_documents_1" type="Node2D" parent="NPCs"]
 position = Vector2(448, 298)
@@ -793,10 +794,10 @@ metadata/lane = Vector2(237, 313)
 [node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_documents_1"]
 texture_filter = 1
 position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("CrowdPreviewSheet")
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 192, 128, 192)
+region_rect = Rect2(0, 2208, 64, 96)
 
 [node name="Discoveries" type="Node2D" parent="."]
 

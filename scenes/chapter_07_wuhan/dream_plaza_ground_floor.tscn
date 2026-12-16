@@ -1,5 +1,7 @@
 [gd_scene load_steps=44 format=3]
 
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
+
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="GreyboxBubble"]
 
 [sub_resource type="RectangleShape2D" id="Rect_0"]
@@ -912,13 +914,12 @@ metadata/dialogue_id = "wuhan.optional.dream_plaza_ground_floor.directory_attend
 metadata/dialogue_ids = PackedStringArray("wuhan.optional.dream_plaza_ground_floor.directory_attendant")
 metadata/locations = PackedStringArray("Dream Plaza - ground floor")
 
-[node name="Body" type="Polygon2D" parent="NPCs/directory_attendant"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.8510, 0.6784, 0.4667, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/directory_attendant"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/directory_attendant"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2016, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/directory_attendant"]
 offset_left = -45.0
@@ -945,13 +946,12 @@ metadata/dialogue_id = "wuhan.optional.dream_plaza_ground_floor.clothing_assista
 metadata/dialogue_ids = PackedStringArray("wuhan.optional.dream_plaza_ground_floor.clothing_assistant")
 metadata/locations = PackedStringArray("Dream Plaza - ground floor")
 
-[node name="Body" type="Polygon2D" parent="NPCs/clothing_assistant"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.8510, 0.6784, 0.4667, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/clothing_assistant"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/clothing_assistant"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2304, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/clothing_assistant"]
 offset_left = -45.0
@@ -978,13 +978,12 @@ metadata/dialogue_id = "wuhan.optional.dream_plaza_ground_floor.cashier"
 metadata/dialogue_ids = PackedStringArray("wuhan.optional.dream_plaza_ground_floor.cashier")
 metadata/locations = PackedStringArray("Dream Plaza - ground floor")
 
-[node name="Body" type="Polygon2D" parent="NPCs/cashier"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.8510, 0.6784, 0.4667, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/cashier"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/cashier"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2592, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/cashier"]
 offset_left = -45.0
@@ -1011,13 +1010,12 @@ metadata/dialogue_id = "wuhan.optional.dream_plaza_ground_floor.mall_visitor"
 metadata/dialogue_ids = PackedStringArray("wuhan.optional.dream_plaza_ground_floor.mall_visitor")
 metadata/locations = PackedStringArray("Dream Plaza - ground floor")
 
-[node name="Body" type="Polygon2D" parent="NPCs/mall_visitor"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.8510, 0.6784, 0.4667, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/mall_visitor"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/mall_visitor"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2688, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/mall_visitor"]
 offset_left = -45.0
@@ -1044,13 +1042,12 @@ metadata/dialogue_id = "wuhan.fact.dream_plaza_ground_floor.ambient_01"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("Wushang Dream Plaza | L1 and Wuluo Road forecourt")
 
-[node name="Body" type="Polygon2D" parent="NPCs/ambient_01"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.6275, 0.4784, 0.6902, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/ambient_01"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/ambient_01"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2496, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/ambient_01"]
 offset_left = -45.0
@@ -1073,13 +1070,12 @@ metadata/dialogue_id = "wuhan.fact.dream_plaza_ground_floor.ambient_02"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("Wushang Dream Plaza | L1 and Wuluo Road forecourt")
 
-[node name="Body" type="Polygon2D" parent="NPCs/ambient_02"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.7451, 0.5725, 0.4863, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/ambient_02"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/ambient_02"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2304, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/ambient_02"]
 offset_left = -45.0
@@ -1102,13 +1098,12 @@ metadata/dialogue_id = "wuhan.fact.dream_plaza_ground_floor.ambient_03"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("Wushang Dream Plaza | L1 and Wuluo Road forecourt")
 
-[node name="Body" type="Polygon2D" parent="NPCs/ambient_03"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.7725, 0.6706, 0.4471, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/ambient_03"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/ambient_03"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2880, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/ambient_03"]
 offset_left = -45.0
@@ -1131,13 +1126,12 @@ metadata/dialogue_id = "wuhan.fact.dream_plaza_ground_floor.ambient_04"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("Wushang Dream Plaza | L1 and Wuluo Road forecourt")
 
-[node name="Body" type="Polygon2D" parent="NPCs/ambient_04"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.4431, 0.6078, 0.6980, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/ambient_04"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/ambient_04"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2400, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/ambient_04"]
 offset_left = -45.0

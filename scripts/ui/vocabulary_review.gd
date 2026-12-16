@@ -141,7 +141,7 @@ func _grade(chosen: String, hinted := false) -> void:
 	var place: String = game.art.room if game.art.room=="S09-night-street" else game.current.source
 	if not (hinted and correct):
 		game.book.grade(game.answer,correct,place,not game.review_active and not game.book_only,game.learning_prompt_id)
-	if correct and not hinted and game.book.records[game.answer].erase("missed_sentence"):
+	if correct and not hinted and game.book.records.has(game.answer) and game.book.records[game.answer].erase("missed_sentence"):
 		game.book.save()
 	if game.book.route.particles.has(game.answer):
 		var lesson: Dictionary = game.book.route.particles[game.answer]

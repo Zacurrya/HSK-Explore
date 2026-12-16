@@ -1,5 +1,7 @@
 [gd_scene format=4 uid="uid://bo6ys4li6x4u0"]
 
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
+
 [ext_resource type="TileSet" path="res://assets/tilesets/pearl_tower_floor.tres" id="1_j8xk0"]
 [ext_resource type="Texture2D" uid="uid://bfl7haoyxmole" path="res://assets/art/backgrounds/shanghai_riverside_panorama.png" id="2_h245f"]
 [ext_resource type="Texture2D" uid="uid://dwt4fmo6vbirk" path="res://assets/art/props/glass_rail.png" id="3_5isc4"]
@@ -7,7 +9,6 @@
 [ext_resource type="Texture2D" uid="uid://bmcdf6b5wytqn" path="res://assets/art/props/airport_native.png" id="5_7ovq0"]
 [ext_resource type="Texture2D" uid="uid://b6hji55eh518s" path="res://assets/art/props/hotel_and_shop.png" id="6_satgw"]
 [ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="7_wwe1s"]
-[ext_resource type="Texture2D" uid="uid://xtoob0one3u0" path="res://assets/art/characters/crowds/pudong_people.png" id="8_1iu2f"]
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="9_sgg32"]
 [ext_resource type="Script" uid="uid://fjs6mv7edvl5" path="res://scripts/journey/interaction_bubble.gd" id="10_1cig4"]
 
@@ -433,10 +434,10 @@ metadata/dialogue_id = "shanghai.fact.tower_view"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/DeckGuide" unique_id=1296916967]
 position = Vector2(0, -30)
-scale = Vector2(0.3125, 0.3125)
-texture = ExtResource("8_1iu2f")
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(128, 576, 128, 192)
+region_rect = Rect2(64, 1632, 64, 96)
 
 [node name="InteractionBubble" type="Node2D" parent="NPCs/DeckGuide" unique_id=1018066660 instance=ExtResource("9_sgg32")]
 z_index = 30
@@ -451,10 +452,10 @@ position = Vector2(600, 252)
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/WindowVisitor" unique_id=1095708063]
 position = Vector2(0, -30)
-scale = Vector2(0.3125, 0.3125)
-texture = ExtResource("8_1iu2f")
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 192, 128, 192)
+region_rect = Rect2(0, 2592, 64, 96)
 
 [node name="GlassVisitor" type="Node2D" parent="NPCs" unique_id=176021285]
 position = Vector2(796, 318)
@@ -462,10 +463,10 @@ metadata/dialogue_id = "shanghai.fact.tower_glass"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/GlassVisitor" unique_id=1253071443]
 position = Vector2(0, -30)
-scale = Vector2(0.3125, 0.3125)
-texture = ExtResource("8_1iu2f")
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(256, 0, 128, 192)
+region_rect = Rect2(128, 2592, 64, 96)
 
 [node name="InteractionBubble" type="Node2D" parent="NPCs/GlassVisitor" unique_id=49008282 instance=ExtResource("9_sgg32")]
 z_index = 30
@@ -480,20 +481,20 @@ position = Vector2(280, 294)
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/PhotoVisitor" unique_id=334701529]
 position = Vector2(0, -30)
-scale = Vector2(0.3125, 0.3125)
-texture = ExtResource("8_1iu2f")
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(128, 384, 128, 192)
+region_rect = Rect2(64, 1920, 64, 96)
 
 [node name="RestingVisitor" type="Node2D" parent="NPCs" unique_id=527427270]
 position = Vector2(224, 485)
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/RestingVisitor" unique_id=1467645299]
 position = Vector2(0, -30)
-scale = Vector2(0.3125, 0.3125)
-texture = ExtResource("8_1iu2f")
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 576, 128, 192)
+region_rect = Rect2(0, 1632, 64, 96)
 
 [node name="Collisions" type="Node2D" parent="." unique_id=416245508]
 

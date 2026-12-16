@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://p4q242ib54vh"]
 
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
+
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="InteractionBubble"]
 [ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
 [ext_resource type="Texture2D" uid="uid://dmkecyqe4jye7" path="res://assets/art/props/pingjiang.png" id="R2"]
@@ -5310,10 +5312,10 @@ metadata/dialogue_id = "suzhou.fact.pingjiang_layout"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/Resident"]
 position = Vector2(0, -30)
-scale = Vector2(0.3125, 0.3125)
-texture = ExtResource("R4")
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 576, 128, 192)
+region_rect = Rect2(0, 1632, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/Resident" instance=ExtResource("InteractionBubble")]
 position = Vector2(0, -62)
@@ -5328,10 +5330,10 @@ metadata/dialogue_id = "suzhou.fact.canal_heritage"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/BoatEnthusiast"]
 position = Vector2(0, -30)
-scale = Vector2(0.3125, 0.3125)
-texture = ExtResource("R4")
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 768, 128, 192)
+region_rect = Rect2(0, 2208, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/BoatEnthusiast" instance=ExtResource("InteractionBubble")]
 position = Vector2(0, -62)
@@ -5346,10 +5348,10 @@ metadata/dialogue_id = "suzhou.fact.old_city"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/TourGuide"]
 position = Vector2(0, -30)
-scale = Vector2(0.3125, 0.3125)
-texture = ExtResource("R4")
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 384, 128, 192)
+region_rect = Rect2(0, 2400, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/TourGuide" instance=ExtResource("InteractionBubble")]
 position = Vector2(0, -62)

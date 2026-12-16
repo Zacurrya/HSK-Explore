@@ -1,11 +1,12 @@
 [gd_scene format=3 uid="uid://dxc8fdevrtopf"]
+[ext_resource type="Texture2D" uid="uid://xtoob0one3u0" path="res://assets/art/characters/crowds/pudong_people.png" id="R5"]
 
-[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/pudong_people.png" id="CrowdPreviewSheet"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
+
 [ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
 [ext_resource type="TileSet" path="res://assets/tilesets/airport_native.tres" id="R2"]
 [ext_resource type="Texture2D" uid="uid://bmcdf6b5wytqn" path="res://assets/art/props/airport_native.png" id="R3"]
 [ext_resource type="Texture2D" uid="uid://dasojfgv48lnv" path="res://assets/art/vehicles/maglev_platform.png" id="R4"]
-[ext_resource type="Texture2D" uid="uid://xtoob0one3u0" path="res://assets/art/characters/crowds/pudong_people.png" id="R5"]
 
 [sub_resource type="AtlasTexture" id="Atlas1"]
 atlas = ExtResource("R3")
@@ -681,10 +682,10 @@ metadata/lane = Vector2(210, 313)
 [node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_maglev_platform_0"]
 texture_filter = 1
 position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("CrowdPreviewSheet")
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 384, 128, 192)
+region_rect = Rect2(0, 2976, 64, 96)
 
 [node name="Crowd_maglev_platform_1" type="Node2D" parent="NPCs"]
 position = Vector2(705, 299)
@@ -696,7 +697,7 @@ metadata/lane = Vector2(210, 313)
 [node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_maglev_platform_1"]
 texture_filter = 1
 position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("CrowdPreviewSheet")
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 384, 128, 192)
+region_rect = Rect2(0, 2400, 64, 96)

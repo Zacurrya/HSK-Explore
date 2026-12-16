@@ -1,5 +1,7 @@
 [gd_scene load_steps=36 format=3]
 
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
+
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="GreyboxBubble"]
 
 [sub_resource type="RectangleShape2D" id="Rect_0"]
@@ -616,13 +618,12 @@ metadata/dialogue_id = "jingdezhen.fact.jingdezhen_station.station_staff"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("Arrival")
 
-[node name="Body" type="Polygon2D" parent="NPCs/station_staff"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.9020, 0.7451, 0.5176, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/station_staff"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/station_staff"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 1632, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/station_staff"]
 offset_left = -45.0
@@ -677,13 +678,12 @@ metadata/dialogue_id = "jingdezhen.fact.jingdezhen_station.ambient_01"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("Jingdezhen rail arrival")
 
-[node name="Body" type="Polygon2D" parent="NPCs/ambient_01"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.5490, 0.6667, 0.5176, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/ambient_01"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/ambient_01"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 1632, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/ambient_01"]
 offset_left = -45.0
@@ -706,13 +706,12 @@ metadata/dialogue_id = "jingdezhen.fact.jingdezhen_station.ambient_02"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("Jingdezhen rail arrival")
 
-[node name="Body" type="Polygon2D" parent="NPCs/ambient_02"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.4706, 0.5843, 0.7412, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/ambient_02"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/ambient_02"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 1632, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/ambient_02"]
 offset_left = -45.0
@@ -735,13 +734,12 @@ metadata/dialogue_id = "jingdezhen.fact.jingdezhen_station.ambient_03"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("Jingdezhen rail arrival")
 
-[node name="Body" type="Polygon2D" parent="NPCs/ambient_03"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.6471, 0.6275, 0.7412, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/ambient_03"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/ambient_03"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 1632, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/ambient_03"]
 offset_left = -45.0

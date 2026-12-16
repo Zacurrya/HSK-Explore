@@ -1,5 +1,7 @@
 [gd_scene load_steps=46 format=3]
 
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
+
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="GreyboxBubble"]
 
 [sub_resource type="RectangleShape2D" id="Rect_0"]
@@ -786,13 +788,12 @@ metadata/dialogue_id = "hangzhou.story.host_grandma.05"
 metadata/dialogue_ids = PackedStringArray("hangzhou.story.host_grandma.05", "hangzhou.story.host_grandma.06", "hangzhou.story.host_grandma.13", "hangzhou.story.host_grandma.15")
 metadata/locations = PackedStringArray("Guesthouse desk", "Guesthouse key handover", "Evening meal board", "Family photo table")
 
-[node name="Body" type="Polygon2D" parent="NPCs/host_grandma"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.8392, 0.6392, 0.4235, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/host_grandma"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/host_grandma"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2208, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/host_grandma"]
 offset_left = -45.0
@@ -819,13 +820,12 @@ metadata/dialogue_id = "hangzhou.story.returning_guest.07"
 metadata/dialogue_ids = PackedStringArray("hangzhou.story.returning_guest.07", "hangzhou.story.returning_guest.09")
 metadata/locations = PackedStringArray("Guesthouse calendar", "Guesthouse photo wall")
 
-[node name="Body" type="Polygon2D" parent="NPCs/returning_guest"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.8392, 0.6392, 0.4235, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/returning_guest"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/returning_guest"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2496, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/returning_guest"]
 offset_left = -45.0
@@ -852,13 +852,12 @@ metadata/dialogue_id = "hangzhou.story.calendar_keeper.08"
 metadata/dialogue_ids = PackedStringArray("hangzhou.story.calendar_keeper.08")
 metadata/locations = PackedStringArray("Guesthouse calendar")
 
-[node name="Body" type="Polygon2D" parent="NPCs/calendar_keeper"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.8392, 0.6392, 0.4235, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/calendar_keeper"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/calendar_keeper"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2688, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/calendar_keeper"]
 offset_left = -45.0
@@ -885,13 +884,12 @@ metadata/dialogue_id = "hangzhou.story.host_grandpa.10"
 metadata/dialogue_ids = PackedStringArray("hangzhou.story.host_grandpa.10")
 metadata/locations = PackedStringArray("Breakfast corridor")
 
-[node name="Body" type="Polygon2D" parent="NPCs/host_grandpa"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.8392, 0.6392, 0.4235, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/host_grandpa"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/host_grandpa"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2976, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/host_grandpa"]
 offset_left = -45.0
@@ -918,13 +916,12 @@ metadata/dialogue_id = "hangzhou.story.breakfast_cook.11"
 metadata/dialogue_ids = PackedStringArray("hangzhou.story.breakfast_cook.11", "hangzhou.story.breakfast_cook.12")
 metadata/locations = PackedStringArray("Kitchen", "Kitchen table")
 
-[node name="Body" type="Polygon2D" parent="NPCs/breakfast_cook"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.8392, 0.6392, 0.4235, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/breakfast_cook"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/breakfast_cook"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 864, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/breakfast_cook"]
 offset_left = -45.0
@@ -951,13 +948,12 @@ metadata/dialogue_id = "hangzhou.story.tired_guest.14"
 metadata/dialogue_ids = PackedStringArray("hangzhou.story.tired_guest.14")
 metadata/locations = PackedStringArray("Guesthouse courtyard")
 
-[node name="Body" type="Polygon2D" parent="NPCs/tired_guest"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.8392, 0.6392, 0.4235, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/tired_guest"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/tired_guest"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2976, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/tired_guest"]
 offset_left = -45.0
@@ -984,13 +980,12 @@ metadata/dialogue_id = "hangzhou.story.host_daughter.16"
 metadata/dialogue_ids = PackedStringArray("hangzhou.story.host_daughter.16")
 metadata/locations = PackedStringArray("Family photo table")
 
-[node name="Body" type="Polygon2D" parent="NPCs/host_daughter"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.8392, 0.6392, 0.4235, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/host_daughter"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/host_daughter"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2880, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/host_daughter"]
 offset_left = -45.0
@@ -1017,13 +1012,12 @@ metadata/dialogue_id = "hangzhou.story.host_son.17"
 metadata/dialogue_ids = PackedStringArray("hangzhou.story.host_son.17")
 metadata/locations = PackedStringArray("Courtyard")
 
-[node name="Body" type="Polygon2D" parent="NPCs/host_son"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.8392, 0.6392, 0.4235, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/host_son"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/host_son"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2400, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/host_son"]
 offset_left = -45.0
@@ -1050,13 +1044,12 @@ metadata/dialogue_id = "hangzhou.story.neighbour_parent.18"
 metadata/dialogue_ids = PackedStringArray("hangzhou.story.neighbour_parent.18")
 metadata/locations = PackedStringArray("Courtyard")
 
-[node name="Body" type="Polygon2D" parent="NPCs/neighbour_parent"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.8392, 0.6392, 0.4235, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/neighbour_parent"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/neighbour_parent"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2784, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/neighbour_parent"]
 offset_left = -45.0
@@ -1083,13 +1076,12 @@ metadata/dialogue_id = "hangzhou.story.photo_guest.19"
 metadata/dialogue_ids = PackedStringArray("hangzhou.story.photo_guest.19")
 metadata/locations = PackedStringArray("Courtyard")
 
-[node name="Body" type="Polygon2D" parent="NPCs/photo_guest"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.8392, 0.6392, 0.4235, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/photo_guest"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/photo_guest"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2112, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/photo_guest"]
 offset_left = -45.0
@@ -1156,13 +1148,12 @@ metadata/dialogue_id = "hangzhou.fact.hangzhou_guesthouse.ambient_01"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("Guesthouse and courtyard")
 
-[node name="Body" type="Polygon2D" parent="NPCs/ambient_01"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.6471, 0.6275, 0.7412, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/ambient_01"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/ambient_01"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2784, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/ambient_01"]
 offset_left = -45.0
@@ -1185,13 +1176,12 @@ metadata/dialogue_id = "hangzhou.fact.hangzhou_guesthouse.ambient_02"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("Guesthouse and courtyard")
 
-[node name="Body" type="Polygon2D" parent="NPCs/ambient_02"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.6275, 0.4784, 0.6902, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/ambient_02"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/ambient_02"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2208, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/ambient_02"]
 offset_left = -45.0

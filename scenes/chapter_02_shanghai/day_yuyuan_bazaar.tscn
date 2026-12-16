@@ -1,10 +1,11 @@
 [gd_scene load_steps=12 format=3]
 
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
+
 [ext_resource type="Texture2D" path="res://assets/art/backgrounds/jiangnan.png" id="E1"]
 [ext_resource type="TileSet" path="res://assets/tilesets/shanghai_waterfront_cells.tres" id="E2"]
 [ext_resource type="Texture2D" path="res://assets/art/props/suzhou_old_town.png" id="E3"]
 [ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="E4"]
-[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/pudong_people.png" id="E5"]
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="E6"]
 
 [sub_resource type="AtlasTexture" id="S1"]
@@ -184,10 +185,10 @@ metadata/dialogue_id = "shanghai.story.bazaar_find"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/BAZAAR_FIND"]
 position = Vector2(0, -30)
-scale = Vector2(0.3125, 0.3125)
-texture = ExtResource("E5")
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 384, 128, 192)
+region_rect = Rect2(0, 1920, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/BAZAAR_FIND" instance=ExtResource("E6")]
 position = Vector2(0, -62)
@@ -201,10 +202,10 @@ metadata/dialogue_id = "shanghai.story.bazaar_bridge"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/BAZAAR_BRIDGE"]
 position = Vector2(0, -30)
-scale = Vector2(0.3125, 0.3125)
-texture = ExtResource("E5")
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 0, 128, 192)
+region_rect = Rect2(0, 1920, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/BAZAAR_BRIDGE" instance=ExtResource("E6")]
 position = Vector2(0, -62)
@@ -224,10 +225,10 @@ metadata/dialogue_id = "shanghai.fact.bazaar"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/TeaDrinker"]
 position = Vector2(0, -30)
-scale = Vector2(0.3125, 0.3125)
-texture = ExtResource("E5")
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 384, 128, 192)
+region_rect = Rect2(0, 2784, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/TeaDrinker" instance=ExtResource("E6")]
 position = Vector2(0, -62)

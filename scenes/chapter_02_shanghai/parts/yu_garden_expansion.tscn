@@ -1,8 +1,9 @@
 [gd_scene format=4 uid="uid://cl71e5nsm81th"]
 
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
+
 [ext_resource type="Script" uid="uid://fjs6mv7edvl5" path="res://scripts/journey/interaction_bubble.gd" id="4_lmjv2"]
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="Bubble"]
-[ext_resource type="Texture2D" uid="uid://xtoob0one3u0" path="res://assets/art/characters/crowds/pudong_people.png" id="People"]
 [ext_resource type="TileSet" uid="uid://dytjbtmf8nnvc" path="res://assets/tilesets/yu_garden.tres" id="Tiles"]
 
 [sub_resource type="RectangleShape2D" id="GardenShape0"]
@@ -203,10 +204,10 @@ metadata/dialogue_id = "shanghai.story.garden_rockery"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/GARDEN_ROCKERY" unique_id=613407191]
 position = Vector2(0, -30)
-scale = Vector2(0.3125, 0.3125)
-texture = ExtResource("People")
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(256, 576, 128, 192)
+region_rect = Rect2(128, 2496, 64, 96)
 
 [node name="InteractionBubble" type="Node2D" parent="NPCs/GARDEN_ROCKERY" unique_id=237469672 instance=ExtResource("Bubble")]
 z_index = 30
@@ -223,10 +224,10 @@ metadata/dialogue_id = "shanghai.story.garden_jade"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/GARDEN_JADE" unique_id=212965846]
 position = Vector2(0, -30)
-scale = Vector2(0.3125, 0.3125)
-texture = ExtResource("People")
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 192, 128, 192)
+region_rect = Rect2(0, 2784, 64, 96)
 
 [node name="InteractionBubble" type="Node2D" parent="NPCs/GARDEN_JADE" unique_id=142358835 instance=ExtResource("Bubble")]
 z_index = 30
@@ -243,10 +244,10 @@ metadata/dialogue_id = "shanghai.story.garden_pavilion"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/GARDEN_PAVILION" unique_id=152900077]
 position = Vector2(0, -30)
-scale = Vector2(0.3125, 0.3125)
-texture = ExtResource("People")
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 384, 128, 192)
+region_rect = Rect2(0, 2400, 64, 96)
 
 [node name="InteractionBubble" type="Node2D" parent="NPCs/GARDEN_PAVILION" unique_id=178115705 instance=ExtResource("Bubble")]
 z_index = 30
@@ -263,10 +264,10 @@ metadata/dialogue_id = "shanghai.fact.garden_origin"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/RetiredTeacher" unique_id=2108200538]
 position = Vector2(0, -30)
-scale = Vector2(0.3125, 0.3125)
-texture = ExtResource("People")
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(256, 576, 128, 192)
+region_rect = Rect2(128, 2304, 64, 96)
 
 [node name="InteractionBubble" type="Node2D" parent="NPCs/RetiredTeacher" unique_id=680394246 instance=ExtResource("Bubble")]
 z_index = 30
@@ -282,10 +283,10 @@ metadata/dialogue_id = "shanghai.fact.rockery"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/RockeryGardener" unique_id=1716897442]
 position = Vector2(0, -30)
-scale = Vector2(0.3125, 0.3125)
-texture = ExtResource("People")
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(384, 384, 128, 192)
+region_rect = Rect2(192, 1344, 64, 96)
 
 [node name="InteractionBubble" type="Node2D" parent="NPCs/RockeryGardener" unique_id=333446503 instance=ExtResource("Bubble")]
 z_index = 30
@@ -301,10 +302,10 @@ metadata/dialogue_id = "shanghai.fact.corridors"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/ArchitectureStudent" unique_id=195527601]
 position = Vector2(0, -30)
-scale = Vector2(0.3125, 0.3125)
-texture = ExtResource("People")
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(128, 0, 128, 192)
+region_rect = Rect2(64, 2784, 64, 96)
 
 [node name="InteractionBubble" type="Node2D" parent="NPCs/ArchitectureStudent" unique_id=1297868407 instance=ExtResource("Bubble")]
 z_index = 30
@@ -320,10 +321,10 @@ metadata/dialogue_id = "shanghai.fact.dragon_wall"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/DragonWallVisitor" unique_id=1806679065]
 position = Vector2(0, -30)
-scale = Vector2(0.3125, 0.3125)
-texture = ExtResource("People")
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 192, 128, 192)
+region_rect = Rect2(0, 2976, 64, 96)
 
 [node name="InteractionBubble" type="Node2D" parent="NPCs/DragonWallVisitor" unique_id=421143341 instance=ExtResource("Bubble")]
 z_index = 30
@@ -339,10 +340,10 @@ metadata/dialogue_id = "shanghai.fact.pond"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/PondKeeper" unique_id=507452628]
 position = Vector2(0, -30)
-scale = Vector2(0.3125, 0.3125)
-texture = ExtResource("People")
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(384, 384, 128, 192)
+region_rect = Rect2(192, 1344, 64, 96)
 
 [node name="InteractionBubble" type="Node2D" parent="NPCs/PondKeeper" unique_id=1533574466 instance=ExtResource("Bubble")]
 z_index = 30
@@ -358,10 +359,10 @@ metadata/dialogue_id = "shanghai.fact.dianchun"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/LocalHistorian" unique_id=646747135]
 position = Vector2(0, -30)
-scale = Vector2(0.3125, 0.3125)
-texture = ExtResource("People")
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(256, 576, 128, 192)
+region_rect = Rect2(128, 2016, 64, 96)
 
 [node name="InteractionBubble" type="Node2D" parent="NPCs/LocalHistorian" unique_id=1908977880 instance=ExtResource("Bubble")]
 z_index = 30
@@ -377,10 +378,10 @@ metadata/dialogue_id = "shanghai.fact.jade_rock"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/StoneEnthusiast" unique_id=1976035596]
 position = Vector2(0, -30)
-scale = Vector2(0.3125, 0.3125)
-texture = ExtResource("People")
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(128, 0, 128, 192)
+region_rect = Rect2(64, 2688, 64, 96)
 
 [node name="InteractionBubble" type="Node2D" parent="NPCs/StoneEnthusiast" unique_id=1269021487 instance=ExtResource("Bubble")]
 z_index = 30
@@ -396,10 +397,10 @@ metadata/dialogue_id = "shanghai.fact.inner_garden"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/OperaFan" unique_id=884836629]
 position = Vector2(0, -30)
-scale = Vector2(0.3125, 0.3125)
-texture = ExtResource("People")
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 384, 128, 192)
+region_rect = Rect2(0, 2304, 64, 96)
 
 [node name="InteractionBubble" type="Node2D" parent="NPCs/OperaFan" unique_id=364788899 instance=ExtResource("Bubble")]
 z_index = 30
@@ -415,10 +416,10 @@ metadata/dialogue_id = "shanghai.fact.wanhua"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/TreeLover" unique_id=325032953]
 position = Vector2(0, -30)
-scale = Vector2(0.3125, 0.3125)
-texture = ExtResource("People")
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(256, 576, 128, 192)
+region_rect = Rect2(128, 2208, 64, 96)
 
 [node name="InteractionBubble" type="Node2D" parent="NPCs/TreeLover" unique_id=673148716 instance=ExtResource("Bubble")]
 z_index = 30
@@ -434,10 +435,10 @@ metadata/dialogue_id = "shanghai.fact.borrowed_views"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/Photographer" unique_id=2112358786]
 position = Vector2(0, -30)
-scale = Vector2(0.3125, 0.3125)
-texture = ExtResource("People")
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 192, 128, 192)
+region_rect = Rect2(0, 2208, 64, 96)
 
 [node name="InteractionBubble" type="Node2D" parent="NPCs/Photographer" unique_id=698314343 instance=ExtResource("Bubble")]
 z_index = 30

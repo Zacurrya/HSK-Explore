@@ -1,10 +1,11 @@
 [gd_scene format=4 uid="uid://b8hrdsxjfnror"]
 
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
+
 [ext_resource type="Texture2D" uid="uid://bxqko6nqkm17w" path="res://assets/art/backgrounds/jiangnan.png" id="E1"]
 [ext_resource type="TileSet" uid="uid://tigv7wtkn3dh" path="res://assets/tilesets/shanghai_waterfront_cells.tres" id="E2"]
 [ext_resource type="Texture2D" uid="uid://gb48ntsw7msv" path="res://assets/art/backgrounds/shanghai_city.png" id="E3"]
 [ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="E4"]
-[ext_resource type="Texture2D" uid="uid://xtoob0one3u0" path="res://assets/art/characters/crowds/pudong_people.png" id="E5"]
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="E6"]
 
 [sub_resource type="AtlasTexture" id="S1"]
@@ -115,10 +116,10 @@ metadata/dialogue_id = "shanghai.story.lujiazui_arrival"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/LUJIAZUI_ARRIVAL" unique_id=249554390]
 position = Vector2(0, -30)
-scale = Vector2(0.3125, 0.3125)
-texture = ExtResource("E5")
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 192, 128, 192)
+region_rect = Rect2(0, 2496, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/LUJIAZUI_ARRIVAL" unique_id=1034378626 instance=ExtResource("E6")]
 position = Vector2(0, -62)
@@ -133,10 +134,10 @@ metadata/dialogue_id = "shanghai.story.lujiazui_tower"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/LUJIAZUI_TOWER" unique_id=786429014]
 position = Vector2(0, -30)
-scale = Vector2(0.3125, 0.3125)
-texture = ExtResource("E5")
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 384, 128, 192)
+region_rect = Rect2(0, 2976, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/LUJIAZUI_TOWER" unique_id=1333280513 instance=ExtResource("E6")]
 position = Vector2(0, -62)
@@ -168,10 +169,10 @@ metadata/dialogue_id = "shanghai.fact.lujiazui"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/OfficeWorker"]
 position = Vector2(0, -30)
-scale = Vector2(0.3125, 0.3125)
-texture = ExtResource("E5")
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 192, 128, 192)
+region_rect = Rect2(0, 2304, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/OfficeWorker" instance=ExtResource("E6")]
 position = Vector2(0, -62)

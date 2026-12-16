@@ -1,10 +1,11 @@
 [gd_scene load_steps=45 format=3]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/pudong_people.png" id="R3"]
+
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
 
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="InteractionBubble"]
-[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/pudong_people.png" id="StoryPreviewSheet"]
 [ext_resource type="Font" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
 [ext_resource type="Texture2D" path="res://assets/art/props/river_hotel.png" id="R2"]
-[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/pudong_people.png" id="R3"]
 
 [sub_resource type="AtlasTexture" id="Atlas1"]
 atlas = ExtResource("R2")
@@ -624,10 +625,10 @@ metadata/boss_actor = true
 [node name="Sprite" type="Sprite2D" parent="NPCs/ManagerQiao"]
 texture_filter = 1
 position = Vector2(0, -31.5)
-scale = Vector2(0.328125, 0.328125)
-texture = ExtResource("StoryPreviewSheet")
+scale = Vector2(0.65625, 0.65625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 576, 128, 192)
+region_rect = Rect2(0, 1536, 64, 96)
 
 [node name="Discoveries" type="Node2D" parent="."]
 

@@ -1,5 +1,7 @@
 [gd_scene load_steps=24 format=3]
 
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
+
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="GreyboxBubble"]
 
 [sub_resource type="RectangleShape2D" id="Rect_0"]
@@ -432,13 +434,12 @@ metadata/dialogue_id = "wuhan.story.student_volunteer.01"
 metadata/dialogue_ids = PackedStringArray("wuhan.story.student_volunteer.01")
 metadata/locations = PackedStringArray("Wuhan campus district")
 
-[node name="Body" type="Polygon2D" parent="NPCs/student_volunteer"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.8510, 0.6784, 0.4667, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/student_volunteer"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/student_volunteer"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2208, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/student_volunteer"]
 offset_left = -45.0
@@ -465,13 +466,12 @@ metadata/dialogue_id = "wuhan.story.student_friend.02"
 metadata/dialogue_ids = PackedStringArray("wuhan.story.student_friend.02")
 metadata/locations = PackedStringArray("Campus gate")
 
-[node name="Body" type="Polygon2D" parent="NPCs/student_friend"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.8510, 0.6784, 0.4667, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/student_friend"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/student_friend"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2400, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/student_friend"]
 offset_left = -45.0
@@ -498,13 +498,12 @@ metadata/dialogue_id = "wuhan.story.school_event_organiser.03"
 metadata/dialogue_ids = PackedStringArray("wuhan.story.school_event_organiser.03")
 metadata/locations = PackedStringArray("Campus outreach event")
 
-[node name="Body" type="Polygon2D" parent="NPCs/school_event_organiser"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.8510, 0.6784, 0.4667, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/school_event_organiser"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/school_event_organiser"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2400, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/school_event_organiser"]
 offset_left = -45.0
@@ -531,13 +530,12 @@ metadata/dialogue_id = "wuhan.story.school_event_helper.04"
 metadata/dialogue_ids = PackedStringArray("wuhan.story.school_event_helper.04")
 metadata/locations = PackedStringArray("Campus outreach event")
 
-[node name="Body" type="Polygon2D" parent="NPCs/school_event_helper"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.8510, 0.6784, 0.4667, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/school_event_helper"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/school_event_helper"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2304, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/school_event_helper"]
 offset_left = -45.0
@@ -628,13 +626,12 @@ metadata/dialogue_id = "wuhan.fact.wuhan_campus.ambient_01"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("Campus district and outreach event")
 
-[node name="Body" type="Polygon2D" parent="NPCs/ambient_01"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.7451, 0.5725, 0.4863, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/ambient_01"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/ambient_01"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2016, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/ambient_01"]
 offset_left = -45.0
@@ -657,13 +654,12 @@ metadata/dialogue_id = "wuhan.fact.wuhan_campus.ambient_02"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("Campus district and outreach event")
 
-[node name="Body" type="Polygon2D" parent="NPCs/ambient_02"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.7725, 0.6706, 0.4471, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/ambient_02"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/ambient_02"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2976, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/ambient_02"]
 offset_left = -45.0
@@ -686,13 +682,12 @@ metadata/dialogue_id = "wuhan.fact.wuhan_campus.ambient_03"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("Campus district and outreach event")
 
-[node name="Body" type="Polygon2D" parent="NPCs/ambient_03"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.4431, 0.6078, 0.6980, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/ambient_03"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/ambient_03"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2016, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/ambient_03"]
 offset_left = -45.0
@@ -715,13 +710,12 @@ metadata/dialogue_id = "wuhan.fact.wuhan_campus.ambient_04"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("Campus district and outreach event")
 
-[node name="Body" type="Polygon2D" parent="NPCs/ambient_04"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.5490, 0.6667, 0.5176, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/ambient_04"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/ambient_04"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2496, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/ambient_04"]
 offset_left = -45.0

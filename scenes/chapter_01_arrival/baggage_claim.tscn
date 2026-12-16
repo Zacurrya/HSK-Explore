@@ -1,7 +1,8 @@
 [gd_scene format=4 uid="uid://dcimoug3ycl16"]
 
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
+
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="InteractionBubble"]
-[ext_resource type="Texture2D" uid="uid://xtoob0one3u0" path="res://assets/art/characters/crowds/pudong_people.png" id="NPCPreviewSheet"]
 [ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
 [ext_resource type="PackedScene" uid="uid://bjpnjiyjye4fy" path="res://scenes/shared/layouts/baggage_claim.tscn" id="R2"]
 
@@ -262,10 +263,10 @@ position = Vector2(413, 335)
 [node name="Sprite" type="Sprite2D" parent="NPCs/CountingTraveller" unique_id=981780914]
 texture_filter = 1
 position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("NPCPreviewSheet")
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 192, 128, 192)
+region_rect = Rect2(0, 1920, 64, 96)
 
 [node name="StoryBubble" parent="NPCs/CountingTraveller" unique_id=1255248394 instance=ExtResource("InteractionBubble")]
 position = Vector2(13, -52)

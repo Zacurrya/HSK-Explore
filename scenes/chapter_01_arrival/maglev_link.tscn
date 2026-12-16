@@ -1,6 +1,7 @@
 [gd_scene load_steps=11 format=3]
 
-[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/pudong_people.png" id="CrowdPreviewSheet"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
+
 [ext_resource type="Font" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
 [ext_resource type="TileSet" path="res://assets/tilesets/airport_native.tres" id="R2"]
 [ext_resource type="Texture2D" path="res://assets/art/backgrounds/terminal_bays.png" id="R3"]
@@ -161,10 +162,10 @@ metadata/lane = Vector2(210, 313)
 [node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_maglev_link_0"]
 texture_filter = 1
 position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("CrowdPreviewSheet")
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 192, 128, 192)
+region_rect = Rect2(0, 2880, 64, 96)
 
 [node name="Crowd_maglev_link_1" type="Node2D" parent="NPCs"]
 position = Vector2(132, 292)
@@ -176,7 +177,7 @@ metadata/lane = Vector2(210, 313)
 [node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_maglev_link_1"]
 texture_filter = 1
 position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("CrowdPreviewSheet")
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 576, 128, 192)
+region_rect = Rect2(0, 1632, 64, 96)

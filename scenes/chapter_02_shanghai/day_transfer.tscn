@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://bxfkx8w7jb08c"]
 
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
+
 [ext_resource type="Texture2D" uid="uid://b7d2tt3b2g2uc" path="res://assets/art/props/metro_reader.png" id="3_jpadt"]
 [ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
 [ext_resource type="Texture2D" uid="uid://cumedm54512k5" path="res://assets/art/props/hongqiao.png" id="R2"]
-[ext_resource type="Texture2D" uid="uid://xtoob0one3u0" path="res://assets/art/characters/crowds/pudong_people.png" id="StoryPreviewSheet"]
 
 [sub_resource type="AtlasTexture" id="Atlas1"]
 atlas = ExtResource("R2")
@@ -610,10 +611,10 @@ metadata/dialogue_id = "shanghai.story.rail"
 [node name="Sprite" type="Sprite2D" parent="NPCs/RailStaff" unique_id=406589076]
 texture_filter = 1
 position = Vector2(0, -28.5)
-scale = Vector2(0.296875, 0.296875)
-texture = ExtResource("StoryPreviewSheet")
+scale = Vector2(0.59375, 0.59375)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 576, 128, 192)
+region_rect = Rect2(0, 1632, 64, 96)
 
 [node name="Collisions" type="Node2D" parent="." unique_id=426566539]
 

@@ -1,5 +1,7 @@
 [gd_scene load_steps=46 format=3]
 
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
+
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="GreyboxBubble"]
 
 [sub_resource type="RectangleShape2D" id="Rect_0"]
@@ -786,13 +788,12 @@ metadata/dialogue_id = "huangshan.story.equipment_clerk.03"
 metadata/dialogue_ids = PackedStringArray("huangshan.story.equipment_clerk.03")
 metadata/locations = PackedStringArray("Lodge shop")
 
-[node name="Body" type="Polygon2D" parent="NPCs/equipment_clerk"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.8824, 0.6941, 0.4235, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/equipment_clerk"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/equipment_clerk"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2688, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/equipment_clerk"]
 offset_left = -45.0
@@ -819,13 +820,12 @@ metadata/dialogue_id = "huangshan.story.hiker.04"
 metadata/dialogue_ids = PackedStringArray("huangshan.story.hiker.04")
 metadata/locations = PackedStringArray("Lodge shop")
 
-[node name="Body" type="Polygon2D" parent="NPCs/hiker"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.8824, 0.6941, 0.4235, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/hiker"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/hiker"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2976, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/hiker"]
 offset_left = -45.0
@@ -852,13 +852,12 @@ metadata/dialogue_id = "huangshan.story.lodge_helper.06"
 metadata/dialogue_ids = PackedStringArray("huangshan.story.lodge_helper.06")
 metadata/locations = PackedStringArray("Lodge entrance")
 
-[node name="Body" type="Polygon2D" parent="NPCs/lodge_helper"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.8824, 0.6941, 0.4235, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/lodge_helper"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/lodge_helper"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2016, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/lodge_helper"]
 offset_left = -45.0
@@ -885,13 +884,12 @@ metadata/dialogue_id = "huangshan.story.lodge_host.08"
 metadata/dialogue_ids = PackedStringArray("huangshan.story.lodge_host.08", "huangshan.story.lodge_host.09")
 metadata/locations = PackedStringArray("Departure board", "Departure board")
 
-[node name="Body" type="Polygon2D" parent="NPCs/lodge_host"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.8824, 0.6941, 0.4235, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/lodge_host"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/lodge_host"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 1536, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/lodge_host"]
 offset_left = -45.0
@@ -918,13 +916,12 @@ metadata/dialogue_id = "huangshan.story.room_attendant.10"
 metadata/dialogue_ids = PackedStringArray("huangshan.story.room_attendant.10")
 metadata/locations = PackedStringArray("Lodge room board")
 
-[node name="Body" type="Polygon2D" parent="NPCs/room_attendant"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.8824, 0.6941, 0.4235, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/room_attendant"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/room_attendant"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 1440, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/room_attendant"]
 offset_left = -45.0
@@ -951,13 +948,12 @@ metadata/dialogue_id = "huangshan.story.lodge_cook.19"
 metadata/dialogue_ids = PackedStringArray("huangshan.story.lodge_cook.19")
 metadata/locations = PackedStringArray("Lodge kitchen")
 
-[node name="Body" type="Polygon2D" parent="NPCs/lodge_cook"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.8824, 0.6941, 0.4235, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/lodge_cook"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/lodge_cook"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 864, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/lodge_cook"]
 offset_left = -45.0
@@ -1024,13 +1020,12 @@ metadata/dialogue_id = "huangshan.fact.huangshan_lodge.ambient_01"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("Lodge and equipment shop")
 
-[node name="Body" type="Polygon2D" parent="NPCs/ambient_01"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.4431, 0.6078, 0.6980, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/ambient_01"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/ambient_01"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2112, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/ambient_01"]
 offset_left = -45.0
@@ -1053,13 +1048,12 @@ metadata/dialogue_id = "huangshan.fact.huangshan_lodge.ambient_02"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("Lodge and equipment shop")
 
-[node name="Body" type="Polygon2D" parent="NPCs/ambient_02"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.5490, 0.6667, 0.5176, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/ambient_02"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/ambient_02"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2688, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/ambient_02"]
 offset_left = -45.0
@@ -1082,13 +1076,12 @@ metadata/dialogue_id = "huangshan.fact.huangshan_lodge.ambient_03"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("Lodge and equipment shop")
 
-[node name="Body" type="Polygon2D" parent="NPCs/ambient_03"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.4706, 0.5843, 0.7412, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/ambient_03"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/ambient_03"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2112, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/ambient_03"]
 offset_left = -45.0

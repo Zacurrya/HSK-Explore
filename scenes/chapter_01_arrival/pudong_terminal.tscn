@@ -1,10 +1,8 @@
 [gd_scene format=3 uid="uid://buwoq510scrr6"]
 
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
+
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="InteractionBubble"]
-[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/pudong_people.png" id="DialoguePeople"]
-[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/pudong_people.png" id="StoryPreviewSheet"]
-[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/pudong_people.png" id="CrowdPreviewSheet"]
-[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/pudong_people.png" id="NPCPreviewSheet"]
 [ext_resource type="PackedScene" path="res://scenes/chapter_01_arrival/parts/pudong_gate.tscn" id="R2"]
 [ext_resource type="PackedScene" path="res://scenes/chapter_01_arrival/parts/pudong_corridor.tscn" id="R3"]
 [ext_resource type="PackedScene" path="res://scenes/chapter_01_arrival/parts/pudong_rest_area.tscn" id="R4"]
@@ -113,10 +111,10 @@ metadata/lane = Vector2(237, 313)
 [node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_S02_0"]
 texture_filter = 1
 position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("CrowdPreviewSheet")
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 0, 128, 192)
+region_rect = Rect2(0, 2304, 64, 96)
 
 [node name="Crowd_S02_1" type="Node2D" parent="NPCs"]
 position = Vector2(448, 298)
@@ -128,10 +126,10 @@ metadata/lane = Vector2(237, 313)
 [node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_S02_1"]
 texture_filter = 1
 position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("CrowdPreviewSheet")
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 192, 128, 192)
+region_rect = Rect2(0, 2112, 64, 96)
 
 [node name="Crowd_terminal_2" type="Node2D" parent="NPCs"]
 position = Vector2(694, 227)
@@ -143,10 +141,10 @@ metadata/lane = Vector2(214, 264)
 [node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_terminal_2"]
 texture_filter = 1
 position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("CrowdPreviewSheet")
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 0, 128, 192)
+region_rect = Rect2(0, 2304, 64, 96)
 
 [node name="Crowd_terminal_3" type="Node2D" parent="NPCs"]
 position = Vector2(822, 301)
@@ -158,10 +156,10 @@ metadata/lane = Vector2(283, 313)
 [node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_terminal_3"]
 texture_filter = 1
 position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("CrowdPreviewSheet")
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 192, 128, 192)
+region_rect = Rect2(0, 2880, 64, 96)
 
 [node name="Crowd_terminal_4" type="Node2D" parent="NPCs"]
 position = Vector2(950, 255)
@@ -173,10 +171,10 @@ metadata/lane = Vector2(214, 264)
 [node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_terminal_4"]
 texture_filter = 1
 position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("CrowdPreviewSheet")
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 384, 128, 192)
+region_rect = Rect2(0, 2400, 64, 96)
 
 [node name="Crowd_terminal_5" type="Node2D" parent="NPCs"]
 position = Vector2(1078, 235)
@@ -188,10 +186,10 @@ metadata/lane = Vector2(214, 264)
 [node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_terminal_5"]
 texture_filter = 1
 position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("CrowdPreviewSheet")
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 576, 128, 192)
+region_rect = Rect2(0, 1632, 64, 96)
 
 [node name="Crowd_terminal_6" type="Node2D" parent="NPCs"]
 position = Vector2(1206, 227)
@@ -203,10 +201,10 @@ metadata/lane = Vector2(214, 264)
 [node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_terminal_6"]
 texture_filter = 1
 position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("CrowdPreviewSheet")
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 0, 128, 192)
+region_rect = Rect2(0, 2016, 64, 96)
 
 [node name="Crowd_terminal_7" type="Node2D" parent="NPCs"]
 position = Vector2(1334, 301)
@@ -218,10 +216,10 @@ metadata/lane = Vector2(283, 313)
 [node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_terminal_7"]
 texture_filter = 1
 position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("CrowdPreviewSheet")
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 192, 128, 192)
+region_rect = Rect2(0, 2592, 64, 96)
 
 [node name="Crowd_terminal_8" type="Node2D" parent="NPCs"]
 position = Vector2(1462, 255)
@@ -233,10 +231,10 @@ metadata/lane = Vector2(214, 264)
 [node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_terminal_8"]
 texture_filter = 1
 position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("CrowdPreviewSheet")
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 384, 128, 192)
+region_rect = Rect2(0, 2112, 64, 96)
 
 [node name="Crowd_terminal_9" type="Node2D" parent="NPCs"]
 position = Vector2(1590, 235)
@@ -248,10 +246,10 @@ metadata/lane = Vector2(214, 264)
 [node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_terminal_9"]
 texture_filter = 1
 position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("CrowdPreviewSheet")
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 576, 128, 192)
+region_rect = Rect2(0, 1632, 64, 96)
 
 [node name="OfficerXu" type="Node2D" parent="NPCs"]
 position = Vector2(4432, 204)
@@ -260,10 +258,10 @@ metadata/boss_actor = true
 [node name="Sprite" type="Sprite2D" parent="NPCs/OfficerXu"]
 texture_filter = 1
 position = Vector2(0, -31.5)
-scale = Vector2(0.328125, 0.328125)
-texture = ExtResource("StoryPreviewSheet")
+scale = Vector2(0.65625, 0.65625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 576, 128, 192)
+region_rect = Rect2(0, 1632, 64, 96)
 
 [node name="ArrivalAttendant" type="Node2D" parent="NPCs"]
 position = Vector2(476, 173)
@@ -272,18 +270,18 @@ metadata/animated_attendant = true
 [node name="Sprite" type="Sprite2D" parent="NPCs/ArrivalAttendant"]
 texture_filter = 1
 position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("StoryPreviewSheet")
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(128, 576, 128, 192)
+region_rect = Rect2(64, 1632, 64, 96)
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/Actor_arrival_encounter_9"]
 texture_filter = 1
 position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("DialoguePeople")
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 0, 128, 192)
+region_rect = Rect2(0, 2976, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/Actor_arrival_encounter_9" instance=ExtResource("InteractionBubble")]
 position = Vector2(0, -58)
@@ -293,10 +291,10 @@ dialogue_id = "arrival.encounter.9"
 [node name="Sprite" type="Sprite2D" parent="NPCs/Actor_arrival_encounter_10"]
 texture_filter = 1
 position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("DialoguePeople")
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 576, 128, 192)
+region_rect = Rect2(0, 1632, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/Actor_arrival_encounter_10" instance=ExtResource("InteractionBubble")]
 position = Vector2(0, -58)
@@ -306,10 +304,10 @@ dialogue_id = "arrival.encounter.10"
 [node name="Sprite" type="Sprite2D" parent="NPCs/Actor_arrival_encounter_11"]
 texture_filter = 1
 position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("DialoguePeople")
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 192, 128, 192)
+region_rect = Rect2(0, 2784, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/Actor_arrival_encounter_11" instance=ExtResource("InteractionBubble")]
 position = Vector2(0, -58)
@@ -319,10 +317,10 @@ dialogue_id = "arrival.encounter.11"
 [node name="Sprite" type="Sprite2D" parent="NPCs/Actor_arrival_encounter_12"]
 texture_filter = 1
 position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("DialoguePeople")
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 384, 128, 192)
+region_rect = Rect2(0, 2976, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/Actor_arrival_encounter_12" instance=ExtResource("InteractionBubble")]
 position = Vector2(0, -58)
@@ -332,10 +330,10 @@ dialogue_id = "arrival.encounter.12"
 [node name="Sprite" type="Sprite2D" parent="NPCs/Actor_arrival_encounter_14"]
 texture_filter = 1
 position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("DialoguePeople")
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 576, 128, 192)
+region_rect = Rect2(0, 1632, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/Actor_arrival_encounter_14" instance=ExtResource("InteractionBubble")]
 position = Vector2(0, -58)

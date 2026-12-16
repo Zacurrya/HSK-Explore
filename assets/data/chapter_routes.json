@@ -3372,12 +3372,23 @@
         "ferry_board"
       ]
     ],
+    "next": "ferry_cabin"
+  },
+  "ferry_cabin": {
+    "area": "day_ferry_cabin",
+    "room": "DONGJIN • PASSENGER CABIN",
+    "objective": "Take the stairs to the observation deck",
+    "target": [528, 230],
+    "spawn": [60, 270],
+    "arrivals": {"ferry_cross": [477, 260]},
+    "beats": [],
     "next": "ferry_cross"
   },
   "ferry_cross": {
     "area": "day_huangpu_ferry",
     "room": "HUANGPU • DONGJIN FERRY",
-    "objective": "Walk to the other side of the ferry deck",
+    "objective": "Meet the crew on the observation deck",
+    "exits": [{"to":"ferry_cabin","x":80,"y":226}],
     "target": [
       535,
       265
@@ -3422,6 +3433,7 @@
         ],
         "坐"
       ],
+      ["river_crossing"],
       [
         "thought",
         "The historic buildings drift away behind us. Pudong is getting closer."

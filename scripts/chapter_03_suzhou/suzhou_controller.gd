@@ -67,7 +67,7 @@ func _board() -> void:
 	game.art.hide()
 	game.ui.z_index = 4
 	game.current.source = "J-canal"
-	view = preload("res://scripts/chapter_03_suzhou/canal_challenge.gd").new()
+	view = preload("res://scenes/chapter_03_suzhou/canal_ride.tscn").instantiate()
 	game.add_child(view)
 	view.start(self)
 

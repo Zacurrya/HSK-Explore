@@ -1,8 +1,9 @@
 [gd_scene format=4]
 
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
+
 [ext_resource type="Texture2D" path="res://assets/art/props/hongqiao_dining.png" id="1_48ho1"]
 [ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="2_lsob5"]
-[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/pudong_people.png" id="3_teky6"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_it4tk"]
 texture = ExtResource("1_48ho1")
@@ -54,11 +55,11 @@ vertical_alignment = 1
 
 [node name="Barista" type="Sprite2D" parent="Environment/Bar" unique_id=1620102690]
 position = Vector2(-20, 103)
-scale = Vector2(0.3125, 0.3125)
-texture = ExtResource("3_teky6")
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
 centered = false
 region_enabled = true
-region_rect = Rect2(0, 192, 128, 192)
+region_rect = Rect2(0, 672, 64, 96)
 region_filter_clip_enabled = true
 
 [node name="Service" type="Sprite2D" parent="Environment/Bar" unique_id=727951465]

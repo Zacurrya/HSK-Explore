@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/backgrounds/dongjin_pudong.png" id="E1"]
+[ext_resource type="Script" path="res://scripts/chapter_02_shanghai/river_crossing.gd" id="Script"]
+[ext_resource type="Texture2D" path="res://assets/art/cinematics/shanghai/dongjin.png" id="Boat"]
+
+[node name="Crossing" type="Node2D"]
+texture_filter = 1
+script = ExtResource("Script")
+
+[node name="Environment" type="Node2D" parent="."]
+
+[node name="Skyline" type="Sprite2D" parent="Environment"]
+texture = ExtResource("E1")
+centered = false
+scale = Vector2(0.405863, 0.405863)
+
+[node name="PanEnd" type="Marker2D" parent="Environment"]
+position = Vector2(-80, 0)
+
+[node name="Ferry" type="Sprite2D" parent="."]
+position = Vector2(-96, 302)
+texture = ExtResource("Boat")
+
+[node name="Arrival" type="Marker2D" parent="."]
+position = Vector2(740, 269)

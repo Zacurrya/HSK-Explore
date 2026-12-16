@@ -1,11 +1,12 @@
 [gd_scene format=4 uid="uid://ci03ah14uvrxf"]
 
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
+
 [ext_resource type="TileSet" uid="uid://tigv7wtkn3dh" path="res://assets/tilesets/shanghai_waterfront_cells.tres" id="E1"]
 [ext_resource type="Texture2D" uid="uid://bxqko6nqkm17w" path="res://assets/art/backgrounds/jiangnan.png" id="E2"]
 [ext_resource type="Texture2D" uid="uid://25u285utkb5c" path="res://assets/art/props/waterfront.png" id="E3"]
 [ext_resource type="Texture2D" uid="uid://dmkecyqe4jye7" path="res://assets/art/props/pingjiang.png" id="E4"]
 [ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="E5"]
-[ext_resource type="Texture2D" uid="uid://xtoob0one3u0" path="res://assets/art/characters/crowds/pudong_people.png" id="E6"]
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="E7"]
 
 [sub_resource type="AtlasTexture" id="S1"]
@@ -239,10 +240,10 @@ metadata/dialogue_id = "shanghai.story.bund_time"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/BUND_TIME" unique_id=633318505]
 position = Vector2(0, -30)
-scale = Vector2(0.3125, 0.3125)
-texture = ExtResource("E6")
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 0, 128, 192)
+region_rect = Rect2(0, 2304, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/BUND_TIME" unique_id=403648165 instance=ExtResource("E7")]
 position = Vector2(0, -62)
@@ -257,10 +258,10 @@ metadata/dialogue_id = "shanghai.story.bund_now"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/BUND_NOW" unique_id=1669622192]
 position = Vector2(0, -30)
-scale = Vector2(0.3125, 0.3125)
-texture = ExtResource("E6")
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 384, 128, 192)
+region_rect = Rect2(0, 2592, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/BUND_NOW" unique_id=2140642300 instance=ExtResource("E7")]
 position = Vector2(0, -62)
@@ -275,10 +276,10 @@ metadata/dialogue_id = "shanghai.story.ferry_ticket"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/FERRY_TICKET" unique_id=126347909]
 position = Vector2(0, -30)
-scale = Vector2(0.3125, 0.3125)
-texture = ExtResource("E6")
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 576, 128, 192)
+region_rect = Rect2(0, 1632, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/FERRY_TICKET" unique_id=1630519822 instance=ExtResource("E7")]
 position = Vector2(0, -62)
@@ -304,10 +305,10 @@ metadata/dialogue_id = "shanghai.fact.bund_architecture"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/ArchitectureVisitor"]
 position = Vector2(0, -30)
-scale = Vector2(0.3125, 0.3125)
-texture = ExtResource("E6")
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 576, 128, 192)
+region_rect = Rect2(0, 1632, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/ArchitectureVisitor" instance=ExtResource("E7")]
 position = Vector2(0, -62)
@@ -322,10 +323,10 @@ metadata/dialogue_id = "shanghai.fact.huangpu"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/RiverLocal"]
 position = Vector2(0, -30)
-scale = Vector2(0.3125, 0.3125)
-texture = ExtResource("E6")
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 768, 128, 192)
+region_rect = Rect2(0, 2112, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/RiverLocal" instance=ExtResource("E7")]
 position = Vector2(0, -62)

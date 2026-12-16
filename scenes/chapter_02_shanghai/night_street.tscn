@@ -1,7 +1,8 @@
 [gd_scene load_steps=27 format=3]
 
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
+
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="InteractionBubble"]
-[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/pudong_people.png" id="NPCPreviewSheet"]
 [ext_resource type="Font" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
 [ext_resource type="Texture2D" path="res://assets/art/backgrounds/hotel_walk.png" id="R2"]
 [ext_resource type="Texture2D" path="res://assets/art/backgrounds/hotel_facing.png" id="R3"]
@@ -418,10 +419,10 @@ metadata/skin_index = 8
 [node name="Sprite" type="Sprite2D" parent="NPCs/Actor_shanghai_street_0"]
 texture_filter = 1
 position = Vector2(0, -30)
-scale = Vector2(0.3125, 0.3125)
-texture = ExtResource("NPCPreviewSheet")
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 0, 128, 192)
+region_rect = Rect2(0, 2592, 64, 96)
 
 [node name="Actor_shanghai_street_1" type="Node2D" parent="NPCs"]
 position = Vector2(875, 204)
@@ -431,10 +432,10 @@ metadata/skin_index = 9
 [node name="Sprite" type="Sprite2D" parent="NPCs/Actor_shanghai_street_1"]
 texture_filter = 1
 position = Vector2(0, -30)
-scale = Vector2(0.3125, 0.3125)
-texture = ExtResource("NPCPreviewSheet")
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 192, 128, 192)
+region_rect = Rect2(0, 2784, 64, 96)
 
 [node name="Actor_shanghai_street_2" type="Node2D" parent="NPCs"]
 position = Vector2(1036, 204)
@@ -444,10 +445,10 @@ metadata/skin_index = 10
 [node name="Sprite" type="Sprite2D" parent="NPCs/Actor_shanghai_street_2"]
 texture_filter = 1
 position = Vector2(0, -30)
-scale = Vector2(0.3125, 0.3125)
-texture = ExtResource("NPCPreviewSheet")
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 384, 128, 192)
+region_rect = Rect2(0, 2208, 64, 96)
 
 [node name="Actor_shanghai_street_3" type="Node2D" parent="NPCs"]
 position = Vector2(1195, 204)
@@ -457,10 +458,10 @@ metadata/skin_index = 11
 [node name="Sprite" type="Sprite2D" parent="NPCs/Actor_shanghai_street_3"]
 texture_filter = 1
 position = Vector2(0, -30)
-scale = Vector2(0.3125, 0.3125)
-texture = ExtResource("NPCPreviewSheet")
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 576, 128, 192)
+region_rect = Rect2(0, 1632, 64, 96)
 
 [node name="Actor_shanghai_street_4" type="Node2D" parent="NPCs"]
 position = Vector2(1355, 204)
@@ -470,10 +471,10 @@ metadata/skin_index = 12
 [node name="Sprite" type="Sprite2D" parent="NPCs/Actor_shanghai_street_4"]
 texture_filter = 1
 position = Vector2(0, -30)
-scale = Vector2(0.3125, 0.3125)
-texture = ExtResource("NPCPreviewSheet")
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 0, 128, 192)
+region_rect = Rect2(0, 2112, 64, 96)
 
 [node name="Actor_shanghai_street_5" type="Node2D" parent="NPCs"]
 position = Vector2(1515, 204)
@@ -483,10 +484,10 @@ metadata/skin_index = 13
 [node name="Sprite" type="Sprite2D" parent="NPCs/Actor_shanghai_street_5"]
 texture_filter = 1
 position = Vector2(0, -30)
-scale = Vector2(0.3125, 0.3125)
-texture = ExtResource("NPCPreviewSheet")
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 192, 128, 192)
+region_rect = Rect2(0, 2304, 64, 96)
 
 [node name="Actor_shanghai_street_6" type="Node2D" parent="NPCs"]
 position = Vector2(1835, 204)
@@ -496,10 +497,10 @@ metadata/skin_index = 14
 [node name="Sprite" type="Sprite2D" parent="NPCs/Actor_shanghai_street_6"]
 texture_filter = 1
 position = Vector2(0, -30)
-scale = Vector2(0.3125, 0.3125)
-texture = ExtResource("NPCPreviewSheet")
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 384, 128, 192)
+region_rect = Rect2(0, 2112, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/Actor_shanghai_street_0" instance=ExtResource("InteractionBubble")]
 position = Vector2(0, -58)

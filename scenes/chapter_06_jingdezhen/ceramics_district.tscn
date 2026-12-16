@@ -1,5 +1,7 @@
 [gd_scene load_steps=24 format=3]
 
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
+
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="GreyboxBubble"]
 
 [sub_resource type="RectangleShape2D" id="Rect_0"]
@@ -432,13 +434,12 @@ metadata/dialogue_id = "jingdezhen.story.customer_on_phone.11"
 metadata/dialogue_ids = PackedStringArray("jingdezhen.story.customer_on_phone.11")
 metadata/locations = PackedStringArray("Delivery street")
 
-[node name="Body" type="Polygon2D" parent="NPCs/customer_on_phone"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.9020, 0.7451, 0.5176, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/customer_on_phone"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/customer_on_phone"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2208, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/customer_on_phone"]
 offset_left = -45.0
@@ -465,13 +466,12 @@ metadata/dialogue_id = "jingdezhen.story.delivery_driver.12"
 metadata/dialogue_ids = PackedStringArray("jingdezhen.story.delivery_driver.12")
 metadata/locations = PackedStringArray("Delivery street")
 
-[node name="Body" type="Polygon2D" parent="NPCs/delivery_driver"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.9020, 0.7451, 0.5176, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/delivery_driver"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/delivery_driver"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 1248, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/delivery_driver"]
 offset_left = -45.0
@@ -498,13 +498,12 @@ metadata/dialogue_id = "jingdezhen.story.showroom_customer.13"
 metadata/dialogue_ids = PackedStringArray("jingdezhen.story.showroom_customer.13")
 metadata/locations = PackedStringArray("Delivery handover")
 
-[node name="Body" type="Polygon2D" parent="NPCs/showroom_customer"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.9020, 0.7451, 0.5176, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/showroom_customer"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/showroom_customer"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2112, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/showroom_customer"]
 offset_left = -45.0
@@ -571,13 +570,12 @@ metadata/dialogue_id = "jingdezhen.fact.ceramics_district.ambient_01"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("Ceramics district and delivery street")
 
-[node name="Body" type="Polygon2D" parent="NPCs/ambient_01"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.7725, 0.6706, 0.4471, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/ambient_01"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/ambient_01"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2304, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/ambient_01"]
 offset_left = -45.0
@@ -600,13 +598,12 @@ metadata/dialogue_id = "jingdezhen.fact.ceramics_district.ambient_02"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("Ceramics district and delivery street")
 
-[node name="Body" type="Polygon2D" parent="NPCs/ambient_02"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.4431, 0.6078, 0.6980, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/ambient_02"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/ambient_02"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2112, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/ambient_02"]
 offset_left = -45.0
@@ -629,13 +626,12 @@ metadata/dialogue_id = "jingdezhen.fact.ceramics_district.ambient_03"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("Ceramics district and delivery street")
 
-[node name="Body" type="Polygon2D" parent="NPCs/ambient_03"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.5490, 0.6667, 0.5176, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/ambient_03"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/ambient_03"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2688, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/ambient_03"]
 offset_left = -45.0
@@ -658,13 +654,12 @@ metadata/dialogue_id = "jingdezhen.fact.ceramics_district.ambient_04"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("Ceramics district and delivery street")
 
-[node name="Body" type="Polygon2D" parent="NPCs/ambient_04"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.4706, 0.5843, 0.7412, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/ambient_04"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/ambient_04"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2592, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/ambient_04"]
 offset_left = -45.0

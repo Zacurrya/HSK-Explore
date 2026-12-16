@@ -235,7 +235,7 @@ func interact() -> void:
 		a.day.approaching = false
 	elif data.get("reader","")=="ticket" or stage in ["platform","rail","west"]:
 		Sound.play("gate")
-	if data.get("exits",[]).size()>0 and stage!="together":
+	if data.get("exits",[]).size()>0 and stage not in ["together","ferry_cross"]:
 		if data.has("tea") and suzhou.visited(stage) and not suzhou.visited("tea"):
 			run(data.tea,0,func():
 				game.book.file.set_value("visited_suzhou","tea",true)
@@ -291,6 +291,13 @@ func run(beats: Array, index: int, done: Callable) -> void:
 		return
 	var a = game.art
 	match beat[0]:
+		"river_crossing":
+			game._clear()
+			var shot := preload("res://scenes/chapter_02_shanghai/river_crossing.tscn").instantiate()
+			game.add_child(shot)
+			await shot.sail()
+			shot.queue_free()
+			next.call()
 		"digits": digits(beat,1,next)
 		"ticket": ticket(beat,next)
 		"eight": hand_sign(beat,next)

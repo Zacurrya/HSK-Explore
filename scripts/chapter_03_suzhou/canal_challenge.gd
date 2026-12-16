@@ -4,7 +4,6 @@ const ATLAS := preload("res://assets/art/props/suzhou_old_town.png")
 const BOAT := preload("res://assets/art/props/sampan.png")
 const FISH := preload("res://assets/art/props/koi.png")
 const ARCH := preload("res://assets/art/props/canal_arch.png")
-const WILLOW := preload("res://assets/art/props/willow.png")
 const NUMBERS := ["一","两","三","四","五","六","七","八","九"]
 var chapter
 var game
@@ -95,31 +94,18 @@ func _process(delta: float) -> void:
 	clock += delta
 	queue_redraw()
 
-func _bank(x: int, y: int, width: int) -> void:
-	for dx in range(0,width,32):
-		draw_texture_rect_region(ATLAS,Rect2(x+dx,y,32,64),Rect2(dx%128,0,32,64))
-		draw_texture_rect_region(ATLAS,Rect2(x+dx,y+58,32,10),Rect2(0,160,32,10))
-
 func _draw() -> void:
 	if not game:
 		return
-	for x in range(-128,640,128):
-		for y in range(0,360,96):
-			draw_texture_rect_region(ATLAS,Rect2(x+int(clock*9)%128,y,128,96),Rect2(0,64,128,96))
-	var pan := int(100*travel)
-	draw_texture_rect_region(game.art.day.PLATES,Rect2(0,0,640,58),Rect2(60+pan,192,1010,112))
-	draw_texture_rect_region(game.art.day.WATERFRONT,Rect2(0,40,640,17),Rect2(0,389,640,17))
-	if side!=0:
-		_bank(0 if side>0 else 416,54,224)
-		for y in range(127,360,64):
-			_bank(0,y,224)
-			_bank(416,y,224)
-		for x in [0,416]:
-			draw_texture_rect_region(game.art.day.WATERFRONT,Rect2(x,116,224,31),Rect2(0,384,224,31))
-			draw_texture_rect_region(ATLAS,Rect2(x+140,132,64,64),Rect2(320,160,64,64))
-			draw_texture_rect_region(ATLAS,Rect2(x+8,144,128,128),Rect2(448,0,160,160))
-	else:
-		var far := Vector2(468-350*travel,97)
+	$Environment/Water.position.x = int(clock*9)%128
+	$Environment/Skyline.position.x = -roundf(99*travel)
+	for j in 22:
+		var ripple := get_node("Environment/Ripple"+str(j)) as Sprite2D
+		ripple.position.x = -roundf(99*travel)+roundf(4*sin(clock*2+j*.7))-5
+	$Environment/Left.visible = side>=0
+	$Environment/Right.visible = side<=0
+	if side==0:
+		var far := Vector2(439-266*travel,97)
 		match subject:
 			"船":
 				for i in 3:
@@ -129,21 +115,19 @@ func _draw() -> void:
 				draw_texture(ARCH,far-Vector2(80,45))
 			"鱼":
 				for i in fish:
-					var at := Vector2(380+(i%5)*42,77+floori(i/5.0)*36)
+					var at := Vector2(288+(i%5)*44,88+floori(i/5.0)*36)
 					at += Vector2(6*sin(clock+i),4*cos(clock*2+i))
 					draw_texture(FISH,at.round())
-	for x in [0,26,59,555,581,612]:
-		draw_texture(WILLOW,Vector2(x,-23+int(8*sin(x))))
 	var turn := minf(1,travel*3)
-	var center := Vector2(320+side*440*travel*travel,159-70*turn) if side else Vector2(193+travel*545,150)
+	var center := Vector2(320+side*440*travel*travel,164-72*turn) if side else Vector2(217+travel*545,161)
 	center.y += roundf(sin(clock*3)*2)
 	var angle := side*.19*sin(travel*PI*2)
 	draw_set_transform(center.round(),angle)
-	var face := 2 if side and travel<.25 else (1 if side<0 else 3)
+	var face := 1 if side<0 else 3
 	var heading := -1 if face==1 else 1
 	draw_texture_rect_region(game.art.traveller,Rect2(-15,-47,34,51),Rect2(face*64,0,64,96))
 	draw_texture_rect_region(game.art.day.TAO,Rect2(38*heading-18,-49,36,54),Rect2(face*128,0,128,192))
-	draw_texture_rect_region(game.art.PEOPLE,Rect2(-38*heading-18,-50,36,54),Rect2(128,384,128,192))
+	draw_texture_rect_region(game.art.PEOPLE,Rect2(-38*heading-18,-50,36,54),Rect2(face*128,384,128,192))
 	draw_texture(BOAT,Vector2(-83,-9))
 	draw_set_transform(center+Vector2(-46*heading,7),heading*(-.6+sin(clock*4)*.28))
 	draw_texture_rect_region(ATLAS,Rect2(-3,-16,6,57),Rect2(0,160,6,57))

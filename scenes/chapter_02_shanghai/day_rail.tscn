@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
+
 [ext_resource type="Texture2D" path="res://assets/art/props/station_counters.png" id="4_xi3bl"]
 [ext_resource type="Texture2D" path="res://assets/art/props/hongqiao_dining.png" id="6_rblqt"]
 [ext_resource type="Script" path="res://scripts/journey/interaction_bubble.gd" id="8_fugjw"]
@@ -7,7 +9,6 @@
 [ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
 [ext_resource type="Texture2D" path="res://assets/art/props/hongqiao.png" id="R2"]
 [ext_resource type="Texture2D" path="res://assets/art/props/rollers.png" id="R3"]
-[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/pudong_people.png" id="R4"]
 
 [sub_resource type="AtlasTexture" id="Atlas1"]
 atlas = ExtResource("R2")
@@ -4576,11 +4577,11 @@ region_filter_clip_enabled = true
 
 [node name="Clerk" type="Sprite2D" parent="Environment/TicketOffice" unique_id=1987899984]
 position = Vector2(-20, 98)
-scale = Vector2(0.3125, 0.3125)
-texture = ExtResource("R4")
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
 centered = false
 region_enabled = true
-region_rect = Rect2(128, 576, 128, 192)
+region_rect = Rect2(64, 1632, 64, 96)
 region_filter_clip_enabled = true
 
 [node name="Counter" type="Sprite2D" parent="Environment/TicketOffice" unique_id=2000227309]
@@ -4707,10 +4708,10 @@ metadata/skin_index = 4
 [node name="Sprite" type="Sprite2D" parent="NPCs/Actor_shanghai_hongqiao_0" unique_id=1789714666]
 texture_filter = 1
 position = Vector2(0, -28.5)
-scale = Vector2(0.296875, 0.296875)
-texture = ExtResource("R4")
+scale = Vector2(0.59375, 0.59375)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 0, 128, 192)
+region_rect = Rect2(0, 2400, 64, 96)
 
 [node name="InteractionBubble" type="Node2D" parent="NPCs/Actor_shanghai_hongqiao_0" unique_id=1902089846 instance=ExtResource("InteractionBubble")]
 z_index = 30
@@ -4729,10 +4730,10 @@ metadata/skin_index = 3
 [node name="Sprite" type="Sprite2D" parent="NPCs/Actor_shanghai_hongqiao_3" unique_id=109904898]
 texture_filter = 1
 position = Vector2(0, -28.5)
-scale = Vector2(0.296875, 0.296875)
-texture = ExtResource("R4")
+scale = Vector2(0.59375, 0.59375)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 576, 128, 192)
+region_rect = Rect2(0, 1632, 64, 96)
 
 [node name="InteractionBubble" type="Node2D" parent="NPCs/Actor_shanghai_hongqiao_3" unique_id=1780125429 instance=ExtResource("InteractionBubble")]
 z_index = 30
@@ -4751,10 +4752,10 @@ metadata/skin_index = 5
 [node name="Sprite" type="Sprite2D" parent="NPCs/Actor_shanghai_hongqiao_4" unique_id=375633411]
 texture_filter = 1
 position = Vector2(0, -28.5)
-scale = Vector2(0.296875, 0.296875)
-texture = ExtResource("R4")
+scale = Vector2(0.59375, 0.59375)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 192, 128, 192)
+region_rect = Rect2(0, 2304, 64, 96)
 
 [node name="InteractionBubble" type="Node2D" parent="NPCs/Actor_shanghai_hongqiao_4" unique_id=2069445252 instance=ExtResource("InteractionBubble")]
 z_index = 30
@@ -4773,10 +4774,10 @@ metadata/skin_index = 7
 [node name="Sprite" type="Sprite2D" parent="NPCs/Actor_shanghai_hongqiao_5" unique_id=1012164238]
 texture_filter = 1
 position = Vector2(0, -28.5)
-scale = Vector2(0.296875, 0.296875)
-texture = ExtResource("R4")
+scale = Vector2(0.59375, 0.59375)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 576, 128, 192)
+region_rect = Rect2(0, 1632, 64, 96)
 
 [node name="InteractionBubble" type="Node2D" parent="NPCs/Actor_shanghai_hongqiao_5" unique_id=363004104 instance=ExtResource("InteractionBubble")]
 z_index = 30
@@ -4795,10 +4796,10 @@ metadata/skin_index = 4
 [node name="Sprite" type="Sprite2D" parent="NPCs/Actor_shanghai_hongqiao_6" unique_id=1773645418]
 texture_filter = 1
 position = Vector2(0, -28.5)
-scale = Vector2(0.296875, 0.296875)
-texture = ExtResource("R4")
+scale = Vector2(0.59375, 0.59375)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 0, 128, 192)
+region_rect = Rect2(0, 2688, 64, 96)
 
 [node name="InteractionBubble" type="Node2D" parent="NPCs/Actor_shanghai_hongqiao_6" unique_id=1171591431 instance=ExtResource("InteractionBubble")]
 z_index = 30
@@ -4819,10 +4820,10 @@ metadata/lane = Vector2(258, 292)
 [node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_0" unique_id=1906844043]
 texture_filter = 1
 position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("R4")
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 0, 128, 192)
+region_rect = Rect2(0, 2592, 64, 96)
 
 [node name="Crowd_day_rail_1" type="Node2D" parent="NPCs" unique_id=395009050]
 position = Vector2(300, 425)
@@ -4835,10 +4836,10 @@ metadata/lane = Vector2(408, 442)
 [node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_1" unique_id=2000275909]
 texture_filter = 1
 position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("R4")
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 192, 128, 192)
+region_rect = Rect2(0, 2784, 64, 96)
 
 [node name="Crowd_day_rail_2" type="Node2D" parent="NPCs" unique_id=1684249357]
 position = Vector2(524, 558)
@@ -4851,10 +4852,10 @@ metadata/lane = Vector2(541, 575)
 [node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_2" unique_id=1933352852]
 texture_filter = 1
 position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("R4")
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 384, 128, 192)
+region_rect = Rect2(0, 2592, 64, 96)
 
 [node name="Crowd_day_rail_3" type="Node2D" parent="NPCs" unique_id=466554704]
 position = Vector2(748, 275)
@@ -4867,10 +4868,10 @@ metadata/lane = Vector2(258, 292)
 [node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_3" unique_id=1147734237]
 texture_filter = 1
 position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("R4")
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 576, 128, 192)
+region_rect = Rect2(0, 1632, 64, 96)
 
 [node name="Crowd_day_rail_4" type="Node2D" parent="NPCs" unique_id=1434027211]
 position = Vector2(972, 425)
@@ -4883,10 +4884,10 @@ metadata/lane = Vector2(408, 442)
 [node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_4" unique_id=1820251084]
 texture_filter = 1
 position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("R4")
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 0, 128, 192)
+region_rect = Rect2(0, 2112, 64, 96)
 
 [node name="Crowd_day_rail_5" type="Node2D" parent="NPCs" unique_id=556336473]
 position = Vector2(1196, 558)
@@ -4899,10 +4900,10 @@ metadata/lane = Vector2(541, 575)
 [node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_5" unique_id=272335693]
 texture_filter = 1
 position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("R4")
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 192, 128, 192)
+region_rect = Rect2(0, 2304, 64, 96)
 
 [node name="Crowd_day_rail_6" type="Node2D" parent="NPCs" unique_id=1506523784]
 position = Vector2(1420, 275)
@@ -4915,10 +4916,10 @@ metadata/lane = Vector2(258, 292)
 [node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_6" unique_id=235770359]
 texture_filter = 1
 position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("R4")
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 384, 128, 192)
+region_rect = Rect2(0, 2112, 64, 96)
 
 [node name="Crowd_day_rail_7" type="Node2D" parent="NPCs" unique_id=791449806]
 position = Vector2(1644, 425)
@@ -4931,10 +4932,10 @@ metadata/lane = Vector2(408, 442)
 [node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_7" unique_id=979489699]
 texture_filter = 1
 position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("R4")
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 576, 128, 192)
+region_rect = Rect2(0, 1632, 64, 96)
 
 [node name="Crowd_day_rail_8" type="Node2D" parent="NPCs" unique_id=126616743]
 position = Vector2(1868, 558)
@@ -4947,10 +4948,10 @@ metadata/lane = Vector2(541, 575)
 [node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_8" unique_id=505359314]
 texture_filter = 1
 position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("R4")
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 0, 128, 192)
+region_rect = Rect2(0, 2016, 64, 96)
 
 [node name="Crowd_day_rail_9" type="Node2D" parent="NPCs" unique_id=1427941398]
 position = Vector2(2092, 275)
@@ -4963,10 +4964,10 @@ metadata/lane = Vector2(258, 292)
 [node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_9" unique_id=277123931]
 texture_filter = 1
 position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("R4")
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 192, 128, 192)
+region_rect = Rect2(0, 2976, 64, 96)
 
 [node name="Crowd_day_rail_10" type="Node2D" parent="NPCs" unique_id=530109639]
 position = Vector2(2316, 425)
@@ -4979,10 +4980,10 @@ metadata/lane = Vector2(408, 442)
 [node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_10" unique_id=1159754654]
 texture_filter = 1
 position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("R4")
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 384, 128, 192)
+region_rect = Rect2(0, 2688, 64, 96)
 
 [node name="Crowd_day_rail_11" type="Node2D" parent="NPCs" unique_id=232839624]
 position = Vector2(2540, 558)
@@ -4995,10 +4996,10 @@ metadata/lane = Vector2(541, 575)
 [node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_11" unique_id=684118922]
 texture_filter = 1
 position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("R4")
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 576, 128, 192)
+region_rect = Rect2(0, 1632, 64, 96)
 
 [node name="Crowd_day_rail_12" type="Node2D" parent="NPCs" unique_id=385945598]
 position = Vector2(2764, 275)
@@ -5011,10 +5012,10 @@ metadata/lane = Vector2(258, 292)
 [node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_12" unique_id=942121368]
 texture_filter = 1
 position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("R4")
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 0, 128, 192)
+region_rect = Rect2(0, 2304, 64, 96)
 
 [node name="Crowd_day_rail_13" type="Node2D" parent="NPCs" unique_id=112493240]
 position = Vector2(2988, 425)
@@ -5027,10 +5028,10 @@ metadata/lane = Vector2(408, 442)
 [node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_13" unique_id=938736373]
 texture_filter = 1
 position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("R4")
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 192, 128, 192)
+region_rect = Rect2(0, 2496, 64, 96)
 
 [node name="Crowd_day_rail_14" type="Node2D" parent="NPCs" unique_id=282522870]
 position = Vector2(3212, 558)
@@ -5043,10 +5044,10 @@ metadata/lane = Vector2(541, 575)
 [node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_14" unique_id=554134009]
 texture_filter = 1
 position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("R4")
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 384, 128, 192)
+region_rect = Rect2(0, 2400, 64, 96)
 
 [node name="Crowd_day_rail_15" type="Node2D" parent="NPCs" unique_id=1666880360]
 position = Vector2(3436, 275)
@@ -5059,10 +5060,10 @@ metadata/lane = Vector2(258, 292)
 [node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_15" unique_id=2100327565]
 texture_filter = 1
 position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("R4")
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 576, 128, 192)
+region_rect = Rect2(0, 1632, 64, 96)
 
 [node name="GatePair" type="Node2D" parent="NPCs" unique_id=377429750]
 position = Vector2(663, 217)
@@ -5071,10 +5072,10 @@ metadata/dialogue_id = "shanghai.story.gate_pair"
 [node name="Sprite" type="Sprite2D" parent="NPCs/GatePair" unique_id=853542933]
 texture_filter = 1
 position = Vector2(0, -28.5)
-scale = Vector2(0.296875, 0.296875)
-texture = ExtResource("R4")
+scale = Vector2(0.59375, 0.59375)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 192, 128, 192)
+region_rect = Rect2(0, 2400, 64, 96)
 
 [node name="GateFour" type="Node2D" parent="NPCs" unique_id=1297288684]
 position = Vector2(1190, 215)
@@ -5083,10 +5084,10 @@ metadata/dialogue_id = "shanghai.story.gate_four"
 [node name="Sprite" type="Sprite2D" parent="NPCs/GateFour" unique_id=1075964423]
 texture_filter = 1
 position = Vector2(0, -28.5)
-scale = Vector2(0.296875, 0.296875)
-texture = ExtResource("R4")
+scale = Vector2(0.59375, 0.59375)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 384, 128, 192)
+region_rect = Rect2(0, 2400, 64, 96)
 
 [node name="GateCompanion" type="Node2D" parent="NPCs" unique_id=1132792251]
 position = Vector2(1231, 215)
@@ -5095,10 +5096,10 @@ metadata/dialogue_id = "shanghai.story.gate_companion"
 [node name="Sprite" type="Sprite2D" parent="NPCs/GateCompanion" unique_id=642009032]
 texture_filter = 1
 position = Vector2(0, -28.5)
-scale = Vector2(0.296875, 0.296875)
-texture = ExtResource("R4")
+scale = Vector2(0.59375, 0.59375)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 192, 128, 192)
+region_rect = Rect2(0, 2592, 64, 96)
 
 [node name="RailVisitor" type="Node2D" parent="NPCs" unique_id=591966429]
 position = Vector2(2240, 212)
@@ -5107,10 +5108,10 @@ metadata/dialogue_id = "shanghai.story.rail_visitor"
 [node name="Sprite" type="Sprite2D" parent="NPCs/RailVisitor" unique_id=869266565]
 texture_filter = 1
 position = Vector2(0, -28.5)
-scale = Vector2(0.296875, 0.296875)
-texture = ExtResource("R4")
+scale = Vector2(0.59375, 0.59375)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 0, 128, 192)
+region_rect = Rect2(0, 2400, 64, 96)
 
 [node name="ConductorLu" type="Node2D" parent="NPCs" unique_id=455710127]
 position = Vector2(2920, 213)
@@ -5120,10 +5121,10 @@ metadata/boss_actor = true
 [node name="Sprite" type="Sprite2D" parent="NPCs/ConductorLu" unique_id=1664800727]
 texture_filter = 1
 position = Vector2(0, -31.5)
-scale = Vector2(0.328125, 0.328125)
-texture = ExtResource("R4")
+scale = Vector2(0.65625, 0.65625)
+texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 576, 128, 192)
+region_rect = Rect2(0, 1632, 64, 96)
 
 [node name="InteractionBubble" type="Node2D" parent="NPCs/ConductorLu" unique_id=1179475644 instance=ExtResource("InteractionBubble")]
 z_index = 30

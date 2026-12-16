@@ -1,5 +1,7 @@
 [gd_scene load_steps=32 format=3]
 
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
+
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="GreyboxBubble"]
 
 [sub_resource type="RectangleShape2D" id="Rect_0"]
@@ -572,13 +574,12 @@ metadata/dialogue_id = "hangzhou.story.tea_server.29"
 metadata/dialogue_ids = PackedStringArray("hangzhou.story.tea_server.29", "hangzhou.story.tea_server.31")
 metadata/locations = PackedStringArray("Tea tasting table", "Tea tasting table")
 
-[node name="Body" type="Polygon2D" parent="NPCs/tea_server"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.8392, 0.6392, 0.4235, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/tea_server"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/tea_server"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 1824, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/tea_server"]
 offset_left = -45.0
@@ -605,13 +606,12 @@ metadata/dialogue_id = "hangzhou.story.breakfast_vendor.30"
 metadata/dialogue_ids = PackedStringArray("hangzhou.story.breakfast_vendor.30")
 metadata/locations = PackedStringArray("Tea tasting table")
 
-[node name="Body" type="Polygon2D" parent="NPCs/breakfast_vendor"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.8392, 0.6392, 0.4235, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/breakfast_vendor"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/breakfast_vendor"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 768, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/breakfast_vendor"]
 offset_left = -45.0
@@ -638,13 +638,12 @@ metadata/dialogue_id = "hangzhou.story.tea_guests.32"
 metadata/dialogue_ids = PackedStringArray("hangzhou.story.tea_guests.32")
 metadata/locations = PackedStringArray("Tea tasting table")
 
-[node name="Body" type="Polygon2D" parent="NPCs/tea_guests"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.8392, 0.6392, 0.4235, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/tea_guests"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/tea_guests"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2784, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/tea_guests"]
 offset_left = -45.0
@@ -671,13 +670,12 @@ metadata/dialogue_id = "hangzhou.story.gift_customer.33"
 metadata/dialogue_ids = PackedStringArray("hangzhou.story.gift_customer.33")
 metadata/locations = PackedStringArray("Tea shop")
 
-[node name="Body" type="Polygon2D" parent="NPCs/gift_customer"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.8392, 0.6392, 0.4235, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/gift_customer"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/gift_customer"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2208, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/gift_customer"]
 offset_left = -45.0
@@ -704,13 +702,12 @@ metadata/dialogue_id = "hangzhou.story.tea_vendor.34"
 metadata/dialogue_ids = PackedStringArray("hangzhou.story.tea_vendor.34", "hangzhou.story.tea_vendor.35")
 metadata/locations = PackedStringArray("Tea shop", "Tea shop")
 
-[node name="Body" type="Polygon2D" parent="NPCs/tea_vendor"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.8392, 0.6392, 0.4235, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/tea_vendor"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/tea_vendor"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 1824, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/tea_vendor"]
 offset_left = -45.0
@@ -737,13 +734,12 @@ metadata/dialogue_id = "hangzhou.story.tea_master.36"
 metadata/dialogue_ids = PackedStringArray("hangzhou.story.tea_master.36")
 metadata/locations = PackedStringArray("Tea shop")
 
-[node name="Body" type="Polygon2D" parent="NPCs/tea_master"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.8392, 0.6392, 0.4235, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/tea_master"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/tea_master"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 1824, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/tea_master"]
 offset_left = -45.0
@@ -810,13 +806,12 @@ metadata/dialogue_id = "hangzhou.fact.longjing_tea_shop.ambient_01"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("Tea shop and tasting rooms")
 
-[node name="Body" type="Polygon2D" parent="NPCs/ambient_01"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.5490, 0.6667, 0.5176, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/ambient_01"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/ambient_01"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2976, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/ambient_01"]
 offset_left = -45.0
@@ -839,13 +834,12 @@ metadata/dialogue_id = "hangzhou.fact.longjing_tea_shop.ambient_02"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("Tea shop and tasting rooms")
 
-[node name="Body" type="Polygon2D" parent="NPCs/ambient_02"]
-polygon = PackedVector2Array(-13, -30, 13, -30, 13, 0, -13, 0)
-color = Color(0.4706, 0.5843, 0.7412, 1)
-
-[node name="Head" type="Polygon2D" parent="NPCs/ambient_02"]
-polygon = PackedVector2Array(-9, -46, 9, -46, 9, -30, -9, -30)
-color = Color(0.9137, 0.8000, 0.6667, 1)
+[node name="Sprite" type="Sprite2D" parent="NPCs/ambient_02"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2400, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/ambient_02"]
 offset_left = -45.0
