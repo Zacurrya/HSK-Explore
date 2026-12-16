@@ -59,9 +59,12 @@ The existing save section `visited_suzhou` tracks the market, pond, tea, boat an
 Run from the project root after importing assets. Each command uses its own save directory.
 
 ```sh
+PUDONG_TEST=1 XDG_DATA_HOME=$(mktemp -d) godot --headless --script tests/breakfast_to_noodle_shop.gd
 PUDONG_TEST=1 XDG_DATA_HOME=$(mktemp -d) godot --headless --script tests/suzhou_walks.gd
 PUDONG_TEST=1 XDG_DATA_HOME=$(mktemp -d) godot --headless --script tests/suzhou.gd
 PUDONG_TEST=1 GARDEN_FIRST=1 XDG_DATA_HOME=$(mktemp -d) godot --headless --script tests/suzhou.gd
 ```
+
+The breakfast-to-noodle-shop test plays both encounters on one fresh save, skipping the travel between them. It checks that Shanghai introduces and practises 吃, 碗 and 面条, and that Shuangta Market asks the player to recall all three without opening new vocabulary cards for them.
 
 For screenshots, remove `--headless` on a rendered display and set `SNAP` to an absolute filename prefix.
