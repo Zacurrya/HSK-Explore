@@ -100,9 +100,13 @@ func enter(id: String, restoring := false) -> void:
 		if stops[previous_id].area==a.room:
 			var p: Array = stops[previous_id].target
 			a.feet = a.location_point("Objectives/"+previous_id,Vector2(p[0],p[1]))
-	elif restoring and id not in ["suzhou_station","station_rank","bridge","bed"] and a.room not in a.day.walks.rooms:
-		var p: Array = stops[previous(id)].target
-		a.feet = Vector2(p[0],p[1])
+	elif restoring and spawn.is_empty() and id not in ["suzhou_station","station_rank","bridge","bed"] and a.room not in a.day.walks.rooms:
+		var previous_id := previous(id)
+		if stops[previous_id].area==a.room:
+			var p: Array = stops[previous_id].target
+			a.feet = Vector2(p[0],p[1])
+		else:
+			a.feet = Vector2(45,265)
 	if game.stop==game.book.route.stops.size() and id!="bed":
 		if is_instance_valid(game.rain_audio):
 			game.rain_audio.stop()
