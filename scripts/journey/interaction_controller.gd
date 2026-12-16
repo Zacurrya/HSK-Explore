@@ -18,6 +18,8 @@ func _near() -> bool:
 		return true
 	if not game.checkpoint.boss.is_empty() and game.art.feet.distance_to(Vector2(game.checkpoint.boss.at[0],game.checkpoint.boss.at[1]))<45:
 		return true
+	if game.chapter.active and game.art.room == "day_bund":
+		return game.art.feet.distance_to(Vector2(game.current.x,game.current.y)) < 60
 	if game.chapter.active:
 		return game.chapter.near_exit()!="" or (game.chapter.story_target_available() and game.art.feet.distance_to(Vector2(game.current.x,game.current.y))<42)
 	if game.current.get("source","") in ["S12-night-corridor","S12-night-home-room"]:
@@ -93,6 +95,10 @@ func _interact() -> void:
 					game._note("Housekeeper","不客气！ You're welcome. Enjoy your stay!",game._return_to_place))
 			else:
 				game._note("Housekeeper","谢谢 means thank you.",game._return_to_place))
+		return
+	# Required promenade objectives must take precedence over optional encounters.
+	if game.chapter.active and game.art.room == "day_bund" and game.art.feet.distance_to(Vector2(game.current.x,game.current.y)) < 60:
+		game.chapter.interact()
 		return
 	var dining_action: String = game.art.hongqiao.dining.nearby(game.art)
 	if game.chapter.active and dining_action!="":
