@@ -1,62 +1,42 @@
-[gd_scene load_steps=8 format=3]
-
-[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
+[gd_scene format=3 uid="uid://cb1s2co5ivx5m"]
 
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="InteractionBubble"]
-[ext_resource type="Font" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
-[ext_resource type="PackedScene" path="res://scenes/chapter_01_arrival/parts/link_walk_section_0.tscn" id="R2"]
-[ext_resource type="PackedScene" path="res://scenes/chapter_01_arrival/parts/link_walk_section_1.tscn" id="R3"]
+[ext_resource type="PackedScene" uid="uid://cf084yvbwubw4" path="res://scenes/chapter_01_arrival/parts/link_walk_section_0.tscn" id="R2"]
+[ext_resource type="PackedScene" uid="uid://cfvp184vkkai2" path="res://scenes/chapter_01_arrival/parts/link_walk_section_1.tscn" id="R3"]
 [ext_resource type="PackedScene" path="res://scenes/chapter_01_arrival/parts/link_walk_section_2.tscn" id="R4"]
+[ext_resource type="Texture2D" uid="uid://b87dmdkyuikro" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
 
-
-
-[node name="LinkWalk" type="Node2D"]
+[node name="LinkWalk" type="Node2D" unique_id=1016785306]
 texture_filter = 1
 metadata/native_chunks = PackedStringArray("airport_floor", "native_link_walk")
 metadata/world_origin_x = 0
 metadata/scroll_x = true
 
-[node name="Environment" type="Node2D" parent="."]
+[node name="Environment" type="Node2D" parent="." unique_id=824494852]
 
-
-[node name="NPCs" type="Node2D" parent="."]
-
-
-[node name="Collisions" type="Node2D" parent="."]
-
-
-[node name="SpawnPoints" type="Node2D" parent="."]
-
-
-[node name="Objectives" type="Node2D" parent="."]
-
-
-[node name="Exits" type="Node2D" parent="."]
-
-
-[node name="Background" type="ColorRect" parent="Environment"]
-offset_left = 0
-offset_top = 0
-offset_right = 1920
-offset_bottom = 360
+[node name="Background" type="ColorRect" parent="Environment" unique_id=273257277]
+offset_right = 1920.0
+offset_bottom = 360.0
 mouse_filter = 2
 color = Color(0.094118, 0.141176, 0.239216, 1)
 
-[node name="Section0" parent="Environment" instance=ExtResource("R2")]
-position = Vector2(0, 0)
+[node name="Section0" parent="Environment" unique_id=1299973649 instance=ExtResource("R2")]
 
-[node name="Section1" parent="Environment" instance=ExtResource("R3")]
+[node name="Section1" parent="Environment" unique_id=1636099323 instance=ExtResource("R3")]
 position = Vector2(640, 0)
 
-[node name="Section2" parent="Environment" instance=ExtResource("R4")]
+[node name="Section2" parent="Environment" unique_id=289825469 instance=ExtResource("R4")]
 position = Vector2(1280, 0)
 
-[node name="Actor_arrival_encounter_0" type="Node2D" parent="NPCs"]
+[node name="NPCs" type="Node2D" parent="." unique_id=2011507635]
+
+[node name="Actor_arrival_encounter_0" type="Node2D" parent="NPCs" unique_id=406939201]
 position = Vector2(72, 231)
 metadata/dialogue_id = "arrival.encounter.0"
 metadata/native_dialogue_sprite = true
 metadata/skin_index = 8
-[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_arrival_encounter_0"]
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_arrival_encounter_0" unique_id=908460011]
 texture_filter = 1
 position = Vector2(0, -28.5)
 scale = Vector2(0.59375, 0.59375)
@@ -64,12 +44,19 @@ texture = ExtResource("Residents")
 region_enabled = true
 region_rect = Rect2(0, 2208, 64, 96)
 
-[node name="Actor_arrival_encounter_1" type="Node2D" parent="NPCs"]
+[node name="InteractionBubble" parent="NPCs/Actor_arrival_encounter_0" unique_id=403806174 instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -58)
+kind = "blue"
+dialogue_id = "arrival.encounter.0"
+room_keys = PackedStringArray()
+
+[node name="Actor_arrival_encounter_1" type="Node2D" parent="NPCs" unique_id=1262006975]
 position = Vector2(279, 284)
 metadata/dialogue_id = "arrival.encounter.1"
 metadata/native_dialogue_sprite = true
 metadata/skin_index = 9
-[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_arrival_encounter_1"]
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_arrival_encounter_1" unique_id=766099896]
 texture_filter = 1
 position = Vector2(0, -28.5)
 scale = Vector2(0.59375, 0.59375)
@@ -77,12 +64,19 @@ texture = ExtResource("Residents")
 region_enabled = true
 region_rect = Rect2(0, 2400, 64, 96)
 
-[node name="Actor_arrival_encounter_2" type="Node2D" parent="NPCs"]
+[node name="InteractionBubble" parent="NPCs/Actor_arrival_encounter_1" unique_id=1351492970 instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -58)
+kind = "blue"
+dialogue_id = "arrival.encounter.1"
+room_keys = PackedStringArray()
+
+[node name="Actor_arrival_encounter_2" type="Node2D" parent="NPCs" unique_id=943211071]
 position = Vector2(507, 206)
 metadata/dialogue_id = "arrival.encounter.2"
 metadata/native_dialogue_sprite = true
 metadata/skin_index = 10
-[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_arrival_encounter_2"]
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_arrival_encounter_2" unique_id=1890931457]
 texture_filter = 1
 position = Vector2(0, -28.5)
 scale = Vector2(0.59375, 0.59375)
@@ -90,12 +84,19 @@ texture = ExtResource("Residents")
 region_enabled = true
 region_rect = Rect2(0, 2208, 64, 96)
 
-[node name="Actor_arrival_encounter_3" type="Node2D" parent="NPCs"]
+[node name="InteractionBubble" parent="NPCs/Actor_arrival_encounter_2" unique_id=933305626 instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -58)
+kind = "blue"
+dialogue_id = "arrival.encounter.2"
+room_keys = PackedStringArray()
+
+[node name="Actor_arrival_encounter_3" type="Node2D" parent="NPCs" unique_id=186557016]
 position = Vector2(741, 265)
 metadata/dialogue_id = "arrival.encounter.3"
 metadata/native_dialogue_sprite = true
 metadata/skin_index = 11
-[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_arrival_encounter_3"]
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_arrival_encounter_3" unique_id=1496666494]
 texture_filter = 1
 position = Vector2(0, -28.5)
 scale = Vector2(0.59375, 0.59375)
@@ -103,12 +104,19 @@ texture = ExtResource("Residents")
 region_enabled = true
 region_rect = Rect2(0, 1632, 64, 96)
 
-[node name="Actor_arrival_encounter_4" type="Node2D" parent="NPCs"]
+[node name="InteractionBubble" parent="NPCs/Actor_arrival_encounter_3" unique_id=906265019 instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -58)
+kind = "blue"
+dialogue_id = "arrival.encounter.3"
+room_keys = PackedStringArray()
+
+[node name="Actor_arrival_encounter_4" type="Node2D" parent="NPCs" unique_id=1222267279]
 position = Vector2(998, 213)
 metadata/dialogue_id = "arrival.encounter.4"
 metadata/native_dialogue_sprite = true
 metadata/skin_index = 12
-[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_arrival_encounter_4"]
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_arrival_encounter_4" unique_id=793404832]
 texture_filter = 1
 position = Vector2(0, -28.5)
 scale = Vector2(0.59375, 0.59375)
@@ -116,12 +124,19 @@ texture = ExtResource("Residents")
 region_enabled = true
 region_rect = Rect2(0, 2880, 64, 96)
 
-[node name="Actor_arrival_encounter_5" type="Node2D" parent="NPCs"]
+[node name="InteractionBubble" parent="NPCs/Actor_arrival_encounter_4" unique_id=1342540610 instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -58)
+kind = "blue"
+dialogue_id = "arrival.encounter.4"
+room_keys = PackedStringArray()
+
+[node name="Actor_arrival_encounter_5" type="Node2D" parent="NPCs" unique_id=341648]
 position = Vector2(1203, 292)
 metadata/dialogue_id = "arrival.encounter.5"
 metadata/native_dialogue_sprite = true
 metadata/skin_index = 13
-[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_arrival_encounter_5"]
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_arrival_encounter_5" unique_id=1231941089]
 texture_filter = 1
 position = Vector2(0, -28.5)
 scale = Vector2(0.59375, 0.59375)
@@ -129,12 +144,19 @@ texture = ExtResource("Residents")
 region_enabled = true
 region_rect = Rect2(0, 2688, 64, 96)
 
-[node name="Actor_arrival_encounter_6" type="Node2D" parent="NPCs"]
+[node name="InteractionBubble" parent="NPCs/Actor_arrival_encounter_5" unique_id=247164690 instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -58)
+kind = "blue"
+dialogue_id = "arrival.encounter.5"
+room_keys = PackedStringArray()
+
+[node name="Actor_arrival_encounter_6" type="Node2D" parent="NPCs" unique_id=666243718]
 position = Vector2(1355, 219)
 metadata/dialogue_id = "arrival.encounter.6"
 metadata/native_dialogue_sprite = true
 metadata/skin_index = 14
-[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_arrival_encounter_6"]
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_arrival_encounter_6" unique_id=1133505603]
 texture_filter = 1
 position = Vector2(0, -28.5)
 scale = Vector2(0.59375, 0.59375)
@@ -142,12 +164,19 @@ texture = ExtResource("Residents")
 region_enabled = true
 region_rect = Rect2(0, 2880, 64, 96)
 
-[node name="Actor_arrival_encounter_7" type="Node2D" parent="NPCs"]
+[node name="InteractionBubble" parent="NPCs/Actor_arrival_encounter_6" unique_id=1211860144 instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -58)
+kind = "blue"
+dialogue_id = "arrival.encounter.6"
+room_keys = PackedStringArray()
+
+[node name="Actor_arrival_encounter_7" type="Node2D" parent="NPCs" unique_id=1236059718]
 position = Vector2(1597, 305)
 metadata/dialogue_id = "arrival.encounter.7"
 metadata/native_dialogue_sprite = true
 metadata/skin_index = 15
-[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_arrival_encounter_7"]
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_arrival_encounter_7" unique_id=288882598]
 texture_filter = 1
 position = Vector2(0, -28.5)
 scale = Vector2(0.59375, 0.59375)
@@ -155,12 +184,19 @@ texture = ExtResource("Residents")
 region_enabled = true
 region_rect = Rect2(0, 1632, 64, 96)
 
-[node name="Actor_arrival_encounter_8" type="Node2D" parent="NPCs"]
+[node name="InteractionBubble" parent="NPCs/Actor_arrival_encounter_7" unique_id=2074538341 instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -58)
+kind = "blue"
+dialogue_id = "arrival.encounter.7"
+room_keys = PackedStringArray()
+
+[node name="Actor_arrival_encounter_8" type="Node2D" parent="NPCs" unique_id=916063609]
 position = Vector2(1741, 231)
 metadata/dialogue_id = "arrival.encounter.8"
 metadata/native_dialogue_sprite = true
 metadata/skin_index = 16
-[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_arrival_encounter_8"]
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_arrival_encounter_8" unique_id=750193852]
 texture_filter = 1
 position = Vector2(0, -28.5)
 scale = Vector2(0.59375, 0.59375)
@@ -168,14 +204,21 @@ texture = ExtResource("Residents")
 region_enabled = true
 region_rect = Rect2(0, 2784, 64, 96)
 
-[node name="Crowd_link_walk_0" type="Node2D" parent="NPCs"]
+[node name="InteractionBubble" parent="NPCs/Actor_arrival_encounter_8" unique_id=1958225898 instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -58)
+kind = "blue"
+dialogue_id = "arrival.encounter.8"
+room_keys = PackedStringArray()
+
+[node name="Crowd_link_walk_0" type="Node2D" parent="NPCs" unique_id=832637845]
 position = Vector2(208, 256)
 metadata/crowd_room = "link_walk"
 metadata/skin_index = 4
 metadata/pace = 56.0
 metadata/route = PackedVector2Array(-44, 256, 1964, 256)
 metadata/lane = Vector2(237, 313)
-[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_link_walk_0"]
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_link_walk_0" unique_id=2005786433]
 texture_filter = 1
 position = Vector2(0, -27)
 scale = Vector2(0.5625, 0.5625)
@@ -183,14 +226,15 @@ texture = ExtResource("Residents")
 region_enabled = true
 region_rect = Rect2(0, 2304, 64, 96)
 
-[node name="Crowd_link_walk_1" type="Node2D" parent="NPCs"]
+[node name="Crowd_link_walk_1" type="Node2D" parent="NPCs" unique_id=1934509574]
 position = Vector2(448, 298)
 metadata/crowd_room = "link_walk"
 metadata/skin_index = 5
 metadata/pace = 69.0
 metadata/route = PackedVector2Array(1964, 298, -44, 298)
 metadata/lane = Vector2(237, 313)
-[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_link_walk_1"]
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_link_walk_1" unique_id=1303927726]
 texture_filter = 1
 position = Vector2(0, -27)
 scale = Vector2(0.5625, 0.5625)
@@ -198,70 +242,30 @@ texture = ExtResource("Residents")
 region_enabled = true
 region_rect = Rect2(0, 2112, 64, 96)
 
-[node name="InteractionBubble" parent="NPCs/Actor_arrival_encounter_0" instance=ExtResource("InteractionBubble")]
-position = Vector2(0, -58)
-kind = "blue"
-dialogue_id = "arrival.encounter.0"
+[node name="Collisions" type="Node2D" parent="." unique_id=227502031]
 
-[node name="InteractionBubble" parent="NPCs/Actor_arrival_encounter_1" instance=ExtResource("InteractionBubble")]
-position = Vector2(0, -58)
-kind = "blue"
-dialogue_id = "arrival.encounter.1"
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=928058936]
 
-[node name="InteractionBubble" parent="NPCs/Actor_arrival_encounter_2" instance=ExtResource("InteractionBubble")]
-position = Vector2(0, -58)
-kind = "blue"
-dialogue_id = "arrival.encounter.2"
+[node name="Objectives" type="Node2D" parent="." unique_id=2083567374]
 
-[node name="InteractionBubble" parent="NPCs/Actor_arrival_encounter_3" instance=ExtResource("InteractionBubble")]
-position = Vector2(0, -58)
-kind = "blue"
-dialogue_id = "arrival.encounter.3"
+[node name="Exits" type="Node2D" parent="." unique_id=603843884]
 
-[node name="InteractionBubble" parent="NPCs/Actor_arrival_encounter_4" instance=ExtResource("InteractionBubble")]
-position = Vector2(0, -58)
-kind = "blue"
-dialogue_id = "arrival.encounter.4"
+[node name="Discoveries" type="Node2D" parent="." unique_id=857070697]
 
-[node name="InteractionBubble" parent="NPCs/Actor_arrival_encounter_5" instance=ExtResource("InteractionBubble")]
-position = Vector2(0, -58)
-kind = "blue"
-dialogue_id = "arrival.encounter.5"
-
-[node name="InteractionBubble" parent="NPCs/Actor_arrival_encounter_6" instance=ExtResource("InteractionBubble")]
-position = Vector2(0, -58)
-kind = "blue"
-dialogue_id = "arrival.encounter.6"
-
-[node name="InteractionBubble" parent="NPCs/Actor_arrival_encounter_7" instance=ExtResource("InteractionBubble")]
-position = Vector2(0, -58)
-kind = "blue"
-dialogue_id = "arrival.encounter.7"
-
-[node name="InteractionBubble" parent="NPCs/Actor_arrival_encounter_8" instance=ExtResource("InteractionBubble")]
-position = Vector2(0, -58)
-kind = "blue"
-dialogue_id = "arrival.encounter.8"
-
-[node name="Discoveries" type="Node2D" parent="."]
-
-[node name="ObjectWord_1" parent="Discoveries" instance=ExtResource("InteractionBubble")]
+[node name="ObjectWord_1" parent="Discoveries" unique_id=794338458 instance=ExtResource("InteractionBubble")]
 position = Vector2(565, 131)
-kind = "white"
 vocabulary_word = "椅子"
 interaction_offset = Vector2(0, 90)
 room_keys = PackedStringArray("link_walk")
 
-[node name="ObjectWord_2" parent="Discoveries" instance=ExtResource("InteractionBubble")]
+[node name="ObjectWord_2" parent="Discoveries" unique_id=597084016 instance=ExtResource("InteractionBubble")]
 position = Vector2(831, 126)
-kind = "white"
 vocabulary_word = "椅子"
 interaction_offset = Vector2(0, 95)
 room_keys = PackedStringArray("link_walk")
 
-[node name="ObjectWord_3" parent="Discoveries" instance=ExtResource("InteractionBubble")]
+[node name="ObjectWord_3" parent="Discoveries" unique_id=1358976513 instance=ExtResource("InteractionBubble")]
 position = Vector2(1193, 126)
-kind = "white"
 vocabulary_word = "椅子"
 interaction_offset = Vector2(0, 95)
 room_keys = PackedStringArray("link_walk")

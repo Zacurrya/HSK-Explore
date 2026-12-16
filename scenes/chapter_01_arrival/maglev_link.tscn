@@ -1,13 +1,12 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene format=4 uid="uid://8blsq2pjwj3o"]
 
-[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
-
-[ext_resource type="Font" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
-[ext_resource type="TileSet" path="res://assets/tilesets/airport_native.tres" id="R2"]
-[ext_resource type="Texture2D" path="res://assets/art/backgrounds/terminal_bays.png" id="R3"]
-[ext_resource type="Texture2D" path="res://assets/art/props/terminal_portal.png" id="R4"]
-[ext_resource type="Texture2D" path="res://assets/art/props/gate_furniture.png" id="R5"]
-[ext_resource type="Texture2D" path="res://assets/art/props/concourse.png" id="R6"]
+[ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
+[ext_resource type="TileSet" uid="uid://bi2chag7knvs5" path="res://assets/tilesets/airport_native.tres" id="R2"]
+[ext_resource type="Texture2D" uid="uid://cgcoy4pcliqe" path="res://assets/art/backgrounds/terminal_bays.png" id="R3"]
+[ext_resource type="Texture2D" uid="uid://bex8ggctaifk8" path="res://assets/art/props/terminal_portal.png" id="R4"]
+[ext_resource type="Texture2D" uid="uid://dqftrk6i1vnev" path="res://assets/art/props/gate_furniture.png" id="R5"]
+[ext_resource type="Texture2D" uid="uid://bv0to8n7xhsb" path="res://assets/art/props/concourse.png" id="R6"]
+[ext_resource type="Texture2D" uid="uid://b87dmdkyuikro" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
 
 [sub_resource type="AtlasTexture" id="Atlas1"]
 atlas = ExtResource("R3")
@@ -21,145 +20,122 @@ region = Rect2(0, 0, 192, 88)
 atlas = ExtResource("R6")
 region = Rect2(150, 49, 56, 52)
 
-[node name="MaglevLink" type="Node2D"]
+[node name="MaglevLink" type="Node2D" unique_id=821593945]
 texture_filter = 1
 metadata/native_chunks = PackedStringArray("maglev_link", "airport_floor")
 metadata/world_origin_x = 0
 metadata/scroll_x = true
 
-[node name="Environment" type="Node2D" parent="."]
+[node name="Environment" type="Node2D" parent="." unique_id=2025357478]
 
-
-[node name="NPCs" type="Node2D" parent="."]
-
-
-[node name="Collisions" type="Node2D" parent="."]
-
-
-[node name="SpawnPoints" type="Node2D" parent="."]
-
-
-[node name="Objectives" type="Node2D" parent="."]
-
-
-[node name="Exits" type="Node2D" parent="."]
-
-
-[node name="Background" type="ColorRect" parent="Environment"]
-offset_left = 0
-offset_top = 0
-offset_right = 640
-offset_bottom = 360
+[node name="Background" type="ColorRect" parent="Environment" unique_id=1312237113]
+offset_right = 640.0
+offset_bottom = 360.0
 mouse_filter = 2
 color = Color(0.094118, 0.141176, 0.239216, 1)
 
-[node name="AirportFloor" type="TileMapLayer" parent="Environment"]
+[node name="AirportFloor" type="TileMapLayer" parent="Environment" unique_id=1852284097]
 texture_filter = 1
 tile_map_data = PackedByteArray("AAAAAAQAAAAIAAAAAAAAAAUAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAgAAAAEAAAAAAAAAAkAAAAMAAAAAAAAAAoAAAAAAAAAAAAAAAsAAAAAAAAAAAABAAQAAAAIAAAAAAABAAUAAAAAAAAAAAABAAYAAAAAAAAAAAABAAcAAAAEAAAAAAABAAgAAAAAAAAAAAABAAkAAAAMAAAAAAABAAoAAAAAAAAAAAABAAsAAAAEAAAAAAACAAQAAAAIAAAAAAACAAUAAAAAAAAAAAACAAYAAAAEAAAAAAACAAcAAAAAAAAAAAACAAgAAAAAAAAAAAACAAkAAAAMAAAAAAACAAoAAAAEAAAAAAACAAsAAAAAAAAAAAADAAQAAAAIAAAAAAADAAUAAAAEAAAAAAADAAYAAAAAAAAAAAADAAcAAAAAAAAAAAADAAgAAAAAAAAAAAADAAkAAAAMAAAAAAADAAoAAAAAAAAAAAADAAsAAAAAAAAAAAAEAAQAAAAIAAAAAAAEAAUAAAAAAAAAAAAEAAYAAAAAAAAAAAAEAAcAAAAAAAAAAAAEAAgAAAAEAAAAAAAEAAkAAAAMAAAAAAAEAAoAAAAAAAAAAAAEAAsAAAAAAAAAAAAFAAQAAAAIAAAAAAAFAAUAAAAAAAAAAAAFAAYAAAAAAAAAAAAFAAcAAAAEAAAAAAAFAAgAAAAAAAAAAAAFAAkAAAAMAAAAAAAFAAoAAAAAAAAAAAAFAAsAAAAEAAAAAAAGAAQAAAAIAAAAAAAGAAUAAAAAAAAAAAAGAAYAAAAEAAAAAAAGAAcAAAAAAAAAAAAGAAgAAAAAAAAAAAAGAAkAAAAMAAAAAAAGAAoAAAAEAAAAAAAGAAsAAAAAAAAAAAAHAAQAAAAIAAAAAAAHAAUAAAAEAAAAAAAHAAYAAAAAAAAAAAAHAAcAAAAAAAAAAAAHAAgAAAAAAAAAAAAHAAkAAAAMAAAAAAAHAAoAAAAAAAAAAAAHAAsAAAAAAAAAAAAIAAQAAAAIAAAAAAAIAAUAAAAAAAAAAAAIAAYAAAAAAAAAAAAIAAcAAAAAAAAAAAAIAAgAAAAEAAAAAAAIAAkAAAAMAAAAAAAIAAoAAAAAAAAAAAAIAAsAAAAAAAAAAAAJAAQAAAAIAAAAAAAJAAUAAAAAAAAAAAAJAAYAAAAAAAAAAAAJAAcAAAAEAAAAAAAJAAgAAAAAAAAAAAAJAAkAAAAMAAAAAAAJAAoAAAAAAAAAAAAJAAsAAAAEAAAAAAAKAAQAAAAIAAAAAAAKAAUAAAAAAAAAAAAKAAYAAAAEAAAAAAAKAAcAAAAAAAAAAAAKAAgAAAAAAAAAAAAKAAkAAAAMAAAAAAAKAAoAAAAEAAAAAAAKAAsAAAAAAAAAAAALAAQAAAAIAAAAAAALAAUAAAAEAAAAAAALAAYAAAAAAAAAAAALAAcAAAAAAAAAAAALAAgAAAAAAAAAAAALAAkAAAAMAAAAAAALAAoAAAAAAAAAAAALAAsAAAAAAAAAAAAMAAQAAAAIAAAAAAAMAAUAAAAAAAAAAAAMAAYAAAAAAAAAAAAMAAcAAAAAAAAAAAAMAAgAAAAEAAAAAAAMAAkAAAAMAAAAAAAMAAoAAAAAAAAAAAAMAAsAAAAAAAAAAAANAAQAAAAIAAAAAAANAAUAAAAAAAAAAAANAAYAAAAAAAAAAAANAAcAAAAEAAAAAAANAAgAAAAAAAAAAAANAAkAAAAMAAAAAAANAAoAAAAAAAAAAAANAAsAAAAEAAAAAAAOAAQAAAAIAAAAAAAOAAUAAAAAAAAAAAAOAAYAAAAEAAAAAAAOAAcAAAAAAAAAAAAOAAgAAAAAAAAAAAAOAAkAAAAMAAAAAAAOAAoAAAAEAAAAAAAOAAsAAAAAAAAAAAAPAAQAAAAIAAAAAAAPAAUAAAAEAAAAAAAPAAYAAAAAAAAAAAAPAAcAAAAAAAAAAAAPAAgAAAAAAAAAAAAPAAkAAAAMAAAAAAAPAAoAAAAAAAAAAAAPAAsAAAAAAAAAAAAQAAQAAAAIAAAAAAAQAAUAAAAAAAAAAAAQAAYAAAAAAAAAAAAQAAcAAAAAAAAAAAAQAAgAAAAEAAAAAAAQAAkAAAAMAAAAAAAQAAoAAAAAAAAAAAAQAAsAAAAAAAAAAAARAAQAAAAIAAAAAAARAAUAAAAAAAAAAAARAAYAAAAAAAAAAAARAAcAAAAEAAAAAAARAAgAAAAAAAAAAAARAAkAAAAMAAAAAAARAAoAAAAAAAAAAAARAAsAAAAEAAAAAAASAAQAAAAIAAAAAAASAAUAAAAAAAAAAAASAAYAAAAEAAAAAAASAAcAAAAAAAAAAAASAAgAAAAAAAAAAAASAAkAAAAMAAAAAAASAAoAAAAEAAAAAAASAAsAAAAAAAAAAAATAAQAAAAIAAAAAAATAAUAAAAEAAAAAAATAAYAAAAAAAAAAAATAAcAAAAAAAAAAAATAAgAAAAAAAAAAAATAAkAAAAMAAAAAAATAAoAAAAAAAAAAAATAAsAAAAAAAAAAAA=")
 tile_set = ExtResource("R2")
-position = Vector2(0, 0)
 
-[node name="TerminalWall" type="TextureRect" parent="Environment"]
-offset_left = 0
-offset_top = 0
-offset_right = 640
-offset_bottom = 160
+[node name="TerminalWall" type="TextureRect" parent="Environment" unique_id=2082829593]
+offset_right = 640.0
+offset_bottom = 160.0
 mouse_filter = 2
 texture = SubResource("Atlas1")
 expand_mode = 1
 
-[node name="Portal" type="TextureRect" parent="Environment"]
-offset_left = 482
-offset_top = 0
+[node name="Portal" type="TextureRect" parent="Environment" unique_id=1219853824]
+offset_left = 482.0
 mouse_filter = 2
 texture = ExtResource("R4")
-expand_mode = 0
 
-[node name="PortalText" type="Label" parent="Environment"]
-offset_left = 492
-offset_top = 39
-offset_right = 600
-horizontal_alignment = 1
-mouse_filter = 2
+[node name="PortalText" type="Label" parent="Environment" unique_id=205039647]
+offset_left = 492.0
+offset_top = 39.0
+offset_right = 600.0
+theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 11
-theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 text = "2F  /  PLATFORM"
+horizontal_alignment = 1
 
-[node name="TerminalSign" type="Node2D" parent="Environment"]
+[node name="TerminalSign" type="Node2D" parent="Environment" unique_id=1955487801]
 position = Vector2(34, 49)
 
-[node name="Background" type="ColorRect" parent="Environment/TerminalSign"]
-offset_right = 150
-offset_bottom = 19
+[node name="Background" type="ColorRect" parent="Environment/TerminalSign" unique_id=1646012474]
+offset_right = 150.0
+offset_bottom = 19.0
 mouse_filter = 2
 color = Color(0.094118, 0.141176, 0.239216, 1)
 
-[node name="Highlight" type="ColorRect" parent="Environment/TerminalSign"]
-offset_right = 150
-offset_bottom = 1
+[node name="Highlight" type="ColorRect" parent="Environment/TerminalSign" unique_id=99342009]
+offset_right = 150.0
+offset_bottom = 1.0
 mouse_filter = 2
 color = Color(0.454902, 0.521569, 0.607843, 1)
 
-[node name="Text" type="Label" parent="Environment/TerminalSign"]
-offset_left = 9
-offset_top = 1
-mouse_filter = 2
+[node name="Text" type="Label" parent="Environment/TerminalSign" unique_id=1314800293]
+offset_left = 9.0
+offset_top = 1.0
+theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
-theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 text = "1号航站楼  /  TERMINAL 1"
 
-[node name="MaglevSign" type="Node2D" parent="Environment"]
+[node name="MaglevSign" type="Node2D" parent="Environment" unique_id=1751379511]
 position = Vector2(232, 49)
 
-[node name="Background" type="ColorRect" parent="Environment/MaglevSign"]
-offset_right = 147
-offset_bottom = 19
+[node name="Background" type="ColorRect" parent="Environment/MaglevSign" unique_id=27139249]
+offset_right = 147.0
+offset_bottom = 19.0
 mouse_filter = 2
 color = Color(0.094118, 0.141176, 0.239216, 1)
 
-[node name="Highlight" type="ColorRect" parent="Environment/MaglevSign"]
-offset_right = 147
-offset_bottom = 1
+[node name="Highlight" type="ColorRect" parent="Environment/MaglevSign" unique_id=963262190]
+offset_right = 147.0
+offset_bottom = 1.0
 mouse_filter = 2
 color = Color(0.454902, 0.521569, 0.607843, 1)
 
-[node name="Text" type="Label" parent="Environment/MaglevSign"]
-offset_left = 9
-offset_top = 1
-mouse_filter = 2
+[node name="Text" type="Label" parent="Environment/MaglevSign" unique_id=1399618633]
+offset_left = 9.0
+offset_top = 1.0
+theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
-theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 text = "磁浮  /  MAGLEV STATION"
 
-[node name="Bench" type="TextureRect" parent="Environment"]
-offset_left = 171
-offset_top = 139
-offset_right = 267
-offset_bottom = 183
+[node name="Bench" type="TextureRect" parent="Environment" unique_id=1670196956]
+offset_left = 171.0
+offset_top = 139.0
+offset_right = 267.0
+offset_bottom = 183.0
 mouse_filter = 2
 texture = SubResource("Atlas2")
 expand_mode = 1
 
-[node name="Plant" type="TextureRect" parent="Environment"]
-offset_left = 397
-offset_top = 122
-offset_right = 453
-offset_bottom = 174
+[node name="Plant" type="TextureRect" parent="Environment" unique_id=2087299237]
+offset_left = 397.0
+offset_top = 122.0
+offset_right = 453.0
+offset_bottom = 174.0
 mouse_filter = 2
 texture = SubResource("Atlas3")
 expand_mode = 1
 
-[node name="Crowd_maglev_link_0" type="Node2D" parent="NPCs"]
+[node name="NPCs" type="Node2D" parent="." unique_id=183993929]
+
+[node name="Crowd_maglev_link_0" type="Node2D" parent="NPCs" unique_id=355613355]
 position = Vector2(363, 243)
 metadata/crowd_room = "maglev_link"
 metadata/skin_index = 5
 metadata/pace = 69.0
 metadata/route = PackedVector2Array(-40, 243, 546, 243, 546, 174)
 metadata/lane = Vector2(210, 313)
-[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_maglev_link_0"]
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_maglev_link_0" unique_id=1195242002]
 texture_filter = 1
 position = Vector2(0, -27)
 scale = Vector2(0.5625, 0.5625)
@@ -167,17 +143,26 @@ texture = ExtResource("Residents")
 region_enabled = true
 region_rect = Rect2(0, 2880, 64, 96)
 
-[node name="Crowd_maglev_link_1" type="Node2D" parent="NPCs"]
+[node name="Crowd_maglev_link_1" type="Node2D" parent="NPCs" unique_id=321745334]
 position = Vector2(132, 292)
 metadata/crowd_room = "maglev_link"
 metadata/skin_index = 3
 metadata/pace = 55.0
 metadata/route = PackedVector2Array(690, 292, -35, 292)
 metadata/lane = Vector2(210, 313)
-[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_maglev_link_1"]
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_maglev_link_1" unique_id=928920054]
 texture_filter = 1
 position = Vector2(0, -27)
 scale = Vector2(0.5625, 0.5625)
 texture = ExtResource("Residents")
 region_enabled = true
 region_rect = Rect2(0, 1632, 64, 96)
+
+[node name="Collisions" type="Node2D" parent="." unique_id=412846443]
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=985319821]
+
+[node name="Objectives" type="Node2D" parent="." unique_id=380595673]
+
+[node name="Exits" type="Node2D" parent="." unique_id=1500437735]

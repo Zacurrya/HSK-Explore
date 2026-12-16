@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://bwjqwcke35quj" path="res://assets/art/backgrounds/maglev_interior.png" id="R2"]
 [ext_resource type="Texture2D" uid="uid://d33jr0amcbn1q" path="res://assets/art/backgrounds/rail_window.png" id="R3"]
 [ext_resource type="Texture2D" uid="uid://ckfvaupwrh7sq" path="res://assets/art/props/rail_seat.png" id="R4"]
-[ext_resource type="Shader" path="res://scripts/chapter_01_arrival/maglev_window.gdshader" id="WindowShader"]
+[ext_resource type="Shader" uid="uid://cjkqca7t6h3bx" path="res://scripts/chapter_01_arrival/maglev_window.gdshader" id="WindowShader"]
 
 [sub_resource type="ShaderMaterial" id="WindowMaterial1"]
 shader = ExtResource("WindowShader")
@@ -104,42 +104,42 @@ mouse_filter = 2
 texture = ExtResource("R2")
 
 [node name="Window" type="TextureRect" parent="Environment" unique_id=704005641]
+material = SubResource("WindowMaterial1")
 offset_left = 17.0
 offset_top = 64.0
 offset_right = 143.0
 offset_bottom = 120.0
 mouse_filter = 2
-material = SubResource("WindowMaterial1")
 texture = ExtResource("R3")
 expand_mode = 1
 
 [node name="Window_2" type="TextureRect" parent="Environment" unique_id=774065282]
+material = SubResource("WindowMaterial2")
 offset_left = 177.0
 offset_top = 64.0
 offset_right = 303.0
 offset_bottom = 120.0
 mouse_filter = 2
-material = SubResource("WindowMaterial2")
 texture = ExtResource("R3")
 expand_mode = 1
 
 [node name="Window_3" type="TextureRect" parent="Environment" unique_id=61126318]
+material = SubResource("WindowMaterial3")
 offset_left = 337.0
 offset_top = 64.0
 offset_right = 463.0
 offset_bottom = 120.0
 mouse_filter = 2
-material = SubResource("WindowMaterial3")
 texture = ExtResource("R3")
 expand_mode = 1
 
 [node name="Window_4" type="TextureRect" parent="Environment" unique_id=1895521440]
+material = SubResource("WindowMaterial4")
 offset_left = 497.0
 offset_top = 64.0
 offset_right = 623.0
 offset_bottom = 120.0
 mouse_filter = 2
-material = SubResource("WindowMaterial4")
 texture = ExtResource("R3")
 expand_mode = 1
 

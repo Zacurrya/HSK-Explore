@@ -1,18 +1,17 @@
-[gd_scene format=3 uid="uid://e2m2fg3gqw4e"]
-[ext_resource type="Texture2D" uid="uid://xtoob0one3u0" path="res://assets/art/characters/crowds/pudong_people.png" id="R8"]
+[gd_scene format=4 uid="uid://e2m2fg3gqw4e"]
 
-[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
-
-[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="InteractionBubble"]
 [ext_resource type="Texture2D" uid="uid://nvao8spcyich" path="res://assets/art/props/line_ten.png" id="10_0rc7x"]
 [ext_resource type="Texture2D" uid="uid://b7d2tt3b2g2uc" path="res://assets/art/props/metro_reader.png" id="10_e28pc"]
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="InteractionBubble"]
 [ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
-[ext_resource type="TileSet" path="res://assets/tilesets/airport_native.tres" id="R2"]
+[ext_resource type="TileSet" uid="uid://bi2chag7knvs5" path="res://assets/tilesets/airport_native.tres" id="R2"]
 [ext_resource type="Texture2D" uid="uid://cgcoy4pcliqe" path="res://assets/art/backgrounds/terminal_bays.png" id="R3"]
 [ext_resource type="Texture2D" uid="uid://d34nquwlrg766" path="res://assets/art/props/line_2.png" id="R4"]
 [ext_resource type="Texture2D" uid="uid://dqftrk6i1vnev" path="res://assets/art/props/gate_furniture.png" id="R5"]
 [ext_resource type="Texture2D" uid="uid://bv0to8n7xhsb" path="res://assets/art/props/concourse.png" id="R6"]
 [ext_resource type="Texture2D" uid="uid://qalvorhku3ip" path="res://assets/art/props/ticket_kiosk.png" id="R7"]
+[ext_resource type="Texture2D" uid="uid://xtoob0one3u0" path="res://assets/art/characters/crowds/pudong_people.png" id="R8"]
+[ext_resource type="Texture2D" uid="uid://b87dmdkyuikro" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
 
 [sub_resource type="AtlasTexture" id="Atlas1"]
 atlas = ExtResource("R3")
@@ -54,7 +53,6 @@ color = Color(0.094118, 0.141176, 0.239216, 1)
 texture_filter = 1
 tile_map_data = PackedByteArray("AAAAAAQAAAAIAAAAAAAAAAUAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAgAAAAEAAAAAAAAAAkAAAAMAAAAAAAAAAoAAAAAAAAAAAAAAAsAAAAAAAAAAAABAAQAAAAIAAAAAAABAAUAAAAAAAAAAAABAAYAAAAAAAAAAAABAAcAAAAEAAAAAAABAAgAAAAAAAAAAAABAAkAAAAMAAAAAAABAAoAAAAAAAAAAAABAAsAAAAEAAAAAAACAAQAAAAIAAAAAAACAAUAAAAAAAAAAAACAAYAAAAEAAAAAAACAAcAAAAAAAAAAAACAAgAAAAAAAAAAAACAAkAAAAMAAAAAAACAAoAAAAEAAAAAAACAAsAAAAAAAAAAAADAAQAAAAIAAAAAAADAAUAAAAEAAAAAAADAAYAAAAAAAAAAAADAAcAAAAAAAAAAAADAAgAAAAAAAAAAAADAAkAAAAMAAAAAAADAAoAAAAAAAAAAAADAAsAAAAAAAAAAAAEAAQAAAAIAAAAAAAEAAUAAAAAAAAAAAAEAAYAAAAAAAAAAAAEAAcAAAAAAAAAAAAEAAgAAAAEAAAAAAAEAAkAAAAMAAAAAAAEAAoAAAAAAAAAAAAEAAsAAAAAAAAAAAAFAAQAAAAIAAAAAAAFAAUAAAAAAAAAAAAFAAYAAAAAAAAAAAAFAAcAAAAEAAAAAAAFAAgAAAAAAAAAAAAFAAkAAAAMAAAAAAAFAAoAAAAAAAAAAAAFAAsAAAAEAAAAAAAGAAQAAAAIAAAAAAAGAAUAAAAAAAAAAAAGAAYAAAAEAAAAAAAGAAcAAAAAAAAAAAAGAAgAAAAAAAAAAAAGAAkAAAAMAAAAAAAGAAoAAAAEAAAAAAAGAAsAAAAAAAAAAAAHAAQAAAAIAAAAAAAHAAUAAAAEAAAAAAAHAAYAAAAAAAAAAAAHAAcAAAAAAAAAAAAHAAgAAAAAAAAAAAAHAAkAAAAMAAAAAAAHAAoAAAAAAAAAAAAHAAsAAAAAAAAAAAAIAAQAAAAIAAAAAAAIAAUAAAAAAAAAAAAIAAYAAAAAAAAAAAAIAAcAAAAAAAAAAAAIAAgAAAAEAAAAAAAIAAkAAAAMAAAAAAAIAAoAAAAAAAAAAAAIAAsAAAAAAAAAAAAJAAQAAAAIAAAAAAAJAAUAAAAAAAAAAAAJAAYAAAAAAAAAAAAJAAcAAAAEAAAAAAAJAAgAAAAAAAAAAAAJAAkAAAAMAAAAAAAJAAoAAAAAAAAAAAAJAAsAAAAEAAAAAAAKAAQAAAAIAAAAAAAKAAUAAAAAAAAAAAAKAAYAAAAEAAAAAAAKAAcAAAAAAAAAAAAKAAgAAAAAAAAAAAAKAAkAAAAMAAAAAAAKAAoAAAAEAAAAAAAKAAsAAAAAAAAAAAALAAQAAAAIAAAAAAALAAUAAAAEAAAAAAALAAYAAAAAAAAAAAALAAcAAAAAAAAAAAALAAgAAAAAAAAAAAALAAkAAAAMAAAAAAALAAoAAAAAAAAAAAALAAsAAAAAAAAAAAAMAAQAAAAIAAAAAAAMAAUAAAAAAAAAAAAMAAYAAAAAAAAAAAAMAAcAAAAAAAAAAAAMAAgAAAAEAAAAAAAMAAkAAAAMAAAAAAAMAAoAAAAAAAAAAAAMAAsAAAAAAAAAAAANAAQAAAAIAAAAAAANAAUAAAAAAAAAAAANAAYAAAAAAAAAAAANAAcAAAAEAAAAAAANAAgAAAAAAAAAAAANAAkAAAAMAAAAAAANAAoAAAAAAAAAAAANAAsAAAAEAAAAAAAOAAQAAAAIAAAAAAAOAAUAAAAAAAAAAAAOAAYAAAAEAAAAAAAOAAcAAAAAAAAAAAAOAAgAAAAAAAAAAAAOAAkAAAAMAAAAAAAOAAoAAAAEAAAAAAAOAAsAAAAAAAAAAAAPAAQAAAAIAAAAAAAPAAUAAAAEAAAAAAAPAAYAAAAAAAAAAAAPAAcAAAAAAAAAAAAPAAgAAAAAAAAAAAAPAAkAAAAMAAAAAAAPAAoAAAAAAAAAAAAPAAsAAAAAAAAAAAAQAAQAAAAIAAAAAAAQAAUAAAAAAAAAAAAQAAYAAAAAAAAAAAAQAAcAAAAAAAAAAAAQAAgAAAAEAAAAAAAQAAkAAAAMAAAAAAAQAAoAAAAAAAAAAAAQAAsAAAAAAAAAAAARAAQAAAAIAAAAAAARAAUAAAAAAAAAAAARAAYAAAAAAAAAAAARAAcAAAAEAAAAAAARAAgAAAAAAAAAAAARAAkAAAAMAAAAAAARAAoAAAAAAAAAAAARAAsAAAAEAAAAAAASAAQAAAAIAAAAAAASAAUAAAAAAAAAAAASAAYAAAAEAAAAAAASAAcAAAAAAAAAAAASAAgAAAAAAAAAAAASAAkAAAAMAAAAAAASAAoAAAAEAAAAAAASAAsAAAAAAAAAAAATAAQAAAAIAAAAAAATAAUAAAAEAAAAAAATAAYAAAAAAAAAAAATAAcAAAAAAAAAAAATAAgAAAAAAAAAAAATAAkAAAAMAAAAAAATAAoAAAAAAAAAAAATAAsAAAAAAAAAAAA=")
 tile_set = ExtResource("R2")
-position = Vector2(0, 0)
 
 [node name="TerminalWall" type="TextureRect" parent="Environment" unique_id=622063350]
 offset_right = 640.0
@@ -246,6 +244,22 @@ region_filter_clip_enabled = true
 
 [node name="NPCs" type="Node2D" parent="." unique_id=192844212]
 
+[node name="Crowd_S09_metro_0" type="Node2D" parent="NPCs" unique_id=1625043017]
+position = Vector2(35, 293)
+metadata/crowd_room = "S09-metro"
+metadata/skin_index = 6
+metadata/pace = 65.0
+metadata/route = PackedVector2Array(35, 293, 348, 293)
+metadata/lane = Vector2(210, 313)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_S09_metro_0" unique_id=1527232742]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2784, 64, 96)
+
 [node name="Collisions" type="Node2D" parent="." unique_id=258638136]
 
 [node name="SpawnPoints" type="Node2D" parent="." unique_id=1608255373]
@@ -254,26 +268,10 @@ region_filter_clip_enabled = true
 
 [node name="Exits" type="Node2D" parent="." unique_id=1457256488]
 
-[node name="Crowd_S09_metro_0" type="Node2D" parent="NPCs"]
-position = Vector2(35, 293)
-metadata/crowd_room = "S09-metro"
-metadata/skin_index = 6
-metadata/pace = 65.0
-metadata/route = PackedVector2Array(35, 293, 348, 293)
-metadata/lane = Vector2(210, 313)
-[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_S09_metro_0"]
-texture_filter = 1
-position = Vector2(0, -27)
-scale = Vector2(0.5625, 0.5625)
-texture = ExtResource("Residents")
-region_enabled = true
-region_rect = Rect2(0, 2784, 64, 96)
+[node name="Discoveries" type="Node2D" parent="." unique_id=748671854]
 
-[node name="Discoveries" type="Node2D" parent="."]
-
-[node name="ObjectWord_1" parent="Discoveries" instance=ExtResource("InteractionBubble")]
+[node name="ObjectWord_1" parent="Discoveries" unique_id=1165091359 instance=ExtResource("InteractionBubble")]
 position = Vector2(120, 128)
-kind = "white"
 vocabulary_word = "椅子"
 interaction_offset = Vector2(0, 92)
 room_keys = PackedStringArray("S09-metro")

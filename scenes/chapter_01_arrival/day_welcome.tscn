@@ -1,15 +1,14 @@
-[gd_scene format=3 uid="uid://bnt5xgpigmx5h"]
-[ext_resource type="Texture2D" uid="uid://xtoob0one3u0" path="res://assets/art/characters/crowds/pudong_people.png" id="R7"]
-
-[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
+[gd_scene format=4 uid="uid://bnt5xgpigmx5h"]
 
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="InteractionBubble"]
 [ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
-[ext_resource type="TileSet" path="res://assets/tilesets/airport_native.tres" id="R2"]
+[ext_resource type="TileSet" uid="uid://bi2chag7knvs5" path="res://assets/tilesets/airport_native.tres" id="R2"]
 [ext_resource type="Texture2D" uid="uid://bmcdf6b5wytqn" path="res://assets/art/props/airport_native.png" id="R3"]
 [ext_resource type="Texture2D" uid="uid://dcy4tv5ng2gqi" path="res://assets/art/props/shanghai_metro.png" id="R4"]
 [ext_resource type="Texture2D" uid="uid://dqftrk6i1vnev" path="res://assets/art/props/gate_furniture.png" id="R5"]
 [ext_resource type="Texture2D" uid="uid://bv0to8n7xhsb" path="res://assets/art/props/concourse.png" id="R6"]
+[ext_resource type="Texture2D" uid="uid://xtoob0one3u0" path="res://assets/art/characters/crowds/pudong_people.png" id="R7"]
+[ext_resource type="Texture2D" uid="uid://b87dmdkyuikro" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
 
 [sub_resource type="AtlasTexture" id="Atlas1"]
 atlas = ExtResource("R3")
@@ -89,7 +88,6 @@ color = Color(0.094118, 0.141176, 0.239216, 1)
 texture_filter = 1
 tile_map_data = PackedByteArray("AAAAAAQAAAAIAAAAAAAAAAUAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAgAAAAEAAAAAAAAAAkAAAAMAAAAAAAAAAoAAAAAAAAAAAAAAAsAAAAAAAAAAAABAAQAAAAIAAAAAAABAAUAAAAAAAAAAAABAAYAAAAAAAAAAAABAAcAAAAEAAAAAAABAAgAAAAAAAAAAAABAAkAAAAMAAAAAAABAAoAAAAAAAAAAAABAAsAAAAEAAAAAAACAAQAAAAIAAAAAAACAAUAAAAAAAAAAAACAAYAAAAEAAAAAAACAAcAAAAAAAAAAAACAAgAAAAAAAAAAAACAAkAAAAMAAAAAAACAAoAAAAEAAAAAAACAAsAAAAAAAAAAAADAAQAAAAIAAAAAAADAAUAAAAEAAAAAAADAAYAAAAAAAAAAAADAAcAAAAAAAAAAAADAAgAAAAAAAAAAAADAAkAAAAMAAAAAAADAAoAAAAAAAAAAAADAAsAAAAAAAAAAAAEAAQAAAAIAAAAAAAEAAUAAAAAAAAAAAAEAAYAAAAAAAAAAAAEAAcAAAAAAAAAAAAEAAgAAAAEAAAAAAAEAAkAAAAMAAAAAAAEAAoAAAAAAAAAAAAEAAsAAAAAAAAAAAAFAAQAAAAIAAAAAAAFAAUAAAAAAAAAAAAFAAYAAAAAAAAAAAAFAAcAAAAEAAAAAAAFAAgAAAAAAAAAAAAFAAkAAAAMAAAAAAAFAAoAAAAAAAAAAAAFAAsAAAAEAAAAAAAGAAQAAAAIAAAAAAAGAAUAAAAAAAAAAAAGAAYAAAAEAAAAAAAGAAcAAAAAAAAAAAAGAAgAAAAAAAAAAAAGAAkAAAAMAAAAAAAGAAoAAAAEAAAAAAAGAAsAAAAAAAAAAAAHAAQAAAAIAAAAAAAHAAUAAAAEAAAAAAAHAAYAAAAAAAAAAAAHAAcAAAAAAAAAAAAHAAgAAAAAAAAAAAAHAAkAAAAMAAAAAAAHAAoAAAAAAAAAAAAHAAsAAAAAAAAAAAAIAAQAAAAIAAAAAAAIAAUAAAAAAAAAAAAIAAYAAAAAAAAAAAAIAAcAAAAAAAAAAAAIAAgAAAAEAAAAAAAIAAkAAAAMAAAAAAAIAAoAAAAAAAAAAAAIAAsAAAAAAAAAAAAJAAQAAAAIAAAAAAAJAAUAAAAAAAAAAAAJAAYAAAAAAAAAAAAJAAcAAAAEAAAAAAAJAAgAAAAAAAAAAAAJAAkAAAAMAAAAAAAJAAoAAAAAAAAAAAAJAAsAAAAEAAAAAAAKAAQAAAAIAAAAAAAKAAUAAAAAAAAAAAAKAAYAAAAEAAAAAAAKAAcAAAAAAAAAAAAKAAgAAAAAAAAAAAAKAAkAAAAMAAAAAAAKAAoAAAAEAAAAAAAKAAsAAAAAAAAAAAALAAQAAAAIAAAAAAALAAUAAAAEAAAAAAALAAYAAAAAAAAAAAALAAcAAAAAAAAAAAALAAgAAAAAAAAAAAALAAkAAAAMAAAAAAALAAoAAAAAAAAAAAALAAsAAAAAAAAAAAAMAAQAAAAIAAAAAAAMAAUAAAAAAAAAAAAMAAYAAAAAAAAAAAAMAAcAAAAAAAAAAAAMAAgAAAAEAAAAAAAMAAkAAAAMAAAAAAAMAAoAAAAAAAAAAAAMAAsAAAAAAAAAAAANAAQAAAAIAAAAAAANAAUAAAAAAAAAAAANAAYAAAAAAAAAAAANAAcAAAAEAAAAAAANAAgAAAAAAAAAAAANAAkAAAAMAAAAAAANAAoAAAAAAAAAAAANAAsAAAAEAAAAAAAOAAQAAAAIAAAAAAAOAAUAAAAAAAAAAAAOAAYAAAAEAAAAAAAOAAcAAAAAAAAAAAAOAAgAAAAAAAAAAAAOAAkAAAAMAAAAAAAOAAoAAAAEAAAAAAAOAAsAAAAAAAAAAAAPAAQAAAAIAAAAAAAPAAUAAAAEAAAAAAAPAAYAAAAAAAAAAAAPAAcAAAAAAAAAAAAPAAgAAAAAAAAAAAAPAAkAAAAMAAAAAAAPAAoAAAAAAAAAAAAPAAsAAAAAAAAAAAAQAAQAAAAIAAAAAAAQAAUAAAAAAAAAAAAQAAYAAAAAAAAAAAAQAAcAAAAAAAAAAAAQAAgAAAAEAAAAAAAQAAkAAAAMAAAAAAAQAAoAAAAAAAAAAAAQAAsAAAAAAAAAAAARAAQAAAAIAAAAAAARAAUAAAAAAAAAAAARAAYAAAAAAAAAAAARAAcAAAAEAAAAAAARAAgAAAAAAAAAAAARAAkAAAAMAAAAAAARAAoAAAAAAAAAAAARAAsAAAAEAAAAAAASAAQAAAAIAAAAAAASAAUAAAAAAAAAAAASAAYAAAAEAAAAAAASAAcAAAAAAAAAAAASAAgAAAAAAAAAAAASAAkAAAAMAAAAAAASAAoAAAAEAAAAAAASAAsAAAAAAAAAAAATAAQAAAAIAAAAAAATAAUAAAAEAAAAAAATAAYAAAAAAAAAAAATAAcAAAAAAAAAAAATAAgAAAAAAAAAAAATAAkAAAAMAAAAAAATAAoAAAAAAAAAAAATAAsAAAAAAAAAAAA=")
 tile_set = ExtResource("R2")
-position = Vector2(0, 0)
 
 [node name="Wall" type="TextureRect" parent="Environment" unique_id=2118186778]
 offset_top = 32.0
@@ -272,6 +270,38 @@ expand_mode = 1
 
 [node name="NPCs" type="Node2D" parent="." unique_id=7300209]
 
+[node name="Crowd_day_welcome_0" type="Node2D" parent="NPCs" unique_id=280824965]
+position = Vector2(208, 256)
+metadata/crowd_room = "day_welcome"
+metadata/skin_index = 4
+metadata/pace = 56.0
+metadata/route = PackedVector2Array(-44, 256, 684, 256)
+metadata/lane = Vector2(237, 313)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_welcome_0" unique_id=20680652]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2016, 64, 96)
+
+[node name="Crowd_day_welcome_1" type="Node2D" parent="NPCs" unique_id=2025146104]
+position = Vector2(448, 298)
+metadata/crowd_room = "day_welcome"
+metadata/skin_index = 5
+metadata/pace = 69.0
+metadata/route = PackedVector2Array(684, 298, -44, 298)
+metadata/lane = Vector2(237, 313)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_welcome_1" unique_id=697410844]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2592, 64, 96)
+
 [node name="Collisions" type="Node2D" parent="." unique_id=1741519540]
 
 [node name="SpawnPoints" type="Node2D" parent="." unique_id=910596307]
@@ -289,48 +319,16 @@ position = Vector2(580, 222)
 
 [node name="Exits" type="Node2D" parent="." unique_id=63861510]
 
-[node name="Crowd_day_welcome_0" type="Node2D" parent="NPCs"]
-position = Vector2(208, 256)
-metadata/crowd_room = "day_welcome"
-metadata/skin_index = 4
-metadata/pace = 56.0
-metadata/route = PackedVector2Array(-44, 256, 684, 256)
-metadata/lane = Vector2(237, 313)
-[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_welcome_0"]
-texture_filter = 1
-position = Vector2(0, -27)
-scale = Vector2(0.5625, 0.5625)
-texture = ExtResource("Residents")
-region_enabled = true
-region_rect = Rect2(0, 2016, 64, 96)
+[node name="Discoveries" type="Node2D" parent="." unique_id=769874966]
 
-[node name="Crowd_day_welcome_1" type="Node2D" parent="NPCs"]
-position = Vector2(448, 298)
-metadata/crowd_room = "day_welcome"
-metadata/skin_index = 5
-metadata/pace = 69.0
-metadata/route = PackedVector2Array(684, 298, -44, 298)
-metadata/lane = Vector2(237, 313)
-[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_welcome_1"]
-texture_filter = 1
-position = Vector2(0, -27)
-scale = Vector2(0.5625, 0.5625)
-texture = ExtResource("Residents")
-region_enabled = true
-region_rect = Rect2(0, 2592, 64, 96)
-
-[node name="Discoveries" type="Node2D" parent="."]
-
-[node name="ObjectWord_1" parent="Discoveries" instance=ExtResource("InteractionBubble")]
+[node name="ObjectWord_1" parent="Discoveries" unique_id=706815512 instance=ExtResource("InteractionBubble")]
 position = Vector2(85, 124)
-kind = "white"
 vocabulary_word = "椅子"
 interaction_offset = Vector2(0, 95)
 room_keys = PackedStringArray("day_welcome")
 
-[node name="ObjectWord_2" parent="Discoveries" instance=ExtResource("InteractionBubble")]
+[node name="ObjectWord_2" parent="Discoveries" unique_id=1675866997 instance=ExtResource("InteractionBubble")]
 position = Vector2(249, 115)
-kind = "white"
 vocabulary_word = "水"
 interaction_offset = Vector2(0, 104)
 room_keys = PackedStringArray("day_welcome")

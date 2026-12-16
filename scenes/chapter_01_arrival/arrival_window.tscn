@@ -1,121 +1,119 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene format=3 uid="uid://c526l3sgqkkby"]
 
-[ext_resource type="Script" path="res://scripts/chapter_01_arrival/arrival_window.gd" id="Script"]
-[ext_resource type="Texture2D" path="res://assets/art/cinematics/arrival/pudong_window_night.png" id="View"]
-[ext_resource type="AudioStream" path="res://assets/audio/music/music_night_gate_loop.wav" id="Music"]
-[ext_resource type="StyleBox" path="res://assets/art/ui/arrival_card_style.tres" id="Card"]
-[ext_resource type="Texture2D" path="res://assets/art/ui/back_arrow.png" id="Back"]
+[ext_resource type="Texture2D" uid="uid://c6wmqwaao1u7v" path="res://assets/art/ui/back_arrow.png" id="Back"]
+[ext_resource type="StyleBox" uid="uid://cy1eejmhk43x4" path="res://assets/art/ui/arrival_card_style.tres" id="Card"]
+[ext_resource type="AudioStream" uid="uid://itm6806do806" path="res://assets/audio/music/music_night_gate_loop.wav" id="Music"]
+[ext_resource type="Script" uid="uid://b1jdywrwumtk2" path="res://scripts/chapter_01_arrival/arrival_window.gd" id="Script"]
+[ext_resource type="Texture2D" uid="uid://c3midmcd67fy7" path="res://assets/art/cinematics/arrival/pudong_window_night.png" id="View"]
 
-[node name="ArrivalWindow" type="Node2D"]
+[node name="ArrivalWindow" type="Node2D" unique_id=865967973]
 script = ExtResource("Script")
 
-[node name="WindowView" type="TextureRect" parent="."]
-offset_left = 0
-offset_top = 0
-offset_right = 640
-offset_bottom = 360
+[node name="WindowView" type="TextureRect" parent="." unique_id=1387873528]
+texture_filter = 1
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
 texture = ExtResource("View")
 expand_mode = 1
 stretch_mode = 6
-texture_filter = 1
-mouse_filter = 2
 
-[node name="Music" type="AudioStreamPlayer" parent="."]
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1896843682]
 stream = ExtResource("Music")
-volume_db = -17
+volume_db = -17.0
 
-[node name="HUD" type="CanvasLayer" parent="."]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=171968973]
 layer = 2
 
-[node name="Location" type="Label" parent="HUD"]
-anchor_left = 1
-anchor_right = 1
-anchor_top = 1
-anchor_bottom = 1
-offset_left = -250
-offset_top = -26
-offset_right = -13
-offset_bottom = -5
-text = "PUDONG AIRPORT"
-theme_override_font_sizes/font_size = 12
+[node name="Location" type="Label" parent="HUD" unique_id=1675014819]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -250.0
+offset_top = -26.0
+offset_right = -13.0
+offset_bottom = -5.0
 theme_override_colors/font_color = Color(1, 0.94902, 0.839216, 1)
-horizontal_alignment = 2
-vertical_alignment = 1
-mouse_filter = 2
 theme_override_colors/font_outline_color = Color(0.090196, 0.133333, 0.207843, 1)
 theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 12
+text = "PUDONG AIRPORT"
+horizontal_alignment = 2
+vertical_alignment = 1
 
-[node name="Card" type="PanelContainer" parent="HUD"]
-offset_left = 100
-offset_top = 215
-offset_right = 540
-offset_bottom = 331
+[node name="Card" type="PanelContainer" parent="HUD" unique_id=329742188]
 texture_filter = 1
+offset_left = 100.0
+offset_top = 215.0
+offset_right = 540.0
+offset_bottom = 331.0
 grow_vertical = 0
 theme_override_styles/panel = ExtResource("Card")
 
-[node name="Margin" type="MarginContainer" parent="HUD/Card"]
+[node name="Margin" type="MarginContainer" parent="HUD/Card" unique_id=601619828]
 layout_mode = 2
 theme_override_constants/margin_left = 16
-theme_override_constants/margin_right = 16
 theme_override_constants/margin_top = 9
+theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 9
 
-[node name="Body" type="VBoxContainer" parent="HUD/Card/Margin"]
+[node name="Body" type="VBoxContainer" parent="HUD/Card/Margin" unique_id=2088116290]
 layout_mode = 2
 theme_override_constants/separation = 3
 
-[node name="Speaker" type="Label" parent="HUD/Card/Margin/Body"]
+[node name="Speaker" type="Label" parent="HUD/Card/Margin/Body" unique_id=8698533]
 layout_mode = 2
-text = "CAPTAIN"
-theme_override_font_sizes/font_size = 10
 theme_override_colors/font_color = Color(0.623529, 0.882353, 0.780392, 1)
+theme_override_font_sizes/font_size = 10
+text = "CAPTAIN"
 
-[node name="English" type="Label" parent="HUD/Card/Margin/Body"]
+[node name="English" type="Label" parent="HUD/Card/Margin/Body" unique_id=114789998]
 layout_mode = 2
-text = "Lesson text"
-theme_override_font_sizes/font_size = 12
 theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 12
+text = "Lesson text"
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="Thought" type="Label" parent="HUD/Card/Margin/Body"]
-layout_mode = 2
+[node name="Thought" type="Label" parent="HUD/Card/Margin/Body" unique_id=1064669122]
 visible = false
 custom_minimum_size = Vector2(0, 48)
-text = ""
-theme_override_font_sizes/font_size = 12
+layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.741176, 0.478431, 1)
+theme_override_font_sizes/font_size = 12
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="Actions" type="HBoxContainer" parent="HUD/Card/Margin/Body"]
+[node name="Actions" type="HBoxContainer" parent="HUD/Card/Margin/Body" unique_id=721262718]
 layout_mode = 2
 
-[node name="Back" type="Button" parent="HUD/Card/Margin/Body/Actions"]
+[node name="Back" type="Button" parent="HUD/Card/Margin/Body/Actions" unique_id=1687896838]
+custom_minimum_size = Vector2(32, 24)
 layout_mode = 2
+size_flags_vertical = 4
 tooltip_text = "Back"
 accessibility_name = "Back"
-custom_minimum_size = Vector2(32, 24)
-size_flags_vertical = 4
 icon = ExtResource("Back")
 icon_alignment = 1
 
-[node name="Spacer" type="Control" parent="HUD/Card/Margin/Body/Actions"]
+[node name="Spacer" type="Control" parent="HUD/Card/Margin/Body/Actions" unique_id=8523505]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Next" type="Button" parent="HUD/Card/Margin/Body/Actions"]
-layout_mode = 2
+[node name="Next" type="Button" parent="HUD/Card/Margin/Body/Actions" unique_id=581402850]
 custom_minimum_size = Vector2(80, 24)
+layout_mode = 2
 text = "NEXT"
 
-[node name="Fade" type="ColorRect" parent="HUD"]
-anchor_right = 1
-anchor_bottom = 1
+[node name="Fade" type="ColorRect" parent="HUD" unique_id=1245862946]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 1)
-modulate = Color(1, 1, 1, 0)
 mouse_filter = 2
+color = Color(0, 0, 0, 1)
