@@ -1,6 +1,8 @@
 extends RefCounted
 ## player motion: feature logic; Journey retains session and UI ownership.
 var game
+var touch_stick: Control
+const TouchStick := preload("res://scenes/ui/touch_joystick.tscn")
 const Art := preload("res://scripts/journey/world_renderer.gd")
 const MaglevPhase = preload("res://scripts/chapter_01_arrival/transit_journey.gd").MaglevPhase
 
@@ -8,6 +10,12 @@ func _init(host) -> void:
 	game = host
 
 func tick(delta: float) -> void:
+	if OS.has_feature("mobile") or DisplayServer.is_touchscreen_available():
+		if not is_instance_valid(touch_stick):
+			touch_stick = TouchStick.instantiate()
+			touch_stick.z_index = 20
+			game.add_child(touch_stick)
+		touch_stick.visible = game.walking and not game.fade.busy and not game.book_only
 	var audible = false
 	for passenger in game.art.traffic.people:
 		if absf(passenger.feet.x-game.art.feet.x)<310 and absf(passenger.feet.y-game.art.feet.y)<110:
@@ -45,6 +53,8 @@ func tick(delta: float) -> void:
 		else:
 			game.art.marker = 0
 	var direction = Input.get_vector("ui_left","ui_right","ui_up","ui_down")
+	if is_instance_valid(touch_stick) and touch_stick.visible:
+		direction += touch_stick.direction
 	var stick = Vector2(Input.get_joy_axis(0,JOY_AXIS_LEFT_X),Input.get_joy_axis(0,JOY_AXIS_LEFT_Y))
 	if stick.length()>0.25:
 		direction += stick
