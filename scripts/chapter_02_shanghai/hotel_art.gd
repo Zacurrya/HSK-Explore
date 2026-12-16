@@ -4,6 +4,7 @@ const SHEET := preload("res://assets/art/props/river_hotel.png")
 const Passenger := preload("res://scripts/characters/walking_passenger.gd")
 const Traveller := preload("res://scripts/characters/traveller.gd")
 var guest: Passenger
+var janitor_skin: Texture2D
 
 func tile(a,u:int,v:int,w:int,h:int,x:int,y:int) -> void:
 	a._piece(Rect2(x,y,w*32,h*32),Rect2(u*32,v*32,w*32,h*32),SHEET)
@@ -45,6 +46,11 @@ func hall(a,breakfast:bool) -> void:
 
 func corridor(a) -> void:
 	a.layout_chunk("hotel_corridor",corridor_layout.bind(a))
+	if janitor_skin == null:
+		janitor_skin = Traveller.sheet(3,[1,0,4,0,0,1,0])
+	a._piece(Rect2(428,172,40,60),Rect2(0,0,64,96),Traveller.idle(janitor_skin,a.elapsed))
+	if a.feet.distance_to(Vector2(448,232)) < 75:
+		a._bubble(Vector2(448,163),"blue",true)
 	if guest==null and is_instance_valid(a.locations):
 		var actors: Array = a.locations.crowd_nodes("hotel_corridor")
 		if not actors.is_empty():
