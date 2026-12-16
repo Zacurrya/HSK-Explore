@@ -37,8 +37,14 @@ func advance(delta: float, player: Vector2, others: Array) -> void:
 			next.y = move_toward(feet.y,clampf(side,lane.x,lane.y),step)
 		elif not horizontal and absf(player.x-target.x)<30:
 			next.x = move_toward(feet.x,player.x+(31 if feet.x>=player.x else -31),step)
+		elif horizontal:
+			next.y = move_toward(feet.y,target.y,step*.85)
+		else:
+			next.x = move_toward(feet.x,target.x,step*.85)
 	elif horizontal:
-		next.y = move_toward(feet.y,target.y,step*.65)
+		next.y = move_toward(feet.y,target.y,step*.85)
+	else:
+		next.x = move_toward(feet.x,target.x,step*.85)
 	if overlaps(next,player):
 		if horizontal:
 			next.x = feet.x
