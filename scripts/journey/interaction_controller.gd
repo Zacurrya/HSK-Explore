@@ -10,7 +10,12 @@ const MINT := Color("#9ce6d8")
 func _init(host) -> void:
 	game = host
 
+func _near_janitor() -> bool:
+	return game.art.room == "hotel_corridor" and game.art.feet.distance_to(Vector2(448,232)) < 40
+
 func _near() -> bool:
+	if _near_janitor():
+		return true
 	if not game.checkpoint.boss.is_empty() and game.art.feet.distance_to(Vector2(game.checkpoint.boss.at[0],game.checkpoint.boss.at[1]))<45:
 		return true
 	if game.chapter.active:
@@ -81,6 +86,14 @@ func _interact() -> void:
 	if not game.walking:
 		return
 	_update_interaction()
+	if _near_janitor():
+		game._note("Housekeeper","你好！ I'm cleaning the rooms. Before you go, do you remember how to say thank you?",func():
+			if game.book.records.has("谢谢"):
+				game._recall("谢谢","How do you say thank you?",func():
+					game._note("Housekeeper","不客气！ You're welcome. Enjoy your stay!",game._return_to_place))
+			else:
+				game._note("Housekeeper","谢谢 means thank you.",game._return_to_place))
+		return
 	var dining_action: String = game.art.hongqiao.dining.nearby(game.art)
 	if game.chapter.active and dining_action!="":
 		game.art.hongqiao.dining.interact(game,dining_action)
