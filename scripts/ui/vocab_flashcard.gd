@@ -147,7 +147,7 @@ func _init(word: String, pinyin: String, meaning: String, recall_mode := "learn"
 			move_child(answer_field,word_row.get_index())
 	if mode != "learn" and touch_keyboard_enabled():
 		configure_touch_field(answer_field)
-		add_child(make_touch_keyboard(answer_field))
+
 	if mode != "pinyin":
 		_add_pronunciation(word,word_row)
 	else:
@@ -173,18 +173,18 @@ static func make_touch_keyboard(answer_field: LineEdit) -> VBoxContainer:
 		keyboard.add_child(row)
 		for i in range(letters.length()):
 			var letter: String = letters.substr(i,1)
-			_touch_key(row,letter,Vector2(24,22),func(): answer_field.insert_text_at_caret(letter))
+			_touch_key(row,letter,Vector2(40,32),func(): answer_field.insert_text_at_caret(letter))
+		if letters == "qwertyuiop":
+			_touch_key(row,"⌫",Vector2(52,32),func():
+				if answer_field.has_selection():
+					answer_field.delete_text(answer_field.get_selection_from_column(),answer_field.get_selection_to_column())
+				elif answer_field.caret_column > 0:
+					answer_field.delete_text(answer_field.caret_column-1,answer_field.caret_column))
 	var actions := HBoxContainer.new()
 	actions.alignment = BoxContainer.ALIGNMENT_CENTER
 	keyboard.add_child(actions)
-	_touch_key(actions,"Space",Vector2(100,22),func(): answer_field.insert_text_at_caret(" "))
-	_touch_key(actions,"⌫",Vector2(48,22),func():
-		if answer_field.has_selection():
-			answer_field.delete_text(answer_field.get_selection_from_column(),answer_field.get_selection_to_column())
-		elif answer_field.caret_column > 0:
-			answer_field.delete_text(answer_field.caret_column-1,answer_field.caret_column)
-	)
-	_touch_key(actions,"Enter",Vector2(65,22),func(): answer_field.text_submitted.emit(answer_field.text))
+	_touch_key(actions,"Space",Vector2(320,32),func(): answer_field.insert_text_at_caret(" "))
+	_touch_key(actions,"Enter",Vector2(100,32),func(): answer_field.text_submitted.emit(answer_field.text))
 
 	return keyboard
 
@@ -193,7 +193,8 @@ static func _touch_key(row: HBoxContainer, caption: String, minimum: Vector2, ac
 	key.text = caption
 	key.custom_minimum_size = minimum
 	key.focus_mode = Control.FOCUS_NONE
-	key.add_theme_font_size_override("font_size",12)
+	key.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	key.add_theme_font_size_override("font_size",16)
 	row.add_child(key)
 	key.pressed.connect(action)
 
