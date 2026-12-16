@@ -1,16 +1,11 @@
 [gd_scene format=3 uid="uid://bxfkx8w7jb08c"]
 
-[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
-
 [ext_resource type="Texture2D" uid="uid://b7d2tt3b2g2uc" path="res://assets/art/props/metro_reader.png" id="3_jpadt"]
 [ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
 [ext_resource type="Texture2D" uid="uid://cumedm54512k5" path="res://assets/art/props/hongqiao.png" id="R2"]
+[ext_resource type="Texture2D" uid="uid://b87dmdkyuikro" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
 
 [sub_resource type="AtlasTexture" id="Atlas1"]
-atlas = ExtResource("R2")
-region = Rect2(0, 192, 128, 128)
-
-[sub_resource type="AtlasTexture" id="Atlas2"]
 atlas = ExtResource("R2")
 region = Rect2(0, 192, 128, 128)
 
@@ -18,15 +13,7 @@ region = Rect2(0, 192, 128, 128)
 atlas = ExtResource("R2")
 region = Rect2(0, 192, 128, 128)
 
-[sub_resource type="AtlasTexture" id="Atlas4"]
-atlas = ExtResource("R2")
-region = Rect2(0, 192, 128, 128)
-
 [sub_resource type="AtlasTexture" id="Atlas5"]
-atlas = ExtResource("R2")
-region = Rect2(0, 192, 128, 128)
-
-[sub_resource type="AtlasTexture" id="Atlas6"]
 atlas = ExtResource("R2")
 region = Rect2(0, 192, 128, 128)
 
@@ -34,15 +21,7 @@ region = Rect2(0, 192, 128, 128)
 atlas = ExtResource("R2")
 region = Rect2(0, 192, 128, 128)
 
-[sub_resource type="AtlasTexture" id="Atlas8"]
-atlas = ExtResource("R2")
-region = Rect2(0, 192, 128, 128)
-
 [sub_resource type="AtlasTexture" id="Atlas9"]
-atlas = ExtResource("R2")
-region = Rect2(0, 192, 128, 128)
-
-[sub_resource type="AtlasTexture" id="Atlas10"]
 atlas = ExtResource("R2")
 region = Rect2(0, 192, 128, 128)
 
@@ -50,23 +29,11 @@ region = Rect2(0, 192, 128, 128)
 atlas = ExtResource("R2")
 region = Rect2(0, 192, 128, 128)
 
-[sub_resource type="AtlasTexture" id="Atlas12"]
-atlas = ExtResource("R2")
-region = Rect2(0, 192, 128, 128)
-
 [sub_resource type="AtlasTexture" id="Atlas13"]
 atlas = ExtResource("R2")
 region = Rect2(0, 192, 128, 128)
 
-[sub_resource type="AtlasTexture" id="Atlas14"]
-atlas = ExtResource("R2")
-region = Rect2(0, 192, 128, 128)
-
 [sub_resource type="AtlasTexture" id="Atlas15"]
-atlas = ExtResource("R2")
-region = Rect2(0, 192, 128, 128)
-
-[sub_resource type="AtlasTexture" id="Atlas16"]
 atlas = ExtResource("R2")
 region = Rect2(0, 192, 128, 128)
 
@@ -129,14 +96,6 @@ mouse_filter = 2
 texture = SubResource("Atlas1")
 expand_mode = 1
 
-[node name="Floor_2" type="TextureRect" parent="Environment" unique_id=1480343086]
-offset_top = 320.0
-offset_right = 128.0
-offset_bottom = 448.0
-mouse_filter = 2
-texture = SubResource("Atlas2")
-expand_mode = 1
-
 [node name="Floor_3" type="TextureRect" parent="Environment" unique_id=2117807848]
 offset_left = 128.0
 offset_top = 192.0
@@ -144,15 +103,6 @@ offset_right = 256.0
 offset_bottom = 320.0
 mouse_filter = 2
 texture = SubResource("Atlas3")
-expand_mode = 1
-
-[node name="Floor_4" type="TextureRect" parent="Environment" unique_id=385656144]
-offset_left = 128.0
-offset_top = 320.0
-offset_right = 256.0
-offset_bottom = 448.0
-mouse_filter = 2
-texture = SubResource("Atlas4")
 expand_mode = 1
 
 [node name="Floor_5" type="TextureRect" parent="Environment" unique_id=2008078823]
@@ -164,15 +114,6 @@ mouse_filter = 2
 texture = SubResource("Atlas5")
 expand_mode = 1
 
-[node name="Floor_6" type="TextureRect" parent="Environment" unique_id=1686601177]
-offset_left = 256.0
-offset_top = 320.0
-offset_right = 384.0
-offset_bottom = 448.0
-mouse_filter = 2
-texture = SubResource("Atlas6")
-expand_mode = 1
-
 [node name="Floor_7" type="TextureRect" parent="Environment" unique_id=1055690515]
 offset_left = 384.0
 offset_top = 192.0
@@ -180,15 +121,6 @@ offset_right = 512.0
 offset_bottom = 320.0
 mouse_filter = 2
 texture = SubResource("Atlas7")
-expand_mode = 1
-
-[node name="Floor_8" type="TextureRect" parent="Environment" unique_id=313473488]
-offset_left = 384.0
-offset_top = 320.0
-offset_right = 512.0
-offset_bottom = 448.0
-mouse_filter = 2
-texture = SubResource("Atlas8")
 expand_mode = 1
 
 [node name="Floor_9" type="TextureRect" parent="Environment" unique_id=799943187]
@@ -200,15 +132,6 @@ mouse_filter = 2
 texture = SubResource("Atlas9")
 expand_mode = 1
 
-[node name="Floor_10" type="TextureRect" parent="Environment" unique_id=885392702]
-offset_left = 512.0
-offset_top = 320.0
-offset_right = 640.0
-offset_bottom = 448.0
-mouse_filter = 2
-texture = SubResource("Atlas10")
-expand_mode = 1
-
 [node name="Floor_11" type="TextureRect" parent="Environment" unique_id=1206253566]
 offset_left = 640.0
 offset_top = 192.0
@@ -216,15 +139,6 @@ offset_right = 768.0
 offset_bottom = 320.0
 mouse_filter = 2
 texture = SubResource("Atlas11")
-expand_mode = 1
-
-[node name="Floor_12" type="TextureRect" parent="Environment" unique_id=172073344]
-offset_left = 640.0
-offset_top = 320.0
-offset_right = 768.0
-offset_bottom = 448.0
-mouse_filter = 2
-texture = SubResource("Atlas12")
 expand_mode = 1
 
 [node name="Floor_13" type="TextureRect" parent="Environment" unique_id=207995798]
@@ -236,15 +150,6 @@ mouse_filter = 2
 texture = SubResource("Atlas13")
 expand_mode = 1
 
-[node name="Floor_14" type="TextureRect" parent="Environment" unique_id=2118915681]
-offset_left = 768.0
-offset_top = 320.0
-offset_right = 896.0
-offset_bottom = 448.0
-mouse_filter = 2
-texture = SubResource("Atlas14")
-expand_mode = 1
-
 [node name="Floor_15" type="TextureRect" parent="Environment" unique_id=2061691042]
 offset_left = 896.0
 offset_top = 192.0
@@ -252,15 +157,6 @@ offset_right = 1024.0
 offset_bottom = 320.0
 mouse_filter = 2
 texture = SubResource("Atlas15")
-expand_mode = 1
-
-[node name="Floor_16" type="TextureRect" parent="Environment" unique_id=625940525]
-offset_left = 896.0
-offset_top = 320.0
-offset_right = 1024.0
-offset_bottom = 448.0
-mouse_filter = 2
-texture = SubResource("Atlas16")
 expand_mode = 1
 
 [node name="Wall" type="TextureRect" parent="Environment" unique_id=1128271178]

@@ -386,12 +386,6 @@ texture = ExtResource("R4")
 [node name="Carriage1" type="Node2D" parent="Environment" unique_id=216889630]
 position = Vector2(270, 48)
 
-[node name="Background" type="ColorRect" parent="Environment/Carriage1" unique_id=565203153]
-offset_right = 45.0
-offset_bottom = 19.0
-mouse_filter = 2
-color = Color(0.094118, 0.141176, 0.239216, 1)
-
 [node name="Highlight" type="ColorRect" parent="Environment/Carriage1" unique_id=2041514183]
 offset_right = 45.0
 offset_bottom = 1.0
@@ -399,8 +393,10 @@ mouse_filter = 2
 color = Color(0.454902, 0.521569, 0.607843, 1)
 
 [node name="Text" type="Label" parent="Environment/Carriage1" unique_id=46754677]
-offset_left = 9.0
-offset_top = 1.0
+offset_left = 10.0
+offset_top = 109.0
+offset_right = 24.0
+offset_bottom = 131.0
 theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 14
@@ -409,12 +405,6 @@ text = "一"
 [node name="Carriage2" type="Node2D" parent="Environment" unique_id=136977786]
 position = Vector2(409, 48)
 
-[node name="Background" type="ColorRect" parent="Environment/Carriage2" unique_id=96465400]
-offset_right = 45.0
-offset_bottom = 19.0
-mouse_filter = 2
-color = Color(0.094118, 0.141176, 0.239216, 1)
-
 [node name="Highlight" type="ColorRect" parent="Environment/Carriage2" unique_id=1122016638]
 offset_right = 45.0
 offset_bottom = 1.0
@@ -422,8 +412,10 @@ mouse_filter = 2
 color = Color(0.454902, 0.521569, 0.607843, 1)
 
 [node name="Text" type="Label" parent="Environment/Carriage2" unique_id=1715883004]
-offset_left = 9.0
-offset_top = 1.0
+offset_left = 10.0
+offset_top = 109.0
+offset_right = 24.0
+offset_bottom = 131.0
 theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 14
@@ -432,12 +424,6 @@ text = "二"
 [node name="Carriage3" type="Node2D" parent="Environment" unique_id=10262403]
 position = Vector2(544, 48)
 
-[node name="Background" type="ColorRect" parent="Environment/Carriage3" unique_id=921321496]
-offset_right = 45.0
-offset_bottom = 19.0
-mouse_filter = 2
-color = Color(0.094118, 0.141176, 0.239216, 1)
-
 [node name="Highlight" type="ColorRect" parent="Environment/Carriage3" unique_id=1022292727]
 offset_right = 45.0
 offset_bottom = 1.0
@@ -445,8 +431,10 @@ mouse_filter = 2
 color = Color(0.454902, 0.521569, 0.607843, 1)
 
 [node name="Text" type="Label" parent="Environment/Carriage3" unique_id=2019282064]
-offset_left = 9.0
-offset_top = 1.0
+offset_left = 10.0
+offset_top = 109.0
+offset_right = 24.0
+offset_bottom = 131.0
 theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 14
@@ -468,8 +456,10 @@ mouse_filter = 2
 color = Color(0.454902, 0.521569, 0.607843, 1)
 
 [node name="Text" type="Label" parent="Environment/Destination" unique_id=555763583]
-offset_left = 9.0
+offset_left = 11.0
 offset_top = 1.0
+offset_right = 116.0
+offset_bottom = 16.0
 theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
@@ -679,7 +669,7 @@ region_enabled = true
 region_rect = Rect2(0, 2976, 64, 96)
 
 [node name="Crowd_maglev_platform_1" type="Node2D" parent="NPCs" unique_id=1696945282]
-position = Vector2(705, 299)
+position = Vector2(348.815, 222.49)
 metadata/crowd_room = "maglev_platform"
 metadata/skin_index = 6
 metadata/pace = 78.0
@@ -688,7 +678,7 @@ metadata/lane = Vector2(210, 313)
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_maglev_platform_1" unique_id=732356132]
 texture_filter = 1
-position = Vector2(0, -27)
+position = Vector2(-2.0000305, -3)
 scale = Vector2(0.5625, 0.5625)
 texture = ExtResource("Residents")
 region_enabled = true

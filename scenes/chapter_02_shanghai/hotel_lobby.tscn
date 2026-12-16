@@ -1,11 +1,10 @@
-[gd_scene load_steps=45 format=3]
-[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/pudong_people.png" id="R3"]
-
-[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
+[gd_scene format=3 uid="uid://b6lltq50xuqwh"]
 
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="InteractionBubble"]
-[ext_resource type="Font" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
-[ext_resource type="Texture2D" path="res://assets/art/props/river_hotel.png" id="R2"]
+[ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
+[ext_resource type="Texture2D" uid="uid://eaaaabs7n0eh" path="res://assets/art/props/river_hotel.png" id="R2"]
+[ext_resource type="Texture2D" uid="uid://xtoob0one3u0" path="res://assets/art/characters/crowds/pudong_people.png" id="R3"]
+[ext_resource type="Texture2D" uid="uid://b87dmdkyuikro" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
 
 [sub_resource type="AtlasTexture" id="Atlas1"]
 atlas = ExtResource("R2")
@@ -163,503 +162,471 @@ region = Rect2(128, 576, 128, 192)
 atlas = ExtResource("R2")
 region = Rect2(416, 64, 192, 64)
 
-[node name="HotelLobby" type="Node2D"]
+[node name="HotelLobby" type="Node2D" unique_id=1809686421]
 texture_filter = 1
 metadata/native_chunks = PackedStringArray("hotel_reception", "airport_floor")
 metadata/world_origin_x = 0
 metadata/scroll_x = true
 
-[node name="Environment" type="Node2D" parent="."]
+[node name="Environment" type="Node2D" parent="." unique_id=1731363013]
 
-
-[node name="NPCs" type="Node2D" parent="."]
-
-
-[node name="Collisions" type="Node2D" parent="."]
-
-
-[node name="SpawnPoints" type="Node2D" parent="."]
-
-
-[node name="Objectives" type="Node2D" parent="."]
-
-
-[node name="Exits" type="Node2D" parent="."]
-
-
-[node name="HotelBackground" type="ColorRect" parent="Environment"]
-offset_left = 0
-offset_top = 0
-offset_right = 640
-offset_bottom = 360
+[node name="HotelBackground" type="ColorRect" parent="Environment" unique_id=376784399]
+offset_right = 640.0
+offset_bottom = 360.0
 mouse_filter = 2
 color = Color(0.098039, 0.090196, 0.145098, 1)
 
-[node name="Wall" type="TextureRect" parent="Environment"]
-offset_left = 0
-offset_top = 32
-offset_right = 128
-offset_bottom = 160
+[node name="Wall" type="TextureRect" parent="Environment" unique_id=2106170206]
+offset_top = 32.0
+offset_right = 128.0
+offset_bottom = 160.0
 mouse_filter = 2
 texture = SubResource("Atlas1")
 expand_mode = 1
 
-[node name="Floor" type="TextureRect" parent="Environment"]
-offset_left = 0
-offset_top = 160
-offset_right = 128
-offset_bottom = 224
+[node name="Floor" type="TextureRect" parent="Environment" unique_id=538100168]
+offset_top = 160.0
+offset_right = 128.0
+offset_bottom = 224.0
 mouse_filter = 2
 texture = SubResource("Atlas2")
 expand_mode = 1
 
-[node name="Floor_2" type="TextureRect" parent="Environment"]
-offset_left = 0
-offset_top = 224
-offset_right = 128
-offset_bottom = 288
+[node name="Floor_2" type="TextureRect" parent="Environment" unique_id=724038421]
+offset_top = 224.0
+offset_right = 128.0
+offset_bottom = 288.0
 mouse_filter = 2
 texture = SubResource("Atlas3")
 expand_mode = 1
 
-[node name="Floor_3" type="TextureRect" parent="Environment"]
-offset_left = 0
-offset_top = 288
-offset_right = 128
-offset_bottom = 352
+[node name="Floor_3" type="TextureRect" parent="Environment" unique_id=108484252]
+offset_top = 288.0
+offset_right = 128.0
+offset_bottom = 352.0
 mouse_filter = 2
 texture = SubResource("Atlas4")
 expand_mode = 1
 
-[node name="Floor_4" type="TextureRect" parent="Environment"]
-offset_left = 0
-offset_top = 352
-offset_right = 128
-offset_bottom = 416
+[node name="Floor_4" type="TextureRect" parent="Environment" unique_id=595780259]
+offset_top = 352.0
+offset_right = 128.0
+offset_bottom = 416.0
 mouse_filter = 2
 texture = SubResource("Atlas5")
 expand_mode = 1
 
-[node name="Wall_2" type="TextureRect" parent="Environment"]
-offset_left = 128
-offset_top = 32
-offset_right = 256
-offset_bottom = 160
+[node name="Wall_2" type="TextureRect" parent="Environment" unique_id=107653302]
+offset_left = 128.0
+offset_top = 32.0
+offset_right = 256.0
+offset_bottom = 160.0
 mouse_filter = 2
 texture = SubResource("Atlas6")
 expand_mode = 1
 
-[node name="Floor_5" type="TextureRect" parent="Environment"]
-offset_left = 128
-offset_top = 160
-offset_right = 256
-offset_bottom = 224
+[node name="Floor_5" type="TextureRect" parent="Environment" unique_id=1052379672]
+offset_left = 128.0
+offset_top = 160.0
+offset_right = 256.0
+offset_bottom = 224.0
 mouse_filter = 2
 texture = SubResource("Atlas7")
 expand_mode = 1
 
-[node name="Floor_6" type="TextureRect" parent="Environment"]
-offset_left = 128
-offset_top = 224
-offset_right = 256
-offset_bottom = 288
+[node name="Floor_6" type="TextureRect" parent="Environment" unique_id=1764146623]
+offset_left = 128.0
+offset_top = 224.0
+offset_right = 256.0
+offset_bottom = 288.0
 mouse_filter = 2
 texture = SubResource("Atlas8")
 expand_mode = 1
 
-[node name="Floor_7" type="TextureRect" parent="Environment"]
-offset_left = 128
-offset_top = 288
-offset_right = 256
-offset_bottom = 352
+[node name="Floor_7" type="TextureRect" parent="Environment" unique_id=187086542]
+offset_left = 128.0
+offset_top = 288.0
+offset_right = 256.0
+offset_bottom = 352.0
 mouse_filter = 2
 texture = SubResource("Atlas9")
 expand_mode = 1
 
-[node name="Floor_8" type="TextureRect" parent="Environment"]
-offset_left = 128
-offset_top = 352
-offset_right = 256
-offset_bottom = 416
+[node name="Floor_8" type="TextureRect" parent="Environment" unique_id=994181515]
+offset_left = 128.0
+offset_top = 352.0
+offset_right = 256.0
+offset_bottom = 416.0
 mouse_filter = 2
 texture = SubResource("Atlas10")
 expand_mode = 1
 
-[node name="Wall_3" type="TextureRect" parent="Environment"]
-offset_left = 256
-offset_top = 32
-offset_right = 384
-offset_bottom = 160
+[node name="Wall_3" type="TextureRect" parent="Environment" unique_id=1919052202]
+offset_left = 256.0
+offset_top = 32.0
+offset_right = 384.0
+offset_bottom = 160.0
 mouse_filter = 2
 texture = SubResource("Atlas11")
 expand_mode = 1
 
-[node name="Floor_9" type="TextureRect" parent="Environment"]
-offset_left = 256
-offset_top = 160
-offset_right = 384
-offset_bottom = 224
+[node name="Floor_9" type="TextureRect" parent="Environment" unique_id=294485327]
+offset_left = 256.0
+offset_top = 160.0
+offset_right = 384.0
+offset_bottom = 224.0
 mouse_filter = 2
 texture = SubResource("Atlas12")
 expand_mode = 1
 
-[node name="Floor_10" type="TextureRect" parent="Environment"]
-offset_left = 256
-offset_top = 224
-offset_right = 384
-offset_bottom = 288
+[node name="Floor_10" type="TextureRect" parent="Environment" unique_id=1135058230]
+offset_left = 256.0
+offset_top = 224.0
+offset_right = 384.0
+offset_bottom = 288.0
 mouse_filter = 2
 texture = SubResource("Atlas13")
 expand_mode = 1
 
-[node name="Floor_11" type="TextureRect" parent="Environment"]
-offset_left = 256
-offset_top = 288
-offset_right = 384
-offset_bottom = 352
+[node name="Floor_11" type="TextureRect" parent="Environment" unique_id=156592242]
+offset_left = 256.0
+offset_top = 288.0
+offset_right = 384.0
+offset_bottom = 352.0
 mouse_filter = 2
 texture = SubResource("Atlas14")
 expand_mode = 1
 
-[node name="Floor_12" type="TextureRect" parent="Environment"]
-offset_left = 256
-offset_top = 352
-offset_right = 384
-offset_bottom = 416
+[node name="Floor_12" type="TextureRect" parent="Environment" unique_id=1288687961]
+offset_left = 256.0
+offset_top = 352.0
+offset_right = 384.0
+offset_bottom = 416.0
 mouse_filter = 2
 texture = SubResource("Atlas15")
 expand_mode = 1
 
-[node name="Wall_4" type="TextureRect" parent="Environment"]
-offset_left = 384
-offset_top = 32
-offset_right = 512
-offset_bottom = 160
+[node name="Wall_4" type="TextureRect" parent="Environment" unique_id=2028066554]
+offset_left = 384.0
+offset_top = 32.0
+offset_right = 512.0
+offset_bottom = 160.0
 mouse_filter = 2
 texture = SubResource("Atlas16")
 expand_mode = 1
 
-[node name="Floor_13" type="TextureRect" parent="Environment"]
-offset_left = 384
-offset_top = 160
-offset_right = 512
-offset_bottom = 224
+[node name="Floor_13" type="TextureRect" parent="Environment" unique_id=1395003180]
+offset_left = 384.0
+offset_top = 160.0
+offset_right = 512.0
+offset_bottom = 224.0
 mouse_filter = 2
 texture = SubResource("Atlas17")
 expand_mode = 1
 
-[node name="Floor_14" type="TextureRect" parent="Environment"]
-offset_left = 384
-offset_top = 224
-offset_right = 512
-offset_bottom = 288
+[node name="Floor_14" type="TextureRect" parent="Environment" unique_id=2113295585]
+offset_left = 384.0
+offset_top = 224.0
+offset_right = 512.0
+offset_bottom = 288.0
 mouse_filter = 2
 texture = SubResource("Atlas18")
 expand_mode = 1
 
-[node name="Floor_15" type="TextureRect" parent="Environment"]
-offset_left = 384
-offset_top = 288
-offset_right = 512
-offset_bottom = 352
+[node name="Floor_15" type="TextureRect" parent="Environment" unique_id=1920868668]
+offset_left = 384.0
+offset_top = 288.0
+offset_right = 512.0
+offset_bottom = 352.0
 mouse_filter = 2
 texture = SubResource("Atlas19")
 expand_mode = 1
 
-[node name="Floor_16" type="TextureRect" parent="Environment"]
-offset_left = 384
-offset_top = 352
-offset_right = 512
-offset_bottom = 416
+[node name="Floor_16" type="TextureRect" parent="Environment" unique_id=2015092681]
+offset_left = 384.0
+offset_top = 352.0
+offset_right = 512.0
+offset_bottom = 416.0
 mouse_filter = 2
 texture = SubResource("Atlas20")
 expand_mode = 1
 
-[node name="Wall_5" type="TextureRect" parent="Environment"]
-offset_left = 512
-offset_top = 32
-offset_right = 640
-offset_bottom = 160
+[node name="Wall_5" type="TextureRect" parent="Environment" unique_id=2116041881]
+offset_left = 512.0
+offset_top = 32.0
+offset_right = 640.0
+offset_bottom = 160.0
 mouse_filter = 2
 texture = SubResource("Atlas21")
 expand_mode = 1
 
-[node name="Floor_17" type="TextureRect" parent="Environment"]
-offset_left = 512
-offset_top = 160
-offset_right = 640
-offset_bottom = 224
+[node name="Floor_17" type="TextureRect" parent="Environment" unique_id=2023010172]
+offset_left = 512.0
+offset_top = 160.0
+offset_right = 640.0
+offset_bottom = 224.0
 mouse_filter = 2
 texture = SubResource("Atlas22")
 expand_mode = 1
 
-[node name="Floor_18" type="TextureRect" parent="Environment"]
-offset_left = 512
-offset_top = 224
-offset_right = 640
-offset_bottom = 288
+[node name="Floor_18" type="TextureRect" parent="Environment" unique_id=98051070]
+offset_left = 512.0
+offset_top = 224.0
+offset_right = 640.0
+offset_bottom = 288.0
 mouse_filter = 2
 texture = SubResource("Atlas23")
 expand_mode = 1
 
-[node name="Floor_19" type="TextureRect" parent="Environment"]
-offset_left = 512
-offset_top = 288
-offset_right = 640
-offset_bottom = 352
+[node name="Floor_19" type="TextureRect" parent="Environment" unique_id=1508660825]
+offset_left = 512.0
+offset_top = 288.0
+offset_right = 640.0
+offset_bottom = 352.0
 mouse_filter = 2
 texture = SubResource("Atlas24")
 expand_mode = 1
 
-[node name="Floor_20" type="TextureRect" parent="Environment"]
-offset_left = 512
-offset_top = 352
-offset_right = 640
-offset_bottom = 416
+[node name="Floor_20" type="TextureRect" parent="Environment" unique_id=1790138254]
+offset_left = 512.0
+offset_top = 352.0
+offset_right = 640.0
+offset_bottom = 416.0
 mouse_filter = 2
 texture = SubResource("Atlas25")
 expand_mode = 1
 
-[node name="WallPanel" type="TextureRect" parent="Environment"]
-offset_left = 128
-offset_top = 32
-offset_right = 256
-offset_bottom = 160
+[node name="WallPanel" type="TextureRect" parent="Environment" unique_id=993999860]
+offset_left = 128.0
+offset_top = 32.0
+offset_right = 256.0
+offset_bottom = 160.0
 mouse_filter = 2
 texture = SubResource("Atlas26")
 expand_mode = 1
 
-[node name="WallPanel_2" type="TextureRect" parent="Environment"]
-offset_left = 384
-offset_top = 32
-offset_right = 512
-offset_bottom = 160
+[node name="WallPanel_2" type="TextureRect" parent="Environment" unique_id=1355491644]
+offset_left = 384.0
+offset_top = 32.0
+offset_right = 512.0
+offset_bottom = 160.0
 mouse_filter = 2
 texture = SubResource("Atlas27")
 expand_mode = 1
 
-[node name="Lift" type="TextureRect" parent="Environment"]
-offset_left = 502
-offset_top = 32
-offset_right = 598
-offset_bottom = 160
+[node name="Lift" type="TextureRect" parent="Environment" unique_id=1892769428]
+offset_left = 502.0
+offset_top = 32.0
+offset_right = 598.0
+offset_bottom = 160.0
 mouse_filter = 2
 texture = SubResource("Atlas28")
 expand_mode = 1
 
-[node name="FloorNumber" type="Label" parent="Environment"]
-offset_left = 537
-offset_top = 58
-offset_right = 563
-horizontal_alignment = 1
-mouse_filter = 2
+[node name="FloorNumber" type="Label" parent="Environment" unique_id=711950269]
+offset_left = 537.0
+offset_top = 58.0
+offset_right = 563.0
+theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 9
-theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 text = "1F"
+horizontal_alignment = 1
 
-[node name="SignBoard" type="TextureRect" parent="Environment"]
-offset_left = 224
-offset_top = 28
-offset_right = 416
-offset_bottom = 92
+[node name="SignBoard" type="TextureRect" parent="Environment" unique_id=958227175]
+offset_left = 224.0
+offset_top = 28.0
+offset_right = 416.0
+offset_bottom = 92.0
 mouse_filter = 2
 texture = SubResource("Atlas29")
 expand_mode = 1
 
-[node name="ReceptionSign" type="Label" parent="Environment"]
-offset_left = 240
-offset_top = 52
-offset_right = 400
-horizontal_alignment = 1
-mouse_filter = 2
+[node name="ReceptionSign" type="Label" parent="Environment" unique_id=860609423]
+offset_left = 240.0
+offset_top = 52.0
+offset_right = 400.0
+theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 12
-theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 text = "RECEPTION"
+horizontal_alignment = 1
 
-[node name="Carpet" type="TextureRect" parent="Environment"]
-offset_left = 192
-offset_top = 196
-offset_right = 320
-offset_bottom = 260
+[node name="Carpet" type="TextureRect" parent="Environment" unique_id=692394287]
+offset_left = 192.0
+offset_top = 196.0
+offset_right = 320.0
+offset_bottom = 260.0
 mouse_filter = 2
 texture = SubResource("Atlas30")
 expand_mode = 1
 
-[node name="Carpet_2" type="TextureRect" parent="Environment"]
-offset_left = 192
-offset_top = 260
-offset_right = 320
-offset_bottom = 324
+[node name="Carpet_2" type="TextureRect" parent="Environment" unique_id=933505445]
+offset_left = 192.0
+offset_top = 260.0
+offset_right = 320.0
+offset_bottom = 324.0
 mouse_filter = 2
 texture = SubResource("Atlas31")
 expand_mode = 1
 
-[node name="Carpet_3" type="TextureRect" parent="Environment"]
-offset_left = 320
-offset_top = 196
-offset_right = 448
-offset_bottom = 260
+[node name="Carpet_3" type="TextureRect" parent="Environment" unique_id=1761804635]
+offset_left = 320.0
+offset_top = 196.0
+offset_right = 448.0
+offset_bottom = 260.0
 mouse_filter = 2
 texture = SubResource("Atlas32")
 expand_mode = 1
 
-[node name="Carpet_4" type="TextureRect" parent="Environment"]
-offset_left = 320
-offset_top = 260
-offset_right = 448
-offset_bottom = 324
+[node name="Carpet_4" type="TextureRect" parent="Environment" unique_id=2105718891]
+offset_left = 320.0
+offset_top = 260.0
+offset_right = 448.0
+offset_bottom = 324.0
 mouse_filter = 2
 texture = SubResource("Atlas33")
 expand_mode = 1
 
-[node name="Plant" type="TextureRect" parent="Environment"]
-offset_left = 432
-offset_top = 132
-offset_right = 496
-offset_bottom = 196
+[node name="Plant" type="TextureRect" parent="Environment" unique_id=491863991]
+offset_left = 432.0
+offset_top = 132.0
+offset_right = 496.0
+offset_bottom = 196.0
 mouse_filter = 2
 texture = SubResource("Atlas34")
 expand_mode = 1
 
-[node name="Sofa" type="TextureRect" parent="Environment"]
-offset_left = 33
-offset_top = 115
-offset_right = 161
-offset_bottom = 179
+[node name="Sofa" type="TextureRect" parent="Environment" unique_id=652101727]
+offset_left = 16.0
+offset_top = 272.0
+offset_right = 144.0
+offset_bottom = 336.0
 mouse_filter = 2
 texture = SubResource("Atlas35")
 expand_mode = 1
 
-[node name="CoffeeTable" type="TextureRect" parent="Environment"]
-offset_left = 47
-offset_top = 163
-offset_right = 143
-offset_bottom = 227
+[node name="CoffeeTable" type="TextureRect" parent="Environment" unique_id=1136126777]
+offset_left = 32.0
+offset_top = 312.0
+offset_right = 128.0
+offset_bottom = 376.0
 mouse_filter = 2
 texture = SubResource("Atlas36")
 expand_mode = 1
 
-[node name="Plant_2" type="TextureRect" parent="Environment"]
-offset_left = 169
-offset_top = 113
-offset_right = 233
-offset_bottom = 177
+[node name="Plant_2" type="TextureRect" parent="Environment" unique_id=456945122]
+offset_left = 169.0
+offset_top = 113.0
+offset_right = 233.0
+offset_bottom = 177.0
 mouse_filter = 2
 texture = SubResource("Atlas37")
 expand_mode = 1
 
-[node name="Receptionist" type="Node2D" parent="Environment"]
+[node name="Receptionist" type="Node2D" parent="Environment" unique_id=1196594364]
 position = Vector2(320, 153)
 
-[node name="ReceptionistShadow" type="ColorRect" parent="Environment/Receptionist"]
+[node name="ReceptionistShadow" type="ColorRect" parent="Environment/Receptionist" unique_id=1544527598]
 offset_left = -14.04
-offset_top = -3
+offset_top = -3.0
 offset_right = 14.04
-offset_bottom = 2
+offset_bottom = 2.0
 mouse_filter = 2
 color = Color(0.286275, 0.156863, 0.266667, 0.4)
 
-[node name="ReceptionistSprite" type="TextureRect" parent="Environment/Receptionist"]
+[node name="ReceptionistSprite" type="TextureRect" parent="Environment/Receptionist" unique_id=79330139]
 offset_left = -19.5
 offset_top = -58.5
 offset_right = 19.5
-offset_bottom = 0
 mouse_filter = 2
 texture = SubResource("Atlas38")
 expand_mode = 1
 
-[node name="ReceptionDesk" type="TextureRect" parent="Environment"]
-offset_left = 224
-offset_top = 106
-offset_right = 416
-offset_bottom = 170
+[node name="StoryBubble" parent="Environment/Receptionist" unique_id=1719363263 instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -62)
+kind = "orange"
+story_room = "hotel_lobby"
+room_keys = PackedStringArray()
+
+[node name="ReceptionDesk" type="TextureRect" parent="Environment" unique_id=1253367987]
+offset_left = 224.0
+offset_top = 106.0
+offset_right = 416.0
+offset_bottom = 170.0
 mouse_filter = 2
 texture = SubResource("Atlas39")
 expand_mode = 1
 
-[node name="ExitSign" type="Node2D" parent="Environment"]
+[node name="ExitSign" type="Node2D" parent="Environment" unique_id=461719323]
 position = Vector2(295, 322)
 
-[node name="Background" type="ColorRect" parent="Environment/ExitSign"]
-offset_right = 45
-offset_bottom = 19
-mouse_filter = 2
-color = Color(0.094118, 0.141176, 0.239216, 1)
-
-[node name="Highlight" type="ColorRect" parent="Environment/ExitSign"]
-offset_right = 45
-offset_bottom = 1
+[node name="Highlight" type="ColorRect" parent="Environment/ExitSign" unique_id=914556179]
+offset_right = 45.0
+offset_bottom = 1.0
 mouse_filter = 2
 color = Color(0.454902, 0.521569, 0.607843, 1)
 
-[node name="Text" type="Label" parent="Environment/ExitSign"]
-offset_left = 9
-offset_top = 1
-mouse_filter = 2
-theme_override_fonts/font = ExtResource("R1")
-theme_override_font_sizes/font_size = 10
-theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
-text = "EXIT"
+[node name="NPCs" type="Node2D" parent="." unique_id=1400690293]
 
-[node name="Initial" type="Marker2D" parent="SpawnPoints"]
-position = Vector2(320, 243)
-
-[node name="Reception" type="Marker2D" parent="Objectives"]
-position = Vector2(320, 215)
-
-[node name="lobby" type="Marker2D" parent="SpawnPoints"]
-position = Vector2(550, 245)
-
-[node name="lobby_2" type="Marker2D" parent="Objectives"]
-position = Vector2(320, 215)
-
-[node name="door" type="Marker2D" parent="Objectives"]
-position = Vector2(320, 304)
-
-[node name="ManagerQiao" type="Node2D" parent="NPCs"]
+[node name="ManagerQiao" type="Node2D" parent="NPCs" unique_id=1718394077]
 position = Vector2(365, 285)
 metadata/dialogue_id = "boss.J-door"
 metadata/boss_actor = true
-[node name="Sprite" type="Sprite2D" parent="NPCs/ManagerQiao"]
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/ManagerQiao" unique_id=2066616700]
 texture_filter = 1
-position = Vector2(0, -31.5)
+position = Vector2(-256, 18.5)
 scale = Vector2(0.65625, 0.65625)
 texture = ExtResource("Residents")
 region_enabled = true
 region_rect = Rect2(0, 1536, 64, 96)
 
-[node name="Discoveries" type="Node2D" parent="."]
+[node name="InteractionBubble" parent="NPCs/ManagerQiao" unique_id=1643257688 instance=ExtResource("InteractionBubble")]
+position = Vector2(-256, -21)
+kind = "orange"
+dialogue_id = "boss.J-door"
+room_keys = PackedStringArray()
 
-[node name="ObjectWord_1" parent="Discoveries" instance=ExtResource("InteractionBubble")]
-position = Vector2(95, 165)
-kind = "white"
+[node name="Collisions" type="Node2D" parent="." unique_id=2080014725]
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=965018132]
+
+[node name="Initial" type="Marker2D" parent="SpawnPoints" unique_id=875909757]
+position = Vector2(320, 243)
+
+[node name="lobby" type="Marker2D" parent="SpawnPoints" unique_id=1916323504]
+position = Vector2(550, 245)
+
+[node name="Objectives" type="Node2D" parent="." unique_id=483195216]
+
+[node name="Reception" type="Marker2D" parent="Objectives" unique_id=818773639]
+position = Vector2(320, 215)
+
+[node name="lobby_2" type="Marker2D" parent="Objectives" unique_id=1128573754]
+position = Vector2(320, 215)
+
+[node name="door" type="Marker2D" parent="Objectives" unique_id=1524780483]
+position = Vector2(320, 304)
+
+[node name="Exits" type="Node2D" parent="." unique_id=1890179810]
+
+[node name="Discoveries" type="Node2D" parent="." unique_id=883257619]
+
+[node name="ObjectWord_1" parent="Discoveries" unique_id=447310067 instance=ExtResource("InteractionBubble")]
+position = Vector2(88, 320)
 vocabulary_word = "桌子"
 interaction_offset = Vector2(0, 63)
 room_keys = PackedStringArray("hotel_lobby")
 
-[node name="ObjectWord_2" parent="Discoveries" instance=ExtResource("InteractionBubble")]
+[node name="ObjectWord_2" parent="Discoveries" unique_id=1633457938 instance=ExtResource("InteractionBubble")]
 position = Vector2(257, 103)
-kind = "white"
 vocabulary_word = "电脑"
 interaction_offset = Vector2(0, 115)
 room_keys = PackedStringArray("hotel_lobby")
 
-[node name="ObjectWord_3" parent="Discoveries" instance=ExtResource("InteractionBubble")]
+[node name="ObjectWord_3" parent="Discoveries" unique_id=983213367 instance=ExtResource("InteractionBubble")]
 position = Vector2(381, 103)
-kind = "white"
 vocabulary_word = "电脑"
 interaction_offset = Vector2(0, 115)
 room_keys = PackedStringArray("hotel_lobby")
-
-[node name="InteractionBubble" parent="NPCs/ManagerQiao" instance=ExtResource("InteractionBubble")]
-position = Vector2(0, -71)
-kind = "orange"
-dialogue_id = "boss.J-door"
-
-[node name="StoryBubble" parent="Environment/Receptionist" instance=ExtResource("InteractionBubble")]
-position = Vector2(0, -62)
-kind = "orange"
-story_room = "hotel_lobby"
-interaction_offset = Vector2(0, 0)

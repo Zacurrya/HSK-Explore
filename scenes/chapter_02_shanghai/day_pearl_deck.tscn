@@ -1,8 +1,6 @@
 [gd_scene format=4 uid="uid://bo6ys4li6x4u0"]
 
-[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
-
-[ext_resource type="TileSet" path="res://assets/tilesets/pearl_tower_floor.tres" id="1_j8xk0"]
+[ext_resource type="TileSet" uid="uid://b4owgw3jvmfiq" path="res://assets/tilesets/pearl_tower_floor.tres" id="1_j8xk0"]
 [ext_resource type="Texture2D" uid="uid://bfl7haoyxmole" path="res://assets/art/backgrounds/shanghai_riverside_panorama.png" id="2_h245f"]
 [ext_resource type="Texture2D" uid="uid://dwt4fmo6vbirk" path="res://assets/art/props/glass_rail.png" id="3_5isc4"]
 [ext_resource type="Texture2D" uid="uid://b083ibckd8vi3" path="res://assets/art/props/station_counters.png" id="4_xgxaw"]
@@ -10,7 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://b6hji55eh518s" path="res://assets/art/props/hotel_and_shop.png" id="6_satgw"]
 [ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="7_wwe1s"]
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="9_sgg32"]
-[ext_resource type="Script" uid="uid://fjs6mv7edvl5" path="res://scripts/journey/interaction_bubble.gd" id="10_1cig4"]
+[ext_resource type="Texture2D" uid="uid://b87dmdkyuikro" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xt7d3"]
 atlas = ExtResource("2_h245f")
@@ -56,13 +54,13 @@ region = Rect2(0, 0, 96, 128)
 size = Vector2(160, 82)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_itqvy"]
-size = Vector2(96, 18)
+size = Vector2(72, 18)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gg7vy"]
-size = Vector2(96, 18)
+size = Vector2(72, 18)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oq1ii"]
-size = Vector2(96, 18)
+size = Vector2(72, 18)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_51igj"]
 size = Vector2(28, 12)
@@ -77,7 +75,7 @@ size = Vector2(28, 12)
 size = Vector2(28, 12)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5y2y2"]
-size = Vector2(192, 86)
+size = Vector2(96, 128)
 
 [node name="day_pearl_deck" type="Node2D" unique_id=1376157821]
 texture_filter = 1
@@ -371,11 +369,11 @@ offset_left = 20.0
 offset_top = 6.0
 offset_right = 20.0
 offset_bottom = 6.0
-theme_override_fonts/font = ExtResource("7_wwe1s")
-theme_override_font_sizes/font_size = 12
 theme_override_colors/font_color = Color(1, 0.9411765, 0.78039217, 1)
 theme_override_colors/font_outline_color = Color(0.12156863, 0.18039216, 0.21960784, 1)
 theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("7_wwe1s")
+theme_override_font_sizes/font_size = 12
 text = "OBSERVATION DECK"
 
 [node name="ViewSign" type="Label" parent="Environment" unique_id=175468175]
@@ -383,11 +381,11 @@ offset_left = 390.0
 offset_top = 204.0
 offset_right = 390.0
 offset_bottom = 204.0
-theme_override_fonts/font = ExtResource("7_wwe1s")
-theme_override_font_sizes/font_size = 12
 theme_override_colors/font_color = Color(1, 0.9411765, 0.78039217, 1)
 theme_override_colors/font_outline_color = Color(0.12156863, 0.18039216, 0.21960784, 1)
 theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("7_wwe1s")
+theme_override_font_sizes/font_size = 12
 text = "BUND VIEW"
 
 [node name="GlassSign" type="Label" parent="Environment" unique_id=1908878181]
@@ -395,11 +393,11 @@ offset_left = 735.0
 offset_top = 238.0
 offset_right = 735.0
 offset_bottom = 238.0
-theme_override_fonts/font = ExtResource("7_wwe1s")
-theme_override_font_sizes/font_size = 12
 theme_override_colors/font_color = Color(1, 0.9411765, 0.78039217, 1)
 theme_override_colors/font_outline_color = Color(0.12156863, 0.18039216, 0.21960784, 1)
 theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("7_wwe1s")
+theme_override_font_sizes/font_size = 12
 text = "GLASS VIEWING BAY"
 
 [node name="ReturnLiftSign" type="Label" parent="Environment" unique_id=2075756967]
@@ -407,11 +405,11 @@ offset_left = 806.0
 offset_top = 400.0
 offset_right = 806.0
 offset_bottom = 400.0
-theme_override_fonts/font = ExtResource("7_wwe1s")
-theme_override_font_sizes/font_size = 12
 theme_override_colors/font_color = Color(1, 0.9411765, 0.78039217, 1)
 theme_override_colors/font_outline_color = Color(0.12156863, 0.18039216, 0.21960784, 1)
 theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("7_wwe1s")
+theme_override_font_sizes/font_size = 12
 text = "LIFT DOWN"
 
 [node name="RestAreaSign" type="Label" parent="Environment" unique_id=1750742707]
@@ -419,11 +417,11 @@ offset_left = 98.0
 offset_top = 382.0
 offset_right = 98.0
 offset_bottom = 382.0
-theme_override_fonts/font = ExtResource("7_wwe1s")
-theme_override_font_sizes/font_size = 12
 theme_override_colors/font_color = Color(1, 0.9411765, 0.78039217, 1)
 theme_override_colors/font_outline_color = Color(0.12156863, 0.18039216, 0.21960784, 1)
 theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("7_wwe1s")
+theme_override_font_sizes/font_size = 12
 text = "REST AREA"
 
 [node name="NPCs" type="Node2D" parent="." unique_id=1319298476]
@@ -439,10 +437,8 @@ texture = ExtResource("Residents")
 region_enabled = true
 region_rect = Rect2(64, 1632, 64, 96)
 
-[node name="InteractionBubble" type="Node2D" parent="NPCs/DeckGuide" unique_id=1018066660 instance=ExtResource("9_sgg32")]
-z_index = 30
+[node name="InteractionBubble" parent="NPCs/DeckGuide" unique_id=1018066660 instance=ExtResource("9_sgg32")]
 position = Vector2(0, -62)
-script = ExtResource("10_1cig4")
 dialogue_id = "shanghai.fact.tower_view"
 interaction_offset = Vector2(0, 72)
 room_keys = PackedStringArray()
@@ -468,10 +464,8 @@ texture = ExtResource("Residents")
 region_enabled = true
 region_rect = Rect2(128, 2592, 64, 96)
 
-[node name="InteractionBubble" type="Node2D" parent="NPCs/GlassVisitor" unique_id=49008282 instance=ExtResource("9_sgg32")]
-z_index = 30
+[node name="InteractionBubble" parent="NPCs/GlassVisitor" unique_id=49008282 instance=ExtResource("9_sgg32")]
 position = Vector2(0, -62)
-script = ExtResource("10_1cig4")
 dialogue_id = "shanghai.fact.tower_glass"
 interaction_offset = Vector2(0, 72)
 room_keys = PackedStringArray()
@@ -512,6 +506,7 @@ collision_layer = 0
 collision_mask = 0
 
 [node name="Shape" type="CollisionShape2D" parent="Collisions/DeckBench0" unique_id=1601612646]
+position = Vector2(-12, 0)
 shape = SubResource("RectangleShape2D_itqvy")
 
 [node name="DeckBench1" type="StaticBody2D" parent="Collisions" unique_id=1206047520]
@@ -520,6 +515,7 @@ collision_layer = 0
 collision_mask = 0
 
 [node name="Shape" type="CollisionShape2D" parent="Collisions/DeckBench1" unique_id=134278688]
+position = Vector2(-12, 0)
 shape = SubResource("RectangleShape2D_gg7vy")
 
 [node name="DeckBench2" type="StaticBody2D" parent="Collisions" unique_id=938138917]
@@ -528,6 +524,7 @@ collision_layer = 0
 collision_mask = 0
 
 [node name="Shape" type="CollisionShape2D" parent="Collisions/DeckBench2" unique_id=574996089]
+position = Vector2(-12, 0)
 shape = SubResource("RectangleShape2D_oq1ii")
 
 [node name="DeckPlanter0" type="StaticBody2D" parent="Collisions" unique_id=1653703073]
@@ -568,6 +565,7 @@ collision_layer = 0
 collision_mask = 0
 
 [node name="Shape" type="CollisionShape2D" parent="Collisions/LiftCore" unique_id=830473573]
+position = Vector2(-16, 21)
 shape = SubResource("RectangleShape2D_5y2y2")
 
 [node name="Objectives" type="Node2D" parent="." unique_id=219327267]

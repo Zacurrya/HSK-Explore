@@ -1,8 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://fe3ph4veowv3"]
 
-[ext_resource type="Texture2D" path="res://assets/art/props/hongqiao.png" id="1_kf1l8"]
-[ext_resource type="Texture2D" path="res://assets/art/props/hongqiao_dining.png" id="2_lyquh"]
-[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="3_pdkoj"]
+[ext_resource type="Texture2D" uid="uid://cumedm54512k5" path="res://assets/art/props/hongqiao.png" id="1_kf1l8"]
+[ext_resource type="Texture2D" uid="uid://bib8ovydrwlk8" path="res://assets/art/props/hongqiao_dining.png" id="2_lyquh"]
+[ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="3_pdkoj"]
 
 [node name="DiningGallery" type="Node2D" unique_id=784034182]
 texture_filter = 1
@@ -57,24 +57,8 @@ region_enabled = true
 region_rect = Rect2(0, 192, 128, 128)
 region_filter_clip_enabled = true
 
-[node name="Paving0_1" type="Sprite2D" parent="Environment" unique_id=7820744]
-position = Vector2(0, 320)
-texture = ExtResource("1_kf1l8")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 192, 128, 128)
-region_filter_clip_enabled = true
-
 [node name="Paving1_0" type="Sprite2D" parent="Environment" unique_id=399079210]
 position = Vector2(128, 192)
-texture = ExtResource("1_kf1l8")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 192, 128, 128)
-region_filter_clip_enabled = true
-
-[node name="Paving1_1" type="Sprite2D" parent="Environment" unique_id=1376821835]
-position = Vector2(128, 320)
 texture = ExtResource("1_kf1l8")
 centered = false
 region_enabled = true
@@ -89,24 +73,8 @@ region_enabled = true
 region_rect = Rect2(0, 192, 128, 128)
 region_filter_clip_enabled = true
 
-[node name="Paving2_1" type="Sprite2D" parent="Environment" unique_id=183839569]
-position = Vector2(256, 320)
-texture = ExtResource("1_kf1l8")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 192, 128, 128)
-region_filter_clip_enabled = true
-
 [node name="Paving3_0" type="Sprite2D" parent="Environment" unique_id=1917796946]
 position = Vector2(384, 192)
-texture = ExtResource("1_kf1l8")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 192, 128, 128)
-region_filter_clip_enabled = true
-
-[node name="Paving3_1" type="Sprite2D" parent="Environment" unique_id=897184885]
-position = Vector2(384, 320)
 texture = ExtResource("1_kf1l8")
 centered = false
 region_enabled = true
@@ -121,24 +89,8 @@ region_enabled = true
 region_rect = Rect2(0, 192, 128, 128)
 region_filter_clip_enabled = true
 
-[node name="Paving4_1" type="Sprite2D" parent="Environment" unique_id=1986669120]
-position = Vector2(512, 320)
-texture = ExtResource("1_kf1l8")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 192, 128, 128)
-region_filter_clip_enabled = true
-
 [node name="Paving5_0" type="Sprite2D" parent="Environment" unique_id=1473444355]
 position = Vector2(640, 192)
-texture = ExtResource("1_kf1l8")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 192, 128, 128)
-region_filter_clip_enabled = true
-
-[node name="Paving5_1" type="Sprite2D" parent="Environment" unique_id=1896425432]
-position = Vector2(640, 320)
 texture = ExtResource("1_kf1l8")
 centered = false
 region_enabled = true
@@ -153,24 +105,8 @@ region_enabled = true
 region_rect = Rect2(0, 192, 128, 128)
 region_filter_clip_enabled = true
 
-[node name="Paving6_1" type="Sprite2D" parent="Environment" unique_id=1090160961]
-position = Vector2(768, 320)
-texture = ExtResource("1_kf1l8")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 192, 128, 128)
-region_filter_clip_enabled = true
-
 [node name="Paving7_0" type="Sprite2D" parent="Environment" unique_id=133223389]
 position = Vector2(896, 192)
-texture = ExtResource("1_kf1l8")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 192, 128, 128)
-region_filter_clip_enabled = true
-
-[node name="Paving7_1" type="Sprite2D" parent="Environment" unique_id=1249772064]
-position = Vector2(896, 320)
 texture = ExtResource("1_kf1l8")
 centered = false
 region_enabled = true
@@ -185,24 +121,8 @@ region_enabled = true
 region_rect = Rect2(0, 192, 128, 128)
 region_filter_clip_enabled = true
 
-[node name="Paving8_1" type="Sprite2D" parent="Environment" unique_id=604599490]
-position = Vector2(1024, 320)
-texture = ExtResource("1_kf1l8")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 192, 128, 128)
-region_filter_clip_enabled = true
-
 [node name="Paving9_0" type="Sprite2D" parent="Environment" unique_id=1433658889]
 position = Vector2(1152, 192)
-texture = ExtResource("1_kf1l8")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 192, 128, 128)
-region_filter_clip_enabled = true
-
-[node name="Paving9_1" type="Sprite2D" parent="Environment" unique_id=1305950189]
-position = Vector2(1152, 320)
 texture = ExtResource("1_kf1l8")
 centered = false
 region_enabled = true
@@ -225,9 +145,9 @@ offset_left = -120.0
 offset_top = 37.0
 offset_right = 120.0
 offset_bottom = 60.0
+theme_override_colors/font_color = Color(1, 0.9411765, 0.7411765, 1)
 theme_override_fonts/font = ExtResource("3_pdkoj")
 theme_override_font_sizes/font_size = 11
-theme_override_colors/font_color = Color(1, 0.9411765, 0.7411765, 1)
 text = "KITE COFFEE"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -251,9 +171,9 @@ offset_left = -120.0
 offset_top = 37.0
 offset_right = 120.0
 offset_bottom = 60.0
+theme_override_colors/font_color = Color(1, 0.9411765, 0.7411765, 1)
 theme_override_fonts/font = ExtResource("3_pdkoj")
 theme_override_font_sizes/font_size = 11
-theme_override_colors/font_color = Color(1, 0.9411765, 0.7411765, 1)
 text = "JADE PEAK TEA"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -278,9 +198,9 @@ offset_left = -120.0
 offset_top = 31.0
 offset_right = 120.0
 offset_bottom = 54.0
+theme_override_colors/font_color = Color(1, 0.9411765, 0.7411765, 1)
 theme_override_fonts/font = ExtResource("3_pdkoj")
 theme_override_font_sizes/font_size = 11
-theme_override_colors/font_color = Color(1, 0.9411765, 0.7411765, 1)
 text = "2F    ↓    DEPARTURES"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -314,9 +234,9 @@ offset_left = -120.0
 offset_top = 31.0
 offset_right = 120.0
 offset_bottom = 54.0
+theme_override_colors/font_color = Color(1, 0.9411765, 0.7411765, 1)
 theme_override_fonts/font = ExtResource("3_pdkoj")
 theme_override_font_sizes/font_size = 11
-theme_override_colors/font_color = Color(1, 0.9411765, 0.7411765, 1)
 text = "2F    ↓    DEPARTURES"
 horizontal_alignment = 1
 vertical_alignment = 1
