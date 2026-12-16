@@ -21,6 +21,9 @@ var wind := 0.0
 var lift := 0.0
 var rope := 0.0
 var shot := 0
+var close_push := 0.0
+var helicopter_visible := false
+var helicopter_approach := 0.0
 var zoom := 0.0
 var departure := 0.0
 var rotor: AudioStreamPlayer
@@ -49,6 +52,14 @@ func _process(delta: float) -> void:
 		layer.queue_redraw()
 
 func _paint(a: Node2D, index: int) -> void:
+	if shot == 4:
+		if index == 0:
+			var backdrop: Texture2D = pack[0] if pack.size()==3 else Day.PLATES
+			var source := Rect2(Vector2.ZERO,backdrop.get_size()) if pack.size()==3 else Rect2(0,3,1254,412)
+			a.draw_texture_rect_region(backdrop,Rect2(-80,-48,800,450),source,Color.WHITE.lerp(Color("#ffceae"),dusk*.68))
+		elif index == 2:
+			_close_tao(a)
+		return
 	if shot in [1,2]:
 		if index==0:
 			var size := Vector2(640,360)*(1.015+zoom)
@@ -84,10 +95,14 @@ func _paint(a: Node2D, index: int) -> void:
 				if expression==7:
 					var flutter := int(clock*10)%4 if wind>.1 else 0
 					a.draw_texture_rect_region(ROBE,Rect2(360,y+49,72,54),Rect2(flutter*72,0,72,54))
-				if wind>0:
-					var pos := Vector2(397,-60+wind*86)
+				if helicopter_visible:
+					var pos := Vector2(397,-60+helicopter_approach*86)
 					_helicopter(a,pos,1)
-					a.draw_line(pos+Vector2(0,17),pos+Vector2(0,17+rope*100-lift),Color("#412531"),3)
+					var ladder_length := maxf(0.0,rope*100-lift)
+					for side in [-7,7]:
+						a.draw_line(pos+Vector2(side,17),pos+Vector2(side,17+ladder_length),Color("#412531"),2)
+					for rung in range(8,int(ladder_length),10):
+						a.draw_line(pos+Vector2(-7,17+rung),pos+Vector2(7,17+rung),Color("#412531"),2)
 					if rope>=.99:
 						a.draw_texture(GRIP,Vector2(376,y+29))
 			elif departure<1:
@@ -105,33 +120,62 @@ func _helicopter(a: Node2D, at: Vector2, scale_factor: float) -> void:
 	var axis := at-Vector2(14,22)*scale_factor
 	a.draw_line(axis-span,axis+span,Color("#281e36"),2)
 
+func _close_tao(a: Node2D) -> void:
+	# Reuse the front-facing atlas at integer pixel scale. Animate hair
+	# strips independently of the face; the existing robe supplies flutter.
+	var col := 0
+	var row := 0
+	var origin := Vector2(col*128,row*192)
+	var scale_factor := 2.0 + close_push*.15
+	var at := Vector2(320-64*scale_factor,22-close_push*12).round()
+	for y in range(0,192,2):
+		var sway := 0.0
+		if y<48:
+			sway = roundf(sin(clock*12+y*.21)*wind*5*(1-y/48.0))
+		elif y>112:
+			sway = roundf(sin(clock*9+y*.13)*wind*4*((y-112)/80.0))
+		a.draw_texture_rect_region(Day.TAO,Rect2(at+Vector2(sway,y*scale_factor),Vector2(128,2)*scale_factor),Rect2(origin+Vector2(0,y),Vector2(128,2)))
+	
 func reveal() -> void:
+	shot = 4
+	expression = 0
+	create_tween().tween_property(self,"close_push",1.0,5.0)
+	await get_tree().create_timer(.8).timeout
 	_line(0)
 
+func _start_rotor() -> void:
+	rotor = AudioStreamPlayer.new()
+	add_child(rotor)
+	rotor.stream = preload("res://assets/audio/sfx/suzhou_rotor.wav")
+	rotor.volume_db = -36
+	rotor.finished.connect(rotor.play)
+	rotor.play()
+	var build := create_tween().set_parallel()
+	build.tween_property(rotor,"volume_db",-7,3.0)
+	build.tween_property(game.music,"volume_db",-44,3.0)
+	build.tween_property(self,"wind",1.0,2.6)
+
 func _line(index: int) -> void:
-	if index==chapter.data.finale.size():
+	if index>=chapter.data.finale.size()-1:
 		_escape()
 		return
+	if index==1:
+		_start_rotor()
+		await get_tree().create_timer(1.2).timeout
 	if index<3:
 		expression = [0,3,7][index]
 	var beat: Array = chapter.data.finale[index]
 	game.chapter.run([beat],0,_line.bind(index+1))
 	if index==2:
 		chapter.Lessons.speech(game,"哈哈哈哈！哈哈哈哈哈哈！",Rect2(399,261,34,28))
-	if index==chapter.data.finale.size()-1:
-		rotor = AudioStreamPlayer.new()
-		add_child(rotor)
-		rotor.stream = preload("res://assets/audio/sfx/suzhou_rotor.wav")
-		rotor.volume_db = -36
-		rotor.finished.connect(rotor.play)
-		rotor.play()
-		create_tween().tween_property(rotor,"volume_db",-7,4.0)
 
 func _escape() -> void:
 	game._clear()
+	await game.fade.cross(func(): shot = 0,.3)
+	helicopter_visible = true
 	var approach := create_tween()
 	approach.tween_property(game.music,"volume_db",-44,2.0)
-	approach.parallel().tween_property(self,"wind",1.0,2.6)
+	approach.parallel().tween_property(self,"helicopter_approach",1.0,1.4)
 	approach.tween_property(self,"rope",1.0,1.0)
 	approach.tween_property(self,"lift",67.0,.75)
 	await approach.finished
