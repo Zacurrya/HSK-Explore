@@ -196,10 +196,13 @@ static func clip(word: String) -> AudioStream:
 	var codepoints := PackedStringArray()
 	for index in word.length():
 		codepoints.append("%x" % word.unicode_at(index))
-	var pair: Array = CLIPS.get("-".join(codepoints),[])
+	var key := "-".join(codepoints)
+	var pair: Array = CLIPS.get(key,[])
 	if pair.is_empty():
 		for gender in ["female","male"]:
-			var path := "res://assets/audio/voice/suzhou/word_%s_%s.wav" % ["-".join(codepoints),gender]
+			var path := "res://assets/audio/voice/vocab/%s_%s.wav" % [key,gender]
+			if not ResourceLoader.exists(path):
+				path = "res://assets/audio/voice/suzhou/word_%s_%s.wav" % [key,gender]
 			if not ResourceLoader.exists(path):
 				return null
 			pair.append(load(path))

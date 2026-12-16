@@ -1,5 +1,5 @@
 {
-  "hotel_text_1": "Welcome, %s. Here’s your key. Your room is ready upstairs.",
+  "hotel_text_1": "Here’s your key, %s. Your room is ready upstairs.",
   "settle_in_text_1": "You set your bag down. The rain taps softly at the window.",
   "night_phone_tokens_1": [
     "你",
@@ -20,9 +20,6 @@
   "night_water_recall_text_2": "Type the Mandarin word for ‘water’, not a sentence.",
   "night_hungry_reply_text_1": "饿",
   "night_hungry_reply_text_2": "Type the Mandarin adjective ‘hungry’.",
-  "night_tea_and_tokens_1": [
-    "茶"
-  ],
   "night_possessive_text_1": "Fill the blank: ‘your fridge’.",
   "night_possessive_text_2": "你＿冰箱",
   "night_possessive_text_3": "nǐ _ bīng xiāng",
@@ -37,6 +34,7 @@
   "night_room_exit_text_3": "Leave your room",
   "local_recall_text_1": "NIGHT WALK   ·   %d / %d",
   "night_walk_interact_tokens_1": [
+    "茶",
     "冰箱"
   ],
   "night_walk_interact_text_2": "茶",
@@ -207,5 +205,48 @@
     "五",
     "块"
   ],
-  "night_water_shelf_text": "The bread and water have separate price labels. The water costs five yuan."
+  "night_water_shelf_text": "The bread and water have separate price labels. The water costs five yuan.",
+  "hotel_welcome_review": [
+    [
+      "if_known",
+      "欢迎",
+      [
+        [
+          "recall",
+          "欢迎",
+          "A host greets a visitor. Type the Mandarin word meaning ‘welcome’ (the greeting, not a reply to thanks)."
+        ]
+      ]
+    ],
+    [
+      "words",
+      "欢迎"
+    ],
+    [
+      "line",
+      "RECEPTION",
+      [
+        "欢迎",
+        "！"
+      ],
+      "welcome",
+      "Welcome!"
+    ]
+  ],
+  "night_apology_lesson": [
+    [
+      "words",
+      "对不起"
+    ],
+    [
+      "line",
+      "YOU",
+      [
+        "对不起",
+        "。"
+      ],
+      "apology",
+      "I'm sorry."
+    ]
+  ]
 }

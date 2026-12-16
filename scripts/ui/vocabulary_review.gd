@@ -159,7 +159,7 @@ func _grade(chosen: String, hinted := false) -> void:
 		return
 	game._panel(Rect2(116,151,408,186))
 	game._label("REMINDER",Rect2(126,157,388,20),12,MINT)
-	game._label("Listen and try saying it once.",Rect2(126,180,388,26),14)
+	game._label("Listen and try saying it once." if preload("res://scripts/ui/pronunciation_library.gd").clip(game.answer)!=null else "Read the pinyin and try saying it once.",Rect2(126,180,388,26),14)
 	game._ruby(game.answer,Rect2(156,210,328,53),29,15,game.book.words[game.answer][0])
 	game._label(game.book.words[game.answer][1],Rect2(136,266,368,25),14,MINT)
 	game._listen(game.answer,Rect2(474,224,34,26),true)

@@ -58,6 +58,9 @@ func start(speed: bool, audio := false, retry: Array = []) -> void:
 	listening = audio
 	_load_definitions()
 	deck = (game.book.records.keys() if retry.is_empty() else retry.duplicate()).filter(func(w): return game.book.words.has(w))
+	# Audio-only recall must never select a word with no playable clip.
+	if listening:
+		deck = deck.filter(func(w): return preload("res://scripts/ui/pronunciation_library.gd").clip(w) != null)
 	deck.shuffle()
 	deck = deck.slice(0,10)
 	count = deck.size()

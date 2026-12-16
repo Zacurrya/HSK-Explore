@@ -157,3 +157,7 @@ Preview rows (left / right), read from the top:
 8. Bakery / tea shop
 
 The shop colours are stylised for readability. These layers cover standing and walking only.
+
+### Courtesy expressions
+
+The playable journey teaches 不客气 (reply to thanks), 请问 (polite lead-in to a question), 欢迎 (welcoming a guest), and 对不起 (apology). The first two have both bundled voice clips already. Generate the two new expressions' missing recordings with `python tools/generate_courtesy_speech.py` using the same Mandarin Kokoro voices; the script registers both clips for selected-scene export. Until generated, their flashcards retain written Hanzi and pinyin, and listening-only practice excludes them.

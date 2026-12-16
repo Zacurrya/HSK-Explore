@@ -18,6 +18,30 @@
     ],
     "beats": [
       [
+        "line",
+        "ARRIVALS GUIDE",
+        [
+          "欢迎",
+          "！"
+        ],
+        "welcome",
+        "Welcome!"
+      ],
+      [
+        "words",
+        "欢迎"
+      ],
+      [
+        "line",
+        "ARRIVALS GUIDE",
+        [
+          "欢迎",
+          "！"
+        ],
+        "welcome",
+        "Welcome!"
+      ],
+      [
         "say",
         "ARRIVALS GUIDE",
         "Did you fill up? Keep the bottle with you. It’s a long walk to baggage claim."
@@ -92,6 +116,22 @@
         "recall",
         "水瓶",
         "Type the Mandarin word for ‘water bottle’."
+      ],
+      [
+        "say",
+        "QUEUE MARSHAL",
+        "Thanks for having your passport ready."
+      ],
+      [
+        "if_known",
+        "不客气",
+        [
+          [
+            "recall",
+            "不客气",
+            "Someone thanks you for your help. Type the Mandarin expression meaning ‘you're welcome’ (a response to thanks)."
+          ]
+        ]
       ]
     ],
     "next": "inspection"
@@ -139,6 +179,23 @@
     ],
     "beats": [
       [
+        "thought",
+        "I need to ask the baggage agent a question politely."
+      ],
+      [
+        "words",
+        "请问"
+      ],
+      [
+        "line",
+        "YOU",
+        [
+          "请问"
+        ],
+        "please · ask",
+        "Excuse me (may I ask…)"
+      ],
+      [
         "say",
         "BAGGAGE AGENT",
         "You’re looking for the baggage hall? Follow the suitcase symbols."
@@ -151,11 +208,6 @@
         "recall",
         "行李",
         "Type the Mandarin word for ‘luggage’."
-      ],
-      [
-        "recall",
-        "护照",
-        "Type the Mandarin word for ‘passport’."
       ]
     ],
     "next": "information"

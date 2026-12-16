@@ -22,6 +22,13 @@ func _set_lobby() -> void:
 		game.rain_audio.stop()
 
 func _hotel() -> void:
+	if not game.book.file.get_value("book","checked_in",false):
+		game.chapter.game = game
+		game.chapter.run(content.hotel_welcome_review,0,_hotel_checked_in)
+		return
+	_hotel_checked_in()
+
+func _hotel_checked_in() -> void:
 	game.book.file.set_value("book","checked_in",true)
 	game.book.save()
 	game._clear()
@@ -102,6 +109,10 @@ func _night_phone() -> void:
 	game._button("Continue",Rect2(394,299,174,30),_night_apology,true)
 
 func _night_apology() -> void:
+	game.chapter.game = game
+	game.chapter.run(content.night_apology_lesson,0,_night_apology_context)
+
+func _night_apology_context() -> void:
 	game._note("YOU",game.book.route.hotel_call.apology,_night_explain,"Continue")
 
 func _night_explain() -> void:
@@ -123,10 +134,11 @@ func _night_water_recall() -> void:
 	game._recall(content["night_water_recall_text_1"],content["night_water_recall_text_2"],_night_hungry_reply)
 
 func _night_hungry_reply() -> void:
-	game._recall(content["night_hungry_reply_text_1"],content["night_hungry_reply_text_2"],_night_tea_and)
+	game._recall(content["night_hungry_reply_text_1"],content["night_hungry_reply_text_2"],_night_fridge_sentence)
 
+# Compatibility entry point; tea is introduced at the actual minibar now.
 func _night_tea_and() -> void:
-	game._queue_vocab(content["night_tea_and_tokens_1"],0,_night_fridge_sentence)
+	_night_fridge_sentence()
 
 func _night_fridge_sentence() -> void:
 	game._note("ROOM SERVICE",game.book.route.hotel_call.drinks,_night_end_call)
@@ -246,7 +258,7 @@ func _night_walk_interact() -> void:
 		game.current.source = "S12-night-street"
 	match game.current.source:
 		"S12-night-minibar":
-			game._recall(content["night_walk_interact_text_2"],content["night_walk_interact_text_3"],game._queue_vocab.bind(content["night_walk_interact_tokens_1"],0,_night_possessive))
+			game._queue_vocab(content["night_walk_interact_tokens_1"],0,game._recall.bind(content["night_walk_interact_text_2"],content["night_walk_interact_text_3"],_night_possessive))
 		"S12-night-room":
 			game._cross_exit(func():
 				game.art.room = "hotel_corridor"

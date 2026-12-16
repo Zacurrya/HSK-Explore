@@ -407,6 +407,35 @@
         "豫园"
       ],
       [
+        "if_known",
+        "请问",
+        [
+          [
+            "recall",
+            "请问",
+            "Before asking a stranger for information, type the polite Mandarin expression meaning ‘excuse me, may I ask?’"
+          ]
+        ]
+      ],
+      [
+        "words",
+        "请问"
+      ],
+      [
+        "line",
+        "YOU",
+        [
+          "请问",
+          "，",
+          "豫园",
+          "在",
+          "哪儿",
+          "？"
+        ],
+        "please ask · Yu Garden · at · where",
+        "Excuse me, where is Yu Garden?"
+      ],
+      [
         "say",
         "MRS CHEN",
         "Put the place right after the verb. You don’t need a separate word for “to”."
@@ -1330,6 +1359,36 @@
         "Which gate number should Amina ask for?"
       ],
       [
+        "say",
+        "AMINA",
+        "Thank you! Now I know which way to go."
+      ],
+      [
+        "if_known",
+        "不客气",
+        [
+          [
+            "recall",
+            "不客气",
+            "Someone thanks you for your help. Type the Mandarin expression meaning ‘you're welcome’ (a response to thanks)."
+          ]
+        ]
+      ],
+      [
+        "words",
+        "不客气"
+      ],
+      [
+        "line",
+        "YOU",
+        [
+          "不客气",
+          "。"
+        ],
+        "a polite reply to thanks",
+        "You're welcome."
+      ],
+      [
         "thought",
         "Now, which gate did the clerk show me?"
       ],
@@ -1425,6 +1484,21 @@
       [
         "words",
         "桥"
+      ],
+      [
+        "if_known",
+        "对不起",
+        [
+          [
+            "thought",
+            "I brush against another traveller while collecting my bag."
+          ],
+          [
+            "recall",
+            "对不起",
+            "You've accidentally inconvenienced someone. Type the Mandarin expression meaning ‘I'm sorry’."
+          ]
+        ]
       ],
       [
         "thought",
@@ -2051,6 +2125,17 @@
     ],
     "beats": [
       [
+        "if_known",
+        "请问",
+        [
+          [
+            "recall",
+            "请问",
+            "Before asking a stranger for information, type the polite Mandarin expression meaning ‘excuse me, may I ask?’"
+          ]
+        ]
+      ],
+      [
         "say",
         "GARDEN VISITOR",
         "The moon gate marks the entrance to the pond path."
@@ -2541,6 +2626,35 @@
       264
     ],
     "beats": [
+      [
+        "thought",
+        "I accidentally bump into someone at the busy garden entrance."
+      ],
+      [
+        "if_known",
+        "对不起",
+        [
+          [
+            "recall",
+            "对不起",
+            "You've accidentally inconvenienced someone. Type the Mandarin expression meaning ‘I'm sorry’."
+          ]
+        ]
+      ],
+      [
+        "words",
+        "对不起"
+      ],
+      [
+        "line",
+        "YOU",
+        [
+          "对不起",
+          "。"
+        ],
+        "apology",
+        "I'm sorry."
+      ],
       [
         "recall",
         "入口",
@@ -3281,6 +3395,31 @@
       258
     ],
     "beats": [
+      [
+        "if_known",
+        "欢迎",
+        [
+          [
+            "recall",
+            "欢迎",
+            "A host greets a visitor. Type the Mandarin word meaning ‘welcome’ (the greeting, not a reply to thanks)."
+          ]
+        ]
+      ],
+      [
+        "words",
+        "欢迎"
+      ],
+      [
+        "line",
+        "ATTENDANT",
+        [
+          "欢迎",
+          "！"
+        ],
+        "welcome",
+        "Welcome!"
+      ],
       [
         "order",
         "I'd like one ticket.",
