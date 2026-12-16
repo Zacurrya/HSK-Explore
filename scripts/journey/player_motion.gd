@@ -208,6 +208,9 @@ func tick(delta: float) -> void:
 		next = game.art.reader.resolve(game.art,next)
 		if next==game.art.feet and game.art.reader.state!="open":
 			game.destination = Vector2.ZERO
+	# Resolve moving pedestrian foot boxes after static world collisions.
+	if game.art.room not in ["S02-water","S03","maglev_link","maglev_platform","S09-metro"]:
+		next = game.art.traffic.resolve_people(game.art.feet,next)
 	game.art.feet = next
 	if game.chapter.active:
 		game.chapter.tick(delta)
