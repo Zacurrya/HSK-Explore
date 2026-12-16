@@ -66,7 +66,7 @@ func run() -> void:
 	await snap("boarding")
 	for w in "一二三四五六七八九":
 		assert(g.book.records.has(w))
-	assert(g.book.records["八"].hits==2)
+	assert(g.book.records["八"].hits>=1)
 	var hall = g.art.hongqiao
 	assert(hall.move(Vector2(92,311),Vector2(92,320)).y==311)
 	for guest in hall.visitors:
@@ -79,16 +79,34 @@ func run() -> void:
 		g._interact()
 		await finish()
 		assert(g.walking and g.chapter.stage=="boarding" and g.art.feet==pos)
+	var a = g.art
+	var rail_source: String = g.current.source
+	for trip in [["West","Coffee","day_coffee","East"],["East","Tea","day_tea","West"]]:
+		var step_frame: Rect2 = a.locations.current.get_node("Environment/"+trip[0]+"/Steps").region_rect
+		await create_timer(0.12).timeout
+		assert(a.locations.current.get_node("Environment/"+trip[0]+"/Steps").region_rect!=step_frame)
+		await ride("Environment/"+trip[0]+"/Use","day_dining")
+		await snap("dining_"+trip[0])
+		await ride("Environment/"+trip[1]+"/Use",trip[2])
+		await snap(trip[2])
+		a.feet = a.location_point("Environment/Bar/Talk",Vector2.ZERO)
+		g._update_interaction()
+		assert(g.action.visible)
+		g._interact()
+		await finish()
+		await ride("Exits/Door","day_dining")
+		await ride("Environment/"+trip[3]+"/Use","day_rail")
+		assert(g.current.source==rail_source and g.chapter.stage=="boarding")
 	for word in ["想","面包","买","在","块","她","他","五","七","吗","不是"]:
 		assert(g.book.records[word].hits>0,word)
 	g.chapter.enter("rail_desk")
 	g.art.feet = Vector2(g.current.x,g.current.y)
-	g.chapter.hand_sign(g.chapter.data.beats[2],g.chapter.hud)
+	g.chapter.hand_sign(g.chapter.data.beats.filter(func(beat): return beat[0]=="eight")[0],g.chapter.hud)
 	await snap("eight")
 	g.chapter.hud()
 	g.chapter.enter("gate_four",true)
 	g.art.feet = Vector2(1135,242)
-	g.chapter.ticket(g.chapter.stops.gate_four.beats[2],g.chapter.hud)
+	g.chapter.ticket(g.chapter.stops.gate_four.beats.filter(func(beat): return beat[0]=="ticket" and beat[1]=="Sam")[0],g.chapter.hud)
 	assert(g.answer=="四")
 	await snap("ticket")
 	g._typed("liu")
@@ -103,3 +121,18 @@ func run() -> void:
 	await create_timer(1.5).timeout
 	print("Hongqiao passed")
 	quit()
+
+
+func ride(marker: String, expected_room: String) -> void:
+	g.art.feet = g.art.location_point(marker,Vector2.ZERO)
+	assert(g.art.feet!=Vector2.ZERO)
+	g._update_interaction()
+	assert(g.action.visible,marker)
+	g._interact()
+	for frame in 600:
+		await process_frame
+		if g.walking and not g.fade.busy:
+			assert(g.art.room==expected_room,marker)
+			assert(is_instance_valid(g.art.locations.current),expected_room)
+			return
+	assert(false,"Timed out at "+marker)

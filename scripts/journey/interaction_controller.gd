@@ -73,7 +73,7 @@ func _update_interaction() -> void:
 	if _near() or game.encounter_index>=0:
 		game.checkpoint.object_word = ""
 		game.art.discovery = Vector2.ZERO
-	game.action.disabled = nearby_fact.is_empty() and game.art.day.walks.nearby(game.art.feet).is_empty() and game.chapter.near_visitor().is_empty() and game.checkpoint.object_word.is_empty() and not _near() and game.encounter_index<0 and not (game.art.room=="S09-night-street" and (game.art.mounted_bike>=0 or game.art.nearby_bike()>=0))
+	game.action.disabled = game.art.hongqiao.dining.nearby(game.art).is_empty() and nearby_fact.is_empty() and game.art.day.walks.nearby(game.art.feet).is_empty() and game.chapter.near_visitor().is_empty() and game.checkpoint.object_word.is_empty() and not _near() and game.encounter_index<0 and not (game.art.room=="S09-night-street" and (game.art.mounted_bike>=0 or game.art.nearby_bike()>=0))
 	game.action.visible = not game.action.disabled
 	game.action.text = "A" if not Input.get_connected_joypads().is_empty() else "E"
 
@@ -81,6 +81,10 @@ func _interact() -> void:
 	if not game.walking:
 		return
 	_update_interaction()
+	var dining_action: String = game.art.hongqiao.dining.nearby(game.art)
+	if game.chapter.active and dining_action!="":
+		game.art.hongqiao.dining.interact(game,dining_action)
+		return
 	if not game.checkpoint.boss.is_empty() and _near():
 		game.checkpoint.begin()
 		return

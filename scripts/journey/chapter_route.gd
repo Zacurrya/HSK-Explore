@@ -155,6 +155,8 @@ func hud() -> void:
 	var a = game.art
 	a.encounters = []
 	a.marker_y = game.current.y
+	if a.room in a.hongqiao.dining.ROOMS:
+		a.marker = 0
 	a.story_npc = stage in ["bridge","lobby","rail_desk","suzhou_market","suzhou_garden"] or data.has("npc") or tao_intro_pending() or a.locations.story_bubble(a.room,stage)!=null
 	if tao_intro_pending():
 		_track_tao()

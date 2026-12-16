@@ -1,0 +1,155 @@
+[gd_scene format=4]
+
+[ext_resource type="Texture2D" path="res://assets/art/props/hongqiao_dining.png" id="1_efi6n"]
+[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="2_jo5a6"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/pudong_people.png" id="3_oc5y8"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7dhqu"]
+texture = ExtResource("1_efi6n")
+texture_region_size = Vector2i(32, 32)
+36:6/0 = 0
+37:6/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_e6lo1"]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_7dhqu")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v4xcw"]
+size = Vector2(120, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jknvy"]
+size = Vector2(120, 32)
+
+[node name="JadePeak" type="Node2D" unique_id=1662040564]
+texture_filter = 1
+metadata/native_chunks = PackedStringArray("airport_floor", "dining")
+
+[node name="Environment" type="Node2D" parent="." unique_id=1600882202]
+
+[node name="Floor" type="TileMapLayer" parent="Environment" unique_id=21866901]
+tile_map_data = PackedByteArray("AAAAAAYAAAAkAAYAAAAAAAcAAAAlAAYAAAAAAAgAAAAkAAYAAAAAAAkAAAAlAAYAAAAAAAoAAAAkAAYAAAAAAAsAAAAlAAYAAAABAAYAAAAlAAYAAAABAAcAAAAkAAYAAAABAAgAAAAlAAYAAAABAAkAAAAkAAYAAAABAAoAAAAlAAYAAAABAAsAAAAkAAYAAAACAAYAAAAkAAYAAAACAAcAAAAlAAYAAAACAAgAAAAkAAYAAAACAAkAAAAlAAYAAAACAAoAAAAkAAYAAAACAAsAAAAlAAYAAAADAAYAAAAlAAYAAAADAAcAAAAkAAYAAAADAAgAAAAlAAYAAAADAAkAAAAkAAYAAAADAAoAAAAlAAYAAAADAAsAAAAkAAYAAAAEAAYAAAAkAAYAAAAEAAcAAAAlAAYAAAAEAAgAAAAkAAYAAAAEAAkAAAAlAAYAAAAEAAoAAAAkAAYAAAAEAAsAAAAlAAYAAAAFAAYAAAAlAAYAAAAFAAcAAAAkAAYAAAAFAAgAAAAlAAYAAAAFAAkAAAAkAAYAAAAFAAoAAAAlAAYAAAAFAAsAAAAkAAYAAAAGAAYAAAAkAAYAAAAGAAcAAAAlAAYAAAAGAAgAAAAkAAYAAAAGAAkAAAAlAAYAAAAGAAoAAAAkAAYAAAAGAAsAAAAlAAYAAAAHAAYAAAAlAAYAAAAHAAcAAAAkAAYAAAAHAAgAAAAlAAYAAAAHAAkAAAAkAAYAAAAHAAoAAAAlAAYAAAAHAAsAAAAkAAYAAAAIAAYAAAAkAAYAAAAIAAcAAAAlAAYAAAAIAAgAAAAkAAYAAAAIAAkAAAAlAAYAAAAIAAoAAAAkAAYAAAAIAAsAAAAlAAYAAAAJAAYAAAAlAAYAAAAJAAcAAAAkAAYAAAAJAAgAAAAlAAYAAAAJAAkAAAAkAAYAAAAJAAoAAAAlAAYAAAAJAAsAAAAkAAYAAAAKAAYAAAAkAAYAAAAKAAcAAAAlAAYAAAAKAAgAAAAkAAYAAAAKAAkAAAAlAAYAAAAKAAoAAAAkAAYAAAAKAAsAAAAlAAYAAAALAAYAAAAlAAYAAAALAAcAAAAkAAYAAAALAAgAAAAlAAYAAAALAAkAAAAkAAYAAAALAAoAAAAlAAYAAAALAAsAAAAkAAYAAAAMAAYAAAAkAAYAAAAMAAcAAAAlAAYAAAAMAAgAAAAkAAYAAAAMAAkAAAAlAAYAAAAMAAoAAAAkAAYAAAAMAAsAAAAlAAYAAAANAAYAAAAlAAYAAAANAAcAAAAkAAYAAAANAAgAAAAlAAYAAAANAAkAAAAkAAYAAAANAAoAAAAlAAYAAAANAAsAAAAkAAYAAAAOAAYAAAAkAAYAAAAOAAcAAAAlAAYAAAAOAAgAAAAkAAYAAAAOAAkAAAAlAAYAAAAOAAoAAAAkAAYAAAAOAAsAAAAlAAYAAAAPAAYAAAAlAAYAAAAPAAcAAAAkAAYAAAAPAAgAAAAlAAYAAAAPAAkAAAAkAAYAAAAPAAoAAAAlAAYAAAAPAAsAAAAkAAYAAAAQAAYAAAAkAAYAAAAQAAcAAAAlAAYAAAAQAAgAAAAkAAYAAAAQAAkAAAAlAAYAAAAQAAoAAAAkAAYAAAAQAAsAAAAlAAYAAAARAAYAAAAlAAYAAAARAAcAAAAkAAYAAAARAAgAAAAlAAYAAAARAAkAAAAkAAYAAAARAAoAAAAlAAYAAAARAAsAAAAkAAYAAAASAAYAAAAkAAYAAAASAAcAAAAlAAYAAAASAAgAAAAkAAYAAAASAAkAAAAlAAYAAAASAAoAAAAkAAYAAAASAAsAAAAlAAYAAAATAAYAAAAlAAYAAAATAAcAAAAkAAYAAAATAAgAAAAlAAYAAAATAAkAAAAkAAYAAAATAAoAAAAlAAYAAAATAAsAAAAkAAYAAAA=")
+tile_set = SubResource("TileSet_e6lo1")
+
+[node name="BackBar" type="Sprite2D" parent="Environment" unique_id=205667598]
+texture = ExtResource("1_efi6n")
+centered = false
+region_enabled = true
+region_rect = Rect2(640, 0, 640, 192)
+region_filter_clip_enabled = true
+
+[node name="Bar" type="Node2D" parent="Environment" unique_id=1579420142]
+position = Vector2(320, 0)
+
+[node name="Name" type="Label" parent="Environment/Bar" unique_id=998083496]
+offset_left = -120.0
+offset_top = 44.0
+offset_right = 120.0
+offset_bottom = 67.0
+theme_override_fonts/font = ExtResource("2_jo5a6")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 0.9411765, 0.7411765, 1)
+text = "JADE PEAK TEA"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Barista" type="Sprite2D" parent="Environment/Bar" unique_id=1863170963]
+position = Vector2(-20, 103)
+scale = Vector2(0.3125, 0.3125)
+texture = ExtResource("3_oc5y8")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 384, 128, 192)
+region_filter_clip_enabled = true
+
+[node name="Service" type="Sprite2D" parent="Environment/Bar" unique_id=810255237]
+position = Vector2(-176, 102)
+texture = ExtResource("1_efi6n")
+centered = false
+region_enabled = true
+region_rect = Rect2(640, 192, 352, 96)
+region_filter_clip_enabled = true
+
+[node name="Pickup" type="Label" parent="Environment/Bar" unique_id=2019691603]
+offset_left = -120.0
+offset_top = 157.0
+offset_right = 120.0
+offset_bottom = 180.0
+theme_override_fonts/font = ExtResource("2_jo5a6")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 0.9411765, 0.7411765, 1)
+text = "ORDER  •  PICKUP"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Talk" type="Marker2D" parent="Environment/Bar" unique_id=246336108]
+position = Vector2(0, 222)
+
+[node name="Bubble" type="Marker2D" parent="Environment/Bar" unique_id=1254569615]
+position = Vector2(0, 93)
+
+[node name="Table0" type="Sprite2D" parent="Environment" unique_id=1506004951]
+position = Vector2(24, 218)
+texture = ExtResource("1_efi6n")
+centered = false
+region_enabled = true
+region_rect = Rect2(1024, 192, 120, 64)
+region_filter_clip_enabled = true
+
+[node name="Table1" type="Sprite2D" parent="Environment" unique_id=240933365]
+position = Vector2(496, 218)
+texture = ExtResource("1_efi6n")
+centered = false
+region_enabled = true
+region_rect = Rect2(1024, 192, 120, 64)
+region_filter_clip_enabled = true
+
+[node name="WayOut" type="Node2D" parent="Environment" unique_id=144366289]
+position = Vector2(320, 303)
+
+[node name="Plaque" type="Sprite2D" parent="Environment/WayOut" unique_id=83173219]
+position = Vector2(-68, 0)
+texture = ExtResource("1_efi6n")
+centered = false
+region_enabled = true
+region_rect = Rect2(748, 244, 136, 29)
+region_filter_clip_enabled = true
+
+[node name="Text" type="Label" parent="Environment/WayOut" unique_id=1821342361]
+offset_left = -120.0
+offset_top = 2.0
+offset_right = 120.0
+offset_bottom = 25.0
+theme_override_fonts/font = ExtResource("2_jo5a6")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 0.9411765, 0.7411765, 1)
+text = "↓   3F   •   EXIT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NPCs" type="Node2D" parent="." unique_id=1719393605]
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=98613747]
+
+[node name="Door" type="Marker2D" parent="SpawnPoints" unique_id=645514081]
+position = Vector2(320, 278)
+
+[node name="Objectives" type="Node2D" parent="." unique_id=1427893688]
+
+[node name="Exits" type="Node2D" parent="." unique_id=1826233250]
+
+[node name="Door" type="Marker2D" parent="Exits" unique_id=1223256551]
+position = Vector2(320, 315)
+
+[node name="Collisions" type="Node2D" parent="." unique_id=255933129]
+
+[node name="Seats0" type="StaticBody2D" parent="Collisions" unique_id=599182471]
+position = Vector2(84, 266)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Seats0" unique_id=2081951869]
+shape = SubResource("RectangleShape2D_v4xcw")
+
+[node name="Seats1" type="StaticBody2D" parent="Collisions" unique_id=777806823]
+position = Vector2(556, 266)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Seats1" unique_id=417538330]
+shape = SubResource("RectangleShape2D_jknvy")

@@ -32,6 +32,8 @@ func draw(a) -> void:
 		return
 	var time: float = a.elapsed-started
 	match a.room:
+		"day_dining","day_coffee","day_tea":
+			return
 		"day_street":
 			a.layout_chunk("shanghai_morning_street",street_layout.bind(a))
 		"day_welcome","day_documents","day_claim":

@@ -161,6 +161,8 @@ var picked := false
 func _process(delta: float) -> void:
 	if is_instance_valid(locations):
 		locations.sync_camera(self)
+		if locations.visible:
+			hongqiao.dining.animate(self)
 		if room in reader.ROOMS and locations.visible:
 			reader.animate(self)
 	elapsed += delta
@@ -342,6 +344,7 @@ func _draw() -> void:
 	if room=="S09-curb":
 		RainyArrival.cab(self,cab_time)
 		RainyArrival.rain(self,elapsed)
+	hongqiao.dining.prompts(self)
 	if show_prompts and not boss.is_empty():
 		var badge := Vector2(boss.at[0],boss.at[1]-71)
 		if not is_instance_valid(locations) or not locations.has_dialogue_bubble("boss."+String(boss.get("source",""))):

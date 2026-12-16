@@ -1,14 +1,13 @@
-[gd_scene format=3 uid="uid://b12ov4anmshm3"]
+[gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://assets/art/props/station_counters.png" id="4_xi3bl"]
+[ext_resource type="Texture2D" path="res://assets/art/props/hongqiao_dining.png" id="6_rblqt"]
+[ext_resource type="Script" path="res://scripts/journey/interaction_bubble.gd" id="8_fugjw"]
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="InteractionBubble"]
-[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/pudong_people.png" id="StoryPreviewSheet"]
-[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/pudong_people.png" id="CrowdPreviewSheet"]
-[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/pudong_people.png" id="NPCPreviewSheet"]
-[ext_resource type="Texture2D" uid="uid://b083ibckd8vi3" path="res://assets/art/props/station_counters.png" id="4_xi3bl"]
-[ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
-[ext_resource type="Texture2D" uid="uid://cumedm54512k5" path="res://assets/art/props/hongqiao.png" id="R2"]
-[ext_resource type="Texture2D" uid="uid://dj7tvfoggvof0" path="res://assets/art/props/rollers.png" id="R3"]
-[ext_resource type="Texture2D" uid="uid://xtoob0one3u0" path="res://assets/art/characters/crowds/pudong_people.png" id="R4"]
+[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
+[ext_resource type="Texture2D" path="res://assets/art/props/hongqiao.png" id="R2"]
+[ext_resource type="Texture2D" path="res://assets/art/props/rollers.png" id="R3"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/pudong_people.png" id="R4"]
 
 [sub_resource type="AtlasTexture" id="Atlas1"]
 atlas = ExtResource("R2")
@@ -2327,20 +2326,20 @@ texture = SubResource("Atlas154")
 expand_mode = 1
 
 [node name="DepartureBoard" type="TextureRect" parent="Environment" unique_id=174885115]
-offset_right = 256
-offset_bottom = 140
+offset_left = 2.0
+offset_top = 32.0
+offset_right = 256.0
+offset_bottom = 140.0
 mouse_filter = 2
 texture = SubResource("Atlas155")
 expand_mode = 1
-offset_left = 2
-offset_top = 32
 
 [node name="DepartureHeading" type="Label" parent="Environment" unique_id=1346273147]
 offset_top = 41.0
 offset_right = 256.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "DEPARTURES     •     HONGQIAO"
 horizontal_alignment = 1
 
@@ -2348,9 +2347,9 @@ horizontal_alignment = 1
 offset_left = 10.0
 offset_top = 62.0
 offset_right = 55.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "G1720"
 horizontal_alignment = 1
 
@@ -2358,9 +2357,9 @@ horizontal_alignment = 1
 offset_left = 55.0
 offset_top = 62.0
 offset_right = 140.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "NANJING"
 horizontal_alignment = 1
 
@@ -2368,9 +2367,9 @@ horizontal_alignment = 1
 offset_left = 139.0
 offset_top = 62.0
 offset_right = 191.0
-theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 text = "16:12"
 horizontal_alignment = 1
 
@@ -2378,9 +2377,9 @@ horizontal_alignment = 1
 offset_left = 193.0
 offset_top = 62.0
 offset_right = 239.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "1A/B"
 horizontal_alignment = 1
 
@@ -2388,9 +2387,9 @@ horizontal_alignment = 1
 offset_left = 10.0
 offset_top = 81.0
 offset_right = 55.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "G1721"
 horizontal_alignment = 1
 
@@ -2398,9 +2397,9 @@ horizontal_alignment = 1
 offset_left = 55.0
 offset_top = 81.0
 offset_right = 140.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "HANGZHOU"
 horizontal_alignment = 1
 
@@ -2408,9 +2407,9 @@ horizontal_alignment = 1
 offset_left = 139.0
 offset_top = 81.0
 offset_right = 191.0
-theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 text = "16:16"
 horizontal_alignment = 1
 
@@ -2418,9 +2417,9 @@ horizontal_alignment = 1
 offset_left = 193.0
 offset_top = 81.0
 offset_right = 239.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "2A/B"
 horizontal_alignment = 1
 
@@ -2428,9 +2427,9 @@ horizontal_alignment = 1
 offset_left = 10.0
 offset_top = 100.0
 offset_right = 55.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "G1722"
 horizontal_alignment = 1
 
@@ -2438,9 +2437,9 @@ horizontal_alignment = 1
 offset_left = 55.0
 offset_top = 100.0
 offset_right = 140.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "WUXI"
 horizontal_alignment = 1
 
@@ -2448,9 +2447,9 @@ horizontal_alignment = 1
 offset_left = 139.0
 offset_top = 100.0
 offset_right = 191.0
-theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 text = "16:20"
 horizontal_alignment = 1
 
@@ -2458,9 +2457,9 @@ horizontal_alignment = 1
 offset_left = 193.0
 offset_top = 100.0
 offset_right = 239.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "3A/B"
 horizontal_alignment = 1
 
@@ -2468,9 +2467,9 @@ horizontal_alignment = 1
 offset_left = 10.0
 offset_top = 119.0
 offset_right = 55.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "G1723"
 horizontal_alignment = 1
 
@@ -2478,9 +2477,9 @@ horizontal_alignment = 1
 offset_left = 55.0
 offset_top = 119.0
 offset_right = 140.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "BEIJING"
 horizontal_alignment = 1
 
@@ -2488,9 +2487,9 @@ horizontal_alignment = 1
 offset_left = 139.0
 offset_top = 119.0
 offset_right = 191.0
-theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 text = "16:24"
 horizontal_alignment = 1
 
@@ -2498,33 +2497,33 @@ horizontal_alignment = 1
 offset_left = 193.0
 offset_top = 119.0
 offset_right = 239.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "4A/B"
 horizontal_alignment = 1
 
-[node name="DepartureBoard_2SupportLeft" type="ColorRect" parent="Environment"]
-offset_left = 155
-offset_top = 748
-offset_right = 159
-offset_bottom = 790
+[node name="DepartureBoard_2SupportLeft" type="ColorRect" parent="Environment" unique_id=1273289520]
+offset_left = 155.0
+offset_top = 748.0
+offset_right = 159.0
+offset_bottom = 790.0
 mouse_filter = 2
 color = Color(0.34, 0.42, 0.51, 1)
 
-[node name="DepartureBoard_2SupportRight" type="ColorRect" parent="Environment"]
-offset_left = 357
-offset_top = 748
-offset_right = 361
-offset_bottom = 790
+[node name="DepartureBoard_2SupportRight" type="ColorRect" parent="Environment" unique_id=1898968057]
+offset_left = 357.0
+offset_top = 748.0
+offset_right = 361.0
+offset_bottom = 790.0
 mouse_filter = 2
 color = Color(0.34, 0.42, 0.51, 1)
 
 [node name="DepartureBoard_2" type="TextureRect" parent="Environment" unique_id=232681154]
-offset_left = 130
-offset_top = 640
-offset_right = 384
-offset_bottom = 748
+offset_left = 130.0
+offset_top = 640.0
+offset_right = 384.0
+offset_bottom = 748.0
 mouse_filter = 2
 texture = SubResource("Atlas158")
 expand_mode = 1
@@ -2533,9 +2532,9 @@ expand_mode = 1
 offset_left = 128.0
 offset_top = 649.0
 offset_right = 384.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "DEPARTURES     •     HONGQIAO"
 horizontal_alignment = 1
 
@@ -2543,9 +2542,9 @@ horizontal_alignment = 1
 offset_left = 138.0
 offset_top = 670.0
 offset_right = 183.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "G1723"
 horizontal_alignment = 1
 
@@ -2553,9 +2552,9 @@ horizontal_alignment = 1
 offset_left = 183.0
 offset_top = 670.0
 offset_right = 268.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "BEIJING"
 horizontal_alignment = 1
 
@@ -2563,9 +2562,9 @@ horizontal_alignment = 1
 offset_left = 267.0
 offset_top = 670.0
 offset_right = 319.0
-theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 text = "16:24"
 horizontal_alignment = 1
 
@@ -2573,9 +2572,9 @@ horizontal_alignment = 1
 offset_left = 321.0
 offset_top = 670.0
 offset_right = 367.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "4A/B"
 horizontal_alignment = 1
 
@@ -2583,9 +2582,9 @@ horizontal_alignment = 1
 offset_left = 138.0
 offset_top = 689.0
 offset_right = 183.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "G1724"
 horizontal_alignment = 1
 
@@ -2593,9 +2592,9 @@ horizontal_alignment = 1
 offset_left = 183.0
 offset_top = 689.0
 offset_right = 268.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "HEFEI"
 horizontal_alignment = 1
 
@@ -2603,9 +2602,9 @@ horizontal_alignment = 1
 offset_left = 267.0
 offset_top = 689.0
 offset_right = 319.0
-theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 text = "16:28"
 horizontal_alignment = 1
 
@@ -2613,9 +2612,9 @@ horizontal_alignment = 1
 offset_left = 321.0
 offset_top = 689.0
 offset_right = 367.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "5A/B"
 horizontal_alignment = 1
 
@@ -2623,9 +2622,9 @@ horizontal_alignment = 1
 offset_left = 138.0
 offset_top = 708.0
 offset_right = 183.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "G1725"
 horizontal_alignment = 1
 
@@ -2633,9 +2632,9 @@ horizontal_alignment = 1
 offset_left = 183.0
 offset_top = 708.0
 offset_right = 268.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "BEIJING"
 horizontal_alignment = 1
 
@@ -2643,9 +2642,9 @@ horizontal_alignment = 1
 offset_left = 267.0
 offset_top = 708.0
 offset_right = 319.0
-theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 text = "16:32"
 horizontal_alignment = 1
 
@@ -2653,9 +2652,9 @@ horizontal_alignment = 1
 offset_left = 321.0
 offset_top = 708.0
 offset_right = 367.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "6A/B"
 horizontal_alignment = 1
 
@@ -2663,9 +2662,9 @@ horizontal_alignment = 1
 offset_left = 138.0
 offset_top = 727.0
 offset_right = 183.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "G1726"
 horizontal_alignment = 1
 
@@ -2673,9 +2672,9 @@ horizontal_alignment = 1
 offset_left = 183.0
 offset_top = 727.0
 offset_right = 268.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "NANJING"
 horizontal_alignment = 1
 
@@ -2683,9 +2682,9 @@ horizontal_alignment = 1
 offset_left = 267.0
 offset_top = 727.0
 offset_right = 319.0
-theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 text = "16:36"
 horizontal_alignment = 1
 
@@ -2693,9 +2692,9 @@ horizontal_alignment = 1
 offset_left = 321.0
 offset_top = 727.0
 offset_right = 367.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "7A/B"
 horizontal_alignment = 1
 
@@ -2765,9 +2764,9 @@ expand_mode = 1
 offset_left = 644.0
 offset_top = 32.0
 offset_right = 700.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "1A"
 horizontal_alignment = 1
 
@@ -2775,9 +2774,9 @@ horizontal_alignment = 1
 offset_left = 835.0
 offset_top = 32.0
 offset_right = 891.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "2A"
 horizontal_alignment = 1
 
@@ -2785,9 +2784,9 @@ horizontal_alignment = 1
 offset_left = 702.0
 offset_top = 35.0
 offset_right = 832.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "CHECK IN"
 horizontal_alignment = 1
 
@@ -2795,9 +2794,9 @@ horizontal_alignment = 1
 offset_left = 661.0
 offset_top = 74.0
 offset_right = 735.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "G1720"
 horizontal_alignment = 1
 
@@ -2805,9 +2804,9 @@ horizontal_alignment = 1
 offset_left = 731.0
 offset_top = 74.0
 offset_right = 814.0
-theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 text = "NANJING"
 horizontal_alignment = 1
 
@@ -2815,9 +2814,9 @@ horizontal_alignment = 1
 offset_left = 814.0
 offset_top = 74.0
 offset_right = 874.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "1A"
 horizontal_alignment = 1
 
@@ -2825,9 +2824,9 @@ horizontal_alignment = 1
 offset_left = 661.0
 offset_top = 88.0
 offset_right = 735.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "G1721"
 horizontal_alignment = 1
 
@@ -2835,9 +2834,9 @@ horizontal_alignment = 1
 offset_left = 731.0
 offset_top = 88.0
 offset_right = 814.0
-theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 text = "HANGZHOU"
 horizontal_alignment = 1
 
@@ -2845,9 +2844,9 @@ horizontal_alignment = 1
 offset_left = 814.0
 offset_top = 88.0
 offset_right = 874.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "2A"
 horizontal_alignment = 1
 
@@ -2864,9 +2863,9 @@ expand_mode = 1
 offset_left = 644.0
 offset_top = 640.0
 offset_right = 700.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "1B"
 horizontal_alignment = 1
 
@@ -2874,9 +2873,9 @@ horizontal_alignment = 1
 offset_left = 835.0
 offset_top = 640.0
 offset_right = 891.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "2B"
 horizontal_alignment = 1
 
@@ -2884,9 +2883,9 @@ horizontal_alignment = 1
 offset_left = 702.0
 offset_top = 643.0
 offset_right = 832.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "CHECK IN"
 horizontal_alignment = 1
 
@@ -2894,9 +2893,9 @@ horizontal_alignment = 1
 offset_left = 661.0
 offset_top = 682.0
 offset_right = 735.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "G1720"
 horizontal_alignment = 1
 
@@ -2904,9 +2903,9 @@ horizontal_alignment = 1
 offset_left = 731.0
 offset_top = 682.0
 offset_right = 814.0
-theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 text = "NANJING"
 horizontal_alignment = 1
 
@@ -2914,9 +2913,9 @@ horizontal_alignment = 1
 offset_left = 814.0
 offset_top = 682.0
 offset_right = 874.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "1B"
 horizontal_alignment = 1
 
@@ -2924,9 +2923,9 @@ horizontal_alignment = 1
 offset_left = 661.0
 offset_top = 696.0
 offset_right = 735.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "G1721"
 horizontal_alignment = 1
 
@@ -2934,9 +2933,9 @@ horizontal_alignment = 1
 offset_left = 731.0
 offset_top = 696.0
 offset_right = 814.0
-theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 text = "HANGZHOU"
 horizontal_alignment = 1
 
@@ -2944,9 +2943,9 @@ horizontal_alignment = 1
 offset_left = 814.0
 offset_top = 696.0
 offset_right = 874.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "2B"
 horizontal_alignment = 1
 
@@ -2962,9 +2961,9 @@ expand_mode = 1
 offset_left = 512.0
 offset_top = 58.0
 offset_right = 576.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "2F"
 horizontal_alignment = 1
 
@@ -2982,9 +2981,9 @@ offset_left = 668.0
 offset_top = 393.0
 offset_right = 872.0
 offset_bottom = 413.0
-theme_override_colors/font_color = Color(0.137255, 0.223529, 0.337255, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.137255, 0.223529, 0.337255, 1)
 text = "↑   1A – 2A            1B – 2B   ↓"
 horizontal_alignment = 1
 
@@ -3045,9 +3044,9 @@ expand_mode = 1
 offset_left = 1156.0
 offset_top = 32.0
 offset_right = 1212.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "3A"
 horizontal_alignment = 1
 
@@ -3055,9 +3054,9 @@ horizontal_alignment = 1
 offset_left = 1347.0
 offset_top = 32.0
 offset_right = 1403.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "4A"
 horizontal_alignment = 1
 
@@ -3065,9 +3064,9 @@ horizontal_alignment = 1
 offset_left = 1214.0
 offset_top = 35.0
 offset_right = 1344.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "CHECK IN"
 horizontal_alignment = 1
 
@@ -3075,9 +3074,9 @@ horizontal_alignment = 1
 offset_left = 1173.0
 offset_top = 74.0
 offset_right = 1247.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "G1722"
 horizontal_alignment = 1
 
@@ -3085,9 +3084,9 @@ horizontal_alignment = 1
 offset_left = 1243.0
 offset_top = 74.0
 offset_right = 1326.0
-theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 text = "WUXI"
 horizontal_alignment = 1
 
@@ -3095,9 +3094,9 @@ horizontal_alignment = 1
 offset_left = 1326.0
 offset_top = 74.0
 offset_right = 1386.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "3A"
 horizontal_alignment = 1
 
@@ -3105,9 +3104,9 @@ horizontal_alignment = 1
 offset_left = 1173.0
 offset_top = 88.0
 offset_right = 1247.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "G1723"
 horizontal_alignment = 1
 
@@ -3115,9 +3114,9 @@ horizontal_alignment = 1
 offset_left = 1243.0
 offset_top = 88.0
 offset_right = 1326.0
-theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 text = "BEIJING"
 horizontal_alignment = 1
 
@@ -3125,9 +3124,9 @@ horizontal_alignment = 1
 offset_left = 1326.0
 offset_top = 88.0
 offset_right = 1386.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "4A"
 horizontal_alignment = 1
 
@@ -3144,9 +3143,9 @@ expand_mode = 1
 offset_left = 1156.0
 offset_top = 640.0
 offset_right = 1212.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "3B"
 horizontal_alignment = 1
 
@@ -3154,9 +3153,9 @@ horizontal_alignment = 1
 offset_left = 1347.0
 offset_top = 640.0
 offset_right = 1403.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "4B"
 horizontal_alignment = 1
 
@@ -3164,9 +3163,9 @@ horizontal_alignment = 1
 offset_left = 1214.0
 offset_top = 643.0
 offset_right = 1344.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "CHECK IN"
 horizontal_alignment = 1
 
@@ -3174,9 +3173,9 @@ horizontal_alignment = 1
 offset_left = 1173.0
 offset_top = 682.0
 offset_right = 1247.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "G1722"
 horizontal_alignment = 1
 
@@ -3184,9 +3183,9 @@ horizontal_alignment = 1
 offset_left = 1243.0
 offset_top = 682.0
 offset_right = 1326.0
-theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 text = "WUXI"
 horizontal_alignment = 1
 
@@ -3194,9 +3193,9 @@ horizontal_alignment = 1
 offset_left = 1326.0
 offset_top = 682.0
 offset_right = 1386.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "3B"
 horizontal_alignment = 1
 
@@ -3204,9 +3203,9 @@ horizontal_alignment = 1
 offset_left = 1173.0
 offset_top = 696.0
 offset_right = 1247.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "G1723"
 horizontal_alignment = 1
 
@@ -3214,9 +3213,9 @@ horizontal_alignment = 1
 offset_left = 1243.0
 offset_top = 696.0
 offset_right = 1326.0
-theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 text = "BEIJING"
 horizontal_alignment = 1
 
@@ -3224,9 +3223,9 @@ horizontal_alignment = 1
 offset_left = 1326.0
 offset_top = 696.0
 offset_right = 1386.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "4B"
 horizontal_alignment = 1
 
@@ -3244,9 +3243,9 @@ offset_left = 1178.0
 offset_top = 401.0
 offset_right = 1382.0
 offset_bottom = 421.0
-theme_override_colors/font_color = Color(0.137255, 0.223529, 0.337255, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.137255, 0.223529, 0.337255, 1)
 text = "↑   3A – 4A            3B – 4B   ↓"
 horizontal_alignment = 1
 
@@ -3296,21 +3295,21 @@ texture = SubResource("Atlas195")
 expand_mode = 1
 
 [node name="DepartureBoard_3" type="TextureRect" parent="Environment" unique_id=1986312231]
-offset_left = 1538
-offset_right = 1792
-offset_bottom = 140
+offset_left = 1538.0
+offset_top = 32.0
+offset_right = 1792.0
+offset_bottom = 140.0
 mouse_filter = 2
 texture = SubResource("Atlas196")
 expand_mode = 1
-offset_top = 32
 
 [node name="DepartureHeading_3" type="Label" parent="Environment" unique_id=966446138]
 offset_left = 1536.0
 offset_top = 41.0
 offset_right = 1792.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "DEPARTURES     •     HONGQIAO"
 horizontal_alignment = 1
 
@@ -3318,9 +3317,9 @@ horizontal_alignment = 1
 offset_left = 1546.0
 offset_top = 62.0
 offset_right = 1591.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "G1725"
 horizontal_alignment = 1
 
@@ -3328,9 +3327,9 @@ horizontal_alignment = 1
 offset_left = 1591.0
 offset_top = 62.0
 offset_right = 1676.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "BEIJING"
 horizontal_alignment = 1
 
@@ -3338,9 +3337,9 @@ horizontal_alignment = 1
 offset_left = 1675.0
 offset_top = 62.0
 offset_right = 1727.0
-theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 text = "16:32"
 horizontal_alignment = 1
 
@@ -3348,9 +3347,9 @@ horizontal_alignment = 1
 offset_left = 1729.0
 offset_top = 62.0
 offset_right = 1775.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "6A/B"
 horizontal_alignment = 1
 
@@ -3358,9 +3357,9 @@ horizontal_alignment = 1
 offset_left = 1546.0
 offset_top = 81.0
 offset_right = 1591.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "G1726"
 horizontal_alignment = 1
 
@@ -3368,9 +3367,9 @@ horizontal_alignment = 1
 offset_left = 1591.0
 offset_top = 81.0
 offset_right = 1676.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "NANJING"
 horizontal_alignment = 1
 
@@ -3378,9 +3377,9 @@ horizontal_alignment = 1
 offset_left = 1675.0
 offset_top = 81.0
 offset_right = 1727.0
-theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 text = "16:36"
 horizontal_alignment = 1
 
@@ -3388,9 +3387,9 @@ horizontal_alignment = 1
 offset_left = 1729.0
 offset_top = 81.0
 offset_right = 1775.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "7A/B"
 horizontal_alignment = 1
 
@@ -3398,9 +3397,9 @@ horizontal_alignment = 1
 offset_left = 1546.0
 offset_top = 100.0
 offset_right = 1591.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "G1727"
 horizontal_alignment = 1
 
@@ -3408,9 +3407,9 @@ horizontal_alignment = 1
 offset_left = 1591.0
 offset_top = 100.0
 offset_right = 1676.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "SUZHOU"
 horizontal_alignment = 1
 
@@ -3418,9 +3417,9 @@ horizontal_alignment = 1
 offset_left = 1675.0
 offset_top = 100.0
 offset_right = 1727.0
-theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 text = "16:40"
 horizontal_alignment = 1
 
@@ -3428,9 +3427,9 @@ horizontal_alignment = 1
 offset_left = 1729.0
 offset_top = 100.0
 offset_right = 1775.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "8A/B"
 horizontal_alignment = 1
 
@@ -3438,9 +3437,9 @@ horizontal_alignment = 1
 offset_left = 1546.0
 offset_top = 119.0
 offset_right = 1591.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "G1728"
 horizontal_alignment = 1
 
@@ -3448,9 +3447,9 @@ horizontal_alignment = 1
 offset_left = 1591.0
 offset_top = 119.0
 offset_right = 1676.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "WUXI"
 horizontal_alignment = 1
 
@@ -3458,9 +3457,9 @@ horizontal_alignment = 1
 offset_left = 1675.0
 offset_top = 119.0
 offset_right = 1727.0
-theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 text = "16:44"
 horizontal_alignment = 1
 
@@ -3468,33 +3467,33 @@ horizontal_alignment = 1
 offset_left = 1729.0
 offset_top = 119.0
 offset_right = 1775.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "9A/B"
 horizontal_alignment = 1
 
-[node name="DepartureBoard_4SupportLeft" type="ColorRect" parent="Environment"]
-offset_left = 1691
-offset_top = 748
-offset_right = 1695
-offset_bottom = 790
+[node name="DepartureBoard_4SupportLeft" type="ColorRect" parent="Environment" unique_id=392814453]
+offset_left = 1691.0
+offset_top = 748.0
+offset_right = 1695.0
+offset_bottom = 790.0
 mouse_filter = 2
 color = Color(0.34, 0.42, 0.51, 1)
 
-[node name="DepartureBoard_4SupportRight" type="ColorRect" parent="Environment"]
-offset_left = 1893
-offset_top = 748
-offset_right = 1897
-offset_bottom = 790
+[node name="DepartureBoard_4SupportRight" type="ColorRect" parent="Environment" unique_id=1194067601]
+offset_left = 1893.0
+offset_top = 748.0
+offset_right = 1897.0
+offset_bottom = 790.0
 mouse_filter = 2
 color = Color(0.34, 0.42, 0.51, 1)
 
 [node name="DepartureBoard_4" type="TextureRect" parent="Environment" unique_id=1134043990]
-offset_left = 1666
-offset_top = 640
-offset_right = 1920
-offset_bottom = 748
+offset_left = 1666.0
+offset_top = 640.0
+offset_right = 1920.0
+offset_bottom = 748.0
 mouse_filter = 2
 texture = SubResource("Atlas200")
 expand_mode = 1
@@ -3503,9 +3502,9 @@ expand_mode = 1
 offset_left = 1664.0
 offset_top = 649.0
 offset_right = 1920.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "DEPARTURES     •     HONGQIAO"
 horizontal_alignment = 1
 
@@ -3513,9 +3512,9 @@ horizontal_alignment = 1
 offset_left = 1674.0
 offset_top = 670.0
 offset_right = 1719.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "G1723"
 horizontal_alignment = 1
 
@@ -3523,9 +3522,9 @@ horizontal_alignment = 1
 offset_left = 1719.0
 offset_top = 670.0
 offset_right = 1804.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "BEIJING"
 horizontal_alignment = 1
 
@@ -3533,9 +3532,9 @@ horizontal_alignment = 1
 offset_left = 1803.0
 offset_top = 670.0
 offset_right = 1855.0
-theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 text = "16:24"
 horizontal_alignment = 1
 
@@ -3543,9 +3542,9 @@ horizontal_alignment = 1
 offset_left = 1857.0
 offset_top = 670.0
 offset_right = 1903.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "4A/B"
 horizontal_alignment = 1
 
@@ -3553,9 +3552,9 @@ horizontal_alignment = 1
 offset_left = 1674.0
 offset_top = 689.0
 offset_right = 1719.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "G1724"
 horizontal_alignment = 1
 
@@ -3563,9 +3562,9 @@ horizontal_alignment = 1
 offset_left = 1719.0
 offset_top = 689.0
 offset_right = 1804.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "HEFEI"
 horizontal_alignment = 1
 
@@ -3573,9 +3572,9 @@ horizontal_alignment = 1
 offset_left = 1803.0
 offset_top = 689.0
 offset_right = 1855.0
-theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 text = "16:28"
 horizontal_alignment = 1
 
@@ -3583,9 +3582,9 @@ horizontal_alignment = 1
 offset_left = 1857.0
 offset_top = 689.0
 offset_right = 1903.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "5A/B"
 horizontal_alignment = 1
 
@@ -3593,9 +3592,9 @@ horizontal_alignment = 1
 offset_left = 1674.0
 offset_top = 708.0
 offset_right = 1719.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "G1725"
 horizontal_alignment = 1
 
@@ -3603,9 +3602,9 @@ horizontal_alignment = 1
 offset_left = 1719.0
 offset_top = 708.0
 offset_right = 1804.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "BEIJING"
 horizontal_alignment = 1
 
@@ -3613,9 +3612,9 @@ horizontal_alignment = 1
 offset_left = 1803.0
 offset_top = 708.0
 offset_right = 1855.0
-theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 text = "16:32"
 horizontal_alignment = 1
 
@@ -3623,9 +3622,9 @@ horizontal_alignment = 1
 offset_left = 1857.0
 offset_top = 708.0
 offset_right = 1903.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "6A/B"
 horizontal_alignment = 1
 
@@ -3633,9 +3632,9 @@ horizontal_alignment = 1
 offset_left = 1674.0
 offset_top = 727.0
 offset_right = 1719.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "G1726"
 horizontal_alignment = 1
 
@@ -3643,9 +3642,9 @@ horizontal_alignment = 1
 offset_left = 1719.0
 offset_top = 727.0
 offset_right = 1804.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "NANJING"
 horizontal_alignment = 1
 
@@ -3653,9 +3652,9 @@ horizontal_alignment = 1
 offset_left = 1803.0
 offset_top = 727.0
 offset_right = 1855.0
-theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 text = "16:36"
 horizontal_alignment = 1
 
@@ -3663,9 +3662,9 @@ horizontal_alignment = 1
 offset_left = 1857.0
 offset_top = 727.0
 offset_right = 1903.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "7A/B"
 horizontal_alignment = 1
 
@@ -3726,9 +3725,9 @@ expand_mode = 1
 offset_left = 2180.0
 offset_top = 32.0
 offset_right = 2236.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "5A"
 horizontal_alignment = 1
 
@@ -3736,9 +3735,9 @@ horizontal_alignment = 1
 offset_left = 2371.0
 offset_top = 32.0
 offset_right = 2427.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "6A"
 horizontal_alignment = 1
 
@@ -3746,9 +3745,9 @@ horizontal_alignment = 1
 offset_left = 2238.0
 offset_top = 35.0
 offset_right = 2368.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "CHECK IN"
 horizontal_alignment = 1
 
@@ -3756,9 +3755,9 @@ horizontal_alignment = 1
 offset_left = 2197.0
 offset_top = 74.0
 offset_right = 2271.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "G1724"
 horizontal_alignment = 1
 
@@ -3766,9 +3765,9 @@ horizontal_alignment = 1
 offset_left = 2267.0
 offset_top = 74.0
 offset_right = 2350.0
-theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 text = "HEFEI"
 horizontal_alignment = 1
 
@@ -3776,9 +3775,9 @@ horizontal_alignment = 1
 offset_left = 2350.0
 offset_top = 74.0
 offset_right = 2410.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "5A"
 horizontal_alignment = 1
 
@@ -3786,9 +3785,9 @@ horizontal_alignment = 1
 offset_left = 2197.0
 offset_top = 88.0
 offset_right = 2271.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "G1725"
 horizontal_alignment = 1
 
@@ -3796,9 +3795,9 @@ horizontal_alignment = 1
 offset_left = 2267.0
 offset_top = 88.0
 offset_right = 2350.0
-theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 text = "BEIJING"
 horizontal_alignment = 1
 
@@ -3806,9 +3805,9 @@ horizontal_alignment = 1
 offset_left = 2350.0
 offset_top = 88.0
 offset_right = 2410.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "6A"
 horizontal_alignment = 1
 
@@ -3825,9 +3824,9 @@ expand_mode = 1
 offset_left = 2180.0
 offset_top = 640.0
 offset_right = 2236.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "5B"
 horizontal_alignment = 1
 
@@ -3835,9 +3834,9 @@ horizontal_alignment = 1
 offset_left = 2371.0
 offset_top = 640.0
 offset_right = 2427.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "6B"
 horizontal_alignment = 1
 
@@ -3845,9 +3844,9 @@ horizontal_alignment = 1
 offset_left = 2238.0
 offset_top = 643.0
 offset_right = 2368.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "CHECK IN"
 horizontal_alignment = 1
 
@@ -3855,9 +3854,9 @@ horizontal_alignment = 1
 offset_left = 2197.0
 offset_top = 682.0
 offset_right = 2271.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "G1724"
 horizontal_alignment = 1
 
@@ -3865,9 +3864,9 @@ horizontal_alignment = 1
 offset_left = 2267.0
 offset_top = 682.0
 offset_right = 2350.0
-theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 text = "HEFEI"
 horizontal_alignment = 1
 
@@ -3875,9 +3874,9 @@ horizontal_alignment = 1
 offset_left = 2350.0
 offset_top = 682.0
 offset_right = 2410.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "5B"
 horizontal_alignment = 1
 
@@ -3885,9 +3884,9 @@ horizontal_alignment = 1
 offset_left = 2197.0
 offset_top = 696.0
 offset_right = 2271.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "G1725"
 horizontal_alignment = 1
 
@@ -3895,9 +3894,9 @@ horizontal_alignment = 1
 offset_left = 2267.0
 offset_top = 696.0
 offset_right = 2350.0
-theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 text = "BEIJING"
 horizontal_alignment = 1
 
@@ -3905,9 +3904,9 @@ horizontal_alignment = 1
 offset_left = 2350.0
 offset_top = 696.0
 offset_right = 2410.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "6B"
 horizontal_alignment = 1
 
@@ -3924,9 +3923,9 @@ expand_mode = 1
 offset_left = 2048.0
 offset_top = 89.0
 offset_right = 2176.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "TICKETS"
 horizontal_alignment = 1
 
@@ -3944,9 +3943,9 @@ offset_left = 2204.0
 offset_top = 394.0
 offset_right = 2408.0
 offset_bottom = 414.0
-theme_override_colors/font_color = Color(0.137255, 0.223529, 0.337255, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.137255, 0.223529, 0.337255, 1)
 text = "↑   5A – 6A            5B – 6B   ↓"
 horizontal_alignment = 1
 
@@ -4007,9 +4006,9 @@ expand_mode = 1
 offset_left = 2692.0
 offset_top = 32.0
 offset_right = 2748.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "7A"
 horizontal_alignment = 1
 
@@ -4017,9 +4016,9 @@ horizontal_alignment = 1
 offset_left = 2883.0
 offset_top = 32.0
 offset_right = 2939.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "8A"
 horizontal_alignment = 1
 
@@ -4027,9 +4026,9 @@ horizontal_alignment = 1
 offset_left = 2750.0
 offset_top = 35.0
 offset_right = 2880.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "CHECK IN"
 horizontal_alignment = 1
 
@@ -4037,9 +4036,9 @@ horizontal_alignment = 1
 offset_left = 2709.0
 offset_top = 74.0
 offset_right = 2783.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "G1726"
 horizontal_alignment = 1
 
@@ -4047,9 +4046,9 @@ horizontal_alignment = 1
 offset_left = 2779.0
 offset_top = 74.0
 offset_right = 2862.0
-theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 text = "NANJING"
 horizontal_alignment = 1
 
@@ -4057,9 +4056,9 @@ horizontal_alignment = 1
 offset_left = 2862.0
 offset_top = 74.0
 offset_right = 2922.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "7A"
 horizontal_alignment = 1
 
@@ -4067,9 +4066,9 @@ horizontal_alignment = 1
 offset_left = 2709.0
 offset_top = 88.0
 offset_right = 2783.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "G1727"
 horizontal_alignment = 1
 
@@ -4077,9 +4076,9 @@ horizontal_alignment = 1
 offset_left = 2779.0
 offset_top = 88.0
 offset_right = 2862.0
-theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 text = "SUZHOU"
 horizontal_alignment = 1
 
@@ -4087,9 +4086,9 @@ horizontal_alignment = 1
 offset_left = 2862.0
 offset_top = 88.0
 offset_right = 2922.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "8A"
 horizontal_alignment = 1
 
@@ -4106,9 +4105,9 @@ expand_mode = 1
 offset_left = 2692.0
 offset_top = 640.0
 offset_right = 2748.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "7B"
 horizontal_alignment = 1
 
@@ -4116,9 +4115,9 @@ horizontal_alignment = 1
 offset_left = 2883.0
 offset_top = 640.0
 offset_right = 2939.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "8B"
 horizontal_alignment = 1
 
@@ -4126,9 +4125,9 @@ horizontal_alignment = 1
 offset_left = 2750.0
 offset_top = 643.0
 offset_right = 2880.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "CHECK IN"
 horizontal_alignment = 1
 
@@ -4136,9 +4135,9 @@ horizontal_alignment = 1
 offset_left = 2709.0
 offset_top = 682.0
 offset_right = 2783.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "G1726"
 horizontal_alignment = 1
 
@@ -4146,9 +4145,9 @@ horizontal_alignment = 1
 offset_left = 2779.0
 offset_top = 682.0
 offset_right = 2862.0
-theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 text = "NANJING"
 horizontal_alignment = 1
 
@@ -4156,9 +4155,9 @@ horizontal_alignment = 1
 offset_left = 2862.0
 offset_top = 682.0
 offset_right = 2922.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "7B"
 horizontal_alignment = 1
 
@@ -4166,9 +4165,9 @@ horizontal_alignment = 1
 offset_left = 2709.0
 offset_top = 696.0
 offset_right = 2783.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "G1727"
 horizontal_alignment = 1
 
@@ -4176,9 +4175,9 @@ horizontal_alignment = 1
 offset_left = 2779.0
 offset_top = 696.0
 offset_right = 2862.0
-theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 text = "SUZHOU"
 horizontal_alignment = 1
 
@@ -4186,9 +4185,9 @@ horizontal_alignment = 1
 offset_left = 2862.0
 offset_top = 696.0
 offset_right = 2922.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "8B"
 horizontal_alignment = 1
 
@@ -4213,9 +4212,9 @@ expand_mode = 1
 offset_left = 2560.0
 offset_top = 58.0
 offset_right = 2624.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "2F"
 horizontal_alignment = 1
 
@@ -4233,9 +4232,9 @@ offset_left = 2716.0
 offset_top = 394.0
 offset_right = 2920.0
 offset_bottom = 414.0
-theme_override_colors/font_color = Color(0.137255, 0.223529, 0.337255, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.137255, 0.223529, 0.337255, 1)
 text = "↑   7A – 8A            7B – 8B   ↓"
 horizontal_alignment = 1
 
@@ -4296,9 +4295,9 @@ expand_mode = 1
 offset_left = 3204.0
 offset_top = 32.0
 offset_right = 3260.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "9A"
 horizontal_alignment = 1
 
@@ -4306,9 +4305,9 @@ horizontal_alignment = 1
 offset_left = 3395.0
 offset_top = 32.0
 offset_right = 3451.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "10A"
 horizontal_alignment = 1
 
@@ -4316,9 +4315,9 @@ horizontal_alignment = 1
 offset_left = 3262.0
 offset_top = 35.0
 offset_right = 3392.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "CHECK IN"
 horizontal_alignment = 1
 
@@ -4326,9 +4325,9 @@ horizontal_alignment = 1
 offset_left = 3221.0
 offset_top = 74.0
 offset_right = 3295.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "G1728"
 horizontal_alignment = 1
 
@@ -4336,9 +4335,9 @@ horizontal_alignment = 1
 offset_left = 3291.0
 offset_top = 74.0
 offset_right = 3374.0
-theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 text = "WUXI"
 horizontal_alignment = 1
 
@@ -4346,9 +4345,9 @@ horizontal_alignment = 1
 offset_left = 3374.0
 offset_top = 74.0
 offset_right = 3434.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "9A"
 horizontal_alignment = 1
 
@@ -4356,9 +4355,9 @@ horizontal_alignment = 1
 offset_left = 3221.0
 offset_top = 88.0
 offset_right = 3295.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "G1729"
 horizontal_alignment = 1
 
@@ -4366,9 +4365,9 @@ horizontal_alignment = 1
 offset_left = 3291.0
 offset_top = 88.0
 offset_right = 3374.0
-theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 text = "WUHAN"
 horizontal_alignment = 1
 
@@ -4376,9 +4375,9 @@ horizontal_alignment = 1
 offset_left = 3374.0
 offset_top = 88.0
 offset_right = 3434.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "10A"
 horizontal_alignment = 1
 
@@ -4395,9 +4394,9 @@ expand_mode = 1
 offset_left = 3204.0
 offset_top = 640.0
 offset_right = 3260.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "9B"
 horizontal_alignment = 1
 
@@ -4405,9 +4404,9 @@ horizontal_alignment = 1
 offset_left = 3395.0
 offset_top = 640.0
 offset_right = 3451.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "10B"
 horizontal_alignment = 1
 
@@ -4415,9 +4414,9 @@ horizontal_alignment = 1
 offset_left = 3262.0
 offset_top = 643.0
 offset_right = 3392.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "CHECK IN"
 horizontal_alignment = 1
 
@@ -4425,9 +4424,9 @@ horizontal_alignment = 1
 offset_left = 3221.0
 offset_top = 682.0
 offset_right = 3295.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "G1728"
 horizontal_alignment = 1
 
@@ -4435,9 +4434,9 @@ horizontal_alignment = 1
 offset_left = 3291.0
 offset_top = 682.0
 offset_right = 3374.0
-theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 text = "WUXI"
 horizontal_alignment = 1
 
@@ -4445,9 +4444,9 @@ horizontal_alignment = 1
 offset_left = 3374.0
 offset_top = 682.0
 offset_right = 3434.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "9B"
 horizontal_alignment = 1
 
@@ -4455,9 +4454,9 @@ horizontal_alignment = 1
 offset_left = 3221.0
 offset_top = 696.0
 offset_right = 3295.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "G1729"
 horizontal_alignment = 1
 
@@ -4465,9 +4464,9 @@ horizontal_alignment = 1
 offset_left = 3291.0
 offset_top = 696.0
 offset_right = 3374.0
-theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.443137, 0.898039, 0.698039, 1)
 text = "WUHAN"
 horizontal_alignment = 1
 
@@ -4475,9 +4474,9 @@ horizontal_alignment = 1
 offset_left = 3374.0
 offset_top = 696.0
 offset_right = 3434.0
-theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(1, 0.854902, 0.388235, 1)
 text = "10B"
 horizontal_alignment = 1
 
@@ -4494,9 +4493,9 @@ expand_mode = 1
 offset_left = 3072.0
 offset_top = 89.0
 offset_right = 3200.0
-theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 0.972549, 0.890196, 1)
 text = "TICKETS"
 horizontal_alignment = 1
 
@@ -4513,9 +4512,9 @@ expand_mode = 1
 offset_left = 3226.0
 offset_top = 377.0
 offset_right = 3430.0
-theme_override_colors/font_color = Color(0.137255, 0.223529, 0.337255, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.137255, 0.223529, 0.337255, 1)
 text = "↑   9A – 10A      |      9B – 10B   ↓"
 horizontal_alignment = 1
 
@@ -4597,9 +4596,9 @@ offset_left = -120.0
 offset_top = 55.0
 offset_right = 120.0
 offset_bottom = 78.0
-theme_override_colors/font_color = Color(1, 0.9411765, 0.7411765, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(1, 0.9411765, 0.7411765, 1)
 text = "HONGQIAO   •   TICKETS"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -4609,9 +4608,9 @@ offset_left = -120.0
 offset_top = 155.0
 offset_right = 120.0
 offset_bottom = 178.0
-theme_override_colors/font_color = Color(1, 0.9411765, 0.7411765, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 0.9411765, 0.7411765, 1)
 text = "RAIL SERVICE"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -4625,125 +4624,514 @@ position = Vector2(0, 93)
 [node name="Gesture" type="Marker2D" parent="Environment/TicketOffice" unique_id=929160837]
 position = Vector2(14, 102)
 
-[node name="Coffee" type="Node2D" parent="Environment" unique_id=83268236]
+[node name="West" type="Node2D" parent="Environment" unique_id=2034236189]
 position = Vector2(384, 0)
 
-[node name="Wall" type="Sprite2D" parent="Environment/Coffee" unique_id=1790459320]
+[node name="Steps" type="Sprite2D" parent="Environment/West" unique_id=1041074569]
 position = Vector2(-128, 0)
-texture = ExtResource("4_xi3bl")
+texture = ExtResource("6_rblqt")
 centered = false
 region_enabled = true
-region_rect = Rect2(256, 0, 256, 142)
+region_rect = Rect2(0, 512, 256, 224)
 region_filter_clip_enabled = true
+metadata/escalator = true
 
-[node name="Clerk" type="Sprite2D" parent="Environment/Coffee" unique_id=161595104]
-position = Vector2(-20, 98)
-scale = Vector2(0.3125, 0.3125)
-texture = ExtResource("R4")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 192, 128, 192)
-region_filter_clip_enabled = true
-
-[node name="Counter" type="Sprite2D" parent="Environment/Coffee" unique_id=1362361732]
-position = Vector2(-128, 142)
-texture = ExtResource("4_xi3bl")
-centered = false
-region_enabled = true
-region_rect = Rect2(256, 142, 256, 50)
-region_filter_clip_enabled = true
-
-[node name="Fascia" type="Label" parent="Environment/Coffee" unique_id=1586774919]
+[node name="Sign" type="Label" parent="Environment/West" unique_id=1878218517]
 offset_left = -120.0
-offset_top = 55.0
+offset_top = 31.0
 offset_right = 120.0
-offset_bottom = 78.0
-theme_override_colors/font_color = Color(1, 0.9411765, 0.7411765, 1)
-theme_override_fonts/font = ExtResource("R1")
-theme_override_font_sizes/font_size = 13
-text = "PLATFORM COFFEE"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Menu" type="Label" parent="Environment/Coffee" unique_id=1761508971]
-offset_left = -120.0
-offset_top = 155.0
-offset_right = 120.0
-offset_bottom = 178.0
-theme_override_colors/font_color = Color(1, 0.9411765, 0.7411765, 1)
+offset_bottom = 54.0
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 11
-text = "COFFEE   •   BREAD"
+theme_override_colors/font_color = Color(1, 0.9411765, 0.7411765, 1)
+text = "3F    ↑    COFFEE  &  TEA"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Talk" type="Marker2D" parent="Environment/Coffee" unique_id=717517345]
-metadata/dialogue_id = "shanghai.hongqiao.1"
-position = Vector2(0, 233)
+[node name="Use" type="Marker2D" parent="Environment/West" unique_id=492275014]
+position = Vector2(-61, 225)
 
-[node name="Bubble" type="Marker2D" parent="Environment/Coffee" unique_id=1460719366]
-position = Vector2(0, 93)
+[node name="Return" type="Marker2D" parent="Environment/West" unique_id=1772244470]
+position = Vector2(61, 225)
 
-[node name="Tea" type="Node2D" parent="Environment" unique_id=1175662341]
+[node name="High" type="Marker2D" parent="Environment/West" unique_id=568039165]
+position = Vector2(-61, 103)
+
+[node name="Down" type="Marker2D" parent="Environment/West" unique_id=841812385]
+position = Vector2(61, 103)
+
+[node name="East" type="Node2D" parent="Environment" unique_id=176690851]
 position = Vector2(1024, 0)
 
-[node name="Wall" type="Sprite2D" parent="Environment/Tea" unique_id=1440048010]
+[node name="Steps" type="Sprite2D" parent="Environment/East" unique_id=652902325]
 position = Vector2(-128, 0)
-texture = ExtResource("4_xi3bl")
+texture = ExtResource("6_rblqt")
 centered = false
 region_enabled = true
-region_rect = Rect2(512, 0, 256, 142)
+region_rect = Rect2(0, 512, 256, 224)
 region_filter_clip_enabled = true
+metadata/escalator = true
 
-[node name="Clerk" type="Sprite2D" parent="Environment/Tea" unique_id=486481230]
-position = Vector2(-20, 98)
-scale = Vector2(0.3125, 0.3125)
-texture = ExtResource("R4")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 384, 128, 192)
-region_filter_clip_enabled = true
-
-[node name="Counter" type="Sprite2D" parent="Environment/Tea" unique_id=505637150]
-position = Vector2(-128, 142)
-texture = ExtResource("4_xi3bl")
-centered = false
-region_enabled = true
-region_rect = Rect2(512, 142, 256, 50)
-region_filter_clip_enabled = true
-
-[node name="Fascia" type="Label" parent="Environment/Tea" unique_id=1168661002]
+[node name="Sign" type="Label" parent="Environment/East" unique_id=1165407007]
 offset_left = -120.0
-offset_top = 55.0
+offset_top = 31.0
 offset_right = 120.0
-offset_bottom = 78.0
-theme_override_colors/font_color = Color(1, 0.9411765, 0.7411765, 1)
-theme_override_fonts/font = ExtResource("R1")
-theme_override_font_sizes/font_size = 13
-text = "TEA HOUSE"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Menu" type="Label" parent="Environment/Tea" unique_id=2064922241]
-offset_left = -120.0
-offset_top = 155.0
-offset_right = 120.0
-offset_bottom = 178.0
-theme_override_colors/font_color = Color(1, 0.9411765, 0.7411765, 1)
+offset_bottom = 54.0
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 11
-text = "HOT TEA   •   ¥4"
+theme_override_colors/font_color = Color(1, 0.9411765, 0.7411765, 1)
+text = "3F    ↑    COFFEE  &  TEA"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Talk" type="Marker2D" parent="Environment/Tea" unique_id=109121290]
-metadata/dialogue_id = "shanghai.hongqiao.2"
-position = Vector2(0, 233)
+[node name="Use" type="Marker2D" parent="Environment/East" unique_id=448787215]
+position = Vector2(-61, 225)
 
-[node name="Bubble" type="Marker2D" parent="Environment/Tea" unique_id=1586787855]
-position = Vector2(0, 93)
+[node name="Return" type="Marker2D" parent="Environment/East" unique_id=1373659808]
+position = Vector2(61, 225)
+
+[node name="High" type="Marker2D" parent="Environment/East" unique_id=1325307026]
+position = Vector2(-61, 103)
+
+[node name="Down" type="Marker2D" parent="Environment/East" unique_id=600941029]
+position = Vector2(61, 103)
 
 [node name="NPCs" type="Node2D" parent="." unique_id=1867110387]
+
+[node name="Actor_shanghai_hongqiao_0" type="Node2D" parent="NPCs" unique_id=647989545]
+position = Vector2(352, 295)
+metadata/dialogue_id = "shanghai.hongqiao.0"
+metadata/native_dialogue_sprite = true
+metadata/skin_index = 4
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_shanghai_hongqiao_0" unique_id=1789714666]
+texture_filter = 1
+position = Vector2(0, -28.5)
+scale = Vector2(0.296875, 0.296875)
+texture = ExtResource("R4")
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 192)
+
+[node name="InteractionBubble" type="Node2D" parent="NPCs/Actor_shanghai_hongqiao_0" unique_id=1902089846 instance=ExtResource("InteractionBubble")]
+z_index = 30
+position = Vector2(0, -64)
+script = ExtResource("8_fugjw")
+kind = "blue"
+dialogue_id = "shanghai.hongqiao.0"
+room_keys = PackedStringArray()
+
+[node name="Actor_shanghai_hongqiao_3" type="Node2D" parent="NPCs" unique_id=1884984634]
+position = Vector2(1535, 285)
+metadata/dialogue_id = "shanghai.hongqiao.3"
+metadata/native_dialogue_sprite = true
+metadata/skin_index = 3
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_shanghai_hongqiao_3" unique_id=109904898]
+texture_filter = 1
+position = Vector2(0, -28.5)
+scale = Vector2(0.296875, 0.296875)
+texture = ExtResource("R4")
+region_enabled = true
+region_rect = Rect2(0, 576, 128, 192)
+
+[node name="InteractionBubble" type="Node2D" parent="NPCs/Actor_shanghai_hongqiao_3" unique_id=1780125429 instance=ExtResource("InteractionBubble")]
+z_index = 30
+position = Vector2(0, -64)
+script = ExtResource("8_fugjw")
+kind = "blue"
+dialogue_id = "shanghai.hongqiao.3"
+room_keys = PackedStringArray()
+
+[node name="Actor_shanghai_hongqiao_4" type="Node2D" parent="NPCs" unique_id=1975079695]
+position = Vector2(2096, 560)
+metadata/dialogue_id = "shanghai.hongqiao.4"
+metadata/native_dialogue_sprite = true
+metadata/skin_index = 5
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_shanghai_hongqiao_4" unique_id=375633411]
+texture_filter = 1
+position = Vector2(0, -28.5)
+scale = Vector2(0.296875, 0.296875)
+texture = ExtResource("R4")
+region_enabled = true
+region_rect = Rect2(0, 192, 128, 192)
+
+[node name="InteractionBubble" type="Node2D" parent="NPCs/Actor_shanghai_hongqiao_4" unique_id=2069445252 instance=ExtResource("InteractionBubble")]
+z_index = 30
+position = Vector2(0, -64)
+script = ExtResource("8_fugjw")
+kind = "blue"
+dialogue_id = "shanghai.hongqiao.4"
+room_keys = PackedStringArray()
+
+[node name="Actor_shanghai_hongqiao_5" type="Node2D" parent="NPCs" unique_id=1203384729]
+position = Vector2(2685, 431)
+metadata/dialogue_id = "shanghai.hongqiao.5"
+metadata/native_dialogue_sprite = true
+metadata/skin_index = 7
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_shanghai_hongqiao_5" unique_id=1012164238]
+texture_filter = 1
+position = Vector2(0, -28.5)
+scale = Vector2(0.296875, 0.296875)
+texture = ExtResource("R4")
+region_enabled = true
+region_rect = Rect2(0, 576, 128, 192)
+
+[node name="InteractionBubble" type="Node2D" parent="NPCs/Actor_shanghai_hongqiao_5" unique_id=363004104 instance=ExtResource("InteractionBubble")]
+z_index = 30
+position = Vector2(0, -64)
+script = ExtResource("8_fugjw")
+kind = "blue"
+dialogue_id = "shanghai.hongqiao.5"
+room_keys = PackedStringArray()
+
+[node name="Actor_shanghai_hongqiao_6" type="Node2D" parent="NPCs" unique_id=1594734731]
+position = Vector2(3150, 284)
+metadata/dialogue_id = "shanghai.hongqiao.6"
+metadata/native_dialogue_sprite = true
+metadata/skin_index = 4
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_shanghai_hongqiao_6" unique_id=1773645418]
+texture_filter = 1
+position = Vector2(0, -28.5)
+scale = Vector2(0.296875, 0.296875)
+texture = ExtResource("R4")
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 192)
+
+[node name="InteractionBubble" type="Node2D" parent="NPCs/Actor_shanghai_hongqiao_6" unique_id=1171591431 instance=ExtResource("InteractionBubble")]
+z_index = 30
+position = Vector2(0, -64)
+script = ExtResource("8_fugjw")
+kind = "blue"
+dialogue_id = "shanghai.hongqiao.6"
+room_keys = PackedStringArray()
+
+[node name="Crowd_day_rail_0" type="Node2D" parent="NPCs" unique_id=85717920]
+position = Vector2(76, 275)
+metadata/crowd_room = "day_rail"
+metadata/skin_index = 0
+metadata/pace = 54.0
+metadata/route = PackedVector2Array(-42, 275, 3626, 275)
+metadata/lane = Vector2(258, 292)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_0" unique_id=1906844043]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("R4")
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 192)
+
+[node name="Crowd_day_rail_1" type="Node2D" parent="NPCs" unique_id=395009050]
+position = Vector2(300, 425)
+metadata/crowd_room = "day_rail"
+metadata/skin_index = 1
+metadata/pace = 61.0
+metadata/route = PackedVector2Array(3626, 425, -42, 425)
+metadata/lane = Vector2(408, 442)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_1" unique_id=2000275909]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("R4")
+region_enabled = true
+region_rect = Rect2(0, 192, 128, 192)
+
+[node name="Crowd_day_rail_2" type="Node2D" parent="NPCs" unique_id=1684249357]
+position = Vector2(524, 558)
+metadata/crowd_room = "day_rail"
+metadata/skin_index = 2
+metadata/pace = 68.0
+metadata/route = PackedVector2Array(-42, 558, 3626, 558)
+metadata/lane = Vector2(541, 575)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_2" unique_id=1933352852]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("R4")
+region_enabled = true
+region_rect = Rect2(0, 384, 128, 192)
+
+[node name="Crowd_day_rail_3" type="Node2D" parent="NPCs" unique_id=466554704]
+position = Vector2(748, 275)
+metadata/crowd_room = "day_rail"
+metadata/skin_index = 3
+metadata/pace = 75.0
+metadata/route = PackedVector2Array(3626, 275, -42, 275)
+metadata/lane = Vector2(258, 292)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_3" unique_id=1147734237]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("R4")
+region_enabled = true
+region_rect = Rect2(0, 576, 128, 192)
+
+[node name="Crowd_day_rail_4" type="Node2D" parent="NPCs" unique_id=1434027211]
+position = Vector2(972, 425)
+metadata/crowd_room = "day_rail"
+metadata/skin_index = 4
+metadata/pace = 54.0
+metadata/route = PackedVector2Array(-42, 425, 3626, 425)
+metadata/lane = Vector2(408, 442)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_4" unique_id=1820251084]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("R4")
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 192)
+
+[node name="Crowd_day_rail_5" type="Node2D" parent="NPCs" unique_id=556336473]
+position = Vector2(1196, 558)
+metadata/crowd_room = "day_rail"
+metadata/skin_index = 5
+metadata/pace = 61.0
+metadata/route = PackedVector2Array(3626, 558, -42, 558)
+metadata/lane = Vector2(541, 575)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_5" unique_id=272335693]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("R4")
+region_enabled = true
+region_rect = Rect2(0, 192, 128, 192)
+
+[node name="Crowd_day_rail_6" type="Node2D" parent="NPCs" unique_id=1506523784]
+position = Vector2(1420, 275)
+metadata/crowd_room = "day_rail"
+metadata/skin_index = 6
+metadata/pace = 68.0
+metadata/route = PackedVector2Array(-42, 275, 3626, 275)
+metadata/lane = Vector2(258, 292)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_6" unique_id=235770359]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("R4")
+region_enabled = true
+region_rect = Rect2(0, 384, 128, 192)
+
+[node name="Crowd_day_rail_7" type="Node2D" parent="NPCs" unique_id=791449806]
+position = Vector2(1644, 425)
+metadata/crowd_room = "day_rail"
+metadata/skin_index = 7
+metadata/pace = 75.0
+metadata/route = PackedVector2Array(3626, 425, -42, 425)
+metadata/lane = Vector2(408, 442)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_7" unique_id=979489699]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("R4")
+region_enabled = true
+region_rect = Rect2(0, 576, 128, 192)
+
+[node name="Crowd_day_rail_8" type="Node2D" parent="NPCs" unique_id=126616743]
+position = Vector2(1868, 558)
+metadata/crowd_room = "day_rail"
+metadata/skin_index = 0
+metadata/pace = 54.0
+metadata/route = PackedVector2Array(-42, 558, 3626, 558)
+metadata/lane = Vector2(541, 575)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_8" unique_id=505359314]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("R4")
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 192)
+
+[node name="Crowd_day_rail_9" type="Node2D" parent="NPCs" unique_id=1427941398]
+position = Vector2(2092, 275)
+metadata/crowd_room = "day_rail"
+metadata/skin_index = 1
+metadata/pace = 61.0
+metadata/route = PackedVector2Array(3626, 275, -42, 275)
+metadata/lane = Vector2(258, 292)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_9" unique_id=277123931]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("R4")
+region_enabled = true
+region_rect = Rect2(0, 192, 128, 192)
+
+[node name="Crowd_day_rail_10" type="Node2D" parent="NPCs" unique_id=530109639]
+position = Vector2(2316, 425)
+metadata/crowd_room = "day_rail"
+metadata/skin_index = 2
+metadata/pace = 68.0
+metadata/route = PackedVector2Array(-42, 425, 3626, 425)
+metadata/lane = Vector2(408, 442)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_10" unique_id=1159754654]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("R4")
+region_enabled = true
+region_rect = Rect2(0, 384, 128, 192)
+
+[node name="Crowd_day_rail_11" type="Node2D" parent="NPCs" unique_id=232839624]
+position = Vector2(2540, 558)
+metadata/crowd_room = "day_rail"
+metadata/skin_index = 3
+metadata/pace = 75.0
+metadata/route = PackedVector2Array(3626, 558, -42, 558)
+metadata/lane = Vector2(541, 575)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_11" unique_id=684118922]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("R4")
+region_enabled = true
+region_rect = Rect2(0, 576, 128, 192)
+
+[node name="Crowd_day_rail_12" type="Node2D" parent="NPCs" unique_id=385945598]
+position = Vector2(2764, 275)
+metadata/crowd_room = "day_rail"
+metadata/skin_index = 4
+metadata/pace = 54.0
+metadata/route = PackedVector2Array(-42, 275, 3626, 275)
+metadata/lane = Vector2(258, 292)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_12" unique_id=942121368]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("R4")
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 192)
+
+[node name="Crowd_day_rail_13" type="Node2D" parent="NPCs" unique_id=112493240]
+position = Vector2(2988, 425)
+metadata/crowd_room = "day_rail"
+metadata/skin_index = 5
+metadata/pace = 61.0
+metadata/route = PackedVector2Array(3626, 425, -42, 425)
+metadata/lane = Vector2(408, 442)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_13" unique_id=938736373]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("R4")
+region_enabled = true
+region_rect = Rect2(0, 192, 128, 192)
+
+[node name="Crowd_day_rail_14" type="Node2D" parent="NPCs" unique_id=282522870]
+position = Vector2(3212, 558)
+metadata/crowd_room = "day_rail"
+metadata/skin_index = 6
+metadata/pace = 68.0
+metadata/route = PackedVector2Array(-42, 558, 3626, 558)
+metadata/lane = Vector2(541, 575)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_14" unique_id=554134009]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("R4")
+region_enabled = true
+region_rect = Rect2(0, 384, 128, 192)
+
+[node name="Crowd_day_rail_15" type="Node2D" parent="NPCs" unique_id=1666880360]
+position = Vector2(3436, 275)
+metadata/crowd_room = "day_rail"
+metadata/skin_index = 7
+metadata/pace = 75.0
+metadata/route = PackedVector2Array(3626, 275, -42, 275)
+metadata/lane = Vector2(258, 292)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_15" unique_id=2100327565]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("R4")
+region_enabled = true
+region_rect = Rect2(0, 576, 128, 192)
+
+[node name="GatePair" type="Node2D" parent="NPCs" unique_id=377429750]
+position = Vector2(663, 217)
+metadata/dialogue_id = "shanghai.story.gate_pair"
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/GatePair" unique_id=853542933]
+texture_filter = 1
+position = Vector2(0, -28.5)
+scale = Vector2(0.296875, 0.296875)
+texture = ExtResource("R4")
+region_enabled = true
+region_rect = Rect2(0, 192, 128, 192)
+
+[node name="GateFour" type="Node2D" parent="NPCs" unique_id=1297288684]
+position = Vector2(1190, 215)
+metadata/dialogue_id = "shanghai.story.gate_four"
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/GateFour" unique_id=1075964423]
+texture_filter = 1
+position = Vector2(0, -28.5)
+scale = Vector2(0.296875, 0.296875)
+texture = ExtResource("R4")
+region_enabled = true
+region_rect = Rect2(0, 384, 128, 192)
+
+[node name="GateCompanion" type="Node2D" parent="NPCs" unique_id=1132792251]
+position = Vector2(1231, 215)
+metadata/dialogue_id = "shanghai.story.gate_companion"
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/GateCompanion" unique_id=642009032]
+texture_filter = 1
+position = Vector2(0, -28.5)
+scale = Vector2(0.296875, 0.296875)
+texture = ExtResource("R4")
+region_enabled = true
+region_rect = Rect2(0, 192, 128, 192)
+
+[node name="RailVisitor" type="Node2D" parent="NPCs" unique_id=591966429]
+position = Vector2(2240, 212)
+metadata/dialogue_id = "shanghai.story.rail_visitor"
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/RailVisitor" unique_id=869266565]
+texture_filter = 1
+position = Vector2(0, -28.5)
+scale = Vector2(0.296875, 0.296875)
+texture = ExtResource("R4")
+region_enabled = true
+region_rect = Rect2(0, 0, 128, 192)
+
+[node name="ConductorLu" type="Node2D" parent="NPCs" unique_id=455710127]
+position = Vector2(2920, 213)
+metadata/dialogue_id = "boss.J-boarding"
+metadata/boss_actor = true
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/ConductorLu" unique_id=1664800727]
+texture_filter = 1
+position = Vector2(0, -31.5)
+scale = Vector2(0.328125, 0.328125)
+texture = ExtResource("R4")
+region_enabled = true
+region_rect = Rect2(0, 576, 128, 192)
+
+[node name="InteractionBubble" type="Node2D" parent="NPCs/ConductorLu" unique_id=1179475644 instance=ExtResource("InteractionBubble")]
+z_index = 30
+position = Vector2(0, -71)
+script = ExtResource("8_fugjw")
+kind = "orange"
+dialogue_id = "boss.J-boarding"
+room_keys = PackedStringArray()
 
 [node name="Collisions" type="Node2D" parent="." unique_id=2010080882]
 
@@ -4975,404 +5363,3 @@ position = Vector2(2210, 242)
 position = Vector2(2874, 242)
 
 [node name="Exits" type="Node2D" parent="." unique_id=1683222339]
-
-[node name="Actor_shanghai_hongqiao_0" type="Node2D" parent="NPCs"]
-position = Vector2(352, 295)
-metadata/dialogue_id = "shanghai.hongqiao.0"
-metadata/native_dialogue_sprite = true
-metadata/skin_index = 4
-[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_shanghai_hongqiao_0"]
-texture_filter = 1
-position = Vector2(0, -28.5)
-scale = Vector2(0.296875, 0.296875)
-texture = ExtResource("NPCPreviewSheet")
-region_enabled = true
-region_rect = Rect2(0, 0, 128, 192)
-
-[node name="Actor_shanghai_hongqiao_3" type="Node2D" parent="NPCs"]
-position = Vector2(1535, 285)
-metadata/dialogue_id = "shanghai.hongqiao.3"
-metadata/native_dialogue_sprite = true
-metadata/skin_index = 3
-[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_shanghai_hongqiao_3"]
-texture_filter = 1
-position = Vector2(0, -28.5)
-scale = Vector2(0.296875, 0.296875)
-texture = ExtResource("NPCPreviewSheet")
-region_enabled = true
-region_rect = Rect2(0, 576, 128, 192)
-
-[node name="Actor_shanghai_hongqiao_4" type="Node2D" parent="NPCs"]
-position = Vector2(2096, 560)
-metadata/dialogue_id = "shanghai.hongqiao.4"
-metadata/native_dialogue_sprite = true
-metadata/skin_index = 5
-[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_shanghai_hongqiao_4"]
-texture_filter = 1
-position = Vector2(0, -28.5)
-scale = Vector2(0.296875, 0.296875)
-texture = ExtResource("NPCPreviewSheet")
-region_enabled = true
-region_rect = Rect2(0, 192, 128, 192)
-
-[node name="Actor_shanghai_hongqiao_5" type="Node2D" parent="NPCs"]
-position = Vector2(2685, 431)
-metadata/dialogue_id = "shanghai.hongqiao.5"
-metadata/native_dialogue_sprite = true
-metadata/skin_index = 7
-[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_shanghai_hongqiao_5"]
-texture_filter = 1
-position = Vector2(0, -28.5)
-scale = Vector2(0.296875, 0.296875)
-texture = ExtResource("NPCPreviewSheet")
-region_enabled = true
-region_rect = Rect2(0, 576, 128, 192)
-
-[node name="Actor_shanghai_hongqiao_6" type="Node2D" parent="NPCs"]
-position = Vector2(3150, 284)
-metadata/dialogue_id = "shanghai.hongqiao.6"
-metadata/native_dialogue_sprite = true
-metadata/skin_index = 4
-[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_shanghai_hongqiao_6"]
-texture_filter = 1
-position = Vector2(0, -28.5)
-scale = Vector2(0.296875, 0.296875)
-texture = ExtResource("NPCPreviewSheet")
-region_enabled = true
-region_rect = Rect2(0, 0, 128, 192)
-
-[node name="Crowd_day_rail_0" type="Node2D" parent="NPCs"]
-position = Vector2(76, 275)
-metadata/crowd_room = "day_rail"
-metadata/skin_index = 0
-metadata/pace = 54.0
-metadata/route = PackedVector2Array(-42, 275, 3626, 275)
-metadata/lane = Vector2(258, 292)
-[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_0"]
-texture_filter = 1
-position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("CrowdPreviewSheet")
-region_enabled = true
-region_rect = Rect2(0, 0, 128, 192)
-
-[node name="Crowd_day_rail_1" type="Node2D" parent="NPCs"]
-position = Vector2(300, 425)
-metadata/crowd_room = "day_rail"
-metadata/skin_index = 1
-metadata/pace = 61.0
-metadata/route = PackedVector2Array(3626, 425, -42, 425)
-metadata/lane = Vector2(408, 442)
-[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_1"]
-texture_filter = 1
-position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("CrowdPreviewSheet")
-region_enabled = true
-region_rect = Rect2(0, 192, 128, 192)
-
-[node name="Crowd_day_rail_2" type="Node2D" parent="NPCs"]
-position = Vector2(524, 558)
-metadata/crowd_room = "day_rail"
-metadata/skin_index = 2
-metadata/pace = 68.0
-metadata/route = PackedVector2Array(-42, 558, 3626, 558)
-metadata/lane = Vector2(541, 575)
-[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_2"]
-texture_filter = 1
-position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("CrowdPreviewSheet")
-region_enabled = true
-region_rect = Rect2(0, 384, 128, 192)
-
-[node name="Crowd_day_rail_3" type="Node2D" parent="NPCs"]
-position = Vector2(748, 275)
-metadata/crowd_room = "day_rail"
-metadata/skin_index = 3
-metadata/pace = 75.0
-metadata/route = PackedVector2Array(3626, 275, -42, 275)
-metadata/lane = Vector2(258, 292)
-[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_3"]
-texture_filter = 1
-position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("CrowdPreviewSheet")
-region_enabled = true
-region_rect = Rect2(0, 576, 128, 192)
-
-[node name="Crowd_day_rail_4" type="Node2D" parent="NPCs"]
-position = Vector2(972, 425)
-metadata/crowd_room = "day_rail"
-metadata/skin_index = 4
-metadata/pace = 54.0
-metadata/route = PackedVector2Array(-42, 425, 3626, 425)
-metadata/lane = Vector2(408, 442)
-[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_4"]
-texture_filter = 1
-position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("CrowdPreviewSheet")
-region_enabled = true
-region_rect = Rect2(0, 0, 128, 192)
-
-[node name="Crowd_day_rail_5" type="Node2D" parent="NPCs"]
-position = Vector2(1196, 558)
-metadata/crowd_room = "day_rail"
-metadata/skin_index = 5
-metadata/pace = 61.0
-metadata/route = PackedVector2Array(3626, 558, -42, 558)
-metadata/lane = Vector2(541, 575)
-[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_5"]
-texture_filter = 1
-position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("CrowdPreviewSheet")
-region_enabled = true
-region_rect = Rect2(0, 192, 128, 192)
-
-[node name="Crowd_day_rail_6" type="Node2D" parent="NPCs"]
-position = Vector2(1420, 275)
-metadata/crowd_room = "day_rail"
-metadata/skin_index = 6
-metadata/pace = 68.0
-metadata/route = PackedVector2Array(-42, 275, 3626, 275)
-metadata/lane = Vector2(258, 292)
-[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_6"]
-texture_filter = 1
-position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("CrowdPreviewSheet")
-region_enabled = true
-region_rect = Rect2(0, 384, 128, 192)
-
-[node name="Crowd_day_rail_7" type="Node2D" parent="NPCs"]
-position = Vector2(1644, 425)
-metadata/crowd_room = "day_rail"
-metadata/skin_index = 7
-metadata/pace = 75.0
-metadata/route = PackedVector2Array(3626, 425, -42, 425)
-metadata/lane = Vector2(408, 442)
-[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_7"]
-texture_filter = 1
-position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("CrowdPreviewSheet")
-region_enabled = true
-region_rect = Rect2(0, 576, 128, 192)
-
-[node name="Crowd_day_rail_8" type="Node2D" parent="NPCs"]
-position = Vector2(1868, 558)
-metadata/crowd_room = "day_rail"
-metadata/skin_index = 0
-metadata/pace = 54.0
-metadata/route = PackedVector2Array(-42, 558, 3626, 558)
-metadata/lane = Vector2(541, 575)
-[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_8"]
-texture_filter = 1
-position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("CrowdPreviewSheet")
-region_enabled = true
-region_rect = Rect2(0, 0, 128, 192)
-
-[node name="Crowd_day_rail_9" type="Node2D" parent="NPCs"]
-position = Vector2(2092, 275)
-metadata/crowd_room = "day_rail"
-metadata/skin_index = 1
-metadata/pace = 61.0
-metadata/route = PackedVector2Array(3626, 275, -42, 275)
-metadata/lane = Vector2(258, 292)
-[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_9"]
-texture_filter = 1
-position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("CrowdPreviewSheet")
-region_enabled = true
-region_rect = Rect2(0, 192, 128, 192)
-
-[node name="Crowd_day_rail_10" type="Node2D" parent="NPCs"]
-position = Vector2(2316, 425)
-metadata/crowd_room = "day_rail"
-metadata/skin_index = 2
-metadata/pace = 68.0
-metadata/route = PackedVector2Array(-42, 425, 3626, 425)
-metadata/lane = Vector2(408, 442)
-[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_10"]
-texture_filter = 1
-position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("CrowdPreviewSheet")
-region_enabled = true
-region_rect = Rect2(0, 384, 128, 192)
-
-[node name="Crowd_day_rail_11" type="Node2D" parent="NPCs"]
-position = Vector2(2540, 558)
-metadata/crowd_room = "day_rail"
-metadata/skin_index = 3
-metadata/pace = 75.0
-metadata/route = PackedVector2Array(3626, 558, -42, 558)
-metadata/lane = Vector2(541, 575)
-[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_11"]
-texture_filter = 1
-position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("CrowdPreviewSheet")
-region_enabled = true
-region_rect = Rect2(0, 576, 128, 192)
-
-[node name="Crowd_day_rail_12" type="Node2D" parent="NPCs"]
-position = Vector2(2764, 275)
-metadata/crowd_room = "day_rail"
-metadata/skin_index = 4
-metadata/pace = 54.0
-metadata/route = PackedVector2Array(-42, 275, 3626, 275)
-metadata/lane = Vector2(258, 292)
-[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_12"]
-texture_filter = 1
-position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("CrowdPreviewSheet")
-region_enabled = true
-region_rect = Rect2(0, 0, 128, 192)
-
-[node name="Crowd_day_rail_13" type="Node2D" parent="NPCs"]
-position = Vector2(2988, 425)
-metadata/crowd_room = "day_rail"
-metadata/skin_index = 5
-metadata/pace = 61.0
-metadata/route = PackedVector2Array(3626, 425, -42, 425)
-metadata/lane = Vector2(408, 442)
-[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_13"]
-texture_filter = 1
-position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("CrowdPreviewSheet")
-region_enabled = true
-region_rect = Rect2(0, 192, 128, 192)
-
-[node name="Crowd_day_rail_14" type="Node2D" parent="NPCs"]
-position = Vector2(3212, 558)
-metadata/crowd_room = "day_rail"
-metadata/skin_index = 6
-metadata/pace = 68.0
-metadata/route = PackedVector2Array(-42, 558, 3626, 558)
-metadata/lane = Vector2(541, 575)
-[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_14"]
-texture_filter = 1
-position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("CrowdPreviewSheet")
-region_enabled = true
-region_rect = Rect2(0, 384, 128, 192)
-
-[node name="Crowd_day_rail_15" type="Node2D" parent="NPCs"]
-position = Vector2(3436, 275)
-metadata/crowd_room = "day_rail"
-metadata/skin_index = 7
-metadata/pace = 75.0
-metadata/route = PackedVector2Array(3626, 275, -42, 275)
-metadata/lane = Vector2(258, 292)
-[node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_rail_15"]
-texture_filter = 1
-position = Vector2(0, -27)
-scale = Vector2(0.28125, 0.28125)
-texture = ExtResource("CrowdPreviewSheet")
-region_enabled = true
-region_rect = Rect2(0, 576, 128, 192)
-
-[node name="GatePair" type="Node2D" parent="NPCs"]
-position = Vector2(663, 217)
-metadata/dialogue_id = "shanghai.story.gate_pair"
-[node name="Sprite" type="Sprite2D" parent="NPCs/GatePair"]
-texture_filter = 1
-position = Vector2(0, -28.5)
-scale = Vector2(0.296875, 0.296875)
-texture = ExtResource("StoryPreviewSheet")
-region_enabled = true
-region_rect = Rect2(0, 192, 128, 192)
-
-[node name="GateFour" type="Node2D" parent="NPCs"]
-position = Vector2(1190, 215)
-metadata/dialogue_id = "shanghai.story.gate_four"
-[node name="Sprite" type="Sprite2D" parent="NPCs/GateFour"]
-texture_filter = 1
-position = Vector2(0, -28.5)
-scale = Vector2(0.296875, 0.296875)
-texture = ExtResource("StoryPreviewSheet")
-region_enabled = true
-region_rect = Rect2(0, 384, 128, 192)
-
-[node name="GateCompanion" type="Node2D" parent="NPCs"]
-position = Vector2(1231, 215)
-metadata/dialogue_id = "shanghai.story.gate_companion"
-[node name="Sprite" type="Sprite2D" parent="NPCs/GateCompanion"]
-texture_filter = 1
-position = Vector2(0, -28.5)
-scale = Vector2(0.296875, 0.296875)
-texture = ExtResource("StoryPreviewSheet")
-region_enabled = true
-region_rect = Rect2(0, 192, 128, 192)
-
-[node name="RailVisitor" type="Node2D" parent="NPCs"]
-position = Vector2(2240, 212)
-metadata/dialogue_id = "shanghai.story.rail_visitor"
-[node name="Sprite" type="Sprite2D" parent="NPCs/RailVisitor"]
-texture_filter = 1
-position = Vector2(0, -28.5)
-scale = Vector2(0.296875, 0.296875)
-texture = ExtResource("StoryPreviewSheet")
-region_enabled = true
-region_rect = Rect2(0, 0, 128, 192)
-
-[node name="ConductorLu" type="Node2D" parent="NPCs"]
-position = Vector2(2920, 213)
-metadata/dialogue_id = "boss.J-boarding"
-metadata/boss_actor = true
-[node name="Sprite" type="Sprite2D" parent="NPCs/ConductorLu"]
-texture_filter = 1
-position = Vector2(0, -31.5)
-scale = Vector2(0.328125, 0.328125)
-texture = ExtResource("StoryPreviewSheet")
-region_enabled = true
-region_rect = Rect2(0, 576, 128, 192)
-
-[node name="InteractionBubble" parent="NPCs/Actor_shanghai_hongqiao_0" instance=ExtResource("InteractionBubble")]
-position = Vector2(0, -64)
-kind = "blue"
-dialogue_id = "shanghai.hongqiao.0"
-
-[node name="InteractionBubble" parent="Environment/Coffee/Bubble" instance=ExtResource("InteractionBubble")]
-position = Vector2(0, 0)
-kind = "blue"
-dialogue_id = "shanghai.hongqiao.1"
-
-[node name="InteractionBubble" parent="Environment/Tea/Bubble" instance=ExtResource("InteractionBubble")]
-position = Vector2(0, 0)
-kind = "blue"
-dialogue_id = "shanghai.hongqiao.2"
-
-[node name="InteractionBubble" parent="NPCs/Actor_shanghai_hongqiao_3" instance=ExtResource("InteractionBubble")]
-position = Vector2(0, -64)
-kind = "blue"
-dialogue_id = "shanghai.hongqiao.3"
-
-[node name="InteractionBubble" parent="NPCs/Actor_shanghai_hongqiao_4" instance=ExtResource("InteractionBubble")]
-position = Vector2(0, -64)
-kind = "blue"
-dialogue_id = "shanghai.hongqiao.4"
-
-[node name="InteractionBubble" parent="NPCs/Actor_shanghai_hongqiao_5" instance=ExtResource("InteractionBubble")]
-position = Vector2(0, -64)
-kind = "blue"
-dialogue_id = "shanghai.hongqiao.5"
-
-[node name="InteractionBubble" parent="NPCs/Actor_shanghai_hongqiao_6" instance=ExtResource("InteractionBubble")]
-position = Vector2(0, -64)
-kind = "blue"
-dialogue_id = "shanghai.hongqiao.6"
-
-[node name="InteractionBubble" parent="NPCs/ConductorLu" instance=ExtResource("InteractionBubble")]
-position = Vector2(0, -71)
-kind = "orange"
-dialogue_id = "boss.J-boarding"

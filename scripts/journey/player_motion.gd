@@ -185,6 +185,15 @@ func tick(delta: float) -> void:
 					break
 			if not blocked:
 				next = candidate
+	if game.art.room in ["day_coffee","day_tea"]:
+		for table in game.art.locations.collision_rects():
+			var area: Rect2 = table.grow(7)
+			if area.has_point(Vector2(next.x,game.art.feet.y)):
+				next.x = game.art.feet.x
+			if area.has_point(next):
+				next.y = game.art.feet.y
+		if next==game.art.feet:
+			game.destination = Vector2.ZERO
 	if game.art.room in game.art.reader.ROOMS:
 		next = game.art.reader.resolve(game.art,next)
 		if next==game.art.feet and game.art.reader.state!="open":

@@ -7,7 +7,8 @@ const GREEN := Color("#71e5b2")
 const GATES := [1,2,4,5,6]
 var passengers: Array = []
 const DEST := ["NANJING","HANGZHOU","WUXI","BEIJING","HEFEI","BEIJING","NANJING","SUZHOU","WUXI","WUHAN"]
-const WIDTH := {"day_transfer":1024,"day_rail":3584,"day_rail_platform":1792}
+var dining := preload("res://scripts/journey/station_dining.gd").new()
+const WIDTH := {"day_dining":1280,"day_transfer":1024,"day_rail":3584,"day_rail_platform":1792}
 var visitors: Array = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/chapter_02_shanghai/hongqiao.json")).visitors
 var blocks: Array[Rect2] = []
 

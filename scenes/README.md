@@ -22,7 +22,9 @@ Also run the existing journey regression tests and manually check the transition
 - `chapter_02_shanghai` contains the hotel, shops, Line 10, Yu Garden, the Bund and Hongqiao.
 - `chapter_03_suzhou` begins aboard the express and continues through Suzhou.
 
-Use `LocationHost.scene_path` to resolve a location by key. After generating missing scenes, run `tools/update_transit.gd` from the Godot script editor to migrate original transit fixtures. It skips updated scenes. Keep the affected scenes closed during migration. Move a Reader group with its Tap, Pad and lane markers. The coffee, tea and ticket counters each own their interaction marker. The two shops share the departures hall because the player can reach both on foot without a transition.
+Use `LocationHost.scene_path` to resolve a location by key. After generating missing scenes, run `tools/update_transit.gd` from the Godot script editor to migrate original transit fixtures. It skips updated scenes. Keep the affected scenes closed during migration. Move a Reader group with its Tap, Pad and lane markers. The ticket counter owns its interaction marker.
+
+Run `tools/update_dining.gd` from the script editor to add escalators to the departures hall and build the 3F gallery and separate café interiors. Each escalator has editable ride and landing markers. Each café has its own counter and exit markers.
 
 `chapter_01_arrival/parts/` contains the continuous terminal and link-walk subassemblies. Open their parent location to edit the complete walkable environment. `shared/layouts/` contains older compatibility layouts, not additional gameplay scenes. `shared/journey.tscn` is the persistent session; `ui/` holds reusable full-screen interfaces. Stable location keys are independent of file paths.
 

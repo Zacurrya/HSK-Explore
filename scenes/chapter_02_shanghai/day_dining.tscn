@@ -1,0 +1,426 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/props/hongqiao.png" id="1_kf1l8"]
+[ext_resource type="Texture2D" path="res://assets/art/props/hongqiao_dining.png" id="2_lyquh"]
+[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="3_pdkoj"]
+
+[node name="DiningGallery" type="Node2D" unique_id=784034182]
+texture_filter = 1
+metadata/native_chunks = PackedStringArray("airport_floor", "dining")
+
+[node name="Environment" type="Node2D" parent="." unique_id=1228961609]
+
+[node name="Windows0" type="Sprite2D" parent="Environment" unique_id=1085236693]
+texture = ExtResource("1_kf1l8")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 192)
+region_filter_clip_enabled = true
+
+[node name="Windows1" type="Sprite2D" parent="Environment" unique_id=870173578]
+position = Vector2(256, 0)
+texture = ExtResource("1_kf1l8")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 192)
+region_filter_clip_enabled = true
+
+[node name="Windows2" type="Sprite2D" parent="Environment" unique_id=66346163]
+position = Vector2(512, 0)
+texture = ExtResource("1_kf1l8")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 192)
+region_filter_clip_enabled = true
+
+[node name="Windows3" type="Sprite2D" parent="Environment" unique_id=926262556]
+position = Vector2(768, 0)
+texture = ExtResource("1_kf1l8")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 192)
+region_filter_clip_enabled = true
+
+[node name="Windows4" type="Sprite2D" parent="Environment" unique_id=1534942044]
+position = Vector2(1024, 0)
+texture = ExtResource("1_kf1l8")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 192)
+region_filter_clip_enabled = true
+
+[node name="Paving0_0" type="Sprite2D" parent="Environment" unique_id=1472539191]
+position = Vector2(0, 192)
+texture = ExtResource("1_kf1l8")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 192, 128, 128)
+region_filter_clip_enabled = true
+
+[node name="Paving0_1" type="Sprite2D" parent="Environment" unique_id=7820744]
+position = Vector2(0, 320)
+texture = ExtResource("1_kf1l8")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 192, 128, 128)
+region_filter_clip_enabled = true
+
+[node name="Paving1_0" type="Sprite2D" parent="Environment" unique_id=399079210]
+position = Vector2(128, 192)
+texture = ExtResource("1_kf1l8")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 192, 128, 128)
+region_filter_clip_enabled = true
+
+[node name="Paving1_1" type="Sprite2D" parent="Environment" unique_id=1376821835]
+position = Vector2(128, 320)
+texture = ExtResource("1_kf1l8")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 192, 128, 128)
+region_filter_clip_enabled = true
+
+[node name="Paving2_0" type="Sprite2D" parent="Environment" unique_id=236302638]
+position = Vector2(256, 192)
+texture = ExtResource("1_kf1l8")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 192, 128, 128)
+region_filter_clip_enabled = true
+
+[node name="Paving2_1" type="Sprite2D" parent="Environment" unique_id=183839569]
+position = Vector2(256, 320)
+texture = ExtResource("1_kf1l8")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 192, 128, 128)
+region_filter_clip_enabled = true
+
+[node name="Paving3_0" type="Sprite2D" parent="Environment" unique_id=1917796946]
+position = Vector2(384, 192)
+texture = ExtResource("1_kf1l8")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 192, 128, 128)
+region_filter_clip_enabled = true
+
+[node name="Paving3_1" type="Sprite2D" parent="Environment" unique_id=897184885]
+position = Vector2(384, 320)
+texture = ExtResource("1_kf1l8")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 192, 128, 128)
+region_filter_clip_enabled = true
+
+[node name="Paving4_0" type="Sprite2D" parent="Environment" unique_id=1897568402]
+position = Vector2(512, 192)
+texture = ExtResource("1_kf1l8")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 192, 128, 128)
+region_filter_clip_enabled = true
+
+[node name="Paving4_1" type="Sprite2D" parent="Environment" unique_id=1986669120]
+position = Vector2(512, 320)
+texture = ExtResource("1_kf1l8")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 192, 128, 128)
+region_filter_clip_enabled = true
+
+[node name="Paving5_0" type="Sprite2D" parent="Environment" unique_id=1473444355]
+position = Vector2(640, 192)
+texture = ExtResource("1_kf1l8")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 192, 128, 128)
+region_filter_clip_enabled = true
+
+[node name="Paving5_1" type="Sprite2D" parent="Environment" unique_id=1896425432]
+position = Vector2(640, 320)
+texture = ExtResource("1_kf1l8")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 192, 128, 128)
+region_filter_clip_enabled = true
+
+[node name="Paving6_0" type="Sprite2D" parent="Environment" unique_id=792369929]
+position = Vector2(768, 192)
+texture = ExtResource("1_kf1l8")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 192, 128, 128)
+region_filter_clip_enabled = true
+
+[node name="Paving6_1" type="Sprite2D" parent="Environment" unique_id=1090160961]
+position = Vector2(768, 320)
+texture = ExtResource("1_kf1l8")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 192, 128, 128)
+region_filter_clip_enabled = true
+
+[node name="Paving7_0" type="Sprite2D" parent="Environment" unique_id=133223389]
+position = Vector2(896, 192)
+texture = ExtResource("1_kf1l8")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 192, 128, 128)
+region_filter_clip_enabled = true
+
+[node name="Paving7_1" type="Sprite2D" parent="Environment" unique_id=1249772064]
+position = Vector2(896, 320)
+texture = ExtResource("1_kf1l8")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 192, 128, 128)
+region_filter_clip_enabled = true
+
+[node name="Paving8_0" type="Sprite2D" parent="Environment" unique_id=1387283765]
+position = Vector2(1024, 192)
+texture = ExtResource("1_kf1l8")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 192, 128, 128)
+region_filter_clip_enabled = true
+
+[node name="Paving8_1" type="Sprite2D" parent="Environment" unique_id=604599490]
+position = Vector2(1024, 320)
+texture = ExtResource("1_kf1l8")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 192, 128, 128)
+region_filter_clip_enabled = true
+
+[node name="Paving9_0" type="Sprite2D" parent="Environment" unique_id=1433658889]
+position = Vector2(1152, 192)
+texture = ExtResource("1_kf1l8")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 192, 128, 128)
+region_filter_clip_enabled = true
+
+[node name="Paving9_1" type="Sprite2D" parent="Environment" unique_id=1305950189]
+position = Vector2(1152, 320)
+texture = ExtResource("1_kf1l8")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 192, 128, 128)
+region_filter_clip_enabled = true
+
+[node name="Coffee" type="Node2D" parent="Environment" unique_id=444509517]
+position = Vector2(448, 0)
+
+[node name="Front" type="Sprite2D" parent="Environment/Coffee" unique_id=2019414954]
+position = Vector2(-192, 0)
+texture = ExtResource("2_lyquh")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 320, 384, 192)
+region_filter_clip_enabled = true
+
+[node name="Brand" type="Label" parent="Environment/Coffee" unique_id=1213630054]
+offset_left = -120.0
+offset_top = 37.0
+offset_right = 120.0
+offset_bottom = 60.0
+theme_override_fonts/font = ExtResource("3_pdkoj")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 0.9411765, 0.7411765, 1)
+text = "KITE COFFEE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Use" type="Marker2D" parent="Environment/Coffee" unique_id=1613740936]
+position = Vector2(0, 224)
+
+[node name="Tea" type="Node2D" parent="Environment" unique_id=752988726]
+position = Vector2(832, 0)
+
+[node name="Front" type="Sprite2D" parent="Environment/Tea" unique_id=1186195693]
+position = Vector2(-192, 0)
+texture = ExtResource("2_lyquh")
+centered = false
+region_enabled = true
+region_rect = Rect2(384, 320, 384, 192)
+region_filter_clip_enabled = true
+
+[node name="Brand" type="Label" parent="Environment/Tea" unique_id=1453742002]
+offset_left = -120.0
+offset_top = 37.0
+offset_right = 120.0
+offset_bottom = 60.0
+theme_override_fonts/font = ExtResource("3_pdkoj")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 0.9411765, 0.7411765, 1)
+text = "JADE PEAK TEA"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Use" type="Marker2D" parent="Environment/Tea" unique_id=544833804]
+position = Vector2(0, 224)
+
+[node name="West" type="Node2D" parent="Environment" unique_id=734002646]
+position = Vector2(128, 0)
+
+[node name="Steps" type="Sprite2D" parent="Environment/West" unique_id=77303169]
+position = Vector2(-128, 0)
+texture = ExtResource("2_lyquh")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 512, 256, 224)
+region_filter_clip_enabled = true
+metadata/escalator = true
+
+[node name="Sign" type="Label" parent="Environment/West" unique_id=672906024]
+offset_left = -120.0
+offset_top = 31.0
+offset_right = 120.0
+offset_bottom = 54.0
+theme_override_fonts/font = ExtResource("3_pdkoj")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 0.9411765, 0.7411765, 1)
+text = "2F    ↓    DEPARTURES"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Use" type="Marker2D" parent="Environment/West" unique_id=653911241]
+position = Vector2(61, 225)
+
+[node name="Return" type="Marker2D" parent="Environment/West" unique_id=812644735]
+position = Vector2(-61, 225)
+
+[node name="High" type="Marker2D" parent="Environment/West" unique_id=1892839382]
+position = Vector2(-61, 103)
+
+[node name="Down" type="Marker2D" parent="Environment/West" unique_id=1495798504]
+position = Vector2(61, 103)
+
+[node name="East" type="Node2D" parent="Environment" unique_id=1124455775]
+position = Vector2(1152, 0)
+
+[node name="Steps" type="Sprite2D" parent="Environment/East" unique_id=1081416257]
+position = Vector2(-128, 0)
+texture = ExtResource("2_lyquh")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 512, 256, 224)
+region_filter_clip_enabled = true
+metadata/escalator = true
+
+[node name="Sign" type="Label" parent="Environment/East" unique_id=33794676]
+offset_left = -120.0
+offset_top = 31.0
+offset_right = 120.0
+offset_bottom = 54.0
+theme_override_fonts/font = ExtResource("3_pdkoj")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 0.9411765, 0.7411765, 1)
+text = "2F    ↓    DEPARTURES"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Use" type="Marker2D" parent="Environment/East" unique_id=508178622]
+position = Vector2(61, 225)
+
+[node name="Return" type="Marker2D" parent="Environment/East" unique_id=825503933]
+position = Vector2(-61, 225)
+
+[node name="High" type="Marker2D" parent="Environment/East" unique_id=173965653]
+position = Vector2(-61, 103)
+
+[node name="Down" type="Marker2D" parent="Environment/East" unique_id=1915509211]
+position = Vector2(61, 103)
+
+[node name="Balustrade" type="Node2D" parent="Environment" unique_id=2098353119]
+position = Vector2(0, 322)
+
+[node name="Glass0" type="Sprite2D" parent="Environment/Balustrade" unique_id=1874716711]
+texture = ExtResource("2_lyquh")
+centered = false
+region_enabled = true
+region_rect = Rect2(768, 320, 128, 32)
+region_filter_clip_enabled = true
+
+[node name="Glass1" type="Sprite2D" parent="Environment/Balustrade" unique_id=1763437140]
+position = Vector2(128, 0)
+texture = ExtResource("2_lyquh")
+centered = false
+region_enabled = true
+region_rect = Rect2(768, 320, 128, 32)
+region_filter_clip_enabled = true
+
+[node name="Glass2" type="Sprite2D" parent="Environment/Balustrade" unique_id=1835523332]
+position = Vector2(256, 0)
+texture = ExtResource("2_lyquh")
+centered = false
+region_enabled = true
+region_rect = Rect2(768, 320, 128, 32)
+region_filter_clip_enabled = true
+
+[node name="Glass3" type="Sprite2D" parent="Environment/Balustrade" unique_id=1465488621]
+position = Vector2(384, 0)
+texture = ExtResource("2_lyquh")
+centered = false
+region_enabled = true
+region_rect = Rect2(768, 320, 128, 32)
+region_filter_clip_enabled = true
+
+[node name="Glass4" type="Sprite2D" parent="Environment/Balustrade" unique_id=2006062586]
+position = Vector2(512, 0)
+texture = ExtResource("2_lyquh")
+centered = false
+region_enabled = true
+region_rect = Rect2(768, 320, 128, 32)
+region_filter_clip_enabled = true
+
+[node name="Glass5" type="Sprite2D" parent="Environment/Balustrade" unique_id=1555735253]
+position = Vector2(640, 0)
+texture = ExtResource("2_lyquh")
+centered = false
+region_enabled = true
+region_rect = Rect2(768, 320, 128, 32)
+region_filter_clip_enabled = true
+
+[node name="Glass6" type="Sprite2D" parent="Environment/Balustrade" unique_id=1419408123]
+position = Vector2(768, 0)
+texture = ExtResource("2_lyquh")
+centered = false
+region_enabled = true
+region_rect = Rect2(768, 320, 128, 32)
+region_filter_clip_enabled = true
+
+[node name="Glass7" type="Sprite2D" parent="Environment/Balustrade" unique_id=170404639]
+position = Vector2(896, 0)
+texture = ExtResource("2_lyquh")
+centered = false
+region_enabled = true
+region_rect = Rect2(768, 320, 128, 32)
+region_filter_clip_enabled = true
+
+[node name="Glass8" type="Sprite2D" parent="Environment/Balustrade" unique_id=1102668253]
+position = Vector2(1024, 0)
+texture = ExtResource("2_lyquh")
+centered = false
+region_enabled = true
+region_rect = Rect2(768, 320, 128, 32)
+region_filter_clip_enabled = true
+
+[node name="Glass9" type="Sprite2D" parent="Environment/Balustrade" unique_id=318611721]
+position = Vector2(1152, 0)
+texture = ExtResource("2_lyquh")
+centered = false
+region_enabled = true
+region_rect = Rect2(768, 320, 128, 32)
+region_filter_clip_enabled = true
+
+[node name="NPCs" type="Node2D" parent="." unique_id=881720228]
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=990643176]
+
+[node name="Objectives" type="Node2D" parent="." unique_id=1282727239]
+
+[node name="Exits" type="Node2D" parent="." unique_id=636377899]
+
+[node name="Collisions" type="Node2D" parent="." unique_id=471393916]
