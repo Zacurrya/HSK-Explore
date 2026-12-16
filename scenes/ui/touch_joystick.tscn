@@ -1,0 +1,46 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/touch_joystick.gd" id="1"]
+
+[sub_resource type="StyleBoxFlat" id="Base"]
+bg_color = Color(0.09, 0.13, 0.23, 0.48)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.61, 0.9, 0.85, 0.65)
+corner_radius_top_left = 44
+corner_radius_top_right = 44
+corner_radius_bottom_left = 44
+corner_radius_bottom_right = 44
+
+[sub_resource type="StyleBoxFlat" id="Knob"]
+bg_color = Color(0.61, 0.9, 0.85, 0.65)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_left = 15
+corner_radius_bottom_right = 15
+
+[node name="TouchJoystick" type="Control"]
+offset_left = 12.0
+offset_top = 260.0
+offset_right = 100.0
+offset_bottom = 348.0
+mouse_filter = 0
+script = ExtResource("1")
+
+[node name="Base" type="Panel" parent="."]
+layout_mode = 0
+offset_right = 88.0
+offset_bottom = 88.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Base")
+
+[node name="Knob" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 29.0
+offset_top = 29.0
+offset_right = 59.0
+offset_bottom = 59.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Knob")
