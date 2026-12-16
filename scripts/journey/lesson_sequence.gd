@@ -17,6 +17,8 @@ static func dispatch(game, beat: Array, next: Callable) -> bool:
 			if beat.size()>4:
 				game.exercise["alternatives"] = beat[4]
 		"line": Cards.dialogue(game,beat,next)
+		"hanzi": game.hanzi.teach(game,beat[1],next)
+		"hanzi_review": game.hanzi.review(game,beat[1],beat[2],next)
 		"written": Cards.written(game,beat,next)
 		_: return false
 	return true

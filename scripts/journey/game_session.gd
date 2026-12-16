@@ -1159,6 +1159,7 @@ func _close_book() -> void:
 	vocabulary_review._close_book()
 
 var lessons := preload("res://scripts/ui/mini_lessons.gd").new()
+var hanzi := preload("res://scripts/ui/hanzi_lessons.gd").new()
 var lanterns := preload("res://scripts/ui/lantern_practice.gd").new()
 
 func _book() -> void:

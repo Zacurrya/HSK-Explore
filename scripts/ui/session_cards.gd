@@ -258,8 +258,6 @@ func _show_vocab_card(word: String, caption: String, next: Callable, feedback_ti
 			game._recall(prior,"How do you say “%s”?" % game.book.words[prior][1],_show_vocab_card.bind(word,caption,next))
 			return
 		game.words_since_recall.append(word)
-		if game.book.route.components.has(word):
-			next = preload("res://scripts/ui/lesson_cards.gd").components.bind(game,game.book.route.components[word],next)
 	game._clear()
 	game.book.learn(word)
 	var panel = PanelContainer.new()

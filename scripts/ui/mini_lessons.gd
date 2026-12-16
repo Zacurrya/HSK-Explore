@@ -19,7 +19,7 @@ func menu(host) -> void:
 		var button: Button = game._button(item.title,Rect2(130+195*int(i/4),102+36*(i%4),185,30),start.bind(game,id,menu.bind(game),true))
 		button.disabled = not ready
 		i += 1
-	game._label("More lessons unlock as you travel.",Rect2(196,257,270,24),12,game.MINT)
+	game._button("Hanzi practice",Rect2(216,260,250,28),game.hanzi.menu.bind(game))
 	game._back(Vector2(154,260),game._book,true)
 
 func start(host, id: String, next: Callable, review := false) -> void:

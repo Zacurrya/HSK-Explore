@@ -1,5 +1,6 @@
 extends VBoxContainer
 const PixelUI := preload("res://scripts/ui/pixel_ui.gd")
+const Icons := preload("res://scripts/ui/vocab_icons.gd")
 ## Shared, adaptive vocabulary presentation and active recall.
 const PEOPLE := preload("res://assets/art/characters/crowds/pudong_people.png")
 const Tiles := preload("res://scripts/chapter_01_arrival/terminal_tiles.gd")
@@ -64,7 +65,7 @@ var has_picture := false
 func _init(word: String, pinyin: String, meaning: String, recall_mode := "learn", show_picture := true, custom_picture: Texture2D = null) -> void:
 	mode = recall_mode
 	add_theme_constant_override("separation", 5)
-	if show_picture and (custom_picture != null or word == "名字" or PICTURES.has(word) or TERMINAL_ICONS.has(word)):
+	if show_picture and mode != "english":
 		var region: Texture2D
 		if custom_picture != null:
 			region = custom_picture
@@ -75,12 +76,14 @@ func _init(word: String, pinyin: String, meaning: String, recall_mode := "learn"
 			if word in ["热","冷"]:
 				var atlas_region := region as AtlasTexture
 				atlas_region.region = Rect2(atlas_region.region.position+Vector2(8 if word=="热" else 21,27),Vector2(11,15))
-		else:
+		elif PICTURES.has(word):
 			var picture: Array = PICTURES[word]
 			var atlas_region := AtlasTexture.new()
 			atlas_region.atlas = picture[0]
 			atlas_region.region = picture[1]
 			region = atlas_region
+		else:
+			region = Icons.picture(word)
 		var image := TextureRect.new()
 		image.texture = region
 		image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE

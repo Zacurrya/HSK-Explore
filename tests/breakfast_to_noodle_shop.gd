@@ -101,7 +101,7 @@ func _play(stage: String) -> bool:
 			game._submit_sentence()
 			continue
 		for button in game.ui.find_children("*","Button",true,false):
-			if button.is_visible_in_tree() and not button.disabled and button.text in ["Continue","她们"]:
+			if button.is_visible_in_tree() and not button.disabled and (button.text in ["Continue","她们"] or str(button.name).begins_with("HanziChoice")):
 				button.pressed.emit()
 				break
 	return _fail("Timed out in "+stage)

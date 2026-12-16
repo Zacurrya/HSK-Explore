@@ -23,7 +23,7 @@ func finish() -> void:
 			g._submit_sentence()
 		else:
 			for b in g.ui.find_children("*","Button",true,false):
-				if b.text=="Continue":
+				if b.is_visible_in_tree() and (b.text=="Continue" or str(b.name).begins_with("HanziChoice")):
 					b.pressed.emit()
 					break
 		await process_frame

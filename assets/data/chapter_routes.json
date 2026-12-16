@@ -194,6 +194,11 @@
           "苏州"
         ],
         "朋友"
+      ],
+      [
+        "hanzi",
+        "mouth",
+        "wake"
       ]
     ],
     "next": "lift"
@@ -265,6 +270,11 @@
           "吗"
         ],
         "吗"
+      ],
+      [
+        "hanzi_review",
+        "enclosure",
+        "lift"
       ]
     ]
   },
@@ -380,7 +390,14 @@
       320,
       304
     ],
-    "next": "street"
+    "next": "street",
+    "beats": [
+      [
+        "hanzi",
+        "speech",
+        "door"
+      ]
+    ]
   },
   "street": {
     "area": "day_street",
@@ -497,6 +514,11 @@
         "recall",
         "入口",
         "Which word marks the entrance?"
+      ],
+      [
+        "hanzi_review",
+        "person",
+        "entry"
       ]
     ],
     "next": "hall"
@@ -546,6 +568,11 @@
           "站"
         ],
         "站"
+      ],
+      [
+        "hanzi",
+        "grass",
+        "hall"
       ]
     ],
     "next": "gate",
@@ -591,6 +618,11 @@
         ],
         "哪儿",
         []
+      ],
+      [
+        "hanzi",
+        "numbers",
+        "platform"
       ]
     ],
     "next": "train"
@@ -618,6 +650,11 @@
       [
         "words",
         "出口"
+      ],
+      [
+        "hanzi",
+        "gate",
+        "train"
       ]
     ],
     "next": "yu_reader"
@@ -635,6 +672,11 @@
         "recall",
         "出口",
         "Which sign leads out of the station?"
+      ],
+      [
+        "hanzi",
+        "metal",
+        "exit"
       ]
     ],
     "next": "bazaar_find",
@@ -800,6 +842,11 @@
       [
         "thought",
         "I’ll take a bike along the riverside path."
+      ],
+      [
+        "hanzi",
+        "eye",
+        "leave_garden"
       ]
     ],
     "next": "cycle"
@@ -816,7 +863,14 @@
       592,
       268
     ],
-    "next": "bund"
+    "next": "bund",
+    "beats": [
+      [
+        "hanzi_review",
+        "grass",
+        "cycle"
+      ]
+    ]
   },
   "bund": {
     "area": "day_bund",
@@ -934,7 +988,14 @@
       448,
       218
     ],
-    "next": "west_train"
+    "next": "west_train",
+    "beats": [
+      [
+        "hanzi",
+        "movement",
+        "west"
+      ]
+    ]
   },
   "west_train": {
     "area": "day_train",
@@ -952,6 +1013,11 @@
       [
         "words",
         "火车"
+      ],
+      [
+        "hanzi",
+        "train",
+        "west_train"
       ]
     ],
     "next": "rail_reader"
@@ -1099,6 +1165,11 @@
           "吗"
         ],
         "吗"
+      ],
+      [
+        "hanzi_review",
+        "food",
+        "gate_pair"
       ]
     ],
     "next": "gate_four",
@@ -1418,6 +1489,11 @@
         "say",
         "GATE STAFF",
         "Your passport matches the booking. Head down to platform 8 and look for coach 3."
+      ],
+      [
+        "hanzi",
+        "woman",
+        "boarding"
       ]
     ],
     "next": "rail_platform"
@@ -1446,6 +1522,11 @@
         "recall",
         "苏州",
         "Which city is printed on your ticket?"
+      ],
+      [
+        "hanzi",
+        "ten",
+        "rail_platform"
       ]
     ],
     "next": "express",
@@ -1503,6 +1584,11 @@
       [
         "thought",
         "We’re here. I’ll look for the exit signs."
+      ],
+      [
+        "hanzi",
+        "wood",
+        "express"
       ]
     ],
     "next": "suzhou_station"
@@ -1523,6 +1609,11 @@
       [
         "thought",
         "Tao’s pin is on Pingjiang Road. I’ll take the escalator up to the exit. I can leave my suitcase in the locker upstairs first."
+      ],
+      [
+        "hanzi",
+        "entrance",
+        "suzhou_station"
       ]
     ],
     "next": "station_rank",
@@ -1654,7 +1745,14 @@
         "Shuangta Market is that way, and the garden is up the canal. Pick whichever you want to see first."
       ]
     ],
-    "next": "together"
+    "next": "together",
+    "intro": [
+      [
+        "hanzi_review",
+        "ten",
+        "bridge"
+      ]
+    ]
   },
   "together": {
     "area": "day_pingjiang",
@@ -2182,6 +2280,11 @@
         ],
         "我们",
         []
+      ],
+      [
+        "hanzi_review",
+        "gate",
+        "suzhou_garden"
       ]
     ],
     "next": "suzhou_garden"
@@ -2255,6 +2358,11 @@
             "I’d like to watch the fish."
           ]
         ]
+      ],
+      [
+        "hanzi_review",
+        "wood",
+        "suzhou_pond"
       ]
     ],
     "next": "suzhou_pond"
@@ -2292,7 +2400,14 @@
         550,
         237
       ]
-    }
+    },
+    "intro": [
+      [
+        "hanzi_review",
+        "movement",
+        "station_rank"
+      ]
+    ]
   },
   "south_end": {
     "area": "day_pingjiang",
@@ -2313,7 +2428,14 @@
         "to": "station_rank"
       }
     ],
-    "next": "bridge"
+    "next": "bridge",
+    "intro": [
+      [
+        "hanzi_review",
+        "sun",
+        "south_end"
+      ]
+    ]
   },
   "through": {
     "area": "day_hall",
@@ -2324,7 +2446,14 @@
       565,
       231
     ],
-    "next": "platform"
+    "next": "platform",
+    "beats": [
+      [
+        "hanzi_review",
+        "water",
+        "through"
+      ]
+    ]
   },
   "yu_reader": {
     "area": "day_exit",
@@ -2376,6 +2505,11 @@
         "say",
         "TICKET MACHINE",
         "Single journey to Hongqiao Railway Station. Keep your ticket for the exit."
+      ],
+      [
+        "hanzi_review",
+        "direction",
+        "west_hall"
       ]
     ],
     "next": "west_reader"
@@ -2400,7 +2534,14 @@
       565,
       231
     ],
-    "next": "west"
+    "next": "west",
+    "beats": [
+      [
+        "hanzi_review",
+        "numbers",
+        "west_through"
+      ]
+    ]
   },
   "rail_reader": {
     "area": "day_transfer",
@@ -2446,6 +2587,11 @@
             "What is the Mandarin word for ‘water’?"
           ]
         ]
+      ],
+      [
+        "hanzi_review",
+        "train",
+        "suzhou_waiting_room"
       ]
     ],
     "host": "WAITING ROOM",
@@ -2488,6 +2634,11 @@
             "Which sign should you follow to leave the station?"
           ]
         ]
+      ],
+      [
+        "hanzi_review",
+        "entrance",
+        "suzhou_information"
       ]
     ],
     "host": "INFORMATION",
@@ -2550,6 +2701,11 @@
         ],
         "找",
         []
+      ],
+      [
+        "hanzi_review",
+        "speech",
+        "bazaar_find"
       ]
     ],
     "next": "bazaar_bridge",
@@ -3209,6 +3365,11 @@
         "recall",
         "船",
         "Type the Mandarin word for ‘boat’."
+      ],
+      [
+        "hanzi",
+        "food",
+        "ferry_board"
       ]
     ],
     "next": "ferry_cross"
@@ -3382,6 +3543,11 @@
           "这边"
         ],
         "这边"
+      ],
+      [
+        "hanzi_review",
+        "metal",
+        "lujiazui_tower"
       ]
     ],
     "next": "tower_ticket"
@@ -3462,6 +3628,11 @@
         "recall",
         "上",
         "Which character means up?"
+      ],
+      [
+        "hanzi",
+        "direction",
+        "tower_lift"
       ]
     ],
     "next": "tower_view"
@@ -3586,6 +3757,11 @@
           "去"
         ],
         "回"
+      ],
+      [
+        "hanzi",
+        "sun",
+        "tower_exit"
       ]
     ],
     "next": "pudong_return"
@@ -3607,6 +3783,11 @@
       [
         "thought",
         "I’ll take Line 2 back under the Huangpu, then transfer to Line 10 at East Nanjing Road."
+      ],
+      [
+        "hanzi_review",
+        "mouth",
+        "pudong_return"
       ]
     ],
     "next": "west_transfer",
@@ -3632,6 +3813,11 @@
       [
         "thought",
         "I’m already inside the paid area. No second metro ticket needed."
+      ],
+      [
+        "hanzi_review",
+        "eye",
+        "west_transfer"
       ]
     ],
     "next": "west"

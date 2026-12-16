@@ -15,7 +15,7 @@ var look := [1,0,0,0,0,0,0]
 var file := ConfigFile.new()
 
 func _init() -> void:
-	for source in ["chapter_01_arrival/pudong","vocabulary","language","neighbours","services","chapter_01_arrival/arrival_route","counters"]:
+	for source in ["chapter_01_arrival/pudong","vocabulary","language","neighbours","services","chapter_01_arrival/arrival_route","counters","hanzi_lessons","vocab_icons"]:
 		var section: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/%s.json" % source))
 		route.merge(section)
 	route.parts = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/word_parts.json"))
@@ -210,4 +210,30 @@ func record_sentence_practice(tokens: Array) -> void:
 	if tokens.is_empty() or sentence_practised(tokens):
 		return
 	file.set_value("sentence_practice","|".join(tokens),true)
+	save()
+
+# Written-form study is separate from spoken vocabulary and chapter scores.
+func hanzi_progress(id: String) -> Dictionary:
+	return file.get_value("hanzi",id,{"studied":false,"hits":0,"misses":0,"places":[],"due":0.0})
+
+func mark_hanzi_studied(id: String) -> void:
+	var entry := hanzi_progress(id)
+	if not entry.studied:
+		entry.studied = true
+		file.set_value("hanzi",id,entry)
+		save()
+
+func grade_hanzi(id: String, correct: bool, place: String, prompt_id: int) -> void:
+	var entry := hanzi_progress(id)
+	if not entry.studied or _graded_prompts.has(prompt_id):
+		return
+	_graded_prompts[prompt_id] = true
+	if correct:
+		entry.hits += 1
+	else:
+		entry.misses += 1
+	if not entry.places.has(place):
+		entry.places.append(place)
+	entry.due = Time.get_unix_time_from_system() + (INTERVALS[mini(int(entry.hits)-1,INTERVALS.size()-1)] if correct else 60)
+	file.set_value("hanzi",id,entry)
 	save()

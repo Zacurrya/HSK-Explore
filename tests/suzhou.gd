@@ -123,7 +123,7 @@ func _run() -> void:
 				break
 			if button.text=="Explore Suzhou" and not mapped:
 				continue
-			if button.text in ["Passport","Continue","Explore Suzhou","Replay escape","Try again","她","她们","他们"] and button.is_visible_in_tree():
+			if (button.text in ["Passport","Continue","Explore Suzhou","Replay escape","Try again","她","她们","他们"] or str(button.name).begins_with("HanziChoice")) and button.is_visible_in_tree():
 				button.pressed.emit()
 				break
 	push_error("Stopped in "+route.stage+" / "+str(g.current))

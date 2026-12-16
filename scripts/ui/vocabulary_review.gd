@@ -3,6 +3,7 @@ extends RefCounted
 var game
 const PixelUI := preload("res://scripts/ui/pixel_ui.gd")
 const Ruby := preload("res://scripts/ui/pinyin_line.gd")
+const Icons := preload("res://scripts/ui/vocab_icons.gd")
 const Flashcard := preload("res://scripts/ui/vocab_flashcard.gd")
 const Lantern := preload("res://scripts/ui/lantern_practice.gd")
 const MINT := Color("#9ce6d8")
@@ -34,7 +35,16 @@ func _book() -> void:
 		var w: String = words[i]
 		var data: Array = game.book.words[w]
 		var y = 77+37*(i%5)
-		game._ruby(w,Rect2(58,y-2,132,36),16,10)
+		var icon := TextureRect.new()
+		icon.texture = Icons.picture(w)
+		icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		icon.position = Vector2(47,y+3)
+		icon.size = Vector2(26,26)
+		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		game.ui.add_child(icon)
+		game._ruby(w,Rect2(76,y-2,109,36),16,10)
 		game._listen(w,Rect2(185,y+1,34,28))
 		game._label(data[1],Rect2(226,y,156,31),13)
 		game._label(game.book.status(w),Rect2(382,y,210,31),13)
@@ -42,7 +52,7 @@ func _book() -> void:
 	game._button("›",Rect2(164,272,42,39),_turn.bind(1)).disabled = game.page+1==pages
 	if not words.is_empty():
 		game._button("Lanterns",Rect2(214,272,108,39),game.lanterns.open.bind(game))
-	game._button("Grammar",Rect2(330,272,107,39),game.lessons.menu.bind(game))
+	game._button("Lessons",Rect2(330,272,107,39),game.lessons.menu.bind(game))
 	if not words.is_empty():
 		var review_word: String = due[0] if not due.is_empty() else words.pick_random()
 		game._button("Review next",Rect2(445,272,134,39),_review_menu.bind(review_word),true)
