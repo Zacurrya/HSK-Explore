@@ -89,7 +89,7 @@ func _init(word: String, pinyin: String, meaning: String, recall_mode := "learn"
 		image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		image.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-		image.custom_minimum_size.y = 68
+		image.custom_minimum_size.y = 40 if mode != "learn" and (OS.has_feature("mobile") or DisplayServer.is_touchscreen_available()) else 68
 		add_child(image)
 		has_picture = true
 	var word_row := HBoxContainer.new()
@@ -145,10 +145,47 @@ func _init(word: String, pinyin: String, meaning: String, recall_mode := "learn"
 		add_child(answer_field)
 		if mode == "pinyin":
 			move_child(answer_field,word_row.get_index())
+	if mode != "learn" and (OS.has_feature("mobile") or DisplayServer.is_touchscreen_available()):
+		answer_field.virtual_keyboard_enabled = false
+		_add_touch_keyboard()
 	if mode != "pinyin":
 		_add_pronunciation(word,word_row)
 	else:
 		pronunciation.free()
+
+func _add_touch_keyboard() -> void:
+	var keyboard := VBoxContainer.new()
+	keyboard.name = "TouchKeyboard"
+	keyboard.add_theme_constant_override("separation",3)
+	add_child(keyboard)
+	for letters in ["qwertyuiop","asdfghjkl","zxcvbnm"]:
+		var row := HBoxContainer.new()
+		row.alignment = BoxContainer.ALIGNMENT_CENTER
+		row.add_theme_constant_override("separation",3)
+		keyboard.add_child(row)
+		for i in range(letters.length()):
+			var letter: String = letters.substr(i,1)
+			_touch_key(row,letter,Vector2(24,25),func(): answer_field.insert_text_at_caret(letter))
+	var actions := HBoxContainer.new()
+	actions.alignment = BoxContainer.ALIGNMENT_CENTER
+	keyboard.add_child(actions)
+	_touch_key(actions,"Space",Vector2(100,25),func(): answer_field.insert_text_at_caret(" "))
+	_touch_key(actions,"⌫",Vector2(48,25),func():
+		if answer_field.has_selection():
+			answer_field.delete_text(answer_field.get_selection_from_column(),answer_field.get_selection_to_column())
+		elif answer_field.caret_column > 0:
+			answer_field.delete_text(answer_field.caret_column-1,answer_field.caret_column)
+	)
+	_touch_key(actions,"Enter",Vector2(65,25),func(): answer_field.text_submitted.emit(answer_field.text))
+
+func _touch_key(row: HBoxContainer, caption: String, minimum: Vector2, action: Callable) -> void:
+	var key := Button.new()
+	key.text = caption
+	key.custom_minimum_size = minimum
+	key.focus_mode = Control.FOCUS_NONE
+	key.add_theme_font_size_override("font_size",12)
+	row.add_child(key)
+	key.pressed.connect(action)
 
 func _add_pronunciation(word: String, word_row: HBoxContainer) -> void:
 	var clip := preload("res://scripts/ui/pronunciation_library.gd").clip(word)
