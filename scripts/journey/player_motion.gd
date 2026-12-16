@@ -74,6 +74,8 @@ func tick(delta: float) -> void:
 				direction = Vector2(signf(game.destination.x-game.art.feet.x),0)
 	if game.art.room=="day_balcony" and direction.x==0:
 		direction = Vector2(direction.y,0)
+	if game.art.room=="day_cycle":
+		direction.y = 0
 	game.art.moving = direction != Vector2.ZERO
 	if game.art.moving:
 		if absf(direction.x)>absf(direction.y):
@@ -251,6 +253,9 @@ func handle_input(event: InputEvent) -> void:
 		game._book()
 	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 		var point = game.get_local_mouse_position()+Vector2(game.art.scroll(),game.art.vertical_scroll())
+		if game.art.room=="day_cycle":
+			game.destination = Vector2(clampf(point.x,22,game.art.limit()),game.art.feet.y)
+			return
 		if game.art.room=="hotel_room":
 			game.destination = point.clamp(Vector2(144,207),Vector2(495,290))
 			if game.current.has("y") and absf(point.x-game.current.x)<48:
