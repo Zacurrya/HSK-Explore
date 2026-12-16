@@ -100,6 +100,7 @@ func _answer_field(submit: Callable, hint_action: Callable) -> void:
 	field.size = Vector2(298,34)
 	field.max_length = 30
 	field.add_theme_font_size_override("font_size",14)
+	field.keep_editing_on_text_submit = true
 	field.text_submitted.connect(submit)
 	game.ui.add_child(field)
 	field.grab_focus()
@@ -289,9 +290,14 @@ func vocab_card(word: String, mode: String, done: Callable) -> void:
 	check.text = "Check"
 	PixelUI.primary(check)
 	actions.add_child(check)
+	card.answer_field.keep_editing_on_text_submit = true
 	var answered := [false]
 	var submit := func(value: String, revealed: bool = false):
-		if answered[0] or (value.strip_edges().is_empty() and not revealed):
+		if answered[0]:
+			return
+		if value.strip_edges().is_empty() and not revealed:
+			card.answer_field.grab_focus()
+			card.answer_field.edit()
 			return
 		answered[0] = true
 		var correct := false
