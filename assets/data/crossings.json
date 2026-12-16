@@ -184,10 +184,6 @@
         "Good morning! Would you like a bowl of noodles?"
       ],
       [
-        "thought",
-        "Let me find the word for noodles on the menu."
-      ],
-      [
         "words",
         "面条"
       ],
@@ -216,11 +212,6 @@
         "Type the Mandarin verb ‘to eat’."
       ],
       [
-        "say",
-        "BREAKFAST HOST",
-        "One bowl coming up. We count bowls of food just as we counted bags and tickets, but use a different measure word."
-      ],
-      [
         "words",
         "碗"
       ],
@@ -241,16 +232,6 @@
         "Which measure word counts bowls of noodles?"
       ],
       [
-        "order",
-        "One bowl of noodles.",
-        [
-          "一",
-          "碗",
-          "面条"
-        ],
-        "碗"
-      ],
-      [
         "line",
         "YOU",
         [
@@ -262,18 +243,6 @@
         ],
         "I · want · one · bowlful · noodles",
         "I'd like one bowl of noodles."
-      ],
-      [
-        "order",
-        "I'd like one bowl of noodles.",
-        [
-          "我",
-          "要",
-          "一",
-          "碗",
-          "面条"
-        ],
-        "要"
       ],
       [
         "compose",
@@ -311,6 +280,68 @@
       55,
       227
     ],
-    "next": "lobby"
+    "next": "lobby",
+    "beats": [
+      [
+        "thought",
+        "Before leaving, I ask myself how I'd describe my stay."
+      ],
+      [
+        "line",
+        "YOU",
+        [
+          "我",
+          "要",
+          "一",
+          "瓶",
+          "冷",
+          "水"
+        ],
+        "I · want · one · bottleful · cold · water",
+        "I'd like a bottle of cold water."
+      ],
+      [
+        "order",
+        "I'd like one bottle of cold water.",
+        [
+          "我",
+          "要",
+          "一",
+          "瓶",
+          "冷",
+          "水"
+        ],
+        "瓶"
+      ],
+      [
+        "line",
+        "YOU",
+        [
+          "我",
+          "的",
+          "朋友",
+          "在",
+          "苏州",
+          "等",
+          "你"
+        ],
+        "I · linking · friend · at · Suzhou · wait for · you",
+        "My friend is waiting for you in Suzhou."
+      ],
+      [
+        "order",
+        "My friend is waiting for you in Suzhou.",
+        [
+          "我",
+          "的",
+          "朋友",
+          "在",
+          "苏州",
+          "等",
+          "你"
+        ],
+        "等"
+      ]
+    ]
   }
 }

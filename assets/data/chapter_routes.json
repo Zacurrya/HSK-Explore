@@ -12,10 +12,6 @@
         "sleep"
       ],
       [
-        "thought",
-        "The hum of the air conditioner turns into the sound of water."
-      ],
-      [
         "dream"
       ],
       [
@@ -28,11 +24,6 @@
         "Remember our first language exchange? You held up a spoon and I called it a fork."
       ],
       [
-        "face",
-        3,
-        "You never let me forget it."
-      ],
-      [
         "thought",
         "Tao’s my friend from China. Two years of talking online, and we’ve never met in person."
       ],
@@ -40,11 +31,6 @@
         "ride",
         0,
         "I’ll show you my favourite streets. We can ride along the canal before breakfast."
-      ],
-      [
-        "ride",
-        1,
-        "Or take my electric scooter. You’ll want to save your legs for the gardens."
       ],
       [
         "face",
@@ -64,7 +50,7 @@
       [
         "say",
         "LIN TAO",
-        "When talking about people close to us, like friends or family, we often leave out the linking particle de. Both forms are correct. With ordinary possessions like your bag, keep de for now."
+        "With close relationships, the linking particle de can be left out. Both forms are correct. Keep it for ordinary possessions."
       ],
       [
         "line",
@@ -139,50 +125,6 @@
       [
         "thought",
         "That’s why I came. Tomorrow I’ll finally see him."
-      ],
-      [
-        "line",
-        "LIN TAO",
-        [
-          "我",
-          "的",
-          "朋友",
-          "在",
-          "苏州"
-        ],
-        "I · linking · friend · at · Suzhou",
-        "My friend is in Suzhou."
-      ],
-      [
-        "order",
-        "My friend is in Suzhou (use the shorter form).",
-        [
-          "我",
-          "朋友",
-          "在",
-          "苏州"
-        ],
-        "朋友"
-      ],
-      [
-        "compose",
-        "My friend is in Shanghai.",
-        [
-          "我",
-          "朋友",
-          "在",
-          "上海"
-        ],
-        "朋友",
-        [
-          [
-            "我",
-            "的",
-            "朋友",
-            "在",
-            "上海"
-          ]
-        ]
       ]
     ],
     "next": "wake"
@@ -228,6 +170,30 @@
         "vocab_recall",
         "朋友",
         "english"
+      ],
+      [
+        "line",
+        "LIN TAO",
+        [
+          "我",
+          "的",
+          "朋友",
+          "在",
+          "苏州"
+        ],
+        "I · linking · friend · at · Suzhou",
+        "My friend is in Suzhou."
+      ],
+      [
+        "order",
+        "My friend is in Suzhou (use the shorter form).",
+        [
+          "我",
+          "朋友",
+          "在",
+          "苏州"
+        ],
+        "朋友"
       ]
     ],
     "next": "lift"
@@ -244,34 +210,11 @@
       31,
       242
     ],
-    "next": "breakfast"
-  },
-  "lobby": {
-    "area": "hotel_lobby",
-    "room": "RECEPTION",
-    "objective": "Return the key at reception",
-    "spawn": [
-      550,
-      245
-    ],
-    "target": [
-      320,
-      215
-    ],
+    "next": "breakfast",
     "beats": [
       [
-        "words",
-        "早上好"
-      ],
-      [
-        "say",
-        "RECEPTION",
-        "Good morning! Checking out? The metro entrance is just down the street."
-      ],
-      [
-        "recall",
-        "早上好",
-        "Type the Mandarin morning greeting, ‘good morning’."
+        "thought",
+        "Before I go downstairs, I remember how to talk about a friend's things."
       ],
       [
         "line",
@@ -322,6 +265,35 @@
           "吗"
         ],
         "吗"
+      ]
+    ]
+  },
+  "lobby": {
+    "area": "hotel_lobby",
+    "room": "RECEPTION",
+    "objective": "Return the key at reception",
+    "spawn": [
+      550,
+      245
+    ],
+    "target": [
+      320,
+      215
+    ],
+    "beats": [
+      [
+        "say",
+        "RECEPTION",
+        "Good morning! Returning your key?"
+      ],
+      [
+        "words",
+        "早上好"
+      ],
+      [
+        "recall",
+        "早上好",
+        "Type the Mandarin morning greeting, ‘good morning’."
       ],
       [
         "line",
@@ -367,33 +339,6 @@
         "line",
         "YOU",
         [
-          "我",
-          "要",
-          "一",
-          "瓶",
-          "冷",
-          "水"
-        ],
-        "I · want · one · bottleful · cold · water",
-        "I'd like a bottle of cold water."
-      ],
-      [
-        "order",
-        "I'd like one bottle of cold water.",
-        [
-          "我",
-          "要",
-          "一",
-          "瓶",
-          "冷",
-          "水"
-        ],
-        "瓶"
-      ],
-      [
-        "line",
-        "YOU",
-        [
           "那",
           "是",
           "你",
@@ -420,33 +365,9 @@
         "的"
       ],
       [
-        "line",
-        "YOU",
-        [
-          "我",
-          "的",
-          "朋友",
-          "在",
-          "苏州",
-          "等",
-          "你"
-        ],
-        "I · linking · friend · at · Suzhou · wait for · you",
-        "My friend is waiting for you in Suzhou."
-      ],
-      [
-        "order",
-        "My friend is waiting for you in Suzhou.",
-        [
-          "我",
-          "的",
-          "朋友",
-          "在",
-          "苏州",
-          "等",
-          "你"
-        ],
-        "等"
+        "say",
+        "RECEPTION",
+        "Thanks! The metro entrance is just down the street."
       ]
     ],
     "next": "door"
@@ -479,10 +400,6 @@
         "say",
         "MRS CHEN",
         "You’re holding the map upside down! Where are you headed?"
-      ],
-      [
-        "thought",
-        "How do I say where I’m going?"
       ],
       [
         "words",
@@ -525,17 +442,6 @@
         ],
         "I · go · Yu Garden",
         "I’m going to Yu Garden."
-      ],
-      [
-        "compose",
-        "I'm going to Suzhou.",
-        [
-          "我",
-          "去",
-          "苏州"
-        ],
-        "去",
-        []
       ],
       [
         "say",
@@ -785,23 +691,6 @@
           "鱼"
         ],
         "正在"
-      ],
-      [
-        "vocab_recall",
-        "鱼",
-        "pinyin"
-      ],
-      [
-        "compose",
-        "I'm watching fish.",
-        [
-          "我",
-          "正在",
-          "看",
-          "鱼"
-        ],
-        "正在",
-        []
       ]
     ],
     "next": "koi"
@@ -979,18 +868,6 @@
       [
         "message",
         "Grandpa and I used to ride that ferry! Have you been across to Pudong yet?"
-      ],
-      [
-        "compose",
-        "I'm watching the river right now.",
-        [
-          "我",
-          "正在",
-          "看",
-          "河"
-        ],
-        "正在",
-        []
       ]
     ],
     "next": "bund_time"
@@ -1083,6 +960,38 @@
           "苏州"
         ],
         "去"
+      ],
+      [
+        "words",
+        "他",
+        "她"
+      ],
+      [
+        "line",
+        "YOU",
+        [
+          "她",
+          "的",
+          "朋友",
+          "正在",
+          "看",
+          "鱼"
+        ],
+        "she · linking · friend · in progress · watch · fish",
+        "Her friend is watching fish right now."
+      ],
+      [
+        "order",
+        "Her friend is watching fish right now.",
+        [
+          "她",
+          "的",
+          "朋友",
+          "正在",
+          "看",
+          "鱼"
+        ],
+        "正在"
       ]
     ],
     "next": "gate_pair",
@@ -1132,6 +1041,35 @@
         "say",
         "ANA",
         "Got it. The letter tells me which side of the hall to use. Thanks!"
+      ],
+      [
+        "line",
+        "YOU",
+        [
+          "他",
+          "在",
+          "地铁",
+          "站",
+          "等",
+          "你",
+          "吗"
+        ],
+        "he · at · metro · station · wait · you · question",
+        "Is he waiting for you at the metro station?"
+      ],
+      [
+        "order",
+        "Is he waiting for you at the metro station?",
+        [
+          "他",
+          "在",
+          "地铁",
+          "站",
+          "等",
+          "你",
+          "吗"
+        ],
+        "吗"
       ]
     ],
     "next": "gate_four",
@@ -1194,6 +1132,62 @@
         "say",
         "JO",
         "I’ll cross over to the B side. You’ve saved me a long walk!"
+      ],
+      [
+        "line",
+        "YOU",
+        [
+          "你",
+          "的",
+          "朋友",
+          "去",
+          "上海",
+          "吗"
+        ],
+        "you · linking · friend · go · Shanghai · question",
+        "Is your friend going to Shanghai?"
+      ],
+      [
+        "order",
+        "Is your friend going to Shanghai?",
+        [
+          "你",
+          "的",
+          "朋友",
+          "去",
+          "上海",
+          "吗"
+        ],
+        "吗"
+      ],
+      [
+        "line",
+        "YOU",
+        [
+          "我",
+          "的",
+          "朋友",
+          "在",
+          "外滩",
+          "看",
+          "船"
+        ],
+        "I · linking · friend · at · Bund · watch · boat",
+        "My friend is watching boats at the Bund."
+      ],
+      [
+        "order",
+        "My friend is watching boats at the Bund.",
+        [
+          "我",
+          "的",
+          "朋友",
+          "在",
+          "外滩",
+          "看",
+          "船"
+        ],
+        "朋友"
       ]
     ],
     "next": "rail_desk",
@@ -1225,7 +1219,7 @@
       [
         "say",
         "TICKET CLERK",
-        "The whole phrase before 的 can describe a ticket. Put 去 + destination before 的票."
+        "Put the destination phrase before the linking particle, then the word for ticket."
       ],
       [
         "line",
@@ -1237,16 +1231,6 @@
         ],
         "one · classifier · ticket",
         "One ticket."
-      ],
-      [
-        "order",
-        "One ticket.",
-        [
-          "一",
-          "张",
-          "票"
-        ],
-        "张"
       ],
       [
         "line",
@@ -1312,128 +1296,6 @@
         "eight",
         "TICKET CLERK",
         "A raised thumb and an outstretched index finger are a common way to show eight in China."
-      ],
-      [
-        "words",
-        "他",
-        "她"
-      ],
-      [
-        "line",
-        "TICKET CLERK",
-        [
-          "她",
-          "的",
-          "朋友",
-          "正在",
-          "看",
-          "鱼"
-        ],
-        "she · linking · friend · in progress · watch · fish",
-        "Her friend is watching fish right now."
-      ],
-      [
-        "order",
-        "Her friend is watching fish right now.",
-        [
-          "她",
-          "的",
-          "朋友",
-          "正在",
-          "看",
-          "鱼"
-        ],
-        "正在"
-      ],
-      [
-        "line",
-        "TICKET CLERK",
-        [
-          "他",
-          "在",
-          "地铁",
-          "站",
-          "等",
-          "你",
-          "吗"
-        ],
-        "he · at · metro · station · wait · you · question",
-        "Is he waiting for you at the metro station?"
-      ],
-      [
-        "order",
-        "Is he waiting for you at the metro station?",
-        [
-          "他",
-          "在",
-          "地铁",
-          "站",
-          "等",
-          "你",
-          "吗"
-        ],
-        "吗"
-      ],
-      [
-        "line",
-        "TICKET CLERK",
-        [
-          "你",
-          "的",
-          "朋友",
-          "去",
-          "上海",
-          "吗"
-        ],
-        "you · linking · friend · go · Shanghai · question",
-        "Is your friend going to Shanghai?"
-      ],
-      [
-        "order",
-        "Is your friend going to Shanghai?",
-        [
-          "你",
-          "的",
-          "朋友",
-          "去",
-          "上海",
-          "吗"
-        ],
-        "吗"
-      ],
-      [
-        "line",
-        "YOU",
-        [
-          "我",
-          "的",
-          "朋友",
-          "在",
-          "外滩",
-          "看",
-          "船"
-        ],
-        "I · linking · friend · at · Bund · watch · boat",
-        "My friend is watching boats at the Bund."
-      ],
-      [
-        "order",
-        "My friend is watching boats at the Bund.",
-        [
-          "我",
-          "的",
-          "朋友",
-          "在",
-          "外滩",
-          "看",
-          "船"
-        ],
-        "朋友"
-      ],
-      [
-        "recall",
-        "八",
-        "Which number did the clerk show with one hand?"
       ],
       [
         "say",
@@ -1648,11 +1510,6 @@
     ],
     "beats": [
       [
-        "words",
-        "桥",
-        "朋友"
-      ],
-      [
         "recall",
         "桥",
         "Type the Mandarin word for ‘bridge’."
@@ -1666,10 +1523,6 @@
         "face",
         1,
         "Two years of video calls, and your voice sounds exactly the same!"
-      ],
-      [
-        "thought",
-        "All those calls, and for once neither of us has to say “Can you hear me?”"
       ],
       [
         "words",
@@ -1722,104 +1575,9 @@
         "朋友"
       ],
       [
-        "order",
-        "My bag.",
-        [
-          "我",
-          "的",
-          "包"
-        ],
-        "的"
-      ],
-      [
-        "say",
-        "LIN TAO",
-        "The boatman is watching the boats. That woman is watching the fish. Here’s how I’d caption them."
-      ],
-      [
-        "words",
-        "他",
-        "她"
-      ],
-      [
-        "say",
-        "LIN TAO",
-        "These two pronouns sound the same: tā. Look at the left side. The person component in ‘he’ and the woman component in ‘she’ help distinguish the written forms."
-      ],
-      [
-        "words",
-        "在",
-        "看",
-        "船"
-      ],
-      [
-        "line",
-        "LIN TAO",
-        [
-          "他",
-          "在",
-          "看",
-          "船"
-        ],
-        "he · in the middle of · watch · boat",
-        "He is watching the boats."
-      ],
-      [
-        "words",
-        "鱼"
-      ],
-      [
-        "line",
-        "LIN TAO",
-        [
-          "她",
-          "在",
-          "看",
-          "鱼"
-        ],
-        "she · in the middle of · watch · fish",
-        "She is watching the fish."
-      ],
-      [
-        "order",
-        "He is watching fish.",
-        [
-          "他",
-          "在",
-          "看",
-          "鱼"
-        ],
-        "他"
-      ],
-      [
-        "written",
-        "她",
-        "他",
-        "Text me about the woman watching the fish. Which is “she”?"
-      ],
-      [
         "face",
         0,
         "Shuangta Market is that way, and the garden is up the canal. Pick whichever you want to see first."
-      ],
-      [
-        "compose",
-        "She is watching boats.",
-        [
-          "她",
-          "在",
-          "看",
-          "船"
-        ],
-        "她",
-        [
-          [
-            "她",
-            "正在",
-            "看",
-            "船"
-          ]
-        ]
       ]
     ],
     "next": "together"
@@ -1873,6 +1631,75 @@
         "recall",
         "见面",
         "How do you say ‘meet in person’?"
+      ],
+      [
+        "words",
+        "他",
+        "她"
+      ],
+      [
+        "say",
+        "LIN TAO",
+        "Both pronouns sound like tā. The person and woman components help tell them apart in writing."
+      ],
+      [
+        "words",
+        "在",
+        "看",
+        "船"
+      ],
+      [
+        "line",
+        "LIN TAO",
+        [
+          "他",
+          "在",
+          "看",
+          "船"
+        ],
+        "he · in the middle of · watch · boat",
+        "He is watching the boats."
+      ],
+      [
+        "words",
+        "鱼"
+      ],
+      [
+        "line",
+        "LIN TAO",
+        [
+          "她",
+          "在",
+          "看",
+          "鱼"
+        ],
+        "she · in the middle of · watch · fish",
+        "She is watching the fish."
+      ],
+      [
+        "written",
+        "她",
+        "他",
+        "Text me about the woman watching the fish. Which is “she”?"
+      ],
+      [
+        "compose",
+        "She is watching boats.",
+        [
+          "她",
+          "在",
+          "看",
+          "船"
+        ],
+        "她",
+        [
+          [
+            "她",
+            "正在",
+            "看",
+            "船"
+          ]
+        ]
       ]
     ],
     "next": "together",
@@ -1943,18 +1770,8 @@
       ],
       [
         "recall",
-        "要",
-        "Type the Mandarin verb meaning ‘want’ (the direct ordering verb)."
-      ],
-      [
-        "recall",
         "面条",
         "Type the general Mandarin word for ‘noodles’."
-      ],
-      [
-        "say",
-        "LIN TAO",
-        "Remember asking for water in Shanghai? Same “want”, different order. Listen to the next customer."
       ],
       [
         "hear",
@@ -1972,11 +1789,6 @@
         "想"
       ],
       [
-        "say",
-        "LIN TAO",
-        "Listen for the wish word just before the action."
-      ],
-      [
         "line",
         "CUSTOMER 2",
         [
@@ -1988,11 +1800,6 @@
         ],
         "I · would like · eat · noodles",
         "I’d like to eat noodles."
-      ],
-      [
-        "say",
-        "LIN TAO",
-        "Now the cook knows what he’d like to eat. Your turn."
       ],
       [
         "blank",
@@ -2023,7 +1830,7 @@
       [
         "say",
         "LIN TAO",
-        "Notice how she left out the word for ‘I’? When the listener knows who is speaking, you can leave the subject out. The shorter ordering phrase uses the familiar ‘want’ followed directly by the food."
+        "When that's clear from context, you can leave out ‘I’."
       ],
       [
         "line",
@@ -2048,171 +1855,9 @@
         "要"
       ],
       [
-        "words",
-        "三"
-      ],
-      [
-        "words",
-        "碗"
-      ],
-      [
-        "recall",
-        "碗",
-        "Remember breakfast at the hotel. Which measure word counts bowls?"
-      ],
-      [
-        "order",
-        "Three bowls of noodles.",
-        [
-          "三",
-          "碗",
-          "面条"
-        ],
-        "碗"
-      ],
-      [
-        "say",
-        "NOODLE SELLER",
-        "This counter specialises in Suzhou-style noodles. Here’s the name on the menu."
-      ],
-      [
-        "words",
-        "苏式面"
-      ],
-      [
-        "recall",
-        "苏式面",
-        "Type the Mandarin name of ‘Suzhou-style noodles’."
-      ],
-      [
         "say",
         "LIN TAO",
-        "Let me order for us. Listen for the new verb: to order food."
-      ],
-      [
-        "words",
-        "点"
-      ],
-      [
-        "line",
-        "LIN TAO",
-        [
-          "我",
-          "想",
-          "点",
-          "三",
-          "碗",
-          "苏式面",
-          "。"
-        ],
-        "I · would like · order · three · bowlfuls · Suzhou-style noodles",
-        "I’d like to order three bowls of Suzhou-style noodles."
-      ],
-      [
-        "blank",
-        "三",
-        "我想点＿碗苏式面。",
-        "wǒ xiǎng diǎn _ wǎn sū shì miàn _",
-        "How many bowls did Tao order?"
-      ],
-      [
-        "blank",
-        "碗",
-        "我要三＿苏式面。",
-        "wǒ yào sān _ sū shì miàn _",
-        "I’d like three bowls of Suzhou-style noodles."
-      ],
-      [
-        "blank",
-        "点",
-        "我想＿三碗苏式面。",
-        "wǒ xiǎng _ sān wǎn sū shì miàn _",
-        "I’d like to order three bowls of Suzhou-style noodles."
-      ],
-      [
-        "order",
-        "I would like to order three bowls of Suzhou-style noodles.",
-        [
-          "我",
-          "想",
-          "点",
-          "三",
-          "碗",
-          "苏式面"
-        ],
-        "点"
-      ],
-      [
-        "line",
-        "NOODLE SELLER",
-        [
-          "三",
-          "碗",
-          "苏式面",
-          "。"
-        ],
-        "three · bowlfuls · Suzhou-style noodles",
-        "Three bowls of Suzhou-style noodles."
-      ],
-      [
-        "serve"
-      ],
-      [
-        "say",
-        "LIN TAO",
-        "One bowl for you, two for me. What? I skipped lunch!"
-      ],
-      [
-        "thought",
-        "Tao beams as I repeat his order. He looks even happier than when the bowls arrive."
-      ],
-      [
-        "compose",
-        "I'd like to order one bowl of noodles.",
-        [
-          "我",
-          "想",
-          "点",
-          "一",
-          "碗",
-          "面条"
-        ],
-        "点",
-        [
-          [
-            "想",
-            "点",
-            "一",
-            "碗",
-            "面条"
-          ]
-        ]
-      ],
-      [
-        "say",
-        "NOODLE SELLER",
-        "Coming right up. The lane on the right leads toward the garden."
-      ],
-      [
-        "say",
-        "LIN TAO",
-        "The two women from the queue have taken the window seats."
-      ],
-      [
-        "words",
-        "们",
-        "她们"
-      ],
-      [
-        "say",
-        "LIN TAO",
-        "Add the plural suffix men to a personal pronoun to talk about a group. It doesn't turn every ordinary noun into a plural."
-      ],
-      [
-        "written",
-        "她们",
-        "她",
-        "Which would you write about both women?"
+        "That’s how people order here. Take a look around the market, then come back when you’re ready to order."
       ]
     ],
     "next": "suzhou_market",
@@ -2248,7 +1893,120 @@
         "wǒ xiǎng _ chá _",
         "I’d like to drink tea."
       ]
-    ]
+    ],
+    "followup": [
+      [
+        "say",
+        "LIN TAO",
+        "Ready? Let’s order our noodles."
+      ],
+      [
+        "words",
+        "三"
+      ],
+      [
+        "words",
+        "碗"
+      ],
+      [
+        "recall",
+        "碗",
+        "Remember breakfast at the hotel. Which measure word counts bowls?"
+      ],
+      [
+        "order",
+        "Three bowls of noodles.",
+        [
+          "三",
+          "碗",
+          "面条"
+        ],
+        "碗"
+      ],
+      [
+        "say",
+        "NOODLE SELLER",
+        "Try our Suzhou-style noodles. Here’s the menu name."
+      ],
+      [
+        "words",
+        "苏式面"
+      ],
+      [
+        "words",
+        "点"
+      ],
+      [
+        "line",
+        "LIN TAO",
+        [
+          "我",
+          "想",
+          "点",
+          "三",
+          "碗",
+          "苏式面",
+          "。"
+        ],
+        "I · would like · order · three · bowlfuls · Suzhou-style noodles",
+        "I’d like to order three bowls of Suzhou-style noodles."
+      ],
+      [
+        "blank",
+        "点",
+        "我想＿三碗苏式面。",
+        "wǒ xiǎng _ sān wǎn sū shì miàn _",
+        "I’d like to order three bowls of Suzhou-style noodles."
+      ],
+      [
+        "line",
+        "NOODLE SELLER",
+        [
+          "三",
+          "碗",
+          "苏式面",
+          "。"
+        ],
+        "three · bowlfuls · Suzhou-style noodles",
+        "Three bowls of Suzhou-style noodles."
+      ],
+      [
+        "serve"
+      ],
+      [
+        "say",
+        "LIN TAO",
+        "One bowl for you, two for me. What? I skipped lunch!"
+      ],
+      [
+        "compose",
+        "I'd like to order one bowl of noodles.",
+        [
+          "我",
+          "想",
+          "点",
+          "一",
+          "碗",
+          "面条"
+        ],
+        "点",
+        [
+          [
+            "想",
+            "点",
+            "一",
+            "碗",
+            "面条"
+          ]
+        ]
+      ],
+      [
+        "say",
+        "NOODLE SELLER",
+        "Coming right up. The lane on the right leads toward the garden."
+      ]
+    ],
+    "followup_objective": "Return to the noodle counter when ready to order"
   },
   "suzhou_garden": {
     "area": "day_suzhou_garden",
@@ -2309,11 +2067,6 @@
         "This is the entrance."
       ],
       [
-        "say",
-        "GARDEN VISITOR",
-        "Take your time. The pond is just inside."
-      ],
-      [
         "words",
         "们",
         "我们"
@@ -2322,11 +2075,6 @@
         "say",
         "GARDEN VISITOR",
         "The first part means I; the second part marks a group. Together they mean we."
-      ],
-      [
-        "recall",
-        "我们",
-        "Type the Mandarin pronoun ‘we’."
       ],
       [
         "line",
@@ -2871,11 +2619,6 @@
         "的"
       ],
       [
-        "vocab_recall",
-        "好看",
-        "english"
-      ],
-      [
         "order",
         "Shanghai's fish.",
         [
@@ -2930,7 +2673,7 @@
       [
         "say",
         "VISITOR",
-        "To describe a noun, put the description before 的 and the noun after it. Compare 鱼很漂亮 (the fish are beautiful) with 漂亮的鱼 (beautiful fish)."
+        "Put a description before the linking particle and the noun after it. Compare the full sentence with the noun phrase."
       ],
       [
         "line",
@@ -2952,11 +2695,6 @@
           "鱼"
         ],
         "的"
-      ],
-      [
-        "recall",
-        "的",
-        "Type the linking particle used between a description and a noun."
       ],
       [
         "compose",
@@ -2990,27 +2728,6 @@
         "recall",
         "漂亮",
         "Which word means beautiful?"
-      ],
-      [
-        "order",
-        "I'm watching the fish right now.",
-        [
-          "我",
-          "正在",
-          "看",
-          "鱼"
-        ],
-        "正在"
-      ],
-      [
-        "order",
-        "The fish at Yu Garden.",
-        [
-          "豫园",
-          "的",
-          "鱼"
-        ],
-        "的"
       ],
       [
         "line",
@@ -3054,11 +2771,6 @@
         []
       ],
       [
-        "vocab_recall",
-        "漂亮",
-        "pinyin"
-      ],
-      [
         "say",
         "GARDEN VISITOR",
         "The covered path leads to the exit. Enjoy the Bund!"
@@ -3094,15 +2806,6 @@
         ],
         "today · afternoon",
         "This afternoon."
-      ],
-      [
-        "order",
-        "This afternoon.",
-        [
-          "今天",
-          "下午"
-        ],
-        "下午"
       ],
       [
         "say",
@@ -3192,7 +2895,7 @@
       [
         "say",
         "VISITOR",
-        "现在 means now. 正在 marks an action in progress; put it before the verb."
+        "Now tells you the time. The in-progress marker goes before the action."
       ],
       [
         "line",
@@ -3256,27 +2959,6 @@
             "正在",
             "看",
             "船"
-          ]
-        ]
-      ],
-      [
-        "order",
-        "I'm watching fish now.",
-        [
-          "我",
-          "现在",
-          "正在",
-          "看",
-          "鱼"
-        ],
-        "正在",
-        [
-          [
-            "现在",
-            "我",
-            "正在",
-            "看",
-            "鱼"
           ]
         ]
       ],
@@ -3347,7 +3029,7 @@
       [
         "say",
         "FERRY CLERK",
-        "A destination phrase can describe the ticket: 去浦东的票. The whole phrase before 的 tells you which ticket."
+        "The destination phrase tells you which ticket. It comes before the linking particle."
       ],
       [
         "line",
@@ -3360,17 +3042,6 @@
         ],
         "go · Pudong · linking · ticket",
         "A ticket to Pudong."
-      ],
-      [
-        "order",
-        "A ticket to Pudong.",
-        [
-          "去",
-          "浦东",
-          "的",
-          "票"
-        ],
-        "的"
       ],
       [
         "line",
@@ -3402,22 +3073,6 @@
           "票"
         ],
         "张"
-      ],
-      [
-        "compose",
-        "I'd like one ticket to Shanghai.",
-        [
-          "我",
-          "要",
-          "一",
-          "张",
-          "去",
-          "上海",
-          "的",
-          "票"
-        ],
-        "的",
-        []
       ],
       [
         "say",
@@ -3515,19 +3170,6 @@
         "recall",
         "到",
         "Which verb means to arrive?"
-      ],
-      [
-        "compose",
-        "Translate the practice sentence: I'm going to Shanghai by boat.",
-        [
-          "我",
-          "坐",
-          "船",
-          "去",
-          "上海"
-        ],
-        "坐",
-        []
       ]
     ],
     "next": "lujiazui_arrival",

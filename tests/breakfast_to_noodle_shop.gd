@@ -5,6 +5,7 @@ const TARGETS := ["吃","碗","面条"]
 var game
 var introduced := {}
 var recalled := {}
+var market_pause := false
 
 func _initialize() -> void:
 	call_deferred("_run")
@@ -41,6 +42,7 @@ func _run() -> void:
 	recalled.clear()
 	if not await _play("suzhou_market"):
 		return
+	assert(market_pause,"The market should return control between listening and ordering.")
 	for word in TARGETS:
 		if not recalled.has(word):
 			_fail("The noodle shop did not ask the player to recall "+word)
@@ -65,6 +67,11 @@ func _play(stage: String) -> bool:
 			return true
 		if stage=="suzhou_market" and game.chapter.suzhou.visited(stage) and game.walking:
 			return true
+		if stage=="suzhou_market" and game.walking and game.chapter.suzhou.visited("suzhou_market_first_exchange"):
+			market_pause = true
+			game.art.feet = Vector2(game.current.x,game.current.y)
+			game._interact()
+			continue
 		if game.chapter.stage!=stage:
 			return _fail("Unexpected route: "+game.chapter.stage)
 		for card in game.ui.find_children("*","VBoxContainer",true,false):

@@ -10,7 +10,8 @@
     "model_then_independent_construction": true,
     "delayed_review": "Use contextual review pools and the 300-word ledger; early evidence is not proof of learning. No new targets at bosses.",
     "implementation": "Draft sequence schema intentionally not dispatched by runtime until scene, interaction, pronunciation, and prompt wiring are implemented.",
-    "dialogue_revision": "Natural NPC context, separate grammar and Hanzi notes, model before independent production, and delayed recall. Runtime must check introduced tokens and never make optional practice a story gate."
+    "dialogue_revision": "Natural NPC context, separate grammar and Hanzi notes, model before independent production, and delayed recall. Runtime must check introduced tokens and never make optional practice a story gate.",
+    "pacing": "Keep the immediate encounter to one word recall and one independent contextual production where available. At most three new targets; skip previously introduced words. Separate deferred_review from required dialogue and select one due item only after returning to exploration. Boss encounters retain their assessment sequence."
   },
   "encounters": [
     {
@@ -80,18 +81,6 @@
           "first_attempt_only": true
         },
         {
-          "type": "recall",
-          "word": "大学",
-          "prompt": "Type the Mandarin word for “university” (one vocabulary item; pinyin or Hanzi).",
-          "first_attempt_only": true
-        },
-        {
-          "type": "recall",
-          "word": "大学生",
-          "prompt": "Type the Mandarin word for “university student; college student” (one vocabulary item; pinyin or Hanzi).",
-          "first_attempt_only": true
-        },
-        {
           "type": "model",
           "tokens": [
             "你",
@@ -126,6 +115,21 @@
           ],
           "literal": "you · know · him · question",
           "natural": "Do you know him?"
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime.",
+      "deferred_review": [
+        {
+          "type": "recall",
+          "word": "大学",
+          "prompt": "Type the Mandarin word for “university” (one vocabulary item; pinyin or Hanzi).",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "大学生",
+          "prompt": "Type the Mandarin word for “university student; college student” (one vocabulary item; pinyin or Hanzi).",
+          "first_attempt_only": true
         },
         {
           "type": "delayed_recall",
@@ -139,7 +143,7 @@
           "requires_known_tokens": true
         }
       ],
-      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+      "deferred_review_policy": "Offer one of these only at a later NPC, travel stop or optional practice opportunity; rotate eligible introduced targets. Never append the whole review set to the required interaction."
     },
     {
       "dialogue_id": "wuhan.story.student_friend.02",
@@ -199,12 +203,6 @@
         },
         {
           "type": "recall",
-          "word": "学生",
-          "prompt": "Type the Mandarin word for “student” (one vocabulary item; pinyin or Hanzi).",
-          "first_attempt_only": true
-        },
-        {
-          "type": "recall",
           "word": "同学",
           "prompt": "Type the Mandarin word for “to study at the same school” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
@@ -237,26 +235,6 @@
           "natural": "He is my classmate."
         },
         {
-          "type": "phrase_recall",
-          "prompt": "Translate ‘He is my classmate’ into Mandarin. Either form is correct.",
-          "accepted_tokens": [
-            [
-              "他",
-              "是",
-              "我",
-              "同学"
-            ],
-            [
-              "他",
-              "是",
-              "我",
-              "的",
-              "同学"
-            ]
-          ],
-          "first_attempt_only": true
-        },
-        {
           "type": "model",
           "tokens": [
             "他",
@@ -283,6 +261,47 @@
           "requires_known_tokens": true
         },
         {
+          "type": "npc_resolution",
+          "tokens": [
+            "他",
+            "是",
+            "我",
+            "的",
+            "同学"
+          ],
+          "literal": "he · is · I · possessive · classmate",
+          "natural": "He's my classmate."
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime.",
+      "deferred_review": [
+        {
+          "type": "recall",
+          "word": "学生",
+          "prompt": "Type the Mandarin word for “student” (one vocabulary item; pinyin or Hanzi).",
+          "first_attempt_only": true
+        },
+        {
+          "type": "phrase_recall",
+          "prompt": "Translate ‘He is my classmate’ into Mandarin. Either form is correct.",
+          "accepted_tokens": [
+            [
+              "他",
+              "是",
+              "我",
+              "同学"
+            ],
+            [
+              "他",
+              "是",
+              "我",
+              "的",
+              "同学"
+            ]
+          ],
+          "first_attempt_only": true
+        },
+        {
           "type": "context_production_draft",
           "prompt": "Introduce two friends: “They are my classmates.”",
           "accepted_tokens": [
@@ -304,18 +323,6 @@
           "requires_known_tokens": true
         },
         {
-          "type": "npc_resolution",
-          "tokens": [
-            "他",
-            "是",
-            "我",
-            "的",
-            "同学"
-          ],
-          "literal": "he · is · I · possessive · classmate",
-          "natural": "He's my classmate."
-        },
-        {
           "type": "delayed_recall",
           "pool": [
             "杯子"
@@ -325,7 +332,7 @@
           "requires_known_tokens": true
         }
       ],
-      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+      "deferred_review_policy": "Offer one of these only at a later NPC, travel stop or optional practice opportunity; rotate eligible introduced targets. Never append the whole review set to the required interaction."
     },
     {
       "dialogue_id": "wuhan.story.school_event_organiser.03",
@@ -387,20 +394,8 @@
         },
         {
           "type": "recall",
-          "word": "学校",
-          "prompt": "Type the Mandarin word for “school” (one vocabulary item; pinyin or Hanzi).",
-          "first_attempt_only": true
-        },
-        {
-          "type": "recall",
           "word": "小学",
           "prompt": "Type the Mandarin word for “elementary school; primary school” (one vocabulary item; pinyin or Hanzi).",
-          "first_attempt_only": true
-        },
-        {
-          "type": "recall",
-          "word": "中学",
-          "prompt": "Type the Mandarin word for “middle school” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -435,6 +430,21 @@
           ],
           "literal": "this · is · primary school",
           "natural": "This is a primary school."
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime.",
+      "deferred_review": [
+        {
+          "type": "recall",
+          "word": "学校",
+          "prompt": "Type the Mandarin word for “school” (one vocabulary item; pinyin or Hanzi).",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "中学",
+          "prompt": "Type the Mandarin word for “middle school” (one vocabulary item; pinyin or Hanzi).",
+          "first_attempt_only": true
         },
         {
           "type": "delayed_recall",
@@ -448,7 +458,7 @@
           "requires_known_tokens": true
         }
       ],
-      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+      "deferred_review_policy": "Offer one of these only at a later NPC, travel stop or optional practice opportunity; rotate eligible introduced targets. Never append the whole review set to the required interaction."
     },
     {
       "dialogue_id": "wuhan.story.school_event_helper.04",
@@ -510,20 +520,8 @@
         },
         {
           "type": "recall",
-          "word": "小学生",
-          "prompt": "Type the Mandarin word for “primary school student” (one vocabulary item; pinyin or Hanzi).",
-          "first_attempt_only": true
-        },
-        {
-          "type": "recall",
           "word": "中学生",
           "prompt": "Type the Mandarin word for “middle-school student” (one vocabulary item; pinyin or Hanzi).",
-          "first_attempt_only": true
-        },
-        {
-          "type": "recall",
-          "word": "上学",
-          "prompt": "Type the Mandarin word for “to go to school” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -558,6 +556,21 @@
           ],
           "literal": "she · is · secondary pupil",
           "natural": "She's a secondary school student."
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime.",
+      "deferred_review": [
+        {
+          "type": "recall",
+          "word": "小学生",
+          "prompt": "Type the Mandarin word for “primary school student” (one vocabulary item; pinyin or Hanzi).",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "上学",
+          "prompt": "Type the Mandarin word for “to go to school” (one vocabulary item; pinyin or Hanzi).",
+          "first_attempt_only": true
         },
         {
           "type": "delayed_recall",
@@ -570,7 +583,7 @@
           "requires_known_tokens": true
         }
       ],
-      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+      "deferred_review_policy": "Offer one of these only at a later NPC, travel stop or optional practice opportunity; rotate eligible introduced targets. Never append the whole review set to the required interaction."
     },
     {
       "dialogue_id": "wuhan.story.language_partner.05",
@@ -636,20 +649,8 @@
         },
         {
           "type": "recall",
-          "word": "汉语",
-          "prompt": "Type the Mandarin word for “Chinese language” (one vocabulary item; pinyin or Hanzi).",
-          "first_attempt_only": true
-        },
-        {
-          "type": "recall",
           "word": "中文",
           "prompt": "Type the Mandarin word for “Chinese language” (one vocabulary item; pinyin or Hanzi).",
-          "first_attempt_only": true
-        },
-        {
-          "type": "recall",
-          "word": "汉字",
-          "prompt": "Type the Mandarin word for “Chinese character(s)” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -700,6 +701,21 @@
           ],
           "literal": "you · know how · speak · Chinese · question",
           "natural": "Can you speak Chinese?"
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime.",
+      "deferred_review": [
+        {
+          "type": "recall",
+          "word": "汉语",
+          "prompt": "Type the Mandarin word for “Chinese language” (one vocabulary item; pinyin or Hanzi).",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "汉字",
+          "prompt": "Type the Mandarin word for “Chinese character(s)” (one vocabulary item; pinyin or Hanzi).",
+          "first_attempt_only": true
         },
         {
           "type": "delayed_recall",
@@ -713,7 +729,7 @@
           "requires_known_tokens": true
         }
       ],
-      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+      "deferred_review_policy": "Offer one of these only at a later NPC, travel stop or optional practice opportunity; rotate eligible introduced targets. Never append the whole review set to the required interaction."
     },
     {
       "dialogue_id": "wuhan.story.language_partner.06",
@@ -772,18 +788,6 @@
             }
           ],
           "skip_if_introduced": true
-        },
-        {
-          "type": "recall",
-          "word": "字",
-          "prompt": "Type the Mandarin word for “character” (one vocabulary item; pinyin or Hanzi).",
-          "first_attempt_only": true
-        },
-        {
-          "type": "recall",
-          "word": "学",
-          "prompt": "Type the Mandarin word for “to learn” (one vocabulary item; pinyin or Hanzi).",
-          "first_attempt_only": true
         },
         {
           "type": "recall",
@@ -847,6 +851,21 @@
           ],
           "literal": "I · study · Chinese",
           "natural": "I'm studying Chinese."
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime.",
+      "deferred_review": [
+        {
+          "type": "recall",
+          "word": "字",
+          "prompt": "Type the Mandarin word for “character” (one vocabulary item; pinyin or Hanzi).",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "学",
+          "prompt": "Type the Mandarin word for “to learn” (one vocabulary item; pinyin or Hanzi).",
+          "first_attempt_only": true
         },
         {
           "type": "delayed_recall",
@@ -860,7 +879,7 @@
           "requires_known_tokens": true
         }
       ],
-      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+      "deferred_review_policy": "Offer one of these only at a later NPC, travel stop or optional practice opportunity; rotate eligible introduced targets. Never append the whole review set to the required interaction."
     },
     {
       "dialogue_id": "wuhan.story.classroom_tutor.07",
@@ -924,20 +943,8 @@
         },
         {
           "type": "recall",
-          "word": "课",
-          "prompt": "Type the Mandarin word for “class” (one vocabulary item; pinyin or Hanzi).",
-          "first_attempt_only": true
-        },
-        {
-          "type": "recall",
           "word": "上课",
           "prompt": "Type the Mandarin word for “to go to class” (one vocabulary item; pinyin or Hanzi).",
-          "first_attempt_only": true
-        },
-        {
-          "type": "recall",
-          "word": "下课",
-          "prompt": "Type the Mandarin word for “to finish class” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -983,6 +990,32 @@
           "requires_known_tokens": true
         },
         {
+          "type": "npc_resolution",
+          "tokens": [
+            "我们",
+            "九",
+            "点",
+            "上课"
+          ],
+          "literal": "we · nine · hour · attend class",
+          "natural": "Our class starts at nine."
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime.",
+      "deferred_review": [
+        {
+          "type": "recall",
+          "word": "课",
+          "prompt": "Type the Mandarin word for “class” (one vocabulary item; pinyin or Hanzi).",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "下课",
+          "prompt": "Type the Mandarin word for “to finish class” (one vocabulary item; pinyin or Hanzi).",
+          "first_attempt_only": true
+        },
+        {
           "type": "context_production_draft",
           "prompt": "Tell the tutor “We start class at eight.”",
           "accepted_tokens": [
@@ -1003,17 +1036,6 @@
           "requires_known_tokens": true
         },
         {
-          "type": "npc_resolution",
-          "tokens": [
-            "我们",
-            "九",
-            "点",
-            "上课"
-          ],
-          "literal": "we · nine · hour · attend class",
-          "natural": "Our class starts at nine."
-        },
-        {
           "type": "delayed_recall",
           "pool": [
             "汉语",
@@ -1025,7 +1047,7 @@
           "requires_known_tokens": true
         }
       ],
-      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+      "deferred_review_policy": "Offer one of these only at a later NPC, travel stop or optional practice opportunity; rotate eligible introduced targets. Never append the whole review set to the required interaction."
     },
     {
       "dialogue_id": "wuhan.story.classroom_tutor.08",
@@ -1087,20 +1109,8 @@
         },
         {
           "type": "recall",
-          "word": "读",
-          "prompt": "Type the Mandarin word for “to read” (one vocabulary item; pinyin or Hanzi).",
-          "first_attempt_only": true
-        },
-        {
-          "type": "recall",
           "word": "读书",
           "prompt": "Type the Mandarin word for “to read a book” (one vocabulary item; pinyin or Hanzi).",
-          "first_attempt_only": true
-        },
-        {
-          "type": "recall",
-          "word": "写",
-          "prompt": "Type the Mandarin word for “to write” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -1151,6 +1161,21 @@
           ],
           "literal": "I · currently · read books",
           "natural": "I'm reading."
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime.",
+      "deferred_review": [
+        {
+          "type": "recall",
+          "word": "读",
+          "prompt": "Type the Mandarin word for “to read” (one vocabulary item; pinyin or Hanzi).",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "写",
+          "prompt": "Type the Mandarin word for “to write” (one vocabulary item; pinyin or Hanzi).",
+          "first_attempt_only": true
         },
         {
           "type": "delayed_recall",
@@ -1164,7 +1189,7 @@
           "requires_known_tokens": true
         }
       ],
-      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+      "deferred_review_policy": "Offer one of these only at a later NPC, travel stop or optional practice opportunity; rotate eligible introduced targets. Never append the whole review set to the required interaction."
     },
     {
       "dialogue_id": "wuhan.story.librarian.09",
@@ -1231,12 +1256,6 @@
           "first_attempt_only": true
         },
         {
-          "type": "recall",
-          "word": "书店",
-          "prompt": "Type the Mandarin word for “bookstore” (one vocabulary item; pinyin or Hanzi).",
-          "first_attempt_only": true
-        },
-        {
           "type": "model",
           "tokens": [
             "我",
@@ -1279,6 +1298,28 @@
           "requires_known_tokens": true
         },
         {
+          "type": "npc_resolution",
+          "tokens": [
+            "我",
+            "想",
+            "买",
+            "一",
+            "本",
+            "书"
+          ],
+          "literal": "I · would like · buy · one · classifier · book",
+          "natural": "I'd like to buy a book."
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime.",
+      "deferred_review": [
+        {
+          "type": "recall",
+          "word": "书店",
+          "prompt": "Type the Mandarin word for “bookstore” (one vocabulary item; pinyin or Hanzi).",
+          "first_attempt_only": true
+        },
+        {
           "type": "context_production_draft",
           "prompt": "Ask for another quantity: “I'd like to buy three books.”",
           "accepted_tokens": [
@@ -1295,19 +1336,6 @@
           "requires_known_tokens": true
         },
         {
-          "type": "npc_resolution",
-          "tokens": [
-            "我",
-            "想",
-            "买",
-            "一",
-            "本",
-            "书"
-          ],
-          "literal": "I · would like · buy · one · classifier · book",
-          "natural": "I'd like to buy a book."
-        },
-        {
           "type": "delayed_recall",
           "pool": [
             "课",
@@ -1319,7 +1347,7 @@
           "requires_known_tokens": true
         }
       ],
-      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+      "deferred_review_policy": "Offer one of these only at a later NPC, travel stop or optional practice opportunity; rotate eligible introduced targets. Never append the whole review set to the required interaction."
     },
     {
       "dialogue_id": "wuhan.story.student_friend.10",
@@ -1383,18 +1411,6 @@
         },
         {
           "type": "recall",
-          "word": "星期",
-          "prompt": "Type the Mandarin word for “week” (one vocabulary item; pinyin or Hanzi).",
-          "first_attempt_only": true
-        },
-        {
-          "type": "recall",
-          "word": "星期日",
-          "prompt": "Type the Mandarin word for “Sunday” (one vocabulary item; pinyin or Hanzi).",
-          "first_attempt_only": true
-        },
-        {
-          "type": "recall",
           "word": "星期天",
           "prompt": "Type the Mandarin word for “Sunday” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
@@ -1453,6 +1469,21 @@
           ],
           "literal": "Sunday · you · go · question",
           "natural": "Are you going on Sunday?"
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime.",
+      "deferred_review": [
+        {
+          "type": "recall",
+          "word": "星期",
+          "prompt": "Type the Mandarin word for “week” (one vocabulary item; pinyin or Hanzi).",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "星期日",
+          "prompt": "Type the Mandarin word for “Sunday” (one vocabulary item; pinyin or Hanzi).",
+          "first_attempt_only": true
         },
         {
           "type": "delayed_recall",
@@ -1466,7 +1497,7 @@
           "requires_known_tokens": true
         }
       ],
-      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+      "deferred_review_policy": "Offer one of these only at a later NPC, travel stop or optional practice opportunity; rotate eligible introduced targets. Never append the whole review set to the required interaction."
     },
     {
       "dialogue_id": "wuhan.story.student_friend.11",
@@ -1535,18 +1566,6 @@
           "first_attempt_only": true
         },
         {
-          "type": "recall",
-          "word": "男朋友",
-          "prompt": "Type the Mandarin word for “boyfriend” (one vocabulary item; pinyin or Hanzi).",
-          "first_attempt_only": true
-        },
-        {
-          "type": "recall",
-          "word": "女朋友",
-          "prompt": "Type the Mandarin word for “girlfriend” (one vocabulary item; pinyin or Hanzi).",
-          "first_attempt_only": true
-        },
-        {
           "type": "model",
           "tokens": [
             "我们",
@@ -1582,6 +1601,21 @@
           ],
           "literal": "we · go · have fun · suggestion",
           "natural": "Let's go hang out."
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime.",
+      "deferred_review": [
+        {
+          "type": "recall",
+          "word": "男朋友",
+          "prompt": "Type the Mandarin word for “boyfriend” (one vocabulary item; pinyin or Hanzi).",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "女朋友",
+          "prompt": "Type the Mandarin word for “girlfriend” (one vocabulary item; pinyin or Hanzi).",
+          "first_attempt_only": true
         },
         {
           "type": "delayed_recall",
@@ -1594,7 +1628,7 @@
           "requires_known_tokens": true
         }
       ],
-      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+      "deferred_review_policy": "Offer one of these only at a later NPC, travel stop or optional practice opportunity; rotate eligible introduced targets. Never append the whole review set to the required interaction."
     },
     {
       "dialogue_id": "wuhan.story.cinema_attendant.12",
@@ -1663,18 +1697,6 @@
           "first_attempt_only": true
         },
         {
-          "type": "recall",
-          "word": "电影院",
-          "prompt": "Type the Mandarin word for “cinema; movie theater” (one vocabulary item; pinyin or Hanzi).",
-          "first_attempt_only": true
-        },
-        {
-          "type": "recall",
-          "word": "电视",
-          "prompt": "Type the Mandarin word for “television; TV” (one vocabulary item; pinyin or Hanzi).",
-          "first_attempt_only": true
-        },
-        {
           "type": "model",
           "tokens": [
             "我",
@@ -1722,6 +1744,21 @@
           ],
           "literal": "I · would like · watch · film",
           "natural": "I'd like to watch a film."
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime.",
+      "deferred_review": [
+        {
+          "type": "recall",
+          "word": "电影院",
+          "prompt": "Type the Mandarin word for “cinema; movie theater” (one vocabulary item; pinyin or Hanzi).",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "电视",
+          "prompt": "Type the Mandarin word for “television; TV” (one vocabulary item; pinyin or Hanzi).",
+          "first_attempt_only": true
         },
         {
           "type": "delayed_recall",
@@ -1735,7 +1772,7 @@
           "requires_known_tokens": true
         }
       ],
-      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+      "deferred_review_policy": "Offer one of these only at a later NPC, travel stop or optional practice opportunity; rotate eligible introduced targets. Never append the whole review set to the required interaction."
     },
     {
       "dialogue_id": "wuhan.story.campus_musician.13",
@@ -1797,20 +1834,8 @@
         },
         {
           "type": "recall",
-          "word": "唱",
-          "prompt": "Type the Mandarin word for “to sing” (one vocabulary item; pinyin or Hanzi).",
-          "first_attempt_only": true
-        },
-        {
-          "type": "recall",
           "word": "歌",
           "prompt": "Type the Mandarin word for “song” (one vocabulary item; pinyin or Hanzi).",
-          "first_attempt_only": true
-        },
-        {
-          "type": "recall",
-          "word": "好听",
-          "prompt": "Type the Mandarin word for “pleasant to hear” (one vocabulary item; pinyin or Hanzi).",
           "first_attempt_only": true
         },
         {
@@ -1851,6 +1876,21 @@
           ],
           "literal": "song · very · nice-sounding",
           "natural": "The song sounds nice."
+        }
+      ],
+      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime.",
+      "deferred_review": [
+        {
+          "type": "recall",
+          "word": "唱",
+          "prompt": "Type the Mandarin word for “to sing” (one vocabulary item; pinyin or Hanzi).",
+          "first_attempt_only": true
+        },
+        {
+          "type": "recall",
+          "word": "好听",
+          "prompt": "Type the Mandarin word for “pleasant to hear” (one vocabulary item; pinyin or Hanzi).",
+          "first_attempt_only": true
         },
         {
           "type": "delayed_recall",
@@ -1864,7 +1904,7 @@
           "requires_known_tokens": true
         }
       ],
-      "notes": "Draft content only. Do not expose authoring notes or practice instructions as NPC dialogue. Split grammar demonstrations before production; validate learned tokens and proper names at runtime."
+      "deferred_review_policy": "Offer one of these only at a later NPC, travel stop or optional practice opportunity; rotate eligible introduced targets. Never append the whole review set to the required interaction."
     },
     {
       "dialogue_id": "wuhan.story.student_friend.14",

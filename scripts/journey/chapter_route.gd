@@ -149,6 +149,8 @@ func _finish_tao_walk_review() -> void:
 
 func hud() -> void:
 	suzhou.objective()
+	if data.has("followup") and suzhou.visited(stage+"_first_exchange") and not suzhou.visited(stage):
+		game.current.objective = data.followup_objective
 	game._hud()
 	var a = game.art
 	a.encounters = []
@@ -240,8 +242,15 @@ func interact() -> void:
 			)
 		elif suzhou.visited(stage):
 			game._note(data.host,data.repeat,hud)
+		elif data.has("followup") and not suzhou.visited(stage+"_first_exchange"):
+			# End the first exchange and return control. The second is a new interaction.
+			run(data.beats,0,func():
+				game.book.file.set_value("visited_suzhou",stage+"_first_exchange",true)
+				game.book.save()
+				hud()
+			)
 		else:
-			run(data.get("beats",[]),0,func():
+			run(data.get("followup",data.get("beats",[])),0,func():
 				game.book.file.set_value("visited_suzhou",stage,true)
 				game.book.save()
 				hud()

@@ -58,13 +58,13 @@ func _taxi_origin_sentence() -> void:
 
 func _taxi_speak() -> void:
 	game.current.source = game.book.route.taxi.source
-	game._night_dialogue("TAXI DRIVER",content["taxi_speak_text_2"],content["taxi_speak_text_3"],content["taxi_speak_tokens_1"],_taxi_recall_you)
+	game._night_dialogue("TAXI DRIVER",content["taxi_speak_text_2"],content["taxi_speak_text_3"],content["taxi_speak_tokens_1"],_taxi_recall_speak)
 
 func _taxi_recall_you() -> void:
 	game._recall(content["taxi_recall_you_text_1"],content["taxi_recall_you_text_2"],_taxi_recall_speak)
 
 func _taxi_recall_speak() -> void:
-	game._recall(content["taxi_recall_speak_text_1"],content["taxi_recall_speak_text_2"],_taxi_recall_chinese)
+	game._recall(content["taxi_recall_speak_text_1"],content["taxi_recall_speak_text_2"],_taxi_recall_ma)
 
 func _taxi_recall_chinese() -> void:
 	game._recall(content["taxi_recall_chinese_text_1"],content["taxi_recall_chinese_text_2"],_taxi_recall_ma)
