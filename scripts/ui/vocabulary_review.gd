@@ -103,7 +103,10 @@ func _answer_field(submit: Callable, hint_action: Callable) -> void:
 	field.keep_editing_on_text_submit = true
 	field.text_submitted.connect(submit)
 	game.ui.add_child(field)
-	field.grab_focus()
+	if Flashcard.touch_keyboard_enabled():
+		Flashcard.configure_touch_field(field)
+	else:
+		field.grab_focus()
 	var hint = game._button("Need a hint?",Rect2(419,290,107,34),hint_action)
 	hint.accessibility_name = "Show a hint"
 	hint.tooltip_text = "Get help with this answer"
@@ -112,6 +115,14 @@ func _answer_field(submit: Callable, hint_action: Callable) -> void:
 		hint.add_theme_stylebox_override(state,StyleBoxEmpty.new())
 	hint.add_theme_color_override("font_color",Color.WHITE)
 	hint.add_theme_color_override("font_hover_color",GOLD)
+	if Flashcard.touch_keyboard_enabled():
+		for child in game.ui.get_children():
+			if child is Control and child.position.y >= 180:
+				child.position.y -= 112
+		var keyboard := Flashcard.make_touch_keyboard(field)
+		game.ui.add_child(keyboard)
+		keyboard.position = Vector2(103,231)
+		keyboard.size.x = 434
 
 func _typed(value: String) -> void:
 	if value.strip_edges().is_empty():
@@ -296,8 +307,9 @@ func vocab_card(word: String, mode: String, done: Callable) -> void:
 		if answered[0]:
 			return
 		if value.strip_edges().is_empty() and not revealed:
-			card.answer_field.grab_focus()
-			card.answer_field.edit()
+			if not Flashcard.touch_keyboard_enabled():
+				card.answer_field.grab_focus()
+				card.answer_field.edit()
 			return
 		answered[0] = true
 		var correct := false
@@ -329,4 +341,5 @@ func vocab_card(word: String, mode: String, done: Callable) -> void:
 			panel.position = Vector2(floorf((640-panel.size.x)/2),337-panel.size.y)
 	panel.minimum_size_changed.connect(anchor)
 	anchor.call()
-	card.answer_field.grab_focus()
+	if not Flashcard.touch_keyboard_enabled():
+		card.answer_field.grab_focus()
