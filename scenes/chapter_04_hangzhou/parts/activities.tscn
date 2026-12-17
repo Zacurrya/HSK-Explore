@@ -1,0 +1,155 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/chapter_04_hangzhou/activities.gd" id="Script"]
+[ext_resource type="Texture2D" path="res://assets/art/tilesets/hangzhou_courtyard.png" id="Atlas"]
+
+[node name="Activities" type="Control"]
+offset_right = 640.0
+offset_bottom = 360.0
+script = ExtResource("Script")
+
+[node name="Photo" type="Control" parent="."]
+visible = false
+
+[node name="Market" type="Control" parent="."]
+visible = false
+
+[node name="Shade" type="ColorRect" parent="Market"]
+offset_left = 0
+offset_top = 0
+offset_right = 640
+offset_bottom = 360
+color = Color(0.025,0.05,0.11,0.52)
+
+[node name="Rim" type="ColorRect" parent="Market"]
+offset_left = 84
+offset_top = 72
+offset_right = 556
+offset_bottom = 283
+color = Color(0.86,0.64,0.38,1)
+
+[node name="Counter" type="ColorRect" parent="Market"]
+offset_left = 87
+offset_top = 75
+offset_right = 553
+offset_bottom = 280
+color = Color(0.12,0.17,0.19,1)
+
+[node name="Pour" type="Control" parent="."]
+visible = false
+
+[node name="Shade" type="ColorRect" parent="Pour"]
+offset_left = 0
+offset_top = 0
+offset_right = 640
+offset_bottom = 360
+color = Color(0.025,0.05,0.11,0.52)
+
+[node name="Rim" type="ColorRect" parent="Pour"]
+offset_left = 84
+offset_top = 72
+offset_right = 556
+offset_bottom = 283
+color = Color(0.86,0.64,0.38,1)
+
+[node name="Counter" type="ColorRect" parent="Pour"]
+offset_left = 87
+offset_top = 75
+offset_right = 553
+offset_bottom = 280
+color = Color(0.12,0.17,0.19,1)
+
+[node name="Focus0" type="Line2D" parent="Photo"]
+points = PackedVector2Array(287, 68, 265, 68, 265, 84)
+width = 3.0
+default_color = Color(1,0.93,0.7,1)
+
+[node name="Focus1" type="Line2D" parent="Photo"]
+points = PackedVector2Array(447, 68, 469, 68, 469, 84)
+width = 3.0
+default_color = Color(1,0.93,0.7,1)
+
+[node name="Focus2" type="Line2D" parent="Photo"]
+points = PackedVector2Array(287, 151, 265, 151, 265, 135)
+width = 3.0
+default_color = Color(1,0.93,0.7,1)
+
+[node name="Focus3" type="Line2D" parent="Photo"]
+points = PackedVector2Array(447, 151, 469, 151, 469, 135)
+width = 3.0
+default_color = Color(1,0.93,0.7,1)
+
+[node name="Packet0" type="Sprite2D" parent="Market"]
+position = Vector2(180, 147)
+scale = Vector2(4, 4)
+texture_filter = 1
+texture = ExtResource("Atlas")
+region_enabled = true
+region_rect = Rect2(296, 327, 13, 20)
+
+[node name="Packet1" type="Sprite2D" parent="Market"]
+self_modulate = Color(1, 0.65, 0.53, 1)
+position = Vector2(320, 147)
+scale = Vector2(4, 4)
+texture_filter = 1
+texture = ExtResource("Atlas")
+region_enabled = true
+region_rect = Rect2(296, 327, 13, 20)
+
+[node name="Packet2" type="Sprite2D" parent="Market"]
+self_modulate = Color(0.6, 0.87, 1, 1)
+position = Vector2(460, 147)
+scale = Vector2(4, 4)
+texture_filter = 1
+texture = ExtResource("Atlas")
+region_enabled = true
+region_rect = Rect2(296, 327, 13, 20)
+
+[node name="Pot" type="Sprite2D" parent="Pour"]
+position = Vector2(211, 145)
+scale = Vector2(2, 2)
+texture_filter = 1
+texture = ExtResource("Atlas")
+region_enabled = true
+region_rect = Rect2(96, 320, 96, 54)
+
+[node name="Handle" type="Line2D" parent="Pour"]
+points = PackedVector2Array(471, 123, 497, 123, 506, 132, 506, 174, 497, 183, 471, 183)
+width = 8.0
+default_color = Color(0.89, 0.93, 0.85, 1)
+
+[node name="Cup" type="ColorRect" parent="Pour"]
+offset_left = 353
+offset_top = 106
+offset_right = 475
+offset_bottom = 217
+color = Color(0.89,0.93,0.85,1)
+
+[node name="Inside" type="ColorRect" parent="Pour"]
+offset_left = 361
+offset_top = 106
+offset_right = 467
+offset_bottom = 209
+color = Color(0.23,0.31,0.33,1)
+
+[node name="Tea" type="ColorRect" parent="Pour"]
+offset_left = 361
+offset_top = 208
+offset_right = 467
+offset_bottom = 209
+color = Color(0.72,0.79,0.28,1)
+
+[node name="Target" type="ColorRect" parent="Pour"]
+offset_left = 345
+offset_top = 126
+offset_right = 483
+offset_bottom = 146
+color = Color(0.59,0.95,0.77,0.45)
+
+[node name="Album" type="Control" parent="."]
+visible = false
+
+[node name="Shade" type="ColorRect" parent="Album"]
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0.06, 0.08, 0.14, 0.55)

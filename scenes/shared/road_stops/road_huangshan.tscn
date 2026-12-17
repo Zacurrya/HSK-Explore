@@ -3,10 +3,15 @@
 [ext_resource type="PackedScene" path="res://scenes/chapter_04_hangzhou/parts/mountain_road_collisions.tscn" id="Collisions"]
 [ext_resource type="PackedScene" path="res://scenes/chapter_04_hangzhou/parts/mountain_road_walkable.tscn" id="Walkable"]
 
+[ext_resource type="PackedScene" path="res://scenes/shared/road_stops/traffic.tscn" id="Traffic"]
+
+[ext_resource type="Texture2D" path="res://assets/art/vehicles/electric_moped.png" id="Bike"]
+
 [node name="road_huangshan" type="Node2D" unique_id=1858769559]
 texture_filter = 1
-metadata/world_width = 960.0
+metadata/world_width = 2880.0
 metadata/world_height = 416.0
+metadata/native_region = true
 metadata/scroll_x = true
 metadata/world_origin_x = 0
 metadata/native_click_navigation = true
@@ -19,7 +24,7 @@ metadata/native_chunks = PackedStringArray("airport_floor", "shanghai_native")
 [node name="Objectives" type="Node2D" parent="." unique_id=314372262]
 
 [node name="Next" type="Marker2D" parent="Objectives" unique_id=1770470665]
-position = Vector2(870, 270)
+position = Vector2(2550, 259)
 
 [node name="SpawnPoints" type="Node2D" parent="." unique_id=1428963997]
 
@@ -32,3 +37,31 @@ position = Vector2(60, 272)
 [node name="Collisions" parent="." instance=ExtResource("Collisions")]
 
 [node name="Walkable" parent="." instance=ExtResource("Walkable")]
+
+[node name="Traffic" parent="." instance=ExtResource("Traffic")]
+
+[node name="Entrance" type="Marker2D" parent="Objectives"]
+position = Vector2(2688, 232)
+
+[node name="Parked" type="Sprite2D" parent="Objectives/Next"]
+visible = false
+position = Vector2(-35, -10)
+texture = ExtResource("Bike")
+offset = Vector2(0, -33)
+region_enabled = true
+region_rect = Rect2(192, 0, 64, 72)
+
+[node name="ParkingBay" type="Line2D" parent="Objectives/Next"]
+z_index = -2
+points = PackedVector2Array(-73, -32, -73, -3, 3, -3, 3, -32)
+width = 2.0
+default_color = Color(0.98, 0.93, 0.74, 0.85)
+
+[node name="Village" type="Marker2D" parent="Objectives"]
+position = Vector2(1060, 272)
+
+[node name="Foothills" type="Marker2D" parent="Objectives"]
+position = Vector2(1880, 272)
+
+[node name="Turnout" type="Marker2D" parent="."]
+position = Vector2(2380, 302)

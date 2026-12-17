@@ -145,7 +145,10 @@
 			"room": "hangzhou_guesthouse",
 			"actor": "NPCs/host_grandma",
 			"speaker": "Grandma Sun",
-			"objective": "Look through the family photos",
+			"objective": "Match the family photos at the tea table",
+			"activity": "Album",
+			"station": "Objectives/Album",
+			"verb": "Sort",
 			"targets": [
 				"家",
 				"家人",
@@ -266,13 +269,16 @@
 			"room": "west_lake_walk",
 			"actor": "NPCs/boat_visitor",
 			"speaker": "Boat passenger",
-			"objective": "Spot the boat past the reeds",
+			"objective": "Photograph the boat from the east bank",
+			"activity": "Photo",
+			"verb": "Photo",
+			"station": "Objectives/Shore",
 			"targets": [
 				"看",
 				"看见",
 				"小"
 			],
-			"opening": "Look through the reeds. Did you actually see the little boat, or just look for it?",
+			"opening": "",
 			"model": [
 				"我",
 				"看见",
@@ -326,13 +332,16 @@
 			"room": "longjing_tea_village",
 			"actor": "NPCs/tea_vendor",
 			"speaker": "Fang Lin",
-			"objective": "Compare the tea prices",
+			"objective": "Buy two packets for 12 yuan",
+			"activity": "Market",
+			"verb": "Buy",
+			"station": "Objectives/Stall",
 			"targets": [
 				"卖",
 				"贵",
 				"便宜"
 			],
-			"opening": "I sell tea here. This one is expensive; that one is cheaper.",
+			"opening": "",
 			"model": [
 				"这个",
 				"贵",
@@ -511,13 +520,16 @@
 			"room": "longjing_tea_shop",
 			"actor": "NPCs/tea_guests",
 			"speaker": "Tasting-table guest",
-			"objective": "Pass a cup around the table",
+			"objective": "Pour tea for the guest",
+			"activity": "Pour",
+			"verb": "Pour",
+			"station": "Objectives/Tray",
 			"targets": [
 				"请",
 				"谢谢",
 				"不客气"
 			],
-			"opening": "Here, a cup for you. My hands are full; could you pass the next one along?",
+			"opening": "",
 			"model": [
 				"请",
 				"喝",

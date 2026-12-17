@@ -8,6 +8,12 @@ static func dispatch(game, beat: Array, next: Callable) -> bool:
 		"thought": game._note("",beat[1],next,"Continue",game.THOUGHT,beat[2] if beat.size()>2 else [])
 		"say":
 			game._note(beat[1],beat[2],next)
+			if beat.size()>3 and beat[3] is Dictionary and beat[3].has("closeup"):
+				# The illustration leaves with the same dialogue as the speaker.
+				var shot: PackedScene = load(beat[3].closeup)
+				var view := shot.instantiate()
+				game.ui.add_child(view)
+				game.ui.move_child(view,0)
 			Cards.speech(game,beat[2],Rect2(491,241,29,26))
 		"words": game._queue_vocab(beat.slice(1),0,next)
 		"blank": game._fill_blank(beat[1],beat.slice(2),next)

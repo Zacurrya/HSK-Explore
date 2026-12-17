@@ -147,7 +147,10 @@ func _run() -> void:
 				if not check(g.chapter.resident.get("id","")==entry.id,"Campaign door did not require "+entry.id):quit(1);return
 				var target:=Vector2(g.current.x,g.current.y)
 				var actor=g.art.locations.required_actor
-				check(is_instance_valid(actor),"No actual resident")
+				if entry.has("station"):
+					check(g.art.locations.current.has_node(entry.station),"No activity station")
+				else:
+					check(is_instance_valid(actor),"No actual resident")
 				var path:PackedVector2Array=g.art.locations.authored_walk_path(g.art.feet,target)
 				if path.is_empty() or path[-1].distance_to(target)>39:
 					check(false,"Unreachable NPC from "+str(g.art.feet)+" to "+str(target)+" at "+entry.id+" / "+str(path[-1] if not path.is_empty() else Vector2(-1,-1)))
@@ -164,7 +167,9 @@ func _run() -> void:
 						unload_current_scene()
 						await process_frame;await process_frame
 						quit();return
+				g.art.locations.sync_camera(g.art)
 				g._interact()
+				preload("res://tests/helpers/road_resident_driver.gd").do_activity(g)
 				for child in g.get_children():
 					if child is Lesson and not child.is_queued_for_deletion():panel=child;break
 			else:

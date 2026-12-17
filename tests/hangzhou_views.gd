@@ -8,7 +8,7 @@ const SPOTS := {
 	"west_lake_walk": [[560,592],[956,529],[336,416],[955,181],[135,209]],
 	"longjing_tea_village": [[528,624],[555,400],[146,165],[879,146]],
 	"longjing_tea_shop": [[464,560],[496,392],[272,145],[814,181]],
-	"road_huangshan": [[60,272],[870,270]],
+	"road_huangshan": [[60,272],[870,270],[1510,270],[2550,259]],
 }
 
 func _initialize() -> void:
@@ -41,6 +41,8 @@ func _run() -> void:
 			for index in SPOTS[room].size():
 				var point: Array = SPOTS[room][index]
 				game.art.feet = Vector2(point[0],point[1])
+				if room=="road_huangshan":
+					game.chapter.tick(0)
 				game.art.locations.sync_camera(game.art)
 				game._update_interaction()
 				for i in 3:

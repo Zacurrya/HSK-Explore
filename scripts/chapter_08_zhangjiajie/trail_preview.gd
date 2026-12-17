@@ -319,6 +319,10 @@ func tap(screen:Vector2) -> void:
 	if not motion.travel(traveller.position,target,pending!=null):
 		pending = null
 
+func _ride_to_chongqing() -> void:
+	book.file.set_value(Onward.SECTION,"mountain_photo_trip",true)
+	Onward.go(get_tree(),book,9)
+
 func interact() -> void:
 	if not active or mode!="walk":return
 	var item := active
@@ -333,9 +337,11 @@ func interact() -> void:
 			Onward.go(get_tree(),book,7)
 			return
 		if item.name=="Call" and _finished_mountain():
-			book.file.set_value(Onward.SECTION,"mountain_photo_trip",true)
 			_save_place(true)
-			Onward.go(get_tree(),book,9)
+			if preload("res://scripts/ui/chapter_duel.gd").offer(self,book,8,_ride_to_chongqing):
+				set_mode("resident")
+			else:
+				_ride_to_chongqing()
 			return
 		if item.name in ["Next","Trip"] and not residents.item.is_empty():
 			plaque(String(residents.item.get("lead",residents.item.objective)))

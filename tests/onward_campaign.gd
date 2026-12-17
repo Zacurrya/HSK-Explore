@@ -139,6 +139,8 @@ func _run() -> void:
 	while game.mode=="talk":game.advance()
 	assert(game._finished_mountain() and Road.number(game.book)==8)
 	await walk_gate("Objectives/Call")
+	await shot("summit-duel")
+	preload("res://tests/helpers/road_resident_driver.gd").duel(game,8)
 	await room_ready()
 	assert(game.campaign and game.rail.room_id=="cq_liziba_viewpoint")
 	assert(not game.book.file.get_value(Road.SECTION,"complete",false))
@@ -201,11 +203,13 @@ func _run() -> void:
 	game.use("RevealPoint");game.finish_reveal()
 	assert(not game.book.file.get_value(Road.SECTION,"complete",false))
 	assert(button(game,"Continue"))
+	await shot("river-duel")
+	preload("res://tests/helpers/road_resident_driver.gd").duel(game,9)
 	assert(game.book.file.get_value(Road.SECTION,"complete",false))
 	assert(game.book.file.get_value("wuhan_finale","correct",-1)==5)
 	await shot("03-full-itinerary")
 	assert(button(game,"Continue") and game.mode=="street")
 	unload_current_scene()
-	await create_timer(.5).timeout
+	await create_timer(1.6).timeout
 	print("PASS: real Wuhan handoff, ",steps," graded late residents, photo and summit before Chongqing, rail return, resident gates, same-save resume, preview isolation, explicit incomplete result and legacy return.")
 	quit()

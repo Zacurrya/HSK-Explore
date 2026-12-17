@@ -117,7 +117,7 @@ position = Vector2(112, 560)
 metadata/destination = "huangshan_trailhead"
 
 [node name="Next" type="Marker2D" parent="Exits"]
-position = Vector2(784, 144)
+position = Vector2(752, 116)
 metadata/destination = "huangshan_clinic"
 
 [node name="shelter_guest" type="Node2D" parent="NPCs"]
@@ -662,7 +662,7 @@ collision_mask = 0
 shape = SubResource("Rect_24")
 
 [node name="FromNext" type="Marker2D" parent="SpawnPoints"]
-position = Vector2(790, 210)
+position = Vector2(752, 165)
 
 [node name="DepthTraveller" type="Node2D" parent="."]
 script = ExtResource("DepthPlayer")

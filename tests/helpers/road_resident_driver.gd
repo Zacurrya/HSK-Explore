@@ -18,7 +18,9 @@ static func walk_and_talk(game) -> bool:
 		if visits>8:return false
 		visits+=1
 		game.art.feet=Vector2(game.current.x,game.current.y)
+		game.art.locations.sync_camera(game.art)
 		game._interact()
+		do_activity(game)
 		var panel
 		for child in game.get_children():
 			if child is Lesson and not child.is_queued_for_deletion():panel=child;break
@@ -42,3 +44,35 @@ static func walk_and_talk(game) -> bool:
 		if not panel.closed:return false
 	game.art.feet=arrival
 	return true
+
+static func duel(game, chapter:int) -> void:
+	var panel = game.get_node("ChapterDuel")
+	assert(panel.key==str(chapter))
+	for i in 3:
+		var field = panel.ui.find_children("*","LineEdit",true,false)[0]
+		field.text_submitted.emit(panel.answer)
+	assert(panel.score==3)
+	for button in panel.ui.find_children("*","Button",true,false):
+		if button.text=="Continue":
+			button.pressed.emit()
+			return
+	assert(false,"Missing score dismissal")
+
+static func do_activity(game) -> void:
+	var activity = game.ui.get_node_or_null("Activities")
+	if activity:
+		match activity.kind:
+			"Album":
+				for face in 3:
+					activity.album[activity.prints.find(face)].pressed.emit()
+					activity.album[activity.prints.rfind(face)].pressed.emit()
+			"Photo":
+				activity._process(1.4)
+				activity.action.pressed.emit()
+			"Market":
+				for price in [4,8]:
+					activity.packets[activity.copy.prices.find(price)].pressed.emit()
+			"Pour":
+				activity.action.pressed.emit()
+				activity._process(1.65)
+				activity.action.pressed.emit()

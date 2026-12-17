@@ -56,10 +56,15 @@
   "road_huangshan": {
     "area": "road_huangshan",
     "room": "West of Hangzhou",
-    "objective": "Ride towards the Huangshan foothills",
+    "road_sections": {
+      "Village": "Riverside village",
+      "Foothills": "Huangshan foothills"
+    },
+    "objective": "Ride to the foothills and park at the lodge",
+    "on_foot": "Walk to the lodge entrance",
     "target": [
-      760,
-      270
+      2550,
+      259
     ],
     "next": "huangshan_lodge",
     "beats": [],
@@ -179,7 +184,7 @@
     ],
     "next": "road_huangshan",
     "beats": [
-      ["say", "TEA MASTER", "Heading west? Look at the bent pine on your cup. Wen painted it from memory. See if you can find it on Huangshan."]
+      ["say", "TEA MASTER", "Look inside your cup. Wen painted that bent pine from memory. See if you can find it on Huangshan.", {"closeup":"res://scenes/chapter_04_hangzhou/cinematics/wen_pine_cup.tscn"}]
     ],
     "chapter": 4,
     "marker": "Objectives/TravelCheckpoint",
@@ -228,7 +233,7 @@
   "huangshan_shelter": {
     "area": "huangshan_shelter",
     "room": "Mountain shelter",
-    "objective": "Pass the shelter for the trail clinic",
+    "objective": "Enter the clinic under the first-aid sign",
     "target": [
       760,
       270

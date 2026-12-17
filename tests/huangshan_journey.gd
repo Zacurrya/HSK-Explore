@@ -170,6 +170,11 @@ func _transfer(index: int, backwards: bool) -> void:
 		_check(game.chapter.near_exit()==dest,here+": reverse route")
 	await _snapshot(here+("_reverse" if backwards else "_forward"))
 	game._interact()
+	if here=="road_huangshan" and not backwards:
+		_check(not game.art.riding_moped and game.art.locations.current.get_node("Objectives/Next/Parked").visible,"Park before entering the lodge")
+		if not _go(Vector2(game.current.x,game.current.y),20):
+			return
+		game._interact()
 	if here=="huangshan_shelter" and not backwards:
 		_button("Keep walking")
 	if here=="huangshan_summit" and not backwards:

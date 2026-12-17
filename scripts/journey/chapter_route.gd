@@ -63,7 +63,10 @@ func _sync_resident() -> void:
 	var marker = loc.current.get_node_or_null("Objectives/"+String(actor.name))
 	if is_instance_valid(marker):point=loc.dialogue_position(marker)
 	else:point+=Vector2(0,15)
-	loc.required_actor=actor
+	if entry.has("station"):
+		point = loc.point(entry.station,point)
+	else:
+		loc.required_actor=actor
 	resident=entry
 	game.current.x=point.x
 	game.current.y=point.y
@@ -75,6 +78,15 @@ func near_resident() -> bool:
 func _meet_resident() -> void:
 	if resident_open or not near_resident():return
 	resident_open=true
+	game._clear()
+	if resident.has("activity"):
+		var activity = preload("res://scenes/chapter_04_hangzhou/parts/activities.tscn").instantiate()
+		game.ui.add_child(activity)
+		activity.begin(game,resident.activity,_start_resident_lesson)
+	else:
+		_start_resident_lesson()
+
+func _start_resident_lesson() -> void:
 	game._clear()
 	Residents.start(game,game.book,resident,func():resident_open=false;hud())
 
@@ -198,6 +210,14 @@ func enter(id: String, restoring := false, from_previous := false) -> void:
 		a.face = 0 if PEARL_GATE.is_lobby(previous_stop) else 2
 	if id=="documents" and previous_stop=="passage":
 		terminal_transfer.arrive(a)
+	if data.has("on_foot"):
+		var parked: bool = restoring and game.book.file.get_value("road_parking",id,false)
+		a.locations.current.get_node("Objectives/Next/Parked").visible = parked
+		if parked:
+			a.feet = target
+			_set_lodge_entrance()
+		else:
+			game.book.file.set_value("road_parking",id,false)
 	a.day.walks.enter(a.room,a.feet,a.day,a.locations)
 	if restoring and a.room=="day_garden" and spawn.is_empty():
 		a.feet = target
@@ -320,8 +340,21 @@ func _track_tao() -> void:
 	a.marker = a.day.follow.x
 	a.marker_y = a.day.follow.y
 
+func _road_caption() -> void:
+	var a = game.art
+	var caption: String = data.room
+	for section in data.road_sections:
+		if a.feet.x >= a.location_point("Objectives/"+section,Vector2.INF).x:
+			caption = data.road_sections[section]
+	if game.current.room != caption:
+		game.current.room = caption
+		if game.ui.has_node("Location"):
+			game.ui.get_node("Location").text = caption.to_upper()
+
 func tick(delta: float) -> void:
 	var a = game.art
+	if data.has("road_sections"):
+		_road_caption()
 	if stage==noodle_alley.STAGE:
 		noodle_alley.tick(game,delta)
 		return
@@ -381,7 +414,25 @@ func near_exit() -> String:
 			return gate.to
 	return ""
 
+func _set_lodge_entrance() -> void:
+	_road_caption()
+	var a = game.art
+	a.riding_moped = false
+	var entrance: Vector2 = a.location_point("Objectives/Entrance",a.feet)
+	game.current.x = entrance.x
+	game.current.y = entrance.y
+	game.current.objective = data.on_foot
+
 func interact() -> void:
+	if data.has("on_foot") and game.art.riding_moped:
+		game.art.locations.current.get_node("Objectives/Next/Parked").show()
+		_set_lodge_entrance()
+		base_objective = {"x":game.current.x,"y":game.current.y,"objective":game.current.objective}
+		if not game.is_scene_preview():
+			game.book.file.set_value("road_parking",stage,true)
+			game.book.save()
+		hud()
+		return
 	if not resident.is_empty():
 		if near_resident():_meet_resident();return
 		# Going back is harmless. Do not let an activity trigger remotely or a forward exit skip it.
@@ -503,6 +554,12 @@ func interact() -> void:
 	run(data.get("beats",[]),0,advance)
 
 func _accept_moped() -> void:
+	game._clear()
+	if not game.is_scene_preview() and preload("res://scripts/ui/chapter_duel.gd").offer(game,game.book,3,_take_key):
+		return
+	_take_key()
+
+func _take_key() -> void:
 	if not game.book.file.get_value("book","electric_moped",false):
 		Sound.play("moped_ready")
 	game.book.file.set_value("book","electric_moped",true)
@@ -515,9 +572,19 @@ func _moped_checkpoint() -> void:
 		beats.append_array(data.get("beats",[]))
 		if beats.is_empty():
 			beats.append(["thought","Before moving on, let me recall a couple of words from the journey."])
-		for prompt: Array in data.challenge:
-			if game.book.records.has(prompt[0]):
-				beats.append(["recall",prompt[0],prompt[1]])
+		run(beats,0,_chapter_duel)
+		return
+	_finish_moped_checkpoint()
+
+func _chapter_duel() -> void:
+	game._clear()
+	if not game.is_scene_preview() and preload("res://scripts/ui/chapter_duel.gd").offer(game,game.book,int(data.chapter),_finish_moped_checkpoint):
+		return
+	# Legacy saves can reach the checkpoint with a smaller vocabulary.
+	var beats: Array = []
+	for prompt: Array in data.challenge:
+		if game.book.records.has(prompt[0]):
+			beats.append(["recall",prompt[0],prompt[1]])
 	run(beats,0,_finish_moped_checkpoint)
 
 func _finish_moped_checkpoint() -> void:

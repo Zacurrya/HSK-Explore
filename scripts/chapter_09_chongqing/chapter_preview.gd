@@ -659,6 +659,11 @@ func _river_result() -> void:
 	var next:=Onward.Residents.first_pending(book,4,9)
 	if Onward.Residents.finished_itinerary(book):
 		if not book.file.get_value(Onward.SECTION,"complete",false):
+			_clear()
+			if preload("res://scripts/ui/chapter_duel.gd").offer(self,book,9,_river_result):
+				$HUD/Header.hide()
+				return
+			$HUD/Header.show()
 			book.file.set_value(Onward.SECTION,"complete",true)
 			book.save()
 		_note(Onward.copy.cq_title,Onward.copy.cq_done,_hud)

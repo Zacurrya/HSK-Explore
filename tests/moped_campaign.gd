@@ -61,12 +61,17 @@ func _run() -> void:
 			riders += 1
 		game.art.feet = goal
 		game._interact()
+		if stage=="road_huangshan":
+			assert(not game.art.riding_moped)
+			game.chapter.enter(stage,true)
+			assert(not game.art.riding_moped and game.art.locations.current.get_node("Objectives/Next/Parked").visible)
+			var door := Vector2(game.current.x,game.current.y)
+			assert(not game.art.locations.authored_walk_path(game.art.feet,door).is_empty())
+			game.art.feet = door
+			game._interact()
 		if game.chapter.data.has("challenge"):
 			assert(_click(game.ui,"Continue"))
-			for step in 4:
-				var field := root.gui_get_focus_owner() as LineEdit
-				if field==null: break
-				field.text_submitted.emit(game.answer)
+			preload("res://tests/helpers/road_resident_driver.gd").duel(game,int(game.chapter.data.chapter))
 			preload("res://tests/road_recaps.gd").advance(game)
 			wins += 1
 		if stage=="yellow_crane_floor_05":

@@ -3,6 +3,16 @@
 [ext_resource type="Script" path="res://scripts/shared/hsr_station_arrival.gd" id="Move"]
 [ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="Font"]
 
+[sub_resource type="Gradient" id="CloudGradient"]
+offsets = PackedFloat32Array(0, 0.62, 1)
+colors = PackedColorArray(0.85, 0.9, 0.88, 0, 0.85, 0.9, 0.88, 0.97, 0.76, 0.83, 0.84, 1)
+
+[sub_resource type="GradientTexture2D" id="CloudLayer"]
+gradient = SubResource("CloudGradient")
+width = 16
+height = 64
+fill_to = Vector2(0, 1)
+
 [sub_resource type="Environment" id="World"]
 background_mode = 1
 background_color = Color(0.745098, 0.811765, 0.819608, 1)
@@ -935,18 +945,18 @@ light_energy = 1.04
 
 [node name="Camera" type="Camera3D" parent="View/Viewport/Rig"]
 projection = 1
-size = 21.3
-transform = Transform3D(0.9393813, 0.00161043, -0.3428704, -0, 0.999989, 0.004696855, 0.3428742, -0.004412138, 0.939371, -11, 7.9, 14)
+size = 49
+transform = Transform3D(0.9393813, 0.00161043, -0.3428704, -0, 0.999989, 0.004696855, 0.3428742, -0.004412138, 0.939371, -11, 22, 14)
 current = true
 
 [node name="CameraEnd" type="Camera3D" parent="View/Viewport/Rig"]
 projection = 1
-size = 22.5
-transform = Transform3D(0.9863939, 0.01193752, -0.163965, -0, 0.9973602, 0.07261307, 0.164399, -0.07162509, 0.98379, -3, 11.6, 13)
+size = 50
+transform = Transform3D(0.9863939, 0.01193752, -0.163965, -0, 0.9973602, 0.07261307, 0.164399, -0.07162509, 0.98379, -3, 24, 13)
 current = false
 
 [node name="CloudSea" type="MeshInstance3D" parent="View/Viewport/Rig"]
-position = Vector3(0, -4.9, -59)
+position = Vector3(0, 1.0, -59)
 mesh = SubResource("Box0")
 material_override = SubResource("Mat0")
 cast_shadow = 0
@@ -2121,6 +2131,14 @@ position = Vector3(-2.6, 3.97, 9.66)
 mesh = SubResource("Box2")
 material_override = SubResource("Mat20")
 cast_shadow = 0
+
+[node name="ValleyMist" type="TextureRect" parent="."]
+offset_top = 196.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+texture = SubResource("CloudLayer")
+texture_filter = 1
 
 [node name="LocationPlate" type="ColorRect" parent="."]
 offset_left = 17.0

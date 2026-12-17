@@ -1131,7 +1131,7 @@ region_enabled = true
 region_rect = Rect2(288, 480, 32, 32)
 
 [node name="Brass137" type="Sprite2D" parent="Fittings"]
-position = Vector2(208, 640)
+position = Vector2(480, 662)
 z_index = -2
 texture = ExtResource("Atlas")
 offset = Vector2(0, -16)
@@ -1154,21 +1154,30 @@ offset = Vector2(0, -64)
 region_enabled = true
 region_rect = Rect2(352, 0, 128, 128)
 
-[node name="Crooked140" type="Sprite2D" parent="Fittings"]
-position = Vector2(486, 733)
-z_index = 0
-texture = ExtResource("Atlas")
-offset = Vector2(0, -64)
-region_enabled = true
-region_rect = Rect2(224, 0, 128, 128)
 
-[node name="Ledge1141" type="Sprite2D" parent="Fittings"]
-position = Vector2(480, 733)
+[node name="ReturnPost432" type="Sprite2D" parent="Fittings"]
+position = Vector2(432, 704)
 z_index = 0
 texture = ExtResource("Atlas")
 offset = Vector2(0, -32)
 region_enabled = true
-region_rect = Rect2(160, 256, 64, 64)
+region_rect = Rect2(32, 256, 32, 64)
+
+[node name="ReturnPost528" type="Sprite2D" parent="Fittings"]
+position = Vector2(528, 704)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -32)
+region_enabled = true
+region_rect = Rect2(32, 256, 32, 64)
+
+[node name="Threshold" type="Sprite2D" parent="Fittings"]
+position = Vector2(480, 695)
+z_index = -3
+texture = ExtResource("Atlas")
+offset = Vector2(0, -32)
+region_enabled = true
+region_rect = Rect2(128, 896, 64, 64)
 
 [node name="Ledge2142" type="Sprite2D" parent="Fittings"]
 position = Vector2(938, 656)

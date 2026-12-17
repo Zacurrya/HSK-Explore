@@ -315,7 +315,8 @@ def teahouse():
 
 
 def road(name, canal):
-    p=Place(name,30,13,"sky")
+    width = 30 if canal else 90
+    p=Place(name,width,13,"sky")
     p.rect("canal" if canal else "tea",0,4,30,3)
     for i in range(8):
         p.sprite("ridge"+str(i%3),2+i*4,4.4,-6)
@@ -328,18 +329,43 @@ def road(name, canal):
     p.rect("shore",0,6,30,1,"Verge")
     p.rect("road",0,7,30,4)
     p.rect("grass",0,11,30,2)
-    p.block("RoadEdge",0,0,30,7)
-    p.block("RoadEdge",0,11,30,2)
+    p.block("RoadEdge",0,0,width,7)
+    p.block("RoadEdge",0,11,width,2)
     for x in range(0,30,2):
         p.rect("stripe",x,8,layer="Stripes")
         p.sprite("rail",x+.5,7,-2)
         p.sprite("rail",x+1.5,7,-2)
-        if x in ((0,6,16,24,28) if canal else (2,6,10,18,24,26)):p.sprite(("willow"+str(x//6%3)) if canal else "cypress",x,7,-1)
+        if x in ((0,6,16,24,28) if canal else (2,6,10,18,24,26)):p.sprite(("willow"+str(x//6%3)) if canal else "cypress",x,6,-3)
         p.sprite("fern"+str(x%3),x+.5,12,-1)
         if not canal and x%8==4:p.sprite("mound",x+.5,12.3,-1)
     for x in (1,7,11,23,25):
         if canal:p.rect("reed",x,5,layer="RiverStone")
         else:p.sprite("mound",x,6.5,-3)
+    if not canal:
+        # A continuous waterside village, then a paved turnout at the lodge.
+        p.rect("tea",30,4,60,3)
+        p.rect("canal",35,4,23,2)
+        p.rect("shore",30,6,45,1,"Verge")
+        p.rect("road",30,7,60,4)
+        p.rect("grass",30,11,60,2)
+        p.rect("limestone",75,6,15,3)
+        for x in range(30,75):
+            p.sprite("rail",x+.5,7,-2)
+            if x%2==0:
+                p.rect("stripe",x,8,layer="Stripes")
+        for i in range(8,23):
+            p.sprite("ridge"+str(i%3),2+i*4,4.4,-6)
+        for x in [35,38,44,48,54,67,72]:
+            p.sprite("roofline",x,5,-5)
+        for x in [32,59,62,70,74,76,88]:
+            p.sprite("cypress",x,6,-3)
+        for x in [39,51]:
+            p.sprite("skiff",x,6.2,-3)
+        for x in [35,63,68,74,78]:
+            p.sprite("mound",x,6,-2)
+        for x in range(31,90,3):
+            p.sprite("mound" if x%5 in (0,1) else "fern"+str((x//3)%3),x,12.3,-1)
+        p.front(78.5,6.8,12,5,lanterns=True)
     return p
 
 

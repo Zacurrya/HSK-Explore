@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/journey/road_traffic.gd" id="Traffic"]
+[ext_resource type="Texture2D" path="res://assets/art/vehicles/shanghai_cab.png" id="Car"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/local_walkers.png" id="Drivers"]
+
+[node name="Traffic" type="Node2D"]
+script = ExtResource("Traffic")
+texture_filter = 1
+z_index = -1
+
+[node name="Taxi" type="Sprite2D" parent="."]
+position = Vector2(492, 244)
+texture = ExtResource("Car")
+offset = Vector2(0, -40)
+flip_h = true
+metadata/speed = -170.0
+
+[node name="Driver" type="Sprite2D" parent="Taxi"]
+position = Vector2(-10, -49)
+scale = Vector2(0.44, 0.44)
+texture = ExtResource("Drivers")
+region_enabled = true
+region_rect = Rect2(64, 1168, 64, 36)
+
+[node name="Courier" type="Sprite2D" parent="."]
+position = Vector2(875, 244)
+offset = Vector2(0, -33)
+region_enabled = true
+region_rect = Rect2(64, 0, 64, 72)
+metadata/person = 0
+metadata/speed = -170.0
+
+[node name="Commuter" type="Sprite2D" parent="."]
+position = Vector2(295, 337)
+offset = Vector2(0, -33)
+region_enabled = true
+region_rect = Rect2(192, 0, 64, 72)
+metadata/person = 4
+metadata/speed = 127.0
+
+[node name="VillageCab" type="Sprite2D" parent="."]
+position = Vector2(1850, 244)
+texture = ExtResource("Car")
+self_modulate = Color(1, 0.78, 0.61, 1)
+offset = Vector2(0, -40)
+flip_h = true
+metadata/speed = -170.0
+
+[node name="Driver" type="Sprite2D" parent="VillageCab"]
+position = Vector2(-10, -49)
+scale = Vector2(0.44, 0.44)
+texture = ExtResource("Drivers")
+region_enabled = true
+region_rect = Rect2(64, 784, 64, 36)

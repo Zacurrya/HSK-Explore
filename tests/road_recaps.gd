@@ -80,7 +80,10 @@ func _test() -> void:
 	# Together with the upcoming two checkpoint answers, meet the 3-answer retry interval.
 	game.book.grade("三",true,"J-kiln_courtyard")
 	_meet(TEA)
+	var cup := game.ui.get_node("WenPineCup/Porcelain") as TextureRect
+	assert(cup.is_visible_in_tree() and cup.texture!=null)
 	_button("Continue")
+	assert(not game.ui.has_node("WenPineCup"))
 	for i in 2:
 		var field := root.gui_get_focus_owner() as LineEdit
 		assert(field!=null and game.answer in ["去","茶"])

@@ -54,7 +54,8 @@ func _start_course() -> void:
 			if book.file.get_value("road_word_seen_at_v1",w)==item.room or book.file.get_value("road_delayed_v1",w,false):continue
 			if book.records.has(w) and terms.has(w) and w not in item.targets:delayed.append(w)
 			if delayed.size()==1:break
-	_opening()
+	if item.has("activity"):_study()
+	else:_opening()
 
 
 func _opening() -> void:
@@ -200,6 +201,9 @@ func _check_sentence(built:Array) -> void:
 		exercises.present_correction("".join(frame.answer),_reading_for(frame.answer),"Try again",_reset_build)
 
 func _handoff() -> void:
+	if item.get("chapter",0)==4:
+		_finish()
+		return
 	# Narrative follows the player's actual next neighbour, and is not an
 	# activity receipt. Don't add a generic “correct” card just to dismiss it.
 	var clue:String=load(Handoffs).clue(book,item) if ResourceLoader.exists(Handoffs) else ""

@@ -123,7 +123,7 @@ func _update_interaction() -> void:
 	if game.action.visible:
 		var verb := "Interact"
 		if game.chapter.near_resident():
-			verb="Talk"
+			verb=game.chapter.resident.get("verb","Talk")
 		elif instrument_slot >= 0:verb = instrument.action_text(instrument_slot)
 		elif not game.checkpoint.object_word.is_empty():
 			var word:String=game.checkpoint.object_word
