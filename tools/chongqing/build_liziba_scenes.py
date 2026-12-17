@@ -4,6 +4,7 @@ from pathlib import Path
 import random
 import struct
 import yuzhong_frontage as frontage
+import paint_liziba_hall as hall
 from PIL import Image, ImageDraw
 
 HOME=Path(__file__).resolve().parents[2]
@@ -218,6 +219,9 @@ def connector(kind):
     s.save("liziba_lift_interiors" if lift else "liziba_stair_landings")
 
 def station(kind):
+    if kind=="concourse":
+        hall.write()
+        return
     platform=kind=="platform"; arrival=kind=="arrival"
     height=217
     s=World((0,6.38 if platform else 5.26,19.5),(-6,0,0),7.7,height,transparent=True)
@@ -398,7 +402,8 @@ mouse_filter = 2
 color = Color(0.23,0.27,0.27,1)
 
 '''
-    t+=floor("WalkableFloor",[(x,y,(x*7+y*3+x*y)%8,theme) for y in range(6,12) for x in range(20)])
+    if id!="cq_liziba_concourse":
+        t+=floor("WalkableFloor",[(x,y,(x*7+y*3+x*y)%8,theme) for y in range(6,12) for x in range(20)])
     t+='''[node name="NativeSet" parent="Environment" instance=ExtResource("Stage")]
 
 '''
@@ -408,8 +413,9 @@ color = Color(0.23,0.27,0.27,1)
         t+='[node name="DeckEntries" parent="Environment" instance=ExtResource("Entries")]\nposition = Vector2(0, 126)\n\n'
 
     bars=[(i,0,0,3) for i in range(2,19)]
-    t+=floor("TactileRoute" if theme!=0 else "ViewpointInlay",bars,226 if theme==2 else 253)
-    t+=frontage.decorate(id)
+    if id!="cq_liziba_concourse":
+        t+=floor("TactileRoute" if theme!=0 else "ViewpointInlay",bars,226 if theme==2 else 253)
+        t+=frontage.decorate(id)
     for key in ("Signage","SpawnPoints","Exits","Traversal","NPCs"):
         t+=f'[node name="{key}" type="Node2D" parent="."]\n\n'
     t+=marker("SpawnPoints","StreetEntry",*spawn)
@@ -435,7 +441,7 @@ hints_signs={
  "cq_liziba_viewpoint":[("StreetRailID",16,17,150,"2  ·  李子坝 LIZIBA"),("TrainFilm",75,139,102,"看火车  •  Watch train"),("StairWay",439,122,85,"楼梯 · Stairs"),("LiftWay",538,122,76,"电梯 · Lift")],
  "cq_liziba_stairs":[("ToConcourse",445,80,132,"↑  站厅 Concourse")],
  "cq_liziba_lift":[("LiftDirection",443,79,148,"↑  站厅 Concourse")],
- "cq_liziba_concourse":[("ConcourseLevel",15,35,223,"2  ·  李子坝 LIZIBA CONCOURSE"),("Towards",423,75,185,"较场口  JIAOCHANGKOU  →")],
+ "cq_liziba_concourse":[],  # Wayfinding is attached to the actual sign housings in the hall prefab.
  "cq_liziba_platform":[("Platform",15,36,219,"2  ·  李子坝 LIZIBA PLATFORM"),("JiaochangkouDirection",288,54,283,"较场口方向 · Toward Jiaochangkou"),("Board",497,85,103,"上车 · Board")],
  "cq_liziba_arrival":[("ArrivalName",15,34,222,"2  ·  较场口 JIAOCHANGKOU"),("UpperExit",476,78,127,"出站 · Street ↑")],
 }

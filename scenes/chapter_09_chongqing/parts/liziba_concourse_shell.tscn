@@ -1,432 +1,181 @@
-[gd_scene format=3]
+[gd_scene format=4]
 
-[sub_resource type="StandardMaterial3D" id="Color_899b9d"]
-shading_mode = 0
-albedo_color = Color(0.53725, 0.60784, 0.61569, 1)
+[ext_resource type="TileSet" path="res://assets/tilesets/liziba_hall_stone.tres" id="Hall"]
+[ext_resource type="Texture2D" path="res://assets/art/props/chongqing_streets/liziba_hall_fixtures.png" id="Fixtures"]
+[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="Font"]
 
-[sub_resource type="StandardMaterial3D" id="Color_687d82"]
-shading_mode = 0
-albedo_color = Color(0.40784, 0.49020, 0.50980, 1)
-
-[sub_resource type="StandardMaterial3D" id="Color_d7d6bd"]
-shading_mode = 0
-albedo_color = Color(0.84314, 0.83922, 0.74118, 1)
-
-[sub_resource type="StandardMaterial3D" id="Color_bdaf91"]
-shading_mode = 0
-albedo_color = Color(0.74118, 0.68627, 0.56863, 1)
-
-[sub_resource type="StandardMaterial3D" id="Color_7b8985"]
-shading_mode = 0
-albedo_color = Color(0.48235, 0.53725, 0.52157, 1)
-
-[sub_resource type="StandardMaterial3D" id="Color_948d7a"]
-shading_mode = 0
-albedo_color = Color(0.58039, 0.55294, 0.47843, 1)
-
-[sub_resource type="StandardMaterial3D" id="Color_719766"]
-shading_mode = 0
-albedo_color = Color(0.44314, 0.59216, 0.40000, 1)
-
-[sub_resource type="StandardMaterial3D" id="Color_5f767e"]
-shading_mode = 0
-albedo_color = Color(0.37255, 0.46275, 0.49412, 1)
-
-[sub_resource type="StandardMaterial3D" id="Color_97aaa8"]
-shading_mode = 0
-albedo_color = Color(0.59216, 0.66667, 0.65882, 1)
-
-[sub_resource type="StandardMaterial3D" id="Color_75936a"]
-shading_mode = 0
-albedo_color = Color(0.45882, 0.57647, 0.41569, 1)
-
-[sub_resource type="StandardMaterial3D" id="Color_6f8184"]
-shading_mode = 0
-albedo_color = Color(0.43529, 0.50588, 0.51765, 1)
-
-[sub_resource type="StandardMaterial3D" id="Color_778a85"]
-shading_mode = 0
-albedo_color = Color(0.46667, 0.54118, 0.52157, 1)
-
-[sub_resource type="StandardMaterial3D" id="Color_657c76"]
-shading_mode = 0
-albedo_color = Color(0.39608, 0.48627, 0.46275, 1)
-
-[sub_resource type="StandardMaterial3D" id="Color_7c8e93"]
-shading_mode = 0
-albedo_color = Color(0.48627, 0.55686, 0.57647, 1)
-
-[sub_resource type="StandardMaterial3D" id="Color_557581"]
-shading_mode = 0
-albedo_color = Color(0.33333, 0.45882, 0.50588, 1)
-
-[sub_resource type="StandardMaterial3D" id="Color_9bb6b3"]
-shading_mode = 0
-albedo_color = Color(0.60784, 0.71373, 0.70196, 1)
-
-[sub_resource type="StandardMaterial3D" id="Color_536971"]
-shading_mode = 0
-albedo_color = Color(0.32549, 0.41176, 0.44314, 1)
-
-[sub_resource type="StandardMaterial3D" id="Color_95a5a2"]
-shading_mode = 0
-albedo_color = Color(0.58431, 0.64706, 0.63529, 1)
-
-[sub_resource type="StandardMaterial3D" id="Color_749c74"]
-shading_mode = 0
-albedo_color = Color(0.45490, 0.61176, 0.45490, 1)
-
-[sub_resource type="StandardMaterial3D" id="Color_4b656c"]
-shading_mode = 0
-albedo_color = Color(0.29412, 0.39608, 0.42353, 1)
-
-[sub_resource type="StandardMaterial3D" id="Color_a2a99c"]
-shading_mode = 0
-albedo_color = Color(0.63529, 0.66275, 0.61176, 1)
-
-[sub_resource type="BoxMesh" id="Box_0"]
-size = Vector3(26, 9, 2.8)
-
-[sub_resource type="BoxMesh" id="Box_1"]
-size = Vector3(26, 1.7, 4)
-
-[sub_resource type="BoxMesh" id="Box_2"]
-size = Vector3(3.3, 0.11, 0.68)
-
-[sub_resource type="BoxMesh" id="Box_3"]
-size = Vector3(0.47, 6.67, 0.73)
-
-[sub_resource type="BoxMesh" id="Box_4"]
-size = Vector3(0.61, 0.62, 0.95)
-
-[sub_resource type="BoxMesh" id="Box_5"]
-size = Vector3(26, 0.73, 10)
-
-[sub_resource type="BoxMesh" id="Box_6"]
-size = Vector3(25, 0.39, 0.45)
-
-[sub_resource type="BoxMesh" id="Box_7"]
-size = Vector3(6.8, 4.3, 0.45)
-
-[sub_resource type="BoxMesh" id="Box_8"]
-size = Vector3(5.6, 1.1, 0.13)
-
-[sub_resource type="BoxMesh" id="Box_9"]
-size = Vector3(4.3, 0.036, 0.127)
-
-[sub_resource type="BoxMesh" id="Box_10"]
-size = Vector3(3.99, 0.036, 0.127)
-
-[sub_resource type="BoxMesh" id="Box_11"]
-size = Vector3(3.68, 0.036, 0.127)
-
-[sub_resource type="BoxMesh" id="Box_12"]
-size = Vector3(3.37, 0.036, 0.127)
-
-[sub_resource type="BoxMesh" id="Box_13"]
-size = Vector3(1.23, 2.53, 0.79)
-
-[sub_resource type="BoxMesh" id="Box_14"]
-size = Vector3(0.8, 0.53, 0.12)
-
-[sub_resource type="BoxMesh" id="Box_15"]
-size = Vector3(0.59, 0.34, 0.09)
-
-[sub_resource type="BoxMesh" id="Box_16"]
-size = Vector3(0.59, 0.12, 0.088)
-
-[sub_resource type="BoxMesh" id="Box_17"]
-size = Vector3(0.44, 1.07, 1.93)
-
-[sub_resource type="BoxMesh" id="Box_18"]
-size = Vector3(0.26, 0.17, 0.24)
-
-[sub_resource type="BoxMesh" id="Box_19"]
-size = Vector3(4.78, 5.12, 0.4)
-
-[sub_resource type="BoxMesh" id="Box_20"]
-size = Vector3(0.21, 5.4, 0.6)
-
-[node name="liziba_concourse_shell" type="Node2D"]
+[node name="LizibaPaidConcourse" type="Node2D"]
 texture_filter = 1
 
-[node name="Frame" type="SubViewportContainer" parent="."]
-offset_right = 640.0
-offset_bottom = 217.0
+[node name="PolishedTerrazzo" type="TileMapLayer" parent="."]
+position = Vector2(0, 0)
+tile_set = ExtResource("Hall")
+tile_map_data = PackedByteArray("AAAAAAUAAAADAAAAAAABAAUAAAAGAAAAAAACAAUAAAABAAAAAAADAAUAAAAEAAAAAAAEAAUAAAADAAAAAAAFAAUAAAAGAAAAAAAGAAUAAAABAAAAAAAHAAUAAAAEAAAAAAAIAAUAAAADAAAAAAAJAAUAAAAGAAAAAAAKAAUAAAABAAAAAAALAAUAAAAEAAAAAAAMAAUAAAADAAAAAAANAAUAAAAGAAAAAAAOAAUAAAABAAAAAAAPAAUAAAAEAAAAAAAQAAUAAAADAAAAAAARAAUAAAAGAAAAAAASAAUAAAABAAAAAAATAAUAAAAEAAAAAAAAAAYAAAAGAAAAAAABAAYAAAABAAAAAAACAAYAAAAEAAAAAAADAAYAAAADAAAAAAAEAAYAAAAGAAAAAAAFAAYAAAABAAAAAAAGAAYAAAAEAAAAAAAHAAYAAAADAAAAAAAIAAYAAAAGAAAAAAAJAAYAAAABAAAAAAAKAAYAAAAEAAAAAAALAAYAAAADAAAAAAAMAAYAAAAGAAAAAAANAAYAAAABAAAAAAAOAAYAAAAEAAAAAAAPAAYAAAADAAAAAAAQAAYAAAAGAAAAAAARAAYAAAABAAAAAAASAAYAAAAEAAAAAAATAAYAAAADAAAAAAAAAAcAAAABAAAAAAABAAcAAAAEAAAAAAACAAcAAAADAAAAAAADAAcAAAAGAAAAAAAEAAcAAAABAAAAAAAFAAcAAAAEAAAAAAAGAAcAAAADAAAAAAAHAAcAAAAGAAAAAAAIAAcAAAABAAAAAAAJAAcAAAAEAAAAAAAKAAcAAAADAAAAAAALAAcAAAAGAAAAAAAMAAcAAAABAAAAAAANAAcAAAAEAAAAAAAOAAcAAAADAAAAAAAPAAcAAAAGAAAAAAAQAAcAAAABAAAAAAARAAcAAAAEAAAAAAASAAcAAAADAAAAAAATAAcAAAAGAAAAAAAAAAgAAAAEAAAAAAABAAgAAAADAAAAAAACAAgAAAAGAAAAAAADAAgAAAABAAAAAAAEAAgAAAAEAAAAAAAFAAgAAAADAAAAAAAGAAgAAAAGAAAAAAAHAAgAAAABAAAAAAAIAAgAAAAEAAAAAAAJAAgAAAADAAAAAAAKAAgAAAAGAAAAAAALAAgAAAABAAAAAAAMAAgAAAAEAAAAAAANAAgAAAADAAAAAAAOAAgAAAAGAAAAAAAPAAgAAAABAAAAAAAQAAgAAAAEAAAAAAARAAgAAAADAAAAAAASAAgAAAAGAAAAAAATAAgAAAABAAAAAAAAAAkAAAADAAAAAAABAAkAAAAGAAAAAAACAAkAAAABAAAAAAADAAkAAAAEAAAAAAAEAAkAAAADAAAAAAAFAAkAAAAGAAAAAAAGAAkAAAABAAAAAAAHAAkAAAAEAAAAAAAIAAkAAAADAAAAAAAJAAkAAAAGAAAAAAAKAAkAAAABAAAAAAALAAkAAAAEAAAAAAAMAAkAAAADAAAAAAANAAkAAAAGAAAAAAAOAAkAAAABAAAAAAAPAAkAAAAEAAAAAAAQAAkAAAADAAAAAAARAAkAAAAGAAAAAAASAAkAAAABAAAAAAATAAkAAAAEAAAAAAAAAAoAAAAGAAAAAAABAAoAAAABAAAAAAACAAoAAAAEAAAAAAADAAoAAAADAAAAAAAEAAoAAAAGAAAAAAAFAAoAAAABAAAAAAAGAAoAAAAEAAAAAAAHAAoAAAADAAAAAAAIAAoAAAAGAAAAAAAJAAoAAAABAAAAAAAKAAoAAAAEAAAAAAALAAoAAAADAAAAAAAMAAoAAAAGAAAAAAANAAoAAAABAAAAAAAOAAoAAAAEAAAAAAAPAAoAAAADAAAAAAAQAAoAAAAGAAAAAAARAAoAAAABAAAAAAASAAoAAAAEAAAAAAATAAoAAAADAAAAAAAAAAsAAAABAAAAAAABAAsAAAAEAAAAAAACAAsAAAADAAAAAAADAAsAAAAGAAAAAAAEAAsAAAABAAAAAAAFAAsAAAAEAAAAAAAGAAsAAAADAAAAAAAHAAsAAAAGAAAAAAAIAAsAAAABAAAAAAAJAAsAAAAEAAAAAAAKAAsAAAADAAAAAAALAAsAAAAGAAAAAAAMAAsAAAABAAAAAAANAAsAAAAEAAAAAAAOAAsAAAADAAAAAAAPAAsAAAAGAAAAAAAQAAsAAAABAAAAAAARAAsAAAAEAAAAAAASAAsAAAADAAAAAAATAAsAAAAGAAAAAAA=")
+collision_enabled = false
+
+[node name="CladdingAndSoffit" type="TileMapLayer" parent="."]
+position = Vector2(0, -4)
+tile_set = ExtResource("Hall")
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAIAAAABAAAAAAAAAAIAAAACAAAAAAAAAAIAAAADAAAAAAABAAIAAAAEAAAAAAAAAAIAAAAFAAAAAAAAAAIAAAAGAAAAAAAAAAIAAAAHAAAAAAABAAIAAAAIAAAAAAAAAAIAAAAJAAAAAAAAAAIAAAAKAAAAAAAAAAIAAAALAAAAAAABAAIAAAAMAAAAAAAAAAIAAAANAAAAAAAAAAIAAAAOAAAAAAAAAAIAAAAPAAAAAAABAAIAAAAQAAAAAAAAAAIAAAARAAAAAAAAAAIAAAASAAAAAAAAAAIAAAATAAAAAAABAAIAAAAAAAEAAAAEAAIAAAABAAEAAAAFAAIAAAACAAEAAAAEAAIAAAADAAEAAAAFAAIAAAAEAAEAAAAEAAIAAAAFAAEAAAAFAAIAAAAGAAEAAAAEAAIAAAAHAAEAAAAFAAIAAAAIAAEAAAAEAAIAAAAJAAEAAAAFAAIAAAAKAAEAAAAEAAIAAAALAAEAAAAFAAIAAAAMAAEAAAAEAAIAAAANAAEAAAAFAAIAAAAOAAEAAAAEAAIAAAAPAAEAAAAFAAIAAAAQAAEAAAAEAAIAAAARAAEAAAAFAAIAAAASAAEAAAAEAAIAAAATAAEAAAAFAAIAAAAAAAIAAAAAAAEAAAABAAIAAAABAAEAAAACAAIAAAAAAAEAAAADAAIAAAABAAEAAAAEAAIAAAAAAAEAAAAFAAIAAAABAAEAAAAGAAIAAAAAAAEAAAAHAAIAAAABAAEAAAAIAAIAAAAAAAEAAAAJAAIAAAABAAEAAAAKAAIAAAAAAAEAAAALAAIAAAABAAEAAAAMAAIAAAAAAAEAAAANAAIAAAABAAEAAAAOAAIAAAAAAAEAAAAPAAIAAAABAAEAAAAQAAIAAAAAAAEAAAARAAIAAAABAAEAAAASAAIAAAAAAAEAAAATAAIAAAABAAEAAAAAAAMAAAACAAEAAAABAAMAAAADAAEAAAACAAMAAAACAAEAAAADAAMAAAADAAEAAAAEAAMAAAACAAEAAAAFAAMAAAADAAEAAAAGAAMAAAACAAEAAAAHAAMAAAADAAEAAAAIAAMAAAACAAEAAAAJAAMAAAADAAEAAAAKAAMAAAACAAEAAAALAAMAAAADAAEAAAAMAAMAAAACAAEAAAANAAMAAAADAAEAAAAOAAMAAAACAAEAAAAPAAMAAAADAAEAAAAQAAMAAAACAAEAAAARAAMAAAADAAEAAAASAAMAAAACAAEAAAATAAMAAAADAAEAAAAAAAQAAAAAAAEAAAABAAQAAAABAAEAAAACAAQAAAAAAAEAAAADAAQAAAABAAEAAAAEAAQAAAAAAAEAAAAFAAQAAAABAAEAAAAGAAQAAAAAAAEAAAAHAAQAAAABAAEAAAAIAAQAAAAAAAEAAAAJAAQAAAABAAEAAAAKAAQAAAAAAAEAAAALAAQAAAABAAEAAAAMAAQAAAAAAAEAAAANAAQAAAABAAEAAAAOAAQAAAAAAAEAAAAPAAQAAAABAAEAAAAQAAQAAAAAAAEAAAARAAQAAAABAAEAAAASAAQAAAAAAAEAAAATAAQAAAABAAEAAAAAAAUAAAAEAAEAAAABAAUAAAAFAAEAAAACAAUAAAAEAAEAAAADAAUAAAAFAAEAAAAEAAUAAAAEAAEAAAAFAAUAAAAFAAEAAAAGAAUAAAAEAAEAAAAHAAUAAAAFAAEAAAAIAAUAAAAEAAEAAAAJAAUAAAAFAAEAAAAKAAUAAAAEAAEAAAALAAUAAAAFAAEAAAAMAAUAAAAEAAEAAAANAAUAAAAFAAEAAAAOAAUAAAAEAAEAAAAPAAUAAAAFAAEAAAAQAAUAAAAEAAEAAAARAAUAAAAFAAEAAAASAAUAAAAEAAEAAAATAAUAAAAFAAEAAAA=")
+collision_enabled = false
+
+[node name="TactileWay" type="TileMapLayer" parent="."]
+position = Vector2(0, 246)
+tile_set = ExtResource("Hall")
+tile_map_data = PackedByteArray("AAACAAAAAAABAAMAAAADAAAAAAAAAAMAAAAEAAAAAAABAAMAAAAFAAAAAAAAAAMAAAAGAAAAAAABAAMAAAAHAAAAAAAAAAMAAAAIAAAAAAABAAMAAAAJAAAAAAAAAAMAAAAKAAAAAAABAAMAAAALAAAAAAAAAAMAAAAMAAAAAAABAAMAAAANAAAAAAAAAAMAAAAOAAAAAAABAAMAAAAPAAAAAAAAAAMAAAAQAAAAAAACAAMAAAA=")
+collision_enabled = false
+
+[node name="StairTactileApproach" type="TileMapLayer" parent="."]
+position = Vector2(0, 222)
+tile_set = ExtResource("Hall")
+tile_map_data = PackedByteArray("AAAQAAAAAAADAAMAAAA=")
+collision_enabled = false
+
+[node name="PlatformStairFlight" type="Sprite2D" parent="."]
+position = Vector2(465, 93)
+texture = ExtResource("Fixtures")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 140, 132)
+
+[node name="StreetReturnPassage" type="Sprite2D" parent="."]
+position = Vector2(13, 109)
+texture = ExtResource("Fixtures")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 212, 65, 112)
+
+[node name="ExitOne" type="Label" parent="."]
+offset_left = 17.0
+offset_top = 105.0
+offset_right = 71.0
+offset_bottom = 124.0
 mouse_filter = 2
-stretch = true
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.94, 0.94, 0.83, 1)
+text = "出口  1"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="Render" type="SubViewport" parent="Frame"]
-own_world_3d = true
-gui_disable_input = true
-size = Vector2i(640, 217)
-render_target_update_mode = 2
-transparent_bg = true
+[node name="WestStonePier" type="Sprite2D" parent="."]
+position = Vector2(67, 53)
+texture = ExtResource("Fixtures")
+centered = false
+region_enabled = true
+region_rect = Rect2(144, 0, 34, 144)
 
-[node name="Set" type="Node3D" parent="Frame/Render"]
+[node name="EastStonePier" type="Sprite2D" parent="."]
+position = Vector2(610, 55)
+texture = ExtResource("Fixtures")
+centered = false
+region_enabled = true
+region_rect = Rect2(144, 0, 34, 144)
 
-[node name="Camera" type="Camera3D" parent="Frame/Render/Set"]
-position = Vector3(0, 5.26, 19.5)
-rotation_degrees = Vector3(-6, 0, 0)
-projection = 1
-size = 7.7
-far = 240.0
-current = true
+[node name="ServiceWindow" type="Sprite2D" parent="."]
+position = Vector2(102, 112)
+texture = ExtResource("Fixtures")
+centered = false
+region_enabled = true
+region_rect = Rect2(224, 0, 100, 80)
 
-[node name="StationBacking" type="MeshInstance3D" parent="Frame/Render/Set"]
-position = Vector3(0, 3.18, -5.25)
-cast_shadow = 0
-mesh = SubResource("Box_0")
-material_override = SubResource("Color_899b9d")
+[node name="ConcourseRiverPrint" type="Sprite2D" parent="."]
+position = Vector2(263, 97)
+texture = ExtResource("Fixtures")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 144, 150, 61)
 
-[node name="CeilingShell" type="MeshInstance3D" parent="Frame/Render/Set"]
-position = Vector3(0, 7.5, 1.35)
-cast_shadow = 0
-mesh = SubResource("Box_1")
-material_override = SubResource("Color_687d82")
+[node name="MidStonePier" type="Sprite2D" parent="."]
+position = Vector2(215, 54)
+texture = ExtResource("Fixtures")
+centered = false
+region_enabled = true
+region_rect = Rect2(144, 0, 34, 144)
 
-[node name="FlushLight0" type="MeshInstance3D" parent="Frame/Render/Set"]
-position = Vector3(-10, 6.6, 3.62)
-cast_shadow = 0
-mesh = SubResource("Box_2")
-material_override = SubResource("Color_d7d6bd")
+[node name="FireSafetyCupboard" type="Sprite2D" parent="."]
+position = Vector2(427, 139)
+texture = ExtResource("Fixtures")
+centered = false
+region_enabled = true
+region_rect = Rect2(70, 212, 28, 41)
 
-[node name="Pillar0" type="MeshInstance3D" parent="Frame/Render/Set"]
-position = Vector3(-10, 3.5, 2.08)
-cast_shadow = 0
-mesh = SubResource("Box_3")
-material_override = SubResource("Color_bdaf91")
+[node name="FareReader0" type="Sprite2D" parent="."]
+position = Vector2(158, 165)
+texture = ExtResource("Fixtures")
+centered = false
+region_enabled = true
+region_rect = Rect2(184, 0, 34, 48)
 
-[node name="PillarPlinth0" type="MeshInstance3D" parent="Frame/Render/Set"]
-position = Vector3(-10, 0.55, 2.24)
-cast_shadow = 0
-mesh = SubResource("Box_4")
-material_override = SubResource("Color_7b8985")
+[node name="FareReader1" type="Sprite2D" parent="."]
+position = Vector2(192, 165)
+texture = ExtResource("Fixtures")
+centered = false
+region_enabled = true
+region_rect = Rect2(184, 0, 34, 48)
 
-[node name="FlushLight1" type="MeshInstance3D" parent="Frame/Render/Set"]
-position = Vector3(-6, 6.6, 3.62)
-cast_shadow = 0
-mesh = SubResource("Box_2")
-material_override = SubResource("Color_d7d6bd")
+[node name="LizibaIdentityBoard" type="Sprite2D" parent="."]
+position = Vector2(86, 54)
+texture = ExtResource("Fixtures")
+centered = false
+region_enabled = true
+region_rect = Rect2(152, 144, 134, 33)
 
-[node name="Pillar1" type="MeshInstance3D" parent="Frame/Render/Set"]
-position = Vector3(-6, 3.5, 2.08)
-cast_shadow = 0
-mesh = SubResource("Box_3")
-material_override = SubResource("Color_bdaf91")
+[node name="Line2" type="Label" parent="."]
+offset_left = 88.0
+offset_top = 61.0
+offset_right = 110.0
+offset_bottom = 84.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.94, 0.94, 0.83, 1)
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="PillarPlinth1" type="MeshInstance3D" parent="Frame/Render/Set"]
-position = Vector3(-6, 0.55, 2.24)
-cast_shadow = 0
-mesh = SubResource("Box_4")
-material_override = SubResource("Color_7b8985")
+[node name="Liziba" type="Label" parent="."]
+offset_left = 112.0
+offset_top = 59.0
+offset_right = 216.0
+offset_bottom = 84.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.94, 0.94, 0.83, 1)
+text = "李子坝  Liziba"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="FlushLight2" type="MeshInstance3D" parent="Frame/Render/Set"]
-position = Vector3(-2, 6.6, 3.62)
-cast_shadow = 0
-mesh = SubResource("Box_2")
-material_override = SubResource("Color_d7d6bd")
+[node name="PlatformDestinationBoard" type="Sprite2D" parent="."]
+position = Vector2(466, 55)
+texture = ExtResource("Fixtures")
+centered = false
+region_enabled = true
+region_rect = Rect2(152, 144, 134, 33)
 
-[node name="Pillar2" type="MeshInstance3D" parent="Frame/Render/Set"]
-position = Vector3(-2, 3.5, 2.08)
-cast_shadow = 0
-mesh = SubResource("Box_3")
-material_override = SubResource("Color_bdaf91")
+[node name="Line2Platform" type="Label" parent="."]
+offset_left = 468.0
+offset_top = 62.0
+offset_right = 490.0
+offset_bottom = 85.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.94, 0.94, 0.83, 1)
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="PillarPlinth2" type="MeshInstance3D" parent="Frame/Render/Set"]
-position = Vector3(-2, 0.55, 2.24)
-cast_shadow = 0
-mesh = SubResource("Box_4")
-material_override = SubResource("Color_7b8985")
-
-[node name="FlushLight3" type="MeshInstance3D" parent="Frame/Render/Set"]
-position = Vector3(2, 6.6, 3.62)
-cast_shadow = 0
-mesh = SubResource("Box_2")
-material_override = SubResource("Color_d7d6bd")
-
-[node name="Pillar3" type="MeshInstance3D" parent="Frame/Render/Set"]
-position = Vector3(2, 3.5, 2.08)
-cast_shadow = 0
-mesh = SubResource("Box_3")
-material_override = SubResource("Color_bdaf91")
-
-[node name="PillarPlinth3" type="MeshInstance3D" parent="Frame/Render/Set"]
-position = Vector3(2, 0.55, 2.24)
-cast_shadow = 0
-mesh = SubResource("Box_4")
-material_override = SubResource("Color_7b8985")
-
-[node name="FlushLight4" type="MeshInstance3D" parent="Frame/Render/Set"]
-position = Vector3(6, 6.6, 3.62)
-cast_shadow = 0
-mesh = SubResource("Box_2")
-material_override = SubResource("Color_d7d6bd")
-
-[node name="Pillar4" type="MeshInstance3D" parent="Frame/Render/Set"]
-position = Vector3(6, 3.5, 2.08)
-cast_shadow = 0
-mesh = SubResource("Box_3")
-material_override = SubResource("Color_bdaf91")
-
-[node name="PillarPlinth4" type="MeshInstance3D" parent="Frame/Render/Set"]
-position = Vector3(6, 0.55, 2.24)
-cast_shadow = 0
-mesh = SubResource("Box_4")
-material_override = SubResource("Color_7b8985")
-
-[node name="FlushLight5" type="MeshInstance3D" parent="Frame/Render/Set"]
-position = Vector3(10, 6.6, 3.62)
-cast_shadow = 0
-mesh = SubResource("Box_2")
-material_override = SubResource("Color_d7d6bd")
-
-[node name="Pillar5" type="MeshInstance3D" parent="Frame/Render/Set"]
-position = Vector3(10, 3.5, 2.08)
-cast_shadow = 0
-mesh = SubResource("Box_3")
-material_override = SubResource("Color_bdaf91")
-
-[node name="PillarPlinth5" type="MeshInstance3D" parent="Frame/Render/Set"]
-position = Vector3(10, 0.55, 2.24)
-cast_shadow = 0
-mesh = SubResource("Box_4")
-material_override = SubResource("Color_7b8985")
-
-[node name="StationStageFloor" type="MeshInstance3D" parent="Frame/Render/Set"]
-position = Vector3(0, -0.58, 0)
-cast_shadow = 0
-mesh = SubResource("Box_5")
-material_override = SubResource("Color_948d7a")
-
-[node name="IdentityRibbon" type="MeshInstance3D" parent="Frame/Render/Set"]
-position = Vector3(0, 5.44, 2.11)
-cast_shadow = 0
-mesh = SubResource("Box_6")
-material_override = SubResource("Color_719766")
-
-[node name="TicketWallInset" type="MeshInstance3D" parent="Frame/Render/Set"]
-position = Vector3(-4.3, 3.4, -2.41)
-cast_shadow = 0
-mesh = SubResource("Box_7")
-material_override = SubResource("Color_5f767e")
-
-[node name="RoutePanel" type="MeshInstance3D" parent="Frame/Render/Set"]
-position = Vector3(-4.5, 4.45, -2.03)
-cast_shadow = 0
-mesh = SubResource("Box_8")
-material_override = SubResource("Color_97aaa8")
-
-[node name="PanelLine0" type="MeshInstance3D" parent="Frame/Render/Set"]
-position = Vector3(-4.4, 4.09, -1.96)
-cast_shadow = 0
-mesh = SubResource("Box_9")
-material_override = SubResource("Color_75936a")
-
-[node name="PanelLine1" type="MeshInstance3D" parent="Frame/Render/Set"]
-position = Vector3(-4.4, 4.3, -1.96)
-cast_shadow = 0
-mesh = SubResource("Box_10")
-material_override = SubResource("Color_6f8184")
-
-[node name="PanelLine2" type="MeshInstance3D" parent="Frame/Render/Set"]
-position = Vector3(-4.4, 4.51, -1.96)
-cast_shadow = 0
-mesh = SubResource("Box_11")
-material_override = SubResource("Color_778a85")
-
-[node name="PanelLine3" type="MeshInstance3D" parent="Frame/Render/Set"]
-position = Vector3(-4.4, 4.72, -1.96)
-cast_shadow = 0
-mesh = SubResource("Box_12")
-material_override = SubResource("Color_657c76")
-
-[node name="MachineCase0" type="MeshInstance3D" parent="Frame/Render/Set"]
-position = Vector3(-5.8, 1.31, -0.3)
-cast_shadow = 0
-mesh = SubResource("Box_13")
-material_override = SubResource("Color_7c8e93")
-
-[node name="MachineScreen0" type="MeshInstance3D" parent="Frame/Render/Set"]
-position = Vector3(-5.8, 1.84, 0.14)
-cast_shadow = 0
-mesh = SubResource("Box_14")
-material_override = SubResource("Color_557581")
-
-[node name="MachineScreenInset0" type="MeshInstance3D" parent="Frame/Render/Set"]
-position = Vector3(-5.8, 1.84, 0.22)
-cast_shadow = 0
-mesh = SubResource("Box_15")
-material_override = SubResource("Color_9bb6b3")
-
-[node name="MachineSlot0" type="MeshInstance3D" parent="Frame/Render/Set"]
-position = Vector3(-5.8, 0.96, 0.16)
-cast_shadow = 0
-mesh = SubResource("Box_16")
-material_override = SubResource("Color_536971")
-
-[node name="MachineCase1" type="MeshInstance3D" parent="Frame/Render/Set"]
-position = Vector3(-4.12, 1.31, -0.3)
-cast_shadow = 0
-mesh = SubResource("Box_13")
-material_override = SubResource("Color_7c8e93")
-
-[node name="MachineScreen1" type="MeshInstance3D" parent="Frame/Render/Set"]
-position = Vector3(-4.12, 1.84, 0.14)
-cast_shadow = 0
-mesh = SubResource("Box_14")
-material_override = SubResource("Color_557581")
-
-[node name="MachineScreenInset1" type="MeshInstance3D" parent="Frame/Render/Set"]
-position = Vector3(-4.12, 1.84, 0.22)
-cast_shadow = 0
-mesh = SubResource("Box_15")
-material_override = SubResource("Color_9bb6b3")
-
-[node name="MachineSlot1" type="MeshInstance3D" parent="Frame/Render/Set"]
-position = Vector3(-4.12, 0.96, 0.16)
-cast_shadow = 0
-mesh = SubResource("Box_16")
-material_override = SubResource("Color_536971")
-
-[node name="FarePlinth0" type="MeshInstance3D" parent="Frame/Render/Set"]
-position = Vector3(-0.65, 0.56, 0.69)
-cast_shadow = 0
-mesh = SubResource("Box_17")
-material_override = SubResource("Color_95a5a2")
-
-[node name="FareScanner0" type="MeshInstance3D" parent="Frame/Render/Set"]
-position = Vector3(-0.65, 0.99, 1.22)
-cast_shadow = 0
-mesh = SubResource("Box_18")
-material_override = SubResource("Color_749c74")
-
-[node name="FarePlinth1" type="MeshInstance3D" parent="Frame/Render/Set"]
-position = Vector3(1.18, 0.56, 0.69)
-cast_shadow = 0
-mesh = SubResource("Box_17")
-material_override = SubResource("Color_95a5a2")
-
-[node name="FareScanner1" type="MeshInstance3D" parent="Frame/Render/Set"]
-position = Vector3(1.18, 0.99, 1.22)
-cast_shadow = 0
-mesh = SubResource("Box_18")
-material_override = SubResource("Color_749c74")
-
-[node name="PassageRecess" type="MeshInstance3D" parent="Frame/Render/Set"]
-position = Vector3(6.68, 2.76, -4.08)
-cast_shadow = 0
-mesh = SubResource("Box_19")
-material_override = SubResource("Color_4b656c")
-
-[node name="PassageDoorLeft" type="MeshInstance3D" parent="Frame/Render/Set"]
-position = Vector3(4.22, 2.8, 1.18)
-cast_shadow = 0
-mesh = SubResource("Box_20")
-material_override = SubResource("Color_a2a99c")
-
-[node name="PassageDoorRight" type="MeshInstance3D" parent="Frame/Render/Set"]
-position = Vector3(9.13, 2.8, 1.18)
-cast_shadow = 0
-mesh = SubResource("Box_20")
-material_override = SubResource("Color_a2a99c")
+[node name="Jiaochangkou" type="Label" parent="."]
+offset_left = 492.0
+offset_top = 59.0
+offset_right = 594.0
+offset_bottom = 84.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.94, 0.94, 0.83, 1)
+text = "较场口方向"
+horizontal_alignment = 1
+vertical_alignment = 1
