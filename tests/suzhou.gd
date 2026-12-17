@@ -13,7 +13,7 @@ func _run() -> void:
 	g.book.look = [3,1,7,3,2,1,1]
 	g._choose(3)
 	g.stop = g.book.route.stops.size()
-	for word in "我 你 在 叫 是 这 他 她 的 吗 哪儿 火车 站 包 看 见 朋友 鱼 船 桥 正在 去 茶 一 二 三 四 五 六 七 八 九 苏州 条 面 面条 要 吃 碗 谢谢 入口".split(" "):
+	for word in "我 你 在 叫 是 这 他 她 的 吗 哪儿 火车 站 包 行李 看 见 朋友 鱼 船 桥 正在 去 茶 一 二 三 四 五 六 七 八 九 苏州 条 面 面条 要 吃 碗 谢谢 入口".split(" "):
 		assert(g.book.words.has(word),word)
 		g.book.learn(word)
 	# A weak known word wins over a strong alternative. Never choose an unseen one.

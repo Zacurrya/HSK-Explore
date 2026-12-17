@@ -11,14 +11,14 @@ const BY_ROOM := {
 	"day_pearl_deck":"shanghai","day_ferry_cabin":"shanghai","day_huangpu_ferry":"shanghai",
 	"day_transfer":"shanghai","day_rail":"shanghai","day_rail_platform":"shanghai",
 	"day_suzhou_station":"suzhou","day_station_rank":"suzhou","day_canal":"suzhou",
-	"day_pingjiang":"suzhou","day_suzhou_market":"suzhou","day_suzhou_garden":"suzhou",
+	"day_suzhou_wumen":"suzhou","day_pingjiang":"suzhou","day_suzhou_market":"suzhou","day_suzhou_garden":"suzhou",
 	"day_suzhou_pond":"suzhou","day_suzhou_waiting_room":"suzhou","day_suzhou_information":"suzhou",
 }
 const ACOUSTICS := {
 	"day_street":"city","day_bund":"waterfront","day_cycle":"waterfront",
 	"day_garden":"lake","day_yuyuan_bazaar":"market","day_lujiazui":"city",
 	"day_ferry_cabin":"waterfront","day_huangpu_ferry":"waterfront",
-	"day_station_rank":"city","day_canal":"canal","day_pingjiang":"canal",
+	"day_station_rank":"city","day_canal":"canal","day_suzhou_wumen":"canal","day_pingjiang":"canal",
 	"day_suzhou_market":"market","day_suzhou_garden":"lake","day_suzhou_pond":"lake",
 	"road_hangzhou":"lake","road_huangshan":"mountain","road_jingdezhen":"mountain","road_wuhan":"city",
 	"hangzhou_guesthouse_lane":"lake","west_lake_walk":"lake","longjing_tea_village":"lake",

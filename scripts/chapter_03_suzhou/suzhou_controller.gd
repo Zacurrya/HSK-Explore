@@ -1,6 +1,7 @@
 extends RefCounted
 const Lessons := preload("res://scripts/ui/lesson_cards.gd")
 const SAVE := "visited_suzhou"
+const WUMEN := "wumen_bridge"
 var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/chapter_03_suzhou/suzhou.json"))
 var quiz := preload("res://scripts/chapter_03_suzhou/suzhou_recall.gd").new()
 var game
@@ -44,11 +45,11 @@ func begin() -> void:
 		game._panel(Rect2(135,213,370,117))
 		game._label("PINGJIANG ROAD  •  MEMORIES",Rect2(149,224,342,21),13,game.MINT)
 		game._button("Keep exploring",Rect2(149,256,154,28),game.chapter.hud,true)
-		game._button("Replay escape",Rect2(326,256,164,28),_bridge.bind(true))
+		game._button("Replay escape",Rect2(326,256,164,28),_bridge)
 		game._button("Journey passport",Rect2(149,291,154,27),passport)
 		game._button("Ride again",Rect2(326,291,164,27),_board)
 	elif visited("boat"):
-		_bridge()
+		_moat_landing()
 	else:
 		run("dock",_board)
 
@@ -67,9 +68,27 @@ func land() -> void:
 	if visited("complete"):
 		finish()
 	else:
-		_bridge()
+		_moat_landing()
 
-func _bridge(replay := false) -> void:
+func _moat_landing() -> void:
+	game._clear()
+	await game.fade.cross(func():
+		if is_instance_valid(view):
+			view.queue_free()
+			view = null
+		game.art.show()
+		game.ui.z_index = 0
+		game.chapter.enter(WUMEN)
+	,.38)
+
+func at_wumen_crest() -> void:
+	# Retain the editable live bridge during recall; only the reveal itself
+	# changes to the existing painted close-up and escape.
+	game._clear()
+	game.current.source = "J-stone-bridge"
+	run("landing",quiz.bridge.bind(quiz.select(data.rounds),0,_bridge))
+
+func _bridge() -> void:
 	game._clear()
 	await game.fade.cross(func():
 		if is_instance_valid(view):
@@ -80,11 +99,11 @@ func _bridge(replay := false) -> void:
 		view = preload("res://scenes/chapter_03_suzhou/bridge_escape_cinematic.tscn").instantiate()
 		game.add_child(view)
 		view.start(self)
+		# The first visible frame after the fade is the painted close-up,
+		# not a flash of the old Pingjiang wide shot.
+		view.shot = 4
 	,.45)
-	if replay:
-		view.reveal()
-	else:
-		run("landing",quiz.bridge.bind(quiz.select(data.rounds),0,view.reveal))
+	view.reveal()
 
 func finish() -> void:
 	game._clear()
@@ -97,7 +116,9 @@ func finish() -> void:
 	game.art.show()
 	game.ui.z_index = 0
 	view.queue_free()
+	view = null
 	if first:
+		game.chapter.enter("together",true)
 		run("transfer",passport)
 	else:
 		game.chapter.hud()

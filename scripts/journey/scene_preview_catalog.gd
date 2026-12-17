@@ -33,6 +33,7 @@ const GROUPS := [
 		["Noodle alley","chapter","suzhou_noodle_alley"],
 		["Humble Administrator’s Garden","chapter","suzhou_garden"],
 		["Lotus pond","chapter","suzhou_pond"],
+		["Wumen Bridge","chapter","wumen_bridge"],
 	]],
 	["4 · Hangzhou", [
 		["Guesthouse lane","chapter","hangzhou_guesthouse_lane"],

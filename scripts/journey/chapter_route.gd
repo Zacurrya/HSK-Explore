@@ -333,6 +333,9 @@ func interact() -> void:
 	if stage in ["suzhou_station","south_end"]:
 		advance()
 		return
+	if stage==suzhou.WUMEN:
+		suzhou.at_wumen_crest()
+		return
 	if stage=="station_rank":
 		arrival.travel(game,false)
 		return
