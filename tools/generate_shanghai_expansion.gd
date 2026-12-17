@@ -41,6 +41,11 @@ func _generate(recipe: Dictionary) -> void:
 		var at := Vector2(item.x,item.y)
 		var environment := root.get_node("Environment")
 		match item.kind:
+			"packed":
+				var packed_part := load(item.path) as PackedScene
+				var child := packed_part.instantiate() as Node2D
+				child.position = at
+				attach(environment,child,item.name,root)
 			"rect","texture":
 				var view: Control
 				if item.kind=="rect":
