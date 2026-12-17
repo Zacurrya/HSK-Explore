@@ -19,9 +19,9 @@ func _ready() -> void:
 	arriving = quay_only
 	super()
 
-func start_rail(first_room := "cq_liziba_viewpoint") -> void:
+func start_rail(first_room := "cq_liziba_viewpoint", entry := "StreetEntry", returning := false) -> void:
 	if not quay_only:
-		super(first_room)
+		super(first_room,entry,returning)
 		return
 	enter(DISTRICT,"from_line_one")
 	# A quick return to the picker must not leave an Ogg loop on a retired node.

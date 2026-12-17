@@ -4,6 +4,8 @@
 
 ## Playable route
 
+For the actual campaign chain across Chapters 1–9, mode of travel, and isolated previews, use the [campaign route map](CAMPAIGN_ROUTE_MAP.md).
+
 | Chapter | Journey | Language in context |
 | --- | --- | --- |
 | 1 · Arrival | Pudong gate → moving walkway → water and optional gallery → arrivals guide → document hall → immigration → mezzanine → baggage services → information → reclaim → customs → Maglev → Shanghai hotel | Refill a bottle, prepare a passport, locate bags, count them with 个, ask about a ticket with 张 and recognise a fare in 块 |
@@ -50,7 +52,7 @@ The [curriculum specification](HSK1_CHAPTERS_04_07.md) and [300-word ledger](../
 | 6 · The Porcelain Letter | Jingdezhen: workshop, showroom, lunch shop, kiln | Wen identifies her teacher and Tao in a photograph |
 | 7 · The Yellow Crane | Wuhan, Hubei: Optics Valley → Dream Plaza → Yellow Crane Tower ascent | Elderly teacher in white and gold; final HSK 1 boss and a scored journey review |
 
-Tao’s message admits that he took the passport. The stamp book is not identification. After the report and consulate call the player borrows an electric moped and chooses Hangzhou. The HSK 1 review ends at Yellow Crane Tower; the eventual meeting with Tao is at the Forbidden City in Beijing. Zhangjiajie and Chongqing are [separate playable drafts](STORY_CONTINUITY.md#preview-and-future-writing).
+Tao’s message admits that he took the passport. The stamp book is not identification. After the report and consulate call the player borrows an electric moped and chooses Hangzhou. Yellow Crane Tower is the scored Wuhan checkpoint. Zhangjiajie and Chongqing are then reachable in the [campaign route](CAMPAIGN_ROUTE_MAP.md#linked-campaign), and retain separate save-isolated previews. The eventual meeting with Tao at the Forbidden City in Beijing is not a playable destination yet.
 
 ## Regression checks
 

@@ -93,7 +93,7 @@ func _ready() -> void:
 			frame()
 			refresh()
 	elif RailRooms.has(room):
-		start_rail(room)
+		start_rail(room,String(state.get("rail_spawn","StreetEntry")))
 		if state.has("feet") and rail.walk_bounds.has_point(state.feet):
 			rail.feet=state.feet
 			rail._update_player()
@@ -132,7 +132,7 @@ func _bed_volume(db:float) -> void:
 	volume = create_tween()
 	volume.tween_property(ambience,"volume_db",db,.20)
 
-func start_rail(first_room := "cq_liziba_viewpoint") -> void:
+func start_rail(first_room := "cq_liziba_viewpoint", entry := "StreetEntry", returning := false) -> void:
 	# Let the transition settle before fading up city sound. A quick return
 	# to the picker must not start a fresh looping stream as the node exits.
 	if is_instance_valid(ambience):
@@ -153,6 +153,8 @@ func start_rail(first_room := "cq_liziba_viewpoint") -> void:
 	rail = Rail.instantiate()
 	rail.force_touch = touch
 	rail.entry_room = first_room
+	rail.entry_spawn = entry
+	rail.return_journey = returning
 	if campaign:
 		rail.room_changed.connect(func(_id):_save_city())
 		rail.return_caption=Onward.copy.return8
@@ -224,6 +226,7 @@ func _save_city(with_feet := false) -> void:
 	var state := {"room":art.room,"spawn":spawn_key,"view":saw_view,"inn":inn.stage,"journey":journey_stage,"road":road_destination,"bay":bike.bay,"park_face":bike.parked_face}
 	if mode=="rail" and is_instance_valid(rail):
 		state.room=rail.room_id
+		state.rail_spawn=rail.entered_from
 		if with_feet:state.feet=rail.feet
 	elif with_feet and mode=="street" and not bike.mounted:state.feet=art.feet
 	if not String(state.room).is_empty():Onward.remember(book,9,state)
@@ -552,7 +555,10 @@ func use(key: String) -> void:
 	if scopes[art.room].exits.has(key):
 		var exit: Array = scopes[art.room].exits[key]
 		if exit[0]=="rail":
-			travel("LINE 2   /   BACK TO LIZIBA",start_rail)
+			# Save the actual departure until the window ride finishes. Closing the
+			# game in transit should not record a platform we have not reached.
+			_save_city(true)
+			travel("LINE 2   /   JIAOCHANGKOU TO LIZIBA",start_rail.bind("cq_liziba_platform","StreetEntry",true))
 		elif key=="to_linjiangmen" or (key=="to_jiaochangkou" and bike.is_road(self)):
 			travel(exit[3],enter.bind(exit[0],exit[1]))
 		elif key=="to_upper":

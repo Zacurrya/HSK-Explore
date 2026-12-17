@@ -395,6 +395,17 @@ func run() -> void:
 	use("to_jiaochangkou")
 	await room("cq_jiaochangkou_upper")
 	use("to_liziba")
+	for i in 250:
+		await process_frame
+		if game.mode=="rail" and game.rail.ride_time>=0:break
+	assert(game.mode=="rail" and game.rail.ride_time>=0 and game.rail.film.reversed)
+	game.rail.interact_button.pressed.emit()
+	await room("cq_liziba_platform")
+	assert(game.rail.feet==game.rail.space.get_node("SpawnPoints/FromJiaochangkou").position)
+	rail_tap("Concourse")
+	await room("cq_liziba_concourse")
+	assert(game.rail.feet==game.rail.space.get_node("SpawnPoints/FromPlatform").position)
+	rail_tap("Viewpoint")
 	await room("cq_liziba_viewpoint")
 	assert(game.book.records==ledger)
 	assert(FileAccess.get_file_as_bytes(SAVE)==immutable)

@@ -17,6 +17,10 @@ const Establishing := preload("res://scenes/chapter_09_chongqing/liziba_establis
 const RailFilm := preload("res://scripts/chapter_09_chongqing/liziba_ride.gd")
 const DURATION := 5.5
 const SPEED := 138.0
+const PLATFORM := "cq_liziba_platform"
+const CONCOURSE := "cq_liziba_concourse"
+const TRAIN_STOP_TIME := 1.05
+const TRAIN_STOP_X := -13.935
 
 @export var entry_room := "cq_liziba_viewpoint"
 @export var avatar_style := 1
@@ -52,6 +56,9 @@ var can_return := false
 var exit_delivered := false
 var connector := ""
 var cue_flash := 0.0
+var entry_spawn := "StreetEntry"
+var entered_from := "StreetEntry"
+var return_journey := false
 
 func _ready() -> void:
 	player.texture = Traveller.sheet(avatar_style,[],Traveller.TOPS,Traveller.TROUSERS,Traveller.SHOES,true)
@@ -59,7 +66,10 @@ func _ready() -> void:
 	if force_touch or OS.has_feature("mobile") or DisplayServer.is_touchscreen_available():
 		touch = Stick.instantiate()
 		$UI.add_child(touch)
-	open_room(entry_room)
+	if return_journey:
+		_start_ride(true)
+	else:
+		open_room(entry_room,entry_spawn)
 
 func open_room(id: String, enter := "StreetEntry") -> void:
 	if is_instance_valid(establishing):
@@ -77,6 +87,7 @@ func open_room(id: String, enter := "StreetEntry") -> void:
 	bay.show()
 	$Traveller.show()
 	room_id = id
+	entered_from = enter
 	can_return = id=="cq_liziba_viewpoint" and enter!="StreetEntry"
 	walk_bounds = space.get_meta("bounds")
 	var marker := space.get_node_or_null("SpawnPoints/"+enter) as Marker2D
@@ -84,17 +95,18 @@ func open_room(id: String, enter := "StreetEntry") -> void:
 		marker = space.get_node("SpawnPoints/StreetEntry") as Marker2D
 	feet = marker.position
 	destination = Vector2.ZERO
-	face = 3
+	face = 3 if _return_direction().is_empty() else 1
 	walking_distance = 0.0
 	player.scale = Vector2(.625,.625)
 	train = space.get_node_or_null("Environment/NativeSet/Frame/Render/Set/Train")
 	railway_time = 5.2 if id=="cq_liziba_viewpoint" else 0.0
+	if id==PLATFORM and enter=="FromJiaochangkou":railway_time=TRAIN_STOP_TIME
 	if train!=null:
-		train.position.x = -72.0+railway_time*4.75 if id=="cq_liziba_viewpoint" else 20.0
+		train.position.x = -72.0+railway_time*4.75 if id=="cq_liziba_viewpoint" else (TRAIN_STOP_X if railway_time==TRAIN_STOP_TIME else 20.0)
 	ride_time = -1.0
 	nearest = null
 	title.text = space.get_meta("title")
-	cue.text = space.get_meta("hint")
+	cue.text = _room_hint()
 	if is_instance_valid(touch):
 		touch.show()
 	_update_player()
@@ -123,8 +135,8 @@ func _physics_process(dt: float) -> void:
 			# No teleport with any car in view: restart fully to the left.
 			train.position.x = -72.0+fposmod(railway_time,29.9)*4.75
 		elif room_id=="cq_liziba_platform":
-			var parked := railway_time>=1.05
-			train.position.x = lerpf(20.0,-13.935,smoothstep(0.0,1.05,railway_time))
+			var parked := railway_time>=TRAIN_STOP_TIME
+			train.position.x = lerpf(20.0,TRAIN_STOP_X,smoothstep(0.0,TRAIN_STOP_TIME,railway_time))
 			train.get_parent().get_node("OpenTrainVestibule").visible = parked
 			train.get_parent().get_node("OpenTrainSill").visible = parked
 	var direction := Input.get_vector("ui_left","ui_right","ui_up","ui_down")
@@ -156,7 +168,18 @@ func _physics_process(dt: float) -> void:
 	if cue_flash>0.0:
 		cue_flash = maxf(0,cue_flash-dt)
 		if cue_flash==0:
-			cue.text = space.get_meta("hint")
+			cue.text = _room_hint()
+
+func _return_direction() -> String:
+	if room_id==PLATFORM and entered_from=="FromJiaochangkou":return "Concourse"
+	if room_id==CONCOURSE and entered_from=="FromPlatform":return "Viewpoint"
+	return ""
+
+func _room_hint() -> String:
+	match _return_direction():
+		"Concourse":return "Liziba. Walk back along the platform to the concourse."
+		"Viewpoint":return "Follow the street exit down to the riverside viewing plaza."
+	return space.get_meta("hint")
 
 func _update_player(walk := false) -> void:
 	var frame := int(walking_distance/13.0)%4 if walk else 0
@@ -174,7 +197,9 @@ func _update_target() -> void:
 	# The viewpoint offers three equal choices; its text names them rather
 	# than silently picking one. The onward route in each other room is clear.
 	var main := {"cq_liziba_stairs":"Landing","cq_liziba_lift":"Doors","cq_liziba_concourse":"Platform","cq_liziba_platform":"Train","cq_liziba_arrival":"UpperStreet"}
-	var aim:Node2D=space.get_node_or_null("Exits/"+String(main[room_id])) if main.has(room_id) else null
+	var way := _return_direction()
+	var hint_exit := way if not way.is_empty() else String(main.get(room_id,""))
+	var aim := space.get_node_or_null("Exits/"+hint_exit) as Node2D if not hint_exit.is_empty() else null
 	if aim!=null:heading.point(aim.position-feet,aim!=nearest and not exit_delivered)
 	else:heading.point(Vector2.ZERO,false)
 	cue.offset_left=32 if heading.visible else 12
@@ -248,7 +273,7 @@ func interact() -> void:
 		_start_establishing()
 		return
 	if to=="ride":
-		if railway_time<1.05:
+		if railway_time<TRAIN_STOP_TIME:
 			cue.text = "Wait until the train is stopped."
 			cue_flash = 1.4
 		else:
@@ -271,8 +296,10 @@ func interact() -> void:
 	if to=="cq_liziba_concourse" and room_id in ["cq_liziba_stairs","cq_liziba_lift"]:
 		spawn = "FromLift" if room_id=="cq_liziba_lift" else "FromStairs"
 		_follow_landing(to,spawn)
-	elif to=="cq_liziba_platform" and room_id=="cq_liziba_concourse":
+	elif to==PLATFORM and room_id==CONCOURSE:
 		_follow_landing(to,spawn)
+	elif to==CONCOURSE and room_id==PLATFORM:
+		_change_room(to,"FromPlatform")
 	else:
 		_change_room(to,spawn)
 
@@ -332,20 +359,22 @@ func _end_establishing() -> void:
 		touch.visible = had_touch_before_shot
 	_update_target()
 
-func _start_ride() -> void:
+func _start_ride(returning := false) -> void:
+	return_journey = returning
 	destination = Vector2.ZERO
 	nearest = null
 	bay.hide()
 	$Traveller.hide()
 	film = RailFilm.new()
+	film.reversed = returning
 	add_child(film)
 	move_child(film,$UI.get_index())
 	heading.point(Vector2.ZERO,false)
 	cue.offset_left=12
 	ride_time = 0.0
-	title.text = "LINE 2  •  LIZIBA → JIAOCHANGKOU"
+	title.text = "LINE 2  •  JIAOCHANGKOU → LIZIBA" if returning else "LINE 2  •  LIZIBA → JIAOCHANGKOU"
 	cue.text = "Along the Jialing River"
-	interact_button.text = "Skip ride  [E]"
+	interact_button.text = "Skip ride" if is_instance_valid(touch) else "Skip ride  [E]"
 	interact_button.show()
 	if is_instance_valid(touch):
 		touch.hide()
@@ -353,4 +382,8 @@ func _start_ride() -> void:
 func finish_ride() -> void:
 	if changing or ride_time<0:
 		return
-	_change_room("cq_liziba_arrival","from_liziba")
+	if return_journey:
+		return_journey = false
+		_change_room(PLATFORM,"FromJiaochangkou")
+	else:
+		_change_room("cq_liziba_arrival","from_liziba")
