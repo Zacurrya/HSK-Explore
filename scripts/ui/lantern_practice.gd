@@ -1,9 +1,12 @@
 extends RefCounted
 ## Optional English meaning retrieval. No story grades; missed lanterns get a correction.
+const Flashcard := preload("res://scripts/ui/vocab_flashcard.gd")
 const FONT := preload("res://assets/art/ui/fonts/noto_sc.otf")
 const LANES := [199.0, 320.0, 441.0]
 const START_Y := 113.0
 const END_Y := 214.0
+const TOUCH_START_Y := 82.0
+const TOUCH_END_Y := 128.0
 const SPEEDS := [10.0, 13.0, 17.0, 20.0]
 const ALIASES := {
 	"你好": ["hello", "hi"], "谢谢": ["thank you", "thanks"],
@@ -31,6 +34,7 @@ var elapsed := 0.0
 var timed := false
 var listening := false
 var running := false
+var touch := false
 var field: LineEdit
 var status: Label
 var timer: Timer
@@ -77,33 +81,46 @@ func start(speed: bool, audio := false, retry: Array = []) -> void:
 	if deck.is_empty():
 		_finish()
 		return
-	game._panel(Rect2(119,24,402,312),false)
-	game._label("LANTERN FESTIVAL",Rect2(136,34,200,24),14,game.GOLD)
+	touch = Flashcard.touch_keyboard_enabled()
+	game._panel(Rect2(4,4,632,206) if touch else Rect2(119,24,402,312),false)
+	game._label("LANTERN FESTIVAL",Rect2(70,9,183,24) if touch else Rect2(136,34,200,24),14,game.GOLD)
 	status = Label.new()
-	status.position = Vector2(335,36)
+	status.position = Vector2(445,11) if touch else Vector2(335,36)
 	status.size = Vector2(158,24)
 	status.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	status.add_theme_font_size_override("font_size",12)
 	game.ui.add_child(status)
-	game._label("Type any visible meaning" if timed else "Type the English meaning",Rect2(136,60,368,20),12)
+	game._label("Type any visible meaning" if timed else "Type the English meaning",Rect2(120,31,400,18) if touch else Rect2(136,60,368,20),12)
 	if timed:
 		var line := ColorRect.new()
-		line.position = Vector2(146,252)
+		line.position = Vector2(146,168) if touch else Vector2(146,252)
 		line.size = Vector2(348,2)
 		line.color = Color("#db9d55")
 		line.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		game.ui.add_child(line)
 	field = LineEdit.new()
 	field.placeholder_text = "Type English"
-	field.position = Vector2(166,267)
-	field.size = Vector2(230,33)
+	field.position = Vector2(112,172) if touch else Vector2(166,267)
+	field.size = Vector2(320,32) if touch else Vector2(230,33)
 	field.add_theme_font_size_override("font_size",14)
 	game.ui.add_child(field)
 	field.text_submitted.connect(_submit)
-	game._button("Submit",Rect2(404,267,80,33),_send)
-	game._button("Skip",Rect2(274,306,92,24),_reveal)
-	game._back(Vector2(134,306),_leave)
-	field.grab_focus()
+	if touch:
+		# Never raise the OS keyboard on top of a live round. The same keys
+		# as the recall cards stay below the lanterns, including timed play.
+		Flashcard.configure_touch_field(field)
+		game._panel(Rect2(4,212,632,144),false)
+		var keyboard := Flashcard.make_touch_keyboard(field)
+		game.ui.add_child(keyboard)
+		keyboard.position = Vector2(8,216)
+		keyboard.size.x = 624
+		game._button("Skip",Rect2(441,172,87,32),_reveal)
+		game._back(Vector2(16,11),_leave)
+	else:
+		game._button("Submit",Rect2(404,267,80,33),_send)
+		game._button("Skip",Rect2(274,306,92,24),_reveal)
+		game._back(Vector2(134,306),_leave)
+		field.grab_focus()
 	running = true
 	_spawn()
 	timer = Timer.new()
@@ -166,12 +183,13 @@ func _spawn() -> void:
 		return
 	var word: String = deck.pop_back()
 	var node := Control.new()
-	node.position = Vector2(LANES[lane] if timed else 320.0, START_Y if timed else 156.0)
+	var start_y := TOUCH_START_Y if touch else START_Y
+	node.position = Vector2(LANES[lane] if timed else 320.0, start_y if timed else (110.0 if touch else 156.0))
 	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	game.ui.add_child(node)
 	node.draw.connect(_paint.bind(node))
 	if listening:
-		game._listen(word,Rect2(303,143,34,26),true)
+		game._listen(word,Rect2(303,node.position.y-13,34,26),true)
 	else:
 		var hanzi := Label.new()
 		hanzi.text = word
@@ -209,8 +227,10 @@ func _tick() -> void:
 		for i in range(active.size()-1,-1,-1):
 			var item: Dictionary = active[i]
 			var node: Control = item.node
-			node.position.y += float(item.speed)*delta
-			if node.position.y >= END_Y:
+			# Keep the original time to answer in the shorter touch playfield.
+			var scale_y := (TOUCH_END_Y-TOUCH_START_Y)/(END_Y-START_Y) if touch else 1.0
+			node.position.y += float(item.speed)*delta*scale_y
+			if node.position.y >= (TOUCH_END_Y if touch else END_Y):
 				_remove(i,false)
 		spawn_wait -= delta
 		if spawn_wait <= 0.0 and not deck.is_empty() and active.size()<3:
@@ -259,7 +279,7 @@ func _submit(value: String) -> void:
 			_remove(0,false)
 			_advance_untimed()
 			return
-	if running and is_instance_valid(field):
+	if not touch and running and is_instance_valid(field):
 		field.grab_focus()
 
 func _reveal() -> void:
@@ -309,7 +329,8 @@ func _advance_untimed() -> void:
 	else:
 		_spawn()
 		field.clear()
-		field.grab_focus()
+		if not touch:
+			field.grab_focus()
 	_refresh()
 
 func _stop() -> void:
