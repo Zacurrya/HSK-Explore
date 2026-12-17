@@ -82,21 +82,23 @@ func _draw_stars(meter: Panel) -> void:
 			meter.draw_rect(Rect2(8+i*24,14,18,2),Color("#ff9380"))
 
 func begin() -> void:
-	if game.current.source=="S08":
-		var missing: Array = boss.get("recovery_words",[]).filter(func(word): return not game.book.records.has(word))
-		if not missing.is_empty():
-			game._queue_vocab(missing,0,_practice_first_boss)
-			return
-		_practice_first_boss()
-		return
-	_start_round()
-
-func _practice_first_boss() -> void:
+	# Ordinary routes already rehearsed all five sentences. Repair an old
+	# save one model at a time rather than front-loading a whole word list.
 	var beats: Array = []
-	for question in boss.rounds:
-		if not game.book.sentence_practised(question[1]):
-			beats.append(["line","OFFICER XU",question[1],question[2],question[0]])
-			beats.append(["order",question[0],question[1],question[1].back()])
+	var queued := []
+	for i in boss.rounds.size():
+		var question: Array = boss.rounds[i]
+		var tokens: Array = question[1]
+		var missing: Array = tokens.filter(func(w): return not game.book.records.has(w) and w not in queued)
+		if missing.is_empty() and game.book.sentence_practised(tokens):
+			continue
+		var cue: Array = boss.rehearsal[i]
+		if not missing.is_empty():
+			queued.append_array(missing)
+			beats.append(["words"]+missing)
+		beats.append(["say",boss.name.to_upper(),cue[1]])
+		beats.append(["line",boss.name.to_upper(),tokens,question[2],question[0]])
+		beats.append(["order",question[0],tokens,cue[0],question[3] if question.size()>3 else []])
 	if beats.is_empty():
 		_start_round()
 		return

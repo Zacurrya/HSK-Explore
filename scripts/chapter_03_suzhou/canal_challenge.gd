@@ -72,7 +72,11 @@ func _count(i: int) -> void:
 	if i==3:
 		chapter.land()
 		return
-	var pool := NUMBERS.filter(func(w): return game.book.records.has(w))
+	var pool := NUMBERS.filter(func(w): return game.book.records.has(w) and game.book.words.has(w))
+	if pool.is_empty() or not game.book.records.has("条") or not game.book.records.has("鱼"):
+		# Restore the actual counter lesson rather than inventing a number.
+		chapter.run("count",_count.bind(i))
+		return
 	if pool.size()>1:
 		pool.erase(NUMBERS[fish-1])
 	var word: String = pool.pick_random()

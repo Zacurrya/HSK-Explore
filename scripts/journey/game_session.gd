@@ -912,13 +912,6 @@ func _match_translation(word: String) -> void:
 func _show_matches() -> void:
 	learning_exercises._show_matches()
 
-const RECALL_CLOZES := {
-	"去":["我＿＿豫园。","wǒ _ yù yuán _","I’m going to Yu Garden."],
-	"在":["我＿＿上海。","wǒ _ shàng hǎi _","I’m in Shanghai."],
-	"正在":["我＿＿看鱼。","wǒ _ _ kàn yú _","I’m watching the fish right now."],
-	"水":["我要喝＿＿。","wǒ yào hē _ _","I want to drink water."],
-	"票":["这是我的＿＿。","zhè shì wǒ de _ _","This is my ticket."]
-}
 
 func _cross_exit(change: Callable, seconds := 0.18) -> void:
 	_before_exit(func():

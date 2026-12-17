@@ -21,6 +21,7 @@ func _run() -> void:
 	game.chapter.active=true
 	game.chapter.game=game
 	game.chapter.enter("suzhou_market")
+	assert(game.ui.z_index>game.art.locations.current.get_node("Environment/DiningTable_4").z_index)
 	var followup: Array = game.chapter.data.followup
 	var promised := false
 	var shot_beat: Array = []
@@ -69,6 +70,8 @@ func _run() -> void:
 	_press(game,"Continue")
 	assert(game.book.records.has("热") and count[0]==4)
 	assert(not game.chapter.suzhou.visited("suzhou_market"))
+	game.chapter.enter("together",true)
+	assert(game.ui.z_index==0)
 	game.queue_free()
 	await create_timer(1.4).timeout
 	print("Tao’s two-bowl cutaway and optional cook recall/introduction passed without changing order progress")

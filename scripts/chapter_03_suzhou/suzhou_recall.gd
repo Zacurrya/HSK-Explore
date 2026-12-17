@@ -82,7 +82,7 @@ func select(groups: Array) -> Array:
 		var priority := -INF
 		for item in group:
 			var tokens := Array(item[0].split(" "))
-			if not tokens.all(func(w): return game.book.records.has(w) and game.book.words.has(w) and game.Ruby.SYLLABLES.has(w)):
+			if item[1] not in tokens or not tokens.all(func(w): return game.book.records.has(w) and game.book.words.has(w) and game.Ruby.SYLLABLES.has(w)):
 				continue
 			var record: Dictionary = game.book.records[item[1]]
 			var score := (100 if record.get("lapsed",false) else 0) + (10 if record.due<=Time.get_unix_time_from_system() else 0) - int(record.level) + randf()

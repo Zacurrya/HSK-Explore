@@ -179,7 +179,7 @@ func _finish_order(selection: Array) -> void:
 		var particle: bool = game.book.route.particles.has(game.answer)
 		var place: String = game.art.room if game.art.room=="S09-night-street" and not particle else game.current.source
 		game.book.grade(game.answer,true,place,not game.review_active and not game.book_only,game.learning_prompt_id)
-		if not particle and game.book.records.has(game.answer) and game.book.records[game.answer].erase("missed_sentence"):
+		if game.book.records.has(game.answer) and game.book.records[game.answer].erase("missed_sentence"):
 			game.book.save()
 	# A valid retry confirms and advances, but must leave its first-attempt miss in the review queue.
 	game.vocabulary_review.confirm_sentence(solution.line,solution.reading,game.callback)
@@ -187,12 +187,8 @@ func _finish_order(selection: Array) -> void:
 func _remember_order_miss() -> void:
 	game.words_since_recall.clear()
 	game.book.grade(game.answer,false,game.current.source,not game.review_active and not game.book_only,game.learning_prompt_id)
-	var gap: Array = game.exercise.tiles.duplicate()
-	var index = gap.find(game.answer)
-	if index>=0 and game.book.records.has(game.answer):
-		gap[index] = "＿".repeat(game.answer.length())
-		var blank = game.book.understood(gap)
-		game.book.records[game.answer].missed_sentence = [blank.line,blank.reading.replace("?","_"),game.exercise.meaning]
+	if game.answer in game.exercise.tiles and game.book.records.has(game.answer):
+		game.book.records[game.answer].missed_sentence = [game.exercise.tiles.duplicate(),game.exercise.meaning]
 		game.book.save()
 
 func _reveal_order_correction() -> void:

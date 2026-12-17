@@ -5,6 +5,13 @@
       "rule": "Put hěn before a description, not shì. It can mean ‘very’, but often it simply links the two parts of the sentence."
     }
   },
+  "review_frames": {
+    "去": [["我", "去", "豫园"], "I’m going to Yu Garden."],
+    "在": [["我", "在", "苏州", "等", "你"], "I’m waiting for you in Suzhou."],
+    "正在": [["我", "正在", "看", "鱼"], "I’m watching the fish right now."],
+    "水": [["我", "要", "一", "瓶", "冷", "水"], "I’d like one bottle of cold water."],
+    "票": [["我", "要", "一", "张", "票"], "I’d like one ticket."]
+  },
   "mini_lessons": {
     "people": {
       "requires": [
@@ -301,6 +308,8 @@
       "reading": "wǒ de xíng li",
       "literal": "I · ownership · luggage",
       "meaning": "my luggage",
+      "context_words": ["你", "行李"],
+      "single_prompt": "Which particle links an owner to what they own?",
       "prompt": "Fill the blank with the possession particle in ‘your luggage’.",
       "filled": "你的行李",
       "filled_reading": "nǐ de xíng li",
@@ -315,6 +324,8 @@
       "reading": "zhè shì nǐ de xíng li ma _",
       "literal": "this · is · you · ownership · luggage · yes/no particle?",
       "meaning": "Is this your luggage?",
+      "context_words": ["这", "是", "你", "的", "水"],
+      "single_prompt": "Which particle makes a statement into a yes-or-no question?",
       "prompt": "Fill the blank with the yes/no question particle.",
       "filled": "这是你的水吗？",
       "filled_reading": "zhè shì nǐ de shuǐ ma _",

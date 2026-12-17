@@ -22,10 +22,16 @@ func start(host, done: Callable) -> void:
 	rounds.clear()
 	correct = 0
 	for pool: Array in rules.rounds:
-		for prompt: Array in pool:
-			if game.book.records.has(prompt[0]):
-				rounds.append(prompt)
-				break
+		var eligible := pool.filter(func(p): return game.book.records.has(p[0]) and game.book.words.has(p[0]))
+		if eligible.is_empty():
+			continue
+		var weak: String = game.book.contextual_review(eligible.map(func(p): return p[0]))
+		var chosen := eligible.find_custom(func(p): return p[0]==weak)
+		rounds.append(eligible[maxi(0,chosen)])
+	if rounds.is_empty():
+		# An empty preview or interrupted save is not a 0/0 victory.
+		game._note(SPEAKER,rules.empty,then)
+		return
 	game._note(SPEAKER,rules.welcome,_round.bind(0))
 
 func _round(index: int) -> void:

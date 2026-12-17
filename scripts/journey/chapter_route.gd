@@ -75,6 +75,10 @@ func enter(id: String, restoring := false, from_previous := false) -> void:
 		game.book.file.set_value(PEARL_GATE.FLAG_GROUP,PEARL_GATE.TICKET_FLAG,true)
 	var a = game.art
 	a.room = data.area
+	# The market’s near tables sit above the player at z=1. Keep the entire
+	# lesson UI above them, including cards created by the next callback.
+	if id=="suzhou_market" or previous_stop=="suzhou_market":
+		game.ui.z_index = 2 if id=="suzhou_market" else 0
 	a.day.stage = stage
 	if is_instance_valid(a.locations):
 		a.locations.select(a.room,stage)
@@ -623,7 +627,6 @@ func run(beats: Array, index: int, done: Callable) -> void:
 			var meal := preload("res://scenes/chapter_03_suzhou/noodle_feast.tscn").instantiate()
 			game.ui.add_child(meal)
 			game._button("Continue",Rect2(468,300,112,32),next,true)
-			_noodle_overlay_front()
 		"noodle_cook":
 			game._clear()
 			game._frame(beat[1],beat[2])
@@ -632,15 +635,8 @@ func run(beats: Array, index: int, done: Callable) -> void:
 					game._recall(beat[3],beat[4],next)
 				else:
 					game._queue_vocab([beat[3]],0,next)
-				_noodle_overlay_front())
+			)
 			game._button("Continue",Rect2(382,296,132,32),next,true)
-			_noodle_overlay_front()
-
-func _noodle_overlay_front() -> void:
-	# The dining-room tables have their own foreground layer above the feet.
-	for child in game.ui.get_children():
-		if child is CanvasItem:
-			child.z_index = maxi(child.z_index,24)
 
 # The three short sets explicitly revisit earlier numbers, even on existing saves.
 func digits(beat: Array, i: int, next: Callable) -> void:

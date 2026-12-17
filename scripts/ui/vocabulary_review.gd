@@ -12,13 +12,6 @@ const GOLD := Color("#ffcf76")
 const INK := Color("#17223a")
 const PAPER := Color.WHITE
 const THOUGHT := Color("#ffbd7a")
-const RECALL_CLOZES := {
-	"去":["我＿＿豫园。","wǒ _ yù yuán _","I’m going to Yu Garden."],
-	"在":["我＿＿上海。","wǒ _ shàng hǎi _","I’m in Shanghai."],
-	"正在":["我＿＿看鱼。","wǒ _ _ kàn yú _","I’m watching the fish right now."],
-	"水":["我要喝＿＿。","wǒ yào hē _ _","I want to drink water."],
-	"票":["这是我的＿＿。","zhè shì wǒ de _ _","This is my ticket."]
-}
 
 func _init(host) -> void:
 	game = host
@@ -86,16 +79,29 @@ func _close_book() -> void:
 		game._return_to_place()
 
 func _recall(word: String, prompt: String, done: Callable, question: Array = []) -> void:
+	if not game.book.words.has(word):
+		push_warning("Unknown recall target: "+word)
+		done.call()
+		return
+	if not game.book.records.has(word):
+		# An interrupted lesson or legacy save should see the missing card,
+		# not have an invisible introduction immediately graded as a test.
+		var resume := _recall.bind(word,prompt,done,question)
+		if game.book.route.particles.has(word):
+			resume = game._note.bind("",game.book.route.particles[word].rule,resume)
+		game._queue_vocab([word],0,resume)
+		return
 	game.learning_prompt_id = game.book.begin_prompt()
 	game._clear()
 	game.answer = word
 	game.callback = done
 	if question.is_empty() and game.book.route.particles.has(word):
 		var lesson: Dictionary = game.book.route.particles[word]
-		question = [lesson.blank,lesson.clue]
-		prompt = lesson.prompt
-	if not game.book.records.has(word):
-		game.book.learn(word)
+		if lesson.context_words.all(func(w): return game.book.records.has(w)):
+			question = [lesson.blank,lesson.clue]
+			prompt = lesson.prompt
+		else:
+			prompt = lesson.single_prompt
 	game.recall_question = question
 	game.recall_prompt = prompt
 	var top = 188 if not question.is_empty() else 229
@@ -171,22 +177,18 @@ func _grade(chosen: String, hinted := false) -> void:
 		game.book.grade(game.answer,correct,place,not game.review_active and not game.book_only,game.learning_prompt_id)
 	if correct and not hinted and game.book.records.has(game.answer) and game.book.records[game.answer].erase("missed_sentence"):
 		game.book.save()
-	if game.book.route.particles.has(game.answer):
+	if game.book.route.particles.has(game.answer) and not game.recall_question.is_empty():
 		var lesson: Dictionary = game.book.route.particles[game.answer]
 		game._frame("THAT’S IT" if correct else "REMINDER",lesson.rule)
-		if not game.recall_question.is_empty():
-			var completed: String = String(game.recall_question[0])
-			var blank := completed.find("＿")
-			if blank >= 0:
-				var end := blank
-				while end < completed.length() and completed[end] == "＿":
-					end += 1
-				completed = completed.substr(0,blank)+game.answer+completed.substr(end)
-			game._ruby(completed,Rect2(65,235,510,39),18,11)
-			if game.recall_question[0] == lesson.blank:
-				game._label(lesson.translation,Rect2(65,275,510,20),13,MINT)
-		else:
-			game._ruby(lesson.filled,Rect2(65,235,510,39),18,11,lesson.filled_reading)
+		var completed: String = String(game.recall_question[0])
+		var blank := completed.find("＿")
+		if blank >= 0:
+			var end := blank
+			while end < completed.length() and completed[end] == "＿":
+				end += 1
+			completed = completed.substr(0,blank)+game.answer+completed.substr(end)
+		game._ruby(completed,Rect2(65,235,510,39),18,11)
+		if game.recall_question[0] == lesson.blank:
 			game._label(lesson.translation,Rect2(65,275,510,20),13,MINT)
 		game._button("Continue",Rect2(400,296,166,33),game.callback,true)
 		return
@@ -283,13 +285,29 @@ func _success_bubble(answer: Control, translation: String, under_voice := false)
 func _fill_blank(word: String, sentence: Array, done: Callable) -> void:
 	_recall(word,"Fill in the blank · "+sentence[2],done,[sentence[0],sentence[1]])
 
+# Only restore a gap in a sentence actually attempted. Old saves stored
+# pre-rendered text with no token provenance; keep their lapse, not an unsafe gap.
+func _practised_gap(word: String) -> Array:
+	var entry: Dictionary = game.book.records[word]
+	var frame: Array = entry.get("missed_sentence",game.book.route.review_frames.get(word,[]))
+	if frame.size()!=2 or not frame[0] is Array:
+		return []
+	var tokens: Array = frame[0].duplicate()
+	if word not in tokens or not game.book.sentence_practised(tokens):
+		return []
+	if "?" in game.book.understood(tokens).reading:
+		return []
+	tokens[tokens.find(word)] = "＿".repeat(word.length())
+	var gap: Dictionary = game.book.understood(tokens)
+	return [gap.line,gap.reading.replace("?","_"),frame[1]]
+
 func _exit_practice(words: Array, index: int, next: Callable) -> void:
 	if index==words.size():
 		next.call()
 		return
 	var word: String = words[index]
 	var advance = _exit_practice.bind(words,index+1,next)
-	var sentence: Array = game.book.records[word].get("missed_sentence",RECALL_CLOZES.get(word,[]))
+	var sentence := _practised_gap(word)
 	if not sentence.is_empty():
 		_fill_blank(word,sentence,advance)
 	else:
@@ -300,13 +318,14 @@ func _before_exit(proceed: Callable) -> void:
 		var entry: Dictionary = game.book.records[word]
 		var offered_here: bool = entry.get("last_exit_room","")==game.art.room
 		var waiting: bool = game.book.attempts<entry.get("last_exit_attempt",-5)+2
-		return game.book.words.has(word) and entry.get("lapsed",false) and not (offered_here and waiting)
+		var spaced: bool = game.book.attempts>=entry.get("review_after",0)
+		return game.book.words.has(word) and spaced and entry.get("lapsed",false) and not (offered_here and waiting)
 	)
 	if misses.is_empty() or game.art.room.is_empty():
 		proceed.call()
 		return
 	misses.sort_custom(func(a,b): return game.book.records[a].get("review_after",0)<game.book.records[b].get("review_after",0))
-	var selected = misses.slice(0,3)
+	var selected = misses.slice(0,2)
 	for word in selected:
 		var entry: Dictionary = game.book.records[word]
 		entry.last_exit_room = game.art.room
