@@ -2,6 +2,17 @@
 
 [ext_resource type="PackedScene" path="res://assets/art/vehicles/canal/pingjiang_sampan.glb" id="Sampan"]
 [ext_resource type="Script" path="res://scripts/chapter_03_suzhou/canal_hull_stage.gd" id="Track"]
+[ext_resource type="PackedScene" path="res://assets/art/props/pingjiang_3d/stone_arch.glb" id="Arch"]
+[ext_resource type="PackedScene" path="res://assets/art/props/pingjiang_3d/slab_bridge.glb" id="Slab"]
+[ext_resource type="Texture2D" path="res://assets/art/props/suzhou_old_town.png" id="OarPaint"]
+
+[sub_resource type="StandardMaterial3D" id="WetGranite"]
+shading_mode = 0
+albedo_color = Color(0.388, 0.444, 0.416, 1)
+
+[sub_resource type="BoxMesh" id="Foot"]
+material = SubResource("WetGranite")
+size = Vector3(0.60, 0.86, 4.8)
 
 [node name="CanalHullStage" type="SubViewport"]
 own_world_3d = true
@@ -28,3 +39,107 @@ scale = Vector3(1, 0.97, 1)
 [node name="PassingSampan" parent="Fleet" instance=ExtResource("Sampan")]
 position = Vector3(18.2916667, -5.5644010824057375, 0)
 scale = Vector3(0.75, 0.74, 0.75)
+
+[node name="Passenger" type="Sprite3D" parent="Fleet/PlayerSampan"]
+position = Vector3(0.04, 1.11, -0.20)
+pixel_size = 0.0215
+billboard = 1
+alpha_cut = 1
+texture_filter = 0
+region_enabled = true
+region_rect = Rect2(64, 0, 64, 64)
+
+[node name="Tao" type="Sprite3D" parent="Fleet/PlayerSampan"]
+position = Vector3(1.15, 1.08, -0.20)
+pixel_size = 0.011
+billboard = 1
+alpha_cut = 1
+texture_filter = 0
+region_enabled = true
+region_rect = Rect2(128, 0, 128, 116)
+
+[node name="Guide" type="Sprite3D" parent="Fleet/PlayerSampan"]
+position = Vector3(-2.16, 1.09, -0.13)
+pixel_size = 0.011
+billboard = 1
+alpha_cut = 1
+texture_filter = 0
+region_enabled = true
+region_rect = Rect2(128, 384, 128, 120)
+
+[node name="Oar" type="Sprite3D" parent="Fleet/PlayerSampan"]
+position = Vector3(-2.33, 0.57, 0.48)
+rotation = Vector3(0.1, -0.18, -0.6)
+pixel_size = 0.032
+alpha_cut = 1
+texture_filter = 0
+texture = ExtResource("OarPaint")
+region_enabled = true
+region_rect = Rect2(0, 160, 6, 57)
+
+[node name="Passenger" type="Sprite3D" parent="Fleet/PassingSampan"]
+position = Vector3(1.15, 0.98, -0.12)
+pixel_size = 0.009
+billboard = 1
+alpha_cut = 1
+texture_filter = 0
+region_enabled = true
+region_rect = Rect2(384, 192, 128, 120)
+
+[node name="Guide" type="Sprite3D" parent="Fleet/PassingSampan"]
+position = Vector3(-1.06, 0.98, -0.12)
+pixel_size = 0.009
+billboard = 1
+alpha_cut = 1
+texture_filter = 0
+region_enabled = true
+region_rect = Rect2(384, 384, 128, 120)
+
+[node name="Middle" type="Sprite3D" parent="Fleet/PassingSampan"]
+position = Vector3(0.04, 0.98, -0.13)
+pixel_size = 0.009
+billboard = 1
+alpha_cut = 1
+texture_filter = 0
+region_enabled = true
+region_rect = Rect2(384, 0, 128, 120)
+
+[node name="Bridges" type="Node3D" parent="."]
+
+[node name="WestStoneArch" type="Node3D" parent="Bridges"]
+metadata/chainage = 790.0
+metadata/river_y = 197.0
+
+[node name="Vault" parent="Bridges/WestStoneArch" instance=ExtResource("Arch")]
+position = Vector3(0, 1.22, 0)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1.33, 2.52, 0.68)
+
+[node name="LaneBeamCrossing" type="Node3D" parent="Bridges"]
+metadata/chainage = 1328.0
+metadata/river_y = 197.0
+
+[node name="Span" parent="Bridges/LaneBeamCrossing" instance=ExtResource("Slab")]
+position = Vector3(0, 2.64, 0)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(1.58, 2.04, 0.68)
+
+[node name="SubmergedPier0" type="MeshInstance3D" parent="Bridges/LaneBeamCrossing"]
+position = Vector3(0, 0.42, -7.24)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Foot")
+
+[node name="SubmergedPier1" type="MeshInstance3D" parent="Bridges/LaneBeamCrossing"]
+position = Vector3(0, 0.42, -2.90)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Foot")
+
+[node name="SubmergedPier2" type="MeshInstance3D" parent="Bridges/LaneBeamCrossing"]
+position = Vector3(0, 0.42, 2.90)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Foot")
+
+[node name="SubmergedPier3" type="MeshInstance3D" parent="Bridges/LaneBeamCrossing"]
+position = Vector3(0, 0.42, 7.24)
+rotation_degrees = Vector3(0, 90, 0)
+mesh = SubResource("Foot")

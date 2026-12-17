@@ -1,0 +1,112 @@
+extends SceneTree
+## Follow the real lesson from first turn to bridge landing in a disposable save.
+var game
+var marked := {}
+var attempted_wrong := false
+var fish_turns := 0
+var directions := 0
+var phone := false
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+func _snap(tag: String) -> void:
+	if marked.has(tag):
+		return
+	marked[tag] = true
+	if not OS.has_environment("SNAP"):
+		return
+	await RenderingServer.frame_post_draw
+	var image := root.get_texture().get_image()
+	assert(image.get_size() == (Vector2i(844,390) if phone else Vector2i(640,360)),str(image.get_size()))
+	assert(image.save_png(OS.get_environment("SNAP")+tag+".png") == OK)
+
+func _run() -> void:
+	if OS.get_environment("PUDONG_TEST")!="1" or FileAccess.file_exists("user://pudong_words.cfg"):
+		quit(2)
+		return
+	root.content_scale_size = Vector2i(640,360)
+	phone = OS.get_environment("PHONE_VIEW")=="1"
+	root.size = Vector2i(844,390) if phone else Vector2i(640,360)
+	change_scene_to_file("res://scenes/shared/journey.tscn")
+	await scene_changed
+	game = current_scene
+	game._choose(0)
+	if phone:
+		# Match the project's mobile stretch overrides in the desktop renderer.
+		root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_IGNORE
+		root.content_scale_stretch = Window.CONTENT_SCALE_STRETCH_FRACTIONAL
+		root.size = Vector2i(844,390)
+		await process_frame
+	game.stop = game.book.route.stops.size()
+	for word in "我 你 跟 他 她 他们 她们 左 右 往 还是 会 在 看 见 看见 船 桥 鱼 条 一 两 三 四 五 六 七 八 九 了 什么".split(" "):
+		if game.book.words.has(word):
+			game.book.learn(word)
+	game.chapter.game = game
+	game.chapter.active = true
+	game.chapter.enter("together")
+	var route = game.chapter.suzhou
+	route._board()
+	var ride = route.view
+	var stage = ride.get_node("CanalHullStage")
+	assert(stage.lesson == stage.seat_player.get_parent())
+	assert(is_equal_approx(stage.seat_player.position.x,0.04) and stage.seat_player.texture == game.art.traveller)
+	assert(not stage.seat_player.no_depth_test and not stage.seat_tao.no_depth_test and not stage.seat_guide.no_depth_test)
+	assert(stage.bridge_columns().size()==2)
+	assert(ride.has_node("Environment/Reach/FarGraniteBank") and ride.has_node("Environment/Reach/NearGraniteBank"))
+	Engine.time_scale = 3
+	var previous_scroll := 0.0
+	for frame in 4500:
+		await process_frame
+		if not is_instance_valid(ride) or game.current.source=="J-stone-bridge":
+			assert(directions==4 and fish_turns==3 and attempted_wrong)
+			assert(marked.has("wake") and marked.has("open") and marked.has("under-arch") and marked.has("under-beam"))
+			Engine.time_scale = 1
+			print("Pingjiang: four turns, seated player and crew, passing boat, all fish prompts, and both bridge crossings passed.")
+			unload_current_scene()
+			await create_timer(.4).timeout
+			quit()
+			return
+		var actual_scroll: float = ride._scroll()
+		assert(actual_scroll >= previous_scroll-.1, "The boat advances continuously between lesson prompts")
+		previous_scroll = actual_scroll
+		if ride.side!=0 and ride.travel==0.0:
+			await _snap("open")
+		if ride.travel > .28 and ride.travel < .55:
+			await _snap("wake")
+		for i in stage.bridges.get_child_count():
+			var bridge: Node3D = stage.bridges.get_child(i)
+			var x: float = bridge.get_meta("chainage") - actual_scroll
+			if absf(x-312.0)<20.0 and ride.travel>0:
+				assert(bridge.visible and absf(ride._center().y-182.0)<4.0)
+				assert(stage.seat_player.position.y < 1.02, "Riders duck through the actual span")
+				await _snap("under-arch" if i==0 else "under-beam")
+		if ride.subject=="船" and stage.passing.visible:
+			await _snap("passing")
+		var field = root.gui_get_focus_owner()
+		if field is LineEdit:
+			if game.answer in ["左","右"]:
+				if not attempted_wrong:
+					attempted_wrong = true
+					field.text_submitted.emit("wrong")
+					assert(ride.travel==0)
+					continue
+				directions += 1
+			var reply: String = game.book.words[game.answer][0]
+			if route.quiz.expected.size()==3 and route.quiz.expected[2]=="鱼":
+				fish_turns += 1
+				assert(ride.fish==ride.NUMBERS.find(game.answer)+1)
+				reply += " tiao yu"
+			field.text_submitted.emit(reply)
+			continue
+		if game.ui.has_node("Slot0"):
+			for word in game.exercise.tiles:
+				game._append_tile(word)
+			game._submit_sentence()
+			continue
+		for button in game.ui.find_children("*","Button",true,false):
+			if button.is_visible_in_tree() and (button.text in ["Continue","Try again","他们","她们"] or str(button.name).begins_with("HanziChoice")):
+				button.pressed.emit()
+				break
+	push_error("Boat lesson stopped at %s, %s" % [ride.side,ride.subject])
+	quit(1)

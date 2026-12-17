@@ -35,22 +35,22 @@ func _run() -> void:
 	# original line. They must wait/go around, never step left or turn around.
 	for i in people.size():
 		var npc = people[i]
-		npc.feet = Vector2(208,247) if i==0 else Vector2(448,225)
+		npc.feet = Vector2(208,240) if i==0 else Vector2(448,225)
 		npc.exited = false
 		npc.call("_sync_actor")
 	var prior := PackedFloat32Array([208,448])
-	var block := Vector2(260,247)
+	var block := Vector2(260,240)
 	var saw_avoidance := false
 	for i in 600:
 		game.art.traffic.advance(1.0/60.0,block)
 		for j in people.size():
 			var npc = people[j]
 			assert(npc.feet.x+0.001>=prior[j] and npc.face==3)
-			assert(npc.feet.y>=216 and npc.feet.y<=265)
+			assert(npc.feet.y>=216 and npc.feet.y<=252)
 			assert(npc.actor.visible==(not npc.exited))
 			if npc.exited:
 				assert(npc.feet.x>=660)
-			elif j==0 and absf(npc.feet.y-247)>3.0:
+			elif j==0 and absf(npc.feet.y-240)>3.0:
 				saw_avoidance = true
 			prior[j] = npc.feet.x
 	assert(saw_avoidance and people[0].exited and people[1].exited)
@@ -63,6 +63,7 @@ func _run() -> void:
 	assert(is_equal_approx(game.art.feet.x,game.current.x-34))
 	await create_timer(2.0).timeout
 	game.queue_free()
+	await create_timer(.6).timeout
 	await process_frame
 	print("Pudong opaque bridge, first controllable position, floor bounds, strictly eastbound NPCs and attendant handoff OK.")
 	quit()

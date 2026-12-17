@@ -23,120 +23,101 @@ def surface():
 def architecture():
     wall, ceiling, floor, fittings = (surface() for _ in range(4))
     w, c, f, p = map(ImageDraw.Draw, (wall, ceiling, floor, fittings))
-    # Closed metal construction, with horizontal panel joins rather than glass.
-    for y, color in [(70,"#546267"), (79,"#697c80"), (99,"#849797"),
-                     (117,"#8fa09b"), (149,"#879995"), (173,"#7d8f8e"),
-                     (189,"#697879"), (195,"#526164")]:
-        w.rectangle((0,y,639,199), color)
-    for y, color in [(84,"#a6ad9e"), (116,"#677f81"), (117,"#9caaa0"),
-                     (159,"#617477"), (160,"#95a39a"), (184,"#687779"),
-                     (190,"#a2a49a"), (194,"#464f56")]:
-        w.line((0,y,639,y), color)
-    # Sheet panels, offset seams, joint bolts and small vents at floor level.
-    for x in range(12,640,64):
-        w.line((x,85,x,115), "#677d7e")
-        w.line((x+1,85,x+1,115), "#a4b0a4")
-        w.line((x+16,118,x+16,158), "#637a7b")
-        w.line((x+17,118,x+17,158), "#a2aca1")
-        w.line((x,161,x,181), "#62777a")
-        for xx, yy in ((x+2,87),(x+2,113),(x+18,121),(x+18,155),(x+2,164),(x+2,179)):
-            w.point((xx,yy), "#bcc0a6")
-        if x % 128 > 40:
-            w.rectangle((x+34,172,x+47,179),"#617375")
-            for yy in range(174,179,2):
-                w.line((x+35,yy,x+46,yy),"#485e65")
-    # Low ceiling, deep top vignette, recesses for flush light bars.
-    for y, color in [(0,"#242b38"),(24,"#2c3947"),(37,"#384652"),(46,"#49575e"),
-                     (56,"#576c6e"),(65,"#6a7b79"),(74,"#434f53"),(80,"#303d47")]:
-        c.rectangle((0,y,639,83),color)
-    for y, color in [(32,"#384651"),(44,"#646f70"),(48,"#506265"),(61,"#89928a"),
-                     (66,"#454b52"),(72,"#91998a"),(77,"#68716b"),(82,"#969b8e")]:
-        c.line((0,y,639,y),color)
-    for x in (160,268,378,487):
-        c.polygon([(x-23,45),(x+25,45),(x+32,63),(x-28,63)],"#454f52")
-        c.polygon([(x-19,49),(x+22,49),(x+27,60),(x-24,60)],"#a1a48b")
-        c.rectangle((x-18,51,x+20,57),"#e1d8ae")
-        c.line((x-17,52,x+20,52),"#fff1c2",2)
-        c.line((x-22,61,x+28,61),"#627571")
-    # Anthracite anti-slip rubber. The foreground is the cutaway skirt, not
-    # walkable carpet. It screens the below-floor void without hiding feet.
-    for y, color in [(196,"#465258"),(202,"#526069"),(211,"#5a6c73"),
-                     (226,"#60747a"),(243,"#6c7e80"),(263,"#64777b"),
-                     (274,"#465b66"),(279,"#313e49"),(287,"#222f3f"),
-                     (300,"#1f2b39"),(328,"#202934"),(351,"#1c2533")]:
-        f.rectangle((0,y,639,383),color)
-    rng = random.Random(272)
-    for y in range(200,268,3):
+    # Matte warm-grey laminate over an insulated steel shell, no reflective
+    # glass or apron art. Slightly varying panels prevent a single flat strip.
+    w.rectangle((0,127,639,211),"#a8a49a")
+    for x in range(0,640,57):
+        tone = ("#a39f95","#aeaa9e","#a9a598","#a7a398")[x//57%4]
+        w.rectangle((x,137,x+56,189),tone)
+        w.line((x,137,x,188),"#88867f")
+        w.line((x+1,137,x+1,188),"#b8b4a6")
+        for y in (142,184):
+            w.point((x+4,y),"#706f69")
+    w.rectangle((0,189,639,205),"#8a8880")
+    w.line((0,189,639,189),"#74736c")
+    w.line((0,191,639,191),"#a8a194")
+    w.line((0,202,639,202),"#bbb2a2")
+    w.rectangle((0,205,639,211),"#5c5e58")
+    for x in (199,376,471):
+        w.rectangle((x,195,x+14,199),"#6c6b63")
+        for xx in range(x+2,x+13,3):
+            w.line((xx,196,xx,198),"#474b45")
+    # The actual clear floor-to-ceiling area is about 1.4 avatar heights,
+    # not a double-height terminal hall. The part above is cutaway roof.
+    for y,col in [(0,"#353737"),(58,"#383b39"),(92,"#3d403d"),
+                  (107,"#4b4e48"),(116,"#696b60"),(126,"#7a7a6c"),
+                  (132,"#585a53"),(135,"#706f65")]:
+        c.rectangle((0,y,639,137),col)
+    for y,col in [(104,"#51554d"),(114,"#3e423d"),(122,"#7a7b6d"),(132,"#4e514a")]:
+        c.line((0,y,639,y),col)
+    for x in (157,271,387,501):
+        c.rectangle((x-18,118,x+18,129),"#4c4d45")
+        c.rounded_rectangle((x-15,120,x+15,126),radius=2,fill="#d8ceb0")
+        c.line((x-14,121,x+14,121),"#e7dec2")
+    # Nonslip charcoal rubber, one walking aisle with room to pass.
+    for y,col in [(209,"#62645d"),(216,"#75766c"),(232,"#7c7b71"),
+                  (247,"#6f7067"),(257,"#5d6059"),(262,"#474c45"),
+                  (268,"#393d38"),(280,"#333732"),(312,"#303531")]:
+        f.rectangle((0,y,639,383),col)
+    rng=random.Random(272)
+    for y in range(211,259,3):
         for x in range(640):
-            roll = rng.randrange(17)
-            if roll in (0,1):
-                f.point((x,y+(x%2)),"#788985" if roll else "#4f646d")
-    for y, color in [(202,"#3e4d59"),(210,"#84918c"),(211,"#505c64"),
-                     (270,"#a5a78f"),(272,"#76887d"),(277,"#283b47"),
-                     (286,"#4d6266"),(296,"#293a49"),(303,"#354754"),(323,"#293643")]:
-        f.line((0,y,639,y),color)
-    for x in range(25,644,96):
-        f.line((x+11,213,x-13,269),"#4c646c")
-        f.line((x+12,213,x-12,269),"#7c8d86")
-    # Three structural collars interrupt panel rhythm without opening a window.
-    for x in (117,309,476):
-        p.polygon([(x-16,0),(x+3,0),(x+11,47),(x+9,71),(x+6,83),
-                   (x+6,190),(x+2,203),(x-8,203),(x-8,83),(x-4,73),(x-8,47)],"#475c65")
-        p.line((x-14,0,x-6,47,x-2,73,x-6,84,x-6,194,x-10,205),"#778785",2)
-        p.line((x+3,0,x+11,47,x+9,71,x+6,83,x+6,190,x+2,203),"#344751",2)
-        p.line((x-10,205,x+2,205,x-13,267),"#718285",2)
-        p.line((x+2,207,x-9,269),"#435762",2)
-        for yy in (88,119,160,185):
-            p.point((x,yy),"#b8b198")
+            n=rng.randrange(21)
+            if n in (0,1):
+                f.point((x,y+(x%2)),"#88887b" if n else "#64675e")
+    for y,col in [(213,"#9a998a"),(253,"#8c8c7a"),(259,"#464c45"),
+                  (263,"#66675b"),(270,"#464a40"),(284,"#44463d")]:
+        f.line((0,y,639,y),col)
+    for x in range(22,640,92):
+        f.line((x+8,215,x-6,257),"#666b61")
+        f.line((x+9,215,x-5,257),"#898b7e")
+    # Small expansion strips meet the roof soffit, not giant support arches.
+    for x in (122,316,477):
+        p.polygon([(x-10,111),(x+2,111),(x+7,132),(x+5,203),(x+1,212),(x-6,212),
+                   (x-3,204),(x-3,135)],"#6b6a61")
+        p.line((x-8,112,x-1,135,x-1,204,x-5,211),"#a6a393")
+        p.line((x+7,132,x+5,203,x+1,212),"#565950")
+        p.line((x+1,212,x-9,255),"#60645a")
+        p.line((x-1,211,x-12,255),"#969781")
     return wall, ceiling, floor, fittings
 
 
 def thresholds():
     plane, terminal = surface(), surface()
     p = ImageDraw.Draw(plane)
-    # Side-cut aircraft threshold: rubber bellows seal, insulated cabin interior
-    # lining, warm floor transition. No apron or aircraft exterior is in view.
-    p.polygon([(0,0),(82,0),(107,38),(112,77),(110,192),(96,225),(0,225)],"#333d49")
-    for x in (88,96,104):
-        p.line((x-20,0,x,43,x+5,78,x+2,189,x-7,207),"#56656a",2)
-        p.line((x-23,0,x-3,43,x+2,78,x-1,189,x-11,207),"#273240",2)
-    p.rounded_rectangle((-23,50,86,209),radius=22,fill="#68747a",outline="#8c8e82",width=2)
-    p.rounded_rectangle((-20,56,79,208),radius=18,fill="#303946",outline="#b6ae92",width=2)
-    p.rounded_rectangle((-19,62,71,204),radius=14,fill="#c5bba1",outline="#65675c",width=3)
-    p.rectangle((0,128,63,201),"#aea18c")
-    p.rectangle((1,69,63,83),"#efe0b8")
-    p.rectangle((0,85,56,193),"#c6b99f")
-    p.rectangle((27,112,32,185),"#aa9d85")
-    p.line((29,114,29,177),"#ece0b8",2)
-    p.rectangle((4,135,15,173),"#857e78")
-    p.rectangle((5,138,12,171),"#aaa294")
-    p.line((48,114,51,114,51,128),"#5c7775",2)
-    p.polygon([(0,191),(70,191),(94,218),(80,237),(0,237)],"#77766e")
-    p.polygon([(0,192),(68,192),(78,207),(0,207)],"#a9a28a")
-    p.line((0,210,83,210),"#c0af82",2)
-    p.line((0,217,89,217),"#4c5961",2)
-    for x in range(2,77,6):
-        p.line((x,211,x+2,219),"#9a9380")
-    p.line((0,231,76,231,90,215),"#bba980",2)
+    # Plain aircraft-side seal, a short warm interior glimpse, and flush sill.
+    p.rectangle((0,128,87,209),"#545750")
+    for x in (75,81,87):
+        p.line((x-4,127,x,140,x,202,x-4,211),"#434942",2)
+        p.line((x-2,128,x+2,141,x+2,202,x-2,211),"#76796d",1)
+    p.rounded_rectangle((-12,136,73,211),radius=10,fill="#686b60",outline="#a29e8b",width=2)
+    p.rounded_rectangle((-10,140,67,208),radius=8,fill="#bab09b",outline="#4f5449",width=2)
+    p.rectangle((0,148,56,158),"#d5c8ac")
+    p.rectangle((0,159,58,202),"#b3a995")
+    p.line((19,163,19,198),"#a69884",2)
+    p.line((43,162,43,197),"#9c8e7c")
+    p.rectangle((46,174,49,181),"#726d61")
+    p.polygon([(0,203),(65,203),(82,221),(74,230),(0,230)],"#8e8977")
+    p.line((0,211,74,211),"#bfb295")
+    p.line((0,218,79,218),"#6c6e64")
+    for x in range(2,74,6):
+        p.line((x,213,x+2,220),"#75776a")
+
+    # A flat, conventional frame at the terminal. The opening stays opaque
+    # to the exterior and uses no 3D model, fake depth bevel, or oversized trim.
     q = ImageDraw.Draw(terminal)
-    q.polygon([(503,33),(639,26),(639,267),(553,267),(518,207),(519,78)],"#35464d")
-    q.polygon([(527,60),(639,51),(639,256),(552,252),(537,211),(537,79)],"#84918a")
-    q.polygon([(543,75),(639,65),(639,248),(562,242),(550,205),(549,92)],"#d9d0ae")
-    q.polygon([(555,91),(639,80),(639,242),(568,232),(561,203),(561,103)],"#a39f8d")
-    # Solid partitions ahead. All open-looking pixels end inside the terminal.
-    q.polygon([(566,102),(639,93),(639,193),(571,198)],"#b2af99")
-    q.polygon([(608,99),(639,96),(639,194),(608,196)],"#c2bda2")
-    q.line((608,102,608,193),"#7e8980",2)
-    for y in [130,167]: q.line((567,y,639,y-4),"#8b9586")
-    q.polygon([(565,199),(639,193),(639,252),(552,243)],"#92998b")
-    q.line((568,202,639,196),"#d4cba7",2)
-    q.line((563,219,639,216),"#b8bea5")
-    q.line((560,234,639,235),"#b1b7a0")
-    q.line((551,251,639,260),"#adb099",2)
-    q.rounded_rectangle((472,104,557,147),radius=4,fill="#273842",outline="#a3ab9a",width=1)
-    q.line((480,142,548,142),"#516a69")
-    q.rectangle((553,149,557,163),"#62877b")
-    q.rectangle((554,151,556,156),"#9ebda1")
+    q.rectangle((565,142,639,212),"#6a6c64")
+    q.rectangle((568,145,639,210),"#b5af9c")
+    q.rectangle((573,149,639,210),"#7b7a6e")
+    q.rectangle((576,152,639,208),"#b5ad9a")
+    q.rectangle((605,153,639,209),"#a6a08e")
+    q.line((605,154,605,207),"#858574")
+    q.line((576,177,639,177),"#9b9483")
+    q.rectangle((571,209,639,219),"#898879")
+    q.line((571,212,639,212),"#b2aa93")
+    q.line((573,219,639,219),"#686b5f")
+    q.rounded_rectangle((520,128,577,151),radius=2,fill="#4c514a")
+    q.line((522,149,575,149),"#6f7360")
     return plane, terminal
 
 
@@ -190,19 +171,19 @@ sources/0 = SubResource("Atlas")
 
 [node name="JetBridge" type="Node2D"]
 texture_filter = 1
-metadata/feet_bounds = Rect2(56, 213, 572, 55)
+metadata/feet_bounds = Rect2(56, 213, 572, 42)
 
 ''' + "\n".join(layer_text) + '''
 [node name="ArrivalsSign" type="Label" parent="."]
-offset_left = 477.0
-offset_top = 108.0
-offset_right = 550.0
-offset_bottom = 138.0
+offset_left = 520.0
+offset_top = 127.0
+offset_right = 577.0
+offset_bottom = 151.0
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.92, 0.9, 0.76, 1)
 theme_override_fonts/font = ExtResource("2")
-theme_override_font_sizes/font_size = 10
-text = "到达 · T2  →\\nARRIVALS"
+theme_override_font_sizes/font_size = 8
+text = "到达 T2 →\\nARRIVALS"
 horizontal_alignment = 1
 vertical_alignment = 1
 ''')

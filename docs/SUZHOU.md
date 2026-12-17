@@ -99,3 +99,30 @@ describes the surviving mix of beam bridges and arched crossings](https://dfzb.s
 and [the mottled landings, stone rails and houses against the
 canal](https://dfzb.suzhou.gov.cn/dfzb/fzxh/202109/c4b0ffee88744ab3a80a643f25fca382.shtml).
 These are the visual references rather than a literal reconstruction of one bridge.
+
+### Playable sampan reach
+
+The optional lesson now rows through a continuous **fictionalised Pingjiang
+reach**, not a map of a named block. The original painted skyline becomes
+the distant layer; the near houses and willows use the existing Pingjiang
+painted sheets. The quay, landings and uninterrupted water are native
+TileMapLayers using the same stone and water tile resources as the district.
+Two crossings represent the arched and granite-beam bridge forms described in
+the gazetteer above.
+
+The player and companions are sprites attached at the authored sampan's actual
+bench positions. The existing hull, riders, oar, and bridge models render in one
+depth pass so the hull's rim and the bridge obscure the right parts. Passengers
+duck in the middle of each passage. The boatman's arrow is a visual steering
+clue only, and travel progresses only after the accepted answers. All four
+turns, vocabulary, fish and counters, route states and save flags remain
+unchanged. The reach is saved in `parts/pingjiang_lesson_reach.tscn`; run
+`python3 tools/build_pingjiang_lesson_reach.py` only when deliberately
+regenerating its authored layout.
+
+For the actual ride regression and optional graphical captures:
+```sh
+PUDONG_TEST=1 XDG_DATA_HOME=$(mktemp -d) godot --headless --script tests/canal_lesson_reach.gd
+```
+On a graphical display, set `SNAP` to an output-path prefix and optionally
+set `PHONE_VIEW=1` for the 844×390 viewport with mobile stretch settings.
