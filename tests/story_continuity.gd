@@ -49,6 +49,7 @@ func _test() -> void:
 	_meet("huangshan_summit")
 	assert(_has_text("Jingdezhen"))
 	_continue()
+	preload("res://tests/road_recaps.gd").advance(game)
 	await create_timer(1.0).timeout
 	assert(game.chapter.stage=="road_jingdezhen")
 	assert(game.book.file.get_value("moped_checkpoints","huangshan_summit",false))
@@ -61,6 +62,8 @@ func _test() -> void:
 		answer.text_submitted.emit(game.book.words[word][0])
 	assert(_has_text("Forbidden City") and _has_text("Beijing") and _has_text("4/4"))
 	_continue()
+	preload("res://tests/road_recaps.gd").advance(game)
+	await create_timer(.72).timeout
 	game.book = Book.new()
 	assert(game.book.file.get_value("wuhan_finale","complete",false))
 	assert(game.book.file.get_value("wuhan_finale","correct",0)==4)

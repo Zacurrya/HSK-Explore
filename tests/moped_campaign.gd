@@ -33,6 +33,7 @@ func _run() -> void:
 	game._interact()
 	for step in 3:
 		assert(_click(game.ui,"Continue"),"The mechanic's loan dialogue should be playable")
+	preload("res://tests/road_recaps.gd").advance(game)
 	await create_timer(.7).timeout
 	assert(game.chapter.stage=="road_hangzhou" and game.art.riding_moped)
 	assert(game.book.file.get_value("book","electric_moped",false))
@@ -65,6 +66,7 @@ func _run() -> void:
 				var field := root.gui_get_focus_owner() as LineEdit
 				if field==null: break
 				field.text_submitted.emit(game.answer)
+			preload("res://tests/road_recaps.gd").advance(game)
 			wins += 1
 		if stage=="yellow_crane_floor_05":
 			assert(_click(game.ui,"Continue"))
@@ -75,6 +77,9 @@ func _run() -> void:
 				prompt.text_submitted.emit(game.answer)
 			assert(game.book.file.get_value("wuhan_finale","complete",false))
 			assert(game.book.file.get_value("wuhan_finale","correct",0)>0)
+			assert(_click(game.ui,"Continue"))
+			preload("res://tests/road_recaps.gd").advance(game)
+			await create_timer(.72).timeout
 			wins += 1
 			break
 		await create_timer(.82).timeout

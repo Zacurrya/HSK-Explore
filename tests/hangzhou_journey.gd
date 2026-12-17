@@ -150,6 +150,7 @@ func _transfer(index: int, backwards: bool) -> void:
 			_check(field!=null,"Missing familiar tea or travel word")
 			if field!=null:
 				field.text_submitted.emit(game.answer)
+		preload("res://tests/road_recaps.gd").advance(game)
 	await create_timer(.7).timeout
 	_check(game.chapter.stage==dest,"Failed to transfer from "+here+" to "+dest)
 	if game.chapter.stage==dest and backwards:

@@ -142,6 +142,8 @@ func _run() -> void:
 		assert(field!=null and game.book.records.has(game.answer))
 		field.text_submitted.emit(game.answer)
 	assert(_continue())
+	preload("res://tests/road_recaps.gd").advance(game)
+	await create_timer(.72).timeout
 	var saved = Book.new()
 	assert(saved.file.get_value("wuhan_finale","complete",false))
 	assert(saved.file.get_value("wuhan_finale","correct",0)==5)

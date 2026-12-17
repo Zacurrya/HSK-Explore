@@ -149,6 +149,7 @@ func _run() -> void:
 	_click("Continue")
 	assert(not game.book.file.get_value("book","electric_moped",false))
 	_click("Continue")
+	preload("res://tests/road_recaps.gd").advance(game)
 	await create_timer(.72).timeout
 	assert(chapter.stage=="road_hangzhou" and game.art.riding_moped)
 	assert(WordBook.new().file.get_value("book","electric_moped"))

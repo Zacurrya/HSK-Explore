@@ -162,6 +162,7 @@ func _transfer(index: int, backwards: bool) -> void:
 			field.text_submitted.emit(game.answer)
 			answers += 1
 		_check(answers==(0 if unknown else 2),"Checkpoint should recall only the two known words")
+		preload("res://tests/road_recaps.gd").advance(game)
 	await create_timer(.78).timeout
 	if is_instance_valid(game.chapter.station_arrival_view):
 		await game.chapter.station_arrival_view.finished

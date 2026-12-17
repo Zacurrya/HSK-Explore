@@ -194,6 +194,8 @@ func _confirm() -> void:
 	game.fade.cross(_choose.bind(game.selected,true))
 
 func _choose(index: int, introduction := false) -> void:
+	if game.book.file.has_section("road_recaps"):
+		game.book.file.erase_section("road_recaps")
 	if game.book.file.has_section("visited_suzhou"):
 		game.book.file.erase_section("visited_suzhou")
 	if game.book.file.has_section("bosses"):

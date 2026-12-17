@@ -14,6 +14,13 @@ const HSR_ARRIVALS := {
 	"suzhou_station": preload("res://scenes/chapter_03_suzhou/cinematics/suzhou_station_arrival.tscn"),
 }
 const LANDMARK_ARRIVALS := preload("res://scripts/journey/landmark_arrivals.gd")
+const ROAD_RECAPS := {
+	"suzhou_moped_shop": preload("res://scenes/shared/road_stops/cinematics/road_recap.tscn"),
+	"longjing_tea_shop": preload("res://scenes/shared/road_stops/cinematics/hangzhou_ride.tscn"),
+	"huangshan_summit": preload("res://scenes/shared/road_stops/cinematics/huangshan_ride.tscn"),
+	"kiln_courtyard": preload("res://scenes/shared/road_stops/cinematics/jingdezhen_ride.tscn"),
+	"yellow_crane_floor_05": preload("res://scenes/shared/road_stops/cinematics/wuhan_ride.tscn"),
+}
 const PEARL_GATE := preload("res://scripts/chapter_02_shanghai/pearl_gate_visit.gd")
 const HSR_ARRIVAL_ORIGIN := {"gate_pair":"rail", "suzhou_station":"express"}
 var station_arrival_view
@@ -189,7 +196,9 @@ func enter(id: String, restoring := false, from_previous := false) -> void:
 	if id==noodle_alley.STAGE:
 		noodle_alley.enter(game)
 	game.book.save()
-	if id==suzhou.AFTERGLOW:
+	if restoring and not game.is_scene_preview() and ROAD_RECAPS.has(id) and game.book.file.get_value("road_recaps","pending","")==id:
+		_road_recap(true)
+	elif id==suzhou.AFTERGLOW:
 		suzhou.afterglow()
 	elif game.is_scene_preview() or (id=="suzhou_station" and previous_stop in ["station_rank","suzhou_waiting_room","suzhou_information"]):
 		hud()
@@ -343,7 +352,8 @@ func interact() -> void:
 		return
 	game._clear()
 	if data.get("final_hsk1",false):
-		wuhan_finale.start(game,hud)
+		var repeat: bool = game.book.file.get_value("wuhan_finale","complete",false)
+		wuhan_finale.start(game,hud if repeat or game.is_scene_preview() else _road_recap)
 		return
 	if data.has("challenge"):
 		_moped_checkpoint()
@@ -451,6 +461,10 @@ func advance() -> void:
 func _transition(id: String) -> void:
 	if is_instance_valid(station_arrival_view):
 		return
+	if (not game.is_scene_preview() and ROAD_RECAPS.has(stage) and id==data.next
+			and stops[id].get("road",false) and not game.book.file.get_value("road_recaps",stage,false)):
+		_road_recap()
+		return
 	game._clear()
 	if not game.is_scene_preview() and stage=="passage" and id=="documents":
 		await terminal_transfer.descend(game)
@@ -475,6 +489,26 @@ func _transition(id: String) -> void:
 		enter(id,false,true)
 	else:
 		game.fade.cross(enter.bind(id),0.75 if id=="wake" else 0.28)
+
+func _road_recap(restoring := false) -> void:
+	# The key, checkpoint or tower result has already been committed. An
+	# interrupted recap restores the still, not the graded interaction.
+	game._clear()
+	if not restoring:
+		game.book.file.set_value("road_recaps","pending",stage)
+		game.book.save()
+	_play_arrival_film(ROAD_RECAPS[stage],func():
+		game.book.file.erase_section_key("road_recaps","pending")
+		game.book.file.set_value("road_recaps",stage,true)
+		if data.get("final_hsk1",false):
+			game.book.save()
+			hud()
+		else:
+			# enter() persists the acknowledgement together with the new road.
+			enter(data.next)
+	)
+	if restoring:
+		station_arrival_view.skip_shot()
 
 func preview_pearl_gate() -> void:
 	if not game.is_scene_preview() or stage!=PEARL_GATE.GATE or is_instance_valid(station_arrival_view):
