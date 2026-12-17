@@ -38,6 +38,8 @@ func _snap(name: String) -> void:
 	root.get_texture().get_image().save_png(OS.get_environment("SNAP") + name + ".png")
 
 func _visit(stage: String) -> void:
+	# Isolate opt-in character recognition without giving this tiny word bank any vocabulary.
+	preload("res://tests/helpers/road_resident_driver.gd").completed_local_turns_fixture(game.book,stage)
 	game.chapter.enter(stage)
 	await create_timer(.32).timeout
 	game.art.feet = Vector2(game.current.x,game.current.y)

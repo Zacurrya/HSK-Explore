@@ -72,6 +72,7 @@ const SCENE_FILES := {
 
 const KoiSwim := preload("res://scripts/chapter_03_suzhou/koi_swim.gd")
 const ALIASES := {"S03":"immigration","S05":"baggage_claim","S09-night-street":"night_street","S09-hotel":"hotel_exterior","S09-curb":"nanjing_road_exit","S02":"pudong_terminal","S02-water":"pudong_terminal","S04":"pudong_terminal","S07":"pudong_terminal","S08":"pudong_terminal","customs":"pudong_terminal","corridor":"pudong_terminal"}
+var required_actor: Node2D
 var current: Node2D
 var depth_traveller: Node2D
 var current_key := ""
@@ -492,6 +493,14 @@ func sync_interaction_bubbles(art) -> void:
 			nearby[item.dialogue_id] = ["blue",art.feet.distance_to(Vector2(item.x,item.y))<43]
 	for bubble in interaction_bubbles:
 		var id: String = bubble.dialogue_id
+		if is_instance_valid(required_actor) and bubble.get_parent()==required_actor:
+			if not bubble.has_meta("resident_prior_kind"):bubble.set_meta("resident_prior_kind",bubble.kind)
+			bubble.set_prompt(art.show_prompts and art.feet.distance_to(dialogue_position(required_actor))<460,true,"orange")
+			continue
+		# A promoted optional bubble reverts to its authored appearance once this turn ends.
+		if bubble.has_meta("resident_prior_kind"):
+			bubble.kind = bubble.get_meta("resident_prior_kind")
+			bubble.remove_meta("resident_prior_kind")
 		# Draft markers remain visible to designers; in play only advertise
 		# registered dialogue or real story anchors, never an inert orange prompt.
 		if current.get_meta("greybox",false) and bubble.has_meta("draft_encounter_ids") and not id.contains(".fact.") and not Dialogue.is_resident_lesson(id) and bubble.story_stage.is_empty():

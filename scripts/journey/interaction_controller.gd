@@ -18,6 +18,7 @@ func _near_janitor() -> bool:
 func _near() -> bool:
 	if game.chapter.ExpressTrip.authored(game):
 		return game.chapter.ExpressTrip.near(game)!=""
+	if game.chapter.near_resident():return true
 	if game.art.room=="day_pearl_deck" and game.chapter.active and game.chapter.PEARL_GATE.at_window(game):
 		return true
 	if _near_janitor():
@@ -114,7 +115,9 @@ func _update_interaction() -> void:
 		heading.get_parent().position.x = 32 if heading.visible else 12
 	if game.action.visible:
 		var verb := "Interact"
-		if not game.checkpoint.object_word.is_empty():
+		if game.chapter.near_resident():
+			verb="Talk"
+		elif not game.checkpoint.object_word.is_empty():
 			var word:String=game.checkpoint.object_word
 			var gloss:String=game.book.words.get(word,["",""])[1]
 			verb = ("Inspect "+gloss.to_lower()) if not gloss.is_empty() and gloss.length()<=12 and not gloss.contains(";") else "Inspect"
@@ -140,6 +143,9 @@ func _interact() -> void:
 		return
 	_update_interaction()
 	if game.chapter.ExpressTrip.authored(game) and game.chapter.ExpressTrip.interact(game):
+		return
+	if game.chapter.near_resident():
+		game.chapter.interact()
 		return
 	if _near_janitor():
 		game._note("Housekeeper","你好！ I'm cleaning the rooms. Before you go, do you remember how to say thank you?",func():

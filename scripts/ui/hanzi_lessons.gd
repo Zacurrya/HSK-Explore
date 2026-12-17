@@ -118,6 +118,16 @@ func menu(game, exit: Callable = Callable()) -> void:
 	if review_ids.is_empty():
 		body = "Study a form first. Recall unlocks after your first Hanzi lesson." if not study.is_empty() else "Learn a few words on your journey to unlock the first character forms."
 	var card := _card(game,"Hanzi shapes",body)
+	# The original taught shapes and scores are untouched. Notebook recognition
+	# is available only for complete words already in this traveller's book.
+	var travel: Button=card.get_node("Aid")
+	travel.show()
+	travel.text="Travel notebook"
+	travel.pressed.connect(func():
+		game._clear()
+		preload("res://scripts/ui/road_reading_notes.gd").new().open_for(game,game.book,menu.bind(game,back))
+	)
+
 	var choices: HBoxContainer = card.get_node("Choices")
 	choices.show()
 	var learn_button: Button = choices.get_child(0)

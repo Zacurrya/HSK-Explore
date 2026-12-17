@@ -1,6 +1,6 @@
 # Chongqing: from Liziba to Hongyadong
 
-Open **Scene Preview → Chapter drafts → Chongqing · From Liziba to Hongyadong**, or open `scenes/dev/chongqing_route.tscn` with F6 in Godot. This is an optional playable draft, not a released chapter or a new HSK 1 finale. It uses the saved traveller and voice, but the list, practice and scene progress disappear when you leave. Select **Scene list**, then **Back** to return to the main menu.
+Open **Scene Preview → Chapter drafts → Chongqing · From Liziba to Hongyadong**, or open `scenes/dev/chongqing_route.tscn` with F6 in Godot. These two launch paths are optional, save-isolated previews. The same playable route is Chapter 9 when reached from Mei’s photograph and the summit call in the Chapter 8 campaign. It uses the saved traveller and voice, but the list, practice and scene progress disappear when you leave. Select **Scene list**, then **Back** to return to the main menu.
 
 Use arrow keys, WASD, the touch stick, or tap/click a reachable path. Press E or select the prompt to use a nearby marked exit. In a dialogue use its buttons or Enter. The train ride and final view can be skipped.
 
@@ -10,7 +10,7 @@ Use arrow keys, WASD, the touch stick, or tap/click a reachable path. Press E or
 4. **Jiefangbei:** Walk or take the moped through the Yuzhong streets from the food lane. Cross by the gardens, ask a local about the four clocks, or meet the family at the lower stalls. The upper-right exit leads back out to the roads; continue east to Cangbai Road.
 5. **Hongyadong:** Visit the balcony or take the 11F–1F lift to the river road. Cross at ground level to the evening view. The story payoff responds to the dinner orders, but you can also visit before helping. Retrace the route, including a compressed Line 2 return from Jiaochangkou.
 
-The family errand and shop are fictional. Travel is intentionally compressed. See the [Liziba](CHONGQING_LIZIBA_RAIL.md), [street](CHONGQING_VERTICAL_STREETS.md), and [food](CHONGQING_FOOD_VISIT.md) notes for geographic references and provenance. Districts are native editable scenes. `assets/data/chapter_09_chongqing/preview_route.json` maps their authored return points and exits. The campaign registry is unchanged.
+The family errand and shop are fictional. Travel is intentionally compressed. See the [Liziba](CHONGQING_LIZIBA_RAIL.md), [street](CHONGQING_VERTICAL_STREETS.md), and [food](CHONGQING_FOOD_VISIT.md) notes for geographic references and provenance. Districts are native editable scenes. `assets/data/chapter_09_chongqing/preview_route.json` maps their authored return points and exits. The campaign uses the same native rooms, not a duplicate map. Required orange-bubble conversations must be attempted on the actual route; the Hongyadong view offers a journey back if something was missed on an older save. A full itinerary ends here, with Beijing remaining Lin Tao’s promised destination, not an unlocked scene.
 
 ## QA
 
@@ -53,9 +53,7 @@ on the moped** (E, Enter, or tap the action). Steer on the actual marked
 roads, guided by the amber arrow orbiting the rider. Use **Park and get
 off** at one of four P bays. The moped does not move while you walk,
 sleep, take a lift or ride a train. Return to the bay you left it at,
-or take the pavement route instead. The scooter and road choices are
-draft-only, separate from the campaign electric-moped flag; the preview
-uses the player's existing customized sprite without changing their save.
+or take the pavement route instead. The district parking bay is recorded separately from the original campaign electric-moped flag. The preview uses the player’s custom sprite without changing the save; campaign visits remember the parked bay.
 
 Moving the `Rideable` and `Walkable` regions in the authored scene
 affects both movement and the compass. Parking markers have pairs under

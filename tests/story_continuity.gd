@@ -23,6 +23,8 @@ func _has_text(fragment: String) -> bool:
 	return false
 
 func _meet(stage: String) -> void:
+	# Keep the deliberately tiny pre-existing scored word bank in this checkpoint fixture.
+	preload("res://tests/helpers/road_resident_driver.gd").completed_local_turns_fixture(game.book,stage)
 	game.chapter.enter(stage)
 	game.art.feet = Vector2(game.current.x,game.current.y)
 	game._interact()

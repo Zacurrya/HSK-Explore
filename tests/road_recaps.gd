@@ -41,6 +41,8 @@ func _button(label: String) -> void:
 	assert(false,"Missing: "+label)
 
 func _meet(stage: String) -> void:
+	# Keep the deliberately tiny pre-existing scored word bank in this checkpoint fixture.
+	preload("res://tests/helpers/road_resident_driver.gd").completed_local_turns_fixture(game.book,stage)
 	game.chapter.enter(stage)
 	game.art.feet = Vector2(game.current.x,game.current.y)
 	game._interact()
@@ -75,6 +77,8 @@ func _test() -> void:
 	game.book.grade("茶",true,"J-west_lake_walk")
 	game.book.grade("三",true,"J-kiln_courtyard")
 	game.book.grade("水",false,"J-west_lake_walk")
+	# Together with the upcoming two checkpoint answers, meet the 3-answer retry interval.
+	game.book.grade("三",true,"J-kiln_courtyard")
 	_meet(TEA)
 	_button("Continue")
 	for i in 2:
@@ -119,7 +123,7 @@ func _test() -> void:
 	await create_timer(.74).timeout
 	assert(game.chapter.stage=="road_huangshan" and game.book.attempts==prior.attempts)
 	# Final answer confirmed before the river flashback: a restart goes to
-	# the closing title, not another score or an unbuilt eighth chapter.
+	# the closing title, not another score or automatic onward travel.
 	_meet(TOWER)
 	_button("Continue")
 	for i in 5:
@@ -135,6 +139,7 @@ func _test() -> void:
 	assert(film.action.text=="Continue" and film.get_node("Summary/City").text=="Wuhan")
 	_key(KEY_ENTER)
 	await create_timer(.75).timeout
+	_button("Stay here")
 	assert(game.walking and game.chapter.stage==TOWER and game.book.attempts==prior.attempts)
 	assert(game.book.file.get_value("book","chapter",0)==7)
 	assert(game.book.file.get_value("chapter_1_complete","correct",0)==15)

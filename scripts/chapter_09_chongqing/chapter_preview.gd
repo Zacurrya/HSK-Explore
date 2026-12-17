@@ -1,5 +1,11 @@
 extends Node2D
-## Draft-only state. Compiled campaign stages and save files remain untouched.
+## Shared city route; direct launches are save-isolated. Campaign entry is explicit.
+const Onward := preload("res://scripts/journey/beyond_wuhan.gd")
+const REQUIRED := "__resident"
+var campaign := false
+var residents := Onward.new()
+var spawn_key := ""
+var approach := Vector2.INF
 const Book := preload("res://scripts/journey/word_book.gd")
 const Traveller := preload("res://scripts/characters/traveller.gd")
 const Rail := preload("res://scenes/chapter_09_chongqing/liziba_preview.tscn")
@@ -63,14 +69,38 @@ func _ready() -> void:
 	get_window().content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
 	get_window().content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP
 	get_window().set_use_oversampling(false)
-	book.memory_only = true
+	book.memory_only = not campaign
+	if not campaign and book.file.has_section(food.SAVE):book.file.erase_section(food.SAVE)
+	if campaign:$Overlay/Leave.text=Onward.copy.leave
 	traveller_sheet = Traveller.player_sheet(book.avatar,book.look)
 	player.texture = traveller_sheet
 	art.locations = locations
 	action.pressed.connect(interact)
 	$Overlay/Leave.pressed.connect(leave)
 	$Overlay/Skip.pressed.connect(finish_reveal)
-	start_rail()
+	var state := Onward.read_state(book,9) if campaign else {}
+	saw_view=state.get("view",false)
+	inn.stage=state.get("inn",inn.Stay.VISITOR)
+	journey_stage=state.get("journey","clock")
+	road_destination=state.get("road","")
+	bike.bay=state.get("bay","shibati")
+	bike.parked_face=state.get("park_face",3)
+	var room := String(state.get("room",""))
+	if scopes.has(room):
+		enter(room,state.spawn)
+		if state.has("feet") and nav.clear(state.feet):
+			art.feet=state.feet
+			frame()
+			refresh()
+	elif RailRooms.has(room):
+		start_rail(room)
+		if state.has("feet") and rail.walk_bounds.has_point(state.feet):
+			rail.feet=state.feet
+			rail._update_player()
+	else:start_rail()
+	_save_city(true)
+
+const RailRooms := preload("res://scripts/chapter_09_chongqing/liziba_route.gd").ROOMS
 
 func _exit_tree() -> void:
 	if is_instance_valid(ambience):ambience.stop()
@@ -78,6 +108,7 @@ func _exit_tree() -> void:
 		main_window.content_scale_aspect = saved_aspect
 
 func leave() -> void:
+	_save_city(true)
 	get_tree().change_scene_to_file(CLOSE if from_picker else "res://scenes/ui/main_menu.tscn")
 
 func _ambience(key:String) -> void:
@@ -101,7 +132,7 @@ func _bed_volume(db:float) -> void:
 	volume = create_tween()
 	volume.tween_property(ambience,"volume_db",db,.20)
 
-func start_rail() -> void:
+func start_rail(first_room := "cq_liziba_viewpoint") -> void:
 	# Let the transition settle before fading up city sound. A quick return
 	# to the picker must not start a fresh looping stream as the node exits.
 	if is_instance_valid(ambience):
@@ -121,6 +152,13 @@ func start_rail() -> void:
 		locations.current = null
 	rail = Rail.instantiate()
 	rail.force_touch = touch
+	rail.entry_room = first_room
+	if campaign:
+		rail.room_changed.connect(func(_id):_save_city())
+		rail.return_caption=Onward.copy.return8
+		rail.return_trip=func():
+			_save_city(true)
+			Onward.go(get_tree(),book,8)
 	rail.route_exited.connect(_leave_rail)
 	add_child(rail)
 	rail.player.texture = traveller_sheet
@@ -142,6 +180,7 @@ func enter(room: String, spawn: String) -> void:
 	locations.current_key = room
 	locations.add_child(locations.current)
 	art.room = room
+	spawn_key = spawn
 	art.feet = locations.point("SpawnPoints/"+spawn,Vector2.INF)
 	assert(art.feet!=Vector2.INF,room+" lacks "+spawn)
 	nav.setup(locations)
@@ -173,10 +212,70 @@ func enter(room: String, spawn: String) -> void:
 		if point!=null:
 			markers[key] = point.position
 	inn.arrive(self)
+	if campaign:_bind_resident()
 	$Street.show()
 	$HUD.show()
 	frame_distance = 0
 	_hud()
+	_save_city()
+
+func _save_city(with_feet := false) -> void:
+	if not campaign:return
+	var state := {"room":art.room,"spawn":spawn_key,"view":saw_view,"inn":inn.stage,"journey":journey_stage,"road":road_destination,"bay":bike.bay,"park_face":bike.parked_face}
+	if mode=="rail" and is_instance_valid(rail):
+		state.room=rail.room_id
+		if with_feet:state.feet=rail.feet
+	elif with_feet and mode=="street" and not bike.mounted:state.feet=art.feet
+	if not String(state.room).is_empty():Onward.remember(book,9,state)
+
+func _bind_resident() -> void:
+	residents.bind(book,art.room,locations.current)
+	approach=Vector2.INF
+	if not is_instance_valid(residents.actor):return
+	# Use the authored speaker position. A counter or banister may separate
+	# the speaker from the nearest navigable spot where a player can talk.
+	var path := nav.route(art.feet,residents.actor.position,true)
+	if not path.is_empty():approach=path[-1]
+	if approach.is_finite() and approach.distance_to(residents.actor.position)<=64:return
+	var best := INF
+	for x in range(-64,65,8):
+		for y in range(-64,65,8):
+			var distance := Vector2(x,y).length()
+			if distance>64 or distance>=best:continue
+			var pos:Vector2=residents.actor.position+Vector2(x,y)
+			if not nav.clear(pos):continue
+			path=nav.route(art.feet,pos,true)
+			if not path.is_empty() and path[-1].distance_to(pos)<12:
+				best=distance
+				approach=path[-1]
+
+func _resident_done() -> void:
+	_bind_resident()
+	_hud()
+
+func _awaiting(key:String) -> Dictionary:
+	if not campaign:return {}
+	var check: Array = []
+	match art.room:
+		"cq_jiaochangkou_upper":
+			if key in ["to_shibati","to_linjiangmen"]:check=[art.room]
+			if key=="to_linjiangmen":check=Onward.copy.route.slice(0,4)
+		"cq_shibati_lower":
+			if key=="to_food_lane":check=[art.room]
+		"cq_food_lane":
+			if key=="to_hotpot_shop":check=[art.room]
+			if key=="to_jiefangbei":check=[art.room,"cq_hotpot_shop"]
+		"cq_jiefangbei":
+			if key=="to_hongyadong":check=[art.room]
+		"cq_hongyadong_upper":
+			if key=="to_riverfront":check=[art.room]
+		"cq_yuzhong_roads":
+			if key=="to_hongyadong":check=Onward.copy.route.slice(0,5)
+	if check.is_empty():return {}
+	for room in check:
+		var pending_item := Onward.Residents.next_for_room(book,room)
+		if not pending_item.is_empty():return pending_item
+	return {}
 
 func _promenade() -> void:
 	var hosts: Node = locations.current.get_node_or_null("Promenades")
@@ -267,6 +366,7 @@ func frame() -> void:
 	player.frame_coords = Vector2i(facing,int(frame_distance/12.0)%4)
 
 func goal_key() -> String:
+	if campaign and not residents.item.is_empty():return REQUIRED
 	if art.room==bike.ROAD:
 		if not bike.mounted:return road_destination
 		var exit_bays := {"to_food_lane":"shibati","to_clock":"jiefangbei","to_hongyadong":"cangbai"}
@@ -304,6 +404,7 @@ func radius(key: String) -> float:
 	return USE_RADIUS if markers.has(key) and not talkers.has(key) else 49.0
 
 func anchor(key: String) -> Vector2:
+	if key==REQUIRED:return approach
 	if bike.is_road(self):
 		if key=="mount":return bike.parked_access(self)
 		if key=="park":
@@ -336,6 +437,7 @@ func verbs() -> Dictionary:
 	for key in scopes[art.room].get("fixtures",{}):
 		if markers.has(key):out[key] = scopes[art.room].fixtures[key]
 	inn.verbs(self,out)
+	if campaign and is_instance_valid(residents.actor):out[REQUIRED]=Onward.copy.talk+residents.item.speaker
 	return out
 
 func refresh() -> void:
@@ -358,6 +460,9 @@ func refresh() -> void:
 	if bike.is_road(self):
 		var distance:float=art.feet.distance_to(bike.parked_access(self))
 		if distance<radius("mount") and distance<closest:active="mount"
+	if campaign:
+		residents.prompt(art.feet)
+		if is_instance_valid(residents.actor) and art.feet.distance_to(approach)<46:active=REQUIRED
 	action.visible = not active.is_empty()
 	if action.visible:action.text = ("" if touch else "E   ")+verbs()[active]
 
@@ -369,6 +474,10 @@ func tap(at: Vector2) -> void:
 	if bike.mounted:
 		pending = ""
 		input_nav.target(art.feet,position_on_map,false)
+		return
+	if campaign and is_instance_valid(residents.actor) and Rect2(residents.actor.position-Vector2(23,73),Vector2(46,81)).has_point(position_on_map):
+		pending=REQUIRED
+		if not input_nav.target(art.feet,approach,true):pending=""
 		return
 	var best := TAP_RADIUS
 	pending = ""
@@ -389,6 +498,7 @@ func tap(at: Vector2) -> void:
 		pending = ""
 
 func _unhandled_input(event: InputEvent) -> void:
+	if mode=="resident":return
 	if mode=="rail":
 		if event.is_action_pressed("ui_cancel") and is_instance_valid(rail) and rail.ride_time<0:
 			get_viewport().set_input_as_handled()
@@ -411,6 +521,19 @@ func interact() -> void:
 	if mode=="street" and not active.is_empty():use(active)
 
 func use(key: String) -> void:
+	if campaign and not bike.mounted:
+		if key==REQUIRED and is_instance_valid(residents.actor):
+			_clear()
+			mode="resident"
+			$Overlay/Leave.hide()
+			residents.start(self,book,func():
+				$Overlay/Leave.show()
+				_resident_done())
+			return
+		var wait:=_awaiting(key)
+		if not wait.is_empty():
+			_note(wait.speaker,Onward.copy.blocked+wait.objective+(" ("+String(scopes[wait.room].title)+")" if wait.room!=art.room else ""),_hud)
+			return
 	if bike.mounted:
 		if key=="park":bike.dismount(self)
 		return
@@ -518,7 +641,36 @@ func finish_reveal() -> void:
 		ending = "Dinner’s on at Auntie Zhou’s. Her shop is still open if you want to help with the orders."
 	if food.completed(self,"share_hotpot"):
 		ending = "A photo lights up your phone. It’s your empty bowl, with a note from Auntie Zhou: ‘Next time, stay for two.’"
-	_note("HONGYADONG · AFTER DARK",ending,_hud)
+	if campaign:
+		_save_city()
+		_note(Onward.copy.cq_title,ending,_river_result)
+	else:_note("HONGYADONG · AFTER DARK",ending,_hud)
+
+func _river_result() -> void:
+	if not saw_view or not campaign:return
+	var next:=Onward.Residents.first_pending(book,4,9)
+	if Onward.Residents.finished_itinerary(book):
+		if not book.file.get_value(Onward.SECTION,"complete",false):
+			book.file.set_value(Onward.SECTION,"complete",true)
+			book.save()
+		_note(Onward.copy.cq_title,Onward.copy.cq_done,_hud)
+	elif next.is_empty():
+		_note(Onward.copy.cq_title,Onward.copy.cq_explore,_hud)
+	else:
+		var place := String(next.room).trim_prefix("cq_").capitalize()
+		_clear()
+		_frame(next.speaker,Onward.copy.cq_back+place+": "+next.objective+".")
+		chat_primary=_button(Onward.copy.stay,Rect2(125,286,153,32),_hud,true)
+		if int(next.chapter)<9:
+			_button("Revisit "+place,Rect2(288,286,235,32),_visit_earlier.bind(next))
+
+func _visit_earlier(item:Dictionary) -> void:
+	_save_city()
+	if int(item.chapter)==8:
+		Onward.remember(book,8,{"room":item.room,"origin":"wulingyuan_south_gate","spawn":"Arrival"})
+		Onward.go(get_tree(),book,8)
+	elif int(item.chapter) in [4,5,6,7]:
+		Onward.revisit(get_tree(),book,item.room,item.chapter)
 
 func _hud() -> void:
 	_drop_cards()
@@ -551,6 +703,9 @@ func _hud() -> void:
 		var goal_title := {"to_clock":"the clock square","to_hongyadong":"Hongyadong","to_food_lane":"the food lane"}
 		var place:String=goal_title.get(road_destination,"your next stop")
 		$HUD/Header/Goal.text = ("Follow the green cycle track to %s. Park at a P sign." if bike.mounted else "Walk to %s or take your moped from its P bay.") % place
+	if campaign:
+		if not residents.item.is_empty():$HUD/Header/Goal.text=residents.item.objective
+		_save_city()
 	stick.visible = touch
 	frame()
 	bike.frame(self,0.0)

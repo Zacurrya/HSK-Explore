@@ -212,7 +212,7 @@ func run() -> void:
 	use("NPCs/Driver","talk")
 	game.advance()
 	use("Exits/Next","bailong_station")
-	approach(Vector2(414,1254))
+	approach(Vector2(404,1252)) # Walkable centre beside the platform approach lip.
 	use("NPCs/Attendant","talk")
 	game.advance()
 	use("Exits/Next","lift_up")
@@ -249,7 +249,7 @@ func run() -> void:
 	approach(Vector2(1080,299))
 	approach(Vector2(783,302))
 	await shot("bridge")
-	approach(Vector2(524,283))
+	approach(Vector2(524,292)) # Footprint clears the north bridge edge.
 	use("Exits/Previous","wulingyuan_south_gate")
 	use("Exits/Trip","gate")
 	game.skip()

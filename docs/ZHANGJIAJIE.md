@@ -1,19 +1,19 @@
 # Chapter 8: Mei’s photograph
 
-**Playable development route, not an eighth unlocked campaign slot.** Select **Scene preview → Chapter drafts → Zhangjiajie · Mei’s photograph**, open
+**Campaign:** after the Yellow Crane Tower review, choose **Ride to Zhangjiajie**. Orange-bubble residents, Mei’s ridge photograph and the Tianmen summit call lead to the road to Chongqing. **Isolated preview:** select **Scene preview → Chapter drafts → Zhangjiajie · Mei’s photograph**, open
 `scenes/dev/zhangjiajie_trail.tscn` and press F6 in Godot, or from the project root:
 
 ```sh
 godot res://scenes/dev/zhangjiajie_trail.tscn
 ```
 
-Walk with the arrows, WASD, stick or tap. Tap a person, fixture or trail entrance to walk over and interact, or press E / Enter nearby. Skip the lift, photograph or mountain reveal with Skip, E, Enter or Escape. Leave preview (Escape during exploration) returns to the scene list when launched from the picker, or the title when launched directly. The current avatar and voice are used, but the story, learned vocabulary, travel unlocks and photo progress are not written back.
+Walk with the arrows, WASD, stick or tap. Tap a person, fixture or trail entrance to walk over and interact, or press E / Enter nearby. Skip the lift, photograph or mountain reveal with Skip, E, Enter or Escape. Leave preview (Escape during exploration) returns to the scene list when launched from the picker, or the title when launched directly. The current avatar and voice are used, but in preview the story, learned vocabulary, travel unlocks and photo progress are not written back. In the campaign, **Save and leave** checkpoints the native area; **Continue** resumes it.
 
 Mei wants to retake an old photograph for her father. Ask her at the **South Gate** about the print. At **Golden Whip Stream**, take either the lower stepping stones or the upper wooden bridge. Both lead to the **Shuirao Simen** shuttle stop. Board for **Bailong**, walk up to the centre car and watch the valley floor drop away. At **Yuanjiajie**, compare the first lookout with the print, follow the lower timber walk, climb back to Mei and take the photo. You can retrace the entire route. The optional right/left prompts reuse 右 and 左 from Suzhou with recorded speech, tones above the Hanzi and on-demand hints; they never award a successful recall.
 
 ## A second morning at Tianmen
 
-After the photograph, take the new left-hand doorway icon on Mei’s terrace. The party spends the night back in town before visiting **Tianmen Mountain**, not the next peak along the ridge. For a short preview use the Tiānmén sign below the South Gate spawn instead. Each return takes you back to the entry you used.
+After the photograph, use the left-hand trail entrance on Mei’s terrace. The party spends the night back in town before visiting **Tianmen Mountain**, not the next peak along the ridge. For a short preview use the Tiānmén sign below the South Gate spawn instead. Each return takes you back to the entry you used.
 
 The painted pan begins at Visitor Square. Replay it with the Look up action at the foot of the stairs. Walk up the centre with one continuous hold, use successive taps, or stop on the five named terraces. The step count comes from each row’s authored `risers` tile metadata, not time or distance walked: you can wander on a landing, descend or turn around without gaining extra steps. The straight ascent takes about 40 seconds. The third terrace’s wish changes the call with Mei’s father at the cave. The optional 水 cue is available only if the word is in the current book; a fresh save gets an ordinary conversation. Neither the optional cue nor the signs award vocabulary progress. Walk all the way back down or take the left-hand shortcut to the square.
 

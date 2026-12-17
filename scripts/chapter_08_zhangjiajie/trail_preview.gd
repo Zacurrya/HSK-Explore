@@ -1,6 +1,11 @@
 extends Control
 @onready var heading := $HUD/Header/GoalHeading
-## Save-isolated playable route. No chapter unlock or campaign save mutation.
+## Shared authored route. Only a deliberate Wuhan handoff enables campaign persistence.
+const Onward := preload("res://scripts/journey/beyond_wuhan.gd")
+var campaign := false
+var residents := Onward.new()
+var arriving := ""
+var can_return := false
 const Book := preload("res://scripts/journey/word_book.gd")
 const Traveller := preload("res://scripts/characters/traveller.gd")
 const Catalog := preload("res://scripts/journey/dialogue_catalog.gd")
@@ -34,7 +39,11 @@ var beats: Array = []
 var scenery: Array[Sprite2D] = []
 
 func _ready() -> void:
-	book.memory_only = true
+	book.memory_only = not campaign
+	if not campaign and book.file.has_section("dialogue_completed"):
+		for id in book.file.get_section_keys("dialogue_completed"):
+			if id.begins_with("zjj."):book.file.erase_section_key("dialogue_completed",id)
+	if campaign:$HUD/Close.text=Onward.copy.leave
 	traveller.get_node("Sprite").texture = Traveller.player_sheet(book.avatar,book.look)
 	action.pressed.connect(interact)
 	if from_picker:$HUD/Close.text = "Scene list"
@@ -42,9 +51,19 @@ func _ready() -> void:
 	$HUD/Skip.pressed.connect(skip)
 	$HUD/Note/Continue.pressed.connect(advance)
 	$HUD/Note/Hint.pressed.connect(hint)
-	visit("wulingyuan_south_gate",false)
+	var state := Onward.read_state(book,8) if campaign else {}
+	park_origin=state.get("origin",park_origin)
+	var room := String(state.get("room","wulingyuan_south_gate"))
+	if not content.has(room) or not content[room] is Dictionary or not content[room].has("name"):room="wulingyuan_south_gate"
+	visit(room,false,state.get("spawn",""))
+	if state.has("feet") and motion.clear(state.feet):
+		traveller.position=state.feet
+		frame_world()
+		find_active()
+	_save_place(true)
 
 func leave() -> void:
+	_save_place(true)
 	get_tree().change_scene_to_file("res://scenes/ui/scene_preview_picker.tscn" if from_picker else "res://scenes/ui/main_menu.tscn")
 
 func visit(key:String, returning:bool, spawn:String = "") -> void:
@@ -73,6 +92,13 @@ func visit(key:String, returning:bool, spawn:String = "") -> void:
 		if obj.has_meta("parallax"):
 			scenery.append(obj)
 	motion.setup(places)
+	arriving=spawn
+	can_return=false
+	if campaign:
+		_bind_resident()
+		if key=="wulingyuan_south_gate":
+			points.append(places.current.get_node("SpawnPoints/Arrival"))
+		_save_place()
 	$HUD/Header/Area.text = "08   /   "+content[key].name
 	$HUD/Header/Goal.text = content[key].objective
 	$Water.volume_db = -12 if key=="golden_whip_stream" else -23 if key in ["wulingyuan_south_gate","shuirao_simen"] else -65
@@ -80,6 +106,29 @@ func visit(key:String, returning:bool, spawn:String = "") -> void:
 	set_mode("walk")
 	frame_world()
 	find_active()
+
+func _save_place(with_feet := false) -> void:
+	if not campaign or not is_instance_valid(places) or not is_instance_valid(places.current):return
+	var state := {"room":places.current_key,"origin":park_origin,"spawn":arriving}
+	if with_feet and mode=="walk":state.feet=traveller.position
+	Onward.remember(book,8,state)
+
+func _bind_resident() -> void:
+	var last = residents.actor
+	if is_instance_valid(last) and not last.has_meta("dialogue_id"):
+		points.erase(last)
+	residents.bind(book,places.current_key,places.current)
+	if is_instance_valid(residents.actor) and residents.actor not in points:
+		points.append(residents.actor)
+
+func _resident_done() -> void:
+	set_mode("walk")
+	_bind_resident()
+	frame_world()
+	find_active()
+
+func _finished_mountain() -> bool:
+	return campaign and book.encounter_completed(PHOTO) and book.encounter_completed(CALL) and Onward.Residents.chapter_complete(book,8)
 
 func set_mode(value:String) -> void:
 	mode = value
@@ -170,12 +219,21 @@ func frame_world() -> void:
 	if places.current_key=="yuanjiajie_ridge":
 		$HUD/Header/Goal.text = content.done if book.encounter_completed(PHOTO) else content.yuanjiajie_ridge.objective
 
+	if campaign:
+		if not residents.item.is_empty():$HUD/Header/Goal.text=residents.item.objective
+		elif places.current_key==LADDER and _finished_mountain():$HUD/Header/Goal.text=Onward.copy.ch8_done
+		elif places.current_key=="wulingyuan_south_gate" and not book.encounter_completed(PHOTO):$HUD/Header/Goal.text=content.wulingyuan_south_gate.next
+
 func available(point:Node2D) -> bool:
+	if campaign and point.name=="Arrival" and not can_return:return false
+	if campaign and point.name=="Trip" and not book.encounter_completed(PHOTO):return false
 	# The shortcut at the South Gate is always open. On the ridge finish
 	# the photo first, so the day trip never steals the current objective.
 	return not (point.name=="Trip" and places.current_key=="yuanjiajie_ridge" and not book.encounter_completed(PHOTO))
 
 func find_active() -> void:
+	if campaign and places.current_key=="wulingyuan_south_gate" and not can_return:
+		can_return=traveller.position.distance_to(places.point("SpawnPoints/Arrival",traveller.position))>62
 	var best := 62.0
 	active = null
 	for p in points:
@@ -196,6 +254,12 @@ func find_active() -> void:
 		"yuanjiajie_ridge":focus = "Exits/Trip" if book.encounter_completed(PHOTO) else "Objectives/Photo"
 		"tianmen_ladder":focus = "Objectives/Descent" if book.encounter_completed(CALL) else "Objectives/Call"
 	var goal:Node2D = places.current.get_node_or_null(focus)
+	if campaign:
+		residents.prompt(traveller.position)
+		if is_instance_valid(residents.actor) and traveller.position.distance_to(residents.actor.position)<54:
+			active=residents.actor
+	if campaign and is_instance_valid(residents.actor):goal=residents.actor
+	elif campaign and places.current_key==LADDER and _finished_mountain():goal=places.current.get_node("Objectives/Call")
 	if goal!=null:heading.point(goal.position-traveller.position,active!=goal and available(goal))
 	else:heading.point(Vector2.ZERO,false)
 	$HUD/Header/Goal.offset_left = 30 if heading.visible else 11
@@ -205,9 +269,14 @@ func find_active() -> void:
 		if active.get_meta("interaction",false):
 			var key := "back" if active.name=="Previous" else String(active.name).to_lower()
 			verb = content[places.current_key][key]
+		if campaign:
+			if active==residents.actor:verb=Onward.copy.talk+residents.item.speaker
+			elif active.name=="Arrival":verb=Onward.copy.return7
+			elif active.name=="Call" and _finished_mountain():verb=Onward.copy.ride9
 		action.text = ("" if touch else "E   ")+verb
 
 func _unhandled_input(event:InputEvent) -> void:
+	if mode=="resident":return
 	if event.is_action_pressed("ui_cancel"):
 		if mode=="walk":leave()
 		elif mode=="talk":advance()
@@ -248,6 +317,23 @@ func interact() -> void:
 	if not active or mode!="walk":return
 	var item := active
 	active = null
+	if campaign:
+		if item==residents.actor:
+			set_mode("resident")
+			residents.start(self,book,_resident_done)
+			return
+		if item.name=="Arrival" and places.current_key=="wulingyuan_south_gate":
+			_save_place(true)
+			Onward.go(get_tree(),book,7)
+			return
+		if item.name=="Call" and _finished_mountain():
+			book.file.set_value(Onward.SECTION,"mountain_photo_trip",true)
+			_save_place(true)
+			Onward.go(get_tree(),book,9)
+			return
+		if item.name in ["Next","Trip"] and not residents.item.is_empty():
+			plaque(Onward.copy.blocked+residents.item.objective)
+			return
 	var backwards := item.name=="Previous"
 	if item.has_meta("destination"):
 		var to:String = item.get_meta("destination")

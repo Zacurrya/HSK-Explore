@@ -156,7 +156,7 @@ func _practice() -> void:
 			lessons += 1
 			var before: int = game.book.attempts
 			game._interact()
-			_check(_button("Keep walking") and game.walking and game.book.attempts==before,"No duplicate practice score: "+id)
+			_check((_button("Keep walking") or _button("Continue")) and game.walking and game.book.attempts==before,"No duplicate practice score: "+id)
 
 func _transfer(index: int, backwards: bool) -> void:
 	var here: String = ROOMS[index]
@@ -226,6 +226,9 @@ func _test() -> void:
 	stick = preload("res://scenes/ui/touch_joystick.tscn").instantiate()
 	game.add_child(stick)
 	game.player_motion.touch_stick = stick
+	# Keep these optional-dialogue and navigation fixtures independent of main-path drills.
+	for local_room in ROOMS:
+		preload("res://tests/helpers/road_resident_driver.gd").completed_local_turns_fixture(game.book,local_room)
 	for room in ROOMS.slice(0,-1):
 		game.book.file.set_value("book","jiangnan",room)
 		game.chapter.start(game)

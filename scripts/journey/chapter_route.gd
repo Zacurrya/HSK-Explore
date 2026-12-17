@@ -34,12 +34,50 @@ const LEGACY_WUHAN := {
 	"wuhan_lakeside":"yellow_crane_approach",
 	"campus_cinema":"dream_plaza_upper_gallery"
 }
+const Onward := preload("res://scripts/journey/beyond_wuhan.gd")
 var wuhan_finale := preload("res://scripts/chapter_07_wuhan/wuhan_finale.gd").new()
 
 var game
 var stage := ""
 var data: Dictionary
 var active := false
+const Residents := preload("res://scripts/journey/road_residents.gd")
+var resident: Dictionary = {}
+var base_objective: Dictionary = {}
+var resident_open := false
+
+func _sync_resident() -> void:
+	resident = {}
+	var loc = game.art.locations
+	if not is_instance_valid(loc) or not is_instance_valid(loc.current):return
+	loc.required_actor = null
+	if base_objective.is_empty():return
+	for key in base_objective: game.current[key]=base_objective[key]
+	var entry := Residents.next_for_room(game.book,stage)
+	if entry.is_empty():return
+	var actor = loc.current.get_node_or_null(entry.actor)
+	if not actor:
+		push_error("Missing resident "+entry.actor+" in "+stage)
+		return
+	var point:Vector2=loc.dialogue_position(actor)
+	var marker = loc.current.get_node_or_null("Objectives/"+String(actor.name))
+	if is_instance_valid(marker):point=loc.dialogue_position(marker)
+	else:point+=Vector2(0,15)
+	loc.required_actor=actor
+	resident=entry
+	game.current.x=point.x
+	game.current.y=point.y
+	game.current.objective=entry.objective
+
+func near_resident() -> bool:
+	return active and not resident.is_empty() and game.art.feet.distance_to(Vector2(game.current.x,game.current.y))<46
+
+func _meet_resident() -> void:
+	if resident_open or not near_resident():return
+	resident_open=true
+	game._clear()
+	Residents.start(game,game.book,resident,func():resident_open=false;hud())
+
 
 func _init() -> void:
 	stops.merge(JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/crossings.json")))
@@ -67,6 +105,8 @@ func enter(id: String, restoring := false, from_previous := false) -> void:
 	# A new room/stop owns its own narrative. No delayed Lin Tao text survives it.
 	if not game.tao_alert_text.is_empty():
 		game._clear()
+	resident={}
+	base_objective={}
 	var previous_stop := stage
 	if id=="together":
 		game.book.file.set_value("visited_suzhou","reunited",true)
@@ -211,6 +251,8 @@ func enter(id: String, restoring := false, from_previous := false) -> void:
 			a.picked = false
 		game.book.file.set_value("book","jiangnan",stage)
 	ExpressTrip.enter(game,previous_stop,restoring)
+	if int(data.get("chapter",0)) in [4,5,6,7]:
+		base_objective={"x":game.current.x,"y":game.current.y,"objective":game.current.objective}
 	if id==noodle_alley.STAGE:
 		noodle_alley.enter(game)
 	game.book.save()
@@ -246,6 +288,7 @@ func _finish_tao_walk_review() -> void:
 
 func hud() -> void:
 	suzhou.objective()
+	_sync_resident()
 	if data.has("followup") and suzhou.visited(stage+"_first_exchange") and not suzhou.visited(stage):
 		game.current.objective = data.followup_objective
 	game._hud()
@@ -254,7 +297,10 @@ func hud() -> void:
 	a.marker_y = game.current.y
 	if a.room in a.hongqiao.dining.ROOMS:
 		a.marker = 0
-	a.story_npc = stage in ["bridge","lobby","rail_desk","suzhou_market","suzhou_garden"] or data.has("npc") or tao_intro_pending() or a.locations.story_bubble(a.room,stage)!=null
+	a.story_npc = not resident.is_empty() or stage in ["bridge","lobby","rail_desk","suzhou_market","suzhou_garden"] or data.has("npc") or tao_intro_pending() or a.locations.story_bubble(a.room,stage)!=null
+	if not resident.is_empty():
+		# The physical resident already owns a bubble; suppress the generic feet-target duplicate.
+		a.marker=0
 	if tao_intro_pending():
 		_track_tao()
 	elif not story_target_available():
@@ -330,11 +376,17 @@ func near_exit() -> String:
 	if back!=null and game.art.feet.distance_to(back.position)<32:
 		return String(back.get_meta("destination"))
 	for gate in game.art.day.exits:
+		if not resident.is_empty() and gate.to==data.next:continue
 		if game.art.feet.distance_to(Vector2(gate.x,gate.y))<32:
 			return gate.to
 	return ""
 
 func interact() -> void:
+	if not resident.is_empty():
+		if near_resident():_meet_resident();return
+		# Going back is harmless. Do not let an activity trigger remotely or a forward exit skip it.
+		var other := near_exit()
+		if other.is_empty():return
 	if PEARL_GATE.at_window(game):
 		if not is_instance_valid(station_arrival_view):
 			game._clear()
@@ -382,7 +434,7 @@ func interact() -> void:
 	game._clear()
 	if data.get("final_hsk1",false):
 		var repeat: bool = game.book.file.get_value("wuhan_finale","complete",false)
-		wuhan_finale.start(game,hud if repeat or game.is_scene_preview() else _road_recap)
+		wuhan_finale.start(game,hud if game.is_scene_preview() else (_offer_zhangjiajie if repeat else _road_recap))
 		return
 	if data.has("challenge"):
 		_moped_checkpoint()
@@ -536,13 +588,22 @@ func _road_recap(restoring := false) -> void:
 		game.book.file.set_value("road_recaps",stage,true)
 		if data.get("final_hsk1",false):
 			game.book.save()
-			hud()
+			_offer_zhangjiajie()
 		else:
 			# enter() persists the acknowledgement together with the new road.
 			enter(data.next)
 	)
 	if restoring:
 		station_arrival_view.skip_shot()
+
+func _offer_zhangjiajie() -> void:
+	if game.is_scene_preview() or not game.book.file.get_value("wuhan_finale","complete",false):
+		hud()
+		return
+	game._clear()
+	game._frame(Onward.copy.wuhan_title,Onward.copy.wuhan_offer)
+	game._button(Onward.copy.stay,Rect2(119,287,150,31),hud)
+	game._button(Onward.copy.ride8,Rect2(300,287,215,31),Onward.go.bind(game.get_tree(),game.book,8),true)
 
 func preview_pearl_gate() -> void:
 	if not game.is_scene_preview() or stage!=PEARL_GATE.GATE or is_instance_valid(station_arrival_view):

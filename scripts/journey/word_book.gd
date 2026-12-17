@@ -28,6 +28,8 @@ func _init() -> void:
 		for item in scene.new_words:
 			words[item.word] = [item.pinyin, item.meaning]
 	words.merge(route.supplement, true)
+	# Dictionary availability is not introduction. Previously saved records and authored glosses win.
+	words.merge(JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/road_residents/words.json")),false)
 	for item in route.get("encounters",[]):
 		if item.has("word"):
 			words[item.word] = [item.pinyin,item.meaning]

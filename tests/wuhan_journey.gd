@@ -109,6 +109,9 @@ func _run() -> void:
 		stick = preload("res://scenes/ui/touch_joystick.tscn").instantiate()
 		game.add_child(stick)
 		game.player_motion.touch_stick = stick
+	# Keep these optional-dialogue and navigation fixtures independent of main-path drills.
+	for local_room in LEVELS:
+		preload("res://tests/helpers/road_resident_driver.gd").completed_local_turns_fixture(game.book,local_room)
 	for legacy in game.chapter.LEGACY_WUHAN:
 		game.book.file.set_value("book","jiangnan",legacy)
 		game.chapter.start(game)

@@ -53,6 +53,7 @@ func _run() -> void:
 	while not seen.has(game.chapter.stage):
 		var stage: String = game.chapter.stage
 		seen[stage] = true
+		assert(preload("res://tests/helpers/road_resident_driver.gd").walk_and_talk(game),"Required residents at "+stage)
 		var goal := Vector2(game.current.x,game.current.y)
 		var path: PackedVector2Array = game.art.locations.authored_walk_path(game.art.feet,goal)
 		assert(not path.is_empty() and path[-1].distance_to(goal)<20,"Blocked route or objective: "+stage+" "+str(goal))

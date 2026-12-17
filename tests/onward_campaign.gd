@@ -1,0 +1,211 @@
+extends SceneTree
+## Entry-level integration: an actual old Wuhan save, real native controls, resident UI,
+## side paths, preview isolation, Continue/reentry and no phantom completion on load.
+const Road := preload("res://scripts/journey/beyond_wuhan.gd")
+const Book := preload("res://scripts/journey/word_book.gd")
+const MENU := "res://scenes/ui/main_menu.tscn"
+var game
+var steps := 0
+var shots := ""
+func _initialize() -> void:_run.call_deferred()
+func swap(path:String) -> void:
+	change_scene_to_file(path)
+	await scene_changed
+	game=current_scene
+func room_ready() -> void:
+	await scene_changed
+	game=current_scene
+	if OS.get_environment("ONWARD_PHONE")=="1" and "touch" in game:
+		game.touch=true
+		if "rail" in game and is_instance_valid(game.rail):game.rail.force_touch=true
+func button(host, caption:String) -> bool:
+	for b:Button in host.find_children("*","Button",true,false):
+		if b.text==caption and b.is_visible_in_tree() and not b.disabled:
+			b.pressed.emit();return true
+	return false
+func resume_menu() -> void:
+	await swap(MENU)
+	assert(game.continue_button.visible)
+	game.continue_button.pressed.emit()
+	await room_ready()
+func shot(label:String) -> void:
+	if shots.is_empty():return
+	await process_frame
+	await RenderingServer.frame_post_draw
+	assert(root.get_texture().get_image().save_png(shots.path_join(label+".png"))==OK)
+func answer() -> void:
+	var panel
+	for p in game.get_children():
+		if p is CanvasLayer and p.get_script()!=null and p.get_script().resource_path.ends_with("road_resident_lesson.gd") and not p.is_queued_for_deletion():
+			panel=p
+	assert(is_instance_valid(panel))
+	var guard:=0
+	while not panel.closed:
+		guard+=1;assert(guard<44,"did not finish "+str(panel.item.id))
+		match panel.page:
+			"recall":
+				var choice: String=panel.terms[panel.quiz_word][0]+" · "+panel.quiz_word
+				if not button(panel,choice):
+					var fields=panel.find_children("*","LineEdit",true,false)
+					assert(not fields.is_empty());fields[0].text_submitted.emit(panel.quiz_word)
+			"build":
+				for w in panel.item.answer:assert(button(panel,w),w)
+				assert(button(panel,"Check"))
+			_: assert(button(panel,"Continue"),str([panel.page,panel.item.id]))
+	steps+=1
+	await process_frame
+func trail_walk_to(p:Node2D) -> void:
+	game.tap(p.position+game.get_node("World").position)
+	for i in 1800:
+		game._process(.07)
+		if game.mode!="walk" or game.motion.path.is_empty():break
+func trail_residents() -> void:
+	var room:String=game.places.current_key
+	while not game.residents.item.is_empty():
+		var id:String=game.residents.item.id
+		await trail_walk_to(game.residents.actor)
+		assert(game.mode=="resident",str([room,id,game.traveller.position,game.residents.actor.position]))
+		if steps==0:await shot("01-first-conversation")
+		await answer()
+		assert(game.book.file.get_value(Road.Residents.RECORDS,id,false))
+		assert(game.places.current_key==room and game.mode=="walk")
+	print("Physical speakers and graded responses: ",room)
+func walk_gate(id:String) -> void:
+	var p:Node2D=game.places.current.get_node(id)
+	await trail_walk_to(p)
+func simulate_city_actor() -> void:
+	while not game.residents.item.is_empty():
+		assert(game.approach.is_finite(),str(game.residents.item))
+		game.tap(game.residents.actor.position+game.get_node("Street").position-Vector2(0,20))
+		for i in 1300:
+			game._process(.055)
+			if game.mode=="resident" or game.nav.path.is_empty():break
+		assert(game.mode=="resident",str([game.art.room,game.residents.item.id,game.art.feet,game.approach]))
+		await answer()
+func _run() -> void:
+	if OS.get_environment("PUDONG_TEST")!="1" or FileAccess.file_exists(Book.SAVE):quit(2);return
+	shots=OS.get_environment("ONWARD_SHOTS")
+	if OS.get_environment("ONWARD_PHONE")=="1":
+		root.content_scale_stretch=Window.CONTENT_SCALE_STRETCH_FRACTIONAL
+		root.size=Vector2i(844,390)
+	var book:=Book.new()
+	book.look=[3,2,2,1,2,3,1,0,0];book.player_name="Ming";book.avatar=3
+	for flag in ["electric_moped","checked_in","settled_in","first_night_complete"]:book.file.set_value("book",flag,true)
+	for key in {"complete":true,"correct":5,"questions":5}:book.file.set_value("wuhan_finale",key,{"complete":true,"correct":5,"questions":5}[key])
+	book.file.set_value("book","chapter",7);book.file.set_value("book","jiangnan",Road.JOIN)
+	book.file.set_value("visited_suzhou","complete",true)
+	book.remember(book.route.stops[-1].source)
+	await resume_menu()
+	assert(game.chapter.stage==Road.JOIN)
+	game.art.feet=Vector2(game.current.x,game.current.y)
+	game.chapter.interact()
+	assert(button(game,"Continue"))
+	await shot("wuhan-onward-offer")
+	assert(button(game,Road.copy.stay) and game.walking and not book.file.has_section(Road.SECTION))
+	game.chapter.interact();assert(button(game,"Continue"));assert(button(game,Road.copy.ride8))
+	await room_ready()
+	assert(game.campaign and game.places.current_key=="wulingyuan_south_gate" and not game.book.memory_only)
+	assert(game.book.player_name=="Ming" and game.book.avatar==3 and not game.book.file.has_section(Road.Residents.RECORDS))
+	await shot("00-south-gate")
+	# Visiting and processing frames must not grant objectives.
+	var initial_words: Dictionary=game.book.records.duplicate(true);var initial_attempts:int=game.book.attempts
+	game._process(.05)
+	var next:Node2D=game.places.current.get_node("Exits/Next")
+	game.active=next;game.interact();assert(game.mode=="talk");game.advance()
+	assert(game.places.current_key=="wulingyuan_south_gate" and game.book.records==initial_words and game.book.attempts==initial_attempts)
+	await trail_residents()
+	for next_room in ["golden_whip_stream","shuirao_simen","bailong_station","yuanjiajie_ridge"]:
+		await walk_gate("Exits/Next")
+		if game.mode=="lift_up":game.skip()
+		assert(game.places.current_key==next_room,next_room)
+		if next_room=="golden_whip_stream":
+			# Until the speaker is met, backward navigation must remain usable.
+			await walk_gate("Exits/Previous");assert(game.places.current_key=="wulingyuan_south_gate")
+			await walk_gate("Exits/Next");assert(game.places.current_key==next_room)
+			game.leave();await room_ready();assert(game.scene_file_path==MENU)
+			var saved:=Book.new()
+			var bytes:=FileAccess.get_sha256(Book.SAVE)
+			await swap(Road.FILES[8]);assert(not game.campaign and game.book.memory_only)
+			game.leave();await room_ready();assert(bytes==FileAccess.get_sha256(Book.SAVE))
+			await resume_menu();assert(game.places.current_key==next_room and game.book.records==saved.records)
+			var feet:Vector2=game.traveller.position
+			game.leave();await room_ready();await resume_menu()
+			assert(game.places.current_key==next_room and game.traveller.position==feet)
+		await trail_residents()
+	await walk_gate("Objectives/Photo");assert(game.mode=="photo");game.skip();game.advance()
+	await walk_gate("Exits/Trip");assert(game.mode=="gate");game.skip();await trail_residents()
+	await walk_gate("Objectives/Call")
+	assert(game.mode=="talk")
+	while game.mode=="talk":game.advance()
+	assert(game._finished_mountain() and Road.number(game.book)==8)
+	await walk_gate("Objectives/Call")
+	await room_ready()
+	assert(game.campaign and game.rail.room_id=="cq_liziba_viewpoint")
+	assert(not game.book.file.get_value(Road.SECTION,"complete",false))
+	# Last city's actual arrival supports a return trip without erasing the route.
+	assert(game.rail.interact_button.text!=Road.copy.return8 or not game.rail.interact_button.visible)
+	game.rail.feet=game.rail.space.get_node("Exits/WatchTrain").position;game.rail._update_target()
+	game.rail.feet=game.rail.space.get_node("SpawnPoints/StreetEntry").position
+	game.rail._update_target();assert(game.rail.interact_button.text==Road.copy.return8)
+	game.rail.interact_button.pressed.emit();await room_ready()
+	assert(game.places.current_key=="tianmen_ladder" and game._finished_mountain())
+	await walk_gate("Objectives/Call");await room_ready()
+	assert(game.campaign and game.rail.room_id=="cq_liziba_viewpoint")
+	# Traverse the same saved rail scenes and use their actual boarding affordance.
+	game.rail.open_room("cq_liziba_stairs");game.leave();await room_ready();await resume_menu()
+	assert(game.rail.room_id=="cq_liziba_stairs")
+	var rail = game.rail
+	rail.open_room("cq_liziba_platform");rail.railway_time=3.1
+	rail.nearest=rail.space.get_node("Exits/Train");rail.interact();assert(rail.ride_time>=0);rail.finish_ride()
+	await create_timer(.9).timeout
+	assert(rail.room_id=="cq_liziba_arrival")
+	rail.nearest=rail.space.get_node("Exits/UpperStreet");rail.interact()
+	assert(game.art.room=="cq_jiaochangkou_upper")
+	assert(not game.residents.item.is_empty())
+	game.use("to_shibati");assert(game.art.room=="cq_jiaochangkou_upper" and game.mode=="dialogue");assert(button(game,"Continue"))
+	var locations: Array=[["cq_jiaochangkou_upper","from_liziba"],["cq_shibati_lower","from_jiaochangkou"],["cq_food_lane","from_shibati"],["cq_hotpot_shop","from_food_lane"],["cq_jiefangbei","from_food_lane"],["cq_hongyadong_upper","from_jiefangbei"],["cq_hongyadong_river","from_upper"]]
+	for pair in locations:
+		if pair[0]!=game.art.room:game.enter(pair[0],pair[1])
+		await simulate_city_actor()
+		print("Physical speakers and graded responses: ",pair[0])
+		if pair[0]=="cq_shibati_lower":
+			var saved:=Book.new();var feet:Vector2=game.art.feet
+			game.leave();await room_ready();await resume_menu()
+			assert(game.art.room==pair[0] and game.book.attempts==saved.attempts and game.art.feet==feet)
+	assert(Road.Residents.chapter_complete(game.book,9))
+	game.use("RevealPoint");game.finish_reveal();assert(button(game,"Continue"))
+	assert(not game.book.file.get_value(Road.SECTION,"complete",false) and button(game,Road.copy.stay))
+	await shot("02-riverfront")
+	game.use("RevealPoint");game.finish_reveal();assert(button(game,"Continue"))
+	var missing:=Road.Residents.first_pending(game.book)
+	game._visit_earlier(missing);await room_ready()
+	assert(game.chapter.stage==missing.room and game.book.file.get_value("wuhan_finale","correct",0)==5)
+	# A separate full-coverage legacy fixture proves load alone still cannot award
+	# the ending. Scene entry, the act of watching, and results acceptance are distinct.
+	book=game.book
+	for room in Road.Residents._rooms:
+		for record in Road.Residents._rooms[room]:
+			book.file.set_value(Road.Residents.RECORDS,record.id,true)
+	for word in Road.Residents.lexicon:
+		if not book.records.has(word):
+			book.records[word]={"level":0,"due":0,"hits":0,"places":[],"review_after":0}
+		book.file.set_value("road_word_attempt_v1",word,true)
+	# The current curriculum defines completion as lexical AND frame coverage.
+	assert(not Road.Residents.finished_itinerary(book))
+	for skill in Road.Residents._skills:
+		book.file.set_value("road_grammar_first_v1",skill,true)
+	book.save()
+	assert(Road.Residents.finished_itinerary(book))
+	Road.go(self,book,9);await room_ready()
+	assert(game.art.room=="cq_hongyadong_river" and not game.book.file.get_value(Road.SECTION,"complete",false))
+	game.use("RevealPoint");game.finish_reveal()
+	assert(not game.book.file.get_value(Road.SECTION,"complete",false))
+	assert(button(game,"Continue"))
+	assert(game.book.file.get_value(Road.SECTION,"complete",false))
+	assert(game.book.file.get_value("wuhan_finale","correct",-1)==5)
+	await shot("03-full-itinerary")
+	assert(button(game,"Continue") and game.mode=="street")
+	unload_current_scene()
+	await create_timer(.5).timeout
+	print("PASS: real Wuhan handoff, ",steps," graded late residents, photo and summit before Chongqing, rail return, resident gates, same-save resume, preview isolation, explicit incomplete result and legacy return.")
+	quit()

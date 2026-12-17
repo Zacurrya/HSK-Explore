@@ -46,6 +46,9 @@ var walking_distance := 0.0
 var face := 3
 var ride_time := -1.0
 var changing := false
+var return_trip: Callable # Campaign only; previews keep all their original choices.
+var return_caption := ""
+var can_return := false
 var exit_delivered := false
 var connector := ""
 var cue_flash := 0.0
@@ -74,6 +77,7 @@ func open_room(id: String, enter := "StreetEntry") -> void:
 	bay.show()
 	$Traveller.show()
 	room_id = id
+	can_return = id=="cq_liziba_viewpoint" and enter!="StreetEntry"
 	walk_bounds = space.get_meta("bounds")
 	var marker := space.get_node_or_null("SpawnPoints/"+enter) as Marker2D
 	if marker==null:
@@ -174,6 +178,14 @@ func _update_target() -> void:
 	if aim!=null:heading.point(aim.position-feet,aim!=nearest and not exit_delivered)
 	else:heading.point(Vector2.ZERO,false)
 	cue.offset_left=32 if heading.visible else 12
+	if return_trip.is_valid() and room_id=="cq_liziba_viewpoint":
+		var entry:=space.get_node("SpawnPoints/StreetEntry") as Marker2D
+		if feet.distance_to(entry.position)>34:can_return=true
+		if can_return and feet.distance_to(entry.position)<minf(best,23):
+			nearest=entry
+			interact_button.text=return_caption
+			interact_button.show()
+			return
 	interact_button.visible = is_instance_valid(nearest)
 	if interact_button.visible:
 		interact_button.text = {
@@ -227,6 +239,9 @@ func interact() -> void:
 		finish_ride()
 		return
 	if nearest==null:
+		return
+	if return_trip.is_valid() and nearest==space.get_node_or_null("SpawnPoints/StreetEntry"):
+		return_trip.call()
 		return
 	var to := str(nearest.get_meta("destination"))
 	if to=="establishing":

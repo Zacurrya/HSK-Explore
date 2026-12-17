@@ -1,0 +1,3373 @@
+{
+	"hangzhou_guesthouse_lane": [
+		{
+			"id": "resident.hangzhou_guesthouse_lane.guesthouse_guest.1",
+			"room": "hangzhou_guesthouse_lane",
+			"actor": "NPCs/guesthouse_guest",
+			"speaker": "Guesthouse Guest",
+			"objective": "Talk to Guesthouse Guest",
+			"targets": [
+				"哪里",
+				"谁",
+				"怎么"
+			],
+			"opening": "I'm visiting too! Who are you looking for? How are you getting there?",
+			"model": [
+				"你",
+				"去",
+				"哪里"
+			],
+			"gloss": "Where are you going?",
+			"rule": "A question word stays where the answer belongs; don't add 吗. 谁 asks about a person; 哪里 asks about a place.",
+			"prompt": "Ask where I'm going, using 哪里.",
+			"answer": [
+				"你",
+				"去",
+				"哪里"
+			],
+			"skill": "question-position"
+		},
+		{
+			"id": "resident.hangzhou_guesthouse_lane.ambient_01.2",
+			"room": "hangzhou_guesthouse_lane",
+			"actor": "NPCs/ambient_01",
+			"speaker": "Laneside neighbour",
+			"objective": "Talk to Laneside neighbour",
+			"targets": [
+				"你",
+				"您",
+				"你好"
+			],
+			"opening": "I greet the host more formally than my friend. Try both greetings before the house fills up.",
+			"model": [
+				"您",
+				"好"
+			],
+			"gloss": "Hello (polite).",
+			"rule": "你 is the everyday you. 您 is the respectful you. 你好 is a whole greeting.",
+			"prompt": "Greet the host respectfully.",
+			"answer": [
+				"您",
+				"好"
+			],
+			"recovery": true
+		},
+		{
+			"id": "resident.longjing_tea_village.shopkeeper.2",
+			"room": "hangzhou_guesthouse_lane",
+			"actor": "NPCs/ambient_02",
+			"speaker": "Laneside shopkeeper",
+			"objective": "Talk to Laneside shopkeeper",
+			"targets": [
+				"店",
+				"商店",
+				"超市"
+			],
+			"opening": "This little shop sells tea. There's a larger supermarket further along the lane.",
+			"model": [
+				"商店",
+				"在",
+				"那边"
+			],
+			"gloss": "The shop is over there.",
+			"rule": "",
+			"prompt": "Build the complete Mandarin sentence meaning “The supermarket is over there.”",
+			"answer": [
+				"超市",
+				"在",
+				"那边"
+			],
+			"literal": "shop · at · over there"
+		}
+	],
+	"hangzhou_guesthouse": [
+		{
+			"id": "resident.hangzhou_guesthouse.host_grandma.1",
+			"room": "hangzhou_guesthouse",
+			"actor": "NPCs/host_grandma",
+			"speaker": "Grandma Sun",
+			"objective": "Talk to Grandma Sun",
+			"targets": [
+				"住",
+				"房间",
+				"天"
+			],
+			"opening": "Welcome! My spare room is upstairs. How many days will you stay?",
+			"model": [
+				"住",
+				"三",
+				"天"
+			],
+			"gloss": "Stay three days.",
+			"rule": "A duration can go after the action: 住三天 means stay three days.",
+			"prompt": "Tell the host you're staying two days. Just give the action and duration.",
+			"answer": [
+				"住",
+				"两",
+				"天"
+			],
+			"skill": "duration"
+		},
+		{
+			"id": "resident.hangzhou_guesthouse.host_grandpa.3",
+			"room": "hangzhou_guesthouse",
+			"actor": "NPCs/host_grandpa",
+			"speaker": "Grandpa Lu",
+			"objective": "Talk to Grandpa Lu",
+			"targets": [
+				"起床",
+				"早",
+				"早上"
+			],
+			"opening": "Morning! I get up early. Tea is already waiting.",
+			"model": [
+				"我",
+				"早上",
+				"起床"
+			],
+			"gloss": "I get up in the morning.",
+			"rule": "Put the time before the action, not at the end. Both 我早上起床 and 早上我起床 have the time before 起床.",
+			"prompt": "Say you get up in the morning, starting with 我.",
+			"answer": [
+				"我",
+				"早上",
+				"起床"
+			],
+			"skill": "time-before-action"
+		},
+		{
+			"id": "resident.hangzhou_guesthouse.host_grandma.4",
+			"room": "hangzhou_guesthouse",
+			"actor": "NPCs/host_grandma",
+			"speaker": "Grandma Sun",
+			"objective": "Talk to Grandma Sun",
+			"targets": [
+				"家",
+				"家人",
+				"爸爸"
+			],
+			"opening": "This is my home. These photos are of my family; that is my father.",
+			"model": [
+				"他",
+				"是",
+				"我",
+				"的",
+				"爸爸"
+			],
+			"gloss": "He is my father.",
+			"rule": "Remember how Tao said ‘my friend’ without de? We often do the same with close family members. Both versions are correct.",
+			"prompt": "Build the Mandarin phrase meaning “My father (use the shorter form).”.",
+			"answer": [
+				"我",
+				"爸爸"
+			],
+			"literal": "he · is · I · possessive · father"
+		}
+	],
+	"west_lake_walk": [
+		{
+			"id": "resident.west_lake_walk.dog_walker.1",
+			"room": "west_lake_walk",
+			"actor": "NPCs/dog_walker",
+			"speaker": "Dog Walker",
+			"objective": "Talk to Dog Walker",
+			"targets": [
+				"狗",
+				"猫",
+				"它"
+			],
+			"opening": "My dog is friendly; that cat prefers the shade.",
+			"model": [
+				"这",
+				"是",
+				"我",
+				"的",
+				"狗"
+			],
+			"gloss": "This is my dog.",
+			"rule": "Put the owner before 的 and the thing owned after it. 我的狗 means my dog.",
+			"prompt": "Tell the walker this is your cat (your line begins with 这).",
+			"answer": [
+				"这",
+				"是",
+				"我",
+				"的",
+				"猫"
+			],
+			"skill": "attributive-de"
+		},
+		{
+			"id": "resident.west_lake_walk.lake_photographer.2",
+			"room": "west_lake_walk",
+			"actor": "NPCs/lake_photographer",
+			"speaker": "Lake Photographer",
+			"objective": "Talk to Lake Photographer",
+			"targets": [
+				"它们",
+				"漂亮",
+				"好看"
+			],
+			"opening": "Look at the two cats. The lake is beautiful too.",
+			"model": [
+				"它们",
+				"很",
+				"好看"
+			],
+			"gloss": "They look lovely.",
+			"rule": "它 is it. Add 们 for a group: 它们 for animals or things, 她们 for women, 他们 for a male or mixed group.",
+			"prompt": "Say the animals look lovely.",
+			"answer": [
+				"它们",
+				"很",
+				"好看"
+			],
+			"skill": "plural-men"
+		},
+		{
+			"id": "resident.west_lake_walk.boat_visitor.3",
+			"room": "west_lake_walk",
+			"actor": "NPCs/boat_visitor",
+			"speaker": "Boat Visitor",
+			"objective": "Talk to Boat Visitor",
+			"targets": [
+				"好玩儿",
+				"觉得",
+				"高兴"
+			],
+			"opening": "I enjoyed the boat ride. What did you think?",
+			"model": [
+				"我",
+				"觉得",
+				"很",
+				"好玩儿"
+			],
+			"gloss": "I think it's fun.",
+			"rule": "",
+			"prompt": "Tell the visitor “I think it looks nice.”",
+			"answer": [
+				"我",
+				"觉得",
+				"很",
+				"好看"
+			],
+			"literal": "I · think · very · fun"
+		},
+		{
+			"id": "resident.west_lake_walk.boat_visitor.4",
+			"room": "west_lake_walk",
+			"actor": "NPCs/boat_visitor",
+			"speaker": "Boat passenger",
+			"objective": "Talk to Boat passenger",
+			"targets": [
+				"看",
+				"看见",
+				"小"
+			],
+			"opening": "Look through the reeds. Did you actually see the little boat, or just look for it?",
+			"model": [
+				"我",
+				"看见",
+				"了"
+			],
+			"gloss": "I saw it.",
+			"rule": "看 is the action of looking. 看见 tells us you actually saw something. 了 can mark the completed event.",
+			"prompt": "Say you saw it.",
+			"answer": [
+				"我",
+				"看见",
+				"了"
+			],
+			"recovery": true
+		}
+	],
+	"longjing_tea_village": [
+		{
+			"id": "resident.longjing_tea_village.tea_picker.1",
+			"room": "longjing_tea_village",
+			"actor": "NPCs/tea_picker",
+			"speaker": "Luo Yin",
+			"objective": "Talk to Luo Yin",
+			"targets": [
+				"爱",
+				"也",
+				"都"
+			],
+			"opening": "I love tea. My family likes it too; we all drink it.",
+			"model": [
+				"我们",
+				"都",
+				"喝",
+				"茶"
+			],
+			"gloss": "We all drink tea.",
+			"rule": "都 comes after the people it refers to and before what they do: 我们都喝茶.",
+			"prompt": "Tell the picker you all drink tea, starting with 我们.",
+			"answer": [
+				"我们",
+				"都",
+				"喝",
+				"茶"
+			],
+			"skill": "scope-dou"
+		},
+		{
+			"id": "resident.longjing_tea_village.tea_vendor.3",
+			"room": "longjing_tea_village",
+			"actor": "NPCs/tea_vendor",
+			"speaker": "Fang Lin",
+			"objective": "Talk to Fang Lin",
+			"targets": [
+				"卖",
+				"贵",
+				"便宜"
+			],
+			"opening": "I sell tea here. This one is expensive; that one is cheaper.",
+			"model": [
+				"这个",
+				"贵",
+				"那个",
+				"便宜"
+			],
+			"gloss": "This one is expensive; that one is cheap.",
+			"rule": "Practise the two price statements separately before contrasting them.",
+			"prompt": "Point at the cheaper tea and say “That one is cheap.”",
+			"answer": [
+				"那",
+				"个",
+				"便宜"
+			],
+			"literal": "this one · expensive · that one · cheap",
+			"alternatives": [
+				[
+					"那个",
+					"便宜"
+				]
+			]
+		},
+		{
+			"id": "resident.longjing_tea_village.tea_picker.5",
+			"room": "longjing_tea_village",
+			"actor": "NPCs/tea_picker",
+			"speaker": "Tea picker",
+			"objective": "Talk to Tea picker",
+			"targets": [
+				"茶",
+				"喝",
+				"喜欢"
+			],
+			"opening": "Leave one cup by my basket. I like drinking tea between rounds of picking.",
+			"model": [
+				"我",
+				"喜欢",
+				"喝",
+				"茶"
+			],
+			"gloss": "I like drinking tea.",
+			"rule": "喜欢 comes before the activity you like.",
+			"prompt": "Say you like drinking tea.",
+			"answer": [
+				"我",
+				"喜欢",
+				"喝",
+				"茶"
+			],
+			"recovery": true
+		},
+		{
+			"id": "resident.longjing_tea_village.shopkeeper.6",
+			"room": "longjing_tea_village",
+			"actor": "NPCs/shopkeeper",
+			"speaker": "Village shopkeeper",
+			"objective": "Talk to Village shopkeeper",
+			"targets": [
+				"买",
+				"钱",
+				"多少"
+			],
+			"opening": "We have one last packet. If the price label is hard to read, ask me how much it costs.",
+			"model": [
+				"多少",
+				"钱"
+			],
+			"gloss": "How much money?",
+			"rule": "多少钱 asks for a price. You don't need 吗 at the end.",
+			"prompt": "Ask the price.",
+			"answer": [
+				"多少",
+				"钱"
+			],
+			"recovery": true
+		}
+	],
+	"longjing_tea_shop": [
+		{
+			"id": "resident.longjing_tea_shop.tea_server.1",
+			"room": "longjing_tea_shop",
+			"actor": "NPCs/tea_server",
+			"speaker": "Cai Yu",
+			"objective": "Talk to Cai Yu",
+			"targets": [
+				"杯子",
+				"牛奶",
+				"包子"
+			],
+			"opening": "Could you bring a cup, some milk and a steamed bun?",
+			"model": [
+				"我",
+				"想",
+				"吃",
+				"一",
+				"个",
+				"包子"
+			],
+			"gloss": "I'd like to eat a steamed bun.",
+			"rule": "",
+			"prompt": "Build the complete Mandarin sentence meaning “I want two buns.”",
+			"answer": [
+				"我",
+				"要",
+				"两",
+				"个",
+				"包子"
+			],
+			"literal": "I · would like · eat · one · classifier · bun"
+		},
+		{
+			"id": "resident.longjing_tea_shop.breakfast_vendor.2",
+			"room": "longjing_tea_shop",
+			"actor": "NPCs/breakfast_vendor",
+			"speaker": "Gao Peng",
+			"objective": "Talk to Gao Peng",
+			"targets": [
+				"鸡蛋",
+				"苹果",
+				"水果"
+			],
+			"opening": "We also have eggs and apples. Apples are fruit.",
+			"model": [
+				"我",
+				"想",
+				"吃",
+				"苹果"
+			],
+			"gloss": "I'd like to eat an apple.",
+			"rule": "",
+			"prompt": "Choose an egg instead of an apple. Say “I'd like to eat an egg.”",
+			"answer": [
+				"我",
+				"想",
+				"吃",
+				"一",
+				"个",
+				"鸡蛋"
+			],
+			"literal": "I · would like · eat · apple"
+		},
+		{
+			"id": "resident.longjing_tea_shop.tea_vendor.3",
+			"room": "longjing_tea_shop",
+			"actor": "NPCs/tea_vendor",
+			"speaker": "Fang Lin",
+			"objective": "Talk to Fang Lin",
+			"targets": [
+				"呢",
+				"吧",
+				"还"
+			],
+			"opening": "I want tea. What about you? Let's have tea, then.",
+			"model": [
+				"我",
+				"要",
+				"茶"
+			],
+			"gloss": "I'd like tea.",
+			"rule": "After one person says what they want, a person or topic plus 呢 asks 'what about …?'",
+			"prompt": "Now turn to the guest and ask 'What about you?'",
+			"answer": [
+				"你",
+				"呢"
+			],
+			"skill": "topic-ne"
+		},
+		{
+			"id": "resident.longjing_tea_shop.tea_guests.4",
+			"room": "longjing_tea_shop",
+			"actor": "NPCs/tea_guests",
+			"speaker": "Tasting-table guest",
+			"objective": "Talk to Tasting-table guest",
+			"targets": [
+				"请",
+				"谢谢",
+				"不客气"
+			],
+			"opening": "I pass the cup; you thank me and I reply. The three expressions belong to different people in this exchange.",
+			"model": [
+				"请",
+				"喝",
+				"茶"
+			],
+			"gloss": "Please have some tea.",
+			"rule": "",
+			"prompt": "Invite a guest to have tea.",
+			"answer": [
+				"请",
+				"喝",
+				"茶"
+			],
+			"recovery": true
+		}
+	],
+	"huangshan_lodge": [
+		{
+			"id": "resident.huangshan_lodge.equipment_clerk.1",
+			"room": "huangshan_lodge",
+			"actor": "NPCs/equipment_clerk",
+			"speaker": "Chen Fei",
+			"objective": "Talk to Chen Fei",
+			"targets": [
+				"穿",
+				"衣服",
+				"件"
+			],
+			"opening": "It's cold. Which clothes will you wear?",
+			"model": [
+				"一",
+				"件",
+				"衣服"
+			],
+			"gloss": "One item of clothing.",
+			"rule": "Between a number and a noun, use the appropriate classifier. 件 counts pieces of clothing; 两 before a classifier means two.",
+			"prompt": "Ask for two items of clothing, using just the quantity and noun.",
+			"answer": [
+				"两",
+				"件",
+				"衣服"
+			],
+			"skill": "classifier-clothing"
+		},
+		{
+			"id": "resident.huangshan_lodge.lodge_helper.2",
+			"room": "huangshan_lodge",
+			"actor": "NPCs/lodge_helper",
+			"speaker": "Wang Tao",
+			"objective": "Talk to Wang Tao",
+			"targets": [
+				"后",
+				"里",
+				"外"
+			],
+			"opening": "One friend is behind the lodge; another is inside.",
+			"model": [
+				"在",
+				"房间",
+				"里"
+			],
+			"gloss": "Inside the room.",
+			"rule": "Words like 上、下、前、后、里、外 say where things are. A place goes before its position word.",
+			"prompt": "Tell the guest 'inside the room', beginning with 在.",
+			"answer": [
+				"在",
+				"房间",
+				"里"
+			],
+			"skill": "location-phrases"
+		},
+		{
+			"id": "resident.huangshan_lodge.lodge_host.3",
+			"room": "huangshan_lodge",
+			"actor": "NPCs/lodge_host",
+			"speaker": "Huang Yan",
+			"objective": "Talk to Huang Yan",
+			"targets": [
+				"半",
+				"一半",
+				"小时"
+			],
+			"opening": "We have half an hour before the group leaves. Half the group is already here.",
+			"model": [
+				"半",
+				"小时"
+			],
+			"gloss": "Half an hour.",
+			"rule": "点 names the hour on a clock. 小时 tells how long an action takes. 半小时 is half an hour.",
+			"prompt": "Answer with a duration: half an hour.",
+			"answer": [
+				"半",
+				"小时"
+			],
+			"skill": "clock-duration"
+		},
+		{
+			"id": "resident.huangshan_lodge.room_attendant.4",
+			"room": "huangshan_lodge",
+			"actor": "NPCs/room_attendant",
+			"speaker": "Fang Xi",
+			"objective": "Talk to Fang Xi",
+			"targets": [
+				"第",
+				"零"
+			],
+			"opening": "Your group is first. The room code starts with zero.",
+			"model": [
+				"第",
+				"一"
+			],
+			"gloss": "First.",
+			"rule": "第 before a number gives its order. 第一 means first; 第二 means second.",
+			"prompt": "Read the second place number.",
+			"answer": [
+				"第",
+				"二"
+			],
+			"skill": "ordinal"
+		}
+	],
+	"huangshan_trailhead": [
+		{
+			"id": "resident.huangshan_trailhead.forecast_attendant.1",
+			"room": "huangshan_trailhead",
+			"actor": "NPCs/forecast_attendant",
+			"speaker": "Forecast Attendant",
+			"objective": "Talk to Forecast Attendant",
+			"targets": [
+				"天气",
+				"冷",
+				"热"
+			],
+			"opening": "Before you walk, look at today's forecast. Is it cold or hot?",
+			"model": [
+				"天气",
+				"很",
+				"冷"
+			],
+			"gloss": "The weather is cold.",
+			"rule": "You do not need 是 before a plain adjective here. 天气很冷 means the weather is cold.",
+			"prompt": "Tell the ranger the weather is hot.",
+			"answer": [
+				"天气",
+				"很",
+				"热"
+			],
+			"skill": "adjective-predicate"
+		},
+		{
+			"id": "resident.huangshan_trailhead.hiker.2",
+			"room": "huangshan_trailhead",
+			"actor": "NPCs/hiker",
+			"speaker": "Hiker",
+			"objective": "Talk to Hiker",
+			"targets": [
+				"雨",
+				"下雨",
+				"雪"
+			],
+			"opening": "Rain is falling in this picture; the other picture shows snow.",
+			"model": [
+				"下雨",
+				"了"
+			],
+			"gloss": "It has started raining.",
+			"rule": "雨 is rain, the thing. 下雨 is the action of raining. A temporary weather report can end in 了 for a newly changed situation.",
+			"prompt": "The weather just changed. Tell the hiker it has started raining.",
+			"answer": [
+				"下雨",
+				"了"
+			],
+			"skill": "noun-verb-rain"
+		},
+		{
+			"id": "resident.huangshan_trailhead.path_guide.3",
+			"room": "huangshan_trailhead",
+			"actor": "NPCs/path_guide",
+			"speaker": "Path Guide",
+			"objective": "Talk to Path Guide",
+			"targets": [
+				"上",
+				"下",
+				"前"
+			],
+			"opening": "The upper path is marked here. The shelter is ahead; the lower path is this way.",
+			"model": [
+				"上",
+				"下",
+				"前"
+			],
+			"gloss": "Up, down, ahead (sign labels).",
+			"rule": "上 and 下 are directional characters: the short mark is above or below the horizontal reference line.",
+			"prompt": "Type the single Mandarin direction character meaning ‘down’.",
+			"answer": [
+				"下"
+			],
+			"literal": "up · down · front"
+		},
+		{
+			"id": "resident.huangshan_trailhead.trail_volunteer.4",
+			"room": "huangshan_trailhead",
+			"actor": "NPCs/trail_volunteer",
+			"speaker": "Trail volunteer",
+			"objective": "Talk to Trail volunteer",
+			"targets": [
+				"上",
+				"下",
+				"去"
+			],
+			"opening": "This arrow goes up. Turn the card over for the way down. Which way do we go?",
+			"model": [
+				"我们",
+				"上",
+				"去"
+			],
+			"gloss": "We go up.",
+			"rule": "",
+			"prompt": "Say we go down.",
+			"answer": [
+				"我们",
+				"下",
+				"去"
+			],
+			"recovery": true
+		}
+	],
+	"huangshan_shelter": [
+		{
+			"id": "resident.huangshan_shelter.trail_guide.2",
+			"room": "huangshan_shelter",
+			"actor": "NPCs/trail_guide",
+			"speaker": "Trail Guide",
+			"objective": "Talk to Trail Guide",
+			"targets": [
+				"问题",
+				"说",
+				"说话"
+			],
+			"opening": "I have a question. Someone is speaking outside.",
+			"model": [
+				"他",
+				"正在",
+				"说话"
+			],
+			"gloss": "He's speaking right now.",
+			"rule": "",
+			"prompt": "Point to the woman and say “She is speaking right now.”",
+			"answer": [
+				"她",
+				"正在",
+				"说话"
+			],
+			"literal": "he · in progress · speak"
+		},
+		{
+			"id": "resident.huangshan_shelter.unwell_guest.3",
+			"room": "huangshan_shelter",
+			"actor": "NPCs/unwell_guest",
+			"speaker": "Unwell Guest",
+			"objective": "Talk to Unwell Guest",
+			"targets": [
+				"病",
+				"生病",
+				"看病"
+			],
+			"opening": "I feel ill. The lodge staff can help me find a doctor.",
+			"model": [
+				"我",
+				"生病",
+				"了"
+			],
+			"gloss": "I've fallen ill.",
+			"rule": "The sentence-final particle here marks a new situation. Negated completed events normally use mei, without the completion particle.",
+			"prompt": "Tell the receptionist “My friend has fallen ill.”",
+			"answer": [
+				"我",
+				"朋友",
+				"生病",
+				"了"
+			],
+			"literal": "I · become ill · changed state",
+			"alternatives": [
+				[
+					"我",
+					"的",
+					"朋友",
+					"生病",
+					"了"
+				]
+			]
+		},
+		{
+			"id": "resident.huangshan_shelter.shelter_host.4",
+			"room": "huangshan_shelter",
+			"actor": "NPCs/shelter_host",
+			"speaker": "Shelter Host",
+			"objective": "Talk to Shelter Host",
+			"targets": [
+				"能",
+				"可以",
+				"会"
+			],
+			"opening": "Can you help? You may rest here. My friend knows how to speak Chinese.",
+			"model": [
+				"我",
+				"可以",
+				"坐",
+				"吗"
+			],
+			"gloss": "May I sit?",
+			"rule": "A modal comes before the action. 会 is knowing how; 能 is being able in these conditions; 可以 gives permission.",
+			"prompt": "Ask the host if you may sit.",
+			"answer": [
+				"我",
+				"可以",
+				"坐",
+				"吗"
+			],
+			"skill": "modal-ability-permission"
+		},
+		{
+			"id": "resident.huangshan_shelter.unwell_guest.5",
+			"room": "huangshan_shelter",
+			"actor": "NPCs/unwell_guest",
+			"speaker": "Hiker at the bench",
+			"objective": "Talk to Hiker at the bench",
+			"targets": [
+				"坐",
+				"水",
+				"休息"
+			],
+			"opening": "Please sit down, have some water and rest. The next group can go ahead.",
+			"model": [
+				"我",
+				"想",
+				"喝",
+				"水"
+			],
+			"gloss": "I'd like to drink water.",
+			"rule": "",
+			"prompt": "Ask for water.",
+			"answer": [
+				"我",
+				"想",
+				"喝",
+				"水"
+			],
+			"recovery": true
+		}
+	],
+	"huangshan_clinic": [
+		{
+			"id": "resident.huangshan_clinic.clinic_receptionist.1",
+			"room": "huangshan_clinic",
+			"actor": "NPCs/clinic_receptionist",
+			"speaker": "Hu Yu",
+			"objective": "Talk to Hu Yu",
+			"targets": [
+				"医生",
+				"医院",
+				"对不起"
+			],
+			"opening": "Sorry about the wait. The doctor is here; the hospital is elsewhere.",
+			"model": [
+				"医生",
+				"在",
+				"这里"
+			],
+			"gloss": "The doctor is here.",
+			"rule": "",
+			"prompt": "Ask “Where is the doctor?”",
+			"answer": [
+				"医生",
+				"在",
+				"哪儿"
+			],
+			"literal": "doctor · at · here",
+			"alternatives": [
+				[
+					"医生",
+					"在",
+					"哪里"
+				]
+			]
+		},
+		{
+			"id": "resident.huangshan_clinic.ambient_01.2",
+			"room": "huangshan_clinic",
+			"actor": "NPCs/ambient_01",
+			"speaker": "Hiker at the clinic",
+			"objective": "Talk to the hiker at the clinic",
+			"targets": [
+				"没关系",
+				"没事"
+			],
+			"opening": "It's okay. Thank you for finding someone to help.",
+			"model": [
+				"没关系"
+			],
+			"gloss": "It's okay.",
+			"rule": "",
+			"prompt": "Type the Mandarin word or phrase meaning “It's okay.”",
+			"answer": [
+				"没关系"
+			],
+			"literal": "it doesn't matter"
+		},
+		{
+			"id": "resident.huangshan_clinic.clinic_receptionist.3",
+			"room": "huangshan_clinic",
+			"actor": "NPCs/clinic_receptionist",
+			"speaker": "Clinic receptionist",
+			"objective": "Talk to Clinic receptionist",
+			"targets": [
+				"几",
+				"岁",
+				"她"
+			],
+			"opening": "I'm writing down the child's age, not your room number. How old is she?",
+			"model": [
+				"她",
+				"几",
+				"岁"
+			],
+			"gloss": "How old is she?",
+			"rule": "几岁 asks a child's age. It is already a question; no 吗.",
+			"prompt": "Ask how old she is.",
+			"answer": [
+				"她",
+				"几",
+				"岁"
+			],
+			"recovery": true
+		},
+		{
+			"id": "resident.huangshan_lodge.lodge_cook.6",
+			"room": "huangshan_clinic",
+			"actor": "NPCs/ambient_02",
+			"speaker": "Hiker with a lunch bag",
+			"objective": "Talk to Hiker with a lunch bag",
+			"targets": [
+				"吃",
+				"面包",
+				"做"
+			],
+			"opening": "I packed bread after breakfast. Would you like some before we set out again?",
+			"model": [
+				"我",
+				"想",
+				"吃",
+				"面包"
+			],
+			"gloss": "I'd like to eat bread.",
+			"rule": "",
+			"prompt": "Say you'd like bread to eat.",
+			"answer": [
+				"我",
+				"想",
+				"吃",
+				"面包"
+			],
+			"recovery": true
+		}
+	],
+	"huangshan_summit": [
+		{
+			"id": "resident.huangshan_summit.mountain_keeper.1",
+			"room": "huangshan_summit",
+			"actor": "NPCs/mountain_keeper",
+			"speaker": "Mountain Keeper",
+			"objective": "Talk to Mountain Keeper",
+			"targets": [
+				"不要",
+				"没有",
+				"有点儿"
+			],
+			"opening": "I don't want more tea. I don't have any food, and I'm a little cold.",
+			"model": [
+				"不要",
+				"去"
+			],
+			"gloss": "Don't go.",
+			"rule": "不要 before an action tells someone not to do it. 没有 means an item or condition is absent, not an instruction to stop.",
+			"prompt": "Ask the group not to go.",
+			"answer": [
+				"不要",
+				"去"
+			],
+			"skill": "negative-imperative"
+		},
+		{
+			"id": "resident.huangshan_summit.ridge_artist.2",
+			"room": "huangshan_summit",
+			"actor": "NPCs/ridge_artist",
+			"speaker": "Ridge Artist",
+			"objective": "Talk to Ridge Artist",
+			"targets": [
+				"太"
+			],
+			"opening": "It's too cold outside. We'll wait here.",
+			"model": [
+				"太",
+				"漂亮",
+				"了"
+			],
+			"gloss": "So beautiful!",
+			"rule": "太 + adjective + 了 expresses a strong reaction. Here it means 'so beautiful!', not an unwelcome excess.",
+			"prompt": "React to the view: 'So beautiful!'",
+			"answer": [
+				"太",
+				"漂亮",
+				"了"
+			],
+			"skill": "exclamation"
+		},
+		{
+			"id": "resident.huangshan_summit.ridge_artist.3",
+			"room": "huangshan_summit",
+			"actor": "NPCs/ridge_artist",
+			"speaker": "Ridge artist",
+			"objective": "Talk to Ridge artist",
+			"targets": [
+				"好",
+				"很",
+				"真"
+			],
+			"opening": "This rock looks like a brush. That rock really does look like a person. 真 is the emphatic one.",
+			"model": [
+				"真",
+				"好看"
+			],
+			"gloss": "It really looks lovely.",
+			"rule": "",
+			"prompt": "Say it really looks lovely.",
+			"answer": [
+				"真",
+				"好看"
+			],
+			"recovery": true
+		}
+	],
+	"ceramics_district": [
+		{
+			"id": "resident.ceramics_district.customer_on_phone.1",
+			"room": "ceramics_district",
+			"actor": "NPCs/customer_on_phone",
+			"speaker": "Yan Hui",
+			"objective": "Talk to Yan Hui",
+			"targets": [
+				"打电话",
+				"喂"
+			],
+			"opening": "Hello? Are you calling about the cup?",
+			"model": [
+				"喂",
+				"你好"
+			],
+			"gloss": "Hello there (answering a phone).",
+			"rule": "喂 is how you answer a phone. Use 喂 on the phone, not as the everyday greeting when meeting someone face to face.",
+			"prompt": "Answer the ringing phone, then greet the caller.",
+			"answer": [
+				"喂",
+				"你好"
+			],
+			"skill": "hello-interjection"
+		},
+		{
+			"id": "resident.ceramics_district.delivery_driver.2",
+			"room": "ceramics_district",
+			"actor": "NPCs/delivery_driver",
+			"speaker": "Zhao Kai",
+			"objective": "Talk to Zhao Kai",
+			"targets": [
+				"开车",
+				"先生",
+				"女士"
+			],
+			"opening": "The gentleman is driving; the lady is waiting for her delivery.",
+			"model": [
+				"先生",
+				"正在",
+				"开车"
+			],
+			"gloss": "The gentleman is driving.",
+			"rule": "",
+			"prompt": "Describe the woman driving: “The lady is driving.”",
+			"answer": [
+				"女士",
+				"正在",
+				"开车"
+			],
+			"literal": "gentleman · currently · drive"
+		},
+		{
+			"id": "resident.ceramics_district.showroom_customer.3",
+			"room": "ceramics_district",
+			"actor": "NPCs/showroom_customer",
+			"speaker": "Xiao Min",
+			"objective": "Talk to Xiao Min",
+			"targets": [
+				"怎么样"
+			],
+			"opening": "How is this cup? Is it what I ordered?",
+			"model": [
+				"这个",
+				"杯子",
+				"怎么样"
+			],
+			"gloss": "How is this cup?",
+			"rule": "",
+			"prompt": "Point at the other cup. Ask “How is that cup?”",
+			"answer": [
+				"那个",
+				"杯子",
+				"怎么样"
+			],
+			"literal": "this · cup · how is it",
+			"alternatives": [
+				[
+					"那",
+					"个",
+					"杯子",
+					"怎么样"
+				]
+			]
+		},
+		{
+			"id": "resident.ceramics_district.delivery_driver.4",
+			"room": "ceramics_district",
+			"actor": "NPCs/delivery_driver",
+			"speaker": "Delivery driver",
+			"objective": "Talk to Delivery driver",
+			"targets": [
+				"车",
+				"出租车",
+				"火车"
+			],
+			"opening": "The ceramics came by train. The small car here is mine; the taxi across the lane is waiting for a passenger.",
+			"model": [
+				"我",
+				"坐",
+				"火车",
+				"来"
+			],
+			"gloss": "I came by train.",
+			"rule": "坐 comes before the kind of transport.",
+			"prompt": "Say you came by taxi.",
+			"answer": [
+				"我",
+				"坐",
+				"出租车",
+				"来"
+			],
+			"recovery": true
+		}
+	],
+	"porcelain_workshop": [
+		{
+			"id": "resident.porcelain_workshop.workshop_manager.1",
+			"room": "porcelain_workshop",
+			"actor": "NPCs/workshop_manager",
+			"speaker": "Liu Jing",
+			"objective": "Talk to Liu Jing",
+			"targets": [
+				"工作",
+				"公司",
+				"上班"
+			],
+			"opening": "Would you like to help in our workshop? Work is optional, and you'll still be welcome here.",
+			"model": [
+				"我",
+				"在",
+				"公司",
+				"工作"
+			],
+			"gloss": "I work at the company.",
+			"rule": "For where you do something, put 在 + place before the action. The whole phrase describes the action.",
+			"prompt": "Tell the manager you work at the company.",
+			"answer": [
+				"我",
+				"在",
+				"公司",
+				"工作"
+			],
+			"skill": "location-adverbial"
+		},
+		{
+			"id": "resident.porcelain_workshop.workshop_assistant.2",
+			"room": "porcelain_workshop",
+			"actor": "NPCs/workshop_assistant",
+			"speaker": "Pan Hao",
+			"objective": "Talk to Pan Hao",
+			"targets": [
+				"下班",
+				"忙",
+				"事"
+			],
+			"opening": "I finish work at five. I'm busy now; there is something to do.",
+			"model": [
+				"我",
+				"五",
+				"点",
+				"下班"
+			],
+			"gloss": "I finish work at five.",
+			"rule": "Some familiar words combine an action and its object: 上班, 下班, 上课, 看病. Keep the expression together in a simple statement; put when before the action.",
+			"prompt": "Tell the assistant you finish work at six.",
+			"answer": [
+				"我",
+				"六",
+				"点",
+				"下班"
+			],
+			"skill": "verb-object-compounds"
+		},
+		{
+			"id": "resident.porcelain_workshop.tool_keeper.3",
+			"room": "porcelain_workshop",
+			"actor": "NPCs/tool_keeper",
+			"speaker": "Xie Jun",
+			"objective": "Talk to Xie Jun",
+			"targets": [
+				"开",
+				"桌子",
+				"椅子"
+			],
+			"opening": "Open the door; the cup is on the table, next to the chair.",
+			"model": [
+				"杯子",
+				"在",
+				"桌子",
+				"上"
+			],
+			"gloss": "The cup is on the table.",
+			"rule": "Position follows the noun: 桌子上 means on the table. Use 在 before the location: 杯子在桌子上。",
+			"prompt": "Find the chair and say “The chair is on this side.”",
+			"answer": [
+				"椅子",
+				"在",
+				"这边"
+			],
+			"literal": "cup · at · table · on"
+		},
+		{
+			"id": "resident.porcelain_workshop.tool_keeper.6",
+			"room": "porcelain_workshop",
+			"actor": "NPCs/tool_keeper",
+			"speaker": "Tool keeper",
+			"objective": "Talk to Tool keeper",
+			"targets": [
+				"这",
+				"这个",
+				"那个"
+			],
+			"opening": "Don't open all the boxes. This one is for bowls and that one is for cups.",
+			"model": [
+				"我",
+				"要",
+				"这个"
+			],
+			"gloss": "I want this one.",
+			"rule": "",
+			"prompt": "Ask for that one.",
+			"answer": [
+				"我",
+				"要",
+				"那个"
+			],
+			"recovery": true
+		}
+	],
+	"porcelain_showroom": [
+		{
+			"id": "resident.porcelain_showroom.ceramic_customer.1",
+			"room": "porcelain_showroom",
+			"actor": "NPCs/ceramic_customer",
+			"speaker": "Yu Ye",
+			"objective": "Talk to Yu Ye",
+			"targets": [
+				"非常",
+				"些",
+				"只"
+			],
+			"opening": "These are very beautiful. I only want one; some other guests want several.",
+			"model": [
+				"我",
+				"只",
+				"要",
+				"一",
+				"个",
+				"杯子"
+			],
+			"gloss": "I only want one cup.",
+			"rule": "",
+			"prompt": "Confirm a different order: “I only want two cups.”",
+			"answer": [
+				"我",
+				"只",
+				"要",
+				"两",
+				"个",
+				"杯子"
+			],
+			"literal": "I · only · want · one · classifier · cup"
+		},
+		{
+			"id": "resident.porcelain_showroom.family_customer.2",
+			"room": "porcelain_showroom",
+			"actor": "NPCs/family_customer",
+			"speaker": "Shi Lan",
+			"objective": "Talk to Shi Lan",
+			"targets": [
+				"口",
+				"本"
+			],
+			"opening": "There are three people in my family. Could I see one sample book?",
+			"model": [
+				"三",
+				"口",
+				"人"
+			],
+			"gloss": "Three people in a family.",
+			"rule": "Use 口 to count family members. Two cups use 两个, but a family of three is 三口人.",
+			"prompt": "The customer says there are four people in her family. Give just the quantity and noun.",
+			"answer": [
+				"四",
+				"口",
+				"人"
+			],
+			"skill": "family-classifier"
+		},
+		{
+			"id": "resident.porcelain_showroom.family_customer.3",
+			"room": "porcelain_showroom",
+			"actor": "NPCs/family_customer",
+			"speaker": "Catalogue customer",
+			"objective": "Talk to Catalogue customer",
+			"targets": [
+				"他",
+				"他们",
+				"她们"
+			],
+			"opening": "He made those cups. The two women made these bowls. We're going to photograph them with their work.",
+			"model": [
+				"她们",
+				"在",
+				"这里"
+			],
+			"gloss": "They (the women) are here.",
+			"rule": "他 and 她 sound the same; their written forms differ. 他们 is used for a male or mixed group, 她们 for women.",
+			"prompt": "Point to the women and say they're here (use their written pronoun).",
+			"answer": [
+				"她们",
+				"在",
+				"这里"
+			],
+			"recovery": true
+		}
+	],
+	"jingdezhen_lunch_shop": [
+		{
+			"id": "resident.jingdezhen_lunch_shop.lunch_vendor.1",
+			"room": "jingdezhen_lunch_shop",
+			"actor": "NPCs/lunch_vendor",
+			"speaker": "Luo Bo",
+			"objective": "Talk to Luo Bo",
+			"targets": [
+				"菜",
+				"饭",
+				"米饭"
+			],
+			"opening": "The dishes are ready. Would you like rice?",
+			"model": [
+				"这",
+				"是",
+				"米饭"
+			],
+			"gloss": "This is rice.",
+			"rule": "是 links a thing to its identity or category. It does not stand before an ordinary action like 吃.",
+			"prompt": "Identify the dish: this is rice.",
+			"answer": [
+				"这",
+				"是",
+				"米饭"
+			],
+			"skill": "noun-clause-shi"
+		},
+		{
+			"id": "resident.jingdezhen_lunch_shop.lunch_customer.2",
+			"room": "jingdezhen_lunch_shop",
+			"actor": "NPCs/lunch_customer",
+			"speaker": "Shi Qing",
+			"objective": "Talk to Shi Qing",
+			"targets": [
+				"饺子",
+				"面条儿",
+				"好吃"
+			],
+			"opening": "The dumplings are delicious, and I like noodles too.",
+			"model": [
+				"饺子",
+				"很",
+				"好吃"
+			],
+			"gloss": "The dumplings are delicious.",
+			"rule": "",
+			"prompt": "Try the noodles and say “The noodles are delicious.”",
+			"answer": [
+				"面条儿",
+				"很",
+				"好吃"
+			],
+			"literal": "dumplings · very · tasty"
+		},
+		{
+			"id": "resident.jingdezhen_lunch_shop.lunch_cook.3",
+			"room": "jingdezhen_lunch_shop",
+			"actor": "NPCs/lunch_cook",
+			"speaker": "Jiang Feng",
+			"objective": "Talk to Jiang Feng",
+			"targets": [
+				"做饭"
+			],
+			"opening": "I cook here every day.",
+			"model": [
+				"我",
+				"正在",
+				"做饭"
+			],
+			"gloss": "I'm cooking right now.",
+			"rule": "现在 locates an event in time; 正在 marks ongoing action. 我现在正在做饭 and 现在我正在做饭 both work.",
+			"prompt": "Build the Mandarin sentence meaning “I am cooking right now.”.",
+			"answer": [
+				"现在",
+				"我",
+				"正在",
+				"做饭"
+			],
+			"literal": "I · currently · cook",
+			"alternatives": [
+				[
+					"我",
+					"现在",
+					"正在",
+					"做饭"
+				]
+			]
+		},
+		{
+			"id": "resident.jingdezhen_lunch_shop.lunch_cook.4",
+			"room": "jingdezhen_lunch_shop",
+			"actor": "NPCs/lunch_cook",
+			"speaker": "Lunch cook",
+			"objective": "Talk to Lunch cook",
+			"targets": [
+				"饭店",
+				"菜",
+				"做饭"
+			],
+			"opening": "We shape bowls next door and cook in this restaurant. Today's dish is already on the table.",
+			"model": [
+				"我",
+				"在",
+				"饭店",
+				"做饭"
+			],
+			"gloss": "I cook in the restaurant.",
+			"rule": "Put the location before the action.",
+			"prompt": "Say you cook in the restaurant.",
+			"answer": [
+				"我",
+				"在",
+				"饭店",
+				"做饭"
+			],
+			"recovery": true
+		}
+	],
+	"kiln_courtyard": [
+		{
+			"id": "resident.kiln_courtyard.apprentice.1",
+			"room": "kiln_courtyard",
+			"actor": "NPCs/apprentice",
+			"speaker": "Jiang Xun",
+			"objective": "Talk to Jiang Xun",
+			"targets": [
+				"老师"
+			],
+			"opening": "That's my teacher. Her teacher lives in Wuhan.",
+			"model": [
+				"她",
+				"是",
+				"我",
+				"的",
+				"老师"
+			],
+			"gloss": "She is my teacher.",
+			"rule": "",
+			"prompt": "Introduce the man: “He is my teacher.”",
+			"answer": [
+				"他",
+				"是",
+				"我",
+				"老师"
+			],
+			"literal": "she · is · I · possessive · teacher",
+			"alternatives": [
+				[
+					"他",
+					"是",
+					"我",
+					"的",
+					"老师"
+				]
+			]
+		},
+		{
+			"id": "resident.kiln_courtyard.apprentice.2",
+			"room": "kiln_courtyard",
+			"actor": "NPCs/apprentice",
+			"speaker": "Kiln apprentice",
+			"objective": "Talk to Kiln apprentice",
+			"targets": [
+				"东西",
+				"新",
+				"给"
+			],
+			"opening": "Here's a new cup. I'll give it to the potter when the kiln cools down.",
+			"model": [
+				"我",
+				"给",
+				"你",
+				"杯子"
+			],
+			"gloss": "I give you a cup.",
+			"rule": "With 给, say who receives the thing first and the thing itself second: 给 + person + thing.",
+			"prompt": "Say you give me a cup.",
+			"answer": [
+				"我",
+				"给",
+				"你",
+				"杯子"
+			],
+			"recovery": true,
+			"skill": "two-objects"
+		},
+		{
+			"id": "resident.porcelain_workshop.delivery_dispatcher.5",
+			"room": "kiln_courtyard",
+			"actor": "NPCs/porcelain_master",
+			"speaker": "Kiln foreman",
+			"objective": "Talk to Kiln foreman",
+			"targets": [
+				"到",
+				"来",
+				"回"
+			],
+			"opening": "The driver has just arrived. Will she come back here or go home? Let's ask before we load those cups.",
+			"model": [
+				"你",
+				"几",
+				"点",
+				"到"
+			],
+			"gloss": "What time will you arrive?",
+			"rule": "Come is motion towards the reference point, go away from it, return to a previous place; arrive names the destination or arrival time.",
+			"prompt": "Build the Mandarin sentence meaning “I arrive at six.”.",
+			"answer": [
+				"我",
+				"六",
+				"点",
+				"到"
+			],
+			"literal": "you · what hour · arrive"
+		}
+	],
+	"optics_valley_pedestrian_street": [
+		{
+			"id": "resident.optics_valley_pedestrian_street.street_guide.1",
+			"room": "optics_valley_pedestrian_street",
+			"actor": "NPCs/street_guide",
+			"speaker": "Heritage volunteer",
+			"objective": "Talk to Heritage volunteer",
+			"targets": [
+				"认识",
+				"大学",
+				"大学生"
+			],
+			"opening": "Do you recognise the person in this photograph? I volunteer here while I’m studying at university.",
+			"model": [
+				"你",
+				"认识",
+				"他",
+				"吗"
+			],
+			"gloss": "Do you know him?",
+			"rule": "",
+			"prompt": "The volunteer points to a woman. Ask “Do you know her?”",
+			"answer": [
+				"你",
+				"认识",
+				"她",
+				"吗"
+			],
+			"literal": "you · know · him · question"
+		},
+		{
+			"id": "resident.optics_valley_pedestrian_street.student_shopper.2",
+			"room": "optics_valley_pedestrian_street",
+			"actor": "NPCs/student_shopper",
+			"speaker": "Ding Min",
+			"objective": "Talk to Ding Min",
+			"targets": [
+				"学生",
+				"同学"
+			],
+			"opening": "I came to browse the book stall with my classmate.",
+			"model": [
+				"她",
+				"是",
+				"我",
+				"同学"
+			],
+			"gloss": "She's my classmate.",
+			"rule": "With close relations or established personal associations, 的 can be left out: 我同学. Keep it when identifying that classmate's property.",
+			"prompt": "Introduce your classmate as a woman using the shorter form.",
+			"answer": [
+				"她",
+				"是",
+				"我",
+				"同学"
+			],
+			"skill": "close-relative-de"
+		},
+		{
+			"id": "resident.optics_valley_pedestrian_street.street_musician.3",
+			"room": "optics_valley_pedestrian_street",
+			"actor": "NPCs/street_musician",
+			"speaker": "Wu Lei",
+			"objective": "Talk to Wu Lei",
+			"targets": [
+				"唱",
+				"歌",
+				"好听"
+			],
+			"opening": "My friend is singing a song beside the walkway. Does it sound nice?",
+			"model": [
+				"歌",
+				"很",
+				"好听"
+			],
+			"gloss": "The song sounds nice.",
+			"rule": "Use good-to-hear for sound and good-to-look-at for appearance.",
+			"prompt": "Describe the singer: “She is singing a song.”",
+			"answer": [
+				"她",
+				"正在",
+				"唱",
+				"歌"
+			],
+			"literal": "song · very · nice-sounding"
+		},
+		{
+			"id": "resident.optics_valley_pedestrian_street.student_shopper.4",
+			"room": "optics_valley_pedestrian_street",
+			"actor": "NPCs/student_shopper",
+			"speaker": "Student at the bookstall",
+			"objective": "Talk to Student at the bookstall",
+			"targets": [
+				"吗",
+				"不",
+				"是"
+			],
+			"opening": "My friend left a book here. Is this it? Listen for the light little particle at the end of a yes-or-no question.",
+			"model": [
+				"这",
+				"是",
+				"你",
+				"的",
+				"书",
+				"吗"
+			],
+			"gloss": "Is this your book?",
+			"rule": "A statement followed by 吗 becomes a yes/no question; do not move the verb.",
+			"prompt": "Ask if this is my book, addressing me as 你.",
+			"answer": [
+				"这",
+				"是",
+				"你",
+				"的",
+				"书",
+				"吗"
+			],
+			"recovery": true,
+			"skill": "question-ma"
+		}
+	],
+	"optics_valley_skybridge": [
+		{
+			"id": "resident.optics_valley_skybridge.viewpoint_visitor.1",
+			"room": "optics_valley_skybridge",
+			"actor": "NPCs/viewpoint_visitor",
+			"speaker": "Weekend visitor",
+			"objective": "Talk to Weekend visitor",
+			"targets": [
+				"星期",
+				"星期日",
+				"星期天"
+			],
+			"opening": "Are you free on Sunday? Both of these words mean Sunday.",
+			"model": [
+				"星期日"
+			],
+			"gloss": "Sunday.",
+			"rule": "Put 星期 before the day. Both 星期日 and 星期天 mean Sunday.",
+			"prompt": "Give the everyday name for Sunday.",
+			"answer": [
+				"星期天"
+			],
+			"skill": "weekday"
+		},
+		{
+			"id": "resident.optics_valley_skybridge.bridge_photographer.2",
+			"room": "optics_valley_skybridge",
+			"actor": "NPCs/bridge_photographer",
+			"speaker": "Zhao Lin",
+			"objective": "Talk to Zhao Lin",
+			"targets": [
+				"玩",
+				"男朋友",
+				"女朋友"
+			],
+			"opening": "Would you like to hang out? My friends are coming too. See if you can read the photo captions.",
+			"model": [
+				"我们",
+				"去",
+				"玩",
+				"吧"
+			],
+			"gloss": "Let's go hang out.",
+			"rule": "",
+			"prompt": "Invite your friend: “Let's go drink tea.”",
+			"answer": [
+				"我们",
+				"去",
+				"喝",
+				"茶",
+				"吧"
+			],
+			"literal": "we · go · have fun · suggestion"
+		},
+		{
+			"id": "resident.optics_valley_skybridge.viewpoint_visitor.3",
+			"room": "optics_valley_skybridge",
+			"actor": "NPCs/viewpoint_visitor",
+			"speaker": "Visitor by the rail",
+			"objective": "Talk to Visitor by the rail",
+			"targets": [
+				"今天",
+				"晚上",
+				"点"
+			],
+			"opening": "We meet when the lights come on: tonight at eight, not tomorrow at noon.",
+			"model": [
+				"今天",
+				"晚上",
+				"八",
+				"点"
+			],
+			"gloss": "Eight tonight.",
+			"rule": "Say the day before the part of the day and then the clock time.",
+			"prompt": "Give the time eight tonight.",
+			"answer": [
+				"今天",
+				"晚上",
+				"八",
+				"点"
+			],
+			"recovery": true
+		}
+	],
+	"dream_plaza_ground_floor": [
+		{
+			"id": "resident.dream_plaza_ground_floor.directory_attendant.1",
+			"room": "dream_plaza_ground_floor",
+			"actor": "NPCs/directory_attendant",
+			"speaker": "Xie Lan",
+			"objective": "Talk to Xie Lan",
+			"targets": [
+				"学校",
+				"小学",
+				"中学"
+			],
+			"opening": "These groups are visiting the school fair, one from a primary school and one from a secondary school.",
+			"model": [
+				"他",
+				"是",
+				"不",
+				"是",
+				"学生"
+			],
+			"gloss": "Is he a student?",
+			"rule": "For a yes/no question you can repeat the verb around 不: 是不是. Do not add 吗 to that pattern.",
+			"prompt": "Ask if she is a student, using 是不是.",
+			"answer": [
+				"她",
+				"是",
+				"不",
+				"是",
+				"学生"
+			],
+			"skill": "positive-negative-question"
+		},
+		{
+			"id": "resident.dream_plaza_ground_floor.mall_visitor.2",
+			"room": "dream_plaza_ground_floor",
+			"actor": "NPCs/mall_visitor",
+			"speaker": "Tang Jie",
+			"objective": "Talk to Tang Jie",
+			"targets": [
+				"小学生",
+				"中学生",
+				"上学"
+			],
+			"opening": "The younger visitors are primary pupils; the older ones are secondary pupils.",
+			"model": [
+				"她",
+				"是",
+				"中学生"
+			],
+			"gloss": "She's a secondary school student.",
+			"rule": "",
+			"prompt": "Point to the younger pupil. Say “He is a primary school student.”",
+			"answer": [
+				"他",
+				"是",
+				"小学生"
+			],
+			"literal": "she · is · secondary pupil"
+		},
+		{
+			"id": "resident.dream_plaza_ground_floor.cashier.3",
+			"room": "dream_plaza_ground_floor",
+			"actor": "NPCs/cashier",
+			"speaker": "Cashier",
+			"objective": "Talk to Cashier",
+			"targets": [
+				"八",
+				"九",
+				"十"
+			],
+			"opening": "Three numbered tickets remain: eight, nine and ten. Check the right tag before collecting the bag.",
+			"model": [
+				"九",
+				"号"
+			],
+			"gloss": "Number nine.",
+			"rule": "",
+			"prompt": "Read the tag marked number eight.",
+			"answer": [
+				"八",
+				"号"
+			],
+			"recovery": true
+		}
+	],
+	"dream_plaza_upper_gallery": [
+		{
+			"id": "resident.dream_plaza_upper_gallery.electronics_assistant.1",
+			"room": "dream_plaza_upper_gallery",
+			"actor": "NPCs/electronics_assistant",
+			"speaker": "Shen Ping",
+			"objective": "Talk to Shen Ping",
+			"targets": [
+				"课",
+				"上课",
+				"下课"
+			],
+			"opening": "Our short workshop starts at nine and ends at ten.",
+			"model": [
+				"我们",
+				"九",
+				"点",
+				"上课"
+			],
+			"gloss": "Our class starts at nine.",
+			"rule": "",
+			"prompt": "Build the Mandarin sentence meaning “I finish class at ten.”.",
+			"answer": [
+				"我",
+				"十",
+				"点",
+				"下课"
+			],
+			"literal": "we · nine · hour · attend class"
+		},
+		{
+			"id": "resident.dream_plaza_upper_gallery.bookshop_assistant.2",
+			"room": "dream_plaza_upper_gallery",
+			"actor": "NPCs/bookshop_assistant",
+			"speaker": "Qiu Wen",
+			"objective": "Talk to Qiu Wen",
+			"targets": [
+				"书",
+				"书店"
+			],
+			"opening": "You can read books in the reading corner. Which book would you like?",
+			"model": [
+				"一",
+				"本",
+				"书"
+			],
+			"gloss": "One book.",
+			"rule": "本 counts books. A number describing a noun comes before that noun, with the classifier between them.",
+			"prompt": "Ask for two books, giving just the quantity and noun.",
+			"answer": [
+				"两",
+				"本",
+				"书"
+			],
+			"skill": "book-classifier"
+		},
+		{
+			"id": "resident.dream_plaza_upper_gallery.cinema_visitor.3",
+			"room": "dream_plaza_upper_gallery",
+			"actor": "NPCs/cinema_visitor",
+			"speaker": "Xiao Yi",
+			"objective": "Talk to Xiao Yi",
+			"targets": [
+				"电影",
+				"电影院",
+				"电视"
+			],
+			"opening": "A film is showing at the cinema. We also have a TV in the lounge.",
+			"model": [
+				"我",
+				"想",
+				"看",
+				"电影"
+			],
+			"gloss": "I'd like to watch a film.",
+			"rule": "",
+			"prompt": "Ask your friend “What film would you like to watch?”",
+			"answer": [
+				"你",
+				"想",
+				"看",
+				"什么",
+				"电影"
+			],
+			"literal": "I · would like · watch · film"
+		},
+		{
+			"id": "resident.dream_plaza_upper_gallery.bookshop_assistant.4",
+			"room": "dream_plaza_upper_gallery",
+			"actor": "NPCs/bookshop_assistant",
+			"speaker": "Bookseller",
+			"objective": "Talk to Bookseller",
+			"targets": [
+				"书",
+				"字",
+				"的"
+			],
+			"opening": "The lettering inside the cover names the owner. This is my friend's book, not mine.",
+			"model": [
+				"这",
+				"是",
+				"我",
+				"朋友",
+				"的",
+				"书"
+			],
+			"gloss": "This is my friend's book.",
+			"rule": "的 connects the owner to what is owned. The first possessive before a close friend can be left out.",
+			"prompt": "Say this is my friend's book, using the shorter 我朋友.",
+			"answer": [
+				"这",
+				"是",
+				"我",
+				"朋友",
+				"的",
+				"书"
+			],
+			"recovery": true
+		}
+	],
+	"dream_plaza_food_entertainment": [
+		{
+			"id": "resident.dream_plaza_food_entertainment.drink_vendor.1",
+			"room": "dream_plaza_food_entertainment",
+			"actor": "NPCs/drink_vendor",
+			"speaker": "Fan An",
+			"objective": "Talk to Fan An",
+			"targets": [
+				"汉语",
+				"中文",
+				"汉字"
+			],
+			"opening": "This café has a Mandarin conversation table. Look at the Chinese characters on our cards.",
+			"model": [
+				"你",
+				"会",
+				"说",
+				"中文",
+				"吗"
+			],
+			"gloss": "Can you speak Chinese?",
+			"rule": "Chinese language and written characters are different terms; do not assume a shared character gives the whole meaning.",
+			"prompt": "Reply “I can speak Chinese.”",
+			"answer": [
+				"我",
+				"会",
+				"说",
+				"汉语"
+			],
+			"literal": "you · know how · speak · Chinese · question",
+			"alternatives": [
+				[
+					"我",
+					"会",
+					"说",
+					"中文"
+				]
+			]
+		},
+		{
+			"id": "resident.dream_plaza_food_entertainment.leisure_guest.2",
+			"room": "dream_plaza_food_entertainment",
+			"actor": "NPCs/leisure_guest",
+			"speaker": "Shi Lei",
+			"objective": "Talk to Shi Lei",
+			"targets": [
+				"字",
+				"学",
+				"学习"
+			],
+			"opening": "I study English. What are you studying?",
+			"model": [
+				"我",
+				"学习",
+				"汉语"
+			],
+			"gloss": "I'm studying Chinese.",
+			"rule": "学 means learn; 学习 means study. 字 refers to a written character, and 汉字 to Chinese characters. Return to writing once 写 is taught.",
+			"prompt": "Tell your partner “We are studying Chinese.”",
+			"answer": [
+				"我们",
+				"正在",
+				"学习",
+				"汉语"
+			],
+			"literal": "I · study · Chinese",
+			"alternatives": [
+				[
+					"我们",
+					"正在",
+					"学习",
+					"中文"
+				]
+			]
+		},
+		{
+			"id": "resident.dream_plaza_food_entertainment.food_court_vendor.3",
+			"room": "dream_plaza_food_entertainment",
+			"actor": "NPCs/food_court_vendor",
+			"speaker": "Food hall vendor",
+			"objective": "Talk to Food hall vendor",
+			"targets": [
+				"想",
+				"要",
+				"个"
+			],
+			"opening": "Would you like to order or are you just thinking? Wanting a bun uses 想吃; asking for one can simply use 要.",
+			"model": [
+				"我",
+				"想",
+				"吃",
+				"包子"
+			],
+			"gloss": "I would like to eat a steamed bun.",
+			"rule": "想 + verb expresses what you'd like to do. 要 + noun can be an order for an item.",
+			"prompt": "Tell the vendor you'd like to eat a steamed bun.",
+			"answer": [
+				"我",
+				"想",
+				"吃",
+				"包子"
+			],
+			"recovery": true,
+			"skill": "desire"
+		}
+	],
+	"wulingyuan_south_gate": [
+		{
+			"id": "resident.wulingyuan_south_gate.Mei.1",
+			"room": "wulingyuan_south_gate",
+			"actor": "NPCs/Mei",
+			"speaker": "Mei",
+			"objective": "Talk to Mei",
+			"targets": [
+				"这边",
+				"这里",
+				"这儿"
+			],
+			"opening": "The entrance is on my side. Come stand with me while the others find us.",
+			"model": [
+				"我",
+				"在",
+				"这里"
+			],
+			"gloss": "I’m here.",
+			"rule": "这里 and 这儿 both mean here; 这边 points to this side.",
+			"prompt": "Tell Mei you are here (use 这里).",
+			"answer": [
+				"我",
+				"在",
+				"这里"
+			]
+		},
+		{
+			"id": "resident.wulingyuan_south_gate.Ranger.2",
+			"room": "wulingyuan_south_gate",
+			"actor": "NPCs/Ranger",
+			"speaker": "Gate ranger",
+			"objective": "Talk to Gate ranger",
+			"targets": [
+				"知道",
+				"那",
+				"那边"
+			],
+			"opening": "Do you see the sign beyond the rail? That is the path to the stream.",
+			"model": [
+				"我",
+				"不",
+				"知道"
+			],
+			"gloss": "I don't know.",
+			"rule": "不 before the verb negates a fact or habit. 不知道 means not knowing; 没有 means not having or that something did not happen.",
+			"prompt": "Tell the ranger you don't know.",
+			"answer": [
+				"我",
+				"不",
+				"知道"
+			],
+			"skill": "negative-bu"
+		},
+		{
+			"id": "resident.wulingyuan_south_gate.Hiker.3",
+			"room": "wulingyuan_south_gate",
+			"actor": "NPCs/Hiker",
+			"speaker": "Early hiker",
+			"objective": "Talk to Early hiker",
+			"targets": [
+				"早",
+				"早上",
+				"早饭"
+			],
+			"opening": "I was at the gate early. Good thing the breakfast stall opened before the bus came.",
+			"model": [
+				"我",
+				"早上",
+				"吃",
+				"早饭"
+			],
+			"gloss": "I eat breakfast in the morning.",
+			"rule": "Put when before what you do.",
+			"prompt": "Say you eat breakfast in the morning.",
+			"answer": [
+				"我",
+				"早上",
+				"吃",
+				"早饭"
+			]
+		},
+		{
+			"id": "resident.wulingyuan_south_gate.Ranger.4",
+			"room": "wulingyuan_south_gate",
+			"actor": "NPCs/Ranger",
+			"speaker": "Gate ranger",
+			"objective": "Talk to Gate ranger",
+			"targets": [
+				"大",
+				"大家",
+				"人"
+			],
+			"opening": "This is a big group. Could everyone stand where the next group can see you?",
+			"model": [
+				"这里",
+				"真",
+				"大"
+			],
+			"gloss": "It's really big here.",
+			"rule": "真 adds genuine emphasis. 很 commonly links a subject to an adjective even when English wouldn't say 'very'.",
+			"prompt": "React that it's really big here.",
+			"answer": [
+				"这里",
+				"真",
+				"大"
+			],
+			"recovery": true,
+			"skill": "degree"
+		}
+	],
+	"golden_whip_stream": [
+		{
+			"id": "resident.golden_whip_stream.Walker.1",
+			"room": "golden_whip_stream",
+			"actor": "NPCs/Walker",
+			"speaker": "Stream-side walker",
+			"objective": "Talk to Stream-side walker",
+			"targets": [
+				"弟弟",
+				"妹妹",
+				"家人"
+			],
+			"opening": "My little brother crossed first. My little sister is still looking for fish with our family.",
+			"model": [
+				"我",
+				"和",
+				"弟弟",
+				"都",
+				"来"
+			],
+			"gloss": "My younger brother and I are both coming.",
+			"rule": "和 joins people or objects. With two people doing the same action, place 都 after the pair.",
+			"prompt": "Say you and your younger sister are both coming.",
+			"answer": [
+				"我",
+				"和",
+				"妹妹",
+				"都",
+				"来"
+			],
+			"skill": "coordination"
+		},
+		{
+			"id": "resident.golden_whip_stream.Photographer.2",
+			"room": "golden_whip_stream",
+			"actor": "NPCs/Photographer",
+			"speaker": "Family photographer",
+			"objective": "Talk to Family photographer",
+			"targets": [
+				"哥哥",
+				"姐姐",
+				"女儿"
+			],
+			"opening": "Three people in the photo: my elder brother, my elder sister, and my daughter in the middle.",
+			"model": [
+				"她",
+				"是",
+				"我",
+				"女儿"
+			],
+			"gloss": "She's my daughter.",
+			"rule": "With a close family member, 我的女儿 and 我女儿 can both work.",
+			"prompt": "Point out your older sister, using the short form.",
+			"answer": [
+				"她",
+				"是",
+				"我",
+				"姐姐"
+			]
+		},
+		{
+			"id": "resident.golden_whip_stream.Mei.3",
+			"room": "golden_whip_stream",
+			"actor": "NPCs/Mei",
+			"speaker": "Mei",
+			"objective": "Talk to Mei",
+			"targets": [
+				"一点儿",
+				"一些",
+				"有些"
+			],
+			"opening": "My bottle's almost empty. Just a little water, please. Some of the others have more.",
+			"model": [
+				"我",
+				"想",
+				"喝",
+				"一点儿",
+				"水"
+			],
+			"gloss": "I'd like to drink a little water.",
+			"rule": "一点儿 + noun is a small amount. 一些水 means some water; 有些人 means some people.",
+			"prompt": "Ask for a little water.",
+			"answer": [
+				"我",
+				"想",
+				"喝",
+				"一点儿",
+				"水"
+			]
+		},
+		{
+			"id": "resident.golden_whip_stream.Photographer.4",
+			"room": "golden_whip_stream",
+			"actor": "NPCs/Photographer",
+			"speaker": "Stream photographer",
+			"objective": "Talk to Stream photographer",
+			"targets": [
+				"和",
+				"朋友",
+				"们"
+			],
+			"opening": "I'm waiting for my friends. Once they're all here we can take the photo together.",
+			"model": [
+				"我",
+				"和",
+				"朋友",
+				"在",
+				"这里"
+			],
+			"gloss": "My friend and I are here.",
+			"rule": "们 can mark a group of people; 和 joins people together.",
+			"prompt": "Say your friend and you are here.",
+			"answer": [
+				"我",
+				"和",
+				"朋友",
+				"在",
+				"这里"
+			],
+			"recovery": true
+		}
+	],
+	"shuirao_simen": [
+		{
+			"id": "resident.shuirao_simen.Driver.1",
+			"room": "shuirao_simen",
+			"actor": "NPCs/Driver",
+			"speaker": "Shuttle driver",
+			"objective": "Talk to Shuttle driver",
+			"targets": [
+				"时候",
+				"现在",
+				"分"
+			],
+			"opening": "It's nine oh five now. Come up when I open the door, not when the clock strikes nine.",
+			"model": [
+				"现在",
+				"九",
+				"点",
+				"五",
+				"分"
+			],
+			"gloss": "It is nine oh five now.",
+			"rule": "For clock time, put 点 after the hour, then the minutes and 分.",
+			"prompt": "Tell a passenger it is nine oh five now.",
+			"answer": [
+				"现在",
+				"九",
+				"点",
+				"五",
+				"分"
+			]
+		},
+		{
+			"id": "resident.shuirao_simen.Traveller.2",
+			"room": "shuirao_simen",
+			"actor": "NPCs/Traveller",
+			"speaker": "Waiting traveller",
+			"objective": "Talk to Waiting traveller",
+			"targets": [
+				"白天",
+				"晚",
+				"睡觉"
+			],
+			"opening": "In the daytime I walk. At night I want to sleep; the last shuttle gets in late.",
+			"model": [
+				"我",
+				"晚上",
+				"想",
+				"睡觉"
+			],
+			"gloss": "I want to sleep at night.",
+			"rule": "Time goes before 想 and the action.",
+			"prompt": "Say you want to sleep at night.",
+			"answer": [
+				"我",
+				"晚上",
+				"想",
+				"睡觉"
+			]
+		},
+		{
+			"id": "resident.shuirao_simen.Driver.3",
+			"room": "shuirao_simen",
+			"actor": "NPCs/Driver",
+			"speaker": "Shuttle driver",
+			"objective": "Talk to Shuttle driver",
+			"targets": [
+				"分钟",
+				"四",
+				"五"
+			],
+			"opening": "Four minutes until the stop, five if we wait for the next group. Minutes of duration use 分钟.",
+			"model": [
+				"五",
+				"分钟"
+			],
+			"gloss": "Five minutes.",
+			"rule": "",
+			"prompt": "Tell the group four minutes.",
+			"answer": [
+				"四",
+				"分钟"
+			],
+			"recovery": true
+		}
+	],
+	"bailong_station": [
+		{
+			"id": "resident.bailong_station.Attendant.1",
+			"room": "bailong_station",
+			"actor": "NPCs/Attendant",
+			"speaker": "Lift attendant",
+			"objective": "Talk to Lift attendant",
+			"targets": [
+				"哪些",
+				"那些",
+				"这些"
+			],
+			"opening": "I have folded route cards for the ride. These are ours; those go to the next group.",
+			"model": [
+				"这些",
+				"是",
+				"我们",
+				"的"
+			],
+			"gloss": "These are ours.",
+			"rule": "这 and 那 become plural with 些: 这些 (these) and 那些 (those). 哪些 asks which ones.",
+			"prompt": "Say those are ours.",
+			"answer": [
+				"那些",
+				"是",
+				"我们",
+				"的"
+			],
+			"skill": "demonstrative"
+		},
+		{
+			"id": "resident.bailong_station.Waiting.2",
+			"room": "bailong_station",
+			"actor": "NPCs/Waiting",
+			"speaker": "Waiting passenger",
+			"objective": "Talk to Waiting passenger",
+			"targets": [
+				"有的",
+				"再",
+				"一下"
+			],
+			"opening": "Some passengers wait by the railing. I'll look once more. Can you check the doors for a moment?",
+			"model": [
+				"我",
+				"再",
+				"看",
+				"一下"
+			],
+			"gloss": "I'll take another quick look.",
+			"rule": "一下 after a verb makes the action brief. 再 before the verb means do it once more.",
+			"prompt": "Offer to take another quick look.",
+			"answer": [
+				"我",
+				"再",
+				"看",
+				"一下"
+			],
+			"skill": "brief-action"
+		},
+		{
+			"id": "resident.bailong_station.Attendant.3",
+			"room": "bailong_station",
+			"actor": "NPCs/Attendant",
+			"speaker": "Lift attendant",
+			"objective": "Talk to Lift attendant",
+			"targets": [
+				"六",
+				"七",
+				"三"
+			],
+			"opening": "There are three places in this group, six in the next and seven after that. Let's keep groups together.",
+			"model": [
+				"三",
+				"个",
+				"人"
+			],
+			"gloss": "Three people.",
+			"rule": "",
+			"prompt": "Say six people.",
+			"answer": [
+				"六",
+				"个",
+				"人"
+			],
+			"recovery": true
+		}
+	],
+	"yuanjiajie_ridge": [
+		{
+			"id": "resident.yuanjiajie_ridge.Mei.1",
+			"room": "yuanjiajie_ridge",
+			"actor": "NPCs/Mei",
+			"speaker": "Mei",
+			"objective": "Talk to Mei",
+			"targets": [
+				"哪个",
+				"那里",
+				"千"
+			],
+			"opening": "We took a thousand photos, or so it feels. Which one should I send Dad? The one from over there?",
+			"model": [
+				"你",
+				"喜欢",
+				"哪个"
+			],
+			"gloss": "Which one do you like?",
+			"rule": "哪个 asks which one. Put it where the chosen item would be, without 吗.",
+			"prompt": "Ask which one I like.",
+			"answer": [
+				"你",
+				"喜欢",
+				"哪个"
+			],
+			"skill": "question-ge"
+		},
+		{
+			"id": "resident.yuanjiajie_ridge.Visitor.2",
+			"room": "yuanjiajie_ridge",
+			"actor": "NPCs/Visitor",
+			"speaker": "Ridge visitor",
+			"objective": "Talk to Ridge visitor",
+			"targets": [
+				"男",
+				"女",
+				"小朋友"
+			],
+			"opening": "The boy and girl are trying to stand tall like the rock pillars. The little girl can't keep a straight face.",
+			"model": [
+				"那个",
+				"小朋友",
+				"在",
+				"那里"
+			],
+			"gloss": "That child is over there.",
+			"rule": "",
+			"prompt": "Say that child is over there.",
+			"answer": [
+				"那个",
+				"小朋友",
+				"在",
+				"那里"
+			]
+		},
+		{
+			"id": "resident.yuanjiajie_ridge.Hiker.3",
+			"room": "yuanjiajie_ridge",
+			"actor": "NPCs/Hiker",
+			"speaker": "Looking-out hiker",
+			"objective": "Talk to Looking-out hiker",
+			"targets": [
+				"哪",
+				"哪儿",
+				"那儿"
+			],
+			"opening": "Which ridge? Where? Over there. My finger points across the ravine, not down it.",
+			"model": [
+				"你",
+				"去",
+				"哪儿"
+			],
+			"gloss": "Where are you going?",
+			"rule": "哪 asks which; 哪儿 asks where; 那儿 means there.",
+			"prompt": "Ask where I'm going.",
+			"answer": [
+				"你",
+				"去",
+				"哪儿"
+			],
+			"recovery": true
+		}
+	],
+	"tianmen_ladder": [
+		{
+			"id": "resident.tianmen_ladder.Guide.1",
+			"room": "tianmen_ladder",
+			"actor": "NPCs/Guide",
+			"speaker": "Stair guide",
+			"objective": "Talk to Stair guide",
+			"targets": [
+				"日",
+				"月",
+				"年"
+			],
+			"opening": "A visitor wrote the date on a postcard at the bottom of the steps. Year first, then month and day.",
+			"model": [
+				"三",
+				"月",
+				"五",
+				"日"
+			],
+			"gloss": "March the fifth.",
+			"rule": "Dates run from larger to smaller: year, month, day. 日 is common in writing; 号 is common in speech.",
+			"prompt": "Read the date April the fifth (written form).",
+			"answer": [
+				"四",
+				"月",
+				"五",
+				"日"
+			],
+			"skill": "calendar-order"
+		},
+		{
+			"id": "resident.tianmen_ladder.Grandpa.2",
+			"room": "tianmen_ladder",
+			"actor": "NPCs/Grandpa",
+			"speaker": "Grandpa on the terrace",
+			"objective": "Talk to Grandpa on the terrace",
+			"targets": [
+				"去年",
+				"今年",
+				"明年"
+			],
+			"opening": "Last year I stopped here. This year I managed another flight. Next year? We'll see!",
+			"model": [
+				"我",
+				"明年",
+				"还",
+				"来"
+			],
+			"gloss": "I'll come again next year.",
+			"rule": "",
+			"prompt": "Say that you will come again next year.",
+			"answer": [
+				"我",
+				"明年",
+				"还",
+				"来"
+			]
+		},
+		{
+			"id": "resident.tianmen_ladder.Sister.3",
+			"room": "tianmen_ladder",
+			"actor": "NPCs/Sister",
+			"speaker": "Older sister",
+			"objective": "Talk to Older sister",
+			"targets": [
+				"外边",
+				"边",
+				"事"
+			],
+			"opening": "Wait by my side, not outside the rail. I have something to tell you before we head up again.",
+			"model": [
+				"我",
+				"在",
+				"外边"
+			],
+			"gloss": "I'm outside.",
+			"rule": "The suffix 边 makes a side or direction: 这边 this side, 那边 that side, 外边 outside.",
+			"prompt": "Tell the guide you're outside.",
+			"answer": [
+				"我",
+				"在",
+				"外边"
+			],
+			"skill": "suffix-bian"
+		},
+		{
+			"id": "resident.tianmen_ladder.Guide.4",
+			"room": "tianmen_ladder",
+			"actor": "NPCs/Guide",
+			"speaker": "Stair guide",
+			"objective": "Talk to Stair guide",
+			"targets": [
+				"百",
+				"了",
+				"见"
+			],
+			"opening": "We met at the hundredth step. At the summit we'll be able to say we have met here before.",
+			"model": [
+				"一",
+				"百"
+			],
+			"gloss": "One hundred.",
+			"rule": "Say 一百 for one hundred; 百 comes after the digit. Likewise 一千 means one thousand.",
+			"prompt": "Read one thousand.",
+			"answer": [
+				"一",
+				"千"
+			],
+			"recovery": true,
+			"skill": "number-hundred"
+		}
+	],
+	"cq_jiaochangkou_upper": [
+		{
+			"id": "resident.cq_jiaochangkou_upper.Courier.1",
+			"room": "cq_jiaochangkou_upper",
+			"actor": "NPCs/Courier",
+			"speaker": "Courier at the crossing",
+			"objective": "Talk to Courier at the crossing",
+			"targets": [
+				"找",
+				"谁",
+				"名字"
+			],
+			"opening": "An order has arrived without a name on the bag. Who are you looking for? The cook knows everybody here.",
+			"model": [
+				"我",
+				"去",
+				"找",
+				"朋友"
+			],
+			"gloss": "I'm going to look for a friend.",
+			"rule": "Two actions can happen in sequence without 'and'. In 去找朋友, finding the friend is the purpose of going.",
+			"prompt": "Say you are going to look for a friend.",
+			"answer": [
+				"我",
+				"去",
+				"找",
+				"朋友"
+			],
+			"skill": "serial-purpose"
+		},
+		{
+			"id": "resident.cq_jiaochangkou_upper.FruitSeller.2",
+			"room": "cq_jiaochangkou_upper",
+			"actor": "NPCs/FruitSeller",
+			"speaker": "Fruit seller",
+			"objective": "Talk to Fruit seller",
+			"targets": [
+				"两",
+				"半",
+				"一半"
+			],
+			"opening": "Two apples for the children? I can cut one in half, so they can share it on the steps.",
+			"model": [
+				"我",
+				"要",
+				"两",
+				"个",
+				"苹果"
+			],
+			"gloss": "I'd like two apples.",
+			"rule": "两 usually goes before a classifier; 一半 is one half of something.",
+			"prompt": "Order two apples.",
+			"answer": [
+				"我",
+				"要",
+				"两",
+				"个",
+				"苹果"
+			]
+		},
+		{
+			"id": "resident.cq_jiaochangkou_upper.Courier.3",
+			"room": "cq_jiaochangkou_upper",
+			"actor": "NPCs/Courier",
+			"speaker": "Courier",
+			"objective": "Talk to Courier",
+			"targets": [
+				"叫",
+				"请问",
+				"什么"
+			],
+			"opening": "I have a parcel with a first name. I can ask politely rather than just calling a name into the crowd.",
+			"model": [
+				"请问",
+				"你",
+				"叫",
+				"什么",
+				"名字"
+			],
+			"gloss": "Excuse me, what's your name?",
+			"rule": "叫什么名字 asks for a name. 请问 softens the question.",
+			"prompt": "Ask politely for my name.",
+			"answer": [
+				"请问",
+				"你",
+				"叫",
+				"什么",
+				"名字"
+			],
+			"recovery": true
+		}
+	],
+	"cq_shibati_lower": [
+		{
+			"id": "resident.cq_shibati_lower.Guide.1",
+			"room": "cq_shibati_lower",
+			"actor": "NPCs/Guide",
+			"speaker": "Xiao He",
+			"objective": "Talk to Xiao He",
+			"targets": [
+				"中午",
+				"下午",
+				"上午"
+			],
+			"opening": "These steps are cool in the morning. By noon the tea stall is busy; in the afternoon we find shade.",
+			"model": [
+				"我们",
+				"下午",
+				"去"
+			],
+			"gloss": "We'll go in the afternoon.",
+			"rule": "Use the time before 去; it can also come before the subject.",
+			"prompt": "Say we'll go in the afternoon.",
+			"answer": [
+				"我们",
+				"下午",
+				"去"
+			]
+		},
+		{
+			"id": "resident.cq_shibati_lower.Sister.2",
+			"room": "cq_shibati_lower",
+			"actor": "NPCs/Sister",
+			"speaker": "Tea seller",
+			"objective": "Talk to the tea seller",
+			"targets": [
+				"儿子",
+				"孩子",
+				"哥哥"
+			],
+			"opening": "My son knows the steps by heart. His older brother still takes the long way round.",
+			"model": [
+				"他",
+				"是",
+				"我",
+				"儿子"
+			],
+			"gloss": "He's my son.",
+			"rule": "",
+			"prompt": "Say he's your son.",
+			"answer": [
+				"他",
+				"是",
+				"我",
+				"儿子"
+			]
+		},
+		{
+			"id": "resident.cq_shibati_lower.Guide.3",
+			"room": "cq_shibati_lower",
+			"actor": "NPCs/Guide",
+			"speaker": "Xiao He",
+			"objective": "Talk to Xiao He",
+			"targets": [
+				"中国",
+				"国",
+				"飞机"
+			],
+			"opening": "I've met visitors from several countries this week. One flew to China and then came here by train.",
+			"model": [
+				"我",
+				"坐",
+				"火车",
+				"来"
+			],
+			"gloss": "I came by train.",
+			"rule": "In 坐火车来, the first action tells how the second is done: come by taking the train.",
+			"prompt": "Tell the guide you came by plane.",
+			"answer": [
+				"我",
+				"坐",
+				"飞机",
+				"来"
+			],
+			"recovery": true,
+			"skill": "serial-means"
+		}
+	],
+	"cq_food_lane": [
+		{
+			"id": "resident.cq_food_lane.Guide.1",
+			"room": "cq_food_lane",
+			"actor": "NPCs/Guide",
+			"speaker": "Xiao He",
+			"objective": "Talk to Xiao He",
+			"targets": [
+				"时间",
+				"天",
+				"号"
+			],
+			"opening": "My aunt closes one day a month. Here's the opening time and today's date on her order slip.",
+			"model": [
+				"今天",
+				"几",
+				"号"
+			],
+			"gloss": "What is today's date?",
+			"rule": "几 asks for a number. Here 号 means day of the month, not an address.",
+			"prompt": "Ask for today's date.",
+			"answer": [
+				"今天",
+				"几",
+				"号"
+			]
+		},
+		{
+			"id": "resident.cq_food_lane.Vendor.2",
+			"room": "cq_food_lane",
+			"actor": "NPCs/Vendor",
+			"speaker": "Noodle vendor",
+			"objective": "Talk to Noodle vendor",
+			"targets": [
+				"一些",
+				"有点儿",
+				"太"
+			],
+			"opening": "Some noodles are for the waiting table. Try the broth: a little hot, not too hot.",
+			"model": [
+				"有点儿",
+				"热"
+			],
+			"gloss": "It's a little hot.",
+			"rule": "有点儿 before an adjective describes a degree. 一点儿水 is instead a small amount of water.",
+			"prompt": "Tell the vendor it is a little hot.",
+			"answer": [
+				"有点儿",
+				"热"
+			]
+		},
+		{
+			"id": "resident.cq_food_lane.Vendor.3",
+			"room": "cq_food_lane",
+			"actor": "NPCs/Vendor",
+			"speaker": "Street vendor",
+			"objective": "Talk to Street vendor",
+			"targets": [
+				"块",
+				"有",
+				"对"
+			],
+			"opening": "Right, that bowl costs ten kuai. Do you have change? 块 is the everyday word for yuan.",
+			"model": [
+				"十",
+				"块",
+				"钱"
+			],
+			"gloss": "Ten yuan.",
+			"rule": "Put the number first. 块 is everyday speech for yuan; 元 is common in writing. 钱 can follow 块.",
+			"prompt": "Give the price five yuan using 块钱.",
+			"answer": [
+				"五",
+				"块",
+				"钱"
+			],
+			"recovery": true,
+			"skill": "prices"
+		}
+	],
+	"cq_hotpot_shop": [
+		{
+			"id": "resident.cq_hotpot_shop.Cook.1",
+			"room": "cq_hotpot_shop",
+			"actor": "NPCs/Cook",
+			"speaker": "Auntie Zhou",
+			"objective": "Talk to Auntie Zhou",
+			"targets": [
+				"早饭",
+				"午饭",
+				"晚饭"
+			],
+			"opening": "Breakfast is long gone. We have one pot for lunch and another for the evening meal.",
+			"model": [
+				"我",
+				"中午",
+				"吃",
+				"午饭"
+			],
+			"gloss": "I eat lunch at noon.",
+			"rule": "",
+			"prompt": "Say you eat lunch at noon.",
+			"answer": [
+				"我",
+				"中午",
+				"吃",
+				"午饭"
+			]
+		},
+		{
+			"id": "resident.cq_hotpot_shop.GuestOne.2",
+			"room": "cq_hotpot_shop",
+			"actor": "NPCs/GuestOne",
+			"speaker": "Neighbour at table one",
+			"objective": "Talk to Neighbour at table one",
+			"targets": [
+				"睡",
+				"睡觉",
+				"起床"
+			],
+			"opening": "Tomorrow we get up early. Hotpot tonight is fine, but I want to sleep before the last tram.",
+			"model": [
+				"我",
+				"想",
+				"睡觉"
+			],
+			"gloss": "I want to sleep.",
+			"rule": "想 goes before a verb. 不想 says you do not want to do it.",
+			"prompt": "Say you want to sleep.",
+			"answer": [
+				"我",
+				"想",
+				"睡觉"
+			]
+		},
+		{
+			"id": "resident.cq_hotpot_shop.GuestTwo.3",
+			"room": "cq_hotpot_shop",
+			"actor": "NPCs/GuestTwo",
+			"speaker": "Neighbour at table two",
+			"objective": "Talk to Neighbour at table two",
+			"targets": [
+				"正在",
+				"在",
+				"你们"
+			],
+			"opening": "Don't clear the bowls just yet. Are you all still eating? The little group isn't finished.",
+			"model": [
+				"我们",
+				"正在",
+				"吃",
+				"呢"
+			],
+			"gloss": "We're in the middle of eating.",
+			"rule": "正在 before the verb marks ongoing action. 呢 can reinforce that the action is still going on: 我们正在吃呢.",
+			"prompt": "Say you're all still eating (use 我们, 正在 and 呢).",
+			"answer": [
+				"我们",
+				"正在",
+				"吃",
+				"呢"
+			],
+			"recovery": true,
+			"skill": "progressive-ne"
+		}
+	],
+	"cq_jiefangbei": [
+		{
+			"id": "resident.cq_jiefangbei.Barista.1",
+			"room": "cq_jiefangbei",
+			"actor": "NPCs/Barista",
+			"speaker": "Barista by the clock",
+			"objective": "Talk to Barista by the clock",
+			"targets": [
+				"只",
+				"非常",
+				"都"
+			],
+			"opening": "Everyone wants a hot drink. Only one person wants milk; she likes it very much.",
+			"model": [
+				"我",
+				"只",
+				"要",
+				"牛奶"
+			],
+			"gloss": "I only want milk.",
+			"rule": "只 before the verb means only; don't confuse it with the animal classifier 只, pronounced zhī rather than zhǐ.",
+			"prompt": "Tell the barista you only want tea.",
+			"answer": [
+				"我",
+				"只",
+				"要",
+				"茶"
+			],
+			"skill": "restrictive-zhi"
+		},
+		{
+			"id": "resident.cq_jiefangbei.Child.2",
+			"room": "cq_jiefangbei",
+			"actor": "NPCs/Child",
+			"speaker": "Child by the flower stall",
+			"objective": "Talk to Child by the flower stall",
+			"targets": [
+				"妈妈",
+				"爸爸",
+				"家"
+			],
+			"opening": "My mum and dad are taking flowers home. I'm keeping count of the bags.",
+			"model": [
+				"爸爸",
+				"在",
+				"家",
+				"妈妈",
+				"也",
+				"在",
+				"家"
+			],
+			"gloss": "Dad's at home; Mum is too.",
+			"rule": "Give one statement, then a second with 也 before its verb. You don't need an English-style 'and' between them.",
+			"prompt": "Say Dad's at home and Mum is too, starting with 爸爸.",
+			"answer": [
+				"爸爸",
+				"在",
+				"家",
+				"妈妈",
+				"也",
+				"在",
+				"家"
+			],
+			"skill": "parallel-ye"
+		}
+	],
+	"cq_hongyadong_upper": [
+		{
+			"id": "resident.cq_hongyadong_upper.Photographer.1",
+			"room": "cq_hongyadong_upper",
+			"actor": "NPCs/Photographer",
+			"speaker": "Balcony photographer",
+			"objective": "Talk to Balcony photographer",
+			"targets": [
+				"读",
+				"读书",
+				"写"
+			],
+			"opening": "A postcard is small enough for one line. Read the line back before you write it to your friend.",
+			"model": [
+				"我",
+				"读书",
+				"还",
+				"写",
+				"字"
+			],
+			"gloss": "I read books and also write characters.",
+			"rule": "还 before the second action can add something else that you do. The subject needn't be repeated.",
+			"prompt": "Say you read books and also write characters.",
+			"answer": [
+				"我",
+				"读书",
+				"还",
+				"写",
+				"字"
+			],
+			"skill": "parallel-hai"
+		},
+		{
+			"id": "resident.cq_hongyadong_upper.Guide.2",
+			"room": "cq_hongyadong_upper",
+			"actor": "NPCs/Guide",
+			"speaker": "Balcony guide",
+			"objective": "Talk to Balcony guide",
+			"targets": [
+				"再见",
+				"再",
+				"见"
+			],
+			"opening": "On the balcony, the neighbours say goodbye for the evening. 再见 is the farewell you can use as a whole.",
+			"model": [
+				"再见"
+			],
+			"gloss": "Goodbye.",
+			"rule": "",
+			"prompt": "Say goodbye.",
+			"answer": [
+				"再见"
+			],
+			"recovery": true
+		}
+	],
+	"cq_hongyadong_river": [
+		{
+			"id": "resident.cq_hongyadong_river.Artist.1",
+			"room": "cq_hongyadong_river",
+			"actor": "NPCs/Artist",
+			"speaker": "River painter",
+			"objective": "Talk to River painter",
+			"targets": [
+				"好听",
+				"好看",
+				"好吃"
+			],
+			"opening": "From the river the balconies look beautiful. The song sounds good. Auntie's hotpot tasted good. Which 好 fits each memory?",
+			"model": [
+				"好听"
+			],
+			"gloss": "It sounds lovely!",
+			"rule": "When the subject is obvious from the scene, a reaction can stand alone. 好听！ is a complete response to the song.",
+			"prompt": "React to the song, not to the view.",
+			"answer": [
+				"好听"
+			],
+			"skill": "no-subject"
+		},
+		{
+			"id": "resident.longjing_tea_village.receipt_clerk.4",
+			"room": "cq_hongyadong_river",
+			"actor": "NPCs/Vendor",
+			"speaker": "River-stall vendor",
+			"objective": "Talk to River-stall vendor",
+			"targets": [
+				"元",
+				"少",
+				"多"
+			],
+			"opening": "Put the two packets on my counter. One holds more tea, one less. The price tag is written in yuan.",
+			"model": [
+				"这个",
+				"十",
+				"元"
+			],
+			"gloss": "This one is ten yuan.",
+			"rule": "",
+			"prompt": "Read the other price tag: “This one is twenty yuan.”",
+			"answer": [
+				"这个",
+				"二",
+				"十",
+				"元"
+			],
+			"literal": "this one · ten · yuan",
+			"alternatives": [
+				[
+					"这",
+					"个",
+					"二",
+					"十",
+					"元"
+				]
+			]
+		}
+	],
+	"yellow_crane_approach": [
+		{
+			"id": "resident.hangzhou_guesthouse.returning_guest.2",
+			"room": "yellow_crane_approach",
+			"actor": "NPCs/student_friend",
+			"speaker": "Postcard writer",
+			"objective": "Talk to Postcard writer",
+			"targets": [
+				"明天",
+				"昨天",
+				"日"
+			],
+			"opening": "I came yesterday to sketch the roof. Tomorrow I'm coming back to catch it in the morning light.",
+			"model": [
+				"今天",
+				"星期日"
+			],
+			"gloss": "Today is Sunday.",
+			"rule": "A calendar or time expression can itself be the predicate: 今天星期日. You don't need to insert 是.",
+			"prompt": "Say today is Sunday, using the formal word for Sunday.",
+			"answer": [
+				"今天",
+				"星期日"
+			],
+			"skill": "time-predicate"
+		}
+	],
+	"yellow_crane_floor_01": [
+		{
+			"id": "resident.huangshan_lodge.room_attendant.5",
+			"room": "yellow_crane_floor_01",
+			"actor": "NPCs/tower_ticket_clerk",
+			"speaker": "Tower ticket clerk",
+			"objective": "Talk to Tower ticket clerk",
+			"targets": [
+				"一",
+				"二",
+				"两"
+			],
+			"opening": "On the sign, two is 二. When I count two cups for a tour group, it's 两个杯子. They don't sound the same.",
+			"model": [
+				"两",
+				"个",
+				"人"
+			],
+			"gloss": "Two people.",
+			"rule": "Count with 一、二; before a classifier use 两个 for two things.",
+			"prompt": "Tell the clerk there are two people (give just the number, classifier and noun).",
+			"answer": [
+				"两",
+				"个",
+				"人"
+			],
+			"recovery": true
+		}
+	],
+	"yellow_crane_floor_02": [
+		{
+			"id": "resident.porcelain_workshop.office_assistant.4",
+			"room": "yellow_crane_floor_02",
+			"actor": "NPCs/tower_curator",
+			"speaker": "Archive assistant",
+			"objective": "Talk to Archive assistant",
+			"targets": [
+				"电脑",
+				"电话",
+				"手机"
+			],
+			"opening": "The photograph is on my computer. To call a colleague I can use the telephone on the desk or my mobile phone.",
+			"model": [
+				"这里",
+				"有",
+				"一",
+				"个",
+				"手机"
+			],
+			"gloss": "There is a phone here.",
+			"rule": "Describe what a place contains with place + 有 + quantity + noun. This differs from using 有 for what someone owns.",
+			"prompt": "Tell the assistant there is a phone here.",
+			"answer": [
+				"这里",
+				"有",
+				"一",
+				"个",
+				"手机"
+			],
+			"skill": "existential-you"
+		}
+	],
+	"yellow_crane_floor_03": [
+		{
+			"id": "resident.huangshan_shelter.shelter_guest.1",
+			"room": "yellow_crane_floor_03",
+			"actor": "NPCs/tower_listener",
+			"speaker": "Visitor at the listening alcove",
+			"objective": "Talk to Visitor at the listening alcove",
+			"targets": [
+				"听",
+				"听见",
+				"问"
+			],
+			"opening": "I was listening for the bell and heard a child singing instead. Could you ask which sound the guide meant?",
+			"model": [
+				"我",
+				"没有",
+				"听见"
+			],
+			"gloss": "I didn't hear it.",
+			"rule": "听 is the action of listening; 听见 is successfully hearing something. 没有 before a past event says it didn't happen.",
+			"prompt": "Tell the visitor you didn't hear it.",
+			"answer": [
+				"我",
+				"没有",
+				"听见"
+			],
+			"skill": "hear-result"
+		}
+	],
+	"yellow_crane_floor_04": [
+		{
+			"id": "resident.hangzhou_guesthouse.host_grandpa.5",
+			"room": "yellow_crane_floor_04",
+			"actor": "NPCs/tower_calligrapher",
+			"speaker": "Calligrapher",
+			"objective": "Talk to Calligrapher",
+			"targets": [
+				"我",
+				"我们",
+				"家"
+			],
+			"opening": "This little strip says 'I'. On the family card, we want 'we'. Let's write them side by side.",
+			"model": [
+				"我们",
+				"在",
+				"家"
+			],
+			"gloss": "We are at home.",
+			"rule": "",
+			"prompt": "Tell Grandpa we're at home.",
+			"answer": [
+				"我们",
+				"在",
+				"家"
+			],
+			"recovery": true
+		}
+	]
+}
