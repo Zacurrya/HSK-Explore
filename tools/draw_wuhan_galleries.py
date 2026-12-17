@@ -96,7 +96,7 @@ def pillar(x, y, h):
 
 def terrain():
     names = []
-    bank = Image.new("RGBA", (8*32, 5*32))
+    bank = Image.new("RGBA", (8*32, 8*32))
     def add(name, opaque=True):
         i = len(names)
         assert art.size == (32, 32)
@@ -190,7 +190,43 @@ def terrain():
         for j, c in [(0,INK),(-1,GOLD),(-2,LEMON)]:
             line([pt(-7,j+4), pt(0,j-3), pt(7,j+4)], c, 2)
         add(("north", "east","south","west")[n], False)
-    assert len(names) == 40
+    # An additional three rows. Leave the original 40 tile IDs alone.
+    # Paired finishes: covered lane, old brick, gallery terrazzo and the old wharf.
+    for family, base, dark, light in [
+        ("basalt", "#736767", "#60505b", "#938078"),
+        ("pomegranate", "#ae6d53", "#8e5145", "#ce8461"),
+        ("lagoon", "#538384", "#456978", "#7aa195"),
+        ("almond", "#d3b48f", "#b19379", "#efd0a8")]:
+        for version in range(2):
+            start(32, 32, base)
+            for row in range(4):
+                y = row*8
+                box(0, y, 32, 1, dark)
+                for col in range(-1, 3):
+                    x = col*16 + (row%2)*8
+                    box(x, y, 1, 8, dark)
+                    box(x+1, y+1, 14, 1, light)
+                    box(x+1, y+2, 1, 3, light)
+                    if (row+col+version)%3==0:
+                        box(x+8, y+5, 3, 1, light)
+            add(family+str(version))
+    # Cuttable rugs and stone borders. A 4-bit mask selects every turn, end
+    # and continuous stretch (N E S W); the gold line follows the open side.
+    for mask in range(16):
+        start(32, 32, "#784040")
+        for row in range(0,32,8):
+            for col in range(0,32,8):
+                poly([(col+3,row),(col+7,row+4),(col+3,row+7),(col,row+4)],"#894a43")
+        for side in range(4):
+            if mask & (1<<side):
+                for y,c in enumerate((PLUM,"#af673e",LEMON,GOLD,PLUM,PLUM,GOLD)):
+                    box(0,y,32,1,c)
+                for x in (2, 14, 26):
+                    box(x,4,4,2,TAN)
+            # Rotate N into W so E will be placed across the top next.
+            art.paste(art.transpose(Image.Transpose.ROTATE_90))
+        add("wharf_border_%02d"%mask)
+    assert len(names) == 64
     bank.save(ART/"tilesets/wuhan_galleries.png")
     (ART/"tilesets/wuhan_galleries.json").write_text(json.dumps(
         {"tile_size":32, "columns":8, "margin":0, "separation":0, "tiles":names},indent=2)+"\n")

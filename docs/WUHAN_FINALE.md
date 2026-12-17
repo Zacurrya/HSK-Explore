@@ -21,7 +21,7 @@ The five original pixel murals interpret the themes described in the [Wuhan Educ
 ### Editing and verification
 
 - The shipped scenes are the editable source for layout. Open their TileMapLayer, Environment, NPCs, Exits and SpawnPoints in Godot. The road uses the regular rider renderer. Architectural props, residents and the walking traveller use foot-level depth where they meet. Existing editable landmark meshes remain separate.
-- To regenerate the original 40-tile, 32-pixel bank and 37 fixtures, run `python tools/draw_wuhan_galleries.py` and import in Godot. `godot --headless --script tools/bake_wuhan_galleries.gd` is a one-time migration; it skips upgraded rooms so it cannot overwrite subsequent placements. Do not regenerate live maps with the historical greybox recipe.
+- To regenerate the 64-tile, 32-pixel bank (first 40 IDs unchanged) and base fixtures, run `python tools/draw_wuhan_galleries.py`. Run `python tools/draw_wuhan_lanes.py` for the 18 street, market and museum textures, then import both sets in Godot. `godot --headless --script tools/bake_wuhan_galleries.gd` is a one-time migration; it skips upgraded rooms so it cannot overwrite subsequent placements. Do not regenerate live maps with the historical greybox recipe.
 - Verify on disposable saves. This walks forwards, checks every return and re-entry, answers all 13 local recalls and the five review prompts, checks the retired stops, and reloads the outcome.
 
 ```sh
@@ -31,3 +31,15 @@ done
 ```
 
 Godot renders at 640×360 and 844×390 were compared at the same 21 world positions and during the journey. Early captures exposed a teacher far from the interaction, busy rugs, restaurant seating that cut through planters, misplaced glass trim and the traveller drawing over gate roofs. The final pass aligns the teacher with the review, clears the seating and central aisles, clips the trim and sorts the occluding elements. Touch and the wide phone display are simulated, not physical-device checks.
+
+### Market lanes and museum routes
+
+The 11 pedestrian rooms have a second one-time migration, `tools/refine_wuhan_lanes.gd -- --refine-wuhan`. It only reads pre-lane gallery rooms and skips finished ones. Make later changes directly in the saved scenes. Keep the directory attendant and her marker west of the escalator: an objective tap snaps within 70 px of the point 45 px above the escalator. A seated or standing contact inside that radius may be reachable with the stick but impossible to tap.
+
+In addition to the journey checks above, test the detours, all contacts, pedestrian paths and actual input routing. The last two commands need a rendering display. They follow the whole chapter by choosing visible on-screen destinations rather than supplying precomputed routes to the player. The phone-sized test uses Godot touch-to-mouse emulation, not a physical device.
+
+```sh
+XDG_DATA_HOME="$(mktemp -d)" PUDONG_TEST=1 godot --headless --script tests/wuhan_lanes.gd
+XDG_DATA_HOME="$(mktemp -d)" PUDONG_TEST=1 WUHAN_CONTROL=click godot --resolution 640x360 --script tests/wuhan_taps.gd
+XDG_DATA_HOME="$(mktemp -d)" PUDONG_TEST=1 WUHAN_CONTROL=touch godot --resolution 844x390 --script tests/wuhan_taps.gd
+```
