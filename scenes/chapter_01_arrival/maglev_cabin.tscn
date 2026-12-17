@@ -1,300 +1,675 @@
 [gd_scene format=3 uid="uid://brfewc45g6o30"]
 
-[ext_resource type="Texture2D" uid="uid://bwjqwcke35quj" path="res://assets/art/backgrounds/maglev_interior.png" id="R2"]
-[ext_resource type="Texture2D" uid="uid://d33jr0amcbn1q" path="res://assets/art/backgrounds/rail_window.png" id="R3"]
-[ext_resource type="Texture2D" uid="uid://ckfvaupwrh7sq" path="res://assets/art/props/rail_seat.png" id="R4"]
-[ext_resource type="Shader" uid="uid://cjkqca7t6h3bx" path="res://scripts/chapter_01_arrival/maglev_window.gdshader" id="WindowShader"]
+[ext_resource type="TileSet" path="res://assets/tilesets/maglev_cabin.tres" id="Kit"]
+[ext_resource type="Script" path="res://scripts/chapter_01_arrival/maglev_cabin.gd" id="Stage"]
+[ext_resource type="Shader" path="res://scripts/chapter_01_arrival/maglev_window.gdshader" id="WindowShader"]
+[ext_resource type="Texture2D" path="res://assets/art/backgrounds/maglev_cabin_lights.png" id="Lights"]
+[ext_resource type="Texture2D" path="res://assets/art/props/maglev_cabin/left_rack.png" id="left_rack"]
+[ext_resource type="Texture2D" path="res://assets/art/props/maglev_cabin/right_rack.png" id="right_rack"]
+[ext_resource type="Texture2D" path="res://assets/art/props/maglev_cabin/sill.png" id="sill"]
+[ext_resource type="Texture2D" path="res://assets/art/props/maglev_cabin/seat.png" id="seat"]
+[ext_resource type="Texture2D" path="res://assets/art/props/maglev_cabin/small_pose.png" id="small_pose"]
+[ext_resource type="Texture2D" path="res://assets/art/props/maglev_cabin/ribbon.png" id="ribbon"]
+[ext_resource type="Texture2D" path="res://assets/art/props/maglev_cabin/gesture.png" id="gesture"]
+[ext_resource type="Texture2D" path="res://assets/art/props/maglev_cabin/roll.png" id="roll"]
+[ext_resource type="Texture2D" path="res://assets/art/props/maglev_cabin/speech.png" id="speech"]
+[ext_resource type="Texture2D" path="res://assets/art/props/maglev_cabin/armrests.png" id="armrests"]
+[ext_resource type="Texture2D" path="res://assets/art/props/maglev_cabin/adult_pose.png" id="adult_pose"]
+[ext_resource type="Texture2D" path="res://assets/art/props/maglev_cabin/bottle.png" id="bottle"]
+[ext_resource type="Texture2D" path="res://assets/art/props/maglev_cabin/satchel.png" id="satchel"]
+[ext_resource type="Texture2D" path="res://assets/art/props/maglev_cabin/book.png" id="book"]
+[ext_resource type="Texture2D" path="res://assets/art/props/maglev_cabin/cap.png" id="cap"]
+[ext_resource type="Texture2D" path="res://assets/art/props/maglev_cabin/cart.png" id="cart"]
+[ext_resource type="Texture2D" path="res://assets/art/props/maglev_cabin/vestibule.png" id="vestibule"]
 
-[sub_resource type="ShaderMaterial" id="WindowMaterial1"]
+[sub_resource type="ShaderMaterial" id="LeftWindow1"]
 shader = ExtResource("WindowShader")
-shader_parameter/phase = 0.0265625
+shader_parameter/phase = 0.0
+shader_parameter/motion = -1.0
 
-[sub_resource type="ShaderMaterial" id="WindowMaterial2"]
+[sub_resource type="ShaderMaterial" id="RightWindow1"]
 shader = ExtResource("WindowShader")
-shader_parameter/phase = 0.2765625
+shader_parameter/phase = 0.4921875
+shader_parameter/motion = 1.0
 
-[sub_resource type="ShaderMaterial" id="WindowMaterial3"]
+[sub_resource type="ShaderMaterial" id="LeftWindow2"]
 shader = ExtResource("WindowShader")
-shader_parameter/phase = 0.5265625
+shader_parameter/phase = 0.1390625
+shader_parameter/motion = -1.0
 
-[sub_resource type="ShaderMaterial" id="WindowMaterial4"]
+[sub_resource type="ShaderMaterial" id="RightWindow2"]
 shader = ExtResource("WindowShader")
-shader_parameter/phase = 0.7765625
+shader_parameter/phase = 0.63125
+shader_parameter/motion = 1.0
 
-[sub_resource type="AtlasTexture" id="Atlas5"]
-atlas = ExtResource("R4")
-region = Rect2(0, 0, 80, 64)
+[sub_resource type="ShaderMaterial" id="LeftWindow3"]
+shader = ExtResource("WindowShader")
+shader_parameter/phase = 0.278125
+shader_parameter/motion = -1.0
 
-[sub_resource type="AtlasTexture" id="Atlas6"]
-atlas = ExtResource("R4")
-region = Rect2(0, 0, 80, 64)
+[sub_resource type="ShaderMaterial" id="RightWindow3"]
+shader = ExtResource("WindowShader")
+shader_parameter/phase = 0.7703125
+shader_parameter/motion = 1.0
 
-[sub_resource type="AtlasTexture" id="Atlas7"]
-atlas = ExtResource("R4")
-region = Rect2(0, 0, 80, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas8"]
-atlas = ExtResource("R4")
-region = Rect2(0, 0, 80, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas9"]
-atlas = ExtResource("R4")
-region = Rect2(0, 0, 80, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas10"]
-atlas = ExtResource("R4")
-region = Rect2(0, 0, 80, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas11"]
-atlas = ExtResource("R4")
-region = Rect2(0, 0, 80, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas12"]
-atlas = ExtResource("R4")
-region = Rect2(0, 0, 80, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas13"]
-atlas = ExtResource("R4")
-region = Rect2(0, 0, 80, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas14"]
-atlas = ExtResource("R4")
-region = Rect2(0, 0, 80, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas15"]
-atlas = ExtResource("R4")
-region = Rect2(0, 0, 80, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas16"]
-atlas = ExtResource("R4")
-region = Rect2(0, 0, 80, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas17"]
-atlas = ExtResource("R4")
-region = Rect2(0, 0, 80, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas18"]
-atlas = ExtResource("R4")
-region = Rect2(0, 0, 80, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas19"]
-atlas = ExtResource("R4")
-region = Rect2(0, 0, 80, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas20"]
-atlas = ExtResource("R4")
-region = Rect2(0, 0, 80, 64)
-
-[node name="MaglevCabin" type="Node2D" unique_id=2031211592]
+[node name="MaglevCabin" type="Node2D"]
 texture_filter = 1
+script = ExtResource("Stage")
 metadata/native_chunks = PackedStringArray("airport_floor", "native_maglev_cabin")
 metadata/world_origin_x = 0
-metadata/scroll_x = true
+metadata/scroll_x = false
 
-[node name="Environment" type="Node2D" parent="." unique_id=1728892588]
+[node name="Environment" type="Node2D" parent="."]
 
-[node name="Background" type="ColorRect" parent="Environment" unique_id=1789652156]
-offset_right = 640.0
-offset_bottom = 360.0
-mouse_filter = 2
-color = Color(0.094118, 0.141176, 0.239216, 1)
+[node name="Carpet" type="TileMapLayer" parent="Environment"]
+tile_map_data = PackedByteArray("AAAAAAAAAAAHAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAIAAAAAAACAAAAAAAJAAAAAAADAAAAAAAKAAAAAAAEAAAAAAALAAAAAAAFAAAAAAAMAAAAAAAAAAAAAAANAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAPAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAARAAAAAAAAAAAAAAASAAAAAAAAAAAAAAATAAAAAAAAAAAAAAAAAAEAAAAHAAAAAAABAAEAAAAAAAAAAAACAAEAAAAAAAAAAAADAAEAAAAAAAAAAAAEAAEAAAAAAAAAAAAFAAEAAAAAAAAAAAAGAAEAAAAAAAAAAAAHAAEAAAAAAAAAAAAIAAEAAAACAAAAAAAJAAEAAAADAAAAAAAKAAEAAAAEAAAAAAALAAEAAAAFAAAAAAAMAAEAAAAAAAAAAAANAAEAAAAAAAAAAAAOAAEAAAAAAAAAAAAPAAEAAAAAAAAAAAAQAAEAAAAAAAAAAAARAAEAAAAAAAAAAAASAAEAAAAAAAAAAAATAAEAAAAAAAAAAAAAAAIAAAAHAAAAAAABAAIAAAAAAAAAAAACAAIAAAAAAAAAAAADAAIAAAAAAAAAAAAEAAIAAAAAAAAAAAAFAAIAAAAAAAAAAAAGAAIAAAAAAAAAAAAHAAIAAAAAAAAAAAAIAAIAAAACAAAAAAAJAAIAAAADAAAAAAAKAAIAAAAEAAAAAAALAAIAAAAFAAAAAAAMAAIAAAAAAAAAAAANAAIAAAAAAAAAAAAOAAIAAAAAAAAAAAAPAAIAAAAAAAAAAAAQAAIAAAAAAAAAAAARAAIAAAAAAAAAAAASAAIAAAAAAAAAAAATAAIAAAAAAAAAAAAAAAMAAAAHAAAAAAABAAMAAAAAAAAAAAACAAMAAAAAAAAAAAADAAMAAAAAAAAAAAAEAAMAAAAAAAAAAAAFAAMAAAAAAAAAAAAGAAMAAAAAAAAAAAAHAAMAAAAAAAAAAAAIAAMAAAACAAAAAAAJAAMAAAADAAAAAAAKAAMAAAAEAAAAAAALAAMAAAAFAAAAAAAMAAMAAAAAAAAAAAANAAMAAAAAAAAAAAAOAAMAAAAAAAAAAAAPAAMAAAAAAAAAAAAQAAMAAAAAAAAAAAARAAMAAAAAAAAAAAASAAMAAAAAAAAAAAATAAMAAAAAAAAAAAAAAAQAAAAHAAAAAAABAAQAAAAAAAAAAAACAAQAAAAAAAAAAAADAAQAAAAAAAAAAAAEAAQAAAAAAAAAAAAFAAQAAAAAAAAAAAAGAAQAAAAAAAAAAAAHAAQAAAAAAAAAAAAIAAQAAAACAAAAAAAJAAQAAAADAAAAAAAKAAQAAAAEAAAAAAALAAQAAAAFAAAAAAAMAAQAAAAAAAAAAAANAAQAAAAAAAAAAAAOAAQAAAAAAAAAAAAPAAQAAAAAAAAAAAAQAAQAAAAAAAAAAAARAAQAAAAAAAAAAAASAAQAAAAAAAAAAAATAAQAAAAAAAAAAAAAAAUAAAAHAAAAAAABAAUAAAAAAAAAAAACAAUAAAAAAAAAAAADAAUAAAAAAAAAAAAEAAUAAAAAAAAAAAAFAAUAAAAAAAAAAAAGAAUAAAAAAAAAAAAHAAUAAAAAAAAAAAAIAAUAAAACAAAAAAAJAAUAAAADAAAAAAAKAAUAAAAEAAAAAAALAAUAAAAFAAAAAAAMAAUAAAAAAAAAAAANAAUAAAAAAAAAAAAOAAUAAAAAAAAAAAAPAAUAAAAAAAAAAAAQAAUAAAAAAAAAAAARAAUAAAAAAAAAAAASAAUAAAAAAAAAAAATAAUAAAAAAAAAAAAAAAYAAAAHAAAAAAABAAYAAAAAAAAAAAACAAYAAAAAAAAAAAADAAYAAAAAAAAAAAAEAAYAAAAAAAAAAAAFAAYAAAAAAAAAAAAGAAYAAAAAAAAAAAAHAAYAAAAAAAAAAAAIAAYAAAACAAAAAAAJAAYAAAADAAAAAAAKAAYAAAAEAAAAAAALAAYAAAAFAAAAAAAMAAYAAAAAAAAAAAANAAYAAAAAAAAAAAAOAAYAAAAAAAAAAAAPAAYAAAAAAAAAAAAQAAYAAAAAAAAAAAARAAYAAAAAAAAAAAASAAYAAAAAAAAAAAATAAYAAAAAAAAAAAAAAAcAAAAHAAAAAAABAAcAAAAAAAAAAAACAAcAAAAAAAAAAAADAAcAAAAAAAAAAAAEAAcAAAAAAAAAAAAFAAcAAAAAAAAAAAAGAAcAAAAAAAAAAAAHAAcAAAAAAAAAAAAIAAcAAAACAAAAAAAJAAcAAAADAAAAAAAKAAcAAAAEAAAAAAALAAcAAAAFAAAAAAAMAAcAAAAAAAAAAAANAAcAAAAAAAAAAAAOAAcAAAAAAAAAAAAPAAcAAAAAAAAAAAAQAAcAAAAAAAAAAAARAAcAAAAAAAAAAAASAAcAAAAAAAAAAAATAAcAAAAAAAAAAAAAAAgAAAAHAAAAAAABAAgAAAAAAAAAAAACAAgAAAAAAAAAAAADAAgAAAAAAAAAAAAEAAgAAAAAAAAAAAAFAAgAAAAAAAAAAAAGAAgAAAAAAAAAAAAHAAgAAAAAAAAAAAAIAAgAAAACAAAAAAAJAAgAAAADAAAAAAAKAAgAAAAEAAAAAAALAAgAAAAFAAAAAAAMAAgAAAAAAAAAAAANAAgAAAAAAAAAAAAOAAgAAAAAAAAAAAAPAAgAAAAAAAAAAAAQAAgAAAAAAAAAAAARAAgAAAAAAAAAAAASAAgAAAAAAAAAAAATAAgAAAAAAAAAAAAAAAkAAAAHAAAAAAABAAkAAAAAAAAAAAACAAkAAAAAAAAAAAADAAkAAAAAAAAAAAAEAAkAAAAAAAAAAAAFAAkAAAAAAAAAAAAGAAkAAAAAAAAAAAAHAAkAAAAAAAAAAAAIAAkAAAACAAAAAAAJAAkAAAADAAAAAAAKAAkAAAAEAAAAAAALAAkAAAAFAAAAAAAMAAkAAAAAAAAAAAANAAkAAAAAAAAAAAAOAAkAAAAAAAAAAAAPAAkAAAAAAAAAAAAQAAkAAAAAAAAAAAARAAkAAAAAAAAAAAASAAkAAAAAAAAAAAATAAkAAAAAAAAAAAAAAAoAAAAHAAAAAAABAAoAAAAAAAAAAAACAAoAAAAAAAAAAAADAAoAAAAAAAAAAAAEAAoAAAAAAAAAAAAFAAoAAAAAAAAAAAAGAAoAAAAAAAAAAAAHAAoAAAAAAAAAAAAIAAoAAAACAAAAAAAJAAoAAAADAAAAAAAKAAoAAAAEAAAAAAALAAoAAAAFAAAAAAAMAAoAAAAAAAAAAAANAAoAAAAAAAAAAAAOAAoAAAAAAAAAAAAPAAoAAAAAAAAAAAAQAAoAAAAAAAAAAAARAAoAAAAAAAAAAAASAAoAAAAAAAAAAAATAAoAAAAAAAAAAAAAAAsAAAAHAAAAAAABAAsAAAAAAAAAAAACAAsAAAAAAAAAAAADAAsAAAAAAAAAAAAEAAsAAAAAAAAAAAAFAAsAAAAAAAAAAAAGAAsAAAAAAAAAAAAHAAsAAAAAAAAAAAAIAAsAAAACAAAAAAAJAAsAAAADAAAAAAAKAAsAAAAEAAAAAAALAAsAAAAFAAAAAAAMAAsAAAAAAAAAAAANAAsAAAAAAAAAAAAOAAsAAAAAAAAAAAAPAAsAAAAAAAAAAAAQAAsAAAAAAAAAAAARAAsAAAAAAAAAAAASAAsAAAAAAAAAAAATAAsAAAAAAAAAAAA=")
+tile_set = ExtResource("Kit")
 
-[node name="Cabin" type="TextureRect" parent="Environment" unique_id=1251370439]
-offset_right = 640.0
-offset_bottom = 360.0
-mouse_filter = 2
-texture = ExtResource("R2")
+[node name="PortRack" type="Sprite2D" parent="Environment"]
+texture = ExtResource("left_rack")
+centered = false
 
-[node name="Window" type="TextureRect" parent="Environment" unique_id=704005641]
-material = SubResource("WindowMaterial1")
-offset_left = 17.0
-offset_top = 64.0
-offset_right = 143.0
-offset_bottom = 120.0
-mouse_filter = 2
-texture = ExtResource("R3")
-expand_mode = 1
+[node name="StarboardRack" type="Sprite2D" parent="Environment"]
+position = Vector2(384, 0)
+texture = ExtResource("right_rack")
+centered = false
 
-[node name="Window_2" type="TextureRect" parent="Environment" unique_id=774065282]
-material = SubResource("WindowMaterial2")
-offset_left = 177.0
-offset_top = 64.0
-offset_right = 303.0
-offset_bottom = 120.0
-mouse_filter = 2
-texture = ExtResource("R3")
-expand_mode = 1
+[node name="LeftWindow1" type="Node2D" parent="Environment"]
+position = Vector2(0, 69)
 
-[node name="Window_3" type="TextureRect" parent="Environment" unique_id=61126318]
-material = SubResource("WindowMaterial3")
-offset_left = 337.0
-offset_top = 64.0
-offset_right = 463.0
-offset_bottom = 120.0
-mouse_filter = 2
-texture = ExtResource("R3")
-expand_mode = 1
+[node name="Pudong" type="Sprite2D" parent="Environment/LeftWindow1"]
+position = Vector2(10, 6)
+material = SubResource("LeftWindow1")
+texture = ExtResource("Lights")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 66, 78)
 
-[node name="Window_4" type="TextureRect" parent="Environment" unique_id=1895521440]
-material = SubResource("WindowMaterial4")
-offset_left = 497.0
-offset_top = 64.0
-offset_right = 623.0
-offset_bottom = 120.0
-mouse_filter = 2
-texture = ExtResource("R3")
-expand_mode = 1
+[node name="Frame" type="Sprite2D" parent="Environment/LeftWindow1"]
+texture = ExtResource("sill")
+centered = false
 
-[node name="Seat" type="TextureRect" parent="Environment" unique_id=981922048]
-offset_left = 8.0
-offset_top = 105.0
-offset_right = 88.0
-offset_bottom = 169.0
-mouse_filter = 2
-texture = SubResource("Atlas5")
-expand_mode = 1
+[node name="RightWindow1" type="Node2D" parent="Environment"]
+position = Vector2(552, 69)
 
-[node name="Seat_2" type="TextureRect" parent="Environment" unique_id=101012385]
-offset_left = 8.0
-offset_top = 176.0
-offset_right = 88.0
-offset_bottom = 240.0
-mouse_filter = 2
-texture = SubResource("Atlas6")
-expand_mode = 1
+[node name="Pudong" type="Sprite2D" parent="Environment/RightWindow1"]
+position = Vector2(12, 6)
+material = SubResource("RightWindow1")
+texture = ExtResource("Lights")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 66, 78)
 
-[node name="Seat_3" type="TextureRect" parent="Environment" unique_id=1972026226]
-offset_left = 88.0
-offset_top = 105.0
-offset_right = 168.0
-offset_bottom = 169.0
-mouse_filter = 2
-texture = SubResource("Atlas7")
-expand_mode = 1
+[node name="Frame" type="Sprite2D" parent="Environment/RightWindow1"]
+texture = ExtResource("sill")
+centered = false
+flip_h = true
 
-[node name="Seat_4" type="TextureRect" parent="Environment" unique_id=1652494699]
-offset_left = 88.0
-offset_top = 176.0
-offset_right = 168.0
-offset_bottom = 240.0
-mouse_filter = 2
-texture = SubResource("Atlas8")
-expand_mode = 1
+[node name="LeftWindow2" type="Node2D" parent="Environment"]
+position = Vector2(0, 173)
 
-[node name="Seat_5" type="TextureRect" parent="Environment" unique_id=522374558]
-offset_left = 168.0
-offset_top = 105.0
-offset_right = 248.0
-offset_bottom = 169.0
-mouse_filter = 2
-texture = SubResource("Atlas9")
-expand_mode = 1
+[node name="Pudong" type="Sprite2D" parent="Environment/LeftWindow2"]
+position = Vector2(10, 6)
+material = SubResource("LeftWindow2")
+texture = ExtResource("Lights")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 66, 78)
 
-[node name="Seat_6" type="TextureRect" parent="Environment" unique_id=1910489334]
-offset_left = 168.0
-offset_top = 176.0
-offset_right = 248.0
-offset_bottom = 240.0
-mouse_filter = 2
-texture = SubResource("Atlas10")
-expand_mode = 1
+[node name="Frame" type="Sprite2D" parent="Environment/LeftWindow2"]
+texture = ExtResource("sill")
+centered = false
 
-[node name="Seat_7" type="TextureRect" parent="Environment" unique_id=236587268]
-offset_left = 248.0
-offset_top = 105.0
-offset_right = 328.0
-offset_bottom = 169.0
-mouse_filter = 2
-texture = SubResource("Atlas11")
-expand_mode = 1
+[node name="RightWindow2" type="Node2D" parent="Environment"]
+position = Vector2(552, 173)
 
-[node name="Seat_8" type="TextureRect" parent="Environment" unique_id=965205765]
-offset_left = 248.0
-offset_top = 176.0
-offset_right = 328.0
-offset_bottom = 240.0
-mouse_filter = 2
-texture = SubResource("Atlas12")
-expand_mode = 1
+[node name="Pudong" type="Sprite2D" parent="Environment/RightWindow2"]
+position = Vector2(12, 6)
+material = SubResource("RightWindow2")
+texture = ExtResource("Lights")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 66, 78)
 
-[node name="Seat_9" type="TextureRect" parent="Environment" unique_id=901395945]
-offset_left = 328.0
-offset_top = 105.0
-offset_right = 408.0
-offset_bottom = 169.0
-mouse_filter = 2
-texture = SubResource("Atlas13")
-expand_mode = 1
+[node name="Frame" type="Sprite2D" parent="Environment/RightWindow2"]
+texture = ExtResource("sill")
+centered = false
+flip_h = true
 
-[node name="Seat_10" type="TextureRect" parent="Environment" unique_id=1900549451]
-offset_left = 328.0
-offset_top = 176.0
-offset_right = 408.0
-offset_bottom = 240.0
-mouse_filter = 2
-texture = SubResource("Atlas14")
-expand_mode = 1
+[node name="LeftWindow3" type="Node2D" parent="Environment"]
+position = Vector2(0, 277)
 
-[node name="Seat_11" type="TextureRect" parent="Environment" unique_id=446865653]
-offset_left = 408.0
-offset_top = 105.0
-offset_right = 488.0
-offset_bottom = 169.0
-mouse_filter = 2
-texture = SubResource("Atlas15")
-expand_mode = 1
+[node name="Pudong" type="Sprite2D" parent="Environment/LeftWindow3"]
+position = Vector2(10, 6)
+material = SubResource("LeftWindow3")
+texture = ExtResource("Lights")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 66, 78)
 
-[node name="Seat_12" type="TextureRect" parent="Environment" unique_id=268038846]
-offset_left = 408.0
-offset_top = 176.0
-offset_right = 488.0
-offset_bottom = 240.0
-mouse_filter = 2
-texture = SubResource("Atlas16")
-expand_mode = 1
+[node name="Frame" type="Sprite2D" parent="Environment/LeftWindow3"]
+texture = ExtResource("sill")
+centered = false
 
-[node name="Seat_13" type="TextureRect" parent="Environment" unique_id=1543113668]
-offset_left = 488.0
-offset_top = 105.0
-offset_right = 568.0
-offset_bottom = 169.0
-mouse_filter = 2
-texture = SubResource("Atlas17")
-expand_mode = 1
+[node name="RightWindow3" type="Node2D" parent="Environment"]
+position = Vector2(552, 277)
 
-[node name="Seat_14" type="TextureRect" parent="Environment" unique_id=1178219596]
-offset_left = 488.0
-offset_top = 176.0
-offset_right = 568.0
-offset_bottom = 240.0
-mouse_filter = 2
-texture = SubResource("Atlas18")
-expand_mode = 1
+[node name="Pudong" type="Sprite2D" parent="Environment/RightWindow3"]
+position = Vector2(12, 6)
+material = SubResource("RightWindow3")
+texture = ExtResource("Lights")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 66, 78)
 
-[node name="Seat_15" type="TextureRect" parent="Environment" unique_id=1346476557]
-offset_left = 568.0
-offset_top = 105.0
-offset_right = 648.0
-offset_bottom = 169.0
-mouse_filter = 2
-texture = SubResource("Atlas19")
-expand_mode = 1
+[node name="Frame" type="Sprite2D" parent="Environment/RightWindow3"]
+texture = ExtResource("sill")
+centered = false
+flip_h = true
 
-[node name="Seat_16" type="TextureRect" parent="Environment" unique_id=1936906978]
-offset_left = 568.0
-offset_top = 176.0
-offset_right = 648.0
-offset_bottom = 240.0
-mouse_filter = 2
-texture = SubResource("Atlas20")
-expand_mode = 1
+[node name="NPCs" type="Node2D" parent="."]
 
-[node name="NPCs" type="Node2D" parent="." unique_id=54815354]
+[node name="Girl" type="Node2D" parent="NPCs"]
+position = Vector2(118, 78)
+metadata/pedestrian_solid = false
+metadata/look = [1, 0, 3, 0, 1, 0, 3]
 
-[node name="Collisions" type="Node2D" parent="." unique_id=1812974297]
+[node name="Seat" type="Sprite2D" parent="NPCs/Girl"]
+position = Vector2(-30, 0)
+texture = ExtResource("seat")
+centered = false
 
-[node name="SpawnPoints" type="Node2D" parent="." unique_id=2013660249]
+[node name="Sprite" type="Sprite2D" parent="NPCs/Girl"]
+position = Vector2(-16, 15)
+scale = Vector2(0.5, 0.5)
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 76)
 
-[node name="Objectives" type="Node2D" parent="." unique_id=711676047]
+[node name="Pose" type="Sprite2D" parent="NPCs/Girl"]
+position = Vector2(-8, 49)
+texture = ExtResource("small_pose")
+centered = false
 
-[node name="Exits" type="Node2D" parent="." unique_id=753460005]
+[node name="Bow" type="Sprite2D" parent="NPCs/Girl"]
+position = Vector2(-8, 16)
+texture = ExtResource("ribbon")
+centered = false
+
+[node name="Point" type="Sprite2D" parent="NPCs/Girl"]
+position = Vector2(-25, 31)
+texture = ExtResource("gesture")
+centered = false
+
+[node name="Roll" type="Sprite2D" parent="NPCs/Girl"]
+position = Vector2(1, 36)
+texture = ExtResource("roll")
+centered = false
+visible = false
+scale = Vector2(0.75, 0.75)
+
+[node name="Speech" type="Sprite2D" parent="NPCs/Girl"]
+position = Vector2(-12, -12)
+texture = ExtResource("speech")
+centered = false
+visible = false
+
+[node name="Armrests" type="Sprite2D" parent="NPCs/Girl"]
+position = Vector2(-30, 36)
+texture = ExtResource("armrests")
+centered = false
+
+[node name="Mother" type="Node2D" parent="NPCs"]
+position = Vector2(178, 78)
+metadata/pedestrian_solid = false
+metadata/look = [1, 0, 1, 0, 4, 1, 0]
+
+[node name="Seat" type="Sprite2D" parent="NPCs/Mother"]
+position = Vector2(-30, 0)
+texture = ExtResource("seat")
+centered = false
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Mother"]
+position = Vector2(-20, 5)
+scale = Vector2(0.625, 0.625)
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 76)
+
+[node name="Pose" type="Sprite2D" parent="NPCs/Mother"]
+position = Vector2(-11, 48)
+texture = ExtResource("adult_pose")
+centered = false
+
+[node name="Speech" type="Sprite2D" parent="NPCs/Mother"]
+position = Vector2(-12, -12)
+texture = ExtResource("speech")
+centered = false
+visible = false
+
+[node name="Armrests" type="Sprite2D" parent="NPCs/Mother"]
+position = Vector2(-30, 36)
+texture = ExtResource("armrests")
+centered = false
+
+[node name="Player" type="Node2D" parent="NPCs"]
+position = Vector2(238, 78)
+metadata/pedestrian_solid = false
+metadata/look = []
+
+[node name="Seat" type="Sprite2D" parent="NPCs/Player"]
+position = Vector2(-30, 0)
+texture = ExtResource("seat")
+centered = false
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Player"]
+position = Vector2(-20, 5)
+scale = Vector2(0.625, 0.625)
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 76)
+
+[node name="Pose" type="Sprite2D" parent="NPCs/Player"]
+position = Vector2(-11, 48)
+texture = ExtResource("adult_pose")
+centered = false
+
+[node name="Speech" type="Sprite2D" parent="NPCs/Player"]
+position = Vector2(-12, -12)
+texture = ExtResource("speech")
+centered = false
+visible = false
+
+[node name="Water" type="Sprite2D" parent="NPCs/Player"]
+position = Vector2(3, 35)
+texture = ExtResource("bottle")
+centered = false
+visible = false
+
+[node name="Bread" type="Sprite2D" parent="NPCs/Player"]
+position = Vector2(-3, 42)
+texture = ExtResource("roll")
+centered = false
+visible = false
+
+[node name="Armrests" type="Sprite2D" parent="NPCs/Player"]
+position = Vector2(-30, 36)
+texture = ExtResource("armrests")
+centered = false
+
+[node name="Empty3" type="Node2D" parent="NPCs"]
+position = Vector2(402, 78)
+metadata/pedestrian_solid = false
+
+[node name="Seat" type="Sprite2D" parent="NPCs/Empty3"]
+position = Vector2(-30, 0)
+texture = ExtResource("seat")
+centered = false
+
+[node name="Satchel" type="Sprite2D" parent="NPCs/Empty3"]
+position = Vector2(-22, 38)
+texture = ExtResource("satchel")
+centered = false
+
+[node name="Armrests" type="Sprite2D" parent="NPCs/Empty3"]
+position = Vector2(-30, 36)
+texture = ExtResource("armrests")
+centered = false
+
+[node name="Reader" type="Node2D" parent="NPCs"]
+position = Vector2(462, 78)
+metadata/pedestrian_solid = false
+metadata/look = [2, 0, 5, 0, 0, 2, 1]
+
+[node name="Seat" type="Sprite2D" parent="NPCs/Reader"]
+position = Vector2(-30, 0)
+texture = ExtResource("seat")
+centered = false
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Reader"]
+position = Vector2(-20, 5)
+scale = Vector2(0.625, 0.625)
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 76)
+
+[node name="Pose" type="Sprite2D" parent="NPCs/Reader"]
+position = Vector2(-11, 48)
+texture = ExtResource("adult_pose")
+centered = false
+
+[node name="Book" type="Sprite2D" parent="NPCs/Reader"]
+position = Vector2(-14, 40)
+texture = ExtResource("book")
+centered = false
+
+[node name="Armrests" type="Sprite2D" parent="NPCs/Reader"]
+position = Vector2(-30, 36)
+texture = ExtResource("armrests")
+centered = false
+
+[node name="Grandpa" type="Node2D" parent="NPCs"]
+position = Vector2(522, 78)
+metadata/pedestrian_solid = false
+metadata/look = [1, 0, 2, 4, 1, 1, 0]
+
+[node name="Seat" type="Sprite2D" parent="NPCs/Grandpa"]
+position = Vector2(-30, 0)
+texture = ExtResource("seat")
+centered = false
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Grandpa"]
+position = Vector2(-20, 5)
+scale = Vector2(0.625, 0.625)
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 76)
+
+[node name="Pose" type="Sprite2D" parent="NPCs/Grandpa"]
+position = Vector2(-11, 48)
+texture = ExtResource("adult_pose")
+centered = false
+
+[node name="Armrests" type="Sprite2D" parent="NPCs/Grandpa"]
+position = Vector2(-30, 36)
+texture = ExtResource("armrests")
+centered = false
+
+[node name="Student" type="Node2D" parent="NPCs"]
+position = Vector2(118, 182)
+metadata/pedestrian_solid = false
+metadata/look = [2, 0, 4, 1, 2, 2, 2]
+
+[node name="Seat" type="Sprite2D" parent="NPCs/Student"]
+position = Vector2(-30, 0)
+texture = ExtResource("seat")
+centered = false
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Student"]
+position = Vector2(-20, 5)
+scale = Vector2(0.625, 0.625)
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 76)
+
+[node name="Pose" type="Sprite2D" parent="NPCs/Student"]
+position = Vector2(-11, 48)
+texture = ExtResource("adult_pose")
+centered = false
+
+[node name="Armrests" type="Sprite2D" parent="NPCs/Student"]
+position = Vector2(-30, 36)
+texture = ExtResource("armrests")
+centered = false
+
+[node name="Empty7" type="Node2D" parent="NPCs"]
+position = Vector2(178, 182)
+metadata/pedestrian_solid = false
+
+[node name="Seat" type="Sprite2D" parent="NPCs/Empty7"]
+position = Vector2(-30, 0)
+texture = ExtResource("seat")
+centered = false
+
+[node name="Armrests" type="Sprite2D" parent="NPCs/Empty7"]
+position = Vector2(-30, 36)
+texture = ExtResource("armrests")
+centered = false
+
+[node name="Commuter" type="Node2D" parent="NPCs"]
+position = Vector2(238, 182)
+metadata/pedestrian_solid = false
+metadata/look = [1, 0, 5, 0, 1, 1, 2]
+
+[node name="Seat" type="Sprite2D" parent="NPCs/Commuter"]
+position = Vector2(-30, 0)
+texture = ExtResource("seat")
+centered = false
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Commuter"]
+position = Vector2(-20, 5)
+scale = Vector2(0.625, 0.625)
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 76)
+
+[node name="Pose" type="Sprite2D" parent="NPCs/Commuter"]
+position = Vector2(-11, 48)
+texture = ExtResource("adult_pose")
+centered = false
+
+[node name="Armrests" type="Sprite2D" parent="NPCs/Commuter"]
+position = Vector2(-30, 36)
+texture = ExtResource("armrests")
+centered = false
+
+[node name="Passenger" type="Node2D" parent="NPCs"]
+position = Vector2(402, 182)
+metadata/pedestrian_solid = false
+metadata/look = [4, 0, 8, 0, 2, 0, 0]
+
+[node name="Seat" type="Sprite2D" parent="NPCs/Passenger"]
+position = Vector2(-30, 0)
+texture = ExtResource("seat")
+centered = false
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Passenger"]
+position = Vector2(-20, 5)
+scale = Vector2(0.625, 0.625)
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 76)
+
+[node name="Pose" type="Sprite2D" parent="NPCs/Passenger"]
+position = Vector2(-11, 48)
+texture = ExtResource("adult_pose")
+centered = false
+
+[node name="Armrests" type="Sprite2D" parent="NPCs/Passenger"]
+position = Vector2(-30, 36)
+texture = ExtResource("armrests")
+centered = false
+
+[node name="Empty10" type="Node2D" parent="NPCs"]
+position = Vector2(462, 182)
+metadata/pedestrian_solid = false
+
+[node name="Seat" type="Sprite2D" parent="NPCs/Empty10"]
+position = Vector2(-30, 0)
+texture = ExtResource("seat")
+centered = false
+
+[node name="Armrests" type="Sprite2D" parent="NPCs/Empty10"]
+position = Vector2(-30, 36)
+texture = ExtResource("armrests")
+centered = false
+
+[node name="Visitor" type="Node2D" parent="NPCs"]
+position = Vector2(522, 182)
+metadata/pedestrian_solid = false
+metadata/look = [0, 0, 0, 1, 3, 1, 0]
+
+[node name="Seat" type="Sprite2D" parent="NPCs/Visitor"]
+position = Vector2(-30, 0)
+texture = ExtResource("seat")
+centered = false
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Visitor"]
+position = Vector2(-20, 5)
+scale = Vector2(0.625, 0.625)
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 76)
+
+[node name="Pose" type="Sprite2D" parent="NPCs/Visitor"]
+position = Vector2(-11, 48)
+texture = ExtResource("adult_pose")
+centered = false
+
+[node name="Armrests" type="Sprite2D" parent="NPCs/Visitor"]
+position = Vector2(-30, 36)
+texture = ExtResource("armrests")
+centered = false
+
+[node name="Empty12" type="Node2D" parent="NPCs"]
+position = Vector2(118, 286)
+metadata/pedestrian_solid = false
+
+[node name="Seat" type="Sprite2D" parent="NPCs/Empty12"]
+position = Vector2(-30, 0)
+texture = ExtResource("seat")
+centered = false
+
+[node name="Armrests" type="Sprite2D" parent="NPCs/Empty12"]
+position = Vector2(-30, 36)
+texture = ExtResource("armrests")
+centered = false
+
+[node name="Visitor2" type="Node2D" parent="NPCs"]
+position = Vector2(178, 286)
+metadata/pedestrian_solid = false
+metadata/look = [1, 0, 1, 1, 3, 1, 1]
+
+[node name="Seat" type="Sprite2D" parent="NPCs/Visitor2"]
+position = Vector2(-30, 0)
+texture = ExtResource("seat")
+centered = false
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Visitor2"]
+position = Vector2(-20, 5)
+scale = Vector2(0.625, 0.625)
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 76)
+
+[node name="Pose" type="Sprite2D" parent="NPCs/Visitor2"]
+position = Vector2(-11, 48)
+texture = ExtResource("adult_pose")
+centered = false
+
+[node name="Armrests" type="Sprite2D" parent="NPCs/Visitor2"]
+position = Vector2(-30, 36)
+texture = ExtResource("armrests")
+centered = false
+
+[node name="Empty14" type="Node2D" parent="NPCs"]
+position = Vector2(238, 286)
+metadata/pedestrian_solid = false
+
+[node name="Seat" type="Sprite2D" parent="NPCs/Empty14"]
+position = Vector2(-30, 0)
+texture = ExtResource("seat")
+centered = false
+
+[node name="Armrests" type="Sprite2D" parent="NPCs/Empty14"]
+position = Vector2(-30, 36)
+texture = ExtResource("armrests")
+centered = false
+
+[node name="Empty15" type="Node2D" parent="NPCs"]
+position = Vector2(402, 286)
+metadata/pedestrian_solid = false
+
+[node name="Seat" type="Sprite2D" parent="NPCs/Empty15"]
+position = Vector2(-30, 0)
+texture = ExtResource("seat")
+centered = false
+
+[node name="Armrests" type="Sprite2D" parent="NPCs/Empty15"]
+position = Vector2(-30, 36)
+texture = ExtResource("armrests")
+centered = false
+
+[node name="Passenger2" type="Node2D" parent="NPCs"]
+position = Vector2(462, 286)
+metadata/pedestrian_solid = false
+metadata/look = [3, 0, 2, 0, 4, 1, 2]
+
+[node name="Seat" type="Sprite2D" parent="NPCs/Passenger2"]
+position = Vector2(-30, 0)
+texture = ExtResource("seat")
+centered = false
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Passenger2"]
+position = Vector2(-20, 5)
+scale = Vector2(0.625, 0.625)
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 76)
+
+[node name="Pose" type="Sprite2D" parent="NPCs/Passenger2"]
+position = Vector2(-11, 48)
+texture = ExtResource("adult_pose")
+centered = false
+
+[node name="Armrests" type="Sprite2D" parent="NPCs/Passenger2"]
+position = Vector2(-30, 36)
+texture = ExtResource("armrests")
+centered = false
+
+[node name="Empty17" type="Node2D" parent="NPCs"]
+position = Vector2(522, 286)
+metadata/pedestrian_solid = false
+
+[node name="Seat" type="Sprite2D" parent="NPCs/Empty17"]
+position = Vector2(-30, 0)
+texture = ExtResource("seat")
+centered = false
+
+[node name="Armrests" type="Sprite2D" parent="NPCs/Empty17"]
+position = Vector2(-30, 36)
+texture = ExtResource("armrests")
+centered = false
+
+[node name="Service" type="Node2D" parent="NPCs"]
+position = Vector2(320, 98)
+visible = false
+metadata/pedestrian_solid = false
+metadata/look = [1,0,4,0,0,1,1]
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Service"]
+position = Vector2(-20, -17)
+scale = Vector2(0.625, 0.625)
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 96)
+
+[node name="Cap" type="Sprite2D" parent="NPCs/Service"]
+position = Vector2(-13, -19)
+texture = ExtResource("cap")
+centered = false
+
+[node name="Cart" type="Sprite2D" parent="NPCs/Service"]
+position = Vector2(-32, 21)
+texture = ExtResource("cart")
+centered = false
+
+[node name="Speech" type="Sprite2D" parent="NPCs/Service"]
+position = Vector2(-40, -24)
+texture = ExtResource("speech")
+centered = false
+
+[node name="Connector" type="Sprite2D" parent="."]
+position = Vector2(256, 0)
+texture = ExtResource("vestibule")
+centered = false
+
+[node name="Collisions" type="Node2D" parent="."]
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="Objectives" type="Node2D" parent="."]
+
+[node name="Exits" type="Node2D" parent="."]
+
+[node name="PlayerSeat" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(238, 143)
+
+[node name="FromVestibule" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(320, -88)
+
+[node name="ServeRow" type="Marker2D" parent="Objectives"]
+position = Vector2(320, 107)
+
+[node name="ContinueDownAisle" type="Marker2D" parent="Exits"]
+position = Vector2(320, 425)

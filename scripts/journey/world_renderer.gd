@@ -10,8 +10,7 @@ const NIGHT := Color("#18243d")
 const TEXT := preload("res://assets/art/ui/fonts/noto_sc.otf")
 const BAYS := preload("res://assets/art/backgrounds/terminal_bays.png")
 const PORTAL := preload("res://assets/art/props/terminal_portal.png")
-const SEAT := preload("res://assets/art/props/rail_seat.png")
-const RAIL_VIEW := preload("res://assets/art/backgrounds/rail_window.png")
+const RAIL_VIEW := preload("res://assets/art/backgrounds/maglev_cabin_lights.png")
 const GOLD := Color("#ffd37e")
 const LineTwo := preload("res://scripts/chapter_01_arrival/line_two.gd")
 var cab_time := 0.0
@@ -161,15 +160,6 @@ var phone_buzzing := false
 var neighbours: Array = []
 var active_encounter := -1
 const BUBBLE_COLORS := {"orange":Color("#edab61"), "blue":Color("#8bc8ef"), "white":Color("#f1eee6")}
-var whispering := false
-var awkward := -1.0
-var serving := false:
-	set(value):
-		serving = value
-		service_start = elapsed
-var service_start := 0.0
-var waiter: Texture2D
-var cabin_sheets: Array[Texture2D] = []
 const LuggageGrip := preload("res://scripts/characters/luggage_grip.gd")
 const Traveller := preload("res://scripts/characters/traveller.gd")
 var residential := false
@@ -301,7 +291,7 @@ func _draw() -> void:
 		elif room=="hotel_lobby":
 			_lobby()
 		elif room=="maglev_cabin":
-			_cabin()
+			pass # The vertical carriage owns all its passengers, seats and scenery.
 		elif room=="S09-curb":
 			layout_chunk("nanjing_road_exit",RainyArrival.station.bind(self))
 		elif room=="S09-night-street":
@@ -704,65 +694,6 @@ func _platform_paint() -> void:
 		paint_rect(Rect2(x,194,2,3),Color("#6b5363"))
 
 	person(3,1,170,211)
-
-func _cabin() -> void:
-	if not native_has("native_maglev_cabin"):
-		paint_texture(preload("res://assets/art/backgrounds/maglev_interior.png"),Vector2.ZERO)
-	# Native windows animate in their authored layer, behind the seats.
-	if not native_has("native_maglev_cabin"):
-		# All windows look onto the same moving strip. Keep the trim fixed.
-		for x in [17,177,337,497]:
-			var start: int = (x+int(elapsed*135)) % 640
-			var width := mini(126,640-start)
-			_piece(Rect2(x,64,width,56),Rect2(start,0,width,56),RAIL_VIEW)
-			if width<126:
-				_piece(Rect2(x+width,64,126-width,56),Rect2(0,0,126-width,56),RAIL_VIEW)
-	if not native_has("native_maglev_cabin"):
-		for x in range(8,640,80):
-			_piece(Rect2(x,105,80,64),Rect2(0,0,80,64),SEAT)
-			_piece(Rect2(x,207,80,64),Rect2(0,0,80,64),SEAT)
-	# Seated torsos are occluded by the armrests. Keep the chosen outfit.
-	if cabin_sheets.is_empty():
-		cabin_sheets = [Traveller.sheet(0,[]), Traveller.sheet(1,[]), Traveller.sheet(2,[]),
-			Traveller.sheet(3,[1,0,2,4,1]), Traveller.sheet(3,[1,0,1,1,3])]
-	_seated(42,3,2)
-	_seated(202,3,3)
-	_seated(282,-1,3)
-	_seated(362,0 if avatar==1 else 1,1 if whispering else 3)
-	if avatar!=2:
-		_seated(522,2,3)
-	if serving:
-		if not waiter:
-			waiter = Traveller.sheet(3,[1,0,0,0],preload("res://assets/art/characters/npcs/attendant_profile.png"),null,null)
-		var approach := smoothstep(0,1.15,elapsed-service_start)
-		var x := roundf(662-330*approach)
-		var y := 204+roundf(sin(approach*TAU*6)*1.5)
-		var stride := int((elapsed-service_start)*10)%4 if approach<1 else 0
-		_piece(Rect2(x-20,y-60,40,60),Rect2(64,96*stride,64,96),waiter)
-		paint_texture(preload("res://assets/art/props/refreshments.png"),Vector2(x-40,y-33))
-		if awkward>=0:
-			var beat := elapsed-awkward
-			paint_texture(preload("res://assets/art/props/awkward.png"),Vector2(262,77))
-			for i in mini(3,1+int(beat*2.4)):
-				paint_rect(Rect2(272+i*6,84,3,3),NIGHT)
-		elif whispering:
-			_bubble(Vector2(369,91),"white",true)
-		elif approach==1:
-			_bubble(Vector2(x,134),"orange",true)
-
-func _seated(x: int,row: int,col: int) -> void:
-	var small := row==3 and col==3
-	var size := Vector2(32,31) if small else Vector2(38,42)
-	var at := Vector2(x-size.x/2,142-size.y)
-	paint_texture(preload("res://assets/art/characters/body/seated_legs.png"),Vector2(x-4,138))
-	var index := (4 if small else 3) if row==3 else row
-	var sheet := traveller if row<0 else cabin_sheets[index]
-	var direction := 3 if row==3 else col
-	if sheet:
-		_piece(Rect2(at,size),Rect2(direction*64,0,64,70),Traveller.idle(sheet,elapsed+x*0.13))
-	if row==3:
-		_piece(Rect2(at,size),Rect2(64 if small else 0,0,64,70),preload("res://assets/art/characters/npcs/family_profiles.png"))
-	_piece(Rect2(x-24,138,36,5),Rect2(10,31,36,4),SEAT)
 
 func _train() -> void:
 	var panorama := preload("res://assets/art/cinematics/arrival/pudong_rail_panorama.png")

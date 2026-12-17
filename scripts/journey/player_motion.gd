@@ -41,7 +41,7 @@ func tick(delta: float) -> void:
 		if game.art.ride >= 6:
 			game.art.ride = -1
 			game.art.room = "maglev_cabin"
-			game.art.feet = Vector2(266,209)
+			game.art.feet = game.art.location_point("SpawnPoints/PlayerSeat",Vector2(238,143))
 			game.maglev_phase = MaglevPhase.CABIN
 			game._question()
 		return

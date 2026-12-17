@@ -13,6 +13,9 @@ func _run() -> void:
 		var path: String = Host.scene_path(key)
 		if FileAccess.file_exists(path):
 			continue
+		if recipes[key].has("authored_by"):
+			push_warning("Restore %s with %s" % [path, recipes[key].authored_by])
+			continue
 		# Defer composites until all referenced location scenes have been baked.
 		if key in ["pudong_terminal","link_walk"]:
 			continue

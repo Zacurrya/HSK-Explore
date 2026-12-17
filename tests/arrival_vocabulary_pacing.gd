@@ -35,7 +35,7 @@ func _test() -> void:
 	var bag_sentence := ["这","是","我","的","行李"]
 	assert(airport.bag_reply_tokens_1 == bag_sentence and airport.bag_man_question_tokens_1.has("行李"))
 	assert(not JSON.stringify(airport).contains("包"))
-	assert(not JSON.stringify(service).contains("面包"))
+	assert(not service.offer.has("面包") and service.responses[1].line=="我要面包，谢谢。")
 	assert(hotel.night_walk_interact_tokens_7 == ["面包"])
 	for round in _read("checkpoints").S08.rounds:
 		assert(not round[1].has("包"))
@@ -67,8 +67,8 @@ func _test() -> void:
 	assert(game.answer == "行李" and game.book.matches("行李","xingli"))
 	game._clear()
 
-	# Do not teach bread before the later shelf even when this scene is played.
-	game._tip()
+	# Allow the assisted request without unlocking the shop vocabulary.
+	game.maglev_lesson.tip()
 	for step in 12:
 		if _button("I want water, thank you.") != null:
 			break
@@ -77,7 +77,9 @@ func _test() -> void:
 		else:
 			_press("Continue")
 	assert(_button("I want water, thank you.") != null and _button("I don’t want any, thank you.") != null)
-	assert(_button("I want bread, thank you.") == null and not game.book.records.has("面包"))
+	assert(_button("I want bread, thank you.") != null and not game.book.records.has("面包"))
+	_press("I want bread, thank you.")
+	assert(not game.book.records.has("面包") and not game.book.records.has("包"))
 	assert(not game.book.route.parts.has("面包"))
 	await game.hotel_journey._night_shop_arrival()
 	assert(game.current.source == "S12-night-bread" and not game.book.records.has("面包"))

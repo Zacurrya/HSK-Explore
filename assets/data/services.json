@@ -47,20 +47,29 @@
       "吗",
       "？"
     ],
-    "whisper": "Your seatmate notices your hesitation and leans closer.",
-    "translation": "“He’s asking if you’d like some water.”",
+    "whisper": "“She’s offering you water. Hear that yào? Say wǒ yào, then what you’d like.”",
+    "bread_hint": "“Fancy a roll instead? Swap the word for water with this one.”",
     "responses": [
       {
+        "item": "water",
         "line": "我要水，谢谢。",
         "reading": "wǒ yào shuǐ _ xiè xie _",
         "meaning": "I want water, thank you.",
-        "result": "The waiter hands you a bottle of water."
+        "result": "You take a cold bottle. The girl peels the paper off her roll."
       },
       {
+        "item": "bread",
+        "line": "我要面包，谢谢。",
+        "reading": "wǒ yào miàn bāo _ xiè xie _",
+        "meaning": "I want bread, thank you.",
+        "result": "The bread is still warm. The girl raises her roll like a toast."
+      },
+      {
+        "item": "decline",
         "line": "不要，谢谢。",
         "reading": "bú yào _ xiè xie _",
         "meaning": "I don’t want any, thank you.",
-        "result": "The waiter nods and moves down the aisle."
+        "result": "The attendant nods. The girl turns back to the window. “One, two…”"
       }
     ]
   },

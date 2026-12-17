@@ -21,6 +21,7 @@ var chapter := preload("res://scripts/journey/chapter_route.gd").new()
 @onready var taxi_dialogue := preload("res://scripts/chapter_01_arrival/taxi_dialogue.gd").new(self)
 @onready var hotel_journey := preload("res://scripts/chapter_02_shanghai/hotel_journey.gd").new(self)
 @onready var airport_encounters := preload("res://scripts/chapter_01_arrival/airport_encounters.gd").new(self)
+@onready var maglev_lesson := preload("res://scripts/chapter_01_arrival/maglev_lesson.gd").new(self)
 @onready var transit_journey := preload("res://scripts/chapter_01_arrival/transit_journey.gd").new(self)
 @onready var player_motion := preload("res://scripts/journey/player_motion.gd").new(self)
 @onready var learning_exercises := preload("res://scripts/ui/learning_exercises.gd").new(self)
@@ -727,16 +728,16 @@ func _question(after_action := false) -> void:
 		return
 	var line: Array = current.cards[card].duplicate()
 	line[0] = line[0].replace("{name}",book.player_name if book.player_name else "traveller")
-	if not after_action and ((current.source=="S02" and card==1) or line[1]=="快"):
-		var action_key := "boarding_pass" if line[1]=="谢谢" else "child"
+	if current.source=="S08" and line[1]=="快":
+		maglev_lesson.window(line,after_action)
+	elif not after_action and current.source=="S02" and card==1:
 		_panel(Rect2(100,247,440,88))
-		_label(book.route.arrival_steps[action_key],Rect2(112,254,416,30),13)
+		_label(book.route.arrival_steps.boarding_pass,Rect2(112,254,416,30),13)
 		_button("Continue",Rect2(416,295,112,30),_question.bind(true),true)
 	elif line[1] == "particle":
 		_beat(line[0],_teach.bind(line[2],""),"Learn word")
 	elif line[1] == "service":
-		art.serving = true
-		_beat(line[0],_service_offer)
+		maglev_lesson.approach(line[0])
 	elif line.size() > 3:
 		_panel(Rect2(53,232,534,105))
 		_label("PASSPORT OFFICER" if current.source=="S03" else ("CLERK" if current.source=="S04" else "RECEPTIONIST"),Rect2(65,238,510,20),12,MINT)
@@ -758,25 +759,11 @@ func _question(after_action := false) -> void:
 			var pattern: Dictionary = book.route.patterns[line[0]]
 			_panel(Rect2(88,211,464,125))
 			_annotated_dialogue(line[0],book.records.keys(),Rect2(99,218,442,70),19,12)
-			if line[1] != "快":
-				_button("Grammar",Rect2(104,294,115,30),_pattern_note.bind(pattern))
+			_button("Grammar",Rect2(104,294,115,30),_pattern_note.bind(pattern))
 		else:
 			_panel(Rect2(53,241,534,96))
 			_label(line[0],Rect2(65,246,510,48),14)
-		if line[1] == "快":
-			_listen("真快",Rect2(255,294,34,26),true)
-		if line[1] == "快":
-			_button("Continue",Rect2(386,294,148,30),_mandatory_pattern.bind(book.route.patterns[line[0]],line[1],line[2]),true)
-		else:
-			_button("Learn word",Rect2(386,294,148,30),_teach.bind(line[1],line[2]),true)
-
-func _mandatory_pattern(pattern: Dictionary, word: String, prompt: String) -> void:
-	_clear()
-	_panel(Rect2(53,169,534,168))
-	_ruby("真快！",Rect2(65,178,510,48),24,13,pattern.reading)
-	_label("So fast!",Rect2(65,229,510,23),14)
-	_label("Put 真 (zhēn) before an adjective to express emphasis or surprise.",Rect2(75,255,490,40),13)
-	_button("Continue",Rect2(386,301,148,28),_teach.bind(word,prompt),true)
+		_button("Learn word",Rect2(386,294,148,30),_teach.bind(line[1],line[2]),true)
 
 func _pattern_note(pattern: Dictionary) -> void:
 	_note(pattern.literal,pattern.rule,_question.bind(true),"Back")
@@ -796,63 +783,6 @@ func _example(word: String) -> void:
 	_label(lesson.meaning,Rect2(108,245,424,22),15)
 	_literal(lesson.literal,269)
 	_button("Try it",Rect2(410,294,120,30),_recall.bind(word,lesson.prompt,_next),true)
-
-func _service_offer() -> void:
-	_clear()
-	var meal: Dictionary = book.route.service
-	_panel(Rect2(53,214,534,123))
-	_label("WAITER",Rect2(65,218,510,19),12,MINT)
-	var known := book.understood(meal.offer)
-	_annotated_dialogue(known.line,meal.offer,Rect2(65,237,510,58),18,11)
-	_button("Listen in",Rect2(412,297,157,32),_hesitate,true)
-
-func _hesitate() -> void:
-	_clear()
-	art.awkward = art.elapsed
-	await get_tree().create_timer(1.65).timeout
-	art.awkward = -1.0
-	_whisper()
-
-func _whisper() -> void:
-	art.service_start = minf(art.service_start,art.elapsed-1.15)
-	art.whispering = true
-	_clear()
-	var meal: Dictionary = book.route.service
-	_beat(meal.whisper,_translate_offer)
-
-func _translate_offer() -> void:
-	_note("SEATMATE",book.route.service.translation,_tip)
-
-func _tip() -> void:
-	_queue_vocab(["要","不"],0,_offer_lesson)
-
-func _offer_lesson() -> void:
-	lessons.start(self,"offer",_service_choices)
-
-func _service_choices() -> void:
-	art.whispering = false
-	_clear()
-	_panel(Rect2(27,221,586,116))
-	_label("Choose a complete Mandarin reply to the attendant.",Rect2(45,226,550,22),14,MINT)
-	var responses: Array = book.route.service.responses
-	for i in responses.size():
-		var reply: Dictionary = responses[i]
-		var x := roundi((640 - (189 * responses.size() - 5)) * .5) + 189*i
-		var button := _word_button(reply.line,Rect2(x,253,184,48),_service_reply.bind(reply),false,reply.meaning,reply.reading)
-		if i==0:
-			tile_focus = button
-		_label(reply.meaning,Rect2(x,302,184,27),13)
-
-func _service_reply(reply: Dictionary) -> void:
-	_clear()
-	_panel(Rect2(53,215,534,122))
-	_ruby(reply.line,Rect2(65,221,510,42),19,12,reply.reading)
-
-	_button("Continue",Rect2(397,295,134,32),_beat.bind(reply.result,_end_service,"Longyang Road"),true)
-
-func _end_service() -> void:
-	art.serving = false
-	_next()
 
 func _teach(word: String, prompt: String) -> void:
 	var particle: bool = book.route.particles.has(word)
