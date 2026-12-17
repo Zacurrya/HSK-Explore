@@ -37,10 +37,10 @@ func _layer(root: Node2D, label: String) -> TileMapLayer:
 	layer.owner = root
 	return layer
 
-func _paint(layer: TileMapLayer, p: Vector2i, key: String, index: Dictionary) -> void:
+func _paint(layer: TileMapLayer, p: Vector2i, key: String, index: Dictionary, transform := 0) -> void:
 	assert(index.has(key), "Unknown atlas key: "+key)
 	var at: Array = index[key]
-	layer.set_cell(p,0,Vector2i(int(at[0]),int(at[1])))
+	layer.set_cell(p,0,Vector2i(int(at[0]),int(at[1])),transform)
 
 func _varied(key: String, cell: Vector2i) -> String:
 	return key+"_"+str(posmod(hash(cell),2))
@@ -100,6 +100,9 @@ func _part(recipe: Dictionary, index: Dictionary) -> int:
 		for x in range(map_size.x):
 			var p := Vector2i(x,y)
 			family[p] = _terrain(p,map_size,style,floors.has(p),fixtures.has(p))
+	var bay: Dictionary = recipe.get("jixian_bay",{})
+	for bounds in bay.get("water",[]):
+		_cells(Rect2(_rect(bounds).position*32,_rect(bounds).size*32),family,"lake")
 	for pc in family.keys():
 		var p: Vector2i = pc
 		var kind: String = family[p]
@@ -131,6 +134,15 @@ func _part(recipe: Dictionary, index: Dictionary) -> int:
 			_plants(style,kind,p,map_size,plantings,index)
 		elif style=="tea" and p.y in [8,9] and p.x in range(15,19):
 			_paint(paths,p,["step_left","step_mid","step_mid","step_right"][p.x-15],index)
+	if not bay.is_empty():
+		var stone := _layer(root,"JixianShoreMasonry")
+		stone.set_meta("reference",String(bay.reference))
+		for entry in bay.masonry:
+			var transform := TileSetAtlasSource.TRANSFORM_FLIP_V if entry.size()>3 and entry[3]=="flip_v" else 0
+			_paint(stone,Vector2i(entry[0],entry[1]),entry[2],index,transform)
+		var lotus := _layer(root,"JixianLotusBeds")
+		for entry in bay.lotus:
+			_paint(lotus,Vector2i(entry[0],entry[1]),entry[2],index)
 	var scene := PackedScene.new()
 	var error := scene.pack(root)
 	if error==OK:

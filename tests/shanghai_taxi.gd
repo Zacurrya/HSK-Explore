@@ -26,10 +26,17 @@ func _test() -> void:
 	var stage = game.art.taxi_stage
 	stage.sync(game.art)
 	assert(stage.exterior.visible and stage.exterior.position.x<367)
-	assert(stage.get_node("ExteriorView/Vehicle/LeftDriver/Seated_driver_and_controls") is MeshInstance3D)
-	var cabin_seat: MeshInstance3D = stage.get_node("DriverView/LeftDriver/Driver_seat_and_headrest")
-	assert(cabin_seat.get_aabb().size.y>.7)
-	assert(stage.get_node("ExteriorView/Vehicle/Taxi/Glazing_and_posts") is MeshInstance3D)
+	assert(stage.exterior.texture.resource_path=="res://assets/art/vehicles/shanghai_cab.png")
+	assert(stage.exterior.size.is_equal_approx(Vector2(160,80)) and is_equal_approx(stage.exterior.position.y,244.0),str(stage.exterior.get_rect()))
+	assert(stage.find_children("*","Node3D",true,false).is_empty())
+	assert(stage.find_children("*","SubViewport",true,false).is_empty())
+	var seat := stage.get_node("TaxiDriver/OriginalSeatForeground") as Polygon2D
+	assert(seat.texture.resource_path=="res://assets/art/cinematics/arrival/residential_taxi.png")
+	var portrait := stage.get_node("TaxiDriver/SeatedPortrait") as TextureRect
+	assert(portrait.texture.resource_path.ends_with("shanghai_taxi_driver_seated.png"))
+	assert(portrait.texture.get_image().detect_alpha()==Image.ALPHA_BLEND)
+	assert(portrait.position.x<40 and portrait.position.y<160)
+	await _snap("painted-pull-up")
 	assert(not game._near())
 	game.art.cab_time = 4.12
 	stage.sync(game.art)
@@ -48,6 +55,7 @@ func _test() -> void:
 	assert(game.art.feet==Vector2(445,278) or game.art.feet.distance_to(Vector2(445,278))<2.0)
 	assert(not game.art.taxi_ride and stage.exterior.visible and not stage.cabin.visible)
 	assert(is_equal_approx(stage.exterior.position.x,365.0))
+	await _snap("painted-hotel-drop")
 	game.art.elapsed = maxf(game.art.elapsed,8.0)
 	game.art.hotel_cab_start = game.art.elapsed-4.1
 	stage.sync(game.art)
@@ -79,6 +87,7 @@ func _test() -> void:
 			var curb_tiles := game.art.locations.current.get_node("Environment/TaxiPullout") as TileMapLayer
 			assert(curb_tiles.get_used_cells().size()==80 and curb_tiles.position.y==317)
 			await create_timer(0.95).timeout
+			assert(absf(stage.exterior.position.y+stage.WHEEL_CONTACT-game.art.location_point("Objectives/TaxiLaneGround",Vector2.ZERO).y)<1)
 			await _snap("day-pickup")
 			await create_timer(0.72).timeout
 			assert(game.art.scroll()>0 or stage.travelled(game.art.elapsed).x>330)
@@ -101,9 +110,13 @@ func _test() -> void:
 		else:
 			assert(not stage.trip and game.art.feet==before)
 		assert(game.chapter.stage=="lujiazui_tower" and game.art.room=="day_lujiazui")
-		assert(game.current.source=="J-lujiazui_tower" and game.current.x==1010 and game.walking)
+		var tower_bubble = game.art.locations.story_bubble("day_lujiazui","lujiazui_tower")
+		assert(tower_bubble!=null)
+		var tower_target: Vector2 = game.art.locations.dialogue_position(tower_bubble)+tower_bubble.interaction_offset
+		assert(game.current.source=="J-lujiazui_tower" and game.walking)
+		assert(tower_target.is_equal_approx(Vector2(game.current.x,game.current.y)))
 		assert(not game.chapter.lujiazui_taxi.can_offer(game.chapter))
-	print("Shanghai Taxi: original curb timing, occupied cabin, unchanged hotel spawn/departure, optional walk, ride and skip all passed.")
+	print("Shanghai Taxi: original painted taxi, 2D seated driver, curb timing, unchanged hotel spawn/departure, optional walk, ride and skip all passed.")
 	game._clear()
 	game.queue_free()
 	await create_timer(.7).timeout

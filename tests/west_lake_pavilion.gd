@@ -25,15 +25,25 @@ func _test() -> void:
 	var camera := v.get_camera_3d()
 	_check(v.transparent_bg and v.own_world_3d and v.gui_disable_input, "Transparent isolated scenery viewport")
 	_check(camera!=null and camera.projection==Camera3D.PROJECTION_ORTHOGONAL,"One orthographic camera")
-	var model := v.get_node("WestLakePavilion")
+	var model := v.get_node("WestLakePavilion") as Node3D
 	_check(model.find_children("*","MeshInstance3D",true,false).size()>45,"The pavilion is native editable geometry, not a sprite")
 	_check(model.get_node("LowerRoof").get_child_count()>3 and model.get_node("UpperRoof").get_child_count()>3,"Double eaves retained")
+	_check(model.find_children("LacquerColumn*","MeshInstance3D",true,false).size()==6,"Six native supporting columns")
+	_check((model.get_node("TimberFrame/JixianName") as Label3D).text=="集贤亭","Jixian pavilion nameboard")
 	_check(layer.get_node("PavilionRender").texture_filter==CanvasItem.TEXTURE_FILTER_NEAREST,"Preserve nearest-filtered output")
 	var layers := place.get_node("Environment/Terrain/RailAndStructures") as TileMapLayer
 	for x in range(25,28):
 		for y in range(17,19):
 			_check(layers.get_cell_source_id(Vector2i(x,y))==-1,"The 3D pavilion replaces, not overlays, its old hut tiles")
 	if camera!=null:
+		var left := camera.unproject_position(model.to_global(Vector3(-1.22,1.1,1.1)))
+		var right := camera.unproject_position(model.to_global(Vector3(1.22,1.1,1.1)))
+		_check(absf(left.y-right.y)<0.1,"Front posts and eave share a level screen line")
+		var landing := place.get_node("Environment/JixianLanding") as Marker2D
+		var toe := model.get_node("StonePlatform/JettyToe") as Marker3D
+		var projected := camera.unproject_position(toe.global_position)+layer.position
+		_check(absf(projected.x-landing.position.x)<1.0 and absf(projected.y-608.0)<5.0,
+			"Stone jetty seats against the center of the solid walkway: "+str(projected))
 		for x: float in [-1.75, 1.75]:
 			for z: float in [-1.54, 1.54]:
 				var foot := camera.unproject_position(Vector3(x,0,z))+layer.position

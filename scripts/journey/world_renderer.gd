@@ -154,7 +154,7 @@ var encounters: Array = []
 var show_prompts := false
 var recall_visible := false
 var recall_skin: Texture2D
-var phone_buzz_until := 0.0
+var phone_buzzing := false
 var neighbours: Array = []
 var active_encounter := -1
 const BUBBLE_COLORS := {"orange":Color("#edab61"), "blue":Color("#8bc8ef"), "white":Color("#f1eee6")}
@@ -363,7 +363,7 @@ func _draw() -> void:
 			recall_skin = Traveller.sheet(3,[2,2,0,4,3,1,2])
 		var visitor := ground + Vector2(-47 if ground.x-offset>300 else 47,-9)
 		_piece(Rect2(visitor-Vector2(20,60),Vector2(40,60)),Rect2(0,0,64,96),Traveller.idle(recall_skin,elapsed))
-	if phone_buzz_until>elapsed:
+	if phone_buzzing:
 		var pocket := ground + Vector2(15+roundf(sin(elapsed*44)*4),-22)
 		paint_texture_rect(preload("res://assets/art/ui/phone_icon.png"),Rect2(pocket,Vector2(16,16)),false)
 		for mark in [-1,1]:

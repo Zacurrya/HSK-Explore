@@ -221,6 +221,52 @@ def willow():
         d.point((x+drift+1,k+1),fill="#3a643e")
     tree.save(ROOT/"assets/art/props/hangzhou/lakeside_willow.png", optimize=True)
 
+def jixian_coping(d, rng, side):
+    # Pale cap over dark, wet granite; coordinates on the water cell.
+    def xy(t, inset):
+        return {"E": (31 - inset, t), "S": (t, 31 - inset), "W": (inset, t)}[side]
+    for t in range(32):
+        broken = t % 11 == 0
+        shades = ("#acb09d", "#909985", "#858e7e", "#556969", "#344e54", "#44777c")
+        for k, shade in enumerate(shades):
+            d.point(xy(t, k), fill="#737c72" if k < 3 and broken else shade)
+    for t in range(6, 32, 9):
+        d.point(xy(t, 7), fill="#659596")
+
+
+def jixian_stone(d, rng, bridge):
+    # Larger, hand-scored rectangular grey slabs, not the old tan plaza pattern.
+    for cy in ((16, 24) if bridge else (0, 8, 16, 24)):
+        for x in range(-(cy // 8 % 2) * 9, 32, 18):
+            d.rectangle((x, cy, x+16, cy+6), fill=rng.choice(["#9ea79a", "#949f92", "#aab0a2"]))
+            d.line((x+1, cy+1, x+13, cy+1), fill="#b1b8a6")
+    if bridge:
+        d.rectangle((0, 14, 31, 17), fill="#4d6464")
+        d.line((0, 16, 31, 16), fill="#c0c4b3")
+        for x in (0, 15, 30):
+            d.line((x, 14, x, 17), fill="#788579")
+    else:
+        d.rectangle((0, 0, 31, 2), fill="#737e77")
+        d.line((0, 2, 31, 2), fill="#bbbbaa")
+
+
+def jixian_lotus(d, rng, flower):
+    for x, y, w in ((10, 5, 12), (20, 13, 8), (3, 17, 9), (16, 24, 10)):
+        x += rng.randrange(-1, 2)
+        d.line((x - 2, y + 5, x + w + 1, y + 5), fill="#689a96")
+        d.ellipse((x, y, x + w, y + 5), fill="#466d57")
+        d.ellipse((x, y - 1, x + w, y + 3), fill="#74885d")
+        d.line((x+w//2, y+1, x+w-1, y-1), fill="#3d7680")
+        d.point((x+2, y), fill="#a1a47b")
+    if flower:
+        for x, y in ((15, 8), (9, 20)):
+            d.line((x, y+2, x, y+6), fill="#5f846c")
+            d.polygon([(x-4,y), (x-3,y-4), (x-1,y-2), (x,y-5), (x+2,y-2),
+                       (x+4,y-4), (x+4,y), (x+1,y+3), (x-2,y+2)], fill="#c38294")
+            d.line((x-2,y,x+2,y), fill="#e3aeb0")
+            d.point((x,y-1), fill="#e4c38f")
+
+
 if __name__ == "__main__":
     for i,name in enumerate(PALETTES):
         for variant in range(2):
@@ -237,6 +283,12 @@ if __name__ == "__main__":
         for x,name in enumerate(names):
             base = PALETTES["summit_slabs" if x>=3 else "slabs"][0] if row==7 and x<6 else (0,0,0,0)
             cell(x,row,name,lambda d,r,x=x,fn=fn:fn(d,r,x),base)
+    for pos, side in [((12,1),"E"), ((13,1),"S"), ((14,1),"W")]:
+        cell(*pos,"jixian_coping_"+side.lower(),lambda d,r,side=side:jixian_coping(d,r,side))
+    for pos, name in [((15,1),"bridge"), ((0,2),"landing")]:
+        cell(*pos,"jixian_"+name,lambda d,r,name=name:jixian_stone(d,r,name=="bridge"),(0,0,0,0) if name=="bridge" else "#758478")
+    cell(0,3,"jixian_lotus",lambda d,r:jixian_lotus(d,r,True))
+    cell(0,4,"jixian_pads",lambda d,r:jixian_lotus(d,r,False))
     # Register occupied cells only. No margin or spacing.
     (ROOT/"assets/art/props/hangzhou").mkdir(parents=True, exist_ok=True)
     willow()

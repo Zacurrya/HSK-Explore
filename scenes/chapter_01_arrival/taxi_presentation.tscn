@@ -1,138 +1,45 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/chapter_01_arrival/taxi_presentation.gd" id="View"]
-[ext_resource type="PackedScene" path="res://assets/art/vehicles/shanghai_taxi.glb" id="Taxi"]
-[ext_resource type="PackedScene" path="res://assets/art/vehicles/seated_taxi_driver.glb" id="Driver"]
+[ext_resource type="Texture2D" path="res://assets/art/vehicles/shanghai_cab.png" id="PaintedCab"]
+[ext_resource type="Texture2D" path="res://assets/art/cinematics/arrival/shanghai_taxi_driver_seated.png" id="PaintedDriver"]
+[ext_resource type="Texture2D" path="res://assets/art/cinematics/arrival/residential_taxi.png" id="CabinPlate"]
 
-[sub_resource type="Environment" id="Night"]
-ambient_light_source = 2
-ambient_light_color = Color(0.59, 0.71, 0.93, 1)
-ambient_light_energy = 0.66
-
-[sub_resource type="Environment" id="Cabin"]
-ambient_light_source = 2
-ambient_light_color = Color(0.51, 0.6, 0.76, 1)
-ambient_light_energy = 0.57
-
-[sub_resource type="Shader" id="GroundShade"]
-code = "shader_type spatial;
-render_mode unshaded, cull_disabled;
-void fragment() {
-	vec2 p = UV * 2.0 - 1.0;
-	float falloff = 1.0-smoothstep(0.05,1.0,length(p));
-	ALBEDO = vec3(0.014,0.021,0.043);
-	ALPHA = falloff * 0.52;
-}"
-
-[sub_resource type="ShaderMaterial" id="Shadow"]
-shader = SubResource("GroundShade")
-
-[sub_resource type="PlaneMesh" id="ShadowPlane"]
-material = SubResource("Shadow")
-size = Vector2(5.40, 2.68)
-
-[sub_resource type="ViewportTexture" id="ExteriorTexture"]
-resource_local_to_scene = true
-viewport_path = NodePath("ExteriorView")
-
-[sub_resource type="Shader" id="CabinClip"]
+[sub_resource type="Shader" id="DashboardBlend"]
 code = "shader_type canvas_item;
-render_mode unshaded;
 void fragment() {
 	COLOR.a *= 1.0 - smoothstep(0.84, 0.98, UV.y);
 }"
 
-[sub_resource type="ShaderMaterial" id="CabinClipMaterial"]
-shader = SubResource("CabinClip")
-
-[sub_resource type="ViewportTexture" id="CabinTexture"]
-resource_local_to_scene = true
-viewport_path = NodePath("DriverView")
+[sub_resource type="ShaderMaterial" id="LowerCabin"]
+shader = SubResource("DashboardBlend")
 
 [node name="TaxiPresentation" type="Node2D"]
 script = ExtResource("View")
-texture_filter = 2
+texture_filter = 1
 
 [node name="TaxiExterior" type="TextureRect" parent="."]
 visible = false
-offset_right = 158.0
-offset_bottom = 78.0
+offset_right = 160.0
+offset_bottom = 80.0
 mouse_filter = 2
-texture = SubResource("ExteriorTexture")
+texture = ExtResource("PaintedCab")
 expand_mode = 1
 
-[node name="TaxiDriver" type="TextureRect" parent="."]
+[node name="TaxiDriver" type="Node2D" parent="."]
 visible = false
-material = SubResource("CabinClipMaterial")
-offset_right = 640.0
-offset_bottom = 360.0
+
+[node name="SeatedPortrait" type="TextureRect" parent="TaxiDriver"]
+material = SubResource("LowerCabin")
+offset_left = 11.0
+offset_top = 131.0
+offset_right = 200.0
+offset_bottom = 320.0
 mouse_filter = 2
-texture = SubResource("CabinTexture")
+texture = ExtResource("PaintedDriver")
 expand_mode = 1
 
-[node name="ExteriorView" type="SubViewport" parent="."]
-own_world_3d = true
-transparent_bg = true
-handle_input_locally = false
-gui_disable_input = true
-size = Vector2i(632, 312)
-msaa_3d = 2
-render_target_update_mode = 0
-
-[node name="Camera" type="Camera3D" parent="ExteriorView"]
-position = Vector3(0.818, 2.666, 7.89)
-rotation = Vector3(-0.23, 0.1033, 0)
-projection = 1
-size = 2.46
-current = true
-far = 22.0
-environment = SubResource("Night")
-
-[node name="Key" type="DirectionalLight3D" parent="ExteriorView"]
-rotation = Vector3(-0.74, -0.50, 0.17)
-light_color = Color(0.98, 0.88, 0.75, 1)
-light_energy = 0.8
-
-[node name="Vehicle" type="Node3D" parent="ExteriorView"]
-
-[node name="Contact" type="MeshInstance3D" parent="ExteriorView/Vehicle"]
-position = Vector3(0, 0.005, 0)
-mesh = SubResource("ShadowPlane")
-
-[node name="Taxi" parent="ExteriorView/Vehicle" instance=ExtResource("Taxi")]
-
-[node name="LeftDriver" parent="ExteriorView/Vehicle" instance=ExtResource("Driver")]
-position = Vector3(0.10, 0, -0.372)
-
-[node name="DriverView" type="SubViewport" parent="."]
-own_world_3d = true
-transparent_bg = true
-handle_input_locally = false
-gui_disable_input = true
-size = Vector2i(1280, 720)
-msaa_3d = 1
-render_target_update_mode = 0
-
-[node name="BackSeatCamera" type="Camera3D" parent="DriverView"]
-position = Vector3(-1.85, 1.48, 0.58)
-rotation = Vector3(-0.088, -1.570796, 0)
-fov = 47.0
-current = true
-near = 0.05
-far = 8.0
-environment = SubResource("Cabin")
-
-[node name="WarmWindow" type="OmniLight3D" parent="DriverView"]
-position = Vector3(-0.59, 1.85, 0.09)
-light_color = Color(1.0, 0.73, 0.48, 1)
-light_energy = 1.3
-omni_range = 3.0
-omni_attenuation = 1.15
-
-[node name="DashboardFill" type="DirectionalLight3D" parent="DriverView"]
-rotation = Vector3(-0.38, 0.79, 0.12)
-light_color = Color(0.55, 0.68, 0.94, 1)
-light_energy = 0.40
-
-[node name="LeftDriver" parent="DriverView" instance=ExtResource("Driver")]
-position = Vector3(0.10, 0, -0.372)
+[node name="OriginalSeatForeground" type="Polygon2D" parent="TaxiDriver"]
+texture = ExtResource("CabinPlate")
+polygon = PackedVector2Array(0, 266, 48, 267, 66, 272, 80, 281, 90, 296, 97, 318, 103, 344, 104, 360, 0, 360)
+uv = PackedVector2Array(0, 798, 144, 801, 198, 816, 240, 843, 270, 888, 291, 954, 309, 1032, 312, 1080, 0, 1080)

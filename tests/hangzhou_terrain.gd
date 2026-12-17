@@ -21,7 +21,7 @@ func _check() -> void:
 		and src.margins==Vector2i.ZERO and src.separation==Vector2i.ZERO,"Atlas grid contract")
 	var im := src.texture.get_image()
 	_expect(im.get_size()==Vector2i(512,256),"Atlas dimensions")
-	_expect(im.get_pixel(0,0).a==1.0 and im.get_pixel(0,64).a==0.0,"Opaque terrain and real alpha")
+	_expect(im.get_pixel(0,0).a==1.0 and im.get_pixel(0,96).a==0.0,"Opaque terrain and real alpha")
 
 	for key in ["west_lake_walk","longjing_tea_village"]:
 		host.select(key)
@@ -66,6 +66,13 @@ func _check() -> void:
 			if not nav.is_point_solid(bridge_start) and not nav.is_point_solid(bridge_end):
 				_expect(nav.get_id_path(bridge_start,bridge_end).size()==32,"Bridge is the direct east-west route")
 			_expect(not _walkable(Vector2(304,363),walk,walls) and not _walkable(Vector2(304,470),walk,walls),"Bridge banks remain blocked")
+			var landing := (host.current.get_node("Environment/JixianLanding") as Marker2D).position
+			_expect(_walkable(landing,walk,walls),"Player can walk to the pavilion steps")
+			_expect(not nav.get_id_path(_nearest(start,nav),_nearest(landing,nav)).is_empty(),"Arrival stays connected to the new landing")
+			_expect(not _walkable(Vector2(784,584),walk,walls) and not _walkable(Vector2(912,584),walk,walls),
+				"Lotus water either side remains off the route")
+			_expect(_walkable(Vector2(784,520),walk,walls) and _walkable(Vector2(931,520),walk,walls),
+				"The landward stone crossing and Mei’s stop remain open")
 			host.select("longjing_tea_village")
 			_expect(host.current.get_node("Exits/Previous").get_meta("destination")=="west_lake_walk","Village still links back to lake")
 		else:

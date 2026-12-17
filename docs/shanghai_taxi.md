@@ -1,20 +1,41 @@
 # Shanghai taxi presentation
 
-The East Nanjing Road pickup, occupied sedan, driver dialogue and hotel departure now share editable 3D taxi/driver models. The sedan uses a fictional turquoise fleet scheme and a demonstration plate. The driver sits on the left, faces the road and holds the steering wheel. The cabin model includes an actual seat back/headrest; only its lower edge blends into the original painted dashboard. The Bund side-window shot and rain-clipped windshield plate are preserved.
+The original painted taxi sprite serves the East Nanjing Road pickup,
+the hotel drop-off, the optional Lujiazui ride, and the Suzhou station
+rank. The Shanghai scene is all 2D. The Bund side-window illustration
+ends on the same rain-streaked windshield painting. An original painted
+driver layer sits forward of the back left seat and looks at the road; a
+foreground mask reproduces that seat from the exact same windshield
+plate. Neither the cab nor the driver uses a 3D viewport or mesh.
 
 ## Gameplay and editing
 
-- `scenes/chapter_01_arrival/taxi_presentation.tscn` contains separate exterior and rear-seat cameras. The native 3D meshes can be edited independently of the saved viewpoints. The pickup finishes at the original 4.1-second point; the hotel taxi still waits three seconds before pulling away. Cabin vocabulary, the hotel spawn and its next objective are unchanged.
-- The optional second ride appears **after** the existing Dongchang Road dialogue. Walk leaves you on foot. Taxi pans the actual east-bank scene as the cab moves along the paved lower-edge pullout toward the plaza. It takes you to the existing tower approach, not to the ticket desk or past the tower lesson. Skip reaches the same marked drop-off. No money or ticket is taken; the ferry, metro, cycleway and moped routes are unaffected.
-- Move the daytime pickup and destination through `Objectives/TaxiPickup` and `SpawnPoints/TaxiDropOff` in `day_lujiazui.tscn`. The [municipal citywalk route](https://english.shanghai.gov.cn/en-FAQs-StudyinShanghai/20251124/9f1658ae899240d19c52784bddfed782.html) links the ferry landing, Lujiazui and the tower; the playable block and short ride are compressed.
+- The saved taxi presentation scene under Chapter 1 owns the original
+  160×80 cab sprite, the seated portrait, and the foreground seat mask.
+  The pickup gate opens at 4.1 seconds. At the hotel the cab waits three
+  seconds, then drives away. The book, lesson, hotel spawn and next
+  objective are unchanged.
+- The optional second ride appears after the original Dongchang Road
+  dialogue. Walk leaves you on foot. Taxi follows the paved lower
+  pullout along its authored wheel-contact line to the existing tower
+  approach. Skip arrives at the same marker without bypassing the
+  tower lesson. No money or ticket is taken.
+- Adjust the daytime pickup, wheel contact and drop point in
+  day_lujiazui.tscn. The [municipal citywalk route](https://english.shanghai.gov.cn/en-FAQs-StudyinShanghai/20251124/9f1658ae899240d19c52784bddfed782.html)
+  links the ferry landing, Lujiazui and the tower; the game compresses
+  those places into one walk. The Suzhou station may still use the
+  legacy RainyArrival.cab helper.
 
-## Rebuild and test
+## Verify
 
-```sh
-blender -b --factory-startup -P tools/build_shanghai_taxi.py -- /path/to/fresh-output
-# Review the two models, then replace their GLBs in assets/art/vehicles/.
+~~~sh
 godot --headless --import
 PUDONG_TEST=1 XDG_DATA_HOME="$(mktemp -d)" godot --headless -s tests/shanghai_taxi.gd
-```
+~~~
 
-The matched desktop and simulated wide-phone renders show the driver through the side glazing and behind the cabin seat, without covering the lesson or moving its controls. The route check exercises the real curb gate, the hotel spawn and departure, and daytime Walk, Ride and Skip. Set `TAXI_CAPTURE` to an existing folder on a real display to save the Godot frames.
+On a real desktop set TAXI_CAPTURE to an existing output directory.
+Compare matching at the curb before and after arrival, the dialogue
+with the driver and windshield in view, the hotel drop, and the
+east-bank taxi on the pavement. Check the original 640×360 layout and
+the fractional widescreen-phone layout. The scene uses nearest filtering
+for the reference art and the seated portrait.

@@ -1,0 +1,62 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/chapter_03_suzhou/bridge_cinematic.gd" id="1_sequence"]
+[ext_resource type="Script" path="res://scripts/chapter_03_suzhou/bridge_escape_portrait.gd" id="2_portrait"]
+[ext_resource type="Texture2D" path="res://assets/art/cinematics/suzhou/bridge_rotor_canal_dusk.png" id="3_canal"]
+[ext_resource type="Texture2D" path="res://assets/art/cinematics/suzhou/lin_tao_rotor_portrait_atlas.png" id="4_atlas"]
+[ext_resource type="Shader" path="res://scripts/chapter_03_suzhou/bridge_rotor_wash.gdshader" id="5_wash"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/suzhou_rotor.wav" id="6_rotor"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wash"]
+resource_local_to_scene = true
+shader = ExtResource("5_wash")
+shader_parameter/wind = 0.0
+shader_parameter/phase = 0.0
+shader_parameter/sheet_uv_to_frame = Vector2(1.774, 1)
+shader_parameter/frame_start = Vector2(0.436302142, 0)
+
+[node name="BridgeEscapeCinematic" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1_sequence")
+
+[node name="Portrait" type="Node2D" parent="."]
+z_index = 1
+script = ExtResource("2_portrait")
+
+[node name="CameraPush" type="Node2D" parent="Portrait"]
+position = Vector2(320, 176)
+
+[node name="CanalDusk" type="Sprite2D" parent="Portrait/CameraPush"]
+position = Vector2(0, 4)
+scale = Vector2(0.425, 0.425)
+texture = ExtResource("3_canal")
+
+[node name="CalmTao" type="Sprite2D" parent="Portrait/CameraPush"]
+position = Vector2(-11.5, 8)
+scale = Vector2(0.345, 0.345)
+texture = ExtResource("4_atlas")
+region_enabled = true
+region_rect = Rect2(0, 0, 774, 887)
+region_filter_clip_enabled = true
+
+[node name="CloakedTao" type="Sprite2D" parent="Portrait/CameraPush"]
+visible = false
+material = SubResource("ShaderMaterial_wash")
+position = Vector2(-11.5, 8)
+scale = Vector2(0.345, 0.345)
+texture = ExtResource("4_atlas")
+region_enabled = true
+region_rect = Rect2(774, 0, 1000, 887)
+region_filter_clip_enabled = true
+
+[node name="ForegroundRail" type="Sprite2D" parent="Portrait/CameraPush"]
+position = Vector2(0, 162.525)
+scale = Vector2(0.425, 0.425)
+texture = ExtResource("3_canal")
+region_enabled = true
+region_rect = Rect2(0, 746, 1672, 195)
+region_filter_clip_enabled = true
+
+[node name="Rotor" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_rotor")
+volume_db = -22.0

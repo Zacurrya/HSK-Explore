@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=3]
+[gd_scene load_steps=31 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
 
@@ -81,6 +81,12 @@ size = Vector2(224, 32)
 
 [sub_resource type="RectangleShape2D" id="FootCrossing"]
 size = Vector2(224, 64)
+
+[sub_resource type="RectangleShape2D" id="JixianWater"]
+size = Vector2(32, 64)
+
+[sub_resource type="RectangleShape2D" id="JixianUnderpass"]
+size = Vector2(32, 16)
 
 [node name="west_lake_walk" type="Node2D"]
 texture_filter = 1
@@ -714,6 +720,41 @@ metadata/draft_encounter_ids = PackedStringArray()
 [node name="Landmarks3D" parent="Environment" instance=ExtResource("LakeLandmarks3D")]
 position = Vector2(764, 452)
 metadata/footprint = NodePath("../../Collisions/Wall18")
+
+[node name="JixianLanding" type="Marker2D" parent="Environment"]
+position = Vector2(848, 617)
+
+[node name="JixianUpperChannel" type="StaticBody2D" parent="Collisions"]
+position = Vector2(784, 488)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/JixianUpperChannel"]
+shape = SubResource("JixianUnderpass")
+
+[node name="JixianLowerChannel" type="StaticBody2D" parent="Collisions"]
+position = Vector2(784, 536)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/JixianLowerChannel"]
+shape = SubResource("JixianUnderpass")
+
+[node name="JixianWestWater" type="StaticBody2D" parent="Collisions"]
+position = Vector2(784, 576)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/JixianWestWater"]
+shape = SubResource("JixianWater")
+
+[node name="JixianEastWater" type="StaticBody2D" parent="Collisions"]
+position = Vector2(912, 576)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/JixianEastWater"]
+shape = SubResource("JixianWater")
 
 [node name="LakeSouthBank" type="StaticBody2D" parent="Collisions"]
 position = Vector2(336, 464)

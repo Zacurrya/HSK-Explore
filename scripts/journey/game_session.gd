@@ -54,6 +54,10 @@ var rain_audio: AudioStreamPlayer
 var in_lobby := false
 var phone_delay := -1.0
 var phone_audio: AudioStreamPlayer
+const TAO_BUZZ_SECONDS := 0.9
+var tao_buzz: AudioStreamPlayer
+var tao_alert_text := ""
+var tao_alert_version := 0
 const MaglevPhase = preload("res://scripts/chapter_01_arrival/transit_journey.gd").MaglevPhase
 var maglev_phase := MaglevPhase.TICKET
 var attendant_voice: AudioStreamPlayer
@@ -214,6 +218,7 @@ func _music(track: String) -> void:
 	music.play()
 
 func _clear() -> void:
+	_dismiss_tao_alert()
 	ui.position = Vector2.ZERO
 	if is_instance_valid(feedback):
 		feedback.queue_free()
@@ -986,15 +991,44 @@ func _exit_practice(words: Array, index: int, next: Callable) -> void:
 func _fill_blank(word: String, sentence: Array, done: Callable) -> void:
 	vocabulary_review._fill_blank(word,sentence,done)
 
+func _dismiss_tao_alert() -> void:
+	if tao_alert_text.is_empty():
+		return
+	tao_alert_version += 1
+	tao_alert_text = ""
+	_finish_tao_buzz()
+
+func _finish_tao_buzz() -> void:
+	art.phone_buzzing = false
+	if is_instance_valid(tao_buzz):
+		tao_buzz.stop()
+		tao_buzz.queue_free()
+	tao_buzz = null
+
 func _tao_message(message: String, next: Callable) -> void:
+	# The authored sequence only requests its next message after Continue.
+	if message == tao_alert_text:
+		return
 	_clear()
-	art.phone_buzz_until = art.elapsed+0.9
-	var buzz := AudioStreamPlayer.new()
-	buzz.stream = preload("res://assets/audio/sfx/pocket_buzz.wav")
-	buzz.volume_db = -18
-	add_child(buzz)
-	buzz.finished.connect(buzz.queue_free)
-	buzz.play()
+	tao_alert_text = message
+	tao_alert_version += 1
+	var version := tao_alert_version
+	var room := art.room
+	var stage: String = chapter.stage
+	art.phone_buzzing = true
+	tao_buzz = AudioStreamPlayer.new()
+	tao_buzz.name = "LinTaoPocketBuzz"
+	tao_buzz.stream = preload("res://assets/audio/sfx/pocket_buzz.wav")
+	tao_buzz.volume_db = -18
+	add_child(tao_buzz)
+	tao_buzz.play()
+	await get_tree().create_timer(TAO_BUZZ_SECONDS,false).timeout
+	if version != tao_alert_version:
+		return
+	if art.room != room or chapter.stage != stage:
+		_dismiss_tao_alert()
+		return
+	_finish_tao_buzz()
 	_panel(Rect2(158,214,315,112))
 	var tail := Polygon2D.new()
 	tail.polygon = PackedVector2Array([Vector2(180,324),Vector2(202,324),Vector2(180,339)])
@@ -1002,7 +1036,12 @@ func _tao_message(message: String, next: Callable) -> void:
 	ui.add_child(tail)
 	_label("LIN TAO",Rect2(176,220,280,17),11,MINT)
 	_label(message,Rect2(170,238,288,45),13)
-	_button("Continue",Rect2(357,291,98,25),next,true)
+	chat_primary = _button("Continue",Rect2(357,291,98,25),func():
+		if version != tao_alert_version:
+			return
+		_clear()
+		next.call()
+	,true)
 
 func _recall(word: String, prompt: String, done: Callable, question: Array = []) -> void:
 	vocabulary_review._recall(word,prompt,done,question)

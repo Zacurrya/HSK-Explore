@@ -77,7 +77,7 @@ func _bridge(replay := false) -> void:
 		game.art.hide()
 		game.ui.z_index = 4
 		game.current.source = "J-stone-bridge"
-		view = preload("res://scripts/chapter_03_suzhou/bridge_cinematic.gd").new()
+		view = preload("res://scenes/chapter_03_suzhou/bridge_escape_cinematic.tscn").instantiate()
 		game.add_child(view)
 		view.start(self)
 	,.45)

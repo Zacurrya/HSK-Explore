@@ -1,5 +1,6 @@
 extends Node2D
-## The four world layers share the viewport origin. UI belongs to Journey at z=4.
+## Painted close reveal, then the familiar canal pickup and farewell.
+## The four legacy wide-shot layers share the viewport origin; Journey UI is above.
 const ROOT := "res://assets/art/cinematics/suzhou/bridge/"
 const SALUTE := "res://assets/art/cinematics/suzhou/lin_tao_salute_640.png"
 const ALT := preload("res://assets/art/cinematics/suzhou/alternate_salute.png")
@@ -20,18 +21,25 @@ const GRIP := preload("res://assets/art/cinematics/suzhou/tao_grip.png")
 var wind := 0.0
 var lift := 0.0
 var rope := 0.0
-var shot := 0
+var shot := 0:
+	set(value):
+		shot = value
+		if is_node_ready():
+			portrait.visible = shot==4
 var close_push := 0.0
 var helicopter_visible := false
 var helicopter_approach := 0.0
 var zoom := 0.0
 var departure := 0.0
-var rotor: AudioStreamPlayer
+var revealed := false
+@onready var portrait = $Portrait
+@onready var rotor: AudioStreamPlayer = $Rotor
 var salute: Texture2D = ALT
 
 func start(host) -> void:
 	chapter = host
 	game = host.game
+	portrait.hide()
 	for file in ["suzhou_canal_background.png","suzhou_river_sheet.png","suzhou_bridge_foreground.png"]:
 		if ResourceLoader.exists(ROOT+file):
 			pack.append(load(ROOT+file))
@@ -48,17 +56,13 @@ func start(host) -> void:
 func _process(delta: float) -> void:
 	clock += delta
 	river_time += delta*(5+wind*3)
+	if portrait.visible:
+		portrait.sync(clock,close_push,wind,revealed)
 	for layer in layers:
 		layer.queue_redraw()
 
 func _paint(a: Node2D, index: int) -> void:
-	if shot == 4:
-		if index == 0:
-			var backdrop: Texture2D = pack[0] if pack.size()==3 else Day.PLATES
-			var source := Rect2(Vector2.ZERO,backdrop.get_size()) if pack.size()==3 else Rect2(0,3,1254,412)
-			a.draw_texture_rect_region(backdrop,Rect2(-80,-48,800,450),source,Color.WHITE.lerp(Color("#ffceae"),dusk*.68))
-		elif index == 2:
-			_close_tao(a)
+	if shot==4:
 		return
 	if shot in [1,2]:
 		if index==0:
@@ -120,22 +124,6 @@ func _helicopter(a: Node2D, at: Vector2, scale_factor: float) -> void:
 	var axis := at-Vector2(14,22)*scale_factor
 	a.draw_line(axis-span,axis+span,Color("#281e36"),2)
 
-func _close_tao(a: Node2D) -> void:
-	# Reuse the front-facing atlas at integer pixel scale. Animate hair
-	# strips independently of the face; the existing robe supplies flutter.
-	var col := 0
-	var row := 0
-	var origin := Vector2(col*128,row*192)
-	var scale_factor := 2.0 + close_push*.15
-	var at := Vector2(320-64*scale_factor,22-close_push*12).round()
-	for y in range(0,192,2):
-		var sway := 0.0
-		if y<48:
-			sway = roundf(sin(clock*12+y*.21)*wind*5*(1-y/48.0))
-		elif y>112:
-			sway = roundf(sin(clock*9+y*.13)*wind*4*((y-112)/80.0))
-		a.draw_texture_rect_region(Day.TAO,Rect2(at+Vector2(sway,y*scale_factor),Vector2(128,2)*scale_factor),Rect2(origin+Vector2(0,y),Vector2(128,2)))
-	
 func reveal() -> void:
 	shot = 4
 	expression = 0
@@ -144,28 +132,33 @@ func reveal() -> void:
 	_line(0)
 
 func _start_rotor() -> void:
-	rotor = AudioStreamPlayer.new()
-	add_child(rotor)
-	rotor.stream = preload("res://assets/audio/sfx/suzhou_rotor.wav")
-	rotor.volume_db = -36
-	rotor.finished.connect(rotor.play)
+	# Play the audible offscreen beat before changing the silhouette.
+	var loop := rotor.stream.duplicate() as AudioStreamWAV
+	loop.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	loop.loop_end = roundi(loop.get_length()*loop.mix_rate)
+	rotor.stream = loop
 	rotor.play()
 	var build := create_tween().set_parallel()
-	build.tween_property(rotor,"volume_db",-7,3.0)
-	build.tween_property(game.music,"volume_db",-44,3.0)
-	build.tween_property(self,"wind",1.0,2.6)
+	build.tween_property(rotor,"volume_db",-7.0,2.8)
+	build.tween_property(game.music,"volume_db",-41.0,1.25)
 
 func _line(index: int) -> void:
-	if index>=chapter.data.finale.size()-1:
+	if index>=chapter.data.finale.size():
 		_escape()
 		return
 	if index==1:
+		game._clear()
 		_start_rotor()
-		await get_tree().create_timer(1.2).timeout
+		await get_tree().create_timer(.62).timeout
+		revealed = true
+		create_tween().tween_property(self,"wind",1.0,1.9).set_trans(Tween.TRANS_SINE)
+		await get_tree().create_timer(.58).timeout
 	if index<3:
 		expression = [0,3,7][index]
 	var beat: Array = chapter.data.finale[index]
 	game.chapter.run([beat],0,_line.bind(index+1))
+	if rotor.playing:
+		game.music.volume_db = -41.0
 	if index==2:
 		chapter.Lessons.speech(game,"哈哈哈哈！哈哈哈哈哈哈！",Rect2(399,261,34,28))
 
@@ -203,5 +196,13 @@ func _depart() -> void:
 	leave.tween_property(self,"wind",0.0,2.5)
 	leave.tween_property(game.music,"volume_db",game.walking_music_db,3.0)
 	await leave.finished
+	rotor.stop()
 	await get_tree().create_timer(.9).timeout
 	chapter.finish()
+
+
+func _exit_tree() -> void:
+	if is_instance_valid(rotor) and rotor.playing:
+		rotor.stop()
+		if is_instance_valid(game) and is_instance_valid(game.music) and not game.is_queued_for_deletion():
+			game.music.volume_db = game.walking_music_db

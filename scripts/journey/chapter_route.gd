@@ -55,6 +55,9 @@ func start(host) -> void:
 	enter(saved if stops.has(saved) else "bed",true)
 
 func enter(id: String, restoring := false) -> void:
+	# A new room/stop owns its own narrative. No delayed Lin Tao text survives it.
+	if not game.tao_alert_text.is_empty():
+		game._clear()
 	var previous_stop := stage
 	if id=="together":
 		game.book.file.set_value("visited_suzhou","reunited",true)
