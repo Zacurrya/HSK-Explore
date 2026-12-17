@@ -185,17 +185,25 @@ func _night_hungry_thought() -> void:
 func _night_room_exit() -> void:
 	game._queue_vocab(content["night_room_exit_tokens_1"],0,_night_walk.bind("S12-night-room",content["night_room_exit_text_2"],content["night_room_exit_text_3"],157,215))
 
-func _night_walk(source: String, location: String, objective: String, x: int, y: int) -> void:
+func _night_walk(source: String, location: String, objective: String, x: int = 0, y: int = 0) -> void:
+	if game.art.room=="convenience_store":
+		var anchor: Vector2 = game.art.location_point("Objectives/"+source,Vector2(x,y))
+		x = roundi(anchor.x)
+		y = roundi(anchor.y)
 	game.current = {"source":source,"room":location,"objective":objective,"x":x,"y":y}
 	_night_walk_hud()
 
 func _night_walk_hud() -> void:
 	game._hud()
 	game.art.marker_y = game.current.y
+	if game.art.room=="convenience_store":
+		# Renderer expects a foot point. The saved chevron is its actual tip.
+		var tip: Vector2 = game.art.location_point("Objectives/"+game.current.source+"/Chevron",Vector2.ZERO)
+		if tip!=Vector2.ZERO:
+			game.art.marker = tip.x
+			game.art.marker_y = tip.y+58
 	game.art.night_price_guest = game.current.source=="S12-night-price-guest"
 	game.art.story_npc = game.current.source in ["S12-night-cashier","S12-night-price-guest"]
-	if game.current.source=="S12-night-cashier":
-		game.art.marker_y = 165
 	game.art.encounters = []
 	if game.art.room=="S09-night-street":
 		game.art.neighbours = game.art.locations.bind_dialogue(game.dialogue_catalog.group("shanghai.street."),game.art.traffic.skins)
@@ -279,7 +287,7 @@ func _night_walk_interact() -> void:
 		"S12-night-street":
 			game._before_exit(_night_shop_arrival)
 		"S12-night-bread":
-			game._queue_vocab(content["night_walk_interact_tokens_7"],0,_night_walk.bind("S12-night-water","7-ELEVEN",content["night_walk_interact_text_8"],518,228))
+			game._queue_vocab(content["night_walk_interact_tokens_7"],0,_night_walk.bind("S12-night-water","7-ELEVEN",content["night_walk_interact_text_8"]))
 		"S12-night-water":
 			game._recall(content["night_walk_interact_text_9"],content["night_walk_interact_text_10"],_night_water_shelf)
 		"S12-night-cashier":
@@ -324,11 +332,11 @@ func _night_shop_arrival() -> void:
 		game.art.feet = game.art.location_point("SpawnPoints/Initial",Vector2(320,308))
 		if is_instance_valid(game.rain_audio):
 			game.rain_audio.stop()
-		_night_walk("S12-night-bread","7-ELEVEN","Collect bread from the shelf",155,261)
+		_night_walk("S12-night-bread","7-ELEVEN","Collect bread from the shelf")
 	)
 
 func _night_water_shelf() -> void:
-	game._note("",content["night_water_shelf_text"],game._queue_vocab.bind(content["night_water_shelf_tokens"],0,_night_walk.bind("S12-night-cashier","7-ELEVEN",content["night_walk_interact_text_11"],398,222)))
+	game._note("",content["night_water_shelf_text"],game._queue_vocab.bind(content["night_water_shelf_tokens"],0,_night_walk.bind("S12-night-cashier","7-ELEVEN",content["night_walk_interact_text_11"])))
 
 func _night_shop_order() -> void:
 	game.chapter.game = game
@@ -354,7 +362,7 @@ func _night_bread_price() -> void:
 	game._note("CASHIER",content["night_bread_price_text_1"],_night_shop_exit)
 
 func _night_shop_exit() -> void:
-	_night_walk("S12-night-shop-exit","7-ELEVEN","Walk back to the hotel",320,307)
+	_night_walk("S12-night-shop-exit","7-ELEVEN","Walk back to the hotel")
 
 func _night_return() -> void:
 	game._before_exit(_leave_shop)
