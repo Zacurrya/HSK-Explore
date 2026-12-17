@@ -1,0 +1,166 @@
+[gd_scene format=4]
+
+[ext_resource type="PackedScene" path="res://scenes/chapter_09_chongqing/parts/liziba_exterior.tscn" id="Stage"]
+[ext_resource type="TileSet" path="res://assets/tilesets/chongqing_liziba.tres" id="Floor"]
+[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="Font"]
+[ext_resource type="PackedScene" path="res://scenes/chapter_09_chongqing/parts/liziba_deck_entries.tscn" id="Entries"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Crowd"]
+
+[node name="cq_liziba_viewpoint" type="Node2D"]
+texture_filter = 1
+metadata/room_id = "cq_liziba_viewpoint"
+metadata/title = "LIZIBA  •  RIVERSIDE VIEWPOINT"
+metadata/hint = "Watch Line 2 pass through the building. Take stairs or lift to the station."
+metadata/bounds = Rect2(40, 224, 566, 43)
+
+[node name="Environment" type="Node2D" parent="."]
+
+[node name="FloorColour" type="ColorRect" parent="Environment"]
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.23,0.27,0.27,1)
+
+[node name="WalkableFloor" type="TileMapLayer" parent="Environment"]
+position = Vector2(0, 0)
+texture_filter = 1
+tile_map_data = PackedByteArray("AAAAAAYAAAACAAAAAAABAAYAAAAHAAAAAAACAAYAAAAEAAAAAAADAAYAAAABAAAAAAAEAAYAAAAGAAAAAAAFAAYAAAADAAAAAAAGAAYAAAAAAAAAAAAHAAYAAAAFAAAAAAAIAAYAAAACAAAAAAAJAAYAAAAHAAAAAAAKAAYAAAAEAAAAAAALAAYAAAABAAAAAAAMAAYAAAAGAAAAAAANAAYAAAADAAAAAAAOAAYAAAAAAAAAAAAPAAYAAAAFAAAAAAAQAAYAAAACAAAAAAARAAYAAAAHAAAAAAASAAYAAAAEAAAAAAATAAYAAAABAAAAAAAAAAcAAAAFAAAAAAABAAcAAAADAAAAAAACAAcAAAABAAAAAAADAAcAAAAHAAAAAAAEAAcAAAAFAAAAAAAFAAcAAAADAAAAAAAGAAcAAAABAAAAAAAHAAcAAAAHAAAAAAAIAAcAAAAFAAAAAAAJAAcAAAADAAAAAAAKAAcAAAABAAAAAAALAAcAAAAHAAAAAAAMAAcAAAAFAAAAAAANAAcAAAADAAAAAAAOAAcAAAABAAAAAAAPAAcAAAAHAAAAAAAQAAcAAAAFAAAAAAARAAcAAAADAAAAAAASAAcAAAABAAAAAAATAAcAAAAHAAAAAAAAAAgAAAAAAAAAAAABAAgAAAAHAAAAAAACAAgAAAAGAAAAAAADAAgAAAAFAAAAAAAEAAgAAAAEAAAAAAAFAAgAAAADAAAAAAAGAAgAAAACAAAAAAAHAAgAAAABAAAAAAAIAAgAAAAAAAAAAAAJAAgAAAAHAAAAAAAKAAgAAAAGAAAAAAALAAgAAAAFAAAAAAAMAAgAAAAEAAAAAAANAAgAAAADAAAAAAAOAAgAAAACAAAAAAAPAAgAAAABAAAAAAAQAAgAAAAAAAAAAAARAAgAAAAHAAAAAAASAAgAAAAGAAAAAAATAAgAAAAFAAAAAAAAAAkAAAADAAAAAAABAAkAAAADAAAAAAACAAkAAAADAAAAAAADAAkAAAADAAAAAAAEAAkAAAADAAAAAAAFAAkAAAADAAAAAAAGAAkAAAADAAAAAAAHAAkAAAADAAAAAAAIAAkAAAADAAAAAAAJAAkAAAADAAAAAAAKAAkAAAADAAAAAAALAAkAAAADAAAAAAAMAAkAAAADAAAAAAANAAkAAAADAAAAAAAOAAkAAAADAAAAAAAPAAkAAAADAAAAAAAQAAkAAAADAAAAAAARAAkAAAADAAAAAAASAAkAAAADAAAAAAATAAkAAAADAAAAAAAAAAoAAAAGAAAAAAABAAoAAAAHAAAAAAACAAoAAAAAAAAAAAADAAoAAAABAAAAAAAEAAoAAAACAAAAAAAFAAoAAAADAAAAAAAGAAoAAAAEAAAAAAAHAAoAAAAFAAAAAAAIAAoAAAAGAAAAAAAJAAoAAAAHAAAAAAAKAAoAAAAAAAAAAAALAAoAAAABAAAAAAAMAAoAAAACAAAAAAANAAoAAAADAAAAAAAOAAoAAAAEAAAAAAAPAAoAAAAFAAAAAAAQAAoAAAAGAAAAAAARAAoAAAAHAAAAAAASAAoAAAAAAAAAAAATAAoAAAABAAAAAAAAAAsAAAABAAAAAAABAAsAAAADAAAAAAACAAsAAAAFAAAAAAADAAsAAAAHAAAAAAAEAAsAAAABAAAAAAAFAAsAAAADAAAAAAAGAAsAAAAFAAAAAAAHAAsAAAAHAAAAAAAIAAsAAAABAAAAAAAJAAsAAAADAAAAAAAKAAsAAAAFAAAAAAALAAsAAAAHAAAAAAAMAAsAAAABAAAAAAANAAsAAAADAAAAAAAOAAsAAAAFAAAAAAAPAAsAAAAHAAAAAAAQAAsAAAABAAAAAAARAAsAAAADAAAAAAASAAsAAAAFAAAAAAATAAsAAAAHAAAAAAA=")
+tile_set = ExtResource("Floor")
+collision_enabled = false
+
+[node name="NativeSet" parent="Environment" instance=ExtResource("Stage")]
+
+[node name="DeckEntries" parent="Environment" instance=ExtResource("Entries")]
+position = Vector2(0, 126)
+
+[node name="ViewpointInlay" type="TileMapLayer" parent="Environment"]
+position = Vector2(0, 253)
+texture_filter = 1
+tile_map_data = PackedByteArray("AAACAAAAAAAAAAMAAAADAAAAAAAAAAMAAAAEAAAAAAAAAAMAAAAFAAAAAAAAAAMAAAAGAAAAAAAAAAMAAAAHAAAAAAAAAAMAAAAIAAAAAAAAAAMAAAAJAAAAAAAAAAMAAAAKAAAAAAAAAAMAAAALAAAAAAAAAAMAAAAMAAAAAAAAAAMAAAANAAAAAAAAAAMAAAAOAAAAAAAAAAMAAAAPAAAAAAAAAAMAAAAQAAAAAAAAAAMAAAARAAAAAAAAAAMAAAASAAAAAAAAAAMAAAA=")
+tile_set = ExtResource("Floor")
+collision_enabled = false
+
+[node name="Signage" type="Node2D" parent="."]
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="Exits" type="Node2D" parent="."]
+
+[node name="Traversal" type="Node2D" parent="."]
+
+[node name="NPCs" type="Node2D" parent="."]
+
+[node name="StreetEntry" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(79, 240)
+
+[node name="Stairs" type="Marker2D" parent="Exits"]
+position = Vector2(483, 244)
+metadata/destination = "cq_liziba_stairs"
+
+[node name="Lift" type="Marker2D" parent="Exits"]
+position = Vector2(575, 244)
+metadata/destination = "cq_liziba_lift"
+
+[node name="StreetRailIDPlate" type="ColorRect" parent="Signage"]
+offset_left = 16.0
+offset_top = 41.0
+offset_right = 214.0
+offset_bottom = 70.0
+mouse_filter = 2
+color = Color(0.19,0.28,0.30, 1)
+
+[node name="StreetRailID" type="Label" parent="Signage"]
+offset_left = 16.0
+offset_top = 41.0
+offset_right = 214.0
+offset_bottom = 70.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.94,0.92,0.85,1)
+text = "2  ·  李子坝 LIZIBA STATION"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="JialingPlate" type="ColorRect" parent="Signage"]
+offset_left = 17.0
+offset_top = 144.0
+offset_right = 151.0
+offset_bottom = 173.0
+mouse_filter = 2
+color = Color(0.19,0.28,0.30, 1)
+
+[node name="Jialing" type="Label" parent="Signage"]
+offset_left = 17.0
+offset_top = 144.0
+offset_right = 151.0
+offset_bottom = 173.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.94,0.92,0.85,1)
+text = "嘉陵江 · JIALING RIVER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StairWayPlate" type="ColorRect" parent="Signage"]
+offset_left = 434.0
+offset_top = 139.0
+offset_right = 530.0
+offset_bottom = 168.0
+mouse_filter = 2
+color = Color(0.19,0.28,0.30, 1)
+
+[node name="StairWay" type="Label" parent="Signage"]
+offset_left = 434.0
+offset_top = 139.0
+offset_right = 530.0
+offset_bottom = 168.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.94,0.92,0.85,1)
+text = "楼梯 · STAIRS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LiftWayPlate" type="ColorRect" parent="Signage"]
+offset_left = 526.0
+offset_top = 139.0
+offset_right = 627.0
+offset_bottom = 168.0
+mouse_filter = 2
+color = Color(0.19,0.28,0.30, 1)
+
+[node name="LiftWay" type="Label" parent="Signage"]
+offset_left = 526.0
+offset_top = 139.0
+offset_right = 627.0
+offset_bottom = 168.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.94,0.92,0.85,1)
+text = "电梯 · LIFT  ↑"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LookingUp" type="Node2D" parent="NPCs"]
+position = Vector2(328, 236)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/LookingUp"]
+position = Vector2(0,-27)
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Crowd")
+region_enabled = true
+region_rect = Rect2(128, 384, 64, 96)
+
+[node name="WaitingAtTheRail" type="Node2D" parent="NPCs"]
+position = Vector2(219, 224)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/WaitingAtTheRail"]
+position = Vector2(0,-27)
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Crowd")
+region_enabled = true
+region_rect = Rect2(192, 192, 64, 96)

@@ -30,7 +30,7 @@ func _test() -> void:
 	await scene_changed
 	assert(current_scene.scene_file_path == PICKER)
 	assert(current_scene.get_node("%Identity").text == "As Mei")
-	assert(current_scene.chapter.item_count == 7)
+	assert(current_scene.chapter.item_count == Catalog.GROUPS.size()+Catalog.DRAFTS.size())
 	# The picker supports native keyboard focus and uses the same launch
 	# button for mouse, touch, and controller acceptance.
 	current_scene.chapter.select(1)
@@ -116,6 +116,26 @@ func _test() -> void:
 			trip.queue_free()
 			await process_frame
 	assert(count>=35)
+	for i in Catalog.DRAFTS[0][1].size():
+		var drafts = current_scene
+		drafts.chapter.select(Catalog.GROUPS.size())
+		drafts.chapter.item_selected.emit(Catalog.GROUPS.size())
+		drafts.area.select(i)
+		drafts.area.item_selected.emit(i)
+		assert("Playable draft" in drafts.summary.text)
+		drafts.play.pressed.emit()
+		await scene_changed
+		var route = current_scene
+		assert(route.scene_file_path==Catalog.DRAFTS[0][1][i][2] and route.book.memory_only)
+		assert(route.book.avatar==3 and route.book.player_name=="Mei")
+		route.book.learn("临时")
+		route.book.save()
+		assert(FileAccess.get_file_as_bytes(Book.SAVE)==immutable)
+		var close := route.get_node("HUD/Close" if i==0 else "Overlay/Leave") as Button
+		close.pressed.emit()
+		await scene_changed
+		assert(current_scene.scene_file_path==PICKER)
+		assert(current_scene.chapter.selected==Catalog.GROUPS.size() and current_scene.area.get_selected_items()[0]==i)
 	assert(FileAccess.get_file_as_bytes(Book.SAVE)==immutable)
 	current_scene.get_node("%Back").pressed.emit()
 	await scene_changed

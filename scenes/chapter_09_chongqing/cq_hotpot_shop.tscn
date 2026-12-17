@@ -1,0 +1,844 @@
+[gd_scene format=4]
+
+[ext_resource type="TileSet" path="res://assets/tilesets/chongqing_food.tres" id="1_x13vx"]
+[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="2_8bbud"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="3_5nut1"]
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="4_0nydu"]
+[ext_resource type="Script" path="res://scripts/journey/interaction_bubble.gd" id="5_d5mff"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i2gvt"]
+shading_mode = 0
+albedo_color = Color(0.1882353, 0.16078432, 0.16470589, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_c5cg5"]
+top_radius = 0.86
+bottom_radius = 0.73
+height = 0.18
+radial_segments = 20
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bx470"]
+shading_mode = 0
+albedo_color = Color(0.8039216, 0.5568628, 0.33333334, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_45cqo"]
+top_radius = 0.89
+bottom_radius = 0.89
+height = 0.045
+radial_segments = 20
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cixva"]
+shading_mode = 0
+albedo_color = Color(0.6509804, 0.28627452, 0.23137255, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ob6k7"]
+top_radius = 0.81
+bottom_radius = 0.81
+height = 0.045
+radial_segments = 20
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2g212"]
+shading_mode = 0
+albedo_color = Color(0.8039216, 0.60784316, 0.41960785, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_on8hs"]
+size = Vector3(0.038, 0.06, 1.47)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7ib8j"]
+shading_mode = 0
+albedo_color = Color(0.34117648, 0.3019608, 0.2509804, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_peam3"]
+size = Vector3(0.26, 0.115, 0.22)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lj6ha"]
+shading_mode = 0
+albedo_color = Color(0.8039216, 0.60784316, 0.41960785, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7scyq"]
+size = Vector3(0.038, 0.06, 1.47)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mai1n"]
+shading_mode = 0
+albedo_color = Color(0.34117648, 0.3019608, 0.2509804, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_s0c5n"]
+size = Vector3(0.26, 0.115, 0.22)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bk04n"]
+shading_mode = 0
+albedo_color = Color(0.8039216, 0.60784316, 0.41960785, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hbixp"]
+size = Vector3(1.47, 0.06, 0.038)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c75n1"]
+shading_mode = 0
+albedo_color = Color(0.8039216, 0.60784316, 0.41960785, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_klcc5"]
+size = Vector3(1.47, 0.06, 0.038)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t5tmc"]
+shading_mode = 0
+albedo_color = Color(0.8666667, 0.6745098, 0.44705883, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1syp7"]
+size = Vector3(0.23, 0.026, 0.064)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4ltn1"]
+shading_mode = 0
+albedo_color = Color(0.74509805, 0.5254902, 0.35686275, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_xftne"]
+size = Vector3(0.23, 0.026, 0.064)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qumqq"]
+shading_mode = 0
+albedo_color = Color(0.8666667, 0.6745098, 0.44705883, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ruqh4"]
+size = Vector3(0.23, 0.026, 0.064)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vfiht"]
+shading_mode = 0
+albedo_color = Color(0.74509805, 0.5254902, 0.35686275, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_d1cxl"]
+size = Vector3(0.23, 0.026, 0.064)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_t04fe"]
+shading_mode = 0
+albedo_color = Color(0.8666667, 0.6745098, 0.44705883, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ytc5u"]
+size = Vector3(0.23, 0.026, 0.064)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r3eyi"]
+shading_mode = 0
+albedo_color = Color(0.74509805, 0.5254902, 0.35686275, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_r8bfw"]
+size = Vector3(0.23, 0.026, 0.064)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pytas"]
+shading_mode = 0
+albedo_color = Color(0.1882353, 0.16078432, 0.16470589, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lw5fp"]
+top_radius = 0.86
+bottom_radius = 0.73
+height = 0.18
+radial_segments = 20
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8tnv8"]
+shading_mode = 0
+albedo_color = Color(0.8039216, 0.5568628, 0.33333334, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_714f5"]
+top_radius = 0.89
+bottom_radius = 0.89
+height = 0.045
+radial_segments = 20
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jutlt"]
+shading_mode = 0
+albedo_color = Color(0.6509804, 0.28627452, 0.23137255, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_l55bd"]
+top_radius = 0.81
+bottom_radius = 0.81
+height = 0.045
+radial_segments = 20
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_61fwb"]
+shading_mode = 0
+albedo_color = Color(0.8039216, 0.60784316, 0.41960785, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_n131v"]
+size = Vector3(0.038, 0.06, 1.47)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3kuoh"]
+shading_mode = 0
+albedo_color = Color(0.34117648, 0.3019608, 0.2509804, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mie3p"]
+size = Vector3(0.26, 0.115, 0.22)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ajxpe"]
+shading_mode = 0
+albedo_color = Color(0.8039216, 0.60784316, 0.41960785, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_duigp"]
+size = Vector3(0.038, 0.06, 1.47)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0s760"]
+shading_mode = 0
+albedo_color = Color(0.34117648, 0.3019608, 0.2509804, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_nuf7s"]
+size = Vector3(0.26, 0.115, 0.22)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4osqu"]
+shading_mode = 0
+albedo_color = Color(0.8039216, 0.60784316, 0.41960785, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_q71n0"]
+size = Vector3(1.47, 0.06, 0.038)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qg13k"]
+shading_mode = 0
+albedo_color = Color(0.8039216, 0.60784316, 0.41960785, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_edrfd"]
+size = Vector3(1.47, 0.06, 0.038)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2akyn"]
+shading_mode = 0
+albedo_color = Color(0.8666667, 0.6745098, 0.44705883, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_b6l11"]
+size = Vector3(0.23, 0.026, 0.064)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j05y3"]
+shading_mode = 0
+albedo_color = Color(0.74509805, 0.5254902, 0.35686275, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_kicw3"]
+size = Vector3(0.23, 0.026, 0.064)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_npup7"]
+shading_mode = 0
+albedo_color = Color(0.8666667, 0.6745098, 0.44705883, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pp1ly"]
+size = Vector3(0.23, 0.026, 0.064)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6wryg"]
+shading_mode = 0
+albedo_color = Color(0.74509805, 0.5254902, 0.35686275, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cjbss"]
+size = Vector3(0.23, 0.026, 0.064)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3xt20"]
+shading_mode = 0
+albedo_color = Color(0.8666667, 0.6745098, 0.44705883, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ibkeu"]
+size = Vector3(0.23, 0.026, 0.064)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fi48q"]
+shading_mode = 0
+albedo_color = Color(0.74509805, 0.5254902, 0.35686275, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vr2y5"]
+size = Vector3(0.23, 0.026, 0.064)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0bec0"]
+size = Vector2(92, 62)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i20xe"]
+size = Vector2(92, 62)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4ut7l"]
+size = Vector2(64, 480)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dvx53"]
+size = Vector2(64, 480)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a28jf"]
+size = Vector2(704, 177)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ejr50"]
+size = Vector2(96, 48)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mpbh6"]
+size = Vector2(96, 29)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f21xj"]
+size = Vector2(96, 29)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wftby"]
+size = Vector2(324, 41)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jgxlq"]
+size = Vector2(286, 41)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n2cuv"]
+size = Vector2(696, 245)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0713s"]
+size = Vector2(176, 49)
+
+[node name="cq_hotpot_shop" type="Node2D" unique_id=664501891]
+texture_filter = 1
+metadata/greybox = true
+metadata/world_width = 832
+metadata/world_height = 480
+metadata/reference = "https://app.cqrb.cn/shishi/2024-09-08/2018399_pc.html"
+
+[node name="Environment" type="Node2D" parent="." unique_id=719284343]
+
+[node name="DiningFloor" type="TileMapLayer" parent="Environment" unique_id=1365240141]
+tile_map_data = PackedByteArray("AAAAAAAAAAALAAAAAAABAAAAAAALAAAAAAACAAAAAAALAAAAAAADAAAAAAALAAAAAAAEAAAAAAALAAAAAAAFAAAAAAALAAAAAAAGAAAAAAALAAAAAAAHAAAAAAALAAAAAAAIAAAAAAALAAAAAAAJAAAAAAALAAAAAAAKAAAAAAALAAAAAAALAAAAAAALAAAAAAAMAAAAAAALAAAAAAANAAAAAAALAAAAAAAOAAAAAAALAAAAAAAPAAAAAAALAAAAAAAQAAAAAAALAAAAAAARAAAAAAALAAAAAAASAAAAAAALAAAAAAATAAAAAAALAAAAAAAUAAAAAAALAAAAAAAVAAAAAAALAAAAAAAWAAAAAAALAAAAAAAXAAAAAAALAAAAAAAYAAAAAAALAAAAAAAZAAAAAAALAAAAAAAAAAEAAAALAAAAAAABAAEAAAALAAAAAAACAAEAAAALAAAAAAADAAEAAAALAAAAAAAEAAEAAAALAAAAAAAFAAEAAAALAAAAAAAGAAEAAAALAAAAAAAHAAEAAAALAAAAAAAIAAEAAAALAAAAAAAJAAEAAAALAAAAAAAKAAEAAAALAAAAAAALAAEAAAALAAAAAAAMAAEAAAALAAAAAAANAAEAAAALAAAAAAAOAAEAAAALAAAAAAAPAAEAAAALAAAAAAAQAAEAAAALAAAAAAARAAEAAAALAAAAAAASAAEAAAALAAAAAAATAAEAAAALAAAAAAAUAAEAAAALAAAAAAAVAAEAAAALAAAAAAAWAAEAAAALAAAAAAAXAAEAAAALAAAAAAAYAAEAAAALAAAAAAAZAAEAAAALAAAAAAAAAAIAAAALAAAAAAABAAIAAAALAAAAAAACAAIAAAALAAAAAAADAAIAAAALAAAAAAAEAAIAAAALAAAAAAAFAAIAAAALAAAAAAAGAAIAAAALAAAAAAAHAAIAAAALAAAAAAAIAAIAAAALAAAAAAAJAAIAAAALAAAAAAAKAAIAAAALAAAAAAALAAIAAAALAAAAAAAMAAIAAAALAAAAAAANAAIAAAALAAAAAAAOAAIAAAALAAAAAAAPAAIAAAALAAAAAAAQAAIAAAALAAAAAAARAAIAAAALAAAAAAASAAIAAAALAAAAAAATAAIAAAALAAAAAAAUAAIAAAALAAAAAAAVAAIAAAALAAAAAAAWAAIAAAALAAAAAAAXAAIAAAALAAAAAAAYAAIAAAALAAAAAAAZAAIAAAALAAAAAAAAAAMAAAALAAAAAAABAAMAAAALAAAAAAACAAMAAAALAAAAAAADAAMAAAALAAAAAAAEAAMAAAALAAAAAAAFAAMAAAALAAAAAAAGAAMAAAALAAAAAAAHAAMAAAALAAAAAAAIAAMAAAALAAAAAAAJAAMAAAALAAAAAAAKAAMAAAALAAAAAAALAAMAAAALAAAAAAAMAAMAAAALAAAAAAANAAMAAAALAAAAAAAOAAMAAAALAAAAAAAPAAMAAAALAAAAAAAQAAMAAAALAAAAAAARAAMAAAALAAAAAAASAAMAAAALAAAAAAATAAMAAAALAAAAAAAUAAMAAAALAAAAAAAVAAMAAAALAAAAAAAWAAMAAAALAAAAAAAXAAMAAAALAAAAAAAYAAMAAAALAAAAAAAZAAMAAAALAAAAAAAAAAQAAAALAAAAAAABAAQAAAALAAAAAAACAAQAAAALAAAAAAADAAQAAAALAAAAAAAEAAQAAAALAAAAAAAFAAQAAAALAAAAAAAGAAQAAAALAAAAAAAHAAQAAAALAAAAAAAIAAQAAAALAAAAAAAJAAQAAAALAAAAAAAKAAQAAAALAAAAAAALAAQAAAALAAAAAAAMAAQAAAALAAAAAAANAAQAAAALAAAAAAAOAAQAAAALAAAAAAAPAAQAAAALAAAAAAAQAAQAAAALAAAAAAARAAQAAAALAAAAAAASAAQAAAALAAAAAAATAAQAAAALAAAAAAAUAAQAAAALAAAAAAAVAAQAAAALAAAAAAAWAAQAAAALAAAAAAAXAAQAAAALAAAAAAAYAAQAAAALAAAAAAAZAAQAAAALAAAAAAAAAAUAAAALAAAAAAABAAUAAAALAAAAAAACAAUAAAAGAAAAAAADAAUAAAAEAAAAAAAEAAUAAAAFAAAAAAAFAAUAAAAEAAAAAAAGAAUAAAAFAAAAAAAHAAUAAAAEAAAAAAAIAAUAAAAEAAAAAAAJAAUAAAAGAAAAAAAKAAUAAAAEAAAAAAALAAUAAAAEAAAAAAAMAAUAAAAGAAAAAAANAAUAAAAGAAAAAAAOAAUAAAAEAAAAAAAPAAUAAAAEAAAAAAAQAAUAAAAEAAAAAAARAAUAAAAEAAAAAAASAAUAAAAFAAAAAAATAAUAAAAEAAAAAAAUAAUAAAAGAAAAAAAVAAUAAAAEAAAAAAAWAAUAAAAEAAAAAAAXAAUAAAAEAAAAAAAYAAUAAAALAAAAAAAZAAUAAAALAAAAAAAAAAYAAAALAAAAAAABAAYAAAALAAAAAAACAAYAAAAGAAAAAAADAAYAAAAGAAAAAAAEAAYAAAAFAAAAAAAFAAYAAAAEAAAAAAAGAAYAAAAGAAAAAAAHAAYAAAAGAAAAAAAIAAYAAAAGAAAAAAAJAAYAAAAEAAAAAAAKAAYAAAAEAAAAAAALAAYAAAAEAAAAAAAMAAYAAAAFAAAAAAANAAYAAAAFAAAAAAAOAAYAAAAFAAAAAAAPAAYAAAAFAAAAAAAQAAYAAAAFAAAAAAARAAYAAAAEAAAAAAASAAYAAAAGAAAAAAATAAYAAAAGAAAAAAAUAAYAAAAGAAAAAAAVAAYAAAAGAAAAAAAWAAYAAAAEAAAAAAAXAAYAAAAGAAAAAAAYAAYAAAALAAAAAAAZAAYAAAALAAAAAAAAAAcAAAALAAAAAAABAAcAAAALAAAAAAACAAcAAAAFAAAAAAADAAcAAAAFAAAAAAAEAAcAAAAEAAAAAAAFAAcAAAAGAAAAAAAGAAcAAAAGAAAAAAAHAAcAAAAGAAAAAAAIAAcAAAAEAAAAAAAJAAcAAAAEAAAAAAAKAAcAAAAEAAAAAAALAAcAAAAGAAAAAAAMAAcAAAAFAAAAAAANAAcAAAAGAAAAAAAOAAcAAAAGAAAAAAAPAAcAAAAGAAAAAAAQAAcAAAAEAAAAAAARAAcAAAAGAAAAAAASAAcAAAAFAAAAAAATAAcAAAAEAAAAAAAUAAcAAAAFAAAAAAAVAAcAAAAGAAAAAAAWAAcAAAAFAAAAAAAXAAcAAAAGAAAAAAAYAAcAAAALAAAAAAAZAAcAAAALAAAAAAAAAAgAAAALAAAAAAABAAgAAAALAAAAAAACAAgAAAAFAAAAAAADAAgAAAAGAAAAAAAEAAgAAAAEAAAAAAAFAAgAAAAEAAAAAAAGAAgAAAAGAAAAAAAHAAgAAAAEAAAAAAAIAAgAAAAFAAAAAAAJAAgAAAAEAAAAAAAKAAgAAAAFAAAAAAALAAgAAAAGAAAAAAAMAAgAAAAGAAAAAAANAAgAAAAGAAAAAAAOAAgAAAAFAAAAAAAPAAgAAAAFAAAAAAAQAAgAAAAGAAAAAAARAAgAAAAGAAAAAAASAAgAAAAGAAAAAAATAAgAAAAGAAAAAAAUAAgAAAAEAAAAAAAVAAgAAAAFAAAAAAAWAAgAAAAFAAAAAAAXAAgAAAAGAAAAAAAYAAgAAAALAAAAAAAZAAgAAAALAAAAAAAAAAkAAAALAAAAAAABAAkAAAALAAAAAAACAAkAAAAFAAAAAAADAAkAAAAEAAAAAAAEAAkAAAAFAAAAAAAFAAkAAAAEAAAAAAAGAAkAAAAGAAAAAAAHAAkAAAAGAAAAAAAIAAkAAAAGAAAAAAAJAAkAAAAFAAAAAAAKAAkAAAAGAAAAAAALAAkAAAAFAAAAAAAMAAkAAAAGAAAAAAANAAkAAAAFAAAAAAAOAAkAAAAFAAAAAAAPAAkAAAAFAAAAAAAQAAkAAAAGAAAAAAARAAkAAAAFAAAAAAASAAkAAAAEAAAAAAATAAkAAAAFAAAAAAAUAAkAAAAGAAAAAAAVAAkAAAAGAAAAAAAWAAkAAAAGAAAAAAAXAAkAAAAEAAAAAAAYAAkAAAALAAAAAAAZAAkAAAALAAAAAAAAAAoAAAALAAAAAAABAAoAAAALAAAAAAACAAoAAAAEAAAAAAADAAoAAAAGAAAAAAAEAAoAAAAGAAAAAAAFAAoAAAAEAAAAAAAGAAoAAAAGAAAAAAAHAAoAAAAFAAAAAAAIAAoAAAAFAAAAAAAJAAoAAAAEAAAAAAAKAAoAAAAEAAAAAAALAAoAAAAGAAAAAAAMAAoAAAAGAAAAAAANAAoAAAAGAAAAAAAOAAoAAAAEAAAAAAAPAAoAAAAEAAAAAAAQAAoAAAAGAAAAAAARAAoAAAAGAAAAAAASAAoAAAAFAAAAAAATAAoAAAAEAAAAAAAUAAoAAAAGAAAAAAAVAAoAAAAEAAAAAAAWAAoAAAAFAAAAAAAXAAoAAAAFAAAAAAAYAAoAAAALAAAAAAAZAAoAAAALAAAAAAAAAAsAAAALAAAAAAABAAsAAAALAAAAAAACAAsAAAAGAAAAAAADAAsAAAAFAAAAAAAEAAsAAAAGAAAAAAAFAAsAAAAGAAAAAAAGAAsAAAAEAAAAAAAHAAsAAAAGAAAAAAAIAAsAAAAEAAAAAAAJAAsAAAAGAAAAAAAKAAsAAAAEAAAAAAALAAsAAAAEAAAAAAAMAAsAAAABAAIAAAANAAsAAAABAAIAAAAOAAsAAAABAAIAAAAPAAsAAAAFAAAAAAAQAAsAAAAEAAAAAAARAAsAAAAGAAAAAAASAAsAAAAGAAAAAAATAAsAAAAGAAAAAAAUAAsAAAAGAAAAAAAVAAsAAAAEAAAAAAAWAAsAAAAFAAAAAAAXAAsAAAAEAAAAAAAYAAsAAAALAAAAAAAZAAsAAAALAAAAAAAAAAwAAAALAAAAAAABAAwAAAALAAAAAAACAAwAAAAFAAAAAAADAAwAAAAGAAAAAAAEAAwAAAAEAAAAAAAFAAwAAAAGAAAAAAAGAAwAAAAGAAAAAAAHAAwAAAAEAAAAAAAIAAwAAAAFAAAAAAAJAAwAAAAFAAAAAAAKAAwAAAAEAAAAAAALAAwAAAAFAAAAAAAMAAwAAAABAAIAAAANAAwAAAABAAIAAAAOAAwAAAABAAIAAAAPAAwAAAAGAAAAAAAQAAwAAAAEAAAAAAARAAwAAAAFAAAAAAASAAwAAAAEAAAAAAATAAwAAAAEAAAAAAAUAAwAAAAEAAAAAAAVAAwAAAAGAAAAAAAWAAwAAAAEAAAAAAAXAAwAAAAEAAAAAAAYAAwAAAALAAAAAAAZAAwAAAALAAAAAAAAAA0AAAALAAAAAAABAA0AAAALAAAAAAACAA0AAAAEAAAAAAADAA0AAAAGAAAAAAAEAA0AAAAGAAAAAAAFAA0AAAAEAAAAAAAGAA0AAAAEAAAAAAAHAA0AAAAGAAAAAAAIAA0AAAAEAAAAAAAJAA0AAAAFAAAAAAAKAA0AAAAGAAAAAAALAA0AAAAFAAAAAAAMAA0AAAABAAIAAAANAA0AAAABAAIAAAAOAA0AAAABAAIAAAAPAA0AAAAEAAAAAAAQAA0AAAAEAAAAAAARAA0AAAAGAAAAAAASAA0AAAAGAAAAAAATAA0AAAAEAAAAAAAUAA0AAAAGAAAAAAAVAA0AAAAFAAAAAAAWAA0AAAAEAAAAAAAXAA0AAAAFAAAAAAAYAA0AAAALAAAAAAAZAA0AAAALAAAAAAAAAA4AAAALAAAAAAABAA4AAAALAAAAAAACAA4AAAALAAAAAAADAA4AAAALAAAAAAAEAA4AAAALAAAAAAAFAA4AAAALAAAAAAAGAA4AAAALAAAAAAAHAA4AAAALAAAAAAAIAA4AAAALAAAAAAAJAA4AAAALAAAAAAAKAA4AAAALAAAAAAALAA4AAAALAAAAAAAMAA4AAAALAAAAAAANAA4AAAALAAAAAAAOAA4AAAALAAAAAAAPAA4AAAALAAAAAAAQAA4AAAALAAAAAAARAA4AAAALAAAAAAASAA4AAAALAAAAAAATAA4AAAALAAAAAAAUAA4AAAALAAAAAAAVAA4AAAALAAAAAAAWAA4AAAALAAAAAAAXAA4AAAALAAAAAAAYAA4AAAALAAAAAAAZAA4AAAALAAAAAAA=")
+tile_set = ExtResource("1_x13vx")
+collision_enabled = false
+
+[node name="WindowAndTimber" type="TileMapLayer" parent="Environment" unique_id=648318389]
+tile_map_data = PackedByteArray("AAABAAEAAAAAAAEAAAACAAEAAAAAAAEAAAADAAEAAAAAAAEAAAAEAAEAAAAAAAEAAAAFAAEAAAAAAAEAAAAGAAEAAAAAAAEAAAAHAAEAAAAAAAEAAAAIAAEAAAAAAAEAAAAJAAEAAAAAAAEAAAAKAAEAAAAAAAEAAAALAAEAAAAAAAEAAAAMAAEAAAAAAAEAAAANAAEAAAAAAAEAAAAOAAEAAAAAAAEAAAAPAAEAAAAAAAEAAAAQAAEAAAAAAAEAAAARAAEAAAAAAAEAAAASAAEAAAAAAAEAAAATAAEAAAAAAAEAAAAUAAEAAAAAAAEAAAAVAAEAAAAAAAEAAAAWAAEAAAAAAAEAAAAXAAEAAAAAAAEAAAAYAAEAAAAAAAEAAAABAAIAAAAAAAIAAAACAAIAAAAAAAIAAAADAAIAAAAAAAIAAAAEAAIAAAAAAAIAAAAFAAIAAAAAAAIAAAAGAAIAAAAAAAIAAAAHAAIAAAAAAAIAAAAIAAIAAAAAAAIAAAAJAAIAAAAAAAIAAAAKAAIAAAAAAAIAAAALAAIAAAAAAAIAAAAMAAIAAAAAAAIAAAANAAIAAAAAAAIAAAAOAAIAAAAAAAIAAAAPAAIAAAAAAAIAAAAQAAIAAAAAAAIAAAARAAIAAAAAAAIAAAASAAIAAAAAAAIAAAATAAIAAAAAAAIAAAAUAAIAAAAAAAIAAAAVAAIAAAAAAAIAAAAWAAIAAAAAAAIAAAAXAAIAAAAAAAIAAAAYAAIAAAAAAAIAAAABAAMAAAAAAAIAAAACAAMAAAAAAAIAAAADAAMAAAAAAAIAAAAEAAMAAAAAAAIAAAAFAAMAAAABAAEAAAAGAAMAAAABAAEAAAAHAAMAAAAAAAIAAAAIAAMAAAAAAAIAAAAJAAMAAAAAAAIAAAAKAAMAAAABAAEAAAALAAMAAAABAAEAAAAMAAMAAAAAAAIAAAANAAMAAAAAAAIAAAAOAAMAAAABAAEAAAAPAAMAAAABAAEAAAAQAAMAAAAAAAIAAAARAAMAAAAAAAIAAAASAAMAAAAAAAIAAAATAAMAAAABAAEAAAAUAAMAAAABAAEAAAAVAAMAAAAAAAIAAAAWAAMAAAAAAAIAAAAXAAMAAAAAAAIAAAAYAAMAAAAAAAIAAAABAAQAAAAAAAIAAAACAAQAAAAAAAIAAAADAAQAAAAAAAIAAAAEAAQAAAAAAAIAAAAFAAQAAAAAAAIAAAAGAAQAAAAAAAIAAAAHAAQAAAAAAAIAAAAIAAQAAAAAAAIAAAAJAAQAAAAAAAIAAAAKAAQAAAAAAAIAAAALAAQAAAAAAAIAAAAMAAQAAAAAAAIAAAANAAQAAAAAAAIAAAAOAAQAAAAAAAIAAAAPAAQAAAAAAAIAAAAQAAQAAAAAAAIAAAARAAQAAAAAAAIAAAASAAQAAAAAAAIAAAATAAQAAAAAAAIAAAAUAAQAAAAAAAIAAAAVAAQAAAAAAAIAAAAWAAQAAAAAAAIAAAAXAAQAAAAAAAIAAAAYAAQAAAAAAAIAAAABAAUAAAAAAAIAAAACAAUAAAAAAAEAAAADAAUAAAAAAAEAAAAEAAUAAAAAAAEAAAAFAAUAAAAAAAEAAAAGAAUAAAAAAAEAAAAHAAUAAAAAAAEAAAAIAAUAAAAAAAEAAAAJAAUAAAAAAAEAAAAKAAUAAAAAAAEAAAALAAUAAAAAAAEAAAAMAAUAAAAAAAEAAAANAAUAAAAAAAEAAAAOAAUAAAAAAAEAAAAPAAUAAAAAAAEAAAAQAAUAAAAAAAEAAAARAAUAAAAAAAEAAAASAAUAAAAAAAEAAAATAAUAAAAAAAEAAAAUAAUAAAAAAAEAAAAVAAUAAAAAAAEAAAAWAAUAAAAAAAEAAAAXAAUAAAAAAAEAAAAYAAUAAAAAAAIAAAABAAYAAAAHAAAAAAABAAcAAAAHAAAAAAABAAgAAAAHAAAAAAABAAkAAAAHAAAAAAABAAoAAAAHAAAAAAABAAsAAAAHAAAAAAABAAwAAAAHAAAAAAABAA0AAAAHAAAAAAAYAAYAAAAHAAAAAAAYAAcAAAAHAAAAAAAYAAgAAAAHAAAAAAAYAAkAAAAHAAAAAAAYAAoAAAAHAAAAAAAYAAsAAAAHAAAAAAAYAAwAAAAHAAAAAAAYAA0AAAAHAAAAAAABAA4AAAAHAAAAAAACAA4AAAAHAAAAAAADAA4AAAAHAAAAAAAEAA4AAAAHAAAAAAAFAA4AAAAHAAAAAAAGAA4AAAAHAAAAAAAHAA4AAAAHAAAAAAAIAA4AAAAHAAAAAAAJAA4AAAAHAAAAAAAKAA4AAAAHAAAAAAALAA4AAAAHAAAAAAAPAA4AAAAHAAAAAAAQAA4AAAAHAAAAAAARAA4AAAAHAAAAAAASAA4AAAAHAAAAAAATAA4AAAAHAAAAAAAUAA4AAAAHAAAAAAAVAA4AAAAHAAAAAAAWAA4AAAAHAAAAAAAXAA4AAAAHAAAAAAAYAA4AAAAHAAAAAAA=")
+tile_set = ExtResource("1_x13vx")
+collision_enabled = false
+
+[node name="RoomFixtures" type="TileMapLayer" parent="Environment" unique_id=106912889]
+tile_map_data = PackedByteArray("AAAHAAQAAAAIAAEAAAANAAQAAAAIAAEAAAAVAAQAAAAIAAEAAAATAAUAAAALAAEAAAAUAAUAAAAKAAEAAAAVAAUAAAALAAEAAAATAAYAAAALAAEAAAAUAAYAAAALAAEAAAAVAAYAAAALAAEAAAADAAsAAAALAAEAAAAEAAsAAAAKAAEAAAAFAAsAAAALAAEAAAAUAAsAAAALAAEAAAAVAAsAAAAKAAEAAAAWAAsAAAALAAEAAAAEAAwAAAAJAAEAAAAVAAwAAAAJAAEAAAA=")
+tile_set = ExtResource("1_x13vx")
+collision_enabled = false
+
+[node name="DinnerBoard" type="Polygon2D" parent="Environment" unique_id=1467689560]
+position = Vector2(346, 70)
+color = Color(0.3372549, 0.23921569, 0.20784314, 1)
+polygon = PackedVector2Array(0, 0, 144, 0, 144, 23, 0, 23)
+
+[node name="SignText" type="Label" parent="Environment/DinnerBoard" unique_id=857133257]
+offset_top = 1.0
+offset_right = 144.0
+offset_bottom = 25.0
+theme_override_fonts/font = ExtResource("2_8bbud")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.9764706, 0.83137256, 0.627451, 1)
+theme_override_colors/font_outline_color = Color(0.16862746, 0.15686275, 0.15294118, 1)
+theme_override_constants/outline_size = 3
+text = "家常火锅"
+horizontal_alignment = 1
+
+[node name="Door" type="Polygon2D" parent="Environment" unique_id=1408453925]
+position = Vector2(395, 424)
+color = Color(0.3372549, 0.23921569, 0.20784314, 1)
+polygon = PackedVector2Array(0, 0, 78, 0, 78, 23, 0, 23)
+
+[node name="SignText" type="Label" parent="Environment/Door" unique_id=10528417]
+offset_top = 1.0
+offset_right = 78.0
+offset_bottom = 25.0
+theme_override_fonts/font = ExtResource("2_8bbud")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.9764706, 0.83137256, 0.627451, 1)
+theme_override_colors/font_outline_color = Color(0.16862746, 0.15686275, 0.15294118, 1)
+theme_override_constants/outline_size = 3
+text = "门口"
+horizontal_alignment = 1
+
+[node name="TableOne" type="Node2D" parent="Environment" unique_id=1012639201]
+position = Vector2(290, 252)
+
+[node name="Rim" type="Polygon2D" parent="Environment/TableOne" unique_id=1832870914]
+color = Color(0.28627452, 0.22745098, 0.20392157, 1)
+polygon = PackedVector2Array(-43, 8, 43, 8, 48, 13, 48, 26, 43, 31, -43, 31, -48, 26, -48, 13)
+
+[node name="Rim2" type="Polygon2D" parent="Environment/TableOne" unique_id=1490002225]
+color = Color(0.6745098, 0.4745098, 0.3764706, 1)
+polygon = PackedVector2Array(-44, -27, 44, -27, 49, -22, 49, 12, 44, 17, -44, 17, -49, 12, -49, -22)
+
+[node name="Rim3" type="Polygon2D" parent="Environment/TableOne" unique_id=602824509]
+color = Color(0.44705883, 0.31764707, 0.27058825, 1)
+polygon = PackedVector2Array(-40, -23, 40, -23, 45, -18, 45, 9, 40, 14, -40, 14, -45, 9, -45, -18)
+
+[node name="StoolShadow" type="Polygon2D" parent="Environment/TableOne" unique_id=288808393]
+color = Color(0.2509804, 0.21176471, 0.20784314, 1)
+polygon = PackedVector2Array(-14, 31, -15.74167, 35, -20.5, 37.928204, -27, 39, -33.5, 37.928204, -38.25833, 35, -40, 31, -38.25833, 27, -33.5, 24.071796, -27, 23, -20.5, 24.071796, -15.74167, 27)
+
+[node name="StoolSeat" type="Polygon2D" parent="Environment/TableOne" unique_id=259031585]
+color = Color(0.6, 0.4117647, 0.32156864, 1)
+polygon = PackedVector2Array(-15, 26, -16.607697, 29.5, -21, 32.06218, -27, 33, -33, 32.06218, -37.392303, 29.5, -39, 26, -37.392303, 22.5, -33, 19.937822, -27, 19, -21, 19.937822, -16.607697, 22.5)
+
+[node name="PlateRim" type="Polygon2D" parent="Environment/TableOne" unique_id=1037515977]
+color = Color(0.7764706, 0.654902, 0.5137255, 1)
+polygon = PackedVector2Array(-23, -9, -23.937822, -6.5, -26.5, -4.669873, -30, -4, -33.5, -4.669873, -36.06218, -6.5, -37, -9, -36.06218, -11.5, -33.5, -13.330127, -30, -14, -26.5, -13.330127, -23.937822, -11.5)
+
+[node name="PlateBasin" type="Polygon2D" parent="Environment/TableOne" unique_id=464920286]
+color = Color(0.87058824, 0.81960785, 0.68235296, 1)
+polygon = PackedVector2Array(-25, -10, -25.669872, -8.5, -27.5, -7.401924, -30, -7, -32.5, -7.401924, -34.330128, -8.5, -35, -10, -34.330128, -11.5, -32.5, -12.598076, -30, -13, -27.5, -12.598076, -25.669872, -11.5)
+
+[node name="SauceDish" type="Polygon2D" parent="Environment/TableOne" unique_id=561021942]
+color = Color(0.7294118, 0.5686275, 0.37254903, 1)
+polygon = PackedVector2Array(-24, 3, -24.535898, 4.5, -26, 5.598076, -28, 6, -30, 5.598076, -31.464102, 4.5, -32, 3, -31.464102, 1.5, -30, 0.4019239, -28, 0, -26, 0.4019239, -24.535898, 1.5)
+
+[node name="StoolShadow2" type="Polygon2D" parent="Environment/TableOne" unique_id=1919814226]
+color = Color(0.2509804, 0.21176471, 0.20784314, 1)
+polygon = PackedVector2Array(40, 31, 38.25833, 35, 33.5, 37.928204, 27, 39, 20.5, 37.928204, 15.74167, 35, 14, 31, 15.74167, 27, 20.5, 24.071796, 27, 23, 33.5, 24.071796, 38.25833, 27)
+
+[node name="StoolSeat2" type="Polygon2D" parent="Environment/TableOne" unique_id=1160473137]
+color = Color(0.6, 0.4117647, 0.32156864, 1)
+polygon = PackedVector2Array(39, 26, 37.392303, 29.5, 33, 32.06218, 27, 33, 21, 32.06218, 16.607697, 29.5, 15, 26, 16.607697, 22.5, 21, 19.937822, 27, 19, 33, 19.937822, 37.392303, 22.5)
+
+[node name="PlateRim2" type="Polygon2D" parent="Environment/TableOne" unique_id=987541027]
+color = Color(0.7764706, 0.654902, 0.5137255, 1)
+polygon = PackedVector2Array(37, -9, 36.06218, -6.5, 33.5, -4.669873, 30, -4, 26.5, -4.669873, 23.937822, -6.5, 23, -9, 23.937822, -11.5, 26.5, -13.330127, 30, -14, 33.5, -13.330127, 36.06218, -11.5)
+
+[node name="PlateBasin2" type="Polygon2D" parent="Environment/TableOne" unique_id=1380660334]
+color = Color(0.87058824, 0.81960785, 0.68235296, 1)
+polygon = PackedVector2Array(35, -10, 34.330128, -8.5, 32.5, -7.401924, 30, -7, 27.5, -7.401924, 25.669872, -8.5, 25, -10, 25.669872, -11.5, 27.5, -12.598076, 30, -13, 32.5, -12.598076, 34.330128, -11.5)
+
+[node name="SauceDish2" type="Polygon2D" parent="Environment/TableOne" unique_id=990665951]
+color = Color(0.7294118, 0.5686275, 0.37254903, 1)
+polygon = PackedVector2Array(32, 3, 31.464102, 4.5, 30, 5.598076, 28, 6, 26, 5.598076, 24.535898, 4.5, 24, 3, 24.535898, 1.5, 26, 0.4019239, 28, 0, 30, 0.4019239, 31.464102, 1.5)
+
+[node name="TableTwo" type="Node2D" parent="Environment" unique_id=1132370226]
+position = Vector2(548, 268)
+
+[node name="Rim" type="Polygon2D" parent="Environment/TableTwo" unique_id=1350439057]
+color = Color(0.28627452, 0.22745098, 0.20392157, 1)
+polygon = PackedVector2Array(-43, 8, 43, 8, 48, 13, 48, 26, 43, 31, -43, 31, -48, 26, -48, 13)
+
+[node name="Rim2" type="Polygon2D" parent="Environment/TableTwo" unique_id=1583409412]
+color = Color(0.6745098, 0.4745098, 0.3764706, 1)
+polygon = PackedVector2Array(-44, -27, 44, -27, 49, -22, 49, 12, 44, 17, -44, 17, -49, 12, -49, -22)
+
+[node name="Rim3" type="Polygon2D" parent="Environment/TableTwo" unique_id=29689834]
+color = Color(0.44705883, 0.31764707, 0.27058825, 1)
+polygon = PackedVector2Array(-40, -23, 40, -23, 45, -18, 45, 9, 40, 14, -40, 14, -45, 9, -45, -18)
+
+[node name="StoolShadow" type="Polygon2D" parent="Environment/TableTwo" unique_id=1139612280]
+color = Color(0.2509804, 0.21176471, 0.20784314, 1)
+polygon = PackedVector2Array(-14, 31, -15.74167, 35, -20.5, 37.928204, -27, 39, -33.5, 37.928204, -38.25833, 35, -40, 31, -38.25833, 27, -33.5, 24.071796, -27, 23, -20.5, 24.071796, -15.74167, 27)
+
+[node name="StoolSeat" type="Polygon2D" parent="Environment/TableTwo" unique_id=804062525]
+color = Color(0.6, 0.4117647, 0.32156864, 1)
+polygon = PackedVector2Array(-15, 26, -16.607697, 29.5, -21, 32.06218, -27, 33, -33, 32.06218, -37.392303, 29.5, -39, 26, -37.392303, 22.5, -33, 19.937822, -27, 19, -21, 19.937822, -16.607697, 22.5)
+
+[node name="PlateRim" type="Polygon2D" parent="Environment/TableTwo" unique_id=783278665]
+color = Color(0.7764706, 0.654902, 0.5137255, 1)
+polygon = PackedVector2Array(-23, -9, -23.937822, -6.5, -26.5, -4.669873, -30, -4, -33.5, -4.669873, -36.06218, -6.5, -37, -9, -36.06218, -11.5, -33.5, -13.330127, -30, -14, -26.5, -13.330127, -23.937822, -11.5)
+
+[node name="PlateBasin" type="Polygon2D" parent="Environment/TableTwo" unique_id=1872315405]
+color = Color(0.87058824, 0.81960785, 0.68235296, 1)
+polygon = PackedVector2Array(-25, -10, -25.669872, -8.5, -27.5, -7.401924, -30, -7, -32.5, -7.401924, -34.330128, -8.5, -35, -10, -34.330128, -11.5, -32.5, -12.598076, -30, -13, -27.5, -12.598076, -25.669872, -11.5)
+
+[node name="SauceDish" type="Polygon2D" parent="Environment/TableTwo" unique_id=950001089]
+color = Color(0.7294118, 0.5686275, 0.37254903, 1)
+polygon = PackedVector2Array(-24, 3, -24.535898, 4.5, -26, 5.598076, -28, 6, -30, 5.598076, -31.464102, 4.5, -32, 3, -31.464102, 1.5, -30, 0.4019239, -28, 0, -26, 0.4019239, -24.535898, 1.5)
+
+[node name="StoolShadow2" type="Polygon2D" parent="Environment/TableTwo" unique_id=720871757]
+color = Color(0.2509804, 0.21176471, 0.20784314, 1)
+polygon = PackedVector2Array(40, 31, 38.25833, 35, 33.5, 37.928204, 27, 39, 20.5, 37.928204, 15.74167, 35, 14, 31, 15.74167, 27, 20.5, 24.071796, 27, 23, 33.5, 24.071796, 38.25833, 27)
+
+[node name="StoolSeat2" type="Polygon2D" parent="Environment/TableTwo" unique_id=877963653]
+color = Color(0.6, 0.4117647, 0.32156864, 1)
+polygon = PackedVector2Array(39, 26, 37.392303, 29.5, 33, 32.06218, 27, 33, 21, 32.06218, 16.607697, 29.5, 15, 26, 16.607697, 22.5, 21, 19.937822, 27, 19, 33, 19.937822, 37.392303, 22.5)
+
+[node name="PlateRim2" type="Polygon2D" parent="Environment/TableTwo" unique_id=686275642]
+color = Color(0.7764706, 0.654902, 0.5137255, 1)
+polygon = PackedVector2Array(37, -9, 36.06218, -6.5, 33.5, -4.669873, 30, -4, 26.5, -4.669873, 23.937822, -6.5, 23, -9, 23.937822, -11.5, 26.5, -13.330127, 30, -14, 33.5, -13.330127, 36.06218, -11.5)
+
+[node name="PlateBasin2" type="Polygon2D" parent="Environment/TableTwo" unique_id=650581586]
+color = Color(0.87058824, 0.81960785, 0.68235296, 1)
+polygon = PackedVector2Array(35, -10, 34.330128, -8.5, 32.5, -7.401924, 30, -7, 27.5, -7.401924, 25.669872, -8.5, 25, -10, 25.669872, -11.5, 27.5, -12.598076, 30, -13, 32.5, -12.598076, 34.330128, -11.5)
+
+[node name="SauceDish2" type="Polygon2D" parent="Environment/TableTwo" unique_id=2121419215]
+color = Color(0.7294118, 0.5686275, 0.37254903, 1)
+polygon = PackedVector2Array(32, 3, 31.464102, 4.5, 30, 5.598076, 28, 6, 26, 5.598076, 24.535898, 4.5, 24, 3, 24.535898, 1.5, 26, 0.4019239, 28, 0, 30, 0.4019239, 31.464102, 1.5)
+
+[node name="HotpotRender" type="SubViewportContainer" parent="Environment" unique_id=1997124558]
+offset_left = 250.0
+offset_top = 217.0
+offset_right = 590.0
+offset_bottom = 300.0
+mouse_filter = 2
+stretch = true
+
+[node name="SharedEditablePotWorld" type="SubViewport" parent="Environment/HotpotRender" unique_id=1767474768]
+own_world_3d = true
+transparent_bg = true
+gui_disable_input = true
+size = Vector2i(340, 83)
+
+[node name="PotModels" type="Node3D" parent="Environment/HotpotRender/SharedEditablePotWorld" unique_id=2018967410]
+
+[node name="FirstRedBrothPot" type="Node3D" parent="Environment/HotpotRender/SharedEditablePotWorld/PotModels" unique_id=251621082]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.77, 0, -0.4)
+
+[node name="DarkPan" type="MeshInstance3D" parent="Environment/HotpotRender/SharedEditablePotWorld/PotModels/FirstRedBrothPot" unique_id=1237044719]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, 0)
+material_override = SubResource("StandardMaterial3D_i2gvt")
+mesh = SubResource("CylinderMesh_c5cg5")
+
+[node name="BronzeRim" type="MeshInstance3D" parent="Environment/HotpotRender/SharedEditablePotWorld/PotModels/FirstRedBrothPot" unique_id=1055970204]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.195, 0)
+material_override = SubResource("StandardMaterial3D_bx470")
+mesh = SubResource("CylinderMesh_45cqo")
+
+[node name="RedBroth" type="MeshInstance3D" parent="Environment/HotpotRender/SharedEditablePotWorld/PotModels/FirstRedBrothPot" unique_id=639426257]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.224, 0)
+material_override = SubResource("StandardMaterial3D_cixva")
+mesh = SubResource("CylinderMesh_ob6k7")
+
+[node name="NineGridDivider" type="MeshInstance3D" parent="Environment/HotpotRender/SharedEditablePotWorld/PotModels/FirstRedBrothPot" unique_id=1274915520]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.257, 0.267, 0)
+material_override = SubResource("StandardMaterial3D_2g212")
+mesh = SubResource("BoxMesh_on8hs")
+
+[node name="Handle" type="MeshInstance3D" parent="Environment/HotpotRender/SharedEditablePotWorld/PotModels/FirstRedBrothPot" unique_id=1500181146]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0.1, 0)
+material_override = SubResource("StandardMaterial3D_7ib8j")
+mesh = SubResource("BoxMesh_peam3")
+
+[node name="NineGridDivider2" type="MeshInstance3D" parent="Environment/HotpotRender/SharedEditablePotWorld/PotModels/FirstRedBrothPot" unique_id=423506019]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.257, 0.267, 0)
+material_override = SubResource("StandardMaterial3D_lj6ha")
+mesh = SubResource("BoxMesh_7scyq")
+
+[node name="Handle2" type="MeshInstance3D" parent="Environment/HotpotRender/SharedEditablePotWorld/PotModels/FirstRedBrothPot" unique_id=290615913]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0.1, 0)
+material_override = SubResource("StandardMaterial3D_mai1n")
+mesh = SubResource("BoxMesh_s0c5n")
+
+[node name="NineGridDivider3" type="MeshInstance3D" parent="Environment/HotpotRender/SharedEditablePotWorld/PotModels/FirstRedBrothPot" unique_id=1872226732]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.267, -0.257)
+material_override = SubResource("StandardMaterial3D_bk04n")
+mesh = SubResource("BoxMesh_hbixp")
+
+[node name="NineGridDivider4" type="MeshInstance3D" parent="Environment/HotpotRender/SharedEditablePotWorld/PotModels/FirstRedBrothPot" unique_id=1534190551]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.267, 0.257)
+material_override = SubResource("StandardMaterial3D_c75n1")
+mesh = SubResource("BoxMesh_klcc5")
+
+[node name="TofuSkin" type="MeshInstance3D" parent="Environment/HotpotRender/SharedEditablePotWorld/PotModels/FirstRedBrothPot" unique_id=2116842354]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.254, 0.34)
+material_override = SubResource("StandardMaterial3D_t5tmc")
+mesh = SubResource("BoxMesh_1syp7")
+
+[node name="TofuSkin2" type="MeshInstance3D" parent="Environment/HotpotRender/SharedEditablePotWorld/PotModels/FirstRedBrothPot" unique_id=1824361269]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32, 0.254, 0.3875)
+material_override = SubResource("StandardMaterial3D_4ltn1")
+mesh = SubResource("BoxMesh_xftne")
+
+[node name="TofuSkin3" type="MeshInstance3D" parent="Environment/HotpotRender/SharedEditablePotWorld/PotModels/FirstRedBrothPot" unique_id=311130964]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.254, 0.435)
+material_override = SubResource("StandardMaterial3D_qumqq")
+mesh = SubResource("BoxMesh_ruqh4")
+
+[node name="TofuSkin4" type="MeshInstance3D" parent="Environment/HotpotRender/SharedEditablePotWorld/PotModels/FirstRedBrothPot" unique_id=530639012]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32, 0.254, 0.4825)
+material_override = SubResource("StandardMaterial3D_vfiht")
+mesh = SubResource("BoxMesh_d1cxl")
+
+[node name="TofuSkin5" type="MeshInstance3D" parent="Environment/HotpotRender/SharedEditablePotWorld/PotModels/FirstRedBrothPot" unique_id=1533410371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.254, 0.53)
+material_override = SubResource("StandardMaterial3D_t04fe")
+mesh = SubResource("BoxMesh_ytc5u")
+
+[node name="TofuSkin6" type="MeshInstance3D" parent="Environment/HotpotRender/SharedEditablePotWorld/PotModels/FirstRedBrothPot" unique_id=1185918421]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32, 0.254, 0.5775)
+material_override = SubResource("StandardMaterial3D_r3eyi")
+mesh = SubResource("BoxMesh_r8bfw")
+
+[node name="SecondRedBrothPot" type="Node3D" parent="Environment/HotpotRender/SharedEditablePotWorld/PotModels" unique_id=818480617]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.77, 0, 0.88)
+
+[node name="DarkPan" type="MeshInstance3D" parent="Environment/HotpotRender/SharedEditablePotWorld/PotModels/SecondRedBrothPot" unique_id=80114383]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, 0)
+material_override = SubResource("StandardMaterial3D_pytas")
+mesh = SubResource("CylinderMesh_lw5fp")
+
+[node name="BronzeRim" type="MeshInstance3D" parent="Environment/HotpotRender/SharedEditablePotWorld/PotModels/SecondRedBrothPot" unique_id=935268619]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.195, 0)
+material_override = SubResource("StandardMaterial3D_8tnv8")
+mesh = SubResource("CylinderMesh_714f5")
+
+[node name="RedBroth" type="MeshInstance3D" parent="Environment/HotpotRender/SharedEditablePotWorld/PotModels/SecondRedBrothPot" unique_id=42794220]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.224, 0)
+material_override = SubResource("StandardMaterial3D_jutlt")
+mesh = SubResource("CylinderMesh_l55bd")
+
+[node name="NineGridDivider" type="MeshInstance3D" parent="Environment/HotpotRender/SharedEditablePotWorld/PotModels/SecondRedBrothPot" unique_id=2074012698]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.257, 0.267, 0)
+material_override = SubResource("StandardMaterial3D_61fwb")
+mesh = SubResource("BoxMesh_n131v")
+
+[node name="Handle" type="MeshInstance3D" parent="Environment/HotpotRender/SharedEditablePotWorld/PotModels/SecondRedBrothPot" unique_id=300453247]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9, 0.1, 0)
+material_override = SubResource("StandardMaterial3D_3kuoh")
+mesh = SubResource("BoxMesh_mie3p")
+
+[node name="NineGridDivider2" type="MeshInstance3D" parent="Environment/HotpotRender/SharedEditablePotWorld/PotModels/SecondRedBrothPot" unique_id=1172359338]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.257, 0.267, 0)
+material_override = SubResource("StandardMaterial3D_ajxpe")
+mesh = SubResource("BoxMesh_duigp")
+
+[node name="Handle2" type="MeshInstance3D" parent="Environment/HotpotRender/SharedEditablePotWorld/PotModels/SecondRedBrothPot" unique_id=682128051]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9, 0.1, 0)
+material_override = SubResource("StandardMaterial3D_0s760")
+mesh = SubResource("BoxMesh_nuf7s")
+
+[node name="NineGridDivider3" type="MeshInstance3D" parent="Environment/HotpotRender/SharedEditablePotWorld/PotModels/SecondRedBrothPot" unique_id=756789013]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.267, -0.257)
+material_override = SubResource("StandardMaterial3D_4osqu")
+mesh = SubResource("BoxMesh_q71n0")
+
+[node name="NineGridDivider4" type="MeshInstance3D" parent="Environment/HotpotRender/SharedEditablePotWorld/PotModels/SecondRedBrothPot" unique_id=207983312]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.267, 0.257)
+material_override = SubResource("StandardMaterial3D_qg13k")
+mesh = SubResource("BoxMesh_edrfd")
+
+[node name="TofuSkin" type="MeshInstance3D" parent="Environment/HotpotRender/SharedEditablePotWorld/PotModels/SecondRedBrothPot" unique_id=846953444]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.254, 0.34)
+material_override = SubResource("StandardMaterial3D_2akyn")
+mesh = SubResource("BoxMesh_b6l11")
+
+[node name="TofuSkin2" type="MeshInstance3D" parent="Environment/HotpotRender/SharedEditablePotWorld/PotModels/SecondRedBrothPot" unique_id=774222576]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32, 0.254, 0.3875)
+material_override = SubResource("StandardMaterial3D_j05y3")
+mesh = SubResource("BoxMesh_kicw3")
+
+[node name="TofuSkin3" type="MeshInstance3D" parent="Environment/HotpotRender/SharedEditablePotWorld/PotModels/SecondRedBrothPot" unique_id=1414734891]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.254, 0.435)
+material_override = SubResource("StandardMaterial3D_npup7")
+mesh = SubResource("BoxMesh_pp1ly")
+
+[node name="TofuSkin4" type="MeshInstance3D" parent="Environment/HotpotRender/SharedEditablePotWorld/PotModels/SecondRedBrothPot" unique_id=256892820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32, 0.254, 0.4825)
+material_override = SubResource("StandardMaterial3D_6wryg")
+mesh = SubResource("BoxMesh_cjbss")
+
+[node name="TofuSkin5" type="MeshInstance3D" parent="Environment/HotpotRender/SharedEditablePotWorld/PotModels/SecondRedBrothPot" unique_id=1477097118]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.254, 0.53)
+material_override = SubResource("StandardMaterial3D_3xt20")
+mesh = SubResource("BoxMesh_ibkeu")
+
+[node name="TofuSkin6" type="MeshInstance3D" parent="Environment/HotpotRender/SharedEditablePotWorld/PotModels/SecondRedBrothPot" unique_id=1054038708]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32, 0.254, 0.5775)
+material_override = SubResource("StandardMaterial3D_fi48q")
+mesh = SubResource("BoxMesh_vr2y5")
+
+[node name="Camera" type="Camera3D" parent="Environment/HotpotRender/SharedEditablePotWorld/PotModels" unique_id=445749409]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 6, 6)
+projection = 1
+current = true
+size = 5.0
+
+[node name="Collisions" type="Node2D" parent="." unique_id=208459736]
+
+[node name="TableOne" type="StaticBody2D" parent="Collisions" unique_id=1984777572]
+position = Vector2(290, 260)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/TableOne" unique_id=1121873018]
+shape = SubResource("RectangleShape2D_0bec0")
+
+[node name="TableTwo" type="StaticBody2D" parent="Collisions" unique_id=1738783461]
+position = Vector2(548, 276)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/TableTwo" unique_id=2002669359]
+shape = SubResource("RectangleShape2D_i20xe")
+
+[node name="LeftWall" type="StaticBody2D" parent="Collisions" unique_id=1945532005]
+position = Vector2(32, 240)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/LeftWall" unique_id=1099162049]
+shape = SubResource("RectangleShape2D_4ut7l")
+
+[node name="RightWall" type="StaticBody2D" parent="Collisions" unique_id=1146735894]
+position = Vector2(800, 240)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/RightWall" unique_id=44767597]
+shape = SubResource("RectangleShape2D_dvx53")
+
+[node name="NorthWall" type="StaticBody2D" parent="Collisions" unique_id=2122474193]
+position = Vector2(416, 88.5)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/NorthWall" unique_id=199253393]
+shape = SubResource("RectangleShape2D_a28jf")
+
+[node name="Counter" type="StaticBody2D" parent="Collisions" unique_id=227297665]
+position = Vector2(656, 198)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Counter" unique_id=382162698]
+shape = SubResource("RectangleShape2D_ejr50")
+
+[node name="TeaSideboard" type="StaticBody2D" parent="Collisions" unique_id=1733352294]
+position = Vector2(144, 366.5)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/TeaSideboard" unique_id=968623014]
+shape = SubResource("RectangleShape2D_mpbh6")
+
+[node name="OilSideboard" type="StaticBody2D" parent="Collisions" unique_id=620668026]
+position = Vector2(688, 366.5)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/OilSideboard" unique_id=687508723]
+shape = SubResource("RectangleShape2D_f21xj")
+
+[node name="SouthWallWest" type="StaticBody2D" parent="Collisions" unique_id=1587672764]
+position = Vector2(226, 459.5)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/SouthWallWest" unique_id=303230460]
+shape = SubResource("RectangleShape2D_wftby")
+
+[node name="SouthWallEast" type="StaticBody2D" parent="Collisions" unique_id=101906005]
+position = Vector2(625, 459.5)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/SouthWallEast" unique_id=1629741458]
+shape = SubResource("RectangleShape2D_jgxlq")
+
+[node name="Walkable" type="Node2D" parent="." unique_id=881347771]
+
+[node name="DiningRoom" type="StaticBody2D" parent="Walkable" unique_id=346935490]
+position = Vector2(416, 317.5)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/DiningRoom" unique_id=171594243]
+shape = SubResource("RectangleShape2D_n2cuv")
+
+[node name="KitchenCounterGuestFace" type="StaticBody2D" parent="Walkable" unique_id=1144558382]
+position = Vector2(647, 227.5)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/KitchenCounterGuestFace" unique_id=941463855]
+shape = SubResource("RectangleShape2D_0713s")
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=885881986]
+
+[node name="Arrival" type="Marker2D" parent="SpawnPoints" unique_id=348305051]
+position = Vector2(428, 404)
+
+[node name="from_food_lane" type="Marker2D" parent="SpawnPoints" unique_id=480304438]
+position = Vector2(428, 404)
+
+[node name="NPCs" type="Node2D" parent="." unique_id=1248993790]
+
+[node name="Cook" type="Node2D" parent="NPCs" unique_id=1327531193]
+position = Vector2(650, 202)
+metadata/dialogue_id = "chongqing.food.cook_listen_order"
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Cook" unique_id=1003386097]
+position = Vector2(0, -27)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("3_5nut1")
+region_enabled = true
+region_rect = Rect2(0, 1152, 64, 96)
+
+[node name="Name" type="Label" parent="NPCs/Cook" unique_id=1718891829]
+offset_left = -64.0
+offset_top = -67.0
+offset_right = 64.0
+offset_bottom = -44.0
+theme_override_fonts/font = ExtResource("2_8bbud")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.9764706, 0.83137256, 0.627451, 1)
+theme_override_colors/font_outline_color = Color(0.16862746, 0.15686275, 0.15294118, 1)
+theme_override_constants/outline_size = 3
+text = "Auntie Zhou"
+horizontal_alignment = 1
+
+[node name="InteractionBubble" type="Node2D" parent="NPCs/Cook" unique_id=931007154 instance=ExtResource("4_0nydu")]
+z_index = 30
+position = Vector2(0, -84)
+script = ExtResource("5_d5mff")
+kind = "orange"
+dialogue_id = "chongqing.food.cook_listen_order"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("cq_hotpot_shop")
+metadata/manual_prompt = true
+
+[node name="GuestOne" type="Node2D" parent="NPCs" unique_id=2015732768]
+position = Vector2(350, 253)
+metadata/dialogue_id = "chongqing.food.serve_two_tables"
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/GuestOne" unique_id=249104988]
+position = Vector2(0, -27)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("3_5nut1")
+region_enabled = true
+region_rect = Rect2(64, 768, 64, 96)
+
+[node name="Name" type="Label" parent="NPCs/GuestOne" unique_id=1895154783]
+offset_left = -64.0
+offset_top = -67.0
+offset_right = 64.0
+offset_bottom = -44.0
+theme_override_fonts/font = ExtResource("2_8bbud")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.9764706, 0.83137256, 0.627451, 1)
+theme_override_colors/font_outline_color = Color(0.16862746, 0.15686275, 0.15294118, 1)
+theme_override_constants/outline_size = 3
+text = "Table One"
+horizontal_alignment = 1
+
+[node name="InteractionBubble" type="Node2D" parent="NPCs/GuestOne" unique_id=1836125333 instance=ExtResource("4_0nydu")]
+z_index = 30
+position = Vector2(0, -84)
+script = ExtResource("5_d5mff")
+kind = "blue"
+dialogue_id = "chongqing.food.serve_two_tables"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("cq_hotpot_shop")
+metadata/manual_prompt = true
+
+[node name="GuestTwo" type="Node2D" parent="NPCs" unique_id=1644540823]
+position = Vector2(492, 269)
+metadata/dialogue_id = "chongqing.food.serve_two_tables"
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/GuestTwo" unique_id=1215484167]
+position = Vector2(0, -27)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("3_5nut1")
+region_enabled = true
+region_rect = Rect2(192, 2400, 64, 96)
+
+[node name="Name" type="Label" parent="NPCs/GuestTwo" unique_id=1428975069]
+offset_left = -64.0
+offset_top = -67.0
+offset_right = 64.0
+offset_bottom = -44.0
+theme_override_fonts/font = ExtResource("2_8bbud")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.9764706, 0.83137256, 0.627451, 1)
+theme_override_colors/font_outline_color = Color(0.16862746, 0.15686275, 0.15294118, 1)
+theme_override_constants/outline_size = 3
+text = "Table Two"
+horizontal_alignment = 1
+
+[node name="InteractionBubble" type="Node2D" parent="NPCs/GuestTwo" unique_id=839601058 instance=ExtResource("4_0nydu")]
+z_index = 30
+position = Vector2(0, -84)
+script = ExtResource("5_d5mff")
+kind = "blue"
+dialogue_id = "chongqing.food.serve_two_tables"
+interaction_offset = Vector2(0, 84)
+room_keys = PackedStringArray("cq_hotpot_shop")
+metadata/manual_prompt = true
+
+[node name="Objectives" type="Node2D" parent="." unique_id=202719772]
+
+[node name="hotpot_shop" type="Marker2D" parent="Objectives" unique_id=137768459]
+position = Vector2(650, 242)
+
+[node name="EncounterAnchors" type="Node2D" parent="." unique_id=1479747838]
+
+[node name="cook_listen_order" type="Marker2D" parent="EncounterAnchors" unique_id=973036585]
+position = Vector2(650, 239)
+
+[node name="serve_two_tables" type="Marker2D" parent="EncounterAnchors" unique_id=397586556]
+position = Vector2(418, 300)
+
+[node name="table_one" type="Marker2D" parent="EncounterAnchors" unique_id=428052002]
+position = Vector2(380, 255)
+
+[node name="table_two" type="Marker2D" parent="EncounterAnchors" unique_id=505047441]
+position = Vector2(467, 269)
+
+[node name="Exits" type="Node2D" parent="." unique_id=1712502919]
+
+[node name="to_food_lane" type="Marker2D" parent="Exits" unique_id=1818029627]
+position = Vector2(428, 426)
+metadata/destination = "cq_food_lane"

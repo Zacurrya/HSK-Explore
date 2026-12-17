@@ -1,0 +1,334 @@
+extends Node2D
+## Draft-only state. Compiled campaign stages and save files remain untouched.
+const Book := preload("res://scripts/journey/word_book.gd")
+const Traveller := preload("res://scripts/characters/traveller.gd")
+const Rail := preload("res://scenes/chapter_09_chongqing/liziba_preview.tscn")
+const FoodVisit := preload("res://scripts/chapter_09_chongqing/food_visit.gd")
+const StreetWalk := preload("res://scripts/chapter_09_chongqing/street_walk.gd")
+const Cards := preload("res://scripts/ui/session_cards.gd")
+const History := preload("res://scripts/ui/card_history.gd")
+const Note := "res://assets/data/chapter_09_chongqing/preview_route.json"
+const Painting := "res://assets/art/cinematics/chongqing/hongyadong_dusk.png"
+const CLOSE := "res://scenes/ui/scene_preview_picker.tscn"
+const TAP_RADIUS := 34.0
+const USE_RADIUS := 42.0
+var book := Book.new()
+var history := History.new()
+var food := FoodVisit.new()
+var walking := false
+var art := {"room":"", "feet":Vector2.ZERO,"locations":null}
+var chat_primary: Button
+var nav := StreetWalk.new()
+var scopes: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(Note))
+var markers := {}
+var active := ""
+var pending := ""
+var mode := "rail"
+var frame_distance := 0.0
+var facing := 3
+var reveal_time := 0.0
+var saw_view := false
+var rail
+var traveller_sheet: Texture2D
+@export var force_touch := false
+var from_picker := false
+var saved_aspect: Window.ContentScaleAspect
+var main_window: Window
+
+@onready var locations = $Street/Map
+@onready var traveller: Node2D = $Street/Traveller
+@onready var player: Sprite2D = $Street/Traveller/Sprite
+@onready var stick = $HUD/Stick
+@onready var action: Button = $HUD/Action
+@onready var ui: Control = $HUD/Interface
+@onready var cards := Cards.new(self)
+@onready var touch := force_touch or OS.has_feature("mobile") or DisplayServer.is_touchscreen_available()
+
+func _ready() -> void:
+	main_window = get_window()
+	saved_aspect = main_window.content_scale_aspect
+	if not from_picker:$Overlay/Leave.text = "Leave preview"
+	get_window().content_scale_size = Vector2i(640,360)
+	get_window().content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
+	get_window().content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP
+	get_window().set_use_oversampling(false)
+	book.memory_only = true
+	traveller_sheet = Traveller.player_sheet(book.avatar,book.look)
+	player.texture = traveller_sheet
+	art.locations = locations
+	action.pressed.connect(interact)
+	$Overlay/Leave.pressed.connect(leave)
+	$Overlay/Skip.pressed.connect(finish_reveal)
+	start_rail()
+
+func _exit_tree() -> void:
+	if is_instance_valid(main_window):
+		main_window.content_scale_aspect = saved_aspect
+
+func leave() -> void:
+	get_tree().change_scene_to_file(CLOSE if from_picker else "res://scenes/ui/main_menu.tscn")
+
+func start_rail() -> void:
+	mode = "rail"
+	walking = false
+	art.room = ""
+	$Street.hide()
+	$HUD.hide()
+	if is_instance_valid(locations.current):
+		locations.remove_child(locations.current)
+		locations.current.queue_free()
+		locations.current = null
+	rail = Rail.instantiate()
+	rail.force_touch = touch
+	rail.route_exited.connect(_leave_rail)
+	add_child(rail)
+	rail.player.texture = traveller_sheet
+
+func _leave_rail(room: String) -> void:
+	facing = rail.face
+	rail.queue_free()
+	rail = null
+	enter(room,"from_liziba")
+
+func enter(room: String, spawn: String) -> void:
+	if is_instance_valid(locations.current):
+		locations.remove_child(locations.current)
+		locations.current.queue_free()
+	# Unreleased locations are mounted here rather than in the campaign registry.
+	var scene := load("res://scenes/chapter_09_chongqing/"+room+".tscn") as PackedScene
+	assert(scene!=null,room)
+	locations.current = scene.instantiate()
+	locations.current_key = room
+	locations.add_child(locations.current)
+	art.room = room
+	art.feet = locations.point("SpawnPoints/"+spawn,Vector2.INF)
+	assert(art.feet!=Vector2.INF,room+" lacks "+spawn)
+	nav.setup(locations)
+	assert(nav.clear(art.feet),room+" has obstructed spawn: "+spawn)
+	markers.clear()
+	for marker in locations.current.get_node("Exits").get_children():
+		assert(scopes[room].exits.has(marker.name),"Undocumented exit "+room+"/"+marker.name)
+		markers[String(marker.name)] = marker.position
+		_ping(marker,Color("#ffc373"))
+	for key in ["BalconyView","RevealPoint","confirm_levels"]:
+		var point: Marker2D = locations.current.get_node_or_null("EncounterAnchors/"+key)
+		if point!=null:
+			markers[key] = point.position
+			_ping(point,Color("#8ce7df"))
+	$Street.show()
+	$HUD.show()
+	frame_distance = 0
+	_hud()
+
+func _ping(marker: Marker2D, color: Color) -> void:
+	# Draw a marker on the authored interaction point without altering the fixture.
+	var chevron := Polygon2D.new()
+	chevron.position = Vector2(0,-15)
+	chevron.color = color
+	chevron.polygon = PackedVector2Array([Vector2(-8,-6),Vector2(0,-2),Vector2(8,-6),Vector2(8,-1),Vector2(0,4),Vector2(-8,-1)])
+	chevron.name = "PreviewChevron"
+	chevron.z_index = 4
+	marker.add_child(chevron)
+
+func _process(dt: float) -> void:
+	if mode=="reveal":
+		reveal_time += dt
+		if reveal_time>=6.0:finish_reveal()
+	elif walking and mode=="street":
+		var dir := Input.get_vector("ui_left","ui_right","ui_up","ui_down")
+		dir += Vector2(int(Input.is_key_pressed(KEY_D))-int(Input.is_key_pressed(KEY_A)),int(Input.is_key_pressed(KEY_S))-int(Input.is_key_pressed(KEY_W)))
+		dir += stick.direction
+		if dir.length()>.04:pending=""
+		var pos:Vector2 = art.feet
+		art.feet = nav.step(pos,dir,dt)
+		var moved:Vector2 = art.feet-pos
+		if not moved.is_zero_approx():
+			facing = (3 if moved.x>0 else 1) if absf(moved.x)>absf(moved.y) else (0 if moved.y>0 else 2)
+			frame_distance += moved.length()
+		else:
+			frame_distance=0
+		frame()
+		refresh()
+		if not pending.is_empty() and nav.path.is_empty():
+			var used := pending
+			pending = ""
+			if art.feet.distance_to(anchor(used))<radius(used):use(used)
+
+func frame() -> void:
+	for group in ["Exits","EncounterAnchors"]:
+		var authored: Node = locations.current.get_node_or_null(group)
+		if is_instance_valid(authored):
+			for target in authored.get_children():
+				var mark := target.get_node_or_null("PreviewChevron") as Polygon2D
+				if mark!=null:
+					mark.visible = art.feet.distance_to(target.position)>22.0
+	var p:Vector2 = art.feet
+	var dim:Vector2 = locations.authored_world_size()
+	$Street.position = -(p-Vector2(320,218)).clamp(Vector2.ZERO,(dim-Vector2(640,360)).max(Vector2.ZERO)).round()
+	traveller.position = p.round()
+	player.frame_coords = Vector2i(facing,int(frame_distance/12.0)%4)
+
+func radius(key: String) -> float:
+	return USE_RADIUS if markers.has(key) else 49.0
+
+func anchor(key: String) -> Vector2:
+	if markers.has(key):return markers[key]
+	if key=="walk_food_lane":
+		var guide: Node2D = locations.current.get_node_or_null("NPCs/Guide")
+		if is_instance_valid(guide):return guide.position
+	return locations.point(food.target_for(self,key),Vector2.INF)
+
+func verbs() -> Dictionary:
+	var out := {}
+	for key in scopes[art.room].exits:
+		out[key] = scopes[art.room].exits[key][1 if key=="to_liziba" else 2]
+	match art.room:
+		"cq_shibati_lower": out.confirm_levels = "Review uphill and downhill"
+		"cq_food_lane":
+			out.walk_food_lane = "Talk to Xiao He"
+			out.food_vendor = "Talk to the vendor"
+		"cq_hotpot_shop":
+			out.cook_listen_order = "Talk to Auntie Zhou"
+			out.serve_two_tables = "Listen to the order"
+		"cq_hongyadong_upper": out.BalconyView = "Look from the balcony"
+		"cq_hongyadong_river": out.RevealPoint = "Look back from the river"
+	return out
+
+func refresh() -> void:
+	active = food.update_prompts(self)
+	var closest:float = art.feet.distance_to(anchor(active)) if not active.is_empty() else INF
+	for key in markers:
+		var d:float = art.feet.distance_to(markers[key])
+		if d<USE_RADIUS and d<closest:
+			active = key
+			closest = d
+	action.visible = not active.is_empty()
+	if action.visible:action.text = ("" if touch else "E   ")+verbs()[active]
+
+func tap(at: Vector2) -> void:
+	var position_on_map: Vector2 = at-$Street.position
+	var best := TAP_RADIUS
+	pending = ""
+	for key in verbs():
+		var foot := anchor(key)
+		var top := 24.0 if markers.has(key) else 64.0
+		var d := position_on_map.distance_to(Vector2(foot.x,clampf(position_on_map.y,foot.y-top,foot.y)))
+		if d<best:
+			pending = key
+			best = d
+	if not nav.target(art.feet,anchor(pending) if not pending.is_empty() else position_on_map,not pending.is_empty()):
+		pending = ""
+
+func _unhandled_input(event: InputEvent) -> void:
+	if mode=="rail":
+		if event.is_action_pressed("ui_cancel") and is_instance_valid(rail) and rail.ride_time<0:
+			get_viewport().set_input_as_handled()
+			leave()
+		return
+	if event.is_action_pressed("ui_cancel"):
+		if mode=="reveal":finish_reveal()
+		elif mode=="dialogue":_hud()
+		elif mode=="street":leave()
+	elif event.is_action_pressed("ui_accept") or (event is InputEventKey and event.keycode==KEY_E and event.pressed and not event.echo):
+		if mode=="street":interact()
+		elif mode=="reveal":finish_reveal()
+		elif mode=="dialogue" and is_instance_valid(chat_primary):chat_primary.pressed.emit()
+	elif mode=="street" and ((event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT) or (event is InputEventScreenTouch and event.pressed)):
+		tap(event.position)
+	else:return
+	get_viewport().set_input_as_handled()
+
+func interact() -> void:
+	if mode=="street" and not active.is_empty():use(active)
+
+func use(key: String) -> void:
+	if scopes[art.room].exits.has(key):
+		var exit: Array = scopes[art.room].exits[key]
+		if exit[0]=="rail":
+			travel("LINE 2   /   BACK TO LIZIBA",start_rail)
+		elif exit.size()>3:
+			_note(verbs()[key],exit[3],travel.bind("YUZHONG   /   ON FOOT",enter.bind(exit[0],exit[1])))
+		else:
+			enter(exit[0],exit[1])
+	elif key=="BalconyView":
+		_note("THE UPPER STREET","Even from this height, the street is level with the entrance. Follow the stairs down to the other street at the river.",_hud)
+	elif key=="RevealPoint":
+		_clear()
+		mode = "reveal"
+		reveal_time = 0
+		$HUD.hide()
+		$Overlay/Reveal.texture = load(Painting) if ResourceLoader.exists(Painting) else null
+		$Overlay/Reveal.visible = $Overlay/Reveal.texture != null
+		$Overlay/Skip.show()
+		$Overlay/Leave.hide()
+	else:
+		food.interact(self,key,_hud)
+
+func travel(caption: String, done: Callable) -> void:
+	_clear()
+	mode = "travel"
+	$Overlay/Fade/Caption.text = caption
+	$Overlay/Fade.show()
+	$Overlay/Fade.modulate.a = 0
+	var tween := create_tween()
+	tween.tween_property($Overlay/Fade,"modulate:a",1.0,.20)
+	tween.tween_interval(.38)
+	tween.tween_callback(done)
+	tween.tween_property($Overlay/Fade,"modulate:a",0.0,.25)
+	tween.tween_callback($Overlay/Fade.hide)
+
+func finish_reveal() -> void:
+	if mode!="reveal":return
+	saw_view = true
+	$Overlay/Reveal.hide()
+	$Overlay/Skip.hide()
+	$Overlay/Leave.show()
+	$HUD.show()
+	var ending := "Traffic hums below the lit balconies. You can still retrace the route and help with supper."
+	if food.completed(self,"serve_two_tables"):
+		ending = "Auntie Zhou sends a photo: two empty plates, and Xiao He’s thumbs-up. Down at the river, the windows are all lit."
+	elif food.completed(self,"cook_listen_order"):
+		ending = "Auntie Zhou has the list, and dinner’s on. Her shop is still open if you want to help with the orders."
+	_note("HONGYADONG · AFTER DARK",ending,_hud)
+
+func _hud() -> void:
+	_drop_cards()
+	mode = "street"
+	walking = true
+	$HUD/Header/Name.text = scopes[art.room].title
+	var goal: String = scopes[art.room].goal
+	if art.room=="cq_hotpot_shop":
+		if food.completed(self,"serve_two_tables"):goal = "Supper is served. Head outside and look for the Jiefangbei sign."
+		elif food.completed(self,"cook_listen_order"):goal = "Listen to the order at each of the two tables."
+	elif art.room=="cq_food_lane" and food.completed(self,"cook_listen_order"):
+		goal = "Follow the Jiefangbei sign towards Hongyadong."
+	elif art.room=="cq_hongyadong_river" and saw_view:
+		goal = "Take in the view or return to the upper street."
+	$HUD/Header/Goal.text = goal
+	stick.visible = touch
+	frame()
+	refresh()
+
+func _drop_cards() -> void:
+	history.remember(ui)
+	chat_primary = null
+	for child in ui.get_children():
+		ui.remove_child(child)
+		child.queue_free()
+
+func _clear() -> void:
+	_drop_cards()
+	walking = false
+	mode = "dialogue"
+	pending = ""
+	nav.path.clear()
+	action.hide()
+	stick.hide()
+
+# Adapter for the shared session cards and the independent authored food package.
+func _note(title: String,text: String,done: Callable) -> void: cards._note(title,text,done)
+func _frame(title: String,text: String) -> void: cards._frame(title,text)
+func _panel(rect: Rect2) -> void: cards._panel(rect)
+func _label(text: String,rect: Rect2,size_px := 14,tint := Color.WHITE) -> void: cards._label(text,rect,size_px,tint)
+func _button(text: String,rect: Rect2,handler: Callable,focus := false) -> Button: return cards._button(text,rect,handler,focus)
+func _ruby(word: String,rect: Rect2,hanzi := 19,pinyin := 12,reading := "") -> void: cards._ruby(word,rect,hanzi,pinyin,reading)

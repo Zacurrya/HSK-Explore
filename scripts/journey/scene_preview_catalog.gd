@@ -58,6 +58,12 @@ const GROUPS := [
 		["Yellow Crane Tower viewpoint","chapter","yellow_crane_floor_05"],
 	]],
 ]
+const DRAFTS := [
+	["Chapter drafts", [
+		["Zhangjiajie · Mei’s photograph","draft","res://scenes/dev/zhangjiajie_trail.tscn"],
+		["Chongqing · From Liziba to Hongyadong","draft","res://scenes/dev/chongqing_route.tscn"],
+	]],
+]
 static var last_chapter := 0
 static var last_area := 0
 static var notice := ""

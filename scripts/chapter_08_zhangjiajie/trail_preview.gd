@@ -10,6 +10,7 @@ const TRAIL := "res://assets/data/chapter_08_zhangjiajie/trail.json"
 const PHOTO := "zjj.mei.photo"
 const CAR_TIME := 4.25
 var book := Book.new()
+var from_picker := false
 var motion := Motion.new()
 var scripts := Catalog.new()
 var content: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(TRAIL))
@@ -31,6 +32,7 @@ func _ready() -> void:
 	book.memory_only = true
 	traveller.get_node("Sprite").texture = Traveller.player_sheet(book.avatar,book.look)
 	action.pressed.connect(interact)
+	if from_picker:$HUD/Close.text = "Scene list"
 	$HUD/Close.pressed.connect(leave)
 	$HUD/Skip.pressed.connect(skip)
 	$HUD/Note/Continue.pressed.connect(advance)
@@ -38,7 +40,7 @@ func _ready() -> void:
 	visit("wulingyuan_south_gate",false)
 
 func leave() -> void:
-	get_tree().change_scene_to_file("res://scenes/ui/main_menu.tscn")
+	get_tree().change_scene_to_file("res://scenes/ui/scene_preview_picker.tscn" if from_picker else "res://scenes/ui/main_menu.tscn")
 
 func visit(key:String, returning:bool) -> void:
 	active = null

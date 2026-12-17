@@ -1,0 +1,113 @@
+[gd_scene format=4]
+
+[ext_resource type="PackedScene" path="res://scenes/chapter_09_chongqing/parts/liziba_lift_interiors.tscn" id="Stage"]
+[ext_resource type="TileSet" path="res://assets/tilesets/chongqing_liziba.tres" id="Floor"]
+[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="Font"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Crowd"]
+
+[node name="cq_liziba_lift" type="Node2D"]
+texture_filter = 1
+metadata/room_id = "cq_liziba_lift"
+metadata/title = "LIZIBA  •  LIFT"
+metadata/hint = "Use the lift to reach the concourse."
+metadata/bounds = Rect2(40, 224, 566, 43)
+
+[node name="Environment" type="Node2D" parent="."]
+
+[node name="FloorColour" type="ColorRect" parent="Environment"]
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.23,0.27,0.27,1)
+
+[node name="WalkableFloor" type="TileMapLayer" parent="Environment"]
+position = Vector2(0, 0)
+texture_filter = 1
+tile_map_data = PackedByteArray("AAAAAAYAAAACAAEAAAABAAYAAAAHAAEAAAACAAYAAAAEAAEAAAADAAYAAAABAAEAAAAEAAYAAAAGAAEAAAAFAAYAAAADAAEAAAAGAAYAAAAAAAEAAAAHAAYAAAAFAAEAAAAIAAYAAAACAAEAAAAJAAYAAAAHAAEAAAAKAAYAAAAEAAEAAAALAAYAAAABAAEAAAAMAAYAAAAGAAEAAAANAAYAAAADAAEAAAAOAAYAAAAAAAEAAAAPAAYAAAAFAAEAAAAQAAYAAAACAAEAAAARAAYAAAAHAAEAAAASAAYAAAAEAAEAAAATAAYAAAABAAEAAAAAAAcAAAAFAAEAAAABAAcAAAADAAEAAAACAAcAAAABAAEAAAADAAcAAAAHAAEAAAAEAAcAAAAFAAEAAAAFAAcAAAADAAEAAAAGAAcAAAABAAEAAAAHAAcAAAAHAAEAAAAIAAcAAAAFAAEAAAAJAAcAAAADAAEAAAAKAAcAAAABAAEAAAALAAcAAAAHAAEAAAAMAAcAAAAFAAEAAAANAAcAAAADAAEAAAAOAAcAAAABAAEAAAAPAAcAAAAHAAEAAAAQAAcAAAAFAAEAAAARAAcAAAADAAEAAAASAAcAAAABAAEAAAATAAcAAAAHAAEAAAAAAAgAAAAAAAEAAAABAAgAAAAHAAEAAAACAAgAAAAGAAEAAAADAAgAAAAFAAEAAAAEAAgAAAAEAAEAAAAFAAgAAAADAAEAAAAGAAgAAAACAAEAAAAHAAgAAAABAAEAAAAIAAgAAAAAAAEAAAAJAAgAAAAHAAEAAAAKAAgAAAAGAAEAAAALAAgAAAAFAAEAAAAMAAgAAAAEAAEAAAANAAgAAAADAAEAAAAOAAgAAAACAAEAAAAPAAgAAAABAAEAAAAQAAgAAAAAAAEAAAARAAgAAAAHAAEAAAASAAgAAAAGAAEAAAATAAgAAAAFAAEAAAAAAAkAAAADAAEAAAABAAkAAAADAAEAAAACAAkAAAADAAEAAAADAAkAAAADAAEAAAAEAAkAAAADAAEAAAAFAAkAAAADAAEAAAAGAAkAAAADAAEAAAAHAAkAAAADAAEAAAAIAAkAAAADAAEAAAAJAAkAAAADAAEAAAAKAAkAAAADAAEAAAALAAkAAAADAAEAAAAMAAkAAAADAAEAAAANAAkAAAADAAEAAAAOAAkAAAADAAEAAAAPAAkAAAADAAEAAAAQAAkAAAADAAEAAAARAAkAAAADAAEAAAASAAkAAAADAAEAAAATAAkAAAADAAEAAAAAAAoAAAAGAAEAAAABAAoAAAAHAAEAAAACAAoAAAAAAAEAAAADAAoAAAABAAEAAAAEAAoAAAACAAEAAAAFAAoAAAADAAEAAAAGAAoAAAAEAAEAAAAHAAoAAAAFAAEAAAAIAAoAAAAGAAEAAAAJAAoAAAAHAAEAAAAKAAoAAAAAAAEAAAALAAoAAAABAAEAAAAMAAoAAAACAAEAAAANAAoAAAADAAEAAAAOAAoAAAAEAAEAAAAPAAoAAAAFAAEAAAAQAAoAAAAGAAEAAAARAAoAAAAHAAEAAAASAAoAAAAAAAEAAAATAAoAAAABAAEAAAAAAAsAAAABAAEAAAABAAsAAAADAAEAAAACAAsAAAAFAAEAAAADAAsAAAAHAAEAAAAEAAsAAAABAAEAAAAFAAsAAAADAAEAAAAGAAsAAAAFAAEAAAAHAAsAAAAHAAEAAAAIAAsAAAABAAEAAAAJAAsAAAADAAEAAAAKAAsAAAAFAAEAAAALAAsAAAAHAAEAAAAMAAsAAAABAAEAAAANAAsAAAADAAEAAAAOAAsAAAAFAAEAAAAPAAsAAAAHAAEAAAAQAAsAAAABAAEAAAARAAsAAAADAAEAAAASAAsAAAAFAAEAAAATAAsAAAAHAAEAAAA=")
+tile_set = ExtResource("Floor")
+collision_enabled = false
+
+[node name="NativeSet" parent="Environment" instance=ExtResource("Stage")]
+
+[node name="TactileRoute" type="TileMapLayer" parent="Environment"]
+position = Vector2(0, 253)
+texture_filter = 1
+tile_map_data = PackedByteArray("AAACAAAAAAAAAAMAAAADAAAAAAAAAAMAAAAEAAAAAAAAAAMAAAAFAAAAAAAAAAMAAAAGAAAAAAAAAAMAAAAHAAAAAAAAAAMAAAAIAAAAAAAAAAMAAAAJAAAAAAAAAAMAAAAKAAAAAAAAAAMAAAALAAAAAAAAAAMAAAAMAAAAAAAAAAMAAAANAAAAAAAAAAMAAAAOAAAAAAAAAAMAAAAPAAAAAAAAAAMAAAAQAAAAAAAAAAMAAAARAAAAAAAAAAMAAAASAAAAAAAAAAMAAAA=")
+tile_set = ExtResource("Floor")
+collision_enabled = false
+
+[node name="Signage" type="Node2D" parent="."]
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="Exits" type="Node2D" parent="."]
+
+[node name="Traversal" type="Node2D" parent="."]
+
+[node name="NPCs" type="Node2D" parent="."]
+
+[node name="StreetEntry" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(118, 243)
+
+[node name="Up" type="Marker2D" parent="Traversal"]
+position = Vector2(526, 171)
+
+[node name="Back" type="Marker2D" parent="Exits"]
+position = Vector2(59, 243)
+metadata/destination = "cq_liziba_viewpoint"
+
+[node name="Doors" type="Marker2D" parent="Exits"]
+position = Vector2(522, 241)
+metadata/destination = "cq_liziba_concourse"
+
+[node name="LiftLevelPlate" type="ColorRect" parent="Signage"]
+offset_left = 15.0
+offset_top = 34.0
+offset_right = 232.0
+offset_bottom = 63.0
+mouse_filter = 2
+color = Color(0.19,0.28,0.30, 1)
+
+[node name="LiftLevel" type="Label" parent="Signage"]
+offset_left = 15.0
+offset_top = 34.0
+offset_right = 232.0
+offset_bottom = 63.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.94,0.92,0.85,1)
+text = "李子坝 · LIFT TO CONCOURSE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LiftDirectionPlate" type="ColorRect" parent="Signage"]
+offset_left = 398.0
+offset_top = 54.0
+offset_right = 605.0
+offset_bottom = 83.0
+mouse_filter = 2
+color = Color(0.19,0.28,0.30, 1)
+
+[node name="LiftDirection" type="Label" parent="Signage"]
+offset_left = 398.0
+offset_top = 54.0
+offset_right = 605.0
+offset_bottom = 83.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.94,0.92,0.85,1)
+text = "↑  站厅 CONCOURSE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LiftVisitor" type="Node2D" parent="NPCs"]
+position = Vector2(312, 250)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/LiftVisitor"]
+position = Vector2(0,-27)
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Crowd")
+region_enabled = true
+region_rect = Rect2(128, 384, 64, 96)

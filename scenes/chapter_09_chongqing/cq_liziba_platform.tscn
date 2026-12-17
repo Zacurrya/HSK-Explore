@@ -1,0 +1,131 @@
+[gd_scene format=4]
+
+[ext_resource type="PackedScene" path="res://scenes/chapter_09_chongqing/parts/liziba_platform_shell.tscn" id="Stage"]
+[ext_resource type="TileSet" path="res://assets/tilesets/chongqing_liziba.tres" id="Floor"]
+[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="Font"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Crowd"]
+
+[node name="cq_liziba_platform" type="Node2D"]
+texture_filter = 1
+metadata/room_id = "cq_liziba_platform"
+metadata/title = "LIZIBA  •  LINE 2 PLATFORM"
+metadata/hint = "Board the train towards Jiaochangkou. Stay behind the tactile edge."
+metadata/bounds = Rect2(40, 234, 566, 43)
+
+[node name="Environment" type="Node2D" parent="."]
+
+[node name="FloorColour" type="ColorRect" parent="Environment"]
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.23,0.27,0.27,1)
+
+[node name="WalkableFloor" type="TileMapLayer" parent="Environment"]
+position = Vector2(0, 0)
+texture_filter = 1
+tile_map_data = PackedByteArray("AAAAAAYAAAACAAIAAAABAAYAAAAHAAIAAAACAAYAAAAEAAIAAAADAAYAAAABAAIAAAAEAAYAAAAGAAIAAAAFAAYAAAADAAIAAAAGAAYAAAAAAAIAAAAHAAYAAAAFAAIAAAAIAAYAAAACAAIAAAAJAAYAAAAHAAIAAAAKAAYAAAAEAAIAAAALAAYAAAABAAIAAAAMAAYAAAAGAAIAAAANAAYAAAADAAIAAAAOAAYAAAAAAAIAAAAPAAYAAAAFAAIAAAAQAAYAAAACAAIAAAARAAYAAAAHAAIAAAASAAYAAAAEAAIAAAATAAYAAAABAAIAAAAAAAcAAAAFAAIAAAABAAcAAAADAAIAAAACAAcAAAABAAIAAAADAAcAAAAHAAIAAAAEAAcAAAAFAAIAAAAFAAcAAAADAAIAAAAGAAcAAAABAAIAAAAHAAcAAAAHAAIAAAAIAAcAAAAFAAIAAAAJAAcAAAADAAIAAAAKAAcAAAABAAIAAAALAAcAAAAHAAIAAAAMAAcAAAAFAAIAAAANAAcAAAADAAIAAAAOAAcAAAABAAIAAAAPAAcAAAAHAAIAAAAQAAcAAAAFAAIAAAARAAcAAAADAAIAAAASAAcAAAABAAIAAAATAAcAAAAHAAIAAAAAAAgAAAAAAAIAAAABAAgAAAAHAAIAAAACAAgAAAAGAAIAAAADAAgAAAAFAAIAAAAEAAgAAAAEAAIAAAAFAAgAAAADAAIAAAAGAAgAAAACAAIAAAAHAAgAAAABAAIAAAAIAAgAAAAAAAIAAAAJAAgAAAAHAAIAAAAKAAgAAAAGAAIAAAALAAgAAAAFAAIAAAAMAAgAAAAEAAIAAAANAAgAAAADAAIAAAAOAAgAAAACAAIAAAAPAAgAAAABAAIAAAAQAAgAAAAAAAIAAAARAAgAAAAHAAIAAAASAAgAAAAGAAIAAAATAAgAAAAFAAIAAAAAAAkAAAADAAIAAAABAAkAAAADAAIAAAACAAkAAAADAAIAAAADAAkAAAADAAIAAAAEAAkAAAADAAIAAAAFAAkAAAADAAIAAAAGAAkAAAADAAIAAAAHAAkAAAADAAIAAAAIAAkAAAADAAIAAAAJAAkAAAADAAIAAAAKAAkAAAADAAIAAAALAAkAAAADAAIAAAAMAAkAAAADAAIAAAANAAkAAAADAAIAAAAOAAkAAAADAAIAAAAPAAkAAAADAAIAAAAQAAkAAAADAAIAAAARAAkAAAADAAIAAAASAAkAAAADAAIAAAATAAkAAAADAAIAAAAAAAoAAAAGAAIAAAABAAoAAAAHAAIAAAACAAoAAAAAAAIAAAADAAoAAAABAAIAAAAEAAoAAAACAAIAAAAFAAoAAAADAAIAAAAGAAoAAAAEAAIAAAAHAAoAAAAFAAIAAAAIAAoAAAAGAAIAAAAJAAoAAAAHAAIAAAAKAAoAAAAAAAIAAAALAAoAAAABAAIAAAAMAAoAAAACAAIAAAANAAoAAAADAAIAAAAOAAoAAAAEAAIAAAAPAAoAAAAFAAIAAAAQAAoAAAAGAAIAAAARAAoAAAAHAAIAAAASAAoAAAAAAAIAAAATAAoAAAABAAIAAAAAAAsAAAABAAIAAAABAAsAAAADAAIAAAACAAsAAAAFAAIAAAADAAsAAAAHAAIAAAAEAAsAAAABAAIAAAAFAAsAAAADAAIAAAAGAAsAAAAFAAIAAAAHAAsAAAAHAAIAAAAIAAsAAAABAAIAAAAJAAsAAAADAAIAAAAKAAsAAAAFAAIAAAALAAsAAAAHAAIAAAAMAAsAAAABAAIAAAANAAsAAAADAAIAAAAOAAsAAAAFAAIAAAAPAAsAAAAHAAIAAAAQAAsAAAABAAIAAAARAAsAAAADAAIAAAASAAsAAAAFAAIAAAATAAsAAAAHAAIAAAA=")
+tile_set = ExtResource("Floor")
+collision_enabled = false
+
+[node name="NativeSet" parent="Environment" instance=ExtResource("Stage")]
+
+[node name="TactileRoute" type="TileMapLayer" parent="Environment"]
+position = Vector2(0, 226)
+texture_filter = 1
+tile_map_data = PackedByteArray("AAACAAAAAAAAAAMAAAADAAAAAAAAAAMAAAAEAAAAAAAAAAMAAAAFAAAAAAAAAAMAAAAGAAAAAAAAAAMAAAAHAAAAAAAAAAMAAAAIAAAAAAAAAAMAAAAJAAAAAAAAAAMAAAAKAAAAAAAAAAMAAAALAAAAAAAAAAMAAAAMAAAAAAAAAAMAAAANAAAAAAAAAAMAAAAOAAAAAAAAAAMAAAAPAAAAAAAAAAMAAAAQAAAAAAAAAAMAAAARAAAAAAAAAAMAAAASAAAAAAAAAAMAAAA=")
+tile_set = ExtResource("Floor")
+collision_enabled = false
+
+[node name="Signage" type="Node2D" parent="."]
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="Exits" type="Node2D" parent="."]
+
+[node name="Traversal" type="Node2D" parent="."]
+
+[node name="NPCs" type="Node2D" parent="."]
+
+[node name="StreetEntry" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(98, 245)
+
+[node name="Concourse" type="Marker2D" parent="Exits"]
+position = Vector2(54, 241)
+metadata/destination = "cq_liziba_concourse"
+
+[node name="Train" type="Marker2D" parent="Exits"]
+position = Vector2(541, 238)
+metadata/destination = "ride"
+
+[node name="PlatformPlate" type="ColorRect" parent="Signage"]
+offset_left = 15.0
+offset_top = 36.0
+offset_right = 234.0
+offset_bottom = 65.0
+mouse_filter = 2
+color = Color(0.23,0.38,0.32, 1)
+
+[node name="Platform" type="Label" parent="Signage"]
+offset_left = 15.0
+offset_top = 36.0
+offset_right = 234.0
+offset_bottom = 65.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.94,0.92,0.85,1)
+text = "2  ·  李子坝 LIZIBA PLATFORM"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="JiaochangkouDirectionPlate" type="ColorRect" parent="Signage"]
+offset_left = 326.0
+offset_top = 36.0
+offset_right = 624.0
+offset_bottom = 65.0
+mouse_filter = 2
+color = Color(0.23,0.38,0.32, 1)
+
+[node name="JiaochangkouDirection" type="Label" parent="Signage"]
+offset_left = 326.0
+offset_top = 36.0
+offset_right = 624.0
+offset_bottom = 65.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.94,0.92,0.85,1)
+text = "较场口方向 · TOWARD JIAOCHANGKOU"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BoardPlate" type="ColorRect" parent="Signage"]
+offset_left = 500.0
+offset_top = 83.0
+offset_right = 621.0
+offset_bottom = 112.0
+mouse_filter = 2
+color = Color(0.23,0.38,0.32, 1)
+
+[node name="Board" type="Label" parent="Signage"]
+offset_left = 500.0
+offset_top = 83.0
+offset_right = 621.0
+offset_bottom = 112.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.94,0.92,0.85,1)
+text = "上车 · BOARD"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WaitingPassenger" type="Node2D" parent="NPCs"]
+position = Vector2(384, 254)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/WaitingPassenger"]
+position = Vector2(0,-27)
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Crowd")
+region_enabled = true
+region_rect = Rect2(128, 192, 64, 96)

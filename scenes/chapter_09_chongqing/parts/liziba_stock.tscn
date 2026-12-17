@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/art/vehicles/chongqing/liziba_qkz2_cab.glb" id="Cab"]
+[ext_resource type="PackedScene" path="res://assets/art/vehicles/chongqing/liziba_qkz2_coach.glb" id="Coach"]
+
+[node name="LizibaFourCarMonorail" type="Node3D"]
+metadata/beam_width_m = 0.85
+metadata/rail_to_floor_m = 1.13
+
+[node name="TailCab" parent="." instance=ExtResource("Cab")]
+position = Vector3(0, 0, 0)
+scale = Vector3(0.395, 1, 1)
+
+[node name="Coach2" parent="." instance=ExtResource("Coach")]
+position = Vector3(5.846, 0, 0)
+scale = Vector3(0.395, 1, 1)
+
+[node name="Coach3" parent="." instance=ExtResource("Coach")]
+position = Vector3(11.692, 0, 0)
+scale = Vector3(0.395, 1, 1)
+
+[node name="DrivingCab" parent="." instance=ExtResource("Cab")]
+position = Vector3(23.384, 0, 0)
+scale = Vector3(0.395, 1, 1)
+rotation_degrees = Vector3(0, 180, 0)
