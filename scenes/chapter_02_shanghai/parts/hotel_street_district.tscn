@@ -1,51 +1,49 @@
-[gd_scene format=3]
+[gd_scene format=4 uid="uid://ddclao0tjq2hg"]
 
-[ext_resource type="Script" path="res://scripts/chapter_02_shanghai/hotel_street_stage.gd" id="Stage"]
-[ext_resource type="Font" path="res://assets/art/ui/fonts/noto_sc.otf" id="Font"]
-[ext_resource type="TileSet" path="res://assets/tilesets/hotel_street.tres" id="Paving"]
-[ext_resource type="Texture2D" path="res://assets/art/tilesets/hotel_street_details.png" id="WetMarks"]
-[ext_resource type="Texture2D" path="res://assets/art/props/hotel_street_fronts.png" id="Shops"]
-[ext_resource type="Texture2D" path="res://assets/art/props/street_trees.png" id="PaintedFoliage"]
-[ext_resource type="Texture2D" path="res://assets/art/props/hotel_street_lamps.png" id="Lamps"]
-[ext_resource type="Texture2D" path="res://assets/art/props/bund_city/red_cab.png" id="Cab"]
-[ext_resource type="Texture2D" path="res://assets/art/props/bund_city/pearl_car.png" id="Sedan"]
-
-[sub_resource type="World2D" id="TreeViewCanvas"]
-resource_local_to_scene = true
+[ext_resource type="Texture2D" uid="uid://p064xso3o6cf" path="res://assets/art/props/bund_city/red_cab.png" id="Cab"]
+[ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="Font"]
+[ext_resource type="Texture2D" uid="uid://cc8stniub8xlv" path="res://assets/art/props/hotel_street_lamps.png" id="Lamps"]
+[ext_resource type="Texture2D" uid="uid://dpnrgdkyo7m6q" path="res://assets/art/props/street_trees.png" id="PaintedFoliage"]
+[ext_resource type="TileSet" uid="uid://c188l6m6xiyks" path="res://assets/tilesets/hotel_street.tres" id="Paving"]
+[ext_resource type="Texture2D" uid="uid://du5hko1jd31sj" path="res://assets/art/props/bund_city/pearl_car.png" id="Sedan"]
+[ext_resource type="Texture2D" uid="uid://yjptlqirlv0y" path="res://assets/art/props/hotel_street_fronts.png" id="Shops"]
+[ext_resource type="Script" uid="uid://d3w8l3dhtodn8" path="res://scripts/chapter_02_shanghai/hotel_street_stage.gd" id="Stage"]
+[ext_resource type="Texture2D" uid="uid://cawavqugprb3m" path="res://assets/art/tilesets/hotel_street_details.png" id="WetMarks"]
 
 [sub_resource type="RectangleShape2D" id="TrunkFoot"]
 size = Vector2(22, 18)
 
-[node name="StreetDistrict" type="Node2D"]
+[node name="StreetDistrict" type="Node2D" unique_id=1145350252]
 texture_filter = 1
 script = ExtResource("Stage")
 
-[node name="BlueHour" type="ColorRect" parent="."]
-offset_right = 1920.0
-offset_bottom = 448.0
+[node name="BlueHour" type="ColorRect" parent="." unique_id=1670924229]
+offset_left = -1.0
+offset_top = 1.0
+offset_right = 1919.0
+offset_bottom = 449.0
 mouse_filter = 2
 color = Color(0.09, 0.13, 0.24, 1)
 
-[node name="Paving" type="TileMapLayer" parent="."]
+[node name="Paving" type="TileMapLayer" parent="." unique_id=1186245584]
+tile_map_data = PackedByteArray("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")
 tile_set = ExtResource("Paving")
-tile_map_data = PackedByteArray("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")
 
-[node name="WetMarkings" type="Sprite2D" parent="."]
-centered = false
-texture = ExtResource("WetMarks")
+[node name="WetMarkings" type="Sprite2D" parent="." unique_id=1581562315]
 position = Vector2(0, 192)
+texture = ExtResource("WetMarks")
+centered = false
 
-[node name="Architecture" type="Node2D" parent="."]
+[node name="Architecture" type="Node2D" parent="." unique_id=460184103]
 
-[node name="CourtyardGate" type="Sprite2D" parent="Architecture"]
-position = Vector2(0, 0)
+[node name="CourtyardGate" type="Sprite2D" parent="Architecture" unique_id=300725211]
 texture = ExtResource("Shops")
 centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 128, 192)
 region_filter_clip_enabled = true
 
-[node name="RiverHotel" type="Sprite2D" parent="Architecture"]
+[node name="RiverHotel" type="Sprite2D" parent="Architecture" unique_id=1662765770]
 position = Vector2(128, 0)
 texture = ExtResource("Shops")
 centered = false
@@ -53,23 +51,22 @@ region_enabled = true
 region_rect = Rect2(128, 0, 384, 192)
 region_filter_clip_enabled = true
 
-[node name="Plaque" type="Label" parent="Architecture/RiverHotel"]
+[node name="Plaque" type="Label" parent="Architecture/RiverHotel" unique_id=120321964]
 offset_left = 132.0
-offset_right = 252.0
 offset_top = 76.0
+offset_right = 252.0
 offset_bottom = 94.0
-mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.76, 1)
+theme_override_colors/font_shadow_color = Color(0.09, 0.11, 0.2, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
 theme_override_fonts/font = ExtResource("Font")
 theme_override_font_sizes/font_size = 12
-theme_override_colors/font_color = Color(1, 0.94, 0.76, 1)
-theme_override_colors/font_shadow_color = Color(0.09, 0.11, 0.20, 1)
-theme_override_constants/shadow_offset_y = 1
-theme_override_constants/shadow_offset_x = 1
 text = "RIVER HOTEL"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="SideStreet" type="Sprite2D" parent="Architecture"]
+[node name="SideStreet" type="Sprite2D" parent="Architecture" unique_id=93063403]
 position = Vector2(512, 0)
 texture = ExtResource("Shops")
 centered = false
@@ -77,7 +74,7 @@ region_enabled = true
 region_rect = Rect2(512, 0, 128, 192)
 region_filter_clip_enabled = true
 
-[node name="NoodleShop" type="Sprite2D" parent="Architecture"]
+[node name="NoodleShop" type="Sprite2D" parent="Architecture" unique_id=1556522214]
 position = Vector2(640, 0)
 texture = ExtResource("Shops")
 centered = false
@@ -85,23 +82,22 @@ region_enabled = true
 region_rect = Rect2(0, 192, 160, 192)
 region_filter_clip_enabled = true
 
-[node name="Plaque" type="Label" parent="Architecture/NoodleShop"]
+[node name="Plaque" type="Label" parent="Architecture/NoodleShop" unique_id=2030445162]
 offset_left = 20.0
-offset_right = 140.0
 offset_top = 93.0
+offset_right = 140.0
 offset_bottom = 111.0
-mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.76, 1)
+theme_override_colors/font_shadow_color = Color(0.09, 0.11, 0.2, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
 theme_override_fonts/font = ExtResource("Font")
 theme_override_font_sizes/font_size = 12
-theme_override_colors/font_color = Color(1, 0.94, 0.76, 1)
-theme_override_colors/font_shadow_color = Color(0.09, 0.11, 0.20, 1)
-theme_override_constants/shadow_offset_y = 1
-theme_override_constants/shadow_offset_x = 1
 text = "面馆"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="FlowerShop" type="Sprite2D" parent="Architecture"]
+[node name="FlowerShop" type="Sprite2D" parent="Architecture" unique_id=281935341]
 position = Vector2(800, 0)
 texture = ExtResource("Shops")
 centered = false
@@ -109,23 +105,22 @@ region_enabled = true
 region_rect = Rect2(160, 192, 160, 192)
 region_filter_clip_enabled = true
 
-[node name="Plaque" type="Label" parent="Architecture/FlowerShop"]
+[node name="Plaque" type="Label" parent="Architecture/FlowerShop" unique_id=1073596148]
 offset_left = 20.0
-offset_right = 140.0
 offset_top = 93.0
+offset_right = 140.0
 offset_bottom = 111.0
-mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.76, 1)
+theme_override_colors/font_shadow_color = Color(0.09, 0.11, 0.2, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
 theme_override_fonts/font = ExtResource("Font")
 theme_override_font_sizes/font_size = 12
-theme_override_colors/font_color = Color(1, 0.94, 0.76, 1)
-theme_override_colors/font_shadow_color = Color(0.09, 0.11, 0.20, 1)
-theme_override_constants/shadow_offset_y = 1
-theme_override_constants/shadow_offset_x = 1
 text = "花店"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="LaneGate" type="Sprite2D" parent="Architecture"]
+[node name="LaneGate" type="Sprite2D" parent="Architecture" unique_id=969383025]
 position = Vector2(960, 0)
 texture = ExtResource("Shops")
 centered = false
@@ -133,23 +128,22 @@ region_enabled = true
 region_rect = Rect2(320, 192, 160, 192)
 region_filter_clip_enabled = true
 
-[node name="Plaque" type="Label" parent="Architecture/LaneGate"]
+[node name="Plaque" type="Label" parent="Architecture/LaneGate" unique_id=2088059543]
 offset_left = 20.0
-offset_right = 140.0
 offset_top = 91.0
+offset_right = 140.0
 offset_bottom = 109.0
-mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.76, 1)
+theme_override_colors/font_shadow_color = Color(0.09, 0.11, 0.2, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
 theme_override_fonts/font = ExtResource("Font")
 theme_override_font_sizes/font_size = 12
-theme_override_colors/font_color = Color(1, 0.94, 0.76, 1)
-theme_override_colors/font_shadow_color = Color(0.09, 0.11, 0.20, 1)
-theme_override_constants/shadow_offset_y = 1
-theme_override_constants/shadow_offset_x = 1
 text = "咖啡"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="BookShop" type="Sprite2D" parent="Architecture"]
+[node name="BookShop" type="Sprite2D" parent="Architecture" unique_id=1727838765]
 position = Vector2(1120, 0)
 texture = ExtResource("Shops")
 centered = false
@@ -157,23 +151,22 @@ region_enabled = true
 region_rect = Rect2(480, 192, 160, 192)
 region_filter_clip_enabled = true
 
-[node name="Plaque" type="Label" parent="Architecture/BookShop"]
+[node name="Plaque" type="Label" parent="Architecture/BookShop" unique_id=2053107113]
 offset_left = 20.0
-offset_right = 140.0
 offset_top = 93.0
+offset_right = 140.0
 offset_bottom = 111.0
-mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.76, 1)
+theme_override_colors/font_shadow_color = Color(0.09, 0.11, 0.2, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
 theme_override_fonts/font = ExtResource("Font")
 theme_override_font_sizes/font_size = 12
-theme_override_colors/font_color = Color(1, 0.94, 0.76, 1)
-theme_override_colors/font_shadow_color = Color(0.09, 0.11, 0.20, 1)
-theme_override_constants/shadow_offset_y = 1
-theme_override_constants/shadow_offset_x = 1
 text = "书店"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TeaShop" type="Sprite2D" parent="Architecture"]
+[node name="TeaShop" type="Sprite2D" parent="Architecture" unique_id=1347953181]
 position = Vector2(1280, 0)
 texture = ExtResource("Shops")
 centered = false
@@ -181,23 +174,22 @@ region_enabled = true
 region_rect = Rect2(0, 384, 160, 192)
 region_filter_clip_enabled = true
 
-[node name="Plaque" type="Label" parent="Architecture/TeaShop"]
+[node name="Plaque" type="Label" parent="Architecture/TeaShop" unique_id=556843786]
 offset_left = 20.0
-offset_right = 140.0
 offset_top = 93.0
+offset_right = 140.0
 offset_bottom = 111.0
-mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.76, 1)
+theme_override_colors/font_shadow_color = Color(0.09, 0.11, 0.2, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
 theme_override_fonts/font = ExtResource("Font")
 theme_override_font_sizes/font_size = 12
-theme_override_colors/font_color = Color(1, 0.94, 0.76, 1)
-theme_override_colors/font_shadow_color = Color(0.09, 0.11, 0.20, 1)
-theme_override_constants/shadow_offset_y = 1
-theme_override_constants/shadow_offset_x = 1
 text = "茶馆"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Bakery" type="Sprite2D" parent="Architecture"]
+[node name="Bakery" type="Sprite2D" parent="Architecture" unique_id=401568975]
 position = Vector2(1440, 0)
 texture = ExtResource("Shops")
 centered = false
@@ -205,23 +197,22 @@ region_enabled = true
 region_rect = Rect2(160, 384, 160, 192)
 region_filter_clip_enabled = true
 
-[node name="Plaque" type="Label" parent="Architecture/Bakery"]
+[node name="Plaque" type="Label" parent="Architecture/Bakery" unique_id=1518614093]
 offset_left = 20.0
-offset_right = 140.0
 offset_top = 93.0
+offset_right = 140.0
 offset_bottom = 111.0
-mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.76, 1)
+theme_override_colors/font_shadow_color = Color(0.09, 0.11, 0.2, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
 theme_override_fonts/font = ExtResource("Font")
 theme_override_font_sizes/font_size = 12
-theme_override_colors/font_color = Color(1, 0.94, 0.76, 1)
-theme_override_colors/font_shadow_color = Color(0.09, 0.11, 0.20, 1)
-theme_override_constants/shadow_offset_y = 1
-theme_override_constants/shadow_offset_x = 1
 text = "面包"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="SevenEleven" type="Sprite2D" parent="Architecture"]
+[node name="SevenEleven" type="Sprite2D" parent="Architecture" unique_id=1308554985]
 position = Vector2(1600, 0)
 texture = ExtResource("Shops")
 centered = false
@@ -229,23 +220,22 @@ region_enabled = true
 region_rect = Rect2(320, 384, 160, 192)
 region_filter_clip_enabled = true
 
-[node name="Plaque" type="Label" parent="Architecture/SevenEleven"]
+[node name="Plaque" type="Label" parent="Architecture/SevenEleven" unique_id=1917711064]
 offset_left = 20.0
-offset_right = 140.0
 offset_top = 94.0
+offset_right = 140.0
 offset_bottom = 112.0
-mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.76, 1)
+theme_override_colors/font_shadow_color = Color(0.09, 0.11, 0.2, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
 theme_override_fonts/font = ExtResource("Font")
 theme_override_font_sizes/font_size = 12
-theme_override_colors/font_color = Color(1, 0.94, 0.76, 1)
-theme_override_colors/font_shadow_color = Color(0.09, 0.11, 0.20, 1)
-theme_override_constants/shadow_offset_y = 1
-theme_override_constants/shadow_offset_x = 1
 text = "7-ELEVEN"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Pharmacy" type="Sprite2D" parent="Architecture"]
+[node name="Pharmacy" type="Sprite2D" parent="Architecture" unique_id=1823206445]
 position = Vector2(1760, 0)
 texture = ExtResource("Shops")
 centered = false
@@ -253,111 +243,110 @@ region_enabled = true
 region_rect = Rect2(480, 384, 160, 192)
 region_filter_clip_enabled = true
 
-[node name="Plaque" type="Label" parent="Architecture/Pharmacy"]
+[node name="Plaque" type="Label" parent="Architecture/Pharmacy" unique_id=532417528]
 offset_left = 20.0
-offset_right = 140.0
 offset_top = 93.0
+offset_right = 140.0
 offset_bottom = 111.0
-mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.76, 1)
+theme_override_colors/font_shadow_color = Color(0.09, 0.11, 0.2, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
 theme_override_fonts/font = ExtResource("Font")
 theme_override_font_sizes/font_size = 12
-theme_override_colors/font_color = Color(1, 0.94, 0.76, 1)
-theme_override_colors/font_shadow_color = Color(0.09, 0.11, 0.20, 1)
-theme_override_constants/shadow_offset_y = 1
-theme_override_constants/shadow_offset_x = 1
 text = "药店"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Road" type="Node2D" parent="."]
+[node name="Road" type="Node2D" parent="." unique_id=1616911866]
 
-[node name="Cab0" type="Sprite2D" parent="Road"]
-position = Vector2(415, 382)
-texture = ExtResource("Cab")
+[node name="Cab0" type="Sprite2D" parent="Road" unique_id=734563317]
 self_modulate = Color(0.65, 0.66, 0.84, 1)
+position = Vector2(423, 381.875)
+scale = Vector2(1.125, 1.125)
+texture = ExtResource("Cab")
 offset = Vector2(0, -27)
 metadata/speed = -101
 
-[node name="Lights" type="Sprite2D" parent="Road/Cab0"]
-texture = ExtResource("Lamps")
+[node name="Lights" type="Sprite2D" parent="Road/Cab0" unique_id=400056169]
 position = Vector2(0, -6)
-flip_h = false
+texture = ExtResource("Lamps")
 
-[node name="Cab1" type="Sprite2D" parent="Road"]
-position = Vector2(1245, 382)
-texture = ExtResource("Cab")
+[node name="Cab1" type="Sprite2D" parent="Road" unique_id=1870075024]
 self_modulate = Color(0.65, 0.66, 0.84, 1)
+position = Vector2(1237, 381.875)
+scale = Vector2(1.125, 1.125)
+texture = ExtResource("Cab")
 offset = Vector2(0, -27)
 metadata/speed = -101
 
-[node name="Lights" type="Sprite2D" parent="Road/Cab1"]
-texture = ExtResource("Lamps")
+[node name="Lights" type="Sprite2D" parent="Road/Cab1" unique_id=1586480262]
 position = Vector2(0, -6)
-flip_h = false
+texture = ExtResource("Lamps")
 
-[node name="Cab2" type="Sprite2D" parent="Road"]
-position = Vector2(1830, 382)
-texture = ExtResource("Cab")
+[node name="Cab2" type="Sprite2D" parent="Road" unique_id=231915790]
 self_modulate = Color(0.65, 0.66, 0.84, 1)
+position = Vector2(1822, 381.875)
+scale = Vector2(1.125, 1.125)
+texture = ExtResource("Cab")
 offset = Vector2(0, -27)
 metadata/speed = -101
 
-[node name="Lights" type="Sprite2D" parent="Road/Cab2"]
-texture = ExtResource("Lamps")
+[node name="Lights" type="Sprite2D" parent="Road/Cab2" unique_id=112723034]
 position = Vector2(0, -6)
-flip_h = false
+texture = ExtResource("Lamps")
 
-[node name="Sedan0" type="Sprite2D" parent="Road"]
-position = Vector2(150, 440)
-texture = ExtResource("Sedan")
+[node name="Sedan0" type="Sprite2D" parent="Road" unique_id=1596966101]
 self_modulate = Color(0.65, 0.66, 0.84, 1)
+position = Vector2(153.6923, 440.05768)
+scale = Vector2(1.0576923, 1.0576923)
+texture = ExtResource("Sedan")
 offset = Vector2(0, -27)
 metadata/speed = 120
 
-[node name="Lights" type="Sprite2D" parent="Road/Sedan0"]
-texture = ExtResource("Lamps")
+[node name="Lights" type="Sprite2D" parent="Road/Sedan0" unique_id=2059286639]
 position = Vector2(0, -6)
+texture = ExtResource("Lamps")
 flip_h = true
 
-[node name="Sedan1" type="Sprite2D" parent="Road"]
-position = Vector2(895, 440)
-texture = ExtResource("Sedan")
+[node name="Sedan1" type="Sprite2D" parent="Road" unique_id=456319786]
 self_modulate = Color(0.65, 0.66, 0.84, 1)
+position = Vector2(898.6923, 440.05768)
+scale = Vector2(1.0576923, 1.0576923)
+texture = ExtResource("Sedan")
 offset = Vector2(0, -27)
 metadata/speed = 120
 
-[node name="Lights" type="Sprite2D" parent="Road/Sedan1"]
-texture = ExtResource("Lamps")
+[node name="Lights" type="Sprite2D" parent="Road/Sedan1" unique_id=478171411]
 position = Vector2(0, -6)
+texture = ExtResource("Lamps")
 flip_h = true
 
-[node name="Sedan2" type="Sprite2D" parent="Road"]
-position = Vector2(1580, 440)
-texture = ExtResource("Sedan")
+[node name="Sedan2" type="Sprite2D" parent="Road" unique_id=859804196]
 self_modulate = Color(0.65, 0.66, 0.84, 1)
+position = Vector2(1576.3077, 440.05768)
+scale = Vector2(1.0576923, 1.0576923)
+texture = ExtResource("Sedan")
 offset = Vector2(0, -27)
 metadata/speed = 120
 
-[node name="Lights" type="Sprite2D" parent="Road/Sedan2"]
-texture = ExtResource("Lamps")
+[node name="Lights" type="Sprite2D" parent="Road/Sedan2" unique_id=392807674]
 position = Vector2(0, -6)
+texture = ExtResource("Lamps")
 flip_h = true
 
-[node name="Front" type="SubViewport" parent="."]
-handle_input_locally = false
-world_2d = SubResource("TreeViewCanvas")
+[node name="Front" type="SubViewport" parent="." unique_id=1149983992]
 disable_3d = true
-size = Vector2i(640, 360)
 transparent_bg = true
+handle_input_locally = false
+size = Vector2i(640, 360)
 render_target_update_mode = 0
 
-[node name="PaintedTrees" type="Node2D" parent="Front"]
+[node name="PaintedTrees" type="Node2D" parent="Front" unique_id=859129698]
 
-[node name="PaintedTrees" type="Node2D" parent="."]
+[node name="PaintedTrees" type="Node2D" parent="." unique_id=654970581]
 
-[node name="Footprints" type="Node2D" parent="."]
-
-[node name="PlaneTree0" type="Sprite2D" parent="PaintedTrees"]
+[node name="PlaneTree0" type="Sprite2D" parent="PaintedTrees" unique_id=1094434222]
 texture_filter = 1
 position = Vector2(80, 264)
 scale = Vector2(0.5, 0.5)
@@ -368,7 +357,7 @@ region_enabled = true
 region_rect = Rect2(0, 0, 256, 320)
 region_filter_clip_enabled = true
 
-[node name="PlaneTree1" type="Sprite2D" parent="PaintedTrees"]
+[node name="PlaneTree1" type="Sprite2D" parent="PaintedTrees" unique_id=481414604]
 texture_filter = 1
 position = Vector2(208, 232)
 scale = Vector2(0.5, 0.5)
@@ -379,7 +368,7 @@ region_enabled = true
 region_rect = Rect2(256, 0, 256, 320)
 region_filter_clip_enabled = true
 
-[node name="PlaneTree2" type="Sprite2D" parent="PaintedTrees"]
+[node name="PlaneTree2" type="Sprite2D" parent="PaintedTrees" unique_id=903552264]
 texture_filter = 1
 position = Vector2(432, 232)
 scale = Vector2(0.5, 0.5)
@@ -390,7 +379,7 @@ region_enabled = true
 region_rect = Rect2(512, 0, 256, 320)
 region_filter_clip_enabled = true
 
-[node name="PlaneTree3" type="Sprite2D" parent="PaintedTrees"]
+[node name="PlaneTree3" type="Sprite2D" parent="PaintedTrees" unique_id=420314188]
 texture_filter = 1
 position = Vector2(560, 264)
 scale = Vector2(0.5, 0.5)
@@ -401,7 +390,8 @@ region_enabled = true
 region_rect = Rect2(768, 0, 256, 320)
 region_filter_clip_enabled = true
 
-[node name="PlaneTree4" type="Sprite2D" parent="PaintedTrees"]
+[node name="PlaneTree4" type="Sprite2D" parent="PaintedTrees" unique_id=54600314]
+visible = false
 texture_filter = 1
 position = Vector2(800, 235)
 scale = Vector2(0.5, 0.5)
@@ -412,7 +402,8 @@ region_enabled = true
 region_rect = Rect2(0, 0, 256, 320)
 region_filter_clip_enabled = true
 
-[node name="PlaneTree5" type="Sprite2D" parent="PaintedTrees"]
+[node name="PlaneTree5" type="Sprite2D" parent="PaintedTrees" unique_id=763847554]
+visible = false
 texture_filter = 1
 position = Vector2(960, 235)
 scale = Vector2(0.5, 0.5)
@@ -423,7 +414,8 @@ region_enabled = true
 region_rect = Rect2(256, 0, 256, 320)
 region_filter_clip_enabled = true
 
-[node name="PlaneTree6" type="Sprite2D" parent="PaintedTrees"]
+[node name="PlaneTree6" type="Sprite2D" parent="PaintedTrees" unique_id=102624128]
+visible = false
 texture_filter = 1
 position = Vector2(1120, 235)
 scale = Vector2(0.5, 0.5)
@@ -434,7 +426,8 @@ region_enabled = true
 region_rect = Rect2(512, 0, 256, 320)
 region_filter_clip_enabled = true
 
-[node name="PlaneTree7" type="Sprite2D" parent="PaintedTrees"]
+[node name="PlaneTree7" type="Sprite2D" parent="PaintedTrees" unique_id=803040648]
+visible = false
 texture_filter = 1
 position = Vector2(1440, 235)
 scale = Vector2(0.5, 0.5)
@@ -445,7 +438,8 @@ region_enabled = true
 region_rect = Rect2(0, 0, 256, 320)
 region_filter_clip_enabled = true
 
-[node name="PlaneTree8" type="Sprite2D" parent="PaintedTrees"]
+[node name="PlaneTree8" type="Sprite2D" parent="PaintedTrees" unique_id=1969113807]
+visible = false
 texture_filter = 1
 position = Vector2(1600, 235)
 scale = Vector2(0.5, 0.5)
@@ -456,7 +450,8 @@ region_enabled = true
 region_rect = Rect2(256, 0, 256, 320)
 region_filter_clip_enabled = true
 
-[node name="PlaneTree9" type="Sprite2D" parent="PaintedTrees"]
+[node name="PlaneTree9" type="Sprite2D" parent="PaintedTrees" unique_id=1001205413]
+visible = false
 texture_filter = 1
 position = Vector2(1760, 235)
 scale = Vector2(0.5, 0.5)
@@ -467,82 +462,84 @@ region_enabled = true
 region_rect = Rect2(512, 0, 256, 320)
 region_filter_clip_enabled = true
 
-[node name="Trunk0" type="StaticBody2D" parent="Footprints"]
+[node name="Footprints" type="Node2D" parent="." unique_id=787481045]
+
+[node name="Trunk0" type="StaticBody2D" parent="Footprints" unique_id=2134211162]
 position = Vector2(80, 264)
 collision_layer = 0
 collision_mask = 0
 
-[node name="Shape" type="CollisionShape2D" parent="Footprints/Trunk0"]
+[node name="Shape" type="CollisionShape2D" parent="Footprints/Trunk0" unique_id=1913295876]
 shape = SubResource("TrunkFoot")
 
-[node name="Trunk1" type="StaticBody2D" parent="Footprints"]
+[node name="Trunk1" type="StaticBody2D" parent="Footprints" unique_id=452476275]
 position = Vector2(208, 232)
 collision_layer = 0
 collision_mask = 0
 
-[node name="Shape" type="CollisionShape2D" parent="Footprints/Trunk1"]
+[node name="Shape" type="CollisionShape2D" parent="Footprints/Trunk1" unique_id=1594510765]
 shape = SubResource("TrunkFoot")
 
-[node name="Trunk2" type="StaticBody2D" parent="Footprints"]
+[node name="Trunk2" type="StaticBody2D" parent="Footprints" unique_id=647542868]
 position = Vector2(432, 232)
 collision_layer = 0
 collision_mask = 0
 
-[node name="Shape" type="CollisionShape2D" parent="Footprints/Trunk2"]
+[node name="Shape" type="CollisionShape2D" parent="Footprints/Trunk2" unique_id=724992518]
 shape = SubResource("TrunkFoot")
 
-[node name="Trunk3" type="StaticBody2D" parent="Footprints"]
+[node name="Trunk3" type="StaticBody2D" parent="Footprints" unique_id=1869493816]
 position = Vector2(560, 264)
 collision_layer = 0
 collision_mask = 0
 
-[node name="Shape" type="CollisionShape2D" parent="Footprints/Trunk3"]
+[node name="Shape" type="CollisionShape2D" parent="Footprints/Trunk3" unique_id=658486338]
 shape = SubResource("TrunkFoot")
 
-[node name="Trunk4" type="StaticBody2D" parent="Footprints"]
+[node name="Trunk4" type="StaticBody2D" parent="Footprints" unique_id=1231238488]
 position = Vector2(800, 235)
 collision_layer = 0
 collision_mask = 0
 
-[node name="Shape" type="CollisionShape2D" parent="Footprints/Trunk4"]
+[node name="Shape" type="CollisionShape2D" parent="Footprints/Trunk4" unique_id=367541224]
 shape = SubResource("TrunkFoot")
 
-[node name="Trunk5" type="StaticBody2D" parent="Footprints"]
+[node name="Trunk5" type="StaticBody2D" parent="Footprints" unique_id=1723940815]
 position = Vector2(960, 235)
 collision_layer = 0
 collision_mask = 0
 
-[node name="Shape" type="CollisionShape2D" parent="Footprints/Trunk5"]
+[node name="Shape" type="CollisionShape2D" parent="Footprints/Trunk5" unique_id=1437788257]
 shape = SubResource("TrunkFoot")
 
-[node name="Trunk6" type="StaticBody2D" parent="Footprints"]
+[node name="Trunk6" type="StaticBody2D" parent="Footprints" unique_id=1316251696]
 position = Vector2(1120, 235)
 collision_layer = 0
 collision_mask = 0
 
-[node name="Shape" type="CollisionShape2D" parent="Footprints/Trunk6"]
+[node name="Shape" type="CollisionShape2D" parent="Footprints/Trunk6" unique_id=291340258]
 shape = SubResource("TrunkFoot")
 
-[node name="Trunk7" type="StaticBody2D" parent="Footprints"]
+[node name="Trunk7" type="StaticBody2D" parent="Footprints" unique_id=1830735860]
 position = Vector2(1440, 235)
 collision_layer = 0
 collision_mask = 0
 
-[node name="Shape" type="CollisionShape2D" parent="Footprints/Trunk7"]
+[node name="Shape" type="CollisionShape2D" parent="Footprints/Trunk7" unique_id=1174020611]
 shape = SubResource("TrunkFoot")
 
-[node name="Trunk8" type="StaticBody2D" parent="Footprints"]
+[node name="Trunk8" type="StaticBody2D" parent="Footprints" unique_id=394672206]
 position = Vector2(1600, 235)
 collision_layer = 0
 collision_mask = 0
 
-[node name="Shape" type="CollisionShape2D" parent="Footprints/Trunk8"]
+[node name="Shape" type="CollisionShape2D" parent="Footprints/Trunk8" unique_id=667299768]
 shape = SubResource("TrunkFoot")
 
-[node name="Trunk9" type="StaticBody2D" parent="Footprints"]
+[node name="Trunk9" type="StaticBody2D" parent="Footprints" unique_id=1045496717]
 position = Vector2(1760, 235)
 collision_layer = 0
 collision_mask = 0
 
-[node name="Shape" type="CollisionShape2D" parent="Footprints/Trunk9"]
+[node name="Shape" type="CollisionShape2D" parent="Footprints/Trunk9" unique_id=1819728400]
 shape = SubResource("TrunkFoot")

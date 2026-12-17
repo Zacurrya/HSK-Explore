@@ -2,7 +2,6 @@
 
 [ext_resource type="Texture2D" uid="uid://dbhyu5jl6x703" path="res://assets/art/backgrounds/dongjin_pudong.png" id="E1"]
 [ext_resource type="TileSet" uid="uid://kdcparrvg77y" path="res://assets/tilesets/huangpu_deck.tres" id="E2"]
-[ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="E3"]
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="E5"]
 [ext_resource type="Texture2D" uid="uid://b87dmdkyuikro" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
 
@@ -51,16 +50,6 @@ tile_set = ExtResource("E2")
 [node name="Stairway" type="TileMapLayer" parent="Environment" unique_id=1881357687]
 position = Vector2(0, 136)
 tile_set = ExtResource("E2")
-
-[node name="Direction" type="Label" parent="Environment" unique_id=1070394686]
-offset_left = 62.0
-offset_top = 119.0
-theme_override_colors/font_color = Color(1, 0.94, 0.79, 1)
-theme_override_colors/font_outline_color = Color(0.08, 0.15, 0.2, 1)
-theme_override_constants/outline_size = 4
-theme_override_fonts/font = ExtResource("E3")
-theme_override_font_sizes/font_size = 12
-text = "↓   CABIN"
 
 [node name="NPCs" type="Node2D" parent="." unique_id=271868726]
 

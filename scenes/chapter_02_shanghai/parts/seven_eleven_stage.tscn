@@ -1,18 +1,17 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://civm46bui5u23"]
 
-[ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="Font"]
-[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="InteractionBubble"]
-[ext_resource type="Script" path="res://scripts/chapter_02_shanghai/shop_stage.gd" id="Stage"]
-[ext_resource type="PackedScene" uid="uid://cbx4ncicw10r6" path="res://assets/art/props/shop_3d/fascia.glb" id="Fascia"]
 [ext_resource type="PackedScene" uid="uid://bvacgdtm8w2tt" path="res://assets/art/props/shop_3d/bakery.glb" id="Bakery"]
-[ext_resource type="PackedScene" uid="uid://cixfbmm1ov0pr" path="res://assets/art/props/shop_3d/cold_drinks.glb" id="DrinksFridge"]
-[ext_resource type="PackedScene" uid="uid://kf2dt2hn7u5m" path="res://assets/art/props/shop_3d/checkout.glb" id="Counter"]
-[ext_resource type="PackedScene" uid="uid://f1wbpsv2vbmt" path="res://assets/art/props/shop_3d/hot_case.glb" id="HotFood"]
-[ext_resource type="PackedScene" uid="uid://cnwpjjmm7xnwe" path="res://assets/art/props/shop_3d/back_bar.glb" id="Coffee"]
-[ext_resource type="PackedScene" uid="uid://crubk8jixpceh" path="res://assets/art/props/shop_3d/dry_gondola.glb" id="SnackAisle"]
 [ext_resource type="PackedScene" uid="uid://esgoqcqd8svc" path="res://assets/art/props/shop_3d/meal_gondola.glb" id="BentoAisle"]
-
+[ext_resource type="PackedScene" uid="uid://cnwpjjmm7xnwe" path="res://assets/art/props/shop_3d/back_bar.glb" id="Coffee"]
+[ext_resource type="PackedScene" uid="uid://kf2dt2hn7u5m" path="res://assets/art/props/shop_3d/checkout.glb" id="Counter"]
 [ext_resource type="PackedScene" uid="uid://bqmg4v0mlwwgr" path="res://assets/art/props/shop_3d/fridge_door.glb" id="Door"]
+[ext_resource type="PackedScene" uid="uid://cixfbmm1ov0pr" path="res://assets/art/props/shop_3d/cold_drinks.glb" id="DrinksFridge"]
+[ext_resource type="PackedScene" uid="uid://cbx4ncicw10r6" path="res://assets/art/props/shop_3d/fascia.glb" id="Fascia"]
+[ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="Font"]
+[ext_resource type="PackedScene" uid="uid://f1wbpsv2vbmt" path="res://assets/art/props/shop_3d/hot_case.glb" id="HotFood"]
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="InteractionBubble"]
+[ext_resource type="PackedScene" uid="uid://crubk8jixpceh" path="res://assets/art/props/shop_3d/dry_gondola.glb" id="SnackAisle"]
+[ext_resource type="Script" uid="uid://ce0nx1o0v7mth" path="res://scripts/chapter_02_shanghai/shop_stage.gd" id="Stage"]
 
 [sub_resource type="StandardMaterial3D" id="BlueGlass"]
 transparency = 1
@@ -23,77 +22,68 @@ albedo_color = Color(0.53, 0.9, 1, 0.16)
 material = SubResource("BlueGlass")
 size = Vector3(2.18, 3.96, 0.03)
 
-[sub_resource type="StyleBoxFlat" id="Ticket"]
-bg_color = Color(1, 0.843, 0.427, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.33, 0.18, 0.14, 1)
-
-[node name="ShopStage" type="Node2D"]
+[node name="ShopStage" type="Node2D" unique_id=338527499]
 texture_filter = 1
 script = ExtResource("Stage")
 
-[node name="Interior" type="SubViewportContainer" parent="."]
+[node name="Interior" type="SubViewportContainer" parent="." unique_id=1052074461]
 offset_right = 640.0
 offset_bottom = 360.0
 mouse_filter = 2
 
-[node name="World" type="SubViewport" parent="Interior"]
+[node name="World" type="SubViewport" parent="Interior" unique_id=2053224381]
 own_world_3d = true
 transparent_bg = true
 handle_input_locally = false
 size = Vector2i(640, 360)
 render_target_update_mode = 4
 
-[node name="Camera" type="Camera3D" parent="Interior/World"]
-transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 20, 34.641016)
+[node name="Camera" type="Camera3D" parent="Interior/World" unique_id=2070285705]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 20, 34.641014)
 projection = 1
 current = true
 size = 15.0
 
-[node name="Fixtures" type="Node3D" parent="Interior/World"]
+[node name="Fixtures" type="Node3D" parent="Interior/World" unique_id=2111290634]
 
-[node name="Fascia" parent="Interior/World/Fixtures" instance=ExtResource("Fascia")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0000000, 0.0000000, -1.6666667)
+[node name="Fascia" parent="Interior/World/Fixtures" unique_id=1389284868 instance=ExtResource("Fascia")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.6666667)
 
-[node name="Bakery" parent="Interior/World/Fixtures" instance=ExtResource("Bakery")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.8333333, 0.0000000, 1.6666667)
+[node name="Bakery" parent="Interior/World/Fixtures" unique_id=572335053 instance=ExtResource("Bakery")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.833333, 0, 1.6666667)
 
-[node name="DrinksFridge" parent="Interior/World/Fixtures" instance=ExtResource("DrinksFridge")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.8333333, 0.0000000, 1.6666667)
+[node name="DrinksFridge" parent="Interior/World/Fixtures" unique_id=354693206 instance=ExtResource("DrinksFridge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.833333, 0, 1.6666667)
 
-[node name="Door" parent="Interior/World/Fixtures/DrinksFridge" instance=ExtResource("Door")]
+[node name="Door" parent="Interior/World/Fixtures/DrinksFridge" unique_id=322339964 instance=ExtResource("Door")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.145833, 0, 0.125)
 
-[node name="Pane" type="MeshInstance3D" parent="Interior/World/Fixtures/DrinksFridge/Door"]
-position = Vector3(1.145833, 2.520833, 0.06)
+[node name="Pane" type="MeshInstance3D" parent="Interior/World/Fixtures/DrinksFridge/Door" unique_id=235288519]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.145833, 2.520833, 0.06)
 mesh = SubResource("Pane")
 
-[node name="Counter" parent="Interior/World/Fixtures" instance=ExtResource("Counter")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0000000, 0.0000000, 1.6666667)
+[node name="Counter" parent="Interior/World/Fixtures" unique_id=706438576 instance=ExtResource("Counter")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.6666667)
 
-[node name="HotFood" parent="Interior/World/Fixtures" instance=ExtResource("HotFood")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9166667, 1.6250000, 1.3333333)
+[node name="HotFood" parent="Interior/World/Fixtures" unique_id=694511720 instance=ExtResource("HotFood")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9166667, 1.625, 1.3333333)
 
-[node name="Coffee" parent="Interior/World/Fixtures" instance=ExtResource("Coffee")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0000000, 0.0000000, -2.2500000)
+[node name="Coffee" parent="Interior/World/Fixtures" unique_id=1468278632 instance=ExtResource("Coffee")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.25)
 
-[node name="SnackAisle" parent="Interior/World/Fixtures" instance=ExtResource("SnackAisle")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6666667, 0.0000000, 9.5000000)
+[node name="SnackAisle" parent="Interior/World/Fixtures" unique_id=1529305920 instance=ExtResource("SnackAisle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6666665, 0, 9.5)
 
-[node name="BentoAisle" parent="Interior/World/Fixtures" instance=ExtResource("BentoAisle")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6666667, 0.0000000, 9.5000000)
+[node name="BentoAisle" parent="Interior/World/Fixtures" unique_id=484178948 instance=ExtResource("BentoAisle")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6666665, 0, 9.5)
 
-[node name="Signs" type="Node2D" parent="."]
+[node name="Signs" type="Node2D" parent="." unique_id=39597222]
 
-[node name="Brand" type="Label" parent="Signs"]
+[node name="Brand" type="Label" parent="Signs" unique_id=2070072057]
 offset_left = 266.0
 offset_top = 9.0
 offset_right = 374.0
 offset_bottom = 35.0
-mouse_filter = 2
 theme_override_colors/font_color = Color(1, 0.97255, 0.88, 1)
 theme_override_fonts/font = ExtResource("Font")
 theme_override_font_sizes/font_size = 17
@@ -101,12 +91,11 @@ text = "7-ELEVEN"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Baked" type="Label" parent="Signs"]
+[node name="Baked" type="Label" parent="Signs" unique_id=1110649890]
 offset_left = 51.0
 offset_top = 86.0
 offset_right = 165.0
 offset_bottom = 104.0
-mouse_filter = 2
 theme_override_colors/font_color = Color(1, 0.97255, 0.88, 1)
 theme_override_fonts/font = ExtResource("Font")
 theme_override_font_sizes/font_size = 12
@@ -114,12 +103,11 @@ text = "FRESH BREAD"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Cold" type="Label" parent="Signs"]
+[node name="Cold" type="Label" parent="Signs" unique_id=1936784875]
 offset_left = 475.0
 offset_top = 86.0
 offset_right = 589.0
 offset_bottom = 104.0
-mouse_filter = 2
 theme_override_colors/font_color = Color(1, 0.97255, 0.88, 1)
 theme_override_fonts/font = ExtResource("Font")
 theme_override_font_sizes/font_size = 12
@@ -127,50 +115,23 @@ text = "COLD DRINKS"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="BreadTicket" type="Label" parent="Signs"]
-offset_left = 120.0
-offset_top = 181.0
-offset_right = 145.0
-offset_bottom = 195.0
-mouse_filter = 2
-theme_override_colors/font_color = Color(0.16, 0.12, 0.16, 1)
-theme_override_fonts/font = ExtResource("Font")
-theme_override_font_sizes/font_size = 10
-theme_override_styles/normal = SubResource("Ticket")
-text = "¥5"
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="Discoveries" type="Node2D" parent="." unique_id=1303939007]
 
-[node name="WaterTicket" type="Label" parent="Signs"]
-offset_left = 538.0
-offset_top = 181.0
-offset_right = 563.0
-offset_bottom = 195.0
-mouse_filter = 2
-theme_override_colors/font_color = Color(0.16, 0.12, 0.16, 1)
-theme_override_fonts/font = ExtResource("Font")
-theme_override_font_sizes/font_size = 10
-theme_override_styles/normal = SubResource("Ticket")
-text = "¥5"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Discoveries" type="Node2D" parent="."]
-
-[node name="Water" parent="Discoveries" instance=ExtResource("InteractionBubble")]
+[node name="Water" parent="Discoveries" unique_id=931923410 instance=ExtResource("InteractionBubble")]
 position = Vector2(532, 123)
 vocabulary_word = "水"
 interaction_offset = Vector2(0, 105)
 room_keys = PackedStringArray("convenience_store")
 
-[node name="Bread" parent="Discoveries" instance=ExtResource("InteractionBubble")]
+[node name="Bread" parent="Discoveries" unique_id=1054974885 instance=ExtResource("InteractionBubble")]
 position = Vector2(108, 123)
 vocabulary_word = "面包"
 interaction_offset = Vector2(0, 105)
 room_keys = PackedStringArray("convenience_store")
 
-[node name="Checkout" parent="Discoveries" instance=ExtResource("InteractionBubble")]
+[node name="Checkout" parent="Discoveries" unique_id=669556339 instance=ExtResource("InteractionBubble")]
 position = Vector2(320, 89)
 kind = "orange"
 story_room = "convenience_store"
 interaction_offset = Vector2(0, 139)
+room_keys = PackedStringArray()
