@@ -54,7 +54,7 @@ func start(host) -> void:
 	saved = LEGACY_WUHAN.get(saved,saved)
 	enter(saved if stops.has(saved) else "bed",true)
 
-func enter(id: String, restoring := false) -> void:
+func enter(id: String, restoring := false, from_previous := false) -> void:
 	# A new room/stop owns its own narrative. No delayed Lin Tao text survives it.
 	if not game.tao_alert_text.is_empty():
 		game._clear()
@@ -68,6 +68,8 @@ func enter(id: String, restoring := false) -> void:
 	a.day.stage = stage
 	if is_instance_valid(a.locations):
 		a.locations.select(a.room,stage)
+		if a.room=="day_garden":
+			a.locations.current.enter_stop(id,from_previous)
 		if a.room in a.day.walks.rooms:
 			a.locations.sync_locals(a.day.walks.rooms[a.room])
 	suzhou.enter(self)
@@ -125,7 +127,9 @@ func enter(id: String, restoring := false) -> void:
 	if id=="documents" and previous_stop=="passage":
 		terminal_transfer.arrive(a)
 	a.day.walks.enter(a.room,a.feet,a.day,a.locations)
-	if restoring and a.reader.state=="open":
+	if restoring and a.room=="day_garden" and spawn.is_empty():
+		a.feet = target
+	elif restoring and a.reader.state=="open":
 		a.feet = a.reader.target(a)
 	elif a.room in ["day_suzhou_pond","day_suzhou_garden"]:
 		a.day.follow = a.feet + Vector2(-42,3)
@@ -189,6 +193,8 @@ func tao_intro_pending() -> bool:
 	return stage=="together" and not suzhou.ready() and not suzhou.visited("tao_walk_review")
 
 func story_target_available() -> bool:
+	if game.art.room=="day_garden":
+		return not game.art.locations.current.walking
 	# The market and garden exits remain usable after Tao's one-time walk review.
 	return stage!="together" or suzhou.ready() or tao_intro_pending()
 
@@ -213,6 +219,8 @@ func hud() -> void:
 		_track_tao()
 	elif not story_target_available():
 		a.marker = 0
+		if a.room=="day_garden":
+			a.story_npc = false
 	if stage=="passage":
 		terminal_transfer.follow(game)
 	if stage==noodle_alley.STAGE:
@@ -231,6 +239,10 @@ func tick(delta: float) -> void:
 	if stage==noodle_alley.STAGE:
 		noodle_alley.tick(game,delta)
 		return
+	if a.room=="day_garden" and a.locations.current.walking:
+		if a.locations.current.advance_tour(a.feet,delta):
+			a.story_npc = true
+			a.marker = game.current.x
 	if a.room=="west_lake_walk":
 		var guide = west_lake_guide()
 		if guide != null:
@@ -273,6 +285,8 @@ func near_exit() -> String:
 	return ""
 
 func interact() -> void:
+	if game.art.room=="day_garden" and not story_target_available():
+		return
 	var exit := near_exit()
 	if stage=="together" and exit=="suzhou_market":
 		game._before_exit(noodle_alley.choose.bind(self))
@@ -412,7 +426,7 @@ func _transition(id: String) -> void:
 		)
 		return
 	if stops[id].area==data.area and id!="wake":
-		enter(id)
+		enter(id,false,true)
 	else:
 		game.fade.cross(enter.bind(id),0.75 if id=="wake" else 0.28)
 

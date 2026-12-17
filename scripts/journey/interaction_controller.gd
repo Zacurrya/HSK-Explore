@@ -19,6 +19,10 @@ func _near() -> bool:
 		return true
 	if not game.checkpoint.boss.is_empty() and game.art.feet.distance_to(Vector2(game.checkpoint.boss.at[0],game.checkpoint.boss.at[1]))<45:
 		return true
+	if game.chapter.active and game.art.room=="day_garden" and game.chapter.stage!="leave_garden":
+		# Approaching from the group is as valid as the original side-on marker.
+		if game.art.locations.current.near_guide(game.art.feet):
+			return true
 	if game.chapter.active and game.art.room == "day_bund":
 		return game.art.feet.distance_to(Vector2(game.current.x,game.current.y)) < 60
 	if game.chapter.active:

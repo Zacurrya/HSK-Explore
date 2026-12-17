@@ -5,9 +5,18 @@
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="GardenBubble"]
 [ext_resource type="PackedScene" path="res://scenes/chapter_02_shanghai/parts/yu_garden_expansion.tscn" id="ShanghaiExpansion"]
 
+[ext_resource type="Script" path="res://scripts/chapter_02_shanghai/yu_garden_tour.gd" id="GardenTour"]
+
+[sub_resource type="Curve2D" id="GardenWalk"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 442, 290, 0, 0, 0, 0, 490, 281, 0, 0, 0, 0, 582, 234, 0, 0, 0, 0, 689, 242, 0, 0, 0, 0, 812, 246, 0, 0, 0, 0, 900, 303, 0, 0, 0, 0, 960, 322, 0, 0, 0, 0, 1018, 306, 0, 0, 0, 0, 1048, 242, 0, 0, 0, 0, 1103, 234, 0, 0, 0, 0, 1170, 238, 0, 0, 0, 0, 1230, 321, 0, 0, 0, 0, 1330, 343, 0, 0, 0, 0, 1460, 344, 0, 0, 0, 0, 1536, 363, 0, 0, 0, 0, 1536, 427, 0, 0, 0, 0, 1431, 438, 0, 0, 0, 0, 1470, 485, 0, 0, 0, 0, 1546, 532, 0, 0, 0, 0, 1600, 475, 0, 0, 0, 0, 1668, 475, 0, 0, 0, 0, 1700, 567, 0, 0, 0, 0, 1954, 567, 0, 0, 0, 0, 1988, 592, 0, 0, 0, 0, 2028, 650)
+}
+point_count = 25
+
 [node name="DayGarden" type="Node2D" unique_id=48865306]
 y_sort_enabled = true
 texture_filter = 1
+script = ExtResource("GardenTour")
 metadata/native_chunks = PackedStringArray("airport_floor", "riverside_day_garden", "shanghai_native")
 metadata/world_origin_x = 0
 metadata/scroll_x = true
@@ -24,32 +33,57 @@ position = Vector2(0, 0)
 [node name="NPCs" type="Node2D" parent="." unique_id=2103395856]
 y_sort_enabled = true
 
-[node name="MrWu" type="Node2D" parent="NPCs" unique_id=218093291]
+[node name="GardenGuide" type="Node2D" parent="NPCs" unique_id=218093291]
 position = Vector2(582, 234)
 metadata/dialogue_id = "shanghai.story.mr_wu"
-metadata/skin_index = 6
+metadata/appearance = [1, 0, 1, 0, 0, 1, 1]
 
-[node name="Sprite" type="Sprite2D" parent="NPCs/MrWu" unique_id=1599346587]
+[node name="Sprite" type="Sprite2D" parent="NPCs/GardenGuide" unique_id=1599346587]
 texture_filter = 1
 position = Vector2(0, -30)
 scale = Vector2(0.625, 0.625)
 texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(64, 2496, 64, 96)
+region_rect = Rect2(64, 960, 64, 96)
 
-[node name="Bubble_pond" parent="NPCs/MrWu" unique_id=1685142462 instance=ExtResource("GardenBubble")]
+[node name="Bubble_pond" parent="NPCs/GardenGuide" unique_id=1685142462 instance=ExtResource("GardenBubble")]
 position = Vector2(0, -62)
 kind = "orange"
 story_stage = "pond"
 interaction_offset = Vector2(-48, 72)
 room_keys = PackedStringArray()
 
-[node name="Bubble_koi" parent="NPCs/MrWu" unique_id=1966929458 instance=ExtResource("GardenBubble")]
+[node name="Bubble_koi" parent="NPCs/GardenGuide" unique_id=1966929458 instance=ExtResource("GardenBubble")]
 position = Vector2(0, -62)
 kind = "orange"
 story_stage = "koi"
 interaction_offset = Vector2(-48, 72)
 room_keys = PackedStringArray()
+
+[node name="VisitorRed" type="Node2D" parent="NPCs"]
+position = Vector2(490, 281)
+metadata/appearance = [2, 1, 3, 1, 2]
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/VisitorRed"]
+position = Vector2(0, -30)
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(128, 96, 64, 96)
+
+[node name="VisitorBlue" type="Node2D" parent="NPCs"]
+position = Vector2(442, 290)
+metadata/appearance = [3, 0, 2, 0, 1]
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/VisitorBlue"]
+position = Vector2(0, -30)
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(192, 480, 64, 96)
+
+[node name="TourPath" type="Path2D" parent="."]
+curve = SubResource("GardenWalk")
 
 [node name="Collisions" type="Node2D" parent="." unique_id=1424524919]
 
