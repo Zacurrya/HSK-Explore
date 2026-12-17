@@ -424,12 +424,12 @@ func _bubble_guide() -> void:
 	var icons := Control.new()
 	icons.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ui.add_child(icons)
-	var kinds := ["orange","blue","white","glint","path"]
+	var kinds := ["orange","blue","white","heading"]
 	icons.draw.connect(func():
 		for i in kinds.size():
 			var at := Vector2(143,132+i*35)
-			if kinds[i] in ["glint","path"]:
-				Cues.paint(icons,at,Cues.GLINT if kinds[i]=="glint" else Cues.PATH)
+			if kinds[i]=="heading":
+				Cues.paint(icons,at,0)
 			else:
 				Art.draw_bubble(icons,at,kinds[i])
 	)
@@ -508,7 +508,6 @@ func _hud() -> void:
 		if attendant != null:
 			art.attendant_feet = art.locations.dialogue_position(attendant)
 	music.volume_db = walking_music_db
-	art.marker_cue = Cues.objective(current,art)
 	art.marker = 0 if current.source=="S02" else current.x
 	if current.source in ["S05","S06","S06-exit"]:
 		art.marker_y = 100.0 if current.source=="S06-exit" else 350.0
@@ -564,8 +563,8 @@ func _hud() -> void:
 		objective.text = book.route.arrival_steps.gate
 	if not checkpoint.boss.is_empty():
 		objective.text = checkpoint.boss.objective
-	objective.position = Vector2(12,332)
-	objective.size = Vector2(406,24)
+	objective.position = Vector2(32,332)
+	objective.size = Vector2(386,24)
 	objective.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	objective.add_theme_font_size_override("font_size",13)
 	objective.add_theme_color_override("font_color",Art.BUBBLE_COLORS.orange)
@@ -573,8 +572,11 @@ func _hud() -> void:
 	objective.add_theme_constant_override("outline_size",4)
 	objective.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ui.add_child(objective)
+	var heading := preload("res://scenes/ui/goal_heading.tscn").instantiate() as Control
+	heading.position = Vector2(-21,4)
+	objective.add_child(heading)
 	_location_bar(current.room)
-	action = _button("E",Rect2(584,280,38,36),_interact)
+	action = _button("Use",Rect2(514,278,108,40),_interact)
 	action.accessibility_name = "Interact"
 	action.tooltip_text = "E / A"
 	var key := PixelUI.frame(Color("#14223dba"),PAPER,4)

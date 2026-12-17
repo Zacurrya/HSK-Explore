@@ -1,45 +1,34 @@
-# World interaction cues
+# Objective and interaction HUD
 
-A small, gold four-point glint with a second spark means **use, inspect or learn**.
-A mint, open doorway with a lit step means **take this route**. Shape, not just
-colour, distinguishes the two. Speech bubbles are for people. The opening guide
-uses the exact two textures seen in play.
+The eight-direction tab belongs beside the **existing objective text**. It shows
+the bearing to one active walkable target, not a turn-by-turn route through
+walls. Entering reach hides the tab. Controls, reach, tap destinations, save
+flags and gates remain in the gameplay systems; the tab cannot intercept input.
+An available object or route gets one temporary action button: e.g. **Inspect
+chair**, **Use** or **Return**. On touch it is a button; on keyboard/controller it
+also shows the interaction key. There is no fixed legend or new footer.
 
-Use [InteractionCues](../scripts/journey/interaction_cues.gd). Draw at native
-resolution, centred on the authored marker, with nearest filtering. For new
-non-person objectives add the stable source ID to `INTERACTABLES` if the
-interaction is an object, or use the path default for entrances. Never parse
-the objective copy. Never bake a marker into the tile or prop below it. Keep
-the original foot target, approach, hit area and dialogue priority separate.
-The cue yields to the traveller if their silhouettes intersect. A cue must not
-reveal an unavailable choice or advance progress.
+- Do not hang starbursts, door pictograms or beacons above world positions.
+  Put real station signs on their fixtures. Do not paint objective arrows into
+  the tiles. Use the active objective's authored approach, not its decoration's
+  or overhead label's position. Never infer semantics from translated text.
+- Keep orange story bubbles, blue/white encounters, boss score stars and
+  physical art/light details. Do not point out the correct train door in the
+  carriage-number test. Vocabulary fixtures and return gates keep their editor
+  anchors and eligibility rules even though the anchors have no world art.
+- Mountain exits / objectives use an **interaction** boolean metadata flag on
+  their Marker2D, distinct from non-interactive lift/summit geometry. Walking
+  near a valid target reveals the existing descriptive action; the small tab
+  follows only the journal goal. Never advertise the locked ridge day trip.
+- Chongqing streets already have path-aware orbit navigation. Do not add a
+  second compass. Liziba's station footer shows a bearing on single-onward-route stops.
+  Where there are several equal choices, its hint and real signs name them;
+  nearby verbs select the actual door or fixture.
+- When adding an object or a route, preserve accessibility names and ensure
+  only the action actually performed is described. Keep assessment answers
+  out of the HUD until they have been earned.
 
-- **Campaign and Scene Preview:** the same Journey renderer handles active
-  goals, ticket machines, readers, Maglev doors, taxis, dining areas,
-  lockers, district paths and eligible return gates. A filled bottle changes
-  the glint to the onward doorway. A bag glint tracks the moving case, not a
-  new moving walk target. The two Longyang connectors appear after payment.
-  A shared vocabulary anchor still exposes its word in the editor; it never
-  shows a person's dots. The legacy shop marker named `Chevron` stores only a
-  coordinate. It is not artwork.
-- **Zhangjiajie:** each interactive destination keeps its saved `Beacon`.
-  Exits and the climb shortcut use doorways; overlooks, photography and the
-  call use glints. Lift construction markers and rest bays are not beacons.
-  The ridge trip remains gated by the photo.
-- **Chongqing:** rail entrances, street exits, fixtures and the river lookout
-  use the same two textures. On the district road use the travelling compass
-  instead of covering distant signed streets with doorway icons. An inn or a
-  table that is not available must not show a cue.
-- Leave actual road markings, conveyor directions, transit signage, the
-  bicycle and boat steering lessons, menu/history arrows, the moving moped
-  compass and narrative speech bubbles alone. They are **not** exit targets.
-
-## Verify
-
-`godot --headless --script tools/build_interaction_cues.gd` rebuilds the two
-tiny original pixel sprites. Import in the editor before testing. Run
-`PUDONG_TEST=1 XDG_DATA_HOME=$(mktemp -d) godot --headless --script tests/interaction_cues.gd`.
-Use a fresh data folder for every test. Run the relevant chapter traversal
-and interaction tests as well. For visual review capture matched 640×360 and
-844×390 frames of an object, an occupied doorway, an available return and
-both standalone previews. Check that letters, heads and sills remain clear.
+Test using separate clean user data folders. Run tests/interaction_cues.gd,
+the chapter traversal tests and tests/zhangjiajie_trail.gd. For screenshot
+comparisons, run tests/hud_cue_views.gd on a real display with PUDONG_TEST=1
+and SHOTS set to an existing absolute output directory.

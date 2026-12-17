@@ -2,7 +2,6 @@
 
 [ext_resource type="Texture2D" uid="uid://dobi3bgrv5j64" path="res://assets/art/backgrounds/zhangjiajie/bailong.png" id="bailong"]
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="Bubble"]
-[ext_resource type="Texture2D" uid="uid://6b8d814vlbwm" path="res://assets/art/ui/interaction_path.png" id="interaction_path"]
 [ext_resource type="PackedScene" path="res://scenes/chapter_08_zhangjiajie/parts/bailong_lift.tscn" id="Lift"]
 [ext_resource type="Texture2D" uid="uid://dmfeqwc6g6pg4" path="res://assets/art/props/zhangjiajie/pine_0.png" id="pine_0"]
 [ext_resource type="Texture2D" uid="uid://cnfvhs86boafh" path="res://assets/art/props/zhangjiajie/pine_1.png" id="pine_1"]
@@ -225,19 +224,9 @@ position = Vector2(640, 1131)
 [node name="Previous" type="Marker2D" parent="Exits" unique_id=1022238719]
 position = Vector2(55, 1300)
 metadata/destination = "shuirao_simen"
-
-[node name="Beacon" type="Sprite2D" parent="Exits/Previous" unique_id=855993787]
-z_index = 8
-texture_filter = 1
-position = Vector2(0, -24)
-texture = ExtResource("interaction_path")
+metadata/interaction = true
 
 [node name="Next" type="Marker2D" parent="Exits" unique_id=22012876]
 position = Vector2(640, 1164)
 metadata/destination = "yuanjiajie_ridge"
-
-[node name="Beacon" type="Sprite2D" parent="Exits/Next" unique_id=1677804699]
-z_index = 8
-texture_filter = 1
-position = Vector2(0, -24)
-texture = ExtResource("interaction_path")
+metadata/interaction = true

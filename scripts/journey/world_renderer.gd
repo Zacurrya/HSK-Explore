@@ -1,5 +1,4 @@
 extends "res://scripts/journey/layout_canvas.gd"
-const Cues := preload("res://scripts/journey/interaction_cues.gd")
 
 const RainyArrival := preload("res://scripts/chapter_01_arrival/rainy_arrival.gd")
 const PEOPLE := preload("res://assets/art/characters/crowds/pudong_people.png")
@@ -152,7 +151,6 @@ var boss: Dictionary
 var boss_skins := {}
 var discovery := Vector2.ZERO
 var marker := 0.0
-var marker_cue: Texture2D = Cues.PATH
 var marker_y := 193.0
 var encounters: Array = []
 var show_prompts := false
@@ -249,7 +247,6 @@ func _draw() -> void:
 	if not is_instance_valid(locations) or not locations.visible or not is_instance_valid(locations.current):
 		paint_rect(Rect2(0,0,640,360),NIGHT)
 	var offset := scroll()
-	var claim_cue := Vector2.ZERO
 	if room=="link_walk":
 		for i in range(int(offset/640),mini(3,ceili((offset+640)/640))):
 			draw_set_transform(Vector2(i*640-offset,0))
@@ -260,7 +257,7 @@ func _draw() -> void:
 		_immigration()
 	elif room=="S05":
 		draw_set_transform(Vector2(0,-vertical_scroll()))
-		claim_cue = _baggage_hall()+Vector2(offset,0)
+		_baggage_hall()
 	elif airport():
 		var first := int(offset/640)
 		for i in range(first,mini(ceili((offset+640)/640.0),ROOMS.size())):
@@ -409,19 +406,10 @@ func _draw() -> void:
 			_bubble(badge,"orange",true)
 		paint_rect(Rect2(badge.x-17,badge.y-24,34,13),NIGHT)
 		paint_string(TEXT,badge+Vector2(-24,-14),"BOSS",HORIZONTAL_ALIGNMENT_CENTER,48,10,GOLD)
-	elif marker > 0 and absf(marker-feet.x) < 470:
+	elif show_prompts and story_npc and marker > 0 and absf(marker-feet.x) < 470:
 		var point := Vector2(marker,marker_y-58)
-		if room=="S05" and marker_cue==Cues.GLINT and not picked:
-			point = claim_cue
-		elif room=="S09-metro" and reader.state=="machine":
-			# The machine sits just below the route board; keep the words clear.
-			point = reader.target(self)-Vector2(0,91)
-		elif room in reader.ROOMS and reader.state=="ticket":
-			point = location_point("Environment/Reader/Pad",point)+Vector2(11,-75)
-		elif room=="day_suzhou_market":
+		if room=="day_suzhou_market":
 			point = Vector2(320,57)
-		elif room=="day_pingjiang" and not story_npc:
-			point = Vector2(marker,marker_y-10)
 		elif day.stage=="rail_desk":
 			point = location_point("Environment/TicketOffice/Bubble",point)
 		elif not day.npc.is_empty():
@@ -430,25 +418,10 @@ func _draw() -> void:
 			point = Vector2(320,91)
 		elif room=="hotel_room" and phone_ringing:
 			point = Vector2(208,115)
-		if story_npc:
-			if not is_instance_valid(locations) or locations.story_bubble(room,day.stage)==null:
-				_bubble(point,"orange",active_encounter<0)
-		elif room=="S09-metro" and reader.state=="open":
-			for entry in ["Stairs","Escalator"]:
-				_objective(location_point("Exits/"+entry,point)-Vector2(0,62))
-		else:
-			_objective(point,marker_cue)
-	elif room=="maglev_platform" and marker == -1:
-		for door in CARRIAGE_DOORS:
-			_objective(Vector2(door,36))
+		if not is_instance_valid(locations) or locations.story_bubble(room,day.stage)==null:
+			_bubble(point,"orange",active_encounter<0)
 	if not show_prompts:
 		return
-	if discovery!=Vector2.ZERO and (not is_instance_valid(locations) or not locations.has_object_bubble(room)):
-		_objective(discovery,Cues.GLINT)
-	for exit in day.exits:
-		_objective(Vector2(exit.x,exit.y-16),Cues.GLINT if exit.to=="locker" else Cues.PATH)
-	if is_instance_valid(day.return_gate):
-		_objective(day.return_gate.position-Vector2(0,18))
 	for index in encounters.size():
 		var item: Dictionary = encounters[index]
 		if is_instance_valid(locations) and locations.has_dialogue_bubble(item.get("dialogue_id","")):
@@ -457,11 +430,6 @@ func _draw() -> void:
 			var x := float(item.x)+zone(item.section)*640
 			if (Vector2(x,item.y).distance_to(feet)<100 if room=="S05" else absf(x-feet.x)<380):
 				_bubble(Vector2(x,item.y-58),item.type,index==active_encounter)
-
-func _objective(at: Vector2, cue: Texture2D = Cues.PATH) -> void:
-	var point := at.round()+Vector2(0,roundf(sin(elapsed*3)))
-	if Cues.clear_of_player(point,feet):
-		Cues.paint(self,point,cue)
 
 func _bubble(at: Vector2, kind: String, active: bool) -> void:
 	draw_bubble(self,at,kind,active)
@@ -626,8 +594,7 @@ func _terminal_fixtures(section: String) -> void:
 			person(1,1,165,206,34)
 
 # Existing raster carousel and luggage art, repeated in a walkable six-belt hall.
-func _baggage_hall() -> Vector2:
-	var claim_cue := Vector2.ZERO
+func _baggage_hall() -> void:
 	layout_chunk("baggage_claim",_baggage_layout)
 	if not native_has("native_baggage_signs") and not native_has("terminal_strip_baggage"):
 		_sign(18,8,"行李提取 / BAGGAGE RECLAIM")
@@ -647,10 +614,6 @@ func _baggage_hall() -> Vector2:
 			var phase := fposmod(elapsed*.6+j*TAU/3+i,TAU)
 			var bag := center+Vector2(105*cos(phase),25*sin(phase))
 			prop(17+((j if i==2 else j+i)%3),bag.x,bag.y)
-			if i==2 and j==2:
-				# The whole carousel is already a tap target. Track only the
-				# player's case without moving its walkable pickup position.
-				claim_cue = bag-Vector2(0,36)
 		person(1,i%4,center.x+104,center.y+69,32)
 		if i==2:
 			person(3,2,center.x-95,center.y+68)
@@ -664,7 +627,6 @@ func _baggage_hall() -> Vector2:
 	for item in encounters:
 		if item.section=="S05" and not item.get("native_actor",false):
 			person(1,0,item.x,item.y)
-	return claim_cue
 
 
 func _baggage_layout() -> void:
@@ -797,8 +759,6 @@ func _descent() -> void:
 	DayArt.place(self,DayArt.TERMINAL,4,15,4,2,0,84)
 	DayArt.place(self,DayArt.TERMINAL,4,15,4,2,512,235)
 	paint_texture(preload("res://assets/art/props/descent.png"),Vector2.ZERO)
-	if marker>0:
-		_objective(Vector2(595,196))
 
 func _ticket_overlay() -> void:
 	# Lift the ticket in screen space over the existing platform camera.

@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/ui/goal_heading.tscn" id="Heading"]
 [ext_resource type="Script" path="res://scripts/chapter_09_chongqing/liziba_route.gd" id="Route"]
 [ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="Font"]
 
@@ -57,6 +58,12 @@ theme_override_colors/font_color = Color(0.76,0.85,0.84,1)
 theme_override_fonts/font = ExtResource("Font")
 theme_override_font_sizes/font_size = 11
 clip_text = true
+
+[node name="GoalHeading" parent="UI/Margin" instance=ExtResource("Heading")]
+offset_left=12.0
+offset_top=338.0
+offset_right=28.0
+offset_bottom=354.0
 
 [node name="Interact" type="Button" parent="UI/Margin"]
 visible = false

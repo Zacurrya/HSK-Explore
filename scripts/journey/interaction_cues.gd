@@ -1,39 +1,60 @@
-extends RefCounted
-## Visuals only. Feet, prompt reach and interaction priority belong to the
-## original hosts. Never derive a cue from translated HUD / dialogue text.
-const GLINT := preload("res://assets/art/ui/interaction_glint.png")
-const PATH := preload("res://assets/art/ui/interaction_path.png")
-const INTERACTABLES := [
-	"S05","S07","S10-hotel-phone","S12-night-minibar","S12-night-bread","S12-night-water",
-	"J-bed","J-potters_room","J-bund","J-tower_view","J-suzhou_pond","J-suzhou_waiting_room",
-]
+extends Control
+## One non-interactive pixel direction tab INSIDE the existing objective HUD.
+## Never draws a destination in world space or owns an input / gameplay gate.
+const INK := Color("#172431")
+const EDGE := Color("#536570")
+const PAPER := Color("#f6eedf")
+const DIRS := ["right","down and right","down","down and left","left","up and left","up","up and right"]
+const OBJECTS := ["S05","S07","S10-hotel-phone","S12-night-minibar","S12-night-bread","S12-night-water",
+	"J-bed","J-potters_room","J-bund","J-tower_view","J-suzhou_pond","J-suzhou_waiting_room"]
+var sector := -1
 
-static func objective(stop: Dictionary, art) -> Texture2D:
-	# An NPC's speech bubble always takes precedence in WorldRenderer.
-	if stop.source=="S02-water":
-		return PATH if stop.get("filled",false) else GLINT
-	if art.room in art.reader.ROOMS and art.reader.state in ["machine","ticket"]:
-		return GLINT
-	return GLINT if stop.source in INTERACTABLES else PATH
+static func is_object(stop: Dictionary, art) -> bool:
+	if stop.source=="S02-water":return not stop.get("filled",false)
+	if art.room in art.reader.ROOMS and art.reader.state in ["machine","ticket"]:return true
+	return stop.source in OBJECTS
 
-static func clear_of_player(center: Vector2, feet: Vector2) -> bool:
-	# Leave the avatar and the handle of the suitcase readable. A nearby
-	# interact prompt takes over when a marker would cover the player.
-	return absf(center.x-feet.x)>28 or center.y<feet.y-64 or center.y>feet.y+12
+func _ready() -> void:
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	focus_mode = Control.FOCUS_NONE
+	hide()
 
-static func paint(canvas: CanvasItem, center: Vector2, texture: Texture2D) -> void:
-	canvas.draw_texture(texture,(center-texture.get_size()*0.5).round())
+func point(delta:Vector2, show_direction:bool) -> void:
+	var next := posmod(roundi(delta.angle()/(PI*.25)),8) if show_direction and delta.is_finite() and delta.length_squared()>1 else -1
+	if next==sector:return
+	sector=next
+	visible=sector>=0
+	accessibility_name = "Objective: "+DIRS[sector] if visible else ""
+	queue_redraw()
 
-static func attach(anchor: Marker2D, texture: Texture2D) -> void:
-	var cue := Sprite2D.new()
-	cue.name = "InteractionCue"
-	cue.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	cue.texture = texture
-	cue.position = Vector2(0,-18)
-	cue.z_index = 4
-	anchor.add_child(cue)
+func _draw() -> void:
+	if sector>=0:paint(self,Vector2(8,8),sector)
 
-static func refresh(anchor: Marker2D, feet: Vector2, enabled := true) -> void:
-	var cue := anchor.get_node_or_null("InteractionCue") as Sprite2D
-	if cue!=null:
-		cue.visible = enabled and clear_of_player(anchor.position+cue.position,feet)
+static func paint(canvas:CanvasItem, at:Vector2, heading:int) -> void:
+	# Solid two-tone background keeps the 8-direction chevron readable on both
+	# marble and dark footpaths. No spinning, pulsing, shine, or colour-only state.
+	var p := at.round()
+	canvas.draw_rect(Rect2(p+Vector2(-8,-6),Vector2(16,12)),EDGE)
+	canvas.draw_rect(Rect2(p+Vector2(-7,-7),Vector2(14,14)),EDGE)
+	canvas.draw_rect(Rect2(p+Vector2(-7,-5),Vector2(14,10)),INK)
+	canvas.draw_rect(Rect2(p+Vector2(-6,-6),Vector2(12,12)),INK)
+	var mask := ["..##...", "...##..", "....##.", ".....##", "....##.", "...##..", "..##..."] if heading%2==0 else [".##....","..##...", "...##.#", "....###", ".....##", "..#####", "..#####"]
+	for y in mask.size():
+		for x in mask[y].length():
+			if mask[y][x]=="#":
+				var px := (Vector2(x-4,y-3)).rotated(floori(heading/2.0)*PI*.5).round()
+				canvas.draw_rect(Rect2(p+px,Vector2.ONE),PAPER)
+
+## Guide to walkable targets, not the visual mount point on a fixture. Never
+## steer toward the answer on a ticket-reading / carriage-identification test.
+static func campaign_target(g) -> Vector2:
+	var a=g.art
+	if not g.walking or not a.show_prompts or a.story_npc or not g.checkpoint.boss.is_empty() or a.marker<=0 or a.room in a.hongqiao.dining.ROOMS:return Vector2.INF
+	if a.room in a.reader.ROOMS:
+		if a.reader.state in ["machine","ticket"]:return a.reader.target(a)
+		if a.room=="S09-metro" and a.reader.state=="open":
+			var stairs:Vector2=a.location_point("Exits/Stairs",Vector2.INF)
+			var belt:Vector2=a.location_point("Exits/Escalator",Vector2.INF)
+			return stairs if a.feet.distance_squared_to(stairs)<a.feet.distance_squared_to(belt) else belt
+	if g.current.source=="S02-water" and a.feet.x<640:return Vector2(544,a.feet.y)
+	return Vector2(g.current.x,g.current.get("y",231))

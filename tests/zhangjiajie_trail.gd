@@ -222,7 +222,7 @@ func run() -> void:
 	assert(game.places.current.get_node("Environment/Shaft/World/Lift/CentralCar").position.y > -10)
 	game._process(2.2)
 	assert(game.places.current_key=="yuanjiajie_ridge")
-	assert(not game.places.current.get_node("Exits/Trip/Beacon").visible)
+	assert(not game.available(game.places.current.get_node("Exits/Trip")))
 	use("NPCs/Hiker","talk")
 	game.advance()
 	assert(game.get_node("Voice").stream)

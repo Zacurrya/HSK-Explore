@@ -1,6 +1,5 @@
 @tool
 extends Node2D
-const Cues := preload("res://scripts/journey/interaction_cues.gd")
 ## Saved visual and interaction anchor; drag this scene onto an NPC or prop.
 @export_enum("white","blue","orange") var kind: String = "white":
 	set(value):
@@ -30,10 +29,6 @@ func _refresh() -> void:
 		for part in ["Fill","Outline","Dot1","Dot2","Dot3"]:
 			get_node(part).visible = vocabulary_word.is_empty()
 		queue_redraw()
-
-func _draw() -> void:
-	if not vocabulary_word.is_empty():
-		Cues.paint(self,Vector2.ZERO,Cues.GLINT)
 
 func set_prompt(enabled: bool, active := true, color_kind := "") -> void:
 	visible = enabled

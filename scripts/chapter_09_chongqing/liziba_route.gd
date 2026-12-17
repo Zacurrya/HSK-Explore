@@ -1,5 +1,4 @@
 extends Node2D
-const Cues := preload("res://scripts/journey/interaction_cues.gd")
 ## Local released-to-preview route. No save write, no edits to Journey state.
 signal route_exited(destination: String)
 signal room_changed(destination: String)
@@ -27,6 +26,7 @@ const SPEED := 138.0
 @onready var title: Label = $UI/Margin/Title
 @onready var cue: Label = $UI/Margin/Cue
 @onready var interact_button: Button = $UI/Margin/Interact
+@onready var heading := $UI/Margin/GoalHeading
 @onready var blackout: ColorRect = $Transition/Veil
 
 var space: Node2D
@@ -89,8 +89,6 @@ func open_room(id: String, enter := "StreetEntry") -> void:
 		train.position.x = -72.0+railway_time*4.75 if id=="cq_liziba_viewpoint" else 20.0
 	ride_time = -1.0
 	nearest = null
-	for anchor: Marker2D in space.get_node("Exits").get_children():
-		Cues.attach(anchor,Cues.GLINT if anchor.name=="WatchTrain" else Cues.PATH)
 	title.text = space.get_meta("title")
 	cue.text = space.get_meta("hint")
 	if is_instance_valid(touch):
@@ -165,11 +163,17 @@ func _update_target() -> void:
 	nearest = null
 	var best := 34.0
 	for m: Marker2D in space.get_node("Exits").get_children():
-		Cues.refresh(m,feet)
 		var d := feet.distance_to(m.position)
 		if d<best:
 			nearest = m
 			best = d
+	# The viewpoint offers three equal choices; its text names them rather
+	# than silently picking one. The onward route in each other room is clear.
+	var main := {"cq_liziba_stairs":"Landing","cq_liziba_lift":"Doors","cq_liziba_concourse":"Platform","cq_liziba_platform":"Train","cq_liziba_arrival":"UpperStreet"}
+	var aim:Node2D=space.get_node_or_null("Exits/"+String(main[room_id])) if main.has(room_id) else null
+	if aim!=null:heading.point(aim.position-feet,aim!=nearest and not exit_delivered)
+	else:heading.point(Vector2.ZERO,false)
+	cue.offset_left=32 if heading.visible else 12
 	interact_button.visible = is_instance_valid(nearest)
 	if interact_button.visible:
 		interact_button.text = {
@@ -236,6 +240,8 @@ func interact() -> void:
 			_start_ride()
 		return
 	if to=="cq_jiaochangkou_upper":
+		heading.point(Vector2.ZERO,false)
+		cue.offset_left=12
 		exit_delivered = true
 		title.text = "JIAOCHANGKOU  •  UPPER STREET"
 		cue.text = "Transfer complete. The upper street leads towards Shibati."
@@ -319,6 +325,8 @@ func _start_ride() -> void:
 	film = RailFilm.new()
 	add_child(film)
 	move_child(film,$UI.get_index())
+	heading.point(Vector2.ZERO,false)
+	cue.offset_left=12
 	ride_time = 0.0
 	title.text = "LINE 2  •  LIZIBA → JIAOCHANGKOU"
 	cue.text = "Along the Jialing River"

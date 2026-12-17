@@ -3,7 +3,6 @@
 [ext_resource type="Texture2D" uid="uid://cy2qi8qlbe5fp" path="res://assets/art/props/zhangjiajie/bench.png" id="bench"]
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="Bubble"]
 [ext_resource type="Texture2D" uid="uid://ci2lfox3kmhus" path="res://assets/art/backgrounds/zhangjiajie/forest_gate.png" id="forest_gate"]
-[ext_resource type="Texture2D" uid="uid://6b8d814vlbwm" path="res://assets/art/ui/interaction_path.png" id="interaction_path"]
 [ext_resource type="Texture2D" uid="uid://dmfeqwc6g6pg4" path="res://assets/art/props/zhangjiajie/pine_0.png" id="pine_0"]
 [ext_resource type="Texture2D" uid="uid://cnfvhs86boafh" path="res://assets/art/props/zhangjiajie/pine_1.png" id="pine_1"]
 [ext_resource type="Texture2D" uid="uid://bj32qgoppxlah" path="res://assets/art/props/zhangjiajie/pine_3.png" id="pine_3"]
@@ -277,19 +276,9 @@ position = Vector2(781, 228)
 [node name="Trip" type="Marker2D" parent="Exits" unique_id=2068598896]
 position = Vector2(227, 442)
 metadata/destination = "tianmen_ladder"
-
-[node name="Beacon" type="Sprite2D" parent="Exits/Trip" unique_id=1451834939]
-z_index = 8
-texture_filter = 1
-position = Vector2(0, -24)
-texture = ExtResource("interaction_path")
+metadata/interaction = true
 
 [node name="Next" type="Marker2D" parent="Exits" unique_id=1714862953]
 position = Vector2(882, 223)
 metadata/destination = "golden_whip_stream"
-
-[node name="Beacon" type="Sprite2D" parent="Exits/Next" unique_id=1820027268]
-z_index = 8
-texture_filter = 1
-position = Vector2(0, -24)
-texture = ExtResource("interaction_path")
+metadata/interaction = true

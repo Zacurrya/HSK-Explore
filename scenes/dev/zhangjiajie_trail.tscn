@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/ui/goal_heading.tscn" id="Heading"]
 [ext_resource type="Script" path="res://scripts/chapter_08_zhangjiajie/trail_preview.gd" id="Control"]
 [ext_resource type="Script" path="res://scripts/journey/location_host.gd" id="Host"]
 [ext_resource type="PackedScene" path="res://scenes/ui/touch_joystick.tscn" id="Stick"]
@@ -93,6 +94,12 @@ offset_bottom = 43.0
 theme_override_colors/font_color = Color(1.0, 0.73, 0.4, 1)
 theme_override_font_sizes/font_size = 12
 mouse_filter = 2
+
+[node name="GoalHeading" parent="HUD/Header" instance=ExtResource("Heading")]
+offset_left = 10.0
+offset_top = 23.0
+offset_right = 26.0
+offset_bottom = 39.0
 
 [node name="Close" type="Button" parent="HUD"]
 anchor_left = 1.0

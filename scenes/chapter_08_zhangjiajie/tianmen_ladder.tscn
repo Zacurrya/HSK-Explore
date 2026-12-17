@@ -15,8 +15,6 @@
 [ext_resource type="Texture2D" path="res://assets/art/props/zhangjiajie/tianmen_wishes.png" id="tianmen_wishes"]
 [ext_resource type="Texture2D" path="res://assets/art/props/zhangjiajie/waypost.png" id="waypost"]
 [ext_resource type="Texture2D" path="res://assets/art/props/zhangjiajie/shadow.png" id="shadow"]
-[ext_resource type="Texture2D" path="res://assets/art/ui/interaction_path.png" id="interaction_path"]
-[ext_resource type="Texture2D" path="res://assets/art/ui/interaction_glint.png" id="interaction_glint"]
 [ext_resource type="Texture2D" path="res://assets/art/props/zhangjiajie/tianmen_tablet.png" id="tianmen_tablet"]
 [ext_resource type="Texture2D" path="res://assets/art/props/zhangjiajie/bench.png" id="bench"]
 [ext_resource type="Texture2D" path="res://assets/art/props/zhangjiajie/pine_1.png" id="pine_1"]
@@ -195,22 +193,11 @@ position = Vector2(640, 6260)
 [node name="Previous" type="Marker2D" parent="Exits"]
 position = Vector2(374, 6251)
 metadata/destination = "wulingyuan_south_gate"
-
-[node name="Beacon" type="Sprite2D" parent="Exits/Previous"]
-position = Vector2(0, -24)
-z_index = 8
-texture_filter = 1
-texture = ExtResource("interaction_path")
+metadata/interaction = true
 
 [node name="Look" type="Marker2D" parent="Objectives"]
 position = Vector2(700, 6240)
-
-
-[node name="Beacon" type="Sprite2D" parent="Objectives/Look"]
-position = Vector2(0, -24)
-z_index = 8
-texture_filter = 1
-texture = ExtResource("interaction_glint")
+metadata/interaction = true
 
 [node name="Tablet1" type="Sprite2D" parent="Environment"]
 position = Vector2(475, 5603)
@@ -487,23 +474,11 @@ interaction_radius = 61.0
 
 [node name="Call" type="Marker2D" parent="Objectives"]
 position = Vector2(640, 280)
-
-
-[node name="Beacon" type="Sprite2D" parent="Objectives/Call"]
-position = Vector2(0, -24)
-z_index = 8
-texture_filter = 1
-texture = ExtResource("interaction_glint")
+metadata/interaction = true
 
 [node name="Descent" type="Marker2D" parent="Objectives"]
 position = Vector2(467, 312)
-
-
-[node name="Beacon" type="Sprite2D" parent="Objectives/Descent"]
-position = Vector2(0, -24)
-z_index = 8
-texture_filter = 1
-texture = ExtResource("interaction_path")
+metadata/interaction = true
 
 [node name="Footpath" type="TileMapLayer" parent="Environment"]
 z_index = -2

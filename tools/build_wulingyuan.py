@@ -112,12 +112,8 @@ vertical_alignment = 1''')
         if backx:s.mark('SpawnPoints','Returning',backx,backy)
     def goal(s,name,x,y,to=None):
         grp='Exits' if to is not None else 'Objectives'
-        s.mark(grp,name,x,y,'metadata/destination = "'+keys[to]+'"' if to is not None else '')
-        cue='interaction_path' if to is not None or name=='Descent' else 'interaction_glint'
-        if cue not in s.resources:
-            s.header+=res(cue,'assets/art/ui/'+cue+'.png')
-            s.resources.append(cue)
-        s.raw+=node('Beacon','Sprite2D',grp+'/'+name,pos(0,-24)+f'z_index = 8\ntexture_filter = 1\ntexture = ExtResource("{cue}")')
+        meta = ('metadata/destination = "'+keys[to]+'"\n' if to is not None else '')+'metadata/interaction = true'
+        s.mark(grp,name,x,y,meta)
     def foundation(s,y):
         for cell in area(0,y,s.w,s.h-y):s.bed[cell]=(R.randrange(12,16),0)
     def path(s,x,y,w,h,mat=0):

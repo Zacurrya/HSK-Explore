@@ -4,6 +4,7 @@ var game
 var nearby_fact: Dictionary = {}
 var nearby_guide: Node2D
 const Art := preload("res://scripts/journey/world_renderer.gd")
+const Cues := preload("res://scripts/journey/interaction_cues.gd")
 const MaglevPhase = preload("res://scripts/chapter_01_arrival/transit_journey.gd").MaglevPhase
 const Dialogue := preload("res://scripts/journey/dialogue_catalog.gd")
 const MINT := Color("#9ce6d8")
@@ -104,7 +105,32 @@ func _update_interaction() -> void:
 		game.art.discovery = Vector2.ZERO
 	game.action.disabled = game.art.hongqiao.dining.nearby(game.art).is_empty() and nearby_fact.is_empty() and nearby_guide==null and game.art.day.walks.nearby(game.art.feet).is_empty() and game.chapter.near_visitor().is_empty() and game.checkpoint.object_word.is_empty() and not _near() and game.encounter_index<0 and not (game.art.room=="S09-night-street" and (game.art.mounted_bike>=0 or game.art.nearby_bike()>=0))
 	game.action.visible = not game.action.disabled
-	game.action.text = "A" if not Input.get_connected_joypads().is_empty() else "E"
+	var heading = game.ui.get_node_or_null("Objective/GoalHeading")
+	if heading!=null:
+		var target := Cues.campaign_target(game)
+		heading.point(target-game.art.feet,target.is_finite() and game.art.feet.distance_to(target)>36)
+		heading.get_parent().position.x = 32 if heading.visible else 12
+	if game.action.visible:
+		var verb := "Interact"
+		if not game.checkpoint.object_word.is_empty():
+			var word:String=game.checkpoint.object_word
+			var gloss:String=game.book.words.get(word,["",""])[1]
+			verb = ("Inspect "+gloss.to_lower()) if not gloss.is_empty() and gloss.length()<=12 and not gloss.contains(";") else "Inspect"
+		elif nearby_guide!=null or not nearby_fact.is_empty() or game.encounter_index>=0:verb="Talk"
+		elif game.chapter.active and game.chapter.near_exit()!="":
+			verb="Return" if is_instance_valid(game.art.day.return_gate) and game.art.feet.distance_to(game.art.day.return_gate.position)<32 else "Go through"
+		elif game.art.story_npc and _near():verb="Talk"
+		elif _near() and Cues.is_object(game.current,game.art):verb="Use"
+		var key := "A" if not Input.get_connected_joypads().is_empty() else "E"
+		var is_touch := DisplayServer.is_touchscreen_available() or OS.has_feature("mobile")
+		game.action.text = verb if is_touch else key+"  "+verb
+		game.action.accessibility_name = verb
+		# Fit the one transient action, rather than reserve a permanent toolbar.
+		var font:Font=game.action.get_theme_font("font")
+		var width:=clampf(ceilf(font.get_string_size(game.action.text,HORIZONTAL_ALIGNMENT_LEFT,-1,game.action.get_theme_font_size("font_size")).x)+26.0,66,184)
+		game.action.position.x=622-width
+		game.action.size.x=width
+
 
 func _interact() -> void:
 	if not game.walking:

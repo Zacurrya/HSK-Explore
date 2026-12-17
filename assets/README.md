@@ -119,10 +119,10 @@ Use a `blank` beat with the answer, sentence with full-width blanks, pinyin with
 
 ### Checkpoints and object discovery
 
-- [World cues](../docs/INTERACTION_CUES.md) use a [gold glint](art/ui/interaction_glint.png) for objects and a [mint doorway](art/ui/interaction_path.png) for available paths. Both are native-scale transparent overlays, separate from NPC bubbles.
+- [Interaction cues](../docs/INTERACTION_CUES.md) use the objective HUD heading and contextual action label. World fixtures and routes do not have floating marker textures.
 
 - `data/checkpoints.json` maps a route source or `J-` stage ID to a boss. Each entry supplies the world position, traveller appearance, introduction and five sentence builders. Each round contains the English prompt, ordered word tiles, literal gloss and optional alternate orders. Use distinct tiles within each round and words introduced before the checkpoint. Three correct sentences unlock the exit. The `bosses` save section lasts for the current journey.
-- `data/object_words.json` maps a rendered room ID to lists of `[word, world_x, pointer_y, approach_y]`. The closest eligible fixture within 42 pixels of its approach point gets a gold glint when no story or conversation prompt is active. Each word must appear in the curriculum’s HSK 1 list and have a flashcard and both pronunciation clips.
+- `data/object_words.json` maps a rendered room ID to lists of `[word, world_x, pointer_y, approach_y]`. The closest eligible fixture within 42 pixels of its approach point gets an Inspect action in the HUD when no story or conversation prompt is active. Each word must appear in the curriculum’s HSK 1 list and have a flashcard and both pronunciation clips.
 - Run `PUDONG_TEST=1 XDG_DATA_HOME=$(mktemp -d) godot --headless --script tests/checkpoints.gd` to check the vocabulary list, object discovery, baggage handoff, retries and saved unlocks.
 
 ## Suzhou tile libraries

@@ -1,6 +1,5 @@
 extends Node2D
 ## Loads the authored location as an actual child scene. Static transforms belong to the scene.
-const Cues := preload("res://scripts/journey/interaction_cues.gd")
 const GREYBOX_CHAPTERS := {
   "hangzhou_station": "chapter_04_hangzhou",
   "hangzhou_guesthouse_lane": "chapter_04_hangzhou",
@@ -497,8 +496,8 @@ func sync_interaction_bubbles(art) -> void:
 			bubble.set_prompt(false)
 			continue
 		if not String(bubble.vocabulary_word).is_empty():
-			var focused: bool = art.show_prompts and bubble.applies_to(art.room) and art.discovery!=Vector2.ZERO
-			bubble.set_prompt(focused and dialogue_position(bubble).is_equal_approx(art.discovery) and Cues.clear_of_player(art.discovery,art.feet))
+			# Keep the editable vocabulary hit anchor; show its verb in the HUD only.
+			bubble.set_prompt(false)
 		elif not bubble.story_stage.is_empty():
 			bubble.set_prompt(art.show_prompts and art.story_npc and art.day.stage==bubble.story_stage and art.boss.is_empty() and absf(art.feet.x-dialogue_position(bubble).x)<470,true,"orange")
 		elif not bubble.story_room.is_empty():

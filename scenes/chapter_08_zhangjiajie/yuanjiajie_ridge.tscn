@@ -15,8 +15,6 @@
 [ext_resource type="Texture2D" path="res://assets/art/props/zhangjiajie/scrub_1.png" id="scrub_1"]
 [ext_resource type="Texture2D" path="res://assets/art/props/zhangjiajie/scrub_2.png" id="scrub_2"]
 [ext_resource type="Texture2D" path="res://assets/art/props/zhangjiajie/shadow.png" id="shadow"]
-[ext_resource type="Texture2D" path="res://assets/art/ui/interaction_path.png" id="interaction_path"]
-[ext_resource type="Texture2D" path="res://assets/art/ui/interaction_glint.png" id="interaction_glint"]
 
 [node name="yuanjiajie_ridge" type="Node2D" ]
 metadata/world_width = 1536
@@ -314,12 +312,7 @@ region_rect = Rect2(128, 1536, 64, 96)
 [node name="Trip" type="Marker2D" parent="Exits"]
 position = Vector2(1206, 303)
 metadata/destination = "tianmen_ladder"
-
-[node name="Beacon" type="Sprite2D" parent="Exits/Trip"]
-position = Vector2(0, -24)
-z_index = 8
-texture_filter = 1
-texture = ExtResource("interaction_path")
+metadata/interaction = true
 
 [node name="FromTianmen" type="Marker2D" parent="SpawnPoints"]
 position = Vector2(1292, 298)
@@ -332,32 +325,15 @@ position = Vector2(136, 385)
 [node name="Previous" type="Marker2D" parent="Exits"]
 position = Vector2(61, 367)
 metadata/destination = "bailong_station"
-
-[node name="Beacon" type="Sprite2D" parent="Exits/Previous"]
-position = Vector2(0, -24)
-z_index = 8
-texture_filter = 1
-texture = ExtResource("interaction_path")
+metadata/interaction = true
 
 [node name="Vista" type="Marker2D" parent="Objectives"]
 position = Vector2(545, 293)
-
-
-[node name="Beacon" type="Sprite2D" parent="Objectives/Vista"]
-position = Vector2(0, -24)
-z_index = 8
-texture_filter = 1
-texture = ExtResource("interaction_glint")
+metadata/interaction = true
 
 [node name="Photo" type="Marker2D" parent="Objectives"]
 position = Vector2(1458, 297)
-
-
-[node name="Beacon" type="Sprite2D" parent="Objectives/Photo"]
-position = Vector2(0, -24)
-z_index = 8
-texture_filter = 1
-texture = ExtResource("interaction_glint")
+metadata/interaction = true
 
 [node name="Ground" type="TileMapLayer" parent="Environment"]
 z_index = -6

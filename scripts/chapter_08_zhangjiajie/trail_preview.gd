@@ -1,5 +1,5 @@
 extends Control
-const Cues := preload("res://scripts/journey/interaction_cues.gd")
+@onready var heading := $HUD/Header/GoalHeading
 ## Save-isolated playable route. No chapter unlock or campaign save mutation.
 const Book := preload("res://scripts/journey/word_book.gd")
 const Traveller := preload("res://scripts/characters/traveller.gd")
@@ -58,7 +58,7 @@ func visit(key:String, returning:bool, spawn:String = "") -> void:
 	traveller.position = places.point("SpawnPoints/"+spawn,Vector2.ZERO)
 	for group in ["Exits","Objectives","NPCs"]:
 		for obj in places.current.get_node(group).get_children():
-			if obj.has_node("Beacon") or obj.has_node("InteractionBubble"):
+			if obj.get_meta("interaction",false) or obj.has_node("InteractionBubble"):
 				points.append(obj)
 	for obj in places.current.get_node("Environment").get_children():
 		if key==LADDER and obj.has_node("Inscription"):
@@ -180,22 +180,29 @@ func find_active() -> void:
 	active = null
 	for p in points:
 		if not available(p):
-			p.get_node("Beacon").hide()
 			continue
 		var dist := p.position.distance_to(traveller.position)
 		if p.has_node("InteractionBubble"):
 			p.z_index = 6 if p.position.y>traveller.position.y else 4
 			p.get_node("InteractionBubble").set_prompt(dist<155)
-		if p.has_node("Beacon"):
-			var cue := p.get_node("Beacon") as Sprite2D
-			cue.visible = Cues.clear_of_player(p.position+cue.position,traveller.position)
 		if dist < best:
 			active = p
 			best = dist
+	# The heading belongs to the current journal goal only: not every available
+	# detour, rest bay or exit. The action itself remains proximity-based.
+	var focus := "Exits/Next"
+	match places.current_key:
+		"wulingyuan_south_gate":focus = "Exits/Next" if book.encounter_completed("zjj.mei.gate") else "NPCs/Mei"
+		"yuanjiajie_ridge":focus = "Exits/Trip" if book.encounter_completed(PHOTO) else "Objectives/Photo"
+		"tianmen_ladder":focus = "Objectives/Descent" if book.encounter_completed(CALL) else "Objectives/Call"
+	var goal:Node2D = places.current.get_node_or_null(focus)
+	if goal!=null:heading.point(goal.position-traveller.position,active!=goal and available(goal))
+	else:heading.point(Vector2.ZERO,false)
+	$HUD/Header/Goal.offset_left = 30 if heading.visible else 11
 	action.visible = active != null
 	if active:
 		var verb := "Talk"
-		if active.has_node("Beacon"):
+		if active.get_meta("interaction",false):
 			var key := "back" if active.name=="Previous" else String(active.name).to_lower()
 			verb = content[places.current_key][key]
 		action.text = ("" if touch else "E   ")+verb

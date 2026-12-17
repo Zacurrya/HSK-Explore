@@ -13,7 +13,6 @@
 [ext_resource type="Texture2D" path="res://assets/art/props/zhangjiajie/scrub_2.png" id="scrub_2"]
 [ext_resource type="Texture2D" path="res://assets/art/props/zhangjiajie/scrub_3.png" id="scrub_3"]
 [ext_resource type="Texture2D" path="res://assets/art/props/zhangjiajie/shadow.png" id="shadow"]
-[ext_resource type="Texture2D" path="res://assets/art/ui/interaction_path.png" id="interaction_path"]
 
 [node name="shuirao_simen" type="Node2D" ]
 metadata/world_width = 928
@@ -225,22 +224,12 @@ position = Vector2(627, 422)
 [node name="Previous" type="Marker2D" parent="Exits"]
 position = Vector2(62, 301)
 metadata/destination = "golden_whip_stream"
-
-[node name="Beacon" type="Sprite2D" parent="Exits/Previous"]
-position = Vector2(0, -24)
-z_index = 8
-texture_filter = 1
-texture = ExtResource("interaction_path")
+metadata/interaction = true
 
 [node name="Next" type="Marker2D" parent="Exits"]
 position = Vector2(744, 352)
 metadata/destination = "bailong_station"
-
-[node name="Beacon" type="Sprite2D" parent="Exits/Next"]
-position = Vector2(0, -24)
-z_index = 8
-texture_filter = 1
-texture = ExtResource("interaction_path")
+metadata/interaction = true
 
 [node name="Ground" type="TileMapLayer" parent="Environment"]
 z_index = -6

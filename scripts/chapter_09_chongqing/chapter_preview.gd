@@ -1,6 +1,5 @@
 extends Node2D
 ## Draft-only state. Compiled campaign stages and save files remain untouched.
-const Cues := preload("res://scripts/journey/interaction_cues.gd")
 const Book := preload("res://scripts/journey/word_book.gd")
 const Traveller := preload("res://scripts/characters/traveller.gd")
 const Rail := preload("res://scenes/chapter_09_chongqing/liziba_preview.tscn")
@@ -169,15 +168,10 @@ func enter(room: String, spawn: String) -> void:
 	for marker in locations.current.get_node("Exits").get_children():
 		assert(scopes[room].exits.has(marker.name),"Undocumented exit "+room+"/"+marker.name)
 		markers[String(marker.name)] = marker.position
-		# The compass gives guidance, so do not hang a permanent beacon on
-		# every road exit. Existing preview rooms retain their current UI.
-		if room!=bike.ROAD:
-			Cues.attach(marker,Cues.PATH)
 	for key in ["RevealPoint"]+scopes[room].get("fixtures",{}).keys():
 		var point: Marker2D = locations.current.get_node_or_null("EncounterAnchors/"+key)
 		if point!=null:
 			markers[key] = point.position
-			Cues.attach(point,Cues.GLINT)
 	inn.arrive(self)
 	$Street.show()
 	$HUD.show()
@@ -256,15 +250,6 @@ func _process(dt: float) -> void:
 			if art.feet.distance_to(anchor(used))<radius(used):use(used)
 
 func frame() -> void:
-	for group in ["Exits","EncounterAnchors"]:
-		var authored: Node = locations.current.get_node_or_null(group)
-		if is_instance_valid(authored):
-			for target in authored.get_children():
-				if target is Marker2D:
-					var enabled := markers.has(String(target.name))
-					if target.name=="to_inn" and art.feet.distance_to(target.position)<=USE_RADIUS:
-						enabled = false
-					Cues.refresh(target,art.feet,enabled)
 	var p:Vector2 = art.feet
 	var dim:Vector2 = locations.authored_world_size()
 	# Let a traveller taking the central path see the whole clock above them.
@@ -546,7 +531,6 @@ func _hud() -> void:
 		if food.completed(self,"serve_two_tables") and not markers.has("hotpot_seat"):
 			var seat: Marker2D = locations.current.get_node("EncounterAnchors/hotpot_seat")
 			markers.hotpot_seat = seat.position
-			Cues.attach(seat,Cues.GLINT)
 		if food.completed(self,"share_hotpot"):goal = "Follow the Jiefangbei sign outside to the clock tower."
 		elif food.completed(self,"serve_two_tables"):goal = "Sit down for hotpot between the tables, or head outside."
 		elif food.completed(self,"cook_listen_order"):goal = "Listen to the order at each of the two tables."
