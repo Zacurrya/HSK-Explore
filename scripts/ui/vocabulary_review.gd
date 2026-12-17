@@ -1,6 +1,7 @@
 extends RefCounted
 ## vocabulary review; session owns persistent state and scene lifecycle.
 var game
+var hint_pool: Array = [] # Optional authored distractors, always filtered by the learner’s vocabulary.
 const PixelUI := preload("res://scripts/ui/pixel_ui.gd")
 const Ruby := preload("res://scripts/ui/pinyin_line.gd")
 const Icons := preload("res://scripts/ui/vocab_icons.gd")
@@ -79,6 +80,7 @@ func _close_book() -> void:
 		game._return_to_place()
 
 func _recall(word: String, prompt: String, done: Callable, question: Array = []) -> void:
+	hint_pool = []
 	if not game.book.words.has(word):
 		push_warning("Unknown recall target: "+word)
 		done.call()
@@ -158,7 +160,8 @@ func _choices() -> void:
 		game._ruby(game.recall_question[0],Rect2(65,225,510,39),17,11,game.recall_question[1])
 	else:
 		game._frame("CHOOSE THE WORD",game.book.words[game.answer][1])
-	game.options = game.book.records.keys()
+	game.options = hint_pool.filter(func(w): return w!=game.answer and game.book.records.has(w) and game.book.words.has(w))
+	if game.options.is_empty(): game.options = game.book.records.keys().filter(func(w): return game.book.words.has(w))
 	game.options.erase(game.answer)
 	game.options.shuffle()
 	game.options = game.options.slice(0,2)

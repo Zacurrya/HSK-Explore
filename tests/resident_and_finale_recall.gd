@@ -94,18 +94,35 @@ func _run() -> void:
 	game.art.feet=Vector2(game.current.x,game.current.y)
 	game._interact()
 	_button("Continue").pressed.emit()
-	assert(finale.rounds.size()==5 and finale.rounds[4].size()==2)
+	# This fixture has some exact rehearsed frames, not all fifteen. No unpractised grammar.
+	assert(finale.rounds.size()>5 and not finale._full())
 	prior=book.attempts
-	for i in range(5):
-		assert(game.recall_question.is_empty()==(i==4))
-		field=game.ui.find_children("*","LineEdit",true,false)[0]
-		if i==1: await _snap("finale-location")
-		if i==3: await _snap("finale-ongoing")
-		field.text_submitted.emit("错" if i==1 else game.answer)
-		if i<4 and _button("Continue")!=null: _button("Continue").pressed.emit()
+	var mistakes:=0
+	var contexts:=0
+	var guided:=0
+	for item: Array in finale.rounds:
+		if item.size()>3 and item[3]=="guided":
+			guided+=1
+			_button("Try it").pressed.emit()
+		if item.size()>3 and item[3]=="order":
+			assert(book.sentence_practised(item[2]))
+			game.learning_exercises._finish_order(item[2])
+		else:
+			var gap: bool = item.size()>3 and item[3]=="gap"
+			assert(game.recall_question.is_empty()!=gap)
+			field=game.ui.find_children("*","LineEdit",true,false)[0]
+			if gap: contexts+=1
+			if gap and contexts==2: await _snap("finale-location")
+			if gap and contexts==4: await _snap("finale-ongoing")
+			var miss: bool=gap and mistakes==0
+			if miss: mistakes+=1
+			field.text_submitted.emit("错" if miss else game.answer)
+			if not book.file.get_value("wuhan_finale","complete",false) and _button("Continue")!=null:
+				_button("Continue").pressed.emit()
+	assert(contexts>=4 and mistakes==1)
 	assert(book.file.get_value("wuhan_finale","complete",false))
-	assert(book.attempts==prior+5 and book.file.get_value("wuhan_finale","correct")==4 and book.file.get_value("wuhan_finale","questions")==5)
-	print("PASS: resident reminder, spaced recall, no repeated completion or unsolicited grading; four taught sentence frames, sparse-save fallback and 4/5 first-attempt tower score")
+	assert(book.attempts==prior+finale.rounds.size() and book.file.get_value("wuhan_finale","correct")==finale.rounds.size()-1-guided)
+	print("PASS: resident revisit, exact rehearsed frames, adaptive partial tower and first-attempt score")
 	game._clear()
 	game.queue_free()
 	await create_timer(.8).timeout

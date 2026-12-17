@@ -1333,6 +1333,16 @@ metadata/lane = Vector2(518, 607)
 metadata/route = PackedVector2Array(2232, 536, 2500, 536, 2500, 589, 2232, 588, 2232, 536)
 metadata/local_resident = "Zhou Ling"
 
+[node name="InteractionBubble" parent="NPCs/CafeRegular" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -66)
+z_index = 30
+kind = "blue"
+dialogue_id = "wuhan.fact.tower_rehearsal.06"
+interaction_offset = Vector2(0, 66)
+interaction_radius = 43.0
+room_keys = PackedStringArray("optics_valley_pedestrian_street")
+metadata/optional_recall = true
+
 [node name="Sprite" type="Sprite2D" parent="NPCs/CafeRegular" unique_id=1258463532]
 position = Vector2(0, -27)
 scale = Vector2(0.5625, 0.5625)

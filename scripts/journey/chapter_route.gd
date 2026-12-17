@@ -633,6 +633,7 @@ func run(beats: Array, index: int, done: Callable) -> void:
 		return
 	var a = game.art
 	match beat[0]:
+		"tower_rehearsal": wuhan_finale.rehearse(game,beat[1],next)
 		"river_crossing":
 			game._clear()
 			var shot := preload("res://scenes/chapter_02_shanghai/river_crossing.tscn").instantiate()

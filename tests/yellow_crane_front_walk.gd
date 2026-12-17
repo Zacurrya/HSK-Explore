@@ -30,6 +30,7 @@ func _test() -> void:
 	var bank: Array[String] = ["名字","左","碗","想","下午"]
 	for word in bank:
 		game.book.learn(word)
+		game.book.grade(word,true,"earlier-road")
 	game.stop = game.book.route.stops.size()
 	game.chapter.game = game
 	game.chapter.active = true

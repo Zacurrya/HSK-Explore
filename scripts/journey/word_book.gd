@@ -1,5 +1,6 @@
 extends RefCounted
 ## Introductions never count as successful recalls. Only the first attempt counts.
+signal prompt_graded(id: int, independently_correct: bool)
 const SAVE := "user://pudong_words.cfg"
 const INTERVALS := [600, 86400, 259200, 604800, 1209600, 2592000]
 var words := {}
@@ -102,6 +103,7 @@ func grade(word: String, correct: bool, place: String, count_chapter := true, pr
 	else:
 		entry.level = 0
 	entry.due = Time.get_unix_time_from_system() + (INTERVALS[entry.level - 1] if correct else 60)
+	if prompt_id>0: prompt_graded.emit(prompt_id,correct)
 	save()
 
 func due() -> Array:

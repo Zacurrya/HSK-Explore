@@ -103,7 +103,9 @@ func _run() -> void:
 	game.stop = game.book.route.stops.size()
 	game.book.file.set_value("book","electric_moped",true)
 	game.book.file.set_value("visited_suzhou","complete",true)
-	for word in ["名字","左","碗","想","下午"]: game.book.learn(word)
+	for word in ["名字","左","碗","想","下午"]:
+		game.book.learn(word)
+		game.book.grade(word,true,"earlier-road")
 	if mode=="stick":
 		root.size = Vector2i(844,390)
 		stick = preload("res://scenes/ui/touch_joystick.tscn").instantiate()
@@ -130,7 +132,7 @@ func _run() -> void:
 				assert(not block.has_point(person.position),str([stage,person.name,block]))
 			var bubble = person.get_node_or_null("InteractionBubble")
 			var id: String = bubble.dialogue_id if bubble!=null else ""
-			if id.begins_with("wuhan.lesson."): _lesson(id,person)
+			if id.begins_with("wuhan.lesson.city."): _lesson(id,person)
 		if i>0:
 			await _change(stage,true)
 			await _change(LEVELS[i-1],false)
@@ -143,6 +145,8 @@ func _run() -> void:
 	game._interact()
 	assert(_continue())
 	for i in 5:
+		for b in game.ui.find_children("*","Button",true,false):
+			if b.text=="Try it": b.pressed.emit(); break
 		var field := root.gui_get_focus_owner() as LineEdit
 		assert(field!=null and game.book.records.has(game.answer))
 		field.text_submitted.emit(game.answer)

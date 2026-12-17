@@ -933,6 +933,16 @@ metadata/lane = Vector2(210, 284)
 metadata/route = PackedVector2Array(479, 228, 789, 228, 789, 266, 479, 266, 479, 228)
 metadata/local_resident = "Tu Lan"
 
+[node name="InteractionBubble" parent="NPCs/NoodleQueue" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -66)
+z_index = 30
+kind = "blue"
+dialogue_id = "wuhan.fact.tower_rehearsal.07"
+interaction_offset = Vector2(0, 66)
+interaction_radius = 43.0
+room_keys = PackedStringArray("dream_plaza_food_entertainment")
+metadata/optional_recall = true
+
 [node name="Sprite" type="Sprite2D" parent="NPCs/NoodleQueue" unique_id=2016920330]
 position = Vector2(0, -27)
 scale = Vector2(0.5625, 0.5625)

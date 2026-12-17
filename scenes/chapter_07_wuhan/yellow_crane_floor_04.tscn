@@ -397,6 +397,16 @@ metadata/pace = 35.0
 metadata/lane = Vector2(508, 579)
 metadata/route = PackedVector2Array(295, 526, 421, 526, 421, 561, 295, 561, 295, 526)
 
+[node name="InteractionBubble" parent="NPCs/BrushStudent" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -66)
+z_index = 30
+kind = "blue"
+dialogue_id = "wuhan.fact.tower_rehearsal.05"
+interaction_offset = Vector2(0, 66)
+interaction_radius = 43.0
+room_keys = PackedStringArray("yellow_crane_floor_04")
+metadata/optional_recall = true
+
 [node name="Sprite" type="Sprite2D" parent="NPCs/BrushStudent" unique_id=946470028]
 position = Vector2(0, -27)
 scale = Vector2(0.5625, 0.5625)

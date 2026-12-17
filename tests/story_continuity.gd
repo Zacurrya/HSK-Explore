@@ -47,6 +47,8 @@ func _test() -> void:
 	var bank := ["你","三","看","茶"]
 	for word in bank:
 		game.book.learn(word)
+		game.book.grade(word,true,"earlier-road")
+	var earlier_attempts: int=game.book.attempts
 	var known: Array = game.book.records.keys()
 	_meet("huangshan_summit")
 	assert(_has_text("Jingdezhen"))
@@ -55,10 +57,12 @@ func _test() -> void:
 	await create_timer(1.0).timeout
 	assert(game.chapter.stage=="road_jingdezhen")
 	assert(game.book.file.get_value("moped_checkpoints","huangshan_summit",false))
-	assert(game.book.attempts==0)
+	assert(game.book.attempts==earlier_attempts)
 	_meet(TOWER)
 	_continue()
 	for word in bank:
+		for b in game.ui.find_children("*","Button",true,false):
+			if b.text=="Try it": b.pressed.emit(); break
 		var answer := root.gui_get_focus_owner() as LineEdit
 		assert(answer!=null and game.answer==word)
 		answer.text_submitted.emit(game.book.words[word][0])

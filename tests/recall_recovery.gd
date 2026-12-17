@@ -83,6 +83,7 @@ func _run() -> void:
 	_check(calls==4 and not book.file.get_value("wuhan_finale","complete",false))
 	for word in ["名字","你","左"]:
 		book.learn(word)
+	book.grade("左",true,"test")
 	book.grade("你",false,"test")
 	for turn in 4:book.grade("名字",true,"test")
 	last.start(game,_done)

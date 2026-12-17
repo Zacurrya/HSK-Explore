@@ -72,6 +72,7 @@ func _run() -> void:
 		if stage=="yellow_crane_floor_05":
 			assert(_click(game.ui,"Continue"))
 			for step in 8:
+				_click(game.ui,"Try it")
 				var prompt := root.gui_get_focus_owner() as LineEdit
 				if prompt==null:
 					break

@@ -127,6 +127,8 @@ func _test() -> void:
 	_meet(TOWER)
 	_button("Continue")
 	for i in 5:
+		for b in game.ui.find_children("*","Button",true,false):
+			if b.text=="Try it": b.pressed.emit(); break
 		var field := root.gui_get_focus_owner() as LineEdit
 		if field==null: break
 		field.text_submitted.emit(game.answer)
