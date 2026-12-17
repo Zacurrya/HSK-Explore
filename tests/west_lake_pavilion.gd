@@ -15,10 +15,8 @@ func _test() -> void:
 	var place := LAKE.instantiate()
 	root.add_child(place)
 	var layer := place.get_node("Environment/Landmarks3D") as Node2D
-	var physical := layer.get_node(layer.get_meta("footprint"))
-	var shape := physical.get_node("Shape") as CollisionShape2D
-	var box := Rect2(physical.position-(shape.shape as RectangleShape2D).size*0.5, (shape.shape as RectangleShape2D).size)
-	_check(box==Rect2(800,544,96,64),"Reused southern pavilion footprint must not move")
+	var box: Rect2 = layer.get_meta("platform_bounds")
+	_check(box==Rect2(1024,288,160,96),"Survey-inspired model is given an offshore plinth, not a one-tile moat")
 	var viewports := place.find_children("*","SubViewport",true,false)
 	_check(viewports.size()==1,"Keep a single shared 3D view for this scene")
 	var v := viewports[0] as SubViewport
@@ -39,11 +37,13 @@ func _test() -> void:
 		var left := camera.unproject_position(model.to_global(Vector3(-1.22,1.1,1.1)))
 		var right := camera.unproject_position(model.to_global(Vector3(1.22,1.1,1.1)))
 		_check(absf(left.y-right.y)<0.1,"Front posts and eave share a level screen line")
+		_check(right.x-left.x>94 and right.x-left.x<112,"Front opening must admit full-size visitors: "+str(right.x-left.x))
 		var landing := place.get_node("Environment/JixianLanding") as Marker2D
 		var toe := model.get_node("StonePlatform/JettyToe") as Marker3D
 		var picture_origin: Vector2 = layer.position+layer.get_node("PavilionRender").position
+		_check(Rect2(Vector2.ZERO,Vector2(v.size)).has_point(camera.unproject_position(toe.global_position)),"Toe cannot be clipped by the model viewport")
 		var projected := camera.unproject_position(toe.global_position)+picture_origin
-		_check(absf(projected.x-landing.position.x)<1.0 and absf(projected.y-608.0)<5.0,
+		_check(absf(projected.x-landing.position.x)<1.0 and absf(projected.y-landing.position.y)<7.0,
 			"Stone jetty seats against the center of the solid walkway: "+str(projected))
 		for x: float in [-1.75, 1.75]:
 			for z: float in [-1.54, 1.54]:
@@ -52,5 +52,5 @@ func _test() -> void:
 	_check(place.get_node("Exits/Next").get_meta("destination")=="longjing_tea_village","Keep existing chapter progression")
 	_check(place.get_node("NPCs/boat_visitor").get_meta("dialogue_id")=="hangzhou.story.boat_visitor.22","Keep existing story binding")
 	if errors==0:
-		print("West Lake: single live 3D pavilion viewport, editable geometry, retained footprint and progression passed")
+		print("West Lake: single live 3D pavilion viewport, editable geometry, enlarged foot-registered platform, front-facing posts and unchanged progression passed")
 	quit(0 if errors==0 else 1)

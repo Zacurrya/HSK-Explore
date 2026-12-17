@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/chapter_04_hangzhou/west_lake_arrival.gd" id="Film"]
+[ext_resource type="Texture2D" path="res://assets/art/cinematics/hangzhou/jixian_first_water.png" id="Plate"]
+[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="Font"]
+
+[node name="WestLakeApproach" type="CanvasLayer"]
+layer = 18
+script = ExtResource("Film")
+
+[node name="View" type="SubViewportContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture_filter = 1
+
+[node name="Shot" type="SubViewport" parent="View"]
+size = Vector2i(640,360)
+disable_3d = true
+gui_disable_input = true
+render_target_update_mode = 4
+
+[node name="Painting" type="Sprite2D" parent="View/Shot"]
+texture_filter = 1
+centered = false
+texture = ExtResource("Plate")
+
+[node name="Start" type="Marker2D" parent="View/Shot"]
+position = Vector2(-3,-18)
+
+[node name="End" type="Marker2D" parent="View/Shot"]
+position = Vector2(-29,-2)
+
+[node name="Shade" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.05,0.09,0.105,1)
+
+[node name="Skip" type="Button" parent="."]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -76.0
+offset_top = -43.0
+offset_right = -8.0
+offset_bottom = -4.0
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 15
+text = "Skip"
+flat = true

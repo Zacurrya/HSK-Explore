@@ -14,13 +14,22 @@ walking rooms can also be opened separately from Scene Preview.
 - **Guesthouse.** Walk either covered gallery around a planted water court,
   visit the breakfast counter and family, or take the far door. The fade
   represents travelling to West Lake, not two adjacent real-world buildings.
+  On the first outward trip an optional-to-watch painted shot looks west
+  from Hubin One Park; skipping or finishing it reaches the same landing.
 - **West Lake.** An optional guide meets the player beside the water and
   waits for them on the way to the pavilion. The 水 offer is not a toll.
-  This is a compressed interpretation of [West Lake's shoreline, planted banks
-  and causeways](https://whc.unesco.org/en/list/1334/). The playable crossing
-  is not a surveyed copy of a particular causeway. The east-bank [Jixian
-  Pavilion](https://hznews.hangzhou.com.cn/chengshi/content/2021-09/03/content_8045793_0.htm)
-  remains an editable, orthographically viewed model on its original footing.
+  The [West Lake Museum](https://www.westlakemuseum.com/index.php/bwggk/bwgjj-en.html)
+  describes a lake roughly 2.8 km east–west and 3.3 km north–south. The
+  [UNESCO map](https://whc.unesco.org/en/list/1334/maps/) places urban
+  Hangzhou on the east and the hills across the water. We compress walking
+  distances, not the expanse of that view. Reach the water down the park
+  promenade, then take a low stone jetty to the six-column, double-eaved
+  Jixian Pavilion. This is **not an island**: the
+  [reconstruction account](https://hznews.hangzhou.com.cn/chengshi/content/2013-03/09/content_4639109.htm)
+  places the platform out in the lake and connects it to shore.
+  The inset park crossing and exact paving pattern are artistic compressions.
+  [Hangzhou's summer lotus photographs](https://eng.hangzhou.gov.cn/col/col811217/art/2026/art_c0ec5a9502aa4c4c9a5972e2427595f0.html)
+  inform the planted shallows, not the entire surface of the lake.
 - **Longjing.** A second travel cut takes the player west, into tea country.
   Two pairs of staggered stairs cross three contour paths. Climb either side
   or switch sides midway to reach the pickers, trays and higher tasting room.
@@ -67,13 +76,20 @@ and `python tools/build_hangzhou_spaces.py` authors missing saved scene
 parts. Neither runs in the game. Supply `--replace` only to deliberately
 repaint the generated files after checking manual editor edits.
 
-West Lake keeps its existing native terrain and collision contours.
-`Environment/District` adds the planted banks and moored skiff. The old
-flat willows remain disabled so that two trees do not occupy one footprint.
-The live model in `assets/models/hangzhou/west_lake_pavilion.tscn` has a
-single camera in `parts/west_lake_landmarks_3d.tscn`. The rendering surface
-is offset above the sort origin at the landing. Moving the sort origin
-must not shift the projected jetty from `Environment/JixianLanding`.
+West Lake is a 52×24 native tile room (32 px per cell) with its own editable
+water, stone, shore, walking and collision layers. See
+`tools/build_jixian_shore.py --replace` and `tools/draw_hubin_fittings.py`
+for the offline source of these parts; no procedural map runs in-game.
+`Environment/District` holds the individual bankside fixtures, boats and
+benches. The six-post pavilion remains a live ortho model in
+`parts/west_lake_landmarks_3d.tscn`; its front columns are about 102
+native pixels apart (art calibration against the traveller, not a surveying
+claim). The camera, viewport and vertical offsets are coupled: the rendered
+toe must join the stone paving at `Environment/JixianLanding`, and must not
+be clipped by the viewport. Its reflection samples that same model.
+The 672×378 first-arrival painting is separate from the existing menu art;
+only the east-bank approach plays it. Reentry/load/preview does not award
+a word, restart the film or change a lesson.
 
 ## Checks and visual review
 
@@ -83,7 +99,7 @@ Run from the imported project with Godot 4.8. Each test uses a fresh profile.
 for mode in tap keys stick; do
   PUDONG_TEST=1 HANGZHOU_CONTROL=$mode XDG_DATA_HOME=$(mktemp -d) godot --headless --script tests/hangzhou_journey.gd
 done
-for test in hangzhou_terrain west_lake_guide west_lake_pavilion scene_preview moped_campaign; do
+for test in hangzhou_terrain west_lake_guide west_lake_pavilion jixian_lake_approach scene_preview moped_campaign; do
   PUDONG_TEST=1 XDG_DATA_HOME=$(mktemp -d) godot --headless --script tests/$test.gd
 done
 # On a live display, not --headless:

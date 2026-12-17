@@ -46,7 +46,7 @@ func _check() -> void:
 				continue
 			_expect(layer is TileMapLayer and not layer.collision_enabled,key+": native layers respect host collisions")
 			for cell in layer.get_used_cells():
-				_expect(src.has_tile(layer.get_cell_atlas_coords(cell)),key+": all painted atlas coordinates exist")
+				_expect((layer.tile_set.get_source(layer.get_cell_source_id(cell)) as TileSetAtlasSource).has_tile(layer.get_cell_atlas_coords(cell)),key+": all painted atlas coordinates exist")
 		var walk := host.region_rects("Walkable")
 		var walls := host.collision_rects()
 		var nav := AStarGrid2D.new()
@@ -78,10 +78,10 @@ func _check() -> void:
 			var landing := (host.current.get_node("Environment/JixianLanding") as Marker2D).position
 			_expect(_walkable(landing,walk,walls),"Player can walk to the pavilion steps")
 			_expect(not nav.get_id_path(_nearest(start,nav),_nearest(landing,nav)).is_empty(),"Arrival stays connected to the new landing")
-			_expect(not _walkable(Vector2(784,584),walk,walls) and not _walkable(Vector2(912,584),walk,walls),
+			_expect(not _walkable(Vector2(1014,459),walk,walls) and not _walkable(Vector2(1201,459),walk,walls),
 				"Lotus water either side remains off the route")
-			_expect(_walkable(Vector2(784,520),walk,walls) and _walkable(Vector2(931,520),walk,walls),
-				"The landward stone crossing and Mei’s stop remain open")
+			_expect(_walkable(Vector2(1104,480),walk,walls) and _walkable(Vector2(1022,583),walk,walls),
+				"The stone jetty and Mei’s stop remain open")
 			host.select("longjing_tea_village")
 			_expect(host.current.get_node("Exits/Previous").get_meta("destination")=="west_lake_walk","Village still links back to lake")
 		else:

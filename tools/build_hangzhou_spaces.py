@@ -114,7 +114,7 @@ class Place:
                           f'offset = Vector2(0, {-h//2+offset})', 'region_enabled = true',
                           f'region_rect = Rect2({u}, {v}, {w}, {h})',''])
         path.write_text("\n".join(lines))
-        if not self.blocks or self.name=="jixian_banks":
+        if not self.blocks:
             return
         for group in ["Collisions","Walkable"]:
             if group == "Collisions":
@@ -314,34 +314,6 @@ def teahouse():
     return p
 
 
-def lakeside():
-    p=Place("jixian_banks",34,23,None)
-    # Add depth around the existing live landmark, avoiding the preserved landing and guide.
-    for x,y in [(1.35,7),(1.5,12),(1.2,17),(7,21.8),(14,21.6),(20,22),(31,21.6),(32.6,13),(32.6,9)]:
-        p.tree(x,y)
-    for x,y in [(8,9),(9,9),(10,10),(9,10),(20,9),(21,9),(21,12),(22,12),(26,14),(23,14)]:
-        p.rect("lily",x,y,layer="Lotuses")
-    p.rect("return",3,18,layer="Inlay")
-    # Moor the skiff on the eastern pool, not on the north causeway.
-    p.sprite("skiff",23.3,11.8,-1)
-    p.rect("grass",0,2,34,1,"Bank")
-    p.rect("forest",0,0,34,2,"Bank")
-    p.rect("steps",29,3,3,1,"Path")
-    p.rect("crushed",30,1,1,2,"Path")
-    for x,y in [(10,9),(8,10),(24,13)]:p.rect("reed",x,y,layer="Shallows")
-    for x,y in [(22,9),(9,10),(20,13)]:p.rect("koi",x,y,layer="Shallows")
-    p.sprite("mound",27,3.1)
-    p.sprite("mound",15,3.05)
-    for i in range(34):
-        if i not in [25,26,27]:
-            p.rect("forest",i,21,1,2)
-        if i%3==1:
-            p.sprite("fern1",i,20.85)
-    for x in [0,33]:p.rect("forest",x,3,1,17)
-    for x in (1,5,9,13,17,21,25,32):p.sprite("willow"+str(x%3),x,3.1)
-    return p
-
-
 def road(name, canal):
     p=Place(name,30,13,"sky")
     p.rect("canal" if canal else "tea",0,4,30,3)
@@ -372,6 +344,6 @@ def road(name, canal):
 
 
 if __name__ == "__main__":
-    for place in (donghe(), inn(), tea_hills(), teahouse(), lakeside(),
+    for place in (donghe(), inn(), tea_hills(), teahouse(),
                   road("canal_road",True), road("mountain_road",False)):
         place.save()

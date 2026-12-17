@@ -196,7 +196,10 @@ func _build_roof(label: String, level: float, radius: float, rise: float) -> voi
 			var c := _panel_point(side,1.0,tt,level,radius,rise)+Vector3.UP*0.085
 			var d := _panel_point(side,0.984,tt,level,radius,rise)+Vector3.UP*0.038
 			_quad(trim,a,b,c,d)
-		_mesh(frame,"CurvedRoofFace",surface.commit(),material(side_palette[side],true))
+		var roof_tiles := ShaderMaterial.new()
+		roof_tiles.shader = preload("res://assets/shaders/hangzhou/pan_tiles.gdshader")
+		roof_tiles.set_shader_parameter("clay",Color(side_palette[side]))
+		_mesh(frame,"CurvedRoofFace",surface.commit(),roof_tiles)
 	_mesh(frame,"TileCourses",ribs.commit(),ridge)
 	_mesh(frame,"EaveUnderside",lead.commit(),end_tile)
 	_mesh(frame,"UpturnedHipAndEaveTrim",trim.commit(),roof_edge)

@@ -12,6 +12,8 @@ func generate() -> int:
 	var recipes: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(RECIPE))
 	var index: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(ATLAS_INDEX)).tiles
 	for recipe in recipes.locations:
+		if recipe.get("native_shoreline",false):
+			continue # The Hubin One Park shoreline is owned by build_jixian_shore.py.
 		if FileAccess.file_exists(recipe.part):
 			continue
 		var error := _part(recipe,index)

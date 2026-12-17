@@ -74,7 +74,7 @@ func _run() -> void:
 	_enter()
 	guide = game.chapter.west_lake_guide()
 	verify(guide.phase==3 and guide.position==guide.stops[1],"Returning resumes the saved second leg without redoing the introduction")
-	for i in 255:
+	for i in 440:
 		game.art.feet = guide.position+Vector2(-32,13)
 		game.player_motion.tick(1.0/60.0)
 	verify(guide.phase==4 and guide.position==guide.stops[-1],"Mei's second real walk ends at the pavilion viewpoint")

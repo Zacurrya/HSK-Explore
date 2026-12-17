@@ -151,7 +151,9 @@ func _transfer(index: int, backwards: bool) -> void:
 			if field!=null:
 				field.text_submitted.emit(game.answer)
 		preload("res://tests/road_recaps.gd").advance(game)
-	await create_timer(.7).timeout
+	if here=="hangzhou_guesthouse" and dest=="west_lake_walk" and is_instance_valid(game.chapter.station_arrival_view):
+		game.chapter.station_arrival_view.skip_shot()
+	await create_timer(.85).timeout
 	_check(game.chapter.stage==dest,"Failed to transfer from "+here+" to "+dest)
 	if game.chapter.stage==dest and backwards:
 		var spawn: Vector2 = game.art.locations.current.get_node("SpawnPoints/FromNext").position
