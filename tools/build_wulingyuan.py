@@ -58,6 +58,21 @@ def build_lift():
     (D/'parts/bailong_lift.tscn').write_text(head+body)
 def area(x,y,w,h):
     return [(u,v) for v in range(y,y+h) for u in range(x,x+w)]
+def stream_fork_cliffs(bed, floor):
+    # The west-bank rock strip is a drop, not a walking surface. Connect the
+    # upper bridge path to the fork by a distinct two-tile stone stair instead.
+    face = [(14, y) for y in range(10, 16)] + [(12, 15), (13, 15)]
+    for x, y in face:
+        floor.pop((x, y), None)
+        bed[x, y] = (4 + (x * 3 + y) % 4, 1)
+    for y in range(10, 14):
+        floor[12, y] = (8, 1)
+        floor[13, y] = (9, 1)
+    for x in (12, 13):
+        floor[x, 14] = (4 + x % 4, 0)
+    for x in (12, 13, 14):
+        floor[x, 16] = (4 + x % 4, 0)
+
 class Plan:
     def __init__(s,id,w,h,back,atlas='wulingyuan',script=''):
         s.id=id;s.w=w;s.h=h;s.layers=[];s.shore={}
@@ -185,7 +200,7 @@ s.path(36,12,10,3,8);s.path(42,9,3,4,'stair');s.path(42,8,5,2,4)
 s.rail(19,7,14);s.rail(0,11,8);s.rail(36,11,6)
 s.sign('South',23,313,'<  South Gate');s.sign('Hub',1345,176,'Shuirao Simen  >')
 s.actor('Mei',357,407,1,'zjj.mei.ford')
-s.actor('Walker',1161,500,5,'',1);s.actor('Photographer',478,283,0,'',2)
+s.actor('Walker',1161,500,5,'',1);s.actor('Photographer',500,302,0,'',2)
 for x,y,i in [(99,264,0),(226,289,1),(302,316,2),(66,608,1),(224,618,0),(1214,256,3),(1280,296,1),(1543,399,2),(1374,621,0),(1474,609,3),(1243,632,2)]:s.pine(x,y,i)
 for x,y,u in [(156,290,309),(0,473,227),(508,364,534),(48,591,398),(1083,571,1398),(1384,576,1491)]:s.shrubs(x,y,u)
 # Continue the stream beneath each sloping bank. Keep additions separate
@@ -195,6 +210,7 @@ for cell in area(17,12,2,2)+area(30,16,2,1)+area(30,13,2,1):
 # Break up the square river margins without obscuring the two crossing choices.
 for i,(x,y) in enumerate([(448,304),(448,472),(896,304),(896,472)]):
     s.sprite('Riverbank','golden_whip_bank_'+str(i),x,y,-2)
+stream_fork_cliffs(s.bed, s.floor)
 s.spawn(147,437,1371,292);s.goal('Previous',56,427,0);s.goal('Next',1460,290,2);s.build()
 # Four Gates is a transfer, not a claim that the next cliff is within a few steps.
 s=Plan(2,29,16,'four_gates');s.foundation(7)

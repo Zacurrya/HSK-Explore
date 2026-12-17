@@ -202,6 +202,19 @@ func run() -> void:
 	game.hint()
 	game.advance()
 	assert(not game.motion.clear(Vector2(720,412)))
+	# The shaded cliff is scenery; only the cut stone staircase reaches the bridge.
+	for face in [Vector2(463,366),Vector2(463,413),Vector2(463,467),Vector2(418,495)]:
+		assert(not game.motion.clear(face), "The cliff must not accept a footprint: "+str(face))
+	approach(Vector2(427,399))
+	var stair_y:float = game.traveller.position.y
+	Input.action_press("ui_right")
+	for i in 12:game._process(.05)
+	Input.action_release("ui_right")
+	assert(game.traveller.position.x<=441 and absf(game.traveller.position.y-stair_y)<2, "Keyboard stepped onto the cliff")
+	tap(Vector2(463,413))
+	assert(game.traveller.position.x<=441, "Tap stepped onto the cliff")
+	approach(Vector2(418,297))
+	approach(Vector2(580,301)) # The re-cut stair still joins the upstream footbridge.
 	approach(Vector2(501,554))
 	approach(Vector2(724,494))
 	await shot("ford")
