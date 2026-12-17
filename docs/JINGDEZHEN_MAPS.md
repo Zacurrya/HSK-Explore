@@ -36,3 +36,11 @@ PUDONG_TEST=1 XDG_DATA_HOME="$(mktemp -d)" JINGDEZHEN_UNSEEN=1 godot --headless 
 ```
 
 For visual comparison, use the same avatar and feet positions at 640×360 and 844×390: road (729,272), market (477,410), studio (488,197), showroom (477,147), lunch (258,188) and courtyard (874,132). Check the wall mural, steam, bench edges, NPC feet and photo at actual play scale. The two new showroom and lunch entries in Scene Preview do not change the campaign save.
+
+## Optional guest room
+
+After the Huangshan ride, the yellow double doors beneath a bed pictogram in the ceramics district lead to a room for the night. The workshop route still runs directly across the market. Leave by the rug to change your mind, or sleep by the blue quilt and take the pine sketch to Wen in the morning. Night and morning are separate resumable stops in the **same** room. You cannot repeat the night after checking out. Scene Preview also has a direct entry under Jingdezhen, independent of the campaign.
+
+[The district’s former factories and modern hotels](https://davidchipperfield.com/projects/cultural-district-jingdezhen) inspired the fictional guest room, sawtooth roofs and chimney view. The blue-and-white shelf, ink drawing and tea ring tie the room to the story. For the shared art sources, see [the Chongqing overnight notes](CHONGQING_PREVIEW.md#overnight-in-yuzhong-optional).
+
+Run `PUDONG_TEST=1 XDG_DATA_HOME="$(mktemp -d)" godot --headless --script tests/potters_room.gd` with and without `PHONE_VIEW=1` for click paths and simulated joystick. Use a graphical display with `OUT` set to an existing directory for captures.

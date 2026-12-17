@@ -40,7 +40,7 @@
   },
   "cq_jiefangbei": {
     "title":"Jiefangbei · Pedestrian square",
-    "goal":"Meet the locals by the clock, then leave at the upper right.",
+    "goal":"Find the inn right of the clock, or keep on to Hongyadong.",
     "bed":"city",
     "locals":{
       "clock_story":["Rendezvous","Ask about the clock","LOCAL","My friends always say ‘meet at the clock’. There’s a clock on each of the four sides facing the streets. Guess how often we miss each other?"],
@@ -48,7 +48,39 @@
     },
     "exits":{
       "to_food_lane":["cq_food_lane","from_jiefangbei","Back to Shibati","The smell of chilli oil leads you back down to the food lane."],
+      "to_inn":["cq_inn_lobby","from_plaza","Enter the inn"],
       "to_hongyadong":["cq_hongyadong_upper","from_jiefangbei","Walk to Hongyadong","You leave the square for Cangbai Road. The lights are coming on above the Jialing River."]
+    }
+  },
+  "cq_inn_lobby": {
+    "title":"Jiefangbei · Clock Inn",
+    "goal":"Talk to Mei at the brass bell or go back to the square.",
+    "bed":"city",
+    "locals":{"inn_desk":["MeiLin","Talk to the receptionist"]},
+    "exits":{
+      "inn_lift":["cq_clock_room","from_desk","Take the lift to 806"],
+      "inn_front":["cq_jiefangbei","from_inn","Return to the square"]
+    }
+  },
+  "cq_clock_room": {
+    "title":"Clock Inn · 806",
+    "goal":"Look out at the clock, then turn in by the green quilt.",
+    "bed":"city",
+    "fixtures":{"sleep":"Turn in for the night","window":"Look at the clock"},
+    "exits":{"down_to_desk":["cq_inn_lobby","from_room","Go down to reception"]}
+  },
+  "cq_bayi_lane": {
+    "title":"Bayi Road · Morning market",
+    "goal":"Look for the bamboo steamers under the striped awning.",
+    "bed":"market",
+    "locals":{
+      "breakfast":["Baker","Collect breakfast"],
+      "runner":["Runner","Talk to the runner","RUNNER","You can still see the clock if you stand on your toes. By lunchtime you have to stand on someone else’s."],
+      "share_buns":["Guide","Talk to Xiao He"]
+    },
+    "exits":{
+      "back_desk":["cq_inn_lobby","from_bayi","Back to the inn"],
+      "back_square":["cq_jiefangbei","from_inn","Explore until dusk","The morning crowd gives way to lunch queues. By the time you circle back to the clock, the shop lights are on again."]
     }
   },
   "cq_hongyadong_upper": {

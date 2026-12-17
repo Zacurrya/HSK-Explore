@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://assets/art/props/wayside_inns.png" id="InnArt"]
+
 [ext_resource type="Texture2D" path="res://assets/art/props/jingdezhen/porcelain_passage.png" id="Passage"]
 
 [ext_resource type="Script" path="res://scripts/characters/depth_traveller.gd" id="DepthPlayer"]
@@ -1117,3 +1119,17 @@ region_enabled = true
 region_rect = Rect2(416, 672, 96, 64)
 region_filter_clip_enabled = true
 z_index = -11
+
+[node name="PottersInn" type="Sprite2D" parent="Environment"]
+position = Vector2(304, 0)
+centered = false
+texture = ExtResource("InnArt")
+region_enabled = true
+region_rect = Rect2(48, 544, 64, 64)
+region_filter_clip_enabled = true
+
+[node name="ceramics_district_potters_room" type="Marker2D" parent="Exits"]
+position = Vector2(336, 80)
+
+[node name="FromInn" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(336, 145)

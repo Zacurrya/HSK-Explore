@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://scenes/chapter_09_chongqing/parts/hongyadong_upper_skyline.tscn" id="Skyline"]
 [ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="CqFont"]
 [ext_resource type="Texture2D" path="res://assets/art/props/chongqing_streets/jiefangbei_clock.png" id="Monument"]
+[ext_resource type="Texture2D" path="res://assets/art/props/wayside_inns.png" id="InnArt"]
 [ext_resource type="Texture2D" path="res://assets/art/props/chongqing_streets/yuzhong.png" id="Frontage"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Crowd"]
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="Prompt"]
@@ -347,6 +348,14 @@ texture = ExtResource("Frontage")
 region_enabled = true
 region_rect = Rect2(480, 0, 96, 96)
 
+[node name="ClockInn" type="Sprite2D" parent="Environment"]
+position = Vector2(782, 148)
+centered = false
+texture = ExtResource("InnArt")
+region_enabled = true
+region_rect = Rect2(48, 544, 64, 64)
+region_filter_clip_enabled = true
+
 [node name="Wayfinding0" type="Label" parent="Environment"]
 offset_left = 916.5
 offset_top = 148.0
@@ -531,6 +540,9 @@ position = Vector2(191, 407)
 [node name="from_hongyadong" type="Marker2D" parent="SpawnPoints"]
 position = Vector2(941, 251)
 
+[node name="from_inn" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(814, 259)
+
 [node name="Exits" type="Node2D" parent="."]
 
 [node name="to_food_lane" type="Marker2D" parent="Exits"]
@@ -538,6 +550,9 @@ position = Vector2(147, 397)
 
 [node name="to_hongyadong" type="Marker2D" parent="Exits"]
 position = Vector2(980, 250)
+
+[node name="to_inn" type="Marker2D" parent="Exits"]
+position = Vector2(814, 224)
 
 [node name="EncounterAnchors" type="Node2D" parent="."]
 

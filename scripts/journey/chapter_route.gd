@@ -78,6 +78,10 @@ func enter(id: String, restoring := false, from_previous := false) -> void:
 	a.day.stage = stage
 	if is_instance_valid(a.locations):
 		a.locations.select(a.room,stage)
+		if a.room=="potters_room":
+			a.locations.current.set_morning(data.get("morning",false))
+			if data.get("morning",false):
+				game.book.file.set_value("book","potters_rested",true)
 		if a.room=="day_garden":
 			a.locations.current.enter_stop(id,from_previous)
 		if a.room in a.day.walks.rooms:
@@ -85,6 +89,9 @@ func enter(id: String, restoring := false, from_previous := false) -> void:
 	suzhou.enter(self)
 	a.reader.configure(data.get("reader",""),a.elapsed,restoring)
 	a.day.exits = data.get("exits",[])
+	# The inn is an optional doorway, not a second numbered story route.
+	if data.has("lodging") and (id!="ceramics_district" or not game.book.file.get_value("book","potters_rested",false)):
+		a.day.exits = [{"to":data.lodging,"x":0,"y":0}]
 	for gate in a.day.exits:
 		var point: Vector2 = a.location_point("Exits/"+id+"_"+str(gate.to),Vector2(gate.x,gate.y))
 		gate.x = point.x
@@ -108,6 +115,8 @@ func enter(id: String, restoring := false, from_previous := false) -> void:
 	a.day.expression = 0
 	a.day.follow = Vector2(477,220)
 	game.current = {"source":"J-"+id,"room":data.room,"objective":data.objective,"x":data.target[0],"y":data.target[1]}
+	if data.has("after_stay") and a.day.exits.is_empty():
+		game.current.objective = data.after_stay
 	var target: Vector2 = a.location_point("Objectives/"+id,Vector2(game.current.x,game.current.y))
 	var stage_bubble = a.locations.story_bubble(a.room,id)
 	if stage_bubble != null and stage_bubble.story_stage==id:
@@ -133,6 +142,8 @@ func enter(id: String, restoring := false, from_previous := false) -> void:
 		var entry_path := String(data.arrival)
 		if not restoring and previous_stop==data.get("next","") and is_instance_valid(a.locations.current) and a.locations.current.has_node("SpawnPoints/FromNext"):
 			entry_path = "SpawnPoints/FromNext"
+		elif not restoring and id=="ceramics_district" and previous_stop in ["potters_room","potters_morning"]:
+			entry_path = "SpawnPoints/FromInn"
 		a.feet = a.location_point(entry_path,Vector2(80,270)).clamp(Vector2(22,35),size-Vector2(22,35))
 	elif not spawn.is_empty():
 		var spawn_name := id+"_"+previous_stop if data.get("arrivals",{}).has(previous_stop) else id
@@ -305,7 +316,7 @@ func near_exit() -> String:
 			var back := String(gate.get_meta("destination",""))
 			if stops.has(back) and stops[back].get("next","")==stage:
 				return back
-	for gate in data.get("exits",[]):
+	for gate in game.art.day.exits:
 		if game.art.feet.distance_to(Vector2(gate.x,gate.y))<32:
 			return gate.to
 	return ""
@@ -485,10 +496,11 @@ func _transition(id: String) -> void:
 			enter(id)
 		)
 		return
-	if stops[id].area==data.area and id!="wake":
+	var overnight := id=="wake" or bool(stops[id].get("morning",false))
+	if stops[id].area==data.area and not overnight:
 		enter(id,false,true)
 	else:
-		game.fade.cross(enter.bind(id),0.75 if id=="wake" else 0.28)
+		game.fade.cross(enter.bind(id),0.75 if overnight else 0.28)
 
 func _road_recap(restoring := false) -> void:
 	# The key, checkpoint or tower result has already been committed. An

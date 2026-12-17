@@ -13,6 +13,7 @@ import json
 import re
 from build_shanghai_metro_architecture import Set
 from chongqing import yuzhong_frontage as frontage
+from build_inn_rooms import INN_TEXTURE, artwork
 
 ROOT=Path(__file__).resolve().parents[1]
 LEVEL=ROOT/"scenes/chapter_09_chongqing"
@@ -45,8 +46,8 @@ STREETS={
         "walks":[(22,221,449,281),(22,270,184,438),(399,272,450,336),
                  (394,308,671,437),(586,261,672,338),(584,221,1001,277),
                  (887,256,1001,437),(22,370,1001,438)],
-        "spawns":{"from_food_lane":(191,407),"from_hongyadong":(941,251)},
-        "exits":{"to_food_lane":(147,397),"to_hongyadong":(980,250)},
+        "spawns":{"from_food_lane":(191,407),"from_hongyadong":(941,251),"from_inn":(814,259)},
+        "exits":{"to_food_lane":(147,397),"to_hongyadong":(980,250),"to_inn":(814,224)},
         "hooks":{"clock_story":(502,328),"supper_guest":(768,390)},
         "signs":[("洪崖洞 →",954,148,75,12,1),("← 火锅",139,350,73,13,1)]},
     "jiaochangkou_upper":{
@@ -559,7 +560,7 @@ def write_level(key):
         boxes.append((x-10,y-5,x+10,y+5))
     terrain_ref=('\n[ext_resource type="Texture2D" path="res://assets/art/backgrounds/chongqing/shibati_terrain.png" id="Slope"]' if key=="shibati_lower" else "")
     if key=="jiefangbei":
-        terrain_ref='\n[ext_resource type="Texture2D" path="res://assets/art/props/chongqing_streets/jiefangbei_clock.png" id="Monument"]'
+        terrain_ref='\n[ext_resource type="Texture2D" path="res://assets/art/props/chongqing_streets/jiefangbei_clock.png" id="Monument"]\n'+INN_TEXTURE
     t=f'''[gd_scene format=3]
 
 [ext_resource type="PackedScene" path="{terrain}" id="StreetSet"]
@@ -622,6 +623,8 @@ texture = ExtResource("Sky")
     if key=="jiefangbei":
         t+='[node name="LiberationMonument" type="Sprite2D" parent="Environment"]\nposition = Vector2(518, 179)\ntexture = ExtResource("Monument")\n\n'
     t+=frontage.decorate(key)
+    if key=="jiefangbei":
+        t+=artwork("ClockInn",782,148,"entrance")
     for i,value in enumerate(spec["signs"]):
         t+=txt(f"Wayfinding{i}",*value)
     for group,d in (("NPCs",{}),("SpawnPoints",spec["spawns"]),("Exits",spec["exits"]),("EncounterAnchors",spec["hooks"])):

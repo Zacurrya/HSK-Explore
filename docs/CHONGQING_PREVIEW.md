@@ -21,3 +21,15 @@ PUDONG_TEST=1 XDG_DATA_HOME="$(mktemp -d)" godot --headless --script tests/scene
 ```
 
 Set `OUT` to an empty directory and run the full-route script with a graphical Godot display to capture the build. `PHONE_VIEW=1` exercises the scaled landscape phone layout; wider screens keep slim borders instead of stretching the character. `CINEMATIC_REQUIRED=1` asserts that the painted reveal is present. No physical phone or hardware controller was tested. Separate Liziba and food QA covers local rooms and both station connectors; the connected route verifies every handoff, wrong-answer recovery and the seeded story save bytes.
+
+## Overnight in Yuzhong (optional)
+
+On either pass through the square, look for the **bed sign to the right of the clock**, separate from the exit for Hongyadong. Talk to Mei at the bell, take the key, then use the lift. You can still go back out with the key. In room 806, look through the window or turn in beside the green quilt. Return the key at the desk in the morning. The street door lets you walk to Bayi Road or spend the day on your own.
+
+In the morning lane, the striped awning marks the bamboo steamers. A player who learned portion orders at dinner can listen to Xiao He’s order, reveal captions or retry. Otherwise the seller packs breakfast without a quiz. Bring the second bag to Xiao He by the fruit carts. The eastern end of the lane returns to the square at dusk; the way back to the inn also stays open. The walk is a second day in this preview, not an additional numbered chapter. Leaving the preview discards all visit state.
+
+The hotel, view and characters are fictional. [Jiefangbei’s shops, hotels and clock](https://www.ichongqing.info/attraction/jiefangbei-pedestrian-street/) and [Bayi Food Street](https://www.ichongqing.info/2026/11/11/jiefangbei-bayi-delicious-food-street) inform the location and short pedestrian link; it is not a surveyed walking map. The moped stays parked off the square. Paperwork happens off camera: handing over the room card is a story beat, not advice on checking in.
+
+The new rooms, like the [Jingdezhen guest room](JINGDEZHEN_MAPS.md#optional-guest-room), use the original 32 px wayside inn tiles and the shared furniture atlas. Edit the native scenes directly. The offline tools are only for deliberately regenerating original resources: `python3 tools/paint_inn_fixtures.py` redraws the tiles and props, then `python3 tools/build_inn_rooms.py --replace` rewrites only the three new Chongqing scenes and the potter’s room. Omitting `--replace` protects existing authored layouts.
+
+Run `PUDONG_TEST=1 XDG_DATA_HOME="$(mktemp -d)" godot --headless --script tests/chongqing_stay.gd` and repeat with `PHONE_VIEW=1`. These runs check returning to the square, reversing through reception, the key gate, night and morning, two breakfast paths, and the handoff to Hongyadong. Use a graphical display and set `OUT` to an existing empty directory for screenshots.

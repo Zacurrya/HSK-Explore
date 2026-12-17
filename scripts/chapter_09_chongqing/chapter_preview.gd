@@ -15,6 +15,7 @@ const USE_RADIUS := 42.0
 var book := Book.new()
 var history := History.new()
 var food := FoodVisit.new()
+var inn := preload("res://scripts/chapter_09_chongqing/clock_inn.gd").new()
 var walking := false
 var art := {"room":"", "feet":Vector2.ZERO,"locations":null}
 var chat_primary: Button
@@ -153,11 +154,12 @@ func enter(room: String, spawn: String) -> void:
 		assert(scopes[room].exits.has(marker.name),"Undocumented exit "+room+"/"+marker.name)
 		markers[String(marker.name)] = marker.position
 		_ping(marker,Color("#ffc373"))
-	for key in ["RevealPoint"]:
+	for key in ["RevealPoint"]+scopes[room].get("fixtures",{}).keys():
 		var point: Marker2D = locations.current.get_node_or_null("EncounterAnchors/"+key)
 		if point!=null:
 			markers[key] = point.position
 			_ping(point,Color("#8ce7df"))
+	inn.arrive(self)
 	$Street.show()
 	$HUD.show()
 	frame_distance = 0
@@ -225,7 +227,9 @@ func frame() -> void:
 			for target in authored.get_children():
 				var mark := target.get_node_or_null("PreviewChevron") as Polygon2D
 				if mark!=null:
-					mark.visible = art.feet.distance_to(target.position)>22.0
+					# On the inn return spawn, the chevron used to sit on the traveller’s hair.
+					var minimum := USE_RADIUS if target.name=="to_inn" else 22.0
+					mark.visible = markers.has(String(target.name)) and art.feet.distance_to(target.position)>minimum
 	var p:Vector2 = art.feet
 	var dim:Vector2 = locations.authored_world_size()
 	# Let a traveller taking the central path see the whole clock above them.
@@ -260,6 +264,9 @@ func verbs() -> Dictionary:
 			out.serve_two_tables = "Listen to the order"
 			if food.completed(self,"serve_two_tables"):out.hotpot_seat = "Sit down for hotpot"
 		"cq_hongyadong_river": out.RevealPoint = "Look back from the river"
+	for key in scopes[art.room].get("fixtures",{}):
+		if markers.has(key):out[key] = scopes[art.room].fixtures[key]
+	inn.verbs(self,out)
 	return out
 
 func refresh() -> void:
@@ -320,6 +327,7 @@ func interact() -> void:
 	if mode=="street" and not active.is_empty():use(active)
 
 func use(key: String) -> void:
+	if inn.interact(self,key):return
 	if scopes[art.room].exits.has(key):
 		var exit: Array = scopes[art.room].exits[key]
 		if exit[0]=="rail":
@@ -417,7 +425,7 @@ func finish_reveal() -> void:
 func _hud() -> void:
 	_drop_cards()
 	mode = "street"
-	_bed_volume(-16)
+	_bed_volume(-26 if art.room in [inn.ROOM,inn.LOBBY] else -16)
 	walking = true
 	$HUD/Header/Name.text = scopes[art.room].title
 	var goal: String = scopes[art.room].goal
@@ -441,7 +449,7 @@ func _hud() -> void:
 		goal = "Take Line 2 back to Liziba or return to the steps."
 	elif art.room=="cq_hongyadong_river" and saw_view:
 		goal = "Take in the view or return to the upper street."
-	$HUD/Header/Goal.text = goal
+	$HUD/Header/Goal.text = inn.goal(self,goal)
 	stick.visible = touch
 	frame()
 	refresh()

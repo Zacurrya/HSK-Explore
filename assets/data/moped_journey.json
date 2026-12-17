@@ -286,7 +286,9 @@
   "ceramics_district": {
     "area": "ceramics_district",
     "room": "Jingdezhen ceramics district",
-    "objective": "Look for Wen’s workshop",
+    "objective": "Rest at the inn or find Wen’s workshop",
+    "lodging": "potters_room",
+    "after_stay": "Look for Wen’s workshop",
     "target": [
       760,
       270
@@ -296,6 +298,35 @@
     "chapter": 6,
     "marker": "Exits/Next",
     "arrival": "SpawnPoints/Arrival"
+  },
+  "potters_room": {
+    "area": "potters_room",
+    "room": "Potter’s guest room",
+    "objective": "Sleep by the blue quilt or leave",
+    "target": [408,219],
+    "next": "potters_morning",
+    "chapter": 6,
+    "marker": "Objectives/potters_room",
+    "arrival": "SpawnPoints/Arrival",
+    "lodging": "ceramics_district",
+    "beats": [
+      ["thought","The moped’s locked up. My helmet’s still warm."],
+      ["thought","I smooth out the sketch from Huangshan and slip it under the teacup. Tomorrow I’ll take it to Wen."]
+    ]
+  },
+  "potters_morning": {
+    "area": "potters_room",
+    "room": "Potter’s guest room · Morning",
+    "objective": "Take your sketch and check out",
+    "target": [320,309],
+    "next": "ceramics_district",
+    "chapter": 6,
+    "marker": "Objectives/potters_morning",
+    "arrival": "SpawnPoints/Wake",
+    "morning": true,
+    "beats": [
+      ["thought","There’s a tea ring round the mountain now. It looks like the rim of a plate. I wonder if Wen will see it too."]
+    ]
   },
   "porcelain_workshop": {
     "area": "porcelain_workshop",
