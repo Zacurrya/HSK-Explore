@@ -4,7 +4,7 @@ const START := 704
 const END := 1728
 const QUEUE := 2096
 const Passenger := preload("res://scripts/characters/walking_passenger.gd")
-const People := preload("res://scripts/characters/world_people.gd")
+const Traveller := preload("res://scripts/characters/traveller.gd")
 var people: Array[Passenger] = []
 var time := 0.0
 var skins: Array[Texture2D] = []
@@ -18,15 +18,19 @@ func populate(room: String, host = null) -> void:
 	area = room
 	people.clear()
 	if skins.is_empty():
-		for i in 8:
-			skins.append(People.crowd(i))
+		for i in 3:
+			skins.append(Traveller.sheet(i,[]))
+		for look in [[2,2,1,4,1],[1,0,2,1,2],[3,3,0,0,3],[0,4,1,2,4],[2,0,2,3,1]]:
+			skins.append(Traveller.sheet(3,look))
 	if room=="S03" and immigration_guests.is_empty():
-		# Keep authored identity ordering and the same guests through immigration.
-		for id in People.QUEUE_IDS:
-			immigration_guests.append(People.sheet(People.CAST[id]))
+		# Keep the same passengers when continuing directly at immigration.
+		for n in 23:
+			var look := [[1,2,1,0,3][n%5],n%5,(n+int(n/4))%3,[0,1,0,1,4,0,0][n%7],(n*2+int(n/5))%5,n%3,n%4]
+			immigration_guests.append(Traveller.sheet(3,look))
+		immigration_guests.append(Traveller.sheet(3,[1,0,1,1,4,1,1]))
 	if room in ["link_walk","S09-night-street"] and skins.size()==8:
-		for i in range(8,People.CROWD_IDS.size()):
-			skins.append(People.crowd(i))
+		for i in 9:
+			skins.append(Traveller.sheet(3,[i%5,(i+1)%5,i%3,(2*i+1)%5,1+i%4,(i/3)%3,(i+1)%4]))
 	if room=="S03":
 		queue_progress = 0.0
 	if is_instance_valid(host):

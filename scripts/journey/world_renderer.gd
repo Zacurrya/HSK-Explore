@@ -155,7 +155,6 @@ var service_start := 0.0
 var waiter: Texture2D
 var cabin_sheets: Array[Texture2D] = []
 const Traveller := preload("res://scripts/characters/traveller.gd")
-const People := preload("res://scripts/characters/world_people.gd")
 var residential := false
 var story_npc := false
 
@@ -268,7 +267,7 @@ func _draw() -> void:
 				if local.get("native_actor",false) or (night_price_guest and local.x==1036):
 					continue
 				paint_rect(Rect2(local.x-14,local.y-3,28,5),Color("#10182c88"))
-				_piece(Rect2(local.x-20,local.y-60,40,60),Rect2(0,0,64,96),People.idle(traffic.skins[int(local.skin)],elapsed+local.skin*1.2))
+				_piece(Rect2(local.x-20,local.y-60,40,60),Rect2(0,0,64,96),Traveller.idle(traffic.skins[int(local.skin)],elapsed+local.skin*1.2))
 		elif room=="S09-hotel":
 			layout_chunk("hotel_exterior",RainyArrival.courtyard.bind(self,true,0))
 			RainyArrival.trees(self,feet.y,false)
@@ -297,10 +296,10 @@ func _draw() -> void:
 				_draw_bike(bike_positions[i],i,3)
 	if not boss.is_empty() and not boss.get("native_actor",false):
 		if not boss_skins.has(boss.name):
-			boss_skins[boss.name] = People.sheet(boss.look)
+			boss_skins[boss.name] = Traveller.sheet(3,boss.look)
 		var at := Vector2(boss.at[0],boss.at[1])
 		paint_rect(Rect2(at.x-15,at.y-3,30,5),Color("#10182c88"))
-		_piece(Rect2(at.x-21,at.y-63,42,63),Rect2(0,0,64,96),People.idle(boss_skins[boss.name],elapsed))
+		_piece(Rect2(at.x-21,at.y-63,42,63),Rect2(0,0,64,96),Traveller.idle(boss_skins[boss.name],elapsed))
 	var ground := feet.round()
 	if room in ["day_street","day_bund"]:
 		var zoom := street_scale(ground.y) if room=="day_street" else clampf(0.85+(ground.y-213.0)/420.0,0.85,1.5)
@@ -323,9 +322,9 @@ func _draw() -> void:
 		reader.paint(self)
 	if recall_visible:
 		if recall_skin==null:
-			recall_skin = People.sheet(People.CAST[27])
+			recall_skin = Traveller.sheet(3,[2,2,0,4,3,1,2])
 		var visitor := ground + Vector2(-47 if ground.x-offset>300 else 47,-9)
-		_piece(Rect2(visitor-Vector2(20,60),Vector2(40,60)),Rect2(0,0,64,96),People.idle(recall_skin,elapsed))
+		_piece(Rect2(visitor-Vector2(20,60),Vector2(40,60)),Rect2(0,0,64,96),Traveller.idle(recall_skin,elapsed))
 	if phone_buzz_until>elapsed:
 		var pocket := ground + Vector2(15+roundf(sin(elapsed*44)*4),-22)
 		paint_texture_rect(preload("res://assets/art/ui/phone_icon.png"),Rect2(pocket,Vector2(16,16)),false)
@@ -677,8 +676,8 @@ func _cabin() -> void:
 			_piece(Rect2(x,207,80,64),Rect2(0,0,80,64),SEAT)
 	# Seated torsos are occluded by the armrests. Keep the chosen outfit.
 	if cabin_sheets.is_empty():
-		cabin_sheets = [People.sheet(People.CAST[29]),People.sheet(People.CAST[2]),People.sheet(People.CAST[26]),
-			People.sheet(People.FAMILY[0]),People.sheet(People.FAMILY[1])]
+		cabin_sheets = [Traveller.sheet(0,[]), Traveller.sheet(1,[]), Traveller.sheet(2,[]),
+			Traveller.sheet(3,[1,0,2,4,1]), Traveller.sheet(3,[1,0,1,1,3])]
 	_seated(42,3,2)
 	_seated(202,3,3)
 	_seated(282,-1,3)
@@ -713,7 +712,7 @@ func _seated(x: int,row: int,col: int) -> void:
 	var sheet := traveller if row<0 else cabin_sheets[index]
 	var direction := 3 if row==3 else col
 	if sheet:
-		_piece(Rect2(at,size),Rect2(direction*64,0,64,70),People.idle(sheet,elapsed+x*0.13))
+		_piece(Rect2(at,size),Rect2(direction*64,0,64,70),Traveller.idle(sheet,elapsed+x*0.13))
 	if row==3:
 		_piece(Rect2(at,size),Rect2(64 if small else 0,0,64,70),preload("res://assets/art/characters/npcs/family_profiles.png"))
 	_piece(Rect2(x-24,138,36,5),Rect2(10,31,36,4),SEAT)
@@ -913,7 +912,7 @@ func _concourse(area: int) -> void:
 		if item.has("skin") and zone(item.section)==area and not item.get("native_actor",false):
 			var x := float(item.x)
 			paint_rect(Rect2(x-14,item.y-3,28,5),Color("#10182c88"))
-			_piece(Rect2(x-20,item.y-60,40,60),Rect2(0,0,64,96),People.idle(traffic.skins[int(item.skin)],elapsed+item.skin*1.2))
+			_piece(Rect2(x-20,item.y-60,40,60),Rect2(0,0,64,96),Traveller.idle(traffic.skins[int(item.skin)],elapsed+item.skin*1.2))
 
 
 func street_scale(y:float) -> float:
