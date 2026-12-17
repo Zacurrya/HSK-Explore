@@ -1,5 +1,7 @@
 [gd_scene format=4 uid="uid://cbwgf2j6x87f2"]
 
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="StaffBubble"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="StaffPortrait"]
 [ext_resource type="TileSet" uid="uid://bonycuoh2pk3t" path="res://assets/tilesets/high_speed_rail.tres" id="New1"]
 [ext_resource type="Texture2D" uid="uid://cumedm54512k5" path="res://assets/art/props/hongqiao.png" id="New2"]
 [ext_resource type="Texture2D" uid="uid://dpb7h463psnjq" path="res://assets/art/props/high_speed_rail.png" id="New3"]
@@ -39,6 +41,25 @@ tile_map_data = PackedByteArray("AAAAAAUAAAAKAAAAAAAAAAcAAAAKAAAAAAAAAAkAAAAKAAA
 tile_set = ExtResource("New1")
 
 [node name="ServiceHallArchitecture" parent="Environment" instance=ExtResource("ServiceHallArchitecture")]
+
+[node name="InformationClerk" type="Node2D" parent="Environment"]
+position = Vector2(320, 150)
+metadata/dialogue_id = "suzhou.story.station_information"
+
+[node name="Sprite" type="Sprite2D" parent="Environment/InformationClerk"]
+position = Vector2(0, -25)
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("StaffPortrait")
+region_enabled = true
+region_rect = Rect2(64, 1632, 64, 96)
+region_filter_clip_enabled = true
+
+[node name="InteractionBubble" parent="Environment/InformationClerk" instance=ExtResource("StaffBubble")]
+position = Vector2(0,-52)
+kind = "orange"
+story_stage = "suzhou_information"
+interaction_offset = Vector2(0,119)
+room_keys = PackedStringArray("day_suzhou_information")
 
 [node name="InformationCounter" type="TextureRect" parent="Environment" unique_id=355560881]
 offset_left = 224.0

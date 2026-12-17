@@ -138,12 +138,13 @@ func _generate(recipe: Dictionary) -> void:
 					continue
 				var bubble = BUBBLE.instantiate()
 				bubble.position = Vector2(0,-sprite_height-2)
-				bubble.kind = "white" if item.has("dialogue_id") else "orange"
-				if item.has("dialogue_id"):
-					bubble.dialogue_id = dialogue_id
-				else:
+				if item.has("stage"):
+					bubble.kind = "orange"
 					bubble.story_stage = item.stage
-				bubble.interaction_offset = Vector2(0,sprite_height+12)
+				else:
+					bubble.dialogue_id = dialogue_id
+				var offset: Array = item.get("bubble_offset",[0,sprite_height+12])
+				bubble.interaction_offset = Vector2(offset[0],offset[1])
 				attach(actor,bubble,"InteractionBubble",root)
 	var packed := PackedScene.new()
 	var error := packed.pack(root)

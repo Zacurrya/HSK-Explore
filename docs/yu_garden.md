@@ -21,8 +21,7 @@ The art is original; no part of a reference photograph is included.
   Update the TileSet if adding or moving cells. `tools/generate_yu_garden.gd`
   reads `tools/recipes/yu_garden.json` only when rebuilding a **missing** scene.
   Here actors carry resident-sheet rectangles and an X offset to stand beside them,
-  not on them; signs are text, centre X, top Y,
-  width. Keep the recipe in sync with deliberate edits. The old refinement is
+  not on them; signs are text, centre X, top Y, width. Keep the recipe in sync with deliberate edits. The old refinement is
   baked in; replaying an empty refinement never rewrites the saved scene.
 - Run `godot --headless --script tests/yu_garden_tileset.gd`. For review compare
   the saved scene in a 640 × 360 nearest-filtered viewport from the same camera
@@ -31,3 +30,21 @@ The art is original; no part of a reference photograph is included.
   Wanhua, (1600,80) Dianchun, (0,48) pond approach, (320,205) west gallery and
   (985,472) south court. Check labels, opening clearance, post footprints,
   waterfront joins and nearby actors, including at crop boundaries.
+
+## Prop staging checks
+
+The `RearPlanting` layer is behind the enclosure. It keeps roots and culms
+from covering masonry and windows while retaining leafy silhouettes above the
+wall. The Jade Rock has its own stone apron south of the Dragon Wall, with the
+label below the rock rather than over either landmark. Keep the Inner Garden's
+three central stair tiles clear of planting, and the east bridge rail ends
+clear of the pool stones. Both bridges and all three moon-gate axes are unchanged.
+
+For a playable check beyond path geometry, run:
+
+```sh
+PUDONG_TEST=1 XDG_DATA_HOME=$(mktemp -d) godot --headless --script tests/yu_garden_walk.gd
+```
+
+It walks all six stops, approaches all ten fact speakers, and then crosses every
+bridge and moon gate in both directions without leaving the location.

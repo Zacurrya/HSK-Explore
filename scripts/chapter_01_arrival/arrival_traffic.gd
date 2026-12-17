@@ -11,11 +11,15 @@ var skins: Array[Texture2D] = []
 var immigration_guests: Array[Texture2D] = []
 var queue_progress := 0.0
 var area := ""
+var scene_id := 0
 
 func populate(room: String, host = null) -> void:
-	if area==room:
+	var scene: Node2D = host.current if is_instance_valid(host) else null
+	var next_id := scene.get_instance_id() if is_instance_valid(scene) else 0
+	if area==room and scene_id==next_id:
 		return
 	area = room
+	scene_id = next_id
 	people.clear()
 	if skins.is_empty():
 		for i in 3:

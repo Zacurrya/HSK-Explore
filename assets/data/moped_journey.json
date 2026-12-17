@@ -486,7 +486,7 @@
   "dream_plaza_upper_gallery": {
     "area": "dream_plaza_upper_gallery",
     "room": "Dream Plaza upper gallery",
-    "objective": "Follow the signs for food and entertainment",
+    "objective": "Follow the signs to the food hall",
     "marker": "Exits/To_dream_plaza_food_entertainment_3",
     "target": [
       640,
@@ -499,23 +499,9 @@
   },
   "dream_plaza_food_entertainment": {
     "area": "dream_plaza_food_entertainment",
-    "room": "Dream Plaza food and entertainment",
-    "objective": "Take the lift to the snow park",
-    "marker": "Exits/To_dream_plaza_upper_gallery_1",
-    "target": [
-      640,
-      360
-    ],
-    "arrival": "SpawnPoints/Arrival",
-    "chapter": 7,
-    "next": "dream_plaza_snow_leisure",
-    "beats": []
-  },
-  "dream_plaza_snow_leisure": {
-    "area": "dream_plaza_snow_leisure",
-    "room": "Dream Plaza snow park",
-    "objective": "Leave the mall and head to the river",
-    "marker": "Exits/To_dream_plaza_upper_gallery",
+    "room": "Dream Plaza food hall",
+    "objective": "Leave Dream Plaza for the river",
+    "marker": "Exits/ToRiver",
     "target": [
       640,
       360

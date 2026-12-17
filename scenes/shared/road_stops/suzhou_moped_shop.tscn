@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="SharedBubble"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
 [ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="1_yrykx"]
 
 [node name="suzhou_moped_shop" type="Node2D" unique_id=1363460931]
@@ -418,6 +420,25 @@ theme_override_constants/outline_size = 3
 text = "ELECTRIC MOPED REPAIR"
 
 [node name="NPCs" type="Node2D" parent="." unique_id=411883301]
+
+[node name="Mechanic" type="Node2D" parent="NPCs"]
+position = Vector2(808, 254)
+metadata/dialogue_id = "suzhou.story.moped_mechanic"
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Mechanic"]
+texture_filter = 1
+position = Vector2(0, -30)
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(64, 1056, 64, 96)
+region_filter_clip_enabled = true
+
+[node name="InteractionBubble" parent="NPCs/Mechanic" instance=ExtResource("SharedBubble")]
+position = Vector2(0, -62)
+kind = "orange"
+story_stage = "suzhou_moped_shop"
+interaction_offset = Vector2(-48, 78)
 
 [node name="Collisions" type="Node2D" parent="." unique_id=858696515]
 

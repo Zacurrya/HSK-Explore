@@ -51,7 +51,8 @@ func corridor(a) -> void:
 	a._piece(Rect2(428,172,40,60),Rect2(0,0,64,96),Traveller.idle(janitor_skin,a.elapsed))
 	if a.feet.distance_to(Vector2(448,232)) < 75:
 		a._bubble(Vector2(448,163),"blue",true)
-	if guest==null and is_instance_valid(a.locations):
+	if is_instance_valid(a.locations) and (guest==null or not is_instance_valid(guest.actor_root) or guest.actor_root!=a.locations.current):
+		guest = null
 		var actors: Array = a.locations.crowd_nodes("hotel_corridor")
 		if not actors.is_empty():
 			var actor: Node2D = actors[0]

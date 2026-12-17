@@ -1,13 +1,10 @@
 [gd_scene format=4]
 
 [ext_resource type="Texture2D" path="res://assets/art/props/bund_city/plane_tree.png" id="BundOriginalTree"]
+[ext_resource type="PackedScene" path="res://scenes/chapter_02_shanghai/parts/bund_facades.tscn" id="BundFacades"]
 [ext_resource type="TileSet" path="res://assets/tilesets/bund_streets.tres" id="1_5k8jl"]
 [ext_resource type="Texture2D" path="res://assets/art/props/bund_city/pier_clock.png" id="2_xi5df"]
 [ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="3_wwwdk"]
-[ext_resource type="Texture2D" path="res://assets/art/props/bund_city/HankouCouncil.png" id="9_u1ec7"]
-[ext_resource type="Texture2D" path="res://assets/art/props/bund_city/MetropoleHotel.png" id="10_mpqor"]
-[ext_resource type="Texture2D" path="res://assets/art/props/bund_city/FuzhouMansion.png" id="11_iv5br"]
-[ext_resource type="Texture2D" path="res://assets/art/props/bund_city/FuzhouBookArcade.png" id="12_7haj3"]
 [ext_resource type="Texture2D" path="res://assets/art/props/bund_city/flower_bench.png" id="13_gvo82"]
 [ext_resource type="Texture2D" path="res://assets/art/props/bund_city/book_cart.png" id="14_w6xda"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/crowds/pudong_people.png" id="15_syljq"]
@@ -190,41 +187,8 @@ theme_override_colors/font_outline_color = Color(0.12156863, 0.18039216, 0.21960
 theme_override_constants/outline_size = 3
 text = "FERRY PIER"
 
-[node name="HankouCouncil" type="TextureRect" parent="Environment" unique_id=843535127]
-offset_left = 24.0
-offset_top = 867.0
-offset_right = 376.0
-offset_bottom = 1107.0
-mouse_filter = 2
-texture = ExtResource("9_u1ec7")
-expand_mode = 1
-
-[node name="MetropoleHotel" type="TextureRect" parent="Environment" unique_id=346849403]
-offset_left = 544.0
-offset_top = 867.0
-offset_right = 896.0
-offset_bottom = 1107.0
-mouse_filter = 2
-texture = ExtResource("10_mpqor")
-expand_mode = 1
-
-[node name="FuzhouMansion" type="TextureRect" parent="Environment" unique_id=132949299]
-offset_left = 936.0
-offset_top = 851.0
-offset_right = 1288.0
-offset_bottom = 1107.0
-mouse_filter = 2
-texture = ExtResource("11_iv5br")
-expand_mode = 1
-
-[node name="FuzhouBookArcade" type="TextureRect" parent="Environment" unique_id=892662533]
-offset_left = 1472.0
-offset_top = 867.0
-offset_right = 1856.0
-offset_bottom = 1107.0
-mouse_filter = 2
-texture = ExtResource("12_7haj3")
-expand_mode = 1
+[node name="HistoricFacades" parent="Environment" instance=ExtResource("BundFacades")]
+position = Vector2(0, 803)
 
 [node name="GardenSeat0" type="TextureRect" parent="Environment" unique_id=348698523]
 offset_left = 2.0

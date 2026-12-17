@@ -61,6 +61,18 @@ func _test() -> void:
 				var at := Vector2i(data[2],data[3])
 				assert(layer.get_cell_source_id(cell) == 2 and int(data[4]) == 2)
 				assert(layer.get_cell_atlas_coords(cell) == at and courts.has_tile(at))
+	var scenery := garden.get_node("Environment")
+	var rear := scenery.get_node("RearPlanting") as TileMapLayer
+	assert(rear.get_index() < scenery.get_node("Architecture").get_index())
+	assert(rear.get_cell_source_id(Vector2i(45,1)) == 2)
+	var trees := scenery.get_node("Trees") as TileMapLayer
+	assert(trees.get_cell_source_id(Vector2i(42,11)) == -1)
+	var jade: Array = key.tiles.jade_rock
+	assert(trees.get_cell_atlas_coords(Vector2i(42,14)) == Vector2i(jade[0],jade[1]))
+	var plants := scenery.get_node("Plants") as TileMapLayer
+	assert(plants.get_cell_source_id(Vector2i(60,16)) == -1)
+	for x in range(65,68):
+		assert(plants.get_cell_source_id(Vector2i(x,14)) == -1, "Inner Garden stair blocked by a hedge")
 	var water := garden.get_node("Environment/Water") as TileMapLayer
 	assert(water.get_cell_source_id(Vector2i(30, 12)) == 2)
 	assert(water.get_cell_source_id(Vector2i(30, 14)) == -1)

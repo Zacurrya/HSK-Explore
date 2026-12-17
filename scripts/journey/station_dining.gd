@@ -75,7 +75,7 @@ func travel(g, choice: String) -> void:
 		anchor = "Environment/"+SHOPS.find_key(a.room)+"/Use"
 	await g.fade.cross(func():
 		a.room = dest
-		a.traffic.populate(dest)
+		a.traffic.populate(dest,a.locations)
 		a.feet = a.location_point(anchor,Vector2.ZERO)
 		a.face = 0 if choice not in SHOPS else 2
 		a.boss = {}

@@ -1,5 +1,6 @@
 [gd_scene load_steps=28 format=3]
 
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="WalkingCast"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
 
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="GreyboxBubble"]
@@ -92,6 +93,22 @@ metadata/greybox = true
 
 [node name="NPCs" type="Node2D" parent="."]
 
+
+[node name="PorcelainMarketVisitor" type="Node2D" parent="NPCs"]
+position = Vector2(296, 352)
+metadata/crowd_room = "ceramics_district"
+metadata/skin_index = 5
+metadata/pace = 49.0
+metadata/lane = Vector2(343, 380)
+metadata/route = PackedVector2Array(296, 352, 636, 352, 636, 371, 296, 371, 296, 352)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/PorcelainMarketVisitor"]
+position = Vector2(0,-27)
+scale = Vector2(0.5625,0.5625)
+texture = ExtResource("WalkingCast")
+region_enabled = true
+region_rect = Rect2(0,384,64,96)
+region_filter_clip_enabled = true
 
 [node name="Collisions" type="Node2D" parent="."]
 

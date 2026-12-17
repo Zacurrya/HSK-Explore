@@ -14,6 +14,7 @@ const HSR_ARRIVALS := {
 const HSR_ARRIVAL_ORIGIN := {"gate_pair":"rail", "suzhou_station":"express"}
 var station_arrival_view
 const LEGACY_WUHAN := {
+	"dream_plaza_snow_leisure":"dream_plaza_food_entertainment",
 	"wuhan_campus":"optics_valley_pedestrian_street",
 	"campus_cafe":"dream_plaza_food_entertainment",
 	"campus_classroom":"dream_plaza_upper_gallery",
@@ -96,11 +97,12 @@ func enter(id: String, restoring := false) -> void:
 	if a.reader.state in ["machine","ticket"]:
 		target = a.reader.target(a)
 	if a.room=="day_rail":
-		if id=="rail_desk":
+		if id=="rail_desk" and stage_bubble == null:
 			target = a.location_point("Environment/TicketOffice/Talk",target)
 		a.hongqiao.visitors = a.locations.bind_dialogue(game.dialogue_catalog.group("shanghai.hongqiao."),a.traffic.skins)
 	if data.has("chapter"):
-		target = a.location_point(data.marker,a.location_point(data.get("fallback_marker",data.marker),target))
+		if stage_bubble == null or stage_bubble.story_stage != id:
+			target = a.location_point(data.marker,a.location_point(data.get("fallback_marker",data.marker),target))
 		a.riding_moped = data.get("road",false)
 		game.book.file.set_value("book","chapter",data.chapter)
 	else:

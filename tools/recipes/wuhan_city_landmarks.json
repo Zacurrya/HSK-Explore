@@ -1,0 +1,56 @@
+{
+  "models": [
+    "optics_ribbon_heart",
+    "spanish_pavilion_arcade",
+    "italian_street_duomo",
+    "spanish_court_fountain",
+    "optics_bridge_span",
+    "dream_finless_porpoise",
+    "dream_atrium_egg",
+    "dream_glass_guard"
+  ],
+  "scenes": [
+    {
+      "part": "optics_street_live_landmarks",
+      "location": "optics_valley_pedestrian_street",
+      "origin": [0,96],
+      "size": [1824,704],
+      "items": [
+        {"key":"optics_ribbon_heart","name":"RibbonHeart","at":[384,480],"scale":[1.03,1.07,1.0],"footprint":"Wall44"},
+        {"key":"spanish_pavilion_arcade","name":"TerracottaArcade","at":[848,288],"scale":[1.12,1.36,1.20],"footprint":"Wall18"},
+        {"key":"italian_street_duomo","name":"DuomoInspiredFacade","at":[1360,288],"scale":[1.20,1.11,1.28],"footprint":"Wall22"},
+        {"key":"spanish_court_fountain","name":"SpanishStoneFountain","at":[896,480],"scale":[1.08,1.06,1.18],"footprint":"Wall47"},
+        {"key":"spanish_court_fountain","name":"ItalianStoneFountain","at":[1408,480],"scale":[0.95,0.84,1.01],"footprint":"Wall50"}
+      ]
+    },
+    {
+      "part": "optics_skybridge_live_rails",
+      "location": "optics_valley_skybridge",
+      "origin": [192,200],
+      "size": [896,352],
+      "items": [
+        {"key":"optics_bridge_span","name":"SpanishUpperParapet","at":[400,272],"scale":[0.99,1.22,0.96],"footprint":"Wall9"},
+        {"key":"optics_bridge_span","name":"ItalianUpperParapet","at":[880,272],"scale":[0.99,1.22,0.96],"footprint":"Wall11"}
+      ]
+    },
+    {
+      "part": "dream_forecourt_live_landmarks",
+      "location": "dream_plaza_ground_floor",
+      "origin": [608,48],
+      "size": [512,528],
+      "items": [
+        {"key":"dream_finless_porpoise","name":"LeapingFinlessPorpoise","at":[880,160],"scale":[1.09,1.36,1.15],"footprint":"Wall5"},
+        {"key":"dream_atrium_egg","name":"EggAtriumAndWaterfallDisplay","at":[864,432],"scale":[1.02,1.0,1.26],"yaw":0}
+      ]
+    },
+    {
+      "part": "dream_gallery_live_glass",
+      "location": "dream_plaza_upper_gallery",
+      "origin": [704,260],
+      "size": [320,412],
+      "items": [
+        {"key":"dream_glass_guard","name":"EggAtriumVoidBalustrades","at":[864,480],"scale":[1.35,1.10,4.8],"footprint":"Wall17"}
+      ]
+    }
+  ]
+}

@@ -90,7 +90,9 @@ static func zone(source: String) -> int:
 	return 0
 
 func airport() -> bool:
-	return not room.begins_with("day_") and not room.begins_with("S09") and room not in ["maglev_cabin","maglev_link","maglev_platform","hotel_lobby","hotel_room","hotel_corridor","convenience_store"]
+	# Only the legacy continuous Pudong route uses its runtime art and movement.
+	# Authored city/road rooms have independent keys (not all begin with day_).
+	return room in ["link_walk","S02","S02-water","corridor","S03","S04","S05","customs","S07","S08"]
 
 func limit() -> float:
 	if is_instance_valid(locations) and locations.authored_world_size()!=Vector2.ZERO:

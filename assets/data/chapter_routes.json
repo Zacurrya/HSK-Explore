@@ -2608,7 +2608,7 @@
   "suzhou_information": {
     "area": "day_suzhou_information",
     "room": "SUZHOU STATION  •  INFORMATION",
-    "objective": "Check the station information or return to the platform",
+    "objective": "Ask at the information desk or return to the platform",
     "spawn": [
       550,
       263
@@ -2620,10 +2620,15 @@
     "intro": [
       [
         "thought",
-        "The staff point towards the exit upstairs."
+        "I could ask where the exit is before going back to the platform."
       ]
     ],
     "beats": [
+      [
+        "say",
+        "INFORMATION CLERK",
+        "Take the escalator up to the exit. The door on the right goes back to the platform."
+      ],
       [
         "if_known",
         "出口",
@@ -2642,7 +2647,7 @@
       ]
     ],
     "host": "INFORMATION",
-    "repeat": "The staff point towards the exit upstairs.",
+    "repeat": "The exit is upstairs. The door on the right leads back to the platform.",
     "next": "suzhou_station",
     "exits": [
       {

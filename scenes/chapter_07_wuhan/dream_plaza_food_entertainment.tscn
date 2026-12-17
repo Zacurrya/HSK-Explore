@@ -803,16 +803,16 @@ mouse_filter = 2
 [node name="Arrival" type="Marker2D" parent="SpawnPoints"]
 position = Vector2(624, 720)
 
-[node name="To_dream_plaza_upper_gallery_1" type="Marker2D" parent="Exits"]
+[node name="ToRiver" type="Marker2D" parent="Exits"]
 position = Vector2(720, 752)
-metadata/destination = "dream_plaza_snow_leisure"
+metadata/destination = "yellow_crane_approach"
 
-[node name="To_dream_plaza_upper_gallery_1Sign" type="Label" parent="Environment"]
+[node name="ToRiverSign" type="Label" parent="Environment"]
 offset_left = 690.0
 offset_top = 760.0
 theme_override_colors/font_color = Color(1.0000, 1.0000, 1.0000, 1)
 theme_override_font_sizes/font_size = 12
-text = "Lift to the snow park"
+text = "Exit · Yangtze riverfront"
 mouse_filter = 2
 
 [node name="food_court_vendor" type="Node2D" parent="NPCs"]
@@ -941,8 +941,8 @@ metadata/draft_encounter_ids = PackedStringArray()
 
 [node name="ambient_02" type="Node2D" parent="NPCs"]
 position = Vector2(432, 496)
-metadata/dialogue_id = "wuhan.fact.dream_plaza_food_entertainment.ambient_02"
-metadata/dialogue_ids = PackedStringArray()
+metadata/dialogue_id = "wuhan.lesson.city.08"
+metadata/dialogue_ids = PackedStringArray("wuhan.lesson.city.08")
 metadata/locations = PackedStringArray("Wushang Dream Plaza | L3 leisure and food draft")
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/ambient_02"]
@@ -956,16 +956,16 @@ region_rect = Rect2(0, 1920, 64, 96)
 offset_left = -45.0
 offset_top = -62.0
 theme_override_font_sizes/font_size = 11
-text = "Friends at Lunch"
+text = "Postcard Attendant"
 mouse_filter = 2
 
 [node name="InteractionBubble" parent="NPCs/ambient_02" instance=ExtResource("GreyboxBubble")]
 position = Vector2(0, -84)
-kind = "white"
-dialogue_id = "wuhan.fact.dream_plaza_food_entertainment.ambient_02"
+kind = "blue"
+dialogue_id = "wuhan.lesson.city.08"
 interaction_offset = Vector2(0, 84)
 room_keys = PackedStringArray("dream_plaza_food_entertainment")
-metadata/draft_encounter_ids = PackedStringArray()
+metadata/draft_encounter_ids = PackedStringArray("wuhan.lesson.city.08")
 
 [node name="ambient_03" type="Node2D" parent="NPCs"]
 position = Vector2(656, 496)

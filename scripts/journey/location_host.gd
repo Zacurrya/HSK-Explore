@@ -29,7 +29,6 @@ const GREYBOX_CHAPTERS := {
   "dream_plaza_ground_floor": "chapter_07_wuhan",
   "dream_plaza_upper_gallery": "chapter_07_wuhan",
   "dream_plaza_food_entertainment": "chapter_07_wuhan",
-  "dream_plaza_snow_leisure": "chapter_07_wuhan",
   "optics_valley_pedestrian_street": "chapter_07_wuhan",
   "optics_valley_skybridge": "chapter_07_wuhan"
 }
@@ -445,10 +444,10 @@ func sync_interaction_bubbles(art) -> void:
 			nearby[item.dialogue_id] = ["blue",art.feet.distance_to(Vector2(item.x,item.y))<43]
 	for bubble in interaction_bubbles:
 		var id: String = bubble.dialogue_id
-		if current.get_meta("greybox",false) and bubble.has_meta("draft_encounter_ids"):
-			var draft_anchor := dialogue_position(bubble)+Vector2(bubble.interaction_offset)
-			var draft_distance: float = art.feet.distance_to(draft_anchor)
-			bubble.set_prompt(art.show_prompts and bubble.applies_to(art.room) and draft_distance < 150,draft_distance < float(bubble.interaction_radius))
+		# Draft markers remain visible to designers; in play only advertise
+		# registered dialogue or real story anchors, never an inert orange prompt.
+		if current.get_meta("greybox",false) and bubble.has_meta("draft_encounter_ids") and not id.contains(".fact.") and not id.begins_with("wuhan.lesson.") and bubble.story_stage.is_empty():
+			bubble.set_prompt(false)
 			continue
 		if not String(bubble.vocabulary_word).is_empty():
 			bubble.set_prompt(art.show_prompts and bubble.applies_to(art.room) and art.discovery!=Vector2.ZERO and dialogue_position(bubble).is_equal_approx(art.discovery))
@@ -456,10 +455,11 @@ func sync_interaction_bubbles(art) -> void:
 			bubble.set_prompt(art.show_prompts and art.story_npc and art.day.stage==bubble.story_stage and art.boss.is_empty() and absf(art.feet.x-dialogue_position(bubble).x)<470,true,"orange")
 		elif not bubble.story_room.is_empty():
 			bubble.set_prompt(art.show_prompts and art.story_npc and art.marker>0 and bubble.story_room==art.room and art.boss.is_empty() and absf(art.feet.x-dialogue_position(bubble).x)<470,true,"orange")
-		elif id.contains(".fact."):
+		elif id.contains(".fact.") or id.begins_with("wuhan.lesson."):
 			var anchor := dialogue_position(bubble)+Vector2(bubble.interaction_offset)
 			var distance: float = art.feet.distance_to(anchor)
-			bubble.set_prompt(art.show_prompts and distance < 150,distance < float(bubble.interaction_radius),"white")
+			var kind := bubble.kind if id.begins_with("wuhan.lesson.") else "white"
+			bubble.set_prompt(art.show_prompts and bubble.applies_to(art.room) and distance < 150,distance < float(bubble.interaction_radius),kind)
 		elif id.begins_with("boss."):
 			bubble.set_prompt(art.show_prompts and not art.boss.is_empty() and id=="boss."+String(art.boss.get("source","")),true,"orange")
 		elif nearby.has(id):
@@ -474,10 +474,10 @@ func sync_interaction_bubbles(art) -> void:
 
 func story_bubble(room: String, stage := "") -> InteractionBubble:
 	for bubble in interaction_bubbles:
-		if not stage.is_empty() and bubble.story_stage==stage:
+		if not stage.is_empty() and bubble.story_stage==stage and bubble.applies_to(room):
 			return bubble
 	for bubble in interaction_bubbles:
-		if bubble.story_stage.is_empty() and bubble.story_room==room:
+		if bubble.story_stage.is_empty() and bubble.story_room==room and bubble.applies_to(room):
 			return bubble
 	return null
 

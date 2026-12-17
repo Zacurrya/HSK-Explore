@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://ce8cv7c6kie00"]
 
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="SharedBubble"]
 [ext_resource type="Texture2D" uid="uid://b083ibckd8vi3" path="res://assets/art/props/station_counters.png" id="4_xi3bl"]
 [ext_resource type="Texture2D" uid="uid://bib8ovydrwlk8" path="res://assets/art/props/hongqiao_dining.png" id="6_rblqt"]
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="InteractionBubble"]
@@ -4573,14 +4574,23 @@ region_enabled = true
 region_rect = Rect2(0, 0, 256, 142)
 region_filter_clip_enabled = true
 
-[node name="Clerk" type="Sprite2D" parent="Environment/TicketOffice" unique_id=1987899984]
-position = Vector2(-20, 98)
+[node name="Clerk" type="Node2D" parent="Environment/TicketOffice" unique_id=1987899984]
+position = Vector2(0, 158)
+metadata/dialogue_id = "shanghai.story.rail_desk"
+
+[node name="Sprite" type="Sprite2D" parent="Environment/TicketOffice/Clerk"]
+position = Vector2(0, -30)
 scale = Vector2(0.625, 0.625)
 texture = ExtResource("Residents")
-centered = false
 region_enabled = true
 region_rect = Rect2(64, 1632, 64, 96)
 region_filter_clip_enabled = true
+
+[node name="InteractionBubble" parent="Environment/TicketOffice/Clerk" instance=ExtResource("SharedBubble")]
+position = Vector2(0, -65)
+kind = "orange"
+story_stage = "rail_desk"
+interaction_offset = Vector2(0, 140)
 
 [node name="Counter" type="Sprite2D" parent="Environment/TicketOffice" unique_id=2000227309]
 position = Vector2(-128, 142)
@@ -5065,6 +5075,12 @@ texture = ExtResource("Residents")
 region_enabled = true
 region_rect = Rect2(0, 2400, 64, 96)
 
+[node name="InteractionBubble" parent="NPCs/GatePair" instance=ExtResource("SharedBubble")]
+position = Vector2(0, -60)
+kind = "orange"
+story_stage = "gate_pair"
+interaction_offset = Vector2(-31, 85)
+
 [node name="GateFour" type="Node2D" parent="NPCs" unique_id=1297288684]
 position = Vector2(1190, 215)
 metadata/dialogue_id = "shanghai.story.gate_four"
@@ -5076,6 +5092,12 @@ scale = Vector2(0.59375, 0.59375)
 texture = ExtResource("Residents")
 region_enabled = true
 region_rect = Rect2(0, 2400, 64, 96)
+
+[node name="InteractionBubble" parent="NPCs/GateFour" instance=ExtResource("SharedBubble")]
+position = Vector2(0, -60)
+kind = "orange"
+story_stage = "gate_four"
+interaction_offset = Vector2(-30, 87)
 
 [node name="GateCompanion" type="Node2D" parent="NPCs" unique_id=1132792251]
 position = Vector2(1231, 215)
@@ -5100,6 +5122,12 @@ scale = Vector2(0.59375, 0.59375)
 texture = ExtResource("Residents")
 region_enabled = true
 region_rect = Rect2(0, 2400, 64, 96)
+
+[node name="InteractionBubble" parent="NPCs/RailVisitor" instance=ExtResource("SharedBubble")]
+position = Vector2(0, -60)
+kind = "orange"
+story_stage = "rail_visitor"
+interaction_offset = Vector2(-30, 90)
 
 [node name="ConductorLu" type="Node2D" parent="NPCs" unique_id=455710127]
 position = Vector2(2920, 213)
