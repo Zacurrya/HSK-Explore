@@ -16,6 +16,16 @@ Reference this file when making art, content, code, or layout decisions for the 
 12. **Written-form learning:** Teach character structure through a short illustrated mnemonic, visible components or stroke order at a walking stop. Revisit one previously studied shape at another location, using bare Hanzi choices without pinyin or picture hints. Character practice has independent progress and must never inflate spoken vocabulary or boss scores. The visual mnemonic is a memory aid, not necessarily historical character etymology.
 13. **Vocabulary pictures:** Every current and planned HSK 1 vocabulary item must map to a semantic picture in `assets/data/vocab_icons.json`. Reuse meaningful visual symbols for closely related words; add a new atlas tile when needed. Preserve illustration and icon cues on teaching cards and the vocabulary book, but hide any image that gives away the meaning on an assessment.
 
+### Location text in the world
+
+Do not float an additional name over a landmark the player can identify from
+its scene, guide, or objective. Keep necessary station, safety, door and route
+signs. Put other signage on plausible physical fixtures, Chinese first when
+appropriate, with concise English where beginners need it for navigation.
+Teach unfamiliar names in a nearby optional fact or an appropriate existing
+lesson, with pinyin above Hanzi and the English gloss underneath; a decorative
+name should never gate travel or count as required vocabulary.
+
 ### Cinematic and character continuity
 
 Use composed pixel art as the default for standalone cinematics. Live 3D is an option, not a requirement: keep it when the captured shot looks better, and retain editable 3D where it supports gameplay and meaningful depth. Use the original playable traveller and NPC sprite style. Inspect both scale and silhouette against the rest of the scene.

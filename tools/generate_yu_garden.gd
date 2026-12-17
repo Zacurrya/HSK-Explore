@@ -5,6 +5,7 @@ extends EditorScript
 ## The recipe includes all 70 x 26 cells, including the original koi courtyard.
 const RECIPE := "res://tools/recipes/yu_garden.json"
 const OUTPUT := "res://scenes/chapter_02_shanghai/parts/yu_garden_expansion.tscn"
+const PLAQUE_FONT := preload("res://assets/art/ui/fonts/noto_sc.otf")
 const TILES := preload("res://assets/tilesets/yu_garden.tres")
 const PEOPLE := preload("res://assets/art/characters/crowds/residents.png")
 const BUBBLE := preload("res://scenes/shared/interaction_bubble.tscn")
@@ -86,14 +87,17 @@ func _run() -> void:
 		sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		attach(root,environment,sprite,item[0])
 	var plate := StyleBoxFlat.new()
-	plate.bg_color = Color(0.14, 0.16, 0.18)
+	plate.bg_color = Color(0.18, 0.105, 0.083)
 	plate.set_border_width_all(1)
-	plate.border_color = Color(0.86, 0.65, 0.34)
+	plate.border_color = Color(0.68, 0.47, 0.26)
 	plate.shadow_color = Color(0.1, 0.06, 0.07, 0.7)
 	plate.shadow_size = 1
 	plate.shadow_offset = Vector2(1,1)
-	var sign_index := 0
-	for item in recipe.signs:
+	# Empty slots keep durable Sign indices when a decorative plaque is removed.
+	for sign_index in range(recipe.signs.size()):
+		var item = recipe.signs[sign_index]
+		if item==null:
+			continue
 		var sign := Label.new()
 		sign.text = item[0]
 		sign.position = Vector2(item[1] - floorf(float(item[3]) * 0.5),item[2])
@@ -104,13 +108,13 @@ func _run() -> void:
 		sign.add_theme_color_override("font_color",Color(1,0.94,0.78))
 		sign.add_theme_color_override("font_outline_color",Color(0.13,0.18,0.17))
 		sign.add_theme_constant_override("outline_size",3)
-		sign.add_theme_font_size_override("font_size",12)
+		sign.add_theme_font_override("font",PLAQUE_FONT)
+		sign.add_theme_font_size_override("font_size",13)
 		sign.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var parent: Node2D = depth_signs.get(sign_index,environment)
 		if parent!=environment:
 			sign.position -= parent.position
 		attach(root,parent,sign,"Sign"+str(sign_index))
-		sign_index += 1
 	for item in recipe.actors:
 		var actor := Node2D.new()
 		actor.position = Vector2(item[3],item[4])
