@@ -136,7 +136,7 @@ func _interact() -> void:
 		var entry := nearby_fact.duplicate(true)
 		if Dialogue.is_resident_lesson(entry.dialogue_id):
 			if Dialogue.completed(game.book,entry):
-				game._note(entry.speaker,"You've already practised this exchange.",game.chapter.hud)
+				Dialogue.revisit(game,entry,game.chapter.hud)
 				return
 		Dialogue.run(game,entry,game.chapter.hud)
 		return
