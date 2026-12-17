@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/art/props/wuhan_landmarks.png" id="3_fn4nf"]
 [ext_resource type="TileSet" path="res://assets/tilesets/wuhan_galleries.tres" id="5_u4f0b"]
 [ext_resource type="Script" path="res://scripts/journey/interaction_bubble.gd" id="6_03v02"]
-[ext_resource type="Texture2D" path="res://assets/art/props/wuhan/river_stop.png" id="10_drcl1"]
+[ext_resource type="Texture2D" path="res://assets/art/props/wuhan/taxi_shelter.png" id="10_drcl1"]
 [ext_resource type="Texture2D" path="res://assets/art/props/wuhan/postcard_cart.png" id="11_evq76"]
 [ext_resource type="Script" path="res://scripts/characters/depth_traveller.gd" id="11_l8ob2"]
 [ext_resource type="Texture2D" path="res://assets/art/props/wuhan/porcelain_azalea.png" id="12_ct6ky"]
@@ -14,6 +14,8 @@
 [ext_resource type="PackedScene" path="res://scenes/chapter_07_wuhan/parts/yellow_crane_exterior_view.tscn" id="LiveTowerPart"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
 [ext_resource type="Texture2D" path="res://assets/art/backgrounds/snake_hill_yangtze.png" id="SnakeHillView"]
+
+[ext_resource type="Texture2D" path="res://assets/art/props/yellow_crane_terrace_medallion.png" id="WestCourtInlay"]
 
 [sub_resource type="RectangleShape2D" id="Rect_0"]
 size = Vector2(1024, 96)
@@ -49,7 +51,7 @@ size = Vector2(1024, 96)
 size = Vector2(96, 23)
 
 [sub_resource type="RectangleShape2D" id="TowerExteriorGroundBox"]
-size = Vector2(158, 59)
+size = Vector2(338, 57)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4rw3b"]
 size = Vector2(98, 32)
@@ -167,6 +169,12 @@ size = Vector2(501, 50.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6c1cw"]
 size = Vector2(64, 96)
+
+[sub_resource type="RectangleShape2D" id="TowerSidePlinth"]
+size = Vector2(123, 60)
+
+[sub_resource type="RectangleShape2D" id="TowerStairLane"]
+size = Vector2(77, 114)
 
 [node name="yellow_crane_approach" type="Node2D" unique_id=1503960836]
 y_sort_enabled = true
@@ -511,6 +519,10 @@ collision_enabled = false
 
 [node name="LocalFixtures" type="Node2D" parent="Environment" unique_id=709741842]
 
+[node name="WestCourtPavingInlay" type="Sprite2D" parent="Environment"]
+position = Vector2(772, 363)
+texture = ExtResource("WestCourtInlay")
+
 [node name="LiveYellowCraneTower" type="Node2D" parent="Environment" unique_id=1666989587 instance=ExtResource("LiveTowerPart")]
 texture_filter = 1
 position = Vector2(488, -7)
@@ -719,7 +731,7 @@ collision_mask = 0
 shape = SubResource("RectangleShape2D_4mt3c")
 
 [node name="YellowCraneExteriorFootprint" type="StaticBody2D" parent="Collisions" unique_id=1968843650]
-position = Vector2(772, 235)
+position = Vector2(772, 180)
 collision_mask = 0
 
 [node name="Shape" type="CollisionShape2D" parent="Collisions/YellowCraneExteriorFootprint" unique_id=2132975455]
@@ -1056,7 +1068,7 @@ position = Vector2(112, 624)
 metadata/destination = "dream_plaza_food_entertainment"
 
 [node name="Next" type="Marker2D" parent="Exits" unique_id=216718606]
-position = Vector2(772, 295)
+position = Vector2(772, 231)
 metadata/destination = "yellow_crane_floor_01"
 
 [node name="OverheadFixtures" type="Node2D" parent="." unique_id=1569570073]
@@ -1094,3 +1106,25 @@ offset = Vector2(0, -105)
 
 [node name="DepthTraveller" type="Node2D" parent="." unique_id=2072548224]
 script = ExtResource("11_l8ob2")
+
+[node name="WestPlinthWing" type="StaticBody2D" parent="Collisions"]
+position = Vector2(667, 235)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/WestPlinthWing"]
+shape = SubResource("TowerSidePlinth")
+
+[node name="EastPlinthWing" type="StaticBody2D" parent="Collisions"]
+position = Vector2(877, 235)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/EastPlinthWing"]
+shape = SubResource("TowerSidePlinth")
+
+[node name="WestEntranceStairs" type="StaticBody2D" parent="Walkable"]
+position = Vector2(772, 268)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/WestEntranceStairs"]
+shape = SubResource("TowerStairLane")

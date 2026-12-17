@@ -504,6 +504,10 @@ func _transition(id: String) -> void:
 		game.stop += 1
 		game.fade.cross(game._enter)
 		return
+	var transfer := preload("res://scripts/chapter_07_wuhan/district_links.gd").between(stage,id)
+	if transfer != null:
+		_play_arrival_film(transfer,enter.bind(id))
+		return
 	var film := LANDMARK_ARRIVALS.film_for(stage,id)
 	if HSR_ARRIVAL_ORIGIN.has(id) and (HSR_ARRIVAL_ORIGIN[id] == stage or (id=="suzhou_station" and stage=="express_vestibule")):
 		film = HSR_ARRIVALS[id]

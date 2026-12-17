@@ -37,6 +37,10 @@ func _test() -> void:
 	assert(not game._near() and game.art.feet.y>580)
 	# Follow the exact authored walking route (tap targets use the same MoveTo queue).
 	var door := Vector2(game.current.x,game.current.y)
+	var arrival: Vector2 = game.art.feet
+	game.art.feet = Vector2(772,282)
+	assert(not game._near(),"Walking up to the tower is not the same as reaching its door.")
+	game.art.feet = arrival
 	var path: PackedVector2Array = game.art.locations.authored_walk_path(game.art.feet,door)
 	assert(not path.is_empty(),"No connected uphill path from the park arrival")
 	game.art.day.walks.path = path
@@ -44,7 +48,7 @@ func _test() -> void:
 		game._process(1.0/60.0)
 		if game.art.feet.distance_to(door)<7:
 			break
-	assert(game._near() and absf(game.art.feet.x-door.x)<10 and game.art.feet.y<315)
+	assert(game._near() and absf(game.art.feet.x-door.x)<10 and game.art.feet.y<244)
 	assert(game.art.vertical_scroll()<5,"Do not cut off the top storeys at the front door")
 	Engine.time_scale = 5.0
 	for i in range(1,6):

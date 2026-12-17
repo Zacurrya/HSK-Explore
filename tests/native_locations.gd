@@ -44,7 +44,9 @@ func _test() -> void:
 			_assert_metro_floor(place, key)
 			place.free()
 		elif place != null:
-			for item in recipes[key].nodes:
+			# Hand-authored native roots have ownership metadata instead of generated nodes.
+			assert(recipes[key].has("nodes") or recipes[key].has("authored_by"),str(key))
+			for item in recipes[key].get("nodes",[]):
 				if item.kind != "tilemap" or item.name != "AirportFloor":
 					continue
 				var floor_layer := place.get_node_or_null("Environment/AirportFloor") as TileMapLayer
@@ -58,6 +60,10 @@ func _test() -> void:
 			place.free()
 	var host := Host.new()
 	root.add_child(host)
+	var express_markers := {"day_express":"Seat","day_express_vestibule":"Luggage","day_express_dining":"Server"}
+	for key in express_markers:
+		host.select(key)
+		assert(is_instance_valid(host.current) and host.current.has_node("Interactions/"+String(express_markers[key])),key)
 	for key in ["pudong_gate","pudong_corridor","pudong_rest_area","pudong_information","pudong_baggage_passage","pudong_customs","pudong_rail_link","day_claim","day_welcome","maglev_platform"]:
 		host.select(key)
 		assert(is_instance_valid(host.current),key)

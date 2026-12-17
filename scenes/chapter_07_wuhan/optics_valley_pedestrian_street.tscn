@@ -29,6 +29,8 @@
 [ext_resource type="Texture2D" path="res://assets/art/characters/crowds/local_residents.png" id="LocalCast"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/crowds/local_walkers.png" id="LocalWalkers"]
 
+[ext_resource type="Texture2D" path="res://assets/art/props/wuhan/taxi_shelter.png" id="WuchangCab"]
+
 [sub_resource type="AtlasTexture" id="Walker2"]
 atlas = ExtResource("LocalWalkers")
 region = Rect2(0, 768, 256, 384)
@@ -1013,6 +1015,11 @@ centered = false
 [node name="NativeDestinationLandmarks" type="Node2D" parent="Environment" unique_id=730369774 instance=ExtResource("DestinationLiveModels")]
 texture_filter = 1
 position = Vector2(0, 96)
+
+[node name="OpticsValleyDropOff" type="Sprite2D" parent="Environment"]
+position = Vector2(80,460)
+texture = ExtResource("WuchangCab")
+centered = false
 
 [node name="NPCs" type="Node2D" parent="." unique_id=1337277209]
 y_sort_enabled = true

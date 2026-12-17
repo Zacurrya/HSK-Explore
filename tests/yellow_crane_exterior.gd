@@ -31,7 +31,7 @@ func _test() -> void:
 	assert(tower.get_node("GraniteTerraces/FrontStair0") is MeshInstance3D)
 	assert(tower.get_node("FinialPoint") is MeshInstance3D)
 	var camera := viewport.get_node("ElevationCamera") as Camera3D
-	assert(tower.transform.basis==Basis.IDENTITY and absf(camera.rotation_degrees.y)<0.001)
+	assert(tower.transform.basis.orthonormalized().is_equal_approx(Basis.IDENTITY) and absf(camera.rotation_degrees.y)<0.001)
 	assert(absf(camera.rotation_degrees.z)<0.001 and absf(camera.rotation_degrees.x)<8.0)
 	var lhs := camera.unproject_position(Vector3(-10,11.0,12.0))
 	var rhs := camera.unproject_position(Vector3(10,11.0,12.0))
@@ -40,11 +40,15 @@ func _test() -> void:
 	assert(entrance.get_node("OpenRedDoor-1_0/TimberLeaf") is MeshInstance3D)
 	assert(entrance.get_node("OpenRedDoor1_0/TimberLeaf") is MeshInstance3D)
 	assert(not tower.has_node("Storey01/Elevation0/CinnabarPier2"), "A central pier must not block the entrance")
+	var doorway_top: Vector2 = camera.unproject_position(entrance.to_global(Vector3(0,5.25,2.0)))
+	var doorway_bottom: Vector2 = camera.unproject_position(entrance.to_global(Vector3(0,0.1,2.0)))
+	assert(doorway_bottom.y-doorway_top.y>48,"A standing traveller must fit under the entrance")
 	var front := entrance.get_node("StairFootCentre") as Marker3D
 	var threshold := entrance.get_node("ThresholdCentre") as Marker3D
 	var projected := camera.unproject_position(front.global_position)+landmark.position
 	var aim := host.point("Exits/Next",Vector2.ZERO)
-	assert(projected.distance_to(aim)<20,"Use the actual front stair axis: %s %s" % [projected,aim])
+	assert(projected.y-aim.y>45,"Do not enter the tower from the bottom of its front flight")
+	assert((camera.unproject_position(threshold.global_position)+landmark.position).distance_to(aim)<3,"Place the interaction on the actual door sill")
 	assert(absf((camera.unproject_position(threshold.global_position)+landmark.position).x-aim.x)<1.0)
 	var prior := viewport.get_node("RidgeEntranceGate") as Node3D
 	assert((camera.unproject_position(prior.global_position)+landmark.position).distance_to(aim)>100)

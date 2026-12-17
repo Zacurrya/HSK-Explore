@@ -83,6 +83,8 @@ func _change(stage: String,back: bool) -> void:
 	game._interact()
 	for frame in 240:
 		await process_frame
+		if frame==15 and is_instance_valid(game.chapter.station_arrival_view):
+			game.chapter.station_arrival_view.skip_shot()
 		if game.walking and game.chapter.stage==expected and not game.fade.busy: break
 	assert(game.chapter.stage==expected and game.walking, str([stage,expected,game.chapter.stage]))
 	var spawn := "SpawnPoints/FromNext" if back else "SpawnPoints/Arrival"

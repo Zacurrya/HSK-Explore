@@ -391,6 +391,8 @@ func _view() -> Node2D:
 	viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
 	_attach(view_root,panel,viewport,"ModelViewport")
 	var tower := (load(MODEL) as PackedScene).instantiate()
+	tower.scale = Vector3.ONE * 2.15
+	tower.position.z = (1.0-2.15)*31.0
 	_attach(view_root,viewport,tower,"YellowCraneTower")
 	var daylight := WorldEnvironment.new()
 	var ambience := Environment.new()
