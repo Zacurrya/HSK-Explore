@@ -69,7 +69,7 @@ func _run() -> void:
 	assert(_button("Lanterns") and _button("Lessons") and _button("Review next"))
 	_button("Games").pressed.emit()
 	games = game.ui.get_node("PracticeGames")
-	assert(games.get_node("%Pairs").disabled and games.get_node("%Echo").disabled)
+	assert(games.get_node_or_null("%Pairs")==null and games.get_node("%Echo").disabled)
 	_key(KEY_ESCAPE)
 	assert(_button("Games"))
 	game.book.learn("茶")
@@ -83,37 +83,12 @@ func _run() -> void:
 	games = game.ui.get_node("PracticeGames")
 	await _layout()
 	assert(games.vocabulary.size() == 3 and not games.vocabulary.has("水瓶"))
-	assert(root.gui_get_focus_owner() == games.get_node("%Pairs"))
+	assert(root.gui_get_focus_owner() == games.get_node("%Echo"))
 	_key(KEY_ENTER)
 	await _layout()
 	assert(games.route.size() == 3 and games.tickets.size() == 3)
 	for word in games.route:
 		assert(word in before and word in games.tickets)
-	assert(games.stops[0].get_child_count() == 0 and games.meanings[0].text == "English  1")
-	_key(KEY_E)
-	await _layout()
-	assert(games.left == 0 and games.stops[0].get_child_count() == 1)
-	var wrong: int = (games.tickets.find(games.route[0])+1)%3
-	_tap(games.meanings[wrong])
-	assert(games.matched.is_empty() and games.turns == 1)
-	assert(games.get_node("%Prompt").text.contains(game.book.words[games.route[0]][1]))
-	await _layout()
-	_key(KEY_ENTER)
-	assert(games.stops[0].get_child_count() == 0)
-	for i in games.route.size():
-		# Either column can be turned first. Solved cards cannot score again.
-		games.meanings[games.tickets.find(games.route[i])].pressed.emit()
-		games.stops[i].pressed.emit()
-		games.stops[i].pressed.emit()
-		assert(games.matched.size() == i+1 and games.turns == i+2)
-	assert(games.get_node("%Action").text == "Play again")
-	await _layout()
-	_key(KEY_ENTER)
-	assert(games.matched.is_empty() and games.turns == 0)
-	_key(KEY_ESCAPE)
-	_key(KEY_DOWN)
-	_key(KEY_ENTER)
-	await _layout()
 	var player: AudioStreamPlayer = games.get_node("%Voice")
 	assert(player.stream == Speech.clip(games.route[0]) and player.playing)
 	assert(not games.get_node("%Meanings").visible)
@@ -170,7 +145,7 @@ func _run() -> void:
 	assert(_button("Games") and not game.walking and game.review_active)
 	assert(game.book.records == before and game.book.attempts == 0)
 	assert(saved == FileAccess.get_file_as_bytes("user://pudong_words.cfg"))
-	# Identical English labels cannot generate ambiguous pairs. Homophones
+	# Identical English labels cannot generate ambiguous choices. Homophones
 	# use visual clues, even when both words have recordings.
 	game.book.learn("他")
 	game.book.learn("她")
@@ -205,10 +180,11 @@ func _run() -> void:
 	games = game.ui.get_node("PracticeGames")
 	games.vocabulary.erase("了")
 	games.vocabulary.erase("谢谢你")
-	games.get_node("%Pairs").pressed.emit()
-	for i in games.route.size():
-		games.stops[i].pressed.emit()
-		games.meanings[games.tickets.find(games.route[i])].pressed.emit()
+	games.get_node("%Echo").pressed.emit()
+	games.get_node("%Action").pressed.emit()
+	for word in games.route:
+		games.meanings[games.tickets.find(word)].pressed.emit()
+	games.get_node("%Action").pressed.emit()
 	await _layout()
 	_key(KEY_ESCAPE)
 	game.book.learn("找")
@@ -221,7 +197,7 @@ func _run() -> void:
 	games.get_node("%Back").pressed.emit()
 	_button("Back").pressed.emit()
 	assert(game.ui.has_node("TravelPhone/Home/Practice") and not game.phone_from_review)
-	print("Ticket Pairs, Station Echo, keyboard, pointer, fallback, save isolation and Lanterns passed.")
+	print("Station Echo, keyboard, pointer, fallback, save isolation and Lanterns passed.")
 	game.queue_free()
 	# Allow the shared Sound autoload to free its feedback players.
 	await create_timer(preload("res://assets/audio/sfx/right.wav").get_length()+0.2).timeout

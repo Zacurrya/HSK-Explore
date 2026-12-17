@@ -6,7 +6,7 @@ extends EditorScript
 const RECIPE := "res://tools/recipes/yu_garden.json"
 const OUTPUT := "res://scenes/chapter_02_shanghai/parts/yu_garden_expansion.tscn"
 const TILES := preload("res://assets/tilesets/yu_garden.tres")
-const PEOPLE := preload("res://assets/art/characters/crowds/pudong_people.png")
+const PEOPLE := preload("res://assets/art/characters/crowds/residents.png")
 const BUBBLE := preload("res://scenes/shared/interaction_bubble.tscn")
 
 func attach(root: Node, parent: Node, node: Node, id: String) -> void:
@@ -45,11 +45,22 @@ func _run() -> void:
 		sprite.size = Vector2(item[5],item[6])
 		sprite.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		attach(root,environment,sprite,item[0])
+	var plate := StyleBoxFlat.new()
+	plate.bg_color = Color(0.14, 0.16, 0.18)
+	plate.set_border_width_all(1)
+	plate.border_color = Color(0.86, 0.65, 0.34)
+	plate.shadow_color = Color(0.1, 0.06, 0.07, 0.7)
+	plate.shadow_size = 1
+	plate.shadow_offset = Vector2(1,1)
 	var sign_index := 0
 	for item in recipe.signs:
 		var sign := Label.new()
 		sign.text = item[0]
-		sign.position = Vector2(item[1],item[2])
+		sign.position = Vector2(item[1] - floorf(float(item[3]) * 0.5),item[2])
+		sign.size = Vector2(item[3],19)
+		sign.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		sign.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		sign.add_theme_stylebox_override("normal",plate)
 		sign.add_theme_color_override("font_color",Color(1,0.94,0.78))
 		sign.add_theme_color_override("font_outline_color",Color(0.13,0.18,0.17))
 		sign.add_theme_constant_override("outline_size",3)
@@ -65,13 +76,15 @@ func _run() -> void:
 		var sprite := Sprite2D.new()
 		sprite.texture = PEOPLE
 		sprite.region_enabled = true
-		sprite.region_rect = actor_sprite_region(int(item[5]))
+		var cell: Array = item[5]
+		sprite.region_rect = Rect2(cell[0],cell[1],cell[2],cell[3])
 		sprite.position = Vector2(0,-30)
-		sprite.scale = Vector2.ONE*0.3125
+		sprite.scale = Vector2.ONE*0.625
 		attach(root,actor,sprite,"Sprite")
 		var bubble = BUBBLE.instantiate()
+		bubble.z_index = 30
 		bubble.position = Vector2(0,-62)
-		bubble.interaction_offset = Vector2(0,72)
+		bubble.interaction_offset = Vector2(item[6],72)
 		bubble.room_keys = PackedStringArray(["day_garden"])
 		if String(item[2]).is_empty():
 			bubble.kind = "white"
@@ -103,10 +116,3 @@ func _run() -> void:
 		push_error("Yu Garden regeneration failed: "+str(result))
 	else:
 		get_editor_interface().get_resource_filesystem().scan()
-
-## The source sheet has four rows. Older recipe IDs 4–6 identify
-## different characters/poses, not additional atlas rows.
-static func actor_sprite_region(index: int) -> Rect2:
-	var cells := [Vector2i(0,0),Vector2i(0,1),Vector2i(0,2),Vector2i(2,3),Vector2i(2,3),Vector2i(1,0),Vector2i(3,2)]
-	var cell: Vector2i = cells[clampi(index,0,cells.size()-1)]
-	return Rect2(Vector2(cell)*Vector2(128,192),Vector2(128,192))

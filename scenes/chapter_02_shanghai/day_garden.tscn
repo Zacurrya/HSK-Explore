@@ -22,7 +22,7 @@ position = Vector2(0, 0)
 [node name="NPCs" type="Node2D" parent="." unique_id=2103395856]
 
 [node name="MrWu" type="Node2D" parent="NPCs" unique_id=218093291]
-position = Vector2(534, 234)
+position = Vector2(582, 234)
 metadata/dialogue_id = "shanghai.story.mr_wu"
 metadata/skin_index = 6
 
@@ -38,14 +38,14 @@ region_rect = Rect2(64, 2496, 64, 96)
 position = Vector2(0, -62)
 kind = "orange"
 story_stage = "pond"
-interaction_offset = Vector2(0, 72)
+interaction_offset = Vector2(-48, 72)
 room_keys = PackedStringArray()
 
 [node name="Bubble_koi" parent="NPCs/MrWu" unique_id=1966929458 instance=ExtResource("GardenBubble")]
 position = Vector2(0, -62)
 kind = "orange"
 story_stage = "koi"
-interaction_offset = Vector2(0, 72)
+interaction_offset = Vector2(-48, 72)
 room_keys = PackedStringArray()
 
 [node name="Collisions" type="Node2D" parent="." unique_id=1424524919]

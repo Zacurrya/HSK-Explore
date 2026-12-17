@@ -61,7 +61,12 @@ var descending := false
 
 func vertical_scroll() -> float:
 	if is_instance_valid(locations) and locations.authored_world_size()!=Vector2.ZERO:
-		return clampf(roundf(feet.y)-230,0,maxf(0,locations.authored_world_size().y-360))
+		# Keep the full skyline in view from the promenade; ease back to the
+		# normal street framing as the player turns inland.
+		var focus := 230.0
+		if room == "day_bund":
+			focus = lerpf(304.0, 230.0, smoothstep(304.0, 520.0, feet.y))
+		return clampf(roundf(feet.y-focus),0,maxf(0,locations.authored_world_size().y-360))
 	if room in day.walks.rooms:
 		return clampf(roundf(feet.y)-208,0,day.walks.rooms[room].size[1]-360)
 	if room=="day_rail":
