@@ -373,7 +373,7 @@ func _draw() -> void:
 			paint_line(pocket+Vector2(8+mark*11,2),pocket+Vector2(8+mark*14,-2),GOLD,1)
 	if room=="hotel_corridor" and hotel.guest!=null and hotel.guest.feet.y>feet.y:
 		hotel.guest.paint(self)
-	if room=="day_express":
+	if room=="day_express" and not native_has("native_express"):
 		for x in range(64,576,64):
 			DayArt.place(self,DayArt.HSR,8,0,2,2,x,266)
 	if room=="convenience_store":

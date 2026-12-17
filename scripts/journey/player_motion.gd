@@ -207,7 +207,7 @@ func tick(delta: float) -> void:
 		if next==game.art.feet:
 			game.destination = Vector2.ZERO
 	if game.art.room=="day_express":
-		next.y = clampf(next.y,214,259)
+		next = next.clamp(Vector2(47,214),Vector2(596,259))
 	if game.art.room in ["day_street","day_cycle"]:
 		next.y = maxf(251,next.y)
 	if game.art.room in game.art.day.walks.rooms:
@@ -306,7 +306,7 @@ func handle_input(event: InputEvent) -> void:
 	elif event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_V:
 		game._book()
 	elif (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT) or (
-			event is InputEventScreenTouch and event.pressed and game.art.room in ["S02","S02-water","day_welcome","day_documents","day_claim","S03","S04","S05","S07","maglev_longyang_platform","S09-night-street","day_yuyuan_bazaar","day_lujiazui","day_pearl_forecourt","day_pearl_lobby","day_pearl_deck","day_canal","day_suzhou_garden","day_suzhou_pond"]):
+			event is InputEventScreenTouch and event.pressed and game.art.room in ["S02","S02-water","day_welcome","day_documents","day_claim","S03","S04","S05","S07","maglev_longyang_platform","S09-night-street","day_yuyuan_bazaar","day_lujiazui","day_pearl_forecourt","day_pearl_lobby","day_pearl_deck","day_canal","day_suzhou_garden","day_suzhou_pond","day_express"]):
 		corridor_detour.clear()
 		var point: Vector2 = game.get_global_transform_with_canvas().affine_inverse()*event.position + Vector2(game.art.scroll(),game.art.vertical_scroll())
 		var aisle := _bridge_aisle()
@@ -318,6 +318,10 @@ func handle_input(event: InputEvent) -> void:
 			return
 		if game.art.room=="S02-water" and absf(point.x-game.current.x)<45 and point.y<=game.current.y+20.0:
 			game.destination = Vector2(game.current.x,game.current.y)
+			return
+		if game.art.room=="day_express":
+			# Tapping the actual platform door should select its aisle-side threshold.
+			game.destination = Vector2(game.current.x,game.current.y) if Rect2(485,43,104,179).has_point(point) else point.clamp(Vector2(47,214),Vector2(596,259))
 			return
 		if game.art.room=="day_cycle":
 			game.destination = Vector2(clampf(point.x,22,game.art.limit()),game.art.feet.y)

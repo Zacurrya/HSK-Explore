@@ -1,0 +1,9 @@
+# Hongqiao to Suzhou: second-class coach cutaway
+
+This is the walk-aboard high-speed express, not the airport Maglev. China Railway describes the normal second-class layout as A/B/C, a centre aisle, then D/F. The scene uses six editable bays, with the outer wall removed so the player and both seat banks remain legible at the ordinary avatar scale. [China Railway seating explanation, republished by Beijing Municipal Government](https://english.beijing.gov.cn/latest/news/202507/t20250721_4153469.html).
+
+The three large glazed openings in the original coach shell look onto **one** moving panorama. Its four adjoining sample rectangles are a rendering detail, not four separately moving landscapes. The existing dusk journey compresses the transition from Shanghai outskirts to the water towns and Suzhou approaches; this is not a literal view traced from one surveyed carriage window. [Shanghai municipal travel guide to the Jiangsu rail corridor](https://english.shanghai.gov.cn/en-TravelAcrossChina/20250521/2cd76b748ca1433c98044118867371c5.html).
+
+Edit the coach, passengers, door, and chair interaction markers in the native scene. The near bank draws in front of the original traveller/suitcase; the far bank is behind them. Generate the original 1× fixture art with `python tools/art/express_coach.py` from the project root (Pillow). The seated upper bodies are native crops of the existing cast, not replacement NPC sheets.
+
+For isolated keyboard/touch verification, use fresh XDG_DATA_HOME directories with PUDONG_TEST=1 (and PHONE_VIEW=1 for native touchscreen navigation); run Godot with `--script res://tests/express_coach_walk.gd`. SNAP is an optional existing output-directory/filename prefix for actual viewport captures. The independent `express_window.gd` and `hsr_station_arrivals.gd` tests cover panoramic continuity and the Suzhou station arrival respectively.

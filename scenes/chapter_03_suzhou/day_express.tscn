@@ -1,462 +1,377 @@
 [gd_scene format=3 uid="uid://bsi03ogm4mqpd"]
 
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="InteractionBubble"]
-[ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
-[ext_resource type="Texture2D" path="res://assets/art/backgrounds/hongqiao_suzhou_rail_dusk.png" id="R2"]
-[ext_resource type="Texture2D" uid="uid://dpb7h463psnjq" path="res://assets/art/props/high_speed_rail.png" id="R3"]
+[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="Font"]
+[ext_resource type="Texture2D" path="res://assets/art/backgrounds/hongqiao_suzhou_rail_dusk.png" id="Outside"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="LegacyCast"]
+[ext_resource type="Texture2D" path="res://assets/art/props/express_coach/shell.png" id="Shell"]
+[ext_resource type="Texture2D" path="res://assets/art/props/express_coach/vestibule.png" id="Vestibule"]
+[ext_resource type="Texture2D" path="res://assets/art/props/express_coach/seat.png" id="Seat"]
+[ext_resource type="Texture2D" path="res://assets/art/props/express_coach/seated_legs.png" id="Seated_Legs"]
 
-[sub_resource type="AtlasTexture" id="Atlas1"]
-atlas = ExtResource("R2")
+[ext_resource type="Script" path="res://scripts/characters/depth_traveller.gd" id="Depth"]
+
+[sub_resource type="AtlasTexture" id="Pane0"]
+atlas = ExtResource("Outside")
 region = Rect2(0, 0, 128, 57)
+filter_clip = true
 
-[sub_resource type="AtlasTexture" id="Atlas2"]
-atlas = ExtResource("R3")
-region = Rect2(128, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="Atlas3"]
-atlas = ExtResource("R3")
-region = Rect2(320, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas4"]
-atlas = ExtResource("R3")
-region = Rect2(320, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas5"]
-atlas = ExtResource("R3")
-region = Rect2(320, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas6"]
-atlas = ExtResource("R3")
-region = Rect2(320, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas11"]
-atlas = ExtResource("R3")
-region = Rect2(256, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas12"]
-atlas = ExtResource("R3")
-region = Rect2(256, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas13"]
-atlas = ExtResource("R2")
+[sub_resource type="AtlasTexture" id="Pane1"]
+atlas = ExtResource("Outside")
 region = Rect2(128, 0, 128, 57)
+filter_clip = true
 
-[sub_resource type="AtlasTexture" id="Atlas14"]
-atlas = ExtResource("R3")
-region = Rect2(128, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="Atlas15"]
-atlas = ExtResource("R3")
-region = Rect2(320, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas16"]
-atlas = ExtResource("R3")
-region = Rect2(320, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas17"]
-atlas = ExtResource("R3")
-region = Rect2(320, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas18"]
-atlas = ExtResource("R3")
-region = Rect2(320, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas23"]
-atlas = ExtResource("R3")
-region = Rect2(256, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas24"]
-atlas = ExtResource("R3")
-region = Rect2(256, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas25"]
-atlas = ExtResource("R2")
+[sub_resource type="AtlasTexture" id="Pane2"]
+atlas = ExtResource("Outside")
 region = Rect2(256, 0, 128, 57)
+filter_clip = true
 
-[sub_resource type="AtlasTexture" id="Atlas26"]
-atlas = ExtResource("R3")
-region = Rect2(128, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="Atlas27"]
-atlas = ExtResource("R3")
-region = Rect2(320, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas28"]
-atlas = ExtResource("R3")
-region = Rect2(320, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas29"]
-atlas = ExtResource("R3")
-region = Rect2(320, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas30"]
-atlas = ExtResource("R3")
-region = Rect2(320, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas35"]
-atlas = ExtResource("R3")
-region = Rect2(256, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas36"]
-atlas = ExtResource("R3")
-region = Rect2(256, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas37"]
-atlas = ExtResource("R2")
+[sub_resource type="AtlasTexture" id="Pane3"]
+atlas = ExtResource("Outside")
 region = Rect2(384, 0, 128, 57)
+filter_clip = true
 
-[sub_resource type="AtlasTexture" id="Atlas38"]
-atlas = ExtResource("R3")
-region = Rect2(128, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="Atlas39"]
-atlas = ExtResource("R3")
-region = Rect2(320, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas40"]
-atlas = ExtResource("R3")
-region = Rect2(320, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas41"]
-atlas = ExtResource("R3")
-region = Rect2(320, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas42"]
-atlas = ExtResource("R3")
-region = Rect2(320, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas47"]
-atlas = ExtResource("R3")
-region = Rect2(256, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas49"]
-atlas = ExtResource("R3")
-region = Rect2(384, 128, 64, 128)
-
-[node name="DayExpress" type="Node2D" unique_id=75828315]
+[node name="DayExpress" type="Node2D"]
 texture_filter = 1
 metadata/native_chunks = PackedStringArray("airport_floor", "native_express")
 metadata/world_origin_x = 0
 metadata/scroll_x = true
 
-[node name="Environment" type="Node2D" parent="." unique_id=426652705]
+[node name="Environment" type="Node2D" parent="."]
 
-[node name="Background" type="ColorRect" parent="Environment" unique_id=1751451627]
-offset_right = 640.0
-offset_bottom = 360.0
+[node name="CutawayBackdrop" type="ColorRect" parent="Environment"]
+offset_right = 640
+offset_bottom = 360
+color = Color(0.10, 0.14, 0.18, 1)
 mouse_filter = 2
-color = Color(0.101961, 0.117647, 0.160784, 1)
 
-[node name="ExpressWindow" type="TextureRect" parent="Environment" unique_id=1044445971]
-offset_left = 64.0
-offset_top = 65.0
-offset_right = 192.0
-offset_bottom = 122.0
+[node name="ExpressWindow" type="TextureRect" parent="Environment"]
+offset_left = 32
+offset_top = 58
+offset_right = 160
+offset_bottom = 115
 mouse_filter = 2
-texture = SubResource("Atlas1")
+texture = SubResource("Pane0")
 expand_mode = 1
 
-[node name="CabinWall" type="TextureRect" parent="Environment" unique_id=1068592457]
-offset_left = 64.0
-offset_top = 32.0
-offset_right = 192.0
-offset_bottom = 160.0
+[node name="ExpressWindow_2" type="TextureRect" parent="Environment"]
+offset_left = 160
+offset_top = 58
+offset_right = 288
+offset_bottom = 115
 mouse_filter = 2
-texture = SubResource("Atlas2")
+texture = SubResource("Pane1")
 expand_mode = 1
 
-[node name="Floor" type="TextureRect" parent="Environment" unique_id=2132094950]
-offset_left = 64.0
-offset_top = 160.0
-offset_right = 128.0
-offset_bottom = 224.0
+[node name="ExpressWindow_3" type="TextureRect" parent="Environment"]
+offset_left = 288
+offset_top = 58
+offset_right = 416
+offset_bottom = 115
 mouse_filter = 2
-texture = SubResource("Atlas3")
+texture = SubResource("Pane2")
 expand_mode = 1
 
-[node name="Floor_2" type="TextureRect" parent="Environment" unique_id=443263474]
-offset_left = 128.0
-offset_top = 160.0
-offset_right = 192.0
-offset_bottom = 224.0
+[node name="ExpressWindow_4" type="TextureRect" parent="Environment"]
+offset_left = 416
+offset_top = 58
+offset_right = 544
+offset_bottom = 115
 mouse_filter = 2
-texture = SubResource("Atlas4")
+texture = SubResource("Pane3")
 expand_mode = 1
 
-[node name="Floor_3" type="TextureRect" parent="Environment" unique_id=444815990]
-offset_left = 64.0
-offset_top = 224.0
-offset_right = 128.0
-offset_bottom = 288.0
+[node name="CoachShell" type="Sprite2D" parent="Environment"]
+position = Vector2(0, 0)
+texture = ExtResource("Shell")
+centered = false
+
+[node name="EndVestibule" type="Sprite2D" parent="Environment"]
+position = Vector2(479, 34)
+texture = ExtResource("Vestibule")
+centered = false
+
+[node name="RoutePanel" type="ColorRect" parent="Environment"]
+offset_left = 476
+offset_top = 17
+offset_right = 609
+offset_bottom = 38
+color = Color(0.12, 0.18, 0.20, 1)
 mouse_filter = 2
-texture = SubResource("Atlas5")
-expand_mode = 1
 
-[node name="Floor_4" type="TextureRect" parent="Environment" unique_id=966990826]
-offset_left = 128.0
-offset_top = 224.0
-offset_right = 192.0
-offset_bottom = 288.0
+[node name="Route" type="Label" parent="Environment/RoutePanel"]
+offset_left = 0
+offset_top = 0
+offset_right = 133
+offset_bottom = 20
+theme_override_colors/font_color = Color(1, 0.84, 0.54, 1)
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 11
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "03  虹桥   ›   苏州"
 mouse_filter = 2
-texture = SubResource("Atlas6")
-expand_mode = 1
 
-[node name="Seat" type="TextureRect" parent="Environment" unique_id=1749447739]
-offset_left = 64.0
-offset_top = 128.0
-offset_right = 128.0
-offset_bottom = 192.0
-mouse_filter = 2
-texture = SubResource("Atlas11")
-expand_mode = 1
+[node name="Row01" type="Node2D" parent="Environment"]
+position = Vector2(78, 0)
 
-[node name="Seat_2" type="TextureRect" parent="Environment" unique_id=114319542]
-offset_left = 128.0
-offset_top = 128.0
-offset_right = 192.0
-offset_bottom = 192.0
-mouse_filter = 2
-texture = SubResource("Atlas12")
-expand_mode = 1
+[node name="SeatF" type="Sprite2D" parent="Environment/Row01"]
+position = Vector2(0, 117)
+texture = ExtResource("Seat")
+centered = false
 
-[node name="ExpressWindow_2" type="TextureRect" parent="Environment" unique_id=699431518]
-offset_left = 192.0
-offset_top = 65.0
-offset_right = 320.0
-offset_bottom = 122.0
-mouse_filter = 2
-texture = SubResource("Atlas13")
-expand_mode = 1
+[node name="SeatD" type="Sprite2D" parent="Environment/Row01"]
+position = Vector2(0, 153)
+texture = ExtResource("Seat")
+centered = false
 
-[node name="CabinWall_2" type="TextureRect" parent="Environment" unique_id=800094121]
-offset_left = 192.0
-offset_top = 32.0
-offset_right = 320.0
-offset_bottom = 160.0
-mouse_filter = 2
-texture = SubResource("Atlas14")
-expand_mode = 1
+[node name="Row02" type="Node2D" parent="Environment"]
+position = Vector2(142, 0)
 
-[node name="Floor_9" type="TextureRect" parent="Environment" unique_id=1647904299]
-offset_left = 192.0
-offset_top = 160.0
-offset_right = 256.0
-offset_bottom = 224.0
-mouse_filter = 2
-texture = SubResource("Atlas15")
-expand_mode = 1
+[node name="SeatF" type="Sprite2D" parent="Environment/Row02"]
+position = Vector2(0, 117)
+texture = ExtResource("Seat")
+centered = false
 
-[node name="Floor_10" type="TextureRect" parent="Environment" unique_id=1559003320]
-offset_left = 256.0
-offset_top = 160.0
-offset_right = 320.0
-offset_bottom = 224.0
-mouse_filter = 2
-texture = SubResource("Atlas16")
-expand_mode = 1
+[node name="SeatedLegsF" type="Sprite2D" parent="Environment/Row02"]
+position = Vector2(10, 133)
+texture = ExtResource("Seated_Legs")
+centered = false
 
-[node name="Floor_11" type="TextureRect" parent="Environment" unique_id=1711605357]
-offset_left = 192.0
-offset_top = 224.0
-offset_right = 256.0
-offset_bottom = 288.0
-mouse_filter = 2
-texture = SubResource("Atlas17")
-expand_mode = 1
+[node name="PassengerF" type="Sprite2D" parent="Environment/Row02"]
+position = Vector2(1, 104)
+texture = ExtResource("LegacyCast")
+centered = false
+scale = Vector2(0.5, 0.5)
+region_enabled = true
+region_rect = Rect2(192, 0, 64, 65)
+region_filter_clip_enabled = true
 
-[node name="Floor_12" type="TextureRect" parent="Environment" unique_id=411594535]
-offset_left = 256.0
-offset_top = 224.0
-offset_right = 320.0
-offset_bottom = 288.0
-mouse_filter = 2
-texture = SubResource("Atlas18")
-expand_mode = 1
+[node name="SeatD" type="Sprite2D" parent="Environment/Row02"]
+position = Vector2(0, 153)
+texture = ExtResource("Seat")
+centered = false
 
-[node name="Seat_3" type="TextureRect" parent="Environment" unique_id=2057808965]
-offset_left = 192.0
-offset_top = 128.0
-offset_right = 256.0
-offset_bottom = 192.0
-mouse_filter = 2
-texture = SubResource("Atlas23")
-expand_mode = 1
+[node name="Row03" type="Node2D" parent="Environment"]
+position = Vector2(206, 0)
 
-[node name="Seat_4" type="TextureRect" parent="Environment" unique_id=1719857214]
-offset_left = 256.0
-offset_top = 128.0
-offset_right = 320.0
-offset_bottom = 192.0
-mouse_filter = 2
-texture = SubResource("Atlas24")
-expand_mode = 1
+[node name="SeatF" type="Sprite2D" parent="Environment/Row03"]
+position = Vector2(0, 117)
+texture = ExtResource("Seat")
+centered = false
 
-[node name="ExpressWindow_3" type="TextureRect" parent="Environment" unique_id=1655255562]
-offset_left = 320.0
-offset_top = 65.0
-offset_right = 448.0
-offset_bottom = 122.0
-mouse_filter = 2
-texture = SubResource("Atlas25")
-expand_mode = 1
+[node name="SeatD" type="Sprite2D" parent="Environment/Row03"]
+position = Vector2(0, 153)
+texture = ExtResource("Seat")
+centered = false
 
-[node name="CabinWall_3" type="TextureRect" parent="Environment" unique_id=686069978]
-offset_left = 320.0
-offset_top = 32.0
-offset_right = 448.0
-offset_bottom = 160.0
-mouse_filter = 2
-texture = SubResource("Atlas26")
-expand_mode = 1
+[node name="SeatedLegsD" type="Sprite2D" parent="Environment/Row03"]
+position = Vector2(10, 169)
+texture = ExtResource("Seated_Legs")
+centered = false
 
-[node name="Floor_17" type="TextureRect" parent="Environment" unique_id=1091554017]
-offset_left = 320.0
-offset_top = 160.0
-offset_right = 384.0
-offset_bottom = 224.0
-mouse_filter = 2
-texture = SubResource("Atlas27")
-expand_mode = 1
+[node name="PassengerD" type="Sprite2D" parent="Environment/Row03"]
+position = Vector2(1, 140)
+texture = ExtResource("LegacyCast")
+centered = false
+scale = Vector2(0.5, 0.5)
+region_enabled = true
+region_rect = Rect2(192, 192, 64, 65)
+region_filter_clip_enabled = true
 
-[node name="Floor_18" type="TextureRect" parent="Environment" unique_id=2049854955]
-offset_left = 384.0
-offset_top = 160.0
-offset_right = 448.0
-offset_bottom = 224.0
-mouse_filter = 2
-texture = SubResource("Atlas28")
-expand_mode = 1
+[node name="Row04" type="Node2D" parent="Environment"]
+position = Vector2(270, 0)
 
-[node name="Floor_19" type="TextureRect" parent="Environment" unique_id=2017353626]
-offset_left = 320.0
-offset_top = 224.0
-offset_right = 384.0
-offset_bottom = 288.0
-mouse_filter = 2
-texture = SubResource("Atlas29")
-expand_mode = 1
+[node name="SeatF" type="Sprite2D" parent="Environment/Row04"]
+position = Vector2(0, 117)
+texture = ExtResource("Seat")
+centered = false
 
-[node name="Floor_20" type="TextureRect" parent="Environment" unique_id=320405690]
-offset_left = 384.0
-offset_top = 224.0
-offset_right = 448.0
-offset_bottom = 288.0
-mouse_filter = 2
-texture = SubResource("Atlas30")
-expand_mode = 1
+[node name="SeatD" type="Sprite2D" parent="Environment/Row04"]
+position = Vector2(0, 153)
+texture = ExtResource("Seat")
+centered = false
 
-[node name="Seat_5" type="TextureRect" parent="Environment" unique_id=586825807]
-offset_left = 320.0
-offset_top = 128.0
-offset_right = 384.0
-offset_bottom = 192.0
-mouse_filter = 2
-texture = SubResource("Atlas35")
-expand_mode = 1
+[node name="Row05" type="Node2D" parent="Environment"]
+position = Vector2(334, 0)
 
-[node name="Seat_6" type="TextureRect" parent="Environment" unique_id=842393]
-offset_left = 384.0
-offset_top = 128.0
-offset_right = 448.0
-offset_bottom = 192.0
-mouse_filter = 2
-texture = SubResource("Atlas36")
-expand_mode = 1
+[node name="SeatF" type="Sprite2D" parent="Environment/Row05"]
+position = Vector2(0, 117)
+texture = ExtResource("Seat")
+centered = false
 
-[node name="ExpressWindow_4" type="TextureRect" parent="Environment" unique_id=1887639874]
-offset_left = 448.0
-offset_top = 65.0
-offset_right = 576.0
-offset_bottom = 122.0
-mouse_filter = 2
-texture = SubResource("Atlas37")
-expand_mode = 1
+[node name="SeatedLegsF" type="Sprite2D" parent="Environment/Row05"]
+position = Vector2(10, 133)
+texture = ExtResource("Seated_Legs")
+centered = false
 
-[node name="CabinWall_4" type="TextureRect" parent="Environment" unique_id=463575029]
-offset_left = 448.0
-offset_top = 32.0
-offset_right = 576.0
-offset_bottom = 160.0
-mouse_filter = 2
-texture = SubResource("Atlas38")
-expand_mode = 1
+[node name="PassengerF" type="Sprite2D" parent="Environment/Row05"]
+position = Vector2(1, 104)
+texture = ExtResource("LegacyCast")
+centered = false
+scale = Vector2(0.5, 0.5)
+region_enabled = true
+region_rect = Rect2(192, 384, 64, 65)
+region_filter_clip_enabled = true
 
-[node name="Floor_25" type="TextureRect" parent="Environment" unique_id=655393877]
-offset_left = 448.0
-offset_top = 160.0
-offset_right = 512.0
-offset_bottom = 224.0
-mouse_filter = 2
-texture = SubResource("Atlas39")
-expand_mode = 1
+[node name="SeatD" type="Sprite2D" parent="Environment/Row05"]
+position = Vector2(0, 153)
+texture = ExtResource("Seat")
+centered = false
 
-[node name="Floor_26" type="TextureRect" parent="Environment" unique_id=812378491]
-offset_left = 512.0
-offset_top = 160.0
-offset_right = 576.0
-offset_bottom = 224.0
-mouse_filter = 2
-texture = SubResource("Atlas40")
-expand_mode = 1
+[node name="Row06" type="Node2D" parent="Environment"]
+position = Vector2(398, 0)
 
-[node name="Floor_27" type="TextureRect" parent="Environment" unique_id=1766404210]
-offset_left = 448.0
-offset_top = 224.0
-offset_right = 512.0
-offset_bottom = 288.0
-mouse_filter = 2
-texture = SubResource("Atlas41")
-expand_mode = 1
+[node name="SeatF" type="Sprite2D" parent="Environment/Row06"]
+position = Vector2(0, 117)
+texture = ExtResource("Seat")
+centered = false
 
-[node name="Floor_28" type="TextureRect" parent="Environment" unique_id=1916989859]
-offset_left = 512.0
-offset_top = 224.0
-offset_right = 576.0
-offset_bottom = 288.0
-mouse_filter = 2
-texture = SubResource("Atlas42")
-expand_mode = 1
+[node name="SeatD" type="Sprite2D" parent="Environment/Row06"]
+position = Vector2(0, 153)
+texture = ExtResource("Seat")
+centered = false
 
-[node name="Seat_7" type="TextureRect" parent="Environment" unique_id=378352275]
-offset_left = 448.0
-offset_top = 128.0
-offset_right = 512.0
-offset_bottom = 192.0
-mouse_filter = 2
-texture = SubResource("Atlas47")
-expand_mode = 1
+[node name="DepthTraveller" type="Node2D" parent="."]
+script = ExtResource("Depth")
 
-[node name="CabinDoor" type="TextureRect" parent="Environment" unique_id=1123721777]
-offset_left = 512.0
-offset_top = 33.0
-offset_right = 576.0
-offset_bottom = 161.0
-mouse_filter = 2
-texture = SubResource("Atlas49")
-expand_mode = 1
+[node name="NearBank" type="Node2D" parent="."]
 
-[node name="Route" type="Node2D" parent="Environment" unique_id=1458393027]
-position = Vector2(215, 33)
+[node name="Row01" type="Node2D" parent="NearBank"]
+position = Vector2(78, 0)
 
-[node name="Background" type="ColorRect" parent="Environment/Route" unique_id=950641498]
-offset_right = 180.0
-offset_bottom = 19.0
-mouse_filter = 2
-color = Color(0.094118, 0.141176, 0.239216, 1)
+[node name="SeatC" type="Sprite2D" parent="NearBank/Row01"]
+position = Vector2(0, 235)
+texture = ExtResource("Seat")
+centered = false
 
-[node name="Highlight" type="ColorRect" parent="Environment/Route" unique_id=691498054]
-offset_right = 180.0
-offset_bottom = 1.0
-mouse_filter = 2
-color = Color(0.454902, 0.521569, 0.607843, 1)
+[node name="SeatB" type="Sprite2D" parent="NearBank/Row01"]
+position = Vector2(0, 256)
+texture = ExtResource("Seat")
+centered = false
 
-[node name="Text" type="Label" parent="Environment/Route" unique_id=1804641811]
-offset_left = 9.0
-offset_top = 1.0
-theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
-theme_override_fonts/font = ExtResource("R1")
-theme_override_font_sizes/font_size = 10
-text = "高铁  ·  HONGQIAO  →  SUZHOU"
+[node name="SeatA" type="Sprite2D" parent="NearBank/Row01"]
+position = Vector2(0, 277)
+texture = ExtResource("Seat")
+centered = false
+
+[node name="Row02" type="Node2D" parent="NearBank"]
+position = Vector2(142, 0)
+
+[node name="SeatC" type="Sprite2D" parent="NearBank/Row02"]
+position = Vector2(0, 235)
+texture = ExtResource("Seat")
+centered = false
+
+[node name="SeatB" type="Sprite2D" parent="NearBank/Row02"]
+position = Vector2(0, 256)
+texture = ExtResource("Seat")
+centered = false
+
+[node name="SeatA" type="Sprite2D" parent="NearBank/Row02"]
+position = Vector2(0, 277)
+texture = ExtResource("Seat")
+centered = false
+
+[node name="Row03" type="Node2D" parent="NearBank"]
+position = Vector2(206, 0)
+
+[node name="SeatC" type="Sprite2D" parent="NearBank/Row03"]
+position = Vector2(0, 235)
+texture = ExtResource("Seat")
+centered = false
+
+[node name="SeatB" type="Sprite2D" parent="NearBank/Row03"]
+position = Vector2(0, 256)
+texture = ExtResource("Seat")
+centered = false
+
+[node name="SeatA" type="Sprite2D" parent="NearBank/Row03"]
+position = Vector2(0, 277)
+texture = ExtResource("Seat")
+centered = false
+
+[node name="Row04" type="Node2D" parent="NearBank"]
+position = Vector2(270, 0)
+
+[node name="SeatC" type="Sprite2D" parent="NearBank/Row04"]
+position = Vector2(0, 235)
+texture = ExtResource("Seat")
+centered = false
+
+[node name="SeatedLegsC" type="Sprite2D" parent="NearBank/Row04"]
+position = Vector2(10, 251)
+texture = ExtResource("Seated_Legs")
+centered = false
+
+[node name="PassengerC" type="Sprite2D" parent="NearBank/Row04"]
+position = Vector2(1, 222)
+texture = ExtResource("LegacyCast")
+centered = false
+scale = Vector2(0.5, 0.5)
+region_enabled = true
+region_rect = Rect2(192, 288, 64, 65)
+region_filter_clip_enabled = true
+
+[node name="SeatB" type="Sprite2D" parent="NearBank/Row04"]
+position = Vector2(0, 256)
+texture = ExtResource("Seat")
+centered = false
+
+[node name="SeatA" type="Sprite2D" parent="NearBank/Row04"]
+position = Vector2(0, 277)
+texture = ExtResource("Seat")
+centered = false
+
+[node name="Row05" type="Node2D" parent="NearBank"]
+position = Vector2(334, 0)
+
+[node name="SeatC" type="Sprite2D" parent="NearBank/Row05"]
+position = Vector2(0, 235)
+texture = ExtResource("Seat")
+centered = false
+
+[node name="SeatB" type="Sprite2D" parent="NearBank/Row05"]
+position = Vector2(0, 256)
+texture = ExtResource("Seat")
+centered = false
+
+[node name="SeatA" type="Sprite2D" parent="NearBank/Row05"]
+position = Vector2(0, 277)
+texture = ExtResource("Seat")
+centered = false
+
+[node name="Row06" type="Node2D" parent="NearBank"]
+position = Vector2(398, 0)
+
+[node name="SeatC" type="Sprite2D" parent="NearBank/Row06"]
+position = Vector2(0, 235)
+texture = ExtResource("Seat")
+centered = false
+
+[node name="SeatB" type="Sprite2D" parent="NearBank/Row06"]
+position = Vector2(0, 256)
+texture = ExtResource("Seat")
+centered = false
+
+[node name="SeatedLegsB" type="Sprite2D" parent="NearBank/Row06"]
+position = Vector2(10, 272)
+texture = ExtResource("Seated_Legs")
+centered = false
+
+[node name="PassengerB" type="Sprite2D" parent="NearBank/Row06"]
+position = Vector2(1, 243)
+texture = ExtResource("LegacyCast")
+centered = false
+scale = Vector2(0.5, 0.5)
+region_enabled = true
+region_rect = Rect2(192, 96, 64, 65)
+region_filter_clip_enabled = true
+
+[node name="SeatA" type="Sprite2D" parent="NearBank/Row06"]
+position = Vector2(0, 277)
+texture = ExtResource("Seat")
+centered = false
 
 [node name="NPCs" type="Node2D" parent="." unique_id=1044865261]
 
@@ -477,19 +392,19 @@ position = Vector2(542, 217)
 [node name="Discoveries" type="Node2D" parent="." unique_id=1707187636]
 
 [node name="ObjectWord_1" parent="Discoveries" unique_id=863519588 instance=ExtResource("InteractionBubble")]
-position = Vector2(97, 116)
+position = Vector2(97, 153)
 vocabulary_word = "椅子"
-interaction_offset = Vector2(0, 105)
+interaction_offset = Vector2(0, 68)
 room_keys = PackedStringArray("day_express")
 
 [node name="ObjectWord_2" parent="Discoveries" unique_id=1428108704 instance=ExtResource("InteractionBubble")]
-position = Vector2(225, 116)
+position = Vector2(225, 153)
 vocabulary_word = "椅子"
-interaction_offset = Vector2(0, 105)
+interaction_offset = Vector2(0, 68)
 room_keys = PackedStringArray("day_express")
 
 [node name="ObjectWord_3" parent="Discoveries" unique_id=591170065 instance=ExtResource("InteractionBubble")]
-position = Vector2(353, 116)
+position = Vector2(353, 153)
 vocabulary_word = "椅子"
-interaction_offset = Vector2(0, 105)
+interaction_offset = Vector2(0, 68)
 room_keys = PackedStringArray("day_express")
