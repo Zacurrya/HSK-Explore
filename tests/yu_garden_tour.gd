@@ -25,7 +25,7 @@ func _run() -> void:
 	game = current_scene
 	game.set_process(false)
 	game._choose(0)
-	for word in ["我","很","的","上海","豫园","在"]:
+	for word in ["我","的","上海","豫园","在"]:
 		game.book.learn(word)
 	game.stop = game.book.route.stops.size()
 	game.chapter.game = game

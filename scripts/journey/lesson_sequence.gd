@@ -16,7 +16,16 @@ static func dispatch(game, beat: Array, next: Callable) -> bool:
 		"compose": SentenceInput.compose(game,beat,next)
 		"order":
 			game._bag_response_order(beat[1],beat[2],beat[3],next,beat[4] if beat.size()>4 else [])
-		"line": Cards.dialogue(game,beat,next)
+		"line":
+			# A model can carry its own missing prerequisite. Old saves that
+			# resume after its first use get the same lesson before the example.
+			if beat.size()>5 and beat[5] is String and game.book.route.line_support.has(beat[5]):
+				var cue: Dictionary = game.book.route.line_support[beat[5]]
+				if not game.book.records.has(cue.word):
+					var model := Cards.dialogue.bind(game,beat,next)
+					game._queue_vocab([cue.word],0,game._note.bind(beat[1],cue.rule,model))
+					return true
+			Cards.dialogue(game,beat,next)
 		"hanzi": game.hanzi.teach(game,beat[1],next)
 		"hanzi_review": game.hanzi.review(game,beat[1],beat[2],next)
 		"hanzi_offer": game.hanzi.offer(game,beat[1],beat[2],next)
