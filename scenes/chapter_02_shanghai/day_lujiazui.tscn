@@ -9,6 +9,8 @@
 
 [ext_resource type="TileSet" path="res://assets/tilesets/bund_streets.tres" id="TaxiStreets"]
 
+[ext_resource type="PackedScene" path="res://scenes/chapter_02_shanghai/parts/dongchang_landing.tscn" id="WharfShelter"]
+
 [node name="day_lujiazui" type="Node2D" unique_id=2096491946]
 texture_filter = 1
 metadata/world_width = 1280
@@ -39,15 +41,8 @@ tile_set = ExtResource("TaxiStreets")
 
 [node name="LujiazuiPlaza" parent="Environment" instance=ExtResource("Plaza")]
 
-[node name="DongchangSign" type="Label" parent="Environment" unique_id=969256107]
-offset_left = 30.0
-offset_top = 170.0
-theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
-theme_override_colors/font_outline_color = Color(0.12, 0.18, 0.22, 1)
-theme_override_constants/outline_size = 3
-theme_override_fonts/font = ExtResource("E4")
-theme_override_font_sizes/font_size = 12
-text = "东昌路 · DONGCHANG ROAD"
+[node name="WharfExit" parent="Environment" instance=ExtResource("WharfShelter")]
+position = Vector2(7, 151)
 
 [node name="LujiazuiSign" type="Label" parent="Environment" unique_id=1288715908]
 offset_left = 680.0

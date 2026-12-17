@@ -17,14 +17,16 @@ func sail() -> void:
 	var vessel := $FerryView/Dongjin as Node3D
 	var departure := vessel.rotation
 	var docking: Vector3 = $FerryView/Docking.rotation
-	var stop := origin.lerp($Arrival.position,0.62)
+	var stop := origin.lerp($Arrival.position,0.88)
+	var passenger_bank: Vector2 = $Balcony/RiverView.position
+	var passenger_pan: Vector2 = $Balcony/PassengerPanEnd.position
 	shot = create_tween()
 	shot.tween_method(func(t: float):
 		boat.position = (origin.lerp(stop,t)+Vector2(0,1.4*sin(t*13))).round()
 		vessel.rotation = departure.lerp(docking,t*0.7)
 		vessel.rotation.z += 0.008*sin(t*13)
 		sky.position = bank.lerp(pan,t*0.55).round()
-	,0.0,1.0,2.20)
+	,0.0,1.0,3.05)
 	shot.tween_property($Cut,"modulate:a",1.0,0.13)
 	shot.tween_callback(func():
 		$Balcony.show()
@@ -33,9 +35,9 @@ func sail() -> void:
 	)
 	shot.tween_property($Cut,"modulate:a",0.0,0.16)
 	shot.tween_method(func(t: float):
-		$Balcony/RiverView.position = Vector2(-1215-round(34*t),-8-round(4*t))
+		$Balcony/RiverView.position = passenger_bank.lerp(passenger_pan,t).round()
 		$Balcony/Foreground.position = Vector2(-8+round(3*t),round(1.2*sin(t*6.28)))
-	,0.0,1.0,3.45)
+	,0.0,1.0,2.78)
 	shot.tween_callback(_finish)
 	await arrived
 

@@ -3,37 +3,130 @@
 [ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="Font"]
 [ext_resource type="Texture2D" path="res://assets/art/props/dongjin/canopy.png" id="canopy"]
 [ext_resource type="Texture2D" path="res://assets/art/props/dongjin/kiosk.png" id="kiosk"]
-[ext_resource type="Texture2D" path="res://assets/art/props/dongjin/drum.png" id="drum"]
-[ext_resource type="Texture2D" path="res://assets/art/props/dongjin/rail.png" id="rail"]
+[ext_resource type="PackedScene" path="res://scenes/chapter_02_shanghai/parts/dongjin_berth_vessel.tscn" id="Moored"]
 
 [node name="JinlingLanding" type="Node2D"]
 texture_filter=1
 
+[node name="BerthingVessel" parent="." instance=ExtResource("Moored")]
+position = Vector2(199, -65)
+
 [node name="PontoonGrating" type="TileMapLayer" parent="."]
-position = Vector2(0, 61)
+position = Vector2(79, -5)
 tile_set = ExtResource("Kit")
-tile_map_data = PackedByteArray("AAAAAAAAAAAAAAQAAAABAAAAAAADAAQAAAACAAAAAAAGAAQAAAADAAAAAAABAAQAAAAEAAAAAAAEAAQAAAAFAAAAAAAHAAQAAAAAAAEAAAAFAAQAAAABAAEAAAABAAQAAAACAAEAAAAFAAQAAAADAAEAAAABAAQAAAAEAAEAAAAFAAQAAAAFAAEAAAABAAQAAAA=")
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAQAAAABAAAAAAADAAQAAAACAAAAAAAGAAQAAAAAAAEAAAAFAAQAAAABAAEAAAABAAQAAAACAAEAAAAFAAQAAAA=")
 
 [node name="BerthCanopy" type="Sprite2D" parent="."]
-position = Vector2(20, 0)
+position = Vector2(32, -60)
 texture = ExtResource("canopy")
 centered = false
 
 [node name="Plaque" type="Label" parent="."]
-offset_left=77.0
-offset_top=15.0
+offset_left=79.0
+offset_top=-40.0
 mouse_filter=2
 theme_override_fonts/font=ExtResource("Font")
-theme_override_font_sizes/font_size=10
+theme_override_font_sizes/font_size=11
 theme_override_colors/font_color=Color(0.929, 0.906, 0.784, 1)
-text="东金线"
+text="金陵东路渡口"
+
+[node name="LandingLeftCheek" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(67, -5, 78, -5, 80, 57, 67, 59)
+color = Color(0.28,0.38,0.34,1)
+
+[node name="LandingRightCheek" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(176, -5, 183, -7, 195, 54, 176, 59)
+color = Color(0.28,0.38,0.34,1)
+
+[node name="GatePost0_0" type="ColorRect" parent="."]
+offset_left = 77.0
+offset_top = -10.0
+offset_right = 80.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(0.408, 0.475, 0.412, 1)
+
+[node name="GatePost0_21" type="ColorRect" parent="."]
+offset_left = 75.0
+offset_top = 11.0
+offset_right = 78.0
+offset_bottom = 22.0
+mouse_filter = 2
+color = Color(0.408, 0.475, 0.412, 1)
+
+[node name="GatePost0_43" type="ColorRect" parent="."]
+offset_left = 73.0
+offset_top = 33.0
+offset_right = 76.0
+offset_bottom = 44.0
+mouse_filter = 2
+color = Color(0.408, 0.475, 0.412, 1)
+
+[node name="GatePost0_59" type="ColorRect" parent="."]
+offset_left = 71.0
+offset_top = 49.0
+offset_right = 74.0
+offset_bottom = 60.0
+mouse_filter = 2
+color = Color(0.408, 0.475, 0.412, 1)
+
+[node name="PassageRail0" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(77, -13, 79, -13, 74, 47, 71, 47)
+color = Color(0.82,0.81,0.69,1)
+
+[node name="GatePost1_0" type="ColorRect" parent="."]
+offset_left = 175.0
+offset_top = -10.0
+offset_right = 178.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(0.408, 0.475, 0.412, 1)
+
+[node name="GatePost1_21" type="ColorRect" parent="."]
+offset_left = 178.0
+offset_top = 11.0
+offset_right = 181.0
+offset_bottom = 22.0
+mouse_filter = 2
+color = Color(0.408, 0.475, 0.412, 1)
+
+[node name="GatePost1_43" type="ColorRect" parent="."]
+offset_left = 182.0
+offset_top = 33.0
+offset_right = 185.0
+offset_bottom = 44.0
+mouse_filter = 2
+color = Color(0.408, 0.475, 0.412, 1)
+
+[node name="GatePost1_59" type="ColorRect" parent="."]
+offset_left = 185.0
+offset_top = 49.0
+offset_right = 188.0
+offset_bottom = 60.0
+mouse_filter = 2
+color = Color(0.408, 0.475, 0.412, 1)
+
+[node name="PassageRail1" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(175, -13, 177, -13, 188, 47, 185, 47)
+color = Color(0.82,0.81,0.69,1)
 
 [node name="Reader" type="Sprite2D" parent="."]
-position = Vector2(21, 42)
+position = Vector2(147, 12)
 texture = ExtResource("kiosk")
 centered = false
 
-[node name="MooringPair" type="Sprite2D" parent="."]
-position = Vector2(143, 43)
-texture = ExtResource("drum")
-centered = false
+[node name="GangwayEdge" type="ColorRect" parent="."]
+offset_left = 78.0
+offset_top = -1.0
+offset_right = 81.0
+offset_bottom = 60.0
+mouse_filter = 2
+color = Color(0.349, 0.431, 0.396, 1)
+
+[node name="GangwayLip" type="ColorRect" parent="."]
+offset_left = 79.0
+offset_top = 56.0
+offset_right = 176.0
+offset_bottom = 59.0
+mouse_filter = 2
+color = Color(0.765, 0.639, 0.38, 1)

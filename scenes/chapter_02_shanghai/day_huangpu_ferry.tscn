@@ -7,17 +7,21 @@
 [ext_resource type="Texture2D" path="res://assets/art/props/dongjin/ring.png" id="ring"]
 [ext_resource type="Texture2D" path="res://assets/art/props/dongjin/vent.png" id="vent"]
 [ext_resource type="Texture2D" path="res://assets/art/props/dongjin/bench.png" id="bench"]
+[ext_resource type="Texture2D" path="res://assets/art/props/dongjin/decklid.png" id="decklid"]
+[ext_resource type="Texture2D" path="res://assets/art/props/dongjin/companion_hood.png" id="companion_hood"]
 [ext_resource type="Texture2D" path="res://assets/art/backgrounds/bund_huangpu_panorama.png" id="Sky"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="Bubble"]
+[ext_resource type="Script" path="res://scripts/characters/depth_traveller.gd" id="DepthPlayer"]
 
-[sub_resource type="RectangleShape2D" id="Box49by9"]
-size=Vector2(49,9)
+[sub_resource type="RectangleShape2D" id="Box49by13"]
+size=Vector2(49,13)
 
-[sub_resource type="RectangleShape2D" id="Box64by10"]
-size=Vector2(64,10)
+[sub_resource type="RectangleShape2D" id="Box64by12"]
+size=Vector2(64,12)
 
 [node name="day_huangpu_ferry" type="Node2D"]
+y_sort_enabled=true
 texture_filter=1
 metadata/world_width=640
 metadata/world_height=360
@@ -29,7 +33,7 @@ metadata/native_chunks=PackedStringArray("airport_floor","shanghai_native")
 [node name="Environment" type="Node2D" parent="."]
 
 [node name="RiverView" type="Sprite2D" parent="Environment"]
-position=Vector2(-568,0)
+position=Vector2(-592,0)
 texture=ExtResource("Sky")
 centered=false
 
@@ -40,60 +44,121 @@ tile_map_data = PackedByteArray("AAAAAAAAAAAAAAEAAAABAAAAAAADAAEAAAACAAAAAAAGAAE
 
 [node name="Waterway" type="ColorRect" parent="Environment"]
 offset_left = 0.0
-offset_top = 195.0
+offset_top = 194.0
 offset_right = 640.0
 offset_bottom = 200.0
 mouse_filter = 2
-color = Color(0.204, 0.294, 0.329, 1)
+color = Color(0.345, 0.467, 0.451, 1)
 
 [node name="Bulwark0" type="Sprite2D" parent="Environment"]
-position = Vector2(0, 159)
+position = Vector2(0, 157)
 texture = ExtResource("rail")
 centered = false
 
 [node name="Bulwark1" type="Sprite2D" parent="Environment"]
-position = Vector2(64, 159)
+position = Vector2(64, 157)
 texture = ExtResource("rail")
 centered = false
 
 [node name="Bulwark2" type="Sprite2D" parent="Environment"]
-position = Vector2(128, 159)
+position = Vector2(128, 157)
 texture = ExtResource("rail")
 centered = false
 
 [node name="Bulwark3" type="Sprite2D" parent="Environment"]
-position = Vector2(192, 159)
+position = Vector2(192, 157)
 texture = ExtResource("rail")
 centered = false
 
 [node name="Bulwark4" type="Sprite2D" parent="Environment"]
-position = Vector2(256, 159)
+position = Vector2(256, 157)
 texture = ExtResource("rail")
 centered = false
 
 [node name="Bulwark5" type="Sprite2D" parent="Environment"]
-position = Vector2(320, 159)
+position = Vector2(320, 157)
 texture = ExtResource("rail")
 centered = false
 
 [node name="Bulwark6" type="Sprite2D" parent="Environment"]
-position = Vector2(384, 159)
+position = Vector2(384, 157)
 texture = ExtResource("rail")
 centered = false
 
 [node name="Bulwark7" type="Sprite2D" parent="Environment"]
-position = Vector2(448, 159)
+position = Vector2(448, 157)
 texture = ExtResource("rail")
 centered = false
 
 [node name="Bulwark8" type="Sprite2D" parent="Environment"]
-position = Vector2(512, 159)
+position = Vector2(512, 157)
 texture = ExtResource("rail")
 centered = false
 
 [node name="Bulwark9" type="Sprite2D" parent="Environment"]
-position = Vector2(576, 159)
+position = Vector2(576, 157)
 texture = ExtResource("rail")
+centered = false
+
+[node name="HandrailShadow" type="ColorRect" parent="Environment"]
+offset_left = 0.0
+offset_top = 163.0
+offset_right = 640.0
+offset_bottom = 166.0
+mouse_filter = 2
+color = Color(0.341, 0.298, 0.259, 1)
+
+[node name="Brightwork" type="ColorRect" parent="Environment"]
+offset_left = 0.0
+offset_top = 159.0
+offset_right = 640.0
+offset_bottom = 162.0
+mouse_filter = 2
+color = Color(0.816, 0.639, 0.427, 1)
+
+[node name="StanchionShadow0" type="Polygon2D" parent="Environment"]
+polygon = PackedVector2Array(8, 199, 11, 199, -1, 217, -5, 217)
+color = Color(0.17,0.28,0.27,0.17)
+
+[node name="StanchionShadow1" type="Polygon2D" parent="Environment"]
+polygon = PackedVector2Array(72, 199, 75, 199, 63, 217, 59, 217)
+color = Color(0.17,0.28,0.27,0.17)
+
+[node name="StanchionShadow2" type="Polygon2D" parent="Environment"]
+polygon = PackedVector2Array(136, 199, 139, 199, 127, 217, 123, 217)
+color = Color(0.17,0.28,0.27,0.17)
+
+[node name="StanchionShadow3" type="Polygon2D" parent="Environment"]
+polygon = PackedVector2Array(200, 199, 203, 199, 191, 217, 187, 217)
+color = Color(0.17,0.28,0.27,0.17)
+
+[node name="StanchionShadow4" type="Polygon2D" parent="Environment"]
+polygon = PackedVector2Array(264, 199, 267, 199, 255, 217, 251, 217)
+color = Color(0.17,0.28,0.27,0.17)
+
+[node name="StanchionShadow5" type="Polygon2D" parent="Environment"]
+polygon = PackedVector2Array(328, 199, 331, 199, 319, 217, 315, 217)
+color = Color(0.17,0.28,0.27,0.17)
+
+[node name="StanchionShadow6" type="Polygon2D" parent="Environment"]
+polygon = PackedVector2Array(392, 199, 395, 199, 383, 217, 379, 217)
+color = Color(0.17,0.28,0.27,0.17)
+
+[node name="StanchionShadow7" type="Polygon2D" parent="Environment"]
+polygon = PackedVector2Array(456, 199, 459, 199, 447, 217, 443, 217)
+color = Color(0.17,0.28,0.27,0.17)
+
+[node name="StanchionShadow8" type="Polygon2D" parent="Environment"]
+polygon = PackedVector2Array(520, 199, 523, 199, 511, 217, 507, 217)
+color = Color(0.17,0.28,0.27,0.17)
+
+[node name="StanchionShadow9" type="Polygon2D" parent="Environment"]
+polygon = PackedVector2Array(584, 199, 587, 199, 575, 217, 571, 217)
+color = Color(0.17,0.28,0.27,0.17)
+
+[node name="CompanionwayHood" type="Sprite2D" parent="Environment"]
+position = Vector2(31, 131)
+texture = ExtResource("companion_hood")
 centered = false
 
 [node name="PortStairHead" type="Sprite2D" parent="Environment"]
@@ -102,17 +167,27 @@ texture = ExtResource("stairwell")
 centered = false
 
 [node name="SafetyRing" type="Sprite2D" parent="Environment"]
-position = Vector2(291, 168)
+position = Vector2(276, 163)
 texture = ExtResource("ring")
 centered = false
 
+[node name="SecondRing" type="Sprite2D" parent="Environment"]
+position = Vector2(477, 163)
+texture = ExtResource("ring")
+centered = false
+
+[node name="VentilatorCover" type="Sprite2D" parent="Environment"]
+position = Vector2(142, 170)
+texture = ExtResource("decklid")
+centered = false
+
 [node name="MooringBitts" type="Sprite2D" parent="Environment"]
-position = Vector2(362, 192)
+position = Vector2(362, 188)
 texture = ExtResource("drum")
 centered = false
 
 [node name="Vent" type="Sprite2D" parent="Environment"]
-position = Vector2(592, 166)
+position = Vector2(595, 164)
 texture = ExtResource("vent")
 centered = false
 
@@ -122,7 +197,7 @@ offset_top = 178.0
 offset_right = 78.0
 offset_bottom = 194.0
 mouse_filter = 2
-color = Color(0.22, 0.396, 0.439, 1)
+color = Color(0.235, 0.357, 0.329, 1)
 
 [node name="StairSign" type="Label" parent="Environment"]
 offset_left=49.0
@@ -135,11 +210,11 @@ text="舱内"
 
 [node name="Scupper" type="ColorRect" parent="Environment"]
 offset_left = 0.0
-offset_top = 350.0
+offset_top = 347.0
 offset_right = 640.0
 offset_bottom = 354.0
 mouse_filter = 2
-color = Color(0.204, 0.294, 0.329, 1)
+color = Color(0.392, 0.486, 0.439, 1)
 
 [node name="BoatEdge" type="ColorRect" parent="Environment"]
 offset_left = 0.0
@@ -147,19 +222,105 @@ offset_top = 354.0
 offset_right = 640.0
 offset_bottom = 360.0
 mouse_filter = 2
-color = Color(0.835, 0.843, 0.773, 1)
+color = Color(0.851, 0.816, 0.682, 1)
 
-[node name="AftSeatPair0" type="Sprite2D" parent="Environment"]
-position = Vector2(35, 287)
+[node name="Drain0" type="ColorRect" parent="Environment"]
+offset_left = 12.0
+offset_top = 350.0
+offset_right = 30.0
+offset_bottom = 352.0
+mouse_filter = 2
+color = Color(0.251, 0.349, 0.325, 1)
+
+[node name="Drain1" type="ColorRect" parent="Environment"]
+offset_left = 76.0
+offset_top = 350.0
+offset_right = 94.0
+offset_bottom = 352.0
+mouse_filter = 2
+color = Color(0.251, 0.349, 0.325, 1)
+
+[node name="Drain2" type="ColorRect" parent="Environment"]
+offset_left = 140.0
+offset_top = 350.0
+offset_right = 158.0
+offset_bottom = 352.0
+mouse_filter = 2
+color = Color(0.251, 0.349, 0.325, 1)
+
+[node name="Drain3" type="ColorRect" parent="Environment"]
+offset_left = 204.0
+offset_top = 350.0
+offset_right = 222.0
+offset_bottom = 352.0
+mouse_filter = 2
+color = Color(0.251, 0.349, 0.325, 1)
+
+[node name="Drain4" type="ColorRect" parent="Environment"]
+offset_left = 268.0
+offset_top = 350.0
+offset_right = 286.0
+offset_bottom = 352.0
+mouse_filter = 2
+color = Color(0.251, 0.349, 0.325, 1)
+
+[node name="Drain5" type="ColorRect" parent="Environment"]
+offset_left = 332.0
+offset_top = 350.0
+offset_right = 350.0
+offset_bottom = 352.0
+mouse_filter = 2
+color = Color(0.251, 0.349, 0.325, 1)
+
+[node name="Drain6" type="ColorRect" parent="Environment"]
+offset_left = 396.0
+offset_top = 350.0
+offset_right = 414.0
+offset_bottom = 352.0
+mouse_filter = 2
+color = Color(0.251, 0.349, 0.325, 1)
+
+[node name="Drain7" type="ColorRect" parent="Environment"]
+offset_left = 460.0
+offset_top = 350.0
+offset_right = 478.0
+offset_bottom = 352.0
+mouse_filter = 2
+color = Color(0.251, 0.349, 0.325, 1)
+
+[node name="Drain8" type="ColorRect" parent="Environment"]
+offset_left = 524.0
+offset_top = 350.0
+offset_right = 542.0
+offset_bottom = 352.0
+mouse_filter = 2
+color = Color(0.251, 0.349, 0.325, 1)
+
+[node name="Drain9" type="ColorRect" parent="Environment"]
+offset_left = 588.0
+offset_top = 350.0
+offset_right = 606.0
+offset_bottom = 352.0
+mouse_filter = 2
+color = Color(0.251, 0.349, 0.325, 1)
+
+[node name="AftBench0" type="Sprite2D" parent="."]
+position = Vector2(123, 303)
+offset = Vector2(0,-41)
 texture = ExtResource("bench")
 centered = false
 
-[node name="AftSeatPair1" type="Sprite2D" parent="Environment"]
-position = Vector2(536, 287)
+[node name="AftBench1" type="Sprite2D" parent="."]
+position = Vector2(536, 303)
+offset = Vector2(0,-41)
 texture = ExtResource("bench")
 centered = false
+
+[node name="DepthTraveller" type="Node2D" parent="."]
+script=ExtResource("DepthPlayer")
 
 [node name="NPCs" type="Node2D" parent="."]
+y_sort_enabled=true
 
 [node name="FERRY_CROSS" type="Node2D" parent="NPCs"]
 position = Vector2(535, 255)
@@ -198,25 +359,35 @@ dialogue_id="shanghai.fact.ferry_ticket_recall"
 interaction_offset=Vector2(0,70)
 room_keys=PackedStringArray("day_huangpu_ferry")
 
+[node name="SkylineWatcher" type="Node2D" parent="NPCs"]
+position = Vector2(431, 204)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/SkylineWatcher"]
+position = Vector2(0, -30)
+scale=Vector2(0.625,0.625)
+texture=ExtResource("Residents")
+region_enabled=true
+region_rect=Rect2(128,576,64,96)
+
 [node name="Collisions" type="Node2D" parent="."]
 
 [node name="Bollard" type="StaticBody2D" parent="Collisions"]
-position = Vector2(389, 218)
+position = Vector2(389, 214)
 
 [node name="Shape" type="CollisionShape2D" parent="Collisions/Bollard"]
-shape=SubResource("Box49by9")
+shape=SubResource("Box49by13")
 
 [node name="PortAftSeat" type="StaticBody2D" parent="Collisions"]
-position = Vector2(69, 330)
+position = Vector2(157, 303)
 
 [node name="Shape" type="CollisionShape2D" parent="Collisions/PortAftSeat"]
-shape=SubResource("Box64by10")
+shape=SubResource("Box64by12")
 
 [node name="StarboardAftSeat" type="StaticBody2D" parent="Collisions"]
-position = Vector2(570, 330)
+position = Vector2(570, 303)
 
 [node name="Shape" type="CollisionShape2D" parent="Collisions/StarboardAftSeat"]
-shape=SubResource("Box64by10")
+shape=SubResource("Box64by12")
 
 [node name="Objectives" type="Node2D" parent="."]
 

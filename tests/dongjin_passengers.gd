@@ -87,10 +87,12 @@ func run() -> void:
 	await process_frame
 	await process_frame
 	var pier = game.art.locations.current.get_node("Environment/EastJinlingBoarding")
-	assert(pier.get_node("PontoonGrating").get_used_cells().size()==12)
+	assert(pier.get_node("PontoonGrating").get_used_cells().size()==6)
 	var canopy_pos: Vector2 = pier.get_node("BerthCanopy").get_global_transform_with_canvas().origin
 	print("Boarding canopy/feet: ",canopy_pos, " / ",game.art.feet, " camera ", game.art.locations.position)
 	assert(Rect2(0,0,640,360).has_point(canopy_pos) and pier.is_visible_in_tree())
+	assert(pier.get_node("BerthingVessel/FerryView/Dongjin/Hull") is MeshInstance3D)
+	assert(not game.art.locations.current.has_node("Environment/CitySide/Environment/FerrySign"))
 	await photo("01_pier")
 	assert(game._near())
 	game._interact()
@@ -101,6 +103,16 @@ func run() -> void:
 	assert(game.chapter.stage=="ferry_cabin")
 	assert(game.art.locations.current.get_node("Environment/NonSlipSaloon").get_used_cells().size()==120)
 	await photo("02_cabin")
+	var cabin = game.art.locations.current
+	assert(cabin.y_sort_enabled and cabin.get_node("AftBench0").position.y == 303)
+	assert(cabin.get_node("SeatedReader").visible and cabin.get_node("DepthTraveller") == game.art.locations.depth_traveller)
+	# Walk around the end of the bench, not through its solid base. Allow the
+	# normal frame to synchronise the saved depth renderer before each capture.
+	for probe in [[Vector2(158,284),"08_bench_behind"],[Vector2(158,320),"09_bench_front"]]:
+		walk(probe[0])
+		await process_frame
+		await process_frame
+		await photo(probe[1])
 	await recall_passenger("shanghai.fact.ferry_tea",Vector2(342,273),"茶")
 	walk(Vector2(528,231));game._interact()
 	await create_timer(.8).timeout
@@ -120,6 +132,7 @@ func run() -> void:
 		if shot!=null:
 			if shot.get_node("Balcony").visible and frame_count==1:
 				await create_timer(.25).timeout
+				assert(shot.get_node("Balcony/RiverView").scale==Vector2.ONE)
 				await photo("05_balcony")
 				frame_count=2
 				if not known:
@@ -142,6 +155,7 @@ func run() -> void:
 	assert(game.chapter.stage=="lujiazui_arrival" and frame_count==2)
 	assert(game.book.file.get_value("book","jiangnan")=="lujiazui_arrival")
 	await create_timer(.8).timeout
+	assert(game.art.locations.current.has_node("Environment/WharfExit/DongchangSign"))
 	await photo("06_arrival")
 	print("Dongjin: walked pier, saloon, upper-deck, stairs and two optional passengers; model→balcony→Dongchang. Known = ",known, ", window = ",root.size)
 	game.queue_free();await create_timer(.6).timeout;quit()
