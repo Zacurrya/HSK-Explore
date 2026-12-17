@@ -31,7 +31,7 @@ color = Color(0.094118, 0.141176, 0.239216, 1)
 position = Vector2(640, 0)
 
 [node name="pudong_rest_area" parent="Environment" unique_id=1722008938 instance=ExtResource("R4")]
-position = Vector2(1264, 0)
+position = Vector2(1280, 0)
 
 [node name="pudong_information" parent="Environment" unique_id=2009390212 instance=ExtResource("R5")]
 position = Vector2(1920, 0)
@@ -50,6 +50,9 @@ position = Vector2(3840, 0)
 [node name="Collisions" type="Node2D" parent="." unique_id=968182614]
 
 [node name="SpawnPoints" type="Node2D" parent="." unique_id=281964500]
+
+[node name="JetBridge" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(86, 224)
 
 [node name="InformationArrival" type="Marker2D" parent="SpawnPoints" unique_id=1418398494]
 position = Vector2(2201, 250)
@@ -264,7 +267,7 @@ region_enabled = true
 region_rect = Rect2(0, 1632, 64, 96)
 
 [node name="ArrivalAttendant" type="Node2D" parent="NPCs"]
-position = Vector2(476, 173)
+position = Vector2(497, 198)
 metadata/dialogue_id = "arrival.story.attendant"
 metadata/animated_attendant = true
 [node name="Sprite" type="Sprite2D" parent="NPCs/ArrivalAttendant"]

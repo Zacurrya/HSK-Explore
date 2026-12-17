@@ -6,6 +6,7 @@ const Ruby := preload("res://scripts/ui/pinyin_line.gd")
 const Icons := preload("res://scripts/ui/vocab_icons.gd")
 const Flashcard := preload("res://scripts/ui/vocab_flashcard.gd")
 const Lantern := preload("res://scripts/ui/lantern_practice.gd")
+const Games := preload("res://scenes/ui/practice_games.tscn")
 const MINT := Color("#9ce6d8")
 const GOLD := Color("#ffcf76")
 const INK := Color("#17223a")
@@ -34,29 +35,41 @@ func _book() -> void:
 	for i in range(game.page*5,mini(game.page*5+5,words.size())):
 		var w: String = words[i]
 		var data: Array = game.book.words[w]
-		var y = 77+37*(i%5)
+		var y = 68+40*(i%5)
 		var icon := TextureRect.new()
 		icon.texture = Icons.picture(w)
 		icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		icon.position = Vector2(47,y+3)
+		icon.position = Vector2(47,y+6)
 		icon.size = Vector2(26,26)
 		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		game.ui.add_child(icon)
-		game._ruby(w,Rect2(76,y-2,109,36),16,10)
-		game._listen(w,Rect2(185,y+1,34,28))
-		game._label(data[1],Rect2(226,y,156,31),13)
-		game._label(game.book.status(w),Rect2(382,y,210,31),13)
-	game._button("‹",Rect2(116,272,42,39),_turn.bind(-1)).disabled = game.page==0
-	game._button("›",Rect2(164,272,42,39),_turn.bind(1)).disabled = game.page+1==pages
+		# Size after entering the tree so the live font metrics, not the
+		# provisional minimum, keep longer words clear of the audio button.
+		var reading := Ruby.new(w,data[0],16,10)
+		game.ui.add_child(reading)
+		reading.position = Vector2(76,y)
+		reading.size = Vector2(128,39)
+		game._listen(w,Rect2(207,y+3,34,32))
+		game._label(data[1],Rect2(247,y,182,39),13)
+		game._label(game.book.status(w),Rect2(431,y,162,39),13)
+	game._button("‹",Rect2(95,272,40,39),_turn.bind(-1)).disabled = game.page==0
+	game._button("›",Rect2(142,272,40,39),_turn.bind(1)).disabled = game.page+1==pages
 	if not words.is_empty():
-		game._button("Lanterns",Rect2(214,272,108,39),game.lanterns.open.bind(game))
-	game._button("Lessons",Rect2(330,272,107,39),game.lessons.menu.bind(game))
+		game._button("Lanterns",Rect2(189,272,88,39),game.lanterns.open.bind(game))
+		game._button("Games",Rect2(284,272,82,39),_games)
+	game._button("Lessons",Rect2(373,272,90,39),game.lessons.menu.bind(game))
 	if not words.is_empty():
 		var review_word: String = due[0] if not due.is_empty() else words.pick_random()
-		game._button("Review next",Rect2(445,272,134,39),_review_menu.bind(review_word),true)
-	game._back(Vector2(58,279),_close_book,due.is_empty())
+		game._button("Review next",Rect2(470,272,120,39),_review_menu.bind(review_word),true)
+	game._back(Vector2(51,272),_close_book,due.is_empty()).size = Vector2(37,39)
+
+func _games() -> void:
+	game._clear()
+	var games := Games.instantiate()
+	game.ui.add_child(games)
+	games.open(game.book,_book)
 
 func _turn(step: int) -> void:
 	game.page += step

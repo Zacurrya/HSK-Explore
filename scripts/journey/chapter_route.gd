@@ -2,6 +2,7 @@ extends RefCounted
 ## Each stop owns its arrival, walking objective and interaction sequence.
 const Lessons := preload("res://scripts/ui/lesson_cards.gd")
 const Sequence := preload("res://scripts/journey/lesson_sequence.gd")
+var terminal_transfer := preload("res://scripts/chapter_01_arrival/terminal_transfer.gd").new()
 var arrival := preload("res://scripts/chapter_03_suzhou/station_arrival.gd").new()
 var suzhou := preload("res://scripts/chapter_03_suzhou/suzhou_controller.gd").new()
 var stops: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/chapter_routes.json"))
@@ -96,6 +97,8 @@ func enter(id: String, restoring := false) -> void:
 	elif not spawn.is_empty():
 		var spawn_name := id+"_"+previous_stop if data.get("arrivals",{}).has(previous_stop) else id
 		a.feet = a.location_point("SpawnPoints/"+spawn_name,Vector2(spawn[0],spawn[1]))
+	if id=="documents" and previous_stop=="passage":
+		terminal_transfer.arrive(a)
 	a.day.walks.enter(a.room,a.feet,a.day,a.locations)
 	if restoring and a.reader.state=="open":
 		a.feet = a.reader.target(a)
@@ -177,6 +180,8 @@ func hud() -> void:
 		_track_tao()
 	elif not story_target_available():
 		a.marker = 0
+	if stage=="passage":
+		terminal_transfer.follow(game)
 	game._update_interaction()
 
 func _track_tao() -> void:
@@ -188,6 +193,8 @@ func _track_tao() -> void:
 
 func tick(delta: float) -> void:
 	var a = game.art
+	if stage=="passage":
+		terminal_transfer.follow(game)
 	if data.has("stopper") and a.feet.x>=data.stopper:
 		interact()
 	elif a.room in a.day.walks.rooms:
@@ -312,6 +319,8 @@ func advance() -> void:
 
 func _transition(id: String) -> void:
 	game._clear()
+	if stage=="passage" and id=="documents":
+		await terminal_transfer.descend(game)
 	if id in ["immigration","information"]:
 		active = false
 		game.art.day.stage = ""

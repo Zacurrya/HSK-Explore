@@ -1,86 +1,33 @@
 [gd_scene format=4 uid="uid://bnt5xgpigmx5h"]
 
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="InteractionBubble"]
-[ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
 [ext_resource type="TileSet" uid="uid://bi2chag7knvs5" path="res://assets/tilesets/airport_native.tres" id="R2"]
-[ext_resource type="Texture2D" uid="uid://bmcdf6b5wytqn" path="res://assets/art/props/airport_native.png" id="R3"]
-[ext_resource type="Texture2D" uid="uid://dcy4tv5ng2gqi" path="res://assets/art/props/shanghai_metro.png" id="R4"]
-[ext_resource type="Texture2D" uid="uid://dqftrk6i1vnev" path="res://assets/art/props/gate_furniture.png" id="R5"]
-[ext_resource type="Texture2D" uid="uid://bv0to8n7xhsb" path="res://assets/art/props/concourse.png" id="R6"]
-[ext_resource type="Texture2D" uid="uid://xtoob0one3u0" path="res://assets/art/characters/crowds/pudong_people.png" id="R7"]
 [ext_resource type="Texture2D" uid="uid://b87dmdkyuikro" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
+[ext_resource type="PackedScene" path="res://scenes/chapter_01_arrival/parts/t2_arrivals_m.tscn" id="Layout"]
 
-[sub_resource type="AtlasTexture" id="Atlas1"]
-atlas = ExtResource("R3")
-region = Rect2(512, 480, 128, 128)
+[sub_resource type="RectangleShape2D" id="BoxSeatBank0"]
+size = Vector2(154, 14)
 
-[sub_resource type="AtlasTexture" id="Atlas2"]
-atlas = ExtResource("R4")
-region = Rect2(320, 0, 128, 32)
+[sub_resource type="RectangleShape2D" id="BoxSeatBank1"]
+size = Vector2(154, 14)
 
-[sub_resource type="AtlasTexture" id="Atlas3"]
-atlas = ExtResource("R3")
-region = Rect2(512, 480, 128, 128)
-
-[sub_resource type="AtlasTexture" id="Atlas4"]
-atlas = ExtResource("R4")
-region = Rect2(320, 0, 128, 32)
-
-[sub_resource type="AtlasTexture" id="Atlas5"]
-atlas = ExtResource("R3")
-region = Rect2(512, 480, 128, 128)
-
-[sub_resource type="AtlasTexture" id="Atlas6"]
-atlas = ExtResource("R4")
-region = Rect2(320, 0, 128, 32)
-
-[sub_resource type="AtlasTexture" id="Atlas7"]
-atlas = ExtResource("R3")
-region = Rect2(512, 480, 128, 128)
-
-[sub_resource type="AtlasTexture" id="Atlas8"]
-atlas = ExtResource("R4")
-region = Rect2(320, 0, 128, 32)
-
-[sub_resource type="AtlasTexture" id="Atlas9"]
-atlas = ExtResource("R3")
-region = Rect2(512, 480, 128, 128)
-
-[sub_resource type="AtlasTexture" id="Atlas10"]
-atlas = ExtResource("R4")
-region = Rect2(320, 0, 128, 32)
-
-[sub_resource type="AtlasTexture" id="Atlas11"]
-atlas = ExtResource("R3")
-region = Rect2(128, 544, 256, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas12"]
-atlas = ExtResource("R3")
-region = Rect2(0, 480, 128, 128)
-
-[sub_resource type="AtlasTexture" id="Atlas13"]
-atlas = ExtResource("R5")
-region = Rect2(0, 0, 192, 88)
-
-[sub_resource type="AtlasTexture" id="Atlas16"]
-atlas = ExtResource("R7")
-region = Rect2(384, 576, 128, 192)
-
-[sub_resource type="AtlasTexture" id="Atlas17"]
-atlas = ExtResource("R6")
-region = Rect2(0, 0, 48, 74)
+[sub_resource type="RectangleShape2D" id="BoxSeatBank2"]
+size = Vector2(154, 14)
 
 [node name="DayWelcome" type="Node2D" unique_id=601144850]
 texture_filter = 1
 metadata/native_chunks = PackedStringArray("airport_floor", "day_welcome")
 metadata/world_origin_x = 0
 metadata/scroll_x = true
+metadata/world_width = 1280
+metadata/world_height = 512
+metadata/native_click_navigation = true
 
 [node name="Environment" type="Node2D" parent="." unique_id=1113091521]
 
 [node name="Background" type="ColorRect" parent="Environment" unique_id=1320977873]
-offset_right = 640.0
-offset_bottom = 360.0
+offset_right = 1280.0
+offset_bottom = 512.0
 mouse_filter = 2
 color = Color(0.094118, 0.141176, 0.239216, 1)
 
@@ -89,194 +36,17 @@ texture_filter = 1
 tile_map_data = PackedByteArray("AAAAAAQAAAAIAAAAAAAAAAUAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAgAAAAEAAAAAAAAAAkAAAAMAAAAAAAAAAoAAAAAAAAAAAAAAAsAAAAAAAAAAAABAAQAAAAIAAAAAAABAAUAAAAAAAAAAAABAAYAAAAAAAAAAAABAAcAAAAEAAAAAAABAAgAAAAAAAAAAAABAAkAAAAMAAAAAAABAAoAAAAAAAAAAAABAAsAAAAEAAAAAAACAAQAAAAIAAAAAAACAAUAAAAAAAAAAAACAAYAAAAEAAAAAAACAAcAAAAAAAAAAAACAAgAAAAAAAAAAAACAAkAAAAMAAAAAAACAAoAAAAEAAAAAAACAAsAAAAAAAAAAAADAAQAAAAIAAAAAAADAAUAAAAEAAAAAAADAAYAAAAAAAAAAAADAAcAAAAAAAAAAAADAAgAAAAAAAAAAAADAAkAAAAMAAAAAAADAAoAAAAAAAAAAAADAAsAAAAAAAAAAAAEAAQAAAAIAAAAAAAEAAUAAAAAAAAAAAAEAAYAAAAAAAAAAAAEAAcAAAAAAAAAAAAEAAgAAAAEAAAAAAAEAAkAAAAMAAAAAAAEAAoAAAAAAAAAAAAEAAsAAAAAAAAAAAAFAAQAAAAIAAAAAAAFAAUAAAAAAAAAAAAFAAYAAAAAAAAAAAAFAAcAAAAEAAAAAAAFAAgAAAAAAAAAAAAFAAkAAAAMAAAAAAAFAAoAAAAAAAAAAAAFAAsAAAAEAAAAAAAGAAQAAAAIAAAAAAAGAAUAAAAAAAAAAAAGAAYAAAAEAAAAAAAGAAcAAAAAAAAAAAAGAAgAAAAAAAAAAAAGAAkAAAAMAAAAAAAGAAoAAAAEAAAAAAAGAAsAAAAAAAAAAAAHAAQAAAAIAAAAAAAHAAUAAAAEAAAAAAAHAAYAAAAAAAAAAAAHAAcAAAAAAAAAAAAHAAgAAAAAAAAAAAAHAAkAAAAMAAAAAAAHAAoAAAAAAAAAAAAHAAsAAAAAAAAAAAAIAAQAAAAIAAAAAAAIAAUAAAAAAAAAAAAIAAYAAAAAAAAAAAAIAAcAAAAAAAAAAAAIAAgAAAAEAAAAAAAIAAkAAAAMAAAAAAAIAAoAAAAAAAAAAAAIAAsAAAAAAAAAAAAJAAQAAAAIAAAAAAAJAAUAAAAAAAAAAAAJAAYAAAAAAAAAAAAJAAcAAAAEAAAAAAAJAAgAAAAAAAAAAAAJAAkAAAAMAAAAAAAJAAoAAAAAAAAAAAAJAAsAAAAEAAAAAAAKAAQAAAAIAAAAAAAKAAUAAAAAAAAAAAAKAAYAAAAEAAAAAAAKAAcAAAAAAAAAAAAKAAgAAAAAAAAAAAAKAAkAAAAMAAAAAAAKAAoAAAAEAAAAAAAKAAsAAAAAAAAAAAALAAQAAAAIAAAAAAALAAUAAAAEAAAAAAALAAYAAAAAAAAAAAALAAcAAAAAAAAAAAALAAgAAAAAAAAAAAALAAkAAAAMAAAAAAALAAoAAAAAAAAAAAALAAsAAAAAAAAAAAAMAAQAAAAIAAAAAAAMAAUAAAAAAAAAAAAMAAYAAAAAAAAAAAAMAAcAAAAAAAAAAAAMAAgAAAAEAAAAAAAMAAkAAAAMAAAAAAAMAAoAAAAAAAAAAAAMAAsAAAAAAAAAAAANAAQAAAAIAAAAAAANAAUAAAAAAAAAAAANAAYAAAAAAAAAAAANAAcAAAAEAAAAAAANAAgAAAAAAAAAAAANAAkAAAAMAAAAAAANAAoAAAAAAAAAAAANAAsAAAAEAAAAAAAOAAQAAAAIAAAAAAAOAAUAAAAAAAAAAAAOAAYAAAAEAAAAAAAOAAcAAAAAAAAAAAAOAAgAAAAAAAAAAAAOAAkAAAAMAAAAAAAOAAoAAAAEAAAAAAAOAAsAAAAAAAAAAAAPAAQAAAAIAAAAAAAPAAUAAAAEAAAAAAAPAAYAAAAAAAAAAAAPAAcAAAAAAAAAAAAPAAgAAAAAAAAAAAAPAAkAAAAMAAAAAAAPAAoAAAAAAAAAAAAPAAsAAAAAAAAAAAAQAAQAAAAIAAAAAAAQAAUAAAAAAAAAAAAQAAYAAAAAAAAAAAAQAAcAAAAAAAAAAAAQAAgAAAAEAAAAAAAQAAkAAAAMAAAAAAAQAAoAAAAAAAAAAAAQAAsAAAAAAAAAAAARAAQAAAAIAAAAAAARAAUAAAAAAAAAAAARAAYAAAAAAAAAAAARAAcAAAAEAAAAAAARAAgAAAAAAAAAAAARAAkAAAAMAAAAAAARAAoAAAAAAAAAAAARAAsAAAAEAAAAAAASAAQAAAAIAAAAAAASAAUAAAAAAAAAAAASAAYAAAAEAAAAAAASAAcAAAAAAAAAAAASAAgAAAAAAAAAAAASAAkAAAAMAAAAAAASAAoAAAAEAAAAAAASAAsAAAAAAAAAAAATAAQAAAAIAAAAAAATAAUAAAAEAAAAAAATAAYAAAAAAAAAAAATAAcAAAAAAAAAAAATAAgAAAAAAAAAAAATAAkAAAAMAAAAAAATAAoAAAAAAAAAAAATAAsAAAAAAAAAAAA=")
 tile_set = ExtResource("R2")
 
-[node name="Wall" type="TextureRect" parent="Environment" unique_id=2118186778]
-offset_top = 32.0
-offset_right = 128.0
-offset_bottom = 160.0
-mouse_filter = 2
-texture = SubResource("Atlas1")
-expand_mode = 1
-
-[node name="Trim" type="TextureRect" parent="Environment" unique_id=964618799]
-offset_right = 128.0
-offset_bottom = 32.0
-mouse_filter = 2
-texture = SubResource("Atlas2")
-expand_mode = 1
-
-[node name="Wall_2" type="TextureRect" parent="Environment" unique_id=1806316523]
-offset_left = 128.0
-offset_top = 32.0
-offset_right = 256.0
-offset_bottom = 160.0
-mouse_filter = 2
-texture = SubResource("Atlas3")
-expand_mode = 1
-
-[node name="Trim_2" type="TextureRect" parent="Environment" unique_id=378550410]
-offset_left = 128.0
-offset_right = 256.0
-offset_bottom = 32.0
-mouse_filter = 2
-texture = SubResource("Atlas4")
-expand_mode = 1
-
-[node name="Wall_3" type="TextureRect" parent="Environment" unique_id=2110551934]
-offset_left = 256.0
-offset_top = 32.0
-offset_right = 384.0
-offset_bottom = 160.0
-mouse_filter = 2
-texture = SubResource("Atlas5")
-expand_mode = 1
-
-[node name="Trim_3" type="TextureRect" parent="Environment" unique_id=1399091453]
-offset_left = 256.0
-offset_right = 384.0
-offset_bottom = 32.0
-mouse_filter = 2
-texture = SubResource("Atlas6")
-expand_mode = 1
-
-[node name="Wall_4" type="TextureRect" parent="Environment" unique_id=897613289]
-offset_left = 384.0
-offset_top = 32.0
-offset_right = 512.0
-offset_bottom = 160.0
-mouse_filter = 2
-texture = SubResource("Atlas7")
-expand_mode = 1
-
-[node name="Trim_4" type="TextureRect" parent="Environment" unique_id=1060870961]
-offset_left = 384.0
-offset_right = 512.0
-offset_bottom = 32.0
-mouse_filter = 2
-texture = SubResource("Atlas8")
-expand_mode = 1
-
-[node name="Wall_5" type="TextureRect" parent="Environment" unique_id=1636899005]
-offset_left = 512.0
-offset_top = 32.0
-offset_right = 640.0
-offset_bottom = 160.0
-mouse_filter = 2
-texture = SubResource("Atlas9")
-expand_mode = 1
-
-[node name="Trim_5" type="TextureRect" parent="Environment" unique_id=1604560896]
-offset_left = 512.0
-offset_right = 640.0
-offset_bottom = 32.0
-mouse_filter = 2
-texture = SubResource("Atlas10")
-expand_mode = 1
-
-[node name="WelcomeBoard" type="TextureRect" parent="Environment" unique_id=385561219]
-offset_left = 208.0
-offset_top = 56.0
-offset_right = 504.0
-offset_bottom = 144.0
-mouse_filter = 2
-texture = SubResource("Atlas11")
-expand_mode = 1
-
-[node name="Welcome" type="Label" parent="Environment" unique_id=1449632224]
-offset_left = 248.0
-offset_top = 72.0
-offset_right = 464.0
-offset_bottom = 95.0
-theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
-theme_override_fonts/font = ExtResource("R1")
-theme_override_font_sizes/font_size = 15
-text = "WELCOME TO SHANGHAI"
-horizontal_alignment = 1
-
-[node name="Exit" type="TextureRect" parent="Environment" unique_id=451973045]
-offset_left = 512.0
-offset_top = 32.0
-offset_right = 640.0
-offset_bottom = 160.0
-mouse_filter = 2
-texture = SubResource("Atlas12")
-expand_mode = 1
-
-[node name="Arrivals" type="Node2D" parent="Environment" unique_id=1420534355]
-position = Vector2(544, 38)
-
-[node name="Highlight" type="ColorRect" parent="Environment/Arrivals" unique_id=1723142043]
-offset_right = 64.0
-offset_bottom = 1.0
-mouse_filter = 2
-color = Color(0.454902, 0.521569, 0.607843, 1)
-metadata/_edit_use_anchors_ = true
-
-[node name="Background" type="ColorRect" parent="Environment/Arrivals" unique_id=1199118741]
-offset_right = 64.0
-offset_bottom = 19.0
-mouse_filter = 2
-color = Color(0.094118, 0.141176, 0.239216, 1)
-metadata/_edit_use_anchors_ = true
-
-[node name="Text" type="Label" parent="Environment/Arrivals" unique_id=1497882835]
-offset_left = 10.0
-offset_right = 55.0
-offset_bottom = 15.0
-theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
-theme_override_fonts/font = ExtResource("R1")
-theme_override_font_sizes/font_size = 10
-text = "ARRIVALS"
-metadata/_edit_use_anchors_ = true
-
-[node name="Bench" type="TextureRect" parent="Environment" unique_id=1175469352]
-offset_left = 16.0
-offset_top = 128.0
-offset_right = 112.0
-offset_bottom = 172.0
-mouse_filter = 2
-texture = SubResource("Atlas13")
-expand_mode = 1
-
-[node name="Child" type="Node2D" parent="Environment" unique_id=338637020]
-position = Vector2(114, 245)
-
-[node name="ChildShadow" type="ColorRect" parent="Environment/Child" unique_id=646878520]
-offset_left = -9.36
-offset_top = -3.0
-offset_right = 9.36
-offset_bottom = 2.0
-mouse_filter = 2
-color = Color(0.286275, 0.156863, 0.266667, 0.4)
-
-[node name="ChildSprite" type="TextureRect" parent="Environment/Child" unique_id=2045356298]
-offset_left = -13.0
-offset_top = -39.0
-offset_right = 13.0
-mouse_filter = 2
-texture = SubResource("Atlas16")
-expand_mode = 1
-
-[node name="Refill" type="Node2D" parent="Environment" unique_id=1211616904]
-position = Vector2(280, 149)
-
-[node name="Dispenser" type="TextureRect" parent="Environment" unique_id=863509914]
-offset_left = 136.0
-offset_top = 96.0
-offset_right = 184.0
-offset_bottom = 170.0
-mouse_filter = 2
-texture = SubResource("Atlas17")
-expand_mode = 1
+[node name="T2" parent="Environment" instance=ExtResource("Layout")]
 
 [node name="NPCs" type="Node2D" parent="." unique_id=7300209]
 
 [node name="Crowd_day_welcome_0" type="Node2D" parent="NPCs" unique_id=280824965]
-position = Vector2(208, 256)
+position = Vector2(208, 276)
 metadata/crowd_room = "day_welcome"
 metadata/skin_index = 4
 metadata/pace = 56.0
-metadata/route = PackedVector2Array(-44, 256, 684, 256)
-metadata/lane = Vector2(237, 313)
+metadata/route = PackedVector2Array(-44, 276, 1324, 276)
+metadata/lane = Vector2(268, 294)
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_welcome_0" unique_id=20680652]
 texture_filter = 1
@@ -287,12 +57,12 @@ region_enabled = true
 region_rect = Rect2(0, 2016, 64, 96)
 
 [node name="Crowd_day_welcome_1" type="Node2D" parent="NPCs" unique_id=2025146104]
-position = Vector2(448, 298)
+position = Vector2(448, 319)
 metadata/crowd_room = "day_welcome"
 metadata/skin_index = 5
 metadata/pace = 69.0
-metadata/route = PackedVector2Array(684, 298, -44, 298)
-metadata/lane = Vector2(237, 313)
+metadata/route = PackedVector2Array(1324, 319, -44, 319)
+metadata/lane = Vector2(305, 336)
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_welcome_1" unique_id=697410844]
 texture_filter = 1
@@ -302,32 +72,166 @@ texture = ExtResource("Residents")
 region_enabled = true
 region_rect = Rect2(0, 2592, 64, 96)
 
+[node name="CabinCrew" type="Node2D" parent="NPCs"]
+position = Vector2(867, 277)
+metadata/crowd_room = "day_welcome"
+metadata/skin_index = 1
+metadata/pace = 58.0
+metadata/route = PackedVector2Array(-44, 277, 1324, 277)
+metadata/lane = Vector2(260, 295)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/CabinCrew"]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 1536, 64, 96)
+
+[node name="Visitor" type="Node2D" parent="NPCs"]
+position = Vector2(1048, 320)
+metadata/crowd_room = "day_welcome"
+metadata/skin_index = 6
+metadata/pace = 66.0
+metadata/route = PackedVector2Array(1324, 320, -44, 320)
+metadata/lane = Vector2(303, 338)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Visitor"]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2208, 64, 96)
+
+[node name="Guide" type="Node2D" parent="NPCs"]
+position = Vector2(451, 196)
+metadata/dialogue_id = "shanghai.story.welcome"
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Guide"]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 1632, 64, 96)
+
+[node name="InteractionBubble" parent="NPCs/Guide" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -58)
+kind = "orange"
+dialogue_id = "shanghai.story.welcome"
+interaction_offset = Vector2(-34, 83)
+story_stage = "welcome"
+
+[node name="TransferHost" type="Node2D" parent="NPCs"]
+position = Vector2(647, 192)
+metadata/dialogue_id = "arrival.fact.mezzanine"
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/TransferHost"]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2976, 64, 96)
+
+[node name="InteractionBubble" parent="NPCs/TransferHost" instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -58)
+kind = "white"
+dialogue_id = "arrival.fact.mezzanine"
+interaction_offset = Vector2(0, 83)
+
+[node name="VisitorAtBoard" type="Node2D" parent="NPCs"]
+position = Vector2(495, 201)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/VisitorAtBoard"]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2016, 64, 96)
+
+[node name="Family" type="Node2D" parent="NPCs"]
+position = Vector2(1064, 402)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Family"]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2592, 64, 96)
+
+[node name="GalleryWalker" type="Node2D" parent="NPCs"]
+position = Vector2(566, 446)
+metadata/crowd_room = "day_welcome"
+metadata/skin_index = 7
+metadata/pace = 48.0
+metadata/route = PackedVector2Array(-44, 446, 1324, 446)
+metadata/lane = Vector2(429, 464)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/GalleryWalker"]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 1152, 64, 96)
+
 [node name="Collisions" type="Node2D" parent="." unique_id=1741519540]
+
+[node name="SeatBank0" type="StaticBody2D" parent="Collisions"]
+position = Vector2(207.0, 411.0)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/SeatBank0"]
+shape = SubResource("BoxSeatBank0")
+
+[node name="SeatBank1" type="StaticBody2D" parent="Collisions"]
+position = Vector2(559.0, 411.0)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/SeatBank1"]
+shape = SubResource("BoxSeatBank1")
+
+[node name="SeatBank2" type="StaticBody2D" parent="Collisions"]
+position = Vector2(975.0, 411.0)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/SeatBank2"]
+shape = SubResource("BoxSeatBank2")
 
 [node name="SpawnPoints" type="Node2D" parent="." unique_id=910596307]
 
-[node name="welcome" type="Marker2D" parent="SpawnPoints" unique_id=274804127]
+[node name="welcome" type="Marker2D" parent="SpawnPoints"]
 position = Vector2(59, 294)
 
 [node name="Objectives" type="Node2D" parent="." unique_id=143128006]
 
-[node name="welcome_2" type="Marker2D" parent="Objectives" unique_id=71028166]
+[node name="welcome_2" type="Marker2D" parent="Objectives"]
 position = Vector2(417, 221)
 
-[node name="passage" type="Marker2D" parent="Objectives" unique_id=983878248]
-position = Vector2(580, 222)
+[node name="passage" type="Marker2D" parent="Objectives"]
+position = Vector2(816, 228)
 
 [node name="Exits" type="Node2D" parent="." unique_id=63861510]
 
+[node name="Escalator" type="Marker2D" parent="Exits"]
+position = Vector2(816, 228)
+
+[node name="Lift" type="Marker2D" parent="Exits"]
+position = Vector2(992, 228)
+
+[node name="Stairs" type="Marker2D" parent="Exits"]
+position = Vector2(1168, 228)
+
 [node name="Discoveries" type="Node2D" parent="." unique_id=769874966]
 
-[node name="ObjectWord_1" parent="Discoveries" unique_id=706815512 instance=ExtResource("InteractionBubble")]
+[node name="ObjectWord_1" parent="Discoveries" instance=ExtResource("InteractionBubble")]
 position = Vector2(85, 124)
 vocabulary_word = "椅子"
 interaction_offset = Vector2(0, 95)
 room_keys = PackedStringArray("day_welcome")
 
-[node name="ObjectWord_2" parent="Discoveries" unique_id=1675866997 instance=ExtResource("InteractionBubble")]
+[node name="ObjectWord_2" parent="Discoveries" instance=ExtResource("InteractionBubble")]
 position = Vector2(249, 115)
 vocabulary_word = "水"
 interaction_offset = Vector2(0, 104)

@@ -376,7 +376,10 @@ func _enter() -> void:
 	art.room = "S05" if current.source in ["S06","S06-exit"] else current.source
 	var authored_target := art.location_point("Objectives/"+str(current.source).replace("-","_"),Vector2(current.x,231))
 	current.x = authored_target.x
-	if current.source=="S03":
+	if current.source=="S02":
+		art.feet = art.location_point("SpawnPoints/JetBridge",art.feet)
+		art.face = 3
+	elif current.source=="S03":
 		art.traffic.queue_progress = 0
 		var line_end := art.location_point("NPCs/QueueEnd",Vector2(2096,325))
 		current.x = line_end.x
@@ -468,7 +471,7 @@ func _hud() -> void:
 	checkpoint.prepare(self)
 	var objective := Label.new()
 	objective.name = "Objective"
-	objective.text = "Walk toward arrivals" if current.source=="S02" else current.objective
+	objective.text = current.objective
 	if current.source=="S02-water" and art.feet.x<640:
 		objective.text = book.route.arrival_steps.gate
 	if not checkpoint.boss.is_empty():

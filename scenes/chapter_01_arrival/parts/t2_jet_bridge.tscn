@@ -1,0 +1,128 @@
+[gd_scene format=4]
+
+[ext_resource type="TileSet" path="res://assets/tilesets/pudong_t2.tres" id="1_l37bi"]
+[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="2_wm418"]
+
+[node name="JetBridge" type="Node2D" unique_id=1898749988]
+texture_filter = 1
+
+[node name="RibbedFloor_1x1" type="TileMapLayer" parent="." unique_id=1696479819]
+texture_filter = 1
+tile_map_data = PackedByteArray("AAAAAAYAAAABAAEAAAAAAAcAAAAAAAEAAAAAAAgAAAAAAAEAAAAAAAkAAAAEAAEAAAABAAYAAAABAAEAAAABAAcAAAAAAAEAAAABAAgAAAAAAAEAAAABAAkAAAAEAAEAAAACAAYAAAABAAEAAAACAAcAAAAAAAEAAAACAAgAAAAAAAEAAAACAAkAAAAEAAEAAAADAAYAAAABAAEAAAADAAcAAAAAAAEAAAADAAgAAAAAAAEAAAADAAkAAAAEAAEAAAAEAAYAAAABAAEAAAAEAAcAAAAAAAEAAAAEAAgAAAAAAAEAAAAEAAkAAAAEAAEAAAAFAAYAAAABAAEAAAAFAAcAAAAAAAEAAAAFAAgAAAAAAAEAAAAFAAkAAAAEAAEAAAAGAAYAAAABAAEAAAAGAAcAAAAAAAEAAAAGAAgAAAAAAAEAAAAGAAkAAAAEAAEAAAAHAAYAAAABAAEAAAAHAAcAAAAAAAEAAAAHAAgAAAAAAAEAAAAHAAkAAAAEAAEAAAAIAAYAAAABAAEAAAAIAAcAAAAAAAEAAAAIAAgAAAAAAAEAAAAIAAkAAAAEAAEAAAAJAAYAAAABAAEAAAAJAAcAAAAAAAEAAAAJAAgAAAAAAAEAAAAJAAkAAAAEAAEAAAAKAAYAAAABAAEAAAAKAAcAAAAAAAEAAAAKAAgAAAAAAAEAAAAKAAkAAAAEAAEAAAALAAYAAAABAAEAAAALAAcAAAAAAAEAAAALAAgAAAAAAAEAAAALAAkAAAAEAAEAAAAMAAYAAAABAAEAAAAMAAcAAAAAAAEAAAAMAAgAAAAAAAEAAAAMAAkAAAAEAAEAAAANAAYAAAABAAEAAAANAAcAAAAAAAEAAAANAAgAAAAAAAEAAAANAAkAAAAEAAEAAAAOAAYAAAABAAEAAAAOAAcAAAAAAAEAAAAOAAgAAAAAAAEAAAAOAAkAAAAEAAEAAAAPAAYAAAABAAEAAAAPAAcAAAAAAAEAAAAPAAgAAAAAAAEAAAAPAAkAAAAEAAEAAAAQAAYAAAABAAEAAAAQAAcAAAAAAAEAAAAQAAgAAAAAAAEAAAAQAAkAAAAEAAEAAAARAAYAAAABAAEAAAARAAcAAAAAAAEAAAARAAgAAAAAAAEAAAARAAkAAAAEAAEAAAASAAYAAAABAAEAAAASAAcAAAAAAAEAAAASAAgAAAAAAAEAAAASAAkAAAAEAAEAAAATAAYAAAABAAEAAAATAAcAAAAAAAEAAAATAAgAAAAAAAEAAAATAAkAAAAEAAEAAAA=")
+tile_set = ExtResource("1_l37bi")
+collision_enabled = false
+
+[node name="LowerDeck_1x1" type="TileMapLayer" parent="." unique_id=608440243]
+texture_filter = 1
+tile_map_data = PackedByteArray("AAAAAAsAAAAIAAgAAAAAAAoAAAABAAEAAAABAAsAAAAJAAgAAAABAAoAAAABAAEAAAACAAsAAAAKAAgAAAACAAoAAAABAAEAAAADAAsAAAALAAgAAAADAAoAAAABAAEAAAAEAAsAAAAIAAgAAAAEAAoAAAAFABcAAAAFAAsAAAAJAAgAAAAFAAoAAAABAAEAAAAGAAsAAAAKAAgAAAAGAAoAAAABAAEAAAAHAAsAAAALAAgAAAAHAAoAAAABAAEAAAAIAAsAAAAIAAgAAAAIAAoAAAABAAEAAAAJAAsAAAAJAAgAAAAJAAoAAAABAAEAAAAKAAsAAAAKAAgAAAAKAAoAAAABAAEAAAALAAsAAAALAAgAAAALAAoAAAABAAEAAAAMAAsAAAAIAAgAAAAMAAoAAAABAAEAAAANAAsAAAAJAAgAAAANAAoAAAABAAEAAAAOAAsAAAAKAAgAAAAOAAoAAAAFABcAAAAPAAsAAAALAAgAAAAPAAoAAAABAAEAAAAQAAsAAAAIAAgAAAAQAAoAAAABAAEAAAARAAsAAAAJAAgAAAARAAoAAAABAAEAAAASAAsAAAAKAAgAAAASAAoAAAABAAEAAAATAAsAAAALAAgAAAATAAoAAAABAAEAAAA=")
+tile_set = ExtResource("1_l37bi")
+collision_enabled = false
+
+[node name="Ceiling_1x1" type="TileMapLayer" parent="." unique_id=1887781066]
+texture_filter = 1
+tile_map_data = PackedByteArray("AAAAAAAAAAAcAAMAAAABAAAAAAAdAAMAAAACAAAAAAAeAAMAAAADAAAAAAAfAAMAAAAEAAAAAAAcAAMAAAAFAAAAAAAdAAMAAAAGAAAAAAAeAAMAAAAHAAAAAAAfAAMAAAAIAAAAAAAcAAMAAAAJAAAAAAAdAAMAAAAKAAAAAAAeAAMAAAALAAAAAAAfAAMAAAAMAAAAAAAcAAMAAAANAAAAAAAdAAMAAAAOAAAAAAAeAAMAAAAPAAAAAAAfAAMAAAAQAAAAAAAcAAMAAAARAAAAAAAdAAMAAAASAAAAAAAeAAMAAAATAAAAAAAfAAMAAAA=")
+tile_set = ExtResource("1_l37bi")
+collision_enabled = false
+
+[node name="Dock_1x1" type="TileMapLayer" parent="." unique_id=1834854630]
+texture_filter = 1
+tile_map_data = PackedByteArray("AAAEAAYAAAAJABcAAAAEAAcAAAAJABcAAAAEAAgAAAAJABcAAAAEAAkAAAAJABcAAAAOAAYAAAAJABcAAAAOAAcAAAAJABcAAAAOAAgAAAAJABcAAAAOAAkAAAAJABcAAAA=")
+tile_set = ExtResource("1_l37bi")
+collision_enabled = false
+
+[node name="Follow_1x1" type="TileMapLayer" parent="." unique_id=2036144837]
+texture_filter = 1
+tile_map_data = PackedByteArray("AAAGAAgAAAAJAAMAAAAKAAgAAAAJAAMAAAAMAAgAAAAJAAMAAAA=")
+tile_set = ExtResource("1_l37bi")
+collision_enabled = false
+
+[node name="Apron_4x4" type="TileMapLayer" parent="." unique_id=1855211372]
+texture_filter = 1
+position = Vector2(48, 48)
+tile_map_data = PackedByteArray("AAAEAAEAAAAAAA4AAAAIAAEAAAAEAA4AAAAMAAEAAAAIAA4AAAA=")
+tile_set = ExtResource("1_l37bi")
+collision_enabled = false
+
+[node name="CurtainWall_3x5" type="TileMapLayer" parent="." unique_id=1131281152]
+texture_filter = 1
+position = Vector2(32, 64)
+tile_map_data = PackedByteArray("AAAFAAEAAAAAABIAAAAIAAEAAAADABIAAAALAAEAAAAGABIAAAA=")
+tile_set = ExtResource("1_l37bi")
+collision_enabled = false
+
+[node name="Fuselage_4x6" type="TileMapLayer" parent="." unique_id=871131730]
+texture_filter = 1
+position = Vector2(48, 80)
+tile_map_data = PackedByteArray("AAAAAAAAAAAOABIAAAA=")
+tile_set = ExtResource("1_l37bi")
+collision_enabled = false
+
+[node name="Fixtures_1x2" type="TileMapLayer" parent="." unique_id=616285023]
+texture_filter = 1
+position = Vector2(0, 16)
+tile_map_data = PackedByteArray("AAABAAQAAAAJAAYAAAA=")
+tile_set = ExtResource("1_l37bi")
+collision_enabled = false
+
+[node name="Fixtures_2x5" type="TileMapLayer" parent="." unique_id=544707415]
+texture_filter = 1
+position = Vector2(16, 64)
+tile_map_data = PackedByteArray("AAAOAAEAAAAMABIAAAA=")
+tile_set = ExtResource("1_l37bi")
+collision_enabled = false
+
+[node name="Fixtures_1x6" type="TileMapLayer" parent="." unique_id=442058564]
+texture_filter = 1
+position = Vector2(0, 80)
+tile_map_data = PackedByteArray("AAAEAAAAAAAeABIAAAA=")
+tile_set = ExtResource("1_l37bi")
+collision_enabled = false
+
+[node name="Fixtures_4x5" type="TileMapLayer" parent="." unique_id=2044586024]
+texture_filter = 1
+position = Vector2(48, 64)
+tile_map_data = PackedByteArray("AAAQAAEAAAAPAAkAAAA=")
+tile_set = ExtResource("1_l37bi")
+collision_enabled = false
+
+[node name="FootGuard_1x2" type="TileMapLayer" parent="." unique_id=1054707611]
+texture_filter = 1
+position = Vector2(0, 16)
+tile_map_data = PackedByteArray("AAAAAAkAAAAIAAQAAAABAAkAAAAJAAQAAAACAAkAAAAJAAQAAAADAAkAAAAJAAQAAAAEAAkAAAAIAAQAAAAFAAkAAAAJAAQAAAAGAAkAAAAJAAQAAAAHAAkAAAAJAAQAAAAIAAkAAAAIAAQAAAAJAAkAAAAJAAQAAAAKAAkAAAAJAAQAAAALAAkAAAAJAAQAAAAMAAkAAAAIAAQAAAANAAkAAAAJAAQAAAAOAAkAAAAJAAQAAAAPAAkAAAAJAAQAAAAQAAkAAAAIAAQAAAARAAkAAAAJAAQAAAASAAkAAAAJAAQAAAATAAkAAAAKAAQAAAA=")
+tile_set = ExtResource("1_l37bi")
+collision_enabled = false
+
+[node name="Guidance_2x2" type="TileMapLayer" parent="." unique_id=402138513]
+texture_filter = 1
+position = Vector2(16, 16)
+tile_map_data = PackedByteArray("AAAQAAAAAAATAAwAAAASAAAAAAATAAwAAAA=")
+tile_set = ExtResource("1_l37bi")
+collision_enabled = false
+
+[node name="Sign1" type="Label" parent="." unique_id=1028364647]
+offset_left = 512.0
+offset_top = 37.0
+offset_right = 640.0
+offset_bottom = 60.0
+theme_override_fonts/font = ExtResource("2_wm418")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(1, 0.9411765, 0.69411767, 1)
+theme_override_colors/font_outline_color = Color(0.08235294, 0.14117648, 0.2509804, 1)
+theme_override_constants/outline_size = 3
+text = "ARRIVALS  →"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Sign2" type="Label" parent="." unique_id=744523143]
+offset_left = 450.0
+offset_top = 58.0
+offset_right = 509.0
+offset_bottom = 81.0
+theme_override_fonts/font = ExtResource("2_wm418")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.5254902, 0.92941177, 0.8862745, 1)
+theme_override_colors/font_outline_color = Color(0.08235294, 0.14117648, 0.2509804, 1)
+theme_override_constants/outline_size = 3
+text = "T2  /  M"
+horizontal_alignment = 1
+vertical_alignment = 1

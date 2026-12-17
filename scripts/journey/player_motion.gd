@@ -129,7 +129,7 @@ func tick(delta: float) -> void:
 			next.x = clampf(next.x,665 if game.art.feet.x>=640 else 22,1900)
 			var steps: Dictionary = game.book.route.arrival_steps
 			game.ui.get_node("Objective").text = steps.gate if next.x<640 else (steps.corridor if next.x<1728 else game.current.objective)
-			game.ui.get_node("Location").text = "GATE  •  PUDONG" if next.x<640 else ("ARRIVALS  •  LINK" if next.x<1728 else game.current.room)
+			game.ui.get_node("Location").text = game.book.route.stops[0].room if next.x<640 else ("ARRIVALS  •  LINK" if next.x<1728 else game.current.room)
 		elif game.current.source=="link_walk":
 			game.ui.get_node("Location").text = "ARRIVALS  •  "+game.current.areas[int(next.x/640)]
 		elif game.current.source=="S03":
@@ -165,12 +165,6 @@ func tick(delta: float) -> void:
 	if game.art.room=="day_balcony":
 		next.x = clampf(next.x,44,596)
 		next.y = 112+clampf((next.x-156)*.5,0,152)
-	if game.art.room=="day_documents":
-		next = (game.art.feet+velocity*delta).clamp(Vector2(24,213),Vector2(616,501))
-		if Rect2(234,219,174,33).has_point(next):
-			next.y = game.art.feet.y
-			if Rect2(234,219,174,33).has_point(next):
-				next.x = game.art.feet.x
 	if game.art.room=="day_rail":
 		next = game.art.hongqiao.move(game.art.feet,(game.art.feet+velocity*delta).clamp(Vector2(22,213),Vector2(game.art.limit(),604)))
 		if next==game.art.feet:
@@ -286,7 +280,7 @@ func handle_input(event: InputEvent) -> void:
 				game.destination = game.art.day.walks.waypoint(game.art.feet)
 			return
 		if game.chapter.active:
-			game.destination = point.clamp(Vector2(25,213),Vector2(game.art.limit(),604 if game.art.room=="day_rail" else (501 if game.art.room=="day_documents" else 313)))
+			game.destination = point.clamp(Vector2(25,213),Vector2(game.art.limit(),604 if game.art.room=="day_rail" else 313))
 			if (absf(point.x-game.current.x)<64 and (game.art.room!="day_rail" or point.y<300)) or (game.chapter.stage=="bed" and point.x>343):
 				game.destination = Vector2(game.current.x,game.current.y)
 			return
