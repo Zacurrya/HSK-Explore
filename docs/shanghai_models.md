@@ -1,0 +1,70 @@
+# Shanghai • 2.5D art sources
+
+These are new mesh builds, not conversions of the former sprite or tower files. The
+exterior camera and props live in the scene tree. Open each embedded SubViewport
+in the editor to edit its orthographic camera, sunlight and model transforms. The
+viewport textures use nearest sampling. Characters and all walking controls stay 2D.
+
+- **FlightIntro**: the twinjet uses the blue tail and gold stripe of the original
+  art. Its landing gear is a separate mesh. The Touchdown marker and the second
+  camera's tarmac are aligned at 640 × 360. As the aircraft flares, the airport
+  rolls past between two authored transforms. The cabin handoff and Skip share
+  the previous fade. The terminal is a stylised night set, not a runway chart.
+- **Crossing**: Dongjin passes from the west bank towards Lujiazui. Model cues
+  (the white curved foredeck, gold bands and open stern) come from the city's
+  [public ferry photograph](https://english.shanghai.gov.cn/en-Transportation/20250910/65267b72530645bdacc119d56380d363.html).
+  This is a representative passenger ferry, not a claim that a specific hull
+  operates the [Dongjin route](https://english.shanghai.gov.cn/en-Latest-WhatsNew/20261120/9bc15216333f460ea070fdc0720c8724.html).
+- **LujiazuiPlaza**: a single land-side backdrop keeps the plaza continuous while
+  the player walks. The footbridge, shops, trees and three high-rises use forced
+  perspective. The separately editable Pearl has [three shafts and eleven
+  spheres](https://www.otis.com/en-KW/our-company/global-projects/project-showcase/oriental-pearl-tower).
+  Its scale and the distances between landmarks are compressed for play.
+
+The game imports the five committed binaries without Blender. To produce editable
+Blender files **without** overwriting the game's models:
+
+    blender -b --factory-startup --python tools/build_shanghai_models.py -- --blends /tmp/Shanghai
+
+Only add `--write` to intentionally replace all five GLBs from this source. Then
+reimport with Godot. Verify with fresh test saves:
+
+    XDG_DATA_HOME=$(mktemp -d) PUDONG_TEST=1 godot --headless --script tests/shanghai_models.gd
+    XDG_DATA_HOME=$(mktemp -d) PUDONG_TEST=1 godot --headless --script tests/waterways.gd
+
+## Pearl architecture and visitor floors
+
+The [Shanghai Society of Civil Engineering](https://www.cnssce.org/50/201308/1220.html)
+and [a profile of the structural designer](https://tzb.jcu.edu.cn/info/1008/1013.htm)
+inform the 7 m rakers, 9 m shafts, and 50 m / 45 m globes. The
+[Shanghai Archives](https://www.shda.gov.cn/dawh/csjy/202509/t20250919_75918.html)
+documents a 350 m main structure, 468 m overall height and the historic silhouette.
+The [municipal photograph](https://english.shanghai.gov.cn/en-ShanghaiMust-Visit/20261211/a0abe30a9c7c497ba12a7323ea8836f1.html)
+and [lower-sphere photograph](https://commons.wikimedia.org/wiki/File:2010_Oriental_Pearl_Tower,_Shanghai_01.jpg)
+show the radial supports, silver caps and triangular glass. This is original
+stylised game geometry, not a survey. No photograph is distributed in the build.
+
+The two indoor scenes are playable interpretations, **not** measured plans. A
+walkable, transparent section evokes the [259 m suspended gallery](https://www.shanghai.gov.cn/nw31406/20250102/56e5a7b7fc9f4ba8977d404e12ce9098.html).
+The westward view places the riverside façades and clock tower on the far bank.
+The display tables model the two shores instead of reusing station counters.
+
+Edit the placed cells directly in the saved lobby/deck scenes. For new rows,
+corners, returns and fixtures, see [the atlas index](../assets/art/tilesets/pearl_gallery_index.json).
+The legacy source 0 remains available. To rebuild the original pixel art, run
+`python tools/build_pearl_atlas.py --write` with Pillow installed; this never
+overwrites the two authored scene layouts. Run `tests/shanghai_exploration.gd`
+with the same isolated environment as above to exercise the real lift transition.
+
+The lobby and deck each use **one** transparent, orthographic 3D stage
+(`Environment/Fittings/Stage`), rendered once at the native 960 × 576 map
+resolution. Open the matching `parts/pearl_*_fittings.tscn` to move or replace
+individual model instances. For a prop resting at map pixel (x, y), set its
+Godot position to `Vector3(x, 0, 2 * (y - 288))`; move its matching 2D blocker
+in the location scene as well. The floor, glass, views and signage remain 2D.
+The atlas's flat fixtures are available for alternate layouts, not painted
+under their 3D counterparts. Re-export the eight original fittings with:
+
+    blender -b --factory-startup --python tools/build_pearl_fittings.py -- --write
+
+Use `--blends /tmp/Shanghai` instead of `--write` for editable Blender files.

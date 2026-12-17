@@ -5,58 +5,30 @@
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="InteractionBubble"]
 [ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
 [ext_resource type="Texture2D" uid="uid://dmkecyqe4jye7" path="res://assets/art/props/pingjiang.png" id="R2"]
-[ext_resource type="Texture2D" uid="uid://blok1k1lt2wes" path="res://assets/art/props/suzhou_routes.png" id="R3"]
+[ext_resource type="Texture2D" path="res://assets/art/tilesets/pingjiang_stone.png" id="Stone"]
 [ext_resource type="Texture2D" uid="uid://xtoob0one3u0" path="res://assets/art/characters/crowds/pudong_people.png" id="R4"]
 
-[ext_resource type="Script" path="res://scripts/chapter_03_suzhou/pingjiang_model_views.gd" id="ViewRefresh"]
+[ext_resource type="Script" path="res://scripts/chapter_03_suzhou/pingjiang_camera.gd" id="DistrictCamera"]
 [ext_resource type="PackedScene" uid="uid://blgdvym5qd0ub" path="res://assets/art/props/pingjiang_3d/tea_house.glb" id="TeaHouse"]
 [ext_resource type="PackedScene" uid="uid://ddipe4wjnoijk" path="res://assets/art/props/pingjiang_3d/silk_house.glb" id="SilkHouse"]
 [ext_resource type="PackedScene" uid="uid://cl1benr7k3621" path="res://assets/art/props/pingjiang_3d/steamer_house.glb" id="SteamerHouse"]
 [ext_resource type="PackedScene" uid="uid://wj3qt2ijhoq2" path="res://assets/art/props/pingjiang_3d/stone_arch.glb" id="StoneArch"]
 [ext_resource type="PackedScene" uid="uid://c37tcqv8glmji" path="res://assets/art/props/pingjiang_3d/slab_bridge.glb" id="SlabBridge"]
 
-[sub_resource type="ViewportTexture" id="TeaHouseViewTexture"]
-resource_local_to_scene = true
-viewport_path = NodePath("ModelViews/TeaHouseView")
-
-[sub_resource type="ViewportTexture" id="SilkHouseViewTexture"]
-resource_local_to_scene = true
-viewport_path = NodePath("ModelViews/SilkHouseView")
-
-[sub_resource type="ViewportTexture" id="SteamerHouseViewTexture"]
-resource_local_to_scene = true
-viewport_path = NodePath("ModelViews/SteamerHouseView")
-
-[sub_resource type="ViewportTexture" id="ArchAcrossTexture"]
-resource_local_to_scene = true
-viewport_path = NodePath("ModelViews/ArchAcross")
-
-[sub_resource type="ViewportTexture" id="ArchAlongTexture"]
-resource_local_to_scene = true
-viewport_path = NodePath("ModelViews/ArchAlong")
-
-[sub_resource type="ViewportTexture" id="SlabAcrossTexture"]
-resource_local_to_scene = true
-viewport_path = NodePath("ModelViews/SlabAcross")
-
-[sub_resource type="ViewportTexture" id="SlabAlongTexture"]
-resource_local_to_scene = true
-viewport_path = NodePath("ModelViews/SlabAlong")
-
 [sub_resource type="AtlasTexture" id="Atlas1"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas2"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas3"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas4"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas5"]
@@ -68,20 +40,20 @@ atlas = ExtResource("R2")
 region = Rect2(0, 64, 128, 96)
 
 [sub_resource type="AtlasTexture" id="Atlas7"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas8"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas9"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas10"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas11"]
 atlas = ExtResource("R2")
@@ -92,20 +64,20 @@ atlas = ExtResource("R2")
 region = Rect2(0, 64, 128, 96)
 
 [sub_resource type="AtlasTexture" id="Atlas13"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas14"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas15"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas16"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas17"]
 atlas = ExtResource("R2")
@@ -116,20 +88,20 @@ atlas = ExtResource("R2")
 region = Rect2(0, 64, 128, 96)
 
 [sub_resource type="AtlasTexture" id="Atlas19"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas20"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas21"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas22"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas23"]
 atlas = ExtResource("R2")
@@ -140,19 +112,19 @@ atlas = ExtResource("R2")
 region = Rect2(0, 64, 128, 96)
 
 [sub_resource type="AtlasTexture" id="Atlas25"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas26"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas27"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas28"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas29"]
@@ -164,19 +136,19 @@ atlas = ExtResource("R2")
 region = Rect2(0, 64, 128, 96)
 
 [sub_resource type="AtlasTexture" id="Atlas31"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas32"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas33"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas34"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas35"]
@@ -188,19 +160,19 @@ atlas = ExtResource("R2")
 region = Rect2(0, 64, 128, 96)
 
 [sub_resource type="AtlasTexture" id="Atlas37"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas38"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas39"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas40"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas41"]
@@ -212,19 +184,19 @@ atlas = ExtResource("R2")
 region = Rect2(0, 64, 128, 96)
 
 [sub_resource type="AtlasTexture" id="Atlas43"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas44"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas45"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas46"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas47"]
@@ -236,20 +208,20 @@ atlas = ExtResource("R2")
 region = Rect2(0, 64, 128, 96)
 
 [sub_resource type="AtlasTexture" id="Atlas49"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas50"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas51"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas52"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas53"]
 atlas = ExtResource("R2")
@@ -260,19 +232,19 @@ atlas = ExtResource("R2")
 region = Rect2(0, 64, 128, 96)
 
 [sub_resource type="AtlasTexture" id="Atlas55"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas56"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas57"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas58"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas59"]
@@ -284,19 +256,19 @@ atlas = ExtResource("R2")
 region = Rect2(0, 64, 128, 96)
 
 [sub_resource type="AtlasTexture" id="Atlas61"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas62"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas63"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas64"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas65"]
@@ -308,19 +280,19 @@ atlas = ExtResource("R2")
 region = Rect2(0, 64, 128, 96)
 
 [sub_resource type="AtlasTexture" id="Atlas67"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas68"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas69"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas70"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas71"]
@@ -332,580 +304,580 @@ atlas = ExtResource("R2")
 region = Rect2(0, 64, 128, 96)
 
 [sub_resource type="AtlasTexture" id="Atlas73"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas74"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas75"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas76"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas77"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas78"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas79"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas80"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas81"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas82"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas83"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas84"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas85"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas86"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas87"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas88"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas89"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas90"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas91"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas92"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas93"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas94"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas95"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas96"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas97"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas98"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas99"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas100"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas101"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas102"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas103"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas104"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas105"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas106"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas107"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas108"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas109"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas110"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas111"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas112"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas113"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas114"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas115"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas116"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas117"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas118"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas119"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas120"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas121"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas122"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas123"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas124"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas125"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas126"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas127"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas128"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas129"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas130"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas131"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas132"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas133"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas134"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas135"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas136"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas137"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas138"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas139"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas140"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas141"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas142"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas143"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas144"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas145"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas146"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas147"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas148"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas149"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas150"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas151"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas152"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas153"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas154"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas155"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas156"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas157"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas158"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas159"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas160"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas161"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas162"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas163"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas164"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas165"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas166"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas167"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas168"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas169"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas170"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas171"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas172"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas173"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas174"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas175"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas176"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas177"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas178"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas179"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas180"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas181"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas182"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas183"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas184"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas185"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas186"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas187"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas188"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas189"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas190"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas191"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas192"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas193"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas194"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas195"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas196"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas197"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas198"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas199"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas200"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas201"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas202"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas203"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas204"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas205"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas206"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas207"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas208"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas209"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas210"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas211"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas212"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas213"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas214"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas215"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(0, 0, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas216"]
-atlas = ExtResource("R2")
-region = Rect2(0, 0, 128, 64)
+atlas = ExtResource("Stone")
+region = Rect2(0, 64, 128, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas217"]
 atlas = ExtResource("R2")
@@ -916,12 +888,12 @@ atlas = ExtResource("R2")
 region = Rect2(64, 64, 64, 96)
 
 [sub_resource type="AtlasTexture" id="Atlas219"]
-atlas = ExtResource("R3")
-region = Rect2(288, 0, 32, 96)
+atlas = ExtResource("Stone")
+region = Rect2(192, 0, 32, 96)
 
 [sub_resource type="AtlasTexture" id="Atlas220"]
-atlas = ExtResource("R3")
-region = Rect2(288, 0, 32, 96)
+atlas = ExtResource("Stone")
+region = Rect2(224, 0, 32, 96)
 
 [sub_resource type="AtlasTexture" id="Atlas221"]
 atlas = ExtResource("R2")
@@ -932,12 +904,12 @@ atlas = ExtResource("R2")
 region = Rect2(64, 64, 64, 96)
 
 [sub_resource type="AtlasTexture" id="Atlas223"]
-atlas = ExtResource("R3")
-region = Rect2(288, 0, 32, 96)
+atlas = ExtResource("Stone")
+region = Rect2(192, 0, 32, 96)
 
 [sub_resource type="AtlasTexture" id="Atlas224"]
-atlas = ExtResource("R3")
-region = Rect2(288, 0, 32, 96)
+atlas = ExtResource("Stone")
+region = Rect2(224, 0, 32, 96)
 
 [sub_resource type="AtlasTexture" id="Atlas225"]
 atlas = ExtResource("R2")
@@ -948,12 +920,12 @@ atlas = ExtResource("R2")
 region = Rect2(64, 64, 64, 96)
 
 [sub_resource type="AtlasTexture" id="Atlas227"]
-atlas = ExtResource("R3")
-region = Rect2(288, 0, 32, 96)
+atlas = ExtResource("Stone")
+region = Rect2(192, 0, 32, 96)
 
 [sub_resource type="AtlasTexture" id="Atlas228"]
-atlas = ExtResource("R3")
-region = Rect2(288, 0, 32, 96)
+atlas = ExtResource("Stone")
+region = Rect2(224, 0, 32, 96)
 
 [sub_resource type="AtlasTexture" id="Atlas229"]
 atlas = ExtResource("R2")
@@ -964,12 +936,12 @@ atlas = ExtResource("R2")
 region = Rect2(64, 64, 64, 96)
 
 [sub_resource type="AtlasTexture" id="Atlas231"]
-atlas = ExtResource("R3")
-region = Rect2(288, 0, 32, 96)
+atlas = ExtResource("Stone")
+region = Rect2(192, 0, 32, 96)
 
 [sub_resource type="AtlasTexture" id="Atlas232"]
-atlas = ExtResource("R3")
-region = Rect2(288, 0, 32, 96)
+atlas = ExtResource("Stone")
+region = Rect2(224, 0, 32, 96)
 
 [sub_resource type="AtlasTexture" id="Atlas233"]
 atlas = ExtResource("R2")
@@ -980,12 +952,12 @@ atlas = ExtResource("R2")
 region = Rect2(64, 64, 64, 96)
 
 [sub_resource type="AtlasTexture" id="Atlas235"]
-atlas = ExtResource("R3")
-region = Rect2(288, 0, 32, 96)
+atlas = ExtResource("Stone")
+region = Rect2(192, 0, 32, 96)
 
 [sub_resource type="AtlasTexture" id="Atlas236"]
-atlas = ExtResource("R3")
-region = Rect2(288, 0, 32, 96)
+atlas = ExtResource("Stone")
+region = Rect2(224, 0, 32, 96)
 
 [sub_resource type="AtlasTexture" id="Atlas237"]
 atlas = ExtResource("R2")
@@ -996,12 +968,12 @@ atlas = ExtResource("R2")
 region = Rect2(64, 64, 64, 96)
 
 [sub_resource type="AtlasTexture" id="Atlas239"]
-atlas = ExtResource("R3")
-region = Rect2(288, 0, 32, 96)
+atlas = ExtResource("Stone")
+region = Rect2(192, 0, 32, 96)
 
 [sub_resource type="AtlasTexture" id="Atlas240"]
-atlas = ExtResource("R3")
-region = Rect2(288, 0, 32, 96)
+atlas = ExtResource("Stone")
+region = Rect2(224, 0, 32, 96)
 
 [sub_resource type="AtlasTexture" id="Atlas241"]
 atlas = ExtResource("R2")
@@ -1012,12 +984,12 @@ atlas = ExtResource("R2")
 region = Rect2(64, 64, 64, 96)
 
 [sub_resource type="AtlasTexture" id="Atlas243"]
-atlas = ExtResource("R3")
-region = Rect2(288, 0, 32, 96)
+atlas = ExtResource("Stone")
+region = Rect2(192, 0, 32, 96)
 
 [sub_resource type="AtlasTexture" id="Atlas244"]
-atlas = ExtResource("R3")
-region = Rect2(288, 0, 32, 96)
+atlas = ExtResource("Stone")
+region = Rect2(224, 0, 32, 96)
 
 [sub_resource type="AtlasTexture" id="Atlas245"]
 atlas = ExtResource("R2")
@@ -1028,12 +1000,12 @@ atlas = ExtResource("R2")
 region = Rect2(64, 64, 64, 96)
 
 [sub_resource type="AtlasTexture" id="Atlas247"]
-atlas = ExtResource("R3")
-region = Rect2(288, 0, 32, 96)
+atlas = ExtResource("Stone")
+region = Rect2(192, 0, 32, 96)
 
 [sub_resource type="AtlasTexture" id="Atlas248"]
-atlas = ExtResource("R3")
-region = Rect2(288, 0, 32, 96)
+atlas = ExtResource("Stone")
+region = Rect2(224, 0, 32, 96)
 
 [sub_resource type="AtlasTexture" id="Atlas249"]
 atlas = ExtResource("R2")
@@ -1084,292 +1056,292 @@ atlas = ExtResource("R2")
 region = Rect2(640, 0, 128, 160)
 
 [sub_resource type="AtlasTexture" id="Atlas261"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(128, 0, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas262"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(128, 0, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas263"]
-atlas = ExtResource("R2")
-region = Rect2(128, 0, 32, 64)
+atlas = ExtResource("Stone")
+region = Rect2(160, 64, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas264"]
-atlas = ExtResource("R2")
-region = Rect2(128, 0, 32, 64)
+atlas = ExtResource("Stone")
+region = Rect2(128, 64, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas265"]
-atlas = ExtResource("R2")
-region = Rect2(128, 0, 32, 64)
+atlas = ExtResource("Stone")
+region = Rect2(128, 64, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas266"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(128, 0, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas267"]
-atlas = ExtResource("R2")
-region = Rect2(128, 0, 32, 64)
+atlas = ExtResource("Stone")
+region = Rect2(128, 64, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas268"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(128, 0, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas269"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(128, 0, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas270"]
-atlas = ExtResource("R2")
-region = Rect2(128, 0, 32, 64)
+atlas = ExtResource("Stone")
+region = Rect2(160, 0, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas271"]
-atlas = ExtResource("R2")
-region = Rect2(128, 0, 32, 64)
+atlas = ExtResource("Stone")
+region = Rect2(160, 64, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas272"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(128, 0, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas273"]
-atlas = ExtResource("R2")
-region = Rect2(128, 0, 32, 64)
+atlas = ExtResource("Stone")
+region = Rect2(160, 0, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas274"]
-atlas = ExtResource("R2")
-region = Rect2(128, 0, 32, 64)
+atlas = ExtResource("Stone")
+region = Rect2(160, 0, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas275"]
-atlas = ExtResource("R2")
-region = Rect2(128, 0, 32, 64)
+atlas = ExtResource("Stone")
+region = Rect2(160, 64, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas276"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(128, 0, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas277"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(128, 0, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas278"]
-atlas = ExtResource("R2")
-region = Rect2(128, 0, 32, 64)
+atlas = ExtResource("Stone")
+region = Rect2(160, 0, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas279"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(128, 0, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas280"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(128, 0, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas281"]
-atlas = ExtResource("R2")
-region = Rect2(128, 0, 32, 64)
+atlas = ExtResource("Stone")
+region = Rect2(160, 0, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas282"]
-atlas = ExtResource("R2")
-region = Rect2(128, 0, 32, 64)
+atlas = ExtResource("Stone")
+region = Rect2(128, 64, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas283"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(128, 0, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas284"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(128, 0, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas285"]
-atlas = ExtResource("R2")
-region = Rect2(128, 0, 32, 64)
+atlas = ExtResource("Stone")
+region = Rect2(160, 64, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas286"]
-atlas = ExtResource("R2")
-region = Rect2(128, 0, 32, 64)
+atlas = ExtResource("Stone")
+region = Rect2(128, 64, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas287"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(128, 0, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas288"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(128, 0, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas289"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(128, 0, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas290"]
-atlas = ExtResource("R2")
-region = Rect2(128, 0, 32, 64)
+atlas = ExtResource("Stone")
+region = Rect2(160, 0, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas291"]
-atlas = ExtResource("R2")
-region = Rect2(128, 0, 32, 64)
+atlas = ExtResource("Stone")
+region = Rect2(128, 64, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas292"]
-atlas = ExtResource("R2")
-region = Rect2(128, 0, 32, 64)
+atlas = ExtResource("Stone")
+region = Rect2(160, 0, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas293"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(128, 0, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas294"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(128, 0, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas295"]
-atlas = ExtResource("R2")
-region = Rect2(128, 0, 32, 64)
+atlas = ExtResource("Stone")
+region = Rect2(160, 64, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas296"]
-atlas = ExtResource("R2")
-region = Rect2(128, 0, 32, 64)
+atlas = ExtResource("Stone")
+region = Rect2(128, 64, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas297"]
-atlas = ExtResource("R2")
-region = Rect2(128, 0, 32, 64)
+atlas = ExtResource("Stone")
+region = Rect2(128, 64, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas298"]
-atlas = ExtResource("R2")
-region = Rect2(128, 0, 32, 64)
+atlas = ExtResource("Stone")
+region = Rect2(160, 64, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas299"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(128, 0, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas300"]
-atlas = ExtResource("R2")
-region = Rect2(128, 0, 32, 64)
+atlas = ExtResource("Stone")
+region = Rect2(128, 64, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas301"]
-atlas = ExtResource("R2")
-region = Rect2(128, 0, 32, 64)
+atlas = ExtResource("Stone")
+region = Rect2(160, 0, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas302"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(128, 0, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas303"]
-atlas = ExtResource("R2")
-region = Rect2(128, 0, 32, 64)
+atlas = ExtResource("Stone")
+region = Rect2(160, 0, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas304"]
-atlas = ExtResource("R2")
-region = Rect2(128, 0, 32, 64)
+atlas = ExtResource("Stone")
+region = Rect2(160, 0, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas305"]
-atlas = ExtResource("R2")
-region = Rect2(128, 0, 32, 64)
+atlas = ExtResource("Stone")
+region = Rect2(160, 0, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas306"]
-atlas = ExtResource("R2")
-region = Rect2(128, 0, 32, 64)
+atlas = ExtResource("Stone")
+region = Rect2(128, 64, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas307"]
-atlas = ExtResource("R2")
-region = Rect2(128, 0, 32, 64)
+atlas = ExtResource("Stone")
+region = Rect2(128, 64, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas308"]
-atlas = ExtResource("R2")
-region = Rect2(128, 0, 32, 64)
+atlas = ExtResource("Stone")
+region = Rect2(160, 64, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas309"]
-atlas = ExtResource("R2")
-region = Rect2(128, 0, 32, 64)
+atlas = ExtResource("Stone")
+region = Rect2(160, 0, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas310"]
-atlas = ExtResource("R2")
-region = Rect2(128, 0, 32, 64)
+atlas = ExtResource("Stone")
+region = Rect2(160, 0, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas311"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(128, 0, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas312"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(128, 0, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas313"]
-atlas = ExtResource("R2")
-region = Rect2(128, 0, 32, 64)
+atlas = ExtResource("Stone")
+region = Rect2(128, 64, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas314"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(128, 0, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas315"]
-atlas = ExtResource("R2")
-region = Rect2(128, 0, 32, 64)
+atlas = ExtResource("Stone")
+region = Rect2(160, 64, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas316"]
-atlas = ExtResource("R2")
-region = Rect2(128, 0, 32, 64)
+atlas = ExtResource("Stone")
+region = Rect2(160, 64, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas317"]
-atlas = ExtResource("R2")
-region = Rect2(128, 0, 32, 64)
+atlas = ExtResource("Stone")
+region = Rect2(128, 64, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas318"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(128, 0, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas319"]
-atlas = ExtResource("R2")
-region = Rect2(128, 0, 32, 64)
+atlas = ExtResource("Stone")
+region = Rect2(128, 64, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas320"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(128, 0, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas321"]
-atlas = ExtResource("R2")
-region = Rect2(128, 0, 32, 64)
+atlas = ExtResource("Stone")
+region = Rect2(128, 64, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas322"]
-atlas = ExtResource("R2")
-region = Rect2(128, 0, 32, 64)
+atlas = ExtResource("Stone")
+region = Rect2(160, 0, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas323"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(128, 0, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas324"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(128, 0, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas325"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(128, 0, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas326"]
-atlas = ExtResource("R2")
-region = Rect2(128, 0, 32, 64)
+atlas = ExtResource("Stone")
+region = Rect2(128, 64, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas327"]
-atlas = ExtResource("R2")
-region = Rect2(128, 0, 32, 64)
+atlas = ExtResource("Stone")
+region = Rect2(160, 64, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas328"]
-atlas = ExtResource("R2")
-region = Rect2(128, 0, 32, 64)
+atlas = ExtResource("Stone")
+region = Rect2(160, 64, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas329"]
-atlas = ExtResource("R2")
+atlas = ExtResource("Stone")
 region = Rect2(128, 0, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas330"]
-atlas = ExtResource("R2")
-region = Rect2(128, 0, 32, 64)
+atlas = ExtResource("Stone")
+region = Rect2(160, 0, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas331"]
-atlas = ExtResource("R2")
-region = Rect2(128, 0, 32, 64)
+atlas = ExtResource("Stone")
+region = Rect2(128, 64, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas332"]
-atlas = ExtResource("R2")
-region = Rect2(128, 0, 32, 64)
+atlas = ExtResource("Stone")
+region = Rect2(160, 64, 32, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas336"]
 atlas = ExtResource("R2")
@@ -1464,119 +1436,6 @@ texture_filter = 1
 metadata/native_chunks = PackedStringArray("airport_floor", "native_pingjiang_full", "native_market_locals")
 metadata/world_origin_x = 0
 metadata/scroll_x = true
-
-[node name="ModelViews" type="Node" parent="."]
-script = ExtResource("ViewRefresh")
-
-[node name="TeaHouseView" type="SubViewport" parent="ModelViews"]
-own_world_3d = true
-transparent_bg = true
-gui_disable_input = true
-size = Vector2i(192, 160)
-
-[node name="Camera" type="Camera3D" parent="ModelViews/TeaHouseView"]
-transform = Transform3D(1, 0, 0, 0, 0.92718385, 0.37460659, 0, -0.37460659, 0.92718385, 0, 9.52034655, 17.72422517)
-projection = 1
-current = true
-size = 6.66666667
-far = 40.0
-
-[node name="TeaHouse" parent="ModelViews/TeaHouseView" instance=ExtResource("TeaHouse")]
-transform = Transform3D(0.92646107, 0, -0.08715574, 0, 0.96000000, 0, 0.08105484, 0, 0.99619470, 0, 0, 0)
-
-[node name="SilkHouseView" type="SubViewport" parent="ModelViews"]
-own_world_3d = true
-transparent_bg = true
-gui_disable_input = true
-size = Vector2i(192, 160)
-
-[node name="Camera" type="Camera3D" parent="ModelViews/SilkHouseView"]
-transform = Transform3D(1, 0, 0, 0, 0.92718385, 0.37460659, 0, -0.37460659, 0.92718385, 0, 9.52034655, 17.72422517)
-projection = 1
-current = true
-size = 6.66666667
-far = 40.0
-
-[node name="SilkHouse" parent="ModelViews/SilkHouseView" instance=ExtResource("SilkHouse")]
-transform = Transform3D(0.92646107, 0, -0.08715574, 0, 0.96000000, 0, 0.08105484, 0, 0.99619470, 0, 0, 0)
-
-[node name="SteamerHouseView" type="SubViewport" parent="ModelViews"]
-own_world_3d = true
-transparent_bg = true
-gui_disable_input = true
-size = Vector2i(192, 160)
-
-[node name="Camera" type="Camera3D" parent="ModelViews/SteamerHouseView"]
-transform = Transform3D(1, 0, 0, 0, 0.92718385, 0.37460659, 0, -0.37460659, 0.92718385, 0, 9.52034655, 17.72422517)
-projection = 1
-current = true
-size = 6.66666667
-far = 40.0
-
-[node name="SteamerHouse" parent="ModelViews/SteamerHouseView" instance=ExtResource("SteamerHouse")]
-transform = Transform3D(0.92646107, 0, -0.08715574, 0, 0.96000000, 0, 0.08105484, 0, 0.99619470, 0, 0, 0)
-
-[node name="ArchAcross" type="SubViewport" parent="ModelViews"]
-own_world_3d = true
-transparent_bg = true
-gui_disable_input = true
-size = Vector2i(256, 160)
-
-[node name="Camera" type="Camera3D" parent="ModelViews/ArchAcross"]
-transform = Transform3D(1, 0, 0, 0, 0.81915204, 0.57357644, 0, -0.57357644, 0.81915204, 0, 11.47152873, 16.38304089)
-projection = 1
-current = true
-size = 6.66666667
-far = 40.0
-
-[node name="StoneArch" parent="ModelViews/ArchAcross" instance=ExtResource("StoneArch")]
-
-[node name="ArchAlong" type="SubViewport" parent="ModelViews"]
-own_world_3d = true
-transparent_bg = true
-gui_disable_input = true
-size = Vector2i(128, 256)
-
-[node name="Camera" type="Camera3D" parent="ModelViews/ArchAlong"]
-transform = Transform3D(1, 0, 0, 0, 0.57357644, 0.81915204, 0, -0.81915204, 0.57357644, 0, 16.38304089, 11.47152873)
-projection = 1
-current = true
-size = 10.66666667
-far = 40.0
-
-[node name="StoneArch" parent="ModelViews/ArchAlong" instance=ExtResource("StoneArch")]
-transform = Transform3D(0.00000000, 0, 0.70000000, 0, 1.00000000, 0, -1.00000000, 0, 0.00000000, 0, 0, 0)
-
-[node name="SlabAcross" type="SubViewport" parent="ModelViews"]
-own_world_3d = true
-transparent_bg = true
-gui_disable_input = true
-size = Vector2i(256, 160)
-
-[node name="Camera" type="Camera3D" parent="ModelViews/SlabAcross"]
-transform = Transform3D(1, 0, 0, 0, 0.81915204, 0.57357644, 0, -0.57357644, 0.81915204, 0, 11.47152873, 16.38304089)
-projection = 1
-current = true
-size = 6.66666667
-far = 40.0
-
-[node name="SlabBridge" parent="ModelViews/SlabAcross" instance=ExtResource("SlabBridge")]
-
-[node name="SlabAlong" type="SubViewport" parent="ModelViews"]
-own_world_3d = true
-transparent_bg = true
-gui_disable_input = true
-size = Vector2i(128, 256)
-
-[node name="Camera" type="Camera3D" parent="ModelViews/SlabAlong"]
-transform = Transform3D(1, 0, 0, 0, 0.57357644, 0.81915204, 0, -0.81915204, 0.57357644, 0, 16.38304089, 11.47152873)
-projection = 1
-current = true
-size = 10.66666667
-far = 40.0
-
-[node name="SlabBridge" parent="ModelViews/SlabAlong" instance=ExtResource("SlabBridge")]
-transform = Transform3D(0.00000000, 0, 0.70000000, 0, 1.00000000, 0, -1.00000000, 0, 0.00000000, 0, 0, 0)
 
 [node name="Environment" type="Node2D" parent="." unique_id=177316036]
 
@@ -4627,32 +4486,91 @@ mouse_filter = 2
 texture = SubResource("Atlas332")
 expand_mode = 1
 
-[node name="Bridge" type="TextureRect" parent="Environment" unique_id=1373041317]
-offset_left = 224.0
-offset_top = 208.0
-offset_right = 352.0
-offset_bottom = 464.0
+[node name="DistrictView" type="SubViewportContainer" parent="Environment"]
+offset_right = 640.0
+offset_bottom = 360.0
 mouse_filter = 2
-texture = SubResource("SlabAlongTexture")
-expand_mode = 1
+texture_filter = 1
+script = ExtResource("DistrictCamera")
 
-[node name="Bridge_2" type="TextureRect" parent="Environment" unique_id=1401373317]
-offset_left = 704.0
-offset_top = 208.0
-offset_right = 832.0
-offset_bottom = 464.0
-mouse_filter = 2
-texture = SubResource("ArchAlongTexture")
-expand_mode = 1
+[node name="World" type="SubViewport" parent="Environment/DistrictView"]
+own_world_3d = true
+transparent_bg = true
+gui_disable_input = true
+size = Vector2i(640, 360)
+render_target_update_mode = 2
 
-[node name="Bridge_3" type="TextureRect" parent="Environment" unique_id=1553862021]
-offset_left = 1184.0
-offset_top = 208.0
-offset_right = 1312.0
-offset_bottom = 464.0
-mouse_filter = 2
-texture = SubResource("SlabAlongTexture")
-expand_mode = 1
+[node name="Camera" type="Camera3D" parent="Environment/DistrictView/World"]
+transform = Transform3D(1, 0, 0, 0, 0.6691306063588582, 0.7431448254773942, 0, -0.7431448254773942, 0.6691306063588582, 13.333333333333334, 79.70599597165985, 81.85984659971768)
+current = true
+fov = 8.0
+near = 8.0
+far = 180.0
+
+[node name="District" type="Node3D" parent="Environment/DistrictView/World"]
+
+[node name="Bridge" parent="Environment/DistrictView/World/District" unique_id=1373041317 instance=ExtResource("SlabBridge")]
+transform = Transform3D(0, 0, 0.69, 0, 1.14, 0, -1.16, 0, 0, 12, 0, 18.83885821)
+
+[node name="Bridge_2" parent="Environment/DistrictView/World/District" unique_id=1401373317 instance=ExtResource("StoneArch")]
+transform = Transform3D(0, 0, 0.69, 0, 1.14, 0, -1.16, 0, 0, 32, 0, 18.83885821)
+
+[node name="Bridge_3" parent="Environment/DistrictView/World/District" unique_id=1553862021 instance=ExtResource("SlabBridge")]
+transform = Transform3D(0, 0, 0.69, 0, 1.14, 0, -1.16, 0, 0, 52, 0, 18.83885821)
+
+[node name="House" parent="Environment/DistrictView/World/District" unique_id=954304499 instance=ExtResource("TeaHouse")]
+transform = Transform3D(0.91873917, 0, -0.03244829, 0, 1.2, 0, 0.04814908, 0, 0.61915031, 17.33333333, 0, 37.73378446)
+metadata/plaque = NodePath("../../../../HouseName")
+
+[node name="SideShop" parent="Environment/DistrictView/World/District" unique_id=431568626 instance=ExtResource("SilkHouse")]
+transform = Transform3D(0.91873917, 0, -0.03244829, 0, 1.2, 0, 0.04814908, 0, 0.61915031, 4, 0, 37.73378446)
+metadata/plaque = NodePath("../../../../SideShopName")
+
+[node name="House_2" parent="Environment/DistrictView/World/District" unique_id=1282955297 instance=ExtResource("SilkHouse")]
+transform = Transform3D(0.91873917, 0, -0.03244829, 0, 1.2, 0, 0.04814908, 0, 0.61915031, 44, 0, 37.73378446)
+metadata/plaque = NodePath("../../../../HouseName_2")
+
+[node name="SideShop_2" parent="Environment/DistrictView/World/District" unique_id=1694482867 instance=ExtResource("TeaHouse")]
+transform = Transform3D(0.91873917, 0, -0.03244829, 0, 1.2, 0, 0.04814908, 0, 0.61915031, 60, 0, 37.73378446)
+metadata/plaque = NodePath("../../../../SideShopName_2")
+
+[node name="House_3" parent="Environment/DistrictView/World/District" unique_id=395737135 instance=ExtResource("SilkHouse")]
+transform = Transform3D(0.91873917, 0, -0.03244829, 0, 1.2, 0, 0.04814908, 0, 0.61915031, 17.33333333, 0, 53.88137721)
+metadata/plaque = NodePath("../../../../HouseName_3")
+
+[node name="SideShop_3" parent="Environment/DistrictView/World/District" unique_id=861598936 instance=ExtResource("SteamerHouse")]
+transform = Transform3D(0.91873917, 0, -0.03244829, 0, 1.2, 0, 0.04814908, 0, 0.61915031, 4, 0, 53.88137721)
+metadata/plaque = NodePath("../../../../SideShopName_3")
+
+[node name="House_4" parent="Environment/DistrictView/World/District" unique_id=2077158797 instance=ExtResource("SteamerHouse")]
+transform = Transform3D(0.91873917, 0, -0.03244829, 0, 1.2, 0, 0.04814908, 0, 0.61915031, 44, 0, 53.88137721)
+metadata/plaque = NodePath("../../../../HouseName_4")
+
+[node name="SideShop_4" parent="Environment/DistrictView/World/District" unique_id=941645408 instance=ExtResource("TeaHouse")]
+transform = Transform3D(0.91873917, 0, -0.03244829, 0, 1.2, 0, 0.04814908, 0, 0.61915031, 60, 0, 53.88137721)
+metadata/plaque = NodePath("../../../../SideShopName_4")
+
+[node name="House_5" parent="Environment/DistrictView/World/District" unique_id=1339539260 instance=ExtResource("SilkHouse")]
+transform = Transform3D(0.91873917, 0, -0.03244829, 0, 1.2, 0, 0.04814908, 0, 0.61915031, 17.33333333, 0, 70.02896997)
+metadata/plaque = NodePath("../../../../HouseName_5")
+
+[node name="SideShop_5" parent="Environment/DistrictView/World/District" unique_id=621069111 instance=ExtResource("SilkHouse")]
+transform = Transform3D(0.91873917, 0, -0.03244829, 0, 1.2, 0, 0.04814908, 0, 0.61915031, 4, 0, 70.02896997)
+metadata/plaque = NodePath("../../../../SideShopName_5")
+
+[node name="House_6" parent="Environment/DistrictView/World/District" unique_id=1688405766 instance=ExtResource("SilkHouse")]
+transform = Transform3D(0.91873917, 0, -0.03244829, 0, 1.2, 0, 0.04814908, 0, 0.61915031, 44, 0, 70.02896997)
+metadata/plaque = NodePath("../../../../HouseName_6")
+
+[node name="SideShop_6" parent="Environment/DistrictView/World/District" unique_id=1646169454 instance=ExtResource("TeaHouse")]
+transform = Transform3D(0.91873917, 0, -0.03244829, 0, 1.2, 0, 0.04814908, 0, 0.61915031, 60, 0, 70.02896997)
+metadata/plaque = NodePath("../../../../SideShopName_6")
+
+[node name="Crossing" parent="Environment/DistrictView/World/District" unique_id=2059281280 instance=ExtResource("StoneArch")]
+transform = Transform3D(1.075, 0, 0, 0, 1.12, 0, 0, 0, 0.88, 30.66666667, 0, 43.06024735)
+
+[node name="Crossing_2" parent="Environment/DistrictView/World/District" unique_id=1919994462 instance=ExtResource("SlabBridge")]
+transform = Transform3D(1.075, 0, 0, 0, 1.12, 0, 0, 0, 0.75, 30.66666667, 0, 59.2078401)
 
 [node name="Stall" type="TextureRect" parent="Environment" unique_id=2147446521]
 offset_left = 40.0
@@ -4699,15 +4617,6 @@ mouse_filter = 2
 texture = SubResource("Atlas340")
 expand_mode = 1
 
-[node name="House" type="TextureRect" parent="Environment" unique_id=954304499]
-offset_left = 320.0
-offset_top = 544.0
-offset_right = 512.0
-offset_bottom = 704.0
-mouse_filter = 2
-texture = SubResource("TeaHouseViewTexture")
-expand_mode = 1
-
 [node name="HouseName" type="Label" parent="Environment" unique_id=2137488450]
 offset_left = 362.0
 offset_top = 599.0
@@ -4717,14 +4626,6 @@ theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
 text = "TEA"
 horizontal_alignment = 1
-
-[node name="SideShop" type="TextureRect" parent="Environment" unique_id=431568626]
-offset_top = 544.0
-offset_right = 192.0
-offset_bottom = 704.0
-mouse_filter = 2
-texture = SubResource("SilkHouseViewTexture")
-expand_mode = 1
 
 [node name="SideShopName" type="Label" parent="Environment" unique_id=627830151]
 offset_left = 42.0
@@ -4745,15 +4646,6 @@ mouse_filter = 2
 texture = SubResource("Atlas343")
 expand_mode = 1
 
-[node name="House_2" type="TextureRect" parent="Environment" unique_id=1282955297]
-offset_left = 960.0
-offset_top = 544.0
-offset_right = 1152.0
-offset_bottom = 704.0
-mouse_filter = 2
-texture = SubResource("SilkHouseViewTexture")
-expand_mode = 1
-
 [node name="HouseName_2" type="Label" parent="Environment" unique_id=1683026127]
 offset_left = 1002.0
 offset_top = 599.0
@@ -4763,15 +4655,6 @@ theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
 text = "EMBROIDERY"
 horizontal_alignment = 1
-
-[node name="SideShop_2" type="TextureRect" parent="Environment" unique_id=1694482867]
-offset_left = 1344.0
-offset_top = 544.0
-offset_right = 1536.0
-offset_bottom = 704.0
-mouse_filter = 2
-texture = SubResource("TeaHouseViewTexture")
-expand_mode = 1
 
 [node name="SideShopName_2" type="Label" parent="Environment" unique_id=1549691372]
 offset_left = 1386.0
@@ -4792,15 +4675,6 @@ mouse_filter = 2
 texture = SubResource("Atlas346")
 expand_mode = 1
 
-[node name="House_3" type="TextureRect" parent="Environment" unique_id=395737135]
-offset_left = 320.0
-offset_top = 832.0
-offset_right = 512.0
-offset_bottom = 992.0
-mouse_filter = 2
-texture = SubResource("SilkHouseViewTexture")
-expand_mode = 1
-
 [node name="HouseName_3" type="Label" parent="Environment" unique_id=2043246547]
 offset_left = 362.0
 offset_top = 887.0
@@ -4810,14 +4684,6 @@ theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
 text = "FANS"
 horizontal_alignment = 1
-
-[node name="SideShop_3" type="TextureRect" parent="Environment" unique_id=861598936]
-offset_top = 832.0
-offset_right = 192.0
-offset_bottom = 992.0
-mouse_filter = 2
-texture = SubResource("SteamerHouseViewTexture")
-expand_mode = 1
 
 [node name="SideShopName_3" type="Label" parent="Environment" unique_id=391484107]
 offset_left = 42.0
@@ -4838,15 +4704,6 @@ mouse_filter = 2
 texture = SubResource("Atlas349")
 expand_mode = 1
 
-[node name="House_4" type="TextureRect" parent="Environment" unique_id=2077158797]
-offset_left = 960.0
-offset_top = 832.0
-offset_right = 1152.0
-offset_bottom = 992.0
-mouse_filter = 2
-texture = SubResource("SteamerHouseViewTexture")
-expand_mode = 1
-
 [node name="HouseName_4" type="Label" parent="Environment" unique_id=230485902]
 offset_left = 1002.0
 offset_top = 887.0
@@ -4856,15 +4713,6 @@ theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
 text = "PASTRIES"
 horizontal_alignment = 1
-
-[node name="SideShop_4" type="TextureRect" parent="Environment" unique_id=941645408]
-offset_left = 1344.0
-offset_top = 832.0
-offset_right = 1536.0
-offset_bottom = 992.0
-mouse_filter = 2
-texture = SubResource("TeaHouseViewTexture")
-expand_mode = 1
 
 [node name="SideShopName_4" type="Label" parent="Environment" unique_id=391533636]
 offset_left = 1386.0
@@ -4885,15 +4733,6 @@ mouse_filter = 2
 texture = SubResource("Atlas352")
 expand_mode = 1
 
-[node name="House_5" type="TextureRect" parent="Environment" unique_id=1339539260]
-offset_left = 320.0
-offset_top = 1120.0
-offset_right = 512.0
-offset_bottom = 1280.0
-mouse_filter = 2
-texture = SubResource("SilkHouseViewTexture")
-expand_mode = 1
-
 [node name="HouseName_5" type="Label" parent="Environment" unique_id=869398387]
 offset_left = 362.0
 offset_top = 1175.0
@@ -4903,14 +4742,6 @@ theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
 text = "SILK"
 horizontal_alignment = 1
-
-[node name="SideShop_5" type="TextureRect" parent="Environment" unique_id=621069111]
-offset_top = 1120.0
-offset_right = 192.0
-offset_bottom = 1280.0
-mouse_filter = 2
-texture = SubResource("SilkHouseViewTexture")
-expand_mode = 1
 
 [node name="SideShopName_5" type="Label" parent="Environment" unique_id=404332346]
 offset_left = 42.0
@@ -4931,15 +4762,6 @@ mouse_filter = 2
 texture = SubResource("Atlas355")
 expand_mode = 1
 
-[node name="House_6" type="TextureRect" parent="Environment" unique_id=1688405766]
-offset_left = 960.0
-offset_top = 1120.0
-offset_right = 1152.0
-offset_bottom = 1280.0
-mouse_filter = 2
-texture = SubResource("SilkHouseViewTexture")
-expand_mode = 1
-
 [node name="HouseName_6" type="Label" parent="Environment" unique_id=347691392]
 offset_left = 1002.0
 offset_top = 1175.0
@@ -4949,15 +4771,6 @@ theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
 text = "CALLIGRAPHY"
 horizontal_alignment = 1
-
-[node name="SideShop_6" type="TextureRect" parent="Environment" unique_id=1646169454]
-offset_left = 1344.0
-offset_top = 1120.0
-offset_right = 1536.0
-offset_bottom = 1280.0
-mouse_filter = 2
-texture = SubResource("TeaHouseViewTexture")
-expand_mode = 1
 
 [node name="SideShopName_6" type="Label" parent="Environment" unique_id=116981744]
 offset_left = 1386.0
@@ -4976,24 +4789,6 @@ offset_right = 1312.0
 offset_bottom = 1224.0
 mouse_filter = 2
 texture = SubResource("Atlas358")
-expand_mode = 1
-
-[node name="Crossing" type="TextureRect" parent="Environment" unique_id=2059281280]
-offset_left = 608.0
-offset_top = 688.0
-offset_right = 864.0
-offset_bottom = 848.0
-mouse_filter = 2
-texture = SubResource("ArchAcrossTexture")
-expand_mode = 1
-
-[node name="Crossing_2" type="TextureRect" parent="Environment" unique_id=1919994462]
-offset_left = 608.0
-offset_top = 976.0
-offset_right = 864.0
-offset_bottom = 1136.0
-mouse_filter = 2
-texture = SubResource("SlabAcrossTexture")
 expand_mode = 1
 
 [node name="SouthEnd" type="Node2D" parent="Environment" unique_id=2025186918]

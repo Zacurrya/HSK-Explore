@@ -1,0 +1,112 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/art/props/shanghai/pearl_bench.glb" id="bench"]
+[ext_resource type="PackedScene" path="res://assets/art/props/shanghai/pearl_counter.glb" id="counter"]
+[ext_resource type="PackedScene" path="res://assets/art/props/shanghai/pearl_kiosk.glb" id="kiosk"]
+[ext_resource type="PackedScene" path="res://assets/art/props/shanghai/pearl_lift.glb" id="lift"]
+[ext_resource type="PackedScene" path="res://assets/art/props/shanghai/pearl_planter.glb" id="planter"]
+[ext_resource type="PackedScene" path="res://assets/art/props/shanghai/pearl_plinth.glb" id="plinth"]
+[ext_resource type="PackedScene" path="res://assets/art/props/shanghai/pearl_post.glb" id="post"]
+[ext_resource type="PackedScene" path="res://assets/art/props/shanghai/oriental_pearl.glb" id="tower"]
+
+[sub_resource type="Environment" id="Interior"]
+ambient_light_source = 2
+ambient_light_color = Color(0.88, 0.91, 1, 1)
+ambient_light_energy = 0.53
+
+[sub_resource type="ViewportTexture" id="Frame"]
+resource_local_to_scene = true
+viewport_path = NodePath("Stage")
+
+[node name="Fittings" type="Sprite2D"]
+texture_filter = 1
+texture = SubResource("Frame")
+centered = false
+
+[node name="Stage" type="SubViewport" parent="."]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+gui_disable_input = true
+size = Vector2i(960, 576)
+render_target_update_mode = 1
+
+[node name="Camera" type="Camera3D" parent="Stage"]
+position = Vector3(480, 800, 1385.6406)
+rotation = Vector3(-0.5235988, 0, 0)
+projection = 1
+current = true
+size = 576
+far = 3000
+environment = SubResource("Interior")
+
+[node name="Skylight" type="DirectionalLight3D" parent="Stage"]
+rotation = Vector3(-0.94, -0.54, 0)
+light_color = Color(1, 0.92, 0.81, 1)
+light_energy = 1.17
+
+[node name="TicketOffice" parent="Stage" instance=ExtResource("counter")]
+position = Vector3(224.0, 0, -112)
+
+[node name="Lift0" parent="Stage" instance=ExtResource("lift")]
+position = Vector3(752.0, 0, -208)
+
+[node name="Lift1" parent="Stage" instance=ExtResource("lift")]
+position = Vector3(880.0, 0, -208)
+
+[node name="TicketKioskWest" parent="Stage" instance=ExtResource("kiosk")]
+position = Vector3(60.0, 0, -182)
+
+[node name="TicketKioskEast" parent="Stage" instance=ExtResource("kiosk")]
+position = Vector3(444.0, 0, -182)
+
+[node name="QueuePost0" parent="Stage" instance=ExtResource("post")]
+position = Vector3(121.0, 0, 34)
+
+[node name="QueuePost1" parent="Stage" instance=ExtResource("post")]
+position = Vector3(121.0, 0, 162)
+
+[node name="QueuePost2" parent="Stage" instance=ExtResource("post")]
+position = Vector3(333.0, 0, 34)
+
+[node name="QueuePost3" parent="Stage" instance=ExtResource("post")]
+position = Vector3(333.0, 0, 162)
+
+[node name="ExhibitionDisplay" parent="Stage" instance=ExtResource("plinth")]
+position = Vector3(544.0, 0, 200)
+
+[node name="Miniature" parent="Stage" instance=ExtResource("tower")]
+position = Vector3(544.0, 21, 200)
+scale = Vector3(0.216, 0.216, 0.216)
+
+[node name="CorePlant0" parent="Stage" instance=ExtResource("planter")]
+position = Vector3(464.0, 0, 276)
+scale = Vector3(0.91, 0.91, 0.91)
+
+[node name="CorePlant1" parent="Stage" instance=ExtResource("planter")]
+position = Vector3(640.0, 0, 276)
+scale = Vector3(0.91, 0.91, 0.91)
+
+[node name="LobbyBench0" parent="Stage" instance=ExtResource("bench")]
+position = Vector3(740.0, 0, 242)
+scale = Vector3(0.8, 0.8, 0.8)
+
+[node name="LobbyBench1" parent="Stage" instance=ExtResource("bench")]
+position = Vector3(868.0, 0, 242)
+scale = Vector3(0.8, 0.8, 0.8)
+
+[node name="LobbyPlanter0" parent="Stage" instance=ExtResource("planter")]
+position = Vector3(48.0, 0, 116)
+scale = Vector3(0.91, 0.91, 0.91)
+
+[node name="LobbyPlanter1" parent="Stage" instance=ExtResource("planter")]
+position = Vector3(924.0, 0, -96)
+scale = Vector3(0.91, 0.91, 0.91)
+
+[node name="LobbyPlanter2" parent="Stage" instance=ExtResource("planter")]
+position = Vector3(916.0, 0, 500)
+scale = Vector3(0.91, 0.91, 0.91)
+
+[node name="LobbyPlanter3" parent="Stage" instance=ExtResource("planter")]
+position = Vector3(32.0, 0, -108)
+scale = Vector3(0.91, 0.91, 0.91)

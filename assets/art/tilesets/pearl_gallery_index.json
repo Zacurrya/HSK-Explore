@@ -1,0 +1,46 @@
+{
+  "resource": "res://assets/tilesets/pearl_tower_floor.tres",
+  "rebuild": "python tools/build_pearl_atlas.py --write",
+  "cell_size": 32,
+  "margin": 0,
+  "spacing": 0,
+  "source_0": "Existing pearl_tower_floor.png; old coordinates and source UID retained.",
+  "source_1": {
+    "file": "pearl_gallery.png",
+    "columns": 8,
+    "rows": 9,
+    "tiles": {
+      "0..3,0": "Warm vein-cut ceramic floor",
+      "4..7,0": "Cool vein-cut ceramic floor",
+      "0..7,1": "Carpet fill, gilt lip, steel panel, wood skirting, top cornice, glass, warm panel, navy sill",
+      "0..7,2": "Translucent load-bearing glass over independent street underlay",
+      "0..7,3": "Vertical, horizontal, NE, ES, SW, WN, north and south end caps for brass inlay",
+      "0..2,4..6": "Nine-slice runner; inner repeat, four edges and four corner returns",
+      "3..7,4": "Lintel, pier, vent, glass balustrade and illuminated sill",
+      "0..7,7": "Ruby lattice fascia repeats",
+      "0..7,8": "Stone edges N, E, S, W; corners NE, ES, SW, WN"
+    }
+  },
+  "source_2": {
+    "file": "pearl_annulus.png",
+    "columns": 15,
+    "rows": 5,
+    "tiles": "24 occupied cells form the upper-left quarter of the observation ring. Reflect H/V/HV to fit the 30 x 10 footprint. No tiles in empty regions."
+  },
+  "fixtures": {
+    "file": "res://assets/art/props/shanghai/pearl_fixtures.png",
+    "regions_px": {
+      "ticket_office": [0, 0, 256, 192],
+      "lift": [256, 0, 96, 128],
+      "lobby_windows": [[352, 0, 128, 96], [268, 353, 128, 96], [0, 490, 128, 96]],
+      "tower_exhibit": [0, 192, 160, 120],
+      "bund_exhibit": [160, 192, 160, 120],
+      "down_view": [320, 192, 192, 96],
+      "bench": [0, 320, 96, 32],
+      "planter": [96, 320, 32, 32],
+      "stanchion": [128, 320, 18, 32],
+      "kiosk": [160, 320, 56, 80],
+      "window_jambs": [[224, 320, 16, 156], [240, 320, 16, 156]]
+    }
+  }
+}

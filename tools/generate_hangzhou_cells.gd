@@ -80,6 +80,9 @@ func _part(recipe: Dictionary, index: Dictionary) -> int:
 		return ERR_PARSE_ERROR
 	var crossing := _rect(recipe.get("crossing",[0,0,0,0]))
 	var style := String(recipe.style)
+	var live_model_fixtures: Array[Vector2i] = []
+	for coordinates in recipe.get("live_model_fixture_origins",[]):
+		live_model_fixtures.append(Vector2i(int(coordinates[0]),int(coordinates[1])))
 	var root := Node2D.new()
 	root.name = String(recipe.part).get_file().get_basename().to_pascal_case()
 	root.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
@@ -121,7 +124,9 @@ func _part(recipe: Dictionary, index: Dictionary) -> int:
 		if crossing.has_point(p):
 			_crossing(style,crossing,p,paths,features,index)
 		elif fixtures.has(p):
-			_structure(style,fixtures[p],p,features,index)
+			var origin: Vector2i = (fixtures[p] as Rect2i).position
+			if not live_model_fixtures.has(origin):
+				_structure(style,fixtures[p],p,features,index)
 		elif not floors.has(p):
 			_plants(style,kind,p,map_size,plantings,index)
 		elif style=="tea" and p.y in [8,9] and p.x in range(15,19):

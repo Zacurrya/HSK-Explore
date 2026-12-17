@@ -1,8 +1,9 @@
 extends SceneTree
-## Validate the 3D props through the same native location host used by Journey.
-## Run with --headless, or provide SNAP=/tmp/pingjiang- on a rendered display.
+## Exercise the same saved district and camera as a Journey visit.
 const Host := preload("res://scripts/journey/location_host.gd")
 const Navigation := preload("res://scripts/chapter_03_suzhou/district_navigation.gd")
+const DistrictView := preload("res://scripts/chapter_03_suzhou/pingjiang_camera.gd")
+const CENTRE := Vector2(320, 180)
 
 func _initialize() -> void:
 	call_deferred("_test")
@@ -13,65 +14,105 @@ func _test() -> void:
 	host.select("day_pingjiang")
 	await process_frame
 	var scene := host.current
-	var worlds := []
-	var views := scene.get_node("ModelViews").get_children()
-	assert(views.size() == 7)
-	for viewport: SubViewport in views:
-		assert(viewport.transparent_bg and viewport.gui_disable_input)
-		assert(viewport.find_world_3d() not in worlds)
-		worlds.append(viewport.find_world_3d())
-		var camera := viewport.get_camera_3d()
-		assert(camera.projection == Camera3D.PROJECTION_ORTHOGONAL)
-		var frame := Rect2(Vector2.ZERO,viewport.size).grow(0.01)
-		var meshes := viewport.find_children("*","MeshInstance3D",true,false)
-		assert(not meshes.is_empty())
-		for item: MeshInstance3D in meshes:
-			var material := item.get_active_material(0) as StandardMaterial3D
-			assert(material.vertex_color_use_as_albedo and material.shading_mode == BaseMaterial3D.SHADING_MODE_UNSHADED)
-			for v in item.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]:
-				assert(frame.has_point(camera.unproject_position(item.to_global(v))),str(viewport.name))
-
+	var view := scene.get_node("Environment/DistrictView") as DistrictView
+	var viewport := view.get_node("World") as SubViewport
+	assert(scene.find_children("*","SubViewport",true,false).size() == 1)
+	assert(scene.find_children("*","Camera3D",true,false).size() == 1)
+	for node: TextureRect in scene.find_children("*","TextureRect",true,false):
+		assert(not (node.texture is ViewportTexture))
+	assert(view.mouse_filter == Control.MOUSE_FILTER_IGNORE)
+	assert(viewport.size == Vector2i(640,360) and viewport.transparent_bg and viewport.gui_disable_input)
+	assert(viewport.render_target_update_mode in [SubViewport.UPDATE_ALWAYS,SubViewport.UPDATE_WHEN_VISIBLE])
+	assert(viewport.get_camera_3d() == view.camera and view.camera.projection == Camera3D.PROJECTION_PERSPECTIVE)
+	assert(view.district.get_child_count() == 17)
 	var nav := Navigation.new()
 	nav.enter("day_pingjiang",Vector2(768,224),{"follow":Vector2.ZERO},host)
 	var houses := 0
 	var bridges := 0
-	for prop in scene.get_node("Environment").get_children():
-		if not (prop is TextureRect and prop.texture is ViewportTexture):
-			continue
-		var view := scene.get_node(prop.texture.viewport_path) as SubViewport
-		assert(view in views and Vector2(view.size) == prop.size and prop.texture.get_size() == prop.size)
-		assert(prop.mouse_filter == Control.MOUSE_FILTER_IGNORE)
-		var centre: Vector2 = prop.position + prop.size/2
+	var centres := {}
+	for prop: Node3D in view.district.get_children():
+		assert(prop.scene_file_path.begins_with("res://assets/art/props/pingjiang_3d/"))
+		assert(prop.scene_file_path.ends_with(".glb"))
+		var centre := view.map_point(prop.global_position).round()
+		assert(not centres.has(centre))
+		centres[centre] = true
+		view.track_camera(centre - CENTRE)
+		assert(prop.visible and view.camera.unproject_position(prop.global_position).distance_to(CENTRE)<0.01)
+		var bounds := _project(prop,view.camera)
+		assert(Rect2(Vector2.ZERO,Vector2(viewport.size)).encloses(bounds))
+		var box := Rect2(bounds.position-CENTRE+centre,bounds.size)
+		print(prop.name, " map ", centre, " geometry ", box)
 		if prop.name.begins_with("Bridge"):
-			assert(centre.x in nav.layout.bridges)
+			assert(centre.x in nav.layout.bridges and centre.y==336)
+			assert(box.encloses(Rect2(centre.x-36,240,72,200)))
+			assert(box.size.x<=132 and box.size.y<=270)
 			_cross(nav,Vector2(centre.x,232),Vector2(centre.x,448))
 			bridges += 1
 		elif prop.name.begins_with("Crossing"):
-			assert(centre.y in nav.layout.crossings)
+			assert(centre.y in nav.layout.crossings and centre.x==736)
+			assert(box.encloses(Rect2(598,centre.y-35,276,70)))
+			assert(box.size.x<=294 and box.size.y<=172)
 			_cross(nav,Vector2(584,centre.y),Vector2(888,centre.y))
 			bridges += 1
 		else:
+			var y := centre.y-129
+			assert(int(centre.x) in [96,416,1056,1440] and y in nav.layout.blocks)
 			assert(not nav.walkable(centre))
+			assert(Rect2(centre.x-106,y-10,212,181).encloses(box))
+			assert(box.size.x>=166 and box.size.y>=137)
+			var plaque := prop.get_node(prop.get_meta("plaque")) as Label
+			assert(plaque.visible and plaque.get_rect().has_point(view.position+view.camera.unproject_position(prop.to_global(view.PLAQUE))))
 			houses += 1
 	assert(bridges == 5 and houses == 12)
-	var house := scene.get_node("Environment/House") as TextureRect
-	var home := house.position
-	house.position.y += 2
+	# Camera motion exposes opposite faces, unlike a cached projection.
+	var arch := view.district.get_node("Crossing") as Node3D
+	var house := view.district.get_node("House") as Node3D
+	var home := house.transform
+	var a := _parallax(view,arch,Vector2(540,768))
+	var b := _parallax(view,arch,Vector2(916,768))
+	assert(a>5 and b< -5)
+	print("Approach/depart front-back disparity (px) ",a," / ",b)
+	var max_visible := 0
+	for x in range(0,897,32):
+		for y in range(0,953,32):
+			view.track_camera(Vector2(x,y))
+			var visible := 0
+			for prop: Node3D in view.district.get_children():
+				if prop.visible:
+					visible += 1
+			max_visible = maxi(max_visible,visible)
+	assert(max_visible<17)
+	print("Peak coarse visibility ", max_visible, " / 17 before renderer frustum culling")
+	house.position.x += 1.0
+	view.track_camera(Vector2(96,500))
 	await process_frame
-	assert(house.position == home+Vector2(0,2))
-	if OS.has_environment("SNAP"):
-		await RenderingServer.frame_post_draw
-		for viewport: SubViewport in views:
-			var image := viewport.get_texture().get_image()
-			assert(image.get_used_rect().has_area())
-			image.save_png(OS.get_environment("SNAP")+viewport.name+".png")
+	assert(is_equal_approx(house.position.x, home.origin.x+1))
 	host.select("day_suzhou_market")
 	host.select("day_pingjiang")
 	await process_frame
-	assert(host.current.get_node("Environment/House").position == home)
-	assert(host.current.get_node("Environment/Bridge_2").texture.get_size() == Vector2(128,256))
-	print("Pingjiang passed: 5 crossings, 12 houses, 7 shared projections and room re-entry")
+	var returned := host.current.get_node("Environment/DistrictView") as DistrictView
+	assert(returned.district.get_node("House").transform == home)
+	assert(returned.camera.is_current() and returned.district.get_child_count()==17)
+	print("Pingjiang passed: one live district, five bidirectional crossings and tap routes, twelve houses, culling and re-entry")
 	quit()
+
+func _project(prop: Node3D, camera: Camera3D) -> Rect2:
+	var box := Rect2(CENTRE,Vector2.ZERO)
+	var pieces := prop.find_children("*","MeshInstance3D",true,false)
+	assert(pieces.size()>=4)
+	for item: MeshInstance3D in pieces:
+		var paint := item.get_active_material(0) as StandardMaterial3D
+		assert(paint.albedo_texture != null and paint.albedo_texture.get_size() == Vector2(32,32))
+		assert(paint.shading_mode == BaseMaterial3D.SHADING_MODE_UNSHADED)
+		for v: Vector3 in item.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]:
+			box = box.expand(camera.unproject_position(item.to_global(v)))
+	return box
+
+func _parallax(view: DistrictView, prop: Node3D, at: Vector2) -> float:
+	view.track_camera(at-CENTRE)
+	var front := view.camera.unproject_position(prop.to_global(Vector3(0,0,3)))
+	var back := view.camera.unproject_position(prop.to_global(Vector3(0,0,-3)))
+	return front.x-back.x
 
 func _cross(nav, start: Vector2, end: Vector2) -> void:
 	assert(nav.walkable(start) and nav.walkable(end))
@@ -79,3 +120,5 @@ func _cross(nav, start: Vector2, end: Vector2) -> void:
 	assert(nav.move(end,start-end) == start)
 	var next: Vector2 = nav.route(start,end,[])
 	assert(next != Vector2.ZERO and nav.path[-1] == end)
+	next = nav.route(end,start,[])
+	assert(next != Vector2.ZERO and nav.path[-1] == start)

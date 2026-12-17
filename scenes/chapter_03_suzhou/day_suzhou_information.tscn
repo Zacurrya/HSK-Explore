@@ -5,17 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dpb7h463psnjq" path="res://assets/art/props/high_speed_rail.png" id="New3"]
 [ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="New4"]
 
-[sub_resource type="AtlasTexture" id="Extra2"]
-atlas = ExtResource("New2")
-region = Rect2(0, 0, 256, 192)
-
-[sub_resource type="AtlasTexture" id="Extra3"]
-atlas = ExtResource("New2")
-region = Rect2(0, 0, 256, 192)
-
-[sub_resource type="AtlasTexture" id="Extra4"]
-atlas = ExtResource("New2")
-region = Rect2(0, 0, 128, 192)
+[ext_resource type="PackedScene" path="res://scenes/chapter_03_suzhou/parts/suzhou_station_service_hall.tscn" id="ServiceHallArchitecture"]
 
 [sub_resource type="AtlasTexture" id="Extra5"]
 atlas = ExtResource("New2")
@@ -48,28 +38,7 @@ position = Vector2(16, 16)
 tile_map_data = PackedByteArray("AAAAAAUAAAAKAAAAAAAAAAcAAAAKAAAAAAAAAAkAAAAKAAAAAAACAAUAAAAKAAAAAAACAAcAAAAKAAAAAAACAAkAAAAKAAAAAAAEAAUAAAAKAAAAAAAEAAcAAAAKAAAAAAAEAAkAAAAKAAAAAAAGAAUAAAAKAAAAAAAGAAcAAAAKAAAAAAAGAAkAAAAKAAAAAAAIAAUAAAAKAAAAAAAIAAcAAAAKAAAAAAAIAAkAAAAKAAAAAAAKAAUAAAAKAAAAAAAKAAcAAAAKAAAAAAAKAAkAAAAKAAAAAAAMAAUAAAAKAAAAAAAMAAcAAAAKAAAAAAAMAAkAAAAKAAAAAAAOAAUAAAAKAAAAAAAOAAcAAAAKAAAAAAAOAAkAAAAKAAAAAAAQAAUAAAAKAAAAAAAQAAcAAAAKAAAAAAAQAAkAAAAKAAAAAAASAAUAAAAKAAAAAAASAAcAAAAKAAAAAAASAAkAAAAKAAAAAAA=")
 tile_set = ExtResource("New1")
 
-[node name="WallWest" type="TextureRect" parent="Environment" unique_id=438508728]
-offset_right = 256.0
-offset_bottom = 192.0
-mouse_filter = 2
-texture = SubResource("Extra2")
-expand_mode = 1
-
-[node name="WallCentre" type="TextureRect" parent="Environment" unique_id=2072677909]
-offset_left = 256.0
-offset_right = 512.0
-offset_bottom = 192.0
-mouse_filter = 2
-texture = SubResource("Extra3")
-expand_mode = 1
-
-[node name="WallEast" type="TextureRect" parent="Environment" unique_id=58883025]
-offset_left = 512.0
-offset_right = 640.0
-offset_bottom = 192.0
-mouse_filter = 2
-texture = SubResource("Extra4")
-expand_mode = 1
+[node name="ServiceHallArchitecture" parent="Environment" instance=ExtResource("ServiceHallArchitecture")]
 
 [node name="InformationCounter" type="TextureRect" parent="Environment" unique_id=355560881]
 offset_left = 224.0

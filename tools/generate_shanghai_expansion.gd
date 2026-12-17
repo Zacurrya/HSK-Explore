@@ -62,6 +62,10 @@ func _generate(recipe: Dictionary) -> void:
 				view.size = Vector2(item.w,item.h)
 				view.mouse_filter = Control.MOUSE_FILTER_IGNORE
 				attach(environment,view,item.name,root)
+			"packed_scene":
+				var assembly := (load(item.path) as PackedScene).instantiate() as Node2D
+				assembly.position = at
+				attach(environment,assembly,item.name,root)
 			"tilemap":
 				var layer := TileMapLayer.new()
 				layer.position = at

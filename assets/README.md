@@ -125,10 +125,11 @@ Use a `blank` beat with the answer, sentence with full-width blanks, pinyin with
 
 ## Suzhou tile libraries
 
-Use the three Godot TileSet resources in `assets/tilesets` with nearest filtering on a 32 px grid. Keep the PNGs in `assets/art/props` at their original paths. Multi-cell pieces retain their full size. The game draws the same atlas regions through the journey renderer. Collisions are handled by the level scripts.
+Use the Godot TileSet resources in `assets/tilesets` with nearest filtering on a 32 px grid. Keep the PNGs in `assets/art/props` at their original paths. Multi-cell pieces retain their full size. The game draws the same atlas regions through the journey renderer. Collisions are handled by the level scripts.
 
 | Library | Pieces |
 | --- | --- |
+| pingjiang_stone | The playable district’s two paving variants, four horizontal quay pieces and two vertical embankments. Run `python3 tools/draw_pingjiang_stone.py` to rebuild the PNG in `art/tilesets` and matching resource. |
 | pingjiang | Stone paving, quay, stone crossing, willow, four shop and gate variants, fruit stall, planter, planks, lantern reflection and four river frames |
 | suzhou_routes | Station locker bank, road, windows, canal embankment and east–west bridge |
 | shuangta_noodles | Wooden floor, table with seats, counter, lattice wall, pantry, cooking range, utensils, rug, lantern, plant and four steam frames |
@@ -137,7 +138,7 @@ Use river frames 0–3 at 5 fps and steam frames 0–3 at 6 fps. Shop names are 
 
 Run `python3 tools/draw_suzhou_tiles.py` with Pillow installed to rebuild the original atlases and resources. Add `--pieces /tmp/suzhou-pieces` to export the 35 PNG pieces separately.
 
-The original pixel-art establishing shot in `art/cinematics/suzhou/pingjiang_entrance.png` is shown on arrival by taxi. The old town uses native atlas tiles for play.
+The original pixel-art establishing shot in `art/cinematics/suzhou/pingjiang_entrance.png` is shown on arrival by taxi. The old town combines native atlas tiles with the [live 3D district](../docs/SUZHOU.md#pingjiang-25d-scenery).
 
 ## Modular workwear
 

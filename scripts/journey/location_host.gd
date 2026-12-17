@@ -177,6 +177,9 @@ func sync_camera(art) -> void:
 	if has_chunk("native_hotel_state"):
 		_sync_hotel(art)
 	if has_chunk("native_pingjiang_full"):
+		var district_view := current.get_node_or_null("Environment/DistrictView")
+		if district_view != null:
+			district_view.track_camera(-position)
 		var motion := current.get_node_or_null("Environment/CanalMotion") as Node2D
 		if motion != null and not motion.has_meta("connected"):
 			motion.draw.connect(_draw_canal.bind(motion,art))

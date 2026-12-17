@@ -15,9 +15,9 @@ import bpy
 # the player. Per-face colours bake in the shade under eaves and each step.
 PPM = 24
 INK, BEAM, REDWOOD, HONEY = '241f2e', '452b32', '823e32', 'c17a4e'
-IRON, SLATE, GLAZE = '222b40', '3c4861', '798697'
-BONE, PLASTER, GOLD = 'ebd9b4', 'f6edd6', 'ebb656'
-GRANITE = ('a89990', 'bead98', 'd1bda2', 'b6ac9e', 'd3c5ad')
+IRON, SLATE, GLAZE = '272c34', '4f5559', '7d8380'
+BONE, PLASTER, GOLD = 'd4d1c2', 'f4f2e8', 'dfae63'
+GRANITE = ('91928b', 'b4b4aa', 'c6c5ba', 'a1a39b', 'cbc9bc')
 
 
 def linear(value):
@@ -25,18 +25,36 @@ def linear(value):
     return c / 12.92 if c <= .04045 else ((c + .055) / 1.055) ** 2.4
 
 
-def palette():
+def display(c):
+    return min(1, 12.92*c if c <= .0031308 else 1.055*c**(1/2.4)-.055)
+
+
+def palette(name, parts):
+    # glTF colours are linear. The compatibility renderer used on phones
+    # was displaying unlit vertex values much too dark. Sample one sRGB
+    # texel per face instead, including in Blender and other glTF viewers.
+    colors = dict.fromkeys(c for part in parts for c in part.colors)
+    width = 32
+    assert len(colors) <= width**2
+    pixels = [0, 0, 0, 1] * width**2
+    for i, c in enumerate(colors):
+        colors[c] = ((i % width + .5)/width, (i // width + .5)/width)
+        pixels[i*4:i*4+3] = [display(channel) for channel in c[:3]]
+    paint = bpy.data.images.new(name+'_paint', width, width)
+    paint.pixels[:] = pixels
+    paint.pack()
     # An unlit glTF material; no lamps or project-wide lighting changes.
     mat = bpy.data.materials.new('Pingjiang • painted faces')
     mat.use_nodes = True
     nodes = mat.node_tree.nodes
     nodes.clear()
     output = nodes.new('ShaderNodeOutputMaterial')
-    tint = nodes.new('ShaderNodeVertexColor')
-    tint.layer_name = 'Paint'
+    tint = nodes.new('ShaderNodeTexImage')
+    tint.image = paint
+    tint.interpolation = 'Closest'
     mat.node_tree.links.new(tint.outputs['Color'], output.inputs['Surface'])
     mat.use_backface_culling = True
-    return mat
+    return mat, colors
 
 
 class Part:
@@ -90,13 +108,13 @@ class Part:
         self.face(list(range(start,start+sides)), color, .4)
         self.face(list(reversed(range(len(self.points)-sides,len(self.points)))), color, 1.1)
 
-    def finish(self, material):
+    def finish(self, material, palette_uv):
         mesh = bpy.data.meshes.new(self.name)
         mesh.from_pydata([(x/PPM,-z/PPM,y/PPM) for x,y,z in self.points], [], self.faces)
-        colors = mesh.color_attributes.new(name='Paint', type='FLOAT_COLOR', domain='CORNER')
+        paint = mesh.uv_layers.new(name='Paint')
         for p,c in zip(mesh.polygons, self.colors):
             for i in p.loop_indices:
-                colors.data[i].color = c
+                paint.data[i].uv = palette_uv[c]
         mesh.materials.append(material)
         mesh.update()
         obj = bpy.data.objects.new(self.name, mesh)
@@ -129,14 +147,14 @@ def roof(kind):
         p.solid(section(row+32), section(row), color)
     for row in (-64,-32,0,32):
         for x in range(-96,96,8):
-            tile(x,x+8,row, IRON if (x//8)%3 else '2b354a')
-            tile(x,x+2,row, SLATE if x%24 else '53627b', 2.1)
+            tile(x,x+8,row, IRON if (x//8)%3 else '363c42')
+            tile(x,x+2,row, SLATE if x%24 else '61686b', 2.1)
     for side in (-1,1):
         # Overlapping courses, with a row of circular drip tiles.
         for depth in (16,32,48,63):
             z = depth*side
             y = 134-depth*.49
-            p.block(-65,65,y-.2,y+1.25,z-1,z+1, ('34445d', '50647a', '4a5165')[kind])
+            p.block(-65,65,y-.2,y+1.25,z-1,z+1, ('53595a', '636a6b', '535758')[kind])
         for x in range(-95,96,8):
             y = 103 + max(0,abs(x)-60)**2*.00884
             z = 64*side
@@ -154,8 +172,8 @@ def roof(kind):
 def house(kind):
     shell = Part('02 Limewash and stepped gables')
     shell.block(-87,87,0,104,-47,47,PLASTER)
-    shell.block(-88,88,0,14,-48,48,'706776')
-    shell.block(-89,89,13,16,-49,49,'ac9987')
+    shell.block(-88,88,0,14,-48,48,'646663')
+    shell.block(-89,89,13,16,-49,49,'adab9e')
     for s in (-1,1):
         x = s*85
         for i in range(3):
@@ -265,7 +283,7 @@ def bridge(arch):
     steps = Part('02 Stone treads')
     rails = Part('03 Parapets and coping')
     posts = Part('04 Finials')
-    rise = 16 if arch else 4
+    rise = 22 if arch else 5
 
     def deck(x):
         return rise * min(1, (128-abs(x))/96)
@@ -274,7 +292,7 @@ def bridge(arch):
     # wedge-shaped stones on both elevations. Low bridge: slab on two piers.
     if arch:
         def arch_y(x):
-            return 6 - 29*(x/80)**2
+            return 10 - 33*(x/80)**2
         for i in range(20):
             a = -80+i*8
             b = a+8
@@ -296,13 +314,27 @@ def bridge(arch):
             body.block(x-6,x+6,-23,-7,-82,82,SLATE)
             body.block(x-9,x+9,-13,-7,-85,85,GLAZE)
 
+    # Damp lower courses on the returns and sparse growth below the coping.
+    # Break up the exposed dark end faces when approaching along the bridge.
+    for s in (-1,1):
+        for j in range(6):
+            z = -85 + 28*j
+            body.block(*sorted((128*s,128.5*s)), -10,-3,z,z+27, GRANITE[(j+2)%4])
+            if arch:
+                body.block(*sorted((128*s,128.5*s)), -22,-11,z,z+27, '626a63')
+        for x in (-119,-99,94,114):
+            for k in range(3):
+                y = -19 + ((k*3+x)%7)
+                body.block(x+k*3,x+k*3+4,y,y+3,*sorted((87*s,87.5*s)),
+                           ('526251','76815f','627055')[k])
+
     for i in range(16):
         x = -128+i*16
         h = max(deck(x),deck(x+16))
-        steps.block(x,x+16,h-6,h-1,-86,86,'746873')
+        steps.block(x,x+16,h-6,h-1,-86,86,'676961')
         cuts = [-85,-51,-17,17,51,85] if i%2 else [-85,-64,-30,4,38,72,85]
         for k,(z,end) in enumerate(zip(cuts,cuts[1:])):
-            tint = ('b3a798','bcad99','cabaa6','bfb09b','ccbfab')[(i+3*k)%5]
+            tint = ('a4a69d','afb1a8','bab9af','b3b1a7','b9b8ae')[(i+3*k)%5]
             steps.block(x+.45,x+15.55,h-1,h,z+.5,end-.5,tint)
             if (k+i)%3 == 1:
                 steps.block(x+4,x+6.5,h,h+.2,z+5,z+8,GRANITE[0])
@@ -339,15 +371,15 @@ def main(output):
     if any((output/(k+'.glb')).exists() for k in recipes):
         raise FileExistsError('Choose a fresh output directory to preserve previous edits.')
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    material = palette()
     for name, parts in recipes.items():
         bpy.ops.object.select_all(action='SELECT')
         bpy.ops.object.delete(use_global=False)
+        material, palette_uv = palette(name, parts)
         for part in parts:
-            part.finish(material)
+            part.finish(material, palette_uv)
         bpy.ops.export_scene.gltf(filepath=str(output/(name+'.glb')), use_selection=True,
-            export_animations=False, export_normals=False, export_vertex_color='ACTIVE',
-            export_texcoords=False, export_image_format='NONE')
+            export_animations=False, export_normals=False, export_vertex_color='NONE',
+            export_texcoords=True, export_image_format='AUTO')
 
 
 if __name__ == '__main__':
