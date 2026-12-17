@@ -178,7 +178,7 @@
     ],
     "next": "road_huangshan",
     "beats": [
-      ["say", "TEA MASTER", "Your moped’s charged. The road west leads to the Huangshan foothills. What words will you take with you?"]
+      ["say", "TEA MASTER", "Heading west? Look at the bent pine on your cup. Wen painted it from memory. See if you can find it on Huangshan."]
     ],
     "chapter": 4,
     "marker": "Objectives/TravelCheckpoint",
@@ -199,7 +199,7 @@
   "huangshan_lodge": {
     "area": "huangshan_lodge",
     "room": "Huangshan foothills lodge",
-    "objective": "Find the way to Huangshan trailhead",
+    "objective": "Leave the moped and walk to the trailhead",
     "target": [
       760,
       270
@@ -213,7 +213,7 @@
   "huangshan_trailhead": {
     "area": "huangshan_trailhead",
     "room": "Huangshan trailhead",
-    "objective": "Find the way to Mountain shelter",
+    "objective": "Follow the climb to the shelter",
     "target": [
       760,
       270
@@ -227,7 +227,7 @@
   "huangshan_shelter": {
     "area": "huangshan_shelter",
     "room": "Mountain shelter",
-    "objective": "Find the way to Trail clinic",
+    "objective": "Pass the shelter for the trail clinic",
     "target": [
       760,
       270
@@ -243,7 +243,7 @@
   "huangshan_clinic": {
     "area": "huangshan_clinic",
     "room": "Trail clinic",
-    "objective": "Find the way to Huangshan viewpoint",
+    "objective": "Climb from the clinic to the viewpoint",
     "target": [
       760,
       270
@@ -257,13 +257,15 @@
   "huangshan_summit": {
     "area": "huangshan_summit",
     "room": "Huangshan viewpoint",
-    "objective": "Check the route and recall what you know",
+    "objective": "Ask the keeper about the bent pine",
     "target": [
       760,
       270
     ],
     "next": "road_jingdezhen",
-    "beats": [],
+    "beats": [
+      ["thought", "The keeper smiles at my sketch. “Send it to Wen in Jingdezhen.” I’ll walk back to the lodge and ride it over myself."]
+    ],
     "chapter": 5,
     "marker": "Objectives/TravelCheckpoint",
     "arrival": "SpawnPoints/Arrival",
@@ -283,7 +285,7 @@
   "ceramics_district": {
     "area": "ceramics_district",
     "room": "Jingdezhen ceramics district",
-    "objective": "Find the way to Porcelain workshop",
+    "objective": "Look for Wen’s workshop",
     "target": [
       760,
       270
@@ -297,7 +299,7 @@
   "porcelain_workshop": {
     "area": "porcelain_workshop",
     "room": "Porcelain workshop",
-    "objective": "Find the way to Porcelain showroom",
+    "objective": "Look for painted cups in the showroom",
     "target": [
       760,
       270
@@ -311,7 +313,7 @@
   "porcelain_showroom": {
     "area": "porcelain_showroom",
     "room": "Porcelain showroom",
-    "objective": "Find the way to Lunch shop",
+    "objective": "Cut through the lunch shop to the kilns",
     "target": [
       760,
       270
@@ -325,7 +327,7 @@
   "jingdezhen_lunch_shop": {
     "area": "jingdezhen_lunch_shop",
     "room": "Lunch shop",
-    "objective": "Find the way to Kiln courtyard",
+    "objective": "Find Wen in the kiln courtyard",
     "target": [
       760,
       270
@@ -339,13 +341,15 @@
   "kiln_courtyard": {
     "area": "kiln_courtyard",
     "room": "Kiln courtyard",
-    "objective": "Check the route and recall what you know",
+    "objective": "Show Wen your sketch of the pine",
     "target": [
       760,
       270
     ],
     "next": "road_wuhan",
-    "beats": [],
+    "beats": [
+      ["say", "WEN", "Your sketch can go by this photo. That’s my teacher at Yellow Crane Tower in Wuhan. The one in green? Lin Tao."]
+    ],
     "chapter": 6,
     "marker": "Objectives/TravelCheckpoint",
     "arrival": "SpawnPoints/Arrival",
