@@ -24,21 +24,41 @@ static func written(game, beat: Array, next: Callable) -> void:
 		var respond := func():
 			game.words_since_recall.clear()
 			game.book.grade(beat[1],pick==beat[1],game.current.source,false)
-			game._show_vocab_card(beat[1],"Continue",next)
+			if pick==beat[1]:
+				game._clear()
+				next.call()
+				game.vocabulary_review._success(beat[1])
+			else:
+				game._show_vocab_card(beat[1],"Continue",next,"REMINDER")
 		game._word_button(pick,Rect2(190+140*i,269,118,49),respond,i==0)
 
 static func dialogue(game, beat: Array, next: Callable) -> void:
 	game._clear()
 	var sentence: Dictionary = game.book.understood(beat[2])
+	present_dialogue(game,beat[1],beat[2],sentence,beat[3] if beat.size()>=5 else "",beat[4] if beat.size()>=5 else "",next)
+
+static func present_dialogue(game,speaker:String,tokens:Array,sentence:Dictionary,literal:String,gloss:String,next:Callable,authored:Dictionary={},complete_clip:AudioStream=null) -> Button:
 	game._panel(Rect2(105,171,430,166))
-	game._label(beat[1],Rect2(119,177,402,18),12,game.MINT)
-	if "?" in sentence.reading:
-		game._annotated_dialogue(sentence.line,beat[2],Rect2(125,201,380,76),21,12)
+	game._label(speaker,Rect2(119,177,402,18),12,game.MINT)
+	if not authored.is_empty():
+		var row:=HBoxContainer.new()
+		row.alignment=BoxContainer.ALIGNMENT_CENTER
+		row.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		row.add_theme_constant_override("separation",3)
+		for word in tokens:
+			row.add_child(preload("res://scripts/ui/pinyin_line.gd").new(word,authored[word][0],21,12))
+		game.ui.add_child(row)
+		row.position=Vector2(125,198)
+		row.size=Vector2(350,48)
+	elif "?" in sentence.reading:
+		game._annotated_dialogue(sentence.line,tokens,Rect2(125,201,380,76),21,12)
 	else:
 		game._ruby(sentence.line,Rect2(125,198,380,48),21,12,sentence.reading)
-	var rect := Rect2(481,206,30,26)
-	speech(game,sentence.line,rect)
-	if "?" not in sentence.reading and beat.size()>=5:
-		game._label(beat[3],Rect2(115,248,410,18),11,game.MINT)
-		game._label(beat[4],Rect2(115,269,410,26),13)
-	game._button("Continue",Rect2(427,302,92,25),next,true)
+	if complete_clip!=null:
+		game._listen(sentence.line,Rect2(481,206,30,26),true,complete_clip)
+	else:
+		speech(game,sentence.line,Rect2(481,206,30,26))
+	if not authored.is_empty() or "?" not in sentence.reading:
+		if not literal.is_empty():game._label(literal,Rect2(115,248,410,18),11,game.MINT)
+		if not gloss.is_empty():game._label(gloss,Rect2(115,269,410,26),13)
+	return game._button("Continue",Rect2(427,302,92,25),next,true)

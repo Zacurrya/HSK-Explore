@@ -8,6 +8,9 @@ var interactions:=0
 var attempts_by_word:Dictionary={}
 var shots:=OS.get_environment("HSK_RESIDENT_SHOTS")
 var _failures:Array=[]
+var model_shot:=false
+var first_builder:=true
+var first_recall:=true
 var used_frames:=0
 var room_count:=0
 
@@ -21,7 +24,7 @@ func check(ok:bool,why:String)->bool:
 
 func press(panel,caption:String)->bool:
 	for b in panel.body.find_children("*","Button",true,false):
-		if b.text==caption:
+		if b.text==caption and b.is_visible_in_tree() and not b.disabled and not String(b.name).begins_with("Slot"):
 			b.pressed.emit()
 			return true
 	return false
@@ -38,34 +41,59 @@ func solve(panel) -> bool:
 		used_frames+=1
 		match panel.page:
 			"opening","study","model":
-				if panel.page=="study" and interactions==0 and i==1:await photo("02-new-word")
+				if panel.page=="study" and interactions==0 and i==1:
+					check(panel.body.texture_filter==CanvasItem.TEXTURE_FILTER_NEAREST,"Preserve core pixel edges at fractional screen scale")
+					var cards:Array=panel.body.find_children("*","VBoxContainer",true,false)
+					check(cards.any(func(c):return c.get_script()==preload("res://scripts/ui/vocab_flashcard.gd") and c.has_picture),"Must use the actual illustrated vocabulary card")
+					check(not panel.book.records.has(panel.item.targets[0]),"Opening a resident introduction prematurely changed its ledger")
+					await photo("02-new-word")
+				if panel.page=="model" and interactions==0 and first_recall:
+					await photo("04-rule" if model_shot else "04-model")
+					model_shot=true
 				if not check(press(panel,"Continue"),"No continue: "+panel.page):return false
 			"recall":
 				var word:String=panel.quiz_word
+				if first_recall:
+					await photo("05-recall")
+					first_recall=false
 				var delay:bool=panel.cursor>=panel.focal.size()
 				check(panel.book.records.has(word),"Tested unseen "+word)
 				if not wrong_checked:
 					var before:int=panel.book.attempts
 					var prior_hits:int=panel.book.records[word].hits
 					panel._check_word("✘",delay)
+					await photo("06-correction")
 					if not check(press(panel,"Try again"),"No supported retry"):return false
 					panel._check_word(word,delay)
+					check(is_instance_valid(panel.feedback),"Missing canonical green success receipt")
+					await photo("07-correct")
 					check(panel.book.attempts==before+1,"Correction counted twice")
 					check(panel.book.records[word].hits==prior_hits,"Learnt just by correction")
 					wrong_checked=true
 				else:
 					panel._check_word(word,delay)
 				attempts_by_word[word]=true
-			"feedback","sentence_feedback":
+			"feedback","sentence_feedback","handoff":
 				if not check(press(panel,"Continue"),"No success acknowledgement"):return false
 			"build":
+				if first_builder:
+					check(panel.body.has_node("Slot0") and panel.body.has_node("TileInput"),"Resident builder must use the original slot and typing controls")
+					await photo("08-builder")
+					if OS.get_environment("ROAD_WIDE")=="1":
+						panel.exercises.touch_keyboard=true
+						panel.exercises._sentence_order()
+						var input=panel.body.get_node("TileInput")
+						input._open_keyboard()
+						check(input.get_node("KeyboardBed/TouchKeyboard").is_visible_in_tree(),"Missing shared mobile keyboard")
+						await photo("09-touch-keyboard")
+						input._hide_keyboard("")
+					first_builder=false
 				if not negative_sentence and not panel.frame.answer.is_empty():
-					panel.built=["✘"]
-					panel._check_sentence()
+					panel._check_sentence(["✘"])
 					check(press(panel,"Try again"),"No sentence retry")
 					negative_sentence=true
-				for token in panel.frame.answer:panel._choose(token)
-				panel._check_sentence()
+				for token in panel.frame.answer:check(press(panel,token),"Missing tile "+token)
+				check(press(panel,"Check"),"Missing submit")
 			_:
 				push_error("Unexpected lesson state "+panel.page);return false
 		if panel.closed:
@@ -127,7 +155,15 @@ func _run() -> void:
 					await photo("00-arrival")
 				g.art.feet=target
 				g.art.queue_redraw()
-				if interactions==0:await photo("01-orange-resident")
+				if interactions==0:
+					await photo("01-orange-resident")
+					if OS.get_environment("ROAD_CANONICAL_REFERENCE")=="1":
+						g.words_since_recall.clear()
+						g._show_vocab_card(entry.targets[0],"Continue",func():pass)
+						await photo("00-reference-same-word")
+						unload_current_scene()
+						await process_frame;await process_frame
+						quit();return
 				g._interact()
 				for child in g.get_children():
 					if child is Lesson and not child.is_queued_for_deletion():panel=child;break
@@ -136,7 +172,12 @@ func _run() -> void:
 			if not check(panel!=null,"No lesson at "+entry.id):quit(1);return
 			if not await solve(panel):quit(1);return
 			if interactions==0 and OS.get_environment("ROAD_CAPTURE_ONLY")=="1":
-				await photo("03-after-encounter");quit();return
+				await photo("03-after-encounter")
+				check(g.book.file.get_value(Residents.RECORDS,entry.id,false),"Actor completion not persisted")
+				print("Completed actual resident encounter ",entry.id,"; ",used_frames," card steps; first-attempt word and sentence retries verified.")
+				unload_current_scene()
+				await create_timer(.7).timeout
+				quit(0 if _failures.is_empty() else 1);return
 			interactions+=1
 			entry=Residents.next_for_room(g.book,name)
 			await process_frame
@@ -157,5 +198,5 @@ func _run() -> void:
 	print("RESIDENTS ",interactions," actual card sequences; ",stats,"; ",chapter_totals)
 	if not _failures.is_empty():print("FAILURES: ",_failures)
 	if g.music.playing:g.music.stop()
-	g.queue_free();await process_frame;await process_frame
+	g.queue_free();await create_timer(.7).timeout
 	quit(0 if _failures.is_empty() else 1)

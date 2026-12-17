@@ -63,7 +63,7 @@ func _test() -> void:
 	assert(player != null and not player.playing and player.stream==FullLine.clip("行李在哪儿？"))
 	replay.pressed.emit()
 	assert(player.playing)
-	game.session_cards._sentence_feedback(true,"这是我的行李。","zhè shì wǒ de xíng li",func(): pass)
+	game.session_cards._sentence_feedback(false,"这是我的行李。","zhè shì wǒ de xíng li",func(): pass)
 	assert(game.ui.has_node("Pronunciation"))
 	game.queue_free()
 	await create_timer(1.2).timeout

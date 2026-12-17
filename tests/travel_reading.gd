@@ -32,6 +32,7 @@ func _run()->void:
 	for i in 2:
 		journal._study_glyph()
 		assert(journal.sampled in journal.word)
+		assert(journal.body.get_child(0).scene_file_path == "res://scenes/ui/hanzi_card.tscn")
 		var result:=false
 		for b in journal.body.find_children("*","Button",true,false):
 			if b.text=="Add to notes":

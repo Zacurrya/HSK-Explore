@@ -11,7 +11,7 @@ var arriving := true
 var layered: Array[Node2D] = []
 
 # Base preview sets up the selected traveller and memory-only book first.
-func start_rail() -> void:
+func start_rail(_first_room := "cq_liziba_viewpoint") -> void:
 	scopes = {DISTRICT:visit.district}
 	for record in visit.encounters:
 		lines[record.dialogue_id] = record
@@ -138,10 +138,13 @@ func _pick_label() -> void:
 
 func _show_label(sentence: String) -> void:
 	var line := _line("sketch")
-	_clear()
-	_frame(line.speaker,sentence)
-	cards._word(line.word)
-	chat_primary = _button("Continue",Rect2(255,293,130,32),_carry,true)
+	_note(line.speaker,sentence,func():
+		_clear()
+		var entry:Array=book.words[line.word]
+		# Optional sketch label, not a scored introduction. The presentation
+		# itself does not mutate either the preview book or story save.
+		chat_primary=cards.present_vocab(line.word,entry[0],entry[1],"Continue",_carry)
+	)
 
 func _carry() -> void:
 	book.complete_encounter(_line("sketch").dialogue_id)

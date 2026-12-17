@@ -203,7 +203,7 @@ static func _touch_key(row: HBoxContainer, caption: String, minimum: Vector2, ac
 	key.pressed.connect(action)
 
 func _add_pronunciation(word: String, word_row: HBoxContainer) -> void:
-	var clip := preload("res://scripts/ui/pronunciation_library.gd").clip(word)
+	var clip := preload("res://scripts/ui/character_speech.gd").clip(word)
 	if clip == null:
 		pronunciation.free()
 		return

@@ -76,25 +76,29 @@ func review(game, id: String, place: String, next: Callable) -> void:
 		next.call()
 		return
 	var card := _card(game,"Recognise the Hanzi",item.prompt)
-	var choices: HBoxContainer = card.get_node("Choices")
-	choices.show()
 	var samples: Array = item.examples.duplicate()
 	samples.shuffle()
 	var prompt: int = game.book.begin_prompt()
-	for i in samples.size():
-		var sample: Dictionary = samples[i]
-		var button: Button = choices.get_child(i)
-		button.show()
-		button.text = sample.char
-		button.add_theme_font_override("font",Ruby.HANZI)
-		button.add_theme_font_size_override("font_size",30)
-		button.pressed.connect(_answer.bind(game,id,place,sample.char==item.answer,prompt,next),CONNECT_ONE_SHOT)
-		if i==0:
-			button.grab_focus()
+	present_recognition(card,samples.map(func(sample):return sample.char),
+		func(chosen):_answer(game,id,place,chosen==item.answer,prompt,next))
 	# No pinyin, icon, English labels or sample captions on recognition choices.
 	# Practice can be left without modifying progress.
 	if place=="practice":
 		_back(card,"Back",next)
+
+## Bare characters only. Both the core lessons and the travel notebook use
+## these very same controls while their scoring ledgers remain independent.
+func present_recognition(card:Control,options:Array,choose:Callable) -> void:
+	var choices:HBoxContainer=card.get_node("Choices")
+	choices.show()
+	for i in options.size():
+		var button:Button=choices.get_child(i)
+		button.show()
+		button.text=options[i]
+		button.add_theme_font_override("font",Ruby.HANZI)
+		button.add_theme_font_size_override("font_size",30)
+		button.pressed.connect(choose.bind(options[i]),CONNECT_ONE_SHOT)
+		if i==0:button.grab_focus()
 
 func _answer(game,id: String,place: String,correct: bool,prompt: int,next: Callable) -> void:
 	game.book.grade_hanzi(id,correct,place,prompt)

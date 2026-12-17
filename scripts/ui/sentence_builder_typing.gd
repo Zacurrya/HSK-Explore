@@ -13,10 +13,12 @@ const SentenceInput := preload("res://scripts/ui/sentence_input.gd")
 var book
 var bank: Array[Button]
 var pinyin: bool
+var can_check := false
 var neutral: StyleBox
 var highlight := PixelUI.frame(Color("#225254"),Color("#9ce6d8"),4,2)
 
-func open(records, available: Array[Button], allow_pinyin: bool, touch: bool, resume: bool) -> void:
+func open(records, available: Array[Button], allow_pinyin: bool, touch: bool, resume: bool, complete := false) -> void:
+	can_check = complete
 	book = records
 	bank = available
 	pinyin = allow_pinyin
@@ -110,7 +112,7 @@ func _input(event: InputEvent) -> void:
 			undo.emit()
 		return
 	if event.keycode in [KEY_ENTER,KEY_KP_ENTER]:
-		if bank.is_empty() and not event.echo and not get_viewport().gui_get_focus_owner() is Button:
+		if can_check and field.text.is_empty() and not event.echo and not get_viewport().gui_get_focus_owner() is Button:
 			get_viewport().set_input_as_handled()
 			check.emit()
 		elif field.has_focus():

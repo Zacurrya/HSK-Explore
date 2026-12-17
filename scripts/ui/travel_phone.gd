@@ -37,10 +37,16 @@ func open(host) -> void:
 	phone.get_node("Home/BikeLabel").text = bike_title
 	phone.get_node("Home/Delivery").text = "Delivery ready" if meal else ""
 	var local := phone.get_node("Home/Local") as Button
+	var memory:String=""
+	if game.chapter.active and int(game.chapter.data.get("chapter",0)) in [4,5,6,7]:
+		memory=String(game.chapter.resident.get("lead",""))
+		if memory.is_empty():memory=preload("res://scripts/journey/road_handoffs.gd").departure(game.chapter.stage)
 	if game.art.room=="day_suzhou_station":
 		_connect("Home/Local","Luggage locker · A12",game.chapter.arrival.locker.bind(game))
 	elif game.art.room=="day_pingjiang":
 		_connect("Home/Local","Old town map",game.chapter.arrival.map.bind(game))
+	elif not memory.is_empty():
+		_connect("Home/Local","Where was I?",_detail.bind("Travel notes",memory,"",Callable()))
 	else:
 		local.hide()
 	_connect("Home/Practice","Practice vocabulary",game._phone_practice)

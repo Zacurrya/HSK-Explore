@@ -11,6 +11,10 @@ var keyboard_open := false
 var resting_position := Vector2.ZERO
 var drag_source := -1
 var order_missed := false
+## Optional exercise-owner callback for distinct assessment ledgers. Layout,
+## chip selection, drag, IME and touch keyboard still use the same builder.
+var submit_selection := Callable()
+var allowed_counts:Array=[]
 
 func _init(host) -> void:
 	game = host
@@ -20,7 +24,7 @@ func _tile_width(word: String) -> float:
 		return 39
 	if game.tile_widths.has(word):
 		return game.tile_widths[word]
-	var glyph = Ruby.new(word,"",game.TILE_HANZI,game.TILE_PINYIN)
+	var glyph = Ruby.new(word,game.book.words.get(word,[""])[0],game.TILE_HANZI,game.TILE_PINYIN)
 	var width = maxf(36,ceilf(glyph.get_combined_minimum_size().x)+10)
 	glyph.free()
 	game.tile_widths[word] = width
@@ -65,7 +69,7 @@ func _sentence_order() -> void:
 		slot_x -= (width+6)/2
 	var available: Array[Button] = []
 	var used: Array = game.exercise_selection.duplicate()
-	for i in game.exercise_choices.size():
+	for i in game.exercise_selection.size():
 		var tile: String = game.exercise_selection[i]
 		var slot: Button
 		var rect = Rect2(slot_x+3,220,slot_widths[i],game.TILE_HEIGHT)
@@ -78,6 +82,7 @@ func _sentence_order() -> void:
 			slot = game._word_button(tile,rect,_place_tile.bind("",i))
 		slot.name = "Slot"+str(i)
 		slot.set_drag_forwarding(_drag_word.bind(slot,tile,i),_accept_word,_drop_word.bind(i))
+	for i in game.exercise_choices.size():
 		var word: String = game.exercise_choices[i]
 		if word not in used:
 			var bank = game._word_button(word,Rect2(bank_x+3,261,bank_widths[i],game.TILE_HEIGHT),_append_tile.bind(word))
@@ -95,7 +100,7 @@ func _sentence_order() -> void:
 	var reset = game._button("Reset",Rect2(350,302,62,27),_reset_tiles)
 	reset.add_theme_stylebox_override("disabled",reset.get_theme_stylebox("normal"))
 	reset.disabled = game.exercise_selection.count("")==game.exercise_selection.size()
-	var complete = not game.exercise_selection.has("")
+	var complete := _can_submit()
 	var submit = game._button("Check",Rect2(420,302,64,27),_submit_sentence,complete)
 	submit.add_theme_stylebox_override("disabled",submit.get_theme_stylebox("normal"))
 	submit.disabled = not complete
@@ -108,7 +113,7 @@ func _sentence_order() -> void:
 	input.keyboard_toggled.connect(_position_order_card)
 	input.field.text_changed.connect(func(value: String):
 		reset.disabled = value.is_empty() and game.exercise_selection.count("")==game.exercise_selection.size())
-	input.open(game.book,available,game.exercise.get("allow_pinyin",true),touch_keyboard,keyboard_open)
+	input.open(game.book,available,game.exercise.get("allow_pinyin",true),touch_keyboard,keyboard_open,complete)
 
 func _position_order_card(raised: bool) -> void:
 	keyboard_open = raised
@@ -154,16 +159,24 @@ func _place_tile(word: String, index: int, old := -1) -> void:
 	_sentence_order()
 
 func _append_tile(tile: String) -> void:
-	_place_tile(tile,game.exercise_selection.find(""))
+	var index:int=game.exercise_selection.find("")
+	if index>=0:_place_tile(tile,index)
 
 func _reset_tiles() -> void:
 	game.exercise_selection.fill("")
 	_sentence_order()
 
+func _can_submit() -> bool:
+	if allowed_counts.is_empty():return not game.exercise_selection.has("")
+	return (game.exercise_selection.size()-game.exercise_selection.count("")) in allowed_counts
+
 func _submit_sentence() -> void:
-	if not game.ui.has_node("Slot0") or game.exercise_selection.has(""):
+	if not game.ui.has_node("Slot0") or not _can_submit():
 		return
-	_finish_order(game.exercise_selection)
+	if submit_selection.is_valid():
+		submit_selection.call(game.exercise_selection.filter(func(w):return not w.is_empty()))
+	else:
+		_finish_order(game.exercise_selection)
 
 func _finish_order(selection: Array) -> void:
 	if game.checkpoint.building:
@@ -194,11 +207,14 @@ func _remember_order_miss() -> void:
 func _reveal_order_correction() -> void:
 	game.book.record_sentence_practice(game.exercise.tiles)
 	_remember_order_miss()
+	var solution = game.book.understood(game.exercise.tiles)
+	present_correction(solution.line,solution.reading,"Continue",game.callback)
+
+func present_correction(sentence:String,reading:String,caption:String,next:Callable) -> void:
 	game._clear()
 	game._frame("REMINDER","The correct order is:")
-	var solution = game.book.understood(game.exercise.tiles)
-	game._ruby(solution.line,Rect2(137,236,366,45),22,12,solution.reading)
-	game._button("Continue",Rect2(222,287,196,40),game.callback,true)
+	game._ruby(sentence,Rect2(137,236,366,45),22,12,reading)
+	game._button(caption,Rect2(222,287,196,40),next,true)
 
 func _translation_match(message := "Choose a Chinese word, then its meaning.") -> void:
 	game._clear()

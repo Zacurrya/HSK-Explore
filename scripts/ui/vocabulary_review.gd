@@ -106,13 +106,16 @@ func _recall(word: String, prompt: String, done: Callable, question: Array = [])
 			prompt = lesson.single_prompt
 	game.recall_question = question
 	game.recall_prompt = prompt
+	present_prompt(prompt,question,_typed,_choices)
+
+func present_prompt(prompt:String,question:Array,submit:Callable,hint:Callable) -> void:
 	var top = 188 if not question.is_empty() else 229
 	game._panel(Rect2(103,top,434,337-top))
 	game._label("FILL ONLY THE BLANK" if not question.is_empty() else "TYPE ONE MANDARIN WORD OR EXPRESSION",Rect2(112,top+5,416,18),11,MINT)
 	game._label(prompt,Rect2(112,top+23,416,36),13)
 	if not question.is_empty():
 		game._ruby(question[0],Rect2(116,245,408,40),19,12,question[1])
-	_answer_field(_typed,_choices)
+	_answer_field(submit,hint)
 
 func _answer_field(submit: Callable, hint_action: Callable) -> void:
 	var field = LineEdit.new()
@@ -155,11 +158,6 @@ func _typed(value: String) -> void:
 
 func _choices() -> void:
 	game._clear()
-	if not game.recall_question.is_empty():
-		game._frame("FILL IN THE BLANK",game.recall_prompt.trim_prefix("Fill in the blank · "))
-		game._ruby(game.recall_question[0],Rect2(65,225,510,39),17,11,game.recall_question[1])
-	else:
-		game._frame("CHOOSE THE WORD",game.book.words[game.answer][1])
 	game.options = hint_pool.filter(func(w): return w!=game.answer and game.book.records.has(w) and game.book.words.has(w))
 	if game.options.is_empty(): game.options = game.book.records.keys().filter(func(w): return game.book.words.has(w))
 	game.options.erase(game.answer)
@@ -167,9 +165,18 @@ func _choices() -> void:
 	game.options = game.options.slice(0,2)
 	game.options.append(game.answer)
 	game.options.shuffle()
-	for i in range(game.options.size()):
-		var w: String = game.options[i]
-		game._word_button(w,Rect2(65+172*i,272,164,44),_grade.bind(w,true),i==0,w+"   "+game.book.words[w][0])
+	present_choices(game.book.words[game.answer][1],game.recall_question,game.options,func(w):_grade(w,true),game.recall_prompt)
+
+func present_choices(meaning:String,question:Array,options:Array,choose:Callable,prompt:="") -> void:
+	if not question.is_empty():
+		game._frame("FILL IN THE BLANK",prompt.trim_prefix("Fill in the blank · "))
+		game._ruby(question[0],Rect2(65,225,510,39),17,11,question[1])
+	else:
+		game._frame("CHOOSE THE WORD",meaning)
+	for i in options.size():
+		var w:String=options[i]
+		var py:String=game.book.words[w][0]
+		game._word_button(w,Rect2(65+172*i,272,164,44),choose.bind(w),i==0,w+"   "+py,py)
 
 func _grade(chosen: String, hinted := false) -> void:
 	game.words_since_recall.clear()
@@ -180,9 +187,14 @@ func _grade(chosen: String, hinted := false) -> void:
 		game.book.grade(game.answer,correct,place,not game.review_active and not game.book_only,game.learning_prompt_id)
 	if correct and not hinted and game.book.records.has(game.answer) and game.book.records[game.answer].erase("missed_sentence"):
 		game.book.save()
+	if correct:
+		var remembered = game.answer
+		game.callback.call()
+		_success(remembered)
+		return
 	if game.book.route.particles.has(game.answer) and not game.recall_question.is_empty():
 		var lesson: Dictionary = game.book.route.particles[game.answer]
-		game._frame("THAT’S IT" if correct else "REMINDER",lesson.rule)
+		game._frame("REMINDER",lesson.rule)
 		var completed: String = String(game.recall_question[0])
 		var blank := completed.find("＿")
 		if blank >= 0:
@@ -195,21 +207,19 @@ func _grade(chosen: String, hinted := false) -> void:
 			game._label(lesson.translation,Rect2(65,275,510,20),13,MINT)
 		game._button("Continue",Rect2(400,296,166,33),game.callback,true)
 		return
-	if correct:
-		var remembered = game.answer
-		game.callback.call()
-		_success(remembered)
-		return
+	present_reminder(game.answer,"Continue",game.callback)
+
+func present_reminder(word:String,caption:String,next:Callable) -> void:
 	game._panel(Rect2(116,151,408,186))
 	game._label("REMINDER",Rect2(126,157,388,20),12,MINT)
-	game._label("Listen and try saying it once." if preload("res://scripts/ui/pronunciation_library.gd").clip(game.answer)!=null else "Read the pinyin and try saying it once.",Rect2(126,180,388,26),14)
-	game._ruby(game.answer,Rect2(156,210,328,53),29,15,game.book.words[game.answer][0])
-	game._label(game.book.words[game.answer][1],Rect2(136,266,368,25),14,MINT)
-	game._listen(game.answer,Rect2(474,224,34,26),true)
-	game._button("Continue",Rect2(400,299,112,30),game.callback,true)
+	game._label("Listen and try saying it once." if preload("res://scripts/ui/character_speech.gd").clip(word)!=null else "Read the pinyin and try saying it once.",Rect2(126,180,388,26),14)
+	game._ruby(word,Rect2(156,210,328,53),29,15,game.book.words[word][0])
+	game._label(game.book.words[word][1],Rect2(136,266,368,25),14,MINT)
+	game._listen(word,Rect2(474,224,34,26),true)
+	game._button(caption,Rect2(400,299,112,30),next,true)
 
 func _success(word: String) -> void:
-	_success_bubble(Ruby.new(word,"",16,10,INK,INK),game.book.words[word][1])
+	_success_bubble(Ruby.new(word,game.book.words[word][0],16,10,INK,INK),game.book.words[word][1])
 
 ## Sentence builders use the same brief, non-modal cue as a correct word recall.
 ## Advance to the intended card/objective first so the cue survives its UI reset.
@@ -260,6 +270,7 @@ func _success_bubble(answer: Control, translation: String, under_voice := false)
 	if is_instance_valid(game.feedback):
 		game.feedback.queue_free()
 	game.feedback = PanelContainer.new()
+	game.feedback.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	var style = PixelUI.frame(MINT,MINT,5)
 	for side in [SIDE_TOP,SIDE_BOTTOM,SIDE_LEFT,SIDE_RIGHT]:
 		style.set_content_margin(side,5 if side in [SIDE_TOP,SIDE_BOTTOM] else 10)
@@ -419,8 +430,11 @@ func vocab_card(word: String, mode: String, done: Callable) -> void:
 		game.book.grade(word,correct,place,not game.review_active and not game.book_only,prompt_id)
 		game.words_since_recall.clear()
 		if correct:
-			Sound.play("right")
-		game.session_cards._show_vocab_card(word,"Continue",done,"CORRECT" if correct else "REMINDER")
+			game._clear()
+			done.call()
+			_success(word)
+		else:
+			game.session_cards._show_vocab_card(word,"Continue",done,"REMINDER")
 	card.answer_field.text_submitted.connect(submit)
 	card.answer_field.text_changed.connect(func(value: String):
 		if matches.call(value):

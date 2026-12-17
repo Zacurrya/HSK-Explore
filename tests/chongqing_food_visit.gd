@@ -128,7 +128,8 @@ func _run() -> void:
 	_check(food.update_prompts(game)=="cook_listen_order","The cook can be reached from the real aisle")
 	food.interact(game,"cook_listen_order",done)
 	_press("Continue")
-	var utterance: AudioStreamPlayer = game.ui.get_node_or_null("ChongqingPhrase")
+	var matches:Array=game.ui.find_children("*","AudioStreamPlayer",true,false)
+	var utterance: AudioStreamPlayer = matches[0] if not matches.is_empty() else null
 	_check(is_instance_valid(utterance) and utterance.playing and utterance.stream.get_length()>1.0,
 		"The full spoken order is rendered and actually played in the lesson")
 	_press("Continue")

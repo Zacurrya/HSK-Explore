@@ -250,6 +250,16 @@ func _init(hanzi: String, authored: String = "", hanzi_size := 24, pinyin_size :
 	var units: Array = Array(authored.split(" ",false)) if not authored.is_empty() else SYLLABLES.get(hanzi,[])
 	if units.size() != hanzi.length():
 		units = SYLLABLES.get(hanzi,[])
+	# Some dictionaries join the syllables of a compound. Keep that complete
+	# authored reading above the whole word instead of guessing its boundaries.
+	if units.is_empty() and not authored.is_empty() and hanzi.length()>1:
+		var word:=VBoxContainer.new()
+		word.mouse_filter=Control.MOUSE_FILTER_IGNORE
+		word.add_theme_constant_override("separation",0)
+		word.add_child(_glyph(authored,pinyin_size,reading))
+		word.add_child(_glyph(hanzi,hanzi_size,ink,true))
+		add_child(word)
+		return
 	for index in hanzi.length():
 		# Erhua shares a syllable with the preceding character.
 		if index>0 and hanzi.substr(index-1,2)=="哪儿":

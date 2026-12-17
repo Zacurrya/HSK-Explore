@@ -191,8 +191,40 @@ func _run() -> void:
 	verify(game.checkpoint.score==1 and game.checkpoint.index==1 and not game.checkpoint.building and _button("Retry")!=null,
 		"Correct final scored round preserves score and the meaningful pass/retry result")
 	_positive("喝",green,"scored builder")
+	# Local lesson authors must not smuggle in another affirmative modal. These
+	# run the other authentic presentation paths, not lookalike fixture controls.
+	_drop_cues()
+	game.vocabulary_review.vocab_card("水","english",_count)
+	field=game.ui.find_children("*","LineEdit",true,false)[0]
+	field.text_submitted.emit("water")
+	_positive("水",green,"wordbook English retrieval")
+
+	_drop_cues()
+	game.book.learn("的")
+	game.vocabulary_review._recall("的","Complete the phrase.",_count,["我＿水","wǒ _ shuǐ"])
+	game.vocabulary_review._typed("的")
+	_positive("的",green,"particle cloze")
+	_drop_cues()
+	var lessons=preload("res://scripts/ui/lesson_cards.gd")
+	lessons.written(game,["written","水","鱼","Which character means water?"],_count)
+	_click("水")
+	_positive("水",green,"written word recognition")
+
+	_drop_cues()
+	var sample:Dictionary=game.book.route.mini_lessons.values()[0]
+	for w in sample.vocab+sample.get("requires",[]):game.book.learn(w)
+	game.lessons.game=game
+	game.lessons.lesson=sample
+	game.lessons.revisiting=true
+	game.lessons.done=_count
+	game.lessons._check(0)
+	var word:String=game.lessons.target
+	game.book.learn(word)
+	game.lessons._answer(0,word)
+	_positive(word,green,"grammar notebook exercise")
 	print("Sentence builder feedback: standard mint cue, correct-only sound, no duplicate card, saved route, retry and original narration; failures: ",failures)
 	game._clear()
 	unload_current_scene()
-	await process_frame
+	# Let Godot release the final transient audio playbacks before shutting down.
+	await create_timer(.7).timeout
 	quit(mini(failures,1))

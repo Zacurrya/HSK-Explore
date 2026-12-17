@@ -20,7 +20,7 @@ func room_ready() -> void:
 		if "rail" in game and is_instance_valid(game.rail):game.rail.force_touch=true
 func button(host, caption:String) -> bool:
 	for b:Button in host.find_children("*","Button",true,false):
-		if b.text==caption and b.is_visible_in_tree() and not b.disabled:
+		if b.text==caption and not String(b.name).begins_with("Slot") and b.is_visible_in_tree() and not b.disabled:
 			b.pressed.emit();return true
 	return false
 func resume_menu() -> void:
@@ -44,7 +44,7 @@ func answer() -> void:
 		guard+=1;assert(guard<44,"did not finish "+str(panel.item.id))
 		match panel.page:
 			"recall":
-				var choice: String=panel.terms[panel.quiz_word][0]+" · "+panel.quiz_word
+				var choice: String=panel.quiz_word+"   "+panel.book.words[panel.quiz_word][0]
 				if not button(panel,choice):
 					var fields=panel.find_children("*","LineEdit",true,false)
 					assert(not fields.is_empty());fields[0].text_submitted.emit(panel.quiz_word)

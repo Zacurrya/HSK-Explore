@@ -332,7 +332,7 @@ func interact() -> void:
 			Onward.go(get_tree(),book,9)
 			return
 		if item.name in ["Next","Trip"] and not residents.item.is_empty():
-			plaque(Onward.copy.blocked+residents.item.objective)
+			plaque(String(residents.item.get("lead",residents.item.objective)))
 			return
 	var backwards := item.name=="Previous"
 	if item.has_meta("destination"):

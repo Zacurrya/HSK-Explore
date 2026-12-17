@@ -1,5 +1,8 @@
-extends "res://scripts/ui/road_resident_lesson.gd"
+extends "res://scripts/ui/learning_card_host.gd"
 ## A separate, opt-in reading ledger. Never learn vocabulary or infer mastery from opening a note.
+var terms:Dictionary
+var hanzi
+var page:String
 var forms:Array
 var sampled:String
 var word:String
@@ -9,6 +12,7 @@ var pool:Dictionary={}
 
 func open_for(parent:Node,word_book,back:Callable) -> void:
 	book=word_book
+	hanzi=parent.hanzi
 	terms=JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/road_residents/words.json"))
 	forms=JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/road_residents/reading_forms.json"))
 	journal_done=back
@@ -25,29 +29,41 @@ func _ready() -> void:
 
 func _menu() -> void:
 	page="character_menu"
-	_layout("Travel notebook")
 	var n:=0
 	var tried:=0
 	for glyph in pool:
 		if book.file.get_value("road_glyph_shown",glyph,false):n+=1
 		if book.file.has_section_key("road_glyph_first",glyph):tried+=1
-	_text("%d of 246 shapes available in words you've met. %d studied · %d attempted."%[pool.size(),n,tried])
-	_text("Read a whole familiar word, then notice one character. This never changes your vocabulary score.",12)
-	_button("Study a shape",_study_glyph,true).disabled=pool.is_empty()
-	_button("Recognise",_test_glyph).disabled=n<2
-	_button("Back",_close_journal)
+	var note:="%d of 246 shapes available in words you’ve met. %d studied · %d attempted. Reading practice does not change your vocabulary score."%[pool.size(),n,tried]
+	var card:Control=hanzi._card(self,"Travel notebook",note)
+	var choices:HBoxContainer=card.get_node("Choices")
+	choices.show()
+	for i in 2:
+		var action:Button=choices.get_child(i)
+		action.text=["Study a shape","Recognise"][i]
+		action.disabled=pool.is_empty() if i==0 else n<2
+		action.show()
+		action.pressed.connect([_study_glyph,_test_glyph][i],CONNECT_ONE_SHOT)
+	hanzi._back(card,"Back",_close_journal)
+	(card.get_node("Alternate") if pool.is_empty() else choices.get_child(0)).grab_focus()
+
+func _sample(card:Control) -> void:
+	var icons=preload("res://scripts/ui/vocab_icons.gd")
+	icons._load()
+	hanzi._examples(card,{"examples":[{"char":word,"pinyin":terms[word][0],"caption":terms[word][1]}],
+		"icon":icons.catalog.vocab_icons.get(word,"question")})
+	# Use the available complete clip, never stitch a sound from character parts.
+	_listen(word,Rect2(463,203,34,26))
 
 func _study_glyph() -> void:
 	var candidates:Array=pool.keys().filter(func(g):return not book.file.get_value("road_glyph_shown",g,false))
 	if candidates.is_empty():candidates=pool.keys()
 	sampled=candidates.pick_random();word=pool[sampled].pick_random()
 	page="character_study"
-	_layout("In a word you know")
-	_reading([word]);_text(terms[word][1],13)
-	_text("Notice %s in %s."%[sampled,word],17)
-	_button("Add to notes",func():book.file.set_value("road_glyph_shown",sampled,true);book.save();_menu(),true)
-	_audio(word)
-	_button("Back without saving",_menu)
+	var card:Control=hanzi._card(self,"In a word you know","Notice %s in %s."%[sampled,word])
+	_sample(card)
+	hanzi._footer(card,"Add to notes",func():book.file.set_value("road_glyph_shown",sampled,true);book.save();_menu())
+	hanzi._back(card,"Back without saving",_menu)
 
 func _test_glyph() -> void:
 	var studied:Array=pool.keys().filter(func(g):return book.file.get_value("road_glyph_shown",g,false))
@@ -55,29 +71,27 @@ func _test_glyph() -> void:
 	var fresh:=studied.filter(func(g):return not book.file.get_value("road_glyph_hit",g,false))
 	sampled=(studied if fresh.is_empty() else fresh).pick_random()
 	word=pool[sampled].pick_random()
-	_layout("Read your notes")
 	var mask:String=word.replace(sampled,"□")
-	_text("Which character completes %s (%s, “%s”)?"%[mask,terms[word][0],terms[word][1]])
+	var card:Control=hanzi._card(self,"Read your notes","Which character completes %s (%s, “%s”)?"%[mask,terms[word][0],terms[word][1]])
 	var options:Array=[sampled];studied.shuffle()
 	for c in studied:
 		if c!=sampled:options.append(c)
 		if options.size()==3:break
 	options.shuffle()
 	page="character_test"
-	for i in options.size():_button(options[i],_check_glyph.bind(options[i]),i==0)
-	_button("Back",_menu)
+	hanzi.present_recognition(card,options,_check_glyph)
+	hanzi._back(card,"Back",_menu)
 
 func _check_glyph(chosen:String)->void:
 	if page!="character_test":return
 	page="character_feedback"
 	var ok:=chosen==sampled
 	if not book.file.has_section_key("road_glyph_first",sampled):book.file.set_value("road_glyph_first",sampled,ok)
-	if ok:book.file.set_value("road_glyph_hit",sampled,true);_sound("right")
+	if ok:book.file.set_value("road_glyph_hit",sampled,true);get_node("/root/Sound").play("right")
 	book.save()
-	_layout("That's right" if ok else "Take another look")
-	_reading([word])
-	_text("%s completes %s."%[sampled,word],14)
-	_button("Continue",_menu,true)
+	var card:Control=hanzi._card(self,"Correct!" if ok else "Take another look","%s completes %s."%[sampled,word])
+	_sample(card)
+	hanzi._footer(card,"Continue",_menu)
 
 func _close_journal() -> void:
 	queue_free()

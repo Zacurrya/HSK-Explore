@@ -76,11 +76,11 @@ func _answer(i: int, selected: String) -> void:
 	var correct := selected==target
 	game.words_since_recall.clear()
 	game.book.grade(target,correct,game.current.source,not revisiting)
+	var word:=target
+	target=""
 	game._clear()
-	game._panel(Rect2(152,192,336,145),false)
-	game._label("CORRECT" if correct else "REMEMBER",Rect2(163,200,314,20),12,game.MINT if correct else game.GOLD)
-	game._ruby(target,Rect2(196,222,248,44),21,12)
-	game._listen(target,Rect2(383,232,34,26),true)
-	game._label(game.book.words[target][1],Rect2(170,271,300,20),13)
-	game._button("Continue",Rect2(382,301,92,25),_check.bind(i+1),true)
-	target = ""
+	if correct:
+		_check(i+1)
+		game.vocabulary_review._success(word)
+	else:
+		game.vocabulary_review.present_reminder(word,"Continue",_check.bind(i+1))

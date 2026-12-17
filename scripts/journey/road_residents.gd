@@ -23,10 +23,10 @@ static func cleared(book,item:Dictionary) -> bool:
 	if book.file.get_value(RECORDS,item.id,false): return true
 	return item.get("recovery",false) and (not item.has("skill") or book.file.has_section_key("road_grammar_first_v1",item.skill)) and item.targets.all(func(w):return book.records.get(w,{}).get("hits",0)>0)
 
-static func next_for_room(book, room_id:String) -> Dictionary:
+static func next_for_room(book, room_id:String, except_id:String="") -> Dictionary:
 	load_data()
 	for item in _rooms.get(room_id,[]):
-		if not cleared(book,item):return item
+		if item.id!=except_id and not cleared(book,item):return item
 	# Rare recovery on importing a substantially incomplete older save. Ordinary
 	# visits recover deferred grammar throughout the trip, not in an end quiz.
 	if room_id=="cq_hongyadong_river" and lexicon.keys().all(func(w):return book.records.has(w)):

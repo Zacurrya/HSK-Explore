@@ -117,6 +117,7 @@ func run() -> void:
 		press("水")
 	else:
 		assert(button("茶")==null and button("水")==null)
+	press("Continue")
 	await snap("15_label")
 	press("Continue")
 	assert(game.goal_key()=="sample")

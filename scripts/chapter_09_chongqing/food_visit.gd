@@ -219,12 +219,11 @@ func _offer_guide(game, done: Callable) -> void:
 	game._button("Maybe later",Rect2(144,290,153,32),done)
 
 func _teach(game, key: String, next: Callable) -> void:
-	_lesson_card(game,key,"Listen, then check the meaning.")
-	var phrase: Array = PHRASES[key]
-	game._ruby(phrase[0],Rect2(128,202,385,52),20,12,phrase[1])
-	game._label(LITERAL[key],Rect2(90,248,460,20),11,HINT)
-	game._label(phrase[2],Rect2(90,266,460,22),13,MINT)
-	game.chat_primary = game._button("Continue",Rect2(392,289,122,32),next,true)
+	game._clear()
+	var line: Array = PHRASES[key]
+	game.chat_primary = preload("res://scripts/ui/lesson_cards.gd").present_dialogue(game,
+		"XIAO HE" if key in ["up","down"] else "AUNTIE ZHOU",[],
+		{"line":line[0],"reading":line[1]},LITERAL[key],line[2],next,{},Pronunciation.select_voice(CLIPS[key]))
 
 func _check_phrase(game, prompt: String, key: String, choices: Array, correct: int,
 		success: Callable, retry := false, captions := false) -> void:

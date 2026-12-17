@@ -532,7 +532,8 @@ func use(key: String) -> void:
 			return
 		var wait:=_awaiting(key)
 		if not wait.is_empty():
-			_note(wait.speaker,Onward.copy.blocked+wait.objective+(" ("+String(scopes[wait.room].title)+")" if wait.room!=art.room else ""),_hud)
+			var heading:String=String(scopes[wait.room].title) if wait.room!=art.room else "Nearby"
+			_note(heading,String(wait.get("lead",wait.objective)),_hud)
 			return
 	if bike.mounted:
 		if key=="park":bike.dismount(self)
@@ -659,7 +660,7 @@ func _river_result() -> void:
 	else:
 		var place := String(next.room).trim_prefix("cq_").capitalize()
 		_clear()
-		_frame(next.speaker,Onward.copy.cq_back+place+": "+next.objective+".")
+		_frame("Travel notes · "+place,String(next.get("lead",next.objective)))
 		chat_primary=_button(Onward.copy.stay,Rect2(125,286,153,32),_hud,true)
 		if int(next.chapter)<9:
 			_button("Revisit "+place,Rect2(288,286,235,32),_visit_earlier.bind(next))
@@ -732,6 +733,8 @@ func _clear() -> void:
 	stick.hide()
 
 # Adapter for the shared session cards and the independent authored food package.
+const MINT := Cards.MINT
+func _listen(word:String,rect:Rect2,autoplay:=false,clip:AudioStream=null) -> void: cards._listen(word,rect,autoplay,clip)
 func _note(title: String,text: String,done: Callable) -> void: cards._note(title,text,done)
 func _frame(title: String,text: String) -> void: cards._frame(title,text)
 func _panel(rect: Rect2) -> void: cards._panel(rect)

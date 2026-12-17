@@ -26,7 +26,7 @@ static func walk_and_talk(game) -> bool:
 		for step in 80:
 			if panel.closed:break
 			match panel.page:
-				"opening","study","model","feedback","sentence_feedback":
+				"opening","study","model","feedback","sentence_feedback","handoff":
 					var pressed:=false
 					for button in panel.body.find_children("*","Button",true,false):
 						if button.text=="Continue":
@@ -36,8 +36,8 @@ static func walk_and_talk(game) -> bool:
 					if not pressed:return false
 				"recall":panel._check_word(panel.quiz_word,panel.cursor>=panel.focal.size())
 				"build":
-					for token in panel.frame.answer:panel._choose(token)
-					panel._check_sentence()
+					for token in panel.frame.answer:panel.exercises._append_tile(token)
+					panel.exercises._submit_sentence()
 				_:return false
 		if not panel.closed:return false
 	game.art.feet=arrival

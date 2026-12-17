@@ -5,7 +5,7 @@
 			"room": "hangzhou_guesthouse_lane",
 			"actor": "NPCs/guesthouse_guest",
 			"speaker": "Guesthouse Guest",
-			"objective": "Talk to Guesthouse Guest",
+			"objective": "Find where the guest is staying",
 			"targets": [
 				"哪里",
 				"谁",
@@ -25,20 +25,21 @@
 				"去",
 				"哪里"
 			],
-			"skill": "question-position"
+			"skill": "question-position",
+			"lead": "Another traveller is looking from a scrap of paper to the houses across the lane."
 		},
 		{
 			"id": "resident.hangzhou_guesthouse_lane.ambient_01.2",
 			"room": "hangzhou_guesthouse_lane",
 			"actor": "NPCs/ambient_01",
 			"speaker": "Laneside neighbour",
-			"objective": "Talk to Laneside neighbour",
+			"objective": "Greet the host's neighbour",
 			"targets": [
 				"你",
 				"您",
 				"你好"
 			],
-			"opening": "I greet the host more formally than my friend. Try both greetings before the house fills up.",
+			"opening": "I call my friend by his first name. Not the lady who runs the guesthouse, though! How would you greet her?",
 			"model": [
 				"您",
 				"好"
@@ -50,14 +51,15 @@
 				"您",
 				"好"
 			],
-			"recovery": true
+			"recovery": true,
+			"lead": "A neighbour leans out to greet someone at the guesthouse."
 		},
 		{
 			"id": "resident.longjing_tea_village.shopkeeper.2",
 			"room": "hangzhou_guesthouse_lane",
 			"actor": "NPCs/ambient_02",
 			"speaker": "Laneside shopkeeper",
-			"objective": "Talk to Laneside shopkeeper",
+			"objective": "Ask which shop sells tea",
 			"targets": [
 				"店",
 				"商店",
@@ -77,7 +79,8 @@
 				"在",
 				"那边"
 			],
-			"literal": "shop · at · over there"
+			"literal": "shop · at · over there",
+			"lead": "The laneside shopkeeper lifts the lid off a tin. It smells like tea."
 		}
 	],
 	"hangzhou_guesthouse": [
@@ -86,7 +89,7 @@
 			"room": "hangzhou_guesthouse",
 			"actor": "NPCs/host_grandma",
 			"speaker": "Grandma Sun",
-			"objective": "Talk to Grandma Sun",
+			"objective": "Ask Grandma Sun about a room",
 			"targets": [
 				"住",
 				"房间",
@@ -106,14 +109,15 @@
 				"两",
 				"天"
 			],
-			"skill": "duration"
+			"skill": "duration",
+			"lead": "Grandma Sun has a room to let, but she needs to know how long you'll stay."
 		},
 		{
 			"id": "resident.hangzhou_guesthouse.host_grandpa.3",
 			"room": "hangzhou_guesthouse",
 			"actor": "NPCs/host_grandpa",
 			"speaker": "Grandpa Lu",
-			"objective": "Talk to Grandpa Lu",
+			"objective": "Catch Grandpa Lu before breakfast",
 			"targets": [
 				"起床",
 				"早",
@@ -133,14 +137,15 @@
 				"早上",
 				"起床"
 			],
-			"skill": "time-before-action"
+			"skill": "time-before-action",
+			"lead": "Grandpa Lu is already up. He's set out an extra cup."
 		},
 		{
 			"id": "resident.hangzhou_guesthouse.host_grandma.4",
 			"room": "hangzhou_guesthouse",
 			"actor": "NPCs/host_grandma",
 			"speaker": "Grandma Sun",
-			"objective": "Talk to Grandma Sun",
+			"objective": "Look through the family photos",
 			"targets": [
 				"家",
 				"家人",
@@ -161,7 +166,8 @@
 				"我",
 				"爸爸"
 			],
-			"literal": "he · is · I · possessive · father"
+			"literal": "he · is · I · possessive · father",
+			"lead": "Grandma Sun turns a family photograph round so you can see the faces."
 		}
 	],
 	"west_lake_walk": [
@@ -170,7 +176,7 @@
 			"room": "west_lake_walk",
 			"actor": "NPCs/dog_walker",
 			"speaker": "Dog Walker",
-			"objective": "Talk to Dog Walker",
+			"objective": "Meet the dog by the water",
 			"targets": [
 				"狗",
 				"猫",
@@ -194,14 +200,15 @@
 				"的",
 				"猫"
 			],
-			"skill": "attributive-de"
+			"skill": "attributive-de",
+			"lead": "A walker calls after a dog. Something in the shade has caught its eye."
 		},
 		{
 			"id": "resident.west_lake_walk.lake_photographer.2",
 			"room": "west_lake_walk",
 			"actor": "NPCs/lake_photographer",
 			"speaker": "Lake Photographer",
-			"objective": "Talk to Lake Photographer",
+			"objective": "Find the cats in the photo",
 			"targets": [
 				"它们",
 				"漂亮",
@@ -221,14 +228,15 @@
 				"很",
 				"好看"
 			],
-			"skill": "plural-men"
+			"skill": "plural-men",
+			"lead": "The lake photographer has two small faces in the frame. Neither is looking at the camera."
 		},
 		{
 			"id": "resident.west_lake_walk.boat_visitor.3",
 			"room": "west_lake_walk",
 			"actor": "NPCs/boat_visitor",
 			"speaker": "Boat Visitor",
-			"objective": "Talk to Boat Visitor",
+			"objective": "Ask about the boat ride",
 			"targets": [
 				"好玩儿",
 				"觉得",
@@ -250,14 +258,15 @@
 				"很",
 				"好看"
 			],
-			"literal": "I · think · very · fun"
+			"literal": "I · think · very · fun",
+			"lead": "A passenger still has a boat ticket in hand. The ride seems to have made their day."
 		},
 		{
 			"id": "resident.west_lake_walk.boat_visitor.4",
 			"room": "west_lake_walk",
 			"actor": "NPCs/boat_visitor",
 			"speaker": "Boat passenger",
-			"objective": "Talk to Boat passenger",
+			"objective": "Spot the boat past the reeds",
 			"targets": [
 				"看",
 				"看见",
@@ -277,7 +286,8 @@
 				"看见",
 				"了"
 			],
-			"recovery": true
+			"recovery": true,
+			"lead": "Someone peers through the reeds. Every time the boat comes into sight, it slips away again."
 		}
 	],
 	"longjing_tea_village": [
@@ -286,7 +296,7 @@
 			"room": "longjing_tea_village",
 			"actor": "NPCs/tea_picker",
 			"speaker": "Luo Yin",
-			"objective": "Talk to Luo Yin",
+			"objective": "Find out who shares the tea",
 			"targets": [
 				"爱",
 				"也",
@@ -308,14 +318,15 @@
 				"喝",
 				"茶"
 			],
-			"skill": "scope-dou"
+			"skill": "scope-dou",
+			"lead": "Luo Yin sets out cups for the whole family."
 		},
 		{
 			"id": "resident.longjing_tea_village.tea_vendor.3",
 			"room": "longjing_tea_village",
 			"actor": "NPCs/tea_vendor",
 			"speaker": "Fang Lin",
-			"objective": "Talk to Fang Lin",
+			"objective": "Compare the tea prices",
 			"targets": [
 				"卖",
 				"贵",
@@ -342,14 +353,15 @@
 					"那个",
 					"便宜"
 				]
-			]
+			],
+			"lead": "Fang Lin puts two teas side by side. Their prices aren't the same."
 		},
 		{
 			"id": "resident.longjing_tea_village.tea_picker.5",
 			"room": "longjing_tea_village",
 			"actor": "NPCs/tea_picker",
 			"speaker": "Tea picker",
-			"objective": "Talk to Tea picker",
+			"objective": "Find the picker's cup",
 			"targets": [
 				"茶",
 				"喝",
@@ -371,14 +383,15 @@
 				"喝",
 				"茶"
 			],
-			"recovery": true
+			"recovery": true,
+			"lead": "The tea picker has left a space beside the basket just big enough for a cup."
 		},
 		{
 			"id": "resident.longjing_tea_village.shopkeeper.6",
 			"room": "longjing_tea_village",
 			"actor": "NPCs/shopkeeper",
 			"speaker": "Village shopkeeper",
-			"objective": "Talk to Village shopkeeper",
+			"objective": "Price the last packet",
 			"targets": [
 				"买",
 				"钱",
@@ -396,7 +409,8 @@
 				"多少",
 				"钱"
 			],
-			"recovery": true
+			"recovery": true,
+			"lead": "The shopkeeper turns over the last packet. Its price is hard to make out."
 		}
 	],
 	"longjing_tea_shop": [
@@ -405,7 +419,7 @@
 			"room": "longjing_tea_shop",
 			"actor": "NPCs/tea_server",
 			"speaker": "Cai Yu",
-			"objective": "Talk to Cai Yu",
+			"objective": "Help set the tasting table",
 			"targets": [
 				"杯子",
 				"牛奶",
@@ -430,14 +444,15 @@
 				"个",
 				"包子"
 			],
-			"literal": "I · would like · eat · one · classifier · bun"
+			"literal": "I · would like · eat · one · classifier · bun",
+			"lead": "Cai Yu is laying a table and is a few things short."
 		},
 		{
 			"id": "resident.longjing_tea_shop.breakfast_vendor.2",
 			"room": "longjing_tea_shop",
 			"actor": "NPCs/breakfast_vendor",
 			"speaker": "Gao Peng",
-			"objective": "Talk to Gao Peng",
+			"objective": "Choose something to eat",
 			"targets": [
 				"鸡蛋",
 				"苹果",
@@ -461,14 +476,15 @@
 				"个",
 				"鸡蛋"
 			],
-			"literal": "I · would like · eat · apple"
+			"literal": "I · would like · eat · apple",
+			"lead": "Gao Peng hasn't put all the food away. There are eggs and apples, too."
 		},
 		{
 			"id": "resident.longjing_tea_shop.tea_vendor.3",
 			"room": "longjing_tea_shop",
 			"actor": "NPCs/tea_vendor",
 			"speaker": "Fang Lin",
-			"objective": "Talk to Fang Lin",
+			"objective": "Choose a drink with Fang Lin",
 			"targets": [
 				"呢",
 				"吧",
@@ -487,20 +503,21 @@
 				"你",
 				"呢"
 			],
-			"skill": "topic-ne"
+			"skill": "topic-ne",
+			"lead": "Fang Lin keeps hold of the teapot, waiting to hear what you'll have."
 		},
 		{
 			"id": "resident.longjing_tea_shop.tea_guests.4",
 			"room": "longjing_tea_shop",
 			"actor": "NPCs/tea_guests",
 			"speaker": "Tasting-table guest",
-			"objective": "Talk to Tasting-table guest",
+			"objective": "Pass a cup around the table",
 			"targets": [
 				"请",
 				"谢谢",
 				"不客气"
 			],
-			"opening": "I pass the cup; you thank me and I reply. The three expressions belong to different people in this exchange.",
+			"opening": "Here, a cup for you. My hands are full; could you pass the next one along?",
 			"model": [
 				"请",
 				"喝",
@@ -514,7 +531,8 @@
 				"喝",
 				"茶"
 			],
-			"recovery": true
+			"recovery": true,
+			"lead": "At the tasting table, someone holds out both hands for a cup."
 		}
 	],
 	"huangshan_lodge": [
@@ -523,7 +541,7 @@
 			"room": "huangshan_lodge",
 			"actor": "NPCs/equipment_clerk",
 			"speaker": "Chen Fei",
-			"objective": "Talk to Chen Fei",
+			"objective": "Dress for the mountain",
 			"targets": [
 				"穿",
 				"衣服",
@@ -543,14 +561,15 @@
 				"件",
 				"衣服"
 			],
-			"skill": "classifier-clothing"
+			"skill": "classifier-clothing",
+			"lead": "Chen Fei holds a jacket out, then looks at the weather."
 		},
 		{
 			"id": "resident.huangshan_lodge.lodge_helper.2",
 			"room": "huangshan_lodge",
 			"actor": "NPCs/lodge_helper",
 			"speaker": "Wang Tao",
-			"objective": "Talk to Wang Tao",
+			"objective": "Find the missing hikers",
 			"targets": [
 				"后",
 				"里",
@@ -570,14 +589,15 @@
 				"房间",
 				"里"
 			],
-			"skill": "location-phrases"
+			"skill": "location-phrases",
+			"lead": "Wang Tao is counting heads. Two friends aren't where he expected them."
 		},
 		{
 			"id": "resident.huangshan_lodge.lodge_host.3",
 			"room": "huangshan_lodge",
 			"actor": "NPCs/lodge_host",
 			"speaker": "Huang Yan",
-			"objective": "Talk to Huang Yan",
+			"objective": "Check how long until departure",
 			"targets": [
 				"半",
 				"一半",
@@ -595,14 +615,15 @@
 				"半",
 				"小时"
 			],
-			"skill": "clock-duration"
+			"skill": "clock-duration",
+			"lead": "Huang Yan checks the time. Not everyone has made it to the lodge yet."
 		},
 		{
 			"id": "resident.huangshan_lodge.room_attendant.4",
 			"room": "huangshan_lodge",
 			"actor": "NPCs/room_attendant",
 			"speaker": "Fang Xi",
-			"objective": "Talk to Fang Xi",
+			"objective": "Find the group's number",
 			"targets": [
 				"第",
 				"零"
@@ -619,7 +640,8 @@
 				"第",
 				"二"
 			],
-			"skill": "ordinal"
+			"skill": "ordinal",
+			"lead": "Fang Xi has the group numbers. A zero at the start makes yours easy to misread."
 		}
 	],
 	"huangshan_trailhead": [
@@ -628,7 +650,7 @@
 			"room": "huangshan_trailhead",
 			"actor": "NPCs/forecast_attendant",
 			"speaker": "Forecast Attendant",
-			"objective": "Talk to Forecast Attendant",
+			"objective": "Read the forecast together",
 			"targets": [
 				"天气",
 				"冷",
@@ -648,14 +670,15 @@
 				"很",
 				"热"
 			],
-			"skill": "adjective-predicate"
+			"skill": "adjective-predicate",
+			"lead": "The forecast attendant has today's weather ready for the walkers."
 		},
 		{
 			"id": "resident.huangshan_trailhead.hiker.2",
 			"room": "huangshan_trailhead",
 			"actor": "NPCs/hiker",
 			"speaker": "Hiker",
-			"objective": "Talk to Hiker",
+			"objective": "Compare the two weather pictures",
 			"targets": [
 				"雨",
 				"下雨",
@@ -673,14 +696,15 @@
 				"下雨",
 				"了"
 			],
-			"skill": "noun-verb-rain"
+			"skill": "noun-verb-rain",
+			"lead": "A hiker points to two weather pictures. Only one shows rain."
 		},
 		{
 			"id": "resident.huangshan_trailhead.path_guide.3",
 			"room": "huangshan_trailhead",
 			"actor": "NPCs/path_guide",
 			"speaker": "Path Guide",
-			"objective": "Talk to Path Guide",
+			"objective": "Pick the path to shelter",
 			"targets": [
 				"上",
 				"下",
@@ -698,14 +722,15 @@
 			"answer": [
 				"下"
 			],
-			"literal": "up · down · front"
+			"literal": "up · down · front",
+			"lead": "The guide traces two paths from the same fork; only one leads up to the shelter."
 		},
 		{
 			"id": "resident.huangshan_trailhead.trail_volunteer.4",
 			"room": "huangshan_trailhead",
 			"actor": "NPCs/trail_volunteer",
 			"speaker": "Trail volunteer",
-			"objective": "Talk to Trail volunteer",
+			"objective": "Read the return arrow",
 			"targets": [
 				"上",
 				"下",
@@ -725,7 +750,8 @@
 				"下",
 				"去"
 			],
-			"recovery": true
+			"recovery": true,
+			"lead": "The volunteer flips the trail card. The way back doesn't look the same."
 		}
 	],
 	"huangshan_shelter": [
@@ -734,7 +760,7 @@
 			"room": "huangshan_shelter",
 			"actor": "NPCs/trail_guide",
 			"speaker": "Trail Guide",
-			"objective": "Talk to Trail Guide",
+			"objective": "Find out who is speaking",
 			"targets": [
 				"问题",
 				"说",
@@ -754,14 +780,15 @@
 				"正在",
 				"说话"
 			],
-			"literal": "he · in progress · speak"
+			"literal": "he · in progress · speak",
+			"lead": "The guide goes quiet. Someone outside the shelter is trying to be heard."
 		},
 		{
 			"id": "resident.huangshan_shelter.unwell_guest.3",
 			"room": "huangshan_shelter",
 			"actor": "NPCs/unwell_guest",
 			"speaker": "Unwell Guest",
-			"objective": "Talk to Unwell Guest",
+			"objective": "Hear what the unwell guest needs",
 			"targets": [
 				"病",
 				"生病",
@@ -791,14 +818,15 @@
 					"生病",
 					"了"
 				]
-			]
+			],
+			"lead": "One hiker hasn't picked up their pack. They don't feel well enough to carry on."
 		},
 		{
 			"id": "resident.huangshan_shelter.shelter_host.4",
 			"room": "huangshan_shelter",
 			"actor": "NPCs/shelter_host",
 			"speaker": "Shelter Host",
-			"objective": "Talk to Shelter Host",
+			"objective": "Ask the host about help",
 			"targets": [
 				"能",
 				"可以",
@@ -820,14 +848,15 @@
 				"坐",
 				"吗"
 			],
-			"skill": "modal-ability-permission"
+			"skill": "modal-ability-permission",
+			"lead": "The shelter host makes a space. Their friend might be able to help with the call."
 		},
 		{
 			"id": "resident.huangshan_shelter.unwell_guest.5",
 			"room": "huangshan_shelter",
 			"actor": "NPCs/unwell_guest",
 			"speaker": "Hiker at the bench",
-			"objective": "Talk to Hiker at the bench",
+			"objective": "Rest at the bench",
 			"targets": [
 				"坐",
 				"水",
@@ -849,7 +878,8 @@
 				"喝",
 				"水"
 			],
-			"recovery": true
+			"recovery": true,
+			"lead": "The hiker at the bench shifts over and sets down a water bottle."
 		}
 	],
 	"huangshan_clinic": [
@@ -858,7 +888,7 @@
 			"room": "huangshan_clinic",
 			"actor": "NPCs/clinic_receptionist",
 			"speaker": "Hu Yu",
-			"objective": "Talk to Hu Yu",
+			"objective": "Find the doctor",
 			"targets": [
 				"医生",
 				"医院",
@@ -885,14 +915,15 @@
 					"在",
 					"哪里"
 				]
-			]
+			],
+			"lead": "Hu Yu holds the clinic door for a hiker with a question."
 		},
 		{
 			"id": "resident.huangshan_clinic.ambient_01.2",
 			"room": "huangshan_clinic",
 			"actor": "NPCs/ambient_01",
 			"speaker": "Hiker at the clinic",
-			"objective": "Talk to the hiker at the clinic",
+			"objective": "Check on the hiker",
 			"targets": [
 				"没关系",
 				"没事"
@@ -907,14 +938,15 @@
 			"answer": [
 				"没关系"
 			],
-			"literal": "it doesn't matter"
+			"literal": "it doesn't matter",
+			"lead": "The hiker looks up, relieved that someone found help."
 		},
 		{
 			"id": "resident.huangshan_clinic.clinic_receptionist.3",
 			"room": "huangshan_clinic",
 			"actor": "NPCs/clinic_receptionist",
 			"speaker": "Clinic receptionist",
-			"objective": "Talk to Clinic receptionist",
+			"objective": "Give the receptionist the child's age",
 			"targets": [
 				"几",
 				"岁",
@@ -934,14 +966,15 @@
 				"几",
 				"岁"
 			],
-			"recovery": true
+			"recovery": true,
+			"lead": "The receptionist pauses with a pencil over the age box, not the room number."
 		},
 		{
 			"id": "resident.huangshan_lodge.lodge_cook.6",
 			"room": "huangshan_clinic",
 			"actor": "NPCs/ambient_02",
 			"speaker": "Hiker with a lunch bag",
-			"objective": "Talk to Hiker with a lunch bag",
+			"objective": "Share bread for the climb",
 			"targets": [
 				"吃",
 				"面包",
@@ -963,7 +996,8 @@
 				"吃",
 				"面包"
 			],
-			"recovery": true
+			"recovery": true,
+			"lead": "A hiker opens a lunch bag. There's bread left for the walk up."
 		}
 	],
 	"huangshan_summit": [
@@ -972,7 +1006,7 @@
 			"room": "huangshan_summit",
 			"actor": "NPCs/mountain_keeper",
 			"speaker": "Mountain Keeper",
-			"objective": "Talk to Mountain Keeper",
+			"objective": "Offer the keeper a warm drink",
 			"targets": [
 				"不要",
 				"没有",
@@ -990,14 +1024,15 @@
 				"不要",
 				"去"
 			],
-			"skill": "negative-imperative"
+			"skill": "negative-imperative",
+			"lead": "The mountain keeper rubs their hands. That last cup didn't quite warm them up."
 		},
 		{
 			"id": "resident.huangshan_summit.ridge_artist.2",
 			"room": "huangshan_summit",
 			"actor": "NPCs/ridge_artist",
 			"speaker": "Ridge Artist",
-			"objective": "Talk to Ridge Artist",
+			"objective": "Find shelter with the artist",
 			"targets": [
 				"太"
 			],
@@ -1015,20 +1050,21 @@
 				"漂亮",
 				"了"
 			],
-			"skill": "exclamation"
+			"skill": "exclamation",
+			"lead": "The ridge artist tucks a drawing under one arm against the cold."
 		},
 		{
 			"id": "resident.huangshan_summit.ridge_artist.3",
 			"room": "huangshan_summit",
 			"actor": "NPCs/ridge_artist",
 			"speaker": "Ridge artist",
-			"objective": "Talk to Ridge artist",
+			"objective": "Compare the rock silhouettes",
 			"targets": [
 				"好",
 				"很",
 				"真"
 			],
-			"opening": "This rock looks like a brush. That rock really does look like a person. 真 is the emphatic one.",
+			"opening": "That rock looks like a brush. That one really does look like someone holding it. You see it too, don't you?",
 			"model": [
 				"真",
 				"好看"
@@ -1040,7 +1076,8 @@
 				"真",
 				"好看"
 			],
-			"recovery": true
+			"recovery": true,
+			"lead": "The artist looks from a brush-shaped rock to one shaped like a person."
 		}
 	],
 	"ceramics_district": [
@@ -1049,7 +1086,7 @@
 			"room": "ceramics_district",
 			"actor": "NPCs/customer_on_phone",
 			"speaker": "Yan Hui",
-			"objective": "Talk to Yan Hui",
+			"objective": "Answer the call about the cup",
 			"targets": [
 				"打电话",
 				"喂"
@@ -1066,14 +1103,15 @@
 				"喂",
 				"你好"
 			],
-			"skill": "hello-interjection"
+			"skill": "hello-interjection",
+			"lead": "Yan Hui holds a phone out so you can hear the question about a cup."
 		},
 		{
 			"id": "resident.ceramics_district.delivery_driver.2",
 			"room": "ceramics_district",
 			"actor": "NPCs/delivery_driver",
 			"speaker": "Zhao Kai",
-			"objective": "Talk to Zhao Kai",
+			"objective": "Match the delivery to its owner",
 			"targets": [
 				"开车",
 				"先生",
@@ -1093,14 +1131,15 @@
 				"正在",
 				"开车"
 			],
-			"literal": "gentleman · currently · drive"
+			"literal": "gentleman · currently · drive",
+			"lead": "Zhao Kai is looking between a driver and the person waiting for a delivery."
 		},
 		{
 			"id": "resident.ceramics_district.showroom_customer.3",
 			"room": "ceramics_district",
 			"actor": "NPCs/showroom_customer",
 			"speaker": "Xiao Min",
-			"objective": "Talk to Xiao Min",
+			"objective": "Check a customer's cup",
 			"targets": [
 				"怎么样"
 			],
@@ -1126,14 +1165,15 @@
 					"杯子",
 					"怎么样"
 				]
-			]
+			],
+			"lead": "Xiao Min turns a cup over. It isn't quite what she remembers ordering."
 		},
 		{
 			"id": "resident.ceramics_district.delivery_driver.4",
 			"room": "ceramics_district",
 			"actor": "NPCs/delivery_driver",
 			"speaker": "Delivery driver",
-			"objective": "Talk to Delivery driver",
+			"objective": "Find the delivery driver's car",
 			"targets": [
 				"车",
 				"出租车",
@@ -1155,7 +1195,8 @@
 				"出租车",
 				"来"
 			],
-			"recovery": true
+			"recovery": true,
+			"lead": "A driver waves from beside a small car. The taxi is waiting for someone else."
 		}
 	],
 	"porcelain_workshop": [
@@ -1164,13 +1205,13 @@
 			"room": "porcelain_workshop",
 			"actor": "NPCs/workshop_manager",
 			"speaker": "Liu Jing",
-			"objective": "Talk to Liu Jing",
+			"objective": "Ask about the workshop",
 			"targets": [
 				"工作",
 				"公司",
 				"上班"
 			],
-			"opening": "Would you like to help in our workshop? Work is optional, and you'll still be welcome here.",
+			"opening": "Wen painted that pine? She works around here. Come and look, even if you aren't taking a shift.",
 			"model": [
 				"我",
 				"在",
@@ -1186,14 +1227,15 @@
 				"公司",
 				"工作"
 			],
-			"skill": "location-adverbial"
+			"skill": "location-adverbial",
+			"lead": "Liu Jing leaves the workshop door open. You needn't take the job to look inside."
 		},
 		{
 			"id": "resident.porcelain_workshop.workshop_assistant.2",
 			"room": "porcelain_workshop",
 			"actor": "NPCs/workshop_assistant",
 			"speaker": "Pan Hao",
-			"objective": "Talk to Pan Hao",
+			"objective": "Find out when Pan finishes",
 			"targets": [
 				"下班",
 				"忙",
@@ -1215,14 +1257,15 @@
 				"点",
 				"下班"
 			],
-			"skill": "verb-object-compounds"
+			"skill": "verb-object-compounds",
+			"lead": "Pan Hao has clay on both hands. This isn't quite the end of his shift."
 		},
 		{
 			"id": "resident.porcelain_workshop.tool_keeper.3",
 			"room": "porcelain_workshop",
 			"actor": "NPCs/tool_keeper",
 			"speaker": "Xie Jun",
-			"objective": "Talk to Xie Jun",
+			"objective": "Find the cup at the worktable",
 			"targets": [
 				"开",
 				"桌子",
@@ -1243,14 +1286,15 @@
 				"在",
 				"这边"
 			],
-			"literal": "cup · at · table · on"
+			"literal": "cup · at · table · on",
+			"lead": "Xie Jun is searching for a cup that was on the worktable a moment ago."
 		},
 		{
 			"id": "resident.porcelain_workshop.tool_keeper.6",
 			"room": "porcelain_workshop",
 			"actor": "NPCs/tool_keeper",
 			"speaker": "Tool keeper",
-			"objective": "Talk to Tool keeper",
+			"objective": "Choose the right packing box",
 			"targets": [
 				"这",
 				"这个",
@@ -1270,7 +1314,8 @@
 				"要",
 				"那个"
 			],
-			"recovery": true
+			"recovery": true,
+			"lead": "The tool keeper stops with two boxes open. A bowl won't fit in the cup box."
 		}
 	],
 	"porcelain_showroom": [
@@ -1279,13 +1324,13 @@
 			"room": "porcelain_showroom",
 			"actor": "NPCs/ceramic_customer",
 			"speaker": "Yu Ye",
-			"objective": "Talk to Yu Ye",
+			"objective": "Help choose a piece",
 			"targets": [
 				"非常",
 				"些",
 				"只"
 			],
-			"opening": "These are very beautiful. I only want one; some other guests want several.",
+			"opening": "That pine on your cup looks familiar. I'm choosing just one piece from all these shelves. See any with the same brushwork?",
 			"model": [
 				"我",
 				"只",
@@ -1305,14 +1350,15 @@
 				"个",
 				"杯子"
 			],
-			"literal": "I · only · want · one · classifier · cup"
+			"literal": "I · only · want · one · classifier · cup",
+			"lead": "Yu Ye narrows a whole display down to a single piece."
 		},
 		{
 			"id": "resident.porcelain_showroom.family_customer.2",
 			"room": "porcelain_showroom",
 			"actor": "NPCs/family_customer",
 			"speaker": "Shi Lan",
-			"objective": "Talk to Shi Lan",
+			"objective": "Find a catalogue for the family",
 			"targets": [
 				"口",
 				"本"
@@ -1331,14 +1377,15 @@
 				"口",
 				"人"
 			],
-			"skill": "family-classifier"
+			"skill": "family-classifier",
+			"lead": "Shi Lan wants one sample book for the whole family."
 		},
 		{
 			"id": "resident.porcelain_showroom.family_customer.3",
 			"room": "porcelain_showroom",
 			"actor": "NPCs/family_customer",
 			"speaker": "Catalogue customer",
-			"objective": "Talk to Catalogue customer",
+			"objective": "Match the pots to their makers",
 			"targets": [
 				"他",
 				"他们",
@@ -1358,7 +1405,8 @@
 				"在",
 				"这里"
 			],
-			"recovery": true
+			"recovery": true,
+			"lead": "A customer is arranging a photograph. The makers should stand with their own work."
 		}
 	],
 	"jingdezhen_lunch_shop": [
@@ -1367,7 +1415,7 @@
 			"room": "jingdezhen_lunch_shop",
 			"actor": "NPCs/lunch_vendor",
 			"speaker": "Luo Bo",
-			"objective": "Talk to Luo Bo",
+			"objective": "Find what is ready for lunch",
 			"targets": [
 				"菜",
 				"饭",
@@ -1387,14 +1435,15 @@
 				"是",
 				"米饭"
 			],
-			"skill": "noun-clause-shi"
+			"skill": "noun-clause-shi",
+			"lead": "Luo Bo is serving the dishes while they're still hot."
 		},
 		{
 			"id": "resident.jingdezhen_lunch_shop.lunch_customer.2",
 			"room": "jingdezhen_lunch_shop",
 			"actor": "NPCs/lunch_customer",
 			"speaker": "Shi Qing",
-			"objective": "Talk to Shi Qing",
+			"objective": "Compare noodles and dumplings",
 			"targets": [
 				"饺子",
 				"面条儿",
@@ -1414,18 +1463,19 @@
 				"很",
 				"好吃"
 			],
-			"literal": "dumplings · very · tasty"
+			"literal": "dumplings · very · tasty",
+			"lead": "Shi Qing can't quite choose between the dumplings and the noodles."
 		},
 		{
 			"id": "resident.jingdezhen_lunch_shop.lunch_cook.3",
 			"room": "jingdezhen_lunch_shop",
 			"actor": "NPCs/lunch_cook",
 			"speaker": "Jiang Feng",
-			"objective": "Talk to Jiang Feng",
+			"objective": "Meet the person who cooked lunch",
 			"targets": [
 				"做饭"
 			],
-			"opening": "I cook here every day.",
+			"opening": "Wen? I cook her lunch most days. If it's gone cold again, she's still at the kiln.",
 			"model": [
 				"我",
 				"正在",
@@ -1448,14 +1498,15 @@
 					"正在",
 					"做饭"
 				]
-			]
+			],
+			"lead": "Jiang Feng has put down the ladle for a moment."
 		},
 		{
 			"id": "resident.jingdezhen_lunch_shop.lunch_cook.4",
 			"room": "jingdezhen_lunch_shop",
 			"actor": "NPCs/lunch_cook",
 			"speaker": "Lunch cook",
-			"objective": "Talk to Lunch cook",
+			"objective": "Find what the cook made today",
 			"targets": [
 				"饭店",
 				"菜",
@@ -1477,7 +1528,8 @@
 				"饭店",
 				"做饭"
 			],
-			"recovery": true
+			"recovery": true,
+			"lead": "The cook puts today's dish in one of the bowls made next door."
 		}
 	],
 	"kiln_courtyard": [
@@ -1486,7 +1538,7 @@
 			"room": "kiln_courtyard",
 			"actor": "NPCs/apprentice",
 			"speaker": "Jiang Xun",
-			"objective": "Talk to Jiang Xun",
+			"objective": "Find the potter's teacher",
 			"targets": [
 				"老师"
 			],
@@ -1516,14 +1568,15 @@
 					"的",
 					"老师"
 				]
-			]
+			],
+			"lead": "Jiang Xun has spotted a familiar teacher in a photograph."
 		},
 		{
 			"id": "resident.kiln_courtyard.apprentice.2",
 			"room": "kiln_courtyard",
 			"actor": "NPCs/apprentice",
 			"speaker": "Kiln apprentice",
-			"objective": "Talk to Kiln apprentice",
+			"objective": "Pass on the new cup",
 			"targets": [
 				"东西",
 				"新",
@@ -1546,14 +1599,15 @@
 				"杯子"
 			],
 			"recovery": true,
-			"skill": "two-objects"
+			"skill": "two-objects",
+			"lead": "The apprentice is guarding a cup that can't be moved until the kiln cools."
 		},
 		{
 			"id": "resident.porcelain_workshop.delivery_dispatcher.5",
 			"room": "kiln_courtyard",
 			"actor": "NPCs/porcelain_master",
 			"speaker": "Kiln foreman",
-			"objective": "Talk to Kiln foreman",
+			"objective": "Catch the returning driver",
 			"targets": [
 				"到",
 				"来",
@@ -1575,7 +1629,8 @@
 				"点",
 				"到"
 			],
-			"literal": "you · what hour · arrive"
+			"literal": "you · what hour · arrive",
+			"lead": "The foreman notices the driver arrive. There's time for one question before loading."
 		}
 	],
 	"optics_valley_pedestrian_street": [
@@ -1584,13 +1639,13 @@
 			"room": "optics_valley_pedestrian_street",
 			"actor": "NPCs/street_guide",
 			"speaker": "Heritage volunteer",
-			"objective": "Talk to Heritage volunteer",
+			"objective": "Compare Wen's photograph",
 			"targets": [
 				"认识",
 				"大学",
 				"大学生"
 			],
-			"opening": "Do you recognise the person in this photograph? I volunteer here while I’m studying at university.",
+			"opening": "Wen sent you? I don't know the man in her photo. A bookseller at the Dream Plaza school fair has an album of old Wuhan. She might recognise the doorway.",
 			"model": [
 				"你",
 				"认识",
@@ -1606,14 +1661,15 @@
 				"她",
 				"吗"
 			],
-			"literal": "you · know · him · question"
+			"literal": "you · know · him · question",
+			"lead": "The heritage volunteer takes a closer look at the faces in Wen's photograph."
 		},
 		{
 			"id": "resident.optics_valley_pedestrian_street.student_shopper.2",
 			"room": "optics_valley_pedestrian_street",
 			"actor": "NPCs/student_shopper",
 			"speaker": "Ding Min",
-			"objective": "Talk to Ding Min",
+			"objective": "Find a classmate by the books",
 			"targets": [
 				"学生",
 				"同学"
@@ -1634,14 +1690,15 @@
 				"我",
 				"同学"
 			],
-			"skill": "close-relative-de"
+			"skill": "close-relative-de",
+			"lead": "Ding Min is browsing at the bookstall. Her classmate came with her."
 		},
 		{
 			"id": "resident.optics_valley_pedestrian_street.street_musician.3",
 			"room": "optics_valley_pedestrian_street",
 			"actor": "NPCs/street_musician",
 			"speaker": "Wu Lei",
-			"objective": "Talk to Wu Lei",
+			"objective": "Hear who's singing",
 			"targets": [
 				"唱",
 				"歌",
@@ -1662,20 +1719,21 @@
 				"唱",
 				"歌"
 			],
-			"literal": "song · very · nice-sounding"
+			"literal": "song · very · nice-sounding",
+			"lead": "Wu Lei has turned towards a voice carrying along the walkway."
 		},
 		{
 			"id": "resident.optics_valley_pedestrian_street.student_shopper.4",
 			"room": "optics_valley_pedestrian_street",
 			"actor": "NPCs/student_shopper",
 			"speaker": "Student at the bookstall",
-			"objective": "Talk to Student at the bookstall",
+			"objective": "Identify the book left behind",
 			"targets": [
 				"吗",
 				"不",
 				"是"
 			],
-			"opening": "My friend left a book here. Is this it? Listen for the light little particle at the end of a yes-or-no question.",
+			"opening": "My classmate left a book behind. I think this is hers. How can we check without opening it?",
 			"model": [
 				"这",
 				"是",
@@ -1696,7 +1754,8 @@
 				"吗"
 			],
 			"recovery": true,
-			"skill": "question-ma"
+			"skill": "question-ma",
+			"lead": "A student turns a forgotten book over. It might belong to their friend."
 		}
 	],
 	"optics_valley_skybridge": [
@@ -1705,13 +1764,13 @@
 			"room": "optics_valley_skybridge",
 			"actor": "NPCs/viewpoint_visitor",
 			"speaker": "Weekend visitor",
-			"objective": "Talk to Weekend visitor",
+			"objective": "Settle on a meeting day",
 			"targets": [
 				"星期",
 				"星期日",
 				"星期天"
 			],
-			"opening": "Are you free on Sunday? Both of these words mean Sunday.",
+			"opening": "I have Sunday free. My friend wrote a different word for Sunday on my calendar. Same day, luckily!",
 			"model": [
 				"星期日"
 			],
@@ -1721,20 +1780,21 @@
 			"answer": [
 				"星期天"
 			],
-			"skill": "weekday"
+			"skill": "weekday",
+			"lead": "Two visitors have marked the same Sunday with different words."
 		},
 		{
 			"id": "resident.optics_valley_skybridge.bridge_photographer.2",
 			"room": "optics_valley_skybridge",
 			"actor": "NPCs/bridge_photographer",
 			"speaker": "Zhao Lin",
-			"objective": "Talk to Zhao Lin",
+			"objective": "Read Zhao Lin's photo captions",
 			"targets": [
 				"玩",
 				"男朋友",
 				"女朋友"
 			],
-			"opening": "Would you like to hang out? My friends are coming too. See if you can read the photo captions.",
+			"opening": "The book fair? My friends are going too. The photo captions have their names if you want to see who's who.",
 			"model": [
 				"我们",
 				"去",
@@ -1751,14 +1811,15 @@
 				"茶",
 				"吧"
 			],
-			"literal": "we · go · have fun · suggestion"
+			"literal": "we · go · have fun · suggestion",
+			"lead": "Zhao Lin has a photo of the people who are coming to meet him."
 		},
 		{
 			"id": "resident.optics_valley_skybridge.viewpoint_visitor.3",
 			"room": "optics_valley_skybridge",
 			"actor": "NPCs/viewpoint_visitor",
 			"speaker": "Visitor by the rail",
-			"objective": "Talk to Visitor by the rail",
+			"objective": "Agree on the meeting time",
 			"targets": [
 				"今天",
 				"晚上",
@@ -1780,7 +1841,8 @@
 				"八",
 				"点"
 			],
-			"recovery": true
+			"recovery": true,
+			"lead": "A visitor by the rail checks the time again. The group is meeting after dark."
 		}
 	],
 	"dream_plaza_ground_floor": [
@@ -1789,13 +1851,13 @@
 			"room": "dream_plaza_ground_floor",
 			"actor": "NPCs/directory_attendant",
 			"speaker": "Xie Lan",
-			"objective": "Talk to Xie Lan",
+			"objective": "Find the school groups",
 			"targets": [
 				"学校",
 				"小学",
 				"中学"
 			],
-			"opening": "These groups are visiting the school fair, one from a primary school and one from a secondary school.",
+			"opening": "Looking for the old Wuhan album? The bookseller is upstairs. I'm trying to sort the primary and secondary school groups before we all go up.",
 			"model": [
 				"他",
 				"是",
@@ -1813,20 +1875,21 @@
 				"是",
 				"学生"
 			],
-			"skill": "positive-negative-question"
+			"skill": "positive-negative-question",
+			"lead": "Xie Lan is sorting out which school groups have arrived for the fair."
 		},
 		{
 			"id": "resident.dream_plaza_ground_floor.mall_visitor.2",
 			"room": "dream_plaza_ground_floor",
 			"actor": "NPCs/mall_visitor",
 			"speaker": "Tang Jie",
-			"objective": "Talk to Tang Jie",
+			"objective": "Help the pupils regroup",
 			"targets": [
 				"小学生",
 				"中学生",
 				"上学"
 			],
-			"opening": "The younger visitors are primary pupils; the older ones are secondary pupils.",
+			"opening": "I've got the older group. Could you help me say which pupils belong with the primary school?",
 			"model": [
 				"她",
 				"是",
@@ -1840,14 +1903,15 @@
 				"是",
 				"小学生"
 			],
-			"literal": "she · is · secondary pupil"
+			"literal": "she · is · secondary pupil",
+			"lead": "At the striped stall, Tang Jie wonders which pupils belong with which school."
 		},
 		{
 			"id": "resident.dream_plaza_ground_floor.cashier.3",
 			"room": "dream_plaza_ground_floor",
 			"actor": "NPCs/cashier",
 			"speaker": "Cashier",
-			"objective": "Talk to Cashier",
+			"objective": "Match a bag to its claim ticket",
 			"targets": [
 				"八",
 				"九",
@@ -1865,7 +1929,8 @@
 				"八",
 				"号"
 			],
-			"recovery": true
+			"recovery": true,
+			"lead": "The cashier turns over a numbered ticket. Three bags are still waiting to be claimed."
 		}
 	],
 	"dream_plaza_upper_gallery": [
@@ -1874,7 +1939,7 @@
 			"room": "dream_plaza_upper_gallery",
 			"actor": "NPCs/electronics_assistant",
 			"speaker": "Shen Ping",
-			"objective": "Talk to Shen Ping",
+			"objective": "Check the workshop time",
 			"targets": [
 				"课",
 				"上课",
@@ -1896,14 +1961,15 @@
 				"点",
 				"下课"
 			],
-			"literal": "we · nine · hour · attend class"
+			"literal": "we · nine · hour · attend class",
+			"lead": "Shen Ping is comparing the time on the workshop notice with the time now."
 		},
 		{
 			"id": "resident.dream_plaza_upper_gallery.bookshop_assistant.2",
 			"room": "dream_plaza_upper_gallery",
 			"actor": "NPCs/bookshop_assistant",
 			"speaker": "Qiu Wen",
-			"objective": "Talk to Qiu Wen",
+			"objective": "Find a book for the reading corner",
 			"targets": [
 				"书",
 				"书店"
@@ -1922,14 +1988,15 @@
 				"本",
 				"书"
 			],
-			"skill": "book-classifier"
+			"skill": "book-classifier",
+			"lead": "Qiu Wen is making space at the reading corner for one more book."
 		},
 		{
 			"id": "resident.dream_plaza_upper_gallery.cinema_visitor.3",
 			"room": "dream_plaza_upper_gallery",
 			"actor": "NPCs/cinema_visitor",
 			"speaker": "Xiao Yi",
-			"objective": "Talk to Xiao Yi",
+			"objective": "Choose between a film and TV",
 			"targets": [
 				"电影",
 				"电影院",
@@ -1952,20 +2019,21 @@
 				"什么",
 				"电影"
 			],
-			"literal": "I · would like · watch · film"
+			"literal": "I · would like · watch · film",
+			"lead": "Xiao Yi has a choice: the cinema or the television in the lounge."
 		},
 		{
 			"id": "resident.dream_plaza_upper_gallery.bookshop_assistant.4",
 			"room": "dream_plaza_upper_gallery",
 			"actor": "NPCs/bookshop_assistant",
 			"speaker": "Bookseller",
-			"objective": "Talk to Bookseller",
+			"objective": "Return a book to its owner",
 			"targets": [
 				"书",
 				"字",
 				"的"
 			],
-			"opening": "The lettering inside the cover names the owner. This is my friend's book, not mine.",
+			"opening": "Here’s the doorway from Wen’s photo, below Yellow Crane Tower. The album belongs to my friend. See her name inside the cover?",
 			"model": [
 				"这",
 				"是",
@@ -1985,7 +2053,8 @@
 				"的",
 				"书"
 			],
-			"recovery": true
+			"recovery": true,
+			"lead": "The bookseller opens the cover. Someone has written a name inside."
 		}
 	],
 	"dream_plaza_food_entertainment": [
@@ -1994,13 +2063,13 @@
 			"room": "dream_plaza_food_entertainment",
 			"actor": "NPCs/drink_vendor",
 			"speaker": "Fan An",
-			"objective": "Talk to Fan An",
+			"objective": "Read the café's table cards",
 			"targets": [
 				"汉语",
 				"中文",
 				"汉字"
 			],
-			"opening": "This café has a Mandarin conversation table. Look at the Chinese characters on our cards.",
+			"opening": "The Snake Hill taxis stop outside this food hall. Pull up a chair while you’re here. We’re reading the cards at our conversation table.",
 			"model": [
 				"你",
 				"会",
@@ -2025,14 +2094,15 @@
 					"说",
 					"中文"
 				]
-			]
+			],
+			"lead": "Fan An has left a place at the café conversation table."
 		},
 		{
 			"id": "resident.dream_plaza_food_entertainment.leisure_guest.2",
 			"room": "dream_plaza_food_entertainment",
 			"actor": "NPCs/leisure_guest",
 			"speaker": "Shi Lei",
-			"objective": "Talk to Shi Lei",
+			"objective": "Compare what you're learning",
 			"targets": [
 				"字",
 				"学",
@@ -2061,20 +2131,21 @@
 					"学习",
 					"中文"
 				]
-			]
+			],
+			"lead": "Shi Lei has a notebook open to an English lesson."
 		},
 		{
 			"id": "resident.dream_plaza_food_entertainment.food_court_vendor.3",
 			"room": "dream_plaza_food_entertainment",
 			"actor": "NPCs/food_court_vendor",
 			"speaker": "Food hall vendor",
-			"objective": "Talk to Food hall vendor",
+			"objective": "Place a food order",
 			"targets": [
 				"想",
 				"要",
 				"个"
 			],
-			"opening": "Would you like to order or are you just thinking? Wanting a bun uses 想吃; asking for one can simply use 要.",
+			"opening": "I heard you say you felt like a bun, but I wasn't sure you'd ordered one. Shall I wrap it?",
 			"model": [
 				"我",
 				"想",
@@ -2091,7 +2162,8 @@
 				"包子"
 			],
 			"recovery": true,
-			"skill": "desire"
+			"skill": "desire",
+			"lead": "The vendor pauses with the bun tongs open. Was that an order or just a thought?"
 		}
 	],
 	"wulingyuan_south_gate": [
@@ -2100,7 +2172,7 @@
 			"room": "wulingyuan_south_gate",
 			"actor": "NPCs/Mei",
 			"speaker": "Mei",
-			"objective": "Talk to Mei",
+			"objective": "Find Mei by the map",
 			"targets": [
 				"这边",
 				"这里",
@@ -2119,14 +2191,15 @@
 				"我",
 				"在",
 				"这里"
-			]
+			],
+			"lead": "Mei holds an old photograph beside the park map."
 		},
 		{
 			"id": "resident.wulingyuan_south_gate.Ranger.2",
 			"room": "wulingyuan_south_gate",
 			"actor": "NPCs/Ranger",
 			"speaker": "Gate ranger",
-			"objective": "Talk to Gate ranger",
+			"objective": "Trace the trail from the gate",
 			"targets": [
 				"知道",
 				"那",
@@ -2146,20 +2219,21 @@
 				"不",
 				"知道"
 			],
-			"skill": "negative-bu"
+			"skill": "negative-bu",
+			"lead": "The ranger follows a line on the map towards the stream."
 		},
 		{
 			"id": "resident.wulingyuan_south_gate.Hiker.3",
 			"room": "wulingyuan_south_gate",
 			"actor": "NPCs/Hiker",
 			"speaker": "Early hiker",
-			"objective": "Talk to Early hiker",
+			"objective": "Hear how the early hiker arrived",
 			"targets": [
 				"早",
 				"早上",
 				"早饭"
 			],
-			"opening": "I was at the gate early. Good thing the breakfast stall opened before the bus came.",
+			"opening": "The breakfast stall was open when I got here. I had time for a hot bun before the bus pulled up.",
 			"model": [
 				"我",
 				"早上",
@@ -2174,14 +2248,15 @@
 				"早上",
 				"吃",
 				"早饭"
-			]
+			],
+			"lead": "An early hiker is finishing breakfast while the rest of the group gathers."
 		},
 		{
 			"id": "resident.wulingyuan_south_gate.Ranger.4",
 			"room": "wulingyuan_south_gate",
 			"actor": "NPCs/Ranger",
 			"speaker": "Gate ranger",
-			"objective": "Talk to Gate ranger",
+			"objective": "Make room for the next group",
 			"targets": [
 				"大",
 				"大家",
@@ -2202,7 +2277,8 @@
 				"大"
 			],
 			"recovery": true,
-			"skill": "degree"
+			"skill": "degree",
+			"lead": "The ranger looks back at another group arriving. They're having trouble seeing past this one."
 		}
 	],
 	"golden_whip_stream": [
@@ -2211,7 +2287,7 @@
 			"room": "golden_whip_stream",
 			"actor": "NPCs/Walker",
 			"speaker": "Stream-side walker",
-			"objective": "Talk to Stream-side walker",
+			"objective": "Find the stream walker's family",
 			"targets": [
 				"弟弟",
 				"妹妹",
@@ -2235,14 +2311,15 @@
 				"都",
 				"来"
 			],
-			"skill": "coordination"
+			"skill": "coordination",
+			"lead": "A walker watches for family on opposite sides of the stream."
 		},
 		{
 			"id": "resident.golden_whip_stream.Photographer.2",
 			"room": "golden_whip_stream",
 			"actor": "NPCs/Photographer",
 			"speaker": "Family photographer",
-			"objective": "Talk to Family photographer",
+			"objective": "Help frame the family photo",
 			"targets": [
 				"哥哥",
 				"姐姐",
@@ -2263,14 +2340,15 @@
 				"是",
 				"我",
 				"姐姐"
-			]
+			],
+			"lead": "The photographer wants to get three relatives in the same picture."
 		},
 		{
 			"id": "resident.golden_whip_stream.Mei.3",
 			"room": "golden_whip_stream",
 			"actor": "NPCs/Mei",
 			"speaker": "Mei",
-			"objective": "Talk to Mei",
+			"objective": "Share a little water with Mei",
 			"targets": [
 				"一点儿",
 				"一些",
@@ -2293,14 +2371,15 @@
 				"喝",
 				"一点儿",
 				"水"
-			]
+			],
+			"lead": "Mei gives her water bottle a shake. It sounds almost empty."
 		},
 		{
 			"id": "resident.golden_whip_stream.Photographer.4",
 			"room": "golden_whip_stream",
 			"actor": "NPCs/Photographer",
 			"speaker": "Stream photographer",
-			"objective": "Talk to Stream photographer",
+			"objective": "Wait for the missing friends",
 			"targets": [
 				"和",
 				"朋友",
@@ -2324,7 +2403,8 @@
 				"在",
 				"这里"
 			],
-			"recovery": true
+			"recovery": true,
+			"lead": "The stream photographer has the shot lined up, but not everyone is in it yet."
 		}
 	],
 	"shuirao_simen": [
@@ -2333,7 +2413,7 @@
 			"room": "shuirao_simen",
 			"actor": "NPCs/Driver",
 			"speaker": "Shuttle driver",
-			"objective": "Talk to Shuttle driver",
+			"objective": "Check the shuttle's departure time",
 			"targets": [
 				"时候",
 				"现在",
@@ -2356,14 +2436,15 @@
 				"点",
 				"五",
 				"分"
-			]
+			],
+			"lead": "The shuttle driver has a departure time in mind, not quite on the hour."
 		},
 		{
 			"id": "resident.shuirao_simen.Traveller.2",
 			"room": "shuirao_simen",
 			"actor": "NPCs/Traveller",
 			"speaker": "Waiting traveller",
-			"objective": "Talk to Waiting traveller",
+			"objective": "Hear about the last shuttle",
 			"targets": [
 				"白天",
 				"晚",
@@ -2384,20 +2465,21 @@
 				"晚上",
 				"想",
 				"睡觉"
-			]
+			],
+			"lead": "A traveller waiting for the bus is already yawning."
 		},
 		{
 			"id": "resident.shuirao_simen.Driver.3",
 			"room": "shuirao_simen",
 			"actor": "NPCs/Driver",
 			"speaker": "Shuttle driver",
-			"objective": "Talk to Shuttle driver",
+			"objective": "Count the minutes to the stop",
 			"targets": [
 				"分钟",
 				"四",
 				"五"
 			],
-			"opening": "Four minutes until the stop, five if we wait for the next group. Minutes of duration use 分钟.",
+			"opening": "Four minutes if we leave now. Five if we wait for the walkers coming up the path. They look out of breath.",
 			"model": [
 				"五",
 				"分钟"
@@ -2409,7 +2491,8 @@
 				"四",
 				"分钟"
 			],
-			"recovery": true
+			"recovery": true,
+			"lead": "The driver glances back at the waiting group. Picking them up changes the journey time."
 		}
 	],
 	"bailong_station": [
@@ -2418,7 +2501,7 @@
 			"room": "bailong_station",
 			"actor": "NPCs/Attendant",
 			"speaker": "Lift attendant",
-			"objective": "Talk to Lift attendant",
+			"objective": "Collect the group's route cards",
 			"targets": [
 				"哪些",
 				"那些",
@@ -2440,14 +2523,15 @@
 				"我们",
 				"的"
 			],
-			"skill": "demonstrative"
+			"skill": "demonstrative",
+			"lead": "The lift attendant separates one group's folded route cards from the next group's."
 		},
 		{
 			"id": "resident.bailong_station.Waiting.2",
 			"room": "bailong_station",
 			"actor": "NPCs/Waiting",
 			"speaker": "Waiting passenger",
-			"objective": "Talk to Waiting passenger",
+			"objective": "Watch the doors with a passenger",
 			"targets": [
 				"有的",
 				"再",
@@ -2469,14 +2553,15 @@
 				"看",
 				"一下"
 			],
-			"skill": "brief-action"
+			"skill": "brief-action",
+			"lead": "A passenger is checking the railing and can't see the doors at the same time."
 		},
 		{
 			"id": "resident.bailong_station.Attendant.3",
 			"room": "bailong_station",
 			"actor": "NPCs/Attendant",
 			"speaker": "Lift attendant",
-			"objective": "Talk to Lift attendant",
+			"objective": "Keep the lift group together",
 			"targets": [
 				"六",
 				"七",
@@ -2496,7 +2581,8 @@
 				"个",
 				"人"
 			],
-			"recovery": true
+			"recovery": true,
+			"lead": "The attendant counts the spaces in the lift before calling the next group."
 		}
 	],
 	"yuanjiajie_ridge": [
@@ -2505,7 +2591,7 @@
 			"room": "yuanjiajie_ridge",
 			"actor": "NPCs/Mei",
 			"speaker": "Mei",
-			"objective": "Talk to Mei",
+			"objective": "Choose a photograph for Mei's dad",
 			"targets": [
 				"哪个",
 				"那里",
@@ -2525,14 +2611,15 @@
 				"喜欢",
 				"哪个"
 			],
-			"skill": "question-ge"
+			"skill": "question-ge",
+			"lead": "Mei holds up two pictures. Which one will mean more to Dad?"
 		},
 		{
 			"id": "resident.yuanjiajie_ridge.Visitor.2",
 			"room": "yuanjiajie_ridge",
 			"actor": "NPCs/Visitor",
 			"speaker": "Ridge visitor",
-			"objective": "Talk to Ridge visitor",
+			"objective": "Frame the children against the peaks",
 			"targets": [
 				"男",
 				"女",
@@ -2553,20 +2640,21 @@
 				"小朋友",
 				"在",
 				"那里"
-			]
+			],
+			"lead": "Two children are trying to stand as tall as the pillars. A visitor watches them pose."
 		},
 		{
 			"id": "resident.yuanjiajie_ridge.Hiker.3",
 			"room": "yuanjiajie_ridge",
 			"actor": "NPCs/Hiker",
 			"speaker": "Looking-out hiker",
-			"objective": "Talk to Looking-out hiker",
+			"objective": "Look across the ravine",
 			"targets": [
 				"哪",
 				"哪儿",
 				"那儿"
 			],
-			"opening": "Which ridge? Where? Over there. My finger points across the ravine, not down it.",
+			"opening": "See where I'm pointing? The ridge across the ravine, not the rocks down below. That's the one in her picture.",
 			"model": [
 				"你",
 				"去",
@@ -2580,7 +2668,8 @@
 				"去",
 				"哪儿"
 			],
-			"recovery": true
+			"recovery": true,
+			"lead": "A hiker points across the ravine. Following the nearer ridge would miss the view."
 		}
 	],
 	"tianmen_ladder": [
@@ -2589,7 +2678,7 @@
 			"room": "tianmen_ladder",
 			"actor": "NPCs/Guide",
 			"speaker": "Stair guide",
-			"objective": "Talk to Stair guide",
+			"objective": "Date the postcard on the steps",
 			"targets": [
 				"日",
 				"月",
@@ -2611,14 +2700,15 @@
 				"五",
 				"日"
 			],
-			"skill": "calendar-order"
+			"skill": "calendar-order",
+			"lead": "The stair guide turns over a postcard. Someone has dated the climb."
 		},
 		{
 			"id": "resident.tianmen_ladder.Grandpa.2",
 			"room": "tianmen_ladder",
 			"actor": "NPCs/Grandpa",
 			"speaker": "Grandpa on the terrace",
-			"objective": "Talk to Grandpa on the terrace",
+			"objective": "Compare this climb with last year's",
 			"targets": [
 				"去年",
 				"今年",
@@ -2639,14 +2729,15 @@
 				"明年",
 				"还",
 				"来"
-			]
+			],
+			"lead": "An older walker recognises this terrace. Last year it was as far as he got."
 		},
 		{
 			"id": "resident.tianmen_ladder.Sister.3",
 			"room": "tianmen_ladder",
 			"actor": "NPCs/Sister",
 			"speaker": "Older sister",
-			"objective": "Talk to Older sister",
+			"objective": "Wait beside the railing",
 			"targets": [
 				"外边",
 				"边",
@@ -2666,14 +2757,15 @@
 				"在",
 				"外边"
 			],
-			"skill": "suffix-bian"
+			"skill": "suffix-bian",
+			"lead": "An older sister holds back by the rail. She wants a word before the next flight."
 		},
 		{
 			"id": "resident.tianmen_ladder.Guide.4",
 			"room": "tianmen_ladder",
 			"actor": "NPCs/Guide",
 			"speaker": "Stair guide",
-			"objective": "Talk to Stair guide",
+			"objective": "Find where the group first met",
 			"targets": [
 				"百",
 				"了",
@@ -2692,7 +2784,8 @@
 				"千"
 			],
 			"recovery": true,
-			"skill": "number-hundred"
+			"skill": "number-hundred",
+			"lead": "The guide recognises a face from a lower landing."
 		}
 	],
 	"cq_jiaochangkou_upper": [
@@ -2701,7 +2794,7 @@
 			"room": "cq_jiaochangkou_upper",
 			"actor": "NPCs/Courier",
 			"speaker": "Courier at the crossing",
-			"objective": "Talk to Courier at the crossing",
+			"objective": "Read the name on the delivery",
 			"targets": [
 				"找",
 				"谁",
@@ -2723,14 +2816,15 @@
 				"找",
 				"朋友"
 			],
-			"skill": "serial-purpose"
+			"skill": "serial-purpose",
+			"lead": "A courier turns the bag round. There's no full name on the order."
 		},
 		{
 			"id": "resident.cq_jiaochangkou_upper.FruitSeller.2",
 			"room": "cq_jiaochangkou_upper",
 			"actor": "NPCs/FruitSeller",
 			"speaker": "Fruit seller",
-			"objective": "Talk to Fruit seller",
+			"objective": "Share the apples at the crossing",
 			"targets": [
 				"两",
 				"半",
@@ -2753,20 +2847,21 @@
 				"两",
 				"个",
 				"苹果"
-			]
+			],
+			"lead": "The fruit seller has two apples and children waiting to share them."
 		},
 		{
 			"id": "resident.cq_jiaochangkou_upper.Courier.3",
 			"room": "cq_jiaochangkou_upper",
 			"actor": "NPCs/Courier",
 			"speaker": "Courier",
-			"objective": "Talk to Courier",
+			"objective": "Ask the courier who it's for",
 			"targets": [
 				"叫",
 				"请问",
 				"什么"
 			],
-			"opening": "I have a parcel with a first name. I can ask politely rather than just calling a name into the crowd.",
+			"opening": "I've found a first name on the parcel. Rather than shout it across the street, how would you ask who it's for?",
 			"model": [
 				"请问",
 				"你",
@@ -2784,7 +2879,8 @@
 				"什么",
 				"名字"
 			],
-			"recovery": true
+			"recovery": true,
+			"lead": "The courier finds a first name after all. It isn't enough to shout it across a busy street."
 		}
 	],
 	"cq_shibati_lower": [
@@ -2793,7 +2889,7 @@
 			"room": "cq_shibati_lower",
 			"actor": "NPCs/Guide",
 			"speaker": "Xiao He",
-			"objective": "Talk to Xiao He",
+			"objective": "Find out when the steps are busy",
 			"targets": [
 				"中午",
 				"下午",
@@ -2812,14 +2908,15 @@
 				"我们",
 				"下午",
 				"去"
-			]
+			],
+			"lead": "Xiao He picks a patch of shade to watch the foot traffic."
 		},
 		{
 			"id": "resident.cq_shibati_lower.Sister.2",
 			"room": "cq_shibati_lower",
 			"actor": "NPCs/Sister",
 			"speaker": "Tea seller",
-			"objective": "Talk to the tea seller",
+			"objective": "Find the tea seller's shortcut",
 			"targets": [
 				"儿子",
 				"孩子",
@@ -2840,14 +2937,15 @@
 				"是",
 				"我",
 				"儿子"
-			]
+			],
+			"lead": "The tea seller laughs: her children never agree on the quickest way through these steps."
 		},
 		{
 			"id": "resident.cq_shibati_lower.Guide.3",
 			"room": "cq_shibati_lower",
 			"actor": "NPCs/Guide",
 			"speaker": "Xiao He",
-			"objective": "Talk to Xiao He",
+			"objective": "Hear how the visitors got here",
 			"targets": [
 				"中国",
 				"国",
@@ -2870,7 +2968,8 @@
 				"来"
 			],
 			"recovery": true,
-			"skill": "serial-means"
+			"skill": "serial-means",
+			"lead": "Xiao He has been comparing journeys. Someone came by train after a much longer flight."
 		}
 	],
 	"cq_food_lane": [
@@ -2879,7 +2978,7 @@
 			"room": "cq_food_lane",
 			"actor": "NPCs/Guide",
 			"speaker": "Xiao He",
-			"objective": "Talk to Xiao He",
+			"objective": "Check the order slip with Xiao He",
 			"targets": [
 				"时间",
 				"天",
@@ -2898,14 +2997,15 @@
 				"今天",
 				"几",
 				"号"
-			]
+			],
+			"lead": "Xiao He unfolds a slip with today's date and the shop hours on it."
 		},
 		{
 			"id": "resident.cq_food_lane.Vendor.2",
 			"room": "cq_food_lane",
 			"actor": "NPCs/Vendor",
 			"speaker": "Noodle vendor",
-			"objective": "Talk to Noodle vendor",
+			"objective": "Taste the broth at the noodle stall",
 			"targets": [
 				"一些",
 				"有点儿",
@@ -2922,14 +3022,15 @@
 			"answer": [
 				"有点儿",
 				"热"
-			]
+			],
+			"lead": "The noodle vendor offers a taste before the bowls go to the table."
 		},
 		{
 			"id": "resident.cq_food_lane.Vendor.3",
 			"room": "cq_food_lane",
 			"actor": "NPCs/Vendor",
 			"speaker": "Street vendor",
-			"objective": "Talk to Street vendor",
+			"objective": "Make change at the stall",
 			"targets": [
 				"块",
 				"有",
@@ -2950,7 +3051,8 @@
 				"钱"
 			],
 			"recovery": true,
-			"skill": "prices"
+			"skill": "prices",
+			"lead": "A vendor waits with a ten-yuan bowl and an open hand for change."
 		}
 	],
 	"cq_hotpot_shop": [
@@ -2959,7 +3061,7 @@
 			"room": "cq_hotpot_shop",
 			"actor": "NPCs/Cook",
 			"speaker": "Auntie Zhou",
-			"objective": "Talk to Auntie Zhou",
+			"objective": "Find out which pot is for lunch",
 			"targets": [
 				"早饭",
 				"午饭",
@@ -2980,14 +3082,15 @@
 				"中午",
 				"吃",
 				"午饭"
-			]
+			],
+			"lead": "Auntie Zhou has more than one pot going. They aren't all for the same meal."
 		},
 		{
 			"id": "resident.cq_hotpot_shop.GuestOne.2",
 			"room": "cq_hotpot_shop",
 			"actor": "NPCs/GuestOne",
 			"speaker": "Neighbour at table one",
-			"objective": "Talk to Neighbour at table one",
+			"objective": "Hear the first table's evening plans",
 			"targets": [
 				"睡",
 				"睡觉",
@@ -3006,14 +3109,15 @@
 				"我",
 				"想",
 				"睡觉"
-			]
+			],
+			"lead": "At the first table someone looks at the time. Hotpot wasn't the last plan for tonight."
 		},
 		{
 			"id": "resident.cq_hotpot_shop.GuestTwo.3",
 			"room": "cq_hotpot_shop",
 			"actor": "NPCs/GuestTwo",
 			"speaker": "Neighbour at table two",
-			"objective": "Talk to Neighbour at table two",
+			"objective": "Check whether the others have finished",
 			"targets": [
 				"正在",
 				"在",
@@ -3036,7 +3140,8 @@
 				"呢"
 			],
 			"recovery": true,
-			"skill": "progressive-ne"
+			"skill": "progressive-ne",
+			"lead": "At the next table a hand reaches for the bowls. Not everyone has put down their chopsticks."
 		}
 	],
 	"cq_jiefangbei": [
@@ -3045,7 +3150,7 @@
 			"room": "cq_jiefangbei",
 			"actor": "NPCs/Barista",
 			"speaker": "Barista by the clock",
-			"objective": "Talk to Barista by the clock",
+			"objective": "Sort out the drinks by the clock",
 			"targets": [
 				"只",
 				"非常",
@@ -3067,14 +3172,15 @@
 				"要",
 				"茶"
 			],
-			"skill": "restrictive-zhi"
+			"skill": "restrictive-zhi",
+			"lead": "By the clock, the barista is checking which drink needs milk."
 		},
 		{
 			"id": "resident.cq_jiefangbei.Child.2",
 			"room": "cq_jiefangbei",
 			"actor": "NPCs/Child",
 			"speaker": "Child by the flower stall",
-			"objective": "Talk to Child by the flower stall",
+			"objective": "Count the family's flower bags",
 			"targets": [
 				"妈妈",
 				"爸爸",
@@ -3102,7 +3208,8 @@
 				"在",
 				"家"
 			],
-			"skill": "parallel-ye"
+			"skill": "parallel-ye",
+			"lead": "A child at the flower stall is trying to keep count as the family gathers its bags."
 		}
 	],
 	"cq_hongyadong_upper": [
@@ -3111,7 +3218,7 @@
 			"room": "cq_hongyadong_upper",
 			"actor": "NPCs/Photographer",
 			"speaker": "Balcony photographer",
-			"objective": "Talk to Balcony photographer",
+			"objective": "Read a line for the postcard",
 			"targets": [
 				"读",
 				"读书",
@@ -3135,20 +3242,21 @@
 				"写",
 				"字"
 			],
-			"skill": "parallel-hai"
+			"skill": "parallel-hai",
+			"lead": "A photographer holds the postcard up to the balcony light. There’s space for one line."
 		},
 		{
 			"id": "resident.cq_hongyadong_upper.Guide.2",
 			"room": "cq_hongyadong_upper",
 			"actor": "NPCs/Guide",
 			"speaker": "Balcony guide",
-			"objective": "Talk to Balcony guide",
+			"objective": "Catch the balcony farewell",
 			"targets": [
 				"再见",
 				"再",
 				"见"
 			],
-			"opening": "On the balcony, the neighbours say goodbye for the evening. 再见 is the farewell you can use as a whole.",
+			"opening": "Hear the neighbours calling across the balcony? That's how we say goodbye at the end of the day.",
 			"model": [
 				"再见"
 			],
@@ -3158,7 +3266,8 @@
 			"answer": [
 				"再见"
 			],
-			"recovery": true
+			"recovery": true,
+			"lead": "The guide pauses while neighbours on the balcony say their goodbyes."
 		}
 	],
 	"cq_hongyadong_river": [
@@ -3167,13 +3276,13 @@
 			"room": "cq_hongyadong_river",
 			"actor": "NPCs/Artist",
 			"speaker": "River painter",
-			"objective": "Talk to River painter",
+			"objective": "Compare the painter's three memories",
 			"targets": [
 				"好听",
 				"好看",
 				"好吃"
 			],
-			"opening": "From the river the balconies look beautiful. The song sounds good. Auntie's hotpot tasted good. Which 好 fits each memory?",
+			"opening": "I could paint the windows, but that wouldn't tell you how the song sounded or how Auntie's hotpot tasted.",
 			"model": [
 				"好听"
 			],
@@ -3183,14 +3292,15 @@
 			"answer": [
 				"好听"
 			],
-			"skill": "no-subject"
+			"skill": "no-subject",
+			"lead": "The river painter remembers a song, a meal and a view. They don't all take the same compliment."
 		},
 		{
 			"id": "resident.longjing_tea_village.receipt_clerk.4",
 			"room": "cq_hongyadong_river",
 			"actor": "NPCs/Vendor",
 			"speaker": "River-stall vendor",
-			"objective": "Talk to River-stall vendor",
+			"objective": "Compare the two tea packets",
 			"targets": [
 				"元",
 				"少",
@@ -3220,7 +3330,8 @@
 					"十",
 					"元"
 				]
-			]
+			],
+			"lead": "The vendor puts two packets side by side. They aren't filled to the same level."
 		}
 	],
 	"yellow_crane_approach": [
@@ -3229,13 +3340,13 @@
 			"room": "yellow_crane_approach",
 			"actor": "NPCs/student_friend",
 			"speaker": "Postcard writer",
-			"objective": "Talk to Postcard writer",
+			"objective": "Date the sketch of the tower",
 			"targets": [
 				"明天",
 				"昨天",
 				"日"
 			],
-			"opening": "I came yesterday to sketch the roof. Tomorrow I'm coming back to catch it in the morning light.",
+			"opening": "I've drawn that same doorway! I sketched it yesterday. Tomorrow I want to catch it before the crowds arrive.",
 			"model": [
 				"今天",
 				"星期日"
@@ -3247,7 +3358,8 @@
 				"今天",
 				"星期日"
 			],
-			"skill": "time-predicate"
+			"skill": "time-predicate",
+			"lead": "Someone has sketched the roof twice in different light. There's a date on the postcard."
 		}
 	],
 	"yellow_crane_floor_01": [
@@ -3256,13 +3368,13 @@
 			"room": "yellow_crane_floor_01",
 			"actor": "NPCs/tower_ticket_clerk",
 			"speaker": "Tower ticket clerk",
-			"objective": "Talk to Tower ticket clerk",
+			"objective": "Count cups for the group",
 			"targets": [
 				"一",
 				"二",
 				"两"
 			],
-			"opening": "On the sign, two is 二. When I count two cups for a tour group, it's 两个杯子. They don't sound the same.",
+			"opening": "I need two cups for these visitors. The number on their ticket sounds different from the way I'd count out two cups.",
 			"model": [
 				"两",
 				"个",
@@ -3276,7 +3388,8 @@
 				"个",
 				"人"
 			],
-			"recovery": true
+			"recovery": true,
+			"lead": "The ticket clerk checks a group number against the cups waiting for the visitors."
 		}
 	],
 	"yellow_crane_floor_02": [
@@ -3285,7 +3398,7 @@
 			"room": "yellow_crane_floor_02",
 			"actor": "NPCs/tower_curator",
 			"speaker": "Archive assistant",
-			"objective": "Talk to Archive assistant",
+			"objective": "Find the archive photograph",
 			"targets": [
 				"电脑",
 				"电话",
@@ -3309,7 +3422,8 @@
 				"个",
 				"手机"
 			],
-			"skill": "existential-you"
+			"skill": "existential-you",
+			"lead": "The assistant has a photograph on a computer, but a different device for making a call."
 		}
 	],
 	"yellow_crane_floor_03": [
@@ -3318,7 +3432,7 @@
 			"room": "yellow_crane_floor_03",
 			"actor": "NPCs/tower_listener",
 			"speaker": "Visitor at the listening alcove",
-			"objective": "Talk to Visitor at the listening alcove",
+			"objective": "Listen for the bell",
 			"targets": [
 				"听",
 				"听见",
@@ -3338,7 +3452,8 @@
 				"没有",
 				"听见"
 			],
-			"skill": "hear-result"
+			"skill": "hear-result",
+			"lead": "Someone in the listening alcove isn't sure whether they heard a bell or a child."
 		}
 	],
 	"yellow_crane_floor_04": [
@@ -3347,7 +3462,7 @@
 			"room": "yellow_crane_floor_04",
 			"actor": "NPCs/tower_calligrapher",
 			"speaker": "Calligrapher",
-			"objective": "Talk to Calligrapher",
+			"objective": "Finish a family inscription",
 			"targets": [
 				"我",
 				"我们",
@@ -3367,7 +3482,8 @@
 				"在",
 				"家"
 			],
-			"recovery": true
+			"recovery": true,
+			"lead": "The calligrapher compares two strips of paper. One names a person; one includes the family."
 		}
 	]
 }

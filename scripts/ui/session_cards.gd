@@ -249,9 +249,12 @@ func _annotated_dialogue(sentence: String, words: Array, rect: Rect2, hanzi_size
 	row.size = rect.size
 
 func _sentence_feedback(correct: bool, sentence: String, reading: String, done: Callable) -> void:
+	if correct:
+		game.vocabulary_review.confirm_sentence(sentence,reading,done)
+		return
 	game._clear()
 	_panel(Rect2(96,205,448,132))
-	_label("Correct!" if correct else "Not quite. The correct answer is:",Rect2(108,212,424,30),14,MINT if correct else THOUGHT)
+	_label("Not quite. The correct answer is:",Rect2(108,212,424,30),14,THOUGHT)
 	_ruby(sentence,Rect2(108,247,424,45),20,12,reading)
 	CompleteSpeech.speech(game,sentence,Rect2(108,298,34,27),false)
 	_button("Continue",Rect2(410,301,120,28),done,true)
@@ -265,6 +268,12 @@ func _show_vocab_card(word: String, caption: String, next: Callable, feedback_ti
 		game.words_since_recall.append(word)
 	game._clear()
 	game.book.learn(word)
+	var item: Array = game.book.words[word]
+	present_vocab(word,item[0],item[1],caption,next,feedback_title)
+
+## Presentation only: callers own *when* studying is saved; opening or replaying
+## a picture must never grade a response or implicitly advance a story flag.
+func present_vocab(word:String,pinyin:String,meaning:String,caption:String,next:Callable,feedback_title:="") -> Button:
 	var panel = PanelContainer.new()
 	panel.position.y = 80
 	var style = PixelUI.card()
@@ -276,7 +285,6 @@ func _show_vocab_card(word: String, caption: String, next: Callable, feedback_ti
 	var stack = VBoxContainer.new()
 	stack.add_theme_constant_override("separation",8)
 	panel.add_child(stack)
-	var item: Array = game.book.words[word]
 	if not feedback_title.is_empty():
 		var heading := Label.new()
 		heading.text = feedback_title
@@ -284,7 +292,7 @@ func _show_vocab_card(word: String, caption: String, next: Callable, feedback_ti
 		heading.add_theme_font_size_override("font_size",11)
 		heading.add_theme_color_override("font_color",MINT)
 		stack.add_child(heading)
-	var flashcard = Flashcard.new(word,item[0],item[1])
+	var flashcard = Flashcard.new(word,pinyin,meaning)
 	stack.add_child(flashcard)
 	panel.custom_minimum_size.x = flashcard.lesson_width()
 	var proceed = Button.new()
@@ -301,4 +309,4 @@ func _show_vocab_card(word: String, caption: String, next: Callable, feedback_ti
 	panel.minimum_size_changed.connect(position_card)
 	position_card.call()
 	proceed.grab_focus()
-
+	return proceed

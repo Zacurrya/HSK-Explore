@@ -163,9 +163,12 @@ func _night_possessive() -> void:
 
 func _night_possessive_answer(correct: bool) -> void:
 	game.book.grade(content.particle_possessive,correct,game.current.source,not game.review_active and not game.book_only)
+	if correct:
+		game.vocabulary_review.confirm_sentence(content["night_possessive_answer_text_1"],content["night_possessive_answer_text_2"],_night_fridge)
+		return
 	game._clear()
 	game._panel(Rect2(53,184,534,153))
-	game._label("THAT’S IT" if correct else "REMINDER",Rect2(65,190,510,20),12,game.MINT)
+	game._label("REMINDER",Rect2(65,190,510,20),12,game.MINT)
 	game._ruby(content["night_possessive_answer_text_1"],Rect2(65,215,510,45),19,12,content["night_possessive_answer_text_2"])
 	game._label(content["night_possessive_answer_text_3"],Rect2(65,263,510,25),13)
 	game._button("Continue",Rect2(394,298,174,30),_night_fridge,true)
