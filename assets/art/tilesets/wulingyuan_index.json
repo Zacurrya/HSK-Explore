@@ -6,12 +6,13 @@
   "margins": 0,
   "mask": "N=1 E=2 S=4 W=8; add exposed sides. Mask 0 is empty.",
   "rows_by_index": [
-    "0–3 warm flags, 4–7 shale flags, 8–11 ochre trail, 12–15 moss",
-    "0–3 stream, 4–7 cliff, 8–11 stairs west/east/both/middle, 12–15 turf",
+    "0–3 sun-worn flags, 4–7 shaded flags, 8–11 earth and gravel, 12–15 forest floor (2×2 studies: x%2+2*(y%2))",
+    "0–3 deep creek, 4–7 vertical non-walkable sandstone, 8–11 cut stone steps, 12–13 left shallows / 14–15 right shallows (y parity)",
     "Stone edge masks",
     "Waterline masks",
     "Turf border masks",
-    "Stone/stream/turf inside NW NE SW SE, 12–15 ford stones",
+    "Stone/stream/turf concave corners NW NE SW SE, 12–15 four irregular painted ford stones",
     "Rail left/middle/right/post, deck, drain, bank grass"
-  ]
+  ],
+  "source": "source/wulingyuan: original indexed concept swatches, normalized by tools/finish_wulingyuan_paint.py; 32 px nearest, no margin/spacing"
 }

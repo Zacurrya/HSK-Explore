@@ -25,12 +25,18 @@ The painted pan begins at Visitor Square. Replay it with the Look up action at t
 - Native 32 px paving, cliff, waterline, stairs, ford and railing tiles support the route. The walking views use original layered pixel scenery, not the cinematic background. The three-bay lift is an editable orthographic 3D scene under `parts/`. Only its centre car travels. The project’s painted overlook appears as a skippable reveal when you take the picture.
 - `Environment/Footpath` is the walking surface. NPC feet block paths, not entire bodies. Named markers, actors and exits in each scene drive navigation; the shuttle and the top of the lift are transitions, not additional invisible walkable terrain.
 
+### Valley trail art and the footbridge lookout
+The walking routes use cropped cells from original, specifically painted material studies: damp flagstones, natural sandstone cuts, worn stone treads, loose trail soil, sheltered creek water, and a darker forest floor. Each flagged cliff cell remains off the walking layer. The fork’s stone steps, upper timber crossing and lower uneven ford are three intentionally different materials. A motionless step on the fork’s rock wall must never resemble a valid route.
+
+At the middle of the upper footbridge, choose **Look upstream** to see the valley at hiker height. A normal tap crosses the bridge without opening it. The lookout is repeatable, skippable and awards no language credit, quest flag or extra requirement. The lower crossing stays quieter and closer to the visible streambed. The off-path creek bluff is scenery, including the lower terrace front and the far bank. At Four Gates the shuttle uses a road pull-off, not the passenger paving; the bench sits clear of the door and the waiting traveller. [Hunan’s Golden Whip Stream profile](https://enghunan.gov.cn/hneng/Tourism/TourHunan/Zhangjiajie_1/TouristAttractions_12/202004/t20200417_11958147.html) and [the Wulingyuan reserve](https://whc.unesco.org/en/list/640/) informed the wooded ravine, clear water and steep sandstone silhouettes. This is an original composite view, not a claim to reproduce an identifiable bridge or a survey of individual stones. Don’t use Tianmen’s arch in this valley.
+
 ## Editing and testing
 
 Edit the six native scenes in `scenes/chapter_08_zhangjiajie/`. The optional recipes overwrite **only** this chapter’s generated files. Commit or back up manual edits before invoking them; neither runs at launch.
 
 ```sh
-python tools/paint_wulingyuan.py --write       # Pillow 10+; original atlas, textures and props
+python tools/paint_wulingyuan.py --write       # Original architecture, fixtures and terrain masks
+python tools/finish_wulingyuan_paint.py       # Apply painted material cells and separate river stones/roots
 python tools/paint_tianmen.py --write          # second atlas, banks, cliffs and fittings
 python tools/build_wulingyuan.py --ladder-only # sixth location only
 python tools/build_wulingyuan.py --replace-scenes  # all six locations and lift

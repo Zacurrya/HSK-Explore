@@ -10,6 +10,8 @@
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/exploration/mountain.ogg" id="Breeze"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/exploration/canal.ogg" id="Water"]
 
+[ext_resource type="Texture2D" path="res://assets/art/cinematics/zhangjiajie/golden_whip_upstream.png" id="Brook"]
+
 [sub_resource type="StyleBoxFlat" id="Glass"]
 bg_color = Color(0.04, 0.09, 0.13, 0.87)
 corner_radius_top_left = 5
@@ -238,6 +240,24 @@ offset_right = 366.0
 offset_bottom = 52.0
 theme_override_font_sizes/font_size = 12
 mouse_filter = 2
+
+[node name="BrookView" type="ColorRect" parent="HUD"]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.043, 0.09, 0.09, 1)
+
+[node name="Upstream" type="TextureRect" parent="HUD/BrookView"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture_filter = 1
+texture = ExtResource("Brook")
+expand_mode = 1
+stretch_mode = 5
 
 [node name="Skip" type="Button" parent="HUD"]
 visible = false

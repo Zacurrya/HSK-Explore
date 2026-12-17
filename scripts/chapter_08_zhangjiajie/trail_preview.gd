@@ -18,6 +18,7 @@ const CAR_TIME := 4.25
 const LADDER := "tianmen_ladder"
 const CALL := "zjj.mei.call"
 const LOOK_TIME := 7.2
+const BROOK_TIME := 5.0
 var park_origin := "wulingyuan_south_gate"
 var book := Book.new()
 var from_picker := false
@@ -134,8 +135,9 @@ func set_mode(value:String) -> void:
 	mode = value
 	note.visible = mode=="talk"
 	$HUD/Stick.visible = touch and mode=="walk"
-	$HUD/Skip.visible = mode in ["lift_up","lift_down","photo","gate"]
+	$HUD/Skip.visible = mode in ["lift_up","lift_down","photo","gate","upstream"]
 	$HUD/Painting.visible = mode=="photo"
+	$HUD/BrookView.visible = mode=="upstream"
 	$HUD/Tianmen.visible = mode=="gate"
 	# At the summit the camera holds the whole opening above the railing.
 	# Keep the speakers in view rather than covering both with the call card.
@@ -179,6 +181,9 @@ func _process(delta:float) -> void:
 		tilt_up()
 		if timer>=LOOK_TIME:
 			skip()
+	elif mode=="upstream":
+		timer += delta
+		if timer>=BROOK_TIME:skip()
 	elif mode=="photo":
 		timer += delta
 		if timer>5.3:
@@ -296,7 +301,8 @@ func tap(screen:Vector2) -> void:
 	pending = null
 	var best := 39.0
 	for p in points:
-		if not available(p):continue
+		# Tapping the footbridge is walking, not consent to interrupt it.
+		if p.get_meta("proximity_only",false) or not available(p):continue
 		var above := 65 if p.has_node("InteractionBubble") else 24
 		var d := target.distance_to(Vector2(p.position.x,clampf(target.y,p.position.y-above,p.position.y)))
 		if d<best:
@@ -350,6 +356,8 @@ func interact() -> void:
 			start_lift(false)
 		else:
 			visit(to,backwards)
+	elif item.name=="Upstream":
+		set_mode("upstream")
 	elif item.name=="Look":
 		look_up(false)
 	elif item.name=="Call":
@@ -399,7 +407,7 @@ func move_car(progress:float) -> void:
 
 func skip() -> void:
 	match mode:
-		"gate":
+		"gate","upstream":
 			set_mode("walk")
 			find_active()
 		"lift_up":

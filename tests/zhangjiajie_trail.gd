@@ -202,6 +202,15 @@ func run() -> void:
 	game.hint()
 	game.advance()
 	assert(not game.motion.clear(Vector2(720,412)))
+	# All the visible cut faces, including the lower terrace and eastern bank,
+	# must belong to scenery. Sampling only the screenshot's one wall missed 55.
+	var cuts:TileMapLayer = game.places.current.get_node("Environment/RockCuts")
+	assert(cuts.get_used_cells().size()>=55)
+	for cell in cuts.get_used_cells():
+		assert(not game.motion.clear(cuts.map_to_local(cell)), "Walkable cliff face: "+str(cell))
+	for cell in game.motion.terrain.get_used_cells():
+		var uv:Vector2i = game.motion.terrain.get_cell_atlas_coords(cell)
+		assert(not (uv.y==1 and uv.x>=4 and uv.x<8), "Cliff material on navigation: "+str(cell))
 	# The shaded cliff is scenery; only the cut stone staircase reaches the bridge.
 	for face in [Vector2(463,366),Vector2(463,413),Vector2(463,467),Vector2(418,495)]:
 		assert(not game.motion.clear(face), "The cliff must not accept a footprint: "+str(face))
@@ -221,6 +230,7 @@ func run() -> void:
 	approach(Vector2(978,504))
 	approach(Vector2(1271,438))
 	use("Exits/Next","shuirao_simen")
+	assert(not game.motion.clear(Vector2(669,355)), "The platform bench cannot be walked through")
 	approach(Vector2(336,405))
 	use("NPCs/Driver","talk")
 	game.advance()
@@ -262,6 +272,18 @@ func run() -> void:
 	approach(Vector2(1080,299))
 	approach(Vector2(783,302))
 	await shot("bridge")
+	approach(game.places.current.get_node("Objectives/Upstream").position)
+	assert(game.mode=="walk" and game.active.name=="Upstream", "A normal tap on the bridge must only walk")
+	var bridge_feet:Vector2 = game.traveller.position
+	var attempts_before:int = game.book.attempts
+	game.action.pressed.emit()
+	assert(game.get_node("HUD/BrookView").visible and game.get_node("HUD/Skip").visible)
+	await shot("upstream")
+	game.skip()
+	assert(game.mode=="walk" and game.traveller.position.distance_to(bridge_feet)<32)
+	game.action.pressed.emit()
+	game._process(5.1)
+	assert(game.mode=="walk" and not game.get_node("HUD/BrookView").visible and game.book.attempts==attempts_before)
 	approach(Vector2(524,292)) # Footprint clears the north bridge edge.
 	use("Exits/Previous","wulingyuan_south_gate")
 	use("Exits/Trip","gate")

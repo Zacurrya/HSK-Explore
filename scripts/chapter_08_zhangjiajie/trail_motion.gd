@@ -13,6 +13,10 @@ func setup(host) -> void:
 	path.clear()
 	terrain = host.current.get_node("Environment/Footpath")
 	obstacles.clear()
+	for fixture in host.current.get_node("Environment").get_children():
+		if fixture.has_meta("foot_obstacle"):
+			var box:Rect2 = fixture.get_meta("foot_obstacle")
+			obstacles.append(Rect2(fixture.position+box.position,box.size))
 	for actor in host.current.get_node("NPCs").get_children():
 		obstacles.append(Rect2(actor.position - Vector2(16, 9), Vector2(32, 18)))
 	grid.region = Rect2i(0, 0, host.current.get_meta("world_width") / CELL, host.current.get_meta("world_height") / CELL)

@@ -71,7 +71,7 @@ def stream_fork_cliffs(bed, floor):
     for x in (12, 13):
         floor[x, 14] = (4 + x % 4, 0)
     for x in (12, 13, 14):
-        floor[x, 16] = (4 + x % 4, 0)
+        floor[x, 16] = (8 + x % 4, 0)
 
 class Plan:
     def __init__(s,id,w,h,back,atlas='wulingyuan',script=''):
@@ -142,6 +142,11 @@ vertical_alignment = 1''')
     def creek(s,x,y,w,h):
         for cell in area(x,y,w,h):s.water[cell]=(R.randrange(4),1)
     def build(s):
+        # Native two-by-two rock/earth/water studies join on world coordinates.
+        if s.id!=5:
+            for layer in (s.bed,s.water,s.shore,s.floor):
+                for (x,y),(u,v) in layer.items():
+                    if v==0 or (v==1 and u<8):layer[x,y]=(u//4*4+x%2+2*(y%2),v)
         if LADDER_ONLY and s.id != 5:return
         def layer(name,tiles,z):
             data=bytearray(struct.pack('<h',0))
@@ -164,6 +169,15 @@ vertical_alignment = 1''')
             if cell not in s.floor and cell not in s.water and s.bed[cell][1]==0 and s.bed[cell][0]>=12 and R.random()<.52:s.detail[cell]=(R.randrange(12,16),6)
         for cell in s.shore:s.detail.pop(cell,None)
         s.water.update(s.shore)
+        if s.id==1:
+            # Rock cut fronts are never an extension of the walkable top.
+            fronts=area(1,15,8,2)+area(9,18,8,1)+area(29,17,10,1)+area(39,15,7,2)+area(45,10,2,2)+area(46,12,1,3)
+            faces={(x,y):(4+x%2+2*(y%2),1) for x,y in fronts}
+            faces.update({pt:uv for pt,uv in s.floor.items() if uv[1]==1 and 4<=uv[0]<8})
+            for pt in faces:s.floor.pop(pt,None)
+            layer('RockCuts',faces,-2)
+            for (x,y),(u,v) in s.water.items():
+                if (x-1,y) not in s.water or (x+1,y) not in s.water:s.water[x,y]=(12+2*int((x+1,y) not in s.water)+y%2,v)
         layer('Ground',s.bed,-6);layer('Moss',s.detail,-5);layer('Water',s.water,-4);borders(s.water,'Stream',3,-3)
         layer('Footpath',s.floor,-2)
         if not s.layers:borders(s.floor,'Steps',2,-1)
@@ -210,6 +224,11 @@ for cell in area(17,12,2,2)+area(30,16,2,1)+area(30,13,2,1):
 # Break up the square river margins without obscuring the two crossing choices.
 for i,(x,y) in enumerate([(448,304),(448,472),(896,304),(896,472)]):
     s.sprite('Riverbank','golden_whip_bank_'+str(i),x,y,-2)
+s.sprite('FordRoot','stream_exposed_roots',460,441,-1)
+s.sprite('RockPoolFern','stream_fern_cobbles',505,365,-1)
+s.sprite('BridgeBank','stream_pine_ledge',920,400,-1)
+s.sprite('UpstreamRoots','stream_exposed_roots',1163,330,-1)
+s.mark('Objectives','Upstream',824,301,'metadata/interaction = true\nmetadata/proximity_only = true')
 stream_fork_cliffs(s.bed, s.floor)
 s.spawn(147,437,1371,292);s.goal('Previous',56,427,0);s.goal('Next',1460,290,2);s.build()
 # Four Gates is a transfer, not a claim that the next cliff is within a few steps.
@@ -218,10 +237,15 @@ s.creek(0,7,12,3)
 for cell in area(12,7,17,3):s.bed[cell]=(R.randrange(4,8),0)
 s.creek(0,10,5,6);s.path(1,8,11,2,'deck');s.rail(1,7,11)
 s.path(9,10,3,3,'stair');s.path(8,12,17,3,4);s.path(14,10,12,2,0);s.path(14,12,12,1,'drain')
-s.sprite('Shuttle','valley_shuttle',570,233);s.sign('Stop',420,247,'Bailong lift  >')
-s.sign('Path',24,176,'<  Trail');s.sprite('Seat','bench',796,279)
-s.pine(201,445,2);s.pine(872,304,1);s.shrubs(220,474,820)
+s.sprite('Shuttle','valley_shuttle',570,218);s.sign('Stop',420,247,'Bailong lift  >')
+s.sign('Path',24,176,'<  Trail');s.sprite('Seat','bench',625,321,extra='metadata/foot_obstacle = Rect2(-5, 24, 97, 18)')
+s.pine(201,445,2);s.pine(904,214,1);s.shrubs(220,474,820)
+s.header+=res('Bay','assets/tilesets/bund_streets.tres','TileSet')
+bay=b'\0\0'+b''.join(struct.pack('<6h',x,y,0,7 if y==9 else (x+y)%4,2,0) for y,xs in {7:range(19,29),8:range(17,29),9:range(17,29)}.items() for x in xs)
+s.raw+=node('ShuttlePullOff','TileMapLayer','Environment','z_index = -3\ntile_map_data = PackedByteArray("'+b64encode(bay).decode()+'")\ntile_set = ExtResource("Bay")')
 s.actor('Driver',553,365,3,'zjj.driver');s.actor('Traveller',796,365,7,'',1)
+s.sprite('StreamBank','stream_fern_cobbles',158,461,-1)
+s.sprite('RootsUnderPine','stream_exposed_roots',46,342,-1)
 s.spawn(138,305,627,422);s.goal('Previous',62,301,1);s.goal('Next',744,352,3);s.build()
 s=Plan(3,30,43,'bailong');s.foundation(37);s.cliff(11,38,19,2)
 s.path(1,39,12,3,4);s.path(11,37,4,4,'stair');s.path(11,37,15,2,4);s.path(16,36,9,2)
@@ -257,6 +281,8 @@ s.shrubs(32,423,249);s.shrubs(354,449,471);s.shrubs(1149,356,1494);s.shrubs(1026
 s.actor('Hiker',442,300,5,'zjj.hiker');s.actor('Mei',1384,296,1,'zjj.mei.ridge')
 s.actor('Visitor',995,356,4,'',2)
 s.goal('Trip',1206,303,5);s.mark('SpawnPoints','FromTianmen',1292,298)
+s.sprite('LedgePine','stream_pine_ledge',658,350,-1)
+s.sprite('CliffFern','stream_fern_cobbles',1190,406,-1)
 s.spawn(136,385);s.goal('Previous',61,367,3);s.goal('Vista',545,293);s.goal('Photo',1458,297);s.build()
 
 # Separate day trip, not a path between parks. The ladder and its terraces are
