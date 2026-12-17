@@ -3,8 +3,26 @@ extends RefCounted
 const STAGE := "suzhou_noodle_alley"
 const ROOM := "day_suzhou_noodle_alley"
 const DATA := "res://assets/data/chapter_03_suzhou/noodle_alley.json"
-const Pronunciation := preload("res://scripts/ui/pronunciation_library.gd")
-const Flashcard := preload("res://scripts/ui/vocab_flashcard.gd")
+const Caption := preload("res://scenes/chapter_03_suzhou/parts/cycle_caption.tscn")
+const Ruby := preload("res://scripts/ui/pinyin_line.gd")
+const LINES := {
+	"left": preload("res://assets/audio/voice/suzhou/ride/left.ogg"),
+	"right": preload("res://assets/audio/voice/suzhou/ride/right.ogg"),
+	"again": preload("res://assets/audio/voice/suzhou/ride/again.ogg"),
+	"fish": preload("res://assets/audio/voice/suzhou/ride/fish.ogg"),
+	"cat": preload("res://assets/audio/voice/suzhou/ride/cat.ogg"),
+	"regular": preload("res://assets/audio/voice/suzhou/ride/regular.ogg"),
+}
+const WARNING := 250.0 # 1.62 s at the fastest sustained pedal speed.
+const RELEASE := 30.0
+const REARM := 70.0
+var last_progress := 0.0
+var previous_feet := Vector2.ZERO
+var aside_points: Array[float] = []
+var heard := {}
+var aside := -1
+var remaining := 0.0
+var caption: Panel
 var content: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DATA))
 var course := Curve2D.new()
 var corners: Array[float] = []
@@ -28,7 +46,14 @@ func enter(g) -> void:
 	end=0.0
 	lead=0.0
 	shown=-2
-	var n = g.art.locations.current.get_node("RidePath")
+	var street = g.art.locations.current
+	last_progress = 0
+	previous_feet = g.art.feet
+	aside = -1
+	aside_points.clear()
+	heard.clear()
+	street.start_ride(g)
+	g.art.face = 3
 	var last := Vector2.ZERO
 	for key in ["LeadStart","LeftTurn","RightTurn","FinalTurn","BikeRack"]:
 		var point: Vector2 = g.art.location_point("RidePath/"+key,Vector2.ZERO)
@@ -38,7 +63,9 @@ func enter(g) -> void:
 				corners.append(end)
 		course.add_point(point)
 		last=point
-	assert(n.get_child_count()>=5)
+	for line in content.asides:
+		var point: Vector2 = g.art.location_point("Conversation/"+line.marker,Vector2.ZERO)
+		aside_points.append(course.get_closest_offset(point))
 	_update_rider(g,0.0)
 
 func hud(g) -> void:
@@ -68,12 +95,21 @@ func _update_rider(g, delta: float) -> void:
 	var a = g.art
 	var progress := course.get_closest_offset(a.feet)
 	var before := lead
+	# The approach begins behind LeadStart. Project it onto the extension of
+	# that first leg rather than making Tao pedal away from an idle player.
+	var lead_progress := progress
+	if progress==0.0:
+		var start := course.get_point_position(0)
+		lead_progress = (a.feet-start).dot(start.direction_to(course.get_point_position(1)))
 	# Tao does not disappear around the bend or race a player using the stick.
 	# Reversing or stopping cannot lose the ride.
-	lead=move_toward(lead,clampf(progress+75.0,0.0,end),delta*220.0)
+	lead=move_toward(lead,clampf(lead_progress+67.0,0.0,end),delta*220.0)
 	a.day.follow=course.sample_baked(lead)
 	var d := course.sample_baked(minf(lead+12.0,end)) - course.sample_baked(maxf(lead-4.0,0.0))
-	a.day.direction=3 if d.x>0.1 else (1 if d.x< -0.1 else (2 if d.y<0 else 0))
+	if lead<before:
+		d = -d
+	if lead!=before or delta==0:
+		a.day.direction=(3 if d.x>0 else 1) if absf(d.x)>absf(d.y) else (2 if d.y<0 else 0)
 	a.day.walking=absf(lead-before)>0.01
 	var at_end := ready(g)
 	a.mounted_bike=-1 if at_end else 0
@@ -82,60 +118,97 @@ func _update_rider(g, delta: float) -> void:
 		objective.text=content.ready if at_end else content.following
 	if not is_instance_valid(objective):
 		return
+	var street = a.locations.current
+	street.get_node("Environment/FamilyCourt/ParkedCycle").visible=at_end
+	var speed := previous_feet.distance_to(a.feet)/maxf(delta,.001)
+	previous_feet = a.feet
+	if AudioServer.is_bus_mute(0) and street.voice.playing:
+		street.voice.stop()
 	var cue := -1
-	if not at_end:
-		for i in corners.size():
-			if progress>=corners[i]-138.0 and progress<corners[i]+16.0:
+	var advancing := progress>last_progress
+	var reversing := progress<last_progress
+	for i in corners.size():
+		if progress<corners[i]-WARNING-REARM:
+			heard.erase(content.cues[i].id)
+		if progress>=corners[i]-WARNING and progress<corners[i]+RELEASE:
+			if advancing or shown==i:
 				cue=i
-				break
+	if reversing and street.voice.playing:
+		street.voice.stop()
+	# A visible arrow survives a pause. Reverse traversal never starts a call,
+	# and bouncing on a threshold cannot cause a stream of repeated clips.
 	if cue!=shown:
+		_clear_caption(street)
 		shown=cue
-		_cue(g,cue)
+		if cue>=0:
+			_show(g,content.cues[cue])
+	if cue>=0:
+		var line: Dictionary = content.cues[cue]
+		if advancing and not heard.has(line.id):
+			street.call_out(LINES[line.id])
+			heard[line.id]=true
+	elif aside>=0:
+		remaining-=delta
+		if remaining<=0 or reversing or at_end:
+			_clear_caption(street)
+	elif advancing and not at_end:
+		for i in aside_points.size():
+			var line: Dictionary = content.asides[i]
+			# Do not queue chatter. A jump, U-turn, or approaching instruction
+			# always wins. An incidental story beat plays once in a ride.
+			if heard.has(line.id) or last_progress>=aside_points[i] or progress<aside_points[i] or progress-aside_points[i]>60:
+				continue
+			var room := true
+			for corner in corners:
+				if corner>progress and corner-progress<WARNING+LINES[line.id].get_length()*154+50:
+					room=false
+			if not room:
+				continue
+			aside=i
+			remaining=2.45
+			heard[line.id]=true
+			_show(g,line)
+			street.call_out(LINES[line.id])
+			break
+	last_progress=progress
+	street.ambience(g,progress,corners,0.0 if at_end else speed,delta)
 
-func _cue(g, i: int) -> void:
-	var old: Control = g.ui.get_node_or_null("BicycleCue")
-	if old!=null:
-		g.ui.remove_child(old)
-		old.queue_free()
-	if i<0:
-		return
-	var line: Dictionary=content.cues[i]
-	var panel := Panel.new()
-	panel.name="BicycleCue"
-	panel.position=Vector2(11,10)
-	panel.size=Vector2(258,65)
-	panel.mouse_filter=Control.MOUSE_FILTER_IGNORE
-	var box := StyleBoxFlat.new()
-	box.bg_color=Color("#222831f2")
-	box.border_color=Color("#b49059")
-	box.set_border_width_all(1)
-	box.set_corner_radius_all(6)
-	panel.add_theme_stylebox_override("panel",box)
-	g.ui.add_child(panel)
-	_text(panel,line.pinyin,Vector2(14,6),13,Color("#f3d2a3"))
-	_text(panel,line.hanzi,Vector2(13,22),23,Color("#fff5d8"))
-	_text(panel,line.arrow,Vector2(48,19),23,Color("#f9be74"))
-	_text(panel,content.speaker,Vector2(85,8),10,Color("#c9b38c"))
-	var gloss := _text(panel,line.english,Vector2(85,26),11,Color("#fff5df"))
-	gloss.size=Vector2(160,34)
-	gloss.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
-	var clip := Pronunciation.clip(line.hanzi)
-	if clip!=null:
-		var voice := AudioStreamPlayer.new()
-		voice.stream=clip
-		panel.add_child(voice)
-		var speak := Flashcard.audio_button(voice)
-		speak.position=Vector2(218,6)
-		speak.size=Vector2(32,23)
-		speak.tooltip_text="Hear "+str(line.pinyin)
-		panel.add_child(speak)
+func _clear_caption(street) -> void:
+	aside=-1
+	street.voice.stop()
+	if is_instance_valid(caption):
+		if caption.get_parent()!=null:
+			caption.get_parent().remove_child(caption)
+		caption.queue_free()
+	caption=null
 
-func _text(parent: Control, value: String, at: Vector2, height: int, tint: Color) -> Label:
-	var label := Label.new()
-	label.text=value
-	label.position=at
-	label.add_theme_font_size_override("font_size",height)
-	label.add_theme_color_override("font_color",tint)
-	label.mouse_filter=Control.MOUSE_FILTER_IGNORE
-	parent.add_child(label)
-	return label
+func _show(g, line: Dictionary) -> void:
+	caption=Caption.instantiate()
+	g.ui.add_child(caption)
+	caption.get_node("Arrow").text=line.get("arrow","")
+	var complete := true
+	var reading: HBoxContainer = caption.get_node("Reading")
+	if line.has("arrow"):
+		reading.size.x=105
+	var glosses := String(line.literal).split(" · ")
+	for index in line.words.size():
+		var word: String = line.words[index]
+		var units: String = g.book.understood([word]).reading
+		var known := not units.contains("?")
+		complete = complete and known
+		var column := VBoxContainer.new()
+		column.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		column.add_theme_constant_override("separation",0)
+		reading.add_child(column)
+		column.add_child(Ruby.new(word,units,16,10))
+		var gloss := Label.new()
+		gloss.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		gloss.text = glosses[index] if known else ""
+		gloss.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		gloss.add_theme_font_size_override("font_size",9)
+		gloss.add_theme_color_override("font_color",Color("#b7d1d1"))
+		column.add_child(gloss)
+	# An unlearned word never reveals its translation. The arrow and a
+	# landmark still make the turn playable without a vocabulary detour.
+	caption.get_node("Speaker").text=content.speaker if complete else content.hint_title
+	caption.get_node("Meaning").text=line.english if complete else line.hint

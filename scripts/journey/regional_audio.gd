@@ -5,6 +5,7 @@ const MUSIC := "res://assets/audio/music/exploration/"
 const BEDS := "res://assets/audio/ambience/exploration/"
 const BY_CHAPTER := {3:"suzhou",4:"hangzhou",5:"huangshan",6:"jingdezhen",7:"wuhan"}
 const BY_ROOM := {
+	"day_suzhou_noodle_alley":"suzhou",
 	"day_street":"shanghai","day_hall":"shanghai","day_platform":"shanghai",
 	"day_exit":"shanghai","day_cycle":"shanghai","day_bund":"shanghai","day_garden":"shanghai",
 	"day_yuyuan_bazaar":"shanghai","day_lujiazui":"shanghai","day_pearl_forecourt":"shanghai","day_pearl_lobby":"shanghai",

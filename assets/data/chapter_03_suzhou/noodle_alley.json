@@ -1,13 +1,19 @@
 {
   "speaker": "LIN TAO",
-  "invitation": "My aunt runs a little noodle shop down here. I’ve got a spare bike. Follow me, and I’ll call the turns.",
+  "hint_title": "LIN TAO   ·   CLUE",
+  "invitation": "My aunt runs a little noodle shop. Take my spare bike. Stay close and I’ll call the turns.",
   "revisit": "The shortcut still leads to the noodle shop. Want to ride the alley again?",
-  "arrival": "Here we are. Let’s leave the bikes by the wall. My aunt keeps the broth going all morning.",
-  "ready": "Park beside Tao · Enter the noodle shop",
+  "arrival": "See the little bowl by the door? My aunt always saves him a bit of fish. Come in before he eats yours.",
+  "ready": "Go inside for noodles",
   "following": "Follow Tao through the lanes",
   "cues": [
-    {"hanzi":"左","pinyin":"zuǒ","english":"Turn left at the wall.","arrow":"↑"},
-    {"hanzi":"右","pinyin":"yòu","english":"Turn right down this lane.","arrow":"→"},
-    {"hanzi":"右","pinyin":"yòu","english":"Right again. Look for the red lanterns.","arrow":"↓"}
+    {"id":"left","words":["往","左"],"voice":"往左！","english":"Left, onto the bridge!","hint":"Up over the canal","literal":"towards · left","arrow":"↑"},
+    {"id":"right","words":["往","右"],"voice":"往右！","english":"Right, by the shutters!","hint":"Past the wooden shutters","literal":"towards · right","arrow":"→"},
+    {"id":"again","words":["这边","往","右"],"voice":"这边，往右！","english":"Right, at the lanterns!","hint":"Down past the lanterns","literal":"this way · towards · right","arrow":"↓"}
+  ],
+  "asides":[
+    {"id":"fish","words":["看","鱼"],"voice":"看，鱼！","english":"Look at the fish!","hint":"By the railing…","literal":"look · fish","marker":"Koi"},
+    {"id":"cat","words":["小","猫","也","看见","了"],"voice":"小猫也看见了！","english":"The cat’s spotted them too!","hint":"My aunt’s best customer!","literal":"little · cat · also · see · [change]","marker":"Hunter"},
+    {"id":"regular","words":["它","在","等","我"],"voice":"它在等我。","english":"He’s waiting for me.","hint":"Who got here first?","literal":"he · [ongoing] · wait · me","marker":"Supper"}
   ]
 }

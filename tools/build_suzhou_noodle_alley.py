@@ -1,283 +1,247 @@
-"""Bake original 32 px stonework and an editable Suzhou alley. Python + Pillow."""
+"""Offline two-level back-lane recipe. No writes without explicit --replace."""
+import argparse
 from pathlib import Path
 from base64 import b64encode
 from struct import pack
 from random import Random
-from PIL import Image, ImageDraw
+from paint_noodle_ride import atlas
 
 ROOT = Path(__file__).resolve().parents[1]
-WORLD = (1152,640)
-R = Random(934)
-K = "suzhou_noodle_alley"
-ATLAS = f"assets/art/tilesets/{K}.png"
-KIT = f"assets/tilesets/{K}.tres"
-SCENE = f"scenes/chapter_03_suzhou/day_{K}.tscn"
-P = 32
+NAME = "suzhou_noodle_alley"
+ATLAS = f"assets/art/tilesets/{NAME}.png"
+KIT = f"assets/tilesets/{NAME}.tres"
+SCENE = f"scenes/chapter_03_suzhou/day_{NAME}.tscn"
+W,H = 66,39
+LANES = [(1,30,31,33), (28,8,31,33), (28,8,58,11), (55,8,58,29),
+         (54,26,64,30), (36,10,39,12)]
 
 
-def stone(i):
-    im=Image.new("RGBA",(32,32),"#4f5049")
-    d=ImageDraw.Draw(im)
-    for row in range(2):
-        y=row*16
-        base=("#8f8a78","#a19a85","#8c8a7d","#9b927e","#99947f","#888777")
-        a=(0, 32) if row==0 else (0,16,32)
-        for x,w in zip(a,a[1:]):
-            d.rectangle((x+(x>0),y+1,w-1,y+15),fill=base[(i+row+x)%len(base)])
-            d.line((x+1,y+1,w-2,y+1),fill="#b1a88f")
-            for _ in range((w-x)*2):
-                a,b=R.randrange(x,w),R.randrange(y+2,y+16)
-                d.point((a,b),fill=R.choice(("#a6a18c","#91907e","#78796c","#b6ab94")))
-    if i in (4,5):
-        for _ in range(24):
-            x,y=R.randrange(4,28),R.randrange(8,25)
-            d.line((x,y,x+2,y),fill=R.choice(("#62675a","#656653","#76765e")))
-    return im
+def walk(x,y):
+    return any(a<=x<c and b<=y<d for a,b,c,d in LANES)
 
 
-def eaves(i):
-    im=Image.new("RGBA",(32,32),("#41464b","#393f46","#424746","#393d40")[i])
-    d=ImageDraw.Draw(im)
-    for y in range(-6,34,9):
-        d.line((0,y,31,y),fill="#292f36",width=1)
-        for x in range(-4,34,8):
-            x+=(y//9%2)*2
-            d.line((x,y+1,x,y+8),fill="#232a31",width=2)
-            d.line((x+2,y+1,x+2,y+7),fill="#596066")
-            d.point((x+3,y+1),fill="#797a72")
-    return im
+def surface(x,y,r):
+    if walk(x,y):
+        if 28<=x<31 and 14<=y<25:
+            return 'StoneRamp',14+min(3,y-14,24-y)
+        edge = not all(walk(x+i,y+j) for i,j in [(-1,0),(1,0),(0,-1),(0,1)])
+        return 'Paving',r.randrange(4)+(4 if edge and r.randrange(3)>0 else 0)
+    if y>=33 or (17<=y<22 and x<52):
+        return 'Water',r.randrange(9,13)
+    if (11<=y<14 or 22<=y<25) and x<53:
+        return 'Court',13
+    return 'DarkTile',8
 
 
-def facade(w,h,kind):
-    im=Image.new("RGBA",(w,h))
-    d=ImageDraw.Draw(im)
-    paint=("#c7c0a9","#d1cab2","#c0bc9f","#c9c2a8")[kind]
-    def rect(x,y,X,Y,c):
-        d.rectangle((x,y,X,Y),fill=c)
-    d.rectangle((6,50,w-1,h-1),fill="#413e38",outline="#302e2b")
-    d.rectangle((3,48,w-8,h-11),fill=paint,outline="#716e62")
-    d.rectangle((4,h-42,w-9,h-12),fill="#77786a")
-    rect(4,h-13,w-9,h-10,"#a6a18b")
-    for _ in range(w*2):
-        x,y=R.randrange(5,w-9),R.randrange(52,h-12)
-        col=R.choice(("#a29b83","#a9a389","#b3aa91","#d9d1ba")) if y<h-42 else R.choice(("#73776b","#595e52","#838777"))
-        rect(x,y,x+R.randrange(0,3),y+R.randrange(0,2),col)
-    # Worn render exposes brick rather than painting the entire façade brown.
-    for _ in range(w//20):
-        x=R.randrange(6,w-16); y=R.choice((58,h-52,h-39))
-        for z in range(3):
-            rect(x-z*2,y+z*4,x+R.randrange(6,13),y+z*4+2,R.choice(("#8c7b6d","#a59580","#9f8b78")))
-    for x in range(10,w-14,28):
-        rect(x,h-35,x+18,h-33,"#5c6054")
-        rect(x+4,h-24,x+23,h-23,"#575b51")
-    # Dark clay roof in overlapping pitched courses.
-    rect(2,4,w-7,52,"#262c31")
-    rect(4,6,w-8,27,"#51585b")
-    rect(1,7,w-4,9,"#767971")
-    for y in range(10,53,7):
-        rect(3,y,w-7,y+3,"#40474d")
-        for x in range(6,w-7,7):
-            rect(x,y+2,x+2,y+6,"#282e34")
-            rect(x+3,y+2,x+3,y+5,"#656a66")
-    rect(0,53,w-2,59,"#242933")
-    rect(2,59,w-4,62,"#5d594e")
-    for x in range(9,w-8,7):
-        d.ellipse((x,52,x+4,56),fill="#666963",outline="#333a3d")
-    for side in (3,w-11):
-        for z in range(3):
-            rect(side,3+z*10,side+6,13+z*10,paint)
-            rect(side-1,2+z*10,side+7,5+z*10,"#333a3d")
-    # Patchy shutters, lattice, tiled vent and timber surrounds.
-    entrance=w//2
-    for x in [20,w-48]:
-        rect(x-2,82,x+28,113,"#716351")
-        rect(x,84,x+26,111,"#302d2d")
-        rect(x+4,86,x+22,106,"#857766" if kind==1 else "#c79563")
-        for dx in (4,12,20):
-            rect(x+dx,86,x+dx+2,107,"#4d4138")
-        for y in (90,98):
-            rect(x+3,y,x+23,y+2,"#4d4138")
-        rect(x-4,111,x+29,114,"#999681")
-    if kind==3:
-        # Fictional family noodle shop, not a replica of any named business.
-        rect(entrance-40,77,entrance+40,h-15,"#462c32")
-        rect(entrance-34,86,entrance+34,h-15,"#38333a")
-        rect(entrance-27,91,entrance+27,h-15,"#664b3b")
-        rect(entrance-25,92,entrance+25,107,"#be8550")
-        rect(entrance-40,h-26,entrance+40,h-23,"#958470")
-        for x in (entrance-30,entrance+30):
-            rect(x-3,81,x+3,h-17,"#985c43")
-            rect(x-4,h-19,x+4,h-14,"#858579")
-        rect(entrance-32,59,entrance+32,78,"#755243")
-        rect(entrance-30,61,entrance+30,75,"#312e33")
-        for x in (entrance-50,entrance+36):
-            rect(x+6,70,x+7,85,"#3a3030")
-            d.ellipse((x,77,x+13,93),fill="#bd4d36",outline="#702f30")
-            rect(x+3,80,x+5,90,"#e17447")
-            rect(x+6,93,x+7,96,"#b7804f")
-        # Bowls on the service window and a pair of low red stools.
-        for x in (18,32,w-33):
-            d.arc((x,113,x+11,122),0,180,fill="#eee4cb",width=2)
-            rect(x,116,x+10,116,"#efe6cf")
-        for x in (25,w-37):
-            rect(x,h-18,x+13,h-14,"#af6852")
-            rect(x+2,h-15,x+3,h-9,"#5e3a34")
-            rect(x+10,h-15,x+11,h-9,"#5e3a34")
-    else:
-        rect(entrance-18,85,entrance+18,h-12,"#6b5e50")
-        rect(entrance-14,87,entrance+14,h-16,"#4f463e")
-        for x in range(entrance-12,entrance+14,5):
-            rect(x,89,x,h-19,"#65584a")
-        rect(entrance-21,h-16,entrance+21,h-13,"#9d9781")
-        d.ellipse((entrance+3,h-37,entrance+8,h-31),fill="#af9770",outline="#373333")
-        rect(entrance-31,89,entrance-28,h-16,"#828a75")
-        rect(entrance-30,h-30,entrance-20,h-27,"#717a67")
-        if kind in (0,2):
-            q=12
-            for x in range(q,q+40):
-                y=66+((x-q)*(q+40-x))//180
-                d.point((x,y),fill="#534b3c")
-            for x,dy,col in ((15,16,"#b37460"),(27,17,"#7f9993"),(42,18,"#aba48d")):
-                rect(x,67,x+9,67+dy,col)
-                rect(x+2,71,x+2,67+dy,"#c2b8a2")
-    return im
-
-
-def flora():
-    im=Image.new("RGBA",(64,64))
-    d=ImageDraw.Draw(im)
-    d.ellipse((3,48,59,62),fill=(36,43,37,98))
-    d.polygon(((19,43),(48,43),(43,62),(23,62)),fill="#796858",outline="#443b35")
-    d.rectangle((18,41,49,46),fill="#a48870",outline="#504537")
-    d.line((33,43,34,16),fill="#5a5a41",width=3)
-    for i in range(115):
-        x,y=R.randrange(8,58),R.randrange(8,45)
-        if ((x-33)/25)**2+((y-28)/19)**2<1:
-            d.rectangle((x,y,x+3,y+2),fill=R.choice(("#404d37","#596749","#6d7950","#8c9464","#516354")))
-    return im
-
-
-def shopkit():
-    im=Image.new("RGBA",(512,320))
-    cells=[]
-    for i in range(6):
-        im.paste(stone(i),(i*32,0))
-        cells.append((i,0))
-    for i in range(4):
-        im.paste(eaves(i),((i+6)*32,0))
-        cells.append((i+6,0))
-    fac=[(0,32,160,160,0),(160,32,176,160,1),(336,32,176,160,2),(0,192,192,128,3)]
-    for x,y,w,h,i in fac:
-        im.paste(facade(w,h,i),(x,y))
-    im.paste(flora(),(192,192))
-    im.save(ROOT/ATLAS,optimize=True)
-    (ROOT/KIT).write_text(
-        f'[gd_resource type="TileSet" format=3]\n\n[ext_resource type="Texture2D" path="res://{ATLAS}" id="Art"]\n\n'
-        '[sub_resource type="TileSetAtlasSource" id="Tiles"]\ntexture = ExtResource("Art")\ntexture_region_size = Vector2i(32, 32)\n'
-        +'\n'.join(f"{x}:{y}/0 = 0" for x,y in cells)
-        +'\n\n[resource]\ntile_size = Vector2i(32, 32)\nsources/0 = SubResource("Tiles")\n'
-    )
-    return [tuple(item[:4]) for item in fac]+[(192,192,64,64)]
-
-
-def node(name, typ, parent, body):
-    return f'[node name="{name}" type="{typ}" parent="{parent}"]\n{body}\n\n'
-
-
-def build(refs):
-    sub=''
-    layout=''
-    for i,(x,y,w,h) in enumerate(refs):
-        sub+=f'[sub_resource type="AtlasTexture" id="Piece{i}"]\natlas = ExtResource("Art")\nregion = Rect2({x}, {y}, {w}, {h})\n\n'
-    mask=[
-        (1,14,14,18), # approach at the canal lane
-        (10,7,14,17), # northward leg and a widened stone corner
-        (10,7,28,11), # lane behind the kitchens
-        (24,7,28,15), # last turn down beside the noodle shop
-        (23,12,30,15), # family shop forecourt
-        (7,13,9,16), # weathered yard / optional alcove
-        (17,10,19,12), # bins at the mouth of a side lane
-    ]
-    walk=lambda x,y:any(a<=x<c and b<=y<d for a,b,c,d in mask)
-    for name,match in (("Paving",True),("OverlappingRoof",False)):
-        data=bytearray(pack("<h",0))
-        for y in range(20):
-            for x in range(36):
-                if walk(x,y)==match:
-                    # variation with more damp patches around wall edges
-                    edge=not all(walk(x+dx,y+dy) for dx,dy in ((-1,0),(1,0),(0,-1),(0,1)))
-                    pick=R.choice([0,1,2,3,4,5] if edge else [0,1,2,3]) if match else R.randrange(6,10)
-                    data.extend(pack("<hhhhhh",x,y,0,pick,0,0))
-        layout+=node(name,"TileMapLayer","Environment",f'tile_map_data = PackedByteArray("{b64encode(data).decode()}")\ntile_set = ExtResource("Kit")')
-    def piece(name,i,x,y):
-        _,_,w,h=refs[i]
-        return node(name,"TextureRect","Environment",f'offset_left = {x}.0\noffset_top = {y}.0\noffset_right = {x+w}.0\noffset_bottom = {y+h}.0\nmouse_filter = 2\ntexture = SubResource("Piece{i}")')
-    for name,i,x,y in (
-        ("CanalWeaver",1,0,278),("RearKitchen",0,167,282),("RearStoreRoom",2,3,99),
-        ("LongWall",0,166,96),("Stationer",1,324,64),("CurtainedWindow",2,491,64),
-        ("TeaSupplies",0,660,64),("UpstairsHome",1,822,64),("TopCorner",2,986,64),
-        ("BasketMaker",0,463,319),("SmallHome",2,609,320),("FamilyNoodles",3,922,326),
-        ("ForecourtPot",4,924,429),("CourtyardPot",4,238,406),("UpperKettle",4,553,309),
-        ("NearRoof",1,7,575),("NearCornerRoof",2,181,575),("NearWing",0,360,574),
-        ("EasternRoof",2,488,522),("EastWing",0,658,516),("BackGate",1,831,531),
-    ):
-        layout+=piece(name,i,x,y)
-    layout+=node("ShopSign","Label","Environment",
-        'offset_left = 952.0\noffset_top = 386.0\noffset_right = 1083.0\nmouse_filter = 2\n'
-        'theme_override_colors/font_color = Color(0.99, 0.81, 0.53, 1)\n'
-        'theme_override_fonts/font = ExtResource("Font")\ntheme_override_font_sizes/font_size = 13\ntext = "面馆"\nhorizontal_alignment = 1')
-    # Compile rectangular collision coverage from contiguous non-lane runs.
-    groups=[]
+def obstacles():
+    # Join the non-rideable spans vertically before baking static collision bodies.
     current={}
-    for row in range(21):
+    for row in range(H+1):
         spans=[]
         start=-1
-        for x in range(37):
-            if x<36 and row<20 and not walk(x,row):
-                if start<0:start=x
+        for x in range(W+1):
+            if x<W and row<H and not walk(x,row):
+                if start<0: start=x
             elif start>=0:
                 spans.append((start,x))
                 start=-1
         for span,y in list(current.items()):
             if span not in spans:
-                groups.append((span[0]*32,y*32,span[1]*32,row*32))
+                yield span[0]*32,y*32,span[1]*32,row*32
                 current.pop(span)
         for span in spans:
             current.setdefault(span,row)
-    layout+=node("Collisions","Node2D",".","")
-    for j,(x,y,X,Y) in enumerate(groups):
-        key=f"Block{j}"
-        sub+=f'[sub_resource type="RectangleShape2D" id="{key}"]\nsize = Vector2({X-x}, {Y-y})\n\n'
-        layout+=node(key,"StaticBody2D","Collisions",f"position = Vector2({(X+x)/2}, {(Y+y)/2})")
-        layout+=node("Shape","CollisionShape2D","Collisions/"+key,f'shape = SubResource("{key}")')
-    for group, markers in (
-        ("SpawnPoints", {"suzhou_noodle_alley":(114,518)}),
-        ("Objectives", {"suzhou_noodle_alley":(887,428)}),
-        ("Exits", {"suzhou_noodle_alley_together":(67,518)}),
-        ("RidePath", {"LeadStart":(165,513),"LeftTurn":(386,513),"RightTurn":(386,280),
-                      "FinalTurn":(835,280),"BikeRack":(835,433),"ShopThreshold":(897,428)})):
-        layout+=node(group,"Node2D",".","")
-        for name,(x,y) in markers.items():
-            layout+=node(name,"Marker2D",group,f"position = Vector2({x}, {y})")
-    root=f'''[gd_scene format=3]
+
+
+def node(name,typ,parent,body=""):
+    return f'[node name="{name}" type="{typ}" parent="{parent}"]\n{body}\n\n'
+
+
+def build():
+    r=Random(83)
+    sheet,refs=atlas()
+    sheet.save(ROOT/ATLAS,optimize=True)
+    (ROOT/KIT).write_text(
+        f'[gd_resource type="TileSet" format=3]\n\n[ext_resource type="Texture2D" path="res://{ATLAS}" id="Art"]\n\n'
+        '[sub_resource type="TileSetAtlasSource" id="Tiles"]\ntexture = ExtResource("Art")\ntexture_region_size = Vector2i(32, 32)\n'
+        +'\n'.join(f'{x}:0/0 = 0' for x in range(18))
+        +'\n\n[resource]\ntile_size = Vector2i(32, 32)\nsources/0 = SubResource("Tiles")\n')
+    ext = f'''[gd_scene format=3]
 
 [ext_resource type="Texture2D" path="res://{ATLAS}" id="Art"]
 [ext_resource type="TileSet" path="res://{KIT}" id="Kit"]
-[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="Font"]
+[ext_resource type="Texture2D" path="res://assets/art/props/pingjiang.png" id="Ping"]
+[ext_resource type="Texture2D" path="res://assets/art/props/sampan.png" id="Sampan"]
+[ext_resource type="Texture2D" path="res://assets/art/vehicles/shared_cycle.png" id="Cycle"]
+[ext_resource type="Script" path="res://scripts/chapter_03_suzhou/noodle_street.gd" id="Street"]
 
-'''+sub+'''[node name="SuzhouNoodleAlley" type="Node2D"]
+'''
+    for key,path in [('Tyres','ambience/noodle_ride/spokes'),('Kitchen','ambience/noodle_ride/kitchen'),
+                     ('Windows','ambience/noodle_ride/lane'),('Water','ambience/exploration/canal')]:
+        ext+=f'[ext_resource type="AudioStream" path="res://assets/audio/{path}.ogg" id="{key}"]\n'
+    sub='[sub_resource type="AtlasTexture" id="FrontBike"]\natlas = ExtResource("Cycle")\nregion = Rect2(128,0,64,64)\n\n'
+    refs.update({'Willow':(640,0,128,160),'Produce':(192,160,128,64),'Petals':(0,160,96,64)})
+    for name,(x,y,w,h) in refs.items():
+        source='Ping' if name in ('Willow','Produce','Petals') else 'Art'
+        sub+=f'[sub_resource type="AtlasTexture" id="{name}"]\natlas = ExtResource("{source}")\nregion = Rect2({x}, {y}, {w}, {h})\n\n'
+    sub+='''[sub_resource type="SpriteFrames" id="Breeze"]
+animations = [{
+"frames": [{"duration": 1.0, "texture": SubResource("Laundry0")}, {"duration": 1.0, "texture": SubResource("Laundry1")}, {"duration": 1.0, "texture": SubResource("Laundry2")}, {"duration": 1.0, "texture": SubResource("Laundry1")}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]
+
+'''
+    sub+=sub[sub.index('[sub_resource type="SpriteFrames"'):].replace('"Breeze"','"Dry"').replace('Laundry','Drying')
+    mist=', '.join('{"duration": 1.0, "texture": SubResource("Steam%d")}'%j for j in range(6))
+    sub+='[sub_resource type="SpriteFrames" id="Broth"]\nanimations = [{"frames": ['+mist+'], "loop": true, "name": &"default", "speed": 7.0}]\n\n'
+    layout=f'''[node name="SuzhouNoodleAlley" type="Node2D"]
 texture_filter = 1
+script = ExtResource("Street")
 metadata/native_chunks = PackedStringArray("airport_floor", "native_suzhou_noodle_alley")
 metadata/world_origin_x = 0
-metadata/world_width = 1152
-metadata/world_height = 640
+metadata/world_width = {W*32}
+metadata/world_height = {H*32}
 metadata/scroll_x = true
 metadata/native_click_navigation = true
 
 [node name="Environment" type="Node2D" parent="."]
 
 '''
-    (ROOT/SCENE).write_text((root+layout).rstrip()+"\n")
+    grids={}
+    for y in range(H):
+        for x in range(W):
+            name,i=surface(x,y,r)
+            grids.setdefault(name,bytearray(pack('<h',0))).extend(pack('<hhhhhh',x,y,0,i,0,0))
+    for name,grid in grids.items():
+        layout+=node(name,'TileMapLayer','Environment',f'tile_map_data = PackedByteArray("{b64encode(grid).decode()}")\ntile_set = ExtResource("Kit")')
+    def piece(label,kind,x,y,extra=''):
+        nonlocal layout
+        resource='ExtResource' if kind=='Sampan' else 'SubResource'
+        layout+=node(label,'Sprite2D','Environment/'+group,
+                     f'position = Vector2({x}, {y})\ntexture = {resource}("{kind}")\ncentered = false\n{extra}')
+    def row(x,y,variants):
+        for index,v in enumerate(variants):
+            xx=x+index*192
+            key=f'Bay{index}'
+            piece(key,'Home'+v if v.isdigit() else 'Lattice',xx,y-(160 if v.isdigit() else 128))
+            piece(key+'Shade','Shadow',xx,y)
+    group='RiverSteps'
+    layout+=node(group,'Node2D','Environment')
+    for i in range(33):
+        piece(f'SouthBank{i}','Quay',64*i,1033)
+    for i in range(26):
+        if i not in (14,15):
+            piece(f'NorthBank{i}','Quay',64*i,521)
+            piece(f'FarQuay{i}','Quay',64*i,680)
+    piece('EastEmbankment','Quay',992,521)
+    piece('UnderEastBank','Quay',992,680)
+    piece('BridgeCast','WaterShade',1019,580)
+    piece('BridgeCastLeft','WaterShade',803,580,'flip_h = true')
+    for i,x in enumerate([32,300,676,921,1432]):
+        piece('BoughShadow'+str(i),'Leaves',x,946 if i<3 else 232)
+    for i,(x,y) in enumerate([(490,599),(1134,629),(548,1096),(1370,584)]):
+        piece(f'Sampan{i}','Sampan',x,y)
+    for i,(x,y) in enumerate([(173,1098),(230,1110),(276,1101),(803,608),(1040,641),(1088,623)]):
+        piece(f'Fish{i}','Koi',x,y)
+    piece('LeftRamp','Terrace',864,448)
+    piece('RightRamp','Terrace',992,448,'flip_h = true')
+    group='WatersideHomes'
+    layout+=node(group,'Node2D','Environment')
+    row(-79,953,'105L0')
+    piece('Herbs','Potted',128,899)
+    piece('Vines','Petals',275,897)
+    piece('Baskets','Produce',394,897)
+    piece('PocketGarden','Garden',559,780)
+    piece('TreeAtWater','Willow',5,798)
+    piece('BackDoor','Potted',791,898)
+    piece('NarrowGate','Home5',993,954)
+    piece('KitchenWall','Lattice',993,797)
+    piece('Climber','Garden',1010,694)
+    group='NorthAlley'
+    layout+=node(group,'Node2D','Environment')
+    row(643,251,'501L2015')
+    for i,x in enumerate([1012,1101,1281,1562,1664,1972]):
+        piece(f'Boxes{i}','Petals' if i%2 else 'Potted',x,194)
+    piece('HighTree','Willow',740,97)
+    piece('PlasterGarden','Garden',1188,61)
+    piece('CornerShops','Produce',1390,198)
+    piece('Canopy','Garden',1855,71)
+    group='TerracedCourt'
+    layout+=node(group,'Node2D','Environment')
+    for i,(x,y) in enumerate([(674,342),(641,398),(991,364),(1080,382),(1270,380),(1350,368),
+                              (1492,378),(1585,360),(1641,400),(732,711),(657,705),(1150,711)]):
+        piece(f'Laurel{i}','Garden',x,y)
+    for i,x in enumerate([702,996,1188,1380,1572]):
+        piece(f'Rear{i}','Lattice' if i%2 else 'Home5',x,409 if i%2 else 377)
+    piece('WestEdge','Stair',701,345)
+    piece('EastEdge','Stair',992,345)
+    piece('DryingYard','Stair',1192,364)
+    piece('RoofGarden','Stair',1384,345)
+    piece('Sill','Stair',1568,345)
+    piece('RiversideTree','Willow',716,415)
+    piece('Hunter','Resident',1026,667,'flip_h = true')
+    piece('CatShore','Potted',1051,475)
+    piece('CatSteps','Stair',993,686)
+    piece('WestSteps','Stair',675,675)
+    group='FamilyCourt'
+    layout+=node(group,'Node2D','Environment')
+    for i,(x,y,kind) in enumerate([(1568,546,'Home1'),(1857,353,'Home5'),(1857,520,'Lattice'),
+                                  (1568,708,'Home0'),(1857,672,'Home4'),(1568,868,'Lattice')]):
+        piece(f'LaneHouse{i}',kind,x,y)
+    piece('Basin','Potted',1852,483)
+    piece('KitchenGarden','Garden',1981,517)
+    piece('Post','Potted',1681,647)
+    piece('KitchenTree','Willow',2012,681)
+    piece('Window','Petals',1657,812)
+    piece('Lucky','Resident',1993,818)
+    piece('LittleBowl','Dish',1968,830)
+    piece('ShopShade','Shadow',1857,832)
+    piece('BikeStand','Rack',1732,916)
+    piece('ParkedCycle','FrontBike',1723,891,'visible = false')
+    piece('CourtCanopy','Garden',2010,211)
+    piece('DoorShadow','Leaves',1973,821)
+    piece('Pot','Potted',1683,885)
+    piece('RearTree','Garden',1950,942)
+    piece('SmallStoop','Stair',1791,948)
+    layout+=node('SoupPot','AnimatedSprite2D','Environment/'+group,
+                 'position = Vector2(1972, 762)\nsprite_frames = SubResource("Broth")\nautoplay = "default"')
+    lines=[(866,823),(864,367),(1728,427),(1730,593)]
+    for i,(x,y) in enumerate(lines):
+        piece('LaundryShade'+str(i),'Cast',x+7,y+47)
+    group='Strings'
+    layout+=node(group,'Node2D','Environment','z_index = 1')
+    for i,(x,y) in enumerate(lines):
+        frames = 'Dry' if i%2 else 'Breeze'
+        layout+=node(f'Washing{i}','AnimatedSprite2D','Environment/'+group,
+                    f'position = Vector2({x},{y})\nsprite_frames = SubResource("{frames}")\ncentered = false\nautoplay = "default"\nspeed_scale = {0.72+0.1*i:.2f}')
+    for group,markers in (
+        ('SpawnPoints',{'suzhou_noodle_alley':(114,1008)}),
+        ('Objectives',{'suzhou_noodle_alley':(1936,869)}),
+        ('Exits',{'suzhou_noodle_alley_together':(67,1008)}),
+        ('RidePath',{'LeadStart':(181,1008),'LeftTurn':(944,1008),'RightTurn':(944,304),
+                     'FinalTurn':(1808,304),'BikeRack':(1784,903)}),
+        ('Conversation',{'Koi':(242,1008),'Hunter':(944,850),'Supper':(1808,517)})):
+        layout+=node(group,'Node2D','.')
+        for name,(x,y) in markers.items():
+            layout+=node(name,'Marker2D',group,f'position = Vector2({x}, {y})')
+    layout+=node('Soundscape','Node','.')
+    for key in ['Tyres','Kitchen','Windows','Water']:
+        layout+=node(key,'AudioStreamPlayer','Soundscape',f'stream = ExtResource("{key}")\nvolume_db = -55.0')
+    layout+=node('Tao','AudioStreamPlayer','Soundscape')
+    layout+=node('Collisions','Node2D','.')
+    for i,(x,y,X,Y) in enumerate(obstacles()):
+        key=f'Block{i}'
+        sub+=f'[sub_resource type="RectangleShape2D" id="{key}"]\nsize = Vector2({X-x}, {Y-y})\n\n'
+        layout+=node(key,'StaticBody2D','Collisions',f'position = Vector2({(X+x)/2}, {(Y+y)/2})')
+        layout+=node('Shape','CollisionShape2D','Collisions/'+key,f'shape = SubResource("{key}")')
+    (ROOT/SCENE).write_text((ext+'\n'+sub+layout).rstrip()+'\n')
 
-if __name__ == "__main__":
-    build(shopkit())
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--replace',action='store_true',help='Explicitly replace native scene and tile assets')
+    if not parser.parse_args().replace:
+        parser.error('This recipe overwrites the saved alley. Inspect local edits first, then pass --replace.')
+    build()
