@@ -7,7 +7,6 @@ const CULL_MARGIN := 192.0
 
 @onready var camera: Camera3D = $World/Camera
 @onready var district: Node3D = $World/District
-@onready var willows: Node3D = $World/Willows
 @onready var sampans: Node3D = $World/SampanFleet
 
 var _sampan_moorings: Array[float] = []
@@ -44,8 +43,6 @@ func track_camera(origin: Vector2) -> void:
 	var bounds := Rect2(origin, size).grow(CULL_MARGIN)
 	for boat: Node3D in sampans.get_children():
 		boat.visible = bounds.has_point(map_point(boat.global_position))
-	for tree: Node3D in willows.get_children():
-		tree.visible = bounds.has_point(map_point(tree.global_position))
 	for prop: Node3D in district.get_children():
 		prop.visible = bounds.has_point(map_point(prop.global_position))
 		if prop.has_meta("plaque"):

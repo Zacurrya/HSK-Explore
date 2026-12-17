@@ -78,6 +78,10 @@ func _run() -> void:
 			wins += 1
 			break
 		await create_timer(.82).timeout
+		# First-arrival scenes have skippable establishing shots, longer than the fade.
+		if is_instance_valid(game.chapter.station_arrival_view):
+			await game.chapter.station_arrival_view.finished
+			await create_timer(.62).timeout
 		assert(game.chapter.stage!=stage,"Did not advance from "+stage)
 	assert(riders==4 and wins==4 and seen.has("yellow_crane_floor_05"))
 	for location in ["optics_valley_pedestrian_street","optics_valley_skybridge","dream_plaza_food_entertainment"]:

@@ -1,5 +1,8 @@
 extends Node2D
 const PixelUI := preload("res://scripts/ui/pixel_ui.gd")
+const PreviewStrip := preload("res://scenes/ui/scene_preview_strip.tscn")
+const PreviewCatalog := preload("res://scripts/journey/scene_preview_catalog.gd")
+const PREVIEW_PICKER := "res://scenes/ui/scene_preview_picker.tscn"
 const SentenceInput := preload("res://scripts/ui/sentence_input.gd")
 
 @export var starting_stop := 0
@@ -83,6 +86,7 @@ var page := 0
 var book_only := false
 var review_location := "Tea Lane"
 var resume := false
+var preview_entry: Array = []
 var review_active := false
 var feedback: PanelContainer
 signal book_closed
@@ -106,6 +110,9 @@ func _ready() -> void:
 	music.finished.connect(music.play)
 	get_viewport().size_changed.connect(_center)
 	_center()
+	if is_scene_preview():
+		_start_scene_preview()
+		return
 	if book_only:
 		art.hide()
 		current = {"source":review_location}
@@ -119,8 +126,7 @@ func _ready() -> void:
 		# The previous route put counting after the exit. Resume before it if still untaught.
 		if book.route.stops[stop].source=="S06-exit" and not book.records.has("个"):
 			stop = book.route.stops.find_custom(func(s): return s.source=="S06")
-		art.avatar = book.avatar
-		art.traveller = Traveller.player_sheet(book.avatar,book.look)
+		_apply_saved_traveller()
 		art.feet.x = Art.zone(book.route.stops[stop].source)*640+52
 		art.picked = stop >= book.route.stops.find_custom(func(s): return s.source == "S06")
 		_enter()
@@ -135,6 +141,60 @@ func _ready() -> void:
 		stop = clampi(starting_stop,0,book.route.stops.size()-1)
 		art.feet.x = Art.zone(book.route.stops[stop].source)*640+52
 		_bag()
+
+func is_scene_preview() -> bool:
+	return not preview_entry.is_empty()
+
+func _apply_saved_traveller() -> void:
+	art.avatar = book.avatar
+	art.traveller = Traveller.player_sheet(book.avatar,book.look)
+
+func _start_scene_preview() -> void:
+	# This instance loaded the current passport into its own ConfigFile. All
+	# subsequent changes go to that disposable object, never the campaign file.
+	book.memory_only = true
+	_apply_saved_traveller()
+	var mode: String = preview_entry[1]
+	var id: String = preview_entry[2]
+	art.face = 0
+	_music("night_gate")
+	match mode:
+		"arrival":
+			stop = book.route.stops.find_custom(func(entry): return entry.source==id)
+			if stop<0:
+				_preview_unavailable()
+				return
+			art.feet.x = Art.zone(id)*640+52
+			_enter()
+		"chapter", "airport":
+			if not chapter.stops.has(id):
+				_preview_unavailable()
+				return
+			stop = book.route.stops.size() if mode=="chapter" else book.route.stops.find_custom(func(entry): return entry.source=="S02-water")
+			chapter.game = self
+			chapter.active = true
+			chapter.enter(id)
+		"shop":
+			stop = book.route.stops.size()
+			hotel_journey.enter_night_shop()
+		_:
+			_preview_unavailable()
+			return
+	art.locations.sync_camera(art)
+	if not is_instance_valid(art.locations.current):
+		_preview_unavailable()
+		return
+	art.queue_redraw()
+	var strip := PreviewStrip.instantiate()
+	add_child(strip)
+	strip.get_node("Dock/SceneList").pressed.connect(_return_to_preview_picker)
+
+func _preview_unavailable() -> void:
+	PreviewCatalog.notice = "This entrance is unavailable in this build."
+	call_deferred("_return_to_preview_picker")
+
+func _return_to_preview_picker() -> void:
+	get_tree().change_scene_to_file(PREVIEW_PICKER)
 
 func _center() -> void:
 	position = ((get_viewport_rect().size - Vector2(640,360))/2).floor()
@@ -529,10 +589,14 @@ func _phone() -> void:
 	phone_apps.open(self)
 
 func _toggle_phone_sound() -> void:
+	if is_scene_preview():
+		return
 	Sound.toggle()
 	_phone()
 
 func _switch_voice(voice: String) -> void:
+	if is_scene_preview():
+		return
 	var config := ConfigFile.new()
 	config.load("user://pronunciation.cfg")
 	var voices := ["female","male","both"]
@@ -573,6 +637,11 @@ func _menu() -> void:
 
 func _near() -> bool:
 	return interactions._near()
+
+func _input(event: InputEvent) -> void:
+	if is_scene_preview() and event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		_return_to_preview_picker()
 
 func _unhandled_input(event: InputEvent) -> void:
 	player_motion.handle_input(event)

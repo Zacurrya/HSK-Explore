@@ -1,9 +1,10 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://assets/art/vehicles/rolling_stock/transrapid_cab.glb" id="Cab"]
-[ext_resource type="PackedScene" path="res://assets/art/vehicles/rolling_stock/transrapid_coach.glb" id="Coach"]
-
 [ext_resource type="PackedScene" path="res://assets/art/vehicles/rolling_stock/transrapid_boarding.glb" id="Boarding"]
+[ext_resource type="PackedScene" path="res://assets/art/vehicles/rolling_stock/transrapid_coach.glb" id="Coach"]
+[ext_resource type="PackedScene" path="res://assets/art/vehicles/rolling_stock/transrapid_section4.glb" id="Section4"]
+[ext_resource type="PackedScene" path="res://assets/art/vehicles/rolling_stock/transrapid_tail.glb" id="Tail"]
 [ext_resource type="Script" path="res://scripts/journey/rail_view.gd" id="Track"]
 
 [node name="MaglevPlatformStock" type="SubViewportContainer"]
@@ -33,15 +34,26 @@ current = true
 [node name="PoweredCab" parent="Render/Maglev" instance=ExtResource("Cab")]
 position = Vector3(2.3333333, -8.1419071, 0)
 scale = Vector3(0.4563492, 1.14, 1)
+metadata/interactable_car = 1
+metadata/door_at = Vector3(21, 1, 1.85)
 
 [node name="Section2" parent="Render/Maglev" instance=ExtResource("Boarding")]
-position = Vector3(13.6507937, -8.1419071, 0)
-scale = Vector3(0.1932162, 1.14, 1)
+position = Vector3(13.734039, -8.1419071, 0)
+scale = Vector3(0.225134409, 1.14, 1)
+metadata/interactable_car = 2
+metadata/door_at = Vector3(17.65, 1, 1.85)
 
 [node name="Section3" parent="Render/Maglev" instance=ExtResource("Coach")]
-position = Vector3(18.4425548, -8.1419071, 0)
-scale = Vector3(0.2328942, 1.14, 1)
+position = Vector3(19.359039, -8.1419071, 0)
+scale = Vector3(0.225134409, 1.14, 1)
+metadata/interactable_car = 3
+metadata/door_at = Vector3(17.65, 1, 1.85)
 
-[node name="TailSection" parent="Render/Maglev" instance=ExtResource("Coach")]
-position = Vector3(24.2183314, -8.1419071, 0)
-scale = Vector3(0.2328942, 1.14, 1)
+[node name="Section4" parent="Render/Maglev" instance=ExtResource("Section4")]
+position = Vector3(24.984039, -8.1419071, 0)
+scale = Vector3(0.225134409, 1.14, 1)
+
+[node name="TailSection" parent="Render/Maglev" instance=ExtResource("Tail")]
+position = Vector3(36.300706, -8.1419071, 0)
+rotation_degrees = Vector3(0, 180, 0)
+scale = Vector3(0.225134409, 1.14, 1)

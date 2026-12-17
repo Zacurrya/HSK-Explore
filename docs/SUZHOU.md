@@ -88,3 +88,14 @@ The canal's open wooden sampan has a hollow hull, gunwales, floorboards and sepa
 In `day_pingjiang.tscn`, the two **World → SampanFleet** instances share the live district camera with the bridges and houses. Their authored positions and short excursions keep them in the clear reaches between low bridges. The two active boats in the lesson are instances in `scenes/chapter_03_suzhou/parts/canal_hull_stage.tscn`. Just their hulls use 3D; the original actor, oar, obstacle, fish and question positions remain unchanged. No boat changes the walkable shore or the answer logic.
 
 To rebuild, run `python3 tools/draw_sampan_paint.py /tmp/sampan-paint.png`, then `blender -b --factory-startup -P tools/build_sampan.py -- /tmp/sampan.glb /tmp/sampan-paint.png`. Use a fresh export path and preserve the GLB's embedded-texture import setting. `tests/painted_sampan.gd` checks the shared hierarchy, embedded paint/UVs, vessel clearance and game-projection anchors. `tests/suzhou.gd` checks the whole listening/steering and fish-counting sequence.
+
+### Pingjiang bank details
+
+The near canal uses the existing ashlar palette and matching wet returns at
+each bridge approach, with a short shadow under the landward canal cap. The
+ten painted willow sprites keep their original bank feet and rear/front draw
+positions; the buildings and navigation are untouched. The [Suzhou gazetteer
+describes the surviving mix of beam bridges and arched crossings](https://dfzb.suzhou.gov.cn/dfzb/fzxh/200912/172b306a013345eda47bec40af6fd85b.shtml)
+and [the mottled landings, stone rails and houses against the
+canal](https://dfzb.suzhou.gov.cn/dfzb/fzxh/202109/c4b0ffee88744ab3a80a643f25fca382.shtml).
+These are the visual references rather than a literal reconstruction of one bridge.

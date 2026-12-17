@@ -181,6 +181,12 @@ func sync_camera(art) -> void:
 			if has_chunk("maglev_platform"):
 				var train := rolling_stock.get_node("Render/Maglev") as Node3D
 				train.position.x = art.maglev_platform_shift()/24.0
+				# The Train Door is a mesh in section 2, not a platform overlay.
+				var door := train.get_node("Section2/DepartureDoor") as MeshInstance3D
+				door.visible = art.ride>=0.0
+				var open_fraction := 1.0-smoothstep(0.0,0.18,art.ride)
+				door.position.x = -2.25*open_fraction if door.visible else 0.0
+				door.position.z = -.24*open_fraction if door.visible else 0.0
 	if has_chunk("native_terminal_strip"):
 		var jet := current.get_node_or_null("Environment/pudong_corridor/Environment/ApronJet") as TextureRect
 		if jet != null:

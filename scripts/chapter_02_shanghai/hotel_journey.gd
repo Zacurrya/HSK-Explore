@@ -327,13 +327,14 @@ func _night_leave_hotel() -> void:
 
 func _night_shop_arrival() -> void:
 	game._clear()
-	await game.fade.cross(func():
-		game.art.room = "convenience_store"
-		game.art.feet = game.art.location_point("SpawnPoints/Initial",Vector2(320,308))
-		if is_instance_valid(game.rain_audio):
-			game.rain_audio.stop()
-		_night_walk("S12-night-bread","7-ELEVEN","Collect bread from the shelf")
-	)
+	await game.fade.cross(enter_night_shop)
+
+func enter_night_shop() -> void:
+	game.art.room = "convenience_store"
+	game.art.feet = game.art.location_point("SpawnPoints/Initial",Vector2(320,308))
+	if is_instance_valid(game.rain_audio):
+		game.rain_audio.stop()
+	_night_walk("S12-night-bread","7-ELEVEN","Collect bread from the shelf")
 
 func _night_water_shelf() -> void:
 	game._note("",content["night_water_shelf_text"],game._queue_vocab.bind(content["night_water_shelf_tokens"],0,_night_walk.bind("S12-night-cashier","7-ELEVEN",content["night_walk_interact_text_11"])))

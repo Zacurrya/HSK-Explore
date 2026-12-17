@@ -1,0 +1,861 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/chapter_02_shanghai/pearl_approach.gd" id="Move"]
+[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="Font"]
+[ext_resource type="PackedScene" path="res://assets/art/props/shanghai/oriental_pearl.glb" id="Pearl"]
+[ext_resource type="PackedScene" path="res://scenes/chapter_02_shanghai/parts/pearl_gate_one.tscn" id="Gate"]
+[ext_resource type="Shader" path="res://scripts/chapter_02_shanghai/pearl_silhouette.gdshader" id="Ink"]
+
+[sub_resource type="ShaderMaterial" id="InkOverlay"]
+shader = ExtResource("Ink")
+
+[sub_resource type="Environment" id="PearlAtmosphere"]
+ambient_light_source = 2
+ambient_light_color = Color(0.80, 0.83, 0.94, 1)
+ambient_light_energy = 0.74
+
+[sub_resource type="Gradient" id="Dusk"]
+offsets = PackedFloat32Array(0.0, 0.48, 0.78, 1.0)
+colors = PackedColorArray(0.25,0.40,0.61,1, 0.53,0.65,0.77,1, 0.92,0.72,0.69,1, 0.97,0.76,0.63,1)
+
+[sub_resource type="GradientTexture2D" id="PearlSky"]
+gradient = SubResource("Dusk")
+width = 16
+height = 320
+fill_to = Vector2(0, 1)
+
+[sub_resource type="BoxMesh" id="Box0"]
+size = Vector3(540, 1.4, 370)
+
+[sub_resource type="StandardMaterial3D" id="Concrete"]
+albedo_color = Color(0.62, 0.61, 0.64, 1)
+roughness = 0.87
+metallic_specular = 0.19
+
+[sub_resource type="BoxMesh" id="Box1"]
+size = Vector3(212, 0.038, 0.13)
+
+[sub_resource type="StandardMaterial3D" id="Seam"]
+albedo_color = Color(0.39, 0.4, 0.47, 1)
+roughness = 0.87
+metallic_specular = 0.19
+
+[sub_resource type="BoxMesh" id="Box2"]
+size = Vector3(0.15, 0.033, 69)
+
+[sub_resource type="BoxMesh" id="Box3"]
+size = Vector3(0.7, 0.058, 57)
+
+[sub_resource type="StandardMaterial3D" id="Pearl"]
+albedo_color = Color(0.78, 0.82, 0.86, 1)
+roughness = 0.87
+metallic_specular = 0.19
+
+[sub_resource type="BoxMesh" id="Box4"]
+size = Vector3(20, 2.08, 9)
+
+[sub_resource type="StandardMaterial3D" id="Lead"]
+albedo_color = Color(0.24, 0.31, 0.4, 1)
+roughness = 0.87
+metallic_specular = 0.19
+
+[sub_resource type="BoxMesh" id="Box5"]
+size = Vector3(20.4, 0.46, 9.3)
+
+[sub_resource type="StandardMaterial3D" id="LightSide"]
+albedo_color = Color(0.58, 0.66, 0.74, 1)
+roughness = 0.87
+metallic_specular = 0.19
+
+[sub_resource type="SphereMesh" id="Orb"]
+radius = 1.0
+height = 2.0
+radial_segments = 7
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="LightLeaf"]
+albedo_color = Color(0.37, 0.51, 0.49, 1)
+roughness = 0.87
+metallic_specular = 0.19
+
+[sub_resource type="StandardMaterial3D" id="Leaf"]
+albedo_color = Color(0.25, 0.4, 0.42, 1)
+roughness = 0.87
+metallic_specular = 0.19
+
+[sub_resource type="BoxMesh" id="Box7"]
+size = Vector3(1, 0.98, 1)
+
+[sub_resource type="BoxMesh" id="Box8"]
+size = Vector3(0.62, 2.04, 0.64)
+
+[sub_resource type="BoxMesh" id="Box9"]
+size = Vector3(0.74, 0.25, 0.76)
+
+[sub_resource type="StandardMaterial3D" id="Lamp"]
+albedo_color = Color(0.94, 0.79, 0.52, 1)
+roughness = 0.87
+metallic_specular = 0.19
+
+[sub_resource type="BoxMesh" id="Box10"]
+size = Vector3(73, 55, 32)
+
+[sub_resource type="StandardMaterial3D" id="DistantGold"]
+albedo_color = Color(0.63, 0.62, 0.62, 1)
+roughness = 0.87
+metallic_specular = 0.19
+
+[sub_resource type="BoxMesh" id="Box11"]
+size = Vector3(75.4, 1.45, 33.4)
+
+[sub_resource type="BoxMesh" id="Box12"]
+size = Vector3(69, 1.6, 0.8)
+
+[sub_resource type="StandardMaterial3D" id="DeepGlass"]
+albedo_color = Color(0.2, 0.35, 0.44, 1)
+roughness = 0.87
+metallic_specular = 0.19
+
+[sub_resource type="BoxMesh" id="Box13"]
+size = Vector3(42, 93, 32)
+
+[sub_resource type="StandardMaterial3D" id="Distant"]
+albedo_color = Color(0.48, 0.55, 0.66, 1)
+roughness = 0.87
+metallic_specular = 0.19
+
+[sub_resource type="BoxMesh" id="Box14"]
+size = Vector3(44.4, 1.45, 33.4)
+
+[sub_resource type="BoxMesh" id="Box15"]
+size = Vector3(38, 1.6, 0.8)
+
+[sub_resource type="BoxMesh" id="Box16"]
+size = Vector3(54, 66, 32)
+
+[sub_resource type="BoxMesh" id="Box17"]
+size = Vector3(56.4, 1.45, 33.4)
+
+[sub_resource type="BoxMesh" id="Box18"]
+size = Vector3(50, 1.6, 0.8)
+
+[sub_resource type="BoxMesh" id="Box19"]
+size = Vector3(58, 40, 32)
+
+[sub_resource type="BoxMesh" id="Box20"]
+size = Vector3(60.4, 1.45, 33.4)
+
+[sub_resource type="BoxMesh" id="Box21"]
+size = Vector3(54, 1.6, 0.8)
+
+[sub_resource type="BoxMesh" id="Box22"]
+size = Vector3(69, 54, 32)
+
+[sub_resource type="BoxMesh" id="Box23"]
+size = Vector3(71.4, 1.45, 33.4)
+
+[sub_resource type="BoxMesh" id="Box24"]
+size = Vector3(65, 1.6, 0.8)
+
+[sub_resource type="BoxMesh" id="Box25"]
+size = Vector3(42, 80, 32)
+
+[sub_resource type="BoxMesh" id="Box26"]
+size = Vector3(54, 97, 32)
+
+[sub_resource type="BoxMesh" id="Box27"]
+size = Vector3(76, 56, 32)
+
+[sub_resource type="BoxMesh" id="Box28"]
+size = Vector3(78.4, 1.45, 33.4)
+
+[sub_resource type="BoxMesh" id="Box29"]
+size = Vector3(72, 1.6, 0.8)
+
+[node name="PearlFirstApproach" type="CanvasLayer"]
+layer = 24
+script = ExtResource("Move")
+duration = 3.95
+
+[node name="Sky" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = SubResource("PearlSky")
+expand_mode = 1
+
+[node name="View" type="SubViewportContainer" parent="."]
+material = SubResource("InkOverlay")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+texture_filter = 1
+stretch = true
+mouse_filter = 2
+
+[node name="Viewport" type="SubViewport" parent="View"]
+own_world_3d = true
+transparent_bg = true
+gui_disable_input = true
+size = Vector2i(640, 360)
+render_target_update_mode = 4
+
+[node name="Rig" type="Node3D" parent="View/Viewport"]
+
+[node name="Camera" type="Camera3D" parent="View/Viewport/Rig"]
+position = Vector3(0,2.3,163)
+rotation = Vector3(0.3071409040759874,0,0)
+projection = 0
+fov = 66.0
+near = 1.35
+far = 950.0
+current = true
+environment = SubResource("PearlAtmosphere")
+
+[node name="CameraEnd" type="Camera3D" parent="View/Viewport/Rig"]
+position = Vector3(0,2.8,179)
+rotation = Vector3(0.5757858991648881,0,0)
+projection = 0
+fov = 80.0
+near = 1.35
+far = 950.0
+
+[node name="WarmRiversideSun" type="DirectionalLight3D" parent="View/Viewport/Rig"]
+rotation = Vector3(-0.52, -0.48, 0)
+light_color = Color(1,0.90,0.82,1)
+light_energy = 1.11
+
+[node name="OrientalPearl" parent="View/Viewport/Rig" instance=ExtResource("Pearl")]
+
+[node name="GateOne" parent="View/Viewport/Rig" instance=ExtResource("Gate")]
+
+[node name="Forecourt" type="Node3D" parent="View/Viewport/Rig"]
+
+[node name="LujiazuiLowSilhouettes" type="Node3D" parent="View/Viewport/Rig"]
+
+[node name="SharedGraniteGround" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(0, -0.7, 45)
+mesh = SubResource("Box0")
+material_override = SubResource("Concrete")
+
+[node name="RecessedTransverseJoint0" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(0, 0.035, 90)
+mesh = SubResource("Box1")
+material_override = SubResource("Seam")
+
+[node name="RecessedTransverseJoint1" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(0, 0.035, 98.2)
+mesh = SubResource("Box1")
+material_override = SubResource("Seam")
+
+[node name="RecessedTransverseJoint2" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(0, 0.035, 106.4)
+mesh = SubResource("Box1")
+material_override = SubResource("Seam")
+
+[node name="RecessedTransverseJoint3" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(0, 0.035, 114.6)
+mesh = SubResource("Box1")
+material_override = SubResource("Seam")
+
+[node name="RecessedTransverseJoint4" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(0, 0.035, 122.8)
+mesh = SubResource("Box1")
+material_override = SubResource("Seam")
+
+[node name="RecessedTransverseJoint5" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(0, 0.035, 131)
+mesh = SubResource("Box1")
+material_override = SubResource("Seam")
+
+[node name="RecessedTransverseJoint6" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(0, 0.035, 139.2)
+mesh = SubResource("Box1")
+material_override = SubResource("Seam")
+
+[node name="RecessedTransverseJoint7" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(0, 0.035, 147.4)
+mesh = SubResource("Box1")
+material_override = SubResource("Seam")
+
+[node name="RecessedTransverseJoint8" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(0, 0.035, 155.6)
+mesh = SubResource("Box1")
+material_override = SubResource("Seam")
+
+[node name="RecessedTransverseJoint9" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(0, 0.035, 163.8)
+mesh = SubResource("Box1")
+material_override = SubResource("Seam")
+
+[node name="RecessedLongitudinalJoint0" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(-88, 0.027, 123)
+mesh = SubResource("Box2")
+material_override = SubResource("Seam")
+
+[node name="RecessedLongitudinalJoint1" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(-68.5, 0.027, 123)
+mesh = SubResource("Box2")
+material_override = SubResource("Seam")
+
+[node name="RecessedLongitudinalJoint2" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(-49, 0.027, 123)
+mesh = SubResource("Box2")
+material_override = SubResource("Seam")
+
+[node name="RecessedLongitudinalJoint3" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(-29.5, 0.027, 123)
+mesh = SubResource("Box2")
+material_override = SubResource("Seam")
+
+[node name="RecessedLongitudinalJoint4" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(-10, 0.027, 123)
+mesh = SubResource("Box2")
+material_override = SubResource("Seam")
+
+[node name="RecessedLongitudinalJoint5" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(9.5, 0.027, 123)
+mesh = SubResource("Box2")
+material_override = SubResource("Seam")
+
+[node name="RecessedLongitudinalJoint6" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(29, 0.027, 123)
+mesh = SubResource("Box2")
+material_override = SubResource("Seam")
+
+[node name="RecessedLongitudinalJoint7" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(48.5, 0.027, 123)
+mesh = SubResource("Box2")
+material_override = SubResource("Seam")
+
+[node name="RecessedLongitudinalJoint8" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(68, 0.027, 123)
+mesh = SubResource("Box2")
+material_override = SubResource("Seam")
+
+[node name="RecessedLongitudinalJoint9" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(87.5, 0.027, 123)
+mesh = SubResource("Box2")
+material_override = SubResource("Seam")
+
+[node name="LeftPavingEdge" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(-15.33, 0.028, 120)
+mesh = SubResource("Box3")
+material_override = SubResource("Pearl")
+
+[node name="LeftPlantingBed0" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(-38, 1.04, 117)
+mesh = SubResource("Box4")
+material_override = SubResource("Lead")
+
+[node name="LeftBedRim0" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(-38, 2.04, 117)
+mesh = SubResource("Box5")
+material_override = SubResource("LightSide")
+
+[node name="LeftClippedAzalea0_0" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(-45.5, 2.79, 117)
+scale = Vector3(3.3, 1.5, 3.4)
+mesh = SubResource("Orb")
+material_override = SubResource("LightLeaf")
+
+[node name="LeftClippedAzalea0_1" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(-41.85, 2.92, 117)
+scale = Vector3(3.3, 1.73, 3.4)
+mesh = SubResource("Orb")
+material_override = SubResource("Leaf")
+
+[node name="LeftClippedAzalea0_2" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(-38.2, 2.79, 117)
+scale = Vector3(3.3, 1.96, 3.4)
+mesh = SubResource("Orb")
+material_override = SubResource("LightLeaf")
+
+[node name="LeftClippedAzalea0_3" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(-34.55, 2.92, 117)
+scale = Vector3(3.3, 1.5, 3.4)
+mesh = SubResource("Orb")
+material_override = SubResource("Leaf")
+
+[node name="LeftClippedAzalea0_4" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(-30.9, 2.79, 117)
+scale = Vector3(3.3, 1.73, 3.4)
+mesh = SubResource("Orb")
+material_override = SubResource("LightLeaf")
+
+[node name="LeftPlantingBed1" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(-38, 1.04, 94)
+mesh = SubResource("Box4")
+material_override = SubResource("Lead")
+
+[node name="LeftBedRim1" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(-38, 2.04, 94)
+mesh = SubResource("Box5")
+material_override = SubResource("LightSide")
+
+[node name="LeftClippedAzalea1_0" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(-45.5, 2.79, 94)
+scale = Vector3(3.3, 1.5, 3.4)
+mesh = SubResource("Orb")
+material_override = SubResource("LightLeaf")
+
+[node name="LeftClippedAzalea1_1" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(-41.85, 2.92, 94)
+scale = Vector3(3.3, 1.73, 3.4)
+mesh = SubResource("Orb")
+material_override = SubResource("Leaf")
+
+[node name="LeftClippedAzalea1_2" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(-38.2, 2.79, 94)
+scale = Vector3(3.3, 1.96, 3.4)
+mesh = SubResource("Orb")
+material_override = SubResource("LightLeaf")
+
+[node name="LeftClippedAzalea1_3" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(-34.55, 2.92, 94)
+scale = Vector3(3.3, 1.5, 3.4)
+mesh = SubResource("Orb")
+material_override = SubResource("Leaf")
+
+[node name="LeftClippedAzalea1_4" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(-30.9, 2.79, 94)
+scale = Vector3(3.3, 1.73, 3.4)
+mesh = SubResource("Orb")
+material_override = SubResource("LightLeaf")
+
+[node name="LeftPlantingBed2" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(-38, 1.04, 73)
+mesh = SubResource("Box4")
+material_override = SubResource("Lead")
+
+[node name="LeftBedRim2" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(-38, 2.04, 73)
+mesh = SubResource("Box5")
+material_override = SubResource("LightSide")
+
+[node name="LeftClippedAzalea2_0" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(-45.5, 2.79, 73)
+scale = Vector3(3.3, 1.5, 3.4)
+mesh = SubResource("Orb")
+material_override = SubResource("LightLeaf")
+
+[node name="LeftClippedAzalea2_1" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(-41.85, 2.92, 73)
+scale = Vector3(3.3, 1.73, 3.4)
+mesh = SubResource("Orb")
+material_override = SubResource("Leaf")
+
+[node name="LeftClippedAzalea2_2" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(-38.2, 2.79, 73)
+scale = Vector3(3.3, 1.96, 3.4)
+mesh = SubResource("Orb")
+material_override = SubResource("LightLeaf")
+
+[node name="LeftClippedAzalea2_3" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(-34.55, 2.92, 73)
+scale = Vector3(3.3, 1.5, 3.4)
+mesh = SubResource("Orb")
+material_override = SubResource("Leaf")
+
+[node name="LeftClippedAzalea2_4" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(-30.9, 2.79, 73)
+scale = Vector3(3.3, 1.73, 3.4)
+mesh = SubResource("Orb")
+material_override = SubResource("LightLeaf")
+
+[node name="LeftSignPostBase97" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(-22, 0.49, 97)
+mesh = SubResource("Box7")
+material_override = SubResource("Lead")
+
+[node name="LeftStreetBollard97" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(-22, 1.02, 97)
+mesh = SubResource("Box8")
+material_override = SubResource("LightSide")
+
+[node name="LeftCrownAmberStrip97" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(-22, 1.9, 97)
+mesh = SubResource("Box9")
+material_override = SubResource("Lamp")
+
+[node name="LeftSignPostBase122" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(-22, 0.49, 122)
+mesh = SubResource("Box7")
+material_override = SubResource("Lead")
+
+[node name="LeftStreetBollard122" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(-22, 1.02, 122)
+mesh = SubResource("Box8")
+material_override = SubResource("LightSide")
+
+[node name="LeftCrownAmberStrip122" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(-22, 1.9, 122)
+mesh = SubResource("Box9")
+material_override = SubResource("Lamp")
+
+[node name="RightPavingEdge" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(15.33, 0.028, 120)
+mesh = SubResource("Box3")
+material_override = SubResource("Pearl")
+
+[node name="RightPlantingBed0" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(38, 1.04, 117)
+mesh = SubResource("Box4")
+material_override = SubResource("Lead")
+
+[node name="RightBedRim0" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(38, 2.04, 117)
+mesh = SubResource("Box5")
+material_override = SubResource("LightSide")
+
+[node name="RightClippedAzalea0_0" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(30.5, 2.79, 117)
+scale = Vector3(3.3, 1.5, 3.4)
+mesh = SubResource("Orb")
+material_override = SubResource("LightLeaf")
+
+[node name="RightClippedAzalea0_1" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(34.15, 2.92, 117)
+scale = Vector3(3.3, 1.73, 3.4)
+mesh = SubResource("Orb")
+material_override = SubResource("Leaf")
+
+[node name="RightClippedAzalea0_2" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(37.8, 2.79, 117)
+scale = Vector3(3.3, 1.96, 3.4)
+mesh = SubResource("Orb")
+material_override = SubResource("LightLeaf")
+
+[node name="RightClippedAzalea0_3" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(41.45, 2.92, 117)
+scale = Vector3(3.3, 1.5, 3.4)
+mesh = SubResource("Orb")
+material_override = SubResource("Leaf")
+
+[node name="RightClippedAzalea0_4" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(45.1, 2.79, 117)
+scale = Vector3(3.3, 1.73, 3.4)
+mesh = SubResource("Orb")
+material_override = SubResource("LightLeaf")
+
+[node name="RightPlantingBed1" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(38, 1.04, 94)
+mesh = SubResource("Box4")
+material_override = SubResource("Lead")
+
+[node name="RightBedRim1" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(38, 2.04, 94)
+mesh = SubResource("Box5")
+material_override = SubResource("LightSide")
+
+[node name="RightClippedAzalea1_0" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(30.5, 2.79, 94)
+scale = Vector3(3.3, 1.5, 3.4)
+mesh = SubResource("Orb")
+material_override = SubResource("LightLeaf")
+
+[node name="RightClippedAzalea1_1" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(34.15, 2.92, 94)
+scale = Vector3(3.3, 1.73, 3.4)
+mesh = SubResource("Orb")
+material_override = SubResource("Leaf")
+
+[node name="RightClippedAzalea1_2" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(37.8, 2.79, 94)
+scale = Vector3(3.3, 1.96, 3.4)
+mesh = SubResource("Orb")
+material_override = SubResource("LightLeaf")
+
+[node name="RightClippedAzalea1_3" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(41.45, 2.92, 94)
+scale = Vector3(3.3, 1.5, 3.4)
+mesh = SubResource("Orb")
+material_override = SubResource("Leaf")
+
+[node name="RightClippedAzalea1_4" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(45.1, 2.79, 94)
+scale = Vector3(3.3, 1.73, 3.4)
+mesh = SubResource("Orb")
+material_override = SubResource("LightLeaf")
+
+[node name="RightPlantingBed2" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(38, 1.04, 73)
+mesh = SubResource("Box4")
+material_override = SubResource("Lead")
+
+[node name="RightBedRim2" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(38, 2.04, 73)
+mesh = SubResource("Box5")
+material_override = SubResource("LightSide")
+
+[node name="RightClippedAzalea2_0" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(30.5, 2.79, 73)
+scale = Vector3(3.3, 1.5, 3.4)
+mesh = SubResource("Orb")
+material_override = SubResource("LightLeaf")
+
+[node name="RightClippedAzalea2_1" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(34.15, 2.92, 73)
+scale = Vector3(3.3, 1.73, 3.4)
+mesh = SubResource("Orb")
+material_override = SubResource("Leaf")
+
+[node name="RightClippedAzalea2_2" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(37.8, 2.79, 73)
+scale = Vector3(3.3, 1.96, 3.4)
+mesh = SubResource("Orb")
+material_override = SubResource("LightLeaf")
+
+[node name="RightClippedAzalea2_3" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(41.45, 2.92, 73)
+scale = Vector3(3.3, 1.5, 3.4)
+mesh = SubResource("Orb")
+material_override = SubResource("Leaf")
+
+[node name="RightClippedAzalea2_4" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(45.1, 2.79, 73)
+scale = Vector3(3.3, 1.73, 3.4)
+mesh = SubResource("Orb")
+material_override = SubResource("LightLeaf")
+
+[node name="RightSignPostBase97" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(22, 0.49, 97)
+mesh = SubResource("Box7")
+material_override = SubResource("Lead")
+
+[node name="RightStreetBollard97" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(22, 1.02, 97)
+mesh = SubResource("Box8")
+material_override = SubResource("LightSide")
+
+[node name="RightCrownAmberStrip97" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(22, 1.9, 97)
+mesh = SubResource("Box9")
+material_override = SubResource("Lamp")
+
+[node name="RightSignPostBase122" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(22, 0.49, 122)
+mesh = SubResource("Box7")
+material_override = SubResource("Lead")
+
+[node name="RightStreetBollard122" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(22, 1.02, 122)
+mesh = SubResource("Box8")
+material_override = SubResource("LightSide")
+
+[node name="RightCrownAmberStrip122" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
+position = Vector3(22, 1.9, 122)
+mesh = SubResource("Box9")
+material_override = SubResource("Lamp")
+
+[node name="LowCityMass0" type="MeshInstance3D" parent="View/Viewport/Rig/LujiazuiLowSilhouettes"]
+position = Vector3(-276, 27.5, -176)
+mesh = SubResource("Box10")
+material_override = SubResource("DistantGold")
+
+[node name="LowCityParapet0" type="MeshInstance3D" parent="View/Viewport/Rig/LujiazuiLowSilhouettes"]
+position = Vector3(-276, 54.8, -176)
+mesh = SubResource("Box11")
+material_override = SubResource("LightSide")
+
+[node name="HorizonGlassLine0_0" type="MeshInstance3D" parent="View/Viewport/Rig/LujiazuiLowSilhouettes"]
+position = Vector3(-276, 27.5, -159.8)
+mesh = SubResource("Box12")
+material_override = SubResource("DeepGlass")
+
+[node name="HorizonGlassLine0_1" type="MeshInstance3D" parent="View/Viewport/Rig/LujiazuiLowSilhouettes"]
+position = Vector3(-276, 40.7, -159.8)
+mesh = SubResource("Box12")
+material_override = SubResource("DeepGlass")
+
+[node name="LowCityMass1" type="MeshInstance3D" parent="View/Viewport/Rig/LujiazuiLowSilhouettes"]
+position = Vector3(-200, 46.5, -232)
+mesh = SubResource("Box13")
+material_override = SubResource("Distant")
+
+[node name="LowCityParapet1" type="MeshInstance3D" parent="View/Viewport/Rig/LujiazuiLowSilhouettes"]
+position = Vector3(-200, 92.8, -232)
+mesh = SubResource("Box14")
+material_override = SubResource("LightSide")
+
+[node name="HorizonGlassLine1_0" type="MeshInstance3D" parent="View/Viewport/Rig/LujiazuiLowSilhouettes"]
+position = Vector3(-200, 46.5, -215.8)
+mesh = SubResource("Box15")
+material_override = SubResource("DeepGlass")
+
+[node name="HorizonGlassLine1_1" type="MeshInstance3D" parent="View/Viewport/Rig/LujiazuiLowSilhouettes"]
+position = Vector3(-200, 68.82, -215.8)
+mesh = SubResource("Box15")
+material_override = SubResource("DeepGlass")
+
+[node name="LowCityMass2" type="MeshInstance3D" parent="View/Viewport/Rig/LujiazuiLowSilhouettes"]
+position = Vector3(-163, 33, -201)
+mesh = SubResource("Box16")
+material_override = SubResource("DistantGold")
+
+[node name="LowCityParapet2" type="MeshInstance3D" parent="View/Viewport/Rig/LujiazuiLowSilhouettes"]
+position = Vector3(-163, 65.8, -201)
+mesh = SubResource("Box17")
+material_override = SubResource("LightSide")
+
+[node name="HorizonGlassLine2_0" type="MeshInstance3D" parent="View/Viewport/Rig/LujiazuiLowSilhouettes"]
+position = Vector3(-163, 33, -184.8)
+mesh = SubResource("Box18")
+material_override = SubResource("DeepGlass")
+
+[node name="HorizonGlassLine2_1" type="MeshInstance3D" parent="View/Viewport/Rig/LujiazuiLowSilhouettes"]
+position = Vector3(-163, 48.84, -184.8)
+mesh = SubResource("Box18")
+material_override = SubResource("DeepGlass")
+
+[node name="LowCityMass3" type="MeshInstance3D" parent="View/Viewport/Rig/LujiazuiLowSilhouettes"]
+position = Vector3(-104, 20, -192)
+mesh = SubResource("Box19")
+material_override = SubResource("Distant")
+
+[node name="LowCityParapet3" type="MeshInstance3D" parent="View/Viewport/Rig/LujiazuiLowSilhouettes"]
+position = Vector3(-104, 39.8, -192)
+mesh = SubResource("Box20")
+material_override = SubResource("LightSide")
+
+[node name="HorizonGlassLine3_0" type="MeshInstance3D" parent="View/Viewport/Rig/LujiazuiLowSilhouettes"]
+position = Vector3(-104, 20, -175.8)
+mesh = SubResource("Box21")
+material_override = SubResource("DeepGlass")
+
+[node name="HorizonGlassLine3_1" type="MeshInstance3D" parent="View/Viewport/Rig/LujiazuiLowSilhouettes"]
+position = Vector3(-104, 29.6, -175.8)
+mesh = SubResource("Box21")
+material_override = SubResource("DeepGlass")
+
+[node name="LowCityMass4" type="MeshInstance3D" parent="View/Viewport/Rig/LujiazuiLowSilhouettes"]
+position = Vector3(120, 27, -211)
+mesh = SubResource("Box22")
+material_override = SubResource("DistantGold")
+
+[node name="LowCityParapet4" type="MeshInstance3D" parent="View/Viewport/Rig/LujiazuiLowSilhouettes"]
+position = Vector3(120, 53.8, -211)
+mesh = SubResource("Box23")
+material_override = SubResource("LightSide")
+
+[node name="HorizonGlassLine4_0" type="MeshInstance3D" parent="View/Viewport/Rig/LujiazuiLowSilhouettes"]
+position = Vector3(120, 27, -194.8)
+mesh = SubResource("Box24")
+material_override = SubResource("DeepGlass")
+
+[node name="HorizonGlassLine4_1" type="MeshInstance3D" parent="View/Viewport/Rig/LujiazuiLowSilhouettes"]
+position = Vector3(120, 39.96, -194.8)
+mesh = SubResource("Box24")
+material_override = SubResource("DeepGlass")
+
+[node name="LowCityMass5" type="MeshInstance3D" parent="View/Viewport/Rig/LujiazuiLowSilhouettes"]
+position = Vector3(190, 40, -259)
+mesh = SubResource("Box25")
+material_override = SubResource("Distant")
+
+[node name="LowCityParapet5" type="MeshInstance3D" parent="View/Viewport/Rig/LujiazuiLowSilhouettes"]
+position = Vector3(190, 79.8, -259)
+mesh = SubResource("Box14")
+material_override = SubResource("LightSide")
+
+[node name="HorizonGlassLine5_0" type="MeshInstance3D" parent="View/Viewport/Rig/LujiazuiLowSilhouettes"]
+position = Vector3(190, 40, -242.8)
+mesh = SubResource("Box15")
+material_override = SubResource("DeepGlass")
+
+[node name="HorizonGlassLine5_1" type="MeshInstance3D" parent="View/Viewport/Rig/LujiazuiLowSilhouettes"]
+position = Vector3(190, 59.2, -242.8)
+mesh = SubResource("Box15")
+material_override = SubResource("DeepGlass")
+
+[node name="LowCityMass6" type="MeshInstance3D" parent="View/Viewport/Rig/LujiazuiLowSilhouettes"]
+position = Vector3(221, 48.5, -198)
+mesh = SubResource("Box26")
+material_override = SubResource("DistantGold")
+
+[node name="LowCityParapet6" type="MeshInstance3D" parent="View/Viewport/Rig/LujiazuiLowSilhouettes"]
+position = Vector3(221, 96.8, -198)
+mesh = SubResource("Box17")
+material_override = SubResource("LightSide")
+
+[node name="HorizonGlassLine6_0" type="MeshInstance3D" parent="View/Viewport/Rig/LujiazuiLowSilhouettes"]
+position = Vector3(221, 48.5, -181.8)
+mesh = SubResource("Box18")
+material_override = SubResource("DeepGlass")
+
+[node name="HorizonGlassLine6_1" type="MeshInstance3D" parent="View/Viewport/Rig/LujiazuiLowSilhouettes"]
+position = Vector3(221, 71.78, -181.8)
+mesh = SubResource("Box18")
+material_override = SubResource("DeepGlass")
+
+[node name="LowCityMass7" type="MeshInstance3D" parent="View/Viewport/Rig/LujiazuiLowSilhouettes"]
+position = Vector3(282, 28, -177)
+mesh = SubResource("Box27")
+material_override = SubResource("Distant")
+
+[node name="LowCityParapet7" type="MeshInstance3D" parent="View/Viewport/Rig/LujiazuiLowSilhouettes"]
+position = Vector3(282, 55.8, -177)
+mesh = SubResource("Box28")
+material_override = SubResource("LightSide")
+
+[node name="HorizonGlassLine7_0" type="MeshInstance3D" parent="View/Viewport/Rig/LujiazuiLowSilhouettes"]
+position = Vector3(282, 28, -160.8)
+mesh = SubResource("Box29")
+material_override = SubResource("DeepGlass")
+
+[node name="HorizonGlassLine7_1" type="MeshInstance3D" parent="View/Viewport/Rig/LujiazuiLowSilhouettes"]
+position = Vector3(282, 41.44, -160.8)
+mesh = SubResource("Box29")
+material_override = SubResource("DeepGlass")
+
+[node name="CaptionBacking" type="ColorRect" parent="."]
+offset_left = 17.0
+offset_top = 15.0
+offset_right = 225.0
+offset_bottom = 63.0
+mouse_filter = 2
+color = Color(0.078, 0.110, 0.18, 0.80)
+
+[node name="Location" type="Label" parent="."]
+offset_left = 29.0
+offset_top = 21.0
+offset_right = 220.0
+offset_bottom = 40.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(1.0, 0.93, 0.80, 1)
+text = "ORIENTAL PEARL TOWER"
+
+[node name="Detail" type="Label" parent="."]
+offset_left = 29.0
+offset_top = 42.0
+offset_right = 220.0
+offset_bottom = 58.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.83, 0.81, 0.88, 1)
+text = "LUJIAZUI  /  468 M"
+
+[node name="Shade" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0,0,0,1)
+
+[node name="Skip" type="Button" parent="."]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -103.0
+offset_top = -56.0
+offset_right = -15.0
+offset_bottom = -14.0
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 13
+text = "Skip"

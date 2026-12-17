@@ -165,7 +165,7 @@ def vehicle(fleet, cab, boarding=False):
 
 def main(output):
     output.mkdir(parents=True,exist_ok=True)
-    for fleet in FLEETS:
+    for fleet in ("cr400af", "metro_02a01"):  # Transrapid: build_transrapid.py
         modes=[(True,False),(False,False)]
         if fleet in ("cr400af","transrapid"):
             modes.append((False,True))

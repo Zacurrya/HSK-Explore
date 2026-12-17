@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" path="res://assets/art/props/shanghai/lujiazui_plaza.glb" id="Plaza"]
 [ext_resource type="PackedScene" path="res://assets/art/props/shanghai/oriental_pearl.glb" id="Pearl"]
+[ext_resource type="PackedScene" path="res://scenes/chapter_02_shanghai/parts/pearl_gate_one.tscn" id="GateOne"]
 
 [sub_resource type="Environment" id="Atmosphere"]
 ambient_light_source = 2
@@ -62,5 +63,9 @@ light_energy = 1.19
 
 [node name="OrientalPearl" parent="District" instance=ExtResource("Pearl")]
 position = Vector3(949, 1.5, 0)
-rotation = Vector3(0, 0.18, 0)
+scale = Vector3(0.427, 0.427, 0.427)
+
+
+[node name="GateOne" parent="District" instance=ExtResource("GateOne")]
+position = Vector3(949, 1.5, 0)
 scale = Vector3(0.427, 0.427, 0.427)

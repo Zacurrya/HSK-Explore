@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/journey/game_session.gd" id="Script"]
 [ext_resource type="Script" path="res://scripts/journey/world_renderer.gd" id="Art"]
@@ -7,7 +7,6 @@
 
 [ext_resource type="Script" path="res://scripts/journey/location_host.gd" id="Locations"]
 
-[ext_resource type="PackedScene" path="res://scenes/shared/rolling_stock/maglev_exterior.tscn" id="MaglevExterior"]
 
 [ext_resource type="PackedScene" path="res://scenes/chapter_01_arrival/taxi_presentation.tscn" id="TaxiView"]
 
@@ -26,7 +25,6 @@ script = ExtResource("Art")
 show_behind_parent = true
 script = ExtResource("Locations")
 
-[node name="MaglevExterior" parent="World" instance=ExtResource("MaglevExterior")]
 
 [node name="TaxiPresentation" parent="World" instance=ExtResource("TaxiView")]
 

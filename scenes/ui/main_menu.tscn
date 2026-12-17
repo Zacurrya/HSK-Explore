@@ -193,6 +193,15 @@ offset_bottom = 354.0
 theme = ExtResource("Secondary")
 text = "Exit Game"
 
+[node name="ScenePreviewButton" type="Button" parent="Menu/Buttons/Actions"]
+layout_mode = 0
+offset_left = 212.0
+offset_top = 327.0
+offset_right = 330.0
+offset_bottom = 354.0
+theme = ExtResource("Secondary")
+text = "Scene preview"
+
 [node name="ChapterReel" parent="Menu" instance=ExtResource("ChapterReel")]
 
 [node name="Clock" type="Label" parent="." unique_id=668543658]

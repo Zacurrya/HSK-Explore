@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw
 ASSETS = Path(__file__).resolve().parents[1] / "assets"
 ATLAS = "pingjiang_stone"
 rng = Random(1823)
-image = Image.new("RGBA", (256, 128))
+image = Image.new("RGBA", (256, 160))
 pen = ImageDraw.Draw(image)
 entries = []
 joint, light, wet = "#595f60", "#d2d0c3", "#3f5154"
@@ -103,12 +103,43 @@ def embankment(east):
                       rng.choice(("#65745b", "#7a825e", "#4b6051")))
 
 
+def shoulder(east):
+    # Pier reveal and ashlar toe, mirrored so approach caps have equal width.
+    tile(6+east, 3, 1, 1)
+    def strip(x, y, w, h, tint):
+        rect(32-x-w if east else x, y, w, h, tint)
+    strip(0, 0, 32, 32, joint)
+    for y, shift in [(0, 0), (11, 3), (22, 0)]:
+        strip(0, y, 11, min(10,32-y), "#98a096")
+        strip(0, y, 11, 1, "#a9aca1")
+        strip(12, y, 11, min(10,32-y), "#828b82")
+        strip(12, y, 11, 1, "#a0a698")
+        strip(23, y, 5, min(10,32-y), "#626f65")
+        strip(28, y, 4, min(10,32-y), wet)
+        strip(6+shift, y+2, 12, 2, "#b4b5a8")
+        strip(3+shift, y+8, 13, 1, "#7b847c")
+    strip(24, 5, 4, 7, "#535e56")
+    strip(24, 16, 4, 8, "#535e56")
+
+
+def headwall_shadow():
+    tile(4, 4, 1, 1)
+    # The through-water is still visible below the road cap.
+    for y in range(15):
+        rect(0, y, 32, 1, (20, 36, 40, max(0, 140-y*9)))
+    rect(0, 0, 32, 2, "#959c91")
+    rect(0, 2, 32, 2, "#737f75")
+
+
 if __name__ == "__main__":
     for n in range(2):
         pavers(n)
         embankment(n)
     for n in range(4):
         quay(n)
+    for n in range(2):
+        shoulder(n)
+    headwall_shadow()
     image.save(ASSETS / "art/tilesets" / (ATLAS+".png"), optimize=True)
     lines = ['[gd_resource type="TileSet" format=3]', '',
              f'[ext_resource type="Texture2D" path="res://assets/art/tilesets/{ATLAS}.png" id="1"]', '',

@@ -171,7 +171,7 @@ func enter(id: String, restoring := false) -> void:
 	if id==noodle_alley.STAGE:
 		noodle_alley.enter(game)
 	game.book.save()
-	if id=="suzhou_station" and previous_stop in ["station_rank","suzhou_waiting_room","suzhou_information"]:
+	if game.is_scene_preview() or (id=="suzhou_station" and previous_stop in ["station_rank","suzhou_waiting_room","suzhou_information"]):
 		hud()
 	else:
 		run(data.get("intro",[]),0,hud)
@@ -383,7 +383,7 @@ func _transition(id: String) -> void:
 	if is_instance_valid(station_arrival_view):
 		return
 	game._clear()
-	if stage=="passage" and id=="documents":
+	if not game.is_scene_preview() and stage=="passage" and id=="documents":
 		await terminal_transfer.descend(game)
 	if id in ["immigration","information"]:
 		active = false
@@ -395,7 +395,7 @@ func _transition(id: String) -> void:
 	var film := LANDMARK_ARRIVALS.film_for(stage,id)
 	if HSR_ARRIVAL_ORIGIN.has(id) and HSR_ARRIVAL_ORIGIN[id] == stage:
 		film = HSR_ARRIVALS[id]
-	if film != null and not game.book.file.get_value("cinematics_seen",id,false):
+	if not game.is_scene_preview() and film != null and not game.book.file.get_value("cinematics_seen",id,false):
 		station_arrival_view = film.instantiate()
 		game.add_child(station_arrival_view)
 		await station_arrival_view.finished

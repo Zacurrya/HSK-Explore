@@ -80,3 +80,9 @@ under their 3D counterparts. Re-export the eight original fittings with:
     blender -b --factory-startup --python tools/build_pearl_fittings.py -- --write
 
 Use `--blends /tmp/Shanghai` instead of `--write` for editable Blender files.
+
+## First ground-level Pearl approach
+
+The first move from the existing Lujiazui tower guide to the ticket lobby cuts to a short, skippable, real-time 3D shot. It shares the original `oriental_pearl.glb` and the same new editable Gate 1 vestibule as the playable plaza. The ground-level lens starts with the steps, tips upward without rolling off the entrance axis, and finishes with the doors, both main globes and the antenna in view. A one-native-pixel plum silhouette complements the original pane mullions and colored materials. The modeled forecourt is an original, compressed interpretation; the [Shanghai guide locates Gate 1 at No. 1 Century Avenue](https://english.shanghai.gov.cn/en-TravelServices/20240513/2f4c60d4aee24cbc8b4c9b074ff9e5e8.html) and the [municipal tower profile confirms the 468 m height](https://english.shanghai.gov.cn/en-ScenicSpots/20231205/19a5f5184eca45728fd57a4d4c8efc61.html).
+
+The guide, tickets, ferry, taxi, lesson sequence and lift still use their existing route IDs. “Skip” or natural completion lands at the same authored ticket-lobby spawn; both save the first approach as seen. Loading/revisiting the plaza or lobby does not replay it. The native gate has its own editable meshes, and `tools/build_pearl_gate_approach.py --replace` explicitly regenerates the gate and camera scene without changing the original GLB. The gate entrance target in the playable plaza is aligned to the same projected front axis as the film. For verification, run `XDG_DATA_HOME=$(mktemp -d) PUDONG_TEST=1 godot --headless --script tests/pearl_first_approach.gd`.

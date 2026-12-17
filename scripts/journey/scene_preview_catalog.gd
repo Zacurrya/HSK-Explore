@@ -1,0 +1,63 @@
+extends RefCounted
+## Explicitly supported, authored scene entrances in released chapters only.
+## Entries are display label, controller mode and stable route ID.
+const GROUPS := [
+	["1 · Pudong", [
+		["Pudong T2 jet bridge","arrival","S02"],
+		["Arrivals concourse","airport","welcome"],
+		["Passport hall","airport","documents"],
+		["Baggage reclaim","airport","claim"],
+		["Longyang Road ticket hall","arrival","S09-metro"],
+	]],
+	["2 · Shanghai", [
+		["Hotel reception","chapter","lobby"],
+		["7-Eleven","shop","convenience_store"],
+		["East Nanjing Road","chapter","street"],
+		["Yuyuan Bazaar","chapter","bazaar_find"],
+		["Yu Garden","chapter","pond"],
+		["Huangpu cycleway","chapter","cycle"],
+		["Bund promenade","chapter","bund"],
+		["Dongjin passenger cabin","chapter","ferry_cabin"],
+		["Lujiazui plaza","chapter","lujiazui_arrival"],
+		["Oriental Pearl lobby","chapter","tower_ticket"],
+		["Oriental Pearl observation deck","chapter","tower_view"],
+		["Hongqiao main hall","chapter","gate_pair"],
+		["Hongqiao Platform 8","chapter","rail_platform"],
+	]],
+	["3 · Suzhou", [
+		["Suzhou railway station","chapter","suzhou_station"],
+		["Station waiting hall","chapter","suzhou_waiting_room"],
+		["Pingjiang Road south entrance","chapter","south_end"],
+		["Canal bridge","chapter","bridge"],
+		["Shuangta Market noodle shop","chapter","suzhou_market"],
+		["Noodle alley","chapter","suzhou_noodle_alley"],
+		["Humble Administrator’s Garden","chapter","suzhou_garden"],
+		["Lotus pond","chapter","suzhou_pond"],
+	]],
+	["4 · Hangzhou", [
+		["Guesthouse lane","chapter","hangzhou_guesthouse_lane"],
+		["West Lake walkway","chapter","west_lake_walk"],
+		["Longjing tea village","chapter","longjing_tea_village"],
+	]],
+	["5 · Huangshan", [
+		["Foothills lodge","chapter","huangshan_lodge"],
+		["Mountain trailhead","chapter","huangshan_trailhead"],
+		["Huangshan viewpoint","chapter","huangshan_summit"],
+	]],
+	["6 · Jingdezhen", [
+		["Ceramics district","chapter","ceramics_district"],
+		["Porcelain workshop","chapter","porcelain_workshop"],
+		["Kiln courtyard","chapter","kiln_courtyard"],
+	]],
+	["7 · Wuhan", [
+		["Optics Valley pedestrian street","chapter","optics_valley_pedestrian_street"],
+		["Optics Valley skybridge","chapter","optics_valley_skybridge"],
+		["Dream Plaza entrance hall","chapter","dream_plaza_ground_floor"],
+		["Dream Plaza upper gallery","chapter","dream_plaza_upper_gallery"],
+		["Yellow Crane Tower approach","chapter","yellow_crane_approach"],
+		["Yellow Crane Tower viewpoint","chapter","yellow_crane_floor_05"],
+	]],
+]
+static var last_chapter := 0
+static var last_area := 0
+static var notice := ""

@@ -24,7 +24,6 @@ var day := DayArt.new()
 var hongqiao := preload("res://scripts/chapter_02_shanghai/hongqiao.gd").new()
 var shop := preload("res://scripts/chapter_02_shanghai/shop_art.gd").new()
 const LocationHost := preload("res://scripts/journey/location_host.gd")
-@onready var maglev_exterior := $MaglevExterior as SubViewport
 @onready var taxi_stage: Node2D = get_node_or_null("TaxiPresentation")
 @onready var locations: LocationHost = get_node_or_null("Locations") as LocationHost
 var room := "":
@@ -53,6 +52,7 @@ var avatar := 0
 var traveller: Texture2D
 var step_time := 0.0
 const CARRIAGE_DOORS := [286,425,560]
+const MAGLEV_PROFILE := preload("res://assets/art/cinematics/arrival/maglev_side_profile.png")
 const ROOMS := ["S02","corridor","S02-water","S03","S05","customs","S07"]
 var traffic := preload("res://scripts/chapter_01_arrival/arrival_traffic.gd").new()
 var desk := false
@@ -70,6 +70,11 @@ func vertical_scroll() -> float:
 		var focus := 230.0
 		if room == "day_bund":
 			focus = lerpf(304.0, 230.0, smoothstep(304.0, 520.0, feet.y))
+		elif room == "yellow_crane_approach":
+			# At the west stair, keep all five roofs and the door above the traveller.
+			var view_axis := smoothstep(570.0,738.0,feet.x)
+			var on_terrace := 1.0 - smoothstep(332.0,532.0,feet.y)
+			focus = lerpf(230.0,320.0,view_axis*on_terrace)
 		return clampf(roundf(feet.y-focus),0,maxf(0,locations.authored_world_size().y-360))
 	if room in day.walks.rooms:
 		return clampf(roundf(feet.y)-208,0,day.walks.rooms[room].size[1]-360)
@@ -177,13 +182,15 @@ func maglev_rolling_on_platform() -> bool:
 func maglev_platform_shift() -> float:
 	# Ease out of the station along the rail. The ticket never moves the train.
 	return roundf(640.0*pow(clampf((ride-0.18)/(MAGLEV_ROLLOUT_END-0.18),0.0,1.0),1.65))
+func maglev_film_shift() -> float:
+	return roundf(-635*(1-smoothstep(1.25,2.05,ride)) + 635*smoothstep(4.6,5.9,ride))
+
 var picked := false
 
 
 func _process(delta: float) -> void:
 	if is_instance_valid(taxi_stage):
 		taxi_stage.sync(self)
-	maglev_exterior.sync_shot(ride if not maglev_rolling_on_platform() else -1.0)
 	if is_instance_valid(locations):
 		locations.sync_camera(self)
 		if locations.visible:
@@ -683,10 +690,6 @@ func _platform_paint() -> void:
 		paint_rect(Rect2(x+12,9,104,3),Color("#c9ddee"))
 	for x in range(0,640,32):
 		Tiles.paint(self,7,Vector2(x,38))
-	paint_texture(preload("res://assets/art/vehicles/maglev_platform.png"),Vector2(56,76))
-	for index in CARRIAGE_DOORS.size():
-		var x: int = CARRIAGE_DOORS[index]
-		_sign(x-16,48,["一","二","三"][index],14)
 	_sign(18,44,"2F  /  LONGYANG ROAD")
 	paint_rect(Rect2(0,194,640,4),GOLD)
 	for x in range(0,640,32):
@@ -761,7 +764,7 @@ func _train() -> void:
 	for i in range(2):
 		var offset := roundf(fposmod(-ride*440,640))
 		_piece(Rect2(offset-640+i*640,252,640,108),Rect2(0,756,1920,324),TRAIN)
-	paint_texture(maglev_exterior.get_texture(),Vector2.ZERO)
+	paint_texture(MAGLEV_PROFILE,Vector2(30+maglev_film_shift(),173))
 	for i in range(12):
 		var speed := 70 + 55*(i%6)
 		var x := fposmod(i*129-ride*speed*speed/40,900)-170

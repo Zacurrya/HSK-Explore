@@ -31,14 +31,32 @@ func _test() -> void:
 	assert(tower.get_node("GraniteTerraces/FrontStair0") is MeshInstance3D)
 	assert(tower.get_node("FinialPoint") is MeshInstance3D)
 	var camera := viewport.get_node("ElevationCamera") as Camera3D
-	var gate := viewport.get_node("RidgeEntranceGate") as Node3D
-	var aim := camera.unproject_position(gate.global_position)+landmark.position
-	assert(aim.distance_to(host.point("Exits/Next",Vector2.ZERO))<28,"The side gate must lead toward the existing first-floor entrance: %s" % aim)
+	assert(tower.transform.basis==Basis.IDENTITY and absf(camera.rotation_degrees.y)<0.001)
+	assert(absf(camera.rotation_degrees.z)<0.001 and absf(camera.rotation_degrees.x)<8.0)
+	var lhs := camera.unproject_position(Vector3(-10,11.0,12.0))
+	var rhs := camera.unproject_position(Vector3(10,11.0,12.0))
+	assert(absf(lhs.y-rhs.y)<0.25,"Facing eaves must read as a level line")
+	var entrance := tower.get_node("Storey01/Elevation0/WestFrontEntrance")
+	assert(entrance.get_node("OpenRedDoor-1_0/TimberLeaf") is MeshInstance3D)
+	assert(entrance.get_node("OpenRedDoor1_0/TimberLeaf") is MeshInstance3D)
+	assert(not tower.has_node("Storey01/Elevation0/CinnabarPier2"), "A central pier must not block the entrance")
+	var front := entrance.get_node("StairFootCentre") as Marker3D
+	var threshold := entrance.get_node("ThresholdCentre") as Marker3D
+	var projected := camera.unproject_position(front.global_position)+landmark.position
+	var aim := host.point("Exits/Next",Vector2.ZERO)
+	assert(projected.distance_to(aim)<20,"Use the actual front stair axis: %s %s" % [projected,aim])
+	assert(absf((camera.unproject_position(threshold.global_position)+landmark.position).x-aim.x)<1.0)
+	var prior := viewport.get_node("RidgeEntranceGate") as Node3D
+	assert((camera.unproject_position(prior.global_position)+landmark.position).distance_to(aim)>100)
+	assert(viewport.get_node("ShengxiangStupa/FinialCanopy") is MeshInstance3D)
+	assert(host.current.get_node("Exits/Next").get_meta("destination")=="yellow_crane_floor_01")
+	var route := host.authored_walk_path(host.point("SpawnPoints/Arrival",Vector2.ZERO),aim)
+	assert(not route.is_empty() and route[-1].distance_to(aim)<12.0)
 	assert(host.current.get_node("Environment/YangtzeAndWoodedRidge") is Sprite2D)
 	assert(host.current.get_node("Collisions/YellowCraneExteriorFootprint/Shape") is CollisionShape2D)
 	for blocker in host.authored_collisions():
 		assert(not blocker.grow(6).has_point(host.point("Exits/Next",Vector2.ZERO)),
 			"The live model must never block the next story floor.")
-	print("Editable Yellow Crane meshes, shared viewport, and walkable entrance verified")
+	print("Editable upright Yellow Crane meshes, scenic ridge gate, and accessible axial front entry verified")
 	host.free()
 	quit()

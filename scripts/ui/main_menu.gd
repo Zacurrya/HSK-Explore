@@ -64,11 +64,17 @@ func _ready() -> void:
 	voice_button.pressed.connect(_cycle_voice)
 	var exit_button: Button = $Menu/Buttons/Actions/ExitButton
 	exit_button.pressed.connect(_exit_game)
+	var preview_button: Button = $Menu/Buttons/Actions/ScenePreviewButton
+	preview_button.pressed.connect(_open_scene_preview)
 	reel_previous.pressed.connect(_step_shot.bind(-1))
 	reel_next.pressed.connect(_step_shot.bind(1))
 	var start_button := continue_button if has_save else fresh_button
 	for control in [start_button,new_game_button,words,sound_button,voice_button,exit_button]:
 		control.focus_neighbor_right = control.get_path_to(reel_previous)
+	exit_button.focus_neighbor_right = exit_button.get_path_to(preview_button)
+	preview_button.focus_neighbor_left = preview_button.get_path_to(exit_button)
+	preview_button.focus_neighbor_right = preview_button.get_path_to(reel_previous)
+	preview_button.focus_neighbor_top = preview_button.get_path_to(voice_button)
 	reel_previous.focus_neighbor_left = reel_previous.get_path_to(start_button)
 	reel_next.focus_neighbor_right = reel_next.get_path_to(start_button)
 	cancel.pressed.connect(_cancel_new_game)
@@ -211,6 +217,10 @@ func _confirm_new_game() -> void:
 	book.look = [1,0,0,0,0,0,0]
 	book.save()
 	_start(false)
+
+func _open_scene_preview() -> void:
+	if not opening and not overlay.visible:
+		get_tree().change_scene_to_file("res://scenes/ui/scene_preview_picker.tscn")
 
 func _exit_game() -> void:
 	if not opening and not overlay.visible:

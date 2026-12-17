@@ -14,9 +14,7 @@ func _test() -> void:
 	journey._choose(1)
 	assert(journey.art.room == "S02")
 	var art = journey.art
-	var stock: SubViewport = art.maglev_exterior
 	art._process(0)
-	assert(stock.render_target_update_mode == SubViewport.UPDATE_DISABLED)
 	for i in journey.book.route.stops.size():
 		if journey.book.route.stops[i].source=="S08":
 			journey.stop=i
@@ -25,10 +23,20 @@ func _test() -> void:
 	journey.maglev_phase=journey.MaglevPhase.TICKET
 	art.room="maglev_platform"
 	art.feet=Vector2(52,250)
-	var platform := _stock(art,"Maglev",4)
+	var platform := _stock(art,"Maglev",5)
 	var cab := platform.get_node("PoweredCab") as Node3D
 	var platform_camera := (platform.get_parent() as SubViewport).get_camera_3d()
 	assert(platform.get_child(1).scene_file_path.ends_with("transrapid_boarding.glb"))
+	assert(platform.get_child(4).scene_file_path.ends_with("transrapid_tail.glb"))
+	assert(not art.locations.current.has_node("Environment/Carriage1"))
+	var closed_leaf := platform.get_node("Section2/DepartureDoor") as MeshInstance3D
+	for index in 3:
+		var car := platform.get_child(index) as Node3D
+		assert(car.get_meta("interactable_car")==index+1)
+		assert(car.get_child_count()>=5 and car.get_child(1) is MeshInstance3D)
+		var door_x := platform_camera.unproject_position(car.to_global(car.get_meta("door_at"))).x
+		assert(absf(door_x - art.CARRIAGE_DOORS[index])<1.0, str(door_x))
+
 	journey._hud()
 	art._process(0)
 	var platform_scene: Node = art.locations.current
@@ -48,7 +56,7 @@ func _test() -> void:
 		assert(art.locations.visible and art.locations.current==platform_scene)
 		assert(cab.global_transform.is_equal_approx(before_world))
 		assert(platform_camera.unproject_position(cab.to_global(Vector3(9,3.7,0))).is_equal_approx(before_screen))
-		assert(stock.render_target_update_mode==SubViewport.UPDATE_DISABLED)
+		assert(not closed_leaf.visible)
 		highest=maxf(highest,art.ticket_lift)
 		if is_equal_approx(art.ticket_lift,1.0):
 			break
@@ -94,28 +102,27 @@ func _test() -> void:
 	journey._maglev_interact()
 	assert(art.ride==0)
 	art._process(0)
-	assert(stock.render_target_update_mode==SubViewport.UPDATE_DISABLED)
+	assert(closed_leaf.visible and closed_leaf.position.x<0)
 	assert(art.locations.visible and cab.global_transform.is_equal_approx(before_world))
 	art.ride = .62
 	art._process(0)
 	var moving_projection := platform_camera.unproject_position(cab.to_global(Vector3(9,3.7,0)))
+	assert(closed_leaf.visible and is_zero_approx(closed_leaf.position.x))
 	assert(art.locations.visible and moving_projection.x>before_screen.x+50)
 	assert(is_equal_approx(moving_projection.y,before_screen.y))
 	art.ride = 1.27
 	art._process(0)
-	assert(not art.locations.visible and stock.render_target_update_mode==SubViewport.UPDATE_ALWAYS)
-	var ride_fleet := stock.get_node("Ride") as Node3D
-	assert(ride_fleet.position.x<0.0 and ride_fleet.get_child_count()==4)
+	assert(not art.locations.visible and art.maglev_film_shift()<0.0)
+	assert(art.MAGLEV_PROFILE.get_size()==Vector2(580,72))
 	art.ride = 3
 	art._process(0)
-	assert(absf(ride_fleet.position.x)<0.01)
+	assert(is_zero_approx(art.maglev_film_shift()))
 	art.ride = 5.95
 	art._process(0)
-	assert(ride_fleet.position.x>20)
+	assert(art.maglev_film_shift()>575)
 	journey._process(0.1)
 	art._process(0)
 	assert(art.ride<0 and art.room=="maglev_cabin" and journey.maglev_phase==journey.MaglevPhase.CABIN)
-	assert(stock.render_target_update_mode==SubViewport.UPDATE_DISABLED)
 
 	art.room="S09-metro"
 	assert(art.locations.current.has_node("Environment/Reader/Tap"))

@@ -4,6 +4,7 @@ extends SceneTree
 ## Morning aerial: https://english.wuhan.gov.cn/H_1/NWP/202508/t20250825_2637791.shtml
 const MODEL := "res://assets/models/wuhan/yellow_crane_tower.tscn"
 const VIEW := "res://scenes/chapter_07_wuhan/parts/yellow_crane_exterior_view.tscn"
+const SIGNS := preload("res://assets/art/ui/fonts/noto_sc.otf")
 const INK := preload("res://scripts/chapter_07_wuhan/tower_ink_contour.gdshader")
 var palette := {}
 var box_meshes := {}
@@ -21,7 +22,9 @@ func _run() -> void:
 		["SideRed","#713d36"],["PanelIvory","#cfb58b"],["LatticeShadow","#3f3539"],["Glazing","#435451"],
 		["Balustrade","#ceb48a"],["BracketGreen","#4c6260"],["GoldFrame","#a67c3f"],
 		["GoldenGlaze","#b98123"],["GlazeEdge","#563620"],["GlazeHighlights","#e5ad42"],["RoofShade","#8e5b26"],["GableRed","#693422"],
-		["SignBlue","#2d4e5b"],["FinialGold","#d7b85f"],["WarmInk","#57371f"],["BrushedBeam","#674a32"]]:
+		["SignBlue","#2d4e5b"],["FinialGold","#d7b85f"],["WarmInk","#57371f"],["BrushedBeam","#674a32"],
+		["VestibuleDark","#332833"],["ThresholdWarm","#b49a70"],["PagodaShade","#918879"],["WhiteStone","#c9c4b0"],
+		["BronzePatina","#66877a"],["BronzeGold","#9d8050"],["BronzeShade","#4f6158"]]:
 		var material := StandardMaterial3D.new()
 		material.resource_name = pair[0]
 		material.albedo_color = Color(pair[1])
@@ -86,9 +89,19 @@ func _terrace(root_node: Node) -> void:
 	_box(root_node,terrace,"LowerPlinth",Vector3(0,0.48,0),Vector3(32.9,0.96,32.4),"Foundation")
 	_box(root_node,terrace,"UpperPlinth",Vector3(0,1.52,0),Vector3(30.3,1.12,29.9),"Granite")
 	_box(root_node,terrace,"StoneDeck",Vector3(0,2.24,0),Vector3(29.2,0.34,29.2),"StoneRelief")
-	for i in 5:
-		_box(root_node,terrace,"FrontStair"+str(i),Vector3(0,0.20+0.20*i,19.8-0.78*i),
-			Vector3(7.8,0.40+0.40*i,0.80),"Granite")
+	# Wide west stair reaches the raised floor. Open lane matches the door.
+	for i in 7:
+		var front := 25.8-float(i)*1.55
+		var riser := 0.35+float(i)*0.43
+		var deep := front-14.05
+		_box(root_node,terrace,"FrontStair"+str(i),Vector3(0,riser*0.50,(front+14.05)*0.50),
+			Vector3(10.3,riser,deep),"Granite")
+		_box(root_node,terrace,"TreadLip"+str(i),Vector3(0,riser-0.03,front-0.15),
+			Vector3(10.40,0.16,0.29),"StoneRelief")
+	for side: float in [-1.0,1.0]:
+		_box(root_node,terrace,"StairWingNewel"+str(side),Vector3(side*5.50,0.62,25.37),Vector3(0.98,1.24,0.95),"StoneRelief")
+		_box(root_node,terrace,"CappedNewel"+str(side),Vector3(side*5.50,1.24,25.37),Vector3(1.14,0.18,1.12),"ThresholdWarm")
+		_rod(root_node,terrace,"InclinedStoneWing"+str(side),Vector3(side*5.50,0.70,24.99),Vector3(side*5.50,3.10,14.50),0.31,0.29,"Granite")
 	for side in 4:
 		var rail := Node3D.new()
 		rail.rotation_degrees.y = side*90.0
@@ -106,18 +119,21 @@ func _storey(root_node: Node, tier: Node3D, index: int, data: Array) -> void:
 	var wall_radius := roof_radius*0.66
 	var height := roof_y-floor_y-0.55
 	var center := floor_y+height*0.5
-	_octagonal_prism(root_node,tier,"OctagonalEnclosedCore",Vector3(0,center,0),height,wall_radius*0.92,"SideRed")
+	_octagonal_prism(root_node,tier,"OctagonalEnclosedCore",Vector3(0,center,0),height,wall_radius*0.92,"SideRed",index==0)
 	_octagonal_prism(root_node,tier,"OctagonalGalleryDeck",Vector3(0,floor_y,0),0.46,roof_radius*0.81,"PanelIvory")
 	for side in 4:
 		var elevation := Node3D.new()
 		elevation.rotation_degrees.y = side*90.0
 		_attach(root_node,tier,elevation,"Elevation"+str(side))
+		var front_entrance := index==0 and side==0
 		var span := wall_radius*1.79
 		for j in 5:
 			var x := (j-2)*span/4.0
+			if front_entrance and j==2:
+				continue
 			_rod(root_node,elevation,"CinnabarPier"+str(j),Vector3(x,floor_y,wall_radius*0.94),Vector3(x,floor_y+height,wall_radius*0.94),0.37,0.32,"TimberRed")
 			_box(root_node,elevation,"PierShoe"+str(j),Vector3(x,floor_y+0.18,wall_radius*0.94),Vector3(0.85,0.36,0.84),"Balustrade")
-			if j<4:
+			if j<4 and not (front_entrance and j==1):
 				var bay_x := x + span/8.0
 				var bay := span/4.0-0.66
 				var deep := roof_radius*0.77
@@ -136,18 +152,63 @@ func _storey(root_node: Node, tier: Node3D, index: int, data: Array) -> void:
 				_box(root_node,elevation,"EaveBracket"+str(j),Vector3(bay_x,roof_y-0.65,wall_radius*1.14),
 					Vector3(0.72,0.46,2.55),"BracketGreen")
 				_box(root_node,elevation,"SecondBracket"+str(j),Vector3(bay_x,roof_y-1.13,wall_radius*1.08),Vector3(0.56,0.35,1.44),"GoldFrame")
-		_box(root_node,elevation,"RailCap",Vector3(0,floor_y+1.05,roof_radius*0.77),
-			Vector3(roof_radius*1.52,0.14,0.24),"Balustrade")
+		if front_entrance:
+			for wing: float in [-1.0,1.0]:
+				_box(root_node,elevation,"SplitGalleryRail"+str(wing),Vector3(wing*8.40,floor_y+1.05,roof_radius*0.77),
+					Vector3(5.80,0.17,0.26),"Balustrade")
+			_front_entrance(root_node,elevation,floor_y,wall_radius)
+		else:
+			_box(root_node,elevation,"RailCap",Vector3(0,floor_y+1.05,roof_radius*0.77),
+				Vector3(roof_radius*1.52,0.14,0.24),"Balustrade")
 		_box(root_node,elevation,"BeltBeam",Vector3(0,roof_y-0.81,wall_radius),
 			Vector3(roof_radius*1.47,0.30,0.39),"TimberRed")
-		_box(root_node,elevation,"RecessedGalleryShadowLine",Vector3(0,floor_y+0.18,roof_radius*0.79),
-			Vector3(roof_radius*1.44,0.18,0.27),"BrushedBeam")
-		if (index==0 or index==2) and side==0:
+		if not front_entrance:
+			_box(root_node,elevation,"RecessedGalleryShadowLine",Vector3(0,floor_y+0.18,roof_radius*0.79),
+				Vector3(roof_radius*1.44,0.18,0.27),"BrushedBeam")
+		if index==2 and side==0:
 			_box(root_node,elevation,"EnamelPlaque",Vector3(0,roof_y-2.0,wall_radius*1.040),
 				Vector3(4.1,1.23,0.16),"GoldFrame")
 			_box(root_node,elevation,"PlaqueField",Vector3(0,roof_y-2.0,wall_radius*1.051),
 				Vector3(3.8,1.02,0.12),"SignBlue")
 	_roof(root_node,tier,index,roof_radius,roof_y)
+
+func _front_entrance(root_node: Node, face: Node3D, base: float, width: float) -> void:
+	var portal := Node3D.new()
+	portal.position = Vector3(0,base,width*1.04)
+	_attach(root_node,face,portal,"WestFrontEntrance")
+	_box(root_node,portal,"RecessedInterior",Vector3(0,2.60,-3.06),Vector3(8.4,5.2,0.18),"VestibuleDark")
+	_box(root_node,portal,"StoneThreshold",Vector3(0,0.08,1.95),Vector3(9.14,0.22,7.4),"StoneRelief")
+	_box(root_node,portal,"WarmInnerSill",Vector3(0,0.21,1.00),Vector3(8.1,0.11,0.44),"ThresholdWarm")
+	for side: float in [-1.0,1.0]:
+		_box(root_node,portal,"CinnabarJamb"+str(side),Vector3(side*4.40,2.65,0.56),Vector3(0.64,5.3,1.22),"TimberRed")
+		_box(root_node,portal,"GoldJambEdge"+str(side),Vector3(side*4.04,2.64,1.15),Vector3(0.19,5.16,0.18),"GoldFrame")
+		var leaf := Node3D.new()
+		leaf.position = Vector3(side*3.68,0,0.78)
+		leaf.rotation_degrees.y=48.0*side
+		_attach(root_node,portal,leaf,"OpenRedDoor"+str(side))
+		_box(root_node,leaf,"TimberLeaf",Vector3(-side*0.87,2.48,0),Vector3(1.74,4.88,0.26),"TimberRed")
+		for y: float in [1.14,2.30,3.46]:
+			_box(root_node,leaf,"RecessedRedPanel"+str(y),Vector3(-side*0.87,y,0.15),Vector3(1.32,0.92,0.13),"SideRed")
+		_box(root_node,leaf,"SmallBrassDoorPull",Vector3(-side*1.45,2.54,0.21),Vector3(0.22,0.36,0.13),"FinialGold")
+	_box(root_node,portal,"DeepDoorLintel",Vector3(0,5.38,0.60),Vector3(9.66,0.67,1.30),"TimberRed")
+	_box(root_node,portal,"LintelGlazeShadow",Vector3(0,5.10,1.28),Vector3(8.77,0.28,0.19),"WarmInk")
+	_box(root_node,portal,"MainPlaqueGoldFrame",Vector3(0,6.09,1.34),Vector3(6.60,1.21,0.23),"GoldFrame")
+	_box(root_node,portal,"MainPlaqueLacquer",Vector3(0,6.09,1.48),Vector3(6.17,0.95,0.17),"SignBlue")
+	var plaque := Label3D.new()
+	plaque.text = "气吞云梦"
+	plaque.font = SIGNS
+	plaque.font_size = 32
+	plaque.pixel_size = 0.028
+	plaque.position = Vector3(0,6.10,1.60)
+	plaque.modulate = Color("#e6bc66")
+	plaque.outline_size = 0
+	_attach(root_node,portal,plaque,"WestPlaque")
+	var threshold := Marker3D.new()
+	threshold.position = Vector3(0,0.12,3.9)
+	_attach(root_node,portal,threshold,"ThresholdCentre")
+	var stair_foot := Marker3D.new()
+	stair_foot.position = Vector3(0,-base,31.0-portal.position.z)
+	_attach(root_node,portal,stair_foot,"StairFootCentre")
 
 func _outline(i: int) -> Vector2:
 	var corners := [Vector2(-0.74,-1),Vector2(0.74,-1),Vector2(1,-0.74),Vector2(1,0.74),
@@ -269,7 +330,7 @@ func _rod(root_node: Node,parent: Node3D,label: String,a: Vector3,b: Vector3,bot
 	part.quaternion = Quaternion(Vector3.UP,(b-a).normalized())
 	return part
 
-func _octagonal_prism(root_node: Node,parent: Node3D,label: String,at: Vector3,height: float,r: float,swatch: String) -> MeshInstance3D:
+func _octagonal_prism(root_node: Node,parent: Node3D,label: String,at: Vector3,height: float,r: float,swatch: String,open_front := false) -> MeshInstance3D:
 	var s := SurfaceTool.new()
 	s.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for i in range(0,16,2):
@@ -278,7 +339,18 @@ func _octagonal_prism(root_node: Node,parent: Node3D,label: String,at: Vector3,h
 		var aa := Vector3(a.x,height*0.5,a.y)
 		var bb := Vector3(b.x,height*0.5,b.y)
 		var dz := Vector3.UP*height
-		_panel(s,aa,bb,bb-dz,aa-dz)
+		if open_front and i==8:
+			# Front face is actually cut open, not a doorway painted over solid mesh.
+			var upper := height*0.5
+			var floor_y := -upper
+			var lintel := floor_y+5.25
+			var left := Vector3(4.04,upper,r)
+			var right := Vector3(-4.04,upper,r)
+			_panel(s,aa,left,left-dz,aa-dz)
+			_panel(s,right,bb,bb-dz,right-dz)
+			_panel(s,left,right,Vector3(-4.04,lintel,r),Vector3(4.04,lintel,r))
+		else:
+			_panel(s,aa,bb,bb-dz,aa-dz)
 		_vertex(s,aa,bb,Vector3.UP*height*0.5)
 	s.generate_normals()
 	return _mesh(root_node,parent,label,at,s.commit(),swatch)
@@ -335,24 +407,26 @@ func _view() -> Node2D:
 	var camera := Camera3D.new()
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
 	camera.size = 65.5
-	camera.transform = Transform3D(Basis(),Vector3(37,52,128)).looking_at(Vector3(0,22,0))
+	camera.transform = Transform3D(Basis(),Vector3(0,41,140)).looking_at(Vector3(0,25,0))
 	camera.near = 0.25
 	camera.far = 350
 	camera.current = true
 	_attach(view_root,viewport,camera,"ElevationCamera")
 	_park_gate(view_root,viewport,camera)
+	_stone_stupa(view_root,viewport,camera)
+	_crane_pair(view_root,viewport,camera)
 	return view_root
 
 func _park_gate(root_node: Node, viewport: SubViewport, camera: Camera3D) -> void:
 	var gate := Node3D.new()
 	_attach(root_node,viewport,gate,"RidgeEntranceGate")
 	var look := camera.transform.basis
-	var plane := look.x*29.2 + look.y*23.05
+	var plane := look.x*30.3 + look.y*22.0
 	var direction := -look.z
 	var along := -plane.y/direction.y
 	gate.position = plane+direction*along
-	gate.rotation_degrees.y = 11.0
-	# The passage is visibly open. The existing Next marker and route remain in the host.
+	gate.rotation_degrees.y = 3.0
+	# This is a secondary park landmark, not the interactive tower entrance.
 	for x: float in [-7.3,7.3]:
 		_box(root_node,gate,"StoneGateShoe"+str(x),Vector3(x,0.46,0),Vector3(2.7,0.92,3.2),"Granite")
 		_rod(root_node,gate,"RedGateColumn"+str(x),Vector3(x,0.45,0),Vector3(x,5.55,0),0.63,0.52,"TimberRed")
@@ -376,3 +450,76 @@ func _park_gate(root_node: Node, viewport: SubViewport, camera: Camera3D) -> voi
 			var a := Vector3(lerpf(-10.3,10.3,f),6.17,3.46*side)
 			var b := Vector3(lerpf(-8.38,8.38,f),8.41,0)
 			_rod(root_node,gate,"RakedTile%d_%s"%[n,side],a,b,0.091,0.065,"BracketGreen")
+
+func _stone_stupa(root_node: Node, viewport: SubViewport, camera: Camera3D) -> void:
+	var stupa := Node3D.new()
+	_attach(root_node,viewport,stupa,"ShengxiangStupa")
+	var look := camera.transform.basis
+	var plane := look.x*(-31.0)+look.y*19.5
+	var ray := -look.z
+	stupa.position = plane+ray*(-plane.y/ray.y)
+	stupa.set_meta("art_reference","https://ylj.wuhan.gov.cn/zwgk/zwxxgkzl_12298/jggk_12304/xsdwszjzz_12308/202001/t20200110_726398.shtml")
+	_octagonal_prism(root_node,stupa,"StonePlinth",Vector3(0,.38,0),.76,2.72,"PagodaShade")
+	_octagonal_prism(root_node,stupa,"CarvedLotusBase",Vector3(0,.91,0),.52,2.25,"WhiteStone")
+	_octagonal_prism(root_node,stupa,"SquareStarterCourse",Vector3(0,1.27,0),.28,1.89,"StoneRelief")
+	var rows: Array[Vector2] = [Vector2(1.48,1.36),Vector2(1.92,2.0),Vector2(2.14,2.6),Vector2(2.00,3.45),
+		Vector2(1.53,4.13),Vector2(1.02,4.54),Vector2(.59,4.75)]
+	var shell := _surfaces(["WhiteStone"])[0]
+	for j in range(rows.size()-1):
+		for k in 24:
+			var a := TAU*float(k)/24.0
+			var b := TAU*float(k+1)/24.0
+			var row: Vector2 = rows[j]
+			var next: Vector2 = rows[j+1]
+			_panel(shell,Vector3(cos(a)*row.x,row.y,sin(a)*row.x),Vector3(cos(b)*row.x,row.y,sin(b)*row.x),
+				Vector3(cos(b)*next.x,next.y,sin(b)*next.x),Vector3(cos(a)*next.x,next.y,sin(a)*next.x))
+	_mesh(root_node,stupa,"BellShapedStoneBody",Vector3.ZERO,_commit_surfaces([shell],"Rounded stone body"))
+	_rod(root_node,stupa,"RingedFinialCore",Vector3(0,4.65,0),Vector3(0,7.19,0),.51,.21,"PagodaShade")
+	for i in 8:
+		var y := 4.79+i*.24
+		var r := 0.83-i*.061
+		_rod(root_node,stupa,"CarvedFinialRing"+str(i),Vector3(0,y,0),Vector3(0,y+.14,0),r,r*.89,"WhiteStone")
+	_rod(root_node,stupa,"FinialCanopy",Vector3(0,6.86,0),Vector3(0,7.22,0),.64,.16,"StoneRelief")
+
+func _crane_pair(root_node: Node, viewport: SubViewport, camera: Camera3D) -> void:
+	var sculpture := Node3D.new()
+	_attach(root_node,viewport,sculpture,"BronzeCraneCourt")
+	var look := camera.transform.basis
+	var plane := look.x*(-22.7)+look.y*1.25
+	var ray := -look.z
+	sculpture.position = plane+ray*(-plane.y/ray.y)
+	_octagonal_prism(root_node,sculpture,"DarkRockPlinth",Vector3(0,0.34,0),0.68,3.06,"Foundation")
+	_octagonal_prism(root_node,sculpture,"BronzeMount",Vector3(0,.76,0),.29,2.71,"BronzeShade")
+	for side: float in [-1.0,1.0]:
+		var bird := Node3D.new()
+		bird.position = Vector3(side*1.42,.9,.35*side)
+		bird.rotation_degrees.y = side*17.0
+		_attach(root_node,sculpture,bird,"BronzeCrane"+str(side))
+		for foot: float in [-.27,.22]:
+			var heel := Vector3(foot,0,.05)
+			var knee := Vector3(foot*.73,.65,-.15)
+			var body_point := Vector3(foot*.52,1.41,.05)
+			_rod(root_node,bird,"CraneLowerLeg",heel,knee,.05,.045,"BronzeGold")
+			_rod(root_node,bird,"CraneThigh",knee,body_point,.055,.06,"BronzePatina")
+		var body := SphereMesh.new()
+		body.radius = .59
+		body.height = .75
+		body.radial_segments = 10
+		body.rings = 5
+		_mesh(root_node,bird,"CastCraneBody",Vector3(0,1.55,0),body,"BronzePatina")
+		var n0 := Vector3(0,1.55,.34)
+		var n1 := Vector3(-side*.10,2.12,.57)
+		var n2 := Vector3(-side*.19,2.75,.34)
+		var n3 := Vector3(-side*.29,2.84,.56)
+		_rod(root_node,bird,"CurvedLowerNeck",n0,n1,.145,.11,"BronzePatina")
+		_rod(root_node,bird,"CurvedUpperNeck",n1,n2,.11,.081,"BronzeGold")
+		_rod(root_node,bird,"CrestAndBeak",n2,n3+Vector3(0,0,.36),.10,.023,"BronzeGold")
+		for wing: float in [-1.0,1.0]:
+			var s := _surfaces(["BronzePatina","BronzeShade"])
+			var a := Vector3(wing*.22,1.67,.20)
+			var b := Vector3(wing*.52,1.78,-.23)
+			var c := Vector3(wing*(1.22 if side<0 else .65),2.13 if side<0 else 1.52,-.74)
+			var d := Vector3(wing*.26,1.37,-.45)
+			_panel(s[0],a,b,c,d)
+			_panel(s[1],a-Vector3.UP*.05,d-Vector3.UP*.06,c-Vector3.UP*.03,b-Vector3.UP*.05)
+			_mesh(root_node,bird,"FeatheredCastWing"+str(wing),Vector3.ZERO,_commit_surfaces(s,"Slim native bronze wing"))

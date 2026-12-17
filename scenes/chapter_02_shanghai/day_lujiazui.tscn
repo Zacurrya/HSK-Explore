@@ -13,6 +13,7 @@
 texture_filter = 1
 metadata/world_width = 1280
 metadata/world_height = 360
+metadata/native_click_navigation = true
 metadata/scroll_x = true
 metadata/world_origin_x = 0
 metadata/native_chunks = PackedStringArray("airport_floor", "shanghai_native")
@@ -58,6 +59,20 @@ theme_override_fonts/font = ExtResource("E4")
 theme_override_font_sizes/font_size = 12
 text = "陆家嘴 · LUJIAZUI"
 
+[node name="TowerEntranceSign" type="Label" parent="Environment"]
+offset_left = 890.0
+offset_top = 214.0
+offset_right = 1008.0
+offset_bottom = 229.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.83, 0.65, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.20, 0.26, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("E4")
+theme_override_font_sizes/font_size = 10
+text = "TOWER ENTRANCE"
+horizontal_alignment = 1
+
 [node name="NPCs" type="Node2D" parent="." unique_id=618958046]
 
 [node name="LUJIAZUI_ARRIVAL" type="Node2D" parent="NPCs" unique_id=1499838500]
@@ -79,7 +94,7 @@ interaction_offset = Vector2(0, 72)
 room_keys = PackedStringArray()
 
 [node name="LUJIAZUI_TOWER" type="Node2D" parent="NPCs" unique_id=291300494]
-position = Vector2(1010, 245)
+position = Vector2(980, 246)
 metadata/dialogue_id = "shanghai.story.lujiazui_tower"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/LUJIAZUI_TOWER" unique_id=786429014]
@@ -93,7 +108,7 @@ region_rect = Rect2(0, 2976, 64, 96)
 position = Vector2(0, -62)
 kind = "orange"
 story_stage = "lujiazui_tower"
-interaction_offset = Vector2(0, 72)
+interaction_offset = Vector2(-31, 65)
 room_keys = PackedStringArray()
 
 [node name="Collisions" type="Node2D" parent="." unique_id=1423881074]

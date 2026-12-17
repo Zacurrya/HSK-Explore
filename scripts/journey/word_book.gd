@@ -14,6 +14,7 @@ var player_name := ""
 const Traveller := preload("res://scripts/characters/traveller.gd")
 var look := [1,0,0,0,0,0,0,0,0]
 var file := ConfigFile.new()
+var memory_only := false
 
 func _init() -> void:
 	for source in ["chapter_01_arrival/pudong","vocabulary","language","neighbours","services","chapter_01_arrival/arrival_route","counters","hanzi_lessons","vocab_icons"]:
@@ -49,7 +50,7 @@ func save() -> void:
 	file.set_value("book", "avatar", avatar)
 	file.set_value("book","name",player_name)
 	file.set_value("book","look",look)
-	if file.save(SAVE) != OK:
+	if not memory_only and file.save(SAVE) != OK:
 		push_warning("Could not save vocabulary progress.")
 
 func learn(word: String) -> void:
