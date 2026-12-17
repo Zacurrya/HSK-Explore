@@ -2,9 +2,7 @@
 
 [ext_resource type="Texture2D" path="res://assets/art/props/chongqing_streets/brick.png" id="brick"]
 [ext_resource type="Texture2D" path="res://assets/art/props/chongqing_streets/cliff.png" id="cliff"]
-[ext_resource type="Texture2D" path="res://assets/art/props/chongqing_streets/leaf.png" id="leaf"]
 [ext_resource type="Texture2D" path="res://assets/art/props/chongqing_streets/plaster.png" id="plaster"]
-[ext_resource type="Texture2D" path="res://assets/art/props/chongqing_streets/steel.png" id="steel"]
 [ext_resource type="Texture2D" path="res://assets/art/props/chongqing_streets/tile.png" id="tile"]
 [ext_resource type="Texture2D" path="res://assets/art/props/chongqing_streets/wood.png" id="wood"]
 
@@ -164,38 +162,6 @@ albedo_color = Color(0.41569, 0.41176, 0.49020, 1)
 shading_mode = 0
 albedo_color = Color(0.46667, 0.48235, 0.53333, 1)
 
-[sub_resource type="StandardMaterial3D" id="Mat_666a7d"]
-shading_mode = 0
-albedo_color = Color(0.40000, 0.41569, 0.49020, 1)
-albedo_texture = ExtResource("steel")
-texture_filter = 0
-uv1_triplanar = true
-uv1_scale = Vector3(0.9, 0.9, 0.9)
-
-[sub_resource type="StandardMaterial3D" id="Mat_8a8894"]
-shading_mode = 0
-albedo_color = Color(0.54118, 0.53333, 0.58039, 1)
-
-[sub_resource type="StandardMaterial3D" id="Mat_4d5368"]
-shading_mode = 0
-albedo_color = Color(0.30196, 0.32549, 0.40784, 1)
-
-[sub_resource type="StandardMaterial3D" id="Mat_f1ce7a"]
-shading_mode = 0
-albedo_color = Color(0.94510, 0.80784, 0.47843, 1)
-
-[sub_resource type="StandardMaterial3D" id="Mat_537165"]
-shading_mode = 0
-albedo_color = Color(0.32549, 0.44314, 0.39608, 1)
-albedo_texture = ExtResource("leaf")
-texture_filter = 0
-uv1_triplanar = true
-uv1_scale = Vector3(0.9, 0.9, 0.9)
-
-[sub_resource type="StandardMaterial3D" id="Mat_6a8276"]
-shading_mode = 0
-albedo_color = Color(0.41569, 0.50980, 0.46275, 1)
-
 [sub_resource type="StandardMaterial3D" id="Mat_626477"]
 shading_mode = 0
 albedo_color = Color(0.38431, 0.39216, 0.46667, 1)
@@ -215,14 +181,6 @@ albedo_color = Color(0.21569, 0.24314, 0.32157, 1)
 [sub_resource type="StandardMaterial3D" id="Mat_57526a"]
 shading_mode = 0
 albedo_color = Color(0.34118, 0.32157, 0.41569, 1)
-
-[sub_resource type="StandardMaterial3D" id="Mat_4e536e"]
-shading_mode = 0
-albedo_color = Color(0.30588, 0.32549, 0.43137, 1)
-
-[sub_resource type="StandardMaterial3D" id="Mat_515973"]
-shading_mode = 0
-albedo_color = Color(0.31765, 0.34902, 0.45098, 1)
 
 [sub_resource type="StandardMaterial3D" id="Mat_7b555c"]
 shading_mode = 0
@@ -326,7 +284,7 @@ size = Vector3(0.15625, 1.2812, 0.84375)
 size = Vector3(0.15625, 1.2812, 0.9375)
 
 [sub_resource type="BoxMesh" id="Box_27"]
-size = Vector3(0.59375, 1.125, 0.3125)
+size = Vector3(0.78125, 1.125, 0.3125)
 
 [sub_resource type="BoxMesh" id="Box_28"]
 size = Vector3(0.0625, 0.078125, 0.1875)
@@ -335,16 +293,16 @@ size = Vector3(0.0625, 0.078125, 0.1875)
 size = Vector3(0.75, 0.09375, 0.5)
 
 [sub_resource type="BoxMesh" id="Box_30"]
-size = Vector3(0.65625, 0.65625, 0.25)
+size = Vector3(0.65625, 0.875, 0.25)
 
 [sub_resource type="BoxMesh" id="Box_31"]
-size = Vector3(0.5625, 0.5625, 0.125)
+size = Vector3(0.5625, 0.78125, 0.125)
 
 [sub_resource type="BoxMesh" id="Box_32"]
 size = Vector3(0.5, 0.04375, 0.125)
 
 [sub_resource type="BoxMesh" id="Box_33"]
-size = Vector3(0.03125, 0.625, 0.1875)
+size = Vector3(0.03125, 0.84375, 0.1875)
 
 [sub_resource type="BoxMesh" id="Box_34"]
 size = Vector3(0.71875, 0.0625, 0.3125)
@@ -356,16 +314,16 @@ size = Vector3(4.4688, 0.125, 1.0312)
 size = Vector3(4.4062, 0.09375, 1)
 
 [sub_resource type="BoxMesh" id="Box_37"]
-size = Vector3(0.7665, 0.5625, 0.25)
+size = Vector3(0.7665, 0.75, 0.25)
 
 [sub_resource type="BoxMesh" id="Box_38"]
-size = Vector3(0.67275, 0.46875, 0.125)
+size = Vector3(0.67275, 0.65625, 0.125)
 
 [sub_resource type="BoxMesh" id="Box_39"]
 size = Vector3(0.61025, 0.04375, 0.125)
 
 [sub_resource type="BoxMesh" id="Box_40"]
-size = Vector3(0.03125, 0.53125, 0.1875)
+size = Vector3(0.03125, 0.71875, 0.1875)
 
 [sub_resource type="BoxMesh" id="Box_41"]
 size = Vector3(0.829, 0.0625, 0.3125)
@@ -440,10 +398,10 @@ size = Vector3(4.8125, 0.125, 1.0312)
 size = Vector3(4.75, 0.09375, 1)
 
 [sub_resource type="BoxMesh" id="Box_67"]
-size = Vector3(0.69906, 0.5625, 0.25)
+size = Vector3(0.69906, 0.75, 0.25)
 
 [sub_resource type="BoxMesh" id="Box_68"]
-size = Vector3(0.60531, 0.46875, 0.125)
+size = Vector3(0.60531, 0.65625, 0.125)
 
 [sub_resource type="BoxMesh" id="Box_69"]
 size = Vector3(0.54281, 0.04375, 0.125)
@@ -521,10 +479,10 @@ size = Vector3(4.6875, 0.125, 1.0312)
 size = Vector3(4.625, 0.09375, 1)
 
 [sub_resource type="BoxMesh" id="Box_96"]
-size = Vector3(0.68281, 0.5625, 0.25)
+size = Vector3(0.68281, 0.75, 0.25)
 
 [sub_resource type="BoxMesh" id="Box_97"]
-size = Vector3(0.58906, 0.46875, 0.125)
+size = Vector3(0.58906, 0.65625, 0.125)
 
 [sub_resource type="BoxMesh" id="Box_98"]
 size = Vector3(0.52656, 0.04375, 0.125)
@@ -581,10 +539,10 @@ size = Vector3(4.9062, 0.125, 1.0312)
 size = Vector3(4.8438, 0.09375, 1)
 
 [sub_resource type="BoxMesh" id="Box_117"]
-size = Vector3(0.71125, 0.5625, 0.25)
+size = Vector3(0.71125, 0.75, 0.25)
 
 [sub_resource type="BoxMesh" id="Box_118"]
-size = Vector3(0.6175, 0.46875, 0.125)
+size = Vector3(0.6175, 0.65625, 0.125)
 
 [sub_resource type="BoxMesh" id="Box_119"]
 size = Vector3(0.555, 0.04375, 0.125)
@@ -659,10 +617,10 @@ size = Vector3(4.4375, 0.125, 1.0312)
 size = Vector3(4.375, 0.09375, 1)
 
 [sub_resource type="BoxMesh" id="Box_145"]
-size = Vector3(0.76162, 0.5625, 0.25)
+size = Vector3(0.76162, 0.75, 0.25)
 
 [sub_resource type="BoxMesh" id="Box_146"]
-size = Vector3(0.66787, 0.46875, 0.125)
+size = Vector3(0.66787, 0.65625, 0.125)
 
 [sub_resource type="BoxMesh" id="Box_147"]
 size = Vector3(0.60537, 0.04375, 0.125)
@@ -728,10 +686,10 @@ size = Vector3(4.5, 0.125, 1.0312)
 size = Vector3(4.4375, 0.09375, 1)
 
 [sub_resource type="BoxMesh" id="Box_170"]
-size = Vector3(0.77138, 0.5625, 0.25)
+size = Vector3(0.77138, 0.75, 0.25)
 
 [sub_resource type="BoxMesh" id="Box_171"]
-size = Vector3(0.67763, 0.46875, 0.125)
+size = Vector3(0.67763, 0.65625, 0.125)
 
 [sub_resource type="BoxMesh" id="Box_172"]
 size = Vector3(0.61513, 0.04375, 0.125)
@@ -785,10 +743,10 @@ size = Vector3(3.375, 0.125, 1.0312)
 size = Vector3(3.3125, 0.09375, 1)
 
 [sub_resource type="BoxMesh" id="Box_190"]
-size = Vector3(0.72141, 0.5625, 0.25)
+size = Vector3(0.72141, 0.75, 0.25)
 
 [sub_resource type="BoxMesh" id="Box_191"]
-size = Vector3(0.62766, 0.46875, 0.125)
+size = Vector3(0.62766, 0.65625, 0.125)
 
 [sub_resource type="BoxMesh" id="Box_192"]
 size = Vector3(0.56516, 0.04375, 0.125)
@@ -842,10 +800,10 @@ size = Vector3(3.2188, 0.125, 1.0312)
 size = Vector3(3.1562, 0.09375, 1)
 
 [sub_resource type="BoxMesh" id="Box_210"]
-size = Vector3(0.69094, 0.5625, 0.25)
+size = Vector3(0.69094, 0.75, 0.25)
 
 [sub_resource type="BoxMesh" id="Box_211"]
-size = Vector3(0.59719, 0.46875, 0.125)
+size = Vector3(0.59719, 0.65625, 0.125)
 
 [sub_resource type="BoxMesh" id="Box_212"]
 size = Vector3(0.53469, 0.04375, 0.125)
@@ -908,150 +866,66 @@ size = Vector3(35.531, 0.078125, 0.25)
 size = Vector3(35.531, 0.046875, 0.25)
 
 [sub_resource type="BoxMesh" id="Box_233"]
-size = Vector3(0.084375, 1.1875, 0.25)
-
-[sub_resource type="BoxMesh" id="Box_234"]
-size = Vector3(0.15625, 0.125, 0.25)
-
-[sub_resource type="BoxMesh" id="Box_235"]
-size = Vector3(0.34375, 0.0625, 0.21875)
-
-[sub_resource type="BoxMesh" id="Box_236"]
-size = Vector3(0.28125, 0.125, 0.1875)
-
-[sub_resource type="BoxMesh" id="Box_237"]
-size = Vector3(0.21875, 0.0625, 0.21875)
-
-[sub_resource type="BoxMesh" id="Box_238"]
 size = Vector3(18.188, 0.10938, 0.40625)
 
-[sub_resource type="BoxMesh" id="Box_239"]
+[sub_resource type="BoxMesh" id="Box_234"]
 size = Vector3(18.188, 0.078125, 0.25)
 
-[sub_resource type="BoxMesh" id="Box_240"]
+[sub_resource type="BoxMesh" id="Box_235"]
 size = Vector3(18.188, 0.046875, 0.25)
 
-[sub_resource type="BoxMesh" id="Box_241"]
+[sub_resource type="BoxMesh" id="Box_236"]
 size = Vector3(14.438, 0.10938, 0.40625)
 
-[sub_resource type="BoxMesh" id="Box_242"]
+[sub_resource type="BoxMesh" id="Box_237"]
 size = Vector3(14.438, 0.078125, 0.25)
 
-[sub_resource type="BoxMesh" id="Box_243"]
+[sub_resource type="BoxMesh" id="Box_238"]
 size = Vector3(14.438, 0.046875, 0.25)
 
-[sub_resource type="BoxMesh" id="Box_244"]
-size = Vector3(0.08375, 0.56531, 0.15625)
+[sub_resource type="BoxMesh" id="Box_239"]
+size = Vector3(1.9375, 2.1562, 0.71875)
 
-[sub_resource type="BoxMesh" id="Box_248"]
-size = Vector3(0.12563, 0.062813, 0.23031)
+[sub_resource type="BoxMesh" id="Box_240"]
+size = Vector3(1.4688, 1.875, 0.4375)
 
-[sub_resource type="BoxMesh" id="Box_252"]
-size = Vector3(0.5025, 0.12563, 0.27219)
+[sub_resource type="BoxMesh" id="Box_241"]
+size = Vector3(0.0625, 1.875, 0.375)
 
-[sub_resource type="BoxMesh" id="Box_253"]
-size = Vector3(0.08125, 0.54844, 0.15625)
+[sub_resource type="BoxMesh" id="Box_242"]
+size = Vector3(3, 0.75, 0.4375)
 
-[sub_resource type="BoxMesh" id="Box_257"]
-size = Vector3(0.12188, 0.060938, 0.22344)
-
-[sub_resource type="BoxMesh" id="Box_261"]
-size = Vector3(0.4875, 0.12188, 0.26406)
-
-[sub_resource type="BoxMesh" id="Box_262"]
-size = Vector3(0.125, 0.84375, 0.15625)
-
-[sub_resource type="BoxMesh" id="Box_266"]
-size = Vector3(0.1875, 0.09375, 0.34375)
-
-[sub_resource type="BoxMesh" id="Box_270"]
-size = Vector3(0.75, 0.1875, 0.40625)
-
-[sub_resource type="BoxMesh" id="Box_271"]
-size = Vector3(0.1, 0.675, 0.15625)
-
-[sub_resource type="BoxMesh" id="Box_275"]
-size = Vector3(0.15, 0.075, 0.275)
-
-[sub_resource type="BoxMesh" id="Box_279"]
-size = Vector3(0.6, 0.15, 0.325)
-
-[sub_resource type="BoxMesh" id="Box_280"]
-size = Vector3(0.10625, 0.71719, 0.15625)
-
-[sub_resource type="BoxMesh" id="Box_284"]
-size = Vector3(0.15937, 0.079687, 0.29219)
-
-[sub_resource type="BoxMesh" id="Box_288"]
-size = Vector3(0.6375, 0.15937, 0.34531)
-
-[sub_resource type="BoxMesh" id="Box_289"]
-size = Vector3(0.09375, 0.63281, 0.15625)
-
-[sub_resource type="BoxMesh" id="Box_293"]
-size = Vector3(0.14062, 0.070312, 0.25781)
-
-[sub_resource type="BoxMesh" id="Box_297"]
-size = Vector3(0.5625, 0.14062, 0.30469)
-
-[sub_resource type="BoxMesh" id="Box_298"]
-size = Vector3(0.1125, 0.75938, 0.15625)
-
-[sub_resource type="BoxMesh" id="Box_302"]
-size = Vector3(0.16875, 0.084375, 0.30938)
-
-[sub_resource type="BoxMesh" id="Box_306"]
-size = Vector3(0.675, 0.16875, 0.36563)
-
-[sub_resource type="BoxMesh" id="Box_307"]
-size = Vector3(1.9062, 1.5938, 0.71875)
-
-[sub_resource type="BoxMesh" id="Box_308"]
-size = Vector3(1.2812, 1.375, 0.4375)
-
-[sub_resource type="BoxMesh" id="Box_309"]
-size = Vector3(0.046875, 1.375, 0.375)
-
-[sub_resource type="BoxMesh" id="Box_310"]
-size = Vector3(3.6875, 0.65625, 0.4375)
-
-[sub_resource type="BoxMesh" id="Box_311"]
-size = Vector3(5.75, 0.53125, 0.34375)
-
-[sub_resource type="BoxMesh" id="Box_312"]
-size = Vector3(6.8438, 0.625, 0.3125)
-
-[sub_resource type="BoxMesh" id="Box_313"]
+[sub_resource type="BoxMesh" id="Box_243"]
 size = Vector3(7.059, 0.14375, 0.4375)
 
-[sub_resource type="BoxMesh" id="Box_314"]
+[sub_resource type="BoxMesh" id="Box_244"]
 size = Vector3(6.8695, 0.1, 0.4375)
 
-[sub_resource type="BoxMesh" id="Box_315"]
+[sub_resource type="BoxMesh" id="Box_245"]
 size = Vector3(3.6946, 0.16562, 0.4375)
 
-[sub_resource type="BoxMesh" id="Box_316"]
+[sub_resource type="BoxMesh" id="Box_246"]
 size = Vector3(3.6077, 0.15937, 0.4375)
 
-[sub_resource type="BoxMesh" id="Box_317"]
+[sub_resource type="BoxMesh" id="Box_247"]
 size = Vector3(2.6304, 0.034375, 0.4375)
 
-[sub_resource type="BoxMesh" id="Box_318"]
+[sub_resource type="BoxMesh" id="Box_248"]
 size = Vector3(2.5472, 0.034375, 0.4375)
 
-[sub_resource type="BoxMesh" id="Box_319"]
+[sub_resource type="BoxMesh" id="Box_249"]
 size = Vector3(2.5537, 0.034375, 0.4375)
 
-[sub_resource type="BoxMesh" id="Box_320"]
+[sub_resource type="BoxMesh" id="Box_250"]
 size = Vector3(2.6493, 0.034375, 0.4375)
 
-[sub_resource type="BoxMesh" id="Box_321"]
+[sub_resource type="BoxMesh" id="Box_251"]
 size = Vector3(2.8249, 0.034375, 0.4375)
 
-[sub_resource type="BoxMesh" id="Box_322"]
+[sub_resource type="BoxMesh" id="Box_252"]
 size = Vector3(3.0669, 0.034375, 0.4375)
 
-[sub_resource type="BoxMesh" id="Box_323"]
+[sub_resource type="BoxMesh" id="Box_253"]
 size = Vector3(3.3609, 0.034375, 0.4375)
 
 [sub_resource type="PrismMesh" id="Form_0"]
@@ -1178,294 +1052,6 @@ radial_segments = 10
 rings = 5
 
 [sub_resource type="SphereMesh" id="Form_26"]
-radius = 0.5
-height = 1.0
-radial_segments = 10
-rings = 5
-
-[sub_resource type="SphereMesh" id="Form_27"]
-radius = 0.5
-height = 1.0
-radial_segments = 10
-rings = 5
-
-[sub_resource type="SphereMesh" id="Form_28"]
-radius = 0.5
-height = 1.0
-radial_segments = 10
-rings = 5
-
-[sub_resource type="SphereMesh" id="Form_29"]
-radius = 0.5
-height = 1.0
-radial_segments = 10
-rings = 5
-
-[sub_resource type="SphereMesh" id="Form_30"]
-radius = 0.5
-height = 1.0
-radial_segments = 10
-rings = 5
-
-[sub_resource type="SphereMesh" id="Form_31"]
-radius = 0.5
-height = 1.0
-radial_segments = 10
-rings = 5
-
-[sub_resource type="SphereMesh" id="Form_32"]
-radius = 0.5
-height = 1.0
-radial_segments = 10
-rings = 5
-
-[sub_resource type="SphereMesh" id="Form_33"]
-radius = 0.5
-height = 1.0
-radial_segments = 10
-rings = 5
-
-[sub_resource type="SphereMesh" id="Form_34"]
-radius = 0.5
-height = 1.0
-radial_segments = 10
-rings = 5
-
-[sub_resource type="SphereMesh" id="Form_35"]
-radius = 0.5
-height = 1.0
-radial_segments = 10
-rings = 5
-
-[sub_resource type="SphereMesh" id="Form_36"]
-radius = 0.5
-height = 1.0
-radial_segments = 10
-rings = 5
-
-[sub_resource type="SphereMesh" id="Form_37"]
-radius = 0.5
-height = 1.0
-radial_segments = 10
-rings = 5
-
-[sub_resource type="SphereMesh" id="Form_38"]
-radius = 0.5
-height = 1.0
-radial_segments = 10
-rings = 5
-
-[sub_resource type="SphereMesh" id="Form_39"]
-radius = 0.5
-height = 1.0
-radial_segments = 10
-rings = 5
-
-[sub_resource type="SphereMesh" id="Form_40"]
-radius = 0.5
-height = 1.0
-radial_segments = 10
-rings = 5
-
-[sub_resource type="SphereMesh" id="Form_41"]
-radius = 0.5
-height = 1.0
-radial_segments = 10
-rings = 5
-
-[sub_resource type="SphereMesh" id="Form_42"]
-radius = 0.5
-height = 1.0
-radial_segments = 10
-rings = 5
-
-[sub_resource type="SphereMesh" id="Form_43"]
-radius = 0.5
-height = 1.0
-radial_segments = 10
-rings = 5
-
-[sub_resource type="SphereMesh" id="Form_44"]
-radius = 0.5
-height = 1.0
-radial_segments = 10
-rings = 5
-
-[sub_resource type="SphereMesh" id="Form_45"]
-radius = 0.5
-height = 1.0
-radial_segments = 10
-rings = 5
-
-[sub_resource type="SphereMesh" id="Form_46"]
-radius = 0.5
-height = 1.0
-radial_segments = 10
-rings = 5
-
-[sub_resource type="SphereMesh" id="Form_47"]
-radius = 0.5
-height = 1.0
-radial_segments = 10
-rings = 5
-
-[sub_resource type="SphereMesh" id="Form_48"]
-radius = 0.5
-height = 1.0
-radial_segments = 10
-rings = 5
-
-[sub_resource type="SphereMesh" id="Form_49"]
-radius = 0.5
-height = 1.0
-radial_segments = 10
-rings = 5
-
-[sub_resource type="SphereMesh" id="Form_50"]
-radius = 0.5
-height = 1.0
-radial_segments = 10
-rings = 5
-
-[sub_resource type="SphereMesh" id="Form_51"]
-radius = 0.5
-height = 1.0
-radial_segments = 10
-rings = 5
-
-[sub_resource type="SphereMesh" id="Form_52"]
-radius = 0.5
-height = 1.0
-radial_segments = 10
-rings = 5
-
-[sub_resource type="SphereMesh" id="Form_53"]
-radius = 0.5
-height = 1.0
-radial_segments = 10
-rings = 5
-
-[sub_resource type="SphereMesh" id="Form_54"]
-radius = 0.5
-height = 1.0
-radial_segments = 10
-rings = 5
-
-[sub_resource type="SphereMesh" id="Form_55"]
-radius = 0.5
-height = 1.0
-radial_segments = 10
-rings = 5
-
-[sub_resource type="SphereMesh" id="Form_56"]
-radius = 0.5
-height = 1.0
-radial_segments = 10
-rings = 5
-
-[sub_resource type="SphereMesh" id="Form_57"]
-radius = 0.5
-height = 1.0
-radial_segments = 10
-rings = 5
-
-[sub_resource type="SphereMesh" id="Form_58"]
-radius = 0.5
-height = 1.0
-radial_segments = 10
-rings = 5
-
-[sub_resource type="SphereMesh" id="Form_59"]
-radius = 0.5
-height = 1.0
-radial_segments = 10
-rings = 5
-
-[sub_resource type="SphereMesh" id="Form_60"]
-radius = 0.5
-height = 1.0
-radial_segments = 10
-rings = 5
-
-[sub_resource type="SphereMesh" id="Form_61"]
-radius = 0.5
-height = 1.0
-radial_segments = 10
-rings = 5
-
-[sub_resource type="SphereMesh" id="Form_62"]
-radius = 0.5
-height = 1.0
-radial_segments = 10
-rings = 5
-
-[sub_resource type="SphereMesh" id="Form_63"]
-radius = 0.5
-height = 1.0
-radial_segments = 10
-rings = 5
-
-[sub_resource type="SphereMesh" id="Form_64"]
-radius = 0.5
-height = 1.0
-radial_segments = 10
-rings = 5
-
-[sub_resource type="SphereMesh" id="Form_65"]
-radius = 0.5
-height = 1.0
-radial_segments = 10
-rings = 5
-
-[sub_resource type="SphereMesh" id="Form_66"]
-radius = 0.5
-height = 1.0
-radial_segments = 10
-rings = 5
-
-[sub_resource type="SphereMesh" id="Form_67"]
-radius = 0.5
-height = 1.0
-radial_segments = 10
-rings = 5
-
-[sub_resource type="SphereMesh" id="Form_68"]
-radius = 0.5
-height = 1.0
-radial_segments = 10
-rings = 5
-
-[sub_resource type="SphereMesh" id="Form_69"]
-radius = 0.5
-height = 1.0
-radial_segments = 10
-rings = 5
-
-[sub_resource type="SphereMesh" id="Form_70"]
-radius = 0.5
-height = 1.0
-radial_segments = 10
-rings = 5
-
-[sub_resource type="SphereMesh" id="Form_71"]
-radius = 0.5
-height = 1.0
-radial_segments = 10
-rings = 5
-
-[sub_resource type="SphereMesh" id="Form_72"]
-radius = 0.5
-height = 1.0
-radial_segments = 10
-rings = 5
-
-[sub_resource type="SphereMesh" id="Form_73"]
-radius = 0.5
-height = 1.0
-radial_segments = 10
-rings = 5
-
-[sub_resource type="SphereMesh" id="Form_74"]
 radius = 0.5
 height = 1.0
 radial_segments = 10
@@ -2795,7 +2381,7 @@ mesh = SubResource("Box_27")
 material_override = SubResource("Mat_4f4453")
 
 [node name="StiltGallery0DoorHandle" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-16.7, 2.7812, 0.78125)
+position = Vector3(-16.606, 2.9688, 0.78125)
 cast_shadow = 0
 mesh = SubResource("Box_28")
 material_override = SubResource("Mat_c7a878")
@@ -2819,7 +2405,7 @@ mesh = SubResource("Box_31")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery0Window0_2Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-15.963, 3.1594, 0.84375)
+position = Vector3(-15.963, 3.2031, 0.84375)
 cast_shadow = 0
 mesh = SubResource("Box_32")
 material_override = SubResource("Mat_ffe09a")
@@ -2831,7 +2417,7 @@ mesh = SubResource("Box_33")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery0Window0_2Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-15.963, 2.7031, 0.875)
+position = Vector3(-15.963, 2.5938, 0.875)
 cast_shadow = 0
 mesh = SubResource("Box_34")
 material_override = SubResource("Mat_977464")
@@ -2849,7 +2435,7 @@ mesh = SubResource("Box_31")
 material_override = SubResource("Mat_53566c")
 
 [node name="StiltGallery0Window0_3Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-15.1, 3.1594, 0.84375)
+position = Vector3(-15.1, 3.2031, 0.84375)
 cast_shadow = 0
 mesh = SubResource("Box_32")
 material_override = SubResource("Mat_6a7089")
@@ -2861,7 +2447,7 @@ mesh = SubResource("Box_33")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery0Window0_3Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-15.1, 2.7031, 0.875)
+position = Vector3(-15.1, 2.5938, 0.875)
 cast_shadow = 0
 mesh = SubResource("Box_34")
 material_override = SubResource("Mat_977464")
@@ -2879,7 +2465,7 @@ mesh = SubResource("Box_31")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery0Window0_4Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-14.238, 3.1594, 0.84375)
+position = Vector3(-14.238, 3.2031, 0.84375)
 cast_shadow = 0
 mesh = SubResource("Box_32")
 material_override = SubResource("Mat_ffe09a")
@@ -2891,7 +2477,7 @@ mesh = SubResource("Box_33")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery0Window0_4Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-14.238, 2.7031, 0.875)
+position = Vector3(-14.238, 2.5938, 0.875)
 cast_shadow = 0
 mesh = SubResource("Box_34")
 material_override = SubResource("Mat_977464")
@@ -2939,7 +2525,7 @@ mesh = SubResource("Box_38")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery0Window1_1Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-16.825, 4.4219, 0.84375)
+position = Vector3(-16.825, 4.4594, 0.84375)
 cast_shadow = 0
 mesh = SubResource("Box_39")
 material_override = SubResource("Mat_ffe09a")
@@ -2951,7 +2537,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery0Window1_1Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-16.825, 4.0312, 0.875)
+position = Vector3(-16.825, 3.9375, 0.875)
 cast_shadow = 0
 mesh = SubResource("Box_41")
 material_override = SubResource("Mat_977464")
@@ -2969,7 +2555,7 @@ mesh = SubResource("Box_38")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery0Window1_2Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-15.963, 4.4219, 0.84375)
+position = Vector3(-15.963, 4.4594, 0.84375)
 cast_shadow = 0
 mesh = SubResource("Box_39")
 material_override = SubResource("Mat_ffe09a")
@@ -2981,7 +2567,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery0Window1_2Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-15.963, 4.0312, 0.875)
+position = Vector3(-15.963, 3.9375, 0.875)
 cast_shadow = 0
 mesh = SubResource("Box_41")
 material_override = SubResource("Mat_977464")
@@ -2999,7 +2585,7 @@ mesh = SubResource("Box_38")
 material_override = SubResource("Mat_53566c")
 
 [node name="StiltGallery0Window1_3Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-15.1, 4.4219, 0.84375)
+position = Vector3(-15.1, 4.4594, 0.84375)
 cast_shadow = 0
 mesh = SubResource("Box_39")
 material_override = SubResource("Mat_6a7089")
@@ -3011,7 +2597,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery0Window1_3Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-15.1, 4.0312, 0.875)
+position = Vector3(-15.1, 3.9375, 0.875)
 cast_shadow = 0
 mesh = SubResource("Box_41")
 material_override = SubResource("Mat_977464")
@@ -3029,7 +2615,7 @@ mesh = SubResource("Box_38")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery0Window1_4Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-14.238, 4.4219, 0.84375)
+position = Vector3(-14.238, 4.4594, 0.84375)
 cast_shadow = 0
 mesh = SubResource("Box_39")
 material_override = SubResource("Mat_ffe09a")
@@ -3041,7 +2627,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery0Window1_4Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-14.238, 4.0312, 0.875)
+position = Vector3(-14.238, 3.9375, 0.875)
 cast_shadow = 0
 mesh = SubResource("Box_41")
 material_override = SubResource("Mat_977464")
@@ -3185,7 +2771,7 @@ mesh = SubResource("Box_38")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery0Window2_1Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-16.825, 5.7031, 0.84375)
+position = Vector3(-16.825, 5.7406, 0.84375)
 cast_shadow = 0
 mesh = SubResource("Box_39")
 material_override = SubResource("Mat_ffe09a")
@@ -3197,7 +2783,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery0Window2_1Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-16.825, 5.3125, 0.875)
+position = Vector3(-16.825, 5.2188, 0.875)
 cast_shadow = 0
 mesh = SubResource("Box_41")
 material_override = SubResource("Mat_977464")
@@ -3215,7 +2801,7 @@ mesh = SubResource("Box_38")
 material_override = SubResource("Mat_53566c")
 
 [node name="StiltGallery0Window2_2Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-15.963, 5.7031, 0.84375)
+position = Vector3(-15.963, 5.7406, 0.84375)
 cast_shadow = 0
 mesh = SubResource("Box_39")
 material_override = SubResource("Mat_6a7089")
@@ -3227,7 +2813,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery0Window2_2Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-15.963, 5.3125, 0.875)
+position = Vector3(-15.963, 5.2188, 0.875)
 cast_shadow = 0
 mesh = SubResource("Box_41")
 material_override = SubResource("Mat_977464")
@@ -3245,7 +2831,7 @@ mesh = SubResource("Box_38")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery0Window2_3Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-15.1, 5.7031, 0.84375)
+position = Vector3(-15.1, 5.7406, 0.84375)
 cast_shadow = 0
 mesh = SubResource("Box_39")
 material_override = SubResource("Mat_ffe09a")
@@ -3257,7 +2843,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery0Window2_3Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-15.1, 5.3125, 0.875)
+position = Vector3(-15.1, 5.2188, 0.875)
 cast_shadow = 0
 mesh = SubResource("Box_41")
 material_override = SubResource("Mat_977464")
@@ -3275,7 +2861,7 @@ mesh = SubResource("Box_38")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery0Window2_4Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-14.238, 5.7031, 0.84375)
+position = Vector3(-14.238, 5.7406, 0.84375)
 cast_shadow = 0
 mesh = SubResource("Box_39")
 material_override = SubResource("Mat_ffe09a")
@@ -3287,7 +2873,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery0Window2_4Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-14.238, 5.3125, 0.875)
+position = Vector3(-14.238, 5.2188, 0.875)
 cast_shadow = 0
 mesh = SubResource("Box_41")
 material_override = SubResource("Mat_977464")
@@ -3431,7 +3017,7 @@ mesh = SubResource("Box_38")
 material_override = SubResource("Mat_53566c")
 
 [node name="StiltGallery0Window3_1Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-16.825, 6.9844, 0.84375)
+position = Vector3(-16.825, 7.0219, 0.84375)
 cast_shadow = 0
 mesh = SubResource("Box_39")
 material_override = SubResource("Mat_6a7089")
@@ -3443,7 +3029,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery0Window3_1Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-16.825, 6.5938, 0.875)
+position = Vector3(-16.825, 6.5, 0.875)
 cast_shadow = 0
 mesh = SubResource("Box_41")
 material_override = SubResource("Mat_977464")
@@ -3461,7 +3047,7 @@ mesh = SubResource("Box_38")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery0Window3_2Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-15.963, 6.9844, 0.84375)
+position = Vector3(-15.963, 7.0219, 0.84375)
 cast_shadow = 0
 mesh = SubResource("Box_39")
 material_override = SubResource("Mat_ffe09a")
@@ -3473,7 +3059,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery0Window3_2Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-15.963, 6.5938, 0.875)
+position = Vector3(-15.963, 6.5, 0.875)
 cast_shadow = 0
 mesh = SubResource("Box_41")
 material_override = SubResource("Mat_977464")
@@ -3491,7 +3077,7 @@ mesh = SubResource("Box_38")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery0Window3_3Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-15.1, 6.9844, 0.84375)
+position = Vector3(-15.1, 7.0219, 0.84375)
 cast_shadow = 0
 mesh = SubResource("Box_39")
 material_override = SubResource("Mat_ffe09a")
@@ -3503,7 +3089,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery0Window3_3Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-15.1, 6.5938, 0.875)
+position = Vector3(-15.1, 6.5, 0.875)
 cast_shadow = 0
 mesh = SubResource("Box_41")
 material_override = SubResource("Mat_977464")
@@ -3521,7 +3107,7 @@ mesh = SubResource("Box_38")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery0Window3_4Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-14.238, 6.9844, 0.84375)
+position = Vector3(-14.238, 7.0219, 0.84375)
 cast_shadow = 0
 mesh = SubResource("Box_39")
 material_override = SubResource("Mat_ffe09a")
@@ -3533,7 +3119,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery0Window3_4Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-14.238, 6.5938, 0.875)
+position = Vector3(-14.238, 6.5, 0.875)
 cast_shadow = 0
 mesh = SubResource("Box_41")
 material_override = SubResource("Mat_977464")
@@ -3852,7 +3438,7 @@ mesh = SubResource("Box_27")
 material_override = SubResource("Mat_4f4453")
 
 [node name="StiltGallery1DoorHandle" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-12.427, 2.625, 0.84375)
+position = Vector3(-12.333, 2.8125, 0.84375)
 cast_shadow = 0
 mesh = SubResource("Box_28")
 material_override = SubResource("Mat_c7a878")
@@ -3876,7 +3462,7 @@ mesh = SubResource("Box_31")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery1Window0_2Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-11.776, 3.0031, 0.90625)
+position = Vector3(-11.776, 3.0469, 0.90625)
 cast_shadow = 0
 mesh = SubResource("Box_32")
 material_override = SubResource("Mat_ffe09a")
@@ -3888,7 +3474,7 @@ mesh = SubResource("Box_33")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery1Window0_2Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-11.776, 2.5469, 0.9375)
+position = Vector3(-11.776, 2.4375, 0.9375)
 cast_shadow = 0
 mesh = SubResource("Box_34")
 material_override = SubResource("Mat_977464")
@@ -3906,7 +3492,7 @@ mesh = SubResource("Box_31")
 material_override = SubResource("Mat_53566c")
 
 [node name="StiltGallery1Window0_3Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-11, 3.0031, 0.90625)
+position = Vector3(-11, 3.0469, 0.90625)
 cast_shadow = 0
 mesh = SubResource("Box_32")
 material_override = SubResource("Mat_6a7089")
@@ -3918,7 +3504,7 @@ mesh = SubResource("Box_33")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery1Window0_3Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-11, 2.5469, 0.9375)
+position = Vector3(-11, 2.4375, 0.9375)
 cast_shadow = 0
 mesh = SubResource("Box_34")
 material_override = SubResource("Mat_977464")
@@ -3936,7 +3522,7 @@ mesh = SubResource("Box_31")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery1Window0_4Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-10.224, 3.0031, 0.90625)
+position = Vector3(-10.224, 3.0469, 0.90625)
 cast_shadow = 0
 mesh = SubResource("Box_32")
 material_override = SubResource("Mat_ffe09a")
@@ -3948,7 +3534,7 @@ mesh = SubResource("Box_33")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery1Window0_4Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-10.224, 2.5469, 0.9375)
+position = Vector3(-10.224, 2.4375, 0.9375)
 cast_shadow = 0
 mesh = SubResource("Box_34")
 material_override = SubResource("Mat_977464")
@@ -3966,7 +3552,7 @@ mesh = SubResource("Box_31")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery1Window0_5Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-9.4479, 3.0031, 0.90625)
+position = Vector3(-9.4479, 3.0469, 0.90625)
 cast_shadow = 0
 mesh = SubResource("Box_32")
 material_override = SubResource("Mat_ffe09a")
@@ -3978,7 +3564,7 @@ mesh = SubResource("Box_33")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery1Window0_5Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-9.4479, 2.5469, 0.9375)
+position = Vector3(-9.4479, 2.4375, 0.9375)
 cast_shadow = 0
 mesh = SubResource("Box_34")
 material_override = SubResource("Mat_977464")
@@ -4026,7 +3612,7 @@ mesh = SubResource("Box_68")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery1Window1_1Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-12.552, 4.2656, 0.90625)
+position = Vector3(-12.552, 4.3031, 0.90625)
 cast_shadow = 0
 mesh = SubResource("Box_69")
 material_override = SubResource("Mat_ffe09a")
@@ -4038,7 +3624,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery1Window1_1Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-12.552, 3.875, 0.9375)
+position = Vector3(-12.552, 3.7812, 0.9375)
 cast_shadow = 0
 mesh = SubResource("Box_70")
 material_override = SubResource("Mat_977464")
@@ -4056,7 +3642,7 @@ mesh = SubResource("Box_68")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery1Window1_2Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-11.776, 4.2656, 0.90625)
+position = Vector3(-11.776, 4.3031, 0.90625)
 cast_shadow = 0
 mesh = SubResource("Box_69")
 material_override = SubResource("Mat_ffe09a")
@@ -4068,7 +3654,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery1Window1_2Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-11.776, 3.875, 0.9375)
+position = Vector3(-11.776, 3.7812, 0.9375)
 cast_shadow = 0
 mesh = SubResource("Box_70")
 material_override = SubResource("Mat_977464")
@@ -4086,7 +3672,7 @@ mesh = SubResource("Box_68")
 material_override = SubResource("Mat_53566c")
 
 [node name="StiltGallery1Window1_3Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-11, 4.2656, 0.90625)
+position = Vector3(-11, 4.3031, 0.90625)
 cast_shadow = 0
 mesh = SubResource("Box_69")
 material_override = SubResource("Mat_6a7089")
@@ -4098,7 +3684,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery1Window1_3Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-11, 3.875, 0.9375)
+position = Vector3(-11, 3.7812, 0.9375)
 cast_shadow = 0
 mesh = SubResource("Box_70")
 material_override = SubResource("Mat_977464")
@@ -4116,7 +3702,7 @@ mesh = SubResource("Box_68")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery1Window1_4Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-10.224, 4.2656, 0.90625)
+position = Vector3(-10.224, 4.3031, 0.90625)
 cast_shadow = 0
 mesh = SubResource("Box_69")
 material_override = SubResource("Mat_ffe09a")
@@ -4128,7 +3714,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery1Window1_4Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-10.224, 3.875, 0.9375)
+position = Vector3(-10.224, 3.7812, 0.9375)
 cast_shadow = 0
 mesh = SubResource("Box_70")
 material_override = SubResource("Mat_977464")
@@ -4146,7 +3732,7 @@ mesh = SubResource("Box_68")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery1Window1_5Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-9.4479, 4.2656, 0.90625)
+position = Vector3(-9.4479, 4.3031, 0.90625)
 cast_shadow = 0
 mesh = SubResource("Box_69")
 material_override = SubResource("Mat_ffe09a")
@@ -4158,7 +3744,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery1Window1_5Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-9.4479, 3.875, 0.9375)
+position = Vector3(-9.4479, 3.7812, 0.9375)
 cast_shadow = 0
 mesh = SubResource("Box_70")
 material_override = SubResource("Mat_977464")
@@ -4308,7 +3894,7 @@ mesh = SubResource("Box_68")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery1Window2_1Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-12.552, 5.5469, 0.90625)
+position = Vector3(-12.552, 5.5844, 0.90625)
 cast_shadow = 0
 mesh = SubResource("Box_69")
 material_override = SubResource("Mat_ffe09a")
@@ -4320,7 +3906,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery1Window2_1Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-12.552, 5.1562, 0.9375)
+position = Vector3(-12.552, 5.0625, 0.9375)
 cast_shadow = 0
 mesh = SubResource("Box_70")
 material_override = SubResource("Mat_977464")
@@ -4338,7 +3924,7 @@ mesh = SubResource("Box_68")
 material_override = SubResource("Mat_53566c")
 
 [node name="StiltGallery1Window2_2Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-11.776, 5.5469, 0.90625)
+position = Vector3(-11.776, 5.5844, 0.90625)
 cast_shadow = 0
 mesh = SubResource("Box_69")
 material_override = SubResource("Mat_6a7089")
@@ -4350,7 +3936,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery1Window2_2Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-11.776, 5.1562, 0.9375)
+position = Vector3(-11.776, 5.0625, 0.9375)
 cast_shadow = 0
 mesh = SubResource("Box_70")
 material_override = SubResource("Mat_977464")
@@ -4368,7 +3954,7 @@ mesh = SubResource("Box_68")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery1Window2_3Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-11, 5.5469, 0.90625)
+position = Vector3(-11, 5.5844, 0.90625)
 cast_shadow = 0
 mesh = SubResource("Box_69")
 material_override = SubResource("Mat_ffe09a")
@@ -4380,7 +3966,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery1Window2_3Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-11, 5.1562, 0.9375)
+position = Vector3(-11, 5.0625, 0.9375)
 cast_shadow = 0
 mesh = SubResource("Box_70")
 material_override = SubResource("Mat_977464")
@@ -4398,7 +3984,7 @@ mesh = SubResource("Box_68")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery1Window2_4Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-10.224, 5.5469, 0.90625)
+position = Vector3(-10.224, 5.5844, 0.90625)
 cast_shadow = 0
 mesh = SubResource("Box_69")
 material_override = SubResource("Mat_ffe09a")
@@ -4410,7 +3996,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery1Window2_4Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-10.224, 5.1562, 0.9375)
+position = Vector3(-10.224, 5.0625, 0.9375)
 cast_shadow = 0
 mesh = SubResource("Box_70")
 material_override = SubResource("Mat_977464")
@@ -4428,7 +4014,7 @@ mesh = SubResource("Box_68")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery1Window2_5Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-9.4479, 5.5469, 0.90625)
+position = Vector3(-9.4479, 5.5844, 0.90625)
 cast_shadow = 0
 mesh = SubResource("Box_69")
 material_override = SubResource("Mat_ffe09a")
@@ -4440,7 +4026,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery1Window2_5Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-9.4479, 5.1562, 0.9375)
+position = Vector3(-9.4479, 5.0625, 0.9375)
 cast_shadow = 0
 mesh = SubResource("Box_70")
 material_override = SubResource("Mat_977464")
@@ -4590,7 +4176,7 @@ mesh = SubResource("Box_68")
 material_override = SubResource("Mat_53566c")
 
 [node name="StiltGallery1Window3_1Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-12.552, 6.8281, 0.90625)
+position = Vector3(-12.552, 6.8656, 0.90625)
 cast_shadow = 0
 mesh = SubResource("Box_69")
 material_override = SubResource("Mat_6a7089")
@@ -4602,7 +4188,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery1Window3_1Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-12.552, 6.4375, 0.9375)
+position = Vector3(-12.552, 6.3438, 0.9375)
 cast_shadow = 0
 mesh = SubResource("Box_70")
 material_override = SubResource("Mat_977464")
@@ -4620,7 +4206,7 @@ mesh = SubResource("Box_68")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery1Window3_2Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-11.776, 6.8281, 0.90625)
+position = Vector3(-11.776, 6.8656, 0.90625)
 cast_shadow = 0
 mesh = SubResource("Box_69")
 material_override = SubResource("Mat_ffe09a")
@@ -4632,7 +4218,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery1Window3_2Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-11.776, 6.4375, 0.9375)
+position = Vector3(-11.776, 6.3438, 0.9375)
 cast_shadow = 0
 mesh = SubResource("Box_70")
 material_override = SubResource("Mat_977464")
@@ -4650,7 +4236,7 @@ mesh = SubResource("Box_68")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery1Window3_3Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-11, 6.8281, 0.90625)
+position = Vector3(-11, 6.8656, 0.90625)
 cast_shadow = 0
 mesh = SubResource("Box_69")
 material_override = SubResource("Mat_ffe09a")
@@ -4662,7 +4248,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery1Window3_3Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-11, 6.4375, 0.9375)
+position = Vector3(-11, 6.3438, 0.9375)
 cast_shadow = 0
 mesh = SubResource("Box_70")
 material_override = SubResource("Mat_977464")
@@ -4680,7 +4266,7 @@ mesh = SubResource("Box_68")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery1Window3_4Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-10.224, 6.8281, 0.90625)
+position = Vector3(-10.224, 6.8656, 0.90625)
 cast_shadow = 0
 mesh = SubResource("Box_69")
 material_override = SubResource("Mat_ffe09a")
@@ -4692,7 +4278,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery1Window3_4Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-10.224, 6.4375, 0.9375)
+position = Vector3(-10.224, 6.3438, 0.9375)
 cast_shadow = 0
 mesh = SubResource("Box_70")
 material_override = SubResource("Mat_977464")
@@ -4710,7 +4296,7 @@ mesh = SubResource("Box_68")
 material_override = SubResource("Mat_53566c")
 
 [node name="StiltGallery1Window3_5Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-9.4479, 6.8281, 0.90625)
+position = Vector3(-9.4479, 6.8656, 0.90625)
 cast_shadow = 0
 mesh = SubResource("Box_69")
 material_override = SubResource("Mat_6a7089")
@@ -4722,7 +4308,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery1Window3_5Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-9.4479, 6.4375, 0.9375)
+position = Vector3(-9.4479, 6.3438, 0.9375)
 cast_shadow = 0
 mesh = SubResource("Box_70")
 material_override = SubResource("Mat_977464")
@@ -5115,7 +4701,7 @@ mesh = SubResource("Box_27")
 material_override = SubResource("Mat_4f4453")
 
 [node name="StiltGallery2DoorHandle" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-8.0104, 2.9062, 0.90625)
+position = Vector3(-7.9167, 3.0938, 0.90625)
 cast_shadow = 0
 mesh = SubResource("Box_28")
 material_override = SubResource("Mat_c7a878")
@@ -5139,7 +4725,7 @@ mesh = SubResource("Box_31")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery2Window0_2Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-7.3802, 3.2844, 0.96875)
+position = Vector3(-7.3802, 3.3281, 0.96875)
 cast_shadow = 0
 mesh = SubResource("Box_32")
 material_override = SubResource("Mat_ffe09a")
@@ -5151,7 +4737,7 @@ mesh = SubResource("Box_33")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery2Window0_2Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-7.3802, 2.8281, 1)
+position = Vector3(-7.3802, 2.7188, 1)
 cast_shadow = 0
 mesh = SubResource("Box_34")
 material_override = SubResource("Mat_977464")
@@ -5169,7 +4755,7 @@ mesh = SubResource("Box_31")
 material_override = SubResource("Mat_53566c")
 
 [node name="StiltGallery2Window0_3Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-6.625, 3.2844, 0.96875)
+position = Vector3(-6.625, 3.3281, 0.96875)
 cast_shadow = 0
 mesh = SubResource("Box_32")
 material_override = SubResource("Mat_6a7089")
@@ -5181,7 +4767,7 @@ mesh = SubResource("Box_33")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery2Window0_3Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-6.625, 2.8281, 1)
+position = Vector3(-6.625, 2.7188, 1)
 cast_shadow = 0
 mesh = SubResource("Box_34")
 material_override = SubResource("Mat_977464")
@@ -5199,7 +4785,7 @@ mesh = SubResource("Box_31")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery2Window0_4Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-5.8698, 3.2844, 0.96875)
+position = Vector3(-5.8698, 3.3281, 0.96875)
 cast_shadow = 0
 mesh = SubResource("Box_32")
 material_override = SubResource("Mat_ffe09a")
@@ -5211,7 +4797,7 @@ mesh = SubResource("Box_33")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery2Window0_4Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-5.8698, 2.8281, 1)
+position = Vector3(-5.8698, 2.7188, 1)
 cast_shadow = 0
 mesh = SubResource("Box_34")
 material_override = SubResource("Mat_977464")
@@ -5229,7 +4815,7 @@ mesh = SubResource("Box_31")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery2Window0_5Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-5.1146, 3.2844, 0.96875)
+position = Vector3(-5.1146, 3.3281, 0.96875)
 cast_shadow = 0
 mesh = SubResource("Box_32")
 material_override = SubResource("Mat_ffe09a")
@@ -5241,7 +4827,7 @@ mesh = SubResource("Box_33")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery2Window0_5Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-5.1146, 2.8281, 1)
+position = Vector3(-5.1146, 2.7188, 1)
 cast_shadow = 0
 mesh = SubResource("Box_34")
 material_override = SubResource("Mat_977464")
@@ -5289,7 +4875,7 @@ mesh = SubResource("Box_97")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery2Window1_1Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-8.1354, 4.5469, 0.96875)
+position = Vector3(-8.1354, 4.5844, 0.96875)
 cast_shadow = 0
 mesh = SubResource("Box_98")
 material_override = SubResource("Mat_ffe09a")
@@ -5301,7 +4887,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery2Window1_1Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-8.1354, 4.1562, 1)
+position = Vector3(-8.1354, 4.0625, 1)
 cast_shadow = 0
 mesh = SubResource("Box_99")
 material_override = SubResource("Mat_977464")
@@ -5319,7 +4905,7 @@ mesh = SubResource("Box_97")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery2Window1_2Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-7.3802, 4.5469, 0.96875)
+position = Vector3(-7.3802, 4.5844, 0.96875)
 cast_shadow = 0
 mesh = SubResource("Box_98")
 material_override = SubResource("Mat_ffe09a")
@@ -5331,7 +4917,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery2Window1_2Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-7.3802, 4.1562, 1)
+position = Vector3(-7.3802, 4.0625, 1)
 cast_shadow = 0
 mesh = SubResource("Box_99")
 material_override = SubResource("Mat_977464")
@@ -5349,7 +4935,7 @@ mesh = SubResource("Box_97")
 material_override = SubResource("Mat_53566c")
 
 [node name="StiltGallery2Window1_3Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-6.625, 4.5469, 0.96875)
+position = Vector3(-6.625, 4.5844, 0.96875)
 cast_shadow = 0
 mesh = SubResource("Box_98")
 material_override = SubResource("Mat_6a7089")
@@ -5361,7 +4947,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery2Window1_3Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-6.625, 4.1562, 1)
+position = Vector3(-6.625, 4.0625, 1)
 cast_shadow = 0
 mesh = SubResource("Box_99")
 material_override = SubResource("Mat_977464")
@@ -5379,7 +4965,7 @@ mesh = SubResource("Box_97")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery2Window1_4Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-5.8698, 4.5469, 0.96875)
+position = Vector3(-5.8698, 4.5844, 0.96875)
 cast_shadow = 0
 mesh = SubResource("Box_98")
 material_override = SubResource("Mat_ffe09a")
@@ -5391,7 +4977,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery2Window1_4Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-5.8698, 4.1562, 1)
+position = Vector3(-5.8698, 4.0625, 1)
 cast_shadow = 0
 mesh = SubResource("Box_99")
 material_override = SubResource("Mat_977464")
@@ -5409,7 +4995,7 @@ mesh = SubResource("Box_97")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery2Window1_5Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-5.1146, 4.5469, 0.96875)
+position = Vector3(-5.1146, 4.5844, 0.96875)
 cast_shadow = 0
 mesh = SubResource("Box_98")
 material_override = SubResource("Mat_ffe09a")
@@ -5421,7 +5007,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery2Window1_5Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-5.1146, 4.1562, 1)
+position = Vector3(-5.1146, 4.0625, 1)
 cast_shadow = 0
 mesh = SubResource("Box_99")
 material_override = SubResource("Mat_977464")
@@ -5571,7 +5157,7 @@ mesh = SubResource("Box_97")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery2Window2_1Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-8.1354, 5.8281, 0.96875)
+position = Vector3(-8.1354, 5.8656, 0.96875)
 cast_shadow = 0
 mesh = SubResource("Box_98")
 material_override = SubResource("Mat_ffe09a")
@@ -5583,7 +5169,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery2Window2_1Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-8.1354, 5.4375, 1)
+position = Vector3(-8.1354, 5.3438, 1)
 cast_shadow = 0
 mesh = SubResource("Box_99")
 material_override = SubResource("Mat_977464")
@@ -5601,7 +5187,7 @@ mesh = SubResource("Box_97")
 material_override = SubResource("Mat_53566c")
 
 [node name="StiltGallery2Window2_2Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-7.3802, 5.8281, 0.96875)
+position = Vector3(-7.3802, 5.8656, 0.96875)
 cast_shadow = 0
 mesh = SubResource("Box_98")
 material_override = SubResource("Mat_6a7089")
@@ -5613,7 +5199,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery2Window2_2Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-7.3802, 5.4375, 1)
+position = Vector3(-7.3802, 5.3438, 1)
 cast_shadow = 0
 mesh = SubResource("Box_99")
 material_override = SubResource("Mat_977464")
@@ -5631,7 +5217,7 @@ mesh = SubResource("Box_97")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery2Window2_3Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-6.625, 5.8281, 0.96875)
+position = Vector3(-6.625, 5.8656, 0.96875)
 cast_shadow = 0
 mesh = SubResource("Box_98")
 material_override = SubResource("Mat_ffe09a")
@@ -5643,7 +5229,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery2Window2_3Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-6.625, 5.4375, 1)
+position = Vector3(-6.625, 5.3438, 1)
 cast_shadow = 0
 mesh = SubResource("Box_99")
 material_override = SubResource("Mat_977464")
@@ -5661,7 +5247,7 @@ mesh = SubResource("Box_97")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery2Window2_4Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-5.8698, 5.8281, 0.96875)
+position = Vector3(-5.8698, 5.8656, 0.96875)
 cast_shadow = 0
 mesh = SubResource("Box_98")
 material_override = SubResource("Mat_ffe09a")
@@ -5673,7 +5259,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery2Window2_4Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-5.8698, 5.4375, 1)
+position = Vector3(-5.8698, 5.3438, 1)
 cast_shadow = 0
 mesh = SubResource("Box_99")
 material_override = SubResource("Mat_977464")
@@ -5691,7 +5277,7 @@ mesh = SubResource("Box_97")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery2Window2_5Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-5.1146, 5.8281, 0.96875)
+position = Vector3(-5.1146, 5.8656, 0.96875)
 cast_shadow = 0
 mesh = SubResource("Box_98")
 material_override = SubResource("Mat_ffe09a")
@@ -5703,7 +5289,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery2Window2_5Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-5.1146, 5.4375, 1)
+position = Vector3(-5.1146, 5.3438, 1)
 cast_shadow = 0
 mesh = SubResource("Box_99")
 material_override = SubResource("Mat_977464")
@@ -5853,7 +5439,7 @@ mesh = SubResource("Box_97")
 material_override = SubResource("Mat_53566c")
 
 [node name="StiltGallery2Window3_1Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-8.1354, 7.1094, 0.96875)
+position = Vector3(-8.1354, 7.1469, 0.96875)
 cast_shadow = 0
 mesh = SubResource("Box_98")
 material_override = SubResource("Mat_6a7089")
@@ -5865,7 +5451,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery2Window3_1Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-8.1354, 6.7188, 1)
+position = Vector3(-8.1354, 6.625, 1)
 cast_shadow = 0
 mesh = SubResource("Box_99")
 material_override = SubResource("Mat_977464")
@@ -5883,7 +5469,7 @@ mesh = SubResource("Box_97")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery2Window3_2Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-7.3802, 7.1094, 0.96875)
+position = Vector3(-7.3802, 7.1469, 0.96875)
 cast_shadow = 0
 mesh = SubResource("Box_98")
 material_override = SubResource("Mat_ffe09a")
@@ -5895,7 +5481,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery2Window3_2Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-7.3802, 6.7188, 1)
+position = Vector3(-7.3802, 6.625, 1)
 cast_shadow = 0
 mesh = SubResource("Box_99")
 material_override = SubResource("Mat_977464")
@@ -5913,7 +5499,7 @@ mesh = SubResource("Box_97")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery2Window3_3Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-6.625, 7.1094, 0.96875)
+position = Vector3(-6.625, 7.1469, 0.96875)
 cast_shadow = 0
 mesh = SubResource("Box_98")
 material_override = SubResource("Mat_ffe09a")
@@ -5925,7 +5511,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery2Window3_3Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-6.625, 6.7188, 1)
+position = Vector3(-6.625, 6.625, 1)
 cast_shadow = 0
 mesh = SubResource("Box_99")
 material_override = SubResource("Mat_977464")
@@ -5943,7 +5529,7 @@ mesh = SubResource("Box_97")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery2Window3_4Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-5.8698, 7.1094, 0.96875)
+position = Vector3(-5.8698, 7.1469, 0.96875)
 cast_shadow = 0
 mesh = SubResource("Box_98")
 material_override = SubResource("Mat_ffe09a")
@@ -5955,7 +5541,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery2Window3_4Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-5.8698, 6.7188, 1)
+position = Vector3(-5.8698, 6.625, 1)
 cast_shadow = 0
 mesh = SubResource("Box_99")
 material_override = SubResource("Mat_977464")
@@ -5973,7 +5559,7 @@ mesh = SubResource("Box_97")
 material_override = SubResource("Mat_53566c")
 
 [node name="StiltGallery2Window3_5Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-5.1146, 7.1094, 0.96875)
+position = Vector3(-5.1146, 7.1469, 0.96875)
 cast_shadow = 0
 mesh = SubResource("Box_98")
 material_override = SubResource("Mat_6a7089")
@@ -5985,7 +5571,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery2Window3_5Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-5.1146, 6.7188, 1)
+position = Vector3(-5.1146, 6.625, 1)
 cast_shadow = 0
 mesh = SubResource("Box_99")
 material_override = SubResource("Mat_977464")
@@ -6310,7 +5896,7 @@ mesh = SubResource("Box_27")
 material_override = SubResource("Mat_4f4453")
 
 [node name="StiltGallery3DoorHandle" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-3.3646, 3.2188, 0.96875)
+position = Vector3(-3.2708, 3.4062, 0.96875)
 cast_shadow = 0
 mesh = SubResource("Box_28")
 material_override = SubResource("Mat_c7a878")
@@ -6334,7 +5920,7 @@ mesh = SubResource("Box_31")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery3Window0_2Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-2.6979, 3.5969, 1.0312)
+position = Vector3(-2.6979, 3.6406, 1.0312)
 cast_shadow = 0
 mesh = SubResource("Box_32")
 material_override = SubResource("Mat_ffe09a")
@@ -6346,7 +5932,7 @@ mesh = SubResource("Box_33")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery3Window0_2Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-2.6979, 3.1406, 1.0625)
+position = Vector3(-2.6979, 3.0312, 1.0625)
 cast_shadow = 0
 mesh = SubResource("Box_34")
 material_override = SubResource("Mat_977464")
@@ -6364,7 +5950,7 @@ mesh = SubResource("Box_31")
 material_override = SubResource("Mat_53566c")
 
 [node name="StiltGallery3Window0_3Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-1.9062, 3.5969, 1.0312)
+position = Vector3(-1.9062, 3.6406, 1.0312)
 cast_shadow = 0
 mesh = SubResource("Box_32")
 material_override = SubResource("Mat_6a7089")
@@ -6376,7 +5962,7 @@ mesh = SubResource("Box_33")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery3Window0_3Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-1.9062, 3.1406, 1.0625)
+position = Vector3(-1.9062, 3.0312, 1.0625)
 cast_shadow = 0
 mesh = SubResource("Box_34")
 material_override = SubResource("Mat_977464")
@@ -6394,7 +5980,7 @@ mesh = SubResource("Box_31")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery3Window0_4Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-1.1146, 3.5969, 1.0312)
+position = Vector3(-1.1146, 3.6406, 1.0312)
 cast_shadow = 0
 mesh = SubResource("Box_32")
 material_override = SubResource("Mat_ffe09a")
@@ -6406,7 +5992,7 @@ mesh = SubResource("Box_33")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery3Window0_4Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-1.1146, 3.1406, 1.0625)
+position = Vector3(-1.1146, 3.0312, 1.0625)
 cast_shadow = 0
 mesh = SubResource("Box_34")
 material_override = SubResource("Mat_977464")
@@ -6424,7 +6010,7 @@ mesh = SubResource("Box_31")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery3Window0_5Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-0.32292, 3.5969, 1.0312)
+position = Vector3(-0.32292, 3.6406, 1.0312)
 cast_shadow = 0
 mesh = SubResource("Box_32")
 material_override = SubResource("Mat_ffe09a")
@@ -6436,7 +6022,7 @@ mesh = SubResource("Box_33")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery3Window0_5Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-0.32292, 3.1406, 1.0625)
+position = Vector3(-0.32292, 3.0312, 1.0625)
 cast_shadow = 0
 mesh = SubResource("Box_34")
 material_override = SubResource("Mat_977464")
@@ -6484,7 +6070,7 @@ mesh = SubResource("Box_118")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery3Window1_1Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-3.4896, 4.8594, 1.0312)
+position = Vector3(-3.4896, 4.8969, 1.0312)
 cast_shadow = 0
 mesh = SubResource("Box_119")
 material_override = SubResource("Mat_ffe09a")
@@ -6496,7 +6082,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery3Window1_1Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-3.4896, 4.4688, 1.0625)
+position = Vector3(-3.4896, 4.375, 1.0625)
 cast_shadow = 0
 mesh = SubResource("Box_120")
 material_override = SubResource("Mat_977464")
@@ -6514,7 +6100,7 @@ mesh = SubResource("Box_118")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery3Window1_2Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-2.6979, 4.8594, 1.0312)
+position = Vector3(-2.6979, 4.8969, 1.0312)
 cast_shadow = 0
 mesh = SubResource("Box_119")
 material_override = SubResource("Mat_ffe09a")
@@ -6526,7 +6112,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery3Window1_2Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-2.6979, 4.4688, 1.0625)
+position = Vector3(-2.6979, 4.375, 1.0625)
 cast_shadow = 0
 mesh = SubResource("Box_120")
 material_override = SubResource("Mat_977464")
@@ -6544,7 +6130,7 @@ mesh = SubResource("Box_118")
 material_override = SubResource("Mat_53566c")
 
 [node name="StiltGallery3Window1_3Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-1.9062, 4.8594, 1.0312)
+position = Vector3(-1.9062, 4.8969, 1.0312)
 cast_shadow = 0
 mesh = SubResource("Box_119")
 material_override = SubResource("Mat_6a7089")
@@ -6556,7 +6142,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery3Window1_3Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-1.9062, 4.4688, 1.0625)
+position = Vector3(-1.9062, 4.375, 1.0625)
 cast_shadow = 0
 mesh = SubResource("Box_120")
 material_override = SubResource("Mat_977464")
@@ -6574,7 +6160,7 @@ mesh = SubResource("Box_118")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery3Window1_4Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-1.1146, 4.8594, 1.0312)
+position = Vector3(-1.1146, 4.8969, 1.0312)
 cast_shadow = 0
 mesh = SubResource("Box_119")
 material_override = SubResource("Mat_ffe09a")
@@ -6586,7 +6172,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery3Window1_4Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-1.1146, 4.4688, 1.0625)
+position = Vector3(-1.1146, 4.375, 1.0625)
 cast_shadow = 0
 mesh = SubResource("Box_120")
 material_override = SubResource("Mat_977464")
@@ -6604,7 +6190,7 @@ mesh = SubResource("Box_118")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery3Window1_5Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-0.32292, 4.8594, 1.0312)
+position = Vector3(-0.32292, 4.8969, 1.0312)
 cast_shadow = 0
 mesh = SubResource("Box_119")
 material_override = SubResource("Mat_ffe09a")
@@ -6616,7 +6202,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery3Window1_5Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-0.32292, 4.4688, 1.0625)
+position = Vector3(-0.32292, 4.375, 1.0625)
 cast_shadow = 0
 mesh = SubResource("Box_120")
 material_override = SubResource("Mat_977464")
@@ -6766,7 +6352,7 @@ mesh = SubResource("Box_118")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery3Window2_1Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-3.4896, 6.1406, 1.0312)
+position = Vector3(-3.4896, 6.1781, 1.0312)
 cast_shadow = 0
 mesh = SubResource("Box_119")
 material_override = SubResource("Mat_ffe09a")
@@ -6778,7 +6364,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery3Window2_1Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-3.4896, 5.75, 1.0625)
+position = Vector3(-3.4896, 5.6562, 1.0625)
 cast_shadow = 0
 mesh = SubResource("Box_120")
 material_override = SubResource("Mat_977464")
@@ -6796,7 +6382,7 @@ mesh = SubResource("Box_118")
 material_override = SubResource("Mat_53566c")
 
 [node name="StiltGallery3Window2_2Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-2.6979, 6.1406, 1.0312)
+position = Vector3(-2.6979, 6.1781, 1.0312)
 cast_shadow = 0
 mesh = SubResource("Box_119")
 material_override = SubResource("Mat_6a7089")
@@ -6808,7 +6394,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery3Window2_2Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-2.6979, 5.75, 1.0625)
+position = Vector3(-2.6979, 5.6562, 1.0625)
 cast_shadow = 0
 mesh = SubResource("Box_120")
 material_override = SubResource("Mat_977464")
@@ -6826,7 +6412,7 @@ mesh = SubResource("Box_118")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery3Window2_3Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-1.9062, 6.1406, 1.0312)
+position = Vector3(-1.9062, 6.1781, 1.0312)
 cast_shadow = 0
 mesh = SubResource("Box_119")
 material_override = SubResource("Mat_ffe09a")
@@ -6838,7 +6424,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery3Window2_3Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-1.9062, 5.75, 1.0625)
+position = Vector3(-1.9062, 5.6562, 1.0625)
 cast_shadow = 0
 mesh = SubResource("Box_120")
 material_override = SubResource("Mat_977464")
@@ -6856,7 +6442,7 @@ mesh = SubResource("Box_118")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery3Window2_4Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-1.1146, 6.1406, 1.0312)
+position = Vector3(-1.1146, 6.1781, 1.0312)
 cast_shadow = 0
 mesh = SubResource("Box_119")
 material_override = SubResource("Mat_ffe09a")
@@ -6868,7 +6454,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery3Window2_4Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-1.1146, 5.75, 1.0625)
+position = Vector3(-1.1146, 5.6562, 1.0625)
 cast_shadow = 0
 mesh = SubResource("Box_120")
 material_override = SubResource("Mat_977464")
@@ -6886,7 +6472,7 @@ mesh = SubResource("Box_118")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery3Window2_5Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-0.32292, 6.1406, 1.0312)
+position = Vector3(-0.32292, 6.1781, 1.0312)
 cast_shadow = 0
 mesh = SubResource("Box_119")
 material_override = SubResource("Mat_ffe09a")
@@ -6898,7 +6484,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery3Window2_5Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-0.32292, 5.75, 1.0625)
+position = Vector3(-0.32292, 5.6562, 1.0625)
 cast_shadow = 0
 mesh = SubResource("Box_120")
 material_override = SubResource("Mat_977464")
@@ -7048,7 +6634,7 @@ mesh = SubResource("Box_118")
 material_override = SubResource("Mat_53566c")
 
 [node name="StiltGallery3Window3_1Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-3.4896, 7.4219, 1.0312)
+position = Vector3(-3.4896, 7.4594, 1.0312)
 cast_shadow = 0
 mesh = SubResource("Box_119")
 material_override = SubResource("Mat_6a7089")
@@ -7060,7 +6646,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery3Window3_1Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-3.4896, 7.0312, 1.0625)
+position = Vector3(-3.4896, 6.9375, 1.0625)
 cast_shadow = 0
 mesh = SubResource("Box_120")
 material_override = SubResource("Mat_977464")
@@ -7078,7 +6664,7 @@ mesh = SubResource("Box_118")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery3Window3_2Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-2.6979, 7.4219, 1.0312)
+position = Vector3(-2.6979, 7.4594, 1.0312)
 cast_shadow = 0
 mesh = SubResource("Box_119")
 material_override = SubResource("Mat_ffe09a")
@@ -7090,7 +6676,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery3Window3_2Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-2.6979, 7.0312, 1.0625)
+position = Vector3(-2.6979, 6.9375, 1.0625)
 cast_shadow = 0
 mesh = SubResource("Box_120")
 material_override = SubResource("Mat_977464")
@@ -7108,7 +6694,7 @@ mesh = SubResource("Box_118")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery3Window3_3Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-1.9062, 7.4219, 1.0312)
+position = Vector3(-1.9062, 7.4594, 1.0312)
 cast_shadow = 0
 mesh = SubResource("Box_119")
 material_override = SubResource("Mat_ffe09a")
@@ -7120,7 +6706,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery3Window3_3Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-1.9062, 7.0312, 1.0625)
+position = Vector3(-1.9062, 6.9375, 1.0625)
 cast_shadow = 0
 mesh = SubResource("Box_120")
 material_override = SubResource("Mat_977464")
@@ -7138,7 +6724,7 @@ mesh = SubResource("Box_118")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery3Window3_4Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-1.1146, 7.4219, 1.0312)
+position = Vector3(-1.1146, 7.4594, 1.0312)
 cast_shadow = 0
 mesh = SubResource("Box_119")
 material_override = SubResource("Mat_ffe09a")
@@ -7150,7 +6736,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery3Window3_4Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-1.1146, 7.0312, 1.0625)
+position = Vector3(-1.1146, 6.9375, 1.0625)
 cast_shadow = 0
 mesh = SubResource("Box_120")
 material_override = SubResource("Mat_977464")
@@ -7168,7 +6754,7 @@ mesh = SubResource("Box_118")
 material_override = SubResource("Mat_53566c")
 
 [node name="StiltGallery3Window3_5Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-0.32292, 7.4219, 1.0312)
+position = Vector3(-0.32292, 7.4594, 1.0312)
 cast_shadow = 0
 mesh = SubResource("Box_119")
 material_override = SubResource("Mat_6a7089")
@@ -7180,7 +6766,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery3Window3_5Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-0.32292, 7.0312, 1.0625)
+position = Vector3(-0.32292, 6.9375, 1.0625)
 cast_shadow = 0
 mesh = SubResource("Box_120")
 material_override = SubResource("Mat_977464")
@@ -7573,7 +7159,7 @@ mesh = SubResource("Box_27")
 material_override = SubResource("Mat_4f4453")
 
 [node name="StiltGallery4DoorHandle" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(1.6844, 2.6875, 0.78125)
+position = Vector3(1.7781, 2.875, 0.78125)
 cast_shadow = 0
 mesh = SubResource("Box_28")
 material_override = SubResource("Mat_c7a878")
@@ -7597,7 +7183,7 @@ mesh = SubResource("Box_31")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery4Window0_2Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(2.4156, 3.0656, 0.84375)
+position = Vector3(2.4156, 3.1094, 0.84375)
 cast_shadow = 0
 mesh = SubResource("Box_32")
 material_override = SubResource("Mat_ffe09a")
@@ -7609,7 +7195,7 @@ mesh = SubResource("Box_33")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery4Window0_2Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(2.4156, 2.6094, 0.875)
+position = Vector3(2.4156, 2.5, 0.875)
 cast_shadow = 0
 mesh = SubResource("Box_34")
 material_override = SubResource("Mat_977464")
@@ -7627,7 +7213,7 @@ mesh = SubResource("Box_31")
 material_override = SubResource("Mat_53566c")
 
 [node name="StiltGallery4Window0_3Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(3.2719, 3.0656, 0.84375)
+position = Vector3(3.2719, 3.1094, 0.84375)
 cast_shadow = 0
 mesh = SubResource("Box_32")
 material_override = SubResource("Mat_6a7089")
@@ -7639,7 +7225,7 @@ mesh = SubResource("Box_33")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery4Window0_3Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(3.2719, 2.6094, 0.875)
+position = Vector3(3.2719, 2.5, 0.875)
 cast_shadow = 0
 mesh = SubResource("Box_34")
 material_override = SubResource("Mat_977464")
@@ -7657,7 +7243,7 @@ mesh = SubResource("Box_31")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery4Window0_4Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(4.1281, 3.0656, 0.84375)
+position = Vector3(4.1281, 3.1094, 0.84375)
 cast_shadow = 0
 mesh = SubResource("Box_32")
 material_override = SubResource("Mat_ffe09a")
@@ -7669,7 +7255,7 @@ mesh = SubResource("Box_33")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery4Window0_4Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(4.1281, 2.6094, 0.875)
+position = Vector3(4.1281, 2.5, 0.875)
 cast_shadow = 0
 mesh = SubResource("Box_34")
 material_override = SubResource("Mat_977464")
@@ -7717,7 +7303,7 @@ mesh = SubResource("Box_146")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery4Window1_1Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(1.5594, 4.3281, 0.84375)
+position = Vector3(1.5594, 4.3656, 0.84375)
 cast_shadow = 0
 mesh = SubResource("Box_147")
 material_override = SubResource("Mat_ffe09a")
@@ -7729,7 +7315,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery4Window1_1Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(1.5594, 3.9375, 0.875)
+position = Vector3(1.5594, 3.8438, 0.875)
 cast_shadow = 0
 mesh = SubResource("Box_148")
 material_override = SubResource("Mat_977464")
@@ -7747,7 +7333,7 @@ mesh = SubResource("Box_146")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery4Window1_2Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(2.4156, 4.3281, 0.84375)
+position = Vector3(2.4156, 4.3656, 0.84375)
 cast_shadow = 0
 mesh = SubResource("Box_147")
 material_override = SubResource("Mat_ffe09a")
@@ -7759,7 +7345,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery4Window1_2Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(2.4156, 3.9375, 0.875)
+position = Vector3(2.4156, 3.8438, 0.875)
 cast_shadow = 0
 mesh = SubResource("Box_148")
 material_override = SubResource("Mat_977464")
@@ -7777,7 +7363,7 @@ mesh = SubResource("Box_146")
 material_override = SubResource("Mat_53566c")
 
 [node name="StiltGallery4Window1_3Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(3.2719, 4.3281, 0.84375)
+position = Vector3(3.2719, 4.3656, 0.84375)
 cast_shadow = 0
 mesh = SubResource("Box_147")
 material_override = SubResource("Mat_6a7089")
@@ -7789,7 +7375,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery4Window1_3Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(3.2719, 3.9375, 0.875)
+position = Vector3(3.2719, 3.8438, 0.875)
 cast_shadow = 0
 mesh = SubResource("Box_148")
 material_override = SubResource("Mat_977464")
@@ -7807,7 +7393,7 @@ mesh = SubResource("Box_146")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery4Window1_4Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(4.1281, 4.3281, 0.84375)
+position = Vector3(4.1281, 4.3656, 0.84375)
 cast_shadow = 0
 mesh = SubResource("Box_147")
 material_override = SubResource("Mat_ffe09a")
@@ -7819,7 +7405,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery4Window1_4Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(4.1281, 3.9375, 0.875)
+position = Vector3(4.1281, 3.8438, 0.875)
 cast_shadow = 0
 mesh = SubResource("Box_148")
 material_override = SubResource("Mat_977464")
@@ -7963,7 +7549,7 @@ mesh = SubResource("Box_146")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery4Window2_1Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(1.5594, 5.6094, 0.84375)
+position = Vector3(1.5594, 5.6469, 0.84375)
 cast_shadow = 0
 mesh = SubResource("Box_147")
 material_override = SubResource("Mat_ffe09a")
@@ -7975,7 +7561,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery4Window2_1Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(1.5594, 5.2188, 0.875)
+position = Vector3(1.5594, 5.125, 0.875)
 cast_shadow = 0
 mesh = SubResource("Box_148")
 material_override = SubResource("Mat_977464")
@@ -7993,7 +7579,7 @@ mesh = SubResource("Box_146")
 material_override = SubResource("Mat_53566c")
 
 [node name="StiltGallery4Window2_2Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(2.4156, 5.6094, 0.84375)
+position = Vector3(2.4156, 5.6469, 0.84375)
 cast_shadow = 0
 mesh = SubResource("Box_147")
 material_override = SubResource("Mat_6a7089")
@@ -8005,7 +7591,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery4Window2_2Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(2.4156, 5.2188, 0.875)
+position = Vector3(2.4156, 5.125, 0.875)
 cast_shadow = 0
 mesh = SubResource("Box_148")
 material_override = SubResource("Mat_977464")
@@ -8023,7 +7609,7 @@ mesh = SubResource("Box_146")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery4Window2_3Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(3.2719, 5.6094, 0.84375)
+position = Vector3(3.2719, 5.6469, 0.84375)
 cast_shadow = 0
 mesh = SubResource("Box_147")
 material_override = SubResource("Mat_ffe09a")
@@ -8035,7 +7621,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery4Window2_3Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(3.2719, 5.2188, 0.875)
+position = Vector3(3.2719, 5.125, 0.875)
 cast_shadow = 0
 mesh = SubResource("Box_148")
 material_override = SubResource("Mat_977464")
@@ -8053,7 +7639,7 @@ mesh = SubResource("Box_146")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery4Window2_4Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(4.1281, 5.6094, 0.84375)
+position = Vector3(4.1281, 5.6469, 0.84375)
 cast_shadow = 0
 mesh = SubResource("Box_147")
 material_override = SubResource("Mat_ffe09a")
@@ -8065,7 +7651,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery4Window2_4Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(4.1281, 5.2188, 0.875)
+position = Vector3(4.1281, 5.125, 0.875)
 cast_shadow = 0
 mesh = SubResource("Box_148")
 material_override = SubResource("Mat_977464")
@@ -8452,7 +8038,7 @@ mesh = SubResource("Box_27")
 material_override = SubResource("Mat_4f4453")
 
 [node name="StiltGallery5DoorHandle" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(5.5719, 3.125, 0.84375)
+position = Vector3(5.6656, 3.3125, 0.84375)
 cast_shadow = 0
 mesh = SubResource("Box_28")
 material_override = SubResource("Mat_c7a878")
@@ -8476,7 +8062,7 @@ mesh = SubResource("Box_31")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery5Window0_2Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(6.3156, 3.5031, 0.90625)
+position = Vector3(6.3156, 3.5469, 0.90625)
 cast_shadow = 0
 mesh = SubResource("Box_32")
 material_override = SubResource("Mat_ffe09a")
@@ -8488,7 +8074,7 @@ mesh = SubResource("Box_33")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery5Window0_2Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(6.3156, 3.0469, 0.9375)
+position = Vector3(6.3156, 2.9375, 0.9375)
 cast_shadow = 0
 mesh = SubResource("Box_34")
 material_override = SubResource("Mat_977464")
@@ -8506,7 +8092,7 @@ mesh = SubResource("Box_31")
 material_override = SubResource("Mat_53566c")
 
 [node name="StiltGallery5Window0_3Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(7.1844, 3.5031, 0.90625)
+position = Vector3(7.1844, 3.5469, 0.90625)
 cast_shadow = 0
 mesh = SubResource("Box_32")
 material_override = SubResource("Mat_6a7089")
@@ -8518,7 +8104,7 @@ mesh = SubResource("Box_33")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery5Window0_3Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(7.1844, 3.0469, 0.9375)
+position = Vector3(7.1844, 2.9375, 0.9375)
 cast_shadow = 0
 mesh = SubResource("Box_34")
 material_override = SubResource("Mat_977464")
@@ -8536,7 +8122,7 @@ mesh = SubResource("Box_31")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery5Window0_4Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(8.0531, 3.5031, 0.90625)
+position = Vector3(8.0531, 3.5469, 0.90625)
 cast_shadow = 0
 mesh = SubResource("Box_32")
 material_override = SubResource("Mat_ffe09a")
@@ -8548,7 +8134,7 @@ mesh = SubResource("Box_33")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery5Window0_4Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(8.0531, 3.0469, 0.9375)
+position = Vector3(8.0531, 2.9375, 0.9375)
 cast_shadow = 0
 mesh = SubResource("Box_34")
 material_override = SubResource("Mat_977464")
@@ -8596,7 +8182,7 @@ mesh = SubResource("Box_171")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery5Window1_1Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(5.4469, 4.7656, 0.90625)
+position = Vector3(5.4469, 4.8031, 0.90625)
 cast_shadow = 0
 mesh = SubResource("Box_172")
 material_override = SubResource("Mat_ffe09a")
@@ -8608,7 +8194,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery5Window1_1Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(5.4469, 4.375, 0.9375)
+position = Vector3(5.4469, 4.2812, 0.9375)
 cast_shadow = 0
 mesh = SubResource("Box_173")
 material_override = SubResource("Mat_977464")
@@ -8626,7 +8212,7 @@ mesh = SubResource("Box_171")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery5Window1_2Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(6.3156, 4.7656, 0.90625)
+position = Vector3(6.3156, 4.8031, 0.90625)
 cast_shadow = 0
 mesh = SubResource("Box_172")
 material_override = SubResource("Mat_ffe09a")
@@ -8638,7 +8224,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery5Window1_2Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(6.3156, 4.375, 0.9375)
+position = Vector3(6.3156, 4.2812, 0.9375)
 cast_shadow = 0
 mesh = SubResource("Box_173")
 material_override = SubResource("Mat_977464")
@@ -8656,7 +8242,7 @@ mesh = SubResource("Box_171")
 material_override = SubResource("Mat_53566c")
 
 [node name="StiltGallery5Window1_3Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(7.1844, 4.7656, 0.90625)
+position = Vector3(7.1844, 4.8031, 0.90625)
 cast_shadow = 0
 mesh = SubResource("Box_172")
 material_override = SubResource("Mat_6a7089")
@@ -8668,7 +8254,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery5Window1_3Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(7.1844, 4.375, 0.9375)
+position = Vector3(7.1844, 4.2812, 0.9375)
 cast_shadow = 0
 mesh = SubResource("Box_173")
 material_override = SubResource("Mat_977464")
@@ -8686,7 +8272,7 @@ mesh = SubResource("Box_171")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery5Window1_4Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(8.0531, 4.7656, 0.90625)
+position = Vector3(8.0531, 4.8031, 0.90625)
 cast_shadow = 0
 mesh = SubResource("Box_172")
 material_override = SubResource("Mat_ffe09a")
@@ -8698,7 +8284,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery5Window1_4Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(8.0531, 4.375, 0.9375)
+position = Vector3(8.0531, 4.2812, 0.9375)
 cast_shadow = 0
 mesh = SubResource("Box_173")
 material_override = SubResource("Mat_977464")
@@ -8842,7 +8428,7 @@ mesh = SubResource("Box_171")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery5Window2_1Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(5.4469, 6.0469, 0.90625)
+position = Vector3(5.4469, 6.0844, 0.90625)
 cast_shadow = 0
 mesh = SubResource("Box_172")
 material_override = SubResource("Mat_ffe09a")
@@ -8854,7 +8440,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery5Window2_1Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(5.4469, 5.6562, 0.9375)
+position = Vector3(5.4469, 5.5625, 0.9375)
 cast_shadow = 0
 mesh = SubResource("Box_173")
 material_override = SubResource("Mat_977464")
@@ -8872,7 +8458,7 @@ mesh = SubResource("Box_171")
 material_override = SubResource("Mat_53566c")
 
 [node name="StiltGallery5Window2_2Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(6.3156, 6.0469, 0.90625)
+position = Vector3(6.3156, 6.0844, 0.90625)
 cast_shadow = 0
 mesh = SubResource("Box_172")
 material_override = SubResource("Mat_6a7089")
@@ -8884,7 +8470,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery5Window2_2Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(6.3156, 5.6562, 0.9375)
+position = Vector3(6.3156, 5.5625, 0.9375)
 cast_shadow = 0
 mesh = SubResource("Box_173")
 material_override = SubResource("Mat_977464")
@@ -8902,7 +8488,7 @@ mesh = SubResource("Box_171")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery5Window2_3Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(7.1844, 6.0469, 0.90625)
+position = Vector3(7.1844, 6.0844, 0.90625)
 cast_shadow = 0
 mesh = SubResource("Box_172")
 material_override = SubResource("Mat_ffe09a")
@@ -8914,7 +8500,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery5Window2_3Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(7.1844, 5.6562, 0.9375)
+position = Vector3(7.1844, 5.5625, 0.9375)
 cast_shadow = 0
 mesh = SubResource("Box_173")
 material_override = SubResource("Mat_977464")
@@ -8932,7 +8518,7 @@ mesh = SubResource("Box_171")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery5Window2_4Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(8.0531, 6.0469, 0.90625)
+position = Vector3(8.0531, 6.0844, 0.90625)
 cast_shadow = 0
 mesh = SubResource("Box_172")
 material_override = SubResource("Mat_ffe09a")
@@ -8944,7 +8530,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery5Window2_4Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(8.0531, 5.6562, 0.9375)
+position = Vector3(8.0531, 5.5625, 0.9375)
 cast_shadow = 0
 mesh = SubResource("Box_173")
 material_override = SubResource("Mat_977464")
@@ -9263,7 +8849,7 @@ mesh = SubResource("Box_27")
 material_override = SubResource("Mat_4f4453")
 
 [node name="StiltGallery6DoorHandle" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(9.6016, 2.5625, 0.90625)
+position = Vector3(9.6953, 2.75, 0.90625)
 cast_shadow = 0
 mesh = SubResource("Box_28")
 material_override = SubResource("Mat_c7a878")
@@ -9287,7 +8873,7 @@ mesh = SubResource("Box_31")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery6Window0_2Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(10.281, 2.9406, 0.96875)
+position = Vector3(10.281, 2.9844, 0.96875)
 cast_shadow = 0
 mesh = SubResource("Box_32")
 material_override = SubResource("Mat_ffe09a")
@@ -9299,7 +8885,7 @@ mesh = SubResource("Box_33")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery6Window0_2Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(10.281, 2.4844, 1)
+position = Vector3(10.281, 2.375, 1)
 cast_shadow = 0
 mesh = SubResource("Box_34")
 material_override = SubResource("Mat_977464")
@@ -9317,7 +8903,7 @@ mesh = SubResource("Box_31")
 material_override = SubResource("Mat_53566c")
 
 [node name="StiltGallery6Window0_3Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(11.086, 2.9406, 0.96875)
+position = Vector3(11.086, 2.9844, 0.96875)
 cast_shadow = 0
 mesh = SubResource("Box_32")
 material_override = SubResource("Mat_6a7089")
@@ -9329,7 +8915,7 @@ mesh = SubResource("Box_33")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery6Window0_3Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(11.086, 2.4844, 1)
+position = Vector3(11.086, 2.375, 1)
 cast_shadow = 0
 mesh = SubResource("Box_34")
 material_override = SubResource("Mat_977464")
@@ -9377,7 +8963,7 @@ mesh = SubResource("Box_191")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery6Window1_1Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(9.4766, 4.2031, 0.96875)
+position = Vector3(9.4766, 4.2406, 0.96875)
 cast_shadow = 0
 mesh = SubResource("Box_192")
 material_override = SubResource("Mat_ffe09a")
@@ -9389,7 +8975,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery6Window1_1Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(9.4766, 3.8125, 1)
+position = Vector3(9.4766, 3.7188, 1)
 cast_shadow = 0
 mesh = SubResource("Box_193")
 material_override = SubResource("Mat_977464")
@@ -9407,7 +8993,7 @@ mesh = SubResource("Box_191")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery6Window1_2Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(10.281, 4.2031, 0.96875)
+position = Vector3(10.281, 4.2406, 0.96875)
 cast_shadow = 0
 mesh = SubResource("Box_192")
 material_override = SubResource("Mat_ffe09a")
@@ -9419,7 +9005,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery6Window1_2Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(10.281, 3.8125, 1)
+position = Vector3(10.281, 3.7188, 1)
 cast_shadow = 0
 mesh = SubResource("Box_193")
 material_override = SubResource("Mat_977464")
@@ -9437,7 +9023,7 @@ mesh = SubResource("Box_191")
 material_override = SubResource("Mat_53566c")
 
 [node name="StiltGallery6Window1_3Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(11.086, 4.2031, 0.96875)
+position = Vector3(11.086, 4.2406, 0.96875)
 cast_shadow = 0
 mesh = SubResource("Box_192")
 material_override = SubResource("Mat_6a7089")
@@ -9449,7 +9035,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery6Window1_3Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(11.086, 3.8125, 1)
+position = Vector3(11.086, 3.7188, 1)
 cast_shadow = 0
 mesh = SubResource("Box_193")
 material_override = SubResource("Mat_977464")
@@ -9750,7 +9336,7 @@ mesh = SubResource("Box_27")
 material_override = SubResource("Mat_4f4453")
 
 [node name="StiltGallery7DoorHandle" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(12.953, 2.4375, 0.96875)
+position = Vector3(13.047, 2.625, 0.96875)
 cast_shadow = 0
 mesh = SubResource("Box_28")
 material_override = SubResource("Mat_c7a878")
@@ -9774,7 +9360,7 @@ mesh = SubResource("Box_31")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery7Window0_2Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(13.594, 2.8156, 1.0312)
+position = Vector3(13.594, 2.8594, 1.0312)
 cast_shadow = 0
 mesh = SubResource("Box_32")
 material_override = SubResource("Mat_ffe09a")
@@ -9786,7 +9372,7 @@ mesh = SubResource("Box_33")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery7Window0_2Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(13.594, 2.3594, 1.0625)
+position = Vector3(13.594, 2.25, 1.0625)
 cast_shadow = 0
 mesh = SubResource("Box_34")
 material_override = SubResource("Mat_977464")
@@ -9804,7 +9390,7 @@ mesh = SubResource("Box_31")
 material_override = SubResource("Mat_53566c")
 
 [node name="StiltGallery7Window0_3Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(14.359, 2.8156, 1.0312)
+position = Vector3(14.359, 2.8594, 1.0312)
 cast_shadow = 0
 mesh = SubResource("Box_32")
 material_override = SubResource("Mat_6a7089")
@@ -9816,7 +9402,7 @@ mesh = SubResource("Box_33")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery7Window0_3Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(14.359, 2.3594, 1.0625)
+position = Vector3(14.359, 2.25, 1.0625)
 cast_shadow = 0
 mesh = SubResource("Box_34")
 material_override = SubResource("Mat_977464")
@@ -9864,7 +9450,7 @@ mesh = SubResource("Box_211")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery7Window1_1Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(12.828, 4.0781, 1.0312)
+position = Vector3(12.828, 4.1156, 1.0312)
 cast_shadow = 0
 mesh = SubResource("Box_212")
 material_override = SubResource("Mat_ffe09a")
@@ -9876,7 +9462,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery7Window1_1Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(12.828, 3.6875, 1.0625)
+position = Vector3(12.828, 3.5938, 1.0625)
 cast_shadow = 0
 mesh = SubResource("Box_213")
 material_override = SubResource("Mat_977464")
@@ -9894,7 +9480,7 @@ mesh = SubResource("Box_211")
 material_override = SubResource("Mat_daab65")
 
 [node name="StiltGallery7Window1_2Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(13.594, 4.0781, 1.0312)
+position = Vector3(13.594, 4.1156, 1.0312)
 cast_shadow = 0
 mesh = SubResource("Box_212")
 material_override = SubResource("Mat_ffe09a")
@@ -9906,7 +9492,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery7Window1_2Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(13.594, 3.6875, 1.0625)
+position = Vector3(13.594, 3.5938, 1.0625)
 cast_shadow = 0
 mesh = SubResource("Box_213")
 material_override = SubResource("Mat_977464")
@@ -9924,7 +9510,7 @@ mesh = SubResource("Box_211")
 material_override = SubResource("Mat_53566c")
 
 [node name="StiltGallery7Window1_3Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(14.359, 4.0781, 1.0312)
+position = Vector3(14.359, 4.1156, 1.0312)
 cast_shadow = 0
 mesh = SubResource("Box_212")
 material_override = SubResource("Mat_6a7089")
@@ -9936,7 +9522,7 @@ mesh = SubResource("Box_40")
 material_override = SubResource("Mat_905c50")
 
 [node name="StiltGallery7Window1_3Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(14.359, 3.6875, 1.0625)
+position = Vector3(14.359, 3.5938, 1.0625)
 cast_shadow = 0
 mesh = SubResource("Box_213")
 material_override = SubResource("Mat_977464")
@@ -11148,292 +10734,22 @@ cast_shadow = 0
 mesh = SubResource("Box_47")
 material_override = SubResource("Mat_bbb0a1")
 
-[node name="JiabinSideLamp18Pole" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-17.438, -2.6562, 0.625)
-cast_shadow = 0
-mesh = SubResource("Box_233")
-material_override = SubResource("Mat_666a7d")
-
-[node name="JiabinSideLamp18PostFoot" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-17.438, -3.1875, 0.6875)
-cast_shadow = 0
-mesh = SubResource("Box_234")
-material_override = SubResource("Mat_53566a")
-
-[node name="JiabinSideLamp18Arm" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-17.281, -2.1562, 0.625)
-cast_shadow = 0
-mesh = SubResource("Box_235")
-material_override = SubResource("Mat_8a8894")
-
-[node name="JiabinSideLamp18Housing" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-17.125, -2.2188, 0.6875)
-cast_shadow = 0
-mesh = SubResource("Box_236")
-material_override = SubResource("Mat_4d5368")
-
-[node name="JiabinSideLamp18Light" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-17.125, -2.2812, 0.71875)
-cast_shadow = 0
-mesh = SubResource("Box_237")
-material_override = SubResource("Mat_f1ce7a")
-
-[node name="JiabinSideLamp180Pole" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-12.375, -2.6562, 0.625)
-cast_shadow = 0
-mesh = SubResource("Box_233")
-material_override = SubResource("Mat_666a7d")
-
-[node name="JiabinSideLamp180PostFoot" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-12.375, -3.1875, 0.6875)
-cast_shadow = 0
-mesh = SubResource("Box_234")
-material_override = SubResource("Mat_53566a")
-
-[node name="JiabinSideLamp180Arm" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-12.219, -2.1562, 0.625)
-cast_shadow = 0
-mesh = SubResource("Box_235")
-material_override = SubResource("Mat_8a8894")
-
-[node name="JiabinSideLamp180Housing" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-12.062, -2.2188, 0.6875)
-cast_shadow = 0
-mesh = SubResource("Box_236")
-material_override = SubResource("Mat_4d5368")
-
-[node name="JiabinSideLamp180Light" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-12.062, -2.2812, 0.71875)
-cast_shadow = 0
-mesh = SubResource("Box_237")
-material_override = SubResource("Mat_f1ce7a")
-
-[node name="JiabinSideLamp350Pole" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-7.0625, -2.6562, 0.625)
-cast_shadow = 0
-mesh = SubResource("Box_233")
-material_override = SubResource("Mat_666a7d")
-
-[node name="JiabinSideLamp350PostFoot" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-7.0625, -3.1875, 0.6875)
-cast_shadow = 0
-mesh = SubResource("Box_234")
-material_override = SubResource("Mat_53566a")
-
-[node name="JiabinSideLamp350Arm" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-6.9062, -2.1562, 0.625)
-cast_shadow = 0
-mesh = SubResource("Box_235")
-material_override = SubResource("Mat_8a8894")
-
-[node name="JiabinSideLamp350Housing" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-6.75, -2.2188, 0.6875)
-cast_shadow = 0
-mesh = SubResource("Box_236")
-material_override = SubResource("Mat_4d5368")
-
-[node name="JiabinSideLamp350Light" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-6.75, -2.2812, 0.71875)
-cast_shadow = 0
-mesh = SubResource("Box_237")
-material_override = SubResource("Mat_f1ce7a")
-
-[node name="JiabinSideLamp472Pole" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-3.25, -2.6562, 0.625)
-cast_shadow = 0
-mesh = SubResource("Box_233")
-material_override = SubResource("Mat_666a7d")
-
-[node name="JiabinSideLamp472PostFoot" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-3.25, -3.1875, 0.6875)
-cast_shadow = 0
-mesh = SubResource("Box_234")
-material_override = SubResource("Mat_53566a")
-
-[node name="JiabinSideLamp472Arm" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-3.0938, -2.1562, 0.625)
-cast_shadow = 0
-mesh = SubResource("Box_235")
-material_override = SubResource("Mat_8a8894")
-
-[node name="JiabinSideLamp472Housing" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-2.9375, -2.2188, 0.6875)
-cast_shadow = 0
-mesh = SubResource("Box_236")
-material_override = SubResource("Mat_4d5368")
-
-[node name="JiabinSideLamp472Light" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-2.9375, -2.2812, 0.71875)
-cast_shadow = 0
-mesh = SubResource("Box_237")
-material_override = SubResource("Mat_f1ce7a")
-
-[node name="JiabinSideLamp573Pole" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-0.09375, -2.6562, 0.625)
-cast_shadow = 0
-mesh = SubResource("Box_233")
-material_override = SubResource("Mat_666a7d")
-
-[node name="JiabinSideLamp573PostFoot" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-0.09375, -3.1875, 0.6875)
-cast_shadow = 0
-mesh = SubResource("Box_234")
-material_override = SubResource("Mat_53566a")
-
-[node name="JiabinSideLamp573Arm" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(0.0625, -2.1562, 0.625)
-cast_shadow = 0
-mesh = SubResource("Box_235")
-material_override = SubResource("Mat_8a8894")
-
-[node name="JiabinSideLamp573Housing" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(0.21875, -2.2188, 0.6875)
-cast_shadow = 0
-mesh = SubResource("Box_236")
-material_override = SubResource("Mat_4d5368")
-
-[node name="JiabinSideLamp573Light" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(0.21875, -2.2812, 0.71875)
-cast_shadow = 0
-mesh = SubResource("Box_237")
-material_override = SubResource("Mat_f1ce7a")
-
-[node name="JiabinSideLamp693Pole" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(3.6562, -2.6562, 0.625)
-cast_shadow = 0
-mesh = SubResource("Box_233")
-material_override = SubResource("Mat_666a7d")
-
-[node name="JiabinSideLamp693PostFoot" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(3.6562, -3.1875, 0.6875)
-cast_shadow = 0
-mesh = SubResource("Box_234")
-material_override = SubResource("Mat_53566a")
-
-[node name="JiabinSideLamp693Arm" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(3.8125, -2.1562, 0.625)
-cast_shadow = 0
-mesh = SubResource("Box_235")
-material_override = SubResource("Mat_8a8894")
-
-[node name="JiabinSideLamp693Housing" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(3.9688, -2.2188, 0.6875)
-cast_shadow = 0
-mesh = SubResource("Box_236")
-material_override = SubResource("Mat_4d5368")
-
-[node name="JiabinSideLamp693Light" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(3.9688, -2.2812, 0.71875)
-cast_shadow = 0
-mesh = SubResource("Box_237")
-material_override = SubResource("Mat_f1ce7a")
-
-[node name="JiabinSideLamp834Pole" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(8.0625, -2.6562, 0.625)
-cast_shadow = 0
-mesh = SubResource("Box_233")
-material_override = SubResource("Mat_666a7d")
-
-[node name="JiabinSideLamp834PostFoot" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(8.0625, -3.1875, 0.6875)
-cast_shadow = 0
-mesh = SubResource("Box_234")
-material_override = SubResource("Mat_53566a")
-
-[node name="JiabinSideLamp834Arm" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(8.2188, -2.1562, 0.625)
-cast_shadow = 0
-mesh = SubResource("Box_235")
-material_override = SubResource("Mat_8a8894")
-
-[node name="JiabinSideLamp834Housing" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(8.375, -2.2188, 0.6875)
-cast_shadow = 0
-mesh = SubResource("Box_236")
-material_override = SubResource("Mat_4d5368")
-
-[node name="JiabinSideLamp834Light" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(8.375, -2.2812, 0.71875)
-cast_shadow = 0
-mesh = SubResource("Box_237")
-material_override = SubResource("Mat_f1ce7a")
-
-[node name="JiabinSideLamp962Pole" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(12.062, -2.6562, 0.625)
-cast_shadow = 0
-mesh = SubResource("Box_233")
-material_override = SubResource("Mat_666a7d")
-
-[node name="JiabinSideLamp962PostFoot" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(12.062, -3.1875, 0.6875)
-cast_shadow = 0
-mesh = SubResource("Box_234")
-material_override = SubResource("Mat_53566a")
-
-[node name="JiabinSideLamp962Arm" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(12.219, -2.1562, 0.625)
-cast_shadow = 0
-mesh = SubResource("Box_235")
-material_override = SubResource("Mat_8a8894")
-
-[node name="JiabinSideLamp962Housing" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(12.375, -2.2188, 0.6875)
-cast_shadow = 0
-mesh = SubResource("Box_236")
-material_override = SubResource("Mat_4d5368")
-
-[node name="JiabinSideLamp962Light" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(12.375, -2.2812, 0.71875)
-cast_shadow = 0
-mesh = SubResource("Box_237")
-material_override = SubResource("Mat_f1ce7a")
-
-[node name="JiabinSideLamp1101Pole" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(16.406, -2.6562, 0.625)
-cast_shadow = 0
-mesh = SubResource("Box_233")
-material_override = SubResource("Mat_666a7d")
-
-[node name="JiabinSideLamp1101PostFoot" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(16.406, -3.1875, 0.6875)
-cast_shadow = 0
-mesh = SubResource("Box_234")
-material_override = SubResource("Mat_53566a")
-
-[node name="JiabinSideLamp1101Arm" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(16.562, -2.1562, 0.625)
-cast_shadow = 0
-mesh = SubResource("Box_235")
-material_override = SubResource("Mat_8a8894")
-
-[node name="JiabinSideLamp1101Housing" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(16.719, -2.2188, 0.6875)
-cast_shadow = 0
-mesh = SubResource("Box_236")
-material_override = SubResource("Mat_4d5368")
-
-[node name="JiabinSideLamp1101Light" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(16.719, -2.2812, 0.71875)
-cast_shadow = 0
-mesh = SubResource("Box_237")
-material_override = SubResource("Mat_f1ce7a")
-
 [node name="RiversideRoadGuard6Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
 position = Vector3(-8.7188, -2.5625, 0.28125)
 cast_shadow = 0
-mesh = SubResource("Box_238")
+mesh = SubResource("Box_233")
 material_override = SubResource("Mat_53566a")
 
 [node name="RiversideRoadGuard6UpperRail" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
 position = Vector3(-8.7188, -2.125, 0.40625)
 cast_shadow = 0
-mesh = SubResource("Box_239")
+mesh = SubResource("Box_234")
 material_override = SubResource("Mat_91909a")
 
 [node name="RiversideRoadGuard6LowerRail" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
 position = Vector3(-8.7188, -2.3438, 0.40625)
 cast_shadow = 0
-mesh = SubResource("Box_240")
+mesh = SubResource("Box_235")
 material_override = SubResource("Mat_6a697d")
 
 [node name="RiversideRoadGuard6Post0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
@@ -11715,19 +11031,19 @@ material_override = SubResource("Mat_bbb0a1")
 [node name="HongyaFacadeCurb6Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
 position = Vector3(-8.7188, -0.53125, 0.28125)
 cast_shadow = 0
-mesh = SubResource("Box_238")
+mesh = SubResource("Box_233")
 material_override = SubResource("Mat_53566a")
 
 [node name="HongyaFacadeCurb6UpperRail" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
 position = Vector3(-8.7188, -0.09375, 0.40625)
 cast_shadow = 0
-mesh = SubResource("Box_239")
+mesh = SubResource("Box_234")
 material_override = SubResource("Mat_91909a")
 
 [node name="HongyaFacadeCurb6LowerRail" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
 position = Vector3(-8.7188, -0.3125, 0.40625)
 cast_shadow = 0
-mesh = SubResource("Box_240")
+mesh = SubResource("Box_235")
 material_override = SubResource("Mat_6a697d")
 
 [node name="HongyaFacadeCurb6Post0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
@@ -12009,19 +11325,19 @@ material_override = SubResource("Mat_bbb0a1")
 [node name="RiversideRoadGuard684Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
 position = Vector3(10.594, -2.5625, 0.28125)
 cast_shadow = 0
-mesh = SubResource("Box_241")
+mesh = SubResource("Box_236")
 material_override = SubResource("Mat_53566a")
 
 [node name="RiversideRoadGuard684UpperRail" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
 position = Vector3(10.594, -2.125, 0.40625)
 cast_shadow = 0
-mesh = SubResource("Box_242")
+mesh = SubResource("Box_237")
 material_override = SubResource("Mat_91909a")
 
 [node name="RiversideRoadGuard684LowerRail" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
 position = Vector3(10.594, -2.3438, 0.40625)
 cast_shadow = 0
-mesh = SubResource("Box_243")
+mesh = SubResource("Box_238")
 material_override = SubResource("Mat_6a697d")
 
 [node name="RiversideRoadGuard684Post0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
@@ -12249,19 +11565,19 @@ material_override = SubResource("Mat_bbb0a1")
 [node name="HongyaFacadeCurb684Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
 position = Vector3(10.594, -0.53125, 0.28125)
 cast_shadow = 0
-mesh = SubResource("Box_241")
+mesh = SubResource("Box_236")
 material_override = SubResource("Mat_53566a")
 
 [node name="HongyaFacadeCurb684UpperRail" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
 position = Vector3(10.594, -0.09375, 0.40625)
 cast_shadow = 0
-mesh = SubResource("Box_242")
+mesh = SubResource("Box_237")
 material_override = SubResource("Mat_91909a")
 
 [node name="HongyaFacadeCurb684LowerRail" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
 position = Vector3(10.594, -0.3125, 0.40625)
 cast_shadow = 0
-mesh = SubResource("Box_243")
+mesh = SubResource("Box_238")
 material_override = SubResource("Mat_6a697d")
 
 [node name="HongyaFacadeCurb684Post0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
@@ -12486,667 +11802,103 @@ cast_shadow = 0
 mesh = SubResource("Box_47")
 material_override = SubResource("Mat_bbb0a1")
 
-[node name="RiverTree27_220Trunk" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-17.156, 1.3762, 0.625)
-rotation_degrees = Vector3(0, 0, -7)
-cast_shadow = 0
-mesh = SubResource("Box_244")
-material_override = SubResource("Mat_624448")
-
-[node name="RiverTree27_220Canopy0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-17.366, 1.7322, 0.625)
-cast_shadow = 0
-mesh = SubResource("Form_27")
-material_override = SubResource("Mat_537165")
-scale = Vector3(0.43969, 0.35594, 0.23031)
-
-[node name="RiverTree27_220Canopy1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-16.947, 1.7322, 0.6875)
-cast_shadow = 0
-mesh = SubResource("Form_28")
-material_override = SubResource("Mat_537165")
-scale = Vector3(0.48156, 0.39781, 0.23031)
-
-[node name="RiverTree27_220Canopy2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-17.428, 1.9834, 0.75)
-cast_shadow = 0
-mesh = SubResource("Form_29")
-material_override = SubResource("Mat_537165")
-scale = Vector3(0.43969, 0.29313, 0.23031)
-
-[node name="RiverTree27_220SunEdge2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-17.46, 2.0672, 0.875)
-rotation_degrees = Vector3(0, 0, 9)
-cast_shadow = 0
-mesh = SubResource("Box_248")
-material_override = SubResource("Mat_6a8276")
-
-[node name="RiverTree27_220Canopy3" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-17.073, 2.0672, 0.625)
-cast_shadow = 0
-mesh = SubResource("Form_30")
-material_override = SubResource("Mat_537165")
-scale = Vector3(0.60719, 0.43969, 0.23031)
-
-[node name="RiverTree27_220Canopy4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-16.821, 1.8997, 0.6875)
-cast_shadow = 0
-mesh = SubResource("Form_31")
-material_override = SubResource("Mat_537165")
-scale = Vector3(0.31406, 0.37688, 0.23031)
-
-[node name="RiverTree27_220SunEdge4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-16.852, 2.0253, 0.875)
-rotation_degrees = Vector3(0, 0, 9)
-cast_shadow = 0
-mesh = SubResource("Box_248")
-material_override = SubResource("Mat_6a8276")
-
-[node name="RiverTree27_220Canopy5" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-17.177, 1.8159, 0.75)
-cast_shadow = 0
-mesh = SubResource("Form_32")
-material_override = SubResource("Mat_537165")
-scale = Vector3(0.54438, 0.29313, 0.23031)
-
-[node name="RiverTree27_220Planter" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-17.156, 1.1875, 0.8125)
-cast_shadow = 0
-mesh = SubResource("Box_252")
-material_override = SubResource("Mat_53566a")
-
-[node name="RiverTree154_218Trunk" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-13.188, 1.4313, 0.625)
-rotation_degrees = Vector3(0, 0, -7)
-cast_shadow = 0
-mesh = SubResource("Box_253")
-material_override = SubResource("Mat_624448")
-
-[node name="RiverTree154_218Canopy0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-13.391, 1.7766, 0.625)
-cast_shadow = 0
-mesh = SubResource("Form_33")
-material_override = SubResource("Mat_537165")
-scale = Vector3(0.42656, 0.34531, 0.22344)
-
-[node name="RiverTree154_218Canopy1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-12.984, 1.7766, 0.6875)
-cast_shadow = 0
-mesh = SubResource("Form_34")
-material_override = SubResource("Mat_537165")
-scale = Vector3(0.46719, 0.38594, 0.22344)
-
-[node name="RiverTree154_218Canopy2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-13.452, 2.0203, 0.75)
-cast_shadow = 0
-mesh = SubResource("Form_35")
-material_override = SubResource("Mat_537165")
-scale = Vector3(0.42656, 0.28437, 0.22344)
-
-[node name="RiverTree154_218SunEdge2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-13.483, 2.1016, 0.875)
-rotation_degrees = Vector3(0, 0, 9)
-cast_shadow = 0
-mesh = SubResource("Box_257")
-material_override = SubResource("Mat_6a8276")
-
-[node name="RiverTree154_218Canopy3" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-13.106, 2.1016, 0.625)
-cast_shadow = 0
-mesh = SubResource("Form_36")
-material_override = SubResource("Mat_537165")
-scale = Vector3(0.58906, 0.42656, 0.22344)
-
-[node name="RiverTree154_218Canopy4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-12.863, 1.9391, 0.6875)
-cast_shadow = 0
-mesh = SubResource("Form_37")
-material_override = SubResource("Mat_537165")
-scale = Vector3(0.30469, 0.36563, 0.22344)
-
-[node name="RiverTree154_218SunEdge4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-12.894, 2.0609, 0.875)
-rotation_degrees = Vector3(0, 0, 9)
-cast_shadow = 0
-mesh = SubResource("Box_257")
-material_override = SubResource("Mat_6a8276")
-
-[node name="RiverTree154_218Canopy5" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-13.208, 1.8578, 0.75)
-cast_shadow = 0
-mesh = SubResource("Form_38")
-material_override = SubResource("Mat_537165")
-scale = Vector3(0.52813, 0.28437, 0.22344)
-
-[node name="RiverTree154_218Planter" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-13.188, 1.25, 0.8125)
-cast_shadow = 0
-mesh = SubResource("Box_261")
-material_override = SubResource("Mat_53566a")
-
-[node name="RiverTree398_209Trunk" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-5.5625, 1.8438, 0.625)
-rotation_degrees = Vector3(0, 0, -7)
-cast_shadow = 0
-mesh = SubResource("Box_262")
-material_override = SubResource("Mat_624448")
-
-[node name="RiverTree398_209Canopy0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-5.875, 2.375, 0.625)
-cast_shadow = 0
-mesh = SubResource("Form_39")
-material_override = SubResource("Mat_537165")
-scale = Vector3(0.65625, 0.53125, 0.34375)
-
-[node name="RiverTree398_209Canopy1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-5.25, 2.375, 0.6875)
-cast_shadow = 0
-mesh = SubResource("Form_40")
-material_override = SubResource("Mat_537165")
-scale = Vector3(0.71875, 0.59375, 0.34375)
-
-[node name="RiverTree398_209Canopy2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-5.9688, 2.75, 0.75)
-cast_shadow = 0
-mesh = SubResource("Form_41")
-material_override = SubResource("Mat_537165")
-scale = Vector3(0.65625, 0.43750, 0.34375)
-
-[node name="RiverTree398_209SunEdge2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-6, 2.875, 0.875)
-rotation_degrees = Vector3(0, 0, 9)
-cast_shadow = 0
-mesh = SubResource("Box_266")
-material_override = SubResource("Mat_6a8276")
-
-[node name="RiverTree398_209Canopy3" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-5.4375, 2.875, 0.625)
-cast_shadow = 0
-mesh = SubResource("Form_42")
-material_override = SubResource("Mat_537165")
-scale = Vector3(0.90625, 0.65625, 0.34375)
-
-[node name="RiverTree398_209Canopy4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-5.0625, 2.625, 0.6875)
-cast_shadow = 0
-mesh = SubResource("Form_43")
-material_override = SubResource("Mat_537165")
-scale = Vector3(0.46875, 0.56250, 0.34375)
-
-[node name="RiverTree398_209SunEdge4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-5.0938, 2.8125, 0.875)
-rotation_degrees = Vector3(0, 0, 9)
-cast_shadow = 0
-mesh = SubResource("Box_266")
-material_override = SubResource("Mat_6a8276")
-
-[node name="RiverTree398_209Canopy5" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-5.5938, 2.5, 0.75)
-cast_shadow = 0
-mesh = SubResource("Form_44")
-material_override = SubResource("Mat_537165")
-scale = Vector3(0.81250, 0.43750, 0.34375)
-
-[node name="RiverTree398_209Planter" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-5.5625, 1.5312, 0.8125)
-cast_shadow = 0
-mesh = SubResource("Box_270")
-material_override = SubResource("Mat_53566a")
-
-[node name="RiverTree724_218Trunk" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(4.625, 1.4875, 0.625)
-rotation_degrees = Vector3(0, 0, -7)
-cast_shadow = 0
-mesh = SubResource("Box_271")
-material_override = SubResource("Mat_624448")
-
-[node name="RiverTree724_218Canopy0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(4.375, 1.9125, 0.625)
-cast_shadow = 0
-mesh = SubResource("Form_45")
-material_override = SubResource("Mat_537165")
-scale = Vector3(0.52500, 0.42500, 0.27500)
-
-[node name="RiverTree724_218Canopy1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(4.875, 1.9125, 0.6875)
-cast_shadow = 0
-mesh = SubResource("Form_46")
-material_override = SubResource("Mat_537165")
-scale = Vector3(0.57500, 0.47500, 0.27500)
-
-[node name="RiverTree724_218Canopy2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(4.3, 2.2125, 0.75)
-cast_shadow = 0
-mesh = SubResource("Form_47")
-material_override = SubResource("Mat_537165")
-scale = Vector3(0.52500, 0.35000, 0.27500)
-
-[node name="RiverTree724_218SunEdge2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(4.2688, 2.3125, 0.875)
-rotation_degrees = Vector3(0, 0, 9)
-cast_shadow = 0
-mesh = SubResource("Box_275")
-material_override = SubResource("Mat_6a8276")
-
-[node name="RiverTree724_218Canopy3" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(4.725, 2.3125, 0.625)
-cast_shadow = 0
-mesh = SubResource("Form_48")
-material_override = SubResource("Mat_537165")
-scale = Vector3(0.72500, 0.52500, 0.27500)
-
-[node name="RiverTree724_218Canopy4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(5.025, 2.1125, 0.6875)
-cast_shadow = 0
-mesh = SubResource("Form_49")
-material_override = SubResource("Mat_537165")
-scale = Vector3(0.37500, 0.45000, 0.27500)
-
-[node name="RiverTree724_218SunEdge4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(4.9937, 2.2625, 0.875)
-rotation_degrees = Vector3(0, 0, 9)
-cast_shadow = 0
-mesh = SubResource("Box_275")
-material_override = SubResource("Mat_6a8276")
-
-[node name="RiverTree724_218Canopy5" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(4.6, 2.0125, 0.75)
-cast_shadow = 0
-mesh = SubResource("Form_50")
-material_override = SubResource("Mat_537165")
-scale = Vector3(0.65000, 0.35000, 0.27500)
-
-[node name="RiverTree724_218Planter" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(4.625, 1.25, 0.8125)
-cast_shadow = 0
-mesh = SubResource("Box_279")
-material_override = SubResource("Mat_53566a")
-
-[node name="RiverTree1059_215Trunk" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(15.094, 1.6, 0.625)
-rotation_degrees = Vector3(0, 0, -7)
-cast_shadow = 0
-mesh = SubResource("Box_280")
-material_override = SubResource("Mat_624448")
-
-[node name="RiverTree1059_215Canopy0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(14.828, 2.0516, 0.625)
-cast_shadow = 0
-mesh = SubResource("Form_51")
-material_override = SubResource("Mat_537165")
-scale = Vector3(0.55781, 0.45156, 0.29219)
-
-[node name="RiverTree1059_215Canopy1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(15.359, 2.0516, 0.6875)
-cast_shadow = 0
-mesh = SubResource("Form_52")
-material_override = SubResource("Mat_537165")
-scale = Vector3(0.61094, 0.50469, 0.29219)
-
-[node name="RiverTree1059_215Canopy2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(14.748, 2.3703, 0.75)
-cast_shadow = 0
-mesh = SubResource("Form_53")
-material_override = SubResource("Mat_537165")
-scale = Vector3(0.55781, 0.37188, 0.29219)
-
-[node name="RiverTree1059_215SunEdge2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(14.717, 2.4766, 0.875)
-rotation_degrees = Vector3(0, 0, 9)
-cast_shadow = 0
-mesh = SubResource("Box_284")
-material_override = SubResource("Mat_6a8276")
-
-[node name="RiverTree1059_215Canopy3" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(15.2, 2.4766, 0.625)
-cast_shadow = 0
-mesh = SubResource("Form_54")
-material_override = SubResource("Mat_537165")
-scale = Vector3(0.77031, 0.55781, 0.29219)
-
-[node name="RiverTree1059_215Canopy4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(15.519, 2.2641, 0.6875)
-cast_shadow = 0
-mesh = SubResource("Form_55")
-material_override = SubResource("Mat_537165")
-scale = Vector3(0.39844, 0.47812, 0.29219)
-
-[node name="RiverTree1059_215SunEdge4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(15.487, 2.4234, 0.875)
-rotation_degrees = Vector3(0, 0, 9)
-cast_shadow = 0
-mesh = SubResource("Box_284")
-material_override = SubResource("Mat_6a8276")
-
-[node name="RiverTree1059_215Canopy5" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(15.067, 2.1578, 0.75)
-cast_shadow = 0
-mesh = SubResource("Form_56")
-material_override = SubResource("Mat_537165")
-scale = Vector3(0.69062, 0.37188, 0.29219)
-
-[node name="RiverTree1059_215Planter" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(15.094, 1.3438, 0.8125)
-cast_shadow = 0
-mesh = SubResource("Box_288")
-material_override = SubResource("Mat_53566a")
-
-[node name="RiverTree157_415Trunk" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-13.094, -4.6875, 0.625)
-rotation_degrees = Vector3(0, 0, -7)
-cast_shadow = 0
-mesh = SubResource("Box_289")
-material_override = SubResource("Mat_624448")
-
-[node name="RiverTree157_415Canopy0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-13.328, -4.2891, 0.625)
-cast_shadow = 0
-mesh = SubResource("Form_57")
-material_override = SubResource("Mat_537165")
-scale = Vector3(0.49219, 0.39844, 0.25781)
-
-[node name="RiverTree157_415Canopy1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-12.859, -4.2891, 0.6875)
-cast_shadow = 0
-mesh = SubResource("Form_58")
-material_override = SubResource("Mat_537165")
-scale = Vector3(0.53906, 0.44531, 0.25781)
-
-[node name="RiverTree157_415Canopy2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-13.398, -4.0078, 0.75)
-cast_shadow = 0
-mesh = SubResource("Form_59")
-material_override = SubResource("Mat_537165")
-scale = Vector3(0.49219, 0.32812, 0.25781)
-
-[node name="RiverTree157_415SunEdge2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-13.43, -3.9141, 0.875)
-rotation_degrees = Vector3(0, 0, 9)
-cast_shadow = 0
-mesh = SubResource("Box_293")
-material_override = SubResource("Mat_6a8276")
-
-[node name="RiverTree157_415Canopy3" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-13, -3.9141, 0.625)
-cast_shadow = 0
-mesh = SubResource("Form_60")
-material_override = SubResource("Mat_537165")
-scale = Vector3(0.67969, 0.49219, 0.25781)
-
-[node name="RiverTree157_415Canopy4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-12.719, -4.1016, 0.6875)
-cast_shadow = 0
-mesh = SubResource("Form_61")
-material_override = SubResource("Mat_537165")
-scale = Vector3(0.35156, 0.42188, 0.25781)
-
-[node name="RiverTree157_415SunEdge4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-12.75, -3.9609, 0.875)
-rotation_degrees = Vector3(0, 0, 9)
-cast_shadow = 0
-mesh = SubResource("Box_293")
-material_override = SubResource("Mat_6a8276")
-
-[node name="RiverTree157_415Canopy5" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-13.117, -4.1953, 0.75)
-cast_shadow = 0
-mesh = SubResource("Form_62")
-material_override = SubResource("Mat_537165")
-scale = Vector3(0.60938, 0.32812, 0.25781)
-
-[node name="RiverTree157_415Planter" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-13.094, -4.9062, 0.8125)
-cast_shadow = 0
-mesh = SubResource("Box_297")
-material_override = SubResource("Mat_53566a")
-
-[node name="RiverTree542_415Trunk" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-1.0625, -4.7175, 0.625)
-rotation_degrees = Vector3(0, 0, -7)
-cast_shadow = 0
-mesh = SubResource("Box_244")
-material_override = SubResource("Mat_624448")
-
-[node name="RiverTree542_415Canopy0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-1.2719, -4.3616, 0.625)
-cast_shadow = 0
-mesh = SubResource("Form_63")
-material_override = SubResource("Mat_537165")
-scale = Vector3(0.43969, 0.35594, 0.23031)
-
-[node name="RiverTree542_415Canopy1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-0.85312, -4.3616, 0.6875)
-cast_shadow = 0
-mesh = SubResource("Form_64")
-material_override = SubResource("Mat_537165")
-scale = Vector3(0.48156, 0.39781, 0.23031)
-
-[node name="RiverTree542_415Canopy2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-1.3347, -4.1103, 0.75)
-cast_shadow = 0
-mesh = SubResource("Form_65")
-material_override = SubResource("Mat_537165")
-scale = Vector3(0.43969, 0.29313, 0.23031)
-
-[node name="RiverTree542_415SunEdge2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-1.3659, -4.0266, 0.875)
-rotation_degrees = Vector3(0, 0, 9)
-cast_shadow = 0
-mesh = SubResource("Box_248")
-material_override = SubResource("Mat_6a8276")
-
-[node name="RiverTree542_415Canopy3" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-0.97875, -4.0266, 0.625)
-cast_shadow = 0
-mesh = SubResource("Form_66")
-material_override = SubResource("Mat_537165")
-scale = Vector3(0.60719, 0.43969, 0.23031)
-
-[node name="RiverTree542_415Canopy4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-0.7275, -4.1941, 0.6875)
-cast_shadow = 0
-mesh = SubResource("Form_67")
-material_override = SubResource("Mat_537165")
-scale = Vector3(0.31406, 0.37688, 0.23031)
-
-[node name="RiverTree542_415SunEdge4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-0.75875, -4.0684, 0.875)
-rotation_degrees = Vector3(0, 0, 9)
-cast_shadow = 0
-mesh = SubResource("Box_248")
-material_override = SubResource("Mat_6a8276")
-
-[node name="RiverTree542_415Canopy5" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-1.0834, -4.2778, 0.75)
-cast_shadow = 0
-mesh = SubResource("Form_68")
-material_override = SubResource("Mat_537165")
-scale = Vector3(0.54438, 0.29313, 0.23031)
-
-[node name="RiverTree542_415Planter" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-1.0625, -4.9062, 0.8125)
-cast_shadow = 0
-mesh = SubResource("Box_252")
-material_override = SubResource("Mat_53566a")
-
-[node name="RiverTree1105_414Trunk" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(16.531, -4.6, 0.625)
-rotation_degrees = Vector3(0, 0, -7)
-cast_shadow = 0
-mesh = SubResource("Box_298")
-material_override = SubResource("Mat_624448")
-
-[node name="RiverTree1105_414Canopy0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(16.25, -4.1219, 0.625)
-cast_shadow = 0
-mesh = SubResource("Form_69")
-material_override = SubResource("Mat_537165")
-scale = Vector3(0.59063, 0.47813, 0.30938)
-
-[node name="RiverTree1105_414Canopy1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(16.812, -4.1219, 0.6875)
-cast_shadow = 0
-mesh = SubResource("Form_70")
-material_override = SubResource("Mat_537165")
-scale = Vector3(0.64687, 0.53438, 0.30938)
-
-[node name="RiverTree1105_414Canopy2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(16.166, -3.7844, 0.75)
-cast_shadow = 0
-mesh = SubResource("Form_71")
-material_override = SubResource("Mat_537165")
-scale = Vector3(0.59063, 0.39375, 0.30938)
-
-[node name="RiverTree1105_414SunEdge2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(16.134, -3.6719, 0.875)
-rotation_degrees = Vector3(0, 0, 9)
-cast_shadow = 0
-mesh = SubResource("Box_302")
-material_override = SubResource("Mat_6a8276")
-
-[node name="RiverTree1105_414Canopy3" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(16.644, -3.6719, 0.625)
-cast_shadow = 0
-mesh = SubResource("Form_72")
-material_override = SubResource("Mat_537165")
-scale = Vector3(0.81563, 0.59063, 0.30938)
-
-[node name="RiverTree1105_414Canopy4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(16.981, -3.8969, 0.6875)
-cast_shadow = 0
-mesh = SubResource("Form_73")
-material_override = SubResource("Mat_537165")
-scale = Vector3(0.42188, 0.50625, 0.30938)
-
-[node name="RiverTree1105_414SunEdge4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(16.95, -3.7281, 0.875)
-rotation_degrees = Vector3(0, 0, 9)
-cast_shadow = 0
-mesh = SubResource("Box_302")
-material_override = SubResource("Mat_6a8276")
-
-[node name="RiverTree1105_414Canopy5" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(16.503, -4.0094, 0.75)
-cast_shadow = 0
-mesh = SubResource("Form_74")
-material_override = SubResource("Mat_537165")
-scale = Vector3(0.73125, 0.39375, 0.30938)
-
-[node name="RiverTree1105_414Planter" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(16.531, -4.875, 0.8125)
-cast_shadow = 0
-mesh = SubResource("Box_306")
-material_override = SubResource("Mat_53566a")
-
 [node name="StreetLiftPortal" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-15.125, 1.4062, 1.6562)
+position = Vector3(-15.125, 1.9375, 1.6562)
 cast_shadow = 0
-mesh = SubResource("Box_307")
+mesh = SubResource("Box_239")
 material_override = SubResource("Mat_626477")
 
 [node name="StreetLiftDoor" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-15.125, 1.2188, 2)
+position = Vector3(-15.125, 1.8438, 2)
 cast_shadow = 0
-mesh = SubResource("Box_308")
+mesh = SubResource("Box_240")
 material_override = SubResource("Mat_555f73")
 
 [node name="StreetLiftJoint" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-15.125, 1.2188, 2.1875)
+position = Vector3(-15.125, 1.8438, 2.1875)
 cast_shadow = 0
-mesh = SubResource("Box_309")
+mesh = SubResource("Box_241")
 material_override = SubResource("Mat_373e52")
 
 [node name="StreetLiftNamePanel" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-15.062, 2.0625, 2.1562)
+position = Vector3(-15.125, 3.1562, 2.1562)
 cast_shadow = 0
-mesh = SubResource("Box_310")
+mesh = SubResource("Box_242")
 material_override = SubResource("Mat_57526a")
-
-[node name="RiverRoadSign" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(-5.2812, 0.5625, 2.1562)
-cast_shadow = 0
-mesh = SubResource("Box_311")
-material_override = SubResource("Mat_4e536e")
-
-[node name="ViewfinderPlaque" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
-position = Vector3(7.125, -3.0312, 1.9062)
-cast_shadow = 0
-mesh = SubResource("Box_312")
-material_override = SubResource("Mat_515973")
 
 [node name="QiansimenUpperDeck" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
 position = Vector3(15.891, 3.625, -1.9688)
 rotation_degrees = Vector3(0, 0, 5.0796)
 cast_shadow = 0
-mesh = SubResource("Box_313")
+mesh = SubResource("Box_243")
 material_override = SubResource("Mat_7b555c")
 
 [node name="QiansimenLowerDeck" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
 position = Vector3(15.984, 3.3281, -1.9375)
 rotation_degrees = Vector3(0, 0, 4.9585)
 cast_shadow = 0
-mesh = SubResource("Box_314")
+mesh = SubResource("Box_244")
 material_override = SubResource("Mat_59485f")
 
 [node name="DistantPylonA" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
 position = Vector3(16.703, 4.6719, -1.9062)
 rotation_degrees = Vector3(0, 0, 81.733)
 cast_shadow = 0
-mesh = SubResource("Box_315")
+mesh = SubResource("Box_245")
 material_override = SubResource("Mat_8b616d")
 
 [node name="DistantPylonB" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
 position = Vector3(17.406, 4.75, -1.9062)
 rotation_degrees = Vector3(0, 0, -75.964)
 cast_shadow = 0
-mesh = SubResource("Box_316")
+mesh = SubResource("Box_246")
 material_override = SubResource("Mat_724d62")
 
 [node name="UpperBridgeCable0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
 position = Vector3(16.75, 5.0156, -1.9375)
 rotation_degrees = Vector3(0, 0, -99.574)
 cast_shadow = 0
-mesh = SubResource("Box_317")
+mesh = SubResource("Box_247")
 material_override = SubResource("Mat_8d6975")
 
 [node name="UpperBridgeCable1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
 position = Vector3(16.531, 4.8977, -1.9375)
 rotation_degrees = Vector3(0, 0, -110.09)
 cast_shadow = 0
-mesh = SubResource("Box_318")
+mesh = SubResource("Box_248")
 material_override = SubResource("Mat_8d6975")
 
 [node name="UpperBridgeCable2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
 position = Vector3(16.312, 4.7797, -1.9375)
 rotation_degrees = Vector3(0, 0, -120.93)
 cast_shadow = 0
-mesh = SubResource("Box_319")
+mesh = SubResource("Box_249")
 material_override = SubResource("Mat_8d6975")
 
 [node name="UpperBridgeCable3" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
 position = Vector3(16.094, 4.6617, -1.9375)
 rotation_degrees = Vector3(0, 0, -131.34)
 cast_shadow = 0
-mesh = SubResource("Box_320")
+mesh = SubResource("Box_250")
 material_override = SubResource("Mat_8d6975")
 
 [node name="UpperBridgeCable4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
 position = Vector3(15.875, 4.5438, -1.9375)
 rotation_degrees = Vector3(0, 0, -140.75)
 cast_shadow = 0
-mesh = SubResource("Box_321")
+mesh = SubResource("Box_251")
 material_override = SubResource("Mat_8d6975")
 
 [node name="UpperBridgeCable5" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
 position = Vector3(15.656, 4.4258, -1.9375)
 rotation_degrees = Vector3(0, 0, -148.86)
 cast_shadow = 0
-mesh = SubResource("Box_322")
+mesh = SubResource("Box_252")
 material_override = SubResource("Mat_8d6975")
 
 [node name="UpperBridgeCable6" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
 position = Vector3(15.438, 4.3078, -1.9375)
 rotation_degrees = Vector3(0, 0, -155.68)
 cast_shadow = 0
-mesh = SubResource("Box_323")
+mesh = SubResource("Box_253")
 material_override = SubResource("Mat_8d6975")

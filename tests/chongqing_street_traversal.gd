@@ -153,6 +153,12 @@ func routes(phone: bool) -> void:
 	walk(marker("Exits/to_food_lane"))
 	await snap("shibati_lower_street"+tag)
 	walk(marker("Exits/to_jiaochangkou"))
+	mount_room("jiefangbei","from_food_lane","Exits/to_hongyadong","JIEFANGBEI")
+	walk(marker("EncounterAnchors/clock_story"))
+	await snap("jiefangbei_clock"+tag)
+	walk(marker("EncounterAnchors/supper_guest"))
+	walk(marker("Exits/to_hongyadong"))
+	walk(marker("Exits/to_food_lane"))
 	mount_room("hongyadong_upper","from_jiefangbei","Exits/to_riverfront","HONGYADONG  •  CANGBAI ROAD / 11F")
 	await snap("hongyadong_cangbai"+tag)
 	walk(marker("EncounterAnchors/BalconyView"))
@@ -183,6 +189,7 @@ func _run() -> void:
 	await routes(true)
 	game.queue_free()
 	await process_frame
+	await create_timer(.40).timeout
 	if failed:
 		quit(1)
 		return

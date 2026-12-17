@@ -21,6 +21,10 @@ var chat_primary: Button
 var nav := StreetWalk.new()
 var scopes: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(Note))
 var markers := {}
+var talkers := {}
+var ambience: AudioStreamPlayer
+var bed_key := ""
+var volume: Tween
 var active := ""
 var pending := ""
 var mode := "rail"
@@ -62,13 +66,43 @@ func _ready() -> void:
 	start_rail()
 
 func _exit_tree() -> void:
+	if is_instance_valid(ambience):ambience.stop()
 	if is_instance_valid(main_window):
 		main_window.content_scale_aspect = saved_aspect
 
 func leave() -> void:
 	get_tree().change_scene_to_file(CLOSE if from_picker else "res://scenes/ui/main_menu.tscn")
 
+func _ambience(key:String) -> void:
+	if key==bed_key:return
+	bed_key = key
+	if is_instance_valid(ambience):
+		var old := ambience
+		var retire := create_tween()
+		retire.tween_property(old,"volume_db",-52.0,.3)
+		retire.tween_callback(old.stop)
+		retire.tween_callback(old.queue_free)
+	ambience = AudioStreamPlayer.new()
+	ambience.stream = load("res://assets/audio/ambience/exploration/"+key+".ogg")
+	ambience.volume_db = -52
+	add_child(ambience)
+	ambience.play()
+	_bed_volume(-16.0)
+
+func _bed_volume(db:float) -> void:
+	if volume and volume.is_valid():volume.kill()
+	volume = create_tween()
+	volume.tween_property(ambience,"volume_db",db,.20)
+
 func start_rail() -> void:
+	# Let the transition settle before fading up city sound. A quick return
+	# to the picker must not start a fresh looping stream as the node exits.
+	if is_instance_valid(ambience):
+		_ambience("city")
+		_bed_volume(-16.0)
+	else:
+		create_tween().tween_interval(.35).finished.connect(func():
+			if mode=="rail":_ambience("city"))
 	mode = "rail"
 	walking = false
 	art.room = ""
@@ -104,13 +138,22 @@ func enter(room: String, spawn: String) -> void:
 	art.feet = locations.point("SpawnPoints/"+spawn,Vector2.INF)
 	assert(art.feet!=Vector2.INF,room+" lacks "+spawn)
 	nav.setup(locations)
+	_liveliness(locations.current.get_node("Environment"))
 	assert(nav.clear(art.feet),room+" has obstructed spawn: "+spawn)
+	_ambience(scopes[room].bed)
 	markers.clear()
+	talkers.clear()
+	for key in scopes[room].get("locals",{}):
+		var local: Array = scopes[room].locals[key]
+		var npc: Node2D = locations.current.get_node("NPCs/"+local[0])
+		talkers[key] = npc
+		markers[key] = locations.point("EncounterAnchors/"+key,Vector2.INF)
+		assert(nav.clear(markers[key]),"Blocked meeting: "+key)
 	for marker in locations.current.get_node("Exits").get_children():
 		assert(scopes[room].exits.has(marker.name),"Undocumented exit "+room+"/"+marker.name)
 		markers[String(marker.name)] = marker.position
 		_ping(marker,Color("#ffc373"))
-	for key in ["BalconyView","RevealPoint","confirm_levels"]:
+	for key in ["RevealPoint"]:
 		var point: Marker2D = locations.current.get_node_or_null("EncounterAnchors/"+key)
 		if point!=null:
 			markers[key] = point.position
@@ -129,6 +172,27 @@ func _ping(marker: Marker2D, color: Color) -> void:
 	chevron.name = "PreviewChevron"
 	chevron.z_index = 4
 	marker.add_child(chevron)
+
+# Authored sprites only. No procedural scenery or moving collision bounds.
+func _liveliness(environment: Node) -> void:
+	for object in environment.get_children():
+		if not object is Sprite2D:continue
+		var prop := object as Sprite2D
+		var title := String(prop.name)
+		if title.begins_with("Steam"):
+			var mist := prop.create_tween().set_loops()
+			var start := prop.position.y
+			var cycle := 1.23 if title.ends_with("A") else 1.65
+			prop.modulate.a = 0
+			mist.tween_property(prop,"modulate:a",.85,cycle*.30)
+			mist.parallel().tween_property(prop,"position:y",start-11,cycle)
+			mist.parallel().tween_property(prop,"modulate:a",.0,cycle*.70).set_delay(cycle*.30)
+			mist.tween_property(prop,"position:y",start,.0)
+		elif title.begins_with("JiabinLights") or title.begins_with("CangbaiLights"):
+			var reflection := prop.create_tween().set_loops().set_trans(Tween.TRANS_SINE)
+			var pulse := .55+fposmod(prop.position.x*.129,.65)
+			reflection.tween_property(prop,"modulate:a",.40,pulse)
+			reflection.tween_property(prop,"modulate:a",1.,pulse)
 
 func _process(dt: float) -> void:
 	if mode=="reveal":
@@ -164,12 +228,16 @@ func frame() -> void:
 					mark.visible = art.feet.distance_to(target.position)>22.0
 	var p:Vector2 = art.feet
 	var dim:Vector2 = locations.authored_world_size()
-	$Street.position = -(p-Vector2(320,218)).clamp(Vector2.ZERO,(dim-Vector2(640,360)).max(Vector2.ZERO)).round()
+	# Let a traveller taking the central path see the whole clock above them.
+	var aim_y := 218.0
+	if art.room=="cq_jiefangbei":
+		aim_y = lerpf(235,333,smoothstep(0.0,135.0,minf(p.x-180,854-p.x)))
+	$Street.position = -(p-Vector2(320,aim_y)).clamp(Vector2.ZERO,(dim-Vector2(640,360)).max(Vector2.ZERO)).round()
 	traveller.position = p.round()
 	player.frame_coords = Vector2i(facing,int(frame_distance/12.0)%4)
 
 func radius(key: String) -> float:
-	return USE_RADIUS if markers.has(key) else 49.0
+	return USE_RADIUS if markers.has(key) and not talkers.has(key) else 49.0
 
 func anchor(key: String) -> Vector2:
 	if markers.has(key):return markers[key]
@@ -182,15 +250,15 @@ func verbs() -> Dictionary:
 	var out := {}
 	for key in scopes[art.room].exits:
 		out[key] = scopes[art.room].exits[key][1 if key=="to_liziba" else 2]
+	for key in talkers:out[key] = scopes[art.room].locals[key][1]
 	match art.room:
-		"cq_shibati_lower": out.confirm_levels = "Review uphill and downhill"
 		"cq_food_lane":
 			out.walk_food_lane = "Talk to Xiao He"
 			out.food_vendor = "Talk to the vendor"
 		"cq_hotpot_shop":
 			out.cook_listen_order = "Talk to Auntie Zhou"
 			out.serve_two_tables = "Listen to the order"
-		"cq_hongyadong_upper": out.BalconyView = "Look from the balcony"
+			if food.completed(self,"serve_two_tables"):out.hotpot_seat = "Sit down for hotpot"
 		"cq_hongyadong_river": out.RevealPoint = "Look back from the river"
 	return out
 
@@ -199,7 +267,11 @@ func refresh() -> void:
 	var closest:float = art.feet.distance_to(anchor(active)) if not active.is_empty() else INF
 	for key in markers:
 		var d:float = art.feet.distance_to(markers[key])
-		if d<USE_RADIUS and d<closest:
+		if talkers.has(key):
+			var npc: Node2D = talkers[key]
+			d = minf(d,art.feet.distance_to(npc.position))
+			npc.get_node("InteractionBubble").set_prompt(d<88.0)
+		if d<radius(key) and d<closest:
 			active = key
 			closest = d
 	action.visible = not active.is_empty()
@@ -212,6 +284,12 @@ func tap(at: Vector2) -> void:
 	for key in verbs():
 		var foot := anchor(key)
 		var top := 24.0 if markers.has(key) else 64.0
+		if talkers.has(key):
+			var body:Vector2 = talkers[key].position
+			# Tap the speaker or bubble as well as the free spot beside them.
+			if absf(position_on_map.x-body.x)<18 and position_on_map.y>=body.y-72 and position_on_map.y<=body.y+5:
+				pending = key
+				break
 		var d := position_on_map.distance_to(Vector2(foot.x,clampf(position_on_map.y,foot.y-top,foot.y)))
 		if d<best:
 			pending = key
@@ -246,12 +324,34 @@ func use(key: String) -> void:
 		var exit: Array = scopes[art.room].exits[key]
 		if exit[0]=="rail":
 			travel("LINE 2   /   BACK TO LIZIBA",start_rail)
+		elif key=="to_upper":
+			_lift(false,enter.bind(exit[0],exit[1]))
+		elif key=="to_riverfront":
+			_note(verbs()[key],exit[3],_lift.bind(true,enter.bind(exit[0],exit[1])))
 		elif exit.size()>3:
 			_note(verbs()[key],exit[3],travel.bind("YUZHONG   /   ON FOOT",enter.bind(exit[0],exit[1])))
 		else:
 			enter(exit[0],exit[1])
-	elif key=="BalconyView":
-		_note("THE UPPER STREET","Even from this height, the street is level with the entrance. Follow the stairs down to the other street at the river.",_hud)
+	elif key=="take_list":
+		if food.completed(self,"cook_listen_order"):
+			_note("COURIER","You made it to Auntie Zhou’s! Did she make you stay for a bowl too?",_hud)
+		elif food.completed(self,key):
+			_note("COURIER","The supper order is in your pocket. Cross at the stripes, then take the stone steps down to Shibati.",_hud)
+		else:
+			_clear()
+			_frame("COURIER","I’m waiting on a delivery here. Could you take this supper order down to Auntie Zhou? Red awning, just past the Shibati steps.")
+			chat_primary = _button("Take the order",Rect2(342,290,155,32),_accept_order,true)
+			_button("Not this time",Rect2(144,290,153,32),_hud)
+	elif key=="supper_guest":
+		if food.completed(self,"share_hotpot"):
+			_note("XIAO HE’S NEIGHBOUR","So Auntie Zhou saved you a seat! Last time she said ‘one more bite’, I missed the last train. Try the balcony before the lights come on.",_hud)
+		elif food.completed(self,"cook_listen_order"):
+			_note("XIAO HE’S NEIGHBOUR","Have you eaten yet? Once the two tables have their orders, there’s a seat for you too.",_hud)
+		else:
+			_note("XIAO HE’S NEIGHBOUR","Hungry? Head down to Shibati. My neighbour runs a little hotpot place under a red awning.",_hud)
+	elif talkers.has(key) and key!="confirm_levels":
+		var line: Array = scopes[art.room].locals[key]
+		_note(line[2],line[3],_hud)
 	elif key=="RevealPoint":
 		_clear()
 		mode = "reveal"
@@ -263,6 +363,27 @@ func use(key: String) -> void:
 		$Overlay/Leave.hide()
 	else:
 		food.interact(self,key,_hud)
+
+func _accept_order() -> void:
+	book.file.set_value(food.SAVE,"take_list",true)
+	_note("COURIER","One table wants two portions, the other wants one. I’ve written it down. Tell her I’ll bring the vegetables after the rush.",_hud)
+
+func _lift(descending:bool,done:Callable) -> void:
+	_clear()
+	mode = "travel"
+	var fade := $Overlay/Fade
+	fade.show()
+	fade.modulate.a = 0
+	var tween := create_tween()
+	tween.tween_property(fade,"modulate:a",1.0,.13)
+	tween.tween_method(func(level:int):
+		var line := "↓   Jiabin Road" if descending else "↑   Cangbai Road"
+		$Overlay/Fade/Caption.text = "洪崖洞   ·   %02dF\n%s" % [level,line],
+		11 if descending else 1,1 if descending else 11,.78)
+	tween.tween_interval(.12)
+	tween.tween_callback(done)
+	tween.tween_property(fade,"modulate:a",0.0,.19)
+	tween.tween_callback(fade.hide)
 
 func travel(caption: String, done: Callable) -> void:
 	_clear()
@@ -288,20 +409,36 @@ func finish_reveal() -> void:
 	if food.completed(self,"serve_two_tables"):
 		ending = "Auntie Zhou sends a photo: two empty plates, and Xiao He’s thumbs-up. Down at the river, the windows are all lit."
 	elif food.completed(self,"cook_listen_order"):
-		ending = "Auntie Zhou has the list, and dinner’s on. Her shop is still open if you want to help with the orders."
+		ending = "Dinner’s on at Auntie Zhou’s. Her shop is still open if you want to help with the orders."
+	if food.completed(self,"share_hotpot"):
+		ending = "A photo lights up your phone. It’s your empty bowl, with a note from Auntie Zhou: ‘Next time, stay for two.’"
 	_note("HONGYADONG · AFTER DARK",ending,_hud)
 
 func _hud() -> void:
 	_drop_cards()
 	mode = "street"
+	_bed_volume(-16)
 	walking = true
 	$HUD/Header/Name.text = scopes[art.room].title
 	var goal: String = scopes[art.room].goal
 	if art.room=="cq_hotpot_shop":
-		if food.completed(self,"serve_two_tables"):goal = "Supper is served. Head outside and look for the Jiefangbei sign."
+		if food.completed(self,"serve_two_tables") and not markers.has("hotpot_seat"):
+			var seat: Marker2D = locations.current.get_node("EncounterAnchors/hotpot_seat")
+			markers.hotpot_seat = seat.position
+			_ping(seat,Color("#8ce7df"))
+		if food.completed(self,"share_hotpot"):goal = "Follow the Jiefangbei sign outside to the clock tower."
+		elif food.completed(self,"serve_two_tables"):goal = "Sit down for hotpot between the tables, or head outside."
 		elif food.completed(self,"cook_listen_order"):goal = "Listen to the order at each of the two tables."
 	elif art.room=="cq_food_lane" and food.completed(self,"cook_listen_order"):
-		goal = "Follow the Jiefangbei sign towards Hongyadong."
+		goal = "The sign on the right leads to Jiefangbei’s clock tower."
+	elif food.completed(self,"take_list") and not food.completed(self,"cook_listen_order") and art.room in ["cq_food_lane","cq_jiaochangkou_upper","cq_shibati_lower"]:
+		goal = {
+			"cq_jiaochangkou_upper":"Cross at the stripes. Take the order down the stairs on the right.",
+			"cq_shibati_lower":"Take the next steps to the food lane." if food.completed(self,"confirm_levels") else "Follow the steps down. Xiao He knows the way.",
+			"cq_food_lane":"Bring the supper order to Auntie Zhou under the red awning."
+		}[art.room]
+	elif art.room=="cq_jiaochangkou_upper" and food.completed(self,"cook_listen_order"):
+		goal = "Take Line 2 back to Liziba or return to the steps."
 	elif art.room=="cq_hongyadong_river" and saw_view:
 		goal = "Take in the view or return to the upper street."
 	$HUD/Header/Goal.text = goal
@@ -320,6 +457,7 @@ func _clear() -> void:
 	_drop_cards()
 	walking = false
 	mode = "dialogue"
+	_bed_volume(-29.0)
 	pending = ""
 	nav.path.clear()
 	action.hide()

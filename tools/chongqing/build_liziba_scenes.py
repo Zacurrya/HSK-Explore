@@ -3,6 +3,7 @@ import base64
 from pathlib import Path
 import random
 import struct
+import yuzhong_frontage as frontage
 from PIL import Image, ImageDraw
 
 HOME=Path(__file__).resolve().parents[2]
@@ -302,9 +303,9 @@ def make_tiles():
                 for j in range(4): d.rectangle((a+4+i*5,b+6+j*6,a+6+i*5,b+8+j*6),"#dacba0")
     image.save(ART/"liziba_tiles.png",optimize=True)
     entries="\n".join(f"{x}:{y}/0 = 0" for y in range(4) for x in range(8))
-    (TILES/"chongqing_liziba.tres").write_text(f'''[gd_resource type="TileSet" format=3]
+    (TILES/"chongqing_liziba.tres").write_text(f'''[gd_resource type="TileSet" format=3 uid="uid://d1x83j6trmt8o"]
 
-[ext_resource type="Texture2D" path="res://assets/art/backgrounds/chongqing/liziba_tiles.png" id="Tile"]
+[ext_resource type="Texture2D" uid="uid://crys4fhsrkmwk" path="res://assets/art/backgrounds/chongqing/liziba_tiles.png" id="Tile"]
 
 [sub_resource type="TileSetAtlasSource" id="Layout"]
 texture = ExtResource("Tile")
@@ -379,6 +380,7 @@ def room(id,arch,theme,text,hints,exits,roles,spawn=(79,240),min_y=224):
 [ext_resource type="TileSet" path="res://assets/tilesets/chongqing_liziba.tres" id="Floor"]
 [ext_resource type="FontFile" path="{FONT}" id="Font"]
 [ext_resource type="Texture2D" path="{CAST}" id="Crowd"]
+{frontage.TEX}
 
 [node name="{id}" type="Node2D"]
 texture_filter = 1
@@ -407,6 +409,7 @@ color = Color(0.23,0.27,0.27,1)
 
     bars=[(i,0,0,3) for i in range(2,19)]
     t+=floor("TactileRoute" if theme!=0 else "ViewpointInlay",bars,226 if theme==2 else 253)
+    t+=frontage.decorate(id)
     for key in ("Signage","SpawnPoints","Exits","Traversal","NPCs"):
         t+=f'[node name="{key}" type="Node2D" parent="."]\n\n'
     t+=marker("SpawnPoints","StreetEntry",*spawn)
@@ -429,12 +432,12 @@ color = Color(0.23,0.27,0.27,1)
     (SC/(id+".tscn")).write_text(t.rstrip()+"\n")
 
 hints_signs={
- "cq_liziba_viewpoint":[("StreetRailID",16,41,198,"2  ·  李子坝 LIZIBA STATION"),("Jialing",17,144,134,"嘉陵江 · JIALING RIVER"),("TrainFilm",57,176,124,"看火车  •  WATCH TRAIN"),("StairWay",434,139,96,"楼梯 · STAIRS"),("LiftWay",526,139,101,"电梯 · LIFT  ↑")],
- "cq_liziba_stairs":[("StairLevel",15,34,220,"李子坝 · STREET TO CONCOURSE"),("ToConcourse",410,56,194,"↑  站厅 CONCOURSE")],
- "cq_liziba_lift":[("LiftLevel",15,34,217,"李子坝 · LIFT TO CONCOURSE"),("LiftDirection",398,54,207,"↑  站厅 CONCOURSE")],
- "cq_liziba_concourse":[("ConcourseLevel",15,35,223,"2  ·  李子坝 LIZIBA CONCOURSE"),("Towards",423,54,185,"较场口  JIAOCHANGKOU  →")],
- "cq_liziba_platform":[("Platform",15,36,219,"2  ·  李子坝 LIZIBA PLATFORM"),("JiaochangkouDirection",326,36,298,"较场口方向 · TOWARD JIAOCHANGKOU"),("Board",500,83,121,"上车 · BOARD")],
- "cq_liziba_arrival":[("ArrivalName",15,34,222,"2  ·  较场口 JIAOCHANGKOU"),("UpperExit",443,55,167,"出站 · UPPER STREET  ↑")],
+ "cq_liziba_viewpoint":[("StreetRailID",16,17,150,"2  ·  李子坝 LIZIBA"),("TrainFilm",75,139,102,"看火车  •  Watch train"),("StairWay",439,122,85,"楼梯 · Stairs"),("LiftWay",538,122,76,"电梯 · Lift")],
+ "cq_liziba_stairs":[("ToConcourse",445,80,132,"↑  站厅 Concourse")],
+ "cq_liziba_lift":[("LiftDirection",443,79,148,"↑  站厅 Concourse")],
+ "cq_liziba_concourse":[("ConcourseLevel",15,35,223,"2  ·  李子坝 LIZIBA CONCOURSE"),("Towards",423,75,185,"较场口  JIAOCHANGKOU  →")],
+ "cq_liziba_platform":[("Platform",15,36,219,"2  ·  李子坝 LIZIBA PLATFORM"),("JiaochangkouDirection",288,54,283,"较场口方向 · Toward Jiaochangkou"),("Board",497,85,103,"上车 · Board")],
+ "cq_liziba_arrival":[("ArrivalName",15,34,222,"2  ·  较场口 JIAOCHANGKOU"),("UpperExit",476,78,127,"出站 · Street ↑")],
 }
 
 def build():
@@ -463,7 +466,7 @@ def build():
          [("Concourse",(54,241),P+"concourse"),("Train",(541,238),"ride")],
          [("WaitingPassenger",384,254,2,2)],spawn=(98,245),min_y=234)
     room(P+"arrival","liziba_jiaochangkou_exit",1,"JIAOCHANGKOU  •  UPPER EXIT",
-         "Follow the upper-street exit towards Shibati.",
+         "Take the street exit. Meet the courier by the steps outside.",
          [("UpperStreet",(537,239),"cq_jiaochangkou_upper")],
          [("JiaochangkouVisitor",292,228,1,3)],spawn=(82,245))
 

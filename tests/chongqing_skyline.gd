@@ -1,6 +1,6 @@
 extends SceneTree
 ## Inspect exactly the authored game scene and emulate the preview's parent move.
-const ROOMS := ["cq_jiaochangkou_upper","cq_shibati_lower","cq_hongyadong_upper","cq_hongyadong_river"]
+const ROOMS := ["cq_jiaochangkou_upper","cq_shibati_lower","cq_jiefangbei","cq_hongyadong_upper","cq_hongyadong_river"]
 
 func _initialize() -> void:
 	call_deferred("_run")
@@ -46,5 +46,5 @@ func _run() -> void:
 		assert(far.global_position==far_home and near_layer.global_position==near_home)
 		stage.queue_free()
 		await process_frame
-	print("Chongqing: editable independent sprites in 4 rooms, three pixel-snapped depth bands, foreground transform unchanged")
+	print("Chongqing: editable independent sprites in 5 rooms, three pixel-snapped depth bands, foreground transform unchanged")
 	quit()

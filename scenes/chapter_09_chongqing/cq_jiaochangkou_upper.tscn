@@ -5,6 +5,9 @@
 [ext_resource type="Texture2D" path="res://assets/art/backgrounds/chongqing/upper_town.png" id="Sky"]
 [ext_resource type="PackedScene" path="res://scenes/chapter_09_chongqing/parts/jiaochangkou_upper_skyline.tscn" id="Skyline"]
 [ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="CqFont"]
+[ext_resource type="Texture2D" path="res://assets/art/props/chongqing_streets/yuzhong.png" id="Frontage"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Crowd"]
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="Prompt"]
 
 [sub_resource type="StyleBoxFlat" id="Plaque"]
 content_margin_left = 3.0
@@ -46,6 +49,18 @@ size = Vector2(25, 28)
 
 [sub_resource type="RectangleShape2D" id="Ledge10"]
 size = Vector2(1152, 39)
+
+[sub_resource type="RectangleShape2D" id="Ledge11"]
+size = Vector2(20, 10)
+
+[sub_resource type="RectangleShape2D" id="Ledge12"]
+size = Vector2(20, 10)
+
+[sub_resource type="RectangleShape2D" id="Ledge13"]
+size = Vector2(20, 10)
+
+[sub_resource type="RectangleShape2D" id="Ledge14"]
+size = Vector2(20, 10)
 
 [node name="CqJiaochangkouUpper" type="Node2D"]
 texture_filter = 1
@@ -96,11 +111,144 @@ tile_map_data = PackedByteArray("AAAAAAAAAAAAAAIAAAABAAAAAAAFAAIAAAACAAAAAAACAAI
 
 [node name="EditableStreetDepth" parent="Environment" instance=ExtResource("StreetSet")]
 
+[node name="Fig0" type="Sprite2D" parent="Environment"]
+position = Vector2(32, 172)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(0, 0, 96, 96)
+
+[node name="Fig1" type="Sprite2D" parent="Environment"]
+position = Vector2(221, 170)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(96, 0, 96, 96)
+
+[node name="Fig2" type="Sprite2D" parent="Environment"]
+position = Vector2(527, 168)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(0, 0, 96, 96)
+
+[node name="Fig3" type="Sprite2D" parent="Environment"]
+position = Vector2(754, 170)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(96, 0, 96, 96)
+
+[node name="Fig4" type="Sprite2D" parent="Environment"]
+position = Vector2(1145, 172)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(0, 0, 96, 96)
+
+[node name="ParasolCart5" type="Sprite2D" parent="Environment"]
+position = Vector2(424, 173)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(384, 96, 96, 96)
+
+[node name="NoodleCart6" type="Sprite2D" parent="Environment"]
+position = Vector2(949, 172)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(288, 96, 96, 96)
+
+[node name="FlowerBox7" type="Sprite2D" parent="Environment"]
+position = Vector2(655, 174)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(384, 0, 96, 96)
+
+[node name="YellowCab8" type="Sprite2D" parent="Environment"]
+position = Vector2(402, 271)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(0, 192, 96, 96)
+
+[node name="TaxiStand9" type="Sprite2D" parent="Environment"]
+position = Vector2(1024, 271)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(0, 192, 96, 96)
+
+[node name="Commuter10" type="Sprite2D" parent="Environment"]
+position = Vector2(690, 241)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(96, 192, 96, 96)
+flip_h = true
+
+[node name="StreetLamp11" type="Sprite2D" parent="Environment"]
+position = Vector2(306, 173)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(0, 96, 96, 96)
+
+[node name="StreetLamp12" type="Sprite2D" parent="Environment"]
+position = Vector2(866, 172)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(0, 96, 96, 96)
+
+[node name="StreetLamp13" type="Sprite2D" parent="Environment"]
+position = Vector2(1097, 171)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(0, 96, 96, 96)
+
+[node name="Trough14" type="Sprite2D" parent="Environment"]
+position = Vector2(113, 280)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(384, 0, 96, 96)
+
+[node name="Trough15" type="Sprite2D" parent="Environment"]
+position = Vector2(912, 281)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(384, 0, 96, 96)
+
+[node name="Trough16" type="Sprite2D" parent="Environment"]
+position = Vector2(341, 281)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(384, 0, 96, 96)
+
+[node name="Trough17" type="Sprite2D" parent="Environment"]
+position = Vector2(444, 281)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(384, 0, 96, 96)
+
+[node name="PaperLamp18" type="Sprite2D" parent="Environment"]
+position = Vector2(389, 122)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(96, 288, 96, 96)
+
+[node name="PaperLamp19" type="Sprite2D" parent="Environment"]
+position = Vector2(461, 122)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(96, 288, 96, 96)
+
+[node name="StepsFrame20" type="Sprite2D" parent="Environment"]
+position = Vector2(914, 303)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(0, 0, 96, 96)
+
+[node name="StepsFrame21" type="Sprite2D" parent="Environment"]
+position = Vector2(1133, 302)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(96, 0, 96, 96)
+
 [node name="Wayfinding0" type="Label" parent="Environment"]
-offset_left = 36.5
-offset_top = 192.0
-offset_right = 203.5
-offset_bottom = 211.0
+offset_left = 70.5
+offset_top = 139.0
+offset_right = 155.5
+offset_bottom = 158.0
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.95, 0.9, 0.76, 1)
 theme_override_colors/font_outline_color = Color(0.13, 0.18, 0.21, 1)
@@ -108,30 +256,15 @@ theme_override_constants/outline_size = 2
 theme_override_fonts/font = ExtResource("CqFont")
 theme_override_font_sizes/font_size = 13
 theme_override_styles/normal = SubResource("Plaque")
-text = "较场口  JIAOCHANGKOU"
+text = "2  较场口"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Wayfinding1" type="Label" parent="Environment"]
-offset_left = 563.5
-offset_top = 224.0
-offset_right = 728.5
-offset_bottom = 243.0
-mouse_filter = 2
-theme_override_colors/font_color = Color(0.95, 0.9, 0.76, 1)
-theme_override_colors/font_outline_color = Color(0.13, 0.18, 0.21, 1)
-theme_override_constants/outline_size = 2
-theme_override_fonts/font = ExtResource("CqFont")
-theme_override_font_sizes/font_size = 11
-text = "中兴路   Zhongxing Road"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Wayfinding2" type="Label" parent="Environment"]
-offset_left = 975.0
-offset_top = 349.0
-offset_right = 1085.0
-offset_bottom = 368.0
+offset_left = 987.0
+offset_top = 324.0
+offset_right = 1065.0
+offset_bottom = 343.0
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.95, 0.9, 0.76, 1)
 theme_override_colors/font_outline_color = Color(0.13, 0.18, 0.21, 1)
@@ -143,22 +276,71 @@ text = "十八梯 ↓"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Wayfinding3" type="Label" parent="Environment"]
-offset_left = 967.0
-offset_top = 370.0
-offset_right = 1093.0
-offset_bottom = 389.0
-mouse_filter = 2
-theme_override_colors/font_color = Color(0.95, 0.9, 0.76, 1)
-theme_override_colors/font_outline_color = Color(0.13, 0.18, 0.21, 1)
-theme_override_constants/outline_size = 2
-theme_override_fonts/font = ExtResource("CqFont")
-theme_override_font_sizes/font_size = 11
-text = "Shibati steps"
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="NPCs" type="Node2D" parent="."]
+
+[node name="Courier" type="Node2D" parent="NPCs"]
+position = Vector2(167, 229)
+
+[node name="Shadow" type="Polygon2D" parent="NPCs/Courier"]
+polygon = PackedVector2Array(-11,-2,-7,-4,6,-4,11,-1,9,2,-8,2)
+color = Color(0.13,0.16,0.20,0.32)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Courier"]
+position = Vector2(0,-27)
+scale = Vector2(0.5625,0.5625)
+texture = ExtResource("Crowd")
+region_enabled = true
+region_rect = Rect2(0, 768, 64, 96)
+
+[node name="InteractionBubble" parent="NPCs/Courier" instance=ExtResource("Prompt")]
+position = Vector2(0, -61)
+kind = "orange"
+dialogue_id = "chongqing.street.take_list"
+interaction_offset = Vector2(0,61)
+room_keys = PackedStringArray("cq_jiaochangkou_upper")
+metadata/manual_prompt = true
+
+[node name="BookBrowser" type="Node2D" parent="NPCs"]
+position = Vector2(612, 229)
+
+[node name="Shadow" type="Polygon2D" parent="NPCs/BookBrowser"]
+polygon = PackedVector2Array(-11,-2,-7,-4,6,-4,11,-1,9,2,-8,2)
+color = Color(0.13,0.16,0.20,0.32)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/BookBrowser"]
+position = Vector2(0,-27)
+scale = Vector2(0.5625,0.5625)
+texture = ExtResource("Crowd")
+region_enabled = true
+region_rect = Rect2(128, 1536, 64, 96)
+
+[node name="FruitSeller" type="Node2D" parent="NPCs"]
+position = Vector2(991, 230)
+
+[node name="Shadow" type="Polygon2D" parent="NPCs/FruitSeller"]
+polygon = PackedVector2Array(-11,-2,-7,-4,6,-4,11,-1,9,2,-8,2)
+color = Color(0.13,0.16,0.20,0.32)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/FruitSeller"]
+position = Vector2(0,-27)
+scale = Vector2(0.5625,0.5625)
+texture = ExtResource("Crowd")
+region_enabled = true
+region_rect = Rect2(64, 1440, 64, 96)
+
+[node name="TaxiQueue" type="Node2D" parent="NPCs"]
+position = Vector2(480, 346)
+
+[node name="Shadow" type="Polygon2D" parent="NPCs/TaxiQueue"]
+polygon = PackedVector2Array(-11,-2,-7,-4,6,-4,11,-1,9,2,-8,2)
+color = Color(0.13,0.16,0.20,0.32)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/TaxiQueue"]
+position = Vector2(0,-27)
+scale = Vector2(0.5625,0.5625)
+texture = ExtResource("Crowd")
+region_enabled = true
+region_rect = Rect2(128, 2208, 64, 96)
 
 [node name="SpawnPoints" type="Node2D" parent="."]
 
@@ -180,6 +362,9 @@ position = Vector2(1026, 419)
 
 [node name="safe_crossing" type="Marker2D" parent="EncounterAnchors"]
 position = Vector2(831, 288)
+
+[node name="take_list" type="Marker2D" parent="EncounterAnchors"]
+position = Vector2(138, 242)
 
 [node name="Collisions" type="Node2D" parent="."]
 
@@ -248,3 +433,27 @@ position = Vector2(576.0, 460.5)
 
 [node name="Shape" type="CollisionShape2D" parent="Collisions/Boundary10"]
 shape = SubResource("Ledge10")
+
+[node name="Boundary11" type="StaticBody2D" parent="Collisions"]
+position = Vector2(167.0, 229.0)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Boundary11"]
+shape = SubResource("Ledge11")
+
+[node name="Boundary12" type="StaticBody2D" parent="Collisions"]
+position = Vector2(612.0, 229.0)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Boundary12"]
+shape = SubResource("Ledge12")
+
+[node name="Boundary13" type="StaticBody2D" parent="Collisions"]
+position = Vector2(991.0, 230.0)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Boundary13"]
+shape = SubResource("Ledge13")
+
+[node name="Boundary14" type="StaticBody2D" parent="Collisions"]
+position = Vector2(480.0, 346.0)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Boundary14"]
+shape = SubResource("Ledge14")

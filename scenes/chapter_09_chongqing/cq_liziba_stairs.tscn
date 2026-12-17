@@ -4,6 +4,7 @@
 [ext_resource type="TileSet" path="res://assets/tilesets/chongqing_liziba.tres" id="Floor"]
 [ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="Font"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Crowd"]
+[ext_resource type="Texture2D" path="res://assets/art/props/chongqing_streets/yuzhong.png" id="Frontage"]
 
 [node name="cq_liziba_stairs" type="Node2D"]
 texture_filter = 1
@@ -36,6 +37,18 @@ tile_map_data = PackedByteArray("AAACAAAAAAAAAAMAAAADAAAAAAAAAAMAAAAEAAAAAAAAAAM
 tile_set = ExtResource("Floor")
 collision_enabled = false
 
+[node name="StationBench0" type="Sprite2D" parent="Environment"]
+position = Vector2(231, 173)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(384, 192, 96, 96)
+
+[node name="StationFlowers1" type="Sprite2D" parent="Environment"]
+position = Vector2(396, 172)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(384, 0, 96, 96)
+
 [node name="Signage" type="Node2D" parent="."]
 
 [node name="SpawnPoints" type="Node2D" parent="."]
@@ -60,45 +73,24 @@ metadata/destination = "cq_liziba_viewpoint"
 position = Vector2(522, 241)
 metadata/destination = "cq_liziba_concourse"
 
-[node name="StairLevelPlate" type="ColorRect" parent="Signage"]
-offset_left = 15.0
-offset_top = 34.0
-offset_right = 235.0
-offset_bottom = 63.0
-mouse_filter = 2
-color = Color(0.19,0.28,0.30, 1)
-
-[node name="StairLevel" type="Label" parent="Signage"]
-offset_left = 15.0
-offset_top = 34.0
-offset_right = 235.0
-offset_bottom = 63.0
-mouse_filter = 2
-theme_override_fonts/font = ExtResource("Font")
-theme_override_font_sizes/font_size = 11
-theme_override_colors/font_color = Color(0.94,0.92,0.85,1)
-text = "李子坝 · STREET TO CONCOURSE"
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="ToConcoursePlate" type="ColorRect" parent="Signage"]
-offset_left = 410.0
-offset_top = 56.0
-offset_right = 604.0
-offset_bottom = 85.0
+offset_left = 445.0
+offset_top = 80.0
+offset_right = 577.0
+offset_bottom = 109.0
 mouse_filter = 2
 color = Color(0.19,0.28,0.30, 1)
 
 [node name="ToConcourse" type="Label" parent="Signage"]
-offset_left = 410.0
-offset_top = 56.0
-offset_right = 604.0
-offset_bottom = 85.0
+offset_left = 445.0
+offset_top = 80.0
+offset_right = 577.0
+offset_bottom = 109.0
 mouse_filter = 2
 theme_override_fonts/font = ExtResource("Font")
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 11
 theme_override_colors/font_color = Color(0.94,0.92,0.85,1)
-text = "↑  站厅 CONCOURSE"
+text = "↑  站厅 Concourse"
 horizontal_alignment = 1
 vertical_alignment = 1
 

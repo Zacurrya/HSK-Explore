@@ -1,25 +1,71 @@
 {
-  "cq_jiaochangkou_upper": {"title":"Jiaochangkou · Upper street","goal":"Take the handwritten list down to Shibati.","exits":{
-    "to_liziba":["rail","Back to Liziba","Return along Line 2 to the riverside viewpoint."],
-    "to_shibati":["cq_shibati_lower","from_jiaochangkou","Descend to Shibati"]
-  }},
-  "cq_shibati_lower": {"title":"Shibati · Stone lanes","goal":"Follow the stairs, then find the food lane.","exits":{
-    "to_jiaochangkou":["cq_jiaochangkou_upper","from_shibati","Climb to Jiaochangkou"],
-    "to_food_lane":["cq_food_lane","from_shibati","Follow the food lane"]
-  }},
-  "cq_food_lane": {"title":"Yuzhong · Food lane","goal":"Bring Auntie Zhou the list. Look for the red awning.","exits":{
-    "to_shibati":["cq_shibati_lower","from_food_lane","Go back to Shibati"],
-    "to_hotpot_shop":["cq_hotpot_shop","from_food_lane","Enter the hotpot shop"],
-    "to_hongyadong":["cq_hongyadong_upper","from_jiefangbei","Head to Hongyadong","Walk through Jiefangbei before heading on to Hongyadong’s upper street."]
-  }},
-  "cq_hotpot_shop": {"title":"Yuzhong · Family hotpot shop","goal":"Talk to Auntie Zhou at the counter.","exits":{
-    "to_food_lane":["cq_food_lane","from_hotpot_shop","Back to the food lane"]
-  }},
-  "cq_hongyadong_upper": {"title":"Hongyadong · Upper street","goal":"Visit the balcony or descend to the river.","exits":{
-    "to_jiefangbei":["cq_food_lane","from_hongyadong","Back through Jiefangbei","Return through Jiefangbei to the lane by Shibati."],
-    "to_riverfront":["cq_hongyadong_river","from_upper","Descend to the river road","Take the marked descent to the lower street."]
-  }},
-  "cq_hongyadong_river": {"title":"Hongyadong · Riverfront","goal":"Cross at the zebra crossing to find the river lookout.","exits":{
-    "to_upper":["cq_hongyadong_upper","from_riverfront","Climb to the upper street"]
-  }}
+  "cq_jiaochangkou_upper": {
+    "title":"Jiaochangkou · Upper street",
+    "goal":"Meet the courier by the station or cross towards Shibati.",
+    "bed":"city",
+    "locals":{"take_list":["Courier","Talk to the courier"]},
+    "exits":{
+      "to_liziba":["rail","Back to Liziba","Return along Line 2 to the riverside viewpoint."],
+      "to_shibati":["cq_shibati_lower","from_jiaochangkou","Descend to Shibati"]
+    }
+  },
+  "cq_shibati_lower": {
+    "title":"Shibati · Stone lanes",
+    "goal":"Meet Xiao He on the landing or keep going down to the food lane.",
+    "bed":"market",
+    "locals":{
+      "confirm_levels":["Guide","Talk to Xiao He"],
+      "side_alley":["Sister","Ask about the alley","TEA SELLER","Up here, I can hear the orders before I can smell them. Follow the steps down. Auntie Zhou’s shop is the one with the red awning."]
+    },
+    "exits":{
+      "to_jiaochangkou":["cq_jiaochangkou_upper","from_shibati","Climb to Jiaochangkou"],
+      "to_food_lane":["cq_food_lane","from_shibati","Follow the food lane"]
+    }
+  },
+  "cq_food_lane": {
+    "title":"Yuzhong · Food lane",
+    "goal":"Find the family hotpot shop under the red awning.",
+    "bed":"market",
+    "exits":{
+      "to_shibati":["cq_shibati_lower","from_food_lane","Go back to Shibati"],
+      "to_hotpot_shop":["cq_hotpot_shop","from_food_lane","Enter the hotpot shop"],
+      "to_jiefangbei":["cq_jiefangbei","from_food_lane","Walk to Jiefangbei","Up past the last food stall, a clock tower rises above the stalls. You follow the crowd to the pedestrian square."]
+    }
+  },
+  "cq_hotpot_shop": {
+    "title":"Yuzhong · Family hotpot shop",
+    "goal":"Talk to Auntie Zhou at the counter.",
+    "bed":"market",
+    "exits":{"to_food_lane":["cq_food_lane","from_hotpot_shop","Back to the food lane"]}
+  },
+  "cq_jiefangbei": {
+    "title":"Jiefangbei · Pedestrian square",
+    "goal":"Meet the locals by the clock, then leave at the upper right.",
+    "bed":"city",
+    "locals":{
+      "clock_story":["Rendezvous","Ask about the clock","LOCAL","My friends always say ‘meet at the clock’. There’s a clock on each of the four sides facing the streets. Guess how often we miss each other?"],
+      "supper_guest":["Family","Chat at the food stall"]
+    },
+    "exits":{
+      "to_food_lane":["cq_food_lane","from_jiefangbei","Back to Shibati","The smell of chilli oil leads you back down to the food lane."],
+      "to_hongyadong":["cq_hongyadong_upper","from_jiefangbei","Walk to Hongyadong","You leave the square for Cangbai Road. The lights are coming on above the Jialing River."]
+    }
+  },
+  "cq_hongyadong_upper": {
+    "title":"Hongyadong · Upper street",
+    "goal":"Cross to the balcony, or take the lift on the right to 1F.",
+    "bed":"city",
+    "locals":{"BalconyView":["Photographer","Look from the balcony","PHOTOGRAPHER","You walked in at street level, right? We’re on floor eleven. Take the lift down to the first floor and you’ll step outside onto another street."]},
+    "exits":{
+      "to_jiefangbei":["cq_jiefangbei","from_hongyadong","Back to Jiefangbei","Follow Cangbai Road back towards the clock."],
+      "to_riverfront":["cq_hongyadong_river","from_upper","Take the lift to 1F","From Cangbai Road, ride down to the riverside entrance on Jiabin Road."]
+    }
+  },
+  "cq_hongyadong_river": {
+    "title":"Hongyadong · Riverfront",
+    "goal":"Cross at the zebra crossing and turn back to see the lights.",
+    "bed":"waterfront",
+    "locals":{"bridge_sketch":["Artist","Look at the sketch","SKETCH ARTIST","The bridge beside the lights? That’s Qiansimen, across the Jialing. When I draw this place, I start with the cables and work my way down to the water."]},
+    "exits":{"to_upper":["cq_hongyadong_upper","from_riverfront","Take the lift to 11F"]}
+  }
 }

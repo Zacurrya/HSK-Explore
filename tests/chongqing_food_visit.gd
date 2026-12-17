@@ -87,7 +87,7 @@ func _run() -> void:
 	var done := Callable(game,"_hud")
 
 	_mount("cq_food_lane",Lane,"SHIBATI FOOD LANE")
-	_inspect_routes(["Exits/to_shibati","Exits/to_hotpot_shop","Exits/to_hongyadong","EncounterAnchors/walk_food_lane",
+	_inspect_routes(["Exits/to_shibati","Exits/to_hotpot_shop","Exits/to_jiefangbei","EncounterAnchors/walk_food_lane",
 		"EncounterAnchors/food_vendor","EncounterAnchors/guide_end"])
 	game.art.feet = Vector2(226,355)
 	_check(food.update_prompts(game)=="walk_food_lane","Original-style guide has a real reachable prompt")

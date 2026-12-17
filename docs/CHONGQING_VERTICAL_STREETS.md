@@ -1,21 +1,21 @@
 # Chongqing vertical street work package
 
-An unreleased set for the Chapter 9 draft. Four rooms are saved under
+An unreleased set for the Chapter 9 draft. Five rooms are saved under
 `scenes/chapter_09_chongqing/`; they do not change story, save, released menu,
 curriculum data, or another owner's district. The integration harness must
 resolve the room names below to that folder.
 
 | Room key | SpawnPoints | Exits | EncounterAnchors |
 | --- | --- | --- | --- |
-| cq_jiaochangkou_upper | from_liziba, from_shibati | to_liziba, to_shibati | safe_crossing |
+| cq_jiaochangkou_upper | from_liziba, from_shibati | to_liziba, to_shibati | safe_crossing, take_list |
 | cq_shibati_lower | from_jiaochangkou, from_food_lane | to_jiaochangkou, to_food_lane | first_landing, confirm_levels, second_landing, side_alley |
+| cq_jiefangbei | from_food_lane, from_hongyadong | to_food_lane, to_hongyadong | clock_story, supper_guest |
 | cq_hongyadong_upper | from_jiefangbei, from_riverfront | to_jiefangbei, to_riverfront | BalconyView, safe_crossing |
-| cq_hongyadong_river | from_upper | to_upper | RevealPoint, safe_crossing |
+| cq_hongyadong_river | from_upper | to_upper | RevealPoint, safe_crossing, bridge_sketch |
 
 The upper-to-lower Shibati route stays walkable across two flights inside one
 authored scene, not through an automatic teleport. Cangbai Road and Jiabin Road
-are different elevations and bounded rooms; the lift link is reserved for the
-integrator. The paths are shorter than the real places and the crossings are
+are different elevations and bounded rooms; the lift counts between 11F and 1F in either direction. The paths are shorter than the real places and the crossings are
 authored for the game. Residents and lessons are separate from the district
 geometry. The RevealPoint is a functional player position on the riverfront,
 with the separate 16:9 cinematic attached during integration.
@@ -35,6 +35,22 @@ entrance)](https://www.cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/ggwh/ly/zxdt/202408/t202
 [Chongqing tourism (Qiansimen bridge across the
 Jialing)](https://english.cq.gov.cn/specials/explore/CapitalofBridges/202608/t20260812_15922704.html).
 Do not treat the fictional layout, storefronts or signs as a road map.
+
+## Ground scale and everyday life
+
+The [historical office's description of Jiefangbei](https://dfz.cq.gov.cn/zqlswh/fjms_417821/202311/t20231102_12511619.html) places the octagonal, 27.5 m monument where Minquan, Minzu and Zourong roads meet, with four clocks facing the principal approaches. Here the street widening, garden circulation and meeting point are a playable impression, not a survey. The clock's upper tiers use a deliberately compressed elevation so the top fits above a 48 px traveller at a 640×360 viewport. At ground level the plaza shop thresholds use 45 px, the market doorway 64 px and the river lift doors 60–63 px rather than half-height panels. Crossings and stair landings keep foot collision clearances independent of the skyline. The [stone lanes](https://english.cq.gov.cn/latestnews/news/202606/t20260608_15737768.html) connect the upper and lower terraces at Shibati. Food stalls, residents, errands and all shop interiors are fictional.
+
+The art is original. `tools/chongqing/paint_yuzhong_details.py` writes a six-column sheet of 96 px (3×3 tile) regions and the separate clock. `tools/chongqing/yuzhong_frontage.py` contains prop and resident placements. From the project root regenerate with Python and Pillow, then import the textures before running the Godot food-scene authoring tool. Only re-author scenes when deliberately replacing them:
+
+```sh
+python3 tools/chongqing/paint_yuzhong_details.py
+python3 tools/chongqing/build_liziba_scenes.py
+python3 tools/build_chongqing_streets.py
+godot --headless --editor --import
+godot --headless --script tools/build_chongqing_food_scenes.gd -- --replace
+```
+
+The plaza uses the upper district's individual dusk tower sprites, not a baked skyline. The guides, food lesson, optional interactions, ambient market/city/river sounds, pot steam and river glints live in the preview. Voices keep priority over the background during lessons.
 
 **Verify:** `PUDONG_TEST=1 XDG_DATA_HOME="$(mktemp -d)" godot --headless --script res://tests/chongqing_street_traversal.gd`.
 For viewport evidence, omit `--headless` and set `CQ_SNAP` to a writable
@@ -75,7 +91,7 @@ overscaled humans."
 
 ## Editable tower silhouettes
 
-The four street rooms instance their own `parts/*_skyline.tscn` after
+The five street rooms instance a `parts/*_skyline.tscn` after
 the sky/ridge and before the playable 3D depth set. Those parts contain
 ordinary `Sprite2D` nodes with individual transparent building textures.
 Moving a tower in an editor depth group changes its position without

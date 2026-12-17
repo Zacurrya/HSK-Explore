@@ -5,6 +5,7 @@ const BASE := "res://scenes/chapter_09_chongqing/"
 const TILES := preload("res://assets/tilesets/chongqing_food.tres")
 const FONT := preload("res://assets/art/ui/fonts/noto_sc.otf")
 const RESIDENTS := preload("res://assets/art/characters/crowds/residents.png")
+const DETAIL := preload("res://assets/art/props/chongqing_streets/yuzhong.png")
 const BUBBLE := preload("res://scenes/shared/interaction_bubble.tscn")
 const STREET := "https://www.cq.gov.cn/hdjl/xwfbh/detail.html?interviewId=1706&siteId=589"
 const SHOP := "https://app.cqrb.cn/shishi/2024-09-08/2018399_pc.html"
@@ -85,6 +86,14 @@ func _label(value: String, at: Vector2, font_size: int, align := HORIZONTAL_ALIG
 	label.add_theme_constant_override("outline_size",3)
 	return label
 
+func _detail(title: String, index: int, foot: Vector2) -> void:
+	var sprite := Sprite2D.new()
+	sprite.texture = DETAIL
+	sprite.region_enabled = true
+	sprite.region_rect = Rect2(index%6*96,index/6*96,96,96)
+	sprite.position = foot-Vector2(0,48)
+	_put(scene_root.get_node("Environment"),sprite,title)
+
 func _sign(title: String, value: String, at: Vector2, width: float = 128) -> void:
 	var backing := Polygon2D.new()
 	backing.position = at
@@ -98,6 +107,7 @@ func _sign(title: String, value: String, at: Vector2, width: float = 128) -> voi
 func _person(id: String, title: String, sprite_row: int, facing: int, at: Vector2, lesson := "", color := "blue") -> Node2D:
 	var npc := Node2D.new()
 	npc.position = at
+	npc.set_meta("display_name",title)
 	if not lesson.is_empty():
 		npc.set_meta("dialogue_id","chongqing.food."+lesson)
 	_put(scene_root.get_node("NPCs"),npc,id)
@@ -108,13 +118,12 @@ func _person(id: String, title: String, sprite_row: int, facing: int, at: Vector
 	sprite.position.y = -27
 	sprite.scale = Vector2(0.55,0.55)
 	_put(npc,sprite,"Sprite")
-	_put(npc,_label(title,Vector2(-64,-67),11),"Name")
 	if not lesson.is_empty():
 		var bubble := BUBBLE.instantiate()
-		bubble.position.y = -84
+		bubble.position.y = -62
 		bubble.kind = color
 		bubble.room_keys = PackedStringArray([scene_root.name])
-		bubble.interaction_offset = Vector2(0,84)
+		bubble.interaction_offset = Vector2(0,62)
 		bubble.dialogue_id = "chongqing.food."+lesson
 		bubble.set_meta("manual_prompt",true) # Managed only by the draft food controller.
 		_put(npc,bubble,"InteractionBubble")
@@ -148,6 +157,7 @@ func _lane() -> int:
 	_strip(canopy,Rect2i(27,8,6,1),"awning_gold")
 	# The open main doorway ends above the aligned playable threshold.
 	for x in range(23,25):
+		_paint(buildings,Vector2i(x,7),"door")
 		_paint(buildings,Vector2i(x,8),"door")
 		canopy.erase_cell(Vector2i(x,7))
 		_paint(ground,Vector2i(x,9),"stair")
@@ -164,10 +174,23 @@ func _lane() -> int:
 		_paint(canopy,Vector2i(x,13),"planter")
 	for x in [2,3,4,14,15,16,31,32]:
 		_paint(ground,Vector2i(x,11),"drain")
-	_sign("Shibati","← 十八梯",Vector2(17,291),107)
-	_sign("Stall","小吃",Vector2(157,237),90)
-	_sign("Hotpot","家常火锅",Vector2(714,215),108)
-	_sign("Jiefangbei","解放碑 →",Vector2(957,291),105)
+	_detail("FamilyDoor",25,Vector2(768,288))
+	for i in 11:
+		_detail("LanternString"+str(i),8,Vector2(40+i*96,194))
+	for i in [63,325,570,952]:
+		_detail("Fig"+str(i),0,Vector2(i,306))
+	_detail("Chillies",17,Vector2(141,303))
+	_detail("Vegetables",17,Vector2(423,306))
+	_detail("HotSnacks",9,Vector2(1042,307))
+	_detail("Pottery",18,Vector2(646,307))
+	_detail("SteamOutside",26,Vector2(765,254))
+	_detail("Market",11,Vector2(876,302))
+	for i in [91,172,254,492,574,838,920,1003]:
+		_detail("Blooms"+str(i),4,Vector2(i,450))
+	_sign("Shibati","← 十八梯",Vector2(18,202),93)
+	_sign("Stall","小吃",Vector2(157,223),90)
+	_sign("Hotpot","家常火锅",Vector2(714,199),108)
+	_sign("Jiefangbei","解放碑 →",Vector2(939,199),105)
 	_object_rect("Walkable","Street",Rect2(24,328,1040,83))
 	_object_rect("Walkable","ShopSteps",Rect2(727,262,83,99))
 	_object_rect("Walkable","StallBay",Rect2(132,306,94,49))
@@ -177,16 +200,16 @@ func _lane() -> int:
 	_object_rect("Collisions","LowWall",Rect2(0,416,1088,96))
 	_mark("SpawnPoints","Arrival",Vector2(82,365))
 	_mark("SpawnPoints","from_shibati",Vector2(82,365))
-	_mark("SpawnPoints","from_hotpot_shop",Vector2(768,323))
-	_mark("SpawnPoints","from_hongyadong",Vector2(990,372))
+	_mark("SpawnPoints","from_hotpot_shop",Vector2(768,360))
+	_mark("SpawnPoints","from_jiefangbei",Vector2(990,372))
 	_mark("Exits","to_shibati",Vector2(43,366),"cq_shibati_lower")
-	_mark("Exits","to_hotpot_shop",Vector2(768,274),"cq_hotpot_shop")
-	_mark("Exits","to_hongyadong",Vector2(1044,366),"cq_hongyadong_upper")
-	_mark("Objectives","food_lane",Vector2(768,274))
+	_mark("Exits","to_hotpot_shop",Vector2(768,310),"cq_hotpot_shop")
+	_mark("Exits","to_jiefangbei",Vector2(1044,366),"cq_jiefangbei")
+	_mark("Objectives","food_lane",Vector2(768,310))
 	_mark("EncounterAnchors","walk_food_lane",Vector2(226,355))
 	_mark("EncounterAnchors","food_vendor",Vector2(188,325))
 	_mark("EncounterAnchors","guide_end",Vector2(688,357))
-	_person("Guide","Xiao He",17,0,Vector2(226,355),"walk_food_lane","white")
+	_person("Guide","Xiao He",19,0,Vector2(226,355),"walk_food_lane","white")
 	_person("Vendor","Snack Vendor",22,0,Vector2(181,321),"food_vendor","white")
 	_person("LookingForSupper","Dinner Guest",14,3,Vector2(497,375))
 	_person("QueueingNeighbor","Neighbor",20,1,Vector2(841,344))
@@ -219,11 +242,21 @@ func _shop() -> int:
 	_paint(trim,Vector2i(20,5),"tray")
 	_paint(trim,Vector2i(4,12),"planter")
 	_paint(trim,Vector2i(21,12),"planter")
+	for x in [111,281,553,739]:
+		_detail("Overhead"+str(x),19,Vector2(x,154))
+	_detail("ChilliRack",17,Vector2(218,191))
+	_detail("TofuTray",17,Vector2(527,190))
+	_detail("TeaCups",18,Vector2(143,365))
+	_detail("SauceBowls",18,Vector2(692,364))
+	_detail("Cookware",18,Vector2(671,199))
 	_sign("DinnerBoard","家常火锅",Vector2(346,70),144)
 	_sign("Door","门口",Vector2(395,424),78)
 	_table(Vector2(290,252),"TableOne")
 	_table(Vector2(548,268),"TableTwo")
 	_pots()
+	_detail("SteamA",26,Vector2(290,242))
+	_detail("SteamB",26,Vector2(548,258))
+	_detail("FamilyStool",27,Vector2(432,304))
 	_object_rect("Walkable","DiningRoom",Rect2(68,195,696,245))
 	_object_rect("Walkable","KitchenCounterGuestFace",Rect2(559,203,176,49))
 	_object_rect("Collisions","LeftWall",Rect2(0,0,64,480))
@@ -240,9 +273,10 @@ func _shop() -> int:
 	_mark("Objectives","hotpot_shop",Vector2(650,242))
 	_mark("EncounterAnchors","cook_listen_order",Vector2(650,239))
 	_mark("EncounterAnchors","serve_two_tables",Vector2(418,300))
+	_mark("EncounterAnchors","hotpot_seat",Vector2(432,339))
 	_mark("EncounterAnchors","table_one",Vector2(380,255))
 	_mark("EncounterAnchors","table_two",Vector2(467,269))
-	_person("Cook","Auntie Zhou",12,0,Vector2(650,202),"cook_listen_order","orange")
+	_person("Cook","Auntie Zhou",12,0,Vector2(611,198),"cook_listen_order","orange")
 	_person("GuestOne","Table One",8,1,Vector2(350,253),"serve_two_tables")
 	_person("GuestTwo","Table Two",25,3,Vector2(492,269),"serve_two_tables")
 	return _save("cq_hotpot_shop")

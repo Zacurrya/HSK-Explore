@@ -10,6 +10,11 @@ const CLIPS := {
 	"one": {"female": preload("res://assets/audio/voice/chongqing/one_female.ogg"), "male": preload("res://assets/audio/voice/chongqing/one_male.ogg")},
 	"two": {"female": preload("res://assets/audio/voice/chongqing/two_female.ogg"), "male": preload("res://assets/audio/voice/chongqing/two_male.ogg")}
 }
+const CUTLERY := preload("res://assets/art/props/chongqing_streets/yuzhong.png")
+const LITERAL := {
+	"down":"towards · down · walk", "up":"towards · up · walk",
+	"one":"one · portion · tofu skin · thank you", "two":"two · portions · tofu skin · thank you"
+}
 const PHRASES := {
 	"down": ["往下走","wǎng xià zǒu","Head downhill."],
 	"up": ["往上走","wǎng shàng zǒu","Head uphill."],
@@ -78,12 +83,16 @@ func interact(game, id: String, done: Callable) -> bool:
 			else:
 				_direction_primer(game,done)
 		"food_vendor":
-			game._note("SNACK VENDOR","Look for 火锅 (huǒ guō, hotpot) on the red sign. Auntie Zhou is expecting that list.",done)
+			game._note("SNACK VENDOR","Look for 火锅 (huǒ guō, hotpot) on the red sign. That’s Auntie Zhou’s family place. You can smell the chilli oil from here.",done)
+		"hotpot_seat":
+			if not completed(game,"serve_two_tables"):return false
+			_share_pot(game,0,done)
 		"cook_listen_order":
 			if completed(game,id):
 				game._note("AUNTIE ZHOU","The tofu skin is ready. Listen closely before bringing each table its plates.",done)
 			else:
-				game._note("AUNTIE ZHOU","Thanks for bringing the list. That’s 豆皮 (dòu pí), tofu skin, on the tray. Listen to what the first table asks for.",
+				var intro := "The supper order! You’ve saved me a trip." if completed(game,"take_list") else "Hungry? Pull up a stool. I’m one pair of hands short."
+				game._note("AUNTIE ZHOU",intro+" That’s 豆皮 (dòu pí), tofu skin. Listen for how many portions each table wants.",
 					_teach.bind(game,"one",_order_second_model.bind(game,done)))
 		"serve_two_tables":
 			_serve_table(game,done)
@@ -103,6 +112,49 @@ func _route_questions(game, step: int, done: Callable) -> void:
 	var prompt := "Which way from the upper street to this lower landing?" if step==0 else "Which way back from here to the upper street?"
 	var next := _route_questions.bind(game,step+1,done) if step==0 else _finish.bind(game,"confirm_levels",done)
 	_check_phrase(game,prompt,key,["Head downhill","Head uphill"],step,next)
+
+# The family seat unlocks only after the cook models both orders and the
+# guests are served. There is no timed challenge or new vocabulary test.
+func _table_sprite(game, cell:int, at:Vector2) -> Sprite2D:
+	var sprite := Sprite2D.new()
+	sprite.texture = CUTLERY
+	sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	sprite.region_enabled = true
+	sprite.region_rect = Rect2(cell%6*96,cell/6*96,96,96)
+	sprite.scale = Vector2(2,2)
+	sprite.position = at
+	game.ui.add_child(sprite)
+	return sprite
+
+func _share_pot(game, beat:int, done:Callable) -> void:
+	game._clear()
+	game._panel(Rect2(44,91,552,245))
+	game._label("AUNTIE ZHOU   ·   YOUR TURN",Rect2(280,97,291,22),12,MINT)
+	var hint := [
+		"Your portion’s here. Dip it into one of these little squares so we won’t lose it.",
+		"See the edges curling? Lift it out into your bowl.",
+		"That’s yours. Leave some room for the noodles!"
+	]
+	game._label(hint[beat],Rect2(284,125,283,63),14)
+	game._ruby("一份豆皮",Rect2(290,192,270,44),18,12,"yí fèn dòu pí")
+	game._label("one · portion · tofu skin",Rect2(286,238,272,21),12,HINT)
+	_table_sprite(game,22,Vector2(162,215))
+	var hand := _table_sprite(game,23,Vector2(262,190))
+	if beat==0:
+		game.chat_primary = game._button("Dip tofu skin",Rect2(356,276,170,40),_share_pot.bind(game,1,done),true)
+	elif beat==1:
+		var lower := hand.create_tween().set_trans(Tween.TRANS_SINE)
+		lower.tween_property(hand,"position",Vector2(215,197),.35)
+		game.chat_primary = game._button("Lift it out",Rect2(356,276,170,40),_share_pot.bind(game,2,done),true)
+	else:
+		_table_sprite(game,24,Vector2(161,294))
+		game.ui.move_child(hand,-1)
+		hand.position = Vector2(215,197)
+		var lift := hand.create_tween().set_trans(Tween.TRANS_SINE)
+		lift.tween_property(hand,"position",Vector2(244,182),.30)
+		lift.tween_property(hand,"position",Vector2(234,250),.34)
+		game.chat_primary = game._button("Enjoy supper",Rect2(356,276,170,40),_finish.bind(game,"share_hotpot",done),true)
+	game._button("Leave table",Rect2(235,281,108,29),done)
 
 func _order_second_model(game, done: Callable) -> void:
 	_teach(game,"two",_cook_recall.bind(game,done))
@@ -170,7 +222,8 @@ func _teach(game, key: String, next: Callable) -> void:
 	_lesson_card(game,key,"Listen, then check the meaning.")
 	var phrase: Array = PHRASES[key]
 	game._ruby(phrase[0],Rect2(128,202,385,52),20,12,phrase[1])
-	game._label(phrase[2],Rect2(90,252,460,24),13,MINT)
+	game._label(LITERAL[key],Rect2(90,248,460,20),11,HINT)
+	game._label(phrase[2],Rect2(90,266,460,22),13,MINT)
 	game.chat_primary = game._button("Continue",Rect2(392,289,122,32),next,true)
 
 func _check_phrase(game, prompt: String, key: String, choices: Array, correct: int,
