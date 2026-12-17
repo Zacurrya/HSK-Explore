@@ -507,7 +507,7 @@ func sync_interaction_bubbles(art) -> void:
 			var anchor := dialogue_position(bubble)+Vector2(bubble.interaction_offset)
 			var distance: float = art.feet.distance_to(anchor)
 			var kind := bubble.kind if Dialogue.is_resident_lesson(id) else "white"
-			bubble.set_prompt(art.show_prompts and bubble.applies_to(art.room) and distance < 150,distance < float(bubble.interaction_radius),kind)
+			bubble.set_prompt(art.show_prompts and bubble.applies_to(art.room) and distance < 150,distance < float(bubble.interaction_radius),"blue" if bubble.get_meta("optional_recall",false) else kind)
 		elif id.begins_with("boss."):
 			bubble.set_prompt(art.show_prompts and not art.boss.is_empty() and id=="boss."+String(art.boss.get("source","")),true,"orange")
 		elif nearby.has(id):

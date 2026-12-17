@@ -177,32 +177,6 @@ theme_override_colors/font_outline_color = Color(0.08,0.15,0.2,1)
 theme_override_constants/outline_size = 4
 text = "{text}"
 '''
-file=sh/'day_huangpu_ferry.tscn'
-old=file.read_text()
-prefix=(old.split('[node name="Deck')[0].rstrip()+'\n').replace('shanghai_waterfront_cells','huangpu_deck')
-# River-level reference: https://commons.wikimedia.org/wiki/File:Pudong_Shanghai_November_2017_panorama.jpg
-prefix=prefix.replace("jiangnan.png","dongjin_pudong.png").replace("0, 838, 1254, 412","0, 0, 1774, 887").replace("offset_bottom = 211.0","offset_bottom = 256.0")
-npc=old[old.index('[node name="FERRY_CROSS"'):].split('[node name="ferry_cross"')[0]
-for upper in [False,True]:
- s=prefix if upper else prefix.replace('day_huangpu_ferry','day_ferry_cabin')
- if not upper:
-  s=''.join(l for l in s.splitlines(True) if 'residents.png' not in l and 'pudong_people.png' not in l)
- s+=layer('Deck' ,[(x,y,(x+y)%2,0) for y in range(6) for x in range(20)],(0,192))
- s+=layer('Rail',[(x,0,5,0) for x in range(20)],(0,160))
- start=1 if upper else 15
- if not upper:
-  s+=layer('Saloon',[(x,y,6 if y<2 else 4 if y==5 else 3 if x%4==0 or x==19 else 2,0) for y in range(6) for x in range(20)])
-  s+=label('DONGJIN   /   OBSERVATION DECK   ↑',414,28)
-  s+=marker('Objectives','ferry_cabin',528,230)+marker('SpawnPoints','ferry_cabin',60,270)
- else:
-  s+=label('↓   CABIN',62,119)+'\n'+npc+marker('SpawnPoints','ferry_cross',154,263)+marker('Exits','ferry_cross_ferry_cabin',80,226)
- s+=layer('Fittings',[(x,0,2,2) for x in ([7,13,18] if upper else [4,12])],(0,151))
- if not upper:
-  s+=layer('Seats',[(x,y,x%2,2) for x in [1,2,3,6,7,8,10,11,12] for y in [0]],(0,171))
-  s+=marker('SpawnPoints','ferry_cabin_ferry_cross',477,260)
- s+=layer('Stairway',[(start+x,y,4 if x==0 else 5 if x==4 else 7,2 if x in (0,4) else 0) for x in range(5) for y in range(2 if upper else 4)],(0,136 if upper else 72))
- direction=s[s.index('[node name="Direction"'):].split('\n\n')[0]
- s=s.replace(direction+'\n\n','')+'\n'+direction+'\n'
- (file if upper else sh/'day_ferry_cabin.tscn').write_text(s)
+# Passenger-room maps are now authored via tools/recipes/dongjin_passenger_spaces.py.
 # canal_ride.tscn now owns the hand-authored live boat and continuous far bank.
 # tools/build_pingjiang_lesson_reach.py only bakes its near bank subscene.

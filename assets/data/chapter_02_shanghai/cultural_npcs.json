@@ -271,6 +271,52 @@
           "If you like looking down from high places, the tower also has elevated outdoor sightseeing corridors. The highest of these corridors is 259 metres above the ground."
         ]
       ]
+    },
+    {
+      "dialogue_id": "shanghai.fact.ferry_tea",
+      "type": "blue",
+      "speaker": "COMMUTER",
+      "beats": [
+        [
+          "say",
+          "COMMUTER",
+          "Would you hold my cup for a second? I need both hands on those stairs."
+        ],
+        [
+          "if_known",
+          "茶",
+          [
+            [
+              "recall",
+              "茶",
+              "What was in her cup: how do you say tea?"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "dialogue_id": "shanghai.fact.ferry_ticket_recall",
+      "type": "blue",
+      "speaker": "PASSENGER",
+      "beats": [
+        [
+          "say",
+          "PASSENGER",
+          "The wind keeps trying to steal this little paper ticket. I’d better put it in my pocket."
+        ],
+        [
+          "if_known",
+          "票",
+          [
+            [
+              "recall",
+              "票",
+              "What is the little paper ticket called?"
+            ]
+          ]
+        ]
+      ]
     }
   ]
 }

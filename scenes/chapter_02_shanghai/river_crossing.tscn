@@ -1,8 +1,10 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/art/backgrounds/dongjin_pudong.png" id="E1"]
+[ext_resource type="Texture2D" path="res://assets/art/backgrounds/bund_huangpu_panorama.png" id="E1"]
 [ext_resource type="Script" path="res://scripts/chapter_02_shanghai/river_crossing.gd" id="Script"]
 [ext_resource type="PackedScene" path="res://assets/art/cinematics/shanghai/dongjin_ferry.glb" id="Boat"]
+
+[ext_resource type="Texture2D" path="res://assets/art/cinematics/shanghai/dongjin_balcony_rail.png" id="BalconyRail"]
 
 [sub_resource type="Environment" id="Atmosphere"]
 ambient_light_source = 2
@@ -22,10 +24,11 @@ script = ExtResource("Script")
 [node name="Skyline" type="Sprite2D" parent="Environment"]
 texture = ExtResource("E1")
 centered = false
-scale = Vector2(0.405863, 0.405863)
+position = Vector2(-1140, 0)
+scale = Vector2(1.76, 1.76)
 
 [node name="PanEnd" type="Marker2D" parent="Environment"]
-position = Vector2(-80, 0)
+position = Vector2(-1250, 0)
 
 [node name="Ferry" type="Sprite2D" parent="."]
 position = Vector2(-105, 296)
@@ -61,3 +64,25 @@ rotation = Vector3(0, -0.42, 0)
 
 [node name="Docking" type="Marker3D" parent="FerryView"]
 rotation = Vector3(0, 0.22, 0)
+
+
+[node name="Balcony" type="Node2D" parent="."]
+visible = false
+
+[node name="RiverView" type="Sprite2D" parent="Balcony"]
+texture = ExtResource("E1")
+position = Vector2(-1215, -8)
+scale = Vector2(1.90, 1.90)
+centered = false
+
+[node name="Foreground" type="Sprite2D" parent="Balcony"]
+texture = ExtResource("BalconyRail")
+position = Vector2(-8, 0)
+centered = false
+
+[node name="Cut" type="ColorRect" parent="."]
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.075,0.108,0.134,1)
+modulate = Color(1,1,1,0)

@@ -1,0 +1,39 @@
+[gd_scene format=4]
+[ext_resource type="TileSet" path="res://assets/tilesets/dongjin_passenger.tres" id="Kit"]
+[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="Font"]
+[ext_resource type="Texture2D" path="res://assets/art/props/dongjin/canopy.png" id="canopy"]
+[ext_resource type="Texture2D" path="res://assets/art/props/dongjin/kiosk.png" id="kiosk"]
+[ext_resource type="Texture2D" path="res://assets/art/props/dongjin/drum.png" id="drum"]
+[ext_resource type="Texture2D" path="res://assets/art/props/dongjin/rail.png" id="rail"]
+
+[node name="JinlingLanding" type="Node2D"]
+texture_filter=1
+
+[node name="PontoonGrating" type="TileMapLayer" parent="."]
+position = Vector2(0, 61)
+tile_set = ExtResource("Kit")
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAQAAAABAAAAAAADAAQAAAACAAAAAAAGAAQAAAADAAAAAAABAAQAAAAEAAAAAAAEAAQAAAAFAAAAAAAHAAQAAAAAAAEAAAAFAAQAAAABAAEAAAABAAQAAAACAAEAAAAFAAQAAAADAAEAAAABAAQAAAAEAAEAAAAFAAQAAAAFAAEAAAABAAQAAAA=")
+
+[node name="BerthCanopy" type="Sprite2D" parent="."]
+position = Vector2(20, 0)
+texture = ExtResource("canopy")
+centered = false
+
+[node name="Plaque" type="Label" parent="."]
+offset_left=77.0
+offset_top=15.0
+mouse_filter=2
+theme_override_fonts/font=ExtResource("Font")
+theme_override_font_sizes/font_size=10
+theme_override_colors/font_color=Color(0.929, 0.906, 0.784, 1)
+text="东金线"
+
+[node name="Reader" type="Sprite2D" parent="."]
+position = Vector2(21, 42)
+texture = ExtResource("kiosk")
+centered = false
+
+[node name="MooringPair" type="Sprite2D" parent="."]
+position = Vector2(143, 43)
+texture = ExtResource("drum")
+centered = false

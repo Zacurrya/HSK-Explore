@@ -6,6 +6,8 @@
 [ext_resource type="Font" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
 [ext_resource type="Texture2D" path="res://assets/art/backgrounds/bund_huangpu_panorama.png" id="R2"]
 
+[ext_resource type="PackedScene" path="res://scenes/chapter_02_shanghai/parts/dongjin_pier.tscn" id="DongjinPier"]
+
 [node name="DayBund" type="Node2D"]
 texture_filter = 1
 metadata/native_chunks = PackedStringArray("airport_floor", "riverside_day_bund", "shanghai_native")
@@ -65,6 +67,9 @@ position = Vector2(597, 290)
 [node name="CitySide" parent="Environment" instance=ExtResource("BundCity")]
 
 [node name="CycleLaneTraffic" parent="Environment" instance=ExtResource("CycleTraffic")]
+
+[node name="EastJinlingBoarding" parent="Environment" instance=ExtResource("DongjinPier")]
+position = Vector2(1728,185)
 
 [node name="PromenadeWalker1" type="Node2D" parent="NPCs"]
 position = Vector2(142, 238)

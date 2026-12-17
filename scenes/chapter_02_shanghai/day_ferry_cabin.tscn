@@ -1,90 +1,309 @@
 [gd_scene format=4 uid="uid://cib4sftsyg2xv"]
+[ext_resource type="TileSet" path="res://assets/tilesets/dongjin_passenger.tres" id="Kit"]
+[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="Font"]
+[ext_resource type="Texture2D" path="res://assets/art/props/dongjin/port.png" id="port"]
+[ext_resource type="Texture2D" path="res://assets/art/props/dongjin/bench.png" id="bench"]
+[ext_resource type="Texture2D" path="res://assets/art/props/dongjin/stairs.png" id="stairs"]
+[ext_resource type="Texture2D" path="res://assets/art/props/dongjin/ring.png" id="ring"]
+[ext_resource type="Texture2D" path="res://assets/art/props/dongjin/hatch.png" id="hatch"]
+[ext_resource type="Texture2D" path="res://assets/art/props/dongjin/locker.png" id="locker"]
+[ext_resource type="Texture2D" path="res://assets/art/props/dongjin/girder.png" id="girder"]
+[ext_resource type="Texture2D" path="res://assets/art/backgrounds/bund_huangpu_panorama.png" id="Sky"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="Bubble"]
 
-[ext_resource type="Texture2D" uid="uid://dbhyu5jl6x703" path="res://assets/art/backgrounds/dongjin_pudong.png" id="E1"]
-[ext_resource type="TileSet" uid="uid://kdcparrvg77y" path="res://assets/tilesets/huangpu_deck.tres" id="E2"]
-[ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="E3"]
+[sub_resource type="RectangleShape2D" id="Box64by10"]
+size=Vector2(64,10)
 
-[sub_resource type="AtlasTexture" id="S1"]
-atlas = ExtResource("E1")
-region = Rect2(0, 0, 1774, 887)
+[sub_resource type="RectangleShape2D" id="Box70by10"]
+size=Vector2(70,10)
 
-[node name="day_ferry_cabin" type="Node2D" unique_id=991663569]
-texture_filter = 1
-metadata/world_width = 640
-metadata/world_height = 360
-metadata/scroll_x = true
-metadata/world_origin_x = 0
-metadata/native_chunks = PackedStringArray("airport_floor", "shanghai_native")
+[node name="day_ferry_cabin" type="Node2D"]
+texture_filter=1
+metadata/world_width=640
+metadata/world_height=360
+metadata/scroll_x=true
+metadata/world_origin_x=0
+metadata/native_click_navigation=true
+metadata/native_chunks=PackedStringArray("airport_floor","shanghai_native")
 
-[node name="Environment" type="Node2D" parent="." unique_id=1020296471]
+[node name="Environment" type="Node2D" parent="."]
 
-[node name="River" type="ColorRect" parent="Environment" unique_id=1499534258]
+[node name="RiverView" type="Sprite2D" parent="Environment"]
+position=Vector2(-568,0)
+texture=ExtResource("Sky")
+centered=false
+
+[node name="UpperDeckhead" type="TileMapLayer" parent="Environment"]
+position = Vector2(0, 0)
+tile_set = ExtResource("Kit")
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAIAAAABAAAAAAADAAIAAAACAAAAAAAGAAIAAAADAAAAAAABAAIAAAAEAAAAAAAEAAIAAAAFAAAAAAAHAAIAAAAGAAAAAAACAAIAAAAHAAAAAAAFAAIAAAAIAAAAAAAAAAIAAAAJAAAAAAADAAIAAAAKAAAAAAAGAAIAAAALAAAAAAABAAIAAAAMAAAAAAAEAAIAAAANAAAAAAAHAAIAAAAOAAAAAAACAAIAAAAPAAAAAAAFAAIAAAAQAAAAAAAAAAIAAAARAAAAAAADAAIAAAASAAAAAAAGAAIAAAATAAAAAAABAAIAAAAAAAEAAAAFAAIAAAABAAEAAAABAAIAAAACAAEAAAAFAAIAAAADAAEAAAABAAIAAAAEAAEAAAAFAAIAAAAFAAEAAAABAAIAAAAGAAEAAAAFAAIAAAAHAAEAAAABAAIAAAAIAAEAAAAFAAIAAAAJAAEAAAABAAIAAAAKAAEAAAAFAAIAAAALAAEAAAABAAIAAAAMAAEAAAAFAAIAAAANAAEAAAABAAIAAAAOAAEAAAAFAAIAAAAPAAEAAAABAAIAAAAQAAEAAAAFAAIAAAARAAEAAAABAAIAAAASAAEAAAAFAAIAAAATAAEAAAABAAIAAAA=")
+
+[node name="RoofShadow" type="ColorRect" parent="Environment"]
+offset_left = 0.0
+offset_top = 45.0
 offset_right = 640.0
-offset_bottom = 360.0
+offset_bottom = 60.0
 mouse_filter = 2
-color = Color(0.329412, 0.486275, 0.533333, 1)
+color = Color(0.204, 0.294, 0.329, 1)
 
-[node name="Panorama_0" type="TextureRect" parent="Environment" unique_id=1287493192]
+[node name="TimberCover" type="ColorRect" parent="Environment"]
+offset_left = 0.0
+offset_top = 51.0
 offset_right = 640.0
-offset_bottom = 256.0
+offset_bottom = 56.0
 mouse_filter = 2
-texture = SubResource("S1")
-expand_mode = 1
+color = Color(0.655, 0.478, 0.314, 1)
 
-[node name="Deck" type="TileMapLayer" parent="Environment" unique_id=324435410]
-position = Vector2(0, 192)
-tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAABAAAAAAACAAAAAAAAAAAAAAADAAAAAAABAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAABAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAABAAAAAAAIAAAAAAAAAAAAAAAJAAAAAAABAAAAAAAKAAAAAAAAAAAAAAALAAAAAAABAAAAAAAMAAAAAAAAAAAAAAANAAAAAAABAAAAAAAOAAAAAAAAAAAAAAAPAAAAAAABAAAAAAAQAAAAAAAAAAAAAAARAAAAAAABAAAAAAASAAAAAAAAAAAAAAATAAAAAAABAAAAAAAAAAEAAAABAAAAAAABAAEAAAAAAAAAAAACAAEAAAABAAAAAAADAAEAAAAAAAAAAAAEAAEAAAABAAAAAAAFAAEAAAAAAAAAAAAGAAEAAAABAAAAAAAHAAEAAAAAAAAAAAAIAAEAAAABAAAAAAAJAAEAAAAAAAAAAAAKAAEAAAABAAAAAAALAAEAAAAAAAAAAAAMAAEAAAABAAAAAAANAAEAAAAAAAAAAAAOAAEAAAABAAAAAAAPAAEAAAAAAAAAAAAQAAEAAAABAAAAAAARAAEAAAAAAAAAAAASAAEAAAABAAAAAAATAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAABAAIAAAABAAAAAAACAAIAAAAAAAAAAAADAAIAAAABAAAAAAAEAAIAAAAAAAAAAAAFAAIAAAABAAAAAAAGAAIAAAAAAAAAAAAHAAIAAAABAAAAAAAIAAIAAAAAAAAAAAAJAAIAAAABAAAAAAAKAAIAAAAAAAAAAAALAAIAAAABAAAAAAAMAAIAAAAAAAAAAAANAAIAAAABAAAAAAAOAAIAAAAAAAAAAAAPAAIAAAABAAAAAAAQAAIAAAAAAAAAAAARAAIAAAABAAAAAAASAAIAAAAAAAAAAAATAAIAAAABAAAAAAAAAAMAAAABAAAAAAABAAMAAAAAAAAAAAACAAMAAAABAAAAAAADAAMAAAAAAAAAAAAEAAMAAAABAAAAAAAFAAMAAAAAAAAAAAAGAAMAAAABAAAAAAAHAAMAAAAAAAAAAAAIAAMAAAABAAAAAAAJAAMAAAAAAAAAAAAKAAMAAAABAAAAAAALAAMAAAAAAAAAAAAMAAMAAAABAAAAAAANAAMAAAAAAAAAAAAOAAMAAAABAAAAAAAPAAMAAAAAAAAAAAAQAAMAAAABAAAAAAARAAMAAAAAAAAAAAASAAMAAAABAAAAAAATAAMAAAAAAAAAAAAAAAQAAAAAAAAAAAABAAQAAAABAAAAAAACAAQAAAAAAAAAAAADAAQAAAABAAAAAAAEAAQAAAAAAAAAAAAFAAQAAAABAAAAAAAGAAQAAAAAAAAAAAAHAAQAAAABAAAAAAAIAAQAAAAAAAAAAAAJAAQAAAABAAAAAAAKAAQAAAAAAAAAAAALAAQAAAABAAAAAAAMAAQAAAAAAAAAAAANAAQAAAABAAAAAAAOAAQAAAAAAAAAAAAPAAQAAAABAAAAAAAQAAQAAAAAAAAAAAARAAQAAAABAAAAAAASAAQAAAAAAAAAAAATAAQAAAABAAAAAAAAAAUAAAABAAAAAAABAAUAAAAAAAAAAAACAAUAAAABAAAAAAADAAUAAAAAAAAAAAAEAAUAAAABAAAAAAAFAAUAAAAAAAAAAAAGAAUAAAABAAAAAAAHAAUAAAAAAAAAAAAIAAUAAAABAAAAAAAJAAUAAAAAAAAAAAAKAAUAAAABAAAAAAALAAUAAAAAAAAAAAAMAAUAAAABAAAAAAANAAUAAAAAAAAAAAAOAAUAAAABAAAAAAAPAAUAAAAAAAAAAAAQAAUAAAABAAAAAAARAAUAAAAAAAAAAAASAAUAAAABAAAAAAATAAUAAAAAAAAAAAA=")
-tile_set = ExtResource("E2")
+[node name="EdgeHighlight" type="ColorRect" parent="Environment"]
+offset_left = 0.0
+offset_top = 56.0
+offset_right = 640.0
+offset_bottom = 58.0
+mouse_filter = 2
+color = Color(0.8, 0.671, 0.455, 1)
 
-[node name="Rail" type="TileMapLayer" parent="Environment" unique_id=675071079]
-position = Vector2(0, 160)
-tile_map_data = PackedByteArray("AAAAAAAAAAAFAAAAAAABAAAAAAAFAAAAAAACAAAAAAAFAAAAAAADAAAAAAAFAAAAAAAEAAAAAAAFAAAAAAAFAAAAAAAFAAAAAAAGAAAAAAAFAAAAAAAHAAAAAAAFAAAAAAAIAAAAAAAFAAAAAAAJAAAAAAAFAAAAAAAKAAAAAAAFAAAAAAALAAAAAAAFAAAAAAAMAAAAAAAFAAAAAAANAAAAAAAFAAAAAAAOAAAAAAAFAAAAAAAPAAAAAAAFAAAAAAAQAAAAAAAFAAAAAAARAAAAAAAFAAAAAAASAAAAAAAFAAAAAAATAAAAAAAFAAAAAAA=")
-tile_set = ExtResource("E2")
+[node name="WindowMullion0" type="TileMapLayer" parent="Environment"]
+position = Vector2(-10, 55)
+tile_set = ExtResource("Kit")
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAIAAAAAAAEAAAAFAAIAAAAAAAIAAAACAAIAAAA=")
 
-[node name="Saloon" type="TileMapLayer" parent="Environment" unique_id=1168133670]
-tile_map_data = PackedByteArray("AAAAAAAAAAAGAAAAAAABAAAAAAAGAAAAAAACAAAAAAAGAAAAAAADAAAAAAAGAAAAAAAEAAAAAAAGAAAAAAAFAAAAAAAGAAAAAAAGAAAAAAAGAAAAAAAHAAAAAAAGAAAAAAAIAAAAAAAGAAAAAAAJAAAAAAAGAAAAAAAKAAAAAAAGAAAAAAALAAAAAAAGAAAAAAAMAAAAAAAGAAAAAAANAAAAAAAGAAAAAAAOAAAAAAAGAAAAAAAPAAAAAAAGAAAAAAAQAAAAAAAGAAAAAAARAAAAAAAGAAAAAAASAAAAAAAGAAAAAAATAAAAAAAGAAAAAAAAAAEAAAAGAAAAAAABAAEAAAAGAAAAAAACAAEAAAAGAAAAAAADAAEAAAAGAAAAAAAEAAEAAAAGAAAAAAAFAAEAAAAGAAAAAAAGAAEAAAAGAAAAAAAHAAEAAAAGAAAAAAAIAAEAAAAGAAAAAAAJAAEAAAAGAAAAAAAKAAEAAAAGAAAAAAALAAEAAAAGAAAAAAAMAAEAAAAGAAAAAAANAAEAAAAGAAAAAAAOAAEAAAAGAAAAAAAPAAEAAAAGAAAAAAAQAAEAAAAGAAAAAAARAAEAAAAGAAAAAAASAAEAAAAGAAAAAAATAAEAAAAGAAAAAAAAAAIAAAADAAAAAAABAAIAAAACAAAAAAACAAIAAAACAAAAAAADAAIAAAACAAAAAAAEAAIAAAADAAAAAAAFAAIAAAACAAAAAAAGAAIAAAACAAAAAAAHAAIAAAACAAAAAAAIAAIAAAADAAAAAAAJAAIAAAACAAAAAAAKAAIAAAACAAAAAAALAAIAAAACAAAAAAAMAAIAAAADAAAAAAANAAIAAAACAAAAAAAOAAIAAAACAAAAAAAPAAIAAAACAAAAAAAQAAIAAAADAAAAAAARAAIAAAACAAAAAAASAAIAAAACAAAAAAATAAIAAAADAAAAAAAAAAMAAAADAAAAAAABAAMAAAACAAAAAAACAAMAAAACAAAAAAADAAMAAAACAAAAAAAEAAMAAAADAAAAAAAFAAMAAAACAAAAAAAGAAMAAAACAAAAAAAHAAMAAAACAAAAAAAIAAMAAAADAAAAAAAJAAMAAAACAAAAAAAKAAMAAAACAAAAAAALAAMAAAACAAAAAAAMAAMAAAADAAAAAAANAAMAAAACAAAAAAAOAAMAAAACAAAAAAAPAAMAAAACAAAAAAAQAAMAAAADAAAAAAARAAMAAAACAAAAAAASAAMAAAACAAAAAAATAAMAAAADAAAAAAAAAAQAAAADAAAAAAABAAQAAAACAAAAAAACAAQAAAACAAAAAAADAAQAAAACAAAAAAAEAAQAAAADAAAAAAAFAAQAAAACAAAAAAAGAAQAAAACAAAAAAAHAAQAAAACAAAAAAAIAAQAAAADAAAAAAAJAAQAAAACAAAAAAAKAAQAAAACAAAAAAALAAQAAAACAAAAAAAMAAQAAAADAAAAAAANAAQAAAACAAAAAAAOAAQAAAACAAAAAAAPAAQAAAACAAAAAAAQAAQAAAADAAAAAAARAAQAAAACAAAAAAASAAQAAAACAAAAAAATAAQAAAADAAAAAAAAAAUAAAAEAAAAAAABAAUAAAAEAAAAAAACAAUAAAAEAAAAAAADAAUAAAAEAAAAAAAEAAUAAAAEAAAAAAAFAAUAAAAEAAAAAAAGAAUAAAAEAAAAAAAHAAUAAAAEAAAAAAAIAAUAAAAEAAAAAAAJAAUAAAAEAAAAAAAKAAUAAAAEAAAAAAALAAUAAAAEAAAAAAAMAAUAAAAEAAAAAAANAAUAAAAEAAAAAAAOAAUAAAAEAAAAAAAPAAUAAAAEAAAAAAAQAAUAAAAEAAAAAAARAAUAAAAEAAAAAAASAAUAAAAEAAAAAAATAAUAAAAEAAAAAAA=")
-tile_set = ExtResource("E2")
+[node name="Window0" type="Sprite2D" parent="Environment"]
+position = Vector2(22, 64)
+texture = ExtResource("port")
+centered = false
 
-[node name="Fittings" type="TileMapLayer" parent="Environment" unique_id=1735854019]
-position = Vector2(0, 151)
-tile_map_data = PackedByteArray("AAAEAAAAAAACAAIAAAAMAAAAAAACAAIAAAA=")
-tile_set = ExtResource("E2")
+[node name="WindowMullion118" type="TileMapLayer" parent="Environment"]
+position = Vector2(108, 55)
+tile_set = ExtResource("Kit")
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAIAAAAAAAEAAAAFAAIAAAAAAAIAAAACAAIAAAA=")
 
-[node name="Seats" type="TileMapLayer" parent="Environment" unique_id=1610459611]
-position = Vector2(0, 171)
-tile_map_data = PackedByteArray("AAABAAAAAAABAAIAAAACAAAAAAAAAAIAAAADAAAAAAABAAIAAAAGAAAAAAAAAAIAAAAHAAAAAAABAAIAAAAIAAAAAAAAAAIAAAAKAAAAAAAAAAIAAAALAAAAAAABAAIAAAAMAAAAAAAAAAIAAAA=")
-tile_set = ExtResource("E2")
+[node name="Window118" type="Sprite2D" parent="Environment"]
+position = Vector2(140, 64)
+texture = ExtResource("port")
+centered = false
 
-[node name="Stairway" type="TileMapLayer" parent="Environment" unique_id=120411805]
-position = Vector2(0, 72)
-tile_map_data = PackedByteArray("AAAPAAAAAAAEAAIAAAAPAAEAAAAEAAIAAAAPAAIAAAAEAAIAAAAPAAMAAAAEAAIAAAAQAAAAAAAHAAAAAAAQAAEAAAAHAAAAAAAQAAIAAAAHAAAAAAAQAAMAAAAHAAAAAAARAAAAAAAHAAAAAAARAAEAAAAHAAAAAAARAAIAAAAHAAAAAAARAAMAAAAHAAAAAAASAAAAAAAHAAAAAAASAAEAAAAHAAAAAAASAAIAAAAHAAAAAAASAAMAAAAHAAAAAAATAAAAAAAFAAIAAAATAAEAAAAFAAIAAAATAAIAAAAFAAIAAAATAAMAAAAFAAIAAAA=")
-tile_set = ExtResource("E2")
+[node name="WindowMullion236" type="TileMapLayer" parent="Environment"]
+position = Vector2(226, 55)
+tile_set = ExtResource("Kit")
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAIAAAAAAAEAAAAFAAIAAAAAAAIAAAACAAIAAAA=")
 
-[node name="Direction" type="Label" parent="Environment" unique_id=1947088505]
-offset_left = 414.0
+[node name="Window236" type="Sprite2D" parent="Environment"]
+position = Vector2(258, 64)
+texture = ExtResource("port")
+centered = false
+
+[node name="WindowMullion354" type="TileMapLayer" parent="Environment"]
+position = Vector2(344, 55)
+tile_set = ExtResource("Kit")
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAIAAAAAAAEAAAAFAAIAAAAAAAIAAAACAAIAAAA=")
+
+[node name="Window354" type="Sprite2D" parent="Environment"]
+position = Vector2(376, 64)
+texture = ExtResource("port")
+centered = false
+
+[node name="AfterBulkhead" type="TileMapLayer" parent="Environment"]
+position = Vector2(464, 52)
+tile_set = ExtResource("Kit")
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAIAAAABAAAAAAADAAIAAAACAAAAAAAGAAIAAAADAAAAAAABAAIAAAAEAAAAAAAEAAIAAAAFAAAAAAAHAAIAAAAAAAEAAAAFAAIAAAABAAEAAAABAAIAAAACAAEAAAAFAAIAAAADAAEAAAABAAIAAAAEAAEAAAAFAAIAAAAFAAEAAAABAAIAAAAAAAIAAAACAAIAAAABAAIAAAAHAAIAAAACAAIAAAAEAAIAAAADAAIAAAABAAIAAAAEAAIAAAAGAAIAAAAFAAIAAAADAAIAAAAAAAMAAAAHAAIAAAABAAMAAAAFAAIAAAACAAMAAAADAAIAAAADAAMAAAABAAIAAAAEAAMAAAAHAAIAAAAFAAMAAAAFAAIAAAA=")
+
+[node name="WaistPanelling" type="TileMapLayer" parent="Environment"]
+position = Vector2(0, 135)
+tile_set = ExtResource("Kit")
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAMAAAABAAAAAAADAAMAAAACAAAAAAAGAAMAAAADAAAAAAABAAMAAAAEAAAAAAAEAAMAAAAFAAAAAAAHAAMAAAAGAAAAAAACAAMAAAAHAAAAAAAFAAMAAAAIAAAAAAAAAAMAAAAJAAAAAAADAAMAAAAKAAAAAAAGAAMAAAALAAAAAAABAAMAAAAMAAAAAAAEAAMAAAANAAAAAAAHAAMAAAAOAAAAAAACAAMAAAAPAAAAAAAFAAMAAAAQAAAAAAAAAAMAAAARAAAAAAADAAMAAAASAAAAAAAGAAMAAAATAAAAAAABAAMAAAAAAAEAAAAFAAMAAAABAAEAAAABAAMAAAACAAEAAAAFAAMAAAADAAEAAAABAAMAAAAEAAEAAAAFAAMAAAAFAAEAAAABAAMAAAAGAAEAAAAFAAMAAAAHAAEAAAABAAMAAAAIAAEAAAAFAAMAAAAJAAEAAAABAAMAAAAKAAEAAAAFAAMAAAALAAEAAAABAAMAAAAMAAEAAAAFAAMAAAANAAEAAAABAAMAAAAOAAEAAAAFAAMAAAAPAAEAAAABAAMAAAAQAAEAAAAFAAMAAAARAAEAAAABAAMAAAASAAEAAAAFAAMAAAATAAEAAAABAAMAAAA=")
+
+[node name="NonSlipSaloon" type="TileMapLayer" parent="Environment"]
+position = Vector2(0, 198)
+tile_set = ExtResource("Kit")
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAADAAAAAAACAAAAAAAGAAAAAAADAAAAAAABAAAAAAAEAAAAAAAEAAAAAAAFAAAAAAAHAAAAAAAGAAAAAAACAAAAAAAHAAAAAAAFAAAAAAAIAAAAAAAAAAAAAAAJAAAAAAADAAAAAAAKAAAAAAAGAAAAAAALAAAAAAABAAAAAAAMAAAAAAAEAAAAAAANAAAAAAAHAAAAAAAOAAAAAAACAAAAAAAPAAAAAAAFAAAAAAAQAAAAAAAAAAAAAAARAAAAAAADAAAAAAASAAAAAAAGAAAAAAATAAAAAAABAAAAAAAAAAEAAAAFAAAAAAABAAEAAAABAAAAAAACAAEAAAAFAAAAAAADAAEAAAABAAAAAAAEAAEAAAAFAAAAAAAFAAEAAAABAAAAAAAGAAEAAAAFAAAAAAAHAAEAAAABAAAAAAAIAAEAAAAFAAAAAAAJAAEAAAABAAAAAAAKAAEAAAAFAAAAAAALAAEAAAABAAAAAAAMAAEAAAAFAAAAAAANAAEAAAABAAAAAAAOAAEAAAAFAAAAAAAPAAEAAAABAAAAAAAQAAEAAAAFAAAAAAARAAEAAAABAAAAAAASAAEAAAAFAAAAAAATAAEAAAABAAAAAAAAAAIAAAACAAAAAAABAAIAAAAHAAAAAAACAAIAAAAEAAAAAAADAAIAAAABAAAAAAAEAAIAAAAGAAAAAAAFAAIAAAADAAAAAAAGAAIAAAAAAAAAAAAHAAIAAAAFAAAAAAAIAAIAAAACAAAAAAAJAAIAAAAHAAAAAAAKAAIAAAAEAAAAAAALAAIAAAABAAAAAAAMAAIAAAAGAAAAAAANAAIAAAADAAAAAAAOAAIAAAAAAAAAAAAPAAIAAAAFAAAAAAAQAAIAAAACAAAAAAARAAIAAAAHAAAAAAASAAIAAAAEAAAAAAATAAIAAAABAAAAAAAAAAMAAAAHAAAAAAABAAMAAAAFAAAAAAACAAMAAAADAAAAAAADAAMAAAABAAAAAAAEAAMAAAAHAAAAAAAFAAMAAAAFAAAAAAAGAAMAAAADAAAAAAAHAAMAAAABAAAAAAAIAAMAAAAHAAAAAAAJAAMAAAAFAAAAAAAKAAMAAAADAAAAAAALAAMAAAABAAAAAAAMAAMAAAAHAAAAAAANAAMAAAAFAAAAAAAOAAMAAAADAAAAAAAPAAMAAAABAAAAAAAQAAMAAAAHAAAAAAARAAMAAAAFAAAAAAASAAMAAAADAAAAAAATAAMAAAABAAAAAAAAAAQAAAAEAAAAAAABAAQAAAADAAAAAAACAAQAAAACAAAAAAADAAQAAAABAAAAAAAEAAQAAAAAAAAAAAAFAAQAAAAHAAAAAAAGAAQAAAAGAAAAAAAHAAQAAAAFAAAAAAAIAAQAAAAEAAAAAAAJAAQAAAADAAAAAAAKAAQAAAACAAAAAAALAAQAAAABAAAAAAAMAAQAAAAAAAAAAAANAAQAAAAHAAAAAAAOAAQAAAAGAAAAAAAPAAQAAAAFAAAAAAAQAAQAAAAEAAAAAAARAAQAAAADAAAAAAASAAQAAAACAAAAAAATAAQAAAABAAAAAAAAAAUAAAABAAAAAAABAAUAAAABAAAAAAACAAUAAAABAAAAAAADAAUAAAABAAAAAAAEAAUAAAABAAAAAAAFAAUAAAABAAAAAAAGAAUAAAABAAAAAAAHAAUAAAABAAAAAAAIAAUAAAABAAAAAAAJAAUAAAABAAAAAAAKAAUAAAABAAAAAAALAAUAAAABAAAAAAAMAAUAAAABAAAAAAANAAUAAAABAAAAAAAOAAUAAAABAAAAAAAPAAUAAAABAAAAAAAQAAUAAAABAAAAAAARAAUAAAABAAAAAAASAAUAAAABAAAAAAATAAUAAAABAAAAAAA=")
+
+[node name="Threshold" type="ColorRect" parent="Environment"]
+offset_left = 0.0
+offset_top = 197.0
+offset_right = 640.0
+offset_bottom = 201.0
+mouse_filter = 2
+color = Color(0.204, 0.294, 0.329, 1)
+
+[node name="Companionway" type="Sprite2D" parent="Environment"]
+position = Vector2(484, 102)
+texture = ExtResource("stairs")
+centered = false
+
+[node name="CrewDoor" type="Sprite2D" parent="Environment"]
+position = Vector2(581, 129)
+texture = ExtResource("hatch")
+centered = false
+
+[node name="RescueRing" type="Sprite2D" parent="Environment"]
+position = Vector2(5, 149)
+texture = ExtResource("ring")
+centered = false
+
+[node name="Locker" type="Sprite2D" parent="Environment"]
+position = Vector2(399, 147)
+texture = ExtResource("locker")
+centered = false
+
+[node name="SeatPair0" type="Sprite2D" parent="Environment"]
+position = Vector2(88, 183)
+texture = ExtResource("bench")
+centered = false
+
+[node name="SeatPair1" type="Sprite2D" parent="Environment"]
+position = Vector2(244, 183)
+texture = ExtResource("bench")
+centered = false
+
+[node name="KneeBeam0" type="Sprite2D" parent="Environment"]
+position = Vector2(0, 0)
+texture = ExtResource("girder")
+centered = false
+
+[node name="KneeBeam1" type="Sprite2D" parent="Environment"]
+position = Vector2(225, 0)
+texture = ExtResource("girder")
+centered = false
+
+[node name="KneeBeam2" type="Sprite2D" parent="Environment"]
+position = Vector2(452, 0)
+texture = ExtResource("girder")
+centered = false
+
+[node name="StairsEnamel" type="ColorRect" parent="Environment"]
+offset_left = 482.0
+offset_top = 76.0
+offset_right = 575.0
+offset_bottom = 95.0
+mouse_filter = 2
+color = Color(0.22, 0.396, 0.439, 1)
+
+[node name="Up" type="Label" parent="Environment"]
+offset_left=494.0
+offset_top=76.0
+mouse_filter=2
+theme_override_fonts/font=ExtResource("Font")
+theme_override_font_sizes/font_size=11
+theme_override_colors/font_color=Color(0.929, 0.906, 0.784, 1)
+text="观景甲板  ↑"
+
+[node name="LightBox0" type="ColorRect" parent="Environment"]
+offset_left = 83.0
 offset_top = 28.0
-theme_override_colors/font_color = Color(1, 0.94, 0.79, 1)
-theme_override_colors/font_outline_color = Color(0.08, 0.15, 0.2, 1)
-theme_override_constants/outline_size = 4
-theme_override_fonts/font = ExtResource("E3")
-theme_override_font_sizes/font_size = 12
-text = "DONGJIN   /   OBSERVATION DECK   ↑"
+offset_right = 124.0
+offset_bottom = 33.0
+mouse_filter = 2
+color = Color(0.204, 0.294, 0.329, 1)
 
-[node name="NPCs" type="Node2D" parent="." unique_id=341002131]
+[node name="Light0" type="ColorRect" parent="Environment"]
+offset_left = 86.0
+offset_top = 29.0
+offset_right = 121.0
+offset_bottom = 31.0
+mouse_filter = 2
+color = Color(0.929, 0.906, 0.784, 1)
 
-[node name="Collisions" type="Node2D" parent="." unique_id=1280416290]
+[node name="LightBox1" type="ColorRect" parent="Environment"]
+offset_left = 311.0
+offset_top = 28.0
+offset_right = 352.0
+offset_bottom = 33.0
+mouse_filter = 2
+color = Color(0.204, 0.294, 0.329, 1)
 
-[node name="Objectives" type="Node2D" parent="." unique_id=1076040405]
+[node name="Light1" type="ColorRect" parent="Environment"]
+offset_left = 314.0
+offset_top = 29.0
+offset_right = 349.0
+offset_bottom = 31.0
+mouse_filter = 2
+color = Color(0.929, 0.906, 0.784, 1)
 
-[node name="ferry_cabin" type="Marker2D" parent="Objectives" unique_id=1196061328]
+[node name="LightBox2" type="ColorRect" parent="Environment"]
+offset_left = 561.0
+offset_top = 28.0
+offset_right = 602.0
+offset_bottom = 33.0
+mouse_filter = 2
+color = Color(0.204, 0.294, 0.329, 1)
+
+[node name="Light2" type="ColorRect" parent="Environment"]
+offset_left = 564.0
+offset_top = 29.0
+offset_right = 599.0
+offset_bottom = 31.0
+mouse_filter = 2
+color = Color(0.929, 0.906, 0.784, 1)
+
+[node name="AftSeatPair0" type="Sprite2D" parent="Environment"]
+position = Vector2(35, 287)
+texture = ExtResource("bench")
+centered = false
+
+[node name="AftSeatPair1" type="Sprite2D" parent="Environment"]
+position = Vector2(536, 287)
+texture = ExtResource("bench")
+centered = false
+
+[node name="NPCs" type="Node2D" parent="."]
+
+[node name="Commuter" type="Node2D" parent="NPCs"]
+position = Vector2(342, 251)
+metadata/dialogue_id="shanghai.fact.ferry_tea"
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Commuter"]
+position = Vector2(0, -30)
+scale = Vector2(0.625,0.625)
+texture = ExtResource("Residents")
+region_enabled=true
+region_rect=Rect2(0,672,64,96)
+
+[node name="InteractionBubble" parent="NPCs/Commuter" instance=ExtResource("Bubble")]
+position = Vector2(0, -62)
+kind="blue"
+metadata/optional_recall=true
+dialogue_id="shanghai.fact.ferry_tea"
+interaction_offset=Vector2(0,70)
+room_keys=PackedStringArray("day_ferry_cabin")
+
+[node name="Collisions" type="Node2D" parent="."]
+
+[node name="BenchFeetA" type="StaticBody2D" parent="Collisions"]
+position = Vector2(124, 223)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/BenchFeetA"]
+shape=SubResource("Box70by10")
+
+[node name="BenchFeetB" type="StaticBody2D" parent="Collisions"]
+position = Vector2(280, 223)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/BenchFeetB"]
+shape=SubResource("Box70by10")
+
+[node name="PortAftSeat" type="StaticBody2D" parent="Collisions"]
+position = Vector2(69, 330)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/PortAftSeat"]
+shape=SubResource("Box64by10")
+
+[node name="StarboardAftSeat" type="StaticBody2D" parent="Collisions"]
+position = Vector2(570, 330)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/StarboardAftSeat"]
+shape=SubResource("Box64by10")
+
+[node name="Objectives" type="Node2D" parent="."]
+
+[node name="ferry_cabin" type="Marker2D" parent="Objectives"]
 position = Vector2(528, 230)
 
-[node name="SpawnPoints" type="Node2D" parent="." unique_id=698399114]
+[node name="SpawnPoints" type="Node2D" parent="."]
 
-[node name="ferry_cabin" type="Marker2D" parent="SpawnPoints" unique_id=972327089]
+[node name="ferry_cabin" type="Marker2D" parent="SpawnPoints"]
 position = Vector2(60, 270)
 
-[node name="ferry_cabin_ferry_cross" type="Marker2D" parent="SpawnPoints" unique_id=1112485145]
+[node name="ferry_cabin_ferry_cross" type="Marker2D" parent="SpawnPoints"]
 position = Vector2(477, 260)
 
-[node name="Exits" type="Node2D" parent="." unique_id=1477345514]
+[node name="Exits" type="Node2D" parent="."]
