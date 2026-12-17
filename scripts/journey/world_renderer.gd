@@ -322,10 +322,8 @@ func _draw() -> void:
 		if riding_moped:
 			_piece(Rect2(ground-Vector2(24,26),Vector2(48,28)),Rect2(face*48,0,48,28),MOPED_SPRITES)
 		if traveller:
-			var mounted := mounted_bike>=0 or riding_moped
-			var phase := 0 if mounted else int(step_time*10)%4
-			var frame: Texture2D = traveller.get_meta("mounted", traveller) if mounted else (Traveller.idle(traveller,elapsed) if not moving else traveller)
-			_piece(Rect2(ground-Vector2(20,68 if riding_moped else (60 if mounted_bike<0 else 72)),Vector2(40,60)),Rect2(face*64,phase*96,64,96),frame)
+			var phase := 0 if mounted_bike>=0 or riding_moped else int(step_time*10)%4
+			_piece(Rect2(ground-Vector2(20,68 if riding_moped else (60 if mounted_bike<0 else 72)),Vector2(40,60)),Rect2(face*64,phase*96,64,96),Traveller.idle(traveller,elapsed) if not moving else traveller)
 		if picked:
 			prop(19,ground.x-20,ground.y-1)
 	if room in ["day_street","day_bund"]:
