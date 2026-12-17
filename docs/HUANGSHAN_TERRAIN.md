@@ -1,26 +1,38 @@
 # Chapter 5: Huangshan on foot
 
-The traditional Yungu Temple ascent passes White Goose Ridge and Shixin Peak toward Beihai. This is a **compressed, fictional mountain walk**, not a trail guide or a map of actual facilities. The forked stair runs, resting places and final eastern viewpoint borrow the progression from foothills to exposed ridges. Tilted pines, stone needles and a cloud sea distinguish the upper slopes. Sources: [Huangshan Scenic Area master plan, chapter 9, printed page 68](https://hsgwh.huangshan.gov.cn/group1/M00/02/7D/wKgoC1_Auv-AODLOAB0M_MT9Cmo498.pdf#page=78) and [Mount Huangshan, National Immigration Administration](https://en.nia.gov.cn/n147428/n147498/n147770/n147915/c159129/content.html).
+The [Huangshan Scenic Area master plan, ch. 9, printed p. 68](https://hsgwh.huangshan.gov.cn/group1/M00/02/7D/wKgoC1_Auv-AODLOAB0M_MT9Cmo498.pdf#page=78) traces the traditional ascent from Yungu Temple via White Goose Ridge and Shixin Peak towards Beihai. [UNESCO: Mount Huangshan](https://whc.unesco.org/en/list/547/) describes the granite, gnarled pines and cloud sea. The route compresses those changes in elevation and vegetation. The lodge, shelter, clinic and viewing terrace are fictional; this is not a trail or facility map. The lookout tree is a windswept pine, not a claim that the named Greeting Pine grows on this trail.
 
-- **Rail arrival:** optional forecourt with two waiting areas, a planted plaza and a stepped approach. The rail location remains available under its original key; it is not required for arrival by road.
-- **Lodge:** the equipment and kitchen wings share a timber gallery; three stairs connect to the lower rooms. The campaign enters here on foot.
-- **Trailhead:** dirt switchbacks, stepped east and west approaches, a central stair and two weather kiosks flank the upper terrace.
-- **Shelter:** two side galleries and a central passage through the fog shelter. The lower deck leads to the clinic.
-- **Clinic:** fictional aid station with two perpendicular circulation aisles, waiting benches and supply bays.
-- **Summit:** the outside stairways and divided central stair have a shared terrace. The upper rail frames an uninterrupted 1,088 px dawn panorama. The pair of lanterns marks the direction of the native `Objectives/TravelCheckpoint` marker. The keeper remains a separate actor. Travel and challenge logic live outside the terrain scenes.
+## Walk
+
+The Hangzhou road ends at the foothills. Leave the moped there, walk the five maps and use the existing travel checkpoint before riding to Jingdezhen. The earlier rail forecourt stays available as an authored draft only, never as a required transfer. Preview exposes each walking map separately. A brass double chevron on the near side of a map marks the previous room, not the train. Reverse travel requires a matching forward link and returns to the parent’s FromNext marker.
+
+- **Lodge.** A kitchen with steamer baskets, tea and broth opposite the gear racks. Three flights feed a timber gallery. The cook offers 茶很热.
+- **Trailhead.** Pick either lower climb and cross the shelf to one of two offset upper flights. The weather desk is to the west, the open gate to the east. Contrast 今天很冷 with the earlier tea.
+- **Shelter.** Use the timber side galleries or the stone aisle across the fog. The guest offers water with 喝水吗？
+- **Trail clinic.** Follow the cross aisle past the cots, dispensers and reception to the north-east door. The receptionist recombines the earlier words into 喝热水.
+- **Viewpoint.** Three ascents wind around exposed granite spurs, with separate landings above the clouds. A painter to the west says 看那边. At the paired lanterns the keeper stands just beside, not on, the summit checkpoint, with the bent pine in view.
+
+Each blue speaker has an authored `talk_offset` so tapping their sprite approaches from the side, not directly behind their head. It still uses the obstacle-aware route. Each blue conversation is optional and introduces its words before one recall. Completing it marks its stable ID; a repeat chat does not award another practice result. The required route and outbound checkpoint remain independent of these exchanges.
 
 ## Editing
 
-Open a location in `scenes/chapter_05_huangshan/`. Its `Environment/Terrain` part owns the paintable layers and scenery. Edit blockers under `Collisions` and floor regions under `Walkable` in the parent location; these native shapes, not tile collisions, control navigation. Keep the source masks aligned when deliberately changing terrain. The greybox metadata stays for compatibility with draft encounters and the campaign's native navigation. Draft labels and placeholder rectangles are gone.
+Open the location in `scenes/chapter_05_huangshan/`. Edit `Environment/Terrain` for the four native paint layers and foot-sorted fixtures in `Fittings`. Keep the protagonist, residents, environment and fixtures in one Y-sort chain; use a negative Z only for floor details, shadows and background art. Do not bake actors or collision into a backdrop. Mist is drawn only through the non-walkable openings. The continuous sunrise strip spans the top 1,088 × 128 pixels of the summit.
 
-`tools/recipes/huangshan_tiles.json` is an editor-only set of 32 px plans. Walkable symbols: `.` flagstone, `:` earth, `+` board, `=` stone stair, `o` slate, `_` porcelain. Other symbols: `m` moss, `h` cliff, `~` mist, `g` glazing, `p` equipment, `a` medicine, `w` lodge wall, `c` clinic wall, `f` planter, `k` counter, `b` bench, `r` roof. Trees and details use tile anchors; rails are [x, y, length]. The atlas key is `assets/art/tilesets/huangshan_native_index.json`. Borders use four-way masks with separate internal corners. Steps have left, middle and right parts for landing, tread and foot. No margin or spacing; the last two slots are unused.
+The location's native `Collisions` and `Walkable` shapes, not atlas collisions, define the route. The two switchback maps have separate editable shape scenes under `parts/`. Reconcile any layout changes with `tools/recipes/huangshan_tiles.json`; the greybox placement recipe records the earlier draft dialogue anchors and is **not** the live terrain source. Keep all six saved scene keys.
 
-To rebuild art deliberately, run `python3 tools/draw_huangshan_tiles.py` with Pillow, then import in Godot. The following editor command only creates **missing terrain parts**; it does not overwrite a saved part, placement, NPC, marker or collision shape.
+- One atlas cell = 32 × 32 logical pixels, no margin or separation. `assets/art/tilesets/huangshan_ascent.json` records [column, row, width, height] in cells. Large art is an editable Sprite2D region.
+- Walkable plan symbols: `.` flagstone, `:` earth, `+` deck, `=` stair, `o` ridge or aisle, `_` clinic. Others are solid: `m` scrub, `h` cliff, `~` open air, `p` gear, `a` supplies, `w` wall, `c` partition, `f` planter, `k` counter, `b` bench, `r` roof. Rails use [start column, row, length]; decor uses [atlas key, foot X, foot Y, optional Z, optional Y offset in pixels]. Positions are in cell units.
+- The editor helpers below create **missing** files only. Add `--replace` only to rebuild intentionally: the drawing helper replaces ascent artwork and its atlas; the scene helper repaints all five terrain parts and recreates the two switchback shape pairs. Neither rewrites host scenes, spawns or actors. The legacy `generate_huangshan_terrain.gd` handles only the inactive rail draft.
 
 ```sh
-godot --headless --script tools/generate_huangshan_terrain.gd
+python3 tools/draw_huangshan_ascent.py  # Pillow; no input art
+python3 tools/build_huangshan_ascent.py
+godot --headless --import
 godot --headless --script tests/huangshan_terrain.gd
-godot --headless --script tests/hsk1_greybox_dialogue.gd
+for input in keys stick tap; do
+  XDG_DATA_HOME="$(mktemp -d)" PUDONG_TEST=1 HUANGSHAN_CONTROL="$input" \
+    godot --headless --script tests/huangshan_journey.gd
+done
 ```
 
-The chapter test compares all six floor plans with actual saved geometry and checks eight-pixel navigation with five-pixel obstacle clearance from each spawn to every open cell, NPC, objective and exit. It also verifies bidirectional location links. Use the campaign test separately for the story transitions.
+The terrain test compares every cell with saved geometry and tests access from each spawn to all open cells, speakers, objectives and exits. The journey test enters from the road with a fresh profile, checks saved starts, climbs, returns, optional lessons, checkpoint and the next city. It drives movement actions, simulated touch-stick events and local mouse taps (long off-camera destinations use the same path solver). For walk captures, provide a pre-existing `SHOTS` directory with a live display instead of headless mode. For matched fixed cameras at 640 × 360 and 844 × 390 use `tests/huangshan_views.gd` with a fresh profile and `SHOTS`. These fixed cameras are for art comparison, not walking proof.

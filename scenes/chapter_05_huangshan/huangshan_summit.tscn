@@ -1,4 +1,9 @@
-[gd_scene load_steps=32 format=3]
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/characters/depth_traveller.gd" id="DepthPlayer"]
+[ext_resource type="PackedScene" path="res://scenes/chapter_05_huangshan/parts/summit_collisions.tscn" id="Collisions"]
+[ext_resource type="PackedScene" path="res://scenes/chapter_05_huangshan/parts/summit_walkable.tscn" id="Walkable"]
+
 
 [ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
 
@@ -6,105 +11,24 @@
 
 [ext_resource type="PackedScene" path="res://scenes/chapter_05_huangshan/parts/summit_terrain.tscn" id="Terrain"]
 
-[sub_resource type="RectangleShape2D" id="Rect_0"]
-size = Vector2(1088, 128)
-
-[sub_resource type="RectangleShape2D" id="Rect_1"]
-size = Vector2(64, 608)
-
-[sub_resource type="RectangleShape2D" id="Rect_2"]
-size = Vector2(960, 32)
-
-[sub_resource type="RectangleShape2D" id="Rect_3"]
-size = Vector2(128, 480)
-
-[sub_resource type="RectangleShape2D" id="Rect_4"]
-size = Vector2(96, 32)
-
-[sub_resource type="RectangleShape2D" id="Rect_5"]
-size = Vector2(192, 96)
-
-[sub_resource type="RectangleShape2D" id="Rect_6"]
-size = Vector2(64, 32)
-
-[sub_resource type="RectangleShape2D" id="Rect_7"]
-size = Vector2(352, 96)
-
-[sub_resource type="RectangleShape2D" id="Rect_8"]
-size = Vector2(32, 64)
-
-[sub_resource type="RectangleShape2D" id="Rect_9"]
-size = Vector2(96, 480)
-
-[sub_resource type="RectangleShape2D" id="Rect_10"]
-size = Vector2(96, 64)
-
-[sub_resource type="RectangleShape2D" id="Rect_11"]
-size = Vector2(64, 448)
-
-[sub_resource type="RectangleShape2D" id="Rect_12"]
-size = Vector2(32, 416)
-
-[sub_resource type="RectangleShape2D" id="Rect_13"]
-size = Vector2(224, 224)
-
-[sub_resource type="RectangleShape2D" id="Rect_14"]
-size = Vector2(64, 384)
-
-[sub_resource type="RectangleShape2D" id="Rect_15"]
-size = Vector2(32, 384)
-
-[sub_resource type="RectangleShape2D" id="Rect_16"]
-size = Vector2(96, 384)
-
-[sub_resource type="RectangleShape2D" id="Rect_17"]
-size = Vector2(128, 96)
-
-[sub_resource type="RectangleShape2D" id="Rect_18"]
-size = Vector2(64, 128)
-
-[sub_resource type="RectangleShape2D" id="Rect_19"]
-size = Vector2(64, 96)
-
-[sub_resource type="RectangleShape2D" id="Rect_20"]
-size = Vector2(96, 96)
-
-[sub_resource type="RectangleShape2D" id="Rect_21"]
-size = Vector2(224, 32)
-
-[sub_resource type="RectangleShape2D" id="Rect_22"]
-size = Vector2(96, 160)
-
-[sub_resource type="RectangleShape2D" id="Rect_23"]
-size = Vector2(128, 64)
-
-[sub_resource type="RectangleShape2D" id="Rect_24"]
-size = Vector2(32, 128)
-
-[sub_resource type="RectangleShape2D" id="Rect_25"]
-size = Vector2(160, 64)
-
-[sub_resource type="RectangleShape2D" id="Rect_26"]
-size = Vector2(32, 96)
-
-[sub_resource type="RectangleShape2D" id="Rect_27"]
-size = Vector2(960, 96)
-
 [node name="huangshan_summit" type="Node2D"]
 texture_filter = 1
+y_sort_enabled = true
 metadata/world_width = 1088
 metadata/world_height = 736
 metadata/greybox = true
 
 [node name="Environment" type="Node2D" parent="."]
+y_sort_enabled = true
 
 [node name="Terrain" parent="Environment" instance=ExtResource("Terrain")]
 
 [node name="NPCs" type="Node2D" parent="."]
+y_sort_enabled = true
 
-[node name="Collisions" type="Node2D" parent="."]
+[node name="Collisions" parent="." instance=ExtResource("Collisions")]
 
-[node name="Walkable" type="Node2D" parent="."]
+[node name="Walkable" parent="." instance=ExtResource("Walkable")]
 
 [node name="SpawnPoints" type="Node2D" parent="."]
 
@@ -120,7 +44,7 @@ position = Vector2(112, 592)
 metadata/destination = "huangshan_clinic"
 
 [node name="mountain_keeper" type="Node2D" parent="NPCs"]
-position = Vector2(112, 176)
+position = Vector2(688, 176)
 metadata/dialogue_id = "huangshan.story.mountain_keeper.20"
 metadata/dialogue_ids = PackedStringArray("huangshan.story.mountain_keeper.20")
 metadata/locations = PackedStringArray("Summit terrace")
@@ -130,7 +54,7 @@ position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
 texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 2496, 64, 96)
+region_rect = Rect2(0, 1344, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/mountain_keeper"]
 visible = false
@@ -149,11 +73,11 @@ room_keys = PackedStringArray("huangshan_summit")
 metadata/draft_encounter_ids = PackedStringArray("huangshan.story.mountain_keeper.20")
 
 [node name="mountain_keeper" type="Marker2D" parent="Objectives"]
-position = Vector2(112, 200)
+position = Vector2(688, 200)
 metadata/dialogue_id = "huangshan.story.mountain_keeper.20"
 
 [node name="ambient_01" type="Node2D" parent="NPCs"]
-position = Vector2(80, 400)
+position = Vector2(90, 390)
 metadata/dialogue_id = "huangshan.fact.huangshan_summit.ambient_01"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("Summit terrace")
@@ -182,7 +106,7 @@ room_keys = PackedStringArray("huangshan_summit")
 metadata/draft_encounter_ids = PackedStringArray()
 
 [node name="ambient_02" type="Node2D" parent="NPCs"]
-position = Vector2(464, 400)
+position = Vector2(479, 390)
 metadata/dialogue_id = "huangshan.fact.huangshan_summit.ambient_02"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("Summit terrace")
@@ -211,7 +135,7 @@ room_keys = PackedStringArray("huangshan_summit")
 metadata/draft_encounter_ids = PackedStringArray()
 
 [node name="ambient_03" type="Node2D" parent="NPCs"]
-position = Vector2(880, 400)
+position = Vector2(950, 385)
 metadata/dialogue_id = "huangshan.fact.huangshan_summit.ambient_03"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("Summit terrace")
@@ -240,7 +164,7 @@ room_keys = PackedStringArray("huangshan_summit")
 metadata/draft_encounter_ids = PackedStringArray()
 
 [node name="ambient_04" type="Node2D" parent="NPCs"]
-position = Vector2(272, 512)
+position = Vector2(284, 554)
 metadata/dialogue_id = "huangshan.fact.huangshan_summit.ambient_04"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("Summit terrace")
@@ -272,306 +196,25 @@ metadata/draft_encounter_ids = PackedStringArray()
 position = Vector2(752, 176)
 metadata/checkpoint_id = "huangshan.ridge"
 
-[node name="Barrier_0_0" type="StaticBody2D" parent="Collisions"]
-position = Vector2(544, 64)
-collision_layer = 1
-collision_mask = 0
 
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Barrier_0_0"]
-shape = SubResource("Rect_0")
-
-[node name="Barrier_0_4" type="StaticBody2D" parent="Collisions"]
-position = Vector2(32, 432)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Barrier_0_4"]
-shape = SubResource("Rect_1")
-
-[node name="Path_2_4" type="StaticBody2D" parent="Walkable"]
-position = Vector2(544, 144)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Path_2_4"]
-shape = SubResource("Rect_2")
-
-[node name="Barrier_32_4" type="StaticBody2D" parent="Collisions"]
-position = Vector2(1056, 432)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Barrier_32_4"]
-shape = SubResource("Rect_1")
-
-[node name="Path_2_5" type="StaticBody2D" parent="Walkable"]
-position = Vector2(128, 400)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Path_2_5"]
-shape = SubResource("Rect_3")
-
-[node name="Barrier_6_5" type="StaticBody2D" parent="Collisions"]
-position = Vector2(240, 176)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Barrier_6_5"]
-shape = SubResource("Rect_4")
-
-[node name="Path_9_5" type="StaticBody2D" parent="Walkable"]
-position = Vector2(384, 208)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Path_9_5"]
-shape = SubResource("Rect_5")
-
-[node name="Barrier_15_5" type="StaticBody2D" parent="Collisions"]
-position = Vector2(512, 176)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Barrier_15_5"]
-shape = SubResource("Rect_6")
-
-[node name="Path_17_5" type="StaticBody2D" parent="Walkable"]
-position = Vector2(720, 208)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Path_17_5"]
-shape = SubResource("Rect_7")
-
-[node name="Barrier_28_5" type="StaticBody2D" parent="Collisions"]
-position = Vector2(912, 192)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Barrier_28_5"]
-shape = SubResource("Rect_8")
-
-[node name="Path_29_5" type="StaticBody2D" parent="Walkable"]
-position = Vector2(976, 400)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Path_29_5"]
-shape = SubResource("Rect_9")
-
-[node name="Path_6_6" type="StaticBody2D" parent="Walkable"]
-position = Vector2(240, 224)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Path_6_6"]
-shape = SubResource("Rect_10")
-
-[node name="Path_15_6" type="StaticBody2D" parent="Walkable"]
-position = Vector2(512, 416)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Path_15_6"]
-shape = SubResource("Rect_11")
-
-[node name="Path_28_7" type="StaticBody2D" parent="Walkable"]
-position = Vector2(912, 432)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Path_28_7"]
-shape = SubResource("Rect_12")
-
-[node name="Barrier_6_8" type="StaticBody2D" parent="Collisions"]
-position = Vector2(304, 368)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Barrier_6_8"]
-shape = SubResource("Rect_13")
-
-[node name="Path_13_8" type="StaticBody2D" parent="Walkable"]
-position = Vector2(448, 448)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Path_13_8"]
-shape = SubResource("Rect_14")
-
-[node name="Path_17_8" type="StaticBody2D" parent="Walkable"]
-position = Vector2(560, 448)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Path_17_8"]
-shape = SubResource("Rect_15")
-
-[node name="Barrier_18_8" type="StaticBody2D" parent="Collisions"]
-position = Vector2(624, 288)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Barrier_18_8"]
-shape = SubResource("Rect_10")
-
-[node name="Path_21_8" type="StaticBody2D" parent="Walkable"]
-position = Vector2(720, 448)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Path_21_8"]
-shape = SubResource("Rect_16")
-
-[node name="Barrier_24_8" type="StaticBody2D" parent="Collisions"]
-position = Vector2(832, 304)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Barrier_24_8"]
-shape = SubResource("Rect_17")
-
-[node name="Path_18_10" type="StaticBody2D" parent="Walkable"]
-position = Vector2(624, 352)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Path_18_10"]
-shape = SubResource("Rect_10")
-
-[node name="Barrier_24_11" type="StaticBody2D" parent="Collisions"]
-position = Vector2(800, 416)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Barrier_24_11"]
-shape = SubResource("Rect_18")
-
-[node name="Path_26_11" type="StaticBody2D" parent="Walkable"]
-position = Vector2(864, 400)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Path_26_11"]
-shape = SubResource("Rect_19")
-
-[node name="Barrier_18_12" type="StaticBody2D" parent="Collisions"]
-position = Vector2(624, 432)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Barrier_18_12"]
-shape = SubResource("Rect_20")
-
-[node name="Barrier_26_14" type="StaticBody2D" parent="Collisions"]
-position = Vector2(864, 464)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Barrier_26_14"]
-shape = SubResource("Rect_6")
-
-[node name="Path_6_15" type="StaticBody2D" parent="Walkable"]
-position = Vector2(304, 496)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Path_6_15"]
-shape = SubResource("Rect_21")
-
-[node name="Path_18_15" type="StaticBody2D" parent="Walkable"]
-position = Vector2(624, 560)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Path_18_15"]
-shape = SubResource("Rect_22")
-
-[node name="Path_24_15" type="StaticBody2D" parent="Walkable"]
-position = Vector2(832, 512)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Path_24_15"]
-shape = SubResource("Rect_23")
-
-[node name="Path_6_16" type="StaticBody2D" parent="Walkable"]
-position = Vector2(208, 576)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Path_6_16"]
-shape = SubResource("Rect_24")
-
-[node name="Barrier_7_16" type="StaticBody2D" parent="Collisions"]
-position = Vector2(240, 544)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Barrier_7_16"]
-shape = SubResource("Rect_8")
-
-[node name="Path_8_16" type="StaticBody2D" parent="Walkable"]
-position = Vector2(336, 544)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Path_8_16"]
-shape = SubResource("Rect_25")
-
-[node name="Path_24_17" type="StaticBody2D" parent="Walkable"]
-position = Vector2(784, 592)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Path_24_17"]
-shape = SubResource("Rect_26")
-
-[node name="Barrier_25_17" type="StaticBody2D" parent="Collisions"]
-position = Vector2(848, 560)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Barrier_25_17"]
-shape = SubResource("Rect_4")
-
-[node name="Path_7_18" type="StaticBody2D" parent="Walkable"]
-position = Vector2(272, 608)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Path_7_18"]
-shape = SubResource("Rect_10")
-
-[node name="Barrier_10_18" type="StaticBody2D" parent="Collisions"]
-position = Vector2(368, 592)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Barrier_10_18"]
-shape = SubResource("Rect_4")
-
-[node name="Path_25_18" type="StaticBody2D" parent="Walkable"]
-position = Vector2(848, 608)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Path_25_18"]
-shape = SubResource("Rect_10")
-
-[node name="Path_10_19" type="StaticBody2D" parent="Walkable"]
-position = Vector2(368, 624)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Path_10_19"]
-shape = SubResource("Rect_4")
-
-[node name="Barrier_2_20" type="StaticBody2D" parent="Collisions"]
-position = Vector2(544, 688)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Barrier_2_20"]
-shape = SubResource("Rect_27")
+[node name="DepthTraveller" type="Node2D" parent="."]
+script = ExtResource("DepthPlayer")
+
+[node name="ridge_artist" type="Node2D" parent="NPCs"]
+metadata/talk_offset = Vector2(34, 3)
+position = Vector2(126, 153)
+metadata/dialogue_id = "huangshan.lesson.ridge_artist"
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/ridge_artist"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 96, 64, 96)
+
+[node name="InteractionBubble" parent="NPCs/ridge_artist" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -63)
+kind = "blue"
+dialogue_id = "huangshan.lesson.ridge_artist"
+interaction_offset = Vector2(0, 63)
+room_keys = PackedStringArray("huangshan_summit")

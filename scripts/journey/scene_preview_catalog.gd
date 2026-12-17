@@ -48,6 +48,8 @@ const GROUPS := [
 	["5 · Huangshan", [
 		["Foothills lodge","chapter","huangshan_lodge"],
 		["Mountain trailhead","chapter","huangshan_trailhead"],
+		["Mountain shelter","chapter","huangshan_shelter"],
+		["Trail clinic","chapter","huangshan_clinic"],
 		["Huangshan viewpoint","chapter","huangshan_summit"],
 	]],
 	["6 · Jingdezhen", [

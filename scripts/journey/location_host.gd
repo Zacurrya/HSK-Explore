@@ -560,6 +560,18 @@ func uses_native_click_navigation() -> bool:
 func authored_walk_top() -> float:
 	return 35.0 if is_instance_valid(current) and (current.get_meta("greybox",false) or current.get_meta("native_region",false)) else 213.0
 
+# A click on a foot box normally ends just behind a resident's head. Actors
+# can opt in to an authored place to stand instead. It still goes through
+# the same path solver, so this cannot move the player through a blocker.
+func _talking_position(target: Vector2) -> Vector2:
+	var residents := current.get_node_or_null("NPCs")
+	if residents:
+		for actor in residents.get_children():
+			if actor is Node2D and actor.has_meta("talk_offset"):
+				if Rect2(actor.position-Vector2(16,50),Vector2(32,55)).has_point(target):
+					return actor.position+Vector2(actor.get_meta("talk_offset"))
+	return target
+
 func authored_walk_path(feet: Vector2, target: Vector2, people: Array[Rect2] = []) -> PackedVector2Array:
 	if not uses_native_click_navigation():
 		return PackedVector2Array()
@@ -591,7 +603,7 @@ func authored_walk_path(feet: Vector2, target: Vector2, people: Array[Rect2] = [
 			if blocked:
 				grid.set_point_solid(Vector2i(x,y))
 	var start := _nearest_native_walk_cell(grid,feet,STEP)
-	var end := _nearest_native_walk_cell(grid,target,STEP)
+	var end := _nearest_native_walk_cell(grid,_talking_position(target),STEP)
 	if start.x<0 or end.x<0:
 		return PackedVector2Array()
 	var path := grid.get_point_path(start,end)

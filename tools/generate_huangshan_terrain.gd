@@ -24,6 +24,8 @@ func _initialize() -> void:
 	var layouts: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(RECIPE))
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(PARTS))
 	for key in layouts:
+		if layouts[key].has("decor"):
+			continue # Active mountain locations use tools/build_huangshan_ascent.py.
 		var path := PARTS+String(key)+"_terrain.tscn"
 		if FileAccess.file_exists(path):
 			continue

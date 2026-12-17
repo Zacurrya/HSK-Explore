@@ -1,4 +1,7 @@
-[gd_scene load_steps=29 format=3]
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/characters/depth_traveller.gd" id="DepthPlayer"]
+
 
 [ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
 
@@ -83,15 +86,18 @@ size = Vector2(352, 64)
 
 [node name="huangshan_lodge" type="Node2D"]
 texture_filter = 1
+y_sort_enabled = true
 metadata/world_width = 960
 metadata/world_height = 736
 metadata/greybox = true
 
 [node name="Environment" type="Node2D" parent="."]
+y_sort_enabled = true
 
 [node name="Terrain" parent="Environment" instance=ExtResource("Terrain")]
 
 [node name="NPCs" type="Node2D" parent="."]
+y_sort_enabled = true
 
 [node name="Collisions" type="Node2D" parent="."]
 
@@ -224,7 +230,7 @@ position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
 texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 1536, 64, 96)
+region_rect = Rect2(0, 1152, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/lodge_host"]
 visible = false
@@ -247,7 +253,7 @@ position = Vector2(720, 616)
 metadata/dialogue_id = "huangshan.story.lodge_host.08"
 
 [node name="room_attendant" type="Node2D" parent="NPCs"]
-position = Vector2(496, 368)
+position = Vector2(440, 380)
 metadata/dialogue_id = "huangshan.story.room_attendant.10"
 metadata/dialogue_ids = PackedStringArray("huangshan.story.room_attendant.10")
 metadata/locations = PackedStringArray("Lodge room board")
@@ -276,10 +282,11 @@ room_keys = PackedStringArray("huangshan_lodge")
 metadata/draft_encounter_ids = PackedStringArray("huangshan.story.room_attendant.10")
 
 [node name="room_attendant" type="Marker2D" parent="Objectives"]
-position = Vector2(496, 392)
+position = Vector2(440, 404)
 metadata/dialogue_id = "huangshan.story.room_attendant.10"
 
 [node name="lodge_cook" type="Node2D" parent="NPCs"]
+metadata/talk_offset = Vector2(34, 3)
 position = Vector2(336, 144)
 metadata/dialogue_id = "huangshan.story.lodge_cook.19"
 metadata/dialogue_ids = PackedStringArray("huangshan.story.lodge_cook.19")
@@ -301,10 +308,10 @@ text = "Lodge Cook"
 mouse_filter = 2
 
 [node name="InteractionBubble" parent="NPCs/lodge_cook" instance=ExtResource("GreyboxBubble")]
-position = Vector2(0, -84)
-kind = "orange"
-dialogue_id = "huangshan.story.lodge_cook.19"
-interaction_offset = Vector2(0, 84)
+position = Vector2(0, -64)
+kind = "blue"
+dialogue_id = "huangshan.lesson.lodge_cook"
+interaction_offset = Vector2(0, 64)
 room_keys = PackedStringArray("huangshan_lodge")
 metadata/draft_encounter_ids = PackedStringArray("huangshan.story.lodge_cook.19")
 
@@ -371,7 +378,7 @@ room_keys = PackedStringArray("huangshan_lodge")
 metadata/draft_encounter_ids = PackedStringArray()
 
 [node name="ambient_03" type="Node2D" parent="NPCs"]
-position = Vector2(688, 400)
+position = Vector2(704, 427)
 metadata/dialogue_id = "huangshan.fact.huangshan_lodge.ambient_03"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("Lodge and equipment shop")
@@ -814,3 +821,9 @@ collision_mask = 0
 
 [node name="Shape" type="CollisionShape2D" parent="Collisions/Barrier_17_21"]
 shape = SubResource("Rect_24")
+
+[node name="FromNext" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(852, 242)
+
+[node name="DepthTraveller" type="Node2D" parent="."]
+script = ExtResource("DepthPlayer")

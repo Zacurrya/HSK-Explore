@@ -1,4 +1,7 @@
-[gd_scene load_steps=29 format=3]
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/characters/depth_traveller.gd" id="DepthPlayer"]
+
 
 [ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
 
@@ -83,15 +86,18 @@ size = Vector2(768, 96)
 
 [node name="huangshan_shelter" type="Node2D"]
 texture_filter = 1
+y_sort_enabled = true
 metadata/world_width = 896
 metadata/world_height = 704
 metadata/greybox = true
 
 [node name="Environment" type="Node2D" parent="."]
+y_sort_enabled = true
 
 [node name="Terrain" parent="Environment" instance=ExtResource("Terrain")]
 
 [node name="NPCs" type="Node2D" parent="."]
+y_sort_enabled = true
 
 [node name="Collisions" type="Node2D" parent="."]
 
@@ -148,7 +154,7 @@ position = Vector2(112, 232)
 metadata/dialogue_id = "huangshan.story.shelter_guest.11"
 
 [node name="trail_guide" type="Node2D" parent="NPCs"]
-position = Vector2(720, 176)
+position = Vector2(688, 179)
 metadata/dialogue_id = "huangshan.story.trail_guide.12"
 metadata/dialogue_ids = PackedStringArray("huangshan.story.trail_guide.12")
 metadata/locations = PackedStringArray("Shelter")
@@ -158,7 +164,7 @@ position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
 texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 2304, 64, 96)
+region_rect = Rect2(0, 384, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/trail_guide"]
 visible = false
@@ -177,10 +183,11 @@ room_keys = PackedStringArray("huangshan_shelter")
 metadata/draft_encounter_ids = PackedStringArray("huangshan.story.trail_guide.12")
 
 [node name="trail_guide" type="Marker2D" parent="Objectives"]
-position = Vector2(720, 200)
+position = Vector2(688, 203)
 metadata/dialogue_id = "huangshan.story.trail_guide.12"
 
 [node name="unwell_guest" type="Node2D" parent="NPCs"]
+metadata/talk_offset = Vector2(34, 3)
 position = Vector2(176, 528)
 metadata/dialogue_id = "huangshan.story.unwell_guest.13"
 metadata/dialogue_ids = PackedStringArray("huangshan.story.unwell_guest.13", "huangshan.story.unwell_guest.15")
@@ -202,10 +209,10 @@ text = "Unwell Guest"
 mouse_filter = 2
 
 [node name="InteractionBubble" parent="NPCs/unwell_guest" instance=ExtResource("GreyboxBubble")]
-position = Vector2(0, -84)
-kind = "orange"
-dialogue_id = "huangshan.story.unwell_guest.13"
-interaction_offset = Vector2(0, 84)
+position = Vector2(0, -64)
+kind = "blue"
+dialogue_id = "huangshan.lesson.unwell_guest"
+interaction_offset = Vector2(0, 64)
 room_keys = PackedStringArray("huangshan_shelter")
 metadata/draft_encounter_ids = PackedStringArray("huangshan.story.unwell_guest.13", "huangshan.story.unwell_guest.15")
 
@@ -280,7 +287,7 @@ position = Vector2(496, 392)
 metadata/dialogue_id = "huangshan.story.hiker.17"
 
 [node name="ambient_01" type="Node2D" parent="NPCs"]
-position = Vector2(336, 224)
+position = Vector2(303, 195)
 metadata/dialogue_id = "huangshan.fact.huangshan_shelter.ambient_01"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("Fog shelter and courtyard")
@@ -653,3 +660,9 @@ collision_mask = 0
 
 [node name="Shape" type="CollisionShape2D" parent="Collisions/Barrier_2_19"]
 shape = SubResource("Rect_24")
+
+[node name="FromNext" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(790, 210)
+
+[node name="DepthTraveller" type="Node2D" parent="."]
+script = ExtResource("DepthPlayer")

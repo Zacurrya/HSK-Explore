@@ -1,0 +1,194 @@
+[gd_scene format=3]
+
+[sub_resource type="RectangleShape2D" id="Box_0"]
+size = Vector2(1088, 128)
+
+[sub_resource type="RectangleShape2D" id="Box_1"]
+size = Vector2(96, 32)
+
+[sub_resource type="RectangleShape2D" id="Box_2"]
+size = Vector2(64, 64)
+
+[sub_resource type="RectangleShape2D" id="Box_3"]
+size = Vector2(256, 64)
+
+[sub_resource type="RectangleShape2D" id="Box_4"]
+size = Vector2(288, 96)
+
+[sub_resource type="RectangleShape2D" id="Box_5"]
+size = Vector2(160, 32)
+
+[sub_resource type="RectangleShape2D" id="Box_6"]
+size = Vector2(64, 288)
+
+[sub_resource type="RectangleShape2D" id="Box_7"]
+size = Vector2(224, 64)
+
+[sub_resource type="RectangleShape2D" id="Box_8"]
+size = Vector2(96, 128)
+
+[sub_resource type="RectangleShape2D" id="Box_9"]
+size = Vector2(160, 64)
+
+[sub_resource type="RectangleShape2D" id="Box_10"]
+size = Vector2(64, 32)
+
+[sub_resource type="RectangleShape2D" id="Box_11"]
+size = Vector2(64, 160)
+
+[sub_resource type="RectangleShape2D" id="Box_12"]
+size = Vector2(1088, 96)
+
+[node name="Collisions" type="Node2D"]
+
+[node name="Cell_0_0" type="StaticBody2D" parent="."]
+position = Vector2(544, 64)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Cell_0_0"]
+shape = SubResource("Box_0")
+
+[node name="Cell_6_5" type="StaticBody2D" parent="."]
+position = Vector2(240, 176)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Cell_6_5"]
+shape = SubResource("Box_1")
+
+[node name="Cell_28_4" type="StaticBody2D" parent="."]
+position = Vector2(928, 160)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Cell_28_4"]
+shape = SubResource("Box_2")
+
+[node name="Cell_20_8" type="StaticBody2D" parent="."]
+position = Vector2(768, 288)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Cell_20_8"]
+shape = SubResource("Box_3")
+
+[node name="Cell_7_8" type="StaticBody2D" parent="."]
+position = Vector2(368, 304)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Cell_7_8"]
+shape = SubResource("Box_4")
+
+[node name="Cell_20_10" type="StaticBody2D" parent="."]
+position = Vector2(720, 336)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Cell_20_10"]
+shape = SubResource("Box_5")
+
+[node name="Cell_0_4" type="StaticBody2D" parent="."]
+position = Vector2(32, 272)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Cell_0_4"]
+shape = SubResource("Box_6")
+
+[node name="Cell_23_11" type="StaticBody2D" parent="."]
+position = Vector2(768, 384)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Cell_23_11"]
+shape = SubResource("Box_2")
+
+[node name="Cell_32_4" type="StaticBody2D" parent="."]
+position = Vector2(1056, 272)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Cell_32_4"]
+shape = SubResource("Box_6")
+
+[node name="Cell_0_13" type="StaticBody2D" parent="."]
+position = Vector2(112, 448)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Cell_0_13"]
+shape = SubResource("Box_7")
+
+[node name="Cell_11_11" type="StaticBody2D" parent="."]
+position = Vector2(400, 416)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Cell_11_11"]
+shape = SubResource("Box_8")
+
+[node name="Cell_18_13" type="StaticBody2D" parent="."]
+position = Vector2(688, 448)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Cell_18_13"]
+shape = SubResource("Box_7")
+
+[node name="Cell_29_13" type="StaticBody2D" parent="."]
+position = Vector2(1008, 448)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Cell_29_13"]
+shape = SubResource("Box_9")
+
+[node name="Cell_5_17" type="StaticBody2D" parent="."]
+position = Vector2(192, 560)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Cell_5_17"]
+shape = SubResource("Box_10")
+
+[node name="Cell_28_17" type="StaticBody2D" parent="."]
+position = Vector2(944, 560)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Cell_28_17"]
+shape = SubResource("Box_1")
+
+[node name="Cell_10_18" type="StaticBody2D" parent="."]
+position = Vector2(368, 592)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Cell_10_18"]
+shape = SubResource("Box_1")
+
+[node name="Cell_0_15" type="StaticBody2D" parent="."]
+position = Vector2(32, 560)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Cell_0_15"]
+shape = SubResource("Box_11")
+
+[node name="Cell_32_15" type="StaticBody2D" parent="."]
+position = Vector2(1056, 560)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Cell_32_15"]
+shape = SubResource("Box_11")
+
+[node name="Cell_0_20" type="StaticBody2D" parent="."]
+position = Vector2(544, 688)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Cell_0_20"]
+shape = SubResource("Box_12")
