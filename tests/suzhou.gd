@@ -69,7 +69,7 @@ func _run() -> void:
 		assert(g.words_since_recall.size()<=3)
 		if g.walking:
 			if su.visited("complete"):
-				assert(rounds==7 and mapped)
+				assert(rounds==7 and mapped and su.visited("stamp_checked"))
 				assert(g.art.day.departed and g.art.visible and counts==3 and missed)
 				if replay:
 					assert(preload("res://scripts/journey/word_book.gd").new().file.get_value("visited_suzhou","complete"))
@@ -123,7 +123,7 @@ func _run() -> void:
 				break
 			if button.text=="Explore Suzhou" and not mapped:
 				continue
-			if (button.text in ["Passport","Continue","Explore Suzhou","Replay escape","Try again","她","她们","他们"] or str(button.name).begins_with("HanziChoice")) and button.is_visible_in_tree():
+			if (button.text in ["Stamp book","Check the pocket","Find help","Continue","Explore Suzhou","Replay escape","Try again","她","她们","他们"] or str(button.name).begins_with("HanziChoice")) and button.is_visible_in_tree():
 				button.pressed.emit()
 				break
 	push_error("Stopped in "+route.stage+" / "+str(g.current))

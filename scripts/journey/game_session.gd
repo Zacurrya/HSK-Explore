@@ -1010,7 +1010,7 @@ func _finish_tao_buzz() -> void:
 		tao_buzz.queue_free()
 	tao_buzz = null
 
-func _tao_message(message: String, next: Callable) -> void:
+func _tao_message(message: String, next: Callable, resume_open := false) -> void:
 	# The authored sequence only requests its next message after Continue.
 	if message == tao_alert_text:
 		return
@@ -1018,6 +1018,10 @@ func _tao_message(message: String, next: Callable) -> void:
 	tao_alert_text = message
 	tao_alert_version += 1
 	var version := tao_alert_version
+	if resume_open:
+		# Continue a delivered, unacknowledged message without a second buzz.
+		_show_tao_message(message,next,version)
+		return
 	var room := art.room
 	var stage: String = chapter.stage
 	art.phone_buzzing = true
@@ -1034,14 +1038,19 @@ func _tao_message(message: String, next: Callable) -> void:
 		_dismiss_tao_alert()
 		return
 	_finish_tao_buzz()
-	_panel(Rect2(158,214,315,112))
+	_show_tao_message(message,next,version)
+
+func _show_tao_message(message: String, next: Callable, version: int) -> void:
+	# Keep the crest and the player’s face clear when looking back down Wumen Bridge.
+	var top := 232 if chapter.stage==chapter.suzhou.AFTERGLOW else 214
+	_panel(Rect2(158,top,315,112))
 	var tail := Polygon2D.new()
-	tail.polygon = PackedVector2Array([Vector2(180,324),Vector2(202,324),Vector2(180,339)])
+	tail.polygon = PackedVector2Array([Vector2(180,top+110),Vector2(202,top+110),Vector2(180,top+125)])
 	tail.color = Color("#08090beb")
 	ui.add_child(tail)
-	_label("LIN TAO",Rect2(176,220,280,17),11,MINT)
-	_label(message,Rect2(170,238,288,45),13)
-	chat_primary = _button("Continue",Rect2(357,291,98,25),func():
+	_label("LIN TAO",Rect2(176,top+6,280,17),11,MINT)
+	_label(message,Rect2(170,top+24,288,45),13)
+	chat_primary = _button("Continue",Rect2(357,top+77,98,25),func():
 		if version != tao_alert_version:
 			return
 		_clear()

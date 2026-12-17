@@ -1,6 +1,6 @@
 @tool
 extends "res://tools/generate_shanghai_expansion.gd"
-## Restore missing native workshop and road scenes. Never overwrites editor changes.
+## Restore missing road scenes only. The Panmen yard is authored in build_suzhou_afterglow.py.
 const ROAD_RECIPE := "res://tools/recipes/moped_road_stops.json"
 
 func _run() -> void:

@@ -1,432 +1,325 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="SharedBubble"]
+[ext_resource type="TileSet" path="res://assets/tilesets/suzhou_afterglow.tres" id="TileSet"]
+[ext_resource type="Texture2D" path="res://assets/art/props/panmen/wumen_moat_props.png" id="Wumen"]
+[ext_resource type="Texture2D" path="res://assets/art/props/panmen/afterglow.png" id="Art"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
-[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="1_yrykx"]
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="Bubble"]
+[ext_resource type="Texture2D" path="res://assets/art/vehicles/electric_moped.png" id="Moped"]
+[ext_resource type="Script" path="res://scripts/chapter_03_suzhou/repair_yard.gd" id="Daybreak"]
 
-[node name="suzhou_moped_shop" type="Node2D" unique_id=1363460931]
+[sub_resource type="RectangleShape2D" id="Unit"]
+size = Vector2(2, 2)
+
+[node name="suzhou_moped_shop" type="Node2D"]
 texture_filter = 1
-metadata/world_width = 960.0
-metadata/world_height = 416.0
-metadata/scroll_x = true
-metadata/world_origin_x = 0
+metadata/world_width = 960
+metadata/world_height = 416
 metadata/native_click_navigation = true
-metadata/native_chunks = PackedStringArray("airport_floor", "shanghai_native")
+metadata/native_chunks = PackedStringArray("airport_floor", "shanghai_native", "panmen_evening")
+script = ExtResource("Daybreak")
 
-[node name="Environment" type="Node2D" parent="." unique_id=1833072033]
+[node name="Environment" type="Node2D" parent="."]
+z_index = -4
 
-[node name="FullBleed" type="ColorRect" parent="Environment" unique_id=1116542993]
-offset_right = 960.0
-offset_bottom = 416.0
-mouse_filter = 2
-color = Color(0.78431374, 0.7294118, 0.61960787, 1)
+[node name="NPCs" type="Node2D" parent="."]
 
-[node name="Horizon" type="ColorRect" parent="Environment" unique_id=541868419]
-offset_top = 93.0
-offset_right = 960.0
-offset_bottom = 216.0
-mouse_filter = 2
-color = Color(0.34509805, 0.3019608, 0.34509805, 1)
+[node name="Objectives" type="Node2D" parent="."]
 
-[node name="FarVerge" type="ColorRect" parent="Environment" unique_id=115463278]
-offset_top = 189.0
-offset_right = 960.0
-offset_bottom = 240.0
-mouse_filter = 2
-color = Color(0.7019608, 0.5647059, 0.47058824, 1)
+[node name="SpawnPoints" type="Node2D" parent="."]
 
-[node name="RoadShoulder" type="ColorRect" parent="Environment" unique_id=952704117]
-offset_top = 225.0
-offset_right = 960.0
-offset_bottom = 337.0
-mouse_filter = 2
-color = Color(0.7411765, 0.69803923, 0.627451, 1)
+[node name="Exits" type="Node2D" parent="."]
 
-[node name="RoadSurface" type="ColorRect" parent="Environment" unique_id=2016263598]
-offset_top = 232.0
-offset_right = 960.0
-offset_bottom = 329.0
-mouse_filter = 2
-color = Color(0.4117647, 0.3882353, 0.40392157, 1)
+[node name="Collisions" type="Node2D" parent="."]
 
-[node name="NearVerge" type="ColorRect" parent="Environment" unique_id=2092942045]
-offset_top = 337.0
-offset_right = 960.0
-offset_bottom = 416.0
-mouse_filter = 2
-color = Color(0.53333336, 0.47058824, 0.45882353, 1)
+[node name="Horizon" type="Node2D" parent="Environment"]
 
-[node name="DistantBank0" type="ColorRect" parent="Environment" unique_id=1786235289]
-offset_top = 132.0
-offset_right = 96.0
-offset_bottom = 192.0
-mouse_filter = 2
-color = Color(0.6666667, 0.57254905, 0.49019608, 1)
+[node name="Dawn" type="Node2D" parent="Environment/Horizon"]
 
-[node name="RoadLine0" type="ColorRect" parent="Environment" unique_id=772970491]
-offset_left = 11.0
-offset_top = 278.0
-offset_right = 50.0
-offset_bottom = 280.0
-mouse_filter = 2
-color = Color(0.7254902, 0.68235296, 0.6313726, 1)
+[node name="Dusk" type="Node2D" parent="Environment/Horizon"]
 
-[node name="FarGrass0" type="ColorRect" parent="Environment" unique_id=718452555]
-offset_left = 12.0
-offset_top = 207.0
-offset_right = 46.0
-offset_bottom = 210.0
-mouse_filter = 2
-color = Color(0.6666667, 0.57254905, 0.49019608, 1)
+[node name="Morning0" type="Sprite2D" parent="Environment/Horizon/Dawn"]
+position = Vector2(0, 0)
+centered = false
+texture = ExtResource("Art")
+region_enabled = true
+region_rect = Rect2(640, 0, 640, 160)
 
-[node name="NearGrass0" type="ColorRect" parent="Environment" unique_id=1549482273]
-offset_left = 56.0
-offset_top = 350.0
-offset_right = 79.0
-offset_bottom = 354.0
-mouse_filter = 2
-color = Color(0.6666667, 0.57254905, 0.49019608, 1)
+[node name="Sky0" type="Sprite2D" parent="Environment/Horizon/Dusk"]
+position = Vector2(0, 0)
+centered = false
+texture = ExtResource("Art")
+region_enabled = true
+region_rect = Rect2(0, 0, 640, 160)
 
-[node name="DistantBank1" type="ColorRect" parent="Environment" unique_id=299621082]
-offset_left = 96.0
-offset_top = 110.0
-offset_right = 192.0
-offset_bottom = 170.0
-mouse_filter = 2
-color = Color(0.6666667, 0.57254905, 0.49019608, 1)
+[node name="Morning640" type="Sprite2D" parent="Environment/Horizon/Dawn"]
+position = Vector2(640, 0)
+centered = false
+texture = ExtResource("Art")
+region_enabled = true
+region_rect = Rect2(640, 0, 640, 160)
 
-[node name="RoadLine1" type="ColorRect" parent="Environment" unique_id=689582952]
-offset_left = 107.0
-offset_top = 278.0
-offset_right = 146.0
-offset_bottom = 280.0
-mouse_filter = 2
-color = Color(0.7254902, 0.68235296, 0.6313726, 1)
+[node name="Sky640" type="Sprite2D" parent="Environment/Horizon/Dusk"]
+position = Vector2(640, 0)
+centered = false
+texture = ExtResource("Art")
+region_enabled = true
+region_rect = Rect2(0, 0, 640, 160)
 
-[node name="FarGrass1" type="ColorRect" parent="Environment" unique_id=891241321]
-offset_left = 108.0
-offset_top = 207.0
-offset_right = 142.0
-offset_bottom = 210.0
-mouse_filter = 2
-color = Color(0.6666667, 0.57254905, 0.49019608, 1)
+[node name="Town" type="Node2D" parent="Environment"]
+modulate = Color(0.83, 0.79, 0.97, 1)
 
-[node name="NearGrass1" type="ColorRect" parent="Environment" unique_id=830295255]
-offset_left = 152.0
-offset_top = 350.0
-offset_right = 175.0
-offset_bottom = 354.0
-mouse_filter = 2
-color = Color(0.6666667, 0.57254905, 0.49019608, 1)
+[node name="Rooftops0" type="Sprite2D" parent="Environment/Town"]
+position = Vector2(0, 51)
+centered = false
+texture = ExtResource("Wumen")
+region_enabled = true
+region_rect = Rect2(112, 1024, 512, 96)
+modulate = Color(0.49, 0.53, 0.77, 1)
 
-[node name="DistantBank2" type="ColorRect" parent="Environment" unique_id=2135507259]
-offset_left = 192.0
-offset_top = 139.0
-offset_right = 288.0
-offset_bottom = 199.0
-mouse_filter = 2
-color = Color(0.6666667, 0.57254905, 0.49019608, 1)
+[node name="Rooftops512" type="Sprite2D" parent="Environment/Town"]
+position = Vector2(512, 51)
+centered = false
+texture = ExtResource("Wumen")
+region_enabled = true
+region_rect = Rect2(112, 1024, 512, 96)
+modulate = Color(0.49, 0.53, 0.77, 1)
 
-[node name="RoadLine2" type="ColorRect" parent="Environment" unique_id=1867545164]
-offset_left = 203.0
-offset_top = 278.0
-offset_right = 242.0
-offset_bottom = 280.0
-mouse_filter = 2
-color = Color(0.7254902, 0.68235296, 0.6313726, 1)
+[node name="Ruiguang" type="Sprite2D" parent="Environment/Town"]
+position = Vector2(277, 16)
+centered = false
+texture = ExtResource("Wumen")
+region_enabled = true
+region_rect = Rect2(0, 1024, 100, 150)
+modulate = Color(0.69, 0.69, 0.88, 1)
 
-[node name="FarGrass2" type="ColorRect" parent="Environment" unique_id=152299772]
-offset_left = 204.0
-offset_top = 207.0
-offset_right = 238.0
-offset_bottom = 210.0
-mouse_filter = 2
-color = Color(0.6666667, 0.57254905, 0.49019608, 1)
+[node name="WorkshopCourt" type="TileMapLayer" parent="Environment/Town"]
+tile_map_data = PackedByteArray("AAAAAAQAAAADAAMAAAAAAAUAAAABAAMAAAAAAAYAAAADAAMAAAAAAAcAAAAFAAUAAAAAAAgAAAAEAAAAAAAAAAkAAAAFAAAAAAAAAAoAAAAEAAUAAAAAAAsAAAACAAMAAAAAAAwAAAAAAAMAAAABAAQAAAADAAMAAAABAAUAAAABAAMAAAABAAYAAAADAAMAAAABAAcAAAAFAAUAAAABAAgAAAAHAAAAAAABAAkAAAAEAAAAAAABAAoAAAAEAAUAAAABAAsAAAABAAMAAAABAAwAAAABAAMAAAACAAQAAAADAAMAAAACAAUAAAAAAAMAAAACAAYAAAABAAMAAAACAAcAAAAEAAUAAAACAAgAAAAFAAAAAAACAAkAAAAFAAAAAAACAAoAAAAEAAUAAAACAAsAAAACAAMAAAACAAwAAAACAAMAAAADAAQAAAACAAMAAAADAAUAAAACAAMAAAADAAYAAAADAAMAAAADAAcAAAAFAAUAAAADAAgAAAAEAAAAAAADAAkAAAAGAAAAAAADAAoAAAAFAAUAAAADAAsAAAADAAMAAAADAAwAAAABAAMAAAAEAAQAAAABAAMAAAAEAAUAAAACAAMAAAAEAAYAAAABAAMAAAAEAAcAAAAEAAUAAAAEAAgAAAAHAAAAAAAEAAkAAAAFAAAAAAAEAAoAAAAFAAUAAAAEAAsAAAABAAMAAAAEAAwAAAADAAMAAAAFAAQAAAADAAMAAAAFAAUAAAACAAMAAAAFAAYAAAABAAMAAAAFAAcAAAAEAAUAAAAFAAgAAAAFAAAAAAAFAAkAAAAHAAAAAAAFAAoAAAAEAAUAAAAFAAsAAAACAAMAAAAFAAwAAAAAAAMAAAAGAAQAAAABAAMAAAAGAAUAAAABAAMAAAAGAAYAAAABAAMAAAAGAAcAAAAFAAUAAAAGAAgAAAAEAAAAAAAGAAkAAAAFAAAAAAAGAAoAAAAEAAUAAAAGAAsAAAACAAMAAAAGAAwAAAADAAMAAAAHAAQAAAADAAMAAAAHAAUAAAAAAAMAAAAHAAYAAAAAAAMAAAAHAAcAAAAEAAUAAAAHAAgAAAAHAAAAAAAHAAkAAAAFAAAAAAAHAAoAAAAFAAUAAAAHAAsAAAAAAAMAAAAHAAwAAAAAAAMAAAAIAAQAAAABAAMAAAAIAAUAAAACAAMAAAAIAAYAAAAAAAMAAAAIAAcAAAAEAAUAAAAIAAgAAAAHAAAAAAAIAAkAAAAEAAAAAAAIAAoAAAAEAAUAAAAIAAsAAAACAAMAAAAIAAwAAAACAAMAAAAJAAQAAAACAAMAAAAJAAUAAAABAAMAAAAJAAYAAAADAAMAAAAJAAcAAAAEAAUAAAAJAAgAAAAEAAAAAAAJAAkAAAAFAAAAAAAJAAoAAAAFAAUAAAAJAAsAAAACAAMAAAAJAAwAAAADAAMAAAAKAAQAAAADAAMAAAAKAAUAAAACAAMAAAAKAAYAAAABAAMAAAAKAAcAAAAFAAUAAAAKAAgAAAAEAAAAAAAKAAkAAAAEAAAAAAAKAAoAAAAEAAUAAAAKAAsAAAADAAMAAAAKAAwAAAAAAAMAAAALAAQAAAAAAAMAAAALAAUAAAADAAMAAAALAAYAAAADAAMAAAALAAcAAAAEAAUAAAALAAgAAAAFAAAAAAALAAkAAAAGAAAAAAALAAoAAAAEAAUAAAALAAsAAAAAAAMAAAALAAwAAAAAAAMAAAAMAAQAAAABAAMAAAAMAAUAAAACAAMAAAAMAAYAAAABAAMAAAAMAAcAAAAFAAUAAAAMAAgAAAAHAAAAAAAMAAkAAAAHAAAAAAAMAAoAAAAEAAUAAAAMAAsAAAADAAMAAAAMAAwAAAABAAMAAAANAAQAAAABAAMAAAANAAUAAAADAAMAAAANAAYAAAABAAMAAAANAAcAAAAEAAUAAAANAAgAAAAEAAAAAAANAAkAAAAEAAAAAAANAAoAAAAFAAUAAAANAAsAAAADAAMAAAANAAwAAAABAAMAAAAOAAQAAAABAAMAAAAOAAUAAAABAAMAAAAOAAYAAAADAAMAAAAOAAcAAAAFAAUAAAAOAAgAAAAEAAAAAAAOAAkAAAAFAAAAAAAOAAoAAAAFAAUAAAAOAAsAAAACAAMAAAAOAAwAAAADAAMAAAAPAAQAAAAAAAMAAAAPAAUAAAADAAMAAAAPAAYAAAACAAMAAAAPAAcAAAAEAAUAAAAPAAgAAAAEAAAAAAAPAAkAAAAHAAAAAAAPAAoAAAAFAAUAAAAPAAsAAAACAAMAAAAPAAwAAAABAAMAAAAQAAQAAAABAAMAAAAQAAUAAAABAAMAAAAQAAYAAAABAAMAAAAQAAcAAAAFAAUAAAAQAAgAAAAHAAAAAAAQAAkAAAAEAAAAAAAQAAoAAAAEAAUAAAAQAAsAAAACAAMAAAAQAAwAAAADAAMAAAARAAQAAAAAAAMAAAARAAUAAAADAAMAAAARAAYAAAABAAMAAAARAAcAAAAFAAUAAAARAAgAAAAEAAAAAAARAAkAAAAHAAAAAAARAAoAAAAFAAUAAAARAAsAAAACAAMAAAARAAwAAAABAAMAAAASAAQAAAABAAMAAAASAAUAAAACAAMAAAASAAYAAAADAAMAAAASAAcAAAAFAAUAAAASAAgAAAAGAAAAAAASAAkAAAAFAAAAAAASAAoAAAAFAAUAAAASAAsAAAAAAAMAAAASAAwAAAADAAMAAAATAAQAAAABAAMAAAATAAUAAAABAAMAAAATAAYAAAABAAMAAAATAAcAAAAEAAUAAAATAAgAAAAHAAAAAAATAAkAAAAGAAAAAAATAAoAAAAFAAUAAAATAAsAAAABAAMAAAATAAwAAAADAAMAAAAUAAQAAAABAAMAAAAUAAUAAAADAAMAAAAUAAYAAAABAAMAAAAUAAcAAAAEAAUAAAAUAAgAAAAGAAAAAAAUAAkAAAAFAAAAAAAUAAoAAAAEAAUAAAAUAAsAAAAAAAMAAAAUAAwAAAAAAAMAAAAVAAQAAAACAAMAAAAVAAUAAAADAAMAAAAVAAYAAAACAAMAAAAVAAcAAAAFAAUAAAAVAAgAAAAGAAAAAAAVAAkAAAAGAAAAAAAVAAoAAAAEAAUAAAAVAAsAAAADAAMAAAAVAAwAAAADAAMAAAAWAAQAAAADAAMAAAAWAAUAAAABAAMAAAAWAAYAAAADAAMAAAAWAAcAAAAEAAUAAAAWAAgAAAAGAAAAAAAWAAkAAAAGAAAAAAAWAAoAAAAEAAUAAAAWAAsAAAADAAMAAAAWAAwAAAACAAMAAAAXAAQAAAACAAMAAAAXAAUAAAADAAMAAAAXAAYAAAAAAAMAAAAXAAcAAAAFAAUAAAAXAAgAAAAHAAAAAAAXAAkAAAAHAAAAAAAXAAoAAAAEAAUAAAAXAAsAAAACAAMAAAAXAAwAAAADAAMAAAAYAAQAAAAAAAMAAAAYAAUAAAADAAMAAAAYAAYAAAADAAMAAAAYAAcAAAAFAAUAAAAYAAgAAAAFAAAAAAAYAAkAAAAEAAAAAAAYAAoAAAAEAAUAAAAYAAsAAAABAAMAAAAYAAwAAAACAAMAAAAZAAQAAAABAAMAAAAZAAUAAAAAAAMAAAAZAAYAAAAAAAMAAAAZAAcAAAAEAAUAAAAZAAgAAAAFAAAAAAAZAAkAAAAEAAAAAAAZAAoAAAAEAAUAAAAZAAsAAAADAAMAAAAZAAwAAAAAAAMAAAAaAAQAAAACAAMAAAAaAAUAAAACAAMAAAAaAAYAAAABAAMAAAAaAAcAAAAEAAUAAAAaAAgAAAAGAAAAAAAaAAkAAAAEAAAAAAAaAAoAAAAFAAUAAAAaAAsAAAACAAMAAAAaAAwAAAAAAAMAAAAbAAQAAAACAAMAAAAbAAUAAAADAAMAAAAbAAYAAAAAAAMAAAAbAAcAAAAEAAUAAAAbAAgAAAAFAAAAAAAbAAkAAAAHAAAAAAAbAAoAAAAFAAUAAAAbAAsAAAADAAMAAAAbAAwAAAABAAMAAAAcAAQAAAADAAMAAAAcAAUAAAABAAMAAAAcAAYAAAADAAMAAAAcAAcAAAAFAAUAAAAcAAgAAAAEAAAAAAAcAAkAAAAHAAAAAAAcAAoAAAAFAAUAAAAcAAsAAAABAAMAAAAcAAwAAAACAAMAAAAdAAQAAAACAAMAAAAdAAUAAAAAAAMAAAAdAAYAAAADAAMAAAAdAAcAAAAFAAUAAAAdAAgAAAAFAAAAAAAdAAkAAAAHAAAAAAAdAAoAAAAFAAUAAAAdAAsAAAADAAMAAAAdAAwAAAADAAMAAAA=")
+tile_set = ExtResource("TileSet")
 
-[node name="NearGrass2" type="ColorRect" parent="Environment" unique_id=1779582007]
-offset_left = 248.0
-offset_top = 350.0
-offset_right = 271.0
-offset_bottom = 354.0
-mouse_filter = 2
-color = Color(0.6666667, 0.57254905, 0.49019608, 1)
+[node name="Drain" type="TileMapLayer" parent="Environment/Town"]
+tile_map_data = PackedByteArray("AAAAAAoAAAAGAAUAAAABAAoAAAAGAAUAAAACAAoAAAAGAAUAAAADAAoAAAAGAAUAAAAEAAoAAAAGAAUAAAAFAAoAAAAGAAUAAAAGAAoAAAAGAAUAAAAHAAoAAAAGAAUAAAAIAAoAAAAGAAUAAAAJAAoAAAAGAAUAAAAKAAoAAAAGAAUAAAALAAoAAAAGAAUAAAAMAAoAAAAGAAUAAAANAAoAAAAGAAUAAAAOAAoAAAAGAAUAAAAPAAoAAAAGAAUAAAAQAAoAAAAGAAUAAAARAAoAAAAGAAUAAAASAAoAAAAGAAUAAAATAAoAAAAGAAUAAAAUAAoAAAAGAAUAAAAVAAoAAAAGAAUAAAAWAAoAAAAGAAUAAAAXAAoAAAAGAAUAAAAYAAoAAAAGAAUAAAAZAAoAAAAGAAUAAAAaAAoAAAAGAAUAAAAbAAoAAAAGAAUAAAAcAAoAAAAGAAUAAAAdAAoAAAAGAAUAAAA=")
+tile_set = ExtResource("TileSet")
 
-[node name="DistantBank3" type="ColorRect" parent="Environment" unique_id=942060974]
-offset_left = 288.0
-offset_top = 117.0
-offset_right = 384.0
-offset_bottom = 177.0
-mouse_filter = 2
-color = Color(0.6666667, 0.57254905, 0.49019608, 1)
+[node name="LoadingApron" type="TileMapLayer" parent="Environment/Town"]
+tile_map_data = PackedByteArray("AAAQAAcAAAABAAAAAAAQAAgAAAADAAAAAAAQAAkAAAACAAAAAAARAAcAAAAAAAAAAAARAAgAAAAAAAAAAAARAAkAAAACAAAAAAASAAcAAAACAAAAAAASAAgAAAAAAAAAAAASAAkAAAACAAAAAAATAAcAAAADAAAAAAATAAgAAAACAAAAAAATAAkAAAABAAAAAAAUAAcAAAACAAAAAAAUAAgAAAABAAAAAAAUAAkAAAACAAAAAAAVAAcAAAADAAAAAAAVAAgAAAAAAAAAAAAVAAkAAAABAAAAAAAWAAcAAAACAAAAAAAWAAgAAAAAAAAAAAAWAAkAAAABAAAAAAAXAAcAAAAAAAAAAAAXAAgAAAAAAAAAAAAXAAkAAAAAAAAAAAAYAAcAAAACAAAAAAAYAAgAAAADAAAAAAAYAAkAAAADAAAAAAAZAAcAAAADAAAAAAAZAAgAAAAAAAAAAAAZAAkAAAACAAAAAAAaAAcAAAADAAAAAAAaAAgAAAAAAAAAAAAaAAkAAAABAAAAAAAbAAcAAAADAAAAAAAbAAgAAAACAAAAAAAbAAkAAAACAAAAAAA=")
+tile_set = ExtResource("TileSet")
 
-[node name="RoadLine3" type="ColorRect" parent="Environment" unique_id=314017158]
-offset_left = 299.0
-offset_top = 278.0
-offset_right = 338.0
-offset_bottom = 280.0
-mouse_filter = 2
-color = Color(0.7254902, 0.68235296, 0.6313726, 1)
+[node name="PlasterReturn" type="TileMapLayer" parent="Environment/Town"]
+tile_map_data = PackedByteArray("AAAGAAQAAAABAAQAAAAGAAUAAAABAAQAAAAGAAYAAAABAAQAAAAHAAQAAAAAAAQAAAAHAAUAAAAAAAQAAAAHAAYAAAADAAQAAAAIAAQAAAAAAAQAAAAIAAUAAAAAAAQAAAAIAAYAAAADAAQAAAAJAAQAAAAAAAQAAAAJAAUAAAAAAAQAAAAJAAYAAAADAAQAAAAKAAQAAAAAAAQAAAAKAAUAAAAAAAQAAAAKAAYAAAADAAQAAAALAAQAAAAAAAQAAAALAAUAAAAAAAQAAAALAAYAAAADAAQAAAAMAAQAAAAAAAQAAAAMAAUAAAAAAAQAAAAMAAYAAAADAAQAAAANAAQAAAAAAAQAAAANAAUAAAAAAAQAAAANAAYAAAADAAQAAAAOAAQAAAACAAQAAAAOAAUAAAACAAQAAAAOAAYAAAACAAQAAAA=")
+tile_set = ExtResource("TileSet")
 
-[node name="FarGrass3" type="ColorRect" parent="Environment" unique_id=96807962]
-offset_left = 300.0
-offset_top = 207.0
-offset_right = 334.0
-offset_bottom = 210.0
-mouse_filter = 2
-color = Color(0.6666667, 0.57254905, 0.49019608, 1)
+[node name="SparePartsShutter" type="TileMapLayer" parent="Environment/Town"]
+tile_map_data = PackedByteArray("AAAJAAUAAAAAAAUAAAAJAAYAAAAAAAUAAAAKAAUAAAABAAUAAAAKAAYAAAADAAUAAAALAAUAAAABAAUAAAALAAYAAAADAAUAAAAMAAUAAAACAAUAAAAMAAYAAAACAAUAAAA=")
+tile_set = ExtResource("TileSet")
 
-[node name="NearGrass3" type="ColorRect" parent="Environment" unique_id=1519240966]
-offset_left = 344.0
-offset_top = 350.0
-offset_right = 367.0
-offset_bottom = 354.0
-mouse_filter = 2
-color = Color(0.6666667, 0.57254905, 0.49019608, 1)
+[node name="BackRoof" type="TileMapLayer" parent="Environment/Town"]
+tile_map_data = PackedByteArray("AAAGAAQAAAAGAAQAAAAHAAQAAAAEAAQAAAAIAAQAAAAEAAQAAAAJAAQAAAAEAAQAAAAKAAQAAAAEAAQAAAALAAQAAAAEAAQAAAAMAAQAAAAEAAQAAAANAAQAAAAEAAQAAAAOAAQAAAAHAAQAAAA=")
+tile_set = ExtResource("TileSet")
 
-[node name="DistantBank4" type="ColorRect" parent="Environment" unique_id=368378437]
-offset_left = 384.0
-offset_top = 146.0
-offset_right = 480.0
-offset_bottom = 206.0
-mouse_filter = 2
-color = Color(0.6666667, 0.57254905, 0.49019608, 1)
+[node name="Landing" type="Sprite2D" parent="Environment/Town"]
+position = Vector2(-5, 35)
+centered = false
+texture = ExtResource("Wumen")
+region_enabled = true
+region_rect = Rect2(0, 0, 224, 192)
+modulate = Color(0.69, 0.69, 0.88, 1)
 
-[node name="RoadLine4" type="ColorRect" parent="Environment" unique_id=1020877635]
-offset_left = 395.0
-offset_top = 278.0
-offset_right = 434.0
-offset_bottom = 280.0
-mouse_filter = 2
-color = Color(0.7254902, 0.68235296, 0.6313726, 1)
+[node name="VerandaShadow" type="Sprite2D" parent="Environment/Town"]
+position = Vector2(27, 205)
+centered = false
+texture = ExtResource("Wumen")
+region_enabled = true
+region_rect = Rect2(672, 624, 224, 64)
 
-[node name="FarGrass4" type="ColorRect" parent="Environment" unique_id=1007062990]
-offset_left = 396.0
-offset_top = 207.0
-offset_right = 430.0
-offset_bottom = 210.0
-mouse_filter = 2
-color = Color(0.6666667, 0.57254905, 0.49019608, 1)
+[node name="PeachTree" type="Sprite2D" parent="Environment/Town"]
+position = Vector2(144, 20)
+centered = false
+texture = ExtResource("Wumen")
+region_enabled = true
+region_rect = Rect2(448, 480, 224, 144)
+modulate = Color(0.69, 0.69, 0.88, 1)
 
-[node name="NearGrass4" type="ColorRect" parent="Environment" unique_id=746011149]
-offset_left = 440.0
-offset_top = 350.0
-offset_right = 463.0
-offset_bottom = 354.0
-mouse_filter = 2
-color = Color(0.6666667, 0.57254905, 0.49019608, 1)
+[node name="BackWallTrellis" type="Sprite2D" parent="Environment/Town"]
+position = Vector2(422, 180)
+centered = false
+texture = ExtResource("Wumen")
+region_enabled = true
+region_rect = Rect2(0, 624, 112, 48)
 
-[node name="DistantBank5" type="ColorRect" parent="Environment" unique_id=322399509]
-offset_left = 480.0
-offset_top = 124.0
-offset_right = 576.0
-offset_bottom = 184.0
-mouse_filter = 2
-color = Color(0.6666667, 0.57254905, 0.49019608, 1)
+[node name="Household" type="Sprite2D" parent="Environment/Town"]
+position = Vector2(820, 36)
+centered = false
+texture = ExtResource("Wumen")
+region_enabled = true
+region_rect = Rect2(224, 0, 224, 192)
+modulate = Color(0.69, 0.69, 0.88, 1)
 
-[node name="RoadLine5" type="ColorRect" parent="Environment" unique_id=664488833]
-offset_left = 491.0
-offset_top = 278.0
-offset_right = 530.0
-offset_bottom = 280.0
-mouse_filter = 2
-color = Color(0.7254902, 0.68235296, 0.6313726, 1)
+[node name="Bench" type="Sprite2D" parent="Environment/Town"]
+position = Vector2(135, 197)
+centered = false
+texture = ExtResource("Art")
+region_enabled = true
+region_rect = Rect2(936, 196, 112, 40)
 
-[node name="FarGrass5" type="ColorRect" parent="Environment" unique_id=395167793]
-offset_left = 492.0
-offset_top = 207.0
-offset_right = 526.0
-offset_bottom = 210.0
-mouse_filter = 2
-color = Color(0.6666667, 0.57254905, 0.49019608, 1)
+[node name="Signpost" type="Sprite2D" parent="Environment/Town"]
+position = Vector2(17, 137)
+centered = false
+texture = ExtResource("Wumen")
+region_enabled = true
+region_rect = Rect2(832, 0, 64, 104)
 
-[node name="NearGrass5" type="ColorRect" parent="Environment" unique_id=1165631016]
-offset_left = 536.0
-offset_top = 350.0
-offset_right = 559.0
-offset_bottom = 354.0
-mouse_filter = 2
-color = Color(0.6666667, 0.57254905, 0.49019608, 1)
+[node name="LanternPot" type="Sprite2D" parent="Environment/Town"]
+position = Vector2(61, 146)
+centered = false
+texture = ExtResource("Wumen")
+region_enabled = true
+region_rect = Rect2(976, 1120, 64, 96)
 
-[node name="DistantBank6" type="ColorRect" parent="Environment" unique_id=535111967]
-offset_left = 576.0
-offset_top = 153.0
-offset_right = 672.0
-offset_bottom = 213.0
-mouse_filter = 2
-color = Color(0.6666667, 0.57254905, 0.49019608, 1)
+[node name="Tyres" type="Sprite2D" parent="Environment/Town"]
+position = Vector2(274, 192)
+centered = false
+texture = ExtResource("Art")
+region_enabled = true
+region_rect = Rect2(0, 320, 64, 48)
 
-[node name="RoadLine6" type="ColorRect" parent="Environment" unique_id=1655688070]
-offset_left = 587.0
-offset_top = 278.0
-offset_right = 626.0
-offset_bottom = 280.0
-mouse_filter = 2
-color = Color(0.7254902, 0.68235296, 0.6313726, 1)
+[node name="WheelStand" type="Sprite2D" parent="Environment/Town"]
+position = Vector2(368, 186)
+centered = false
+texture = ExtResource("Art")
+region_enabled = true
+region_rect = Rect2(0, 320, 64, 48)
+modulate = Color(0.69, 0.69, 0.88, 1)
 
-[node name="FarGrass6" type="ColorRect" parent="Environment" unique_id=1378500526]
-offset_left = 588.0
-offset_top = 207.0
-offset_right = 622.0
-offset_bottom = 210.0
-mouse_filter = 2
-color = Color(0.6666667, 0.57254905, 0.49019608, 1)
+[node name="ApronShadow" type="Sprite2D" parent="Environment/Town"]
+position = Vector2(616, 222)
+centered = false
+texture = ExtResource("Art")
+region_enabled = true
+region_rect = Rect2(320, 320, 144, 48)
 
-[node name="NearGrass6" type="ColorRect" parent="Environment" unique_id=1323522946]
-offset_left = 632.0
-offset_top = 350.0
-offset_right = 655.0
-offset_bottom = 354.0
-mouse_filter = 2
-color = Color(0.6666667, 0.57254905, 0.49019608, 1)
+[node name="Workshop" type="Sprite2D" parent="Environment/Town"]
+position = Vector2(474, 39)
+centered = false
+texture = ExtResource("Art")
+region_enabled = true
+region_rect = Rect2(480, 160, 448, 192)
 
-[node name="DistantBank7" type="ColorRect" parent="Environment" unique_id=727556271]
-offset_left = 672.0
-offset_top = 131.0
-offset_right = 768.0
-offset_bottom = 191.0
-mouse_filter = 2
-color = Color(0.6666667, 0.57254905, 0.49019608, 1)
+[node name="WorkshopLight" type="Sprite2D" parent="Environment/Town"]
+position = Vector2(513, 217)
+centered = false
+texture = ExtResource("Art")
+region_enabled = true
+region_rect = Rect2(160, 320, 144, 48)
 
-[node name="RoadLine7" type="ColorRect" parent="Environment" unique_id=1260477711]
-offset_left = 683.0
-offset_top = 278.0
-offset_right = 722.0
-offset_bottom = 280.0
-mouse_filter = 2
-color = Color(0.7254902, 0.68235296, 0.6313726, 1)
+[node name="Lantern" type="Sprite2D" parent="Environment/Town"]
+position = Vector2(788, 218)
+centered = false
+texture = ExtResource("Art")
+region_enabled = true
+region_rect = Rect2(160, 320, 144, 48)
 
-[node name="FarGrass7" type="ColorRect" parent="Environment" unique_id=1303690429]
-offset_left = 684.0
-offset_top = 207.0
-offset_right = 718.0
-offset_bottom = 210.0
-mouse_filter = 2
-color = Color(0.6666667, 0.57254905, 0.49019608, 1)
+[node name="Tools" type="Sprite2D" parent="Environment/Town"]
+position = Vector2(544, 181)
+centered = false
+texture = ExtResource("Art")
+region_enabled = true
+region_rect = Rect2(64, 320, 64, 64)
 
-[node name="NearGrass7" type="ColorRect" parent="Environment" unique_id=1201298327]
-offset_left = 728.0
-offset_top = 350.0
-offset_right = 751.0
-offset_bottom = 354.0
-mouse_filter = 2
-color = Color(0.6666667, 0.57254905, 0.49019608, 1)
+[node name="LoanMoped" type="Sprite2D" parent="Environment/Town"]
+position = Vector2(643, 183)
+centered = false
+texture = ExtResource("Moped")
+region_enabled = true
+region_rect = Rect2(192, 0, 64, 72)
 
-[node name="DistantBank8" type="ColorRect" parent="Environment" unique_id=2015762953]
-offset_left = 768.0
-offset_top = 109.0
-offset_right = 864.0
-offset_bottom = 169.0
-mouse_filter = 2
-color = Color(0.6666667, 0.57254905, 0.49019608, 1)
+[node name="GatePot" type="Sprite2D" parent="Environment/Town"]
+position = Vector2(900, 151)
+centered = false
+texture = ExtResource("Wumen")
+region_enabled = true
+region_rect = Rect2(976, 1120, 64, 96)
 
-[node name="RoadLine8" type="ColorRect" parent="Environment" unique_id=378236551]
-offset_left = 779.0
-offset_top = 278.0
-offset_right = 818.0
-offset_bottom = 280.0
-mouse_filter = 2
-color = Color(0.7254902, 0.68235296, 0.6313726, 1)
+[node name="SideBicycleTyres" type="Sprite2D" parent="Environment/Town"]
+position = Vector2(851, 199)
+centered = false
+texture = ExtResource("Art")
+region_enabled = true
+region_rect = Rect2(0, 320, 64, 48)
 
-[node name="FarGrass8" type="ColorRect" parent="Environment" unique_id=2123202628]
-offset_left = 780.0
-offset_top = 207.0
-offset_right = 814.0
-offset_bottom = 210.0
-mouse_filter = 2
-color = Color(0.6666667, 0.57254905, 0.49019608, 1)
+[node name="Parapet0" type="TileMapLayer" parent="Environment/Town"]
+tile_map_data = PackedByteArray("AAAAAAsAAAAGAAQAAAABAAsAAAAEAAQAAAACAAsAAAAEAAQAAAADAAsAAAAEAAQAAAAEAAsAAAAEAAQAAAAFAAsAAAAEAAQAAAAGAAsAAAAEAAQAAAAHAAsAAAAEAAQAAAAIAAsAAAAEAAQAAAAJAAsAAAAHAAQAAAA=")
+tile_set = ExtResource("TileSet")
 
-[node name="NearGrass8" type="ColorRect" parent="Environment" unique_id=885463701]
-offset_left = 824.0
-offset_top = 350.0
-offset_right = 847.0
-offset_bottom = 354.0
-mouse_filter = 2
-color = Color(0.6666667, 0.57254905, 0.49019608, 1)
+[node name="Parapet12" type="TileMapLayer" parent="Environment/Town"]
+tile_map_data = PackedByteArray("AAAMAAsAAAAGAAQAAAANAAsAAAAEAAQAAAAOAAsAAAAEAAQAAAAPAAsAAAAEAAQAAAAQAAsAAAAEAAQAAAARAAsAAAAEAAQAAAASAAsAAAAEAAQAAAATAAsAAAAEAAQAAAAUAAsAAAAHAAQAAAA=")
+tile_set = ExtResource("TileSet")
 
-[node name="DistantBank9" type="ColorRect" parent="Environment" unique_id=1659465648]
-offset_left = 864.0
-offset_top = 138.0
-offset_right = 960.0
-offset_bottom = 198.0
-mouse_filter = 2
-color = Color(0.6666667, 0.57254905, 0.49019608, 1)
+[node name="Parapet22" type="TileMapLayer" parent="Environment/Town"]
+tile_map_data = PackedByteArray("AAAWAAsAAAAGAAQAAAAXAAsAAAAEAAQAAAAYAAsAAAAEAAQAAAAZAAsAAAAEAAQAAAAaAAsAAAAEAAQAAAAbAAsAAAAEAAQAAAAcAAsAAAAEAAQAAAAdAAsAAAAHAAQAAAA=")
+tile_set = ExtResource("TileSet")
 
-[node name="RoadLine9" type="ColorRect" parent="Environment" unique_id=88019056]
-offset_left = 875.0
-offset_top = 278.0
-offset_right = 914.0
-offset_bottom = 280.0
-mouse_filter = 2
-color = Color(0.7254902, 0.68235296, 0.6313726, 1)
+[node name="NearShrub0" type="Sprite2D" parent="Environment/Town"]
+position = Vector2(0, 318)
+centered = false
+texture = ExtResource("Wumen")
+region_enabled = true
+region_rect = Rect2(224, 624, 112, 48)
+modulate = Color(0.69, 0.69, 0.88, 1)
 
-[node name="FarGrass9" type="ColorRect" parent="Environment" unique_id=603723602]
-offset_left = 876.0
-offset_top = 207.0
-offset_right = 910.0
-offset_bottom = 210.0
-mouse_filter = 2
-color = Color(0.6666667, 0.57254905, 0.49019608, 1)
+[node name="NearShrub1" type="Sprite2D" parent="Environment/Town"]
+position = Vector2(99, 318)
+centered = false
+texture = ExtResource("Wumen")
+region_enabled = true
+region_rect = Rect2(0, 624, 112, 48)
+modulate = Color(0.69, 0.69, 0.88, 1)
 
-[node name="NearGrass9" type="ColorRect" parent="Environment" unique_id=1410227784]
-offset_left = 920.0
-offset_top = 350.0
-offset_right = 943.0
-offset_bottom = 354.0
-mouse_filter = 2
-color = Color(0.6666667, 0.57254905, 0.49019608, 1)
+[node name="NearShrub2" type="Sprite2D" parent="Environment/Town"]
+position = Vector2(227, 318)
+centered = false
+texture = ExtResource("Wumen")
+region_enabled = true
+region_rect = Rect2(0, 624, 112, 48)
+modulate = Color(0.69, 0.69, 0.88, 1)
 
-[node name="WorkshopBay0" type="ColorRect" parent="Environment" unique_id=656347687]
-offset_left = 490.0
-offset_top = 130.0
-offset_right = 564.0
-offset_bottom = 220.0
-mouse_filter = 2
-color = Color(0.5803922, 0.49411765, 0.4509804, 1)
+[node name="NearShrub3" type="Sprite2D" parent="Environment/Town"]
+position = Vector2(370, 318)
+centered = false
+texture = ExtResource("Wumen")
+region_enabled = true
+region_rect = Rect2(112, 624, 112, 48)
+modulate = Color(0.69, 0.69, 0.88, 1)
 
-[node name="WorkshopBay1" type="ColorRect" parent="Environment" unique_id=684293589]
-offset_left = 579.0
-offset_top = 130.0
-offset_right = 653.0
-offset_bottom = 220.0
-mouse_filter = 2
-color = Color(0.47058824, 0.4392157, 0.43137255, 1)
+[node name="NearShrub4" type="Sprite2D" parent="Environment/Town"]
+position = Vector2(474, 318)
+centered = false
+texture = ExtResource("Wumen")
+region_enabled = true
+region_rect = Rect2(0, 624, 112, 48)
+modulate = Color(0.69, 0.69, 0.88, 1)
 
-[node name="WorkshopBay2" type="ColorRect" parent="Environment" unique_id=881193039]
-offset_left = 668.0
-offset_top = 130.0
-offset_right = 742.0
-offset_bottom = 220.0
-mouse_filter = 2
-color = Color(0.5803922, 0.49411765, 0.4509804, 1)
+[node name="NearShrub5" type="Sprite2D" parent="Environment/Town"]
+position = Vector2(727, 318)
+centered = false
+texture = ExtResource("Wumen")
+region_enabled = true
+region_rect = Rect2(0, 624, 112, 48)
+modulate = Color(0.69, 0.69, 0.88, 1)
 
-[node name="WorkshopBay3" type="ColorRect" parent="Environment" unique_id=1617245361]
-offset_left = 757.0
-offset_top = 130.0
-offset_right = 831.0
-offset_bottom = 220.0
-mouse_filter = 2
-color = Color(0.47058824, 0.4392157, 0.43137255, 1)
-
-[node name="YardSign" type="Label" parent="Environment" unique_id=1868152620]
-offset_left = 560.0
-offset_top = 167.0
-offset_right = 560.0
-offset_bottom = 167.0
-theme_override_fonts/font = ExtResource("1_yrykx")
-theme_override_font_sizes/font_size = 12
-theme_override_colors/font_color = Color(1, 0.9411765, 0.78039217, 1)
-theme_override_colors/font_outline_color = Color(0.12156863, 0.18039216, 0.21960784, 1)
-theme_override_constants/outline_size = 3
-text = "ELECTRIC MOPED REPAIR"
-
-[node name="NPCs" type="Node2D" parent="." unique_id=411883301]
+[node name="NearShrub6" type="Sprite2D" parent="Environment/Town"]
+position = Vector2(831, 318)
+centered = false
+texture = ExtResource("Wumen")
+region_enabled = true
+region_rect = Rect2(224, 624, 112, 48)
+modulate = Color(0.69, 0.69, 0.88, 1)
 
 [node name="Mechanic" type="Node2D" parent="NPCs"]
 position = Vector2(808, 254)
 metadata/dialogue_id = "suzhou.story.moped_mechanic"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/Mechanic"]
-texture_filter = 1
 position = Vector2(0, -30)
 scale = Vector2(0.625, 0.625)
 texture = ExtResource("Residents")
@@ -434,22 +327,56 @@ region_enabled = true
 region_rect = Rect2(64, 1056, 64, 96)
 region_filter_clip_enabled = true
 
-[node name="InteractionBubble" parent="NPCs/Mechanic" instance=ExtResource("SharedBubble")]
-position = Vector2(0, -62)
+[node name="InteractionBubble" parent="NPCs/Mechanic" instance=ExtResource("Bubble")]
+position = Vector2(0, -65)
 kind = "orange"
 story_stage = "suzhou_moped_shop"
-interaction_offset = Vector2(-48, 78)
+interaction_offset = Vector2(-48, 81)
 
-[node name="Collisions" type="Node2D" parent="." unique_id=858696515]
-
-[node name="Objectives" type="Node2D" parent="." unique_id=1645206172]
-
-[node name="Next" type="Marker2D" parent="Objectives" unique_id=868177681]
+[node name="Next" type="Marker2D" parent="Objectives"]
 position = Vector2(870, 270)
 
-[node name="SpawnPoints" type="Node2D" parent="." unique_id=500361129]
-
-[node name="Arrival" type="Marker2D" parent="SpawnPoints" unique_id=2035350728]
+[node name="Arrival" type="Marker2D" parent="SpawnPoints"]
 position = Vector2(60, 272)
 
-[node name="Exits" type="Node2D" parent="." unique_id=43370146]
+[node name="Workshops" type="StaticBody2D" parent="Collisions"]
+position = Vector2(480.0, 116.0)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Workshops"]
+scale = Vector2(480.0, 116.0)
+shape = SubResource("Unit")
+
+[node name="Tools" type="StaticBody2D" parent="Collisions"]
+position = Vector2(573.0, 233.0)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Tools"]
+scale = Vector2(33.0, 9.0)
+shape = SubResource("Unit")
+
+[node name="LoanMoped" type="StaticBody2D" parent="Collisions"]
+position = Vector2(676.0, 240.0)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/LoanMoped"]
+scale = Vector2(34.0, 15.0)
+shape = SubResource("Unit")
+
+[node name="SideTyres" type="StaticBody2D" parent="Collisions"]
+position = Vector2(904.0, 234.0)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/SideTyres"]
+scale = Vector2(56.0, 14.0)
+shape = SubResource("Unit")
+
+[node name="Landscaping" type="StaticBody2D" parent="Collisions"]
+position = Vector2(480.0, 374.0)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Landscaping"]
+scale = Vector2(480.0, 42.0)
+shape = SubResource("Unit")
+
+[node name="PotsAndBench" type="StaticBody2D" parent="Collisions"]
+position = Vector2(189.0, 230.0)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/PotsAndBench"]
+scale = Vector2(189.0, 12.0)
+shape = SubResource("Unit")

@@ -21,6 +21,15 @@ func _test() -> void:
 			var audio := Pronunciation.clip(word)
 			assert(audio is AudioStreamOggVorbis and audio.get_length()>.5)
 			assert(Pronunciation.source_caption(word).begins_with("Native Mandarin"))
+		# Hangzhou: both alternatives for the family possessive and each
+		# place-based prompt must be independent whole-utterance clips.
+		for text in ["妈妈","我妈妈","我的妈妈","桥在那边","船很漂亮","龙井是绿茶"]:
+			var clip := Pronunciation.clip(text) if text=="妈妈" else FullLine.clip(text)
+			if mode=="both":
+				assert(clip is AudioStreamPlaylist and clip.stream_count==2,text)
+			else:
+				assert(clip is AudioStreamOggVorbis and clip.get_length()>.5,text)
+				assert(clip.resource_path.ends_with("_"+mode+".ogg"),text)
 		var word_pair := Pronunciation.clip("你好")
 		assert(word_pair != null)
 		if mode=="both":

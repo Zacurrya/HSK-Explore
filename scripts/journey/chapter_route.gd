@@ -142,6 +142,8 @@ func enter(id: String, restoring := false, from_previous := false) -> void:
 	elif a.room in ["day_suzhou_pond","day_suzhou_garden"]:
 		a.day.follow = a.feet + (Vector2(-30,-29) if a.feet.x < 120 else Vector2(-42,3))
 		a.day.walks.trail.append(a.feet)
+	elif id==suzhou.AFTERGLOW and (restoring or previous_stop!=suzhou.WUMEN):
+		a.feet = a.location_point("SpawnPoints/"+id,a.location_point("Objectives/"+suzhou.WUMEN,a.feet))
 	elif restoring and a.room in a.hongqiao.WIDTH:
 		if spawn.is_empty():
 			a.feet = Vector2(data.target[0]-110,252)
@@ -187,7 +189,9 @@ func enter(id: String, restoring := false, from_previous := false) -> void:
 	if id==noodle_alley.STAGE:
 		noodle_alley.enter(game)
 	game.book.save()
-	if game.is_scene_preview() or (id=="suzhou_station" and previous_stop in ["station_rank","suzhou_waiting_room","suzhou_information"]):
+	if id==suzhou.AFTERGLOW:
+		suzhou.afterglow()
+	elif game.is_scene_preview() or (id=="suzhou_station" and previous_stop in ["station_rank","suzhou_waiting_room","suzhou_information"]):
 		hud()
 	else:
 		run(data.get("intro",[]),0,hud)
@@ -345,10 +349,18 @@ func interact() -> void:
 		_moped_checkpoint()
 		return
 	if data.get("moped_offer",false):
+		# A save can land between accepting the key and leaving the workshop.
+		if not game.is_scene_preview() and game.book.file.get_value("book","electric_moped",false):
+			advance()
+			return
 		run(data.beats,0,_accept_moped)
 		return
 	if stage in ["suzhou_station","south_end"]:
 		advance()
+		return
+	if stage==suzhou.AFTERGLOW:
+		# No unrelated optional drills in the middle of reporting a theft.
+		_transition(data.next)
 		return
 	if stage==suzhou.WUMEN:
 		suzhou.at_wumen_crest()
@@ -531,6 +543,9 @@ func run(beats: Array, index: int, done: Callable) -> void:
 			game._note("LIN TAO",beat[2],next)
 		"chapter":
 			game._note("CHAPTER 3",beat[1],next)
+		"yard_dawn":
+			a.locations.current.daybreak()
+			next.call()
 		"message": game._tao_message(beat[1],next)
 		"if_known":
 			if game.book.records.has(beat[1]):

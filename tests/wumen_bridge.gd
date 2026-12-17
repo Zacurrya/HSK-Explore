@@ -150,7 +150,8 @@ func _run() -> void:
 				button.pressed.emit()
 				break
 	assert(rounds>=6 and seen_rotor and saw_portrait and saw_flyaway, str([rounds,seen_rotor,saw_portrait,saw_flyaway, game.current, game.ui.find_children("*","Button",true,false).map(func(b): return b.text)]))
-	assert(suzhou.visited("complete") and game.book.file.get_value("book","jiangnan")=="together")
+	assert(suzhou.visited("complete") and game.book.file.get_value("book","jiangnan")=="wumen_afterglow")
+	assert(not host.current.get_node("NPCs/LinTao").visible and not suzhou.visited("message_delivered"))
 	assert(game.book.avatar==2 and game.art.day.departed and game.art.visible)
 	print("Wumen: actual boat handoff, dusk landing, both stair flights, passage, both sunset banks, ",rounds," typed recall rounds, rotor, painted flyaway, old-save restore and campaign return. Touch: ",touch)
 	game._clear()

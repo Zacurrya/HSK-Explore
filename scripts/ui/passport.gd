@@ -18,7 +18,8 @@ func _ready() -> void:
 	texture_filter = TEXTURE_FILTER_NEAREST
 	pages.texture = PAGES
 	add_child(pages)
-	_print(pages,"PASSPORT    /    护照",Rect2(12,8,223,23),14,INK)
+	var heading := _print(pages,"PASSPORT    /    护照",Rect2(12,8,223,23),14,INK)
+	heading.name = "BookTitle"
 	_print(pages,"SHANGHAI    ·    ENTRY",Rect2(132,53,100,21),9,TEAL)
 	_print(pages,"PVG",Rect2(132,76,100,27),18,INK)
 	_print(pages,"TRAVELLER",Rect2(131,110,100,22),11,TEAL)
@@ -100,9 +101,10 @@ static func style_button(button: Button, dark := false) -> void:
 	button.add_theme_font_size_override("font_size",12)
 
 func suzhou() -> void:
+	pages.get_node("BookTitle").text = "TRAVEL STAMP BOOK"
 	_print(pages,"NATIONWIDE JOURNEY",Rect2(253,9,224,22),14,INK)
 	_print(pages,"Shanghai   →   Suzhou",Rect2(253,50,224,22),14,TEAL)
 	_print(pages,"JIANGSU   •   CANALS AT DUSK",Rect2(253,76,224,20),11,INK)
 	_print(pages,"COMPLETE",Rect2(253,96,224,24),16,Color("#ac3932"))
-	_print(pages,"Visit every province in China.",Rect2(253,139,224,19),12,INK)
-	_print(pages,"Final meeting   •   Hong Kong",Rect2(253,163,224,19),12,TEAL)
+	_print(pages,"Not a travel document",Rect2(253,139,224,19),12,INK)
+	_print(pages,"Forbidden City  ·  Beijing",Rect2(253,163,224,19),12,TEAL)

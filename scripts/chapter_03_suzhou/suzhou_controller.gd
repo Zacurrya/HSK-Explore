@@ -2,6 +2,7 @@ extends RefCounted
 const Lessons := preload("res://scripts/ui/lesson_cards.gd")
 const SAVE := "visited_suzhou"
 const WUMEN := "wumen_bridge"
+const AFTERGLOW := "wumen_afterglow"
 var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/chapter_03_suzhou/suzhou.json"))
 var quiz := preload("res://scripts/chapter_03_suzhou/suzhou_recall.gd").new()
 var game
@@ -19,6 +20,10 @@ func enter(route) -> void:
 	var day = game.art.day
 	day.departed = route.stage=="south_end" or (visited("complete") and route.stage!="bridge")
 	day.suzhou.served = visited("suzhou_market")
+	if route.stage in [WUMEN,AFTERGLOW]:
+		# Same room and camera before and after the painted shot. Do not
+		# leave Lin Tao's standing collision or orange prompt on the crest.
+		game.art.locations.current.get_node("NPCs/LinTao").visible = route.stage==WUMEN
 
 func objective() -> void:
 	var stage: String = game.chapter.stage
@@ -46,7 +51,7 @@ func begin() -> void:
 		game._label("PINGJIANG ROAD  •  MEMORIES",Rect2(149,224,342,21),13,game.MINT)
 		game._button("Keep exploring",Rect2(149,256,154,28),game.chapter.hud,true)
 		game._button("Replay escape",Rect2(326,256,164,28),_bridge)
-		game._button("Journey passport",Rect2(149,291,154,27),passport)
+		game._button("Stamp book",Rect2(149,291,154,27),passport)
 		game._button("Ride again",Rect2(326,291,164,27),_board)
 	elif visited("boat"):
 		_moat_landing()
@@ -107,21 +112,62 @@ func _bridge() -> void:
 
 func finish() -> void:
 	game._clear()
-	var first := not visited("complete")
-	game.book.file.set_value(SAVE,"complete",true)
-	game.book.save()
-	game.current.source = "J-together"
 	game.art.day.departed = true
 	game.art.day.pose = ""
 	game.art.show()
 	game.ui.z_index = 0
 	view.queue_free()
 	view = null
-	if first:
-		game.chapter.enter("together",true)
-		run("transfer",passport)
-	else:
+	if visited("complete"):
+		# A memory, including a repeated boat trip, always returns to its host.
+		game.current.source = "J-"+game.chapter.stage
 		game.chapter.hud()
+		return
+	# Save the reveal and its continuation together in enter(), not as a
+	# completed bridge with a stale pre-escape checkpoint.
+	game.book.file.set_value(SAVE,"complete",true)
+	game.chapter.enter(AFTERGLOW)
+
+func afterglow() -> void:
+	if visited("stamp_checked"):
+		game.chapter.hud()
+	elif visited("message_read"):
+		_react()
+	elif visited("message_delivered"):
+		_message()
+	else:
+		game._note("",data.afterglow.first,_message,"Continue",game.THOUGHT)
+
+func _remember(key: String) -> void:
+	game.book.file.set_value(SAVE,key,true)
+	game.book.save()
+
+func _message() -> void:
+	var resume_open := visited("message_delivered")
+	if not resume_open:
+		_remember("message_delivered")
+	game._tao_message(data.afterglow.message,_react,resume_open)
+
+func _react() -> void:
+	if not visited("message_read"):
+		_remember("message_read")
+	game._clear()
+	game._panel(Rect2(128,238,384,98))
+	game._label(data.afterglow.call if visited("called_tao") else data.afterglow.reaction,Rect2(141,244,358,47),13,game.THOUGHT)
+	if not visited("called_tao"):
+		game._button("Call Tao",Rect2(152,298,142,28),_call)
+	game._button("Check the pocket",Rect2(320,298,166,28),_pocket,true)
+
+func _call() -> void:
+	_remember("called_tao")
+	_react()
+
+func _pocket() -> void:
+	game._note("",data.afterglow.check,passport,"Continue",game.THOUGHT)
+
+func _down_to_quay() -> void:
+	_remember("stamp_checked")
+	game._note("",data.afterglow.resolve,game.chapter.hud,"Continue",game.THOUGHT)
 
 func passport() -> void:
 	game._clear()
@@ -131,6 +177,11 @@ func passport() -> void:
 	book.opened()
 	book.identity(game.art.traveller,game.book.player_name)
 	book.suzhou()
+	if game.chapter.stage==AFTERGLOW:
+		game._button("Route map",Rect2(149,275,150,30),_map)
+		game._button("Find help",Rect2(341,275,150,30),_down_to_quay,true)
+		return
+	# Original completed saves can still continue from the Pingjiang memory.
 	game._button("Explore Suzhou",Rect2(100,275,130,30),game.chapter.hud,true)
 	game._button("Route map",Rect2(255,275,130,30),_map)
 	game._button("Find a moped",Rect2(410,275,130,30),_seek_moped)
@@ -151,11 +202,11 @@ func _map() -> void:
 			route.draw_circle(Vector2(x,139),7,game.GOLD if x==477 else game.MINT)
 	)
 	for i in 3:
-		var place: String = ["上海","苏州","香港"][i]
+		var place: String = ["上海","苏州","北京"][i]
 		var x: int = [161,312,477][i]
 		var label: Dictionary = game.book.understood([place])
 		game._ruby(place,Rect2(x-65,89,130,45),17,11,label.reading)
-		game._label(["Shanghai","Suzhou","Hong Kong"][i],Rect2(x-65,151,130,22),14)
-		game._label(["ARRIVAL","HERE","FINAL MEETING"][i],Rect2(x-65,177,130,19),11,game.MINT)
+		game._label(["Shanghai","Suzhou","Beijing"][i],Rect2(x-65,151,130,22),14)
+		game._label(["ARRIVAL","HERE","FORBIDDEN CITY"][i],Rect2(x-65,177,130,19),11,game.MINT)
 	game._label("Overland route: Hangzhou → Huangshan → Jingdezhen → Wuhan.",Rect2(125,208,390,46),13)
-	game._button("Passport",Rect2(245,266,150,30),passport,true)
+	game._button("Stamp book",Rect2(245,266,150,30),passport,true)

@@ -35,6 +35,8 @@ const GROUPS := [
 		["Lotus pond","chapter","suzhou_pond"],
 		["Panmen · Dusk landing","chapter","panmen_quay"],
 		["Wumen Bridge · Sunset","chapter","wumen_bridge"],
+		["Panmen · Lantern quay","chapter","panmen_help"],
+		["Suzhou repair yard","chapter","suzhou_moped_shop"],
 	]],
 	["4 · Hangzhou", [
 		["Guesthouse lane","chapter","hangzhou_guesthouse_lane"],

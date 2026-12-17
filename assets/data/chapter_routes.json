@@ -1676,7 +1676,137 @@
     "objective": "Climb the stone steps to meet Lin Tao",
     "spawn": [145, 485],
     "target": [708, 350],
-    "next": "together"
+    "next": "wumen_afterglow"
+  },
+  "wumen_afterglow": {
+    "area": "day_suzhou_wumen",
+    "room": "SUZHOU  •  WUMEN BRIDGE",
+    "objective": "Go down the left steps to the quay",
+    "target": [
+      145,
+      445
+    ],
+    "next": "panmen_help"
+  },
+  "panmen_help": {
+    "area": "day_suzhou_panmen_lane",
+    "room": "SUZHOU  •  PANMEN",
+    "objective": "Find the boatman by the water",
+    "spawn": [
+      64,
+      361
+    ],
+    "target": [
+      164,
+      364
+    ],
+    "next": "panmen_office",
+    "beats": [
+      [
+        "say",
+        "BOATMAN",
+        "Back already? Where’s your friend?"
+      ],
+      [
+        "say",
+        "YOU",
+        "He’s not my… Look at this. How do I report a theft?"
+      ],
+      [
+        "say",
+        "BOATMAN",
+        "See that lit window up the steps? Ask for Ms Chen. She’ll help you make the call."
+      ]
+    ]
+  },
+  "panmen_office": {
+    "area": "day_suzhou_panmen_lane",
+    "room": "SUZHOU  •  PANMEN",
+    "objective": "Ask for help at the window up the steps",
+    "target": [
+      432,
+      270
+    ],
+    "next": "panmen_yard_gate",
+    "beats": [
+      [
+        "say",
+        "MS CHEN",
+        "Take a breath. We’ll call the police together. Which city did he say he’d be in?"
+      ],
+      [
+        "words",
+        "北京"
+      ],
+      [
+        "if_known",
+        "他",
+        [
+          [
+            "if_known",
+            "去",
+            [
+              [
+                "if_known",
+                "想",
+                [
+                  [
+                    "line",
+                    "YOU",
+                    [
+                      "他",
+                      "想",
+                      "去",
+                      "北京",
+                      "。"
+                    ],
+                    "he · wants to · go · Beijing",
+                    "He wants to go to Beijing."
+                  ],
+                  [
+                    "blank",
+                    "想",
+                    "他＿去北京。",
+                    "tā _ qù běi jīng _",
+                    "He wants to go to Beijing."
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      [
+        "thought",
+        "Ms Chen stays with me through the report and a call to my consulate. She only gets up to refill my tea."
+      ],
+      [
+        "say",
+        "MS CHEN",
+        "And you? Where did you want to go before all this?"
+      ],
+      [
+        "say",
+        "YOU",
+        "Hangzhou. I wanted to see the lake at sunrise. But my train’s gone."
+      ],
+      [
+        "say",
+        "MS CHEN",
+        "My sister lends out electric mopeds. Go past the willow. Her workshop is through the gate with two red lanterns."
+      ]
+    ]
+  },
+  "panmen_yard_gate": {
+    "area": "day_suzhou_panmen_lane",
+    "room": "SUZHOU  •  PANMEN",
+    "objective": "Enter the gate with two red lanterns",
+    "target": [
+      1088,
+      257
+    ],
+    "interaction_radius": 32,
+    "next": "suzhou_moped_shop"
   },
   "bridge": {
     "area": "day_canal",

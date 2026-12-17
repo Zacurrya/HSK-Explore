@@ -83,7 +83,7 @@ func _test() -> void:
 	_next().pressed.emit()
 	await create_timer(5.4).timeout
 	assert(su.visited("complete") and game.art.visible)
-	assert(not is_instance_valid(view) and game.current.source=="J-together")
+	assert(not is_instance_valid(view) and game.current.source=="J-wumen_afterglow" and _card(su.data.afterglow.first))
 	assert(is_equal_approx(game.music.volume_db,game.walking_music_db) or not game.walking)
 	print("Suzhou Bridge: still first pose, audible rotor lead, animated black-and-gold reveal, original ladder/fly-away/farewell and saved completion passed.")
 	Engine.time_scale = 1

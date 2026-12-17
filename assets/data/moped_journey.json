@@ -10,18 +10,19 @@
     "next": "road_hangzhou",
     "beats": [
       [
+        "say",
+        "MECHANIC",
+        "Hangzhou? I’ve got a spare electric moped. Take the jade one. You can sleep upstairs and set off at first light."
+      ],
+      ["yard_dawn"],
+      [
         "thought",
-        "Tao has my passport. The railway leg will have to wait."
+        "At dawn, I finally hit send. “I’m going to Hangzhou because I want to. Give me my passport back.”"
       ],
       [
         "say",
         "MECHANIC",
-        "You can borrow the workshop’s electric moped. Helmet first. Take the back roads, and stop to charge between cities."
-      ],
-      [
-        "say",
-        "MECHANIC",
-        "There’s a lane behind the yard. Ride it to the marker, then we’ll skip ahead to the next town."
+        "Helmet snug? Good. Try the throttle in the lane behind us. Take the back roads and stop to charge."
       ]
     ],
     "chapter": 3,
@@ -30,7 +31,8 @@
       272
     ],
     "marker": "Objectives/Next",
-    "moped_offer": true
+    "moped_offer": true,
+    "arrival": "SpawnPoints/Arrival"
   },
   "road_hangzhou": {
     "area": "road_hangzhou",

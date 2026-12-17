@@ -400,23 +400,23 @@
     [
       "say",
       "LIN TAO",
-      "Want to defeat me? Travel through every province in China. Meet the people. Speak with them. Master everything I taught you!"
+      "Keep going. Every province, every stamp. When you catch up with me, we’ll play for real."
     ],
     [
       "say",
-      "LIN TAO",
-      "Only then will you be ready to face me again!"
+      "YOU",
+      "Hang on. Was any of it real?"
     ],
     [
       "thought",
-      "A low thudding sound rolls across the rooftops. Tao looks up and smiles."
+      "He looks away. The roar overhead swallows his answer."
     ]
   ],
   "farewell": [
-    "我在香港等你！",
-    "wǒ zài xiāng gǎng děng nǐ _",
-    "I · at · Hong Kong · wait for · you",
-    "I’ll be waiting for you in Hong Kong!"
+    "北京见！",
+    "běi jīng jiàn _",
+    "Beijing · see (you)",
+    "See you in Beijing!"
   ],
   "rounds": [
     [
@@ -556,42 +556,6 @@
       ]
     ]
   ],
-  "transfer": [
-    [
-      "thought",
-      "Just like the dream in Shanghai. Only the city has changed."
-    ],
-    [
-      "words",
-      "香港"
-    ],
-    [
-      "if_known",
-      "去",
-      [
-        [
-          "line",
-          "YOU",
-          [
-            "我",
-            "想",
-            "去",
-            "香港",
-            "。"
-          ],
-          "I · would like · go · Hong Kong",
-          "I’d like to go to Hong Kong."
-        ],
-        [
-          "blank",
-          "想",
-          "我＿去香港。",
-          "wǒ _ qù xiāng gǎng _",
-          "I’d like to go to Hong Kong."
-        ]
-      ]
-    ]
-  ],
   "objectives": {
     "dock": "Board the boat by the bridge",
     "bridge": "Return to the Wumen Bridge landing",
@@ -600,5 +564,13 @@
     "free": "Explore Suzhou",
     "garden": "Visit the garden pond to the east",
     "market": "Order noodles at the market to the west"
+  },
+  "afterglow": {
+    "first": "I said “see you” back. Like we’d just hung up after a normal Sunday call.",
+    "message": "I took your passport. Check the inside pocket. I’ll be waiting at the Forbidden City in Beijing.",
+    "reaction": "He knows I need that to get home. He’s the one who told me to keep it there.",
+    "call": "One ring. He hangs up. I try again. Straight to voicemail.",
+    "check": "The cover feels right. Then I open it. He’s swapped my passport for a stamp book.",
+    "resolve": "My train leaves in an hour. I need to report this. The boatman’s still down by the water."
   }
 }

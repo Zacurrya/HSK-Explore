@@ -9,7 +9,8 @@ ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/"assets/data"
 SOURCE=DATA/"audio/mandarin_sources.json"
 RESOURCE=ROOT/"scripts/ui/mandarin_audio_resources.gd"
-AREAS=("arrival","shanghai","suzhou","hangzhou","huangshan","jingdezhen","wuhan")
+AREAS=("arrival","shanghai","suzhou","hangzhou","huangshan","jingdezhen","wuhan",
+       "zhangjiajie","chongqing")
 MERGE=("chapter_01_arrival/pudong","vocabulary","language","neighbours","services",
        "chapter_01_arrival/arrival_route","counters","hanzi_lessons","vocab_icons")
 HAN=r"[\u3400-\u9fff\uf900-\ufaff]"
