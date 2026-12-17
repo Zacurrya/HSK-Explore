@@ -14,14 +14,15 @@ W,H=52,24
 rng=random.Random(53314)
 WILLOWS=[(70,163),(99,371),(68,520),(205,664),(540,693),(714,687),(1037,702),(1292,699),(1525,703),(390,199),(558,197),(686,214)]
 
-# Screen top looks across the water to the western hills. To the left a planted
-# promontory wraps around a quiet inlet; to the right the main lake opens up.
+# Screen top looks across the water to the western hills. Hubin’s park path
+# stays behind its planted bank. Only the narrow pavilion access projects into
+# the lake: don’t stretch a second broad slab towards the pavilion.
 land=set()
 def band(y, l, r):
     land.update((x,y) for x in range(l,r))
 for y in range(H):
     if 3<=y<=7:
-        end=[12,22,30,31,23][y-3]
+        end=[12,17,20,21,20][y-3]
         band(y,2,end)
     if 8<=y<=14:
         band(y,2,7)

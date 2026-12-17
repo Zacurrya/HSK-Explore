@@ -75,6 +75,10 @@ func _check() -> void:
 			if not nav.is_point_solid(bridge_start) and not nav.is_point_solid(bridge_end):
 				_expect(nav.get_id_path(bridge_start,bridge_end).size()==32,"Bridge is the direct east-west route")
 			_expect(not _walkable(Vector2(304,363),walk,walls) and not _walkable(Vector2(304,470),walk,walls),"Bridge banks remain blocked")
+			_expect(not _walkable(Vector2(912,176),walk,walls) and not _walkable(Vector2(960,206),walk,walls),
+				"Open lake replaces the fictional shelf beside the pavilion")
+			var photographer := host.current.get_node("NPCs/lake_photographer") as Node2D
+			_expect(_walkable(photographer.position+Vector2(0,22),walk,walls),"Photographer is reachable from the continuous promenade")
 			var landing := (host.current.get_node("Environment/JixianLanding") as Marker2D).position
 			_expect(_walkable(landing,walk,walls),"Player can walk to the pavilion steps")
 			_expect(not nav.get_id_path(_nearest(start,nav),_nearest(landing,nav)).is_empty(),"Arrival stays connected to the new landing")

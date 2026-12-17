@@ -28,6 +28,9 @@ walking rooms can also be opened separately from Scene Preview.
   [reconstruction account](https://hznews.hangzhou.com.cn/chengshi/content/2013-03/09/content_4639109.htm)
   places the platform out in the lake and connects it to shore.
   The inset park crossing and exact paving pattern are artistic compressions.
+  The lateral shore remains behind the main jetty; a second broad stone shelf
+  seen in the first gameplay version has been removed. See the [lakeside side view](https://tuchong.com/3712573/139740357/)
+  and [Hangzhou’s One Park description](https://www.hzzx.gov.cn/cshz/content/2022-03/06/content_8190801_0.htm).
   [Hangzhou's summer lotus photographs](https://eng.hangzhou.gov.cn/col/col811217/art/2026/art_c0ec5a9502aa4c4c9a5972e2427595f0.html)
   inform the planted shallows, not the entire surface of the lake.
 - **Longjing.** A second travel cut takes the player west, into tea country.

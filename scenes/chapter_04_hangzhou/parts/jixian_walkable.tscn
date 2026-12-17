@@ -4,16 +4,16 @@
 size = Vector2(320, 32)
 
 [sub_resource type="RectangleShape2D" id="Paving1"]
-size = Vector2(640, 32)
+size = Vector2(480, 32)
 
 [sub_resource type="RectangleShape2D" id="Paving2"]
-size = Vector2(896, 32)
+size = Vector2(576, 32)
 
 [sub_resource type="RectangleShape2D" id="Paving3"]
-size = Vector2(928, 32)
+size = Vector2(608, 32)
 
 [sub_resource type="RectangleShape2D" id="Paving4"]
-size = Vector2(672, 32)
+size = Vector2(576, 32)
 
 [sub_resource type="RectangleShape2D" id="Paving5"]
 size = Vector2(192, 64)
@@ -62,7 +62,7 @@ collision_mask = 0
 shape = SubResource("Paving0")
 
 [node name="Paving1" type="StaticBody2D" parent="."]
-position = Vector2(384, 144)
+position = Vector2(304, 144)
 collision_layer = 0
 collision_mask = 0
 
@@ -70,7 +70,7 @@ collision_mask = 0
 shape = SubResource("Paving1")
 
 [node name="Paving2" type="StaticBody2D" parent="."]
-position = Vector2(512, 176)
+position = Vector2(352, 176)
 collision_layer = 0
 collision_mask = 0
 
@@ -78,7 +78,7 @@ collision_mask = 0
 shape = SubResource("Paving2")
 
 [node name="Paving3" type="StaticBody2D" parent="."]
-position = Vector2(528, 208)
+position = Vector2(368, 208)
 collision_layer = 0
 collision_mask = 0
 
@@ -86,7 +86,7 @@ collision_mask = 0
 shape = SubResource("Paving3")
 
 [node name="Paving4" type="StaticBody2D" parent="."]
-position = Vector2(400, 240)
+position = Vector2(352, 240)
 collision_layer = 0
 collision_mask = 0
 
