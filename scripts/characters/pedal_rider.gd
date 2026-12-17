@@ -9,7 +9,8 @@ const CONTACT := Vector2(36,71)
 const IDLE := 4
 const BLINK := 5
 const FPS := 8.0
-const GRIPS := [Vector2i(23,48), Vector2i(17,42), Vector2i(22,40), Vector2i(54,42)]
+const GRIPS := [Vector2i(25,47), Vector2i(22,42), Vector2i(25,42), Vector2i(49,42)]
+const SEATED_Y := 7 # Integer offset; rigid head, torso, hair and bag frames.
 
 static func phase(moving: bool, cadence: float, blink := false) -> int:
 	return int(cadence*FPS)%4 if moving else (BLINK if blink else IDLE)
@@ -69,12 +70,12 @@ static func _body(target: Image, upper: Image, pack: Image, dest: Vector2i, face
 		# Rigid face/hair; gradually straighten the waist around the saddle.
 		var tilt := sign_x*roundi(float(clampi(42-line,0,12))*.55)
 		var reach := (1 if rolling else 0) if face==2 else 0
-		target.blend_rect(upper,Rect2i(face*40,line,40,1),dest+Vector2i(contact_x-20+tilt,line+4-reach))
+		target.blend_rect(upper,Rect2i(face*40,line,40,1),dest+Vector2i(contact_x-20+tilt,line+SEATED_Y-reach))
 	if pack:
 		# Restore the bottom of long straps and day packs from their
 		# actual art alone, without reintroducing the vertical standing legs.
 		for line in range(44,50):
-			target.blend_rect(pack,Rect2i(face*40,line,40,1),dest+Vector2i(contact_x-20,line+4))
+			target.blend_rect(pack,Rect2i(face*40,line,40,1),dest+Vector2i(contact_x-20,line+SEATED_Y))
 
 static func compose(source: Texture2D, luggage := false) -> Image:
 	var tao := source==TAO

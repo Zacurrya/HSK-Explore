@@ -40,10 +40,15 @@ func _run() -> void:
 	game.chapter.game=game
 	var a = game.art
 	_test_art(a.traveller)
+	_sprite_reference(a.traveller,"player-custom")
 	_test_art(Traveller.player_sheet(3,SECOND))
 	_test_art(Rider.TAO)
+	_sprite_reference(Rider.TAO,"lin-tao")
 	for index in 3:
-		_test_art(Traveller.player_sheet(index,[]))
+		var preset := Traveller.player_sheet(index,[])
+		_test_art(preset)
+		if index==0:
+			_sprite_reference(preset,"player-default")
 	game.chapter.enter("suzhou_noodle_alley")
 	assert(a.mounted_bike>=0 and not a.picked and game.walking)
 	if phone:
@@ -122,18 +127,38 @@ func _test_art(tex: Texture2D) -> void:
 	var original := tex.get_image().get_data()
 	var atlas := Rider.compose(tex)
 	var cargo := Rider.compose(tex,true)
+	var is_tao := tex==Rider.TAO
+	var standing := Rider._strip(tex,128 if is_tao else 64,192 if is_tao else 96)
+	var controls := Rider.BIKE.get_image()
 	assert(atlas.get_size()==Vector2i(288,456) and cargo.get_size()==atlas.get_size())
 	for face in 4:
 		var rolling := {}
-		var grip: Vector2i = Rider.GRIPS[face]
+		var grips: Array[Vector2i] = [Rider.GRIPS[face]]
+		if face==0:
+			grips.append(Vector2i(47,47))
+		elif face==2:
+			grips.append(Vector2i(47,42))
+		for grip in grips:
+			assert(controls.get_pixelv(Vector2i(face,5)*Rider.SIZE+grip).a==1)
 		var contact := Vector2i(13 if face in [1,3] else 36,71)
 		for phase in 6:
 			var region := Rect2i(Vector2i(face,phase)*Rider.SIZE,Rider.SIZE)
 			var frame := atlas.get_region(region)
 			# A continuous head silhouette, grip skin over the bar and at
 			# least one wheel firmly grounded across every pedal phase.
-			var hand := frame.get_pixelv(grip)
-			assert(hand.a==1 and hand.is_equal_approx(tex.get_meta("pedal_skin",Color("#fac59b"))))
+			for grip in grips:
+				var hand := frame.get_pixelv(grip)
+				assert(hand.a==1 and hand.is_equal_approx(tex.get_meta("pedal_skin",Color("#fac59b"))))
+			assert(frame.get_pixel(0,0).a==0)
+			if phase==0:
+				# All opaque face/hair pixels above the collar are a rigid
+				# integer translation (including Lin Tao’s approved eyes).
+				var shift := Vector2i([16,20,16,11][face],Rider.SEATED_Y-(1 if face==2 else 0))
+				for y in range(4,30):
+					for x in range(40):
+						var source := standing.get_pixel(face*40+x,y)
+						if source.a==1:
+							assert(frame.get_pixelv(shift+Vector2i(x,y))==source)
 			assert(frame.get_pixelv(contact).a==1)
 			if phase<4:
 				rolling[hash(frame.get_data())]=true
@@ -145,6 +170,13 @@ func _test_art(tex: Texture2D) -> void:
 			assert(rested.get_data()!=cargo.get_region(Rect2i(Vector2i(face,Rider.IDLE)*Rider.SIZE,Rider.SIZE)).get_data())
 	assert(Rider.phase(false,0)==4 and Rider.phase(false,0,true)==5)
 	assert(original==tex.get_image().get_data(),"Bike composition must never paint over the source appearance")
+
+func _sprite_reference(source: Texture2D, label: String) -> void:
+	if snapshots.is_empty():
+		return
+	var is_tao := source==Rider.TAO
+	Rider._strip(source,128 if is_tao else 64,192 if is_tao else 96).save_png(snapshots.path_join(label+"-standing.png"))
+	Rider.compose(source).save_png(snapshots.path_join(label+"-pedalling.png"))
 
 func _input(direction: int, pressed: bool) -> void:
 	if phone:
