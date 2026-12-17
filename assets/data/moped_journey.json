@@ -111,7 +111,7 @@
   "hangzhou_guesthouse_lane": {
     "area": "hangzhou_guesthouse_lane",
     "room": "Guesthouse lane",
-    "objective": "Find the way to Guesthouse",
+    "objective": "Cross the canal to the twin lanterns",
     "target": [
       760,
       270
@@ -125,7 +125,7 @@
   "hangzhou_guesthouse": {
     "area": "hangzhou_guesthouse",
     "room": "Guesthouse",
-    "objective": "Find the way to West Lake",
+    "objective": "Leave by the north-east door for West Lake",
     "target": [
       760,
       270
@@ -139,7 +139,7 @@
   "west_lake_walk": {
     "area": "west_lake_walk",
     "room": "West Lake",
-    "objective": "Find the way to Longjing tea village",
+    "objective": "Follow the lake path to the tea hills",
     "target": [
       760,
       270
@@ -155,7 +155,7 @@
   "longjing_tea_village": {
     "area": "longjing_tea_village",
     "room": "Longjing tea village",
-    "objective": "Find the way to Longjing tea shop",
+    "objective": "Climb to the tea shop above the terraces",
     "target": [
       760,
       270
@@ -169,13 +169,15 @@
   "longjing_tea_shop": {
     "area": "longjing_tea_shop",
     "room": "Longjing tea shop",
-    "objective": "Check the route and recall what you know",
+    "objective": "Ask the tea master about the road west",
     "target": [
       760,
       270
     ],
     "next": "road_huangshan",
-    "beats": [],
+    "beats": [
+      ["say", "TEA MASTER", "Your moped’s charged. The road west leads to the Huangshan foothills. What words will you take with you?"]
+    ],
     "chapter": 4,
     "marker": "Objectives/TravelCheckpoint",
     "arrival": "SpawnPoints/Arrival",

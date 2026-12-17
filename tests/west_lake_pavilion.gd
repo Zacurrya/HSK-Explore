@@ -41,12 +41,13 @@ func _test() -> void:
 		_check(absf(left.y-right.y)<0.1,"Front posts and eave share a level screen line")
 		var landing := place.get_node("Environment/JixianLanding") as Marker2D
 		var toe := model.get_node("StonePlatform/JettyToe") as Marker3D
-		var projected := camera.unproject_position(toe.global_position)+layer.position
+		var picture_origin: Vector2 = layer.position+layer.get_node("PavilionRender").position
+		var projected := camera.unproject_position(toe.global_position)+picture_origin
 		_check(absf(projected.x-landing.position.x)<1.0 and absf(projected.y-608.0)<5.0,
 			"Stone jetty seats against the center of the solid walkway: "+str(projected))
 		for x: float in [-1.75, 1.75]:
 			for z: float in [-1.54, 1.54]:
-				var foot := camera.unproject_position(Vector3(x,0,z))+layer.position
+				var foot := camera.unproject_position(Vector3(x,0,z))+picture_origin
 				_check(box.grow(3).has_point(foot),"Projected pavilion foot fits its original blocker: "+str(foot))
 	_check(place.get_node("Exits/Next").get_meta("destination")=="longjing_tea_village","Keep existing chapter progression")
 	_check(place.get_node("NPCs/boat_visitor").get_meta("dialogue_id")=="hangzhou.story.boat_visitor.22","Keep existing story binding")

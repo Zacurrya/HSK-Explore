@@ -129,7 +129,7 @@ func _interact() -> void:
 		return
 	if not nearby_fact.is_empty():
 		var entry := nearby_fact.duplicate(true)
-		if entry.dialogue_id.begins_with("wuhan.lesson."):
+		if Dialogue.is_resident_lesson(entry.dialogue_id):
 			if Dialogue.completed(game.book,entry):
 				game._note(entry.speaker,"You've already practised this exchange.",game.chapter.hud)
 				return

@@ -38,8 +38,10 @@ const GROUPS := [
 	]],
 	["4 · Hangzhou", [
 		["Guesthouse lane","chapter","hangzhou_guesthouse_lane"],
+		["Guesthouse courtyard","chapter","hangzhou_guesthouse"],
 		["West Lake walkway","chapter","west_lake_walk"],
 		["Longjing tea village","chapter","longjing_tea_village"],
+		["Tea shop","chapter","longjing_tea_shop"],
 	]],
 	["5 · Huangshan", [
 		["Foothills lodge","chapter","huangshan_lodge"],

@@ -1,0 +1,675 @@
+[gd_scene format=4]
+
+[ext_resource type="TileSet" path="res://assets/tilesets/hangzhou_courtyard.tres" id="Tiles"]
+[ext_resource type="Texture2D" path="res://assets/art/tilesets/hangzhou_courtyard.png" id="Atlas"]
+
+[node name="District" type="Node2D"]
+texture_filter = 1
+y_sort_enabled = true
+
+[node name="Ground" type="TileMapLayer" parent="."]
+z_index = -10
+tile_map_data = PackedByteArray("AAAAAAAAAAAFAAIAAAABAAAAAAAJAAAAAAACAAAAAAAFAAIAAAADAAAAAAAFAAIAAAAEAAAAAAAFAAIAAAAFAAAAAAAJAAAAAAAGAAAAAAAFAAIAAAAHAAAAAAAFAAIAAAAIAAAAAAAHAAEAAAAJAAAAAAAHAAEAAAAKAAAAAAADAAMAAAALAAAAAAAJAAAAAAAMAAAAAAAJAAAAAAANAAAAAAAJAAAAAAAOAAAAAAAHAAEAAAAPAAAAAAAHAAEAAAAQAAAAAAAFAAIAAAARAAAAAAAHAAEAAAASAAAAAAAFAAIAAAATAAAAAAAFAAIAAAAUAAAAAAAFAAIAAAAVAAAAAAAHAAEAAAAWAAAAAAAFAAIAAAAXAAAAAAAFAAIAAAAYAAAAAAADAAMAAAAZAAAAAAAJAAAAAAAaAAAAAAADAAMAAAAbAAAAAAAHAAEAAAAcAAAAAAADAAMAAAAdAAAAAAAHAAEAAAAeAAAAAAAHAAEAAAAfAAAAAAAJAAAAAAAAAAEAAAAJAAAAAAABAAEAAAAHAAEAAAACAAEAAAADAAMAAAADAAEAAAAJAAAAAAAEAAEAAAAHAAEAAAAFAAEAAAAJAAAAAAAGAAEAAAAFAAIAAAAHAAEAAAAJAAAAAAAIAAEAAAADAAMAAAAJAAEAAAAHAAEAAAAKAAEAAAADAAMAAAALAAEAAAAJAAAAAAAMAAEAAAAJAAAAAAANAAEAAAAFAAIAAAAOAAEAAAAJAAAAAAAPAAEAAAAFAAIAAAAQAAEAAAADAAMAAAARAAEAAAADAAMAAAASAAEAAAAFAAIAAAATAAEAAAADAAMAAAAUAAEAAAAHAAEAAAAVAAEAAAAFAAIAAAAWAAEAAAADAAMAAAAXAAEAAAAFAAIAAAAYAAEAAAAHAAEAAAAZAAEAAAAFAAIAAAAaAAEAAAAHAAEAAAAbAAEAAAAJAAAAAAAcAAEAAAAHAAEAAAAdAAEAAAAJAAAAAAAeAAEAAAAFAAIAAAAfAAEAAAADAAMAAAAAAAIAAAAHAAEAAAABAAIAAAAHAAEAAAACAAIAAAAJAAAAAAADAAIAAAADAAMAAAAEAAIAAAADAAMAAAAFAAIAAAAHAAEAAAAGAAIAAAAFAAIAAAAHAAIAAAAFAAIAAAAIAAIAAAADAAMAAAAJAAIAAAADAAMAAAAKAAIAAAADAAMAAAALAAIAAAAFAAIAAAAMAAIAAAAFAAIAAAANAAIAAAAJAAAAAAAOAAIAAAAJAAAAAAAPAAIAAAADAAMAAAAQAAIAAAADAAMAAAARAAIAAAAHAAEAAAASAAIAAAAHAAEAAAATAAIAAAADAAMAAAAUAAIAAAAJAAAAAAAVAAIAAAAJAAAAAAAWAAIAAAAHAAEAAAAXAAIAAAAFAAIAAAAYAAIAAAAHAAEAAAAZAAIAAAAFAAIAAAAaAAIAAAAJAAAAAAAbAAIAAAAFAAIAAAAcAAIAAAAHAAEAAAAdAAIAAAADAAMAAAAeAAIAAAADAAMAAAAfAAIAAAADAAMAAAAAAAMAAAAHAAEAAAABAAMAAAAMAAEAAAACAAMAAAAMAAEAAAADAAMAAAAKAAIAAAAEAAMAAAAAAAAAAAAFAAMAAAAKAAIAAAAGAAMAAAAAAAAAAAAHAAMAAAAAAAAAAAAIAAMAAAAMAAEAAAAJAAMAAAAKAAIAAAAKAAMAAAAAAAAAAAALAAMAAAAKAAIAAAAMAAMAAAAAAAAAAAANAAMAAAAAAAAAAAAOAAMAAAAKAAIAAAAPAAMAAAAKAAIAAAAQAAMAAAAOAAAAAAARAAMAAAAAAAAAAAASAAMAAAAAAAAAAAATAAMAAAAKAAIAAAAUAAMAAAAKAAIAAAAVAAMAAAAMAAEAAAAWAAMAAAAMAAEAAAAXAAMAAAAAAAAAAAAYAAMAAAAAAAAAAAAZAAMAAAAOAAAAAAAaAAMAAAAKAAIAAAAbAAMAAAAIAAcAAAAcAAMAAAAIAAcAAAAdAAMAAAAIAAcAAAAeAAMAAAAKAAIAAAAfAAMAAAAHAAEAAAAAAAQAAAADAAMAAAABAAQAAAAAAAAAAAACAAQAAAAKAAIAAAADAAQAAAAAAAAAAAAEAAQAAAAOAAAAAAAFAAQAAAAMAAEAAAAGAAQAAAAOAAAAAAAHAAQAAAAOAAAAAAAIAAQAAAAKAAIAAAAJAAQAAAAOAAAAAAAKAAQAAAAOAAAAAAALAAQAAAAKAAIAAAAMAAQAAAAOAAAAAAANAAQAAAAKAAIAAAAOAAQAAAAAAAAAAAAPAAQAAAAKAAIAAAAQAAQAAAAOAAAAAAARAAQAAAAKAAIAAAASAAQAAAAOAAAAAAATAAQAAAAAAAAAAAAUAAQAAAAMAAEAAAAVAAQAAAAAAAAAAAAWAAQAAAAKAAIAAAAXAAQAAAAOAAAAAAAYAAQAAAAOAAAAAAAZAAQAAAAKAAIAAAAaAAQAAAAKAAIAAAAbAAQAAAAOAAAAAAAcAAQAAAAAAAAAAAAdAAQAAAAAAAAAAAAeAAQAAAAOAAAAAAAfAAQAAAAJAAAAAAAAAAUAAAAHAAEAAAABAAUAAAAOAAAAAAACAAUAAAAOAAAAAAADAAUAAAAAAAAAAAAEAAUAAAAMAAEAAAAFAAUAAAAAAAAAAAAGAAUAAAAMAAEAAAAHAAUAAAAAAAAAAAAIAAUAAAAOAAAAAAAJAAUAAAAOAAAAAAAKAAUAAAAMAAEAAAALAAUAAAAOAAAAAAAMAAUAAAAKAAIAAAANAAUAAAADAAEAAAAOAAUAAAAPAAIAAAAPAAUAAAABAAIAAAAQAAUAAAAFAAAAAAARAAUAAAABAAIAAAASAAUAAAAOAAAAAAATAAUAAAAOAAAAAAAUAAUAAAAOAAAAAAAVAAUAAAAMAAEAAAAWAAUAAAAMAAEAAAAXAAUAAAAMAAEAAAAYAAUAAAAMAAEAAAAZAAUAAAAAAAAAAAAaAAUAAAADAAEAAAAbAAUAAAAPAAIAAAAcAAUAAAABAAIAAAAdAAUAAAABAAIAAAAeAAUAAAABAAIAAAAfAAUAAAAJAAAAAAAAAAYAAAAJAAAAAAABAAYAAAAPAAIAAAACAAYAAAAFAAAAAAADAAYAAAADAAEAAAAEAAYAAAAIAAcAAAAFAAYAAAAIAAcAAAAGAAYAAAAIAAcAAAAHAAYAAAAPAAIAAAAIAAYAAAAPAAIAAAAJAAYAAAAPAAIAAAAKAAYAAAABAAIAAAALAAYAAAAFAAAAAAAMAAYAAAABAAIAAAANAAYAAAAFAAAAAAAOAAYAAAAFAAAAAAAPAAYAAAAFAAAAAAAQAAYAAAAPAAIAAAARAAYAAAABAAIAAAASAAYAAAABAAIAAAATAAYAAAABAAIAAAAUAAYAAAADAAEAAAAVAAYAAAAFAAAAAAAWAAYAAAAIAAcAAAAXAAYAAAAIAAcAAAAYAAYAAAAIAAcAAAAZAAYAAAAPAAIAAAAaAAYAAAAPAAIAAAAbAAYAAAADAAEAAAAcAAYAAAABAAIAAAAdAAYAAAAPAAIAAAAeAAYAAAABAAIAAAAfAAYAAAAHAAEAAAAAAAcAAAADAAMAAAABAAcAAAADAAEAAAACAAcAAAAFAAAAAAADAAcAAAADAAEAAAAEAAcAAAAIAAcAAAAFAAcAAAAIAAcAAAAGAAcAAAAIAAcAAAAHAAcAAAAFAAAAAAAIAAcAAAADAAEAAAAJAAcAAAADAAEAAAAKAAcAAAAPAAIAAAALAAcAAAADAAEAAAAMAAcAAAABAAIAAAANAAcAAAAPAAIAAAAOAAcAAAADAAEAAAAPAAcAAAAPAAIAAAAQAAcAAAAPAAIAAAARAAcAAAADAAEAAAASAAcAAAABAAIAAAATAAcAAAAPAAIAAAAUAAcAAAAPAAIAAAAVAAcAAAAPAAIAAAAWAAcAAAAIAAcAAAAXAAcAAAAIAAcAAAAYAAcAAAAIAAcAAAAZAAcAAAABAAIAAAAaAAcAAAAFAAAAAAAbAAcAAAAPAAIAAAAcAAcAAAABAAIAAAAdAAcAAAABAAIAAAAeAAcAAAAPAAIAAAAfAAcAAAADAAMAAAAAAAgAAAADAAMAAAABAAgAAAAPAAIAAAACAAgAAAAPAAIAAAADAAgAAAABAAIAAAAEAAgAAAAIAAcAAAAFAAgAAAAIAAcAAAAGAAgAAAAIAAcAAAAHAAgAAAAFAAAAAAAIAAgAAAABAAIAAAAJAAgAAAAFAAAAAAAKAAgAAAAFAAAAAAALAAgAAAAFAAAAAAAMAAgAAAABAAIAAAANAAgAAAAFAAAAAAAOAAgAAAAFAAAAAAAPAAgAAAAPAAIAAAAQAAgAAAAPAAIAAAARAAgAAAAPAAIAAAASAAgAAAABAAIAAAATAAgAAAABAAIAAAAUAAgAAAABAAIAAAAVAAgAAAABAAIAAAAWAAgAAAAIAAcAAAAXAAgAAAAIAAcAAAAYAAgAAAAIAAcAAAAZAAgAAAABAAIAAAAaAAgAAAABAAIAAAAbAAgAAAAFAAAAAAAcAAgAAAAFAAAAAAAdAAgAAAAPAAIAAAAeAAgAAAADAAEAAAAfAAgAAAAFAAIAAAAAAAkAAAADAAMAAAABAAkAAAAIAAEAAAACAAkAAAAEAAMAAAADAAkAAAAEAAMAAAAEAAkAAAAIAAcAAAAFAAkAAAAIAAcAAAAGAAkAAAAIAAcAAAAHAAkAAAAIAAEAAAAIAAkAAAAEAAMAAAAJAAkAAAAEAAMAAAAKAAkAAAAIAAEAAAALAAkAAAAIAAEAAAAMAAkAAAAKAAAAAAANAAkAAAAEAAMAAAAOAAkAAAAGAAIAAAAPAAkAAAAGAAIAAAAQAAkAAAAKAAAAAAARAAkAAAAIAAEAAAASAAkAAAAKAAAAAAATAAkAAAAGAAIAAAAUAAkAAAAGAAIAAAAVAAkAAAAGAAIAAAAWAAkAAAAIAAcAAAAXAAkAAAAIAAcAAAAYAAkAAAAIAAcAAAAZAAkAAAAKAAAAAAAaAAkAAAAKAAAAAAAbAAkAAAAEAAMAAAAcAAkAAAAGAAIAAAAdAAkAAAAGAAIAAAAeAAkAAAAKAAAAAAAfAAkAAAAFAAIAAAAAAAoAAAAHAAEAAAABAAoAAAAGAAAAAAACAAoAAAAEAAEAAAADAAoAAAAEAAEAAAAEAAoAAAACAAIAAAAFAAoAAAAGAAAAAAAGAAoAAAAEAAEAAAAHAAoAAAAEAAEAAAAIAAoAAAAAAAMAAAAJAAoAAAACAAIAAAAKAAoAAAAAAAMAAAALAAoAAAAGAAAAAAAMAAoAAAAMAAEAAAANAAoAAAAOAAAAAAAOAAoAAAAOAAAAAAAPAAoAAAAOAAAAAAAQAAoAAAAMAAEAAAARAAoAAAAKAAIAAAASAAoAAAAOAAAAAAATAAoAAAAMAAEAAAAUAAoAAAAAAAAAAAAVAAoAAAACAAIAAAAWAAoAAAAAAAMAAAAXAAoAAAAEAAEAAAAYAAoAAAAEAAEAAAAZAAoAAAACAAIAAAAaAAoAAAAAAAMAAAAbAAoAAAAAAAMAAAAcAAoAAAAGAAAAAAAdAAoAAAAEAAEAAAAeAAoAAAAAAAMAAAAfAAoAAAADAAMAAAAAAAsAAAADAAMAAAABAAsAAAAAAAMAAAACAAsAAAAGAAAAAAADAAsAAAAAAAMAAAAEAAsAAAAAAAMAAAAFAAsAAAAEAAEAAAAGAAsAAAAEAAEAAAAHAAsAAAAGAAAAAAAIAAsAAAAAAAMAAAAJAAsAAAAEAAEAAAAKAAsAAAAGAAAAAAALAAsAAAAEAAEAAAAMAAsAAAAAAAAAAAANAAsAAAAKAAIAAAAOAAsAAAAKAAIAAAAPAAsAAAAKAAIAAAAQAAsAAAAOAAAAAAARAAsAAAAKAAIAAAASAAsAAAAKAAIAAAATAAsAAAAKAAIAAAAUAAsAAAAMAAEAAAAVAAsAAAAEAAEAAAAWAAsAAAAGAAAAAAAXAAsAAAAEAAEAAAAYAAsAAAAEAAEAAAAZAAsAAAAGAAAAAAAaAAsAAAAGAAAAAAAbAAsAAAAGAAAAAAAcAAsAAAACAAIAAAAdAAsAAAAEAAEAAAAeAAsAAAAGAAAAAAAfAAsAAAAHAAEAAAAAAAwAAAADAAMAAAABAAwAAAAAAAMAAAACAAwAAAAAAAMAAAADAAwAAAAEAAEAAAAEAAwAAAACAAIAAAAFAAwAAAAGAAAAAAAGAAwAAAAGAAAAAAAHAAwAAAAEAAEAAAAIAAwAAAAGAAAAAAAJAAwAAAAAAAMAAAAKAAwAAAACAAIAAAALAAwAAAAGAAAAAAAMAAwAAAAMAAEAAAANAAwAAAAOAAAAAAAOAAwAAAAOAAAAAAAPAAwAAAAKAAIAAAAQAAwAAAAMAAEAAAARAAwAAAAAAAAAAAASAAwAAAAMAAEAAAATAAwAAAAMAAEAAAAUAAwAAAAMAAEAAAAVAAwAAAACAAIAAAAWAAwAAAAGAAAAAAAXAAwAAAACAAIAAAAYAAwAAAAEAAEAAAAZAAwAAAAEAAEAAAAaAAwAAAAAAAMAAAAbAAwAAAAAAAMAAAAcAAwAAAACAAIAAAAdAAwAAAAGAAAAAAAeAAwAAAAAAAMAAAAfAAwAAAAHAAEAAAAAAA0AAAAJAAAAAAABAA0AAAAPAAIAAAACAA0AAAADAAEAAAADAA0AAAAFAAAAAAAEAA0AAAABAAIAAAAFAA0AAAADAAEAAAAGAA0AAAAGAAAAAAAHAA0AAAACAAIAAAAIAA0AAAAGAAAAAAAJAA0AAAACAAIAAAAKAA0AAAACAAIAAAALAA0AAAAAAAMAAAAMAA0AAAAOAAAAAAANAA0AAAAMAAEAAAAOAA0AAAAKAAIAAAAPAA0AAAAMAAEAAAAQAA0AAAAAAAAAAAARAA0AAAAAAAAAAAASAA0AAAADAAEAAAATAA0AAAAFAAAAAAAUAA0AAAADAAEAAAAVAA0AAAAAAAMAAAAWAA0AAAAEAAEAAAAXAA0AAAAAAAMAAAAYAA0AAAAEAAEAAAAZAA0AAAACAAIAAAAaAA0AAAACAAIAAAAbAA0AAAAGAAAAAAAcAA0AAAAAAAMAAAAdAA0AAAAEAAEAAAAeAA0AAAACAAIAAAAfAA0AAAAFAAIAAAAAAA4AAAAHAAEAAAABAA4AAAAFAAAAAAACAA4AAAABAAIAAAADAA4AAAAPAAIAAAAEAA4AAAABAAIAAAAFAA4AAAADAAEAAAAGAA4AAAADAAEAAAAHAA4AAAADAAEAAAAIAA4AAAAIAAcAAAAJAA4AAAAIAAcAAAAKAA4AAAAIAAcAAAALAA4AAAABAAIAAAAMAA4AAAAPAAIAAAANAA4AAAAFAAAAAAAOAA4AAAADAAEAAAAPAA4AAAAPAAIAAAAQAA4AAAAPAAIAAAARAA4AAAAFAAAAAAASAA4AAAAPAAIAAAATAA4AAAAPAAIAAAAUAA4AAAABAAIAAAAVAA4AAAAPAAIAAAAWAA4AAAADAAEAAAAXAA4AAAAFAAAAAAAYAA4AAAAFAAAAAAAZAA4AAAAIAAcAAAAaAA4AAAAIAAcAAAAbAA4AAAAIAAcAAAAcAA4AAAADAAEAAAAdAA4AAAAPAAIAAAAeAA4AAAAPAAIAAAAfAA4AAAAHAAEAAAAAAA8AAAAHAAEAAAABAA8AAAABAAIAAAACAA8AAAADAAEAAAADAA8AAAABAAIAAAAEAA8AAAADAAEAAAAFAA8AAAADAAEAAAAGAA8AAAAPAAIAAAAHAA8AAAADAAEAAAAIAA8AAAAIAAcAAAAJAA8AAAAIAAcAAAAKAA8AAAAIAAcAAAALAA8AAAAFAAAAAAAMAA8AAAABAAIAAAANAA8AAAADAAEAAAAOAA8AAAAPAAIAAAAPAA8AAAAFAAAAAAAQAA8AAAABAAIAAAARAA8AAAAFAAAAAAASAA8AAAABAAIAAAATAA8AAAAFAAAAAAAUAA8AAAABAAIAAAAVAA8AAAABAAIAAAAWAA8AAAAPAAIAAAAXAA8AAAADAAEAAAAYAA8AAAAPAAIAAAAZAA8AAAAIAAcAAAAaAA8AAAAIAAcAAAAbAA8AAAAIAAcAAAAcAA8AAAADAAEAAAAdAA8AAAABAAIAAAAeAA8AAAADAAEAAAAfAA8AAAAFAAIAAAAAABAAAAAFAAIAAAABABAAAAAPAAIAAAACABAAAAADAAEAAAADABAAAAAPAAIAAAAEABAAAAAPAAIAAAAFABAAAAAFAAAAAAAGABAAAAAFAAAAAAAHABAAAAAPAAIAAAAIABAAAAAIAAcAAAAJABAAAAAIAAcAAAAKABAAAAAIAAcAAAALABAAAAADAAEAAAAMABAAAAAFAAAAAAANABAAAAAPAAIAAAAOABAAAAADAAEAAAAPABAAAAAPAAIAAAAQABAAAAAFAAAAAAARABAAAAADAAEAAAASABAAAAABAAIAAAATABAAAAABAAIAAAAUABAAAAAFAAAAAAAVABAAAAAFAAAAAAAWABAAAAABAAIAAAAXABAAAAAPAAIAAAAYABAAAAABAAIAAAAZABAAAAAIAAcAAAAaABAAAAAIAAcAAAAbABAAAAAIAAcAAAAcABAAAAABAAIAAAAdABAAAAAFAAAAAAAeABAAAAAPAAIAAAAfABAAAAAHAAEAAAAAABEAAAAHAAEAAAABABEAAAAEAAMAAAACABEAAAAKAAAAAAADABEAAAAKAAAAAAAEABEAAAAGAAIAAAAFABEAAAAIAAEAAAAGABEAAAAKAAAAAAAHABEAAAAEAAMAAAAIABEAAAAIAAcAAAAJABEAAAAIAAcAAAAKABEAAAAIAAcAAAALABEAAAAEAAMAAAAMABEAAAAGAAIAAAANABEAAAAGAAIAAAAOABEAAAAEAAMAAAAPABEAAAAEAAMAAAAQABEAAAAGAAIAAAARABEAAAAIAAEAAAASABEAAAAEAAMAAAATABEAAAAEAAMAAAAUABEAAAAKAAAAAAAVABEAAAAKAAAAAAAWABEAAAAKAAAAAAAXABEAAAAGAAIAAAAYABEAAAAEAAMAAAAZABEAAAAIAAcAAAAaABEAAAAIAAcAAAAbABEAAAAIAAcAAAAcABEAAAAKAAAAAAAdABEAAAAKAAAAAAAeABEAAAAEAAMAAAAfABEAAAADAAMAAAAAABIAAAADAAMAAAABABIAAAAOAAAAAAACABIAAAAOAAAAAAADABIAAAAOAAAAAAAEABIAAAAAAAAAAAAFABIAAAAAAAAAAAAGABIAAAAKAAIAAAAHABIAAAAAAAAAAAAIABIAAAAMAAEAAAAJABIAAAAOAAAAAAAKABIAAAAKAAIAAAALABIAAAAMAAEAAAAMABIAAAAOAAAAAAANABIAAAAKAAIAAAAOABIAAAAKAAIAAAAPABIAAAAMAAEAAAAQABIAAAAAAAAAAAARABIAAAAOAAAAAAASABIAAAAKAAIAAAATABIAAAAMAAEAAAAUABIAAAAOAAAAAAAVABIAAAAKAAIAAAAWABIAAAAKAAIAAAAXABIAAAAAAAAAAAAYABIAAAAKAAIAAAAZABIAAAAMAAEAAAAaABIAAAAMAAEAAAAbABIAAAAAAAAAAAAcABIAAAAAAAAAAAAdABIAAAAAAAAAAAAeABIAAAAAAAAAAAAfABIAAAAFAAIAAAAAABMAAAAHAAEAAAABABMAAAAOAAAAAAACABMAAAAOAAAAAAADABMAAAAAAAAAAAAEABMAAAAAAAAAAAAFABMAAAAMAAEAAAAGABMAAAAOAAAAAAAHABMAAAAKAAIAAAAIABMAAAAOAAAAAAAJABMAAAAMAAEAAAAKABMAAAAOAAAAAAALABMAAAAMAAEAAAAMABMAAAAKAAIAAAANABMAAAAAAAAAAAAOABMAAAAOAAAAAAAPABMAAAAAAAAAAAAQABMAAAAAAAAAAAARABMAAAAKAAIAAAASABMAAAAMAAEAAAATABMAAAAOAAAAAAAUABMAAAAKAAIAAAAVABMAAAAKAAIAAAAWABMAAAAOAAAAAAAXABMAAAAKAAIAAAAYABMAAAAMAAEAAAAZABMAAAAKAAIAAAAaABMAAAAKAAIAAAAbABMAAAAMAAEAAAAcABMAAAAKAAIAAAAdABMAAAAOAAAAAAAeABMAAAAMAAEAAAAfABMAAAADAAMAAAAAABQAAAAHAAEAAAABABQAAAAOAAAAAAACABQAAAAKAAIAAAADABQAAAAOAAAAAAAEABQAAAAAAAAAAAAFABQAAAAMAAEAAAAGABQAAAAOAAAAAAAHABQAAAAMAAEAAAAIABQAAAAMAAEAAAAJABQAAAAKAAIAAAAKABQAAAAMAAEAAAALABQAAAAAAAAAAAAMABQAAAAAAAAAAAANABQAAAAOAAAAAAAOABQAAAAOAAAAAAAPABQAAAAMAAEAAAAQABQAAAAKAAIAAAARABQAAAAOAAAAAAASABQAAAAKAAIAAAATABQAAAAAAAAAAAAUABQAAAAAAAAAAAAVABQAAAAAAAAAAAAWABQAAAAOAAAAAAAXABQAAAAOAAAAAAAYABQAAAAAAAAAAAAZABQAAAAMAAEAAAAaABQAAAAKAAIAAAAbABQAAAAMAAEAAAAcABQAAAAAAAAAAAAdABQAAAAMAAEAAAAeABQAAAAMAAEAAAAfABQAAAAJAAAAAAAAABUAAAAJAAAAAAABABUAAAAOAAAAAAACABUAAAAOAAAAAAADABUAAAAAAAAAAAAEABUAAAAOAAAAAAAFABUAAAAOAAAAAAAGABUAAAAKAAIAAAAHABUAAAAAAAAAAAAIABUAAAAMAAEAAAAJABUAAAAKAAIAAAAKABUAAAAOAAAAAAALABUAAAAAAAAAAAAMABUAAAAKAAIAAAANABUAAAAAAAAAAAAOABUAAAAOAAAAAAAPABUAAAAOAAAAAAAQABUAAAAKAAIAAAARABUAAAAOAAAAAAASABUAAAAAAAAAAAATABUAAAAKAAIAAAAUABUAAAAMAAEAAAAVABUAAAAAAAAAAAAWABUAAAAAAAAAAAAXABUAAAAKAAIAAAAYABUAAAAOAAAAAAAZABUAAAAKAAIAAAAaABUAAAAMAAEAAAAbABUAAAAMAAEAAAAcABUAAAAKAAIAAAAdABUAAAAAAAAAAAAeABUAAAAOAAAAAAAfABUAAAAHAAEAAAAAABYAAAAJAAAAAAABABYAAAAHAAEAAAACABYAAAAHAAEAAAADABYAAAAHAAEAAAAEABYAAAAJAAAAAAAFABYAAAAFAAIAAAAGABYAAAAHAAEAAAAHABYAAAADAAMAAAAIABYAAAAHAAEAAAAJABYAAAAHAAEAAAAKABYAAAADAAMAAAALABYAAAAHAAEAAAAMABYAAAAJAAAAAAANABYAAAAFAAIAAAAOABYAAAAHAAEAAAAPABYAAAAHAAEAAAAQABYAAAAFAAIAAAARABYAAAAFAAIAAAASABYAAAADAAMAAAATABYAAAAHAAEAAAAUABYAAAADAAMAAAAVABYAAAAFAAIAAAAWABYAAAAJAAAAAAAXABYAAAADAAMAAAAYABYAAAAHAAEAAAAZABYAAAAJAAAAAAAaABYAAAADAAMAAAAbABYAAAAFAAIAAAAcABYAAAAFAAIAAAAdABYAAAADAAMAAAAeABYAAAADAAMAAAAfABYAAAAFAAIAAAAAABcAAAAFAAIAAAABABcAAAAJAAAAAAACABcAAAAFAAIAAAADABcAAAADAAMAAAAEABcAAAADAAMAAAAFABcAAAAHAAEAAAAGABcAAAAFAAIAAAAHABcAAAAHAAEAAAAIABcAAAAJAAAAAAAJABcAAAAHAAEAAAAKABcAAAAHAAEAAAALABcAAAAJAAAAAAAMABcAAAAJAAAAAAANABcAAAADAAMAAAAOABcAAAAJAAAAAAAPABcAAAAJAAAAAAAQABcAAAADAAMAAAARABcAAAADAAMAAAASABcAAAADAAMAAAATABcAAAAHAAEAAAAUABcAAAADAAMAAAAVABcAAAADAAMAAAAWABcAAAADAAMAAAAXABcAAAAJAAAAAAAYABcAAAADAAMAAAAZABcAAAAJAAAAAAAaABcAAAADAAMAAAAbABcAAAADAAMAAAAcABcAAAAFAAIAAAAdABcAAAAFAAIAAAAeABcAAAAHAAEAAAAfABcAAAAFAAIAAAA=")
+tile_set = ExtResource("Tiles")
+collision_enabled = false
+
+[node name="Growth" type="TileMapLayer" parent="."]
+z_index = -9
+tile_map_data = PackedByteArray("AAABAAoAAAACABMAAAAIAAoAAAACABMAAAAeAAoAAAACABMAAAATABIAAAACABMAAAAUABIAAAACABMAAAAcABIAAAACABMAAAA=")
+tile_set = ExtResource("Tiles")
+collision_enabled = false
+
+[node name="Blossom" type="TileMapLayer" parent="."]
+z_index = -8
+tile_map_data = PackedByteArray("AAAUAAcAAAABABMAAAAUAA8AAAABABMAAAASAA8AAAABABMAAAARAA4AAAABABMAAAAQAAgAAAABABMAAAAMAAgAAAABABMAAAAMAA8AAAABABMAAAAOAAgAAAABABMAAAAUAAYAAAABABMAAAAdAAgAAAABABMAAAAOAA8AAAABABMAAAAOAA4AAAABABMAAAAOAAcAAAABABMAAAAMAAYAAAABABMAAAACAAcAAAABABMAAAAMAA4AAAABABMAAAARAAcAAAABABMAAAAUABAAAAABABMAAAAdAA4AAAABABMAAAA=")
+tile_set = ExtResource("Tiles")
+collision_enabled = false
+
+[node name="Inlay" type="TileMapLayer" parent="."]
+z_index = -7
+tile_map_data = PackedByteArray("AAADABMAAAAAABMAAAA=")
+tile_set = ExtResource("Tiles")
+collision_enabled = false
+
+[node name="Fittings" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Fern10" type="Sprite2D" parent="Fittings"]
+position = Vector2(115, 320)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(288, 32, 32, 32)
+
+[node name="Fern11" type="Sprite2D" parent="Fittings"]
+position = Vector2(237, 320)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(288, 32, 32, 32)
+
+[node name="Fern12" type="Sprite2D" parent="Fittings"]
+position = Vector2(691, 320)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(288, 32, 32, 32)
+
+[node name="Fern13" type="Sprite2D" parent="Fittings"]
+position = Vector2(813, 320)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(288, 32, 32, 32)
+
+[node name="Fern14" type="Sprite2D" parent="Fittings"]
+position = Vector2(243, 576)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(288, 32, 32, 32)
+
+[node name="Fern15" type="Sprite2D" parent="Fittings"]
+position = Vector2(365, 576)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(288, 32, 32, 32)
+
+[node name="Fern16" type="Sprite2D" parent="Fittings"]
+position = Vector2(787, 576)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(288, 32, 32, 32)
+
+[node name="Fern17" type="Sprite2D" parent="Fittings"]
+position = Vector2(909, 576)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(288, 32, 32, 32)
+
+[node name="Cypress8" type="Sprite2D" parent="Fittings"]
+position = Vector2(45, 275)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -64)
+region_enabled = true
+region_rect = Rect2(416, 608, 96, 128)
+
+[node name="Cypress9" type="Sprite2D" parent="Fittings"]
+position = Vector2(512, 275)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -64)
+region_enabled = true
+region_rect = Rect2(416, 608, 96, 128)
+
+[node name="Cypress10" type="Sprite2D" parent="Fittings"]
+position = Vector2(832, 278)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -64)
+region_enabled = true
+region_rect = Rect2(416, 608, 96, 128)
+
+[node name="Cypress11" type="Sprite2D" parent="Fittings"]
+position = Vector2(128, 538)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -64)
+region_enabled = true
+region_rect = Rect2(416, 608, 96, 128)
+
+[node name="Cypress12" type="Sprite2D" parent="Fittings"]
+position = Vector2(608, 541)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -64)
+region_enabled = true
+region_rect = Rect2(416, 608, 96, 128)
+
+[node name="Cypress13" type="Sprite2D" parent="Fittings"]
+position = Vector2(960, 518)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -64)
+region_enabled = true
+region_rect = Rect2(416, 608, 96, 128)
+
+[node name="Mound14" type="Sprite2D" parent="Fittings"]
+position = Vector2(384, 304)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -32)
+region_enabled = true
+region_rect = Rect2(0, 736, 96, 64)
+
+[node name="Mound15" type="Sprite2D" parent="Fittings"]
+position = Vector2(218, 570)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -32)
+region_enabled = true
+region_rect = Rect2(0, 736, 96, 64)
+
+[node name="Mound16" type="Sprite2D" parent="Fittings"]
+position = Vector2(704, 570)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -32)
+region_enabled = true
+region_rect = Rect2(0, 736, 96, 64)
+
+[node name="Mound17" type="Sprite2D" parent="Fittings"]
+position = Vector2(870, 314)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -32)
+region_enabled = true
+region_rect = Rect2(0, 736, 96, 64)
+
+[node name="Basket018" type="Sprite2D" parent="Fittings"]
+position = Vector2(80, 314)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -32)
+region_enabled = true
+region_rect = Rect2(256, 608, 64, 64)
+
+[node name="Basket019" type="Sprite2D" parent="Fittings"]
+position = Vector2(256, 320)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -32)
+region_enabled = true
+region_rect = Rect2(256, 608, 64, 64)
+
+[node name="Basket120" type="Sprite2D" parent="Fittings"]
+position = Vector2(416, 576)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -32)
+region_enabled = true
+region_rect = Rect2(320, 608, 64, 64)
+
+[node name="Basket021" type="Sprite2D" parent="Fittings"]
+position = Vector2(448, 576)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -32)
+region_enabled = true
+region_rect = Rect2(256, 608, 64, 64)
+
+[node name="Basket022" type="Sprite2D" parent="Fittings"]
+position = Vector2(512, 576)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -32)
+region_enabled = true
+region_rect = Rect2(256, 608, 64, 64)
+
+[node name="Basket123" type="Sprite2D" parent="Fittings"]
+position = Vector2(736, 576)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -32)
+region_enabled = true
+region_rect = Rect2(320, 608, 64, 64)
+
+[node name="Basket024" type="Sprite2D" parent="Fittings"]
+position = Vector2(960, 314)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -32)
+region_enabled = true
+region_rect = Rect2(256, 608, 64, 64)
+
+[node name="Beam25" type="Sprite2D" parent="Fittings"]
+position = Vector2(752, 96)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(224, 128, 32, 96)
+
+[node name="Glass26" type="Sprite2D" parent="Fittings"]
+position = Vector2(784, 96)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(256, 128, 32, 96)
+
+[node name="Glass27" type="Sprite2D" parent="Fittings"]
+position = Vector2(816, 96)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(256, 128, 32, 96)
+
+[node name="Beam28" type="Sprite2D" parent="Fittings"]
+position = Vector2(848, 96)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(224, 128, 32, 96)
+
+[node name="DoorL29" type="Sprite2D" parent="Fittings"]
+position = Vector2(880, 96)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(448, 128, 32, 96)
+
+[node name="DoorOpen30" type="Sprite2D" parent="Fittings"]
+position = Vector2(912, 96)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(0, 224, 32, 96)
+
+[node name="DoorR31" type="Sprite2D" parent="Fittings"]
+position = Vector2(944, 96)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(480, 128, 32, 96)
+
+[node name="Beam32" type="Sprite2D" parent="Fittings"]
+position = Vector2(976, 96)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(224, 128, 32, 96)
+
+[node name="Pillar33" type="Sprite2D" parent="Fittings"]
+position = Vector2(736, 96)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(128, 224, 32, 96)
+
+[node name="Pillar34" type="Sprite2D" parent="Fittings"]
+position = Vector2(864, 96)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(128, 224, 32, 96)
+
+[node name="Pillar35" type="Sprite2D" parent="Fittings"]
+position = Vector2(992, 96)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(128, 224, 32, 96)
+
+[node name="Eaveleft36" type="Sprite2D" parent="Fittings"]
+position = Vector2(720, 96)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -113)
+region_enabled = true
+region_rect = Rect2(32, 224, 32, 64)
+
+[node name="Eavemid37" type="Sprite2D" parent="Fittings"]
+position = Vector2(752, 96)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -113)
+region_enabled = true
+region_rect = Rect2(64, 224, 32, 64)
+
+[node name="Eavemid38" type="Sprite2D" parent="Fittings"]
+position = Vector2(784, 96)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -113)
+region_enabled = true
+region_rect = Rect2(64, 224, 32, 64)
+
+[node name="Eavemid39" type="Sprite2D" parent="Fittings"]
+position = Vector2(816, 96)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -113)
+region_enabled = true
+region_rect = Rect2(64, 224, 32, 64)
+
+[node name="Eavemid40" type="Sprite2D" parent="Fittings"]
+position = Vector2(848, 96)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -113)
+region_enabled = true
+region_rect = Rect2(64, 224, 32, 64)
+
+[node name="Eavemid41" type="Sprite2D" parent="Fittings"]
+position = Vector2(880, 96)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -113)
+region_enabled = true
+region_rect = Rect2(64, 224, 32, 64)
+
+[node name="Eavemid42" type="Sprite2D" parent="Fittings"]
+position = Vector2(912, 96)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -113)
+region_enabled = true
+region_rect = Rect2(64, 224, 32, 64)
+
+[node name="Eavemid43" type="Sprite2D" parent="Fittings"]
+position = Vector2(944, 96)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -113)
+region_enabled = true
+region_rect = Rect2(64, 224, 32, 64)
+
+[node name="Eavemid44" type="Sprite2D" parent="Fittings"]
+position = Vector2(976, 96)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -113)
+region_enabled = true
+region_rect = Rect2(64, 224, 32, 64)
+
+[node name="Eaveright45" type="Sprite2D" parent="Fittings"]
+position = Vector2(1008, 96)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -113)
+region_enabled = true
+region_rect = Rect2(96, 224, 32, 64)
+
+[node name="Lantern46" type="Sprite2D" parent="Fittings"]
+position = Vector2(880, 96)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(160, 224, 32, 64)
+
+[node name="Lantern47" type="Sprite2D" parent="Fittings"]
+position = Vector2(944, 96)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(160, 224, 32, 64)
+
+[node name="Beam48" type="Sprite2D" parent="Fittings"]
+position = Vector2(304, 96)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(224, 128, 32, 96)
+
+[node name="Paper49" type="Sprite2D" parent="Fittings"]
+position = Vector2(336, 96)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(352, 128, 32, 96)
+
+[node name="Paper50" type="Sprite2D" parent="Fittings"]
+position = Vector2(368, 96)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(352, 128, 32, 96)
+
+[node name="Beam51" type="Sprite2D" parent="Fittings"]
+position = Vector2(400, 96)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(224, 128, 32, 96)
+
+[node name="Beam52" type="Sprite2D" parent="Fittings"]
+position = Vector2(432, 96)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(224, 128, 32, 96)
+
+[node name="Paper53" type="Sprite2D" parent="Fittings"]
+position = Vector2(464, 96)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(352, 128, 32, 96)
+
+[node name="Paper54" type="Sprite2D" parent="Fittings"]
+position = Vector2(496, 96)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(352, 128, 32, 96)
+
+[node name="Pillar55" type="Sprite2D" parent="Fittings"]
+position = Vector2(416, 96)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(128, 224, 32, 96)
+
+[node name="Eaveleft56" type="Sprite2D" parent="Fittings"]
+position = Vector2(272, 96)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -113)
+region_enabled = true
+region_rect = Rect2(32, 224, 32, 64)
+
+[node name="Eavemid57" type="Sprite2D" parent="Fittings"]
+position = Vector2(304, 96)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -113)
+region_enabled = true
+region_rect = Rect2(64, 224, 32, 64)
+
+[node name="Eavemid58" type="Sprite2D" parent="Fittings"]
+position = Vector2(336, 96)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -113)
+region_enabled = true
+region_rect = Rect2(64, 224, 32, 64)
+
+[node name="Eavemid59" type="Sprite2D" parent="Fittings"]
+position = Vector2(368, 96)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -113)
+region_enabled = true
+region_rect = Rect2(64, 224, 32, 64)
+
+[node name="Eavemid60" type="Sprite2D" parent="Fittings"]
+position = Vector2(400, 96)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -113)
+region_enabled = true
+region_rect = Rect2(64, 224, 32, 64)
+
+[node name="Eavemid61" type="Sprite2D" parent="Fittings"]
+position = Vector2(432, 96)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -113)
+region_enabled = true
+region_rect = Rect2(64, 224, 32, 64)
+
+[node name="Eavemid62" type="Sprite2D" parent="Fittings"]
+position = Vector2(464, 96)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -113)
+region_enabled = true
+region_rect = Rect2(64, 224, 32, 64)
+
+[node name="Eavemid63" type="Sprite2D" parent="Fittings"]
+position = Vector2(496, 96)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -113)
+region_enabled = true
+region_rect = Rect2(64, 224, 32, 64)
+
+[node name="Eaveright64" type="Sprite2D" parent="Fittings"]
+position = Vector2(528, 96)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -113)
+region_enabled = true
+region_rect = Rect2(96, 224, 32, 64)
+
+[node name="Teaboard65" type="Sprite2D" parent="Fittings"]
+position = Vector2(112, 394)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -32)
+region_enabled = true
+region_rect = Rect2(416, 224, 96, 64)
+
+[node name="Teaboard66" type="Sprite2D" parent="Fittings"]
+position = Vector2(208, 394)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -32)
+region_enabled = true
+region_rect = Rect2(416, 224, 96, 64)
+
+[node name="Tins67" type="Sprite2D" parent="Fittings"]
+position = Vector2(880, 374)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -32)
+region_enabled = true
+region_rect = Rect2(288, 320, 96, 64)
+
+[node name="Teaboard68" type="Sprite2D" parent="Fittings"]
+position = Vector2(256, 675)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -32)
+region_enabled = true
+region_rect = Rect2(416, 224, 96, 64)
+
+[node name="Tins69" type="Sprite2D" parent="Fittings"]
+position = Vector2(720, 650)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -32)
+region_enabled = true
+region_rect = Rect2(288, 320, 96, 64)
+
+[node name="Willow270" type="Sprite2D" parent="Fittings"]
+position = Vector2(48, 160)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -64)
+region_enabled = true
+region_rect = Rect2(192, 384, 96, 128)
+
+[node name="Willow071" type="Sprite2D" parent="Fittings"]
+position = Vector2(608, 160)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -64)
+region_enabled = true
+region_rect = Rect2(0, 384, 96, 128)
+
+[node name="Willow272" type="Sprite2D" parent="Fittings"]
+position = Vector2(54, 429)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -64)
+region_enabled = true
+region_rect = Rect2(192, 384, 96, 128)
+
+[node name="Willow273" type="Sprite2D" parent="Fittings"]
+position = Vector2(960, 384)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -64)
+region_enabled = true
+region_rect = Rect2(192, 384, 96, 128)
+
+[node name="Willow174" type="Sprite2D" parent="Fittings"]
+position = Vector2(448, 698)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -64)
+region_enabled = true
+region_rect = Rect2(96, 384, 96, 128)
+
+[node name="Willow275" type="Sprite2D" parent="Fittings"]
+position = Vector2(960, 656)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -64)
+region_enabled = true
+region_rect = Rect2(192, 384, 96, 128)
+
+[node name="Fern176" type="Sprite2D" parent="Fittings"]
+position = Vector2(224, 717)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(288, 32, 32, 32)
+
+[node name="Fern177" type="Sprite2D" parent="Fittings"]
+position = Vector2(480, 717)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(288, 32, 32, 32)
+
+[node name="Fern178" type="Sprite2D" parent="Fittings"]
+position = Vector2(608, 717)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(288, 32, 32, 32)
+
+[node name="Fern179" type="Sprite2D" parent="Fittings"]
+position = Vector2(896, 717)
+z_index = 0
+texture = ExtResource("Atlas")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(288, 32, 32, 32)

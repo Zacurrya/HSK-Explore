@@ -73,6 +73,7 @@ var current: Node2D
 var depth_traveller: Node2D
 var current_key := ""
 var chunks := PackedStringArray()
+const Dialogue := preload("res://scripts/journey/dialogue_catalog.gd")
 const InteractionBubble := preload("res://scripts/journey/interaction_bubble.gd")
 var interaction_bubbles: Array[InteractionBubble] = []
 var bubble_ids: Dictionary = {}
@@ -490,7 +491,7 @@ func sync_interaction_bubbles(art) -> void:
 		var id: String = bubble.dialogue_id
 		# Draft markers remain visible to designers; in play only advertise
 		# registered dialogue or real story anchors, never an inert orange prompt.
-		if current.get_meta("greybox",false) and bubble.has_meta("draft_encounter_ids") and not id.contains(".fact.") and not id.begins_with("wuhan.lesson.") and bubble.story_stage.is_empty():
+		if current.get_meta("greybox",false) and bubble.has_meta("draft_encounter_ids") and not id.contains(".fact.") and not Dialogue.is_resident_lesson(id) and bubble.story_stage.is_empty():
 			bubble.set_prompt(false)
 			continue
 		if not String(bubble.vocabulary_word).is_empty():
@@ -499,10 +500,10 @@ func sync_interaction_bubbles(art) -> void:
 			bubble.set_prompt(art.show_prompts and art.story_npc and art.day.stage==bubble.story_stage and art.boss.is_empty() and absf(art.feet.x-dialogue_position(bubble).x)<470,true,"orange")
 		elif not bubble.story_room.is_empty():
 			bubble.set_prompt(art.show_prompts and art.story_npc and art.marker>0 and bubble.story_room==art.room and art.boss.is_empty() and absf(art.feet.x-dialogue_position(bubble).x)<470,true,"orange")
-		elif id.contains(".fact.") or id.begins_with("wuhan.lesson."):
+		elif id.contains(".fact.") or Dialogue.is_resident_lesson(id):
 			var anchor := dialogue_position(bubble)+Vector2(bubble.interaction_offset)
 			var distance: float = art.feet.distance_to(anchor)
-			var kind := bubble.kind if id.begins_with("wuhan.lesson.") else "white"
+			var kind := bubble.kind if Dialogue.is_resident_lesson(id) else "white"
 			bubble.set_prompt(art.show_prompts and bubble.applies_to(art.room) and distance < 150,distance < float(bubble.interaction_radius),kind)
 		elif id.begins_with("boss."):
 			bubble.set_prompt(art.show_prompts and not art.boss.is_empty() and id=="boss."+String(art.boss.get("source","")),true,"orange")
@@ -543,7 +544,7 @@ func nearby_fact(feet: Vector2) -> InteractionBubble:
 	var selected: InteractionBubble
 	var best := INF
 	for bubble in interaction_bubbles:
-		if not bubble.dialogue_id.contains(".fact.") and not bubble.dialogue_id.begins_with("wuhan.lesson."):
+		if not bubble.dialogue_id.contains(".fact.") and not Dialogue.is_resident_lesson(bubble.dialogue_id):
 			continue
 		var distance := feet.distance_to(dialogue_position(bubble)+Vector2(bubble.interaction_offset))
 		if distance < float(bubble.interaction_radius) and distance < best:
@@ -557,7 +558,7 @@ func uses_native_click_navigation() -> bool:
 	return is_instance_valid(current) and (current.get_meta("native_click_navigation",false) or current.get_meta("greybox",false))
 
 func authored_walk_top() -> float:
-	return 35.0 if is_instance_valid(current) and current.get_meta("greybox",false) else 213.0
+	return 35.0 if is_instance_valid(current) and (current.get_meta("greybox",false) or current.get_meta("native_region",false)) else 213.0
 
 func authored_walk_path(feet: Vector2, target: Vector2, people: Array[Rect2] = []) -> PackedVector2Array:
 	if not uses_native_click_navigation():

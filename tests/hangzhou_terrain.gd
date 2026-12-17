@@ -2,6 +2,7 @@ extends SceneTree
 ## Verify native Hangzhou terrain and existing gameplay anchors without reading/writing a save.
 const Host := preload("res://scripts/journey/location_host.gd")
 const Tiles := preload("res://assets/tilesets/hangzhou_native.tres")
+const Courtyard := preload("res://assets/tilesets/hangzhou_courtyard.tres")
 const STEP := 8
 var failures := 0
 
@@ -28,10 +29,18 @@ func _check() -> void:
 		var terrain := host.current.get_node("Environment/Terrain")
 		var ground := terrain.get_node("Ground") as TileMapLayer
 		var world_size := host.authored_world_size()
+		var palette := Tiles if key=="west_lake_walk" else Courtyard
+		src = palette.get_source(0) as TileSetAtlasSource
+		_expect(src.margins==Vector2i.ZERO and src.separation==Vector2i.ZERO and src.texture_region_size==Vector2i(32,32),key+": grid")
 		_expect(ground.get_used_cells().size()==roundi(world_size.x*world_size.y/1024),key+": every cell has ground")
-		_expect(ground.tile_set==Tiles,key+": shared TileSet")
+		_expect(ground.tile_set==palette,key+": shared TileSet")
 		_expect(ground.texture_filter==CanvasItem.TEXTURE_FILTER_PARENT_NODE and terrain.texture_filter==CanvasItem.TEXTURE_FILTER_NEAREST,key+": nearest-neighbour")
 		for layer in terrain.get_children():
+			if layer.name=="Fittings":
+				_expect(layer.y_sort_enabled and layer.get_child_count()>10,key+": depth fixtures")
+				for piece in layer.get_children():
+					_expect(piece is Sprite2D and piece.texture==src.texture and piece.region_enabled,key+": native fixture")
+				continue
 			if layer.name=="Willows":
 				_expect(layer.get_child_count()>=4 and layer.get_child(0) is Sprite2D,key+": native willow sprites")
 				continue

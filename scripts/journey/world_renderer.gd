@@ -273,7 +273,7 @@ func _draw() -> void:
 			draw_set_transform(Vector2(i*640-offset,0))
 			_floor()
 			_terminal(ROOMS[i])
-	elif is_instance_valid(locations.current) and (riding_moped or locations.current.get_meta("greybox",false) or room=="suzhou_moped_shop"):
+	elif is_instance_valid(locations.current) and (riding_moped or locations.current.get_meta("native_region",false) or locations.current.get_meta("greybox",false) or room=="suzhou_moped_shop"):
 		pass # The entire background is a saved native scene.
 	else:
 		_floor()

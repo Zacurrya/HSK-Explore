@@ -123,7 +123,10 @@ func enter(id: String, restoring := false, from_previous := false) -> void:
 	var spawn: Array = data.get("arrivals",{}).get(previous_stop,data.get("spawn",[]))
 	if data.has("arrival"):
 		var size: Vector2 = a.locations.authored_world_size()
-		a.feet = a.location_point(data.arrival,Vector2(80,270)).clamp(Vector2(22,35),size-Vector2(22,35))
+		var entry_path := String(data.arrival)
+		if not restoring and previous_stop==data.get("next","") and is_instance_valid(a.locations.current) and a.locations.current.has_node("SpawnPoints/FromNext"):
+			entry_path = "SpawnPoints/FromNext"
+		a.feet = a.location_point(entry_path,Vector2(80,270)).clamp(Vector2(22,35),size-Vector2(22,35))
 	elif not spawn.is_empty():
 		var spawn_name := id+"_"+previous_stop if data.get("arrivals",{}).has(previous_stop) else id
 		a.feet = a.location_point("SpawnPoints/"+spawn_name,Vector2(spawn[0],spawn[1]))
@@ -149,7 +152,7 @@ func enter(id: String, restoring := false, from_previous := false) -> void:
 		if stops[previous_id].area==a.room:
 			var p: Array = stops[previous_id].target
 			a.feet = a.location_point("Objectives/"+previous_id,Vector2(p[0],p[1]))
-	elif restoring and spawn.is_empty() and id not in ["suzhou_station","station_rank","bridge","bed"] and a.room not in a.day.walks.rooms:
+	elif restoring and spawn.is_empty() and not data.has("arrival") and id not in ["suzhou_station","station_rank","bridge","bed"] and a.room not in a.day.walks.rooms:
 		var previous_id := previous(id)
 		if stops[previous_id].area==a.room:
 			var p: Array = stops[previous_id].target
@@ -281,6 +284,14 @@ func near_visitor() -> Dictionary:
 	return {}
 
 func near_exit() -> String:
+	# A chapter room can point back to its immediate predecessor without replaying
+	# that room's objectives or opting into the Suzhou open-route dialogue branch.
+	if data.get("chapter",0)==4 and is_instance_valid(game.art.locations.current):
+		var gate := game.art.locations.current.get_node_or_null("Exits/Previous") as Marker2D
+		if gate != null and game.art.feet.distance_to(gate.position)<32:
+			var back := String(gate.get_meta("destination",""))
+			if stops.has(back) and stops[back].get("next","")==stage:
+				return back
 	for gate in data.get("exits",[]):
 		if game.art.feet.distance_to(Vector2(gate.x,gate.y))<32:
 			return gate.to
@@ -398,7 +409,9 @@ func _accept_moped() -> void:
 func _moped_checkpoint() -> void:
 	var beats: Array = []
 	if not game.book.file.get_value("moped_checkpoints",stage,false):
-		beats.append(["thought","Before moving on, let me recall a couple of words from the journey."])
+		beats.append_array(data.get("beats",[]))
+		if beats.is_empty():
+			beats.append(["thought","Before moving on, let me recall a couple of words from the journey."])
 		for prompt: Array in data.challenge:
 			if game.book.records.has(prompt[0]):
 				beats.append(["recall",prompt[0],prompt[1]])

@@ -48,7 +48,7 @@
         [
           "say",
           "NEIGHBOUR",
-          "The lane is quiet in the morning. I like to sit outside before everyone wakes up."
+          "There’s a guesthouse across the Donghe. Look for the pair of lanterns on the far bank."
         ]
       ]
     },
@@ -87,7 +87,7 @@
         [
           "say",
           "LONG-STAY GUEST",
-          "I've been staying here for a few days. The host always asks whether I've eaten breakfast."
+          "Both galleries lead to the far door. The host let me leave my bag here while I went to West Lake."
         ]
       ]
     },
@@ -204,7 +204,7 @@
         [
           "say",
           "PHOTOGRAPHER",
-          "I came for the tea fields, but the little paths are my favourite part."
+          "The left steps pass the growers. If you want tea straight away, take the right-hand stairs twice."
         ]
       ]
     },
@@ -231,6 +231,217 @@
           "say",
           "GIFT SHOPPER",
           "I'm looking for tea to take home to my family. I'd rather choose something they actually enjoy than the most expensive box."
+        ]
+      ]
+    }
+  ],
+  "encounters": [
+    {
+      "dialogue_id": "hangzhou.lesson.guesthouse_guest",
+      "type": "blue",
+      "speaker": "GUEST",
+      "room": "hangzhou_guesthouse_lane",
+      "beats": [
+        [
+          "say",
+          "GUEST",
+          "Staying at the inn too? Any of the three bridges will get you across."
+        ],
+        [
+          "words",
+          "桥",
+          "在",
+          "那边"
+        ],
+        [
+          "line",
+          "GUEST",
+          [
+            "桥",
+            "在",
+            "那边"
+          ],
+          "bridge · at · that side",
+          "The bridge is over there."
+        ],
+        [
+          "recall",
+          "桥",
+          "Which word means ‘bridge’?"
+        ]
+      ]
+    },
+    {
+      "dialogue_id": "hangzhou.lesson.host_daughter",
+      "type": "blue",
+      "speaker": "DAUGHTER",
+      "room": "hangzhou_guesthouse",
+      "beats": [
+        [
+          "say",
+          "DAUGHTER",
+          "See the woman by the keys? She runs this place."
+        ],
+        [
+          "words",
+          "我",
+          "的",
+          "妈妈"
+        ],
+        [
+          "line",
+          "DAUGHTER",
+          [
+            "我",
+            "的",
+            "妈妈"
+          ],
+          "I · possessive · mum",
+          "My mum."
+        ],
+        [
+          "say",
+          "DAUGHTER",
+          "For close family, we often leave out the little word that marks possession. Listen."
+        ],
+        [
+          "line",
+          "DAUGHTER",
+          [
+            "我",
+            "妈妈"
+          ],
+          "I · mum",
+          "My mum."
+        ],
+        [
+          "compose",
+          "How would you say ‘my mum’? Both versions work.",
+          [
+            "我",
+            "妈妈"
+          ],
+          "妈妈",
+          [
+            [
+              "我",
+              "的",
+              "妈妈"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "dialogue_id": "hangzhou.lesson.lake_photographer",
+      "type": "blue",
+      "speaker": "PHOTOGRAPHER",
+      "room": "west_lake_walk",
+      "beats": [
+        [
+          "say",
+          "PHOTOGRAPHER",
+          "I waited for the boat to drift between the willows."
+        ],
+        [
+          "words",
+          "船",
+          "很",
+          "漂亮"
+        ],
+        [
+          "line",
+          "PHOTOGRAPHER",
+          [
+            "船",
+            "很",
+            "漂亮"
+          ],
+          "boat · very · beautiful",
+          "The boat is beautiful."
+        ],
+        [
+          "recall",
+          "船",
+          "What was the photographer waiting for? Type ‘boat’."
+        ]
+      ]
+    },
+    {
+      "dialogue_id": "hangzhou.lesson.tea_picker",
+      "type": "blue",
+      "speaker": "GROWER",
+      "room": "longjing_tea_village",
+      "beats": [
+        [
+          "say",
+          "GROWER",
+          "We spread the fresh leaves on bamboo trays in the shade. Can you smell them?"
+        ],
+        [
+          "words",
+          "龙井",
+          "是",
+          "绿茶"
+        ],
+        [
+          "line",
+          "GROWER",
+          [
+            "龙井",
+            "是",
+            "绿茶"
+          ],
+          "Longjing · is · green tea",
+          "Longjing is a green tea."
+        ],
+        [
+          "recall",
+          "绿茶",
+          "What kind of tea is Longjing?"
+        ]
+      ]
+    },
+    {
+      "dialogue_id": "hangzhou.lesson.tea_server",
+      "type": "blue",
+      "speaker": "SERVER",
+      "room": "longjing_tea_shop",
+      "beats": [
+        [
+          "say",
+          "SERVER",
+          "Try ordering a cup before you head out. Say what you’d like, then what you’d like to do."
+        ],
+        [
+          "words",
+          "我",
+          "想",
+          "喝",
+          "茶"
+        ],
+        [
+          "line",
+          "SERVER",
+          [
+            "我",
+            "想",
+            "喝",
+            "茶"
+          ],
+          "I · would like · drink · tea",
+          "I’d like to drink tea."
+        ],
+        [
+          "compose",
+          "Tell me: ‘I’d like to drink tea.’",
+          [
+            "我",
+            "想",
+            "喝",
+            "茶"
+          ],
+          "喝"
         ]
       ]
     }

@@ -1,4 +1,4 @@
-[gd_scene load_steps=31 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
 
@@ -9,6 +9,9 @@
 [ext_resource type="PackedScene" path="res://scenes/chapter_04_hangzhou/parts/west_lake_landmarks_3d.tscn" id="LakeLandmarks3D"]
 
 [ext_resource type="Script" path="res://scripts/chapter_04_hangzhou/west_lake_guide.gd" id="WestLakeGuide"]
+
+[ext_resource type="PackedScene" path="res://scenes/chapter_04_hangzhou/parts/jixian_banks.tscn" id="Art"]
+[ext_resource type="Script" path="res://scripts/characters/depth_traveller.gd" id="DepthPlayer"]
 
 [sub_resource type="RectangleShape2D" id="Rect_0"]
 size = Vector2(1088, 96)
@@ -90,15 +93,17 @@ size = Vector2(32, 16)
 
 [node name="west_lake_walk" type="Node2D"]
 texture_filter = 1
+y_sort_enabled = true
 metadata/world_width = 1088
 metadata/world_height = 736
-metadata/greybox = true
+metadata/native_region = true
+metadata/native_click_navigation = true
 
 [node name="Environment" type="Node2D" parent="."]
-
+y_sort_enabled = true
 
 [node name="NPCs" type="Node2D" parent="."]
-
+y_sort_enabled = true
 
 [node name="Collisions" type="Node2D" parent="."]
 
@@ -426,15 +431,6 @@ offset_bottom = 608.0
 mouse_filter = 2
 color = Color(0.4667, 0.5294, 0.5451, 1)
 
-[node name="LocationLabel" type="Label" parent="Environment"]
-visible = false
-offset_left = 16.0
-offset_top = 8.0
-theme_override_colors/font_color = Color(1.0000, 1.0000, 1.0000, 1)
-theme_override_font_sizes/font_size = 12
-text = "West Lake promenade"
-mouse_filter = 2
-
 [node name="Arrival" type="Marker2D" parent="SpawnPoints"]
 position = Vector2(560, 592)
 
@@ -442,25 +438,9 @@ position = Vector2(560, 592)
 position = Vector2(112, 592)
 metadata/destination = "hangzhou_guesthouse"
 
-[node name="PreviousSign" type="Label" parent="Environment"]
-offset_left = 72.0
-offset_top = 600.0
-theme_override_colors/font_color = Color(1.0000, 1.0000, 1.0000, 1)
-theme_override_font_sizes/font_size = 12
-text = "Previous"
-mouse_filter = 2
-
 [node name="Next" type="Marker2D" parent="Exits"]
 position = Vector2(976, 144)
 metadata/destination = "longjing_tea_village"
-
-[node name="NextSign" type="Label" parent="Environment"]
-offset_left = 936.0
-offset_top = 152.0
-theme_override_colors/font_color = Color(1.0000, 1.0000, 1.0000, 1)
-theme_override_font_sizes/font_size = 12
-text = "Next"
-mouse_filter = 2
 
 [node name="dog_walker" type="Node2D" parent="NPCs"]
 position = Vector2(112, 176)
@@ -475,18 +455,11 @@ texture = ExtResource("Residents")
 region_enabled = true
 region_rect = Rect2(0, 2400, 64, 96)
 
-[node name="Name" type="Label" parent="NPCs/dog_walker"]
-offset_left = -45.0
-offset_top = -62.0
-theme_override_font_sizes/font_size = 11
-text = "Dog Walker"
-mouse_filter = 2
-
 [node name="InteractionBubble" parent="NPCs/dog_walker" instance=ExtResource("GreyboxBubble")]
-position = Vector2(0, -84)
+position = Vector2(0, -63)
 kind = "orange"
 dialogue_id = "hangzhou.story.dog_walker.20"
-interaction_offset = Vector2(0, 84)
+interaction_offset = Vector2(0, 63)
 room_keys = PackedStringArray("west_lake_walk")
 metadata/draft_encounter_ids = PackedStringArray("hangzhou.story.dog_walker.20")
 
@@ -507,18 +480,11 @@ texture = ExtResource("Residents")
 region_enabled = true
 region_rect = Rect2(0, 2016, 64, 96)
 
-[node name="Name" type="Label" parent="NPCs/lake_photographer"]
-offset_left = -45.0
-offset_top = -62.0
-theme_override_font_sizes/font_size = 11
-text = "Lake Photographer"
-mouse_filter = 2
-
 [node name="InteractionBubble" parent="NPCs/lake_photographer" instance=ExtResource("GreyboxBubble")]
-position = Vector2(0, -84)
-kind = "orange"
-dialogue_id = "hangzhou.story.lake_photographer.21"
-interaction_offset = Vector2(0, 84)
+position = Vector2(0, -63)
+kind = "blue"
+dialogue_id = "hangzhou.lesson.lake_photographer"
+interaction_offset = Vector2(0, 63)
 room_keys = PackedStringArray("west_lake_walk")
 metadata/draft_encounter_ids = PackedStringArray("hangzhou.story.lake_photographer.21")
 
@@ -539,69 +505,17 @@ texture = ExtResource("Residents")
 region_enabled = true
 region_rect = Rect2(0, 2112, 64, 96)
 
-[node name="Name" type="Label" parent="NPCs/boat_visitor"]
-offset_left = -45.0
-offset_top = -62.0
-theme_override_font_sizes/font_size = 11
-text = "Boat Visitor"
-mouse_filter = 2
-
 [node name="InteractionBubble" parent="NPCs/boat_visitor" instance=ExtResource("GreyboxBubble")]
-position = Vector2(0, -84)
+position = Vector2(0, -63)
 kind = "orange"
 dialogue_id = "hangzhou.story.boat_visitor.22"
-interaction_offset = Vector2(0, 84)
+interaction_offset = Vector2(0, 63)
 room_keys = PackedStringArray("west_lake_walk")
 metadata/draft_encounter_ids = PackedStringArray("hangzhou.story.boat_visitor.22")
 
 [node name="boat_visitor" type="Marker2D" parent="Objectives"]
 position = Vector2(176, 584)
 metadata/dialogue_id = "hangzhou.story.boat_visitor.22"
-
-[node name="Zone0" type="Label" parent="Environment"]
-visible = false
-offset_left = 72.0
-offset_top = 100.0
-theme_override_colors/font_color = Color(0.7882, 0.8157, 0.8235, 1)
-theme_override_font_sizes/font_size = 12
-text = "Upper terrace"
-mouse_filter = 2
-
-[node name="Zone1" type="Label" parent="Environment"]
-visible = false
-offset_left = 72.0
-offset_top = 484.0
-theme_override_colors/font_color = Color(0.7882, 0.8157, 0.8235, 1)
-theme_override_font_sizes/font_size = 12
-text = "Lower promenade"
-mouse_filter = 2
-
-[node name="Zone2" type="Label" parent="Environment"]
-visible = false
-offset_left = 72.0
-offset_top = 196.0
-theme_override_colors/font_color = Color(0.7882, 0.8157, 0.8235, 1)
-theme_override_font_sizes/font_size = 12
-text = "West path"
-mouse_filter = 2
-
-[node name="Zone3" type="Label" parent="Environment"]
-visible = false
-offset_left = 872.0
-offset_top = 196.0
-theme_override_colors/font_color = Color(0.7882, 0.8157, 0.8235, 1)
-theme_override_font_sizes/font_size = 12
-text = "East path"
-mouse_filter = 2
-
-[node name="Zone4" type="Label" parent="Environment"]
-visible = false
-offset_left = 392.0
-offset_top = 228.0
-theme_override_colors/font_color = Color(0.7882, 0.8157, 0.8235, 1)
-theme_override_font_sizes/font_size = 12
-text = "Viewpoint"
-mouse_filter = 2
 
 [node name="ambient_01" type="Node2D" parent="NPCs"]
 position = Vector2(464, 400)
@@ -616,18 +530,11 @@ texture = ExtResource("Residents")
 region_enabled = true
 region_rect = Rect2(0, 2976, 64, 96)
 
-[node name="Name" type="Label" parent="NPCs/ambient_01"]
-offset_left = -45.0
-offset_top = -62.0
-theme_override_font_sizes/font_size = 11
-text = "Morning Walker"
-mouse_filter = 2
-
 [node name="InteractionBubble" parent="NPCs/ambient_01" instance=ExtResource("GreyboxBubble")]
-position = Vector2(0, -84)
+position = Vector2(0, -63)
 kind = "white"
 dialogue_id = "hangzhou.fact.west_lake_walk.ambient_01"
-interaction_offset = Vector2(0, 84)
+interaction_offset = Vector2(0, 63)
 room_keys = PackedStringArray("west_lake_walk")
 metadata/draft_encounter_ids = PackedStringArray()
 
@@ -644,18 +551,11 @@ texture = ExtResource("Residents")
 region_enabled = true
 region_rect = Rect2(0, 2400, 64, 96)
 
-[node name="Name" type="Label" parent="NPCs/ambient_02"]
-offset_left = -45.0
-offset_top = -62.0
-theme_override_font_sizes/font_size = 11
-text = "Sketch Artist"
-mouse_filter = 2
-
 [node name="InteractionBubble" parent="NPCs/ambient_02" instance=ExtResource("GreyboxBubble")]
-position = Vector2(0, -84)
+position = Vector2(0, -63)
 kind = "white"
 dialogue_id = "hangzhou.fact.west_lake_walk.ambient_02"
-interaction_offset = Vector2(0, 84)
+interaction_offset = Vector2(0, 63)
 room_keys = PackedStringArray("west_lake_walk")
 metadata/draft_encounter_ids = PackedStringArray()
 
@@ -672,18 +572,11 @@ texture = ExtResource("Residents")
 region_enabled = true
 region_rect = Rect2(0, 2208, 64, 96)
 
-[node name="Name" type="Label" parent="NPCs/ambient_03"]
-offset_left = -45.0
-offset_top = -62.0
-theme_override_font_sizes/font_size = 11
-text = "Lakeside Visitor"
-mouse_filter = 2
-
 [node name="InteractionBubble" parent="NPCs/ambient_03" instance=ExtResource("GreyboxBubble")]
-position = Vector2(0, -84)
+position = Vector2(0, -63)
 kind = "white"
 dialogue_id = "hangzhou.fact.west_lake_walk.ambient_03"
-interaction_offset = Vector2(0, 84)
+interaction_offset = Vector2(0, 63)
 room_keys = PackedStringArray("west_lake_walk")
 metadata/draft_encounter_ids = PackedStringArray()
 
@@ -700,25 +593,19 @@ texture = ExtResource("Residents")
 region_enabled = true
 region_rect = Rect2(0, 2304, 64, 96)
 
-[node name="Name" type="Label" parent="NPCs/ambient_04"]
-offset_left = -45.0
-offset_top = -62.0
-theme_override_font_sizes/font_size = 11
-text = "Cyclist"
-mouse_filter = 2
-
 [node name="InteractionBubble" parent="NPCs/ambient_04" instance=ExtResource("GreyboxBubble")]
-position = Vector2(0, -84)
+position = Vector2(0, -63)
 kind = "white"
 dialogue_id = "hangzhou.fact.west_lake_walk.ambient_04"
-interaction_offset = Vector2(0, 84)
+interaction_offset = Vector2(0, 63)
 room_keys = PackedStringArray("west_lake_walk")
 metadata/draft_encounter_ids = PackedStringArray()
 
 [node name="Terrain" parent="Environment" instance=ExtResource("Terrain")]
+z_index = -12
 
 [node name="Landmarks3D" parent="Environment" instance=ExtResource("LakeLandmarks3D")]
-position = Vector2(764, 452)
+position = Vector2(764, 608)
 metadata/footprint = NodePath("../../Collisions/Wall18")
 
 [node name="JixianLanding" type="Marker2D" parent="Environment"]
@@ -804,3 +691,10 @@ position = Vector2(91, -70)
 
 [node name="JixianView" type="Marker2D" parent="NPCs/WestLakeGuide/Route"]
 position = Vector2(319, -70)
+[node name="District" parent="Environment" instance=ExtResource("Art")]
+
+[node name="DepthTraveller" type="Node2D" parent="."]
+script = ExtResource("DepthPlayer")
+
+[node name="FromNext" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(949, 225)
