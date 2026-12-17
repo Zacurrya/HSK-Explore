@@ -55,6 +55,8 @@ const GROUPS := [
 	["6 · Jingdezhen", [
 		["Ceramics district","chapter","ceramics_district"],
 		["Porcelain workshop","chapter","porcelain_workshop"],
+		["Porcelain showroom","chapter","porcelain_showroom"],
+		["Rice dumpling shop","chapter","jingdezhen_lunch_shop"],
 		["Kiln courtyard","chapter","kiln_courtyard"],
 	]],
 	["7 · Wuhan", [

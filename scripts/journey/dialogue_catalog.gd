@@ -26,7 +26,7 @@ func get_entry(id: String) -> Dictionary:
 	return entries.get(id,{}).duplicate(true)
 
 static func is_resident_lesson(id: String) -> bool:
-	return id.begins_with("wuhan.lesson.") or id.begins_with("hangzhou.lesson.") or id.begins_with("huangshan.lesson.")
+	return id.begins_with("wuhan.lesson.") or id.begins_with("hangzhou.lesson.") or id.begins_with("huangshan.lesson.") or id.begins_with("jingdezhen.lesson.")
 
 static func id_for(item: Dictionary) -> String:
 	return String(item.get("dialogue_id",""))

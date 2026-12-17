@@ -6,6 +6,11 @@
 [ext_resource type="PackedScene" path="res://assets/models/jingdezhen/porcelain_sorting_bench.tscn" id="4_3rflw"]
 [ext_resource type="PackedScene" path="res://assets/models/jingdezhen/split_firewood_rack.tscn" id="5_vllmx"]
 
+[ext_resource type="Shader" path="res://assets/models/jingdezhen/porcelain_ink.gdshader" id="Ink"]
+
+[sub_resource type="ShaderMaterial" id="InkMaterial"]
+shader = ExtResource("Ink")
+
 [sub_resource type="Environment" id="Environment_s6ljk"]
 ambient_light_source = 2
 ambient_light_color = Color(0.8392157, 0.87058824, 0.85882354, 1)
@@ -15,6 +20,7 @@ ambient_light_energy = 0.68
 texture_filter = 1
 
 [node name="HeritageModelLayer" type="SubViewportContainer" parent="." unique_id=1454420467]
+material = SubResource("InkMaterial")
 offset_right = 1024.0
 offset_bottom = 640.0
 mouse_filter = 2

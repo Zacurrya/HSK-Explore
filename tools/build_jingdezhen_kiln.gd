@@ -242,6 +242,9 @@ func _view(d: Dictionary) -> int:
 	container.size=Vector2(size)
 	container.mouse_filter=Control.MOUSE_FILTER_IGNORE
 	container.stretch=true
+	var ink:=ShaderMaterial.new()
+	ink.shader=preload("res://assets/models/jingdezhen/porcelain_ink.gdshader")
+	container.material=ink
 	_attach(part,container,part)
 	var vp:=SubViewport.new()
 	vp.name="SharedKilnCourtyard"

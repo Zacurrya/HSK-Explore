@@ -259,6 +259,261 @@
           "I enjoy seeing handmade pieces that aren't exactly identical. Each one has a little personality."
         ]
       ]
+    },
+    {
+      "dialogue_id": "jingdezhen.fact.ceramics_district.customer_on_phone",
+      "type": "white",
+      "speaker": "CUSTOMER",
+      "room": "ceramics_district",
+      "beats": [
+        [
+          "say",
+          "CUSTOMER",
+          "No, Mum, I didn’t buy the whole set. Just the cups. And the teapot."
+        ]
+      ]
+    },
+    {
+      "dialogue_id": "jingdezhen.fact.ceramics_district.delivery_driver",
+      "type": "white",
+      "speaker": "COURIER",
+      "room": "ceramics_district",
+      "beats": [
+        [
+          "say",
+          "COURIER",
+          "Wen’s studio? Under the two red lanterns. Mind the wet clay."
+        ]
+      ]
+    },
+    {
+      "dialogue_id": "jingdezhen.fact.ceramics_district.PorcelainMarketVisitor",
+      "type": "white",
+      "speaker": "WALKER",
+      "room": "ceramics_district",
+      "beats": [
+        [
+          "say",
+          "WALKER",
+          "My aunt used to work in this porcelain factory. Now I buy cups here."
+        ]
+      ],
+      "reference": "https://jdz.gov.cn/zjcd/mljdz/tscd/t932897.shtml"
+    },
+    {
+      "dialogue_id": "jingdezhen.fact.porcelain_workshop.workshop_manager",
+      "type": "white",
+      "speaker": "STUDIO MANAGER",
+      "room": "porcelain_workshop",
+      "beats": [
+        [
+          "say",
+          "STUDIO MANAGER",
+          "Wen left a painted cup in the showroom. Look for the pine with a bend in its trunk."
+        ]
+      ]
+    },
+    {
+      "dialogue_id": "jingdezhen.fact.porcelain_workshop.workshop_assistant",
+      "type": "white",
+      "speaker": "POTTER",
+      "room": "porcelain_workshop",
+      "beats": [
+        [
+          "say",
+          "POTTER",
+          "These cups are still damp. If you pick one up, it’ll remember your fingers."
+        ]
+      ]
+    },
+    {
+      "dialogue_id": "jingdezhen.fact.porcelain_workshop.office_assistant",
+      "type": "white",
+      "speaker": "PACKER",
+      "room": "porcelain_workshop",
+      "beats": [
+        [
+          "say",
+          "PACKER",
+          "I keep a finger between the cups as I pack. That’s how much room I leave for padding."
+        ]
+      ]
+    },
+    {
+      "dialogue_id": "jingdezhen.fact.porcelain_workshop.delivery_dispatcher",
+      "type": "white",
+      "speaker": "DISPATCHER",
+      "room": "porcelain_workshop",
+      "beats": [
+        [
+          "say",
+          "DISPATCHER",
+          "I’m waiting for the plates to dry. Then we can take the whole rack to the kiln."
+        ]
+      ]
+    },
+    {
+      "dialogue_id": "jingdezhen.fact.porcelain_showroom.family_customer",
+      "type": "white",
+      "speaker": "PARENT",
+      "room": "porcelain_showroom",
+      "beats": [
+        [
+          "say",
+          "PARENT",
+          "My son pointed out the same tree on a cup and on the wall. I’d walked right past it."
+        ]
+      ]
+    },
+    {
+      "dialogue_id": "jingdezhen.fact.jingdezhen_lunch_shop.lunch_vendor",
+      "type": "white",
+      "speaker": "VENDOR",
+      "room": "jingdezhen_lunch_shop",
+      "beats": [
+        [
+          "say",
+          "VENDOR",
+          "Try our rice dumplings. See the filling through the skin? Green is chive and tofu. Orange is spicy radish and shrimp."
+        ]
+      ],
+      "reference": "https://www.jdz.gov.cn/zjcd/mljdz/ms/t932930.shtml"
+    },
+    {
+      "dialogue_id": "jingdezhen.fact.jingdezhen_lunch_shop.lunch_customer",
+      "type": "white",
+      "speaker": "DINER",
+      "room": "jingdezhen_lunch_shop",
+      "beats": [
+        [
+          "say",
+          "DINER",
+          "Wen? She was here for lunch. She took her tea through that door, out to the kiln yard."
+        ]
+      ]
+    }
+  ],
+  "encounters": [
+    {
+      "dialogue_id": "jingdezhen.lesson.showroom_customer",
+      "type": "blue",
+      "speaker": "COLLECTOR",
+      "room": "ceramics_district",
+      "beats": [
+        [
+          "say",
+          "COLLECTOR",
+          "Look at that blue cup. I’d like to replace the one I chipped."
+        ],
+        [
+          "if_known",
+          "看",
+          [
+            [
+              "recall",
+              "看",
+              "Which word means “to look”?"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "dialogue_id": "jingdezhen.lesson.tool_keeper",
+      "type": "blue",
+      "speaker": "TOOL KEEPER",
+      "room": "porcelain_workshop",
+      "beats": [
+        [
+          "say",
+          "TOOL KEEPER",
+          "I dip my hands in water so the clay won’t stick."
+        ],
+        [
+          "if_known",
+          "水",
+          [
+            [
+              "recall",
+              "水",
+              "What do I dip my hands in?"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "dialogue_id": "jingdezhen.lesson.ceramic_customer",
+      "type": "blue",
+      "speaker": "TEA DRINKER",
+      "room": "porcelain_showroom",
+      "beats": [
+        [
+          "say",
+          "TEA DRINKER",
+          "Wen painted that bent pine on my cup, too. I use mine for Longjing."
+        ],
+        [
+          "if_known",
+          "茶",
+          [
+            [
+              "recall",
+              "茶",
+              "What do I want to drink from it?"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "dialogue_id": "jingdezhen.lesson.lunch_cook",
+      "type": "blue",
+      "speaker": "COOK",
+      "room": "jingdezhen_lunch_shop",
+      "beats": [
+        [
+          "say",
+          "COOK",
+          "A bowl for you, one for Wen, one for me."
+        ],
+        [
+          "if_known",
+          "三",
+          [
+            [
+              "recall",
+              "三",
+              "How many bowls in all?"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "dialogue_id": "jingdezhen.lesson.apprentice",
+      "type": "blue",
+      "speaker": "APPRENTICE",
+      "room": "kiln_courtyard",
+      "beats": [
+        [
+          "say",
+          "APPRENTICE",
+          "Each bowl sits inside one of those rough pots. We call them saggars. They shield the porcelain from the flames."
+        ],
+        [
+          "if_known",
+          "碗",
+          [
+            [
+              "recall",
+              "碗",
+              "Which word means ‘bowl’?"
+            ]
+          ]
+        ]
+      ],
+      "reference": "https://www.vam.ac.uk/articles/ceramics-a-risky-business"
     }
   ]
 }
