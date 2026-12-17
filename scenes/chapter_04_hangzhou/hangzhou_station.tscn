@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
 
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="GreyboxBubble"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/local_residents.png" id="LocalCast"]
 
 [sub_resource type="RectangleShape2D" id="Rect_0"]
 size = Vector2(1024, 64)
@@ -617,13 +618,14 @@ position = Vector2(144, 176)
 metadata/dialogue_id = "hangzhou.story.station_clerk.01"
 metadata/dialogue_ids = PackedStringArray("hangzhou.story.station_clerk.01")
 metadata/locations = PackedStringArray("Hangzhou station")
+metadata/local_resident = "Yu Lin"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/station_clerk"]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 1632, 64, 96)
+region_rect = Rect2(0, 0, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/station_clerk"]
 offset_left = -45.0
@@ -649,13 +651,14 @@ position = Vector2(880, 208)
 metadata/dialogue_id = "hangzhou.story.station_volunteer.02"
 metadata/dialogue_ids = PackedStringArray("hangzhou.story.station_volunteer.02")
 metadata/locations = PackedStringArray("Station exit")
+metadata/local_resident = "Han Xia"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/station_volunteer"]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 1632, 64, 96)
+region_rect = Rect2(0, 1344, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/station_volunteer"]
 offset_left = -45.0
@@ -681,13 +684,14 @@ position = Vector2(176, 496)
 metadata/dialogue_id = "hangzhou.story.map_seller.03"
 metadata/dialogue_ids = PackedStringArray("hangzhou.story.map_seller.03")
 metadata/locations = PackedStringArray("Station concourse")
+metadata/local_resident = "Jin Ke"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/map_seller"]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 1920, 64, 96)
+region_rect = Rect2(0, 2400, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/map_seller"]
 offset_left = -45.0
@@ -773,13 +777,14 @@ position = Vector2(592, 368)
 metadata/dialogue_id = "hangzhou.fact.hangzhou_station.ambient_02"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("Station concourse")
+metadata/local_resident = "Ma Cheng"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/ambient_02"]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 1632, 64, 96)
+region_rect = Rect2(0, 2592, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/ambient_02"]
 offset_left = -45.0

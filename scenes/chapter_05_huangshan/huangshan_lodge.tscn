@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="GreyboxBubble"]
 
 [ext_resource type="PackedScene" path="res://scenes/chapter_05_huangshan/parts/lodge_terrain.tscn" id="Terrain"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/local_residents.png" id="LocalCast"]
 
 [sub_resource type="RectangleShape2D" id="Rect_0"]
 size = Vector2(960, 64)
@@ -125,13 +126,14 @@ position = Vector2(144, 208)
 metadata/dialogue_id = "huangshan.story.equipment_clerk.03"
 metadata/dialogue_ids = PackedStringArray("huangshan.story.equipment_clerk.03")
 metadata/locations = PackedStringArray("Lodge shop")
+metadata/local_resident = "Chen Fei"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/equipment_clerk"]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 2688, 64, 96)
+region_rect = Rect2(0, 2880, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/equipment_clerk"]
 visible = false
@@ -191,13 +193,14 @@ position = Vector2(176, 496)
 metadata/dialogue_id = "huangshan.story.lodge_helper.06"
 metadata/dialogue_ids = PackedStringArray("huangshan.story.lodge_helper.06")
 metadata/locations = PackedStringArray("Lodge entrance")
+metadata/local_resident = "Wang Tao"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/lodge_helper"]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 2016, 64, 96)
+region_rect = Rect2(0, 2304, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/lodge_helper"]
 visible = false
@@ -224,13 +227,14 @@ position = Vector2(720, 592)
 metadata/dialogue_id = "huangshan.story.lodge_host.08"
 metadata/dialogue_ids = PackedStringArray("huangshan.story.lodge_host.08", "huangshan.story.lodge_host.09")
 metadata/locations = PackedStringArray("Departure board", "Departure board")
+metadata/local_resident = "Huang Yan"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/lodge_host"]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 1152, 64, 96)
+region_rect = Rect2(0, 1344, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/lodge_host"]
 visible = false
@@ -257,11 +261,12 @@ position = Vector2(440, 380)
 metadata/dialogue_id = "huangshan.story.room_attendant.10"
 metadata/dialogue_ids = PackedStringArray("huangshan.story.room_attendant.10")
 metadata/locations = PackedStringArray("Lodge room board")
+metadata/local_resident = "Fang Xi"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/room_attendant"]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
 region_rect = Rect2(0, 1440, 64, 96)
 
@@ -291,13 +296,14 @@ position = Vector2(336, 144)
 metadata/dialogue_id = "huangshan.story.lodge_cook.19"
 metadata/dialogue_ids = PackedStringArray("huangshan.story.lodge_cook.19")
 metadata/locations = PackedStringArray("Lodge kitchen")
+metadata/local_resident = "Bao Lei"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/lodge_cook"]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 864, 64, 96)
+region_rect = Rect2(0, 1728, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/lodge_cook"]
 visible = false

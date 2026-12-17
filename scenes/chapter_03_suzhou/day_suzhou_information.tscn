@@ -1,13 +1,13 @@
 [gd_scene format=4 uid="uid://cbwgf2j6x87f2"]
 
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="StaffBubble"]
-[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="StaffPortrait"]
 [ext_resource type="TileSet" uid="uid://bonycuoh2pk3t" path="res://assets/tilesets/high_speed_rail.tres" id="New1"]
 [ext_resource type="Texture2D" uid="uid://cumedm54512k5" path="res://assets/art/props/hongqiao.png" id="New2"]
 [ext_resource type="Texture2D" uid="uid://dpb7h463psnjq" path="res://assets/art/props/high_speed_rail.png" id="New3"]
 [ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="New4"]
 
 [ext_resource type="PackedScene" path="res://scenes/chapter_03_suzhou/parts/suzhou_station_service_hall.tscn" id="ServiceHallArchitecture"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/local_residents.png" id="LocalCast"]
 
 [sub_resource type="AtlasTexture" id="Extra5"]
 atlas = ExtResource("New2")
@@ -45,13 +45,14 @@ tile_set = ExtResource("New1")
 [node name="InformationClerk" type="Node2D" parent="Environment"]
 position = Vector2(320, 150)
 metadata/dialogue_id = "suzhou.story.station_information"
+metadata/local_resident = "Gu Shan"
 
 [node name="Sprite" type="Sprite2D" parent="Environment/InformationClerk"]
-position = Vector2(0, -25)
+position = Vector2(0, -18)
 scale = Vector2(0.5625, 0.5625)
-texture = ExtResource("StaffPortrait")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(64, 1632, 64, 96)
+region_rect = Rect2(0, 0, 64, 96)
 region_filter_clip_enabled = true
 
 [node name="InteractionBubble" parent="Environment/InformationClerk" instance=ExtResource("StaffBubble")]
@@ -73,8 +74,8 @@ expand_mode = 1
 [node name="DepartureBoard" type="TextureRect" parent="Environment" unique_id=1879087764]
 offset_left = 192.0
 offset_top = 12.0
-offset_right = 446.0
-offset_bottom = 120.0
+offset_right = 448.0
+offset_bottom = 84.0
 mouse_filter = 2
 texture = SubResource("Extra6")
 expand_mode = 1

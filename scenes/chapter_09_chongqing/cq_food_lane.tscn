@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="4_lvqva"]
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="5_vwnk4"]
 [ext_resource type="Script" path="res://scripts/journey/interaction_bubble.gd" id="6_mal00"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/local_residents.png" id="LocalCast"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6kxvs"]
 size = Vector2(727, 307)
@@ -397,13 +398,14 @@ metadata/manual_prompt = true
 position = Vector2(181, 321)
 metadata/display_name = "Snack Vendor"
 metadata/dialogue_id = "chongqing.food.food_vendor"
+metadata/local_resident = "Xia Dong"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/Vendor" unique_id=170092893]
 position = Vector2(0, -27)
 scale = Vector2(0.55, 0.55)
-texture = ExtResource("4_lvqva")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 2112, 64, 96)
+region_rect = Rect2(0, 1824, 64, 96)
 
 [node name="InteractionBubble" type="Node2D" parent="NPCs/Vendor" unique_id=201951518 instance=ExtResource("5_vwnk4")]
 z_index = 30
@@ -417,24 +419,26 @@ metadata/manual_prompt = true
 [node name="LookingForSupper" type="Node2D" parent="NPCs" unique_id=553799660]
 position = Vector2(497, 375)
 metadata/display_name = "Dinner Guest"
+metadata/local_resident = "Jiang Yue"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/LookingForSupper" unique_id=467433187]
 position = Vector2(0, -27)
 scale = Vector2(0.55, 0.55)
-texture = ExtResource("4_lvqva")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(192, 1344, 64, 96)
+region_rect = Rect2(192, 3552, 64, 96)
 
 [node name="QueueingNeighbor" type="Node2D" parent="NPCs" unique_id=874229483]
 position = Vector2(841, 344)
 metadata/display_name = "Neighbor"
+metadata/local_resident = "Zhou Jing"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/QueueingNeighbor" unique_id=1867210632]
 position = Vector2(0, -27)
 scale = Vector2(0.55, 0.55)
-texture = ExtResource("4_lvqva")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(64, 1920, 64, 96)
+region_rect = Rect2(64, 3072, 64, 96)
 
 [node name="Objectives" type="Node2D" parent="." unique_id=1836725106]
 

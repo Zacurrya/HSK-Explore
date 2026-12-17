@@ -2,8 +2,8 @@
 
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="InteractionBubble"]
 [ext_resource type="Texture2D" uid="uid://bwg7bwydiyhaa" path="res://assets/art/props/shuangta_noodles.png" id="R2"]
-[ext_resource type="Texture2D" uid="uid://xtoob0one3u0" path="res://assets/art/characters/crowds/pudong_people.png" id="R3"]
 [ext_resource type="Script" uid="uid://jt5pp11gfdsn" path="res://scripts/characters/worker_preview.gd" id="Worker"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/local_residents.png" id="LocalCast"]
 
 [sub_resource type="AtlasTexture" id="Atlas1"]
 atlas = ExtResource("R2")
@@ -206,20 +206,24 @@ atlas = ExtResource("R2")
 region = Rect2(352, 64, 96, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas53"]
-atlas = ExtResource("R3")
-region = Rect2(0, 0, 128, 192)
+atlas = ExtResource("LocalCast")
+region = Rect2(0, 3168, 64, 96)
+filter_clip = true
 
 [sub_resource type="AtlasTexture" id="Atlas54"]
-atlas = ExtResource("R3")
-region = Rect2(0, 192, 128, 192)
+atlas = ExtResource("LocalCast")
+region = Rect2(0, 2112, 64, 96)
+filter_clip = true
 
 [sub_resource type="AtlasTexture" id="Atlas55"]
-atlas = ExtResource("R3")
-region = Rect2(0, 384, 128, 192)
+atlas = ExtResource("LocalCast")
+region = Rect2(0, 3552, 64, 96)
+filter_clip = true
 
 [sub_resource type="AtlasTexture" id="Atlas56"]
-atlas = ExtResource("R3")
-region = Rect2(0, 576, 128, 192)
+atlas = ExtResource("LocalCast")
+region = Rect2(0, 768, 64, 96)
+filter_clip = true
 
 [node name="DaySuzhouMarket" type="Node2D" unique_id=230041710]
 texture_filter = 1
@@ -801,6 +805,7 @@ color = Color(0.454902, 0.521569, 0.607843, 1)
 position = Vector2(194, 206)
 metadata/dialogue_id = "suzhou.day_suzhou_market.0"
 metadata/native_dialogue_sprite = true
+metadata/local_resident = "Ding Jie"
 
 [node name="Local_0Shadow" type="ColorRect" parent="NPCs/Local_0" unique_id=1314021184]
 offset_left = -12.96
@@ -828,6 +833,7 @@ room_keys = PackedStringArray()
 position = Vector2(238, 206)
 metadata/dialogue_id = "suzhou.day_suzhou_market.1"
 metadata/native_dialogue_sprite = true
+metadata/local_resident = "Liu Xia"
 
 [node name="Local_1Shadow" type="ColorRect" parent="NPCs/Local_1" unique_id=1635879889]
 offset_left = -12.96
@@ -855,6 +861,7 @@ room_keys = PackedStringArray()
 position = Vector2(448, 206)
 metadata/dialogue_id = "suzhou.day_suzhou_market.2"
 metadata/native_dialogue_sprite = true
+metadata/local_resident = "Zhu Ming"
 
 [node name="Local_2Shadow" type="ColorRect" parent="NPCs/Local_2" unique_id=1139875617]
 offset_left = -12.96
@@ -865,16 +872,15 @@ mouse_filter = 2
 color = Color(0.286275, 0.156863, 0.266667, 0.4)
 
 [node name="Local_2Sprite" type="TextureRect" parent="NPCs/Local_2" unique_id=1534888375]
-offset_left = 98.0
-offset_top = -6.0
-offset_right = 134.0
-offset_bottom = 48.0
+offset_left = -18.0
+offset_top = -54.0
+offset_right = 18.0
 mouse_filter = 2
 texture = SubResource("Atlas55")
 expand_mode = 1
 
 [node name="InteractionBubble" parent="NPCs/Local_2" unique_id=288601471 instance=ExtResource("InteractionBubble")]
-position = Vector2(128, -6)
+position = Vector2(11, -57)
 kind = "blue"
 dialogue_id = "suzhou.day_suzhou_market.2"
 room_keys = PackedStringArray()
@@ -883,6 +889,7 @@ room_keys = PackedStringArray()
 position = Vector2(438, 336)
 metadata/dialogue_id = "suzhou.day_suzhou_market.3"
 metadata/native_dialogue_sprite = true
+metadata/local_resident = "Shen Yi"
 
 [node name="Local_3Shadow" type="ColorRect" parent="NPCs/Local_3" unique_id=942773503]
 offset_left = -12.96
@@ -894,16 +901,15 @@ color = Color(0.286275, 0.156863, 0.266667, 0.4)
 
 [node name="Local_3Sprite" type="TextureRect" parent="NPCs/Local_3" unique_id=1846554591]
 z_index = 1
-offset_left = 35.0
-offset_top = -2.0
-offset_right = 71.0
-offset_bottom = 52.0
+offset_left = -18.0
+offset_top = -54.0
+offset_right = 18.0
 mouse_filter = 2
 texture = SubResource("Atlas56")
 expand_mode = 1
 
 [node name="InteractionBubble" parent="NPCs/Local_3" unique_id=630409755 instance=ExtResource("InteractionBubble")]
-position = Vector2(65, -3)
+position = Vector2(11, -57)
 kind = "blue"
 dialogue_id = "suzhou.day_suzhou_market.3"
 room_keys = PackedStringArray()

@@ -7,6 +7,7 @@
 [ext_resource type="Script" path="res://scripts/characters/depth_traveller.gd" id="DepthPlayer"]
 [ext_resource type="PackedScene" path="res://scenes/chapter_04_hangzhou/parts/longjing_tasting_collisions.tscn" id="Collisions"]
 [ext_resource type="PackedScene" path="res://scenes/chapter_04_hangzhou/parts/longjing_tasting_walkable.tscn" id="Walkable"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/local_residents.png" id="LocalCast"]
 
 [node name="longjing_tea_shop" type="Node2D"]
 texture_filter = 1
@@ -43,13 +44,14 @@ position = Vector2(111, 210)
 metadata/dialogue_id = "hangzhou.story.tea_server.29"
 metadata/dialogue_ids = PackedStringArray("hangzhou.story.tea_server.29", "hangzhou.story.tea_server.31")
 metadata/locations = PackedStringArray("Tea tasting table", "Tea tasting table")
+metadata/local_resident = "Cai Yu"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/tea_server"]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 1824, 64, 96)
+region_rect = Rect2(0, 960, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/tea_server" instance=ExtResource("GreyboxBubble")]
 position = Vector2(0, -63)
@@ -68,13 +70,14 @@ position = Vector2(750, 169)
 metadata/dialogue_id = "hangzhou.story.breakfast_vendor.30"
 metadata/dialogue_ids = PackedStringArray("hangzhou.story.breakfast_vendor.30")
 metadata/locations = PackedStringArray("Tea tasting table")
+metadata/local_resident = "Gao Peng"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/breakfast_vendor"]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 768, 64, 96)
+region_rect = Rect2(0, 1824, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/breakfast_vendor" instance=ExtResource("GreyboxBubble")]
 position = Vector2(0, -63)
@@ -118,13 +121,14 @@ position = Vector2(777, 554)
 metadata/dialogue_id = "hangzhou.story.gift_customer.33"
 metadata/dialogue_ids = PackedStringArray("hangzhou.story.gift_customer.33")
 metadata/locations = PackedStringArray("Tea shop")
+metadata/local_resident = "Shen Qing"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/gift_customer"]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 2208, 64, 96)
+region_rect = Rect2(0, 2496, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/gift_customer" instance=ExtResource("GreyboxBubble")]
 position = Vector2(0, -63)
@@ -143,13 +147,14 @@ position = Vector2(532, 384)
 metadata/dialogue_id = "hangzhou.story.tea_vendor.34"
 metadata/dialogue_ids = PackedStringArray("hangzhou.story.tea_vendor.34", "hangzhou.story.tea_vendor.35")
 metadata/locations = PackedStringArray("Tea shop", "Tea shop")
+metadata/local_resident = "Fang Lin"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/tea_vendor"]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 1824, 64, 96)
+region_rect = Rect2(0, 3936, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/tea_vendor" instance=ExtResource("GreyboxBubble")]
 position = Vector2(0, -63)
@@ -168,13 +173,14 @@ position = Vector2(304, 132)
 metadata/dialogue_id = "hangzhou.story.tea_master.36"
 metadata/dialogue_ids = PackedStringArray("hangzhou.story.tea_master.36")
 metadata/locations = PackedStringArray("Tea shop")
+metadata/local_resident = "Master Qiu"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/tea_master"]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 1824, 64, 96)
+region_rect = Rect2(0, 1056, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/tea_master" instance=ExtResource("GreyboxBubble")]
 position = Vector2(0, -63)
@@ -215,13 +221,14 @@ position = Vector2(534, 591)
 metadata/dialogue_id = "hangzhou.fact.longjing_tea_shop.ambient_02"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("Tea shop and tasting rooms")
+metadata/local_resident = "Shi Feng"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/ambient_02"]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 2400, 64, 96)
+region_rect = Rect2(0, 3552, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/ambient_02" instance=ExtResource("GreyboxBubble")]
 position = Vector2(0, -63)

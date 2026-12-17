@@ -6,9 +6,9 @@
 
 [ext_resource type="TileSet" path="res://assets/tilesets/jingdezhen_market.tres" id="JingdezhenKit"]
 
-[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
 
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="GreyboxBubble"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/local_residents.png" id="LocalCast"]
 
 [sub_resource type="RectangleShape2D" id="Rect_0"]
 size = Vector2(896, 96)
@@ -380,13 +380,14 @@ position = Vector2(363, 308)
 metadata/dialogue_id = "jingdezhen.lesson.ceramic_customer"
 metadata/dialogue_ids = PackedStringArray("jingdezhen.story.ceramic_customer.05")
 metadata/locations = PackedStringArray("Showroom")
+metadata/local_resident = "Yu Ye"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/ceramic_customer"]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 96, 64, 96)
+region_rect = Rect2(0, 2400, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/ceramic_customer" instance=ExtResource("GreyboxBubble")]
 position = Vector2(0, -62)
@@ -405,13 +406,14 @@ position = Vector2(677, 198)
 metadata/dialogue_id = "jingdezhen.fact.porcelain_showroom.family_customer"
 metadata/dialogue_ids = PackedStringArray("jingdezhen.story.family_customer.06")
 metadata/locations = PackedStringArray("Showroom catalogue")
+metadata/local_resident = "Shi Lan"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/family_customer"]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 288, 64, 96)
+region_rect = Rect2(0, 2976, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/family_customer" instance=ExtResource("GreyboxBubble")]
 position = Vector2(0, -62)
@@ -430,13 +432,14 @@ position = Vector2(348, 389)
 metadata/dialogue_id = "jingdezhen.fact.porcelain_showroom.ambient_01"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("Porcelain showroom")
+metadata/local_resident = "Tao Ran"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/ambient_01"]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 2784, 64, 96)
+region_rect = Rect2(0, 3552, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/ambient_01" instance=ExtResource("GreyboxBubble")]
 position = Vector2(0, -62)
@@ -451,13 +454,14 @@ position = Vector2(560, 384)
 metadata/dialogue_id = "jingdezhen.fact.porcelain_showroom.ambient_02"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("Porcelain showroom")
+metadata/local_resident = "Deng Xiao"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/ambient_02"]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 2592, 64, 96)
+region_rect = Rect2(0, 2208, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/ambient_02" instance=ExtResource("GreyboxBubble")]
 position = Vector2(0, -62)
@@ -472,13 +476,14 @@ position = Vector2(800, 384)
 metadata/dialogue_id = "jingdezhen.fact.porcelain_showroom.ambient_03"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("Porcelain showroom")
+metadata/local_resident = "Liao Jun"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/ambient_03"]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 2400, 64, 96)
+region_rect = Rect2(0, 3744, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/ambient_03" instance=ExtResource("GreyboxBubble")]
 position = Vector2(0, -62)

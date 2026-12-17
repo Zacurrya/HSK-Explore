@@ -1,0 +1,53 @@
+{
+  "district": {
+    "title":"Chaotianmen · Two colours of silk",
+    "goal":"Meet Auntie Jin outside the striped cloth shop.",
+    "bed":"market",
+    "locals":{
+      "sample":["AuntJin","Talk to Auntie Jin"],
+      "quay":["DockHand","Ask about the quay"],
+      "sketch":["Sketcher","Talk to the artist"]
+    },
+    "exits":{}
+  },
+  "goals":{
+    "out":"Go down to the quay, then up to the artist’s easel on the right.",
+    "back":"Take the river sketch back to Jin at the orange awning.",
+    "done":"Find your scarf in the shop window or stroll back to the station."
+  },
+  "encounters":[
+    {
+      "dialogue_id":"chongqing.chaotianmen.sample",
+      "type":"blue",
+      "speaker":"AUNTIE JIN",
+      "beats":[["say","AUNTIE JIN","I promised my sister a scarf the colour of the river. Trouble is, we’ve got two! Could you bring me a sketch from the easel on the far terrace?"]],
+      "accept":"Get the sketch",
+      "later":"Just browsing",
+      "reminder":"Both flights lead down to the quay. Pass the old storehouses, then go back up to the easel.",
+      "thanks":"There. Green and gold, stitched together. You can see the first sample in my window.",
+      "after":"My sister’s already asked for another one. Apparently the water looked different this morning."
+    },
+    {
+      "dialogue_id":"chongqing.fact.chaotianmen_quay",
+      "type":"white",
+      "speaker":"MR QIN",
+      "source_url":"https://dfz.cq.gov.cn/zqlswh/rwby_417819/202608/t20260803_15886810.html",
+      "beats":[["say","MR QIN","See those stone steps? Porters used to carry goods all the way up from the boats. My knees ache just looking at them."]]
+    },
+    {
+      "dialogue_id":"chongqing.chaotianmen.sketch",
+      "type":"blue",
+      "speaker":"XIAO RUI",
+      "source_url":"https://www.cq.gov.cn/ywdt/tpxw/202508/t20250829_14948965.html",
+      "beats":[["say","XIAO RUI","Look where the Jialing meets the Yangtze. Some days you can hardly see the seam. Today you could cut along it with scissors."]],
+      "offer":"Auntie Jin sent you? Hold the paper by the edges. The gold’s still wet.",
+      "question":"Jin needs the tag for “water” on this sketch. Which word goes on it?",
+      "choices":["茶","水"],
+      "word":"水",
+      "correction":"That’s tea. I’ll keep it for my next painting! Here’s the tag for this one.",
+      "matched":"That’s the one. Jin will recognise it.",
+      "label":"Here’s how I label the sketch.",
+      "given":"One sketch is plenty! You’ll find Jin under the orange awning."
+    }
+  ]
+}

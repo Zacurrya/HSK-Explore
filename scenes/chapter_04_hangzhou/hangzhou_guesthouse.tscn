@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://scripts/characters/depth_traveller.gd" id="DepthPlayer"]
 [ext_resource type="PackedScene" path="res://scenes/chapter_04_hangzhou/parts/courtyard_inn_collisions.tscn" id="Collisions"]
 [ext_resource type="PackedScene" path="res://scenes/chapter_04_hangzhou/parts/courtyard_inn_walkable.tscn" id="Walkable"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/local_residents.png" id="LocalCast"]
 
 [node name="hangzhou_guesthouse" type="Node2D" unique_id=1070881840]
 texture_filter = 1
@@ -26,13 +27,14 @@ position = Vector2(148, 210)
 metadata/dialogue_id = "hangzhou.story.host_grandma.05"
 metadata/dialogue_ids = PackedStringArray("hangzhou.story.host_grandma.05", "hangzhou.story.host_grandma.06", "hangzhou.story.host_grandma.13", "hangzhou.story.host_grandma.15")
 metadata/locations = PackedStringArray("Guesthouse desk", "Guesthouse key handover", "Evening meal board", "Family photo table")
+metadata/local_resident = "Grandma Sun"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/host_grandma" unique_id=2045391909]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 2208, 64, 96)
+region_rect = Rect2(0, 1920, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/host_grandma" unique_id=1210668873 instance=ExtResource("GreyboxBubble")]
 position = Vector2(0, -63)
@@ -68,13 +70,14 @@ position = Vector2(173, 529)
 metadata/dialogue_id = "hangzhou.story.calendar_keeper.08"
 metadata/dialogue_ids = PackedStringArray("hangzhou.story.calendar_keeper.08")
 metadata/locations = PackedStringArray("Guesthouse calendar")
+metadata/local_resident = "Zheng Qi"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/calendar_keeper" unique_id=450462880]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 2688, 64, 96)
+region_rect = Rect2(0, 3168, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/calendar_keeper" unique_id=31670137 instance=ExtResource("GreyboxBubble")]
 position = Vector2(0, -63)
@@ -89,13 +92,14 @@ position = Vector2(734, 592)
 metadata/dialogue_id = "hangzhou.story.host_grandpa.10"
 metadata/dialogue_ids = PackedStringArray("hangzhou.story.host_grandpa.10")
 metadata/locations = PackedStringArray("Breakfast corridor")
+metadata/local_resident = "Grandpa Lu"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/host_grandpa" unique_id=1178401345]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 2976, 64, 96)
+region_rect = Rect2(0, 2016, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/host_grandpa" unique_id=227840099 instance=ExtResource("GreyboxBubble")]
 position = Vector2(0, -63)
@@ -110,11 +114,12 @@ position = Vector2(345, 529)
 metadata/dialogue_id = "hangzhou.story.breakfast_cook.11"
 metadata/dialogue_ids = PackedStringArray("hangzhou.story.breakfast_cook.11", "hangzhou.story.breakfast_cook.12")
 metadata/locations = PackedStringArray("Kitchen", "Kitchen table")
+metadata/local_resident = "Zhao Fang"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/breakfast_cook" unique_id=596484635]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
 region_rect = Rect2(0, 864, 64, 96)
 
@@ -152,13 +157,14 @@ position = Vector2(608, 552)
 metadata/dialogue_id = "hangzhou.story.host_daughter.16"
 metadata/dialogue_ids = PackedStringArray("hangzhou.story.host_daughter.16")
 metadata/locations = PackedStringArray("Family photo table")
+metadata/local_resident = "Lu Ning"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/host_daughter" unique_id=2062905555]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 2880, 64, 96)
+region_rect = Rect2(0, 2112, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/host_daughter" unique_id=2052345274 instance=ExtResource("GreyboxBubble")]
 position = Vector2(0, -63)
@@ -173,13 +179,14 @@ position = Vector2(222, 365)
 metadata/dialogue_id = "hangzhou.story.host_son.17"
 metadata/dialogue_ids = PackedStringArray("hangzhou.story.host_son.17")
 metadata/locations = PackedStringArray("Courtyard")
+metadata/local_resident = "Lu Qing"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/host_son" unique_id=503738288]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 2400, 64, 96)
+region_rect = Rect2(0, 2208, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/host_son" unique_id=2077551167 instance=ExtResource("GreyboxBubble")]
 position = Vector2(0, -63)
@@ -194,13 +201,14 @@ position = Vector2(710, 381)
 metadata/dialogue_id = "hangzhou.story.neighbour_parent.18"
 metadata/dialogue_ids = PackedStringArray("hangzhou.story.neighbour_parent.18")
 metadata/locations = PackedStringArray("Courtyard")
+metadata/local_resident = "Yin Lin"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/neighbour_parent" unique_id=702882867]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 2784, 64, 96)
+region_rect = Rect2(0, 3936, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/neighbour_parent" unique_id=330141703 instance=ExtResource("GreyboxBubble")]
 position = Vector2(0, -63)

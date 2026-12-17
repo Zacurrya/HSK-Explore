@@ -12,7 +12,7 @@ import base64
 import json
 import re
 from build_shanghai_metro_architecture import Set
-from chongqing import yuzhong_frontage as frontage
+from chongqing import yuzhong_frontage as frontage, yuzhong_tiles as streets, yuzhong_shops as shops
 from build_inn_rooms import INN_TEXTURE, artwork
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -21,7 +21,7 @@ PART=LEVEL/"parts"
 FONT="res://assets/art/ui/fonts/noto_sc.otf"
 ATLAS="res://assets/art/tilesets/chongqing_streets.png"
 GRADES={
-    "jiaochangkou_upper":(1152,480,"upper_town"),
+    "jiaochangkou_upper":(1152,544,"upper_town"),
     "shibati_lower":(1152,640,"shibati_ridge"),
     "hongyadong_upper":(1024,480,"cangbai_dusk"),
     "hongyadong_river":(1152,512,"jiabin_dusk"),
@@ -51,14 +51,14 @@ STREETS={
         "hooks":{"clock_story":(502,328),"supper_guest":(768,390)},
         "signs":[("洪崖洞 →",954,148,75,12,1),("← 火锅",139,350,73,13,1)]},
     "jiaochangkou_upper":{
-        "pavement":[(0,218,1152,260),(0,324,1152,413),(929,404,1127,440)],
-        "roads":[(0,260,1152,324)],
-        "walks":[(20,218,1132,263),(204,246,270,333),(788,245,873,333),
-                 (20,318,1132,413),(929,392,1127,441)],
-        "spawns":{"from_liziba":(90,244),"from_shibati":(987,407)},
-        "exits":{"to_liziba":(68,244),"to_shibati":(1026,419)},
-        "hooks":{"safe_crossing":(831,288),"take_list":(138,242)},
-        "signs":[("2  较场口",113,139,85,13,1),("十八梯 ↓",1026,324,78,14,1)],
+        "pavement":[],
+        "roads":[],
+        "walks":[(20,211,1132,260),(192,246,288,402),(768,245,864,402),
+                 (20,380,1132,467),(971,450,1081,511)],
+        "spawns":{"from_liziba":(90,244),"from_shibati":(1026,455),"from_linjiangmen":(215,241)},
+        "exits":{"to_liziba":(68,222),"to_shibati":(1026,492),"to_linjiangmen":(215,222)},
+        "hooks":{"safe_crossing":(831,320),"take_list":(138,242)},
+        "signs":[("1  2   较场口",140,104,125,14,0),("十八梯 ↓",924,372,98,14,0)],
     },
     "shibati_lower":{
         "pavement":[(18,216,414,283),(337,276,441,363),(332,350,827,427),
@@ -311,28 +311,52 @@ def stepped_canopy(s,n,x,y,w,h):
 
 
 def upper_town(s):
-    b=s.box
-    brick_wall(s,"StreetWallA",340,213,684,17)
-    brick_wall(s,"StreetWallB",924,213,448,17)
-    stepped_canopy(s,"MetroFromLiziba",113,216,88,63)
-    house(s,"ZhongxingNoodleFront",302,208,104,2,"balcony",False)
-    shop_canopy(s,"NoodleShade",301,210,79,"826b54")
-    house(s,"MidblockPharmacy",430,208,122,2)
-    shop_canopy(s,"SideShopShade",430,210,91,"718d7c")
-    house(s,"CornerBookshop",607,211,152,3)
-    house(s,"UpperTownHomes",889,211,135,3,"balcony")
-    house(s,"ShibatiUpperGable",1049,213,113,2,"grand")
-    for lo,hi in ((6,202),(273,786),(875,1147)):
-        rail(s,"NorthRoadGuard"+str(lo),lo,hi,262)
-        rail(s,"SouthRoadGuard"+str(lo),lo,hi,324)
-    for lo,hi in ((14,493),(502,916)):
-        brick_wall(s,"HighTownRetaining"+str(lo),(lo+hi)/2,418,hi-lo,22)
-        rail(s,"LookDownTowardStairs"+str(lo),lo,hi,407)
-    stair(s,"UpperGateSteps",1026,403,434,105)
-    rail(s,"FlightLeft",925,968,401)
-    rail(s,"FlightRight",1084,1130,401)
-    b("ShibatiGuidePost",1026,355,5,54,8,48,"beam")
-    b("StairHead",1026,334,84,23,9,51,"beam")
+    # Keep the editable rails, retaining walls and stair flight. The station
+    # and street elevations now use the same native shop bays as Linjiangmen.
+    for lo,hi in ((6,188),(293,763),(869,1147)):
+        rail(s,"NorthRoadGuard"+str(lo),lo,hi,257)
+        rail(s,"SouthRoadGuard"+str(lo),lo,hi,389)
+    for lo,hi in ((0,493),(494,969),(1083,1152)):
+        brick_wall(s,"HighTownRetaining"+str(lo),(lo+hi)/2,494,hi-lo,49)
+        rail(s,"LookDownTowardStairs"+str(lo),lo,hi,469)
+    stair(s,"UpperGateSteps",1026,467,540,105)
+
+
+def upper_street_tiles():
+    streets.grounds()
+    streets.lines()
+    out=streets.repeat("HillsideCut","rock",36,3,0,448)
+    out+=streets.repeat("StationWalk","paving",36,2,0,192)
+    out+=streets.repeat("ShibatiApproach","paving",36,3,0,384)
+    out+=streets.repeat("ZhongxingRoad","asphalt",36,4,0,256)
+    cross=[6,7,8,24,25,26]
+    out+=streets.layer("StationTactileWalk",{
+        (x,y):("tactile_end" if x in cross else "tactile") for x in range(36) for y in (7,13)})
+    out+=streets.layer("ZebraStripes",{(x,y):"zebra_N" for x in cross for y in range(8,12)})
+    out+=streets.layer("YellowDivision",{(x,10):"double_N" for x in range(36) if x not in cross})
+    out+=streets.layer("DirectionMarkings",{(x,9):"arrow_W" for x in [3,11,22,32]} |
+                       {(x,10):"arrow_E" for x in [1,16,20,29]})
+    out+=streets.layer("StoneKerbs",{(x,y):("grate_" if x%7==2 else "kerb_")+key
+        for x in range(36) if x not in cross for y,key in [(8,'N'),(11,'S')]})
+    out+=streets.layer("StopBars",{(x,y):key for x,key,ys in [(5,'stop_E',[10,11]),(9,'stop_W',[8,9]),
+        (23,'stop_E',[10,11]),(27,'stop_W',[8,9])] for y in ys})
+    return out
+
+
+def upper_street_fronts():
+    out=shops.sprite("MetroFromLiziba","Metro",140,208)
+    for x,key in [(340,"Noodle"),(532,"Chemist"),(825,"Books"),(1017,"Tea")]:
+        out+=shops.sprite("Facade"+key,key,x,208)
+        out+=txt("Fascia"+key,shops.TEXT[key],x,96,80,15,0)
+    for x,key in [(10,"NightTree"),(681,"PlaneTree"),(1131,"NightTree")]:
+        out+=shops.sprite("UpperTree"+str(x),key,x,211)
+    for x,y,key in [(406,380,"Cab"),(602,318,"Commuter"),(1033,315,"Cab")]:
+        out+=shops.sprite("Traffic"+str(x),key,x,y,y<=318)
+    for x,y,key in [(455,212,"Lamp"),(967,214,"Lamp"),(300,248,"Signal"),
+                    (877,247,"Signal"),(122,467,"Planter"),(292,467,"Planter"),
+                    (615,467,"Planter"),(700,467,"Planter"),(924,454,"Sign")]:
+        out+=shops.sprite(key+str(x),key,x,y)
+    return out
 
 
 def shibati(s):
@@ -559,6 +583,8 @@ def write_level(key):
     for _,x,y,*_ in frontage.RESIDENTS[key]:
         boxes.append((x-10,y-5,x+10,y+5))
     terrain_ref=('\n[ext_resource type="Texture2D" path="res://assets/art/backgrounds/chongqing/shibati_terrain.png" id="Slope"]' if key=="shibati_lower" else "")
+    if key=="jiaochangkou_upper":
+        terrain_ref="\n"+streets.REF+"\n"+shops.REF
     if key=="jiefangbei":
         terrain_ref='\n[ext_resource type="Texture2D" path="res://assets/art/props/chongqing_streets/jiefangbei_clock.png" id="Monument"]\n'+INN_TEXTURE
     t=f'''[gd_scene format=3]
@@ -569,7 +595,7 @@ def write_level(key):
 [ext_resource type="PackedScene" path="res://scenes/chapter_09_chongqing/parts/{skyline}_skyline.tscn" id="Skyline"]
 [ext_resource type="FontFile" path="{FONT}" id="CqFont"]{terrain_ref}
 {frontage.TEX}
-{frontage.CAST}
+{frontage.cast_refs(key)}
 
 [sub_resource type="StyleBoxFlat" id="Plaque"]
 content_margin_left = 3.0
@@ -606,6 +632,8 @@ texture = ExtResource("Sky")
         t+=cells_layer("JialingBelowTheBalcony",(0,407,w,h),6)
     elif key=="shibati_lower":
         t+='[node name="PaintedHillside" type="Sprite2D" parent="Environment"]\ncentered = false\ntexture = ExtResource("Slope")\n\n'
+    elif key=="jiaochangkou_upper":
+        t+=upper_street_tiles()
     else:
         t+=cells_layer("DistantTerrainAtEdge",(0,410,w,h),4 if night else 7)
     for i,r in enumerate(spec["pavement"]):
@@ -622,6 +650,8 @@ texture = ExtResource("Sky")
     t+='[node name="EditableStreetDepth" parent="Environment" instance=ExtResource("StreetSet")]\n\n'
     if key=="jiefangbei":
         t+='[node name="LiberationMonument" type="Sprite2D" parent="Environment"]\nposition = Vector2(518, 179)\ntexture = ExtResource("Monument")\n\n'
+    if key=="jiaochangkou_upper":
+        t+=upper_street_fronts()
     t+=frontage.decorate(key)
     if key=="jiefangbei":
         t+=artwork("ClockInn",782,148,"entrance")
@@ -645,8 +675,14 @@ shape = SubResource("Ledge{i}")
 
 
 if __name__=="__main__":
-    tile_set()
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument('--room', choices=GRADES, help='Only rebuild this street and its editable architecture.')
+    room=parser.parse_args().room
+    if not room:
+        tile_set()
     for key,writer in zip(GRADES,(upper_town,shibati,town_street,jiabin,plaza)):
+        if room and key!=room:continue
         district=District(key)
         writer(district)
         district.save_district()

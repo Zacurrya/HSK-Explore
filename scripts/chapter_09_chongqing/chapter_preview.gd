@@ -153,7 +153,7 @@ func enter(room: String, spawn: String) -> void:
 			"from_food_lane":road_destination="to_clock" if journey_stage=="clock" else "to_hongyadong"
 			"from_clock":
 				road_destination="to_food_lane" if road_destination=="to_food_lane" else "to_hongyadong"
-			"from_hongyadong":road_destination="to_clock"
+			"from_hongyadong","from_jiaochangkou":road_destination="to_clock"
 	_liveliness(locations.current.get_node("Environment"))
 	_promenade()
 	assert(nav.clear(art.feet),room+" has obstructed spawn: "+spawn)
@@ -269,11 +269,15 @@ func frame() -> void:
 	var dim:Vector2 = locations.authored_world_size()
 	# Let a traveller taking the central path see the whole clock above them.
 	var aim_y := 218.0
+	var top := 0.0
 	if art.room==bike.ROAD:
-		aim_y = 215 if bike.mounted else 211
+		# Leave enough headroom to see the station fascia and upper floors at
+		# the north kerb, instead of hiding the metro under the HUD.
+		top = -112.0
+		aim_y = lerpf(267.0,215.0 if bike.mounted else 211.0,smoothstep(255.0,410.0,p.y))
 	if art.room=="cq_jiefangbei":
 		aim_y = lerpf(235,333,smoothstep(0.0,135.0,minf(p.x-180,854-p.x)))
-	$Street.position = -(p-Vector2(320,aim_y)).clamp(Vector2.ZERO,(dim-Vector2(640,360)).max(Vector2.ZERO)).round()
+	$Street.position = -(p-Vector2(320,aim_y)).clamp(Vector2(0,top),(dim-Vector2(640,360)).max(Vector2.ZERO)).round()
 	traveller.position = p.round()
 	player.frame_coords = Vector2i(facing,int(frame_distance/12.0)%4)
 
@@ -439,6 +443,8 @@ func use(key: String) -> void:
 		var exit: Array = scopes[art.room].exits[key]
 		if exit[0]=="rail":
 			travel("LINE 2   /   BACK TO LIZIBA",start_rail)
+		elif key=="to_linjiangmen" or (key=="to_jiaochangkou" and bike.is_road(self)):
+			travel(exit[3],enter.bind(exit[0],exit[1]))
 		elif key=="to_upper":
 			_lift(false,enter.bind(exit[0],exit[1]))
 		elif key=="to_riverfront":
@@ -560,7 +566,7 @@ func _hud() -> void:
 	if art.room==bike.ROAD:
 		var goal_title := {"to_clock":"the clock square","to_hongyadong":"Hongyadong","to_food_lane":"the food lane"}
 		var place:String=goal_title.get(road_destination,"your next stop")
-		$HUD/Header/Goal.text = ("Follow the lanes to %s. Park at a P sign." if bike.mounted else "Walk to %s or take your moped from its P bay.") % place
+		$HUD/Header/Goal.text = ("Follow the green cycle track to %s. Park at a P sign." if bike.mounted else "Walk to %s or take your moped from its P bay.") % place
 	stick.visible = touch
 	frame()
 	bike.frame(self,0.0)

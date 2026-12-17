@@ -3,9 +3,9 @@
 [ext_resource type="TileSet" path="res://assets/tilesets/chongqing_food.tres" id="1_8bbud"]
 [ext_resource type="Texture2D" path="res://assets/art/props/chongqing_streets/yuzhong.png" id="2_5nut1"]
 [ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="3_0nydu"]
-[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="4_d5mff"]
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="5_i2gvt"]
 [ext_resource type="Script" path="res://scripts/journey/interaction_bubble.gd" id="6_c5cg5"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/local_residents.png" id="LocalCast"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bx470"]
 shading_mode = 0
@@ -793,13 +793,14 @@ position = Vector2(428, 404)
 position = Vector2(611, 198)
 metadata/display_name = "Auntie Zhou"
 metadata/dialogue_id = "chongqing.food.cook_listen_order"
+metadata/local_resident = "Auntie Zhou"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/Cook" unique_id=1263924531]
 position = Vector2(0, -27)
 scale = Vector2(0.55, 0.55)
-texture = ExtResource("4_d5mff")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 1152, 64, 96)
+region_rect = Rect2(0, 672, 64, 96)
 
 [node name="InteractionBubble" type="Node2D" parent="NPCs/Cook" unique_id=564257930 instance=ExtResource("5_i2gvt")]
 z_index = 30
@@ -815,13 +816,14 @@ metadata/manual_prompt = true
 position = Vector2(350, 253)
 metadata/display_name = "Table One"
 metadata/dialogue_id = "chongqing.food.serve_two_tables"
+metadata/local_resident = "Fu Li"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/GuestOne" unique_id=1736974134]
 position = Vector2(0, -27)
 scale = Vector2(0.55, 0.55)
-texture = ExtResource("4_d5mff")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(64, 768, 64, 96)
+region_rect = Rect2(64, 3456, 64, 96)
 
 [node name="InteractionBubble" type="Node2D" parent="NPCs/GuestOne" unique_id=988776064 instance=ExtResource("5_i2gvt")]
 z_index = 30
@@ -837,13 +839,14 @@ metadata/manual_prompt = true
 position = Vector2(492, 269)
 metadata/display_name = "Table Two"
 metadata/dialogue_id = "chongqing.food.serve_two_tables"
+metadata/local_resident = "Peng Mei"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/GuestTwo" unique_id=396170606]
 position = Vector2(0, -27)
 scale = Vector2(0.55, 0.55)
-texture = ExtResource("4_d5mff")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(192, 2400, 64, 96)
+region_rect = Rect2(192, 2112, 64, 96)
 
 [node name="InteractionBubble" type="Node2D" parent="NPCs/GuestTwo" unique_id=669720567 instance=ExtResource("5_i2gvt")]
 z_index = 30

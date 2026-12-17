@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" path="res://scenes/chapter_06_jingdezhen/parts/kiln_courtyard_live_models.tscn" id="KilnModelLayer"]
 
 [ext_resource type="Texture2D" path="res://assets/art/props/jingdezhen/kiln_yard_ridge.png" id="KilnYardRidge"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/local_residents.png" id="LocalCast"]
 
 [sub_resource type="RectangleShape2D" id="Rect_0"]
 size = Vector2(1024, 96)
@@ -352,13 +353,14 @@ position = Vector2(112, 144)
 metadata/dialogue_id = "jingdezhen.story.apprentice.14"
 metadata/dialogue_ids = PackedStringArray("jingdezhen.story.apprentice.14")
 metadata/locations = PackedStringArray("Kiln courtyard")
+metadata/local_resident = "Jiang Xun"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/apprentice"]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 1344, 64, 96)
+region_rect = Rect2(0, 384, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/apprentice" instance=ExtResource("GreyboxBubble")]
 position = Vector2(0, -62)
@@ -377,13 +379,14 @@ position = Vector2(912, 144)
 metadata/dialogue_id = "jingdezhen.story.porcelain_master.15"
 metadata/dialogue_ids = PackedStringArray("jingdezhen.story.porcelain_master.15")
 metadata/locations = PackedStringArray("Kiln courtyard")
+metadata/local_resident = "Wen"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/porcelain_master"]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 672, 64, 96)
+region_rect = Rect2(0, 288, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/porcelain_master" instance=ExtResource("GreyboxBubble")]
 position = Vector2(0, -62)
@@ -424,13 +427,14 @@ position = Vector2(304, 416)
 metadata/dialogue_id = "jingdezhen.fact.kiln_courtyard.ambient_02"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("Kiln courtyard")
+metadata/local_resident = "Xiao Ling"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/ambient_02"]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 2784, 64, 96)
+region_rect = Rect2(0, 480, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/ambient_02" instance=ExtResource("GreyboxBubble")]
 position = Vector2(0, -62)
@@ -445,13 +449,14 @@ position = Vector2(540, 405)
 metadata/dialogue_id = "jingdezhen.fact.kiln_courtyard.ambient_03"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("Kiln courtyard")
+metadata/local_resident = "Chen Qi"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/ambient_03"]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 2592, 64, 96)
+region_rect = Rect2(0, 2688, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/ambient_03" instance=ExtResource("GreyboxBubble")]
 position = Vector2(0, -62)

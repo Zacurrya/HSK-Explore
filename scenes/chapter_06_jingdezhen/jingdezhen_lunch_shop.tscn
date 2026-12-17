@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
 
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="GreyboxBubble"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/local_residents.png" id="LocalCast"]
 
 [sub_resource type="RectangleShape2D" id="Rect_0"]
 size = Vector2(960, 64)
@@ -512,13 +513,14 @@ position = Vector2(472, 246)
 metadata/dialogue_id = "jingdezhen.fact.jingdezhen_lunch_shop.lunch_vendor"
 metadata/dialogue_ids = PackedStringArray("jingdezhen.story.lunch_vendor.07")
 metadata/locations = PackedStringArray("Lunch shop")
+metadata/local_resident = "Luo Bo"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/lunch_vendor"]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 1728, 64, 96)
+region_rect = Rect2(0, 1824, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/lunch_vendor" instance=ExtResource("GreyboxBubble")]
 position = Vector2(0, -62)
@@ -537,13 +539,14 @@ position = Vector2(784, 208)
 metadata/dialogue_id = "jingdezhen.fact.jingdezhen_lunch_shop.lunch_customer"
 metadata/dialogue_ids = PackedStringArray("jingdezhen.story.lunch_customer.08")
 metadata/locations = PackedStringArray("Lunch shop")
+metadata/local_resident = "Shi Qing"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/lunch_customer"]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 192, 64, 96)
+region_rect = Rect2(0, 2592, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/lunch_customer" instance=ExtResource("GreyboxBubble")]
 position = Vector2(0, -62)
@@ -562,13 +565,14 @@ position = Vector2(174, 428)
 metadata/dialogue_id = "jingdezhen.lesson.lunch_cook"
 metadata/dialogue_ids = PackedStringArray("jingdezhen.story.lunch_cook.09")
 metadata/locations = PackedStringArray("Kitchen window")
+metadata/local_resident = "Jiang Feng"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/lunch_cook"]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 864, 64, 96)
+region_rect = Rect2(0, 1728, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/lunch_cook" instance=ExtResource("GreyboxBubble")]
 position = Vector2(0, -62)
@@ -587,13 +591,14 @@ position = Vector2(403, 420)
 metadata/dialogue_id = "jingdezhen.fact.jingdezhen_lunch_shop.ambient_01"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("Lunch shop")
+metadata/local_resident = "Ma Lu"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/ambient_01"]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 2784, 64, 96)
+region_rect = Rect2(0, 2016, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/ambient_01" instance=ExtResource("GreyboxBubble")]
 position = Vector2(0, -62)
@@ -629,13 +634,14 @@ position = Vector2(880, 528)
 metadata/dialogue_id = "jingdezhen.fact.jingdezhen_lunch_shop.ambient_03"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("Lunch shop")
+metadata/local_resident = "Xiao Fang"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/ambient_03"]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 2016, 64, 96)
+region_rect = Rect2(0, 2112, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/ambient_03" instance=ExtResource("GreyboxBubble")]
 position = Vector2(0, -62)

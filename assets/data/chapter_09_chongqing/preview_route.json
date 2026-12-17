@@ -5,6 +5,7 @@
     "bed":"city",
     "locals":{"take_list":["Courier","Talk to the courier"]},
     "exits":{
+      "to_linjiangmen":["cq_yuzhong_roads","from_jiaochangkou","Ride Line 2 to Linjiangmen","LINE 2   /   LINJIANGMEN"],
       "to_liziba":["rail","Back to Liziba","Return along Line 2 to the riverside viewpoint."],
       "to_shibati":["cq_shibati_lower","from_jiaochangkou","Descend to Shibati"]
     }
@@ -102,20 +103,20 @@
   },
   "cq_yuzhong_roads": {
     "title": "Yuzhong · Local roads",
-    "goal": "Follow the pavements or ride between the marked parking bays.",
+    "goal": "Follow the pavements or ride between the blue parking signs.",
     "bed": "city",
     "locals": {
       "road_help": [
         "Mechanic",
         "Talk to the mechanic",
         "MECHANIC",
-        "There’s your moped. Ride on the marked roads, and look for the P signs when you want to get off. The stairs are quicker on foot."
+        "There’s your moped. Stay on the green cycle track. Pull in by a blue P to park. You can take the stairs on foot, too."
       ],
       "road_corners": [
         "CrossingLocal",
         "Talk to the local",
         "LOCAL",
-        "You can cut across to the clock here or take the longer road past the tea stall. The alleys off the main road are for people on foot."
+        "The clock is just up those steps. See the green station sign? It’s one stop back to Jiaochangkou."
       ],
       "road_tea": [
         "TeaStall",
@@ -125,6 +126,7 @@
       ]
     },
     "exits": {
+      "to_jiaochangkou": ["cq_jiaochangkou_upper","from_linjiangmen","Ride Line 2 to Jiaochangkou","LINE 2   /   JIAOCHANGKOU"],
       "to_food_lane": [
         "cq_food_lane",
         "from_jiefangbei",

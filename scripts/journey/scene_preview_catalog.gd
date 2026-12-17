@@ -79,6 +79,7 @@ const DRAFTS := [
 	["Chapter drafts", [
 		["Zhangjiajie · Mei’s photograph","draft","res://scenes/dev/zhangjiajie_trail.tscn"],
 		["Chongqing · From Liziba to Hongyadong","draft","res://scenes/dev/chongqing_route.tscn"],
+		["Chongqing · Chaotianmen river walk","draft","res://scenes/dev/chaotianmen_walk.tscn"],
 	]],
 ]
 static var last_chapter := 0

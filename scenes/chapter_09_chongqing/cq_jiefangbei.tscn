@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" path="res://assets/art/props/chongqing_streets/yuzhong.png" id="Frontage"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Crowd"]
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="Prompt"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/local_residents.png" id="LocalCast"]
 
 [sub_resource type="StyleBoxFlat" id="Plaque"]
 content_margin_left = 3.0
@@ -392,6 +393,7 @@ vertical_alignment = 1
 
 [node name="Barista" type="Node2D" parent="NPCs"]
 position = Vector2(170, 224)
+metadata/local_resident = "Peng Qi"
 
 [node name="Shadow" type="Polygon2D" parent="NPCs/Barista"]
 polygon = PackedVector2Array(-11,-2,-7,-4,6,-4,11,-1,9,2,-8,2)
@@ -400,12 +402,13 @@ color = Color(0.13,0.16,0.20,0.32)
 [node name="Sprite" type="Sprite2D" parent="NPCs/Barista"]
 position = Vector2(0,-27)
 scale = Vector2(0.5625,0.5625)
-texture = ExtResource("Crowd")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(64, 480, 64, 96)
+region_rect = Rect2(64, 1536, 64, 96)
 
 [node name="Rendezvous" type="Node2D" parent="NPCs"]
 position = Vector2(466, 323)
+metadata/local_resident = "Chen Si"
 
 [node name="Shadow" type="Polygon2D" parent="NPCs/Rendezvous"]
 polygon = PackedVector2Array(-11,-2,-7,-4,6,-4,11,-1,9,2,-8,2)
@@ -414,9 +417,9 @@ color = Color(0.13,0.16,0.20,0.32)
 [node name="Sprite" type="Sprite2D" parent="NPCs/Rendezvous"]
 position = Vector2(0,-27)
 scale = Vector2(0.5625,0.5625)
-texture = ExtResource("Crowd")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(192, 1248, 64, 96)
+region_rect = Rect2(192, 3552, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/Rendezvous" instance=ExtResource("Prompt")]
 position = Vector2(0, -61)
@@ -428,6 +431,7 @@ metadata/manual_prompt = true
 
 [node name="Flowers" type="Node2D" parent="NPCs"]
 position = Vector2(566, 321)
+metadata/local_resident = "Guo Fei"
 
 [node name="Shadow" type="Polygon2D" parent="NPCs/Flowers"]
 polygon = PackedVector2Array(-11,-2,-7,-4,6,-4,11,-1,9,2,-8,2)
@@ -436,12 +440,13 @@ color = Color(0.13,0.16,0.20,0.32)
 [node name="Sprite" type="Sprite2D" parent="NPCs/Flowers"]
 position = Vector2(0,-27)
 scale = Vector2(0.5625,0.5625)
-texture = ExtResource("Crowd")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(64, 2112, 64, 96)
+region_rect = Rect2(64, 1632, 64, 96)
 
 [node name="Family" type="Node2D" parent="NPCs"]
 position = Vector2(801, 376)
+metadata/local_resident = "Liu Yun"
 
 [node name="Shadow" type="Polygon2D" parent="NPCs/Family"]
 polygon = PackedVector2Array(-11,-2,-7,-4,6,-4,11,-1,9,2,-8,2)
@@ -450,9 +455,9 @@ color = Color(0.13,0.16,0.20,0.32)
 [node name="Sprite" type="Sprite2D" parent="NPCs/Family"]
 position = Vector2(0,-27)
 scale = Vector2(0.5625,0.5625)
-texture = ExtResource("Crowd")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(64, 960, 64, 96)
+region_rect = Rect2(64, 3936, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/Family" instance=ExtResource("Prompt")]
 position = Vector2(0, -61)
@@ -464,6 +469,7 @@ metadata/manual_prompt = true
 
 [node name="Child" type="Node2D" parent="NPCs"]
 position = Vector2(836, 379)
+metadata/local_resident = "Li Yu"
 
 [node name="Shadow" type="Polygon2D" parent="NPCs/Child"]
 polygon = PackedVector2Array(-11,-2,-7,-4,6,-4,11,-1,9,2,-8,2)
@@ -472,9 +478,9 @@ color = Color(0.13,0.16,0.20,0.32)
 [node name="Sprite" type="Sprite2D" parent="NPCs/Child"]
 position = Vector2(0,-27)
 scale = Vector2(0.5625,0.5625)
-texture = ExtResource("Crowd")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(64, 1344, 64, 96)
+region_rect = Rect2(64, 3360, 64, 96)
 
 [node name="Sightseer" type="Node2D" parent="NPCs"]
 position = Vector2(978, 369)
@@ -506,6 +512,7 @@ region_rect = Rect2(0, 1920, 64, 96)
 
 [node name="Salesman" type="Node2D" parent="NPCs"]
 position = Vector2(923, 233)
+metadata/local_resident = "Lin Yue"
 
 [node name="Shadow" type="Polygon2D" parent="NPCs/Salesman"]
 polygon = PackedVector2Array(-11,-2,-7,-4,6,-4,11,-1,9,2,-8,2)
@@ -514,12 +521,13 @@ color = Color(0.13,0.16,0.20,0.32)
 [node name="Sprite" type="Sprite2D" parent="NPCs/Salesman"]
 position = Vector2(0,-27)
 scale = Vector2(0.5625,0.5625)
-texture = ExtResource("Crowd")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(64, 1440, 64, 96)
+region_rect = Rect2(64, 2304, 64, 96)
 
 [node name="Customer" type="Node2D" parent="NPCs"]
 position = Vector2(266, 248)
+metadata/local_resident = "Yuan Shu"
 
 [node name="Shadow" type="Polygon2D" parent="NPCs/Customer"]
 polygon = PackedVector2Array(-11,-2,-7,-4,6,-4,11,-1,9,2,-8,2)
@@ -528,9 +536,9 @@ color = Color(0.13,0.16,0.20,0.32)
 [node name="Sprite" type="Sprite2D" parent="NPCs/Customer"]
 position = Vector2(0,-27)
 scale = Vector2(0.5625,0.5625)
-texture = ExtResource("Crowd")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(128, 1824, 64, 96)
+region_rect = Rect2(128, 2208, 64, 96)
 
 [node name="SpawnPoints" type="Node2D" parent="."]
 

@@ -7,6 +7,7 @@
 [ext_resource type="Script" path="res://scripts/characters/depth_traveller.gd" id="DepthPlayer"]
 [ext_resource type="PackedScene" path="res://scenes/chapter_04_hangzhou/parts/donghe_lane_collisions.tscn" id="Collisions"]
 [ext_resource type="PackedScene" path="res://scenes/chapter_04_hangzhou/parts/donghe_lane_walkable.tscn" id="Walkable"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/local_residents.png" id="LocalCast"]
 
 [node name="hangzhou_guesthouse_lane" type="Node2D"]
 texture_filter = 1
@@ -68,13 +69,14 @@ position = Vector2(88, 410)
 metadata/dialogue_id = "hangzhou.fact.hangzhou_guesthouse_lane.ambient_01"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("Guesthouse lane")
+metadata/local_resident = "Auntie Xu"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/ambient_01"]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 2496, 64, 96)
+region_rect = Rect2(0, 1920, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/ambient_01" instance=ExtResource("GreyboxBubble")]
 position = Vector2(0, -63)
@@ -89,13 +91,14 @@ position = Vector2(304, 413)
 metadata/dialogue_id = "hangzhou.fact.hangzhou_guesthouse_lane.ambient_02"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("Guesthouse lane")
+metadata/local_resident = "Tong Jie"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/ambient_02"]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 2688, 64, 96)
+region_rect = Rect2(0, 96, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/ambient_02" instance=ExtResource("GreyboxBubble")]
 position = Vector2(0, -63)
@@ -110,13 +113,14 @@ position = Vector2(746, 380)
 metadata/dialogue_id = "hangzhou.fact.hangzhou_guesthouse_lane.ambient_03"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("Guesthouse lane")
+metadata/local_resident = "Mo Lan"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/ambient_03"]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 2496, 64, 96)
+region_rect = Rect2(0, 1632, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/ambient_03" instance=ExtResource("GreyboxBubble")]
 position = Vector2(0, -63)

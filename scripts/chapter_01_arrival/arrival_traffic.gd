@@ -40,18 +40,25 @@ func populate(room: String, host = null) -> void:
 	if is_instance_valid(host):
 		for actor in host.crowd_nodes(room):
 			var index: int = actor.get_meta("skin_index",0)
-			if index<0 or index>=skins.size():
-				continue
 			var route: PackedVector2Array = host.crowd_route(actor)
 			if route.size()<2:
 				continue
-			var passenger := Passenger.new(skins[index],float(actor.get_meta("pace",60.0)),route,actor.get_meta("lane",Vector2(210,313)))
+			# A local walker owns all 16 cels in the editor. Don't replace
+			# those with the airport's fallback when binding the route.
+			var sprite := actor.get_node_or_null("Sprite") as Sprite2D
+			var appearance: Texture2D
+			if actor.has_meta("local_resident") and sprite and sprite.texture and sprite.texture.get_size()==Vector2(256,384):
+				appearance = sprite.texture
+			elif index>=0 and index<skins.size():
+				appearance = skins[index]
+			else:
+				continue
+			var passenger := Passenger.new(appearance,float(actor.get_meta("pace",60.0)),route,actor.get_meta("lane",Vector2(210,313)))
 			passenger.one_way = bool(actor.get_meta("one_way_exit",false))
 			passenger.feet = host.dialogue_position(actor)
 			passenger.bind_actor(actor,host.current)
 			# The travelator sorts live feet between tread, front glass and aisle.
 			# Keep the saved editor sprite and waypoint, without drawing it twice at runtime.
-			var sprite := actor.get_node_or_null("Sprite") as Sprite2D
 			if sprite != null:
 				sprite.visible = room != "terminal"
 			people.append(passenger)

@@ -3,17 +3,50 @@ TEX = '[ext_resource type="Texture2D" path="res://assets/art/props/chongqing_str
 CAST = '''[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Crowd"]
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="Prompt"]'''
 
+# Preserve the named residents and the original visitor exceptions if a
+# street room is regenerated. Tuples are (credited identity, atlas row).
+LOCAL = {
+    'jiaochangkou_upper': {
+        'Courier': ('Deng Feng',1),
+        'BookBrowser': ('Tao Xi',26),
+        'FruitSeller': ('Xiao Bo',8),
+        'TaxiQueue': ('Wu Ze',28),
+    },
+    'yuzhong_roads': {
+        'Mechanic': ('Zhang Wei',2),
+        'CrossingLocal': ('Tang Qi',28),
+        'TeaStall': ('Wang Chun',10),
+        'Baker': ('Han Jin',9),
+        'Buyer': ('Xu An',34),
+        'WatchRepair': ('Mo Hai',21),
+        'BellShop': ('Guo Liu',33),
+        'Shopping': ('Zhu Xia',38),
+        'ShopFriend': ('Qi Fei',23),
+        'Delivery': ('Wu Jian',1),
+        'RiversideCouple': ('Pan Lei',25),
+    },
+    'jiefangbei': {
+        'Barista': ('Peng Qi',16),
+        'Rendezvous': ('Chen Si',37),
+        'Flowers': ('Guo Fei',17),
+        'Family': ('Liu Yun',41),
+        'Child': ('Li Yu',35),
+        'Salesman': ('Lin Yue',24),
+        'Customer': ('Yuan Shu',23),
+    },
+}
+
+
+def cast_refs(key):
+    if key not in LOCAL:
+        return CAST
+    return CAST+'\n[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/local_residents.png" id="LocalCast"]'
+
+
 # One original 96x96 frame per prop, centred on the foot. Keep cars in the
 # unwalkable curb lanes, entirely outside the marked crossing gaps.
 FURNITURE = {
-    'jiaochangkou_upper': [
-        ('Fig',0,32,220),('Fig',1,221,218),('Fig',0,527,216),('Fig',1,754,218),('Fig',0,1145,220),
-        ('ParasolCart',10,424,221),('NoodleCart',9,949,220),('FlowerBox',4,655,222),
-        ('YellowCab',12,402,319),('TaxiStand',12,1024,319),('Commuter',13,690,289,True),
-        ('StreetLamp',6,306,221),('StreetLamp',6,866,220),('StreetLamp',6,1097,219),
-        ('Trough',4,113,328),('Trough',4,912,329),('Trough',4,341,329),('Trough',4,444,329),
-        ('PaperLamp',19,389,170),('PaperLamp',19,461,170),
-        ('StepsFrame',0,914,351),('StepsFrame',1,1133,350)],
+    'jiaochangkou_upper': [],  # Shares the human-scale Yuzhong street kit.
     'shibati_lower': [
         ('DistantFig',1,41,219),('Fig',0,318,215),('Fig',1,434,217),('Fig',0,498,217),
         ('UpperMarket',11,184,220),('Spices',9,286,349),
@@ -71,7 +104,7 @@ RESIDENTS = {
                    ('Salesman',923,233,15,1), ('Customer',266,248,19,2)],
     'jiaochangkou_upper': [('Courier',167,229,8,0,'take_list','orange'),
                            ('BookBrowser',612,229,16,2),('FruitSeller',991,230,15,1),
-                           ('TaxiQueue',480,346,23,2)],
+                           ('TaxiQueue',480,431,23,2)],
     'shibati_lower': [('Customer',235,230,4,1),('Guide',551,366,19,0,'confirm_levels','blue'),
                       ('Sister',1018,492,19,0,'side_alley','white'),('MarketBuyer',617,518,7,1)],
     'hongyadong_upper': [('CoupleLeft',419,337,13,3),('CoupleRight',452,337,6,1),
@@ -100,8 +133,11 @@ region_rect = Rect2({index%6*96}, {index//6*96}, 96, 96)
 def people(key):
     text = ''
     for name,x,y,row,side,*talk in RESIDENTS[key]:
+        resident,row=LOCAL.get(key,{}).get(name,('',row))
+        credit=f'\nmetadata/local_resident = "{resident}"' if resident else ''
+        texture="LocalCast" if resident else "Crowd"
         text += f'''[node name="{name}" type="Node2D" parent="NPCs"]
-position = Vector2({x}, {y})
+position = Vector2({x}, {y}){credit}
 
 [node name="Shadow" type="Polygon2D" parent="NPCs/{name}"]
 polygon = PackedVector2Array(-11,-2,-7,-4,6,-4,11,-1,9,2,-8,2)
@@ -110,7 +146,7 @@ color = Color(0.13,0.16,0.20,0.32)
 [node name="Sprite" type="Sprite2D" parent="NPCs/{name}"]
 position = Vector2(0,-27)
 scale = Vector2(0.5625,0.5625)
-texture = ExtResource("Crowd")
+texture = ExtResource("{texture}")
 region_enabled = true
 region_rect = Rect2({side*64}, {row*96}, 64, 96)
 

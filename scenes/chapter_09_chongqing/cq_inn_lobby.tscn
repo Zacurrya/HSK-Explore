@@ -3,8 +3,8 @@
 [ext_resource type="Texture2D" path="res://assets/art/props/wayside_inns.png" id="InnArt"]
 [ext_resource type="TileSet" path="res://assets/tilesets/wayside_inns.tres" id="InnTile"]
 [ext_resource type="Script" path="res://scripts/journey/inn_light.gd" id="Daylight"]
-[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Locals"]
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="Bubble"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/local_residents.png" id="LocalCast"]
 
 [sub_resource type="RectangleShape2D" id="Box_North"]
 size = Vector2(640, 160)
@@ -154,6 +154,7 @@ region_filter_clip_enabled = true
 
 [node name="MeiLin" type="Node2D" parent="NPCs"]
 position = Vector2(178, 174)
+metadata/local_resident = "Mei Lin"
 
 [node name="Shadow" type="Polygon2D" parent="NPCs/MeiLin"]
 polygon = PackedVector2Array(-11,-2,-7,-4,6,-4,11,-1,9,2,-8,2)
@@ -162,9 +163,9 @@ color = Color(0.13,0.16,0.20,0.32)
 [node name="Sprite" type="Sprite2D" parent="NPCs/MeiLin"]
 position = Vector2(0, -27)
 scale = Vector2(0.5625, 0.5625)
-texture = ExtResource("Locals")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 960, 64, 96)
+region_rect = Rect2(0, 1344, 64, 96)
 region_filter_clip_enabled = true
 
 [node name="InteractionBubble" parent="NPCs/MeiLin" instance=ExtResource("Bubble")]

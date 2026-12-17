@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="GreyboxBubble"]
 
 [ext_resource type="PackedScene" path="res://scenes/chapter_05_huangshan/parts/clinic_terrain.tscn" id="Terrain"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/local_residents.png" id="LocalCast"]
 
 [sub_resource type="RectangleShape2D" id="Rect_0"]
 size = Vector2(960, 64)
@@ -138,13 +139,14 @@ position = Vector2(144, 208)
 metadata/dialogue_id = "huangshan.story.clinic_receptionist.14"
 metadata/dialogue_ids = PackedStringArray("huangshan.story.clinic_receptionist.14")
 metadata/locations = PackedStringArray("Fictional clinic")
+metadata/local_resident = "Hu Yu"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/clinic_receptionist"]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 1824, 64, 96)
+region_rect = Rect2(0, 576, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/clinic_receptionist"]
 visible = false

@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/dev/chongqing_route.tscn" id="Preview"]
+[ext_resource type="Script" path="res://scripts/chapter_09_chongqing/chaotianmen_walk.gd" id="Visit"]
+
+[node name="ChaotianmenWalk" instance=ExtResource("Preview")]
+script = ExtResource("Visit")

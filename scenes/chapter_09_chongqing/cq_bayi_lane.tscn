@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/art/props/chongqing_streets/yuzhong.png" id="Stalls"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Locals"]
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="Bubble"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/local_residents.png" id="LocalCast"]
 
 [sub_resource type="RectangleShape2D" id="Box_North"]
 size = Vector2(960, 160)
@@ -300,6 +301,7 @@ region_filter_clip_enabled = true
 
 [node name="Baker" type="Node2D" parent="NPCs"]
 position = Vector2(403, 176)
+metadata/local_resident = "Lin Heng"
 
 [node name="Shadow" type="Polygon2D" parent="NPCs/Baker"]
 polygon = PackedVector2Array(-11,-2,-7,-4,6,-4,11,-1,9,2,-8,2)
@@ -308,7 +310,7 @@ color = Color(0.13,0.16,0.20,0.32)
 [node name="Sprite" type="Sprite2D" parent="NPCs/Baker"]
 position = Vector2(0, -27)
 scale = Vector2(0.5625, 0.5625)
-texture = ExtResource("Locals")
+texture = ExtResource("LocalCast")
 region_enabled = true
 region_rect = Rect2(0, 864, 64, 96)
 region_filter_clip_enabled = true
@@ -331,6 +333,7 @@ region_filter_clip_enabled = true
 
 [node name="Runner" type="Node2D" parent="NPCs"]
 position = Vector2(579, 212)
+metadata/local_resident = "Tang Wei"
 
 [node name="Shadow" type="Polygon2D" parent="NPCs/Runner"]
 polygon = PackedVector2Array(-11,-2,-7,-4,6,-4,11,-1,9,2,-8,2)
@@ -339,9 +342,9 @@ color = Color(0.13,0.16,0.20,0.32)
 [node name="Sprite" type="Sprite2D" parent="NPCs/Runner"]
 position = Vector2(0, -27)
 scale = Vector2(0.5625, 0.5625)
-texture = ExtResource("Locals")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(64, 1248, 64, 96)
+region_rect = Rect2(64, 2112, 64, 96)
 region_filter_clip_enabled = true
 
 [node name="InteractionBubble" parent="NPCs/Runner" instance=ExtResource("Bubble")]
@@ -377,6 +380,7 @@ metadata/manual_prompt = true
 
 [node name="Customer" type="Node2D" parent="NPCs"]
 position = Vector2(252, 175)
+metadata/local_resident = "Dai Hong"
 
 [node name="Shadow" type="Polygon2D" parent="NPCs/Customer"]
 polygon = PackedVector2Array(-11,-2,-7,-4,6,-4,11,-1,9,2,-8,2)
@@ -385,13 +389,14 @@ color = Color(0.13,0.16,0.20,0.32)
 [node name="Sprite" type="Sprite2D" parent="NPCs/Customer"]
 position = Vector2(0, -27)
 scale = Vector2(0.5625, 0.5625)
-texture = ExtResource("Locals")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(128, 2688, 64, 96)
+region_rect = Rect2(128, 2976, 64, 96)
 region_filter_clip_enabled = true
 
 [node name="Vendor" type="Node2D" parent="NPCs"]
 position = Vector2(506, 168)
+metadata/local_resident = "Lai Qin"
 
 [node name="Shadow" type="Polygon2D" parent="NPCs/Vendor"]
 polygon = PackedVector2Array(-11,-2,-7,-4,6,-4,11,-1,9,2,-8,2)
@@ -400,13 +405,14 @@ color = Color(0.13,0.16,0.20,0.32)
 [node name="Sprite" type="Sprite2D" parent="NPCs/Vendor"]
 position = Vector2(0, -27)
 scale = Vector2(0.5625, 0.5625)
-texture = ExtResource("Locals")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 2112, 64, 96)
+region_rect = Rect2(0, 1632, 64, 96)
 region_filter_clip_enabled = true
 
 [node name="Walker" type="Node2D" parent="NPCs"]
 position = Vector2(301, 271)
+metadata/local_resident = "Fan Ping"
 
 [node name="Shadow" type="Polygon2D" parent="NPCs/Walker"]
 polygon = PackedVector2Array(-11,-2,-7,-4,6,-4,11,-1,9,2,-8,2)
@@ -415,9 +421,9 @@ color = Color(0.13,0.16,0.20,0.32)
 [node name="Sprite" type="Sprite2D" parent="NPCs/Walker"]
 position = Vector2(0, -27)
 scale = Vector2(0.5625, 0.5625)
-texture = ExtResource("Locals")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(192, 2016, 64, 96)
+region_rect = Rect2(192, 2304, 64, 96)
 region_filter_clip_enabled = true
 
 [node name="SpawnPoints" type="Node2D" parent="."]

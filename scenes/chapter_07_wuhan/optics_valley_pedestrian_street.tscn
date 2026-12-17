@@ -26,6 +26,28 @@
 [ext_resource type="PackedScene" path="res://scenes/chapter_07_wuhan/parts/optics_street_live_landmarks.tscn" id="DestinationLiveModels"]
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="GreyboxBubble"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/local_residents.png" id="LocalCast"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/local_walkers.png" id="LocalWalkers"]
+
+[sub_resource type="AtlasTexture" id="Walker2"]
+atlas = ExtResource("LocalWalkers")
+region = Rect2(0, 768, 256, 384)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Walker3"]
+atlas = ExtResource("LocalWalkers")
+region = Rect2(0, 1152, 256, 384)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Walker5"]
+atlas = ExtResource("LocalWalkers")
+region = Rect2(0, 1920, 256, 384)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Walker6"]
+atlas = ExtResource("LocalWalkers")
+region = Rect2(0, 2304, 256, 384)
+filter_clip = true
 
 [sub_resource type="RectangleShape2D" id="Rect_0"]
 size = Vector2(2624, 96)
@@ -1002,13 +1024,14 @@ metadata/skin_index = 6
 metadata/pace = 57.0
 metadata/lane = Vector2(532, 577)
 metadata/route = PackedVector2Array(224, 541, 579, 541, 579, 568, 224, 568, 224, 541)
+metadata/local_resident = "Yue Xia"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/WestPromenadeWalker" unique_id=1192024903]
 position = Vector2(0, -27)
 scale = Vector2(0.5625, 0.5625)
-texture = ExtResource("Residents")
+texture = SubResource("Walker6")
 region_enabled = true
-region_rect = Rect2(0, 384, 64, 96)
+region_rect = Rect2(0, 0, 64, 96)
 region_filter_clip_enabled = true
 
 [node name="EastPromenadeWalker" type="Node2D" parent="NPCs" unique_id=818136853]
@@ -1018,13 +1041,14 @@ metadata/skin_index = 4
 metadata/pace = 54.0
 metadata/lane = Vector2(530, 579)
 metadata/route = PackedVector2Array(1468, 570, 1888, 570, 1888, 539, 1468, 539, 1468, 570)
+metadata/local_resident = "He Xiao"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/EastPromenadeWalker" unique_id=1248081074]
 position = Vector2(0, -27)
 scale = Vector2(0.5625, 0.5625)
-texture = ExtResource("Residents")
+texture = SubResource("Walker3")
 region_enabled = true
-region_rect = Rect2(64, 864, 64, 96)
+region_rect = Rect2(64, 0, 64, 96)
 region_filter_clip_enabled = true
 
 [node name="street_guide" type="Node2D" parent="NPCs" unique_id=1843178722]
@@ -1055,13 +1079,14 @@ position = Vector2(816, 652)
 metadata/dialogue_id = "wuhan.optional.optics_valley_pedestrian_street.snack_seller"
 metadata/dialogue_ids = PackedStringArray("wuhan.optional.optics_valley_pedestrian_street.snack_seller")
 metadata/locations = PackedStringArray("Optics Valley - pedestrian streets")
+metadata/local_resident = "Zhang Guo"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/snack_seller" unique_id=380224023]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 2496, 64, 96)
+region_rect = Rect2(0, 1824, 64, 96)
 
 [node name="InteractionBubble" type="Node2D" parent="NPCs/snack_seller" unique_id=178441584 instance=ExtResource("GreyboxBubble")]
 z_index = 30
@@ -1078,13 +1103,14 @@ position = Vector2(1328, 652)
 metadata/dialogue_id = "wuhan.optional.optics_valley_pedestrian_street.student_shopper"
 metadata/dialogue_ids = PackedStringArray("wuhan.optional.optics_valley_pedestrian_street.student_shopper", "wuhan.lesson.city.02")
 metadata/locations = PackedStringArray("Optics Valley - pedestrian streets")
+metadata/local_resident = "Ding Min"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/student_shopper" unique_id=1968342061]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 2016, 64, 96)
+region_rect = Rect2(0, 2688, 64, 96)
 
 [node name="InteractionBubble" type="Node2D" parent="NPCs/student_shopper" unique_id=1972385339 instance=ExtResource("GreyboxBubble")]
 z_index = 30
@@ -1101,13 +1127,14 @@ position = Vector2(1872, 652)
 metadata/dialogue_id = "wuhan.optional.optics_valley_pedestrian_street.street_musician"
 metadata/dialogue_ids = PackedStringArray("wuhan.optional.optics_valley_pedestrian_street.street_musician", "wuhan.lesson.city.13")
 metadata/locations = PackedStringArray("Optics Valley - pedestrian streets")
+metadata/local_resident = "Wu Lei"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/street_musician" unique_id=1110605515]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 2496, 64, 96)
+region_rect = Rect2(0, 3840, 64, 96)
 
 [node name="InteractionBubble" type="Node2D" parent="NPCs/street_musician" unique_id=2053155543 instance=ExtResource("GreyboxBubble")]
 z_index = 30
@@ -1124,13 +1151,14 @@ position = Vector2(528, 560)
 metadata/dialogue_id = "wuhan.fact.optics_valley_pedestrian_street.ambient_01"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("World City Optics Valley | west-to-east pedestrian districts")
+metadata/local_resident = "Xu Kai"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/ambient_01" unique_id=1300356871]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 2016, 64, 96)
+region_rect = Rect2(0, 2592, 64, 96)
 
 [node name="InteractionBubble" type="Node2D" parent="NPCs/ambient_01" unique_id=512970549 instance=ExtResource("GreyboxBubble")]
 z_index = 30
@@ -1146,13 +1174,14 @@ position = Vector2(1040, 560)
 metadata/dialogue_id = "wuhan.fact.optics_valley_pedestrian_street.ambient_02"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("World City Optics Valley | west-to-east pedestrian districts")
+metadata/local_resident = "Deng Rui"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/ambient_02" unique_id=1308380476]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 2976, 64, 96)
+region_rect = Rect2(0, 2208, 64, 96)
 
 [node name="InteractionBubble" type="Node2D" parent="NPCs/ambient_02" unique_id=183239150 instance=ExtResource("GreyboxBubble")]
 z_index = 30
@@ -1168,13 +1197,14 @@ position = Vector2(1552, 560)
 metadata/dialogue_id = "wuhan.fact.optics_valley_pedestrian_street.ambient_03"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("World City Optics Valley | west-to-east pedestrian districts")
+metadata/local_resident = "Wang Li"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/ambient_03" unique_id=1197268990]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 2016, 64, 96)
+region_rect = Rect2(0, 2496, 64, 96)
 
 [node name="InteractionBubble" type="Node2D" parent="NPCs/ambient_03" unique_id=1069603870 instance=ExtResource("GreyboxBubble")]
 z_index = 30
@@ -1190,13 +1220,14 @@ position = Vector2(2096, 560)
 metadata/dialogue_id = "wuhan.fact.optics_valley_pedestrian_street.ambient_04"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("World City Optics Valley | west-to-east pedestrian districts")
+metadata/local_resident = "Ma Wei"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/ambient_04" unique_id=379733604]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 2880, 64, 96)
+region_rect = Rect2(0, 3072, 64, 96)
 
 [node name="InteractionBubble" type="Node2D" parent="NPCs/ambient_04" unique_id=1719203603 instance=ExtResource("GreyboxBubble")]
 z_index = 30
@@ -1212,13 +1243,14 @@ position = Vector2(2320, 560)
 metadata/dialogue_id = "wuhan.fact.optics_valley_pedestrian_street.ambient_05"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("World City Optics Valley | west-to-east pedestrian districts")
+metadata/local_resident = "Zhan Hui"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/ambient_05" unique_id=1557160061]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 2688, 64, 96)
+region_rect = Rect2(0, 3648, 64, 96)
 
 [node name="InteractionBubble" type="Node2D" parent="NPCs/ambient_05" unique_id=2059525640 instance=ExtResource("GreyboxBubble")]
 z_index = 30
@@ -1234,13 +1266,14 @@ position = Vector2(2544, 560)
 metadata/dialogue_id = "wuhan.fact.optics_valley_pedestrian_street.ambient_06"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("World City Optics Valley | west-to-east pedestrian districts")
+metadata/local_resident = "Lin Yue"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/ambient_06" unique_id=186946930]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 2496, 64, 96)
+region_rect = Rect2(0, 3264, 64, 96)
 
 [node name="InteractionBubble" type="Node2D" parent="NPCs/ambient_06" unique_id=1708096426 instance=ExtResource("GreyboxBubble")]
 z_index = 30
@@ -1258,13 +1291,14 @@ metadata/skin_index = 4
 metadata/pace = 43.0
 metadata/lane = Vector2(402, 454)
 metadata/route = PackedVector2Array(790, 420, 924, 420, 924, 436, 790, 436, 790, 420)
+metadata/local_resident = "Yang Yi"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/ArcadeShopper" unique_id=1537464459]
 position = Vector2(0, -27)
 scale = Vector2(0.5625, 0.5625)
-texture = ExtResource("Residents")
+texture = SubResource("Walker5")
 region_enabled = true
-region_rect = Rect2(0, 1536, 64, 96)
+region_rect = Rect2(0, 0, 64, 96)
 region_filter_clip_enabled = true
 
 [node name="VisitorsByTheDuomo" type="Node2D" parent="NPCs" unique_id=1184591442]
@@ -1290,13 +1324,14 @@ metadata/skin_index = 3
 metadata/pace = 43.0
 metadata/lane = Vector2(518, 607)
 metadata/route = PackedVector2Array(2232, 536, 2500, 536, 2500, 589, 2232, 588, 2232, 536)
+metadata/local_resident = "Zhou Ling"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/CafeRegular" unique_id=1258463532]
 position = Vector2(0, -27)
 scale = Vector2(0.5625, 0.5625)
-texture = ExtResource("Residents")
+texture = SubResource("Walker2")
 region_enabled = true
-region_rect = Rect2(0, 1152, 64, 96)
+region_rect = Rect2(0, 0, 64, 96)
 region_filter_clip_enabled = true
 
 [node name="Collisions" type="Node2D" parent="." unique_id=1914108593]

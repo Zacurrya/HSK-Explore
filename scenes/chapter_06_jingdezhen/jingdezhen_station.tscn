@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
 
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="GreyboxBubble"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/local_residents.png" id="LocalCast"]
 
 [sub_resource type="RectangleShape2D" id="Rect_0"]
 size = Vector2(1024, 64)
@@ -617,13 +618,14 @@ position = Vector2(144, 176)
 metadata/dialogue_id = "jingdezhen.fact.jingdezhen_station.station_staff"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("Arrival")
+metadata/local_resident = "Bao Yue"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/station_staff"]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 1632, 64, 96)
+region_rect = Rect2(0, 0, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/station_staff"]
 offset_left = -45.0
@@ -705,13 +707,14 @@ position = Vector2(592, 368)
 metadata/dialogue_id = "jingdezhen.fact.jingdezhen_station.ambient_02"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("Jingdezhen rail arrival")
+metadata/local_resident = "Zhang An"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/ambient_02"]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(0, 1632, 64, 96)
+region_rect = Rect2(0, 2688, 64, 96)
 
 [node name="Name" type="Label" parent="NPCs/ambient_02"]
 offset_left = -45.0

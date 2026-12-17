@@ -3,10 +3,10 @@
 [ext_resource type="TileSet" path="res://assets/tilesets/suzhou_afterglow.tres" id="TileSet"]
 [ext_resource type="Texture2D" path="res://assets/art/props/panmen/wumen_moat_props.png" id="Wumen"]
 [ext_resource type="Texture2D" path="res://assets/art/props/panmen/afterglow.png" id="Art"]
-[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="Bubble"]
 [ext_resource type="Texture2D" path="res://assets/art/vehicles/electric_moped.png" id="Moped"]
 [ext_resource type="Script" path="res://scripts/chapter_03_suzhou/repair_yard.gd" id="Daybreak"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/local_residents.png" id="LocalCast"]
 
 [sub_resource type="RectangleShape2D" id="Unit"]
 size = Vector2(2, 2)
@@ -318,13 +318,14 @@ modulate = Color(0.69, 0.69, 0.88, 1)
 [node name="Mechanic" type="Node2D" parent="NPCs"]
 position = Vector2(808, 254)
 metadata/dialogue_id = "suzhou.story.moped_mechanic"
+metadata/local_resident = "Qian Feng"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/Mechanic"]
 position = Vector2(0, -30)
 scale = Vector2(0.625, 0.625)
-texture = ExtResource("Residents")
+texture = ExtResource("LocalCast")
 region_enabled = true
-region_rect = Rect2(64, 1056, 64, 96)
+region_rect = Rect2(64, 192, 64, 96)
 region_filter_clip_enabled = true
 
 [node name="InteractionBubble" parent="NPCs/Mechanic" instance=ExtResource("Bubble")]
