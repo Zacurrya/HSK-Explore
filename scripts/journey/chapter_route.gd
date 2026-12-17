@@ -7,6 +7,16 @@ var arrival := preload("res://scripts/chapter_03_suzhou/station_arrival.gd").new
 var suzhou := preload("res://scripts/chapter_03_suzhou/suzhou_controller.gd").new()
 var stops: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/chapter_routes.json"))
 const MOPED_STOPS := "res://assets/data/moped_journey.json"
+const LEGACY_WUHAN := {
+	"wuhan_campus":"optics_valley_pedestrian_street",
+	"campus_cafe":"dream_plaza_food_entertainment",
+	"campus_classroom":"dream_plaza_upper_gallery",
+	"wuhan_library":"dream_plaza_upper_gallery",
+	"wuhan_lakeside":"yellow_crane_approach",
+	"campus_cinema":"dream_plaza_upper_gallery"
+}
+var wuhan_finale := preload("res://scripts/chapter_07_wuhan/wuhan_finale.gd").new()
+
 var game
 var stage := ""
 var data: Dictionary
@@ -31,6 +41,7 @@ func start(host) -> void:
 	game.art.cleared = false
 	game.art.mounted_bike = -1
 	var saved: String = game.book.file.get_value("book","jiangnan","bed")
+	saved = LEGACY_WUHAN.get(saved,saved)
 	enter(saved if stops.has(saved) else "bed",true)
 
 func enter(id: String, restoring := false) -> void:
@@ -233,6 +244,9 @@ func interact() -> void:
 		game._before_exit(_transition.bind(exit))
 		return
 	game._clear()
+	if data.get("final_hsk1",false):
+		wuhan_finale.start(game,hud)
+		return
 	if data.has("challenge"):
 		_moped_checkpoint()
 		return

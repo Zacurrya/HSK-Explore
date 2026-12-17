@@ -655,14 +655,14 @@ position = Vector2(656, 784)
 
 [node name="To_dream_plaza_upper_gallery" type="Marker2D" parent="Exits"]
 position = Vector2(1104, 784)
-metadata/destination = "dream_plaza_upper_gallery"
+metadata/destination = "yellow_crane_approach"
 
 [node name="To_dream_plaza_upper_gallerySign" type="Label" parent="Environment"]
 offset_left = 1074.0
 offset_top = 792.0
 theme_override_colors/font_color = Color(1.0000, 1.0000, 1.0000, 1)
 theme_override_font_sizes/font_size = 12
-text = "B-zone sightseeing lift | return"
+text = "Leave for the riverfront"
 mouse_filter = 2
 
 [node name="snow_visitor" type="Node2D" parent="NPCs"]
@@ -700,7 +700,7 @@ metadata/dialogue_id = "wuhan.optional.dream_plaza_snow_leisure.snow_visitor"
 [node name="snow_attendant" type="Node2D" parent="NPCs"]
 position = Vector2(1072, 208)
 metadata/dialogue_id = "wuhan.optional.dream_plaza_snow_leisure.snow_attendant"
-metadata/dialogue_ids = PackedStringArray("wuhan.optional.dream_plaza_snow_leisure.snow_attendant")
+metadata/dialogue_ids = PackedStringArray("wuhan.optional.dream_plaza_snow_leisure.snow_attendant", "wuhan.lesson.city.08")
 metadata/locations = PackedStringArray("Wushang Dream Plaza | L8 WS Snow Miracle")
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/snow_attendant"]
@@ -718,12 +718,12 @@ text = "Snow park attendant"
 mouse_filter = 2
 
 [node name="InteractionBubble" parent="NPCs/snow_attendant" instance=ExtResource("GreyboxBubble")]
+dialogue_id = "wuhan.lesson.city.08"
 position = Vector2(0, -84)
 kind = "blue"
-dialogue_id = "wuhan.optional.dream_plaza_snow_leisure.snow_attendant"
 interaction_offset = Vector2(0, 84)
 room_keys = PackedStringArray("dream_plaza_snow_leisure")
-metadata/draft_encounter_ids = PackedStringArray("wuhan.optional.dream_plaza_snow_leisure.snow_attendant")
+metadata/draft_encounter_ids = PackedStringArray("wuhan.optional.dream_plaza_snow_leisure.snow_attendant", "wuhan.lesson.city.08")
 
 [node name="snow_attendant" type="Marker2D" parent="Objectives"]
 position = Vector2(1072, 232)

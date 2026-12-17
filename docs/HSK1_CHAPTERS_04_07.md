@@ -105,7 +105,7 @@ Explicitly distinguish 呢, 吧, 的, 了 and 们 by sentence role rather than m
 
 **Story:** Students and locals help identify the teacher; the player earns a genuine friendship independent of Tao. The teacher in white and gold awaits at the tower. His connection to Tao is revealed only after the final conversation.
 
-**Playable route:** Station → university/campus district → library → lakeside → river approach → Yellow Crane Tower entrance → five playable floors. Separate transition locations as saved native scenes; contiguous streets and rooms remain walkable within one location.
+**Playable route:** Optics Valley → Dream Plaza → river approach → Yellow Crane Tower entrance → five playable floors. Separate transition locations as saved native scenes; contiguous streets and rooms remain walkable within one location.
 
 | Encounter | Ordered core target batches (≤3 per sub-stop; known = review) | Play and immediate assessment |
 | --- | --- | --- |
@@ -115,7 +115,7 @@ Explicitly distinguish 呢, 吧, 的, 了 and 们 by sentence role rather than m
 | Classroom | 课、上课、下课 / 读、读书、写 | Follow instructions, read a short message and write a response. |
 | Library and bookstore | 书、书店 | Borrow or buy a book; review 本. |
 | Social invitations | 星期、星期日、星期天 / 玩、男朋友、女朋友 | Arrange an outing; personal responses ungraded. |
-| Campus film & music | 电影、电影院、电视 / 唱、歌、好听 | Choose entertainment, listen to a short performance and describe preferences. |
+| Mall cinema & street music | 电影、电影院、电视 / 唱、歌、好听 | Choose entertainment, listen to a short performance and describe preferences. |
 | Tower preparation | Review only | Close all remaining required vocabulary gaps with in-world errands; review all 300 via the tracker, not one quiz. |
 | Tower floors and final boss | Review only | Five cumulative tasks: recall, reading, listening, sentence construction, independent conversation. No new core targets inside boss. Gold seal and sealed HSK 2 clue. |
 
@@ -149,4 +149,4 @@ On a fresh required route audit, test actual introductions before Suzhou finale 
 
 ### Wuhan geographical anchors (greybox revision)
 
-The Chapter 7 campus is anchored to HUST's main campus on Luoyu Road. Optional Line 2 destinations are World City Optics Valley Pedestrian Street (five west-to-east themed districts) and Wushang Dream Plaza near Baotong Temple (A/B/C zones, East/West Streets, L3 Dream Park and L8 Snow Miracle). The Yellow Crane Tower approach is grounded in Snake Hill and the Yangtze bridge area. See [Wuhan geography sources](WUHAN_GEOGRAPHY.md). Optional NPCs remain review-only.
+Chapter 7 uses World City Optics Valley Pedestrian Street and Wushang Dream Plaza near Baotong Temple before the Yellow Crane Tower finale. The approach is grounded in Snake Hill and the Yangtze bridge area. See [Wuhan geography sources](WUHAN_GEOGRAPHY.md). Relocated city exchanges are playable and optional.

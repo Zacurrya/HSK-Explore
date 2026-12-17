@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/wuhan/yellow_crane_tower.tscn" id="1_0igsu"]
+
+[sub_resource type="Environment" id="Environment_4cihd"]
+ambient_light_source = 2
+ambient_light_color = Color(0.84313726, 0.8980392, 0.9019608, 1)
+ambient_light_energy = 0.61
+
+[node name="YellowCraneExterior" type="Node2D" unique_id=254239030]
+texture_filter = 1
+
+[node name="LiveTowerView" type="SubViewportContainer" parent="." unique_id=1211527151]
+offset_right = 344.0
+offset_bottom = 304.0
+mouse_filter = 2
+stretch = true
+
+[node name="ModelViewport" type="SubViewport" parent="LiveTowerView" unique_id=842903368]
+own_world_3d = true
+transparent_bg = true
+gui_disable_input = true
+size = Vector2i(344, 304)
+render_target_update_mode = 3
+
+[node name="YellowCraneTower" type="Node3D" parent="LiveTowerView/ModelViewport" unique_id=655756951 instance=ExtResource("1_0igsu")]
+metadata/art_reference = "Yellow Crane Tower, seen from Snake Hill; original simplified exterior."
+
+[node name="Ambience" type="WorldEnvironment" parent="LiveTowerView/ModelViewport" unique_id=1394030552]
+environment = SubResource("Environment_4cihd")
+
+[node name="Sun" type="DirectionalLight3D" parent="LiveTowerView/ModelViewport" unique_id=1458022634]
+transform = Transform3D(0.8571673, 0.38870415, -0.33789536, 0, 0.656059, 0.75470954, 0.5150381, -0.64691234, 0.56235236, 0, 0, 0)
+light_color = Color(1, 0.9411765, 0.8117647, 1)
+light_energy = 0.99
+
+[node name="ElevationCamera" type="Camera3D" parent="LiveTowerView/ModelViewport" unique_id=952949083]
+transform = Transform3D(0.85682315, -0.15306807, 0.49236596, 0, 0.95491856, 0.2968677, -0.5156104, -0.25436312, 0.81819636, 68, 65, 113)
+projection = 1
+current = true
+size = 62.0
+near = 0.25
+far = 350.0

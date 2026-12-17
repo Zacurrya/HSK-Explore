@@ -48,7 +48,7 @@ Detailed [curriculum and story specification](HSK1_CHAPTERS_04_07.md) and [300-w
 | 4 · A Journey of Your Own | Hangzhou, Zhejiang: independent travel, guesthouse family, West Lake and tea village | Tea Master; regional seal and next clue |
 | 5 · Above the Clouds | Huangshan, Anhui: weather, lodge, fog and group assistance | Mountain Keeper; regional seal and next clue |
 | 6 · The Porcelain Letter | Jingdezhen, Jiangxi: ceramics, work, orders and deliveries | Porcelain Master; regional seal and Wuhan clue |
-| 7 · The Yellow Crane | Wuhan, Hubei: campus, language exchange and Yellow Crane Tower ascent | Elderly teacher in white and gold; first major boss, HSK 1 golden seal and HSK 2 clue |
+| 7 · The Yellow Crane | Wuhan, Hubei: Optics Valley → Dream Plaza → Yellow Crane Tower ascent | Elderly teacher in white and gold; final HSK 1 boss and a scored journey review |
 
 Tao swaps the traveler's passport for the souvenir stamp book in Suzhou (resolve actual travel identity with the proposed hidden-pocket gag). Hear the helicopter before the first-person camera looks up, lower a ladder, grip the bottom rung, salute while lifted. Give only the first Hanzi/pinyin clue; each mini-boss gives the next, with no automatic English and no revealed future route. The first major boss is in Wuhan, not Beijing. Beijing's Forbidden City is the eventual Lin Tao confrontation. All future regions remain planning only; HSK 2+ destinations are not locked. No Hong Kong finale in the new canon. Existing runtime dialogue and save keys are unchanged until the gameplay implementation pass.
 

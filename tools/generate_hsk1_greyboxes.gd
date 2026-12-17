@@ -76,7 +76,7 @@ func _run() -> void:
 					bubble.interaction_offset = Vector2(0,84)
 					bubble.room_keys = PackedStringArray([recipe.id])
 					bubble.kind = item.get("bubble_kind","white" if item.ids.is_empty() else "orange")
-					bubble.dialogue_id = item.get("ambient_id",item.ids[0] if not item.ids.is_empty() else "")
+					bubble.dialogue_id = item.get("playable_id",item.get("ambient_id",item.ids[0] if not item.ids.is_empty() else ""))
 					bubble.set_meta("draft_encounter_ids",PackedStringArray(item.ids))
 					_attach(actor,bubble,"InteractionBubble",root)
 					continue

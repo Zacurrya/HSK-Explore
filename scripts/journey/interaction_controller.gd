@@ -108,7 +108,12 @@ func _interact() -> void:
 		game.checkpoint.begin()
 		return
 	if not nearby_fact.is_empty():
-		Dialogue.run(game,nearby_fact,game.chapter.hud)
+		var entry := nearby_fact.duplicate(true)
+		if entry.dialogue_id.begins_with("wuhan.lesson."):
+			if Dialogue.completed(game.book,entry):
+				game._note(entry.speaker,"You've already practised this exchange.",game.chapter.hud)
+				return
+		Dialogue.run(game,entry,game.chapter.hud)
 		return
 	if not game.checkpoint.object_word.is_empty():
 		game._show_vocab_card(game.checkpoint.object_word,"Continue",game._return_to_place)

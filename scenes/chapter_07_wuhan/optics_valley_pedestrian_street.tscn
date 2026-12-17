@@ -1,8 +1,11 @@
-[gd_scene load_steps=101 format=3]
+[gd_scene format=4]
 
-[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
-
+[ext_resource type="TileSet" path="res://assets/tilesets/wuhan_native.tres" id="1_ydrc0"]
+[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="2_6bi7q"]
+[ext_resource type="Texture2D" path="res://assets/art/props/wuhan_landmarks.png" id="3_6bi7q"]
+[ext_resource type="Script" path="res://scripts/journey/interaction_bubble.gd" id="5_elypp"]
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="GreyboxBubble"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
 
 [sub_resource type="RectangleShape2D" id="Rect_0"]
 size = Vector2(2624, 96)
@@ -10,32 +13,17 @@ size = Vector2(2624, 96)
 [sub_resource type="RectangleShape2D" id="Rect_1"]
 size = Vector2(64, 160)
 
-[sub_resource type="RectangleShape2D" id="Rect_2"]
-size = Vector2(448, 160)
-
 [sub_resource type="RectangleShape2D" id="Rect_3"]
 size = Vector2(64, 160)
-
-[sub_resource type="RectangleShape2D" id="Rect_4"]
-size = Vector2(448, 160)
 
 [sub_resource type="RectangleShape2D" id="Rect_5"]
 size = Vector2(64, 160)
 
-[sub_resource type="RectangleShape2D" id="Rect_6"]
-size = Vector2(448, 160)
-
 [sub_resource type="RectangleShape2D" id="Rect_7"]
 size = Vector2(64, 160)
 
-[sub_resource type="RectangleShape2D" id="Rect_8"]
-size = Vector2(448, 160)
-
 [sub_resource type="RectangleShape2D" id="Rect_9"]
 size = Vector2(64, 160)
-
-[sub_resource type="RectangleShape2D" id="Rect_10"]
-size = Vector2(448, 160)
 
 [sub_resource type="RectangleShape2D" id="Rect_11"]
 size = Vector2(64, 832)
@@ -43,59 +31,155 @@ size = Vector2(64, 832)
 [sub_resource type="RectangleShape2D" id="Rect_12"]
 size = Vector2(160, 128)
 
-[sub_resource type="RectangleShape2D" id="Rect_13"]
-size = Vector2(96, 64)
-
 [sub_resource type="RectangleShape2D" id="Rect_14"]
 size = Vector2(160, 64)
-
-[sub_resource type="RectangleShape2D" id="Rect_15"]
-size = Vector2(96, 64)
 
 [sub_resource type="RectangleShape2D" id="Rect_16"]
 size = Vector2(160, 128)
 
-[sub_resource type="RectangleShape2D" id="Rect_17"]
-size = Vector2(96, 64)
-
 [sub_resource type="RectangleShape2D" id="Rect_18"]
 size = Vector2(160, 64)
-
-[sub_resource type="RectangleShape2D" id="Rect_19"]
-size = Vector2(96, 64)
 
 [sub_resource type="RectangleShape2D" id="Rect_20"]
 size = Vector2(160, 128)
 
-[sub_resource type="RectangleShape2D" id="Rect_21"]
-size = Vector2(96, 64)
-
 [sub_resource type="RectangleShape2D" id="Rect_22"]
 size = Vector2(160, 64)
-
-[sub_resource type="RectangleShape2D" id="Rect_23"]
-size = Vector2(96, 64)
 
 [sub_resource type="RectangleShape2D" id="Rect_24"]
 size = Vector2(160, 128)
 
-[sub_resource type="RectangleShape2D" id="Rect_25"]
-size = Vector2(96, 64)
-
 [sub_resource type="RectangleShape2D" id="Rect_26"]
 size = Vector2(160, 64)
-
-[sub_resource type="RectangleShape2D" id="Rect_27"]
-size = Vector2(96, 64)
 
 [sub_resource type="RectangleShape2D" id="Rect_28"]
 size = Vector2(160, 128)
 
-[sub_resource type="RectangleShape2D" id="Rect_29"]
-size = Vector2(96, 64)
-
 [sub_resource type="RectangleShape2D" id="Rect_30"]
 size = Vector2(160, 64)
+
+[sub_resource type="RectangleShape2D" id="Rect_37"]
+size = Vector2(64, 224)
+
+[sub_resource type="RectangleShape2D" id="Rect_44"]
+size = Vector2(64, 64)
+
+[sub_resource type="RectangleShape2D" id="Rect_47"]
+size = Vector2(64, 64)
+
+[sub_resource type="RectangleShape2D" id="Rect_50"]
+size = Vector2(64, 64)
+
+[sub_resource type="RectangleShape2D" id="Rect_53"]
+size = Vector2(64, 64)
+
+[sub_resource type="RectangleShape2D" id="Rect_56"]
+size = Vector2(64, 64)
+
+[sub_resource type="RectangleShape2D" id="Rect_63"]
+size = Vector2(160, 160)
+
+[sub_resource type="RectangleShape2D" id="Rect_65"]
+size = Vector2(160, 160)
+
+[sub_resource type="RectangleShape2D" id="Rect_67"]
+size = Vector2(160, 160)
+
+[sub_resource type="RectangleShape2D" id="Rect_69"]
+size = Vector2(160, 160)
+
+[sub_resource type="RectangleShape2D" id="Rect_71"]
+size = Vector2(160, 160)
+
+[sub_resource type="RectangleShape2D" id="Rect_74"]
+size = Vector2(160, 64)
+
+[sub_resource type="RectangleShape2D" id="Rect_77"]
+size = Vector2(160, 64)
+
+[sub_resource type="RectangleShape2D" id="Rect_80"]
+size = Vector2(160, 64)
+
+[sub_resource type="RectangleShape2D" id="Rect_83"]
+size = Vector2(160, 64)
+
+[sub_resource type="RectangleShape2D" id="Rect_86"]
+size = Vector2(160, 64)
+
+[sub_resource type="RectangleShape2D" id="Rect_88"]
+size = Vector2(64, 160)
+
+[sub_resource type="RectangleShape2D" id="Rect_90"]
+size = Vector2(64, 160)
+
+[sub_resource type="RectangleShape2D" id="Rect_92"]
+size = Vector2(64, 160)
+
+[sub_resource type="RectangleShape2D" id="Rect_94"]
+size = Vector2(64, 160)
+
+[sub_resource type="RectangleShape2D" id="Rect_96"]
+size = Vector2(64, 160)
+
+[sub_resource type="RectangleShape2D" id="Rect_98"]
+size = Vector2(2624, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7es4l"]
+size = Vector2(96, 23)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qajf7"]
+size = Vector2(96, 23)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_solnl"]
+size = Vector2(96, 23)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_h26u3"]
+size = Vector2(96, 23)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8a4h3"]
+size = Vector2(96, 23)
+
+[sub_resource type="RectangleShape2D" id="Rect_2"]
+size = Vector2(448, 160)
+
+[sub_resource type="RectangleShape2D" id="Rect_4"]
+size = Vector2(448, 160)
+
+[sub_resource type="RectangleShape2D" id="Rect_6"]
+size = Vector2(448, 160)
+
+[sub_resource type="RectangleShape2D" id="Rect_8"]
+size = Vector2(448, 160)
+
+[sub_resource type="RectangleShape2D" id="Rect_10"]
+size = Vector2(448, 160)
+
+[sub_resource type="RectangleShape2D" id="Rect_13"]
+size = Vector2(96, 64)
+
+[sub_resource type="RectangleShape2D" id="Rect_15"]
+size = Vector2(96, 64)
+
+[sub_resource type="RectangleShape2D" id="Rect_17"]
+size = Vector2(96, 64)
+
+[sub_resource type="RectangleShape2D" id="Rect_19"]
+size = Vector2(96, 64)
+
+[sub_resource type="RectangleShape2D" id="Rect_21"]
+size = Vector2(96, 64)
+
+[sub_resource type="RectangleShape2D" id="Rect_23"]
+size = Vector2(96, 64)
+
+[sub_resource type="RectangleShape2D" id="Rect_25"]
+size = Vector2(96, 64)
+
+[sub_resource type="RectangleShape2D" id="Rect_27"]
+size = Vector2(96, 64)
+
+[sub_resource type="RectangleShape2D" id="Rect_29"]
+size = Vector2(96, 64)
 
 [sub_resource type="RectangleShape2D" id="Rect_31"]
 size = Vector2(96, 64)
@@ -115,9 +199,6 @@ size = Vector2(352, 64)
 [sub_resource type="RectangleShape2D" id="Rect_36"]
 size = Vector2(352, 64)
 
-[sub_resource type="RectangleShape2D" id="Rect_37"]
-size = Vector2(64, 224)
-
 [sub_resource type="RectangleShape2D" id="Rect_38"]
 size = Vector2(512, 64)
 
@@ -136,17 +217,11 @@ size = Vector2(448, 64)
 [sub_resource type="RectangleShape2D" id="Rect_43"]
 size = Vector2(288, 64)
 
-[sub_resource type="RectangleShape2D" id="Rect_44"]
-size = Vector2(64, 64)
-
 [sub_resource type="RectangleShape2D" id="Rect_45"]
 size = Vector2(160, 64)
 
 [sub_resource type="RectangleShape2D" id="Rect_46"]
 size = Vector2(288, 64)
-
-[sub_resource type="RectangleShape2D" id="Rect_47"]
-size = Vector2(64, 64)
 
 [sub_resource type="RectangleShape2D" id="Rect_48"]
 size = Vector2(160, 64)
@@ -154,26 +229,17 @@ size = Vector2(160, 64)
 [sub_resource type="RectangleShape2D" id="Rect_49"]
 size = Vector2(288, 64)
 
-[sub_resource type="RectangleShape2D" id="Rect_50"]
-size = Vector2(64, 64)
-
 [sub_resource type="RectangleShape2D" id="Rect_51"]
 size = Vector2(160, 64)
 
 [sub_resource type="RectangleShape2D" id="Rect_52"]
 size = Vector2(288, 64)
 
-[sub_resource type="RectangleShape2D" id="Rect_53"]
-size = Vector2(64, 64)
-
 [sub_resource type="RectangleShape2D" id="Rect_54"]
 size = Vector2(160, 64)
 
 [sub_resource type="RectangleShape2D" id="Rect_55"]
 size = Vector2(288, 64)
-
-[sub_resource type="RectangleShape2D" id="Rect_56"]
-size = Vector2(64, 64)
 
 [sub_resource type="RectangleShape2D" id="Rect_57"]
 size = Vector2(96, 64)
@@ -193,32 +259,17 @@ size = Vector2(512, 96)
 [sub_resource type="RectangleShape2D" id="Rect_62"]
 size = Vector2(448, 96)
 
-[sub_resource type="RectangleShape2D" id="Rect_63"]
-size = Vector2(160, 160)
-
 [sub_resource type="RectangleShape2D" id="Rect_64"]
 size = Vector2(352, 96)
-
-[sub_resource type="RectangleShape2D" id="Rect_65"]
-size = Vector2(160, 160)
 
 [sub_resource type="RectangleShape2D" id="Rect_66"]
 size = Vector2(352, 96)
 
-[sub_resource type="RectangleShape2D" id="Rect_67"]
-size = Vector2(160, 160)
-
 [sub_resource type="RectangleShape2D" id="Rect_68"]
 size = Vector2(352, 96)
 
-[sub_resource type="RectangleShape2D" id="Rect_69"]
-size = Vector2(160, 160)
-
 [sub_resource type="RectangleShape2D" id="Rect_70"]
 size = Vector2(352, 96)
-
-[sub_resource type="RectangleShape2D" id="Rect_71"]
-size = Vector2(160, 160)
 
 [sub_resource type="RectangleShape2D" id="Rect_72"]
 size = Vector2(352, 96)
@@ -226,17 +277,11 @@ size = Vector2(352, 96)
 [sub_resource type="RectangleShape2D" id="Rect_73"]
 size = Vector2(96, 64)
 
-[sub_resource type="RectangleShape2D" id="Rect_74"]
-size = Vector2(160, 64)
-
 [sub_resource type="RectangleShape2D" id="Rect_75"]
 size = Vector2(96, 64)
 
 [sub_resource type="RectangleShape2D" id="Rect_76"]
 size = Vector2(96, 64)
-
-[sub_resource type="RectangleShape2D" id="Rect_77"]
-size = Vector2(160, 64)
 
 [sub_resource type="RectangleShape2D" id="Rect_78"]
 size = Vector2(96, 64)
@@ -244,17 +289,11 @@ size = Vector2(96, 64)
 [sub_resource type="RectangleShape2D" id="Rect_79"]
 size = Vector2(96, 64)
 
-[sub_resource type="RectangleShape2D" id="Rect_80"]
-size = Vector2(160, 64)
-
 [sub_resource type="RectangleShape2D" id="Rect_81"]
 size = Vector2(96, 64)
 
 [sub_resource type="RectangleShape2D" id="Rect_82"]
 size = Vector2(96, 64)
-
-[sub_resource type="RectangleShape2D" id="Rect_83"]
-size = Vector2(160, 64)
 
 [sub_resource type="RectangleShape2D" id="Rect_84"]
 size = Vector2(96, 64)
@@ -262,97 +301,44 @@ size = Vector2(96, 64)
 [sub_resource type="RectangleShape2D" id="Rect_85"]
 size = Vector2(96, 64)
 
-[sub_resource type="RectangleShape2D" id="Rect_86"]
-size = Vector2(160, 64)
-
 [sub_resource type="RectangleShape2D" id="Rect_87"]
 size = Vector2(96, 64)
-
-[sub_resource type="RectangleShape2D" id="Rect_88"]
-size = Vector2(64, 160)
 
 [sub_resource type="RectangleShape2D" id="Rect_89"]
 size = Vector2(448, 160)
 
-[sub_resource type="RectangleShape2D" id="Rect_90"]
-size = Vector2(64, 160)
-
 [sub_resource type="RectangleShape2D" id="Rect_91"]
 size = Vector2(448, 160)
-
-[sub_resource type="RectangleShape2D" id="Rect_92"]
-size = Vector2(64, 160)
 
 [sub_resource type="RectangleShape2D" id="Rect_93"]
 size = Vector2(448, 160)
 
-[sub_resource type="RectangleShape2D" id="Rect_94"]
-size = Vector2(64, 160)
-
 [sub_resource type="RectangleShape2D" id="Rect_95"]
 size = Vector2(448, 160)
-
-[sub_resource type="RectangleShape2D" id="Rect_96"]
-size = Vector2(64, 160)
 
 [sub_resource type="RectangleShape2D" id="Rect_97"]
 size = Vector2(448, 160)
 
-[sub_resource type="RectangleShape2D" id="Rect_98"]
-size = Vector2(2624, 96)
-
-[node name="optics_valley_pedestrian_street" type="Node2D"]
+[node name="optics_valley_pedestrian_street" type="Node2D" unique_id=33411688]
 texture_filter = 1
 metadata/world_width = 2624
 metadata/world_height = 1024
 metadata/greybox = true
+metadata/wuhan_art_v1 = true
+metadata/wuhan_art_v2 = true
+metadata/wuhan_art_v3 = true
+metadata/wuhan_art_v4 = true
 
-[node name="Environment" type="Node2D" parent="."]
+[node name="Environment" type="Node2D" parent="." unique_id=1729439123]
 
-
-[node name="NPCs" type="Node2D" parent="."]
-
-
-[node name="Collisions" type="Node2D" parent="."]
-
-
-[node name="Walkable" type="Node2D" parent="."]
-
-
-[node name="SpawnPoints" type="Node2D" parent="."]
-
-
-[node name="Objectives" type="Node2D" parent="."]
-
-
-[node name="Exits" type="Node2D" parent="."]
-
-
-[node name="Ground" type="ColorRect" parent="Environment"]
-offset_left = 0.0
-offset_top = 0.0
+[node name="Ground" type="ColorRect" parent="Environment" unique_id=1387015355]
 offset_right = 2624.0
 offset_bottom = 1024.0
 mouse_filter = 2
 color = Color(0.1882, 0.2431, 0.2706, 1)
 
-[node name="Wall0" type="StaticBody2D" parent="Collisions"]
-position = Vector2(1312, 48)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall0"]
-shape = SubResource("Rect_0")
-
-[node name="Wall1" type="StaticBody2D" parent="Collisions"]
-position = Vector2(32, 176)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall1"]
-shape = SubResource("Rect_1")
-
-[node name="Floor2" type="ColorRect" parent="Environment"]
+[node name="Floor2" type="ColorRect" parent="Environment" unique_id=1922896534]
+visible = false
 offset_left = 64.0
 offset_top = 96.0
 offset_right = 512.0
@@ -360,23 +346,8 @@ offset_bottom = 256.0
 mouse_filter = 2
 color = Color(0.5098, 0.5686, 0.6078, 1)
 
-[node name="Region2" type="StaticBody2D" parent="Walkable"]
-position = Vector2(288, 176)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region2"]
-shape = SubResource("Rect_2")
-
-[node name="Wall3" type="StaticBody2D" parent="Collisions"]
-position = Vector2(544, 176)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall3"]
-shape = SubResource("Rect_3")
-
-[node name="Floor4" type="ColorRect" parent="Environment"]
+[node name="Floor4" type="ColorRect" parent="Environment" unique_id=1179673250]
+visible = false
 offset_left = 576.0
 offset_top = 96.0
 offset_right = 1024.0
@@ -384,23 +355,8 @@ offset_bottom = 256.0
 mouse_filter = 2
 color = Color(0.6314, 0.5451, 0.4745, 1)
 
-[node name="Region4" type="StaticBody2D" parent="Walkable"]
-position = Vector2(800, 176)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region4"]
-shape = SubResource("Rect_4")
-
-[node name="Wall5" type="StaticBody2D" parent="Collisions"]
-position = Vector2(1056, 176)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall5"]
-shape = SubResource("Rect_5")
-
-[node name="Floor6" type="ColorRect" parent="Environment"]
+[node name="Floor6" type="ColorRect" parent="Environment" unique_id=1221366553]
+visible = false
 offset_left = 1088.0
 offset_top = 96.0
 offset_right = 1536.0
@@ -408,23 +364,8 @@ offset_bottom = 256.0
 mouse_filter = 2
 color = Color(0.6157, 0.5882, 0.5255, 1)
 
-[node name="Region6" type="StaticBody2D" parent="Walkable"]
-position = Vector2(1312, 176)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region6"]
-shape = SubResource("Rect_6")
-
-[node name="Wall7" type="StaticBody2D" parent="Collisions"]
-position = Vector2(1568, 176)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall7"]
-shape = SubResource("Rect_7")
-
-[node name="Floor8" type="ColorRect" parent="Environment"]
+[node name="Floor8" type="ColorRect" parent="Environment" unique_id=2132992688]
+visible = false
 offset_left = 1600.0
 offset_top = 96.0
 offset_right = 2048.0
@@ -432,23 +373,8 @@ offset_bottom = 256.0
 mouse_filter = 2
 color = Color(0.4902, 0.5647, 0.5804, 1)
 
-[node name="Region8" type="StaticBody2D" parent="Walkable"]
-position = Vector2(1824, 176)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region8"]
-shape = SubResource("Rect_8")
-
-[node name="Wall9" type="StaticBody2D" parent="Collisions"]
-position = Vector2(2080, 176)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall9"]
-shape = SubResource("Rect_9")
-
-[node name="Floor10" type="ColorRect" parent="Environment"]
+[node name="Floor10" type="ColorRect" parent="Environment" unique_id=1368047995]
+visible = false
 offset_left = 2112.0
 offset_top = 96.0
 offset_right = 2560.0
@@ -456,31 +382,8 @@ offset_bottom = 256.0
 mouse_filter = 2
 color = Color(0.6039, 0.5647, 0.6157, 1)
 
-[node name="Region10" type="StaticBody2D" parent="Walkable"]
-position = Vector2(2336, 176)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region10"]
-shape = SubResource("Rect_10")
-
-[node name="Wall11" type="StaticBody2D" parent="Collisions"]
-position = Vector2(2592, 512)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall11"]
-shape = SubResource("Rect_11")
-
-[node name="Wall12" type="StaticBody2D" parent="Collisions"]
-position = Vector2(80, 320)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall12"]
-shape = SubResource("Rect_12")
-
-[node name="Floor13" type="ColorRect" parent="Environment"]
+[node name="Floor13" type="ColorRect" parent="Environment" unique_id=1997523708]
+visible = false
 offset_left = 160.0
 offset_top = 256.0
 offset_right = 256.0
@@ -488,23 +391,8 @@ offset_bottom = 320.0
 mouse_filter = 2
 color = Color(0.5098, 0.5686, 0.6078, 1)
 
-[node name="Region13" type="StaticBody2D" parent="Walkable"]
-position = Vector2(208, 288)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region13"]
-shape = SubResource("Rect_13")
-
-[node name="Wall14" type="StaticBody2D" parent="Collisions"]
-position = Vector2(336, 288)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall14"]
-shape = SubResource("Rect_14")
-
-[node name="Floor15" type="ColorRect" parent="Environment"]
+[node name="Floor15" type="ColorRect" parent="Environment" unique_id=1811896146]
+visible = false
 offset_left = 416.0
 offset_top = 256.0
 offset_right = 512.0
@@ -512,23 +400,8 @@ offset_bottom = 320.0
 mouse_filter = 2
 color = Color(0.5098, 0.5686, 0.6078, 1)
 
-[node name="Region15" type="StaticBody2D" parent="Walkable"]
-position = Vector2(464, 288)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region15"]
-shape = SubResource("Rect_15")
-
-[node name="Wall16" type="StaticBody2D" parent="Collisions"]
-position = Vector2(592, 320)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall16"]
-shape = SubResource("Rect_16")
-
-[node name="Floor17" type="ColorRect" parent="Environment"]
+[node name="Floor17" type="ColorRect" parent="Environment" unique_id=207264367]
+visible = false
 offset_left = 672.0
 offset_top = 256.0
 offset_right = 768.0
@@ -536,23 +409,8 @@ offset_bottom = 320.0
 mouse_filter = 2
 color = Color(0.6314, 0.5451, 0.4745, 1)
 
-[node name="Region17" type="StaticBody2D" parent="Walkable"]
-position = Vector2(720, 288)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region17"]
-shape = SubResource("Rect_17")
-
-[node name="Wall18" type="StaticBody2D" parent="Collisions"]
-position = Vector2(848, 288)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall18"]
-shape = SubResource("Rect_18")
-
-[node name="Floor19" type="ColorRect" parent="Environment"]
+[node name="Floor19" type="ColorRect" parent="Environment" unique_id=653587946]
+visible = false
 offset_left = 928.0
 offset_top = 256.0
 offset_right = 1024.0
@@ -560,23 +418,8 @@ offset_bottom = 320.0
 mouse_filter = 2
 color = Color(0.6314, 0.5451, 0.4745, 1)
 
-[node name="Region19" type="StaticBody2D" parent="Walkable"]
-position = Vector2(976, 288)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region19"]
-shape = SubResource("Rect_19")
-
-[node name="Wall20" type="StaticBody2D" parent="Collisions"]
-position = Vector2(1104, 320)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall20"]
-shape = SubResource("Rect_20")
-
-[node name="Floor21" type="ColorRect" parent="Environment"]
+[node name="Floor21" type="ColorRect" parent="Environment" unique_id=230646145]
+visible = false
 offset_left = 1184.0
 offset_top = 256.0
 offset_right = 1280.0
@@ -584,23 +427,8 @@ offset_bottom = 320.0
 mouse_filter = 2
 color = Color(0.6157, 0.5882, 0.5255, 1)
 
-[node name="Region21" type="StaticBody2D" parent="Walkable"]
-position = Vector2(1232, 288)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region21"]
-shape = SubResource("Rect_21")
-
-[node name="Wall22" type="StaticBody2D" parent="Collisions"]
-position = Vector2(1360, 288)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall22"]
-shape = SubResource("Rect_22")
-
-[node name="Floor23" type="ColorRect" parent="Environment"]
+[node name="Floor23" type="ColorRect" parent="Environment" unique_id=1053085990]
+visible = false
 offset_left = 1440.0
 offset_top = 256.0
 offset_right = 1536.0
@@ -608,23 +436,8 @@ offset_bottom = 320.0
 mouse_filter = 2
 color = Color(0.6157, 0.5882, 0.5255, 1)
 
-[node name="Region23" type="StaticBody2D" parent="Walkable"]
-position = Vector2(1488, 288)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region23"]
-shape = SubResource("Rect_23")
-
-[node name="Wall24" type="StaticBody2D" parent="Collisions"]
-position = Vector2(1616, 320)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall24"]
-shape = SubResource("Rect_24")
-
-[node name="Floor25" type="ColorRect" parent="Environment"]
+[node name="Floor25" type="ColorRect" parent="Environment" unique_id=1212230713]
+visible = false
 offset_left = 1696.0
 offset_top = 256.0
 offset_right = 1792.0
@@ -632,23 +445,8 @@ offset_bottom = 320.0
 mouse_filter = 2
 color = Color(0.4902, 0.5647, 0.5804, 1)
 
-[node name="Region25" type="StaticBody2D" parent="Walkable"]
-position = Vector2(1744, 288)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region25"]
-shape = SubResource("Rect_25")
-
-[node name="Wall26" type="StaticBody2D" parent="Collisions"]
-position = Vector2(1872, 288)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall26"]
-shape = SubResource("Rect_26")
-
-[node name="Floor27" type="ColorRect" parent="Environment"]
+[node name="Floor27" type="ColorRect" parent="Environment" unique_id=58451337]
+visible = false
 offset_left = 1952.0
 offset_top = 256.0
 offset_right = 2048.0
@@ -656,23 +454,8 @@ offset_bottom = 320.0
 mouse_filter = 2
 color = Color(0.4902, 0.5647, 0.5804, 1)
 
-[node name="Region27" type="StaticBody2D" parent="Walkable"]
-position = Vector2(2000, 288)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region27"]
-shape = SubResource("Rect_27")
-
-[node name="Wall28" type="StaticBody2D" parent="Collisions"]
-position = Vector2(2128, 320)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall28"]
-shape = SubResource("Rect_28")
-
-[node name="Floor29" type="ColorRect" parent="Environment"]
+[node name="Floor29" type="ColorRect" parent="Environment" unique_id=1102915943]
+visible = false
 offset_left = 2208.0
 offset_top = 256.0
 offset_right = 2304.0
@@ -680,23 +463,8 @@ offset_bottom = 320.0
 mouse_filter = 2
 color = Color(0.6039, 0.5647, 0.6157, 1)
 
-[node name="Region29" type="StaticBody2D" parent="Walkable"]
-position = Vector2(2256, 288)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region29"]
-shape = SubResource("Rect_29")
-
-[node name="Wall30" type="StaticBody2D" parent="Collisions"]
-position = Vector2(2384, 288)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall30"]
-shape = SubResource("Rect_30")
-
-[node name="Floor31" type="ColorRect" parent="Environment"]
+[node name="Floor31" type="ColorRect" parent="Environment" unique_id=13747587]
+visible = false
 offset_left = 2464.0
 offset_top = 256.0
 offset_right = 2560.0
@@ -704,15 +472,8 @@ offset_bottom = 320.0
 mouse_filter = 2
 color = Color(0.6039, 0.5647, 0.6157, 1)
 
-[node name="Region31" type="StaticBody2D" parent="Walkable"]
-position = Vector2(2512, 288)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region31"]
-shape = SubResource("Rect_31")
-
-[node name="Floor32" type="ColorRect" parent="Environment"]
+[node name="Floor32" type="ColorRect" parent="Environment" unique_id=519175670]
+visible = false
 offset_left = 160.0
 offset_top = 320.0
 offset_right = 512.0
@@ -720,15 +481,8 @@ offset_bottom = 384.0
 mouse_filter = 2
 color = Color(0.5098, 0.5686, 0.6078, 1)
 
-[node name="Region32" type="StaticBody2D" parent="Walkable"]
-position = Vector2(336, 352)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region32"]
-shape = SubResource("Rect_32")
-
-[node name="Floor33" type="ColorRect" parent="Environment"]
+[node name="Floor33" type="ColorRect" parent="Environment" unique_id=1415545145]
+visible = false
 offset_left = 672.0
 offset_top = 320.0
 offset_right = 1024.0
@@ -736,15 +490,8 @@ offset_bottom = 384.0
 mouse_filter = 2
 color = Color(0.6314, 0.5451, 0.4745, 1)
 
-[node name="Region33" type="StaticBody2D" parent="Walkable"]
-position = Vector2(848, 352)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region33"]
-shape = SubResource("Rect_33")
-
-[node name="Floor34" type="ColorRect" parent="Environment"]
+[node name="Floor34" type="ColorRect" parent="Environment" unique_id=215928505]
+visible = false
 offset_left = 1184.0
 offset_top = 320.0
 offset_right = 1536.0
@@ -752,15 +499,8 @@ offset_bottom = 384.0
 mouse_filter = 2
 color = Color(0.6157, 0.5882, 0.5255, 1)
 
-[node name="Region34" type="StaticBody2D" parent="Walkable"]
-position = Vector2(1360, 352)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region34"]
-shape = SubResource("Rect_34")
-
-[node name="Floor35" type="ColorRect" parent="Environment"]
+[node name="Floor35" type="ColorRect" parent="Environment" unique_id=559915529]
+visible = false
 offset_left = 1696.0
 offset_top = 320.0
 offset_right = 2048.0
@@ -768,15 +508,8 @@ offset_bottom = 384.0
 mouse_filter = 2
 color = Color(0.4902, 0.5647, 0.5804, 1)
 
-[node name="Region35" type="StaticBody2D" parent="Walkable"]
-position = Vector2(1872, 352)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region35"]
-shape = SubResource("Rect_35")
-
-[node name="Floor36" type="ColorRect" parent="Environment"]
+[node name="Floor36" type="ColorRect" parent="Environment" unique_id=1226403346]
+visible = false
 offset_left = 2208.0
 offset_top = 320.0
 offset_right = 2560.0
@@ -784,23 +517,8 @@ offset_bottom = 384.0
 mouse_filter = 2
 color = Color(0.6039, 0.5647, 0.6157, 1)
 
-[node name="Region36" type="StaticBody2D" parent="Walkable"]
-position = Vector2(2384, 352)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region36"]
-shape = SubResource("Rect_36")
-
-[node name="Wall37" type="StaticBody2D" parent="Collisions"]
-position = Vector2(32, 496)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall37"]
-shape = SubResource("Rect_37")
-
-[node name="Floor38" type="ColorRect" parent="Environment"]
+[node name="Floor38" type="ColorRect" parent="Environment" unique_id=2127209879]
+visible = false
 offset_left = 64.0
 offset_top = 384.0
 offset_right = 576.0
@@ -808,15 +526,8 @@ offset_bottom = 448.0
 mouse_filter = 2
 color = Color(0.5098, 0.5686, 0.6078, 1)
 
-[node name="Region38" type="StaticBody2D" parent="Walkable"]
-position = Vector2(320, 416)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region38"]
-shape = SubResource("Rect_38")
-
-[node name="Floor39" type="ColorRect" parent="Environment"]
+[node name="Floor39" type="ColorRect" parent="Environment" unique_id=2118248552]
+visible = false
 offset_left = 576.0
 offset_top = 384.0
 offset_right = 1088.0
@@ -824,15 +535,8 @@ offset_bottom = 448.0
 mouse_filter = 2
 color = Color(0.6314, 0.5451, 0.4745, 1)
 
-[node name="Region39" type="StaticBody2D" parent="Walkable"]
-position = Vector2(832, 416)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region39"]
-shape = SubResource("Rect_39")
-
-[node name="Floor40" type="ColorRect" parent="Environment"]
+[node name="Floor40" type="ColorRect" parent="Environment" unique_id=1688205434]
+visible = false
 offset_left = 1088.0
 offset_top = 384.0
 offset_right = 1600.0
@@ -840,15 +544,8 @@ offset_bottom = 448.0
 mouse_filter = 2
 color = Color(0.6157, 0.5882, 0.5255, 1)
 
-[node name="Region40" type="StaticBody2D" parent="Walkable"]
-position = Vector2(1344, 416)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region40"]
-shape = SubResource("Rect_40")
-
-[node name="Floor41" type="ColorRect" parent="Environment"]
+[node name="Floor41" type="ColorRect" parent="Environment" unique_id=649964268]
+visible = false
 offset_left = 1600.0
 offset_top = 384.0
 offset_right = 2112.0
@@ -856,15 +553,8 @@ offset_bottom = 448.0
 mouse_filter = 2
 color = Color(0.4902, 0.5647, 0.5804, 1)
 
-[node name="Region41" type="StaticBody2D" parent="Walkable"]
-position = Vector2(1856, 416)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region41"]
-shape = SubResource("Rect_41")
-
-[node name="Floor42" type="ColorRect" parent="Environment"]
+[node name="Floor42" type="ColorRect" parent="Environment" unique_id=1197035826]
+visible = false
 offset_left = 2112.0
 offset_top = 384.0
 offset_right = 2560.0
@@ -872,15 +562,8 @@ offset_bottom = 448.0
 mouse_filter = 2
 color = Color(0.6039, 0.5647, 0.6157, 1)
 
-[node name="Region42" type="StaticBody2D" parent="Walkable"]
-position = Vector2(2336, 416)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region42"]
-shape = SubResource("Rect_42")
-
-[node name="Floor43" type="ColorRect" parent="Environment"]
+[node name="Floor43" type="ColorRect" parent="Environment" unique_id=1800546373]
+visible = false
 offset_left = 64.0
 offset_top = 448.0
 offset_right = 352.0
@@ -888,23 +571,8 @@ offset_bottom = 512.0
 mouse_filter = 2
 color = Color(0.5098, 0.5686, 0.6078, 1)
 
-[node name="Region43" type="StaticBody2D" parent="Walkable"]
-position = Vector2(208, 480)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region43"]
-shape = SubResource("Rect_43")
-
-[node name="Wall44" type="StaticBody2D" parent="Collisions"]
-position = Vector2(384, 480)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall44"]
-shape = SubResource("Rect_44")
-
-[node name="Floor45" type="ColorRect" parent="Environment"]
+[node name="Floor45" type="ColorRect" parent="Environment" unique_id=1583385729]
+visible = false
 offset_left = 416.0
 offset_top = 448.0
 offset_right = 576.0
@@ -912,15 +580,8 @@ offset_bottom = 512.0
 mouse_filter = 2
 color = Color(0.5098, 0.5686, 0.6078, 1)
 
-[node name="Region45" type="StaticBody2D" parent="Walkable"]
-position = Vector2(496, 480)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region45"]
-shape = SubResource("Rect_45")
-
-[node name="Floor46" type="ColorRect" parent="Environment"]
+[node name="Floor46" type="ColorRect" parent="Environment" unique_id=270863577]
+visible = false
 offset_left = 576.0
 offset_top = 448.0
 offset_right = 864.0
@@ -928,23 +589,8 @@ offset_bottom = 512.0
 mouse_filter = 2
 color = Color(0.6314, 0.5451, 0.4745, 1)
 
-[node name="Region46" type="StaticBody2D" parent="Walkable"]
-position = Vector2(720, 480)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region46"]
-shape = SubResource("Rect_46")
-
-[node name="Wall47" type="StaticBody2D" parent="Collisions"]
-position = Vector2(896, 480)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall47"]
-shape = SubResource("Rect_47")
-
-[node name="Floor48" type="ColorRect" parent="Environment"]
+[node name="Floor48" type="ColorRect" parent="Environment" unique_id=2123254956]
+visible = false
 offset_left = 928.0
 offset_top = 448.0
 offset_right = 1088.0
@@ -952,15 +598,8 @@ offset_bottom = 512.0
 mouse_filter = 2
 color = Color(0.6314, 0.5451, 0.4745, 1)
 
-[node name="Region48" type="StaticBody2D" parent="Walkable"]
-position = Vector2(1008, 480)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region48"]
-shape = SubResource("Rect_48")
-
-[node name="Floor49" type="ColorRect" parent="Environment"]
+[node name="Floor49" type="ColorRect" parent="Environment" unique_id=320423906]
+visible = false
 offset_left = 1088.0
 offset_top = 448.0
 offset_right = 1376.0
@@ -968,23 +607,8 @@ offset_bottom = 512.0
 mouse_filter = 2
 color = Color(0.6157, 0.5882, 0.5255, 1)
 
-[node name="Region49" type="StaticBody2D" parent="Walkable"]
-position = Vector2(1232, 480)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region49"]
-shape = SubResource("Rect_49")
-
-[node name="Wall50" type="StaticBody2D" parent="Collisions"]
-position = Vector2(1408, 480)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall50"]
-shape = SubResource("Rect_50")
-
-[node name="Floor51" type="ColorRect" parent="Environment"]
+[node name="Floor51" type="ColorRect" parent="Environment" unique_id=649955907]
+visible = false
 offset_left = 1440.0
 offset_top = 448.0
 offset_right = 1600.0
@@ -992,15 +616,8 @@ offset_bottom = 512.0
 mouse_filter = 2
 color = Color(0.6157, 0.5882, 0.5255, 1)
 
-[node name="Region51" type="StaticBody2D" parent="Walkable"]
-position = Vector2(1520, 480)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region51"]
-shape = SubResource("Rect_51")
-
-[node name="Floor52" type="ColorRect" parent="Environment"]
+[node name="Floor52" type="ColorRect" parent="Environment" unique_id=247943115]
+visible = false
 offset_left = 1600.0
 offset_top = 448.0
 offset_right = 1888.0
@@ -1008,23 +625,8 @@ offset_bottom = 512.0
 mouse_filter = 2
 color = Color(0.4902, 0.5647, 0.5804, 1)
 
-[node name="Region52" type="StaticBody2D" parent="Walkable"]
-position = Vector2(1744, 480)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region52"]
-shape = SubResource("Rect_52")
-
-[node name="Wall53" type="StaticBody2D" parent="Collisions"]
-position = Vector2(1920, 480)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall53"]
-shape = SubResource("Rect_53")
-
-[node name="Floor54" type="ColorRect" parent="Environment"]
+[node name="Floor54" type="ColorRect" parent="Environment" unique_id=1140630448]
+visible = false
 offset_left = 1952.0
 offset_top = 448.0
 offset_right = 2112.0
@@ -1032,15 +634,8 @@ offset_bottom = 512.0
 mouse_filter = 2
 color = Color(0.4902, 0.5647, 0.5804, 1)
 
-[node name="Region54" type="StaticBody2D" parent="Walkable"]
-position = Vector2(2032, 480)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region54"]
-shape = SubResource("Rect_54")
-
-[node name="Floor55" type="ColorRect" parent="Environment"]
+[node name="Floor55" type="ColorRect" parent="Environment" unique_id=693879257]
+visible = false
 offset_left = 2112.0
 offset_top = 448.0
 offset_right = 2400.0
@@ -1048,23 +643,8 @@ offset_bottom = 512.0
 mouse_filter = 2
 color = Color(0.6039, 0.5647, 0.6157, 1)
 
-[node name="Region55" type="StaticBody2D" parent="Walkable"]
-position = Vector2(2256, 480)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region55"]
-shape = SubResource("Rect_55")
-
-[node name="Wall56" type="StaticBody2D" parent="Collisions"]
-position = Vector2(2432, 480)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall56"]
-shape = SubResource("Rect_56")
-
-[node name="Floor57" type="ColorRect" parent="Environment"]
+[node name="Floor57" type="ColorRect" parent="Environment" unique_id=1966694043]
+visible = false
 offset_left = 2464.0
 offset_top = 448.0
 offset_right = 2560.0
@@ -1072,15 +652,8 @@ offset_bottom = 512.0
 mouse_filter = 2
 color = Color(0.6039, 0.5647, 0.6157, 1)
 
-[node name="Region57" type="StaticBody2D" parent="Walkable"]
-position = Vector2(2512, 480)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region57"]
-shape = SubResource("Rect_57")
-
-[node name="Floor58" type="ColorRect" parent="Environment"]
+[node name="Floor58" type="ColorRect" parent="Environment" unique_id=192001660]
+visible = false
 offset_left = 64.0
 offset_top = 512.0
 offset_right = 576.0
@@ -1088,15 +661,8 @@ offset_bottom = 608.0
 mouse_filter = 2
 color = Color(0.5098, 0.5686, 0.6078, 1)
 
-[node name="Region58" type="StaticBody2D" parent="Walkable"]
-position = Vector2(320, 560)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region58"]
-shape = SubResource("Rect_58")
-
-[node name="Floor59" type="ColorRect" parent="Environment"]
+[node name="Floor59" type="ColorRect" parent="Environment" unique_id=949032748]
+visible = false
 offset_left = 576.0
 offset_top = 512.0
 offset_right = 1088.0
@@ -1104,15 +670,8 @@ offset_bottom = 608.0
 mouse_filter = 2
 color = Color(0.6314, 0.5451, 0.4745, 1)
 
-[node name="Region59" type="StaticBody2D" parent="Walkable"]
-position = Vector2(832, 560)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region59"]
-shape = SubResource("Rect_59")
-
-[node name="Floor60" type="ColorRect" parent="Environment"]
+[node name="Floor60" type="ColorRect" parent="Environment" unique_id=1249388474]
+visible = false
 offset_left = 1088.0
 offset_top = 512.0
 offset_right = 1600.0
@@ -1120,15 +679,8 @@ offset_bottom = 608.0
 mouse_filter = 2
 color = Color(0.6157, 0.5882, 0.5255, 1)
 
-[node name="Region60" type="StaticBody2D" parent="Walkable"]
-position = Vector2(1344, 560)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region60"]
-shape = SubResource("Rect_60")
-
-[node name="Floor61" type="ColorRect" parent="Environment"]
+[node name="Floor61" type="ColorRect" parent="Environment" unique_id=1548643835]
+visible = false
 offset_left = 1600.0
 offset_top = 512.0
 offset_right = 2112.0
@@ -1136,15 +688,8 @@ offset_bottom = 608.0
 mouse_filter = 2
 color = Color(0.4902, 0.5647, 0.5804, 1)
 
-[node name="Region61" type="StaticBody2D" parent="Walkable"]
-position = Vector2(1856, 560)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region61"]
-shape = SubResource("Rect_61")
-
-[node name="Floor62" type="ColorRect" parent="Environment"]
+[node name="Floor62" type="ColorRect" parent="Environment" unique_id=1809092688]
+visible = false
 offset_left = 2112.0
 offset_top = 512.0
 offset_right = 2560.0
@@ -1152,23 +697,8 @@ offset_bottom = 608.0
 mouse_filter = 2
 color = Color(0.6039, 0.5647, 0.6157, 1)
 
-[node name="Region62" type="StaticBody2D" parent="Walkable"]
-position = Vector2(2336, 560)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region62"]
-shape = SubResource("Rect_62")
-
-[node name="Wall63" type="StaticBody2D" parent="Collisions"]
-position = Vector2(80, 688)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall63"]
-shape = SubResource("Rect_63")
-
-[node name="Floor64" type="ColorRect" parent="Environment"]
+[node name="Floor64" type="ColorRect" parent="Environment" unique_id=1175073185]
+visible = false
 offset_left = 160.0
 offset_top = 608.0
 offset_right = 512.0
@@ -1176,23 +706,8 @@ offset_bottom = 704.0
 mouse_filter = 2
 color = Color(0.5098, 0.5686, 0.6078, 1)
 
-[node name="Region64" type="StaticBody2D" parent="Walkable"]
-position = Vector2(336, 656)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region64"]
-shape = SubResource("Rect_64")
-
-[node name="Wall65" type="StaticBody2D" parent="Collisions"]
-position = Vector2(592, 688)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall65"]
-shape = SubResource("Rect_65")
-
-[node name="Floor66" type="ColorRect" parent="Environment"]
+[node name="Floor66" type="ColorRect" parent="Environment" unique_id=62389650]
+visible = false
 offset_left = 672.0
 offset_top = 608.0
 offset_right = 1024.0
@@ -1200,23 +715,8 @@ offset_bottom = 704.0
 mouse_filter = 2
 color = Color(0.6314, 0.5451, 0.4745, 1)
 
-[node name="Region66" type="StaticBody2D" parent="Walkable"]
-position = Vector2(848, 656)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region66"]
-shape = SubResource("Rect_66")
-
-[node name="Wall67" type="StaticBody2D" parent="Collisions"]
-position = Vector2(1104, 688)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall67"]
-shape = SubResource("Rect_67")
-
-[node name="Floor68" type="ColorRect" parent="Environment"]
+[node name="Floor68" type="ColorRect" parent="Environment" unique_id=1268430934]
+visible = false
 offset_left = 1184.0
 offset_top = 608.0
 offset_right = 1536.0
@@ -1224,23 +724,8 @@ offset_bottom = 704.0
 mouse_filter = 2
 color = Color(0.6157, 0.5882, 0.5255, 1)
 
-[node name="Region68" type="StaticBody2D" parent="Walkable"]
-position = Vector2(1360, 656)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region68"]
-shape = SubResource("Rect_68")
-
-[node name="Wall69" type="StaticBody2D" parent="Collisions"]
-position = Vector2(1616, 688)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall69"]
-shape = SubResource("Rect_69")
-
-[node name="Floor70" type="ColorRect" parent="Environment"]
+[node name="Floor70" type="ColorRect" parent="Environment" unique_id=537836704]
+visible = false
 offset_left = 1696.0
 offset_top = 608.0
 offset_right = 2048.0
@@ -1248,23 +733,8 @@ offset_bottom = 704.0
 mouse_filter = 2
 color = Color(0.4902, 0.5647, 0.5804, 1)
 
-[node name="Region70" type="StaticBody2D" parent="Walkable"]
-position = Vector2(1872, 656)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region70"]
-shape = SubResource("Rect_70")
-
-[node name="Wall71" type="StaticBody2D" parent="Collisions"]
-position = Vector2(2128, 688)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall71"]
-shape = SubResource("Rect_71")
-
-[node name="Floor72" type="ColorRect" parent="Environment"]
+[node name="Floor72" type="ColorRect" parent="Environment" unique_id=444254279]
+visible = false
 offset_left = 2208.0
 offset_top = 608.0
 offset_right = 2560.0
@@ -1272,15 +742,8 @@ offset_bottom = 704.0
 mouse_filter = 2
 color = Color(0.6039, 0.5647, 0.6157, 1)
 
-[node name="Region72" type="StaticBody2D" parent="Walkable"]
-position = Vector2(2384, 656)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region72"]
-shape = SubResource("Rect_72")
-
-[node name="Floor73" type="ColorRect" parent="Environment"]
+[node name="Floor73" type="ColorRect" parent="Environment" unique_id=1861090647]
+visible = false
 offset_left = 160.0
 offset_top = 704.0
 offset_right = 256.0
@@ -1288,23 +751,8 @@ offset_bottom = 768.0
 mouse_filter = 2
 color = Color(0.5098, 0.5686, 0.6078, 1)
 
-[node name="Region73" type="StaticBody2D" parent="Walkable"]
-position = Vector2(208, 736)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region73"]
-shape = SubResource("Rect_73")
-
-[node name="Wall74" type="StaticBody2D" parent="Collisions"]
-position = Vector2(336, 736)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall74"]
-shape = SubResource("Rect_74")
-
-[node name="Floor75" type="ColorRect" parent="Environment"]
+[node name="Floor75" type="ColorRect" parent="Environment" unique_id=736792821]
+visible = false
 offset_left = 416.0
 offset_top = 704.0
 offset_right = 512.0
@@ -1312,15 +760,8 @@ offset_bottom = 768.0
 mouse_filter = 2
 color = Color(0.5098, 0.5686, 0.6078, 1)
 
-[node name="Region75" type="StaticBody2D" parent="Walkable"]
-position = Vector2(464, 736)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region75"]
-shape = SubResource("Rect_75")
-
-[node name="Floor76" type="ColorRect" parent="Environment"]
+[node name="Floor76" type="ColorRect" parent="Environment" unique_id=1585089171]
+visible = false
 offset_left = 672.0
 offset_top = 704.0
 offset_right = 768.0
@@ -1328,23 +769,8 @@ offset_bottom = 768.0
 mouse_filter = 2
 color = Color(0.6314, 0.5451, 0.4745, 1)
 
-[node name="Region76" type="StaticBody2D" parent="Walkable"]
-position = Vector2(720, 736)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region76"]
-shape = SubResource("Rect_76")
-
-[node name="Wall77" type="StaticBody2D" parent="Collisions"]
-position = Vector2(848, 736)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall77"]
-shape = SubResource("Rect_77")
-
-[node name="Floor78" type="ColorRect" parent="Environment"]
+[node name="Floor78" type="ColorRect" parent="Environment" unique_id=705861096]
+visible = false
 offset_left = 928.0
 offset_top = 704.0
 offset_right = 1024.0
@@ -1352,15 +778,8 @@ offset_bottom = 768.0
 mouse_filter = 2
 color = Color(0.6314, 0.5451, 0.4745, 1)
 
-[node name="Region78" type="StaticBody2D" parent="Walkable"]
-position = Vector2(976, 736)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region78"]
-shape = SubResource("Rect_78")
-
-[node name="Floor79" type="ColorRect" parent="Environment"]
+[node name="Floor79" type="ColorRect" parent="Environment" unique_id=2090610816]
+visible = false
 offset_left = 1184.0
 offset_top = 704.0
 offset_right = 1280.0
@@ -1368,23 +787,8 @@ offset_bottom = 768.0
 mouse_filter = 2
 color = Color(0.6157, 0.5882, 0.5255, 1)
 
-[node name="Region79" type="StaticBody2D" parent="Walkable"]
-position = Vector2(1232, 736)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region79"]
-shape = SubResource("Rect_79")
-
-[node name="Wall80" type="StaticBody2D" parent="Collisions"]
-position = Vector2(1360, 736)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall80"]
-shape = SubResource("Rect_80")
-
-[node name="Floor81" type="ColorRect" parent="Environment"]
+[node name="Floor81" type="ColorRect" parent="Environment" unique_id=668823041]
+visible = false
 offset_left = 1440.0
 offset_top = 704.0
 offset_right = 1536.0
@@ -1392,15 +796,8 @@ offset_bottom = 768.0
 mouse_filter = 2
 color = Color(0.6157, 0.5882, 0.5255, 1)
 
-[node name="Region81" type="StaticBody2D" parent="Walkable"]
-position = Vector2(1488, 736)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region81"]
-shape = SubResource("Rect_81")
-
-[node name="Floor82" type="ColorRect" parent="Environment"]
+[node name="Floor82" type="ColorRect" parent="Environment" unique_id=2086999168]
+visible = false
 offset_left = 1696.0
 offset_top = 704.0
 offset_right = 1792.0
@@ -1408,23 +805,8 @@ offset_bottom = 768.0
 mouse_filter = 2
 color = Color(0.4902, 0.5647, 0.5804, 1)
 
-[node name="Region82" type="StaticBody2D" parent="Walkable"]
-position = Vector2(1744, 736)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region82"]
-shape = SubResource("Rect_82")
-
-[node name="Wall83" type="StaticBody2D" parent="Collisions"]
-position = Vector2(1872, 736)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall83"]
-shape = SubResource("Rect_83")
-
-[node name="Floor84" type="ColorRect" parent="Environment"]
+[node name="Floor84" type="ColorRect" parent="Environment" unique_id=2133647760]
+visible = false
 offset_left = 1952.0
 offset_top = 704.0
 offset_right = 2048.0
@@ -1432,15 +814,8 @@ offset_bottom = 768.0
 mouse_filter = 2
 color = Color(0.4902, 0.5647, 0.5804, 1)
 
-[node name="Region84" type="StaticBody2D" parent="Walkable"]
-position = Vector2(2000, 736)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region84"]
-shape = SubResource("Rect_84")
-
-[node name="Floor85" type="ColorRect" parent="Environment"]
+[node name="Floor85" type="ColorRect" parent="Environment" unique_id=1923297309]
+visible = false
 offset_left = 2208.0
 offset_top = 704.0
 offset_right = 2304.0
@@ -1448,23 +823,8 @@ offset_bottom = 768.0
 mouse_filter = 2
 color = Color(0.6039, 0.5647, 0.6157, 1)
 
-[node name="Region85" type="StaticBody2D" parent="Walkable"]
-position = Vector2(2256, 736)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region85"]
-shape = SubResource("Rect_85")
-
-[node name="Wall86" type="StaticBody2D" parent="Collisions"]
-position = Vector2(2384, 736)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall86"]
-shape = SubResource("Rect_86")
-
-[node name="Floor87" type="ColorRect" parent="Environment"]
+[node name="Floor87" type="ColorRect" parent="Environment" unique_id=448909357]
+visible = false
 offset_left = 2464.0
 offset_top = 704.0
 offset_right = 2560.0
@@ -1472,23 +832,8 @@ offset_bottom = 768.0
 mouse_filter = 2
 color = Color(0.6039, 0.5647, 0.6157, 1)
 
-[node name="Region87" type="StaticBody2D" parent="Walkable"]
-position = Vector2(2512, 736)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region87"]
-shape = SubResource("Rect_87")
-
-[node name="Wall88" type="StaticBody2D" parent="Collisions"]
-position = Vector2(32, 848)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall88"]
-shape = SubResource("Rect_88")
-
-[node name="Floor89" type="ColorRect" parent="Environment"]
+[node name="Floor89" type="ColorRect" parent="Environment" unique_id=871180651]
+visible = false
 offset_left = 64.0
 offset_top = 768.0
 offset_right = 512.0
@@ -1496,23 +841,8 @@ offset_bottom = 928.0
 mouse_filter = 2
 color = Color(0.5098, 0.5686, 0.6078, 1)
 
-[node name="Region89" type="StaticBody2D" parent="Walkable"]
-position = Vector2(288, 848)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region89"]
-shape = SubResource("Rect_89")
-
-[node name="Wall90" type="StaticBody2D" parent="Collisions"]
-position = Vector2(544, 848)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall90"]
-shape = SubResource("Rect_90")
-
-[node name="Floor91" type="ColorRect" parent="Environment"]
+[node name="Floor91" type="ColorRect" parent="Environment" unique_id=1290005246]
+visible = false
 offset_left = 576.0
 offset_top = 768.0
 offset_right = 1024.0
@@ -1520,23 +850,8 @@ offset_bottom = 928.0
 mouse_filter = 2
 color = Color(0.6314, 0.5451, 0.4745, 1)
 
-[node name="Region91" type="StaticBody2D" parent="Walkable"]
-position = Vector2(800, 848)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region91"]
-shape = SubResource("Rect_91")
-
-[node name="Wall92" type="StaticBody2D" parent="Collisions"]
-position = Vector2(1056, 848)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall92"]
-shape = SubResource("Rect_92")
-
-[node name="Floor93" type="ColorRect" parent="Environment"]
+[node name="Floor93" type="ColorRect" parent="Environment" unique_id=451590948]
+visible = false
 offset_left = 1088.0
 offset_top = 768.0
 offset_right = 1536.0
@@ -1544,23 +859,8 @@ offset_bottom = 928.0
 mouse_filter = 2
 color = Color(0.6157, 0.5882, 0.5255, 1)
 
-[node name="Region93" type="StaticBody2D" parent="Walkable"]
-position = Vector2(1312, 848)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region93"]
-shape = SubResource("Rect_93")
-
-[node name="Wall94" type="StaticBody2D" parent="Collisions"]
-position = Vector2(1568, 848)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall94"]
-shape = SubResource("Rect_94")
-
-[node name="Floor95" type="ColorRect" parent="Environment"]
+[node name="Floor95" type="ColorRect" parent="Environment" unique_id=517220203]
+visible = false
 offset_left = 1600.0
 offset_top = 768.0
 offset_right = 2048.0
@@ -1568,23 +868,8 @@ offset_bottom = 928.0
 mouse_filter = 2
 color = Color(0.4902, 0.5647, 0.5804, 1)
 
-[node name="Region95" type="StaticBody2D" parent="Walkable"]
-position = Vector2(1824, 848)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region95"]
-shape = SubResource("Rect_95")
-
-[node name="Wall96" type="StaticBody2D" parent="Collisions"]
-position = Vector2(2080, 848)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall96"]
-shape = SubResource("Rect_96")
-
-[node name="Floor97" type="ColorRect" parent="Environment"]
+[node name="Floor97" type="ColorRect" parent="Environment" unique_id=254571162]
+visible = false
 offset_left = 2112.0
 offset_top = 768.0
 offset_right = 2560.0
@@ -1592,23 +877,8 @@ offset_bottom = 928.0
 mouse_filter = 2
 color = Color(0.6039, 0.5647, 0.6157, 1)
 
-[node name="Region97" type="StaticBody2D" parent="Walkable"]
-position = Vector2(2336, 848)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/Region97"]
-shape = SubResource("Rect_97")
-
-[node name="Wall98" type="StaticBody2D" parent="Collisions"]
-position = Vector2(1312, 976)
-collision_layer = 1
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall98"]
-shape = SubResource("Rect_98")
-
-[node name="Fixture0" type="ColorRect" parent="Environment"]
+[node name="Fixture0" type="ColorRect" parent="Environment" unique_id=326586529]
+visible = false
 offset_left = 352.0
 offset_top = 448.0
 offset_right = 416.0
@@ -1616,7 +886,8 @@ offset_bottom = 512.0
 mouse_filter = 2
 color = Color(0.6196, 0.6745, 0.6157, 1)
 
-[node name="Fixture1" type="ColorRect" parent="Environment"]
+[node name="Fixture1" type="ColorRect" parent="Environment" unique_id=325878438]
+visible = false
 offset_left = 864.0
 offset_top = 448.0
 offset_right = 928.0
@@ -1624,7 +895,8 @@ offset_bottom = 512.0
 mouse_filter = 2
 color = Color(0.6196, 0.6745, 0.6157, 1)
 
-[node name="Fixture2" type="ColorRect" parent="Environment"]
+[node name="Fixture2" type="ColorRect" parent="Environment" unique_id=1636431391]
+visible = false
 offset_left = 1376.0
 offset_top = 448.0
 offset_right = 1440.0
@@ -1632,7 +904,8 @@ offset_bottom = 512.0
 mouse_filter = 2
 color = Color(0.6196, 0.6745, 0.6157, 1)
 
-[node name="Fixture3" type="ColorRect" parent="Environment"]
+[node name="Fixture3" type="ColorRect" parent="Environment" unique_id=1761242945]
+visible = false
 offset_left = 1888.0
 offset_top = 448.0
 offset_right = 1952.0
@@ -1640,7 +913,8 @@ offset_bottom = 512.0
 mouse_filter = 2
 color = Color(0.6196, 0.6745, 0.6157, 1)
 
-[node name="Fixture4" type="ColorRect" parent="Environment"]
+[node name="Fixture4" type="ColorRect" parent="Environment" unique_id=2139093669]
+visible = false
 offset_left = 2400.0
 offset_top = 448.0
 offset_right = 2464.0
@@ -1648,417 +922,1328 @@ offset_bottom = 512.0
 mouse_filter = 2
 color = Color(0.6196, 0.6745, 0.6157, 1)
 
-[node name="LocationLabel" type="Label" parent="Environment"]
+[node name="LocationLabel" type="Label" parent="Environment" unique_id=1489790797]
+visible = false
 offset_left = 16.0
 offset_top = 8.0
-theme_override_colors/font_color = Color(1.0000, 1.0000, 1.0000, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 12
 text = "World City Optics Valley | west-to-east pedestrian districts | GREYBOX"
-mouse_filter = 2
 
-[node name="Zone0" type="Label" parent="Environment"]
+[node name="Zone0" type="Label" parent="Environment" unique_id=1649437263]
+visible = false
 offset_left = 104.0
 offset_top = 100.0
-theme_override_colors/font_color = Color(0.9020, 0.9137, 0.9059, 1)
+theme_override_colors/font_color = Color(0.902, 0.9137, 0.9059, 1)
 theme_override_font_sizes/font_size = 12
 text = "WEST | Optics Valley Square / Luoxiong Road"
-mouse_filter = 2
 
-[node name="Zone1" type="Label" parent="Environment"]
+[node name="Zone1" type="Label" parent="Environment" unique_id=1321934056]
+visible = false
 offset_left = 104.0
 offset_top = 388.0
-theme_override_colors/font_color = Color(0.9020, 0.9137, 0.9059, 1)
+theme_override_colors/font_color = Color(0.902, 0.9137, 0.9059, 1)
 theme_override_font_sizes/font_size = 12
 text = "Modern Street | I LOVE WUHAN landmark"
-mouse_filter = 2
 
-[node name="Zone2" type="Label" parent="Environment"]
+[node name="Zone2" type="Label" parent="Environment" unique_id=596891978]
+visible = false
 offset_left = 616.0
 offset_top = 388.0
-theme_override_colors/font_color = Color(0.9020, 0.9137, 0.9059, 1)
+theme_override_colors/font_color = Color(0.902, 0.9137, 0.9059, 1)
 theme_override_font_sizes/font_size = 12
 text = "Spanish Street | red-brick arches"
-mouse_filter = 2
 
-[node name="Zone3" type="Label" parent="Environment"]
+[node name="Zone3" type="Label" parent="Environment" unique_id=2071015358]
+visible = false
 offset_left = 1128.0
 offset_top = 388.0
-theme_override_colors/font_color = Color(0.9020, 0.9137, 0.9059, 1)
+theme_override_colors/font_color = Color(0.902, 0.9137, 0.9059, 1)
 theme_override_font_sizes/font_size = 12
 text = "Italian Street | Duomo-inspired facade"
-mouse_filter = 2
 
-[node name="Zone4" type="Label" parent="Environment"]
+[node name="Zone4" type="Label" parent="Environment" unique_id=2042375995]
+visible = false
 offset_left = 1640.0
 offset_top = 388.0
-theme_override_colors/font_color = Color(0.9020, 0.9137, 0.9059, 1)
+theme_override_colors/font_color = Color(0.902, 0.9137, 0.9059, 1)
 theme_override_font_sizes/font_size = 12
 text = "German Street | music and restaurant plaza"
-mouse_filter = 2
 
-[node name="Zone5" type="Label" parent="Environment"]
+[node name="Zone5" type="Label" parent="Environment" unique_id=1027411710]
+visible = false
 offset_left = 2152.0
 offset_top = 388.0
-theme_override_colors/font_color = Color(0.9020, 0.9137, 0.9059, 1)
+theme_override_colors/font_color = Color(0.902, 0.9137, 0.9059, 1)
 theme_override_font_sizes/font_size = 12
 text = "French Street | cafes"
-mouse_filter = 2
 
-[node name="Zone6" type="Label" parent="Environment"]
+[node name="Zone6" type="Label" parent="Environment" unique_id=252029493]
+visible = false
 offset_left = 72.0
 offset_top = 804.0
-theme_override_colors/font_color = Color(0.9020, 0.9137, 0.9059, 1)
+theme_override_colors/font_color = Color(0.902, 0.9137, 0.9059, 1)
 theme_override_font_sizes/font_size = 12
 text = "South-side parallel shopping alleys"
-mouse_filter = 2
 
-[node name="Zone7" type="Label" parent="Environment"]
+[node name="Zone7" type="Label" parent="Environment" unique_id=1668222780]
+visible = false
 offset_left = 1096.0
 offset_top = 100.0
-theme_override_colors/font_color = Color(0.9020, 0.9137, 0.9059, 1)
+theme_override_colors/font_color = Color(0.902, 0.9137, 0.9059, 1)
 theme_override_font_sizes/font_size = 12
 text = "North-side connections toward Luoyu Road"
-mouse_filter = 2
 
-[node name="Zone8" type="Label" parent="Environment"]
+[node name="Zone8" type="Label" parent="Environment" unique_id=540555515]
+visible = false
 offset_left = 2184.0
 offset_top = 804.0
-theme_override_colors/font_color = Color(0.9020, 0.9137, 0.9059, 1)
+theme_override_colors/font_color = Color(0.902, 0.9137, 0.9059, 1)
 theme_override_font_sizes/font_size = 12
 text = "EAST | end of compressed district"
-mouse_filter = 2
 
-[node name="Arrival" type="Marker2D" parent="SpawnPoints"]
-position = Vector2(176, 528)
-
-[node name="To_wuhan_campus_1" type="Marker2D" parent="Exits"]
-position = Vector2(176, 176)
-metadata/destination = "wuhan_campus"
-
-[node name="To_wuhan_campus_1Sign" type="Label" parent="Environment"]
+[node name="To_wuhan_campus_1Sign" type="Label" parent="Environment" unique_id=2138523491]
 offset_left = 146.0
 offset_top = 184.0
-theme_override_colors/font_color = Color(1.0000, 1.0000, 1.0000, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 12
-text = "Luoxiong Road station | Line 2 to HUST"
-mouse_filter = 2
+text = "Luoxiong Road metro"
 
-[node name="To_optics_valley_skybridge_2" type="Marker2D" parent="Exits"]
-position = Vector2(1456, 816)
-metadata/destination = "optics_valley_skybridge"
-
-[node name="To_optics_valley_skybridge_2Sign" type="Label" parent="Environment"]
+[node name="To_optics_valley_skybridge_2Sign" type="Label" parent="Environment" unique_id=1657302360]
 offset_left = 1426.0
 offset_top = 824.0
-theme_override_colors/font_color = Color(1.0000, 1.0000, 1.0000, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 12
 text = "Illustrative upper walkway | Italian section"
-mouse_filter = 2
 
-[node name="To_optics_valley_skybridge_3" type="Marker2D" parent="Exits"]
-position = Vector2(688, 176)
-metadata/destination = "optics_valley_skybridge"
-
-[node name="To_optics_valley_skybridge_3Sign" type="Label" parent="Environment"]
+[node name="To_optics_valley_skybridge_3Sign" type="Label" parent="Environment" unique_id=111594999]
 offset_left = 658.0
 offset_top = 184.0
-theme_override_colors/font_color = Color(1.0000, 1.0000, 1.0000, 1)
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 12
 text = "Illustrative upper walkway | Spanish section"
-mouse_filter = 2
 
-[node name="street_guide" type="Node2D" parent="NPCs"]
+[node name="WuhanPaving" type="TileMapLayer" parent="Environment" unique_id=612875523]
+tile_map_data = PackedByteArray("AAACAAMAAAAFAAAAAAADAAMAAAAEAAAAAAAEAAMAAAAFAAAAAAAFAAMAAAAEAAAAAAAGAAMAAAAFAAAAAAAHAAMAAAAEAAAAAAAIAAMAAAAFAAAAAAAJAAMAAAAEAAAAAAAKAAMAAAAFAAAAAAALAAMAAAAEAAAAAAAMAAMAAAAFAAAAAAANAAMAAAAEAAAAAAAOAAMAAAAFAAAAAAAPAAMAAAAEAAAAAAASAAMAAAAHAAAAAAATAAMAAAAGAAAAAAAUAAMAAAAHAAAAAAAVAAMAAAAGAAAAAAAWAAMAAAAHAAAAAAAXAAMAAAAGAAAAAAAYAAMAAAAHAAAAAAAZAAMAAAAGAAAAAAAaAAMAAAAHAAAAAAAbAAMAAAAGAAAAAAAcAAMAAAAHAAAAAAAdAAMAAAAGAAAAAAAeAAMAAAAHAAAAAAAfAAMAAAAGAAAAAAAiAAMAAAAJAAAAAAAjAAMAAAAIAAAAAAAkAAMAAAAJAAAAAAAlAAMAAAAIAAAAAAAmAAMAAAAJAAAAAAAnAAMAAAAIAAAAAAAoAAMAAAAJAAAAAAApAAMAAAAIAAAAAAAqAAMAAAAJAAAAAAArAAMAAAAIAAAAAAAsAAMAAAAJAAAAAAAtAAMAAAAIAAAAAAAuAAMAAAAJAAAAAAAvAAMAAAAIAAAAAAAyAAMAAAALAAAAAAAzAAMAAAAKAAAAAAA0AAMAAAALAAAAAAA1AAMAAAAKAAAAAAA2AAMAAAALAAAAAAA3AAMAAAAKAAAAAAA4AAMAAAALAAAAAAA5AAMAAAAKAAAAAAA6AAMAAAALAAAAAAA7AAMAAAAKAAAAAAA8AAMAAAALAAAAAAA9AAMAAAAKAAAAAAA+AAMAAAALAAAAAAA/AAMAAAAKAAAAAABCAAMAAAANAAAAAABDAAMAAAAMAAAAAABEAAMAAAANAAAAAABFAAMAAAAMAAAAAABGAAMAAAANAAAAAABHAAMAAAAMAAAAAABIAAMAAAANAAAAAABJAAMAAAAMAAAAAABKAAMAAAANAAAAAABLAAMAAAAMAAAAAABMAAMAAAANAAAAAABNAAMAAAAMAAAAAABOAAMAAAANAAAAAABPAAMAAAAMAAAAAAACAAQAAAAEAAAAAAADAAQAAAAFAAAAAAAEAAQAAAAEAAAAAAAFAAQAAAAFAAAAAAAGAAQAAAAEAAAAAAAHAAQAAAAFAAAAAAAIAAQAAAAEAAAAAAAJAAQAAAAFAAAAAAAKAAQAAAAEAAAAAAALAAQAAAAFAAAAAAAMAAQAAAAEAAAAAAANAAQAAAAFAAAAAAAOAAQAAAAEAAAAAAAPAAQAAAAFAAAAAAASAAQAAAAGAAAAAAATAAQAAAAHAAAAAAAUAAQAAAAGAAAAAAAVAAQAAAAHAAAAAAAWAAQAAAAGAAAAAAAXAAQAAAAHAAAAAAAYAAQAAAAGAAAAAAAZAAQAAAAHAAAAAAAaAAQAAAAGAAAAAAAbAAQAAAAHAAAAAAAcAAQAAAAGAAAAAAAdAAQAAAAHAAAAAAAeAAQAAAAGAAAAAAAfAAQAAAAHAAAAAAAiAAQAAAAIAAAAAAAjAAQAAAAJAAAAAAAkAAQAAAAIAAAAAAAlAAQAAAAJAAAAAAAmAAQAAAAIAAAAAAAnAAQAAAAJAAAAAAAoAAQAAAAIAAAAAAApAAQAAAAJAAAAAAAqAAQAAAAIAAAAAAArAAQAAAAJAAAAAAAsAAQAAAAIAAAAAAAtAAQAAAAJAAAAAAAuAAQAAAAIAAAAAAAvAAQAAAAJAAAAAAAyAAQAAAAKAAAAAAAzAAQAAAALAAAAAAA0AAQAAAAKAAAAAAA1AAQAAAALAAAAAAA2AAQAAAAKAAAAAAA3AAQAAAALAAAAAAA4AAQAAAAKAAAAAAA5AAQAAAALAAAAAAA6AAQAAAAKAAAAAAA7AAQAAAALAAAAAAA8AAQAAAAKAAAAAAA9AAQAAAALAAAAAAA+AAQAAAAKAAAAAAA/AAQAAAALAAAAAABCAAQAAAAMAAAAAABDAAQAAAANAAAAAABEAAQAAAAMAAAAAABFAAQAAAANAAAAAABGAAQAAAAMAAAAAABHAAQAAAANAAAAAABIAAQAAAAMAAAAAABJAAQAAAANAAAAAABKAAQAAAAMAAAAAABLAAQAAAANAAAAAABMAAQAAAAMAAAAAABNAAQAAAANAAAAAABOAAQAAAAMAAAAAABPAAQAAAANAAAAAAACAAUAAAAFAAAAAAADAAUAAAAEAAAAAAAEAAUAAAAFAAAAAAAFAAUAAAAEAAAAAAAGAAUAAAAFAAAAAAAHAAUAAAAEAAAAAAAIAAUAAAAFAAAAAAAJAAUAAAAEAAAAAAAKAAUAAAAFAAAAAAALAAUAAAAEAAAAAAAMAAUAAAAFAAAAAAANAAUAAAAEAAAAAAAOAAUAAAAFAAAAAAAPAAUAAAAEAAAAAAASAAUAAAAHAAAAAAATAAUAAAAGAAAAAAAUAAUAAAAHAAAAAAAVAAUAAAAGAAAAAAAWAAUAAAAHAAAAAAAXAAUAAAAGAAAAAAAYAAUAAAAHAAAAAAAZAAUAAAAGAAAAAAAaAAUAAAAHAAAAAAAbAAUAAAAGAAAAAAAcAAUAAAAHAAAAAAAdAAUAAAAGAAAAAAAeAAUAAAAHAAAAAAAfAAUAAAAGAAAAAAAiAAUAAAAJAAAAAAAjAAUAAAAIAAAAAAAkAAUAAAAJAAAAAAAlAAUAAAAIAAAAAAAmAAUAAAAJAAAAAAAnAAUAAAAIAAAAAAAoAAUAAAAJAAAAAAApAAUAAAAIAAAAAAAqAAUAAAAJAAAAAAArAAUAAAAIAAAAAAAsAAUAAAAJAAAAAAAtAAUAAAAIAAAAAAAuAAUAAAAJAAAAAAAvAAUAAAAIAAAAAAAyAAUAAAALAAAAAAAzAAUAAAAKAAAAAAA0AAUAAAALAAAAAAA1AAUAAAAKAAAAAAA2AAUAAAALAAAAAAA3AAUAAAAKAAAAAAA4AAUAAAALAAAAAAA5AAUAAAAKAAAAAAA6AAUAAAALAAAAAAA7AAUAAAAKAAAAAAA8AAUAAAALAAAAAAA9AAUAAAAKAAAAAAA+AAUAAAALAAAAAAA/AAUAAAAKAAAAAABCAAUAAAANAAAAAABDAAUAAAAMAAAAAABEAAUAAAANAAAAAABFAAUAAAAMAAAAAABGAAUAAAANAAAAAABHAAUAAAAMAAAAAABIAAUAAAANAAAAAABJAAUAAAAMAAAAAABKAAUAAAANAAAAAABLAAUAAAAMAAAAAABMAAUAAAANAAAAAABNAAUAAAAMAAAAAABOAAUAAAANAAAAAABPAAUAAAAMAAAAAAACAAYAAAAEAAAAAAADAAYAAAAFAAAAAAAEAAYAAAAEAAAAAAAFAAYAAAAFAAAAAAAGAAYAAAAEAAAAAAAHAAYAAAAFAAAAAAAIAAYAAAAEAAAAAAAJAAYAAAAFAAAAAAAKAAYAAAAEAAAAAAALAAYAAAAFAAAAAAAMAAYAAAAEAAAAAAANAAYAAAAFAAAAAAAOAAYAAAAEAAAAAAAPAAYAAAAFAAAAAAASAAYAAAAGAAAAAAATAAYAAAAHAAAAAAAUAAYAAAAGAAAAAAAVAAYAAAAHAAAAAAAWAAYAAAAGAAAAAAAXAAYAAAAHAAAAAAAYAAYAAAAGAAAAAAAZAAYAAAAHAAAAAAAaAAYAAAAGAAAAAAAbAAYAAAAHAAAAAAAcAAYAAAAGAAAAAAAdAAYAAAAHAAAAAAAeAAYAAAAGAAAAAAAfAAYAAAAHAAAAAAAiAAYAAAAIAAAAAAAjAAYAAAAJAAAAAAAkAAYAAAAIAAAAAAAlAAYAAAAJAAAAAAAmAAYAAAAIAAAAAAAnAAYAAAAJAAAAAAAoAAYAAAAIAAAAAAApAAYAAAAJAAAAAAAqAAYAAAAIAAAAAAArAAYAAAAJAAAAAAAsAAYAAAAIAAAAAAAtAAYAAAAJAAAAAAAuAAYAAAAIAAAAAAAvAAYAAAAJAAAAAAAyAAYAAAAKAAAAAAAzAAYAAAALAAAAAAA0AAYAAAAKAAAAAAA1AAYAAAALAAAAAAA2AAYAAAAKAAAAAAA3AAYAAAALAAAAAAA4AAYAAAAKAAAAAAA5AAYAAAALAAAAAAA6AAYAAAAKAAAAAAA7AAYAAAALAAAAAAA8AAYAAAAKAAAAAAA9AAYAAAALAAAAAAA+AAYAAAAKAAAAAAA/AAYAAAALAAAAAABCAAYAAAAMAAAAAABDAAYAAAANAAAAAABEAAYAAAAMAAAAAABFAAYAAAANAAAAAABGAAYAAAAMAAAAAABHAAYAAAANAAAAAABIAAYAAAAMAAAAAABJAAYAAAANAAAAAABKAAYAAAAMAAAAAABLAAYAAAANAAAAAABMAAYAAAAMAAAAAABNAAYAAAANAAAAAABOAAYAAAAMAAAAAABPAAYAAAANAAAAAAACAAcAAAAFAAAAAAADAAcAAAAEAAAAAAAEAAcAAAAFAAAAAAAFAAcAAAAEAAAAAAAGAAcAAAAFAAAAAAAHAAcAAAAEAAAAAAAIAAcAAAAFAAAAAAAJAAcAAAAEAAAAAAAKAAcAAAAFAAAAAAALAAcAAAAEAAAAAAAMAAcAAAAFAAAAAAANAAcAAAAEAAAAAAAOAAcAAAAFAAAAAAAPAAcAAAAEAAAAAAASAAcAAAAHAAAAAAATAAcAAAAGAAAAAAAUAAcAAAAHAAAAAAAVAAcAAAAGAAAAAAAWAAcAAAAHAAAAAAAXAAcAAAAGAAAAAAAYAAcAAAAHAAAAAAAZAAcAAAAGAAAAAAAaAAcAAAAHAAAAAAAbAAcAAAAGAAAAAAAcAAcAAAAHAAAAAAAdAAcAAAAGAAAAAAAeAAcAAAAHAAAAAAAfAAcAAAAGAAAAAAAiAAcAAAAJAAAAAAAjAAcAAAAIAAAAAAAkAAcAAAAJAAAAAAAlAAcAAAAIAAAAAAAmAAcAAAAJAAAAAAAnAAcAAAAIAAAAAAAoAAcAAAAJAAAAAAApAAcAAAAIAAAAAAAqAAcAAAAJAAAAAAArAAcAAAAIAAAAAAAsAAcAAAAJAAAAAAAtAAcAAAAIAAAAAAAuAAcAAAAJAAAAAAAvAAcAAAAIAAAAAAAyAAcAAAALAAAAAAAzAAcAAAAKAAAAAAA0AAcAAAALAAAAAAA1AAcAAAAKAAAAAAA2AAcAAAALAAAAAAA3AAcAAAAKAAAAAAA4AAcAAAALAAAAAAA5AAcAAAAKAAAAAAA6AAcAAAALAAAAAAA7AAcAAAAKAAAAAAA8AAcAAAALAAAAAAA9AAcAAAAKAAAAAAA+AAcAAAALAAAAAAA/AAcAAAAKAAAAAABCAAcAAAANAAAAAABDAAcAAAAMAAAAAABEAAcAAAANAAAAAABFAAcAAAAMAAAAAABGAAcAAAANAAAAAABHAAcAAAAMAAAAAABIAAcAAAANAAAAAABJAAcAAAAMAAAAAABKAAcAAAANAAAAAABLAAcAAAAMAAAAAABMAAcAAAANAAAAAABNAAcAAAAMAAAAAABOAAcAAAANAAAAAABPAAcAAAAMAAAAAAAFAAgAAAAFAAAAAAAGAAgAAAAEAAAAAAAHAAgAAAAFAAAAAAANAAgAAAAFAAAAAAAOAAgAAAAEAAAAAAAPAAgAAAAFAAAAAAAVAAgAAAAHAAAAAAAWAAgAAAAGAAAAAAAXAAgAAAAHAAAAAAAdAAgAAAAHAAAAAAAeAAgAAAAGAAAAAAAfAAgAAAAHAAAAAAAlAAgAAAAJAAAAAAAmAAgAAAAIAAAAAAAnAAgAAAAJAAAAAAAtAAgAAAAJAAAAAAAuAAgAAAAIAAAAAAAvAAgAAAAJAAAAAAA1AAgAAAALAAAAAAA2AAgAAAAKAAAAAAA3AAgAAAALAAAAAAA9AAgAAAALAAAAAAA+AAgAAAAKAAAAAAA/AAgAAAALAAAAAABFAAgAAAANAAAAAABGAAgAAAAMAAAAAABHAAgAAAANAAAAAABNAAgAAAANAAAAAABOAAgAAAAMAAAAAABPAAgAAAANAAAAAAAFAAkAAAAEAAAAAAAGAAkAAAAFAAAAAAAHAAkAAAAEAAAAAAANAAkAAAAEAAAAAAAOAAkAAAAFAAAAAAAPAAkAAAAEAAAAAAAVAAkAAAAGAAAAAAAWAAkAAAAHAAAAAAAXAAkAAAAGAAAAAAAdAAkAAAAGAAAAAAAeAAkAAAAHAAAAAAAfAAkAAAAGAAAAAAAlAAkAAAAIAAAAAAAmAAkAAAAJAAAAAAAnAAkAAAAIAAAAAAAtAAkAAAAIAAAAAAAuAAkAAAAJAAAAAAAvAAkAAAAIAAAAAAA1AAkAAAAKAAAAAAA2AAkAAAALAAAAAAA3AAkAAAAKAAAAAAA9AAkAAAAKAAAAAAA+AAkAAAALAAAAAAA/AAkAAAAKAAAAAABFAAkAAAAMAAAAAABGAAkAAAANAAAAAABHAAkAAAAMAAAAAABNAAkAAAAMAAAAAABOAAkAAAANAAAAAABPAAkAAAAMAAAAAAAFAAoAAAAFAAAAAAAGAAoAAAAEAAAAAAAHAAoAAAAFAAAAAAAIAAoAAAAEAAAAAAAJAAoAAAAFAAAAAAAKAAoAAAAEAAAAAAALAAoAAAAFAAAAAAAMAAoAAAAEAAAAAAANAAoAAAAFAAAAAAAOAAoAAAAEAAAAAAAPAAoAAAAFAAAAAAAVAAoAAAAHAAAAAAAWAAoAAAAGAAAAAAAXAAoAAAAHAAAAAAAYAAoAAAAGAAAAAAAZAAoAAAAHAAAAAAAaAAoAAAAGAAAAAAAbAAoAAAAHAAAAAAAcAAoAAAAGAAAAAAAdAAoAAAAHAAAAAAAeAAoAAAAGAAAAAAAfAAoAAAAHAAAAAAAlAAoAAAAJAAAAAAAmAAoAAAAIAAAAAAAnAAoAAAAJAAAAAAAoAAoAAAAIAAAAAAApAAoAAAAJAAAAAAAqAAoAAAAIAAAAAAArAAoAAAAJAAAAAAAsAAoAAAAIAAAAAAAtAAoAAAAJAAAAAAAuAAoAAAAIAAAAAAAvAAoAAAAJAAAAAAA1AAoAAAALAAAAAAA2AAoAAAAKAAAAAAA3AAoAAAALAAAAAAA4AAoAAAAKAAAAAAA5AAoAAAALAAAAAAA6AAoAAAAKAAAAAAA7AAoAAAALAAAAAAA8AAoAAAAKAAAAAAA9AAoAAAALAAAAAAA+AAoAAAAKAAAAAAA/AAoAAAALAAAAAABFAAoAAAANAAAAAABGAAoAAAAMAAAAAABHAAoAAAANAAAAAABIAAoAAAAMAAAAAABJAAoAAAANAAAAAABKAAoAAAAMAAAAAABLAAoAAAANAAAAAABMAAoAAAAMAAAAAABNAAoAAAANAAAAAABOAAoAAAAMAAAAAABPAAoAAAANAAAAAAAFAAsAAAAEAAAAAAAGAAsAAAAFAAAAAAAHAAsAAAAEAAAAAAAIAAsAAAAFAAAAAAAJAAsAAAAEAAAAAAAKAAsAAAAFAAAAAAALAAsAAAAEAAAAAAAMAAsAAAAFAAAAAAANAAsAAAAEAAAAAAAOAAsAAAAFAAAAAAAPAAsAAAAEAAAAAAAVAAsAAAAGAAAAAAAWAAsAAAAHAAAAAAAXAAsAAAAGAAAAAAAYAAsAAAAHAAAAAAAZAAsAAAAGAAAAAAAaAAsAAAAHAAAAAAAbAAsAAAAGAAAAAAAcAAsAAAAHAAAAAAAdAAsAAAAGAAAAAAAeAAsAAAAHAAAAAAAfAAsAAAAGAAAAAAAlAAsAAAAIAAAAAAAmAAsAAAAJAAAAAAAnAAsAAAAIAAAAAAAoAAsAAAAJAAAAAAApAAsAAAAIAAAAAAAqAAsAAAAJAAAAAAArAAsAAAAIAAAAAAAsAAsAAAAJAAAAAAAtAAsAAAAIAAAAAAAuAAsAAAAJAAAAAAAvAAsAAAAIAAAAAAA1AAsAAAAKAAAAAAA2AAsAAAALAAAAAAA3AAsAAAAKAAAAAAA4AAsAAAALAAAAAAA5AAsAAAAKAAAAAAA6AAsAAAALAAAAAAA7AAsAAAAKAAAAAAA8AAsAAAALAAAAAAA9AAsAAAAKAAAAAAA+AAsAAAALAAAAAAA/AAsAAAAKAAAAAABFAAsAAAAMAAAAAABGAAsAAAANAAAAAABHAAsAAAAMAAAAAABIAAsAAAANAAAAAABJAAsAAAAMAAAAAABKAAsAAAANAAAAAABLAAsAAAAMAAAAAABMAAsAAAANAAAAAABNAAsAAAAMAAAAAABOAAsAAAANAAAAAABPAAsAAAAMAAAAAAACAAwAAAAEAAAAAAADAAwAAAAFAAAAAAAEAAwAAAAEAAAAAAAFAAwAAAAFAAAAAAAGAAwAAAAEAAAAAAAHAAwAAAAFAAAAAAAIAAwAAAAEAAAAAAAJAAwAAAAFAAAAAAAKAAwAAAAEAAAAAAALAAwAAAAFAAAAAAAMAAwAAAAEAAAAAAANAAwAAAAFAAAAAAAOAAwAAAAEAAAAAAAPAAwAAAAFAAAAAAAQAAwAAAAEAAAAAAARAAwAAAAFAAAAAAASAAwAAAAGAAAAAAATAAwAAAAHAAAAAAAUAAwAAAAGAAAAAAAVAAwAAAAHAAAAAAAWAAwAAAAGAAAAAAAXAAwAAAAHAAAAAAAYAAwAAAAGAAAAAAAZAAwAAAAHAAAAAAAaAAwAAAAGAAAAAAAbAAwAAAAHAAAAAAAcAAwAAAAGAAAAAAAdAAwAAAAHAAAAAAAeAAwAAAAGAAAAAAAfAAwAAAAHAAAAAAAgAAwAAAAGAAAAAAAhAAwAAAAHAAAAAAAiAAwAAAAIAAAAAAAjAAwAAAAJAAAAAAAkAAwAAAAIAAAAAAAlAAwAAAAJAAAAAAAmAAwAAAAIAAAAAAAnAAwAAAAJAAAAAAAoAAwAAAAIAAAAAAApAAwAAAAJAAAAAAAqAAwAAAAIAAAAAAArAAwAAAAJAAAAAAAsAAwAAAAIAAAAAAAtAAwAAAAJAAAAAAAuAAwAAAAIAAAAAAAvAAwAAAAJAAAAAAAwAAwAAAAIAAAAAAAxAAwAAAAJAAAAAAAyAAwAAAAKAAAAAAAzAAwAAAALAAAAAAA0AAwAAAAKAAAAAAA1AAwAAAALAAAAAAA2AAwAAAAKAAAAAAA3AAwAAAALAAAAAAA4AAwAAAAKAAAAAAA5AAwAAAALAAAAAAA6AAwAAAAKAAAAAAA7AAwAAAALAAAAAAA8AAwAAAAKAAAAAAA9AAwAAAALAAAAAAA+AAwAAAAKAAAAAAA/AAwAAAALAAAAAABAAAwAAAAKAAAAAABBAAwAAAALAAAAAABCAAwAAAAMAAAAAABDAAwAAAANAAAAAABEAAwAAAAMAAAAAABFAAwAAAANAAAAAABGAAwAAAAMAAAAAABHAAwAAAANAAAAAABIAAwAAAAMAAAAAABJAAwAAAANAAAAAABKAAwAAAAMAAAAAABLAAwAAAANAAAAAABMAAwAAAAMAAAAAABNAAwAAAANAAAAAABOAAwAAAAMAAAAAABPAAwAAAANAAAAAAACAA0AAAAFAAAAAAADAA0AAAAEAAAAAAAEAA0AAAAFAAAAAAAFAA0AAAAEAAAAAAAGAA0AAAAFAAAAAAAHAA0AAAAEAAAAAAAIAA0AAAAFAAAAAAAJAA0AAAAEAAAAAAAKAA0AAAAFAAAAAAALAA0AAAAEAAAAAAAMAA0AAAAFAAAAAAANAA0AAAAEAAAAAAAOAA0AAAAFAAAAAAAPAA0AAAAEAAAAAAAQAA0AAAAFAAAAAAARAA0AAAAEAAAAAAASAA0AAAAHAAAAAAATAA0AAAAGAAAAAAAUAA0AAAAHAAAAAAAVAA0AAAAGAAAAAAAWAA0AAAAHAAAAAAAXAA0AAAAGAAAAAAAYAA0AAAAHAAAAAAAZAA0AAAAGAAAAAAAaAA0AAAAHAAAAAAAbAA0AAAAGAAAAAAAcAA0AAAAHAAAAAAAdAA0AAAAGAAAAAAAeAA0AAAAHAAAAAAAfAA0AAAAGAAAAAAAgAA0AAAAHAAAAAAAhAA0AAAAGAAAAAAAiAA0AAAAJAAAAAAAjAA0AAAAIAAAAAAAkAA0AAAAJAAAAAAAlAA0AAAAIAAAAAAAmAA0AAAAJAAAAAAAnAA0AAAAIAAAAAAAoAA0AAAAJAAAAAAApAA0AAAAIAAAAAAAqAA0AAAAJAAAAAAArAA0AAAAIAAAAAAAsAA0AAAAJAAAAAAAtAA0AAAAIAAAAAAAuAA0AAAAJAAAAAAAvAA0AAAAIAAAAAAAwAA0AAAAJAAAAAAAxAA0AAAAIAAAAAAAyAA0AAAALAAAAAAAzAA0AAAAKAAAAAAA0AA0AAAALAAAAAAA1AA0AAAAKAAAAAAA2AA0AAAALAAAAAAA3AA0AAAAKAAAAAAA4AA0AAAALAAAAAAA5AA0AAAAKAAAAAAA6AA0AAAALAAAAAAA7AA0AAAAKAAAAAAA8AA0AAAALAAAAAAA9AA0AAAAKAAAAAAA+AA0AAAALAAAAAAA/AA0AAAAKAAAAAABAAA0AAAALAAAAAABBAA0AAAAKAAAAAABCAA0AAAANAAAAAABDAA0AAAAMAAAAAABEAA0AAAANAAAAAABFAA0AAAAMAAAAAABGAA0AAAANAAAAAABHAA0AAAAMAAAAAABIAA0AAAANAAAAAABJAA0AAAAMAAAAAABKAA0AAAANAAAAAABLAA0AAAAMAAAAAABMAA0AAAANAAAAAABNAA0AAAAMAAAAAABOAA0AAAANAAAAAABPAA0AAAAMAAAAAAACAA4AAAAEAAAAAAADAA4AAAAFAAAAAAAEAA4AAAAEAAAAAAAFAA4AAAAFAAAAAAAGAA4AAAAEAAAAAAAHAA4AAAAFAAAAAAAIAA4AAAAEAAAAAAAJAA4AAAAFAAAAAAAKAA4AAAAEAAAAAAANAA4AAAAFAAAAAAAOAA4AAAAEAAAAAAAPAA4AAAAFAAAAAAAQAA4AAAAEAAAAAAARAA4AAAAFAAAAAAASAA4AAAAGAAAAAAATAA4AAAAHAAAAAAAUAA4AAAAGAAAAAAAVAA4AAAAHAAAAAAAWAA4AAAAGAAAAAAAXAA4AAAAHAAAAAAAYAA4AAAAGAAAAAAAZAA4AAAAHAAAAAAAaAA4AAAAGAAAAAAAdAA4AAAAHAAAAAAAeAA4AAAAGAAAAAAAfAA4AAAAHAAAAAAAgAA4AAAAGAAAAAAAhAA4AAAAHAAAAAAAiAA4AAAAIAAAAAAAjAA4AAAAJAAAAAAAkAA4AAAAIAAAAAAAlAA4AAAAJAAAAAAAmAA4AAAAIAAAAAAAnAA4AAAAJAAAAAAAoAA4AAAAIAAAAAAApAA4AAAAJAAAAAAAqAA4AAAAIAAAAAAAtAA4AAAAJAAAAAAAuAA4AAAAIAAAAAAAvAA4AAAAJAAAAAAAwAA4AAAAIAAAAAAAxAA4AAAAJAAAAAAAyAA4AAAAKAAAAAAAzAA4AAAALAAAAAAA0AA4AAAAKAAAAAAA1AA4AAAALAAAAAAA2AA4AAAAKAAAAAAA3AA4AAAALAAAAAAA4AA4AAAAKAAAAAAA5AA4AAAALAAAAAAA6AA4AAAAKAAAAAAA9AA4AAAALAAAAAAA+AA4AAAAKAAAAAAA/AA4AAAALAAAAAABAAA4AAAAKAAAAAABBAA4AAAALAAAAAABCAA4AAAAMAAAAAABDAA4AAAANAAAAAABEAA4AAAAMAAAAAABFAA4AAAANAAAAAABGAA4AAAAMAAAAAABHAA4AAAANAAAAAABIAA4AAAAMAAAAAABJAA4AAAANAAAAAABKAA4AAAAMAAAAAABNAA4AAAANAAAAAABOAA4AAAAMAAAAAABPAA4AAAANAAAAAAACAA8AAAAFAAAAAAADAA8AAAAEAAAAAAAEAA8AAAAFAAAAAAAFAA8AAAAEAAAAAAAGAA8AAAAFAAAAAAAHAA8AAAAEAAAAAAAIAA8AAAAFAAAAAAAJAA8AAAAEAAAAAAAKAA8AAAAFAAAAAAANAA8AAAAEAAAAAAAOAA8AAAAFAAAAAAAPAA8AAAAEAAAAAAAQAA8AAAAFAAAAAAARAA8AAAAEAAAAAAASAA8AAAAHAAAAAAATAA8AAAAGAAAAAAAUAA8AAAAHAAAAAAAVAA8AAAAGAAAAAAAWAA8AAAAHAAAAAAAXAA8AAAAGAAAAAAAYAA8AAAAHAAAAAAAZAA8AAAAGAAAAAAAaAA8AAAAHAAAAAAAdAA8AAAAGAAAAAAAeAA8AAAAHAAAAAAAfAA8AAAAGAAAAAAAgAA8AAAAHAAAAAAAhAA8AAAAGAAAAAAAiAA8AAAAJAAAAAAAjAA8AAAAIAAAAAAAkAA8AAAAJAAAAAAAlAA8AAAAIAAAAAAAmAA8AAAAJAAAAAAAnAA8AAAAIAAAAAAAoAA8AAAAJAAAAAAApAA8AAAAIAAAAAAAqAA8AAAAJAAAAAAAtAA8AAAAIAAAAAAAuAA8AAAAJAAAAAAAvAA8AAAAIAAAAAAAwAA8AAAAJAAAAAAAxAA8AAAAIAAAAAAAyAA8AAAALAAAAAAAzAA8AAAAKAAAAAAA0AA8AAAALAAAAAAA1AA8AAAAKAAAAAAA2AA8AAAALAAAAAAA3AA8AAAAKAAAAAAA4AA8AAAALAAAAAAA5AA8AAAAKAAAAAAA6AA8AAAALAAAAAAA9AA8AAAAKAAAAAAA+AA8AAAALAAAAAAA/AA8AAAAKAAAAAABAAA8AAAALAAAAAABBAA8AAAAKAAAAAABCAA8AAAANAAAAAABDAA8AAAAMAAAAAABEAA8AAAANAAAAAABFAA8AAAAMAAAAAABGAA8AAAANAAAAAABHAA8AAAAMAAAAAABIAA8AAAANAAAAAABJAA8AAAAMAAAAAABKAA8AAAANAAAAAABNAA8AAAAMAAAAAABOAA8AAAANAAAAAABPAA8AAAAMAAAAAAACABAAAAAEAAAAAAADABAAAAAFAAAAAAAEABAAAAAEAAAAAAAFABAAAAAFAAAAAAAGABAAAAAEAAAAAAAHABAAAAAFAAAAAAAIABAAAAAEAAAAAAAJABAAAAAFAAAAAAAKABAAAAAEAAAAAAALABAAAAAFAAAAAAAMABAAAAAEAAAAAAANABAAAAAFAAAAAAAOABAAAAAEAAAAAAAPABAAAAAFAAAAAAAQABAAAAAEAAAAAAARABAAAAAFAAAAAAASABAAAAAGAAAAAAATABAAAAAHAAAAAAAUABAAAAAGAAAAAAAVABAAAAAHAAAAAAAWABAAAAAGAAAAAAAXABAAAAAHAAAAAAAYABAAAAAGAAAAAAAZABAAAAAHAAAAAAAaABAAAAAGAAAAAAAbABAAAAAHAAAAAAAcABAAAAAGAAAAAAAdABAAAAAHAAAAAAAeABAAAAAGAAAAAAAfABAAAAAHAAAAAAAgABAAAAAGAAAAAAAhABAAAAAHAAAAAAAiABAAAAAIAAAAAAAjABAAAAAJAAAAAAAkABAAAAAIAAAAAAAlABAAAAAJAAAAAAAmABAAAAAIAAAAAAAnABAAAAAJAAAAAAAoABAAAAAIAAAAAAApABAAAAAJAAAAAAAqABAAAAAIAAAAAAArABAAAAAJAAAAAAAsABAAAAAIAAAAAAAtABAAAAAJAAAAAAAuABAAAAAIAAAAAAAvABAAAAAJAAAAAAAwABAAAAAIAAAAAAAxABAAAAAJAAAAAAAyABAAAAAKAAAAAAAzABAAAAALAAAAAAA0ABAAAAAKAAAAAAA1ABAAAAALAAAAAAA2ABAAAAAKAAAAAAA3ABAAAAALAAAAAAA4ABAAAAAKAAAAAAA5ABAAAAALAAAAAAA6ABAAAAAKAAAAAAA7ABAAAAALAAAAAAA8ABAAAAAKAAAAAAA9ABAAAAALAAAAAAA+ABAAAAAKAAAAAAA/ABAAAAALAAAAAABAABAAAAAKAAAAAABBABAAAAALAAAAAABCABAAAAAMAAAAAABDABAAAAANAAAAAABEABAAAAAMAAAAAABFABAAAAANAAAAAABGABAAAAAMAAAAAABHABAAAAANAAAAAABIABAAAAAMAAAAAABJABAAAAANAAAAAABKABAAAAAMAAAAAABLABAAAAANAAAAAABMABAAAAAMAAAAAABNABAAAAANAAAAAABOABAAAAAMAAAAAABPABAAAAANAAAAAAACABEAAAAFAAAAAAADABEAAAAEAAAAAAAEABEAAAAFAAAAAAAFABEAAAAEAAAAAAAGABEAAAAFAAAAAAAHABEAAAAEAAAAAAAIABEAAAAFAAAAAAAJABEAAAAEAAAAAAAKABEAAAAFAAAAAAALABEAAAAEAAAAAAAMABEAAAAFAAAAAAANABEAAAAEAAAAAAAOABEAAAAFAAAAAAAPABEAAAAEAAAAAAAQABEAAAAFAAAAAAARABEAAAAEAAAAAAASABEAAAAHAAAAAAATABEAAAAGAAAAAAAUABEAAAAHAAAAAAAVABEAAAAGAAAAAAAWABEAAAAHAAAAAAAXABEAAAAGAAAAAAAYABEAAAAHAAAAAAAZABEAAAAGAAAAAAAaABEAAAAHAAAAAAAbABEAAAAGAAAAAAAcABEAAAAHAAAAAAAdABEAAAAGAAAAAAAeABEAAAAHAAAAAAAfABEAAAAGAAAAAAAgABEAAAAHAAAAAAAhABEAAAAGAAAAAAAiABEAAAAJAAAAAAAjABEAAAAIAAAAAAAkABEAAAAJAAAAAAAlABEAAAAIAAAAAAAmABEAAAAJAAAAAAAnABEAAAAIAAAAAAAoABEAAAAJAAAAAAApABEAAAAIAAAAAAAqABEAAAAJAAAAAAArABEAAAAIAAAAAAAsABEAAAAJAAAAAAAtABEAAAAIAAAAAAAuABEAAAAJAAAAAAAvABEAAAAIAAAAAAAwABEAAAAJAAAAAAAxABEAAAAIAAAAAAAyABEAAAALAAAAAAAzABEAAAAKAAAAAAA0ABEAAAALAAAAAAA1ABEAAAAKAAAAAAA2ABEAAAALAAAAAAA3ABEAAAAKAAAAAAA4ABEAAAALAAAAAAA5ABEAAAAKAAAAAAA6ABEAAAALAAAAAAA7ABEAAAAKAAAAAAA8ABEAAAALAAAAAAA9ABEAAAAKAAAAAAA+ABEAAAALAAAAAAA/ABEAAAAKAAAAAABAABEAAAALAAAAAABBABEAAAAKAAAAAABCABEAAAANAAAAAABDABEAAAAMAAAAAABEABEAAAANAAAAAABFABEAAAAMAAAAAABGABEAAAANAAAAAABHABEAAAAMAAAAAABIABEAAAANAAAAAABJABEAAAAMAAAAAABKABEAAAANAAAAAABLABEAAAAMAAAAAABMABEAAAANAAAAAABNABEAAAAMAAAAAABOABEAAAANAAAAAABPABEAAAAMAAAAAAACABIAAAAEAAAAAAADABIAAAAFAAAAAAAEABIAAAAEAAAAAAAFABIAAAAFAAAAAAAGABIAAAAEAAAAAAAHABIAAAAFAAAAAAAIABIAAAAEAAAAAAAJABIAAAAFAAAAAAAKABIAAAAEAAAAAAALABIAAAAFAAAAAAAMABIAAAAEAAAAAAANABIAAAAFAAAAAAAOABIAAAAEAAAAAAAPABIAAAAFAAAAAAAQABIAAAAEAAAAAAARABIAAAAFAAAAAAASABIAAAAGAAAAAAATABIAAAAHAAAAAAAUABIAAAAGAAAAAAAVABIAAAAHAAAAAAAWABIAAAAGAAAAAAAXABIAAAAHAAAAAAAYABIAAAAGAAAAAAAZABIAAAAHAAAAAAAaABIAAAAGAAAAAAAbABIAAAAHAAAAAAAcABIAAAAGAAAAAAAdABIAAAAHAAAAAAAeABIAAAAGAAAAAAAfABIAAAAHAAAAAAAgABIAAAAGAAAAAAAhABIAAAAHAAAAAAAiABIAAAAIAAAAAAAjABIAAAAJAAAAAAAkABIAAAAIAAAAAAAlABIAAAAJAAAAAAAmABIAAAAIAAAAAAAnABIAAAAJAAAAAAAoABIAAAAIAAAAAAApABIAAAAJAAAAAAAqABIAAAAIAAAAAAArABIAAAAJAAAAAAAsABIAAAAIAAAAAAAtABIAAAAJAAAAAAAuABIAAAAIAAAAAAAvABIAAAAJAAAAAAAwABIAAAAIAAAAAAAxABIAAAAJAAAAAAAyABIAAAAKAAAAAAAzABIAAAALAAAAAAA0ABIAAAAKAAAAAAA1ABIAAAALAAAAAAA2ABIAAAAKAAAAAAA3ABIAAAALAAAAAAA4ABIAAAAKAAAAAAA5ABIAAAALAAAAAAA6ABIAAAAKAAAAAAA7ABIAAAALAAAAAAA8ABIAAAAKAAAAAAA9ABIAAAALAAAAAAA+ABIAAAAKAAAAAAA/ABIAAAALAAAAAABAABIAAAAKAAAAAABBABIAAAALAAAAAABCABIAAAAMAAAAAABDABIAAAANAAAAAABEABIAAAAMAAAAAABFABIAAAANAAAAAABGABIAAAAMAAAAAABHABIAAAANAAAAAABIABIAAAAMAAAAAABJABIAAAANAAAAAABKABIAAAAMAAAAAABLABIAAAANAAAAAABMABIAAAAMAAAAAABNABIAAAANAAAAAABOABIAAAAMAAAAAABPABIAAAANAAAAAAAFABMAAAAEAAAAAAAGABMAAAAFAAAAAAAHABMAAAAEAAAAAAAIABMAAAAFAAAAAAAJABMAAAAEAAAAAAAKABMAAAAFAAAAAAALABMAAAAEAAAAAAAMABMAAAAFAAAAAAANABMAAAAEAAAAAAAOABMAAAAFAAAAAAAPABMAAAAEAAAAAAAVABMAAAAGAAAAAAAWABMAAAAHAAAAAAAXABMAAAAGAAAAAAAYABMAAAAHAAAAAAAZABMAAAAGAAAAAAAaABMAAAAHAAAAAAAbABMAAAAGAAAAAAAcABMAAAAHAAAAAAAdABMAAAAGAAAAAAAeABMAAAAHAAAAAAAfABMAAAAGAAAAAAAlABMAAAAIAAAAAAAmABMAAAAJAAAAAAAnABMAAAAIAAAAAAAoABMAAAAJAAAAAAApABMAAAAIAAAAAAAqABMAAAAJAAAAAAArABMAAAAIAAAAAAAsABMAAAAJAAAAAAAtABMAAAAIAAAAAAAuABMAAAAJAAAAAAAvABMAAAAIAAAAAAA1ABMAAAAKAAAAAAA2ABMAAAALAAAAAAA3ABMAAAAKAAAAAAA4ABMAAAALAAAAAAA5ABMAAAAKAAAAAAA6ABMAAAALAAAAAAA7ABMAAAAKAAAAAAA8ABMAAAALAAAAAAA9ABMAAAAKAAAAAAA+ABMAAAALAAAAAAA/ABMAAAAKAAAAAABFABMAAAAMAAAAAABGABMAAAANAAAAAABHABMAAAAMAAAAAABIABMAAAANAAAAAABJABMAAAAMAAAAAABKABMAAAANAAAAAABLABMAAAAMAAAAAABMABMAAAANAAAAAABNABMAAAAMAAAAAABOABMAAAANAAAAAABPABMAAAAMAAAAAAAFABQAAAAFAAAAAAAGABQAAAAEAAAAAAAHABQAAAAFAAAAAAAIABQAAAAEAAAAAAAJABQAAAAFAAAAAAAKABQAAAAEAAAAAAALABQAAAAFAAAAAAAMABQAAAAEAAAAAAANABQAAAAFAAAAAAAOABQAAAAEAAAAAAAPABQAAAAFAAAAAAAVABQAAAAHAAAAAAAWABQAAAAGAAAAAAAXABQAAAAHAAAAAAAYABQAAAAGAAAAAAAZABQAAAAHAAAAAAAaABQAAAAGAAAAAAAbABQAAAAHAAAAAAAcABQAAAAGAAAAAAAdABQAAAAHAAAAAAAeABQAAAAGAAAAAAAfABQAAAAHAAAAAAAlABQAAAAJAAAAAAAmABQAAAAIAAAAAAAnABQAAAAJAAAAAAAoABQAAAAIAAAAAAApABQAAAAJAAAAAAAqABQAAAAIAAAAAAArABQAAAAJAAAAAAAsABQAAAAIAAAAAAAtABQAAAAJAAAAAAAuABQAAAAIAAAAAAAvABQAAAAJAAAAAAA1ABQAAAALAAAAAAA2ABQAAAAKAAAAAAA3ABQAAAALAAAAAAA4ABQAAAAKAAAAAAA5ABQAAAALAAAAAAA6ABQAAAAKAAAAAAA7ABQAAAALAAAAAAA8ABQAAAAKAAAAAAA9ABQAAAALAAAAAAA+ABQAAAAKAAAAAAA/ABQAAAALAAAAAABFABQAAAANAAAAAABGABQAAAAMAAAAAABHABQAAAANAAAAAABIABQAAAAMAAAAAABJABQAAAANAAAAAABKABQAAAAMAAAAAABLABQAAAANAAAAAABMABQAAAAMAAAAAABNABQAAAANAAAAAABOABQAAAAMAAAAAABPABQAAAANAAAAAAAFABUAAAAEAAAAAAAGABUAAAAFAAAAAAAHABUAAAAEAAAAAAAIABUAAAAFAAAAAAAJABUAAAAEAAAAAAAKABUAAAAFAAAAAAALABUAAAAEAAAAAAAMABUAAAAFAAAAAAANABUAAAAEAAAAAAAOABUAAAAFAAAAAAAPABUAAAAEAAAAAAAVABUAAAAGAAAAAAAWABUAAAAHAAAAAAAXABUAAAAGAAAAAAAYABUAAAAHAAAAAAAZABUAAAAGAAAAAAAaABUAAAAHAAAAAAAbABUAAAAGAAAAAAAcABUAAAAHAAAAAAAdABUAAAAGAAAAAAAeABUAAAAHAAAAAAAfABUAAAAGAAAAAAAlABUAAAAIAAAAAAAmABUAAAAJAAAAAAAnABUAAAAIAAAAAAAoABUAAAAJAAAAAAApABUAAAAIAAAAAAAqABUAAAAJAAAAAAArABUAAAAIAAAAAAAsABUAAAAJAAAAAAAtABUAAAAIAAAAAAAuABUAAAAJAAAAAAAvABUAAAAIAAAAAAA1ABUAAAAKAAAAAAA2ABUAAAALAAAAAAA3ABUAAAAKAAAAAAA4ABUAAAALAAAAAAA5ABUAAAAKAAAAAAA6ABUAAAALAAAAAAA7ABUAAAAKAAAAAAA8ABUAAAALAAAAAAA9ABUAAAAKAAAAAAA+ABUAAAALAAAAAAA/ABUAAAAKAAAAAABFABUAAAAMAAAAAABGABUAAAANAAAAAABHABUAAAAMAAAAAABIABUAAAANAAAAAABJABUAAAAMAAAAAABKABUAAAANAAAAAABLABUAAAAMAAAAAABMABUAAAANAAAAAABNABUAAAAMAAAAAABOABUAAAANAAAAAABPABUAAAAMAAAAAAAFABYAAAAFAAAAAAAGABYAAAAEAAAAAAAHABYAAAAFAAAAAAANABYAAAAFAAAAAAAOABYAAAAEAAAAAAAPABYAAAAFAAAAAAAVABYAAAAHAAAAAAAWABYAAAAGAAAAAAAXABYAAAAHAAAAAAAdABYAAAAHAAAAAAAeABYAAAAGAAAAAAAfABYAAAAHAAAAAAAlABYAAAAJAAAAAAAmABYAAAAIAAAAAAAnABYAAAAJAAAAAAAtABYAAAAJAAAAAAAuABYAAAAIAAAAAAAvABYAAAAJAAAAAAA1ABYAAAALAAAAAAA2ABYAAAAKAAAAAAA3ABYAAAALAAAAAAA9ABYAAAALAAAAAAA+ABYAAAAKAAAAAAA/ABYAAAALAAAAAABFABYAAAANAAAAAABGABYAAAAMAAAAAABHABYAAAANAAAAAABNABYAAAANAAAAAABOABYAAAAMAAAAAABPABYAAAANAAAAAAAFABcAAAAEAAAAAAAGABcAAAAFAAAAAAAHABcAAAAEAAAAAAANABcAAAAEAAAAAAAOABcAAAAFAAAAAAAPABcAAAAEAAAAAAAVABcAAAAGAAAAAAAWABcAAAAHAAAAAAAXABcAAAAGAAAAAAAdABcAAAAGAAAAAAAeABcAAAAHAAAAAAAfABcAAAAGAAAAAAAlABcAAAAIAAAAAAAmABcAAAAJAAAAAAAnABcAAAAIAAAAAAAtABcAAAAIAAAAAAAuABcAAAAJAAAAAAAvABcAAAAIAAAAAAA1ABcAAAAKAAAAAAA2ABcAAAALAAAAAAA3ABcAAAAKAAAAAAA9ABcAAAAKAAAAAAA+ABcAAAALAAAAAAA/ABcAAAAKAAAAAABFABcAAAAMAAAAAABGABcAAAANAAAAAABHABcAAAAMAAAAAABNABcAAAAMAAAAAABOABcAAAANAAAAAABPABcAAAAMAAAAAAACABgAAAAEAAAAAAADABgAAAAFAAAAAAAEABgAAAAEAAAAAAAFABgAAAAFAAAAAAAGABgAAAAEAAAAAAAHABgAAAAFAAAAAAAIABgAAAAEAAAAAAAJABgAAAAFAAAAAAAKABgAAAAEAAAAAAALABgAAAAFAAAAAAAMABgAAAAEAAAAAAANABgAAAAFAAAAAAAOABgAAAAEAAAAAAAPABgAAAAFAAAAAAASABgAAAAGAAAAAAATABgAAAAHAAAAAAAUABgAAAAGAAAAAAAVABgAAAAHAAAAAAAWABgAAAAGAAAAAAAXABgAAAAHAAAAAAAYABgAAAAGAAAAAAAZABgAAAAHAAAAAAAaABgAAAAGAAAAAAAbABgAAAAHAAAAAAAcABgAAAAGAAAAAAAdABgAAAAHAAAAAAAeABgAAAAGAAAAAAAfABgAAAAHAAAAAAAiABgAAAAIAAAAAAAjABgAAAAJAAAAAAAkABgAAAAIAAAAAAAlABgAAAAJAAAAAAAmABgAAAAIAAAAAAAnABgAAAAJAAAAAAAoABgAAAAIAAAAAAApABgAAAAJAAAAAAAqABgAAAAIAAAAAAArABgAAAAJAAAAAAAsABgAAAAIAAAAAAAtABgAAAAJAAAAAAAuABgAAAAIAAAAAAAvABgAAAAJAAAAAAAyABgAAAAKAAAAAAAzABgAAAALAAAAAAA0ABgAAAAKAAAAAAA1ABgAAAALAAAAAAA2ABgAAAAKAAAAAAA3ABgAAAALAAAAAAA4ABgAAAAKAAAAAAA5ABgAAAALAAAAAAA6ABgAAAAKAAAAAAA7ABgAAAALAAAAAAA8ABgAAAAKAAAAAAA9ABgAAAALAAAAAAA+ABgAAAAKAAAAAAA/ABgAAAALAAAAAABCABgAAAAMAAAAAABDABgAAAANAAAAAABEABgAAAAMAAAAAABFABgAAAANAAAAAABGABgAAAAMAAAAAABHABgAAAANAAAAAABIABgAAAAMAAAAAABJABgAAAANAAAAAABKABgAAAAMAAAAAABLABgAAAANAAAAAABMABgAAAAMAAAAAABNABgAAAANAAAAAABOABgAAAAMAAAAAABPABgAAAANAAAAAAACABkAAAAFAAAAAAADABkAAAAEAAAAAAAEABkAAAAFAAAAAAAFABkAAAAEAAAAAAAGABkAAAAFAAAAAAAHABkAAAAEAAAAAAAIABkAAAAFAAAAAAAJABkAAAAEAAAAAAAKABkAAAAFAAAAAAALABkAAAAEAAAAAAAMABkAAAAFAAAAAAANABkAAAAEAAAAAAAOABkAAAAFAAAAAAAPABkAAAAEAAAAAAASABkAAAAHAAAAAAATABkAAAAGAAAAAAAUABkAAAAHAAAAAAAVABkAAAAGAAAAAAAWABkAAAAHAAAAAAAXABkAAAAGAAAAAAAYABkAAAAHAAAAAAAZABkAAAAGAAAAAAAaABkAAAAHAAAAAAAbABkAAAAGAAAAAAAcABkAAAAHAAAAAAAdABkAAAAGAAAAAAAeABkAAAAHAAAAAAAfABkAAAAGAAAAAAAiABkAAAAJAAAAAAAjABkAAAAIAAAAAAAkABkAAAAJAAAAAAAlABkAAAAIAAAAAAAmABkAAAAJAAAAAAAnABkAAAAIAAAAAAAoABkAAAAJAAAAAAApABkAAAAIAAAAAAAqABkAAAAJAAAAAAArABkAAAAIAAAAAAAsABkAAAAJAAAAAAAtABkAAAAIAAAAAAAuABkAAAAJAAAAAAAvABkAAAAIAAAAAAAyABkAAAALAAAAAAAzABkAAAAKAAAAAAA0ABkAAAALAAAAAAA1ABkAAAAKAAAAAAA2ABkAAAALAAAAAAA3ABkAAAAKAAAAAAA4ABkAAAALAAAAAAA5ABkAAAAKAAAAAAA6ABkAAAALAAAAAAA7ABkAAAAKAAAAAAA8ABkAAAALAAAAAAA9ABkAAAAKAAAAAAA+ABkAAAALAAAAAAA/ABkAAAAKAAAAAABCABkAAAANAAAAAABDABkAAAAMAAAAAABEABkAAAANAAAAAABFABkAAAAMAAAAAABGABkAAAANAAAAAABHABkAAAAMAAAAAABIABkAAAANAAAAAABJABkAAAAMAAAAAABKABkAAAANAAAAAABLABkAAAAMAAAAAABMABkAAAANAAAAAABNABkAAAAMAAAAAABOABkAAAANAAAAAABPABkAAAAMAAAAAAACABoAAAAEAAAAAAADABoAAAAFAAAAAAAEABoAAAAEAAAAAAAFABoAAAAFAAAAAAAGABoAAAAEAAAAAAAHABoAAAAFAAAAAAAIABoAAAAEAAAAAAAJABoAAAAFAAAAAAAKABoAAAAEAAAAAAALABoAAAAFAAAAAAAMABoAAAAEAAAAAAANABoAAAAFAAAAAAAOABoAAAAEAAAAAAAPABoAAAAFAAAAAAASABoAAAAGAAAAAAATABoAAAAHAAAAAAAUABoAAAAGAAAAAAAVABoAAAAHAAAAAAAWABoAAAAGAAAAAAAXABoAAAAHAAAAAAAYABoAAAAGAAAAAAAZABoAAAAHAAAAAAAaABoAAAAGAAAAAAAbABoAAAAHAAAAAAAcABoAAAAGAAAAAAAdABoAAAAHAAAAAAAeABoAAAAGAAAAAAAfABoAAAAHAAAAAAAiABoAAAAIAAAAAAAjABoAAAAJAAAAAAAkABoAAAAIAAAAAAAlABoAAAAJAAAAAAAmABoAAAAIAAAAAAAnABoAAAAJAAAAAAAoABoAAAAIAAAAAAApABoAAAAJAAAAAAAqABoAAAAIAAAAAAArABoAAAAJAAAAAAAsABoAAAAIAAAAAAAtABoAAAAJAAAAAAAuABoAAAAIAAAAAAAvABoAAAAJAAAAAAAyABoAAAAKAAAAAAAzABoAAAALAAAAAAA0ABoAAAAKAAAAAAA1ABoAAAALAAAAAAA2ABoAAAAKAAAAAAA3ABoAAAALAAAAAAA4ABoAAAAKAAAAAAA5ABoAAAALAAAAAAA6ABoAAAAKAAAAAAA7ABoAAAALAAAAAAA8ABoAAAAKAAAAAAA9ABoAAAALAAAAAAA+ABoAAAAKAAAAAAA/ABoAAAALAAAAAABCABoAAAAMAAAAAABDABoAAAANAAAAAABEABoAAAAMAAAAAABFABoAAAANAAAAAABGABoAAAAMAAAAAABHABoAAAANAAAAAABIABoAAAAMAAAAAABJABoAAAANAAAAAABKABoAAAAMAAAAAABLABoAAAANAAAAAABMABoAAAAMAAAAAABNABoAAAANAAAAAABOABoAAAAMAAAAAABPABoAAAANAAAAAAACABsAAAAFAAAAAAADABsAAAAEAAAAAAAEABsAAAAFAAAAAAAFABsAAAAEAAAAAAAGABsAAAAFAAAAAAAHABsAAAAEAAAAAAAIABsAAAAFAAAAAAAJABsAAAAEAAAAAAAKABsAAAAFAAAAAAALABsAAAAEAAAAAAAMABsAAAAFAAAAAAANABsAAAAEAAAAAAAOABsAAAAFAAAAAAAPABsAAAAEAAAAAAASABsAAAAHAAAAAAATABsAAAAGAAAAAAAUABsAAAAHAAAAAAAVABsAAAAGAAAAAAAWABsAAAAHAAAAAAAXABsAAAAGAAAAAAAYABsAAAAHAAAAAAAZABsAAAAGAAAAAAAaABsAAAAHAAAAAAAbABsAAAAGAAAAAAAcABsAAAAHAAAAAAAdABsAAAAGAAAAAAAeABsAAAAHAAAAAAAfABsAAAAGAAAAAAAiABsAAAAJAAAAAAAjABsAAAAIAAAAAAAkABsAAAAJAAAAAAAlABsAAAAIAAAAAAAmABsAAAAJAAAAAAAnABsAAAAIAAAAAAAoABsAAAAJAAAAAAApABsAAAAIAAAAAAAqABsAAAAJAAAAAAArABsAAAAIAAAAAAAsABsAAAAJAAAAAAAtABsAAAAIAAAAAAAuABsAAAAJAAAAAAAvABsAAAAIAAAAAAAyABsAAAALAAAAAAAzABsAAAAKAAAAAAA0ABsAAAALAAAAAAA1ABsAAAAKAAAAAAA2ABsAAAALAAAAAAA3ABsAAAAKAAAAAAA4ABsAAAALAAAAAAA5ABsAAAAKAAAAAAA6ABsAAAALAAAAAAA7ABsAAAAKAAAAAAA8ABsAAAALAAAAAAA9ABsAAAAKAAAAAAA+ABsAAAALAAAAAAA/ABsAAAAKAAAAAABCABsAAAANAAAAAABDABsAAAAMAAAAAABEABsAAAANAAAAAABFABsAAAAMAAAAAABGABsAAAANAAAAAABHABsAAAAMAAAAAABIABsAAAANAAAAAABJABsAAAAMAAAAAABKABsAAAANAAAAAABLABsAAAAMAAAAAABMABsAAAANAAAAAABNABsAAAAMAAAAAABOABsAAAANAAAAAABPABsAAAAMAAAAAAACABwAAAAEAAAAAAADABwAAAAFAAAAAAAEABwAAAAEAAAAAAAFABwAAAAFAAAAAAAGABwAAAAEAAAAAAAHABwAAAAFAAAAAAAIABwAAAAEAAAAAAAJABwAAAAFAAAAAAAKABwAAAAEAAAAAAALABwAAAAFAAAAAAAMABwAAAAEAAAAAAANABwAAAAFAAAAAAAOABwAAAAEAAAAAAAPABwAAAAFAAAAAAASABwAAAAGAAAAAAATABwAAAAHAAAAAAAUABwAAAAGAAAAAAAVABwAAAAHAAAAAAAWABwAAAAGAAAAAAAXABwAAAAHAAAAAAAYABwAAAAGAAAAAAAZABwAAAAHAAAAAAAaABwAAAAGAAAAAAAbABwAAAAHAAAAAAAcABwAAAAGAAAAAAAdABwAAAAHAAAAAAAeABwAAAAGAAAAAAAfABwAAAAHAAAAAAAiABwAAAAIAAAAAAAjABwAAAAJAAAAAAAkABwAAAAIAAAAAAAlABwAAAAJAAAAAAAmABwAAAAIAAAAAAAnABwAAAAJAAAAAAAoABwAAAAIAAAAAAApABwAAAAJAAAAAAAqABwAAAAIAAAAAAArABwAAAAJAAAAAAAsABwAAAAIAAAAAAAtABwAAAAJAAAAAAAuABwAAAAIAAAAAAAvABwAAAAJAAAAAAAyABwAAAAKAAAAAAAzABwAAAALAAAAAAA0ABwAAAAKAAAAAAA1ABwAAAALAAAAAAA2ABwAAAAKAAAAAAA3ABwAAAALAAAAAAA4ABwAAAAKAAAAAAA5ABwAAAALAAAAAAA6ABwAAAAKAAAAAAA7ABwAAAALAAAAAAA8ABwAAAAKAAAAAAA9ABwAAAALAAAAAAA+ABwAAAAKAAAAAAA/ABwAAAALAAAAAABCABwAAAAMAAAAAABDABwAAAANAAAAAABEABwAAAAMAAAAAABFABwAAAANAAAAAABGABwAAAAMAAAAAABHABwAAAANAAAAAABIABwAAAAMAAAAAABJABwAAAANAAAAAABKABwAAAAMAAAAAABLABwAAAANAAAAAABMABwAAAAMAAAAAABNABwAAAANAAAAAABOABwAAAAMAAAAAABPABwAAAANAAAAAAALAA4AAAAFAAAAAAAMAA4AAAAEAAAAAAALAA8AAAAEAAAAAAAMAA8AAAAFAAAAAAAbAA4AAAAHAAAAAAAcAA4AAAAGAAAAAAAbAA8AAAAGAAAAAAAcAA8AAAAHAAAAAAArAA4AAAAJAAAAAAAsAA4AAAAIAAAAAAArAA8AAAAIAAAAAAAsAA8AAAAJAAAAAAA7AA4AAAALAAAAAAA8AA4AAAAKAAAAAAA7AA8AAAAKAAAAAAA8AA8AAAALAAAAAABLAA4AAAANAAAAAABMAA4AAAAMAAAAAABLAA8AAAAMAAAAAABMAA8AAAANAAAAAAA=")
+tile_set = ExtResource("1_ydrc0")
+collision_enabled = false
+
+[node name="WuhanRoofsAndFacades" type="TileMapLayer" parent="Environment" unique_id=643190174]
+tile_map_data = PackedByteArray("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AAA9AAIAAAAJAAIAAAA+AAIAAAAJAAIAAAA/AAIAAAAIAAIAAABAAAIAAAAIAAEAAABBAAIAAAAIAAEAAABCAAIAAAALAAIAAABDAAIAAAAKAAIAAABEAAIAAAAKAAIAAABFAAIAAAALAAIAAABGAAIAAAALAAIAAABHAAIAAAAKAAIAAABIAAIAAAAKAAIAAABJAAIAAAALAAIAAABKAAIAAAALAAIAAABLAAIAAAAKAAIAAABMAAIAAAAKAAIAAABNAAIAAAALAAIAAABOAAIAAAALAAIAAABPAAIAAAAKAAIAAABQAAIAAAAKAAEAAABRAAIAAAAKAAEAAAAAAAMAAAACAAEAAAABAAMAAAACAAEAAAAQAAMAAAACAAEAAAARAAMAAAACAAEAAAAgAAMAAAAEAAEAAAAhAAMAAAAEAAEAAAAwAAMAAAAGAAEAAAAxAAMAAAAGAAEAAABAAAMAAAAIAAEAAABBAAMAAAAIAAEAAABQAAMAAAAKAAEAAABRAAMAAAAKAAEAAAAAAAQAAAACAAEAAAABAAQAAAACAAEAAAAQAAQAAAACAAEAAAARAAQAAAACAAEAAAAgAAQAAAAEAAEAAAAhAAQAAAAEAAEAAAAwAAQAAAAGAAEAAAAxAAQAAAAGAAEAAABAAAQAAAAIAAEAAABBAAQAAAAIAAEAAABQAAQAAAAKAAEAAABRAAQAAAAKAAEAAAAAAAUAAAACAAEAAAABAAUAAAACAAEAAAAQAAUAAAACAAEAAAARAAUAAAACAAEAAAAgAAUAAAAEAAEAAAAhAAUAAAAEAAEAAAAwAAUAAAAGAAEAAAAxAAUAAAAGAAEAAABAAAUAAAAIAAEAAABBAAUAAAAIAAEAAABQAAUAAAAKAAEAAABRAAUAAAAKAAEAAAAAAAYAAAACAAEAAAABAAYAAAACAAEAAAAQAAYAAAACAAEAAAARAAYAAAACAAEAAAAgAAYAAAAEAAEAAAAhAAYAAAAEAAEAAAAwAAYAAAAGAAEAAAAxAAYAAAAGAAEAAABAAAYAAAAIAAEAAABBAAYAAAAIAAEAAABQAAYAAAAKAAEAAABRAAYAAAAKAAEAAAAAAAcAAAACAAEAAAABAAcAAAACAAEAAAAQAAcAAAACAAEAAAARAAcAAAACAAEAAAAgAAcAAAAEAAEAAAAhAAcAAAAEAAEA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AAAjAAsAAAAGAAIAAAAkAAsAAAAGAAIAAAAwAAsAAAAGAAIAAAAxAAsAAAAHAAIAAAAyAAsAAAAJAAIAAAAzAAsAAAAIAAIAAAA0AAsAAAAIAAIAAABAAAsAAAAIAAIAAABBAAsAAAAJAAIAAABCAAsAAAALAAIAAABDAAsAAAAKAAIAAABEAAsAAAAKAAIAAABQAAsAAAAKAAEAAABRAAsAAAAKAAEAAAAAAAwAAAACAAEAAAABAAwAAAACAAEAAABQAAwAAAAKAAEAAABRAAwAAAAKAAEAAAAAAA0AAAACAAEAAAABAA0AAAACAAEAAABQAA0AAAAKAAEAAABRAA0AAAAKAAEAAAAAAA4AAAACAAEAAAABAA4AAAACAAEAAAALAA4A//////////8MAA4A//////////8bAA4A//////////8cAA4A//////////8rAA4A//////////8sAA4A//////////87AA4A//////////88AA4A//////////9LAA4A//////////9MAA4A//////////9QAA4AAAAKAAEAAABRAA4AAAAKAAEAAAAAAA8AAAACAAEAAAABAA8AAAACAAEAAAALAA8A//////////8MAA8A//////////8bAA8A//////////8cAA8A//////////8rAA8A//////////8sAA8A//////////87AA8A//////////88AA8A//////////9LAA8A//////////9MAA8A//////////9QAA8AAAAKAAEAAABRAA8AAAAKAAEAAAAAABAAAAACAAEAAAABABAAAAACAAEAAABQABAAAAAKAAEAAABRABAAAAAKAAEAAAAAABEAAAACAAEAAAABABEAAAACAAEAAABQABEAAAAKAAEAAABRABEAAAAKAAEAAAAAABIAAAACAAEAAAABABIAAAACAAEAAABQABIAAAAKAAEAAABRABIAAAAKAAEAAAAAABMAAAACAAEAAAABABMAAAACAAEAAAACABMAAAACAAEAAAADABMAAAACAAEAAAAEABMAAAACAAEAAAAQABMAAAACAAEAAAARABMAAAACAAEAAAASABMAAAAEAAEAAAATABMAAAAEAAEAAAAUABMAAAAEAAEAAAAgABMAAAAEAAEAAAAhABMAAAAEAAEAAAAiABMAAAAGAAEAAAAjABMAAAAGAAEAAAAkABMAAAAGAAEAAAAwABMAAAAGAAEAAAAxABMAAAAGAAEAAAAyABMAAAAIAAEAAAAzABMAAAAIAAEAAAA0ABMAAAAIAAEAAABAABMAAAAIAAEAAABBABMAAAAIAAEAAABCABMAAAAKAAEAAABDABMAAAAKAAEAAABEABMAAAAKAAEAAABQABMAAAAKAAEAAABRABMAAAAKAAEAAAAAABQAAAACAAEAAAABABQAAAACAAEAAAACABQAAAACAAEAAAADABQAAAACAAEAAAAEABQAAAACAAEAAAAQABQAAAACAAEAAAARABQAAAACAAEAAAASABQAAAAEAAEAAAATABQAAAAEAAEAAAAUABQAAAAEAAEAAAAgABQAAAAEAAEAAAAhABQAAAAEAAEAAAAiABQAAAAGAAEAAAAjABQAAAAGAAEAAAAkABQAAAAGAAEAAAAwABQAAAAGAAEAAAAxABQAAAAGAAEAAAAyABQAAAAIAAEAAAAzABQAAAAIAAEAAAA0ABQAAAAIAAEAAABAABQAAAAIAAEAAABBABQAAAAIAAEAAABCABQAAAAKAAEAAABDABQAAAAKAAEAAABEABQAAAAKAAEAAABQABQAAAAKAAEAAABRABQAAAAKAAEAAAAAABUAAAACAAEAAAABABUAAAACAAEAAAACABUAAAACAAEAAAADABUAAAACAAEAAAAEABUAAAACAAEAAAAQABUAAAACAAEAAAARABUAAAACAAEAAAASABUAAAAEAAEAAAATABUAAAAEAAEAAAAUABUAAAAEAAEAAAAgABUAAAAEAAEAAAAhABUAAAAEAAEAAAAiABUAAAAGAAEAAAAjABUAAAAGAAEAAAAkABUAAAAGAAEAAAAwABUAAAAGAAEAAAAxABUAAAAGAAEAAAAyABUAAAAIAAEAAAAzABUAAAAIAAEAAAA0ABUAAAAIAAEAAABAABUAAAAIAAEAAABBABUAAAAIAAEAAABCABUAAAAKAAEAAABDABUAAAAKAAEAAABEABUAAAAKAAEAAABQABUAAAAKAAEAAABRABUAAAAKAAEAAAAAABYAAAACAAEAAAABABYAAAACAAEAAAACABYAAAADAAEAAAADABYAAAADAAEAAAAEABYAAAADAAEAAAAIABYAAAADAAEAAAAJABYAAAADAAEAAAAKABYAAAADAAEAAAALABYAAAADAAEAAAAMABYAAAADAAEAAAAQABYAAAACAAEAAAARABYAAAACAAEAAAASABYAAAAFAAEAAAATABYAAAAFAAEAAAAUABYAAAAFAAEAAAAYABYAAAAFAAEAAAAZABYAAAAFAAEAAAAaABYAAAAFAAEAAAAbABYAAAAFAAEAAAAcABYAAAAFAAEAAAAgABYAAAAEAAEAAAAhABYAAAAEAAEAAAAiABYAAAAHAAEAAAAjABYAAAAHAAEAAAAkABYAAAAHAAEAAAAoABYAAAAHAAEAAAApABYAAAAHAAEAAAAqABYAAAAHAAEAAAArABYAAAAHAAEAAAAsABYAAAAHAAEAAAAwABYAAAAGAAEAAAAxABYAAAAGAAEAAAAyABYAAAAJAAEAAAAzABYAAAAJAAEAAAA0ABYAAAAJAAEAAAA4ABYAAAAJAAEAAAA5ABYAAAAJAAEAAAA6ABYAAAAJAAEAAAA7ABYAAAAJAAEAAAA8ABYAAAAJAAEAAABAABYAAAAIAAEAAABBABYAAAAIAAEAAABCABYAAAALAAEAAABDABYAAAALAAEAAABEABYAAAALAAEAAABIABYAAAALAAEAAABJABYAAAALAAEAAABKABYAAAALAAEAAABLABYAAAALAAEAAABMABYAAAALAAEAAABQABYAAAAKAAEAAABRABYAAAAKAAEAAAAAABcAAAACAAEAAAABABcAAAACAAEAAAACABcAAAADAAIAAAADABcAAAACAAIAAAAEABcAAAACAAIAAAAIABcAAAACAAIAAAAJABcAAAADAAIAAAAKABcAAAADAAIAAAALABcAAAACAAIAAAAMABcAAAACAAIAAAAQABcAAAACAAEAAAARABcAAAACAAEAAAASABcAAAAFAAIAAAATABcAAAAEAAIAAAAUABcAAAAEAAIAAAAYABcAAAAEAAIAAAAZABcAAAAFAAIAAAAaABcAAAAFAAIAAAAbABcAAAAEAAIAAAAcABcAAAAEAAIAAAAgABcAAAAEAAEAAAAhABcAAAAEAAEAAAAiABcAAAAHAAIAAAAjABcAAAAGAAIAAAAkABcAAAAGAAIAAAAoABcAAAAGAAIAAAApABcAAAAHAAIAAAAqABcAAAAHAAIAAAArABcAAAAGAAIAAAAsABcAAAAGAAIAAAAwABcAAAAGAAEAAAAxABcAAAAGAAEAAAAyABcAAAAJAAIAAAAzABcAAAAIAAIAAAA0ABcAAAAIAAIAAAA4ABcAAAAIAAIAAAA5ABcAAAAJAAIAAAA6ABcAAAAJAAIAAAA7ABcAAAAIAAIAAAA8ABcAAAAIAAIAAABAABcAAAAIAAEAAABBABcAAAAIAAEAAABCABcAAAALAAIAAABDABcAAAAKAAIAAABEABcAAAAKAAIAAABIABcAAAAKAAIAAABJABcAAAALAAIAAABKABcAAAALAAIAAABLABcAAAAKAAIAAABMABcAAAAKAAIAAABQABcAAAAKAAEAAABRABcAAAAKAAEAAAAAABgAAAACAAEAAAABABgAAAACAAEAAAAQABgAAAACAAEAAAARABgAAAACAAEAAAAgABgAAAAEAAEAAAAhABgAAAAEAAEAAAAwABgAAAAGAAEAAAAxABgAAAAGAAEAAABAABgAAAAIAAEAAABBABgAAAAIAAEAAABQABgAAAAKAAEAAABRABgAAAAKAAEAAAAAABkAAAACAAEAAAABABkAAAACAAEAAAAQABkAAAACAAEAAAARABkAAAACAAEAAAAgABkAAAAEAAEAAAAhABkAAAAEAAEAAAAwABkAAAAGAAEAAAAxABkAAAAGAAEAAABAABkAAAAIAAEAAABBABkAAAAIAAEAAABQABkAAAAKAAEAAABRABkAAAAKAAEAAAAAABoAAAACAAEAAAABABoAAAACAAEAAAAQABoAAAACAAEAAAARABoAAAACAAEAAAAgABoAAAAEAAEAAAAhABoAAAAEAAEAAAAwABoAAAAGAAEAAAAxABoAAAAGAAEAAABAABoAAAAIAAEAAABBABoAAAAIAAEAAABQABoAAAAKAAEAAABRABoAAAAKAAEAAAAAABsAAAACAAEAAAABABsAAAACAAEAAAAQABsAAAACAAEAAAARABsAAAACAAEAAAAgABsAAAAEAAEAAAAhABsAAAAEAAEAAAAwABsAAAAGAAEAAAAxABsAAAAGAAEAAABAABsAAAAIAAEAAABBABsAAAAIAAEAAABQABsAAAAKAAEAAABRABsAAAAKAAEAAAAAABwAAAACAAEAAAABABwAAAACAAEAAAAQABwAAAACAAEAAAARABwAAAACAAEAAAAgABwAAAAEAAEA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")
+tile_set = ExtResource("1_ydrc0")
+collision_enabled = false
+
+[node name="WuhanStepsAndVerge" type="TileMapLayer" parent="Environment" unique_id=1686077437]
+tile_map_data = PackedByteArray("AAALAA4A//////////8GABsAAAAGAAMAAAAHABsAAAAHAAMAAAAIABsAAAAIAAMAAAAbAA4A//////////8WABsAAAAGAAMAAAAXABsAAAAHAAMAAAAYABsAAAAIAAMAAAArAA4A//////////8mABsAAAAGAAMAAAAnABsAAAAHAAMAAAAoABsAAAAIAAMAAAA7AA4A//////////82ABsAAAAGAAMAAAA3ABsAAAAHAAMAAAA4ABsAAAAIAAMAAABLAA4A//////////9GABsAAAAGAAMAAABHABsAAAAHAAMAAABIABsAAAAIAAMAAAAUAAUAAAAAAAMAAAAVAAUAAAABAAMAAAAWAAUAAAACAAMAAAAtABkAAAAAAAMAAAAuABkAAAACAAMAAAA=")
+tile_set = ExtResource("1_ydrc0")
+collision_enabled = false
+
+[node name="DistrictName0" type="Label" parent="Environment" unique_id=1120793517]
+offset_left = 172.0
+offset_top = 334.0
+offset_right = 172.0
+offset_bottom = 334.0
+theme_override_colors/font_color = Color(0.92941177, 0.8901961, 0.79607844, 1)
+theme_override_colors/font_outline_color = Color(0.19215687, 0.2627451, 0.28627452, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("2_6bi7q")
+theme_override_font_sizes/font_size = 12
+text = "MODERN STREET"
+
+[node name="DistrictName1" type="Label" parent="Environment" unique_id=544668879]
+offset_left = 684.0
+offset_top = 334.0
+offset_right = 684.0
+offset_bottom = 334.0
+theme_override_colors/font_color = Color(0.92941177, 0.8901961, 0.79607844, 1)
+theme_override_colors/font_outline_color = Color(0.19215687, 0.2627451, 0.28627452, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("2_6bi7q")
+theme_override_font_sizes/font_size = 12
+text = "SPANISH STREET"
+
+[node name="DistrictName2" type="Label" parent="Environment" unique_id=1333984910]
+offset_left = 1196.0
+offset_top = 334.0
+offset_right = 1196.0
+offset_bottom = 334.0
+theme_override_colors/font_color = Color(0.92941177, 0.8901961, 0.79607844, 1)
+theme_override_colors/font_outline_color = Color(0.19215687, 0.2627451, 0.28627452, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("2_6bi7q")
+theme_override_font_sizes/font_size = 12
+text = "ITALIAN STREET"
+
+[node name="DistrictName3" type="Label" parent="Environment" unique_id=33241849]
+offset_left = 1708.0
+offset_top = 334.0
+offset_right = 1708.0
+offset_bottom = 334.0
+theme_override_colors/font_color = Color(0.92941177, 0.8901961, 0.79607844, 1)
+theme_override_colors/font_outline_color = Color(0.19215687, 0.2627451, 0.28627452, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("2_6bi7q")
+theme_override_font_sizes/font_size = 12
+text = "GERMAN STREET"
+
+[node name="DistrictName4" type="Label" parent="Environment" unique_id=2035262986]
+offset_left = 2220.0
+offset_top = 334.0
+offset_right = 2220.0
+offset_bottom = 334.0
+theme_override_colors/font_color = Color(0.92941177, 0.8901961, 0.79607844, 1)
+theme_override_colors/font_outline_color = Color(0.19215687, 0.2627451, 0.28627452, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("2_6bi7q")
+theme_override_font_sizes/font_size = 12
+text = "FRENCH STREET"
+
+[node name="DistrictLandmark0" type="Sprite2D" parent="Environment" unique_id=1968036562]
+position = Vector2(352, 447)
+texture = ExtResource("3_6bi7q")
+centered = false
+region_enabled = true
+region_rect = Rect2(64, 0, 64, 64)
+
+[node name="DistrictLandmark1" type="Sprite2D" parent="Environment" unique_id=1360482544]
+position = Vector2(864, 447)
+texture = ExtResource("3_6bi7q")
+centered = false
+region_enabled = true
+region_rect = Rect2(128, 0, 64, 64)
+
+[node name="DistrictLandmark2" type="Sprite2D" parent="Environment" unique_id=2010428199]
+position = Vector2(1376, 447)
+texture = ExtResource("3_6bi7q")
+centered = false
+region_enabled = true
+region_rect = Rect2(192, 0, 64, 64)
+
+[node name="DistrictLandmark3" type="Sprite2D" parent="Environment" unique_id=332567909]
+position = Vector2(1888, 447)
+texture = ExtResource("3_6bi7q")
+centered = false
+region_enabled = true
+region_rect = Rect2(256, 0, 64, 64)
+
+[node name="DistrictLandmark4" type="Sprite2D" parent="Environment" unique_id=765757846]
+position = Vector2(2400, 447)
+texture = ExtResource("3_6bi7q")
+centered = false
+region_enabled = true
+region_rect = Rect2(320, 0, 64, 64)
+
+[node name="NPCs" type="Node2D" parent="." unique_id=1337277209]
+
+[node name="street_guide" type="Node2D" parent="NPCs" unique_id=1843178722]
 position = Vector2(304, 592)
 metadata/dialogue_id = "wuhan.optional.optics_valley_pedestrian_street.street_guide"
-metadata/dialogue_ids = PackedStringArray("wuhan.optional.optics_valley_pedestrian_street.street_guide")
+metadata/dialogue_ids = PackedStringArray("wuhan.optional.optics_valley_pedestrian_street.street_guide", "wuhan.lesson.city.01")
 metadata/locations = PackedStringArray("Optics Valley - pedestrian streets")
 
-[node name="Sprite" type="Sprite2D" parent="NPCs/street_guide"]
+[node name="Sprite" type="Sprite2D" parent="NPCs/street_guide" unique_id=389461156]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
 texture = ExtResource("Residents")
 region_enabled = true
 region_rect = Rect2(0, 2400, 64, 96)
 
-[node name="Name" type="Label" parent="NPCs/street_guide"]
+[node name="Name" type="Label" parent="NPCs/street_guide" unique_id=248178211]
 offset_left = -45.0
 offset_top = -62.0
 theme_override_font_sizes/font_size = 11
 text = "Street guide"
-mouse_filter = 2
 
-[node name="InteractionBubble" parent="NPCs/street_guide" instance=ExtResource("GreyboxBubble")]
+[node name="InteractionBubble" type="Node2D" parent="NPCs/street_guide" unique_id=1806518827 instance=ExtResource("GreyboxBubble")]
+dialogue_id = "wuhan.lesson.city.01"
+z_index = 30
 position = Vector2(0, -84)
+script = ExtResource("5_elypp")
 kind = "blue"
-dialogue_id = "wuhan.optional.optics_valley_pedestrian_street.street_guide"
 interaction_offset = Vector2(0, 84)
 room_keys = PackedStringArray("optics_valley_pedestrian_street")
-metadata/draft_encounter_ids = PackedStringArray("wuhan.optional.optics_valley_pedestrian_street.street_guide")
+metadata/draft_encounter_ids = PackedStringArray("wuhan.optional.optics_valley_pedestrian_street.street_guide", "wuhan.lesson.city.01")
 
-[node name="street_guide" type="Marker2D" parent="Objectives"]
-position = Vector2(304, 616)
-metadata/dialogue_id = "wuhan.optional.optics_valley_pedestrian_street.street_guide"
-
-[node name="snack_seller" type="Node2D" parent="NPCs"]
+[node name="snack_seller" type="Node2D" parent="NPCs" unique_id=1929803446]
 position = Vector2(816, 592)
 metadata/dialogue_id = "wuhan.optional.optics_valley_pedestrian_street.snack_seller"
 metadata/dialogue_ids = PackedStringArray("wuhan.optional.optics_valley_pedestrian_street.snack_seller")
 metadata/locations = PackedStringArray("Optics Valley - pedestrian streets")
 
-[node name="Sprite" type="Sprite2D" parent="NPCs/snack_seller"]
+[node name="Sprite" type="Sprite2D" parent="NPCs/snack_seller" unique_id=380224023]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
 texture = ExtResource("Residents")
 region_enabled = true
 region_rect = Rect2(0, 2496, 64, 96)
 
-[node name="Name" type="Label" parent="NPCs/snack_seller"]
+[node name="Name" type="Label" parent="NPCs/snack_seller" unique_id=2029656104]
 offset_left = -45.0
 offset_top = -62.0
 theme_override_font_sizes/font_size = 11
 text = "Snack seller"
-mouse_filter = 2
 
-[node name="InteractionBubble" parent="NPCs/snack_seller" instance=ExtResource("GreyboxBubble")]
+[node name="InteractionBubble" type="Node2D" parent="NPCs/snack_seller" unique_id=178441584 instance=ExtResource("GreyboxBubble")]
+z_index = 30
 position = Vector2(0, -84)
+script = ExtResource("5_elypp")
 kind = "blue"
 dialogue_id = "wuhan.optional.optics_valley_pedestrian_street.snack_seller"
 interaction_offset = Vector2(0, 84)
 room_keys = PackedStringArray("optics_valley_pedestrian_street")
 metadata/draft_encounter_ids = PackedStringArray("wuhan.optional.optics_valley_pedestrian_street.snack_seller")
 
-[node name="snack_seller" type="Marker2D" parent="Objectives"]
-position = Vector2(816, 616)
-metadata/dialogue_id = "wuhan.optional.optics_valley_pedestrian_street.snack_seller"
-
-[node name="student_shopper" type="Node2D" parent="NPCs"]
+[node name="student_shopper" type="Node2D" parent="NPCs" unique_id=1431308046]
 position = Vector2(1328, 592)
 metadata/dialogue_id = "wuhan.optional.optics_valley_pedestrian_street.student_shopper"
-metadata/dialogue_ids = PackedStringArray("wuhan.optional.optics_valley_pedestrian_street.student_shopper")
+metadata/dialogue_ids = PackedStringArray("wuhan.optional.optics_valley_pedestrian_street.student_shopper", "wuhan.lesson.city.02")
 metadata/locations = PackedStringArray("Optics Valley - pedestrian streets")
 
-[node name="Sprite" type="Sprite2D" parent="NPCs/student_shopper"]
+[node name="Sprite" type="Sprite2D" parent="NPCs/student_shopper" unique_id=1968342061]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
 texture = ExtResource("Residents")
 region_enabled = true
 region_rect = Rect2(0, 2016, 64, 96)
 
-[node name="Name" type="Label" parent="NPCs/student_shopper"]
+[node name="Name" type="Label" parent="NPCs/student_shopper" unique_id=648866116]
 offset_left = -45.0
 offset_top = -62.0
 theme_override_font_sizes/font_size = 11
 text = "Student shopper"
-mouse_filter = 2
 
-[node name="InteractionBubble" parent="NPCs/student_shopper" instance=ExtResource("GreyboxBubble")]
+[node name="InteractionBubble" type="Node2D" parent="NPCs/student_shopper" unique_id=1972385339 instance=ExtResource("GreyboxBubble")]
+dialogue_id = "wuhan.lesson.city.02"
+z_index = 30
 position = Vector2(0, -84)
+script = ExtResource("5_elypp")
 kind = "blue"
-dialogue_id = "wuhan.optional.optics_valley_pedestrian_street.student_shopper"
 interaction_offset = Vector2(0, 84)
 room_keys = PackedStringArray("optics_valley_pedestrian_street")
-metadata/draft_encounter_ids = PackedStringArray("wuhan.optional.optics_valley_pedestrian_street.student_shopper")
+metadata/draft_encounter_ids = PackedStringArray("wuhan.optional.optics_valley_pedestrian_street.student_shopper", "wuhan.lesson.city.02")
 
-[node name="student_shopper" type="Marker2D" parent="Objectives"]
-position = Vector2(1328, 616)
-metadata/dialogue_id = "wuhan.optional.optics_valley_pedestrian_street.student_shopper"
-
-[node name="street_musician" type="Node2D" parent="NPCs"]
+[node name="street_musician" type="Node2D" parent="NPCs" unique_id=467005748]
 position = Vector2(1872, 592)
 metadata/dialogue_id = "wuhan.optional.optics_valley_pedestrian_street.street_musician"
-metadata/dialogue_ids = PackedStringArray("wuhan.optional.optics_valley_pedestrian_street.street_musician")
+metadata/dialogue_ids = PackedStringArray("wuhan.optional.optics_valley_pedestrian_street.street_musician", "wuhan.lesson.city.13")
 metadata/locations = PackedStringArray("Optics Valley - pedestrian streets")
 
-[node name="Sprite" type="Sprite2D" parent="NPCs/street_musician"]
+[node name="Sprite" type="Sprite2D" parent="NPCs/street_musician" unique_id=1110605515]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
 texture = ExtResource("Residents")
 region_enabled = true
 region_rect = Rect2(0, 2496, 64, 96)
 
-[node name="Name" type="Label" parent="NPCs/street_musician"]
+[node name="Name" type="Label" parent="NPCs/street_musician" unique_id=1455722382]
 offset_left = -45.0
 offset_top = -62.0
 theme_override_font_sizes/font_size = 11
 text = "Street musician"
-mouse_filter = 2
 
-[node name="InteractionBubble" parent="NPCs/street_musician" instance=ExtResource("GreyboxBubble")]
+[node name="InteractionBubble" type="Node2D" parent="NPCs/street_musician" unique_id=2053155543 instance=ExtResource("GreyboxBubble")]
+dialogue_id = "wuhan.lesson.city.13"
+z_index = 30
 position = Vector2(0, -84)
+script = ExtResource("5_elypp")
 kind = "blue"
-dialogue_id = "wuhan.optional.optics_valley_pedestrian_street.street_musician"
 interaction_offset = Vector2(0, 84)
 room_keys = PackedStringArray("optics_valley_pedestrian_street")
-metadata/draft_encounter_ids = PackedStringArray("wuhan.optional.optics_valley_pedestrian_street.street_musician")
+metadata/draft_encounter_ids = PackedStringArray("wuhan.optional.optics_valley_pedestrian_street.street_musician", "wuhan.lesson.city.13")
 
-[node name="street_musician" type="Marker2D" parent="Objectives"]
-position = Vector2(1872, 616)
-metadata/dialogue_id = "wuhan.optional.optics_valley_pedestrian_street.street_musician"
-
-[node name="ambient_01" type="Node2D" parent="NPCs"]
+[node name="ambient_01" type="Node2D" parent="NPCs" unique_id=1094723814]
 position = Vector2(528, 560)
 metadata/dialogue_id = "wuhan.fact.optics_valley_pedestrian_street.ambient_01"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("World City Optics Valley | west-to-east pedestrian districts")
 
-[node name="Sprite" type="Sprite2D" parent="NPCs/ambient_01"]
+[node name="Sprite" type="Sprite2D" parent="NPCs/ambient_01" unique_id=1300356871]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
 texture = ExtResource("Residents")
 region_enabled = true
 region_rect = Rect2(0, 2016, 64, 96)
 
-[node name="Name" type="Label" parent="NPCs/ambient_01"]
+[node name="Name" type="Label" parent="NPCs/ambient_01" unique_id=1144637187]
 offset_left = -45.0
 offset_top = -62.0
 theme_override_font_sizes/font_size = 11
 text = "Street Photographer"
-mouse_filter = 2
 
-[node name="InteractionBubble" parent="NPCs/ambient_01" instance=ExtResource("GreyboxBubble")]
+[node name="InteractionBubble" type="Node2D" parent="NPCs/ambient_01" unique_id=512970549 instance=ExtResource("GreyboxBubble")]
+z_index = 30
 position = Vector2(0, -84)
-kind = "white"
+script = ExtResource("5_elypp")
 dialogue_id = "wuhan.fact.optics_valley_pedestrian_street.ambient_01"
 interaction_offset = Vector2(0, 84)
 room_keys = PackedStringArray("optics_valley_pedestrian_street")
 metadata/draft_encounter_ids = PackedStringArray()
 
-[node name="ambient_02" type="Node2D" parent="NPCs"]
+[node name="ambient_02" type="Node2D" parent="NPCs" unique_id=1867854656]
 position = Vector2(1040, 560)
 metadata/dialogue_id = "wuhan.fact.optics_valley_pedestrian_street.ambient_02"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("World City Optics Valley | west-to-east pedestrian districts")
 
-[node name="Sprite" type="Sprite2D" parent="NPCs/ambient_02"]
+[node name="Sprite" type="Sprite2D" parent="NPCs/ambient_02" unique_id=1308380476]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
 texture = ExtResource("Residents")
 region_enabled = true
 region_rect = Rect2(0, 2976, 64, 96)
 
-[node name="Name" type="Label" parent="NPCs/ambient_02"]
+[node name="Name" type="Label" parent="NPCs/ambient_02" unique_id=875326163]
 offset_left = -45.0
 offset_top = -62.0
 theme_override_font_sizes/font_size = 11
 text = "Evening Shopper"
-mouse_filter = 2
 
-[node name="InteractionBubble" parent="NPCs/ambient_02" instance=ExtResource("GreyboxBubble")]
+[node name="InteractionBubble" type="Node2D" parent="NPCs/ambient_02" unique_id=183239150 instance=ExtResource("GreyboxBubble")]
+z_index = 30
 position = Vector2(0, -84)
-kind = "white"
+script = ExtResource("5_elypp")
 dialogue_id = "wuhan.fact.optics_valley_pedestrian_street.ambient_02"
 interaction_offset = Vector2(0, 84)
 room_keys = PackedStringArray("optics_valley_pedestrian_street")
 metadata/draft_encounter_ids = PackedStringArray()
 
-[node name="ambient_03" type="Node2D" parent="NPCs"]
+[node name="ambient_03" type="Node2D" parent="NPCs" unique_id=608042125]
 position = Vector2(1552, 560)
 metadata/dialogue_id = "wuhan.fact.optics_valley_pedestrian_street.ambient_03"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("World City Optics Valley | west-to-east pedestrian districts")
 
-[node name="Sprite" type="Sprite2D" parent="NPCs/ambient_03"]
+[node name="Sprite" type="Sprite2D" parent="NPCs/ambient_03" unique_id=1197268990]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
 texture = ExtResource("Residents")
 region_enabled = true
 region_rect = Rect2(0, 2016, 64, 96)
 
-[node name="Name" type="Label" parent="NPCs/ambient_03"]
+[node name="Name" type="Label" parent="NPCs/ambient_03" unique_id=192850566]
 offset_left = -45.0
 offset_top = -62.0
 theme_override_font_sizes/font_size = 11
 text = "Cafe Visitor"
-mouse_filter = 2
 
-[node name="InteractionBubble" parent="NPCs/ambient_03" instance=ExtResource("GreyboxBubble")]
+[node name="InteractionBubble" type="Node2D" parent="NPCs/ambient_03" unique_id=1069603870 instance=ExtResource("GreyboxBubble")]
+z_index = 30
 position = Vector2(0, -84)
-kind = "white"
+script = ExtResource("5_elypp")
 dialogue_id = "wuhan.fact.optics_valley_pedestrian_street.ambient_03"
 interaction_offset = Vector2(0, 84)
 room_keys = PackedStringArray("optics_valley_pedestrian_street")
 metadata/draft_encounter_ids = PackedStringArray()
 
-[node name="ambient_04" type="Node2D" parent="NPCs"]
+[node name="ambient_04" type="Node2D" parent="NPCs" unique_id=901650882]
 position = Vector2(2096, 560)
 metadata/dialogue_id = "wuhan.fact.optics_valley_pedestrian_street.ambient_04"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("World City Optics Valley | west-to-east pedestrian districts")
 
-[node name="Sprite" type="Sprite2D" parent="NPCs/ambient_04"]
+[node name="Sprite" type="Sprite2D" parent="NPCs/ambient_04" unique_id=379733604]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
 texture = ExtResource("Residents")
 region_enabled = true
 region_rect = Rect2(0, 2880, 64, 96)
 
-[node name="Name" type="Label" parent="NPCs/ambient_04"]
+[node name="Name" type="Label" parent="NPCs/ambient_04" unique_id=739050829]
 offset_left = -45.0
 offset_top = -62.0
 theme_override_font_sizes/font_size = 11
 text = "Weekend Walker"
-mouse_filter = 2
 
-[node name="InteractionBubble" parent="NPCs/ambient_04" instance=ExtResource("GreyboxBubble")]
+[node name="InteractionBubble" type="Node2D" parent="NPCs/ambient_04" unique_id=1719203603 instance=ExtResource("GreyboxBubble")]
+z_index = 30
 position = Vector2(0, -84)
-kind = "white"
+script = ExtResource("5_elypp")
 dialogue_id = "wuhan.fact.optics_valley_pedestrian_street.ambient_04"
 interaction_offset = Vector2(0, 84)
 room_keys = PackedStringArray("optics_valley_pedestrian_street")
 metadata/draft_encounter_ids = PackedStringArray()
 
-[node name="ambient_05" type="Node2D" parent="NPCs"]
+[node name="ambient_05" type="Node2D" parent="NPCs" unique_id=1836613155]
 position = Vector2(2320, 560)
 metadata/dialogue_id = "wuhan.fact.optics_valley_pedestrian_street.ambient_05"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("World City Optics Valley | west-to-east pedestrian districts")
 
-[node name="Sprite" type="Sprite2D" parent="NPCs/ambient_05"]
+[node name="Sprite" type="Sprite2D" parent="NPCs/ambient_05" unique_id=1557160061]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
 texture = ExtResource("Residents")
 region_enabled = true
 region_rect = Rect2(0, 2688, 64, 96)
 
-[node name="Name" type="Label" parent="NPCs/ambient_05"]
+[node name="Name" type="Label" parent="NPCs/ambient_05" unique_id=895431160]
 offset_left = -45.0
 offset_top = -62.0
 theme_override_font_sizes/font_size = 11
 text = "Window Shopper"
-mouse_filter = 2
 
-[node name="InteractionBubble" parent="NPCs/ambient_05" instance=ExtResource("GreyboxBubble")]
+[node name="InteractionBubble" type="Node2D" parent="NPCs/ambient_05" unique_id=2059525640 instance=ExtResource("GreyboxBubble")]
+z_index = 30
 position = Vector2(0, -84)
-kind = "white"
+script = ExtResource("5_elypp")
 dialogue_id = "wuhan.fact.optics_valley_pedestrian_street.ambient_05"
 interaction_offset = Vector2(0, 84)
 room_keys = PackedStringArray("optics_valley_pedestrian_street")
 metadata/draft_encounter_ids = PackedStringArray()
 
-[node name="ambient_06" type="Node2D" parent="NPCs"]
+[node name="ambient_06" type="Node2D" parent="NPCs" unique_id=332055793]
 position = Vector2(2544, 560)
 metadata/dialogue_id = "wuhan.fact.optics_valley_pedestrian_street.ambient_06"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("World City Optics Valley | west-to-east pedestrian districts")
 
-[node name="Sprite" type="Sprite2D" parent="NPCs/ambient_06"]
+[node name="Sprite" type="Sprite2D" parent="NPCs/ambient_06" unique_id=186946930]
 position = Vector2(0, -26)
 scale = Vector2(0.546875, 0.546875)
 texture = ExtResource("Residents")
 region_enabled = true
 region_rect = Rect2(0, 2496, 64, 96)
 
-[node name="Name" type="Label" parent="NPCs/ambient_06"]
+[node name="Name" type="Label" parent="NPCs/ambient_06" unique_id=2007768122]
 offset_left = -45.0
 offset_top = -62.0
 theme_override_font_sizes/font_size = 11
 text = "Music Listener"
-mouse_filter = 2
 
-[node name="InteractionBubble" parent="NPCs/ambient_06" instance=ExtResource("GreyboxBubble")]
+[node name="InteractionBubble" type="Node2D" parent="NPCs/ambient_06" unique_id=1708096426 instance=ExtResource("GreyboxBubble")]
+z_index = 30
 position = Vector2(0, -84)
-kind = "white"
+script = ExtResource("5_elypp")
 dialogue_id = "wuhan.fact.optics_valley_pedestrian_street.ambient_06"
 interaction_offset = Vector2(0, 84)
 room_keys = PackedStringArray("optics_valley_pedestrian_street")
 metadata/draft_encounter_ids = PackedStringArray()
+
+[node name="Collisions" type="Node2D" parent="." unique_id=1914108593]
+
+[node name="Wall0" type="StaticBody2D" parent="Collisions" unique_id=384748529]
+position = Vector2(1312, 48)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall0" unique_id=392160257]
+shape = SubResource("Rect_0")
+
+[node name="Wall1" type="StaticBody2D" parent="Collisions" unique_id=1985694030]
+position = Vector2(32, 176)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall1" unique_id=259434720]
+shape = SubResource("Rect_1")
+
+[node name="Wall3" type="StaticBody2D" parent="Collisions" unique_id=1341411515]
+position = Vector2(544, 176)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall3" unique_id=794830634]
+shape = SubResource("Rect_3")
+
+[node name="Wall5" type="StaticBody2D" parent="Collisions" unique_id=653668225]
+position = Vector2(1056, 176)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall5" unique_id=1680503509]
+shape = SubResource("Rect_5")
+
+[node name="Wall7" type="StaticBody2D" parent="Collisions" unique_id=947972596]
+position = Vector2(1568, 176)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall7" unique_id=1732524108]
+shape = SubResource("Rect_7")
+
+[node name="Wall9" type="StaticBody2D" parent="Collisions" unique_id=223019929]
+position = Vector2(2080, 176)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall9" unique_id=661138652]
+shape = SubResource("Rect_9")
+
+[node name="Wall11" type="StaticBody2D" parent="Collisions" unique_id=1601520657]
+position = Vector2(2592, 512)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall11" unique_id=1540809044]
+shape = SubResource("Rect_11")
+
+[node name="Wall12" type="StaticBody2D" parent="Collisions" unique_id=101976681]
+position = Vector2(80, 320)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall12" unique_id=64728705]
+shape = SubResource("Rect_12")
+
+[node name="Wall14" type="StaticBody2D" parent="Collisions" unique_id=1877458460]
+position = Vector2(336, 288)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall14" unique_id=1721763071]
+shape = SubResource("Rect_14")
+
+[node name="Wall16" type="StaticBody2D" parent="Collisions" unique_id=850723274]
+position = Vector2(592, 320)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall16" unique_id=2034833101]
+shape = SubResource("Rect_16")
+
+[node name="Wall18" type="StaticBody2D" parent="Collisions" unique_id=2098516063]
+position = Vector2(848, 288)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall18" unique_id=1092027982]
+shape = SubResource("Rect_18")
+
+[node name="Wall20" type="StaticBody2D" parent="Collisions" unique_id=964496245]
+position = Vector2(1104, 320)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall20" unique_id=814226217]
+shape = SubResource("Rect_20")
+
+[node name="Wall22" type="StaticBody2D" parent="Collisions" unique_id=379398164]
+position = Vector2(1360, 288)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall22" unique_id=864157257]
+shape = SubResource("Rect_22")
+
+[node name="Wall24" type="StaticBody2D" parent="Collisions" unique_id=1077129340]
+position = Vector2(1616, 320)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall24" unique_id=122535825]
+shape = SubResource("Rect_24")
+
+[node name="Wall26" type="StaticBody2D" parent="Collisions" unique_id=1434693262]
+position = Vector2(1872, 288)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall26" unique_id=121777305]
+shape = SubResource("Rect_26")
+
+[node name="Wall28" type="StaticBody2D" parent="Collisions" unique_id=648230490]
+position = Vector2(2128, 320)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall28" unique_id=1296948682]
+shape = SubResource("Rect_28")
+
+[node name="Wall30" type="StaticBody2D" parent="Collisions" unique_id=963016491]
+position = Vector2(2384, 288)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall30" unique_id=1288236827]
+shape = SubResource("Rect_30")
+
+[node name="Wall37" type="StaticBody2D" parent="Collisions" unique_id=2053105562]
+position = Vector2(32, 496)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall37" unique_id=853428453]
+shape = SubResource("Rect_37")
+
+[node name="Wall44" type="StaticBody2D" parent="Collisions" unique_id=1466770471]
+position = Vector2(384, 480)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall44" unique_id=1133432186]
+shape = SubResource("Rect_44")
+
+[node name="Wall47" type="StaticBody2D" parent="Collisions" unique_id=932097055]
+position = Vector2(896, 480)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall47" unique_id=1224894387]
+shape = SubResource("Rect_47")
+
+[node name="Wall50" type="StaticBody2D" parent="Collisions" unique_id=1840742793]
+position = Vector2(1408, 480)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall50" unique_id=154366712]
+shape = SubResource("Rect_50")
+
+[node name="Wall53" type="StaticBody2D" parent="Collisions" unique_id=656096425]
+position = Vector2(1920, 480)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall53" unique_id=968158786]
+shape = SubResource("Rect_53")
+
+[node name="Wall56" type="StaticBody2D" parent="Collisions" unique_id=2085321738]
+position = Vector2(2432, 480)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall56" unique_id=82653736]
+shape = SubResource("Rect_56")
+
+[node name="Wall63" type="StaticBody2D" parent="Collisions" unique_id=1476959916]
+position = Vector2(80, 688)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall63" unique_id=1541201813]
+shape = SubResource("Rect_63")
+
+[node name="Wall65" type="StaticBody2D" parent="Collisions" unique_id=1002180110]
+position = Vector2(592, 688)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall65" unique_id=529585622]
+shape = SubResource("Rect_65")
+
+[node name="Wall67" type="StaticBody2D" parent="Collisions" unique_id=496547686]
+position = Vector2(1104, 688)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall67" unique_id=28612575]
+shape = SubResource("Rect_67")
+
+[node name="Wall69" type="StaticBody2D" parent="Collisions" unique_id=1376606389]
+position = Vector2(1616, 688)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall69" unique_id=1252990489]
+shape = SubResource("Rect_69")
+
+[node name="Wall71" type="StaticBody2D" parent="Collisions" unique_id=335482258]
+position = Vector2(2128, 688)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall71" unique_id=380731845]
+shape = SubResource("Rect_71")
+
+[node name="Wall74" type="StaticBody2D" parent="Collisions" unique_id=1523091316]
+position = Vector2(336, 736)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall74" unique_id=1569360997]
+shape = SubResource("Rect_74")
+
+[node name="Wall77" type="StaticBody2D" parent="Collisions" unique_id=1787239858]
+position = Vector2(848, 736)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall77" unique_id=2065049756]
+shape = SubResource("Rect_77")
+
+[node name="Wall80" type="StaticBody2D" parent="Collisions" unique_id=681032871]
+position = Vector2(1360, 736)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall80" unique_id=1630962884]
+shape = SubResource("Rect_80")
+
+[node name="Wall83" type="StaticBody2D" parent="Collisions" unique_id=1146571748]
+position = Vector2(1872, 736)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall83" unique_id=355865646]
+shape = SubResource("Rect_83")
+
+[node name="Wall86" type="StaticBody2D" parent="Collisions" unique_id=680746617]
+position = Vector2(2384, 736)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall86" unique_id=480307850]
+shape = SubResource("Rect_86")
+
+[node name="Wall88" type="StaticBody2D" parent="Collisions" unique_id=690687251]
+position = Vector2(32, 848)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall88" unique_id=1428148155]
+shape = SubResource("Rect_88")
+
+[node name="Wall90" type="StaticBody2D" parent="Collisions" unique_id=2058621835]
+position = Vector2(544, 848)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall90" unique_id=1241763347]
+shape = SubResource("Rect_90")
+
+[node name="Wall92" type="StaticBody2D" parent="Collisions" unique_id=1355967442]
+position = Vector2(1056, 848)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall92" unique_id=172087944]
+shape = SubResource("Rect_92")
+
+[node name="Wall94" type="StaticBody2D" parent="Collisions" unique_id=822112064]
+position = Vector2(1568, 848)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall94" unique_id=1133929039]
+shape = SubResource("Rect_94")
+
+[node name="Wall96" type="StaticBody2D" parent="Collisions" unique_id=1220835951]
+position = Vector2(2080, 848)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall96" unique_id=144815993]
+shape = SubResource("Rect_96")
+
+[node name="Wall98" type="StaticBody2D" parent="Collisions" unique_id=1474797380]
+position = Vector2(1312, 976)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Wall98" unique_id=816745964]
+shape = SubResource("Rect_98")
+
+[node name="SouthCourtPlanter0" type="StaticBody2D" parent="Collisions" unique_id=810420777]
+position = Vector2(240, 882)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/SouthCourtPlanter0" unique_id=1252649848]
+shape = SubResource("RectangleShape2D_7es4l")
+
+[node name="SouthCourtPlanter1" type="StaticBody2D" parent="Collisions" unique_id=752691894]
+position = Vector2(752, 882)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/SouthCourtPlanter1" unique_id=1765472470]
+shape = SubResource("RectangleShape2D_qajf7")
+
+[node name="SouthCourtPlanter2" type="StaticBody2D" parent="Collisions" unique_id=210584656]
+position = Vector2(1264, 882)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/SouthCourtPlanter2" unique_id=996773349]
+shape = SubResource("RectangleShape2D_solnl")
+
+[node name="SouthCourtPlanter3" type="StaticBody2D" parent="Collisions" unique_id=144903184]
+position = Vector2(1776, 882)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/SouthCourtPlanter3" unique_id=1286369773]
+shape = SubResource("RectangleShape2D_h26u3")
+
+[node name="SouthCourtPlanter4" type="StaticBody2D" parent="Collisions" unique_id=2075878642]
+position = Vector2(2288, 882)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/SouthCourtPlanter4" unique_id=2029647493]
+shape = SubResource("RectangleShape2D_8a4h3")
+
+[node name="Walkable" type="Node2D" parent="." unique_id=1496752982]
+
+[node name="Region2" type="StaticBody2D" parent="Walkable" unique_id=1468810554]
+position = Vector2(288, 176)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region2" unique_id=1570395146]
+shape = SubResource("Rect_2")
+
+[node name="Region4" type="StaticBody2D" parent="Walkable" unique_id=1326432602]
+position = Vector2(800, 176)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region4" unique_id=1021960484]
+shape = SubResource("Rect_4")
+
+[node name="Region6" type="StaticBody2D" parent="Walkable" unique_id=1034466643]
+position = Vector2(1312, 176)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region6" unique_id=458269724]
+shape = SubResource("Rect_6")
+
+[node name="Region8" type="StaticBody2D" parent="Walkable" unique_id=2015031829]
+position = Vector2(1824, 176)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region8" unique_id=856581898]
+shape = SubResource("Rect_8")
+
+[node name="Region10" type="StaticBody2D" parent="Walkable" unique_id=770497551]
+position = Vector2(2336, 176)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region10" unique_id=141376747]
+shape = SubResource("Rect_10")
+
+[node name="Region13" type="StaticBody2D" parent="Walkable" unique_id=596256883]
+position = Vector2(208, 288)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region13" unique_id=451328731]
+shape = SubResource("Rect_13")
+
+[node name="Region15" type="StaticBody2D" parent="Walkable" unique_id=134181520]
+position = Vector2(464, 288)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region15" unique_id=1720185823]
+shape = SubResource("Rect_15")
+
+[node name="Region17" type="StaticBody2D" parent="Walkable" unique_id=1891101490]
+position = Vector2(720, 288)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region17" unique_id=1920450478]
+shape = SubResource("Rect_17")
+
+[node name="Region19" type="StaticBody2D" parent="Walkable" unique_id=2122087555]
+position = Vector2(976, 288)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region19" unique_id=478782785]
+shape = SubResource("Rect_19")
+
+[node name="Region21" type="StaticBody2D" parent="Walkable" unique_id=631473553]
+position = Vector2(1232, 288)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region21" unique_id=504357166]
+shape = SubResource("Rect_21")
+
+[node name="Region23" type="StaticBody2D" parent="Walkable" unique_id=2054510477]
+position = Vector2(1488, 288)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region23" unique_id=1186955040]
+shape = SubResource("Rect_23")
+
+[node name="Region25" type="StaticBody2D" parent="Walkable" unique_id=2121628868]
+position = Vector2(1744, 288)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region25" unique_id=494169498]
+shape = SubResource("Rect_25")
+
+[node name="Region27" type="StaticBody2D" parent="Walkable" unique_id=401230599]
+position = Vector2(2000, 288)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region27" unique_id=1639019816]
+shape = SubResource("Rect_27")
+
+[node name="Region29" type="StaticBody2D" parent="Walkable" unique_id=585934279]
+position = Vector2(2256, 288)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region29" unique_id=1374564287]
+shape = SubResource("Rect_29")
+
+[node name="Region31" type="StaticBody2D" parent="Walkable" unique_id=947483689]
+position = Vector2(2512, 288)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region31" unique_id=1519383160]
+shape = SubResource("Rect_31")
+
+[node name="Region32" type="StaticBody2D" parent="Walkable" unique_id=1923581062]
+position = Vector2(336, 352)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region32" unique_id=1622976756]
+shape = SubResource("Rect_32")
+
+[node name="Region33" type="StaticBody2D" parent="Walkable" unique_id=1498696141]
+position = Vector2(848, 352)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region33" unique_id=716599189]
+shape = SubResource("Rect_33")
+
+[node name="Region34" type="StaticBody2D" parent="Walkable" unique_id=141745151]
+position = Vector2(1360, 352)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region34" unique_id=1392763365]
+shape = SubResource("Rect_34")
+
+[node name="Region35" type="StaticBody2D" parent="Walkable" unique_id=2004818086]
+position = Vector2(1872, 352)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region35" unique_id=2070583670]
+shape = SubResource("Rect_35")
+
+[node name="Region36" type="StaticBody2D" parent="Walkable" unique_id=549545411]
+position = Vector2(2384, 352)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region36" unique_id=853815161]
+shape = SubResource("Rect_36")
+
+[node name="Region38" type="StaticBody2D" parent="Walkable" unique_id=313849398]
+position = Vector2(320, 416)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region38" unique_id=327832829]
+shape = SubResource("Rect_38")
+
+[node name="Region39" type="StaticBody2D" parent="Walkable" unique_id=1162217463]
+position = Vector2(832, 416)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region39" unique_id=1549788821]
+shape = SubResource("Rect_39")
+
+[node name="Region40" type="StaticBody2D" parent="Walkable" unique_id=1117444326]
+position = Vector2(1344, 416)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region40" unique_id=306488265]
+shape = SubResource("Rect_40")
+
+[node name="Region41" type="StaticBody2D" parent="Walkable" unique_id=490326824]
+position = Vector2(1856, 416)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region41" unique_id=1786836369]
+shape = SubResource("Rect_41")
+
+[node name="Region42" type="StaticBody2D" parent="Walkable" unique_id=1997976140]
+position = Vector2(2336, 416)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region42" unique_id=814454565]
+shape = SubResource("Rect_42")
+
+[node name="Region43" type="StaticBody2D" parent="Walkable" unique_id=1535955917]
+position = Vector2(208, 480)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region43" unique_id=2037471164]
+shape = SubResource("Rect_43")
+
+[node name="Region45" type="StaticBody2D" parent="Walkable" unique_id=453538876]
+position = Vector2(496, 480)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region45" unique_id=545064803]
+shape = SubResource("Rect_45")
+
+[node name="Region46" type="StaticBody2D" parent="Walkable" unique_id=913985997]
+position = Vector2(720, 480)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region46" unique_id=1804205985]
+shape = SubResource("Rect_46")
+
+[node name="Region48" type="StaticBody2D" parent="Walkable" unique_id=845809388]
+position = Vector2(1008, 480)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region48" unique_id=479628399]
+shape = SubResource("Rect_48")
+
+[node name="Region49" type="StaticBody2D" parent="Walkable" unique_id=302101285]
+position = Vector2(1232, 480)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region49" unique_id=2051571268]
+shape = SubResource("Rect_49")
+
+[node name="Region51" type="StaticBody2D" parent="Walkable" unique_id=1426703344]
+position = Vector2(1520, 480)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region51" unique_id=1563328838]
+shape = SubResource("Rect_51")
+
+[node name="Region52" type="StaticBody2D" parent="Walkable" unique_id=1308504475]
+position = Vector2(1744, 480)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region52" unique_id=961349462]
+shape = SubResource("Rect_52")
+
+[node name="Region54" type="StaticBody2D" parent="Walkable" unique_id=2069463546]
+position = Vector2(2032, 480)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region54" unique_id=283471273]
+shape = SubResource("Rect_54")
+
+[node name="Region55" type="StaticBody2D" parent="Walkable" unique_id=489234093]
+position = Vector2(2256, 480)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region55" unique_id=344755443]
+shape = SubResource("Rect_55")
+
+[node name="Region57" type="StaticBody2D" parent="Walkable" unique_id=1629371134]
+position = Vector2(2512, 480)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region57" unique_id=1536076818]
+shape = SubResource("Rect_57")
+
+[node name="Region58" type="StaticBody2D" parent="Walkable" unique_id=689031298]
+position = Vector2(320, 560)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region58" unique_id=393547187]
+shape = SubResource("Rect_58")
+
+[node name="Region59" type="StaticBody2D" parent="Walkable" unique_id=405797067]
+position = Vector2(832, 560)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region59" unique_id=1843678056]
+shape = SubResource("Rect_59")
+
+[node name="Region60" type="StaticBody2D" parent="Walkable" unique_id=792672065]
+position = Vector2(1344, 560)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region60" unique_id=2130812805]
+shape = SubResource("Rect_60")
+
+[node name="Region61" type="StaticBody2D" parent="Walkable" unique_id=436561588]
+position = Vector2(1856, 560)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region61" unique_id=1517429899]
+shape = SubResource("Rect_61")
+
+[node name="Region62" type="StaticBody2D" parent="Walkable" unique_id=646005998]
+position = Vector2(2336, 560)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region62" unique_id=1681723050]
+shape = SubResource("Rect_62")
+
+[node name="Region64" type="StaticBody2D" parent="Walkable" unique_id=944934693]
+position = Vector2(336, 656)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region64" unique_id=526194437]
+shape = SubResource("Rect_64")
+
+[node name="Region66" type="StaticBody2D" parent="Walkable" unique_id=413981624]
+position = Vector2(848, 656)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region66" unique_id=1745095638]
+shape = SubResource("Rect_66")
+
+[node name="Region68" type="StaticBody2D" parent="Walkable" unique_id=1878801129]
+position = Vector2(1360, 656)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region68" unique_id=534416338]
+shape = SubResource("Rect_68")
+
+[node name="Region70" type="StaticBody2D" parent="Walkable" unique_id=461746281]
+position = Vector2(1872, 656)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region70" unique_id=1506972371]
+shape = SubResource("Rect_70")
+
+[node name="Region72" type="StaticBody2D" parent="Walkable" unique_id=1195308400]
+position = Vector2(2384, 656)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region72" unique_id=69946970]
+shape = SubResource("Rect_72")
+
+[node name="Region73" type="StaticBody2D" parent="Walkable" unique_id=781550556]
+position = Vector2(208, 736)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region73" unique_id=910225893]
+shape = SubResource("Rect_73")
+
+[node name="Region75" type="StaticBody2D" parent="Walkable" unique_id=855533773]
+position = Vector2(464, 736)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region75" unique_id=775212694]
+shape = SubResource("Rect_75")
+
+[node name="Region76" type="StaticBody2D" parent="Walkable" unique_id=916245452]
+position = Vector2(720, 736)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region76" unique_id=645564746]
+shape = SubResource("Rect_76")
+
+[node name="Region78" type="StaticBody2D" parent="Walkable" unique_id=392362820]
+position = Vector2(976, 736)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region78" unique_id=110069430]
+shape = SubResource("Rect_78")
+
+[node name="Region79" type="StaticBody2D" parent="Walkable" unique_id=1262426297]
+position = Vector2(1232, 736)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region79" unique_id=2108905431]
+shape = SubResource("Rect_79")
+
+[node name="Region81" type="StaticBody2D" parent="Walkable" unique_id=1443490047]
+position = Vector2(1488, 736)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region81" unique_id=1439816140]
+shape = SubResource("Rect_81")
+
+[node name="Region82" type="StaticBody2D" parent="Walkable" unique_id=2063170311]
+position = Vector2(1744, 736)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region82" unique_id=1767371338]
+shape = SubResource("Rect_82")
+
+[node name="Region84" type="StaticBody2D" parent="Walkable" unique_id=2079562163]
+position = Vector2(2000, 736)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region84" unique_id=2048045635]
+shape = SubResource("Rect_84")
+
+[node name="Region85" type="StaticBody2D" parent="Walkable" unique_id=1611972839]
+position = Vector2(2256, 736)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region85" unique_id=2071543220]
+shape = SubResource("Rect_85")
+
+[node name="Region87" type="StaticBody2D" parent="Walkable" unique_id=1061520750]
+position = Vector2(2512, 736)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region87" unique_id=1823221793]
+shape = SubResource("Rect_87")
+
+[node name="Region89" type="StaticBody2D" parent="Walkable" unique_id=1543086326]
+position = Vector2(288, 848)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region89" unique_id=2060855677]
+shape = SubResource("Rect_89")
+
+[node name="Region91" type="StaticBody2D" parent="Walkable" unique_id=1830329999]
+position = Vector2(800, 848)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region91" unique_id=602551677]
+shape = SubResource("Rect_91")
+
+[node name="Region93" type="StaticBody2D" parent="Walkable" unique_id=219815374]
+position = Vector2(1312, 848)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region93" unique_id=1703027509]
+shape = SubResource("Rect_93")
+
+[node name="Region95" type="StaticBody2D" parent="Walkable" unique_id=831964035]
+position = Vector2(1824, 848)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region95" unique_id=1256197334]
+shape = SubResource("Rect_95")
+
+[node name="Region97" type="StaticBody2D" parent="Walkable" unique_id=1946984963]
+position = Vector2(2336, 848)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Region97" unique_id=1928742293]
+shape = SubResource("Rect_97")
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=32263442]
+
+[node name="Arrival" type="Marker2D" parent="SpawnPoints" unique_id=1331068597]
+position = Vector2(176, 528)
+
+[node name="Objectives" type="Node2D" parent="." unique_id=630546698]
+
+[node name="street_guide" type="Marker2D" parent="Objectives" unique_id=350733163]
+position = Vector2(304, 616)
+metadata/dialogue_id = "wuhan.optional.optics_valley_pedestrian_street.street_guide"
+
+[node name="snack_seller" type="Marker2D" parent="Objectives" unique_id=910131158]
+position = Vector2(816, 616)
+metadata/dialogue_id = "wuhan.optional.optics_valley_pedestrian_street.snack_seller"
+
+[node name="student_shopper" type="Marker2D" parent="Objectives" unique_id=295000544]
+position = Vector2(1328, 616)
+metadata/dialogue_id = "wuhan.optional.optics_valley_pedestrian_street.student_shopper"
+
+[node name="street_musician" type="Marker2D" parent="Objectives" unique_id=1714981941]
+position = Vector2(1872, 616)
+metadata/dialogue_id = "wuhan.optional.optics_valley_pedestrian_street.street_musician"
+
+[node name="Exits" type="Node2D" parent="." unique_id=569460378]
+
+[node name="To_wuhan_campus_1" type="Marker2D" parent="Exits" unique_id=1644044594]
+position = Vector2(176, 176)
+metadata/destination = "wuhan_station"
+
+[node name="To_optics_valley_skybridge_2" type="Marker2D" parent="Exits" unique_id=322723804]
+position = Vector2(1456, 816)
+metadata/destination = "optics_valley_skybridge"
+
+[node name="To_optics_valley_skybridge_3" type="Marker2D" parent="Exits" unique_id=969115245]
+position = Vector2(688, 176)
+metadata/destination = "optics_valley_skybridge"
