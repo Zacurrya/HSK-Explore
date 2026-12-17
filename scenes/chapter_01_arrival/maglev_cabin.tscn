@@ -70,35 +70,35 @@ texture = ExtResource("left_rack")
 centered = false
 
 [node name="StarboardRack" type="Sprite2D" parent="Environment"]
-position = Vector2(384, 0)
+position = Vector2(392, 0)
 texture = ExtResource("right_rack")
 centered = false
 
 [node name="LeftWindow1" type="Node2D" parent="Environment"]
-position = Vector2(0, 69)
+position = Vector2(0, 84)
 
 [node name="Pudong" type="Sprite2D" parent="Environment/LeftWindow1"]
-position = Vector2(10, 6)
+position = Vector2(16, 14)
 material = SubResource("LeftWindow1")
 texture = ExtResource("Lights")
 centered = false
 region_enabled = true
-region_rect = Rect2(0, 0, 66, 78)
+region_rect = Rect2(0, 0, 54, 70)
 
 [node name="Frame" type="Sprite2D" parent="Environment/LeftWindow1"]
 texture = ExtResource("sill")
 centered = false
 
 [node name="RightWindow1" type="Node2D" parent="Environment"]
-position = Vector2(552, 69)
+position = Vector2(552, 84)
 
 [node name="Pudong" type="Sprite2D" parent="Environment/RightWindow1"]
-position = Vector2(12, 6)
+position = Vector2(18, 14)
 material = SubResource("RightWindow1")
 texture = ExtResource("Lights")
 centered = false
 region_enabled = true
-region_rect = Rect2(0, 0, 66, 78)
+region_rect = Rect2(0, 0, 54, 70)
 
 [node name="Frame" type="Sprite2D" parent="Environment/RightWindow1"]
 texture = ExtResource("sill")
@@ -106,30 +106,30 @@ centered = false
 flip_h = true
 
 [node name="LeftWindow2" type="Node2D" parent="Environment"]
-position = Vector2(0, 173)
+position = Vector2(0, 182)
 
 [node name="Pudong" type="Sprite2D" parent="Environment/LeftWindow2"]
-position = Vector2(10, 6)
+position = Vector2(16, 14)
 material = SubResource("LeftWindow2")
 texture = ExtResource("Lights")
 centered = false
 region_enabled = true
-region_rect = Rect2(0, 0, 66, 78)
+region_rect = Rect2(0, 0, 54, 70)
 
 [node name="Frame" type="Sprite2D" parent="Environment/LeftWindow2"]
 texture = ExtResource("sill")
 centered = false
 
 [node name="RightWindow2" type="Node2D" parent="Environment"]
-position = Vector2(552, 173)
+position = Vector2(552, 182)
 
 [node name="Pudong" type="Sprite2D" parent="Environment/RightWindow2"]
-position = Vector2(12, 6)
+position = Vector2(18, 14)
 material = SubResource("RightWindow2")
 texture = ExtResource("Lights")
 centered = false
 region_enabled = true
-region_rect = Rect2(0, 0, 66, 78)
+region_rect = Rect2(0, 0, 54, 70)
 
 [node name="Frame" type="Sprite2D" parent="Environment/RightWindow2"]
 texture = ExtResource("sill")
@@ -137,30 +137,30 @@ centered = false
 flip_h = true
 
 [node name="LeftWindow3" type="Node2D" parent="Environment"]
-position = Vector2(0, 277)
+position = Vector2(0, 280)
 
 [node name="Pudong" type="Sprite2D" parent="Environment/LeftWindow3"]
-position = Vector2(10, 6)
+position = Vector2(16, 14)
 material = SubResource("LeftWindow3")
 texture = ExtResource("Lights")
 centered = false
 region_enabled = true
-region_rect = Rect2(0, 0, 66, 78)
+region_rect = Rect2(0, 0, 54, 70)
 
 [node name="Frame" type="Sprite2D" parent="Environment/LeftWindow3"]
 texture = ExtResource("sill")
 centered = false
 
 [node name="RightWindow3" type="Node2D" parent="Environment"]
-position = Vector2(552, 277)
+position = Vector2(552, 280)
 
 [node name="Pudong" type="Sprite2D" parent="Environment/RightWindow3"]
-position = Vector2(12, 6)
+position = Vector2(18, 14)
 material = SubResource("RightWindow3")
 texture = ExtResource("Lights")
 centered = false
 region_enabled = true
-region_rect = Rect2(0, 0, 66, 78)
+region_rect = Rect2(0, 0, 54, 70)
 
 [node name="Frame" type="Sprite2D" parent="Environment/RightWindow3"]
 texture = ExtResource("sill")
@@ -170,7 +170,7 @@ flip_h = true
 [node name="NPCs" type="Node2D" parent="."]
 
 [node name="Girl" type="Node2D" parent="NPCs"]
-position = Vector2(118, 78)
+position = Vector2(118, 90)
 metadata/pedestrian_solid = false
 metadata/look = [1, 0, 3, 0, 1, 0, 3]
 
@@ -220,7 +220,7 @@ texture = ExtResource("armrests")
 centered = false
 
 [node name="Mother" type="Node2D" parent="NPCs"]
-position = Vector2(178, 78)
+position = Vector2(178, 90)
 metadata/pedestrian_solid = false
 metadata/look = [1, 0, 1, 0, 4, 1, 0]
 
@@ -253,7 +253,7 @@ texture = ExtResource("armrests")
 centered = false
 
 [node name="Player" type="Node2D" parent="NPCs"]
-position = Vector2(238, 78)
+position = Vector2(238, 90)
 metadata/pedestrian_solid = false
 metadata/look = []
 
@@ -298,7 +298,7 @@ texture = ExtResource("armrests")
 centered = false
 
 [node name="Empty3" type="Node2D" parent="NPCs"]
-position = Vector2(402, 78)
+position = Vector2(402, 90)
 metadata/pedestrian_solid = false
 
 [node name="Seat" type="Sprite2D" parent="NPCs/Empty3"]
@@ -317,7 +317,7 @@ texture = ExtResource("armrests")
 centered = false
 
 [node name="Reader" type="Node2D" parent="NPCs"]
-position = Vector2(462, 78)
+position = Vector2(462, 90)
 metadata/pedestrian_solid = false
 metadata/look = [2, 0, 5, 0, 0, 2, 1]
 
@@ -349,7 +349,7 @@ texture = ExtResource("armrests")
 centered = false
 
 [node name="Grandpa" type="Node2D" parent="NPCs"]
-position = Vector2(522, 78)
+position = Vector2(522, 90)
 metadata/pedestrian_solid = false
 metadata/look = [1, 0, 2, 4, 1, 1, 0]
 
@@ -376,7 +376,7 @@ texture = ExtResource("armrests")
 centered = false
 
 [node name="Student" type="Node2D" parent="NPCs"]
-position = Vector2(118, 182)
+position = Vector2(118, 188)
 metadata/pedestrian_solid = false
 metadata/look = [2, 0, 4, 1, 2, 2, 2]
 
@@ -403,7 +403,7 @@ texture = ExtResource("armrests")
 centered = false
 
 [node name="Empty7" type="Node2D" parent="NPCs"]
-position = Vector2(178, 182)
+position = Vector2(178, 188)
 metadata/pedestrian_solid = false
 
 [node name="Seat" type="Sprite2D" parent="NPCs/Empty7"]
@@ -417,7 +417,7 @@ texture = ExtResource("armrests")
 centered = false
 
 [node name="Commuter" type="Node2D" parent="NPCs"]
-position = Vector2(238, 182)
+position = Vector2(238, 188)
 metadata/pedestrian_solid = false
 metadata/look = [1, 0, 5, 0, 1, 1, 2]
 
@@ -444,7 +444,7 @@ texture = ExtResource("armrests")
 centered = false
 
 [node name="Passenger" type="Node2D" parent="NPCs"]
-position = Vector2(402, 182)
+position = Vector2(402, 188)
 metadata/pedestrian_solid = false
 metadata/look = [4, 0, 8, 0, 2, 0, 0]
 
@@ -471,7 +471,7 @@ texture = ExtResource("armrests")
 centered = false
 
 [node name="Empty10" type="Node2D" parent="NPCs"]
-position = Vector2(462, 182)
+position = Vector2(462, 188)
 metadata/pedestrian_solid = false
 
 [node name="Seat" type="Sprite2D" parent="NPCs/Empty10"]
@@ -485,7 +485,7 @@ texture = ExtResource("armrests")
 centered = false
 
 [node name="Visitor" type="Node2D" parent="NPCs"]
-position = Vector2(522, 182)
+position = Vector2(522, 188)
 metadata/pedestrian_solid = false
 metadata/look = [0, 0, 0, 1, 3, 1, 0]
 
@@ -645,12 +645,12 @@ texture = ExtResource("cart")
 centered = false
 
 [node name="Speech" type="Sprite2D" parent="NPCs/Service"]
-position = Vector2(-40, -24)
+position = Vector2(-40, -13)
 texture = ExtResource("speech")
 centered = false
 
 [node name="Connector" type="Sprite2D" parent="."]
-position = Vector2(256, 0)
+position = Vector2(248, 0)
 texture = ExtResource("vestibule")
 centered = false
 
@@ -663,13 +663,13 @@ centered = false
 [node name="Exits" type="Node2D" parent="."]
 
 [node name="PlayerSeat" type="Marker2D" parent="SpawnPoints"]
-position = Vector2(238, 143)
+position = Vector2(238, 155)
 
 [node name="FromVestibule" type="Marker2D" parent="SpawnPoints"]
 position = Vector2(320, -88)
 
 [node name="ServeRow" type="Marker2D" parent="Objectives"]
-position = Vector2(320, 107)
+position = Vector2(320, 124)
 
 [node name="ContinueDownAisle" type="Marker2D" parent="Exits"]
 position = Vector2(320, 425)

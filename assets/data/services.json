@@ -48,10 +48,13 @@
       "？"
     ],
     "whisper": "“She’s offering you water. Hear that yào? Say wǒ yào, then what you’d like.”",
-    "bread_hint": "“Fancy a roll instead? Swap the word for water with this one.”",
+    "bread_hint": "“You can use this word to ask for a roll instead.”",
     "responses": [
       {
         "item": "water",
+        "intent": "Take water",
+        "goal": "Ask her for water.",
+        "hint": "Think of 水, the drink you learned at the airport.",
         "line": "我要水，谢谢。",
         "reading": "wǒ yào shuǐ _ xiè xie _",
         "meaning": "I want water, thank you.",
@@ -59,6 +62,9 @@
       },
       {
         "item": "bread",
+        "intent": "Get a roll",
+        "goal": "Ask her for a bread roll instead.",
+        "hint": "Her mum’s word for a roll was 面包.",
         "line": "我要面包，谢谢。",
         "reading": "wǒ yào miàn bāo _ xiè xie _",
         "meaning": "I want bread, thank you.",
@@ -66,6 +72,9 @@
       },
       {
         "item": "decline",
+        "intent": "No snack",
+        "goal": "Politely turn down the offer.",
+        "hint": "不 before 要 switches ‘want’ to ‘don’t want’.",
         "line": "不要，谢谢。",
         "reading": "bú yào _ xiè xie _",
         "meaning": "I don’t want any, thank you.",

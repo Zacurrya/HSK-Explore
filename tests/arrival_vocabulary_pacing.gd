@@ -70,15 +70,17 @@ func _test() -> void:
 	# Allow the assisted request without unlocking the shop vocabulary.
 	game.maglev_lesson.tip()
 	for step in 12:
-		if _button("I want water, thank you.") != null:
+		if _button("Take water") != null:
 			break
 		if game.lessons.target:
 			_press(game.lessons.target)
 		else:
 			_press("Continue")
-	assert(_button("I want water, thank you.") != null and _button("I don’t want any, thank you.") != null)
-	assert(_button("I want bread, thank you.") != null and not game.book.records.has("面包"))
-	_press("I want bread, thank you.")
+	assert(_button("Take water") != null and _button("No snack") != null)
+	assert(_button("Get a roll") != null and not game.book.records.has("面包"))
+	_press("Get a roll")
+	assert(_button("我要面包，谢谢。") != null and _button("I want bread, thank you.") == null)
+	_press("我要面包，谢谢。")
 	assert(not game.book.records.has("面包") and not game.book.records.has("包"))
 	assert(not game.book.route.parts.has("面包"))
 	await game.hotel_journey._night_shop_arrival()

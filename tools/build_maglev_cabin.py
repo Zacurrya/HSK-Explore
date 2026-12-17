@@ -164,45 +164,63 @@ def luggage(x,y,w,h,color):
 
 
 def shelf():
+    global im
     for side in (0,1):
-        canvas(256,69,SILVER)
-        rect(0,0,255,3,INK)
-        rect(0,4,255,5,STEEL)
-        rect(0,6,255,14,WARM)
-        rect(0,7,255,10,IVORY)
-        rect(0,14,255,16,'#cfb590')
-        panel(9,18,247,50,[STEEL,DARK,INK,DARK],4)
-        rect(14,21,242,28,'#222945')
-        groups = [[(20,35,15,'#b65045'),(59,48,20,'#9f704b'),(132,26,14,JADE),(164,34,16,'#707b8e'),(204,33,13,'#695373')],
-                  [(20,44,17,'#c28339'),(67,31,16,'#577b96'),(125,36,14,'#48937b'),(166,28,13,'#b15145'),(196,40,19,'#824954')]]
-        for x,w,h,c in groups[side]: luggage(x,45-h,w,h,c)
-        for y,c in [(39,INK),(40,SILVER),(41,STEEL),(42,DARK),(45,STEEL),(46,IVORY),(48,STEEL),(49,MID),(51,IVORY),(55,STEEL),(56,DARK),(63,MID),(64,DARK)]:
-            rect(0,y,255,y,c)
-        for x in (0,112,250):
-            rect(x,0,x+5,55,MID)
-            rect(x+1,2,x+4,53,SILVER)
-            rect(x+1,6,x+3,13,STEEL)
-        rect(0,57,255,62,'#2c486a')
-        for x in range(0,254,4): line([(x,58),(x,61)],DARK)
-        rect(0,65,255,68,'#364660')
+        canvas(248,92)
+        # The top of the bulkhead sweeps into the sidewall. The open racks
+        # stand clear of the central gangway; the front lip holds each bag.
+        poly([(0,0),(247,0),(247,51),(222,76),(0,87)],'#bccbd0')
+        poly([(0,0),(247,0),(247,12),(0,11)],'#e5e4d8')
+        line([(0,13),(247,14)],'#e8efeb',2)
+        line([(7,20),(242,22)],'#a0afb7',2)
+        bevel(16,27,233,71,'#647983',9)
+        panel(21,30,230,65,['#72858d','#3c4e60','#45596d'],7)
+        poly([(26,48),(224,48),(228,62),(24,66)],'#9daeb4')
+        line([(27,61),(221,60)],'#758895',2)
+        for x in range(32,226,15):
+            line([(x,51),(x+3,59)],'#778c98',1)
+        if side == 0:
+            luggage(48,39,29,21,'#79615e')
+            luggage(90,43,46,16,'#49818a')
+            luggage(181,45,25,15,'#8667a0')
+        else:
+            luggage(35,43,36,17,'#9d7554')
+            luggage(136,39,42,21,'#607692')
+        for x in (18,105,227):
+            line([(x,46),(x-4,68)],'#8598a5',3)
+            line([(x+1,47),(x-3,67)],'#cbd7d9')
+        poly([(20,60),(225,58),(229,64),(222,72),(25,75),(18,70)],'#667f91')
+        poly([(24,62),(222,60),(223,64),(218,67),(28,70),(23,68)],'#bad0d6')
+        line([(29,71),(217,68)],'#dfebe5')
+        line([(26,77),(219,74)],'#748a96',2)
+        # Shadow and washed ceiling illumination appear on the bulkhead,
+        # not on the glass or inside the open shelf.
+        line([(0,87),(224,77),(246,55)],'#7e95a0',2)
+        if side: im = im.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
         save(PARTS+('left' if not side else 'right')+'_rack.png')
-    canvas(128,72,MID)
-    panel(3,0,124,71,[INK,STEEL,SILVER,DARK,MID],5)
-    for x in [10,65]:
-        panel(x,8,x+52,66,[INK,STEEL,SILVER,'#dae0da'],3)
-        panel(x+8,24,x+44,59,[STEEL,DARK,INK,'#24456a'],4)
-        poly([(x+13,31),(x+36,31),(x+29,41),(x+13,51)],'#3c6381')
-        rect(x+16,63,x+36,64,STEEL)
-    rect(62,0,65,66,DARK)
-    panel(5,1,122,26,[INK,STEEL,'#253049',INK],3)
+    canvas(144,104)
+    panel(0,14,143,103,['#7d919e','#a8b9bf','#d3ded8'],11)
+    panel(6,20,137,99,['#8a9fa7','#879ca3','#41596b',INK,'#37556d'],9)
+    for x in (14,73):
+        panel(x,29,x+56,93,['#536b78','#cfdbd8','#b2c5c6','#cad6d1'],3)
+        panel(x+7,36,x+49,69,['#728c99','#2a415a','#426383','#4d6886'],5)
+        poly([(x+10,43),(x+35,37),(x+47,38),(x+14,53)],'#708da2')
+        line([(x+13,62),(x+47,54)],'#648aa2')
+        line([(x+4,82),(x+52,82)],'#87a0aa')
+        rect(x+5,90,x+51,92,'#91a7ae')
+    rect(71,28,72,94,'#465f70')
+    panel(61,71,82,78,['#657e8c','#dfebdf','#b1cbd3'],2)
+    rect(67,73,69,75,'#405970')
+    rect(74,73,76,75,'#405970')
+    rect(8,96,135,97,'#4b697d')
+    rect(11,98,132,98,'#a3b3b7')
+    rect(18,100,125,101,'#455f7a')
+    panel(11,1,132,25,['#a1b3ba','#67818f','#293b50',INK],5)
     d=ImageDraw.Draw(im)
     d.fontmode='1'
-    d.text((12,14),'龙阳路',anchor='lm',fill=AQUA,font=ImageFont.truetype(str(ROOT/'assets/art/ui/fonts/fusion/hanzi.otf'),12))
-    d.text((60,14),'300',anchor='lm',fill=SUN,font=ImageFont.truetype(str(ROOT/'assets/art/ui/fonts/pixelify_sans.ttf'),15))
-    d.text((89,15),'km/h',anchor='lm',fill=CREAM,font=ImageFont.truetype(str(ROOT/'assets/art/ui/fonts/pixelify_sans.ttf'),10))
-    rect(6,67,121,67,STEEL)
-    rect(8,68,119,68,SILVER)
-    rect(6,70,121,71,DARK)
+    d.text((20,14),'龙阳路',anchor='lm',fill=AQUA,font=ImageFont.truetype(str(ROOT/'assets/art/ui/fonts/fusion/hanzi.otf'),12))
+    d.text((70,14),'300',anchor='lm',fill=SUN,font=ImageFont.truetype(str(ROOT/'assets/art/ui/fonts/pixelify_sans.ttf'),15))
+    d.text((99,14),'km/h',anchor='lm',fill=CREAM,font=ImageFont.truetype(str(ROOT/'assets/art/ui/fonts/pixelify_sans.ttf'),10))
     save(PARTS+'vestibule.png')
 
 
@@ -235,24 +253,26 @@ def windows():
         rect(x-1,112,x+2,113,IVORY)
         rect(x+19,148,x+46,148,SUN)
     save(WINDOW)
-    canvas(88,104,MID)
-    rect(0,0,7,103,INK)
-    rect(5,0,15,103,STEEL)
-    rect(13,0,76,103,'#d8dcd7')
-    rect(79,0,86,103,STEEL)
-    rect(80,0,83,103,SILVER)
-    rect(84,0,86,103,DARK)
-    rect(87,0,87,103,INK)
-    panel(6,2,79,89,[IVORY,SILVER,STEEL,DARK,INK],8)
-    bevel(11,7,74,82,'#00000000',4)
-    for i in (0,7):
-        line([(13+i,32),(33+i,8)],'#add3ef38',3)
-        line([(41+i,81),(72,42+i)],'#d1e2f323',2)
-    rect(8,88,80,90,IVORY)
-    rect(9,91,79,92,STEEL)
-    rect(12,93,76,95,MID)
-    for x in range(15,73,3): line([(x,93),(x,95)],DARK)
-    rect(12,97,76,101,SILVER)
+    canvas(88,98,'#718592')
+    # A continuous off-white wall moulding, not six free-floating picture
+    # frames. The glass recess is deeper on the aisle-facing edge.
+    rect(0,0,5,97,'#445e73')
+    rect(5,0,75,97,'#a7bbc1')
+    poly([(12,0),(78,0),(77,97),(12,97)],'#d8e1d9')
+    poly([(77,0),(87,0),(87,97),(78,97)],'#9bafb5')
+    rect(84,0,87,97,'#566f83')
+    rect(86,0,87,97,'#3e5770')
+    line([(6,0),(80,0)],'#c6d1cf')
+    line([(8,97),(84,97)],'#879ca7')
+    poly([(15,11),(25,7),(69,17),(77,24),(76,73),(70,80),(24,91),(14,86),(10,77),(10,21)],'#879ca6')
+    poly([(17,14),(25,10),(66,20),(73,26),(73,71),(67,77),(24,87),(17,82),(13,75),(13,23)],'#394e64')
+    poly([(20,18),(26,14),(64,23),(69,27),(69,70),(64,74),(25,83),(19,79),(16,74),(16,25)],'#00000000')
+    # Glints live on the pane. Neither these nor the walls scroll with terrain.
+    line([(19,44),(38,20)],'#bcd5ee30',2)
+    line([(21,51),(45,23)],'#a7c6e61b')
+    line([(53,76),(68,62)],'#98bacd29')
+    line([(20,82),(25,85),(65,76)],'#598092')
+    line([(22,91),(72,81)],'#f5f0dd',2)
     save(PARTS+'sill.png')
 
 
@@ -343,7 +363,7 @@ metadata/scroll_x = false''']
         for x,idx in enumerate([7,0,0,0,0,0,0,0,2,3,4,5,0,0,0,0,0,0,0,0]):
             data.extend(pack('<hhhhhh',x,y,0,idx,0,0))
     node('Carpet','Environment','TileMapLayer',extra=f'tile_map_data = PackedByteArray("{b64encode(data).decode()}")\ntile_set = ExtResource("Kit")')
-    for name,x,part_name in [('PortRack',0,'left_rack'),('StarboardRack',384,'right_rack')]:
+    for name,x,part_name in [('PortRack',0,'left_rack'),('StarboardRack',392,'right_rack')]:
         part('Environment',name,part_name,x,0)
     for row in range(3):
         for side,start in (('Left',0),('Right',552)):
@@ -353,13 +373,13 @@ metadata/scroll_x = false''']
 shader = ExtResource("WindowShader")
 shader_parameter/phase = {(row*89+315*int(mirror))/640.0}
 shader_parameter/motion = {1.0 if mirror else -1.0}''')
-            node(name,'Environment','Node2D',start,69+row*104)
+            node(name,'Environment','Node2D',start,84+row*98)
             parent='Environment/'+name
-            node('Pudong',parent,'Sprite2D',12 if mirror else 10,6,f'''material = SubResource("{name}")
+            node('Pudong',parent,'Sprite2D',18 if mirror else 16,14,f'''material = SubResource("{name}")
 texture = ExtResource("Lights")
 centered = false
 region_enabled = true
-region_rect = Rect2(0, 0, 66, 78)''')
+region_rect = Rect2(0, 0, 54, 70)''')
             part(parent,'Frame','sill',0,0,'flip_h = true' if mirror else '')
     node('NPCs')
     seats=[
@@ -373,7 +393,7 @@ region_rect = Rect2(0, 0, 66, 78)''')
     for n,(actor,look) in enumerate(seats):
         name=actor or f'Empty{n}'
         x=(118,178,238,402,462,522)[n%6]
-        y=78+(n//6)*104
+        y=90+(n//6)*98
         meta='metadata/pedestrian_solid = false'
         if actor: meta+=f'\nmetadata/look = {look}'
         node(name,'NPCs','Node2D',x,y,meta)
@@ -407,12 +427,12 @@ region_enabled = true
 region_rect = Rect2(0, 0, 64, 96)''')
     part('NPCs/Service','Cap','cap',-13,-19)
     part('NPCs/Service','Cart','cart',-32,21)
-    part('NPCs/Service','Speech','speech',-40,-24)
-    part('.','Connector','vestibule',256,0)
+    part('NPCs/Service','Speech','speech',-40,-13)
+    part('.','Connector','vestibule',248,0)
     for name in ['Collisions','SpawnPoints','Objectives','Exits']: node(name)
-    node('PlayerSeat','SpawnPoints','Marker2D',238,143)
+    node('PlayerSeat','SpawnPoints','Marker2D',238,155)
     node('FromVestibule','SpawnPoints','Marker2D',320,-88)
-    node('ServeRow','Objectives','Marker2D',320,107)
+    node('ServeRow','Objectives','Marker2D',320,124)
     node('ContinueDownAisle','Exits','Marker2D',320,425)
     header = ['[gd_scene format=3 uid="uid://brfewc45g6o30"]','\n'.join(f'[ext_resource type="{kind}" path="res://{path}" id="{tag}"]' for tag,(kind,path) in resources.items())]
     (ROOT/SCENE).write_text('\n\n'.join(header+shades+body)+'\n')

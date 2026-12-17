@@ -422,7 +422,7 @@ func _onward() -> void:
 		var selected: Button=buttons[0]
 		if room=="S05" and buttons.size()==3 and selected.text=="":
 			selected=buttons[2]
-		for name in ["Which country are you from?","Where are you from?","¥40","I want water, thank you.","Learn words","Learn word","Continue","Try it","的" if src.begins_with("S1") else "吗"]:
+		for name in ["Which country are you from?","Where are you from?","¥40","Take water","我要水，谢谢。","Learn words","Learn word","Continue","Try it","的" if src.begins_with("S1") else "吗"]:
 			var found := _find_button(game.ui,name)
 			if found and found in buttons:
 				selected=found

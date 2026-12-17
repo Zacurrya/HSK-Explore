@@ -39,6 +39,27 @@ func _snap(id: String) -> void:
 	assert(image.get_size()==viewport_size,str(image.get_size()))
 	assert(image.save_png(OS.get_environment("SNAP")+id+".png")==OK)
 
+func _window_motion() -> void:
+	if not OS.has_environment("SNAP"):
+		return
+	await RenderingServer.frame_post_draw
+	var a := root.get_texture().get_image()
+	await create_timer(.24).timeout
+	await RenderingServer.frame_post_draw
+	var b := root.get_texture().get_image()
+	var scale := Vector2(viewport_size)/Vector2(640,360)
+	for center: int in [43,596]:
+		var changed := 0
+		for x in range(center-15,center+15):
+			for y in range(118,144):
+				var at := Vector2i(Vector2(x,y)*scale)
+				if a.get_pixelv(at)!=b.get_pixelv(at):
+					changed+=1
+		assert(changed>150,"The landscape should move independently behind each pane.")
+	for x: int in [6,82,556,636]:
+		var frame := Vector2i(Vector2(x,132)*scale)
+		assert(a.get_pixelv(frame)==b.get_pixelv(frame),"Window moulding must stay fixed.")
+
 func _board() -> void:
 	var art = game.art
 	art._process(0)
@@ -63,10 +84,18 @@ func _board() -> void:
 	assert(coach.cast[coach.get_node("NPCs/Player")]==art.traveller)
 	assert(not coach.get_node("NPCs/Service").visible)
 	assert(coach.get_node("NPCs/Girl/Point").visible)
+	var door: Sprite2D = coach.get_node("Connector")
+	assert(door.texture.get_size()==Vector2(144,104))
+	assert(coach.get_node("Environment/PortRack").position.x+coach.get_node("Environment/PortRack").texture.get_width()==door.position.x)
+	assert(coach.get_node("Environment/StarboardRack").position.x==door.position.x+door.texture.get_width())
+	assert(coach.get_node("Objectives/ServeRow").position.x==door.position.x+door.texture.get_width()/2.0)
 	for row in [1,2,3]:
 		var left: Sprite2D = coach.get_node("Environment/LeftWindow%d/Pudong"%row)
 		var right: Sprite2D = coach.get_node("Environment/RightWindow%d/Pudong"%row)
 		assert(left.material.get_shader_parameter("motion") == -right.material.get_shader_parameter("motion"))
+		assert(left.region_rect.size == Vector2(54,70) and left.region_rect == right.region_rect)
+		var frame: Sprite2D = coach.get_node("Environment/LeftWindow%d/Frame"%row)
+		assert(frame.texture.get_size()==Vector2(88,98))
 
 func _round(order: int) -> void:
 	await _board()
@@ -78,6 +107,7 @@ func _round(order: int) -> void:
 	var full: bool = order==0
 	if full:
 		await _snap("01-child")
+		await _window_motion()
 	await _tap("Continue")
 	assert(coach.phase=="fast" and coach.get_node("NPCs/Girl/Speech").visible)
 	assert(_button("Pronunciation"))
@@ -113,24 +143,52 @@ func _round(order: int) -> void:
 	if full:
 		await _snap("04-seatmate")
 	for i in 24:
-		if _button(responses[0].meaning):
+		if _button(responses[0].intent):
 			break
 		if _button("Pronunciation") and game.ui.find_children("*","Label",true,false).any(func(l):return l.text==game.book.route.service.bread_hint):
 			if full:
 				await _snap("04b-bread-hint")
 		await _tap(game.lessons.target if game.lessons.target else "Continue")
 	assert(coach.phase=="choose" and game.book.records.has("要") and game.book.records.has("不要"))
-	var prior := Rect2()
+	if full:
+		await _snap("04c-intent")
+	await _tap(selection.intent)
+	var bounds: Array[Rect2] = []
+	var labels: Array = game.ui.find_children("*","Label",true,false)
 	for response in responses:
-		var button := _button(response.meaning)
-		assert(button)
-		var bounds := button.get_global_rect()
-		assert(bounds.position.x>=prior.end.x and bounds.end.x<=640)
-		prior = bounds
+		var button := _button(response.line)
+		assert(button and _button(response.meaning)==null)
+		assert(not labels.any(func(l):return l.text==response.meaning),"Don’t give away English gloss before grading")
+		var rect := button.get_global_rect()
+		assert(rect.end.x<=640 and not bounds.any(func(rect2):return rect2.intersects(rect)))
+		bounds.append(rect)
+	for i in range(1,4):
+		assert(_button("HearOption%d"%i))
+	assert(_button("HearQuestion"))
+	await _tap("HearQuestion")
+	await _tap("HearOption1")
+	var voices: Array = game.ui.get_children().filter(func(child):return child is AudioStreamPlayer and child.playing)
+	assert(voices.size()==1,"The answer and question must not talk over each other.")
 	if full:
 		await _snap("05-choices")
 	var before: Dictionary = game.book.records.duplicate(true)
-	await _tap(selection.meaning)
+	var stats_before := _service_counts()
+	if order==0:
+		await _tap(responses[1].line)
+		assert(coach.phase=="helper" and _button("Try again"))
+		assert(not seats.get_node("Water").visible and not seats.get_node("Bread").visible)
+		assert(_service_counts()==stats_before+Vector2i(0,1))
+		await _snap("05b-correction")
+		await _tap("Try again")
+	elif order==2:
+		await _tap("Hint")
+		assert(coach.phase=="helper" and _button("Try again"))
+		await _snap("05c-hint")
+		await _tap("Try again")
+	await _tap(selection.line)
+	var expected := [Vector2i(0,1),Vector2i(1,0),Vector2i.ZERO]
+	assert(_service_counts()==stats_before+expected[order])
+	assert(is_instance_valid(game.feedback))
 	assert(coach.phase==selection.item and _button("Pronunciation"))
 	assert(seats.get_node("Water").visible==(order==0))
 	assert(seats.get_node("Bread").visible==(order==1))
@@ -147,7 +205,12 @@ func _round(order: int) -> void:
 	await _tap("Longyang Road")
 	assert(game.current.source=="S09-metro" and game.art.room=="S09-line2-approach")
 	assert(game.walking and game.book.checkpoint()==game.stop)
-	print("S08 ",selection.item,": fast recall, helper, voiced choice, seated handoff and Longyang transfer passed at ",viewport_size)
+	print("S08 ",selection.item,": recall, intent, voiced Mandarin-only quiz, single score or hint, handoff and Longyang passed at ",viewport_size)
+
+func _service_counts() -> Vector2i:
+	var save: ConfigFile = game.book.file
+	return Vector2i(save.get_value("chapter_1","correct",0),save.get_value("chapter_1","incorrect",0))
+
 
 func _run() -> void:
 	if OS.get_environment("PUDONG_TEST")!="1" or FileAccess.file_exists(Book.SAVE):
