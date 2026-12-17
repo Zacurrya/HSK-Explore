@@ -9,6 +9,10 @@ const Motion := preload("res://scripts/chapter_08_zhangjiajie/trail_motion.gd")
 const TRAIL := "res://assets/data/chapter_08_zhangjiajie/trail.json"
 const PHOTO := "zjj.mei.photo"
 const CAR_TIME := 4.25
+const LADDER := "tianmen_ladder"
+const CALL := "zjj.mei.call"
+const LOOK_TIME := 7.2
+var park_origin := "wulingyuan_south_gate"
 var book := Book.new()
 var from_picker := false
 var motion := Motion.new()
@@ -42,25 +46,36 @@ func _ready() -> void:
 func leave() -> void:
 	get_tree().change_scene_to_file("res://scenes/ui/scene_preview_picker.tscn" if from_picker else "res://scenes/ui/main_menu.tscn")
 
-func visit(key:String, returning:bool) -> void:
+func visit(key:String, returning:bool, spawn:String = "") -> void:
 	active = null
 	pending = null
 	points.clear()
 	scenery.clear()
 	places.select(key)
-	traveller.position = places.point("SpawnPoints/Returning" if returning else "SpawnPoints/Arrival",Vector2.ZERO)
+	if spawn.is_empty():
+		spawn = "Returning" if returning else "Arrival"
+	traveller.position = places.point("SpawnPoints/"+spawn,Vector2.ZERO)
 	for group in ["Exits","Objectives","NPCs"]:
 		for obj in places.current.get_node(group).get_children():
 			if obj.has_node("Beacon") or obj.has_node("InteractionBubble"):
 				points.append(obj)
 	for obj in places.current.get_node("Environment").get_children():
+		if key==LADDER and obj.has_node("Inscription"):
+			var plate:CenterContainer = obj.get_node("Inscription")
+			if plate.get_child_count()>0:continue # The descent shortcut reuses the scene.
+			var word:String = plate.get_meta("word")
+			var reading:String = content[LADDER].tablets[word] if book.records.has(word) else "? ?"
+			var line := Ruby.new(word,reading,16,8)
+			for column in line.get_children():
+				column.get_child(1).add_theme_font_override("font",Ruby.HANZI)
+			plate.add_child(line)
 		if obj.has_meta("parallax"):
 			scenery.append(obj)
 	motion.setup(places)
 	$HUD/Header/Area.text = "08   /   "+content[key].name
 	$HUD/Header/Goal.text = content[key].objective
 	$Water.volume_db = -12 if key=="golden_whip_stream" else -23 if key in ["wulingyuan_south_gate","shuirao_simen"] else -65
-	$Wind.volume_db = -12 if key=="yuanjiajie_ridge" else -20
+	$Wind.volume_db = -12 if key in ["yuanjiajie_ridge",LADDER] else -20
 	set_mode("walk")
 	frame_world()
 	find_active()
@@ -69,9 +84,16 @@ func set_mode(value:String) -> void:
 	mode = value
 	note.visible = mode=="talk"
 	$HUD/Stick.visible = touch and mode=="walk"
-	$HUD/Skip.visible = mode in ["lift_up","lift_down","photo"]
+	$HUD/Skip.visible = mode in ["lift_up","lift_down","photo","gate"]
 	$HUD/Painting.visible = mode=="photo"
-	$HUD/Header.visible = mode in ["walk","talk"]
+	$HUD/Tianmen.visible = mode=="gate"
+	# At the summit the camera holds the whole opening above the railing.
+	# Keep the speakers in view rather than covering both with the call card.
+	var summit:bool = mode=="talk" and places.current_key==LADDER and places.current.climbed(traveller.position)==places.current.total
+	if note.visible:
+		var side := Control.PRESET_CENTER_TOP if summit else Control.PRESET_CENTER_BOTTOM
+		note.set_anchors_and_offsets_preset(side,Control.PRESET_MODE_KEEP_SIZE,9)
+	$HUD/Header.visible = mode=="walk" or (mode=="talk" and not summit)
 	$HUD/Close.visible = mode=="walk"
 	action.visible = false
 	motion.path.clear()
@@ -102,14 +124,44 @@ func _process(delta:float) -> void:
 		move_car(t if mode=="lift_up" else 1-t)
 		if timer>=CAR_TIME:
 			skip()
+	elif mode=="gate":
+		timer += delta
+		tilt_up()
+		if timer>=LOOK_TIME:
+			skip()
 	elif mode=="photo":
 		timer += delta
 		if timer>5.3:
 			skip()
 
+func look_up(arriving:bool) -> void:
+	set_mode("gate")
+	$HUD/Tianmen/Transfer.visible = arriving
+	$HUD/Tianmen/Transfer/Title.text = content[LADDER].arrival
+	$HUD/Tianmen/Transfer/Route.text = content[LADDER].transfer
+	get_node("/root/Sound").play("viewpoint")
+	tilt_up()
+
+func tilt_up() -> void:
+	var view := $HUD/Tianmen/View as TextureRect
+	var t := smoothstep(.55,LOOK_TIME-1.15,timer)
+	view.position.y = roundf((size.y-view.size.y)*(1.0-t))
+	$HUD/Tianmen/Transfer.modulate.a = 1.0-smoothstep(2.45,3.35,timer)
+
 func frame_world() -> void:
 	var dimensions := Vector2(places.current.get_meta("world_width"),places.current.get_meta("world_height"))
 	var origin := (traveller.position-size*Vector2(.5,.63)).clamp(Vector2.ZERO,(dimensions-size).max(Vector2.ZERO)).round()
+	if places.current_key==LADDER:
+		# A fixed central axis keeps the climb, railings and side landings
+		# visible together, even while walking out to a terrace.
+		origin.x = roundf(places.point("SpawnPoints/Arrival",Vector2.ZERO).x-size.x*.5)
+		origin.y = roundf(maxf(0.0,origin.y-72.0*(1.0-smoothstep(0,240,origin.y))))
+		var height:int = places.current.climbed(traveller.position)
+		var total:int = places.current.total
+		var goal:String = content[LADDER].progress % [height,total]
+		if height==total:
+			goal = content[LADDER].finish if book.encounter_completed(CALL) else content[LADDER].summit
+		$HUD/Header/Goal.text = goal
 	$World.position = -origin
 	for layer in scenery:
 		layer.offset.x = roundf(origin.x*float(layer.get_meta("parallax")))
@@ -117,12 +169,21 @@ func frame_world() -> void:
 	if places.current_key=="yuanjiajie_ridge":
 		$HUD/Header/Goal.text = content.done if book.encounter_completed(PHOTO) else content.yuanjiajie_ridge.objective
 
+func available(point:Node2D) -> bool:
+	# The shortcut at the South Gate is always open. On the ridge finish
+	# the photo first, so the day trip never steals the current objective.
+	return not (point.name=="Trip" and places.current_key=="yuanjiajie_ridge" and not book.encounter_completed(PHOTO))
+
 func find_active() -> void:
 	var best := 62.0
 	active = null
 	for p in points:
+		if not available(p):
+			p.get_node("Beacon").hide()
+			continue
 		var dist := p.position.distance_to(traveller.position)
 		if p.has_node("InteractionBubble"):
+			p.z_index = 6 if p.position.y>traveller.position.y else 4
 			p.get_node("InteractionBubble").set_prompt(dist<155)
 		if p.has_node("Beacon"):
 			p.get_node("Beacon").visible = absf(p.position.x-traveller.position.x)>15 or absf(p.position.y-traveller.position.y)>30
@@ -157,6 +218,7 @@ func tap(screen:Vector2) -> void:
 	pending = null
 	var best := 39.0
 	for p in points:
+		if not available(p):continue
 		var above := 65 if p.has_node("InteractionBubble") else 24
 		var d := target.distance_to(Vector2(p.position.x,clampf(target.y,p.position.y-above,p.position.y)))
 		if d<best:
@@ -164,6 +226,12 @@ func tap(screen:Vector2) -> void:
 			pending = p
 	if pending:
 		target = pending.position
+		# A tap on a speaker should stop beside their face rather than hiding it.
+		if pending.has_node("InteractionBubble"):
+			var side := Vector2.RIGHT if traveller.position.x>target.x else Vector2.LEFT
+			for offset in [side*40.0,-side*40.0,Vector2.DOWN*40.0]:
+				if motion.clear(target+offset) and motion.travel(traveller.position,target+offset,false):
+					return
 	if not motion.travel(traveller.position,target,pending!=null):
 		pending = null
 
@@ -174,13 +242,35 @@ func interact() -> void:
 	var backwards := item.name=="Previous"
 	if item.has_meta("destination"):
 		var to:String = item.get_meta("destination")
-		if to=="yuanjiajie_ridge":
+		if to==LADDER:
+			park_origin = places.current_key
+			visit(to,false)
+			look_up(true)
+		elif places.current_key==LADDER:
+			visit(park_origin,false,"FromTianmen")
+		elif to=="yuanjiajie_ridge":
 			start_lift(true)
 		elif places.current_key=="yuanjiajie_ridge":
 			visit(to,true)
 			start_lift(false)
 		else:
 			visit(to,backwards)
+	elif item.name=="Look":
+		look_up(false)
+	elif item.name=="Call":
+		motion.facing = 2
+		traveller.get_node("Sprite").frame_coords = Vector2i(motion.facing,0)
+		places.current.get_node("NPCs/Mei/InteractionBubble").set_prompt(false)
+		encounter = {"dialogue_id":CALL}
+		beats = content[LADDER].conversation.duplicate()
+		if book.encounter_completed(CALL):
+			beats = [content[LADDER].portrait]
+		elif book.encounter_completed("zjj.tianmen.wish"):
+			beats.insert(1,content[LADDER].wish)
+		set_mode("talk")
+		advance()
+	elif item.name=="Descent":
+		visit(LADDER,true)
 	elif item.name=="Photo":
 		get_node("/root/Sound").play("viewpoint")
 		set_mode("photo")
@@ -188,10 +278,14 @@ func interact() -> void:
 		plaque(content.vista_note)
 	else:
 		encounter = scripts.get_entry(item.get_meta("dialogue_id"))
-		if book.encounter_completed(PHOTO) and encounter.has("after"):
+		if encounter.has("after_call") and book.encounter_completed(CALL):
+			plaque(encounter.after_call)
+		elif book.encounter_completed(PHOTO) and encounter.has("after"):
 			plaque(encounter.after)
 		else:
 			beats = encounter.beats.duplicate()
+			if encounter.has("known") and not book.records.has(encounter.known):
+				beats = encounter.fallback.duplicate()
 			set_mode("talk")
 			advance()
 
@@ -210,6 +304,9 @@ func move_car(progress:float) -> void:
 
 func skip() -> void:
 	match mode:
+		"gate":
+			set_mode("walk")
+			find_active()
 		"lift_up":
 			visit("yuanjiajie_ridge",false)
 		"lift_down":

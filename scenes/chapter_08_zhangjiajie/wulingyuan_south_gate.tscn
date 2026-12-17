@@ -244,6 +244,39 @@ z_index = 1
 texture = ExtResource("scrub_3")
 
 
+[node name="DayTrip" type="Sprite2D" parent="Environment"]
+position = Vector2(31, 373)
+centered = false
+z_index = 1
+texture = ExtResource("waypost")
+
+
+[node name="Lettering" type="Label" parent="Environment/DayTrip"]
+offset_left = 8
+offset_top = 11
+offset_right = 113
+offset_bottom = 39
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.91, 0.7, 1)
+theme_override_font_sizes/font_size = 11
+text = "Tiānmén  >"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Trip" type="Marker2D" parent="Exits"]
+position = Vector2(227, 442)
+metadata/destination = "tianmen_ladder"
+
+[node name="Beacon" type="Sprite2D" parent="Exits/Trip"]
+position = Vector2(0, -24)
+z_index = 8
+texture = ExtResource("marker")
+scale = Vector2(0.62, 0.62)
+
+[node name="FromTianmen" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(238, 397)
+
+
 [node name="Arrival" type="Marker2D" parent="SpawnPoints"]
 position = Vector2(208, 302)
 

@@ -4,6 +4,7 @@
 [ext_resource type="Script" path="res://scripts/journey/location_host.gd" id="Host"]
 [ext_resource type="PackedScene" path="res://scenes/ui/touch_joystick.tscn" id="Stick"]
 [ext_resource type="Texture2D" path="res://assets/art/cinematics/zhangjiajie/yuanjiajie_painted_overlook.png" id="Painting"]
+[ext_resource type="Texture2D" path="res://assets/art/cinematics/zhangjiajie/tianmen_ladder.png" id="Ladder"]
 [ext_resource type="Texture2D" path="res://assets/art/props/zhangjiajie/shadow.png" id="Shadow"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/exploration/mountain.ogg" id="Breeze"]
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/exploration/canal.ogg" id="Water"]
@@ -184,6 +185,51 @@ anchor_bottom = 1.0
 texture = ExtResource("Painting")
 expand_mode = 1
 stretch_mode = 6
+mouse_filter = 2
+
+[node name="Tianmen" type="Control" parent="HUD"]
+visible = false
+clip_contents = true
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="View" type="TextureRect" parent="HUD/Tianmen"]
+anchor_left = -0.09
+anchor_right = 1.09
+anchor_top = -0.18
+anchor_bottom = 1.0
+texture_filter = 1
+texture = ExtResource("Ladder")
+expand_mode = 1
+stretch_mode = 6
+mouse_filter = 2
+
+[node name="Transfer" type="Panel" parent="HUD/Tianmen"]
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 13.0
+offset_top = -73.0
+offset_right = 388.0
+offset_bottom = -12.0
+theme_override_styles/panel = SubResource("Glass")
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="HUD/Tianmen/Transfer"]
+offset_left = 14.0
+offset_top = 6.0
+offset_right = 363.0
+offset_bottom = 30.0
+theme_override_colors/font_color = Color(1.0, 0.78, 0.46, 1)
+theme_override_font_sizes/font_size = 15
+mouse_filter = 2
+
+[node name="Route" type="Label" parent="HUD/Tianmen/Transfer"]
+offset_left = 14.0
+offset_top = 28.0
+offset_right = 366.0
+offset_bottom = 52.0
+theme_override_font_sizes/font_size = 12
 mouse_filter = 2
 
 [node name="Skip" type="Button" parent="HUD"]

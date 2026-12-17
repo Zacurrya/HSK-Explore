@@ -1,14 +1,16 @@
 """Bake Chapter 8's authored route. Never run on game start.
 python tools/build_wulingyuan.py --replace-scenes   (explicitly discards manual scene edits)
+python tools/build_wulingyuan.py --ladder-only      (Tianmen only)
 """
 from pathlib import Path
 from base64 import b64encode
 import math,random,struct,sys
 D=Path('scenes/chapter_08_zhangjiajie')
-if '--replace-scenes' not in sys.argv:raise SystemExit('Use --replace-scenes to overwrite the generated locations.')
+LADDER_ONLY = '--ladder-only' in sys.argv
+if not LADDER_ONLY and '--replace-scenes' not in sys.argv:raise SystemExit('Use --replace-scenes to overwrite the generated locations.')
 (D/'parts').mkdir(parents=True,exist_ok=True)
 R=random.Random(6341)
-keys=['wulingyuan_south_gate','golden_whip_stream','shuirao_simen','bailong_station','yuanjiajie_ridge']
+keys=['wulingyuan_south_gate','golden_whip_stream','shuirao_simen','bailong_station','yuanjiajie_ridge','tianmen_ladder']
 def node(name,typ,parent='.',attrs=''):
     kind=('type="'+typ+'"') if not typ.startswith('$') else ''
     base=f'parent="{parent}"' if parent else ''
@@ -57,11 +59,13 @@ def build_lift():
 def area(x,y,w,h):
     return [(u,v) for v in range(y,y+h) for u in range(x,x+w)]
 class Plan:
-    def __init__(s,id,w,h,back):
-        s.id=id;s.w=w;s.h=h
+    def __init__(s,id,w,h,back,atlas='wulingyuan',script=''):
+        s.id=id;s.w=w;s.h=h;s.layers=[];s.shore={}
         s.floor={};s.bed={};s.rails={};s.water={};s.detail={};s.raw='';s.header='[gd_scene format=3]\n'
-        s.header+=res('Trail','assets/tilesets/wulingyuan.tres','TileSet')+res('Residents','assets/art/characters/crowds/residents.png')+res('Bubble','scenes/shared/interaction_bubble.tscn','PackedScene')
-        s.raw=node(keys[id],'Node2D',None,f'metadata/world_width = {w*32}\nmetadata/world_height = {h*32}')
+        s.header+=res('Trail',f'assets/tilesets/{atlas}.tres','TileSet')+res('Residents','assets/art/characters/crowds/residents.png')+res('Bubble','scenes/shared/interaction_bubble.tscn','PackedScene')
+        if script:s.header+=res('Grade',script,'Script')
+        attrs='script = ExtResource("Grade")\n' if script else ''
+        s.raw=node(keys[id],'Node2D',None,attrs+f'metadata/world_width = {w*32}\nmetadata/world_height = {h*32}')
         for grp in ['Environment','NPCs','SpawnPoints','Objectives','Exits']:s.raw+=node(grp,'Node2D')
         s.names={};s.resources=[]
         if back:s.sprite('Backdrop',back,0,0,-10,'backgrounds')
@@ -87,13 +91,18 @@ vertical_alignment = 1''')
     def sign(s,key,x,y,text):
         s.sprite(key,'waypost',x,y)
         s.text('Lettering','Environment/'+key,8,11,105,28,text,11)
-    def actor(s,name,x,y,row,dialogue='',facing=0):
+    def inscription(s,key,x,y,name):
+        s.sprite(key,'tianmen_tablet',x,y)
+        s.raw+=node('Inscription','CenterContainer','Environment/'+key,
+            f'offset_right = 56.0\noffset_bottom = 42.0\nmouse_filter = 2\nmetadata/word = "{name}"')
+    def actor(s,name,x,y,row,dialogue='',facing=0,kind=None):
         who='NPCs/'+name
         s.raw+=node(name,'Node2D','NPCs',pos(x,y)+f'z_index = 4\nmetadata/dialogue_id = "{dialogue}"')
         s.resource('shadow','props')
         s.raw+=node('Shadow','Sprite2D',who,'texture = ExtResource("shadow")')
         s.raw+=node('Sprite','Sprite2D',who,pos(0,-26)+f'scale = Vector2(0.59375, 0.59375)\ntexture = ExtResource("Residents")\nregion_enabled = true\nregion_rect = Rect2({64*facing}, {row*384}, 64, 96)')
-        if dialogue:s.raw+=node('InteractionBubble','$Bubble',who,pos(0,-66)+f'kind = "{'blue' if dialogue in ('zjj.hiker','zjj.mei.ford') else 'orange' if name=='Mei' else 'white'}"\ndialogue_id = "{dialogue}"\ninteraction_offset = Vector2(0, 66)\ninteraction_radius = 61.0')
+        if kind is None:kind = 'blue' if dialogue in ('zjj.hiker','zjj.mei.ford') else 'orange' if name=='Mei' else 'white'
+        if dialogue:s.raw+=node('InteractionBubble','$Bubble',who,pos(0,-66)+f'kind = "{kind}"\ndialogue_id = "{dialogue}"\ninteraction_offset = Vector2(0, 66)\ninteraction_radius = 61.0')
     def pine(s,x,y,i):s.sprite('Pine','pine_'+str(i),x-72,y-150)
     def shrubs(s,x,y,u):
         for i in range(x,u,66):s.sprite('Ferns','scrub_'+str(R.randrange(4)),i,y+R.randint(-7,7))
@@ -119,6 +128,7 @@ vertical_alignment = 1''')
     def creek(s,x,y,w,h):
         for cell in area(x,y,w,h):s.water[cell]=(R.randrange(4),1)
     def build(s):
+        if LADDER_ONLY and s.id != 5:return
         def layer(name,tiles,z):
             data=bytearray(struct.pack('<h',0))
             for (x,y),(u,v) in sorted(tiles.items()):
@@ -138,10 +148,15 @@ vertical_alignment = 1''')
             layer(name+'Edge',outlines,z);layer(name+'Corners',corners,z)
         for cell in s.bed:
             if cell not in s.floor and cell not in s.water and s.bed[cell][1]==0 and s.bed[cell][0]>=12 and R.random()<.52:s.detail[cell]=(R.randrange(12,16),6)
+        for cell in s.shore:s.detail.pop(cell,None)
+        s.water.update(s.shore)
         layer('Ground',s.bed,-6);layer('Moss',s.detail,-5);layer('Water',s.water,-4);borders(s.water,'Stream',3,-3)
-        layer('Footpath',s.floor,-2);borders(s.floor,'Steps',2,-1);layer('SafetyRail',s.rails,0)
+        layer('Footpath',s.floor,-2)
+        if not s.layers:borders(s.floor,'Steps',2,-1)
+        for name,tiles,z in s.layers:layer(name,tiles,z)
+        layer('SafetyRail',s.rails,0)
         (D/(keys[s.id]+'.tscn')).write_text(s.header+s.raw)
-build_lift()
+if not LADDER_ONLY:build_lift()
 # Forest Park South Gate: lowered plaza, elevated trailhead and shelter.
 s=Plan(0,30,15,'forest_gate');s.foundation(7)
 s.cliff(15,8,15,2);s.path(2,8,12,5);s.path(5,13,6,2)
@@ -155,6 +170,9 @@ s.actor('Hiker',108,280,4,'',2)
 s.actor('Ranger',693,218,6,'',1)
 s.pine(496,243,0);s.pine(927,235,1);s.pine(3,370,3)
 s.shrubs(-25,418,140);s.shrubs(456,417,590);s.shrubs(645,338,945)
+# A visible day-trip shortcut for a visitor previewing only Tianmen.
+s.sign('DayTrip',31,373,'Tiānmén  >')
+s.goal('Trip',227,442,5);s.mark('SpawnPoints','FromTianmen',238,397)
 s.spawn(208,302,781,228);s.goal('Next',882,223,1);s.build()
 # Golden Whip Stream: either take the stepping stones or follow the upstream footbridge.
 s=Plan(1,48,20,'ravine');s.foundation(8)
@@ -171,6 +189,13 @@ s.actor('Mei',357,407,1,'zjj.mei.ford')
 s.actor('Walker',1161,500,5,'',1);s.actor('Photographer',478,283,0,'',2)
 for x,y,i in [(99,264,0),(226,289,1),(302,316,2),(66,608,1),(224,618,0),(1214,256,3),(1280,296,1),(1543,399,2),(1374,621,0),(1474,609,3),(1243,632,2)]:s.pine(x,y,i)
 for x,y,u in [(156,290,309),(0,473,227),(508,364,534),(48,591,398),(1083,571,1398),(1384,576,1491)]:s.shrubs(x,y,u)
+# Continue the stream beneath each sloping bank. Keep additions separate
+# from the original PRNG stream to avoid rerolling the rest of the trail.
+for cell in area(17,12,2,2)+area(30,16,2,1)+area(30,13,2,1):
+    s.shore[cell]=(sum(cell)%4,1)
+# Break up the square river margins without obscuring the two crossing choices.
+for i,(x,y) in enumerate([(448,304),(448,472),(896,304),(896,472)]):
+    s.sprite('Riverbank','golden_whip_bank_'+str(i),x,y,-2)
 s.spawn(147,437,1371,292);s.goal('Previous',56,427,0);s.goal('Next',1460,290,2);s.build()
 # Four Gates is a transfer, not a claim that the next cliff is within a few steps.
 s=Plan(2,29,16,'four_gates');s.foundation(7)
@@ -216,4 +241,103 @@ s.sign('Landing',2,241,'<  Lift');s.pine(1474,253,1);s.pine(1059,298,3);s.pine(4
 s.shrubs(32,423,249);s.shrubs(354,449,471);s.shrubs(1149,356,1494);s.shrubs(1026,465,1497)
 s.actor('Hiker',442,300,5,'zjj.hiker');s.actor('Mei',1384,296,1,'zjj.mei.ridge')
 s.actor('Visitor',995,356,4,'',2)
+s.goal('Trip',1206,303,5);s.mark('SpawnPoints','FromTianmen',1292,298)
 s.spawn(136,385);s.goal('Previous',61,367,3);s.goal('Vista',545,293);s.goal('Photo',1458,297);s.build()
+
+# Separate day trip, not a path between parks. The ladder and its terraces are
+# one uninterrupted walk. The adjacent side platforms leave the middle lane free.
+def heavenly_ladder():
+    rng=random.Random(92331)
+    s=Plan(5,40,200,'',atlas='tianmen',script='scripts/chapter_08_zhangjiajie/heavenly_ladder.gd')
+    for i in range(4):
+        s.sprite('Crag',f'tianmen_crags_{i}',0,i*1600,-10,'backgrounds')
+    s.sprite('Mouth','tianmen_opening',208,-12,-9,'backgrounds',
+             'scale = Vector2(0.5167464, 0.5167464)\nregion_enabled = true\nregion_rect = Rect2(0, 0, 1672, 642)')
+    s.sprite('CaveFerns','tianmen_ledge_0',186,257,-7)
+    s.sprite('CaveFerns','tianmen_ledge_1',812,257,-7)
+    edges={}; foundation={}; brackets={}; scrub={}
+    def paving(x,y,w,h,cool=False):
+        for point in area(x,y,w,h):s.floor[point]=(rng.randrange(4)+(4 if cool else 0),3)
+    def fence(x,y,w,flags=False):
+        for i in range(w):
+            s.rails[x+i,y]=(5 if i==0 else 6 if i==w-1 else 7 if flags and i%2 else 4,4)
+    def upright(x,y,h,left):
+        for i in range(h):s.rails[x,y+i]=((0 if left else 1)+(2 if i%2==0 else 0),4)
+    def terrace(x,y,w,h,cool=False):
+        paving(x,y,w,h,cool)
+        for i in range(w):
+            foundation[x+i,y+h]=(4+i%4,6)
+    # The visitor square below the first tread.
+    terrace(10,194,20,5)
+    fence(10,193,7);fence(23,193,7)
+    s.sprite('PlazaPine','pine_0',222,6070)
+    s.sprite('PlazaPine','pine_3',900,6086)
+    s.sprite('PlazaWishes','tianmen_wishes',756,6132)
+    s.sign('Park',325,6138,'<  Return')
+    s.actor('Guide',485,6260,6,'zjj.fact.tianmen.ladder',3)
+    s.actor('Mother',843,6244,2,'',2)
+    s.actor('Traveller',802,6308,7,'',2)
+    s.spawn(640,6310,640,6260)
+    s.goal('Previous',374,6251,0)
+    s.goal('Look',700,6240)
+    # Five shallow rises (4 x 112 plus 111), four steep (4 x 110).
+    # Heights in map rows; a tile's custom data records its real tread count.
+    y=194
+    bays={1:-1,2:1,4:-1,6:1,8:-1}
+    inscriptions={1:'如意',2:'青云',4:'长生',6:'琴瑟',8:'有余'}
+    for run in range(1,10):
+        height=14 if run%2 else 22
+        y-=height
+        for x,r in area(17,y,6,height):
+            tone=4 if (x==17 or run in (3,7,9) or r in (y,y+1)) else 0
+            s.floor[x,r]=(tone+rng.randrange(4),2 if run==9 and r==y else 0 if run%2 else 1)
+        for x in [16,23]:upright(x,y,height,x==16)
+        for i in range(height):
+            if i%4==2:
+                side=rng.choice([-1,1])
+                scrub[15 if side==-1 else 24,y+i]=(rng.randrange(8),7)
+        if run==9:break
+        y-=3
+        paving(17,y,6,3,run in (3,7))
+        side=bays.get(run,0)
+        left=11 if side==-1 else 17
+        right=28 if side==1 else 22
+        upright(left-1,y,3,True)
+        upright(right+1,y,3,False)
+        if side:
+            x=11 if side<0 else 23
+            terrace(x,y,6,3,run>5)
+            fence(x,y-1,6,run not in (2,4))
+            s.inscription('Tablet'+str(run),x*32+(123 if side<0 else 18),y*32-61,inscriptions[run])
+            s.mark('Objectives',f'Bay{run}',x*32+96,y*32+48)
+            if run in (1,6,8):
+                s.sprite('Wishes','tianmen_wishes',x*32+(9 if side<0 else 85),y*32-75)
+            if run in (2,4):
+                s.sprite('RestSeat','bench',x*32+(11 if side<0 else 84),y*32-42)
+            if run==1:s.actor('Grandpa',416,y*32+55,4,'zjj.fact.tianmen.rest',3)
+            if run==2:s.actor('Climber',822,y*32+48,0,'zjj.tianmen.rest',1,kind='blue')
+            if run==4:s.actor('Sister',391,y*32+51,5,'zjj.tianmen.wish',3)
+            if run==6:s.actor('Watcher',875,y*32+49,7,'',2)
+            if run==8:s.actor('Brother',395,y*32+45,2,'zjj.tianmen.photo',3)
+        if run in (3,5,7):
+            s.sprite('LedgePine','pine_'+str(run%4),341 if run!=5 else 783,y*32-93)
+    assert y==12
+    terrace(13,8,14,4,True)
+    fence(13,7,14)
+    s.sprite('WishesAtCave','tianmen_wishes',426,180)
+    s.actor('Mei',716,297,1,'zjj.mei.cave',1)
+    s.goal('Call',640,280)
+    s.goal('Descent',467,312)
+    for x,y in s.floor:
+        n,e,b,w=[(x+i,y+j) not in s.floor for i,j in [(0,-1),(1,0),(0,1),(-1,0)]]
+        sides=(n,e,b,w)
+        if any(sides):
+            corner=next((i for i,c in enumerate((n and w,n and e,b and w,b and e)) if c),-1)
+            edges[x,y]=(corner+4 if corner>=0 else sides.index(True),5)
+        else:
+            for i,(dx,dy) in enumerate([(-1,-1),(1,-1),(-1,1),(1,1)]):
+                if (x+dx,y+dy) not in s.floor:brackets[x,y]=(i,6)
+    s.layers=[('Foundations',foundation,-5),('Lip',edges,-1),('Junctions',brackets,-1),('Ferns',scrub,0)]
+    s.build()
+
+heavenly_ladder()
