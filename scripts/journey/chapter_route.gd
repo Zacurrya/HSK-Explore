@@ -14,6 +14,7 @@ const HSR_ARRIVALS := {
 	"suzhou_station": preload("res://scenes/chapter_03_suzhou/cinematics/suzhou_station_arrival.tscn"),
 }
 const LANDMARK_ARRIVALS := preload("res://scripts/journey/landmark_arrivals.gd")
+const PEARL_GATE := preload("res://scripts/chapter_02_shanghai/pearl_gate_visit.gd")
 const HSR_ARRIVAL_ORIGIN := {"gate_pair":"rail", "suzhou_station":"express"}
 var station_arrival_view
 const LEGACY_WUHAN := {
@@ -63,6 +64,8 @@ func enter(id: String, restoring := false, from_previous := false) -> void:
 		game.book.file.set_value("visited_suzhou","reunited",true)
 	stage = id
 	data = stops[id]
+	if id==PEARL_GATE.LIFT:
+		game.book.file.set_value(PEARL_GATE.FLAG_GROUP,PEARL_GATE.TICKET_FLAG,true)
 	var a = game.art
 	a.room = data.area
 	a.day.stage = stage
@@ -121,7 +124,7 @@ func enter(id: String, restoring := false, from_previous := false) -> void:
 	if data.has("arrival"):
 		var size: Vector2 = a.locations.authored_world_size()
 		a.feet = a.location_point(data.arrival,Vector2(80,270)).clamp(Vector2(22,35),size-Vector2(22,35))
-	elif not spawn.is_empty():
+	elif not spawn.is_empty() and not PEARL_GATE.keep_outdoor_position(previous_stop,id,restoring):
 		var spawn_name := id+"_"+previous_stop if data.get("arrivals",{}).has(previous_stop) else id
 		a.feet = a.location_point("SpawnPoints/"+spawn_name,Vector2(spawn[0],spawn[1]))
 	if id=="documents" and previous_stop=="passage":
@@ -291,6 +294,20 @@ func interact() -> void:
 	if stage=="together" and exit=="suzhou_market":
 		game._before_exit(noodle_alley.choose.bind(self))
 		return
+	if stage==PEARL_GATE.GATE:
+		# The film cannot open the door. Reach its separately authored target
+		# and deliberately interact, including on returning to the plaza.
+		if game.art.feet.distance_to(Vector2(game.current.x,game.current.y)) < float(data.interaction_radius):
+			var entry := PEARL_GATE.entrance_stop(game.book)
+			if entry==PEARL_GATE.LIFT:
+				_transition(entry)
+			else:
+				game._before_exit(_transition.bind(entry))
+		return
+	if PEARL_GATE.is_lobby(stage) and exit==PEARL_GATE.GATE:
+		# Stepping back into the plaza is navigation, not another language lesson.
+		_transition(exit)
+		return
 	if stage==noodle_alley.STAGE:
 		if exit=="together":
 			_transition("together")
@@ -337,7 +354,7 @@ func interact() -> void:
 		a.day.approaching = false
 	elif data.get("reader","")=="ticket" or stage in ["platform","rail","west"]:
 		Sound.play("gate")
-	if data.get("exits",[]).size()>0 and stage not in ["together","ferry_cross"]:
+	if data.get("exits",[]).size()>0 and stage not in ["together","ferry_cross"] and not PEARL_GATE.is_lobby(stage):
 		if data.has("tea") and suzhou.visited(stage) and not suzhou.visited("tea"):
 			run(data.tea,0,func():
 				game.book.file.set_value("visited_suzhou","tea",true)
@@ -412,16 +429,10 @@ func _transition(id: String) -> void:
 	var film := LANDMARK_ARRIVALS.film_for(stage,id)
 	if HSR_ARRIVAL_ORIGIN.has(id) and HSR_ARRIVAL_ORIGIN[id] == stage:
 		film = HSR_ARRIVALS[id]
-	if not game.is_scene_preview() and film != null and not game.book.file.get_value("cinematics_seen",id,false):
-		station_arrival_view = film.instantiate()
-		game.add_child(station_arrival_view)
-		await station_arrival_view.finished
-		# Keep the film’s opaque end frame through the existing transition fade.
-		# The normal stage entry saves progress and restores music, HUD and walking.
-		game.fade.cross(func():
-			station_arrival_view.queue_free()
-			station_arrival_view = null
-			game.book.file.set_value("cinematics_seen",id,true)
+	var watched := LANDMARK_ARRIVALS.seen_key(id)
+	if not game.is_scene_preview() and film != null and not game.book.file.get_value("cinematics_seen",watched,false):
+		_play_arrival_film(film,func():
+			game.book.file.set_value("cinematics_seen",watched,true)
 			enter(id)
 		)
 		return
@@ -429,6 +440,24 @@ func _transition(id: String) -> void:
 		enter(id,false,true)
 	else:
 		game.fade.cross(enter.bind(id),0.75 if id=="wake" else 0.28)
+
+func preview_pearl_gate() -> void:
+	if not game.is_scene_preview() or stage!=PEARL_GATE.GATE or is_instance_valid(station_arrival_view):
+		return
+	# This preview is an explicit way to see the film again, not a save write.
+	game._clear()
+	_play_arrival_film(PEARL_GATE.FILM,hud)
+
+func _play_arrival_film(film: PackedScene, done: Callable) -> void:
+	station_arrival_view = film.instantiate()
+	game.add_child(station_arrival_view)
+	await station_arrival_view.finished
+	# Keep the film’s opaque end frame through the existing transition fade.
+	game.fade.cross(func():
+		station_arrival_view.queue_free()
+		station_arrival_view = null
+		done.call()
+	)
 
 func run(beats: Array, index: int, done: Callable) -> void:
 	if index==beats.size():

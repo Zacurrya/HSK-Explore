@@ -3563,10 +3563,10 @@
   "lujiazui_tower": {
     "area": "day_lujiazui",
     "room": "LUJIAZUI • PEARL TOWER PLAZA",
-    "objective": "Meet the guide at the Oriental Pearl Tower entrance",
+    "objective": "Meet the guide at the Oriental Pearl viewing point",
     "target": [
-      949,
-      249
+      851,
+      299
     ],
     "beats": [
       [
@@ -3600,7 +3600,33 @@
         "lujiazui_tower"
       ]
     ],
-    "next": "tower_ticket"
+    "next": "pearl_gate_approach"
+  },
+  "pearl_gate_approach": {
+    "area": "day_lujiazui",
+    "room": "LUJIAZUI · ORIENTAL PEARL GATE 1",
+    "objective": "Walk across the courtyard and enter Gate 1",
+    "target": [
+      949,
+      228
+    ],
+    "interaction_radius": 18,
+    "beats": [],
+    "next": "tower_ticket",
+    "spawn": [
+      851,
+      299
+    ],
+    "arrivals": {
+      "tower_ticket": [
+        949,
+        280
+      ],
+      "tower_lift": [
+        949,
+        280
+      ]
+    }
   },
   "tower_ticket": {
     "area": "day_pearl_lobby",
@@ -3663,6 +3689,13 @@
     "spawn": [
       80,
       490
+    ],
+    "exits": [
+      {
+        "to": "pearl_gate_approach",
+        "x": 111,
+        "y": 534
+      }
     ]
   },
   "tower_lift": {
@@ -3685,7 +3718,20 @@
         "tower_lift"
       ]
     ],
-    "next": "tower_view"
+    "next": "tower_view",
+    "exits": [
+      {
+        "to": "pearl_gate_approach",
+        "x": 111,
+        "y": 534
+      }
+    ],
+    "arrivals": {
+      "pearl_gate_approach": [
+        80,
+        490
+      ]
+    }
   },
   "tower_view": {
     "area": "day_pearl_deck",

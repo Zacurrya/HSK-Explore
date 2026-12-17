@@ -19,7 +19,7 @@ const GROUPS := [
 		["Bund promenade","chapter","bund"],
 		["Dongjin passenger cabin","chapter","ferry_cabin"],
 		["Lujiazui plaza","chapter","lujiazui_arrival"],
-		["Oriental Pearl lobby","chapter","tower_ticket"],
+		["Oriental Pearl entrance","chapter","pearl_gate_approach"],
 		["Oriental Pearl observation deck","chapter","tower_view"],
 		["Hongqiao main hall","chapter","gate_pair"],
 		["Hongqiao Platform 8","chapter","rail_platform"],

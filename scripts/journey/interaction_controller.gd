@@ -26,7 +26,8 @@ func _near() -> bool:
 	if game.chapter.active and game.art.room == "day_bund":
 		return game.art.feet.distance_to(Vector2(game.current.x,game.current.y)) < 60
 	if game.chapter.active:
-		return game.chapter.near_exit()!="" or (game.chapter.story_target_available() and game.art.feet.distance_to(Vector2(game.current.x,game.current.y))<42)
+		var radius := float(game.chapter.data.get("interaction_radius",42.0))
+		return game.chapter.near_exit()!="" or (game.chapter.story_target_available() and game.art.feet.distance_to(Vector2(game.current.x,game.current.y))<radius)
 	if game.current.get("source","") in ["S12-night-corridor","S12-night-home-room"]:
 		return game.art.feet.distance_to(Vector2(30,240))<35 or game.art.feet.distance_to(Vector2(1032,218))<35
 	if game.current.get("source","") in ["S12-night-lobby","S12-night-home-lift"]:

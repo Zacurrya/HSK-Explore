@@ -775,8 +775,13 @@ def lujiazui():
     for x in range(805,1090,15):
         p.orb('green',x,53,12,13,7,5)
         p.orb('mint',x-4,53,17,9,7,5)
-    p.box('steel',640,-4,-9,1300,76,10)
-    p.box('silver',640,-7,1,1300,74,1.2)
+    # Leave a real opening around the Pearl Gate 1 forecourt rather than
+    # drawing the plinth and its cap straight across the ticket entrance.
+    for x0,x1 in [(-10,906),(992,1290)]:
+        x = (x0+x1)/2
+        w = x1-x0
+        p.box('steel',x,-4,-9,w,76,10)
+        p.box('silver',x,-7,1,w,74,1.2)
     for x in [12,39,111,151,208,269,301,342,366,422,537,568,621,747,782,815,862,
               1034,1096,1122,1171,1223,1269]:
         y = rng.randint(-9,3)

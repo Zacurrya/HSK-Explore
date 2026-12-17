@@ -210,16 +210,16 @@ theme_override_constants/outline_size = 3
 text = "EXHIBITS"
 
 [node name="EntrySign" type="Label" parent="Environment" unique_id=91372151]
-offset_left = 20.0
-offset_top = 548.0
-offset_right = 20.0
-offset_bottom = 548.0
+offset_left = 134.0
+offset_top = 523.0
+offset_right = 247.0
+offset_bottom = 542.0
 theme_override_fonts/font = ExtResource("5_eco1k")
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 10
 theme_override_colors/font_color = Color(1, 0.9411765, 0.78039217, 1)
 theme_override_colors/font_outline_color = Color(0.12156863, 0.18039216, 0.21960784, 1)
 theme_override_constants/outline_size = 3
-text = "ENTRANCE"
+text = "← 1 号门 · EXIT TO PLAZA"
 
 [node name="WaitingSign" type="Label" parent="Environment" unique_id=606442269]
 offset_left = 736.0
@@ -451,3 +451,16 @@ position = Vector2(80, 490)
 
 [node name="tower_lift" type="Marker2D" parent="Exits" unique_id=2140792914]
 position = Vector2(880, 235)
+
+[node name="GateOneLobbyThreshold" type="Polygon2D" parent="Environment"]
+polygon = PackedVector2Array(34, 542, 126, 542, 126, 546, 34, 546)
+color = Color(0.82, 0.7, 0.48, 0.78)
+
+[node name="tower_lift_pearl_gate_approach" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(80, 490)
+
+[node name="tower_ticket_pearl_gate_approach" type="Marker2D" parent="Exits"]
+position = Vector2(111, 534)
+
+[node name="tower_lift_pearl_gate_approach" type="Marker2D" parent="Exits"]
+position = Vector2(111, 534)

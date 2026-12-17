@@ -10,6 +10,10 @@ static func film_for(from: String, destination: String) -> PackedScene:
 		return PEAK
 	if from=="road_jingdezhen" and destination=="ceramics_district":
 		return MARKET
-	if from=="lujiazui_tower" and destination=="tower_ticket":
+	if from=="lujiazui_tower" and destination=="pearl_gate_approach":
 		return PEARL
 	return null
+
+static func seen_key(destination: String) -> String:
+	# Keep the original watched flag in existing Shanghai saves.
+	return "tower_ticket" if destination=="pearl_gate_approach" else destination

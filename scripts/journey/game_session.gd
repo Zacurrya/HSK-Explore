@@ -192,6 +192,8 @@ func _start_scene_preview() -> void:
 	var strip := PreviewStrip.instantiate()
 	add_child(strip)
 	strip.get_node("Dock/SceneList").pressed.connect(_return_to_preview_picker)
+	if mode=="chapter" and id==chapter.PEARL_GATE.GATE:
+		chapter.preview_pearl_gate()
 
 func _preview_unavailable() -> void:
 	PreviewCatalog.notice = "This entrance is unavailable in this build."
@@ -646,7 +648,10 @@ func _near() -> bool:
 func _input(event: InputEvent) -> void:
 	if is_scene_preview() and event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
-		_return_to_preview_picker()
+		if is_instance_valid(chapter.station_arrival_view):
+			chapter.station_arrival_view.skip_shot()
+		else:
+			_return_to_preview_picker()
 
 func _unhandled_input(event: InputEvent) -> void:
 	player_motion.handle_input(event)

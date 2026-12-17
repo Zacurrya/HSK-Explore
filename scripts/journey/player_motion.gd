@@ -298,7 +298,7 @@ func handle_input(event: InputEvent) -> void:
 	elif event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_V:
 		game._book()
 	elif (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT) or (
-			event is InputEventScreenTouch and event.pressed and game.art.room in ["S02-water","day_welcome","day_documents","day_claim","S03","S04","S05","S07"]):
+			event is InputEventScreenTouch and event.pressed and game.art.room in ["S02-water","day_welcome","day_documents","day_claim","S03","S04","S05","S07","day_lujiazui","day_pearl_lobby"]):
 		corridor_detour.clear()
 		var point: Vector2 = game.get_global_transform_with_canvas().affine_inverse()*event.position + Vector2(game.art.scroll(),game.art.vertical_scroll())
 		if game.art.room=="S02-water" and absf(point.x-game.current.x)<45 and point.y<=game.current.y+20.0:
