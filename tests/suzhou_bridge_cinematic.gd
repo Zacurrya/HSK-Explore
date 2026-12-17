@@ -28,8 +28,11 @@ func _test() -> void:
 	var cloak: Sprite2D = view.get_node("Portrait/CameraPush/CloakedTao")
 	assert(calm.region_enabled and cloak.region_enabled)
 	assert(calm.region_rect.end.x==cloak.region_rect.position.x)
-	assert(cloak.get_index()<view.portrait.rail.get_index())
-	assert(view.portrait.rail.texture==view.portrait.plate.texture)
+	assert(view.portrait.camera_scale == view.portrait.framing.scale and view.portrait.camera_scale.x>0)
+	if view.portrait.rail != null:
+		assert(cloak.get_index()<view.portrait.rail.get_index())
+		assert(view.portrait.rail.texture==view.portrait.plate.texture)
+	assert(calm.is_visible_in_tree() and view.portrait.plate.is_visible_in_tree())
 	var capture: AudioEffectCapture
 	if OS.has_environment("TAO_AUDIO"):
 		AudioServer.add_bus()

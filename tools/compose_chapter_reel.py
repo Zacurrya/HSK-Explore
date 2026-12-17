@@ -1,6 +1,6 @@
-"""Build seven still chapter plates from the game's own art and painted scenery.
+"""Build the six derived chapter plates. Hangzhou is a finished illustration.
 
-First render the two game landmarks with tools/render_menu_landmarks.gd
+First render Yellow Crane Tower with tools/render_menu_landmarks.gd
 into an empty directory. Pass that directory to this script (Pillow).
 No UI, captions, titles, or interaction text are baked into the bitmap.
 """
@@ -130,81 +130,12 @@ def pine(im,x,y,f,colors):
         foliage(d,u,v,round(25*f),round(6*f),colors,round(45*f))
 
 
-def willow(im,x,y,f):
-    d=ImageDraw.Draw(im)
-    def pt(u,v):return (round(x+u*f),round(y+v*f))
-    colors=["#213836","#354a37","#526344","#7b8351","#9a9864"]
-    d.polygon([pt(u,v) for u,v in [(-14,8),(-3,-58),(10,-100),(29,-133),(69,-151),(90,-150),(54,-135),(28,-110),(18,-51),(5,7)]],"#27322c")
-    for a,b in [(-32,-119),(6,-151),(46,-157),(71,-149),(90,-134),(107,-120)]:
-        d.line((pt(12,-98),pt(a,b)),fill="#343f31",width=max(2,round(5*f)))
-        u,v=pt(a,b)
-        foliage(d,u,v,round(37*f),round(11*f),colors,90)
-        for _ in range(19):
-            u,v=pt(a+rng.randint(-27,27),b+rng.randint(-7,9))
-            length=rng.randint(14,45)
-            for j in range(length):
-                k=round(3*sin(j/18))
-                if rng.random()>.22:
-                    d.line((u+k,v+j,u+k+1,v+j+1),fill=rng.choice(colors[:4]))
-
-
 def model(name,width):
     im=Image.open(args.rendered_models/(name+".png")).convert("RGBA")
     bounds=im.getchannel("A").getbbox()
     assert bounds, name
     im=im.crop(bounds)
     return im.resize((width,round(width*im.height/im.width)),N)
-
-
-def mirror_in_water(im,element,x,y,depth,bg):
-    r=ImageOps.flip(element).resize((element.width,depth),N)
-    d=Image.new("RGBA",r.size)
-    for iy in range(r.height):
-        dx=round(sin(iy*1.75)*(2+iy//11))
-        row=r.crop((0,iy,r.width,iy+1))
-        row.putalpha(row.getchannel("A").point(lambda a: a*max(0.0,.43-iy*.012)))
-        if iy%4!=3:
-            d.alpha_composite(row,(dx,iy))
-    im.alpha_composite(d,(x,y))
-
-
-def hangzhou():
-    im=gradient([(0,"#537a88"),(59,"#759394"),(126,"#b1b4a2"),(183,"#d2c69c"),(359,"#4f7b78")])
-    d=ImageDraw.Draw(im)
-    d.ellipse((434,63,505,134),fill="#e6c88d")
-    for x,y,w in [(492,111,124),(551,55,99),(393,42,91),(323,127,115),(77,53,137)]:
-        cloud(im,x,y,w,"#a6b2a1",5)
-    ridge(im,[(-3,169),(101,137),(176,142),(249,113),(336,146),(417,147),(503,130),(578,147),(642,120)],"#849386",212,1,2)
-    ridge(im,[(-3,181),(64,154),(135,171),(209,153),(277,164),(351,146),(406,179),(501,154),(579,161),(642,152)],"#627b75",205,1,2)
-    ridge(im,[(-3,172),(92,168),(157,183),(246,180),(297,190),(401,188),(451,190),(542,184),(642,169)],"#4b6663",207,1,2)
-    ripples(im,196,"#668c84",["#71978b","#648985","#82a18e","#91ab99","#587d7a"],650,471)
-    d.rectangle((0,198,639,200),fill="#9fae96")
-    for i in range(125):
-        x=rng.randrange(W)
-        z=rng.randint(2,33)
-        d.line((x,201+i%9,x+z,201+i%9),fill=rng.choice(["#769688","#8ca695","#7d9e8c"]))
-    # Pavilion reads first; the broad stone waterside approach remains behind it.
-    hero=model("west_lake_pavilion",165)
-    dx=401;bottom=273
-    mirror_in_water(im,hero,dx,bottom-1,52,"#6b9288")
-    # Jixian's stone footing reaches the shore via a low paved link; carry the
-    # wall through to the bank instead of making the building float on water.
-    d.polygon([(496,251),(613,231),(640,230),(640,274),(515,283),(489,276)],fill="#6e776c")
-    d.polygon([(494,246),(608,225),(639,225),(639,251),(509,269),(487,264)],fill="#a3a48e")
-    d.line((515,273,626,252),fill="#d7c7a3",width=2)
-    for x in range(515,635,11):
-        y=273-(x-515)//4
-        d.rectangle((x,y,x+3,y+12),fill="#8f8e7b")
-        d.line((x,y,x+1,y+10),fill="#b5ab90")
-    im.alpha_composite(hero,(dx,bottom-hero.height))
-    d.polygon([(603,246),(625,247),(639,239),(639,359),(542,359),(542,331),(572,316),(589,289)],fill="#354d43")
-    for y,x in [(342,542),(327,551),(315,565),(299,580),(287,588),(272,604),(260,612)]:
-        d.polygon([(x,y),(x+43,y-9),(x+60,y-6),(x+53,y+2),(x+7,y+6)],fill="#657066")
-        d.line((x+9,y,x+43,y-7),fill="#9c9f83",width=2)
-    willow(im,624,327,.92)
-    for x,y,f in [(583,319,.41),(525,353,.32),(-12,375,1.5)]:
-        pine(im,x,y,f,["#273b38","#334b3b","#47634a","#627c52","#879467"])
-    return im
 
 
 def peak(d,x,y,w,h,p):
@@ -439,7 +370,10 @@ def wuhan():
 save(crop("cinematics/arrival/pudong_window_night.png",shift=112),"pudong")
 save(crop("backgrounds/shanghai_menu.png",shift=32),"shanghai")
 save(crop("cinematics/suzhou/pingjiang_entrance.png",shift=43),"suzhou")
-save(hangzhou(),"hangzhou")
+# Do not overwrite the authored West Lake at dawn plate. The retired lake
+# painter consumed 27,191 32-bit draws from the shared, seeded random stream.
+# Advance to the same state so clouds, kilns and foliage do not move elsewhere.
+rng.getrandbits(27_191 * 32)
 save(huangshan(),"huangshan")
 save(jingdezhen(),"jingdezhen")
 save(wuhan(),"wuhan")

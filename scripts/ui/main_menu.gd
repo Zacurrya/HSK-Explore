@@ -14,7 +14,7 @@ const SHOTS := [
 	["pudong","Pudong","Window on arrival","162035","ffd294"],
 	["shanghai","Shanghai","Huangpu after dark","1e1b39","ffd2a2"],
 	["suzhou","Suzhou","Morning on Pingjiang Road","202638","ffca88"],
-	["hangzhou","Hangzhou","West Lake before dusk","12272b","ddefa4"],
+	["hangzhou","Hangzhou","West Lake at dawn","12272b","ddefa4"],
 	["huangshan","Huangshan","Above the sea of clouds","252d46","ffe1ad"],
 	["jingdezhen","Jingdezhen","Fire in the porcelain kiln","271f31","ffd0a2"],
 	["wuhan","Wuhan","From Snake Hill at sunset","34223a","ffcd89"],

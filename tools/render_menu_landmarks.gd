@@ -1,5 +1,5 @@
 extends SceneTree
-## Offline plate source. Render the existing landmarks without gameplay/UI.
+## Offline plate source. Only Wuhan still uses a model for its menu artwork.
 ## Godot desktop: --script tools/render_menu_landmarks.gd -- <existing output dir>
 
 func _initialize() -> void:
@@ -12,7 +12,6 @@ func _capture() -> void:
 		quit(2)
 		return
 	var shots := {
-		"west_lake_pavilion": ["res://scenes/chapter_04_hangzhou/parts/west_lake_landmarks_3d.tscn","PavilionRender/SharedModelWorld"],
 		"yellow_crane_tower": ["res://scenes/chapter_07_wuhan/parts/yellow_crane_exterior_view.tscn","LiveTowerView/ModelViewport"],
 	}
 	root.size = Vector2i(640,360)

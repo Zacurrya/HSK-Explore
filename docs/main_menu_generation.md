@@ -17,11 +17,13 @@ The image sources are all project art or original pixel work:
 | Pudong | Existing arrival cutscene window and cloud bank, reframed toward the window. |
 | Shanghai | Existing Shanghai Bund cutscene panorama, framed to give the illuminated Huangpu skyline most of the spread. |
 | Suzhou | Existing Pingjiang canal art, framed around black-roofed white houses and the water. |
-| Hangzhou | The game's Jixian Pavilion render, with an original West Lake foreground, bank access bridge and distant hills. Geography: [UNESCO, West Lake Cultural Landscape](https://whc.unesco.org/en/list/1334/). |
+| Hangzhou | **West Lake at dawn**. Original 96-colour pixel illustration: Jixian Pavilion, its stone approach and open red bays, a passing skiff and misty western hills. References: [Stefan Fussan’s pavilion photograph](https://commons.wikimedia.org/wiki/File:Jixianting,_West_Lake,_Hangzhou,_China.jpg) and [Hangzhou’s summer lotus guide](https://eng.hangzhou.gov.cn/col/col811217/art/2026/art_c0ec5a9502aa4c4c9a5972e2427595f0.html). |
 | Huangshan | Existing mountain sunrise plus original foreground cliffs, cloud contours and wind-shaped pines. Geography: [UNESCO, Mount Huangshan](https://whc.unesco.org/en/list/547/). |
 | Jingdezhen | Original working porcelain-kiln view with an egg-shaped wood kiln and blue-and-white vessels. Reference: [Jingdezhen city government, ancient ceramic kiln traditions](https://www.jdz.gov.cn/zwzx/jrcd/t1056776.shtml). |
 | Wuhan | The game's Yellow Crane Tower render above a painted Yangtze with a river crossing. Geography: [Wuhan city government, Yellow Crane Tower](https://english.wuhan.gov.cn/H_1/NWP/202511/t20251109_2674173.shtml). |
 
-To rebuild the PNGs, run `godot --rendering-method gl_compatibility --script tools/render_menu_landmarks.gd -- /absolute/path/to/stills` on a display, then `python3 tools/compose_chapter_reel.py /absolute/path/to/stills` from the repository root. The bake reads two existing game models, and neither tool is loaded during gameplay.
+The committed `assets/art/backgrounds/chapter_menus/hangzhou_menu.png` is the finished menu illustration. Keep it independent of the live West Lake pavilion and retain its import UID. The reel uses the existing Hangzhou music cue.
+
+To rebuild the **other six** PNGs, run `godot --rendering-method gl_compatibility --script tools/render_menu_landmarks.gd -- /absolute/path/to/stills` on a display, then `python3 tools/compose_chapter_reel.py /absolute/path/to/stills` from the repository root. The bake only renders the Wuhan tower in 3D, and neither tool is loaded during gameplay.
 
 Visual regression: capture the fresh and saved menus before and after visual edits at 640×360, a wide mobile aspect, and any size materially affected. Inspect scene framing, text contrast, button positions and confirmation. Check every chapter, input/focus in both directions, Practice/back, mute/voice, Exit, and save-sensitive New Game and Continue. Run the headless behavioural regression in `tests/chapter_reel.gd` with an isolated `XDG_DATA_HOME` (the fixture writes a disposable save).
