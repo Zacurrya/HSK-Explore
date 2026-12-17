@@ -122,8 +122,10 @@ func _process(delta: float) -> void:
 		return
 	var scroll := _scroll()
 	$Environment/Reach.position.x = -roundf(scroll)
-	# Preserve the distant original painting; the new houses are the near bank.
-	$Environment/Skyline.position.x = -roundf(fmod(scroll*.17,102.0))
+	# One continuous daylight bank. Wrapping a short strip used to jump
+	# the distant roofs backwards twice during the actual ride.
+	var bank := $Environment/Skyline as Sprite2D
+	bank.position.x = -roundf(minf(scroll*.17,bank.texture.get_width()-640.0))
 	$BoatmanSignal.visible = side != 0 and travel <= .001
 	$BoatmanSignal.scale.x = -1.0 if side<0 else 1.0
 	hulls.set_heading(1 if side<0 else 3)

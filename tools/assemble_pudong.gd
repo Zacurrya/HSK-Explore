@@ -135,7 +135,6 @@ func arrivals_m() -> void:
 	lettering("ARRIVALS    /    M",480,67,160,10)
 	for x in range(23):
 		tile("tactile_ew",x,9,"Path")
-	for x in [2,8,15,21]: tile("arrow_e",x,8,"Signs")
 	for x in range(40):
 		tile("rail_start" if x%5==0 else ("rail_end" if x==39 else "rail_mid"),x,14,"Balcony")
 	for x in [4,15,28]:
@@ -164,7 +163,6 @@ func arrivals_2f() -> void:
 	for x in range(7,18):
 		tile("barrier_"+("e" if x==7 else ("w" if x==17 else "ew")),x,7,"Ropes")
 	for x in range(2,23): tile("tactile_ne" if x==2 else "tactile_ew",x,9,"Path")
-	for x in [4,10,19]: tile("arrow_w",x,8,"Signs")
 	for x in range(19,39,4):
 		tile("lounge_2",x,13)
 	for x in [20,29,36]:tile("tree",x,11)
@@ -187,7 +185,6 @@ func duty_free() -> void:
 	guide(35,0,2,"BAGGAGE  →")
 	lettering("BAGGAGE  /  BELTS",768,67,160,10)
 	for x in range(40): tile("inlay_ew",x,9,"Path")
-	for x in [3,10,17,24,31,36]:tile("arrow_e",x,8,"Signs")
 	for x in [4,16]:
 		tile("tree",x,10)
 		tile("lounge_3",x+2,11)

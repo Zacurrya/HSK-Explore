@@ -81,7 +81,11 @@ func _test() -> void:
 	assert(view.shot==2 and _next()!=null)
 	assert(_card(su.data.farewell[-1]))
 	_next().pressed.emit()
-	await create_timer(5.4).timeout
+	# At accelerated speed a busy renderer may need one more frame to
+	# chain the exit tween, free the cinematic and display the saved card.
+	deadline = Time.get_ticks_msec() + 8000
+	while (is_instance_valid(view) or not _card(su.data.afterglow.first)) and Time.get_ticks_msec() < deadline:
+		await process_frame
 	assert(su.visited("complete") and game.art.visible)
 	assert(not is_instance_valid(view) and game.current.source=="J-wumen_afterglow" and _card(su.data.afterglow.first))
 	assert(is_equal_approx(game.music.volume_db,game.walking_music_db) or not game.walking)

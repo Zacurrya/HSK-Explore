@@ -1,36 +1,36 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
 
 [ext_resource type="Texture2D" path="res://assets/art/backgrounds/yuyuan_bazaar_street.png" id="E1"]
-[ext_resource type="TileSet" path="res://assets/tilesets/shanghai_waterfront_cells.tres" id="E2"]
-[ext_resource type="Texture2D" path="res://assets/art/props/suzhou_old_town.png" id="E3"]
+[ext_resource type="PackedScene" path="res://scenes/chapter_02_shanghai/parts/yuyuan_crossing.tscn" id="Bridge"]
+[ext_resource type="Texture2D" path="res://assets/art/props/shanghai/yuyuan/huxinting.png" id="Huxinting"]
+[ext_resource type="Texture2D" path="res://assets/art/props/shanghai/yuyuan/garden_entry.png" id="Entrance"]
+[ext_resource type="Script" path="res://scripts/characters/depth_traveller.gd" id="Player"]
 [ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="E4"]
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="E6"]
 
-[sub_resource type="AtlasTexture" id="S3"]
-atlas = ExtResource("E3")
-region = Rect2(128, 0, 160, 160)
-
-[sub_resource type="AtlasTexture" id="S4"]
-atlas = ExtResource("E3")
-region = Rect2(288, 0, 160, 160)
-
-[sub_resource type="AtlasTexture" id="S5"]
-atlas = ExtResource("E3")
-region = Rect2(448, 0, 160, 160)
-
 [node name="day_yuyuan_bazaar" type="Node2D"]
 texture_filter = 1
+y_sort_enabled = true
 metadata/world_width = 960
-metadata/world_height = 360
+metadata/world_height = 480
+metadata/native_click_navigation = true
+metadata/collision_parts = PackedStringArray("JiuquBridge/Collisions")
 metadata/scroll_x = true
 metadata/world_origin_x = 0
 metadata/native_chunks = PackedStringArray("airport_floor", "shanghai_native")
 
 [node name="Environment" type="Node2D" parent="."]
+z_index = -1
+
+[node name="JiuquBridge" parent="." instance=ExtResource("Bridge")]
 
 [node name="NPCs" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="DepthTraveller" type="Node2D" parent="."]
+script = ExtResource("Player")
 
 [node name="Collisions" type="Node2D" parent="."]
 
@@ -39,14 +39,6 @@ metadata/native_chunks = PackedStringArray("airport_floor", "shanghai_native")
 [node name="SpawnPoints" type="Node2D" parent="."]
 
 [node name="Exits" type="Node2D" parent="."]
-
-[node name="Base" type="ColorRect" parent="Environment"]
-offset_left = 0.0
-offset_top = 0.0
-offset_right = 960.0
-offset_bottom = 360.0
-mouse_filter = 2
-color = Color(0.137255, 0.231373, 0.235294, 1)
 
 [node name="BazaarStreetBackdrop" type="TextureRect" parent="Environment"]
 offset_left = 0.0
@@ -57,113 +49,45 @@ mouse_filter = 2
 texture = ExtResource("E1")
 expand_mode = 1
 
-[node name="BazaarPaving" type="TileMapLayer" parent="Environment"]
-position = Vector2(0, 211)
-tile_set = ExtResource("E2")
-tile_map_data = PackedByteArray("AAAAAAAAAAAAAAEAAAAAAAEAAAAAAAIAAAAAAAIAAAAAAAMAAAAAAAMAAAAAAAQAAAAAAAQAAAAAAAUAAAABAAAAAAABAAEAAAABAAEAAAABAAIAAAABAAIAAAABAAMAAAABAAMAAAABAAQAAAABAAQAAAABAAUAAAACAAAAAAACAAEAAAACAAEAAAACAAIAAAACAAIAAAACAAMAAAACAAMAAAACAAQAAAACAAQAAAACAAUAAAADAAAAAAADAAEAAAADAAEAAAADAAIAAAADAAIAAAADAAMAAAADAAMAAAADAAQAAAADAAQAAAADAAUAAAAEAAAAAAAEAAEAAAAEAAEAAAAEAAIAAAAEAAIAAAAEAAMAAAAEAAMAAAAEAAQAAAAEAAQAAAAEAAUAAAAFAAAAAAAFAAEAAAAFAAEAAAAFAAIAAAAFAAIAAAAFAAMAAAAFAAMAAAAFAAQAAAAFAAQAAAAFAAUAAAAGAAAAAAAGAAEAAAAGAAEAAAAGAAIAAAAGAAIAAAAGAAMAAAAGAAMAAAAGAAQAAAAGAAQAAAAGAAUAAAAHAAAAAAAHAAEAAAAHAAEAAAAHAAIAAAAHAAIAAAAHAAMAAAAHAAMAAAAHAAQAAAAHAAQAAAAHAAUAAAAIAAAAAAAIAAEAAAAIAAEAAAAIAAIAAAAIAAIAAAAIAAMAAAAIAAMAAAAIAAQAAAAIAAQAAAAIAAUAAAAJAAAAAAAJAAEAAAAJAAEAAAAJAAIAAAAJAAIAAAAJAAMAAAAJAAMAAAAJAAQAAAAJAAQAAAAJAAUAAAAKAAAAAAAKAAEAAAAKAAEAAAAKAAIAAAAKAAIAAAAKAAMAAAAKAAMAAAAKAAQAAAAKAAQAAAAKAAUAAAALAAAAAAALAAEAAAALAAEAAAALAAIAAAALAAIAAAALAAMAAAALAAMAAAALAAQAAAALAAQAAAALAAUAAAAMAAAAAAAMAAEAAAAMAAEAAAAMAAIAAAAMAAIAAAAMAAMAAAAMAAMAAAAMAAQAAAAMAAQAAAAMAAUAAAANAAAAAAANAAEAAAANAAEAAAANAAIAAAANAAIAAAANAAMAAAANAAMAAAANAAQAAAANAAQAAAANAAUAAAAOAAAAAAAOAAEAAAAOAAEAAAAOAAIAAAAOAAIAAAAOAAMAAAAOAAMAAAAOAAQAAAAOAAQAAAAOAAUAAAAPAAAAAAAPAAEAAAAPAAEAAAAPAAIAAAAPAAIAAAAPAAMAAAAPAAMAAAAPAAQAAAAPAAQAAAAPAAUAAAAQAAAAAAAQAAEAAAAQAAEAAAAQAAIAAAAQAAIAAAAQAAMAAAAQAAMAAAAQAAQAAAAQAAQAAAAQAAUAAAARAAAAAAARAAEAAAARAAEAAAARAAIAAAARAAIAAAARAAMAAAARAAMAAAARAAQAAAARAAQAAAARAAUAAAASAAAAAAASAAEAAAASAAEAAAASAAIAAAASAAIAAAASAAMAAAASAAMAAAASAAQAAAASAAQAAAASAAUAAAATAAAAAAATAAEAAAATAAEAAAATAAIAAAATAAIAAAATAAMAAAATAAMAAAATAAQAAAATAAQAAAATAAUAAAAUAAAAAAAAAAEAAAAUAAEAAAAAAAIAAAAUAAIAAAAAAAMAAAAUAAMAAAAAAAQAAAAUAAQAAAAAAAUAAAAVAAAAAAABAAEAAAAVAAEAAAABAAIAAAAVAAIAAAABAAMAAAAVAAMAAAABAAQAAAAVAAQAAAABAAUAAAAWAAAAAAACAAEAAAAWAAEAAAACAAIAAAAWAAIAAAACAAMAAAAWAAMAAAACAAQAAAAWAAQAAAACAAUAAAAXAAAAAAADAAEAAAAXAAEAAAADAAIAAAAXAAIAAAADAAMAAAAXAAMAAAADAAQAAAAXAAQAAAADAAUAAAAYAAAAAAAEAAEAAAAYAAEAAAAEAAIAAAAYAAIAAAAEAAMAAAAYAAMAAAAEAAQAAAAYAAQAAAAEAAUAAAAZAAAAAAAFAAEAAAAZAAEAAAAFAAIAAAAZAAIAAAAFAAMAAAAZAAMAAAAFAAQAAAAZAAQAAAAFAAUAAAAaAAAAAAAGAAEAAAAaAAEAAAAGAAIAAAAaAAIAAAAGAAMAAAAaAAMAAAAGAAQAAAAaAAQAAAAGAAUAAAAbAAAAAAAHAAEAAAAbAAEAAAAHAAIAAAAbAAIAAAAHAAMAAAAbAAMAAAAHAAQAAAAbAAQAAAAHAAUAAAAcAAAAAAAIAAEAAAAcAAEAAAAIAAIAAAAcAAIAAAAIAAMAAAAcAAMAAAAIAAQAAAAcAAQAAAAIAAUAAAAdAAAAAAAJAAEAAAAdAAEAAAAJAAIAAAAdAAIAAAAJAAMAAAAdAAMAAAAJAAQAAAAdAAQAAAAJAAUAAAA=")
+[node name="Huxinting" type="Sprite2D" parent="Environment"]
+position = Vector2(352, 0)
+texture = ExtResource("Huxinting")
+centered = false
 
-[node name="Teahouse" type="TextureRect" parent="Environment"]
-offset_left = 130.0
-offset_top = 26.0
-offset_right = 290.0
-offset_bottom = 186.0
-mouse_filter = 2
-texture = SubResource("S3")
-expand_mode = 1
-
-[node name="OldTownFacade" type="TextureRect" parent="Environment"]
-offset_left = 405.0
-offset_top = 30.0
-offset_right = 565.0
-offset_bottom = 190.0
-mouse_filter = 2
-texture = SubResource("S4")
-expand_mode = 1
-
-[node name="Gate" type="TextureRect" parent="Environment"]
-offset_left = 790.0
-offset_top = 36.0
-offset_right = 950.0
-offset_bottom = 196.0
-mouse_filter = 2
-texture = SubResource("S5")
-expand_mode = 1
-
-[node name="BridgeWater" type="ColorRect" parent="Environment"]
-offset_left = 410.0
-offset_top = 175.0
-offset_right = 698.0
-offset_bottom = 211.0
-mouse_filter = 2
-color = Color(0.329412, 0.505882, 0.517647, 1)
-
-[node name="BridgeTurn0" type="ColorRect" parent="Environment"]
-offset_left = 418.0
-offset_top = 180.0
-offset_right = 490.0
-offset_bottom = 192.0
-mouse_filter = 2
-color = Color(0.772549, 0.705882, 0.603922, 1)
-
-[node name="BridgeTurn1" type="ColorRect" parent="Environment"]
-offset_left = 481.0
-offset_top = 191.0
-offset_right = 553.0
-offset_bottom = 203.0
-mouse_filter = 2
-color = Color(0.772549, 0.705882, 0.603922, 1)
-
-[node name="BridgeTurn2" type="ColorRect" parent="Environment"]
-offset_left = 544.0
-offset_top = 180.0
-offset_right = 616.0
-offset_bottom = 192.0
-mouse_filter = 2
-color = Color(0.772549, 0.705882, 0.603922, 1)
-
-[node name="BridgeTurn3" type="ColorRect" parent="Environment"]
-offset_left = 607.0
-offset_top = 191.0
-offset_right = 679.0
-offset_bottom = 203.0
-mouse_filter = 2
-color = Color(0.772549, 0.705882, 0.603922, 1)
-
-[node name="BazaarSign" type="Label" parent="Environment"]
-offset_left = 35.0
-offset_top = 24.0
+[node name="Inscription" type="Label" parent="Environment/Huxinting"]
+offset_left = 106.0
+offset_top = 137.0
+offset_right = 150.0
+offset_bottom = 156.0
 mouse_filter = 2
 theme_override_fonts/font = ExtResource("E4")
-theme_override_font_sizes/font_size = 12
-theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
-theme_override_colors/font_outline_color = Color(0.12, 0.18, 0.22, 1)
-theme_override_constants/outline_size = 3
-text = "豫园 · YUYUAN BAZAAR"
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(1, 0.845, 0.55, 1)
+text = "湖心亭"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="BridgeSign" type="Label" parent="Environment"]
-offset_left = 480.0
-offset_top = 148.0
+[node name="Gate" type="Sprite2D" parent="Environment"]
+position = Vector2(768, 35)
+texture = ExtResource("Entrance")
+centered = false
+
+[node name="Inscription" type="Label" parent="Environment/Gate"]
+offset_left = 74.0
+offset_top = 61.0
+offset_right = 118.0
+offset_bottom = 80.0
 mouse_filter = 2
 theme_override_fonts/font = ExtResource("E4")
-theme_override_font_sizes/font_size = 12
-theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
-theme_override_colors/font_outline_color = Color(0.12, 0.18, 0.22, 1)
-theme_override_constants/outline_size = 3
-text = "九曲桥 · NINE-TURN BRIDGE"
-
-[node name="GateSign" type="Label" parent="Environment"]
-offset_left = 760.0
-offset_top = 195.0
-mouse_filter = 2
-theme_override_fonts/font = ExtResource("E4")
-theme_override_font_sizes/font_size = 12
-theme_override_colors/font_color = Color(1, 0.94, 0.78, 1)
-theme_override_colors/font_outline_color = Color(0.12, 0.18, 0.22, 1)
-theme_override_constants/outline_size = 3
-text = "入口 · GARDEN ENTRANCE"
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(1, 0.845, 0.55, 1)
+text = "入口"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="BAZAAR_FIND" type="Node2D" parent="NPCs"]
-position = Vector2(210, 240)
+position = Vector2(172, 238)
+metadata/talk_offset = Vector2(0, 23)
 metadata/dialogue_id = "shanghai.story.bazaar_find"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/BAZAAR_FIND"]
@@ -171,16 +95,17 @@ position = Vector2(0, -30)
 scale = Vector2(0.625, 0.625)
 texture = ExtResource("Residents")
 region_enabled = true
-region_rect = Rect2(0, 1920, 64, 96)
+region_rect = Rect2(0, 384, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/BAZAAR_FIND" instance=ExtResource("E6")]
 position = Vector2(0, -62)
 kind = "orange"
 story_stage = "bazaar_find"
-interaction_offset = Vector2(0, 72)
+interaction_offset = Vector2(0, 85)
 
 [node name="BAZAAR_BRIDGE" type="Node2D" parent="NPCs"]
-position = Vector2(650, 240)
+position = Vector2(720, 234)
+metadata/talk_offset = Vector2(0, 23)
 metadata/dialogue_id = "shanghai.story.bazaar_bridge"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/BAZAAR_BRIDGE"]
@@ -194,16 +119,17 @@ region_rect = Rect2(0, 1920, 64, 96)
 position = Vector2(0, -62)
 kind = "orange"
 story_stage = "bazaar_bridge"
-interaction_offset = Vector2(0, 72)
+interaction_offset = Vector2(0, 85)
 
 [node name="bazaar_gate" type="Marker2D" parent="Objectives"]
-position = Vector2(918, 264)
+position = Vector2(864, 225)
 
 [node name="bazaar_find" type="Marker2D" parent="SpawnPoints"]
 position = Vector2(45, 270)
 
 [node name="TeaDrinker" type="Node2D" parent="NPCs"]
-position = Vector2(410, 265)
+position = Vector2(411, 247)
+metadata/talk_offset = Vector2(0, 23)
 metadata/dialogue_id = "shanghai.fact.bazaar"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/TeaDrinker"]
@@ -217,5 +143,16 @@ region_rect = Rect2(0, 2784, 64, 96)
 position = Vector2(0, -62)
 kind = "white"
 dialogue_id = "shanghai.fact.bazaar"
-interaction_offset = Vector2(0, 72)
+interaction_offset = Vector2(0, 85)
 room_keys = PackedStringArray("day_yuyuan_bazaar")
+
+
+[node name="GateVisitor" type="Node2D" parent="NPCs"]
+position = Vector2(898, 239)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/GateVisitor"]
+position = Vector2(0, -30)
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(64, 2688, 64, 96)

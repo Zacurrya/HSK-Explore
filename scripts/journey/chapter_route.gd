@@ -118,7 +118,7 @@ func enter(id: String, restoring := false, from_previous := false) -> void:
 	a.day.started = a.elapsed
 	a.day.pose = ""
 	a.day.expression = 0
-	a.day.follow = Vector2(477,220)
+	a.day.follow = Vector2.ZERO
 	game.current = {"source":"J-"+id,"room":data.room,"objective":data.objective,"x":data.target[0],"y":data.target[1]}
 	if data.has("after_stay") and a.day.exits.is_empty():
 		game.current.objective = data.after_stay
@@ -598,6 +598,10 @@ func run(beats: Array, index: int, done: Callable) -> void:
 		"face":
 			a.day.pose = "face"
 			a.day.expression = int(beat[1])
+			if a.room=="day_canal":
+				# The first meeting has its own anchored actor, unlike the dream.
+				var tao := a.locations.current.get_node("NPCs/LinTao/Sprite") as Sprite2D
+				tao.region_rect.position = Vector2((a.day.expression%4)*128,(4+int(a.day.expression/4))*192)
 			game._note("LIN TAO",beat[2],next)
 		"ride":
 			a.day.pose = "bike" if beat[1]==0 else "moped"

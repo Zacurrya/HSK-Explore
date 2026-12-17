@@ -35,7 +35,7 @@ func draw(a) -> void:
 		return
 	var time: float = a.elapsed-started
 	match a.room:
-		"day_dining","day_coffee","day_tea","day_suzhou_noodle_alley","day_suzhou_panmen","day_suzhou_wumen":
+		"day_canal","day_dining","day_coffee","day_tea","day_suzhou_noodle_alley","day_suzhou_panmen","day_suzhou_wumen":
 			return
 		"day_street":
 			a.layout_chunk("shanghai_morning_street",street_layout.bind(a))
@@ -66,7 +66,7 @@ func draw(a) -> void:
 			bullet(a,time)
 		"day_lounge":
 			lounge(a)
-		"day_garden","day_bund","day_canal","day_dream":
+		"day_garden","day_bund","day_dream":
 			riverside(a,time)
 		_:
 			station(a,time)
@@ -204,8 +204,6 @@ func riverside(a,t: float) -> void:
 			tao(a,Vector2(x,223),3,int(t*9)%4 if x<319 else 0)
 		else:
 			tao(a,Vector2(320,218),0,0,true)
-	elif a.room=="day_canal" and not departed:
-		tao(a,follow,direction,int(t*10)%4 if walking else 0,pose=="face")
 
 
 func riverside_layout(a,room_id: String) -> void:
@@ -287,7 +285,7 @@ func layout_jobs(a) -> Dictionary:
 	for room_id in ["day_hall","day_platform","day_exit"]:
 		var mode := "exit" if room_id=="day_exit" else "normal"
 		jobs["metro_"+room_id+"_"+mode] = station_layout.bind(a,0.0,room_id,mode)
-	for room_id in ["day_garden","day_bund","day_canal","day_dream"]:
+	for room_id in ["day_garden","day_bund","day_dream"]:
 		jobs["riverside_"+room_id] = riverside_layout.bind(a,room_id)
 	jobs.merge(district.layout_jobs(a))
 	return jobs
