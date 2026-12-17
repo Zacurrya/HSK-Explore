@@ -32,6 +32,32 @@ func _key(code: Key) -> void:
 	event.pressed = false
 	root.push_input(event)
 
+# The Journey WordBook also contains Chapters 4–9 resident vocabulary. Check
+# the authored arrival and first-night words here; mandarin_audio.gd enforces
+# the complete book's explicit missing-recording queue separately.
+func _early_audio_words() -> Dictionary:
+	var book := preload("res://scripts/journey/word_book.gd").new()
+	var expected := {"热水":true,"冷水":true,"上":true,"海":true,"欢迎":true,"对不起":true}
+	var curriculum: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/curriculum_act1.json"))
+	for scene in curriculum.scenes:
+		for item in scene.new_words:
+			expected[item.word]=true
+	for file in [
+		"chapter_01_arrival/pudong", "chapter_01_arrival/arrival_route", "chapter_01_arrival/airport_dialogue",
+		"chapter_01_arrival/transit_dialogue", "chapter_01_arrival/taxi_dialogue", "chapter_02_shanghai/hotel_dialogue",
+		"language", "counters", "services", "neighbours",
+	]:
+		var content: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/%s.json" % file))
+		_collect_vocab(content,book.words,expected)
+	return expected
+
+func _collect_vocab(value: Variant, words: Dictionary, expected: Dictionary) -> void:
+	if value is Dictionary or value is Array:
+		for child in (value.values() if value is Dictionary else value):
+			_collect_vocab(child,words,expected)
+	elif value is String and words.has(value):
+		expected[value]=true
+
 func _run() -> void:
 	if OS.get_environment("PUDONG_TEST") != "1" or FileAccess.file_exists("user://pudong_words.cfg"):
 		printerr("Use PUDONG_TEST=1 and a clean, isolated user data directory.")
@@ -53,13 +79,8 @@ func _run() -> void:
 	for phase in 4:
 		var back := Traveller.EYE_LAYER.get_image().get_region(Rect2i(128,phase*96,64,96))
 		assert(back.get_used_rect().size==Vector2i.ZERO)
-	var all_words: Array = preload("res://scripts/journey/word_book.gd").new().words.keys()
-	all_words.append_array(["热水","冷水","上","海"])
-	for word in all_words:
-		if word in ["欢迎","对不起"] and AudioLibrary.clip(word)==null:
-			push_warning("Courtesy audio pending: "+word+"; run tools/generate_courtesy_speech.py")
-			continue
-		assert(AudioLibrary.clip(word) != null,"Missing pronunciation: "+word)
+	for word in _early_audio_words():
+		assert(AudioLibrary.clip(word) != null,"Missing arrival/first-night pronunciation: "+word)
 	var lesson_font := preload("res://assets/art/ui/fonts/noto_sc.otf")
 	for glyph in "āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ上海磁浮行李提取哪儿您":
 		assert(lesson_font.has_char(glyph.unicode_at(0)), "Missing glyph: "+glyph)

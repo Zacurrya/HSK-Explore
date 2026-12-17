@@ -119,8 +119,18 @@ These are the visual references rather than a literal reconstruction of one brid
 The optional lesson now rows through a continuous **fictionalised Pingjiang
 reach**, not a map of a named block. The original painted skyline becomes
 the distant layer; the near houses and willows use the existing Pingjiang
-painted sheets. The quay, landings and uninterrupted water are native
-TileMapLayers using the same stone and water tile resources as the district.
+painted sheets. The quay, landings and uninterrupted water are native TileMapLayers; the
+lesson has its own subdued jade ripple atlas and editable shore-light sprite.
+Its shallows mirror the actual painted shopfronts and willows under the wet
+stone course, while granite steps identify the side landing rather than a flat
+square hole in the bank. The nearer masonry runs beneath both bridge feet.
+The [Pingjiang riverside steps photograph](https://commons.wikimedia.org/wiki/File:The_stone_steps_and_houses_along_the_riverside_of_Pingjiang_Road_(6650476957).jpg)
+and [Suzhou neighbourhood profile](https://english.suzhou.gov.cn/szsenglish/sz4ajjq/201911/39c24a78b929414cb00a80f1ec75865f.shtml)
+guide the stone, reflections and linked street-and-canal character; the reach
+is not a surveyed location. The 512×256 ripple atlas is 16×8 contiguous 32 px
+swatches with wrap at both ends; do not shuffle individual swatches. Use
+`python tools/build_pingjiang_lesson_reach.py` explicitly to regenerate
+the native layout and lighting against edited quay positions.
 Two crossings represent the arched and granite-beam bridge forms described in
 the gazetteer above.
 

@@ -29,7 +29,7 @@ static func written(game, beat: Array, next: Callable) -> void:
 				next.call()
 				game.vocabulary_review._success(beat[1])
 			else:
-				game._show_vocab_card(beat[1],"Continue",next,"REMINDER")
+				game.session_cards._show_vocab_card(beat[1],"Continue",next,"REMINDER")
 		game._word_button(pick,Rect2(190+140*i,269,118,49),respond,i==0)
 
 static func dialogue(game, beat: Array, next: Callable) -> void:

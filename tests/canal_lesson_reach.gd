@@ -3,6 +3,7 @@ extends SceneTree
 var game
 var marked := {}
 var attempted_wrong := false
+var plural_reminder := false
 var fish_turns := 0
 var directions := 0
 var phone := false
@@ -54,6 +55,21 @@ func _run() -> void:
 	assert(not stage.seat_player.no_depth_test and not stage.seat_tao.no_depth_test and not stage.seat_guide.no_depth_test)
 	assert(stage.bridge_columns().size()==2)
 	assert(ride.has_node("Environment/Reach/FarGraniteBank") and ride.has_node("Environment/Reach/NearGraniteBank"))
+	var reach: Node2D = ride.get_node("Environment/Reach")
+	var water: TileMapLayer = reach.get_node("River")
+	var facing: TileMapLayer = reach.get_node("NearGraniteBank")
+	var tint: Sprite2D = reach.get_node("WaterAndLandingLight")
+	assert(tint.texture.get_size() == Vector2(3072, 320) and tint.position == Vector2(-384, 0))
+	assert(not tint.centered and tint.texture_filter == CanvasItem.TEXTURE_FILTER_PARENT_NODE)
+	assert(water.tile_set.tile_size == Vector2i(32,32) and water.tile_set.get_source(0).get_tiles_count() == 128)
+	for node_x in stage.bridge_columns():
+		# Both feet have continuous facing stone; the adjacent stairs are decorative,
+		# not a dock cut through or a dead end below a 3D bridge.
+		for map_x in range(floori((node_x - 52.0)/32), floori((node_x + 52.0)/32) + 1):
+			assert(facing.get_cell_source_id(Vector2i(map_x,9)) >= 0, "Bridge foot facing is missing")
+	for cell in water.get_used_cells():
+		assert(water.get_cell_atlas_coords(cell) == Vector2i(posmod(cell.x,16),posmod(cell.y,8)), "Continuous water registered to its scene")
+
 	Engine.time_scale = 3
 	var bank := ride.get_node("Environment/Skyline") as Sprite2D
 	assert(bank.texture.resource_path == "res://assets/art/backgrounds/pingjiang_far_bank.png")
@@ -62,11 +78,11 @@ func _run() -> void:
 	for frame in 4500:
 		await process_frame
 		if not is_instance_valid(ride) or game.current.source=="J-stone-bridge":
-			assert(directions==4 and fish_turns==3 and attempted_wrong)
+			assert(directions==4 and fish_turns==3 and attempted_wrong and plural_reminder)
 			assert(previous_bank_x < -204, "Far bank must move past both old 102px wrap points")
 			assert(marked.has("wake") and marked.has("open") and marked.has("under-arch") and marked.has("under-beam"))
 			Engine.time_scale = 1
-			print("Pingjiang: four turns, seated player and crew, passing boat, all fish prompts, and both bridge crossings passed.")
+			print("Pingjiang: four turns, seated player and crew, passing boat, written reminder, all fish prompts, and both bridge crossings passed.")
 			unload_current_scene()
 			await create_timer(.4).timeout
 			quit()
@@ -111,8 +127,20 @@ func _run() -> void:
 				game._append_tile(word)
 			game._submit_sentence()
 			continue
-		for button in game.ui.find_children("*","Button",true,false):
-			if button.is_visible_in_tree() and (button.text in ["Continue","Try again","他们","她们"] or str(button.name).begins_with("HanziChoice")):
+		var controls: Array = game.ui.find_children("*","Button",true,false)
+		var all_women: Button
+		var mixed: Button
+		for b in controls:
+			if b.is_visible_in_tree() and b.text=="她们": all_women=b
+			if b.is_visible_in_tree() and b.text=="他们": mixed=b
+		if all_women and mixed:
+			all_women.pressed.emit()
+			var labels: Array = game.ui.find_children("*","Label",true,false)
+			assert(labels.any(func(label):return label.text=="REMINDER"), "A wrong written answer opens the canonical reminder")
+			plural_reminder=true
+			continue
+		for button in controls:
+			if button.is_visible_in_tree() and (button.text in ["Continue","Try again"] or str(button.name).begins_with("HanziChoice")):
 				button.pressed.emit()
 				break
 	push_error("Boat lesson stopped at %s, %s" % [ride.side,ride.subject])
