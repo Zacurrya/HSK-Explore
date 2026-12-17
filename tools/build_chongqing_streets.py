@@ -343,6 +343,25 @@ def upper_street_tiles():
     return out
 
 
+def jiabin_street_tiles():
+    # This lower river road is separate from the upper Cangbai balcony:
+    # match its actual opening in BOTH railings (588..684), rather than
+    # painting a short stripe in the middle of every individual road tile.
+    streets.grounds()
+    streets.lines()
+    streets.junction_kit()
+    out=streets.repeat("JiabinAsphalt","asphalt",36,2,0,272)
+    out+=streets.layer("JiabinCentreMark",{
+        (x,0):"market_mid_N" for x in range(36) if x not in (18,19,20,21)},(0,288))
+    out+=streets.layer("JiabinCrossing",{
+        (x,y):"zebra_N" for x in range(3) for y in range(2)},(588,272))
+    out+=streets.layer("JiabinDropKerbs",{
+        (x,y):'warning_'+d for x in range(3) for y,d in [(-1,'S'),(2,'N')]},(588,272))
+    out+=streets.layer("JiabinTraffic",{
+        (x,y):'small_arrow_'+d for x,y,d in [(6,0,'W'),(31,0,'W'),(14,1,'E'),(24,1,'E')]},(0,272))
+    return out
+
+
 def upper_street_fronts():
     out=shops.sprite("MetroFromLiziba","Metro",140,208)
     for x,key in [(340,"Noodle"),(532,"Chemist"),(825,"Books"),(1017,"Tea")]:
@@ -588,6 +607,8 @@ def write_level(key):
         terrain_ref="\n"+terrace.REF
     if key=="jiaochangkou_upper":
         terrain_ref="\n"+streets.REF+"\n"+shops.REF
+    if key=="hongyadong_river":
+        terrain_ref="\n"+streets.REF
     if key=="jiefangbei":
         terrain_ref='\n[ext_resource type="Texture2D" path="res://assets/art/props/chongqing_streets/jiefangbei_clock.png" id="Monument"]\n'+INN_TEXTURE
     t=f'''[gd_scene format=3]
@@ -649,7 +670,7 @@ texture = ExtResource("Sky")
     if key=="hongyadong_upper":
         t+=cells_layer("JialingBelowTheCantilever",(341,447,656,h),6)
     for i,r in enumerate(spec["roads"]):
-        t+=cells_layer("MarkedLocalRoad"+str(i),r,5 if night else 2,"road",CROSSINGS[key])
+        t+=jiabin_street_tiles() if key=="hongyadong_river" else cells_layer("MarkedLocalRoad"+str(i),r,5 if night else 2,"road",CROSSINGS[key])
     t+='[node name="EditableStreetDepth" parent="Environment" instance=ExtResource("StreetSet")]\n\n'
     if key=="jiefangbei":
         t+='[node name="LiberationMonument" type="Sprite2D" parent="Environment"]\nposition = Vector2(518, 179)\ntexture = ExtResource("Monument")\n\n'

@@ -376,6 +376,8 @@ def taxi(blue=False):
         d.ellipse((x-4,44,x+4,51),'#445268')
     d.rectangle((6,31,16,36),'#ac3a38',outline=NIGHT)
     d.rectangle((146,32,155,37),LIGHT,outline=NIGHT)
+    body=im.resize((105,42),Image.Resampling.NEAREST)
+    im=Image.new('RGBA',(160,64)); im.paste(body,(27,19))
     return im
 
 
@@ -418,8 +420,11 @@ def kit(key):
             d.rounded_rectangle((3,2,28,49),4,fill='#3b4350',outline=NIGHT,width=2)
             d.ellipse((8,6,23,21),'#693940',outline=NIGHT)
             d.ellipse((8,27,23,42),'#82d79f',outline=NIGHT)
-            d.line((16,30,16,38),LINE,2)
-            d.line((12,34,21,34),LINE,2)
+            d.ellipse((15,28,18,31),LINE)
+            d.line([(16,32),(15,35),(12,39)],LINE,2)
+            d.line([(15,35),(18,36),(19,40)],LINE,2)
+            d.line([(15,32),(12,34),(10,34)],LINE)
+            d.line([(16,32),(18,34),(21,34)],LINE)
         elif key=='Sign':
             d.rounded_rectangle((4,8,123,38),3,fill='#295867',outline=LINE,width=2)
             d.rectangle((7,11,120,35),outline='#9fbfb0')
@@ -446,6 +451,8 @@ def kit(key):
         d.rectangle((9,52,54,72),'#ffcf59',outline='#b88342')
         d.rectangle((22,56,41,65),'#e4e4c7',outline=LINE)
         if key=='Southbound':im=im.rotate(180)
+        body=im.resize((41,86),Image.Resampling.NEAREST)
+        im=Image.new('RGBA',(w,h)); im.paste(body,(11,41))
     elif key=='Eave':
         d.rectangle((0,0,191,95),'#38445a')
         for y in range(0,96,12):

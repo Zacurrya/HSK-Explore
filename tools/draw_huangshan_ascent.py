@@ -740,7 +740,11 @@ rect(7,25,11,1,mint)
 # Pack on whole cells. Every large piece is one editable region in the atlas.
 cols, x, y, row = 16,0,0,0
 regions = {}
-for key in append_order():
+from huangshan_shelter_art import fittings, weather_view
+original_order = list(append_order())
+shelter_kit = fittings()
+CELLS.update(shelter_kit)
+for key in [*original_order, *shelter_kit]:
     im = CELLS[key]
     w,h = im.width//32, im.height//32
     if x+w > cols:
@@ -868,4 +872,4 @@ for scene,palette in [('summit',['#756f86','#8e8497','#bc9d9a','#ebbb97','#ffdfa
         for x in range(25,bank.width,108):
             cloud(x,y+21+rng.randrange(13),rng.randrange(28,42),rng.randrange(7,10),palette[3],palette[2])
         speckle(0,y+9,bank.width,32,palette[2:],29,45)
-    save(ART/f'backgrounds/huangshan_{scene}_mist.png',bank)
+    save(ART/f'backgrounds/huangshan_{scene}_mist.png',weather_view() if scene=='shelter' else bank)

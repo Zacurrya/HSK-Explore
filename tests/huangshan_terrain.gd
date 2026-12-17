@@ -95,6 +95,13 @@ func _run() -> void:
 			_check(place.get_node("Exits/Previous").get_meta("destination") == "huangshan_"+ORDER[i-1],key+" return")
 		if key in ["lodge","trailhead","shelter","summit"]:
 			_check(stairs.get_used_cells().size() >= 20,key+" connected stair runs")
+		if key == "shelter":
+			var gear := terrain.get_node("Fittings")
+			_check(gear.find_children("Trail_Canopy*", "Sprite2D").size()==1, "One sheltered service bay")
+			_check(gear.find_children("Rescue_Frame*", "Sprite2D").size()==1, "Stretcher is visible at rest point")
+			_check(gear.find_children("Pot*", "Sprite2D").is_empty(), "Shelter does not reuse the lodge cookline")
+			for col in range(4,20):
+				_check(ground.get_cell_source_id(Vector2i(col,2))==-1,"Clear valley at northern lookout")
 		if key == "summit":
 			_check(place.has_node("Objectives/TravelCheckpoint") and terrain.has_node("EasternHorizon"),"Summit checkpoint and vista")
 	host.free()

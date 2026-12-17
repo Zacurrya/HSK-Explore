@@ -10,7 +10,7 @@ The Hangzhou road ends at the foothills. Leave the moped there, walk the five ma
 
 - **Lodge.** A kitchen with steamer baskets, tea and broth opposite the gear racks. Three flights feed a timber gallery. The cook offers 茶很热.
 - **Trailhead.** Pick either lower climb and cross the shelf to one of two offset upper flights. The weather desk is to the west, the open gate to the east. Contrast 今天很冷 with the earlier tea.
-- **Shelter.** Use the timber side galleries or the stone aisle across the fog. The guest offers water with 喝水吗？
+- **Shelter.** A granite rest terrace with an open-sided weather canopy marks the way to the clinic. The chain-protected outer edge looks across layers of granite and cloud; a folded stretcher and packed first-aid chest distinguish the host’s station from the staffed clinic beyond. This is a fictional trail stop inspired by the Huangshan landscape, not a map of a real first-aid station. The two stair flights still reach the same doors and residents.
 - **Trail clinic.** Follow the cross aisle past the cots, dispensers and reception to the north-east door. The receptionist recombines the earlier words into 喝热水.
 - **Viewpoint.** Three ascents wind around exposed granite spurs, with separate landings above the clouds. A painter to the west says 看那边. At the paired lanterns the keeper stands just beside, not on, the summit checkpoint, with the bent pine in view.
 
@@ -18,7 +18,7 @@ Each blue speaker has an authored `talk_offset` so tapping their sprite approach
 
 ## Reading the climb
 
-- The lodge and shelter use staggered timber rather than wall-brick courses underfoot. Look for the narrow woven runner leading to the next door. No new text labels or interactions are needed.
+- The lodge keeps its warm timber and woven runner. At the shelter, cooler cut granite meets the older central stone path; a flush stone landing lines up with the open eastern bay. A sheltered first-aid cache and stretcher replace the inn furniture. No new labels or quizzes.
 - The amber trail map and the cloud-and-sun weather booth are separate landmarks. On the switchbacks, a tall cliff facing stops at the next walkable landing. Paving continues *under* the rounded planting curbs, which remain solid.
 - The shelter rails run outside the walkable deck. On the summit a chain along the back of each exposed landing stops at the stair opening. Do not extend a chain across the stairs. Dawn shadows and tree-root stone are behind the traveller; the pine and lanterns are foot-sorted.
 

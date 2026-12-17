@@ -68,3 +68,28 @@ other rooms. The round-trip tests cover both input types, curb-only
 parking, preserved customization, different route choices, compass bends,
 and the photo/dinner return; the stay test uses the same district while
 walking, without teleporting the parked moped.
+
+### Reading the streets at avatar scale
+
+Follow the green-grey two-way track alongside the main road. At three
+junctions (repair street, Linjiangmen and the market), raised dividers
+end **before** the car lanes. Pale dotted edges carry the cycle route
+across flush asphalt; triangles face approaching drivers. Broad transverse
+stripes are pedestrian crossings, with tactile thresholds at each end.
+The separated parking aprons have stall lines, so they don't look like
+an extra travel lane. A narrow dashed amber line marks the two-way market
+road, distinguishing it from the double line on the upper boulevard.
+The Jiefangbei square and Shibati steps remain pedestrian spaces.
+Jiabin's crossing is one continuous zebra through both railing openings.
+These routes interpret the changes in elevation described in the
+[municipal Hongyadong guide](https://www.cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/ggwh/ly/zxdt/202408/t20240826_13557362.html);
+the street network, crossings and cycle facilities are original level
+design, not a survey of present-day traffic provision.
+
+Run `tests/chongqing_urban.gd` against an isolated save to check both
+Line 2 connections, walking and riding, four bays **and** the tiles at
+the three cycle crossings (a concrete separator must never span a car
+lane). On a graphical Godot build use `OUT` for real captures and
+`PHONE_VIEW=1` for the phone-sized layout. Also run the connected
+round trip in `tests/chongqing_preview.gd`: geometry tests alone
+won't catch a zebra drawn on the wrong half of a road.

@@ -73,7 +73,7 @@ def build(key, plan):
     rng = Random('cloud:'+key)
     floor = {'m':'scrub','r':'board','w':'board','c':'hall','a':'clinic',
              'g':'clinic','h':'crag',':':'earth','=':'flag','_':'clinic',
-             '+':'board' if key=='shelter' else 'deck','k':'deck','p':'board',
+             '+':'miststone' if key=='shelter' else 'deck','k':'deck','p':'board',
              'o':'summit' if key=='summit' else 'hall','~':'crag','.':'flag'}
     stair, stone = 'Stairs','Ground'
     layers = {name:{} for name in (stone,'Coping','Corners',stair)}
@@ -89,9 +89,13 @@ def build(key, plan):
     borders = {(x,y) for y,row in enumerate(rows) for x,c in enumerate(row)
                if key in ('trailhead','summit') and c=='f' and (x,y) not in wells}
     wells.update(borders)
+    if key=='shelter':
+        # The stone pockets sit on the same terrace, not in square holes cut
+        # through to the valley. Their blocked footprints are unchanged.
+        wells.update((x,y) for y in (7,8,12,13) for x,c in enumerate(rows[y]) if 6<=x<=21 and c in 'hf')
     assert all(at(x,y) in 'hf' for x,y in wells)
     def paved(x,y):
-        return at(x,y) in WALK or (x,y) in wells
+        return at(x,y) in WALK or (x,y) in wells or (key=='shelter' and at(x,y) in 'kb')
     def sprite(tag,x,y,z=0,offset=0):
         sprites.append((tag,round(x*32),round(y*32),z,offset))
     def rail(start,y,length):
@@ -128,6 +132,8 @@ def build(key, plan):
                     sprite(('rucksack','boots','rack','rucksack')[j%4],px,base)
 
             elif c=='k':
+                if key=='shelter':
+                    continue  # Fixed rescue gear instead of the lodge cooking line.
                 if at(x,y+1)!=c:
                     dishes = ['pot','steamer','table','tea_flask']
                     if key=='lodge' and y>10:
@@ -144,16 +150,18 @@ def build(key, plan):
                 else:
                     sprite('meds' if j in (0,length-1) else 'supply',px,base)
             elif c=='b':
-                sprite('bench',px,base)
+                sprite('rest_bench' if key=='shelter' else 'bench',px,base)
     for y,row in enumerate(rows):
         for x,c in enumerate(row):
             k=floor.get(c,'clinic' if key=='clinic' else 'summit' if key=='summit' else 'board')
-            if c in 'awbkpfc' and key=='clinic':
+            if key=='shelter' and c in 'kb':
+                k='flag' if c=='b' and y==9 else 'miststone'
+            elif c in 'awbkpfc' and key=='clinic':
                 k='clinic'
-            elif c=='b' and key in ('lodge','shelter'):
+            elif c=='b' and key=='lodge':
                 k=floor['+']
             if (x,y) in wells:
-                k='summit' if key=='summit' else ('flag' if y<7 else 'earth')
+                k='flag' if key=='shelter' else 'summit' if key=='summit' else ('flag' if y<7 else 'earth')
             layers[stone][x,y]=k+str(rng.randrange(4))
             if c in 'bkpa' and at(x,y+1)!=c:
                 sprite('furniture_shade',x+.5,y+1+3/32,-1)
@@ -181,9 +189,9 @@ def build(key, plan):
                     sprite(plant,x+.5,y+.85)
                 elif (x,y) not in wells:
                     sprite(plant,x+.5,y+1)
-            elif c in 'mh' and at(x,y+1) in WALK and key!='clinic':
+            elif c in 'mh' and (key!='shelter' or (x,y) not in wells) and at(x,y+1) in WALK and key!='clinic':
                 sprite('border'+str(rng.randrange(3)),x+.5,y+1)
-            elif c=='h' and y>0 and at(x,y-1) in WALK:
+            elif c=='h' and (key!='shelter' or (x,y) not in wells) and y>0 and at(x,y-1) in WALK:
                 sprite('bed'+str(rng.randrange(2)),x+.5,y+1)
             if c=='h' and at(x,y+1)=='~':
                 sprite('ridgefoot',x+.5,y+1)
@@ -207,6 +215,9 @@ def build(key, plan):
         # landing or doorway just because the next flight aligns with it.
         x=0
         while x+1<len(row):
+            if key=='shelter' and (x,y) in wells:
+                x+=1
+                continue  # A planted pocket is not an exposed cliff face.
             if at(x,y-1) in WALK and at(x+1,y-1) in WALK:
                 for height,tag in ((4,'buttress'),(2,'shelf')):
                     if all(at(x+u,y+v)=='h' for u in range(2) for v in range(height)):

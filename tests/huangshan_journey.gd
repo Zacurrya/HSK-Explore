@@ -156,7 +156,7 @@ func _practice() -> void:
 			lessons += 1
 			var before: int = game.book.attempts
 			game._interact()
-			_check(_button("Continue") and game.walking and game.book.attempts==before,"No duplicate practice score: "+id)
+			_check(_button("Keep walking") and game.walking and game.book.attempts==before,"No duplicate practice score: "+id)
 
 func _transfer(index: int, backwards: bool) -> void:
 	var here: String = ROOMS[index]
