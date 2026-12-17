@@ -7,15 +7,13 @@
 [ext_resource type="PackedScene" path="res://assets/art/models/shanghai/hotel_street/FlowerShop.tscn" id="FlowerShop"]
 [ext_resource type="PackedScene" path="res://assets/art/models/shanghai/hotel_street/NoodleHouse.tscn" id="NoodleHouse"]
 [ext_resource type="PackedScene" path="res://assets/art/models/shanghai/hotel_street/Pharmacy.tscn" id="Pharmacy"]
-[ext_resource type="PackedScene" path="res://assets/art/models/shanghai/hotel_street/PlaneTree0.tscn" id="PlaneTree0"]
-[ext_resource type="PackedScene" path="res://assets/art/models/shanghai/hotel_street/PlaneTree1.tscn" id="PlaneTree1"]
-[ext_resource type="PackedScene" path="res://assets/art/models/shanghai/hotel_street/PlaneTree2.tscn" id="PlaneTree2"]
 [ext_resource type="PackedScene" path="res://assets/art/models/shanghai/hotel_street/RiverHotel.tscn" id="RiverHotel"]
 [ext_resource type="PackedScene" path="res://assets/art/models/shanghai/hotel_street/SevenEleven.tscn" id="SevenEleven"]
 [ext_resource type="PackedScene" path="res://assets/art/models/shanghai/hotel_street/ShikumenLane.tscn" id="ShikumenLane"]
 [ext_resource type="PackedScene" path="res://assets/art/models/shanghai/hotel_street/TeaHouse.tscn" id="TeaHouse"]
 [ext_resource type="Texture2D" path="res://assets/art/tilesets/hotel_street_details.png" id="WetMarks"]
 [ext_resource type="TileSet" path="res://assets/tilesets/hotel_street.tres" id="Paving"]
+[ext_resource type="Texture2D" path="res://assets/art/props/street_trees.png" id="PaintedFoliage"]
 
 [sub_resource type="Environment" id="RainLight"]
 background_mode = 1
@@ -24,6 +22,9 @@ ambient_light_source = 2
 ambient_light_color = Color(0.42745, 0.51373, 0.69804, 1)
 ambient_light_energy = 0.62
 reflected_light_source = 2
+
+[sub_resource type="World2D" id="TreeViewCanvas"]
+resource_local_to_scene = true
 
 [sub_resource type="RectangleShape2D" id="TrunkFoot"]
 size = Vector2(22,18)
@@ -85,38 +86,17 @@ current = true
 
 [node name="Front" type="SubViewport" parent="."]
 handle_input_locally = false
-own_world_3d = true
+world_2d = SubResource("TreeViewCanvas")
+disable_3d = true
 size = Vector2i(640, 360)
 transparent_bg = true
 render_target_update_mode = 0
 
-[node name="OcclusionCamera" type="Camera3D" parent="Front"]
-rotation_degrees = Vector3(-18, 0, 0)
-projection = 1
-size = 11.25
-cull_mask = 3
-current = true
-
-[node name="World" type="Node3D" parent="Front"]
-
-[node name="Weather" type="WorldEnvironment" parent="Front/World"]
-environment = SubResource("RainLight")
-
-[node name="Streetlight" type="DirectionalLight3D" parent="Front/World"]
-rotation_degrees = Vector3(-36, -31, 0)
-light_color = Color(0.97255, 0.87451, 0.76471, 1)
-light_energy = 0.70
-
-[node name="SkyBounce" type="DirectionalLight3D" parent="Front/World"]
-rotation_degrees = Vector3(-54, 144, 0)
-light_color = Color(0.55294, 0.69804, 0.90196, 1)
-light_energy = 0.32
-
-[node name="Trees" type="Node3D" parent="Front/World"]
+[node name="PaintedTrees" type="Node2D" parent="Front"]
 
 [node name="Architecture" type="Node3D" parent="Frame/Back/World"]
 
-[node name="Trees" type="Node3D" parent="Frame/Back/World"]
+[node name="PaintedTrees" type="Node2D" parent="."]
 
 [node name="Footprints" type="Node2D" parent="."]
 
@@ -161,13 +141,115 @@ position = Vector3(57.50000, 0.00000, 0.00000)
 [node name="FarEndBrick" parent="Frame/Back/World/Architecture" instance=ExtResource("BookShop")]
 position = Vector3(60.68750, 0.00000, -0.40451)
 
-[node name="Tree0" parent="Frame/Back/World/Trees" instance=ExtResource("PlaneTree0")]
-position = Vector3(2.50000, 0.00000, 7.48341)
-metadata/foot = Vector2(80,264)
+[node name="PlaneTree0" type="Sprite2D" parent="PaintedTrees"]
+texture_filter = 1
+position = Vector2(80, 264)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("PaintedFoliage")
+centered = false
+offset = Vector2(-128, -310)
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 320)
+region_filter_clip_enabled = true
 
-[node name="Tree0" parent="Front/World/Trees" instance=ExtResource("PlaneTree0")]
-position = Vector3(2.50000, 0.00000, 7.48341)
-visible = false
+[node name="PlaneTree1" type="Sprite2D" parent="PaintedTrees"]
+texture_filter = 1
+position = Vector2(208, 232)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("PaintedFoliage")
+centered = false
+offset = Vector2(-128, -310)
+region_enabled = true
+region_rect = Rect2(256, 0, 256, 320)
+region_filter_clip_enabled = true
+
+[node name="PlaneTree2" type="Sprite2D" parent="PaintedTrees"]
+texture_filter = 1
+position = Vector2(432, 232)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("PaintedFoliage")
+centered = false
+offset = Vector2(-128, -310)
+region_enabled = true
+region_rect = Rect2(512, 0, 256, 320)
+region_filter_clip_enabled = true
+
+[node name="PlaneTree3" type="Sprite2D" parent="PaintedTrees"]
+texture_filter = 1
+position = Vector2(560, 264)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("PaintedFoliage")
+centered = false
+offset = Vector2(-128, -310)
+region_enabled = true
+region_rect = Rect2(768, 0, 256, 320)
+region_filter_clip_enabled = true
+
+[node name="PlaneTree4" type="Sprite2D" parent="PaintedTrees"]
+texture_filter = 1
+position = Vector2(800, 235)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("PaintedFoliage")
+centered = false
+offset = Vector2(-128, -310)
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 320)
+region_filter_clip_enabled = true
+
+[node name="PlaneTree5" type="Sprite2D" parent="PaintedTrees"]
+texture_filter = 1
+position = Vector2(960, 235)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("PaintedFoliage")
+centered = false
+offset = Vector2(-128, -310)
+region_enabled = true
+region_rect = Rect2(256, 0, 256, 320)
+region_filter_clip_enabled = true
+
+[node name="PlaneTree6" type="Sprite2D" parent="PaintedTrees"]
+texture_filter = 1
+position = Vector2(1120, 235)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("PaintedFoliage")
+centered = false
+offset = Vector2(-128, -310)
+region_enabled = true
+region_rect = Rect2(512, 0, 256, 320)
+region_filter_clip_enabled = true
+
+[node name="PlaneTree7" type="Sprite2D" parent="PaintedTrees"]
+texture_filter = 1
+position = Vector2(1440, 235)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("PaintedFoliage")
+centered = false
+offset = Vector2(-128, -310)
+region_enabled = true
+region_rect = Rect2(0, 0, 256, 320)
+region_filter_clip_enabled = true
+
+[node name="PlaneTree8" type="Sprite2D" parent="PaintedTrees"]
+texture_filter = 1
+position = Vector2(1600, 235)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("PaintedFoliage")
+centered = false
+offset = Vector2(-128, -310)
+region_enabled = true
+region_rect = Rect2(256, 0, 256, 320)
+region_filter_clip_enabled = true
+
+[node name="PlaneTree9" type="Sprite2D" parent="PaintedTrees"]
+texture_filter = 1
+position = Vector2(1760, 235)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("PaintedFoliage")
+centered = false
+offset = Vector2(-128, -310)
+region_enabled = true
+region_rect = Rect2(512, 0, 256, 320)
+region_filter_clip_enabled = true
 
 [node name="Trunk0" type="StaticBody2D" parent="Footprints"]
 position = Vector2(80, 264)
@@ -177,14 +259,6 @@ collision_mask = 0
 [node name="Shape" type="CollisionShape2D" parent="Footprints/Trunk0"]
 shape = SubResource("TrunkFoot")
 
-[node name="Tree1" parent="Frame/Back/World/Trees" instance=ExtResource("PlaneTree1")]
-position = Vector3(6.50000, 0.00000, 4.24734)
-metadata/foot = Vector2(208,232)
-
-[node name="Tree1" parent="Front/World/Trees" instance=ExtResource("PlaneTree1")]
-position = Vector3(6.50000, 0.00000, 4.24734)
-visible = false
-
 [node name="Trunk1" type="StaticBody2D" parent="Footprints"]
 position = Vector2(208, 232)
 collision_layer = 0
@@ -192,14 +266,6 @@ collision_mask = 0
 
 [node name="Shape" type="CollisionShape2D" parent="Footprints/Trunk1"]
 shape = SubResource("TrunkFoot")
-
-[node name="Tree2" parent="Frame/Back/World/Trees" instance=ExtResource("PlaneTree2")]
-position = Vector3(13.50000, 0.00000, 4.24734)
-metadata/foot = Vector2(432,232)
-
-[node name="Tree2" parent="Front/World/Trees" instance=ExtResource("PlaneTree2")]
-position = Vector3(13.50000, 0.00000, 4.24734)
-visible = false
 
 [node name="Trunk2" type="StaticBody2D" parent="Footprints"]
 position = Vector2(432, 232)
@@ -209,14 +275,6 @@ collision_mask = 0
 [node name="Shape" type="CollisionShape2D" parent="Footprints/Trunk2"]
 shape = SubResource("TrunkFoot")
 
-[node name="Tree3" parent="Frame/Back/World/Trees" instance=ExtResource("PlaneTree0")]
-position = Vector3(17.50000, 0.00000, 7.48341)
-metadata/foot = Vector2(560,264)
-
-[node name="Tree3" parent="Front/World/Trees" instance=ExtResource("PlaneTree0")]
-position = Vector3(17.50000, 0.00000, 7.48341)
-visible = false
-
 [node name="Trunk3" type="StaticBody2D" parent="Footprints"]
 position = Vector2(560, 264)
 collision_layer = 0
@@ -224,14 +282,6 @@ collision_mask = 0
 
 [node name="Shape" type="CollisionShape2D" parent="Footprints/Trunk3"]
 shape = SubResource("TrunkFoot")
-
-[node name="Tree4" parent="Frame/Back/World/Trees" instance=ExtResource("PlaneTree1")]
-position = Vector3(25.00000, 0.00000, 4.55072)
-metadata/foot = Vector2(800,235)
-
-[node name="Tree4" parent="Front/World/Trees" instance=ExtResource("PlaneTree1")]
-position = Vector3(25.00000, 0.00000, 4.55072)
-visible = false
 
 [node name="Trunk4" type="StaticBody2D" parent="Footprints"]
 position = Vector2(800, 235)
@@ -241,14 +291,6 @@ collision_mask = 0
 [node name="Shape" type="CollisionShape2D" parent="Footprints/Trunk4"]
 shape = SubResource("TrunkFoot")
 
-[node name="Tree5" parent="Frame/Back/World/Trees" instance=ExtResource("PlaneTree2")]
-position = Vector3(30.00000, 0.00000, 4.55072)
-metadata/foot = Vector2(960,235)
-
-[node name="Tree5" parent="Front/World/Trees" instance=ExtResource("PlaneTree2")]
-position = Vector3(30.00000, 0.00000, 4.55072)
-visible = false
-
 [node name="Trunk5" type="StaticBody2D" parent="Footprints"]
 position = Vector2(960, 235)
 collision_layer = 0
@@ -256,14 +298,6 @@ collision_mask = 0
 
 [node name="Shape" type="CollisionShape2D" parent="Footprints/Trunk5"]
 shape = SubResource("TrunkFoot")
-
-[node name="Tree6" parent="Frame/Back/World/Trees" instance=ExtResource("PlaneTree0")]
-position = Vector3(35.00000, 0.00000, 4.55072)
-metadata/foot = Vector2(1120,235)
-
-[node name="Tree6" parent="Front/World/Trees" instance=ExtResource("PlaneTree0")]
-position = Vector3(35.00000, 0.00000, 4.55072)
-visible = false
 
 [node name="Trunk6" type="StaticBody2D" parent="Footprints"]
 position = Vector2(1120, 235)
@@ -273,14 +307,6 @@ collision_mask = 0
 [node name="Shape" type="CollisionShape2D" parent="Footprints/Trunk6"]
 shape = SubResource("TrunkFoot")
 
-[node name="Tree7" parent="Frame/Back/World/Trees" instance=ExtResource("PlaneTree1")]
-position = Vector3(45.00000, 0.00000, 4.55072)
-metadata/foot = Vector2(1440,235)
-
-[node name="Tree7" parent="Front/World/Trees" instance=ExtResource("PlaneTree1")]
-position = Vector3(45.00000, 0.00000, 4.55072)
-visible = false
-
 [node name="Trunk7" type="StaticBody2D" parent="Footprints"]
 position = Vector2(1440, 235)
 collision_layer = 0
@@ -289,14 +315,6 @@ collision_mask = 0
 [node name="Shape" type="CollisionShape2D" parent="Footprints/Trunk7"]
 shape = SubResource("TrunkFoot")
 
-[node name="Tree8" parent="Frame/Back/World/Trees" instance=ExtResource("PlaneTree2")]
-position = Vector3(50.00000, 0.00000, 4.55072)
-metadata/foot = Vector2(1600,235)
-
-[node name="Tree8" parent="Front/World/Trees" instance=ExtResource("PlaneTree2")]
-position = Vector3(50.00000, 0.00000, 4.55072)
-visible = false
-
 [node name="Trunk8" type="StaticBody2D" parent="Footprints"]
 position = Vector2(1600, 235)
 collision_layer = 0
@@ -304,14 +322,6 @@ collision_mask = 0
 
 [node name="Shape" type="CollisionShape2D" parent="Footprints/Trunk8"]
 shape = SubResource("TrunkFoot")
-
-[node name="Tree9" parent="Frame/Back/World/Trees" instance=ExtResource("PlaneTree0")]
-position = Vector3(55.00000, 0.00000, 4.55072)
-metadata/foot = Vector2(1760,235)
-
-[node name="Tree9" parent="Front/World/Trees" instance=ExtResource("PlaneTree0")]
-position = Vector3(55.00000, 0.00000, 4.55072)
-visible = false
 
 [node name="Trunk9" type="StaticBody2D" parent="Footprints"]
 position = Vector2(1760, 235)

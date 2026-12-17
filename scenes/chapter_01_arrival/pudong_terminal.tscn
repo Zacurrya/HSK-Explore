@@ -66,7 +66,7 @@ position = Vector2(694, 246)
 position = Vector2(560, 231)
 
 [node name="S02_water" type="Marker2D" parent="Objectives" unique_id=1893993061]
-position = Vector2(1799, 231)
+position = Vector2(1744, 222)
 
 [node name="S04" type="Marker2D" parent="Objectives" unique_id=1182864980]
 position = Vector2(2395, 231)
@@ -105,12 +105,13 @@ metadata/dialogue_id = "arrival.encounter.14"
 metadata/native_dialogue_sprite = true
 
 [node name="Crowd_S02_0" type="Node2D" parent="NPCs"]
-position = Vector2(208, 256)
+position = Vector2(208, 247)
 metadata/crowd_room = "S02"
 metadata/skin_index = 4
 metadata/pace = 56.0
-metadata/route = PackedVector2Array(-44, 256, 684, 256)
-metadata/lane = Vector2(237, 313)
+metadata/route = PackedVector2Array(46, 247, 676, 247)
+metadata/lane = Vector2(216, 265)
+metadata/one_way_exit = true
 [node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_S02_0"]
 texture_filter = 1
 position = Vector2(0, -27)
@@ -120,12 +121,13 @@ region_enabled = true
 region_rect = Rect2(0, 2304, 64, 96)
 
 [node name="Crowd_S02_1" type="Node2D" parent="NPCs"]
-position = Vector2(448, 298)
+position = Vector2(448, 225)
 metadata/crowd_room = "S02"
 metadata/skin_index = 5
 metadata/pace = 69.0
-metadata/route = PackedVector2Array(684, 298, -44, 298)
-metadata/lane = Vector2(237, 313)
+metadata/route = PackedVector2Array(46, 225, 676, 225)
+metadata/lane = Vector2(216, 265)
+metadata/one_way_exit = true
 [node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_S02_1"]
 texture_filter = 1
 position = Vector2(0, -27)

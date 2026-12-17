@@ -250,8 +250,13 @@ func _run() -> void:
 						break
 				assert(game._near())
 				game._interact()
-				_press("To immigration")
+				assert(_find_button(game.ui,"Via gallery")==null)
+				assert(_find_button(game.ui,"To immigration")==null)
+				# A normal exit review can still precede Welcome after an earlier miss.
+				if _find_button(game.ui,"Skip")!=null:
+					_press("Skip")
 				await create_timer(.55).timeout
+				assert(game.chapter.active and game.chapter.stage=="welcome")
 				await _onward()
 				break
 			if line[1]!="":

@@ -83,12 +83,12 @@ tile_set = ExtResource("AirportTiles")
 [node name="NPCs" type="Node2D" parent="." unique_id=684206482]
 
 [node name="Crowd_day_documents_0" type="Node2D" parent="NPCs" unique_id=509357618]
-position = Vector2(208, 276)
+position = Vector2(208, 288)
 metadata/crowd_room = "day_documents"
 metadata/skin_index = 4
 metadata/pace = 56.0
-metadata/route = PackedVector2Array(-44, 276, 1324, 276)
-metadata/lane = Vector2(268, 294)
+metadata/route = PackedVector2Array(-44, 288, 1324, 288)
+metadata/lane = Vector2(279, 301)
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_documents_0" unique_id=2078377350]
 texture_filter = 1
@@ -99,12 +99,12 @@ region_enabled = true
 region_rect = Rect2(0, 2784, 64, 96)
 
 [node name="Crowd_day_documents_1" type="Node2D" parent="NPCs" unique_id=1863853330]
-position = Vector2(448, 319)
+position = Vector2(448, 325)
 metadata/crowd_room = "day_documents"
 metadata/skin_index = 5
 metadata/pace = 69.0
-metadata/route = PackedVector2Array(1324, 319, -44, 319)
-metadata/lane = Vector2(305, 336)
+metadata/route = PackedVector2Array(1324, 325, -44, 325)
+metadata/lane = Vector2(317, 336)
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_day_documents_1" unique_id=499082467]
 texture_filter = 1
@@ -115,12 +115,12 @@ region_enabled = true
 region_rect = Rect2(0, 2208, 64, 96)
 
 [node name="CabinCrew" type="Node2D" parent="NPCs"]
-position = Vector2(867, 277)
+position = Vector2(867, 290)
 metadata/crowd_room = "day_documents"
 metadata/skin_index = 1
 metadata/pace = 58.0
-metadata/route = PackedVector2Array(-44, 277, 1324, 277)
-metadata/lane = Vector2(260, 295)
+metadata/route = PackedVector2Array(-44, 290, 1324, 290)
+metadata/lane = Vector2(279, 303)
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/CabinCrew"]
 texture_filter = 1
@@ -131,12 +131,12 @@ region_enabled = true
 region_rect = Rect2(0, 1536, 64, 96)
 
 [node name="Visitor" type="Node2D" parent="NPCs"]
-position = Vector2(1048, 320)
+position = Vector2(1048, 326)
 metadata/crowd_room = "day_documents"
 metadata/skin_index = 6
 metadata/pace = 66.0
-metadata/route = PackedVector2Array(1324, 320, -44, 320)
-metadata/lane = Vector2(303, 338)
+metadata/route = PackedVector2Array(1324, 326, -44, 326)
+metadata/lane = Vector2(317, 336)
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/Visitor"]
 texture_filter = 1

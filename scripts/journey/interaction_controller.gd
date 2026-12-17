@@ -31,8 +31,8 @@ func _near() -> bool:
 		return game.art.feet.distance_to(Vector2(320,215))<35 or game.art.feet.distance_to(Vector2(1680,240))<35
 	if game.current.get("source","").begins_with("S12-night"):
 		return game.art.feet.distance_to(Vector2(game.current.x,game.current.get("y",230)))<35
-	if game.current.get("filled",false):
-		return game.art.feet.distance_to(Vector2(game.current.x,250))<30
+	if game.current.source=="S02-water":
+		return game.art.feet.distance_to(Vector2(game.current.x,game.current.y))<34
 	if game.current.source=="S02":
 		return false
 	if game.art.room=="hotel_corridor":
@@ -204,7 +204,7 @@ func _interact() -> void:
 		elif game.art.cleared:
 			game._descend()
 		elif game.current.get("filled",false):
-			game._route_choice()
+			game._follow_arrivals_sign()
 		elif game.current.source=="link_walk":
 			game._before_exit(game.chapter.airport.bind(game,"welcome"))
 		elif game.current.source == "S03":

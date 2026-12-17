@@ -46,6 +46,21 @@ func _test() -> void:
 					assert(cell.get_pixel(x,y).a == 1.0,name)
 	var gate: Array = key.tiles.moon_gate
 	assert(atlas.get_pixel(int(gate[0])*32+64,int(gate[1])*32+90).a == 0.0)
+	var old_gate_at := Vector2i(gate[0], gate[1]) * 32
+	var join: Array = key.tiles.moon_gate_dragon_join
+	var join_at := Vector2i(join[0], join[1]) * 32
+	for y in 128:
+		for x in range(18,128):
+			var original := atlas.get_pixelv(old_gate_at + Vector2i(x,y))
+			var joined := atlas.get_pixelv(join_at + Vector2i(x,y))
+			# Godot's texture import can extend RGB into invisible pixels.
+			assert(joined.a == original.a and (original.a == 0.0 or joined == original))
+	var dragon: Array = key.tiles.dragon
+	var dragon_at := Vector2i(dragon[0]*32 + dragon[2]*32 - 1, dragon[1]*32)
+	for y in range(38,72):
+		var original := atlas.get_pixelv(dragon_at + Vector2i(0,y))
+		var joined := atlas.get_pixelv(join_at + Vector2i(0,y))
+		assert(joined.a == original.a and (original.a == 0.0 or joined == original))
 	for mask in range(1,16):
 		assert(key.tiles.has("bank"+str(mask)) and key.tiles.has("verge"+str(mask)))
 	var recipe: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tools/recipes/yu_garden.json"))

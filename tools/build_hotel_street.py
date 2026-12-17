@@ -96,7 +96,12 @@ def pane(m, x,y,z, w,h, frame, warm, pair=False):
     m.box("Lintel",x,y+h/2+2,z+3,w+10,4,8,frame)
     m.box("Inset",x,y,z,w+2,h+2,6,"252b37")
     m.box("Glass",x,y,z+4,w-4,h-4,2,warm,glowing=True)
-    m.box("Reflection",x-w*.3,y+h*.13,z+7,max(2,w*.09),h*.65,1,"9aaeb1",roll=-14,glowing=True)
+    # Keep reflections inside the opening. At game scale the old raised,
+    # rotated slabs read as floating polygons that crossed the jambs.
+    cool = warm in ("344960","5f6770","455d76","5e6f74","64828c")
+    glint = "7890a0" if cool else "caa67c"
+    m.box("UpperGlassReflection",x-w*.24,y+h*.16,z+5.25,max(1.5,w*.15),1.4,.5,glint,glowing=True)
+    m.box("RainGlint",x-w*.31,y-h*.05,z+5.25,1.2,max(2.0,h*.27),.5,glint,glowing=True)
     m.box("Sill",x,y-h/2-2,z+5,w+8,4,12,frame)
     m.box("Mullion",x,y,z+8,2,h,2,frame)
     if pair:
@@ -112,10 +117,14 @@ def pilaster(m,x,y,z,h,body,cap):
 
 
 def arch(m,x,y,z,rad,ring,col):
-    for i in range(13):
-        theta=radians(i*15)
-        m.box("Voussoir",x+rad*cos(theta),y+rad*sin(theta),z,ring,7,12,col,
-              roll=i*15-90)
+    # Nearly touching short voussoirs preserve a rounded stone lintel
+    # rather than leaving silhouetted gaps between faceted loose blocks.
+    for i in range(19):
+        angle = i*10
+        theta=radians(angle)
+        width=max(ring,2*rad*sin(radians(5))+.4)
+        m.box("Voussoir",x+rad*cos(theta),y+rad*sin(theta),z,width,7,12,col,
+              roll=angle-90)
 
 
 def canopy(m,x,y,w,z,body,lit):
@@ -160,8 +169,10 @@ def hotel():
     b("PortalDepth",0,26,32,78,53,7,"4a5361")
     b("DoorPanel",-19,24,36,34,46,3,"728a8b",glowing=True)
     b("DoorPanel",19,24,36,34,46,3,"829994",glowing=True)
-    b("DoorGlassShine",-25,33,38,9,37,2,"bac5aa",roll=-17,glowing=True)
-    b("DoorGlassShine",24,30,38,6,27,2,"b7c1a7",roll=-17,glowing=True)
+    for xx,y,sheen in [(-19,0,"91a8a5"),(19,-2,"9eafaa")]:
+        b("DoorSkySheen",xx,39+y,37.7,24,3,0.6,sheen,glowing=True)
+        b("DoorRainTrace",xx-9,27+y,37.7,1.8,15,0.6,sheen,glowing=True)
+        b("DoorLowSheen",xx+3,12+y,37.7,12,1.2,0.6,sheen,glowing=True)
     for x in [-44,-2,2,44]:
         b("BronzeFrame",x,25,40,3,51,4,"d2ad73")
     for x in [-8,8]:
@@ -315,10 +326,12 @@ def seven():
             b("Shelf",x,shelf,28,43,2,4,"566973")
             for j in range(-18,19,5):
                 b("Product",x+j,shelf+3,32,3,4+j%3,2,["8aa69d","e59a64","b58155","d8bc92"][j%4],glowing=True)
-        b("Reflect",x-13,27,31,5,29,2,"d5e2ce",roll=-23,glowing=True)
+        b("DisplayGlassRain",x-18,33,34,1.2,15,.6,"c1cabc",glowing=True)
+        b("DisplayGlassSheen",x-10,43,34,11,1.4,.6,"b4c1ae",glowing=True)
     for x in [-12,12]:
         b("InnerDoor",x,25,30,22,49,3,"b9d1bd",glowing=True)
-        b("Reflect",x-8,32,33,4,24,2,"e4e1c1",roll=-14,glowing=True)
+        b("DoorGlassRain",x-6,33,33,1.2,16,.6,"d4dccc",glowing=True)
+        b("DoorGlassSheen",x,43,33,13,2,.6,"cad8c8",glowing=True)
         b("DoorStripe",x,26,34,22,3,2,"488a71",glowing=True)
     for x in [-73,-25,0,25,73]:
         b("Mullion",x,26,35,3,50,4,"738278")
@@ -387,9 +400,9 @@ SIGNS=[
 
 def court():
     # 640×360 orthographic stage, shared 2D viewport contract at 640×360.
-    # The shared backdrop and optional foliage pass use the same model resources.
-    # Each tree is visible in exactly one pass.
-    models = sorted({model for _,model,_,_ in ASSEMBLIES}|{"PlaneTree0","PlaneTree1","PlaneTree2"})
+    # Each original pixel-painted sprite has one saved native instance. At
+    # runtime the actor's depth chooses which canvas holds the sprite.
+    models = sorted({model for _,model,_,_ in ASSEMBLIES})
     ext = [
         '[gd_scene format=3]', "",
         '[ext_resource type="Script" path="res://scripts/chapter_02_shanghai/hotel_street_stage.gd" id="Stage"]',
@@ -398,11 +411,13 @@ def court():
     for model in models:
         ext.append(f'[ext_resource type="PackedScene" path="res://assets/art/models/shanghai/hotel_street/{model}.tscn" id="{model}"]')
     ext += ['[ext_resource type="Texture2D" path="res://assets/art/tilesets/hotel_street_details.png" id="WetMarks"]',
-            '[ext_resource type="TileSet" path="res://assets/tilesets/hotel_street.tres" id="Paving"]', "",
+            '[ext_resource type="TileSet" path="res://assets/tilesets/hotel_street.tres" id="Paving"]',
+            '[ext_resource type="Texture2D" path="res://assets/art/props/street_trees.png" id="PaintedFoliage"]', "",
             '[sub_resource type="Environment" id="RainLight"]', 'background_mode = 1',
             f'background_color = {color("1b283b")}', 'ambient_light_source = 2',
             f'ambient_light_color = {color("6d83b2")}', 'ambient_light_energy = 0.62',
             'reflected_light_source = 2', '',
+            '[sub_resource type="World2D" id="TreeViewCanvas"]','resource_local_to_scene = true','',
             '[sub_resource type="RectangleShape2D" id="TrunkFoot"]', 'size = Vector2(22,18)', '']
     node = [
         '[node name="StreetDistrict" type="Node2D"]','texture_filter = 1','script = ExtResource("Stage")','',
@@ -425,34 +440,29 @@ def court():
         '[node name="SkyBounce" type="DirectionalLight3D" parent="Frame/Back/World"]',
         'rotation_degrees = Vector3(-54, 144, 0)',f'light_color = {color("8db2e6")}', 'light_energy = 0.32','',
     ]
-    for path,name,cull in [("Frame/Back","Camera",3),("Front","OcclusionCamera",3)]:
-        if path=="Front":
-            node+=['[node name="Front" type="SubViewport" parent="."]',
-                   'handle_input_locally = false','own_world_3d = true','size = Vector2i(640, 360)',
-                   'transparent_bg = true','render_target_update_mode = 0','']
-        node +=[f'[node name="{name}" type="Camera3D" parent="{path}"]',
-                  'rotation_degrees = Vector3(-18, 0, 0)','projection = 1','size = 11.25',
-                  f'cull_mask = {cull}', 'current = true','']
-    node += ['[node name="World" type="Node3D" parent="Front"]','']
-    start = node.index('[node name="Weather" type="WorldEnvironment" parent="Frame/Back/World"]')
-    end = node.index('[node name="Camera" type="Camera3D" parent="Frame/Back"]')
-    node += [line.replace("Frame/Back/World","Front/World") for line in node[start:end]]
-    node += ['[node name="Trees" type="Node3D" parent="Front/World"]','']
-    node += ['[node name="Architecture" type="Node3D" parent="Frame/Back/World"]','',
-             '[node name="Trees" type="Node3D" parent="Frame/Back/World"]','',
+    node += ['[node name="Camera" type="Camera3D" parent="Frame/Back"]',
+             'rotation_degrees = Vector3(-18, 0, 0)','projection = 1','size = 11.25',
+             'cull_mask = 3','current = true','',
+             '[node name="Front" type="SubViewport" parent="."]','handle_input_locally = false',
+             'world_2d = SubResource("TreeViewCanvas")','disable_3d = true','size = Vector2i(640, 360)',
+             'transparent_bg = true','render_target_update_mode = 0','',
+             '[node name="PaintedTrees" type="Node2D" parent="Front"]','',
+             '[node name="Architecture" type="Node3D" parent="Frame/Back/World"]','',
+             '[node name="PaintedTrees" type="Node2D" parent="."]','',
              '[node name="Footprints" type="Node2D" parent="."]','',
              '[node name="ShopNames" type="Node2D" parent="."]','']
     for name, model, x,y in ASSEMBLIES:
         node += [f'[node name="{name}" parent="Frame/Back/World/Architecture" instance=ExtResource("{model}")]',
                  f'position = {v3(x/32,0,(y-190)/(32*SIN))}','']
     for i,(x,y) in enumerate(TREES):
-        model="PlaneTree"+str(i%3)
-        node += [f'[node name="Tree{i}" parent="Frame/Back/World/Trees" instance=ExtResource("{model}")]',
-                 f'position = {v3(x/32,0,(y-190)/(32*SIN))}', f'metadata/foot = Vector2({x},{y})','',
-                 f'[node name="Tree{i}" parent="Front/World/Trees" instance=ExtResource("{model}")]',
-                 f'position = {v3(x/32,0,(y-190)/(32*SIN))}','visible = false','',
-                 f'[node name="Trunk{i}" type="StaticBody2D" parent="Footprints"]',
-                 f'position = Vector2({x}, {y})', 'collision_layer = 0', 'collision_mask = 0','',
+        source = i if i<4 else (i-4)%3
+        node += [f'[node name="PlaneTree{i}" type="Sprite2D" parent="PaintedTrees"]','texture_filter = 1',
+                 f'position = Vector2({x}, {y})','scale = Vector2(0.5, 0.5)','texture = ExtResource("PaintedFoliage")',
+                 'centered = false','offset = Vector2(-128, -310)','region_enabled = true',
+                 f'region_rect = Rect2({source*256}, 0, 256, 320)','region_filter_clip_enabled = true','']
+    for i,(x,y) in enumerate(TREES):
+        node += [f'[node name="Trunk{i}" type="StaticBody2D" parent="Footprints"]',
+                 f'position = Vector2({x}, {y})','collision_layer = 0','collision_mask = 0','',
                  f'[node name="Shape" type="CollisionShape2D" parent="Footprints/Trunk{i}"]',
                  'shape = SubResource("TrunkFoot")','']
     for name,x,y,w,label in SIGNS:

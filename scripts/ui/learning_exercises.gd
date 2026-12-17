@@ -3,6 +3,12 @@ extends RefCounted
 var game
 const Ruby := preload("res://scripts/ui/pinyin_line.gd")
 const PixelUI := preload("res://scripts/ui/pixel_ui.gd")
+const SentenceInput := preload("res://scripts/ui/sentence_input.gd")
+const Flashcard := preload("res://scripts/ui/vocab_flashcard.gd")
+const TypingCard := preload("res://scenes/ui/sentence_builder_typing.tscn")
+var order_typing_prompt := -1
+var order_draft := ""
+var order_missed := false
 
 func _init(host) -> void:
 	game = host
@@ -19,6 +25,10 @@ func _tile_width(word: String) -> float:
 	return width
 
 func _sentence_order() -> void:
+	if order_typing_prompt!=game.learning_prompt_id:
+		order_typing_prompt = game.learning_prompt_id
+		order_draft = ""
+		order_missed = false
 	# Rearranging tiles updates the same prompt.
 	if game.ui.has_node("Slot0"):
 		game.history.active = false
@@ -84,6 +94,63 @@ func _sentence_order() -> void:
 	submit.add_theme_stylebox_override("disabled",submit.get_theme_stylebox("normal"))
 	submit.size.y = 23
 	submit.disabled = not complete
+	if not Flashcard.touch_keyboard_enabled() or _order_pinyin():
+		var type = game._button("Type instead",Rect2(left+panel_width-108,302,100,27),_show_order_typing)
+		type.name = "OrderType"
+		type.accessibility_name = "Type the full sentence instead of using word blocks"
+		type.tooltip_text = "Type the same sentence in a text field"
+		type.add_theme_font_size_override("font_size",12)
+
+func _order_answers() -> Array:
+	var answers: Array = [game.exercise.tiles]
+	answers.append_array(game.exercise.get("alternatives",[]))
+	return answers
+
+func _order_pinyin() -> bool:
+	return game.exercise.get("allow_pinyin",true) and _order_answers().any(
+		func(tokens): return not SentenceInput.order_reading(game.book,tokens).is_empty())
+
+func _show_order_typing(force_touch := false) -> void:
+	var pinyin := _order_pinyin()
+	var touch := force_touch or Flashcard.touch_keyboard_enabled()
+	if touch and not pinyin:
+		return # A native Hanzi-only card still retains its original blocks on mobile.
+	game.history.active = false
+	game._clear()
+	if game.checkpoint.building:
+		game.checkpoint.frame_card()
+	var card := TypingCard.instantiate()
+	game.ui.add_child(card)
+	card.open(game.exercise.meaning,order_draft,pinyin,touch)
+	card.position -= game.ui.position
+	card.submitted.connect(_submit_typed_order.bind(card))
+	card.blocks_requested.connect(func(draft: String):
+		order_draft = draft
+		game.history.active = false
+		_sentence_order()
+		if is_instance_valid(game.tile_focus):
+			game.tile_focus.grab_focus())
+	card.correction_requested.connect(func():
+		game.history.active = false
+		_reveal_order_correction())
+	if order_missed:
+		card.show_retry()
+
+func _submit_typed_order(value: String, card) -> void:
+	if card.get_parent()!=game.ui:
+		return
+	order_draft = value
+	if SentenceInput.order_text(game.book,value).is_empty():
+		card.show_empty()
+		return
+	var selection := SentenceInput.ordered_answer(game.book,value,_order_answers(),_order_pinyin())
+	if not selection.is_empty() or game.checkpoint.building:
+		_finish_order(selection)
+		return
+	if not order_missed:
+		_remember_order_miss()
+	order_missed = true
+	card.show_retry()
 
 func _drag_word(_at: Vector2, button: Button, word: String) -> Variant:
 	if word.is_empty():
@@ -119,14 +186,17 @@ func _reset_tiles() -> void:
 func _submit_sentence() -> void:
 	if not game.ui.has_node("Slot0") or game.exercise_selection.has(""):
 		return
+	_finish_order(game.exercise_selection)
+
+func _finish_order(selection: Array) -> void:
 	if game.checkpoint.building:
-		game.checkpoint.submit()
+		game.checkpoint.submit_order(selection)
 		return
 	game.book.record_sentence_practice(game.exercise.tiles)
-	if game.exercise_selection==game.exercise.tiles or game.exercise_selection in game.exercise.get("alternatives",[]):
+	if selection in _order_answers():
 		if game.book.route.particles.has(game.answer):
-			# Show the sentence the learner actually built, not an unrelated particle flashcard.
-			var solution: Dictionary = game.book.understood(game.exercise_selection)
+			# Both input methods report the specific authored order accepted.
+			var solution: Dictionary = game.book.understood(selection)
 			var meaning: String = game.exercise.get("meaning","")
 			game.words_since_recall.clear()
 			game.book.grade(game.answer,true,game.current.source,not game.review_active and not game.book_only,game.learning_prompt_id)
@@ -135,19 +205,33 @@ func _submit_sentence() -> void:
 			game._ruby(solution.line,Rect2(80,231,480,43),18,11,solution.reading)
 			game._label(meaning,Rect2(75,275,490,22),13,game.MINT)
 			game._button("Continue",Rect2(400,296,166,33),game.callback,true)
+		elif order_missed:
+			# A successful retry still advances, without deleting the spaced
+			# sentence recall created by the first answer's missed grade.
+			var recalled: String = game.answer
+			game._clear()
+			game.callback.call()
+			game.vocabulary_review._success(recalled)
 		else:
 			game._grade(game.answer)
 		return
+	_reveal_order_correction()
+
+func _remember_order_miss() -> void:
 	game.words_since_recall.clear()
-	game._clear()
 	game.book.grade(game.answer,false,game.current.source,not game.review_active and not game.book_only,game.learning_prompt_id)
 	var gap: Array = game.exercise.tiles.duplicate()
 	var index = gap.find(game.answer)
-	if index>=0:
+	if index>=0 and game.book.records.has(game.answer):
 		gap[index] = "＿".repeat(game.answer.length())
 		var blank = game.book.understood(gap)
 		game.book.records[game.answer].missed_sentence = [blank.line,blank.reading.replace("?","_"),game.exercise.meaning]
 		game.book.save()
+
+func _reveal_order_correction() -> void:
+	game.book.record_sentence_practice(game.exercise.tiles)
+	_remember_order_miss()
+	game._clear()
 	game._frame("REMINDER","The correct order is:")
 	var solution = game.book.understood(game.exercise.tiles)
 	game._ruby(solution.line,Rect2(137,236,366,45),22,12,solution.reading)
@@ -207,9 +291,9 @@ func _show_matches() -> void:
 	game._button("Continue",Rect2(222,287,196,40),game.callback,true)
 
 
-func _bag_response_order(prompt: String, tiles: Array, word: String, done: Callable) -> void:
+func _bag_response_order(prompt: String, tiles: Array, word: String, done: Callable, alternatives: Array = []) -> void:
 	game.learning_prompt_id = game.book.begin_prompt()
-	game.exercise = {"kind":"order","meaning":prompt,"tiles":tiles}
+	game.exercise = {"kind":"order","meaning":prompt,"tiles":tiles,"alternatives":alternatives}
 	game.answer = word
 	game.callback = done
 	game.exercise_selection = []

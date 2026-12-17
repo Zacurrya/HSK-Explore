@@ -460,6 +460,28 @@ ln(9,30,7,36,slate[1],4)
 d.arc((2,33,22,58),80,190,slate[1],2)
 finish()
 
+# Halls' Dragon Wall ends immediately against this particular moon gate.
+# Join its cap and upper plaster on the gate's left shoulder only. Keep the
+# eave outline, stone ring and all pixels of the doorway exactly as drawn.
+gate = atlas.crop((8*32,9*32,12*32,13*32))
+dragon_end = atlas.crop((26*32-1,9*32,26*32,13*32))
+begin("moon_gate_dragon_join",12,11,4,4)
+img.paste(gate)
+for x in range(18):
+    y = 61-round(18*(x/17)**1.7)
+    ln(x,y+8,x,71,"#e2dbc1")
+    ln(x,y-9,x,y+9,slate[0])
+    ln(x,y-6,x,y+5,slate[2 if (x+320)%6>1 else 1])
+    ln(x,y-1,x,y+1,slate[3])
+    if x%5==0:
+        ln(x,y-9,x,y-13,slate[4])
+    for j in range(47):
+        existing = gate.getpixel((x,j))
+        if existing[3]:
+            img.putpixel((x,j),existing)
+img.paste(dragon_end.crop((0,38,1,72)),(0,38))
+finish()
+
 # Broken, stepped clusters keep sunlit edges irregular even in the larger crowns.
 def foliage(x,y,w,h,p=jade,light=0):
     oval(x,y+1,w,h,p[light])

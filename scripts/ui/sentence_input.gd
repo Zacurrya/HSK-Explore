@@ -10,6 +10,39 @@ static func matches(book, value: String, sentence: String, reading: String) -> b
 	var typed := normalize(book,value)
 	return not typed.is_empty() and typed in [normalize(book,sentence),normalize(book,reading)]
 
+## A typed builder response must resolve to an existing authored token order.
+## There is no translation lookup, fuzzy match, or extra accepted grammar here.
+static func ordered_answer(book, value: String, answers: Array, allow_pinyin := true) -> Array:
+	var clean := order_text(book,value)
+	if clean.is_empty():
+		return []
+	for tokens in answers:
+		if clean==order_text(book,"".join(tokens)):
+			return tokens
+		if allow_pinyin:
+			var reading := order_reading(book,tokens)
+			if not reading.is_empty() and clean==order_text(book,reading):
+				return tokens
+	return []
+
+static func order_reading(book, words: Array) -> String:
+	var parts := PackedStringArray()
+	for word in words:
+		if not book.records.has(word) or not book.words.has(word) or String(book.words[word][0]).is_empty():
+			# An unlearned word or hidden reading must not become a pinyin
+			# production answer merely because its characters are visible.
+			return ""
+		parts.append(book.words[word][0])
+	return " ".join(parts)
+
+static func order_text(book, value: String) -> String:
+	var clean := String(book.normalize(value))
+	for mark in ["\t","\r","\n"," ","　","，","。","？","！","、","；","：",",",".","?","!",";",":","'","’","“","”","\"","（","）","(",")","…"]:
+		clean = clean.replace(mark,"")
+	for accent in ["\u0300","\u0301","\u0304","\u0308","\u030C"]:
+		clean = clean.replace(accent,"")
+	return clean
+
 static func submit(value: String, game, sentence: String, reading: String, done: Callable) -> void:
 	if normalize(game.book,value).is_empty():
 		return
@@ -74,7 +107,7 @@ static func compose(game, beat: Array, done: Callable) -> void:
 		game.words_since_recall.clear()
 		game.book.record_sentence_practice(beat[2])
 		if correct:
-			Sound.play("right")
+			game.get_node("/root/Sound").play("right")
 		game._sentence_feedback(correct,model.line,model.reading,done)
 	field.text_submitted.connect(check)
 	game._button("Check",Rect2(365,286,78,34),func(): check.call(field.text),true)

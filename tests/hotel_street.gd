@@ -28,8 +28,13 @@ func _run() -> void:
 	game.art.feet = Vector2(320,260)
 	front.track(Vector2.ZERO,game.art.feet)
 	assert(front.foreground_visible)
-	assert(front.get_node("Front/World/Trees/Tree0").visible)
-	assert(not front.get_node("Frame/Back/World/Trees/Tree0").visible)
+	var tree: Sprite2D = front.painted_trees[0]
+	assert(tree.visible and tree.get_parent()==front.get_node("Front/PaintedTrees"))
+	assert(not front.has_node("Frame/Back/World/Trees") and front.get_node("Front").disable_3d)
+	assert(front.get_node("PaintedTrees").get_child_count()+front.get_node("Front/PaintedTrees").get_child_count()==10)
+	front.track(Vector2.ZERO,Vector2(320,302))
+	assert(not front.foreground_visible and tree.get_parent()==front.get_node("PaintedTrees"))
+	assert(tree.visible and tree.position==Vector2(80,264))
 	assert(game.art.limit()==618)
 	game.hotel_journey._night_leave_hotel()
 	await settled()
@@ -45,8 +50,14 @@ func _run() -> void:
 	assert(game.art.bike_positions == [Vector2(440,300),Vector2(510,300),Vector2(1620,300)])
 	for block in range(3):
 		var legacy := StreetArt.TREES if block==0 else StreetArt.SHOP_TREES
-		for pos in legacy:
-			var foot: Vector2 = pos+Vector2(block*640,0)
+		for column in legacy.size():
+			var pos: Vector2 = legacy[column]
+			var foot := pos+Vector2(block*640,0)
+			var painted: Sprite2D = street.painted_trees[(0 if block==0 else 1+3*block)+column]
+			var draw_rect := Rect2(painted.position+painted.offset*painted.scale,painted.region_rect.size*painted.scale)
+			assert(draw_rect==Rect2(foot-Vector2(64,155),Vector2(128,160)),str(foot))
+			assert(painted.region_rect.position.x==column*256)
+			assert(painted.texture.resource_path=="res://assets/art/props/street_trees.png")
 			var before := foot + Vector2(-15,0)
 			assert(street.collide(before,foot)==before,str(foot))
 			assert(street.collide(foot+Vector2(0,17),foot)==foot+Vector2(0,17),str(foot))
@@ -86,7 +97,7 @@ func _run() -> void:
 	game._interact()
 	await settled()
 	assert(game.art.room=="hotel_lobby" and game.current.source=="S12-night-home-lift")
-	print("Hotel street passed: layered plane trees, original trunk clearance, both seams, rental and shop/hotel door transitions.")
+	print("Hotel street passed: original painted tree frames and split-depth ordering, original trunk clearance, both seams, rental and shop/hotel door transitions.")
 	game._clear()
 	game.queue_free()
 	await process_frame

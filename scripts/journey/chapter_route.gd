@@ -6,6 +6,7 @@ var terminal_transfer := preload("res://scripts/chapter_01_arrival/terminal_tran
 var arrival := preload("res://scripts/chapter_03_suzhou/station_arrival.gd").new()
 var suzhou := preload("res://scripts/chapter_03_suzhou/suzhou_controller.gd").new()
 var noodle_alley := preload("res://scripts/chapter_03_suzhou/noodle_alley.gd").new()
+var lujiazui_taxi := preload("res://scripts/chapter_02_shanghai/lujiazui_taxi.gd").new()
 var stops: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/chapter_routes.json"))
 const MOPED_STOPS := "res://assets/data/moped_journey.json"
 const HSR_ARRIVALS := {
@@ -369,6 +370,9 @@ func _finish_moped_checkpoint() -> void:
 		advance()
 
 func advance() -> void:
+	if lujiazui_taxi.can_offer(self):
+		lujiazui_taxi.offer(self)
+		return
 	var id: String = data.next
 	if not stops.has(id) or stops[id].area!=data.area:
 		game._before_exit(_transition.bind(id))

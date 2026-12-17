@@ -10,15 +10,17 @@ const VIEW_WIDTH := 640.0
 @onready var frame: SubViewportContainer = $Frame
 @onready var front: SubViewport = $Front
 @onready var camera: Camera3D = $Frame/Back/Camera
-@onready var foreground_camera: Camera3D = $Front/OcclusionCamera
 @onready var buildings: Node3D = $Frame/Back/World/Architecture
-@onready var trees: Node3D = $Frame/Back/World/Trees
-@onready var foreground_trees: Node3D = $Front/World/Trees
+@onready var behind_actor: Node2D = $PaintedTrees
+@onready var ahead_of_actor: Node2D = $Front/PaintedTrees
 @onready var footprints: Node2D = $Footprints
 var footprint_rects: Array[Rect2] = []
 var foreground_visible := false
+var painted_trees: Array[Sprite2D] = []
 
 func _ready() -> void:
+	for tree in behind_actor.get_children():
+		painted_trees.append(tree as Sprite2D)
 	# Construct the collision view from saved shapes once, not from a second tree list.
 	for body in footprints.get_children():
 		var shape := body.get_node("Shape") as CollisionShape2D
@@ -31,21 +33,23 @@ func track(origin: Vector2, feet: Vector2) -> void:
 	var ground := Vector3((origin.x+VIEW_WIDTH/2)/PX, 0,
 		(origin.y+180.0-GROUND_Y)/(camera.basis.z.y*PX))
 	camera.position = ground + camera.basis.z * CAMERA_DISTANCE
-	foreground_camera.position = camera.position
+	ahead_of_actor.position = -origin
 	var min_x := origin.x - 238.0
 	var max_x := origin.x + VIEW_WIDTH + 238.0
 	for building in buildings.get_children():
 		building.visible = building.position.x*PX > min_x and building.position.x*PX < max_x
 	foreground_visible = false
-	for i in trees.get_child_count():
-		var tree := trees.get_child(i) as Node3D
-		var occluder := foreground_trees.get_child(i) as Node3D
-		var foot: Vector2 = tree.get_meta("foot")
+	for tree in painted_trees:
+		var foot := tree.position
 		var on_screen := foot.x>min_x and foot.x<max_x
 		var in_front := not Engine.is_editor_hint() and feet.y<foot.y
-		tree.visible = on_screen and not in_front
-		occluder.visible = on_screen and in_front
-		foreground_visible = foreground_visible or occluder.visible
+		var layer := ahead_of_actor if in_front else behind_actor
+		if tree.get_parent()!=layer:
+			# Only one copy of each saved sprite exists. The foreground canvas
+			# is composited after the player but before the original rain pass.
+			tree.reparent(layer,false)
+		tree.visible = on_screen
+		foreground_visible = foreground_visible or (in_front and on_screen)
 	front.render_target_update_mode = SubViewport.UPDATE_ALWAYS if foreground_visible else SubViewport.UPDATE_DISABLED
 
 func foreground_texture() -> Texture2D:

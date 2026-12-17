@@ -9,6 +9,8 @@
 
 [ext_resource type="PackedScene" path="res://scenes/shared/rolling_stock/maglev_exterior.tscn" id="MaglevExterior"]
 
+[ext_resource type="PackedScene" path="res://scenes/chapter_01_arrival/taxi_presentation.tscn" id="TaxiView"]
+
 [node name="Journey" type="Node2D"]
 script = ExtResource("Script")
 texture_filter = 1
@@ -25,6 +27,8 @@ show_behind_parent = true
 script = ExtResource("Locations")
 
 [node name="MaglevExterior" parent="World" instance=ExtResource("MaglevExterior")]
+
+[node name="TaxiPresentation" parent="World" instance=ExtResource("TaxiView")]
 
 [node name="Fade" type="CanvasLayer" parent="."]
 layer = 80

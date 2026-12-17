@@ -10,7 +10,8 @@ var surfaces := {}
 var labels := 0
 
 func _initialize() -> void:
-	for key in ["jet_bridge","arrivals_m","arrivals_2f","duty_free"]:
+	# The separately authored opaque bridge is built by build_jet_bridge.py.
+	for key in ["arrivals_m","arrivals_2f","duty_free"]:
 		var path: String = DIR+"t2_"+key+".tscn"
 		if FileAccess.file_exists(path) and not "--replace" in OS.get_cmdline_user_args():
 			print("Keeping ",path)
@@ -76,36 +77,6 @@ func guide(x: int, y: int, width:int, message: String) -> void:
 	for k in width:
 		tile("signal",x+2*k,y,"Guidance")
 	lettering(message,x*32,32*y+37,64*width)
-
-func jet_bridge() -> void:
-	for x in 20:
-		for y in range(6,10):
-			tile("bridge_"+("n" if y==6 else ("s" if y==9 else "cap")),x,y,"RibbedFloor")
-		tile("truss_"+str(x%4),x,11,"LowerDeck")
-		tile("cornice_"+str(x%4),x,0,"Ceiling")
-		tile("threshold_5" if x in [4,14] else "bridge_n",x,10,"LowerDeck")
-	for x in [4,14]:
-		for y in range(6,10):
-			tile("threshold_9",x,y,"Dock")
-	for x in range(5,14):
-		if x in [6,10]:
-			tile("arrow_e",x,8,"Follow")
-		elif x==12:
-			tile("arrow_e",x,8,"Follow")
-	for i in 3:
-		tile("airfield_"+str(i),4+4*i,1,"Apron")
-	for i in 3:
-		tile("glazing_"+str([0,1,2][i]),5+i*3,1,"CurtainWall")
-	tile("aircraft_door",0,0,"Fuselage")
-	tile("bench_1",1,4)
-	tile("bellows",14,1)
-	tile("jamb_0",4,0)
-	tile("portal",16,1)
-	tile("rail_start",0,9,"FootGuard")
-	for x in range(1,20):
-		tile("rail_end" if x==19 else ("rail_start" if x%4==0 else "rail_mid"),x,9,"FootGuard")
-	guide(16,0,2,"ARRIVALS  →")
-	lettering("T2  /  M",450,58,59,11,"#86ede2")
 
 func hall(width:int, height:int, phase:int) -> void:
 	for x in width:

@@ -3,6 +3,8 @@
 [ext_resource type="TileSet" path="res://assets/tilesets/pudong_t2.tres" id="1_ptnsh"]
 [ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="2_k3sjn"]
 
+[ext_resource type="PackedScene" path="res://scenes/chapter_01_arrival/parts/pudong_escalator_edges.tscn" id="EditableEscalator"]
+
 [node name="ArrivalsM" type="Node2D" unique_id=877236300]
 texture_filter = 1
 
@@ -37,6 +39,9 @@ position = Vector2(32, 64)
 tile_map_data = PackedByteArray("AAAYAAEAAAAPAAQAAAAjAAEAAAAMAAQAAAA=")
 tile_set = ExtResource("1_ptnsh")
 collision_enabled = false
+
+[node name="EscalatorEdges" parent="." instance=ExtResource("EditableEscalator")]
+position = Vector2(764, 19)
 
 [node name="EscalatorFascia" type="ColorRect" parent="." unique_id=526228758]
 offset_left = 768.0

@@ -140,6 +140,10 @@ func tick(delta: float) -> void:
 			game.destination = Vector2.ZERO
 	if game.art.airport():
 		if game.current.source=="S02":
+			var bridge: Node2D = game.art.locations.current.get_node_or_null("Environment/pudong_gate/Environment/T2")
+			if bridge != null and bridge.has_meta("feet_bounds"):
+				var aisle: Rect2 = bridge.get_meta("feet_bounds")
+				next = next.clamp(aisle.position,aisle.end)
 			if next.x>=game.current.x-34:
 				game.art.feet = Vector2(game.current.x-34,next.y)
 				game._meet_attendant()
@@ -150,7 +154,10 @@ func tick(delta: float) -> void:
 				return
 			next.x = clampf(next.x,665 if game.art.feet.x>=640 else 22,1900)
 			var steps: Dictionary = game.book.route.arrival_steps
-			game.ui.get_node("Objective").text = steps.gate if next.x<640 else (steps.corridor if next.x<1728 else game.current.objective)
+			var objective: String = game.current.objective
+			if not game.current.get("filled",false):
+				objective = steps.gate if next.x<640 else (steps.corridor if next.x<1728 else objective)
+			game.ui.get_node("Objective").text = objective
 			game.ui.get_node("Location").text = game.book.route.stops[0].room if next.x<640 else ("ARRIVALS  •  LINK" if next.x<1728 else game.current.room)
 		elif game.current.source=="link_walk":
 			game.ui.get_node("Location").text = "ARRIVALS  •  "+game.current.areas[int(next.x/640)]
@@ -238,7 +245,8 @@ func tick(delta: float) -> void:
 	# Skybridge rails and vehicle-specific constraints never move as a result.
 	var attempted: Vector2 = next
 	for passenger in game.art.traffic.people:
-		standing.append(Footing.box(passenger.feet))
+		if not passenger.exited:
+			standing.append(Footing.box(passenger.feet))
 	if game.art.room=="hotel_corridor" and game.art.hotel.guest!=null:
 		standing.append(Footing.box(game.art.hotel.guest.feet))
 	var district_navigation: bool = game.art.day.walks.rooms.has(game.art.room)
@@ -289,9 +297,13 @@ func handle_input(event: InputEvent) -> void:
 		game._interact()
 	elif event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_V:
 		game._book()
-	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+	elif (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT) or (
+			event is InputEventScreenTouch and event.pressed and game.art.room in ["S02-water","day_welcome","day_documents","day_claim","S03","S04","S05","S07"]):
 		corridor_detour.clear()
-		var point: Vector2 = game.get_global_transform_with_canvas().affine_inverse()*event.position+Vector2(game.art.scroll(),game.art.vertical_scroll())
+		var point: Vector2 = game.get_global_transform_with_canvas().affine_inverse()*event.position + Vector2(game.art.scroll(),game.art.vertical_scroll())
+		if game.art.room=="S02-water" and absf(point.x-game.current.x)<45 and point.y<=game.current.y+20.0:
+			game.destination = Vector2(game.current.x,game.current.y)
+			return
 		if game.art.room=="day_cycle":
 			game.destination = Vector2(clampf(point.x,22,game.art.limit()),game.art.feet.y)
 			return

@@ -7,13 +7,12 @@
 [ext_resource type="Texture2D" uid="uid://vm8e0h4jiss8" path="res://assets/art/props/restrooms.png" id="R5"]
 [ext_resource type="Texture2D" uid="uid://dqftrk6i1vnev" path="res://assets/art/props/gate_furniture.png" id="R6"]
 
+[ext_resource type="PackedScene" path="res://scenes/chapter_01_arrival/parts/pudong_drinking_station.tscn" id="DrinkingStation"]
+[ext_resource type="Texture2D" path="res://assets/art/props/terminal_portal.png" id="Portal"]
+
 [sub_resource type="AtlasTexture" id="Atlas1"]
 atlas = ExtResource("R3")
 region = Rect2(0, 640, 640, 160)
-
-[sub_resource type="AtlasTexture" id="Atlas2"]
-atlas = ExtResource("R4")
-region = Rect2(0, 0, 48, 74)
 
 [sub_resource type="AtlasTexture" id="Atlas3"]
 atlas = ExtResource("R6")
@@ -50,23 +49,61 @@ mouse_filter = 2
 texture = SubResource("Atlas1")
 expand_mode = 1
 
-[node name="WaterDispenser" type="TextureRect" parent="Environment" unique_id=832545611]
-offset_left = 440.0
-offset_top = 104.0
-offset_right = 488.0
-offset_bottom = 178.0
+[node name="WaterDispenser" parent="Environment" unique_id=832545611 instance=ExtResource("DrinkingStation")]
+position = Vector2(416, 86)
+
+[node name="DrinkingSign" type="Label" parent="Environment/WaterDispenser"]
+offset_left = -3.0
+offset_top = -23.0
+offset_right = 99.0
+offset_bottom = -10.0
 mouse_filter = 2
-texture = SubResource("Atlas2")
-expand_mode = 1
+theme_override_fonts/font = ExtResource("R1")
+theme_override_font_sizes/font_size = 9
+theme_override_colors/font_color = Color(0.78, 0.93, 0.97, 1)
+theme_override_colors/font_outline_color = Color(0.07, 0.14, 0.23, 1)
+theme_override_constants/outline_size = 3
+text = "DRINKING WATER"
+horizontal_alignment = 1
 
 [node name="Restrooms" type="TextureRect" parent="Environment" unique_id=2051378865]
-offset_left = 520.0
+offset_left = 501.0
 offset_top = 48.0
-offset_right = 616.0
+offset_right = 597.0
 offset_bottom = 160.0
 mouse_filter = 2
 texture = ExtResource("R5")
 expand_mode = 1
+
+[node name="Onward" type="Node2D" parent="Environment"]
+position = Vector2(608, 0)
+
+[node name="Portal" type="TextureRect" parent="Environment/Onward"]
+offset_left = -13.0
+offset_top = 45.0
+offset_right = 32.0
+offset_bottom = 159.0
+mouse_filter = 2
+texture = ExtResource("Portal")
+expand_mode = 1
+
+[node name="ArrivalsSign" type="Label" parent="Environment/Onward"]
+offset_left = -12.0
+offset_top = 28.0
+offset_right = 32.0
+offset_bottom = 44.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("R1")
+theme_override_font_sizes/font_size = 7
+theme_override_colors/font_color = Color(1.0, 0.83, 0.49, 1)
+text = "ARRIVALS"
+horizontal_alignment = 1
+
+[node name="Approach" type="Marker2D" parent="Environment/Onward"]
+position = Vector2(5, 238)
+
+[node name="Indicator" type="Marker2D" parent="Environment/Onward"]
+position = Vector2(11, 171)
 
 [node name="Bench" type="TextureRect" parent="Environment" unique_id=205425562]
 offset_left = 312.0

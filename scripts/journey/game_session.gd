@@ -369,6 +369,9 @@ func _bubble_guide() -> void:
 		(ui.get_child(-1) as Label).horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_button("Got it",Rect2(417,297,88,26),_hud,true)
 
+const WATER_POINT := "Environment/pudong_rest_area/Environment/WaterDispenser/"
+const ARRIVAL_DOOR := "Environment/pudong_rest_area/Environment/Onward/"
+
 func _enter() -> void:
 	art.day.exits = []
 	current = book.route.stops[stop].duplicate()
@@ -393,8 +396,12 @@ func _enter() -> void:
 		art.feet = art.location_point("SpawnPoints/InformationArrival",Vector2(2201,250))
 	elif current.source=="S05":
 		art.feet = art.location_point("SpawnPoints/Initial",Vector2(2880,620))
-	elif current.source=="S02-water" and art.feet.x>640:
-		art.feet = art.location_point("SpawnPoints/RestAreaArrival",Vector2(694,246))
+	elif current.source=="S02-water":
+		var tap := art.location_point(WATER_POINT+"Approach",authored_target)
+		current.x = tap.x
+		current.y = tap.y
+		if art.feet.x>640:
+			art.feet = art.location_point("SpawnPoints/RestAreaArrival",Vector2(694,246))
 	if current.source=="S07" and not book.records.has("四十"):
 		current.at_guide = true
 		current.objective = book.route.maglev_fare.guide_objective
@@ -436,7 +443,10 @@ func _hud() -> void:
 	if current.source=="S02":
 		art.marker_y = 190
 	elif current.source=="S02-water":
-		art.marker_y = 229 if current.get("filled",false) else 169
+		var prefix := ARRIVAL_DOOR if current.get("filled",false) else WATER_POINT
+		var place := art.location_point(prefix+"Indicator",Vector2(current.x,110))
+		art.marker = place.x
+		art.marker_y = place.y + 58.0
 	elif art.room in ["S09-metro","S09-exit"]:
 		art.marker_y = 206 if art.reader.state=="ticket" else 168
 	if current.source == "S09-hotel":
@@ -788,18 +798,18 @@ func _drink(value: String) -> void:
 
 func _leave_dispenser() -> void:
 	current.filled = true
-	current.x = 1888
+	var onward := art.location_point(ARRIVAL_DOOR+"Approach",Vector2(1888,250))
+	current.x = onward.x
+	current.y = onward.y
 	current.objective = book.route.arrival_steps.junction
 	_hud()
 
-func _route_choice() -> void:
-	_clear()
-	_panel(Rect2(142,241,356,96))
-	_label(book.route.arrival_steps.routes,Rect2(150,250,340,27),13)
-	_back(Vector2(154,290),_hud)
-	_button("Via gallery",Rect2(196,288,125,28),_before_exit.bind(_visit_gallery))
-	_button("To immigration",Rect2(330,288,152,28),_before_exit.bind(_next),true)
+func _follow_arrivals_sign() -> void:
+	# This door is the single route to the T2 guide and the passport hall.
+	# Vocabulary review can still appear; it cannot change the destination.
+	_before_exit(_next)
 
+# Standalone optional gallery preview. Not part of the first-run airport route.
 func _visit_gallery() -> void:
 	_clear()
 	fade.cross(func():
@@ -1404,8 +1414,8 @@ func _sentence_feedback(correct: bool, sentence: String, reading: String, done: 
 func _bag_water_hint() -> void:
 	airport_encounters._bag_water_hint()
 
-func _bag_response_order(prompt: String, tiles: Array, word: String, done: Callable) -> void:
-	learning_exercises._bag_response_order(prompt,tiles,word,done)
+func _bag_response_order(prompt: String, tiles: Array, word: String, done: Callable, alternatives: Array = []) -> void:
+	learning_exercises._bag_response_order(prompt,tiles,word,done,alternatives)
 
 
 # Contextual dialogue: only learned words receive readings and aligned glosses.

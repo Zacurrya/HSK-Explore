@@ -15,6 +15,9 @@ var actor_root: Node2D
 var passing_side := 0.0
 var passing_offset := 0.0
 var passing_until_clear := 0.0
+# A gate arrival leaves offscreen instead of restarting at the aircraft.
+var one_way := false
+var exited := false
 
 func _init(sprite: Texture2D, pace: float, route: PackedVector2Array, limits := Vector2(210,313)) -> void:
 	assert(route.size()>=2 and pace>0)
@@ -28,10 +31,14 @@ static func overlaps(a: Vector2,b: Vector2) -> bool:
 	return absf(a.x-b.x)<GAP.x and absf(a.y-b.y)<GAP.y
 
 func advance(delta: float, player: Vector2, others: Array, standing: Array[Rect2] = [], floor := Callable()) -> void:
+	if exited:
+		return
 	# Split unusually long frames so neither people nor geometry are skipped.
 	var updates := maxi(1,ceili(delta/.05))
 	for i in updates:
 		_step(delta/updates,player,others,standing,floor)
+		if exited:
+			break
 	_sync_actor()
 
 func _step(delta: float, player: Vector2, others: Array, standing: Array[Rect2], floor: Callable) -> void:
@@ -47,7 +54,7 @@ func _step(delta: float, player: Vector2, others: Array, standing: Array[Rect2],
 	var blockers: Array[Rect2] = standing.duplicate()
 	blockers.append(Footing.box(player,GAP))
 	for other in others:
-		if other!=self:
+		if other!=self and not other.exited:
 			blockers.append(Footing.box(other.feet,GAP))
 	var side_gap := absf(right.x)*GAP.x+absf(right.y)*GAP.y
 	var front_gap := absf(forward.x)*GAP.x+absf(forward.y)*GAP.y
@@ -97,13 +104,16 @@ func _step(delta: float, player: Vector2, others: Array, standing: Array[Rect2],
 	var motion := next-feet
 	if not motion.is_zero_approx():
 		distance += motion.length()
-		face = (3 if motion.x>0 else 1) if absf(motion.x)>absf(motion.y) else (0 if motion.y>0 else 2)
+		if not one_way:
+			face = (3 if motion.x>0 else 1) if absf(motion.x)>absf(motion.y) else (0 if motion.y>0 else 2)
 		feet = next
 	# Do not reserve an exit waypoint while still beside someone. An authored
 	# route with two distant edge points repeats from the other end as before.
 	if (target-feet).dot(forward)<.7 and absf((feet-target).dot(right))<.7:
 		if goal+1<path.size():
 			goal += 1
+		elif one_way:
+			exited = true
 		elif Footing.allows(feet,path[0],blockers):
 			goal = 1
 			feet = path[0]
@@ -114,8 +124,8 @@ func _step(delta: float, player: Vector2, others: Array, standing: Array[Rect2],
 func _step_clear(next: Vector2, blockers: Array[Rect2], floor: Callable) -> bool:
 	return next.y>=lane.x and next.y<=lane.y and (not floor.is_valid() or floor.call(next)) and Footing.allows(feet,next,blockers)
 
-func paint(canvas: Node2D) -> void:
-	if is_instance_valid(actor):
+func paint(canvas: Node2D, layered := false) -> void:
+	if exited or (is_instance_valid(actor) and not layered):
 		return # Saved scene actor handles rendering.
 	var frame := int(distance/10)%4
 	canvas.draw_texture_rect_region(look,Rect2(feet.round()-Vector2(18,54),Vector2(36,54)),Rect2(face*64,96*frame,64,96))
@@ -128,6 +138,8 @@ func bind_actor(node: Node2D, root: Node2D) -> void:
 func _sync_actor() -> void:
 	if not is_instance_valid(actor) or not is_instance_valid(actor_root):
 		return
+	if one_way:
+		actor.visible = not exited
 	var origin := float(actor_root.get_meta("world_origin_x",0))
 	actor.global_position = actor_root.to_global(feet-Vector2(origin,0))
 	var sprite := actor.get_node_or_null("Sprite") as Sprite2D

@@ -120,12 +120,15 @@ func _start_round() -> void:
 func ask() -> void:
 	var question: Array = rounds[index]
 	building = true
-	game._bag_response_order(question[0],question[1],"",Callable())
+	game._bag_response_order(question[0],question[1],"",Callable(),question[3] if question.size()>3 else [])
 
 func submit() -> void:
+	submit_order(game.exercise_selection)
+
+func submit_order(selection: Array) -> void:
 	var question: Array = rounds[index]
 	var tiles: Array = question[1]
-	var correct: bool = game.exercise_selection==tiles or (question.size()>3 and game.exercise_selection in question[3])
+	var correct: bool = selection==tiles or (question.size()>3 and selection in question[3])
 	building = false
 	if correct:
 		score += 1

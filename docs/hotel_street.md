@@ -8,14 +8,14 @@ and [Huaihai Road's plane trees and older facades](https://english.shanghai.gov.
 The café sits inside a recessed stone gate; the lane visible behind its
 counter is not a new playable exit. It is not a surveyed map of Shanghai.
 
-`hotel_exterior.tscn` and `night_street.tscn` share
-`parts/hotel_street_district.tscn`. Building and tree instances are editable
-meshes under each viewport's World node, with reusable source scenes in
-`assets/art/models/shanghai/hotel_street/`. The orthographic building pass
-shares coordinates with the native paving. A second, normally disabled
-pass displays only trees that need to overlap the player; it instances
-the same mesh resources. Keep each tree's two positions, authored
-collision footprint and ground grille together if moving one.
+Hotel exterior and the night street share the hotel street district scene.
+Building instances remain editable meshes in assets/art/models/shanghai/hotel_street.
+Each original painted tree is one editable Sprite2D under PaintedTrees,
+using the historic atlas frame, 128×160 screen size and trunk position.
+A second, normally idle 2D canvas holds only those same sprites that
+need to draw in front of the traveller; rain stays above both passes.
+Keep each sprite's feet, matching original trunk footprint and ground
+grille together if moving one.
 
 `python3 tools/build_hotel_street.py` (Pillow) explicitly rebuilds
 the staging and meshes. The game does not run this code. The 32 px,
@@ -25,10 +25,16 @@ There are no changes to the 7-Eleven interior, day-cycle route, walking
 width, tree collision footprint, lesson IDs, story doors or NPC positions.
 The bicycle visual now scrolls with its existing world interaction point.
 
+The façades retain their existing editable volumes and shop identities.
+Glass glints sit inside the window openings instead of protruding across
+the frames, and tighter stone arch segments keep their curved lintels
+continuous at game scale. No pavement, fixtures, entrance or interaction
+geometry was moved for the façade finish.
+
 ## Review
 
 Run `PUDONG_TEST=1 XDG_DATA_HOME=$(mktemp -d) godot --headless --script tests/hotel_street.gd`.
-The smoke test exercises the original street's camera limits, trunk clearance, each seam,
+The smoke test exercises the original street's camera limits, original atlas frames and depth passes, trunk clearance, each seam,
 paid bicycle mount/dismount and the real shop, street and hotel transitions.
 
 Matched in-game rainy views use the same traveller state at native 640×360:

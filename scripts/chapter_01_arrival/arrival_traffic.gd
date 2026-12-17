@@ -46,8 +46,14 @@ func populate(room: String, host = null) -> void:
 			if route.size()<2:
 				continue
 			var passenger := Passenger.new(skins[index],float(actor.get_meta("pace",60.0)),route,actor.get_meta("lane",Vector2(210,313)))
+			passenger.one_way = bool(actor.get_meta("one_way_exit",false))
 			passenger.feet = host.dialogue_position(actor)
 			passenger.bind_actor(actor,host.current)
+			# The travelator sorts live feet between tread, front glass and aisle.
+			# Keep the saved editor sprite and waypoint, without drawing it twice at runtime.
+			var sprite := actor.get_node_or_null("Sprite") as Sprite2D
+			if sprite != null:
+				sprite.visible = room != "terminal"
 			people.append(passenger)
 
 func advance(delta: float, player: Vector2, standing: Array[Rect2] = [], floor := Callable()) -> void:
@@ -82,12 +88,12 @@ func draw_people(canvas: Node2D, player: Vector2, front: bool, belt_only := fals
 		if belt_only and npc.feet.y>273:
 			continue
 		if (npc.feet.y>player.y)==front:
-			npc.paint(canvas)
+			npc.paint(canvas,area=="terminal")
 
 func draw_side(canvas: Node2D, until := 320.0) -> void:
 	for npc in people:
 		if npc.feet.y>273 and npc.feet.y<=until:
-			npc.paint(canvas)
+			npc.paint(canvas,area=="terminal")
 
 func rail(canvas: Node2D) -> void:
 	canvas.draw_texture(preload("res://assets/art/props/glass_rail.png"),Vector2(START,241))

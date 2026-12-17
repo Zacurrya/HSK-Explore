@@ -25,6 +25,7 @@ var hongqiao := preload("res://scripts/chapter_02_shanghai/hongqiao.gd").new()
 var shop := preload("res://scripts/chapter_02_shanghai/shop_art.gd").new()
 const LocationHost := preload("res://scripts/journey/location_host.gd")
 @onready var maglev_exterior := $MaglevExterior as SubViewport
+@onready var taxi_stage: Node2D = get_node_or_null("TaxiPresentation")
 @onready var locations: LocationHost = get_node_or_null("Locations") as LocationHost
 var room := "":
 	set(value):
@@ -59,6 +60,8 @@ var cleared := false
 var ticket_view := false
 var ticket_lift := 0.0
 var descending := false
+var terminal_transfer_scale := 1.0
+var terminal_transfer_opacity := 1.0
 
 func vertical_scroll() -> float:
 	if is_instance_valid(locations) and locations.authored_world_size()!=Vector2.ZERO:
@@ -108,6 +111,8 @@ func limit() -> float:
 	return ROOMS.size()*640-22 if airport() else 618
 
 func scroll() -> float:
+	if is_instance_valid(taxi_stage) and taxi_stage.trip and room=="day_lujiazui":
+		return clampf(taxi_stage.camera_x(elapsed,feet.x)-320.0,0,640.0)
 	if is_instance_valid(locations) and locations.authored_world_size()!=Vector2.ZERO:
 		return clampf(roundf(feet.x)-320,0,maxf(0,locations.authored_world_size().x-640))
 	if room in day.walks.rooms:
@@ -176,6 +181,8 @@ var picked := false
 
 
 func _process(delta: float) -> void:
+	if is_instance_valid(taxi_stage):
+		taxi_stage.sync(self)
 	maglev_exterior.sync_shot(ride if not maglev_rolling_on_platform() else -1.0)
 	if is_instance_valid(locations):
 		locations.sync_camera(self)
@@ -320,8 +327,10 @@ func _draw() -> void:
 	if room in ["day_street","day_bund"]:
 		var zoom := street_scale(ground.y) if room=="day_street" else clampf(0.85+(ground.y-213.0)/420.0,0.85,1.5)
 		draw_set_transform(camera_offset+ground*(1.0-zoom),0,Vector2.ONE*zoom)
-	if not maglev_rolling_on_platform():
-		paint_rect(Rect2(ground.x-13,ground.y-3,26,5),Color("#39283969"))
+	if not maglev_rolling_on_platform() and not (is_instance_valid(taxi_stage) and taxi_stage.touring(elapsed)):
+		var shadow := Color("#39283969")
+		shadow.a *= terminal_transfer_opacity
+		paint_rect(Rect2(ground.x-13*terminal_transfer_scale,ground.y-3,26*terminal_transfer_scale,5),shadow)
 		if room in ["S09-night-street","day_cycle"] and mounted_bike>=0:
 			_draw_bike(ground,mounted_bike,face)
 		if room=="day_suzhou_noodle_alley" and mounted_bike>=0:
@@ -332,10 +341,12 @@ func _draw() -> void:
 		if traveller:
 			var mounted := mounted_bike>=0 or riding_moped
 			var phase := 0 if mounted else int(step_time*10)%4
-			var body := Rect2(ground-Vector2(20,68 if riding_moped else (60 if mounted_bike<0 else 72)),Vector2(40,60))
-			if picked and not mounted:
+			var height := 68.0 if riding_moped else (60.0 if mounted_bike<0 else 72.0)
+			var body := Rect2(ground-Vector2(20,height)*terminal_transfer_scale,Vector2(40,60)*terminal_transfer_scale)
+			var pose := Traveller.idle(traveller,elapsed) if not moving else traveller
+			if picked and not mounted and terminal_transfer_opacity>0.98:
 				LuggageGrip.paint(self,body,face,phase)
-			_piece(body,Rect2(face*64,phase*96,64,96),Traveller.idle(traveller,elapsed) if not moving else traveller)
+			paint_texture_rect_region(pose,body,Rect2(face*64,phase*96,64,96),Color(1,1,1,terminal_transfer_opacity))
 	if room in ["day_street","day_bund"]:
 		draw_set_transform(camera_offset)
 	if room in reader.ROOMS:
@@ -373,12 +384,9 @@ func _draw() -> void:
 				draw_set_transform(Vector2(i*640-offset,-vertical_scroll()))
 				RainyArrival.trees(self,feet.y,true,i)
 		draw_set_transform(Vector2.ZERO)
-		if room=="S09-hotel" and hotel_cab_start >= 0.0:
-			RainyArrival.departing_cab(self,elapsed-hotel_cab_start)
 		RainyArrival.rain(self,elapsed)
 		draw_set_transform(Vector2(-offset,-vertical_scroll()))
 	if room=="S09-curb":
-		RainyArrival.cab(self,cab_time)
 		RainyArrival.rain(self,elapsed)
 	if ticket_view:
 		draw_set_transform(Vector2.ZERO)

@@ -15,9 +15,7 @@ static func dispatch(game, beat: Array, next: Callable) -> bool:
 		"vocab_recall": game.vocabulary_review.vocab_card(beat[1],beat[2],next)
 		"compose": SentenceInput.compose(game,beat,next)
 		"order":
-			game._bag_response_order(beat[1],beat[2],beat[3],next)
-			if beat.size()>4:
-				game.exercise["alternatives"] = beat[4]
+			game._bag_response_order(beat[1],beat[2],beat[3],next,beat[4] if beat.size()>4 else [])
 		"line": Cards.dialogue(game,beat,next)
 		"hanzi": game.hanzi.teach(game,beat[1],next)
 		"hanzi_review": game.hanzi.review(game,beat[1],beat[2],next)
