@@ -95,6 +95,15 @@ func _run() -> void:
 			_check(place.get_node("Exits/Previous").get_meta("destination") == "huangshan_"+ORDER[i-1],key+" return")
 		if key in ["lodge","trailhead","shelter","summit"]:
 			_check(stairs.get_used_cells().size() >= 20,key+" connected stair runs")
+		if key == "trailhead":
+			var turn := ground.local_to_map(place.get_node("Exits/Next").position)
+			var landing := ground.local_to_map(place.get_node("SpawnPoints/FromNext").position)
+			_check(turn.y==1 and stairs.get_cell_source_id(Vector2i(24,0))!=-1 and grid.get_id_path(start,Vector2i(place.get_node("Exits/Next").position/STEP)).size()>1,"Upper footpath can actually be walked")
+			_check(landing.x>turn.x and stairs.get_cell_source_id(Vector2i(28,2))!=-1,"Return faces back along the bend toward the downhill flight")
+			var fittings := terrain.get_node("Fittings")
+			_check(fittings.find_children("Entry*","Sprite2D").is_empty(),"Forest turn has no lodge door mat")
+			for node in fittings.find_children("Roof*","Sprite2D"):
+				_check(node.position.distance_to(place.get_node("Exits/Next").position)>100,"No tiled roof over the open right-hand mountain path")
 		if key == "shelter":
 			var gear := terrain.get_node("Fittings")
 			_check(gear.find_children("Trail_Canopy*", "Sprite2D").size()==1, "One sheltered service bay")

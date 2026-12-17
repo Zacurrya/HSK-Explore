@@ -5,6 +5,7 @@ extends "res://scripts/chapter_09_chongqing/chapter_preview.gd"
 const DISTRICT := "cq_chaotianmen"
 const NOTES := "res://assets/data/chapter_09_chongqing/chaotianmen.json"
 const SAVE_SECTION := "chaotianmen_scarf"
+const Recall := preload("res://scripts/chapter_09_chongqing/chaotianmen_recall.gd")
 var visit: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(NOTES))
 var lines := {}
 var quay_x: float
@@ -139,10 +140,31 @@ func use(key: String) -> void:
 				_note(line.speaker,line.given,_hud)
 			elif _asking() and not _carrying():
 				_note(line.speaker,line.offer,_pick_label)
+			elif _recall_available(line.recall):
+				_clear()
+				_frame(line.speaker,line.recall.invite)
+				chat_primary = _button("Try in Mandarin",Rect2(337,276,164,38),_recall.bind(line.recall),true)
+				_button("Keep walking",Rect2(127,276,164,38),_hud)
 			else:
 				_note(line.speaker,line.beats[0][2],_hud)
 		_:
 			_note(line.speaker,line.beats[0][2],_hud)
+
+func _recall_available(data:Dictionary) -> bool:
+	return campaign and _returned() and book.file.has_section_key("road_grammar_first_v1",data.skill) and data.tiles.all(func(word):return book.records.has(word) and book.words.has(word))
+
+func _recall(data:Dictionary) -> void:
+	_clear()
+	mode = "resident"
+	$Overlay/Leave.hide()
+	var panel := Recall.new()
+	panel.name = "QuayRecall"
+	panel.book = book
+	panel.exercise = data
+	panel.finished = func():
+		$Overlay/Leave.show()
+		_hud()
+	add_child(panel)
 
 func _accept() -> void:
 	book.file.set_value(SAVE_SECTION,"accepted",true)

@@ -1,0 +1,18 @@
+Selected complete recordings and their transcripts from AISHELL-3
+Beijing Shell Shell Technology Co., Ltd. https://www.openslr.org/93/
+Licensed under the Apache License, Version 2.0 (included alongside this notice).
+Reference: Yao Shi, Hui Bu, Xin Xu, Shaoji Zhang and Ming Li,
+"AISHELL-3: A Multi-speaker Mandarin TTS Corpus and the Baselines" (2020).
+https://arxiv.org/abs/2010.11567
+
+Changes: these ten complete utterances were resampled and encoded as mono 24 kHz
+Ogg Vorbis. There is no speaker cloning, word extraction, synthesis or splicing.
+The four WAVs come directly from the AISHELL corpus owner's Hugging Face mirror.
+For six originals not on that mirror, the input was a complete MP3 conversion
+by fbngrm, already encoded as 24 kHz mono at 48 kbps. That conversion left the
+speech unchanged. Source and modification notices:
+https://github.com/fbngrm/mandarin-sentence-audio/blob/431c2d31d96db79999366f3d2ae82603c7b80005/NOTICE.md
+
+Per-clip original recording ID, speaker ID, corpus tone transcription, input
+URL and checksums are in assets/data/audio/mandarin_sources.json. The game uses
+the corpus's own speaker tags, not inferred gender. No Tatoeba text or audio.

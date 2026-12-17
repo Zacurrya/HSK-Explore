@@ -30,14 +30,34 @@ func _test() -> void:
 			else:
 				assert(clip is AudioStreamOggVorbis and clip.get_length()>.5,text)
 				assert(clip.resource_path.ends_with("_"+mode+".ogg"),text)
+		# One native voice remains one clip even with the opposite or Both selected.
+		for word in ["问","听见","上班","明天","那些","起床","小朋友","姐姐","这里"]:
+			var native := Pronunciation.clip(word)
+			assert(native is AudioStreamOggVorbis and native.get_length()>.4,word)
+			assert(Pronunciation.source_caption(word).contains("AISHELL-3"))
+		var native_line := FullLine.clip("我不知道。")
+		assert(native_line is AudioStreamOggVorbis and native_line.get_length()>1.0)
+		assert(FullLine.source_caption("我不知道。").contains("AISHELL-3"))
+		assert(FullLine.clip("我不知道你。")==null)
 		var word_pair := Pronunciation.clip("你好")
 		assert(word_pair != null)
 		if mode=="both":
 			assert(word_pair is AudioStreamPlaylist and word_pair.stream_count==2)
 	var active_words: Array = WordBook.new().words.keys()
 	active_words.append_array(["热水","冷水","上","海"])
+	# Keep the original all-word regression for covered words. Only exact,
+	# tracked, outstanding resident lines/words may be absent.
+	var backlog: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://docs/mandarin_recording_queue.json"))
 	for word in active_words:
-		assert(Pronunciation.clip(word)!=null,"Missing audio for "+word)
+		assert(Pronunciation.clip(word)!=null or backlog.missing_words.has(word),"Unexpected missing audio for "+word)
+	var late_words: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/road_residents/words.json"))
+	for word in late_words:
+		assert((Pronunciation.clip(word)==null)==backlog.missing_words.has(word),"Stale word recording queue: "+word)
+	var rooms: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/road_residents/encounters.json"))
+	for room in rooms.values():
+		for encounter in room:
+			var model: String = "".join(encounter.model)
+			assert((FullLine.clip(model)==null)==backlog.missing_model_lines.has(model),"Stale model recording queue: "+model)
 	for line in ["行李在哪儿？","那是你的行李吗？","这是我的行李。","您要水吗？"]:
 		var voice := FullLine.clip(line)
 		assert(voice is AudioStreamOggVorbis and voice.get_length()>1.0,line)
@@ -67,5 +87,5 @@ func _test() -> void:
 	assert(game.ui.has_node("Pronunciation"))
 	game.queue_free()
 	await create_timer(1.2).timeout
-	print("Mandarin: both native repairs, single-voice fallback, legacy paired voices, whole-line lookup, playable active vocabulary and airport sentences verified")
+	print("Mandarin: native recordings, single-voice fallback, paired voices, whole lines, exact outstanding recording queue, and working replay verified")
 	quit()

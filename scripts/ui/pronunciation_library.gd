@@ -250,8 +250,8 @@ static func select_voice(picked: Dictionary) -> AudioStream:
 	return man if mode == "male" else woman
 
 static func source_caption(word: String) -> String:
-	if word in ["认识","找"]:
-		return "Native Mandarin · Wei Gao and Vion Nicolas / Shtooka · CC BY 2.0 FR"
+	if Additional.NATIVE_WORD_CAPTIONS.has(canonical(word)):
+		return Additional.NATIVE_WORD_CAPTIONS[canonical(word)]
 	if Additional.WORDS.has(canonical(word)):
 		return "Synthesized Mandarin"
 	return ""

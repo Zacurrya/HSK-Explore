@@ -3,6 +3,7 @@ extends RefCounted
 
 const WORDS := {
 	"上学": {"female": preload("res://assets/audio/voice/additional/word_9a04b4b6dfffbfe9_female.ogg"), "male": preload("res://assets/audio/voice/additional/word_9a04b4b6dfffbfe9_male.ogg")},
+	"上班": {"male": preload("res://assets/audio/voice/additional/aishell3_ssb06310368.ogg")},
 	"上课": {"female": preload("res://assets/audio/voice/additional/word_b6a5b00f8db545dc_female.ogg"), "male": preload("res://assets/audio/voice/additional/word_b6a5b00f8db545dc_male.ogg")},
 	"下": {"female": preload("res://assets/audio/voice/additional/word_13c12b064b635e06_female.ogg"), "male": preload("res://assets/audio/voice/additional/word_13c12b064b635e06_male.ogg")},
 	"下午": {"female": preload("res://assets/audio/voice/additional/word_af81dcf37aa86091_female.ogg"), "male": preload("res://assets/audio/voice/additional/word_af81dcf37aa86091_male.ogg")},
@@ -17,6 +18,7 @@ const WORDS := {
 	"到": {"female": preload("res://assets/audio/voice/additional/word_b56f36b529dbcd62_female.ogg"), "male": preload("res://assets/audio/voice/additional/word_b56f36b529dbcd62_male.ogg")},
 	"北京": {"female": preload("res://assets/audio/voice/additional/word_68c77e155132565e_female.ogg"), "male": preload("res://assets/audio/voice/additional/word_68c77e155132565e_male.ogg")},
 	"同学": {"female": preload("res://assets/audio/voice/additional/word_b8f27f90d943cb45_female.ogg"), "male": preload("res://assets/audio/voice/additional/word_b8f27f90d943cb45_male.ogg")},
+	"听见": {"female": preload("res://assets/audio/voice/additional/aishell3_ssb03230286.ogg")},
 	"唱": {"female": preload("res://assets/audio/voice/additional/word_a337c728408b796d_female.ogg"), "male": preload("res://assets/audio/voice/additional/word_a337c728408b796d_male.ogg")},
 	"回": {"female": preload("res://assets/audio/voice/additional/word_6da3e5c03ac7e66c_female.ogg"), "male": preload("res://assets/audio/voice/additional/word_6da3e5c03ac7e66c_male.ogg")},
 	"大学": {"female": preload("res://assets/audio/voice/additional/word_4513bba5432d9eff_female.ogg"), "male": preload("res://assets/audio/voice/additional/word_4513bba5432d9eff_male.ogg")},
@@ -25,6 +27,7 @@ const WORDS := {
 	"好听": {"female": preload("res://assets/audio/voice/additional/word_6bb6a07bc6efef5e_female.ogg"), "male": preload("res://assets/audio/voice/additional/word_6bb6a07bc6efef5e_male.ogg")},
 	"好看": {"female": preload("res://assets/audio/voice/additional/word_f2aedcbd1c742e2b_female.ogg"), "male": preload("res://assets/audio/voice/additional/word_f2aedcbd1c742e2b_male.ogg")},
 	"妈妈": {"female": preload("res://assets/audio/voice/additional/word_45f1364f08aed165_female.ogg"), "male": preload("res://assets/audio/voice/additional/word_45f1364f08aed165_male.ogg")},
+	"姐姐": {"female": preload("res://assets/audio/voice/additional/aishell3_ssb16070334.ogg")},
 	"字": {"female": preload("res://assets/audio/voice/additional/word_c55038b272b109b8_female.ogg"), "male": preload("res://assets/audio/voice/additional/word_c55038b272b109b8_male.ogg")},
 	"学": {"female": preload("res://assets/audio/voice/additional/word_8a6949a38384ceae_female.ogg"), "male": preload("res://assets/audio/voice/additional/word_8a6949a38384ceae_male.ogg")},
 	"学习": {"female": preload("res://assets/audio/voice/additional/word_2118cbc109880ac8_female.ogg"), "male": preload("res://assets/audio/voice/additional/word_2118cbc109880ac8_male.ogg")},
@@ -33,7 +36,9 @@ const WORDS := {
 	"对不起": {"female": preload("res://assets/audio/voice/additional/word_73cc81388c9bd644_female.ogg"), "male": preload("res://assets/audio/voice/additional/word_73cc81388c9bd644_male.ogg")},
 	"小学": {"female": preload("res://assets/audio/voice/additional/word_9de8489c4575d186_female.ogg"), "male": preload("res://assets/audio/voice/additional/word_9de8489c4575d186_male.ogg")},
 	"小学生": {"female": preload("res://assets/audio/voice/additional/word_ff88e53b63547d39_female.ogg"), "male": preload("res://assets/audio/voice/additional/word_ff88e53b63547d39_male.ogg")},
+	"小朋友": {"female": preload("res://assets/audio/voice/additional/aishell3_ssb12210348.ogg")},
 	"找": {"male": preload("res://assets/audio/voice/additional/shtooka_zhao.ogg")},
+	"明天": {"female": preload("res://assets/audio/voice/additional/aishell3_ssb06660226.ogg")},
 	"星期": {"female": preload("res://assets/audio/voice/additional/word_c398134d7d1f58e7_female.ogg"), "male": preload("res://assets/audio/voice/additional/word_c398134d7d1f58e7_male.ogg")},
 	"星期天": {"female": preload("res://assets/audio/voice/additional/word_ec93da23f2aa45fd_female.ogg"), "male": preload("res://assets/audio/voice/additional/word_ec93da23f2aa45fd_male.ogg")},
 	"星期日": {"female": preload("res://assets/audio/voice/additional/word_7e06f3148f70f58c_female.ogg"), "male": preload("res://assets/audio/voice/additional/word_7e06f3148f70f58c_male.ogg")},
@@ -52,8 +57,12 @@ const WORDS := {
 	"读": {"female": preload("res://assets/audio/voice/additional/word_7c7a3cda2cb67d69_female.ogg"), "male": preload("res://assets/audio/voice/additional/word_7c7a3cda2cb67d69_male.ogg")},
 	"读书": {"female": preload("res://assets/audio/voice/additional/word_6e7a814f678b1e0d_female.ogg"), "male": preload("res://assets/audio/voice/additional/word_6e7a814f678b1e0d_male.ogg")},
 	"课": {"female": preload("res://assets/audio/voice/additional/word_c9ad714600dd4f76_female.ogg"), "male": preload("res://assets/audio/voice/additional/word_c9ad714600dd4f76_male.ogg")},
+	"起床": {"female": preload("res://assets/audio/voice/additional/aishell3_ssb10000208.ogg")},
 	"这边": {"female": preload("res://assets/audio/voice/additional/word_720dfc5802bd2633_female.ogg"), "male": preload("res://assets/audio/voice/additional/word_720dfc5802bd2633_male.ogg")},
+	"这里": {"female": preload("res://assets/audio/voice/additional/aishell3_ssb19020109.ogg")},
+	"那些": {"female": preload("res://assets/audio/voice/additional/aishell3_ssb07230161.ogg")},
 	"那边": {"female": preload("res://assets/audio/voice/additional/word_25eeed50fdb7dc7c_female.ogg"), "male": preload("res://assets/audio/voice/additional/word_25eeed50fdb7dc7c_male.ogg")},
+	"问": {"female": preload("res://assets/audio/voice/additional/aishell3_ssb02880136.ogg")},
 	"陆家嘴": {"female": preload("res://assets/audio/voice/additional/word_15146c10579feb16_female.ogg"), "male": preload("res://assets/audio/voice/additional/word_15146c10579feb16_male.ogg")},
 }
 
@@ -123,6 +132,7 @@ const SENTENCES := {
 	"她的朋友正在看鱼": {"female": preload("res://assets/audio/voice/additional/sentence_db1c54d64b137ff1_female.ogg")},
 	"您要水吗？": {"female": preload("res://assets/audio/voice/additional/sentence_f2b3d841d974b3dc_female.ogg")},
 	"想点一碗面条": {"female": preload("res://assets/audio/voice/additional/sentence_6ba174d8feb12f2e_female.ogg")},
+	"我不知道": {"female": preload("res://assets/audio/voice/additional/aishell3_ssb12040392.ogg")},
 	"我五岁": {"female": preload("res://assets/audio/voice/additional/sentence_80c7ea6d116094ce_female.ogg")},
 	"我今天下午去浦东": {"female": preload("res://assets/audio/voice/additional/sentence_ce9bc5b7ff021917_female.ogg")},
 	"我今天下午去苏州": {"female": preload("res://assets/audio/voice/additional/sentence_e09aa7bb34fea8f6_female.ogg")},
@@ -237,6 +247,24 @@ const SENTENCES := {
 	"面包和水": {"female": preload("res://assets/audio/voice/additional/sentence_7e7cb24451c4692f_female.ogg")},
 	"鱼很漂亮": {"female": preload("res://assets/audio/voice/additional/sentence_828a59ef973662ce_female.ogg")},
 	"龙井是绿茶": {"female": preload("res://assets/audio/voice/additional/sentence_34a781231fb9d691_female.ogg"), "male": preload("res://assets/audio/voice/additional/sentence_34a781231fb9d691_male.ogg")},
+}
+
+const NATIVE_WORD_CAPTIONS := {
+	"上班": "Native Mandarin · AISHELL-3 · Apache 2.0",
+	"听见": "Native Mandarin · AISHELL-3 · Apache 2.0",
+	"姐姐": "Native Mandarin · AISHELL-3 · Apache 2.0",
+	"小朋友": "Native Mandarin · AISHELL-3 · Apache 2.0",
+	"找": "Native Mandarin · Wei Gao and Vion Nicolas / Shtooka · CC BY 2.0 FR",
+	"明天": "Native Mandarin · AISHELL-3 · Apache 2.0",
+	"认识": "Native Mandarin · Wei Gao and Vion Nicolas / Shtooka · CC BY 2.0 FR",
+	"起床": "Native Mandarin · AISHELL-3 · Apache 2.0",
+	"这里": "Native Mandarin · AISHELL-3 · Apache 2.0",
+	"那些": "Native Mandarin · AISHELL-3 · Apache 2.0",
+	"问": "Native Mandarin · AISHELL-3 · Apache 2.0",
+}
+
+const NATIVE_SENTENCE_CAPTIONS := {
+	"我不知道": "Native Mandarin · AISHELL-3 · Apache 2.0",
 }
 
 const CHARACTERS := {

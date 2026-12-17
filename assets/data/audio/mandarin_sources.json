@@ -7,7 +7,8 @@
       "credit": "Wei Gao and Vion Nicolas, 29 October 2006",
       "license": "CC BY 2.0 France",
       "license_url": "https://creativecommons.org/licenses/by/2.0/fr/",
-      "notes": "Unmodified original Ogg recordings; male speaker from Beijing."
+      "notes": "Unmodified original Ogg recordings; male speaker from Beijing.",
+      "caption": "Native Mandarin · Wei Gao and Vion Nicolas / Shtooka · CC BY 2.0 FR"
     },
     "kokoro_zh": {
       "kind": "synthetic",
@@ -18,6 +19,16 @@
       "license": "Apache-2.0 (model)",
       "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
       "notes": "Stock speaker IDs, rendered once per entire utterance. No model or training data is distributed."
+    },
+    "aishell3": {
+      "kind": "native",
+      "title": "AISHELL-3",
+      "credit": "Beijing Shell Shell Technology Co., Ltd.; Shi, Bu, Xu, Zhang and Li (2020)",
+      "source_url": "https://www.openslr.org/93/",
+      "license": "Apache-2.0",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+      "caption": "Native Mandarin · AISHELL-3 · Apache 2.0",
+      "notes": "Complete original performances, not synthesized or spliced. Original WAVs or intact fbngrm 24 kHz MP3 conversions were transcoded to Ogg Vorbis for offline export. See adjacent license and source notices."
     }
   },
   "clips": [
@@ -2332,6 +2343,136 @@
       "source": "kokoro_zh",
       "model_voice": "zm_010",
       "path": "assets/audio/voice/additional/sentence_34a781231fb9d691_male.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "问",
+      "voice": "female",
+      "source": "aishell3",
+      "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/f20d5db4a31fe779ef07bb1af4ea92da5c786622/test/wav/SSB0288/SSB02880136.wav",
+      "recording_id": "SSB02880136",
+      "speaker_id": "SSB0288",
+      "annotated_pinyin": "wen4",
+      "upstream_sha256": "c94aec19d5d69f18982f05931ce62d57f169b708a9115d863361d8e90db44028",
+      "path": "assets/audio/voice/additional/aishell3_ssb02880136.ogg",
+      "sha256": "6eebda56249e9a3782e664a73238bd178636148ce22b09373b33d885c5b6e15c"
+    },
+    {
+      "scope": "word",
+      "text": "听见",
+      "voice": "female",
+      "source": "aishell3",
+      "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/f20d5db4a31fe779ef07bb1af4ea92da5c786622/test/wav/SSB0323/SSB03230286.wav",
+      "recording_id": "SSB03230286",
+      "speaker_id": "SSB0323",
+      "annotated_pinyin": "ting1 jian4",
+      "upstream_sha256": "9ca50a6306a71bc93c5697c73cd04bacaa95cae7cfe6faf317a530c1346fd154",
+      "path": "assets/audio/voice/additional/aishell3_ssb03230286.ogg",
+      "sha256": "08bddd41cfbbe5478be82629cd0d86c35892db96a04512212145cd7c38d7de87"
+    },
+    {
+      "scope": "word",
+      "text": "上班",
+      "voice": "male",
+      "source": "aishell3",
+      "url": "https://raw.githubusercontent.com/fbngrm/mandarin-sentence-audio/431c2d31d96db79999366f3d2ae82603c7b80005/audio/aishell3/SSB0631/SSB06310368.mp3",
+      "recording_id": "SSB06310368",
+      "speaker_id": "SSB0631",
+      "annotated_pinyin": "shang4 ban1",
+      "upstream_sha256": "2db4160be437346ae39a111ebadb76e815b74eaa6f68c6b78f2749c6b8640fe0",
+      "path": "assets/audio/voice/additional/aishell3_ssb06310368.ogg",
+      "sha256": "10cd8118a5d1328d96c9f028f598edac45ae34655cfcfbbbe4bdfb27ec69d700"
+    },
+    {
+      "scope": "word",
+      "text": "明天",
+      "voice": "female",
+      "source": "aishell3",
+      "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/f20d5db4a31fe779ef07bb1af4ea92da5c786622/test/wav/SSB0666/SSB06660226.wav",
+      "recording_id": "SSB06660226",
+      "speaker_id": "SSB0666",
+      "annotated_pinyin": "ming2 tian1",
+      "upstream_sha256": "290f87889d4cfd4eccdb7a4f50af0ccb1f0408dd6dcd77a64cf52b8bbbb1b5d0",
+      "path": "assets/audio/voice/additional/aishell3_ssb06660226.ogg",
+      "sha256": "c64929c2b6b80aa6073d408a46cc571e7118f05765e5bb910cd78df4d0cb40c7"
+    },
+    {
+      "scope": "word",
+      "text": "那些",
+      "voice": "female",
+      "source": "aishell3",
+      "url": "https://huggingface.co/datasets/AISHELL/AISHELL-3/resolve/f20d5db4a31fe779ef07bb1af4ea92da5c786622/test/wav/SSB0723/SSB07230161.wav",
+      "recording_id": "SSB07230161",
+      "speaker_id": "SSB0723",
+      "annotated_pinyin": "na4 xie1",
+      "upstream_sha256": "a0e6d34d6d3c54e0c85e1f386fb289be65d554e0aa9deba72e3d47e6aa110bdf",
+      "path": "assets/audio/voice/additional/aishell3_ssb07230161.ogg",
+      "sha256": "f74ce919c4d168530de8e3b6410ea65f430f66ce6d3890b122233fa1f0dc6fb9"
+    },
+    {
+      "scope": "word",
+      "text": "起床",
+      "voice": "female",
+      "source": "aishell3",
+      "url": "https://raw.githubusercontent.com/fbngrm/mandarin-sentence-audio/431c2d31d96db79999366f3d2ae82603c7b80005/audio/aishell3/SSB1000/SSB10000208.mp3",
+      "recording_id": "SSB10000208",
+      "speaker_id": "SSB1000",
+      "annotated_pinyin": "qi3 chuang2",
+      "upstream_sha256": "2331a43a41a43409fc3832bd1924e78b4782c35b32dbf5f960831cbf4c2877aa",
+      "path": "assets/audio/voice/additional/aishell3_ssb10000208.ogg",
+      "sha256": "3a32f162788b8c8a506ae4a18dd88f3211a435f1f29504ad8f6843ee380a1a19"
+    },
+    {
+      "scope": "word",
+      "text": "小朋友",
+      "voice": "female",
+      "source": "aishell3",
+      "url": "https://raw.githubusercontent.com/fbngrm/mandarin-sentence-audio/431c2d31d96db79999366f3d2ae82603c7b80005/audio/aishell3/SSB1221/SSB12210348.mp3",
+      "recording_id": "SSB12210348",
+      "speaker_id": "SSB1221",
+      "annotated_pinyin": "xiao3 peng2 you3",
+      "upstream_sha256": "95b9039eb76e210e1dcdc4caf21cc4c237915bcf7654fe8ed11ac07f7208caa8",
+      "path": "assets/audio/voice/additional/aishell3_ssb12210348.ogg",
+      "sha256": "24c82fcbce52e7b02b7703e1c47acf493d2d86e04564d40c753396f5f5016b69"
+    },
+    {
+      "scope": "word",
+      "text": "姐姐",
+      "voice": "female",
+      "source": "aishell3",
+      "url": "https://raw.githubusercontent.com/fbngrm/mandarin-sentence-audio/431c2d31d96db79999366f3d2ae82603c7b80005/audio/aishell3/SSB1607/SSB16070334.mp3",
+      "recording_id": "SSB16070334",
+      "speaker_id": "SSB1607",
+      "annotated_pinyin": "jie3 jie5",
+      "upstream_sha256": "258bbc2449630533a1a0f54973ad5918e6a8c81eef25ed31e52201e6841153ce",
+      "path": "assets/audio/voice/additional/aishell3_ssb16070334.ogg",
+      "sha256": "d2a95124985af0394031376a6a12ff378576981d8a3d969bf8e864421f931ad4"
+    },
+    {
+      "scope": "word",
+      "text": "这里",
+      "voice": "female",
+      "source": "aishell3",
+      "url": "https://raw.githubusercontent.com/fbngrm/mandarin-sentence-audio/431c2d31d96db79999366f3d2ae82603c7b80005/audio/aishell3/SSB1902/SSB19020109.mp3",
+      "recording_id": "SSB19020109",
+      "speaker_id": "SSB1902",
+      "annotated_pinyin": "zhe4 li3",
+      "upstream_sha256": "3dce2ee577f24980a8d4c0a8b921bcda1f05b98af505678c9eede8c0dac0e65a",
+      "path": "assets/audio/voice/additional/aishell3_ssb19020109.ogg",
+      "sha256": "54e6ec5cc4cc686950e6f613183f1d7941d6ed716dc2fe5e4ac85303ca95e5b2"
+    },
+    {
+      "scope": "sentence",
+      "text": "我不知道",
+      "voice": "female",
+      "source": "aishell3",
+      "url": "https://raw.githubusercontent.com/fbngrm/mandarin-sentence-audio/431c2d31d96db79999366f3d2ae82603c7b80005/audio/aishell3/SSB1204/SSB12040392.mp3",
+      "recording_id": "SSB12040392",
+      "speaker_id": "SSB1204",
+      "annotated_pinyin": "wo3 bu4 zhi1 dao4",
+      "upstream_sha256": "2027cffdefc1bb35f1a8c2bd2f8cf4b4532a2cc4cb19c5f26ccfe6e505722bdd",
+      "path": "assets/audio/voice/additional/aishell3_ssb12040392.ogg",
+      "sha256": "96274a245de90da597adec8324ed17c6b3acfe6a460c62a832e3612f05fdb5f2"
     }
   ]
 }

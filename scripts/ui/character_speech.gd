@@ -16,6 +16,8 @@ static func source_caption(text: String) -> String:
 	var key := Pronunciation.canonical(text)
 	if Library.CHARACTERS.has(key):
 		return "Authored character audio"
+	if Library.NATIVE_SENTENCE_CAPTIONS.has(key):
+		return Library.NATIVE_SENTENCE_CAPTIONS[key]
 	if Library.SENTENCES.has(key):
 		return "Synthesized Mandarin · complete utterance"
 	return Pronunciation.source_caption(key)

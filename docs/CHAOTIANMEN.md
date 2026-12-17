@@ -19,6 +19,11 @@ WordBook. **Scene list** returns to the same entry; F6 returns to the menu.
 * Go back by a different staircase. Talk to Jin to see the striped sample
   replace the bolts of cloth in her display. The station entrance remains
   scenery, not a link to another train ride.
+* After completing the scarf in the campaign, return to Xiao Rui to try one
+  optional sentence using the ongoing-action pattern from the hotpot shop.
+  The offer appears only if that pattern has been attempted and every tile is
+  already learned. It uses the usual sentence builder and feedback, without
+  a score, mastery credit or effect on the errand or travel.
 
 Use arrow keys/WASD, the stick or click/tap. Tap a speaker or use the
 nearby action (E). The regular Chongqing compass points along walkable
@@ -77,7 +82,7 @@ are part of the facade art, not repeated English labels.
 After a Godot 4.8 editor import, use a fresh data directory on each run:
 
 ```sh
-for test in chaotianmen_walk chongqing_preview scene_preview npc_dialogue_tracking native_locations; do
+for test in chaotianmen_walk chaotianmen_recall chongqing_preview scene_preview npc_dialogue_tracking native_locations; do
     PUDONG_TEST=1 XDG_DATA_HOME="$(mktemp -d)" godot --headless --script "tests/$test.gd"
 done
 PHONE_VIEW=1 PUDONG_TEST=1 XDG_DATA_HOME="$(mktemp -d)" godot --headless --script tests/chaotianmen_walk.gd

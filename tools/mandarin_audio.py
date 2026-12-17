@@ -1,5 +1,6 @@
 """Audit authored Mandarin vocabulary and complete utterances; bake export dependencies."""
 import argparse
+import hashlib
 from collections import defaultdict
 import json
 from pathlib import Path
@@ -136,6 +137,8 @@ def validate():
         assert label not in used,label
         assert valid(clip["path"]),clip["path"]
         if source["kind"]=="native":assert clip.get("url","").startswith("https://")
+        if clip.get("sha256"):
+            assert hashlib.sha256((ROOT/clip["path"]).read_bytes()).hexdigest()==clip["sha256"],label
         used.add(label)
     return d
 
@@ -173,6 +176,13 @@ def resources():
         for text,voices in sorted(table.items()):
             assets=", ".join(f'"{v}": preload("res://{p}")' for v,p in sorted(voices.items()))
             lines.append(f'\t{json.dumps(text,ensure_ascii=False)}: {{{assets}}},')
+        lines+=["}",""]
+    for typ in names:
+        caps={key(c["text"]):d["sources"][c["source"]]["caption"] for c in d["clips"]
+              if c["scope"]==typ and d["sources"][c["source"]]["kind"]=="native"}
+        lines.append(f"const NATIVE_{typ.upper()}_CAPTIONS := {{")
+        for text,caption in sorted(caps.items()):
+            lines.append(f"\t{json.dumps(text,ensure_ascii=False)}: {json.dumps(caption,ensure_ascii=False)},")
         lines+=["}",""]
     lines.append("const CHARACTERS := {")
     for text,path in sorted(characters().items()):
