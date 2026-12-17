@@ -1,11 +1,11 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene format=3 uid="uid://brvujtx3tlhcc"]
 
-[ext_resource type="Script" path="res://scripts/chapter_03_suzhou/bridge_cinematic.gd" id="1_sequence"]
-[ext_resource type="Script" path="res://scripts/chapter_03_suzhou/bridge_escape_portrait.gd" id="2_portrait"]
-[ext_resource type="Texture2D" path="res://assets/art/cinematics/suzhou/bridge_rotor_canal_dusk.png" id="3_canal"]
-[ext_resource type="Texture2D" path="res://assets/art/cinematics/suzhou/lin_tao_rotor_portrait_atlas.png" id="4_atlas"]
-[ext_resource type="Shader" path="res://scripts/chapter_03_suzhou/bridge_rotor_wash.gdshader" id="5_wash"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/suzhou_rotor.wav" id="6_rotor"]
+[ext_resource type="Script" uid="uid://8ovnxkpqxvtk" path="res://scripts/chapter_03_suzhou/bridge_cinematic.gd" id="1_sequence"]
+[ext_resource type="Script" uid="uid://dmcirvxgafpli" path="res://scripts/chapter_03_suzhou/bridge_escape_portrait.gd" id="2_portrait"]
+[ext_resource type="Texture2D" uid="uid://bfks05jbaxogl" path="res://assets/art/cinematics/suzhou/bridge_rotor_canal_dusk.png" id="3_canal"]
+[ext_resource type="Texture2D" uid="uid://ctgf7eoy3r1w4" path="res://assets/art/cinematics/suzhou/lin_tao_rotor_portrait_atlas.png" id="4_atlas"]
+[ext_resource type="Shader" uid="uid://byhopg4kjknub" path="res://scripts/chapter_03_suzhou/bridge_rotor_wash.gdshader" id="5_wash"]
+[ext_resource type="AudioStream" uid="uid://dgrngvkcfmv83" path="res://assets/audio/sfx/suzhou_rotor.wav" id="6_rotor"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_wash"]
 resource_local_to_scene = true
@@ -13,33 +13,33 @@ shader = ExtResource("5_wash")
 shader_parameter/wind = 0.0
 shader_parameter/phase = 0.0
 shader_parameter/sheet_uv_to_frame = Vector2(1.774, 1)
-shader_parameter/frame_start = Vector2(0.436302142, 0)
+shader_parameter/frame_start = Vector2(0.43630216, 0)
 
-[node name="BridgeEscapeCinematic" type="Node2D"]
+[node name="BridgeEscapeCinematic" type="Node2D" unique_id=1781021871]
 texture_filter = 1
 script = ExtResource("1_sequence")
 
-[node name="Portrait" type="Node2D" parent="."]
+[node name="Portrait" type="Node2D" parent="." unique_id=1849440038]
 z_index = 1
 script = ExtResource("2_portrait")
 
-[node name="CameraPush" type="Node2D" parent="Portrait"]
+[node name="CameraPush" type="Node2D" parent="Portrait" unique_id=1534918646]
 position = Vector2(320, 176)
 
-[node name="CanalDusk" type="Sprite2D" parent="Portrait/CameraPush"]
-position = Vector2(0, 4)
+[node name="CanalDusk" type="Sprite2D" parent="Portrait/CameraPush" unique_id=973595983]
+position = Vector2(0, 8)
 scale = Vector2(0.425, 0.425)
 texture = ExtResource("3_canal")
 
-[node name="CalmTao" type="Sprite2D" parent="Portrait/CameraPush"]
-position = Vector2(-11.5, 8)
+[node name="CalmTao" type="Sprite2D" parent="Portrait/CameraPush" unique_id=1454868525]
+position = Vector2(-8, 80)
 scale = Vector2(0.345, 0.345)
 texture = ExtResource("4_atlas")
 region_enabled = true
 region_rect = Rect2(0, 0, 774, 887)
 region_filter_clip_enabled = true
 
-[node name="CloakedTao" type="Sprite2D" parent="Portrait/CameraPush"]
+[node name="CloakedTao" type="Sprite2D" parent="Portrait/CameraPush" unique_id=570905122]
 visible = false
 material = SubResource("ShaderMaterial_wash")
 position = Vector2(-11.5, 8)
@@ -49,14 +49,6 @@ region_enabled = true
 region_rect = Rect2(774, 0, 1000, 887)
 region_filter_clip_enabled = true
 
-[node name="ForegroundRail" type="Sprite2D" parent="Portrait/CameraPush"]
-position = Vector2(0, 162.525)
-scale = Vector2(0.425, 0.425)
-texture = ExtResource("3_canal")
-region_enabled = true
-region_rect = Rect2(0, 746, 1672, 195)
-region_filter_clip_enabled = true
-
-[node name="Rotor" type="AudioStreamPlayer" parent="."]
+[node name="Rotor" type="AudioStreamPlayer" parent="." unique_id=356307162]
 stream = ExtResource("6_rotor")
 volume_db = -22.0
