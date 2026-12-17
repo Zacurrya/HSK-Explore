@@ -106,8 +106,35 @@ func _test() -> void:
 	assert(art.locations.story_bubble(art.room,"welcome") != null, "Correct guide owns the next required dialogue")
 	assert(not art.locations.authored_walk_path(art.feet,guide).is_empty())
 	game._clear()
+	_baggage_walk()
 	game.queue_free()
 	await create_timer(1.6).timeout
 	await process_frame
-	print("Pudong jet bridge exit, layered travelator, direct tap/click target, three water recalls and single Arrivals door passed")
+	print("Pudong jet bridge exit, layered travelator, direct tap/click target, three water recalls single Arrivals door and reclaim detours passed")
 	quit()
+
+func _baggage_walk() -> void:
+	game.set_process(false)
+	game.chapter.active = false
+	game.stop = game.book.route.stops.find_custom(func(s): return s.source=="S05")
+	game._enter()
+	for index in [15,16,17]:
+		var actor = game.art.locations.dialogue_node("arrival.encounter.%d" % index)
+		assert(actor.get_node("Sprite").is_visible_in_tree() and actor.has_node("InteractionBubble"))
+	_point(Vector2(2880,401))
+	_walk(Vector2(2880,401))
+	# Clicking the case and tapping the traveller must route around the belts.
+	_point(Vector2(2720,390),false)
+	_walk(Vector2(2720,328))
+	assert(game._near())
+	game.art.picked = true
+	game._next_stop()
+	_point(Vector2(2973,262))
+	_walk(Vector2(3008,328))
+	assert(game._near())
+	game._finish_count()
+	_point(Vector2(2880,159))
+	_walk(Vector2(2880,160))
+	_point(Vector2(2880,24))
+	_walk(Vector2(2880,88))
+	assert(game._near() and game.art.feet.y>=84.0)

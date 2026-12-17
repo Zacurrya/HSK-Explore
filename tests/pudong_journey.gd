@@ -374,8 +374,6 @@ func _onward() -> void:
 					await create_timer(.4).timeout
 					continue
 				target=Vector2(208,214)
-			elif room=="S05":
-				target.y=45 if src=="S06-exit" else 350
 			elif room=="maglev_platform" and game.maglev_phase==game.MaglevPhase.DOORS:
 				target=Vector2(425,231)
 			elif room=="S09-curb":

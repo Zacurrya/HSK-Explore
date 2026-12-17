@@ -90,12 +90,12 @@ metadata/dialogue_id = "arrival.encounter.10"
 metadata/native_dialogue_sprite = true
 
 [node name="Actor_arrival_encounter_11" type="Node2D" parent="NPCs"]
-position = Vector2(393, 204)
+position = Vector2(393, 216)
 metadata/dialogue_id = "arrival.encounter.11"
 metadata/native_dialogue_sprite = true
 
 [node name="Actor_arrival_encounter_12" type="Node2D" parent="NPCs"]
-position = Vector2(447, 199)
+position = Vector2(447, 216)
 metadata/dialogue_id = "arrival.encounter.12"
 metadata/native_dialogue_sprite = true
 
@@ -105,11 +105,11 @@ metadata/dialogue_id = "arrival.encounter.14"
 metadata/native_dialogue_sprite = true
 
 [node name="Crowd_S02_0" type="Node2D" parent="NPCs"]
-position = Vector2(208, 240)
+position = Vector2(155, 248)
 metadata/crowd_room = "S02"
 metadata/skin_index = 4
 metadata/pace = 56.0
-metadata/route = PackedVector2Array(46, 240, 676, 240)
+metadata/route = PackedVector2Array(46, 248, 676, 248)
 metadata/lane = Vector2(216, 252)
 metadata/one_way_exit = true
 [node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_S02_0"]
@@ -121,11 +121,11 @@ region_enabled = true
 region_rect = Rect2(0, 2304, 64, 96)
 
 [node name="Crowd_S02_1" type="Node2D" parent="NPCs"]
-position = Vector2(448, 225)
+position = Vector2(502, 247)
 metadata/crowd_room = "S02"
 metadata/skin_index = 5
 metadata/pace = 69.0
-metadata/route = PackedVector2Array(46, 225, 676, 225)
+metadata/route = PackedVector2Array(46, 247, 676, 247)
 metadata/lane = Vector2(216, 252)
 metadata/one_way_exit = true
 [node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_S02_1"]
@@ -269,7 +269,7 @@ region_enabled = true
 region_rect = Rect2(0, 1632, 64, 96)
 
 [node name="ArrivalAttendant" type="Node2D" parent="NPCs"]
-position = Vector2(497, 198)
+position = Vector2(592, 219)
 metadata/dialogue_id = "arrival.story.attendant"
 metadata/animated_attendant = true
 [node name="Sprite" type="Sprite2D" parent="NPCs/ArrivalAttendant"]
@@ -351,13 +351,6 @@ kind = "orange"
 dialogue_id = "boss.S08"
 
 [node name="Discoveries" type="Node2D" parent="."]
-
-[node name="ObjectWord_1" parent="Discoveries" instance=ExtResource("InteractionBubble")]
-position = Vector2(62, 126)
-kind = "white"
-vocabulary_word = "椅子"
-interaction_offset = Vector2(0, 93)
-room_keys = PackedStringArray("S02", "S02-water")
 
 [node name="ObjectWord_2" parent="Discoveries" instance=ExtResource("InteractionBubble")]
 position = Vector2(1634, 111)

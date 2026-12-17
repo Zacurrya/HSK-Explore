@@ -56,7 +56,7 @@ func _near() -> bool:
 	if game.art.cleared:
 		return game.art.feet.distance_to(Vector2(game.current.x,177))<36
 	if game.current.source in ["S05","S06","S06-exit"]:
-		return game.art.feet.distance_to(Vector2(game.current.x,45 if game.current.source=="S06-exit" else game.current.get("y",350)))<45
+		return game.art.feet.distance_to(Vector2(game.current.x,game.current.get("y",350)))<45
 	if game.current.source=="S03":
 		return absf(game.art.feet.x-game.current.x)<30 and absf(game.art.feet.y-game.current.y)<15
 	if game.current.source == "S08" and game.maglev_phase == MaglevPhase.DOORS:
@@ -66,6 +66,9 @@ func _near() -> bool:
 
 func _update_interaction() -> void:
 	game.encounter_index = -1
+	if game.current.get("source","") in ["S05","S06-exit"]:
+		# The interaction button replaces the overhead arrow at the destination.
+		game.art.marker = 0 if _near() else game.current.x
 	nearby_fact = {}
 	nearby_guide = null
 	if game.chapter.active and game.art.room=="west_lake_walk" and not _near():

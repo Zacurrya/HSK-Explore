@@ -663,8 +663,9 @@ func _process(delta: float) -> void:
 
 func _meet_attendant() -> void:
 	_clear()
-	art.face = 2
-	var target := art.feet - Vector2(19,32)
+	# Meet face to face in the narrow aisle, not one tile up on the wall.
+	art.face = 3
+	var target := art.feet + Vector2(37,0)
 	var approach := create_tween()
 	art.attendant_walking = true
 	approach.tween_property(art,"attendant_feet",target,art.attendant_feet.distance_to(target)/85.0)

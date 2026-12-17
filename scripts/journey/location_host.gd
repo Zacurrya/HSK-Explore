@@ -575,16 +575,19 @@ func _talking_position(target: Vector2) -> Vector2:
 func authored_walk_path(feet: Vector2, target: Vector2, people: Array[Rect2] = []) -> PackedVector2Array:
 	if not uses_native_click_navigation():
 		return PackedVector2Array()
-	const STEP := 8
 	var size := authored_world_size()
 	var top := authored_walk_top()
 	var walk_bounds := Rect2(Vector2(22,top),size-Vector2(44,top+35))
+	return walk_grid_path(feet,_talking_position(target),walk_bounds,authored_collisions(),people,size)
+
+# All positions, including foot boxes, are in room-local coordinates.
+func walk_grid_path(feet: Vector2, target: Vector2, walk_bounds: Rect2, obstacles: Array[Rect2], people: Array[Rect2], size: Vector2) -> PackedVector2Array:
+	const STEP := 8
 	var grid := AStarGrid2D.new()
 	grid.region = Rect2i(0,0,ceili(size.x/STEP),ceili(size.y/STEP))
 	grid.cell_size = Vector2(STEP,STEP)
 	grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
 	grid.update()
-	var obstacles := authored_collisions()
 	for y in grid.region.size.y:
 		for x in grid.region.size.x:
 			var point := Vector2(x,y)*STEP
@@ -603,14 +606,14 @@ func authored_walk_path(feet: Vector2, target: Vector2, people: Array[Rect2] = [
 			if blocked:
 				grid.set_point_solid(Vector2i(x,y))
 	var start := _nearest_native_walk_cell(grid,feet,STEP)
-	var end := _nearest_native_walk_cell(grid,_talking_position(target),STEP)
+	var end := _nearest_native_walk_cell(grid,target,STEP)
 	if start.x<0 or end.x<0:
 		return PackedVector2Array()
 	var path := grid.get_point_path(start,end)
 	# A very narrow doorway is still traversable when a wanderer is
 	# passing its entrance. Static occupancies must not invalidate a
 	# story route for tap navigation.
-	return authored_walk_path(feet,target) if path.is_empty() and not people.is_empty() else path
+	return walk_grid_path(feet,target,walk_bounds,obstacles,[],size) if path.is_empty() and not people.is_empty() else path
 
 func _nearest_native_walk_cell(grid: AStarGrid2D, point: Vector2, step: int) -> Vector2i:
 	var best := Vector2i(-1,-1)

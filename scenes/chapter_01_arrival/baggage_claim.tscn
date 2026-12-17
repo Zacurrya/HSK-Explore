@@ -5,6 +5,9 @@
 [ext_resource type="PackedScene" uid="uid://bjpnjiyjye4fy" path="res://scenes/shared/layouts/baggage_claim.tscn" id="R2"]
 [ext_resource type="Texture2D" uid="uid://b87dmdkyuikro" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
 
+[ext_resource type="TileSet" path="res://assets/tilesets/pudong_t2.tres" id="T2"]
+[ext_resource type="PackedScene" path="res://scenes/chapter_01_arrival/parts/baggage_number.tscn" id="BeltSign"]
+
 [node name="BaggageClaim" type="Node2D" unique_id=1744534230]
 texture_filter = 1
 metadata/native_chunks = PackedStringArray("baggage_claim", "airport_floor", "native_baggage_signs")
@@ -20,244 +23,94 @@ position = Vector2(0, -1)
 tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAAEAAAAAAAIAAAAAAAEAAAAAAAJAAAAAAAEAAAAAAAKAAAAAAAEAAAAAAALAAAAAAAEAAAAAAAMAAAAAAAEAAAAAAANAAAAAAAEAAAAAAAOAAAAAAAEAAAAAAAPAAAAAAAEAAAAAAAQAAAAAAAEAAAAAAARAAAAAAAEAAAAAAASAAAAAAAEAAAAAAATAAAAAAAEAAAAAAAAAAEAAAAAAAAAAAABAAEAAAAAAAAAAAACAAEAAAAAAAAAAAADAAEAAAAAAAAAAAAEAAEAAAAAAAAAAAAFAAEAAAAAAAAAAAAGAAEAAAAAAAAAAAAHAAEAAAAAAAAAAAAIAAEAAAAAAAAAAAAJAAEAAAAAAAAAAAAKAAEAAAAAAAAAAAALAAEAAAAAAAAAAAAMAAEAAAAAAAAAAAANAAEAAAAAAAAAAAAOAAEAAAAAAAAAAAAPAAEAAAAAAAAAAAAQAAEAAAAAAAAAAAARAAEAAAAAAAAAAAASAAEAAAAAAAAAAAATAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAABAAIAAAAAAAAAAAACAAIAAAAAAAAAAAADAAIAAAAAAAAAAAAEAAIAAAAAAAAAAAAFAAIAAAAAAAAAAAAGAAIAAAAAAAAAAAAHAAIAAAAAAAAAAAAIAAIAAAAAAAAAAAAJAAIAAAAAAAAAAAAKAAIAAAAAAAAAAAALAAIAAAAAAAAAAAAMAAIAAAAAAAAAAAANAAIAAAAAAAAAAAAOAAIAAAAAAAAAAAAPAAIAAAAAAAAAAAAQAAIAAAAAAAAAAAARAAIAAAAAAAAAAAASAAIAAAAAAAAAAAATAAIAAAAAAAAAAAAAAAMAAAAAAAAAAAABAAMAAAAAAAAAAAACAAMAAAAAAAAAAAADAAMAAAAAAAAAAAAEAAMAAAAAAAAAAAAFAAMAAAAAAAAAAAAGAAMAAAAAAAAAAAAHAAMAAAAAAAAAAAAIAAMAAAAAAAAAAAAJAAMAAAAAAAAAAAAKAAMAAAAAAAAAAAALAAMAAAAAAAAAAAAMAAMAAAAAAAAAAAANAAMAAAAAAAAAAAAOAAMAAAAAAAAAAAAPAAMAAAAAAAAAAAAQAAMAAAAAAAAAAAARAAMAAAAAAAAAAAASAAMAAAAAAAAAAAATAAMAAAAAAAAAAAAAAAQAAAAAAAAAAAABAAQAAAAAAAAAAAACAAQAAAAAAAAAAAADAAQAAAAAAAAAAAAEAAQAAAAAAAAAAAAFAAQAAAAAAAAAAAAGAAQAAAAAAAAAAAAHAAQAAAAAAAAAAAAIAAQAAAAAAAAAAAAJAAQAAAAAAAAAAAAKAAQAAAAAAAAAAAALAAQAAAAAAAAAAAAMAAQAAAAAAAAAAAANAAQAAAAAAAAAAAAOAAQAAAAAAAAAAAAPAAQAAAAAAAAAAAAQAAQAAAAAAAAAAAARAAQAAAAAAAAAAAASAAQAAAAAAAAAAAATAAQAAAAAAAAAAAAAAAUAAAAAAAAAAAABAAUAAAAAAAAAAAACAAUAAAAAAAAAAAADAAUAAAAAAAAAAAAEAAUAAAAAAAAAAAAFAAUAAAAAAAAAAAAGAAUAAAAAAAAAAAAHAAUAAAAAAAAAAAAIAAUAAAAAAAAAAAAJAAUAAAAAAAAAAAAKAAUAAAAAAAAAAAALAAUAAAAAAAAAAAAMAAUAAAAAAAAAAAANAAUAAAAAAAAAAAAOAAUAAAAAAAAAAAAPAAUAAAAAAAAAAAAQAAUAAAAAAAAAAAARAAUAAAAAAAAAAAASAAUAAAAAAAAAAAATAAUAAAAAAAAAAAAAAAYAAAAAAAAAAAABAAYAAAAAAAAAAAACAAYAAAAAAAAAAAADAAYAAAAAAAAAAAAEAAYAAAAAAAAAAAAFAAYAAAAAAAAAAAAGAAYAAAAAAAAAAAAHAAYAAAAAAAAAAAAIAAYAAAAAAAAAAAAJAAYAAAAAAAAAAAAKAAYAAAAAAAAAAAALAAYAAAAAAAAAAAAMAAYAAAAAAAAAAAANAAYAAAAAAAAAAAAOAAYAAAAAAAAAAAAPAAYAAAAAAAAAAAAQAAYAAAAAAAAAAAARAAYAAAAAAAAAAAASAAYAAAAAAAAAAAATAAYAAAAAAAAAAAAAAAcAAAAAAAAAAAABAAcAAAAAAAAAAAACAAcAAAAAAAAAAAADAAcAAAAAAAAAAAAEAAcAAAAAAAAAAAAFAAcAAAAAAAAAAAAGAAcAAAAAAAAAAAAHAAcAAAAAAAAAAAAIAAcAAAAAAAAAAAAJAAcAAAAAAAAAAAAKAAcAAAAAAAAAAAALAAcAAAAAAAAAAAAMAAcAAAAAAAAAAAANAAcAAAAAAAAAAAAOAAcAAAAAAAAAAAAPAAcAAAAAAAAAAAAQAAcAAAAAAAAAAAARAAcAAAAAAAAAAAASAAcAAAAAAAAAAAATAAcAAAAAAAAAAAAAAAgAAAAAAAAAAAABAAgAAAAAAAAAAAACAAgAAAAAAAAAAAADAAgAAAAAAAAAAAAEAAgAAAAAAAAAAAAFAAgAAAAAAAAAAAAGAAgAAAAAAAAAAAAHAAgAAAAAAAAAAAAIAAgAAAAAAAAAAAAJAAgAAAAAAAAAAAAKAAgAAAAAAAAAAAALAAgAAAAAAAAAAAAMAAgAAAAAAAAAAAANAAgAAAAAAAAAAAAOAAgAAAAAAAAAAAAPAAgAAAAAAAAAAAAQAAgAAAAAAAAAAAARAAgAAAAAAAAAAAASAAgAAAAAAAAAAAATAAgAAAAAAAAAAAAAAAkAAAAAAAAAAAABAAkAAAAAAAAAAAACAAkAAAAAAAAAAAADAAkAAAAAAAAAAAAEAAkAAAAAAAAAAAAFAAkAAAAAAAAAAAAGAAkAAAAAAAAAAAAHAAkAAAAAAAAAAAAIAAkAAAAAAAAAAAAJAAkAAAAAAAAAAAAKAAkAAAAAAAAAAAALAAkAAAAAAAAAAAAMAAkAAAAAAAAAAAANAAkAAAAAAAAAAAAOAAkAAAAAAAAAAAAPAAkAAAAAAAAAAAAQAAkAAAAAAAAAAAARAAkAAAAAAAAAAAASAAkAAAAAAAAAAAATAAkAAAAAAAAAAAAAAAoAAAAAAAAAAAABAAoAAAAAAAAAAAACAAoAAAAAAAAAAAADAAoAAAAAAAAAAAAEAAoAAAAAAAAAAAAFAAoAAAAAAAAAAAAGAAoAAAAAAAAAAAAHAAoAAAAAAAAAAAAIAAoAAAAAAAAAAAAJAAoAAAAAAAAAAAAKAAoAAAAAAAAAAAALAAoAAAAAAAAAAAAMAAoAAAAAAAAAAAANAAoAAAAAAAAAAAAOAAoAAAAAAAAAAAAPAAoAAAAAAAAAAAAQAAoAAAAAAAAAAAARAAoAAAAAAAAAAAASAAoAAAAAAAAAAAATAAoAAAAAAAAAAAAAAAsAAAAAAAAAAAABAAsAAAAAAAAAAAACAAsAAAAAAAAAAAADAAsAAAAAAAAAAAAEAAsAAAAAAAAAAAAFAAsAAAAAAAAAAAAGAAsAAAAAAAAAAAAHAAsAAAAAAAAAAAAIAAsAAAAAAAAAAAAJAAsAAAAAAAAAAAAKAAsAAAAAAAAAAAALAAsAAAAAAAAAAAAMAAsAAAAAAAAAAAANAAsAAAAAAAAAAAAOAAsAAAAAAAAAAAAPAAsAAAAAAAAAAAAQAAsAAAAAAAAAAAARAAsAAAAAAAAAAAASAAsAAAAAAAAAAAATAAsAAAAAAAAAAAAAAAwAAAAAAAAAAAABAAwAAAAAAAAAAAACAAwAAAAAAAAAAAADAAwAAAAAAAAAAAAEAAwAAAAAAAAAAAAFAAwAAAAAAAAAAAAGAAwAAAAAAAAAAAAHAAwAAAAAAAAAAAAIAAwAAAAAAAAAAAAJAAwAAAAAAAAAAAAKAAwAAAAAAAAAAAALAAwAAAAAAAAAAAAMAAwAAAAAAAAAAAANAAwAAAAAAAAAAAAOAAwAAAAAAAAAAAAPAAwAAAAAAAAAAAAQAAwAAAAAAAAAAAARAAwAAAAAAAAAAAASAAwAAAAAAAAAAAATAAwAAAAAAAAAAAAAAA0AAAAAAAAAAAABAA0AAAAAAAAAAAACAA0AAAAAAAAAAAADAA0AAAAAAAAAAAAEAA0AAAAAAAAAAAAFAA0AAAAAAAAAAAAGAA0AAAAAAAAAAAAHAA0AAAAAAAAAAAAIAA0AAAAAAAAAAAAJAA0AAAAAAAAAAAAKAA0AAAAAAAAAAAALAA0AAAAAAAAAAAAMAA0AAAAAAAAAAAANAA0AAAAAAAAAAAAOAA0AAAAAAAAAAAAPAA0AAAAAAAAAAAAQAA0AAAAAAAAAAAARAA0AAAAAAAAAAAASAA0AAAAAAAAAAAATAA0AAAAAAAAAAAAAAA4AAAAAAAAAAAABAA4AAAAAAAAAAAACAA4AAAAAAAAAAAADAA4AAAAAAAAAAAAEAA4AAAAAAAAAAAAFAA4AAAAAAAAAAAAGAA4AAAAAAAAAAAAHAA4AAAAAAAAAAAAIAA4AAAAAAAAAAAAJAA4AAAAAAAAAAAAKAA4AAAAAAAAAAAALAA4AAAAAAAAAAAAMAA4AAAAAAAAAAAANAA4AAAAAAAAAAAAOAA4AAAAAAAAAAAAPAA4AAAAAAAAAAAAQAA4AAAAAAAAAAAARAA4AAAAAAAAAAAASAA4AAAAAAAAAAAATAA4AAAAAAAAAAAAAAA8AAAAAAAAAAAABAA8AAAAAAAAAAAACAA8AAAAAAAAAAAADAA8AAAAAAAAAAAAEAA8AAAAAAAAAAAAFAA8AAAAAAAAAAAAGAA8AAAAAAAAAAAAHAA8AAAAAAAAAAAAIAA8AAAAAAAAAAAAJAA8AAAAAAAAAAAAKAA8AAAAAAAAAAAALAA8AAAAAAAAAAAAMAA8AAAAAAAAAAAANAA8AAAAAAAAAAAAOAA8AAAAAAAAAAAAPAA8AAAAAAAAAAAAQAA8AAAAAAAAAAAARAA8AAAAAAAAAAAASAA8AAAAAAAAAAAATAA8AAAAAAAAAAAAAABAAAAAAAAAAAAABABAAAAAAAAAAAAACABAAAAAAAAAAAAADABAAAAAAAAAAAAAEABAAAAAAAAAAAAAFABAAAAAAAAAAAAAGABAAAAAAAAAAAAAHABAAAAAAAAAAAAAIABAAAAAAAAAAAAAJABAAAAAAAAAAAAAKABAAAAAAAAAAAAALABAAAAAAAAAAAAAMABAAAAAAAAAAAAANABAAAAAAAAAAAAAOABAAAAAAAAAAAAAPABAAAAAAAAAAAAAQABAAAAAAAAAAAAARABAAAAAAAAAAAAASABAAAAAAAAAAAAATABAAAAAAAAAAAAAAABEAAAAAAAAAAAABABEAAAAAAAAAAAACABEAAAAAAAAAAAADABEAAAAAAAAAAAAEABEAAAAAAAAAAAAFABEAAAAAAAAAAAAGABEAAAAAAAAAAAAHABEAAAAAAAAAAAAIABEAAAAAAAAAAAAJABEAAAAAAAAAAAAKABEAAAAAAAAAAAALABEAAAAAAAAAAAAMABEAAAAAAAAAAAANABEAAAAAAAAAAAAOABEAAAAAAAAAAAAPABEAAAAAAAAAAAAQABEAAAAAAAAAAAARABEAAAAAAAAAAAASABEAAAAAAAAAAAATABEAAAAAAAAAAAAAABIAAAAAAAAAAAABABIAAAAAAAAAAAACABIAAAAAAAAAAAADABIAAAAAAAAAAAAEABIAAAAAAAAAAAAFABIAAAAAAAAAAAAGABIAAAAAAAAAAAAHABIAAAAAAAAAAAAIABIAAAAAAAAAAAAJABIAAAAAAAAAAAAKABIAAAAAAAAAAAALABIAAAAAAAAAAAAMABIAAAAAAAAAAAANABIAAAAAAAAAAAAOABIAAAAAAAAAAAAPABIAAAAAAAAAAAAQABIAAAAAAAAAAAARABIAAAAAAAAAAAASABIAAAAAAAAAAAATABIAAAAAAAAAAAAAABMAAAAAAAAAAAABABMAAAAAAAAAAAACABMAAAAAAAAAAAADABMAAAAAAAAAAAAEABMAAAAAAAAAAAAFABMAAAAAAAAAAAAGABMAAAAAAAAAAAAHABMAAAAAAAAAAAAIABMAAAAAAAAAAAAJABMAAAAAAAAAAAAKABMAAAAAAAAAAAALABMAAAAAAAAAAAAMABMAAAAAAAAAAAANABMAAAAAAAAAAAAOABMAAAAAAAAAAAAPABMAAAAAAAAAAAAQABMAAAAAAAAAAAARABMAAAAAAAAAAAASABMAAAAAAAAAAAATABMAAAAAAAAAAAAAABQAAAAAAAAAAAABABQAAAAAAAAAAAACABQAAAAAAAAAAAADABQAAAAAAAAAAAAEABQAAAAAAAAAAAAFABQAAAAAAAAAAAAGABQAAAAAAAAAAAAHABQAAAAAAAAAAAAIABQAAAAAAAAAAAAJABQAAAAAAAAAAAAKABQAAAAAAAAAAAALABQAAAAAAAAAAAAMABQAAAAAAAAAAAANABQAAAAAAAAAAAAOABQAAAAAAAAAAAAPABQAAAAAAAAAAAAQABQAAAAAAAAAAAARABQAAAAAAAAAAAASABQAAAAAAAAAAAATABQAAAAAAAAAAAAAABUAAAAAAAAAAAABABUAAAAAAAAAAAACABUAAAAAAAAAAAADABUAAAAAAAAAAAAEABUAAAAAAAAAAAAFABUAAAAAAAAAAAAGABUAAAAAAAAAAAAHABUAAAAAAAAAAAAIABUAAAAAAAAAAAAJABUAAAAAAAAAAAAKABUAAAAAAAAAAAALABUAAAAAAAAAAAAMABUAAAAAAAAAAAANABUAAAAAAAAAAAAOABUAAAAAAAAAAAAPABUAAAAAAAAAAAAQABUAAAAAAAAAAAARABUAAAAAAAAAAAASABUAAAAAAAAAAAATABUAAAAAAAAAAAAAABYAAAAAAAAAAAABABYAAAAAAAAAAAACABYAAAAAAAAAAAADABYAAAAAAAAAAAAEABYAAAAAAAAAAAAFABYAAAAAAAAAAAAGABYAAAAAAAAAAAAHABYAAAAAAAAAAAAIABYAAAAAAAAAAAAJABYAAAAAAAAAAAAKABYAAAAAAAAAAAALABYAAAAAAAAAAAAMABYAAAAAAAAAAAANABYAAAAAAAAAAAAOABYAAAAAAAAAAAAPABYAAAAAAAAAAAAQABYAAAAAAAAAAAARABYAAAAAAAAAAAASABYAAAAAAAAAAAATABYAAAAAAAAAAAAJAP7/AAAEAAMAAAANAP7/AAAEAAMAAAAHAP7/AAAIAAMAAAAGAP7/AAAIAAMAAAAFAP7/AAAIAAMAAAAEAP7/AAAIAAMAAAAEAP//AAAIAAMAAAADAP//AAAIAAMAAAACAP//AAAIAAMAAAABAP//AAAIAAMAAAAAAP//AAAIAAMAAAAAAP7/AAAIAAMAAAABAP7/AAAIAAMAAAACAP7/AAAIAAMAAAADAP7/AAAIAAMAAAAPAP7/AAAIAAMAAAAQAP7/AAAIAAMAAAARAP7/AAAIAAMAAAASAP7/AAAIAAMAAAATAP7/AAAIAAMAAAA=")
 
 [node name="Header" parent="Environment/BaggageLayout" index="1" unique_id=1742509882]
-offset_left = 632.0
-offset_top = -264.0
-offset_right = 1272.0
-offset_bottom = -229.0
+visible = false
 
 [node name="Carousel1" parent="Environment/BaggageLayout" index="2" unique_id=1423634305]
 offset_top = 162.0
 offset_bottom = 246.0
 
-[node name="BeltSign1" type="Node2D" parent="Environment/BaggageLayout/Carousel1" index="0" unique_id=1099828985]
-position = Vector2(98, -16)
-
-[node name="Background" type="ColorRect" parent="Environment/BaggageLayout/Carousel1/BeltSign1" unique_id=1357111886]
-offset_right = 53.0
-offset_bottom = 19.0
-mouse_filter = 2
-color = Color(0.094118, 0.141176, 0.239216, 1)
-
-[node name="Highlight" type="ColorRect" parent="Environment/BaggageLayout/Carousel1/BeltSign1" unique_id=1449061944]
-offset_right = 53.0
-offset_bottom = 1.0
-mouse_filter = 2
-color = Color(0.454902, 0.521569, 0.607843, 1)
-
-[node name="Text" type="Label" parent="Environment/BaggageLayout/Carousel1/BeltSign1" unique_id=357439239]
-offset_left = 9.0
-offset_top = 1.0
-theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
-theme_override_fonts/font = ExtResource("R1")
-theme_override_font_sizes/font_size = 10
-text = "BELT 1"
+[node name="BeltSign1" parent="Environment/BaggageLayout/Carousel1" index="0" unique_id=1099828985 instance=ExtResource("BeltSign")]
+text = "转盘  BELT 1"
 
 [node name="Carousel2" parent="Environment/BaggageLayout" index="3" unique_id=1992974984]
 offset_top = 162.0
 offset_bottom = 246.0
 
-[node name="BeltSign2" type="Node2D" parent="Environment/BaggageLayout/Carousel2" index="0" unique_id=225410690]
-position = Vector2(98, -16)
-
-[node name="Background" type="ColorRect" parent="Environment/BaggageLayout/Carousel2/BeltSign2" unique_id=1079418981]
-offset_right = 53.0
-offset_bottom = 19.0
-mouse_filter = 2
-color = Color(0.094118, 0.141176, 0.239216, 1)
-
-[node name="Highlight" type="ColorRect" parent="Environment/BaggageLayout/Carousel2/BeltSign2" unique_id=719809062]
-offset_right = 53.0
-offset_bottom = 1.0
-mouse_filter = 2
-color = Color(0.454902, 0.521569, 0.607843, 1)
-
-[node name="Text" type="Label" parent="Environment/BaggageLayout/Carousel2/BeltSign2" unique_id=1731348248]
-offset_left = 9.0
-offset_top = 1.0
-theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
-theme_override_fonts/font = ExtResource("R1")
-theme_override_font_sizes/font_size = 10
-text = "BELT 2"
+[node name="BeltSign2" parent="Environment/BaggageLayout/Carousel2" index="0" unique_id=225410690 instance=ExtResource("BeltSign")]
+text = "转盘  BELT 2"
 
 [node name="Carousel3" parent="Environment/BaggageLayout" index="4" unique_id=1805074009]
 offset_top = 342.0
 offset_bottom = 426.0
 
-[node name="BeltSign3" type="Node2D" parent="Environment/BaggageLayout/Carousel3" index="0" unique_id=373891970]
-position = Vector2(98, -16)
-
-[node name="Background" type="ColorRect" parent="Environment/BaggageLayout/Carousel3/BeltSign3" unique_id=58096258]
-offset_right = 53.0
-offset_bottom = 19.0
-mouse_filter = 2
-color = Color(0.094118, 0.141176, 0.239216, 1)
-
-[node name="Highlight" type="ColorRect" parent="Environment/BaggageLayout/Carousel3/BeltSign3" unique_id=625229821]
-offset_right = 53.0
-offset_bottom = 1.0
-mouse_filter = 2
-color = Color(0.454902, 0.521569, 0.607843, 1)
-
-[node name="Text" type="Label" parent="Environment/BaggageLayout/Carousel3/BeltSign3" unique_id=2113519101]
-offset_left = 9.0
-offset_top = 1.0
-theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
-theme_override_fonts/font = ExtResource("R1")
-theme_override_font_sizes/font_size = 10
-text = "BELT 3"
+[node name="BeltSign3" parent="Environment/BaggageLayout/Carousel3" index="0" unique_id=373891970 instance=ExtResource("BeltSign")]
+text = "转盘  BELT 3"
 
 [node name="Carousel4" parent="Environment/BaggageLayout" index="5" unique_id=1808626542]
 offset_top = 342.0
 offset_bottom = 426.0
 
-[node name="BeltSign4" type="Node2D" parent="Environment/BaggageLayout/Carousel4" index="0" unique_id=1813639967]
-position = Vector2(98, -16)
-
-[node name="Background" type="ColorRect" parent="Environment/BaggageLayout/Carousel4/BeltSign4" unique_id=1098621193]
-offset_right = 53.0
-offset_bottom = 19.0
-mouse_filter = 2
-color = Color(0.094118, 0.141176, 0.239216, 1)
-
-[node name="Highlight" type="ColorRect" parent="Environment/BaggageLayout/Carousel4/BeltSign4" unique_id=562327708]
-offset_right = 53.0
-offset_bottom = 1.0
-mouse_filter = 2
-color = Color(0.454902, 0.521569, 0.607843, 1)
-
-[node name="Text" type="Label" parent="Environment/BaggageLayout/Carousel4/BeltSign4" unique_id=843826887]
-offset_left = 9.0
-offset_top = 1.0
-theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
-theme_override_fonts/font = ExtResource("R1")
-theme_override_font_sizes/font_size = 10
-text = "BELT 4"
+[node name="BeltSign4" parent="Environment/BaggageLayout/Carousel4" index="0" unique_id=1813639967 instance=ExtResource("BeltSign")]
+text = "转盘  BELT 4"
 
 [node name="Carousel5" parent="Environment/BaggageLayout" index="6" unique_id=224224842]
 offset_top = 522.0
 offset_bottom = 606.0
 
-[node name="BeltSign5" type="Node2D" parent="Environment/BaggageLayout/Carousel5" index="0" unique_id=1245467379]
-position = Vector2(98, -23)
-
-[node name="Background" type="ColorRect" parent="Environment/BaggageLayout/Carousel5/BeltSign5" unique_id=1596206205]
-offset_left = -4.0
-offset_top = 8.0
-offset_right = 52.0
-offset_bottom = 27.0
-mouse_filter = 2
-color = Color(0.094118, 0.141176, 0.239216, 1)
-
-[node name="Highlight" type="ColorRect" parent="Environment/BaggageLayout/Carousel5/BeltSign5" unique_id=1509880462]
-offset_right = 53.0
-offset_bottom = 1.0
-mouse_filter = 2
-color = Color(0.454902, 0.521569, 0.607843, 1)
-
-[node name="Text" type="Label" parent="Environment/BaggageLayout/Carousel5/BeltSign5" unique_id=1412906854]
-offset_left = 8.0
-offset_top = 10.0
-offset_right = 48.0
-offset_bottom = 25.0
-theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
-theme_override_fonts/font = ExtResource("R1")
-theme_override_font_sizes/font_size = 10
-text = "BELT 5"
+[node name="BeltSign5" parent="Environment/BaggageLayout/Carousel5" index="0" unique_id=1245467379 instance=ExtResource("BeltSign")]
+text = "转盘  BELT 5"
 
 [node name="Carousel6" parent="Environment/BaggageLayout" index="7" unique_id=667848943]
 offset_top = 522.0
 offset_bottom = 606.0
 
-[node name="BeltSign6" type="Node2D" parent="Environment/BaggageLayout/Carousel6" index="0" unique_id=1131449001]
-position = Vector2(98, -15)
+[node name="BeltSign6" parent="Environment/BaggageLayout/Carousel6" index="0" unique_id=1131449001 instance=ExtResource("BeltSign")]
+text = "转盘  BELT 6"
 
-[node name="Background" type="ColorRect" parent="Environment/BaggageLayout/Carousel6/BeltSign6" unique_id=939890570]
-offset_right = 53.0
-offset_bottom = 19.0
+[node name="TransferInlay" type="TileMapLayer" parent="Environment"]
+position = Vector2(16, 0)
+texture_filter = 1
+tile_map_data = PackedByteArray("AAAJAAIAAAAVAAAAAAAJAAMAAAAVAAAAAAAJAAQAAAAQAAAAAAAJAAUAAAAVAAAAAAAJAAYAAAAVAAAAAAAJAAcAAAAVAAAAAAAJAAgAAAAVAAAAAAAJAAkAAAAQAAAAAAAJAAoAAAAVAAAAAAAJAAsAAAAVAAAAAAAJAAwAAAAVAAAAAAAJAA0AAAAVAAAAAAAJAA4AAAAVAAAAAAAJAA8AAAAQAAAAAAAJABAAAAAVAAAAAAAJABEAAAAVAAAAAAAJABIAAAAVAAAAAAAJABMAAAAVAAAAAAAJABQAAAAQAAAAAAAJABUAAAAVAAAAAAA=")
+tile_set = ExtResource("T2")
+collision_enabled = false
+
+[node name="CustomsWall" type="TileMapLayer" parent="Environment"]
+position = Vector2(0, -16)
+texture_filter = 1
+tile_map_data = PackedByteArray("AAAAAAAAAAAHAAQAAAABAAAAAAAAAAQAAAACAAAAAAABAAQAAAADAAAAAAACAAQAAAAEAAAAAAAGAAQAAAAFAAAAAAADAAQAAAAGAAAAAAADAAQAAAAHAAAAAAAHAAQAAAAIAAAAAAADAAQAAAAJAAAAAAADAAQAAAAKAAAAAAADAAQAAAALAAAAAAADAAQAAAAMAAAAAAAHAAQAAAANAAAAAAADAAQAAAAOAAAAAAADAAQAAAAPAAAAAAAGAAQAAAAQAAAAAAAAAAQAAAARAAAAAAABAAQAAAASAAAAAAACAAQAAAATAAAAAAAHAAQAAAA=")
+tile_set = ExtResource("T2")
+collision_enabled = false
+
+[node name="CustomsGate" type="TileMapLayer" parent="Environment"]
+position = Vector2(16, -16)
+texture_filter = 1
+tile_map_data = PackedByteArray("AAAJAAAAAAAPAAkAAAA=")
+tile_set = ExtResource("T2")
+collision_enabled = false
+
+[node name="ThresholdFixtures" type="TileMapLayer" parent="Environment"]
+position = Vector2(16, -16)
+texture_filter = 1
+tile_map_data = PackedByteArray("AAABAAEAAAAdAAkAAAARAAEAAAAdAAkAAAAGAAEAAAAVAAwAAAAMAAEAAAAbAAwAAAA=")
+tile_set = ExtResource("T2")
+collision_enabled = false
+
+[node name="Customs" type="Label" parent="Environment" unique_id=349685561]
+offset_left = 256.0
+offset_right = 384.0
+offset_bottom = 21.0
 mouse_filter = 2
-color = Color(0.094118, 0.141176, 0.239216, 1)
-
-[node name="Highlight" type="ColorRect" parent="Environment/BaggageLayout/Carousel6/BeltSign6" unique_id=1890318112]
-offset_right = 53.0
-offset_bottom = 1.0
-mouse_filter = 2
-color = Color(0.454902, 0.521569, 0.607843, 1)
-
-[node name="Text" type="Label" parent="Environment/BaggageLayout/Carousel6/BeltSign6" unique_id=2081557721]
-offset_left = 9.0
-offset_top = 1.0
-theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
+theme_override_colors/font_color = Color(0.635, 0.95, 0.88, 1)
 theme_override_fonts/font = ExtResource("R1")
-theme_override_font_sizes/font_size = 10
-text = "BELT 6"
-
-[node name="BaggageSign" type="Node2D" parent="Environment" unique_id=26550212]
-position = Vector2(18, 8)
-
-[node name="Highlight" type="ColorRect" parent="Environment/BaggageSign" unique_id=1549697840]
-offset_right = 161.0
-offset_bottom = 1.0
-mouse_filter = 2
-color = Color(0.454902, 0.521569, 0.607843, 1)
-
-[node name="FlightSign" type="Node2D" parent="Environment" unique_id=666654108]
-position = Vector2(400, 8)
-
-[node name="Highlight" type="ColorRect" parent="Environment/FlightSign" unique_id=1152980610]
-offset_right = 178.0
-offset_bottom = 1.0
-mouse_filter = 2
-color = Color(0.454902, 0.521569, 0.607843, 1)
-
-[node name="Information" type="Node2D" parent="Environment" unique_id=571043440]
-position = Vector2(25, 603)
-
-[node name="Highlight" type="ColorRect" parent="Environment/Information" unique_id=186535490]
-offset_right = 150.0
-offset_bottom = 1.0
-mouse_filter = 2
-color = Color(0.454902, 0.521569, 0.607843, 1)
-
-[node name="Customs" type="Node2D" parent="Environment" unique_id=405568388]
-position = Vector2(369, 5)
-
-[node name="Background" type="ColorRect" parent="Environment/Customs" unique_id=563494289]
-offset_left = -76.0
-offset_top = -116.0
-offset_right = 41.0
-offset_bottom = -97.0
-mouse_filter = 2
-color = Color(0.094118, 0.141176, 0.239216, 1)
-
-[node name="Highlight" type="ColorRect" parent="Environment/Customs" unique_id=1377856048]
-offset_right = 117.0
-offset_bottom = 1.0
-mouse_filter = 2
-color = Color(0.454902, 0.521569, 0.607843, 1)
-
-[node name="Text" type="Label" parent="Environment/Customs" unique_id=349685561]
-offset_left = -57.0
-offset_top = -115.0
-offset_right = 33.0
-offset_bottom = -100.0
-theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
-theme_override_fonts/font = ExtResource("R1")
-theme_override_font_sizes/font_size = 10
-text = "海关 / CUSTOMS"
-
-[node name="NewYork" type="Node2D" parent="Environment" unique_id=1852163430]
-position = Vector2(224, 655)
-
-[node name="Highlight" type="ColorRect" parent="Environment/NewYork" unique_id=1903522992]
-offset_right = 143.0
-offset_bottom = 1.0
-mouse_filter = 2
-color = Color(0.454902, 0.521569, 0.607843, 1)
+theme_override_font_sizes/font_size = 11
+text = "海关   CUSTOMS"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="NPCs" type="Node2D" parent="." unique_id=1995980200]
 
 [node name="CountingTraveller" type="Node2D" parent="NPCs" unique_id=189020892]
-position = Vector2(413, 335)
+position = Vector2(413, 319)
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/CountingTraveller" unique_id=981780914]
 texture_filter = 1
@@ -268,29 +121,65 @@ region_enabled = true
 region_rect = Rect2(0, 1920, 64, 96)
 
 [node name="StoryBubble" parent="NPCs/CountingTraveller" unique_id=1255248394 instance=ExtResource("InteractionBubble")]
-position = Vector2(13, -52)
+position = Vector2(0, -57)
 kind = "orange"
 story_room = "S05"
-interaction_offset = Vector2(0, 58)
+interaction_offset = Vector2(36, 76)
 room_keys = PackedStringArray()
 
 [node name="Actor_arrival_encounter_15" type="Node2D" parent="NPCs" unique_id=1168799083]
-position = Vector2(272, 196)
+position = Vector2(155, 112)
 metadata/dialogue_id = "arrival.encounter.15"
 metadata/native_dialogue_sprite = true
-metadata/skin_index = -1
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_arrival_encounter_15"]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2784, 64, 96)
+
+[node name="InteractionBubble" parent="NPCs/Actor_arrival_encounter_15" unique_id=1966996055 instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -58)
+kind = "white"
+dialogue_id = "arrival.encounter.15"
 
 [node name="Actor_arrival_encounter_16" type="Node2D" parent="NPCs" unique_id=422445642]
-position = Vector2(320, 395)
+position = Vector2(88, 315)
 metadata/dialogue_id = "arrival.encounter.16"
 metadata/native_dialogue_sprite = true
-metadata/skin_index = -1
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_arrival_encounter_16"]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2976, 64, 96)
+
+[node name="InteractionBubble" parent="NPCs/Actor_arrival_encounter_16" unique_id=252673204 instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -58)
+kind = "white"
+dialogue_id = "arrival.encounter.16"
 
 [node name="Actor_arrival_encounter_17" type="Node2D" parent="NPCs" unique_id=1912219978]
-position = Vector2(320, 575)
+position = Vector2(418, 661)
 metadata/dialogue_id = "arrival.encounter.17"
 metadata/native_dialogue_sprite = true
-metadata/skin_index = -1
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Actor_arrival_encounter_17"]
+texture_filter = 1
+position = Vector2(0, -27)
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2112, 64, 96)
+
+[node name="InteractionBubble" parent="NPCs/Actor_arrival_encounter_17" unique_id=1999595731 instance=ExtResource("InteractionBubble")]
+position = Vector2(0, -58)
+kind = "white"
+dialogue_id = "arrival.encounter.17"
 
 [node name="Collisions" type="Node2D" parent="." unique_id=701907321]
 
@@ -320,20 +209,5 @@ position = Vector2(160, 465)
 position = Vector2(480, 465)
 
 [node name="Exits" type="Node2D" parent="." unique_id=223995845]
-
-[node name="NPCs_Actor_arrival_encounter_15#InteractionBubble" parent="." unique_id=1966996055 instance=ExtResource("InteractionBubble")]
-position = Vector2(0, -58)
-dialogue_id = "arrival.encounter.15"
-room_keys = PackedStringArray()
-
-[node name="NPCs_Actor_arrival_encounter_16#InteractionBubble" parent="." unique_id=252673204 instance=ExtResource("InteractionBubble")]
-position = Vector2(0, -58)
-dialogue_id = "arrival.encounter.16"
-room_keys = PackedStringArray()
-
-[node name="NPCs_Actor_arrival_encounter_17#InteractionBubble" parent="." unique_id=1999595731 instance=ExtResource("InteractionBubble")]
-position = Vector2(0, -58)
-dialogue_id = "arrival.encounter.17"
-room_keys = PackedStringArray()
 
 [editable path="Environment/BaggageLayout"]

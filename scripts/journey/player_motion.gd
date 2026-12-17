@@ -7,6 +7,7 @@ const Art := preload("res://scripts/journey/world_renderer.gd")
 const Footing := preload("res://scripts/characters/pedestrian_footing.gd")
 var corridor_detour := PackedVector2Array()
 var footing_retry := 0.0
+const CLAIM_BOUNDS := Rect2(2582,84,596,606)
 const MaglevPhase = preload("res://scripts/chapter_01_arrival/transit_journey.gd").MaglevPhase
 
 func _init(host) -> void:
@@ -139,11 +140,11 @@ func tick(delta: float) -> void:
 		if next.distance_to(game.art.feet)<0.01 and game.destination != Vector2.ZERO and not (game.chapter.active and game.chapter.stage=="bed"):
 			game.destination = Vector2.ZERO
 	if game.art.airport():
+		# The lesson changes to S02-water before the player leaves the jet bridge.
+		var aisle := _bridge_aisle()
+		if aisle.has_area():
+			next = next.clamp(aisle.position,aisle.end)
 		if game.current.source=="S02":
-			var bridge: Node2D = game.art.locations.current.get_node_or_null("Environment/pudong_gate/Environment/T2")
-			if bridge != null and bridge.has_meta("feet_bounds"):
-				var aisle: Rect2 = bridge.get_meta("feet_bounds")
-				next = next.clamp(aisle.position,aisle.end)
 			if next.x>=game.current.x-34:
 				game.art.feet = Vector2(game.current.x-34,next.y)
 				game._meet_attendant()
@@ -177,7 +178,10 @@ func tick(delta: float) -> void:
 	if game.art.room=="hotel_corridor":
 		next = next.clamp(Vector2(22,213),Vector2(1054,270))
 	if game.art.room=="S05":
-		next = (game.art.feet+velocity*delta).clamp(Vector2(2582,45),Vector2(3178,690))
+		var stride: Vector2 = velocity*delta
+		if not game.art.day.walks.path.is_empty():
+			stride = stride.limit_length(game.art.feet.distance_to(game.destination))
+		next = (game.art.feet+stride).clamp(CLAIM_BOUNDS.position,CLAIM_BOUNDS.end)
 		for i in range(6):
 			var center = Vector2(2720+320*(i%2),105+180*int(i/2))
 			var obstacle = Rect2(center-Vector2(126,42),Vector2(252,84))
@@ -298,9 +302,16 @@ func handle_input(event: InputEvent) -> void:
 	elif event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_V:
 		game._book()
 	elif (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT) or (
-			event is InputEventScreenTouch and event.pressed and game.art.room in ["S02-water","day_welcome","day_documents","day_claim","S03","S04","S05","S07","day_lujiazui","day_pearl_forecourt","day_pearl_lobby","day_suzhou_garden","day_suzhou_pond"]):
+			event is InputEventScreenTouch and event.pressed and game.art.room in ["S02","S02-water","day_welcome","day_documents","day_claim","S03","S04","S05","S07","day_lujiazui","day_pearl_forecourt","day_pearl_lobby","day_suzhou_garden","day_suzhou_pond"]):
 		corridor_detour.clear()
 		var point: Vector2 = game.get_global_transform_with_canvas().affine_inverse()*event.position + Vector2(game.art.scroll(),game.art.vertical_scroll())
+		var aisle := _bridge_aisle()
+		if aisle.has_area():
+			# A tap on the sign, a passenger or the wall should lead onto the
+			# clear strip in front of the standing travellers, never behind them.
+			game.destination = point.clamp(aisle.position,aisle.end)
+			game.destination.y = maxf(game.destination.y,aisle.get_center().y)
+			return
 		if game.art.room=="S02-water" and absf(point.x-game.current.x)<45 and point.y<=game.current.y+20.0:
 			game.destination = Vector2(game.current.x,game.current.y)
 			return
@@ -351,7 +362,8 @@ func handle_input(event: InputEvent) -> void:
 			game.destination = point.clamp(Vector2(22,213),Vector2(game.art.limit(),313))
 			return
 		if game.art.room=="S05":
-			game.destination = point.clamp(Vector2(2582,45),Vector2(3178,690))
+			game.art.day.walks.path = _claim_path(point)
+			game.destination = game.art.day.walks.waypoint(game.art.feet)
 			return
 		if game.art.room=="S03":
 			if game.art.cleared:
@@ -368,6 +380,42 @@ func handle_input(event: InputEvent) -> void:
 			game.destination = Vector2(game.current.x,(194 if game.in_lobby else 196) if game.current.source=="S09-hotel" else (270 if game.current.source=="S03" else 234))
 		else:
 			game.destination = point.clamp(Vector2(22,(186 if game.in_lobby else 185) if game.current.source=="S09-hotel" else 213),Vector2(game.art.limit(),313))
+
+func _claim_path(point: Vector2) -> PackedVector2Array:
+	var host = game.art.locations
+	var origin := Vector2(game.art.scroll(),0)
+	var bounds := Rect2(CLAIM_BOUNDS.position-origin,CLAIM_BOUNDS.size)
+	var target := point-origin
+	var obstacles: Array[Rect2] = []
+	for i in 6:
+		obstacles.append(host.baggage_rect(i))
+	# Tapping a case, the counting traveller or a door targets its walkable
+	# approach. A straight line cuts through two rows of moving belts.
+	if game.current.source=="S05" and obstacles[2].grow_side(SIDE_TOP,40).has_point(target):
+		target = Vector2(game.current.x,game.current.y)-origin
+	elif game.current.source=="S06":
+		var bubble = host.story_bubble("S05")
+		if bubble and point.distance_to(host.dialogue_position(bubble)+Vector2(0,28))<42:
+			target = Vector2(game.current.x,game.current.y)-origin
+	elif game.current.source=="S06-exit" and absf(point.x-game.current.x)<64 and point.y<105:
+		target = Vector2(game.current.x,game.current.y)-origin
+	for item in game.art.encounters:
+		if Rect2(item.x-18,item.y-68,36,73).has_point(point-origin):
+			target = Vector2(item.x+(34 if item.x<bounds.get_center().x else -34),item.y)
+			break
+	var people := standing_footing()
+	for i in people.size():
+		people[i].position -= origin
+	var path: PackedVector2Array = host.walk_grid_path(game.art.feet-origin,target,bounds,obstacles,people,bounds.end)
+	for i in path.size():
+		path[i] += origin
+	return path
+
+func _bridge_aisle() -> Rect2:
+	if game.art.room not in ["S02","S02-water"] or game.art.feet.x>=640:
+		return Rect2()
+	var bridge = game.art.locations.current.get_node_or_null("Environment/pudong_gate/Environment/T2")
+	return bridge.get_meta("feet_bounds",Rect2()) if bridge != null else Rect2()
 
 func standing_footing() -> Array[Rect2]:
 	var art = game.art
