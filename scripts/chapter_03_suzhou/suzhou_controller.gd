@@ -78,7 +78,7 @@ func _moat_landing() -> void:
 			view = null
 		game.art.show()
 		game.ui.z_index = 0
-		game.chapter.enter(WUMEN)
+		game.chapter.enter("panmen_quay")
 	,.38)
 
 func at_wumen_crest() -> void:

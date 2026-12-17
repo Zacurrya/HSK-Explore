@@ -34,36 +34,71 @@ func _run() -> void:
 	# The boat callback is also used when the player closes between trips.
 	suzhou.land()
 	await create_timer(1.0).timeout
-	assert(chapter.stage=="wumen_bridge" and game.walking and game.art.visible)
-	assert(game.book.file.get_value("book","jiangnan")=="wumen_bridge")
+	assert(chapter.stage=="panmen_quay" and game.walking and game.art.visible)
+	assert(game.book.file.get_value("book","jiangnan")=="panmen_quay")
 	assert(suzhou.visited("boat") and not suzhou.visited("complete"))
 	assert(not game._near())
 	host = game.art.locations
-	var room := host.current as Node2D
-	var authored_spawn: Vector2 = room.get_node("SpawnPoints/wumen_bridge").position
-	assert(game.art.feet==authored_spawn)
-	var model := room.get_node("Environment/BridgeView/Render/World/WumenGraniteStairs")
-	assert(model is Node3D and model.find_children("*","MeshInstance3D",true,false).size()==6)
-	assert(room.get_node("Environment/GroundAndMoat").get_used_cells().size()==39*19)
-	assert(room.get_node("NPCs/LinTao/StoryPrompt").kind=="orange")
+	var landing := host.current as Node2D
+	var disembark: Vector2 = landing.get_node("SpawnPoints/panmen_quay").position
+	var passage: Vector2 = landing.get_node("Objectives/panmen_quay").position
+	assert(game.art.feet==disembark and landing.get_node("Environment/QuayAndWater").get_used_cells().size()==34*14)
 	if touch:
 		stick = preload("res://scenes/ui/touch_joystick.tscn").instantiate()
 		stick.z_index = 20
 		game.add_child(stick)
 		game.player_motion.touch_stick = stick
 		await process_frame
-	await _capture("mooring")
-	# A real old save with the original interrupted boat flag must open the
-	# newer walk instead of reheating the lesson or jumping to the cutscene.
+	await _capture("landing")
+	# Existing saves with the boat flag, plus a save on the new quay itself.
 	chapter.enter("together",true)
 	suzhou.begin()
 	await create_timer(1.0).timeout
-	assert(game.art.feet==authored_spawn, str([chapter.stage,game.art.feet]))
+	assert(chapter.stage=="panmen_quay" and game.art.feet==disembark)
+	chapter.start(game)
+	assert(chapter.stage=="panmen_quay" and game.art.feet==disembark and game.walking)
+	var route: PackedVector2Array = host.authored_walk_path(disembark,passage)
+	assert(not route.is_empty() and Array(route).any(func(at): return at.y<275 and at.x<440))
+	if not touch:
+		# Each command is in the visible camera, not an off-screen teleport.
+		_click_to(Vector2(485,235))
+		_click_to(Vector2(751,359))
+		_click_to(passage)
+		assert(game._near())
+		chapter.start(game)
+		assert(game.art.feet==disembark)
+	await _walk(Vector2(370,301))
+	await _capture("quay_steps")
+	await _walk(Vector2(633,239))
+	await _capture("towpath")
+	await _walk(Vector2(758,363))
+	assert(not game._near())
+	await _capture("lookout")
+	await _walk(passage)
+	assert(game._near())
+	await _capture("passage")
+	_interact()
+	await create_timer(.9).timeout
+	assert(chapter.stage=="wumen_bridge" and game.walking and game.art.visible)
+	assert(game.book.file.get_value("book","jiangnan")=="wumen_bridge")
+	var room := host.current as Node2D
+	var authored_spawn: Vector2 = room.get_node("SpawnPoints/wumen_bridge").position
+	assert(game.art.feet==authored_spawn)
+	var model := room.get_node("Environment/BridgeView/Render/World/WumenGraniteStairs")
+	assert(model is Node3D and model.find_children("*","MeshInstance3D",true,false).size()==6)
+	assert(model.get_parent().get_node("Camera").projection==Camera3D.PROJECTION_ORTHOGONAL)
+	assert(room.get_node("Environment/GroundAndMoat").get_used_cells().size()==39*19)
+	assert(room.get_node("NPCs/LinTao/StoryPrompt").kind=="orange")
+	await _capture("mooring")
 	await _walk(Vector2(449,440))
 	await _capture("approach")
+	await _walk(Vector2(578,390))
+	await _capture("west_stairs")
 	await _walk(Vector2(705,350))
 	assert(game._near() and game.art.feet.y<395)
 	await _capture("crest")
+	await _walk(Vector2(856,390))
+	await _capture("east_stairs")
 	await _walk(Vector2(1064,420))
 	assert(not game._near() and game.art.feet.x>1000)
 	await _capture("panmen")
@@ -76,7 +111,12 @@ func _run() -> void:
 	# Leave in the lesson. Restore the saved stage normally, not at Tao's feet.
 	chapter.start(game)
 	assert(chapter.stage=="wumen_bridge" and game.art.feet==authored_spawn and game.walking)
-	await _walk(Vector2(705,350))
+	if touch:
+		await _walk(Vector2(705,350))
+	else:
+		_click_to(Vector2(449,440))
+		_click_to(Vector2(705,350))
+	assert(game._near())
 	_interact()
 	var rounds := 0
 	var seen_rotor := false
@@ -92,6 +132,7 @@ func _run() -> void:
 		if is_instance_valid(suzhou.view):
 			var view = suzhou.view
 			if view.shot==4 and not saw_portrait:
+				assert(view.portrait.framing.scale.x>0 and view.portrait.calm.visible)
 				saw_portrait = true
 				await _capture("reveal")
 			if view.rotor.playing:
@@ -111,11 +152,27 @@ func _run() -> void:
 	assert(rounds>=6 and seen_rotor and saw_portrait and saw_flyaway, str([rounds,seen_rotor,saw_portrait,saw_flyaway, game.current, game.ui.find_children("*","Button",true,false).map(func(b): return b.text)]))
 	assert(suzhou.visited("complete") and game.book.file.get_value("book","jiangnan")=="together")
 	assert(game.book.avatar==2 and game.art.day.departed and game.art.visible)
-	print("Wumen: actual boat handoff, both banks, ",rounds," typed recall rounds, rotor, painted flyaway, old-save restore and campaign return. Touch: ",touch)
+	print("Wumen: actual boat handoff, dusk landing, both stair flights, passage, both sunset banks, ",rounds," typed recall rounds, rotor, painted flyaway, old-save restore and campaign return. Touch: ",touch)
+	game._clear()
 	game.queue_free()
 	Engine.time_scale = 1.0
-	await create_timer(.65).timeout
+	await create_timer(1.5).timeout
 	quit()
+
+func _click_to(goal: Vector2) -> void:
+	host.sync_camera(game.art)
+	var screen: Vector2 = goal - Vector2(game.art.scroll(), game.art.vertical_scroll())
+	assert(Rect2(0,0,640,360).has_point(screen),str([goal,screen]))
+	var click := InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.pressed = true
+	click.position = game.get_global_transform_with_canvas()*screen
+	game._unhandled_input(click)
+	for i in 1200:
+		game.player_motion.tick(1./60.)
+		if game.destination==Vector2.ZERO:
+			break
+	assert(game.art.feet.distance_to(goal)<13,str([goal,game.art.feet]))
 
 func _walk(goal: Vector2) -> void:
 	var route: PackedVector2Array = host.authored_walk_path(game.art.feet,goal,game.player_motion.standing_footing())

@@ -137,7 +137,8 @@ func enter(id: String, restoring := false, from_previous := false) -> void:
 	elif restoring and a.reader.state=="open":
 		a.feet = a.reader.target(a)
 	elif a.room in ["day_suzhou_pond","day_suzhou_garden"]:
-		a.day.follow = a.feet + Vector2(-42,3)
+		a.day.follow = a.feet + (Vector2(-30,-29) if a.feet.x < 120 else Vector2(-42,3))
+		a.day.walks.trail.append(a.feet)
 	elif restoring and a.room in a.hongqiao.WIDTH:
 		if spawn.is_empty():
 			a.feet = Vector2(data.target[0]-110,252)
@@ -262,12 +263,8 @@ func tick(delta: float) -> void:
 		if tao_intro_pending():
 			_track_tao()
 	elif a.room in ["day_suzhou_pond","day_suzhou_garden"] and not a.day.departed:
-		var destination: Vector2 = a.feet
-		var before: Vector2 = a.day.follow
-		a.day.follow = before.move_toward(destination,minf(delta*145,maxf(0,before.distance_to(destination)-40)))
-		a.day.walking = before!=a.day.follow
-		if a.day.walking:
-			a.day.direction = 3 if destination.x>before.x else 1
+		# Follow the player's breadcrumbs around the new pond inlets.
+		a.day.walks.follow(a,delta)
 
 
 func west_lake_guide() -> Node2D:

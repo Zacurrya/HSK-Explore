@@ -298,7 +298,7 @@ func handle_input(event: InputEvent) -> void:
 	elif event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_V:
 		game._book()
 	elif (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT) or (
-			event is InputEventScreenTouch and event.pressed and game.art.room in ["S02-water","day_welcome","day_documents","day_claim","S03","S04","S05","S07","day_lujiazui","day_pearl_forecourt","day_pearl_lobby"]):
+			event is InputEventScreenTouch and event.pressed and game.art.room in ["S02-water","day_welcome","day_documents","day_claim","S03","S04","S05","S07","day_lujiazui","day_pearl_forecourt","day_pearl_lobby","day_suzhou_garden","day_suzhou_pond"]):
 		corridor_detour.clear()
 		var point: Vector2 = game.get_global_transform_with_canvas().affine_inverse()*event.position + Vector2(game.art.scroll(),game.art.vertical_scroll())
 		if game.art.room=="S02-water" and absf(point.x-game.current.x)<45 and point.y<=game.current.y+20.0:
@@ -321,7 +321,9 @@ func handle_input(event: InputEvent) -> void:
 			return
 		if is_instance_valid(game.art.locations) and game.art.locations.authored_world_size()!=Vector2.ZERO:
 			game.destination = point.clamp(Vector2(22,game.art.locations.authored_walk_top()),game.art.locations.authored_world_size()-Vector2(22,35))
-			if point.distance_to(Vector2(game.current.x,game.current.y-45))<70:
+			if game.art.room in ["day_suzhou_garden","day_suzhou_pond"]:
+				game.destination = game.art.day.suzhou.walk_target(game.art,point,Vector2(game.current.x,game.current.y),game.destination)
+			elif point.distance_to(Vector2(game.current.x,game.current.y-45))<70:
 				game.destination = Vector2(game.current.x,game.current.y)
 			if game.art.locations.uses_native_click_navigation():
 				game.art.day.walks.path = game.art.locations.authored_walk_path(game.art.feet,game.destination,standing_footing())

@@ -33,7 +33,7 @@ func draw(a) -> void:
 		return
 	var time: float = a.elapsed-started
 	match a.room:
-		"day_dining","day_coffee","day_tea","day_suzhou_noodle_alley","day_suzhou_wumen":
+		"day_dining","day_coffee","day_tea","day_suzhou_noodle_alley","day_suzhou_panmen","day_suzhou_wumen":
 			return
 		"day_street":
 			a.layout_chunk("shanghai_morning_street",street_layout.bind(a))
@@ -55,9 +55,9 @@ func draw(a) -> void:
 			district.paint(a)
 			return
 		"day_suzhou_garden","day_suzhou_pond":
-			suzhou.paint(a)
 			if not departed:
 				tao(a,follow,direction,int(time*10)%4 if walking else 0)
+			return # Native garden geometry; exits use the existing chevrons.
 		"day_cycle":
 			a.layout_chunk("shanghai_cycleway",cycle_layout.bind(a))
 		"day_express":
@@ -288,5 +288,4 @@ func layout_jobs(a) -> Dictionary:
 	for room_id in ["day_garden","day_bund","day_canal","day_dream"]:
 		jobs["riverside_"+room_id] = riverside_layout.bind(a,room_id)
 	jobs.merge(district.layout_jobs(a))
-	jobs.merge(suzhou.layout_jobs(a))
 	return jobs

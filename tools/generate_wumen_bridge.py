@@ -10,196 +10,22 @@ import math
 import random
 import struct
 from pathlib import Path
-from PIL import Image, ImageDraw
+import wumen_art
 
 ROOT = Path(__file__).resolve().parent.parent
-INK, WATER = "#343c44", "#284f57"
-C = 32
 rng = random.Random(103)
 parts = []
-tile_names = [
-    "Silt water", "Wide water", "Wind ripple", "Quay shade",
-    "Light granite", "Warm granite", "Worn granite", "Waterline granite",
-    "Reed grass", "Footworn gravel", "Shade gravel", "Dark reed grass",
-    "Channel foam W", "Channel foam E", "Quay cap W", "Quay cap E",
-]
+
 
 def atlas():
-    im = Image.new("RGBA", (128, 128))
-    for i in range(16):
-        base = [WATER, "#294f58", WATER, "#284e55", "#968c7a", "#968b78",
-                "#9b917e", "#625d57", "#596956", "#888274", "#77756b", "#475b50",
-                WATER, WATER, "#827a69", "#827a69"][i]
-        ti = Image.new("RGBA", (32, 32), base)
-        d = ImageDraw.Draw(ti)
-        if i < 4 or 12 <= i < 14:
-            for _ in range(14):
-                x,y = rng.randrange(31),rng.randrange(32)
-                l = rng.randrange(2,10)
-                d.line((x,y,min(31,x+l),y),rng.choice(["#375f64", "#2e575e", "#2b5159", "#325960", base]))
-            if i in (12,13):
-                for y in [2,6,11,17,21,29]:
-                    x = rng.randrange(0,6) if i==12 else rng.randrange(26,32)
-                    d.line((x,y,min(31,x+3),y),"#53736e")
-        elif i in (4,5,6,7,14,15):
-            for y in [7,15,23,31]:
-                d.line((0,y,31,y), "#6a645c" if i!=7 else "#494c4e")
-                d.line((0,(y+1)%32,31,(y+1)%32), "#b3a38d" if i!=7 else "#827b70")
-                x = 12 if y%16==7 else 23
-                d.line((x,y-6,x,y-1),"#72695e" if i!=7 else "#4b4a4a")
-            for _ in range(33):
-                x,y = rng.randrange(32),rng.randrange(32)
-                if y%8 not in (0,7):
-                    d.point((x,y),rng.choice(["#81776b","#a29885",base]))
-            if i in (14,15):
-                x = 31 if i==14 else 0
-                d.line((x,0,x,31),"#aaa08b")
-        else:
-            for _ in range(56):
-                x,y = rng.randrange(32), rng.randrange(32)
-                d.line((x,y,min(31,x+rng.randrange(3)),y),rng.choice(
-                    ["#5f6e56","#778061","#46574e","#859169",base] if i in (8,11) else
-                    ["#706d65","#a0937d","#99907f","#7c786c",base]))
-        im.paste(ti, (32*(i%4),32*(i//4)))
-    im.save(ROOT/"assets/art/tilesets/wumen_moat.png")
+    wumen_art.tiles()
     res = ['[gd_resource type="TileSet" format=3]', "",
            '[ext_resource type="Texture2D" path="res://assets/art/tilesets/wumen_moat.png" id="Atlas"]','',
            '[sub_resource type="TileSetAtlasSource" id="Map"]','texture = ExtResource("Atlas")',
            'texture_region_size = Vector2i(32, 32)']
-    res += [f"{i%4}:{i//4}/0 = 0" for i in range(16)]
+    res += [f"{i%4}:{i//4}/0 = 0" for i in range(32)]
     res += ["","[resource]","tile_size = Vector2i(32, 32)","sources/0 = SubResource(\"Map\")",""]
     (ROOT/"assets/tilesets/wumen_moat.tres").write_text("\n".join(res))
-
-def props():
-    # Whole, individually placeable Panmen wall, gatehouse silhouette, willow and sampan.
-    p=Image.new("RGBA",(544,288))
-    d=ImageDraw.Draw(p)
-    # Wall module at (0,0): dressed granite plinth, soft grey brick, crenellation.
-    for x in range(0,128,16):
-        d.rectangle((x,4,x+9,15),fill="#666870")
-        d.line((x,4,x+9,4),fill="#909189")
-    d.rectangle((0,13,127,61),fill="#767777")
-    for row,y in enumerate(range(16,56,5)):
-        for x in range(-10 if row%2 else 0,128,12):
-            d.rectangle((max(0,x),y,min(127,x+10),y+3),fill=rng.choice(
-                ["#7c7f7d","#737675","#686e70","#898785","#797871"]))
-    d.rectangle((0,56,127,61),fill="#535758")
-    d.line((0,55,127,55),fill="#969189")
-    # Gatehouse at (128,0); wall and water-gate theme are historically inspired.
-    ox=128
-    d.polygon([(ox+5,111),(ox+132,111),(ox+154,132),(ox+154,173),(ox,173),(ox,136)],fill="#777677")
-    for y in range(119,172,6):
-        for x in range(0,153,11):
-            d.line((ox+x,y,ox+min(x+8,149),y),fill=rng.choice(["#6b6c6c","#545b61","#868481","#7b7771"]))
-    d.rectangle((ox+35,81,ox+119,131),fill="#73483d")
-    for x in (38,65,89,115):
-        d.rectangle((ox+x,82,ox+x+3,136),fill="#a56549")
-        d.line((ox+x,83,ox+x,135),fill="#c38156")
-    d.rectangle((ox+44,95,ox+113,119),fill="#463d3d")
-    for x in range(48,113,7):
-        d.line((ox+x,95,ox+x,117),fill="#8b5f49")
-    def roof(x0,x1,peak,edge):
-        xmid=(x0+x1)//2
-        verts=[(x0,edge-8),(x0+17,edge-5),(xmid-30,peak+2),(xmid+30,peak+2),
-               (x1-17,edge-5),(x1,edge-8),(x1-1,edge+5),(xmid,edge+12),(x0+1,edge+5)]
-        d.polygon([(ox+x,y) for x,y in verts],fill="#334650",outline="#24363e")
-        d.line((ox+xmid-30,peak+1,ox+xmid+30,peak+1),fill="#61717a",width=2)
-        for x in range(x0+15,x1-9,4):
-            top=int(peak+max(0,abs(x-xmid)-27)*.9+3)
-            if top<edge:
-                d.line((ox+x,top,ox+int(xmid+(x-xmid)*1.13),edge+7),fill=rng.choice(
-                    ["#4d6168","#3c525a","#5c6871","#263a43"]))
-        d.line((ox+x0+2,edge+4,ox+xmid,edge+11,ox+x1-1,edge+4),fill="#6e7b7c",width=2)
-    roof(9,146,57,81)
-    d.rectangle((ox+49,43,ox+109,77),fill="#784e3e")
-    for x in range(53,108,10):
-        d.line((ox+x,47,ox+x,69),fill="#b78b65",width=2)
-    roof(25,130,18,48)
-    for x in (26,118):
-        d.rectangle((ox+x,112,ox+x+7,121),fill="#b76242")
-        d.rectangle((ox+x+2,113,ox+x+5,119),fill="#f0ad64")
-    d.ellipse((ox+58,140,ox+99,179), fill="#474c50",outline="#a39a83",width=3)
-    d.rectangle((ox+60,160,ox+97,173),fill="#474c50")
-    d.rectangle((ox+67,159,ox+90,173),fill="#323b43")
-    # Painted willow, not the old 3D tree. Weighted pendant branches.
-    ox=288
-    d.polygon([(ox+50,124),(ox+56,99),(ox+61,60),(ox+72,42),(ox+66,74),
-               (ox+68,102),(ox+79,127)],fill="#504946")
-    d.line((ox+63,120,ox+62,89,ox+68,54), fill="#716452",width=4)
-    crown=[(16,44,24,18),(33,27,31,22),(56,20,34,15),(77,29,33,21),
-           (98,42,25,14),(55,43,40,24),(75,53,29,15)]
-    for x,y,w,h in crown:
-        d.ellipse((ox+x-w//2,y-h//2,ox+x+w//2,y+h//2), fill="#394f46")
-    for _ in range(675):
-        cy=rng.randrange(len(crown))
-        x,y,w,h=crown[cy]
-        dx=rng.randrange(-w//2,w//2)
-        dy=rng.randrange(-h//2,h//2)
-        if (2*dx/w)**2+(2*dy/h)**2<=1:
-            color=rng.choice(["#43634c","#547354","#678258","#778d63","#334e43"])
-            k=0 if rng.random()<.25 else rng.randrange(2,5)
-            d.line((ox+x+dx,y+dy,ox+x+dx+k,y+dy), fill=color)
-    for i in range(72):
-        x=rng.randrange(12,111)
-        y=37+int(abs(x-56)*.26)+rng.randrange(-8,12)
-        length=rng.randrange(16,59)
-        lean=rng.randrange(-8,9)
-        d.line((ox+x,y,ox+x+lean//2,y+length//2,ox+x+lean,y+length),
-               fill=rng.choice(["#547151","#566c4b","#627a4d","#405c48"]))
-    # Low roofed boat in the moat backdrop, pixel scale reserved for world props.
-    ox=416
-    d.polygon([(ox+5,36),(ox+72,35),(ox+93,31),(ox+80,48),(ox+22,52)],fill="#493e3a",outline="#242e37")
-    d.line((ox+15,38,ox+80,37),fill="#b08b62",width=2)
-    d.polygon([(ox+24,34),(ox+31,19),(ox+37,17),(ox+63,17),(ox+69,22),(ox+72,34)],
-              fill="#71635a",outline="#413f43")
-    for y in range(20,33,3):
-        d.line((ox+29,y,ox+68,y),fill="#9b8268")
-    # Small whitewashed storehouses of the old city, divided from the historic gate.
-    # Hand-placed roof ridges, lattice work, stone footings. Two distinct masses.
-    for x,y,w,h,flip in [(0,194,138,84,False),(160,181,179,101,True)]:
-        e=x+w-1
-        d.polygon([(x+7,y+33),(e-7,y+23),(e-7,y+h-2),(x+7,y+h-2)],
-                  fill="#c4b8a0",outline="#615f58")
-        d.polygon([(e-36,y+32),(e-7,y+23),(e-7,y+h-2),(e-36,y+h-2)],
-                  fill="#a79d8b")
-        d.rectangle((x+8,y+h-14,e-7,y+h-3),fill="#737a74")
-        for rx in range(x+10,e-7,13):
-            d.line((rx,y+h-7,min(e-7,rx+10),y+h-7),fill="#9d9b8c")
-        d.polygon([(x+4,y+35),(x+17,y+22),(x+27,y+9),(e-11,y+6),(e-5,y+20),
-                   (e,y+33),(e-40,y+41),(x+19,y+43)], fill="#36454b",outline="#2b383f")
-        d.line((x+27,y+9,e-11,y+6), fill="#6b7475",width=2)
-        for rx in range(x+27,e-10,4):
-            d.line((rx,y+11,rx-15,y+40),fill=rng.choice(["#4f6063","#5c6e70","#415657"]))
-        d.line((x+3,y+35,x+15,y+40,e-40,y+41,e-2,y+34), fill="#718283")
-        for rx in (x+27,x+86):
-            d.rectangle((rx,y+50,rx+18,y+63),fill="#625446",outline="#544e48")
-            d.rectangle((rx+2,y+53,rx+16,y+61),fill="#b88e61")
-            for b in (4,9,14):
-                d.line((rx+b,y+53,rx+b,y+61),fill="#715c49")
-        dx=x+(w//2 if flip else 54)
-        d.rectangle((dx,y+h-36,dx+22,y+h-7), fill="#514a41")
-        d.rectangle((dx+3,y+h-32,dx+19,y+h-7), fill="#7c6754")
-        for tx in [dx+7,dx+14]:
-            d.line((tx,y+h-31,tx,y+h-8),fill="#50483d")
-        d.line((dx-2,y+h-6,dx+24,y+h-6),fill="#a39685",width=2)
-    # Dark timber landing, rail joints and posts tuned to the player.
-    ox=350
-    d.polygon([(ox,223),(ox+110,223),(ox+110,261),(ox,270)],
-              fill="#746250",outline="#463e3b")
-    for x in range(ox+1,ox+110,6):
-        d.line((x,225,x,268-int((x-ox)*.07)),fill=rng.choice(["#574c41","#a38a68","#71624d"]))
-    d.line((ox,269,ox+109,260),fill="#493e35",width=3)
-    for x in (ox+6,ox+51,ox+104):
-        d.rectangle((x,232,x+4,243),fill="#6d5343",outline="#493d34")
-        d.line((x+1,233,x+3,233),fill="#b58e5d")
-    # Low individual plant clusters.
-    for i,(cx,cy) in enumerate([(492,216),(520,217),(496,245),(519,270)]):
-        for j in range(100):
-            dx=rng.randrange(-14,15); dy=rng.randrange(-12,7)
-            if dx*dx+(dy*1.1)**2<166:
-                d.line((cx+dx,cy+dy,cx+dx+2,cy+dy-1),
-                       fill=rng.choice(["#415346","#526957","#627960","#738963","#839464"]))
-    p.save(ROOT/"assets/art/props/panmen/wumen_moat_props.png")
 
 def add(*lines):
     parts.extend([*lines,""])
@@ -222,7 +48,197 @@ def rect_box(name,x0,y0,x1,y1):
     node("Shape","CollisionShape2D","Collisions/"+name,
          f'scale = Vector2({(x1-x0)/2}, {(y1-y0)/2})','shape = SubResource("Box")')
 
-def scene():
+# Only the live 3D renderer is graded. No baked copy, fake arch or duplicate
+# screen capture: silhouette and shadow boundaries follow the imported mesh.
+STONE_SHADER = """shader_type canvas_item;
+render_mode unshaded;
+void fragment() {
+    vec2 px = TEXTURE_PIXEL_SIZE;
+    vec4 stone = texture(TEXTURE, UV);
+    vec4 left = texture(TEXTURE, UV - vec2(px.x, 0.0));
+    vec4 right = texture(TEXTURE, UV + vec2(px.x, 0.0));
+    vec4 top = texture(TEXTURE, UV - vec2(0.0, px.y));
+    vec4 bottom = texture(TEXTURE, UV + vec2(0.0, px.y));
+    vec3 ink = vec3(0.145, 0.099, 0.192);
+    if (stone.a < 0.5) {
+        float adjacent = max(max(left.a,right.a),max(top.a,bottom.a));
+        COLOR = vec4(ink,step(0.5,adjacent));
+    } else {
+        // The amber tread and the violet spandrel share the atlas palette.
+        float l = dot(stone.rgb, vec3(0.24,0.61,0.15));
+        float ledge = max(left.g, top.g) - stone.g;
+        // One unit of height is 12 * .90 * cos(42 deg) = 8.03 px.
+        // Follow the same five-metre-wide tread as the collision shoulders.
+        float outward = max(0.0, abs(UV.x - 0.5)/px.x - 6.6);
+        float tread = UV.y/px.y - (98.70 + outward*0.338);
+        float exposed = 1.0 - smoothstep(14.0, 22.0, abs(tread));
+        l += 0.055*exposed - 0.090*smoothstep(18.0, 42.0, tread);
+        vec3 c = vec3(0.21,0.16,0.26);
+        if (l > 0.32) c = vec3(0.30,0.20,0.30);
+        if (l > 0.395) c = vec3(0.375,0.25,0.315);
+        if (l > 0.46) c = vec3(0.455,0.295,0.347);
+        if (l > 0.53) c = vec3(0.531,0.337,0.365);
+        if (l > 0.60) c = vec3(0.65,0.40,0.39);
+        if (l > 0.68) c = vec3(0.77,0.48,0.415);
+        if (l > 0.76) c = vec3(0.91,0.59,0.41);
+        if (l > 0.81) c = vec3(1.0,0.75,0.46);
+        if (ledge > 0.095) c = mix(c,ink,0.58);
+        // Edge light catches only the two coping stones, not the arch.
+        if (tread > 15.5 && tread < 24.5) {
+            c *= 0.84;
+            if (tread < 17.0 || tread > 23.0) c = mix(c,ink,0.56);
+            else if (tread < 19.5) c = mix(c,vec3(1.0,0.70,0.39),0.60);
+        }
+        if (tread < -20.0 && tread > -22.0) c = mix(c,ink,0.55);
+        if (top.a < 0.5) c = vec3(1.0,0.79,0.5);
+        if (bottom.a < 0.5) c = mix(c,ink,0.65);
+        COLOR = vec4(c,1.0);
+    }
+}"""
+
+
+# Cropped Sprite2D river glints use one UV-shift material. Only the
+# transparent ripple sprites move; no viewport-wide tint or camera motion.
+RIPPLES = """shader_type canvas_item;
+render_mode unshaded;
+void fragment() {
+    float row = floor(UV.y / TEXTURE_PIXEL_SIZE.y);
+    float beat = floor(TIME * 5.0) * 0.48;
+    float dx = round(sin(beat + row * 0.67) * 2.0);
+    vec4 glint = texture(TEXTURE, UV + vec2(dx * TEXTURE_PIXEL_SIZE.x, 0.0));
+    glint.a *= 0.77 + 0.19 * sin(beat + row * 0.38);
+    COLOR = glint;
+}"""
+
+
+def shimmer_resource():
+    add('[sub_resource type="Shader" id="Ripple"]','code = "'+RIPPLES+'"')
+    add('[sub_resource type="ShaderMaterial" id="Glint"]','shader = SubResource("Ripple")')
+
+
+def placement(regions):
+    def place(name,key,x,y,w=0,h=0,dx=0,dy=0,mirror=False):
+        u,v,width,height=regions[key]
+        rect = (u+dx,v+dy,w or width,h or height)
+        assert dx+rect[2]<=width and dy+rect[3]<=height
+        prop(name,x,y,rect)
+        if mirror:
+            parts.insert(-1,'flip_h = true')
+        if key in ('reflection0','reflection1','lamp_trail'):
+            parts.insert(-1,'material = SubResource("Glint")')
+    return place
+
+
+def landing(regions):
+    """Lower boat quay, staircase, upper towpath and optional water lookout."""
+    parts.clear()
+    add('[gd_scene format=3]',
+        '[ext_resource type="TileSet" path="res://assets/tilesets/wumen_moat.tres" id="Tiles"]',
+        '[ext_resource type="Texture2D" path="res://assets/art/props/panmen/wumen_moat_props.png" id="Props"]',
+        '[ext_resource type="Script" path="res://scripts/characters/depth_traveller.gd" id="Depth"]')
+    shimmer_resource()
+    add('[sub_resource type="RectangleShape2D" id="Box"]','size = Vector2(2, 2)')
+    add('[node name="PanmenQuay" type="Node2D"]','texture_filter = 1',
+        'metadata/world_width = 1088','metadata/world_height = 448',
+        'metadata/native_click_navigation = true',
+        'metadata/native_chunks = PackedStringArray("panmen_quay", "airport_floor")')
+    node("Environment","Node2D",".","z_index = -4")
+    place=placement(regions)
+    cells=[]
+    for y in range(14):
+        for x in range(34):
+            if x<10 and 10<=y<=11 or 10<=x<14 and 6<=y<=11 or x>=14 and 6<=y<=8:
+                i=rng.choice([4,5,6,9,5,4])
+            elif (x<14 or 21<=x<26) and y==12:
+                i=16+x%2
+            elif x>=14 and y==9 and not 22<=x<25:
+                i=16+x%2
+            elif 21<=x<26 and y in (10,11):
+                i=rng.choice([4,5,6,9])
+            elif y==13 or (x==14 and y in (10,11)):
+                i=rng.choice([28,29,30])
+            else:
+                i=rng.randrange(4)
+            cells.append((x,y,i))
+    tiles("QuayAndWater",cells)
+    place("LowerSky","sky",0,0,1088,152,0,20)
+    # A distant city-wall silhouette, not an entrance into the fort.
+    place("RuiguangPagoda","pagoda",484,25)
+    place("NearRoofs","bank0",-47,82)
+    place("EastRoofs","bank1",209,82,226)
+    place("WaterAndLandGate","south_wall",435,82)
+    place("RampartReturn","bank0",691,82)
+    place("FarRoofs","bank1",947,82)
+    place("GoldOnTheMoat","reflection0",120,178,200,130)
+    place("ShadedBank","reflection1",-132,178,208,117)
+    place("SunlitRunnel","reflection0",399,320,272,128)
+    place("WestBankGlimmer","reflection1",833,320,256,128)
+    # Retaining stones separate the upper walk from the water behind it.
+    tiles("QuayReturn",[(9,y,15) for y in range(6,10)])
+    place("BlueReeds","reeds",42,242)
+    place("LowReeds","reeds",238,255)
+    place("MooredJunk","ferry1",53,185)
+    place("QuayWillow","willow0",-66,148)
+    place("WillowBed","shrub1",-12,275)
+    place("WillowShadow","dapple",0,317)
+    place("TowpathStore","home0",670,14)
+    place("CanopyReturn","home1",1035,10)
+    place("UpperPassage","passage",849,36)
+    place("PassageLight","lit_stone",865,207)
+    place("WestLantern","light",888,92)
+    place("EastLantern","light",985,92)
+    place("DistantWillow","willow1",528,45)
+    place("WillowShoots","shrub2",541,167)
+    place("Loquat","shrub1",646,172)
+    place("Screen","shrub0",820,166)
+    place("RedFlowers","jar",1029,129)
+    place("Waylight","lamp",383,117)
+    place("WaylightNorth","light",363,113)
+    place("WaylightSouth","light",401,113)
+    place("Turn","lamp",237,218)
+    place("TurnLeft","light",217,214)
+    place("TurnRight","light",255,214)
+    place("UpperPlanting","shrub0",302,175)
+    place("UpperPlantingReturn","shrub2",436,167)
+    # Landing below, upper towpath at its return, a stair back down to
+    # the lookout. Each stair can be used with clicks or the virtual stick.
+    rails=[]
+    for a,b,y in [(0,2,11),(7,13,11),(14,21,8),(25,33,8),(21,25,11)]:
+        for x in range(a,b+1):
+            rails.append((x,y,25 if (x-a)%3==0 else 26 if x==b else 24))
+    tiles("QuayRails",rails)
+    place("BoardingDeck","deck",89,368)
+    place("CanalArrival","ferry0",69,377)
+    place("FirstFlight","steps",320,256)
+    place("LookoutSteps","steps",704,256)
+    place("ReedBed","reeds",376,400)
+    place("LookoutReeds","reeds",783,386)
+    place("EasternReeds","reeds",855,289)
+    place("LookoutLamp","lamp",854,110)
+    place("LookoutGlow","light",834,106)
+    place("LookoutReturn","lamp_trail",858,321,48,108)
+    place("FarBankWake","lamp_trail",1052,323,36,118)
+    node("DepthTraveller","Node2D",".","z_index = -1",'script = ExtResource("Depth")')
+    node("Objectives","Node2D")
+    node("panmen_quay","Marker2D","Objectives","position = Vector2(969, 233)")
+    node("SpawnPoints","Node2D")
+    node("panmen_quay","Marker2D","SpawnPoints","position = Vector2(142, 360)")
+    node("Collisions","Node2D")
+    rect_box("Canal",0,0,320,317)
+    rect_box("UpperTerrace",320,0,1088,210)
+    rect_box("LandingRetainingWall",320,265,335,346)
+    rect_box("GraniteReturn",433,265,448,346)
+    rect_box("LandingEdge",0,381,448,448)
+    rect_box("LowerPool",448,285,704,448)
+    rect_box("LookoutWestKnee",704,266,719,346)
+    rect_box("LookoutEastKnee",817,266,832,346)
+    rect_box("LookoutRail",704,381,832,448)
+    rect_box("EasternPool",832,285,1088,448)
+    (ROOT/"scenes/chapter_03_suzhou/day_suzhou_panmen.tscn").write_text("\n".join(parts))
+
+
+
+def scene(regions):
     add('[gd_scene format=3]',
         '[ext_resource type="TileSet" path="res://assets/tilesets/wumen_moat.tres" id="Tiles"]',
         '[ext_resource type="Texture2D" path="res://assets/art/props/panmen/wumen_moat_props.png" id="Props"]',
@@ -230,6 +246,11 @@ def scene():
         '[ext_resource type="Texture2D" path="res://assets/art/characters/story/lin_tao.png" id="Tao"]',
         '[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="Bubble"]',
         '[ext_resource type="Script" path="res://scripts/characters/depth_traveller.gd" id="Depth"]')
+    shimmer_resource()
+    add('[sub_resource type="Shader" id="MoatStone"]',
+        'code = "' + STONE_SHADER + '"')
+    add('[sub_resource type="ShaderMaterial" id="MoatPalette"]',
+        'shader = SubResource("MoatStone")')
     add('[sub_resource type="RectangleShape2D" id="Box"]','size = Vector2(2, 2)')
     add('[sub_resource type="Environment" id="BridgeLighting"]','ambient_light_source = 2',
         'ambient_light_color = Color(0.88, 0.93, 1, 1)','ambient_light_energy = 0.71',
@@ -239,47 +260,104 @@ def scene():
         'metadata/native_click_navigation = true',
         'metadata/native_chunks = PackedStringArray("wumen_moat", "panmen_landing", "airport_floor")')
     node("Environment","Node2D",".","z_index = -4")
+    place=placement(regions)
+
+    # The outer moat is deliberately wider in front of the arch. The side
+    # quays turn at the low tread; water continues out under each abutment.
     cells=[]
     for y in range(19):
-        inset=[0,0,0,0,1,1,1,0,0,0,1,1,0,0,0,0,0,1,1][y]
-        left=20+inset
-        right=25+inset
         for x in range(39):
-            # Shallow inlet turns alongside the mooring, as a side reach of the moat.
-            inlet = 17 if x<6 or x>13 else 16
-            if (x<left and y==inlet) or x in (left,right):
-                i = 7 if x<=left else 15
-            elif (x<left and y>inlet) or (left < x < right):
-                i = rng.choice([0,0,0,1,1,2,3,3])
+            shore = 16 if x<15 else 14 if x<20 or 25<=x<29 else 15
+            if y<12 and x in (18,26):
+                i=(14 if x==18 else 15)+6*(y%3==1)
+            elif (y<12 and 18<x<26) or (y>=12 and 20<=x<=24) or y>shore:
+                i=rng.randrange(4)
+                if y<12 and x in (19,25): i=12 if x==19 else 13
+                if y>=12 and y<=14: i=rng.choice([28,29,30])
+                if y==shore+1 and (x<20 or x>=25): i=rng.choice([28,29])
+            elif y==shore:
+                i=22 if x in (14,19) else 23 if x in (25,29) else 16+rng.randrange(2)
+            elif (x<19 and y>=12) or (x>=26 and y>=11) or (y>=9 and 15<=x<=17):
+                i=rng.choice([4,5,6,9,5,4] if y!=12 else [6,9,10,10])
             else:
-                main = (12<=y<=15 and x<left) or (10<=y<=14 and x>right)
-                upper_trail = (x<left-1 and 5<=x<=18 and y==3+abs(x-14)//4)
-                i = rng.choice([4,4,5,6]) if main else 9 if upper_trail else 8 if x<left else 11
+                i=rng.choice([8,11])
             cells.append((x,y,i))
     tiles("GroundAndMoat",cells)
-    # Contrast between ochre quay wall and the gate's shaded brick. Anchor on the north (screen-right) bank.
+    # Waterway perspective compressed between the two nearer quays. Preserve
+    # a slice of amber sky, the pagoda and the warm ribbon from the landing.
+    place("CanalDusk","sky",548,110,340,172,141,19)
+    place("PagodaBeyond","pagoda",725,118)
+    place("DistantTown","bank0",548,194)
+    place("EasternEaves","bank1",804,194,113)
+    place("SunInWater","reflection0",534,290,288,62)
+    place("ReflectedSky","reflection0",676,366,85,79,105,75)
+    place("LanternsUnderArch","reflection1",561,460,320,148)
+    place("MarketRipples","reflection0",-10,545,320,63)
+    place("EasternEmbers","reflection1",938,510,310,98)
+    # Isolated Sprite2D placements are editable without changing the map.
+    for k,(x,y) in enumerate([(615,308),(678,295),(704,301),(565,536),(811,560),(337,559),(976,546),(1171,585)]):
+        place(f"Ripple{k}","shine",x,y)
+    for k,(x,y) in enumerate([(0,114),(155,130),(322,75),(412,80),(820,69),(955,77),(1112,99),
+                              (821,153),(1052,162),(1150,182)]):
+        place(f"Grove{k}","grove"+str(k%3),x,y)
+    # The southern riverfront: a woven screen of smaller roofs behind the two
+    # waterfront homes. Keep their doorstep and the travel lane clearly apart.
+    for name,style,x,y in [("BackRowEaves",0,169,98),("GardenStoreEaves",1,350,92),
+                           ("QuayWarehouse",0,223,210)]:
+        place(name+"Shadow","cast",x+9,y+181)
+        place(name,"home"+str(style),x,y)
+    place("CoveredPassage","passage",25,217)
+    place("LeftHandLight","light",64,274)
+    place("RightHandLight","light",161,274)
+    place("PassagePool","lit_stone",37,397)
+    for k,(x,y) in enumerate([(312,195),(394,220),(261,110),(477,70),(-72,166)]):
+        place(f"Garden{k}","grove"+str((k+1)%3),x,y)
+    # The two Panmen entrances are different: an open water arch and an
+    # inset, closed timber door from the towpath. Neither is a story portal.
+    place("GateShadow","cast",931,350)
+    place("EastWallShadow","cast",1120,351)
+    place("WaterAndLandGate","tower",938,114)
     for x in (832,960,1088,1216):
-        prop(f"CityWall{x}",x,264,(0,0,128,64))
-    prop("WaterAndLandGate",895,151,(128,0,160,176),depth=1)
-    # Raised approach ledges and rest areas are separate authored assets.
-    prop("LandingStore",5,284,(0,192,144,96))
-    prop("QuayWarehouse",229,268,(160,176,180,112))
-    prop("BackRowEaves",517,105,(160,176,180,112))
-    prop("GardenStoreEaves",424,79,(0,192,144,96))
-    prop("MooringDeck",59,501,(350,218,111,54))
-    for x,y in [(12,309),(154,297),(367,305),(427,184),(547,215),(852,164),(1121,302)]:
-        prop(f"Willow{x}",x,y,(288,0,124,128),depth=0)
-    for x,y in [(35,401),(194,381),(250,416),(312,396),(404,409),(945,344),
-                (1011,362),(1091,355),(1177,368),(21,489),(314,502),(393,511),(417,269),
-                (471,233),(514,265),(548,297),(574,264),(618,224),(599,292),(907,205),
-                (847,302),(586,164),(558,186)]:
-        prop(f"BankPlants{x}",x,y,(475,198,33,30))
-    prop("MooredSampan",58,529,(416,0,96,58))
-    prop("MoatBarge",685,485,(416,0,96,58))
-    prop("UpperBoat",687,225,(416,0,96,58))
+        place(f"CityWall{x}","wall",x,258)
+    place("CityWaterGate","portal1",835,269)
+    place("CityLandGate","portal0",1018,270)
+    # Side arm of the moat. The bank nearest the player is behind the
+    # parapet; a thin run of reflected light links the sluice to the river.
+    tiles("WaterGateReach",[(x,11,rng.choice([28,29])) for x in range(25,29)])
+    place("SluiceGlint","shine",812,348)
+    place("EastTowerLantern","lamp",1114,269)
+    for k,(x,y) in enumerate([(-79,249),(319,241),(412,163),(1143,219)]):
+        place(f"WillowLight{k}","dapple",x+10,y+138)
+        place(f"Willow{k}","willow"+str(k%2),x,y)
+    place("QuayLantern","lamp",413,310)
+    place("QuayLanternLight","light",393,306)
+    place("QuayLanternReturn","light",431,306)
+    place("TowerLampLight","light",1094,265)
+    place("TowerLampReturn","light",1132,265)
+    place("LampLine","lamp_trail",827,390,48,86)
+    place("WestLampLine","lamp_trail",606,294,40,69)
+    place("LampUnderArch","lamp_trail",653,445)
+    place("QuayBackscatter","lit_stone",313,419)
+    place("GateBackscatter","lit_stone",998,380)
+    for i,(x,y) in enumerate([(-41,375),(51,372),(330,364),(443,357),(467,327),
+                               (426,267),(487,236),(927,335),(1155,341)]):
+        place(f"QuayPlanting{i}","shrub"+str((i+1)%3),x,y)
+    for i,(x,y) in enumerate([(432,496),(485,445),(906,446),(1147,476)]):
+        place(f"Reeds{i}","reeds",x,y)
+    # Rail modules end at each turn, leaving both stair aisles clear.
+    rails=[]
+    for a,b,y in [(0,14,15),(30,38,14)]:
+        for x in range(a,b+1):
+            rails.append((x,y,25 if (x-a)%3==0 else 26 if x==b else 24))
+    tiles("StoneRailing",rails)
+    place("WaterReeds","reeds",18,512)
+    place("TileShadow","lamp_trail",149,544,48,64)
+    place("WestReturn","lamp_trail",313,545,48,63)
+    place("ArchWaterShadow","bridge_shadow",490,449)
     # Bridge model is editable. Orthographic projection: x pixels = 720 + .55*12*x;
     # y pixels = 440 + sin(42°)*12*1.15*z - cos(42°)*12*.90*y.
     node("BridgeView","SubViewportContainer","Environment",
+         'material = SubResource("MoatPalette")',
          "offset_left = 440.0","offset_top = 251.0","offset_right = 1000.0","offset_bottom = 491.0","mouse_filter = 2","z_index = 1")
     node("Render","SubViewport","Environment/BridgeView","disable_3d = false",
          "transparent_bg = true","handle_input_locally = false","own_world_3d = true",
@@ -306,7 +384,9 @@ def scene():
         'story_stage = "wumen_bridge"','interaction_offset = Vector2(-28, 60)')
     node("Objectives","Node2D")
     node("wumen_bridge","Marker2D","Objectives","position = Vector2(708, 350)")
+    node("wumen_afterglow","Marker2D","Objectives","position = Vector2(145, 445)")
     node("SpawnPoints","Node2D")
+    node("wumen_afterglow","Marker2D","SpawnPoints","position = Vector2(705, 350)")
     node("wumen_bridge","Marker2D","SpawnPoints","position = Vector2(145, 485)")
     node("Collisions","Node2D")
     # Shores and retaining high ground constrain the two plazas.
@@ -333,5 +413,6 @@ if __name__=="__main__":
     args.add_argument("--write",action="store_true",required=True)
     args.parse_args()
     atlas()
-    props()
-    scene()
+    regions = wumen_art.props()
+    scene(regions)
+    landing(regions)

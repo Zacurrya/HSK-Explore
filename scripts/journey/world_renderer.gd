@@ -216,17 +216,22 @@ func person(row: int, col: int, x: float, y: float, width := 36) -> void:
 	_piece(Rect2(x-width/2, y-width*1.5, width, width*1.5), Rect2(col*128,row*192,128,192), PEOPLE)
 
 func paint_traveller_shadow(canvas: Node2D, ground: Vector2) -> void:
+	if riding_moped:
+		return # The wheel contact shadow is part of the mounted cel.
 	var shadow := Color("#39283969")
 	shadow.a *= terminal_transfer_opacity
 	canvas.paint_rect(Rect2(ground.x-13*terminal_transfer_scale,ground.y-3,26*terminal_transfer_scale,5),shadow)
 
 func paint_traveller(canvas: Node2D, ground: Vector2) -> void:
 	if traveller:
-		var mounted := mounted_bike>=0 or riding_moped
-		var phase := 0 if mounted else int(step_time*10)%4
-		var height := 68.0 if riding_moped else (60.0 if mounted_bike<0 else 72.0)
-		var body := Rect2(ground-Vector2(20,height)*terminal_transfer_scale,Vector2(40,60)*terminal_transfer_scale)
 		var pose := Traveller.idle(traveller,elapsed) if not moving else traveller
+		if riding_moped:
+			PlayerMoped.paint(canvas,traveller,ground,face,moving,step_time,pose!=traveller)
+			return
+		var mounted := mounted_bike>=0
+		var phase := 0 if mounted else int(step_time*10)%4
+		var height := 72.0 if mounted else 60.0
+		var body := Rect2(ground-Vector2(20,height)*terminal_transfer_scale,Vector2(40,60)*terminal_transfer_scale)
 		if picked and not mounted and terminal_transfer_opacity>0.98:
 			LuggageGrip.paint(canvas,body,face,phase)
 		canvas.paint_texture_rect_region(pose,body,Rect2(face*64,phase*96,64,96),Color(1,1,1,terminal_transfer_opacity))
@@ -362,8 +367,6 @@ func _draw() -> void:
 		if room=="day_suzhou_noodle_alley" and mounted_bike>=0:
 			_draw_bike(ground,mounted_bike,face)
 			draw_set_transform(camera_offset)
-		if riding_moped:
-			_piece(Rect2(ground-Vector2(24,26),Vector2(48,28)),Rect2(face*48,0,48,28),MOPED_SPRITES)
 		paint_traveller(self,ground)
 	if room in ["day_street","day_bund"]:
 		draw_set_transform(camera_offset)
@@ -899,7 +902,7 @@ func _coffee_machine(at: Vector2) -> void:
 	paint_texture(preload("res://assets/art/props/airport_coffee.png"),at-Vector2(32,92))
 
 var bike_positions: Array[Vector2] = [Vector2(440,300),Vector2(510,300),Vector2(1620,300)]
-const MOPED_SPRITES := preload("res://assets/art/vehicles/electric_moped.png")
+const PlayerMoped := preload("res://scripts/characters/player_moped.gd")
 var riding_moped := false
 var mounted_bike := -1
 
