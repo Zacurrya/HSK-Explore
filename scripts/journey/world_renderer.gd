@@ -70,6 +70,9 @@ func vertical_scroll() -> float:
 		var focus := 230.0
 		if room == "day_bund":
 			focus = lerpf(304.0, 230.0, smoothstep(304.0, 520.0, feet.y))
+		elif room == "day_pearl_forecourt":
+			# Keep the tower legs in shot while crossing from the south.
+			focus = 301.0
 		elif room == "yellow_crane_approach":
 			# At the west stair, keep all five roofs and the door above the traveller.
 			var view_axis := smoothstep(570.0,738.0,feet.x)

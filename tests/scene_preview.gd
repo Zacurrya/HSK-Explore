@@ -99,7 +99,7 @@ func _test() -> void:
 				for _frame in 180:
 					if trip.walking and not trip.fade.busy: break
 					await process_frame
-				assert(trip.art.room=="day_lujiazui" and trip.art.feet==Vector2(851,299))
+				assert(trip.art.room=="day_pearl_forecourt" and trip.art.feet==Vector2(384,329))
 			assert(trip.book.memory_only and trip.walking, str(entry))
 			assert(trip.art.locations.current != null and trip.art.traveller != null, str(entry))
 			var feet: Vector2 = trip.art.feet

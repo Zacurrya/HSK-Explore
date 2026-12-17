@@ -7,7 +7,7 @@ const BY_CHAPTER := {3:"suzhou",4:"hangzhou",5:"huangshan",6:"jingdezhen",7:"wuh
 const BY_ROOM := {
 	"day_street":"shanghai","day_hall":"shanghai","day_platform":"shanghai",
 	"day_exit":"shanghai","day_cycle":"shanghai","day_bund":"shanghai","day_garden":"shanghai",
-	"day_yuyuan_bazaar":"shanghai","day_lujiazui":"shanghai","day_pearl_lobby":"shanghai",
+	"day_yuyuan_bazaar":"shanghai","day_lujiazui":"shanghai","day_pearl_forecourt":"shanghai","day_pearl_lobby":"shanghai",
 	"day_pearl_deck":"shanghai","day_ferry_cabin":"shanghai","day_huangpu_ferry":"shanghai",
 	"day_transfer":"shanghai","day_rail":"shanghai","day_rail_platform":"shanghai",
 	"day_suzhou_station":"suzhou","day_station_rank":"suzhou","day_canal":"suzhou",
@@ -16,7 +16,7 @@ const BY_ROOM := {
 }
 const ACOUSTICS := {
 	"day_street":"city","day_bund":"waterfront","day_cycle":"waterfront",
-	"day_garden":"lake","day_yuyuan_bazaar":"market","day_lujiazui":"city",
+	"day_garden":"lake","day_yuyuan_bazaar":"market","day_lujiazui":"city","day_pearl_forecourt":"city",
 	"day_ferry_cabin":"waterfront","day_huangpu_ferry":"waterfront",
 	"day_station_rank":"city","day_canal":"canal","day_suzhou_wumen":"canal","day_pingjiang":"canal",
 	"day_suzhou_market":"market","day_suzhou_garden":"lake","day_suzhou_pond":"lake",

@@ -3611,30 +3611,53 @@
     "next": "pearl_gate_approach"
   },
   "pearl_gate_approach": {
-    "area": "day_lujiazui",
-    "room": "LUJIAZUI · ORIENTAL PEARL GATE 1",
-    "objective": "Walk across the courtyard and enter Gate 1",
+    "area": "day_pearl_forecourt",
+    "room": "ORIENTAL PEARL · CITY PLAZA",
+    "objective": "Walk up the steps to Gate 1",
     "target": [
-      949,
-      228
+      384,
+      216
     ],
-    "interaction_radius": 18,
+    "interaction_radius": 21,
     "beats": [],
     "next": "tower_ticket",
     "spawn": [
-      851,
-      299
+      384,
+      329
     ],
     "arrivals": {
       "tower_ticket": [
-        949,
+        384,
         280
       ],
       "tower_lift": [
-        949,
+        384,
         280
       ]
-    }
+    },
+    "exits": [
+      {
+        "to": "pearl_plaza_return",
+        "x": 384,
+        "y": 368
+      }
+    ]
+  },
+  "pearl_plaza_return": {
+    "area": "day_lujiazui",
+    "room": "LUJIAZUI · CENTURY AVENUE",
+    "objective": "Follow the path to the tower plaza",
+    "target": [
+      949,
+      240
+    ],
+    "interaction_radius": 24,
+    "beats": [],
+    "next": "pearl_gate_approach",
+    "spawn": [
+      949,
+      296
+    ]
   },
   "tower_ticket": {
     "area": "day_pearl_lobby",

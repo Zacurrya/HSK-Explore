@@ -124,9 +124,11 @@ func enter(id: String, restoring := false, from_previous := false) -> void:
 	if data.has("arrival"):
 		var size: Vector2 = a.locations.authored_world_size()
 		a.feet = a.location_point(data.arrival,Vector2(80,270)).clamp(Vector2(22,35),size-Vector2(22,35))
-	elif not spawn.is_empty() and not PEARL_GATE.keep_outdoor_position(previous_stop,id,restoring):
+	elif not spawn.is_empty():
 		var spawn_name := id+"_"+previous_stop if data.get("arrivals",{}).has(previous_stop) else id
 		a.feet = a.location_point("SpawnPoints/"+spawn_name,Vector2(spawn[0],spawn[1]))
+	if id==PEARL_GATE.GATE:
+		a.face = 0 if PEARL_GATE.is_lobby(previous_stop) else 2
 	if id=="documents" and previous_stop=="passage":
 		terminal_transfer.arrive(a)
 	a.day.walks.enter(a.room,a.feet,a.day,a.locations)
@@ -294,7 +296,14 @@ func interact() -> void:
 	if stage=="together" and exit=="suzhou_market":
 		game._before_exit(noodle_alley.choose.bind(self))
 		return
+	if stage==PEARL_GATE.STREET:
+		# Walk back via the plaza, without replaying the guide's lesson or film.
+		_transition(PEARL_GATE.GATE)
+		return
 	if stage==PEARL_GATE.GATE:
+		if exit==PEARL_GATE.STREET:
+			_transition(exit)
+			return
 		# The film cannot open the door. Reach its separately authored target
 		# and deliberately interact, including on returning to the plaza.
 		if game.art.feet.distance_to(Vector2(game.current.x,game.current.y)) < float(data.interaction_radius):
@@ -411,7 +420,8 @@ func advance() -> void:
 		lujiazui_taxi.offer(self)
 		return
 	var id: String = data.next
-	if not stops.has(id) or stops[id].area!=data.area:
+	# Pearl’s review remains at the lobby door, never between guide and film.
+	if id!=PEARL_GATE.GATE and (not stops.has(id) or stops[id].area!=data.area):
 		game._before_exit(_transition.bind(id))
 	else:
 		_transition(id)
