@@ -80,6 +80,18 @@ def build(key, plan):
     sprites = []
     def at(x,y):
         return tilemask(rows,x,y)
+    # Internal planters and the tree well have their own non-square curb;
+    # continue the surrounding paving underneath instead of framing twice.
+    wells = set()
+    for tag,col,base,*_ in plan['decor']:
+        if tag in ('root_rock','azalea0','azalea1'):
+            wells.update((col+u,base+v) for u in (-1,0) for v in (-2,-1))
+    borders = {(x,y) for y,row in enumerate(rows) for x,c in enumerate(row)
+               if key in ('trailhead','summit') and c=='f' and (x,y) not in wells}
+    wells.update(borders)
+    assert all(at(x,y) in 'hf' for x,y in wells)
+    def paved(x,y):
+        return at(x,y) in WALK or (x,y) in wells
     def sprite(tag,x,y,z=0,offset=0):
         sprites.append((tag,round(x*32),round(y*32),z,offset))
     def rail(start,y,length):
@@ -140,8 +152,8 @@ def build(key, plan):
                 k='clinic'
             elif c=='b' and key in ('lodge','shelter'):
                 k=floor['+']
-            elif c=='f' and key=='trailhead':
-                k='scrub'
+            if (x,y) in wells:
+                k='summit' if key=='summit' else ('flag' if y<7 else 'earth')
             layers[stone][x,y]=k+str(rng.randrange(4))
             if c in 'bkpa' and at(x,y+1)!=c:
                 sprite('furniture_shade',x+.5,y+1+3/32,-1)
@@ -150,17 +162,25 @@ def build(key, plan):
                 side = 0 if at(x-1,y)!='=' else 2 if at(x+1,y)!='=' else 1
                 layers[stair][x,y]=f'step{part}{side}'
             elif c in WALK:
-                mask=sum(1<<i for i,(u,v) in enumerate(STEPS) if at(x+u,y+v) not in WALK)
+                mask=sum(1<<i for i,(u,v) in enumerate(STEPS) if not paved(x+u,y+v))
                 if mask:
                     layers['Coping'][x,y]='edge'+str(mask)
                 for i,(u,v) in enumerate(CORNERS):
-                    if not mask&(9,3,12,6)[i] and at(x+u,y+v) not in WALK:
+                    if not mask&(9,3,12,6)[i] and not paved(x+u,y+v):
                         layers['Corners'][x,y]='join'+str(i)
                         break
             elif c in 'wckpab':
                 line_run(x,y,c)
             elif c=='f':
-                sprite('bed'+str(rng.choice([1,2])),x+.5,y+1)
+                # Keep the same random stream for surrounding ground.
+                plant='bed'+str(rng.choice([1,2]))
+                if key=='clinic':
+                    sprite('herbs',x+.5,y+1)
+                elif (x,y) in borders:
+                    sprite('rock_border',x+.5,y+1,-3)
+                    sprite(plant,x+.5,y+.85)
+                elif (x,y) not in wells:
+                    sprite(plant,x+.5,y+1)
             elif c in 'mh' and at(x,y+1) in WALK and key!='clinic':
                 sprite('border'+str(rng.randrange(3)),x+.5,y+1)
             elif c=='h' and y>0 and at(x,y-1) in WALK:
@@ -171,6 +191,34 @@ def build(key, plan):
         rail(start,y,n)
     for tag,x,y,*extra in plan['decor']:
         sprite(tag,x,y,*extra)
+    # Tall faces belong only to uninterrupted cliff, never to a stair or
+    # doorway. Add low-z relief last to preserve IDs of existing furnishings.
+    for y,row in enumerate(rows):
+        for x,c in enumerate(row):
+            if c=='h' and at(x,y+1)=='~':
+                sprite('spur'+str((x+3*y)%4),x+.5,y+2,-6)
+            if c=='w':
+                sprite('eave_shadow',x+.5,y+1+10/32,-2)
+            if key=='summit' and y==4 and c=='o':
+                sprite('dawn_glow',x+.5,y+1,-5)
+            if key=='shelter' and c=='~' and (at(x+1,y) in WALK or at(x-1,y) in WALK):
+                sprite('baluster',x+(.79 if x<2 else .21),y+1)
+        # Use a single rock face through the entire rise. Do not cross a
+        # landing or doorway just because the next flight aligns with it.
+        x=0
+        while x+1<len(row):
+            if at(x,y-1) in WALK and at(x+1,y-1) in WALK:
+                for height,tag in ((4,'buttress'),(2,'shelf')):
+                    if all(at(x+u,y+v)=='h' for u in range(2) for v in range(height)):
+                        sprite(tag+str(x%3),x+1,y+height,-6)
+                        x+=1
+                        break
+            x+=1
+    for x,y,n in plan.get('chains',[]):
+        for i in range(n):
+            assert at(x+i,y) in WALK and at(x+i,y-1)=='~'
+            kind='left' if not i else 'right' if i==n-1 else 'mid'
+            sprite('chain'+kind,x+i+.5,y)
     lines=['[gd_scene format=4]','',
         '[ext_resource type="TileSet" path="res://assets/tilesets/huangshan_ascent.tres" id="Tiles"]',
         '[ext_resource type="Texture2D" path="res://assets/art/tilesets/huangshan_ascent.png" id="Atlas"]']

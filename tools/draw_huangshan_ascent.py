@@ -79,34 +79,89 @@ def sprig(x, y, p, n=28, w=11, h=7):
         if k % 2 == 0:
             rect(x+u+1,y+v-2,1,2,p[i+1])
 
-# Six different ground materials plus weathered granite, pine scrub, steps and edge modules.
+# The four footway surfaces share a tolerance for worn edges, but not the
+# proportions of wall brick. Keep the lighter stair noses easy to pick out.
+def planks(tag, variant, colors):
+    canvas(tag+str(variant))
+    seam,shadow,light,board,*tones = colors
+    for i in range(3):
+        y = (0,11,21)[i]
+        rect(0,y,32,11,board)
+        rect(0,y,32,1,seam)
+        rect(0,y+1,32,1,light)
+        rect(0,y+2,32,1,shadow)
+        speckle(0,y+3,32,6,tones,7,13)
+        # Stagger joints and nail pairs instead of breaking every plank.
+        if i==variant:
+            x = (7,20,13)[i]
+            rect(x,y+1,1,10,seam)
+            for j in (x-3,x+3):
+                rect(j,y+4,1,1,seam)
+                rect(j,y+5,1,1,light)
+
+def paving(tag, variant, palette):
+    canvas(tag+str(variant))
+    seam, shade, light, *stone = palette
+    rect(0,0,32,32,seam)
+    for i in range(2):
+        y = i*16
+        cut = ((9,18,27,18) if i else (21,4,11,30))[variant]
+        for x,end in [(0,cut),(cut+1,32)]:
+            rect(x,y,end-x,15,rng.choice(stone))
+            rect(x,y,end-x,1,light)
+            rect(x,y+14,end-x,1,shade)
+            if end-x>=7:
+                speckle(x,y+2,end-x-3,10,[light,shade,*stone],5)
+        rect(cut-1,y,1,1,seam)
+        rect(cut+1,y+14,1,1,seam)
+        rect(cut+1,y+2,1,8,light)
+
+def granite(width,height):
+    # Broad planes of vertically jointed granite, with a few ledges of
+    # lichen. The same planes run all the way through the tall cliff sprites.
+    rect(0,0,width,height,shale)
+    x = -8
+    while x<width+10:
+        w = rng.randint(13,33)
+        top = rng.randint(-6,6)
+        bend = rng.randint(height//4,height*3//4)
+        v = rng.randint(3,10)
+        face = [(x+v,top),(x+w-6,top-4),(x+w,bend//2),(x+w-4,bend),
+                (x+w-11,height),(x-6,height),(x+2,bend)]
+        poly(face,rng.choice([lead,'#566476','#4f5b6e']))
+        poly([face[0],face[1],(x+w-5,bend//2),(x+3,bend),face[5]],rng.choice([blue,'#5c6d7b']))
+        line([face[0],(x+4,bend//2),(x+2,bend),(x-5,height)],'#829196')
+        line([face[2],face[3],(x+w-8,height-3)],shale,2)
+        top += 7
+        for j in range(6):
+            u, y = x+rng.randrange(w),rng.randint(top,height-4)
+            line([(u,y),(u-1,y+5),(u-4,y+height//4)],rng.choice([shale,lead,blue,'#819196']))
+        if height>32:
+            sprig(x+3,bend,jade,17,7,3)
+            line([(x+9,bend),(x+18,bend-2)],shale)
+        x += w
+    speckle(0,0,width,height,[blue,lead,shale],width*height//50,3)
+
 for i in range(4):
-    masonry('flag'+str(i), ['#79746d','#b6a690','#a69580','#9e927f','#a69a88'],32,16)
-    masonry('summit'+str(i), ['#706672','#beb09c','#a0938e','#9a908b','#a99b92'],32,16)
-    masonry('deck'+str(i), ['#61383a','#ba7953','#99543b','#9e5b40','#a06545'],32,8)
-    masonry('board'+str(i), ['#4a343a','#a3694e','#85513f','#82493f','#84533f'],32,8)
-    masonry('clinic'+str(i), ['#879898','#cbd9c8','#b5c9c1','#b5c6bd','#b8c9bf'],16,16)
-    masonry('hall'+str(i), ['#5a7275','#94aba4','#7f9592','#7d9691','#7e9a96'],32,16)
+    paving('flag',i, ['#82796e','#998a75','#b6a58b','#a69580','#a3937d','#a69a88'])
+    paving('summit',i, ['#7c7176','#938487','#c2ac98','#a0938e','#9d9089','#a99b92'])
+    planks('deck',i,['#673d35','#975837','#bb7a52','#9f603e','#905137','#ae6c45'])
+    planks('board',i,['#563539','#764938','#a26847','#88513f','#754236','#9a6046'])
+    masonry('clinic'+str(i), ['#99b1ad','#cbd9c8','#b5c9c1','#b5c6bd','#b8c9bf'],16,16)
+    masonry('hall'+str(i), ['#627d7c','#94aba4','#7f9592','#7d9691','#7e9a96'],32,16)
     canvas('earth'+str(i))
-    rect(0,0,32,32,'#ad8f67')
-    speckle(0,0,32,32,['#9d805b','#c4a373','#b99b6d'],35,3)
-    for _ in range(6):
+    rect(0,0,32,32,'#ad906b')
+    speckle(0,0,32,32,['#a38865','#c2a371','#b99b6d'],21,5)
+    for _ in range(4):
         x,y = rng.randint(0,28),rng.randint(0,29)
         rect(x,y+1,4,2,'#957858')
         rect(x+1,y,3,2,'#cfb281')
     canvas('scrub'+str(i))
     rect(0,0,32,32,jade[0])
-    for y in (3,12,21,30):
-        for x in (1,12,24):
-            sprig(x,y,jade,15,7,5)
+    for _ in range(14):
+        sprig(rng.randint(-1,32),rng.randint(0,33),[jade[0],jade[0],jade[1],jade[1],jade[2],jade[3]],14,7,5)
     canvas('crag'+str(i))
-    rect(0,0,32,32,shale)
-    for x in range(-6,38,6):
-        y = rng.randint(-4,5)
-        poly([(x,y-7),(x+5,y-10),(x+4,y+13),(x-3,y+27)],rng.choice([lead,blue,'#576173']))
-        line([(x+1,y-10),(x+2,y+8),(x-1,y+18)],'#81858a')
-        line([(x+4,y+12),(x-2,y+24),(x-4,y+39)],night)
-    speckle(0,0,32,32,[blue,lead,shale],30,3)
+    granite(32,32)
 
 for i in range(3):
     for j,kind in enumerate(('top','flight','end')):
@@ -121,16 +176,19 @@ for i in range(3):
             x = (y + 13*j) % 29
             rect(x,y+1,1,5,'#84766d')
         if i != 1:
-            x = 0 if i == 0 else 26
-            rect(x,0,6,32,shale)
-            rect(x+1,0,4,32,blue)
+            x = 0 if i == 0 else 24
+            rect(x,0,8,32,shale)
+            rect(x+1,0,6,32,blue)
             rect(x+1,0,2,32,cool)
+            rect(x+2,0,4,32,night)
+            rect(x+3,0,2,32,bronze)
+            rect(x+3,0,1,32,honey)
             for y in (1,17):
-                rect(x,y,6,1,lead)
-            if j != 1:
-                y = 0 if not j else 22
-                box(x,y,6,10,lead,shale,cool)
-                rect(x+1,y+2,3,2,linen)
+                rect(x,y,8,1,lead)
+            y = (0,11,21)[j]
+            box(x,y,8,11,lead,shale,cool)
+            box(x,y,8,7,blue,night,linen)
+            rect(x+1,y+2,5,3,cool)
 
 for mask in range(1,16):
     canvas('edge'+str(mask))
@@ -191,7 +249,11 @@ for k in ('wall','screen','aid','gate','door','plaster'):
             for y in (20,31):
                 box(x,y,7,11, '#96d2cd' if is_aid else warm, river if is_aid else bronze, white)
                 rect(x+1,y+1,1,7,mint if is_aid else honey)
+                if not is_aid:
+                    rect(x+1,y+5,5,1,honey)
+                    rect(x+2,y+1,1,3,pale)
         rect(0,47,32,3,blue if is_aid else wood)
+        rect(0,47,32,1,mint if is_aid else honey)
     elif k in ('gate','door'):
         box(0,6,32,58,night)
         rect(3,52,26,12,blue if is_aid else bronze)
@@ -213,6 +275,11 @@ rect(3,0,26,32,mint)
 rect(7,0,17,32,'#b0c3b1')
 rect(6,0,1,32,'#d3dfc5')
 rect(3,0,26,1,river)
+for y in (3,11,19,27):
+    rect(9,y,13,1,mint)
+    rect(10,y+1,12,1,'#c2d1ba')
+for x in (3,24):
+    box(x,0,5,5,river,teal,mint)
 canvas('aidcross')
 box(2,1,28,30,white,teal,mint)
 rect(12,5,8,20,river)
@@ -468,10 +535,9 @@ box(8,3,14,14,lead,night,cool)
 box(8,1,14,11,blue,night,linen)
 rect(10,3,8,6,cool)
 canvas('ridgefoot')
-for x in (6,19,27):
-    boulder(x,30,rng.choice((9,12)),rng.randint(17,27))
-sprig(7,24,dry,12,5,4)
-sprig(25,19,jade,14,5,4)
+for x,y in [(6,22),(19,30),(27,26)]:
+    sprig(x,y,jade,15,7,5)
+    line([(x,y-3),(x+1,31)],jade[1])
 canvas('trim')
 rect(0,9,32,17,shale)
 rect(0,10,32,4,honey)
@@ -489,14 +555,193 @@ for x in (6,33):
     for i in (0,1):
         bottle(x+4+i*9,35,honey if i else white)
     box(x+6,40,12,4,lead)
-rect(29,12,6,22,plum)
-rect(22,20,20,6,plum)
+rect(29,12,6,22,white)
+rect(22,20,20,6,white)
 
+
+# Append new regions instead of repacking earlier atlas coordinates.
+main_cells = list(CELLS)
+def append_order():
+    for batch in (main_cells, [k for k in CELLS if k not in main_cells]):
+        yield from sorted(batch,key=lambda k:-CELLS[k].height)
+
+for n in range(3):
+    canvas(f'buttress{n}',2,4)
+    granite(64,128)
+    for y in (14,97):
+        sprig(rng.randrange(13,51),y,jade,22,11,5)
+    # An upper shadow beneath the retaining lip connects consecutive planes.
+    rect(0,0,64,5,'#20243788')
+    rect(0,0,64,2,shale)
+
+# Cut the bottom of each exposed ledge into the cloud bank. The traveller
+# can never stand here; the crest aligns exactly with the last solid tile.
+for n in range(4):
+    canvas(f'spur{n}')
+    for x in range(0,36,11):
+        w = rng.randint(9,15)
+        v = rng.randint(7,20)
+        poly([(x-5,0),(x+w,0),(x+w-4,v-4),(x+2,v),(x-5,v-2)],shale)
+        poly([(x-5,0),(x+1,0),(x-1,v-4),(x-5,v-2)],lead)
+        line([(x+5,1),(x+3,v//2)],lead)
+    if n<2:
+        sprig(13+n*6,5,jade,17,9,4)
+
+# Flush granite at the walking surface, stone lips and trailing rhododendron
+# on the solid side. Sprites spill over neighbouring plants, not the climb.
+for n in range(2):
+    canvas(f'azalea{n}',2,3)
+    oval(0,42,64,54,'#382f4055')
+    oval(1,39,62,54,shale)
+    oval(1,36,62,52,blue)
+    oval(2,35,60,50,cool)
+    oval(4,36,56,47,jade[0])
+    boulder(23,83,34,65-n*24)
+    boulder(43,87,28,36+n*13)
+    for x,y in [(14,69),(26,83),(46,78),(41,66),(52,84),(12,83)]:
+        sprig(x,y-6,jade,59,11,7)
+    for x,y in ([(16,64),(30,77),(51,80)] if n else [(20,70),(51,60)]):
+        sprig(x,y,sunset,20,7,4)
+        for u,v in [(x-5,y-3),(x+2,y-6),(x+1,y+1)]:
+            oval(u-1,v-2,6,6,plum)
+            oval(u-2,v-3,6,5,fire)
+            rect(u,v-2,2,2,pale)
+
+canvas('herbs',1,2)
+oval(2,56,28,7,'#24374966')
+box(7,45,18,15,river,teal,mint)
+box(4,40,24,7,white,teal,mint)
+for x,y in [(12,31),(21,23),(17,35)]:
+    line([(15,40),(x,y-6)],teal,2)
+    sprig(x,y,jade,18,7,4)
+
+# Where the gallery runs directly above mist, use a side-on timber post
+# and iron foot at the edge, not a collision obstacle on the usable deck.
+canvas('baluster')
+rect(13,0,6,32,night)
+rect(14,0,3,32,bronze)
+rect(14,0,1,32,honey)
+box(10,10,12,19,lead,night,blue)
+box(12,5,8,21,wood,ink,honey)
+box(9,2,14,9,blue,night,linen)
+rect(11,4,9,5,cool)
+rect(13,12,1,12,honey)
+rect(0,0,8,32,'#21263866')
+
+canvas('post_lamp',1,2)
+box(11,50,10,12,blue,night,cool)
+box(9,58,14,5,lead,night,blue)
+box(13,31,6,24,wood,dark,honey)
+rect(14,35,1,16,honey)
+oval(5,15,22,26,plum)
+oval(7,16,18,23,red)
+oval(10,16,12,22,fire)
+rect(12,19,4,11,warm)
+for y in (14,37):
+    box(8,y,16,5,wood,dark,honey)
+poly([(4,14),(14,7),(17,7),(27,14)],night)
+rect(6,14,20,1,blue)
+rect(15,3,2,6,bronze)
+rect(14,3,4,2,warm)
+
+# A darker bevel under the eaves keeps walls from floating off their base.
+canvas('eave_shadow')
+for y in range(9):
+    rect(0,22+y,32,1,(45,24,43,95-y*10))
+canvas('pine_shade',4,1)
+for x,y,w,h in [(22,19,96,8),(65,15,53,6),(8,22,43,5),(10,14,40,5),(21,12,58,6)]:
+    oval(x,y,w,h,'#342d4844')
+
+# Chain posts guard the exposed gaps on either side of a stair head.
+for kind in ('left','mid','right'):
+    canvas('chain'+kind,1,2)
+    for y in (49,56):
+        for x in range(32):
+            drop=round(3*math.sin(math.pi*x/31))
+            rect(x,y+drop,1,2,night)
+            rect(x,y+drop,1,1,blue)
+    for x in ([0,24] if kind=='right' else [0]):
+        box(x,43,8,20,blue,night,cool)
+        box(x,42,8,6,lead,night,linen)
+        rect(x+1,48,2,12,cool)
+        rect(x+1,44,5,2,cool)
+
+# The ridge pine sprouts from a rock fissure, not a rectangular patch of wall.
+canvas('root_rock',3,3)
+oval(10,66,78,30,'#382f4099')
+poly([(11,79),(16,53),(28,32),(62,29),(76,46),(80,81),(47,91)],shale)
+boulder(36,85,46,68)
+boulder(62,89,42,58)
+sprig(24,80,jade,32,14,6)
+sprig(65,78,dry,39,19,7)
+sprig(39,66,jade,36,11,6)
+
+canvas('dawn_glow')
+for y in range(30):
+    rect(0,y,32,1,(255,196,114,87-3*y))
+rect(0,6,32,3,'#40284d44')
+poly([(2,0),(10,0),(15,18),(10,18)],'#3b29495c')
+
+# A recessed runner meets the actual exit, rather than a separate HUD title.
+for name,palette in [('entry',(dim,bronze,honey,pale)),('wash',(teal,river,mint,linen))]:
+    canvas(name,2,3)
+    edge,body,welt,trim = palette
+    rect(16,3,32,91,'#23172b4a')
+    box(17,1,30,90,edge,shale,welt)
+    rect(18,1,28,88,body)
+    for y in range(3,88,3):
+        rect(18,y,28,1,edge)
+    for x in (19,42):
+        rect(x,0,3,90,welt)
+        rect(x+1,0,1,90,edge)
+    for y in (6,80):
+        rect(19,y,26,2,welt)
+        for x in range(24,41,7):
+            rect(x,y-1,3,4,edge)
+            rect(x+1,y,1,2,trim)
+    for x in range(18,46,3):
+        rect(x,90,2,3,welt)
+
+# Cluster the trailhead poles on the existing equipment plinth.
+canvas('poles',1,3)
+for u in [4,12,17]:
+    line([(21,77),(u,29)],ink,4)
+    line([(21,77),(u,29)],cool,2)
+    line([(21,77),(u,29)],blue)
+    line([(u+1,36),(u-1,22)],bronze,4)
+    line([(u,36),(u-2,22)],honey)
+box(6,62,25,32,wood,night,honey)
+for x in (10,17,24):
+    rect(x,65,1,26,dim)
+    rect(x+1,65,1,26,honey)
+for y in (65,84):
+    box(6,y,25,5,lead,night,cool)
+
+# Joined granite shelves separate the summit's short, offset stair flights.
+for n in range(3):
+    canvas(f'shelf{n}',2,2)
+    granite(64,64)
+    rect(0,0,64,4,'#20243777')
+    sprig(12+16*n,51,jade,15,9,4)
+canvas('rock_border')
+oval(0,9,32,23,'#2e26455a')
+oval(0,7,32,22,shale)
+oval(1,6,30,20,cool)
+oval(3,7,26,17,jade[0])
+canvas('forecast')
+box(1,4,30,28,dim,night,honey)
+box(4,7,24,22,teal,bronze)
+oval(14,10,9,9,warm)
+oval(9,13,9,8,linen)
+oval(6,16,15,5,frost)
+rect(10,23,15,1,cool)
+rect(7,25,11,1,mint)
 
 # Pack on whole cells. Every large piece is one editable region in the atlas.
 cols, x, y, row = 16,0,0,0
 regions = {}
-for key, im in sorted(CELLS.items(),key=lambda p:-p[1].height):
+for key in append_order():
+    im = CELLS[key]
     w,h = im.width//32, im.height//32
     if x+w > cols:
         x, y, row = 0, y+row, 0
@@ -529,41 +774,84 @@ def cloud(x,y,w,h,c,base):
         rect(u-a,v,a*2,b,base)
     rect(x-w,y,w*2,h,base)
 
-def peak(x,y,w,colors):
-    segments = [(-1,129),(-.68,63),(-.53,56),(-.35,17),(-.12,3),(.11,0),(.22,4),(.43,34),(.53,36),(.69,68),(1,128)]
-    path=[]
-    for (ax,ay),(bx,by) in zip(segments,segments[1:]):
-        for i in range(5):
-            u = round(x+w*(ax+(bx-ax)*i/5))
-            v = round(y+ay+(by-ay)*i/5)+rng.randint(-2,2)
-            path.append((u,v))
-    poly(path,colors[0])
-    poly(path[24:]+[(x+6,y+75),(x+3,y+17)],colors[1])
-    poly(path[25:31]+[(x+round(w*.44),y+53),(x+round(w*.23),y+23)],colors[2])
-    for u,v in path[12:39]:
-        line([(u,v+1),(u+rng.randint(-3,3),v+rng.randint(2,14))],colors[0] if u<x else colors[1])
-    for u,v in path[8:21:2]:
-        rect(u-3,v-1,8,2,colors[0])
-        rect(u,v-3,4,3,colors[0])
+# Across all three flights: west granite spurs, a low saddle for the keeper
+# and a narrow eastern finger. Keep the sun over the two checkpoint lamps.
+def distant_pine(x,y,h,c):
+    sign = rng.choice([-1,1])
+    line([(x,y+1),(x+2*sign,y-h//2),(x+sign,y-h)],c)
+    for xoff,hgt,w in ((1,h,5),(-2,h*2//3,5),(4,h//2,4)):
+        u = x+xoff*sign
+        rect(u-w,y-hgt,2*w,2,c)
+        rect(u-2,y-hgt-1,5,1,c)
 
-ridge = Image.new('RGBA',(1088,160),'#8689a0')
+def granite_range(profile,colors,trees=False):
+    # Step along the authored silhouette, breaking its outline with a few
+    # stunted pines. Cliff ribs are warm only on the side facing the sun.
+    poly(profile+[(profile[-1][0],159),(profile[0][0],159)],colors[0])
+    for (x,y),(right,bottom) in zip(profile,profile[1:]):
+        sunny = (bottom-y)*(744-x)>0
+        for u in range(x,right,3):
+            v = y+round((bottom-y)*(u-x)/(right-x))
+            drift = -1 if u<744 else 1
+            depth = rng.randint(12,51)
+            c = colors[1] if sunny else colors[0]
+            if sunny:
+                poly([(u,v),(u+4,v+2),(u+4+drift*5,v+depth//3),
+                      (u+drift*5,v+depth),(u-1+drift*3,v+10)],c)
+                if rng.randrange(3)==0:
+                    line([(u,v),(u+drift,v+4),(u+drift*3,v+depth//3)],colors[2])
+            else:
+                rect(u-1,v,4,3,c)
+                if trees and rng.randrange(5)==0:
+                    distant_pine(u,v,rng.randint(5,10),c)
+            if trees and rng.randrange(3)==0:
+                line([(u,v+9),(u+drift*2,v+19),(u+drift*4,v+depth+17)],colors[3])
+
+def cloud_sea(y,upper,lower):
+    # Bright long cloud ribs sit across (not on top of) the jointed rock.
+    for x in range(-16,1140,19):
+        v = y + round(5*math.sin(x/54)+3*math.sin(x/11)) + rng.randrange(3)
+        radius = rng.randint(11,29)
+        oval(x-radius,v,radius*2,15,upper)
+        rect(x-radius,v+9,radius*2,120,upper)
+        oval(x-radius,v+4,radius*2,16,lower)
+        rect(x-radius,v+14,radius*2,110,lower)
+        rect(x-19,v+7,rng.randint(9,32),1,upper)
+    for _ in range(53):
+        u,v = rng.randrange(1088),y+rng.randrange(-6,19)
+        rect(u,v,rng.randint(6,51),1,upper)
+
+rng = Random(2907)
+ridge = Image.new('RGBA',(1088,160),'#777b94')
 d = ImageDraw.Draw(ridge)
-for i,c in enumerate(['#8288a0','#9490a2','#b3959c','#d7a192','#efa983','#f4bc84','#f6cd95','#ffdeaa']):
-    rect(0,i*8,1088,160-i*8,c)
-oval(721,22,47,47,'#fff3bd')
-speckle(0,6,1088,40,['#f4bc84','#ffd99d','#eeb089'],68,50)
-for x,y,w in [(38,20,90),(115,43,30),(242,12,62),(286,28,64),(394,51,50),(475,33,42),(609,27,96),(821,42,37),(912,34,49),(1032,13,78)]:
-    peak(x,y,w,['#978095','#b78990','#f7b784'])
-for x in range(0,1150,80):
-    cloud(x,82,64,14,'#ffdb9f','#dfb09f')
-for x,y,w in [(21,48,83),(145,30,46),(192,67,54),(335,54,68),(395,34,39),(528,58,81),(598,67,59),(840,51,68),(911,24,50),(995,49,42)]:
-    peak(x,y,w,['#675f7c','#9f7b80','#e3a074'])
-for x in range(0,1150,62):
-    cloud(x,100,61,14,'#fac596','#c29795')
-for x,y,w in [(19,48,92),(82,86,61),(249,67,72),(297,83,50),(454,50,66),(532,82,83),(871,85,46),(963,64,79),(1089,33,82)]:
-    peak(x,y,w,['#353d55','#71596c','#ce8867'])
-for x in range(0,1150,80):
-    cloud(x,125,70,11,'#daaca1','#8a7e90')
+for i,c in enumerate(['#7e7e99','#92869f','#a68c9e','#b88f96','#ce9191','#de9788',
+                      '#e99e83','#f6ae83','#ffbf8b','#ffcc93','#ffdc9e','#ffe7ae']):
+    rect(0,i*5,1088,160-i*5,c)
+speckle(0,3,1088,47,['#edaa87','#edbd94','#ffc78b'],81,42)
+oval(723,24,43,43,'#fff4c3')
+rect(677,50,64,2,'#ffe7ae')
+rect(739,55,61,1,'#ffe7ae')
+granite_range([(0,36),(28,57),(83,21),(102,34),(154,51),(198,22),(212,47),
+               (264,52),(311,43),(360,61),(392,32),(405,44),(444,16),(458,24),(463,42),
+               (502,59),(555,36),(603,42),(625,36),(658,64),(713,70),(790,71),(829,54),
+               (856,65),(883,41),(932,59),(947,23),(966,29),(989,57),(1044,20),(1087,35)],
+               ['#b4828e','#d58d86','#ffb274'])
+cloud_sea(65,'#ffdfa2','#fbb488')
+granite_range([(0,36),(25,28),(48,72),(73,56),(84,62),(120,20),(135,26),(144,49),
+               (158,38),(170,74),(233,76),(252,48),(272,47),(298,78),(312,63),(335,69),
+               (353,40),(357,25),(371,18),(387,35),(400,76),(422,66),(486,82),(504,56),
+               (532,61),(559,81),(571,72),(589,65),(607,43),(622,55),(630,51),
+               (659,79),(733,92),(764,85),(787,89),(821,68),(856,38),(871,35),(902,86),
+               (910,67),(933,54),(951,80),(1012,66),(1041,49),(1088,94)],
+               ['#785d78','#ac7077','#f19774','#725773'],True)
+cloud_sea(87,'#ffc88e','#e4957d')
+granite_range([(0,40),(31,55),(54,101),(89,76),(104,102),(143,110),(198,54),(219,50),
+               (233,72),(242,68),(268,109),(343,97),(395,110),(433,67),(451,87),
+               (484,55),(498,29),(511,32),(522,53),(533,50),(557,96),(574,88),
+               (616,104),(651,90),(675,99),(710,116),(772,112),(842,80),(864,82),
+               (906,114),(947,51),(968,56),(985,74),(1003,64),(1034,86),(1075,20),(1088,18)],
+               ['#403d58','#795361','#d78975','#37364c'],True)
+cloud_sea(115,'#edac87','#947387')
 save(ART/'backgrounds/huangshan_sunrise.png',ridge)
 
 # The void tiles on the clifftop use a continuous bank of mist instead of
@@ -572,7 +860,7 @@ for scene,palette in [('summit',['#756f86','#8e8497','#bc9d9a','#ebbb97','#ffdfa
                       ('shelter',['#536578','#72889a','#8b9faa','#acc0bd','#cddbd0'])]:
     bank=Image.new('RGBA',(1088 if scene=='summit' else 896,736 if scene=='summit' else 704),palette[0])
     d=ImageDraw.Draw(bank)
-    for y in range(-8,bank.height+48,58):
+    for y in range(-8,bank.height+48,48):
         for x in range(-12,bank.width+68,54):
             cloud(x,y+rng.randrange(13),rng.randrange(32,62),rng.randrange(9,20),palette[1],palette[1])
         for x in range(0,bank.width+56,48):

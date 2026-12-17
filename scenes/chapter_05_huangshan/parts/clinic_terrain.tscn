@@ -570,21 +570,21 @@ offset = Vector2(0, -16)
 region_enabled = true
 region_rect = Rect2(256, 512, 32, 32)
 
-[node name="Bed167" type="Sprite2D" parent="Fittings"]
+[node name="Herbs67" type="Sprite2D" parent="Fittings"]
 position = Vector2(112, 288)
 z_index = 0
 texture = ExtResource("Atlas")
-offset = Vector2(0, -16)
+offset = Vector2(0, -32)
 region_enabled = true
-region_rect = Rect2(480, 480, 32, 32)
+region_rect = Rect2(384, 640, 32, 64)
 
-[node name="Bed168" type="Sprite2D" parent="Fittings"]
+[node name="Herbs68" type="Sprite2D" parent="Fittings"]
 position = Vector2(848, 288)
 z_index = 0
 texture = ExtResource("Atlas")
-offset = Vector2(0, -16)
+offset = Vector2(0, -32)
 region_enabled = true
-region_rect = Rect2(480, 480, 32, 32)
+region_rect = Rect2(384, 640, 32, 64)
 
 [node name="Plaster69" type="Sprite2D" parent="Fittings"]
 position = Vector2(80, 352)
@@ -714,21 +714,21 @@ offset = Vector2(0, -32)
 region_enabled = true
 region_rect = Rect2(32, 256, 32, 64)
 
-[node name="Bed185" type="Sprite2D" parent="Fittings"]
+[node name="Herbs85" type="Sprite2D" parent="Fittings"]
 position = Vector2(400, 448)
 z_index = 0
 texture = ExtResource("Atlas")
-offset = Vector2(0, -16)
+offset = Vector2(0, -32)
 region_enabled = true
-region_rect = Rect2(480, 480, 32, 32)
+region_rect = Rect2(384, 640, 32, 64)
 
-[node name="Bed286" type="Sprite2D" parent="Fittings"]
+[node name="Herbs86" type="Sprite2D" parent="Fittings"]
 position = Vector2(560, 448)
 z_index = 0
 texture = ExtResource("Atlas")
-offset = Vector2(0, -16)
+offset = Vector2(0, -32)
 region_enabled = true
-region_rect = Rect2(32, 512, 32, 32)
+region_rect = Rect2(384, 640, 32, 64)
 
 [node name="Furniture_Shade87" type="Sprite2D" parent="Fittings"]
 position = Vector2(272, 483)
@@ -1090,13 +1090,13 @@ offset = Vector2(0, -16)
 region_enabled = true
 region_rect = Rect2(288, 480, 32, 32)
 
-[node name="Bed2132" type="Sprite2D" parent="Fittings"]
+[node name="Herbs132" type="Sprite2D" parent="Fittings"]
 position = Vector2(112, 640)
 z_index = 0
 texture = ExtResource("Atlas")
-offset = Vector2(0, -16)
+offset = Vector2(0, -32)
 region_enabled = true
-region_rect = Rect2(32, 512, 32, 32)
+region_rect = Rect2(384, 640, 32, 64)
 
 [node name="Divider133" type="Sprite2D" parent="Fittings"]
 position = Vector2(400, 640)
@@ -1225,3 +1225,11 @@ texture = ExtResource("Atlas")
 offset = Vector2(0, -32)
 region_enabled = true
 region_rect = Rect2(0, 320, 32, 64)
+
+[node name="Wash149" type="Sprite2D" parent="Fittings"]
+position = Vector2(848, 158)
+z_index = -4
+texture = ExtResource("Atlas")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(288, 640, 64, 96)

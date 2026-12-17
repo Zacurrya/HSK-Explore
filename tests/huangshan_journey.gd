@@ -3,6 +3,15 @@ extends SceneTree
 ## PUDONG_TEST=1 XDG_DATA_HOME=$(mktemp -d) godot --headless --script tests/huangshan_journey.gd
 const ROOMS := ["road_huangshan","huangshan_lodge","huangshan_trailhead","huangshan_shelter","huangshan_clinic","huangshan_summit","road_jingdezhen","ceramics_district"]
 const ANSWERS := {"lodge_cook":"热","forecast_attendant":"冷","unwell_guest":"喝","clinic_receptionist":"热","ridge_artist":"看"}
+# Cross every flight, not just the shortest path to the next door.
+# Capture during actual traversal, not only on the transition frames.
+const DETOURS := {
+	"huangshan_lodge": [Vector2(217,180),Vector2(217,480),Vector2(495,480),Vector2(495,176),Vector2(732,192),Vector2(732,464)],
+	"huangshan_trailhead": [Vector2(309,586),Vector2(310,397),Vector2(147,403),Vector2(157,151),Vector2(664,166),Vector2(668,398),Vector2(865,398),Vector2(867,599)],
+	"huangshan_shelter": [Vector2(125,548),Vector2(125,277),Vector2(394,215),Vector2(395,562),Vector2(739,438),Vector2(737,190)],
+	"huangshan_clinic": [Vector2(184,552),Vector2(197,380),Vector2(410,380),Vector2(754,380),Vector2(752,530),Vector2(732,201)],
+	"huangshan_summit": [Vector2(281,508),Vector2(283,370),Vector2(146,375),Vector2(146,192),Vector2(572,200),Vector2(580,377),Vector2(529,387),Vector2(529,523),Vector2(855,512),Vector2(855,360),Vector2(969,355),Vector2(969,204)],
+}
 var game
 var stick
 var errors := 0
@@ -238,12 +247,10 @@ func _test() -> void:
 			await _transfer(i-1,false)
 			if game.chapter.stage!=ROOMS[i]:
 				break
-		if i==2:
-			for point in [Vector2(309,586),Vector2(310,397),Vector2(147,403),Vector2(157,151),Vector2(664,166),Vector2(668,398),Vector2(865,398),Vector2(867,599)]:
-				_go(point)
-		if i==5:
-			for point in [Vector2(281,508),Vector2(283,370),Vector2(146,375),Vector2(146,192),Vector2(572,200),Vector2(580,377),Vector2(529,387),Vector2(529,523),Vector2(855,512),Vector2(855,360),Vector2(969,355),Vector2(969,204)]:
-				_go(point)
+		var path: Array = DETOURS.get(ROOMS[i],[])
+		for n in path.size():
+			_go(path[n])
+			await _snapshot(ROOMS[i]+"_walk_%02d"%n)
 		await _transfer(i,false)
 	var book = preload("res://scripts/journey/word_book.gd").new()
 	_check(game.chapter.stage=="ceramics_district" and book.file.get_value("book","chapter",0)==6,"Next chapter")
