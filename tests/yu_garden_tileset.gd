@@ -67,15 +67,42 @@ func _test() -> void:
 	var garden := (load("res://scenes/chapter_02_shanghai/parts/yu_garden_expansion.tscn") as PackedScene).instantiate()
 	var ground := garden.get_node("Environment/Ground") as TileMapLayer
 	assert(ground.get_used_cells().size() == 70 * 26)
+	var depth := garden.get_node("Depth") as Node2D
+	assert(garden.y_sort_enabled and depth.y_sort_enabled)
+	assert((garden.get_node("NPCs") as Node2D).y_sort_enabled)
+	assert((garden.get_node("Environment") as Node2D).z_index==-1)
+	assert(depth.has_node("DepthTraveller"))
+	var layered := {}
+	for item in recipe.depth_objects:
+		var object := depth.get_node(item.name) as Node2D
+		assert(object.position==Vector2(item.at[0],item.at[1]),item.name)
+		for name in item.layers:
+			var layer := object.get_node(name) as TileMapLayer
+			assert(layer.position+object.position==Vector2.ZERO,item.name)
+			assert(layer.get_used_cells().size()==item.layers[name].size(),item.name)
+			for xy in item.layers[name]:
+				var cell := Vector2i(xy[0],xy[1])
+				var id := [name,cell]
+				assert(not layered.has(id),str(id))
+				layered[id] = layer
+		for index in item.get("signs",[]):
+			assert(object.has_node("Sign"+str(int(index))),item.name)
 	for layer in garden.get_node("Environment").get_children():
 		if layer is TileMapLayer:
 			var cells: Array = recipe.layers[layer.name]
-			assert(layer.get_used_cells().size() == cells.size(),str(layer.name))
+			var background_count := 0
 			for data in cells:
 				var cell := Vector2i(data[0],data[1])
 				var at := Vector2i(data[2],data[3])
-				assert(layer.get_cell_source_id(cell) == 2 and int(data[4]) == 2)
-				assert(layer.get_cell_atlas_coords(cell) == at and courts.has_tile(at))
+				var foreground: TileMapLayer = layered.get([String(layer.name),cell])
+				var renderer: TileMapLayer = layer if foreground==null else foreground
+				if foreground==null:
+					background_count += 1
+				else:
+					assert(layer.get_cell_source_id(cell) == -1,"Visual cells shouldn't be drawn twice")
+				assert(renderer.get_cell_source_id(cell) == 2 and int(data[4]) == 2)
+				assert(renderer.get_cell_atlas_coords(cell) == at and courts.has_tile(at))
+			assert(layer.get_used_cells().size() == background_count,str(layer.name))
 	var scenery := garden.get_node("Environment")
 	var rear := scenery.get_node("RearPlanting") as TileMapLayer
 	assert(rear.get_index() < scenery.get_node("Architecture").get_index())
@@ -83,7 +110,9 @@ func _test() -> void:
 	var trees := scenery.get_node("Trees") as TileMapLayer
 	assert(trees.get_cell_source_id(Vector2i(42,11)) == -1)
 	var jade: Array = key.tiles.jade_rock
-	assert(trees.get_cell_atlas_coords(Vector2i(42,14)) == Vector2i(jade[0],jade[1]))
+	assert(trees.get_cell_source_id(Vector2i(42,14)) == -1)
+	var jade_depth := depth.get_node("ExquisiteJadeRock/Trees") as TileMapLayer
+	assert(jade_depth.get_cell_atlas_coords(Vector2i(42,14)) == Vector2i(jade[0],jade[1]))
 	var plants := scenery.get_node("Plants") as TileMapLayer
 	assert(plants.get_cell_source_id(Vector2i(60,16)) == -1)
 	for x in range(65,68):
@@ -111,6 +140,9 @@ func _test() -> void:
 	var host := Host.new()
 	root.add_child(host)
 	host.select("day_garden","pond")
+	assert(is_instance_valid(host.depth_traveller))
+	assert(host.current.y_sort_enabled)
+	assert((host.current.get_node("NPCs") as Node2D).y_sort_enabled)
 	var obstacles := host.authored_collisions()
 	var spawn := host.point("SpawnPoints/pond",Vector2.ZERO)
 	var from := spawn

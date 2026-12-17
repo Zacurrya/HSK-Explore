@@ -17,6 +17,8 @@ func walk_to(goal: Vector2) -> void:
 			break
 	assert(art.feet.distance_to(goal) < 12.0, str(["blocked",art.feet,goal]))
 	assert(art.room == "day_garden")
+	host.sync_camera(art)
+	assert(host.depth_traveller.position==art.feet.round())
 	game.destination = Vector2.ZERO
 	art.day.walks.path.clear()
 

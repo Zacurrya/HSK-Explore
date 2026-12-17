@@ -441,23 +441,128 @@ for x in range(W):
     if x%5==0:
         poly([(x-1,y-7),(x+4,y-15),(x+4,y-6)],slate[1])
         ln(x,y-7,x+4,y-15,slate[4])
-# The cloud-piercing dragon's jaws and swept horns stand away from its ridge.
-for j in range(5):
-    poly([(44,27+j*3),(76+j*2,5+j*7),(63,21+j*6),(50,36+j*3)],slate[0])
-    ln(45,29+j*3,75,8+j*7,slate[3],2)
-poly([(7,32),(22,29),(32,16),(51,16),(66,34),(53,54),(23,53),(13,46),(35,40),(9,41)],slate[1])
-ln(7,32,27,28,slate[4],3)
-ln(24,28,35,16,slate[4],2)
-ln(16,49,42,46,slate[4],2)
-for x in [16,23,30]:
-    poly([(x,39),(x+2,44),(x+4,39)],stone[5])
-for x in [34,45]:
-    oval(x,27,6,6,ink)
-    oval(x-1,26,4,4,stone[5])
-    oval(x-2,26,2,2,ink)
-    ln(x-6,19,x+12,11,stone[3],3)
-ln(9,30,7,36,slate[1],4)
-d.arc((2,33,22,58),80,190,slate[1],2)
+# Relief details are original pixels, rather than a photo cutout. The real
+# Cloud-Piercing Dragon has two long nose whiskers, a single dominant eye in
+# profile, neat tooth rows, swept antlers and ridged, fan-shaped mane locks.
+# Paint over the existing broad crest separately so the body, plaster, and
+# tile at the other end still match the neighboring moon-gate piece.
+def carved_dragon_head():
+    low = "#243041"
+    edge = "#2e3e4e"
+    underside = "#3c4d5d"
+    face = "#566a7b"
+    plane = "#6c7f8a"
+    ridge = "#85969a"
+    worn = "#a1aaa4"
+    teeth = "#b5b9ab"
+
+    # Glazed neck rolls into the tiled ridge rather than meeting at a square
+    # edge. Its lights step down until they reach the body's palette.
+    poly([(38,30),(52,25),(65,21),(72,26),(83,30),(90,36),(97,41),
+          (99,45),(86,47),(73,47),(67,53),(54,55),(44,48)], low)
+    poly([(50,31),(58,27),(71,27),(80,32),(87,36),(93,41),(86,44),
+          (72,44),(60,50),(52,46)], underside)
+    for x,y,rx,ry in [(67,40,5,4),(76,37,5,3),(81,42,5,3),(88,40,4,3),(73,47,4,3)]:
+        d.arc((x-rx,y-ry,x+rx,y+ry),182,349,slate[3])
+        d.arc((x-rx,y-ry+1,x+rx,y+ry+1),10,177,slate[1])
+
+    # Forked horns: far branch, near rim and a few worn joints.
+    poly([(43,23),(49,17),(61,16),(67,12),(77,12),(83,8),(86,9),
+          (80,15),(70,18),(64,23),(53,25)], low)
+    d.line([(50,19),(62,18),(69,14),(77,14),(83,10)], fill=face, width=2)
+    poly([(41,19),(49,14),(58,12),(63,6),(67,5),(67,8),(64,12),
+          (76,9),(82,6),(88,2),(91,3),(86,9),(77,14),(63,17),(48,22)], edge)
+    poly([(45,18),(53,14),(62,13),(66,7),(66,9),(64,13),(75,11),
+          (84,7),(89,3),(85,8),(79,12),(67,16),(51,19)], plane)
+    d.line([(48,16),(59,14),(65,11),(72,12),(80,9),(88,4)], fill=ridge)
+    for x,y in [(54,16),(65,14),(75,12),(83,8)]:
+        ln(x,y,x+1,y+2,underside)
+
+    # Ridged mane locks start behind the cheek, with curved wedges and the
+    # incised channels in the reference, not a fan of straight quills.
+    locks = (
+        ([(44,23),(56,24),(68,20),(79,15),(84,14),(79,19),(72,24),(60,29),(52,30)],
+         [(50,25),(59,25),(70,21),(80,16)]),
+        ([(45,27),(57,29),(70,25),(81,21),(88,22),(82,26),(74,29),(61,35),(50,35)],
+         [(50,29),(60,31),(71,27),(84,23)]),
+        ([(46,33),(57,36),(70,34),(81,29),(87,28),(84,33),(74,38),(63,41),(51,40)],
+         [(52,35),(61,38),(73,36),(84,30)]),
+        ([(45,39),(56,43),(68,43),(79,37),(87,36),(83,40),(74,46),(62,48),(51,45)],
+         [(50,41),(57,45),(66,45),(76,42),(84,38)]),
+        ([(42,45),(51,49),(60,51),(74,49),(82,45),(78,51),(69,55),(57,55),(46,53)],
+         [(49,49),(57,53),(67,53),(77,48)]),
+    )
+    for silhouette,cut in locks:
+        poly(silhouette,edge)
+        d.line(cut,fill=underside,width=3,joint="curve")
+        d.line([(x,y-1) for x,y in cut],fill=plane)
+        d.line([(x,y+1) for x,y in cut[:-1]],fill=face)
+
+    # Broad upper lip, hollow mouth, and separately rolled lower jaw. Keep a
+    # single open shadow between the anchored teeth; never paint on white air.
+    poly([(14,28),(20,24),(27,25),(32,23),(40,23),(50,30),(55,37),
+          (54,44),(47,51),(38,54),(23,54),(14,50),(12,45),(15,39)],low)
+    poly([(15,44),(19,41),(28,43),(34,43),(40,40),(42,35),(47,33),(52,36),
+          (52,42),(48,47),(41,52),(30,54),(20,52),(15,50)], edge)
+    poly([(15,45),(20,44),(28,46),(35,45),(43,40),(49,37),(49,41),
+          (45,46),(40,49),(31,51),(24,50),(17,49)], face)
+    d.line([(16,46),(22,47),(31,48),(38,46),(44,43)],fill=plane)
+    d.line([(18,50),(24,51),(31,52),(40,50),(47,46)],fill=underside,width=2)
+
+    # Muzzle is raised at the nostril, then rolls into the eye and cheek.
+    poly([(13,27),(17,23),(24,21),(28,23),(32,24),(35,20),(42,19),
+          (49,22),(52,28),(49,34),(44,38),(36,39),(31,36),(23,33),
+          (18,33),(12,31)],edge)
+    poly([(13,27),(18,23),(24,22),(31,26),(34,25),(37,22),(44,22),
+          (48,25),(49,29),(46,31),(42,32),(37,34),(32,32),(25,30),(20,31),
+          (15,30)],face)
+    poly([(15,26),(19,23),(24,23),(28,25),(34,28),(35,30),(31,29),
+          (27,27),(22,27),(20,29),(15,28)],plane)
+    d.line([(15,27),(19,24),(24,24),(30,27)],fill=ridge)
+    oval(20,25,3,2,underside); oval(20,25,2,1,low)
+    ln(20,23,23,24,worn)
+    d.line([(14,30),(20,31),(24,30),(31,33),(36,35),(40,34)],fill=slate[4])
+    # Individually stepped tooth ends follow the rising muzzle and jaw.
+    for x,y,h in [(16,32,5),(20,33,3),(24,33,3),(28,34,3),(32,36,4),(36,37,4)]:
+        poly([(x,y),(x+3,y),(x+2,y+h),(x+1,y+h-1)],worn)
+        ln(x,y,x+1,y+1,teeth)
+    for x,y,h in [(17,44,5),(21,44,2),(25,45,2),(29,45,2),(33,44,3),(37,43,4)]:
+        poly([(x,y),(x+1,y-h),(x+3,y-h+1),(x+3,y+1)],worn)
+        ln(x+1,y-h,x+2,y-h+1,teeth)
+
+    # One protected eye in profile; a shaped eyelid and brow carry the
+    # expression. Small age-worn highlights read as ceramic, not an emoji.
+    poly([(33,26),(34,21),(38,18),(44,18),(48,20),(49,24),(46,27),
+          (43,28),(37,28),(35,27)],edge)
+    poly([(35,24),(36,21),(39,19),(43,19),(47,21),(47,23),(44,22),
+          (40,22),(37,24)],ridge)
+    d.line([(34,23),(36,20),(41,18),(45,19),(48,21)],fill=worn)
+    poly([(37,24),(40,22),(44,22),(46,24),(43,26),(39,27)],low)
+    oval(41,24,2,2,face); oval(41,24,1,1,low); d.point((40,23),fill=teeth)
+    d.line([(38,28),(43,28),(47,25)],fill=plane)
+    d.line([(45,30),(48,30),(51,33),(52,36),(50,40),(45,44)],fill=plane,width=2)
+    d.line([(49,34),(49,37),(47,40),(42,43)],fill=underside)
+    d.line([(35,19),(36,17),(40,16),(43,17)],fill=plane)
+    d.line([(48,26),(51,24),(55,23),(58,24),(57,26),(53,28)],fill=ridge)
+    d.line([(50,28),(53,28),(57,26)],fill=low)
+
+    # The clay chin beard stays rooted in the jaw, as on the original ridge.
+    for i,(x,y) in enumerate([(18,50),(24,51),(30,52),(36,51)]):
+        tip = x+1+i*2
+        poly([(x,y),(x+5,y-1),(x+5,y+5),(tip,y+10-i),(tip-2,y+9-i),(x-1,y+3)],edge)
+        d.line([(x+1,y),(x+2,y+4),(tip,y+7-i)],fill=plane)
+        d.line([(x+3,y),(x+4,y+4)],fill=underside)
+
+    # Two curved nose whiskers are drawn last so their clay anchors and
+    # the fine highlight at the root are visible at the game scale.
+    for curl in ([(19,24),(14,20),(10,17),(6,14),(2,13),(1,10)],
+                 [(18,27),(13,24),(9,24),(6,24),(3,22),(1,21)]):
+        d.line(curl,fill=edge,width=2,joint="curve")
+        d.line(curl[:4],fill=plane)
+    d.point((19,24),fill=ridge)
+
+
+carved_dragon_head()
 finish()
 
 # Halls' Dragon Wall ends immediately against this particular moon gate.

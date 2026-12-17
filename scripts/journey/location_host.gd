@@ -70,6 +70,7 @@ const SCENE_FILES := {
 const KoiSwim := preload("res://scripts/chapter_03_suzhou/koi_swim.gd")
 const ALIASES := {"S03":"immigration","S05":"baggage_claim","S09-night-street":"night_street","S09-hotel":"hotel_exterior","S09-curb":"nanjing_road_exit","S02":"pudong_terminal","S02-water":"pudong_terminal","S04":"pudong_terminal","S07":"pudong_terminal","S08":"pudong_terminal","customs":"pudong_terminal","corridor":"pudong_terminal"}
 var current: Node2D
+var depth_traveller: Node2D
 var current_key := ""
 var chunks := PackedStringArray()
 const InteractionBubble := preload("res://scripts/journey/interaction_bubble.gd")
@@ -94,6 +95,7 @@ func select(room: String, stage: String = "") -> void:
 	interaction_bubbles.clear()
 	bubble_ids.clear()
 	pedestrian_sprites.clear()
+	depth_traveller = null
 	if key.is_empty():
 		return
 	var path := scene_path(key)
@@ -104,6 +106,7 @@ func select(room: String, stage: String = "") -> void:
 		return
 	current = packed.instantiate() as Node2D
 	add_child(current)
+	depth_traveller = current.find_child("DepthTraveller",true,false) as Node2D
 	chunks = current.get_meta("native_chunks",PackedStringArray())
 	for node in current.find_children("*","Node2D",true,false):
 		if node is InteractionBubble and not node.get_meta("manual_prompt",false):
@@ -175,6 +178,8 @@ func sync_camera(art) -> void:
 	var origin := float(current.get_meta("world_origin_x",0))
 	var horizontal: bool = current.get_meta("scroll_x",true)
 	position = Vector2(origin-art.scroll() if horizontal else 0.0,-art.vertical_scroll())
+	if is_instance_valid(depth_traveller):
+		depth_traveller.track(art,origin)
 	var hotel_street := hotel_street_stage()
 	if hotel_street != null:
 		hotel_street.track(-position,art.feet)

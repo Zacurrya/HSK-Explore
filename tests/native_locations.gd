@@ -123,7 +123,15 @@ func _test() -> void:
 	host.select("day_garden")
 	assert(host.authored_collisions().size()>=3)
 	assert(host.current.get_node("Environment/Expansion/Environment/Ground") is TileMapLayer)
-	assert(host.current.get_node("Environment/Expansion/Environment/Architecture").get_used_cells().size()>100)
+	var expansion := host.current.get_node("Environment/Expansion")
+	var background_walls := expansion.get_node("Environment/Architecture") as TileMapLayer
+	var wall_cells := background_walls.get_used_cells().size()
+	var foot_sorted_walls := 0
+	for object in expansion.get_node("Depth").get_children():
+		var layer := object.get_node_or_null("Architecture") as TileMapLayer
+		if layer!=null:
+			foot_sorted_walls += layer.get_used_cells().size()
+	assert(foot_sorted_walls>0 and wall_cells+foot_sorted_walls>100)
 	assert(host.current.get_node("Environment/Expansion/Environment/Ground").tile_set.resource_path=="res://assets/tilesets/yu_garden.tres")
 	assert(host.dialogue_node("shanghai.fact.garden_origin")!=null)
 	assert(host.nearby_fact(Vector2(704,310))!=null)

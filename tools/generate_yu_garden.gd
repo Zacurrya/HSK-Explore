@@ -8,11 +8,16 @@ const OUTPUT := "res://scenes/chapter_02_shanghai/parts/yu_garden_expansion.tscn
 const TILES := preload("res://assets/tilesets/yu_garden.tres")
 const PEOPLE := preload("res://assets/art/characters/crowds/residents.png")
 const BUBBLE := preload("res://scenes/shared/interaction_bubble.tscn")
+const DEPTH_TRAVELLER := preload("res://scripts/characters/depth_traveller.gd")
 
 func attach(root: Node, parent: Node, node: Node, id: String) -> void:
 	node.name = id
 	parent.add_child(node)
 	node.owner = root
+
+func _paint_cell(layer: TileMapLayer, cell: Array) -> void:
+	var source_id := int(cell[4]) if cell.size() > 4 else 0
+	layer.set_cell(Vector2i(int(cell[0]),int(cell[1])),source_id,Vector2i(int(cell[2]),int(cell[3])))
 
 func _run() -> void:
 	# Prevent overwriting a designer's existing scene. Rename its backup before regeneration.
@@ -22,16 +27,44 @@ func _run() -> void:
 	var recipe: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(RECIPE))
 	var root := Node2D.new()
 	root.name = "yu_garden_expansion"
+	root.y_sort_enabled = true
 	root.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	for id in ["Environment","NPCs","Collisions","Objectives","SpawnPoints","Exits"]:
 		attach(root,root,Node2D.new(),id)
-	var environment := root.get_node("Environment")
+	var environment := root.get_node("Environment") as Node2D
+	environment.z_index = -1
+	var people := root.get_node("NPCs") as Node2D
+	people.y_sort_enabled = true
+	var depth := Node2D.new()
+	depth.y_sort_enabled = true
+	attach(root,root,depth,"Depth")
+	attach(root,depth,DEPTH_TRAVELLER.new(),"DepthTraveller")
+	var moved := {}
+	var depth_signs := {}
+	for object in recipe.depth_objects:
+		var anchor := Node2D.new()
+		anchor.position = Vector2(object.at[0],object.at[1])
+		attach(root,depth,anchor,object.name)
+		for index in object.get("signs",[]):
+			depth_signs[int(index)] = anchor
+		for id in object.layers:
+			var layer := TileMapLayer.new()
+			layer.tile_set = TILES
+			layer.position = -anchor.position
+			if not moved.has(id):
+				moved[id] = []
+			for cell in recipe.layers[id]:
+				var xy := [cell[0],cell[1]]
+				if xy in object.layers[id]:
+					_paint_cell(layer,cell)
+					moved[id].append(xy)
+			attach(root,anchor,layer,id)
 	for id in recipe.layers:
 		var layer := TileMapLayer.new()
 		layer.tile_set = TILES
 		for cell in recipe.layers[id]:
-			var source_id := int(cell[4]) if cell.size() > 4 else 0
-			layer.set_cell(Vector2i(int(cell[0]),int(cell[1])),source_id,Vector2i(int(cell[2]),int(cell[3])))
+			if [cell[0],cell[1]] not in moved.get(id,[]):
+				_paint_cell(layer,cell)
 		attach(root,environment,layer,id)
 	for item in recipe.props:
 		var sprite := TextureRect.new()
@@ -66,7 +99,10 @@ func _run() -> void:
 		sign.add_theme_constant_override("outline_size",3)
 		sign.add_theme_font_size_override("font_size",12)
 		sign.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		attach(root,environment,sign,"Sign"+str(sign_index))
+		var parent: Node2D = depth_signs.get(sign_index,environment)
+		if parent!=environment:
+			sign.position -= parent.position
+		attach(root,parent,sign,"Sign"+str(sign_index))
 		sign_index += 1
 	for item in recipe.actors:
 		var actor := Node2D.new()

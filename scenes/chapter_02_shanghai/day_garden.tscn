@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://scenes/chapter_02_shanghai/parts/yu_garden_expansion.tscn" id="ShanghaiExpansion"]
 
 [node name="DayGarden" type="Node2D" unique_id=48865306]
+y_sort_enabled = true
 texture_filter = 1
 metadata/native_chunks = PackedStringArray("airport_floor", "riverside_day_garden", "shanghai_native")
 metadata/world_origin_x = 0
@@ -15,11 +16,13 @@ metadata/world_height = 832
 metadata/native_click_navigation = true
 
 [node name="Environment" type="Node2D" parent="." unique_id=1792871979]
+y_sort_enabled = true
 
 [node name="Expansion" parent="Environment" unique_id=1523887949 instance=ExtResource("ShanghaiExpansion")]
 position = Vector2(0, 0)
 
 [node name="NPCs" type="Node2D" parent="." unique_id=2103395856]
+y_sort_enabled = true
 
 [node name="MrWu" type="Node2D" parent="NPCs" unique_id=218093291]
 position = Vector2(582, 234)
