@@ -1,5 +1,6 @@
 extends Node2D
 ## Draft-only state. Compiled campaign stages and save files remain untouched.
+const Cues := preload("res://scripts/journey/interaction_cues.gd")
 const Book := preload("res://scripts/journey/word_book.gd")
 const Traveller := preload("res://scripts/characters/traveller.gd")
 const Rail := preload("res://scenes/chapter_09_chongqing/liziba_preview.tscn")
@@ -170,27 +171,18 @@ func enter(room: String, spawn: String) -> void:
 		markers[String(marker.name)] = marker.position
 		# The compass gives guidance, so do not hang a permanent beacon on
 		# every road exit. Existing preview rooms retain their current UI.
-		if room!=bike.ROAD:_ping(marker,Color("#ffc373"))
+		if room!=bike.ROAD:
+			Cues.attach(marker,Cues.PATH)
 	for key in ["RevealPoint"]+scopes[room].get("fixtures",{}).keys():
 		var point: Marker2D = locations.current.get_node_or_null("EncounterAnchors/"+key)
 		if point!=null:
 			markers[key] = point.position
-			_ping(point,Color("#8ce7df"))
+			Cues.attach(point,Cues.GLINT)
 	inn.arrive(self)
 	$Street.show()
 	$HUD.show()
 	frame_distance = 0
 	_hud()
-
-func _ping(marker: Marker2D, color: Color) -> void:
-	# Draw a marker on the authored interaction point without altering the fixture.
-	var chevron := Polygon2D.new()
-	chevron.position = Vector2(0,-15)
-	chevron.color = color
-	chevron.polygon = PackedVector2Array([Vector2(-8,-6),Vector2(0,-2),Vector2(8,-6),Vector2(8,-1),Vector2(0,4),Vector2(-8,-1)])
-	chevron.name = "PreviewChevron"
-	chevron.z_index = 4
-	marker.add_child(chevron)
 
 func _promenade() -> void:
 	var hosts: Node = locations.current.get_node_or_null("Promenades")
@@ -268,11 +260,11 @@ func frame() -> void:
 		var authored: Node = locations.current.get_node_or_null(group)
 		if is_instance_valid(authored):
 			for target in authored.get_children():
-				var mark := target.get_node_or_null("PreviewChevron") as Polygon2D
-				if mark!=null:
-					# On the inn return spawn, the chevron used to sit on the traveller’s hair.
-					var minimum := USE_RADIUS if target.name=="to_inn" else 22.0
-					mark.visible = markers.has(String(target.name)) and art.feet.distance_to(target.position)>minimum
+				if target is Marker2D:
+					var enabled := markers.has(String(target.name))
+					if target.name=="to_inn" and art.feet.distance_to(target.position)<=USE_RADIUS:
+						enabled = false
+					Cues.refresh(target,art.feet,enabled)
 	var p:Vector2 = art.feet
 	var dim:Vector2 = locations.authored_world_size()
 	# Let a traveller taking the central path see the whole clock above them.
@@ -548,7 +540,7 @@ func _hud() -> void:
 		if food.completed(self,"serve_two_tables") and not markers.has("hotpot_seat"):
 			var seat: Marker2D = locations.current.get_node("EncounterAnchors/hotpot_seat")
 			markers.hotpot_seat = seat.position
-			_ping(seat,Color("#8ce7df"))
+			Cues.attach(seat,Cues.GLINT)
 		if food.completed(self,"share_hotpot"):goal = "Follow the Jiefangbei sign outside to the clock tower."
 		elif food.completed(self,"serve_two_tables"):goal = "Sit down for hotpot between the tables, or head outside."
 		elif food.completed(self,"cook_listen_order"):goal = "Listen to the order at each of the two tables."

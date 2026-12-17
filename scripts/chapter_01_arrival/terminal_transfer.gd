@@ -1,6 +1,6 @@
 extends RefCounted
 ## One story beat, three physical routes. The native exit closest to the
-## traveller owns the chevron, E/A prompt and destination landing.
+## traveller owns the path cue, E/A prompt and destination landing.
 var connector := ""
 
 func follow(game) -> void:

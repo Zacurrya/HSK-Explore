@@ -69,7 +69,7 @@ func _near() -> bool:
 func _update_interaction() -> void:
 	game.encounter_index = -1
 	if game.current.get("source","") in ["S05","S06-exit"]:
-		# The interaction button replaces the overhead arrow at the destination.
+		# The interaction button replaces the overhead cue at the destination.
 		game.art.marker = 0 if _near() else game.current.x
 	nearby_fact = {}
 	nearby_guide = null

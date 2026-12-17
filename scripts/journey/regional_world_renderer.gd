@@ -11,6 +11,7 @@ var district := preload("res://scripts/chapter_03_suzhou/district_art.gd").new()
 var suzhou := preload("res://scripts/chapter_03_suzhou/suzhou_art.gd").new()
 var departed := false
 var exits: Array = []
+var return_gate: Marker2D
 const METRO := preload("res://assets/art/props/shanghai_metro.png")
 const HOTEL := preload("res://assets/art/props/hotel_and_shop.png")
 const TERMINAL := preload("res://assets/art/props/airport_native.png")
@@ -58,7 +59,7 @@ func draw(a) -> void:
 		"day_suzhou_garden","day_suzhou_pond":
 			if not departed:
 				tao(a,follow,direction,int(time*10)%4 if walking else 0)
-			return # Native garden geometry; exits use the existing chevrons.
+			return # Native garden geometry; exits use the shared path markers.
 		"day_cycle":
 			a.layout_chunk("shanghai_cycleway",cycle_layout.bind(a))
 		"day_express":

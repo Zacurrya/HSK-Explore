@@ -280,9 +280,10 @@ for x in range(0,128,6):bough(x,55,10,jade)
 canvas("return")
 for size,c in ((15,ink),(13,ash),(12,walnut),(10,"#544947")):
     d.polygon([(16-size,16),(16,16-size),(16+size,16),(16,16+size)],c)
-for y in (12,17):
-    l(10,y,16,y+4,sun,2)
-    l(16,y+4,22,y,sun,2)
+# Plum blossom inlay; the live exit cue owns wayfinding.
+for u,v in ((16,11),(11,15),(21,15),(13,20),(19,20)):
+    oval(u-2,v-2,4,4,sun)
+r(15,15,3,3,sun)
 canvas("corner")
 for i in range(3):
     oval(3+8*i,17,10,6,"#335144"); oval(3+8*i,16,9,5,"#799b47")

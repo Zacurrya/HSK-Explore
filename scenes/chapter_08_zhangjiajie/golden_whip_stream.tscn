@@ -17,7 +17,7 @@
 [ext_resource type="Texture2D" path="res://assets/art/props/zhangjiajie/golden_whip_bank_1.png" id="golden_whip_bank_1"]
 [ext_resource type="Texture2D" path="res://assets/art/props/zhangjiajie/golden_whip_bank_2.png" id="golden_whip_bank_2"]
 [ext_resource type="Texture2D" path="res://assets/art/props/zhangjiajie/golden_whip_bank_3.png" id="golden_whip_bank_3"]
-[ext_resource type="Texture2D" path="res://assets/art/props/zhangjiajie/marker.png" id="marker"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/interaction_path.png" id="interaction_path"]
 
 [node name="golden_whip_stream" type="Node2D" ]
 metadata/world_width = 1536
@@ -402,8 +402,8 @@ metadata/destination = "wulingyuan_south_gate"
 [node name="Beacon" type="Sprite2D" parent="Exits/Previous"]
 position = Vector2(0, -24)
 z_index = 8
-texture = ExtResource("marker")
-scale = Vector2(0.62, 0.62)
+texture_filter = 1
+texture = ExtResource("interaction_path")
 
 [node name="Next" type="Marker2D" parent="Exits"]
 position = Vector2(1460, 290)
@@ -412,8 +412,8 @@ metadata/destination = "shuirao_simen"
 [node name="Beacon" type="Sprite2D" parent="Exits/Next"]
 position = Vector2(0, -24)
 z_index = 8
-texture = ExtResource("marker")
-scale = Vector2(0.62, 0.62)
+texture_filter = 1
+texture = ExtResource("interaction_path")
 
 [node name="Ground" type="TileMapLayer" parent="Environment"]
 z_index = -6

@@ -1,4 +1,5 @@
 extends Node2D
+const Cues := preload("res://scripts/journey/interaction_cues.gd")
 ## Local released-to-preview route. No save write, no edits to Journey state.
 signal route_exited(destination: String)
 signal room_changed(destination: String)
@@ -88,6 +89,8 @@ func open_room(id: String, enter := "StreetEntry") -> void:
 		train.position.x = -72.0+railway_time*4.75 if id=="cq_liziba_viewpoint" else 20.0
 	ride_time = -1.0
 	nearest = null
+	for anchor: Marker2D in space.get_node("Exits").get_children():
+		Cues.attach(anchor,Cues.GLINT if anchor.name=="WatchTrain" else Cues.PATH)
 	title.text = space.get_meta("title")
 	cue.text = space.get_meta("hint")
 	if is_instance_valid(touch):
@@ -162,6 +165,7 @@ func _update_target() -> void:
 	nearest = null
 	var best := 34.0
 	for m: Marker2D in space.get_node("Exits").get_children():
+		Cues.refresh(m,feet)
 		var d := feet.distance_to(m.position)
 		if d<best:
 			nearest = m

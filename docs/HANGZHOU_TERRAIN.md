@@ -33,7 +33,7 @@ walking rooms can also be opened separately from Scene Preview.
   before departure for Huangshan. The two road scenes are short travel
   transitions, not literal road maps or cycling directions.
 
-The brass double chevrons indicate a return path. Each native previous marker
+The doorway cue over a plum-blossom inlay marks an open return path. Each native previous marker
 can only return to its immediate predecessor; the moped legs are not rewound.
 On a return trip the player reappears by the right doorway. Existing room
 saves use the original room ID and the safe arrival marker. No new save

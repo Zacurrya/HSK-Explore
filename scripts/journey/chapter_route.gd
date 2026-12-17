@@ -89,6 +89,7 @@ func enter(id: String, restoring := false, from_previous := false) -> void:
 	suzhou.enter(self)
 	a.reader.configure(data.get("reader",""),a.elapsed,restoring)
 	a.day.exits = data.get("exits",[])
+	a.day.return_gate = _return_gate()
 	# The inn is an optional doorway, not a second numbered story route.
 	if data.has("lodging") and (id!="ceramics_district" or not game.book.file.get_value("book","potters_rested",false)):
 		a.day.exits = [{"to":data.lodging,"x":0,"y":0}]
@@ -307,15 +308,21 @@ func near_visitor() -> Dictionary:
 				return visitor
 	return {}
 
-func near_exit() -> String:
-	# A chapter room can point back to its immediate predecessor without replaying
-	# that room's objectives or opting into the Suzhou open-route dialogue branch.
+func _return_gate() -> Marker2D:
+	# A chapter room can point back to its immediate predecessor. The path
+	# icon must never advertise an inactive marker or skip a chapter.
 	if int(data.get("chapter",0)) in [4,5,6,7] and is_instance_valid(game.art.locations.current):
 		var gate := game.art.locations.current.get_node_or_null("Exits/Previous") as Marker2D
-		if gate != null and game.art.feet.distance_to(gate.position)<32:
+		if gate != null:
 			var back := String(gate.get_meta("destination",""))
 			if stops.has(back) and stops[back].get("next","")==stage:
-				return back
+				return gate
+	return null
+
+func near_exit() -> String:
+	var back := _return_gate()
+	if back!=null and game.art.feet.distance_to(back.position)<32:
+		return String(back.get_meta("destination"))
 	for gate in game.art.day.exits:
 		if game.art.feet.distance_to(Vector2(gate.x,gate.y))<32:
 			return gate.to

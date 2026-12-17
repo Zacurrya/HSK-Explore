@@ -21,7 +21,7 @@ stone, wisteria, lattice and pavilion are original pixel assets.
   in `scenes/chapter_03_suzhou/`. The authored nodes are the source at runtime.
   Keep feet collision rectangles aligned with the top of the steps and shores.
   Lin Tao now follows the walked path rather than cutting straight over water.
-- Keep the entrance chevron on the stairs, separate from the visitor’s orange
+- Keep the doorway icon on the stairs, separate from the visitor’s orange
   bubble. The original interaction points, return spawns, market and canal links
   remain intact. The visitor has the original hanfu sprite and a 38 × 57 footprint.
 - `assets/tilesets/suzhou_garden.tres` source 0: nearest, 32 px, no margin or

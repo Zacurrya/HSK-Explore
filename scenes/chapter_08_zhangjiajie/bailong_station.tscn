@@ -12,7 +12,7 @@
 [ext_resource type="Texture2D" path="res://assets/art/props/zhangjiajie/scrub_1.png" id="scrub_1"]
 [ext_resource type="Texture2D" path="res://assets/art/props/zhangjiajie/scrub_0.png" id="scrub_0"]
 [ext_resource type="Texture2D" path="res://assets/art/props/zhangjiajie/shadow.png" id="shadow"]
-[ext_resource type="Texture2D" path="res://assets/art/props/zhangjiajie/marker.png" id="marker"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/interaction_path.png" id="interaction_path"]
 
 [node name="bailong_station" type="Node2D" ]
 metadata/world_width = 960
@@ -224,8 +224,8 @@ metadata/destination = "shuirao_simen"
 [node name="Beacon" type="Sprite2D" parent="Exits/Previous"]
 position = Vector2(0, -24)
 z_index = 8
-texture = ExtResource("marker")
-scale = Vector2(0.62, 0.62)
+texture_filter = 1
+texture = ExtResource("interaction_path")
 
 [node name="Next" type="Marker2D" parent="Exits"]
 position = Vector2(640, 1164)
@@ -234,8 +234,8 @@ metadata/destination = "yuanjiajie_ridge"
 [node name="Beacon" type="Sprite2D" parent="Exits/Next"]
 position = Vector2(0, -24)
 z_index = 8
-texture = ExtResource("marker")
-scale = Vector2(0.62, 0.62)
+texture_filter = 1
+texture = ExtResource("interaction_path")
 
 [node name="Ground" type="TileMapLayer" parent="Environment"]
 z_index = -6

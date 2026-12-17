@@ -1,4 +1,5 @@
 extends Node2D
+const Cues := preload("res://scripts/journey/interaction_cues.gd")
 const PixelUI := preload("res://scripts/ui/pixel_ui.gd")
 const PreviewStrip := preload("res://scenes/ui/scene_preview_strip.tscn")
 const PreviewCatalog := preload("res://scripts/journey/scene_preview_catalog.gd")
@@ -416,22 +417,23 @@ func _choose(index: int, introduction := false) -> void:
 
 func _bubble_guide() -> void:
 	_clear()
-	_panel(Rect2(116,116,408,218))
-	_label(book.route.bubbles.title,Rect2(126,125,388,22),13,MINT)
+	_panel(Rect2(116,81,408,253))
+	_label(book.route.bubbles.title,Rect2(126,90,388,22),13,MINT)
 	var icons := Control.new()
 	icons.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ui.add_child(icons)
-	var kinds := ["orange","blue","white","arrow"]
+	var kinds := ["orange","blue","white","glint","path"]
 	icons.draw.connect(func():
 		for i in kinds.size():
-			if kinds[i]=="arrow":
-				Art.chevron(icons,Vector2(143,269),Color.WHITE)
+			var at := Vector2(143,132+i*35)
+			if kinds[i] in ["glint","path"]:
+				Cues.paint(icons,at,Cues.GLINT if kinds[i]=="glint" else Cues.PATH)
 			else:
-				Art.draw_bubble(icons,Vector2(143,167+i*35),kinds[i])
+				Art.draw_bubble(icons,at,kinds[i])
 	)
 	for i in kinds.size():
 		var kind: String = kinds[i]
-		var y := 154+i*35
+		var y := 119+i*35
 		_label(kind.capitalize(),Rect2(161,y,62,26),12,Art.BUBBLE_COLORS.get(kind,Color.WHITE))
 		_label(book.route.bubbles[kind],Rect2(233,y-4,273,34),12)
 		(ui.get_child(-1) as Label).horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -442,6 +444,7 @@ const ARRIVAL_DOOR := "Environment/pudong_rest_area/Environment/Onward/"
 
 func _enter() -> void:
 	art.day.exits = []
+	art.day.return_gate = null
 	current = book.route.stops[stop].duplicate()
 	current.x += Art.zone(current.source)*640
 	book.remember(current.source)
@@ -503,6 +506,7 @@ func _hud() -> void:
 		if attendant != null:
 			art.attendant_feet = art.locations.dialogue_position(attendant)
 	music.volume_db = walking_music_db
+	art.marker_cue = Cues.objective(current,art)
 	art.marker = 0 if current.source=="S02" else current.x
 	if current.source in ["S05","S06","S06-exit"]:
 		art.marker_y = 100.0 if current.source=="S06-exit" else 350.0

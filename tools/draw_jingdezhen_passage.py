@@ -368,14 +368,14 @@ def facade():
             box(x+1,0,4,5,'#395262')
             box(x+1,0,1,4,'#7b92a0')
     part('Returns',96,64)
-    # Recessed south threshold; indigo runner, brass chevron inlay.
+    # Recessed south threshold; indigo runner, brass fret inlay.
     box(7,6,82,58,ink)
     box(10,7,76,57,cobalt)
     for x in [12,80]:
         box(x,9,4,54,blue)
         box(x+1,9,1,54,ice)
-    for y in [17,25]:
-        line([(37,y),(48,y+7),(59,y)],sun,3)
+    for x in [28,44,60]:
+        line([(x,28),(x,17),(x+10,17),(x+10,27),(x+5,27),(x+5,22)],sun,2)
     for y in [44,51,58]:
         timber(8,y,80,7)
     part('Runner',64,64)
@@ -384,7 +384,8 @@ def facade():
     for x in [10,50]:
         box(x,0,4,55,oak)
         box(x+1,0,1,55,sun)
-    line([(22,37),(32,30),(42,37)],'#ffda9b',2)
+    line([(24,34),(32,28),(40,34),(32,40),(24,34)],'#ffda9b',2)
+    box(30,32,4,4,sun)
     box(11,53,42,2,sun)
     for x in range(8,56,4):
         box(x,58,2,4,oak)

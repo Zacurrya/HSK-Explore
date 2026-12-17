@@ -14,7 +14,7 @@
 [ext_resource type="Texture2D" path="res://assets/art/props/zhangjiajie/scrub_3.png" id="scrub_3"]
 [ext_resource type="Texture2D" path="res://assets/art/props/zhangjiajie/scrub_1.png" id="scrub_1"]
 [ext_resource type="Texture2D" path="res://assets/art/props/zhangjiajie/scrub_0.png" id="scrub_0"]
-[ext_resource type="Texture2D" path="res://assets/art/props/zhangjiajie/marker.png" id="marker"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/interaction_path.png" id="interaction_path"]
 
 [node name="wulingyuan_south_gate" type="Node2D" ]
 metadata/world_width = 960
@@ -270,8 +270,8 @@ metadata/destination = "tianmen_ladder"
 [node name="Beacon" type="Sprite2D" parent="Exits/Trip"]
 position = Vector2(0, -24)
 z_index = 8
-texture = ExtResource("marker")
-scale = Vector2(0.62, 0.62)
+texture_filter = 1
+texture = ExtResource("interaction_path")
 
 [node name="FromTianmen" type="Marker2D" parent="SpawnPoints"]
 position = Vector2(238, 397)
@@ -292,8 +292,8 @@ metadata/destination = "golden_whip_stream"
 [node name="Beacon" type="Sprite2D" parent="Exits/Next"]
 position = Vector2(0, -24)
 z_index = 8
-texture = ExtResource("marker")
-scale = Vector2(0.62, 0.62)
+texture_filter = 1
+texture = ExtResource("interaction_path")
 
 [node name="Ground" type="TileMapLayer" parent="Environment"]
 z_index = -6

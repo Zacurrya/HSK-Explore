@@ -6,7 +6,7 @@ The player arrives at Suzhou Station, reads the exit signs and meets Lin Tao at 
 | --- | --- |
 | Suzhou Station | Store or retrieve the suitcase using locker A12 or the luggage app inside the station. Take the right exit. |
 | South Square | Use Taxi on the phone to call a cab and see the entrance cinematic, or take the walking route on the right. The station door is on the left. |
-| Southern approach | Follow the east bank north to meet Tao. Two bridges link Xuanqiao and Dingxiang alleys to the west bank. Return to the station from the southeast chevron. |
+| Southern approach | Follow the east bank north to meet Tao. Two bridges link Xuanqiao and Dingxiang alleys to the west bank. Return to the station from the southeast doorway icon. |
 | Pingjiang Road | Meet Tao. On the north bank go west for Shuangta noodles or east for the garden moon gate. Three stone bridges cross to the fruit stalls and canal painter on the south bank. |
 | Shuangta Market | Find the noodle counter and order a bowl. Leave through the alley to approach the garden from the market side, or return to the bridge. |
 | Garden entrance | Read the opening and closing signs and ask about entry. Take the passage to the pond or return to the market or bridge. |

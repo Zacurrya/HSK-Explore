@@ -401,10 +401,7 @@ def tower():
             for y in (1,66):
                 box(x-1,y,13,12,GOLD if n<2 else ICE,INK)
                 box(x+2,y+2,7,3,PAPER)
-        for y in (30,46):
-            s=1 if up else -1
-            line([(38,y+5*s),(48,y-3*s),(58,y+5*s)], INK,5)
-            line([(38,y+4*s),(48,y-4*s),(58,y+4*s)], PAPER,2)
+        # Keep treads clear. Only a live, usable link gets a shared path cue.
         save(["stairs_up","stairs_down","escalator_up","escalator_down"][n])
     start(768,64)
     river(0,0,768,64)

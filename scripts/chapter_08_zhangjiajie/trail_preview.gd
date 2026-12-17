@@ -1,4 +1,5 @@
 extends Control
+const Cues := preload("res://scripts/journey/interaction_cues.gd")
 ## Save-isolated playable route. No chapter unlock or campaign save mutation.
 const Book := preload("res://scripts/journey/word_book.gd")
 const Traveller := preload("res://scripts/characters/traveller.gd")
@@ -186,7 +187,8 @@ func find_active() -> void:
 			p.z_index = 6 if p.position.y>traveller.position.y else 4
 			p.get_node("InteractionBubble").set_prompt(dist<155)
 		if p.has_node("Beacon"):
-			p.get_node("Beacon").visible = absf(p.position.x-traveller.position.x)>15 or absf(p.position.y-traveller.position.y)>30
+			var cue := p.get_node("Beacon") as Sprite2D
+			cue.visible = Cues.clear_of_player(p.position+cue.position,traveller.position)
 		if dist < best:
 			active = p
 			best = dist

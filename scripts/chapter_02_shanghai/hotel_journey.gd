@@ -197,7 +197,7 @@ func _night_walk_hud() -> void:
 	game._hud()
 	game.art.marker_y = game.current.y
 	if game.art.room=="convenience_store":
-		# Renderer expects a foot point. The saved chevron is its actual tip.
+		# Renderer expects a foot point. The legacy Marker2D stores the cue centre.
 		var tip: Vector2 = game.art.location_point("Objectives/"+game.current.source+"/Chevron",Vector2.ZERO)
 		if tip!=Vector2.ZERO:
 			game.art.marker = tip.x

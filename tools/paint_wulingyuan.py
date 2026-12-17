@@ -245,11 +245,6 @@ for x in [31,141]:
 box(198,63,8,5,'ffeb9e');box(4,55,5,5,'c74a2a')
 box(48,1,73,8,'8faaa1');box(52,2,65,3,'d3dfca')
 save('valley_shuttle')
-canvas(32,32)
-poly([(1,7),(15,15),(30,7),(30,15),(15,25),(1,15)],'582f32')
-poly([(3,8),(15,16),(28,8),(28,14),(15,22),(3,14)],'ffae43')
-line(4,8,15,15,'fff2af',2);line(15,15,27,8,'fff2af',2)
-save('marker')
 canvas(36,10);oval(18,5,17,4,(10,23,31,85));save('shadow')
 
 # Atlas rows: 0–1 materials; 2–4 edge masks; 5 inside joints; 6 railings, marker & ford.
