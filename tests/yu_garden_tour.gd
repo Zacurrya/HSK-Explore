@@ -168,17 +168,18 @@ func _cards(holding: Vector2) -> void:
 		_ticks(2)
 		assert(tour.party[0].position==holding,"Left before lesson ended")
 		var field = game.ui.find_children("*","LineEdit",true,false)
-		if not field.is_empty():
+		# A sentence builder now also has an inline LineEdit for picking tiles.
+		if game.ui.has_node("Slot0"):
+			for word in game.exercise.tiles:
+				game._append_tile(word)
+			game._submit_sentence()
+		elif not field.is_empty():
 			var answer: String = game.answer
 			if game.ui.find_children("*","Button",true,false).any(func(b): return b.text=="Show answer"):
 				for beat in game.chapter.data.beats:
 					if beat[0]=="compose":
 						answer = "".join(beat[2])
 			field[0].text_submitted.emit(answer)
-		elif game.ui.has_node("Slot0"):
-			for word in game.exercise.tiles:
-				game._append_tile(word)
-			game._submit_sentence()
 		else:
 			for button in game.ui.find_children("*","Button",true,false):
 				if button.text=="Continue" and button.is_visible_in_tree():
