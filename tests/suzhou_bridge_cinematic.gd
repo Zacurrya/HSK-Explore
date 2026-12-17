@@ -19,7 +19,7 @@ func _test() -> void:
 	game.chapter.active = true
 	game.chapter.enter("together",true)
 	var su = game.chapter.suzhou
-	await su._bridge(true)
+	await su._bridge()
 	var view = su.view
 	assert(view.scene_file_path.ends_with("bridge_escape_cinematic.tscn"))
 	assert(view.shot==4 and view.portrait.visible)
@@ -67,10 +67,14 @@ func _test() -> void:
 		assert(view.rotor.playing)
 	_next().pressed.emit()
 	Engine.time_scale = 7
-	await create_timer(4.69).timeout
+	# Observe real shot transitions rather than guessing a frame from timing.
+	var deadline := Time.get_ticks_msec() + 10000
+	while view.shot != 1 and Time.get_ticks_msec() < deadline:
+		await process_frame
 	assert(view.shot==1 and view.rope==1.0 and view.lift==67.0)
 	assert(not view.portrait.visible)
-	await create_timer(4.27).timeout
+	while (view.shot!=2 or _next()==null) and Time.get_ticks_msec() < deadline:
+		await process_frame
 	assert(view.shot==2 and _next()!=null)
 	assert(_card(su.data.farewell[-1]))
 	_next().pressed.emit()
