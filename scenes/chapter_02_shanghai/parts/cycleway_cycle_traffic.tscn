@@ -1,0 +1,78 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/chapter_02_shanghai/cycle_lane_traffic.gd" id="LaneScript"]
+[ext_resource type="Texture2D" path="res://assets/art/vehicles/cycle_traffic.png" id="Riders"]
+
+[sub_resource type="Curve2D" id="East"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -64, 0, 0, 0, 0, 0, 704, 0)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="West"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 704, 0, 0, 0, 0, 0, -64, 0)
+}
+point_count = 2
+
+[node name="CycleLaneTraffic" type="Node2D"]
+texture_filter = 1
+script = ExtResource("LaneScript")
+
+[node name="East" type="Path2D" parent="."]
+position = Vector2(0, 297)
+curve = SubResource("East")
+
+[node name="SageCommuter" type="PathFollow2D" parent="East"]
+position = Vector2(160, 0)
+progress = 224.0
+rotates = false
+metadata/pace = 96.0
+
+[node name="Rider" type="Sprite2D" parent="East/SageCommuter"]
+position = Vector2(0, -36)
+texture = ExtResource("Riders")
+hframes = 4
+frame = 1
+
+[node name="BlueCourier" type="PathFollow2D" parent="East"]
+position = Vector2(488, 0)
+progress = 552.0
+rotates = false
+metadata/pace = 90.0
+
+[node name="Rider" type="Sprite2D" parent="East/BlueCourier"]
+position = Vector2(0, -36)
+texture = ExtResource("Riders")
+hframes = 4
+frame = 2
+
+[node name="West" type="Path2D" parent="."]
+position = Vector2(0, 270)
+curve = SubResource("West")
+
+[node name="YellowCourier" type="PathFollow2D" parent="West"]
+position = Vector2(351, 0)
+progress = 353.0
+rotates = false
+metadata/pace = 87.0
+
+[node name="Rider" type="Sprite2D" parent="West/YellowCourier"]
+position = Vector2(0, -36)
+texture = ExtResource("Riders")
+hframes = 4
+frame = 0
+flip_h = true
+
+[node name="RedCommuter" type="PathFollow2D" parent="West"]
+position = Vector2(643, 0)
+progress = 61.0
+rotates = false
+metadata/pace = 100.0
+
+[node name="Rider" type="Sprite2D" parent="West/RedCommuter"]
+position = Vector2(0, -36)
+texture = ExtResource("Riders")
+hframes = 4
+frame = 3
+flip_h = true

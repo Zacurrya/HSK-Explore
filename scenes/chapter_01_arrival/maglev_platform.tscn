@@ -7,6 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://xtoob0one3u0" path="res://assets/art/characters/crowds/pudong_people.png" id="R5"]
 [ext_resource type="Texture2D" uid="uid://b87dmdkyuikro" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
 
+[ext_resource type="PackedScene" path="res://scenes/shared/rolling_stock/maglev_platform_stock.tscn" id="RollingStock"]
+
 [sub_resource type="AtlasTexture" id="Atlas1"]
 atlas = ExtResource("R3")
 region = Rect2(256, 96, 32, 96)
@@ -375,13 +377,7 @@ mouse_filter = 2
 texture = SubResource("Atlas20")
 expand_mode = 1
 
-[node name="Train" type="TextureRect" parent="Environment" unique_id=389310044]
-offset_left = 56.0
-offset_top = 88.0
-offset_right = 640.0
-offset_bottom = 204.0
-mouse_filter = 2
-texture = ExtResource("R4")
+[node name="RollingStock" parent="Environment" instance=ExtResource("RollingStock")]
 
 [node name="Carriage1" type="Node2D" parent="Environment" unique_id=216889630]
 position = Vector2(270, 48)
@@ -392,11 +388,19 @@ offset_bottom = 1.0
 mouse_filter = 2
 color = Color(0.454902, 0.521569, 0.607843, 1)
 
+[node name="TextPlate" type="ColorRect" parent="Environment/Carriage1"]
+offset_left = 3.0
+offset_top = 49
+offset_right = 31.0
+offset_bottom = 69
+mouse_filter = 2
+color = Color(0.095, 0.133, 0.177, 1)
+
 [node name="Text" type="Label" parent="Environment/Carriage1" unique_id=46754677]
 offset_left = 10.0
-offset_top = 109.0
+offset_top = 51.0
 offset_right = 24.0
-offset_bottom = 131.0
+offset_bottom = 73.0
 theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 14
@@ -411,11 +415,19 @@ offset_bottom = 1.0
 mouse_filter = 2
 color = Color(0.454902, 0.521569, 0.607843, 1)
 
+[node name="TextPlate" type="ColorRect" parent="Environment/Carriage2"]
+offset_left = 3.0
+offset_top = 49
+offset_right = 31.0
+offset_bottom = 69
+mouse_filter = 2
+color = Color(0.095, 0.133, 0.177, 1)
+
 [node name="Text" type="Label" parent="Environment/Carriage2" unique_id=1715883004]
 offset_left = 10.0
-offset_top = 109.0
+offset_top = 51.0
 offset_right = 24.0
-offset_bottom = 131.0
+offset_bottom = 73.0
 theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 14
@@ -430,11 +442,19 @@ offset_bottom = 1.0
 mouse_filter = 2
 color = Color(0.454902, 0.521569, 0.607843, 1)
 
+[node name="TextPlate" type="ColorRect" parent="Environment/Carriage3"]
+offset_left = 3.0
+offset_top = 49
+offset_right = 31.0
+offset_bottom = 69
+mouse_filter = 2
+color = Color(0.095, 0.133, 0.177, 1)
+
 [node name="Text" type="Label" parent="Environment/Carriage3" unique_id=2019282064]
 offset_left = 10.0
-offset_top = 109.0
+offset_top = 51.0
 offset_right = 24.0
-offset_bottom = 131.0
+offset_bottom = 73.0
 theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 14

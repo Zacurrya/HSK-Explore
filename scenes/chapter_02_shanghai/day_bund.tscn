@@ -1,5 +1,6 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=6 format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/chapter_02_shanghai/parts/bund_cycle_traffic.tscn" id="CycleTraffic"]
 [ext_resource type="PackedScene" path="res://scenes/chapter_02_shanghai/parts/bund_promenade_expansion.tscn" id="ShanghaiExpansion"]
 [ext_resource type="PackedScene" path="res://scenes/chapter_02_shanghai/parts/bund_city.tscn" id="BundCity"]
 [ext_resource type="Font" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
@@ -62,6 +63,8 @@ position = Vector2(597, 290)
 [node name="Expansion" parent="Environment" instance=ExtResource("ShanghaiExpansion")]
 
 [node name="CitySide" parent="Environment" instance=ExtResource("BundCity")]
+
+[node name="CycleLaneTraffic" parent="Environment" instance=ExtResource("CycleTraffic")]
 
 [node name="PromenadeWalker1" type="Node2D" parent="NPCs"]
 position = Vector2(142, 238)

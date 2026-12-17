@@ -36,8 +36,8 @@ func _maglev_interact() -> void:
 			_maglev_interact()
 		MaglevPhase.TICKET:
 			game._clear()
-			await game.fade.cross(func(): game.art.ticket_view = true)
-			await game.get_tree().create_timer(.8).timeout
+			game.art.ticket_lift = 0.0
+			game.art.ticket_view = true
 			_ticket_closeup()
 		MaglevPhase.ATTENDANT:
 			game._clear()
@@ -70,8 +70,9 @@ func _ticket_closeup() -> void:
 	game._note("",content["ticket_closeup_text_1"],_ticket_done,"Ask for help",game.THOUGHT)
 
 func _ticket_done() -> void:
+	game._clear()
+	await game.create_tween().tween_property(game.art,"ticket_lift",0.0,.30).set_trans(Tween.TRANS_SINE).finished
 	game.art.ticket_view = false
-	game.art.ticket_lift = 0
 	game._question()
 
 func _say_two() -> void:
@@ -81,8 +82,23 @@ func _say_two() -> void:
 	game.attendant_voice.stream = Pronunciation.clip("二")
 	game.attendant_voice.play()
 
+func _line2_platform() -> void:
+	game.art.room = "S09-line2-platform"
+	game.art.reader.configure("",game.art.elapsed)
+	game.art.feet = game.art.location_point("SpawnPoints/Line2Arrival",Vector2(88,248))
+	game.art.face = 3
+	var platform_end: Vector2 = game.art.location_point("Objectives/Line2Board",Vector2(542,228))
+	game.current.x = platform_end.x
+	game.current.y = platform_end.y
+	game.current.room = content["line2_platform_label"]
+	game.current.objective = content["line2_platform_board"]
+	game._hud()
+
 func _board_metro() -> void:
 	game._clear()
+	if game.art.room=="S09-metro":
+		game._cross_exit(_line2_platform)
+		return
 	game._panel(Rect2(128,82,384,253))
 	game._label(content["board_metro_text_1"],Rect2(139,89,362,23),12,game.MINT)
 	game._label(Art.LineTwo.itinerary(),Rect2(138,115,364,166),12)

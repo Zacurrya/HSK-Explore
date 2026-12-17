@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://bk4gylhkhgcqh"]
 
-[ext_resource type="Texture2D" uid="uid://b7d2tt3b2g2uc" path="res://assets/art/props/metro_reader.png" id="9_h1b6t"]
+[ext_resource type="PackedScene" path="res://scenes/shared/fare_gate_kit.tscn" id="FareGateModel"]
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="InteractionBubble"]
 [ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
 [ext_resource type="TileSet" uid="uid://bi2chag7knvs5" path="res://assets/tilesets/airport_native.tres" id="R2"]
@@ -112,90 +112,7 @@ position = Vector2(-24, -20)
 [node name="LaneEnd" type="Marker2D" parent="Environment/Reader" unique_id=1058953450]
 position = Vector2(24, 24)
 
-[node name="Top" type="Sprite2D" parent="Environment/Reader" unique_id=979447724]
-z_index = 1
-position = Vector2(-32, -86)
-texture = ExtResource("9_h1b6t")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 64, 64)
-region_filter_clip_enabled = true
-
-[node name="Bottom" type="Sprite2D" parent="Environment/Reader" unique_id=881675377]
-position = Vector2(-32, -20)
-texture = ExtResource("9_h1b6t")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 64, 64)
-region_filter_clip_enabled = true
-
-[node name="Rail33" type="Sprite2D" parent="Environment/Reader" unique_id=189342465]
-position = Vector2(-16, 30)
-texture = ExtResource("9_h1b6t")
-centered = false
-region_enabled = true
-region_rect = Rect2(96, 0, 32, 32)
-region_filter_clip_enabled = true
-
-[node name="Rail36" type="Sprite2D" parent="Environment/Reader" unique_id=838172053]
-position = Vector2(-16, -82)
-texture = ExtResource("9_h1b6t")
-centered = false
-region_enabled = true
-region_rect = Rect2(96, 0, 32, 32)
-region_filter_clip_enabled = true
-
-[node name="Rail34" type="Sprite2D" parent="Environment/Reader" unique_id=2040818228]
-position = Vector2(-16, 86)
-texture = ExtResource("9_h1b6t")
-centered = false
-region_enabled = true
-region_rect = Rect2(96, 0, 32, 32)
-region_filter_clip_enabled = true
-
-[node name="Rail35" type="Sprite2D" parent="Environment/Reader" unique_id=1613643846]
-position = Vector2(-16, 118)
-texture = ExtResource("9_h1b6t")
-centered = false
-region_enabled = true
-region_rect = Rect2(96, 0, 32, 32)
-region_filter_clip_enabled = true
-
-[node name="Rail65" type="Sprite2D" parent="Environment/Reader" unique_id=812476442]
-position = Vector2(-16, 54)
-texture = ExtResource("9_h1b6t")
-centered = false
-region_enabled = true
-region_rect = Rect2(96, 0, 32, 32)
-region_filter_clip_enabled = true
-
-[node name="Flap" type="Sprite2D" parent="Environment/Reader" unique_id=648249080]
-position = Vector2(-5, -49)
-texture = ExtResource("9_h1b6t")
-centered = false
-region_enabled = true
-region_rect = Rect2(66, 0, 10, 25)
-region_filter_clip_enabled = true
-
-[node name="Lower" type="Sprite2D" parent="Environment/Reader" unique_id=1648692139]
-position = Vector2(5, -2)
-rotation = 3.1415927
-texture = ExtResource("9_h1b6t")
-centered = false
-flip_v = true
-region_enabled = true
-region_rect = Rect2(66, 0, 10, 25)
-region_filter_clip_enabled = true
-
-[node name="Lamp0" type="Polygon2D" parent="Environment/Reader" unique_id=1613989236]
-position = Vector2(-26, -67)
-color = Color(1, 0.76862746, 0.35686275, 1)
-polygon = PackedVector2Array(0, 0, 12, 0, 12, 3, 0, 3)
-
-[node name="Lamp66" type="Polygon2D" parent="Environment/Reader" unique_id=1721015482]
-position = Vector2(-26, -1)
-color = Color(1, 0.76862746, 0.35686275, 1)
-polygon = PackedVector2Array(0, 0, 12, 0, 12, 3, 0, 3)
+[node name="Model" parent="Environment/Reader" instance=ExtResource("FareGateModel")]
 
 [node name="NPCs" type="Node2D" parent="." unique_id=1001845887]
 

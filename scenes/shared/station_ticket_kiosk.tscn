@@ -1,0 +1,242 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_334854"]
+shading_mode = 0
+albedo_color = Color(0.20000, 0.28235, 0.32941, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_607383"]
+shading_mode = 0
+albedo_color = Color(0.37647, 0.45098, 0.51373, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_8c99a4"]
+shading_mode = 0
+albedo_color = Color(0.54902, 0.60000, 0.64314, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_617687"]
+shading_mode = 0
+albedo_color = Color(0.38039, 0.46275, 0.52941, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_a3b3b5"]
+shading_mode = 0
+albedo_color = Color(0.63922, 0.70196, 0.70980, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_263a4a"]
+shading_mode = 0
+albedo_color = Color(0.14902, 0.22745, 0.29020, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_507d8c"]
+shading_mode = 0
+albedo_color = Color(0.31373, 0.49020, 0.54902, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_b2d7d6"]
+shading_mode = 0
+albedo_color = Color(0.69804, 0.84314, 0.83922, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_344d5a"]
+shading_mode = 0
+albedo_color = Color(0.20392, 0.30196, 0.35294, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_688a90"]
+shading_mode = 0
+albedo_color = Color(0.40784, 0.54118, 0.56471, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_9bddb7"]
+shading_mode = 0
+albedo_color = Color(0.60784, 0.86667, 0.71765, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_354b5a"]
+shading_mode = 0
+albedo_color = Color(0.20784, 0.29412, 0.35294, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_dedac2"]
+shading_mode = 0
+albedo_color = Color(0.87059, 0.85490, 0.76078, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_748995"]
+shading_mode = 0
+albedo_color = Color(0.45490, 0.53725, 0.58431, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_4e6174"]
+shading_mode = 0
+albedo_color = Color(0.30588, 0.38039, 0.45490, 1)
+
+[sub_resource type="BoxMesh" id="Box_0"]
+size = Vector3(1.7188, 0.21875, 0.78125)
+
+[sub_resource type="BoxMesh" id="Box_1"]
+size = Vector3(1.6875, 0.28125, 0.5625)
+
+[sub_resource type="BoxMesh" id="Box_2"]
+size = Vector3(1.5312, 2.1562, 0.71875)
+
+[sub_resource type="BoxMesh" id="Box_3"]
+size = Vector3(0.1875, 2.125, 0.75)
+
+[sub_resource type="BoxMesh" id="Box_4"]
+size = Vector3(1.5938, 0.375, 0.8125)
+
+[sub_resource type="BoxMesh" id="Box_5"]
+size = Vector3(1.2188, 0.78125, 0.25)
+
+[sub_resource type="BoxMesh" id="Box_6"]
+size = Vector3(0.96875, 0.53125, 0.25)
+
+[sub_resource type="BoxMesh" id="Box_7"]
+size = Vector3(0.6875, 0.0625, 0.1875)
+
+[sub_resource type="BoxMesh" id="Box_8"]
+size = Vector3(0.46875, 0.0625, 0.1875)
+
+[sub_resource type="BoxMesh" id="Box_9"]
+size = Vector3(0.65625, 0.0625, 0.1875)
+
+[sub_resource type="BoxMesh" id="Box_10"]
+size = Vector3(0.28125, 0.3125, 0.21875)
+
+[sub_resource type="BoxMesh" id="Box_11"]
+size = Vector3(0.25, 0.28125, 0.21875)
+
+[sub_resource type="BoxMesh" id="Box_12"]
+size = Vector3(0.15625, 0.0625, 0.1875)
+
+[sub_resource type="BoxMesh" id="Box_13"]
+size = Vector3(0.84375, 0.25, 0.25)
+
+[sub_resource type="BoxMesh" id="Box_14"]
+size = Vector3(0.4375, 0.09375, 0.125)
+
+[sub_resource type="BoxMesh" id="Box_15"]
+size = Vector3(1, 0.375, 0.21875)
+
+[sub_resource type="BoxMesh" id="Box_16"]
+size = Vector3(0.125, 0.0625, 0.1875)
+
+[node name="StationTicketKiosk" type="Node2D"]
+texture_filter = 1
+
+[node name="ViewportFrame" type="SubViewportContainer" parent="."]
+offset_right = 56.0
+offset_bottom = 84.0
+mouse_filter = 2
+stretch = true
+stretch_shrink = 1
+
+[node name="Render" type="SubViewport" parent="ViewportFrame"]
+own_world_3d = true
+handle_input_locally = false
+size = Vector2i(56, 84)
+transparent_bg = true
+render_target_update_mode = 2
+
+[node name="Set" type="Node3D" parent="ViewportFrame/Render"]
+
+[node name="Camera" type="Camera3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(0, 1.1, 18)
+rotation_degrees = Vector3(-3.5, 0, 0)
+projection = 1
+size = 2.625
+current = true
+
+[node name="KioskShadow" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(0, -1.125, -0.375)
+cast_shadow = 0
+mesh = SubResource("Box_0")
+material_override = SubResource("Mat_334854")
+
+[node name="PedestalFoot" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(0, -1.0625, 0.0625)
+cast_shadow = 0
+mesh = SubResource("Box_1")
+material_override = SubResource("Mat_607383")
+
+[node name="BrushedBody" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(0, 0, 0.03125)
+cast_shadow = 0
+mesh = SubResource("Box_2")
+material_override = SubResource("Mat_8c99a4")
+
+[node name="SideTrim" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(0.65625, 0.03125, 0.21875)
+cast_shadow = 0
+mesh = SubResource("Box_3")
+material_override = SubResource("Mat_617687")
+
+[node name="SealedTop" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-0.03125, 1.0625, 0.09375)
+rotation_degrees = Vector3(-12, 0, 0)
+cast_shadow = 0
+mesh = SubResource("Box_4")
+material_override = SubResource("Mat_a3b3b5")
+
+[node name="FrontBezel" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-0.03125, 0.53125, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_5")
+material_override = SubResource("Mat_263a4a")
+
+[node name="TicketTouchscreen" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-0.03125, 0.5625, 0.5)
+cast_shadow = 0
+mesh = SubResource("Box_6")
+material_override = SubResource("Mat_507d8c")
+
+[node name="ScreenMenu20" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-0.0625, 0.6875, 0.625)
+cast_shadow = 0
+mesh = SubResource("Box_7")
+material_override = SubResource("Mat_b2d7d6")
+
+[node name="ScreenMenu24" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-0.0625, 0.5625, 0.625)
+cast_shadow = 0
+mesh = SubResource("Box_8")
+material_override = SubResource("Mat_b2d7d6")
+
+[node name="ScreenMenu28" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-0.0625, 0.4375, 0.625)
+cast_shadow = 0
+mesh = SubResource("Box_9")
+material_override = SubResource("Mat_b2d7d6")
+
+[node name="QrCameraWindow" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(0.40625, -0.09375, 0.53125)
+rotation_degrees = Vector3(-7, 0, 0)
+cast_shadow = 0
+mesh = SubResource("Box_10")
+material_override = SubResource("Mat_344d5a")
+
+[node name="ContactlessSquare" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-0.4375, -0.0625, 0.5625)
+cast_shadow = 0
+mesh = SubResource("Box_11")
+material_override = SubResource("Mat_688a90")
+
+[node name="PaymentIndicator" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-0.4375, 0, 0.65625)
+cast_shadow = 0
+mesh = SubResource("Box_12")
+material_override = SubResource("Mat_9bddb7")
+
+[node name="TicketOutput" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-0.03125, -0.4375, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_13")
+material_override = SubResource("Mat_354b5a")
+
+[node name="PrintedTicket" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-0.0625, -0.4375, 0.59375)
+cast_shadow = 0
+mesh = SubResource("Box_14")
+material_override = SubResource("Mat_dedac2")
+
+[node name="ServiceDoor" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-0.03125, -0.8125, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_15")
+material_override = SubResource("Mat_748995")
+
+[node name="ServiceDoorGrip" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(0.34375, -0.71875, 0.53125)
+cast_shadow = 0
+mesh = SubResource("Box_16")
+material_override = SubResource("Mat_4e6174")

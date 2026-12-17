@@ -13000,23 +13000,19 @@
         "tint": null
       },
       {
-        "kind": "texture",
-        "name": "Train",
+        "kind": "instance",
+        "name": "RollingStock",
         "parent": "Environment",
-        "p": "res://assets/art/vehicles/maglev_platform.png",
-        "x": 56,
-        "y": 76,
-        "w": null,
-        "h": null,
-        "region": null,
-        "tint": null
+        "p": "res://scenes/shared/rolling_stock/maglev_platform_stock.tscn",
+        "x": 0,
+        "y": 0
       },
       {
         "kind": "sign",
         "name": "Carriage1",
         "parent": "Environment",
         "x": 270,
-        "y": 48,
+        "y": 99,
         "t": "一",
         "size": 14,
         "width": null
@@ -13026,7 +13022,7 @@
         "name": "Carriage2",
         "parent": "Environment",
         "x": 409,
-        "y": 48,
+        "y": 99,
         "t": "二",
         "size": 14,
         "width": null
@@ -13036,7 +13032,7 @@
         "name": "Carriage3",
         "parent": "Environment",
         "x": 544,
-        "y": 48,
+        "y": 99,
         "t": "三",
         "size": 14,
         "width": null
@@ -15253,52 +15249,12 @@
         ]
       },
       {
-        "kind": "texture",
-        "name": "TrainCoach0",
+        "kind": "instance",
+        "name": "RollingStock",
         "parent": "Environment",
-        "p": "res://assets/art/props/hongqiao.png",
+        "p": "res://scenes/shared/rolling_stock/suzhou_stock.tscn",
         "x": 0,
-        "y": 576,
-        "w": 256,
-        "h": 160,
-        "region": [
-          0,
-          320,
-          256,
-          160
-        ]
-      },
-      {
-        "kind": "texture",
-        "name": "TrainCoach1",
-        "parent": "Environment",
-        "p": "res://assets/art/props/hongqiao.png",
-        "x": 256,
-        "y": 576,
-        "w": 256,
-        "h": 160,
-        "region": [
-          0,
-          320,
-          256,
-          160
-        ]
-      },
-      {
-        "kind": "texture",
-        "name": "TrainCoach2",
-        "parent": "Environment",
-        "p": "res://assets/art/props/hongqiao.png",
-        "x": 512,
-        "y": 576,
-        "w": 128,
-        "h": 160,
-        "region": [
-          0,
-          320,
-          128,
-          160
-        ]
+        "y": 0
       },
       {
         "kind": "label",

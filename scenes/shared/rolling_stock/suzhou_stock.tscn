@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/art/vehicles/rolling_stock/cr400af_cab.glb" id="Cab"]
+[ext_resource type="PackedScene" path="res://assets/art/vehicles/rolling_stock/cr400af_coach.glb" id="Coach"]
+
+[ext_resource type="Script" path="res://scripts/journey/rail_view.gd" id="Track"]
+
+[node name="SuzhouStock" type="SubViewportContainer"]
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+texture_filter = 1
+script = ExtResource("Track")
+
+[node name="Render" type="SubViewport" parent="."]
+own_world_3d = true
+transparent_bg = true
+gui_disable_input = true
+size = Vector2i(640, 360)
+render_target_update_mode = 2
+
+[node name="Camera" type="Camera3D" parent="Render"]
+position = Vector3(13.3333333, 3.4977838, 63.0276962)
+rotation_degrees = Vector3(-10, 0, 0)
+projection = 1
+size = 15.0
+far = 96.0
+current = true
+
+[node name="Fuxing" type="Node3D" parent="Render"]
+
+[node name="DrivingCab" parent="Render/Fuxing" instance=ExtResource("Cab")]
+position = Vector3(0.4166667, -30.8435833, 0)
+scale = Vector3(0.81, 1.63, 1)
+
+[node name="Coach1" parent="Render/Fuxing" instance=ExtResource("Coach")]
+position = Vector3(20.6666667, -30.8435833, 0)
+scale = Vector3(0.81, 1.63, 1)

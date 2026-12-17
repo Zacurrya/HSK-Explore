@@ -14,7 +14,9 @@ def vector(*numbers):
 
 
 class Set:
-    def __init__(self, height=160, transparent=False):
+    def __init__(self, height=160, transparent=False, width=640, shrink=2):
+        self.width = width
+        self.shrink = shrink
         self.height = height
         self.transparent = transparent
         self.boxes = []
@@ -26,7 +28,7 @@ class Set:
         m = self.materials.setdefault(rgb, f"Mat_{rgb}")
         dims = (w / 32, h / 32, depth / 32)
         mesh = self.dimensions.setdefault(dims, f"Box_{len(self.dimensions)}")
-        self.boxes.append((name, mesh, m, vector((x - 320) / 32, (self.height / 2 - y) / 32, z / 32), pitch, roll))
+        self.boxes.append((name, mesh, m, vector((x - self.width / 2) / 32, (self.height / 2 - y) / 32, z / 32), pitch, roll))
 
     def save(self, name, path=None):
         contents = [
@@ -43,11 +45,11 @@ class Set:
             f'[node name="{name}" type="Node2D"]',
             'texture_filter = 1', '',
             '[node name="ViewportFrame" type="SubViewportContainer" parent="."]',
-            'offset_right = 640.0', f'offset_bottom = {self.height}.0',
-            'mouse_filter = 2', 'stretch = true', 'stretch_shrink = 2', '',
+            f'offset_right = {self.width}.0', f'offset_bottom = {self.height}.0',
+            'mouse_filter = 2', 'stretch = true', f'stretch_shrink = {self.shrink}', '',
             '[node name="Render" type="SubViewport" parent="ViewportFrame"]',
             'own_world_3d = true', 'handle_input_locally = false',
-            f'size = Vector2i(320, {self.height // 2})',
+            f'size = Vector2i({self.width // self.shrink}, {self.height // self.shrink})',
             *(['transparent_bg = true'] if self.transparent else []),
             'render_target_update_mode = 2', '',
             '[node name="Set" type="Node3D" parent="ViewportFrame/Render"]',

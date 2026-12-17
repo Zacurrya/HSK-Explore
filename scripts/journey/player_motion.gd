@@ -107,7 +107,8 @@ func tick(delta: float) -> void:
 	if game.art.room in ["S02-water","S03","maglev_link","maglev_platform","S09-metro"]:
 		next = game.art.traffic.resolve(game.art.feet,next,game.current.source=="S03")
 	if game.art.room in ["S09-hotel","S09-night-street"]:
-		next = Art.RainyArrival.tree_collision(game.art.feet,next)
+		var street: Node2D = game.art.locations.hotel_street_stage()
+		next = street.collide(game.art.feet,next) if street != null else Art.RainyArrival.tree_collision(game.art.feet,next)
 		if next.distance_to(game.art.feet)<0.01:
 			game.destination = Vector2.ZERO
 	if game.art.room=="convenience_store":

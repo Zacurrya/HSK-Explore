@@ -1,7 +1,7 @@
 extends SceneTree
 ## Editor utility only. Change the named fixtures once per scene.
 const Host := preload("res://scripts/journey/location_host.gd")
-const READER := preload("res://assets/art/props/metro_reader.png")
+const READER := preload("res://scenes/shared/fare_gate_kit.tscn")
 const COUNTERS := preload("res://assets/art/props/station_counters.png")
 const PEOPLE := preload("res://assets/art/characters/crowds/pudong_people.png")
 const FONT := preload("res://assets/art/ui/fonts/noto_sc.otf")
@@ -59,8 +59,7 @@ func booth(title: String, x: int, index: int, top: String, bottom: String, face:
 		add(stand,Marker2D.new(),"Gesture",Vector2(14,102))
 
 func line_two_stairs() -> void:
-	erase_nodes(["Gate"])
-	sprite(place.get_node("Environment"),"PlatformStairs",Vector2(508,96),preload("res://assets/art/props/line_ten.png"),Rect2(512,0,128,96))
+	erase_nodes(["Gate","PlatformStairs"])
 	place.set_meta("platform_access",true)
 
 func reader(key: String) -> void:
@@ -71,7 +70,7 @@ func reader(key: String) -> void:
 			erase_nodes(["Gate","Tickets"])
 		else:
 			place.get_node("Environment/Gate").name = "Machine"
-			add(place.get_node("Environment/Machine"),Marker2D.new(),"Use",Vector2(33,93))
+			add(place.get_node("Environment/Machine"),Marker2D.new(),"Use",Vector2(33,111))
 			place.get_node("Objectives/gate").free()
 			sprite(place.get_node("Environment"),"PlatformStairs",Vector2(512,96),preload("res://assets/art/props/line_ten.png"),Rect2(512,0,128,96))
 	if key=="S09-metro":
@@ -84,19 +83,7 @@ func reader(key: String) -> void:
 	add(gate,Marker2D.new(),"Pad",Vector2(-31,-12))
 	add(gate,Marker2D.new(),"LaneStart",Vector2(-24,-20))
 	add(gate,Marker2D.new(),"LaneEnd",Vector2(24,24))
-	sprite(gate,"Top",Vector2(-32,-86),READER,Rect2(0,0,64,64))
-	sprite(gate,"Bottom",Vector2(-32,-20),READER,Rect2(0,0,64,64))
-	for y in [33,65]:
-		sprite(gate,"Rail"+str(y),Vector2(-16,y),READER,Rect2(96,0,32,32))
-	sprite(gate,"Flap",Vector2(-5,-49),READER,Rect2(66,0,10,25))
-	var lower := sprite(gate,"Lower",Vector2(-5,-2),READER,Rect2(66,0,10,25))
-	lower.flip_v = true
-	lower.rotation = PI
-	lower.position.x += 10
-	for y in [-67,-1]:
-		var light := add(gate,Polygon2D.new(),"Lamp"+str(y+67),Vector2(-26,y)) as Polygon2D
-		light.polygon = PackedVector2Array([Vector2.ZERO,Vector2(12,0),Vector2(12,3),Vector2(0,3)])
-		light.color = Color("#ffc45b")
+	add(gate,READER.instantiate(),"Model",Vector2.ZERO)
 
 func _initialize() -> void:
 	for key in ["day_hall_normal","day_exit_exit","day_transfer","S09-metro","S09-exit","day_rail","immigration"]:

@@ -9,6 +9,8 @@
 
 [ext_resource type="PackedScene" path="res://scenes/chapter_03_suzhou/parts/suzhou_station_platform_wings.tscn" id="PlatformArchitecture"]
 
+[ext_resource type="PackedScene" path="res://scenes/shared/rolling_stock/suzhou_stock.tscn" id="RollingStock"]
+
 [sub_resource type="RectangleShape2D" id="Extra21"]
 size = Vector2(596, 100)
 
@@ -56,18 +58,6 @@ region = Rect2(352, 320, 128, 32)
 [sub_resource type="AtlasTexture" id="Extra16"]
 atlas = ExtResource("R5")
 region = Rect2(352, 320, 128, 32)
-
-[sub_resource type="AtlasTexture" id="Extra17"]
-atlas = ExtResource("R5")
-region = Rect2(0, 320, 256, 160)
-
-[sub_resource type="AtlasTexture" id="Extra18"]
-atlas = ExtResource("R5")
-region = Rect2(0, 320, 256, 160)
-
-[sub_resource type="AtlasTexture" id="Extra19"]
-atlas = ExtResource("R5")
-region = Rect2(0, 320, 128, 160)
 
 [node name="DaySuzhouStation" type="Node2D" unique_id=1618906787]
 texture_filter = 1
@@ -326,31 +316,7 @@ mouse_filter = 2
 texture = SubResource("Extra16")
 expand_mode = 1
 
-[node name="TrainCoach0" type="TextureRect" parent="Environment" unique_id=230446077]
-offset_top = 576.0
-offset_right = 256.0
-offset_bottom = 736.0
-mouse_filter = 2
-texture = SubResource("Extra17")
-expand_mode = 1
-
-[node name="TrainCoach1" type="TextureRect" parent="Environment" unique_id=774633504]
-offset_left = 256.0
-offset_top = 576.0
-offset_right = 512.0
-offset_bottom = 736.0
-mouse_filter = 2
-texture = SubResource("Extra18")
-expand_mode = 1
-
-[node name="TrainCoach2" type="TextureRect" parent="Environment" unique_id=1369448461]
-offset_left = 512.0
-offset_top = 576.0
-offset_right = 640.0
-offset_bottom = 736.0
-mouse_filter = 2
-texture = SubResource("Extra19")
-expand_mode = 1
+[node name="RollingStock" parent="Environment" instance=ExtResource("RollingStock")]
 
 [node name="NPCs" type="Node2D" parent="." unique_id=534071198]
 

@@ -1,10 +1,12 @@
 [gd_scene format=3 uid="uid://cikbtmwbrgmlk"]
 
-[ext_resource type="Texture2D" uid="uid://b7d2tt3b2g2uc" path="res://assets/art/props/metro_reader.png" id="5_dw6ky"]
+[ext_resource type="PackedScene" path="res://scenes/shared/fare_gate_kit.tscn" id="FareGateModel"]
 [ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
 [ext_resource type="Texture2D" uid="uid://nvao8spcyich" path="res://assets/art/props/line_ten.png" id="R2"]
 [ext_resource type="Texture2D" uid="uid://dcy4tv5ng2gqi" path="res://assets/art/props/shanghai_metro.png" id="R3"]
 [ext_resource type="Texture2D" uid="uid://xtoob0one3u0" path="res://assets/art/characters/crowds/pudong_people.png" id="R4"]
+
+[ext_resource type="PackedScene" path="res://scenes/shared/station_ticket_kiosk.tscn" id="TicketMachineModel"]
 
 [sub_resource type="AtlasTexture" id="Atlas1"]
 atlas = ExtResource("R2")
@@ -417,10 +419,6 @@ region = Rect2(0, 0, 32, 32)
 [sub_resource type="AtlasTexture" id="Atlas143"]
 atlas = ExtResource("R2")
 region = Rect2(256, 96, 96, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas144"]
-atlas = ExtResource("R2")
-region = Rect2(128, 96, 64, 64)
 
 [sub_resource type="AtlasTexture" id="Atlas148"]
 atlas = ExtResource("R4")
@@ -1482,17 +1480,12 @@ mouse_filter = 2
 texture = SubResource("Atlas143")
 expand_mode = 1
 
-[node name="Machine" type="TextureRect" parent="Environment" unique_id=919328317]
-offset_left = 191.0
-offset_top = 130.0
-offset_right = 255.0
-offset_bottom = 194.0
-mouse_filter = 2
-texture = SubResource("Atlas144")
-expand_mode = 1
+[node name="Machine" parent="Environment" unique_id=919328317 instance=ExtResource("TicketMachineModel")]
+position = Vector2(191, 112)
+scale = Vector2(1, 1)
 
 [node name="Use" type="Marker2D" parent="Environment/Machine" unique_id=1009094067]
-position = Vector2(33, 93)
+position = Vector2(33, 111)
 
 [node name="Tickets" type="Node2D" parent="Environment" unique_id=333416910]
 position = Vector2(213, 70)
@@ -1582,65 +1575,7 @@ position = Vector2(-24, -20)
 [node name="LaneEnd" type="Marker2D" parent="Environment/Reader" unique_id=451408344]
 position = Vector2(24, 24)
 
-[node name="Top" type="Sprite2D" parent="Environment/Reader" unique_id=470145066]
-position = Vector2(-32, -86)
-texture = ExtResource("5_dw6ky")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 64, 64)
-region_filter_clip_enabled = true
-
-[node name="Bottom" type="Sprite2D" parent="Environment/Reader" unique_id=69869148]
-position = Vector2(-32, -20)
-texture = ExtResource("5_dw6ky")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 64, 64)
-region_filter_clip_enabled = true
-
-[node name="Rail33" type="Sprite2D" parent="Environment/Reader" unique_id=1644567921]
-position = Vector2(-16, 33)
-texture = ExtResource("5_dw6ky")
-centered = false
-region_enabled = true
-region_rect = Rect2(96, 0, 32, 32)
-region_filter_clip_enabled = true
-
-[node name="Rail65" type="Sprite2D" parent="Environment/Reader" unique_id=382126546]
-position = Vector2(-16, 65)
-texture = ExtResource("5_dw6ky")
-centered = false
-region_enabled = true
-region_rect = Rect2(96, 0, 32, 32)
-region_filter_clip_enabled = true
-
-[node name="Flap" type="Sprite2D" parent="Environment/Reader" unique_id=1190718073]
-position = Vector2(-5, -49)
-texture = ExtResource("5_dw6ky")
-centered = false
-region_enabled = true
-region_rect = Rect2(66, 0, 10, 25)
-region_filter_clip_enabled = true
-
-[node name="Lower" type="Sprite2D" parent="Environment/Reader" unique_id=432404750]
-position = Vector2(5, -2)
-rotation = 3.1415927
-texture = ExtResource("5_dw6ky")
-centered = false
-flip_v = true
-region_enabled = true
-region_rect = Rect2(66, 0, 10, 25)
-region_filter_clip_enabled = true
-
-[node name="Lamp0" type="Polygon2D" parent="Environment/Reader" unique_id=910874113]
-position = Vector2(-26, -67)
-color = Color(1, 0.76862746, 0.35686275, 1)
-polygon = PackedVector2Array(0, 0, 12, 0, 12, 3, 0, 3)
-
-[node name="Lamp66" type="Polygon2D" parent="Environment/Reader" unique_id=383178473]
-position = Vector2(-26, -1)
-color = Color(1, 0.76862746, 0.35686275, 1)
-polygon = PackedVector2Array(0, 0, 12, 0, 12, 3, 0, 3)
+[node name="Model" parent="Environment/Reader" instance=ExtResource("FareGateModel")]
 
 [node name="NPCs" type="Node2D" parent="." unique_id=704213968]
 

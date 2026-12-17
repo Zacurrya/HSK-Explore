@@ -11,6 +11,17 @@ func capture(id: String) -> void:
 		await RenderingServer.frame_post_draw
 		root.get_texture().get_image().save_png(OS.get_environment("SNAP")+id+".png")
 
+func verify_model(paid: bool) -> void:
+	var gate := g.art.locations.current.get_node("Environment/Reader") as Node2D
+	var model := gate.get_node("Model") as Node2D
+	assert(model.scene_file_path == "res://scenes/shared/fare_gate_kit.tscn")
+	assert(model.find_children("*","TextureRect").is_empty())
+	var assembly := model.get_node("Frame/Render/Assembly") as Node3D
+	var leaf := assembly.get_node("NorthLeaf") as Node3D
+	assert((assembly.get_node("StatusOpen") as MeshInstance3D).visible == paid)
+	assert((assembly.get_node("StatusClosed") as MeshInstance3D).visible != paid)
+	assert(absf(leaf.rotation_degrees.z) > 80 if paid else is_zero_approx(leaf.rotation_degrees.z))
+
 func run() -> void:
 	if OS.get_environment("PUDONG_TEST")!="1" or FileAccess.file_exists("user://pudong_words.cfg"):
 		quit(2)
@@ -44,8 +55,11 @@ func run() -> void:
 			g._station_exit()
 		a.feet = a.reader.target(a)
 		await capture(side)
+		verify_model(false)
 		g._interact()
 		assert(a.reader.state=="open" and g.current.x>480)
+		await create_timer(0.42).timeout
+		verify_model(true)
 	g.stop = g.book.route.stops.size()
 	g.chapter.active = true
 	g.chapter.game = g
@@ -59,6 +73,7 @@ func run() -> void:
 			assert(a.reader.state=="machine")
 			continue
 		assert(a.reader.state=="ticket")
+		verify_model(false)
 		var scene = a.locations.current
 		var gate = scene.get_node("Environment/Reader")
 		gate.position.x += 8
@@ -68,6 +83,7 @@ func run() -> void:
 		g._interact()
 		assert(a.reader.state=="open" and a.locations.current==scene and a.feet==origin)
 		await create_timer(0.42).timeout
+		verify_model(true)
 		await capture(stage+"_open")
 		assert(a.reader.resolve(a,origin+Vector2(100,0)).x>470)
 		g.destination = Vector2(g.current.x,g.current.y)

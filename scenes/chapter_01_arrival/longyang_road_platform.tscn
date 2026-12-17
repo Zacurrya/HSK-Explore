@@ -1,17 +1,17 @@
 [gd_scene format=4 uid="uid://e2m2fg3gqw4e"]
 
-[ext_resource type="Texture2D" uid="uid://nvao8spcyich" path="res://assets/art/props/line_ten.png" id="10_0rc7x"]
-[ext_resource type="Texture2D" uid="uid://b7d2tt3b2g2uc" path="res://assets/art/props/metro_reader.png" id="10_e28pc"]
+[ext_resource type="PackedScene" path="res://scenes/shared/fare_gate_kit.tscn" id="FareGateModel"]
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="InteractionBubble"]
 [ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
 [ext_resource type="TileSet" uid="uid://bi2chag7knvs5" path="res://assets/tilesets/airport_native.tres" id="R2"]
-[ext_resource type="PackedScene" path="res://scenes/chapter_01_arrival/parts/longyang_line_two_wall.tscn" id="MetroArchitecture"]
+[ext_resource type="PackedScene" path="res://scenes/chapter_01_arrival/parts/longyang_ticket_hall_wall.tscn" id="MetroArchitecture"]
 [ext_resource type="Texture2D" uid="uid://d34nquwlrg766" path="res://assets/art/props/line_2.png" id="R4"]
 [ext_resource type="Texture2D" uid="uid://dqftrk6i1vnev" path="res://assets/art/props/gate_furniture.png" id="R5"]
 [ext_resource type="Texture2D" uid="uid://bv0to8n7xhsb" path="res://assets/art/props/concourse.png" id="R6"]
-[ext_resource type="Texture2D" uid="uid://qalvorhku3ip" path="res://assets/art/props/ticket_kiosk.png" id="R7"]
 [ext_resource type="Texture2D" uid="uid://xtoob0one3u0" path="res://assets/art/characters/crowds/pudong_people.png" id="R8"]
 [ext_resource type="Texture2D" uid="uid://b87dmdkyuikro" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
+
+[ext_resource type="PackedScene" path="res://scenes/shared/station_ticket_kiosk.tscn" id="TicketMachineModel"]
 
 [sub_resource type="AtlasTexture" id="Atlas2"]
 atlas = ExtResource("R5")
@@ -20,10 +20,6 @@ region = Rect2(0, 0, 192, 88)
 [sub_resource type="AtlasTexture" id="Atlas3"]
 atlas = ExtResource("R6")
 region = Rect2(150, 49, 56, 52)
-
-[sub_resource type="AtlasTexture" id="Atlas4"]
-atlas = ExtResource("R7")
-region = Rect2(0, 0, 56, 80)
 
 [sub_resource type="AtlasTexture" id="Atlas5"]
 atlas = ExtResource("R8")
@@ -76,14 +72,8 @@ mouse_filter = 2
 texture = SubResource("Atlas3")
 expand_mode = 1
 
-[node name="Kiosk" type="TextureRect" parent="Environment" unique_id=1358671658]
-offset_left = 236.0
-offset_top = 121.0
-offset_right = 292.0
-offset_bottom = 201.0
-mouse_filter = 2
-texture = SubResource("Atlas4")
-expand_mode = 1
+[node name="Kiosk" parent="Environment" unique_id=1358671658 instance=ExtResource("TicketMachineModel")]
+position = Vector2(236, 121)
 
 [node name="Use" type="Marker2D" parent="Environment/Kiosk" unique_id=2059786248]
 position = Vector2(28, 110)
@@ -149,89 +139,7 @@ position = Vector2(-24, -20)
 [node name="LaneEnd" type="Marker2D" parent="Environment/Reader" unique_id=789193773]
 position = Vector2(24, 24)
 
-[node name="Top" type="Sprite2D" parent="Environment/Reader" unique_id=200287995]
-position = Vector2(-32, -86)
-texture = ExtResource("10_e28pc")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 64, 64)
-region_filter_clip_enabled = true
-
-[node name="Bottom" type="Sprite2D" parent="Environment/Reader" unique_id=1720435103]
-position = Vector2(-32, -20)
-texture = ExtResource("10_e28pc")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 64, 64)
-region_filter_clip_enabled = true
-
-[node name="Rail33" type="Sprite2D" parent="Environment/Reader" unique_id=600749886]
-position = Vector2(-16, 33)
-texture = ExtResource("10_e28pc")
-centered = false
-region_enabled = true
-region_rect = Rect2(96, 0, 32, 32)
-region_filter_clip_enabled = true
-
-[node name="Rail65" type="Sprite2D" parent="Environment/Reader" unique_id=593673432]
-position = Vector2(-16, 65)
-texture = ExtResource("10_e28pc")
-centered = false
-region_enabled = true
-region_rect = Rect2(96, 0, 32, 32)
-region_filter_clip_enabled = true
-
-[node name="Rail66" type="Sprite2D" parent="Environment/Reader" unique_id=1864391796]
-position = Vector2(-16, 94)
-texture = ExtResource("10_e28pc")
-centered = false
-region_enabled = true
-region_rect = Rect2(96, 0, 32, 32)
-region_filter_clip_enabled = true
-
-[node name="Rail67" type="Sprite2D" parent="Environment/Reader" unique_id=1459989692]
-position = Vector2(-16, 118)
-texture = ExtResource("10_e28pc")
-centered = false
-region_enabled = true
-region_rect = Rect2(96, 0, 32, 32)
-region_filter_clip_enabled = true
-
-[node name="Flap" type="Sprite2D" parent="Environment/Reader" unique_id=166708147]
-position = Vector2(-5, -49)
-texture = ExtResource("10_e28pc")
-centered = false
-region_enabled = true
-region_rect = Rect2(66, 0, 10, 25)
-region_filter_clip_enabled = true
-
-[node name="Lower" type="Sprite2D" parent="Environment/Reader" unique_id=822437199]
-position = Vector2(5, -2)
-rotation = 3.1415927
-texture = ExtResource("10_e28pc")
-centered = false
-flip_v = true
-region_enabled = true
-region_rect = Rect2(66, 0, 10, 25)
-region_filter_clip_enabled = true
-
-[node name="Lamp0" type="Polygon2D" parent="Environment/Reader" unique_id=539437493]
-position = Vector2(-26, -67)
-color = Color(1, 0.76862746, 0.35686275, 1)
-polygon = PackedVector2Array(0, 0, 12, 0, 12, 3, 0, 3)
-
-[node name="Lamp66" type="Polygon2D" parent="Environment/Reader" unique_id=1704560350]
-position = Vector2(-26, -1)
-color = Color(1, 0.76862746, 0.35686275, 1)
-polygon = PackedVector2Array(0, 0, 12, 0, 12, 3, 0, 3)
-
-[node name="PlatformStairs" type="Sprite2D" parent="Environment" unique_id=169117136]
-position = Vector2(496, 64)
-texture = ExtResource("10_0rc7x")
-centered = false
-region_enabled = true
-region_rect = Rect2(512, 0, 128, 96)
-region_filter_clip_enabled = true
+[node name="Model" parent="Environment/Reader" instance=ExtResource("FareGateModel")]
 
 [node name="NPCs" type="Node2D" parent="." unique_id=192844212]
 

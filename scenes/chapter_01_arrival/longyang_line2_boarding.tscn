@@ -1,0 +1,120 @@
+[gd_scene format=3]
+
+[ext_resource type="TileSet" path="res://assets/tilesets/airport_native.tres" id="Floor"]
+[ext_resource type="PackedScene" path="res://scenes/chapter_01_arrival/parts/longyang_line_two_wall.tscn" id="Architecture"]
+[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="Font"]
+
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Commuters"]
+
+[node name="LongyangWestboundPlatform" type="Node2D"]
+texture_filter = 1
+metadata/native_chunks = PackedStringArray("airport_floor", "native_line2_platform")
+metadata/world_origin_x = 0
+metadata/world_width = 640
+metadata/world_height = 360
+metadata/scroll_x = false
+
+[node name="Environment" type="Node2D" parent="."]
+
+[node name="NPCs" type="Node2D" parent="."]
+
+[node name="Collisions" type="Node2D" parent="."]
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="Objectives" type="Node2D" parent="."]
+
+[node name="Exits" type="Node2D" parent="."]
+
+[node name="Walkable" type="Node2D" parent="."]
+
+[node name="PlatformCommuter" type="Node2D" parent="NPCs"]
+position = Vector2(330, 218)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/PlatformCommuter"]
+position = Vector2(0, -30)
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Commuters")
+region_enabled = true
+region_rect = Rect2(64, 384, 64, 96)
+
+[node name="FloorTone" type="ColorRect" parent="Environment"]
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.114, 0.16, 0.23, 1)
+
+[node name="AirportFloor" type="TileMapLayer" parent="Environment"]
+tile_map_data = PackedByteArray("AAAAAAUAAAAMAAAAAAAAAAYAAAAEAAAAAAAAAAcAAAAAAAAAAAAAAAgAAAAEAAAAAAAAAAkAAAAAAAAAAAAAAAoAAAAEAAAAAAAAAAsAAAAAAAAAAAABAAUAAAAMAAAAAAABAAYAAAAAAAAAAAABAAcAAAAAAAAAAAABAAgAAAAAAAAAAAABAAkAAAAAAAAAAAABAAoAAAAAAAAAAAABAAsAAAAAAAAAAAACAAUAAAAMAAAAAAACAAYAAAAAAAAAAAACAAcAAAAAAAAAAAACAAgAAAAAAAAAAAACAAkAAAAAAAAAAAACAAoAAAAAAAAAAAACAAsAAAAAAAAAAAADAAUAAAAMAAAAAAADAAYAAAAAAAAAAAADAAcAAAAEAAAAAAADAAgAAAAAAAAAAAADAAkAAAAEAAAAAAADAAoAAAAAAAAAAAADAAsAAAAEAAAAAAAEAAUAAAAMAAAAAAAEAAYAAAAAAAAAAAAEAAcAAAAAAAAAAAAEAAgAAAAAAAAAAAAEAAkAAAAAAAAAAAAEAAoAAAAAAAAAAAAEAAsAAAAAAAAAAAAFAAUAAAAMAAAAAAAFAAYAAAAAAAAAAAAFAAcAAAAAAAAAAAAFAAgAAAAAAAAAAAAFAAkAAAAAAAAAAAAFAAoAAAAAAAAAAAAFAAsAAAAAAAAAAAAGAAUAAAAMAAAAAAAGAAYAAAAEAAAAAAAGAAcAAAAAAAAAAAAGAAgAAAAEAAAAAAAGAAkAAAAAAAAAAAAGAAoAAAAEAAAAAAAGAAsAAAAAAAAAAAAHAAUAAAAMAAAAAAAHAAYAAAAAAAAAAAAHAAcAAAAAAAAAAAAHAAgAAAAAAAAAAAAHAAkAAAAAAAAAAAAHAAoAAAAAAAAAAAAHAAsAAAAAAAAAAAAIAAUAAAAMAAAAAAAIAAYAAAAAAAAAAAAIAAcAAAAAAAAAAAAIAAgAAAAAAAAAAAAIAAkAAAAAAAAAAAAIAAoAAAAAAAAAAAAIAAsAAAAAAAAAAAAJAAUAAAAMAAAAAAAJAAYAAAAAAAAAAAAJAAcAAAAEAAAAAAAJAAgAAAAAAAAAAAAJAAkAAAAEAAAAAAAJAAoAAAAAAAAAAAAJAAsAAAAEAAAAAAAKAAUAAAAMAAAAAAAKAAYAAAAAAAAAAAAKAAcAAAAAAAAAAAAKAAgAAAAAAAAAAAAKAAkAAAAAAAAAAAAKAAoAAAAAAAAAAAAKAAsAAAAAAAAAAAALAAUAAAAMAAAAAAALAAYAAAAAAAAAAAALAAcAAAAAAAAAAAALAAgAAAAAAAAAAAALAAkAAAAAAAAAAAALAAoAAAAAAAAAAAALAAsAAAAAAAAAAAAMAAUAAAAMAAAAAAAMAAYAAAAEAAAAAAAMAAcAAAAAAAAAAAAMAAgAAAAEAAAAAAAMAAkAAAAAAAAAAAAMAAoAAAAEAAAAAAAMAAsAAAAAAAAAAAANAAUAAAAMAAAAAAANAAYAAAAAAAAAAAANAAcAAAAAAAAAAAANAAgAAAAAAAAAAAANAAkAAAAAAAAAAAANAAoAAAAAAAAAAAANAAsAAAAAAAAAAAAOAAUAAAAMAAAAAAAOAAYAAAAAAAAAAAAOAAcAAAAAAAAAAAAOAAgAAAAAAAAAAAAOAAkAAAAAAAAAAAAOAAoAAAAAAAAAAAAOAAsAAAAAAAAAAAAPAAUAAAAMAAAAAAAPAAYAAAAAAAAAAAAPAAcAAAAEAAAAAAAPAAgAAAAAAAAAAAAPAAkAAAAEAAAAAAAPAAoAAAAAAAAAAAAPAAsAAAAEAAAAAAAQAAUAAAAMAAAAAAAQAAYAAAAAAAAAAAAQAAcAAAAAAAAAAAAQAAgAAAAAAAAAAAAQAAkAAAAAAAAAAAAQAAoAAAAAAAAAAAAQAAsAAAAAAAAAAAARAAUAAAAMAAAAAAARAAYAAAAAAAAAAAARAAcAAAAAAAAAAAARAAgAAAAAAAAAAAARAAkAAAAAAAAAAAARAAoAAAAAAAAAAAARAAsAAAAAAAAAAAASAAUAAAAMAAAAAAASAAYAAAAEAAAAAAASAAcAAAAAAAAAAAASAAgAAAAEAAAAAAASAAkAAAAAAAAAAAASAAoAAAAEAAAAAAASAAsAAAAAAAAAAAATAAUAAAAMAAAAAAATAAYAAAAAAAAAAAATAAcAAAAAAAAAAAATAAgAAAAAAAAAAAATAAkAAAAAAAAAAAATAAoAAAAAAAAAAAATAAsAAAAAAAAAAAA=")
+tile_set = ExtResource("Floor")
+
+[node name="Architecture" parent="Environment" instance=ExtResource("Architecture")]
+
+[node name="StationPanel" type="ColorRect" parent="Environment"]
+offset_left = 18.0
+offset_top = 35.0
+offset_right = 204.0
+offset_bottom = 59.0
+mouse_filter = 2
+color = Color(0.125, 0.19, 0.26, 1)
+
+[node name="Station" type="Label" parent="Environment"]
+offset_left = 18.0
+offset_top = 36.0
+offset_right = 204.0
+offset_bottom = 58.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.974, 0.933, 0.84, 1)
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 11
+text = "2  •  LONGYANG ROAD"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DirectionPanel" type="ColorRect" parent="Environment"]
+offset_left = 226.0
+offset_top = 35.0
+offset_right = 615.0
+offset_bottom = 59.0
+mouse_filter = 2
+color = Color(0.125, 0.19, 0.26, 1)
+
+[node name="Direction" type="Label" parent="Environment"]
+offset_left = 226.0
+offset_top = 36.0
+offset_right = 615.0
+offset_bottom = 58.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.974, 0.933, 0.84, 1)
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 11
+text = "WESTBOUND  →  EAST NANJING ROAD"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BoardingAreaPanel" type="ColorRect" parent="Environment"]
+offset_left = 466.0
+offset_top = 86.0
+offset_right = 617.0
+offset_bottom = 110.0
+mouse_filter = 2
+color = Color(0.125, 0.19, 0.26, 1)
+
+[node name="BoardingArea" type="Label" parent="Environment"]
+offset_left = 466.0
+offset_top = 87.0
+offset_right = 617.0
+offset_bottom = 109.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.974, 0.933, 0.84, 1)
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 11
+text = "BOARDING AREA"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Line2Arrival" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(88, 248)
+
+[node name="Line2Board" type="Marker2D" parent="Objectives"]
+position = Vector2(542, 228)

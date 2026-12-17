@@ -7,6 +7,8 @@
 
 [ext_resource type="Script" path="res://scripts/journey/location_host.gd" id="Locations"]
 
+[ext_resource type="PackedScene" path="res://scenes/shared/rolling_stock/maglev_exterior.tscn" id="MaglevExterior"]
+
 [node name="Journey" type="Node2D"]
 script = ExtResource("Script")
 texture_filter = 1
@@ -21,6 +23,8 @@ script = ExtResource("Art")
 [node name="Locations" type="Node2D" parent="World"]
 show_behind_parent = true
 script = ExtResource("Locations")
+
+[node name="MaglevExterior" parent="World" instance=ExtResource("MaglevExterior")]
 
 [node name="Fade" type="CanvasLayer" parent="."]
 layer = 80

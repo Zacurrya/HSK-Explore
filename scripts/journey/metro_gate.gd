@@ -34,10 +34,9 @@ func resolve(a, pos: Vector2) -> Vector2:
 func animate(a) -> void:
 	var gate := a.locations.current.get_node("Environment/Reader") as Node2D
 	var f := aperture(a.elapsed)
-	for part in ["Flap","Lower"]:
-		gate.get_node(part).scale.y = 1.0-f
-	for part in ["Lamp0","Lamp66"]:
-		gate.get_node(part).color = Color("#5bffbb") if state=="open" else Color("#ffc45b")
+	var model := gate.get_node_or_null("Model")
+	if model != null:
+		model.set_aperture(f,state=="open")
 
 func paint(a) -> void:
 	var f := aperture(a.elapsed)

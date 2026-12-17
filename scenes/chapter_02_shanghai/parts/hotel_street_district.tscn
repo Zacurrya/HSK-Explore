@@ -1,0 +1,457 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/chapter_02_shanghai/hotel_street_stage.gd" id="Stage"]
+[ext_resource type="Font" path="res://assets/art/ui/fonts/noto_sc.otf" id="Font"]
+[ext_resource type="PackedScene" path="res://assets/art/models/shanghai/hotel_street/BookShop.tscn" id="BookShop"]
+[ext_resource type="PackedScene" path="res://assets/art/models/shanghai/hotel_street/CornerBakery.tscn" id="CornerBakery"]
+[ext_resource type="PackedScene" path="res://assets/art/models/shanghai/hotel_street/FlowerShop.tscn" id="FlowerShop"]
+[ext_resource type="PackedScene" path="res://assets/art/models/shanghai/hotel_street/NoodleHouse.tscn" id="NoodleHouse"]
+[ext_resource type="PackedScene" path="res://assets/art/models/shanghai/hotel_street/Pharmacy.tscn" id="Pharmacy"]
+[ext_resource type="PackedScene" path="res://assets/art/models/shanghai/hotel_street/PlaneTree0.tscn" id="PlaneTree0"]
+[ext_resource type="PackedScene" path="res://assets/art/models/shanghai/hotel_street/PlaneTree1.tscn" id="PlaneTree1"]
+[ext_resource type="PackedScene" path="res://assets/art/models/shanghai/hotel_street/PlaneTree2.tscn" id="PlaneTree2"]
+[ext_resource type="PackedScene" path="res://assets/art/models/shanghai/hotel_street/RiverHotel.tscn" id="RiverHotel"]
+[ext_resource type="PackedScene" path="res://assets/art/models/shanghai/hotel_street/SevenEleven.tscn" id="SevenEleven"]
+[ext_resource type="PackedScene" path="res://assets/art/models/shanghai/hotel_street/ShikumenLane.tscn" id="ShikumenLane"]
+[ext_resource type="PackedScene" path="res://assets/art/models/shanghai/hotel_street/TeaHouse.tscn" id="TeaHouse"]
+[ext_resource type="Texture2D" path="res://assets/art/tilesets/hotel_street_details.png" id="WetMarks"]
+[ext_resource type="TileSet" path="res://assets/tilesets/hotel_street.tres" id="Paving"]
+
+[sub_resource type="Environment" id="RainLight"]
+background_mode = 1
+background_color = Color(0.10588, 0.15686, 0.23137, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.42745, 0.51373, 0.69804, 1)
+ambient_light_energy = 0.62
+reflected_light_source = 2
+
+[sub_resource type="RectangleShape2D" id="TrunkFoot"]
+size = Vector2(22,18)
+
+[node name="StreetDistrict" type="Node2D"]
+texture_filter = 1
+script = ExtResource("Stage")
+
+[node name="BlueHour" type="ColorRect" parent="."]
+offset_right = 1920.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.14902, 0.20000, 0.26667, 1)
+
+[node name="Paving" type="TileMapLayer" parent="."]
+tile_set = ExtResource("Paving")
+tile_map_data = PackedByteArray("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")
+
+[node name="WetMarkings" type="Sprite2D" parent="."]
+centered = false
+texture = ExtResource("WetMarks")
+position = Vector2(0, 192)
+
+[node name="Frame" type="SubViewportContainer" parent="."]
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+stretch = true
+stretch_shrink = 1
+
+[node name="Back" type="SubViewport" parent="Frame"]
+own_world_3d = true
+handle_input_locally = false
+size = Vector2i(640, 360)
+transparent_bg = true
+render_target_update_mode = 4
+
+[node name="World" type="Node3D" parent="Frame/Back"]
+
+[node name="Weather" type="WorldEnvironment" parent="Frame/Back/World"]
+environment = SubResource("RainLight")
+
+[node name="Streetlight" type="DirectionalLight3D" parent="Frame/Back/World"]
+rotation_degrees = Vector3(-36, -31, 0)
+light_color = Color(0.97255, 0.87451, 0.76471, 1)
+light_energy = 0.70
+
+[node name="SkyBounce" type="DirectionalLight3D" parent="Frame/Back/World"]
+rotation_degrees = Vector3(-54, 144, 0)
+light_color = Color(0.55294, 0.69804, 0.90196, 1)
+light_energy = 0.32
+
+[node name="Camera" type="Camera3D" parent="Frame/Back"]
+rotation_degrees = Vector3(-18, 0, 0)
+projection = 1
+size = 11.25
+cull_mask = 3
+current = true
+
+[node name="Front" type="SubViewport" parent="."]
+handle_input_locally = false
+own_world_3d = true
+size = Vector2i(640, 360)
+transparent_bg = true
+render_target_update_mode = 0
+
+[node name="OcclusionCamera" type="Camera3D" parent="Front"]
+rotation_degrees = Vector3(-18, 0, 0)
+projection = 1
+size = 11.25
+cull_mask = 3
+current = true
+
+[node name="World" type="Node3D" parent="Front"]
+
+[node name="Weather" type="WorldEnvironment" parent="Front/World"]
+environment = SubResource("RainLight")
+
+[node name="Streetlight" type="DirectionalLight3D" parent="Front/World"]
+rotation_degrees = Vector3(-36, -31, 0)
+light_color = Color(0.97255, 0.87451, 0.76471, 1)
+light_energy = 0.70
+
+[node name="SkyBounce" type="DirectionalLight3D" parent="Front/World"]
+rotation_degrees = Vector3(-54, 144, 0)
+light_color = Color(0.55294, 0.69804, 0.90196, 1)
+light_energy = 0.32
+
+[node name="Trees" type="Node3D" parent="Front/World"]
+
+[node name="Architecture" type="Node3D" parent="Frame/Back/World"]
+
+[node name="Trees" type="Node3D" parent="Frame/Back/World"]
+
+[node name="Footprints" type="Node2D" parent="."]
+
+[node name="ShopNames" type="Node2D" parent="."]
+
+[node name="GablesWest" parent="Frame/Back/World/Architecture" instance=ExtResource("TeaHouse")]
+position = Vector3(-1.71875, 0.00000, 0.00000)
+
+[node name="CourtyardGate" parent="Frame/Back/World/Architecture" instance=ExtResource("ShikumenLane")]
+position = Vector3(0.81250, 0.00000, -0.20225)
+
+[node name="RiverHotel" parent="Frame/Back/World/Architecture" instance=ExtResource("RiverHotel")]
+position = Vector3(10.00000, 0.00000, 0.00000)
+
+[node name="WestPorter" parent="Frame/Back/World/Architecture" instance=ExtResource("CornerBakery")]
+position = Vector3(19.12500, 0.00000, 0.00000)
+
+[node name="NoodleShop" parent="Frame/Back/World/Architecture" instance=ExtResource("NoodleHouse")]
+position = Vector3(22.50000, 0.00000, 0.00000)
+
+[node name="FlowerShop" parent="Frame/Back/World/Architecture" instance=ExtResource("FlowerShop")]
+position = Vector3(27.50000, 0.00000, 0.00000)
+
+[node name="LaneGate" parent="Frame/Back/World/Architecture" instance=ExtResource("ShikumenLane")]
+position = Vector3(32.50000, 0.00000, -0.40451)
+
+[node name="BookShop" parent="Frame/Back/World/Architecture" instance=ExtResource("BookShop")]
+position = Vector3(37.50000, 0.00000, 0.00000)
+
+[node name="TeaShop" parent="Frame/Back/World/Architecture" instance=ExtResource("TeaHouse")]
+position = Vector3(42.50000, 0.00000, 0.00000)
+
+[node name="Bakery" parent="Frame/Back/World/Architecture" instance=ExtResource("CornerBakery")]
+position = Vector3(47.50000, 0.00000, 0.00000)
+
+[node name="SevenEleven" parent="Frame/Back/World/Architecture" instance=ExtResource("SevenEleven")]
+position = Vector3(52.50000, 0.00000, 0.00000)
+
+[node name="Pharmacy" parent="Frame/Back/World/Architecture" instance=ExtResource("Pharmacy")]
+position = Vector3(57.50000, 0.00000, 0.00000)
+
+[node name="FarEndBrick" parent="Frame/Back/World/Architecture" instance=ExtResource("BookShop")]
+position = Vector3(60.68750, 0.00000, -0.40451)
+
+[node name="Tree0" parent="Frame/Back/World/Trees" instance=ExtResource("PlaneTree0")]
+position = Vector3(2.50000, 0.00000, 7.48341)
+metadata/foot = Vector2(80,264)
+
+[node name="Tree0" parent="Front/World/Trees" instance=ExtResource("PlaneTree0")]
+position = Vector3(2.50000, 0.00000, 7.48341)
+visible = false
+
+[node name="Trunk0" type="StaticBody2D" parent="Footprints"]
+position = Vector2(80, 264)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Footprints/Trunk0"]
+shape = SubResource("TrunkFoot")
+
+[node name="Tree1" parent="Frame/Back/World/Trees" instance=ExtResource("PlaneTree1")]
+position = Vector3(6.50000, 0.00000, 4.24734)
+metadata/foot = Vector2(208,232)
+
+[node name="Tree1" parent="Front/World/Trees" instance=ExtResource("PlaneTree1")]
+position = Vector3(6.50000, 0.00000, 4.24734)
+visible = false
+
+[node name="Trunk1" type="StaticBody2D" parent="Footprints"]
+position = Vector2(208, 232)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Footprints/Trunk1"]
+shape = SubResource("TrunkFoot")
+
+[node name="Tree2" parent="Frame/Back/World/Trees" instance=ExtResource("PlaneTree2")]
+position = Vector3(13.50000, 0.00000, 4.24734)
+metadata/foot = Vector2(432,232)
+
+[node name="Tree2" parent="Front/World/Trees" instance=ExtResource("PlaneTree2")]
+position = Vector3(13.50000, 0.00000, 4.24734)
+visible = false
+
+[node name="Trunk2" type="StaticBody2D" parent="Footprints"]
+position = Vector2(432, 232)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Footprints/Trunk2"]
+shape = SubResource("TrunkFoot")
+
+[node name="Tree3" parent="Frame/Back/World/Trees" instance=ExtResource("PlaneTree0")]
+position = Vector3(17.50000, 0.00000, 7.48341)
+metadata/foot = Vector2(560,264)
+
+[node name="Tree3" parent="Front/World/Trees" instance=ExtResource("PlaneTree0")]
+position = Vector3(17.50000, 0.00000, 7.48341)
+visible = false
+
+[node name="Trunk3" type="StaticBody2D" parent="Footprints"]
+position = Vector2(560, 264)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Footprints/Trunk3"]
+shape = SubResource("TrunkFoot")
+
+[node name="Tree4" parent="Frame/Back/World/Trees" instance=ExtResource("PlaneTree1")]
+position = Vector3(25.00000, 0.00000, 4.55072)
+metadata/foot = Vector2(800,235)
+
+[node name="Tree4" parent="Front/World/Trees" instance=ExtResource("PlaneTree1")]
+position = Vector3(25.00000, 0.00000, 4.55072)
+visible = false
+
+[node name="Trunk4" type="StaticBody2D" parent="Footprints"]
+position = Vector2(800, 235)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Footprints/Trunk4"]
+shape = SubResource("TrunkFoot")
+
+[node name="Tree5" parent="Frame/Back/World/Trees" instance=ExtResource("PlaneTree2")]
+position = Vector3(30.00000, 0.00000, 4.55072)
+metadata/foot = Vector2(960,235)
+
+[node name="Tree5" parent="Front/World/Trees" instance=ExtResource("PlaneTree2")]
+position = Vector3(30.00000, 0.00000, 4.55072)
+visible = false
+
+[node name="Trunk5" type="StaticBody2D" parent="Footprints"]
+position = Vector2(960, 235)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Footprints/Trunk5"]
+shape = SubResource("TrunkFoot")
+
+[node name="Tree6" parent="Frame/Back/World/Trees" instance=ExtResource("PlaneTree0")]
+position = Vector3(35.00000, 0.00000, 4.55072)
+metadata/foot = Vector2(1120,235)
+
+[node name="Tree6" parent="Front/World/Trees" instance=ExtResource("PlaneTree0")]
+position = Vector3(35.00000, 0.00000, 4.55072)
+visible = false
+
+[node name="Trunk6" type="StaticBody2D" parent="Footprints"]
+position = Vector2(1120, 235)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Footprints/Trunk6"]
+shape = SubResource("TrunkFoot")
+
+[node name="Tree7" parent="Frame/Back/World/Trees" instance=ExtResource("PlaneTree1")]
+position = Vector3(45.00000, 0.00000, 4.55072)
+metadata/foot = Vector2(1440,235)
+
+[node name="Tree7" parent="Front/World/Trees" instance=ExtResource("PlaneTree1")]
+position = Vector3(45.00000, 0.00000, 4.55072)
+visible = false
+
+[node name="Trunk7" type="StaticBody2D" parent="Footprints"]
+position = Vector2(1440, 235)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Footprints/Trunk7"]
+shape = SubResource("TrunkFoot")
+
+[node name="Tree8" parent="Frame/Back/World/Trees" instance=ExtResource("PlaneTree2")]
+position = Vector3(50.00000, 0.00000, 4.55072)
+metadata/foot = Vector2(1600,235)
+
+[node name="Tree8" parent="Front/World/Trees" instance=ExtResource("PlaneTree2")]
+position = Vector3(50.00000, 0.00000, 4.55072)
+visible = false
+
+[node name="Trunk8" type="StaticBody2D" parent="Footprints"]
+position = Vector2(1600, 235)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Footprints/Trunk8"]
+shape = SubResource("TrunkFoot")
+
+[node name="Tree9" parent="Frame/Back/World/Trees" instance=ExtResource("PlaneTree0")]
+position = Vector3(55.00000, 0.00000, 4.55072)
+metadata/foot = Vector2(1760,235)
+
+[node name="Tree9" parent="Front/World/Trees" instance=ExtResource("PlaneTree0")]
+position = Vector3(55.00000, 0.00000, 4.55072)
+visible = false
+
+[node name="Trunk9" type="StaticBody2D" parent="Footprints"]
+position = Vector2(1760, 235)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Footprints/Trunk9"]
+shape = SubResource("TrunkFoot")
+
+[node name="Hotel" type="Label" parent="ShopNames"]
+offset_left = 272.0
+offset_right = 368.0
+offset_top = 105.0
+offset_bottom = 121.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 0.92, 0.73, 1)
+theme_override_colors/font_outline_color = Color(0.13, 0.15, 0.18, 1)
+theme_override_constants/outline_size = 3
+text = "RIVER HOTEL"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NoodleShop" type="Label" parent="ShopNames"]
+offset_left = 663.0
+offset_right = 777.0
+offset_top = 118.0
+offset_bottom = 134.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 0.92, 0.73, 1)
+theme_override_colors/font_outline_color = Color(0.13, 0.15, 0.18, 1)
+theme_override_constants/outline_size = 3
+text = "面馆  NOODLES"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FlowerShop" type="Label" parent="ShopNames"]
+offset_left = 823.0
+offset_right = 937.0
+offset_top = 118.0
+offset_bottom = 134.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 0.92, 0.73, 1)
+theme_override_colors/font_outline_color = Color(0.13, 0.15, 0.18, 1)
+theme_override_constants/outline_size = 3
+text = "花店  FLOWERS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LaneGate" type="Label" parent="ShopNames"]
+offset_left = 986.0
+offset_right = 1094.0
+offset_top = 112.0
+offset_bottom = 128.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 0.92, 0.73, 1)
+theme_override_colors/font_outline_color = Color(0.13, 0.15, 0.18, 1)
+theme_override_constants/outline_size = 3
+text = "咖啡  COFFEE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BookShop" type="Label" parent="ShopNames"]
+offset_left = 1144.0
+offset_right = 1256.0
+offset_top = 118.0
+offset_bottom = 134.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 0.92, 0.73, 1)
+theme_override_colors/font_outline_color = Color(0.13, 0.15, 0.18, 1)
+theme_override_constants/outline_size = 3
+text = "书店  BOOKS"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TeaShop" type="Label" parent="ShopNames"]
+offset_left = 1304.0
+offset_right = 1416.0
+offset_top = 118.0
+offset_bottom = 134.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 0.92, 0.73, 1)
+theme_override_colors/font_outline_color = Color(0.13, 0.15, 0.18, 1)
+theme_override_constants/outline_size = 3
+text = "茶馆  TEA"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Bakery" type="Label" parent="ShopNames"]
+offset_left = 1464.0
+offset_right = 1576.0
+offset_top = 118.0
+offset_bottom = 134.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 0.92, 0.73, 1)
+theme_override_colors/font_outline_color = Color(0.13, 0.15, 0.18, 1)
+theme_override_constants/outline_size = 3
+text = "面包  BAKERY"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SevenEleven" type="Label" parent="ShopNames"]
+offset_left = 1636.0
+offset_right = 1724.0
+offset_top = 122.0
+offset_bottom = 138.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 0.92, 0.73, 1)
+theme_override_colors/font_outline_color = Color(0.13, 0.15, 0.18, 1)
+theme_override_constants/outline_size = 3
+text = "7-ELEVEN"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Pharmacy" type="Label" parent="ShopNames"]
+offset_left = 1781.0
+offset_right = 1899.0
+offset_top = 118.0
+offset_bottom = 134.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 0.92, 0.73, 1)
+theme_override_colors/font_outline_color = Color(0.13, 0.15, 0.18, 1)
+theme_override_constants/outline_size = 3
+text = "药店  PHARMACY"
+horizontal_alignment = 1
+vertical_alignment = 1

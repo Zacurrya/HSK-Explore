@@ -55,6 +55,7 @@ static func scene_path(key: String) -> String:
 ## Stable curriculum/room keys are independent of descriptive scene filenames.
 const SCENE_FILES := {
 	"S09-metro":"longyang_road_platform",
+	"S09-line2-platform":"longyang_line2_boarding",
 	"S09-exit":"east_nanjing_road_exit",
 	"day_exit_exit":"line_10_exit",
 	"day_hall_normal":"line_10_concourse",
@@ -124,16 +125,32 @@ func point(path: String, fallback: Vector2) -> Vector2:
 		return fallback
 	return current.to_local(marker.global_position)+Vector2(float(current.get_meta("world_origin_x",0)),0)
 
+func hotel_street_stage() -> Node2D:
+	return current.get_node_or_null("Environment/StreetDistrict") if has_chunk("native_hotel_street") else null
+
 func sync_camera(art) -> void:
 	select(art.room,art.day.stage)
-	visible = is_instance_valid(current) and not (art.ticket_view or (art.descending and art.room!="day_balcony") or art.desk or art.taxi_ride or art.ride>=0)
+	visible = is_instance_valid(current) and not ((art.descending and art.room!="day_balcony") or art.desk or art.taxi_ride or (art.ride>=0 and not art.maglev_rolling_on_platform()))
 	if not visible:
 		return
 	sync_story_actors(art)
+	var lane_traffic := current.get_node_or_null("Environment/CycleLaneTraffic")
+	if lane_traffic != null:
+		lane_traffic.priority_position = art.feet - Vector2(float(current.get_meta("world_origin_x", 0)), 0)
 	sync_interaction_bubbles(art)
 	var origin := float(current.get_meta("world_origin_x",0))
 	var horizontal: bool = current.get_meta("scroll_x",true)
 	position = Vector2(origin-art.scroll() if horizontal else 0.0,-art.vertical_scroll())
+	var hotel_street := hotel_street_stage()
+	if hotel_street != null:
+		hotel_street.track(-position,art.feet)
+	if has_chunk("maglev_platform") or current_key in ["day_rail_platform","day_suzhou_station"]:
+		var rolling_stock := current.get_node_or_null("Environment/RollingStock")
+		if rolling_stock != null:
+			rolling_stock.track_map(-position)
+			if has_chunk("maglev_platform"):
+				var train := rolling_stock.get_node("Render/Maglev") as Node3D
+				train.position.x = art.maglev_platform_shift()/24.0
 	if has_chunk("native_terminal_strip"):
 		var jet := current.get_node_or_null("Environment/pudong_corridor/Environment/ApronJet") as TextureRect
 		if jet != null:

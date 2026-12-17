@@ -1,0 +1,117 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/chapter_02_shanghai/cycle_lane_traffic.gd" id="LaneScript"]
+[ext_resource type="Texture2D" path="res://assets/art/vehicles/cycle_traffic.png" id="Riders"]
+
+[sub_resource type="Curve2D" id="East"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -64, 0, 0, 0, 0, 0, 1984, 0)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="West"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 1984, 0, 0, 0, 0, 0, -64, 0)
+}
+point_count = 2
+
+[node name="CycleLaneTraffic" type="Node2D"]
+texture_filter = 1
+script = ExtResource("LaneScript")
+crossings = PackedFloat32Array(448, 1376)
+
+[node name="East" type="Path2D" parent="."]
+position = Vector2(0, 451)
+curve = SubResource("East")
+
+[node name="YellowCourier" type="PathFollow2D" parent="East"]
+position = Vector2(355, 0)
+progress = 419.0
+rotates = false
+metadata/pace = 95.0
+
+[node name="Rider" type="Sprite2D" parent="East/YellowCourier"]
+position = Vector2(0, -36)
+texture = ExtResource("Riders")
+hframes = 4
+frame = 0
+
+[node name="RedCommuter" type="PathFollow2D" parent="East"]
+position = Vector2(1175, 0)
+progress = 1239.0
+rotates = false
+metadata/pace = 101.0
+
+[node name="Rider" type="Sprite2D" parent="East/RedCommuter"]
+position = Vector2(0, -36)
+texture = ExtResource("Riders")
+hframes = 4
+frame = 3
+
+[node name="BlueCourier" type="PathFollow2D" parent="East"]
+position = Vector2(1630, 0)
+progress = 1694.0
+rotates = false
+metadata/pace = 88.0
+
+[node name="Rider" type="Sprite2D" parent="East/BlueCourier"]
+position = Vector2(0, -36)
+texture = ExtResource("Riders")
+hframes = 4
+frame = 2
+
+[node name="West" type="Path2D" parent="."]
+position = Vector2(0, 419)
+curve = SubResource("West")
+
+[node name="BlueCourierWest" type="PathFollow2D" parent="West"]
+position = Vector2(176, 0)
+progress = 1808.0
+rotates = false
+metadata/pace = 84.0
+
+[node name="Rider" type="Sprite2D" parent="West/BlueCourierWest"]
+position = Vector2(0, -36)
+texture = ExtResource("Riders")
+hframes = 4
+frame = 2
+flip_h = true
+
+[node name="SageCommuter" type="PathFollow2D" parent="West"]
+position = Vector2(568, 0)
+progress = 1416.0
+rotates = false
+metadata/pace = 94.0
+
+[node name="Rider" type="Sprite2D" parent="West/SageCommuter"]
+position = Vector2(0, -36)
+texture = ExtResource("Riders")
+hframes = 4
+frame = 1
+flip_h = true
+
+[node name="YellowCourierWest" type="PathFollow2D" parent="West"]
+position = Vector2(1430, 0)
+progress = 554.0
+rotates = false
+metadata/pace = 90.0
+
+[node name="Rider" type="Sprite2D" parent="West/YellowCourierWest"]
+position = Vector2(0, -36)
+texture = ExtResource("Riders")
+hframes = 4
+frame = 0
+flip_h = true
+
+[node name="RedCommuterWest" type="PathFollow2D" parent="West"]
+position = Vector2(1787, 0)
+progress = 197.0
+rotates = false
+metadata/pace = 98.0
+
+[node name="Rider" type="Sprite2D" parent="West/RedCommuterWest"]
+position = Vector2(0, -36)
+texture = ExtResource("Riders")
+hframes = 4
+frame = 3
+flip_h = true

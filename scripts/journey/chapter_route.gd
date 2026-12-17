@@ -7,6 +7,12 @@ var arrival := preload("res://scripts/chapter_03_suzhou/station_arrival.gd").new
 var suzhou := preload("res://scripts/chapter_03_suzhou/suzhou_controller.gd").new()
 var stops: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/chapter_routes.json"))
 const MOPED_STOPS := "res://assets/data/moped_journey.json"
+const HSR_ARRIVALS := {
+	"gate_pair": preload("res://scenes/chapter_02_shanghai/cinematics/hongqiao_arrival.tscn"),
+	"suzhou_station": preload("res://scenes/chapter_03_suzhou/cinematics/suzhou_station_arrival.tscn"),
+}
+const HSR_ARRIVAL_ORIGIN := {"gate_pair":"rail", "suzhou_station":"express"}
+var station_arrival_view
 const LEGACY_WUHAN := {
 	"wuhan_campus":"optics_valley_pedestrian_street",
 	"campus_cafe":"dream_plaza_food_entertainment",
@@ -332,6 +338,8 @@ func advance() -> void:
 		_transition(id)
 
 func _transition(id: String) -> void:
+	if is_instance_valid(station_arrival_view):
+		return
 	game._clear()
 	if stage=="passage" and id=="documents":
 		await terminal_transfer.descend(game)
@@ -341,6 +349,19 @@ func _transition(id: String) -> void:
 		game.art.day.npc = []
 		game.stop += 1
 		game.fade.cross(game._enter)
+		return
+	if HSR_ARRIVAL_ORIGIN.has(id) and HSR_ARRIVAL_ORIGIN[id] == stage and not game.book.file.get_value("cinematics_seen",id,false):
+		station_arrival_view = HSR_ARRIVALS[id].instantiate()
+		game.add_child(station_arrival_view)
+		await station_arrival_view.finished
+		# Keep the film’s opaque end frame through the existing transition fade.
+		# The normal stage entry saves progress and restores music, HUD and walking.
+		game.fade.cross(func():
+			station_arrival_view.queue_free()
+			station_arrival_view = null
+			game.book.file.set_value("cinematics_seen",id,true)
+			enter(id)
+		)
 		return
 	if stops[id].area==data.area and id!="wake":
 		enter(id)

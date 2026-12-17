@@ -24,6 +24,7 @@ var day := DayArt.new()
 var hongqiao := preload("res://scripts/chapter_02_shanghai/hongqiao.gd").new()
 var shop := preload("res://scripts/chapter_02_shanghai/shop_art.gd").new()
 const LocationHost := preload("res://scripts/journey/location_host.gd")
+@onready var maglev_exterior := $MaglevExterior as SubViewport
 @onready var locations: LocationHost = get_node_or_null("Locations") as LocationHost
 var room := "":
 	set(value):
@@ -160,10 +161,19 @@ var story_npc := false
 
 var taxi_ride := false
 var ride := -1.0
+const MAGLEV_ROLLOUT_END := 1.25
+
+func maglev_rolling_on_platform() -> bool:
+	return room=="maglev_platform" and ride>=0.0 and ride<MAGLEV_ROLLOUT_END
+
+func maglev_platform_shift() -> float:
+	# Ease out of the station along the rail. The ticket never moves the train.
+	return roundf(640.0*pow(clampf((ride-0.18)/(MAGLEV_ROLLOUT_END-0.18),0.0,1.0),1.65))
 var picked := false
 
 
 func _process(delta: float) -> void:
+	maglev_exterior.sync_shot(ride if not maglev_rolling_on_platform() else -1.0)
 	if is_instance_valid(locations):
 		locations.sync_camera(self)
 		if locations.visible:
@@ -188,9 +198,6 @@ func person(row: int, col: int, x: float, y: float, width := 36) -> void:
 	_piece(Rect2(x-width/2, y-width*1.5, width, width*1.5), Rect2(col*128,row*192,128,192), PEOPLE)
 
 func _draw() -> void:
-	if ticket_view:
-		_ticket()
-		return
 	if descending or room=="day_balcony":
 		_descent()
 		return
@@ -203,7 +210,7 @@ func _draw() -> void:
 	if room.is_empty():
 		paint_texture_rect(WINDOW, Rect2(0,0,640,360), false)
 		return
-	if ride >= 0:
+	if ride >= 0 and not maglev_rolling_on_platform():
 		_train()
 		return
 	if not is_instance_valid(locations) or not locations.visible or not is_instance_valid(locations.current):
@@ -235,6 +242,8 @@ func _draw() -> void:
 			day.draw(self)
 			if room=="day_dream":
 				return
+		elif room=="S09-line2-platform":
+			pass # The editable Line 2 platform is already mounted by LocationHost.
 		elif room=="maglev_platform":
 			_platform()
 		elif room=="maglev_link":
@@ -255,22 +264,24 @@ func _draw() -> void:
 		elif room=="S09-curb":
 			layout_chunk("nanjing_road_exit",RainyArrival.station.bind(self))
 		elif room=="S09-night-street":
-			for i in range(3):
-				draw_set_transform(Vector2(i*640-offset,-vertical_scroll()))
-				layout_chunk("night_street_"+str(i),RainyArrival.courtyard.bind(self,i==0,i))
-				RainyArrival.trees(self,feet.y,false,i)
+			if not native_has("native_hotel_street"):
+				for i in range(3):
+					draw_set_transform(Vector2(i*640-offset,-vertical_scroll()))
+					layout_chunk("night_street_"+str(i),RainyArrival.courtyard.bind(self,i==0,i))
+					RainyArrival.trees(self,feet.y,false,i)
+				for i in 8:
+					draw_set_transform(Vector2(-offset,-vertical_scroll()))
+					_sign(640+160*i+32,80,["面馆  NOODLES","花店  FLOWERS","咖啡  COFFEE","书店  BOOKS","茶  TEA","面包  BAKERY","7-ELEVEN","药店  PHARMACY"][i])
 			draw_set_transform(Vector2(-offset,-vertical_scroll()))
-
-			for i in 8:
-				_sign(640+160*i+32,80,["面馆  NOODLES","花店  FLOWERS","咖啡  COFFEE","书店  BOOKS","茶  TEA","面包  BAKERY","7-ELEVEN","药店  PHARMACY"][i])
 			for local in neighbours:
 				if local.get("native_actor",false) or (night_price_guest and local.x==1036):
 					continue
 				paint_rect(Rect2(local.x-14,local.y-3,28,5),Color("#10182c88"))
 				_piece(Rect2(local.x-20,local.y-60,40,60),Rect2(0,0,64,96),Traveller.idle(traffic.skins[int(local.skin)],elapsed+local.skin*1.2))
 		elif room=="S09-hotel":
-			layout_chunk("hotel_exterior",RainyArrival.courtyard.bind(self,true,0))
-			RainyArrival.trees(self,feet.y,false)
+			if not native_has("native_hotel_street"):
+				layout_chunk("hotel_exterior",RainyArrival.courtyard.bind(self,true,0))
+				RainyArrival.trees(self,feet.y,false)
 		else:
 			_terminal(room)
 	var camera_offset := Vector2(-offset,-vertical_scroll())
@@ -304,18 +315,19 @@ func _draw() -> void:
 	if room in ["day_street","day_bund"]:
 		var zoom := street_scale(ground.y) if room=="day_street" else clampf(0.85+(ground.y-213.0)/420.0,0.85,1.5)
 		draw_set_transform(camera_offset+ground*(1.0-zoom),0,Vector2.ONE*zoom)
-	paint_rect(Rect2(ground.x-13,ground.y-3,26,5),Color("#39283969"))
-	if room in ["S09-night-street","day_cycle"] and mounted_bike>=0:
-		_draw_bike(ground,mounted_bike,face)
-	if riding_moped:
-		_piece(Rect2(ground-Vector2(24,26),Vector2(48,28)),Rect2(face*48,0,48,28),MOPED_SPRITES)
-	if traveller:
-		var mounted := mounted_bike>=0 or riding_moped
-		var phase := 0 if mounted else int(step_time*10)%4
-		var frame: Texture2D = traveller.get_meta("mounted", traveller) if mounted else (Traveller.idle(traveller,elapsed) if not moving else traveller)
-		_piece(Rect2(ground-Vector2(20,68 if riding_moped else (60 if mounted_bike<0 else 72)),Vector2(40,60)),Rect2(face*64,phase*96,64,96),frame)
-	if picked:
-		prop(19,ground.x-20,ground.y-1)
+	if not maglev_rolling_on_platform():
+		paint_rect(Rect2(ground.x-13,ground.y-3,26,5),Color("#39283969"))
+		if room in ["S09-night-street","day_cycle"] and mounted_bike>=0:
+			_draw_bike(ground,mounted_bike,face)
+		if riding_moped:
+			_piece(Rect2(ground-Vector2(24,26),Vector2(48,28)),Rect2(face*48,0,48,28),MOPED_SPRITES)
+		if traveller:
+			var mounted := mounted_bike>=0 or riding_moped
+			var phase := 0 if mounted else int(step_time*10)%4
+			var frame: Texture2D = traveller.get_meta("mounted", traveller) if mounted else (Traveller.idle(traveller,elapsed) if not moving else traveller)
+			_piece(Rect2(ground-Vector2(20,68 if riding_moped else (60 if mounted_bike<0 else 72)),Vector2(40,60)),Rect2(face*64,phase*96,64,96),frame)
+		if picked:
+			prop(19,ground.x-20,ground.y-1)
 	if room in ["day_street","day_bund"]:
 		draw_set_transform(camera_offset)
 	if room in reader.ROOMS:
@@ -341,21 +353,29 @@ func _draw() -> void:
 	if in_hall and feet.y<=273:
 		traffic.rail(self)
 		traffic.draw_side(self)
-	if room=="S09-night-street":
-		for i in range(3):
-			draw_set_transform(Vector2(i*640-offset,-vertical_scroll()))
-			RainyArrival.trees(self,feet.y,true,i)
+	if room in ["S09-night-street","S09-hotel"]:
+		var stage := locations.hotel_street_stage()
+		if is_instance_valid(stage):
+			draw_set_transform(Vector2.ZERO)
+			var foreground: Texture2D = stage.foreground_texture()
+			if foreground != null:
+				draw_texture_rect(foreground,Rect2(0,0,640,360),false)
+		else:
+			for i in range(3 if room=="S09-night-street" else 1):
+				draw_set_transform(Vector2(i*640-offset,-vertical_scroll()))
+				RainyArrival.trees(self,feet.y,true,i)
 		draw_set_transform(Vector2.ZERO)
-		RainyArrival.rain(self,elapsed)
-		draw_set_transform(Vector2(-offset,-vertical_scroll()))
-	if room=="S09-hotel":
-		RainyArrival.trees(self,feet.y,true)
-		if hotel_cab_start >= 0.0:
+		if room=="S09-hotel" and hotel_cab_start >= 0.0:
 			RainyArrival.departing_cab(self,elapsed-hotel_cab_start)
 		RainyArrival.rain(self,elapsed)
+		draw_set_transform(Vector2(-offset,-vertical_scroll()))
 	if room=="S09-curb":
 		RainyArrival.cab(self,cab_time)
 		RainyArrival.rain(self,elapsed)
+	if ticket_view:
+		draw_set_transform(Vector2.ZERO)
+		_ticket_overlay()
+		return
 	hongqiao.dining.prompts(self)
 	if show_prompts and not boss.is_empty():
 		var badge := Vector2(boss.at[0],boss.at[1]-71)
@@ -725,11 +745,7 @@ func _train() -> void:
 	for i in range(2):
 		var offset := roundf(fposmod(-ride*440,640))
 		_piece(Rect2(offset-640+i*640,252,640,108),Rect2(0,756,1920,324),TRAIN)
-	# Use the platform livery at half scale, with a cab at either end.
-	var shift := roundf(-635*(1-smoothstep(0,1.35,ride)) + 635*smoothstep(4.6,5.9,ride))
-	var coach := preload("res://assets/art/vehicles/maglev_platform.png")
-	paint_texture_rect(coach,Rect2(28+shift,185,292,58),false)
-	paint_texture_rect(coach,Rect2(320+shift,185,-292,58),false)
+	paint_texture(maglev_exterior.get_texture(),Vector2.ZERO)
 	for i in range(12):
 		var speed := 70 + 55*(i%6)
 		var x := fposmod(i*129-ride*speed*speed/40,900)-170
@@ -810,18 +826,8 @@ func _descent() -> void:
 	DayArt.place(self,DayArt.TERMINAL,4,15,4,2,512,235)
 	paint_texture(preload("res://assets/art/props/descent.png"),Vector2.ZERO)
 
-func _ticket() -> void:
-	# The player looks through the platform screen doors, then lowers their gaze.
-	_floor()
-	paint_rect(Rect2(0,0,640,215),NIGHT)
-	_piece(Rect2(0,0,640,77),Rect2(0,0,640,77),BAYS)
-	var y := roundf(74-48*ticket_lift)
-	paint_texture_rect(preload("res://assets/art/vehicles/maglev_platform.png"),Rect2(10,y,876,174),false)
-	paint_rect(Rect2(0,y+173,640,7),GOLD)
-	for x in [0,188,449,628]:
-		paint_rect(Rect2(x,0,12,y+176),NIGHT)
-		paint_rect(Rect2(x+2,0,2,y+176),Color("#899cbb"))
-	_sign(227,7,"磁浮  /  LONGYANG ROAD")
+func _ticket_overlay() -> void:
+	# Lift the ticket in screen space over the existing platform camera.
 	if ticket_lift>0:
 		var top := roundf(374-ticket_lift*261)
 		paint_texture(preload("res://assets/art/props/maglev_ticket.png"),Vector2(192,top))
@@ -876,9 +882,10 @@ func nearby_bike() -> int:
 
 func _draw_bike(at: Vector2, _index: int, direction: int) -> void:
 	var frame := int(step_time*10)%2 if direction in [1,3] else 2
-	draw_set_transform(at.round(),0,Vector2(-1 if direction==1 else 1,1))
+	var camera_offset := Vector2(-scroll(),-vertical_scroll())
+	draw_set_transform(camera_offset+at.round(),0,Vector2(-1 if direction==1 else 1,1))
 	_piece(Rect2(-32,-64,64,64),Rect2(frame*64,0,64,64),preload("res://assets/art/vehicles/shared_cycle.png"))
-	draw_set_transform(Vector2(-scroll(),0))
+	draw_set_transform(camera_offset)
 
 func _concourse(area: int) -> void:
 	if not native_has("native_link_walk"):
