@@ -1,6 +1,15 @@
 extends SceneTree
 ## Headless smoke test: all checked-in recipes resolve to actual PackedScene roots.
 const Host := preload("res://scripts/journey/location_host.gd")
+const METRO_TILESET := "res://assets/tilesets/shanghai_metro_finishes.tres"
+const METRO_FLOORS := {
+	"S09-line2-approach": "MetroPaving",
+	"S09-metro": "MetroPaving",
+	"S09-line2-platform": "MetroPaving",
+	"S09-nanjing-platform": "MetroPaving",
+	"S09-exit": "MetroPaving",
+	"day_nanjing_transfer": "StationFloor",
+}
 
 func _initialize() -> void:
 	call_deferred("_test")
@@ -31,7 +40,10 @@ func _test() -> void:
 		if place == null or not place.has_node("Environment") or not place.has_node("SpawnPoints") or not place.has_node("Objectives"):
 			push_error("Invalid native location "+path)
 			errors += 1
-		if place != null:
+		if place != null and METRO_FLOORS.has(key):
+			_assert_metro_floor(place, key)
+			place.free()
+		elif place != null:
 			for item in recipes[key].nodes:
 				if item.kind != "tilemap" or item.name != "AirportFloor":
 					continue
@@ -46,11 +58,15 @@ func _test() -> void:
 			place.free()
 	var host := Host.new()
 	root.add_child(host)
-	for key in ["pudong_gate","pudong_corridor","pudong_rest_area","pudong_information","pudong_baggage_passage","pudong_customs","pudong_rail_link","day_claim","day_welcome","maglev_platform","S09-metro","S09-exit"]:
+	for key in ["pudong_gate","pudong_corridor","pudong_rest_area","pudong_information","pudong_baggage_passage","pudong_customs","pudong_rail_link","day_claim","day_welcome","maglev_platform"]:
 		host.select(key)
 		assert(is_instance_valid(host.current),key)
 		var restored := host.current.get_node_or_null("Environment/AirportFloor") as TileMapLayer
 		assert(restored!=null and restored.get_used_cells().size()>=160,key)
+	for key in METRO_FLOORS:
+		host.select(key)
+		assert(is_instance_valid(host.current), key)
+		_assert_metro_floor(host.current, key)
 	host.select("hotel_lobby")
 	assert(host.has_chunk("hotel_reception"))
 	assert(host.current.has_node("Environment/Receptionist"))
@@ -124,3 +140,10 @@ func _test() -> void:
 	host.free()
 	print("Native location load test: ",recipes.size()," scenes, ",errors," load failures.")
 	quit(0 if errors==0 else 1)
+
+
+func _assert_metro_floor(place: Node2D, key: String) -> void:
+	var floor_layer := place.get_node_or_null("Environment/" + METRO_FLOORS[key]) as TileMapLayer
+	assert(floor_layer != null and floor_layer.tile_set != null, key)
+	assert(floor_layer.tile_set.resource_path == METRO_TILESET, key)
+	assert(floor_layer.get_used_cells().size() == (120 if key == "day_nanjing_transfer" else 140), key)
