@@ -475,13 +475,9 @@ func authored_collisions() -> Array[Rect2]:
 	var boxes := region_rects("Collisions")
 	if not is_instance_valid(current):
 		return boxes
-	var part := current.get_node_or_null("Environment/Expansion/Collisions")
-	if part != null:
-		for body in part.get_children():
-			var shape := body.get_node_or_null("Shape") as CollisionShape2D
-			if shape != null and shape.shape is RectangleShape2D:
-				var size: Vector2 = (shape.shape as RectangleShape2D).size * shape.global_scale.abs()
-				boxes.append(Rect2(current.to_local(shape.global_position)-size*.5,size))
+	boxes.append_array(region_rects("Environment/Expansion/Collisions"))
+	for path in current.get_meta("collision_parts",PackedStringArray()):
+		boxes.append_array(region_rects(path))
 	return boxes
 
 func nearby_fact(feet: Vector2) -> InteractionBubble:

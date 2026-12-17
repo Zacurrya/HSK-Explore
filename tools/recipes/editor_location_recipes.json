@@ -14680,7 +14680,8 @@
     "key": "day_bund",
     "chunks": [
       "airport_floor",
-      "riverside_day_bund"
+      "riverside_day_bund",
+      "shanghai_native"
     ],
     "origin": 0,
     "scroll": true,
@@ -14699,18 +14700,13 @@
         "kind": "texture",
         "name": "Panorama",
         "parent": "Environment",
-        "p": "res://assets/art/backgrounds/jiangnan.png",
+        "p": "res://assets/art/backgrounds/bund_huangpu_panorama.png",
         "x": 0,
         "y": 0,
-        "w": 640,
+        "w": 1920,
         "h": 211,
-        "region": [
-          0,
-          838,
-          1254,
-          412
-        ],
-        "tint": null
+        "tint": null,
+        "region": null
       },
       {
         "kind": "texture",
@@ -14834,7 +14830,31 @@
         "parent": "Objectives",
         "x": 597,
         "y": 290
+      },
+      {
+        "name": "Expansion",
+        "kind": "instance",
+        "parent": "Environment",
+        "x": 0,
+        "y": 0,
+        "p": "res://scenes/chapter_02_shanghai/parts/bund_promenade_expansion.tscn"
+      },
+      {
+        "name": "CitySide",
+        "kind": "instance",
+        "parent": "Environment",
+        "x": 0,
+        "y": 0,
+        "p": "res://scenes/chapter_02_shanghai/parts/bund_city.tscn"
       }
+    ],
+    "world_size": [
+      1920,
+      800
+    ],
+    "click_navigation": true,
+    "collision_parts": [
+      "Environment/CitySide/Collisions"
     ]
   },
   "day_canal": {

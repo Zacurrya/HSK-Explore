@@ -266,7 +266,8 @@ func _draw() -> void:
 			RainyArrival.trees(self,feet.y,false)
 		else:
 			_terminal(room)
-	draw_set_transform(Vector2(-offset,-vertical_scroll()))
+	var camera_offset := Vector2(-offset,-vertical_scroll())
+	draw_set_transform(camera_offset)
 	# Continuous customs guidance in world coordinates, across the arrivals seam.
 	if airport() and room not in ["S03","S05"]:
 		for x in range(zone("customs")*640+24,zone("S07")*640+640,40):
@@ -295,7 +296,7 @@ func _draw() -> void:
 	var ground := feet.round()
 	if room in ["day_street","day_bund"]:
 		var zoom := street_scale(ground.y) if room=="day_street" else clampf(0.85+(ground.y-213.0)/420.0,0.85,1.5)
-		draw_set_transform(ground*(1.0-zoom),0,Vector2.ONE*zoom)
+		draw_set_transform(camera_offset+ground*(1.0-zoom),0,Vector2.ONE*zoom)
 	paint_rect(Rect2(ground.x-13,ground.y-3,26,5),Color("#39283969"))
 	if room in ["S09-night-street","day_cycle"] and mounted_bike>=0:
 		_draw_bike(ground,mounted_bike,face)
@@ -305,7 +306,7 @@ func _draw() -> void:
 	if picked:
 		prop(19,ground.x-20,ground.y-1)
 	if room in ["day_street","day_bund"]:
-		draw_set_transform(Vector2.ZERO)
+		draw_set_transform(camera_offset)
 	if room in reader.ROOMS:
 		reader.paint(self)
 	if recall_visible:

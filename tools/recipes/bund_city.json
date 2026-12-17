@@ -1,0 +1,962 @@
+{
+  "path": "res://scenes/chapter_02_shanghai/parts/bund_city.tscn",
+  "width": 1920,
+  "height": 800,
+  "nodes": [
+    {
+      "kind": "tilemap",
+      "name": "CityStoneBase",
+      "x": 0,
+      "y": 371,
+      "cols": 60,
+      "rows": 14,
+      "atlas": [
+        0,
+        2
+      ],
+      "variants": 4
+    },
+    {
+      "kind": "rect",
+      "name": "RoadKerbNorth",
+      "x": 0,
+      "y": 359,
+      "w": 1920,
+      "h": 4,
+      "color": "#d1c3a6"
+    },
+    {
+      "kind": "rect",
+      "name": "ZhongshanRoad",
+      "x": 0,
+      "y": 363,
+      "w": 1920,
+      "h": 38,
+      "color": "#5b5960"
+    },
+    {
+      "kind": "rect",
+      "name": "RoadKerbSouth",
+      "x": 0,
+      "y": 401,
+      "w": 1920,
+      "h": 4,
+      "color": "#ddd0b8"
+    },
+    {
+      "kind": "rect",
+      "name": "RoadDash0",
+      "x": 24,
+      "y": 381,
+      "w": 35,
+      "h": 2,
+      "color": "#9d8e80"
+    },
+    {
+      "kind": "rect",
+      "name": "RoadDash1",
+      "x": 104,
+      "y": 381,
+      "w": 35,
+      "h": 2,
+      "color": "#9d8e80"
+    },
+    {
+      "kind": "rect",
+      "name": "RoadDash2",
+      "x": 184,
+      "y": 381,
+      "w": 35,
+      "h": 2,
+      "color": "#9d8e80"
+    },
+    {
+      "kind": "rect",
+      "name": "RoadDash3",
+      "x": 264,
+      "y": 381,
+      "w": 35,
+      "h": 2,
+      "color": "#9d8e80"
+    },
+    {
+      "kind": "rect",
+      "name": "RoadDash4",
+      "x": 344,
+      "y": 381,
+      "w": 35,
+      "h": 2,
+      "color": "#9d8e80"
+    },
+    {
+      "kind": "rect",
+      "name": "RoadDash7",
+      "x": 584,
+      "y": 381,
+      "w": 35,
+      "h": 2,
+      "color": "#9d8e80"
+    },
+    {
+      "kind": "rect",
+      "name": "RoadDash8",
+      "x": 664,
+      "y": 381,
+      "w": 35,
+      "h": 2,
+      "color": "#9d8e80"
+    },
+    {
+      "kind": "rect",
+      "name": "RoadDash9",
+      "x": 744,
+      "y": 381,
+      "w": 35,
+      "h": 2,
+      "color": "#9d8e80"
+    },
+    {
+      "kind": "rect",
+      "name": "RoadDash10",
+      "x": 824,
+      "y": 381,
+      "w": 35,
+      "h": 2,
+      "color": "#9d8e80"
+    },
+    {
+      "kind": "rect",
+      "name": "RoadDash11",
+      "x": 904,
+      "y": 381,
+      "w": 35,
+      "h": 2,
+      "color": "#9d8e80"
+    },
+    {
+      "kind": "rect",
+      "name": "RoadDash12",
+      "x": 984,
+      "y": 381,
+      "w": 35,
+      "h": 2,
+      "color": "#9d8e80"
+    },
+    {
+      "kind": "rect",
+      "name": "RoadDash13",
+      "x": 1064,
+      "y": 381,
+      "w": 35,
+      "h": 2,
+      "color": "#9d8e80"
+    },
+    {
+      "kind": "rect",
+      "name": "RoadDash14",
+      "x": 1144,
+      "y": 381,
+      "w": 35,
+      "h": 2,
+      "color": "#9d8e80"
+    },
+    {
+      "kind": "rect",
+      "name": "RoadDash15",
+      "x": 1224,
+      "y": 381,
+      "w": 35,
+      "h": 2,
+      "color": "#9d8e80"
+    },
+    {
+      "kind": "rect",
+      "name": "RoadDash16",
+      "x": 1304,
+      "y": 381,
+      "w": 35,
+      "h": 2,
+      "color": "#9d8e80"
+    },
+    {
+      "kind": "rect",
+      "name": "RoadDash18",
+      "x": 1464,
+      "y": 381,
+      "w": 35,
+      "h": 2,
+      "color": "#9d8e80"
+    },
+    {
+      "kind": "rect",
+      "name": "RoadDash19",
+      "x": 1544,
+      "y": 381,
+      "w": 35,
+      "h": 2,
+      "color": "#9d8e80"
+    },
+    {
+      "kind": "rect",
+      "name": "RoadDash20",
+      "x": 1624,
+      "y": 381,
+      "w": 35,
+      "h": 2,
+      "color": "#9d8e80"
+    },
+    {
+      "kind": "rect",
+      "name": "RoadDash21",
+      "x": 1704,
+      "y": 381,
+      "w": 35,
+      "h": 2,
+      "color": "#9d8e80"
+    },
+    {
+      "kind": "rect",
+      "name": "RoadDash22",
+      "x": 1784,
+      "y": 381,
+      "w": 35,
+      "h": 2,
+      "color": "#9d8e80"
+    },
+    {
+      "kind": "rect",
+      "name": "RoadDash23",
+      "x": 1864,
+      "y": 381,
+      "w": 35,
+      "h": 2,
+      "color": "#9d8e80"
+    },
+    {
+      "kind": "rect",
+      "name": "HankouKerbCut",
+      "x": 417,
+      "y": 350,
+      "w": 62,
+      "h": 62,
+      "color": "#68636a"
+    },
+    {
+      "kind": "rect",
+      "name": "HankouCrossingStripe0",
+      "x": 421,
+      "y": 355,
+      "w": 5,
+      "h": 50,
+      "color": "#dbcdb3"
+    },
+    {
+      "kind": "rect",
+      "name": "HankouCrossingStripe1",
+      "x": 431,
+      "y": 355,
+      "w": 5,
+      "h": 50,
+      "color": "#dbcdb3"
+    },
+    {
+      "kind": "rect",
+      "name": "HankouCrossingStripe2",
+      "x": 441,
+      "y": 355,
+      "w": 5,
+      "h": 50,
+      "color": "#dbcdb3"
+    },
+    {
+      "kind": "rect",
+      "name": "HankouCrossingStripe3",
+      "x": 451,
+      "y": 355,
+      "w": 5,
+      "h": 50,
+      "color": "#dbcdb3"
+    },
+    {
+      "kind": "rect",
+      "name": "HankouCrossingStripe4",
+      "x": 461,
+      "y": 355,
+      "w": 5,
+      "h": 50,
+      "color": "#dbcdb3"
+    },
+    {
+      "kind": "rect",
+      "name": "HankouCrossingStripe5",
+      "x": 471,
+      "y": 355,
+      "w": 5,
+      "h": 50,
+      "color": "#dbcdb3"
+    },
+    {
+      "kind": "tilemap",
+      "name": "HankouLane",
+      "x": 416,
+      "y": 411,
+      "cols": 2,
+      "rows": 5,
+      "atlas": [
+        0,
+        8
+      ],
+      "variants": 4
+    },
+    {
+      "kind": "marker",
+      "name": "HankouCrossing",
+      "x": 448,
+      "y": 376,
+      "group": "Objectives"
+    },
+    {
+      "kind": "rect",
+      "name": "FuzhouKerbCut",
+      "x": 1345,
+      "y": 350,
+      "w": 62,
+      "h": 62,
+      "color": "#68636a"
+    },
+    {
+      "kind": "rect",
+      "name": "FuzhouCrossingStripe0",
+      "x": 1349,
+      "y": 355,
+      "w": 5,
+      "h": 50,
+      "color": "#dbcdb3"
+    },
+    {
+      "kind": "rect",
+      "name": "FuzhouCrossingStripe1",
+      "x": 1359,
+      "y": 355,
+      "w": 5,
+      "h": 50,
+      "color": "#dbcdb3"
+    },
+    {
+      "kind": "rect",
+      "name": "FuzhouCrossingStripe2",
+      "x": 1369,
+      "y": 355,
+      "w": 5,
+      "h": 50,
+      "color": "#dbcdb3"
+    },
+    {
+      "kind": "rect",
+      "name": "FuzhouCrossingStripe3",
+      "x": 1379,
+      "y": 355,
+      "w": 5,
+      "h": 50,
+      "color": "#dbcdb3"
+    },
+    {
+      "kind": "rect",
+      "name": "FuzhouCrossingStripe4",
+      "x": 1389,
+      "y": 355,
+      "w": 5,
+      "h": 50,
+      "color": "#dbcdb3"
+    },
+    {
+      "kind": "rect",
+      "name": "FuzhouCrossingStripe5",
+      "x": 1399,
+      "y": 355,
+      "w": 5,
+      "h": 50,
+      "color": "#dbcdb3"
+    },
+    {
+      "kind": "tilemap",
+      "name": "FuzhouLane",
+      "x": 1344,
+      "y": 411,
+      "cols": 2,
+      "rows": 5,
+      "atlas": [
+        0,
+        8
+      ],
+      "variants": 4
+    },
+    {
+      "kind": "marker",
+      "name": "FuzhouCrossing",
+      "x": 1376,
+      "y": 376,
+      "group": "Objectives"
+    },
+    {
+      "kind": "label",
+      "name": "HankouStreetSign",
+      "x": 381,
+      "y": 409,
+      "text": "HANKOU ROAD"
+    },
+    {
+      "kind": "label",
+      "name": "FuzhouStreetSign",
+      "x": 1315,
+      "y": 409,
+      "text": "FUZHOU ROAD"
+    },
+    {
+      "kind": "tilemap",
+      "name": "JiangxiLane",
+      "x": 0,
+      "y": 608,
+      "cols": 60,
+      "rows": 2,
+      "atlas": [
+        0,
+        3
+      ],
+      "variants": 4
+    },
+    {
+      "kind": "rect",
+      "name": "JiangxiKerb",
+      "x": 0,
+      "y": 608,
+      "w": 1920,
+      "h": 3,
+      "color": "#e0cfae"
+    },
+    {
+      "kind": "rect",
+      "name": "JiangxiKerbSouth",
+      "x": 0,
+      "y": 670,
+      "w": 1920,
+      "h": 3,
+      "color": "#cfc3ad"
+    },
+    {
+      "kind": "label",
+      "name": "JiangxiStreetSign",
+      "x": 663,
+      "y": 622,
+      "text": "MIDDLE JIANGXI ROAD"
+    },
+    {
+      "kind": "tilemap",
+      "name": "BookshopCourt",
+      "x": 960,
+      "y": 563,
+      "cols": 10,
+      "rows": 2,
+      "atlas": [
+        0,
+        8
+      ],
+      "variants": 4
+    },
+    {
+      "kind": "marker",
+      "name": "BookshopCourt",
+      "x": 1040,
+      "y": 594,
+      "group": "Objectives"
+    },
+    {
+      "kind": "texture",
+      "name": "HankouCouncil",
+      "x": 52,
+      "y": 423,
+      "w": 312,
+      "h": 147,
+      "path": "res://assets/art/props/bund_city/HankouCouncil.png"
+    },
+    {
+      "kind": "collision",
+      "name": "HankouCouncilBlock",
+      "x": 208.0,
+      "y": 514.5,
+      "w": 302,
+      "h": 111
+    },
+    {
+      "kind": "texture",
+      "name": "MetropoleHotel",
+      "x": 526,
+      "y": 417,
+      "w": 306,
+      "h": 155,
+      "path": "res://assets/art/props/bund_city/MetropoleHotel.png"
+    },
+    {
+      "kind": "collision",
+      "name": "MetropoleHotelBlock",
+      "x": 679.0,
+      "y": 504.5,
+      "w": 296,
+      "h": 135
+    },
+    {
+      "kind": "texture",
+      "name": "FuzhouMansion",
+      "x": 1015,
+      "y": 405,
+      "w": 287,
+      "h": 148,
+      "path": "res://assets/art/props/bund_city/FuzhouMansion.png"
+    },
+    {
+      "kind": "collision",
+      "name": "FuzhouMansionBlock",
+      "x": 1158.5,
+      "y": 489.0,
+      "w": 277,
+      "h": 128
+    },
+    {
+      "kind": "texture",
+      "name": "FuzhouBookArcade",
+      "x": 1464,
+      "y": 435,
+      "w": 296,
+      "h": 146,
+      "path": "res://assets/art/props/bund_city/FuzhouBookArcade.png"
+    },
+    {
+      "kind": "collision",
+      "name": "FuzhouBookArcadeBlock",
+      "x": 1612.0,
+      "y": 526.0,
+      "w": 286,
+      "h": 110
+    },
+    {
+      "kind": "label",
+      "name": "CouncilPlaque",
+      "x": 147,
+      "y": 575,
+      "text": "OLD MUNICIPAL COUNCIL"
+    },
+    {
+      "kind": "label",
+      "name": "HotelPlaque",
+      "x": 600,
+      "y": 576,
+      "text": "METROPOLE HOTEL"
+    },
+    {
+      "kind": "label",
+      "name": "ArcadePlaque",
+      "x": 1544,
+      "y": 586,
+      "text": "FUZHOU BOOK ARCADE"
+    },
+    {
+      "kind": "rect",
+      "name": "PlanterShadow0",
+      "x": 156,
+      "y": 697,
+      "w": 140,
+      "h": 30,
+      "color": "#7f7771"
+    },
+    {
+      "kind": "rect",
+      "name": "PlanterBorder0",
+      "x": 156,
+      "y": 689,
+      "w": 140,
+      "h": 29,
+      "color": "#d4bda4"
+    },
+    {
+      "kind": "rect",
+      "name": "PlanterGreen0",
+      "x": 160,
+      "y": 693,
+      "w": 132,
+      "h": 20,
+      "color": "#59736a"
+    },
+    {
+      "kind": "rect",
+      "name": "PlanterLeaves0_0",
+      "x": 163,
+      "y": 696,
+      "w": 10,
+      "h": 9,
+      "color": "#769181"
+    },
+    {
+      "kind": "rect",
+      "name": "PlanterLeaves0_18",
+      "x": 181,
+      "y": 696,
+      "w": 10,
+      "h": 9,
+      "color": "#769181"
+    },
+    {
+      "kind": "rect",
+      "name": "PlanterLeaves0_36",
+      "x": 199,
+      "y": 696,
+      "w": 10,
+      "h": 9,
+      "color": "#769181"
+    },
+    {
+      "kind": "rect",
+      "name": "PlanterLeaves0_54",
+      "x": 217,
+      "y": 696,
+      "w": 10,
+      "h": 9,
+      "color": "#769181"
+    },
+    {
+      "kind": "rect",
+      "name": "PlanterLeaves0_72",
+      "x": 235,
+      "y": 696,
+      "w": 10,
+      "h": 9,
+      "color": "#769181"
+    },
+    {
+      "kind": "rect",
+      "name": "PlanterLeaves0_90",
+      "x": 253,
+      "y": 696,
+      "w": 10,
+      "h": 9,
+      "color": "#769181"
+    },
+    {
+      "kind": "rect",
+      "name": "PlanterLeaves0_108",
+      "x": 271,
+      "y": 696,
+      "w": 10,
+      "h": 9,
+      "color": "#769181"
+    },
+    {
+      "kind": "collision",
+      "name": "PlanterBlock0",
+      "x": 226.0,
+      "y": 704.0,
+      "w": 140,
+      "h": 30
+    },
+    {
+      "kind": "rect",
+      "name": "PlanterShadow1",
+      "x": 553,
+      "y": 728,
+      "w": 145,
+      "h": 30,
+      "color": "#7f7771"
+    },
+    {
+      "kind": "rect",
+      "name": "PlanterBorder1",
+      "x": 553,
+      "y": 720,
+      "w": 145,
+      "h": 29,
+      "color": "#d4bda4"
+    },
+    {
+      "kind": "rect",
+      "name": "PlanterGreen1",
+      "x": 557,
+      "y": 724,
+      "w": 137,
+      "h": 20,
+      "color": "#59736a"
+    },
+    {
+      "kind": "rect",
+      "name": "PlanterLeaves1_0",
+      "x": 560,
+      "y": 727,
+      "w": 10,
+      "h": 9,
+      "color": "#769181"
+    },
+    {
+      "kind": "rect",
+      "name": "PlanterLeaves1_18",
+      "x": 578,
+      "y": 727,
+      "w": 10,
+      "h": 9,
+      "color": "#769181"
+    },
+    {
+      "kind": "rect",
+      "name": "PlanterLeaves1_36",
+      "x": 596,
+      "y": 727,
+      "w": 10,
+      "h": 9,
+      "color": "#769181"
+    },
+    {
+      "kind": "rect",
+      "name": "PlanterLeaves1_54",
+      "x": 614,
+      "y": 727,
+      "w": 10,
+      "h": 9,
+      "color": "#769181"
+    },
+    {
+      "kind": "rect",
+      "name": "PlanterLeaves1_72",
+      "x": 632,
+      "y": 727,
+      "w": 10,
+      "h": 9,
+      "color": "#769181"
+    },
+    {
+      "kind": "rect",
+      "name": "PlanterLeaves1_90",
+      "x": 650,
+      "y": 727,
+      "w": 10,
+      "h": 9,
+      "color": "#769181"
+    },
+    {
+      "kind": "rect",
+      "name": "PlanterLeaves1_108",
+      "x": 668,
+      "y": 727,
+      "w": 10,
+      "h": 9,
+      "color": "#769181"
+    },
+    {
+      "kind": "rect",
+      "name": "PlanterLeaves1_126",
+      "x": 686,
+      "y": 727,
+      "w": 10,
+      "h": 9,
+      "color": "#769181"
+    },
+    {
+      "kind": "collision",
+      "name": "PlanterBlock1",
+      "x": 625.5,
+      "y": 735.0,
+      "w": 145,
+      "h": 30
+    },
+    {
+      "kind": "rect",
+      "name": "PlanterShadow2",
+      "x": 1260,
+      "y": 712,
+      "w": 132,
+      "h": 30,
+      "color": "#7f7771"
+    },
+    {
+      "kind": "rect",
+      "name": "PlanterBorder2",
+      "x": 1260,
+      "y": 704,
+      "w": 132,
+      "h": 29,
+      "color": "#d4bda4"
+    },
+    {
+      "kind": "rect",
+      "name": "PlanterGreen2",
+      "x": 1264,
+      "y": 708,
+      "w": 124,
+      "h": 20,
+      "color": "#59736a"
+    },
+    {
+      "kind": "rect",
+      "name": "PlanterLeaves2_0",
+      "x": 1267,
+      "y": 711,
+      "w": 10,
+      "h": 9,
+      "color": "#769181"
+    },
+    {
+      "kind": "rect",
+      "name": "PlanterLeaves2_18",
+      "x": 1285,
+      "y": 711,
+      "w": 10,
+      "h": 9,
+      "color": "#769181"
+    },
+    {
+      "kind": "rect",
+      "name": "PlanterLeaves2_36",
+      "x": 1303,
+      "y": 711,
+      "w": 10,
+      "h": 9,
+      "color": "#769181"
+    },
+    {
+      "kind": "rect",
+      "name": "PlanterLeaves2_54",
+      "x": 1321,
+      "y": 711,
+      "w": 10,
+      "h": 9,
+      "color": "#769181"
+    },
+    {
+      "kind": "rect",
+      "name": "PlanterLeaves2_72",
+      "x": 1339,
+      "y": 711,
+      "w": 10,
+      "h": 9,
+      "color": "#769181"
+    },
+    {
+      "kind": "rect",
+      "name": "PlanterLeaves2_90",
+      "x": 1357,
+      "y": 711,
+      "w": 10,
+      "h": 9,
+      "color": "#769181"
+    },
+    {
+      "kind": "rect",
+      "name": "PlanterLeaves2_108",
+      "x": 1375,
+      "y": 711,
+      "w": 10,
+      "h": 9,
+      "color": "#769181"
+    },
+    {
+      "kind": "collision",
+      "name": "PlanterBlock2",
+      "x": 1326.0,
+      "y": 719.0,
+      "w": 132,
+      "h": 30
+    },
+    {
+      "kind": "rect",
+      "name": "PlanterShadow3",
+      "x": 1740,
+      "y": 702,
+      "w": 98,
+      "h": 30,
+      "color": "#7f7771"
+    },
+    {
+      "kind": "rect",
+      "name": "PlanterBorder3",
+      "x": 1740,
+      "y": 694,
+      "w": 98,
+      "h": 29,
+      "color": "#d4bda4"
+    },
+    {
+      "kind": "rect",
+      "name": "PlanterGreen3",
+      "x": 1744,
+      "y": 698,
+      "w": 90,
+      "h": 20,
+      "color": "#59736a"
+    },
+    {
+      "kind": "rect",
+      "name": "PlanterLeaves3_0",
+      "x": 1747,
+      "y": 701,
+      "w": 10,
+      "h": 9,
+      "color": "#769181"
+    },
+    {
+      "kind": "rect",
+      "name": "PlanterLeaves3_18",
+      "x": 1765,
+      "y": 701,
+      "w": 10,
+      "h": 9,
+      "color": "#769181"
+    },
+    {
+      "kind": "rect",
+      "name": "PlanterLeaves3_36",
+      "x": 1783,
+      "y": 701,
+      "w": 10,
+      "h": 9,
+      "color": "#769181"
+    },
+    {
+      "kind": "rect",
+      "name": "PlanterLeaves3_54",
+      "x": 1801,
+      "y": 701,
+      "w": 10,
+      "h": 9,
+      "color": "#769181"
+    },
+    {
+      "kind": "rect",
+      "name": "PlanterLeaves3_72",
+      "x": 1819,
+      "y": 701,
+      "w": 10,
+      "h": 9,
+      "color": "#769181"
+    },
+    {
+      "kind": "collision",
+      "name": "PlanterBlock3",
+      "x": 1789.0,
+      "y": 709.0,
+      "w": 98,
+      "h": 30
+    },
+    {
+      "kind": "actor",
+      "name": "FuzhouBookseller",
+      "x": 1130,
+      "y": 592,
+      "row": 1,
+      "column": 1,
+      "dialogue_id": "shanghai.fact.fuzhou_books"
+    },
+    {
+      "kind": "label",
+      "name": "CourtPlaque",
+      "x": 971,
+      "y": 566,
+      "text": "FUZHOU BOOKSHOP COURT"
+    }
+  ]
+}

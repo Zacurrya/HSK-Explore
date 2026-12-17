@@ -31,6 +31,12 @@ func _generate(key: String, recipe: Dictionary) -> void:
 	root.set_meta("native_chunks",PackedStringArray(recipe.chunks))
 	root.set_meta("world_origin_x",recipe.origin)
 	root.set_meta("scroll_x",recipe.scroll)
+	if recipe.has("world_size"):
+		root.set_meta("world_width", recipe.world_size[0])
+		root.set_meta("world_height", recipe.world_size[1])
+		root.set_meta("native_click_navigation",recipe.get("click_navigation",false))
+	if recipe.has("collision_parts"):
+		root.set_meta("collision_parts",PackedStringArray(recipe.collision_parts))
 	var nodes := {}
 	for name in ["Environment","NPCs","Collisions","SpawnPoints","Objectives","Exits","Walkable"]:
 		var group := Node2D.new()

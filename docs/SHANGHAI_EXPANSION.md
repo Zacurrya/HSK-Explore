@@ -80,3 +80,10 @@ The bazaar, ticketed garden, Bund promenade, ferry deck, Lujiazui, tower lobby a
 Grammar: model noun association (豫园的鱼), adjective modifier (漂亮的鱼) versus predicate (鱼很漂亮), and destination modifier (去浦东的票). Model subject + 正在 + verb, then 今天下午 before the verb and 现在 before the progressive action; accept time-first or subject-first variants. Use the same lesson sequence and WordBook practice records; no parallel learning tracker.
 
 The expanded route bypasses the old second metro ticket purchase through the new `west_transfer` stop; existing `return` saves retain the original route. Ticket-destination phrases are reviewed at the Hongqiao rail desk before the conductor assessment. The new maps and scene-bound stage prompts have static regression assertions, including movable NPCs and actual tile layers.
+
+
+## Bund inland loop
+
+The playable shore remains one native scene. Two marked crossings lead down-screen into a compressed loop inspired by Hankou Road, Middle Jiangxi Road and Fuzhou Road. The old Municipal Council, Metropole Hotel and Fuzhou Mansion inform the façades, while the bookseller offers one optional fact. The actual street plan is not to scale. [Shanghai heritage reference](https://english.shanghai.gov.cn/en-CultureHeritage/20250801/e239e090258a4420a8506557f9c17d9a.html)
+
+The walk uses one 1920 × 211 north-to-south gameplay panorama across the Huangpu towards Lujiazui, with the Oriental Pearl Tower, Jin Mao Tower, World Financial Center and Shanghai Tower painted once at different positions. Rebuild the separate city part with `tools/generate_bund_city.gd` only if it is missing. Existing edits are left alone. To test both paths and ferry boarding: `PUDONG_TEST=1 XDG_DATA_HOME=$(mktemp -d) godot --headless --script tests/bund_city.gd`.
