@@ -117,6 +117,25 @@ func route(feet: Vector2, point: Vector2, exits: Array) -> Vector2:
 	path = grid.get_point_path(_nearest(feet),_nearest(point))
 	return waypoint(feet)
 
+func route_around(feet: Vector2, goal: Vector2, people: Array[Rect2]) -> PackedVector2Array:
+	# Respect the canal and storefront solver when adding temporary crowd feet.
+	# Remove only cells this retry marked, never baked railings or water.
+	var changed: Array[Vector2i] = []
+	for person in people:
+		var box := person.grow(3.0)
+		var lower := Vector2i(floori(box.position.x/CELL),floori(box.position.y/CELL))
+		var upper := Vector2i(ceili(box.end.x/CELL),ceili(box.end.y/CELL))
+		for x in range(lower.x,upper.x+1):
+			for y in range(lower.y,upper.y+1):
+				var cell := Vector2i(x,y)
+				if grid.region.has_point(cell) and not grid.is_point_solid(cell) and box.has_point(Vector2(cell)*CELL):
+					grid.set_point_solid(cell,true)
+					changed.append(cell)
+	var detour := grid.get_point_path(_nearest(feet),_nearest(goal))
+	for cell in changed:
+		grid.set_point_solid(cell,false)
+	return detour
+
 func waypoint(feet: Vector2) -> Vector2:
 	while not path.is_empty() and feet.distance_to(path[0])<2:
 		path.remove_at(0)

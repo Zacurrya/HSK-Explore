@@ -33,6 +33,7 @@ const GREYBOX_CHAPTERS := {
   "optics_valley_skybridge": "chapter_07_wuhan"
 }
 const DIRECTORY := "res://scenes/"
+const Footing := preload("res://scripts/characters/pedestrian_footing.gd")
 const ExpressWindow := preload("res://scripts/chapter_03_suzhou/express_window.gd")
 static func scene_path(key: String) -> String:
 	if key in ["suzhou_moped_shop","road_hangzhou","road_huangshan","road_jingdezhen","road_wuhan"]:
@@ -70,6 +71,7 @@ var chunks := PackedStringArray()
 const InteractionBubble := preload("res://scripts/journey/interaction_bubble.gd")
 var interaction_bubbles: Array[InteractionBubble] = []
 var bubble_ids: Dictionary = {}
+var pedestrian_sprites: Array[Sprite2D] = []
 
 func select(room: String, stage: String = "") -> void:
 	var key: String = ALIASES.get(room, room)
@@ -87,6 +89,7 @@ func select(room: String, stage: String = "") -> void:
 	chunks.clear()
 	interaction_bubbles.clear()
 	bubble_ids.clear()
+	pedestrian_sprites.clear()
 	if key.is_empty():
 		return
 	var path := scene_path(key)
@@ -104,6 +107,34 @@ func select(room: String, stage: String = "") -> void:
 			interaction_bubbles.append(bubble)
 			if not bubble.dialogue_id.is_empty():
 				bubble_ids[bubble.dialogue_id] = bubble
+
+	# Collect real actors, not dialogue-only markers, doors or ambient props.
+	for group in current.find_children("NPCs","Node2D",true,false):
+		for actor in group.get_children():
+			if actor.has_meta("crowd_room") or not actor.get_meta("pedestrian_solid",true):
+				continue
+			var sprite := actor.get_node_or_null("Sprite") as Sprite2D
+			if sprite != null:
+				pedestrian_sprites.append(sprite)
+
+func standing_footing(at: Vector2) -> Array[Rect2]:
+	var boxes: Array[Rect2] = []
+	if not visible or not is_instance_valid(current):
+		return boxes
+	var world_offset := Vector2(float(current.get_meta("world_origin_x",0)),0)
+	for sprite in pedestrian_sprites:
+		if not sprite.is_visible_in_tree() or sprite.texture==null or sprite.modulate.a<.1:
+			continue
+		var frame := sprite.get_rect()
+		var ground := current.to_local(sprite.to_global(Vector2(frame.get_center().x,frame.end.y)))+world_offset
+		# Long scene strips need only nearby footing. The anchor comes from
+		# the feet on-screen, including deliberately offset authored sprites.
+		if ground.distance_squared_to(at)>768.0*768.0:
+			continue
+		var width := frame.size.x*sprite.global_scale.abs().x
+		boxes.append(Footing.box(ground,Vector2(clampf(width*.37+3,13,23),8)))
+	return boxes
+
 
 func has_chunk(key: String) -> bool:
 	return is_instance_valid(current) and key in chunks
@@ -196,6 +227,7 @@ func sync_camera(art) -> void:
 	if has_chunk("native_pingjiang_full"):
 		var district_view := current.get_node_or_null("Environment/DistrictView")
 		if district_view != null:
+			district_view.track_sampans(art.elapsed)
 			district_view.track_camera(-position)
 		var motion := current.get_node_or_null("Environment/CanalMotion") as Node2D
 		if motion != null and not motion.has_meta("connected"):
@@ -249,12 +281,9 @@ func sync_locals(layout: Dictionary) -> void:
 
 func _draw_canal(canvas: Node2D, art) -> void:
 	var t: float = art.elapsed
-	var boat := preload("res://assets/art/props/sampan.png")
 	var map: Dictionary = art.day.walks.rooms["day_pingjiang"]
 	for i in 12:
 		KoiSwim.paint(canvas,Vector2(int(map.bridges[i%3])+roundi(124+48*sin(t*.55+i*3)),roundi(345+34*sin(t*.85+i))),t,i,cos(t*.55+i*3)>=0.0)
-	for i in 2:
-		canvas.draw_texture(boat,Vector2(roundi(fposmod(t*29+846*i+460,1770))-180,306+i*52+roundi(sin(t*2)*2)))
 	for i in 6:
 		KoiSwim.paint(canvas,Vector2(656+i*28,550+int(fposmod(t*20+i*137,735))),t,i+12,i%2==0)
 
@@ -515,7 +544,7 @@ func uses_native_click_navigation() -> bool:
 func authored_walk_top() -> float:
 	return 35.0 if is_instance_valid(current) and current.get_meta("greybox",false) else 213.0
 
-func authored_walk_path(feet: Vector2, target: Vector2) -> PackedVector2Array:
+func authored_walk_path(feet: Vector2, target: Vector2, people: Array[Rect2] = []) -> PackedVector2Array:
 	if not uses_native_click_navigation():
 		return PackedVector2Array()
 	const STEP := 8
@@ -538,13 +567,22 @@ func authored_walk_path(feet: Vector2, target: Vector2) -> PackedVector2Array:
 					if box.grow(6).has_point(point):
 						blocked = true
 						break
+			if not blocked:
+				for body in people:
+					if body.grow(1.0).has_point(point):
+						blocked = true
+						break
 			if blocked:
 				grid.set_point_solid(Vector2i(x,y))
 	var start := _nearest_native_walk_cell(grid,feet,STEP)
 	var end := _nearest_native_walk_cell(grid,target,STEP)
 	if start.x<0 or end.x<0:
 		return PackedVector2Array()
-	return grid.get_point_path(start,end)
+	var path := grid.get_point_path(start,end)
+	# A very narrow doorway is still traversable when a wanderer is
+	# passing its entrance. Static occupancies must not invalidate a
+	# story route for tap navigation.
+	return authored_walk_path(feet,target) if path.is_empty() and not people.is_empty() else path
 
 func _nearest_native_walk_cell(grid: AStarGrid2D, point: Vector2, step: int) -> Vector2i:
 	var best := Vector2i(-1,-1)

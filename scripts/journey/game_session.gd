@@ -55,6 +55,7 @@ const MaglevPhase = preload("res://scripts/chapter_01_arrival/transit_journey.gd
 var maglev_phase := MaglevPhase.TICKET
 var attendant_voice: AudioStreamPlayer
 var walking_music_db := -14.0
+var regional_audio := preload("res://scripts/journey/regional_audio.gd").new()
 const LocationCaption := preload("res://scripts/ui/location_caption.gd")
 const Ruby := preload("res://scripts/ui/pinyin_line.gd")
 const Flashcard := preload("res://scripts/ui/vocab_flashcard.gd")
@@ -139,6 +140,7 @@ func _center() -> void:
 	position = ((get_viewport_rect().size - Vector2(640,360))/2).floor()
 
 func _music(track: String) -> void:
+	regional_audio.leave(self)
 	walking_music_db = -4.0 if track=="rain" else (-9.0 if track=="night_gate" else -14.0)
 	music.volume_db = walking_music_db
 	if track=="rain":
@@ -567,6 +569,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _process(delta: float) -> void:
 	player_motion.tick(delta)
+	regional_audio.tick(self,delta)
 
 func _meet_attendant() -> void:
 	_clear()

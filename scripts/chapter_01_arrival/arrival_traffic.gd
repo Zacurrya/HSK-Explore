@@ -50,10 +50,10 @@ func populate(room: String, host = null) -> void:
 			passenger.bind_actor(actor,host.current)
 			people.append(passenger)
 
-func advance(delta: float, player: Vector2) -> void:
+func advance(delta: float, player: Vector2, standing: Array[Rect2] = [], floor := Callable()) -> void:
 	time += delta
 	for npc in people:
-		npc.advance(delta,player,people)
+		npc.advance(delta,player,people,standing,floor)
 
 func resolve(old: Vector2, next: Vector2, waiting: bool) -> Vector2:
 	# Glass rails separate the belt and the slow lane except at the landings.
@@ -64,15 +64,6 @@ func resolve(old: Vector2, next: Vector2, waiting: bool) -> Vector2:
 			next.y = maxf(next.y,283)
 	if waiting and absf(next.x-QUEUE)<47:
 		next.y = maxf(next.y,265)
-	for npc in people:
-		var p := npc.feet
-		if Passenger.overlaps(next,p):
-			if not Passenger.overlaps(Vector2(old.x,next.y),p):
-				next.x = old.x
-			else:
-				next.y = old.y
-				if Passenger.overlaps(next,p):
-					return old
 	return next
 
 func fixtures(canvas: Node2D) -> void:
@@ -100,19 +91,3 @@ func draw_side(canvas: Node2D, until := 320.0) -> void:
 
 func rail(canvas: Node2D) -> void:
 	canvas.draw_texture(preload("res://assets/art/props/glass_rail.png"),Vector2(START,241))
-
-# Dynamic foot-box collisions without the airport travelator lane restrictions.
-func resolve_people(old: Vector2, target: Vector2) -> Vector2:
-	var result := old
-	for axis in [0,1]:
-		var candidate := result
-		candidate[axis] = target[axis]
-		var blocked := false
-		for npc in people:
-			if Passenger.overlaps(candidate,npc.feet):
-				if not Passenger.overlaps(result,npc.feet) or candidate.distance_squared_to(npc.feet) <= result.distance_squared_to(npc.feet):
-					blocked = true
-					break
-		if not blocked:
-			result = candidate
-	return result

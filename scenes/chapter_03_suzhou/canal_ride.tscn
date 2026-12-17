@@ -2,12 +2,20 @@
 [ext_resource type="Texture2D" path="res://assets/art/backgrounds/jiangnan.png" id="E1"]
 [ext_resource type="TileSet" path="res://assets/tilesets/pingjiang_water.tres" id="E2"]
 [ext_resource type="Script" path="res://scripts/chapter_03_suzhou/canal_challenge.gd" id="Script"]
-[ext_resource type="Texture2D" path="res://assets/art/cinematics/shanghai/dongjin.png" id="Boat"]
+[ext_resource type="PackedScene" path="res://scenes/chapter_03_suzhou/parts/canal_hull_stage.tscn" id="CanalHullStage"]
 [ext_resource type="Texture2D" path="res://assets/art/props/willow.png" id="Tree"]
+
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/suzhou_oar.wav" id="Oar"]
 
 [node name="CanalRide" type="Node2D"]
 texture_filter = 1
 script = ExtResource("Script")
+
+[node name="CanalHullStage" parent="." instance=ExtResource("CanalHullStage")]
+
+[node name="BoatOar" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("Oar")
+volume_db = -8.0
 
 [node name="Environment" type="Node2D" parent="."]
 show_behind_parent = true

@@ -26,6 +26,13 @@ PALETTE = dict(
     mint='6baa78', fir='286666', green='438875', lime='b1cb79',
     far='9aaed1', lilac='c4bfd8', haze='90a3c2', peach='ffce99', dusk='748db4',
     midnight='141835', asphalt='292f50', ocean='1b3370', apricot='fc935e',
+    apron='353b55', apron_seam='2b314a', tarmac='323a4b', rubber='252e3e',
+    canopy='91a8be', fascia='c4ccd0', silver_blue='718da8', truss='a8bbcb',
+    violet_glass='455777', blue_glass='334d6b', deep_glass='2a3c58',
+    warm_glass='677b93', panel_warm='ebc48b', panel_white='c9e3ec',
+    inner_glass='84766c', ice_glass='506f92', reflection_blue='6683a2', dune_lamp='c5a272',
+    skylight='537388', seam='566e8d', shuttle='8094aa', beacon='fb9388',
+    haze_dark='272e55', haze_blue='354466', dash='b5beca', marshaller='d6a74e',
 )
 MATS = {}
 
@@ -45,9 +52,9 @@ def material(key):
         shader = mat.node_tree.nodes['Principled BSDF']
         shader.inputs['Base Color'].default_value = (*rgb, 1)
         shader.inputs['Roughness'].default_value = .8
-        if key in ('lamp', 'flare'):
+        if key in ('lamp', 'flare', 'panel_warm', 'panel_white', 'beacon'):
             shader.inputs['Emission Color'].default_value = (*rgb, 1)
-            shader.inputs['Emission Strength'].default_value = .65
+            shader.inputs['Emission Strength'].default_value = .46 if key in ('panel_warm','panel_white') else .66
         MATS[key] = mat
     return MATS[key]
 
@@ -133,31 +140,35 @@ def passenger_jet():
                 (-11,1.87,.1), (-8,1.96,0), (11.4,1.96,0), (13.4,1.88,-.04),
                 (14.7,1.67,-.18), (16.1,1.24,-.45), (17.4,.89,-.58),
                 (18.3,.51,-.64), (18.65,.18,-.68)]
-    p.loft(lambda i,j: 'navy' if 12 <= j <= 17 else 'silver' if j in (11,18) else 'cloud',
-           [[(x,r*cos(t),h+r*sin(t)) for t in angles(20)] for x,r,h in stations])
+    p.loft(lambda i,j: 'navy' if 28 <= j <= 42 else 'silver' if 24 <= j <= 45 else 'cloud',
+           [[(x,r*cos(t),h+r*sin(t)) for t in angles(48)] for x,r,h in stations])
+    hull_faces = len(p.faces)-2
     for side in (-1, 1):
         for k in range(30):
             x = -9.54 + k*.755
             if k in (13, 14):
                 continue
             y = 1.95 if -8 <= x <= 11.4 else 1.90
-            p.box('navy', x, side*y, -.02, .43, .09, .52)
-            p.box('lamp', x, side*(y+.045), .056, .26, .08, .34)
+            p.box('pane', x, side*y, -.015, .39, .034, .35)
+            p.box('honey' if k%7 in (1,2,5) else 'reflection', x, side*(y+.020), .026, .24, .028, .20)
         for x,y in [(-10.5,1.88), (.12,1.95), (1.02,1.95), (13.03,1.88)]:
-            p.box('steel', x, side*y, -.82, .69, .08, 1.78)
-            p.box('cloud', x, side*(y+.04), -.75, .58, .08, 1.63)
-            p.box('navy', x, side*(y+.085), .18, .28, .06, .33)
+            p.box('steel', x, side*y, -.78, .64, .062, 1.73)
+            p.box('cloud', x, side*(y+.04), -.76, .53, .055, 1.59)
+            p.box('pane', x, side*(y+.073), .18, .25, .03, .29)
         # Slanted cockpit quarterlights wrap around the tapered nose.
         for a,b in [((13.9,1.78,.14),(14.98,1.64,.14)), ((15.10,1.61,.14),(15.9,1.17,.13)),
                     ((15.99,1.10,.13),(16.35,.025,.11))]:
             coords = [(a[0],a[1]*side,a[2]),(b[0],b[1]*side,b[2]),
                       (b[0]-.67,(b[1]*.9)*side,b[2]+.65),(a[0]-.18,(a[1]*.9)*side,a[2]+.65)]
             p.loft('ink', [[(x,y+side*d,z) for x,y,z in coords] for d in (.10,-.19)])
-    p.build()
+    airframe = p.build()
+    for poly in list(airframe.data.polygons)[:hull_faces]:
+        poly.use_smooth = True
 
     p = Part("Fin_and_wings")
     profile(p, 'blue', [(-17.8,1.1),(-10,1.36),(-12,2.1),(-16.5,8.35),(-18.6,8.35)], 0, .3)
     profile(p, 'gold', [(-18.33,6.2),(-13.38,3.7),(-14.1,4.92),(-18.39,6.85)], 0, .34)
+    nacelle_surfaces = []
     for s in (-1,1):
         def wing(color, sections):
             rings = [[(x,y*s,h+d) for x,d in ((front,0), (front-.5,.6*t), (rear,t*.2), (rear,-.3*t), (front-.6,-.45*t))]
@@ -172,17 +183,22 @@ def passenger_jet():
         # Recessed intake, polished leading lip and tapered exhaust.
         y = s*5.92
         def engine(color, stations):
-            p.loft(color,[[(x,y+r*cos(t),-2.65+r*sin(t)) for t in angles(16)] for x,r in stations])
+            start = len(p.faces)
+            p.loft(color,[[(x,y+r*cos(t),-2.65+r*sin(t)) for t in angles(36)] for x,r in stations],caps=False)
+            nacelle_surfaces.extend(range(start,len(p.faces)))
         engine('steel',[(-.32,.56),(.38,.88),(1.24,.96)])
         engine('blue',[(.91,1.00),(2.13,1.37),(4.78,1.41),(5.56,1.33)])
         engine('gold',[(4.79,1.42),(5.18,1.40)])
         engine('cloud',[(5.39,1.39),(5.69,1.31)])
-        engine('ink',[(5.70,1.13),(5.72,1.13)])
+        engine('ink',[(5.45,0.06),(5.45,1.20),(5.72,1.30)])
+        engine('steel',[(5.11,0.67),(5.46,0.55)])
         engine('silver',[(5.74,.29),(5.96,.07)])
         for t in angles(10):
             p.beam('steel',(5.74,y+.34*cos(t),-2.65+.34*sin(t)),
                    (5.74,y+cos(t+.34),-2.65+sin(t+.34)),.065,4)
-    p.build()
+    wings = p.build()
+    for index in nacelle_surfaces:
+        wings.data.polygons[index].use_smooth = True
     p = Part("Undercarriage")
     for x,y,r in [(13,0,.42),(-1.8,-3.45,.64),(-1.8,3.45,.64)]:
         p.beam('silver',(x,y,-1.15),(x,y,-5+r),.16)
@@ -193,44 +209,289 @@ def passenger_jet():
     p.build()
 
 
+def oriented(part, colour, x, y, z, dx, dy, radius, height):
+    length = math.hypot(dx, dy)
+    if length <= 0:
+        return
+    u, v = -dy/length*radius, dx/length*radius
+    part.slab(colour, [(x+u,y+v),(x-u,y-v),(x+dx-u,y+dy-v),(x+dx+u,y+dy+v)],z,height)
+
+
+def runway_material(name, tint, variation):
+    # Seamless fine aggregate under the large-scale modelled slabs/markings.
+    # Apply in Blender UV space rather than stretching a flat screen-sized decal.
+    import numpy as np
+    rng = np.random.default_rng(8195 if name=="tarmac" else 9104)
+    n = 256
+    yy, xx = np.indices((n,n),dtype=np.float32)
+    grain = rng.uniform(-1,1,(n,n)).astype(np.float32)*variation
+    grain += np.sin(TAU*(xx*3+yy*5)/n)*variation*.32
+    grain += np.sin(TAU*(xx*11-yy*6)/n)*variation*.24
+    image = bpy.data.images.new("Pudong " + name + " aggregate",width=n,height=n,alpha=True)
+    rgba = np.ones((n,n,4),dtype=np.float32)
+    for j in range(3):
+        rgba[:,:,j] = np.maximum(0,np.minimum(1,tint[j]+grain))
+    image.pixels.foreach_set(rgba.reshape(-1))
+    image.pack()
+    shader = material(name).node_tree
+    texture = shader.nodes.new("ShaderNodeTexImage")
+    texture.image = image
+    shader.links.new(texture.outputs["Color"],shader.nodes["Principled BSDF"].inputs["Base Color"])
+
+
 def runway():
-    p = Part("Pudong")
     rng = random.Random(1708)
-    p.box('midnight', 0, -190, -2.16, 600, 860, 2)
-    p.box('asphalt', 0, 0, -.15, 600, 63, .15)
-    for y in range(-307,-64,17):
-        p.box('asphalt',0,y,-.14,600,14,.05)
-    for y in (-31,31):
-        p.box('silver', 0,y,.02,600,2.35,.04)
-    for x in range(-288,290,16):
-        for y in (-36,36,63,-74):
-            p.box('lamp' if abs(y)==36 else 'reflection', x, y, .04, 1.2, 1.25, .41)
-        p.box('cloud', x,0,.03,10,2.95,.04)
-        for y in (-22,22):
-            p.box('silver', x,y,.03,3,5,.04)
-        roof = 15+2.5*cos(x*PI/32)
-        p.box('ocean', x,128,0,16,28,roof)
-        p.box('steel',x,125,roof,16,34,1.2)
-        p.box('reflection',x,108,roof,16,1,.34)
-        p.box('gold',x,-121,.01,16,2.8,.07)
-        p.box('gold',x,-206,.01,16,2.4,.07)
-        p.box('reflection',x,-258,.02,1.35,1.6,.85)
-        p.box('silver',x,-258,.01,5.5,2.1,.04)
-        p.box('reflection',x,-171,.02,.95,1.4,.55)
-        for z in (3,8):
-            p.box('glass', x,113,z,15.8,1,2.5)
-            for dx in range(-7,8,3):
-                p.box(rng.choice(('lamp','gold','silver')), x+dx,112,z+.24,1.55,1,1.34)
-        if x%48==0:
-            p.column('steel',x,96,0,.35,21,6)
-            p.box('lamp',x,96,20,3,1.6,1)
-    p.column('steel',-38,152,0,2,41)
-    p.column('silver',-38,152,41,3,4,12,8)
-    p.column('navy',-38,152,45,8,6,12,10)
-    p.column('lamp',-38,152,46,8.8,1,12,9)
-    p.column('silver',-38,152,51,11,1)
-    p.column('flare',-38,152,52,.36,5)
+    runway_material('tarmac',(.13,.17,.25),.0175)
+    runway_material('apron',(.17,.23,.33),.0162)
+    runway_material('canopy',(.36,.47,.62),.0157)
+
+    def set_back(obj, shift=-16.0, rise=.82):
+        obj.location.y += shift
+        obj.scale.z *= rise
+        return obj
+
+    p = Part("Apron_and_runway")
+    p.box('midnight', 0, -201, -2.25, 710, 734, 2)
+    p.box('apron', 0, -104, -.29, 682, 516, .277)
+    p.box('tarmac', 0, 0, -.15, 688, 57.5, .15)
+    obj = p.build()
+    layer = obj.data.uv_layers.new(name="Metres")
+    for face in obj.data.polygons:
+        for at in face.loop_indices:
+            co = obj.data.vertices[obj.data.loops[at].vertex_index].co
+            layer.data[at].uv = (co.x/68.0,co.y/68.0)
+
+    p = Part("Airfield_markings")
+    # Wide runway edge paint and a fine, longer white centreline in rolling shot.
+    for y in (-27.5,27.5):
+        p.box('dash',0,y,.015,680,.62,.027)
+    for x in range(-328,329,27):
+        p.box('dash',x,0,.014,16.5,.74,.025)
+    for c in (-250,59,257):
+        for x in (c-13,c,c+13):
+            for side in (-1,1):
+                p.box('dash',x,side*17.5,.016,6.0,1.5,.023)
+    for side in (-1,1):
+        for x in range(-330,332,7):
+            y = side*(2.7+rng.random()*5.0)
+            p.box('rubber',x,y,.005,rng.uniform(3.0,10.0),rng.uniform(.06,.65),.010)
+        for x in range(-326,331,28):
+            p.box('apron_seam',x,side*100.0,.007,.21,133,.019)
+        for y in (45,64,87,105,132,154,170):
+            p.box('apron_seam',0,side*y,.007,675,.15,.016)
+    for y in (-162,-109,47):
+        p.box('marshaller',0,y,.028,675,.47,.022)
+    for x in (-276,-214,-156,-98,-39,17,73,131,189,247,303):
+        oriented(p,'marshaller',x,47,.036,7,20,.19,.017)
+        oriented(p,'marshaller',x+7,67,.037,0,28,.19,.018)
+        for w in (-10,10):
+            oriented(p,'dash',x+w,70,.024,0,22,.14,.015)
+    # Deeper foreground joints, weathered tire sweeps and a painted service bend.
+    for x in range(-330,334,13):
+        y = -133+rng.random()*43
+        p.box('seam',x,y,.009,rng.uniform(.9,2.9),.19,.010)
+        p.box('apron_seam',x-1.3,-186,.012,rng.uniform(7.5,11.3),.17,.010)
+    for x in (-272,-135,6,146,287):
+        for i in range(7):
+            start=x+i*1.77
+            oriented(p,'dash', start,-211+math.sin(i*.4)*3,.02,1.17,.3,.14,.013)
     p.build()
+
+    p = Part("Inset_airfield_lights")
+    for x in range(-334,337,15):
+        for y in (-30.5,30.5):
+            p.box('steel', x,y,.025,.43,.57,.10)
+            p.box('lamp',x,y,.13,.30,.41,.16)
+        for y in (-147,-81,49):
+            p.box('silver_blue',x,y,.03,.92,.55,.09)
+            p.box('reflection',x,y,.10,.24,.39,.18)
+        if x%3==0:
+            p.box('mint',x,-109,.03,.25,.30,.16)
+    p.build()
+
+    # The airside wall sits under repeated roof wings, not a line of cuboids.
+    halls = [(-225,143,156,22.7), (-69,146,151,24.3), (79,143,144,22.9), (223,151,144,20.4)]
+    p = Part("Pudong_roof_shells")
+    def roof_z(t, u, crown):
+        # A raised leading lip, long stretched middle and smaller rear rise.
+        return crown + 4.7*sin(PI*t) + 2.1*cos(2*PI*t+.18) + 1.34*cos(2*PI*u)
+    for cx, cy, width, crown in halls:
+        xsteps,y_steps=24,32
+        depth=66
+        rings=[]
+        for i in range(xsteps+1):
+            u=i/xsteps
+            x=cx+(u-0.5)*width
+            taper=2.1*sin(PI*u)
+            def section(offset):
+                return [(x,cy+((j/y_steps)-.5)*(depth+taper),roof_z(j/y_steps,u,crown)+offset)
+                        for j in range(y_steps+1)]
+            rings.append(section(0.32)+section(-.34)[::-1])
+        p.loft(lambda i,j: 'canopy' if j<y_steps else 'silver_blue' if j>y_steps+1 else 'fascia',rings)
+        for i in range(0,xsteps+1,2):
+            u=i/xsteps
+            x=cx+(u-.5)*width
+            for j in range(y_steps):
+                y0=cy+(j/y_steps-.5)*(depth+2.1*sin(PI*u))
+                y1=cy+((j+1)/y_steps-.5)*(depth+2.1*sin(PI*u))
+                p.beam('seam',(x,y0,roof_z(j/y_steps,u,crown)+.33),
+                       (x,y1,roof_z((j+1)/y_steps,u,crown)+.33),.044,4)
+        edge=[]
+        for i in range(xsteps+1):
+            u=i/xsteps
+            x=cx+(u-.5)*width
+            edge.append((x,cy-(depth+2.1*sin(PI*u))*.5,roof_z(0,u,crown)+.03))
+        for a,b in zip(edge,edge[1:]):
+            p.beam('fascia',a,b,.33,8)
+        # Elliptical raised skylights along the broader hall.
+        for dx in (-width*.24,width*.24):
+            axial=[]
+            for i in range(13):
+                u=i/12
+                center=cx+dx+(u-.5)*width*.31
+                breadth=4.1*(.1+.9*sin(PI*u))
+                local=(center-cx)/width+.5
+                h=roof_z(.57,local,crown)
+                axial.append([(center,cy+4.5-breadth,h+.21),(center,cy+4.5,h+.73),
+                               (center,cy+4.5+breadth,h+.21),(center,cy+4.5,h+.15)])
+            p.loft('skylight',axial)
+    shell = set_back(p.build())
+    shell_uv = shell.data.uv_layers.new(name="Standing_seam_panels")
+    for face in shell.data.polygons:
+        if shell.data.materials[face.material_index].name in ("canopy","silver_blue") and len(face.vertices)==4:
+            face.use_smooth = True
+        for at in face.loop_indices:
+            co = shell.data.vertices[shell.data.loops[at].vertex_index].co
+            shell_uv.data[at].uv = (co.x/32.0,co.y/22.0)
+
+    p = Part("Terminal_glazed_concourses")
+    for cx,cy,width,crown in halls:
+        outside=cy-25.4
+        p.box('blue_glass',cx,cy,0,width-5,46,18.5)
+        p.box('deep_glass',cx,outside-.9,1,width-5,1.4,17.4)
+        p.box('silver_blue',cx,outside-1.5,8.7,width-5,.76,.55)
+        p.box('truss',cx,outside-1.5,14.4,width-5,.73,.32)
+        p.box('canopy',cx,outside-1.5,19.0,width-5,1.35,.51)
+        p.box('seam',cx,outside-2.1,2.2,width-5,1.37,.64)
+        p.box('steel',cx,cy-1,18.5,width-5,42,2.6)
+        for j in range(1,int(width//2.8)-1):
+            x=cx-width/2+2.8*j
+            for lvl in (.0,8.05):
+                glass=rng.choice(('blue_glass','deep_glass','violet_glass','warm_glass','ice_glass','blue_glass'))
+                p.box(glass,x,outside-1.83,lvl+2.59,2.68,.19,6.34)
+                p.box('deep_glass',x,outside-1.99,lvl+2.61,2.63,.10,.12)
+                p.box('reflection_blue' if j%6 in (1,2,3) else 'silver_blue',x,
+                      outside-2.00,lvl+5.37,2.60,.11,.14)
+                if (j//4 + int(lvl))%5 in (0,2):
+                    p.box('inner_glass',x,outside-2.02,lvl+3.13,2.38,.094,rng.uniform(.76,1.23))
+                if j%5 not in (0,3) and rng.random()<.82:
+                    p.box('panel_warm' if rng.random()<.72 else 'panel_white',x-.35,
+                          outside-2.12,lvl+3.73,rng.uniform(1.10,2.49),.13,rng.uniform(.14,.34))
+                    if j%3==1:
+                        p.box('silver_blue',x+.40,outside-2.03,lvl+4.16,.30,.10,.91)
+                if j%4==1:
+                    p.box('violet_glass',x+.64,outside-2.00,lvl+1.92,1.25,.12,.26)
+
+            p.box('silver_blue',x+1.40,outside-2.20,2.3,.15,.28,15.90)
+            if j%6==0:
+                p.box('truss',x,outside-3.77,0,.52,1.11,22.4)
+                for sign in (-1,1):
+                    p.beam('truss',(x,outside-3.72,16.0),(x+sign*4.2,outside-5.25,22.0),.15,6)
+        # A lit base fascia and recessed service gates distinguish the forecourt.
+        p.box('deep_glass',cx,outside-2.16,.95,width-5,.12,.61)
+        for gap in [-.32,-.08,.18,.37]:
+            x=cx+width*gap
+            p.box('deep_glass',x,outside-2.20,.10,3.52,.75,2.23)
+            p.box('silver_blue',x,outside-2.62,.15,3.07,.13,.12)
+    set_back(p.build())
+
+    p = Part("Airside_boarding_bridges")
+    for j,x in enumerate([-264,-214,-164,-114,-63,-10,48,103,156,210,263]):
+        y=112+(j%2)*2
+        turn=(-1 if j%3==1 else 1)*rng.uniform(8.5,13.5)
+        p.column('silver_blue',x,y,0,2.8,13.75,14)
+        p.column('navy',x,y,10.42,3.01,.77,14)
+        for i in range(1,14):
+            at=i/14
+            wall='blue_glass' if i%3 else 'panel_white'
+            oriented(p,wall,x+at*turn,y-37*at,7.3,turn/14,-37/14,1.99,2.28)
+        oriented(p,'canopy',x,y,9.75,turn,-37,2.25,.46)
+        oriented(p,'silver_blue',x,y,6.60,turn,-37,2.07,.69)
+        for i in range(1,13):
+            at=i/13
+            oriented(p,'truss',x+at*turn,y-37*at,7.06,turn*.011,-.32,2.08,2.8)
+        p.box('truss',x+turn,y-37,6.44,4.1,4.0,3.95)
+        p.box('deep_glass',x+turn,y-39.21,7.52,3.22,.25,1.94)
+        p.box('panel_warm',x+turn-.65,y-39.37,8.01,1.28,.07,.16)
+        p.column('steel',x+turn*.72,y-27.0,0,.62,7.02,10)
+        p.column('steel',x+turn*1.02,y-35.0,0,.57,6.75,10)
+        p.box('silver_blue',x+turn,y-35,0,2.88,2.02,.62)
+        if j%2==0:
+            for step in range(8):
+                p.box('steel',x+turn+3.5+.56*step,y-34.4,.16+step*.73,.75,1.92,.17)
+    set_back(p.build())
+
+    p = Part("Apron_traffic_and_masts")
+    for i,x in enumerate([-293,-239,-180,-119,-57,4,65,124,186,247,307]):
+        y=94+(i%2)*7
+        p.column('steel',x,y,0,.24,23.1,8,.17)
+        p.box('silver_blue',x,y,22.56,3.1,.95,.46)
+        p.box('panel_white',x,y-.47,22.39,2.71,.11,.22)
+        p.box('steel',x+10,y-12,0,4.1,2.2,.64)
+        p.box('truss',x+10.8,y-12,.48,2.3,1.75,.89)
+        p.box('blue_glass',x+12.04,y-12,1.03,.18,1.54,.33)
+        for step in range(3):
+            q=x-12-step*2.8
+            p.box('silver_blue',q,y-9,.37,2.28,1.72,.62)
+            p.box('seam',q,y-9,.96,2.12,1.57,.085)
+        if i%3==1:
+            p.box('seam',x+15,y-6,.02,3.86,2.22,.31)
+            p.box('canopy',x+15,y-6,.33,3.58,2.01,.84)
+            p.box('blue_glass',x+16.1,y-7.02,.77,.58,.07,.31)
+            p.box('panel_white',x+16.8,y-7.04,.63,.23,.075,.14)
+        for y2 in (53,-47):
+            p.box('deep_glass',x-4,y2,.068,2.24,.62,.29)
+            p.box('panel_warm',x-4,y2-.34,.27,1.94,.045,.09)
+    set_back(p.build(),-11,.82)
+
+    p = Part("Distant_airside_depth")
+    for layer in range(2):
+        for x in range(-320,356,32):
+            h=rng.uniform(2.1,7.1)+layer*.8
+            y=174+layer*42+rng.uniform(-4,8)
+            if rng.random()<.13:
+                h+=2.0
+            p.box('haze_dark' if layer else 'haze_blue',x,y,0,rng.uniform(20,27),rng.uniform(8,17),h)
+            if rng.random()<.56:
+                p.box('silver_blue',x,y-4,h*.76,rng.uniform(4,16),.45,.17)
+        for x in range(-338,348,19):
+            if rng.random()<.78:
+                p.column('haze_blue',x,177+layer*40,0,.17,4+layer*1.5,n=6)
+                p.box('dune_lamp',x,177+layer*40,4+layer*1.5,.28,.31,.15)
+    p.build()
+
+    p = Part("Apron_control_tower")
+    x,y=82.0,191.0
+    p.column('silver_blue',x,y,0,2.25,32.2,12,1.82)
+    p.column('truss',x,y,28.9,2.88,3.3,12,3.76)
+    p.column('deep_glass',x,y,32.4,3.84,4.80,12,4.21)
+    p.column('canopy',x,y,37.3,4.32,1.22,12)
+    p.column('panel_white',x,y,34.88,4.09,.27,12)
+    p.column('beacon',x,y,38.3,.24,3.3,8,.12)
+    set_back(p.build(),0,.86)
+
+    for index,x in enumerate([-145,150]):
+        curve=bpy.data.curves.new(f"Terminal marker {index}","FONT")
+        curve.body="T2"
+        curve.align_x="CENTER"
+        curve.size=3.8
+        curve.extrude=.012
+        curve.materials.append(material("panel_white"))
+        sign=bpy.data.objects.new(f"Terminal_2_marker_{index}",curve)
+        sign.location=(x,99.3,13.04)
+        sign.scale=Vector((.86,.86,.86))
+        sign.rotation_euler=(PI*.5,0,0)
+        bpy.context.scene.collection.objects.link(sign)
 
 def dongjin():
     # Reference: municipal ferry photo in Shanghai's “Exploring Shanghai by boat”.
@@ -532,8 +793,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--write', action='store_true')
     parser.add_argument('--blends', type=Path)
+    parser.add_argument('--only', nargs='+', choices=['river_jet','pudong_runway','dongjin_ferry','oriental_pearl','lujiazui_plaza'])
+    parser.add_argument('--output', type=Path, help='write selected GLBs to a fresh review directory instead of the game tree')
     args = parser.parse_args(sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else [])
-    if not args.write and not args.blends:
+    if not args.write and not args.blends and not args.output:
         parser.print_help()
         return
     for path, generate in [
@@ -543,10 +806,15 @@ def main():
         ('props/shanghai/oriental_pearl', oriental_pearl),
         ('props/shanghai/lujiazui_plaza', lujiazui),
     ]:
+        stem = Path(path).name
+        if args.only and stem not in args.only:
+            continue
         clear()
         generate()
-        if args.write:
-            filename = (ROOT/path).with_suffix('.glb')
+        if args.write or args.output:
+            filename = ((args.output/stem) if args.output else (ROOT/path)).with_suffix('.glb')
+            if args.output and filename.exists():
+                raise FileExistsError(filename)
             filename.parent.mkdir(parents=True, exist_ok=True)
             bpy.ops.export_scene.gltf(filepath=str(filename), export_format='GLB',
                                       export_animations=False, export_yup=True)

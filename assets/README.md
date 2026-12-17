@@ -23,7 +23,7 @@ Use descriptive lowercase names with underscores. Keep the original source art a
 - `art/cinematics/arrival/a320_shadow.png` — retained because the original curriculum guide references it.
 - `art/ui/game_icon.png` — pixel-art application icon.
 - `data/curriculum_act1.json` — rough Act 1 curriculum and dialogue guide; keep it as source reference and verify textbook-derived content before extending it.
-- `audio/music/` holds the scene music loops: `river_lights.wav` (menu and flight), `music_night_gate_loop.wav`, `music_rain_loop.wav`, `music_maglev_loop.wav`, `music_riverside_loop.wav`, `music_arrival_loop.wav` and `canal_letters.ogg`. The superseded skyline loop is available in Git history; its name in the original curriculum guide is historical, not a runtime asset path.
+- `audio/music/` holds the scene music loops: `river_lights.wav` (flight), `music_night_gate_loop.wav`, `music_rain_loop.wav`, `music_maglev_loop.wav`, `music_riverside_loop.wav`, `music_arrival_loop.wav` and `canal_letters.ogg`. The superseded skyline loop is available in Git history; its name in the original curriculum guide is historical, not a runtime asset path.
 
 ## Pudong journey
 
@@ -33,7 +33,7 @@ Use descriptive lowercase names with underscores. Keep the original source art a
 
 ## Sound and navigation
 
-- The menu and the flight use the original 24-second instrumental loop `audio/music/river_lights.wav`; the flight keeps it until landing or skip. Terminal and Maglev sequences retain their own music.
+- The chapter reel uses seven original menu-only loops in `audio/music/chapter_menu/`; the selected shot controls the music and draft chapters have no theme. The flight keeps `audio/music/river_lights.wav` until landing or skip. Terminal and Maglev sequences retain their own music.
 - `audio/sfx/` contains short synthesized cues for the cabin chime, water pour, ticket reader, passing train, advancing dialogue and correct recall. The Sound autoload saves the mute setting in `user://sound.cfg`.
 - Continue resumes the current stop. Replay starts the flight again and preserves vocabulary history. Choosing a traveller starts a new route checkpoint.
 

@@ -157,6 +157,7 @@ var serving := false:
 var service_start := 0.0
 var waiter: Texture2D
 var cabin_sheets: Array[Texture2D] = []
+const LuggageGrip := preload("res://scripts/characters/luggage_grip.gd")
 const Traveller := preload("res://scripts/characters/traveller.gd")
 var residential := false
 var story_npc := false
@@ -183,8 +184,6 @@ func _process(delta: float) -> void:
 		if room in reader.ROOMS and locations.visible:
 			reader.animate(self)
 	elapsed += delta
-	if room=="hotel_corridor" and hotel.guest!=null:
-		hotel.guest.advance(delta,feet,[])
 	step_time = step_time + delta if moving else 0.0
 	queue_redraw()
 
@@ -313,6 +312,10 @@ func _draw() -> void:
 		var at := Vector2(boss.at[0],boss.at[1])
 		paint_rect(Rect2(at.x-15,at.y-3,30,5),Color("#10182c88"))
 		_piece(Rect2(at.x-21,at.y-63,42,63),Rect2(0,0,64,96),Traveller.idle(boss_skins[boss.name],elapsed))
+	if room=="day_suzhou_noodle_alley":
+		_draw_bike(day.follow,0,day.direction)
+		draw_set_transform(camera_offset)
+		day.tao(self,day.follow-Vector2(0,13),day.direction,int(elapsed*10)%4 if day.walking else 0)
 	var ground := feet.round()
 	if room in ["day_street","day_bund"]:
 		var zoom := street_scale(ground.y) if room=="day_street" else clampf(0.85+(ground.y-213.0)/420.0,0.85,1.5)
@@ -321,13 +324,18 @@ func _draw() -> void:
 		paint_rect(Rect2(ground.x-13,ground.y-3,26,5),Color("#39283969"))
 		if room in ["S09-night-street","day_cycle"] and mounted_bike>=0:
 			_draw_bike(ground,mounted_bike,face)
+		if room=="day_suzhou_noodle_alley" and mounted_bike>=0:
+			_draw_bike(ground,mounted_bike,face)
+			draw_set_transform(camera_offset)
 		if riding_moped:
 			_piece(Rect2(ground-Vector2(24,26),Vector2(48,28)),Rect2(face*48,0,48,28),MOPED_SPRITES)
 		if traveller:
-			var phase := 0 if mounted_bike>=0 or riding_moped else int(step_time*10)%4
-			_piece(Rect2(ground-Vector2(20,68 if riding_moped else (60 if mounted_bike<0 else 72)),Vector2(40,60)),Rect2(face*64,phase*96,64,96),Traveller.idle(traveller,elapsed) if not moving else traveller)
-		if picked:
-			prop(19,ground.x-20,ground.y-1)
+			var mounted := mounted_bike>=0 or riding_moped
+			var phase := 0 if mounted else int(step_time*10)%4
+			var body := Rect2(ground-Vector2(20,68 if riding_moped else (60 if mounted_bike<0 else 72)),Vector2(40,60))
+			if picked and not mounted:
+				LuggageGrip.paint(self,body,face,phase)
+			_piece(body,Rect2(face*64,phase*96,64,96),Traveller.idle(traveller,elapsed) if not moving else traveller)
 	if room in ["day_street","day_bund"]:
 		draw_set_transform(camera_offset)
 	if room in reader.ROOMS:

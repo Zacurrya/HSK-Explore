@@ -106,10 +106,13 @@ func _run() -> void:
 	assert(not g.book.records.has("看见") and not route.suzhou.ready())
 	_walk(Vector2(288,176))
 	assert(route.near_exit()=="suzhou_market")
+	# The separate noodle_alley test rides the new route; exercise its shortcut here.
+	g.book.file.set_value("visited_suzhou","noodle_alley_ride",true)
 	await _snap("noodles")
 	g._interact()
 	if g.art.recall_visible:
 		_press("Skip")
+	_press("Go to the shop")
 	await create_timer(.8).timeout
 	assert(route.stage=="suzhou_market" and g.walking)
 	await _snap("door")

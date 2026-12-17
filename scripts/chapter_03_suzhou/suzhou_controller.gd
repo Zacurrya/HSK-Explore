@@ -5,7 +5,6 @@ var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://as
 var quiz := preload("res://scripts/chapter_03_suzhou/suzhou_recall.gd").new()
 var game
 var view: Node2D
-var ambience: AudioStreamPlayer
 
 func visited(key: String) -> bool:
 	return game.book.file.get_value(SAVE,key,false)
@@ -19,15 +18,6 @@ func enter(route) -> void:
 	var day = game.art.day
 	day.departed = route.stage=="south_end" or (visited("complete") and route.stage!="bridge")
 	day.suzhou.served = visited("suzhou_market")
-	if is_instance_valid(ambience):
-		ambience.queue_free()
-	if route.stage in ["bridge","south_end","together","suzhou_market","suzhou_pond"]:
-		ambience = AudioStreamPlayer.new()
-		game.add_child(ambience)
-		ambience.stream = preload("res://assets/audio/sfx/suzhou_shop.wav") if route.stage=="suzhou_market" else preload("res://assets/audio/sfx/suzhou_canal.wav")
-		ambience.volume_db = -13
-		ambience.finished.connect(ambience.play)
-		ambience.play()
 
 func objective() -> void:
 	var stage: String = game.chapter.stage

@@ -1,13 +1,13 @@
 extends CanvasLayer
-## Presentation only; ChapterRoute owns the checkpoint, fare and player state.
+## Presentation only; the original rail cuts and later landmark cuts share focus and fade.
 signal finished
 
 @export_range(0.5,8.0) var duration := 3.8
 @onready var rig: Node3D = $View/Viewport/Rig
 @onready var camera: Camera3D = rig.get_node("Camera")
 @onready var end_camera: Camera3D = rig.get_node("CameraEnd")
-@onready var train: Node3D = rig.get_node("Fuxing")
-@onready var stop: Marker3D = rig.get_node("TrainStop")
+@onready var train: Node3D = rig.get_node_or_null("Fuxing")
+@onready var stop: Marker3D = rig.get_node_or_null("TrainStop")
 @onready var shade: ColorRect = $Shade
 @onready var skip: Button = $Skip
 
@@ -20,7 +20,8 @@ var start_size := 0.0
 func _ready() -> void:
 	start_camera = camera.transform
 	start_size = camera.size
-	start_train = train.position
+	if is_instance_valid(train):
+		start_train = train.position
 	skip.pressed.connect(skip_shot)
 	skip.grab_focus()
 
@@ -32,9 +33,10 @@ func _process(delta: float) -> void:
 	var glide := smoothstep(0.0,1.0,t)
 	camera.transform = start_camera.interpolate_with(end_camera.transform,glide)
 	camera.size = lerpf(start_size,end_camera.size,glide)
-	# Decelerate into the platform instead of driving through it.
-	var approach := 1.0-pow(1.0-t,2.35)
-	train.position = start_train.lerp(stop.position,approach)
+	if is_instance_valid(train):
+		# Decelerate into the platform instead of driving through it.
+		var approach := 1.0-pow(1.0-t,2.35)
+		train.position = start_train.lerp(stop.position,approach)
 	shade.modulate.a = 1.0-smoothstep(0.0,0.34,clock)
 	if t>=1.0:
 		skip_shot()

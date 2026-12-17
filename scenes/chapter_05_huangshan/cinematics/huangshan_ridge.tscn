@@ -1,0 +1,2176 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/shared/hsr_station_arrival.gd" id="Move"]
+[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="Font"]
+
+[sub_resource type="Environment" id="World"]
+background_mode = 1
+background_color = Color(0.745098, 0.811765, 0.819608, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.85098, 0.905882, 0.87451, 1)
+ambient_light_energy = 0.8
+
+[sub_resource type="Shader" id="MistShader"]
+code = "shader_type spatial; render_mode unshaded, cull_disabled, depth_draw_never;
+void fragment() {
+  vec2 p = (UV-vec2(0.5))*2.0;
+  float cloud = (1.0-smoothstep(0.40,1.0,length(p)));
+  ALBEDO = vec3(0.90,0.92,0.89); ALPHA = cloud * 0.24;
+}"
+
+[sub_resource type="ShaderMaterial" id="MistMaterial"]
+shader = SubResource("MistShader")
+
+[sub_resource type="QuadMesh" id="MistQuad"]
+size = Vector2(1, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat0"]
+albedo_color = Color(0.815686, 0.85098, 0.831373, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="Mat1"]
+albedo_color = Color(0.45098, 0.498039, 0.501961, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="Mat2"]
+albedo_color = Color(0.52549, 0.541176, 0.52549, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="Mat3"]
+albedo_color = Color(0.596078, 0.588235, 0.545098, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="Mat4"]
+albedo_color = Color(0.462745, 0.513725, 0.513725, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="Mat5"]
+albedo_color = Color(0.384314, 0.435294, 0.447059, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="Mat6"]
+albedo_color = Color(0.403922, 0.462745, 0.47451, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="Mat7"]
+albedo_color = Color(0.352941, 0.321569, 0.262745, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="Mat8"]
+albedo_color = Color(0.384314, 0.34902, 0.278431, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="Mat9"]
+albedo_color = Color(0.321569, 0.4, 0.329412, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="Mat10"]
+albedo_color = Color(0.392157, 0.47451, 0.360784, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="Mat11"]
+albedo_color = Color(0.341176, 0.431373, 0.333333, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="Mat12"]
+albedo_color = Color(0.435294, 0.509804, 0.396078, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="Mat13"]
+albedo_color = Color(0.533333, 0.564706, 0.568627, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="Mat14"]
+albedo_color = Color(0.603922, 0.627451, 0.603922, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="Mat15"]
+albedo_color = Color(0.521569, 0.568627, 0.580392, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="Mat16"]
+albedo_color = Color(0.498039, 0.509804, 0.478431, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="Mat17"]
+albedo_color = Color(0.588235, 0.592157, 0.54902, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="Mat18"]
+albedo_color = Color(0.419608, 0.454902, 0.423529, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="Mat19"]
+albedo_color = Color(0.721569, 0.709804, 0.654902, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="Mat20"]
+albedo_color = Color(0.529412, 0.568627, 0.545098, 1)
+roughness = 0.87
+
+[sub_resource type="StandardMaterial3D" id="Mat21"]
+albedo_color = Color(0.666667, 0.690196, 0.647059, 1)
+roughness = 0.87
+
+[sub_resource type="BoxMesh" id="Box0"]
+size = Vector3(172, 0.58, 137)
+
+[sub_resource type="BoxMesh" id="Box1"]
+size = Vector3(0.58, 0.27, 1.2)
+
+[sub_resource type="BoxMesh" id="Box2"]
+size = Vector3(0.18, 1.03, 0.19)
+
+[sub_resource type="BoxMesh" id="Box3"]
+size = Vector3(1.23, 0.14, 0.13)
+
+[sub_resource type="CylinderMesh" id="Cylinder0"]
+bottom_radius = 7.661
+top_radius = 3.7600000000000002
+height = 15.84
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder1"]
+bottom_radius = 3.854
+top_radius = 1.5510000000000002
+height = 13.42
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder2"]
+bottom_radius = 1.8800000000000001
+top_radius = 0.423
+height = 6.38
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder3"]
+bottom_radius = 1.7916901198242685
+top_radius = 0.9615146949583077
+height = 14.520920045715673
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder4"]
+bottom_radius = 1.4903254194500974
+top_radius = 0.8805292233084051
+height = 14.95577319009441
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder5"]
+bottom_radius = 1.734337588630442
+top_radius = 1.0054238893174003
+height = 17.412594001437498
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder6"]
+bottom_radius = 1.4188998989902433
+top_radius = 0.813570112900926
+height = 12.290799371665535
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder7"]
+bottom_radius = 6.682999999999999
+top_radius = 3.28
+height = 16.56
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder8"]
+bottom_radius = 3.3619999999999997
+top_radius = 1.353
+height = 14.03
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder9"]
+bottom_radius = 1.64
+top_radius = 0.36899999999999994
+height = 6.67
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder10"]
+bottom_radius = 1.3565020757306157
+top_radius = 0.9510556764505628
+height = 15.734344395823888
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder11"]
+bottom_radius = 1.1407959785213153
+top_radius = 0.7954314171168998
+height = 20.223836220100335
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder12"]
+bottom_radius = 1.3773756337991063
+top_radius = 0.7915047581031995
+height = 13.346905986571867
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder13"]
+bottom_radius = 1.1315122151420485
+top_radius = 0.8802094012696308
+height = 12.1323731217034
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder14"]
+bottom_radius = 0.0722
+top_radius = 0.0323
+height = 1.1019999999999999
+radial_segments = 7
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder15"]
+bottom_radius = 0.0304
+top_radius = 0.019000000000000003
+height = 0.3686
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder16"]
+bottom_radius = 0.38
+top_radius = 0.1292
+height = 0.1862
+radial_segments = 9
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder17"]
+bottom_radius = 0.3724
+top_radius = 0.1292
+height = 0.1862
+radial_segments = 9
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder18"]
+bottom_radius = 0.342
+top_radius = 0.1292
+height = 0.1862
+radial_segments = 9
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder19"]
+bottom_radius = 0.3154
+top_radius = 0.1292
+height = 0.1862
+radial_segments = 9
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder20"]
+bottom_radius = 5.379
+top_radius = 2.64
+height = 10.799999999999999
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder21"]
+bottom_radius = 2.7059999999999995
+top_radius = 1.089
+height = 9.15
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder22"]
+bottom_radius = 1.32
+top_radius = 0.297
+height = 4.35
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder23"]
+bottom_radius = 0.9032149297402444
+top_radius = 0.7734596735397196
+height = 9.036457601872614
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder24"]
+bottom_radius = 1.0684096833915142
+top_radius = 0.5967536484673331
+height = 11.193976529021215
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder25"]
+bottom_radius = 1.1112788682742307
+top_radius = 0.7407198836844647
+height = 8.262513054489123
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder26"]
+bottom_radius = 1.1836351131373168
+top_radius = 0.6032349054663133
+height = 8.439631194021459
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder27"]
+bottom_radius = 5.542
+top_radius = 2.72
+height = 8.64
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder28"]
+bottom_radius = 2.788
+top_radius = 1.122
+height = 7.32
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder29"]
+bottom_radius = 1.36
+top_radius = 0.306
+height = 3.4799999999999995
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder30"]
+bottom_radius = 1.1830898616312138
+top_radius = 0.5975448733472339
+height = 6.45337050797955
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder31"]
+bottom_radius = 0.9948643127428723
+top_radius = 0.5819620167636053
+height = 9.296534286417993
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder32"]
+bottom_radius = 1.1390320410281258
+top_radius = 0.7802014930189924
+height = 7.668557295118885
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder33"]
+bottom_radius = 1.1148812406380908
+top_radius = 0.7268225293181665
+height = 7.552552964642981
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder34"]
+bottom_radius = 7.661
+top_radius = 3.7600000000000002
+height = 14.399999999999999
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder35"]
+bottom_radius = 3.854
+top_radius = 1.5510000000000002
+height = 12.2
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder36"]
+bottom_radius = 1.8800000000000001
+top_radius = 0.423
+height = 5.8
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder37"]
+bottom_radius = 1.3135493874015842
+top_radius = 0.871559632573558
+height = 13.162552756157515
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder38"]
+bottom_radius = 1.3688258568371419
+top_radius = 0.9585238058025377
+height = 14.109204713615679
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder39"]
+bottom_radius = 1.2505871160265263
+top_radius = 1.0184761492913257
+height = 13.195496464909906
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder40"]
+bottom_radius = 1.3767759117872462
+top_radius = 1.0938145292082924
+height = 13.326713496585167
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder41"]
+bottom_radius = 6.52
+top_radius = 3.2
+height = 18.72
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder42"]
+bottom_radius = 3.28
+top_radius = 1.32
+height = 15.86
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder43"]
+bottom_radius = 1.6
+top_radius = 0.36
+height = 7.539999999999999
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder44"]
+bottom_radius = 1.3951216847129277
+top_radius = 0.7099306120849544
+height = 21.6263018700208
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder45"]
+bottom_radius = 1.2043527919698327
+top_radius = 0.8794361343322563
+height = 20.764417807323376
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder46"]
+bottom_radius = 1.1986026694693266
+top_radius = 0.7055610556103354
+height = 14.287653129488017
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder47"]
+bottom_radius = 1.3053466602111912
+top_radius = 0.9028193507729516
+height = 21.98849412173085
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder48"]
+bottom_radius = 6.031
+top_radius = 2.9600000000000004
+height = 15.12
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder49"]
+bottom_radius = 3.034
+top_radius = 1.221
+height = 12.81
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder50"]
+bottom_radius = 1.4800000000000002
+top_radius = 0.333
+height = 6.09
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder51"]
+bottom_radius = 1.1203719567281878
+top_radius = 0.8496585023627922
+height = 15.303406579414261
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder52"]
+bottom_radius = 1.149267143577137
+top_radius = 0.7778290092615093
+height = 12.751229539332858
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder53"]
+bottom_radius = 1.179194493633341
+top_radius = 0.7323834863382231
+height = 17.867042135384235
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder54"]
+bottom_radius = 1.1696102647299236
+top_radius = 0.8726582815010148
+height = 11.285057774277035
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder55"]
+bottom_radius = 9.943
+top_radius = 4.88
+height = 16.56
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder56"]
+bottom_radius = 5.002
+top_radius = 2.013
+height = 14.03
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder57"]
+bottom_radius = 2.44
+top_radius = 0.5489999999999999
+height = 6.67
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder58"]
+bottom_radius = 2.2004769666630173
+top_radius = 1.1920720353574497
+height = 16.103246844401514
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder59"]
+bottom_radius = 1.708562246320259
+top_radius = 1.2344493571535737
+height = 20.109543531005837
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder60"]
+bottom_radius = 2.142159680442071
+top_radius = 1.2866639314153212
+height = 19.67300278230764
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder61"]
+bottom_radius = 1.9250682268931252
+top_radius = 1.2635619708363302
+height = 12.652943068137185
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder62"]
+bottom_radius = 13.529
+top_radius = 6.640000000000001
+height = 24.48
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder63"]
+bottom_radius = 6.806
+top_radius = 2.7390000000000003
+height = 20.74
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder64"]
+bottom_radius = 3.3200000000000003
+top_radius = 0.747
+height = 9.86
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder65"]
+bottom_radius = 2.221598789679988
+top_radius = 1.719163054206948
+height = 25.293268863042627
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder66"]
+bottom_radius = 2.8473264716086604
+top_radius = 1.9235595760879347
+height = 28.52750350099798
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder67"]
+bottom_radius = 2.7399623205825274
+top_radius = 1.5572483503386725
+height = 15.595184044520256
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder68"]
+bottom_radius = 2.917490654175536
+top_radius = 1.7874167026337742
+height = 26.931355536204563
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder69"]
+bottom_radius = 10.758
+top_radius = 5.28
+height = 22.32
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder70"]
+bottom_radius = 5.411999999999999
+top_radius = 2.178
+height = 18.91
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder71"]
+bottom_radius = 2.64
+top_radius = 0.594
+height = 8.99
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder72"]
+bottom_radius = 2.284103997180955
+top_radius = 1.5532132888479295
+height = 21.377523766007833
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder73"]
+bottom_radius = 2.290277512921149
+top_radius = 1.3612220810072917
+height = 15.263418489834276
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder74"]
+bottom_radius = 2.1096065586455945
+top_radius = 1.4986283113434744
+height = 16.33413991534537
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder75"]
+bottom_radius = 2.5372420291527216
+top_radius = 1.2324324508877476
+height = 22.067683047299916
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder76"]
+bottom_radius = 10.921
+top_radius = 5.36
+height = 21.599999999999998
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder77"]
+bottom_radius = 5.494
+top_radius = 2.2110000000000003
+height = 18.3
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder78"]
+bottom_radius = 2.68
+top_radius = 0.603
+height = 8.7
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder79"]
+bottom_radius = 2.4571597485039516
+top_radius = 1.4378545663246785
+height = 13.991722803119082
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder80"]
+bottom_radius = 2.0965037707238867
+top_radius = 1.4828135949582488
+height = 13.522496758962797
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder81"]
+bottom_radius = 2.5500400360258526
+top_radius = 1.2943212798265973
+height = 18.221615216247326
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder82"]
+bottom_radius = 2.030663748132369
+top_radius = 1.1566947179082205
+height = 16.915700482562045
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder83"]
+bottom_radius = 10.106
+top_radius = 4.960000000000001
+height = 22.32
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder84"]
+bottom_radius = 5.084
+top_radius = 2.0460000000000003
+height = 18.91
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder85"]
+bottom_radius = 2.4800000000000004
+top_radius = 0.5579999999999999
+height = 8.99
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder86"]
+bottom_radius = 2.0438768819686106
+top_radius = 1.414084337295313
+height = 24.187616047616316
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder87"]
+bottom_radius = 1.8527464356893564
+top_radius = 1.2307827487758716
+height = 18.333819776122173
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder88"]
+bottom_radius = 1.9739588789033438
+top_radius = 1.2762234292077468
+height = 17.626432347645185
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder89"]
+bottom_radius = 2.324137571597919
+top_radius = 1.1429737460843397
+height = 23.17222978826311
+radial_segments = 5
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder90"]
+bottom_radius = 11
+top_radius = 7.8
+height = 8.5
+radial_segments = 7
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder91"]
+bottom_radius = 6
+top_radius = 4.4
+height = 2.0
+radial_segments = 8
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder92"]
+bottom_radius = 4.0
+top_radius = 2.2
+height = 6.8
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder93"]
+bottom_radius = 0.25270000000000004
+top_radius = 0.11305000000000001
+height = 3.857
+radial_segments = 7
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder94"]
+bottom_radius = 0.10640000000000001
+top_radius = 0.0665
+height = 1.2901
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder95"]
+bottom_radius = 1.33
+top_radius = 0.45220000000000005
+height = 0.6517000000000001
+radial_segments = 9
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder96"]
+bottom_radius = 1.3034000000000001
+top_radius = 0.45220000000000005
+height = 0.6517000000000001
+radial_segments = 9
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder97"]
+bottom_radius = 1.197
+top_radius = 0.45220000000000005
+height = 0.6517000000000001
+radial_segments = 9
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder98"]
+bottom_radius = 1.1039
+top_radius = 0.45220000000000005
+height = 0.6517000000000001
+radial_segments = 9
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder99"]
+bottom_radius = 0.1843
+top_radius = 0.08245000000000001
+height = 2.8129999999999997
+radial_segments = 7
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder100"]
+bottom_radius = 0.0776
+top_radius = 0.0485
+height = 0.9409
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder101"]
+bottom_radius = 0.97
+top_radius = 0.32980000000000004
+height = 0.4753
+radial_segments = 9
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder102"]
+bottom_radius = 0.9506
+top_radius = 0.32980000000000004
+height = 0.4753
+radial_segments = 9
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder103"]
+bottom_radius = 0.873
+top_radius = 0.32980000000000004
+height = 0.4753
+radial_segments = 9
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder104"]
+bottom_radius = 0.8050999999999999
+top_radius = 0.32980000000000004
+height = 0.4753
+radial_segments = 9
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder105"]
+bottom_radius = 0.171
+top_radius = 0.07650000000000001
+height = 2.61
+radial_segments = 7
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder106"]
+bottom_radius = 0.07200000000000001
+top_radius = 0.045000000000000005
+height = 0.873
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder107"]
+bottom_radius = 0.9
+top_radius = 0.30600000000000005
+height = 0.441
+radial_segments = 9
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder108"]
+bottom_radius = 0.882
+top_radius = 0.30600000000000005
+height = 0.441
+radial_segments = 9
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder109"]
+bottom_radius = 0.81
+top_radius = 0.30600000000000005
+height = 0.441
+radial_segments = 9
+rings = 1
+
+[sub_resource type="CylinderMesh" id="Cylinder110"]
+bottom_radius = 0.747
+top_radius = 0.30600000000000005
+height = 0.441
+radial_segments = 9
+rings = 1
+
+[node name="HuangshanFirstView" type="CanvasLayer"]
+layer = 65
+script = ExtResource("Move")
+duration = 3.4
+
+[node name="View" type="SubViewportContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+texture_filter = 1
+stretch = true
+stretch_shrink = 2
+
+[node name="Viewport" type="SubViewport" parent="View"]
+own_world_3d = true
+handle_input_locally = false
+size = Vector2i(320, 180)
+render_target_update_mode = 2
+
+[node name="Rig" type="Node3D" parent="View/Viewport"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="View/Viewport/Rig"]
+environment = SubResource("World")
+
+[node name="Sun" type="DirectionalLight3D" parent="View/Viewport/Rig"]
+rotation_degrees = Vector3(-42, -32, 0)
+light_color = Color(1, 0.901961, 0.74902, 1)
+light_energy = 1.04
+
+[node name="Camera" type="Camera3D" parent="View/Viewport/Rig"]
+projection = 1
+size = 21.3
+transform = Transform3D(0.9393813, 0.00161043, -0.3428704, -0, 0.999989, 0.004696855, 0.3428742, -0.004412138, 0.939371, -11, 7.9, 14)
+current = true
+
+[node name="CameraEnd" type="Camera3D" parent="View/Viewport/Rig"]
+projection = 1
+size = 22.5
+transform = Transform3D(0.9863939, 0.01193752, -0.163965, -0, 0.9973602, 0.07261307, 0.164399, -0.07162509, 0.98379, -3, 11.6, 13)
+current = false
+
+[node name="CloudSea" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(0, -4.9, -59)
+mesh = SubResource("Box0")
+material_override = SubResource("Mat0")
+cast_shadow = 0
+
+[node name="Peak0Shoulder" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-24, 10.4, -44)
+cast_shadow = 0
+mesh = SubResource("Cylinder0")
+material_override = SubResource("Mat1")
+rotation_degrees = Vector3(0, 0, 8)
+
+[node name="Peak0Needle" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-25.1, 16.78, -44.54)
+cast_shadow = 0
+mesh = SubResource("Cylinder1")
+material_override = SubResource("Mat2")
+rotation_degrees = Vector3(0, 0, 6)
+
+[node name="Peak0BrokenCrown" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-25.1, 21.18, -44.5)
+cast_shadow = 0
+mesh = SubResource("Cylinder2")
+material_override = SubResource("Mat3")
+rotation_degrees = Vector3(0, 0, 14)
+
+[node name="Peak0Rib0" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-22.8386, 10.0726, -41.086)
+cast_shadow = 0
+mesh = SubResource("Cylinder3")
+material_override = SubResource("Mat4")
+rotation_degrees = Vector3(0, 0, 8)
+
+[node name="Peak0Rib1" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-23.793, 11.6623, -41.086)
+cast_shadow = 0
+mesh = SubResource("Cylinder4")
+material_override = SubResource("Mat4")
+rotation_degrees = Vector3(0, 6, 10)
+
+[node name="Peak0Rib2" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-20.6833, 5.69614, -41.086)
+cast_shadow = 0
+mesh = SubResource("Cylinder5")
+material_override = SubResource("Mat5")
+rotation_degrees = Vector3(0, 12, 12)
+
+[node name="Peak0Rib3" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-24.6475, 11.7096, -41.086)
+cast_shadow = 0
+mesh = SubResource("Cylinder6")
+material_override = SubResource("Mat5")
+rotation_degrees = Vector3(0, 18, 14)
+
+[node name="Peak1Shoulder" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-16, 11.1, -31)
+cast_shadow = 0
+mesh = SubResource("Cylinder7")
+material_override = SubResource("Mat1")
+rotation_degrees = Vector3(0, 7, -8)
+
+[node name="Peak1Needle" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-17.1, 17.77, -31.54)
+cast_shadow = 0
+mesh = SubResource("Cylinder8")
+material_override = SubResource("Mat2")
+rotation_degrees = Vector3(0, 12, -10)
+
+[node name="Peak1BrokenCrown" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-17.1, 22.37, -31.5)
+cast_shadow = 0
+mesh = SubResource("Cylinder9")
+material_override = SubResource("Mat3")
+rotation_degrees = Vector3(0, 13, -2)
+
+[node name="Peak1Rib0" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-13.5073, 7.26441, -28.458)
+cast_shadow = 0
+mesh = SubResource("Cylinder10")
+material_override = SubResource("Mat6")
+rotation_degrees = Vector3(0, 9, -8)
+
+[node name="Peak1Rib1" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-13.4273, 8.617, -28.458)
+cast_shadow = 0
+mesh = SubResource("Cylinder11")
+material_override = SubResource("Mat5")
+rotation_degrees = Vector3(0, 15, -6)
+
+[node name="Peak1Rib2" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-17.1613, 7.19234, -28.458)
+cast_shadow = 0
+mesh = SubResource("Cylinder12")
+material_override = SubResource("Mat6")
+rotation_degrees = Vector3(0, 21, -4)
+
+[node name="Peak1Rib3" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-18.1063, 12.4191, -28.458)
+cast_shadow = 0
+mesh = SubResource("Cylinder13")
+material_override = SubResource("Mat5")
+rotation_degrees = Vector3(0, 27, -2)
+
+[node name="RidgePine1Trunk" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-16.7988, 24.474, -31.63)
+cast_shadow = 0
+mesh = SubResource("Cylinder14")
+material_override = SubResource("Mat7")
+rotation_degrees = Vector3(0, 0, 14)
+
+[node name="RidgePine1Bough0" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-16.9546, 24.6412, -31.611)
+cast_shadow = 0
+mesh = SubResource("Cylinder15")
+material_override = SubResource("Mat8")
+rotation_degrees = Vector3(0, 0, 51)
+
+[node name="RidgePine1Bough1" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-16.529, 24.74, -31.6566)
+cast_shadow = 0
+mesh = SubResource("Cylinder15")
+material_override = SubResource("Mat8")
+rotation_degrees = Vector3(0, 0, -54)
+
+[node name="RidgePine1Bough2" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-16.7532, 24.9528, -31.63)
+cast_shadow = 0
+mesh = SubResource("Cylinder15")
+material_override = SubResource("Mat8")
+rotation_degrees = Vector3(0, 0, 23)
+
+[node name="RidgePine1Foliage0" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-17.1066, 24.816, -31.5768)
+cast_shadow = 0
+mesh = SubResource("Cylinder16")
+material_override = SubResource("Mat9")
+rotation_degrees = Vector3(0, 0, 4.66667)
+scale = Vector3(0.93, 1, 0.74)
+
+[node name="RidgePine1Foliage1" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-16.9318, 24.93, -31.6832)
+cast_shadow = 0
+mesh = SubResource("Cylinder17")
+material_override = SubResource("Mat10")
+rotation_degrees = Vector3(0, 0, 4.66667)
+scale = Vector3(0.93, 1, 0.74)
+
+[node name="RidgePine1Foliage2" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-16.4264, 24.9376, -31.592)
+cast_shadow = 0
+mesh = SubResource("Cylinder18")
+material_override = SubResource("Mat11")
+rotation_degrees = Vector3(0, 0, 4.66667)
+scale = Vector3(0.93, 1, 0.74)
+
+[node name="RidgePine1Foliage3" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-16.7836, 25.12, -31.63)
+cast_shadow = 0
+mesh = SubResource("Cylinder19")
+material_override = SubResource("Mat12")
+rotation_degrees = Vector3(0, 0, 4.66667)
+scale = Vector3(0.93, 1, 0.74)
+
+[node name="Peak2Shoulder" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-8, 5.5, -27)
+cast_shadow = 0
+mesh = SubResource("Cylinder20")
+material_override = SubResource("Mat1")
+rotation_degrees = Vector3(0, 14, 8)
+
+[node name="Peak2Needle" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-9.1, 9.85, -27.54)
+cast_shadow = 0
+mesh = SubResource("Cylinder21")
+material_override = SubResource("Mat2")
+rotation_degrees = Vector3(0, 24, 6)
+
+[node name="Peak2BrokenCrown" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-9.1, 12.85, -27.5)
+cast_shadow = 0
+mesh = SubResource("Cylinder22")
+material_override = SubResource("Mat3")
+rotation_degrees = Vector3(0, 26, 14)
+
+[node name="Peak2Rib0" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-10.2802, 6.4081, -24.954)
+cast_shadow = 0
+mesh = SubResource("Cylinder23")
+material_override = SubResource("Mat5")
+rotation_degrees = Vector3(0, 18, 8)
+
+[node name="Peak2Rib1" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-8.3914, 5.03289, -24.954)
+cast_shadow = 0
+mesh = SubResource("Cylinder24")
+material_override = SubResource("Mat5")
+rotation_degrees = Vector3(0, 24, 10)
+
+[node name="Peak2Rib2" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-5.72383, 3.86961, -24.954)
+cast_shadow = 0
+mesh = SubResource("Cylinder25")
+material_override = SubResource("Mat4")
+rotation_degrees = Vector3(0, 30, 12)
+
+[node name="Peak2Rib3" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-9.80205, 8.38202, -24.954)
+cast_shadow = 0
+mesh = SubResource("Cylinder26")
+material_override = SubResource("Mat4")
+rotation_degrees = Vector3(0, 36, 14)
+
+[node name="RidgePine2Trunk" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-8.7988, 14.394, -27.63)
+cast_shadow = 0
+mesh = SubResource("Cylinder14")
+material_override = SubResource("Mat7")
+rotation_degrees = Vector3(0, 0, -13)
+
+[node name="RidgePine2Bough0" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-8.9546, 14.5612, -27.611)
+cast_shadow = 0
+mesh = SubResource("Cylinder15")
+material_override = SubResource("Mat8")
+rotation_degrees = Vector3(0, 0, 51)
+
+[node name="RidgePine2Bough1" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-8.529, 14.66, -27.6566)
+cast_shadow = 0
+mesh = SubResource("Cylinder15")
+material_override = SubResource("Mat8")
+rotation_degrees = Vector3(0, 0, -54)
+
+[node name="RidgePine2Bough2" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-8.7532, 14.8728, -27.63)
+cast_shadow = 0
+mesh = SubResource("Cylinder15")
+material_override = SubResource("Mat8")
+rotation_degrees = Vector3(0, 0, 23)
+
+[node name="RidgePine2Foliage0" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-9.1066, 14.736, -27.5768)
+cast_shadow = 0
+mesh = SubResource("Cylinder16")
+material_override = SubResource("Mat9")
+rotation_degrees = Vector3(0, 0, -4.33333)
+scale = Vector3(0.93, 1, 0.74)
+
+[node name="RidgePine2Foliage1" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-8.9318, 14.85, -27.6832)
+cast_shadow = 0
+mesh = SubResource("Cylinder17")
+material_override = SubResource("Mat10")
+rotation_degrees = Vector3(0, 0, -4.33333)
+scale = Vector3(0.93, 1, 0.74)
+
+[node name="RidgePine2Foliage2" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-8.4264, 14.8576, -27.592)
+cast_shadow = 0
+mesh = SubResource("Cylinder18")
+material_override = SubResource("Mat11")
+rotation_degrees = Vector3(0, 0, -4.33333)
+scale = Vector3(0.93, 1, 0.74)
+
+[node name="RidgePine2Foliage3" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-8.7836, 15.04, -27.63)
+cast_shadow = 0
+mesh = SubResource("Cylinder19")
+material_override = SubResource("Mat12")
+rotation_degrees = Vector3(0, 0, -4.33333)
+scale = Vector3(0.93, 1, 0.74)
+
+[node name="Peak3Shoulder" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-2, 3.4, -38)
+cast_shadow = 0
+mesh = SubResource("Cylinder27")
+material_override = SubResource("Mat1")
+rotation_degrees = Vector3(0, 21, -9)
+
+[node name="Peak3Needle" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-3.1, 6.88, -38.54)
+cast_shadow = 0
+mesh = SubResource("Cylinder28")
+material_override = SubResource("Mat2")
+rotation_degrees = Vector3(0, 36, -11)
+
+[node name="Peak3BrokenCrown" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-3.1, 9.28, -38.5)
+cast_shadow = 0
+mesh = SubResource("Cylinder29")
+material_override = SubResource("Mat3")
+rotation_degrees = Vector3(0, 39, -3)
+
+[node name="Peak3Rib0" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-4.32273, 3.87332, -35.892)
+cast_shadow = 0
+mesh = SubResource("Cylinder30")
+material_override = SubResource("Mat4")
+rotation_degrees = Vector3(0, 27, -9)
+
+[node name="Peak3Rib1" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-1.83896, 6.97127, -35.892)
+cast_shadow = 0
+mesh = SubResource("Cylinder31")
+material_override = SubResource("Mat6")
+rotation_degrees = Vector3(0, 33, -7)
+
+[node name="Peak3Rib2" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-0.9116, 4.00765, -35.892)
+cast_shadow = 0
+mesh = SubResource("Cylinder32")
+material_override = SubResource("Mat6")
+rotation_degrees = Vector3(0, 39, -5)
+
+[node name="Peak3Rib3" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-0.742615, 6.15507, -35.892)
+cast_shadow = 0
+mesh = SubResource("Cylinder33")
+material_override = SubResource("Mat5")
+rotation_degrees = Vector3(0, 45, -3)
+
+[node name="Peak4Shoulder" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(7, 9, -53)
+cast_shadow = 0
+mesh = SubResource("Cylinder34")
+material_override = SubResource("Mat1")
+rotation_degrees = Vector3(0, 28, -11)
+
+[node name="Peak4Needle" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(5.9, 14.8, -53.54)
+cast_shadow = 0
+mesh = SubResource("Cylinder35")
+material_override = SubResource("Mat13")
+rotation_degrees = Vector3(0, 48, -13)
+
+[node name="Peak4BrokenCrown" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(5.9, 18.8, -53.5)
+cast_shadow = 0
+mesh = SubResource("Cylinder36")
+material_override = SubResource("Mat14")
+rotation_degrees = Vector3(0, 52, -5)
+
+[node name="Peak4Rib0" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(8.15709, 9.58537, -50.086)
+cast_shadow = 0
+mesh = SubResource("Cylinder37")
+material_override = SubResource("Mat4")
+rotation_degrees = Vector3(0, 36, -11)
+
+[node name="Peak4Rib1" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(3.25586, 11.7861, -50.086)
+cast_shadow = 0
+mesh = SubResource("Cylinder38")
+material_override = SubResource("Mat4")
+rotation_degrees = Vector3(0, 42, -9)
+
+[node name="Peak4Rib2" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(7.77009, 5.10434, -50.086)
+cast_shadow = 0
+mesh = SubResource("Cylinder39")
+material_override = SubResource("Mat6")
+rotation_degrees = Vector3(0, 48, -7)
+
+[node name="Peak4Rib3" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(5.25274, 11.0098, -50.086)
+cast_shadow = 0
+mesh = SubResource("Cylinder40")
+material_override = SubResource("Mat4")
+rotation_degrees = Vector3(0, 54, -5)
+
+[node name="Peak5Shoulder" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(16, 13.2, -43)
+cast_shadow = 0
+mesh = SubResource("Cylinder41")
+material_override = SubResource("Mat1")
+rotation_degrees = Vector3(0, 35, 12)
+
+[node name="Peak5Needle" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(14.9, 20.74, -43.54)
+cast_shadow = 0
+mesh = SubResource("Cylinder42")
+material_override = SubResource("Mat2")
+rotation_degrees = Vector3(0, 60, 10)
+
+[node name="Peak5BrokenCrown" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(14.9, 25.94, -43.5)
+cast_shadow = 0
+mesh = SubResource("Cylinder43")
+material_override = SubResource("Mat3")
+rotation_degrees = Vector3(0, 65, 18)
+
+[node name="Peak5Rib0" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(14.5827, 6.96913, -40.52)
+cast_shadow = 0
+mesh = SubResource("Cylinder44")
+material_override = SubResource("Mat4")
+rotation_degrees = Vector3(0, 45, 12)
+
+[node name="Peak5Rib1" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(15.0635, 8.42144, -40.52)
+cast_shadow = 0
+mesh = SubResource("Cylinder45")
+material_override = SubResource("Mat5")
+rotation_degrees = Vector3(0, 51, 14)
+
+[node name="Peak5Rib2" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(15.7381, 11.5724, -40.52)
+cast_shadow = 0
+mesh = SubResource("Cylinder46")
+material_override = SubResource("Mat5")
+rotation_degrees = Vector3(0, 57, 16)
+
+[node name="Peak5Rib3" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(15.8296, 9.39714, -40.52)
+cast_shadow = 0
+mesh = SubResource("Cylinder47")
+material_override = SubResource("Mat6")
+rotation_degrees = Vector3(0, 63, 18)
+
+[node name="RidgePine5Trunk" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(15.2012, 28.254, -43.63)
+cast_shadow = 0
+mesh = SubResource("Cylinder14")
+material_override = SubResource("Mat7")
+rotation_degrees = Vector3(0, 0, 14)
+
+[node name="RidgePine5Bough0" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(15.0454, 28.4212, -43.611)
+cast_shadow = 0
+mesh = SubResource("Cylinder15")
+material_override = SubResource("Mat8")
+rotation_degrees = Vector3(0, 0, 51)
+
+[node name="RidgePine5Bough1" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(15.471, 28.52, -43.6566)
+cast_shadow = 0
+mesh = SubResource("Cylinder15")
+material_override = SubResource("Mat8")
+rotation_degrees = Vector3(0, 0, -54)
+
+[node name="RidgePine5Bough2" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(15.2468, 28.7328, -43.63)
+cast_shadow = 0
+mesh = SubResource("Cylinder15")
+material_override = SubResource("Mat8")
+rotation_degrees = Vector3(0, 0, 23)
+
+[node name="RidgePine5Foliage0" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(14.8934, 28.596, -43.5768)
+cast_shadow = 0
+mesh = SubResource("Cylinder16")
+material_override = SubResource("Mat9")
+rotation_degrees = Vector3(0, 0, 4.66667)
+scale = Vector3(0.93, 1, 0.74)
+
+[node name="RidgePine5Foliage1" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(15.0682, 28.71, -43.6832)
+cast_shadow = 0
+mesh = SubResource("Cylinder17")
+material_override = SubResource("Mat10")
+rotation_degrees = Vector3(0, 0, 4.66667)
+scale = Vector3(0.93, 1, 0.74)
+
+[node name="RidgePine5Foliage2" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(15.5736, 28.7176, -43.592)
+cast_shadow = 0
+mesh = SubResource("Cylinder18")
+material_override = SubResource("Mat11")
+rotation_degrees = Vector3(0, 0, 4.66667)
+scale = Vector3(0.93, 1, 0.74)
+
+[node name="RidgePine5Foliage3" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(15.2164, 28.9, -43.63)
+cast_shadow = 0
+mesh = SubResource("Cylinder19")
+material_override = SubResource("Mat12")
+rotation_degrees = Vector3(0, 0, 4.66667)
+scale = Vector3(0.93, 1, 0.74)
+
+[node name="Peak6Shoulder" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(23, 9.7, -36)
+cast_shadow = 0
+mesh = SubResource("Cylinder48")
+material_override = SubResource("Mat1")
+rotation_degrees = Vector3(0, 42, -7)
+
+[node name="Peak6Needle" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(21.9, 15.79, -36.54)
+cast_shadow = 0
+mesh = SubResource("Cylinder49")
+material_override = SubResource("Mat2")
+rotation_degrees = Vector3(0, 72, -9)
+
+[node name="Peak6BrokenCrown" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(21.9, 19.99, -36.5)
+cast_shadow = 0
+mesh = SubResource("Cylinder50")
+material_override = SubResource("Mat3")
+rotation_degrees = Vector3(0, 78, -1)
+
+[node name="Peak6Rib0" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(25.5319, 9.23499, -33.706)
+cast_shadow = 0
+mesh = SubResource("Cylinder51")
+material_override = SubResource("Mat6")
+rotation_degrees = Vector3(0, 54, -7)
+
+[node name="Peak6Rib1" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(25.0343, 8.79579, -33.706)
+cast_shadow = 0
+mesh = SubResource("Cylinder52")
+material_override = SubResource("Mat5")
+rotation_degrees = Vector3(0, 60, -5)
+
+[node name="Peak6Rib2" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(23.9179, 9.37507, -33.706)
+cast_shadow = 0
+mesh = SubResource("Cylinder53")
+material_override = SubResource("Mat4")
+rotation_degrees = Vector3(0, 66, -3)
+
+[node name="Peak6Rib3" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(25.7765, 5.61731, -33.706)
+cast_shadow = 0
+mesh = SubResource("Cylinder54")
+material_override = SubResource("Mat5")
+rotation_degrees = Vector3(0, 72, -1)
+
+[node name="RidgePine6Trunk" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(22.2012, 21.954, -36.63)
+cast_shadow = 0
+mesh = SubResource("Cylinder14")
+material_override = SubResource("Mat7")
+rotation_degrees = Vector3(0, 0, -13)
+
+[node name="RidgePine6Bough0" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(22.0454, 22.1212, -36.611)
+cast_shadow = 0
+mesh = SubResource("Cylinder15")
+material_override = SubResource("Mat8")
+rotation_degrees = Vector3(0, 0, 51)
+
+[node name="RidgePine6Bough1" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(22.471, 22.22, -36.6566)
+cast_shadow = 0
+mesh = SubResource("Cylinder15")
+material_override = SubResource("Mat8")
+rotation_degrees = Vector3(0, 0, -54)
+
+[node name="RidgePine6Bough2" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(22.2468, 22.4328, -36.63)
+cast_shadow = 0
+mesh = SubResource("Cylinder15")
+material_override = SubResource("Mat8")
+rotation_degrees = Vector3(0, 0, 23)
+
+[node name="RidgePine6Foliage0" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(21.8934, 22.296, -36.5768)
+cast_shadow = 0
+mesh = SubResource("Cylinder16")
+material_override = SubResource("Mat9")
+rotation_degrees = Vector3(0, 0, -4.33333)
+scale = Vector3(0.93, 1, 0.74)
+
+[node name="RidgePine6Foliage1" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(22.0682, 22.41, -36.6832)
+cast_shadow = 0
+mesh = SubResource("Cylinder17")
+material_override = SubResource("Mat10")
+rotation_degrees = Vector3(0, 0, -4.33333)
+scale = Vector3(0.93, 1, 0.74)
+
+[node name="RidgePine6Foliage2" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(22.5736, 22.4176, -36.592)
+cast_shadow = 0
+mesh = SubResource("Cylinder18")
+material_override = SubResource("Mat11")
+rotation_degrees = Vector3(0, 0, -4.33333)
+scale = Vector3(0.93, 1, 0.74)
+
+[node name="RidgePine6Foliage3" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(22.2164, 22.6, -36.63)
+cast_shadow = 0
+mesh = SubResource("Cylinder19")
+material_override = SubResource("Mat12")
+rotation_degrees = Vector3(0, 0, -4.33333)
+scale = Vector3(0.93, 1, 0.74)
+
+[node name="Peak7Shoulder" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(31, 11.1, -62)
+cast_shadow = 0
+mesh = SubResource("Cylinder55")
+material_override = SubResource("Mat15")
+rotation_degrees = Vector3(0, 49, 6)
+
+[node name="Peak7Needle" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(29.9, 17.77, -62.54)
+cast_shadow = 0
+mesh = SubResource("Cylinder56")
+material_override = SubResource("Mat13")
+rotation_degrees = Vector3(0, 84, 4)
+
+[node name="Peak7BrokenCrown" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(29.9, 22.37, -62.5)
+cast_shadow = 0
+mesh = SubResource("Cylinder57")
+material_override = SubResource("Mat14")
+rotation_degrees = Vector3(0, 91, 12)
+
+[node name="Peak7Rib0" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(27.6039, 7.27499, -58.218)
+cast_shadow = 0
+mesh = SubResource("Cylinder58")
+material_override = SubResource("Mat5")
+rotation_degrees = Vector3(0, 63, 6)
+
+[node name="Peak7Rib1" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(35.8602, 9.21241, -58.218)
+cast_shadow = 0
+mesh = SubResource("Cylinder59")
+material_override = SubResource("Mat4")
+rotation_degrees = Vector3(0, 69, 8)
+
+[node name="Peak7Rib2" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(29.3023, 8.69407, -58.218)
+cast_shadow = 0
+mesh = SubResource("Cylinder60")
+material_override = SubResource("Mat5")
+rotation_degrees = Vector3(0, 75, 10)
+
+[node name="Peak7Rib3" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(28.4302, 12.031, -58.218)
+cast_shadow = 0
+mesh = SubResource("Cylinder61")
+material_override = SubResource("Mat6")
+rotation_degrees = Vector3(0, 81, 12)
+
+[node name="Peak8Shoulder" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(3, 18.8, -77)
+cast_shadow = 0
+mesh = SubResource("Cylinder62")
+material_override = SubResource("Mat15")
+rotation_degrees = Vector3(0, 56, -13)
+
+[node name="Peak8Needle" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(1.9, 28.66, -77.54)
+cast_shadow = 0
+mesh = SubResource("Cylinder63")
+material_override = SubResource("Mat13")
+rotation_degrees = Vector3(0, 96, -15)
+
+[node name="Peak8BrokenCrown" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(1.9, 35.46, -77.5)
+cast_shadow = 0
+mesh = SubResource("Cylinder64")
+material_override = SubResource("Mat14")
+rotation_degrees = Vector3(0, 104, -7)
+
+[node name="Peak8Rib0" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(1.04808, 10.0073, -71.854)
+cast_shadow = 0
+mesh = SubResource("Cylinder65")
+material_override = SubResource("Mat4")
+rotation_degrees = Vector3(0, 72, -13)
+
+[node name="Peak8Rib1" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(2.3003, 9.10728, -71.854)
+cast_shadow = 0
+mesh = SubResource("Cylinder66")
+material_override = SubResource("Mat5")
+rotation_degrees = Vector3(0, 78, -11)
+
+[node name="Peak8Rib2" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(9.27871, 12.252, -71.854)
+cast_shadow = 0
+mesh = SubResource("Cylinder67")
+material_override = SubResource("Mat4")
+rotation_degrees = Vector3(0, 84, -9)
+
+[node name="Peak8Rib3" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(5.46822, 18.8698, -71.854)
+cast_shadow = 0
+mesh = SubResource("Cylinder68")
+material_override = SubResource("Mat6")
+rotation_degrees = Vector3(0, 90, -7)
+
+[node name="Peak9Shoulder" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-20, 16.7, -78)
+cast_shadow = 0
+mesh = SubResource("Cylinder69")
+material_override = SubResource("Mat15")
+rotation_degrees = Vector3(0, 63, 7)
+
+[node name="Peak9Needle" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-21.1, 25.69, -78.54)
+cast_shadow = 0
+mesh = SubResource("Cylinder70")
+material_override = SubResource("Mat13")
+rotation_degrees = Vector3(0, 108, 5)
+
+[node name="Peak9BrokenCrown" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-21.1, 31.89, -78.5)
+cast_shadow = 0
+mesh = SubResource("Cylinder71")
+material_override = SubResource("Mat14")
+rotation_degrees = Vector3(0, 117, 13)
+
+[node name="Peak9Rib0" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-17.1907, 11.5246, -73.908)
+cast_shadow = 0
+mesh = SubResource("Cylinder72")
+material_override = SubResource("Mat6")
+rotation_degrees = Vector3(0, 81, 7)
+
+[node name="Peak9Rib1" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-24.6334, 13.8433, -73.908)
+cast_shadow = 0
+mesh = SubResource("Cylinder73")
+material_override = SubResource("Mat5")
+rotation_degrees = Vector3(0, 87, 9)
+
+[node name="Peak9Rib2" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-23.8598, 8.10346, -73.908)
+cast_shadow = 0
+mesh = SubResource("Cylinder74")
+material_override = SubResource("Mat5")
+rotation_degrees = Vector3(0, 93, 11)
+
+[node name="Peak9Rib3" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-19.4127, 12.4109, -73.908)
+cast_shadow = 0
+mesh = SubResource("Cylinder75")
+material_override = SubResource("Mat5")
+rotation_degrees = Vector3(0, 99, 13)
+
+[node name="Peak10Shoulder" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(41, 16, -74)
+cast_shadow = 0
+mesh = SubResource("Cylinder76")
+material_override = SubResource("Mat15")
+rotation_degrees = Vector3(0, 70, -8)
+
+[node name="Peak10Needle" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(39.9, 24.7, -74.54)
+cast_shadow = 0
+mesh = SubResource("Cylinder77")
+material_override = SubResource("Mat13")
+rotation_degrees = Vector3(0, 120, -10)
+
+[node name="Peak10BrokenCrown" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(39.9, 30.7, -74.5)
+cast_shadow = 0
+mesh = SubResource("Cylinder78")
+material_override = SubResource("Mat14")
+rotation_degrees = Vector3(0, 130, -2)
+
+[node name="Peak10Rib0" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(46.2998, 16.5654, -69.846)
+cast_shadow = 0
+mesh = SubResource("Cylinder79")
+material_override = SubResource("Mat5")
+rotation_degrees = Vector3(0, 90, -8)
+
+[node name="Peak10Rib1" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(42.3206, 9.47472, -69.846)
+cast_shadow = 0
+mesh = SubResource("Cylinder80")
+material_override = SubResource("Mat6")
+rotation_degrees = Vector3(0, 96, -6)
+
+[node name="Peak10Rib2" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(43.2795, 17.1731, -69.846)
+cast_shadow = 0
+mesh = SubResource("Cylinder81")
+material_override = SubResource("Mat5")
+rotation_degrees = Vector3(0, 102, -4)
+
+[node name="Peak10Rib3" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(38.157, 12.5746, -69.846)
+cast_shadow = 0
+mesh = SubResource("Cylinder82")
+material_override = SubResource("Mat4")
+rotation_degrees = Vector3(0, 108, -2)
+
+[node name="Peak11Shoulder" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-36, 16.7, -58)
+cast_shadow = 0
+mesh = SubResource("Cylinder83")
+material_override = SubResource("Mat15")
+rotation_degrees = Vector3(0, 77, 10)
+
+[node name="Peak11Needle" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-37.1, 25.69, -58.54)
+cast_shadow = 0
+mesh = SubResource("Cylinder84")
+material_override = SubResource("Mat13")
+rotation_degrees = Vector3(0, 132, 8)
+
+[node name="Peak11BrokenCrown" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-37.1, 31.89, -58.5)
+cast_shadow = 0
+mesh = SubResource("Cylinder85")
+material_override = SubResource("Mat14")
+rotation_degrees = Vector3(0, 143, 16)
+
+[node name="Peak11Rib0" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-40.2102, 15.8781, -54.156)
+cast_shadow = 0
+mesh = SubResource("Cylinder86")
+material_override = SubResource("Mat6")
+rotation_degrees = Vector3(0, 99, 10)
+
+[node name="Peak11Rib1" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-35.402, 13.9932, -54.156)
+cast_shadow = 0
+mesh = SubResource("Cylinder87")
+material_override = SubResource("Mat6")
+rotation_degrees = Vector3(0, 105, 12)
+
+[node name="Peak11Rib2" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-39.6857, 8.19056, -54.156)
+cast_shadow = 0
+mesh = SubResource("Cylinder88")
+material_override = SubResource("Mat4")
+rotation_degrees = Vector3(0, 111, 14)
+
+[node name="Peak11Rib3" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-34.3014, 8.86843, -54.156)
+cast_shadow = 0
+mesh = SubResource("Cylinder89")
+material_override = SubResource("Mat5")
+rotation_degrees = Vector3(0, 117, 16)
+
+[node name="CloudRibbon0" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-18, 3, -23)
+mesh = SubResource("MistQuad")
+scale = Vector3(42, 6, 1)
+material_override = SubResource("MistMaterial")
+cast_shadow = 0
+
+[node name="CloudRibbon1" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(7, 1, -31)
+mesh = SubResource("MistQuad")
+scale = Vector3(54, 5, 1)
+material_override = SubResource("MistMaterial")
+cast_shadow = 0
+
+[node name="CloudRibbon2" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(27, 4, -45)
+mesh = SubResource("MistQuad")
+scale = Vector3(53, 5, 1)
+material_override = SubResource("MistMaterial")
+cast_shadow = 0
+
+[node name="CloudRibbon3" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-27, 0, -56)
+mesh = SubResource("MistQuad")
+scale = Vector3(52, 9, 1)
+material_override = SubResource("MistMaterial")
+cast_shadow = 0
+
+[node name="CloudRibbon4" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(4, 5.6, -55)
+mesh = SubResource("MistQuad")
+scale = Vector3(61, 6, 1)
+material_override = SubResource("MistMaterial")
+cast_shadow = 0
+
+[node name="CloudRibbon5" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(8, 9, -64)
+mesh = SubResource("MistQuad")
+scale = Vector3(50, 5, 1)
+material_override = SubResource("MistMaterial")
+cast_shadow = 0
+
+[node name="CloudRibbon6" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-8, 9, -34)
+mesh = SubResource("MistQuad")
+scale = Vector3(38, 2.5, 1)
+material_override = SubResource("MistMaterial")
+cast_shadow = 0
+
+[node name="ForegroundGranite" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-8.4, -1.4, 8.3)
+cast_shadow = 0
+mesh = SubResource("Cylinder90")
+material_override = SubResource("Mat16")
+rotation_degrees = Vector3(0, 15, -8)
+scale = Vector3(1.17, 1, 0.72)
+
+[node name="RidgeLedge" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-5.4, 2.6, 6.8)
+cast_shadow = 0
+mesh = SubResource("Cylinder91")
+material_override = SubResource("Mat17")
+rotation_degrees = Vector3(0, -14, -6)
+scale = Vector3(1.35, 1, 0.64)
+
+[node name="LowerStone" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-13, -1, 2.6)
+cast_shadow = 0
+mesh = SubResource("Cylinder92")
+material_override = SubResource("Mat18")
+rotation_degrees = Vector3(0, 26, 26)
+
+[node name="PineFrontTrunk" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-11.3458, 5.179, 8.4)
+cast_shadow = 0
+mesh = SubResource("Cylinder93")
+material_override = SubResource("Mat7")
+rotation_degrees = Vector3(0, 0, 12)
+
+[node name="PineFrontBough0" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-11.8911, 5.7642, 8.4665)
+cast_shadow = 0
+mesh = SubResource("Cylinder94")
+material_override = SubResource("Mat8")
+rotation_degrees = Vector3(0, 0, 51)
+
+[node name="PineFrontBough1" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-10.4015, 6.11, 8.3069)
+cast_shadow = 0
+mesh = SubResource("Cylinder94")
+material_override = SubResource("Mat8")
+rotation_degrees = Vector3(0, 0, -54)
+
+[node name="PineFrontBough2" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-11.1862, 6.8548, 8.4)
+cast_shadow = 0
+mesh = SubResource("Cylinder94")
+material_override = SubResource("Mat8")
+rotation_degrees = Vector3(0, 0, 23)
+
+[node name="PineFrontFoliage0" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-12.4231, 6.376, 8.5862)
+cast_shadow = 0
+mesh = SubResource("Cylinder95")
+material_override = SubResource("Mat9")
+rotation_degrees = Vector3(0, 0, 4)
+scale = Vector3(0.93, 1, 0.74)
+
+[node name="PineFrontFoliage1" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-11.8113, 6.775, 8.2138)
+cast_shadow = 0
+mesh = SubResource("Cylinder96")
+material_override = SubResource("Mat10")
+rotation_degrees = Vector3(0, 0, 4)
+scale = Vector3(0.93, 1, 0.74)
+
+[node name="PineFrontFoliage2" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-10.0424, 6.8016, 8.533)
+cast_shadow = 0
+mesh = SubResource("Cylinder97")
+material_override = SubResource("Mat11")
+rotation_degrees = Vector3(0, 0, 4)
+scale = Vector3(0.93, 1, 0.74)
+
+[node name="PineFrontFoliage3" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-11.2926, 7.44, 8.4)
+cast_shadow = 0
+mesh = SubResource("Cylinder98")
+material_override = SubResource("Mat12")
+rotation_degrees = Vector3(0, 0, 4)
+scale = Vector3(0.93, 1, 0.74)
+
+[node name="PineEdgeTrunk" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-4.6522, 4.661, 5.54)
+cast_shadow = 0
+mesh = SubResource("Cylinder99")
+material_override = SubResource("Mat7")
+rotation_degrees = Vector3(0, 0, -17)
+
+[node name="PineEdgeBough0" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-5.0499, 5.0878, 5.5885)
+cast_shadow = 0
+mesh = SubResource("Cylinder100")
+material_override = SubResource("Mat8")
+rotation_degrees = Vector3(0, 0, 51)
+
+[node name="PineEdgeBough1" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-3.9635, 5.34, 5.4721)
+cast_shadow = 0
+mesh = SubResource("Cylinder100")
+material_override = SubResource("Mat8")
+rotation_degrees = Vector3(0, 0, -54)
+
+[node name="PineEdgeBough2" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-4.5358, 5.8832, 5.54)
+cast_shadow = 0
+mesh = SubResource("Cylinder100")
+material_override = SubResource("Mat8")
+rotation_degrees = Vector3(0, 0, 23)
+
+[node name="PineEdgeFoliage0" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-5.4379, 5.534, 5.6758)
+cast_shadow = 0
+mesh = SubResource("Cylinder101")
+material_override = SubResource("Mat9")
+rotation_degrees = Vector3(0, 0, -5.66667)
+scale = Vector3(0.93, 1, 0.74)
+
+[node name="PineEdgeFoliage1" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-4.9917, 5.825, 5.4042)
+cast_shadow = 0
+mesh = SubResource("Cylinder102")
+material_override = SubResource("Mat10")
+rotation_degrees = Vector3(0, 0, -5.66667)
+scale = Vector3(0.93, 1, 0.74)
+
+[node name="PineEdgeFoliage2" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-3.7016, 5.8444, 5.637)
+cast_shadow = 0
+mesh = SubResource("Cylinder103")
+material_override = SubResource("Mat11")
+rotation_degrees = Vector3(0, 0, -5.66667)
+scale = Vector3(0.93, 1, 0.74)
+
+[node name="PineEdgeFoliage3" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-4.6134, 6.31, 5.54)
+cast_shadow = 0
+mesh = SubResource("Cylinder104")
+material_override = SubResource("Mat12")
+rotation_degrees = Vector3(0, 0, -5.66667)
+scale = Vector3(0.93, 1, 0.74)
+
+[node name="PineDistantTrunk" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-16.234, 3.77, 4.2)
+cast_shadow = 0
+mesh = SubResource("Cylinder105")
+material_override = SubResource("Mat7")
+rotation_degrees = Vector3(0, 0, 20)
+
+[node name="PineDistantBough0" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-16.603, 4.166, 4.245)
+cast_shadow = 0
+mesh = SubResource("Cylinder106")
+material_override = SubResource("Mat8")
+rotation_degrees = Vector3(0, 0, 51)
+
+[node name="PineDistantBough1" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-15.595, 4.4, 4.137)
+cast_shadow = 0
+mesh = SubResource("Cylinder106")
+material_override = SubResource("Mat8")
+rotation_degrees = Vector3(0, 0, -54)
+
+[node name="PineDistantBough2" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-16.126, 4.904, 4.2)
+cast_shadow = 0
+mesh = SubResource("Cylinder106")
+material_override = SubResource("Mat8")
+rotation_degrees = Vector3(0, 0, 23)
+
+[node name="PineDistantFoliage0" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-16.963, 4.58, 4.326)
+cast_shadow = 0
+mesh = SubResource("Cylinder107")
+material_override = SubResource("Mat9")
+rotation_degrees = Vector3(0, 0, 6.66667)
+scale = Vector3(0.93, 1, 0.74)
+
+[node name="PineDistantFoliage1" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-16.549, 4.85, 4.074)
+cast_shadow = 0
+mesh = SubResource("Cylinder108")
+material_override = SubResource("Mat10")
+rotation_degrees = Vector3(0, 0, 6.66667)
+scale = Vector3(0.93, 1, 0.74)
+
+[node name="PineDistantFoliage2" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-15.352, 4.868, 4.29)
+cast_shadow = 0
+mesh = SubResource("Cylinder109")
+material_override = SubResource("Mat11")
+rotation_degrees = Vector3(0, 0, 6.66667)
+scale = Vector3(0.93, 1, 0.74)
+
+[node name="PineDistantFoliage3" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-16.198, 5.3, 4.2)
+cast_shadow = 0
+mesh = SubResource("Cylinder110")
+material_override = SubResource("Mat12")
+rotation_degrees = Vector3(0, 0, 6.66667)
+scale = Vector3(0.93, 1, 0.74)
+
+[node name="StoneStep0" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-4.9, 3.33, 10.4)
+mesh = SubResource("Box1")
+material_override = SubResource("Mat19")
+cast_shadow = 0
+rotation_degrees = Vector3(0, -8, 0)
+
+[node name="StoneStep1" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-4.42, 3.377, 10.4)
+mesh = SubResource("Box1")
+material_override = SubResource("Mat19")
+cast_shadow = 0
+rotation_degrees = Vector3(0, -8, 0)
+
+[node name="StoneStep2" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-3.94, 3.424, 10.4)
+mesh = SubResource("Box1")
+material_override = SubResource("Mat19")
+cast_shadow = 0
+rotation_degrees = Vector3(0, -8, 0)
+
+[node name="StoneStep3" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-3.46, 3.471, 10.4)
+mesh = SubResource("Box1")
+material_override = SubResource("Mat19")
+cast_shadow = 0
+rotation_degrees = Vector3(0, -8, 0)
+
+[node name="StoneStep4" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-2.98, 3.518, 10.4)
+mesh = SubResource("Box1")
+material_override = SubResource("Mat19")
+cast_shadow = 0
+rotation_degrees = Vector3(0, -8, 0)
+
+[node name="StoneStep5" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-2.5, 3.565, 10.4)
+mesh = SubResource("Box1")
+material_override = SubResource("Mat19")
+cast_shadow = 0
+rotation_degrees = Vector3(0, -8, 0)
+
+[node name="StoneStep6" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-2.02, 3.612, 10.4)
+mesh = SubResource("Box1")
+material_override = SubResource("Mat19")
+cast_shadow = 0
+rotation_degrees = Vector3(0, -8, 0)
+
+[node name="StonePost0" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-6.2, 3.97, 9.66)
+mesh = SubResource("Box2")
+material_override = SubResource("Mat20")
+cast_shadow = 0
+
+[node name="StoneRail0" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-5.58, 4.28, 9.66)
+mesh = SubResource("Box3")
+material_override = SubResource("Mat21")
+cast_shadow = 0
+
+[node name="StonePost1" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-5, 3.97, 9.66)
+mesh = SubResource("Box2")
+material_override = SubResource("Mat20")
+cast_shadow = 0
+
+[node name="StoneRail1" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-4.38, 4.28, 9.66)
+mesh = SubResource("Box3")
+material_override = SubResource("Mat21")
+cast_shadow = 0
+
+[node name="StonePost2" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-3.8, 3.97, 9.66)
+mesh = SubResource("Box2")
+material_override = SubResource("Mat20")
+cast_shadow = 0
+
+[node name="StoneRail2" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-3.18, 4.28, 9.66)
+mesh = SubResource("Box3")
+material_override = SubResource("Mat21")
+cast_shadow = 0
+
+[node name="StonePost3" type="MeshInstance3D" parent="View/Viewport/Rig"]
+position = Vector3(-2.6, 3.97, 9.66)
+mesh = SubResource("Box2")
+material_override = SubResource("Mat20")
+cast_shadow = 0
+
+[node name="LocationPlate" type="ColorRect" parent="."]
+offset_left = 17.0
+offset_top = 272.0
+offset_right = 315.0
+offset_bottom = 340.0
+mouse_filter = 2
+color = Color(0.079, 0.115, 0.15, 0.91)
+
+[node name="Location" type="Label" parent="."]
+offset_left = 30.0
+offset_top = 288.0
+offset_right = 305.0
+offset_bottom = 313.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 17
+text = "HUANGSHAN"
+
+[node name="Detail" type="Label" parent="."]
+offset_left = 30.0
+offset_top = 312.0
+offset_right = 305.0
+offset_bottom = 333.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 11
+text = "GRANITE RIDGE / CLOUD SEA"
+
+[node name="Shade" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Skip" type="Button" parent="."]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -102.0
+offset_top = -58.0
+offset_right = -16.0
+offset_bottom = -18.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 14
+text = "Skip"

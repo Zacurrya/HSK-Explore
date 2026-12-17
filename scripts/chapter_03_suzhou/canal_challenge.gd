@@ -1,7 +1,6 @@
 extends Node2D
 ## A bend has a solid bank on one side and a navigable branch on the other.
 const ATLAS := preload("res://assets/art/props/suzhou_old_town.png")
-const BOAT := preload("res://assets/art/props/sampan.png")
 const KoiSwim := preload("res://scripts/chapter_03_suzhou/koi_swim.gd")
 const ARCH := preload("res://assets/art/props/canal_arch.png")
 const NUMBERS := ["一","两","三","四","五","六","七","八","九"]
@@ -14,16 +13,13 @@ var side := -1
 var travel := 0.0
 var subject := ""
 var fish := 0
-var oar := AudioStreamPlayer.new()
+@onready var oar := $BoatOar as AudioStreamPlayer
 
 func start(owner_chapter) -> void:
 	chapter = owner_chapter
 	game = chapter.game
 	quiz = chapter.quiz
 	data = chapter.data
-	add_child(oar)
-	oar.stream = preload("res://assets/audio/sfx/suzhou_oar.wav")
-	oar.volume_db = -8
 	_bend(0)
 
 func _bend(i: int) -> void:
@@ -90,8 +86,24 @@ func _row(next: Callable) -> void:
 	travel = 0
 	next.call()
 
+@onready var hulls := $CanalHullStage as SubViewport
+
+func _center() -> Vector2:
+	var turn := minf(1,travel*3)
+	var center := Vector2(320+side*440*travel*travel,164-72*turn) if side else Vector2(217+travel*545,161)
+	center.y += roundf(sin(clock*3)*2)
+	return center.round()
+
+func _angle() -> float:
+	return side*.19*sin(travel*PI*2)
+
+func _far() -> Vector2:
+	return Vector2(439-266*travel,97)
+
 func _process(delta: float) -> void:
 	clock += delta
+	if game:
+		hulls.track(_center(),_angle(),_far(),side==0 and subject=="船",clock)
 	queue_redraw()
 
 func _draw() -> void:
@@ -105,12 +117,11 @@ func _draw() -> void:
 	$Environment/Left.visible = side>=0
 	$Environment/Right.visible = side<=0
 	if side==0:
-		var far := Vector2(439-266*travel,97)
+		var far := _far()
 		match subject:
 			"船":
 				for i in 3:
 					draw_texture_rect_region(game.art.PEOPLE,Rect2(far+Vector2(i*28-42,-26),Vector2(24,36)),Rect2(0,i*192,128,192))
-				draw_texture_rect(BOAT,Rect2(far+Vector2(-62,2),Vector2(124,30)),false)
 			"桥":
 				draw_texture(ARCH,far-Vector2(80,45))
 			"鱼":
@@ -118,16 +129,14 @@ func _draw() -> void:
 					var at := Vector2(288+(i%5)*44,88+floori(i/5.0)*36)
 					at += Vector2(6*sin(clock+i),4*cos(clock*2+i))
 					KoiSwim.paint(self,at,clock,i,cos(clock+i)>=0.0)
-	var turn := minf(1,travel*3)
-	var center := Vector2(320+side*440*travel*travel,164-72*turn) if side else Vector2(217+travel*545,161)
-	center.y += roundf(sin(clock*3)*2)
-	var angle := side*.19*sin(travel*PI*2)
-	draw_set_transform(center.round(),angle)
+	var center := _center()
+	draw_set_transform(center,_angle())
 	var face := 1 if side<0 else 3
 	var heading := -1 if face==1 else 1
 	draw_texture_rect_region(game.art.traveller,Rect2(-15,-47,34,51),Rect2(face*64,0,64,96))
 	draw_texture_rect_region(game.art.day.TAO,Rect2(38*heading-18,-49,36,54),Rect2(face*128,0,128,192))
 	draw_texture_rect_region(game.art.PEOPLE,Rect2(-38*heading-18,-50,36,54),Rect2(face*128,384,128,192))
-	draw_texture(BOAT,Vector2(-83,-9))
+	draw_set_transform(Vector2.ZERO)
+	draw_texture(hulls.get_texture(),Vector2.ZERO)
 	draw_set_transform(center+Vector2(-46*heading,7),heading*(-.6+sin(clock*4)*.28))
 	draw_texture_rect_region(ATLAS,Rect2(-3,-16,6,57),Rect2(0,160,6,57))

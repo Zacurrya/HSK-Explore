@@ -4,6 +4,9 @@ var game
 var touch_stick: Control
 const TouchStick := preload("res://scenes/ui/touch_joystick.tscn")
 const Art := preload("res://scripts/journey/world_renderer.gd")
+const Footing := preload("res://scripts/characters/pedestrian_footing.gd")
+var corridor_detour := PackedVector2Array()
+var footing_retry := 0.0
 const MaglevPhase = preload("res://scripts/chapter_01_arrival/transit_journey.gd").MaglevPhase
 
 func _init(host) -> void:
@@ -61,7 +64,13 @@ func tick(delta: float) -> void:
 	direction += Vector2(int(Input.is_key_pressed(KEY_D))-int(Input.is_key_pressed(KEY_A)),int(Input.is_key_pressed(KEY_S))-int(Input.is_key_pressed(KEY_W)))
 	if direction != Vector2.ZERO:
 		game.art.day.walks.path.clear()
+		corridor_detour.clear()
 		game.destination = Vector2.ZERO
+	elif game.art.room=="hotel_corridor" and not corridor_detour.is_empty():
+		while not corridor_detour.is_empty() and game.art.feet.distance_to(corridor_detour[0])<4:
+			corridor_detour.remove_at(0)
+		if not corridor_detour.is_empty():
+			direction = game.art.feet.direction_to(corridor_detour[0])
 	elif not game.art.day.walks.path.is_empty():
 		game.destination = game.art.day.walks.waypoint(game.art.feet)
 		direction = game.art.feet.direction_to(game.destination) if game.destination!=Vector2.ZERO else Vector2.ZERO
@@ -87,13 +96,25 @@ func tick(delta: float) -> void:
 		speed = 260.0
 	elif game.art.room=="day_cycle":
 		speed = 230.0
+	elif game.art.room=="day_suzhou_noodle_alley" and game.art.mounted_bike>=0:
+		speed = 154.0
 	elif game.art.room=="day_bund":
 		speed = 96.0 * clampf(0.85+(game.art.feet.y-213.0)/420.0,0.85,1.5)
 	elif game.art.riding_moped:
 		speed = 210.0
 	var velocity = direction.limit_length()*speed
+	var standing := standing_footing()
+	var interior: bool = is_instance_valid(game.art.locations) and game.art.locations.authored_world_size()!=Vector2.ZERO
+	var obstacles: Array[Rect2] = []
+	if interior:
+		obstacles = game.art.locations.authored_collisions()
+	var walkable := Callable()
+	if not obstacles.is_empty():
+		walkable = _walker_can_step.bind(obstacles,3.0)
 	if game.art.room!="S02-water" or game.art.feet.x>=640:
-		game.art.traffic.advance(delta,game.art.feet)
+		game.art.traffic.advance(delta,game.art.feet,standing,walkable)
+	if game.art.room=="hotel_corridor" and game.art.hotel.guest!=null:
+		game.art.hotel.guest.advance(delta,game.art.feet,[],standing)
 	if game.art.airport() or game.art.room=="day_rail":
 		if game.art.room=="S02-water" and Rect2(704,210,1024,64).has_point(game.art.feet):
 			velocity.x += 76
@@ -190,7 +211,6 @@ func tick(delta: float) -> void:
 			motion = motion.limit_length(origin.distance_to(game.destination))
 		var proposed: Vector2 = (origin+motion).clamp(Vector2(22,game.art.locations.authored_walk_top()),size-Vector2(22,35))
 		next = origin
-		var obstacles: Array[Rect2] = game.art.locations.authored_collisions()
 		for axis in [0,1]:
 			var candidate: Vector2 = next
 			candidate[axis] = proposed[axis]
@@ -214,9 +234,23 @@ func tick(delta: float) -> void:
 		next = game.art.reader.resolve(game.art,next)
 		if next==game.art.feet and game.art.reader.state!="open":
 			game.destination = Vector2.ZERO
-	# Resolve moving pedestrian foot boxes after static world collisions.
-	if game.art.room not in ["S02-water","S03","maglev_link","maglev_platform","S09-metro"]:
-		next = game.art.traffic.resolve_people(game.art.feet,next)
+	# Feet-only contacts are shared after the scene's existing static solver.
+	# Skybridge rails and vehicle-specific constraints never move as a result.
+	var attempted: Vector2 = next
+	for passenger in game.art.traffic.people:
+		standing.append(Footing.box(passenger.feet))
+	if game.art.room=="hotel_corridor" and game.art.hotel.guest!=null:
+		standing.append(Footing.box(game.art.hotel.guest.feet))
+	var district_navigation: bool = game.art.day.walks.rooms.has(game.art.room)
+	var footing_floor := _walker_can_step.bind(obstacles,5.0) if not obstacles.is_empty() else Callable()
+	if district_navigation:
+		footing_floor = Callable(game.art.day.walks,"walkable")
+	next = Footing.slide(game.art.feet,next,standing,footing_floor)
+	footing_retry = maxf(0.0,footing_retry-delta)
+	if not game.art.day.walks.path.is_empty() and (interior or district_navigation) and next.distance_to(attempted)>.05 and footing_retry==0.0:
+		_repath_around_crowd(game.art.feet,standing)
+	if game.art.room=="hotel_corridor" and game.destination!=Vector2.ZERO and corridor_detour.is_empty() and next.distance_to(attempted)>0.05:
+		_route_corridor_around(game.art.feet,game.destination,standing)
 	game.art.feet = next
 	if game.chapter.active:
 		game.chapter.tick(delta)
@@ -256,7 +290,8 @@ func handle_input(event: InputEvent) -> void:
 	elif event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_V:
 		game._book()
 	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		var point = game.get_local_mouse_position()+Vector2(game.art.scroll(),game.art.vertical_scroll())
+		corridor_detour.clear()
+		var point: Vector2 = game.get_global_transform_with_canvas().affine_inverse()*event.position+Vector2(game.art.scroll(),game.art.vertical_scroll())
 		if game.art.room=="day_cycle":
 			game.destination = Vector2(clampf(point.x,22,game.art.limit()),game.art.feet.y)
 			return
@@ -273,11 +308,11 @@ func handle_input(event: InputEvent) -> void:
 			game.destination = game.art.day.walks.route(game.art.feet,point,game.art.day.exits)
 			return
 		if is_instance_valid(game.art.locations) and game.art.locations.authored_world_size()!=Vector2.ZERO:
-			game.destination = point.clamp(Vector2(22,213),game.art.locations.authored_world_size()-Vector2(22,35))
+			game.destination = point.clamp(Vector2(22,game.art.locations.authored_walk_top()),game.art.locations.authored_world_size()-Vector2(22,35))
 			if point.distance_to(Vector2(game.current.x,game.current.y-45))<70:
 				game.destination = Vector2(game.current.x,game.current.y)
 			if game.art.locations.uses_native_click_navigation():
-				game.art.day.walks.path = game.art.locations.authored_walk_path(game.art.feet,game.destination)
+				game.art.day.walks.path = game.art.locations.authored_walk_path(game.art.feet,game.destination,standing_footing())
 				game.destination = game.art.day.walks.waypoint(game.art.feet)
 			return
 		if game.chapter.active:
@@ -287,6 +322,9 @@ func handle_input(event: InputEvent) -> void:
 			return
 		if game.art.room=="hotel_corridor":
 			game.destination = point.clamp(Vector2(22,213),Vector2(1054,270))
+			# Tapping the housekeeper stops in talking range, not on her feet.
+			if absf(point.x-448.0)<17 and point.y<240:
+				game.destination = Vector2(448,245)
 			return
 		if game.art.room=="S09-night-street":
 			for neighbour in game.art.neighbours:
@@ -316,6 +354,77 @@ func handle_input(event: InputEvent) -> void:
 			game.destination = Vector2(game.current.x,(194 if game.in_lobby else 196) if game.current.source=="S09-hotel" else (270 if game.current.source=="S03" else 234))
 		else:
 			game.destination = point.clamp(Vector2(22,(186 if game.in_lobby else 185) if game.current.source=="S09-hotel" else 213),Vector2(game.art.limit(),313))
+
+func standing_footing() -> Array[Rect2]:
+	var art = game.art
+	var boxes: Array[Rect2] = []
+	if is_instance_valid(art.locations):
+		boxes = art.locations.standing_footing(art.feet)
+	# Several original characters are still painted by legacy scene renderers.
+	# Their hitboxes use the same authored/rendered story coordinates.
+	if art.room == "hotel_corridor":
+		boxes.append(Footing.box(Vector2(448,232)))
+	if art.room == "S09-night-street":
+		if art.night_price_guest:
+			boxes.append(Footing.box(Vector2(1036,209)))
+		for neighbour in art.neighbours:
+			if not neighbour.get("native_actor",false) and not (art.night_price_guest and neighbour.x==1036):
+				boxes.append(Footing.box(Vector2(neighbour.x,neighbour.y)))
+	elif art.airport():
+		for encounter in art.encounters:
+			if not encounter.get("native_actor",false):
+				boxes.append(Footing.box(Vector2(Art.zone(encounter.section)*640+encounter.x,encounter.y)))
+	if not art.boss.is_empty() and not art.boss.get("native_actor",false):
+		boxes.append(Footing.box(Vector2(art.boss.at[0],art.boss.at[1])))
+	if art.room=="S05":
+		for i in range(6):
+			var center := Vector2(2720+320*(i%2),105+180*int(i/2))
+			if is_instance_valid(art.locations) and art.locations.has_chunk("native_baggage_signs"):
+				center = art.locations.baggage_rect(i).get_center()+Vector2(2560,0)
+			boxes.append(Footing.box(center+Vector2(104,69)))
+			if i==2 or i==3:
+				boxes.append(Footing.box(center+Vector2(-95,68)))
+	return boxes
+
+func _walker_can_step(point: Vector2, obstacles: Array[Rect2], padding: float) -> bool:
+	for box in obstacles:
+		if box.grow(padding).has_point(point):
+			return false
+	return true
+
+func _repath_around_crowd(feet: Vector2, boxes: Array[Rect2]) -> void:
+	var host = game.art.locations
+	var nav = game.art.day.walks
+	var district: bool = nav.rooms.has(game.art.room)
+	if not district and not host.uses_native_click_navigation():
+		return
+	var goal: Vector2 = nav.path[-1]
+	var nearby: Array[Rect2] = []
+	for box in boxes:
+		if box.get_center().distance_squared_to(feet)<155.0*155.0:
+			nearby.append(box)
+	var route: PackedVector2Array = nav.route_around(feet,goal,nearby) if district else host.authored_walk_path(feet,goal,nearby)
+	if not route.is_empty() and route[-1].distance_to(goal)<12:
+		game.art.day.walks.path = route
+	footing_retry = .32
+
+func _route_corridor_around(feet: Vector2, target: Vector2, boxes: Array[Rect2]) -> void:
+	var side := signf(target.x-feet.x)
+	if side==0.0:
+		return
+	for body in boxes:
+		if Geometry2D.segment_intersects_segment(feet,target,Vector2(body.get_center().x,body.position.y),Vector2(body.get_center().x,body.end.y))==null:
+			continue
+		# The hallway's walls leave open passing room above or below the
+		# shoulders. Do not perturb keyboard or virtual joystick movement.
+		var y := body.end.y+6.0 if feet.y>=body.get_center().y else body.position.y-6.0
+		if y<215.0 or y>267.0:
+			y = body.end.y+6.0 if y<215.0 else body.position.y-6.0
+		var first := Vector2(feet.x,y)
+		var second := Vector2(body.get_center().x+side*(body.size.x*.5+9),y)
+		if y>=215.0 and y<=267.0 and Footing.allows(feet,first,boxes) and Footing.allows(first,second,boxes):
+			corridor_detour = PackedVector2Array([first,second])
+			return
 
 func _hotel_bed_collision(previous: Vector2, target: Vector2) -> Vector2:
 	var bed = Rect2(363,146,94,68).grow(5)

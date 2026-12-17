@@ -17,6 +17,8 @@
 
 [ext_resource type="PackedScene" path="res://assets/art/props/pingjiang_3d/willow.glb" id="WillowMesh"]
 
+[ext_resource type="PackedScene" path="res://assets/art/vehicles/canal/pingjiang_sampan.glb" id="Sampan"]
+
 [sub_resource type="AtlasTexture" id="Atlas1"]
 atlas = ExtResource("Stone")
 region = Rect2(0, 64, 128, 64)
@@ -4504,6 +4506,17 @@ transform = Transform3D(1.22798629, 0, 0.490473348, 0, 1.32231405, 0, -0.4904733
 
 [node name="Willow_10" parent="Environment/DistrictView/World/Willows" instance=ExtResource("WillowMesh")]
 transform = Transform3D(1.12033734, 0, -0.702394972, 0, 1.32231405, 0, 0.702394972, 0, 1.12033734, 52, 0, 68.234793)
+
+[node name="SampanFleet" type="Node3D" parent="Environment/DistrictView/World"]
+
+[node name="NorthWaterBoat" parent="Environment/DistrictView/World/SampanFleet" instance=ExtResource("Sampan")]
+position = Vector3(22, 0, 18.61458609)
+metadata/excursion_px = 76.0
+
+[node name="SouthWaterBoat" parent="Environment/DistrictView/World/SampanFleet" instance=ExtResource("Sampan")]
+position = Vector3(42, 0, 21.53012367)
+scale = Vector3(0.91, 0.91, 0.91)
+metadata/excursion_px = 74.0
 
 [node name="District" type="Node3D" parent="Environment/DistrictView/World"]
 

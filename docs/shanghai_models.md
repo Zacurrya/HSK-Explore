@@ -3,13 +3,21 @@
 These are new mesh builds, not conversions of the former sprite or tower files. The
 exterior camera and props live in the scene tree. Open each embedded SubViewport
 in the editor to edit its orthographic camera, sunlight and model transforms. The
-viewport textures use nearest sampling. Characters and all walking controls stay 2D.
+flight uses supersampled linear compositing; the walking scenes keep nearest sampling. Characters and all walking controls stay 2D.
 
 - **FlightIntro**: the twinjet uses the blue tail and gold stripe of the original
   art. Its landing gear is a separate mesh. The Touchdown marker and the second
   camera's tarmac are aligned at 640 × 360. As the aircraft flares, the airport
   rolls past between two authored transforms. The cabin handoff and Skip share
-  the previous fade. The terminal is a stylised night set, not a runway chart.
+  the previous fade. The airport includes [Terminal 2's curved roof motif](https://ap.hunterdouglas.asia/project/pudong-intl-airport-term-2),
+  a glazed two-level concourse, roof skylights, articulated jet bridges, a
+  layered low airside skyline, textured apron and inset runway lights. These
+  are stylised night-set proportions, not an airport plan or runway chart.
+  The aircraft stays 128 × 72 at scene scale, rendered at 512 × 288 with
+  anti-aliasing. On wide phones the camera extends horizontally instead of
+  stretching the aircraft. The airport viewport is inactive during cruise.
+  A soft ground shadow makes the wheel contact visible without duplicating
+  the silhouette. The city pan, landing cue, sound levels and handoff stay intact.
 - **Crossing**: Dongjin passes from the west bank towards Lujiazui. Model cues
   (the white curved foredeck, gold bands and open stern) come from the city's
   [public ferry photograph](https://english.shanghai.gov.cn/en-Transportation/20250910/65267b72530645bdacc119d56380d363.html).
@@ -26,7 +34,11 @@ Blender files **without** overwriting the game's models:
 
     blender -b --factory-startup --python tools/build_shanghai_models.py -- --blends /tmp/Shanghai
 
-Only add `--write` to intentionally replace all five GLBs from this source. Then
+To review only the two flight models without replacing the committed assets:
+
+    blender -b --factory-startup --python tools/build_shanghai_models.py -- --only river_jet pudong_runway --output /path/to/fresh-output
+
+Only add `--write` to intentionally replace the selected GLBs from this source. Then
 reimport with Godot. Verify with fresh test saves:
 
     XDG_DATA_HOME=$(mktemp -d) PUDONG_TEST=1 godot --headless --script tests/shanghai_models.gd

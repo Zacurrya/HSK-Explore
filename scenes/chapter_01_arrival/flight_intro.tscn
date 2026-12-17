@@ -24,6 +24,32 @@ viewport_path = NodePath("RunwayView")
 [sub_resource type="ShaderMaterial" id="SkyMaterial"]
 shader = ExtResource("SkyShader")
 
+[sub_resource type="Shader" id="AirfieldHaze"]
+code = "shader_type canvas_item;
+render_mode unshaded;
+void fragment() {
+	vec3 night = vec3(0.025, 0.04, 0.12);
+	vec3 airfield = vec3(0.16, 0.20, 0.34);
+	float u = (UV.y - 0.42) / 0.19;
+	float haze = exp(-u * u);
+	COLOR = vec4(mix(night, airfield, haze * 0.85), 1.0);
+}"
+
+[sub_resource type="ShaderMaterial" id="HazeMaterial"]
+shader = SubResource("AirfieldHaze")
+
+[sub_resource type="Shader" id="WheelShadow"]
+code = "shader_type canvas_item;
+render_mode unshaded;
+void fragment() {
+	vec2 delta = (UV - vec2(0.5)) * 2.0;
+	float core = 1.0 - smoothstep(0.06, 1.0, length(delta));
+	COLOR.a *= core * core;
+}"
+
+[sub_resource type="ShaderMaterial" id="ShadowMaterial"]
+shader = SubResource("WheelShadow")
+
 [sub_resource type="StyleBoxFlat" id="SkipNormal"]
 bg_color = Color(0.078431, 0.133333, 0.239216, 0.690196)
 border_width_left = 1
@@ -44,7 +70,14 @@ border_color = Color(0.839216, 0.713725, 0.470588, 1)
 texture_filter = 1
 script = ExtResource("Script")
 
+[node name="Backdrop" type="ColorRect" parent="."]
+material = SubResource("HazeMaterial")
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
 [node name="City" type="TextureRect" parent="." unique_id=1711766]
+texture_filter = 2
 offset_top = 51.0
 offset_right = 746.4001
 offset_bottom = 362.0
@@ -52,14 +85,24 @@ mouse_filter = 2
 texture = ExtResource("City")
 expand_mode = 1
 
+[node name="Sky" type="TextureRect" parent="." unique_id=1299357873]
+texture_filter = 2
+material = SubResource("SkyMaterial")
+offset_right = 640.0
+offset_bottom = 227.0
+mouse_filter = 2
+texture = ExtResource("Sky")
+expand_mode = 1
+
 [node name="Runway" type="ColorRect" parent="."]
 modulate = Color(1, 1, 1, 0)
 offset_right = 640.0
 offset_bottom = 360.0
 mouse_filter = 2
-color = Color(0.14, 0.12, 0.32, 1)
+color = Color(0, 0, 0, 0)
 
 [node name="Ground" type="TextureRect" parent="Runway"]
+texture_filter = 2
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -68,16 +111,16 @@ mouse_filter = 2
 texture = SubResource("RunwayViewImage")
 expand_mode = 1
 
-[node name="Sky" type="TextureRect" parent="." unique_id=1299357873]
-material = SubResource("SkyMaterial")
-offset_right = 640.0
-offset_bottom = 227.0
+[node name="ContactShadow" type="ColorRect" parent="."]
+visible = false
+material = SubResource("ShadowMaterial")
+offset_right = 138.0
+offset_bottom = 18.0
 mouse_filter = 2
-texture = ExtResource("Sky")
-expand_mode = 1
+color = Color(0.013, 0.021, 0.043, 0.64)
 
 [node name="Plane" type="TextureRect" parent="." unique_id=297227343]
-texture_filter = 1
+texture_filter = 2
 offset_left = 256.0
 offset_top = 102.0
 offset_right = 384.0
@@ -94,7 +137,8 @@ own_world_3d = true
 transparent_bg = true
 handle_input_locally = false
 gui_disable_input = true
-size = Vector2i(128, 72)
+size = Vector2i(512, 288)
+msaa_3d = 2
 render_target_update_mode = 2
 
 [node name="Camera" type="Camera3D" parent="FlightView"]
@@ -119,8 +163,9 @@ own_world_3d = true
 transparent_bg = true
 handle_input_locally = false
 gui_disable_input = true
-size = Vector2i(640, 360)
-render_target_update_mode = 2
+size = Vector2i(1600, 900)
+msaa_3d = 1
+render_target_update_mode = 0
 
 [node name="Camera" type="Camera3D" parent="RunwayView"]
 position = Vector3(0, 112.83240, 641.99742)

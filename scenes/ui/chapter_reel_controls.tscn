@@ -1,0 +1,90 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://assets/art/ui/menu_secondary.tres" id="Button"]
+[ext_resource type="FontFile" path="res://assets/art/ui/fonts/pixelify_sans.ttf" id="Pixel"]
+[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="Noto"]
+
+[sub_resource type="StyleBoxFlat" id="Slate"]
+bg_color = Color(0.047,0.073,0.113,0.91)
+border_width_top = 1
+border_width_left = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.53,0.47,0.36,0.9)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+shadow_color = Color(0.02,0.036,0.065,0.58)
+shadow_size = 6
+
+[node name="ChapterReel" type="Control"]
+offset_left = 342.0
+offset_top = 276.0
+offset_right = 622.0
+offset_bottom = 349.0
+mouse_filter = 2
+
+[node name="Backdrop" type="Panel" parent="."]
+layout_mode = 1
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Slate")
+
+[node name="Progress" type="Label" parent="."]
+offset_left = 13.0
+offset_top = 6.0
+offset_right = 170.0
+offset_bottom = 23.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Pixel")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1,0.81,0.55,1)
+text = "CHAPTER REEL  01 / 07"
+
+[node name="Place" type="Label" parent="."]
+offset_left = 13.0
+offset_top = 24.0
+offset_right = 179.0
+offset_bottom = 46.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Noto")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.99,0.956,0.864,1)
+text = "Pudong"
+
+[node name="Shot" type="Label" parent="."]
+offset_left = 13.0
+offset_top = 49.0
+offset_right = 176.0
+offset_bottom = 67.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Noto")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.79,0.82,0.87,1)
+text = "Window on arrival"
+
+[node name="Previous" type="Button" parent="."]
+offset_left = 174.0
+offset_top = 20.0
+offset_right = 218.0
+offset_bottom = 64.0
+theme = ExtResource("Button")
+theme_override_fonts/font = ExtResource("Pixel")
+theme_override_font_sizes/font_size = 22
+focus_neighbor_right = NodePath("../Next")
+tooltip_text = "Previous chapter shot"
+text = "<"
+
+[node name="Next" type="Button" parent="."]
+offset_left = 225.0
+offset_top = 20.0
+offset_right = 269.0
+offset_bottom = 64.0
+theme = ExtResource("Button")
+theme_override_fonts/font = ExtResource("Pixel")
+theme_override_font_sizes/font_size = 22
+focus_neighbor_left = NodePath("../Previous")
+tooltip_text = "Next chapter shot"
+text = ">"

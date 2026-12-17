@@ -1,0 +1,143 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/cinematics/suzhou/noodle_feast_atlas.png" id="Art"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/story/lin_tao.png" id="LinTao"]
+[ext_resource type="Script" path="res://scripts/chapter_03_suzhou/noodle_feast.gd" id="Move"]
+
+[sub_resource type="AtlasTexture" id="Room"]
+atlas = ExtResource("Art")
+region = Rect2(0, 0, 320, 180)
+
+[sub_resource type="AtlasTexture" id="Tao"]
+atlas = ExtResource("LinTao")
+region = Rect2(128, 768, 128, 154)
+
+[sub_resource type="AtlasTexture" id="Table"]
+atlas = ExtResource("Art")
+region = Rect2(320, 20, 320, 72)
+
+[sub_resource type="AtlasTexture" id="PlayerBowl"]
+atlas = ExtResource("Art")
+region = Rect2(320, 103, 53, 21)
+
+[sub_resource type="AtlasTexture" id="EmptyOne"]
+atlas = ExtResource("Art")
+region = Rect2(380, 103, 51, 21)
+
+[sub_resource type="AtlasTexture" id="EmptyTwo"]
+atlas = ExtResource("Art")
+region = Rect2(440, 103, 51, 21)
+
+[sub_resource type="AtlasTexture" id="Steam"]
+atlas = ExtResource("Art")
+region = Rect2(563, 137, 65, 22)
+
+[sub_resource type="AtlasTexture" id="TaoBowl"]
+atlas = ExtResource("Art")
+region = Rect2(320, 103, 53, 21)
+
+[sub_resource type="AtlasTexture" id="Chopsticks"]
+atlas = ExtResource("Art")
+region = Rect2(501, 103, 57, 22)
+
+[sub_resource type="AtlasTexture" id="Noodles"]
+atlas = ExtResource("Art")
+region = Rect2(570, 102, 21, 22)
+
+[node name="NoodleFeast" type="Control"]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+texture_filter = 1
+script = ExtResource("Move")
+
+[node name="Room" type="TextureRect" parent="."]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+texture = SubResource("Room")
+expand_mode = 1
+
+[node name="Tao" type="TextureRect" parent="."]
+offset_left = 220.0
+offset_top = 34.0
+offset_right = 388.0
+offset_bottom = 236.0
+mouse_filter = 2
+texture = SubResource("Tao")
+expand_mode = 1
+
+[node name="Table" type="TextureRect" parent="."]
+offset_left = 0.0
+offset_top = 208.0
+offset_right = 640.0
+offset_bottom = 352.0
+mouse_filter = 2
+texture = SubResource("Table")
+expand_mode = 1
+
+[node name="PlayerBowl" type="TextureRect" parent="."]
+offset_left = 457.0
+offset_top = 250.0
+offset_right = 563.0
+offset_bottom = 292.0
+mouse_filter = 2
+texture = SubResource("PlayerBowl")
+expand_mode = 1
+
+[node name="EmptyOne" type="TextureRect" parent="."]
+offset_left = 116.0
+offset_top = 227.0
+offset_right = 218.0
+offset_bottom = 269.0
+mouse_filter = 2
+texture = SubResource("EmptyOne")
+expand_mode = 1
+
+[node name="EmptyTwo" type="TextureRect" parent="."]
+offset_left = 116.0
+offset_top = 209.0
+offset_right = 218.0
+offset_bottom = 251.0
+mouse_filter = 2
+texture = SubResource("EmptyTwo")
+expand_mode = 1
+
+[node name="Steam" type="TextureRect" parent="."]
+offset_left = 242.0
+offset_top = 184.0
+offset_right = 372.0
+offset_bottom = 228.0
+mouse_filter = 2
+texture = SubResource("Steam")
+expand_mode = 1
+
+[node name="TaoBowl" type="TextureRect" parent="."]
+offset_left = 256.0
+offset_top = 220.0
+offset_right = 362.0
+offset_bottom = 262.0
+mouse_filter = 2
+texture = SubResource("TaoBowl")
+expand_mode = 1
+
+[node name="Chopsticks" type="TextureRect" parent="."]
+offset_left = 294.0
+offset_top = 168.0
+offset_right = 408.0
+offset_bottom = 212.0
+mouse_filter = 2
+texture = SubResource("Chopsticks")
+expand_mode = 1
+
+[node name="Noodles" type="TextureRect" parent="."]
+offset_left = 296.0
+offset_top = 172.0
+offset_right = 338.0
+offset_bottom = 216.0
+mouse_filter = 2
+texture = SubResource("Noodles")
+expand_mode = 1

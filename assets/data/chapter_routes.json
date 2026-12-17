@@ -1880,9 +1880,31 @@
       212
     ]
   },
+  "suzhou_noodle_alley": {
+    "area": "day_suzhou_noodle_alley",
+    "room": "SUZHOU  •  OLD TOWN ALLEY",
+    "objective": "Follow Tao through the lanes",
+    "spawn": [
+      114,
+      518
+    ],
+    "target": [
+      887,
+      428
+    ],
+    "exits": [
+      {
+        "x": 67,
+        "y": 518,
+        "to": "together"
+      }
+    ],
+    "beats": [],
+    "next": "suzhou_market"
+  },
   "suzhou_market": {
     "area": "day_suzhou_market",
-    "room": "SHUANGTA MARKET  •  NOODLE SHOP",
+    "room": "SUZHOU  •  FAMILY NOODLE SHOP",
     "objective": "Listen to customers and order Suzhou noodles",
     "spawn": [
       320,
@@ -1898,7 +1920,7 @@
       320,
       192
     ],
-    "host": "NOODLE SELLER",
+    "host": "AUNTIE · COOK",
     "repeat": "Enjoy the noodles! The lane on the right leads toward the garden.",
     "exits": [
       {
@@ -2036,7 +2058,7 @@
     "tea": [
       [
         "say",
-        "NOODLE SELLER",
+        "AUNTIE · COOK",
         "Thirsty? There’s a pot on the counter."
       ],
       [
@@ -2097,7 +2119,7 @@
       ],
       [
         "say",
-        "NOODLE SELLER",
+        "AUNTIE · COOK",
         "Try our Suzhou-style noodles. Here’s the menu name."
       ],
       [
@@ -2132,7 +2154,7 @@
       ],
       [
         "line",
-        "NOODLE SELLER",
+        "AUNTIE · COOK",
         [
           "三",
           "碗",
@@ -2149,6 +2171,9 @@
         "say",
         "LIN TAO",
         "One bowl for you, two for me. What? I skipped lunch!"
+      ],
+      [
+        "noodle_feast"
       ],
       [
         "compose",
@@ -2174,8 +2199,16 @@
       ],
       [
         "say",
-        "NOODLE SELLER",
+        "AUNTIE · COOK",
         "Coming right up. The lane on the right leads toward the garden."
+      ],
+      [
+        "noodle_cook",
+        "AUNTIE · COOK",
+        "The broth’s just off the stove. Watch your first sip.",
+        "热",
+        "From the steaming bowl, how do you say ‘hot’ in Mandarin?",
+        "Practise with Auntie"
       ]
     ],
     "followup_objective": "Return to the noodle counter when ready to order"

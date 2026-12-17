@@ -5,12 +5,14 @@ const Sequence := preload("res://scripts/journey/lesson_sequence.gd")
 var terminal_transfer := preload("res://scripts/chapter_01_arrival/terminal_transfer.gd").new()
 var arrival := preload("res://scripts/chapter_03_suzhou/station_arrival.gd").new()
 var suzhou := preload("res://scripts/chapter_03_suzhou/suzhou_controller.gd").new()
+var noodle_alley := preload("res://scripts/chapter_03_suzhou/noodle_alley.gd").new()
 var stops: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/chapter_routes.json"))
 const MOPED_STOPS := "res://assets/data/moped_journey.json"
 const HSR_ARRIVALS := {
 	"gate_pair": preload("res://scenes/chapter_02_shanghai/cinematics/hongqiao_arrival.tscn"),
 	"suzhou_station": preload("res://scenes/chapter_03_suzhou/cinematics/suzhou_station_arrival.tscn"),
 }
+const LANDMARK_ARRIVALS := preload("res://scripts/journey/landmark_arrivals.gd")
 const HSR_ARRIVAL_ORIGIN := {"gate_pair":"rail", "suzhou_station":"express"}
 var station_arrival_view
 const LEGACY_WUHAN := {
@@ -143,13 +145,19 @@ func enter(id: String, restoring := false) -> void:
 	if game.stop==game.book.route.stops.size() and id!="bed":
 		if is_instance_valid(game.rain_audio):
 			game.rain_audio.stop()
-		var music := "maglev" if a.room=="day_train" else "arrival"
-		if a.room=="day_cycle":
-			music = "riverside"
-		elif a.room.begins_with("day_suzhou") or a.room in ["day_express","day_station_rank","day_canal","day_pingjiang"]:
-			music = "canal"
-		if not game.music.playing or not game.music.stream.resource_path.ends_with("canal_letters.ogg" if music=="canal" else music+"_loop.wav"):
-			game._music(music)
+		if not game.regional_audio.enter(game,a.room,int(data.get("chapter",0))):
+			var music := "maglev" if a.room=="day_train" else "arrival"
+			if a.room=="day_express":
+				music = "canal"
+			if not game.music.playing or not game.music.stream.resource_path.ends_with("canal_letters.ogg" if music=="canal" else music+"_loop.wav"):
+				game._music(music)
+		if not restoring and previous_stop!=id:
+			if id=="ferry_cabin" and previous_stop=="ferry_board":
+				Sound.play("ferry_board")
+			elif id=="huangshan_summit":
+				Sound.play("viewpoint")
+			elif id=="porcelain_workshop":
+				Sound.play("porcelain")
 	if id in ["wake","lift"]:
 		a.hotel.guest = null
 	if id=="wake":
@@ -159,6 +167,8 @@ func enter(id: String, restoring := false) -> void:
 		if suzhou.visited("stored"):
 			a.picked = false
 		game.book.file.set_value("book","jiangnan",stage)
+	if id==noodle_alley.STAGE:
+		noodle_alley.enter(game)
 	game.book.save()
 	if id=="suzhou_station" and previous_stop in ["station_rank","suzhou_waiting_room","suzhou_information"]:
 		hud()
@@ -201,6 +211,8 @@ func hud() -> void:
 		a.marker = 0
 	if stage=="passage":
 		terminal_transfer.follow(game)
+	if stage==noodle_alley.STAGE:
+		noodle_alley.hud(game)
 	game._update_interaction()
 
 func _track_tao() -> void:
@@ -212,6 +224,9 @@ func _track_tao() -> void:
 
 func tick(delta: float) -> void:
 	var a = game.art
+	if stage==noodle_alley.STAGE:
+		noodle_alley.tick(game,delta)
+		return
 	if stage=="passage":
 		terminal_transfer.follow(game)
 	if data.has("stopper") and a.feet.x>=data.stopper:
@@ -245,6 +260,15 @@ func near_exit() -> String:
 
 func interact() -> void:
 	var exit := near_exit()
+	if stage=="together" and exit=="suzhou_market":
+		game._before_exit(noodle_alley.choose.bind(self))
+		return
+	if stage==noodle_alley.STAGE:
+		if exit=="together":
+			_transition("together")
+		elif noodle_alley.ready(game):
+			noodle_alley.finish(self)
+		return
 	if exit=="locker":
 		arrival.locker(game)
 		return
@@ -311,6 +335,8 @@ func interact() -> void:
 	run(data.get("beats",[]),0,advance)
 
 func _accept_moped() -> void:
+	if not game.book.file.get_value("book","electric_moped",false):
+		Sound.play("moped_ready")
 	game.book.file.set_value("book","electric_moped",true)
 	game.book.save()
 	advance()
@@ -352,8 +378,11 @@ func _transition(id: String) -> void:
 		game.stop += 1
 		game.fade.cross(game._enter)
 		return
-	if HSR_ARRIVAL_ORIGIN.has(id) and HSR_ARRIVAL_ORIGIN[id] == stage and not game.book.file.get_value("cinematics_seen",id,false):
-		station_arrival_view = HSR_ARRIVALS[id].instantiate()
+	var film := LANDMARK_ARRIVALS.film_for(stage,id)
+	if HSR_ARRIVAL_ORIGIN.has(id) and HSR_ARRIVAL_ORIGIN[id] == stage:
+		film = HSR_ARRIVALS[id]
+	if film != null and not game.book.file.get_value("cinematics_seen",id,false):
+		station_arrival_view = film.instantiate()
 		game.add_child(station_arrival_view)
 		await station_arrival_view.finished
 		# Keep the film’s opaque end frame through the existing transition fade.
@@ -403,6 +432,7 @@ func run(beats: Array, index: int, done: Callable) -> void:
 				a.day.started = a.elapsed
 				if is_instance_valid(game.rain_audio):
 					game.rain_audio.stop()
+				game.regional_audio.leave(game)
 				game.music.stream = preload("res://assets/audio/music/canal_letters.ogg")
 				game.music.volume_db = -10
 				game.music.play()
@@ -432,6 +462,29 @@ func run(beats: Array, index: int, done: Callable) -> void:
 		"serve":
 			a.day.suzhou.served = true
 			next.call()
+		"noodle_feast":
+			game._clear()
+			var meal := preload("res://scenes/chapter_03_suzhou/noodle_feast.tscn").instantiate()
+			game.ui.add_child(meal)
+			game._button("Continue",Rect2(468,300,112,32),next,true)
+			_noodle_overlay_front()
+		"noodle_cook":
+			game._clear()
+			game._frame(beat[1],beat[2])
+			game._button(beat[5],Rect2(128,296,164,32),func():
+				if game.book.records.has(beat[3]):
+					game._recall(beat[3],beat[4],next)
+				else:
+					game._queue_vocab([beat[3]],0,next)
+				_noodle_overlay_front())
+			game._button("Continue",Rect2(382,296,132,32),next,true)
+			_noodle_overlay_front()
+
+func _noodle_overlay_front() -> void:
+	# The dining-room tables have their own foreground layer above the feet.
+	for child in game.ui.get_children():
+		if child is CanvasItem:
+			child.z_index = maxi(child.z_index,24)
 
 # The three short sets explicitly revisit earlier numbers, even on existing saves.
 func digits(beat: Array, i: int, next: Callable) -> void:

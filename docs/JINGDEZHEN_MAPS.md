@@ -7,3 +7,13 @@ The ceramics district is a fictionalized interpretation of Taoxichuan, not a sur
 - Both original scenes use native TileMapLayers for the floors, edge details and factory walls, and separate editable props for the pottery stall, packing, wheel, racks and tools. Existing walkable regions, collisions, speakers, language objectives and exits remain authoritative.
 - Regenerate only the reusable art with `python3 tools/author_jingdezhen_market.py` (Pillow). The optional `--apply-layout` is a one-time migration for original greyboxes: it refuses to replace scenes with the new native layout. Edit those scenes directly in Godot.
 - Run `godot --headless --script tests/jingdezhen_market_layout.gd` to validate the actual atlas and the connected original walking network.
+
+## Kiln courtyard
+
+The final Jingdezhen courtyard is an invented, compressed heritage exhibit. Its larger front chamber, pinched waist, lower rear chamber, wedge-brick firemouth and dark recess are informed by [UNESCO's photograph of the Imperial Kiln Factory gourd-shaped kiln remains](https://whc.unesco.org/en/documents/225876), [the Palace Museum excavation summary](https://www.dpm.org.cn/journal/247142.html) and [the culture ministry's description of Ming kiln chambers and wedge-shaped bricks](https://en.chinaculture.org/library/2008-01/15/content_46844.htm). It's not an operating kiln or a surveyed reconstruction. A sheltered timber work area, refractory saggar stacks, a sorting bench, cobalt-banded porcelain, and split wood give the existing lesson stops distinct contexts. The blue-and-white display is original artwork, not a copied historic vessel.
+
+The existing 32 px Jingdezhen kit carries the courtyard brick, reclaimed stone paths, drainage and display kerbs. The kiln, kiln-house and other props share one transparent orthographic live 3D view. The view is rendered once per room load for stable scrolling. All model roots match the existing named collision footprint anchors; the original switchbacks, NPCs, speaker IDs, entry, exit and checkpoint remain authoritative.
+
+- Art sources: `tools/draw_jingdezhen_kiln_materials.py` (original brick texture and distant ridge), `tools/build_jingdezhen_kiln.gd` and `tools/recipes/jingdezhen_kiln_courtyard.json` (editable model meshes and positions). Use `-- --replace` with the builder only when intentionally replacing authored resources.
+- `tools/refine_jingdezhen_kiln_courtyard.py` is a one-time migration for the original ColorRect draft. Open the saved location and its NativeKilnExhibits part directly in the editor for ordinary edits.
+- `godot --headless --script tests/jingdezhen_kiln.gd` verifies the live courtyard and all eight unchanged NPC, goal and exit access points.
