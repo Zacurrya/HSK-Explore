@@ -1,16 +1,13 @@
 @tool
 extends Node2D
-## The same live orthographic block frames the taxi arrival and walk to 7-Eleven.
-## Actor motion, bicycles, interaction and wet-weather effects stay in 2D.
-const PX := 32.0
-const GROUND_Y := 190.0
-const CAMERA_DISTANCE := 28.0
+## Painted Huangpu street shared by the taxi drop-off and first-night walk.
 const VIEW_WIDTH := 640.0
+const TRAFFIC_BOUNDS := 1920.0 + 2.0 * 128.0
 
-@onready var frame: SubViewportContainer = $Frame
 @onready var front: SubViewport = $Front
-@onready var camera: Camera3D = $Frame/Back/Camera
-@onready var buildings: Node3D = $Frame/Back/World/Architecture
+@onready var road: Node2D = $Road
+var vehicle_x: Array[float] = []
+var vehicle_speed: Array[float] = []
 @onready var behind_actor: Node2D = $PaintedTrees
 @onready var ahead_of_actor: Node2D = $Front/PaintedTrees
 @onready var footprints: Node2D = $Footprints
@@ -19,6 +16,10 @@ var foreground_visible := false
 var painted_trees: Array[Sprite2D] = []
 
 func _ready() -> void:
+	for vehicle in road.get_children():
+		vehicle_x.append(vehicle.position.x)
+		vehicle_speed.append(float(vehicle.get_meta("speed")))
+	set_process(not Engine.is_editor_hint())
 	for tree in behind_actor.get_children():
 		painted_trees.append(tree as Sprite2D)
 	# Construct the collision view from saved shapes once, not from a second tree list.
@@ -28,16 +29,17 @@ func _ready() -> void:
 		footprint_rects.append(Rect2(body.position+shape.position-extent/2,extent))
 	track(Vector2.ZERO, Vector2(320,300))
 
+func _process(delta: float) -> void:
+	# Keep authored positions fractional internally; snap sprites to the shared
+	# pixel grid. Cars wrap only after their entire headlight beam has cleared.
+	for i in vehicle_x.size():
+		vehicle_x[i] = fposmod(vehicle_x[i]+vehicle_speed[i]*delta+128.0,TRAFFIC_BOUNDS)-128.0
+		road.get_child(i).position.x = roundf(vehicle_x[i])
+
 func track(origin: Vector2, feet: Vector2) -> void:
-	frame.position = origin
-	var ground := Vector3((origin.x+VIEW_WIDTH/2)/PX, 0,
-		(origin.y+180.0-GROUND_Y)/(camera.basis.z.y*PX))
-	camera.position = ground + camera.basis.z * CAMERA_DISTANCE
 	ahead_of_actor.position = -origin
-	var min_x := origin.x - 238.0
-	var max_x := origin.x + VIEW_WIDTH + 238.0
-	for building in buildings.get_children():
-		building.visible = building.position.x*PX > min_x and building.position.x*PX < max_x
+	var min_x := origin.x - 64.0
+	var max_x := origin.x + VIEW_WIDTH + 64.0
 	foreground_visible = false
 	for tree in painted_trees:
 		var foot := tree.position

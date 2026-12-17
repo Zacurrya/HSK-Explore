@@ -1,459 +1,679 @@
 #!/usr/bin/env python3
-"""Explicit editor-time authoring for the hotel's Huangpu block, not game code.
+"""Offline pixel-art recipe for the Huangpu night walk. No runtime drawing.
 
-Construct editable 3D scenes and a zero-gutter 32px paving atlas. A repeated
-profile is a reusable architectural assembly, not a separate viewport. The
-native two-dimensional street keeps all original interaction coordinates.
+Usage: python3 tools/build_hotel_street.py [--write-scene]
+The normal pass refreshes only raster assets, preserving all scene edits.
 """
+from argparse import ArgumentParser
+from base64 import b64encode
+from math import cos, pi, sin
 from pathlib import Path
 from random import Random
-from math import cos, radians, sin, sqrt
-from itertools import count
-from base64 import b64encode
 from struct import pack
+
 from PIL import Image, ImageDraw
 
+
 ROOT = Path(__file__).resolve().parents[1]
-CHAPTER = ROOT / "scenes/chapter_02_shanghai"
-PARTS = CHAPTER / "parts"
-MODELS = ROOT / "assets/art/models/shanghai/hotel_street"
-MODELS.mkdir(parents=True, exist_ok=True)
-rng = Random(711)
-SIN, COS = sin(radians(18)), cos(radians(18))
+ART = ROOT / "assets/art"
+PARTS = ROOT / "scenes/chapter_02_shanghai/parts"
+DARK, INK, SLATE, RAIN = "10182c", "171d35", "33405c", "7f98ab"
+BRASS, GOLD, LEMON = "936043", "f4af59", "fff4ac"
+SEA, ICE = "258486", "a8efdc"
+TREES = [(80,264),(208,232),(432,232),(560,264),
+         (800,235),(960,235),(1120,235),(1440,235),(1600,235),(1760,235)]
+# sprite name, left edge, actual native size, signage, colour of reflected light.
+STREET = [
+    ("CourtyardGate", 0, 128, "", "ea8272"),
+    ("RiverHotel", 128, 384, "RIVER HOTEL", "ffc47d"),
+    ("SideStreet", 512, 128, "", "77b8f5"),
+    ("NoodleShop", 640, 160, "面馆", "fd8656"),
+    ("FlowerShop", 800, 160, "花店", "f4c5a6"),
+    ("LaneGate", 960, 160, "咖啡", "ffd295"),
+    ("BookShop", 1120, 160, "书店", "db9777"),
+    ("TeaShop", 1280, 160, "茶馆", "5fe4bc"),
+    ("Bakery", 1440, 160, "面包", "ff9d54"),
+    ("SevenEleven", 1600, 160, "7-ELEVEN", "86fff1"),
+    ("Pharmacy", 1760, 160, "药店", "91c9ff"),
+]
 
 
-def v3(*xyz):
-    return "Vector3(" + ", ".join(f"{x:.5f}" for x in xyz) + ")"
+def rgba(code, a=255):
+    return (*bytes.fromhex(code), a)
 
 
-def color(hexcode):
-    return "Color(" + ", ".join(f"{int(hexcode[i:i+2],16)/255:.5f}" for i in (0,2,4)) + ", 1)"
+class Canvas:
+    """Integer-only painter: extents include both ends of the line."""
+    def __init__(self, w, h, seed=0):
+        self.image = Image.new("RGBA", (w, h))
+        self.d = ImageDraw.Draw(self.image)
+        self.random = Random(seed)
+
+    def box(self, x, y, x1, y1, color, border=None):
+        self.d.rectangle((x,y,x1,y1), rgba(color) if isinstance(color,str) else color,
+                         rgba(border) if border else None)
+
+    def rule(self, x, y, x1, y1, c):
+        self.d.line((x,y,x1,y1), rgba(c) if isinstance(c,str) else c)
+
+    def oval(self, x, y, rx, ry, c, edge=None):
+        self.d.ellipse((x-rx,y-ry,x+rx,y+ry), rgba(c) if isinstance(c,str) else c,
+                       rgba(edge) if edge else None)
+
+    def poly(self, xy, c, edge=None):
+        self.d.polygon(xy, rgba(c), rgba(edge) if edge else None)
+
+    def bands(self, x, y, right, colors):
+        for i, c in enumerate(colors):
+            self.rule(x,y+i,right,y+i,c)
+
+    def glow(self, x, y, rx, ry, color, power):
+        """Small stepped pools of light; never soften an edge by resampling."""
+        cast = Canvas(2*rx+1,2*ry+1)
+        for band in range(7,0,-1):
+            cast.oval(rx,ry,rx*band//7,ry*band//7,rgba(color,power*(8-band)**2//49))
+        self.image.alpha_composite(cast.image,(x-rx,y-ry))
+
+    def save(self, path):
+        self.image.save(ART / path, optimize=True)
 
 
-class Model:
-    def __init__(self, name):
-        self.name = name
-        self.resources = {}
-        self.nodes = []
-        self.ids = count()
-        self.parent = "."
-        self.layer = 1
-
-    def material(self, tint, glowing=False):
-        key = f"M_{tint}_{int(glowing)}"
-        # A directional key shades the masses by angle; amber glass remains legible at night.
-        if key not in self.resources:
-            self.resources[key] = ([f'[sub_resource type="StandardMaterial3D" id="{key}"]',
-                                    "roughness = 0.89", f"albedo_color = {color(tint)}"] +
-                                   (["shading_mode = 0"] if glowing else []) + [""])
-        return key
-
-    def shape(self, tag, kind, props, x,y,z, w,h,d, tint, roll=0, yaw=0, glowing=False):
-        name = str(tag) + str(next(self.ids))
-        key = kind + str(abs(hash(props)))
-        self.resources[key] = [f'[sub_resource type="{kind}" id="{key}"]', *props, ""]
-        m = self.material(tint,glowing)
-        self.nodes += [f'[node name="{name}" type="MeshInstance3D" parent="{self.parent}"]',
-                       f"position = {v3(x/32,y/32/COS,z/32)}",
-                       f'rotation_degrees = {v3(0,yaw,roll)}',
-                       f'layers = {self.layer}', 'cast_shadow = 0', f'mesh = SubResource("{key}")',
-                       f'material_override = SubResource("{m}")', ""]
-
-    def box(self, tag, x,y,z, w,h,d, col, roll=0, yaw=0, glowing=False):
-        self.shape(tag, "BoxMesh", ("size = "+v3(w/32,h/32/COS,d/32),),x,y,z,w,h,d,col,roll,yaw,glowing)
-
-    def taper(self, tag, x,y,z, low, high, h, col, roll=0, sides=8,yaw=0):
-        self.shape(tag, "CylinderMesh", (f"top_radius = {high/32:.5f}", f"bottom_radius = {low/32:.5f}",
-                   f"height = {h/32/COS:.5f}", f"radial_segments = {sides}", "rings = 0"),x,y,z,0,h,0,col,roll,yaw)
-
-    def orb(self, tag, x,y,z, w,h,d, col, yaw):
-        # The icosphere silhouette reads as leaf clusters, not a single triangular crown.
-        name = str(tag) + str(next(self.ids))
-        key = "LeafCluster"
-        self.resources[key] = [f'[sub_resource type="SphereMesh" id="{key}"]',
-                               "radius = 0.5", "height = 1.0", "radial_segments = 7","rings = 3",""]
-        mat = self.material(col)
-        self.nodes += [f'[node name="{name}" type="MeshInstance3D" parent="{self.parent}"]',
-                       f"position = {v3(x/32,y/32/COS,z/32)}", f"scale = {v3(w/32,h/32/COS,d/32)}",
-                       f"rotation_degrees = {v3(12,yaw,7)}", f"layers = {self.layer}",'cast_shadow = 0',
-                       f'mesh = SubResource("{key}")', f'material_override = SubResource("{mat}")', ""]
-
-    def save(self):
-        # IDs are normalized to insertion order, independent of Python's hash seed.
-        nodes = "\n".join(self.nodes)
-        names = {k:f"Mesh_{i}" for i,k in enumerate(self.resources)
-                 if k.startswith(("BoxMesh","CylinderMesh"))}
-        out = ['[gd_scene format=3]',""]
-        for key,resource in self.resources.items():
-            out += [line.replace(f'"{key}"',f'"{names.get(key,key)}"') for line in resource]
-        for key,name in names.items():
-            nodes = nodes.replace(f'"{key}"',f'"{name}"')
-        out += [f'[node name="{self.name}" type="Node3D"]',"",nodes]
-        (MODELS/(self.name+".tscn")).write_text("\n".join(out))
+def brickwork(s, x, y, r, b, shades):
+    s.box(x,y,r,b,shades[0])
+    for row, j in enumerate(range(y,b,5)):
+        for i in range(x-(row%2)*6,r,12):
+            s.box(max(x,i),j,min(i+10,r),min(j+3,b),s.random.choice(shades[1:]))
+            if s.random.random()<.18:
+                s.rule(max(x,i),j,min(r,i+5),j,s.random.choice([shades[-1], shades[0]]))
 
 
-def pane(m, x,y,z, w,h, frame, warm, pair=False):
-    m.box("Lintel",x,y+h/2+2,z+3,w+10,4,8,frame)
-    m.box("Inset",x,y,z,w+2,h+2,6,"252b37")
-    m.box("Glass",x,y,z+4,w-4,h-4,2,warm,glowing=True)
-    # Keep reflections inside the opening. At game scale the old raised,
-    # rotated slabs read as floating polygons that crossed the jambs.
-    cool = warm in ("344960","5f6770","455d76","5e6f74","64828c")
-    glint = "7890a0" if cool else "caa67c"
-    m.box("UpperGlassReflection",x-w*.24,y+h*.16,z+5.25,max(1.5,w*.15),1.4,.5,glint,glowing=True)
-    m.box("RainGlint",x-w*.31,y-h*.05,z+5.25,1.2,max(2.0,h*.27),.5,glint,glowing=True)
-    m.box("Sill",x,y-h/2-2,z+5,w+8,4,12,frame)
-    m.box("Mullion",x,y,z+8,2,h,2,frame)
-    if pair:
-        m.box("Transom",x,y+h*.23,z+8,w,2,2,frame)
-        m.box("WindowShade",x,y+h*.34,z+7,w,5,1,"56606c")
+def foliage(s, x, y, w, h, bloom=False):
+    s.oval(x,y,w,h,"152737",INK)
+    for i in range(w*3):
+        u,v=s.random.randint(-w,w),s.random.randint(-h,1)
+        s.oval(x+u,y+v,2,2,s.random.choice(["214042","346054","28605d","193346"]))
+        s.rule(x+u,y+v-2,x+u+1,y+v-2,s.random.choice(["608766","4c7771","4d9571"]))
+        if bloom and i%6==0:
+            s.oval(x+u,y+v,1,1,s.random.choice(["e79575","c75a6c","fcc96d"]))
 
 
-def pilaster(m,x,y,z,h,body,cap):
-    m.box("Pier",x,y,z,13,h,20,body)
-    for dy in [-(h/2-5),h/2-4]:
-        m.box("Cap",x,y+dy,z+3,18,7,24,cap)
-    m.box("Rebate",x-4,y,z+11,3,h-13,2,cap)
+def pane(s, x, y, w, h, lit=True, round_top=False):
+    amber = ("81403b","ba6145","e58547","f1ad56","f7c774","ffd996")
+    blue = ("203149","20364e","2c4361","35516b","395e74","446d84")
+    colors = amber if lit else blue
+    s.box(x-2,y,x+w+1,y+h,INK)
+    if round_top:
+        s.oval(x+w//2,y,w//2+3,13,"9a8375",DARK)
+        s.oval(x+w//2,y,w//2,10,colors[4],DARK)
+        s.box(x-2,y,x+w+1,y+2,DARK)
+        for side in [-1,0,1]:
+            s.rule(x+w//2,y,x+w//2+side*(w//2-2),y-9+abs(side)*3,INK)
+    for j in range(h):
+        s.rule(x,y+j,x+w-1,y+j,colors[min(j*6//h,5)])
+    s.poly([(x,y),(x+w//4,y),(x+2,y+h//2),(x+5,y+h-1),(x,y+h-1)],colors[0])
+    s.poly([(x+w-1,y),(x+w*3//4,y),(x+w-3,y+h//2),(x+w-6,y+h-1),(x+w-1,y+h-1)],colors[0])
+    for u in (x+1,x+w//2-1,x+w-3):
+        s.box(u,y,u+1,y+h-1,DARK)
+    s.rule(x,y+8,x+w-1,y+8,DARK)
+    s.bands(x-4,y+h,x+w+3,["a79d90","695f65","332c44",INK])
 
 
-def arch(m,x,y,z,rad,ring,col):
-    # Nearly touching short voussoirs preserve a rounded stone lintel
-    # rather than leaving silhouetted gaps between faceted loose blocks.
-    for i in range(19):
-        angle = i*10
-        theta=radians(angle)
-        width=max(ring,2*rad*sin(radians(5))+.4)
-        m.box("Voussoir",x+rad*cos(theta),y+rad*sin(theta),z,width,7,12,col,
-              roll=angle-90)
+def fan(s, x, y, radius):
+    for i in range(9):
+        angle=pi*i/8
+        u,v=x+round(cos(angle)*radius),y-round(sin(angle)*radius)
+        s.rule(x,y,u,v,GOLD)
+        s.rule(x+1,y,u+1,v,BRASS)
+        s.box(u-1,v-1,u+1,v+1,GOLD)
+    s.oval(x,y,radius//3,radius//3,"fac361","b77247")
+    s.oval(x,y,radius//4,radius//4,LEMON)
 
 
-def canopy(m,x,y,w,z,body,lit):
-    m.box("Canopy",x,y,z,w,8,54,body)
-    m.box("DripRail",x,y+2,z+27,w+3,4,3,"ae9e87")
-    m.box("LightSlot",x,y-4,z+12,w-14,2,16,lit,glowing=True)
-    for xx in [-w/2+10,w/2-10]:
-        m.box("Stay",x+xx,y+11,z-2,3,25,6,"655951",roll=-16)
+def steps(s, x, y, width):
+    for n in range(3):
+        s.bands(x-n*3,y+3*n,x+width+n*3,["a29b8d","595868","282b41"])
+
+
+def beam(s, left, top, right, height, pal):
+    for u in range(left,right+1):
+        idx = min(len(pal)-1,(u-left)*len(pal)//(right+1-left))
+        s.rule(u,top,u,top+height-1,pal[idx])
+
+
+def lantern(s, x, y, red=False):
+    s.rule(x,y-16,x,y+11,DARK)
+    s.oval(x,y,7,10,"9a3441" if red else "ce7433",DARK)
+    s.oval(x,y,5,9,"f4553a" if red else GOLD)
+    s.oval(x,y,2,8,"ffa750" if red else LEMON)
+    for b in (-9,9):
+        s.box(x-4,y+b-1,x+4,y+b+1,INK)
+        s.rule(x-3,y+b,x+3,y+b,BRASS)
+    s.rule(x,y+10,x,y+15,"e35a46")
+    s.glow(x,y,21,25,"ff7733" if red else "ffd776",90)
 
 
 def hotel():
-    m=Model("RiverHotel")
-    b=m.box
-    b("RearMass",0,98,-44,426,204,85,"3d4251")
-    b("StonePodium",0,42,-29,416,84,53,"767568")
-    b("SteppedTower",0,138,-30,368,156,62,"979083")
-    b("Penthouse",0,206,-45,298,30,53,"545869")
-    for y,w,z,h in [(71,426,0,6),(87,405,1,4),(122,386,1,6),(165,387,1,7),(186,387,2,5),(193,376,3,6),(214,316,-13,8)]:
-        b("Cornice",0,y,z,w,h,14,"b7a98d")
-        b("Recess",0,y-h*.6,z+2,w,2,12,"626164")
-    for x in [-178,-151,-103,-56,56,103,151,178]:
-        pilaster(m,x,120,1,101,"a49a85","c0af93")
-    for i,x in enumerate([-156,-126,-80,-33,33,80,126,156]):
-        for j,y in enumerate([101,141,171]):
-            tint=("d1a667","344960","5f6770")[(i+j*2)%3]
-            pane(m,x,y,4,18 if i in (0,7) else 28,21,"827a71",tint,True)
-            b("InsetLintel",x,y+14,5,31,3,8,"a7a08d")
-    for x in [-205,-122,122,205]:
-        pilaster(m,x,35,7,70,"918d80","b2a79a")
-    for x in [-164,-92,92,164]:
-        pane(m,x,46,3,41,48,"8a776a","c99559" if x in (-164,92) else "896a55",True)
-        b("ApronMosaic",x,12,9,49,13,8,"514c53")
-        for j in [-16,-8,8,16]:
-            b("ArtDecoGrille",x+j,43,14,1.5,38,2,"b49369")
-            b("LatticeStep",x+j/2,59+abs(j)/4,15,3,12,2,"c4a574")
-        b("UpperGlazingWarmth",x,38,8,35,1.8,1,"f4c580",glowing=True)
-        b("LowerGlazingWarmth",x,31,8,35,1.8,1,"c88e56",glowing=True)
-        for j in range(-14,15,6):
-            b("StoneCarving",x+j,12,15,3,7,2,"84766c")
-    b("Portal",0,43,10,114,87,26,"6c5951")
-    b("LobbyAmber",0,28,27,90,58,8,"d49f64",glowing=True)
-    b("PortalDepth",0,26,32,78,53,7,"4a5361")
-    b("DoorPanel",-19,24,36,34,46,3,"728a8b",glowing=True)
-    b("DoorPanel",19,24,36,34,46,3,"829994",glowing=True)
-    for xx,y,sheen in [(-19,0,"91a8a5"),(19,-2,"9eafaa")]:
-        b("DoorSkySheen",xx,39+y,37.7,24,3,0.6,sheen,glowing=True)
-        b("DoorRainTrace",xx-9,27+y,37.7,1.8,15,0.6,sheen,glowing=True)
-        b("DoorLowSheen",xx+3,12+y,37.7,12,1.2,0.6,sheen,glowing=True)
-    for x in [-44,-2,2,44]:
-        b("BronzeFrame",x,25,40,3,51,4,"d2ad73")
-    for x in [-8,8]:
-        b("Pull",x,24,43,3,14,3,"f0c98c",glowing=True)
-    b("Threshold",0,2,36,102,4,50,"a19786")
-    canopy(m,0,61,142,17,"5b5458","eec38a")
-    b("HotelPlaque",0,84,38,104,22,8,"263043")
-    for x in [-50,50]:
-        b("PlaqueTrim",x,84,43,2,20,2,"af966f")
-    for x in [-130,-56,56,130]:
-        b("BronzeFlute",x,125,16,3,79,3,"ab9471",glowing=True)
-    for i in range(1,6):
-        for k in [-1,1]:
-            b("Sunburst",k*(12+i*5),69+i*1.4,44,2,8+i,3,"c3a578",roll=-k*(11+i*6),glowing=True)
-    b("LightRibbon",0,57,46,130,2,6,"e9b373",glowing=True)
-    for x in [-168,-91,91,168]:
-        b("AmberSill",x,20,18,44,3,9,"b78c5e",glowing=True)
-    for x in [-62,62]:
-        b("Sconce",x,38,30,5,20,9,"e8b278",glowing=True)
-        b("SconceFrame",x,48,30,9,4,13,"7c614a")
-    m.save()
+    s=Canvas(384,192,71)
+    # Art Deco limestone, brass fins, two-storey glass bays and a lit fanlight.
+    brickwork(s,0,0,383,190,["25293b","504558","514757","594f5b"])
+    for a,b in [(0,121),(262,383)]:
+        for x in range(a+14,b-20,36):
+            pane(s,x,10,28,53,(x//36)%3!=1,True)
+            pane(s,x,102,28,66,True)
+            s.rule(x+6,120,x+6,165,"feca71")
+            s.rule(x+19,121,x+19,166,"fbd877")
+            s.box(x-1,151,x+26,166,"573d44",DARK)
+            for j in range(5):
+                s.box(x+5*j,148-j%2*2,x+5*j+3,150,"98614a")
+            foliage(s,x+14,157,9,8)
+            s.box(x+9,159,x+18,170,"214054",DARK)
+            s.rule(x+10,161,x+17,161,"6bafbb")
+        for y in [68,82,173]:
+            s.bands(a,y,b,["877880","4d4559",DARK,INK,"564858"])
+        s.box(a,90,b,96,"172236",DARK)
+        s.rule(a,91,b,91,"b6905e")
+    brass=("302139","784d45","c07e45",GOLD,LEMON,"dd944f","9c5a42","573441",INK)
+    for x in [8,117,266,375]:
+        beam(s,x-9,0,x+8,181,brass)
+        s.box(x-7,2,x+6,62,"604852","362a3e")
+        for k in [-4,0,4]:
+            s.rule(x+k,3,x+k,60,"8d6c5a")
+        for level in [65,76,165,177]:
+            s.bands(x-11,level,x+10,[GOLD,BRASS,"7a5150",DARK])
+        lantern(s,x,121)
+    s.box(127,0,256,177,"162237",DARK)
+    for x in [128,140,152,227,239,251]:
+        beam(s,x,0,x+6,78,brass)
+    s.box(161,0,224,77,"33263b","c1824f")
+    fan(s,192,63,28)
+    s.glow(192,61,54,61,"ffb946",144)
+    # Porch: dark stone returns, brass door frames, checker floor through the glass.
+    s.box(130,93,253,187,"2b2337",DARK)
+    for x in [139,244]:
+        beam(s,x-7,105,x+7,78,brass)
+        lantern(s,x,139)
+    for x in [152,194]:
+        s.box(x,109,x+37,185,"f3a651","5f3442")
+        s.box(x+3,116,x+34,178,"9a5040",GOLD)
+        s.box(x+5,118,x+32,176,"402337",DARK)
+        s.box(x+7,125,x+30,165,"cb753e")
+        s.box(x+10,128,x+27,161,"603043")
+        for j in range(4):
+            for k in range(5):
+                s.box(x+7+5*k,163+3*j,x+11+5*k,165+3*j,"e0ae69" if (j+k)%2 else "975948")
+        for i in range(4):
+            u=x+12+i*4
+            s.rule(u,123,u,130+3*(i in [1,2]),LEMON)
+        s.rule(x+8,154,x+29,132,"edaa62")
+        s.rule(x+8,158,x+29,136,"d89654")
+        s.glow(x+17,131,26,26,"ffb835",70)
+    for x in [184,200]:
+        beam(s,x-1,143,x+2,16,brass[2:7])
+    steps(s,150,183,84)
+    s.poly([(88,81),(295,81),(270,113),(113,113)],"79423c",DARK)
+    for j in range(2):
+        for i in range(9):
+            x=102+5*j+i*(20-j)
+            s.box(x,96+j*8,x+16,100+j*8,"ffc360",BRASS)
+            s.rule(x+2,97+j*8,x+13,97+j*8,LEMON)
+    s.bands(84,71,299,[DARK,"8c5241",GOLD,LEMON,"cb7c43"])
+    s.box(84,76,299,94,"41283b",DARK)
+    for x in [89,99,109,119,129,253,263,273,283,293]:
+        beam(s,x-3,78,x+2,15,brass)
+    s.bands(84,94,299,[GOLD,"a56441",DARK])
+    for x in (129,192,254):
+        s.glow(x,104,50,22,"ffb645",92)
+    return s
 
 
-def row_shop(name, variant, body, brick, trim, awning, glow):
-    m=Model(name)
-    b=m.box
-    w=154
-    roof=143+variant*8
-    b("Masonry",0,roof/2,-31,w,roof,70,body)
-    b("UpperStorey",0,roof-27,-20,w-4,53,58,body)
-    for x in [-71,71]:
-        b("RainPipe",x,roof*.57,17,3,roof-22,4,"42515b")
-        b("CornerStone",x,roof-12,16,14,15,14,trim)
-    if variant==0:
-        for side in [-1,1]:
-            b("RoofRake",side*40,roof+12,-7,82,7,68,"5e5a58",roll=-side*12)
-        for y,w2 in [(roof+4,89),(roof+11,67),(roof+16,39),(roof+20,17)]:
-            b("SteppedGable",0,y,15,w2,5,12,trim)
-    if variant==2:
-        for x in [-51,-26,26,51]:
-            b("BrickParapetPier",x,roof+6,-3,9,18,17,brick)
-        for x in [-40,0,40]:
-            b("RoofScreen",x,roof+5,-12,30,10,4,body)
-    if variant==3:
-        for i in range(3):
-            b("BakeryRoofTerrace",0,roof+5+i*5,3,(142-i*35),6,23,brick)
-        b("BakeryFascia",0,41,37,96,2,7,"cf9f76")
-    if variant==1:
-        for x in [-32,32]:
-            b("WindowBox",x,roof-44,26,37,6,13,awning)
-            for j in range(-14,15,7):
-                m.orb("PottedLeaves",x+j,roof-39,27,11,10+j%3,11,"667a6b",17*j)
-    for y in range(76,roof-5,7):
-        b("RecessedBrickCourse",0,y,11,w-4,1,2,brick)
-        for x in range(-68+(y%2)*5,69,18):
-            b("StaggeredHeaders",x,y+3,11,1,5,2,brick)
-    b("Kerb",0,5,12,w,7,33,trim)
-    for y in [61,72,roof-2]:
-        b("StoneBand",0,y,9,w+4,5,22,trim)
-    b("RoofLip",0,roof+4,-9,w+5,6,61,brick)
-    b("RoofService",27,roof+17,-24,42,26,18,body)
-    for x in [-50,0,50]:
-        pane(m,x,roof-26,13,27,23,trim,("455d76" if x else "c99458"),True)
-        b("BladeSill",x,roof-42,21,38,3,22,trim)
-        if variant%2:
-            arch(m,x,roof-19,13,18,4,trim)
-    for x in [-72,72]:
-        pilaster(m,x,35,9,64,body,trim)
-    b("Reveal",0,25,4,w-25,52,13,"2c323a")
-    for x in [-44,42]:
-        pane(m,x,30,12,43,37,trim,glow,True)
-        for u in range(-15,16,8):
-            b("DisplayObjects",x+u,17+(u%3),17,6,11,4,body)
-            b("DisplayGlint",x+u,22+(u%3),18,5,2,3,"e5c599",glowing=True)
-        b("BackdropCurtain",x,44,16,35,5,5,awning)
-    b("Door",0,23,12,29,46,9,"555b61")
-    b("InnerDoor",0,28,18,18,31,2,glow,glowing=True)
-    b("KickPlate",0,7,19,21,9,4,body)
-    b("Grip",6,22,20,3,9,3,trim)
-    canopy(m,0,56,w-8,14,awning,"d2ab81")
-    for y in [53,58]:
-        b("AwningTrim",0,y,42,w-5,2,3,trim)
-    b("NamePlate",0,72,44,w-23,17,5,"27313c")
+def upper(s, index):
+    brick=[("34273a","593844","704048","633c46"),("21273e","39435d","424e65","36445e"),
+           ("292437","4c3746","593b4a","513b4c"),("262739","3d404f","4d5062","42455a")][index%4]
+    peak=[15,0,12,0,10,0,0,0][index]
+    brickwork(s,0,peak,159,106,brick)
+    if peak:
+        s.box(124,1,137,29,brick[-1],INK)
+        s.bands(121,0,140,["887378","513849",DARK])
+        s.poly([(1,peak+18),(80,0),(159,peak+18)],brick[2],DARK)
+        for h,c in enumerate(["9a8d86","534f60","32344e",DARK]):
+            for x in [0,159]:
+                s.rule(x,peak+16+h,80,h,c)
+        s.oval(80,17,7,7,"6d5a60",INK)
+        s.oval(80,17,5,5,"23283a")
+        for y in (15,18):
+            s.rule(76,y,84,y,"9f8d84")
+    else:
+        s.bands(0,6,159,["867b7e","4a455d","20273c",INK,"544d58"])
+    w = 30 if index%2 else 26
+    for i,x in enumerate([30,80,130]):
+        pane(s,x-w//2,41 if peak else 26,w,34 if peak else 48,
+             (i+index)%3==0 or (index in (0,6) and i==1),index in (1,3,5))
+    for x in [3,154]:
+        s.box(x,peak+13,x+3,182,"465068",DARK)
+        s.rule(x+1,peak+14,x+1,181,"7f7c81")
+        for y in range(43,122,43):
+            s.box(x-1,y,x+4,y+2,INK)
+    if index%3!=2:
+        # Iron balcony with a curved rail and small window boxes.
+        s.box(13,77,146,82,"2a2b41",DARK)
+        for x in range(16,144,6):
+            s.rule(x,62,x,76,DARK)
+            s.oval(x+3,70,2,4,"343548",INK)
+        s.bands(11,60,148,["837e87","23283b",DARK])
+        s.bands(11,81,148,["7b7580","535069",DARK])
+        for x in ([25,132] if index%2 else [81]):
+            foliage(s,x,71,12,5,True)
+            s.box(x-11,72,x+11,76,"955143",INK)
+    s.bands(0,88,159,["676577","343651",INK,DARK])
+
+
+def display(s,x,i):
+    """Recessed shop window; differentiated goods are visible behind the glass."""
+    warm = i in (0,2,3,5)
+    s.box(x,118,x+44,181,"282039",DARK)
+    s.box(x+2,120,x+42,176,"864443" if warm else "235666")
+    s.box(x+3,121,x+41,136,"b36b4b" if warm else "48737a")
+    if i==1:
+        for shelf in [140,160]:
+            for u in [x+11,x+31]:
+                s.box(u-5,shelf+5,u+4,shelf+14,"c77856",DARK)
+                foliage(s,u,shelf+2,8,8,True)
+    elif i in (0,2,4):
+        for u in (x+12,x+32):
+            s.rule(u,119,u,130,DARK)
+            s.oval(u,131,5,4,LEMON)
+            s.poly([(u-8,132),(u-3,126),(u+3,126),(u+8,132)],"61404a")
+            s.glow(u,135,16,16,LEMON,127)
+        s.box(x+3,155,x+41,176,"45273a",DARK)
+        s.bands(x+2,154,x+42,[GOLD,BRASS,DARK])
+        for u in [x+11,x+31]:
+            if i==4:
+                s.oval(u,150,5,4,"86d2b4",DARK)
+                s.rule(u-4,148,u-7,146,"b4edbf")
+                s.rule(u-3,147,u+3,147,"a2cbae")
+            else:
+                s.oval(u,150,8,5,"e8b674",DARK)
+                s.box(u-8,145,u+8,149,"703540")
+                s.rule(u-8,149,u+8,149,LEMON)
+                s.rule(u,146,u+3,140,"ffe9a5")
+            s.box(u-5,162,u+5,166,"b06144",INK)
+            for t in (-4,4):
+                s.rule(u+t,166,u+t,175,INK)
+    else:
+        for shelf in range(131,173,13):
+            for u in range(x+4,x+40,9 if i==5 else 5):
+                if i==5:
+                    s.oval(u+4,shelf-5,5,4,"da803f","75403c")
+                    s.rule(u+4,shelf-8,u+2,shelf-5,"ffdc81")
+                else:
+                    col=s.random.choice(["e6805b","eda95c","86b591","f2dcaa","78abc3","8b4b51"])
+                    h=s.random.randrange(5,11)
+                    s.box(u,shelf-h,u+3,shelf-1,col)
+                    s.rule(u,shelf-h+1,u+2,shelf-h+1,"ffeeaf")
+                    s.rule(u+3,shelf-h,u+3,shelf-1,"402b41")
+            s.bands(x+2,shelf,x+42,["eec27c" if warm else "a7d6c6",INK,DARK])
+    for off in [0,1,8]:
+        s.rule(x+3,155+off,x+24,134+off,"d48c64" if warm else "5f99a4")
+    s.box(x+21,119,x+23,176,INK)
+    s.bands(x+1,119,x+43,[LEMON if warm else ICE,"e07d52" if warm else "67989a",DARK])
+
+
+def frontage(index):
+    s=Canvas(160,192,index+1701)
+    upper(s,index)
+    shade,accent=[("6d2234","de4d45"),("235457","5aa477"),("3f2a40","bb7247"),
+                  ("433151","a87881"),("104a50","439789"),("76313b","e9844f"),
+                  ("116757","c5efdb"),("1c4963","65b7bc")][index]
+    s.box(0,96,159,191,"22233a",DARK)
+    for x in (9,106):
+        display(s,x,index)
+    s.bands(0,182,159,["6b5a66","403347",INK])
+    s.box(57,116,102,187,"704047" if index!=6 else "9dc3c3",DARK)
+    for x in [60,81]:
+        s.box(x,120,x+18,182,"362b3d" if index!=6 else "315460",DARK)
+        s.box(x+2,122,x+16,171,("703e3b" if index%2 else "894845") if index!=6 else "a4e3d3")
+        for k in range(3):
+            s.rule(x+3,138+k*13,x+15,138+k*13,shade)
+        s.rule(x+3,157,x+15,139,"d08754" if index!=6 else "e6ffe1")
+        if index in (0,3,4):
+            s.box(x+2,121,x+16,132,INK)
+            s.rule(x+9,123,x+9,130,accent)
+    for x in [73,84]:
+        s.box(x,150,x+2,158,GOLD)
+    steps(s,57,184,46)
+    s.box(0,91,159,115,shade,DARK)
+    if index==6:
+        for k,c in enumerate(["d7ece1","129464","f0813b","d93834","fffad3"]):
+            s.box(0,91+5*k,159,95+5*k,c)
+        s.box(41,94,118,112,"15443d",DARK)
+        s.bands(1,116,158,["b6fff4","509e91",INK])
+        s.glow(80,119,75,29,"86fff5",115)
+    elif index==2:
+        # Recessed shikumen coffee gate; stone returns flow under the canopy.
+        for col,x in enumerate([38,107]):
+            s.box(x,102,x+14,186,"84747a",DARK)
+            s.rule(x+3,107,x+3,182,"b9977c")
+            for y in range(105,185,14):
+                s.bands(x,y,x+14,["a18d82","494052"])
+        for r,c in [(41,DARK),(40,"8e7880"),(37,"b79880"),(35,INK),(34,"7e6465"),(28,DARK)]:
+            s.oval(80,110,r,r,c)
+        s.box(54,110,105,122,DARK)
+        for a in range(15,180,15):
+            s.rule(80+int(29*cos(pi*a/180)),110-int(29*sin(pi*a/180)),
+                   80+int(40*cos(pi*a/180)),110-int(40*sin(pi*a/180)),"51475b")
+        s.box(72,68,88,83,"afa18d",DARK)
+        s.box(62,90,98,110,shade,BRASS)
+        # Gilded saucer and a curl of steam in the lower stone medallion.
+        for u in (75,79,83):
+            s.rule(u-1,114,u+1,116,BRASS)
+            s.rule(u+1,116,u,118,GOLD)
+        s.oval(87,122,3,2,BRASS)
+        s.oval(87,122,2,1,DARK)
+        s.poly([(72,119),(86,119),(84,125),(82,126),(76,126),(74,125)],GOLD,BRASS)
+        s.rule(73,119,85,119,LEMON)
+        s.rule(71,127,87,127,GOLD)
+    else:
+        s.bands(0,91,159,["b09681",shade,DARK])
+        for x in range(4,156,10):
+            s.box(x,111,x+8,118,accent if x%20==4 else shade)
+            s.oval(x+4,118,4,3,accent if x%20==4 else shade)
+        s.bands(2,110,157,[INK,accent])
+        s.box(54,93,106,110,shade)
+        s.rule(8,103,49,103,accent)
+        s.rule(111,103,151,103,accent)
+    if index in (0,2,4,5):
+        for x in (39,121) if index!=2 else (35,125):
+            lantern(s,x,133,index in (0,4))
+    if index==7:
+        for x in [42,118]:
+            s.box(x-2,96,x+2,108,ICE)
+            s.box(x-6,100,x+6,104,ICE)
+    if index==1:
+        for x in [31,128]:
+            s.box(x-12,174,x+12,188,"7f493e",INK)
+            foliage(s,x,171,17,10,True)
+    for x in [23,137]:
+        s.glow(x,131,31,36,"ffc25a" if index in (0,2,3,5) else "b6fde6",54)
+    return s
+
+
+def city(s):
+    s.box(0,0,127,191,"182a48")
+    for j in range(3):
+        for x in range(-8,128,23):
+            y=s.random.randrange(8,43)+j*31
+            s.box(x,y,x+21,190,["283c5c","1f304a","182539"][j],DARK)
+            s.rule(x+14,y,x+14,y-8,"364563")
+            s.rule(x+14,y-8,x+14,y-7,"c24f48")
+            for u in range(x+3,x+20,5):
+                for v in range(y+3,y+41,6):
+                    s.box(u,v,u+2,v+2,s.random.choice(["536882","af927c",SLATE,INK,INK]))
+    for j in [38,41]:
+        for x in range(127):
+            y=j+round(8*sin(x*pi/128))
+            s.rule(x,y,x+1,y,DARK)
+
+
+def side_street(court=False):
+    s=Canvas(128,192,int(court)+91)
+    city(s)
+    s.poly([(53,113),(74,113),(127,192),(0,192)],"283754")
+    for i in range(93):
+        y=s.random.randrange(117,192)
+        x=64+s.random.randint(-1,1)*(y-110)//3+s.random.randint(-6,6)
+        s.rule(x,y,x+s.random.randrange(2,12),y,s.random.choice(["424d68",SLATE,"6a7184","b77758"]))
     for side in [-1,1]:
-        b("WindowLantern",side*62,48,39,8,12,7,"e8b379",glowing=True)
-        b("LanternHousing",side*62,54,40,11,3,9,"6b584c")
-    m.save()
+        for step in range(6):
+            x=64+side*(14+step*8)
+            y=115+step*12
+            s.box(x-6,99-step*9,x+6,y,SLATE,DARK)
+            s.box(x-5,104-step*7,x+4,109-step*7,"92735f")
+            s.rule(x+6*side,y-5,x+6*side,y-38,DARK)
+            s.oval(x+6*side,y-38,2,2,GOLD)
+            s.glow(x+6*side,y-38,10,10,GOLD,125)
+        s.rule(64+side*13,114,64+side*64,192,"7387a2")
+    if court:
+        for x in [0,93]:
+            brickwork(s,x,54,x+34,191,["291f34","553442","67404a"])
+            s.box(x+10,81,x+23,187,"685c63",INK)
+            s.rule(x+13,81,x+13,185,"a08a76")
+            s.bands(x+6,184,x+29,["9d7a62","423c4f",DARK])
+        for c in range(3):
+            s.box(10+c*12,58-c*10,117-c*12,86-c*10,"624052",DARK)
+            s.bands(7+c*12,56-c*10,120-c*12,["9a8f88","5a5366",DARK])
+        s.bands(0,73,127,["908983","59516a",INK,DARK])
+        for x in [28,100]:
+            lantern(s,x,98,True)
+        s.box(32,149,95,189,"213047",DARK)
+        for x in range(33,96,5):
+            s.rule(x,145,x,188,"51445c")
+    return s
 
 
-def lane_gate():
-    m=Model("ShikumenLane")
-    b=m.box
-    b("InteriorLane",0,51,-68,98,103,5,"273140")
-    for x in [-44,44]:
-        b("RecedingAlley",x,38,-37,5,76,65,"48505b")
-    for x in [-34,34]:
-        b("LaneGroundReflect",x,1,-33,14,2,60,"56616b")
-    b("BackWindow",0,42,-62,61,46,5,"665d51")
-    b("CafeWindow",0,33,-52,63,28,6,"aa845f",glowing=True)
-    b("CoffeeCounter",0,18,-45,68,9,16,"514749")
-    for x in [-21,-9,14,24]:
-        b("Cup",x,27,-39,5,5,5,"d7bd9c",glowing=True)
-        b("CupHandle",x+3,27,-36,2,3,3,"b79776")
-    b("BrickBay",0,112,-18,158,61,56,"825f5a")
-    for x in [-66,66]:
-        b("BrickWing",x,44,-18,25,92,55,"815b56")
-        pilaster(m,x*.78,31,16,62,"aaa397","c8b699")
-    for y in range(82,141,6):
-        if y>=84:
-            for x in (-65,65) if y<111 else (0,):
-                b("BrickJoint",x,y,12,27 if x else 156,1,3,"6d4f4c")
-    arch(m,0,59,19,58,10,"b7ab97")
-    arch(m,0,59,22,44,7,"877d73")
-    b("GableBand",0,143,11,170,6,25,"c1ae94")
-    b("RoofCap",0,148,9,175,6,28,"4e4b54")
-    for x in [-24,24]:
-        pane(m,x,112,14,28,22,"b6a68f","5e6f74",True)
-    b("InteriorLight",0,65,-49,26,10,8,"d9ac6b",glowing=True)
-    b("InsetPlaque",0,122,21,19,21,6,"a08871")
-    for x in [-40,40]:
-        b("CornerStoneBase",x,12,28,12,16,22,"96968d")
-        for y in [9,21,33,45]:
-            b("StoneBanding",x,y,27,11,1.8,12,"756f68")
-    for y in [152,156,161]:
-        b("GateRoofShadow",0,y,-3,164-(y-151)*3,3,43,"4c505b")
-    for x in [-59,59]:
-        b("LaneLantern",x,44,27,6,11,8,"d9aa77",glowing=True)
-    b("Footing",0,3,19,155,6,44,"8b8985")
-    for i in range(5):
-        b("EntryTreads",0,2,-2-i*8,113-i*7,3,4,"686d70" if i%2 else "777b7b")
-    m.save()
+def shop_region(i):
+    _,left,width,_,_ = STREET[i]
+    if i<3:
+        return left,0,width,192
+    return (i-3)%4*160,192+(i-3)//4*192,width,192
 
 
-def seven():
-    m=Model("SevenEleven")
-    b=m.box
-    b("UpperResidentialCore",0,108,-21,155,105,64,"5e7785")
-    for y in range(92,161,8):
-        b("TileCourse",0,y,13,154,1,6,"485d6b")
-    for x in [-47,0,47]:
-        pane(m,x,126,13,30,32,"8d9088","64828c" if x<10 else "b99670",True)
-        b("MetalBalcony",x,107,19,38,3,24,"b2a99a")
-        for j in range(-17,18,5):
-            b("Balustrade",x+j,113,28,1,8,3,"767a7b")
-    b("RoofTrim",0,163,5,162,8,28,"9c9e99")
-    b("GroundFloor",0,37,-5,156,75,47,"7c8480")
-    b("GlazingRun",0,24,24,142,49,4,"293e4b")
-    for x in [-48,48]:
-        b("Inside",x,26,26,48,46,3,"cdbb88",glowing=True)
-        for shelf in [14,24,34]:
-            b("Shelf",x,shelf,28,43,2,4,"566973")
-            for j in range(-18,19,5):
-                b("Product",x+j,shelf+3,32,3,4+j%3,2,["8aa69d","e59a64","b58155","d8bc92"][j%4],glowing=True)
-        b("DisplayGlassRain",x-18,33,34,1.2,15,.6,"c1cabc",glowing=True)
-        b("DisplayGlassSheen",x-10,43,34,11,1.4,.6,"b4c1ae",glowing=True)
-    for x in [-12,12]:
-        b("InnerDoor",x,25,30,22,49,3,"b9d1bd",glowing=True)
-        b("DoorGlassRain",x-6,33,33,1.2,16,.6,"d4dccc",glowing=True)
-        b("DoorGlassSheen",x,43,33,13,2,.6,"cad8c8",glowing=True)
-        b("DoorStripe",x,26,34,22,3,2,"488a71",glowing=True)
-    for x in [-73,-25,0,25,73]:
-        b("Mullion",x,26,35,3,50,4,"738278")
-    b("DoorThreshold",0,4,31,60,4,51,"bbcbb9")
-    b("EdgeCanopy",0,72,20,162,26,45,"e0dfc6",glowing=True)
-    b("EntranceUnderglow",0,56,38,160,4,22,"afcbb9",glowing=True)
-    for y,c in [(81,"f6a250"),(63,"4d9e79"),(59,"c85c45")]:
-        b("Band",0,y,45,163,3,3,c,glowing=True)
-    b("NamePlate",0,74,49,96,16,3,"264944")
-    m.save()
+def facades():
+    sheet = Canvas(640,576)
+    for i in range(len(STREET)):
+        front = (side_street(True) if i==0 else hotel() if i==1 else
+                 side_street() if i==2 else frontage(i-3))
+        x,y,w,h = shop_region(i)
+        assert front.image.size==(w,h)
+        sheet.image.paste(front.image,(x,y))
+    sheet.save("props/hotel_street_fronts.png")
 
 
-def tree(i):
-    m=Model("PlaneTree"+str(i))
-    # Flaking bark, three main forks, asymmetric summer crowns.
-    t=m.taper
-    t("Trunk",0,31,0,9,5,61,"938c7d",yaw=18+i*21)
-    t("Fork",-13,56,-3,4.5,2.0,33,"958775",roll=35, sides=6)
-    t("Fork",10,58,0,4.7,2.5,36,"a19886",roll=-28,sides=6)
-    t("Fork",3,62,9,4,1.7,28,"a4917d",roll=-15,sides=6)
-    for k in range(21):
-        x,y = rng.uniform(-4.8,4.8),rng.uniform(5,53)
-        m.box("MottledBark",x,y,6.5+min(2,abs(x)/3),rng.uniform(1.2,3),rng.uniform(3,10),
-              1,["666767","c1af94","827b6e"][k%3],roll=rng.choice([-8,0,6]))
-    pal=["203d40","31534d","3e6654","517763","6f8864","859876"]
-    centres=[
-      [(-44,83,-3),(-23,94,1),(2,104,-13),(30,89,8),(53,83,-2),(-11,79,11),(16,81,14)],
-      [(-54,90,-9),(-31,102,-17),(-10,114,-5),(14,110,8),(36,102,3),(58,88,3),(-5,83,20),(25,85,11)],
-      [(-52,87,-14),(-24,92,0),(-2,113,-12),(18,101,3),(41,92,8),(-11,79,19),(12,82,-3)],
-    ][i]
-    for x,y,z in centres:
-        m.orb("CanopyBough",x,y,z,rng.uniform(33,47),rng.uniform(34,45),rng.uniform(26,47),
-              pal[rng.randrange(0,3)],rng.uniform(-60,60))
-        for j in range(10):
-            m.orb("LeafCluster",x+rng.uniform(-16,15),y+rng.uniform(-9,19),z+rng.uniform(0,19),
-                  rng.uniform(8,17),rng.uniform(6,14),rng.uniform(7,20),pal[rng.randrange(0,6)],
-                  rng.uniform(-60,60))
-    m.save()
+def paving():
+    """Native 32px cells, including four variations each to break repetition."""
+    sheet = Canvas(640,32)
+    for i in range(20):
+        s = Canvas(32,32,41+i)
+        family,v = divmod(i,4)
+        if family<=1:
+            s.box(0,0,31,31,"233049")
+            for row in range(0,32,8):
+                for x in range(-8 if row%16 else 0,32,16):
+                    s.box(x,row,x+14,row+6,s.random.choice(["354264","303f5d","314261","2e3d59"]))
+                    s.rule(x,row,x+14,row,"41516e")
+                    if s.random.choice([True,False]):
+                        s.rule(x,row+1,x+6,row+1,"465878")
+            if family==1:
+                s.bands(0,21,31,["202c44","867050","5f5650","88734e","53504d","877249","504c49","86714b","423e45","262b40"])
+                s.rule(31,22,31,29,"433f4b")
+        elif family==2:
+            s.box(0,0,31,31,"144453")
+            s.rule(0,28,31,28,"548388")
+            s.bands(0,29,31,["789994","284954","18364b"])
+        elif family==3:
+            s.box(0,0,31,31,"202b43")
+            s.bands(0,0,31,["192638","60718b","475c72","475d78","25314c","233449","161f37","151d31"])
+            s.rule(31,1,31,5,"1d3047")
+            s.rule(0,10,31,10,"8e979d")
+            if v==3:
+                s.box(6,13,25,20,"384964",INK)
+                for x in range(8,25,3):
+                    s.rule(x,14,x-2,19,DARK)
+        else:
+            s.box(0,0,31,31,"202b43")
+        for _ in range(16):
+            x,y = s.random.randint(0,31),s.random.randint(0,31)
+            if family==3 and y<=20 or family==1 and 21<=y<=29:
+                continue
+            c = s.random.choice((["134050","275461"] if family==2 else
+                                 ["1d2640","28354e"] if family>=3 else ["324261","47587a"]))
+            s.rule(x,y,x+s.random.choice([1,2,5,8]),y,c)
+        sheet.image.paste(s.image,(32*i,0))
+    sheet.save("tilesets/hotel_street_paving.png")
 
 
-# Positions are the original trunk coordinates. Reused in the visual overlay
-# and as explicitly saved 2D blockers. Decorative poles are behind the threshold.
-TREES=[(80,264),(208,232),(432,232),(560,264),
-       (800,235),(960,235),(1120,235),(1440,235),(1600,235),(1760,235)]
-ASSEMBLIES=[
-    ("GablesWest","TeaHouse",-55,190), ("CourtyardGate","ShikumenLane",26,188),
-    ("RiverHotel","RiverHotel",320,190), ("WestPorter","CornerBakery",612,190),
-    ("NoodleShop","NoodleHouse",720,190), ("FlowerShop","FlowerShop",880,190),
-    ("LaneGate","ShikumenLane",1040,186), ("BookShop","BookShop",1200,190),
-    ("TeaShop","TeaHouse",1360,190), ("Bakery","CornerBakery",1520,190),
-    ("SevenEleven","SevenEleven",1680,190), ("Pharmacy","Pharmacy",1840,190),
-    ("FarEndBrick","BookShop",1942,186),
-]
-SIGNS=[
-    ("Hotel",320,105,97,"RIVER HOTEL"),
-    ("NoodleShop",720,118,114,"面馆  NOODLES"),
-    ("FlowerShop",880,118,114,"花店  FLOWERS"),
-    ("LaneGate",1040,112,109,"咖啡  COFFEE"),
-    ("BookShop",1200,118,112,"书店  BOOKS"),
-    ("TeaShop",1360,118,112,"茶馆  TEA"),
-    ("Bakery",1520,118,112,"面包  BAKERY"),
-    ("SevenEleven",1680,122,88,"7-ELEVEN"),
-    ("Pharmacy",1840,118,119,"药店  PHARMACY"),
-]
+def bicycle(s,x,y):
+    paint = "a3c7bd"
+    for dx in (-10,10):
+        s.d.ellipse((x+dx-6,y-4,x+dx+6,y+4),outline=rgba(paint))
+    for a,b,c,d in [(-10,0,-5,-7),(-5,-7,0,0),(0,0,-10,0),(0,0,6,-6),
+                    (6,-6,10,0),(-5,-6,6,-6),(-8,-8,-3,-8),(5,-9,9,-9),(5,-9,6,-6)]:
+        s.rule(x+a,y+b,x+c,y+d,paint)
+    for j in (20,26):
+        s.rule(x+j,y-4,x+j+4,y-1,paint)
+        s.rule(x+j+4,y-1,x+j,y+2,paint)
 
 
-def court():
-    # 640×360 orthographic stage, shared 2D viewport contract at 640×360.
-    # Each original pixel-painted sprite has one saved native instance. At
-    # runtime the actor's depth chooses which canvas holds the sprite.
-    models = sorted({model for _,model,_,_ in ASSEMBLIES})
-    ext = [
-        '[gd_scene format=3]', "",
-        '[ext_resource type="Script" path="res://scripts/chapter_02_shanghai/hotel_street_stage.gd" id="Stage"]',
-        '[ext_resource type="Font" path="res://assets/art/ui/fonts/noto_sc.otf" id="Font"]'
-    ]
-    for model in models:
-        ext.append(f'[ext_resource type="PackedScene" path="res://assets/art/models/shanghai/hotel_street/{model}.tscn" id="{model}"]')
-    ext += ['[ext_resource type="Texture2D" path="res://assets/art/tilesets/hotel_street_details.png" id="WetMarks"]',
-            '[ext_resource type="TileSet" path="res://assets/tilesets/hotel_street.tres" id="Paving"]',
-            '[ext_resource type="Texture2D" path="res://assets/art/props/street_trees.png" id="PaintedFoliage"]', "",
-            '[sub_resource type="Environment" id="RainLight"]', 'background_mode = 1',
-            f'background_color = {color("1b283b")}', 'ambient_light_source = 2',
-            f'ambient_light_color = {color("6d83b2")}', 'ambient_light_energy = 0.62',
-            'reflected_light_source = 2', '',
-            '[sub_resource type="World2D" id="TreeViewCanvas"]','resource_local_to_scene = true','',
-            '[sub_resource type="RectangleShape2D" id="TrunkFoot"]', 'size = Vector2(22,18)', '']
+def light_trail(s,x,y,width,length,colour,opacity):
+    s.glow(x,y+length//4,width,length//2,colour,opacity//2)
+    water = Canvas(width*2+1,length)
+    for _ in range(length*2):
+        i = s.random.randint(0,length-1)
+        dx = s.random.randint(-width,width)
+        size = s.random.randint(2,11)
+        a = (width-abs(dx))*(length-i)*opacity//(width*length)
+        water.rule(width+dx-size//2,i,width+dx+size//2,i,rgba(colour,a))
+    s.image.alpha_composite(water.image,(x-width,y))
+
+
+def wet_markings():
+    # A transparent wet layer: keep asphalt and paving repaintable underneath.
+    s = Canvas(1920,256,219)
+    s.box(0,64,1919,79,"31415e")
+    for x in range(0,1920,16):
+        s.bands(x,64,x+15,["42516f","2d3853","354469","354469","354469","354469","354469","24314a"])
+        s.rule(x,65,x,70,"24314a")
+        s.rule(x+8,72,x+8,79,"24314a")
+    s.bands(0,80,1919,["647b96","3e5266","162940","193244"])
+    s.box(0,84,1919,95,"144453")
+    s.rule(0,88,1919,88,"81a5a4")
+    # Shared frontage lane across one side-road mouth. Keep walking and riding
+    # surfaces continuous, and keep paint clear of the western tree grate.
+    s.poly([(512,0),(639,0),(631,15),(631,136),(559,136),(559,15)],"283754")
+    s.rule(512,0,559,15,"7387a2")
+    s.rule(639,0,631,15,"7387a2")
+    for x in (559,631):
+        s.rule(x,15,x,76,"788799")
+    for y in range(12,75,11):
+        s.box(580,y,625,y+5,"8795a0")
+        s.rule(580,y+5,625,y+5,"687890")
+    for y in (82,124):
+        for x in range(559,629,12):
+            s.box(x,y,x+7,y+2,"95b6b6")
+    for x in range(0,1920,48):
+        s.box(x,195,x+25,196,"a5835c")
+        s.rule(x,199,x+25,199,"7c694b")
+    for x in [140,335,680,903,1090,1300,1505,1820]:
+        bicycle(s,x,111)
+    for x in (440,510,1620):
+        for side in (-1,1):
+            s.rule(x+side*34,97,x+side*34,116,"7fa4a4")
+            for y in (97,116):
+                s.rule(x+side*34,y,x+side*25,y,"7fa4a4")
+    for i,(name,left,width,_,light) in enumerate(STREET):
+        x = left+width//2
+        for shift in ([-100,-30,30,100] if i==1 else [-47,47]):
+            light_trail(s,x+shift,0,33,98,light,143)
+        light_trail(s,x,0,32,68,light,110)
+        light_trail(s,x,136,66,120,light,95)
+    for _ in range(1050):
+        x,y = s.random.randrange(1920),s.random.randrange(256)
+        s.rule(x,y,x+s.random.randint(1,13),y,rgba("c8dcf8",s.random.randint(16,66)))
+    for _ in range(120):
+        x,y = s.random.randrange(1920),s.random.randrange(256)
+        s.d.ellipse((x-4,y-1,x+4,y+1),outline=rgba("a9d5ff",43))
+    for x,base in TREES:
+        y = base-192
+        s.box(x-17,y-7,x+17,y+8,"202b43","626e81")
+        for k in range(-15,16,3):
+            s.rule(x+k,y-6,x+k,y+7,"415269")
+        s.oval(x,y,10,5,DARK)
+    # Segmented low dividers on the kerb, broken at the side street.
+    for x in range(14,1911,48):
+        if 534<=x<633:
+            continue
+        s.bands(x,126,x+36,["5c7189","354764","445675","1b2843","10182c"])
+        for dx in [1,31]:
+            s.box(x+dx,126,x+dx+3,128,"daa972")
+    s.save("tilesets/hotel_street_details.png")
+
+
+def lamps():
+    s = Canvas(256,96,37)
+    # Mirror with Sprite2D.flip_h for opposing traffic.
+    for x,c in [(68,"fff8b7"),(188,"ff5246")]:
+        s.glow(x,39,32,23,c,147)
+        light_trail(s,x,53,24,37,c,210)
+    for j in range(14):
+        r = 67-j*4
+        s.rule(r,49-j//5,r,49+j,rgba("fffbcc",67-4*j))
+        s.rule(r-1,49-j//5,r-1,49+j,rgba("fffbcc",58-4*j))
+        s.rule(r-2,49-j//5,r-2,49+j,rgba("fffbcc",55-4*j))
+        s.rule(r-3,49-j//5,r-3,49+j,rgba("fffbcc",53-4*j))
+    s.save("props/hotel_street_lamps.png")
+
+
+
+def paving_cells():
+    rows = [0,0,4,0,8,12,16,16,16]
+    tiles = [pack("<hhhhhh",x,y,0,palette+(x*7+y*3)%4,0,0)
+             for y,palette in enumerate(rows,5) for x in range(60)]
+    return b64encode(b"\0\0"+b"".join(tiles)).decode()
+
+
+def stage():
+    ext = ['[gd_scene format=3]', '',
+           '[ext_resource type="Script" path="res://scripts/chapter_02_shanghai/hotel_street_stage.gd" id="Stage"]',
+           '[ext_resource type="Font" path="res://assets/art/ui/fonts/noto_sc.otf" id="Font"]',
+           '[ext_resource type="TileSet" path="res://assets/tilesets/hotel_street.tres" id="Paving"]']
+    for name,path in [("WetMarks","tilesets/hotel_street_details"),("Shops","props/hotel_street_fronts"),
+                      ("PaintedFoliage","props/street_trees"),("Lamps","props/hotel_street_lamps"),
+                      ("Cab","props/bund_city/red_cab"),("Sedan","props/bund_city/pearl_car")]:
+        ext.append(f'[ext_resource type="Texture2D" path="res://assets/art/{path}.png" id="{name}"]')
+    ext += ['', '[sub_resource type="World2D" id="TreeViewCanvas"]','resource_local_to_scene = true','',
+            '[sub_resource type="RectangleShape2D" id="TrunkFoot"]','size = Vector2(22, 18)','']
     node = [
         '[node name="StreetDistrict" type="Node2D"]','texture_filter = 1','script = ExtResource("Stage")','',
         '[node name="BlueHour" type="ColorRect" parent="."]','offset_right = 1920.0',
-        'offset_bottom = 360.0','mouse_filter = 2',f'color = {color("263344")}','',
+        'offset_bottom = 448.0','mouse_filter = 2','color = Color(0.09, 0.13, 0.24, 1)','',
         '[node name="Paving" type="TileMapLayer" parent="."]','tile_set = ExtResource("Paving")',
         f'tile_map_data = PackedByteArray("{paving_cells()}")','',
         '[node name="WetMarkings" type="Sprite2D" parent="."]',
         'centered = false','texture = ExtResource("WetMarks")','position = Vector2(0, 192)','',
-        '[node name="Frame" type="SubViewportContainer" parent="."]','offset_right = 640.0',
-        'offset_bottom = 360.0','mouse_filter = 2','stretch = true','stretch_shrink = 1','',
-        '[node name="Back" type="SubViewport" parent="Frame"]','own_world_3d = true',
-        'handle_input_locally = false','size = Vector2i(640, 360)','transparent_bg = true',
-        'render_target_update_mode = 4','',
-        '[node name="World" type="Node3D" parent="Frame/Back"]','',
-        '[node name="Weather" type="WorldEnvironment" parent="Frame/Back/World"]',
-        'environment = SubResource("RainLight")','',
-        '[node name="Streetlight" type="DirectionalLight3D" parent="Frame/Back/World"]',
-        'rotation_degrees = Vector3(-36, -31, 0)',f'light_color = {color("f8dfc3")}', 'light_energy = 0.70','',
-        '[node name="SkyBounce" type="DirectionalLight3D" parent="Frame/Back/World"]',
-        'rotation_degrees = Vector3(-54, 144, 0)',f'light_color = {color("8db2e6")}', 'light_energy = 0.32','',
-    ]
-    node += ['[node name="Camera" type="Camera3D" parent="Frame/Back"]',
-             'rotation_degrees = Vector3(-18, 0, 0)','projection = 1','size = 11.25',
-             'cull_mask = 3','current = true','',
-             '[node name="Front" type="SubViewport" parent="."]','handle_input_locally = false',
+        '[node name="Architecture" type="Node2D" parent="."]','']
+    for i,(name,left,w,sign,_) in enumerate(STREET):
+        x,y,_,_ = shop_region(i)
+        node += [f'[node name="{name}" type="Sprite2D" parent="Architecture"]',
+                 f'position = Vector2({left}, 0)','texture = ExtResource("Shops")','centered = false',
+                 'region_enabled = true',f'region_rect = Rect2({x}, {y}, {w}, 192)',
+                 'region_filter_clip_enabled = true','']
+        if sign:
+            top = 76 if i==1 else 94 if i==9 else 91 if i==5 else 93
+            node += [f'[node name="Plaque" type="Label" parent="Architecture/{name}"]',
+                     f'offset_left = {w//2-60}.0', f'offset_right = {w//2+60}.0',
+                     f'offset_top = {top}.0',f'offset_bottom = {top+18}.0',
+                     'mouse_filter = 2', 'theme_override_fonts/font = ExtResource("Font")',
+                     'theme_override_font_sizes/font_size = 12',
+                     'theme_override_colors/font_color = Color(1, 0.94, 0.76, 1)',
+                     'theme_override_colors/font_shadow_color = Color(0.09, 0.11, 0.20, 1)',
+                     'theme_override_constants/shadow_offset_y = 1',
+                     'theme_override_constants/shadow_offset_x = 1',
+                     f'text = "{sign}"', 'horizontal_alignment = 1','vertical_alignment = 1','']
+    node += ['[node name="Road" type="Node2D" parent="."]','']
+    for kind,speed,y,xs in [("Cab",-101,382,[415,1245,1830]),("Sedan",120,440,[150,895,1580])]:
+        for i,x in enumerate(xs):
+            node += [f'[node name="{kind}{i}" type="Sprite2D" parent="Road"]',
+                     f'position = Vector2({x}, {y})',f'texture = ExtResource("{kind}")',
+                     'self_modulate = Color(0.65, 0.66, 0.84, 1)','offset = Vector2(0, -27)',
+                     f'metadata/speed = {speed}','',
+                     f'[node name="Lights" type="Sprite2D" parent="Road/{kind}{i}"]',
+                     'texture = ExtResource("Lamps")','position = Vector2(0, -6)',
+                     'flip_h = '+str(speed>0).lower(),'']
+    node += ['[node name="Front" type="SubViewport" parent="."]','handle_input_locally = false',
              'world_2d = SubResource("TreeViewCanvas")','disable_3d = true','size = Vector2i(640, 360)',
              'transparent_bg = true','render_target_update_mode = 0','',
              '[node name="PaintedTrees" type="Node2D" parent="Front"]','',
-             '[node name="Architecture" type="Node3D" parent="Frame/Back/World"]','',
              '[node name="PaintedTrees" type="Node2D" parent="."]','',
-             '[node name="Footprints" type="Node2D" parent="."]','',
-             '[node name="ShopNames" type="Node2D" parent="."]','']
-    for name, model, x,y in ASSEMBLIES:
-        node += [f'[node name="{name}" parent="Frame/Back/World/Architecture" instance=ExtResource("{model}")]',
-                 f'position = {v3(x/32,0,(y-190)/(32*SIN))}','']
+             '[node name="Footprints" type="Node2D" parent="."]','']
     for i,(x,y) in enumerate(TREES):
         source = i if i<4 else (i-4)%3
         node += [f'[node name="PlaneTree{i}" type="Sprite2D" parent="PaintedTrees"]','texture_filter = 1',
@@ -465,129 +685,16 @@ def court():
                  f'position = Vector2({x}, {y})','collision_layer = 0','collision_mask = 0','',
                  f'[node name="Shape" type="CollisionShape2D" parent="Footprints/Trunk{i}"]',
                  'shape = SubResource("TrunkFoot")','']
-    for name,x,y,w,label in SIGNS:
-        node += [f'[node name="{name}" type="Label" parent="ShopNames"]',
-                 f'offset_left = {x-w//2}.0', f'offset_right = {x+w//2}.0',
-                 f'offset_top = {y}.0',f'offset_bottom = {y+16}.0',
-                 'mouse_filter = 2', 'theme_override_fonts/font = ExtResource("Font")',
-                 'theme_override_font_sizes/font_size = 11',
-                 'theme_override_colors/font_color = Color(1, 0.92, 0.73, 1)',
-                 'theme_override_colors/font_outline_color = Color(0.13, 0.15, 0.18, 1)',
-                 'theme_override_constants/outline_size = 3',
-                 f'text = "{label}"', 'horizontal_alignment = 1','vertical_alignment = 1','']
     (PARTS/"hotel_street_district.tscn").write_text("\n".join(ext+node))
 
 
-def paving_cells():
-    tiles = []
-    for y in range(5,12):
-        for x in range(60):
-            palette = {5:0,6:0,7:4,8:0,9:8,10:12,11:16}[y]
-            # Tree grates are centered on the authored footprints on an independent overlay below.
-            tiles.append((x,y,0,palette + (x*7+y*3)%4,0,0))
-    return b64encode(b"\0\0"+b"".join(pack("<hhhhhh",*tile) for tile in tiles)).decode()
-
-
-def paving():
-    art = ROOT / "assets/art/tilesets"
-    img = Image.new("RGBA",(32*20,32),"#283546")
-    for atlas_x in range(20):
-        style,v=divmod(atlas_x,4)
-        t=Image.new("RGBA",(32,32))
-        d=ImageDraw.Draw(t)
-        material=[["343f51","3c485c","455367","687486"],
-                  ["3b485a","43516a","576678","827b63"],
-                  ["2d4753","34555d","3e6469","8a9a89"],
-                  ["28374a","2f3e50","3c4b5c","718492"],
-                  ["283648","2f3b4d","3c495a","a3987f"]][style]
-        d.rectangle((0,0,31,31),fill="#"+material[1])
-        for j in range(33):
-            x,y=rng.randrange(32),rng.randrange(32)
-            d.line((x,y,x+rng.randrange(1,6),y),fill="#"+rng.choice(material[:3]))
-        if style==0 or style==1:
-            for yy in [0,16,31]:
-                d.line((0,yy,31,yy),fill="#"+material[0])
-                if yy!=31:
-                    d.line((0,yy+1,31,yy+1),fill="#"+material[2])
-            for x,y in [(0,0),(16,16)]:
-                d.line((x,y,x,y+15),fill="#"+material[0])
-        if style==1:
-            # A continuous narrow amber tactile seam and shallow channel at the sidewalk edge.
-            d.rectangle((0,26,32,30),fill="#"+material[3])
-            for x in range(1,32,4):
-                d.line((x,27,x+1,28),fill="#aba086")
-        if style==2:
-            d.rectangle((0,0,31,2),fill="#627679")
-            d.rectangle((0,30,31,31),fill="#29404a")
-            if v in (0,2):
-                d.line((4,5,27,5),fill="#829592")
-        if style==3:
-            d.rectangle((0,0,31,2),fill="#71808c")
-            d.line((0,3,31,3),fill="#48596a")
-            if v==0:
-                d.line((3,29,28,29),fill="#9e9a82")
-        if style==4 and v in (0,2):
-            d.line((8,10,31,10),fill="#727884")
-        for j in range(2):
-            x,y=rng.randrange(30),rng.randrange(6,30)
-            if style<4:
-                d.line((x,y,x+rng.randrange(1,8),y),fill=rng.choice(["#77858e","#808997","#697f8a","#8f887d"]))
-        img.paste(t,(atlas_x*32,0))
-    img.save(art/"hotel_street_paving.png",optimize=True)
-    r=['[gd_resource type="TileSet" format=3]','',
-       '[ext_resource type="Texture2D" path="res://assets/art/tilesets/hotel_street_paving.png" id="Wet"]','',
-       '[sub_resource type="TileSetAtlasSource" id="Atlas"]',
-       'texture = ExtResource("Wet")','texture_region_size = Vector2i(32,32)']
-    r.extend(f'{x}:0/0 = 0' for x in range(20))
-    r+=['','[resource]','tile_size = Vector2i(32,32)','sources/0 = SubResource("Atlas")','']
-    (ROOT/"assets/tilesets/hotel_street.tres").write_text("\n".join(r))
-
-
-def marks():
-    img=Image.new("RGBA",(1920,168))
-    d=ImageDraw.Draw(img)
-    for x,y in TREES:
-        y-=192
-        d.ellipse((x-38,y-7,x+27,y+13),fill=(16,24,40,74))
-        d.rectangle((x-19,y-9,x+19,y+9),fill="#556371",outline="#76848c")
-        for j in range(-16,19,4):
-            d.line((x+j,y-6,x+j,y+5),fill="#303b4b")
-        d.ellipse((x-9,y-6,x+9,y+7),fill="#383e4c")
-    for i,x in enumerate([228,322,416,720,880,1040,1200,1360,1520,1680,1840]):
-        # Broken colored light bars only under shop glazing, not across the whole atlas.
-        for j in range(34):
-            dy=rng.randint(4,133)
-            t=1-dy/141
-            width=round(rng.randint(11,62)*t)
-            u=x+rng.randint(-29,29)
-            c=(163,197,188) if x==1680 else (221,172,110)
-            d.line((u-width,dy,u+width,dy),fill=(*c,round((17+rng.randint(7,59))*t)),width=1+j%4//2)
-    for x in [456,515,1595,1651]:
-        d.line((x-22,124,x+22,124),fill="#8a9da2")
-        d.line((x-22,95,x+22,95),fill="#87949b")
-        d.line((x-22,95,x-22,103),fill="#87949b")
-        d.line((x-22,117,x-22,124),fill="#87949b")
-    for x in [103,590,760,930,1140,1355,1760]:
-        y=109
-        ink="#829f9e"
-        for w in [-10,10]:
-            d.ellipse((x+w-5,y-5,x+w+5,y+5),outline=ink)
-        d.line((x-10,y,x-2,y-7,x+10,y,x-10,y),fill=ink)
-        d.line((x-5,y-8,x+1,y-8),fill=ink)
-        d.line((x+10,y,x+6,y-10,x+11,y-10),fill=ink)
-    img.save(ROOT/"assets/art/tilesets/hotel_street_details.png",optimize=True)
-
-
-hotel()
-row_shop("NoodleHouse",0,"796f66","62534e","a8987d","8a564a","c5a579")
-row_shop("FlowerShop",1,"666f70","565f63","9a9d8b","49665d","95a580")
-row_shop("BookShop",2,"876b5e","69564e","a4947d","696178","c4a37b")
-row_shop("TeaHouse",0,"6b7778","53626a","9c9c8d","526569","b3a17d")
-row_shop("CornerBakery",3,"7f7163","695c58","b19d88","64495c","d6ac78")
-row_shop("Pharmacy",2,"677680","536371","9da89a","51697d","b6c2b6")
-lane_gate()
-seven()
-for i in range(3): tree(i)
-paving()
-marks()
-court()
+if __name__=="__main__":
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--write-scene",action="store_true",help="Rebuild the saved example placements too.")
+    args = parser.parse_args()
+    facades()
+    paving()
+    wet_markings()
+    lamps()
+    if args.write_scene:
+        stage()

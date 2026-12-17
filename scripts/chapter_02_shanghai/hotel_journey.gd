@@ -203,6 +203,8 @@ func _night_walk_hud() -> void:
 			game.art.marker = tip.x
 			game.art.marker_y = tip.y+58
 	game.art.night_price_guest = game.current.source=="S12-night-price-guest"
+	if game.art.night_price_guest:
+		game.art.marker_y = 209 # The actual passerby's feet, not the approach point at y=240.
 	game.art.story_npc = game.current.source in ["S12-night-cashier","S12-night-price-guest"]
 	game.art.encounters = []
 	if game.art.room=="S09-night-street":

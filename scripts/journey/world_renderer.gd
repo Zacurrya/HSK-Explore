@@ -86,7 +86,7 @@ func vertical_scroll() -> float:
 	if room=="day_documents":
 		return clampf(roundf(feet.y)-244,0,192)
 	if room=="S09-night-street":
-		return 0
+		return clampf(roundf(feet.y)-225,0,88)
 	return clampf(roundf(feet.y)-222,0,256) if room=="S03" else (clampf(roundf(feet.y)-222,0,360) if room=="S05" else 0.0)
 
 static func zone(source: String) -> int:

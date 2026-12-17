@@ -121,7 +121,11 @@ func tick(delta: float) -> void:
 			velocity.x += 76
 	var next = (game.art.feet + velocity*delta).clamp(Vector2(22,(186 if game.in_lobby else 185) if game.current.source=="S09-hotel" else 213),Vector2(game.art.limit(),313))
 	if game.art.room=="S09-night-street":
-		next = (game.art.feet+velocity*delta).clamp(Vector2(22,213),Vector2(1898,313))
+		var stride: Vector2 = velocity*delta
+		if not game.art.day.walks.path.is_empty():
+			# A rental bike at 30 fps travels farther than one navigation cell.
+			stride = stride.limit_length(game.art.feet.distance_to(game.destination))
+		next = (game.art.feet+stride).clamp(Vector2(22,213),Vector2(1898,313))
 	if game.art.room=="day_station_rank":
 		next.y = minf(next.y,258)
 	if game.art.room=="S09-curb":
@@ -302,7 +306,7 @@ func handle_input(event: InputEvent) -> void:
 	elif event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_V:
 		game._book()
 	elif (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT) or (
-			event is InputEventScreenTouch and event.pressed and game.art.room in ["S02","S02-water","day_welcome","day_documents","day_claim","S03","S04","S05","S07","maglev_longyang_platform","day_lujiazui","day_pearl_forecourt","day_pearl_lobby","day_pearl_deck","day_suzhou_garden","day_suzhou_pond"]):
+			event is InputEventScreenTouch and event.pressed and game.art.room in ["S02","S02-water","day_welcome","day_documents","day_claim","S03","S04","S05","S07","maglev_longyang_platform","S09-night-street","day_lujiazui","day_pearl_forecourt","day_pearl_lobby","day_pearl_deck","day_suzhou_garden","day_suzhou_pond"]):
 		corridor_detour.clear()
 		var point: Vector2 = game.get_global_transform_with_canvas().affine_inverse()*event.position + Vector2(game.art.scroll(),game.art.vertical_scroll())
 		var aisle := _bridge_aisle()
@@ -352,11 +356,27 @@ func handle_input(event: InputEvent) -> void:
 				game.destination = Vector2(448,245)
 			return
 		if game.art.room=="S09-night-street":
-			for neighbour in game.art.neighbours:
-				if absf(neighbour.x-point.x)<22 and point.y<=neighbour.y:
-					game.destination = Vector2(neighbour.x-32,241)
-					return
-			game.destination = point.clamp(Vector2(22,213),Vector2(1898,313))
+			var target := point.clamp(Vector2(22,213),Vector2(1898,313))
+			if game.current.source in ["S12-night-street","S12-night-home"] and absf(point.x-game.current.x)<40 and point.y<=game.current.y+8:
+				target = Vector2(game.current.x,game.current.y)
+			else:
+				for neighbour in game.art.neighbours:
+					if absf(neighbour.x-point.x)<22 and point.y<=neighbour.y:
+						target = Vector2(neighbour.x-32,241)
+						break
+			game.art.day.walks.path.clear()
+			game.destination = target
+			# Keep unobstructed taps exact. A long tap across the street must
+			# route around the same ten authored grates as keyboard movement.
+			var street: Node2D = game.art.locations.hotel_street_stage()
+			if street != null:
+				var span := Rect2(game.art.feet,target-game.art.feet).abs().grow(2)
+				for tree in street.footprint_rects:
+					if span.intersects(tree):
+						game.art.day.walks.path = game.art.locations.walk_grid_path(
+							game.art.feet,target,Rect2(22,213,1877,101),street.footprint_rects,standing_footing(),Vector2(1920,320))
+						game.destination = game.art.day.walks.waypoint(game.art.feet)
+						break
 			return
 		if game.current.get("source","").begins_with("S12-night"):
 			game.destination = point.clamp(Vector2(22,213),Vector2(game.art.limit(),313))
