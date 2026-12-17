@@ -44,7 +44,7 @@ func tick(delta: float) -> void:
 			game.art.room = "maglev_cabin"
 			game.art.feet = game.art.location_point("SpawnPoints/PlayerSeat",Vector2(238,155))
 			game.maglev_phase = MaglevPhase.CABIN
-			game._question()
+			game.maglev_lesson.look_out()
 		return
 	if not game.walking:
 		return
@@ -302,7 +302,7 @@ func handle_input(event: InputEvent) -> void:
 	elif event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_V:
 		game._book()
 	elif (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT) or (
-			event is InputEventScreenTouch and event.pressed and game.art.room in ["S02","S02-water","day_welcome","day_documents","day_claim","S03","S04","S05","S07","day_lujiazui","day_pearl_forecourt","day_pearl_lobby","day_pearl_deck","day_suzhou_garden","day_suzhou_pond"]):
+			event is InputEventScreenTouch and event.pressed and game.art.room in ["S02","S02-water","day_welcome","day_documents","day_claim","S03","S04","S05","S07","maglev_longyang_platform","day_lujiazui","day_pearl_forecourt","day_pearl_lobby","day_pearl_deck","day_suzhou_garden","day_suzhou_pond"]):
 		corridor_detour.clear()
 		var point: Vector2 = game.get_global_transform_with_canvas().affine_inverse()*event.position + Vector2(game.art.scroll(),game.art.vertical_scroll())
 		var aisle := _bridge_aisle()

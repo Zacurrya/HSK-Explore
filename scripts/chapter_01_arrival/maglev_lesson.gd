@@ -1,4 +1,5 @@
 extends RefCounted
+const WindowShot := preload("res://scenes/chapter_01_arrival/maglev_chuansha_window.tscn")
 ## S08 cabin dialogue and staging. The seat map itself lives in maglev_cabin.tscn.
 var game
 var order_prompt := 0
@@ -6,6 +7,18 @@ var order_assisted := false
 
 func _init(host) -> void:
 	game = host
+
+func look_out() -> void:
+	game._clear()
+	_cabin_cue("window")
+	var shot := WindowShot.instantiate()
+	game.ui.add_child(shot)
+	shot.finished.connect(game._question)
+	game._panel(Rect2(33,269,238,42))
+	game._label("川沙  CHUANSHA · PUDONG",Rect2(43,274,218,18),12,game.MINT)
+	game._label("Along Yingbin Expressway",Rect2(43,292,218,16),10)
+	var skip: Button = game._button("Skip view",Rect2(493,271,112,33),shot.close,true)
+	game.chat_primary = skip
 
 func window(line: Array, after_action: bool) -> void:
 	_cabin_cue("fast" if after_action else "window")
@@ -158,4 +171,4 @@ func _service_reply(reply: Dictionary) -> void:
 
 func _service_handoff(reply: Dictionary) -> void:
 	_cabin_cue("leave")
-	game._beat(reply.result,game._next,"Longyang Road")
+	game._beat(reply.result,game.transit_journey.maglev_arrival,"Longyang Road")

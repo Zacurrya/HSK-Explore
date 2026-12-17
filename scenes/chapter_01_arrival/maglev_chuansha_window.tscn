@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/chapter_01_arrival/maglev_chuansha_window.gd" id="Window"]
+[ext_resource type="Texture2D" path="res://assets/art/cinematics/arrival/maglev_chuansha_land.png" id="Land"]
+[ext_resource type="Texture2D" path="res://assets/art/cinematics/arrival/maglev_chuansha_guideway.png" id="Guideway"]
+[ext_resource type="Texture2D" path="res://assets/art/cinematics/arrival/maglev_chuansha_frame.png" id="Frame"]
+
+[node name="ChuanshaWindow" type="Control"]
+offset_right = 640.0
+offset_bottom = 360.0
+clip_contents = true
+mouse_filter = 2
+texture_filter = 1
+script = ExtResource("Window")
+
+[node name="Exterior" type="Sprite2D" parent="."]
+position = Vector2(-70,0)
+centered = false
+texture = ExtResource("Land")
+
+[node name="Guideway" type="Sprite2D" parent="."]
+position = Vector2(-12,0)
+centered = false
+texture = ExtResource("Guideway")
+
+[node name="WindowFrame" type="Sprite2D" parent="."]
+centered = false
+texture = ExtResource("Frame")
+
+[node name="CameraEnd" type="Node2D" parent="."]
+
+[node name="Exterior" type="Marker2D" parent="CameraEnd"]
+position = Vector2(-230,0)
+
+[node name="Guideway" type="Marker2D" parent="CameraEnd"]
+position = Vector2(-425,0)

@@ -326,6 +326,8 @@ func _draw() -> void:
 			paint_rect(Rect2(x,267,29,3),Color("#76d8ae"))
 	if room=="maglev_cabin":
 		return
+	if room=="maglev_longyang_platform" and is_instance_valid(locations.current) and not locations.current.traveller_visible:
+		return
 	var in_hall := room=="S02-water" and offset>=640
 	if in_hall:
 		traffic.fixtures(self)

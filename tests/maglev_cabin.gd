@@ -40,27 +40,76 @@ func _snap(id: String) -> void:
 	assert(image.save_png(OS.get_environment("SNAP")+id+".png")==OK)
 
 func _window_motion() -> void:
-	if not OS.has_environment("SNAP"):
-		return
-	await RenderingServer.frame_post_draw
-	var a := root.get_texture().get_image()
-	await create_timer(.24).timeout
-	await RenderingServer.frame_post_draw
-	var b := root.get_texture().get_image()
-	var scale := Vector2(viewport_size)/Vector2(640,360)
-	for center: int in [43,596]:
-		var changed := 0
-		for x in range(center-15,center+15):
-			for y in range(118,144):
-				var at := Vector2i(Vector2(x,y)*scale)
-				if a.get_pixelv(at)!=b.get_pixelv(at):
-					changed+=1
-		assert(changed>150,"The landscape should move independently behind each pane.")
-	for x: int in [6,82,556,636]:
-		var frame := Vector2i(Vector2(x,132)*scale)
-		assert(a.get_pixelv(frame)==b.get_pixelv(frame),"Window moulding must stay fixed.")
+	var shot := game.ui.get_node("ChuanshaWindow") as Control
+	var exterior := shot.get_node("Exterior") as Sprite2D
+	var guideway := shot.get_node("Guideway") as Sprite2D
+	var frame := shot.get_node("WindowFrame") as Sprite2D
+	var far_x := exterior.position.x
+	var near_x := guideway.position.x
+	var fixed := frame.position
+	await create_timer(.25).timeout
+	assert(guideway.position.x-near_x < exterior.position.x-far_x)
+	assert(exterior.position.x<far_x and frame.position==fixed)
+	if OS.has_environment("SNAP"):
+		await _snap("00-chuansha")
+		await create_timer(.48).timeout
+		await _snap("00b-chuansha-pan")
 
-func _board() -> void:
+func _wait_until(check: Callable, error: String) -> void:
+	for i in range(140):
+		if check.call():
+			return
+		await create_timer(.05).timeout
+	assert(false,error)
+
+func _walk_by(action: String, duration: float) -> void:
+	Input.action_press(action)
+	await create_timer(duration).timeout
+	Input.action_release(action)
+
+func _platform(order: int) -> void:
+	var room := "maglev_longyang_platform"
+	await _wait_until(func():return game.art.room==room and not game.fade.busy,"The train never reached Longyang.")
+	var stage: Node2D = game.art.locations.current
+	var dock: Marker2D = stage.get_node("Objectives/CarTwoSill")
+	assert(game.current.source=="S09-metro" and game.art.reader.state=="")
+	assert(game.book.file.get_value("book","maglev_arrival_stage","")=="platform")
+	assert(stage.has_node("Environment/Paving") and stage.has_node("Environment/TactileStrip") and not stage.has_node("Environment/Reader"))
+	assert(not game.walking and not stage.traveller_visible and not stage.docked)
+	var first: Vector2 = stage.sill()
+	assert(first.x > dock.position.x+260)
+	if order==0:
+		await _snap("08-longyang-approach")
+		await create_timer(.65).timeout
+		assert(stage.sill().x<first.x and not stage.docked)
+		assert(is_equal_approx(stage.sill().y,first.y))
+		await _snap("08b-longyang-roll-in")
+	else:
+		await _tap("Skip arrival")
+	await _wait_until(func():return game.walking and not game.fade.busy,"Arrival did not restore movement.")
+	assert(stage.docked and stage.traveller_visible and not stage.leaf.visible)
+	assert(stage.sill().distance_to(dock.position)<1.0,"Car two did not align with the authored threshold.")
+	assert(game.art.feet == stage.get_node("SpawnPoints/PlatformLanding").position)
+	if order==0:
+		await _snap("09-longyang-alighted")
+		await _walk_by("ui_up",.65)
+		assert(game.art.feet.y>=229.0 and game.art.feet.y<246.0,"Keyboard did not reach the safe edge: "+str(game.art.feet))
+		await _walk_by("ui_down",.25)
+		var aim := stage.get_node("Exits/ToTransfer") as Marker2D
+		var touch := InputEventScreenTouch.new()
+		touch.pressed = true
+		touch.position = aim.position + game.position
+		game.player_motion.handle_input(touch)
+		await _wait_until(func():return game._near(),"Touch could not route through the platform to the stairs.")
+		await _snap("10-longyang-transfer-stairs")
+	else:
+		game.destination = stage.get_node("Exits/ToTransfer").position
+		await _wait_until(func():return game._near(),"Tap route did not reach the exit stairs.")
+	game._interact()
+	await _wait_until(func():return game.art.room=="S09-line2-approach" and not game.fade.busy,"Missing transfer landing.")
+	assert(game.walking and game.art.reader.state=="")
+	assert(game.book.file.get_value("book","maglev_arrival_stage","")=="transfer")
+func _board(order: int) -> void:
 	var art = game.art
 	art._process(0)
 	game.stop = game.book.route.stops.find_custom(func(item): return item.source=="S08")
@@ -89,16 +138,17 @@ func _board() -> void:
 	assert(coach.get_node("Environment/PortRack").position.x+coach.get_node("Environment/PortRack").texture.get_width()==door.position.x)
 	assert(coach.get_node("Environment/StarboardRack").position.x==door.position.x+door.texture.get_width())
 	assert(coach.get_node("Objectives/ServeRow").position.x==door.position.x+door.texture.get_width()/2.0)
-	for row in [1,2,3]:
-		var left: Sprite2D = coach.get_node("Environment/LeftWindow%d/Pudong"%row)
-		var right: Sprite2D = coach.get_node("Environment/RightWindow%d/Pudong"%row)
-		assert(left.material.get_shader_parameter("motion") == -right.material.get_shader_parameter("motion"))
-		assert(left.region_rect.size == Vector2(54,70) and left.region_rect == right.region_rect)
-		var frame: Sprite2D = coach.get_node("Environment/LeftWindow%d/Frame"%row)
-		assert(frame.texture.get_size()==Vector2(88,98))
+	assert(coach.has_node("Environment/PortSideWall") and coach.has_node("Environment/StarboardSideWall"))
+	assert(coach.find_children("*Window*","Node",true,false).is_empty())
+	if order==0:
+		await _window_motion()
+		await _wait_until(func():return _button("Continue")!=null,"Window shot did not advance automatically.")
+	else:
+		await _tap("Skip view")
+	assert(game.ui.get_node_or_null("ChuanshaWindow")==null)
 
 func _round(order: int) -> void:
-	await _board()
+	await _board(order)
 	var coach = game.art.locations.current
 	var cart: Node2D = coach.get_node("NPCs/Service")
 	var seats: Node2D = coach.get_node("NPCs/Player")
@@ -107,7 +157,6 @@ func _round(order: int) -> void:
 	var full: bool = order==0
 	if full:
 		await _snap("01-child")
-		await _window_motion()
 	await _tap("Continue")
 	assert(coach.phase=="fast" and coach.get_node("NPCs/Girl/Speech").visible)
 	assert(_button("Pronunciation"))
@@ -203,6 +252,7 @@ func _round(order: int) -> void:
 		await create_timer(.57).timeout
 		assert(cart.position.y>counter.position.y and cart.position.x==counter.position.x)
 	await _tap("Longyang Road")
+	await _platform(order)
 	assert(game.current.source=="S09-metro" and game.art.room=="S09-line2-approach")
 	assert(game.walking and game.book.checkpoint()==game.stop)
 	print("S08 ",selection.item,": recall, intent, voiced Mandarin-only quiz, single score or hint, handoff and Longyang passed at ",viewport_size)
@@ -249,5 +299,24 @@ func _run() -> void:
 	assert(not restored.records.has("面包") and not restored.records.has("包"))
 	assert(restored.route.stops[restored.checkpoint()].source=="S09-metro")
 	game.queue_free()
+	await process_frame
+	for state in ["platform","transfer",""]:
+		var prior := Book.new()
+		if state.is_empty():
+			prior.file.erase_section_key("book","maglev_arrival_stage")
+		else:
+			prior.file.set_value("book","maglev_arrival_stage",state)
+		prior.save()
+		game = load(JOURNEY).instantiate()
+		game.resume = true
+		root.add_child(game)
+		await process_frame
+		var expect: String = {"platform":"maglev_longyang_platform", "transfer":"S09-line2-approach","":"S09-metro"}[state]
+		assert(game.walking and game.art.room==expect and game.book.player_name=="Bao")
+		assert(game.art.reader.state==("machine" if state.is_empty() else ""))
+		assert(game.book.checkpoint()==game.stop and game.art.picked)
+		game.queue_free()
+		await process_frame
 	await create_timer(1.6).timeout
+	print("Longyang platform, transfer and legacy ticket-hall saves each resumed in place.")
 	quit()

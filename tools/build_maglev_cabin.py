@@ -14,10 +14,8 @@ ROOT = Path(__file__).resolve().parents[1]
 TILE = 'assets/art/tilesets/maglev_cabin.png'
 SET = 'assets/tilesets/maglev_cabin.tres'
 PARTS = 'assets/art/props/maglev_cabin/'
-WINDOW = 'assets/art/backgrounds/maglev_cabin_lights.png'
 SCENE = 'scenes/chapter_01_arrival/maglev_cabin.tscn'
 SHELL = 'scripts/chapter_01_arrival/maglev_cabin.gd'
-GLASS = 'scripts/chapter_01_arrival/maglev_window.gdshader'
 R = Random(202)
 INK, DARK, MID = '#151831', '#293454', '#495875'
 STEEL, SILVER, WARM, IVORY = '#7d90ac', '#bcc8d1', '#f5e8cb', '#fff6df'
@@ -224,56 +222,25 @@ def shelf():
     save(PARTS+'vestibule.png')
 
 
-def windows():
-    # A repeating original night strip with two independent depth planes.
-    canvas(640,152,'#23234d')
-    for y,c in ((8,'#2e2d58'),(20,'#484073'),(30,'#654b7e'),(39,'#b16980'),(48,'#ed9076'),(57,'#f5ad83')):
-        rect(0,y,639,75,c)
-    for n in range(120): mark(R.randrange(640),R.randrange(30),'#607497')
-    for i in range(0,640,7): rect(i,R.randrange(25,53),i+6,74,'#503f6b')
-    for x in range(1,640,22):
-        y=R.randrange(15,58)
-        rect(x,y,x+17,75,DARK)
-        rect(x+3,y-3,x+14,y,INK)
-        rect(x,y+1,x+3,71,'#434568')
-        for dy in range(y+4,71,4):
-            for dx in range(x+2,x+17,4):
-                line([(dx,dy),(dx+1,dy)],R.choice([STEEL,MID,DARK,DARK,CREAM,'#bc8e88']))
-    rect(0,76,639,151,'#00000000')
-    for x in range(0,640,16):
-        y=R.randrange(119,138)
-        rect(x,y,x+16,151,INK)
-        rect(x+2,y+2,x+14,y+3,MID)
-        for dx in range(x+2,x+16,4): rect(dx,y+6,dx+1,y+7,R.choice([AQUA,SUN,STEEL]))
-    rect(0,140,639,141,STEEL)
-    rect(0,143,639,145,MID)
-    for x in range(8,640,64):
-        rect(x,115,x+1,141,INK)
-        rect(x-2,113,x+3,114,GOLD)
-        rect(x-1,112,x+2,113,IVORY)
-        rect(x+19,148,x+46,148,SUN)
-    save(WINDOW)
-    canvas(88,98,'#718592')
-    # A continuous off-white wall moulding, not six free-floating picture
-    # frames. The glass recess is deeper on the aisle-facing edge.
-    rect(0,0,5,97,'#445e73')
-    rect(5,0,75,97,'#a7bbc1')
-    poly([(12,0),(78,0),(77,97),(12,97)],'#d8e1d9')
-    poly([(77,0),(87,0),(87,97),(78,97)],'#9bafb5')
-    rect(84,0,87,97,'#566f83')
-    rect(86,0,87,97,'#3e5770')
-    line([(6,0),(80,0)],'#c6d1cf')
-    line([(8,97),(84,97)],'#879ca7')
-    poly([(15,11),(25,7),(69,17),(77,24),(76,73),(70,80),(24,91),(14,86),(10,77),(10,21)],'#879ca6')
-    poly([(17,14),(25,10),(66,20),(73,26),(73,71),(67,77),(24,87),(17,82),(13,75),(13,23)],'#394e64')
-    poly([(20,18),(26,14),(64,23),(69,27),(69,70),(64,74),(25,83),(19,79),(16,74),(16,25)],'#00000000')
-    # Glints live on the pane. Neither these nor the walls scroll with terrain.
-    line([(19,44),(38,20)],'#bcd5ee30',2)
-    line([(21,51),(45,23)],'#a7c6e61b')
-    line([(53,76),(68,62)],'#98bacd29')
-    line([(20,82),(25,85),(65,76)],'#598092')
-    line([(22,91),(72,81)],'#f5f0dd',2)
-    save(PARTS+'sill.png')
+def sidewall():
+    # Sectioned overhead carriage. The actual glass sits up on the wall
+    # and is intentionally invisible from directly above the seats.
+    canvas(88,360,'#465d72')
+    rect(0,0,11,359,INK)
+    rect(11,0,31,359,'#adbab9')
+    rect(12,0,15,359,'#758895')
+    rect(16,0,18,359,'#dedfd3')
+    rect(26,0,29,359,'#ccd2cc')
+    rect(31,0,34,359,'#788d95')
+    rect(34,0,37,359,'#516c7a')
+    rect(38,0,43,359,'#3c5165')
+    rect(44,0,85,359,'#556a7e')
+    rect(46,0,47,359,'#61798a')
+    for y in (79,177,275,359):
+        line([(13,y),(30,y)],'#a2b0b1')
+    for y in range(91,359,14):
+        rect(57,y,62,y+1,'#627689')
+    save(PARTS+'sidewall.png')
 
 
 def provisions():
@@ -340,14 +307,13 @@ def provisions():
 
 
 def scene():
-    resources = {'Kit':('TileSet',SET), 'Stage':('Script',SHELL),'WindowShader':('Shader',GLASS),'Lights':('Texture2D',WINDOW)}
+    resources = {'Kit':('TileSet',SET), 'Stage':('Script',SHELL)}
     body = ['''[node name="MaglevCabin" type="Node2D"]
 texture_filter = 1
 script = ExtResource("Stage")
 metadata/native_chunks = PackedStringArray("airport_floor", "native_maglev_cabin")
 metadata/world_origin_x = 0
 metadata/scroll_x = false''']
-    shades=[]
     def node(name,parent=".",kind="Node2D",x=0,y=0,extra=''):
         s=f'[node name="{name}" type="{kind}" parent="{parent}"]'
         if x or y: s += f'\nposition = Vector2({x}, {y})'
@@ -363,24 +329,10 @@ metadata/scroll_x = false''']
         for x,idx in enumerate([7,0,0,0,0,0,0,0,2,3,4,5,0,0,0,0,0,0,0,0]):
             data.extend(pack('<hhhhhh',x,y,0,idx,0,0))
     node('Carpet','Environment','TileMapLayer',extra=f'tile_map_data = PackedByteArray("{b64encode(data).decode()}")\ntile_set = ExtResource("Kit")')
+    part('Environment','PortSideWall','sidewall',0,0)
+    part('Environment','StarboardSideWall','sidewall',552,0,'flip_h = true')
     for name,x,part_name in [('PortRack',0,'left_rack'),('StarboardRack',392,'right_rack')]:
         part('Environment',name,part_name,x,0)
-    for row in range(3):
-        for side,start in (('Left',0),('Right',552)):
-            name=f'{side}Window{row+1}'
-            mirror=side=='Right'
-            shades.append(f'''[sub_resource type="ShaderMaterial" id="{name}"]
-shader = ExtResource("WindowShader")
-shader_parameter/phase = {(row*89+315*int(mirror))/640.0}
-shader_parameter/motion = {1.0 if mirror else -1.0}''')
-            node(name,'Environment','Node2D',start,84+row*98)
-            parent='Environment/'+name
-            node('Pudong',parent,'Sprite2D',18 if mirror else 16,14,f'''material = SubResource("{name}")
-texture = ExtResource("Lights")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 54, 70)''')
-            part(parent,'Frame','sill',0,0,'flip_h = true' if mirror else '')
     node('NPCs')
     seats=[
         ('Girl',[1,0,3,0,1,0,3]), ('Mother',[1,0,1,0,4,1,0]), ('Player',[]),
@@ -435,7 +387,7 @@ region_rect = Rect2(0, 0, 64, 96)''')
     node('ServeRow','Objectives','Marker2D',320,124)
     node('ContinueDownAisle','Exits','Marker2D',320,425)
     header = ['[gd_scene format=3 uid="uid://brfewc45g6o30"]','\n'.join(f'[ext_resource type="{kind}" path="res://{path}" id="{tag}"]' for tag,(kind,path) in resources.items())]
-    (ROOT/SCENE).write_text('\n\n'.join(header+shades+body)+'\n')
+    (ROOT/SCENE).write_text('\n\n'.join(header+body)+'\n')
 
 
 if __name__=='__main__':
@@ -446,6 +398,6 @@ if __name__=='__main__':
     tilekit()
     armchairs()
     shelf()
-    windows()
+    sidewall()
     provisions()
     scene()

@@ -123,6 +123,9 @@ func _test() -> void:
 	journey._process(0.1)
 	art._process(0)
 	assert(art.ride<0 and art.room=="maglev_cabin" and journey.maglev_phase==journey.MaglevPhase.CABIN)
+	var cutaway: Control = journey.ui.get_node("ChuanshaWindow")
+	assert(is_instance_valid(cutaway))
+	cutaway.close()
 
 	art.room="S09-metro"
 	assert(art.locations.current.has_node("Environment/Reader/Tap"))

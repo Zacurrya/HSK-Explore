@@ -136,6 +136,8 @@ func _ready() -> void:
 		art.feet.x = Art.zone(book.route.stops[stop].source)*640+52
 		art.picked = stop >= book.route.stops.find_custom(func(s): return s.source == "S06")
 		_enter()
+		if current.source=="S09-metro":
+			transit_journey.restore_longyang()
 		if book.file.get_value("book","checked_in",false):
 			stop = book.route.stops.size()
 			_set_lobby()
@@ -521,6 +523,8 @@ func _hud() -> void:
 		art.marker_y = place.y + 58.0
 	elif art.room in ["S09-metro","S09-exit"]:
 		art.marker_y = 206 if art.reader.state=="ticket" else 168
+	elif art.room==transit_journey.LONGYANG_PLATFORM:
+		art.marker_y = current.y
 	if current.source == "S09-hotel":
 		art.marker_y = 128 if in_lobby else 184
 	elif current.source in ["S03","S04"]:

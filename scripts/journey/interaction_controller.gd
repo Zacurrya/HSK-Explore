@@ -51,7 +51,7 @@ func _near() -> bool:
 			return not game.transit_journey._line2_connector().is_empty()
 		var aim = game.art.location_point("Exits/ToStreet",Vector2(game.current.x,234)) if game.art.reader.state=="open" else game.art.reader.target(game.art)
 		return game.art.feet.distance_to(aim)<38
-	if game.art.room in ["S09-line2-approach","S09-nanjing-platform"]:
+	if game.art.room in ["S09-line2-approach","S09-nanjing-platform","maglev_longyang_platform"]:
 		return game.art.feet.distance_to(Vector2(game.current.x,game.current.y))<38
 	if game.art.room=="S09-curb":
 		return game.art.cab_time>=4.1 and game.art.feet.distance_to(Vector2(game.current.x,252))<53
@@ -203,6 +203,8 @@ func _interact() -> void:
 		elif game.current.get("at_guide",false):
 			game.chapter.game = game
 			game.chapter.run(game.book.route.discount_lesson,0,game._enter)
+		elif game.art.room=="maglev_longyang_platform":
+			game.transit_journey.leave_longyang_platform()
 		elif game.art.room=="S09-line2-approach":
 			game._clear()
 			game._cross_exit(game.transit_journey._line2_ticket_hall)

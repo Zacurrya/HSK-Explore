@@ -2,11 +2,9 @@
 
 [ext_resource type="TileSet" path="res://assets/tilesets/maglev_cabin.tres" id="Kit"]
 [ext_resource type="Script" path="res://scripts/chapter_01_arrival/maglev_cabin.gd" id="Stage"]
-[ext_resource type="Shader" path="res://scripts/chapter_01_arrival/maglev_window.gdshader" id="WindowShader"]
-[ext_resource type="Texture2D" path="res://assets/art/backgrounds/maglev_cabin_lights.png" id="Lights"]
+[ext_resource type="Texture2D" path="res://assets/art/props/maglev_cabin/sidewall.png" id="sidewall"]
 [ext_resource type="Texture2D" path="res://assets/art/props/maglev_cabin/left_rack.png" id="left_rack"]
 [ext_resource type="Texture2D" path="res://assets/art/props/maglev_cabin/right_rack.png" id="right_rack"]
-[ext_resource type="Texture2D" path="res://assets/art/props/maglev_cabin/sill.png" id="sill"]
 [ext_resource type="Texture2D" path="res://assets/art/props/maglev_cabin/seat.png" id="seat"]
 [ext_resource type="Texture2D" path="res://assets/art/props/maglev_cabin/small_pose.png" id="small_pose"]
 [ext_resource type="Texture2D" path="res://assets/art/props/maglev_cabin/ribbon.png" id="ribbon"]
@@ -22,36 +20,6 @@
 [ext_resource type="Texture2D" path="res://assets/art/props/maglev_cabin/cart.png" id="cart"]
 [ext_resource type="Texture2D" path="res://assets/art/props/maglev_cabin/vestibule.png" id="vestibule"]
 
-[sub_resource type="ShaderMaterial" id="LeftWindow1"]
-shader = ExtResource("WindowShader")
-shader_parameter/phase = 0.0
-shader_parameter/motion = -1.0
-
-[sub_resource type="ShaderMaterial" id="RightWindow1"]
-shader = ExtResource("WindowShader")
-shader_parameter/phase = 0.4921875
-shader_parameter/motion = 1.0
-
-[sub_resource type="ShaderMaterial" id="LeftWindow2"]
-shader = ExtResource("WindowShader")
-shader_parameter/phase = 0.1390625
-shader_parameter/motion = -1.0
-
-[sub_resource type="ShaderMaterial" id="RightWindow2"]
-shader = ExtResource("WindowShader")
-shader_parameter/phase = 0.63125
-shader_parameter/motion = 1.0
-
-[sub_resource type="ShaderMaterial" id="LeftWindow3"]
-shader = ExtResource("WindowShader")
-shader_parameter/phase = 0.278125
-shader_parameter/motion = -1.0
-
-[sub_resource type="ShaderMaterial" id="RightWindow3"]
-shader = ExtResource("WindowShader")
-shader_parameter/phase = 0.7703125
-shader_parameter/motion = 1.0
-
 [node name="MaglevCabin" type="Node2D"]
 texture_filter = 1
 script = ExtResource("Stage")
@@ -65,6 +33,16 @@ metadata/scroll_x = false
 tile_map_data = PackedByteArray("AAAAAAAAAAAHAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAIAAAAAAACAAAAAAAJAAAAAAADAAAAAAAKAAAAAAAEAAAAAAALAAAAAAAFAAAAAAAMAAAAAAAAAAAAAAANAAAAAAAAAAAAAAAOAAAAAAAAAAAAAAAPAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAARAAAAAAAAAAAAAAASAAAAAAAAAAAAAAATAAAAAAAAAAAAAAAAAAEAAAAHAAAAAAABAAEAAAAAAAAAAAACAAEAAAAAAAAAAAADAAEAAAAAAAAAAAAEAAEAAAAAAAAAAAAFAAEAAAAAAAAAAAAGAAEAAAAAAAAAAAAHAAEAAAAAAAAAAAAIAAEAAAACAAAAAAAJAAEAAAADAAAAAAAKAAEAAAAEAAAAAAALAAEAAAAFAAAAAAAMAAEAAAAAAAAAAAANAAEAAAAAAAAAAAAOAAEAAAAAAAAAAAAPAAEAAAAAAAAAAAAQAAEAAAAAAAAAAAARAAEAAAAAAAAAAAASAAEAAAAAAAAAAAATAAEAAAAAAAAAAAAAAAIAAAAHAAAAAAABAAIAAAAAAAAAAAACAAIAAAAAAAAAAAADAAIAAAAAAAAAAAAEAAIAAAAAAAAAAAAFAAIAAAAAAAAAAAAGAAIAAAAAAAAAAAAHAAIAAAAAAAAAAAAIAAIAAAACAAAAAAAJAAIAAAADAAAAAAAKAAIAAAAEAAAAAAALAAIAAAAFAAAAAAAMAAIAAAAAAAAAAAANAAIAAAAAAAAAAAAOAAIAAAAAAAAAAAAPAAIAAAAAAAAAAAAQAAIAAAAAAAAAAAARAAIAAAAAAAAAAAASAAIAAAAAAAAAAAATAAIAAAAAAAAAAAAAAAMAAAAHAAAAAAABAAMAAAAAAAAAAAACAAMAAAAAAAAAAAADAAMAAAAAAAAAAAAEAAMAAAAAAAAAAAAFAAMAAAAAAAAAAAAGAAMAAAAAAAAAAAAHAAMAAAAAAAAAAAAIAAMAAAACAAAAAAAJAAMAAAADAAAAAAAKAAMAAAAEAAAAAAALAAMAAAAFAAAAAAAMAAMAAAAAAAAAAAANAAMAAAAAAAAAAAAOAAMAAAAAAAAAAAAPAAMAAAAAAAAAAAAQAAMAAAAAAAAAAAARAAMAAAAAAAAAAAASAAMAAAAAAAAAAAATAAMAAAAAAAAAAAAAAAQAAAAHAAAAAAABAAQAAAAAAAAAAAACAAQAAAAAAAAAAAADAAQAAAAAAAAAAAAEAAQAAAAAAAAAAAAFAAQAAAAAAAAAAAAGAAQAAAAAAAAAAAAHAAQAAAAAAAAAAAAIAAQAAAACAAAAAAAJAAQAAAADAAAAAAAKAAQAAAAEAAAAAAALAAQAAAAFAAAAAAAMAAQAAAAAAAAAAAANAAQAAAAAAAAAAAAOAAQAAAAAAAAAAAAPAAQAAAAAAAAAAAAQAAQAAAAAAAAAAAARAAQAAAAAAAAAAAASAAQAAAAAAAAAAAATAAQAAAAAAAAAAAAAAAUAAAAHAAAAAAABAAUAAAAAAAAAAAACAAUAAAAAAAAAAAADAAUAAAAAAAAAAAAEAAUAAAAAAAAAAAAFAAUAAAAAAAAAAAAGAAUAAAAAAAAAAAAHAAUAAAAAAAAAAAAIAAUAAAACAAAAAAAJAAUAAAADAAAAAAAKAAUAAAAEAAAAAAALAAUAAAAFAAAAAAAMAAUAAAAAAAAAAAANAAUAAAAAAAAAAAAOAAUAAAAAAAAAAAAPAAUAAAAAAAAAAAAQAAUAAAAAAAAAAAARAAUAAAAAAAAAAAASAAUAAAAAAAAAAAATAAUAAAAAAAAAAAAAAAYAAAAHAAAAAAABAAYAAAAAAAAAAAACAAYAAAAAAAAAAAADAAYAAAAAAAAAAAAEAAYAAAAAAAAAAAAFAAYAAAAAAAAAAAAGAAYAAAAAAAAAAAAHAAYAAAAAAAAAAAAIAAYAAAACAAAAAAAJAAYAAAADAAAAAAAKAAYAAAAEAAAAAAALAAYAAAAFAAAAAAAMAAYAAAAAAAAAAAANAAYAAAAAAAAAAAAOAAYAAAAAAAAAAAAPAAYAAAAAAAAAAAAQAAYAAAAAAAAAAAARAAYAAAAAAAAAAAASAAYAAAAAAAAAAAATAAYAAAAAAAAAAAAAAAcAAAAHAAAAAAABAAcAAAAAAAAAAAACAAcAAAAAAAAAAAADAAcAAAAAAAAAAAAEAAcAAAAAAAAAAAAFAAcAAAAAAAAAAAAGAAcAAAAAAAAAAAAHAAcAAAAAAAAAAAAIAAcAAAACAAAAAAAJAAcAAAADAAAAAAAKAAcAAAAEAAAAAAALAAcAAAAFAAAAAAAMAAcAAAAAAAAAAAANAAcAAAAAAAAAAAAOAAcAAAAAAAAAAAAPAAcAAAAAAAAAAAAQAAcAAAAAAAAAAAARAAcAAAAAAAAAAAASAAcAAAAAAAAAAAATAAcAAAAAAAAAAAAAAAgAAAAHAAAAAAABAAgAAAAAAAAAAAACAAgAAAAAAAAAAAADAAgAAAAAAAAAAAAEAAgAAAAAAAAAAAAFAAgAAAAAAAAAAAAGAAgAAAAAAAAAAAAHAAgAAAAAAAAAAAAIAAgAAAACAAAAAAAJAAgAAAADAAAAAAAKAAgAAAAEAAAAAAALAAgAAAAFAAAAAAAMAAgAAAAAAAAAAAANAAgAAAAAAAAAAAAOAAgAAAAAAAAAAAAPAAgAAAAAAAAAAAAQAAgAAAAAAAAAAAARAAgAAAAAAAAAAAASAAgAAAAAAAAAAAATAAgAAAAAAAAAAAAAAAkAAAAHAAAAAAABAAkAAAAAAAAAAAACAAkAAAAAAAAAAAADAAkAAAAAAAAAAAAEAAkAAAAAAAAAAAAFAAkAAAAAAAAAAAAGAAkAAAAAAAAAAAAHAAkAAAAAAAAAAAAIAAkAAAACAAAAAAAJAAkAAAADAAAAAAAKAAkAAAAEAAAAAAALAAkAAAAFAAAAAAAMAAkAAAAAAAAAAAANAAkAAAAAAAAAAAAOAAkAAAAAAAAAAAAPAAkAAAAAAAAAAAAQAAkAAAAAAAAAAAARAAkAAAAAAAAAAAASAAkAAAAAAAAAAAATAAkAAAAAAAAAAAAAAAoAAAAHAAAAAAABAAoAAAAAAAAAAAACAAoAAAAAAAAAAAADAAoAAAAAAAAAAAAEAAoAAAAAAAAAAAAFAAoAAAAAAAAAAAAGAAoAAAAAAAAAAAAHAAoAAAAAAAAAAAAIAAoAAAACAAAAAAAJAAoAAAADAAAAAAAKAAoAAAAEAAAAAAALAAoAAAAFAAAAAAAMAAoAAAAAAAAAAAANAAoAAAAAAAAAAAAOAAoAAAAAAAAAAAAPAAoAAAAAAAAAAAAQAAoAAAAAAAAAAAARAAoAAAAAAAAAAAASAAoAAAAAAAAAAAATAAoAAAAAAAAAAAAAAAsAAAAHAAAAAAABAAsAAAAAAAAAAAACAAsAAAAAAAAAAAADAAsAAAAAAAAAAAAEAAsAAAAAAAAAAAAFAAsAAAAAAAAAAAAGAAsAAAAAAAAAAAAHAAsAAAAAAAAAAAAIAAsAAAACAAAAAAAJAAsAAAADAAAAAAAKAAsAAAAEAAAAAAALAAsAAAAFAAAAAAAMAAsAAAAAAAAAAAANAAsAAAAAAAAAAAAOAAsAAAAAAAAAAAAPAAsAAAAAAAAAAAAQAAsAAAAAAAAAAAARAAsAAAAAAAAAAAASAAsAAAAAAAAAAAATAAsAAAAAAAAAAAA=")
 tile_set = ExtResource("Kit")
 
+[node name="PortSideWall" type="Sprite2D" parent="Environment"]
+texture = ExtResource("sidewall")
+centered = false
+
+[node name="StarboardSideWall" type="Sprite2D" parent="Environment"]
+position = Vector2(552, 0)
+texture = ExtResource("sidewall")
+centered = false
+flip_h = true
+
 [node name="PortRack" type="Sprite2D" parent="Environment"]
 texture = ExtResource("left_rack")
 centered = false
@@ -73,99 +51,6 @@ centered = false
 position = Vector2(392, 0)
 texture = ExtResource("right_rack")
 centered = false
-
-[node name="LeftWindow1" type="Node2D" parent="Environment"]
-position = Vector2(0, 84)
-
-[node name="Pudong" type="Sprite2D" parent="Environment/LeftWindow1"]
-position = Vector2(16, 14)
-material = SubResource("LeftWindow1")
-texture = ExtResource("Lights")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 54, 70)
-
-[node name="Frame" type="Sprite2D" parent="Environment/LeftWindow1"]
-texture = ExtResource("sill")
-centered = false
-
-[node name="RightWindow1" type="Node2D" parent="Environment"]
-position = Vector2(552, 84)
-
-[node name="Pudong" type="Sprite2D" parent="Environment/RightWindow1"]
-position = Vector2(18, 14)
-material = SubResource("RightWindow1")
-texture = ExtResource("Lights")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 54, 70)
-
-[node name="Frame" type="Sprite2D" parent="Environment/RightWindow1"]
-texture = ExtResource("sill")
-centered = false
-flip_h = true
-
-[node name="LeftWindow2" type="Node2D" parent="Environment"]
-position = Vector2(0, 182)
-
-[node name="Pudong" type="Sprite2D" parent="Environment/LeftWindow2"]
-position = Vector2(16, 14)
-material = SubResource("LeftWindow2")
-texture = ExtResource("Lights")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 54, 70)
-
-[node name="Frame" type="Sprite2D" parent="Environment/LeftWindow2"]
-texture = ExtResource("sill")
-centered = false
-
-[node name="RightWindow2" type="Node2D" parent="Environment"]
-position = Vector2(552, 182)
-
-[node name="Pudong" type="Sprite2D" parent="Environment/RightWindow2"]
-position = Vector2(18, 14)
-material = SubResource("RightWindow2")
-texture = ExtResource("Lights")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 54, 70)
-
-[node name="Frame" type="Sprite2D" parent="Environment/RightWindow2"]
-texture = ExtResource("sill")
-centered = false
-flip_h = true
-
-[node name="LeftWindow3" type="Node2D" parent="Environment"]
-position = Vector2(0, 280)
-
-[node name="Pudong" type="Sprite2D" parent="Environment/LeftWindow3"]
-position = Vector2(16, 14)
-material = SubResource("LeftWindow3")
-texture = ExtResource("Lights")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 54, 70)
-
-[node name="Frame" type="Sprite2D" parent="Environment/LeftWindow3"]
-texture = ExtResource("sill")
-centered = false
-
-[node name="RightWindow3" type="Node2D" parent="Environment"]
-position = Vector2(552, 280)
-
-[node name="Pudong" type="Sprite2D" parent="Environment/RightWindow3"]
-position = Vector2(18, 14)
-material = SubResource("RightWindow3")
-texture = ExtResource("Lights")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 54, 70)
-
-[node name="Frame" type="Sprite2D" parent="Environment/RightWindow3"]
-texture = ExtResource("sill")
-centered = false
-flip_h = true
 
 [node name="NPCs" type="Node2D" parent="."]
 

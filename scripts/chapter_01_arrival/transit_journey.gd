@@ -82,6 +82,79 @@ func _say_two() -> void:
 	game.attendant_voice.stream = Pronunciation.clip("二")
 	game.attendant_voice.play()
 
+const LONGYANG_PLATFORM := "maglev_longyang_platform"
+const ARRIVAL_SAVE_KEY := "maglev_arrival_stage"
+
+func maglev_arrival() -> void:
+	if game.art.room!="maglev_cabin":
+		return
+	game._cross_exit(_leave_maglev_cabin,.26)
+
+func _leave_maglev_cabin() -> void:
+	# Save the new S09 sub-location in the same write as the existing
+	# checkpoint. Older saves lacking this key remain in their ticket hall.
+	game.book.file.set_value("book",ARRIVAL_SAVE_KEY,"platform")
+	game.maglev_phase = MaglevPhase.TICKET
+	game._next_stop()
+	_longyang_platform(false)
+
+func restore_longyang() -> void:
+	match game.book.file.get_value("book",ARRIVAL_SAVE_KEY,""):
+		"platform": _longyang_platform(true)
+		"transfer": _line2_approach()
+
+func _longyang_platform(restored: bool) -> void:
+	game._clear()
+	game.art.room = LONGYANG_PLATFORM
+	game.at_platform = false
+	game.art.reader.configure("",game.art.elapsed)
+	game.art.face = 0
+	game._music("maglev")
+	var stage: Node2D = game.art.locations.current
+	if restored:
+		stage.settled()
+		stage.traveller_visible = true
+		_platform_hud()
+		return
+	var skip: Button = game._button("Skip arrival",Rect2(485,303,126,34),_skip_arrival.bind(stage),true)
+	game.chat_primary = skip
+	stage.animate(_step_from_train.bind(stage))
+
+func _skip_arrival(stage: Node2D) -> void:
+	if is_instance_valid(stage) and not stage.done:
+		stage.settled()
+		_step_from_train(stage)
+
+func _step_from_train(stage: Node2D) -> void:
+	if game.art.room!=LONGYANG_PLATFORM or not is_instance_valid(stage):
+		return
+	game._clear()
+	game.art.feet = game.art.location_point("SpawnPoints/InDoor",Vector2(320,216))
+	game.art.moving = true
+	stage.traveller_visible = true
+	var end: Vector2 = game.art.location_point("SpawnPoints/PlatformLanding",Vector2(320,260))
+	var step: Tween = stage.create_tween()
+	step.tween_method(_alight.bind(game.art.feet,end),0.0,1.0,.46)
+	step.tween_callback(_platform_hud)
+
+func _alight(progress: float, origin: Vector2, end: Vector2) -> void:
+	game.art.feet = origin.lerp(end,progress)
+	game.art.step_time = progress*.46
+
+func _platform_hud() -> void:
+	_line2_room(LONGYANG_PLATFORM,"SpawnPoints/PlatformLanding","Exits/ToTransfer",
+		"LONGYANG ROAD  •  MAGLEV","Take the exit stairs towards Line 2")
+
+func leave_longyang_platform() -> void:
+	game._clear()
+	game.fade.cross(_longyang_stairs,.22)
+
+func _longyang_stairs() -> void:
+	game.book.file.set_value("book",ARRIVAL_SAVE_KEY,"transfer")
+	game.book.save()
+	_line2_approach()
+	game._music("rain")
+
 var line2_departure_access := "Stairs"
 
 func _line2_room(key: String, spawn: String, target: String, title: String, objective: String) -> void:
@@ -102,6 +175,9 @@ func _line2_approach() -> void:
 		"LONGYANG ROAD  •  TRANSFER","Follow the green Line 2 signs")
 
 func _line2_ticket_hall() -> void:
+	if game.book.file.has_section_key("book",ARRIVAL_SAVE_KEY):
+		game.book.file.erase_section_key("book",ARRIVAL_SAVE_KEY)
+		game.book.save()
 	game.art.room = "S09-metro"
 	game.art.feet = Vector2(66,248)
 	game.art.face = 3
