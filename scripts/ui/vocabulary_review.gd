@@ -204,7 +204,54 @@ func _grade(chosen: String, hinted := false) -> void:
 	game._button("Continue",Rect2(400,299,112,30),game.callback,true)
 
 func _success(word: String) -> void:
-	Sound.play("right")
+	_success_bubble(Ruby.new(word,"",16,10,INK,INK),game.book.words[word][1])
+
+## Sentence builders use the same brief, non-modal cue as a correct word recall.
+## Advance to the intended card/objective first so the cue survives its UI reset.
+func confirm_sentence(sentence: String, reading: String, next: Callable) -> void:
+	game._clear()
+	next.call()
+	# The next authored line may already be speaking. Keep the same cue, underneath it.
+	var speaking: bool = game.ui.get_children().any(func(node): return node is AudioStreamPlayer and node.playing)
+	var aligned := _sentence_reading(sentence,reading)
+	var answer := Ruby.new(sentence,aligned,16,10,INK,INK)
+	if answer.get_combined_minimum_size().x>520:
+		answer.free()
+		answer = Ruby.new(sentence,aligned,13,9,INK,INK)
+	if answer.get_combined_minimum_size().x>520:
+		answer.free()
+		var confirmation := Label.new()
+		confirmation.text = "Correct!"
+		confirmation.add_theme_font_size_override("font_size",13)
+		confirmation.add_theme_color_override("font_color",INK)
+		_success_bubble(confirmation,"",speaking)
+	else:
+		_success_bubble(answer,"",speaking)
+
+func _sentence_reading(sentence: String, reading: String) -> String:
+	# Some explicit sentence prompts omit placeholders for punctuation.
+	var syllables := reading.split(" ",false)
+	if syllables.size()==sentence.length():
+		return reading
+	const PUNCTUATION := "，。！？、；：,.!?;: "
+	var spoken := 0
+	for glyph: String in sentence:
+		if glyph not in PUNCTUATION:
+			spoken += 1
+	if spoken!=syllables.size():
+		return reading
+	var aligned := PackedStringArray()
+	var index := 0
+	for glyph: String in sentence:
+		if glyph in PUNCTUATION:
+			aligned.append("_")
+		else:
+			aligned.append(syllables[index])
+			index += 1
+	return " ".join(aligned)
+
+func _success_bubble(answer: Control, translation: String, under_voice := false) -> void:
+	Sound.play("right",-9.0 if under_voice else 0.0)
 	if is_instance_valid(game.feedback):
 		game.feedback.queue_free()
 	game.feedback = PanelContainer.new()
@@ -217,13 +264,15 @@ func _success(word: String) -> void:
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_theme_constant_override("separation",10)
 	game.feedback.add_child(row)
-	row.add_child(Ruby.new(word,"",16,10,INK,INK))
-	var meaning = Label.new()
-	meaning.text = game.book.words[word][1]
-	meaning.add_theme_font_size_override("font_size",13)
-	meaning.add_theme_color_override("font_color",INK)
-	meaning.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.add_child(meaning)
+	answer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(answer)
+	if not translation.is_empty():
+		var meaning := Label.new()
+		meaning.text = translation
+		meaning.add_theme_font_size_override("font_size",13)
+		meaning.add_theme_color_override("font_color",INK)
+		meaning.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_child(meaning)
 	game.add_child(game.feedback)
 	game.feedback.position = Vector2(320-game.feedback.get_combined_minimum_size().x/2,1 if game.review_active else 56)
 	var fade = game.feedback.create_tween()

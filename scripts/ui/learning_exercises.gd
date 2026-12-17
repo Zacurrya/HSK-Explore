@@ -3,11 +3,13 @@ extends RefCounted
 var game
 const Ruby := preload("res://scripts/ui/pinyin_line.gd")
 const PixelUI := preload("res://scripts/ui/pixel_ui.gd")
-const SentenceInput := preload("res://scripts/ui/sentence_input.gd")
 const Flashcard := preload("res://scripts/ui/vocab_flashcard.gd")
 const TypingCard := preload("res://scenes/ui/sentence_builder_typing.tscn")
 var order_typing_prompt := -1
-var order_draft := ""
+var touch_keyboard := Flashcard.touch_keyboard_enabled()
+var keyboard_open := false
+var resting_position := Vector2.ZERO
+var drag_source := -1
 var order_missed := false
 
 func _init(host) -> void:
@@ -27,8 +29,9 @@ func _tile_width(word: String) -> float:
 func _sentence_order() -> void:
 	if order_typing_prompt!=game.learning_prompt_id:
 		order_typing_prompt = game.learning_prompt_id
-		order_draft = ""
+		keyboard_open = false
 		order_missed = false
+	drag_source = -1
 	# Rearranging tiles updates the same prompt.
 	if game.ui.has_node("Slot0"):
 		game.history.active = false
@@ -60,6 +63,8 @@ func _sentence_order() -> void:
 		var width = _tile_width(word)
 		slot_widths.append(width)
 		slot_x -= (width+6)/2
+	var available: Array[Button] = []
+	var used: Array = game.exercise_selection.duplicate()
 	for i in game.exercise_choices.size():
 		var tile: String = game.exercise_selection[i]
 		var slot: Button
@@ -72,87 +77,58 @@ func _sentence_order() -> void:
 		else:
 			slot = game._word_button(tile,rect,_place_tile.bind("",i))
 		slot.name = "Slot"+str(i)
-		slot.set_drag_forwarding(_drag_word.bind(slot,tile),_accept_word,_drop_word.bind(i))
+		slot.set_drag_forwarding(_drag_word.bind(slot,tile,i),_accept_word,_drop_word.bind(i))
 		var word: String = game.exercise_choices[i]
-		if word not in game.exercise_selection:
+		if word not in used:
 			var bank = game._word_button(word,Rect2(bank_x+3,261,bank_widths[i],game.TILE_HEIGHT),_append_tile.bind(word))
+			available.append(bank)
 			bank.set_drag_forwarding(_drag_word.bind(bank,word),_accept_word,_drop_word.bind(-1))
 			if not game.tile_focus:
 				game.tile_focus = bank
 		else:
+			used.erase(word)
 			var space = game._button("",Rect2(bank_x+3,261,bank_widths[i],game.TILE_HEIGHT),func(): pass)
 			space.focus_mode = Control.FOCUS_NONE
 			space.modulate.a = .25
 			space.set_drag_forwarding(Callable(),_accept_word,_drop_word.bind(-1))
 		bank_x += bank_widths[i]+6
-	var reset = game._button("Reset",Rect2(253,304,62,23),_reset_tiles)
+	var reset = game._button("Reset",Rect2(350,302,62,27),_reset_tiles)
 	reset.add_theme_stylebox_override("disabled",reset.get_theme_stylebox("normal"))
-	reset.size.y = 23
 	reset.disabled = game.exercise_selection.count("")==game.exercise_selection.size()
 	var complete = not game.exercise_selection.has("")
-	var submit = game._button("Check",Rect2(325,304,62,23),_submit_sentence,complete)
+	var submit = game._button("Check",Rect2(420,302,64,27),_submit_sentence,complete)
 	submit.add_theme_stylebox_override("disabled",submit.get_theme_stylebox("normal"))
-	submit.size.y = 23
 	submit.disabled = not complete
-	if not Flashcard.touch_keyboard_enabled() or _order_pinyin():
-		var type = game._button("Type instead",Rect2(left+panel_width-108,302,100,27),_show_order_typing)
-		type.name = "OrderType"
-		type.accessibility_name = "Type the full sentence instead of using word blocks"
-		type.tooltip_text = "Type the same sentence in a text field"
-		type.add_theme_font_size_override("font_size",12)
+	var input := TypingCard.instantiate()
+	game.ui.add_child(input)
+	input.picked.connect(_append_tile)
+	input.undo.connect(_undo_last_tile)
+	input.check.connect(_submit_sentence)
+	resting_position = game.ui.position
+	input.keyboard_toggled.connect(_position_order_card)
+	input.field.text_changed.connect(func(value: String):
+		reset.disabled = value.is_empty() and game.exercise_selection.count("")==game.exercise_selection.size())
+	input.open(game.book,available,game.exercise.get("allow_pinyin",true),touch_keyboard,keyboard_open)
+
+func _position_order_card(raised: bool) -> void:
+	keyboard_open = raised
+	game.ui.position = Vector2(0,-126) if raised else resting_position
+	if game.checkpoint.building:
+		game.ui.get_node("BossStars").position = Vector2(501,9)-game.ui.position
+
+func _undo_last_tile() -> void:
+	for index in range(game.exercise_selection.size()-1,-1,-1):
+		if game.exercise_selection[index]!="":
+			_place_tile("",index)
+			return
 
 func _order_answers() -> Array:
 	var answers: Array = [game.exercise.tiles]
 	answers.append_array(game.exercise.get("alternatives",[]))
 	return answers
 
-func _order_pinyin() -> bool:
-	return game.exercise.get("allow_pinyin",true) and _order_answers().any(
-		func(tokens): return not SentenceInput.order_reading(game.book,tokens).is_empty())
-
-func _show_order_typing(force_touch := false) -> void:
-	var pinyin := _order_pinyin()
-	var touch := force_touch or Flashcard.touch_keyboard_enabled()
-	if touch and not pinyin:
-		return # A native Hanzi-only card still retains its original blocks on mobile.
-	game.history.active = false
-	game._clear()
-	if game.checkpoint.building:
-		game.checkpoint.frame_card()
-	var card := TypingCard.instantiate()
-	game.ui.add_child(card)
-	card.open(game.exercise.meaning,order_draft,pinyin,touch)
-	card.position -= game.ui.position
-	card.submitted.connect(_submit_typed_order.bind(card))
-	card.blocks_requested.connect(func(draft: String):
-		order_draft = draft
-		game.history.active = false
-		_sentence_order()
-		if is_instance_valid(game.tile_focus):
-			game.tile_focus.grab_focus())
-	card.correction_requested.connect(func():
-		game.history.active = false
-		_reveal_order_correction())
-	if order_missed:
-		card.show_retry()
-
-func _submit_typed_order(value: String, card) -> void:
-	if card.get_parent()!=game.ui:
-		return
-	order_draft = value
-	if SentenceInput.order_text(game.book,value).is_empty():
-		card.show_empty()
-		return
-	var selection := SentenceInput.ordered_answer(game.book,value,_order_answers(),_order_pinyin())
-	if not selection.is_empty() or game.checkpoint.building:
-		_finish_order(selection)
-		return
-	if not order_missed:
-		_remember_order_miss()
-	order_missed = true
-	card.show_retry()
-
-func _drag_word(_at: Vector2, button: Button, word: String) -> Variant:
+func _drag_word(_at: Vector2, button: Button, word: String, index := -1) -> Variant:
+	drag_source = index
 	if word.is_empty():
 		return null
 	var preview = PanelContainer.new()
@@ -166,10 +142,11 @@ func _accept_word(_at: Vector2, data: Variant) -> bool:
 	return data is String and data in game.exercise_choices
 
 func _drop_word(_at: Vector2, word: String, index: int) -> void:
-	_place_tile(word,index)
+	_place_tile(word,index,drag_source)
 
-func _place_tile(word: String, index: int) -> void:
-	var old = game.exercise_selection.find(word) if word!="" else -1
+func _place_tile(word: String, index: int, old := -1) -> void:
+	if old<0 and word!="" and game.exercise_selection.count(word)>=game.exercise_choices.count(word):
+		return
 	if old>=0:
 		game.exercise_selection[old] = game.exercise_selection[index] if index>=0 else ""
 	if index>=0:
@@ -193,29 +170,19 @@ func _finish_order(selection: Array) -> void:
 		game.checkpoint.submit_order(selection)
 		return
 	game.book.record_sentence_practice(game.exercise.tiles)
-	if selection in _order_answers():
-		if game.book.route.particles.has(game.answer):
-			# Both input methods report the specific authored order accepted.
-			var solution: Dictionary = game.book.understood(selection)
-			var meaning: String = game.exercise.get("meaning","")
-			game.words_since_recall.clear()
-			game.book.grade(game.answer,true,game.current.source,not game.review_active and not game.book_only,game.learning_prompt_id)
-			game._clear()
-			game._frame("THAT’S IT","")
-			game._ruby(solution.line,Rect2(80,231,480,43),18,11,solution.reading)
-			game._label(meaning,Rect2(75,275,490,22),13,game.MINT)
-			game._button("Continue",Rect2(400,296,166,33),game.callback,true)
-		elif order_missed:
-			# A successful retry still advances, without deleting the spaced
-			# sentence recall created by the first answer's missed grade.
-			var recalled: String = game.answer
-			game._clear()
-			game.callback.call()
-			game.vocabulary_review._success(recalled)
-		else:
-			game._grade(game.answer)
+	if selection not in _order_answers():
+		_reveal_order_correction()
 		return
-	_reveal_order_correction()
+	var solution: Dictionary = game.book.understood(selection)
+	if not order_missed:
+		game.words_since_recall.clear()
+		var particle: bool = game.book.route.particles.has(game.answer)
+		var place: String = game.art.room if game.art.room=="S09-night-street" and not particle else game.current.source
+		game.book.grade(game.answer,true,place,not game.review_active and not game.book_only,game.learning_prompt_id)
+		if not particle and game.book.records.has(game.answer) and game.book.records[game.answer].erase("missed_sentence"):
+			game.book.save()
+	# A valid retry confirms and advances, but must leave its first-attempt miss in the review queue.
+	game.vocabulary_review.confirm_sentence(solution.line,solution.reading,game.callback)
 
 func _remember_order_miss() -> void:
 	game.words_since_recall.clear()

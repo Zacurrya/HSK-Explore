@@ -26,10 +26,10 @@ func toggle() -> void:
 	settings.save(PATH)
 	play("page")
 
-func play(cue: String) -> void:
+func play(cue: String, mix_offset_db := 0.0) -> void:
 	var voice := AudioStreamPlayer.new()
 	voice.stream = load(CUES[cue])
-	voice.volume_db = -15 if cue in ["ferry_board","moped_ready","porcelain","viewpoint"] else (-10 if cue!="page" else -17)
+	voice.volume_db = (-15 if cue in ["ferry_board","moped_ready","porcelain","viewpoint"] else (-10 if cue!="page" else -17)) + mix_offset_db
 	add_child(voice)
 	voice.finished.connect(voice.queue_free)
 	voice.play()

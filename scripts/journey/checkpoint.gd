@@ -126,23 +126,28 @@ func submit() -> void:
 	submit_order(game.exercise_selection)
 
 func submit_order(selection: Array) -> void:
+	if not building or index>=rounds.size():
+		return
 	var question: Array = rounds[index]
 	var tiles: Array = question[1]
 	var correct: bool = selection==tiles or (question.size()>3 and selection in question[3])
 	building = false
+	index += 1
+	var next_round := result if index==rounds.size() else ask
 	if correct:
 		score += 1
-		Sound.play("right")
-	index += 1
+		var accepted: Dictionary = game.book.understood(selection)
+		game.vocabulary_review.confirm_sentence(accepted.line,accepted.reading,next_round)
+		return
 	game._clear()
 	frame_card()
 	game._panel(Rect2(94,168,452,169),false)
-	game._label("Star earned!" if correct else "Check the word order",Rect2(76,177,488,20),13,game.MINT if correct else game.THOUGHT)
+	game._label("Check the word order",Rect2(76,177,488,20),13,game.THOUGHT)
 	var solution: Dictionary = game.book.understood(tiles)
 	game._ruby(solution.line,Rect2(76,201,488,43),20,12,solution.reading)
 	game._label(question[2],Rect2(76,248,488,18),11,game.MINT)
 	game._label(question[0],Rect2(76,269,488,21),14)
-	game._button("Continue",Rect2(403,299,125,28),result if index==rounds.size() else ask,true)
+	game._button("Continue",Rect2(403,299,125,28),next_round,true)
 
 func result() -> void:
 	var passed := score>=PASS_STARS

@@ -21,6 +21,8 @@ func _run() -> void:
 		return
 	var phone := OS.get_environment("SENTENCE_PHONE")=="1"
 	root.size = Vector2i(844,390) if phone else Vector2i(640,360)
+	if OS.get_environment("SENTENCE_PHONE")=="2":
+		root.size = Vector2i(1920,1080)
 	root.content_scale_size = Vector2i(640,360)
 	if phone:
 		root.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
@@ -38,126 +40,183 @@ func _run() -> void:
 	game.current = {"source":"typing_fixture","room":"HOTEL • FLOOR 17"}
 	for word in ["我","要","面包","和","水","今天","喝"]:
 		game.book.learn(word)
-	_begin("I would like bread and water.",Eating,"面包")
-	await _snap("blocks")
-	if OS.get_environment("SENTENCE_BEFORE")=="1":
-		quit(0)
-		return
 	var teaching = game.learning_exercises
 	var matcher = load("res://scripts/ui/sentence_input.gd")
-	verify(matcher.ordered_answer(game.book,"我 要　面包和水！",[Eating])==Eating,"Hanzi ignores only presentation spacing and punctuation")
-	verify(matcher.ordered_answer(game.book,"Wǒ yào miàn bāo hé shuǐ?",[Eating])==Eating,"Learned pinyin allows accents/case/no tones")
-	verify(matcher.ordered_answer(game.book,"wo yao mian bao he shui",[Eating],false).is_empty(),"A Hanzi-only assessment cannot be passed with pinyin")
-	verify(matcher.ordered_answer(game.book,"wo yao mian bao he shui X",[Eating]).is_empty(),"Extra words or letters are not tolerated")
-	verify(matcher.ordered_answer(game.book,"wo he shui yao mian bao",[Eating]).is_empty(),"English-equivalent but unauthored order is not guessed")
-	verify(matcher.ordered_answer(game.book,"jin tian wo he shui",[Today,TodayFirst])==TodayFirst,"An explicitly allowed order resolves to exactly its own tokens")
-	verify(matcher.ordered_answer(game.book,"wo kan",[["我","看"]]).is_empty(),"An unlearned word never enables pinyin")
-	teaching._append_tile("我")
+	teaching.touch_keyboard = phone
+	verify(matcher.tile_matches(game.book,"mian4bao1",Eating)==["面包"],"Numbered pronunciation")
+	verify(matcher.tile_matches(game.book,"miabao",Eating)==["面包"],"A missing letter may suggest a long reading")
+	verify(matcher.tile_matches(game.book,"mina bao",Eating)==["面包"],"A swapped letter pair may suggest a long reading")
+	verify(matcher.tile_matches(game.book,"mxyz",Eating).is_empty(),"Noise cannot select an unrelated word")
+	verify(matcher.tile_matches(game.book,"Wǒ",Eating)==["我"],"Tone marks and case")
+	verify(matcher.tile_matches(game.book,"wo",Eating,false).is_empty(),"Hanzi-only blocks")
+	verify(matcher.tile_matches(game.book,"wo",Eating.slice(1)).is_empty(),"Used words are not available")
+	verify(matcher.tile_matches(game.book,"kan",["看"]).is_empty(),"Unlearned readings stay hidden")
+	verify(matcher.tile_matches(game.book,"he",["和","喝"]).size()==2,"Ambiguous pinyin does not guess")
+	verify(matcher.tile_matches(game.book,"he1",["和","喝"])==["喝"],"Tone number breaks a tie")
+	verify(matcher.tile_matches(game.book,"hé",["和","喝"])==["和"],"Accent breaks a tie")
+	verify(matcher.tile_matches(game.book,"我要",Eating).is_empty(),"A whole sentence is not a block")
+
+	_begin("I would like bread and water.",Eating,"面包")
+	await _snap("blocks")
+	verify(game.ui.has_node("Slot0") and not game.ui.has_node("OrderType"),"One card with blocks and no mode switch")
 	var id: int = game.learning_prompt_id
-	var card = _type(phone)
-	await _snap("typing")
-	verify(card!=null and game.ui.get_node_or_null("Slot0")==null,"Typing and answer tiles are mutually exclusive")
-	verify(card.field.has_focus() or phone,"Typing focuses the editing field on a desktop")
-	verify(not card.hint.visible,"No answer or correction shortcut is offered before an attempt")
-	card.field.text_submitted.emit("...")
-	verify(game.book.attempts==0 and game.learning_prompt_id==id,"An empty or punctuation-only submission cannot grade")
-	card.field.text = "wo yao"
-	card.mode.pressed.emit()
-	verify(game.exercise_selection[0]=="我" and game.learning_prompt_id==id,"Switching back keeps selected blocks and prompt identity")
-	card = _type(phone)
-	verify(card.field.text=="wo yao","The same prompt retains its typing draft")
 	if phone:
-		var keyboard: Control = card.get_node("KeyboardBed/TouchKeyboard")
-		verify(not card.field.virtual_keyboard_enabled and card.field.focus_mode==Control.FOCUS_NONE,"Phone uses the game keyboard without enabling the OS keyboard")
-		verify(keyboard.is_visible_in_tree() and keyboard.size.x>=620,"Mobile keyboard uses the full width")
-		card.field.text = ""
-		card.field.caret_column = 0
-		verify(_key(keyboard,"w") and card.field.text=="w","Touch QWERTY enters a letter into the real field")
-		verify(_key(keyboard,"⌫") and card.field.text.is_empty(),"On-screen delete is connected")
-		_key(keyboard,"Enter")
-		verify(game.book.attempts==0,"Touch Enter does not grade an empty field")
-	card.field.text = "wo yao shui he mian bao"
-	card.check.pressed.emit()
-	# First wrong answer is a miss, but the sentence is not revealed in-place.
-	verify(card.hint.visible and card.status.text.begins_with("Not quite") and advances==0,"Invalid order offers another try or explicit correction")
-	verify(game.book.attempts==1 and game.book.records["面包"].hits==0,"Wrong first attempt is the only grade for this prompt")
-	await _snap("retry")
-	card = game.ui.get_node("SentenceTyping")
-	if phone:
-		card.field.text = "wo yao mian bao he shui"
-		_key(card.get_node("KeyboardBed/TouchKeyboard"),"Enter")
-	else:
-		card.field.text = "我要面包和水。"
-		var enter := InputEventKey.new()
-		enter.keycode = KEY_ENTER
-		enter.physical_keycode = KEY_ENTER
-		enter.pressed = true
-		root.push_input(enter,true)
-		enter.pressed = false
-		root.push_input(enter,true)
+		verify(not _field().virtual_keyboard_enabled and not _editor().get_node("KeyboardBed").visible,"No phone keyboard until tapping the field")
+		_click(_field())
 		await process_frame
-	verify(advances==1 and game.book.attempts==1 and game.book.records["面包"].hits==0,"A correct retry advances without converting the miss to a hit")
-	verify(game.book.records["面包"].has("missed_sentence"),"The missed sentence remains available for spaced recall")
-	verify(game.book.sentence_practised(Eating),"Typed completion records the canonical sentence practice")
+		await process_frame
+		var keyboard: Control = _editor().get_node("KeyboardBed/TouchKeyboard")
+		verify(keyboard.is_visible_in_tree() and keyboard.size.x>=620,"The built-in keyboard spans the phone")
+		verify(keyboard.get_global_rect().end.y<=360 and _field().get_global_rect().end.y<keyboard.global_position.y,"Both field and keys fit")
+		_click(_key("w"))
+		verify(_field().text=="w","Touch key inserts a letter")
+		_click(_key("Hide"))
+		verify(not keyboard.is_visible_in_tree() and _field().text=="w","Hiding the phone keyboard keeps the current word")
+		_click(_field())
+		verify(keyboard.is_visible_in_tree(),"Tapping the field reopens the keyboard")
+		await process_frame
+		verify(_field().caret_column==1,"Opening the touch keyboard did not move the caret before the word")
+		_click(_key("⌫"))
+		verify(_field().text.is_empty(),"Touch backspace deletes a letter")
+		_click(_key("w"))
+		_click(_key("o"))
+		_click(_key("Space"))
+		verify(game.exercise_selection[0]=="我","Touch Space fills the first slot")
+		await process_frame
+		await process_frame
+		_click(_key("⌫"))
+		verify(game.exercise_selection[0]=="","Empty touch backspace returns a chip")
+		await process_frame
+	else:
+		_stroke(KEY_RIGHT)
+		verify(root.gui_get_focus_owner() is Button,"Keyboard navigation into bank remains available")
+		_stroke(KEY_SPACE)
+		verify(game.exercise_selection[0]=="","Empty Space cannot pick a focused word")
+	_type("xyz")
+	_stroke(KEY_SPACE)
+	_stroke(KEY_ENTER)
+	verify(game.exercise_selection[0]=="" and game.book.attempts==0 and _field().text=="xyz","No unrelated word, auto-check or attempt for invalid input")
+	await _snap("no-match")
+	_press(game.ui,"Reset")
+	verify(_field().text.is_empty(),"Reset clears pending input")
+	_type("wo3 ")
+	_type("yaoo")
+	_stroke(KEY_BACKSPACE)
+	_stroke(KEY_SPACE)
+	verify(game.exercise_selection==["我","要","","",""],"Rapid physical typing and backspace")
+	_type("mian")
+	await _snap("match")
+	verify(_editor().hint.text=="Space to add","A matching prefix is ready to place")
+	_stroke(KEY_SPACE)
+	_stroke(KEY_SPACE)
+	verify(game.exercise_selection==["我","要","面包","",""] and _field().text.is_empty(),"Space selects a unique prefix and clears the draft")
+	_type("hé ")
+	_type("水 ")
+	verify(game.exercise_selection==Eating and game.learning_prompt_id==id,"Hanzi and pinyin fill the same row")
+	_stroke(KEY_SPACE)
+	verify(game.book.attempts==0 and advances==0,"Space on a full row must not press Check")
+	_stroke(KEY_BACKSPACE)
+	verify(game.exercise_selection[4]=="" and game.exercise_selection[3]=="和","Empty backspace undoes the last word")
+	_type("shu")
+	_click(game.ui.get_node("Slot1"))
+	verify(game.exercise_selection[1]=="" and _field().text.is_empty(),"Removing a slot discards stale typing")
+	_type("yao ")
+	_press(game.ui,"水")
+	verify(game.exercise_selection==Eating,"Typing fills the next hole and tapping completes the same row")
+	await _snap("complete")
+	_stroke(KEY_ENTER)
+	verify(advances==1 and game.book.attempts==1 and game.book.records["面包"].hits==1,"Enter grades the completed sentence once")
+	verify(game.book.sentence_practised(Eating),"Completion records the canonical sentence")
 
-	# A subsequent order starts with a clean card; both block and alternate
-	# answers still share the ordinary progression path.
-	_begin("I drink water today.",Today,"喝",[TodayFirst])
-	card = _type(phone)
-	verify(card.field.text.is_empty() and not card.hint.visible,"Next prompt resets drafts and retry controls")
-	card.mode.pressed.emit()
-	for word in TodayFirst:
-		teaching._append_tile(word)
+	_begin("I would like water and bread.",["我","要","水","和","面包"],"水")
+	verify(_field().text.is_empty() and not _editor().get_node("KeyboardBed").visible,"New prompt starts clean")
+	_type("wo yao mianbao he shui ")
 	_press(game.ui,"Check")
-	verify(advances==2 and game.book.records["喝"].hits==1,"Blocks still grade and advance with an explicitly accepted alternative")
-	_begin("I drink water today.",Today,"喝",[TodayFirst])
-	card = _type(phone)
-	card.field.text_submitted.emit("Jīntiān, wǒ hē shuǐ.")
-	verify(advances==3 and game.book.records["喝"].hits==2,"Typing the same alternate goes through the same grading and progression")
-	_begin("I drink water today.",Today,"喝",[TodayFirst])
-	card = _type(phone)
-	card.field.text_submitted.emit("wo jin tian")
-	card.hint.pressed.emit()
-	verify(game.ui.get_node_or_null("SentenceTyping")==null and advances==3,"Explicit correction leaves typing and presents normal feedback")
-	_press(game.ui,"Continue")
-	verify(advances==4,"Correction uses the original lesson callback, not a skip")
+	verify(game.book.attempts==2 and game.book.records["水"].hits==0 and game.book.records["水"].has("missed_sentence"),"A complete but wrong row records the actual miss")
+	verify(_press(game.ui,"Continue") and advances==2,"Wrong order keeps the normal correction path")
 
-	# The checkpoint still consumes one round per check; no retry can farm stars.
+	_begin("I drink water today.",Today,"喝",[TodayFirst])
+	_type("jin1tian1 wo he shui ")
+	_press(game.ui,"Check")
+	verify(advances==3 and game.book.records["喝"].hits==1,"Explicit alternate order still grades")
+	_begin("Two equal blocks.",["我","我","水"],"我")
+	_type("wo wo wo ")
+	verify(game.exercise_selection==["我","我",""],"Equal tiles are independent and cannot be overspent")
+	_click(game.ui.get_node("Slot0"))
+	_type("我 ")
+	verify(game.exercise_selection==["我","我",""],"Removing one equal word restores exactly one")
+	teaching._place_tile("水",2)
+	teaching._place_tile("我",2,1)
+	verify(game.exercise_selection==["我","水","我"],"Swapping a duplicate uses the dragged slot, not the first equal word")
+	_press(game.ui,"Reset")
+	verify(game.exercise_selection==["","",""],"Reset restores the entire bank")
+
 	game.checkpoint.boss = {"name":"Fixture officer"}
 	game.checkpoint.rounds = [["I drink water today.",Today,"I today drink water.",[TodayFirst]],["I would like bread and water.",Eating,"I want bread and water."]]
 	game.checkpoint.score = 0
 	game.checkpoint.index = 0
 	game.checkpoint.ask()
-	card = _type(phone)
-	card.field.text_submitted.emit("jin tian wo he shui")
-	verify(game.checkpoint.index==1 and game.checkpoint.score==1,"Checkpoint accepts a single typed authored answer")
-	_press(game.ui,"Continue")
-	card = _type(phone)
-	card.field.text_submitted.emit("wo yao shui")
-	verify(game.checkpoint.index==2 and game.checkpoint.score==1 and game.ui.get_node_or_null("SentenceTyping")==null,"Wrong checkpoint answer spends a turn immediately")
+	if phone:
+		_click(_field())
+		await _snap("checkpoint")
+		verify(game.ui.get_node("BossStars").global_position==Vector2(501,9),"Stars stay fixed above the raised card")
+	_type("jintian wo he shui ")
+	_stroke(KEY_ENTER)
+	verify(game.checkpoint.index==1 and game.checkpoint.score==1,"Checkpoint accepts one authored order")
+	# An ordinary builder still needs explicit Check, not merely the last Space.
+	if not game.ui.has_node("Slot0"):
+		_press(game.ui,"Continue")
+	_type("wo yao shui he mianbao ")
+	_stroke(KEY_ENTER)
+	verify(game.checkpoint.index==2 and game.checkpoint.score==1 and not game.ui.has_node("TileInput"),"Wrong checkpoint order spends exactly one turn")
 	verify(game.current.source=="typing_fixture","Training did not edit storyline progress")
-	print("Sentence builder: blocks, Hanzi, pinyin, mobile keyboard, retries, saved practice and checkpoint scoring; failures: ",failed)
+	print("Inline builder: keyboard/phone, Hanzi, pinyin, duplicate chips, undo, reset, grading and checkpoint; failures: ",failed)
 	game._clear()
 	unload_current_scene()
 	await process_frame
 	quit(mini(failed,1))
 
 func _begin(text: String, words: Array, target: String, alternatives: Array = []) -> void:
-	# The baseline does not take the newer optional alternatives parameter.
-	if OS.get_environment("SENTENCE_BEFORE")=="1":
-		game._bag_response_order(text,words,target,_advance)
-	else:
-		game._bag_response_order(text,words,target,_advance,alternatives)
+	seed(533)
+	game._bag_response_order(text,words,target,_advance,alternatives)
 
 func _advance() -> void:
 	advances += 1
 
-func _type(phone: bool):
-	if phone:
-		game.learning_exercises._show_order_typing(true)
-	else:
-		game.ui.get_node("OrderType").pressed.emit()
-	return game.ui.get_node_or_null("SentenceTyping")
+func _editor():
+	return game.ui.get_node("TileInput")
+
+func _field() -> LineEdit:
+	return _editor().field
+
+func _stroke(code: Key, point := 0) -> void:
+	var key := InputEventKey.new()
+	key.keycode = code
+	key.unicode = point
+	key.pressed = true
+	root.push_input(key,true)
+	key.pressed = false
+	root.push_input(key,true)
+
+func _type(word: String) -> void:
+	for letter in word:
+		var point := letter.unicode_at(0)
+		_stroke(letter.to_upper().unicode_at(0) if point<128 else KEY_NONE,point)
+
+func _click(control: Control) -> void:
+	var click := InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.position = control.get_global_rect().get_center()
+	click.pressed = true
+	root.push_input(click,true)
+	click.pressed = false
+	root.push_input(click,true)
+
+func _key(caption: String) -> Button:
+	for key in _editor().get_node("KeyboardBed/TouchKeyboard").find_children("*","Button",true,false):
+		if key.text==caption:
+			return key
+	return null
 
 func _press(parent: Node, caption: String) -> bool:
 	for control in parent.find_children("*","Button",true,false):
@@ -166,10 +225,8 @@ func _press(parent: Node, caption: String) -> bool:
 			return true
 	return false
 
-func _key(keyboard: Control, caption: String) -> bool:
-	return _press(keyboard,caption)
-
 func _snap(label: String) -> void:
+	await process_frame
 	var out := OS.get_environment("SENTENCE_CAPTURE")
 	if out.is_empty() or DisplayServer.get_name()=="headless":
 		return

@@ -1,15 +1,15 @@
 # Sentence-builder input
 
-The ordinary word-block card now has **Type instead**. The block order and partial typing draft are preserved if the player switches back; a new prompt gets a clean draft. Neither switching nor punctuation-only input is an attempt. The typing card hides answer blocks and starts with an empty field. Use **Check** or Enter.
+Tap or drag the blocks as usual, or just start typing on the same card. **Space** puts the highlighted word into the first empty slot. **Backspace** edits the current word, then returns the last placed tile when the field is empty. Tap a filled slot to undo it, or **Reset** to clear the row and pending text. **Enter** or **Check** submits a complete row. Space never submits, even if pressed twice.
 
-Both editors submit one of the authored token arrays, through the same ordinary lesson or checkpoint. Hanzi ignores normal punctuation and spaces. Pinyin uses the course's existing tone/case normalization but is still an exact match of the whole authored order; it is offered only when the vocabulary already has established readings and the prompt permits it. Mark an explicitly character-only builder with `"allow_pinyin": false`. The phone's built-in keyboard can type plain pinyin without opening the operating system keyboard. If a phone prompt does not accept pinyin, its original word blocks stay available; no custom Hanzi IME or answer list is injected. Desktop typing retains the operating system's IME via Godot's standard LineEdit.
+Only remaining blocks are searched, not the solution. Hanzi, learned pinyin (plain, accented or numbered) and unique prefixes work. A longer spelling with a single typo can also suggest a block. For example, type `mianbao` or `mian4bao1` for a bread block. When more than one distinct word is highlighted, keep typing, supply a tone or tap the one you want. Identical tiles can be used independently. No match, an ambiguous choice, clearing the field, or opening the keyboard never costs an attempt. A character-only prompt can set `"allow_pinyin": false`.
 
-On an ordinary lesson, the first wrong submission records the usual recall miss. The player can retry without revealing the answer, return to blocks, or request the standard correction. A successful retry continues but does not turn the initial miss into a hit or discard its saved sentence review. Checkpoint rounds keep their single graded attempt and existing correction, round count and star requirements.
+On a phone, tap the word field to raise the card and use the game's own pinyin keyboard. **Hide** preserves the current word. Native operating-system keyboard popups are disabled on this card. Desktop text entry uses a standard LineEdit; Space during active IME composition is reserved for selecting a candidate. No answer is graded from the text field itself. Full-sentence free recall and composition remain separate exercises.
 
-Run the new keyboard, phone, typing and grading regression with a disposable save directory:
+Run with separate disposable saves:
 ~~~sh
 PUDONG_TEST=1 XDG_DATA_HOME=$(mktemp -d) godot --headless --script tests/sentence_builder_typing.gd
 PUDONG_TEST=1 SENTENCE_PHONE=1 XDG_DATA_HOME=$(mktemp -d) godot --headless --script tests/sentence_builder_typing.gd
 ~~~
 
-For visual checks, set `SENTENCE_CAPTURE` to an existing directory on a real Godot display. Compare desktop and wide-phone block, typing and error states, preserving the same world and lesson prompt.
+For visual checks, set `SENTENCE_CAPTURE` to an existing directory on a real Godot display. Inspect the bank, match, no-match and complete states at 640×360, with `SENTENCE_PHONE=1` for 844×390 or `SENTENCE_PHONE=2` for 1920×1080. The phone test also captures the raised card and checkpoint stars.

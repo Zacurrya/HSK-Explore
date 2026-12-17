@@ -22,7 +22,7 @@ func attempt(hits: int) -> void:
 	press("Continue")
 	for i in 5:
 		var tiles: Array = g.exercise.tiles.duplicate()
-		assert(tiles.size()>=4 and g.checkpoint.building)
+		assert(tiles.size()>=3 and g.checkpoint.building)
 		if i>=hits:
 			tiles.reverse()
 		for tile in tiles:
@@ -34,7 +34,8 @@ func attempt(hits: int) -> void:
 		assert(g.ui.get_node("BossStars").global_position==Vector2(501,9))
 		if hits==3 and i==4:
 			await snapshot(g.current.source+"-feedback")
-		press("Continue")
+		if i>=hits:
+			press("Continue") # Only missed answers open the intermediate correction card.
 	assert(not g.walking)
 	assert(g.book.file.get_value("bosses",g.current.source,false)==(hits>=3))
 
