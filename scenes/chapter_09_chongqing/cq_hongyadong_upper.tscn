@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" path="res://assets/art/backgrounds/chongqing/cangbai_dusk.png" id="Sky"]
 [ext_resource type="PackedScene" path="res://scenes/chapter_09_chongqing/parts/hongyadong_upper_skyline.tscn" id="Skyline"]
 [ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="CqFont"]
+[ext_resource type="Texture2D" path="res://assets/art/props/chongqing_streets/hongya_terrace.png" id="Terrace"]
 [ext_resource type="Texture2D" path="res://assets/art/props/chongqing_streets/yuzhong.png" id="Frontage"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Crowd"]
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="Prompt"]
@@ -42,13 +43,13 @@ size = Vector2(20, 93)
 size = Vector2(20, 93)
 
 [sub_resource type="RectangleShape2D" id="Ledge8"]
-size = Vector2(342, 27)
+size = Vector2(347, 75)
 
 [sub_resource type="RectangleShape2D" id="Ledge9"]
-size = Vector2(369, 27)
+size = Vector2(371, 75)
 
 [sub_resource type="RectangleShape2D" id="Ledge10"]
-size = Vector2(1024, 49)
+size = Vector2(1024, 113)
 
 [sub_resource type="RectangleShape2D" id="Ledge11"]
 size = Vector2(20, 10)
@@ -68,7 +69,7 @@ metadata/native_chunks = PackedStringArray("airport_floor","authored_chongqing",
 metadata/native_click_navigation = true
 metadata/world_origin_x = 0
 metadata/world_width = 1024
-metadata/world_height = 480
+metadata/world_height = 592
 metadata/authored_chongqing_elevation = true
 
 [node name="Environment" type="Node2D" parent="."]
@@ -83,7 +84,7 @@ texture = ExtResource("Sky")
 position = Vector2(0,407)
 texture_filter = 1
 tile_set = ExtResource("StreetTiles")
-tile_map_data = PackedByteArray("AAAAAAAAAAAAAAYAAAABAAAAAAADAAYAAAACAAAAAAACAAYAAAADAAAAAAABAAYAAAAEAAAAAAAAAAYAAAAFAAAAAAADAAYAAAAGAAAAAAACAAYAAAAHAAAAAAABAAYAAAAIAAAAAAAAAAYAAAAJAAAAAAADAAYAAAAKAAAAAAACAAYAAAALAAAAAAABAAYAAAAMAAAAAAAAAAYAAAANAAAAAAADAAYAAAAOAAAAAAACAAYAAAAPAAAAAAABAAYAAAAQAAAAAAAAAAYAAAARAAAAAAADAAYAAAASAAAAAAACAAYAAAATAAAAAAABAAYAAAAUAAAAAAAAAAYAAAAVAAAAAAADAAYAAAAWAAAAAAACAAYAAAAXAAAAAAABAAYAAAAYAAAAAAAAAAYAAAAZAAAAAAADAAYAAAAaAAAAAAACAAYAAAAbAAAAAAABAAYAAAAcAAAAAAAAAAYAAAAdAAAAAAADAAYAAAAeAAAAAAACAAYAAAAfAAAAAAABAAYAAAAAAAEAAAADAAYAAAABAAEAAAADAAYAAAACAAEAAAADAAYAAAADAAEAAAADAAYAAAAEAAEAAAADAAYAAAAFAAEAAAADAAYAAAAGAAEAAAADAAYAAAAHAAEAAAAAAAYAAAAIAAEAAAAAAAYAAAAJAAEAAAAAAAYAAAAKAAEAAAAAAAYAAAALAAEAAAAAAAYAAAAMAAEAAAAAAAYAAAANAAEAAAAAAAYAAAAOAAEAAAABAAYAAAAPAAEAAAABAAYAAAAQAAEAAAABAAYAAAARAAEAAAABAAYAAAASAAEAAAABAAYAAAATAAEAAAABAAYAAAAUAAEAAAABAAYAAAAVAAEAAAACAAYAAAAWAAEAAAACAAYAAAAXAAEAAAACAAYAAAAYAAEAAAACAAYAAAAZAAEAAAACAAYAAAAaAAEAAAACAAYAAAAbAAEAAAACAAYAAAAcAAEAAAADAAYAAAAdAAEAAAADAAYAAAAeAAEAAAADAAYAAAAfAAEAAAADAAYAAAAAAAIAAAACAAYAAAABAAIAAAADAAYAAAACAAIAAAAAAAYAAAADAAIAAAABAAYAAAAEAAIAAAADAAYAAAAFAAIAAAAAAAYAAAAGAAIAAAABAAYAAAAHAAIAAAADAAYAAAAIAAIAAAAAAAYAAAAJAAIAAAABAAYAAAAKAAIAAAACAAYAAAALAAIAAAAAAAYAAAAMAAIAAAABAAYAAAANAAIAAAACAAYAAAAOAAIAAAAAAAYAAAAPAAIAAAABAAYAAAAQAAIAAAACAAYAAAARAAIAAAADAAYAAAASAAIAAAABAAYAAAATAAIAAAACAAYAAAAUAAIAAAADAAYAAAAVAAIAAAABAAYAAAAWAAIAAAACAAYAAAAXAAIAAAADAAYAAAAYAAIAAAAAAAYAAAAZAAIAAAACAAYAAAAaAAIAAAADAAYAAAAbAAIAAAAAAAYAAAAcAAIAAAACAAYAAAAdAAIAAAADAAYAAAAeAAIAAAAAAAYAAAAfAAIAAAABAAYAAAA=")
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAYAAAABAAAAAAADAAYAAAACAAAAAAACAAYAAAADAAAAAAABAAYAAAAEAAAAAAAAAAYAAAAFAAAAAAADAAYAAAAGAAAAAAACAAYAAAAHAAAAAAABAAYAAAAIAAAAAAAAAAYAAAAJAAAAAAADAAYAAAAKAAAAAAACAAYAAAALAAAAAAABAAYAAAAMAAAAAAAAAAYAAAANAAAAAAADAAYAAAAOAAAAAAACAAYAAAAPAAAAAAABAAYAAAAQAAAAAAAAAAYAAAARAAAAAAADAAYAAAASAAAAAAACAAYAAAATAAAAAAABAAYAAAAUAAAAAAAAAAYAAAAVAAAAAAADAAYAAAAWAAAAAAACAAYAAAAXAAAAAAABAAYAAAAYAAAAAAAAAAYAAAAZAAAAAAADAAYAAAAaAAAAAAACAAYAAAAbAAAAAAABAAYAAAAcAAAAAAAAAAYAAAAdAAAAAAADAAYAAAAeAAAAAAACAAYAAAAfAAAAAAABAAYAAAAAAAEAAAADAAYAAAABAAEAAAADAAYAAAACAAEAAAADAAYAAAADAAEAAAADAAYAAAAEAAEAAAADAAYAAAAFAAEAAAADAAYAAAAGAAEAAAADAAYAAAAHAAEAAAAAAAYAAAAIAAEAAAAAAAYAAAAJAAEAAAAAAAYAAAAKAAEAAAAAAAYAAAALAAEAAAAAAAYAAAAMAAEAAAAAAAYAAAANAAEAAAAAAAYAAAAOAAEAAAABAAYAAAAPAAEAAAABAAYAAAAQAAEAAAABAAYAAAARAAEAAAABAAYAAAASAAEAAAABAAYAAAATAAEAAAABAAYAAAAUAAEAAAABAAYAAAAVAAEAAAACAAYAAAAWAAEAAAACAAYAAAAXAAEAAAACAAYAAAAYAAEAAAACAAYAAAAZAAEAAAACAAYAAAAaAAEAAAACAAYAAAAbAAEAAAACAAYAAAAcAAEAAAADAAYAAAAdAAEAAAADAAYAAAAeAAEAAAADAAYAAAAfAAEAAAADAAYAAAAAAAIAAAACAAYAAAABAAIAAAADAAYAAAACAAIAAAAAAAYAAAADAAIAAAABAAYAAAAEAAIAAAADAAYAAAAFAAIAAAAAAAYAAAAGAAIAAAABAAYAAAAHAAIAAAADAAYAAAAIAAIAAAAAAAYAAAAJAAIAAAABAAYAAAAKAAIAAAACAAYAAAALAAIAAAAAAAYAAAAMAAIAAAABAAYAAAANAAIAAAACAAYAAAAOAAIAAAAAAAYAAAAPAAIAAAABAAYAAAAQAAIAAAACAAYAAAARAAIAAAADAAYAAAASAAIAAAABAAYAAAATAAIAAAACAAYAAAAUAAIAAAADAAYAAAAVAAIAAAABAAYAAAAWAAIAAAACAAYAAAAXAAIAAAADAAYAAAAYAAIAAAAAAAYAAAAZAAIAAAACAAYAAAAaAAIAAAADAAYAAAAbAAIAAAAAAAYAAAAcAAIAAAACAAYAAAAdAAIAAAADAAYAAAAeAAIAAAAAAAYAAAAfAAIAAAABAAYAAAAAAAMAAAABAAYAAAABAAMAAAADAAYAAAACAAMAAAABAAYAAAADAAMAAAAAAAYAAAAEAAMAAAACAAYAAAAFAAMAAAABAAYAAAAGAAMAAAADAAYAAAAHAAMAAAACAAYAAAAIAAMAAAAAAAYAAAAJAAMAAAACAAYAAAAKAAMAAAABAAYAAAALAAMAAAADAAYAAAAMAAMAAAACAAYAAAANAAMAAAAAAAYAAAAOAAMAAAADAAYAAAAPAAMAAAABAAYAAAAQAAMAAAADAAYAAAARAAMAAAACAAYAAAASAAMAAAAAAAYAAAATAAMAAAADAAYAAAAUAAMAAAABAAYAAAAVAAMAAAAAAAYAAAAWAAMAAAACAAYAAAAXAAMAAAAAAAYAAAAYAAMAAAADAAYAAAAZAAMAAAABAAYAAAAaAAMAAAAAAAYAAAAbAAMAAAACAAYAAAAcAAMAAAABAAYAAAAdAAMAAAADAAYAAAAeAAMAAAABAAYAAAAfAAMAAAAAAAYAAAAAAAQAAAAAAAYAAAABAAQAAAADAAYAAAACAAQAAAADAAYAAAADAAQAAAACAAYAAAAEAAQAAAACAAYAAAAFAAQAAAABAAYAAAAGAAQAAAABAAYAAAAHAAQAAAABAAYAAAAIAAQAAAAAAAYAAAAJAAQAAAAAAAYAAAAKAAQAAAADAAYAAAALAAQAAAADAAYAAAAMAAQAAAACAAYAAAANAAQAAAACAAYAAAAOAAQAAAACAAYAAAAPAAQAAAABAAYAAAAQAAQAAAABAAYAAAARAAQAAAAAAAYAAAASAAQAAAAAAAYAAAATAAQAAAADAAYAAAAUAAQAAAADAAYAAAAVAAQAAAADAAYAAAAWAAQAAAACAAYAAAAXAAQAAAACAAYAAAAYAAQAAAABAAYAAAAZAAQAAAABAAYAAAAaAAQAAAAAAAYAAAAbAAQAAAAAAAYAAAAcAAQAAAAAAAYAAAAdAAQAAAADAAYAAAAeAAQAAAADAAYAAAAfAAQAAAACAAYAAAAAAAUAAAADAAYAAAABAAUAAAADAAYAAAACAAUAAAAAAAYAAAADAAUAAAABAAYAAAAEAAUAAAABAAYAAAAFAAUAAAACAAYAAAAGAAUAAAADAAYAAAAHAAUAAAAAAAYAAAAIAAUAAAAAAAYAAAAJAAUAAAABAAYAAAAKAAUAAAACAAYAAAALAAUAAAACAAYAAAAMAAUAAAADAAYAAAANAAUAAAAAAAYAAAAOAAUAAAABAAYAAAAPAAUAAAABAAYAAAAQAAUAAAACAAYAAAARAAUAAAADAAYAAAASAAUAAAADAAYAAAATAAUAAAAAAAYAAAAUAAUAAAABAAYAAAAVAAUAAAACAAYAAAAWAAUAAAACAAYAAAAXAAUAAAADAAYAAAAYAAUAAAAAAAYAAAAZAAUAAAAAAAYAAAAaAAUAAAABAAYAAAAbAAUAAAACAAYAAAAcAAUAAAADAAYAAAAdAAUAAAADAAYAAAAeAAUAAAAAAAYAAAAfAAUAAAABAAYAAAA=")
 
 [node name="StonePaving0" type="TileMapLayer" parent="Environment"]
 position = Vector2(0,214)
@@ -101,13 +102,13 @@ tile_map_data = PackedByteArray("AAAAAAAAAAAAAAQAAAABAAAAAAADAAQAAAACAAAAAAACAAQ
 position = Vector2(342,393)
 texture_filter = 1
 tile_set = ExtResource("StreetTiles")
-tile_map_data = PackedByteArray("AAAAAAAAAAAAAAQAAAABAAAAAAADAAQAAAACAAAAAAACAAQAAAADAAAAAAABAAQAAAAEAAAAAAAAAAQAAAAFAAAAAAADAAQAAAAGAAAAAAACAAQAAAAHAAAAAAABAAQAAAAIAAAAAAAAAAQAAAAJAAAAAAADAAQAAAAAAAEAAAADAAQAAAABAAEAAAADAAQAAAACAAEAAAADAAQAAAADAAEAAAADAAQAAAAEAAEAAAADAAQAAAAFAAEAAAADAAQAAAAGAAEAAAADAAQAAAAHAAEAAAAAAAQAAAAIAAEAAAAAAAQAAAAJAAEAAAAAAAQAAAA=")
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAQAAAABAAAAAAADAAQAAAACAAAAAAACAAQAAAADAAAAAAABAAQAAAAEAAAAAAAAAAQAAAAFAAAAAAADAAQAAAAGAAAAAAACAAQAAAAHAAAAAAABAAQAAAAIAAAAAAAAAAQAAAAJAAAAAAADAAQAAAAAAAEAAAADAAQAAAABAAEAAAADAAQAAAACAAEAAAADAAQAAAADAAEAAAADAAQAAAAEAAEAAAADAAQAAAAFAAEAAAADAAQAAAAGAAEAAAADAAQAAAAHAAEAAAAAAAQAAAAIAAEAAAAAAAQAAAAJAAEAAAAAAAQAAAAAAAIAAAACAAQAAAABAAIAAAADAAQAAAACAAIAAAAAAAQAAAADAAIAAAABAAQAAAAEAAIAAAADAAQAAAAFAAIAAAAAAAQAAAAGAAIAAAABAAQAAAAHAAIAAAADAAQAAAAIAAIAAAAAAAQAAAAJAAIAAAABAAQAAAA=")
 
 [node name="JialingBelowTheCantilever" type="TileMapLayer" parent="Environment"]
 position = Vector2(341,447)
 texture_filter = 1
 tile_set = ExtResource("StreetTiles")
-tile_map_data = PackedByteArray("AAAAAAAAAAAAAAYAAAABAAAAAAADAAYAAAACAAAAAAACAAYAAAADAAAAAAABAAYAAAAEAAAAAAAAAAYAAAAFAAAAAAADAAYAAAAGAAAAAAACAAYAAAAHAAAAAAABAAYAAAAIAAAAAAAAAAYAAAAJAAAAAAADAAYAAAAAAAEAAAADAAYAAAABAAEAAAADAAYAAAACAAEAAAADAAYAAAADAAEAAAADAAYAAAAEAAEAAAADAAYAAAAFAAEAAAADAAYAAAAGAAEAAAADAAYAAAAHAAEAAAAAAAYAAAAIAAEAAAAAAAYAAAAJAAEAAAAAAAYAAAA=")
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAYAAAABAAAAAAADAAYAAAACAAAAAAACAAYAAAADAAAAAAABAAYAAAAEAAAAAAAAAAYAAAAFAAAAAAADAAYAAAAGAAAAAAACAAYAAAAHAAAAAAABAAYAAAAIAAAAAAAAAAYAAAAJAAAAAAADAAYAAAAAAAEAAAADAAYAAAABAAEAAAADAAYAAAACAAEAAAADAAYAAAADAAEAAAADAAYAAAAEAAEAAAADAAYAAAAFAAEAAAADAAYAAAAGAAEAAAADAAYAAAAHAAEAAAAAAAYAAAAIAAEAAAAAAAYAAAAJAAEAAAAAAAYAAAAAAAIAAAACAAYAAAABAAIAAAADAAYAAAACAAIAAAAAAAYAAAADAAIAAAABAAYAAAAEAAIAAAADAAYAAAAFAAIAAAAAAAYAAAAGAAIAAAABAAYAAAAHAAIAAAADAAYAAAAIAAIAAAAAAAYAAAAJAAIAAAABAAYAAAAAAAMAAAABAAYAAAABAAMAAAADAAYAAAACAAMAAAABAAYAAAADAAMAAAAAAAYAAAAEAAMAAAACAAYAAAAFAAMAAAABAAYAAAAGAAMAAAADAAYAAAAHAAMAAAACAAYAAAAIAAMAAAAAAAYAAAAJAAMAAAACAAYAAAAAAAQAAAAAAAYAAAABAAQAAAADAAYAAAACAAQAAAADAAYAAAADAAQAAAACAAYAAAAEAAQAAAACAAYAAAAFAAQAAAABAAYAAAAGAAQAAAABAAYAAAAHAAQAAAABAAYAAAAIAAQAAAAAAAYAAAAJAAQAAAAAAAYAAAA=")
 
 [node name="MarkedLocalRoad0" type="TileMapLayer" parent="Environment"]
 position = Vector2(0,261)
@@ -323,6 +324,1064 @@ texture = ExtResource("Frontage")
 region_enabled = true
 region_rect = Rect2(288, 288, 96, 96)
 
+[node name="CityBalcony" type="Node2D" parent="Environment"]
+
+[node name="Deck0_0" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(340, 400)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(32, 0, 32, 32)
+
+[node name="Deck1_0" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(372, 400)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Deck2_0" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(404, 400)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Deck3_0" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(436, 400)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Deck4_0" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(468, 400)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Deck5_0" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(500, 400)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Deck6_0" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(532, 400)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Deck7_0" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(564, 400)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Deck8_0" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(596, 400)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Deck9_0" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(628, 400)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(32, 0, 32, 32)
+
+[node name="Deck0_1" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(340, 432)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(32, 0, 32, 32)
+
+[node name="Deck1_1" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(372, 432)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Deck2_1" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(404, 432)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Deck3_1" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(436, 432)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Deck4_1" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(468, 432)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Deck5_1" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(500, 432)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Deck6_1" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(532, 432)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Deck7_1" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(564, 432)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Deck8_1" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(596, 432)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Deck9_1" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(628, 432)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(32, 0, 32, 32)
+
+[node name="Deck0_2" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(340, 464)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(32, 0, 32, 32)
+
+[node name="Deck1_2" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(372, 464)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Deck2_2" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(404, 464)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Deck3_2" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(436, 464)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Deck4_2" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(468, 464)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Deck5_2" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(500, 464)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Deck6_2" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(532, 464)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Deck7_2" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(564, 464)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Deck8_2" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(596, 464)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Deck9_2" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(628, 464)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(32, 0, 32, 32)
+
+[node name="Beam0" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(340, 493)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(192, 0, 32, 32)
+
+[node name="Window0" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(340, 515)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(384, 0, 32, 32)
+
+[node name="Eave0" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(340, 508)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(320, 0, 32, 32)
+
+[node name="Strut0" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(340, 543)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(256, 0, 32, 32)
+
+[node name="FrontRail0" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(340, 464)
+z_index = 3
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 32)
+
+[node name="Post0" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(324, 460)
+z_index = 3
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(96, 0, 32, 32)
+
+[node name="Beam1" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(372, 493)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(192, 0, 32, 32)
+
+[node name="Window1" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(372, 515)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(224, 0, 32, 32)
+
+[node name="Eave1" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(372, 508)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(320, 0, 32, 32)
+
+[node name="HangingLantern1" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(372, 517)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(416, 0, 32, 32)
+
+[node name="FrontRail1" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(372, 464)
+z_index = 3
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 32)
+
+[node name="Beam2" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(404, 493)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(192, 0, 32, 32)
+
+[node name="Window2" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(404, 515)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(224, 0, 32, 32)
+
+[node name="Eave2" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(404, 508)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(320, 0, 32, 32)
+
+[node name="Strut2" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(404, 543)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(256, 0, 32, 32)
+
+[node name="FrontRail2" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(404, 464)
+z_index = 3
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 32)
+
+[node name="Post2" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(388, 460)
+z_index = 3
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(96, 0, 32, 32)
+
+[node name="Beam3" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(436, 493)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(192, 0, 32, 32)
+
+[node name="Window3" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(436, 515)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(384, 0, 32, 32)
+
+[node name="Eave3" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(436, 508)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(320, 0, 32, 32)
+
+[node name="FrontRail3" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(436, 464)
+z_index = 3
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 32)
+
+[node name="Beam4" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(468, 493)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(192, 0, 32, 32)
+
+[node name="Window4" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(468, 515)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(384, 0, 32, 32)
+
+[node name="Eave4" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(468, 508)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(320, 0, 32, 32)
+
+[node name="Strut4" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(468, 543)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(256, 0, 32, 32)
+
+[node name="FrontRail4" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(468, 464)
+z_index = 3
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 32)
+
+[node name="Post4" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(452, 460)
+z_index = 3
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(96, 0, 32, 32)
+
+[node name="Beam5" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(500, 493)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(192, 0, 32, 32)
+
+[node name="Window5" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(500, 515)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(224, 0, 32, 32)
+
+[node name="Eave5" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(500, 508)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(320, 0, 32, 32)
+
+[node name="FrontRail5" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(500, 464)
+z_index = 3
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 32)
+
+[node name="Beam6" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(532, 493)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(192, 0, 32, 32)
+
+[node name="Window6" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(532, 515)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(224, 0, 32, 32)
+
+[node name="Eave6" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(532, 508)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(320, 0, 32, 32)
+
+[node name="Strut6" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(532, 543)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(256, 0, 32, 32)
+
+[node name="FrontRail6" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(532, 464)
+z_index = 3
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 32)
+
+[node name="Post6" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(516, 460)
+z_index = 3
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(96, 0, 32, 32)
+
+[node name="Beam7" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(564, 493)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(192, 0, 32, 32)
+
+[node name="Window7" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(564, 515)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(224, 0, 32, 32)
+
+[node name="Eave7" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(564, 508)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(320, 0, 32, 32)
+
+[node name="HangingLantern7" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(564, 517)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(416, 0, 32, 32)
+
+[node name="FrontRail7" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(564, 464)
+z_index = 3
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 32)
+
+[node name="Beam8" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(596, 493)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(192, 0, 32, 32)
+
+[node name="Window8" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(596, 515)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(224, 0, 32, 32)
+
+[node name="Eave8" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(596, 508)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(320, 0, 32, 32)
+
+[node name="Strut8" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(596, 543)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(256, 0, 32, 32)
+
+[node name="FrontRail8" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(596, 464)
+z_index = 3
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 32)
+
+[node name="Post8" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(580, 460)
+z_index = 3
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(96, 0, 32, 32)
+
+[node name="Beam9" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(628, 493)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(192, 0, 32, 32)
+
+[node name="Window9" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(628, 515)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(384, 0, 32, 32)
+
+[node name="Eave9" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(628, 508)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(320, 0, 32, 32)
+
+[node name="FrontRail9" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(628, 464)
+z_index = 3
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 32)
+
+[node name="Post9" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(643, 460)
+z_index = 3
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(96, 0, 32, 32)
+
+[node name="LeftReturn0" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(334, 393)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(128, 0, 32, 32)
+
+[node name="LeftReturn1" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(334, 425)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(128, 0, 32, 32)
+
+[node name="LeftReturn2" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(334, 457)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(128, 0, 32, 32)
+
+[node name="LeftPost386" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(327, 386)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(96, 0, 32, 32)
+
+[node name="LeftPost425" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(327, 425)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(96, 0, 32, 32)
+
+[node name="RightReturn0" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(637, 393)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(160, 0, 32, 32)
+
+[node name="RightReturn1" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(637, 425)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(160, 0, 32, 32)
+
+[node name="RightReturn2" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(637, 457)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(160, 0, 32, 32)
+
+[node name="RightPost386" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(646, 386)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(96, 0, 32, 32)
+
+[node name="RightPost425" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(646, 425)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(96, 0, 32, 32)
+
+[node name="ApronRail12" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(12, 382)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 32)
+
+[node name="StreetFinial12" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(-4, 378)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(96, 0, 32, 32)
+
+[node name="ApronRail44" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(44, 382)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 32)
+
+[node name="ApronRail76" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(76, 382)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 32)
+
+[node name="StreetFinial76" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(60, 378)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(96, 0, 32, 32)
+
+[node name="ApronRail108" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(108, 382)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 32)
+
+[node name="ApronRail140" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(140, 382)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 32)
+
+[node name="StreetFinial140" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(124, 378)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(96, 0, 32, 32)
+
+[node name="ApronRail172" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(172, 382)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 32)
+
+[node name="ApronRail204" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(204, 382)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 32)
+
+[node name="StreetFinial204" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(188, 378)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(96, 0, 32, 32)
+
+[node name="ApronRail236" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(236, 382)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 32)
+
+[node name="ApronRail268" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(268, 382)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 32)
+
+[node name="StreetFinial268" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(252, 378)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(96, 0, 32, 32)
+
+[node name="ApronRail300" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(300, 382)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 32)
+
+[node name="ApronRail684" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(684, 382)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 32)
+
+[node name="ApronRail716" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(716, 382)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 32)
+
+[node name="StreetFinial716" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(700, 378)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(96, 0, 32, 32)
+
+[node name="ApronRail748" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(748, 382)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 32)
+
+[node name="ApronRail780" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(780, 382)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 32)
+
+[node name="StreetFinial780" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(764, 378)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(96, 0, 32, 32)
+
+[node name="ApronRail812" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(812, 382)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 32)
+
+[node name="ApronRail844" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(844, 382)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 32)
+
+[node name="StreetFinial844" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(828, 378)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(96, 0, 32, 32)
+
+[node name="ApronRail876" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(876, 382)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 32)
+
+[node name="ApronRail908" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(908, 382)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 32)
+
+[node name="StreetFinial908" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(892, 378)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(96, 0, 32, 32)
+
+[node name="ApronRail940" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(940, 382)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 32)
+
+[node name="ApronRail972" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(972, 382)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 32)
+
+[node name="StreetFinial972" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(956, 378)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(96, 0, 32, 32)
+
+[node name="ApronRail1004" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(1004, 382)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(64, 0, 32, 32)
+
+[node name="BridgeProfilePanel" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(540, 444)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(288, 0, 32, 32)
+
+[node name="JialingGlint0" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(210, 522)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(352, 0, 32, 32)
+
+[node name="JialingGlint1" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(245, 519)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(352, 0, 32, 32)
+
+[node name="JialingGlint2" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(273, 532)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(352, 0, 32, 32)
+
+[node name="JialingGlint3" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(704, 515)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(352, 0, 32, 32)
+
+[node name="JialingGlint4" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(772, 542)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(352, 0, 32, 32)
+
+[node name="JialingGlint5" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(622, 563)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(352, 0, 32, 32)
+
+[node name="JialingGlint6" type="Sprite2D" parent="Environment/CityBalcony"]
+position = Vector2(403, 573)
+z_index = 0
+centered = false
+texture = ExtResource("Terrace")
+region_enabled = true
+region_rect = Rect2(352, 0, 32, 32)
+
 [node name="Wayfinding0" type="Label" parent="Environment"]
 offset_left = 269.5
 offset_top = 158.0
@@ -402,7 +1461,7 @@ region_enabled = true
 region_rect = Rect2(64, 576, 64, 96)
 
 [node name="Photographer" type="Node2D" parent="NPCs"]
-position = Vector2(559, 388)
+position = Vector2(479, 453)
 
 [node name="Shadow" type="Polygon2D" parent="NPCs/Photographer"]
 polygon = PackedVector2Array(-11,-2,-7,-4,6,-4,11,-1,9,2,-8,2)
@@ -456,7 +1515,7 @@ position = Vector2(916, 236)
 [node name="EncounterAnchors" type="Node2D" parent="."]
 
 [node name="BalconyView" type="Marker2D" parent="EncounterAnchors"]
-position = Vector2(526, 401)
+position = Vector2(518, 457)
 
 [node name="safe_crossing" type="Marker2D" parent="EncounterAnchors"]
 position = Vector2(794, 286)
@@ -512,19 +1571,19 @@ position = Vector2(1014.0, 357.5)
 shape = SubResource("Ledge7")
 
 [node name="Boundary8" type="StaticBody2D" parent="Collisions"]
-position = Vector2(171.0, 417.5)
+position = Vector2(173.5, 441.5)
 
 [node name="Shape" type="CollisionShape2D" parent="Collisions/Boundary8"]
 shape = SubResource("Ledge8")
 
 [node name="Boundary9" type="StaticBody2D" parent="Collisions"]
-position = Vector2(839.5, 417.5)
+position = Vector2(838.5, 441.5)
 
 [node name="Shape" type="CollisionShape2D" parent="Collisions/Boundary9"]
 shape = SubResource("Ledge9")
 
 [node name="Boundary10" type="StaticBody2D" parent="Collisions"]
-position = Vector2(512.0, 455.5)
+position = Vector2(512.0, 535.5)
 
 [node name="Shape" type="CollisionShape2D" parent="Collisions/Boundary10"]
 shape = SubResource("Ledge10")
@@ -542,7 +1601,7 @@ position = Vector2(452.0, 337.0)
 shape = SubResource("Ledge12")
 
 [node name="Boundary13" type="StaticBody2D" parent="Collisions"]
-position = Vector2(559.0, 388.0)
+position = Vector2(479.0, 453.0)
 
 [node name="Shape" type="CollisionShape2D" parent="Collisions/Boundary13"]
 shape = SubResource("Ledge13")

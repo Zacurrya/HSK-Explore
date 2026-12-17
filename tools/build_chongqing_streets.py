@@ -12,7 +12,7 @@ import base64
 import json
 import re
 from build_shanghai_metro_architecture import Set
-from chongqing import yuzhong_frontage as frontage, yuzhong_tiles as streets, yuzhong_shops as shops
+from chongqing import yuzhong_frontage as frontage, yuzhong_tiles as streets, yuzhong_shops as shops, hongya_terrace as terrace
 from build_inn_rooms import INN_TEXTURE, artwork
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -73,13 +73,13 @@ STREETS={
         "signs":[("茶",646,289,24,13,1),("下半城  →",742,295,78,12,1)],
     },
     "hongyadong_upper":{
-        "pavement":[(0,214,1024,261),(0,313,1024,405),(342,393,655,434)],
+        "pavement":[(0,214,1024,261),(0,313,1024,405),(342,393,655,479)],
         "roads":[(0,261,1024,314)],
         "walks":[(20,214,1006,262),(193,248,275,326),(752,248,837,326),
-                 (20,311,1004,404),(342,391,655,431)],
+                 (20,311,1004,404),(347,391,653,479)],
         "spawns":{"from_jiefangbei":(80,240),"from_riverfront":(900,235)},
         "exits":{"to_jiefangbei":(56,241),"to_riverfront":(916,236)},
-        "hooks":{"BalconyView":(526,401),"safe_crossing":(794,286)},
+        "hooks":{"BalconyView":(518,457),"safe_crossing":(794,286)},
         "signs":[("沧白路",302,158,65,12,1),("洪崖洞  11F",915,139,93,14,1),("1F  ↓",957,178,43,11,1)],
     },
     "hongyadong_river":{
@@ -576,6 +576,7 @@ vertical_alignment = 1
 def write_level(key):
     w,h,sky=GRADES[key]
     spec=STREETS[key]
+    if key=="hongyadong_upper": h=592  # View below the upper deck, not a larger 3D street.
     night=key.startswith("hong") or key=="jiefangbei"
     skyline="hongyadong_upper" if key=="jiefangbei" else key
     terrain="res://scenes/chapter_09_chongqing/parts/"+key+"_streetset.tscn"
@@ -583,6 +584,8 @@ def write_level(key):
     for _,x,y,*_ in frontage.RESIDENTS[key]:
         boxes.append((x-10,y-5,x+10,y+5))
     terrain_ref=('\n[ext_resource type="Texture2D" path="res://assets/art/backgrounds/chongqing/shibati_terrain.png" id="Slope"]' if key=="shibati_lower" else "")
+    if key=="hongyadong_upper":
+        terrain_ref="\n"+terrace.REF
     if key=="jiaochangkou_upper":
         terrain_ref="\n"+streets.REF+"\n"+shops.REF
     if key=="jiefangbei":
@@ -653,6 +656,7 @@ texture = ExtResource("Sky")
     if key=="jiaochangkou_upper":
         t+=upper_street_fronts()
     t+=frontage.decorate(key)
+    if key=="hongyadong_upper": t+=terrace.nodes()
     if key=="jiefangbei":
         t+=artwork("ClockInn",782,148,"entrance")
     for i,value in enumerate(spec["signs"]):

@@ -123,3 +123,22 @@ scale, reversible depth movement and an unmoved foreground.
 `tests/chongqing_preview.gd`, in a temporary save directory with
 `PUDONG_TEST=1`, exercises the full released Scene Preview draft journey and
 verifies the campaign save is byte-identical.
+
+### Cangbai Road overlook
+
+The 11F photographer stands on a projecting, street-level viewing deck. Leave the
+riverside pavement and walk out to the openwork rail; a lower timber gallery
+and the water are visible below. The small bronze panel sketches the river
+crossing without a floating landmark label. This is a compressed interpretation,
+not a reconstruction of a particular railing. The lift still serves the actual
+riverfront room; the painted reveal belongs to that lower viewpoint.
+
+The [Chongqing local gazetteer](https://dfz.cq.gov.cn/zqlswh/fjms_417821/202311/t20231102_12510878.html)
+describes the projecting galleries, stilt construction and city balcony. The
+[municipal visitor notice](https://www.cq.gov.cn/zwgk/zfxxgkml/zdlyxxgk/ggwh/ly/zxdt/202408/t20240826_13557362.html)
+distinguishes the 11F Cangbai Road entrance from the 1F Jiabin Road entrance.
+
+To rebuild only the upper deck and its local collision, run
+`python3 tools/chongqing/hongya_terrace.py` and
+`python3 tools/build_chongqing_streets.py --room hongyadong_upper`. The
+photographer, paving, rails and gallery are saved and editable in the scene.

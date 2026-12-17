@@ -108,7 +108,7 @@ RESIDENTS = {
     'shibati_lower': [('Customer',235,230,4,1),('Guide',551,366,19,0,'confirm_levels','blue'),
                       ('Sister',1018,492,19,0,'side_alley','white'),('MarketBuyer',617,518,7,1)],
     'hongyadong_upper': [('CoupleLeft',419,337,13,3),('CoupleRight',452,337,6,1),
-                         ('Photographer',559,388,29,0,'BalconyView','white'),
+                         ('Photographer',479,453,29,0,'BalconyView','white'),
                          ('Guide',626,225,18,1)],
     'hongyadong_river': [('Vendor',207,229,30,3),('LateSupper',532,229,12,2),
                         ('Visitor',460,354,5,0),('Photographer',804,355,29,1),
