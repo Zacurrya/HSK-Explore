@@ -111,6 +111,7 @@ func _update_rider(g, delta: float) -> void:
 	if lead!=before or delta==0:
 		a.day.direction=(3 if d.x>0 else 1) if absf(d.x)>absf(d.y) else (2 if d.y<0 else 0)
 	a.day.walking=absf(lead-before)>0.01
+	a.day.pedal_time += absf(lead-before)/154.0 if a.day.walking else -a.day.pedal_time
 	var at_end := ready(g)
 	a.mounted_bike=-1 if at_end else 0
 	var objective := g.ui.get_node_or_null("Objective") as Label

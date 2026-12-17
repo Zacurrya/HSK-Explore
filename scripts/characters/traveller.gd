@@ -11,6 +11,7 @@ const EXTRA_TOPS := preload("res://assets/art/characters/tops/player_extra_tops.
 const GLASSES := ["None","Round","Square"]
 const BAGS := ["None","Sling","Daypack"]
 const PLAYER_GLASSES := preload("res://assets/art/characters/accessories/player_eyewear.png")
+const Pedal := preload("res://scripts/characters/pedal_rider.gd")
 const PLAYER_BAGS := preload("res://assets/art/characters/accessories/player_bags.png")
 const TROUSERS := preload("res://assets/art/characters/bottoms/trousers.png")
 const SHOES := preload("res://assets/art/characters/footwear/shoes.png")
@@ -82,9 +83,14 @@ static func sheet(preset: int, custom: Array, top: Texture2D = TOPS, trousers: T
 		if layer:
 			body.blend_rect(layer.get_image(),bounds,Vector2i.ZERO)
 	body.blend_rect(clothes,bounds,Vector2i.ZERO)
+	var bike_pack: Image
 	var bag := clampi(look[8],0,BAGS.size()-1) if player and look.size()>8 else 0
 	if bag>0:
-		body.blend_rect(PLAYER_BAGS.get_image(),Rect2i(0,(bag-1)*384,256,384),Vector2i.ZERO)
+		var pack := PLAYER_BAGS.get_image()
+		body.blend_rect(pack,Rect2i(0,(bag-1)*384,256,384),Vector2i.ZERO)
+		if player:
+			bike_pack = pack.get_region(Rect2i(0,(bag-1)*384,256,96))
+			bike_pack.resize(160,60,Image.INTERPOLATE_NEAREST)
 	var frames := clampi(look[7],0,GLASSES.size()-1) if player and look.size()>7 else 0
 	var eyewear: Image
 	if frames>0:
@@ -105,6 +111,11 @@ static func sheet(preset: int, custom: Array, top: Texture2D = TOPS, trousers: T
 	body.blend_rect(hair,bounds,Vector2i.ZERO)
 	var texture := ImageTexture.create_from_image(body)
 	texture.set_meta("blink",ImageTexture.create_from_image(closed))
+	if player:
+		texture.set_meta("pedal_skin",Color(SKINS[look[0]]))
+		texture.set_meta("pedal_sleeves",Pedal.sleeves(clothes))
+		if bike_pack:
+			texture.set_meta("pedal_pack",bike_pack)
 	return texture
 
 static func idle(sheet_texture: Texture2D, seconds: float) -> Texture2D:

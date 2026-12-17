@@ -216,7 +216,7 @@ func person(row: int, col: int, x: float, y: float, width := 36) -> void:
 	_piece(Rect2(x-width/2, y-width*1.5, width, width*1.5), Rect2(col*128,row*192,128,192), PEOPLE)
 
 func paint_traveller_shadow(canvas: Node2D, ground: Vector2) -> void:
-	if riding_moped:
+	if riding_moped or mounted_bike>=0:
 		return # The wheel contact shadow is part of the mounted cel.
 	var shadow := Color("#39283969")
 	shadow.a *= terminal_transfer_opacity
@@ -228,11 +228,12 @@ func paint_traveller(canvas: Node2D, ground: Vector2) -> void:
 		if riding_moped:
 			PlayerMoped.paint(canvas,traveller,ground,face,moving,step_time,pose!=traveller)
 			return
-		var mounted := mounted_bike>=0
-		var phase := 0 if mounted else int(step_time*10)%4
-		var height := 72.0 if mounted else 60.0
-		var body := Rect2(ground-Vector2(20,height)*terminal_transfer_scale,Vector2(40,60)*terminal_transfer_scale)
-		if picked and not mounted and terminal_transfer_opacity>0.98:
+		if mounted_bike>=0:
+			PedalRider.paint(canvas,traveller,ground,face,moving,step_time,pose!=traveller,picked)
+			return
+		var phase := int(step_time*10)%4
+		var body := Rect2(ground-Vector2(20,60)*terminal_transfer_scale,Vector2(40,60)*terminal_transfer_scale)
+		if picked and terminal_transfer_opacity>0.98:
 			LuggageGrip.paint(canvas,body,face,phase)
 		canvas.paint_texture_rect_region(pose,body,Rect2(face*64,phase*96,64,96),Color(1,1,1,terminal_transfer_opacity))
 
@@ -344,7 +345,7 @@ func _draw() -> void:
 	if room=="S09-night-street":
 		for i in bike_positions.size():
 			if i!=mounted_bike:
-				_draw_bike(bike_positions[i],i,3)
+				PedalRider.paint_parked(self,bike_positions[i].round(),3)
 	if not boss.is_empty() and not boss.get("native_actor",false):
 		if not boss_skins.has(boss.name):
 			boss_skins[boss.name] = Traveller.sheet(3,boss.look)
@@ -352,9 +353,7 @@ func _draw() -> void:
 		paint_rect(Rect2(at.x-15,at.y-3,30,5),Color("#10182c88"))
 		_piece(Rect2(at.x-21,at.y-63,42,63),Rect2(0,0,64,96),Traveller.idle(boss_skins[boss.name],elapsed))
 	if room=="day_suzhou_noodle_alley":
-		_draw_bike(day.follow,0,day.direction)
-		draw_set_transform(camera_offset)
-		day.tao(self,day.follow-Vector2(0,13),day.direction,int(elapsed*10)%4 if day.walking else 0)
+		PedalRider.paint(self,DayArt.TAO,day.follow.round(),day.direction,day.walking,day.pedal_time)
 	var ground := feet.round()
 	if room in ["day_street","day_bund"]:
 		var zoom := street_scale(ground.y) if room=="day_street" else clampf(0.85+(ground.y-213.0)/420.0,0.85,1.5)
@@ -362,11 +361,6 @@ func _draw() -> void:
 	var uses_authored_depth := is_instance_valid(locations) and is_instance_valid(locations.depth_traveller)
 	if not uses_authored_depth and not maglev_rolling_on_platform() and not (is_instance_valid(taxi_stage) and taxi_stage.touring(elapsed)):
 		paint_traveller_shadow(self,ground)
-		if room in ["S09-night-street","day_cycle"] and mounted_bike>=0:
-			_draw_bike(ground,mounted_bike,face)
-		if room=="day_suzhou_noodle_alley" and mounted_bike>=0:
-			_draw_bike(ground,mounted_bike,face)
-			draw_set_transform(camera_offset)
 		paint_traveller(self,ground)
 	if room in ["day_street","day_bund"]:
 		draw_set_transform(camera_offset)
@@ -902,6 +896,7 @@ func _coffee_machine(at: Vector2) -> void:
 	paint_texture(preload("res://assets/art/props/airport_coffee.png"),at-Vector2(32,92))
 
 var bike_positions: Array[Vector2] = [Vector2(440,300),Vector2(510,300),Vector2(1620,300)]
+const PedalRider := preload("res://scripts/characters/pedal_rider.gd")
 const PlayerMoped := preload("res://scripts/characters/player_moped.gd")
 var riding_moped := false
 var mounted_bike := -1
@@ -912,13 +907,6 @@ func nearby_bike() -> int:
 			return i
 	return -1
 
-
-func _draw_bike(at: Vector2, _index: int, direction: int) -> void:
-	var frame := int(step_time*10)%2 if direction in [1,3] else 2
-	var camera_offset := Vector2(-scroll(),-vertical_scroll())
-	draw_set_transform(camera_offset+at.round(),0,Vector2(-1 if direction==1 else 1,1))
-	_piece(Rect2(-32,-64,64,64),Rect2(frame*64,0,64,64),preload("res://assets/art/vehicles/shared_cycle.png"))
-	draw_set_transform(camera_offset)
 
 func _concourse(area: int) -> void:
 	if not native_has("native_link_walk"):

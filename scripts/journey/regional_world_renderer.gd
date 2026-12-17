@@ -22,6 +22,7 @@ var local_at := Vector2(365,250)
 var approaching := false
 var follow := Vector2.ZERO
 var walking := false
+var pedal_time := 0.0
 var direction := 1
 var npc: Array = []
 

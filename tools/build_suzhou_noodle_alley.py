@@ -72,14 +72,14 @@ def build():
 [ext_resource type="TileSet" path="res://{KIT}" id="Kit"]
 [ext_resource type="Texture2D" path="res://assets/art/props/pingjiang.png" id="Ping"]
 [ext_resource type="Texture2D" path="res://assets/art/props/sampan.png" id="Sampan"]
-[ext_resource type="Texture2D" path="res://assets/art/vehicles/shared_cycle.png" id="Cycle"]
+[ext_resource type="Texture2D" path="res://assets/art/vehicles/pedal_bike.png" id="Cycle"]
 [ext_resource type="Script" path="res://scripts/chapter_03_suzhou/noodle_street.gd" id="Street"]
 
 '''
     for key,path in [('Tyres','ambience/noodle_ride/spokes'),('Kitchen','ambience/noodle_ride/kitchen'),
                      ('Windows','ambience/noodle_ride/lane'),('Water','ambience/exploration/canal')]:
         ext+=f'[ext_resource type="AudioStream" path="res://assets/audio/{path}.ogg" id="{key}"]\n'
-    sub='[sub_resource type="AtlasTexture" id="FrontBike"]\natlas = ExtResource("Cycle")\nregion = Rect2(128,0,64,64)\n\n'
+    sub='[sub_resource type="AtlasTexture" id="FrontBike"]\natlas = ExtResource("Cycle")\nregion = Rect2(0,532,72,76)\n\n'
     refs.update({'Willow':(640,0,128,160),'Produce':(192,160,128,64),'Petals':(0,160,96,64)})
     for name,(x,y,w,h) in refs.items():
         source='Ping' if name in ('Willow','Produce','Petals') else 'Art'

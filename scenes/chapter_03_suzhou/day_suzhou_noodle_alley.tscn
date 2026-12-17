@@ -4,7 +4,7 @@
 [ext_resource type="TileSet" path="res://assets/tilesets/suzhou_noodle_alley.tres" id="Kit"]
 [ext_resource type="Texture2D" path="res://assets/art/props/pingjiang.png" id="Ping"]
 [ext_resource type="Texture2D" path="res://assets/art/props/sampan.png" id="Sampan"]
-[ext_resource type="Texture2D" path="res://assets/art/vehicles/shared_cycle.png" id="Cycle"]
+[ext_resource type="Texture2D" path="res://assets/art/vehicles/pedal_bike.png" id="Cycle"]
 [ext_resource type="Script" path="res://scripts/chapter_03_suzhou/noodle_street.gd" id="Street"]
 
 [ext_resource type="AudioStream" path="res://assets/audio/ambience/noodle_ride/spokes.ogg" id="Tyres"]
@@ -14,7 +14,7 @@
 
 [sub_resource type="AtlasTexture" id="FrontBike"]
 atlas = ExtResource("Cycle")
-region = Rect2(128,0,64,64)
+region = Rect2(0,532,72,76)
 
 [sub_resource type="AtlasTexture" id="Home0"]
 atlas = ExtResource("Art")
