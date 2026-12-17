@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=3]
+[gd_scene load_steps=29 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
 
@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" path="res://scenes/chapter_04_hangzhou/parts/west_lake_terrain.tscn" id="Terrain"]
 
 [ext_resource type="PackedScene" path="res://scenes/chapter_04_hangzhou/parts/west_lake_landmarks_3d.tscn" id="LakeLandmarks3D"]
+
+[ext_resource type="Script" path="res://scripts/chapter_04_hangzhou/west_lake_guide.gd" id="WestLakeGuide"]
 
 [sub_resource type="RectangleShape2D" id="Rect_0"]
 size = Vector2(1088, 96)
@@ -728,3 +730,36 @@ collision_mask = 0
 
 [node name="Shape" type="CollisionShape2D" parent="Walkable/FootCrossing"]
 shape = SubResource("FootCrossing")
+
+[node name="WestLakeGuide" type="Node2D" parent="NPCs"]
+position = Vector2(612, 590)
+script = ExtResource("WestLakeGuide")
+
+[node name="FootShadow" type="Polygon2D" parent="NPCs/WestLakeGuide"]
+polygon = PackedVector2Array(-11, -1, -7, -3, 8, -3, 12, 0, 8, 2, -8, 2)
+color = Color(0.12, 0.17, 0.19, 0.48)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/WestLakeGuide"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 960, 64, 96)
+
+[node name="TourPrompt" parent="NPCs/WestLakeGuide" instance=ExtResource("GreyboxBubble")]
+position = Vector2(0, -61)
+metadata/manual_prompt = true
+
+[node name="Route" type="Node2D" parent="NPCs/WestLakeGuide"]
+
+[node name="MeetMei" type="Marker2D" parent="NPCs/WestLakeGuide/Route"]
+position = Vector2(0, 0)
+
+[node name="WillowBank" type="Marker2D" parent="NPCs/WestLakeGuide/Route"]
+position = Vector2(0, -70)
+
+[node name="AlongTheBank" type="Marker2D" parent="NPCs/WestLakeGuide/Route"]
+position = Vector2(91, -70)
+
+[node name="JixianView" type="Marker2D" parent="NPCs/WestLakeGuide/Route"]
+position = Vector2(319, -70)

@@ -191,6 +191,7 @@ func _run() -> void:
 	assert(_find_button(game.ui,"Pronunciation · Man") != null)
 	_press("Practice vocabulary")
 	_press("Review next")
+	_press("Recall the Mandarin")
 	assert(root.gui_get_focus_owner() is LineEdit)
 	var reviewed: String = game.answer
 	root.gui_get_focus_owner().text = game.book.words[reviewed][0]
@@ -298,13 +299,14 @@ func _run() -> void:
 			await process_frame
 	var saved = preload("res://scripts/journey/word_book.gd").new()
 	assert(saved.player_name == "Lin")
+	assert(not saved.records.has("包"),"Standalone bag is not taught by the airport or as part of bread")
 	for key in ["他","她","这是","是","不是","要","不要","十","四十","块","张","个","瓶","护照","行李","面包","水瓶"]:
 		assert(saved.records[key].hits>=1,key)
 	for word in ["不客气","请问","欢迎","对不起"]:
 		assert(saved.records.has(word),"Missing courtesy introduction: "+word)
 	assert(saved.file.get_value("phone","spent",0)==0)
 	if custom:
-		assert(saved.look==[2,1,1,1,1,1,1])
+		assert(saved.look==[2,1,1,1,1,1,1,0,0])
 	assert(saved.records.has("二") and saved.records.size()>=21 and saved.avatar==expected)
 	assert(saved.records["水"].hits>=2 and saved.records["水"].places.size()>=2)
 	assert(game.art.room=="hotel_room")
@@ -353,6 +355,8 @@ func _onward() -> void:
 				Engine.time_scale = 1
 				return
 			var target := Vector2(game.current.get("x",0),game.current.get("y",231))
+			if src=="S12-night-bread":
+				assert(game.book.records.has("行李") and not game.book.records.has("包") and not game.book.records.has("面包"),"Bread is first taught as a whole at the shop shelf")
 			if game.art.cleared:
 				# Exit behind the officer
 				target.y=177

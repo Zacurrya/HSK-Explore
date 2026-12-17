@@ -5,7 +5,13 @@ const PRESETS := [[1,0,0,0],[1,0,1,1],[4,0,2,0]]
 const BODY_LAYER := preload("res://assets/art/characters/body/custom_body.png")
 const TOPS := preload("res://assets/art/characters/tops/tops.png")
 const SHIRT_SHEET := preload("res://assets/art/characters/tops/shirt_styles.png")
-const SHIRTS := ["Jacket","Stripes","Varsity","Hoodie","Flannel"]
+const LEGACY_SHIRTS := 5
+const SHIRTS := ["Jacket","Stripes","Varsity","Hoodie","Flannel","Utility","Track top","Knit","Rain shell"]
+const EXTRA_TOPS := preload("res://assets/art/characters/tops/player_extra_tops.png")
+const GLASSES := ["None","Round","Square"]
+const BAGS := ["None","Sling","Daypack"]
+const PLAYER_GLASSES := preload("res://assets/art/characters/accessories/player_eyewear.png")
+const PLAYER_BAGS := preload("res://assets/art/characters/accessories/player_bags.png")
 const TROUSERS := preload("res://assets/art/characters/bottoms/trousers.png")
 const SHOES := preload("res://assets/art/characters/footwear/shoes.png")
 const EYE_LAYER := preload("res://assets/art/characters/eyes/eye_shapes.png")
@@ -14,27 +20,35 @@ const SHAPES := ["Round","Soft","Almond"]
 const ARCHES := ["Straight","Arched","Bold","None"]
 const HAIR_LAYER := preload("res://assets/art/characters/hair/custom_hair.png")
 const EXTRA_HAIR := preload("res://assets/art/characters/hair/extra_hair.png")
+const PLAYER_HAIR_REPAIRS := preload("res://assets/art/characters/hair/player_hair_repairs.png")
+const PLAYER_HAIR_NEW := preload("res://assets/art/characters/hair/player_hair_styles.png")
+const LEGACY_STYLES := 9
 const SKINS := ["ffe1c0","f6ba8d","db9364","b46a44","713930"]
 const EYES := ["462f28","47828a","558050","627bcc","996134"]
 const HAIR := ["332534","754637","b35136","edb965","a09cae","423a78"]
-const STYLES := ["Tousled","Bob","Curls","Twin buns","Topknot","Short fringe","Afro","Locs","Curl fade"]
+const STYLES := ["Tousled","Bob","Curls","Twin buns","Topknot","Short fringe","Afro","Locs","Curl fade","Side sweep","Low ponytail","Curtains","Crew cut","Textured crop","Low bun"]
 const JACKETS := [Color("#4865a4"),Color("#ce4942"),Color("#ffb733")]
 
-static func headshot(texture: Texture2D) -> AtlasTexture:
+static func headshot(texture: Texture2D, facing := 0, full_body := false) -> AtlasTexture:
 	var icon := AtlasTexture.new()
 	icon.atlas = texture
-	icon.region = Rect2(0,0,64,64)
+	icon.region = Rect2(clampi(facing,0,3)*64,0,64,96 if full_body else 64)
 	return icon
 
-static func sheet(preset: int, custom: Array, top: Texture2D = TOPS, trousers: Texture2D = TROUSERS, shoes: Texture2D = SHOES) -> Texture2D:
+static func player_sheet(preset: int, custom: Array) -> Texture2D:
+	return sheet(preset,custom,TOPS,TROUSERS,SHOES,true)
+
+static func sheet(preset: int, custom: Array, top: Texture2D = TOPS, trousers: Texture2D = TROUSERS, shoes: Texture2D = SHOES, player := false) -> Texture2D:
 	var look: Array = custom if preset==3 else PRESETS[preset]
 	var bounds := Rect2i(0,0,256,384)
 	# Headless rendering may return the cached image. Keep the base immutable
 	# across wardrobe changes, including when switching back to shorter hair.
 	var body := BODY_LAYER.get_image().duplicate() as Image
-	var shirt := clampi(look[4],0,SHIRTS.size()-1) if look.size()>4 and top==TOPS else 0
+	var shirt := clampi(look[4],0,(SHIRTS.size() if player else LEGACY_SHIRTS)-1) if look.size()>4 and top==TOPS else 0
 	var clothes: Image
-	if shirt>0:
+	if shirt >= LEGACY_SHIRTS:
+		clothes = EXTRA_TOPS.get_image().get_region(Rect2i(0,(shirt-LEGACY_SHIRTS)*384,256,384))
+	elif shirt>0:
 		clothes = SHIRT_SHEET.get_image().get_region(Rect2i(0,(shirt-1)*384,256,384))
 	else:
 		clothes = top.get_image().duplicate()
@@ -49,11 +63,18 @@ static func sheet(preset: int, custom: Array, top: Texture2D = TOPS, trousers: T
 	var eyes := EYE_LAYER.get_image().get_region(Rect2i(0,shape*384,256,384))
 	if arch < 3:
 		var brows := BROWS.get_image().get_region(Rect2i(0,arch*384,256,384))
-		_tint(brows,Color(HAIR[look[3]]),1.75)
+		_tint(brows,Color(HAIR[0 if player and preset==3 else look[3]]),1.75)
 		eyes.blend_rect(brows,bounds,Vector2i.ZERO)
-	var style := clampi(look[2],0,STYLES.size()-1)
-	var atlas := HAIR_LAYER if style<3 else EXTRA_HAIR
-	var hair := atlas.get_image().get_region(Rect2i(0,(style if style<3 else style-3)*384,256,384))
+	var style := clampi(look[2],0,(STYLES.size() if player else LEGACY_STYLES)-1)
+	var atlas := HAIR_LAYER
+	var row := style
+	if style >= LEGACY_STYLES:
+		atlas = PLAYER_HAIR_NEW
+		row -= LEGACY_STYLES
+	elif style >= 3:
+		atlas = PLAYER_HAIR_REPAIRS if player else EXTRA_HAIR
+		row -= 3
+	var hair := atlas.get_image().get_region(Rect2i(0,row*384,256,384))
 	_tint(body,Color(SKINS[look[0]]),1.13)
 	_tint(eyes,Color(EYES[look[1]]),1.8)
 	_tint(hair,Color(HAIR[look[3]]),2.65)
@@ -61,6 +82,13 @@ static func sheet(preset: int, custom: Array, top: Texture2D = TOPS, trousers: T
 		if layer:
 			body.blend_rect(layer.get_image(),bounds,Vector2i.ZERO)
 	body.blend_rect(clothes,bounds,Vector2i.ZERO)
+	var bag := clampi(look[8],0,BAGS.size()-1) if player and look.size()>8 else 0
+	if bag>0:
+		body.blend_rect(PLAYER_BAGS.get_image(),Rect2i(0,(bag-1)*384,256,384),Vector2i.ZERO)
+	var frames := clampi(look[7],0,GLASSES.size()-1) if player and look.size()>7 else 0
+	var eyewear: Image
+	if frames>0:
+		eyewear = PLAYER_GLASSES.get_image().get_region(Rect2i(0,(frames-1)*384,256,384))
 	# A single idle row for blinks. Keep the brows and fringe in front of the face.
 	var idle := Rect2i(0,0,256,96)
 	var closed := body.get_region(idle)
@@ -69,8 +97,11 @@ static func sheet(preset: int, custom: Array, top: Texture2D = TOPS, trousers: T
 		closed.fill_rect(Rect2i(x-2,42,5,2),Color("#241828"))
 		closed.fill_rect(Rect2i(x-3,41,1,2),Color("#241828"))
 		closed.fill_rect(Rect2i(x+3,41,1,2),Color("#241828"))
-	closed.blend_rect(hair,idle,Vector2i.ZERO)
 	body.blend_rect(eyes,bounds,Vector2i.ZERO)
+	if eyewear:
+		closed.blend_rect(eyewear,idle,Vector2i.ZERO)
+		body.blend_rect(eyewear,bounds,Vector2i.ZERO)
+	closed.blend_rect(hair,idle,Vector2i.ZERO)
 	body.blend_rect(hair,bounds,Vector2i.ZERO)
 	var texture := ImageTexture.create_from_image(body)
 	texture.set_meta("blink",ImageTexture.create_from_image(closed))

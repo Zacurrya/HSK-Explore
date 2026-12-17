@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "sources": {
+    "shtooka": {
+      "kind": "native",
+      "title": "Base Audio Libre de Mots Chinois (The Shtooka Project)",
+      "credit": "Wei Gao and Vion Nicolas, 29 October 2006",
+      "license": "CC BY 2.0 France",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "notes": "Unmodified original Ogg recordings; male speaker from Beijing."
+    },
+    "kokoro_zh": {
+      "kind": "synthetic",
+      "title": "Kokoro-82M-v1.1-zh",
+      "credit": "Hexgrad / rzvzn; ONNX Community conversion",
+      "source_url": "https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh",
+      "model_revision": "onnx-community/Kokoro-82M-v1.1-zh-ONNX@6cc0f0d2ebe369a68b0df87c2b65c1af8c0ac3e3",
+      "license": "Apache-2.0 (model)",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+      "notes": "Stock speaker IDs, rendered once per entire utterance. No model or training data is distributed."
+    }
+  },
+  "clips": [
+    {
+      "scope": "word",
+      "text": "认识",
+      "voice": "male",
+      "source": "shtooka",
+      "url": "https://commons.wikimedia.org/wiki/File:Zh-r%C3%A8nshi.ogg",
+      "path": "assets/audio/voice/additional/shtooka_ren_shi.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "找",
+      "voice": "male",
+      "source": "shtooka",
+      "url": "https://commons.wikimedia.org/wiki/File:Zh-zh%C7%8Eo.ogg",
+      "path": "assets/audio/voice/additional/shtooka_zhao.ogg"
+    }
+  ]
+}

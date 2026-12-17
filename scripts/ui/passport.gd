@@ -49,8 +49,9 @@ func _print(parent: Control, value: String, rect: Rect2, points: int, colour: Co
 	parent.add_child(label)
 	return label
 
-func identity(sheet: Texture2D, value: String) -> void:
-	photo.texture = Traveller.headshot(sheet)
+func identity(sheet: Texture2D, value: String, facing := 0, full_body := false) -> void:
+	photo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED if full_body else TextureRect.STRETCH_SCALE
+	photo.texture = Traveller.headshot(sheet,facing,full_body)
 	holder.text = value
 	holder.add_theme_font_size_override("font_size",12 if value.length()>12 else 16)
 

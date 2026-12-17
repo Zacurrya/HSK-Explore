@@ -1,0 +1,137 @@
+[gd_scene format=3]
+
+[node name="WardrobePicker" type="Control"]
+offset_left = 324.0
+offset_top = 88.0
+offset_right = 555.0
+offset_bottom = 255.0
+mouse_filter = 2
+
+[node name="Rows" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/separation = 8
+mouse_filter = 2
+
+[node name="Option0" type="HBoxContainer" parent="Rows"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="Name" type="Label" parent="Rows/Option0"]
+layout_mode = 2
+custom_minimum_size = Vector2(61,0)
+theme_override_colors/font_color = Color(0.09,0.13,0.23,1)
+theme_override_font_sizes/font_size = 12
+text = "Top"
+vertical_alignment = 1
+
+[node name="Previous" type="Button" parent="Rows/Option0"]
+layout_mode = 2
+custom_minimum_size = Vector2(31,30)
+text = "‹"
+
+[node name="Choice" type="Label" parent="Rows/Option0"]
+layout_mode = 2
+custom_minimum_size = Vector2(81,0)
+theme_override_colors/font_color = Color(0.09,0.13,0.23,1)
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Next" type="Button" parent="Rows/Option0"]
+layout_mode = 2
+custom_minimum_size = Vector2(31,30)
+text = "›"
+
+[node name="Option1" type="HBoxContainer" parent="Rows"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="Name" type="Label" parent="Rows/Option1"]
+layout_mode = 2
+custom_minimum_size = Vector2(61,0)
+theme_override_colors/font_color = Color(0.09,0.13,0.23,1)
+theme_override_font_sizes/font_size = 12
+text = "Glasses"
+vertical_alignment = 1
+
+[node name="Previous" type="Button" parent="Rows/Option1"]
+layout_mode = 2
+custom_minimum_size = Vector2(31,30)
+text = "‹"
+
+[node name="Choice" type="Label" parent="Rows/Option1"]
+layout_mode = 2
+custom_minimum_size = Vector2(81,0)
+theme_override_colors/font_color = Color(0.09,0.13,0.23,1)
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Next" type="Button" parent="Rows/Option1"]
+layout_mode = 2
+custom_minimum_size = Vector2(31,30)
+text = "›"
+
+[node name="Option2" type="HBoxContainer" parent="Rows"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="Name" type="Label" parent="Rows/Option2"]
+layout_mode = 2
+custom_minimum_size = Vector2(61,0)
+theme_override_colors/font_color = Color(0.09,0.13,0.23,1)
+theme_override_font_sizes/font_size = 12
+text = "Bag"
+vertical_alignment = 1
+
+[node name="Previous" type="Button" parent="Rows/Option2"]
+layout_mode = 2
+custom_minimum_size = Vector2(31,30)
+text = "‹"
+
+[node name="Choice" type="Label" parent="Rows/Option2"]
+layout_mode = 2
+custom_minimum_size = Vector2(81,0)
+theme_override_colors/font_color = Color(0.09,0.13,0.23,1)
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Next" type="Button" parent="Rows/Option2"]
+layout_mode = 2
+custom_minimum_size = Vector2(31,30)
+text = "›"
+
+[node name="Direction" type="HBoxContainer" parent="Rows"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="Name" type="Label" parent="Rows/Direction"]
+layout_mode = 2
+custom_minimum_size = Vector2(61,0)
+theme_override_colors/font_color = Color(0.09,0.13,0.23,1)
+theme_override_font_sizes/font_size = 12
+text = "View"
+vertical_alignment = 1
+
+[node name="Front" type="Button" parent="Rows/Direction"]
+layout_mode = 2
+custom_minimum_size = Vector2(47,29)
+text = "Front"
+
+[node name="Side" type="Button" parent="Rows/Direction"]
+layout_mode = 2
+custom_minimum_size = Vector2(47,29)
+text = "Side"
+
+[node name="Back" type="Button" parent="Rows/Direction"]
+layout_mode = 2
+custom_minimum_size = Vector2(47,29)
+text = "Back"

@@ -23,6 +23,7 @@
       "icon": "target"
     },
     "water": {
+      "mnemonic": "氵",
       "title": "Water in a character",
       "requires": [
         "上海",
@@ -338,6 +339,7 @@
       "icon": "fire"
     },
     "woman": {
+      "mnemonic": "女",
       "title": "Different shapes, same sound",
       "requires": [
         "他",
@@ -511,6 +513,18 @@
       "prompt": "Which character is the sun shape standing alone?",
       "answer": "日",
       "icon": "sun"
+    },
+    "water_shape": {
+      "title": "Four strokes for water",
+      "requires": ["水"],
+      "note": "Start with the long middle hook. Add the folded stroke on the left, then the short falling stroke and longer sweep on the right.",
+      "examples": [
+        {"char": "水", "pinyin": "shuǐ", "caption": "water"},
+        {"char": "氵", "pinyin": "", "caption": "three-dot side form"}
+      ],
+      "prompt": "Which is water as a whole character, not the three-dot side form?",
+      "answer": "水",
+      "icon": "water"
     }
   }
 }

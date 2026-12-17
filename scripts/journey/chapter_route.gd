@@ -227,6 +227,10 @@ func tick(delta: float) -> void:
 	if stage==noodle_alley.STAGE:
 		noodle_alley.tick(game,delta)
 		return
+	if a.room=="west_lake_walk":
+		var guide = west_lake_guide()
+		if guide != null:
+			guide.tick(game,delta)
 	if stage=="passage":
 		terminal_transfer.follow(game)
 	if data.has("stopper") and a.feet.x>=data.stopper:
@@ -244,6 +248,12 @@ func tick(delta: float) -> void:
 		if a.day.walking:
 			a.day.direction = 3 if destination.x>before.x else 1
 
+
+func west_lake_guide() -> Node2D:
+	var a = game.art
+	if a.room!="west_lake_walk" or not is_instance_valid(a.locations.current):
+		return null
+	return a.locations.current.get_node_or_null("NPCs/WestLakeGuide") as Node2D
 
 func near_visitor() -> Dictionary:
 	if active and game.art.room=="day_rail":

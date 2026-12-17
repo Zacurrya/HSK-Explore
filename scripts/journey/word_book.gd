@@ -11,7 +11,8 @@ var _graded_prompts: Dictionary = {}
 var route: Dictionary
 var avatar := 0
 var player_name := ""
-var look := [1,0,0,0,0,0,0]
+const Traveller := preload("res://scripts/characters/traveller.gd")
+var look := [1,0,0,0,0,0,0,0,0]
 var file := ConfigFile.new()
 
 func _init() -> void:
@@ -36,9 +37,11 @@ func _init() -> void:
 		player_name = file.get_value("book","name","")
 		look = file.get_value("book","look",look)
 		look[0] = clampi(look[0],0,4)
-		while look.size()<7:
+		while look.size()<9:
 			look.append(0)
-		look[4] = clampi(look[4],0,preload("res://scripts/characters/traveller.gd").SHIRTS.size()-1)
+		look[4] = clampi(look[4],0,Traveller.SHIRTS.size()-1)
+		look[7] = clampi(look[7],0,Traveller.GLASSES.size()-1)
+		look[8] = clampi(look[8],0,Traveller.BAGS.size()-1)
 
 func save() -> void:
 	file.set_value("book","attempts",attempts)

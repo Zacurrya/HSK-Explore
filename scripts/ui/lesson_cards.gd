@@ -37,8 +37,7 @@ static func dialogue(game, beat: Array, next: Callable) -> void:
 	else:
 		game._ruby(sentence.line,Rect2(125,198,380,48),21,12,sentence.reading)
 	var rect := Rect2(481,206,30,26)
-	if not speech(game,sentence.line,rect):
-		game._listen(sentence.line,rect,true)
+	speech(game,sentence.line,rect)
 	if "?" not in sentence.reading and beat.size()>=5:
 		game._label(beat[3],Rect2(115,248,410,18),11,game.MINT)
 		game._label(beat[4],Rect2(115,269,410,26),13)

@@ -2,6 +2,7 @@ extends RefCounted
 ## interactions; session owns persistent state and scene lifecycle.
 var game
 var nearby_fact: Dictionary = {}
+var nearby_guide: Node2D
 const Art := preload("res://scripts/journey/world_renderer.gd")
 const MaglevPhase = preload("res://scripts/chapter_01_arrival/transit_journey.gd").MaglevPhase
 const Dialogue := preload("res://scripts/journey/dialogue_catalog.gd")
@@ -57,6 +58,13 @@ func _near() -> bool:
 func _update_interaction() -> void:
 	game.encounter_index = -1
 	nearby_fact = {}
+	nearby_guide = null
+	if game.chapter.active and game.art.room=="west_lake_walk" and not _near():
+		var guide = game.chapter.west_lake_guide()
+		if guide != null:
+			guide.refresh(game)
+			if guide.in_reach(game):
+				nearby_guide = guide
 	if game.chapter.active and not _near():
 		var fact = game.art.locations.nearby_fact(game.art.feet)
 		if fact != null:
@@ -80,7 +88,7 @@ func _update_interaction() -> void:
 	if _near() or game.encounter_index>=0:
 		game.checkpoint.object_word = ""
 		game.art.discovery = Vector2.ZERO
-	game.action.disabled = game.art.hongqiao.dining.nearby(game.art).is_empty() and nearby_fact.is_empty() and game.art.day.walks.nearby(game.art.feet).is_empty() and game.chapter.near_visitor().is_empty() and game.checkpoint.object_word.is_empty() and not _near() and game.encounter_index<0 and not (game.art.room=="S09-night-street" and (game.art.mounted_bike>=0 or game.art.nearby_bike()>=0))
+	game.action.disabled = game.art.hongqiao.dining.nearby(game.art).is_empty() and nearby_fact.is_empty() and nearby_guide==null and game.art.day.walks.nearby(game.art.feet).is_empty() and game.chapter.near_visitor().is_empty() and game.checkpoint.object_word.is_empty() and not _near() and game.encounter_index<0 and not (game.art.room=="S09-night-street" and (game.art.mounted_bike>=0 or game.art.nearby_bike()>=0))
 	game.action.visible = not game.action.disabled
 	game.action.text = "A" if not Input.get_connected_joypads().is_empty() else "E"
 
@@ -106,6 +114,9 @@ func _interact() -> void:
 		return
 	if not game.checkpoint.boss.is_empty() and _near():
 		game.checkpoint.begin()
+		return
+	if is_instance_valid(nearby_guide):
+		nearby_guide.interact(game)
 		return
 	if not nearby_fact.is_empty():
 		var entry := nearby_fact.duplicate(true)

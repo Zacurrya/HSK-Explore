@@ -1,5 +1,7 @@
 extends RefCounted
 
+const Additional := preload("res://scripts/ui/mandarin_audio_resources.gd")
+
 ## Explicit dependencies keep pronunciation clips in selected-scene exports.
 const CLIPS := {
 	"7535-8bdd": [preload("res://assets/audio/voice/vocab/7535-8bdd_female.wav"), preload("res://assets/audio/voice/vocab/7535-8bdd_male.wav")],
@@ -192,30 +194,64 @@ const CLIPS := {
 	"9f99-4e95": [preload("res://assets/audio/voice/vocab/9f99-4e95_female.wav"), preload("res://assets/audio/voice/vocab/9f99-4e95_male.wav")],
 }
 
+static func canonical(text: String) -> String:
+	var out := text.replace(" ","").replace("　","").replace("\t","").replace("\n","").replace("\r","")
+	for pair in [[",","，"],[".","。"],["!","！"],["?","？"],[";","；"],[":","："]]:
+		out = out.replace(pair[0],pair[1])
+	while out.ends_with("。"):
+		out = out.trim_suffix("。")
+	return out
+
 static func clip(word: String) -> AudioStream:
+	var key := canonical(word)
+	if Additional.WORDS.has(key):
+		return select_voice(Additional.WORDS[key])
+
 	var codepoints := PackedStringArray()
 	for index in word.length():
 		codepoints.append("%x" % word.unicode_at(index))
-	var key := "-".join(codepoints)
-	var pair: Array = CLIPS.get(key,[])
-	if pair.is_empty():
-		for gender in ["female","male"]:
-			var path := "res://assets/audio/voice/vocab/%s_%s.wav" % [key,gender]
-			if not ResourceLoader.exists(path):
-				path = "res://assets/audio/voice/suzhou/word_%s_%s.wav" % [key,gender]
-			if not ResourceLoader.exists(path):
-				return null
-			pair.append(load(path))
+	var resource_key := "-".join(codepoints)
+	var pair: Array = CLIPS.get(resource_key,[])
+	if not pair.is_empty():
+		return select_voice({"female":pair[0],"male":pair[1]})
+
+	# Legacy paths remain supported, but a valid recording no longer becomes
+	# silent merely because the second voice is unavailable.
+	var picked := {}
+	for gender in ["female","male"]:
+		for path in [
+			"res://assets/audio/voice/vocab/%s_%s.wav" % [resource_key,gender],
+			"res://assets/audio/voice/suzhou/word_%s_%s.wav" % [resource_key,gender],
+		]:
+			if ResourceLoader.exists(path):
+				var audio := load(path) as AudioStream
+				if audio != null:
+					picked[gender] = audio
+					break
+	return select_voice(picked)
+
+static func select_voice(picked: Dictionary) -> AudioStream:
+	var woman := picked.get("female") as AudioStream
+	var man := picked.get("male") as AudioStream
+	if woman == null or man == null:
+		return man if woman == null else woman
 	var settings := ConfigFile.new()
 	settings.load("user://pronunciation.cfg")
 	var mode: String = settings.get_value("audio","voice","female")
-	if mode == "both":
+	if mode == "both" and woman != man:
 		var sequence := AudioStreamPlaylist.new()
 		sequence.loop = false
 		sequence.shuffle = false
 		sequence.fade_time = 0.0
 		sequence.stream_count = 2
-		sequence.set_list_stream(0,pair[0])
-		sequence.set_list_stream(1,pair[1])
+		sequence.set_list_stream(0,woman)
+		sequence.set_list_stream(1,man)
 		return sequence
-	return pair[1 if mode == "male" else 0]
+	return man if mode == "male" else woman
+
+static func source_caption(word: String) -> String:
+	if word in ["认识","找"]:
+		return "Native Mandarin · Wei Gao and Vion Nicolas / Shtooka · CC BY 2.0 FR"
+	if Additional.WORDS.has(canonical(word)):
+		return "Synthesized Mandarin"
+	return ""

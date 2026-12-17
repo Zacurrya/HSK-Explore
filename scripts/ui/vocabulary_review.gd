@@ -58,7 +58,7 @@ func _book() -> void:
 	game._button("›",Rect2(142,272,40,39),_turn.bind(1)).disabled = game.page+1==pages
 	if not words.is_empty():
 		game._button("Lanterns",Rect2(189,272,88,39),game.lanterns.open.bind(game))
-		game._button("Games",Rect2(284,272,82,39),_games)
+	game._button("Games",Rect2(284,272,82,39),_games)
 	game._button("Lessons",Rect2(373,272,90,39),game.lessons.menu.bind(game))
 	if not words.is_empty():
 		var review_word: String = due[0] if not due.is_empty() else words.pick_random()
@@ -69,7 +69,7 @@ func _games() -> void:
 	game._clear()
 	var games := Games.instantiate()
 	game.ui.add_child(games)
-	games.open(game.book,_book)
+	games.open(game.book,_book,game.hanzi.menu.bind(game,_games),game.lanterns.open.bind(game,_games))
 
 func _turn(step: int) -> void:
 	game.page += step

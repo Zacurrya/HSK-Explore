@@ -4,6 +4,7 @@ var game
 const PixelUI := preload("res://scripts/ui/pixel_ui.gd")
 const History := preload("res://scripts/ui/card_history.gd")
 const Ruby := preload("res://scripts/ui/pinyin_line.gd")
+const CompleteSpeech := preload("res://scripts/ui/character_speech.gd")
 const Flashcard := preload("res://scripts/ui/vocab_flashcard.gd")
 const Pronunciation := preload("res://scripts/ui/pronunciation_library.gd")
 const PAPER := Color.WHITE
@@ -178,7 +179,7 @@ func _word_button(word: String, rect: Rect2, method: Callable, focus := false, l
 	return button
 
 func _listen(word: String, rect: Rect2, autoplay := false, speech: AudioStream = null) -> void:
-	var clip = speech if speech else Pronunciation.clip(word)
+	var clip = speech if speech else CompleteSpeech.clip(word)
 	if clip == null:
 		return
 	var voice = AudioStreamPlayer.new()
@@ -187,6 +188,9 @@ func _listen(word: String, rect: Rect2, autoplay := false, speech: AudioStream =
 	var button = Flashcard.audio_button(voice)
 	button.position = rect.position
 	button.size = rect.size
+	var provenance := Pronunciation.source_caption(word)
+	if not provenance.is_empty():
+		button.tooltip_text = provenance
 	game.ui.add_child(button)
 	if autoplay:
 		voice.play()
@@ -249,6 +253,7 @@ func _sentence_feedback(correct: bool, sentence: String, reading: String, done: 
 	_panel(Rect2(96,205,448,132))
 	_label("Correct!" if correct else "Not quite. The correct answer is:",Rect2(108,212,424,30),14,MINT if correct else THOUGHT)
 	_ruby(sentence,Rect2(108,247,424,45),20,12,reading)
+	CompleteSpeech.speech(game,sentence,Rect2(108,298,34,27),false)
 	_button("Continue",Rect2(410,301,120,28),done,true)
 
 func _show_vocab_card(word: String, caption: String, next: Callable, feedback_title := "") -> void:

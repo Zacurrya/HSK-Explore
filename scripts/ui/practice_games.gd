@@ -8,6 +8,9 @@ enum Phase { MENU, LISTEN, ORDER, RESULT }
 @onready var meanings := %Meanings.get_children()
 var phase := Phase.MENU
 var close: Callable
+var hanzi: Callable
+var lanterns: Callable
+var has_words := false
 var vocabulary := {}
 var route: Array = []
 var tickets: Array = []
@@ -18,6 +21,8 @@ var reading := false
 
 func _ready() -> void:
 	%Echo.pressed.connect(_start)
+	%Hanzi.pressed.connect(func(): hanzi.call())
+	%Lanterns.pressed.connect(func(): lanterns.call())
 	%Back.pressed.connect(_back)
 	%Action.pressed.connect(_advance)
 	%Replay.pressed.connect(_replay)
@@ -27,8 +32,11 @@ func _ready() -> void:
 		stops[i].pressed.connect(_stop_pressed.bind(i))
 		meanings[i].pressed.connect(_meaning_pressed.bind(i))
 
-func open(book, return_to_book: Callable) -> void:
+func open(book, return_to_book: Callable, open_hanzi := Callable(), open_lanterns := Callable()) -> void:
 	close = return_to_book
+	hanzi = open_hanzi
+	lanterns = open_lanterns
+	has_words = not book.records.is_empty()
 	for word in book.records:
 		# Never infer a known compound from its parts. Only present complete readings.
 		if book.words.has(word) and Ruby.SYLLABLES.has(word):
@@ -49,8 +57,11 @@ func _menu() -> void:
 	%Action.hide()
 	var locked := _deal().size() < 2
 	%Echo.disabled = locked
-	%Prompt.text = "Learn two words with different meanings to unlock Station Echo." if locked else "Play with words from your book. Scores stay in this round."
-	(%Back if locked else %Echo).grab_focus()
+	%Hanzi.visible = hanzi.is_valid()
+	%Lanterns.visible = lanterns.is_valid()
+	%Lanterns.disabled = not has_words
+	%Prompt.text = "Learn two words with different meanings to unlock Station Echo." if locked else "Choose listening, word meanings, or written forms."
+	(%Echo if not locked else %Hanzi if %Hanzi.visible else %Back).grab_focus()
 
 func _back() -> void:
 	if phase == Phase.MENU:

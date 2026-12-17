@@ -102,7 +102,7 @@ func select(room: String, stage: String = "") -> void:
 	add_child(current)
 	chunks = current.get_meta("native_chunks",PackedStringArray())
 	for node in current.find_children("*","Node2D",true,false):
-		if node is InteractionBubble:
+		if node is InteractionBubble and not node.get_meta("manual_prompt",false):
 			var bubble := node as InteractionBubble
 			interaction_bubbles.append(bubble)
 			if not bubble.dialogue_id.is_empty():

@@ -120,7 +120,7 @@ func _ready() -> void:
 		if book.route.stops[stop].source=="S06-exit" and not book.records.has("个"):
 			stop = book.route.stops.find_custom(func(s): return s.source=="S06")
 		art.avatar = book.avatar
-		art.traveller = Traveller.sheet(book.avatar,book.look)
+		art.traveller = Traveller.player_sheet(book.avatar,book.look)
 		art.feet.x = Art.zone(book.route.stops[stop].source)*640+52
 		art.picked = stop >= book.route.stops.find_custom(func(s): return s.source == "S06")
 		_enter()
@@ -735,7 +735,7 @@ func _translate_offer() -> void:
 	_note("SEATMATE",book.route.service.translation,_tip)
 
 func _tip() -> void:
-	_queue_vocab(["要","不","面包"],0,_offer_lesson)
+	_queue_vocab(["要","不"],0,_offer_lesson)
 
 func _offer_lesson() -> void:
 	lessons.start(self,"offer",_service_choices)
@@ -748,7 +748,7 @@ func _service_choices() -> void:
 	var responses: Array = book.route.service.responses
 	for i in responses.size():
 		var reply: Dictionary = responses[i]
-		var x := 39+189*i
+		var x := roundi((640 - (189 * responses.size() - 5)) * .5) + 189*i
 		var button := _word_button(reply.line,Rect2(x,253,184,48),_service_reply.bind(reply),false,reply.meaning,reply.reading)
 		if i==0:
 			tile_focus = button

@@ -4,6 +4,7 @@ const Card := preload("res://scenes/ui/hanzi_card.tscn")
 const Ruby := preload("res://scripts/ui/pinyin_line.gd")
 const PixelUI := preload("res://scripts/ui/pixel_ui.gd")
 const Icons := preload("res://scripts/ui/vocab_icons.gd")
+const Mnemonics := preload("res://scripts/ui/hanzi_mnemonics.gd")
 
 func _ready_for(game, item: Dictionary) -> bool:
 	return item.requires.all(func(word): return game.book.records.has(word))
@@ -26,7 +27,7 @@ func _examples(card: Control, item: Dictionary, answer := "") -> void:
 		column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		column.add_theme_constant_override("separation",0)
 		var is_answer: bool = sample.char==answer
-		column.add_child(Ruby.new(sample.char,sample.pinyin,29,12,Color("#9ce6d8") if is_answer else Color("#ffd189")))
+		column.add_child(Ruby.new(sample.char,"_" if sample.pinyin.is_empty() else sample.pinyin,29,12,Color("#9ce6d8") if is_answer else Color("#ffd189")))
 		var caption := Label.new()
 		caption.text = ("✓ " if is_answer else "")+sample.caption
 		caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -53,7 +54,7 @@ func _back(card: Control, caption: String, next: Callable) -> void:
 	button.show()
 	button.pressed.connect(next,CONNECT_ONE_SHOT)
 
-func teach(game, id: String, next: Callable, revisit := false) -> void:
+func teach(game, id: String, next: Callable, revisit := false, skippable := false) -> void:
 	var item: Dictionary = game.book.route.hanzi_lessons[id]
 	if not _ready_for(game,item) or (game.book.hanzi_progress(id).studied and not revisit):
 		next.call()
@@ -64,13 +65,14 @@ func teach(game, id: String, next: Callable, revisit := false) -> void:
 		game.book.mark_hanzi_studied(id)
 		next.call()
 	)
-	if revisit:
-		_back(card,"Back",next)
+	if revisit or skippable:
+		_back(card,"Back" if revisit else "Skip",next)
+	_aid_button(game,card,item,teach.bind(game,id,next,revisit,skippable))
 
 func review(game, id: String, place: String, next: Callable) -> void:
 	var item: Dictionary = game.book.route.hanzi_lessons[id]
 	var entry: Dictionary = game.book.hanzi_progress(id)
-	if not entry.studied or (place!="practice" and entry.places.has(place)):
+	if not entry.studied or not _ready_for(game,item) or (place!="practice" and entry.places.has(place)):
 		next.call()
 		return
 	var card := _card(game,"Recognise the Hanzi",item.prompt)
@@ -96,24 +98,26 @@ func review(game, id: String, place: String, next: Callable) -> void:
 
 func _answer(game,id: String,place: String,correct: bool,prompt: int,next: Callable) -> void:
 	game.book.grade_hanzi(id,correct,place,prompt)
+	_feedback(game,id,correct,next)
+
+func _feedback(game,id: String,correct: bool,next: Callable) -> void:
 	var item: Dictionary = game.book.route.hanzi_lessons[id]
 	var card := _card(game,"Correct!" if correct else "Take another look",item.note)
 	_examples(card,item,item.answer)
 	_footer(card,"Continue",next)
+	_aid_button(game,card,item,_feedback.bind(game,id,correct,next))
 
-func menu(game) -> void:
+func menu(game, exit: Callable = Callable()) -> void:
+	var back: Callable = exit if exit.is_valid() else game.lessons.menu.bind(game)
 	var study: Array[String] = []
-	var review_ids: Array[String] = []
-	var studied := 0
 	for id in game.book.route.hanzi_lessons:
-		var item: Dictionary = game.book.route.hanzi_lessons[id]
-		if game.book.hanzi_progress(id).studied:
-			studied += 1
-			review_ids.append(id)
-		elif _ready_for(game,item):
+		if not game.book.hanzi_progress(id).studied and _ready_for(game,game.book.route.hanzi_lessons[id]):
 			study.append(id)
-	review_ids.sort_custom(func(a,b): return game.book.hanzi_progress(a).due<game.book.hanzi_progress(b).due)
-	var card := _card(game,"Hanzi practice","%d / %d lessons studied. %d available to learn. Review written shapes without pinyin." % [studied,game.book.route.hanzi_lessons.size(),study.size()])
+	var review_ids := _studied(game)
+	var body := "%d studied · %d ready to study. Review shapes without pinyin." % [review_ids.size(),study.size()]
+	if review_ids.is_empty():
+		body = "Study a form first. Recall unlocks after your first Hanzi lesson." if not study.is_empty() else "Learn a few words on your journey to unlock the first character forms."
+	var card := _card(game,"Hanzi shapes",body)
 	var choices: HBoxContainer = card.get_node("Choices")
 	choices.show()
 	var learn_button: Button = choices.get_child(0)
@@ -121,18 +125,114 @@ func menu(game) -> void:
 	learn_button.text = "Study next"
 	learn_button.disabled = study.is_empty()
 	if not study.is_empty():
-		learn_button.pressed.connect(teach.bind(game,study[0],menu.bind(game),true))
+		learn_button.pressed.connect(teach.bind(game,study[0],menu.bind(game,back),true))
 	var review_button: Button = choices.get_child(1)
 	review_button.show()
-	review_button.text = "Review next"
+	review_button.text = "Review form"
 	review_button.disabled = review_ids.is_empty()
 	if not review_ids.is_empty():
-		review_button.pressed.connect(review.bind(game,review_ids[0],"practice",menu.bind(game)))
+		review_button.pressed.connect(_practice.bind(game,review_ids[0],menu.bind(game,back)))
 	var refresh: Button = choices.get_child(2)
 	refresh.show()
-	refresh.text = "See lesson"
+	refresh.text = "Revisit form"
 	refresh.disabled = review_ids.is_empty()
 	if not review_ids.is_empty():
-		refresh.pressed.connect(teach.bind(game,review_ids[0],menu.bind(game),true))
-	_back(card,"Back",game.lessons.menu.bind(game))
-	(card.get_node("Alternate") as Button).grab_focus()
+		refresh.pressed.connect(teach.bind(game,review_ids[0],menu.bind(game,back),true))
+	_back(card,"Back",back)
+	(review_button if not review_button.disabled else learn_button if not learn_button.disabled else card.get_node("Alternate")).grab_focus()
+
+func _aid_button(game, card: Control, item: Dictionary, back: Callable) -> void:
+	var character: String = item.get("mnemonic", item.answer)
+	if not Mnemonics.lookup(character).is_empty():
+		var button: Button = card.get_node("Aid")
+		button.text = "Picture clue"
+		button.show()
+		button.pressed.connect(_aid.bind(game, character, back), CONNECT_ONE_SHOT)
+
+func _aid(game, character: String, back: Callable) -> void:
+	var info := Mnemonics.lookup(character)
+	var card := _card(game, info.get("title", "Picture clue"), String(info.get("cue", "A picture to help remember the shape.")) + "\n" + Mnemonics.label())
+	var art: TextureRect = card.get_node("MemoryArt")
+	var glyph: TextureRect = card.get_node("MemoryGlyph")
+	art.texture = Mnemonics.texture(character)
+	glyph.texture = Mnemonics.texture(character, false)
+	art.accessibility_name = info.get("alt", "")
+	art.show()
+	glyph.show()
+	_back(card, "Back", back)
+	card.get_node("Alternate").grab_focus()
+
+func _studied(game) -> Array[String]:
+	var deck: Array[String] = []
+	var seen := {}
+	for id in game.book.route.hanzi_lessons:
+		var item: Dictionary = game.book.route.hanzi_lessons[id]
+		if item.answer.length() == 1 and game.book.hanzi_progress(id).studied and _ready_for(game, item) and not seen.has(item.answer):
+			deck.append(id)
+			seen[item.answer] = true
+	deck.sort_custom(func(a, b): return game.book.hanzi_progress(a).due < game.book.hanzi_progress(b).due)
+	return deck
+
+func _practice(game, id: String, next: Callable, place := "practice") -> void:
+	var available := _studied(game)
+	if not available.has(id):
+		next.call()
+		return
+	var item: Dictionary = game.book.route.hanzi_lessons[id]
+	var model: Dictionary = item.examples.filter(func(s): return s.char == item.answer)[0]
+	var prompt_id: int = game.book.begin_prompt()
+	var card: Control
+	var options: Array = []
+	var expected: String
+	var bare := available.size() > 1
+	if bare:
+		card = _card(game, "Recognise the Hanzi", "Which studied character matches “%s”?" % model.caption)
+		expected = item.answer
+		available.erase(id)
+		available.shuffle()
+		for other in available.slice(0, 2):
+			options.append(game.book.route.hanzi_lessons[other].answer)
+		options.append(expected)
+	else:
+		card = _card(game, "Recognise the Hanzi", "What does this character or component represent?")
+		var glyph: Label = card.get_node("PromptGlyph")
+		glyph.text = item.answer
+		glyph.show()
+		expected = model.caption
+		# Review a single studied glyph without showing unstudied distractors.
+		for sample in item.examples:
+			if not options.has(sample.caption):
+				options.append(sample.caption)
+	options.shuffle()
+	var choices: HBoxContainer = card.get_node("Choices")
+	choices.show()
+	for i in options.size():
+		var button: Button = choices.get_child(i)
+		button.show()
+		button.text = options[i]
+		if bare:
+			button.add_theme_font_override("font",Ruby.HANZI)
+			button.add_theme_font_size_override("font_size",30)
+		button.pressed.connect(_answer.bind(game,id,place,options[i]==expected,prompt_id,next),CONNECT_ONE_SHOT)
+		if i == 0:
+			button.grab_focus()
+	_back(card, "Back" if place == "practice" else "Skip", next)
+
+func offer(game, id: String, message: String, next: Callable) -> void:
+	var item: Dictionary = game.book.route.hanzi_lessons[id]
+	if game.book.hanzi_progress(id).studied or not _ready_for(game, item):
+		next.call()
+		return
+	var card := _card(game, "Optional Hanzi lesson", message)
+	_footer(card, "Look closer", teach.bind(game, id, next, false, true), false)
+	_back(card, "Keep walking", next)
+	card.get_node("Alternate").grab_focus()
+
+func offer_review(game, id: String, place: String, message: String, next: Callable) -> void:
+	if not _studied(game).has(id) or game.book.hanzi_progress(id).places.has(place):
+		next.call()
+		return
+	var card := _card(game, "Optional Hanzi recall", message)
+	_footer(card, "Try it", _practice.bind(game, id, next, place), false)
+	_back(card, "Keep walking", next)
+	card.get_node("Alternate").grab_focus()
