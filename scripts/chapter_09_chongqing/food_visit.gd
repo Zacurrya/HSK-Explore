@@ -33,7 +33,23 @@ func _finish(game, id: String, done: Callable) -> void:
 func target_for(game, id: String) -> String:
 	if id=="serve_two_tables":
 		return "EncounterAnchors/table_two" if completed(game,"table_one") else "EncounterAnchors/table_one"
+	if id=="serve_other_table":return "EncounterAnchors/table_two"
 	return "EncounterAnchors/"+id
+
+func other_table_ready(game) -> bool:
+	return completed(game,"cook_listen_order") and not completed(game,"table_one") and not _right_served(game)
+
+func _right_served(game) -> bool:
+	# Saves from before the choice existed only recorded the left and both flags.
+	return completed(game,"table_two") or completed(game,"serve_two_tables")
+
+func sync_servings(game) -> void:
+	if game.art.room!="cq_hotpot_shop":return
+	var tables: Node = game.art.locations.current.get_node("Environment")
+	for portion in ["PortionA","PortionB"]:
+		tables.get_node("TableOne/"+portion).visible = completed(game,"table_one") or completed(game,"serve_two_tables")
+	tables.get_node("TableTwo/PortionA").visible = _right_served(game)
+
 
 ## Call after the world updates and before generic story input. Never changes the player's position.
 func update_prompts(game) -> String:
@@ -44,6 +60,7 @@ func update_prompts(game) -> String:
 		"cq_hotpot_shop":
 			var guest := "GuestTwo" if completed(game,"table_one") else "GuestOne"
 			rows = [["cook_listen_order","Cook"],["serve_two_tables",guest]]
+			if other_table_ready(game):rows.append(["serve_other_table","GuestTwo"])
 		_: return ""
 	var host = game.art.locations
 	if not is_instance_valid(host.current):
@@ -96,6 +113,9 @@ func interact(game, id: String, done: Callable) -> bool:
 					_teach.bind(game,"one",_order_second_model.bind(game,done)))
 		"serve_two_tables":
 			_serve_table(game,done)
+		"serve_other_table":
+			if not other_table_ready(game):return false
+			_serve_table(game,done,true)
 		"walk_food_lane":
 			_offer_guide(game,done)
 		_:
@@ -179,24 +199,30 @@ func _cook_recall(game, done: Callable, retry := false) -> void:
 		if is_one:
 			game.chat_primary = choice
 
-func _serve_table(game, done: Callable) -> void:
+func _serve_table(game, done: Callable, right_first := false) -> void:
 	if not completed(game,"cook_listen_order"):
 		game._note("DINNER GUEST","Auntie Zhou will show you how we order. She’s at the counter.",done)
 		return
 	if completed(game,"serve_two_tables"):
 		game._note("DINNER GUEST","Both orders landed at the right tables. Thanks for helping out!",done)
 		return
-	if not completed(game,"table_one"):
-		_check_phrase(game,"Table one has placed an order. What should you bring?","two",["One portion","Two portions"],1,
-			_first_table_done.bind(game,done))
+	if right_first or completed(game,"table_one"):
+		_check_phrase(game,"Listen to the guest at the right table. What should you bring?","one",["One portion","Two portions"],0,
+			_served.bind(game,"table_two",done))
 	else:
-		_check_phrase(game,"Now bring table two what they asked for.","one",["One portion","Two portions"],0,
-			_finish.bind(game,"serve_two_tables",done))
+		_check_phrase(game,"Listen to the guest at the left table. What should you bring?","two",["One portion","Two portions"],1,
+			_served.bind(game,"table_one",done))
 
-func _first_table_done(game, done: Callable) -> void:
-	_finish(game,"table_one",func():
-		game._note("TABLE ONE","That’s ours. Table two is waiting on the far side of the aisle.",done)
-	)
+func _served(game, table: String, done: Callable) -> void:
+	game.book.file.set_value(SAVE,table,true)
+	var both := completed(game,"table_one") and _right_served(game)
+	if both:game.book.file.set_value(SAVE,"serve_two_tables",true)
+	game.book.save()
+	sync_servings(game)
+	if table=="table_one" and not both:
+		game._note("LEFT TABLE","That’s ours. There’s another order across the aisle.",done)
+	else:
+		done.call()
 
 func _offer_guide(game, done: Callable) -> void:
 	var guide := game.art.locations.current.get_node_or_null("NPCs/Guide") as Node2D

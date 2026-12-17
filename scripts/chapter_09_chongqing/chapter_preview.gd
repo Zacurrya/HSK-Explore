@@ -379,7 +379,7 @@ func goal_key() -> String:
 		"cq_hotpot_shop":
 			if food.completed(self,"share_hotpot"):return "to_food_lane"
 			if food.completed(self,"serve_two_tables"):return "hotpot_seat"
-			if food.completed(self,"cook_listen_order"):return "serve_two_tables"
+			if food.completed(self,"cook_listen_order"):return "" if food.other_table_ready(self) else "serve_two_tables"
 			return "cook_listen_order"
 		"cq_jiefangbei":
 			return "to_inn" if saw_view and inn.stage<inn.Stay.CHECKED_OUT else ("to_food_lane" if saw_view else "to_hongyadong")
@@ -431,7 +431,8 @@ func verbs() -> Dictionary:
 			out.food_vendor = "Talk to the vendor"
 		"cq_hotpot_shop":
 			out.cook_listen_order = "Talk to Auntie Zhou"
-			out.serve_two_tables = "Listen to the order"
+			out.serve_two_tables = "Talk to the guest" if food.completed(self,"serve_two_tables") else "Listen to the order"
+			if food.other_table_ready(self):out.serve_other_table = "Listen to the order"
 			if food.completed(self,"serve_two_tables"):out.hotpot_seat = "Sit down for hotpot"
 		"cq_hongyadong_river": out.RevealPoint = "Look back from the river"
 	for key in scopes[art.room].get("fixtures",{}):
@@ -681,12 +682,14 @@ func _hud() -> void:
 	$HUD/Header/Name.text = scopes[art.room].title
 	var goal: String = scopes[art.room].goal
 	if art.room=="cq_hotpot_shop":
+		food.sync_servings(self)
 		if food.completed(self,"serve_two_tables") and not markers.has("hotpot_seat"):
 			var seat: Marker2D = locations.current.get_node("EncounterAnchors/hotpot_seat")
 			markers.hotpot_seat = seat.position
 		if food.completed(self,"share_hotpot"):goal = "Follow the Jiefangbei sign outside to the clock tower."
 		elif food.completed(self,"serve_two_tables"):goal = "Sit down for hotpot between the tables, or head outside."
-		elif food.completed(self,"cook_listen_order"):goal = "Listen to the order at each of the two tables."
+		elif food.completed(self,"cook_listen_order"):
+			goal = "Either table can go first. Listen to both orders." if food.other_table_ready(self) else "Take the other guest’s order."
 	elif art.room=="cq_food_lane" and food.completed(self,"cook_listen_order"):
 		goal = "The sign on the right leads to Jiefangbei’s clock tower."
 	elif food.completed(self,"take_list") and not food.completed(self,"cook_listen_order") and art.room in ["cq_food_lane","cq_jiaochangkou_upper","cq_shibati_lower"]:
@@ -698,7 +701,7 @@ func _hud() -> void:
 	elif art.room=="cq_jiaochangkou_upper" and food.completed(self,"cook_listen_order"):
 		goal = "Take Line 2 back to Liziba or return to the steps."
 	elif art.room=="cq_hongyadong_river" and saw_view:
-		goal = "Take in the view or return to the upper street."
+		goal = "Take the riverside steps to the old quay, or ride the lift to 11F."
 	$HUD/Header/Goal.text = inn.goal(self,goal)
 	if art.room==bike.ROAD:
 		var goal_title := {"to_clock":"the clock square","to_hongyadong":"Hongyadong","to_food_lane":"the food lane"}

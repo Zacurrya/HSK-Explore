@@ -438,6 +438,20 @@ polygon = PackedVector2Array(35, -10, 34.330128, -8.5, 32.5, -7.401924, 30, -7, 
 color = Color(0.7294118, 0.5686275, 0.37254903, 1)
 polygon = PackedVector2Array(32, 3, 31.464102, 4.5, 30, 5.598076, 28, 6, 26, 5.598076, 24.535898, 4.5, 24, 3, 24.535898, 1.5, 26, 0.4019239, 28, 0, 30, 0.4019239, 31.464102, 1.5)
 
+[node name="PortionA" type="Sprite2D" parent="Environment/TableOne"]
+visible = false
+position = Vector2(-30, -9)
+texture = ExtResource("2_5nut1")
+region_enabled = true
+region_rect = Rect2(15, 356, 20, 18)
+
+[node name="PortionB" type="Sprite2D" parent="Environment/TableOne"]
+visible = false
+position = Vector2(30, -9)
+texture = ExtResource("2_5nut1")
+region_enabled = true
+region_rect = Rect2(15, 356, 20, 18)
+
 [node name="TableTwo" type="Node2D" parent="Environment" unique_id=499823172]
 position = Vector2(548, 268)
 
@@ -492,6 +506,13 @@ polygon = PackedVector2Array(35, -10, 34.330128, -8.5, 32.5, -7.401924, 30, -7, 
 [node name="SauceDish2" type="Polygon2D" parent="Environment/TableTwo" unique_id=1262387788]
 color = Color(0.7294118, 0.5686275, 0.37254903, 1)
 polygon = PackedVector2Array(32, 3, 31.464102, 4.5, 30, 5.598076, 28, 6, 26, 5.598076, 24.535898, 4.5, 24, 3, 24.535898, 1.5, 26, 0.4019239, 28, 0, 30, 0.4019239, 31.464102, 1.5)
+
+[node name="PortionA" type="Sprite2D" parent="Environment/TableTwo"]
+visible = false
+position = Vector2(-30, -9)
+texture = ExtResource("2_5nut1")
+region_enabled = true
+region_rect = Rect2(15, 356, 20, 18)
 
 [node name="HotpotRender" type="SubViewportContainer" parent="Environment" unique_id=698390639]
 offset_left = 250.0

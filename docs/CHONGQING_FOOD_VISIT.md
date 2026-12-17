@@ -1,6 +1,6 @@
 # Chongqing draft: market lane and hotpot visit
 
-This is a playable food package for the **unreleased** Chongqing route. It does not register a new chapter, touch the existing story/word ledger, or reserve a final chapter number. The street and family shop are fictional, at real district scale compressed for gameplay. Jiefangbei is a walkable stop before Cangbai Road.
+This is the food visit in the Chongqing chapter and its independent preview. Its service interactions do not grade the story or word ledger. The street and family shop are fictional, at real district scale compressed for gameplay. Jiefangbei is a walkable stop before Cangbai Road.
 
 ## Native scenes and routes
 
@@ -18,7 +18,7 @@ Instantiate `scripts/chapter_09_chongqing/food_visit.gd` per Journey. For the th
 - `confirm_levels` uses the vertical-street owner's `EncounterAnchors/confirm_levels`. Each direction is taught once before the two-way check. A wrong answer reveals captions and retries the same step.
 - `walk_food_lane` is optional; the guide moves without dragging/locking the player. `food_vendor` is an optional pointer to the red sign.
 - `cook_listen_order` models two complete orders with selectable voices and pinyin. The player places a small practice order before either of the two table quests can proceed.
-- For `serve_two_tables`, `target_for(game,id)` points to the first table and then the second. Both request only the noun and quantities already modelled. `completed(game,"serve_two_tables")` is the return-to-guide/continue signal. Do not block going back through the door for a wrong answer. Chapter/session UI and save progress stay with the owning route; local checkpoints are in `chongqing_food_draft`.
+- After the cook's models, either table can be served first. Their actual interaction anchors and spoken orders are distinct: the left table asks for two portions, the right for one. No compass points to a preferred first table. A correct delivery fills the appropriate plate(s) in the world; a wrong answer delivers nothing. `completed(game,"serve_two_tables")` still means both tables were served. Existing one-table and two-table saves are honoured, and leaving and returning does not drop an order. Local checkpoints are in `chongqing_food_draft`.
 
 - `hotpot_seat` is enabled only after both tables are served. Take a seat to watch a portion of tofu skin go into a nine-grid pot and lift it into a bowl with chopsticks. The steps repeat the previously taught phrase without a new test. Leaving early does not award `share_hotpot`; eating changes the replies at the market and river. This is memory-only in the connected route.
 
@@ -34,4 +34,5 @@ The scoped Godot test loads the native scenes into the live Journey location hos
 
 ```shell
 PUDONG_TEST=1 XDG_DATA_HOME=$(mktemp -d) godot --headless --script tests/chongqing_food_visit.gd
+PUDONG_TEST=1 XDG_DATA_HOME=$(mktemp -d) godot --headless --script tests/chongqing_table_order.gd
 ```
