@@ -3,7 +3,6 @@ extends EditorScript
 ## Explicit in-place authored refinement. Only listed cells and named new blockers
 ## are touched; existing story actors, objectives and other designer edits persist.
 const RECIPE := "res://tools/recipes/yu_garden.json"
-const Generator := preload("res://tools/generate_yu_garden.gd")
 const SCENE := "res://scenes/chapter_02_shanghai/parts/yu_garden_expansion.tscn"
 
 func _run() -> void:
@@ -12,6 +11,8 @@ func _run() -> void:
 
 func refine() -> Error:
 	var recipe: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(RECIPE))
+	if recipe.refinement_cells.is_empty() and recipe.refinement_colliders.is_empty():
+		return OK # Refinements already baked into the current authored layout.
 	var scene = load(SCENE) as PackedScene
 	if scene == null:
 		return ERR_FILE_NOT_FOUND
@@ -38,11 +39,6 @@ func refine() -> Error:
 		shape.shape = bounds
 		body.add_child(shape)
 		shape.owner = garden
-	# Correct stale skin indices so every existing authored actor is visible.
-	for item in recipe.actors:
-		var sprite := garden.get_node_or_null("NPCs/"+String(item[0])+"/Sprite") as Sprite2D
-		if sprite != null:
-			sprite.region_rect = Generator.actor_sprite_region(int(item[5]))
 	var packed := PackedScene.new()
 	var error := packed.pack(garden)
 	if error == OK:

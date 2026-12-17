@@ -82,21 +82,23 @@ func _draw_stars(meter: Panel) -> void:
 			meter.draw_rect(Rect2(8+i*24,14,18,2),Color("#ff9380"))
 
 func begin() -> void:
-	if game.current.source=="S08":
-		var missing: Array = boss.get("recovery_words",[]).filter(func(word): return not game.book.records.has(word))
-		if not missing.is_empty():
-			game._queue_vocab(missing,0,_practice_first_boss)
-			return
-		_practice_first_boss()
-		return
-	_start_round()
-
-func _practice_first_boss() -> void:
+	# Ordinary routes already rehearsed all five sentences. Repair an old
+	# save one model at a time rather than front-loading a whole word list.
 	var beats: Array = []
-	for question in boss.rounds:
-		if not game.book.sentence_practised(question[1]):
-			beats.append(["line","OFFICER XU",question[1],question[2],question[0]])
-			beats.append(["order",question[0],question[1],question[1].back()])
+	var queued := []
+	for i in boss.rounds.size():
+		var question: Array = boss.rounds[i]
+		var tokens: Array = question[1]
+		var missing: Array = tokens.filter(func(w): return not game.book.records.has(w) and w not in queued)
+		if missing.is_empty() and game.book.sentence_practised(tokens):
+			continue
+		var cue: Array = boss.rehearsal[i]
+		if not missing.is_empty():
+			queued.append_array(missing)
+			beats.append(["words"]+missing)
+		beats.append(["say",boss.name.to_upper(),cue[1]])
+		beats.append(["line",boss.name.to_upper(),tokens,question[2],question[0]])
+		beats.append(["order",question[0],tokens,cue[0],question[3] if question.size()>3 else []])
 	if beats.is_empty():
 		_start_round()
 		return
@@ -120,26 +122,34 @@ func _start_round() -> void:
 func ask() -> void:
 	var question: Array = rounds[index]
 	building = true
-	game._bag_response_order(question[0],question[1],"",Callable())
+	game._bag_response_order(question[0],question[1],"",Callable(),question[3] if question.size()>3 else [])
 
 func submit() -> void:
+	submit_order(game.exercise_selection)
+
+func submit_order(selection: Array) -> void:
+	if not building or index>=rounds.size():
+		return
 	var question: Array = rounds[index]
 	var tiles: Array = question[1]
-	var correct: bool = game.exercise_selection==tiles or (question.size()>3 and game.exercise_selection in question[3])
+	var correct: bool = selection==tiles or (question.size()>3 and selection in question[3])
 	building = false
+	index += 1
+	var next_round := result if index==rounds.size() else ask
 	if correct:
 		score += 1
-		Sound.play("right")
-	index += 1
+		var accepted: Dictionary = game.book.understood(selection)
+		game.vocabulary_review.confirm_sentence(accepted.line,accepted.reading,next_round)
+		return
 	game._clear()
 	frame_card()
 	game._panel(Rect2(94,168,452,169),false)
-	game._label("Star earned!" if correct else "Check the word order",Rect2(76,177,488,20),13,game.MINT if correct else game.THOUGHT)
+	game._label("Check the word order",Rect2(76,177,488,20),13,game.THOUGHT)
 	var solution: Dictionary = game.book.understood(tiles)
 	game._ruby(solution.line,Rect2(76,201,488,43),20,12,solution.reading)
 	game._label(question[2],Rect2(76,248,488,18),11,game.MINT)
 	game._label(question[0],Rect2(76,269,488,21),14)
-	game._button("Continue",Rect2(403,299,125,28),result if index==rounds.size() else ask,true)
+	game._button("Continue",Rect2(403,299,125,28),next_round,true)
 
 func result() -> void:
 	var passed := score>=PASS_STARS

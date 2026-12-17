@@ -1,0 +1,595 @@
+extends Node2D
+## Draft-only state. Compiled campaign stages and save files remain untouched.
+const Cues := preload("res://scripts/journey/interaction_cues.gd")
+const Book := preload("res://scripts/journey/word_book.gd")
+const Traveller := preload("res://scripts/characters/traveller.gd")
+const Rail := preload("res://scenes/chapter_09_chongqing/liziba_preview.tscn")
+const FoodVisit := preload("res://scripts/chapter_09_chongqing/food_visit.gd")
+const StreetWalk := preload("res://scripts/chapter_09_chongqing/street_walk.gd")
+const Cards := preload("res://scripts/ui/session_cards.gd")
+const History := preload("res://scripts/ui/card_history.gd")
+const Note := "res://assets/data/chapter_09_chongqing/preview_route.json"
+const Painting := "res://assets/art/cinematics/chongqing/hongyadong_dusk.png"
+const CLOSE := "res://scenes/ui/scene_preview_picker.tscn"
+const TAP_RADIUS := 34.0
+const USE_RADIUS := 42.0
+var book := Book.new()
+var history := History.new()
+var food := FoodVisit.new()
+var inn := preload("res://scripts/chapter_09_chongqing/clock_inn.gd").new()
+var walking := false
+var art := {"room":"", "feet":Vector2.ZERO,"locations":null}
+var chat_primary: Button
+var nav := StreetWalk.new()
+var bike := preload("res://scripts/chapter_09_chongqing/district_moped.gd").new()
+var road_destination := ""
+var last_road_district := ""
+var journey_stage := "clock"
+@onready var compass: Polygon2D = $HUD/Compass
+
+var scopes: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(Note))
+var markers := {}
+var talkers := {}
+var ambience: AudioStreamPlayer
+var bed_key := ""
+var volume: Tween
+var active := ""
+var pending := ""
+var mode := "rail"
+var frame_distance := 0.0
+var facing := 3
+var reveal_time := 0.0
+var saw_view := false
+var rail
+var traveller_sheet: Texture2D
+@export var force_touch := false
+var from_picker := false
+var saved_aspect: Window.ContentScaleAspect
+var main_window: Window
+
+@onready var locations = $Street/Map
+@onready var traveller: Node2D = $Street/Traveller
+@onready var player: Sprite2D = $Street/Traveller/Sprite
+@onready var stick = $HUD/Stick
+@onready var action: Button = $HUD/Action
+@onready var ui: Control = $HUD/Interface
+@onready var cards := Cards.new(self)
+@onready var touch := force_touch or OS.has_feature("mobile") or DisplayServer.is_touchscreen_available()
+
+func _ready() -> void:
+	main_window = get_window()
+	saved_aspect = main_window.content_scale_aspect
+	if not from_picker:$Overlay/Leave.text = "Leave preview"
+	get_window().content_scale_size = Vector2i(640,360)
+	get_window().content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
+	get_window().content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP
+	get_window().set_use_oversampling(false)
+	book.memory_only = true
+	traveller_sheet = Traveller.player_sheet(book.avatar,book.look)
+	player.texture = traveller_sheet
+	art.locations = locations
+	action.pressed.connect(interact)
+	$Overlay/Leave.pressed.connect(leave)
+	$Overlay/Skip.pressed.connect(finish_reveal)
+	start_rail()
+
+func _exit_tree() -> void:
+	if is_instance_valid(ambience):ambience.stop()
+	if is_instance_valid(main_window):
+		main_window.content_scale_aspect = saved_aspect
+
+func leave() -> void:
+	get_tree().change_scene_to_file(CLOSE if from_picker else "res://scenes/ui/main_menu.tscn")
+
+func _ambience(key:String) -> void:
+	if key==bed_key:return
+	bed_key = key
+	if is_instance_valid(ambience):
+		var old := ambience
+		var retire := create_tween()
+		retire.tween_property(old,"volume_db",-52.0,.3)
+		retire.tween_callback(old.stop)
+		retire.tween_callback(old.queue_free)
+	ambience = AudioStreamPlayer.new()
+	ambience.stream = load("res://assets/audio/ambience/exploration/"+key+".ogg")
+	ambience.volume_db = -52
+	add_child(ambience)
+	ambience.play()
+	_bed_volume(-16.0)
+
+func _bed_volume(db:float) -> void:
+	if volume and volume.is_valid():volume.kill()
+	volume = create_tween()
+	volume.tween_property(ambience,"volume_db",db,.20)
+
+func start_rail() -> void:
+	# Let the transition settle before fading up city sound. A quick return
+	# to the picker must not start a fresh looping stream as the node exits.
+	if is_instance_valid(ambience):
+		_ambience("city")
+		_bed_volume(-16.0)
+	else:
+		create_tween().tween_interval(.35).finished.connect(func():
+			if mode=="rail":_ambience("city"))
+	mode = "rail"
+	walking = false
+	art.room = ""
+	$Street.hide()
+	$HUD.hide()
+	if is_instance_valid(locations.current):
+		locations.remove_child(locations.current)
+		locations.current.queue_free()
+		locations.current = null
+	rail = Rail.instantiate()
+	rail.force_touch = touch
+	rail.route_exited.connect(_leave_rail)
+	add_child(rail)
+	rail.player.texture = traveller_sheet
+
+func _leave_rail(room: String) -> void:
+	facing = rail.face
+	rail.queue_free()
+	rail = null
+	enter(room,"from_liziba")
+
+func enter(room: String, spawn: String) -> void:
+	if is_instance_valid(locations.current):
+		locations.remove_child(locations.current)
+		locations.current.queue_free()
+	# Unreleased locations are mounted here rather than in the campaign registry.
+	var scene := load("res://scenes/chapter_09_chongqing/"+room+".tscn") as PackedScene
+	assert(scene!=null,room)
+	locations.current = scene.instantiate()
+	locations.current_key = room
+	locations.add_child(locations.current)
+	art.room = room
+	art.feet = locations.point("SpawnPoints/"+spawn,Vector2.INF)
+	assert(art.feet!=Vector2.INF,room+" lacks "+spawn)
+	nav.setup(locations)
+	bike.setup(self)
+	if room==bike.ROAD:
+		last_road_district = spawn
+		match spawn:
+			"from_food_lane":road_destination="to_clock" if journey_stage=="clock" else "to_hongyadong"
+			"from_clock":
+				road_destination="to_food_lane" if road_destination=="to_food_lane" else "to_hongyadong"
+			"from_hongyadong":road_destination="to_clock"
+	_liveliness(locations.current.get_node("Environment"))
+	_promenade()
+	assert(nav.clear(art.feet),room+" has obstructed spawn: "+spawn)
+	_ambience(scopes[room].bed)
+	markers.clear()
+	talkers.clear()
+	for key in scopes[room].get("locals",{}):
+		var local: Array = scopes[room].locals[key]
+		var npc: Node2D = locations.current.get_node("NPCs/"+local[0])
+		talkers[key] = npc
+		markers[key] = locations.point("EncounterAnchors/"+key,Vector2.INF)
+		assert(nav.clear(markers[key]),"Blocked meeting: "+key)
+	for marker in locations.current.get_node("Exits").get_children():
+		assert(scopes[room].exits.has(marker.name),"Undocumented exit "+room+"/"+marker.name)
+		markers[String(marker.name)] = marker.position
+		# The compass gives guidance, so do not hang a permanent beacon on
+		# every road exit. Existing preview rooms retain their current UI.
+		if room!=bike.ROAD:
+			Cues.attach(marker,Cues.PATH)
+	for key in ["RevealPoint"]+scopes[room].get("fixtures",{}).keys():
+		var point: Marker2D = locations.current.get_node_or_null("EncounterAnchors/"+key)
+		if point!=null:
+			markers[key] = point.position
+			Cues.attach(point,Cues.GLINT)
+	inn.arrive(self)
+	$Street.show()
+	$HUD.show()
+	frame_distance = 0
+	_hud()
+
+func _promenade() -> void:
+	var hosts: Node = locations.current.get_node_or_null("Promenades")
+	if not is_instance_valid(hosts):return
+	for endpoint in hosts.get_children():
+		var actor: Node2D = locations.current.get_node("NPCs/"+String(endpoint.name))
+		var pic: Sprite2D = actor.get_node("Sprite")
+		var home := actor.position
+		var far:Vector2 = endpoint.position
+		var duration := home.distance_to(far)/35.0
+		var horiz := absf(home.x-far.x)>absf(home.y-far.y)
+		var forward := (3 if far.x>home.x else 1) if horiz else (0 if far.y>home.y else 2)
+		var back := (1 if forward==3 else 3) if horiz else (2 if forward==0 else 0)
+		var loop := actor.create_tween().set_loops()
+		loop.tween_interval(1.0+fposmod(home.x,.91))
+		loop.tween_callback(func():pic.region_rect.position.x=forward*64)
+		loop.tween_property(actor,"position",far,duration)
+		loop.tween_interval(1.1)
+		loop.tween_callback(func():pic.region_rect.position.x=back*64)
+		loop.tween_property(actor,"position",home,duration)
+		var gait := pic.create_tween().set_loops()
+		gait.tween_property(pic,"position:y",-28,.21)
+		gait.tween_property(pic,"position:y",-27,.21)
+
+# Authored sprites only. No procedural scenery or moving collision bounds.
+func _liveliness(environment: Node) -> void:
+	for object in environment.get_children():
+		if not object is Sprite2D:continue
+		var prop := object as Sprite2D
+		var title := String(prop.name)
+		if title.begins_with("Steam"):
+			var mist := prop.create_tween().set_loops()
+			var start := prop.position.y
+			var cycle := 1.23 if title.ends_with("A") else 1.65
+			prop.modulate.a = 0
+			mist.tween_property(prop,"modulate:a",.85,cycle*.30)
+			mist.parallel().tween_property(prop,"position:y",start-11,cycle)
+			mist.parallel().tween_property(prop,"modulate:a",.0,cycle*.70).set_delay(cycle*.30)
+			mist.tween_property(prop,"position:y",start,.0)
+		elif title.begins_with("JiabinLights") or title.begins_with("CangbaiLights"):
+			var reflection := prop.create_tween().set_loops().set_trans(Tween.TRANS_SINE)
+			var pulse := .55+fposmod(prop.position.x*.129,.65)
+			reflection.tween_property(prop,"modulate:a",.40,pulse)
+			reflection.tween_property(prop,"modulate:a",1.,pulse)
+
+func _process(dt: float) -> void:
+	if mode=="reveal":
+		reveal_time += dt
+		if reveal_time>=6.0:finish_reveal()
+	elif walking and mode=="street":
+		var dir := Input.get_vector("ui_left","ui_right","ui_up","ui_down")
+		dir += Vector2(int(Input.is_key_pressed(KEY_D))-int(Input.is_key_pressed(KEY_A)),int(Input.is_key_pressed(KEY_S))-int(Input.is_key_pressed(KEY_W)))
+		dir += stick.direction
+		if dir.length()>.04:pending=""
+		var pos:Vector2 = art.feet
+		var input_nav = bike.lanes if bike.mounted else nav
+		art.feet = input_nav.step(pos,dir,dt)
+		var moved:Vector2 = art.feet-pos
+		if not moved.is_zero_approx():
+			facing = (3 if moved.x>0 else 1) if absf(moved.x)>absf(moved.y) else (0 if moved.y>0 else 2)
+			frame_distance += moved.length()
+		else:
+			frame_distance=0
+		frame()
+		bike.frame(self,dt)
+		compass.update_guide(self,input_nav,goal_key(),dt)
+		refresh()
+		if not pending.is_empty() and input_nav.path.is_empty():
+			var used := pending
+			pending = ""
+			if art.feet.distance_to(anchor(used))<radius(used):use(used)
+
+func frame() -> void:
+	for group in ["Exits","EncounterAnchors"]:
+		var authored: Node = locations.current.get_node_or_null(group)
+		if is_instance_valid(authored):
+			for target in authored.get_children():
+				if target is Marker2D:
+					var enabled := markers.has(String(target.name))
+					if target.name=="to_inn" and art.feet.distance_to(target.position)<=USE_RADIUS:
+						enabled = false
+					Cues.refresh(target,art.feet,enabled)
+	var p:Vector2 = art.feet
+	var dim:Vector2 = locations.authored_world_size()
+	# Let a traveller taking the central path see the whole clock above them.
+	var aim_y := 218.0
+	if art.room==bike.ROAD:
+		aim_y = 215 if bike.mounted else 211
+	if art.room=="cq_jiefangbei":
+		aim_y = lerpf(235,333,smoothstep(0.0,135.0,minf(p.x-180,854-p.x)))
+	$Street.position = -(p-Vector2(320,aim_y)).clamp(Vector2.ZERO,(dim-Vector2(640,360)).max(Vector2.ZERO)).round()
+	traveller.position = p.round()
+	player.frame_coords = Vector2i(facing,int(frame_distance/12.0)%4)
+
+func goal_key() -> String:
+	if art.room==bike.ROAD:
+		if not bike.mounted:return road_destination
+		var exit_bays := {"to_food_lane":"shibati","to_clock":"jiefangbei","to_hongyadong":"cangbai"}
+		return "park_"+exit_bays.get(road_destination,"jiefangbei")
+	match art.room:
+		"cq_jiaochangkou_upper":return "to_shibati" if not saw_view else "to_liziba"
+		"cq_shibati_lower":return "to_food_lane" if not saw_view else "to_jiaochangkou"
+		"cq_food_lane":
+			return "to_shibati" if saw_view else ("to_jiefangbei" if food.completed(self,"cook_listen_order") else "to_hotpot_shop")
+		"cq_hotpot_shop":
+			if food.completed(self,"share_hotpot"):return "to_food_lane"
+			if food.completed(self,"serve_two_tables"):return "hotpot_seat"
+			if food.completed(self,"cook_listen_order"):return "serve_two_tables"
+			return "cook_listen_order"
+		"cq_jiefangbei":
+			return "to_inn" if saw_view and inn.stage<inn.Stay.CHECKED_OUT else ("to_food_lane" if saw_view else "to_hongyadong")
+		"cq_hongyadong_upper":return "to_jiefangbei" if saw_view else "to_riverfront"
+		"cq_hongyadong_river":return "to_upper" if saw_view else "RevealPoint"
+		"cq_inn_lobby":
+			if inn.stage in [inn.Stay.VISITOR,inn.Stay.MORNING]:return "inn_desk"
+			return "inn_lift" if inn.stage==inn.Stay.CHECKED_IN else "inn_front"
+		"cq_clock_room":return "sleep" if inn.stage==inn.Stay.CHECKED_IN else "down_to_desk"
+		"cq_bayi_lane":
+			if inn.stage==inn.Stay.CARRYING:return "share_buns"
+			return "back_square" if inn.stage==inn.Stay.SHARED else "breakfast"
+	return ""
+
+func goal_anchor(key:String) -> Vector2:
+	if key.begins_with("park_"):return bike.point(self,key.trim_prefix("park_"),"Parking")
+	return anchor(key)
+
+func radius(key: String) -> float:
+	if key=="mount":return 29.0
+	if key=="park":return bike.GARAGE_RADIUS
+	return USE_RADIUS if markers.has(key) and not talkers.has(key) else 49.0
+
+func anchor(key: String) -> Vector2:
+	if bike.is_road(self):
+		if key=="mount":return bike.parked_access(self)
+		if key=="park":
+			var near:String = bike.nearest_bay(self)
+			return bike.point(self,near,"Parking") if not near.is_empty() else Vector2.INF
+	if markers.has(key):return markers[key]
+	if key=="walk_food_lane":
+		var guide: Node2D = locations.current.get_node_or_null("NPCs/Guide")
+		if is_instance_valid(guide):return guide.position
+	return locations.point(food.target_for(self,key),Vector2.INF)
+
+func verbs() -> Dictionary:
+	var out := {}
+	if bike.mounted:
+		if not bike.nearest_bay(self).is_empty():out.park = "Park and get off"
+		return out
+	if bike.is_road(self):out.mount = "Get on the moped"
+	for key in scopes[art.room].exits:
+		out[key] = scopes[art.room].exits[key][1 if key=="to_liziba" else 2]
+	for key in talkers:out[key] = scopes[art.room].locals[key][1]
+	match art.room:
+		"cq_food_lane":
+			out.walk_food_lane = "Talk to Xiao He"
+			out.food_vendor = "Talk to the vendor"
+		"cq_hotpot_shop":
+			out.cook_listen_order = "Talk to Auntie Zhou"
+			out.serve_two_tables = "Listen to the order"
+			if food.completed(self,"serve_two_tables"):out.hotpot_seat = "Sit down for hotpot"
+		"cq_hongyadong_river": out.RevealPoint = "Look back from the river"
+	for key in scopes[art.room].get("fixtures",{}):
+		if markers.has(key):out[key] = scopes[art.room].fixtures[key]
+	inn.verbs(self,out)
+	return out
+
+func refresh() -> void:
+	if bike.mounted:
+		active = "park" if not bike.nearest_bay(self).is_empty() else ""
+		action.visible = not active.is_empty()
+		if action.visible:action.text = ("" if touch else "E   ")+"Park and get off"
+		return
+	active = food.update_prompts(self)
+	var closest:float = art.feet.distance_to(anchor(active)) if not active.is_empty() else INF
+	for key in markers:
+		var d:float = art.feet.distance_to(markers[key])
+		if talkers.has(key):
+			var npc: Node2D = talkers[key]
+			d = minf(d,art.feet.distance_to(npc.position))
+			npc.get_node("InteractionBubble").set_prompt(d<88.0)
+		if d<radius(key) and d<closest:
+			active = key
+			closest = d
+	if bike.is_road(self):
+		var distance:float=art.feet.distance_to(bike.parked_access(self))
+		if distance<radius("mount") and distance<closest:active="mount"
+	action.visible = not active.is_empty()
+	if action.visible:action.text = ("" if touch else "E   ")+verbs()[active]
+
+func tap(at: Vector2) -> void:
+	var position_on_map: Vector2 = at-$Street.position
+	# Tapping a painted bay drives up to it without dismounting automatically.
+	# A press on the action removes control from neither the rider nor a path.
+	var input_nav = bike.lanes if bike.mounted else nav
+	if bike.mounted:
+		pending = ""
+		input_nav.target(art.feet,position_on_map,false)
+		return
+	var best := TAP_RADIUS
+	pending = ""
+	for key in verbs():
+		var foot := anchor(key)
+		var top := 24.0 if markers.has(key) else 64.0
+		if talkers.has(key):
+			var body:Vector2 = talkers[key].position
+			# Tap the speaker or bubble as well as the free spot beside them.
+			if absf(position_on_map.x-body.x)<18 and position_on_map.y>=body.y-72 and position_on_map.y<=body.y+5:
+				pending = key
+				break
+		var d := position_on_map.distance_to(Vector2(foot.x,clampf(position_on_map.y,foot.y-top,foot.y)))
+		if d<best:
+			pending = key
+			best = d
+	if not input_nav.target(art.feet,anchor(pending) if not pending.is_empty() else position_on_map,not pending.is_empty()):
+		pending = ""
+
+func _unhandled_input(event: InputEvent) -> void:
+	if mode=="rail":
+		if event.is_action_pressed("ui_cancel") and is_instance_valid(rail) and rail.ride_time<0:
+			get_viewport().set_input_as_handled()
+			leave()
+		return
+	if event.is_action_pressed("ui_cancel"):
+		if mode=="reveal":finish_reveal()
+		elif mode=="dialogue":_hud()
+		elif mode=="street":leave()
+	elif event.is_action_pressed("ui_accept") or (event is InputEventKey and event.keycode==KEY_E and event.pressed and not event.echo):
+		if mode=="street":interact()
+		elif mode=="reveal":finish_reveal()
+		elif mode=="dialogue" and is_instance_valid(chat_primary):chat_primary.pressed.emit()
+	elif mode=="street" and ((event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT) or (event is InputEventScreenTouch and event.pressed)):
+		tap(event.position)
+	else:return
+	get_viewport().set_input_as_handled()
+
+func interact() -> void:
+	if mode=="street" and not active.is_empty():use(active)
+
+func use(key: String) -> void:
+	if bike.mounted:
+		if key=="park":bike.dismount(self)
+		return
+	if key=="mount":
+		bike.mount(self)
+		return
+	if key=="to_clock" and bike.is_road(self):
+		journey_stage="hongyadong"
+		enter("cq_jiefangbei","from_hongyadong" if last_road_district=="from_hongyadong" else "from_food_lane")
+		return
+	if key=="to_food_lane" and art.room=="cq_jiefangbei":road_destination="to_food_lane"
+	if key=="to_hongyadong" and art.room=="cq_jiefangbei":road_destination="to_hongyadong"
+	if inn.interact(self,key):return
+	if scopes[art.room].exits.has(key):
+		var exit: Array = scopes[art.room].exits[key]
+		if exit[0]=="rail":
+			travel("LINE 2   /   BACK TO LIZIBA",start_rail)
+		elif key=="to_upper":
+			_lift(false,enter.bind(exit[0],exit[1]))
+		elif key=="to_riverfront":
+			_note(verbs()[key],exit[3],_lift.bind(true,enter.bind(exit[0],exit[1])))
+		elif exit.size()>3:
+			_note(verbs()[key],exit[3],travel.bind("YUZHONG   /   ON FOOT",enter.bind(exit[0],exit[1])))
+		else:
+			enter(exit[0],exit[1])
+	elif key=="take_list":
+		if food.completed(self,"cook_listen_order"):
+			_note("COURIER","You made it to Auntie Zhou’s! Did she make you stay for a bowl too?",_hud)
+		elif food.completed(self,key):
+			_note("COURIER","The supper order is in your pocket. Cross at the stripes, then take the stone steps down to Shibati.",_hud)
+		else:
+			_clear()
+			_frame("COURIER","I’m waiting on a delivery here. Could you take this supper order down to Auntie Zhou? Red awning, just past the Shibati steps.")
+			chat_primary = _button("Take the order",Rect2(342,290,155,32),_accept_order,true)
+			_button("Not this time",Rect2(144,290,153,32),_hud)
+	elif key=="supper_guest":
+		if food.completed(self,"share_hotpot"):
+			_note("XIAO HE’S NEIGHBOUR","So Auntie Zhou saved you a seat! Last time she said ‘one more bite’, I missed the last train. Try the balcony before the lights come on.",_hud)
+		elif food.completed(self,"cook_listen_order"):
+			_note("XIAO HE’S NEIGHBOUR","Have you eaten yet? Once the two tables have their orders, there’s a seat for you too.",_hud)
+		else:
+			_note("XIAO HE’S NEIGHBOUR","Hungry? Head down to Shibati. My neighbour runs a little hotpot place under a red awning.",_hud)
+	elif talkers.has(key) and key!="confirm_levels":
+		var line: Array = scopes[art.room].locals[key]
+		_note(line[2],line[3],_hud)
+	elif key=="RevealPoint":
+		_clear()
+		mode = "reveal"
+		reveal_time = 0
+		$HUD.hide()
+		$Overlay/Reveal.texture = load(Painting) if ResourceLoader.exists(Painting) else null
+		$Overlay/Reveal.visible = $Overlay/Reveal.texture != null
+		$Overlay/Skip.show()
+		$Overlay/Leave.hide()
+	else:
+		food.interact(self,key,_hud)
+
+func _accept_order() -> void:
+	book.file.set_value(food.SAVE,"take_list",true)
+	_note("COURIER","One table wants two portions, the other wants one. I’ve written it down. Tell her I’ll bring the vegetables after the rush.",_hud)
+
+func _lift(descending:bool,done:Callable) -> void:
+	_clear()
+	mode = "travel"
+	var fade := $Overlay/Fade
+	fade.show()
+	fade.modulate.a = 0
+	var tween := create_tween()
+	tween.tween_property(fade,"modulate:a",1.0,.13)
+	tween.tween_method(func(level:int):
+		var line := "↓   Jiabin Road" if descending else "↑   Cangbai Road"
+		$Overlay/Fade/Caption.text = "洪崖洞   ·   %02dF\n%s" % [level,line],
+		11 if descending else 1,1 if descending else 11,.78)
+	tween.tween_interval(.12)
+	tween.tween_callback(done)
+	tween.tween_property(fade,"modulate:a",0.0,.19)
+	tween.tween_callback(fade.hide)
+
+func travel(caption: String, done: Callable) -> void:
+	_clear()
+	mode = "travel"
+	$Overlay/Fade/Caption.text = caption
+	$Overlay/Fade.show()
+	$Overlay/Fade.modulate.a = 0
+	var tween := create_tween()
+	tween.tween_property($Overlay/Fade,"modulate:a",1.0,.20)
+	tween.tween_interval(.38)
+	tween.tween_callback(done)
+	tween.tween_property($Overlay/Fade,"modulate:a",0.0,.25)
+	tween.tween_callback($Overlay/Fade.hide)
+
+func finish_reveal() -> void:
+	if mode!="reveal":return
+	saw_view = true
+	$Overlay/Reveal.hide()
+	$Overlay/Skip.hide()
+	$Overlay/Leave.show()
+	$HUD.show()
+	var ending := "Traffic hums below the lit balconies. You can still retrace the route and help with supper."
+	if food.completed(self,"serve_two_tables"):
+		ending = "Auntie Zhou sends a photo: two empty plates, and Xiao He’s thumbs-up. Down at the river, the windows are all lit."
+	elif food.completed(self,"cook_listen_order"):
+		ending = "Dinner’s on at Auntie Zhou’s. Her shop is still open if you want to help with the orders."
+	if food.completed(self,"share_hotpot"):
+		ending = "A photo lights up your phone. It’s your empty bowl, with a note from Auntie Zhou: ‘Next time, stay for two.’"
+	_note("HONGYADONG · AFTER DARK",ending,_hud)
+
+func _hud() -> void:
+	_drop_cards()
+	mode = "street"
+	_bed_volume(-26 if art.room in [inn.ROOM,inn.LOBBY] else -16)
+	walking = true
+	$HUD/Header/Name.text = scopes[art.room].title
+	var goal: String = scopes[art.room].goal
+	if art.room=="cq_hotpot_shop":
+		if food.completed(self,"serve_two_tables") and not markers.has("hotpot_seat"):
+			var seat: Marker2D = locations.current.get_node("EncounterAnchors/hotpot_seat")
+			markers.hotpot_seat = seat.position
+			Cues.attach(seat,Cues.GLINT)
+		if food.completed(self,"share_hotpot"):goal = "Follow the Jiefangbei sign outside to the clock tower."
+		elif food.completed(self,"serve_two_tables"):goal = "Sit down for hotpot between the tables, or head outside."
+		elif food.completed(self,"cook_listen_order"):goal = "Listen to the order at each of the two tables."
+	elif art.room=="cq_food_lane" and food.completed(self,"cook_listen_order"):
+		goal = "The sign on the right leads to Jiefangbei’s clock tower."
+	elif food.completed(self,"take_list") and not food.completed(self,"cook_listen_order") and art.room in ["cq_food_lane","cq_jiaochangkou_upper","cq_shibati_lower"]:
+		goal = {
+			"cq_jiaochangkou_upper":"Cross at the stripes. Take the order down the stairs on the right.",
+			"cq_shibati_lower":"Take the next steps to the food lane." if food.completed(self,"confirm_levels") else "Follow the steps down. Xiao He knows the way.",
+			"cq_food_lane":"Bring the supper order to Auntie Zhou under the red awning."
+		}[art.room]
+	elif art.room=="cq_jiaochangkou_upper" and food.completed(self,"cook_listen_order"):
+		goal = "Take Line 2 back to Liziba or return to the steps."
+	elif art.room=="cq_hongyadong_river" and saw_view:
+		goal = "Take in the view or return to the upper street."
+	$HUD/Header/Goal.text = inn.goal(self,goal)
+	if art.room==bike.ROAD:
+		var goal_title := {"to_clock":"the clock square","to_hongyadong":"Hongyadong","to_food_lane":"the food lane"}
+		var place:String=goal_title.get(road_destination,"your next stop")
+		$HUD/Header/Goal.text = ("Follow the lanes to %s. Park at a P sign." if bike.mounted else "Walk to %s or take your moped from its P bay.") % place
+	stick.visible = touch
+	frame()
+	bike.frame(self,0.0)
+	compass.update_guide(self,bike.lanes if bike.mounted else nav,goal_key(),1.0)
+	refresh()
+
+func _drop_cards() -> void:
+	history.remember(ui)
+	chat_primary = null
+	for child in ui.get_children():
+		ui.remove_child(child)
+		child.queue_free()
+
+func _clear() -> void:
+	_drop_cards()
+	walking = false
+	mode = "dialogue"
+	_bed_volume(-29.0)
+	pending = ""
+	nav.path.clear()
+	bike.lanes.path.clear()
+	compass.hide()
+	action.hide()
+	stick.hide()
+
+# Adapter for the shared session cards and the independent authored food package.
+func _note(title: String,text: String,done: Callable) -> void: cards._note(title,text,done)
+func _frame(title: String,text: String) -> void: cards._frame(title,text)
+func _panel(rect: Rect2) -> void: cards._panel(rect)
+func _label(text: String,rect: Rect2,size_px := 14,tint := Color.WHITE) -> void: cards._label(text,rect,size_px,tint)
+func _button(text: String,rect: Rect2,handler: Callable,focus := false) -> Button: return cards._button(text,rect,handler,focus)
+func _ruby(word: String,rect: Rect2,hanzi := 19,pinyin := 12,reading := "") -> void: cards._ruby(word,rect,hanzi,pinyin,reading)

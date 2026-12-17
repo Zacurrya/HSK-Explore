@@ -10,7 +10,7 @@
 | 2 · Shanghai | Room 1708 → landline or early exit → reception → convenience store → return to bed → dream → breakfast → East Nanjing Road → Line 10 → Yuyuan Bazaar → Yu Garden → Bund → Huangpu ferry → Lujiazui → Oriental Pearl Tower → Line 10 transfer → Hongqiao | Recall food and drinks, build compound words, tell a passer-by where you’re going with 去 and describe what’s happening with 正在 |
 | 3 · Canals at Dusk | Depart Shanghai Hongqiao on a high-speed train → Suzhou Station lockers → walk or call a taxi → Pingjiang Road bridge → meet Lin Tao → market and garden in either order → canal ride → bridge finale | Order noodles, steer the boat, spot and count fish, and revisit Shanghai and Suzhou with Tao |
 
-The first glimpse of Suzhou is a dream. The player wakes in Shanghai. Chapter 3 starts aboard the departing train. After meeting Tao, visit Shuangta Market and the lotus pond, then return to the bridge. The current escape unlocks a journey passport and a route diagram. The planned revision replaces it with a souvenir stamp book and chained Mandarin-only clues; the ultimate confrontation moves to Beijing's Forbidden City. See the planned continuation below. See the [Suzhou layout](SUZHOU.md).
+The first glimpse of Suzhou is a dream. The player wakes in Shanghai. Chapter 3 starts on the afternoon train. Meet Tao at Pingjiang, visit Shuangta Market and the lotus pond in either order, then take the boat. At sunset the story moves to Wumen Bridge and [Panmen](SUZHOU_AFTERGLOW.md). Follow the [Suzhou layout](SUZHOU.md) and [story continuity notes](STORY_CONTINUITY.md).
 
 The airport follows the [Pudong international arrivals sequence](https://www.travelchinaguide.com/cityguides/shanghai/pudong-airport.htm). Immigration precedes bags and customs, with a separate transfer to rail. The gallery and desks are fictional. The hotel takes inspiration from the [Shanghai EDITION’s public areas on several floors](https://www.editionhotels.com/shanghai/restaurants-and-bars/). Floor 5 breakfast, the guest corridor and the street route are game locations. Both maps compress distances and omit real-world intermediate steps.
 
@@ -33,24 +33,24 @@ A fresh main-route run through the first hotel night counted distinct graded loc
 3. **Spaced recall.** Current reviews use fixed due intervals and delayed retries by answer count. Recall Guy offers missed items at room exits on the main route. Review the remaining lesson checks and app prompts, test multi-day scheduling and add more sentence practice.
 4. **Airport and city art.** Replace the remaining code-drawn fixtures and flat wall sections with modular raster art. Add varied crowds, an accessible alternative to the escalator, a second baggage service interaction and more distinct signs. Give each shop an individual interior, add hotel common areas and lift controls, and finish the older UI, signage, sprite and audio consistency pass. Check the riding pose in every direction.
 5. **Travel depth.** The station locker and taxi ride to Pingjiang Road are playable. Verify routes, fares and geography before treating them as travel guidance. Carry the same wallet and receipts across transport and shops as described in [the budget plan](TRAVEL_BUDGET.md).
-6. **Next story beats.** Implement the revised Suzhou escape and stamp book, then the chained Hangzhou → Huangshan → Jingdezhen → Wuhan chapters below. The older joint-travel proposal is superseded by Tao's departure.
+6. **Next story beats.** Keep the Wumen text, report and loan connected to the road chapters. Preserve independent preview saves for the mountain and Chongqing drafts. Plan the later Beijing meeting separately from the Wuhan review.
 
 ## Shanghai expansion (native scenes authored; playtesting pending)
 
 See [Two sides of Shanghai](SHANGHAI_EXPANSION.md): expand Yu Garden, take the Dongjin ferry across the Huangpu to Pudong, explore Lujiazui and visit the Oriental Pearl Tower before travelling to Hongqiao. Preserve the Suzhou reveal and the existing 300-word curriculum; the new Chapter 2 word beats are recorded as early evidence in the 300-word ledger; later encounters remain recovery opportunities. The ferry motion, elevated tower cinematic and playable Line 2 segment still need polish.
 
-## Planned HSK 1 continuation (not yet playable)
+## Playable HSK 1 continuation
 
-Detailed [curriculum and story specification](HSK1_CHAPTERS_04_07.md) and [300-word coverage ledger](../assets/data/hsk1_chapters_04_07_plan.json).
+The [curriculum specification](HSK1_CHAPTERS_04_07.md) and [300-word ledger](../assets/data/hsk1_chapters_04_07_plan.json) describe intended coverage, not proof of teaching every item. The checkpoints below are live.
 
 | Chapter | Region and story | Challenge / reward |
 | --- | --- | --- |
-| 4 · A Journey of Your Own | Hangzhou, Zhejiang: independent travel, guesthouse family, West Lake and tea village | Tea Master; regional seal and next clue |
-| 5 · Above the Clouds | Huangshan, Anhui: weather, lodge, fog and group assistance | Mountain Keeper; regional seal and next clue |
-| 6 · The Porcelain Letter | Jingdezhen, Jiangxi: ceramics, work, orders and deliveries | Porcelain Master; regional seal and Wuhan clue |
-| 7 · The Yellow Crane | Wuhan, Hubei: campus, language exchange and Yellow Crane Tower ascent | Elderly teacher in white and gold; first major boss, HSK 1 golden seal and HSK 2 clue |
+| 4 · A Journey of Your Own | Hangzhou: guesthouse, West Lake, Longjing | The tea master points out a pine on Wen’s painted cup |
+| 5 · Above the Clouds | Huangshan: lodge, trail, shelter, clinic, viewpoint | The keeper suggests sending Wen the traveller’s sketch |
+| 6 · The Porcelain Letter | Jingdezhen: workshop, showroom, lunch shop, kiln | Wen identifies her teacher and Tao in a photograph |
+| 7 · The Yellow Crane | Wuhan, Hubei: Optics Valley → Dream Plaza → Yellow Crane Tower ascent | Elderly teacher in white and gold; final HSK 1 boss and a scored journey review |
 
-Tao swaps the traveler's passport for the souvenir stamp book in Suzhou (resolve actual travel identity with the proposed hidden-pocket gag). Hear the helicopter before the first-person camera looks up, lower a ladder, grip the bottom rung, salute while lifted. Give only the first Hanzi/pinyin clue; each mini-boss gives the next, with no automatic English and no revealed future route. The first major boss is in Wuhan, not Beijing. Beijing's Forbidden City is the eventual Lin Tao confrontation. All future regions remain planning only; HSK 2+ destinations are not locked. No Hong Kong finale in the new canon. Existing runtime dialogue and save keys are unchanged until the gameplay implementation pass.
+Tao’s message admits that he took the passport. The stamp book is not identification. After the report and consulate call the player borrows an electric moped and chooses Hangzhou. The HSK 1 review ends at Yellow Crane Tower; the eventual meeting with Tao is at the Forbidden City in Beijing. Zhangjiajie and Chongqing are [separate playable drafts](STORY_CONTINUITY.md#preview-and-future-writing).
 
 ## Regression checks
 

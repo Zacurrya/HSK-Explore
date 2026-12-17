@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[sub_resource type="StyleBoxFlat" id="PreviewBadge"]
+bg_color = Color(0.08,0.13,0.21,0.95)
+content_margin_left = 7.0
+content_margin_right = 7.0
+content_margin_top = 3.0
+content_margin_bottom = 3.0
+border_width_bottom = 1
+border_color = Color(0.85,0.67,0.45,1)
+
+[node name="ScenePreviewStrip" type="CanvasLayer"]
+layer = 45
+
+[node name="Dock" type="HBoxContainer" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -225.0
+offset_top = 31.0
+offset_right = -9.0
+offset_bottom = 55.0
+alignment = 2
+mouse_filter = 2
+
+[node name="Badge" type="Label" parent="Dock"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1,0.88,0.68,1)
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("PreviewBadge")
+text = "Preview · not saved"
+
+[node name="SceneList" type="Button" parent="Dock"]
+layout_mode = 2
+custom_minimum_size = Vector2(79,24)
+theme_override_font_sizes/font_size = 11
+text = "Scene list"
+tooltip_text = "Return to Scene preview (Esc)"

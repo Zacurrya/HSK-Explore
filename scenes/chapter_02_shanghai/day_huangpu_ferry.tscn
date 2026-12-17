@@ -1,17 +1,16 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene format=4 uid="uid://bieobjtrw8bou"]
 
-[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
-
-[ext_resource type="Texture2D" path="res://assets/art/backgrounds/dongjin_pudong.png" id="E1"]
-[ext_resource type="TileSet" path="res://assets/tilesets/huangpu_deck.tres" id="E2"]
-[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="E3"]
+[ext_resource type="Texture2D" uid="uid://dbhyu5jl6x703" path="res://assets/art/backgrounds/dongjin_pudong.png" id="E1"]
+[ext_resource type="TileSet" uid="uid://kdcparrvg77y" path="res://assets/tilesets/huangpu_deck.tres" id="E2"]
+[ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="E3"]
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="E5"]
+[ext_resource type="Texture2D" uid="uid://b87dmdkyuikro" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
 
 [sub_resource type="AtlasTexture" id="S1"]
 atlas = ExtResource("E1")
 region = Rect2(0, 0, 1774, 887)
 
-[node name="day_huangpu_ferry" type="Node2D"]
+[node name="day_huangpu_ferry" type="Node2D" unique_id=434586580]
 texture_filter = 1
 metadata/world_width = 640
 metadata/world_height = 360
@@ -19,89 +18,80 @@ metadata/scroll_x = true
 metadata/world_origin_x = 0
 metadata/native_chunks = PackedStringArray("airport_floor", "shanghai_native")
 
-[node name="Environment" type="Node2D" parent="."]
+[node name="Environment" type="Node2D" parent="." unique_id=386210052]
 
-[node name="NPCs" type="Node2D" parent="."]
-
-[node name="Collisions" type="Node2D" parent="."]
-
-[node name="Objectives" type="Node2D" parent="."]
-
-[node name="SpawnPoints" type="Node2D" parent="."]
-
-[node name="Exits" type="Node2D" parent="."]
-
-[node name="River" type="ColorRect" parent="Environment"]
-offset_left = 0.0
-offset_top = 0.0
+[node name="River" type="ColorRect" parent="Environment" unique_id=2102760609]
 offset_right = 640.0
 offset_bottom = 360.0
 mouse_filter = 2
 color = Color(0.329412, 0.486275, 0.533333, 1)
 
-[node name="Panorama_0" type="TextureRect" parent="Environment"]
-offset_left = 0.0
-offset_top = 0.0
+[node name="Panorama_0" type="TextureRect" parent="Environment" unique_id=2002257888]
 offset_right = 640.0
 offset_bottom = 256.0
 mouse_filter = 2
 texture = SubResource("S1")
 expand_mode = 1
 
-[node name="Deck" type="TileMapLayer" parent="Environment"]
+[node name="Deck" type="TileMapLayer" parent="Environment" unique_id=184468249]
 position = Vector2(0, 192)
-tile_set = ExtResource("E2")
 tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAABAAAAAAACAAAAAAAAAAAAAAADAAAAAAABAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAABAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAABAAAAAAAIAAAAAAAAAAAAAAAJAAAAAAABAAAAAAAKAAAAAAAAAAAAAAALAAAAAAABAAAAAAAMAAAAAAAAAAAAAAANAAAAAAABAAAAAAAOAAAAAAAAAAAAAAAPAAAAAAABAAAAAAAQAAAAAAAAAAAAAAARAAAAAAABAAAAAAASAAAAAAAAAAAAAAATAAAAAAABAAAAAAAAAAEAAAABAAAAAAABAAEAAAAAAAAAAAACAAEAAAABAAAAAAADAAEAAAAAAAAAAAAEAAEAAAABAAAAAAAFAAEAAAAAAAAAAAAGAAEAAAABAAAAAAAHAAEAAAAAAAAAAAAIAAEAAAABAAAAAAAJAAEAAAAAAAAAAAAKAAEAAAABAAAAAAALAAEAAAAAAAAAAAAMAAEAAAABAAAAAAANAAEAAAAAAAAAAAAOAAEAAAABAAAAAAAPAAEAAAAAAAAAAAAQAAEAAAABAAAAAAARAAEAAAAAAAAAAAASAAEAAAABAAAAAAATAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAABAAIAAAABAAAAAAACAAIAAAAAAAAAAAADAAIAAAABAAAAAAAEAAIAAAAAAAAAAAAFAAIAAAABAAAAAAAGAAIAAAAAAAAAAAAHAAIAAAABAAAAAAAIAAIAAAAAAAAAAAAJAAIAAAABAAAAAAAKAAIAAAAAAAAAAAALAAIAAAABAAAAAAAMAAIAAAAAAAAAAAANAAIAAAABAAAAAAAOAAIAAAAAAAAAAAAPAAIAAAABAAAAAAAQAAIAAAAAAAAAAAARAAIAAAABAAAAAAASAAIAAAAAAAAAAAATAAIAAAABAAAAAAAAAAMAAAABAAAAAAABAAMAAAAAAAAAAAACAAMAAAABAAAAAAADAAMAAAAAAAAAAAAEAAMAAAABAAAAAAAFAAMAAAAAAAAAAAAGAAMAAAABAAAAAAAHAAMAAAAAAAAAAAAIAAMAAAABAAAAAAAJAAMAAAAAAAAAAAAKAAMAAAABAAAAAAALAAMAAAAAAAAAAAAMAAMAAAABAAAAAAANAAMAAAAAAAAAAAAOAAMAAAABAAAAAAAPAAMAAAAAAAAAAAAQAAMAAAABAAAAAAARAAMAAAAAAAAAAAASAAMAAAABAAAAAAATAAMAAAAAAAAAAAAAAAQAAAAAAAAAAAABAAQAAAABAAAAAAACAAQAAAAAAAAAAAADAAQAAAABAAAAAAAEAAQAAAAAAAAAAAAFAAQAAAABAAAAAAAGAAQAAAAAAAAAAAAHAAQAAAABAAAAAAAIAAQAAAAAAAAAAAAJAAQAAAABAAAAAAAKAAQAAAAAAAAAAAALAAQAAAABAAAAAAAMAAQAAAAAAAAAAAANAAQAAAABAAAAAAAOAAQAAAAAAAAAAAAPAAQAAAABAAAAAAAQAAQAAAAAAAAAAAARAAQAAAABAAAAAAASAAQAAAAAAAAAAAATAAQAAAABAAAAAAAAAAUAAAABAAAAAAABAAUAAAAAAAAAAAACAAUAAAABAAAAAAADAAUAAAAAAAAAAAAEAAUAAAABAAAAAAAFAAUAAAAAAAAAAAAGAAUAAAABAAAAAAAHAAUAAAAAAAAAAAAIAAUAAAABAAAAAAAJAAUAAAAAAAAAAAAKAAUAAAABAAAAAAALAAUAAAAAAAAAAAAMAAUAAAABAAAAAAANAAUAAAAAAAAAAAAOAAUAAAABAAAAAAAPAAUAAAAAAAAAAAAQAAUAAAABAAAAAAARAAUAAAAAAAAAAAASAAUAAAABAAAAAAATAAUAAAAAAAAAAAA=")
-
-[node name="Rail" type="TileMapLayer" parent="Environment"]
-position = Vector2(0, 160)
 tile_set = ExtResource("E2")
-tile_map_data = PackedByteArray("AAAAAAAAAAAFAAAAAAABAAAAAAAFAAAAAAACAAAAAAAFAAAAAAADAAAAAAAFAAAAAAAEAAAAAAAFAAAAAAAFAAAAAAAFAAAAAAAGAAAAAAAFAAAAAAAHAAAAAAAFAAAAAAAIAAAAAAAFAAAAAAAJAAAAAAAFAAAAAAAKAAAAAAAFAAAAAAALAAAAAAAFAAAAAAAMAAAAAAAFAAAAAAANAAAAAAAFAAAAAAAOAAAAAAAFAAAAAAAPAAAAAAAFAAAAAAAQAAAAAAAFAAAAAAARAAAAAAAFAAAAAAASAAAAAAAFAAAAAAATAAAAAAAFAAAAAAA=")
 
-[node name="FERRY_CROSS" type="Node2D" parent="NPCs"]
+[node name="Rail" type="TileMapLayer" parent="Environment" unique_id=1274908405]
+position = Vector2(0, 160)
+tile_map_data = PackedByteArray("AAAAAAAAAAAFAAAAAAABAAAAAAAFAAAAAAACAAAAAAAFAAAAAAADAAAAAAAFAAAAAAAEAAAAAAAFAAAAAAAFAAAAAAAFAAAAAAAGAAAAAAAFAAAAAAAHAAAAAAAFAAAAAAAIAAAAAAAFAAAAAAAJAAAAAAAFAAAAAAAKAAAAAAAFAAAAAAALAAAAAAAFAAAAAAAMAAAAAAAFAAAAAAANAAAAAAAFAAAAAAAOAAAAAAAFAAAAAAAPAAAAAAAFAAAAAAAQAAAAAAAFAAAAAAARAAAAAAAFAAAAAAASAAAAAAAFAAAAAAATAAAAAAAFAAAAAAA=")
+tile_set = ExtResource("E2")
+
+[node name="Fittings" type="TileMapLayer" parent="Environment" unique_id=188923758]
+position = Vector2(0, 151)
+tile_map_data = PackedByteArray("AAAHAAAAAAACAAIAAAANAAAAAAACAAIAAAASAAAAAAACAAIAAAA=")
+tile_set = ExtResource("E2")
+
+[node name="Stairway" type="TileMapLayer" parent="Environment" unique_id=1881357687]
+position = Vector2(0, 136)
+tile_set = ExtResource("E2")
+
+[node name="Direction" type="Label" parent="Environment" unique_id=1070394686]
+offset_left = 62.0
+offset_top = 119.0
+theme_override_colors/font_color = Color(1, 0.94, 0.79, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.15, 0.2, 1)
+theme_override_constants/outline_size = 4
+theme_override_fonts/font = ExtResource("E3")
+theme_override_font_sizes/font_size = 12
+text = "↓   CABIN"
+
+[node name="NPCs" type="Node2D" parent="." unique_id=271868726]
+
+[node name="FERRY_CROSS" type="Node2D" parent="NPCs" unique_id=1188014754]
 position = Vector2(535, 255)
 metadata/dialogue_id = "shanghai.story.ferry_cross"
 
-[node name="Sprite" type="Sprite2D" parent="NPCs/FERRY_CROSS"]
+[node name="Sprite" type="Sprite2D" parent="NPCs/FERRY_CROSS" unique_id=1157222214]
 position = Vector2(0, -30)
 scale = Vector2(0.625, 0.625)
 texture = ExtResource("Residents")
 region_enabled = true
 region_rect = Rect2(0, 1632, 64, 96)
 
-[node name="InteractionBubble" parent="NPCs/FERRY_CROSS" instance=ExtResource("E5")]
+[node name="InteractionBubble" parent="NPCs/FERRY_CROSS" unique_id=1550096485 instance=ExtResource("E5")]
 position = Vector2(0, -62)
 kind = "orange"
 story_stage = "ferry_cross"
 interaction_offset = Vector2(0, 72)
+room_keys = PackedStringArray()
 
+[node name="Collisions" type="Node2D" parent="." unique_id=1275066492]
 
+[node name="Objectives" type="Node2D" parent="." unique_id=1812306108]
 
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=825299810]
 
-
-
-[node name="ferry_cross" type="Marker2D" parent="SpawnPoints"]
+[node name="ferry_cross" type="Marker2D" parent="SpawnPoints" unique_id=1538129199]
 position = Vector2(154, 263)
 
-[node name="ferry_cross_ferry_cabin" type="Marker2D" parent="Exits"]
+[node name="Exits" type="Node2D" parent="." unique_id=166712310]
+
+[node name="ferry_cross_ferry_cabin" type="Marker2D" parent="Exits" unique_id=329523930]
 position = Vector2(80, 226)
-
-[node name="Fittings" type="TileMapLayer" parent="Environment"]
-position = Vector2(0, 151)
-tile_set = ExtResource("E2")
-tile_map_data = PackedByteArray("AAAHAAAAAAACAAIAAAANAAAAAAACAAIAAAASAAAAAAACAAIAAAA=")
-
-[node name="Stairway" type="TileMapLayer" parent="Environment"]
-position = Vector2(0, 136)
-tile_set = ExtResource("E2")
-tile_map_data = PackedByteArray("AAABAAAAAAAEAAIAAAABAAEAAAAEAAIAAAACAAAAAAAHAAAAAAACAAEAAAAHAAAAAAADAAAAAAAHAAAAAAADAAEAAAAHAAAAAAAEAAAAAAAHAAAAAAAEAAEAAAAHAAAAAAAFAAAAAAAFAAIAAAAFAAEAAAAFAAIAAAA=")
-
-[node name="Direction" type="Label" parent="Environment"]
-offset_left = 62
-offset_top = 119
-theme_override_fonts/font = ExtResource("E3")
-theme_override_font_sizes/font_size = 12
-theme_override_colors/font_color = Color(1,0.94,0.79,1)
-theme_override_colors/font_outline_color = Color(0.08,0.15,0.2,1)
-theme_override_constants/outline_size = 4
-text = "↓   CABIN"

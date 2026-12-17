@@ -1,7 +1,7 @@
 {
   "status": "authored_dialogue_and_native_greybox_draft_not_runtime_wired",
   "chapter": 7,
-  "title": "The Yellow Crane",
+  "title": "Wuhan streets and Yellow Crane Tower",
   "city": "Wuhan, Hubei",
   "teaching_contract": {
     "max_new_words": 3,
@@ -15,18 +15,18 @@
   },
   "encounters": [
     {
-      "dialogue_id": "wuhan.story.student_volunteer.01",
-      "speaker": "Student Volunteer",
-      "actor_id": "student_volunteer",
-      "location": "Wuhan campus district",
-      "required": true,
+      "dialogue_id": "wuhan.lesson.city.01",
+      "speaker": "Heritage volunteer",
+      "actor_id": "street_guide",
+      "location": "At the heritage booth",
+      "required": false,
       "status": "authored_dialogue_draft",
       "targets": [
         "认识",
         "大学",
         "大学生"
       ],
-      "opening": "I'm a university student. Do you know the person on that crest?",
+      "opening": "Do you recognise the person in this photograph? I volunteer here while I’m studying at university.",
       "model": {
         "tokens": [
           "你",
@@ -40,7 +40,7 @@
       "sequence": [
         {
           "type": "npc_context",
-          "text": "I'm a university student. Do you know the person on that crest?"
+          "text": "Do you recognise the person in this photograph? I volunteer here while I’m studying at university."
         },
         {
           "type": "npc_initial_utterance",
@@ -146,17 +146,17 @@
       "deferred_review_policy": "Offer one of these only at a later NPC, travel stop or optional practice opportunity; rotate eligible introduced targets. Never append the whole review set to the required interaction."
     },
     {
-      "dialogue_id": "wuhan.story.student_friend.02",
-      "speaker": "Student Friend",
-      "actor_id": "student_friend",
-      "location": "Campus gate",
-      "required": true,
+      "dialogue_id": "wuhan.lesson.city.02",
+      "speaker": "Student shopper",
+      "actor_id": "student_shopper",
+      "location": "Street book stall",
+      "required": false,
       "status": "authored_dialogue_draft",
       "targets": [
         "学生",
         "同学"
       ],
-      "opening": "I'm a student here. This is my classmate.",
+      "opening": "I came to browse the book stall with my classmate.",
       "model": {
         "tokens": [
           "他",
@@ -171,7 +171,7 @@
       "sequence": [
         {
           "type": "npc_context",
-          "text": "I'm a student here. This is my classmate."
+          "text": "I came to browse the book stall with my classmate."
         },
         {
           "type": "npc_initial_utterance",
@@ -335,18 +335,18 @@
       "deferred_review_policy": "Offer one of these only at a later NPC, travel stop or optional practice opportunity; rotate eligible introduced targets. Never append the whole review set to the required interaction."
     },
     {
-      "dialogue_id": "wuhan.story.school_event_organiser.03",
-      "speaker": "School Event Organiser",
-      "actor_id": "school_event_organiser",
-      "location": "Campus outreach event",
-      "required": true,
+      "dialogue_id": "wuhan.lesson.city.03",
+      "speaker": "Community event organiser",
+      "actor_id": "directory_attendant",
+      "location": "Dream Plaza school fair",
+      "required": false,
       "status": "authored_dialogue_draft",
       "targets": [
         "学校",
         "小学",
         "中学"
       ],
-      "opening": "These visitors are from a primary school and a secondary school.",
+      "opening": "These groups are visiting the school fair, one from a primary school and one from a secondary school.",
       "model": {
         "tokens": [
           "这",
@@ -359,7 +359,7 @@
       "sequence": [
         {
           "type": "npc_context",
-          "text": "These visitors are from a primary school and a secondary school."
+          "text": "These groups are visiting the school fair, one from a primary school and one from a secondary school."
         },
         {
           "type": "npc_initial_utterance",
@@ -461,11 +461,11 @@
       "deferred_review_policy": "Offer one of these only at a later NPC, travel stop or optional practice opportunity; rotate eligible introduced targets. Never append the whole review set to the required interaction."
     },
     {
-      "dialogue_id": "wuhan.story.school_event_helper.04",
-      "speaker": "School Event Helper",
-      "actor_id": "school_event_helper",
-      "location": "Campus outreach event",
-      "required": true,
+      "dialogue_id": "wuhan.lesson.city.04",
+      "speaker": "School fair helper",
+      "actor_id": "mall_visitor",
+      "location": "Dream Plaza school fair",
+      "required": false,
       "status": "authored_dialogue_draft",
       "targets": [
         "小学生",
@@ -586,18 +586,18 @@
       "deferred_review_policy": "Offer one of these only at a later NPC, travel stop or optional practice opportunity; rotate eligible introduced targets. Never append the whole review set to the required interaction."
     },
     {
-      "dialogue_id": "wuhan.story.language_partner.05",
-      "speaker": "Language Partner",
-      "actor_id": "language_partner",
-      "location": "Campus café",
-      "required": true,
+      "dialogue_id": "wuhan.lesson.city.05",
+      "speaker": "Mandarin café host",
+      "actor_id": "drink_vendor",
+      "location": "Dream Plaza conversation table",
+      "required": false,
       "status": "authored_dialogue_draft",
       "targets": [
         "汉语",
         "中文",
         "汉字"
       ],
-      "opening": "You're learning Chinese! Look at these Chinese characters.",
+      "opening": "This café has a Mandarin conversation table. Look at the Chinese characters on our cards.",
       "model": {
         "tokens": [
           "你",
@@ -612,7 +612,7 @@
       "sequence": [
         {
           "type": "npc_context",
-          "text": "You're learning Chinese! Look at these Chinese characters."
+          "text": "This café has a Mandarin conversation table. Look at the Chinese characters on our cards."
         },
         {
           "type": "npc_initial_utterance",
@@ -732,11 +732,11 @@
       "deferred_review_policy": "Offer one of these only at a later NPC, travel stop or optional practice opportunity; rotate eligible introduced targets. Never append the whole review set to the required interaction."
     },
     {
-      "dialogue_id": "wuhan.story.language_partner.06",
-      "speaker": "Language Partner",
-      "actor_id": "language_partner",
-      "location": "Campus café",
-      "required": true,
+      "dialogue_id": "wuhan.lesson.city.06",
+      "speaker": "Conversation partner",
+      "actor_id": "leisure_guest",
+      "location": "Dream Plaza conversation table",
+      "required": false,
       "status": "authored_dialogue_draft",
       "targets": [
         "字",
@@ -882,18 +882,18 @@
       "deferred_review_policy": "Offer one of these only at a later NPC, travel stop or optional practice opportunity; rotate eligible introduced targets. Never append the whole review set to the required interaction."
     },
     {
-      "dialogue_id": "wuhan.story.classroom_tutor.07",
-      "speaker": "Classroom Tutor",
-      "actor_id": "classroom_tutor",
-      "location": "Classroom",
-      "required": true,
+      "dialogue_id": "wuhan.lesson.city.07",
+      "speaker": "Workshop host",
+      "actor_id": "electronics_assistant",
+      "location": "Dream Plaza workshop desk",
+      "required": false,
       "status": "authored_dialogue_draft",
       "targets": [
         "课",
         "上课",
         "下课"
       ],
-      "opening": "Class starts at nine and finishes at ten.",
+      "opening": "Our short workshop starts at nine and ends at ten.",
       "model": {
         "tokens": [
           "我们",
@@ -907,7 +907,7 @@
       "sequence": [
         {
           "type": "npc_context",
-          "text": "Class starts at nine and finishes at ten."
+          "text": "Our short workshop starts at nine and ends at ten."
         },
         {
           "type": "npc_initial_utterance",
@@ -1050,18 +1050,18 @@
       "deferred_review_policy": "Offer one of these only at a later NPC, travel stop or optional practice opportunity; rotate eligible introduced targets. Never append the whole review set to the required interaction."
     },
     {
-      "dialogue_id": "wuhan.story.classroom_tutor.08",
-      "speaker": "Classroom Tutor",
-      "actor_id": "classroom_tutor",
-      "location": "Classroom",
-      "required": true,
+      "dialogue_id": "wuhan.lesson.city.08",
+      "speaker": "Postcard attendant",
+      "actor_id": "snow_attendant",
+      "location": "Dream Plaza snow park",
+      "required": false,
       "status": "authored_dialogue_draft",
       "targets": [
         "读",
         "读书",
         "写"
       ],
-      "opening": "Read this message, then write a short reply.",
+      "opening": "Read this message, then write a short reply on your postcard.",
       "model": {
         "tokens": [
           "我",
@@ -1074,7 +1074,7 @@
       "sequence": [
         {
           "type": "npc_context",
-          "text": "Read this message, then write a short reply."
+          "text": "Read this message, then write a short reply on your postcard."
         },
         {
           "type": "npc_initial_utterance",
@@ -1192,17 +1192,17 @@
       "deferred_review_policy": "Offer one of these only at a later NPC, travel stop or optional practice opportunity; rotate eligible introduced targets. Never append the whole review set to the required interaction."
     },
     {
-      "dialogue_id": "wuhan.story.librarian.09",
-      "speaker": "Librarian",
-      "actor_id": "librarian",
-      "location": "Library",
-      "required": true,
+      "dialogue_id": "wuhan.lesson.city.09",
+      "speaker": "Bookshop assistant",
+      "actor_id": "bookshop_assistant",
+      "location": "Dream Plaza bookshop",
+      "required": false,
       "status": "authored_dialogue_draft",
       "targets": [
         "书",
         "书店"
       ],
-      "opening": "You can read books here; the bookstore is down the street.",
+      "opening": "You can read books in the reading corner. Which book would you like?",
       "model": {
         "tokens": [
           "我",
@@ -1218,7 +1218,7 @@
       "sequence": [
         {
           "type": "npc_context",
-          "text": "You can read books here; the bookstore is down the street."
+          "text": "You can read books in the reading corner. Which book would you like?"
         },
         {
           "type": "npc_initial_utterance",
@@ -1350,11 +1350,11 @@
       "deferred_review_policy": "Offer one of these only at a later NPC, travel stop or optional practice opportunity; rotate eligible introduced targets. Never append the whole review set to the required interaction."
     },
     {
-      "dialogue_id": "wuhan.story.student_friend.10",
-      "speaker": "Student Friend",
-      "actor_id": "student_friend",
-      "location": "Lakeside",
-      "required": true,
+      "dialogue_id": "wuhan.lesson.city.10",
+      "speaker": "Weekend visitor",
+      "actor_id": "viewpoint_visitor",
+      "location": "Optics Valley skybridge",
+      "required": false,
       "status": "authored_dialogue_draft",
       "targets": [
         "星期",
@@ -1500,18 +1500,18 @@
       "deferred_review_policy": "Offer one of these only at a later NPC, travel stop or optional practice opportunity; rotate eligible introduced targets. Never append the whole review set to the required interaction."
     },
     {
-      "dialogue_id": "wuhan.story.student_friend.11",
-      "speaker": "Student Friend",
-      "actor_id": "student_friend",
-      "location": "Lakeside",
-      "required": true,
+      "dialogue_id": "wuhan.lesson.city.11",
+      "speaker": "Bridge photographer",
+      "actor_id": "bridge_photographer",
+      "location": "Optics Valley skybridge",
+      "required": false,
       "status": "authored_dialogue_draft",
       "targets": [
         "玩",
         "男朋友",
         "女朋友"
       ],
-      "opening": "Would you like to hang out? My friends are coming too; these photo captions distinguish boyfriend and girlfriend.",
+      "opening": "Would you like to hang out? My friends are coming too. See if you can read the photo captions.",
       "model": {
         "tokens": [
           "我们",
@@ -1525,7 +1525,7 @@
       "sequence": [
         {
           "type": "npc_context",
-          "text": "Would you like to hang out? My friends are coming too; these photo captions distinguish boyfriend and girlfriend."
+          "text": "Would you like to hang out? My friends are coming too. See if you can read the photo captions."
         },
         {
           "type": "npc_initial_utterance",
@@ -1631,11 +1631,11 @@
       "deferred_review_policy": "Offer one of these only at a later NPC, travel stop or optional practice opportunity; rotate eligible introduced targets. Never append the whole review set to the required interaction."
     },
     {
-      "dialogue_id": "wuhan.story.cinema_attendant.12",
-      "speaker": "Cinema Attendant",
-      "actor_id": "cinema_attendant",
-      "location": "Campus cinema",
-      "required": true,
+      "dialogue_id": "wuhan.lesson.city.12",
+      "speaker": "Cinema visitor",
+      "actor_id": "cinema_visitor",
+      "location": "Dream Plaza cinema",
+      "required": false,
       "status": "authored_dialogue_draft",
       "targets": [
         "电影",
@@ -1775,18 +1775,18 @@
       "deferred_review_policy": "Offer one of these only at a later NPC, travel stop or optional practice opportunity; rotate eligible introduced targets. Never append the whole review set to the required interaction."
     },
     {
-      "dialogue_id": "wuhan.story.campus_musician.13",
-      "speaker": "Campus Musician",
-      "actor_id": "campus_musician",
-      "location": "Lakeside performance",
-      "required": true,
+      "dialogue_id": "wuhan.lesson.city.13",
+      "speaker": "Street musician",
+      "actor_id": "street_musician",
+      "location": "Optics Valley pedestrian street",
+      "required": false,
       "status": "authored_dialogue_draft",
       "targets": [
         "唱",
         "歌",
         "好听"
       ],
-      "opening": "My friend is singing a song. Does it sound nice?",
+      "opening": "My friend is singing a song beside the walkway. Does it sound nice?",
       "model": {
         "tokens": [
           "歌",
@@ -1799,7 +1799,7 @@
       "sequence": [
         {
           "type": "npc_context",
-          "text": "My friend is singing a song. Does it sound nice?"
+          "text": "My friend is singing a song beside the walkway. Does it sound nice?"
         },
         {
           "type": "npc_initial_utterance",
@@ -1908,13 +1908,13 @@
     },
     {
       "dialogue_id": "wuhan.story.student_friend.14",
-      "speaker": "Student Friend",
+      "speaker": "River guide",
       "actor_id": "student_friend",
       "location": "River approach",
       "required": true,
       "status": "authored_dialogue_draft",
       "targets": [],
-      "opening": "You came here following a clue, but you're not alone anymore. Let's find the tower together.",
+      "opening": "Follow the riverfront walk to Yellow Crane Tower. Someone there is waiting for you.",
       "model": {
         "tokens": [
           "我们",
@@ -1927,7 +1927,7 @@
       "sequence": [
         {
           "type": "npc_context",
-          "text": "You came here following a clue, but you're not alone anymore. Let's find the tower together."
+          "text": "Follow the riverfront walk to Yellow Crane Tower. Someone there is waiting for you."
         },
         {
           "type": "npc_initial_utterance",
@@ -4039,134 +4039,6 @@
         }
       ],
       "notes": "Optional revisit; skip any exercise until its prerequisites have been introduced. Do not gate story progress or require purchase. Draft, not wired."
-    },
-    {
-      "dialogue_id": "wuhan.optional.dream_plaza_snow_leisure.snow_visitor",
-      "speaker": "Snow park visitor",
-      "actor_id": "snow_visitor",
-      "location": "Dream Plaza L8 snow park",
-      "required": false,
-      "status": "authored_dialogue_draft",
-      "targets": [],
-      "opening": "It's chilly by the snow area!",
-      "model": {
-        "tokens": [
-          "这里",
-          "很",
-          "冷"
-        ],
-        "literal": "here · degree · cold",
-        "natural": "It is cold here."
-      },
-      "sequence": [
-        {
-          "type": "npc_context",
-          "text": "It's chilly by the snow area!"
-        },
-        {
-          "type": "model",
-          "tokens": [
-            "这里",
-            "很",
-            "冷"
-          ],
-          "literal": "here · degree · cold",
-          "natural": "It is cold here.",
-          "requires_known_tokens": true
-        },
-        {
-          "type": "context_production_draft",
-          "prompt": "Build the complete Mandarin sentence meaning “I am a little cold.”",
-          "accepted_tokens": [
-            [
-              "我",
-              "有点儿",
-              "冷"
-            ]
-          ],
-          "requires_known_tokens": true,
-          "first_attempt_only": true
-        },
-        {
-          "type": "delayed_recall",
-          "pool": [
-            "雪",
-            "冷",
-            "衣服"
-          ],
-          "context": "Ask for one already introduced Mandarin vocabulary item from the pool, without displaying its answer. Rotate the pool on later encounters; skip unknown items.",
-          "first_attempt_only": true,
-          "requires_known_tokens": true
-        }
-      ],
-      "notes": "Fictional review encounter. No purchase or new vocabulary required; skip if prerequisite words are unknown."
-    },
-    {
-      "dialogue_id": "wuhan.optional.dream_plaza_snow_leisure.snow_attendant",
-      "speaker": "Snow park attendant",
-      "actor_id": "snow_attendant",
-      "location": "Dream Plaza L8 snow park",
-      "required": false,
-      "status": "authored_dialogue_draft",
-      "targets": [],
-      "opening": "Let's check the clothing display before looking at the snow.",
-      "model": {
-        "tokens": [
-          "我",
-          "穿",
-          "一",
-          "件",
-          "衣服"
-        ],
-        "literal": "I · wear · one · classifier · clothing",
-        "natural": "I wear one item of clothing."
-      },
-      "sequence": [
-        {
-          "type": "npc_context",
-          "text": "Let's check the clothing display before looking at the snow."
-        },
-        {
-          "type": "model",
-          "tokens": [
-            "我",
-            "穿",
-            "一",
-            "件",
-            "衣服"
-          ],
-          "literal": "I · wear · one · classifier · clothing",
-          "natural": "I wear one item of clothing.",
-          "requires_known_tokens": true
-        },
-        {
-          "type": "context_production_draft",
-          "prompt": "Build the complete Mandarin sentence meaning “I wear two items of clothing.”",
-          "accepted_tokens": [
-            [
-              "我",
-              "穿",
-              "两",
-              "件",
-              "衣服"
-            ]
-          ],
-          "requires_known_tokens": true,
-          "first_attempt_only": true
-        },
-        {
-          "type": "delayed_recall",
-          "pool": [
-            "穿",
-            "件",
-            "可以"
-          ],
-          "context": "Ask for one already introduced Mandarin vocabulary item from the pool, without displaying its answer. Rotate the pool on later encounters; skip unknown items.",
-          "first_attempt_only": true,
-          "requires_known_tokens": true
-        }
-      ],
-      "notes": "Fictional review encounter. No purchase or new vocabulary required; skip if prerequisite words are unknown."
     }
   ],
   "clue_after_boss": null

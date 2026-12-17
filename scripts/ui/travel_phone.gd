@@ -50,6 +50,9 @@ func open(host) -> void:
 	var title: String = {"male":"Man","female":"Woman","both":"Both"}.get(voice,"Woman")
 	_connect("Home/Voice","Pronunciation · "+title,game._switch_voice.bind(voice))
 	_connect("Home/Sound","Sound · "+("Off" if AudioServer.is_bus_mute(0) else "On"),game._toggle_phone_sound)
+	if game.is_scene_preview():
+		phone.get_node("Home/Voice").hide()
+		phone.get_node("Home/Sound").hide()
 	_connect("Home/Menu","Main menu",game._menu)
 	var passport := phone.get_node("Home/Passport") as Button
 	if game.chapter.active and game.chapter.suzhou.visited("complete"):

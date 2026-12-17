@@ -6,18 +6,12 @@ const Ruby := preload("res://scripts/ui/pinyin_line.gd")
 const Icons := preload("res://scripts/ui/vocab_icons.gd")
 const Flashcard := preload("res://scripts/ui/vocab_flashcard.gd")
 const Lantern := preload("res://scripts/ui/lantern_practice.gd")
+const Games := preload("res://scenes/ui/practice_games.tscn")
 const MINT := Color("#9ce6d8")
 const GOLD := Color("#ffcf76")
 const INK := Color("#17223a")
 const PAPER := Color.WHITE
 const THOUGHT := Color("#ffbd7a")
-const RECALL_CLOZES := {
-	"去":["我＿＿豫园。","wǒ _ yù yuán _","I’m going to Yu Garden."],
-	"在":["我＿＿上海。","wǒ _ shàng hǎi _","I’m in Shanghai."],
-	"正在":["我＿＿看鱼。","wǒ _ _ kàn yú _","I’m watching the fish right now."],
-	"水":["我要喝＿＿。","wǒ yào hē _ _","I want to drink water."],
-	"票":["这是我的＿＿。","zhè shì wǒ de _ _","This is my ticket."]
-}
 
 func _init(host) -> void:
 	game = host
@@ -34,29 +28,41 @@ func _book() -> void:
 	for i in range(game.page*5,mini(game.page*5+5,words.size())):
 		var w: String = words[i]
 		var data: Array = game.book.words[w]
-		var y = 77+37*(i%5)
+		var y = 68+40*(i%5)
 		var icon := TextureRect.new()
 		icon.texture = Icons.picture(w)
 		icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		icon.position = Vector2(47,y+3)
+		icon.position = Vector2(47,y+6)
 		icon.size = Vector2(26,26)
 		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		game.ui.add_child(icon)
-		game._ruby(w,Rect2(76,y-2,109,36),16,10)
-		game._listen(w,Rect2(185,y+1,34,28))
-		game._label(data[1],Rect2(226,y,156,31),13)
-		game._label(game.book.status(w),Rect2(382,y,210,31),13)
-	game._button("‹",Rect2(116,272,42,39),_turn.bind(-1)).disabled = game.page==0
-	game._button("›",Rect2(164,272,42,39),_turn.bind(1)).disabled = game.page+1==pages
+		# Size after entering the tree so the live font metrics, not the
+		# provisional minimum, keep longer words clear of the audio button.
+		var reading := Ruby.new(w,data[0],16,10)
+		game.ui.add_child(reading)
+		reading.position = Vector2(76,y)
+		reading.size = Vector2(128,39)
+		game._listen(w,Rect2(207,y+3,34,32))
+		game._label(data[1],Rect2(247,y,182,39),13)
+		game._label(game.book.status(w),Rect2(431,y,162,39),13)
+	game._button("‹",Rect2(95,272,40,39),_turn.bind(-1)).disabled = game.page==0
+	game._button("›",Rect2(142,272,40,39),_turn.bind(1)).disabled = game.page+1==pages
 	if not words.is_empty():
-		game._button("Lanterns",Rect2(214,272,108,39),game.lanterns.open.bind(game))
-	game._button("Lessons",Rect2(330,272,107,39),game.lessons.menu.bind(game))
+		game._button("Lanterns",Rect2(189,272,88,39),game.lanterns.open.bind(game))
+	game._button("Games",Rect2(284,272,82,39),_games)
+	game._button("Lessons",Rect2(373,272,90,39),game.lessons.menu.bind(game))
 	if not words.is_empty():
 		var review_word: String = due[0] if not due.is_empty() else words.pick_random()
-		game._button("Review next",Rect2(445,272,134,39),_review_menu.bind(review_word),true)
-	game._back(Vector2(58,279),_close_book,due.is_empty())
+		game._button("Review next",Rect2(470,272,120,39),_review_menu.bind(review_word),true)
+	game._back(Vector2(51,272),_close_book,due.is_empty()).size = Vector2(37,39)
+
+func _games() -> void:
+	game._clear()
+	var games := Games.instantiate()
+	game.ui.add_child(games)
+	games.open(game.book,_book,game.hanzi.menu.bind(game,_games),game.lanterns.open.bind(game,_games))
 
 func _turn(step: int) -> void:
 	game.page += step
@@ -73,16 +79,29 @@ func _close_book() -> void:
 		game._return_to_place()
 
 func _recall(word: String, prompt: String, done: Callable, question: Array = []) -> void:
+	if not game.book.words.has(word):
+		push_warning("Unknown recall target: "+word)
+		done.call()
+		return
+	if not game.book.records.has(word):
+		# An interrupted lesson or legacy save should see the missing card,
+		# not have an invisible introduction immediately graded as a test.
+		var resume := _recall.bind(word,prompt,done,question)
+		if game.book.route.particles.has(word):
+			resume = game._note.bind("",game.book.route.particles[word].rule,resume)
+		game._queue_vocab([word],0,resume)
+		return
 	game.learning_prompt_id = game.book.begin_prompt()
 	game._clear()
 	game.answer = word
 	game.callback = done
 	if question.is_empty() and game.book.route.particles.has(word):
 		var lesson: Dictionary = game.book.route.particles[word]
-		question = [lesson.blank,lesson.clue]
-		prompt = lesson.prompt
-	if not game.book.records.has(word):
-		game.book.learn(word)
+		if lesson.context_words.all(func(w): return game.book.records.has(w)):
+			question = [lesson.blank,lesson.clue]
+			prompt = lesson.prompt
+		else:
+			prompt = lesson.single_prompt
 	game.recall_question = question
 	game.recall_prompt = prompt
 	var top = 188 if not question.is_empty() else 229
@@ -158,22 +177,18 @@ func _grade(chosen: String, hinted := false) -> void:
 		game.book.grade(game.answer,correct,place,not game.review_active and not game.book_only,game.learning_prompt_id)
 	if correct and not hinted and game.book.records.has(game.answer) and game.book.records[game.answer].erase("missed_sentence"):
 		game.book.save()
-	if game.book.route.particles.has(game.answer):
+	if game.book.route.particles.has(game.answer) and not game.recall_question.is_empty():
 		var lesson: Dictionary = game.book.route.particles[game.answer]
 		game._frame("THAT’S IT" if correct else "REMINDER",lesson.rule)
-		if not game.recall_question.is_empty():
-			var completed: String = String(game.recall_question[0])
-			var blank := completed.find("＿")
-			if blank >= 0:
-				var end := blank
-				while end < completed.length() and completed[end] == "＿":
-					end += 1
-				completed = completed.substr(0,blank)+game.answer+completed.substr(end)
-			game._ruby(completed,Rect2(65,235,510,39),18,11)
-			if game.recall_question[0] == lesson.blank:
-				game._label(lesson.translation,Rect2(65,275,510,20),13,MINT)
-		else:
-			game._ruby(lesson.filled,Rect2(65,235,510,39),18,11,lesson.filled_reading)
+		var completed: String = String(game.recall_question[0])
+		var blank := completed.find("＿")
+		if blank >= 0:
+			var end := blank
+			while end < completed.length() and completed[end] == "＿":
+				end += 1
+			completed = completed.substr(0,blank)+game.answer+completed.substr(end)
+		game._ruby(completed,Rect2(65,235,510,39),18,11)
+		if game.recall_question[0] == lesson.blank:
 			game._label(lesson.translation,Rect2(65,275,510,20),13,MINT)
 		game._button("Continue",Rect2(400,296,166,33),game.callback,true)
 		return
@@ -191,7 +206,54 @@ func _grade(chosen: String, hinted := false) -> void:
 	game._button("Continue",Rect2(400,299,112,30),game.callback,true)
 
 func _success(word: String) -> void:
-	Sound.play("right")
+	_success_bubble(Ruby.new(word,"",16,10,INK,INK),game.book.words[word][1])
+
+## Sentence builders use the same brief, non-modal cue as a correct word recall.
+## Advance to the intended card/objective first so the cue survives its UI reset.
+func confirm_sentence(sentence: String, reading: String, next: Callable) -> void:
+	game._clear()
+	next.call()
+	# The next authored line may already be speaking. Keep the same cue, underneath it.
+	var speaking: bool = game.ui.get_children().any(func(node): return node is AudioStreamPlayer and node.playing)
+	var aligned := _sentence_reading(sentence,reading)
+	var answer := Ruby.new(sentence,aligned,16,10,INK,INK)
+	if answer.get_combined_minimum_size().x>520:
+		answer.free()
+		answer = Ruby.new(sentence,aligned,13,9,INK,INK)
+	if answer.get_combined_minimum_size().x>520:
+		answer.free()
+		var confirmation := Label.new()
+		confirmation.text = "Correct!"
+		confirmation.add_theme_font_size_override("font_size",13)
+		confirmation.add_theme_color_override("font_color",INK)
+		_success_bubble(confirmation,"",speaking)
+	else:
+		_success_bubble(answer,"",speaking)
+
+func _sentence_reading(sentence: String, reading: String) -> String:
+	# Some explicit sentence prompts omit placeholders for punctuation.
+	var syllables := reading.split(" ",false)
+	if syllables.size()==sentence.length():
+		return reading
+	const PUNCTUATION := "，。！？、；：,.!?;: "
+	var spoken := 0
+	for glyph: String in sentence:
+		if glyph not in PUNCTUATION:
+			spoken += 1
+	if spoken!=syllables.size():
+		return reading
+	var aligned := PackedStringArray()
+	var index := 0
+	for glyph: String in sentence:
+		if glyph in PUNCTUATION:
+			aligned.append("_")
+		else:
+			aligned.append(syllables[index])
+			index += 1
+	return " ".join(aligned)
+
+func _success_bubble(answer: Control, translation: String, under_voice := false) -> void:
+	Sound.play("right",-9.0 if under_voice else 0.0)
 	if is_instance_valid(game.feedback):
 		game.feedback.queue_free()
 	game.feedback = PanelContainer.new()
@@ -204,13 +266,15 @@ func _success(word: String) -> void:
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_theme_constant_override("separation",10)
 	game.feedback.add_child(row)
-	row.add_child(Ruby.new(word,"",16,10,INK,INK))
-	var meaning = Label.new()
-	meaning.text = game.book.words[word][1]
-	meaning.add_theme_font_size_override("font_size",13)
-	meaning.add_theme_color_override("font_color",INK)
-	meaning.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.add_child(meaning)
+	answer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(answer)
+	if not translation.is_empty():
+		var meaning := Label.new()
+		meaning.text = translation
+		meaning.add_theme_font_size_override("font_size",13)
+		meaning.add_theme_color_override("font_color",INK)
+		meaning.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_child(meaning)
 	game.add_child(game.feedback)
 	game.feedback.position = Vector2(320-game.feedback.get_combined_minimum_size().x/2,1 if game.review_active else 56)
 	var fade = game.feedback.create_tween()
@@ -221,13 +285,29 @@ func _success(word: String) -> void:
 func _fill_blank(word: String, sentence: Array, done: Callable) -> void:
 	_recall(word,"Fill in the blank · "+sentence[2],done,[sentence[0],sentence[1]])
 
+# Only restore a gap in a sentence actually attempted. Old saves stored
+# pre-rendered text with no token provenance; keep their lapse, not an unsafe gap.
+func _practised_gap(word: String) -> Array:
+	var entry: Dictionary = game.book.records[word]
+	var frame: Array = entry.get("missed_sentence",game.book.route.review_frames.get(word,[]))
+	if frame.size()!=2 or not frame[0] is Array:
+		return []
+	var tokens: Array = frame[0].duplicate()
+	if word not in tokens or not game.book.sentence_practised(tokens):
+		return []
+	if "?" in game.book.understood(tokens).reading:
+		return []
+	tokens[tokens.find(word)] = "＿".repeat(word.length())
+	var gap: Dictionary = game.book.understood(tokens)
+	return [gap.line,gap.reading.replace("?","_"),frame[1]]
+
 func _exit_practice(words: Array, index: int, next: Callable) -> void:
 	if index==words.size():
 		next.call()
 		return
 	var word: String = words[index]
 	var advance = _exit_practice.bind(words,index+1,next)
-	var sentence: Array = game.book.records[word].get("missed_sentence",RECALL_CLOZES.get(word,[]))
+	var sentence := _practised_gap(word)
 	if not sentence.is_empty():
 		_fill_blank(word,sentence,advance)
 	else:
@@ -238,13 +318,14 @@ func _before_exit(proceed: Callable) -> void:
 		var entry: Dictionary = game.book.records[word]
 		var offered_here: bool = entry.get("last_exit_room","")==game.art.room
 		var waiting: bool = game.book.attempts<entry.get("last_exit_attempt",-5)+2
-		return game.book.words.has(word) and entry.get("lapsed",false) and not (offered_here and waiting)
+		var spaced: bool = game.book.attempts>=entry.get("review_after",0)
+		return game.book.words.has(word) and spaced and entry.get("lapsed",false) and not (offered_here and waiting)
 	)
 	if misses.is_empty() or game.art.room.is_empty():
 		proceed.call()
 		return
 	misses.sort_custom(func(a,b): return game.book.records[a].get("review_after",0)<game.book.records[b].get("review_after",0))
-	var selected = misses.slice(0,3)
+	var selected = misses.slice(0,2)
 	for word in selected:
 		var entry: Dictionary = game.book.records[word]
 		entry.last_exit_room = game.art.room

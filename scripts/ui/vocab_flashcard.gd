@@ -162,7 +162,7 @@ static func configure_touch_field(field: LineEdit) -> void:
 	field.focus_mode = Control.FOCUS_NONE
 	DisplayServer.virtual_keyboard_hide()
 
-static func make_touch_keyboard(answer_field: LineEdit) -> VBoxContainer:
+static func make_touch_keyboard(answer_field: LineEdit, space := Callable(), undo_empty := Callable(), enter_caption := "Enter") -> VBoxContainer:
 	var keyboard := VBoxContainer.new()
 	keyboard.name = "TouchKeyboard"
 	keyboard.add_theme_constant_override("separation",3)
@@ -179,12 +179,16 @@ static func make_touch_keyboard(answer_field: LineEdit) -> VBoxContainer:
 				if answer_field.has_selection():
 					answer_field.delete_text(answer_field.get_selection_from_column(),answer_field.get_selection_to_column())
 				elif answer_field.caret_column > 0:
-					answer_field.delete_text(answer_field.caret_column-1,answer_field.caret_column))
+					answer_field.delete_text(answer_field.caret_column-1,answer_field.caret_column)
+				elif answer_field.text.is_empty() and undo_empty.is_valid():
+					undo_empty.call())
 	var actions := HBoxContainer.new()
 	actions.alignment = BoxContainer.ALIGNMENT_CENTER
 	keyboard.add_child(actions)
-	_touch_key(actions,"Space",Vector2(320,32),func(): answer_field.insert_text_at_caret(" "))
-	_touch_key(actions,"Enter",Vector2(100,32),func(): answer_field.text_submitted.emit(answer_field.text))
+	if not space.is_valid():
+		space = func(): answer_field.insert_text_at_caret(" ")
+	_touch_key(actions,"Space",Vector2(320,32),space)
+	_touch_key(actions,enter_caption,Vector2(100,32),func(): answer_field.text_submitted.emit(answer_field.text))
 
 	return keyboard
 

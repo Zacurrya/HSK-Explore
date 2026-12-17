@@ -191,6 +191,7 @@ func _run() -> void:
 	assert(_find_button(game.ui,"Pronunciation · Man") != null)
 	_press("Practice vocabulary")
 	_press("Review next")
+	_press("Recall the Mandarin")
 	assert(root.gui_get_focus_owner() is LineEdit)
 	var reviewed: String = game.answer
 	root.gui_get_focus_owner().text = game.book.words[reviewed][0]
@@ -249,8 +250,13 @@ func _run() -> void:
 						break
 				assert(game._near())
 				game._interact()
-				_press("To immigration")
+				assert(_find_button(game.ui,"Via gallery")==null)
+				assert(_find_button(game.ui,"To immigration")==null)
+				# A normal exit review can still precede Welcome after an earlier miss.
+				if _find_button(game.ui,"Skip")!=null:
+					_press("Skip")
 				await create_timer(.55).timeout
+				assert(game.chapter.active and game.chapter.stage=="welcome")
 				await _onward()
 				break
 			if line[1]!="":
@@ -298,13 +304,14 @@ func _run() -> void:
 			await process_frame
 	var saved = preload("res://scripts/journey/word_book.gd").new()
 	assert(saved.player_name == "Lin")
+	assert(not saved.records.has("包"),"Standalone bag is not taught by the airport or as part of bread")
 	for key in ["他","她","这是","是","不是","要","不要","十","四十","块","张","个","瓶","护照","行李","面包","水瓶"]:
 		assert(saved.records[key].hits>=1,key)
 	for word in ["不客气","请问","欢迎","对不起"]:
 		assert(saved.records.has(word),"Missing courtesy introduction: "+word)
 	assert(saved.file.get_value("phone","spent",0)==0)
 	if custom:
-		assert(saved.look==[2,1,1,1,1,1,1])
+		assert(saved.look==[2,1,1,1,1,1,1,0,0])
 	assert(saved.records.has("二") and saved.records.size()>=21 and saved.avatar==expected)
 	assert(saved.records["水"].hits>=2 and saved.records["水"].places.size()>=2)
 	assert(game.art.room=="hotel_room")
@@ -353,6 +360,8 @@ func _onward() -> void:
 				Engine.time_scale = 1
 				return
 			var target := Vector2(game.current.get("x",0),game.current.get("y",231))
+			if src=="S12-night-bread":
+				assert(game.book.records.has("行李") and not game.book.records.has("包") and not game.book.records.has("面包"),"Bread is first taught as a whole at the shop shelf")
 			if game.art.cleared:
 				# Exit behind the officer
 				target.y=177
@@ -365,8 +374,6 @@ func _onward() -> void:
 					await create_timer(.4).timeout
 					continue
 				target=Vector2(208,214)
-			elif room=="S05":
-				target.y=45 if src=="S06-exit" else 350
 			elif room=="maglev_platform" and game.maglev_phase==game.MaglevPhase.DOORS:
 				target=Vector2(425,231)
 			elif room=="S09-curb":
@@ -415,7 +422,7 @@ func _onward() -> void:
 		var selected: Button=buttons[0]
 		if room=="S05" and buttons.size()==3 and selected.text=="":
 			selected=buttons[2]
-		for name in ["Which country are you from?","Where are you from?","¥40","I want water, thank you.","Learn words","Learn word","Continue","Try it","的" if src.begins_with("S1") else "吗"]:
+		for name in ["Which country are you from?","Where are you from?","¥40","Take water","我要水，谢谢。","Skip view","Skip arrival","Learn words","Learn word","Continue","Try it","的" if src.begins_with("S1") else "吗"]:
 			var found := _find_button(game.ui,name)
 			if found and found in buttons:
 				selected=found

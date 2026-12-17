@@ -19,15 +19,20 @@ func _walk(point: Vector2) -> void:
 	assert(g.art.feet.distance_to(point)<10,str([point,g.art.feet]))
 
 func _snap(id: String) -> void:
-	if OS.has_environment("SNAP"):
+	if OS.has_environment("SNAP") and DisplayServer.get_name()!="headless":
+		g.art.locations.sync_camera(g.art)
 		await process_frame
 		await RenderingServer.frame_post_draw
-		root.get_texture().get_image().save_png(OS.get_environment("SNAP")+id+".png")
+		assert(root.get_texture().get_image().save_png(OS.get_environment("SNAP")+id+".png")==OK)
 
 func _run() -> void:
 	if OS.get_environment("PUDONG_TEST")!="1" or FileAccess.file_exists("user://pudong_words.cfg"):
 		quit(2)
 		return
+	if OS.get_environment("PHONE_VIEW")=="1":
+		root.size = Vector2i(844,390)
+		root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_IGNORE
+		root.content_scale_stretch = Window.CONTENT_SCALE_STRETCH_FRACTIONAL
 	change_scene_to_file("res://scenes/shared/journey.tscn")
 	await scene_changed
 	g = current_scene
@@ -56,6 +61,23 @@ func _run() -> void:
 	var review_field = root.gui_get_focus_owner()
 	assert(review_field is LineEdit and g.answer=="见面")
 	review_field.text_submitted.emit("jian mian")
+	# The current review continues through pronouns and a sentence build.
+	for step in 40:
+		if g.walking:
+			break
+		var target = root.gui_get_focus_owner()
+		if target is LineEdit:
+			target.text_submitted.emit(g.book.words[g.answer][0])
+		elif g.ui.has_node("Slot0"):
+			for word in g.exercise.tiles:
+				g._append_tile(word)
+			g._submit_sentence()
+		else:
+			for button in g.ui.find_children("*","Button",true,false):
+				if button.text in ["Continue","她"] and button.is_visible_in_tree():
+					button.pressed.emit()
+					break
+		await process_frame
 	assert(g.walking and route.suzhou.visited("tao_walk_review"))
 	assert(not route.tao_intro_pending() and not route.story_target_available())
 	assert(not g.art.story_npc and g.art.marker==0 and not g._near())
@@ -74,6 +96,7 @@ func _run() -> void:
 	_walk(Vector2(496,480))
 	await _snap("south")
 	g.book.learn("鱼")
+	var initial_hits: int = g.book.records["鱼"].hits
 	g._interact()
 	assert(not g.walking)
 	for b in g.ui.find_children("*","Button",true,false):
@@ -84,12 +107,17 @@ func _run() -> void:
 	assert(field is LineEdit and g.answer=="鱼")
 	await _snap("practice")
 	field.text_submitted.emit("yu")
-	assert(g.walking and g.book.records["鱼"].hits==1)
+	assert(g.walking and g.book.records["鱼"].hits==initial_hits+1)
 	assert(not g.book.records.has("看见") and not route.suzhou.ready())
 	_walk(Vector2(288,176))
 	assert(route.near_exit()=="suzhou_market")
+	# The separate noodle_alley test rides the new route; exercise its shortcut here.
+	g.book.file.set_value("visited_suzhou","noodle_alley_ride",true)
 	await _snap("noodles")
 	g._interact()
+	if g.art.recall_visible:
+		_press("Skip")
+	_press("Go to the shop")
 	await create_timer(.8).timeout
 	assert(route.stage=="suzhou_market" and g.walking)
 	await _snap("door")
@@ -103,6 +131,8 @@ func _run() -> void:
 	_walk(Vector2(320,420))
 	assert(route.near_exit()=="together")
 	g._interact()
+	if g.art.recall_visible:
+		_press("Skip")
 	await create_timer(.8).timeout
 	assert(route.stage=="together")
 	_walk(Vector2(1248,176))
@@ -159,7 +189,7 @@ func _arrival() -> void:
 	await create_timer(.85).timeout
 	assert(route.stage=="station_rank" and not g.art.picked)
 	g._phone()
-	g.ui.get_node("Taxi").pressed.emit()
+	g.ui.find_child("Taxi",true,false).pressed.emit()
 	await _snap("booking")
 	_press("Call taxi")
 	await create_timer(2.65).timeout
@@ -178,7 +208,14 @@ func _arrival() -> void:
 	await _snap("lane")
 	_walk(Vector2(265,768))
 	await _snap("alley")
+	_walk(Vector2(544,768))
+	await _snap("arch_west")
+	_walk(Vector2(736,768))
+	await _snap("arch_centre")
 	_walk(Vector2(906,768))
+	await _snap("arch_east")
+	_walk(Vector2(906,544))
+	await _snap("shop_north")
 	_walk(Vector2(906,488))
 	g._interact()
 	await create_timer(.85).timeout
@@ -193,7 +230,7 @@ func _arrival() -> void:
 	await create_timer(.85).timeout
 	assert(route.stage=="suzhou_station" and g.art.feet==Vector2(557,263))
 	g._phone()
-	_press("Luggage locker  •  A12")
+	_press("Luggage locker · A12")
 	root.gui_get_focus_owner().text_submitted.emit(pin)
 	_press("Continue")
 	assert(g.art.picked and not route.suzhou.visited("stored"))

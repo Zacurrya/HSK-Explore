@@ -6,6 +6,7 @@ const RECIPE := "res://tools/recipes/shanghai_expansion.json"
 const TILES := preload("res://assets/tilesets/shanghai_waterfront_cells.tres")
 const BUBBLE := preload("res://scenes/shared/interaction_bubble.tscn")
 const PEOPLE := preload("res://assets/art/characters/crowds/pudong_people.png")
+const RESIDENTS := preload("res://assets/art/characters/crowds/residents.png")
 const FONT := preload("res://assets/art/ui/fonts/noto_sc.otf")
 
 func _run() -> void:
@@ -40,6 +41,11 @@ func _generate(recipe: Dictionary) -> void:
 		var at := Vector2(item.x,item.y)
 		var environment := root.get_node("Environment")
 		match item.kind:
+			"packed":
+				var packed_part := load(item.path) as PackedScene
+				var child := packed_part.instantiate() as Node2D
+				child.position = at
+				attach(environment,child,item.name,root)
 			"rect","texture":
 				var view: Control
 				if item.kind=="rect":
@@ -61,13 +67,24 @@ func _generate(recipe: Dictionary) -> void:
 				view.size = Vector2(item.w,item.h)
 				view.mouse_filter = Control.MOUSE_FILTER_IGNORE
 				attach(environment,view,item.name,root)
+			"packed_scene":
+				var assembly := (load(item.path) as PackedScene).instantiate() as Node2D
+				assembly.position = at
+				attach(environment,assembly,item.name,root)
 			"tilemap":
 				var layer := TileMapLayer.new()
 				layer.position = at
 				layer.tile_set = load(item.tileset_path) as TileSet if item.has("tileset_path") else TILES
 				for x in int(item.cols):
 					for y in int(item.rows):
-						if item.has("atlas"):
+						if item.has("cells"):
+							# Native atlas source zero, row-major; -1 leaves a transparent cell.
+							var code := int(item.cells[y][x])
+							var source := layer.tile_set.get_source(0) as TileSetAtlasSource
+							var columns := source.get_atlas_grid_size().x
+							if code >= 0:
+								layer.set_cell(Vector2i(x,y),0,Vector2i(code%columns,code/columns))
+						elif item.has("atlas"):
 							var atlas: Array = item.atlas
 							var variants := int(item.get("variants",1))
 							layer.set_cell(Vector2i(x,y),0,Vector2i(int(atlas[0])+(x*3+y*7)%variants,int(atlas[1])))
@@ -108,22 +125,26 @@ func _generate(recipe: Dictionary) -> void:
 					actor.set_meta("dialogue_id",dialogue_id)
 				attach(root.get_node("NPCs"),actor,item.name,root)
 				var sprite := Sprite2D.new()
-				sprite.texture = PEOPLE
+				var resident := bool(item.get("resident",false))
+				sprite.texture = RESIDENTS if resident else PEOPLE
 				sprite.region_enabled = true
-				sprite.region_rect = Rect2(int(item.get("column",0))*128,int(item.row)*192,128,192)
-				sprite.position = Vector2(0,-30)
-				sprite.scale = Vector2.ONE*0.3125
+				var frame := Vector2(64,96) if resident else Vector2(128,192)
+				sprite.region_rect = Rect2(frame*Vector2(int(item.get("column",0)),int(item.row)),frame)
+				var sprite_height := float(item.get("sprite_height",60))
+				sprite.position = Vector2(0,-sprite_height/2)
+				sprite.scale = Vector2.ONE*(sprite_height/frame.y)
 				attach(actor,sprite,"Sprite",root)
 				if item.get("ambient",false):
 					continue
 				var bubble = BUBBLE.instantiate()
-				bubble.position = Vector2(0,-62)
-				bubble.kind = "white" if item.has("dialogue_id") else "orange"
-				if item.has("dialogue_id"):
-					bubble.dialogue_id = dialogue_id
-				else:
+				bubble.position = Vector2(0,-sprite_height-2)
+				if item.has("stage"):
+					bubble.kind = "orange"
 					bubble.story_stage = item.stage
-				bubble.interaction_offset = Vector2(0,72)
+				else:
+					bubble.dialogue_id = dialogue_id
+				var offset: Array = item.get("bubble_offset",[0,sprite_height+12])
+				bubble.interaction_offset = Vector2(offset[0],offset[1])
 				attach(actor,bubble,"InteractionBubble",root)
 	var packed := PackedScene.new()
 	var error := packed.pack(root)

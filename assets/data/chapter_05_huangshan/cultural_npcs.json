@@ -256,7 +256,183 @@
         [
           "say",
           "NATURE SKETCHER",
-          "Look at the shape of those pines. They make wonderful silhouettes against the rocks."
+          "Start with the elbow in the trunk. I drew every needle first and ran out of paper."
+        ]
+      ]
+    }
+  ],
+  "encounters": [
+    {
+      "dialogue_id": "huangshan.lesson.lodge_cook",
+      "type": "blue",
+      "speaker": "COOK",
+      "room": "huangshan_lodge",
+      "beats": [
+        [
+          "say",
+          "COOK",
+          "Listen to that kettle. Hold the cup by the handle!"
+        ],
+        [
+          "words",
+          "茶",
+          "很",
+          "热"
+        ],
+        [
+          "line",
+          "COOK",
+          [
+            "茶",
+            "很",
+            "热"
+          ],
+          "tea · very · hot",
+          "The tea is hot."
+        ],
+        [
+          "recall",
+          "热",
+          "What word describes the tea’s temperature? Type “hot”."
+        ]
+      ]
+    },
+    {
+      "dialogue_id": "huangshan.lesson.forecast_attendant",
+      "type": "blue",
+      "speaker": "FORECAST ATTENDANT",
+      "room": "huangshan_trailhead",
+      "beats": [
+        [
+          "say",
+          "FORECAST ATTENDANT",
+          "Roll your sleeves back down. Feel that wind?"
+        ],
+        [
+          "words",
+          "今天",
+          "很",
+          "冷"
+        ],
+        [
+          "line",
+          "FORECAST ATTENDANT",
+          [
+            "今天",
+            "很",
+            "冷"
+          ],
+          "today · very · cold",
+          "It’s cold today."
+        ],
+        [
+          "recall",
+          "冷",
+          "Type the word for “cold”."
+        ]
+      ]
+    },
+    {
+      "dialogue_id": "huangshan.lesson.unwell_guest",
+      "type": "blue",
+      "speaker": "SHELTER GUEST",
+      "room": "huangshan_shelter",
+      "beats": [
+        [
+          "say",
+          "SHELTER GUEST",
+          "There’s half a flask left. Would you like some?"
+        ],
+        [
+          "words",
+          "喝",
+          "水",
+          "吗"
+        ],
+        [
+          "line",
+          "SHELTER GUEST",
+          [
+            "喝",
+            "水",
+            "吗",
+            "？"
+          ],
+          "drink · water · question",
+          "Want some water?"
+        ],
+        [
+          "recall",
+          "喝",
+          "Which verb means “to drink”?"
+        ]
+      ]
+    },
+    {
+      "dialogue_id": "huangshan.lesson.clinic_receptionist",
+      "type": "blue",
+      "speaker": "RECEPTIONIST",
+      "room": "huangshan_clinic",
+      "beats": [
+        [
+          "say",
+          "RECEPTIONIST",
+          "Cold fingers? Here, warm them around this cup."
+        ],
+        [
+          "words",
+          "热",
+          "水",
+          "喝"
+        ],
+        [
+          "line",
+          "RECEPTIONIST",
+          [
+            "喝",
+            "热",
+            "水"
+          ],
+          "drink · hot · water",
+          "Have some hot water."
+        ],
+        [
+          "recall",
+          "热",
+          "Which word means “hot”?"
+        ]
+      ]
+    },
+    {
+      "dialogue_id": "huangshan.lesson.ridge_artist",
+      "type": "blue",
+      "speaker": "INK PAINTER",
+      "room": "huangshan_summit",
+      "beats": [
+        [
+          "say",
+          "INK PAINTER",
+          "I’ve left the clouds blank. The paper does a better job than my brush."
+        ],
+        [
+          "words",
+          "看",
+          "那边"
+        ],
+        [
+          "line",
+          "INK PAINTER",
+          [
+            "看",
+            "那边"
+          ],
+          "look · that side",
+          "Look over there."
+        ],
+        [
+          "recall",
+          "看",
+          "Which single word means “look”?"
         ]
       ]
     }

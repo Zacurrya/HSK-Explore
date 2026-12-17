@@ -4,6 +4,8 @@
 [ext_resource type="Font" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
 [ext_resource type="Texture2D" path="res://assets/art/props/hongqiao.png" id="R2"]
 
+[ext_resource type="PackedScene" path="res://scenes/shared/rolling_stock/hongqiao_stock.tscn" id="RollingStock"]
+
 [sub_resource type="AtlasTexture" id="Atlas1"]
 atlas = ExtResource("R2")
 region = Rect2(0, 192, 128, 128)
@@ -144,10 +146,6 @@ region = Rect2(0, 0, 256, 192)
 atlas = ExtResource("R2")
 region = Rect2(0, 0, 256, 192)
 
-[sub_resource type="AtlasTexture" id="Atlas36"]
-atlas = ExtResource("R2")
-region = Rect2(0, 320, 256, 160)
-
 [sub_resource type="AtlasTexture" id="Atlas37"]
 atlas = ExtResource("R2")
 region = Rect2(352, 320, 128, 32)
@@ -155,10 +153,6 @@ region = Rect2(352, 320, 128, 32)
 [sub_resource type="AtlasTexture" id="Atlas38"]
 atlas = ExtResource("R2")
 region = Rect2(352, 320, 128, 32)
-
-[sub_resource type="AtlasTexture" id="Atlas39"]
-atlas = ExtResource("R2")
-region = Rect2(0, 320, 256, 160)
 
 [sub_resource type="AtlasTexture" id="Atlas40"]
 atlas = ExtResource("R2")
@@ -168,10 +162,6 @@ region = Rect2(352, 320, 128, 32)
 atlas = ExtResource("R2")
 region = Rect2(352, 320, 128, 32)
 
-[sub_resource type="AtlasTexture" id="Atlas42"]
-atlas = ExtResource("R2")
-region = Rect2(0, 320, 256, 160)
-
 [sub_resource type="AtlasTexture" id="Atlas43"]
 atlas = ExtResource("R2")
 region = Rect2(352, 320, 128, 32)
@@ -179,10 +169,6 @@ region = Rect2(352, 320, 128, 32)
 [sub_resource type="AtlasTexture" id="Atlas44"]
 atlas = ExtResource("R2")
 region = Rect2(352, 320, 128, 32)
-
-[sub_resource type="AtlasTexture" id="Atlas45"]
-atlas = ExtResource("R2")
-region = Rect2(0, 320, 256, 160)
 
 [sub_resource type="AtlasTexture" id="Atlas46"]
 atlas = ExtResource("R2")
@@ -192,10 +178,6 @@ region = Rect2(352, 320, 128, 32)
 atlas = ExtResource("R2")
 region = Rect2(352, 320, 128, 32)
 
-[sub_resource type="AtlasTexture" id="Atlas48"]
-atlas = ExtResource("R2")
-region = Rect2(0, 320, 256, 160)
-
 [sub_resource type="AtlasTexture" id="Atlas49"]
 atlas = ExtResource("R2")
 region = Rect2(352, 320, 128, 32)
@@ -203,10 +185,6 @@ region = Rect2(352, 320, 128, 32)
 [sub_resource type="AtlasTexture" id="Atlas50"]
 atlas = ExtResource("R2")
 region = Rect2(352, 320, 128, 32)
-
-[sub_resource type="AtlasTexture" id="Atlas51"]
-atlas = ExtResource("R2")
-region = Rect2(0, 320, 256, 160)
 
 [sub_resource type="AtlasTexture" id="Atlas52"]
 atlas = ExtResource("R2")
@@ -216,10 +194,6 @@ region = Rect2(352, 320, 128, 32)
 atlas = ExtResource("R2")
 region = Rect2(352, 320, 128, 32)
 
-[sub_resource type="AtlasTexture" id="Atlas54"]
-atlas = ExtResource("R2")
-region = Rect2(0, 320, 256, 160)
-
 [sub_resource type="AtlasTexture" id="Atlas55"]
 atlas = ExtResource("R2")
 region = Rect2(352, 320, 128, 32)
@@ -227,18 +201,6 @@ region = Rect2(352, 320, 128, 32)
 [sub_resource type="AtlasTexture" id="Atlas56"]
 atlas = ExtResource("R2")
 region = Rect2(352, 320, 128, 32)
-
-[sub_resource type="AtlasTexture" id="Atlas57"]
-atlas = ExtResource("R2")
-region = Rect2(256, 320, 96, 160)
-
-[sub_resource type="AtlasTexture" id="Atlas58"]
-atlas = ExtResource("R2")
-region = Rect2(256, 320, 96, 160)
-
-[sub_resource type="AtlasTexture" id="Atlas59"]
-atlas = ExtResource("R2")
-region = Rect2(256, 320, 96, 160)
 
 [node name="DayRailPlatform" type="Node2D"]
 texture_filter = 1
@@ -587,14 +549,7 @@ mouse_filter = 2
 texture = SubResource("Atlas35")
 expand_mode = 1
 
-[node name="Train" type="TextureRect" parent="Environment"]
-offset_left = 0
-offset_top = 32
-offset_right = 256
-offset_bottom = 192
-mouse_filter = 2
-texture = SubResource("Atlas36")
-expand_mode = 1
+[node name="RollingStock" parent="Environment" instance=ExtResource("RollingStock")]
 
 [node name="PlatformEdge" type="TextureRect" parent="Environment"]
 offset_left = 0
@@ -612,15 +567,6 @@ offset_right = 256
 offset_bottom = 224
 mouse_filter = 2
 texture = SubResource("Atlas38")
-expand_mode = 1
-
-[node name="Train_2" type="TextureRect" parent="Environment"]
-offset_left = 256
-offset_top = 32
-offset_right = 512
-offset_bottom = 192
-mouse_filter = 2
-texture = SubResource("Atlas39")
 expand_mode = 1
 
 [node name="PlatformEdge_3" type="TextureRect" parent="Environment"]
@@ -641,15 +587,6 @@ mouse_filter = 2
 texture = SubResource("Atlas41")
 expand_mode = 1
 
-[node name="Train_3" type="TextureRect" parent="Environment"]
-offset_left = 512
-offset_top = 32
-offset_right = 768
-offset_bottom = 192
-mouse_filter = 2
-texture = SubResource("Atlas42")
-expand_mode = 1
-
 [node name="PlatformEdge_5" type="TextureRect" parent="Environment"]
 offset_left = 512
 offset_top = 192
@@ -666,15 +603,6 @@ offset_right = 768
 offset_bottom = 224
 mouse_filter = 2
 texture = SubResource("Atlas44")
-expand_mode = 1
-
-[node name="Train_4" type="TextureRect" parent="Environment"]
-offset_left = 768
-offset_top = 32
-offset_right = 1024
-offset_bottom = 192
-mouse_filter = 2
-texture = SubResource("Atlas45")
 expand_mode = 1
 
 [node name="PlatformEdge_7" type="TextureRect" parent="Environment"]
@@ -695,15 +623,6 @@ mouse_filter = 2
 texture = SubResource("Atlas47")
 expand_mode = 1
 
-[node name="Train_5" type="TextureRect" parent="Environment"]
-offset_left = 1024
-offset_top = 32
-offset_right = 1280
-offset_bottom = 192
-mouse_filter = 2
-texture = SubResource("Atlas48")
-expand_mode = 1
-
 [node name="PlatformEdge_9" type="TextureRect" parent="Environment"]
 offset_left = 1024
 offset_top = 192
@@ -720,15 +639,6 @@ offset_right = 1280
 offset_bottom = 224
 mouse_filter = 2
 texture = SubResource("Atlas50")
-expand_mode = 1
-
-[node name="Train_6" type="TextureRect" parent="Environment"]
-offset_left = 1280
-offset_top = 32
-offset_right = 1536
-offset_bottom = 192
-mouse_filter = 2
-texture = SubResource("Atlas51")
 expand_mode = 1
 
 [node name="PlatformEdge_11" type="TextureRect" parent="Environment"]
@@ -749,15 +659,6 @@ mouse_filter = 2
 texture = SubResource("Atlas53")
 expand_mode = 1
 
-[node name="Train_7" type="TextureRect" parent="Environment"]
-offset_left = 1536
-offset_top = 32
-offset_right = 1792
-offset_bottom = 192
-mouse_filter = 2
-texture = SubResource("Atlas54")
-expand_mode = 1
-
 [node name="PlatformEdge_13" type="TextureRect" parent="Environment"]
 offset_left = 1536
 offset_top = 192
@@ -776,14 +677,13 @@ mouse_filter = 2
 texture = SubResource("Atlas56")
 expand_mode = 1
 
-[node name="CoachDoor" type="TextureRect" parent="Environment"]
-offset_left = 224
-offset_top = 32
-offset_right = 320
-offset_bottom = 192
+[node name="CoachPlate" type="ColorRect" parent="Environment"]
+offset_left = 235.0
+offset_top = 55.0
+offset_right = 309.0
+offset_bottom = 75.0
 mouse_filter = 2
-texture = SubResource("Atlas57")
-expand_mode = 1
+color = Color(0.095, 0.133, 0.177, 1)
 
 [node name="Coach" type="Label" parent="Environment"]
 offset_left = 224
@@ -820,14 +720,13 @@ theme_override_font_sizes/font_size = 10
 theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 text = "8   •   G1727    SUZHOU"
 
-[node name="CoachDoor_2" type="TextureRect" parent="Environment"]
-offset_left = 736
-offset_top = 32
-offset_right = 832
-offset_bottom = 192
+[node name="Coach_2Plate" type="ColorRect" parent="Environment"]
+offset_left = 747.0
+offset_top = 55.0
+offset_right = 821.0
+offset_bottom = 75.0
 mouse_filter = 2
-texture = SubResource("Atlas58")
-expand_mode = 1
+color = Color(0.095, 0.133, 0.177, 1)
 
 [node name="Coach_2" type="Label" parent="Environment"]
 offset_left = 736
@@ -864,14 +763,13 @@ theme_override_font_sizes/font_size = 10
 theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 text = "8   •   G1727    SUZHOU"
 
-[node name="CoachDoor_3" type="TextureRect" parent="Environment"]
-offset_left = 1248
-offset_top = 32
-offset_right = 1344
-offset_bottom = 192
+[node name="Coach_3Plate" type="ColorRect" parent="Environment"]
+offset_left = 1259.0
+offset_top = 55.0
+offset_right = 1333.0
+offset_bottom = 75.0
 mouse_filter = 2
-texture = SubResource("Atlas59")
-expand_mode = 1
+color = Color(0.095, 0.133, 0.177, 1)
 
 [node name="Coach_3" type="Label" parent="Environment"]
 offset_left = 1248

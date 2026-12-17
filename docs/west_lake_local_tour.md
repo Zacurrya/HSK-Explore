@@ -1,0 +1,7 @@
+# Mei's optional West Lake walk
+
+An optional local guide joins the existing Hangzhou lakeshore map. Mei starts close to the route's usual arrival, pauses at the willow bank, and ends at a viewing spot for the existing 3D Jixian Pavilion. The player can decline, wander out of reach while she waits, or return to the saved leg from another scene. Nothing in this route changes the story exit toward Longjing. Both short Mandarin turns are active recall only when their words are already known. The English visit is available to all saves.
+
+The walk uses the actual saved `NPCs/WestLakeGuide/Route` markers. Keep each walking segment on the paved bank and each dialogue stop off the main aisle. The guide uses legacy resident art and the native white optional speech bubble. The walk is a compact adaptation rather than an exact street survey. For the lake's willow-lined shores and role of garden structures in framing views, see [UNESCO's West Lake designation](https://whc.unesco.org/en/list/1334/) and [the Hangzhou Municipal Administration of Gardens and Cultural Heritage's overview](https://ywhz.hangzhou.com.cn/en/hssj/content/content_6271147.htm). The existing editable landmark has its Jixian Pavilion reference on the model node in the editor.
+
+With a disposable save, run `PUDONG_TEST=1 XDG_DATA_HOME=$(mktemp -d) godot --headless --script tests/west_lake_guide.gd`. On a rendered display, `WEST_LAKE_CAPTURE` saves before/after approach and dialogue frames to an existing directory.

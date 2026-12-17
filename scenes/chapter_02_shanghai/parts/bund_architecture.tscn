@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/art/props/bund_facades/hankou_council.glb" id="Council"]
+[ext_resource type="PackedScene" path="res://assets/art/props/bund_facades/metropole_hotel.glb" id="Metropole"]
+[ext_resource type="PackedScene" path="res://assets/art/props/bund_facades/fuzhou_mansion.glb" id="Mansion"]
+[ext_resource type="PackedScene" path="res://assets/art/props/bund_facades/fuzhou_book_arcade.glb" id="Arcade"]
+
+[node name="Architecture" type="Node3D"]
+
+[node name="HankouCouncil" parent="." instance=ExtResource("Council")]
+position = Vector3(1, 2, 0)
+
+[node name="MetropoleHotel" parent="." instance=ExtResource("Metropole")]
+position = Vector3(22.666666667, 2, 0)
+
+[node name="FuzhouMansion" parent="." instance=ExtResource("Mansion")]
+position = Vector3(39, 2, 0)
+
+[node name="FuzhouBookArcade" parent="." instance=ExtResource("Arcade")]
+position = Vector3(61.333333333, 2, 0)

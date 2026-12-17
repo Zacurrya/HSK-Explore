@@ -1,14 +1,14 @@
 # HSK 1 curriculum and narrative plan — Chapters 4–7
 
-Status: design specification, not shipped gameplay. Based on the repository's HSK 1 (2025 syllabus) 300-word list in [curriculum_act1.json](../assets/data/curriculum_act1.json), not a claim about independently verified textbook pages. Read [AGENTS](../AGENTS.md) and [DESIGN_RULES](../DESIGN_RULES.md) before implementing. The four new chapters are the remainder of HSK 1; later HSK levels are intentionally not fully allocated here.
+Status: extended curriculum proposal. The route itself is playable; see [story continuity](STORY_CONTINUITY.md) for the current checkpoint dialogue, progression and campaign boundary. Based on the repository's HSK 1 (2025 syllabus) 300-word list in [curriculum_act1.json](../assets/data/curriculum_act1.json), not a claim about independently verified textbook pages. Read [AGENTS](../AGENTS.md) and [DESIGN_RULES](../DESIGN_RULES.md) before implementing. The four new chapters are the remainder of HSK 1; later HSK levels are intentionally not fully allocated here.
 
 ## Scope and canon
 
-- Chapters 1–3 stay in Shanghai/Suzhou, except the revised finale and prerequisite teaching. Lin Tao was the player's online language-exchange friend for two years. He swaps the passport for a souvenir stamp book, laughs and reveals the challenge. The helicopter is heard before it is seen; hair and robe move in rotor wash; first-person camera tilts up, ladder drops, Tao grips its bottom rung with one hand and salutes/waves with the other. No player hands, no reaching out before the ladder, no rope.
-- Resolve identity-document logistics: preferred comic reveal is that the actual passport is safely in a concealed back-cover pocket, while Tao holds a replica; this is a proposed choice, not confirmed canon. Do not portray the fictional stamp book as a real travel document. If the owner chooses actual theft, use an explicit fictional replacement-document resolution before travel.
-- Ultimate destination: Beijing, Forbidden City (故宫, Gùgōng), not Hong Kong. Tao's farewell is 北京见！ (Běijīng jiàn!). He only gives the first mini-boss clue, never a complete route or the location of the first major boss. Subsequent mini-bosses give precisely one next clue each. The player is free to revisit previous regions.
+- After two years of language exchanges online, the pair meet in person at Pingjiang. Wumen is the sunset reveal. The helicopter is heard before it is seen; hair and robe move in the rotor wash before the painted escape.
+- The theft is real in the story. The text arrives after the escape; the player finds the stamp book, reports the theft and calls the consulate. The stamp book is not a travel document. Keep the [Panmen handoff and loan](SUZHOU_AFTERGLOW.md) intact.
+- Ultimate destination: Beijing, Forbidden City (故宫, Gùgōng). Tao’s farewell is 北京见！ (Běijīng jiàn!). His message specifies the meeting place, not a road itinerary. The player chooses Hangzhou.
 - Chapter 4 Zhejiang → chapter 5 Anhui → chapter 6 Jiangxi → chapter 7 Hubei. Yellow Crane Tower (黄鹤楼, Huánghè Lóu) in Wuhan is the first major boss; the Forbidden City is the eventual finale. All game routes and indoor layouts are fictionalized and must be researched before building; no real fare/safety guidance is implied.
-- Stamp book replaces journey passport UI. Shanghai and Suzhou stamps populate from completed chapters; regional seals on required chapter completion, optional landmark/culture/friendship stamps on discovery, gold seal per HSK boss. Replays never duplicate rewards. Clues persist verbatim; completed stamps and clues are separate from vocabulary mastery. Do not imply every province is required for HSK 1.
+- Proposed awards: regional seals for chapter completion, optional landmark/culture/friendship stamps on discovery, gold seals per HSK boss. Replays should not duplicate rewards or be confused with vocabulary mastery.
 
 ## Pedagogy and presentation
 
@@ -16,7 +16,9 @@ Pinyin directly above known Hanzi, English literal and natural glosses on teachi
 
 At most three genuinely new targets per stop; the groups below are ordered sub-stops, not a single lesson dump. For each group, split by natural NPC actions and at most three targets, move prerequisite components earlier if needed. Use existing word records: a previously introduced word is review, not a new card. For every core target require an introduction, immediate independent recall, a different contextual use later, and at least one delayed opportunity (next district/chapter or scheduled review). First attempt grades once; correction and supported retry continue, with no permanent lockout. Optional blue encounters complement, never monopolize, required vocabulary. Personal choices are ungraded. Pinyin/Hanzi accepted for typed recall except explicitly character-based tasks; optional audio-only challenge supported by replay/accessibility accommodations.
 
-## Chained clues
+## Chained clues (proposed language exercises, not live dialogue)
+
+Treat the first card as a possible reading exercise only. Do not make Tao issue travel orders or replace the traveller’s decision at the workshop. Existing road checkpoints use short conversations and recall from known words.
 
 | Issuer | Hanzi (player-visible) | Pinyin (player-visible) | Developer-only dependency and solution |
 | --- | --- | --- | --- |
@@ -105,7 +107,7 @@ Explicitly distinguish 呢, 吧, 的, 了 and 们 by sentence role rather than m
 
 **Story:** Students and locals help identify the teacher; the player earns a genuine friendship independent of Tao. The teacher in white and gold awaits at the tower. His connection to Tao is revealed only after the final conversation.
 
-**Playable route:** Station → university/campus district → library → lakeside → river approach → Yellow Crane Tower entrance → five playable floors. Separate transition locations as saved native scenes; contiguous streets and rooms remain walkable within one location.
+**Playable route:** Optics Valley → Dream Plaza → river approach → Yellow Crane Tower entrance → five playable floors. Separate transition locations as saved native scenes; contiguous streets and rooms remain walkable within one location.
 
 | Encounter | Ordered core target batches (≤3 per sub-stop; known = review) | Play and immediate assessment |
 | --- | --- | --- |
@@ -115,7 +117,7 @@ Explicitly distinguish 呢, 吧, 的, 了 and 们 by sentence role rather than m
 | Classroom | 课、上课、下课 / 读、读书、写 | Follow instructions, read a short message and write a response. |
 | Library and bookstore | 书、书店 | Borrow or buy a book; review 本. |
 | Social invitations | 星期、星期日、星期天 / 玩、男朋友、女朋友 | Arrange an outing; personal responses ungraded. |
-| Campus film & music | 电影、电影院、电视 / 唱、歌、好听 | Choose entertainment, listen to a short performance and describe preferences. |
+| Mall cinema & street music | 电影、电影院、电视 / 唱、歌、好听 | Choose entertainment, listen to a short performance and describe preferences. |
 | Tower preparation | Review only | Close all remaining required vocabulary gaps with in-world errands; review all 300 via the tracker, not one quiz. |
 | Tower floors and final boss | Review only | Five cumulative tasks: recall, reading, listening, sentence construction, independent conversation. No new core targets inside boss. Gold seal and sealed HSK 2 clue. |
 
@@ -141,12 +143,12 @@ On a fresh required route audit, test actual introductions before Suzhou finale 
 
 ## Implementation milestones and tests
 
-- First implement stamp book data and migration from journey passport without resetting save state, clue model (issuer, tokens, pinyin, dependencies, crest, next encounter id, revealed flag), and revised Suzhou finale. Keep old save keys readable; replace all visible Hong Kong story references only once runtime change is requested. Preserve previous art and scene references. Allow travel only with the document gag resolved.
-- Implement chapter 4 with native editable scenes, shared travel apps/wallet, clue and seal state, then chapter 5, 6, 7 independently. Store chapter data under assets/data/chapter_NN_name; use editor-only deterministic generators, committed tscn and no runtime layout recreation. Scenes/sprites follow existing 32px tile and 640×360 rules; high-res cinematics separate.
+- Extend stamp and clue data without resetting the existing souvenir book, saved Panmen stops, mechanic loan or remembered city vocabulary. Do not introduce a replica-passport workaround.
+- Build on the native scenes in chapters 4–7. Keep chapter data under assets/data/chapter_NN_name, with editor-only generators, committed tscn files and no runtime layout recreation. Follow the 32px tile and 640×360 rules; keep high-resolution cinematics separate.
 - Author per-stop tokens, pinyin, glosses, target IDs, speech manifest, recall prompts, accepted variants, prerequisites and delayed recall IDs. Validate against the exact 300-source list; run native-speaker review, including tones, erhua, grammar and word boundaries. No generated textbook claims.
 - Fresh save and migrated save: verify all 300 have an introduction and independent recall opportunity on required route, no required stop introduces >3, no clue unlocks prematurely, no automatic English in clues, all four clue recipients can be identified through NPCs/signs and crest, no missing vocabulary blocks exploration permanently. Test optional encounter skips, retry, interrupted boss, return travel, repeated stamp, duplicate purchase, insufficient balance, lost connection and controller/touch input. Run Godot headless and visually inspect 640×360 and 1920×1080.
 - HSK 2+ remains a separate future design: chained clue network continues through remaining provincial-level regions; a major gold seal at each level, final Lin Tao confrontation at Beijing Forbidden City. Locations and higher-level word counts remain uncommitted until their respective source syllabus and route are audited.
 
 ### Wuhan geographical anchors (greybox revision)
 
-The Chapter 7 campus is anchored to HUST's main campus on Luoyu Road. Optional Line 2 destinations are World City Optics Valley Pedestrian Street (five west-to-east themed districts) and Wushang Dream Plaza near Baotong Temple (A/B/C zones, East/West Streets, L3 Dream Park and L8 Snow Miracle). The Yellow Crane Tower approach is grounded in Snake Hill and the Yangtze bridge area. See [Wuhan geography sources](WUHAN_GEOGRAPHY.md). Optional NPCs remain review-only.
+Chapter 7 uses World City Optics Valley Pedestrian Street and Wushang Dream Plaza near Baotong Temple before the Yellow Crane Tower finale. The approach is grounded in Snake Hill and the Yangtze bridge area. See [Wuhan geography sources](WUHAN_GEOGRAPHY.md). Relocated city exchanges are playable and optional.

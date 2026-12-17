@@ -10341,18 +10341,6 @@
         "tint": null
       },
       {
-        "kind": "texture",
-        "name": "Portal",
-        "parent": "Environment",
-        "p": "res://assets/art/props/terminal_portal.png",
-        "x": 484,
-        "y": 0,
-        "w": null,
-        "h": null,
-        "region": null,
-        "tint": null
-      },
-      {
         "kind": "label",
         "name": "PortalText",
         "parent": "Environment",
@@ -22448,21 +22436,12 @@
         ]
       },
       {
-        "kind": "texture",
-        "name": "TerminalWall",
+        "kind": "instance",
+        "name": "MetroArchitecture",
         "parent": "Environment",
-        "p": "res://assets/art/backgrounds/terminal_bays.png",
+        "p": "res://scenes/chapter_01_arrival/parts/longyang_ticket_hall_wall.tscn",
         "x": 0,
-        "y": 0,
-        "w": 640,
-        "h": 160,
-        "region": [
-          0,
-          800,
-          640,
-          160
-        ],
-        "tint": null
+        "y": 0
       },
       {
         "kind": "texture",
@@ -22511,21 +22490,12 @@
         "tint": null
       },
       {
-        "kind": "texture",
+        "kind": "instance",
         "name": "Kiosk",
         "parent": "Environment",
-        "p": "res://assets/art/props/ticket_kiosk.png",
+        "p": "res://scenes/shared/station_ticket_kiosk.tscn",
         "x": 236,
-        "y": 121,
-        "w": 56,
-        "h": 80,
-        "region": [
-          0,
-          0,
-          56,
-          80
-        ],
-        "tint": null
+        "y": 121
       },
       {
         "kind": "group",
@@ -23901,21 +23871,12 @@
         ]
       },
       {
-        "kind": "texture",
-        "name": "TerminalWall",
+        "kind": "instance",
+        "name": "MetroArchitecture",
         "parent": "Environment",
-        "p": "res://assets/art/backgrounds/terminal_bays.png",
+        "p": "res://scenes/chapter_01_arrival/parts/east_nanjing_exit_hall.tscn",
         "x": 0,
-        "y": 0,
-        "w": 640,
-        "h": 160,
-        "region": [
-          0,
-          800,
-          640,
-          160
-        ],
-        "tint": null
+        "y": 0
       },
       {
         "kind": "texture",
@@ -26650,21 +26611,12 @@
         "tint": null
       },
       {
-        "kind": "texture",
+        "kind": "instance",
         "name": "Gate",
         "parent": "Environment",
-        "p": "res://assets/art/props/line_ten.png",
+        "p": "res://scenes/shared/station_ticket_kiosk.tscn",
         "x": 191,
-        "y": 130,
-        "w": 64,
-        "h": 64,
-        "region": [
-          128,
-          96,
-          64,
-          64
-        ],
-        "tint": null
+        "y": 112
       },
       {
         "kind": "texture",
@@ -37674,7 +37626,7 @@
         "parent": "Environment",
         "x": 0,
         "y": 75,
-        "t": "HONGQIAO   •   METRO",
+        "t": "HONGQIAO B1  •  METRO EXIT →",
         "size": 13,
         "width": 256,
         "c": "fff8e3"
@@ -37934,7 +37886,7 @@
         "parent": "Environment",
         "x": 743,
         "y": 56,
-        "t": "2F    ↑    DEPARTURES",
+        "t": "2F  ↑  RAIL DEPARTURES & SECURITY",
         "size": 13,
         "width": 256,
         "c": "ffda63"
@@ -44608,21 +44560,12 @@
         "tint": null
       },
       {
-        "kind": "texture",
-        "name": "Train",
+        "kind": "instance",
+        "name": "RollingStock",
         "parent": "Environment",
-        "p": "res://assets/art/props/hongqiao.png",
+        "p": "res://scenes/shared/rolling_stock/hongqiao_stock.tscn",
         "x": 0,
-        "y": 32,
-        "w": 256,
-        "h": 160,
-        "region": [
-          0,
-          320,
-          256,
-          160
-        ],
-        "tint": null
+        "y": 0
       },
       {
         "kind": "texture",
@@ -44655,23 +44598,6 @@
           320,
           128,
           32
-        ],
-        "tint": null
-      },
-      {
-        "kind": "texture",
-        "name": "Train_2",
-        "parent": "Environment",
-        "p": "res://assets/art/props/hongqiao.png",
-        "x": 256,
-        "y": 32,
-        "w": 256,
-        "h": 160,
-        "region": [
-          0,
-          320,
-          256,
-          160
         ],
         "tint": null
       },
@@ -44711,23 +44637,6 @@
       },
       {
         "kind": "texture",
-        "name": "Train_3",
-        "parent": "Environment",
-        "p": "res://assets/art/props/hongqiao.png",
-        "x": 512,
-        "y": 32,
-        "w": 256,
-        "h": 160,
-        "region": [
-          0,
-          320,
-          256,
-          160
-        ],
-        "tint": null
-      },
-      {
-        "kind": "texture",
         "name": "PlatformEdge_5",
         "parent": "Environment",
         "p": "res://assets/art/props/hongqiao.png",
@@ -44757,23 +44666,6 @@
           320,
           128,
           32
-        ],
-        "tint": null
-      },
-      {
-        "kind": "texture",
-        "name": "Train_4",
-        "parent": "Environment",
-        "p": "res://assets/art/props/hongqiao.png",
-        "x": 768,
-        "y": 32,
-        "w": 256,
-        "h": 160,
-        "region": [
-          0,
-          320,
-          256,
-          160
         ],
         "tint": null
       },
@@ -44813,23 +44705,6 @@
       },
       {
         "kind": "texture",
-        "name": "Train_5",
-        "parent": "Environment",
-        "p": "res://assets/art/props/hongqiao.png",
-        "x": 1024,
-        "y": 32,
-        "w": 256,
-        "h": 160,
-        "region": [
-          0,
-          320,
-          256,
-          160
-        ],
-        "tint": null
-      },
-      {
-        "kind": "texture",
         "name": "PlatformEdge_9",
         "parent": "Environment",
         "p": "res://assets/art/props/hongqiao.png",
@@ -44859,23 +44734,6 @@
           320,
           128,
           32
-        ],
-        "tint": null
-      },
-      {
-        "kind": "texture",
-        "name": "Train_6",
-        "parent": "Environment",
-        "p": "res://assets/art/props/hongqiao.png",
-        "x": 1280,
-        "y": 32,
-        "w": 256,
-        "h": 160,
-        "region": [
-          0,
-          320,
-          256,
-          160
         ],
         "tint": null
       },
@@ -44915,23 +44773,6 @@
       },
       {
         "kind": "texture",
-        "name": "Train_7",
-        "parent": "Environment",
-        "p": "res://assets/art/props/hongqiao.png",
-        "x": 1536,
-        "y": 32,
-        "w": 256,
-        "h": 160,
-        "region": [
-          0,
-          320,
-          256,
-          160
-        ],
-        "tint": null
-      },
-      {
-        "kind": "texture",
         "name": "PlatformEdge_13",
         "parent": "Environment",
         "p": "res://assets/art/props/hongqiao.png",
@@ -44965,28 +44806,21 @@
         "tint": null
       },
       {
-        "kind": "texture",
-        "name": "CoachDoor",
+        "kind": "rect",
+        "name": "CoachPlate",
         "parent": "Environment",
-        "p": "res://assets/art/props/hongqiao.png",
-        "x": 224,
-        "y": 32,
-        "w": 96,
-        "h": 160,
-        "region": [
-          256,
-          320,
-          96,
-          160
-        ],
-        "tint": null
+        "x": 235,
+        "y": 55,
+        "w": 74,
+        "h": 20,
+        "c": "18222d"
       },
       {
         "kind": "label",
         "name": "Coach",
         "parent": "Environment",
         "x": 224,
-        "y": 68,
+        "y": 57,
         "t": "COACH  1",
         "size": 11,
         "width": 96,
@@ -45003,28 +44837,21 @@
         "width": null
       },
       {
-        "kind": "texture",
-        "name": "CoachDoor_2",
+        "kind": "rect",
+        "name": "Coach_2Plate",
         "parent": "Environment",
-        "p": "res://assets/art/props/hongqiao.png",
-        "x": 736,
-        "y": 32,
-        "w": 96,
-        "h": 160,
-        "region": [
-          256,
-          320,
-          96,
-          160
-        ],
-        "tint": null
+        "x": 747,
+        "y": 55,
+        "w": 74,
+        "h": 20,
+        "c": "18222d"
       },
       {
         "kind": "label",
         "name": "Coach_2",
         "parent": "Environment",
         "x": 736,
-        "y": 68,
+        "y": 57,
         "t": "COACH  2",
         "size": 11,
         "width": 96,
@@ -45041,28 +44868,21 @@
         "width": null
       },
       {
-        "kind": "texture",
-        "name": "CoachDoor_3",
+        "kind": "rect",
+        "name": "Coach_3Plate",
         "parent": "Environment",
-        "p": "res://assets/art/props/hongqiao.png",
-        "x": 1248,
-        "y": 32,
-        "w": 96,
-        "h": 160,
-        "region": [
-          256,
-          320,
-          96,
-          160
-        ],
-        "tint": null
+        "x": 1259,
+        "y": 55,
+        "w": 74,
+        "h": 20,
+        "c": "18222d"
       },
       {
         "kind": "label",
         "name": "Coach_3",
         "parent": "Environment",
         "x": 1248,
-        "y": 68,
+        "y": 57,
         "t": "COACH  3",
         "size": 11,
         "width": 96,
@@ -45253,14 +45073,14 @@
         "kind": "texture",
         "name": "ExpressWindow",
         "parent": "Environment",
-        "p": "res://assets/art/backgrounds/shanghai_riverside_panorama.png",
+        "p": "res://assets/art/backgrounds/hongqiao_suzhou_rail_dusk.png",
         "x": 64,
         "y": 65,
         "w": 128,
         "h": 57,
         "region": [
           0,
-          108,
+          0,
           128,
           57
         ],
@@ -45457,14 +45277,14 @@
         "kind": "texture",
         "name": "ExpressWindow_2",
         "parent": "Environment",
-        "p": "res://assets/art/backgrounds/shanghai_riverside_panorama.png",
+        "p": "res://assets/art/backgrounds/hongqiao_suzhou_rail_dusk.png",
         "x": 192,
         "y": 65,
         "w": 128,
         "h": 57,
         "region": [
+          128,
           0,
-          108,
           128,
           57
         ],
@@ -45661,14 +45481,14 @@
         "kind": "texture",
         "name": "ExpressWindow_3",
         "parent": "Environment",
-        "p": "res://assets/art/backgrounds/shanghai_riverside_panorama.png",
+        "p": "res://assets/art/backgrounds/hongqiao_suzhou_rail_dusk.png",
         "x": 320,
         "y": 65,
         "w": 128,
         "h": 57,
         "region": [
+          256,
           0,
-          108,
           128,
           57
         ],
@@ -45865,14 +45685,14 @@
         "kind": "texture",
         "name": "ExpressWindow_4",
         "parent": "Environment",
-        "p": "res://assets/art/backgrounds/shanghai_riverside_panorama.png",
+        "p": "res://assets/art/backgrounds/hongqiao_suzhou_rail_dusk.png",
         "x": 448,
         "y": 65,
         "w": 128,
         "h": 57,
         "region": [
+          384,
           0,
-          108,
           128,
           57
         ],
@@ -46212,6 +46032,2374 @@
         "parent": "Objectives",
         "x": 581,
         "y": 264
+      }
+    ]
+  },
+  "S09-line2-platform": {
+    "key": "S09-line2-platform",
+    "chunks": [
+      "airport_floor",
+      "native_line2_platform"
+    ],
+    "origin": 0,
+    "scroll": false,
+    "world_size": [
+      640,
+      360
+    ],
+    "nodes": [
+      {
+        "kind": "rect",
+        "name": "FloorTone",
+        "parent": "Environment",
+        "x": 0,
+        "y": 0,
+        "w": 640,
+        "h": 360,
+        "c": "1d293b"
+      },
+      {
+        "kind": "tilemap",
+        "name": "AirportFloor",
+        "parent": "Environment",
+        "p": "res://assets/tilesets/airport_native.tres",
+        "x": 0,
+        "y": 0,
+        "cells": [
+          [
+            0,
+            5,
+            0,
+            12,
+            0,
+            0
+          ],
+          [
+            0,
+            6,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            7,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            9,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            10,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            5,
+            0,
+            12,
+            0,
+            0
+          ],
+          [
+            1,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            7,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            8,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            9,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            10,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            5,
+            0,
+            12,
+            0,
+            0
+          ],
+          [
+            2,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            7,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            8,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            9,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            10,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            5,
+            0,
+            12,
+            0,
+            0
+          ],
+          [
+            3,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            7,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            3,
+            8,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            9,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            3,
+            10,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            11,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            4,
+            5,
+            0,
+            12,
+            0,
+            0
+          ],
+          [
+            4,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            7,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            8,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            9,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            10,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            5,
+            0,
+            12,
+            0,
+            0
+          ],
+          [
+            5,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            7,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            8,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            9,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            10,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            6,
+            5,
+            0,
+            12,
+            0,
+            0
+          ],
+          [
+            6,
+            6,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            6,
+            7,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            6,
+            8,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            6,
+            9,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            6,
+            10,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            6,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            7,
+            5,
+            0,
+            12,
+            0,
+            0
+          ],
+          [
+            7,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            7,
+            7,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            7,
+            8,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            7,
+            9,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            7,
+            10,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            7,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            5,
+            0,
+            12,
+            0,
+            0
+          ],
+          [
+            8,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            7,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            8,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            9,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            10,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            9,
+            5,
+            0,
+            12,
+            0,
+            0
+          ],
+          [
+            9,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            9,
+            7,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            9,
+            8,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            9,
+            9,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            9,
+            10,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            9,
+            11,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            10,
+            5,
+            0,
+            12,
+            0,
+            0
+          ],
+          [
+            10,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            10,
+            7,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            10,
+            8,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            10,
+            9,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            10,
+            10,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            10,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            11,
+            5,
+            0,
+            12,
+            0,
+            0
+          ],
+          [
+            11,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            11,
+            7,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            11,
+            8,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            11,
+            9,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            11,
+            10,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            11,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            12,
+            5,
+            0,
+            12,
+            0,
+            0
+          ],
+          [
+            12,
+            6,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            12,
+            7,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            12,
+            8,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            12,
+            9,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            12,
+            10,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            12,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            13,
+            5,
+            0,
+            12,
+            0,
+            0
+          ],
+          [
+            13,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            13,
+            7,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            13,
+            8,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            13,
+            9,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            13,
+            10,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            13,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            14,
+            5,
+            0,
+            12,
+            0,
+            0
+          ],
+          [
+            14,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            14,
+            7,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            14,
+            8,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            14,
+            9,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            14,
+            10,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            14,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            15,
+            5,
+            0,
+            12,
+            0,
+            0
+          ],
+          [
+            15,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            15,
+            7,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            15,
+            8,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            15,
+            9,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            15,
+            10,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            15,
+            11,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            16,
+            5,
+            0,
+            12,
+            0,
+            0
+          ],
+          [
+            16,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            16,
+            7,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            16,
+            8,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            16,
+            9,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            16,
+            10,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            16,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            17,
+            5,
+            0,
+            12,
+            0,
+            0
+          ],
+          [
+            17,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            17,
+            7,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            17,
+            8,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            17,
+            9,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            17,
+            10,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            17,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            18,
+            5,
+            0,
+            12,
+            0,
+            0
+          ],
+          [
+            18,
+            6,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            18,
+            7,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            18,
+            8,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            18,
+            9,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            18,
+            10,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            18,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            19,
+            5,
+            0,
+            12,
+            0,
+            0
+          ],
+          [
+            19,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            19,
+            7,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            19,
+            8,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            19,
+            9,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            19,
+            10,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            19,
+            11,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "kind": "instance",
+        "name": "Architecture",
+        "parent": "Environment",
+        "p": "res://scenes/chapter_01_arrival/parts/longyang_line_two_wall.tscn",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "kind": "rect",
+        "name": "StationPanel",
+        "parent": "Environment",
+        "x": 18,
+        "y": 35,
+        "w": 186,
+        "h": 24,
+        "c": "203042"
+      },
+      {
+        "kind": "label",
+        "name": "Station",
+        "parent": "Environment",
+        "x": 18,
+        "y": 47,
+        "size": 11,
+        "c": "f7eed6",
+        "t": "2  •  LONGYANG ROAD",
+        "width": 186
+      },
+      {
+        "kind": "rect",
+        "name": "DirectionPanel",
+        "parent": "Environment",
+        "x": 226,
+        "y": 35,
+        "w": 389,
+        "h": 24,
+        "c": "203042"
+      },
+      {
+        "kind": "label",
+        "name": "Direction",
+        "parent": "Environment",
+        "x": 226,
+        "y": 47,
+        "size": 11,
+        "c": "f7eed6",
+        "t": "WESTBOUND  →  EAST NANJING ROAD",
+        "width": 389
+      },
+      {
+        "kind": "rect",
+        "name": "BoardingAreaPanel",
+        "parent": "Environment",
+        "x": 466,
+        "y": 86,
+        "w": 151,
+        "h": 24,
+        "c": "203042"
+      },
+      {
+        "kind": "label",
+        "name": "BoardingArea",
+        "parent": "Environment",
+        "x": 466,
+        "y": 98,
+        "size": 11,
+        "c": "f7eed6",
+        "t": "BOARDING AREA",
+        "width": 151
+      },
+      {
+        "kind": "marker",
+        "name": "Line2Arrival",
+        "parent": "SpawnPoints",
+        "x": 88,
+        "y": 248
+      },
+      {
+        "kind": "marker",
+        "name": "Line2Board",
+        "parent": "Objectives",
+        "x": 542,
+        "y": 228
+      },
+      {
+        "kind": "group",
+        "name": "PlatformCommuter",
+        "parent": "NPCs",
+        "x": 330,
+        "y": 218
+      },
+      {
+        "kind": "texture",
+        "name": "Sprite",
+        "parent": "PlatformCommuter",
+        "p": "res://assets/art/characters/crowds/residents.png",
+        "x": -20,
+        "y": -60,
+        "w": 40,
+        "h": 60,
+        "region": [
+          64,
+          384,
+          64,
+          96
+        ],
+        "tint": null
+      }
+    ]
+  },
+  "day_nanjing_transfer": {
+    "key": "day_nanjing_transfer",
+    "chunks": [
+      "airport_floor",
+      "shanghai_native"
+    ],
+    "origin": 0,
+    "scroll": false,
+    "world_size": [
+      640,
+      360
+    ],
+    "nodes": [
+      {
+        "kind": "rect",
+        "name": "FloorTone",
+        "parent": "Environment",
+        "x": 0,
+        "y": 0,
+        "w": 640,
+        "h": 360,
+        "c": "1d293b"
+      },
+      {
+        "kind": "tilemap",
+        "name": "AirportFloor",
+        "parent": "Environment",
+        "p": "res://assets/tilesets/airport_native.tres",
+        "x": 0,
+        "y": 0,
+        "cells": [
+          [
+            0,
+            6,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            7,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            9,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            10,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            0,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            7,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            8,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            9,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            10,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            7,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            8,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            9,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            10,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            7,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            3,
+            8,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            9,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            3,
+            10,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            11,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            4,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            7,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            8,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            9,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            10,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            7,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            8,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            9,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            10,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            6,
+            6,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            6,
+            7,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            6,
+            8,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            6,
+            9,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            6,
+            10,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            6,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            7,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            7,
+            7,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            7,
+            8,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            7,
+            9,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            7,
+            10,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            7,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            7,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            8,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            9,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            10,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            8,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            9,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            9,
+            7,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            9,
+            8,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            9,
+            9,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            9,
+            10,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            9,
+            11,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            10,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            10,
+            7,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            10,
+            8,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            10,
+            9,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            10,
+            10,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            10,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            11,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            11,
+            7,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            11,
+            8,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            11,
+            9,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            11,
+            10,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            11,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            12,
+            6,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            12,
+            7,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            12,
+            8,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            12,
+            9,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            12,
+            10,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            12,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            13,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            13,
+            7,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            13,
+            8,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            13,
+            9,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            13,
+            10,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            13,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            14,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            14,
+            7,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            14,
+            8,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            14,
+            9,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            14,
+            10,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            14,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            15,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            15,
+            7,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            15,
+            8,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            15,
+            9,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            15,
+            10,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            15,
+            11,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            16,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            16,
+            7,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            16,
+            8,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            16,
+            9,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            16,
+            10,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            16,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            17,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            17,
+            7,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            17,
+            8,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            17,
+            9,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            17,
+            10,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            17,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            18,
+            6,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            18,
+            7,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            18,
+            8,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            18,
+            9,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            18,
+            10,
+            0,
+            4,
+            0,
+            0
+          ],
+          [
+            18,
+            11,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            19,
+            6,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            19,
+            7,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            19,
+            8,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            19,
+            9,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            19,
+            10,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            19,
+            11,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "kind": "instance",
+        "name": "Architecture",
+        "parent": "Environment",
+        "p": "res://scenes/chapter_02_shanghai/parts/east_nanjing_paid_transfer_wall.tscn",
+        "x": 0,
+        "y": 0
+      },
+      {
+        "kind": "rect",
+        "name": "FromLineTwoPanel",
+        "parent": "Environment",
+        "x": 19,
+        "y": 47,
+        "w": 103,
+        "h": 24,
+        "c": "203042"
+      },
+      {
+        "kind": "label",
+        "name": "FromLineTwo",
+        "parent": "Environment",
+        "x": 19,
+        "y": 59,
+        "size": 11,
+        "c": "f7eed6",
+        "t": "FROM  LINE 2",
+        "width": 103
+      },
+      {
+        "kind": "rect",
+        "name": "TransferGuidePanel",
+        "parent": "Environment",
+        "x": 157,
+        "y": 50,
+        "w": 324,
+        "h": 24,
+        "c": "203042"
+      },
+      {
+        "kind": "label",
+        "name": "TransferGuide",
+        "parent": "Environment",
+        "x": 157,
+        "y": 62,
+        "size": 11,
+        "c": "f7eed6",
+        "t": "10  •  TRANSFER  →  HONGQIAO RAILWAY STATION",
+        "width": 324
+      },
+      {
+        "kind": "rect",
+        "name": "BranchPanel",
+        "parent": "Environment",
+        "x": 493,
+        "y": 37,
+        "w": 114,
+        "h": 24,
+        "c": "203042"
+      },
+      {
+        "kind": "label",
+        "name": "Branch",
+        "parent": "Environment",
+        "x": 493,
+        "y": 49,
+        "size": 11,
+        "c": "f7eed6",
+        "t": "10   ↑   TRAINS",
+        "width": 114
+      },
+      {
+        "kind": "marker",
+        "name": "west_transfer",
+        "parent": "SpawnPoints",
+        "x": 77,
+        "y": 248
+      },
+      {
+        "kind": "marker",
+        "name": "west_transfer",
+        "parent": "Objectives",
+        "x": 552,
+        "y": 230
+      },
+      {
+        "kind": "group",
+        "name": "TransferCommuter",
+        "parent": "NPCs",
+        "x": 308,
+        "y": 218
+      },
+      {
+        "kind": "texture",
+        "name": "Sprite",
+        "parent": "TransferCommuter",
+        "p": "res://assets/art/characters/crowds/residents.png",
+        "x": -20,
+        "y": -60,
+        "w": 40,
+        "h": 60,
+        "region": [
+          64,
+          384,
+          64,
+          96
+        ],
+        "tint": null
       }
     ]
   }

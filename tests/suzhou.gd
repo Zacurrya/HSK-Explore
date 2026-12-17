@@ -13,7 +13,7 @@ func _run() -> void:
 	g.book.look = [3,1,7,3,2,1,1]
 	g._choose(3)
 	g.stop = g.book.route.stops.size()
-	for word in "我 你 在 叫 是 这 他 她 的 吗 哪儿 火车 站 包 看 见 朋友 鱼 船 桥 正在 去 茶 一 二 三 四 五 六 七 八 九 苏州 条 面 面条 要 吃 碗 谢谢 入口".split(" "):
+	for word in "我 你 在 叫 是 这 他 她 的 吗 哪儿 火车 站 包 行李 看 见 朋友 鱼 船 桥 正在 去 茶 一 二 三 四 五 六 七 八 九 苏州 条 面 面条 要 吃 碗 谢谢 入口".split(" "):
 		assert(g.book.words.has(word),word)
 		g.book.learn(word)
 	# A weak known word wins over a strong alternative. Never choose an unseen one.
@@ -69,7 +69,7 @@ func _run() -> void:
 		assert(g.words_since_recall.size()<=3)
 		if g.walking:
 			if su.visited("complete"):
-				assert(rounds==7 and mapped)
+				assert(rounds==7 and mapped and su.visited("stamp_checked"))
 				assert(g.art.day.departed and g.art.visible and counts==3 and missed)
 				if replay:
 					assert(preload("res://scripts/journey/word_book.gd").new().file.get_value("visited_suzhou","complete"))
@@ -123,7 +123,7 @@ func _run() -> void:
 				break
 			if button.text=="Explore Suzhou" and not mapped:
 				continue
-			if (button.text in ["Passport","Continue","Explore Suzhou","Replay escape","Try again","她","她们","他们"] or str(button.name).begins_with("HanziChoice")) and button.is_visible_in_tree():
+			if (button.text in ["Stamp book","Check the pocket","Find help","Continue","Explore Suzhou","Replay escape","Try again","她","她们","他们"] or str(button.name).begins_with("HanziChoice")) and button.is_visible_in_tree():
 				button.pressed.emit()
 				break
 	push_error("Stopped in "+route.stage+" / "+str(g.current))

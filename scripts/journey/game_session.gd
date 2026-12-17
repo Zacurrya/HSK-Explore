@@ -1,5 +1,9 @@
 extends Node2D
+const Cues := preload("res://scripts/journey/interaction_cues.gd")
 const PixelUI := preload("res://scripts/ui/pixel_ui.gd")
+const PreviewStrip := preload("res://scenes/ui/scene_preview_strip.tscn")
+const PreviewCatalog := preload("res://scripts/journey/scene_preview_catalog.gd")
+const PREVIEW_PICKER := "res://scenes/ui/scene_preview_picker.tscn"
 const SentenceInput := preload("res://scripts/ui/sentence_input.gd")
 
 @export var starting_stop := 0
@@ -18,6 +22,7 @@ var chapter := preload("res://scripts/journey/chapter_route.gd").new()
 @onready var taxi_dialogue := preload("res://scripts/chapter_01_arrival/taxi_dialogue.gd").new(self)
 @onready var hotel_journey := preload("res://scripts/chapter_02_shanghai/hotel_journey.gd").new(self)
 @onready var airport_encounters := preload("res://scripts/chapter_01_arrival/airport_encounters.gd").new(self)
+@onready var maglev_lesson := preload("res://scripts/chapter_01_arrival/maglev_lesson.gd").new(self)
 @onready var transit_journey := preload("res://scripts/chapter_01_arrival/transit_journey.gd").new(self)
 @onready var player_motion := preload("res://scripts/journey/player_motion.gd").new(self)
 @onready var learning_exercises := preload("res://scripts/ui/learning_exercises.gd").new(self)
@@ -51,10 +56,15 @@ var rain_audio: AudioStreamPlayer
 var in_lobby := false
 var phone_delay := -1.0
 var phone_audio: AudioStreamPlayer
+const TAO_BUZZ_SECONDS := 0.9
+var tao_buzz: AudioStreamPlayer
+var tao_alert_text := ""
+var tao_alert_version := 0
 const MaglevPhase = preload("res://scripts/chapter_01_arrival/transit_journey.gd").MaglevPhase
 var maglev_phase := MaglevPhase.TICKET
 var attendant_voice: AudioStreamPlayer
 var walking_music_db := -14.0
+var regional_audio := preload("res://scripts/journey/regional_audio.gd").new()
 const LocationCaption := preload("res://scripts/ui/location_caption.gd")
 const Ruby := preload("res://scripts/ui/pinyin_line.gd")
 const Flashcard := preload("res://scripts/ui/vocab_flashcard.gd")
@@ -82,6 +92,7 @@ var page := 0
 var book_only := false
 var review_location := "Tea Lane"
 var resume := false
+var preview_entry: Array = []
 var review_active := false
 var feedback: PanelContainer
 signal book_closed
@@ -105,6 +116,9 @@ func _ready() -> void:
 	music.finished.connect(music.play)
 	get_viewport().size_changed.connect(_center)
 	_center()
+	if is_scene_preview():
+		_start_scene_preview()
+		return
 	if book_only:
 		art.hide()
 		current = {"source":review_location}
@@ -118,11 +132,12 @@ func _ready() -> void:
 		# The previous route put counting after the exit. Resume before it if still untaught.
 		if book.route.stops[stop].source=="S06-exit" and not book.records.has("个"):
 			stop = book.route.stops.find_custom(func(s): return s.source=="S06")
-		art.avatar = book.avatar
-		art.traveller = Traveller.sheet(book.avatar,book.look)
+		_apply_saved_traveller()
 		art.feet.x = Art.zone(book.route.stops[stop].source)*640+52
 		art.picked = stop >= book.route.stops.find_custom(func(s): return s.source == "S06")
 		_enter()
+		if current.source=="S09-metro":
+			transit_journey.restore_longyang()
 		if book.file.get_value("book","checked_in",false):
 			stop = book.route.stops.size()
 			_set_lobby()
@@ -135,10 +150,67 @@ func _ready() -> void:
 		art.feet.x = Art.zone(book.route.stops[stop].source)*640+52
 		_bag()
 
+func is_scene_preview() -> bool:
+	return not preview_entry.is_empty()
+
+func _apply_saved_traveller() -> void:
+	art.avatar = book.avatar
+	art.traveller = Traveller.player_sheet(book.avatar,book.look)
+
+func _start_scene_preview() -> void:
+	# This instance loaded the current passport into its own ConfigFile. All
+	# subsequent changes go to that disposable object, never the campaign file.
+	book.memory_only = true
+	_apply_saved_traveller()
+	var mode: String = preview_entry[1]
+	var id: String = preview_entry[2]
+	art.face = 0
+	_music("night_gate")
+	match mode:
+		"arrival":
+			stop = book.route.stops.find_custom(func(entry): return entry.source==id)
+			if stop<0:
+				_preview_unavailable()
+				return
+			art.feet.x = Art.zone(id)*640+52
+			_enter()
+		"chapter", "airport":
+			if not chapter.stops.has(id):
+				_preview_unavailable()
+				return
+			stop = book.route.stops.size() if mode=="chapter" else book.route.stops.find_custom(func(entry): return entry.source=="S02-water")
+			chapter.game = self
+			chapter.active = true
+			chapter.enter(id)
+		"shop":
+			stop = book.route.stops.size()
+			hotel_journey.enter_night_shop()
+		_:
+			_preview_unavailable()
+			return
+	art.locations.sync_camera(art)
+	if not is_instance_valid(art.locations.current):
+		_preview_unavailable()
+		return
+	art.queue_redraw()
+	var strip := PreviewStrip.instantiate()
+	add_child(strip)
+	strip.get_node("Dock/SceneList").pressed.connect(_return_to_preview_picker)
+	if mode=="chapter" and id==chapter.PEARL_GATE.GATE:
+		chapter.preview_pearl_gate()
+
+func _preview_unavailable() -> void:
+	PreviewCatalog.notice = "This entrance is unavailable in this build."
+	call_deferred("_return_to_preview_picker")
+
+func _return_to_preview_picker() -> void:
+	get_tree().change_scene_to_file(PREVIEW_PICKER)
+
 func _center() -> void:
 	position = ((get_viewport_rect().size - Vector2(640,360))/2).floor()
 
 func _music(track: String) -> void:
+	regional_audio.leave(self)
 	walking_music_db = -4.0 if track=="rain" else (-9.0 if track=="night_gate" else -14.0)
 	music.volume_db = walking_music_db
 	if track=="rain":
@@ -152,6 +224,7 @@ func _music(track: String) -> void:
 	music.play()
 
 func _clear() -> void:
+	_dismiss_tao_alert()
 	ui.position = Vector2.ZERO
 	if is_instance_valid(feedback):
 		feedback.queue_free()
@@ -346,29 +419,34 @@ func _choose(index: int, introduction := false) -> void:
 
 func _bubble_guide() -> void:
 	_clear()
-	_panel(Rect2(116,116,408,218))
-	_label(book.route.bubbles.title,Rect2(126,125,388,22),13,MINT)
+	_panel(Rect2(116,81,408,253))
+	_label(book.route.bubbles.title,Rect2(126,90,388,22),13,MINT)
 	var icons := Control.new()
 	icons.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ui.add_child(icons)
-	var kinds := ["orange","blue","white","arrow"]
+	var kinds := ["orange","blue","white","glint","path"]
 	icons.draw.connect(func():
 		for i in kinds.size():
-			if kinds[i]=="arrow":
-				Art.chevron(icons,Vector2(143,269),Color.WHITE)
+			var at := Vector2(143,132+i*35)
+			if kinds[i] in ["glint","path"]:
+				Cues.paint(icons,at,Cues.GLINT if kinds[i]=="glint" else Cues.PATH)
 			else:
-				Art.draw_bubble(icons,Vector2(143,167+i*35),kinds[i])
+				Art.draw_bubble(icons,at,kinds[i])
 	)
 	for i in kinds.size():
 		var kind: String = kinds[i]
-		var y := 154+i*35
+		var y := 119+i*35
 		_label(kind.capitalize(),Rect2(161,y,62,26),12,Art.BUBBLE_COLORS.get(kind,Color.WHITE))
 		_label(book.route.bubbles[kind],Rect2(233,y-4,273,34),12)
 		(ui.get_child(-1) as Label).horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	_button("Got it",Rect2(417,297,88,26),_hud,true)
 
+const WATER_POINT := "Environment/pudong_rest_area/Environment/WaterDispenser/"
+const ARRIVAL_DOOR := "Environment/pudong_rest_area/Environment/Onward/"
+
 func _enter() -> void:
 	art.day.exits = []
+	art.day.return_gate = null
 	current = book.route.stops[stop].duplicate()
 	current.x += Art.zone(current.source)*640
 	book.remember(current.source)
@@ -376,7 +454,10 @@ func _enter() -> void:
 	art.room = "S05" if current.source in ["S06","S06-exit"] else current.source
 	var authored_target := art.location_point("Objectives/"+str(current.source).replace("-","_"),Vector2(current.x,231))
 	current.x = authored_target.x
-	if current.source=="S03":
+	if current.source=="S02":
+		art.feet = art.location_point("SpawnPoints/JetBridge",art.feet)
+		art.face = 3
+	elif current.source=="S03":
 		art.traffic.queue_progress = 0
 		var line_end := art.location_point("NPCs/QueueEnd",Vector2(2096,325))
 		current.x = line_end.x
@@ -388,8 +469,12 @@ func _enter() -> void:
 		art.feet = art.location_point("SpawnPoints/InformationArrival",Vector2(2201,250))
 	elif current.source=="S05":
 		art.feet = art.location_point("SpawnPoints/Initial",Vector2(2880,620))
-	elif current.source=="S02-water" and art.feet.x>640:
-		art.feet = art.location_point("SpawnPoints/RestAreaArrival",Vector2(694,246))
+	elif current.source=="S02-water":
+		var tap := art.location_point(WATER_POINT+"Approach",authored_target)
+		current.x = tap.x
+		current.y = tap.y
+		if art.feet.x>640:
+			art.feet = art.location_point("SpawnPoints/RestAreaArrival",Vector2(694,246))
 	if current.source=="S07" and not book.records.has("四十"):
 		current.at_guide = true
 		current.objective = book.route.maglev_fare.guide_objective
@@ -423,6 +508,7 @@ func _hud() -> void:
 		if attendant != null:
 			art.attendant_feet = art.locations.dialogue_position(attendant)
 	music.volume_db = walking_music_db
+	art.marker_cue = Cues.objective(current,art)
 	art.marker = 0 if current.source=="S02" else current.x
 	if current.source in ["S05","S06","S06-exit"]:
 		art.marker_y = 100.0 if current.source=="S06-exit" else 350.0
@@ -431,9 +517,14 @@ func _hud() -> void:
 	if current.source=="S02":
 		art.marker_y = 190
 	elif current.source=="S02-water":
-		art.marker_y = 229 if current.get("filled",false) else 169
+		var prefix := ARRIVAL_DOOR if current.get("filled",false) else WATER_POINT
+		var place := art.location_point(prefix+"Indicator",Vector2(current.x,110))
+		art.marker = place.x
+		art.marker_y = place.y + 58.0
 	elif art.room in ["S09-metro","S09-exit"]:
 		art.marker_y = 206 if art.reader.state=="ticket" else 168
+	elif art.room==transit_journey.LONGYANG_PLATFORM:
+		art.marker_y = current.y
 	if current.source == "S09-hotel":
 		art.marker_y = 128 if in_lobby else 184
 	elif current.source in ["S03","S04"]:
@@ -468,7 +559,7 @@ func _hud() -> void:
 	checkpoint.prepare(self)
 	var objective := Label.new()
 	objective.name = "Objective"
-	objective.text = "Walk toward arrivals" if current.source=="S02" else current.objective
+	objective.text = current.objective
 	if current.source=="S02-water" and art.feet.x<640:
 		objective.text = book.route.arrival_steps.gate
 	if not checkpoint.boss.is_empty():
@@ -514,10 +605,14 @@ func _phone() -> void:
 	phone_apps.open(self)
 
 func _toggle_phone_sound() -> void:
+	if is_scene_preview():
+		return
 	Sound.toggle()
 	_phone()
 
 func _switch_voice(voice: String) -> void:
+	if is_scene_preview():
+		return
 	var config := ConfigFile.new()
 	config.load("user://pronunciation.cfg")
 	var voices := ["female","male","both"]
@@ -559,16 +654,26 @@ func _menu() -> void:
 func _near() -> bool:
 	return interactions._near()
 
+func _input(event: InputEvent) -> void:
+	if is_scene_preview() and event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		if is_instance_valid(chapter.station_arrival_view):
+			chapter.station_arrival_view.skip_shot()
+		else:
+			_return_to_preview_picker()
+
 func _unhandled_input(event: InputEvent) -> void:
 	player_motion.handle_input(event)
 
 func _process(delta: float) -> void:
 	player_motion.tick(delta)
+	regional_audio.tick(self,delta)
 
 func _meet_attendant() -> void:
 	_clear()
-	art.face = 2
-	var target := art.feet - Vector2(19,32)
+	# Meet face to face in the narrow aisle, not one tile up on the wall.
+	art.face = 3
+	var target := art.feet + Vector2(37,0)
 	var approach := create_tween()
 	art.attendant_walking = true
 	approach.tween_property(art,"attendant_feet",target,art.attendant_feet.distance_to(target)/85.0)
@@ -632,16 +737,16 @@ func _question(after_action := false) -> void:
 		return
 	var line: Array = current.cards[card].duplicate()
 	line[0] = line[0].replace("{name}",book.player_name if book.player_name else "traveller")
-	if not after_action and ((current.source=="S02" and card==1) or line[1]=="快"):
-		var action_key := "boarding_pass" if line[1]=="谢谢" else "child"
+	if current.source=="S08" and line[1]=="快":
+		maglev_lesson.window(line,after_action)
+	elif not after_action and current.source=="S02" and card==1:
 		_panel(Rect2(100,247,440,88))
-		_label(book.route.arrival_steps[action_key],Rect2(112,254,416,30),13)
+		_label(book.route.arrival_steps.boarding_pass,Rect2(112,254,416,30),13)
 		_button("Continue",Rect2(416,295,112,30),_question.bind(true),true)
 	elif line[1] == "particle":
 		_beat(line[0],_teach.bind(line[2],""),"Learn word")
 	elif line[1] == "service":
-		art.serving = true
-		_beat(line[0],_service_offer)
+		maglev_lesson.approach(line[0])
 	elif line.size() > 3:
 		_panel(Rect2(53,232,534,105))
 		_label("PASSPORT OFFICER" if current.source=="S03" else ("CLERK" if current.source=="S04" else "RECEPTIONIST"),Rect2(65,238,510,20),12,MINT)
@@ -663,25 +768,11 @@ func _question(after_action := false) -> void:
 			var pattern: Dictionary = book.route.patterns[line[0]]
 			_panel(Rect2(88,211,464,125))
 			_annotated_dialogue(line[0],book.records.keys(),Rect2(99,218,442,70),19,12)
-			if line[1] != "快":
-				_button("Grammar",Rect2(104,294,115,30),_pattern_note.bind(pattern))
+			_button("Grammar",Rect2(104,294,115,30),_pattern_note.bind(pattern))
 		else:
 			_panel(Rect2(53,241,534,96))
 			_label(line[0],Rect2(65,246,510,48),14)
-		if line[1] == "快":
-			_listen("真快",Rect2(255,294,34,26),true)
-		if line[1] == "快":
-			_button("Continue",Rect2(386,294,148,30),_mandatory_pattern.bind(book.route.patterns[line[0]],line[1],line[2]),true)
-		else:
-			_button("Learn word",Rect2(386,294,148,30),_teach.bind(line[1],line[2]),true)
-
-func _mandatory_pattern(pattern: Dictionary, word: String, prompt: String) -> void:
-	_clear()
-	_panel(Rect2(53,169,534,168))
-	_ruby("真快！",Rect2(65,178,510,48),24,13,pattern.reading)
-	_label("So fast!",Rect2(65,229,510,23),14)
-	_label("Put 真 (zhēn) before an adjective to express emphasis or surprise.",Rect2(75,255,490,40),13)
-	_button("Continue",Rect2(386,301,148,28),_teach.bind(word,prompt),true)
+		_button("Learn word",Rect2(386,294,148,30),_teach.bind(line[1],line[2]),true)
 
 func _pattern_note(pattern: Dictionary) -> void:
 	_note(pattern.literal,pattern.rule,_question.bind(true),"Back")
@@ -701,63 +792,6 @@ func _example(word: String) -> void:
 	_label(lesson.meaning,Rect2(108,245,424,22),15)
 	_literal(lesson.literal,269)
 	_button("Try it",Rect2(410,294,120,30),_recall.bind(word,lesson.prompt,_next),true)
-
-func _service_offer() -> void:
-	_clear()
-	var meal: Dictionary = book.route.service
-	_panel(Rect2(53,214,534,123))
-	_label("WAITER",Rect2(65,218,510,19),12,MINT)
-	var known := book.understood(meal.offer)
-	_annotated_dialogue(known.line,meal.offer,Rect2(65,237,510,58),18,11)
-	_button("Listen in",Rect2(412,297,157,32),_hesitate,true)
-
-func _hesitate() -> void:
-	_clear()
-	art.awkward = art.elapsed
-	await get_tree().create_timer(1.65).timeout
-	art.awkward = -1.0
-	_whisper()
-
-func _whisper() -> void:
-	art.service_start = minf(art.service_start,art.elapsed-1.15)
-	art.whispering = true
-	_clear()
-	var meal: Dictionary = book.route.service
-	_beat(meal.whisper,_translate_offer)
-
-func _translate_offer() -> void:
-	_note("SEATMATE",book.route.service.translation,_tip)
-
-func _tip() -> void:
-	_queue_vocab(["要","不","面包"],0,_offer_lesson)
-
-func _offer_lesson() -> void:
-	lessons.start(self,"offer",_service_choices)
-
-func _service_choices() -> void:
-	art.whispering = false
-	_clear()
-	_panel(Rect2(27,221,586,116))
-	_label("Choose a complete Mandarin reply to the attendant.",Rect2(45,226,550,22),14,MINT)
-	var responses: Array = book.route.service.responses
-	for i in responses.size():
-		var reply: Dictionary = responses[i]
-		var x := 39+189*i
-		var button := _word_button(reply.line,Rect2(x,253,184,48),_service_reply.bind(reply),false,reply.meaning,reply.reading)
-		if i==0:
-			tile_focus = button
-		_label(reply.meaning,Rect2(x,302,184,27),13)
-
-func _service_reply(reply: Dictionary) -> void:
-	_clear()
-	_panel(Rect2(53,215,534,122))
-	_ruby(reply.line,Rect2(65,221,510,42),19,12,reply.reading)
-
-	_button("Continue",Rect2(397,295,134,32),_beat.bind(reply.result,_end_service,"Longyang Road"),true)
-
-func _end_service() -> void:
-	art.serving = false
-	_next()
 
 func _teach(word: String, prompt: String) -> void:
 	var particle: bool = book.route.particles.has(word)
@@ -782,18 +816,18 @@ func _drink(value: String) -> void:
 
 func _leave_dispenser() -> void:
 	current.filled = true
-	current.x = 1888
+	var onward := art.location_point(ARRIVAL_DOOR+"Approach",Vector2(1888,250))
+	current.x = onward.x
+	current.y = onward.y
 	current.objective = book.route.arrival_steps.junction
 	_hud()
 
-func _route_choice() -> void:
-	_clear()
-	_panel(Rect2(142,241,356,96))
-	_label(book.route.arrival_steps.routes,Rect2(150,250,340,27),13)
-	_back(Vector2(154,290),_hud)
-	_button("Via gallery",Rect2(196,288,125,28),_before_exit.bind(_visit_gallery))
-	_button("To immigration",Rect2(330,288,152,28),_before_exit.bind(_next),true)
+func _follow_arrivals_sign() -> void:
+	# This door is the single route to the T2 guide and the passport hall.
+	# Vocabulary review can still appear; it cannot change the destination.
+	_before_exit(_next)
 
+# Standalone optional gallery preview. Not part of the first-run airport route.
 func _visit_gallery() -> void:
 	_clear()
 	fade.cross(func():
@@ -878,13 +912,6 @@ func _match_translation(word: String) -> void:
 func _show_matches() -> void:
 	learning_exercises._show_matches()
 
-const RECALL_CLOZES := {
-	"去":["我＿＿豫园。","wǒ _ yù yuán _","I’m going to Yu Garden."],
-	"在":["我＿＿上海。","wǒ _ shàng hǎi _","I’m in Shanghai."],
-	"正在":["我＿＿看鱼。","wǒ _ _ kàn yú _","I’m watching the fish right now."],
-	"水":["我要喝＿＿。","wǒ yào hē _ _","I want to drink water."],
-	"票":["这是我的＿＿。","zhè shì wǒ de _ _","This is my ticket."]
-}
 
 func _cross_exit(change: Callable, seconds := 0.18) -> void:
 	_before_exit(func():
@@ -901,23 +928,66 @@ func _exit_practice(words: Array, index: int, next: Callable) -> void:
 func _fill_blank(word: String, sentence: Array, done: Callable) -> void:
 	vocabulary_review._fill_blank(word,sentence,done)
 
-func _tao_message(message: String, next: Callable) -> void:
+func _dismiss_tao_alert() -> void:
+	if tao_alert_text.is_empty():
+		return
+	tao_alert_version += 1
+	tao_alert_text = ""
+	_finish_tao_buzz()
+
+func _finish_tao_buzz() -> void:
+	art.phone_buzzing = false
+	if is_instance_valid(tao_buzz):
+		tao_buzz.stop()
+		tao_buzz.queue_free()
+	tao_buzz = null
+
+func _tao_message(message: String, next: Callable, resume_open := false) -> void:
+	# The authored sequence only requests its next message after Continue.
+	if message == tao_alert_text:
+		return
 	_clear()
-	art.phone_buzz_until = art.elapsed+0.9
-	var buzz := AudioStreamPlayer.new()
-	buzz.stream = preload("res://assets/audio/sfx/pocket_buzz.wav")
-	buzz.volume_db = -18
-	add_child(buzz)
-	buzz.finished.connect(buzz.queue_free)
-	buzz.play()
-	_panel(Rect2(158,214,315,112))
+	tao_alert_text = message
+	tao_alert_version += 1
+	var version := tao_alert_version
+	if resume_open:
+		# Continue a delivered, unacknowledged message without a second buzz.
+		_show_tao_message(message,next,version)
+		return
+	var room := art.room
+	var stage: String = chapter.stage
+	art.phone_buzzing = true
+	tao_buzz = AudioStreamPlayer.new()
+	tao_buzz.name = "LinTaoPocketBuzz"
+	tao_buzz.stream = preload("res://assets/audio/sfx/pocket_buzz.wav")
+	tao_buzz.volume_db = -18
+	add_child(tao_buzz)
+	tao_buzz.play()
+	await get_tree().create_timer(TAO_BUZZ_SECONDS,false).timeout
+	if version != tao_alert_version:
+		return
+	if art.room != room or chapter.stage != stage:
+		_dismiss_tao_alert()
+		return
+	_finish_tao_buzz()
+	_show_tao_message(message,next,version)
+
+func _show_tao_message(message: String, next: Callable, version: int) -> void:
+	# Keep the crest and the player’s face clear when looking back down Wumen Bridge.
+	var top := 232 if chapter.stage==chapter.suzhou.AFTERGLOW else 214
+	_panel(Rect2(158,top,315,112))
 	var tail := Polygon2D.new()
-	tail.polygon = PackedVector2Array([Vector2(180,324),Vector2(202,324),Vector2(180,339)])
+	tail.polygon = PackedVector2Array([Vector2(180,top+110),Vector2(202,top+110),Vector2(180,top+125)])
 	tail.color = Color("#08090beb")
 	ui.add_child(tail)
-	_label("LIN TAO",Rect2(176,220,280,17),11,MINT)
-	_label(message,Rect2(170,238,288,45),13)
-	_button("Continue",Rect2(357,291,98,25),next,true)
+	_label("LIN TAO",Rect2(176,top+6,280,17),11,MINT)
+	_label(message,Rect2(170,top+24,288,45),13)
+	chat_primary = _button("Continue",Rect2(357,top+77,98,25),func():
+		if version != tao_alert_version:
+			return
+		_clear()
+		next.call()
+	,true)
 
 func _recall(word: String, prompt: String, done: Callable, question: Array = []) -> void:
 	vocabulary_review._recall(word,prompt,done,question)
@@ -1004,10 +1074,13 @@ func _next() -> void:
 func _next_stop() -> void:
 	stop += 1
 	if stop < book.route.stops.size():
-		if maglev_phase == MaglevPhase.CABIN:
+		var from_maglev := maglev_phase == MaglevPhase.CABIN
+		if from_maglev:
 			art.feet = Vector2(54,250)
 			maglev_phase = MaglevPhase.TICKET
 		_enter()
+		if from_maglev and current.source=="S09-metro":
+			transit_journey._line2_approach()
 	else:
 		_hotel()
 
@@ -1398,8 +1471,8 @@ func _sentence_feedback(correct: bool, sentence: String, reading: String, done: 
 func _bag_water_hint() -> void:
 	airport_encounters._bag_water_hint()
 
-func _bag_response_order(prompt: String, tiles: Array, word: String, done: Callable) -> void:
-	learning_exercises._bag_response_order(prompt,tiles,word,done)
+func _bag_response_order(prompt: String, tiles: Array, word: String, done: Callable, alternatives: Array = []) -> void:
+	learning_exercises._bag_response_order(prompt,tiles,word,done,alternatives)
 
 
 # Contextual dialogue: only learned words receive readings and aligned glosses.

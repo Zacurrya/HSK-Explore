@@ -1,0 +1,452 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="TileSet" path="res://assets/tilesets/shanghai_metro_finishes.tres" id="Finish"]
+[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="Noto"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Person"]
+[ext_resource type="PackedScene" path="res://scenes/shared/metro_fixtures/stainless_gate_shell_3d.tscn" id="Gate"]
+[ext_resource type="PackedScene" path="res://scenes/shared/metro_fixtures/three_seat_metro_bench_3d.tscn" id="Bench"]
+[ext_resource type="PackedScene" path="res://scenes/shared/metro_fixtures/glazed_concourse_railing_3d.tscn" id="Rail"]
+
+[node name="MetroFinishesPreview" type="Node2D"]
+texture_filter = 1
+
+[node name="Composition" type="Node2D" parent="."]
+
+[node name="Background" type="ColorRect" parent="Composition"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 740.0
+offset_bottom = 380.0
+mouse_filter = 2
+color = Color(0.14118, 0.21961, 0.24314, 1)
+
+[node name="MatteEnamel" type="ColorRect" parent="Composition"]
+offset_left = 0.0
+offset_top = 54.0
+offset_right = 740.0
+offset_bottom = 183.0
+mouse_filter = 2
+color = Color(0.70588, 0.75294, 0.71765, 1)
+
+[node name="LowWall" type="ColorRect" parent="Composition"]
+offset_left = 0.0
+offset_top = 156.0
+offset_right = 740.0
+offset_bottom = 186.0
+mouse_filter = 2
+color = Color(0.53725, 0.61176, 0.58039, 1)
+
+[node name="WallSeal0" type="ColorRect" parent="Composition"]
+offset_left = 38.0
+offset_top = 54.0
+offset_right = 39.0
+offset_bottom = 156.0
+mouse_filter = 2
+color = Color(0.63529, 0.68627, 0.64706, 1)
+
+[node name="WallSeal1" type="ColorRect" parent="Composition"]
+offset_left = 86.0
+offset_top = 54.0
+offset_right = 87.0
+offset_bottom = 156.0
+mouse_filter = 2
+color = Color(0.63529, 0.68627, 0.64706, 1)
+
+[node name="WallSeal2" type="ColorRect" parent="Composition"]
+offset_left = 134.0
+offset_top = 54.0
+offset_right = 135.0
+offset_bottom = 156.0
+mouse_filter = 2
+color = Color(0.63529, 0.68627, 0.64706, 1)
+
+[node name="WallSeal3" type="ColorRect" parent="Composition"]
+offset_left = 182.0
+offset_top = 54.0
+offset_right = 183.0
+offset_bottom = 156.0
+mouse_filter = 2
+color = Color(0.63529, 0.68627, 0.64706, 1)
+
+[node name="WallSeal4" type="ColorRect" parent="Composition"]
+offset_left = 230.0
+offset_top = 54.0
+offset_right = 231.0
+offset_bottom = 156.0
+mouse_filter = 2
+color = Color(0.63529, 0.68627, 0.64706, 1)
+
+[node name="WallSeal5" type="ColorRect" parent="Composition"]
+offset_left = 278.0
+offset_top = 54.0
+offset_right = 279.0
+offset_bottom = 156.0
+mouse_filter = 2
+color = Color(0.63529, 0.68627, 0.64706, 1)
+
+[node name="WallSeal6" type="ColorRect" parent="Composition"]
+offset_left = 326.0
+offset_top = 54.0
+offset_right = 327.0
+offset_bottom = 156.0
+mouse_filter = 2
+color = Color(0.63529, 0.68627, 0.64706, 1)
+
+[node name="WallSeal7" type="ColorRect" parent="Composition"]
+offset_left = 374.0
+offset_top = 54.0
+offset_right = 375.0
+offset_bottom = 156.0
+mouse_filter = 2
+color = Color(0.63529, 0.68627, 0.64706, 1)
+
+[node name="WallSeal8" type="ColorRect" parent="Composition"]
+offset_left = 422.0
+offset_top = 54.0
+offset_right = 423.0
+offset_bottom = 156.0
+mouse_filter = 2
+color = Color(0.63529, 0.68627, 0.64706, 1)
+
+[node name="WallSeal9" type="ColorRect" parent="Composition"]
+offset_left = 470.0
+offset_top = 54.0
+offset_right = 471.0
+offset_bottom = 156.0
+mouse_filter = 2
+color = Color(0.63529, 0.68627, 0.64706, 1)
+
+[node name="WallSeal10" type="ColorRect" parent="Composition"]
+offset_left = 518.0
+offset_top = 54.0
+offset_right = 519.0
+offset_bottom = 156.0
+mouse_filter = 2
+color = Color(0.63529, 0.68627, 0.64706, 1)
+
+[node name="WallSeal11" type="ColorRect" parent="Composition"]
+offset_left = 566.0
+offset_top = 54.0
+offset_right = 567.0
+offset_bottom = 156.0
+mouse_filter = 2
+color = Color(0.63529, 0.68627, 0.64706, 1)
+
+[node name="WallSeal12" type="ColorRect" parent="Composition"]
+offset_left = 614.0
+offset_top = 54.0
+offset_right = 615.0
+offset_bottom = 156.0
+mouse_filter = 2
+color = Color(0.63529, 0.68627, 0.64706, 1)
+
+[node name="WallSeal13" type="ColorRect" parent="Composition"]
+offset_left = 662.0
+offset_top = 54.0
+offset_right = 663.0
+offset_bottom = 156.0
+mouse_filter = 2
+color = Color(0.63529, 0.68627, 0.64706, 1)
+
+[node name="Ceiling" type="ColorRect" parent="Composition"]
+offset_left = 0.0
+offset_top = 15.0
+offset_right = 740.0
+offset_bottom = 48.0
+mouse_filter = 2
+color = Color(0.34510, 0.42353, 0.44314, 1)
+
+[node name="ShadowSlot0" type="ColorRect" parent="Composition"]
+offset_left = 22.0
+offset_top = 25.0
+offset_right = 126.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0.22745, 0.30980, 0.33333, 1)
+
+[node name="LightBar0" type="ColorRect" parent="Composition"]
+offset_left = 25.0
+offset_top = 26.0
+offset_right = 123.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(0.85882, 0.85882, 0.80392, 1)
+
+[node name="ShadowSlot1" type="ColorRect" parent="Composition"]
+offset_left = 166.0
+offset_top = 25.0
+offset_right = 270.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0.22745, 0.30980, 0.33333, 1)
+
+[node name="LightBar1" type="ColorRect" parent="Composition"]
+offset_left = 169.0
+offset_top = 26.0
+offset_right = 267.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(0.85882, 0.85882, 0.80392, 1)
+
+[node name="ShadowSlot2" type="ColorRect" parent="Composition"]
+offset_left = 310.0
+offset_top = 25.0
+offset_right = 414.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0.22745, 0.30980, 0.33333, 1)
+
+[node name="LightBar2" type="ColorRect" parent="Composition"]
+offset_left = 313.0
+offset_top = 26.0
+offset_right = 411.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(0.85882, 0.85882, 0.80392, 1)
+
+[node name="ShadowSlot3" type="ColorRect" parent="Composition"]
+offset_left = 454.0
+offset_top = 25.0
+offset_right = 558.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0.22745, 0.30980, 0.33333, 1)
+
+[node name="LightBar3" type="ColorRect" parent="Composition"]
+offset_left = 457.0
+offset_top = 26.0
+offset_right = 555.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(0.85882, 0.85882, 0.80392, 1)
+
+[node name="ShadowSlot4" type="ColorRect" parent="Composition"]
+offset_left = 598.0
+offset_top = 25.0
+offset_right = 702.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0.22745, 0.30980, 0.33333, 1)
+
+[node name="LightBar4" type="ColorRect" parent="Composition"]
+offset_left = 601.0
+offset_top = 26.0
+offset_right = 699.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(0.85882, 0.85882, 0.80392, 1)
+
+[node name="Skirting" type="ColorRect" parent="Composition"]
+offset_left = 0.0
+offset_top = 159.0
+offset_right = 740.0
+offset_bottom = 168.0
+mouse_filter = 2
+color = Color(0.40392, 0.49412, 0.46667, 1)
+
+[node name="WalkableStone" type="TileMapLayer" parent="Composition"]
+tile_map_data = PackedByteArray("AAAAAAUAAAAHAAAAAAAAAAYAAAAGAAAAAAAAAAcAAAAGAAAAAAAAAAgAAAAHAAAAAAAAAAkAAAAGAAAAAAAAAAoAAAAGAAAAAAAAAAsAAAAHAAAAAAABAAUAAAAFAAAAAAABAAYAAAAEAAAAAAABAAcAAAABAAAAAAABAAgAAAAFAAAAAAABAAkAAAAAAAAAAAABAAoAAAACAAAAAAABAAsAAAAFAAAAAAACAAUAAAAFAAAAAAACAAYAAAACAAAAAAACAAcAAAAAAAAAAAACAAgAAAAFAAAAAAACAAkAAAABAAAAAAACAAoAAAAEAAAAAAACAAsAAAAFAAAAAAADAAUAAAAHAAAAAAADAAYAAAAGAAAAAAADAAcAAAAGAAAAAAADAAgAAAAHAAAAAAADAAkAAAAGAAAAAAADAAoAAAAGAAAAAAADAAsAAAAHAAAAAAAEAAUAAAAFAAAAAAAEAAYAAAADAAAAAAAEAAcAAAADAAAAAAAEAAgAAAAFAAAAAAAEAAkAAAADAAAAAAAEAAoAAAADAAAAAAAEAAsAAAAFAAAAAAAFAAUAAAAFAAAAAAAFAAYAAAABAAAAAAAFAAcAAAACAAAAAAAFAAgAAAAFAAAAAAAFAAkAAAAEAAAAAAAFAAoAAAAAAAAAAAAFAAsAAAAFAAAAAAAGAAUAAAAHAAAAAAAGAAYAAAAGAAAAAAAGAAcAAAAGAAAAAAAGAAgAAAAHAAAAAAAGAAkAAAAGAAAAAAAGAAoAAAAGAAAAAAAGAAsAAAAHAAAAAAAHAAUAAAAFAAAAAAAHAAYAAAACAAAAAAAHAAcAAAAAAAAAAAAHAAgAAAAFAAAAAAAHAAkAAAABAAAAAAAHAAoAAAAEAAAAAAAHAAsAAAAFAAAAAAAIAAUAAAAFAAAAAAAIAAYAAAAAAAAAAAAIAAcAAAAEAAAAAAAIAAgAAAAFAAAAAAAIAAkAAAACAAAAAAAIAAoAAAABAAAAAAAIAAsAAAAFAAAAAAAJAAUAAAAFAAIAAAAJAAYAAAADAAIAAAAJAAcAAAADAAIAAAAJAAgAAAAFAAIAAAAJAAkAAAADAAIAAAAJAAoAAAADAAIAAAAJAAsAAAAFAAIAAAAKAAUAAAAFAAEAAAAKAAYAAAABAAEAAAAKAAcAAAACAAEAAAAKAAgAAAAFAAEAAAAKAAkAAAAEAAEAAAAKAAoAAAAAAAEAAAAKAAsAAAAFAAEAAAALAAUAAAAFAAEAAAALAAYAAAAEAAEAAAALAAcAAAABAAEAAAALAAgAAAAFAAEAAAALAAkAAAAAAAEAAAALAAoAAAACAAEAAAALAAsAAAAFAAEAAAAMAAUAAAAHAAEAAAAMAAYAAAAGAAEAAAAMAAcAAAAGAAEAAAAMAAgAAAAHAAEAAAAMAAkAAAAGAAEAAAAMAAoAAAAGAAEAAAAMAAsAAAAHAAEAAAANAAUAAAAFAAEAAAANAAYAAAAAAAEAAAANAAcAAAAEAAEAAAANAAgAAAAFAAEAAAANAAkAAAACAAEAAAANAAoAAAABAAEAAAANAAsAAAAFAAEAAAAOAAUAAAAFAAEAAAAOAAYAAAADAAEAAAAOAAcAAAADAAEAAAAOAAgAAAAFAAEAAAAOAAkAAAADAAEAAAAOAAoAAAADAAEAAAAOAAsAAAAFAAEAAAAPAAUAAAAHAAEAAAAPAAYAAAAGAAEAAAAPAAcAAAAGAAEAAAAPAAgAAAAHAAEAAAAPAAkAAAAGAAEAAAAPAAoAAAAGAAEAAAAPAAsAAAAHAAEAAAAQAAUAAAAFAAEAAAAQAAYAAAAEAAEAAAAQAAcAAAABAAEAAAAQAAgAAAAFAAEAAAAQAAkAAAAAAAEAAAAQAAoAAAACAAEAAAAQAAsAAAAFAAEAAAARAAUAAAAFAAEAAAARAAYAAAACAAEAAAARAAcAAAAAAAEAAAARAAgAAAAFAAEAAAARAAkAAAABAAEAAAARAAoAAAAEAAEAAAARAAsAAAAFAAEAAAASAAUAAAAHAAEAAAASAAYAAAAGAAEAAAASAAcAAAAGAAEAAAASAAgAAAAHAAEAAAASAAkAAAAGAAEAAAASAAoAAAAGAAEAAAASAAsAAAAHAAEAAAATAAUAAAAFAAEAAAATAAYAAAADAAEAAAATAAcAAAADAAEAAAATAAgAAAAFAAEAAAATAAkAAAADAAEAAAATAAoAAAADAAEAAAATAAsAAAAFAAEAAAAUAAUAAAAFAAEAAAAUAAYAAAABAAEAAAAUAAcAAAACAAEAAAAUAAgAAAAFAAEAAAAUAAkAAAAEAAEAAAAUAAoAAAAAAAEAAAAUAAsAAAAFAAEAAAAVAAUAAAAHAAEAAAAVAAYAAAAGAAEAAAAVAAcAAAAGAAEAAAAVAAgAAAAHAAEAAAAVAAkAAAAGAAEAAAAVAAoAAAAGAAEAAAAVAAsAAAAHAAEAAAAWAAUAAAAFAAEAAAAWAAYAAAACAAEAAAAWAAcAAAAAAAEAAAAWAAgAAAAFAAEAAAAWAAkAAAABAAEAAAAWAAoAAAAEAAEAAAAWAAsAAAAFAAEAAAAXAAUAAAAFAAEAAAAXAAYAAAAAAAEAAAAXAAcAAAAEAAEAAAAXAAgAAAAFAAEAAAAXAAkAAAACAAEAAAAXAAoAAAABAAEAAAAXAAsAAAAFAAEAAAA=")
+tile_set = ExtResource("Finish")
+
+[node name="TactileNetwork" type="TileMapLayer" parent="Composition"]
+tile_map_data = PackedByteArray("AAABAAkAAAALAAQAAAACAAkAAAAAAAQAAAADAAkAAAAAAAQAAAAEAAkAAAAAAAQAAAAFAAcAAAALAAQAAAAFAAgAAAABAAQAAAAFAAkAAAAJAAQAAAAGAAkAAAAAAAQAAAAHAAkAAAAAAAQAAAAIAAkAAAAAAAQAAAAJAAkAAAAAAAQAAAAKAAkAAAAAAAQAAAALAAkAAAAAAAQAAAAMAAYAAAALAAQAAAAMAAcAAAABAAQAAAAMAAgAAAABAAQAAAAMAAkAAAAJAAQAAAANAAkAAAAAAAQAAAAOAAkAAAAAAAQAAAAPAAkAAAAAAAQAAAAQAAkAAAAAAAQAAAARAAcAAAALAAQAAAARAAgAAAABAAQAAAARAAkAAAAFAAQAAAA=")
+tile_set = ExtResource("Finish")
+
+[node name="SetbackAndQueue" type="TileMapLayer" parent="Composition"]
+tile_map_data = PackedByteArray("AAAOAAYAAAABAAUAAAAPAAYAAAAAAAUAAAAQAAYAAAAAAAUAAAARAAYAAAADAAUAAAASAAYAAAAEAAUAAAASAAcAAAAFAAUAAAASAAgAAAAIAAUAAAATAAYAAAAAAAUAAAAUAAYAAAAAAAUAAAAVAAYAAAACAAUAAAA=")
+tile_set = ExtResource("Finish")
+
+[node name="BenchContact" type="ColorRect" parent="Composition"]
+offset_left = 87.0
+offset_top = 183.0
+offset_right = 221.0
+offset_bottom = 188.0
+mouse_filter = 2
+color = Color(0.42353, 0.48235, 0.46275, 1)
+
+[node name="FirstReaderContact" type="ColorRect" parent="Composition"]
+offset_left = 254.0
+offset_top = 215.0
+offset_right = 292.0
+offset_bottom = 222.0
+mouse_filter = 2
+color = Color(0.42353, 0.48235, 0.46275, 1)
+
+[node name="SecondReaderContact" type="ColorRect" parent="Composition"]
+offset_left = 342.0
+offset_top = 215.0
+offset_right = 380.0
+offset_bottom = 222.0
+mouse_filter = 2
+color = Color(0.42353, 0.48235, 0.46275, 1)
+
+[node name="RailContact" type="ColorRect" parent="Composition"]
+offset_left = 452.0
+offset_top = 185.0
+offset_right = 571.0
+offset_bottom = 189.0
+mouse_filter = 2
+color = Color(0.42353, 0.48235, 0.46275, 1)
+
+[node name="HallBoard" type="ColorRect" parent="Composition"]
+offset_left = 25.0
+offset_top = 63.0
+offset_right = 237.0
+offset_bottom = 129.0
+mouse_filter = 2
+color = Color(0.14902, 0.22353, 0.26667, 1)
+
+[node name="LineTwoBadge" type="ColorRect" parent="Composition"]
+offset_left = 35.0
+offset_top = 72.0
+offset_right = 65.0
+offset_bottom = 93.0
+mouse_filter = 2
+color = Color(0.53333, 0.65098, 0.31373, 1)
+
+[node name="LineTwo" type="Label" parent="Composition"]
+offset_left = 44.0
+offset_top = 73.0
+offset_right = 74.0
+offset_bottom = 92.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Noto")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.11765, 0.18824, 0.15686, 1)
+text = "2"
+
+[node name="HallLabel" type="Label" parent="Composition"]
+offset_left = 75.0
+offset_top = 69.0
+offset_right = 227.0
+offset_bottom = 95.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Noto")
+theme_override_font_sizes/font_size = 16
+theme_override_colors/font_color = Color(0.92941, 0.94118, 0.89020, 1)
+text = "站厅  ·  Concourse"
+
+[node name="HallDirection" type="Label" parent="Composition"]
+offset_left = 35.0
+offset_top = 99.0
+offset_right = 236.0
+offset_bottom = 124.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Noto")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.89412, 0.91373, 0.83529, 1)
+text = "售票 / Tickets  ←"
+
+[node name="TransferBoard" type="ColorRect" parent="Composition"]
+offset_left = 365.0
+offset_top = 64.0
+offset_right = 615.0
+offset_bottom = 130.0
+mouse_filter = 2
+color = Color(0.14902, 0.22353, 0.26667, 1)
+
+[node name="LineTenBadge" type="ColorRect" parent="Composition"]
+offset_left = 375.0
+offset_top = 73.0
+offset_right = 406.0
+offset_bottom = 94.0
+mouse_filter = 2
+color = Color(0.69020, 0.60392, 0.73333, 1)
+
+[node name="LineTen" type="Label" parent="Composition"]
+offset_left = 382.0
+offset_top = 73.0
+offset_right = 413.0
+offset_bottom = 92.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Noto")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.14118, 0.15686, 0.22353, 1)
+text = "10"
+
+[node name="TransferLabel" type="Label" parent="Composition"]
+offset_left = 417.0
+offset_top = 70.0
+offset_right = 605.0
+offset_bottom = 95.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Noto")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.92941, 0.94118, 0.89020, 1)
+text = "换乘  ·  Transfer  →"
+
+[node name="TransferDestination" type="Label" parent="Composition"]
+offset_left = 377.0
+offset_top = 98.0
+offset_right = 606.0
+offset_bottom = 123.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Noto")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.89412, 0.91373, 0.83529, 1)
+text = "无障碍电梯 / Lift  →"
+
+[node name="Stage" type="SubViewportContainer" parent="."]
+z_index = 1
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Render" type="SubViewport" parent="Stage"]
+size = Vector2i(640, 360)
+transparent_bg = true
+own_world_3d = true
+handle_input_locally = false
+render_target_update_mode = 4
+
+[node name="Camera" type="Camera3D" parent="Stage/Render"]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5000000, 0, -0.5000000, 0.8660254, 0, 4.0000000, 6.9282032)
+projection = 1
+current = true
+size = 4.5
+
+[node name="Bench" parent="Stage/Render" instance=ExtResource("Bench")]
+position = Vector3(-2.08, 0, 0.17)
+rotation_degrees = Vector3(0, 6, 0)
+
+[node name="ReaderWest" parent="Stage/Render" instance=ExtResource("Gate")]
+position = Vector3(-0.58, 0, 0.58)
+rotation_degrees = Vector3(0, -8, 0)
+
+[node name="ReaderEast" parent="Stage/Render" instance=ExtResource("Gate")]
+position = Vector3(0.5, 0, 0.58)
+rotation_degrees = Vector3(0, -8, 0)
+
+[node name="GlazedRailWest" parent="Stage/Render" instance=ExtResource("Rail")]
+position = Vector3(2.36, 0, 0.06)
+
+[node name="GlazedRailReturn" parent="Stage/Render" instance=ExtResource("Rail")]
+position = Vector3(3.13, 0, 0.445)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="TravellerScale0" type="Sprite2D" parent="."]
+z_index = 2
+position = Vector2(226, 224)
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Person")
+region_enabled = true
+region_rect = Rect2(64, 384, 64, 96)
+
+[node name="TravellerScale1" type="Sprite2D" parent="."]
+z_index = 2
+position = Vector2(482, 223)
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Person")
+region_enabled = true
+region_rect = Rect2(0, 384, 64, 96)
+
+[node name="Note" type="Label" parent="."]
+z_index = 3
+offset_left = 14.0
+offset_top = 333.0
+offset_right = 491.0
+offset_bottom = 353.0
+theme_override_fonts/font = ExtResource("Noto")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.11, 0.19, 0.21, 1)
+text = "STYLE SAMPLE   •   flush floor + wayfinding + live fixture depth"

@@ -5,11 +5,13 @@ const RIDES := preload("res://assets/art/characters/story/lin_tao_rides.png")
 const WATERFRONT := preload("res://assets/art/props/waterfront.png")
 const PLATES := preload("res://assets/art/backgrounds/jiangnan.png")
 const HSR := preload("res://assets/art/props/high_speed_rail.png")
+const ExpressWindow := preload("res://scripts/chapter_03_suzhou/express_window.gd")
 var walks := preload("res://scripts/chapter_03_suzhou/district_navigation.gd").new()
 var district := preload("res://scripts/chapter_03_suzhou/district_art.gd").new()
 var suzhou := preload("res://scripts/chapter_03_suzhou/suzhou_art.gd").new()
 var departed := false
 var exits: Array = []
+var return_gate: Marker2D
 const METRO := preload("res://assets/art/props/shanghai_metro.png")
 const HOTEL := preload("res://assets/art/props/hotel_and_shop.png")
 const TERMINAL := preload("res://assets/art/props/airport_native.png")
@@ -21,6 +23,7 @@ var local_at := Vector2(365,250)
 var approaching := false
 var follow := Vector2.ZERO
 var walking := false
+var pedal_time := 0.0
 var direction := 1
 var npc: Array = []
 
@@ -32,7 +35,7 @@ func draw(a) -> void:
 		return
 	var time: float = a.elapsed-started
 	match a.room:
-		"day_dining","day_coffee","day_tea":
+		"day_dining","day_coffee","day_tea","day_suzhou_noodle_alley","day_suzhou_panmen","day_suzhou_wumen":
 			return
 		"day_street":
 			a.layout_chunk("shanghai_morning_street",street_layout.bind(a))
@@ -54,9 +57,9 @@ func draw(a) -> void:
 			district.paint(a)
 			return
 		"day_suzhou_garden","day_suzhou_pond":
-			suzhou.paint(a)
 			if not departed:
 				tao(a,follow,direction,int(time*10)%4 if walking else 0)
+			return # Native garden geometry; exits use the shared path markers.
 		"day_cycle":
 			a.layout_chunk("shanghai_cycleway",cycle_layout.bind(a))
 		"day_express":
@@ -238,12 +241,9 @@ func bullet(a,time: float) -> void:
 	if a.native_has("native_express"):
 		return
 	a.paint_rect(Rect2(0,0,640,360),Color("#1a1e29"))
-	var town := time >= 8
-	var view := PLATES if town else preload("res://assets/art/backgrounds/shanghai_riverside_panorama.png")
-	for i in 4:
+	for i in ExpressWindow.PANE_COUNT:
 		var x := 64+i*128
-		var start := int(fposmod(time*120+i*128,view.get_width()-128))
-		a._piece(Rect2(x,65,128,57),Rect2(start,135 if town else 108,128,57),view)
+		a._piece(Rect2(Vector2(x,65),ExpressWindow.PANE_SIZE),ExpressWindow.region(time,i),ExpressWindow.PANORAMA)
 		place(a,HSR,4,0,4,4,x,32)
 		for y in range(160,360,64):
 			for j in [0,64]:
@@ -290,5 +290,4 @@ func layout_jobs(a) -> Dictionary:
 	for room_id in ["day_garden","day_bund","day_canal","day_dream"]:
 		jobs["riverside_"+room_id] = riverside_layout.bind(a,room_id)
 	jobs.merge(district.layout_jobs(a))
-	jobs.merge(suzhou.layout_jobs(a))
 	return jobs

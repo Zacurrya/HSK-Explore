@@ -1,0 +1,271 @@
+[gd_scene load_steps=32 format=3]
+
+[sub_resource type="StandardMaterial3D" id="bearing"]
+shading_mode = 0
+albedo_color = Color(0.046665, 0.0865, 0.11697, 1)
+
+[sub_resource type="StandardMaterial3D" id="black"]
+shading_mode = 0
+albedo_color = Color(0.019382, 0.036889, 0.051269, 1)
+
+[sub_resource type="StandardMaterial3D" id="confirmed"]
+shading_mode = 0
+albedo_color = Color(0.34191, 0.73046, 0.45641, 1)
+
+[sub_resource type="StandardMaterial3D" id="glass_line"]
+shading_mode = 0
+albedo_color = Color(0.50888, 0.6376, 0.6105, 1)
+
+[sub_resource type="StandardMaterial3D" id="screen"]
+shading_mode = 0
+albedo_color = Color(0.056128, 0.15293, 0.19462, 1)
+
+[sub_resource type="StandardMaterial3D" id="steel_dark"]
+shading_mode = 0
+albedo_color = Color(0.12214, 0.18116, 0.21586, 1)
+
+[sub_resource type="StandardMaterial3D" id="steel_edge"]
+shading_mode = 0
+albedo_color = Color(0.67244, 0.73791, 0.69387, 1)
+
+[sub_resource type="StandardMaterial3D" id="steel_side"]
+shading_mode = 0
+albedo_color = Color(0.29177, 0.36625, 0.38643, 1)
+
+[sub_resource type="StandardMaterial3D" id="steel_top"]
+shading_mode = 0
+albedo_color = Color(0.50289, 0.57758, 0.59062, 1)
+
+[sub_resource type="BoxMesh" id="Mesh1"]
+material = SubResource("steel_dark")
+size = Vector3(0.33, 0.048, 0.97)
+
+[sub_resource type="BoxMesh" id="Mesh2"]
+material = SubResource("bearing")
+size = Vector3(0.29, 0.061, 0.91)
+
+[sub_resource type="BoxMesh" id="Mesh3"]
+material = SubResource("steel_side")
+size = Vector3(0.28, 0.433, 0.866)
+
+[sub_resource type="BoxMesh" id="Mesh4"]
+material = SubResource("steel_dark")
+size = Vector3(0.013, 0.314, 0.642)
+
+[sub_resource type="BoxMesh" id="Mesh5"]
+material = SubResource("steel_side")
+size = Vector3(0.01, 0.292, 0.601)
+
+[sub_resource type="BoxMesh" id="Mesh6"]
+material = SubResource("bearing")
+size = Vector3(0.008, 0.143, 0.014)
+
+[sub_resource type="BoxMesh" id="Mesh7"]
+material = SubResource("steel_top")
+size = Vector3(0.011, 0.024, 0.018)
+
+[sub_resource type="BoxMesh" id="Mesh8"]
+material = SubResource("steel_top")
+size = Vector3(0.065, 0.43, 0.055)
+
+[sub_resource type="BoxMesh" id="Mesh9"]
+material = SubResource("steel_edge")
+size = Vector3(0.031, 0.045, 0.829)
+
+[sub_resource type="BoxMesh" id="Mesh10"]
+material = SubResource("steel_dark")
+size = Vector3(0.21, 0.427, 0.038)
+
+[sub_resource type="BoxMesh" id="Mesh11"]
+material = SubResource("steel_top")
+size = Vector3(0.226, 0.084, 0.017)
+
+[sub_resource type="BoxMesh" id="Mesh12"]
+material = SubResource("steel_dark")
+size = Vector3(0.249, 0.396, 0.038)
+
+[sub_resource type="BoxMesh" id="Mesh13"]
+material = SubResource("steel_top")
+size = Vector3(0.29, 0.056, 0.862)
+
+[sub_resource type="BoxMesh" id="Mesh14"]
+material = SubResource("steel_edge")
+size = Vector3(0.254, 0.013, 0.668)
+
+[sub_resource type="BoxMesh" id="Mesh15"]
+material = SubResource("black")
+size = Vector3(0.237, 0.094, 0.183)
+
+[sub_resource type="BoxMesh" id="Mesh16"]
+material = SubResource("screen")
+size = Vector3(0.174, 0.012, 0.128)
+
+[sub_resource type="BoxMesh" id="Mesh17"]
+material = SubResource("glass_line")
+size = Vector3(0.136, 0.014, 0.022)
+
+[sub_resource type="BoxMesh" id="Mesh18"]
+material = SubResource("steel_edge")
+size = Vector3(0.055, 0.012, 0.036)
+
+[sub_resource type="BoxMesh" id="Mesh19"]
+material = SubResource("black")
+size = Vector3(0.121, 0.054, 0.017)
+
+[sub_resource type="BoxMesh" id="Mesh20"]
+material = SubResource("confirmed")
+size = Vector3(0.016, 0.023, 0.009)
+
+[sub_resource type="BoxMesh" id="Mesh21"]
+material = SubResource("confirmed")
+size = Vector3(0.038, 0.012, 0.009)
+
+[sub_resource type="BoxMesh" id="Mesh22"]
+material = SubResource("black")
+size = Vector3(0.096, 0.037, 0.018)
+
+[node name="StainlessGateShell" type="Node3D"]
+
+[node name="AnchoredFoot" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.024, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh1")
+
+[node name="PlinthStep" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.063, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh2")
+
+[node name="BrushedCabinet" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.302, -0.025)
+cast_shadow = 0
+mesh = SubResource("Mesh3")
+
+[node name="LeftRecess" type="MeshInstance3D" parent="."]
+position = Vector3(-0.144, 0.285, 0.049)
+cast_shadow = 0
+mesh = SubResource("Mesh4")
+
+[node name="LeftServiceCover" type="MeshInstance3D" parent="."]
+position = Vector3(-0.154, 0.286, 0.044)
+cast_shadow = 0
+mesh = SubResource("Mesh5")
+
+[node name="LeftServiceSeam" type="MeshInstance3D" parent="."]
+position = Vector3(-0.161, 0.22, 0.247)
+cast_shadow = 0
+mesh = SubResource("Mesh6")
+
+[node name="LeftServiceLatch" type="MeshInstance3D" parent="."]
+position = Vector3(-0.164, 0.241, 0.221)
+cast_shadow = 0
+mesh = SubResource("Mesh7")
+
+[node name="LeftEndFrame" type="MeshInstance3D" parent="."]
+position = Vector3(-0.113, 0.32, 0.418)
+cast_shadow = 0
+mesh = SubResource("Mesh8")
+
+[node name="LeftDeckReturn" type="MeshInstance3D" parent="."]
+position = Vector3(-0.147, 0.537, -0.021)
+cast_shadow = 0
+mesh = SubResource("Mesh9")
+
+[node name="RightRecess" type="MeshInstance3D" parent="."]
+position = Vector3(0.144, 0.285, 0.049)
+cast_shadow = 0
+mesh = SubResource("Mesh4")
+
+[node name="RightServiceCover" type="MeshInstance3D" parent="."]
+position = Vector3(0.154, 0.286, 0.044)
+cast_shadow = 0
+mesh = SubResource("Mesh5")
+
+[node name="RightServiceSeam" type="MeshInstance3D" parent="."]
+position = Vector3(0.161, 0.22, 0.247)
+cast_shadow = 0
+mesh = SubResource("Mesh6")
+
+[node name="RightServiceLatch" type="MeshInstance3D" parent="."]
+position = Vector3(0.164, 0.241, 0.221)
+cast_shadow = 0
+mesh = SubResource("Mesh7")
+
+[node name="RightEndFrame" type="MeshInstance3D" parent="."]
+position = Vector3(0.113, 0.32, 0.418)
+cast_shadow = 0
+mesh = SubResource("Mesh8")
+
+[node name="RightDeckReturn" type="MeshInstance3D" parent="."]
+position = Vector3(0.147, 0.537, -0.021)
+cast_shadow = 0
+mesh = SubResource("Mesh9")
+
+[node name="FrontFace" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.32, 0.445)
+cast_shadow = 0
+mesh = SubResource("Mesh10")
+
+[node name="LowerKick" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.126, 0.471)
+cast_shadow = 0
+mesh = SubResource("Mesh11")
+
+[node name="RearClosure" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.324, -0.458)
+cast_shadow = 0
+mesh = SubResource("Mesh12")
+
+[node name="HorizontalDeck" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.541, -0.026)
+cast_shadow = 0
+mesh = SubResource("Mesh13")
+
+[node name="DeckHighlight" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.572, -0.064)
+cast_shadow = 0
+mesh = SubResource("Mesh14")
+
+[node name="ReaderBezel" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.567, 0.36)
+cast_shadow = 0
+mesh = SubResource("Mesh15")
+rotation_degrees = Vector3(-12, 0, 0)
+
+[node name="ReaderDarkGlass" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.616, 0.373)
+cast_shadow = 0
+mesh = SubResource("Mesh16")
+rotation_degrees = Vector3(-12, 0, 0)
+
+[node name="ReaderGlimmer" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.62, 0.34)
+cast_shadow = 0
+mesh = SubResource("Mesh17")
+rotation_degrees = Vector3(-12, 0, 0)
+
+[node name="ReaderContactlessPad" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.621, 0.403)
+cast_shadow = 0
+mesh = SubResource("Mesh18")
+rotation_degrees = Vector3(-12, 0, 0)
+
+[node name="StatusInset" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.461, 0.472)
+cast_shadow = 0
+mesh = SubResource("Mesh19")
+
+[node name="StatusGreenArrowShaft" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.456, 0.486)
+cast_shadow = 0
+mesh = SubResource("Mesh20")
+
+[node name="StatusGreenArrowTip" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.472, 0.486)
+cast_shadow = 0
+mesh = SubResource("Mesh21")
+
+[node name="ReturnSensor" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.501, -0.469)
+cast_shadow = 0
+mesh = SubResource("Mesh22")

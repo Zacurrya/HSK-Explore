@@ -1,4 +1,17 @@
 {
+  "line_support": {
+    "describing": {
+      "word": "很",
+      "rule": "Put hěn before a description, not shì. It can mean ‘very’, but often it simply links the two parts of the sentence."
+    }
+  },
+  "review_frames": {
+    "去": [["我", "去", "豫园"], "I’m going to Yu Garden."],
+    "在": [["我", "在", "苏州", "等", "你"], "I’m waiting for you in Suzhou."],
+    "正在": [["我", "正在", "看", "鱼"], "I’m watching the fish right now."],
+    "水": [["我", "要", "一", "瓶", "冷", "水"], "I’d like one bottle of cold water."],
+    "票": [["我", "要", "一", "张", "票"], "I’d like one ticket."]
+  },
   "mini_lessons": {
     "people": {
       "requires": [
@@ -47,7 +60,7 @@
       "requires": [
         "我",
         "的",
-        "包"
+        "行李"
       ],
       "title": "This is…",
       "vocab": [
@@ -63,10 +76,10 @@
           "Zhè means “this”. Shì means “is”. Put the thing you’re pointing to after zhè shì."
         ],
         [
-          "这是我的包。",
-          "zhè shì wǒ de bāo _",
-          "this · is · I · ownership · bag",
-          "This is my bag."
+          "这是我的行李。",
+          "zhè shì wǒ de xíng li _",
+          "this · is · I · ownership · luggage",
+          "This is my luggage."
         ]
       ],
       "checks": [
@@ -85,7 +98,7 @@
         "吗",
         "你",
         "的",
-        "包"
+        "行李"
       ],
       "title": "Is it yours?",
       "vocab": [
@@ -94,10 +107,10 @@
       ],
       "examples": [
         [
-          "那是你的包吗？",
-          "nà shì nǐ de bāo ma _",
-          "that · is · you · ownership · bag · question",
-          "Is that your bag?"
+          "那是你的行李吗？",
+          "nà shì nǐ de xíng li ma _",
+          "that · is · you · ownership · luggage · question",
+          "Is that your luggage?"
         ],
         [
           [
@@ -268,17 +281,17 @@
       "literal": "you · called · what · name",
       "rule": "The question word goes where the answer would go."
     },
-    "包在哪儿？": {
-      "reading": "bāo zài nǎ r _",
-      "meaning": "Where’s the bag?",
-      "literal": "bag · is at · where",
+    "行李在哪儿？": {
+      "reading": "xíng li zài nǎ er _",
+      "meaning": "Where’s the luggage?",
+      "literal": "luggage · is at · where",
       "rule": "Noun + zài + location. For a question, put nǎr in that same spot."
     },
     "真快！": {
       "reading": "zhēn kuài _",
       "meaning": "“So fast!”",
       "literal": "really · fast",
-      "rule": "Put zhēn before a description to show how strongly you feel."
+      "rule": "She’s amazed. Put 真 (zhēn) before 快 (kuài) to say “so fast!”"
     },
     "去饭店。": {
       "reading": "qù fàn diàn _",
@@ -291,24 +304,28 @@
     "的": {
       "title": "Link a description to a noun",
       "rule": "Put the owner or description before de, then the noun. With close relationships (friends and family), de is often optional. Keep it with ordinary possessions and descriptions in these lessons.",
-      "example": "我的包",
-      "reading": "wǒ de bāo",
-      "literal": "I · ownership · bag",
-      "meaning": "my bag",
-      "prompt": "Fill the blank with the possession particle in ‘your bag’.",
-      "filled": "你的包",
-      "filled_reading": "nǐ de bāo",
-      "translation": "your bag",
-      "blank": "你＿包",
-      "clue": "nǐ _ bāo"
+      "example": "我的行李",
+      "reading": "wǒ de xíng li",
+      "literal": "I · ownership · luggage",
+      "meaning": "my luggage",
+      "context_words": ["你", "行李"],
+      "single_prompt": "Which particle links an owner to what they own?",
+      "prompt": "Fill the blank with the possession particle in ‘your luggage’.",
+      "filled": "你的行李",
+      "filled_reading": "nǐ de xíng li",
+      "translation": "your luggage",
+      "blank": "你＿行李",
+      "clue": "nǐ _ xíng li"
     },
     "吗": {
-      "title": "Is that your bag?",
+      "title": "Is this your luggage?",
       "rule": "Add a neutral-tone ma to the end of a statement to ask a yes/no question.",
-      "example": "这是你的包吗？",
-      "reading": "zhè shì nǐ de bāo ma _",
-      "literal": "this · is · you · ownership · bag · yes/no particle?",
-      "meaning": "Is this your bag?",
+      "example": "这是你的行李吗？",
+      "reading": "zhè shì nǐ de xíng li ma _",
+      "literal": "this · is · you · ownership · luggage · yes/no particle?",
+      "meaning": "Is this your luggage?",
+      "context_words": ["这", "是", "你", "的", "水"],
+      "single_prompt": "Which particle makes a statement into a yes-or-no question?",
       "prompt": "Fill the blank with the yes/no question particle.",
       "filled": "这是你的水吗？",
       "filled_reading": "zhè shì nǐ de shuǐ ma _",

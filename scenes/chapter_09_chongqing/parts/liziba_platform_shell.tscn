@@ -1,0 +1,542 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/chapter_09_chongqing/parts/liziba_stock.tscn" id="RollingStock"]
+
+[sub_resource type="StandardMaterial3D" id="Color_899b9d"]
+shading_mode = 0
+albedo_color = Color(0.53725, 0.60784, 0.61569, 1)
+
+[sub_resource type="StandardMaterial3D" id="Color_687d82"]
+shading_mode = 0
+albedo_color = Color(0.40784, 0.49020, 0.50980, 1)
+
+[sub_resource type="StandardMaterial3D" id="Color_d7d6bd"]
+shading_mode = 0
+albedo_color = Color(0.84314, 0.83922, 0.74118, 1)
+
+[sub_resource type="StandardMaterial3D" id="Color_abb7b0"]
+shading_mode = 0
+albedo_color = Color(0.67059, 0.71765, 0.69020, 1)
+
+[sub_resource type="StandardMaterial3D" id="Color_7b8985"]
+shading_mode = 0
+albedo_color = Color(0.48235, 0.53725, 0.52157, 1)
+
+[sub_resource type="StandardMaterial3D" id="Color_73858a"]
+shading_mode = 0
+albedo_color = Color(0.45098, 0.52157, 0.54118, 1)
+
+[sub_resource type="StandardMaterial3D" id="Color_719766"]
+shading_mode = 0
+albedo_color = Color(0.44314, 0.59216, 0.40000, 1)
+
+[sub_resource type="StandardMaterial3D" id="Color_3b5664"]
+shading_mode = 0
+albedo_color = Color(0.23137, 0.33725, 0.39216, 1)
+
+[sub_resource type="StandardMaterial3D" id="Color_a1a099"]
+shading_mode = 0
+albedo_color = Color(0.63137, 0.62745, 0.60000, 1)
+
+[sub_resource type="StandardMaterial3D" id="Color_b5ab96"]
+shading_mode = 0
+albedo_color = Color(0.70980, 0.67059, 0.58824, 1)
+
+[sub_resource type="StandardMaterial3D" id="Color_d6bb76"]
+shading_mode = 0
+albedo_color = Color(0.83922, 0.73333, 0.46275, 1)
+
+[sub_resource type="StandardMaterial3D" id="Color_9dafb0"]
+shading_mode = 0
+albedo_color = Color(0.61569, 0.68627, 0.69020, 1)
+
+[sub_resource type="StandardMaterial3D" id="Color_8a9fa3"]
+shading_mode = 0
+albedo_color = Color(0.54118, 0.62353, 0.63922, 1)
+
+[sub_resource type="StandardMaterial3D" id="Color_58727c"]
+shading_mode = 0
+albedo_color = Color(0.34510, 0.44706, 0.48627, 1)
+
+[sub_resource type="StandardMaterial3D" id="Color_96a99f"]
+shading_mode = 0
+albedo_color = Color(0.58824, 0.66275, 0.62353, 1)
+
+[sub_resource type="StandardMaterial3D" id="Color_c0c999"]
+shading_mode = 0
+albedo_color = Color(0.75294, 0.78824, 0.60000, 1)
+
+[sub_resource type="StandardMaterial3D" id="Color_304754"]
+shading_mode = 0
+albedo_color = Color(0.18824, 0.27843, 0.32941, 1)
+
+[sub_resource type="StandardMaterial3D" id="Color_d1ba82"]
+shading_mode = 0
+albedo_color = Color(0.81961, 0.72941, 0.50980, 1)
+
+[sub_resource type="BoxMesh" id="Box_0"]
+size = Vector3(26, 9, 2.8)
+
+[sub_resource type="BoxMesh" id="Box_1"]
+size = Vector3(26, 1.7, 4)
+
+[sub_resource type="BoxMesh" id="Box_2"]
+size = Vector3(3.3, 0.11, 0.68)
+
+[sub_resource type="BoxMesh" id="Box_3"]
+size = Vector3(0.47, 6.67, 0.73)
+
+[sub_resource type="BoxMesh" id="Box_4"]
+size = Vector3(0.61, 0.62, 0.95)
+
+[sub_resource type="BoxMesh" id="Box_5"]
+size = Vector3(26, 0.73, 10)
+
+[sub_resource type="BoxMesh" id="Box_6"]
+size = Vector3(25, 0.39, 0.45)
+
+[sub_resource type="BoxMesh" id="Box_7"]
+size = Vector3(25, 4.9, 0.46)
+
+[sub_resource type="BoxMesh" id="Box_8"]
+size = Vector3(49, 1.12, 0.85)
+
+[sub_resource type="BoxMesh" id="Box_9"]
+size = Vector3(26, 0.2, 1.2)
+
+[sub_resource type="BoxMesh" id="Box_10"]
+size = Vector3(26, 0.036, 0.22)
+
+[sub_resource type="BoxMesh" id="Box_11"]
+size = Vector3(0.066, 2.86, 0.16)
+
+[sub_resource type="BoxMesh" id="Box_12"]
+size = Vector3(1.74, 0.65, 0.04)
+
+[sub_resource type="BoxMesh" id="Box_13"]
+size = Vector3(0.09, 2.78, 0.16)
+
+[sub_resource type="BoxMesh" id="Box_14"]
+size = Vector3(0.13, 3.04, 0.21)
+
+[sub_resource type="BoxMesh" id="Box_15"]
+size = Vector3(1.7, 0.19, 0.28)
+
+[sub_resource type="BoxMesh" id="Box_16"]
+size = Vector3(0.62, 1.86, 0.028)
+
+[sub_resource type="BoxMesh" id="Box_17"]
+size = Vector3(0.62, 0.047, 0.03)
+
+[node name="liziba_platform_shell" type="Node2D"]
+texture_filter = 1
+
+[node name="Frame" type="SubViewportContainer" parent="."]
+offset_right = 640.0
+offset_bottom = 217.0
+mouse_filter = 2
+stretch = true
+
+[node name="Render" type="SubViewport" parent="Frame"]
+own_world_3d = true
+gui_disable_input = true
+size = Vector2i(640, 217)
+render_target_update_mode = 2
+transparent_bg = true
+
+[node name="Set" type="Node3D" parent="Frame/Render"]
+
+[node name="Camera" type="Camera3D" parent="Frame/Render/Set"]
+position = Vector3(0, 6.38, 19.5)
+rotation_degrees = Vector3(-6, 0, 0)
+projection = 1
+size = 7.7
+far = 240.0
+current = true
+
+[node name="StationBacking" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(0, 3.18, -5.25)
+cast_shadow = 0
+mesh = SubResource("Box_0")
+material_override = SubResource("Color_899b9d")
+
+[node name="CeilingShell" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(0, 7.5, 1.35)
+cast_shadow = 0
+mesh = SubResource("Box_1")
+material_override = SubResource("Color_687d82")
+
+[node name="FlushLight0" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(-10, 6.6, 3.62)
+cast_shadow = 0
+mesh = SubResource("Box_2")
+material_override = SubResource("Color_d7d6bd")
+
+[node name="Pillar0" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(-10, 3.5, 2.08)
+cast_shadow = 0
+mesh = SubResource("Box_3")
+material_override = SubResource("Color_abb7b0")
+
+[node name="PillarPlinth0" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(-10, 0.55, 2.24)
+cast_shadow = 0
+mesh = SubResource("Box_4")
+material_override = SubResource("Color_7b8985")
+
+[node name="FlushLight1" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(-6, 6.6, 3.62)
+cast_shadow = 0
+mesh = SubResource("Box_2")
+material_override = SubResource("Color_d7d6bd")
+
+[node name="Pillar1" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(-6, 3.5, 2.08)
+cast_shadow = 0
+mesh = SubResource("Box_3")
+material_override = SubResource("Color_abb7b0")
+
+[node name="PillarPlinth1" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(-6, 0.55, 2.24)
+cast_shadow = 0
+mesh = SubResource("Box_4")
+material_override = SubResource("Color_7b8985")
+
+[node name="FlushLight2" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(-2, 6.6, 3.62)
+cast_shadow = 0
+mesh = SubResource("Box_2")
+material_override = SubResource("Color_d7d6bd")
+
+[node name="Pillar2" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(-2, 3.5, 2.08)
+cast_shadow = 0
+mesh = SubResource("Box_3")
+material_override = SubResource("Color_abb7b0")
+
+[node name="PillarPlinth2" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(-2, 0.55, 2.24)
+cast_shadow = 0
+mesh = SubResource("Box_4")
+material_override = SubResource("Color_7b8985")
+
+[node name="FlushLight3" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(2, 6.6, 3.62)
+cast_shadow = 0
+mesh = SubResource("Box_2")
+material_override = SubResource("Color_d7d6bd")
+
+[node name="Pillar3" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(2, 3.5, 2.08)
+cast_shadow = 0
+mesh = SubResource("Box_3")
+material_override = SubResource("Color_abb7b0")
+
+[node name="PillarPlinth3" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(2, 0.55, 2.24)
+cast_shadow = 0
+mesh = SubResource("Box_4")
+material_override = SubResource("Color_7b8985")
+
+[node name="FlushLight4" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(6, 6.6, 3.62)
+cast_shadow = 0
+mesh = SubResource("Box_2")
+material_override = SubResource("Color_d7d6bd")
+
+[node name="Pillar4" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(6, 3.5, 2.08)
+cast_shadow = 0
+mesh = SubResource("Box_3")
+material_override = SubResource("Color_abb7b0")
+
+[node name="PillarPlinth4" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(6, 0.55, 2.24)
+cast_shadow = 0
+mesh = SubResource("Box_4")
+material_override = SubResource("Color_7b8985")
+
+[node name="FlushLight5" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(10, 6.6, 3.62)
+cast_shadow = 0
+mesh = SubResource("Box_2")
+material_override = SubResource("Color_d7d6bd")
+
+[node name="Pillar5" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(10, 3.5, 2.08)
+cast_shadow = 0
+mesh = SubResource("Box_3")
+material_override = SubResource("Color_abb7b0")
+
+[node name="PillarPlinth5" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(10, 0.55, 2.24)
+cast_shadow = 0
+mesh = SubResource("Box_4")
+material_override = SubResource("Color_7b8985")
+
+[node name="StationStageFloor" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(0, -0.58, 0)
+cast_shadow = 0
+mesh = SubResource("Box_5")
+material_override = SubResource("Color_73858a")
+
+[node name="IdentityRibbon" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(0, 5.44, 2.11)
+cast_shadow = 0
+mesh = SubResource("Box_6")
+material_override = SubResource("Color_719766")
+
+[node name="TrackGap" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(0, 1.24, -4.85)
+cast_shadow = 0
+mesh = SubResource("Box_7")
+material_override = SubResource("Color_3b5664")
+
+[node name="Beam" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(0, -0.56, -1.85)
+cast_shadow = 0
+mesh = SubResource("Box_8")
+material_override = SubResource("Color_a1a099")
+
+[node name="PlatformSill" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(0, 1.03, 0.315)
+cast_shadow = 0
+mesh = SubResource("Box_9")
+material_override = SubResource("Color_b5ab96")
+
+[node name="SafetyEdge" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(0, 1.132, 1.03)
+cast_shadow = 0
+mesh = SubResource("Box_10")
+material_override = SubResource("Color_d6bb76")
+
+[node name="ScreenPost0" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(-10, 2.56, 0.11)
+cast_shadow = 0
+mesh = SubResource("Box_11")
+material_override = SubResource("Color_9dafb0")
+
+[node name="ThinPanel0" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(-9.09, 1.89, 0.11)
+cast_shadow = 0
+mesh = SubResource("Box_12")
+material_override = SubResource("Color_8a9fa3")
+
+[node name="ScreenJamb0" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(-9.2, 2.55, 0.11)
+cast_shadow = 0
+mesh = SubResource("Box_13")
+material_override = SubResource("Color_58727c")
+
+[node name="ScreenPost1" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(-8.02, 2.56, 0.11)
+cast_shadow = 0
+mesh = SubResource("Box_11")
+material_override = SubResource("Color_9dafb0")
+
+[node name="ThinPanel1" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(-7.11, 1.89, 0.11)
+cast_shadow = 0
+mesh = SubResource("Box_12")
+material_override = SubResource("Color_8a9fa3")
+
+[node name="ScreenJamb1" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(-7.22, 2.55, 0.11)
+cast_shadow = 0
+mesh = SubResource("Box_13")
+material_override = SubResource("Color_58727c")
+
+[node name="ScreenPost2" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(-6.04, 2.56, 0.11)
+cast_shadow = 0
+mesh = SubResource("Box_11")
+material_override = SubResource("Color_9dafb0")
+
+[node name="ThinPanel2" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(-5.13, 1.89, 0.11)
+cast_shadow = 0
+mesh = SubResource("Box_12")
+material_override = SubResource("Color_8a9fa3")
+
+[node name="ScreenJamb2" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(-5.24, 2.55, 0.11)
+cast_shadow = 0
+mesh = SubResource("Box_13")
+material_override = SubResource("Color_58727c")
+
+[node name="ScreenPost3" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(-4.06, 2.56, 0.11)
+cast_shadow = 0
+mesh = SubResource("Box_11")
+material_override = SubResource("Color_9dafb0")
+
+[node name="ThinPanel3" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(-3.15, 1.89, 0.11)
+cast_shadow = 0
+mesh = SubResource("Box_12")
+material_override = SubResource("Color_8a9fa3")
+
+[node name="ScreenJamb3" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(-3.26, 2.55, 0.11)
+cast_shadow = 0
+mesh = SubResource("Box_13")
+material_override = SubResource("Color_58727c")
+
+[node name="ScreenPost4" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(-2.08, 2.56, 0.11)
+cast_shadow = 0
+mesh = SubResource("Box_11")
+material_override = SubResource("Color_9dafb0")
+
+[node name="ThinPanel4" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(-1.17, 1.89, 0.11)
+cast_shadow = 0
+mesh = SubResource("Box_12")
+material_override = SubResource("Color_8a9fa3")
+
+[node name="ScreenJamb4" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(-1.28, 2.55, 0.11)
+cast_shadow = 0
+mesh = SubResource("Box_13")
+material_override = SubResource("Color_58727c")
+
+[node name="ScreenPost5" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(-0.1, 2.56, 0.11)
+cast_shadow = 0
+mesh = SubResource("Box_11")
+material_override = SubResource("Color_9dafb0")
+
+[node name="ThinPanel5" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(0.81, 1.89, 0.11)
+cast_shadow = 0
+mesh = SubResource("Box_12")
+material_override = SubResource("Color_8a9fa3")
+
+[node name="ScreenJamb5" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(0.7, 2.55, 0.11)
+cast_shadow = 0
+mesh = SubResource("Box_13")
+material_override = SubResource("Color_58727c")
+
+[node name="ScreenPost6" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(1.88, 2.56, 0.11)
+cast_shadow = 0
+mesh = SubResource("Box_11")
+material_override = SubResource("Color_9dafb0")
+
+[node name="ThinPanel6" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(2.79, 1.89, 0.11)
+cast_shadow = 0
+mesh = SubResource("Box_12")
+material_override = SubResource("Color_8a9fa3")
+
+[node name="ScreenJamb6" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(2.68, 2.55, 0.11)
+cast_shadow = 0
+mesh = SubResource("Box_13")
+material_override = SubResource("Color_58727c")
+
+[node name="ScreenPost7" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(3.86, 2.56, 0.11)
+cast_shadow = 0
+mesh = SubResource("Box_11")
+material_override = SubResource("Color_9dafb0")
+
+[node name="ThinPanel7" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(4.77, 1.89, 0.11)
+cast_shadow = 0
+mesh = SubResource("Box_12")
+material_override = SubResource("Color_8a9fa3")
+
+[node name="ScreenJamb7" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(4.66, 2.55, 0.11)
+cast_shadow = 0
+mesh = SubResource("Box_13")
+material_override = SubResource("Color_58727c")
+
+[node name="ScreenPost8" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(5.84, 2.56, 0.11)
+cast_shadow = 0
+mesh = SubResource("Box_11")
+material_override = SubResource("Color_9dafb0")
+
+[node name="ThinPanel8" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(6.75, 1.89, 0.11)
+cast_shadow = 0
+mesh = SubResource("Box_12")
+material_override = SubResource("Color_8a9fa3")
+
+[node name="ScreenJamb8" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(6.64, 2.55, 0.11)
+cast_shadow = 0
+mesh = SubResource("Box_13")
+material_override = SubResource("Color_58727c")
+
+[node name="ScreenPost10" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(9.8, 2.56, 0.11)
+cast_shadow = 0
+mesh = SubResource("Box_11")
+material_override = SubResource("Color_9dafb0")
+
+[node name="ThinPanel10" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(10.71, 1.89, 0.11)
+cast_shadow = 0
+mesh = SubResource("Box_12")
+material_override = SubResource("Color_8a9fa3")
+
+[node name="ScreenJamb10" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(10.6, 2.55, 0.11)
+cast_shadow = 0
+mesh = SubResource("Box_13")
+material_override = SubResource("Color_58727c")
+
+[node name="ScreenPost11" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(11.78, 2.56, 0.11)
+cast_shadow = 0
+mesh = SubResource("Box_11")
+material_override = SubResource("Color_9dafb0")
+
+[node name="ThinPanel11" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(12.69, 1.89, 0.11)
+cast_shadow = 0
+mesh = SubResource("Box_12")
+material_override = SubResource("Color_8a9fa3")
+
+[node name="ScreenJamb11" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(12.58, 2.55, 0.11)
+cast_shadow = 0
+mesh = SubResource("Box_13")
+material_override = SubResource("Color_58727c")
+
+[node name="BoardingPostLeft" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(7.05, 2.65, 0.1)
+cast_shadow = 0
+mesh = SubResource("Box_14")
+material_override = SubResource("Color_96a99f")
+
+[node name="BoardingPostRight" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(8.59, 2.65, 0.1)
+cast_shadow = 0
+mesh = SubResource("Box_14")
+material_override = SubResource("Color_96a99f")
+
+[node name="BoardingLight" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(7.82, 4.2, 0.19)
+cast_shadow = 0
+mesh = SubResource("Box_15")
+material_override = SubResource("Color_c0c999")
+
+[node name="OpenTrainVestibule" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(7.82, 2.04, -0.34)
+cast_shadow = 0
+mesh = SubResource("Box_16")
+material_override = SubResource("Color_304754")
+
+[node name="OpenTrainSill" type="MeshInstance3D" parent="Frame/Render/Set"]
+position = Vector3(7.82, 1.137, -0.34)
+cast_shadow = 0
+mesh = SubResource("Box_17")
+material_override = SubResource("Color_d1ba82")
+
+[node name="Train" parent="Frame/Render/Set" instance=ExtResource("RollingStock")]
+position = Vector3(-13.935, 0, -1.85)

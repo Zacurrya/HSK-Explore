@@ -1,0 +1,117 @@
+[gd_scene load_steps=15 format=3]
+
+[sub_resource type="StandardMaterial3D" id="glass"]
+transparency = 1
+cull_mode = 2
+depth_draw_mode = 2
+shading_mode = 0
+albedo_color = Color(0.24228, 0.40198, 0.4452, 0.4)
+
+[sub_resource type="StandardMaterial3D" id="glass_line"]
+shading_mode = 0
+albedo_color = Color(0.50888, 0.6376, 0.6105, 1)
+
+[sub_resource type="StandardMaterial3D" id="steel_dark"]
+shading_mode = 0
+albedo_color = Color(0.12214, 0.18116, 0.21586, 1)
+
+[sub_resource type="StandardMaterial3D" id="steel_edge"]
+shading_mode = 0
+albedo_color = Color(0.67244, 0.73791, 0.69387, 1)
+
+[sub_resource type="StandardMaterial3D" id="steel_side"]
+shading_mode = 0
+albedo_color = Color(0.29177, 0.36625, 0.38643, 1)
+
+[sub_resource type="StandardMaterial3D" id="steel_top"]
+shading_mode = 0
+albedo_color = Color(0.50289, 0.57758, 0.59062, 1)
+
+[sub_resource type="BoxMesh" id="Mesh1"]
+material = SubResource("steel_dark")
+size = Vector3(0.138, 0.034, 0.135)
+
+[sub_resource type="BoxMesh" id="Mesh2"]
+material = SubResource("steel_side")
+size = Vector3(0.048, 0.727, 0.055)
+
+[sub_resource type="BoxMesh" id="Mesh3"]
+material = SubResource("steel_edge")
+size = Vector3(0.063, 0.027, 0.07)
+
+[sub_resource type="BoxMesh" id="Mesh4"]
+material = SubResource("steel_top")
+size = Vector3(1.402, 0.054, 0.073)
+
+[sub_resource type="BoxMesh" id="Mesh5"]
+material = SubResource("glass")
+size = Vector3(1.34, 0.636, 0.024)
+
+[sub_resource type="BoxMesh" id="Mesh6"]
+material = SubResource("steel_dark")
+size = Vector3(1.395, 0.051, 0.057)
+
+[sub_resource type="BoxMesh" id="Mesh7"]
+material = SubResource("glass_line")
+size = Vector3(1.33, 0.035, 0.009)
+
+[sub_resource type="BoxMesh" id="Mesh8"]
+material = SubResource("steel_edge")
+size = Vector3(1.365, 0.011, 0.043)
+
+[node name="GlazedConcourseRailing" type="Node3D"]
+
+[node name="LeftFoot" type="MeshInstance3D" parent="."]
+position = Vector3(-0.695, 0.017, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh1")
+
+[node name="LeftPost" type="MeshInstance3D" parent="."]
+position = Vector3(-0.695, 0.374, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh2")
+
+[node name="LeftPostCap" type="MeshInstance3D" parent="."]
+position = Vector3(-0.695, 0.742, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh3")
+
+[node name="RightFoot" type="MeshInstance3D" parent="."]
+position = Vector3(0.695, 0.017, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh1")
+
+[node name="RightPost" type="MeshInstance3D" parent="."]
+position = Vector3(0.695, 0.374, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh2")
+
+[node name="RightPostCap" type="MeshInstance3D" parent="."]
+position = Vector3(0.695, 0.742, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh3")
+
+[node name="TopHandrail" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.73, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh4")
+
+[node name="GlassSafetyPane" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.385, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh5")
+
+[node name="LowGlassChannel" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.065, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh6")
+
+[node name="VisualContrastBand" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.38, 0.019)
+cast_shadow = 0
+mesh = SubResource("Mesh7")
+
+[node name="UpperRailGlint" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.756, 0.015)
+cast_shadow = 0
+mesh = SubResource("Mesh8")

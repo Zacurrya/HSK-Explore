@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/wuhan/optics_bridge_span.tscn" id="1_e3y3p"]
+
+[sub_resource type="Environment" id="Environment_dn85a"]
+ambient_light_source = 2
+ambient_light_color = Color(0.8901961, 0.89411765, 0.85882354, 1)
+ambient_light_energy = 0.73
+
+[node name="OpticsSkybridgeLiveRails" type="Node2D" unique_id=155042595]
+texture_filter = 1
+
+[node name="StreetRender" type="SubViewportContainer" parent="." unique_id=753777990]
+offset_right = 896.0
+offset_bottom = 352.0
+mouse_filter = 2
+stretch = true
+
+[node name="SharedWuhanWorld" type="SubViewport" parent="StreetRender" unique_id=1482148842]
+own_world_3d = true
+transparent_bg = true
+gui_disable_input = true
+size = Vector2i(896, 352)
+render_target_update_mode = 1
+
+[node name="SoftLocalLight" type="WorldEnvironment" parent="StreetRender/SharedWuhanWorld" unique_id=1975130821]
+environment = SubResource("Environment_dn85a")
+
+[node name="DirectionalHighlights" type="DirectionalLight3D" parent="StreetRender/SharedWuhanWorld" unique_id=1614722105]
+transform = Transform3D(0.88294756, 0.39813447, -0.24878204, 0, 0.52991927, 0.8480481, 0.46947157, -0.748782, 0.46789092, 0, 0, 0)
+light_color = Color(1, 0.94509804, 0.80784315, 1)
+light_energy = 0.73
+
+[node name="SharedLocalCamera" type="Camera3D" parent="StreetRender/SharedWuhanWorld" unique_id=1348278664]
+transform = Transform3D(1, 0, 0, 0, 0.8571673, 0.5150381, 0, -0.5150381, 0.8571673, 0, 87.55647, 145.71844)
+projection = 1
+current = true
+size = 17.6
+near = 0.1
+far = 380.0
+
+[node name="EditableLandmarks" type="Node3D" parent="StreetRender/SharedWuhanWorld" unique_id=254341095]
+
+[node name="SpanishUpperParapet" type="Node3D" parent="StreetRender/SharedWuhanWorld/EditableLandmarks" unique_id=615745011 instance=ExtResource("1_e3y3p")]
+transform = Transform3D(0.99, 0, 0, 0, 1.22, 0, 0, 0, 0.96, -12, 0, -10.096341)
+metadata/original_foot = Vector2(400, 272)
+metadata/footprint_name = "Wall9"
+
+[node name="ItalianUpperParapet" type="Node3D" parent="StreetRender/SharedWuhanWorld/EditableLandmarks" unique_id=272721669 instance=ExtResource("1_e3y3p")]
+transform = Transform3D(0.99, 0, 0, 0, 1.22, 0, 0, 0, 0.96, 12, 0, -10.096341)
+metadata/original_foot = Vector2(880, 272)
+metadata/footprint_name = "Wall11"

@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/shared/road_stops/cinematics/road_recap.tscn" id="Base"]
+[ext_resource type="Texture2D" path="res://assets/art/cinematics/wuhan/ride_view.png" id="View"]
+[ext_resource type="Texture2D" path="res://assets/art/cinematics/wuhan/ride_bank.png" id="Bank"]
+[ext_resource type="Texture2D" path="res://assets/art/cinematics/wuhan/ride_road.png" id="Road"]
+[ext_resource type="Texture2D" path="res://assets/art/cinematics/wuhan/ride_hedge.png" id="Hedge"]
+
+[node name="RoadRecap" instance=ExtResource("Base")]
+
+[node name="View" parent="." index="0"]
+texture = ExtResource("View")
+
+[node name="Bank" parent="." index="1"]
+texture = ExtResource("Bank")
+
+[node name="Road" parent="." index="2"]
+texture = ExtResource("Road")
+
+[node name="Hedge" parent="." index="5"]
+texture = ExtResource("Hedge")

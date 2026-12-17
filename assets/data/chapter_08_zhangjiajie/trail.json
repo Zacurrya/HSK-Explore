@@ -1,0 +1,47 @@
+{
+  "wulingyuan_south_gate": {"name":"Wulingyuan · South Gate","objective":"Meet Mei by the map · Tianmen trip below","trip":"Day trip to Tianmen","next":"Walk to Golden Whip Stream"},
+  "golden_whip_stream": {"name":"Golden Whip Stream","objective":"Follow the ford or climb to the footbridge","back":"Return to the gate","next":"Continue to Shuirao Simen"},
+  "shuirao_simen": {"name":"Shuirao Simen","objective":"Board the green valley shuttle","back":"Walk back to the stream","next":"Shuttle to the lift"},
+  "bailong_station": {"name":"Bailong · Valley station","objective":"Climb the steps to the centre car","back":"Shuttle to Four Gates","next":"Ride the glass lift"},
+  "yuanjiajie_ridge": {"name":"Yuanjiajie · Ridge path","objective":"Find Mei at the second lookout","back":"Return by lift","vista":"Look across the valley","photo":"Take Mei’s photo","trip":"Next day · Tianmen"},
+  "tianmen_ladder": {
+    "name":"Tianmen Mountain · Heavenly Ladder",
+    "objective":"Walk up to Tianmen Cave",
+    "progress":"Climb to the cave     %d / %d steps",
+    "summit":"999 steps · Call Mei’s dad by the railing",
+    "finish":"Walk back down, or take the shortcut left",
+    "back":"Back to the park",
+    "look":"Look up at the cave",
+    "call":"Call Mei’s dad",
+    "descent":"Back to the square",
+    "arrival":"Tianmen Mountain · The next morning",
+    "transfer":"After a night in town, we reach the square below the cave.",
+    "tablets":{"如意":"rú yì","青云":"qīng yún","长生":"cháng shēng","琴瑟":"qín sè","有余":"yǒu yú"},
+    "conversation":[
+      ["say","Mei","Dad? We’re right under the arch. Can you see the clouds through it?"],
+      ["say","Dad","I can. Now turn the camera round a bit, would you?"],
+      ["say","Mei","This way?"],
+      ["say","Dad","There you are. That’s the picture I want to keep."]
+    ],
+    "wish":["say","Mei","Someone on the steps made a wish for you, Dad. A long life."],
+    "portrait":["say","Mei","He’s set our picture as his wallpaper. Look at that grin."]
+  },
+  "ride":"Bailong lift",
+  "done":"Photo taken · Back left for the Tianmen trip",
+  "photo_note":"Mei holds the pictures together. “Dad can’t climb any more. Now he gets to see it in colour. Tomorrow, let’s call him from Tianmen.”",
+  "vista_note":"One crooked pine, just like the print. But the peaks line up here. Try the next terrace, beyond the timber walk.",
+  "encounters":[
+    {"dialogue_id":"zjj.fact.tianmen.ladder","source":"https://tyj.hunan.gov.cn/tyj/tslm/qmjs/202509/t20250902_33793493.html","beats":[["say","Mountain guide","There are 999 steps up to the cave. Five gentler stretches, four steep ones. Take a break on the side terraces."]]},
+    {"dialogue_id":"zjj.fact.tianmen.rest","source":"https://lyj.hunan.gov.cn/tslm_71206/slly/slgy/201512/t20151227_2587623.html","beats":[["say","Visitor","There are five places to rest and make a wish. I always stop at the one for a long life. My wife says it’s just to catch my breath."]]},
+    {"dialogue_id":"zjj.tianmen.rest","known":"水","fallback":[["say","Fellow climber","I packed two bottles of water. My brother packed his camera and forgot everything else. Take a sip before the next climb."]],"beats":[["say","Fellow climber","My brother’s asking for something from my bag. Can you tell what he needs?"],["direction","水","shuǐ","From the stairs"]],"hint":"Water. I’m glad I packed a second bottle."},
+    {"dialogue_id":"zjj.tianmen.wish","beats":[["say","Visitor","Calling your friend’s dad from the top? Tell him someone on the steps wished him a long life. You don’t need to tell him who."]]},
+    {"dialogue_id":"zjj.tianmen.photo","beats":[["say","Photographer","I’ve spent half the morning taking pictures of that opening. Nearly forgot to turn around and look back down."]]},
+    {"dialogue_id":"zjj.mei.cave","beats":[["say","Mei","Dad used to carry me on his shoulders when I got tired. Let’s call him. There’s a good signal by the railing."]],"after_call":"The last time I climbed these steps, I was on his shoulders. Now look at us."},
+    {"dialogue_id":"zjj.mei.gate","beats":[["say","Mei · Park guide","Dad took this black-and-white photo when he worked here. Two peaks, a crooked pine. Can you help me find the exact spot?"],["say","Mei · Park guide","Follow the stream to the shuttle. I’ll meet you on the ridge before the clouds close in."]]},
+    {"dialogue_id":"zjj.mei.ford","beats":[["say","Mei","Facing the stream, which side takes us to the stepping stones? Try the direction I call."],["direction","右","yòu","Mei"]],"hint":"Right, down the steps to the ford. The upper bridge leads to the same trail."},
+    {"dialogue_id":"zjj.driver","beats":[["say","Shuttle driver","The valley paths meet here. I’ll take you to the foot of the cliff. You’ll need the lift for Yuanjiajie."]]},
+    {"dialogue_id":"zjj.attendant","beats":[["say","Lift attendant","Take the middle car. Watch the tree line as you go up. The trail picks up again on the ridge."]]},
+    {"dialogue_id":"zjj.hiker","beats":[["say","Hiker","Which way was the lift? I remember the guide calling this out."],["direction","左","zuǒ","Mei’s call"]],"hint":"Left, back past the bend. Mei is the other way."},
+    {"dialogue_id":"zjj.mei.ridge","beats":[["say","Mei","Here! Stand by the post. See how the peaks separate, with a little strip of sky between them? That’s Dad’s picture."]],"after":"I’m going to frame them side by side."}
+  ]
+}

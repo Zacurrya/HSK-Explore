@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/art/vehicles/rolling_stock/cr400af_cab.glb" id="Cab"]
+[ext_resource type="PackedScene" path="res://assets/art/vehicles/rolling_stock/cr400af_coach.glb" id="Coach"]
+
+[ext_resource type="PackedScene" path="res://assets/art/vehicles/rolling_stock/cr400af_boarding.glb" id="Boarding"]
+[ext_resource type="Script" path="res://scripts/journey/rail_view.gd" id="Track"]
+
+[node name="HongqiaoStock" type="SubViewportContainer"]
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+texture_filter = 1
+script = ExtResource("Track")
+
+[node name="Render" type="SubViewport" parent="."]
+own_world_3d = true
+transparent_bg = true
+gui_disable_input = true
+size = Vector2i(640, 360)
+render_target_update_mode = 2
+
+[node name="Camera" type="Camera3D" parent="Render"]
+position = Vector3(13.3333333, 3.4977838, 63.0276962)
+rotation_degrees = Vector3(-10, 0, 0)
+projection = 1
+size = 15.0
+far = 96.0
+current = true
+
+[node name="Fuxing" type="Node3D" parent="Render"]
+
+[node name="Coach1" parent="Render/Fuxing" instance=ExtResource("Coach")]
+position = Vector3(-6.672, -8.1234129, 0)
+scale = Vector3(0.8533333, 1.63, 1)
+
+[node name="Coach2" parent="Render/Fuxing" instance=ExtResource("Coach")]
+position = Vector3(14.6613333, -8.1234129, 0)
+scale = Vector3(0.8533333, 1.63, 1)
+
+[node name="Coach3" parent="Render/Fuxing" instance=ExtResource("Boarding")]
+position = Vector3(35.9946667, -8.1234129, 0)
+scale = Vector3(0.8533333, 1.63, 1)
+
+[node name="DrivingTrailer" parent="Render/Fuxing" instance=ExtResource("Cab")]
+position = Vector3(74.4666667, -8.1234129, 0)
+rotation_degrees = Vector3(0, 180, 0)
+scale = Vector3(0.6855467, 1.63, 1)

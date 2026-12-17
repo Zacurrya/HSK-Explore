@@ -1,5 +1,6 @@
 extends Node2D
 ## Loads the authored location as an actual child scene. Static transforms belong to the scene.
+const Cues := preload("res://scripts/journey/interaction_cues.gd")
 const GREYBOX_CHAPTERS := {
   "hangzhou_station": "chapter_04_hangzhou",
   "hangzhou_guesthouse_lane": "chapter_04_hangzhou",
@@ -14,18 +15,13 @@ const GREYBOX_CHAPTERS := {
   "huangshan_clinic": "chapter_05_huangshan",
   "huangshan_summit": "chapter_05_huangshan",
   "jingdezhen_station": "chapter_06_jingdezhen",
+  "potters_room": "chapter_06_jingdezhen",
   "ceramics_district": "chapter_06_jingdezhen",
   "porcelain_workshop": "chapter_06_jingdezhen",
   "porcelain_showroom": "chapter_06_jingdezhen",
   "jingdezhen_lunch_shop": "chapter_06_jingdezhen",
   "kiln_courtyard": "chapter_06_jingdezhen",
   "wuhan_station": "chapter_07_wuhan",
-  "wuhan_campus": "chapter_07_wuhan",
-  "campus_cafe": "chapter_07_wuhan",
-  "campus_classroom": "chapter_07_wuhan",
-  "wuhan_library": "chapter_07_wuhan",
-  "wuhan_lakeside": "chapter_07_wuhan",
-  "campus_cinema": "chapter_07_wuhan",
   "yellow_crane_approach": "chapter_07_wuhan",
   "yellow_crane_floor_01": "chapter_07_wuhan",
   "yellow_crane_floor_02": "chapter_07_wuhan",
@@ -35,12 +31,17 @@ const GREYBOX_CHAPTERS := {
   "dream_plaza_ground_floor": "chapter_07_wuhan",
   "dream_plaza_upper_gallery": "chapter_07_wuhan",
   "dream_plaza_food_entertainment": "chapter_07_wuhan",
-  "dream_plaza_snow_leisure": "chapter_07_wuhan",
   "optics_valley_pedestrian_street": "chapter_07_wuhan",
   "optics_valley_skybridge": "chapter_07_wuhan"
 }
 const DIRECTORY := "res://scenes/"
+const Footing := preload("res://scripts/characters/pedestrian_footing.gd")
+const ExpressWindow := preload("res://scripts/chapter_03_suzhou/express_window.gd")
 static func scene_path(key: String) -> String:
+	if key in ["wulingyuan_south_gate", "golden_whip_stream", "shuirao_simen", "bailong_station", "yuanjiajie_ridge", "tianmen_ladder"]:
+		return DIRECTORY+"chapter_08_zhangjiajie/"+key+".tscn"
+	if key in ["suzhou_moped_shop","road_hangzhou","road_huangshan","road_jingdezhen","road_wuhan"]:
+		return DIRECTORY+"shared/road_stops/"+key+".tscn"
 	if GREYBOX_CHAPTERS.has(key):
 		return DIRECTORY+String(GREYBOX_CHAPTERS[key])+"/"+key+".tscn"
 	var chapter := "chapter_02_shanghai"
@@ -58,6 +59,9 @@ static func scene_path(key: String) -> String:
 ## Stable curriculum/room keys are independent of descriptive scene filenames.
 const SCENE_FILES := {
 	"S09-metro":"longyang_road_platform",
+	"S09-line2-approach":"longyang_maglev_transfer",
+	"S09-nanjing-platform":"east_nanjing_line2_arrival",
+	"S09-line2-platform":"longyang_line2_boarding",
 	"S09-exit":"east_nanjing_road_exit",
 	"day_exit_exit":"line_10_exit",
 	"day_hall_normal":"line_10_concourse",
@@ -65,13 +69,17 @@ const SCENE_FILES := {
 	"day_station_rank":"suzhou_south_square"
 }
 
+const KoiSwim := preload("res://scripts/chapter_03_suzhou/koi_swim.gd")
 const ALIASES := {"S03":"immigration","S05":"baggage_claim","S09-night-street":"night_street","S09-hotel":"hotel_exterior","S09-curb":"nanjing_road_exit","S02":"pudong_terminal","S02-water":"pudong_terminal","S04":"pudong_terminal","S07":"pudong_terminal","S08":"pudong_terminal","customs":"pudong_terminal","corridor":"pudong_terminal"}
 var current: Node2D
+var depth_traveller: Node2D
 var current_key := ""
 var chunks := PackedStringArray()
+const Dialogue := preload("res://scripts/journey/dialogue_catalog.gd")
 const InteractionBubble := preload("res://scripts/journey/interaction_bubble.gd")
 var interaction_bubbles: Array[InteractionBubble] = []
 var bubble_ids: Dictionary = {}
+var pedestrian_sprites: Array[Sprite2D] = []
 
 func select(room: String, stage: String = "") -> void:
 	var key: String = ALIASES.get(room, room)
@@ -89,6 +97,8 @@ func select(room: String, stage: String = "") -> void:
 	chunks.clear()
 	interaction_bubbles.clear()
 	bubble_ids.clear()
+	pedestrian_sprites.clear()
+	depth_traveller = null
 	if key.is_empty():
 		return
 	var path := scene_path(key)
@@ -99,13 +109,42 @@ func select(room: String, stage: String = "") -> void:
 		return
 	current = packed.instantiate() as Node2D
 	add_child(current)
+	depth_traveller = current.find_child("DepthTraveller",true,false) as Node2D
 	chunks = current.get_meta("native_chunks",PackedStringArray())
 	for node in current.find_children("*","Node2D",true,false):
-		if node is InteractionBubble:
+		if node is InteractionBubble and not node.get_meta("manual_prompt",false):
 			var bubble := node as InteractionBubble
 			interaction_bubbles.append(bubble)
 			if not bubble.dialogue_id.is_empty():
 				bubble_ids[bubble.dialogue_id] = bubble
+
+	# Collect real actors, not dialogue-only markers, doors or ambient props.
+	for group in current.find_children("NPCs","Node2D",true,false):
+		for actor in group.get_children():
+			if actor.has_meta("crowd_room") or not actor.get_meta("pedestrian_solid",true):
+				continue
+			var sprite := actor.get_node_or_null("Sprite") as Sprite2D
+			if sprite != null:
+				pedestrian_sprites.append(sprite)
+
+func standing_footing(at: Vector2) -> Array[Rect2]:
+	var boxes: Array[Rect2] = []
+	if not visible or not is_instance_valid(current):
+		return boxes
+	var world_offset := Vector2(float(current.get_meta("world_origin_x",0)),0)
+	for sprite in pedestrian_sprites:
+		if not sprite.is_visible_in_tree() or sprite.texture==null or sprite.modulate.a<.1:
+			continue
+		var frame := sprite.get_rect()
+		var ground := current.to_local(sprite.to_global(Vector2(frame.get_center().x,frame.end.y)))+world_offset
+		# Long scene strips need only nearby footing. The anchor comes from
+		# the feet on-screen, including deliberately offset authored sprites.
+		if ground.distance_squared_to(at)>768.0*768.0:
+			continue
+		var width := frame.size.x*sprite.global_scale.abs().x
+		boxes.append(Footing.box(ground,Vector2(clampf(width*.37+3,13,23),8)))
+	return boxes
+
 
 func has_chunk(key: String) -> bool:
 	return is_instance_valid(current) and key in chunks
@@ -126,16 +165,40 @@ func point(path: String, fallback: Vector2) -> Vector2:
 		return fallback
 	return current.to_local(marker.global_position)+Vector2(float(current.get_meta("world_origin_x",0)),0)
 
+func hotel_street_stage() -> Node2D:
+	return current.get_node_or_null("Environment/StreetDistrict") if has_chunk("native_hotel_street") else null
+
 func sync_camera(art) -> void:
 	select(art.room,art.day.stage)
-	visible = is_instance_valid(current) and not (art.ticket_view or (art.descending and art.room!="day_balcony") or art.desk or art.taxi_ride or art.ride>=0)
+	visible = is_instance_valid(current) and not ((art.descending and art.room!="day_balcony") or art.desk or art.taxi_ride or (art.ride>=0 and not art.maglev_rolling_on_platform()))
 	if not visible:
 		return
 	sync_story_actors(art)
+	var lane_traffic := current.get_node_or_null("Environment/CycleLaneTraffic")
+	if lane_traffic != null:
+		lane_traffic.priority_position = art.feet - Vector2(float(current.get_meta("world_origin_x", 0)), 0)
 	sync_interaction_bubbles(art)
 	var origin := float(current.get_meta("world_origin_x",0))
 	var horizontal: bool = current.get_meta("scroll_x",true)
 	position = Vector2(origin-art.scroll() if horizontal else 0.0,-art.vertical_scroll())
+	if is_instance_valid(depth_traveller):
+		depth_traveller.track(art,origin)
+	var hotel_street := hotel_street_stage()
+	if hotel_street != null:
+		hotel_street.track(-position,art.feet)
+	if has_chunk("maglev_platform") or current_key in ["day_rail_platform","day_suzhou_station"]:
+		var rolling_stock := current.get_node_or_null("Environment/RollingStock")
+		if rolling_stock != null:
+			rolling_stock.track_map(-position)
+			if has_chunk("maglev_platform"):
+				var train := rolling_stock.get_node("Render/Maglev") as Node3D
+				train.position.x = art.maglev_platform_shift()/24.0
+				# The Train Door is a mesh in section 2, not a platform overlay.
+				var door := train.get_node("Section2/DepartureDoor") as MeshInstance3D
+				door.visible = art.ride>=0.0
+				var open_fraction := 1.0-smoothstep(0.0,0.18,art.ride)
+				door.position.x = -2.25*open_fraction if door.visible else 0.0
+				door.position.z = -.24*open_fraction if door.visible else 0.0
 	if has_chunk("native_terminal_strip"):
 		var jet := current.get_node_or_null("Environment/pudong_corridor/Environment/ApronJet") as TextureRect
 		if jet != null:
@@ -160,7 +223,6 @@ func sync_camera(art) -> void:
 			pillars.position.x = -int(fposmod((art.elapsed-art.day.started)*130,160))
 	if has_chunk("native_express"):
 		var elapsed: float = art.elapsed-art.day.started
-		var view: Texture2D = preload("res://assets/art/backgrounds/jiangnan.png") if elapsed>=8 else preload("res://assets/art/backgrounds/shanghai_riverside_panorama.png")
 		var index := 0
 		for child in current.get_node("Environment").get_children():
 			if child.name.begins_with("ExpressWindow") and child is TextureRect:
@@ -172,8 +234,7 @@ func sync_camera(art) -> void:
 					t = t.duplicate() as AtlasTexture
 					window.texture = t
 					window.set_meta("animated",true)
-				t.atlas = view
-				t.region = Rect2(int(fposmod(elapsed*120+index*128,view.get_width()-128)),135 if elapsed>=8 else 108,128,57)
+				t.region = ExpressWindow.region(elapsed, index)
 				index += 1
 	if has_chunk("native_shop_clerk"):
 		art.shop.set_obstacles(collision_rects())
@@ -182,6 +243,10 @@ func sync_camera(art) -> void:
 	if has_chunk("native_hotel_state"):
 		_sync_hotel(art)
 	if has_chunk("native_pingjiang_full"):
+		var district_view := current.get_node_or_null("Environment/DistrictView")
+		if district_view != null:
+			district_view.track_sampans(art.elapsed)
+			district_view.track_camera(-position)
 		var motion := current.get_node_or_null("Environment/CanalMotion") as Node2D
 		if motion != null and not motion.has_meta("connected"):
 			motion.draw.connect(_draw_canal.bind(motion,art))
@@ -234,15 +299,11 @@ func sync_locals(layout: Dictionary) -> void:
 
 func _draw_canal(canvas: Node2D, art) -> void:
 	var t: float = art.elapsed
-	var fish := preload("res://assets/art/props/koi.png")
-	var boat := preload("res://assets/art/props/sampan.png")
 	var map: Dictionary = art.day.walks.rooms["day_pingjiang"]
 	for i in 12:
-		canvas.draw_texture(fish,Vector2(int(map.bridges[i%3])+roundi(124+48*sin(t*.55+i*3)),roundi(345+34*sin(t*.85+i))))
-	for i in 2:
-		canvas.draw_texture(boat,Vector2(roundi(fposmod(t*29+846*i+460,1770))-180,306+i*52+roundi(sin(t*2)*2)))
+		KoiSwim.paint(canvas,Vector2(int(map.bridges[i%3])+roundi(124+48*sin(t*.55+i*3)),roundi(345+34*sin(t*.85+i))),t,i,cos(t*.55+i*3)>=0.0)
 	for i in 6:
-		canvas.draw_texture(fish,Vector2(656+i*28,550+int(fposmod(t*20+i*137,735))))
+		KoiSwim.paint(canvas,Vector2(656+i*28,550+int(fposmod(t*20+i*137,735))),t,i+12,i%2==0)
 
 # Native fixture geometry is also the source for the existing movement solver.
 func baggage_rect(index: int) -> Rect2:
@@ -430,21 +491,23 @@ func sync_interaction_bubbles(art) -> void:
 			nearby[item.dialogue_id] = ["blue",art.feet.distance_to(Vector2(item.x,item.y))<43]
 	for bubble in interaction_bubbles:
 		var id: String = bubble.dialogue_id
-		if current.get_meta("greybox",false) and bubble.has_meta("draft_encounter_ids"):
-			var draft_anchor := dialogue_position(bubble)+Vector2(bubble.interaction_offset)
-			var draft_distance: float = art.feet.distance_to(draft_anchor)
-			bubble.set_prompt(art.show_prompts and bubble.applies_to(art.room) and draft_distance < 150,draft_distance < float(bubble.interaction_radius))
+		# Draft markers remain visible to designers; in play only advertise
+		# registered dialogue or real story anchors, never an inert orange prompt.
+		if current.get_meta("greybox",false) and bubble.has_meta("draft_encounter_ids") and not id.contains(".fact.") and not Dialogue.is_resident_lesson(id) and bubble.story_stage.is_empty():
+			bubble.set_prompt(false)
 			continue
 		if not String(bubble.vocabulary_word).is_empty():
-			bubble.set_prompt(art.show_prompts and bubble.applies_to(art.room) and art.discovery!=Vector2.ZERO and dialogue_position(bubble).is_equal_approx(art.discovery))
+			var focused: bool = art.show_prompts and bubble.applies_to(art.room) and art.discovery!=Vector2.ZERO
+			bubble.set_prompt(focused and dialogue_position(bubble).is_equal_approx(art.discovery) and Cues.clear_of_player(art.discovery,art.feet))
 		elif not bubble.story_stage.is_empty():
 			bubble.set_prompt(art.show_prompts and art.story_npc and art.day.stage==bubble.story_stage and art.boss.is_empty() and absf(art.feet.x-dialogue_position(bubble).x)<470,true,"orange")
 		elif not bubble.story_room.is_empty():
 			bubble.set_prompt(art.show_prompts and art.story_npc and art.marker>0 and bubble.story_room==art.room and art.boss.is_empty() and absf(art.feet.x-dialogue_position(bubble).x)<470,true,"orange")
-		elif id.contains(".fact."):
+		elif id.contains(".fact.") or Dialogue.is_resident_lesson(id):
 			var anchor := dialogue_position(bubble)+Vector2(bubble.interaction_offset)
 			var distance: float = art.feet.distance_to(anchor)
-			bubble.set_prompt(art.show_prompts and distance < 150,distance < float(bubble.interaction_radius),"white")
+			var kind := bubble.kind if Dialogue.is_resident_lesson(id) else "white"
+			bubble.set_prompt(art.show_prompts and bubble.applies_to(art.room) and distance < 150,distance < float(bubble.interaction_radius),kind)
 		elif id.begins_with("boss."):
 			bubble.set_prompt(art.show_prompts and not art.boss.is_empty() and id=="boss."+String(art.boss.get("source","")),true,"orange")
 		elif nearby.has(id):
@@ -459,10 +522,10 @@ func sync_interaction_bubbles(art) -> void:
 
 func story_bubble(room: String, stage := "") -> InteractionBubble:
 	for bubble in interaction_bubbles:
-		if not stage.is_empty() and bubble.story_stage==stage:
+		if not stage.is_empty() and bubble.story_stage==stage and bubble.applies_to(room):
 			return bubble
 	for bubble in interaction_bubbles:
-		if bubble.story_stage.is_empty() and bubble.story_room==room:
+		if bubble.story_stage.is_empty() and bubble.story_room==room and bubble.applies_to(room):
 			return bubble
 	return null
 
@@ -475,20 +538,16 @@ func authored_collisions() -> Array[Rect2]:
 	var boxes := region_rects("Collisions")
 	if not is_instance_valid(current):
 		return boxes
-	var part := current.get_node_or_null("Environment/Expansion/Collisions")
-	if part != null:
-		for body in part.get_children():
-			var shape := body.get_node_or_null("Shape") as CollisionShape2D
-			if shape != null and shape.shape is RectangleShape2D:
-				var size: Vector2 = (shape.shape as RectangleShape2D).size * shape.global_scale.abs()
-				boxes.append(Rect2(current.to_local(shape.global_position)-size*.5,size))
+	boxes.append_array(region_rects("Environment/Expansion/Collisions"))
+	for path in current.get_meta("collision_parts",PackedStringArray()):
+		boxes.append_array(region_rects(path))
 	return boxes
 
 func nearby_fact(feet: Vector2) -> InteractionBubble:
 	var selected: InteractionBubble
 	var best := INF
 	for bubble in interaction_bubbles:
-		if not bubble.dialogue_id.contains(".fact."):
+		if not bubble.dialogue_id.contains(".fact.") and not Dialogue.is_resident_lesson(bubble.dialogue_id):
 			continue
 		var distance := feet.distance_to(dialogue_position(bubble)+Vector2(bubble.interaction_offset))
 		if distance < float(bubble.interaction_radius) and distance < best:
@@ -499,20 +558,39 @@ func nearby_fact(feet: Vector2) -> InteractionBubble:
 ## Click routes are derived from native authored rectangles, not duplicated maps.
 ## Opt-in for larger Shanghai locations with winding walking routes.
 func uses_native_click_navigation() -> bool:
-	return is_instance_valid(current) and current.get_meta("native_click_navigation",false)
+	return is_instance_valid(current) and (current.get_meta("native_click_navigation",false) or current.get_meta("greybox",false))
 
-func authored_walk_path(feet: Vector2, target: Vector2) -> PackedVector2Array:
+func authored_walk_top() -> float:
+	return 35.0 if is_instance_valid(current) and (current.get_meta("greybox",false) or current.get_meta("native_region",false)) else 213.0
+
+# A click on a foot box normally ends just behind a resident's head. Actors
+# can opt in to an authored place to stand instead. It still goes through
+# the same path solver, so this cannot move the player through a blocker.
+func _talking_position(target: Vector2) -> Vector2:
+	var residents := current.get_node_or_null("NPCs")
+	if residents:
+		for actor in residents.get_children():
+			if actor is Node2D and actor.has_meta("talk_offset"):
+				if Rect2(actor.position-Vector2(16,50),Vector2(32,55)).has_point(target):
+					return actor.position+Vector2(actor.get_meta("talk_offset"))
+	return target
+
+func authored_walk_path(feet: Vector2, target: Vector2, people: Array[Rect2] = []) -> PackedVector2Array:
 	if not uses_native_click_navigation():
 		return PackedVector2Array()
-	const STEP := 8
 	var size := authored_world_size()
-	var walk_bounds := Rect2(Vector2(22,213),size-Vector2(44,248))
+	var top := authored_walk_top()
+	var walk_bounds := Rect2(Vector2(22,top),size-Vector2(44,top+35))
+	return walk_grid_path(feet,_talking_position(target),walk_bounds,authored_collisions(),people,size)
+
+# All positions, including foot boxes, are in room-local coordinates.
+func walk_grid_path(feet: Vector2, target: Vector2, walk_bounds: Rect2, obstacles: Array[Rect2], people: Array[Rect2], size: Vector2) -> PackedVector2Array:
+	const STEP := 8
 	var grid := AStarGrid2D.new()
 	grid.region = Rect2i(0,0,ceili(size.x/STEP),ceili(size.y/STEP))
 	grid.cell_size = Vector2(STEP,STEP)
 	grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
 	grid.update()
-	var obstacles := authored_collisions()
 	for y in grid.region.size.y:
 		for x in grid.region.size.x:
 			var point := Vector2(x,y)*STEP
@@ -523,13 +601,22 @@ func authored_walk_path(feet: Vector2, target: Vector2) -> PackedVector2Array:
 					if box.grow(6).has_point(point):
 						blocked = true
 						break
+			if not blocked:
+				for body in people:
+					if body.grow(1.0).has_point(point):
+						blocked = true
+						break
 			if blocked:
 				grid.set_point_solid(Vector2i(x,y))
 	var start := _nearest_native_walk_cell(grid,feet,STEP)
 	var end := _nearest_native_walk_cell(grid,target,STEP)
 	if start.x<0 or end.x<0:
 		return PackedVector2Array()
-	return grid.get_point_path(start,end)
+	var path := grid.get_point_path(start,end)
+	# A very narrow doorway is still traversable when a wanderer is
+	# passing its entrance. Static occupancies must not invalidate a
+	# story route for tap navigation.
+	return walk_grid_path(feet,target,walk_bounds,obstacles,[],size) if path.is_empty() and not people.is_empty() else path
 
 func _nearest_native_walk_cell(grid: AStarGrid2D, point: Vector2, step: int) -> Vector2i:
 	var best := Vector2i(-1,-1)

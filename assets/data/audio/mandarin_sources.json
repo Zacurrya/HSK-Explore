@@ -1,0 +1,2337 @@
+{
+  "version": 1,
+  "sources": {
+    "shtooka": {
+      "kind": "native",
+      "title": "Base Audio Libre de Mots Chinois (The Shtooka Project)",
+      "credit": "Wei Gao and Vion Nicolas, 29 October 2006",
+      "license": "CC BY 2.0 France",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "notes": "Unmodified original Ogg recordings; male speaker from Beijing."
+    },
+    "kokoro_zh": {
+      "kind": "synthetic",
+      "title": "Kokoro-82M-v1.1-zh",
+      "credit": "Hexgrad / rzvzn; ONNX Community conversion",
+      "source_url": "https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh",
+      "model_revision": "onnx-community/Kokoro-82M-v1.1-zh-ONNX@6cc0f0d2ebe369a68b0df87c2b65c1af8c0ac3e3",
+      "license": "Apache-2.0 (model)",
+      "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+      "notes": "Stock speaker IDs, rendered once per entire utterance. No model or training data is distributed."
+    }
+  },
+  "clips": [
+    {
+      "scope": "word",
+      "text": "认识",
+      "voice": "male",
+      "source": "shtooka",
+      "url": "https://commons.wikimedia.org/wiki/File:Zh-r%C3%A8nshi.ogg",
+      "path": "assets/audio/voice/additional/shtooka_ren_shi.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "找",
+      "voice": "male",
+      "source": "shtooka",
+      "url": "https://commons.wikimedia.org/wiki/File:Zh-zh%C7%8Eo.ogg",
+      "path": "assets/audio/voice/additional/shtooka_zhao.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "上学",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/word_9a04b4b6dfffbfe9_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "上学",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/word_9a04b4b6dfffbfe9_male.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "上课",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/word_b6a5b00f8db545dc_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "上课",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/word_b6a5b00f8db545dc_male.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "下",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/word_13c12b064b635e06_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "下",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/word_13c12b064b635e06_male.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "下午",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/word_af81dcf37aa86091_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "下午",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/word_af81dcf37aa86091_male.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "下课",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/word_fd0b4036e8b231ad_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "下课",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/word_fd0b4036e8b231ad_male.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "东方明珠塔",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/word_ab87a2ffd2c77e31_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "东方明珠塔",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/word_ab87a2ffd2c77e31_male.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "中学",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/word_79f8c2d06f9a44ae_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "中学",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/word_79f8c2d06f9a44ae_male.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "中学生",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/word_460a867807e126bd_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "中学生",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/word_460a867807e126bd_male.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "书",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/word_1be968f125240969_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "书",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/word_1be968f125240969_male.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "书店",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/word_9d95a62f5e3af759_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "书店",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/word_9d95a62f5e3af759_male.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "今天",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/word_d5f5a7a010731feb_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "今天",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/word_d5f5a7a010731feb_male.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "写",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/word_eecaf7bb139f9c37_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "写",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/word_eecaf7bb139f9c37_male.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "到",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/word_b56f36b529dbcd62_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "到",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/word_b56f36b529dbcd62_male.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "同学",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/word_b8f27f90d943cb45_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "同学",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/word_b8f27f90d943cb45_male.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "唱",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/word_a337c728408b796d_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "唱",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/word_a337c728408b796d_male.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "回",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/word_6da3e5c03ac7e66c_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "回",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/word_6da3e5c03ac7e66c_male.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "大学",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/word_4513bba5432d9eff_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "大学",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/word_4513bba5432d9eff_male.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "大学生",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/word_c247a0ffd43dccd5_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "大学生",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/word_c247a0ffd43dccd5_male.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "女朋友",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/word_f7d17744be2297c2_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "女朋友",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/word_f7d17744be2297c2_male.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "好听",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/word_6bb6a07bc6efef5e_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "好听",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/word_6bb6a07bc6efef5e_male.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "好看",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/word_f2aedcbd1c742e2b_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "好看",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/word_f2aedcbd1c742e2b_male.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "字",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/word_c55038b272b109b8_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "字",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/word_c55038b272b109b8_male.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "学",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/word_8a6949a38384ceae_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "学",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/word_8a6949a38384ceae_male.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "学习",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/word_2118cbc109880ac8_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "学习",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/word_2118cbc109880ac8_male.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "学校",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/word_dc6e2aafeb9e125b_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "学校",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/word_dc6e2aafeb9e125b_male.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "学生",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/word_13a58ec2074e014a_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "学生",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/word_13a58ec2074e014a_male.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "对不起",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/word_73cc81388c9bd644_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "对不起",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/word_73cc81388c9bd644_male.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "小学",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/word_9de8489c4575d186_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "小学",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/word_9de8489c4575d186_male.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "小学生",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/word_ff88e53b63547d39_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "小学生",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/word_ff88e53b63547d39_male.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "星期",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/word_c398134d7d1f58e7_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "星期",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/word_c398134d7d1f58e7_male.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "星期天",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/word_ec93da23f2aa45fd_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "星期天",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/word_ec93da23f2aa45fd_male.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "星期日",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/word_7e06f3148f70f58c_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "星期日",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/word_7e06f3148f70f58c_male.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "欢迎",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/word_960d96a6920e3c49_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "欢迎",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/word_960d96a6920e3c49_male.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "歌",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/word_602c513e5ff73db8_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "歌",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/word_602c513e5ff73db8_male.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "汉字",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/word_00e5d5601ce310d8_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "汉字",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/word_00e5d5601ce310d8_male.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "汉语",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/word_65312c5c6c2213db_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "汉语",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/word_65312c5c6c2213db_male.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "漂亮",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/word_7f932e007e2c5e55_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "漂亮",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/word_7f932e007e2c5e55_male.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "玩",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/word_7d6739abb05e1090_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "玩",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/word_7d6739abb05e1090_male.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "现在",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/word_43584f37c1f4932f_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "现在",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/word_43584f37c1f4932f_male.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "电影",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/word_03a3a327af684099_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "电影",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/word_03a3a327af684099_male.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "电影院",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/word_4456be6a340edd72_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "电影院",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/word_4456be6a340edd72_male.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "电视",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/word_23777e3e3a73ff79_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "电视",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/word_23777e3e3a73ff79_male.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "男朋友",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/word_8da927115e674aad_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "男朋友",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/word_8da927115e674aad_male.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "读",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/word_7c7a3cda2cb67d69_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "读",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/word_7c7a3cda2cb67d69_male.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "读书",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/word_6e7a814f678b1e0d_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "读书",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/word_6e7a814f678b1e0d_male.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "课",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/word_c9ad714600dd4f76_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "课",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/word_c9ad714600dd4f76_male.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "这边",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/word_720dfc5802bd2633_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "这边",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/word_720dfc5802bd2633_male.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "那边",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/word_25eeed50fdb7dc7c_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "那边",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/word_25eeed50fdb7dc7c_male.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "陆家嘴",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/word_15146c10579feb16_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "陆家嘴",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/word_15146c10579feb16_male.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "行李在哪儿？",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_1dfcfe311d794c9b_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "那是你的行李吗？",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_7704b249e5232fc6_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "这是我的行李。",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_746f66313d594de0_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "您要水吗？",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_f2b3d841d974b3dc_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "什么名字",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_0587394bbe4ce464_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "你叫",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_cf0c65f914973eea_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "你叫什么名字",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_1ecb0a2d85add69f_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "你叫什么名字？",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_da5f7e0ff07cb3dd_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "你是",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_077f9db07895581c_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "你是哪国人",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_0357400a7489e743_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "你是哪国人？",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_295e1c11724a7c00_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "你的包",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_24072f0892041d9c_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "你说中文吗？",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_a14978a9c4912462_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "包在哪儿？",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_e7c3aa7ac45d1ee0_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "去饭店。",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_3bd4fb48ab4b2685_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "各位旅客，欢迎来到中国。",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_2ed627253640e2a7_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "哪国人",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_2f5b4c60d054f692_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我是法国人",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_6ee9295ab59804ea_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我是美国人。",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_95e4a5cb7f4d78c9_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "本次航班已抵达上海。",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_a7763c7852b34bb0_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "欢迎来到中国上海浦东国际机场。",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_a1a02c0b1b5e9922_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "法国人",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_cdd5796afd1d2ee0_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "这是你的包吗",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_444485f998f1b073_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "这是你的水瓶吗？",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_c195bb9fe03a33bf_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "这是我的水瓶。",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_7464f12c42b59293_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "这里是浦东国际机场。",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_3439e1cabb714a1c_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "那是你的包",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_b57e133a548f103e_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "那是你的包吗？",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_d4b94f22bb098b18_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "一碗面条",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_658b80ce79b999a5_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "上海很漂亮",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_63a16f800c362ca8_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "上海的河",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_b3a6acb02a0ffd20_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "上海的鱼",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_04465a9a5d450b45_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "东方明珠塔在这边",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_2803224d3f0a6515_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "今天下午",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_fc5910e8d03da55f_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "今天下午我去浦东",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_f5e8a387e7e3d120_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "今天下午我去苏州",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_17bf0c40ef9fde6d_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "他在地铁站等你吗",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_2218a2206a8dcd44_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "他正在买票",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_f24f39d12538dbe8_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "你去哪儿？",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_a8fcfe47bbca6639_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "你朋友的包",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_2589ec09529189aa_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "你的朋友去上海吗",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_b11b10a74497f59b_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "你的朋友在上海吗",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_4a2112643e76ed63_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "你饿吗？你渴吗？",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_f2ac5299cecb3274_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "入口在这边",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_2f88f6318f7420b5_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "入口在那边",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_196b1344fec2750b_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "出口在这边",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_0f3f61fa44081390_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "到浦东了",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_145590520749b3dc_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "去浦东的票",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_abad9a790c93e320_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "去苏州的票",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_8ce8ee58c1b7f0ec_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "吃面条",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_a46620aa2ebd7f6d_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "四块",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_ac21fa4b0307cf87_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "在外滩我看船",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_a37aee02def4689b_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "坐船",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_4709feda11ea0543_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "外滩在那边",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_7ff487c3e1c0ffac_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "多少钱",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_583ed24deba0a33f_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "她在上海等朋友",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_06017ac3217c98a3_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "她的朋友正在看鱼",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_db1c54d64b137ff1_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我今天下午去浦东",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_ce9bc5b7ff021917_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我今天下午去苏州",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_e09aa7bb34fea8f6_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我去苏州",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_b9ab1dd24f5702ac_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我回去",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_fb24237a80271db5_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我在外滩看船",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_61c4bd1d580ed99e_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我坐船去浦东",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_c445614b152c6ce3_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我想买咖啡",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_dc3236fa7fc5494d_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我想买热茶",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_6300c7d8636d76f6_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我想买茶",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_24e9ac432af66f50_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我想买面包",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_a9097bacaab37dc2_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我找入口",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_12c7c54da83a0312_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我找出口",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_5ce048078bf6b4bf_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我朋友",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_6e25c570c52deec7_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我朋友在苏州",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_b63d814f64024b87_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我正在看漂亮的鱼",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_7c17a7da360d4cf8_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我正在看豫园的鱼",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_285ce7778dbb75ab_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我现在在外滩",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_a4eb343a61807b67_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我现在在豫园",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_2c1e769ef913f42c_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我现在正在看船",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_2e03540e5eeb1705_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我的包",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_e5b84e3591fe3fcc_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我的包在哪儿",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_ac92dd53bce8e7c2_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我的朋友",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_3a2ce0962e414b94_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我的朋友在外滩看船",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_2aeb2fd328888615_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我的朋友在苏州",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_bcceaf5ad240785d_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我的朋友在苏州等你",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_6b7e053f68fc7b3e_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我看鱼",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_24f8f79fbd2dd7d8_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我要一张去浦东的票",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_84bad3809e7ae6ab_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我要一张去苏州的票",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_9606bbcb388854c8_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我要一张票",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_81c91bf42c0f5da0_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我要一瓶冷水",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_13f3259df13c46f7_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我要一碗面条",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_77749cadbecf6132_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我要面包和水。",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_8084ba9528669db4_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我饿",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_25f75b79957dc50d_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我饿了",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_61dd48f58b0707c0_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "欢迎！",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_8c697a8376c5f0ef_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "水五块。",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_dddb86db80a8262b_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "水多少钱",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_9ddf50a8a0df293a_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "水多少钱？",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_c2c273ab4985632f_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "漂亮的鱼",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_12282cfac35e57b1_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "现在我在外滩",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_312544045e115469_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "现在我在豫园",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_5706ff2786980ada_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "现在我正在看船",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_6b9f979528ee601b_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "要一碗面条",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_96ebafb9f8006ac4_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "请问，豫园在哪儿？",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_3014fc1545189760_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "豫园很好看",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_8e7120dd9bcc242a_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "豫园很漂亮",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_21f8c1a871106a91_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "豫园的鱼",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_578024649724f572_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "豫园站",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_4c33068c1c589cfb_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "豫园站在哪儿",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_9b296139ba307370_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "这是你的票吗",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_9c5b3710765c4e24_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "这是你的饭店吗",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_4fdd02945076435f_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "这是我的饭店",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_344d539e507e7aeb_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "那不是我的票",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_9025141cc3203de0_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "那是你朋友的包吗",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_8373f6b0f89f2f61_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "陆家嘴在那边",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_e028bc048e80a76b_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "面包和水",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_7e7cb24451c4692f_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "鱼很漂亮",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_828a59ef973662ce_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "三碗面条",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_8a92fc09afe34933_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "你是我朋友",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_d695b7586924c834_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "你是我的朋友",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_5942bba02bb76674_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "她在看船",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_c8e13875bc464fd3_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "她正在看船",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_8e89fd1fcb9af9eb_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "想点一碗面条",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_6ba174d8feb12f2e_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我们去苏州",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_b5a39bd061e93cc5_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我们去豫园",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_58758434a018b286_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我想去香港。",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_15ebca3e6e13b6b6_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "真快！",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_c238433676885315_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "五块。",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_c612453a16c880d3_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "你的冰箱",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_b22ea1e9ad801159_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "谢谢！",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_f03a4b8e1f90dcce_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我想点一碗面条",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_4aa35039a55b2707_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我看见三条鱼",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_3e1e9a21d7b9b13c_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我看见三条鱼了",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_60ae1bc9e332d943_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我看见两条鱼",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_3c3e39ca76c72018_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我看见船",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_490e44780644353a_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我看见船了",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_ceeb72c472796f16_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我看见鱼",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_827ffa16d8fabf6d_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "要面条",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_e93f5810cb9cc717_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "这是入口。",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_92299f978bc9c867_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "他是我的同学",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_08ad03e674d2702a_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "你会说中文吗",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_55324a742b9b066a_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "你认识他吗",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_3f44e80dc9fe3244_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "她是中学生",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_ee10cba9bda4283e_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我们九点上课",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_973e16bb570f8c93_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我们去玩吧",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_5de5ed8a53a7566e_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我学习汉语",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_8173776aa097f477_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我想买一本书",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_fcb80ad0b231c9aa_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我想看电影",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_a07ef4306c814ee3_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我正在读书",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_79ae9c509e1dbdba_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "星期天你去吗",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_71f63f401196fbb3_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "歌很好听",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_7bfd75e40b0202be_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "这是小学",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_812902701c1290be_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "你要水吗？",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_e8e6e1e6f6f277be_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "这个包",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_f45f6076c68bdcf0_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "这个包在哪儿",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_0298af74873aef90_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "这是你的包吗？",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_fe1f7afbd8911732_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "这是你的水吗？",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_ee0cff7b4957ea9f_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "不要，谢谢。",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_13ac374411f05fb9_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "你好！",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_ecde115cdca96a1a_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "她五岁。",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_70b0255f48684e57_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我五岁。",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_80c7ea6d116094ce_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我是中国人。",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_88573b5d4539c29e_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我要水，谢谢。",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_b5d5f35ee851ecd3_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我要面包，谢谢。",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_73f15926ea7c7e5e_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "谢谢你！",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_8305d9410edc7183_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "你的行李",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_37b07ec82636951d_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "那是你的行李吗",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_a839791054a5b083_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我的行李",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_35caaf280ef88423_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "你朋友的行李",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_e671bdf0b78415f7_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "那是你朋友的行李吗",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_c7909b138501f0a9_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我要买面包",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_0503c4997bcf0459_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "一个人",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_c83248705bfc600d_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "三个人",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_ad7f664caafba88e_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "这个在哪儿",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_c7f3cac66a00766b_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "这是你的行李吗？",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_50b1ac80c64f28ca_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "北京",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/word_68c77e155132565e_male.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "北京",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/word_68c77e155132565e_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "北京见！",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/sentence_d682c773ebc7bbf0_male.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "他想去北京。",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/sentence_b1c4379d17c4f7de_male.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "他想去北京。",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_b1c4379d17c4f7de_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "妈妈",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/word_45f1364f08aed165_female.ogg"
+    },
+    {
+      "scope": "word",
+      "text": "妈妈",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/word_45f1364f08aed165_male.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我妈妈",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_5718924a5c3d7147_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我妈妈",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/sentence_5718924a5c3d7147_male.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我的妈妈",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_eaf96ffb6e1fc891_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "我的妈妈",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/sentence_eaf96ffb6e1fc891_male.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "桥在那边",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_fec1e68227c7af9d_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "桥在那边",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/sentence_fec1e68227c7af9d_male.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "船很漂亮",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_68a20cac795e1cf7_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "船很漂亮",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/sentence_68a20cac795e1cf7_male.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "龙井是绿茶",
+      "voice": "female",
+      "source": "kokoro_zh",
+      "model_voice": "zf_001",
+      "path": "assets/audio/voice/additional/sentence_34a781231fb9d691_female.ogg"
+    },
+    {
+      "scope": "sentence",
+      "text": "龙井是绿茶",
+      "voice": "male",
+      "source": "kokoro_zh",
+      "model_voice": "zm_010",
+      "path": "assets/audio/voice/additional/sentence_34a781231fb9d691_male.ogg"
+    }
+  ]
+}

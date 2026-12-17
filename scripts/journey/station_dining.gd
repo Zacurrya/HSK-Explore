@@ -35,13 +35,13 @@ func prompts(a) -> void:
 	if a.room in ["day_rail","day_dining"]:
 		for side in STAIRS:
 			var at: Vector2 = a.location_point("Environment/"+side+"/Use",Vector2.ZERO)
-			a._objective(at-Vector2(0,52),Color("#82e4ed"))
+			a._objective(at-Vector2(0,52))
 	if a.room=="day_dining":
 		for shop in SHOPS:
-			a._objective(a.location_point("Environment/"+shop+"/Use",Vector2.ZERO)-Vector2(0,102),Color("#82e4ed"))
+			a._objective(a.location_point("Environment/"+shop+"/Use",Vector2.ZERO)-Vector2(0,102))
 	elif a.room in ROOMS:
 		a._bubble(a.location_point("Environment/Bar/Bubble",Vector2.ZERO),"blue",nearby(a)=="Order")
-		a._objective(a.location_point("Exits/Door",Vector2.ZERO)-Vector2(0,24),Color.WHITE)
+		a._objective(a.location_point("Exits/Door",Vector2.ZERO)-Vector2(0,24))
 
 func interact(g, choice: String) -> void:
 	if choice=="Order":
@@ -75,7 +75,7 @@ func travel(g, choice: String) -> void:
 		anchor = "Environment/"+SHOPS.find_key(a.room)+"/Use"
 	await g.fade.cross(func():
 		a.room = dest
-		a.traffic.populate(dest)
+		a.traffic.populate(dest,a.locations)
 		a.feet = a.location_point(anchor,Vector2.ZERO)
 		a.face = 0 if choice not in SHOPS else 2
 		a.boss = {}

@@ -13,6 +13,7 @@
     [
       "words",
       "们",
+      "我们",
       "你们"
     ],
     [
@@ -27,7 +28,7 @@
     [
       "say",
       "LIN TAO",
-      "The same suffix makes ‘I’ into ‘we’ and ‘you’ into ‘you all’. The respectful singular nín is normally not pluralised this way."
+      "Add men to wǒ for “we”, or to nǐ for “you all”. Listen for that same ending when the boatman calls us over."
     ],
     [
       "recall",
@@ -227,6 +228,11 @@
       ]
     ],
     [
+      "say",
+      "BOATMAN",
+      "What did you just spot? Keep “what” in the spot where the fish or boat would go. At the end, le tells us something has just changed."
+    ],
+    [
       "line",
       "BOATMAN",
       [
@@ -236,7 +242,7 @@
         "了",
         "？"
       ],
-      "you · saw · what · completed",
+      "you · saw · what · new situation",
       "What did you see?"
     ]
   ],
@@ -250,7 +256,7 @@
     [
       "say",
       "BOATMAN",
-      "Remember the long strips in noodles? That same word counts long, slender things like fish."
+      "Hear the tiáo in miàntiáo? It means a strip. For long, slim things like fish, put tiáo between the number and the fish."
     ],
     [
       "words",
@@ -355,7 +361,7 @@
     [
       "say",
       "LIN TAO",
-      "Back at our bridge already. You remembered more than I expected."
+      "You made it to Wumen Bridge. You remembered more than I expected."
     ],
     [
       "thought",
@@ -400,23 +406,23 @@
     [
       "say",
       "LIN TAO",
-      "Want to defeat me? Travel through every province in China. Meet the people. Speak with them. Master everything I taught you!"
+      "Keep going. Every province, every stamp. When you catch up with me, we’ll play for real."
     ],
     [
       "say",
-      "LIN TAO",
-      "Only then will you be ready to face me again!"
+      "YOU",
+      "Hang on. Was any of it real?"
     ],
     [
       "thought",
-      "A low thudding sound rolls across the rooftops. Tao looks up and smiles."
+      "He looks away. The roar overhead swallows his answer."
     ]
   ],
   "farewell": [
-    "我在香港等你！",
-    "wǒ zài xiāng gǎng děng nǐ _",
-    "I · at · Hong Kong · wait for · you",
-    "I’ll be waiting for you in Hong Kong!"
+    "北京见！",
+    "běi jīng jiàn _",
+    "Beijing · see (you)",
+    "See you in Beijing!"
   ],
   "rounds": [
     [
@@ -450,14 +456,14 @@
     ],
     [
       [
-        "这 是 你 的 包 吗",
+        "这 是 你 的 行李 吗",
         "的",
-        "At baggage claim, link “you” to “bag” to ask if it’s yours."
+        "At baggage claim, link “you” to “luggage” to ask if it’s yours."
       ],
       [
-        "这 是 你 的 包 吗",
+        "这 是 你 的 行李 吗",
         "吗",
-        "Is this your bag? Finish the yes-or-no question."
+        "Is this your luggage? Finish the yes-or-no question."
       ]
     ],
     [
@@ -556,49 +562,21 @@
       ]
     ]
   ],
-  "transfer": [
-    [
-      "thought",
-      "Just like the dream in Shanghai. Only the city has changed."
-    ],
-    [
-      "words",
-      "香港"
-    ],
-    [
-      "if_known",
-      "去",
-      [
-        [
-          "line",
-          "YOU",
-          [
-            "我",
-            "想",
-            "去",
-            "香港",
-            "。"
-          ],
-          "I · would like · go · Hong Kong",
-          "I’d like to go to Hong Kong."
-        ],
-        [
-          "blank",
-          "想",
-          "我＿去香港。",
-          "wǒ _ qù xiāng gǎng _",
-          "I’d like to go to Hong Kong."
-        ]
-      ]
-    ]
-  ],
   "objectives": {
     "dock": "Board the boat by the bridge",
-    "bridge": "Meet Tao on the bridge",
+    "bridge": "Return to the Wumen Bridge landing",
     "complete": "Explore Suzhou or revisit the bridge",
     "return": "Return to Pingjiang Road",
     "free": "Explore Suzhou",
     "garden": "Visit the garden pond to the east",
     "market": "Order noodles at the market to the west"
+  },
+  "afterglow": {
+    "first": "I said “see you” back. Like we’d just hung up after a normal Sunday call.",
+    "message": "I took your passport. Check the inside pocket. I’ll be waiting at the Forbidden City in Beijing.",
+    "reaction": "He knows I need that to get home. He’s the one who told me to keep it there.",
+    "call": "One ring. He hangs up. I try again. Straight to voicemail.",
+    "check": "The cover feels right. Then I open it. He’s swapped my passport for a stamp book.",
+    "resolve": "My train leaves in an hour. I need to report this. The boatman’s still down by the water."
   }
 }

@@ -2,19 +2,6 @@
 
 [ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
 [ext_resource type="Texture2D" uid="uid://cdtmdxk5s8en" path="res://assets/art/backgrounds/baggage_level.png" id="R2"]
-[ext_resource type="Texture2D" uid="uid://bmcdf6b5wytqn" path="res://assets/art/props/airport_native.png" id="R3"]
-
-[sub_resource type="AtlasTexture" id="Atlas1"]
-atlas = ExtResource("R3")
-region = Rect2(256, 480, 128, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas2"]
-atlas = ExtResource("R3")
-region = Rect2(256, 480, 128, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas3"]
-atlas = ExtResource("R3")
-region = Rect2(256, 480, 128, 64)
 
 [node name="DayBalcony" type="Node2D" unique_id=383532106]
 texture_filter = 1
@@ -55,8 +42,10 @@ text = "IMMIGRATION"
 position = Vector2(487, 143)
 
 [node name="Background" type="ColorRect" parent="Environment/Baggage" unique_id=215401724]
-offset_right = 114.0
-offset_bottom = 19.0
+offset_left = 65.0
+offset_top = 9.0
+offset_right = 153.0
+offset_bottom = 28.0
 mouse_filter = 2
 color = Color(0.094118, 0.141176, 0.239216, 1)
 
@@ -67,38 +56,14 @@ mouse_filter = 2
 color = Color(0.454902, 0.521569, 0.607843, 1)
 
 [node name="Text" type="Label" parent="Environment/Baggage" unique_id=201453429]
-offset_left = 9.0
-offset_top = 1.0
+offset_left = 74.0
+offset_top = 10.0
+offset_right = 165.0
+offset_bottom = 25.0
 theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
 text = "BAGGAGE CLAIM  →"
-
-[node name="Rail" type="TextureRect" parent="Environment" unique_id=334497803]
-offset_top = 128.0
-offset_right = 128.0
-offset_bottom = 192.0
-mouse_filter = 2
-texture = SubResource("Atlas1")
-expand_mode = 1
-
-[node name="Rail_2" type="TextureRect" parent="Environment" unique_id=1486981324]
-offset_left = 128.0
-offset_top = 128.0
-offset_right = 256.0
-offset_bottom = 192.0
-mouse_filter = 2
-texture = SubResource("Atlas2")
-expand_mode = 1
-
-[node name="Rail_3" type="TextureRect" parent="Environment" unique_id=175479491]
-offset_left = 256.0
-offset_top = 128.0
-offset_right = 384.0
-offset_bottom = 192.0
-mouse_filter = 2
-texture = SubResource("Atlas3")
-expand_mode = 1
 
 [node name="NPCs" type="Node2D" parent="." unique_id=9422314]
 

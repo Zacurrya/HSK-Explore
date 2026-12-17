@@ -1,0 +1,34 @@
+[gd_scene format=3]
+[ext_resource type="PackedScene" path="res://scenes/chapter_04_hangzhou/parts/mountain_road.tscn" id="Art"]
+[ext_resource type="PackedScene" path="res://scenes/chapter_04_hangzhou/parts/mountain_road_collisions.tscn" id="Collisions"]
+[ext_resource type="PackedScene" path="res://scenes/chapter_04_hangzhou/parts/mountain_road_walkable.tscn" id="Walkable"]
+
+[node name="road_huangshan" type="Node2D" unique_id=1858769559]
+texture_filter = 1
+metadata/world_width = 960.0
+metadata/world_height = 416.0
+metadata/scroll_x = true
+metadata/world_origin_x = 0
+metadata/native_click_navigation = true
+metadata/native_chunks = PackedStringArray("airport_floor", "shanghai_native")
+
+[node name="Environment" type="Node2D" parent="." unique_id=309305500]
+
+[node name="NPCs" type="Node2D" parent="." unique_id=699060296]
+
+[node name="Objectives" type="Node2D" parent="." unique_id=314372262]
+
+[node name="Next" type="Marker2D" parent="Objectives" unique_id=1770470665]
+position = Vector2(870, 270)
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=1428963997]
+
+[node name="Arrival" type="Marker2D" parent="SpawnPoints" unique_id=792009203]
+position = Vector2(60, 272)
+
+[node name="Exits" type="Node2D" parent="." unique_id=435879442]
+[node name="Terrain" parent="Environment" instance=ExtResource("Art")]
+
+[node name="Collisions" parent="." instance=ExtResource("Collisions")]
+
+[node name="Walkable" parent="." instance=ExtResource("Walkable")]

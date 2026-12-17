@@ -1,0 +1,86 @@
+{
+  "locations": [
+    {
+      "location": "res://scenes/chapter_04_hangzhou/west_lake_walk.tscn",
+      "part": "res://scenes/chapter_04_hangzhou/parts/west_lake_terrain.tscn",
+      "style": "lake",
+      "crossing": [
+        7,
+        12,
+        7,
+        2
+      ],
+      "source": "https://whc.unesco.org/en/list/1334/",
+      "willows": [
+        [
+          225,
+          93,
+          false
+        ],
+        [
+          350,
+          91,
+          true
+        ],
+        [
+          750,
+          89,
+          false
+        ],
+        [
+          985,
+          85,
+          true
+        ],
+        [
+          42,
+          541,
+          true
+        ],
+        [
+          347,
+          692,
+          false
+        ],
+        [
+          891,
+          684,
+          true
+        ],
+        [
+          1045,
+          430,
+          false
+        ]
+      ],
+      "jixian_bay": {
+        "reference": "https://hznews.hangzhou.com.cn/chengshi/content/2021-09/03/content_8045793_0.htm",
+        "water": [[24,15,1,2], [24,17,5,2]],
+        "masonry": [
+          [24,15,"jixian_bridge"], [24,16,"jixian_bridge","flip_v"],
+          [24,17,"jixian_coping_w"], [24,18,"jixian_coping_w"],
+          [28,17,"jixian_coping_e"], [28,18,"jixian_coping_e"],
+          [25,18,"jixian_coping_s"], [26,18,"jixian_coping_s"], [27,18,"jixian_coping_s"],
+          [25,19,"jixian_landing"], [26,19,"jixian_landing"], [27,19,"jixian_landing"]
+        ],
+        "lotus": [
+          [23,14,"jixian_pads"], [24,14,"jixian_lotus"], [25,13,"jixian_pads"],
+          [24,17,"jixian_lotus"], [24,18,"jixian_pads"],
+          [28,17,"jixian_pads"], [28,18,"jixian_lotus"]
+        ]
+      },
+      "live_model_fixture_origins": [
+        [
+          25,
+          17
+        ]
+      ]
+    },
+    {
+      "location": "res://scenes/chapter_04_hangzhou/longjing_tea_village.tscn",
+      "part": "res://scenes/chapter_04_hangzhou/parts/longjing_terraces.tscn",
+      "style": "tea",
+      "source": "https://eng.hangzhou.gov.cn/col/col811217/art/2026/art_63d33b1af02c4e5485f46fc0b915f0fa.html"
+    }
+  ]
+}

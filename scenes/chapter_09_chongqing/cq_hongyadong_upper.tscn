@@ -1,0 +1,554 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/chapter_09_chongqing/parts/hongyadong_upper_streetset.tscn" id="StreetSet"]
+[ext_resource type="TileSet" path="res://assets/tilesets/chongqing_streets.tres" id="StreetTiles"]
+[ext_resource type="Texture2D" path="res://assets/art/backgrounds/chongqing/cangbai_dusk.png" id="Sky"]
+[ext_resource type="PackedScene" path="res://scenes/chapter_09_chongqing/parts/hongyadong_upper_skyline.tscn" id="Skyline"]
+[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="CqFont"]
+[ext_resource type="Texture2D" path="res://assets/art/props/chongqing_streets/yuzhong.png" id="Frontage"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Crowd"]
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="Prompt"]
+
+[sub_resource type="StyleBoxFlat" id="Plaque"]
+content_margin_left = 3.0
+content_margin_right = 3.0
+bg_color = Color(0.15,0.19,0.21,0.96)
+border_width_bottom = 1
+border_width_top = 1
+border_color = Color(0.54,0.51,0.46,0.8)
+
+[sub_resource type="RectangleShape2D" id="Ledge0"]
+size = Vector2(1024, 214)
+
+[sub_resource type="RectangleShape2D" id="Ledge1"]
+size = Vector2(20, 48)
+
+[sub_resource type="RectangleShape2D" id="Ledge2"]
+size = Vector2(18, 48)
+
+[sub_resource type="RectangleShape2D" id="Ledge3"]
+size = Vector2(193, 49)
+
+[sub_resource type="RectangleShape2D" id="Ledge4"]
+size = Vector2(477, 49)
+
+[sub_resource type="RectangleShape2D" id="Ledge5"]
+size = Vector2(187, 49)
+
+[sub_resource type="RectangleShape2D" id="Ledge6"]
+size = Vector2(20, 93)
+
+[sub_resource type="RectangleShape2D" id="Ledge7"]
+size = Vector2(20, 93)
+
+[sub_resource type="RectangleShape2D" id="Ledge8"]
+size = Vector2(342, 27)
+
+[sub_resource type="RectangleShape2D" id="Ledge9"]
+size = Vector2(369, 27)
+
+[sub_resource type="RectangleShape2D" id="Ledge10"]
+size = Vector2(1024, 49)
+
+[sub_resource type="RectangleShape2D" id="Ledge11"]
+size = Vector2(20, 10)
+
+[sub_resource type="RectangleShape2D" id="Ledge12"]
+size = Vector2(20, 10)
+
+[sub_resource type="RectangleShape2D" id="Ledge13"]
+size = Vector2(20, 10)
+
+[sub_resource type="RectangleShape2D" id="Ledge14"]
+size = Vector2(20, 10)
+
+[node name="CqHongyadongUpper" type="Node2D"]
+texture_filter = 1
+metadata/native_chunks = PackedStringArray("airport_floor","authored_chongqing","terminal_cq_hongyadong_upper")
+metadata/native_click_navigation = true
+metadata/world_origin_x = 0
+metadata/world_width = 1024
+metadata/world_height = 480
+metadata/authored_chongqing_elevation = true
+
+[node name="Environment" type="Node2D" parent="."]
+
+[node name="SkyAndRiverAtmosphere" type="Sprite2D" parent="Environment"]
+centered = false
+texture = ExtResource("Sky")
+
+[node name="SkylineAssets" parent="Environment" instance=ExtResource("Skyline")]
+
+[node name="JialingBelowTheBalcony" type="TileMapLayer" parent="Environment"]
+position = Vector2(0,407)
+texture_filter = 1
+tile_set = ExtResource("StreetTiles")
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAYAAAABAAAAAAADAAYAAAACAAAAAAACAAYAAAADAAAAAAABAAYAAAAEAAAAAAAAAAYAAAAFAAAAAAADAAYAAAAGAAAAAAACAAYAAAAHAAAAAAABAAYAAAAIAAAAAAAAAAYAAAAJAAAAAAADAAYAAAAKAAAAAAACAAYAAAALAAAAAAABAAYAAAAMAAAAAAAAAAYAAAANAAAAAAADAAYAAAAOAAAAAAACAAYAAAAPAAAAAAABAAYAAAAQAAAAAAAAAAYAAAARAAAAAAADAAYAAAASAAAAAAACAAYAAAATAAAAAAABAAYAAAAUAAAAAAAAAAYAAAAVAAAAAAADAAYAAAAWAAAAAAACAAYAAAAXAAAAAAABAAYAAAAYAAAAAAAAAAYAAAAZAAAAAAADAAYAAAAaAAAAAAACAAYAAAAbAAAAAAABAAYAAAAcAAAAAAAAAAYAAAAdAAAAAAADAAYAAAAeAAAAAAACAAYAAAAfAAAAAAABAAYAAAAAAAEAAAADAAYAAAABAAEAAAADAAYAAAACAAEAAAADAAYAAAADAAEAAAADAAYAAAAEAAEAAAADAAYAAAAFAAEAAAADAAYAAAAGAAEAAAADAAYAAAAHAAEAAAAAAAYAAAAIAAEAAAAAAAYAAAAJAAEAAAAAAAYAAAAKAAEAAAAAAAYAAAALAAEAAAAAAAYAAAAMAAEAAAAAAAYAAAANAAEAAAAAAAYAAAAOAAEAAAABAAYAAAAPAAEAAAABAAYAAAAQAAEAAAABAAYAAAARAAEAAAABAAYAAAASAAEAAAABAAYAAAATAAEAAAABAAYAAAAUAAEAAAABAAYAAAAVAAEAAAACAAYAAAAWAAEAAAACAAYAAAAXAAEAAAACAAYAAAAYAAEAAAACAAYAAAAZAAEAAAACAAYAAAAaAAEAAAACAAYAAAAbAAEAAAACAAYAAAAcAAEAAAADAAYAAAAdAAEAAAADAAYAAAAeAAEAAAADAAYAAAAfAAEAAAADAAYAAAAAAAIAAAACAAYAAAABAAIAAAADAAYAAAACAAIAAAAAAAYAAAADAAIAAAABAAYAAAAEAAIAAAADAAYAAAAFAAIAAAAAAAYAAAAGAAIAAAABAAYAAAAHAAIAAAADAAYAAAAIAAIAAAAAAAYAAAAJAAIAAAABAAYAAAAKAAIAAAACAAYAAAALAAIAAAAAAAYAAAAMAAIAAAABAAYAAAANAAIAAAACAAYAAAAOAAIAAAAAAAYAAAAPAAIAAAABAAYAAAAQAAIAAAACAAYAAAARAAIAAAADAAYAAAASAAIAAAABAAYAAAATAAIAAAACAAYAAAAUAAIAAAADAAYAAAAVAAIAAAABAAYAAAAWAAIAAAACAAYAAAAXAAIAAAADAAYAAAAYAAIAAAAAAAYAAAAZAAIAAAACAAYAAAAaAAIAAAADAAYAAAAbAAIAAAAAAAYAAAAcAAIAAAACAAYAAAAdAAIAAAADAAYAAAAeAAIAAAAAAAYAAAAfAAIAAAABAAYAAAA=")
+
+[node name="StonePaving0" type="TileMapLayer" parent="Environment"]
+position = Vector2(0,214)
+texture_filter = 1
+tile_set = ExtResource("StreetTiles")
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAQAAAABAAAAAAADAAQAAAACAAAAAAACAAQAAAADAAAAAAABAAQAAAAEAAAAAAAAAAQAAAAFAAAAAAADAAQAAAAGAAAAAAACAAQAAAAHAAAAAAABAAQAAAAIAAAAAAAAAAQAAAAJAAAAAAADAAQAAAAKAAAAAAACAAQAAAALAAAAAAABAAQAAAAMAAAAAAAAAAQAAAANAAAAAAADAAQAAAAOAAAAAAACAAQAAAAPAAAAAAABAAQAAAAQAAAAAAAAAAQAAAARAAAAAAADAAQAAAASAAAAAAACAAQAAAATAAAAAAABAAQAAAAUAAAAAAAAAAQAAAAVAAAAAAADAAQAAAAWAAAAAAACAAQAAAAXAAAAAAABAAQAAAAYAAAAAAAAAAQAAAAZAAAAAAADAAQAAAAaAAAAAAACAAQAAAAbAAAAAAABAAQAAAAcAAAAAAAAAAQAAAAdAAAAAAADAAQAAAAeAAAAAAACAAQAAAAfAAAAAAABAAQAAAAAAAEAAAADAAQAAAABAAEAAAADAAQAAAACAAEAAAADAAQAAAADAAEAAAADAAQAAAAEAAEAAAADAAQAAAAFAAEAAAADAAQAAAAGAAEAAAADAAQAAAAHAAEAAAAAAAQAAAAIAAEAAAAAAAQAAAAJAAEAAAAAAAQAAAAKAAEAAAAAAAQAAAALAAEAAAAAAAQAAAAMAAEAAAAAAAQAAAANAAEAAAAAAAQAAAAOAAEAAAABAAQAAAAPAAEAAAABAAQAAAAQAAEAAAABAAQAAAARAAEAAAABAAQAAAASAAEAAAABAAQAAAATAAEAAAABAAQAAAAUAAEAAAABAAQAAAAVAAEAAAACAAQAAAAWAAEAAAACAAQAAAAXAAEAAAACAAQAAAAYAAEAAAACAAQAAAAZAAEAAAACAAQAAAAaAAEAAAACAAQAAAAbAAEAAAACAAQAAAAcAAEAAAADAAQAAAAdAAEAAAADAAQAAAAeAAEAAAADAAQAAAAfAAEAAAADAAQAAAA=")
+
+[node name="StonePaving1" type="TileMapLayer" parent="Environment"]
+position = Vector2(0,313)
+texture_filter = 1
+tile_set = ExtResource("StreetTiles")
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAQAAAABAAAAAAADAAQAAAACAAAAAAACAAQAAAADAAAAAAABAAQAAAAEAAAAAAAAAAQAAAAFAAAAAAADAAQAAAAGAAAAAAACAAQAAAAHAAAAAAABAAQAAAAIAAAAAAAAAAQAAAAJAAAAAAADAAQAAAAKAAAAAAACAAQAAAALAAAAAAABAAQAAAAMAAAAAAAAAAQAAAANAAAAAAADAAQAAAAOAAAAAAACAAQAAAAPAAAAAAABAAQAAAAQAAAAAAAAAAQAAAARAAAAAAADAAQAAAASAAAAAAACAAQAAAATAAAAAAABAAQAAAAUAAAAAAAAAAQAAAAVAAAAAAADAAQAAAAWAAAAAAACAAQAAAAXAAAAAAABAAQAAAAYAAAAAAAAAAQAAAAZAAAAAAADAAQAAAAaAAAAAAACAAQAAAAbAAAAAAABAAQAAAAcAAAAAAAAAAQAAAAdAAAAAAADAAQAAAAeAAAAAAACAAQAAAAfAAAAAAABAAQAAAAAAAEAAAADAAQAAAABAAEAAAADAAQAAAACAAEAAAADAAQAAAADAAEAAAADAAQAAAAEAAEAAAADAAQAAAAFAAEAAAADAAQAAAAGAAEAAAADAAQAAAAHAAEAAAAAAAQAAAAIAAEAAAAAAAQAAAAJAAEAAAAAAAQAAAAKAAEAAAAAAAQAAAALAAEAAAAAAAQAAAAMAAEAAAAAAAQAAAANAAEAAAAAAAQAAAAOAAEAAAABAAQAAAAPAAEAAAABAAQAAAAQAAEAAAABAAQAAAARAAEAAAABAAQAAAASAAEAAAABAAQAAAATAAEAAAABAAQAAAAUAAEAAAABAAQAAAAVAAEAAAACAAQAAAAWAAEAAAACAAQAAAAXAAEAAAACAAQAAAAYAAEAAAACAAQAAAAZAAEAAAACAAQAAAAaAAEAAAACAAQAAAAbAAEAAAACAAQAAAAcAAEAAAADAAQAAAAdAAEAAAADAAQAAAAeAAEAAAADAAQAAAAfAAEAAAADAAQAAAAAAAIAAAACAAQAAAABAAIAAAADAAQAAAACAAIAAAAAAAQAAAADAAIAAAABAAQAAAAEAAIAAAADAAQAAAAFAAIAAAAAAAQAAAAGAAIAAAABAAQAAAAHAAIAAAADAAQAAAAIAAIAAAAAAAQAAAAJAAIAAAABAAQAAAAKAAIAAAACAAQAAAALAAIAAAAAAAQAAAAMAAIAAAABAAQAAAANAAIAAAACAAQAAAAOAAIAAAAAAAQAAAAPAAIAAAABAAQAAAAQAAIAAAACAAQAAAARAAIAAAADAAQAAAASAAIAAAABAAQAAAATAAIAAAACAAQAAAAUAAIAAAADAAQAAAAVAAIAAAABAAQAAAAWAAIAAAACAAQAAAAXAAIAAAADAAQAAAAYAAIAAAAAAAQAAAAZAAIAAAACAAQAAAAaAAIAAAADAAQAAAAbAAIAAAAAAAQAAAAcAAIAAAACAAQAAAAdAAIAAAADAAQAAAAeAAIAAAAAAAQAAAAfAAIAAAABAAQAAAA=")
+
+[node name="StonePaving2" type="TileMapLayer" parent="Environment"]
+position = Vector2(342,393)
+texture_filter = 1
+tile_set = ExtResource("StreetTiles")
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAQAAAABAAAAAAADAAQAAAACAAAAAAACAAQAAAADAAAAAAABAAQAAAAEAAAAAAAAAAQAAAAFAAAAAAADAAQAAAAGAAAAAAACAAQAAAAHAAAAAAABAAQAAAAIAAAAAAAAAAQAAAAJAAAAAAADAAQAAAAAAAEAAAADAAQAAAABAAEAAAADAAQAAAACAAEAAAADAAQAAAADAAEAAAADAAQAAAAEAAEAAAADAAQAAAAFAAEAAAADAAQAAAAGAAEAAAADAAQAAAAHAAEAAAAAAAQAAAAIAAEAAAAAAAQAAAAJAAEAAAAAAAQAAAA=")
+
+[node name="JialingBelowTheCantilever" type="TileMapLayer" parent="Environment"]
+position = Vector2(341,447)
+texture_filter = 1
+tile_set = ExtResource("StreetTiles")
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAYAAAABAAAAAAADAAYAAAACAAAAAAACAAYAAAADAAAAAAABAAYAAAAEAAAAAAAAAAYAAAAFAAAAAAADAAYAAAAGAAAAAAACAAYAAAAHAAAAAAABAAYAAAAIAAAAAAAAAAYAAAAJAAAAAAADAAYAAAAAAAEAAAADAAYAAAABAAEAAAADAAYAAAACAAEAAAADAAYAAAADAAEAAAADAAYAAAAEAAEAAAADAAYAAAAFAAEAAAADAAYAAAAGAAEAAAADAAYAAAAHAAEAAAAAAAYAAAAIAAEAAAAAAAYAAAAJAAEAAAAAAAYAAAA=")
+
+[node name="MarkedLocalRoad0" type="TileMapLayer" parent="Environment"]
+position = Vector2(0,261)
+texture_filter = 1
+tile_set = ExtResource("StreetTiles")
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAUAAAABAAAAAAAFAAUAAAACAAAAAAACAAUAAAADAAAAAAAFAAUAAAAEAAAAAAAAAAUAAAAFAAAAAAAFAAUAAAAGAAAAAAAEAAUAAAAHAAAAAAAEAAUAAAAIAAAAAAAAAAUAAAAJAAAAAAAFAAUAAAAKAAAAAAACAAUAAAALAAAAAAAFAAUAAAAMAAAAAAAAAAUAAAANAAAAAAAFAAUAAAAOAAAAAAACAAUAAAAPAAAAAAAFAAUAAAAQAAAAAAAAAAUAAAARAAAAAAAFAAUAAAASAAAAAAACAAUAAAATAAAAAAAFAAUAAAAUAAAAAAAAAAUAAAAVAAAAAAAFAAUAAAAWAAAAAAACAAUAAAAXAAAAAAAFAAUAAAAYAAAAAAAEAAUAAAAZAAAAAAAEAAUAAAAaAAAAAAACAAUAAAAbAAAAAAAFAAUAAAAcAAAAAAAAAAUAAAAdAAAAAAAFAAUAAAAeAAAAAAACAAUAAAAfAAAAAAAFAAUAAAAAAAEAAAABAAUAAAABAAEAAAACAAUAAAACAAEAAAADAAUAAAADAAEAAAAAAAUAAAAEAAEAAAABAAUAAAAFAAEAAAACAAUAAAAGAAEAAAAEAAUAAAAHAAEAAAAEAAUAAAAIAAEAAAABAAUAAAAJAAEAAAACAAUAAAAKAAEAAAADAAUAAAALAAEAAAAAAAUAAAAMAAEAAAABAAUAAAANAAEAAAACAAUAAAAOAAEAAAADAAUAAAAPAAEAAAAAAAUAAAAQAAEAAAABAAUAAAARAAEAAAACAAUAAAASAAEAAAADAAUAAAATAAEAAAAAAAUAAAAUAAEAAAABAAUAAAAVAAEAAAACAAUAAAAWAAEAAAADAAUAAAAXAAEAAAAAAAUAAAAYAAEAAAAEAAUAAAAZAAEAAAAEAAUAAAAaAAEAAAADAAUAAAAbAAEAAAAAAAUAAAAcAAEAAAABAAUAAAAdAAEAAAACAAUAAAAeAAEAAAADAAUAAAAfAAEAAAAAAAUAAAA=")
+
+[node name="EditableStreetDepth" parent="Environment" instance=ExtResource("StreetSet")]
+
+[node name="Fig0" type="Sprite2D" parent="Environment"]
+position = Vector2(24, 167)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(192, 0, 96, 96)
+
+[node name="Fig1" type="Sprite2D" parent="Environment"]
+position = Vector2(205, 165)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(288, 0, 96, 96)
+
+[node name="Fig2" type="Sprite2D" parent="Environment"]
+position = Vector2(364, 165)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(192, 0, 96, 96)
+
+[node name="Fig3" type="Sprite2D" parent="Environment"]
+position = Vector2(738, 167)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(288, 0, 96, 96)
+
+[node name="FoodStall4" type="Sprite2D" parent="Environment"]
+position = Vector2(578, 167)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(288, 96, 96, 96)
+
+[node name="Lantern5" type="Sprite2D" parent="Environment"]
+position = Vector2(146, 169)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(96, 96, 96, 96)
+
+[node name="Lantern6" type="Sprite2D" parent="Environment"]
+position = Vector2(473, 169)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(96, 96, 96, 96)
+
+[node name="Lantern7" type="Sprite2D" parent="Environment"]
+position = Vector2(834, 169)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(96, 96, 96, 96)
+
+[node name="CangbaiGarden8" type="Sprite2D" parent="Environment"]
+position = Vector2(93, 272)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(480, 0, 96, 96)
+
+[node name="CangbaiGarden9" type="Sprite2D" parent="Environment"]
+position = Vector2(338, 273)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(480, 0, 96, 96)
+
+[node name="CangbaiGarden10" type="Sprite2D" parent="Environment"]
+position = Vector2(433, 273)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(480, 0, 96, 96)
+
+[node name="CangbaiGarden11" type="Sprite2D" parent="Environment"]
+position = Vector2(609, 273)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(480, 0, 96, 96)
+
+[node name="CangbaiGarden12" type="Sprite2D" parent="Environment"]
+position = Vector2(910, 273)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(480, 0, 96, 96)
+
+[node name="Commuter13" type="Sprite2D" parent="Environment"]
+position = Vector2(541, 262)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(288, 192, 96, 96)
+
+[node name="Taxi14" type="Sprite2D" parent="Environment"]
+position = Vector2(932, 239)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(192, 192, 96, 96)
+flip_h = true
+
+[node name="Taxi15" type="Sprite2D" parent="Environment"]
+position = Vector2(73, 238)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(192, 192, 96, 96)
+flip_h = true
+
+[node name="Decorations16" type="Sprite2D" parent="Environment"]
+position = Vector2(412, 89)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(192, 96, 96, 96)
+
+[node name="Decorations17" type="Sprite2D" parent="Environment"]
+position = Vector2(508, 89)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(192, 96, 96, 96)
+
+[node name="Decorations18" type="Sprite2D" parent="Environment"]
+position = Vector2(604, 89)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(192, 96, 96, 96)
+
+[node name="Decorations19" type="Sprite2D" parent="Environment"]
+position = Vector2(700, 89)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(192, 96, 96, 96)
+
+[node name="CangbaiLights20" type="Sprite2D" parent="Environment"]
+position = Vector2(40, 431)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(192, 288, 96, 96)
+
+[node name="CangbaiLights21" type="Sprite2D" parent="Environment"]
+position = Vector2(108, 431)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(288, 288, 96, 96)
+
+[node name="CangbaiLights22" type="Sprite2D" parent="Environment"]
+position = Vector2(170, 431)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(192, 288, 96, 96)
+
+[node name="CangbaiLights23" type="Sprite2D" parent="Environment"]
+position = Vector2(240, 431)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(288, 288, 96, 96)
+
+[node name="CangbaiLights24" type="Sprite2D" parent="Environment"]
+position = Vector2(297, 431)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(192, 288, 96, 96)
+
+[node name="CangbaiLights25" type="Sprite2D" parent="Environment"]
+position = Vector2(361, 431)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(288, 288, 96, 96)
+
+[node name="CangbaiLights26" type="Sprite2D" parent="Environment"]
+position = Vector2(408, 431)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(192, 288, 96, 96)
+
+[node name="CangbaiLights27" type="Sprite2D" parent="Environment"]
+position = Vector2(535, 431)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(288, 288, 96, 96)
+
+[node name="CangbaiLights28" type="Sprite2D" parent="Environment"]
+position = Vector2(577, 431)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(192, 288, 96, 96)
+
+[node name="CangbaiLights29" type="Sprite2D" parent="Environment"]
+position = Vector2(690, 431)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(288, 288, 96, 96)
+
+[node name="CangbaiLights30" type="Sprite2D" parent="Environment"]
+position = Vector2(752, 431)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(192, 288, 96, 96)
+
+[node name="CangbaiLights31" type="Sprite2D" parent="Environment"]
+position = Vector2(835, 431)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(288, 288, 96, 96)
+
+[node name="CangbaiLights32" type="Sprite2D" parent="Environment"]
+position = Vector2(870, 431)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(192, 288, 96, 96)
+
+[node name="CangbaiLights33" type="Sprite2D" parent="Environment"]
+position = Vector2(939, 431)
+texture = ExtResource("Frontage")
+region_enabled = true
+region_rect = Rect2(288, 288, 96, 96)
+
+[node name="Wayfinding0" type="Label" parent="Environment"]
+offset_left = 269.5
+offset_top = 158.0
+offset_right = 334.5
+offset_bottom = 177.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.9, 0.76, 1)
+theme_override_colors/font_outline_color = Color(0.13, 0.18, 0.21, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("CqFont")
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = SubResource("Plaque")
+text = "沧白路"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Wayfinding1" type="Label" parent="Environment"]
+offset_left = 868.5
+offset_top = 139.0
+offset_right = 961.5
+offset_bottom = 158.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.9, 0.76, 1)
+theme_override_colors/font_outline_color = Color(0.13, 0.18, 0.21, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("CqFont")
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("Plaque")
+text = "洪崖洞  11F"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Wayfinding2" type="Label" parent="Environment"]
+offset_left = 935.5
+offset_top = 178.0
+offset_right = 978.5
+offset_bottom = 197.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.9, 0.76, 1)
+theme_override_colors/font_outline_color = Color(0.13, 0.18, 0.21, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("CqFont")
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("Plaque")
+text = "1F  ↓"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="NPCs" type="Node2D" parent="."]
+
+[node name="CoupleLeft" type="Node2D" parent="NPCs"]
+position = Vector2(419, 337)
+
+[node name="Shadow" type="Polygon2D" parent="NPCs/CoupleLeft"]
+polygon = PackedVector2Array(-11,-2,-7,-4,6,-4,11,-1,9,2,-8,2)
+color = Color(0.13,0.16,0.20,0.32)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/CoupleLeft"]
+position = Vector2(0,-27)
+scale = Vector2(0.5625,0.5625)
+texture = ExtResource("Crowd")
+region_enabled = true
+region_rect = Rect2(192, 1248, 64, 96)
+
+[node name="CoupleRight" type="Node2D" parent="NPCs"]
+position = Vector2(452, 337)
+
+[node name="Shadow" type="Polygon2D" parent="NPCs/CoupleRight"]
+polygon = PackedVector2Array(-11,-2,-7,-4,6,-4,11,-1,9,2,-8,2)
+color = Color(0.13,0.16,0.20,0.32)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/CoupleRight"]
+position = Vector2(0,-27)
+scale = Vector2(0.5625,0.5625)
+texture = ExtResource("Crowd")
+region_enabled = true
+region_rect = Rect2(64, 576, 64, 96)
+
+[node name="Photographer" type="Node2D" parent="NPCs"]
+position = Vector2(559, 388)
+
+[node name="Shadow" type="Polygon2D" parent="NPCs/Photographer"]
+polygon = PackedVector2Array(-11,-2,-7,-4,6,-4,11,-1,9,2,-8,2)
+color = Color(0.13,0.16,0.20,0.32)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Photographer"]
+position = Vector2(0,-27)
+scale = Vector2(0.5625,0.5625)
+texture = ExtResource("Crowd")
+region_enabled = true
+region_rect = Rect2(0, 2784, 64, 96)
+
+[node name="InteractionBubble" parent="NPCs/Photographer" instance=ExtResource("Prompt")]
+position = Vector2(0, -61)
+kind = "white"
+dialogue_id = "chongqing.street.BalconyView"
+interaction_offset = Vector2(0,61)
+room_keys = PackedStringArray("cq_hongyadong_upper")
+metadata/manual_prompt = true
+
+[node name="Guide" type="Node2D" parent="NPCs"]
+position = Vector2(626, 225)
+
+[node name="Shadow" type="Polygon2D" parent="NPCs/Guide"]
+polygon = PackedVector2Array(-11,-2,-7,-4,6,-4,11,-1,9,2,-8,2)
+color = Color(0.13,0.16,0.20,0.32)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Guide"]
+position = Vector2(0,-27)
+scale = Vector2(0.5625,0.5625)
+texture = ExtResource("Crowd")
+region_enabled = true
+region_rect = Rect2(64, 1728, 64, 96)
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="from_jiefangbei" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(80, 240)
+
+[node name="from_riverfront" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(900, 235)
+
+[node name="Exits" type="Node2D" parent="."]
+
+[node name="to_jiefangbei" type="Marker2D" parent="Exits"]
+position = Vector2(56, 241)
+
+[node name="to_riverfront" type="Marker2D" parent="Exits"]
+position = Vector2(916, 236)
+
+[node name="EncounterAnchors" type="Node2D" parent="."]
+
+[node name="BalconyView" type="Marker2D" parent="EncounterAnchors"]
+position = Vector2(526, 401)
+
+[node name="safe_crossing" type="Marker2D" parent="EncounterAnchors"]
+position = Vector2(794, 286)
+
+[node name="Collisions" type="Node2D" parent="."]
+
+[node name="Boundary0" type="StaticBody2D" parent="Collisions"]
+position = Vector2(512.0, 107.0)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Boundary0"]
+shape = SubResource("Ledge0")
+
+[node name="Boundary1" type="StaticBody2D" parent="Collisions"]
+position = Vector2(10.0, 238.0)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Boundary1"]
+shape = SubResource("Ledge1")
+
+[node name="Boundary2" type="StaticBody2D" parent="Collisions"]
+position = Vector2(1015.0, 238.0)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Boundary2"]
+shape = SubResource("Ledge2")
+
+[node name="Boundary3" type="StaticBody2D" parent="Collisions"]
+position = Vector2(96.5, 286.5)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Boundary3"]
+shape = SubResource("Ledge3")
+
+[node name="Boundary4" type="StaticBody2D" parent="Collisions"]
+position = Vector2(513.5, 286.5)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Boundary4"]
+shape = SubResource("Ledge4")
+
+[node name="Boundary5" type="StaticBody2D" parent="Collisions"]
+position = Vector2(930.5, 286.5)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Boundary5"]
+shape = SubResource("Ledge5")
+
+[node name="Boundary6" type="StaticBody2D" parent="Collisions"]
+position = Vector2(10.0, 357.5)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Boundary6"]
+shape = SubResource("Ledge6")
+
+[node name="Boundary7" type="StaticBody2D" parent="Collisions"]
+position = Vector2(1014.0, 357.5)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Boundary7"]
+shape = SubResource("Ledge7")
+
+[node name="Boundary8" type="StaticBody2D" parent="Collisions"]
+position = Vector2(171.0, 417.5)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Boundary8"]
+shape = SubResource("Ledge8")
+
+[node name="Boundary9" type="StaticBody2D" parent="Collisions"]
+position = Vector2(839.5, 417.5)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Boundary9"]
+shape = SubResource("Ledge9")
+
+[node name="Boundary10" type="StaticBody2D" parent="Collisions"]
+position = Vector2(512.0, 455.5)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Boundary10"]
+shape = SubResource("Ledge10")
+
+[node name="Boundary11" type="StaticBody2D" parent="Collisions"]
+position = Vector2(419.0, 337.0)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Boundary11"]
+shape = SubResource("Ledge11")
+
+[node name="Boundary12" type="StaticBody2D" parent="Collisions"]
+position = Vector2(452.0, 337.0)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Boundary12"]
+shape = SubResource("Ledge12")
+
+[node name="Boundary13" type="StaticBody2D" parent="Collisions"]
+position = Vector2(559.0, 388.0)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Boundary13"]
+shape = SubResource("Ledge13")
+
+[node name="Boundary14" type="StaticBody2D" parent="Collisions"]
+position = Vector2(626.0, 225.0)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Boundary14"]
+shape = SubResource("Ledge14")

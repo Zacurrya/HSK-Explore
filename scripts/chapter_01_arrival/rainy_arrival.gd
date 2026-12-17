@@ -96,6 +96,7 @@ static func station(canvas) -> void:
 		var x := [120,330,468,586][i%4] as int
 		canvas.paint_rect(Rect2(x+i*13%39,195+i*29%159,4+i%17,1),Color("#ffb77143") if i%4 else Color("#8fec9543"))
 
+# The original painted taxi is still used at the Suzhou rank.
 static func cab(canvas: Node2D, seconds: float) -> void:
 	var x := roundf(lerpf(-170,367,smoothstep(1.65,4.1,seconds)))
 	canvas.draw_texture(preload("res://assets/art/vehicles/shanghai_cab.png"),Vector2(x,244))
@@ -115,8 +116,3 @@ static func tree_collision(previous: Vector2, target: Vector2) -> Vector2:
 		if not blocked:
 			result = candidate
 	return result
-
-static func departing_cab(canvas: Node2D, seconds: float) -> void:
-	var x := 365.0 + pow(maxf(0.0,seconds-3.0),1.5)*95.0
-	if x < 640:
-		canvas.draw_texture(preload("res://assets/art/vehicles/shanghai_cab.png"),Vector2(roundf(x),290))

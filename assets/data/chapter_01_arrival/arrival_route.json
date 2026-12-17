@@ -1,7 +1,8 @@
 {
   "bubbles": {
-    "title": "PEOPLE AND OBJECTS",
-    "arrow": "Walk up and interact to hear an object’s name.",
+    "title": "PEOPLE, OBJECTS AND PATHS",
+    "glint": "Use an object or learn its name.",
+    "path": "Go here to enter or leave an area.",
     "orange": "Talk to them to move the story forward.",
     "blue": "Optional practice. Recall words you know and learn new ones.",
     "white": "Stop for a tip or a quick chat."
@@ -9,8 +10,8 @@
   "stops": [
     {
       "source": "S02",
-      "room": "GATE  •  PUDONG",
-      "objective": "Walk toward the Arrivals doors",
+      "room": "T2  •  JET BRIDGE",
+      "objective": "Walk right along the jet bridge",
       "x": 560,
       "cards": [
         [
@@ -33,11 +34,11 @@
     {
       "source": "S02-water",
       "room": "ARRIVALS  •  REST AREA",
-      "objective": "Find the water dispenser",
-      "x": 519,
+      "objective": "Refill your bottle at the drinking-water station",
+      "x": 464,
       "cards": [
         [
-          "The dispenser has two taps. I’ll fill my bottle.",
+          "It’s self-serve. The station has two taps. I’ll fill my bottle.",
           "水",
           "Type the Mandarin word for ‘water’."
         ],
@@ -102,14 +103,14 @@
     {
       "source": "S04",
       "room": "INFORMATION",
-      "objective": "Ask at the information desk about your bag",
+      "objective": "Ask at the information desk about your luggage",
       "x": 475,
       "exercises": {
         "1": {
           "kind": "order",
-          "meaning": "Where is the bag?",
+          "meaning": "Where is the luggage?",
           "tiles": [
-            "包",
+            "行李",
             "在",
             "哪儿"
           ]
@@ -117,12 +118,12 @@
       },
       "cards": [
         [
-          "You show your tag. The clerk points to a picture of a bag.",
-          "包",
-          "Type the Mandarin word for ‘bag’."
+          "You show your baggage tag. The clerk points to the luggage sign.",
+          "行李",
+          "Type the Mandarin word for ‘luggage’."
         ],
         [
-          "包在哪儿？",
+          "行李在哪儿？",
           "哪儿",
           "Which word asks about a place?"
         ],
@@ -133,7 +134,7 @@
           "“Carousel 3, straight ahead.”"
         ],
         [
-          "The clerk points to your bag tag.",
+          "The clerk points to your baggage tag.",
           "particle",
           "的"
         ]
@@ -142,8 +143,9 @@
     {
       "source": "S05",
       "room": "BAGGAGE RECLAIM  •  3",
-      "objective": "Find your yellow suitcase on the belt",
+      "objective": "Find your yellow suitcase at belt 3",
       "x": 160,
+      "y": 326,
       "cards": []
     },
     {
@@ -169,6 +171,7 @@
       "room": "BAGGAGE RECLAIM",
       "objective": "Walk through the door to customs",
       "x": 320,
+      "y": 86,
       "cards": []
     },
     {
@@ -213,10 +216,10 @@
         [
           "真快！",
           "快",
-          "Type the Mandarin adjective ‘fast’."
+          "What word did she use for “fast”?"
         ],
         [
-          "A waiter comes down the aisle.",
+          "A trolley rattles down the aisle. The girl points to a basket of warm rolls.",
           "service",
           ""
         ]
@@ -224,12 +227,12 @@
     },
     {
       "source": "S09-metro",
-      "room": "LONGYANG ROAD  •  LINE 2",
+      "room": "LONGYANG ROAD  •  TICKET HALL",
       "objective": "Get a Line 2 ticket at the machine",
-      "issued": "Single journey to East Nanjing Road. Tap your ticket at the reader and keep it for the exit.",
-      "tap": "Tap your Line 2 ticket at the reader",
-      "leave": "Tap your ticket to exit at East Nanjing Road",
-      "board": "Walk through to the Line 2 platform",
+      "issued": "Here’s your single-journey QR ticket. Scan it at the entrance and keep it to scan again at East Nanjing Road.",
+      "tap": "Scan your Line 2 ticket at the reader",
+      "leave": "Scan your ticket at the East Nanjing Road exit",
+      "board": "Pass the gate. Take the stairs or escalator to Line 2",
       "outside": "Walk through to the station exit",
       "x": 264,
       "cards": [
@@ -261,7 +264,7 @@
           "words": [
             "饭店",
             "票",
-            "包"
+            "行李"
           ]
         }
       },
@@ -297,8 +300,7 @@
     ]
   },
   "arrival_steps": {
-    "junction": "Walk right to the immigration signs",
-    "routes": "Take the gallery or go straight to immigration?",
+    "junction": "Continue right to the Arrivals doors",
     "bag": "My passport… Did I put it in my bag?",
     "gate": "Walk through the doors toward immigration",
     "thirst": "I’m thirsty after that flight. And my bottle’s empty…",
@@ -306,7 +308,7 @@
     "desk": "You set your passport on the counter.",
     "queue": "Wait behind the yellow line.",
     "boarding_pass": "She hands back your boarding pass.",
-    "child": "A child points out the window."
+    "child": "“Mum, count the lights with me! One, two… Wait, I missed ten!”"
   },
   "maglev_fare": {
     "guide_x": 237,

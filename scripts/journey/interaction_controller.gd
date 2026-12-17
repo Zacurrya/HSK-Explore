@@ -2,6 +2,7 @@ extends RefCounted
 ## interactions; session owns persistent state and scene lifecycle.
 var game
 var nearby_fact: Dictionary = {}
+var nearby_guide: Node2D
 const Art := preload("res://scripts/journey/world_renderer.gd")
 const MaglevPhase = preload("res://scripts/chapter_01_arrival/transit_journey.gd").MaglevPhase
 const Dialogue := preload("res://scripts/journey/dialogue_catalog.gd")
@@ -14,14 +15,21 @@ func _near_janitor() -> bool:
 	return game.art.room == "hotel_corridor" and game.art.feet.distance_to(Vector2(448,232)) < 40
 
 func _near() -> bool:
+	if game.art.room=="day_pearl_deck" and game.chapter.active and game.chapter.PEARL_GATE.at_window(game):
+		return true
 	if _near_janitor():
 		return true
 	if not game.checkpoint.boss.is_empty() and game.art.feet.distance_to(Vector2(game.checkpoint.boss.at[0],game.checkpoint.boss.at[1]))<45:
 		return true
+	if game.chapter.active and game.art.room=="day_garden" and game.chapter.stage!="leave_garden":
+		# Approaching from the group is as valid as the original side-on marker.
+		if game.art.locations.current.near_guide(game.art.feet):
+			return true
 	if game.chapter.active and game.art.room == "day_bund":
 		return game.art.feet.distance_to(Vector2(game.current.x,game.current.y)) < 60
 	if game.chapter.active:
-		return game.chapter.near_exit()!="" or (game.chapter.story_target_available() and game.art.feet.distance_to(Vector2(game.current.x,game.current.y))<42)
+		var radius := float(game.chapter.data.get("interaction_radius",42.0))
+		return game.chapter.near_exit()!="" or (game.chapter.story_target_available() and game.art.feet.distance_to(Vector2(game.current.x,game.current.y))<radius)
 	if game.current.get("source","") in ["S12-night-corridor","S12-night-home-room"]:
 		return game.art.feet.distance_to(Vector2(30,240))<35 or game.art.feet.distance_to(Vector2(1032,218))<35
 	if game.current.get("source","") in ["S12-night-lobby","S12-night-home-lift"]:
@@ -30,8 +38,8 @@ func _near() -> bool:
 		return game.art.feet.distance_to(Vector2(320,215))<35 or game.art.feet.distance_to(Vector2(1680,240))<35
 	if game.current.get("source","").begins_with("S12-night"):
 		return game.art.feet.distance_to(Vector2(game.current.x,game.current.get("y",230)))<35
-	if game.current.get("filled",false):
-		return game.art.feet.distance_to(Vector2(game.current.x,250))<30
+	if game.current.source=="S02-water":
+		return game.art.feet.distance_to(Vector2(game.current.x,game.current.y))<34
 	if game.current.source=="S02":
 		return false
 	if game.art.room=="hotel_corridor":
@@ -39,14 +47,18 @@ func _near() -> bool:
 	if game.art.room=="hotel_room":
 		return game.art.feet.distance_to(Vector2(157,215))<35 or (game.art.phone_ringing and game.art.feet.distance_to(Vector2(208,214))<40)
 	if game.art.room in ["S09-metro","S09-exit"]:
-		var aim = Vector2(game.current.x,234) if game.art.reader.state=="open" else game.art.reader.target(game.art)
+		if game.art.room=="S09-metro" and game.art.reader.state=="open":
+			return not game.transit_journey._line2_connector().is_empty()
+		var aim = game.art.location_point("Exits/ToStreet",Vector2(game.current.x,234)) if game.art.reader.state=="open" else game.art.reader.target(game.art)
 		return game.art.feet.distance_to(aim)<38
+	if game.art.room in ["S09-line2-approach","S09-nanjing-platform","maglev_longyang_platform"]:
+		return game.art.feet.distance_to(Vector2(game.current.x,game.current.y))<38
 	if game.art.room=="S09-curb":
 		return game.art.cab_time>=4.1 and game.art.feet.distance_to(Vector2(game.current.x,252))<53
 	if game.art.cleared:
 		return game.art.feet.distance_to(Vector2(game.current.x,177))<36
 	if game.current.source in ["S05","S06","S06-exit"]:
-		return game.art.feet.distance_to(Vector2(game.current.x,45 if game.current.source=="S06-exit" else game.current.get("y",350)))<45
+		return game.art.feet.distance_to(Vector2(game.current.x,game.current.get("y",350)))<45
 	if game.current.source=="S03":
 		return absf(game.art.feet.x-game.current.x)<30 and absf(game.art.feet.y-game.current.y)<15
 	if game.current.source == "S08" and game.maglev_phase == MaglevPhase.DOORS:
@@ -56,7 +68,17 @@ func _near() -> bool:
 
 func _update_interaction() -> void:
 	game.encounter_index = -1
+	if game.current.get("source","") in ["S05","S06-exit"]:
+		# The interaction button replaces the overhead cue at the destination.
+		game.art.marker = 0 if _near() else game.current.x
 	nearby_fact = {}
+	nearby_guide = null
+	if game.chapter.active and game.art.room=="west_lake_walk" and not _near():
+		var guide = game.chapter.west_lake_guide()
+		if guide != null:
+			guide.refresh(game)
+			if guide.in_reach(game):
+				nearby_guide = guide
 	if game.chapter.active and not _near():
 		var fact = game.art.locations.nearby_fact(game.art.feet)
 		if fact != null:
@@ -80,7 +102,7 @@ func _update_interaction() -> void:
 	if _near() or game.encounter_index>=0:
 		game.checkpoint.object_word = ""
 		game.art.discovery = Vector2.ZERO
-	game.action.disabled = game.art.hongqiao.dining.nearby(game.art).is_empty() and nearby_fact.is_empty() and game.art.day.walks.nearby(game.art.feet).is_empty() and game.chapter.near_visitor().is_empty() and game.checkpoint.object_word.is_empty() and not _near() and game.encounter_index<0 and not (game.art.room=="S09-night-street" and (game.art.mounted_bike>=0 or game.art.nearby_bike()>=0))
+	game.action.disabled = game.art.hongqiao.dining.nearby(game.art).is_empty() and nearby_fact.is_empty() and nearby_guide==null and game.art.day.walks.nearby(game.art.feet).is_empty() and game.chapter.near_visitor().is_empty() and game.checkpoint.object_word.is_empty() and not _near() and game.encounter_index<0 and not (game.art.room=="S09-night-street" and (game.art.mounted_bike>=0 or game.art.nearby_bike()>=0))
 	game.action.visible = not game.action.disabled
 	game.action.text = "A" if not Input.get_connected_joypads().is_empty() else "E"
 
@@ -107,8 +129,16 @@ func _interact() -> void:
 	if not game.checkpoint.boss.is_empty() and _near():
 		game.checkpoint.begin()
 		return
+	if is_instance_valid(nearby_guide):
+		nearby_guide.interact(game)
+		return
 	if not nearby_fact.is_empty():
-		Dialogue.run(game,nearby_fact,game.chapter.hud)
+		var entry := nearby_fact.duplicate(true)
+		if Dialogue.is_resident_lesson(entry.dialogue_id):
+			if Dialogue.completed(game.book,entry):
+				game._note(entry.speaker,"You've already practised this exchange.",game.chapter.hud)
+				return
+		Dialogue.run(game,entry,game.chapter.hud)
 		return
 	if not game.checkpoint.object_word.is_empty():
 		game._show_vocab_card(game.checkpoint.object_word,"Continue",game._return_to_place)
@@ -146,7 +176,10 @@ func _interact() -> void:
 		if game.art.room in ["S09-metro","S09-exit"] and game.art.reader.state=="ticket":
 			Sound.play("gate")
 			game.art.reader.configure("open",game.art.elapsed)
-			game.current.x = 548
+			var exit_path := "Exits/Stairs" if game.art.room=="S09-metro" else "Exits/ToStreet"
+			var landing: Vector2 = game.art.location_point(exit_path,Vector2(548,234))
+			game.current.x = landing.x
+			game.current.y = landing.y
 			game.current.objective = game.current.board if game.at_platform else game.current.outside
 			game._hud()
 			return
@@ -170,6 +203,14 @@ func _interact() -> void:
 		elif game.current.get("at_guide",false):
 			game.chapter.game = game
 			game.chapter.run(game.book.route.discount_lesson,0,game._enter)
+		elif game.art.room=="maglev_longyang_platform":
+			game.transit_journey.leave_longyang_platform()
+		elif game.art.room=="S09-line2-approach":
+			game._clear()
+			game._cross_exit(game.transit_journey._line2_ticket_hall)
+		elif game.art.room=="S09-nanjing-platform":
+			game._clear()
+			game._cross_exit(game.transit_journey._station_exit)
 		elif game.art.room=="S09-exit":
 			game._clear()
 			game._cross_exit(game._outside)
@@ -188,7 +229,7 @@ func _interact() -> void:
 		elif game.art.cleared:
 			game._descend()
 		elif game.current.get("filled",false):
-			game._route_choice()
+			game._follow_arrivals_sign()
 		elif game.current.source=="link_walk":
 			game._before_exit(game.chapter.airport.bind(game,"welcome"))
 		elif game.current.source == "S03":

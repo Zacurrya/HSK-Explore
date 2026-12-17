@@ -1,0 +1,148 @@
+[gd_scene format=4]
+
+[ext_resource type="TileSet" path="res://assets/tilesets/shanghai_metro_finishes.tres" id="MetroFloor"]
+[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="Line2Font"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Line2Crowd"]
+[ext_resource type="PackedScene" path="res://scenes/chapter_01_arrival/parts/east_nanjing_line_two_platform.tscn" id="Architecture"]
+
+[node name="EastNanjingLineTwoArrival" type="Node2D"]
+texture_filter = 1
+metadata/native_chunks = PackedStringArray("native_line2_route")
+metadata/world_width = 640
+metadata/world_height = 360
+metadata/walk_top = 213
+metadata/scroll_x = false
+
+[node name="Environment" type="Node2D" parent="."]
+
+[node name="NPCs" type="Node2D" parent="."]
+
+[node name="Collisions" type="Node2D" parent="."]
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="Objectives" type="Node2D" parent="."]
+
+[node name="Exits" type="Node2D" parent="."]
+
+[node name="Backdrop" type="ColorRect" parent="Environment"]
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.20, 0.27, 0.31, 1)
+
+[node name="Architecture" parent="Environment" instance=ExtResource("Architecture")]
+
+[node name="MetroPaving" type="TileMapLayer" parent="Environment"]
+texture_filter = 1
+tile_map_data = PackedByteArray("AAAAAAUAAAADAAIAAAABAAUAAAACAAIAAAACAAUAAAABAAIAAAADAAUAAAAAAAIAAAAEAAUAAAAAAAIAAAAFAAUAAAAEAAIAAAAGAAUAAAADAAIAAAAHAAUAAAACAAIAAAAIAAUAAAACAAIAAAAJAAUAAAABAAIAAAAKAAUAAAAAAAIAAAALAAUAAAAEAAIAAAAMAAUAAAAEAAIAAAANAAUAAAADAAIAAAAOAAUAAAACAAIAAAAPAAUAAAABAAIAAAAQAAUAAAABAAIAAAARAAUAAAAAAAIAAAASAAUAAAAEAAIAAAATAAUAAAADAAIAAAAAAAYAAAAAAAIAAAABAAYAAAAAAAEAAAACAAYAAAABAAEAAAADAAYAAAABAAEAAAAEAAYAAAACAAEAAAAFAAYAAAACAAEAAAAGAAYAAAADAAEAAAAHAAYAAAADAAEAAAAIAAYAAAAEAAEAAAAJAAYAAAAEAAEAAAAKAAYAAAAAAAEAAAALAAYAAAAAAAEAAAAMAAYAAAABAAEAAAANAAYAAAABAAEAAAAOAAYAAAACAAEAAAAPAAYAAAACAAEAAAAQAAYAAAADAAEAAAARAAYAAAADAAEAAAASAAYAAAAEAAEAAAATAAYAAAAEAAIAAAAAAAcAAAACAAIAAAABAAcAAAADAAEAAAACAAcAAAAAAAEAAAADAAcAAAACAAEAAAAEAAcAAAAEAAEAAAAFAAcAAAAAAAEAAAAGAAcAAAACAAEAAAAHAAcAAAAEAAEAAAAIAAcAAAABAAEAAAAJAAcAAAACAAEAAAAKAAcAAAAEAAEAAAALAAcAAAABAAEAAAAMAAcAAAADAAEAAAANAAcAAAAEAAEAAAAOAAcAAAABAAEAAAAPAAcAAAADAAEAAAAQAAcAAAAAAAEAAAARAAcAAAABAAEAAAASAAcAAAADAAEAAAATAAcAAAAAAAIAAAAAAAgAAAAEAAIAAAABAAgAAAACAAEAAAACAAgAAAAAAAEAAAADAAgAAAADAAEAAAAEAAgAAAABAAEAAAAFAAgAAAAEAAEAAAAGAAgAAAACAAEAAAAHAAgAAAAAAAEAAAAIAAgAAAADAAEAAAAJAAgAAAABAAEAAAAKAAgAAAAEAAEAAAALAAgAAAACAAEAAAAMAAgAAAAAAAEAAAANAAgAAAADAAEAAAAOAAgAAAABAAEAAAAPAAgAAAAEAAEAAAAQAAgAAAACAAEAAAARAAgAAAAAAAEAAAASAAgAAAADAAEAAAATAAgAAAABAAIAAAAAAAkAAAABAAIAAAABAAkAAAAAAAEAAAACAAkAAAAEAAEAAAADAAkAAAADAAEAAAAEAAkAAAADAAEAAAAFAAkAAAACAAEAAAAGAAkAAAABAAEAAAAHAAkAAAAAAAEAAAAIAAkAAAAAAAEAAAAJAAkAAAAEAAEAAAAKAAkAAAADAAEAAAALAAkAAAACAAEAAAAMAAkAAAACAAEAAAANAAkAAAABAAEAAAAOAAkAAAAAAAEAAAAPAAkAAAAEAAEAAAAQAAkAAAAEAAEAAAARAAkAAAADAAEAAAASAAkAAAACAAEAAAATAAkAAAABAAIAAAAAAAoAAAADAAIAAAABAAoAAAADAAEAAAACAAoAAAAEAAEAAAADAAoAAAAEAAEAAAAEAAoAAAAAAAEAAAAFAAoAAAAAAAEAAAAGAAoAAAABAAEAAAAHAAoAAAABAAEAAAAIAAoAAAACAAEAAAAJAAoAAAACAAEAAAAKAAoAAAADAAEAAAALAAoAAAADAAEAAAAMAAoAAAAEAAEAAAANAAoAAAAEAAEAAAAOAAoAAAAAAAEAAAAPAAoAAAAAAAEAAAAQAAoAAAABAAEAAAARAAoAAAABAAEAAAASAAoAAAACAAEAAAATAAoAAAACAAIAAAAAAAsAAAAAAAIAAAABAAsAAAABAAIAAAACAAsAAAADAAIAAAADAAsAAAAAAAIAAAAEAAsAAAACAAIAAAAFAAsAAAADAAIAAAAGAAsAAAAAAAIAAAAHAAsAAAACAAIAAAAIAAsAAAAEAAIAAAAJAAsAAAAAAAIAAAAKAAsAAAACAAIAAAALAAsAAAAEAAIAAAAMAAsAAAABAAIAAAANAAsAAAACAAIAAAAOAAsAAAAEAAIAAAAPAAsAAAABAAIAAAAQAAsAAAADAAIAAAARAAsAAAAEAAIAAAASAAsAAAABAAIAAAATAAsAAAADAAIAAAA=")
+tile_set = ExtResource("MetroFloor")
+collision_enabled = false
+
+[node name="PlatformThreshold" type="TileMapLayer" parent="Environment"]
+position = Vector2(0, 172)
+texture_filter = 1
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAUAAAABAAAAAAAAAAUAAAACAAAAAAAAAAUAAAADAAAAAAAAAAUAAAAEAAAAAAAAAAUAAAAFAAAAAAAAAAUAAAAGAAAAAAAAAAUAAAAHAAAAAAAAAAUAAAAIAAAAAAAAAAUAAAAJAAAAAAAAAAUAAAAKAAAAAAAAAAUAAAALAAAAAAAAAAUAAAAMAAAAAAAAAAUAAAANAAAAAAAAAAUAAAAOAAAAAAAAAAUAAAAPAAAAAAAAAAUAAAAQAAAAAAADAAUAAAARAAAAAAAEAAUAAAASAAAAAAAAAAUAAAATAAAAAAAAAAUAAAA=")
+tile_set = ExtResource("MetroFloor")
+collision_enabled = false
+
+[node name="PlatformTactile" type="TileMapLayer" parent="Environment"]
+position = Vector2(0, 196)
+texture_filter = 1
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAQAAAABAAAAAAAAAAQAAAACAAAAAAAAAAQAAAADAAAAAAAAAAQAAAAEAAAAAAAAAAQAAAAFAAAAAAAAAAQAAAAGAAAAAAAAAAQAAAAHAAAAAAAAAAQAAAAIAAAAAAAAAAQAAAAJAAAAAAAAAAQAAAAKAAAAAAAAAAQAAAALAAAAAAAAAAQAAAAMAAAAAAAAAAQAAAANAAAAAAAAAAQAAAAOAAAAAAAAAAQAAAAPAAAAAAAAAAQAAAAQAAAAAAAAAAQAAAARAAAAAAAAAAQAAAASAAAAAAAAAAQAAAATAAAAAAAAAAQAAAA=")
+tile_set = ExtResource("MetroFloor")
+collision_enabled = false
+
+[node name="StationBoard" type="ColorRect" parent="Environment"]
+offset_left = 14.0
+offset_top = 30.0
+offset_right = 244.0
+offset_bottom = 56.0
+mouse_filter = 2
+color = Color(0.3255, 0.4118, 0.4078, 1)
+
+[node name="Station" type="Label" parent="Environment"]
+offset_left = 14.0
+offset_top = 30.0
+offset_right = 244.0
+offset_bottom = 56.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.94, 0.85, 1)
+theme_override_fonts/font = ExtResource("Line2Font")
+theme_override_font_sizes/font_size = 11
+text = "南京东路 · EAST NANJING RD"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlatformDirectionBoard" type="ColorRect" parent="Environment"]
+offset_left = 262.0
+offset_top = 30.0
+offset_right = 624.0
+offset_bottom = 56.0
+mouse_filter = 2
+color = Color(0.2745, 0.3569, 0.3255, 1)
+
+[node name="PlatformDirection" type="Label" parent="Environment"]
+offset_left = 262.0
+offset_top = 30.0
+offset_right = 624.0
+offset_bottom = 56.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.94, 0.85, 1)
+theme_override_fonts/font = ExtResource("Line2Font")
+theme_override_font_sizes/font_size = 11
+text = "2 号线 · LINE 2   ← 人民广场 People's Square"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ExitDirectionBoard" type="ColorRect" parent="Environment"]
+offset_left = 494.0
+offset_top = 59.0
+offset_right = 617.0
+offset_bottom = 85.0
+mouse_filter = 2
+color = Color(0.2824, 0.3569, 0.3137, 1)
+
+[node name="ExitDirection" type="Label" parent="Environment"]
+offset_left = 494.0
+offset_top = 59.0
+offset_right = 617.0
+offset_bottom = 85.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.94, 0.85, 1)
+theme_override_fonts/font = ExtResource("Line2Font")
+theme_override_font_sizes/font_size = 12
+text = "2 号口 · EXIT 2  ↑"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FromLine2" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(96, 241)
+
+[node name="ExitHall" type="Marker2D" parent="Exits"]
+position = Vector2(542, 234)
+
+[node name="EastPlatformWalker" type="Node2D" parent="NPCs"]
+position = Vector2(321, 269)
+metadata/crowd_room = "S09-nanjing-platform"
+metadata/skin_index = 6
+metadata/pace = 56.0
+metadata/route = PackedVector2Array(-44, 269, 684, 269)
+metadata/lane = Vector2(222, 275)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/EastPlatformWalker"]
+position = Vector2(0,-27)
+scale = Vector2(0.5625,0.5625)
+texture = ExtResource("Line2Crowd")
+region_enabled = true
+region_rect = Rect2(64, 96, 64, 96)
+
+[node name="WaitingAtEastPlatform" type="Node2D" parent="NPCs"]
+position = Vector2(258, 222)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/WaitingAtEastPlatform"]
+position = Vector2(0,-27)
+scale = Vector2(0.5625,0.5625)
+texture = ExtResource("Line2Crowd")
+region_enabled = true
+region_rect = Rect2(64, 192, 64, 96)

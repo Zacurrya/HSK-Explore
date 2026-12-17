@@ -1,7 +1,7 @@
 {
   "welcome": {
     "area": "day_welcome",
-    "room": "PUDONG  •  ARRIVALS",
+    "room": "T2  •  M ARRIVALS",
     "objective": "Ask the guide about your bottle",
     "spawn": [
       59,
@@ -13,7 +13,7 @@
     ],
     "npc": [
       451,
-      203,
+      196,
       1
     ],
     "beats": [
@@ -67,11 +67,11 @@
   },
   "passage": {
     "area": "day_welcome",
-    "room": "ARRIVALS",
-    "objective": "Go through to international arrivals",
+    "room": "T2  •  M ARRIVALS",
+    "objective": "Take the escalator, lift or stairs to 2F →",
     "target": [
-      580,
-      222
+      816,
+      228
     ],
     "next": "documents",
     "beats": [
@@ -84,19 +84,19 @@
   },
   "documents": {
     "area": "day_documents",
-    "room": "TRAVEL DOCUMENTS",
-    "objective": "Find the marshal by the north doors",
+    "room": "T2  •  2F DOCUMENTS",
+    "objective": "Find the marshal by immigration ←",
     "spawn": [
-      567,
-      475
+      816,
+      231
     ],
     "target": [
       183,
       233
     ],
     "npc": [
-      143,
-      210,
+      152,
+      201,
       3
     ],
     "beats": [
@@ -145,7 +145,7 @@
   },
   "inspection": {
     "area": "day_documents",
-    "room": "TRAVEL DOCUMENTS",
+    "room": "T2  •  2F DOCUMENTS",
     "objective": "Enter the immigration hall",
     "target": [
       63,
@@ -183,19 +183,19 @@
   },
   "claim": {
     "area": "day_claim",
-    "room": "BAGGAGE SERVICES",
-    "objective": "Ask the agent where to collect your bag",
+    "room": "T2  •  ARRIVAL SHOPS",
+    "objective": "Ask the baggage agent past the shops →",
     "spawn": [
       55,
       248
     ],
     "target": [
-      363,
-      243
+      1013,
+      230
     ],
     "npc": [
-      404,
-      217,
+      1050,
+      194,
       0
     ],
     "beats": [
@@ -357,7 +357,7 @@
     "beats": [
       [
         "thought",
-        "Before leaving, I ask myself how I'd describe my stay."
+        "One bottle of cold water. First the number and the measure, then what’s in it: cold water."
       ],
       [
         "line",
@@ -388,7 +388,7 @@
       ],
       [
         "line",
-        "YOU",
+        "YOU   ·   PRACTISING",
         [
           "我",
           "的",

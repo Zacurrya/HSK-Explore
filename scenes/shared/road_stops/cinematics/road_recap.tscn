@@ -1,0 +1,133 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/journey/road_recap.gd" id="Controller"]
+[ext_resource type="FontFile" path="res://assets/art/ui/fonts/pixelify_sans.ttf" id="Display"]
+[ext_resource type="Theme" path="res://assets/art/ui/menu_primary.tres" id="Button"]
+[ext_resource type="Texture2D" path="res://assets/art/cinematics/suzhou/ride_view.png" id="View"]
+[ext_resource type="Texture2D" path="res://assets/art/cinematics/suzhou/ride_bank.png" id="Bank"]
+[ext_resource type="Texture2D" path="res://assets/art/cinematics/suzhou/ride_road.png" id="Road"]
+[ext_resource type="Texture2D" path="res://assets/art/cinematics/suzhou/ride_hedge.png" id="Hedge"]
+[ext_resource type="Texture2D" path="res://assets/art/vehicles/electric_moped.png" id="Standin"]
+
+[sub_resource type="Gradient" id="Ink"]
+offsets = PackedFloat32Array(0,0.5,1)
+colors = PackedColorArray(0.045,0.07,0.145,0.96, 0.045,0.07,0.145,0.76, 0.045,0.07,0.145,0)
+
+[sub_resource type="GradientTexture2D" id="Shadow"]
+gradient = SubResource("Ink")
+width = 128
+height = 64
+fill = 1
+fill_from = Vector2(0, 0)
+fill_to = Vector2(1, 0)
+
+[node name="RoadRecap" type="Control"]
+clip_contents = true
+texture_filter = 1
+offset_right = 640.0
+offset_bottom = 360.0
+
+script = ExtResource("Controller")
+
+[node name="View" type="Sprite2D" parent="."]
+texture = ExtResource("View")
+centered = false
+
+[node name="Bank" type="Sprite2D" parent="."]
+texture = ExtResource("Bank")
+centered = false
+
+[node name="Road" type="Sprite2D" parent="."]
+position = Vector2(0, 201)
+texture = ExtResource("Road")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 640, 159)
+
+[node name="Rider" type="Sprite2D" parent="."]
+position = Vector2(170, 286)
+texture = ExtResource("Standin")
+centered = false
+offset = Vector2(-32, -69)
+hframes = 4
+vframes = 4
+frame = 3
+
+[node name="End" type="Marker2D" parent="."]
+position = Vector2(345, 286)
+
+[node name="Hedge" type="Sprite2D" parent="."]
+position = Vector2(0, 302)
+texture = ExtResource("Hedge")
+texture_repeat = 2
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 640, 58)
+
+[node name="Summary" type="Control" parent="."]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+
+[node name="Ink" type="TextureRect" parent="Summary"]
+layout_mode = 0
+offset_right = 430.0
+offset_bottom = 190.0
+mouse_filter = 2
+texture = SubResource("Shadow")
+expand_mode = 1
+
+[node name="Chapter" type="Label" parent="Summary"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 292.0
+offset_bottom = 32.0
+theme_override_colors/font_color = Color(1,0.815,0.464,1)
+theme_override_font_sizes/font_size = 11
+text = "CHAPTER 3 COMPLETE"
+
+[node name="City" type="Label" parent="Summary"]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 27.0
+offset_right = 335.0
+offset_bottom = 72.0
+theme_override_fonts/font = ExtResource("Display")
+theme_override_colors/font_color = Color(1,0.965,0.866,1)
+theme_override_font_sizes/font_size = 38
+text = "Suzhou"
+
+[node name="Memory" type="Label" parent="Summary"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 78.0
+offset_right = 344.0
+offset_bottom = 116.0
+theme_override_colors/font_shadow_color = Color(0.02,0.03,0.07,0.96)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 14
+
+[node name="Recall" type="Label" parent="Summary"]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 121.0
+offset_right = 342.0
+offset_bottom = 144.0
+theme_override_colors/font_color = Color(0.66,1,0.91,1)
+theme_override_colors/font_shadow_color = Color(0.02,0.03,0.07,0.96)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 12
+
+[node name="Action" type="Button" parent="."]
+layout_mode = 0
+offset_left = 505.0
+offset_top = 309.0
+offset_right = 623.0
+offset_bottom = 345.0
+theme = ExtResource("Button")
+text = "Skip to recap"

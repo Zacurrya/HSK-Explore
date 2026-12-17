@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="Font"]
+
+[sub_resource type="StyleBoxFlat" id="Panel"]
+bg_color = Color(0.094, 0.141, 0.239, 1)
+border_width_top = 1
+border_color = Color(0.4549, 0.5216, 0.6078, 1)
+
+[node name="BeltSign" type="Label"]
+offset_left = 152.0
+offset_top = -34.0
+offset_right = 222.0
+offset_bottom = -15.0
+mouse_filter = 2
+theme_override_styles/normal = SubResource("Panel")
+theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LeftSupport" type="ColorRect" parent="."]
+offset_left = 6.0
+offset_top = 19.0
+offset_right = 9.0
+offset_bottom = 34.0
+mouse_filter = 2
+color = Color(0.16, 0.226, 0.326, 1)
+
+[node name="RightSupport" type="ColorRect" parent="."]
+offset_left = 61.0
+offset_top = 19.0
+offset_right = 64.0
+offset_bottom = 34.0
+mouse_filter = 2
+color = Color(0.16, 0.226, 0.326, 1)

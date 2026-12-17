@@ -25,7 +25,7 @@ func run() -> void:
 		assert(Icons.picture(word).get_size()==Vector2(32,32))
 	var introduced := {}
 	var reviews := {}
-	for path in ["crossings","chapter_routes","chapter_03_suzhou/suzhou"]:
+	for path in ["crossings","chapter_routes","chapter_03_suzhou/suzhou","moped_journey"]:
 		var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/%s.json" % path))
 		for stage in data:
 			var route = data[stage]
@@ -34,10 +34,10 @@ func run() -> void:
 			for beat in beats:
 				if not beat is Array or beat.is_empty():
 					continue
-				if beat[0] in ["hanzi","hanzi_review"]:
+				if beat[0] in ["hanzi","hanzi_review","hanzi_offer","hanzi_offer_review"]:
 					assert(lessons.has(beat[1]))
 					shape_count += 1
-					if beat[0]=="hanzi":
+					if beat[0] in ["hanzi","hanzi_offer"]:
 						introduced[beat[1]]=stage
 					else:
 						reviews[beat[1]]=stage

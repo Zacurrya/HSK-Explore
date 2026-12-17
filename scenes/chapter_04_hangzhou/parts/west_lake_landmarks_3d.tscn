@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/hangzhou/west_lake_pavilion.tscn" id="1_s757d"]
+
+[sub_resource type="Environment" id="Environment_1axre"]
+ambient_light_source = 2
+ambient_light_color = Color(0.8509804, 0.8901961, 0.8352941, 1)
+ambient_light_energy = 0.74
+
+[node name="WestLakeLandmarks3D" type="Node2D" unique_id=1435837080]
+texture_filter = 1
+
+[node name="PavilionRender" type="SubViewportContainer" parent="." unique_id=2115840653]
+texture_filter = 1
+offset_top = -156.0
+offset_right = 168.0
+offset_bottom = -4.0
+mouse_filter = 2
+stretch = true
+
+[node name="SharedModelWorld" type="SubViewport" parent="PavilionRender" unique_id=206052951]
+own_world_3d = true
+transparent_bg = true
+gui_disable_input = true
+size = Vector2i(168, 152)
+
+[node name="LakeAmbience" type="WorldEnvironment" parent="PavilionRender/SharedModelWorld" unique_id=548902440]
+environment = SubResource("Environment_1axre")
+
+[node name="LateAfternoonSun" type="DirectionalLight3D" parent="PavilionRender/SharedModelWorld" unique_id=2023082322]
+transform = Transform3D(0.8253356, 0.46255037, -0.32383376, 0, 0.57352, 0.8191916, 0.5646425, -0.676108, 0.4733465, 0, 0, 0)
+light_color = Color(1, 0.8901961, 0.70980394, 1)
+light_energy = 0.75
+
+[node name="SharedOrthographicCamera" type="Camera3D" parent="PavilionRender/SharedModelWorld" unique_id=541952320]
+transform = Transform3D(1, 0, 0, 0, 0.8660254, 0.5, 0, -0.5, 0.8660254, 0, 7.6, 8.660254)
+projection = 1
+current = true
+size = 7.0
+near = 0.1
+far = 60.0
+
+[node name="WestLakePavilion" type="Node3D" parent="PavilionRender/SharedModelWorld" unique_id=1230942765 instance=ExtResource("1_s757d")]
+metadata/reference_photo = "https://commons.wikimedia.org/wiki/File:Jixianting,_West_Lake,_Hangzhou,_China.jpg"
+metadata/location_reference = "https://eng.hangzhou.gov.cn/col/col811217/art/2026/art_c0ec5a9502aa4c4c9a5972e2427595f0.html"

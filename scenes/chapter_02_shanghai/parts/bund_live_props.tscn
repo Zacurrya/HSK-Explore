@@ -1,0 +1,128 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/shanghai/bund/city_bus.tscn" id="1_bbsj5"]
+[ext_resource type="PackedScene" path="res://assets/models/shanghai/bund/taxi.tscn" id="2_fm8fv"]
+[ext_resource type="PackedScene" path="res://assets/models/shanghai/bund/saloon.tscn" id="3_36se3"]
+[ext_resource type="PackedScene" path="res://assets/models/shanghai/bund/globe_lamp.tscn" id="4_4e5la"]
+
+[sub_resource type="Environment" id="Environment_k86wu"]
+ambient_light_source = 2
+ambient_light_color = Color(0.85882354, 0.8901961, 0.8666667, 1)
+ambient_light_energy = 0.79
+
+[node name="BundLiveProps" type="Node2D" unique_id=1166082129]
+texture_filter = 1
+metadata/map_origin = Vector2(0, 448)
+metadata/original_placement_count = 16
+
+[node name="StreetModelRender" type="SubViewportContainer" parent="." unique_id=1907327452]
+texture_filter = 1
+offset_right = 1920.0
+offset_bottom = 680.0
+mouse_filter = 2
+stretch = true
+
+[node name="SharedStreetWorld" type="SubViewport" parent="StreetModelRender" unique_id=2107997613]
+own_world_3d = true
+transparent_bg = true
+gui_disable_input = true
+size = Vector2i(1920, 680)
+render_target_update_mode = 1
+
+[node name="BundClearDay" type="WorldEnvironment" parent="StreetModelRender/SharedStreetWorld" unique_id=956937194]
+environment = SubResource("Environment_k86wu")
+
+[node name="SoftNorthwestSun" type="DirectionalLight3D" parent="StreetModelRender/SharedStreetWorld" unique_id=1805232895]
+transform = Transform3D(0.90630776, 0.36963028, -0.20488939, 0, 0.48480958, 0.8746197, 0.42261827, -0.79267466, 0.43938667, 0, 0, 0)
+light_color = Color(1, 0.95686275, 0.7921569, 1)
+light_energy = 0.79
+
+[node name="SharedStreetCamera" type="Camera3D" parent="StreetModelRender/SharedStreetWorld" unique_id=2144725984]
+transform = Transform3D(1, 0, 0, 0, 0.9135455, 0.40673664, 0, -0.40673664, 0.9135455, 0, 36.606297, 82.21909)
+projection = 1
+current = true
+size = 28.333334
+near = 0.1
+far = 180.0
+
+[node name="VehiclesAndStreetscape" type="Node3D" parent="StreetModelRender/SharedStreetWorld" unique_id=89288988]
+
+[node name="CityBus" type="Node3D" parent="StreetModelRender/SharedStreetWorld/VehiclesAndStreetscape" unique_id=3948724 instance=ExtResource("1_bbsj5")]
+transform = Transform3D(0.98, 0, 0, 0, 0.86, 0, 0, 0, 0.92, -30.666666, 0, -10.3465805)
+metadata/authored_foot_2d = Vector2(224, 687)
+metadata/footprint_node = ""
+
+[node name="TaxiNorth" type="Node3D" parent="StreetModelRender/SharedStreetWorld/VehiclesAndStreetscape" unique_id=1780944429 instance=ExtResource("2_fm8fv")]
+transform = Transform3D(-0.97, 0, -7.86805e-08, 0, 0.94, 0, 8.480009e-08, 0, -0.9, -14.666667, 0, -24.585934)
+metadata/authored_foot_2d = Vector2(608, 548)
+metadata/footprint_node = ""
+
+[node name="ShanghaiSaloon" type="Node3D" parent="StreetModelRender/SharedStreetWorld/VehiclesAndStreetscape" unique_id=588379216 instance=ExtResource("3_36se3")]
+transform = Transform3D(0.97, 0, 0, 0, 0.94, 0, 0, 0, 0.9, 9.333333, 0, -12.190525)
+metadata/authored_foot_2d = Vector2(1184, 669)
+metadata/footprint_node = ""
+
+[node name="FerryBus" type="Node3D" parent="StreetModelRender/SharedStreetWorld/VehiclesAndStreetscape" unique_id=1769581645 instance=ExtResource("1_bbsj5")]
+transform = Transform3D(0.98, 0, 0, 0, 0.86, 0, 0, 0, 0.92, 27.916666, 0, -10.3465805)
+metadata/authored_foot_2d = Vector2(1630, 687)
+metadata/footprint_node = ""
+
+[node name="PearlSaloon" type="Node3D" parent="StreetModelRender/SharedStreetWorld/VehiclesAndStreetscape" unique_id=116057688 instance=ExtResource("3_36se3")]
+transform = Transform3D(0.97, 0, 0, 0, 0.94, 0, 0, 0, 0.9, -6.6666665, 0, -5.6342764)
+metadata/authored_foot_2d = Vector2(800, 733)
+metadata/footprint_node = ""
+
+[node name="TaxiSouth" type="Node3D" parent="StreetModelRender/SharedStreetWorld/VehiclesAndStreetscape" unique_id=427567836 instance=ExtResource("2_fm8fv")]
+transform = Transform3D(-0.97, 0, -7.86805e-08, 0, 0.94, 0, 8.480009e-08, 0, -0.9, 24, 0, -18.029684)
+metadata/authored_foot_2d = Vector2(1536, 612)
+metadata/footprint_node = ""
+
+[node name="HankouTaxi" type="Node3D" parent="StreetModelRender/SharedStreetWorld/VehiclesAndStreetscape" unique_id=118290614 instance=ExtResource("2_fm8fv")]
+transform = Transform3D(-0.97, 0, -7.86805e-08, 0, 0.94, 0, 8.480009e-08, 0, -0.9, -37.333332, 0, -18.029684)
+metadata/authored_foot_2d = Vector2(64, 612)
+metadata/footprint_node = ""
+
+[node name="VisitorCab" type="Node3D" parent="StreetModelRender/SharedStreetWorld/VehiclesAndStreetscape" unique_id=1303346429 instance=ExtResource("2_fm8fv")]
+transform = Transform3D(-0.97, 0, -7.86805e-08, 0, 0.94, 0, 8.480009e-08, 0, -0.9, 1.3333334, 0, -24.585934)
+metadata/authored_foot_2d = Vector2(992, 548)
+metadata/footprint_node = ""
+
+[node name="BoulevardLight0" type="Node3D" parent="StreetModelRender/SharedStreetWorld/VehiclesAndStreetscape" unique_id=498726992 instance=ExtResource("4_4e5la")]
+transform = Transform3D(0.94, 0, 0, 0, 0.92, 0, 0, 0, 0.92, -33.333332, 0, -0.30732417)
+metadata/authored_foot_2d = Vector2(160, 785)
+metadata/footprint_node = "BoulevardLight0"
+
+[node name="BoulevardLight1" type="Node3D" parent="StreetModelRender/SharedStreetWorld/VehiclesAndStreetscape" unique_id=2063428429 instance=ExtResource("4_4e5la")]
+transform = Transform3D(0.94, 0, 0, 0, 0.92, 0, 0, 0, 0.92, -10.583333, 0, -0.30732417)
+metadata/authored_foot_2d = Vector2(706, 785)
+metadata/footprint_node = "BoulevardLight1"
+
+[node name="BoulevardLight2" type="Node3D" parent="StreetModelRender/SharedStreetWorld/VehiclesAndStreetscape" unique_id=1570178920 instance=ExtResource("4_4e5la")]
+transform = Transform3D(0.94, 0, 0, 0, 0.92, 0, 0, 0, 0.92, 3.25, 0, -0.30732417)
+metadata/authored_foot_2d = Vector2(1038, 785)
+metadata/footprint_node = "BoulevardLight2"
+
+[node name="BoulevardLight3" type="Node3D" parent="StreetModelRender/SharedStreetWorld/VehiclesAndStreetscape" unique_id=225856838 instance=ExtResource("4_4e5la")]
+transform = Transform3D(0.94, 0, 0, 0, 0.92, 0, 0, 0, 0.92, 29.25, 0, -0.30732417)
+metadata/authored_foot_2d = Vector2(1662, 785)
+metadata/footprint_node = "BoulevardLight3"
+
+[node name="ArcadeLamp0" type="Node3D" parent="StreetModelRender/SharedStreetWorld/VehiclesAndStreetscape" unique_id=1963573767 instance=ExtResource("4_4e5la")]
+transform = Transform3D(0.94, 0, 0, 0, 0.92, 0, 0, 0, 0.92, -37.5, 0, 32.678802)
+metadata/authored_foot_2d = Vector2(60, 1107)
+metadata/footprint_node = "ArcadeLamp0"
+
+[node name="ArcadeLamp1" type="Node3D" parent="StreetModelRender/SharedStreetWorld/VehiclesAndStreetscape" unique_id=1384692562 instance=ExtResource("4_4e5la")]
+transform = Transform3D(0.94, 0, 0, 0, 0.92, 0, 0, 0, 0.92, -7.5416665, 0, 32.678802)
+metadata/authored_foot_2d = Vector2(779, 1107)
+metadata/footprint_node = "ArcadeLamp1"
+
+[node name="ArcadeLamp2" type="Node3D" parent="StreetModelRender/SharedStreetWorld/VehiclesAndStreetscape" unique_id=244046941 instance=ExtResource("4_4e5la")]
+transform = Transform3D(0.94, 0, 0, 0, 0.92, 0, 0, 0, 0.92, -2.0416667, 0, 32.678802)
+metadata/authored_foot_2d = Vector2(911, 1107)
+metadata/footprint_node = "ArcadeLamp2"
+
+[node name="ArcadeLamp3" type="Node3D" parent="StreetModelRender/SharedStreetWorld/VehiclesAndStreetscape" unique_id=873778797 instance=ExtResource("4_4e5la")]
+transform = Transform3D(0.94, 0, 0, 0, 0.92, 0, 0, 0, 0.92, 26.5, 0, 32.678802)
+metadata/authored_foot_2d = Vector2(1596, 1107)
+metadata/footprint_node = "ArcadeLamp3"

@@ -1,0 +1,2170 @@
+{
+  "road_hangzhou": {
+    "path": "res://scenes/shared/road_stops/road_hangzhou.tscn",
+    "width": 960,
+    "height": 416,
+    "click_navigation": true,
+    "nodes": [
+      {
+        "kind": "rect",
+        "name": "FullBleed",
+        "x": 0,
+        "y": 0,
+        "w": 960,
+        "h": 416,
+        "color": "#a8b2a3"
+      },
+      {
+        "kind": "rect",
+        "name": "Horizon",
+        "x": 0,
+        "y": 93,
+        "w": 960,
+        "h": 123,
+        "color": "#4c7f83"
+      },
+      {
+        "kind": "rect",
+        "name": "FarVerge",
+        "x": 0,
+        "y": 189,
+        "w": 960,
+        "h": 51,
+        "color": "#507a69"
+      },
+      {
+        "kind": "rect",
+        "name": "RoadShoulder",
+        "x": 0,
+        "y": 225,
+        "w": 960,
+        "h": 112,
+        "color": "#bdb2a0"
+      },
+      {
+        "kind": "rect",
+        "name": "RoadSurface",
+        "x": 0,
+        "y": 232,
+        "w": 960,
+        "h": 97,
+        "color": "#696367"
+      },
+      {
+        "kind": "rect",
+        "name": "NearVerge",
+        "x": 0,
+        "y": 337,
+        "w": 960,
+        "h": 79,
+        "color": "#89aaa0"
+      },
+      {
+        "kind": "rect",
+        "name": "DistantBank0",
+        "x": 0,
+        "y": 139,
+        "w": 96,
+        "h": 60,
+        "color": "#96ae93"
+      },
+      {
+        "kind": "rect",
+        "name": "RoadLine0",
+        "x": 11,
+        "y": 278,
+        "w": 39,
+        "h": 2,
+        "color": "#b9aea1"
+      },
+      {
+        "kind": "rect",
+        "name": "FarGrass0",
+        "x": 12,
+        "y": 207,
+        "w": 34,
+        "h": 3,
+        "color": "#96ae93"
+      },
+      {
+        "kind": "rect",
+        "name": "NearGrass0",
+        "x": 56,
+        "y": 350,
+        "w": 23,
+        "h": 4,
+        "color": "#96ae93"
+      },
+      {
+        "kind": "rect",
+        "name": "DistantBank1",
+        "x": 96,
+        "y": 117,
+        "w": 96,
+        "h": 60,
+        "color": "#96ae93"
+      },
+      {
+        "kind": "rect",
+        "name": "RoadLine1",
+        "x": 107,
+        "y": 278,
+        "w": 39,
+        "h": 2,
+        "color": "#b9aea1"
+      },
+      {
+        "kind": "rect",
+        "name": "FarGrass1",
+        "x": 108,
+        "y": 207,
+        "w": 34,
+        "h": 3,
+        "color": "#96ae93"
+      },
+      {
+        "kind": "rect",
+        "name": "NearGrass1",
+        "x": 152,
+        "y": 350,
+        "w": 23,
+        "h": 4,
+        "color": "#96ae93"
+      },
+      {
+        "kind": "rect",
+        "name": "DistantBank2",
+        "x": 192,
+        "y": 146,
+        "w": 96,
+        "h": 60,
+        "color": "#96ae93"
+      },
+      {
+        "kind": "rect",
+        "name": "RoadLine2",
+        "x": 203,
+        "y": 278,
+        "w": 39,
+        "h": 2,
+        "color": "#b9aea1"
+      },
+      {
+        "kind": "rect",
+        "name": "FarGrass2",
+        "x": 204,
+        "y": 207,
+        "w": 34,
+        "h": 3,
+        "color": "#96ae93"
+      },
+      {
+        "kind": "rect",
+        "name": "NearGrass2",
+        "x": 248,
+        "y": 350,
+        "w": 23,
+        "h": 4,
+        "color": "#96ae93"
+      },
+      {
+        "kind": "rect",
+        "name": "DistantBank3",
+        "x": 288,
+        "y": 124,
+        "w": 96,
+        "h": 60,
+        "color": "#96ae93"
+      },
+      {
+        "kind": "rect",
+        "name": "RoadLine3",
+        "x": 299,
+        "y": 278,
+        "w": 39,
+        "h": 2,
+        "color": "#b9aea1"
+      },
+      {
+        "kind": "rect",
+        "name": "FarGrass3",
+        "x": 300,
+        "y": 207,
+        "w": 34,
+        "h": 3,
+        "color": "#96ae93"
+      },
+      {
+        "kind": "rect",
+        "name": "NearGrass3",
+        "x": 344,
+        "y": 350,
+        "w": 23,
+        "h": 4,
+        "color": "#96ae93"
+      },
+      {
+        "kind": "rect",
+        "name": "DistantBank4",
+        "x": 384,
+        "y": 153,
+        "w": 96,
+        "h": 60,
+        "color": "#96ae93"
+      },
+      {
+        "kind": "rect",
+        "name": "RoadLine4",
+        "x": 395,
+        "y": 278,
+        "w": 39,
+        "h": 2,
+        "color": "#b9aea1"
+      },
+      {
+        "kind": "rect",
+        "name": "FarGrass4",
+        "x": 396,
+        "y": 207,
+        "w": 34,
+        "h": 3,
+        "color": "#96ae93"
+      },
+      {
+        "kind": "rect",
+        "name": "NearGrass4",
+        "x": 440,
+        "y": 350,
+        "w": 23,
+        "h": 4,
+        "color": "#96ae93"
+      },
+      {
+        "kind": "rect",
+        "name": "DistantBank5",
+        "x": 480,
+        "y": 131,
+        "w": 96,
+        "h": 60,
+        "color": "#96ae93"
+      },
+      {
+        "kind": "rect",
+        "name": "RoadLine5",
+        "x": 491,
+        "y": 278,
+        "w": 39,
+        "h": 2,
+        "color": "#b9aea1"
+      },
+      {
+        "kind": "rect",
+        "name": "FarGrass5",
+        "x": 492,
+        "y": 207,
+        "w": 34,
+        "h": 3,
+        "color": "#96ae93"
+      },
+      {
+        "kind": "rect",
+        "name": "NearGrass5",
+        "x": 536,
+        "y": 350,
+        "w": 23,
+        "h": 4,
+        "color": "#96ae93"
+      },
+      {
+        "kind": "rect",
+        "name": "DistantBank6",
+        "x": 576,
+        "y": 109,
+        "w": 96,
+        "h": 60,
+        "color": "#96ae93"
+      },
+      {
+        "kind": "rect",
+        "name": "RoadLine6",
+        "x": 587,
+        "y": 278,
+        "w": 39,
+        "h": 2,
+        "color": "#b9aea1"
+      },
+      {
+        "kind": "rect",
+        "name": "FarGrass6",
+        "x": 588,
+        "y": 207,
+        "w": 34,
+        "h": 3,
+        "color": "#96ae93"
+      },
+      {
+        "kind": "rect",
+        "name": "NearGrass6",
+        "x": 632,
+        "y": 350,
+        "w": 23,
+        "h": 4,
+        "color": "#96ae93"
+      },
+      {
+        "kind": "rect",
+        "name": "DistantBank7",
+        "x": 672,
+        "y": 138,
+        "w": 96,
+        "h": 60,
+        "color": "#96ae93"
+      },
+      {
+        "kind": "rect",
+        "name": "RoadLine7",
+        "x": 683,
+        "y": 278,
+        "w": 39,
+        "h": 2,
+        "color": "#b9aea1"
+      },
+      {
+        "kind": "rect",
+        "name": "FarGrass7",
+        "x": 684,
+        "y": 207,
+        "w": 34,
+        "h": 3,
+        "color": "#96ae93"
+      },
+      {
+        "kind": "rect",
+        "name": "NearGrass7",
+        "x": 728,
+        "y": 350,
+        "w": 23,
+        "h": 4,
+        "color": "#96ae93"
+      },
+      {
+        "kind": "rect",
+        "name": "DistantBank8",
+        "x": 768,
+        "y": 116,
+        "w": 96,
+        "h": 60,
+        "color": "#96ae93"
+      },
+      {
+        "kind": "rect",
+        "name": "RoadLine8",
+        "x": 779,
+        "y": 278,
+        "w": 39,
+        "h": 2,
+        "color": "#b9aea1"
+      },
+      {
+        "kind": "rect",
+        "name": "FarGrass8",
+        "x": 780,
+        "y": 207,
+        "w": 34,
+        "h": 3,
+        "color": "#96ae93"
+      },
+      {
+        "kind": "rect",
+        "name": "NearGrass8",
+        "x": 824,
+        "y": 350,
+        "w": 23,
+        "h": 4,
+        "color": "#96ae93"
+      },
+      {
+        "kind": "rect",
+        "name": "DistantBank9",
+        "x": 864,
+        "y": 145,
+        "w": 96,
+        "h": 60,
+        "color": "#96ae93"
+      },
+      {
+        "kind": "rect",
+        "name": "RoadLine9",
+        "x": 875,
+        "y": 278,
+        "w": 39,
+        "h": 2,
+        "color": "#b9aea1"
+      },
+      {
+        "kind": "rect",
+        "name": "FarGrass9",
+        "x": 876,
+        "y": 207,
+        "w": 34,
+        "h": 3,
+        "color": "#96ae93"
+      },
+      {
+        "kind": "rect",
+        "name": "NearGrass9",
+        "x": 920,
+        "y": 350,
+        "w": 23,
+        "h": 4,
+        "color": "#96ae93"
+      },
+      {
+        "kind": "rect",
+        "name": "DistancePost0",
+        "x": 95,
+        "y": 204,
+        "w": 4,
+        "h": 21,
+        "color": "#e2d9c2"
+      },
+      {
+        "kind": "rect",
+        "name": "DistancePost1",
+        "x": 176,
+        "y": 204,
+        "w": 4,
+        "h": 21,
+        "color": "#e2d9c2"
+      },
+      {
+        "kind": "rect",
+        "name": "DistancePost2",
+        "x": 257,
+        "y": 204,
+        "w": 4,
+        "h": 21,
+        "color": "#e2d9c2"
+      },
+      {
+        "kind": "rect",
+        "name": "DistancePost3",
+        "x": 338,
+        "y": 204,
+        "w": 4,
+        "h": 21,
+        "color": "#e2d9c2"
+      },
+      {
+        "kind": "rect",
+        "name": "DistancePost4",
+        "x": 419,
+        "y": 204,
+        "w": 4,
+        "h": 21,
+        "color": "#e2d9c2"
+      },
+      {
+        "kind": "rect",
+        "name": "DistancePost5",
+        "x": 500,
+        "y": 204,
+        "w": 4,
+        "h": 21,
+        "color": "#e2d9c2"
+      },
+      {
+        "kind": "rect",
+        "name": "DistancePost6",
+        "x": 581,
+        "y": 204,
+        "w": 4,
+        "h": 21,
+        "color": "#e2d9c2"
+      },
+      {
+        "kind": "rect",
+        "name": "DistancePost7",
+        "x": 662,
+        "y": 204,
+        "w": 4,
+        "h": 21,
+        "color": "#e2d9c2"
+      },
+      {
+        "kind": "rect",
+        "name": "DistancePost8",
+        "x": 743,
+        "y": 204,
+        "w": 4,
+        "h": 21,
+        "color": "#e2d9c2"
+      },
+      {
+        "kind": "rect",
+        "name": "DistancePost9",
+        "x": 824,
+        "y": 204,
+        "w": 4,
+        "h": 21,
+        "color": "#e2d9c2"
+      },
+      {
+        "kind": "rect",
+        "name": "DistancePost10",
+        "x": 905,
+        "y": 204,
+        "w": 4,
+        "h": 21,
+        "color": "#e2d9c2"
+      },
+      {
+        "kind": "label",
+        "name": "RouteSign",
+        "x": 748,
+        "y": 203,
+        "text": "SUZHOU OUTSKIRTS"
+      },
+      {
+        "kind": "marker",
+        "name": "Next",
+        "x": 870,
+        "y": 270,
+        "group": "Objectives"
+      },
+      {
+        "kind": "marker",
+        "name": "Arrival",
+        "x": 60,
+        "y": 272,
+        "group": "SpawnPoints"
+      }
+    ]
+  },
+  "road_huangshan": {
+    "path": "res://scenes/shared/road_stops/road_huangshan.tscn",
+    "width": 960,
+    "height": 416,
+    "click_navigation": true,
+    "nodes": [
+      {
+        "kind": "rect",
+        "name": "FullBleed",
+        "x": 0,
+        "y": 0,
+        "w": 960,
+        "h": 416,
+        "color": "#bcb891"
+      },
+      {
+        "kind": "rect",
+        "name": "Horizon",
+        "x": 0,
+        "y": 93,
+        "w": 960,
+        "h": 123,
+        "color": "#466856"
+      },
+      {
+        "kind": "rect",
+        "name": "FarVerge",
+        "x": 0,
+        "y": 189,
+        "w": 960,
+        "h": 51,
+        "color": "#517d55"
+      },
+      {
+        "kind": "rect",
+        "name": "RoadShoulder",
+        "x": 0,
+        "y": 225,
+        "w": 960,
+        "h": 112,
+        "color": "#bdb2a0"
+      },
+      {
+        "kind": "rect",
+        "name": "RoadSurface",
+        "x": 0,
+        "y": 232,
+        "w": 960,
+        "h": 97,
+        "color": "#696367"
+      },
+      {
+        "kind": "rect",
+        "name": "NearVerge",
+        "x": 0,
+        "y": 337,
+        "w": 960,
+        "h": 79,
+        "color": "#83a07a"
+      },
+      {
+        "kind": "rect",
+        "name": "DistantBank0",
+        "x": 0,
+        "y": 125,
+        "w": 96,
+        "h": 60,
+        "color": "#91aa76"
+      },
+      {
+        "kind": "rect",
+        "name": "RoadLine0",
+        "x": 11,
+        "y": 278,
+        "w": 39,
+        "h": 2,
+        "color": "#b9aea1"
+      },
+      {
+        "kind": "rect",
+        "name": "FarGrass0",
+        "x": 12,
+        "y": 207,
+        "w": 34,
+        "h": 3,
+        "color": "#91aa76"
+      },
+      {
+        "kind": "rect",
+        "name": "NearGrass0",
+        "x": 56,
+        "y": 350,
+        "w": 23,
+        "h": 4,
+        "color": "#91aa76"
+      },
+      {
+        "kind": "rect",
+        "name": "DistantBank1",
+        "x": 96,
+        "y": 154,
+        "w": 96,
+        "h": 60,
+        "color": "#91aa76"
+      },
+      {
+        "kind": "rect",
+        "name": "RoadLine1",
+        "x": 107,
+        "y": 278,
+        "w": 39,
+        "h": 2,
+        "color": "#b9aea1"
+      },
+      {
+        "kind": "rect",
+        "name": "FarGrass1",
+        "x": 108,
+        "y": 207,
+        "w": 34,
+        "h": 3,
+        "color": "#91aa76"
+      },
+      {
+        "kind": "rect",
+        "name": "NearGrass1",
+        "x": 152,
+        "y": 350,
+        "w": 23,
+        "h": 4,
+        "color": "#91aa76"
+      },
+      {
+        "kind": "rect",
+        "name": "DistantBank2",
+        "x": 192,
+        "y": 132,
+        "w": 96,
+        "h": 60,
+        "color": "#91aa76"
+      },
+      {
+        "kind": "rect",
+        "name": "RoadLine2",
+        "x": 203,
+        "y": 278,
+        "w": 39,
+        "h": 2,
+        "color": "#b9aea1"
+      },
+      {
+        "kind": "rect",
+        "name": "FarGrass2",
+        "x": 204,
+        "y": 207,
+        "w": 34,
+        "h": 3,
+        "color": "#91aa76"
+      },
+      {
+        "kind": "rect",
+        "name": "NearGrass2",
+        "x": 248,
+        "y": 350,
+        "w": 23,
+        "h": 4,
+        "color": "#91aa76"
+      },
+      {
+        "kind": "rect",
+        "name": "DistantBank3",
+        "x": 288,
+        "y": 110,
+        "w": 96,
+        "h": 60,
+        "color": "#91aa76"
+      },
+      {
+        "kind": "rect",
+        "name": "RoadLine3",
+        "x": 299,
+        "y": 278,
+        "w": 39,
+        "h": 2,
+        "color": "#b9aea1"
+      },
+      {
+        "kind": "rect",
+        "name": "FarGrass3",
+        "x": 300,
+        "y": 207,
+        "w": 34,
+        "h": 3,
+        "color": "#91aa76"
+      },
+      {
+        "kind": "rect",
+        "name": "NearGrass3",
+        "x": 344,
+        "y": 350,
+        "w": 23,
+        "h": 4,
+        "color": "#91aa76"
+      },
+      {
+        "kind": "rect",
+        "name": "DistantBank4",
+        "x": 384,
+        "y": 139,
+        "w": 96,
+        "h": 60,
+        "color": "#91aa76"
+      },
+      {
+        "kind": "rect",
+        "name": "RoadLine4",
+        "x": 395,
+        "y": 278,
+        "w": 39,
+        "h": 2,
+        "color": "#b9aea1"
+      },
+      {
+        "kind": "rect",
+        "name": "FarGrass4",
+        "x": 396,
+        "y": 207,
+        "w": 34,
+        "h": 3,
+        "color": "#91aa76"
+      },
+      {
+        "kind": "rect",
+        "name": "NearGrass4",
+        "x": 440,
+        "y": 350,
+        "w": 23,
+        "h": 4,
+        "color": "#91aa76"
+      },
+      {
+        "kind": "rect",
+        "name": "DistantBank5",
+        "x": 480,
+        "y": 117,
+        "w": 96,
+        "h": 60,
+        "color": "#91aa76"
+      },
+      {
+        "kind": "rect",
+        "name": "RoadLine5",
+        "x": 491,
+        "y": 278,
+        "w": 39,
+        "h": 2,
+        "color": "#b9aea1"
+      },
+      {
+        "kind": "rect",
+        "name": "FarGrass5",
+        "x": 492,
+        "y": 207,
+        "w": 34,
+        "h": 3,
+        "color": "#91aa76"
+      },
+      {
+        "kind": "rect",
+        "name": "NearGrass5",
+        "x": 536,
+        "y": 350,
+        "w": 23,
+        "h": 4,
+        "color": "#91aa76"
+      },
+      {
+        "kind": "rect",
+        "name": "DistantBank6",
+        "x": 576,
+        "y": 146,
+        "w": 96,
+        "h": 60,
+        "color": "#91aa76"
+      },
+      {
+        "kind": "rect",
+        "name": "RoadLine6",
+        "x": 587,
+        "y": 278,
+        "w": 39,
+        "h": 2,
+        "color": "#b9aea1"
+      },
+      {
+        "kind": "rect",
+        "name": "FarGrass6",
+        "x": 588,
+        "y": 207,
+        "w": 34,
+        "h": 3,
+        "color": "#91aa76"
+      },
+      {
+        "kind": "rect",
+        "name": "NearGrass6",
+        "x": 632,
+        "y": 350,
+        "w": 23,
+        "h": 4,
+        "color": "#91aa76"
+      },
+      {
+        "kind": "rect",
+        "name": "DistantBank7",
+        "x": 672,
+        "y": 124,
+        "w": 96,
+        "h": 60,
+        "color": "#91aa76"
+      },
+      {
+        "kind": "rect",
+        "name": "RoadLine7",
+        "x": 683,
+        "y": 278,
+        "w": 39,
+        "h": 2,
+        "color": "#b9aea1"
+      },
+      {
+        "kind": "rect",
+        "name": "FarGrass7",
+        "x": 684,
+        "y": 207,
+        "w": 34,
+        "h": 3,
+        "color": "#91aa76"
+      },
+      {
+        "kind": "rect",
+        "name": "NearGrass7",
+        "x": 728,
+        "y": 350,
+        "w": 23,
+        "h": 4,
+        "color": "#91aa76"
+      },
+      {
+        "kind": "rect",
+        "name": "DistantBank8",
+        "x": 768,
+        "y": 153,
+        "w": 96,
+        "h": 60,
+        "color": "#91aa76"
+      },
+      {
+        "kind": "rect",
+        "name": "RoadLine8",
+        "x": 779,
+        "y": 278,
+        "w": 39,
+        "h": 2,
+        "color": "#b9aea1"
+      },
+      {
+        "kind": "rect",
+        "name": "FarGrass8",
+        "x": 780,
+        "y": 207,
+        "w": 34,
+        "h": 3,
+        "color": "#91aa76"
+      },
+      {
+        "kind": "rect",
+        "name": "NearGrass8",
+        "x": 824,
+        "y": 350,
+        "w": 23,
+        "h": 4,
+        "color": "#91aa76"
+      },
+      {
+        "kind": "rect",
+        "name": "DistantBank9",
+        "x": 864,
+        "y": 131,
+        "w": 96,
+        "h": 60,
+        "color": "#91aa76"
+      },
+      {
+        "kind": "rect",
+        "name": "RoadLine9",
+        "x": 875,
+        "y": 278,
+        "w": 39,
+        "h": 2,
+        "color": "#b9aea1"
+      },
+      {
+        "kind": "rect",
+        "name": "FarGrass9",
+        "x": 876,
+        "y": 207,
+        "w": 34,
+        "h": 3,
+        "color": "#91aa76"
+      },
+      {
+        "kind": "rect",
+        "name": "NearGrass9",
+        "x": 920,
+        "y": 350,
+        "w": 23,
+        "h": 4,
+        "color": "#91aa76"
+      },
+      {
+        "kind": "rect",
+        "name": "DistancePost0",
+        "x": 95,
+        "y": 204,
+        "w": 4,
+        "h": 21,
+        "color": "#e2d9c2"
+      },
+      {
+        "kind": "rect",
+        "name": "DistancePost1",
+        "x": 176,
+        "y": 204,
+        "w": 4,
+        "h": 21,
+        "color": "#e2d9c2"
+      },
+      {
+        "kind": "rect",
+        "name": "DistancePost2",
+        "x": 257,
+        "y": 204,
+        "w": 4,
+        "h": 21,
+        "color": "#e2d9c2"
+      },
+      {
+        "kind": "rect",
+        "name": "DistancePost3",
+        "x": 338,
+        "y": 204,
+        "w": 4,
+        "h": 21,
+        "color": "#e2d9c2"
+      },
+      {
+        "kind": "rect",
+        "name": "DistancePost4",
+        "x": 419,
+        "y": 204,
+        "w": 4,
+        "h": 21,
+        "color": "#e2d9c2"
+      },
+      {
+        "kind": "rect",
+        "name": "DistancePost5",
+        "x": 500,
+        "y": 204,
+        "w": 4,
+        "h": 21,
+        "color": "#e2d9c2"
+      },
+      {
+        "kind": "rect",
+        "name": "DistancePost6",
+        "x": 581,
+        "y": 204,
+        "w": 4,
+        "h": 21,
+        "color": "#e2d9c2"
+      },
+      {
+        "kind": "rect",
+        "name": "DistancePost7",
+        "x": 662,
+        "y": 204,
+        "w": 4,
+        "h": 21,
+        "color": "#e2d9c2"
+      },
+      {
+        "kind": "rect",
+        "name": "DistancePost8",
+        "x": 743,
+        "y": 204,
+        "w": 4,
+        "h": 21,
+        "color": "#e2d9c2"
+      },
+      {
+        "kind": "rect",
+        "name": "DistancePost9",
+        "x": 824,
+        "y": 204,
+        "w": 4,
+        "h": 21,
+        "color": "#e2d9c2"
+      },
+      {
+        "kind": "rect",
+        "name": "DistancePost10",
+        "x": 905,
+        "y": 204,
+        "w": 4,
+        "h": 21,
+        "color": "#e2d9c2"
+      },
+      {
+        "kind": "label",
+        "name": "RouteSign",
+        "x": 748,
+        "y": 203,
+        "text": "WEST OF HANGZHOU"
+      },
+      {
+        "kind": "marker",
+        "name": "Next",
+        "x": 870,
+        "y": 270,
+        "group": "Objectives"
+      },
+      {
+        "kind": "marker",
+        "name": "Arrival",
+        "x": 60,
+        "y": 272,
+        "group": "SpawnPoints"
+      }
+    ]
+  },
+  "road_jingdezhen": {
+    "path": "res://scenes/shared/road_stops/road_jingdezhen.tscn",
+    "width": 960,
+    "height": 416,
+    "click_navigation": true,
+    "nodes": [
+      {
+        "kind": "rect",
+        "name": "FullBleed",
+        "x": 0,
+        "y": 0,
+        "w": 960,
+        "h": 416,
+        "color": "#bac2bd"
+      },
+      {
+        "kind": "rect",
+        "name": "Horizon",
+        "x": 0,
+        "y": 93,
+        "w": 960,
+        "h": 123,
+        "color": "#5e686f"
+      },
+      {
+        "kind": "rect",
+        "name": "FarVerge",
+        "x": 0,
+        "y": 189,
+        "w": 960,
+        "h": 51,
+        "color": "#6b7562"
+      },
+      {
+        "kind": "rect",
+        "name": "RoadShoulder",
+        "x": 0,
+        "y": 225,
+        "w": 960,
+        "h": 112,
+        "color": "#bdb2a0"
+      },
+      {
+        "kind": "rect",
+        "name": "RoadSurface",
+        "x": 0,
+        "y": 232,
+        "w": 960,
+        "h": 97,
+        "color": "#696367"
+      },
+      {
+        "kind": "rect",
+        "name": "NearVerge",
+        "x": 0,
+        "y": 337,
+        "w": 960,
+        "h": 79,
+        "color": "#977d6c"
+      },
+      {
+        "kind": "rect",
+        "name": "DistantBank0",
+        "x": 0,
+        "y": 139,
+        "w": 96,
+        "h": 60,
+        "color": "#9ca386"
+      },
+      {
+        "kind": "rect",
+        "name": "RoadLine0",
+        "x": 11,
+        "y": 278,
+        "w": 39,
+        "h": 2,
+        "color": "#b9aea1"
+      },
+      {
+        "kind": "rect",
+        "name": "FarGrass0",
+        "x": 12,
+        "y": 207,
+        "w": 34,
+        "h": 3,
+        "color": "#9ca386"
+      },
+      {
+        "kind": "rect",
+        "name": "NearGrass0",
+        "x": 56,
+        "y": 350,
+        "w": 23,
+        "h": 4,
+        "color": "#9ca386"
+      },
+      {
+        "kind": "rect",
+        "name": "DistantBank1",
+        "x": 96,
+        "y": 117,
+        "w": 96,
+        "h": 60,
+        "color": "#9ca386"
+      },
+      {
+        "kind": "rect",
+        "name": "RoadLine1",
+        "x": 107,
+        "y": 278,
+        "w": 39,
+        "h": 2,
+        "color": "#b9aea1"
+      },
+      {
+        "kind": "rect",
+        "name": "FarGrass1",
+        "x": 108,
+        "y": 207,
+        "w": 34,
+        "h": 3,
+        "color": "#9ca386"
+      },
+      {
+        "kind": "rect",
+        "name": "NearGrass1",
+        "x": 152,
+        "y": 350,
+        "w": 23,
+        "h": 4,
+        "color": "#9ca386"
+      },
+      {
+        "kind": "rect",
+        "name": "DistantBank2",
+        "x": 192,
+        "y": 146,
+        "w": 96,
+        "h": 60,
+        "color": "#9ca386"
+      },
+      {
+        "kind": "rect",
+        "name": "RoadLine2",
+        "x": 203,
+        "y": 278,
+        "w": 39,
+        "h": 2,
+        "color": "#b9aea1"
+      },
+      {
+        "kind": "rect",
+        "name": "FarGrass2",
+        "x": 204,
+        "y": 207,
+        "w": 34,
+        "h": 3,
+        "color": "#9ca386"
+      },
+      {
+        "kind": "rect",
+        "name": "NearGrass2",
+        "x": 248,
+        "y": 350,
+        "w": 23,
+        "h": 4,
+        "color": "#9ca386"
+      },
+      {
+        "kind": "rect",
+        "name": "DistantBank3",
+        "x": 288,
+        "y": 124,
+        "w": 96,
+        "h": 60,
+        "color": "#9ca386"
+      },
+      {
+        "kind": "rect",
+        "name": "RoadLine3",
+        "x": 299,
+        "y": 278,
+        "w": 39,
+        "h": 2,
+        "color": "#b9aea1"
+      },
+      {
+        "kind": "rect",
+        "name": "FarGrass3",
+        "x": 300,
+        "y": 207,
+        "w": 34,
+        "h": 3,
+        "color": "#9ca386"
+      },
+      {
+        "kind": "rect",
+        "name": "NearGrass3",
+        "x": 344,
+        "y": 350,
+        "w": 23,
+        "h": 4,
+        "color": "#9ca386"
+      },
+      {
+        "kind": "rect",
+        "name": "DistantBank4",
+        "x": 384,
+        "y": 153,
+        "w": 96,
+        "h": 60,
+        "color": "#9ca386"
+      },
+      {
+        "kind": "rect",
+        "name": "RoadLine4",
+        "x": 395,
+        "y": 278,
+        "w": 39,
+        "h": 2,
+        "color": "#b9aea1"
+      },
+      {
+        "kind": "rect",
+        "name": "FarGrass4",
+        "x": 396,
+        "y": 207,
+        "w": 34,
+        "h": 3,
+        "color": "#9ca386"
+      },
+      {
+        "kind": "rect",
+        "name": "NearGrass4",
+        "x": 440,
+        "y": 350,
+        "w": 23,
+        "h": 4,
+        "color": "#9ca386"
+      },
+      {
+        "kind": "rect",
+        "name": "DistantBank5",
+        "x": 480,
+        "y": 131,
+        "w": 96,
+        "h": 60,
+        "color": "#9ca386"
+      },
+      {
+        "kind": "rect",
+        "name": "RoadLine5",
+        "x": 491,
+        "y": 278,
+        "w": 39,
+        "h": 2,
+        "color": "#b9aea1"
+      },
+      {
+        "kind": "rect",
+        "name": "FarGrass5",
+        "x": 492,
+        "y": 207,
+        "w": 34,
+        "h": 3,
+        "color": "#9ca386"
+      },
+      {
+        "kind": "rect",
+        "name": "NearGrass5",
+        "x": 536,
+        "y": 350,
+        "w": 23,
+        "h": 4,
+        "color": "#9ca386"
+      },
+      {
+        "kind": "rect",
+        "name": "DistantBank6",
+        "x": 576,
+        "y": 109,
+        "w": 96,
+        "h": 60,
+        "color": "#9ca386"
+      },
+      {
+        "kind": "rect",
+        "name": "RoadLine6",
+        "x": 587,
+        "y": 278,
+        "w": 39,
+        "h": 2,
+        "color": "#b9aea1"
+      },
+      {
+        "kind": "rect",
+        "name": "FarGrass6",
+        "x": 588,
+        "y": 207,
+        "w": 34,
+        "h": 3,
+        "color": "#9ca386"
+      },
+      {
+        "kind": "rect",
+        "name": "NearGrass6",
+        "x": 632,
+        "y": 350,
+        "w": 23,
+        "h": 4,
+        "color": "#9ca386"
+      },
+      {
+        "kind": "rect",
+        "name": "DistantBank7",
+        "x": 672,
+        "y": 138,
+        "w": 96,
+        "h": 60,
+        "color": "#9ca386"
+      },
+      {
+        "kind": "rect",
+        "name": "RoadLine7",
+        "x": 683,
+        "y": 278,
+        "w": 39,
+        "h": 2,
+        "color": "#b9aea1"
+      },
+      {
+        "kind": "rect",
+        "name": "FarGrass7",
+        "x": 684,
+        "y": 207,
+        "w": 34,
+        "h": 3,
+        "color": "#9ca386"
+      },
+      {
+        "kind": "rect",
+        "name": "NearGrass7",
+        "x": 728,
+        "y": 350,
+        "w": 23,
+        "h": 4,
+        "color": "#9ca386"
+      },
+      {
+        "kind": "rect",
+        "name": "DistantBank8",
+        "x": 768,
+        "y": 116,
+        "w": 96,
+        "h": 60,
+        "color": "#9ca386"
+      },
+      {
+        "kind": "rect",
+        "name": "RoadLine8",
+        "x": 779,
+        "y": 278,
+        "w": 39,
+        "h": 2,
+        "color": "#b9aea1"
+      },
+      {
+        "kind": "rect",
+        "name": "FarGrass8",
+        "x": 780,
+        "y": 207,
+        "w": 34,
+        "h": 3,
+        "color": "#9ca386"
+      },
+      {
+        "kind": "rect",
+        "name": "NearGrass8",
+        "x": 824,
+        "y": 350,
+        "w": 23,
+        "h": 4,
+        "color": "#9ca386"
+      },
+      {
+        "kind": "rect",
+        "name": "DistantBank9",
+        "x": 864,
+        "y": 145,
+        "w": 96,
+        "h": 60,
+        "color": "#9ca386"
+      },
+      {
+        "kind": "rect",
+        "name": "RoadLine9",
+        "x": 875,
+        "y": 278,
+        "w": 39,
+        "h": 2,
+        "color": "#b9aea1"
+      },
+      {
+        "kind": "rect",
+        "name": "FarGrass9",
+        "x": 876,
+        "y": 207,
+        "w": 34,
+        "h": 3,
+        "color": "#9ca386"
+      },
+      {
+        "kind": "rect",
+        "name": "NearGrass9",
+        "x": 920,
+        "y": 350,
+        "w": 23,
+        "h": 4,
+        "color": "#9ca386"
+      },
+      {
+        "kind": "rect",
+        "name": "DistancePost0",
+        "x": 95,
+        "y": 204,
+        "w": 4,
+        "h": 21,
+        "color": "#e2d9c2"
+      },
+      {
+        "kind": "rect",
+        "name": "DistancePost1",
+        "x": 176,
+        "y": 204,
+        "w": 4,
+        "h": 21,
+        "color": "#e2d9c2"
+      },
+      {
+        "kind": "rect",
+        "name": "DistancePost2",
+        "x": 257,
+        "y": 204,
+        "w": 4,
+        "h": 21,
+        "color": "#e2d9c2"
+      },
+      {
+        "kind": "rect",
+        "name": "DistancePost3",
+        "x": 338,
+        "y": 204,
+        "w": 4,
+        "h": 21,
+        "color": "#e2d9c2"
+      },
+      {
+        "kind": "rect",
+        "name": "DistancePost4",
+        "x": 419,
+        "y": 204,
+        "w": 4,
+        "h": 21,
+        "color": "#e2d9c2"
+      },
+      {
+        "kind": "rect",
+        "name": "DistancePost5",
+        "x": 500,
+        "y": 204,
+        "w": 4,
+        "h": 21,
+        "color": "#e2d9c2"
+      },
+      {
+        "kind": "rect",
+        "name": "DistancePost6",
+        "x": 581,
+        "y": 204,
+        "w": 4,
+        "h": 21,
+        "color": "#e2d9c2"
+      },
+      {
+        "kind": "rect",
+        "name": "DistancePost7",
+        "x": 662,
+        "y": 204,
+        "w": 4,
+        "h": 21,
+        "color": "#e2d9c2"
+      },
+      {
+        "kind": "rect",
+        "name": "DistancePost8",
+        "x": 743,
+        "y": 204,
+        "w": 4,
+        "h": 21,
+        "color": "#e2d9c2"
+      },
+      {
+        "kind": "rect",
+        "name": "DistancePost9",
+        "x": 824,
+        "y": 204,
+        "w": 4,
+        "h": 21,
+        "color": "#e2d9c2"
+      },
+      {
+        "kind": "rect",
+        "name": "DistancePost10",
+        "x": 905,
+        "y": 204,
+        "w": 4,
+        "h": 21,
+        "color": "#e2d9c2"
+      },
+      {
+        "kind": "label",
+        "name": "RouteSign",
+        "x": 748,
+        "y": 203,
+        "text": "HUANGSHAN FOOTHILLS"
+      },
+      {
+        "kind": "marker",
+        "name": "Next",
+        "x": 870,
+        "y": 270,
+        "group": "Objectives"
+      },
+      {
+        "kind": "marker",
+        "name": "Arrival",
+        "x": 60,
+        "y": 272,
+        "group": "SpawnPoints"
+      }
+    ]
+  },
+  "road_wuhan": {
+    "path": "res://scenes/shared/road_stops/road_wuhan.tscn",
+    "width": 960,
+    "height": 416,
+    "click_navigation": true,
+    "nodes": [
+      {
+        "kind": "rect",
+        "name": "FullBleed",
+        "x": 0,
+        "y": 0,
+        "w": 960,
+        "h": 416,
+        "color": "#aab7be"
+      },
+      {
+        "kind": "rect",
+        "name": "Horizon",
+        "x": 0,
+        "y": 93,
+        "w": 960,
+        "h": 123,
+        "color": "#53687d"
+      },
+      {
+        "kind": "rect",
+        "name": "FarVerge",
+        "x": 0,
+        "y": 189,
+        "w": 960,
+        "h": 51,
+        "color": "#58776f"
+      },
+      {
+        "kind": "rect",
+        "name": "RoadShoulder",
+        "x": 0,
+        "y": 225,
+        "w": 960,
+        "h": 112,
+        "color": "#bdb2a0"
+      },
+      {
+        "kind": "rect",
+        "name": "RoadSurface",
+        "x": 0,
+        "y": 232,
+        "w": 960,
+        "h": 97,
+        "color": "#696367"
+      },
+      {
+        "kind": "rect",
+        "name": "NearVerge",
+        "x": 0,
+        "y": 337,
+        "w": 960,
+        "h": 79,
+        "color": "#828c85"
+      },
+      {
+        "kind": "rect",
+        "name": "DistantBank0",
+        "x": 0,
+        "y": 139,
+        "w": 96,
+        "h": 60,
+        "color": "#739491"
+      },
+      {
+        "kind": "rect",
+        "name": "RoadLine0",
+        "x": 11,
+        "y": 278,
+        "w": 39,
+        "h": 2,
+        "color": "#b9aea1"
+      },
+      {
+        "kind": "rect",
+        "name": "FarGrass0",
+        "x": 12,
+        "y": 207,
+        "w": 34,
+        "h": 3,
+        "color": "#739491"
+      },
+      {
+        "kind": "rect",
+        "name": "NearGrass0",
+        "x": 56,
+        "y": 350,
+        "w": 23,
+        "h": 4,
+        "color": "#739491"
+      },
+      {
+        "kind": "rect",
+        "name": "DistantBank1",
+        "x": 96,
+        "y": 117,
+        "w": 96,
+        "h": 60,
+        "color": "#739491"
+      },
+      {
+        "kind": "rect",
+        "name": "RoadLine1",
+        "x": 107,
+        "y": 278,
+        "w": 39,
+        "h": 2,
+        "color": "#b9aea1"
+      },
+      {
+        "kind": "rect",
+        "name": "FarGrass1",
+        "x": 108,
+        "y": 207,
+        "w": 34,
+        "h": 3,
+        "color": "#739491"
+      },
+      {
+        "kind": "rect",
+        "name": "NearGrass1",
+        "x": 152,
+        "y": 350,
+        "w": 23,
+        "h": 4,
+        "color": "#739491"
+      },
+      {
+        "kind": "rect",
+        "name": "DistantBank2",
+        "x": 192,
+        "y": 146,
+        "w": 96,
+        "h": 60,
+        "color": "#739491"
+      },
+      {
+        "kind": "rect",
+        "name": "RoadLine2",
+        "x": 203,
+        "y": 278,
+        "w": 39,
+        "h": 2,
+        "color": "#b9aea1"
+      },
+      {
+        "kind": "rect",
+        "name": "FarGrass2",
+        "x": 204,
+        "y": 207,
+        "w": 34,
+        "h": 3,
+        "color": "#739491"
+      },
+      {
+        "kind": "rect",
+        "name": "NearGrass2",
+        "x": 248,
+        "y": 350,
+        "w": 23,
+        "h": 4,
+        "color": "#739491"
+      },
+      {
+        "kind": "rect",
+        "name": "DistantBank3",
+        "x": 288,
+        "y": 124,
+        "w": 96,
+        "h": 60,
+        "color": "#739491"
+      },
+      {
+        "kind": "rect",
+        "name": "RoadLine3",
+        "x": 299,
+        "y": 278,
+        "w": 39,
+        "h": 2,
+        "color": "#b9aea1"
+      },
+      {
+        "kind": "rect",
+        "name": "FarGrass3",
+        "x": 300,
+        "y": 207,
+        "w": 34,
+        "h": 3,
+        "color": "#739491"
+      },
+      {
+        "kind": "rect",
+        "name": "NearGrass3",
+        "x": 344,
+        "y": 350,
+        "w": 23,
+        "h": 4,
+        "color": "#739491"
+      },
+      {
+        "kind": "rect",
+        "name": "DistantBank4",
+        "x": 384,
+        "y": 153,
+        "w": 96,
+        "h": 60,
+        "color": "#739491"
+      },
+      {
+        "kind": "rect",
+        "name": "RoadLine4",
+        "x": 395,
+        "y": 278,
+        "w": 39,
+        "h": 2,
+        "color": "#b9aea1"
+      },
+      {
+        "kind": "rect",
+        "name": "FarGrass4",
+        "x": 396,
+        "y": 207,
+        "w": 34,
+        "h": 3,
+        "color": "#739491"
+      },
+      {
+        "kind": "rect",
+        "name": "NearGrass4",
+        "x": 440,
+        "y": 350,
+        "w": 23,
+        "h": 4,
+        "color": "#739491"
+      },
+      {
+        "kind": "rect",
+        "name": "DistantBank5",
+        "x": 480,
+        "y": 131,
+        "w": 96,
+        "h": 60,
+        "color": "#739491"
+      },
+      {
+        "kind": "rect",
+        "name": "RoadLine5",
+        "x": 491,
+        "y": 278,
+        "w": 39,
+        "h": 2,
+        "color": "#b9aea1"
+      },
+      {
+        "kind": "rect",
+        "name": "FarGrass5",
+        "x": 492,
+        "y": 207,
+        "w": 34,
+        "h": 3,
+        "color": "#739491"
+      },
+      {
+        "kind": "rect",
+        "name": "NearGrass5",
+        "x": 536,
+        "y": 350,
+        "w": 23,
+        "h": 4,
+        "color": "#739491"
+      },
+      {
+        "kind": "rect",
+        "name": "DistantBank6",
+        "x": 576,
+        "y": 109,
+        "w": 96,
+        "h": 60,
+        "color": "#739491"
+      },
+      {
+        "kind": "rect",
+        "name": "RoadLine6",
+        "x": 587,
+        "y": 278,
+        "w": 39,
+        "h": 2,
+        "color": "#b9aea1"
+      },
+      {
+        "kind": "rect",
+        "name": "FarGrass6",
+        "x": 588,
+        "y": 207,
+        "w": 34,
+        "h": 3,
+        "color": "#739491"
+      },
+      {
+        "kind": "rect",
+        "name": "NearGrass6",
+        "x": 632,
+        "y": 350,
+        "w": 23,
+        "h": 4,
+        "color": "#739491"
+      },
+      {
+        "kind": "rect",
+        "name": "DistantBank7",
+        "x": 672,
+        "y": 138,
+        "w": 96,
+        "h": 60,
+        "color": "#739491"
+      },
+      {
+        "kind": "rect",
+        "name": "RoadLine7",
+        "x": 683,
+        "y": 278,
+        "w": 39,
+        "h": 2,
+        "color": "#b9aea1"
+      },
+      {
+        "kind": "rect",
+        "name": "FarGrass7",
+        "x": 684,
+        "y": 207,
+        "w": 34,
+        "h": 3,
+        "color": "#739491"
+      },
+      {
+        "kind": "rect",
+        "name": "NearGrass7",
+        "x": 728,
+        "y": 350,
+        "w": 23,
+        "h": 4,
+        "color": "#739491"
+      },
+      {
+        "kind": "rect",
+        "name": "DistantBank8",
+        "x": 768,
+        "y": 116,
+        "w": 96,
+        "h": 60,
+        "color": "#739491"
+      },
+      {
+        "kind": "rect",
+        "name": "RoadLine8",
+        "x": 779,
+        "y": 278,
+        "w": 39,
+        "h": 2,
+        "color": "#b9aea1"
+      },
+      {
+        "kind": "rect",
+        "name": "FarGrass8",
+        "x": 780,
+        "y": 207,
+        "w": 34,
+        "h": 3,
+        "color": "#739491"
+      },
+      {
+        "kind": "rect",
+        "name": "NearGrass8",
+        "x": 824,
+        "y": 350,
+        "w": 23,
+        "h": 4,
+        "color": "#739491"
+      },
+      {
+        "kind": "rect",
+        "name": "DistantBank9",
+        "x": 864,
+        "y": 145,
+        "w": 96,
+        "h": 60,
+        "color": "#739491"
+      },
+      {
+        "kind": "rect",
+        "name": "RoadLine9",
+        "x": 875,
+        "y": 278,
+        "w": 39,
+        "h": 2,
+        "color": "#b9aea1"
+      },
+      {
+        "kind": "rect",
+        "name": "FarGrass9",
+        "x": 876,
+        "y": 207,
+        "w": 34,
+        "h": 3,
+        "color": "#739491"
+      },
+      {
+        "kind": "rect",
+        "name": "NearGrass9",
+        "x": 920,
+        "y": 350,
+        "w": 23,
+        "h": 4,
+        "color": "#739491"
+      },
+      {
+        "kind": "rect",
+        "name": "DistancePost0",
+        "x": 95,
+        "y": 204,
+        "w": 4,
+        "h": 21,
+        "color": "#e2d9c2"
+      },
+      {
+        "kind": "rect",
+        "name": "DistancePost1",
+        "x": 176,
+        "y": 204,
+        "w": 4,
+        "h": 21,
+        "color": "#e2d9c2"
+      },
+      {
+        "kind": "rect",
+        "name": "DistancePost2",
+        "x": 257,
+        "y": 204,
+        "w": 4,
+        "h": 21,
+        "color": "#e2d9c2"
+      },
+      {
+        "kind": "rect",
+        "name": "DistancePost3",
+        "x": 338,
+        "y": 204,
+        "w": 4,
+        "h": 21,
+        "color": "#e2d9c2"
+      },
+      {
+        "kind": "rect",
+        "name": "DistancePost4",
+        "x": 419,
+        "y": 204,
+        "w": 4,
+        "h": 21,
+        "color": "#e2d9c2"
+      },
+      {
+        "kind": "rect",
+        "name": "DistancePost5",
+        "x": 500,
+        "y": 204,
+        "w": 4,
+        "h": 21,
+        "color": "#e2d9c2"
+      },
+      {
+        "kind": "rect",
+        "name": "DistancePost6",
+        "x": 581,
+        "y": 204,
+        "w": 4,
+        "h": 21,
+        "color": "#e2d9c2"
+      },
+      {
+        "kind": "rect",
+        "name": "DistancePost7",
+        "x": 662,
+        "y": 204,
+        "w": 4,
+        "h": 21,
+        "color": "#e2d9c2"
+      },
+      {
+        "kind": "rect",
+        "name": "DistancePost8",
+        "x": 743,
+        "y": 204,
+        "w": 4,
+        "h": 21,
+        "color": "#e2d9c2"
+      },
+      {
+        "kind": "rect",
+        "name": "DistancePost9",
+        "x": 824,
+        "y": 204,
+        "w": 4,
+        "h": 21,
+        "color": "#e2d9c2"
+      },
+      {
+        "kind": "rect",
+        "name": "DistancePost10",
+        "x": 905,
+        "y": 204,
+        "w": 4,
+        "h": 21,
+        "color": "#e2d9c2"
+      },
+      {
+        "kind": "label",
+        "name": "RouteSign",
+        "x": 748,
+        "y": 203,
+        "text": "WEST OF JINGDEZHEN"
+      },
+      {
+        "kind": "marker",
+        "name": "Next",
+        "x": 870,
+        "y": 270,
+        "group": "Objectives"
+      },
+      {
+        "kind": "marker",
+        "name": "Arrival",
+        "x": 60,
+        "y": 272,
+        "group": "SpawnPoints"
+      }
+    ]
+  }
+}

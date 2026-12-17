@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/chapter_02_shanghai/bund_facade_view.gd" id="View"]
+[ext_resource type="PackedScene" path="res://scenes/chapter_02_shanghai/parts/bund_architecture.tscn" id="Architecture"]
+
+[node name="HistoricFacades" type="Node2D"]
+texture_filter = 1
+script = ExtResource("View")
+
+[node name="Interior" type="SubViewportContainer" parent="."]
+offset_right = 1920.0
+offset_bottom = 352.0
+mouse_filter = 2
+
+[node name="World" type="SubViewport" parent="Interior"]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(1920, 352)
+render_target_update_mode = 1
+
+[node name="Camera" type="Camera3D" parent="Interior/World"]
+position = Vector3(40, 7.333333333, 86)
+projection = 1
+current = true
+size = 14.666666667
+far = 180.0
+
+[node name="Architecture" parent="Interior/World" instance=ExtResource("Architecture")]

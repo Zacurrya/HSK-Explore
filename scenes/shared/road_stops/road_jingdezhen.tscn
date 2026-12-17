@@ -1,0 +1,481 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/props/jingdezhen/porcelain_passage.png" id="Passage"]
+
+[node name="road_jingdezhen" type="Node2D" unique_id=434276962]
+texture_filter = 1
+metadata/world_width = 960.0
+metadata/world_height = 416.0
+metadata/scroll_x = true
+metadata/world_origin_x = 0
+metadata/native_click_navigation = true
+metadata/native_chunks = PackedStringArray("airport_floor", "shanghai_native")
+
+[node name="Environment" type="Node2D" parent="." unique_id=899676571]
+
+[node name="NPCs" type="Node2D" parent="." unique_id=1952080040]
+
+[node name="Collisions" type="Node2D" parent="." unique_id=1426733284]
+
+[node name="Objectives" type="Node2D" parent="." unique_id=2078945616]
+
+[node name="Next" type="Marker2D" parent="Objectives" unique_id=1070979496]
+position = Vector2(870, 270)
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=637547596]
+
+[node name="Arrival" type="Marker2D" parent="SpawnPoints" unique_id=127054249]
+position = Vector2(60, 272)
+
+[node name="Exits" type="Node2D" parent="." unique_id=775474015]
+
+[node name="Foothills" type="Sprite2D" parent="Environment"]
+position = Vector2(480, 224)
+texture = ExtResource("Passage")
+offset = Vector2(0, -112)
+region_enabled = true
+region_rect = Rect2(0, 0, 960, 224)
+region_filter_clip_enabled = true
+z_index = -10
+
+[node name="Stack526_213" type="Sprite2D" parent="Environment"]
+position = Vector2(526, 213)
+texture = ExtResource("Passage")
+offset = Vector2(0, -96)
+region_enabled = true
+region_rect = Rect2(960, 0, 64, 192)
+region_filter_clip_enabled = true
+z_index = -9
+
+[node name="Stack823_213" type="Sprite2D" parent="Environment"]
+position = Vector2(823, 213)
+texture = ExtResource("Passage")
+offset = Vector2(0, -96)
+region_enabled = true
+region_rect = Rect2(960, 0, 64, 192)
+region_filter_clip_enabled = true
+z_index = -9
+
+[node name="Works538_212" type="Sprite2D" parent="Environment"]
+position = Vector2(538, 212)
+texture = ExtResource("Passage")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(224, 480, 192, 96)
+region_filter_clip_enabled = true
+z_index = -8
+
+[node name="Works730_212" type="Sprite2D" parent="Environment"]
+position = Vector2(730, 212)
+texture = ExtResource("Passage")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(224, 480, 192, 96)
+region_filter_clip_enabled = true
+z_index = -8
+
+[node name="Works922_212" type="Sprite2D" parent="Environment"]
+position = Vector2(922, 212)
+texture = ExtResource("Passage")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(224, 480, 192, 96)
+region_filter_clip_enabled = true
+z_index = -8
+
+[node name="Tree19_211" type="Sprite2D" parent="Environment"]
+position = Vector2(19, 211)
+texture = ExtResource("Passage")
+offset = Vector2(0, -80)
+region_enabled = true
+region_rect = Rect2(0, 224, 128, 160)
+region_filter_clip_enabled = true
+z_index = -7
+
+[node name="Tree174_211" type="Sprite2D" parent="Environment"]
+position = Vector2(174, 211)
+texture = ExtResource("Passage")
+offset = Vector2(0, -80)
+region_enabled = true
+region_rect = Rect2(0, 224, 128, 160)
+region_filter_clip_enabled = true
+z_index = -7
+flip_h = true
+
+[node name="Tree358_211" type="Sprite2D" parent="Environment"]
+position = Vector2(358, 211)
+texture = ExtResource("Passage")
+offset = Vector2(0, -80)
+region_enabled = true
+region_rect = Rect2(0, 224, 128, 160)
+region_filter_clip_enabled = true
+z_index = -7
+
+[node name="Tree957_211" type="Sprite2D" parent="Environment"]
+position = Vector2(957, 211)
+texture = ExtResource("Passage")
+offset = Vector2(0, -80)
+region_enabled = true
+region_rect = Rect2(0, 224, 128, 160)
+region_filter_clip_enabled = true
+z_index = -7
+
+[node name="Verge48_263" type="Sprite2D" parent="Environment"]
+position = Vector2(48, 263)
+texture = ExtResource("Passage")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(416, 480, 96, 96)
+region_filter_clip_enabled = true
+z_index = -6
+
+[node name="Verge48_427" type="Sprite2D" parent="Environment"]
+position = Vector2(48, 427)
+texture = ExtResource("Passage")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(416, 480, 96, 96)
+region_filter_clip_enabled = true
+z_index = -6
+
+[node name="Railing48_226" type="Sprite2D" parent="Environment"]
+position = Vector2(48, 226)
+texture = ExtResource("Passage")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(544, 672, 96, 32)
+region_filter_clip_enabled = true
+z_index = -4
+
+[node name="Asphalt48_344" type="Sprite2D" parent="Environment"]
+position = Vector2(48, 344)
+texture = ExtResource("Passage")
+offset = Vector2(0, -64)
+region_enabled = true
+region_rect = Rect2(128, 224, 96, 128)
+region_filter_clip_enabled = true
+z_index = -5
+
+[node name="Verge144_263" type="Sprite2D" parent="Environment"]
+position = Vector2(144, 263)
+texture = ExtResource("Passage")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(416, 480, 96, 96)
+region_filter_clip_enabled = true
+z_index = -6
+
+[node name="Verge144_427" type="Sprite2D" parent="Environment"]
+position = Vector2(144, 427)
+texture = ExtResource("Passage")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(416, 480, 96, 96)
+region_filter_clip_enabled = true
+z_index = -6
+
+[node name="Railing144_226" type="Sprite2D" parent="Environment"]
+position = Vector2(144, 226)
+texture = ExtResource("Passage")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(544, 672, 96, 32)
+region_filter_clip_enabled = true
+z_index = -4
+
+[node name="Asphalt144_344" type="Sprite2D" parent="Environment"]
+position = Vector2(144, 344)
+texture = ExtResource("Passage")
+offset = Vector2(0, -64)
+region_enabled = true
+region_rect = Rect2(128, 224, 96, 128)
+region_filter_clip_enabled = true
+z_index = -5
+
+[node name="Verge240_263" type="Sprite2D" parent="Environment"]
+position = Vector2(240, 263)
+texture = ExtResource("Passage")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(416, 480, 96, 96)
+region_filter_clip_enabled = true
+z_index = -6
+
+[node name="Verge240_427" type="Sprite2D" parent="Environment"]
+position = Vector2(240, 427)
+texture = ExtResource("Passage")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(416, 480, 96, 96)
+region_filter_clip_enabled = true
+z_index = -6
+
+[node name="Railing240_226" type="Sprite2D" parent="Environment"]
+position = Vector2(240, 226)
+texture = ExtResource("Passage")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(544, 672, 96, 32)
+region_filter_clip_enabled = true
+z_index = -4
+
+[node name="Asphalt240_344" type="Sprite2D" parent="Environment"]
+position = Vector2(240, 344)
+texture = ExtResource("Passage")
+offset = Vector2(0, -64)
+region_enabled = true
+region_rect = Rect2(128, 224, 96, 128)
+region_filter_clip_enabled = true
+z_index = -5
+
+[node name="Verge336_263" type="Sprite2D" parent="Environment"]
+position = Vector2(336, 263)
+texture = ExtResource("Passage")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(416, 480, 96, 96)
+region_filter_clip_enabled = true
+z_index = -6
+
+[node name="Verge336_427" type="Sprite2D" parent="Environment"]
+position = Vector2(336, 427)
+texture = ExtResource("Passage")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(416, 480, 96, 96)
+region_filter_clip_enabled = true
+z_index = -6
+
+[node name="Railing336_226" type="Sprite2D" parent="Environment"]
+position = Vector2(336, 226)
+texture = ExtResource("Passage")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(544, 672, 96, 32)
+region_filter_clip_enabled = true
+z_index = -4
+
+[node name="Asphalt336_344" type="Sprite2D" parent="Environment"]
+position = Vector2(336, 344)
+texture = ExtResource("Passage")
+offset = Vector2(0, -64)
+region_enabled = true
+region_rect = Rect2(128, 224, 96, 128)
+region_filter_clip_enabled = true
+z_index = -5
+
+[node name="Verge432_263" type="Sprite2D" parent="Environment"]
+position = Vector2(432, 263)
+texture = ExtResource("Passage")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(416, 480, 96, 96)
+region_filter_clip_enabled = true
+z_index = -6
+
+[node name="Verge432_427" type="Sprite2D" parent="Environment"]
+position = Vector2(432, 427)
+texture = ExtResource("Passage")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(416, 480, 96, 96)
+region_filter_clip_enabled = true
+z_index = -6
+
+[node name="Railing432_226" type="Sprite2D" parent="Environment"]
+position = Vector2(432, 226)
+texture = ExtResource("Passage")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(544, 672, 96, 32)
+region_filter_clip_enabled = true
+z_index = -4
+
+[node name="Asphalt432_344" type="Sprite2D" parent="Environment"]
+position = Vector2(432, 344)
+texture = ExtResource("Passage")
+offset = Vector2(0, -64)
+region_enabled = true
+region_rect = Rect2(128, 224, 96, 128)
+region_filter_clip_enabled = true
+z_index = -5
+
+[node name="Verge528_263" type="Sprite2D" parent="Environment"]
+position = Vector2(528, 263)
+texture = ExtResource("Passage")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(416, 480, 96, 96)
+region_filter_clip_enabled = true
+z_index = -6
+
+[node name="Verge528_427" type="Sprite2D" parent="Environment"]
+position = Vector2(528, 427)
+texture = ExtResource("Passage")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(416, 480, 96, 96)
+region_filter_clip_enabled = true
+z_index = -6
+
+[node name="Railing528_226" type="Sprite2D" parent="Environment"]
+position = Vector2(528, 226)
+texture = ExtResource("Passage")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(544, 672, 96, 32)
+region_filter_clip_enabled = true
+z_index = -4
+
+[node name="Asphalt528_344" type="Sprite2D" parent="Environment"]
+position = Vector2(528, 344)
+texture = ExtResource("Passage")
+offset = Vector2(0, -64)
+region_enabled = true
+region_rect = Rect2(128, 224, 96, 128)
+region_filter_clip_enabled = true
+z_index = -5
+
+[node name="Verge624_263" type="Sprite2D" parent="Environment"]
+position = Vector2(624, 263)
+texture = ExtResource("Passage")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(416, 480, 96, 96)
+region_filter_clip_enabled = true
+z_index = -6
+
+[node name="Verge624_427" type="Sprite2D" parent="Environment"]
+position = Vector2(624, 427)
+texture = ExtResource("Passage")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(416, 480, 96, 96)
+region_filter_clip_enabled = true
+z_index = -6
+
+[node name="Railing624_226" type="Sprite2D" parent="Environment"]
+position = Vector2(624, 226)
+texture = ExtResource("Passage")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(544, 672, 96, 32)
+region_filter_clip_enabled = true
+z_index = -4
+
+[node name="Asphalt624_344" type="Sprite2D" parent="Environment"]
+position = Vector2(624, 344)
+texture = ExtResource("Passage")
+offset = Vector2(0, -64)
+region_enabled = true
+region_rect = Rect2(128, 224, 96, 128)
+region_filter_clip_enabled = true
+z_index = -5
+
+[node name="Verge720_263" type="Sprite2D" parent="Environment"]
+position = Vector2(720, 263)
+texture = ExtResource("Passage")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(416, 480, 96, 96)
+region_filter_clip_enabled = true
+z_index = -6
+
+[node name="Verge720_427" type="Sprite2D" parent="Environment"]
+position = Vector2(720, 427)
+texture = ExtResource("Passage")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(416, 480, 96, 96)
+region_filter_clip_enabled = true
+z_index = -6
+
+[node name="Railing720_226" type="Sprite2D" parent="Environment"]
+position = Vector2(720, 226)
+texture = ExtResource("Passage")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(544, 672, 96, 32)
+region_filter_clip_enabled = true
+z_index = -4
+
+[node name="Asphalt720_344" type="Sprite2D" parent="Environment"]
+position = Vector2(720, 344)
+texture = ExtResource("Passage")
+offset = Vector2(0, -64)
+region_enabled = true
+region_rect = Rect2(128, 224, 96, 128)
+region_filter_clip_enabled = true
+z_index = -5
+
+[node name="Verge816_263" type="Sprite2D" parent="Environment"]
+position = Vector2(816, 263)
+texture = ExtResource("Passage")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(416, 480, 96, 96)
+region_filter_clip_enabled = true
+z_index = -6
+
+[node name="Verge816_427" type="Sprite2D" parent="Environment"]
+position = Vector2(816, 427)
+texture = ExtResource("Passage")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(416, 480, 96, 96)
+region_filter_clip_enabled = true
+z_index = -6
+
+[node name="Railing816_226" type="Sprite2D" parent="Environment"]
+position = Vector2(816, 226)
+texture = ExtResource("Passage")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(544, 672, 96, 32)
+region_filter_clip_enabled = true
+z_index = -4
+
+[node name="Asphalt816_344" type="Sprite2D" parent="Environment"]
+position = Vector2(816, 344)
+texture = ExtResource("Passage")
+offset = Vector2(0, -64)
+region_enabled = true
+region_rect = Rect2(128, 224, 96, 128)
+region_filter_clip_enabled = true
+z_index = -5
+
+[node name="Verge912_263" type="Sprite2D" parent="Environment"]
+position = Vector2(912, 263)
+texture = ExtResource("Passage")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(416, 480, 96, 96)
+region_filter_clip_enabled = true
+z_index = -6
+
+[node name="Verge912_427" type="Sprite2D" parent="Environment"]
+position = Vector2(912, 427)
+texture = ExtResource("Passage")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(416, 480, 96, 96)
+region_filter_clip_enabled = true
+z_index = -6
+
+[node name="Railing912_226" type="Sprite2D" parent="Environment"]
+position = Vector2(912, 226)
+texture = ExtResource("Passage")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(544, 672, 96, 32)
+region_filter_clip_enabled = true
+z_index = -4
+
+[node name="Asphalt912_344" type="Sprite2D" parent="Environment"]
+position = Vector2(912, 344)
+texture = ExtResource("Passage")
+offset = Vector2(0, -64)
+region_enabled = true
+region_rect = Rect2(128, 224, 96, 128)
+region_filter_clip_enabled = true
+z_index = -5

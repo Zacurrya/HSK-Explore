@@ -1,23 +1,16 @@
 [gd_scene format=4 uid="uid://bk4gylhkhgcqh"]
 
-[ext_resource type="Texture2D" uid="uid://b7d2tt3b2g2uc" path="res://assets/art/props/metro_reader.png" id="9_h1b6t"]
+[ext_resource type="PackedScene" path="res://scenes/shared/fare_gate_kit.tscn" id="FareGateModel"]
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="InteractionBubble"]
 [ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
-[ext_resource type="TileSet" uid="uid://bi2chag7knvs5" path="res://assets/tilesets/airport_native.tres" id="R2"]
-[ext_resource type="Texture2D" uid="uid://cgcoy4pcliqe" path="res://assets/art/backgrounds/terminal_bays.png" id="R3"]
+[ext_resource type="TileSet" path="res://assets/tilesets/shanghai_metro_finishes.tres" id="MetroFloor"]
+[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="Line2Font"]
+[ext_resource type="PackedScene" path="res://scenes/chapter_01_arrival/parts/east_nanjing_exit_hall.tscn" id="MetroArchitecture"]
 [ext_resource type="Texture2D" uid="uid://d34nquwlrg766" path="res://assets/art/props/line_2.png" id="R4"]
 [ext_resource type="Texture2D" uid="uid://dqftrk6i1vnev" path="res://assets/art/props/gate_furniture.png" id="R5"]
 [ext_resource type="Texture2D" uid="uid://bv0to8n7xhsb" path="res://assets/art/props/concourse.png" id="R6"]
 [ext_resource type="Texture2D" uid="uid://xtoob0one3u0" path="res://assets/art/characters/crowds/pudong_people.png" id="R8"]
-[ext_resource type="Texture2D" uid="uid://bex8ggctaifk8" path="res://assets/art/props/terminal_portal.png" id="R9"]
 
-[sub_resource type="AtlasTexture" id="Atlas1"]
-atlas = ExtResource("R3")
-region = Rect2(0, 800, 640, 160)
-
-[sub_resource type="AtlasTexture" id="Atlas2"]
-atlas = ExtResource("R5")
-region = Rect2(0, 0, 192, 88)
 
 [sub_resource type="AtlasTexture" id="Atlas3"]
 atlas = ExtResource("R6")
@@ -29,7 +22,7 @@ region = Rect2(0, 576, 128, 192)
 
 [node name="S09Exit" type="Node2D" unique_id=1171310944]
 texture_filter = 1
-metadata/native_chunks = PackedStringArray("airport_floor", "terminal_s09_exit", "native_line2")
+metadata/native_chunks = PackedStringArray("metro_paving", "terminal_s09_exit", "native_line2")
 metadata/world_origin_x = 0
 metadata/scroll_x = true
 metadata/transit_v1 = true
@@ -42,32 +35,26 @@ offset_bottom = 360.0
 mouse_filter = 2
 color = Color(0.094118, 0.141176, 0.239216, 1)
 
-[node name="AirportFloor" type="TileMapLayer" parent="Environment" unique_id=787524683]
+[node name="MetroPaving" type="TileMapLayer" parent="Environment"]
 texture_filter = 1
-tile_map_data = PackedByteArray("AAAAAAQAAAAIAAAAAAAAAAUAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAgAAAAEAAAAAAAAAAkAAAAMAAAAAAAAAAoAAAAAAAAAAAAAAAsAAAAAAAAAAAABAAQAAAAIAAAAAAABAAUAAAAAAAAAAAABAAYAAAAAAAAAAAABAAcAAAAEAAAAAAABAAgAAAAAAAAAAAABAAkAAAAMAAAAAAABAAoAAAAAAAAAAAABAAsAAAAEAAAAAAACAAQAAAAIAAAAAAACAAUAAAAAAAAAAAACAAYAAAAEAAAAAAACAAcAAAAAAAAAAAACAAgAAAAAAAAAAAACAAkAAAAMAAAAAAACAAoAAAAEAAAAAAACAAsAAAAAAAAAAAADAAQAAAAIAAAAAAADAAUAAAAEAAAAAAADAAYAAAAAAAAAAAADAAcAAAAAAAAAAAADAAgAAAAAAAAAAAADAAkAAAAMAAAAAAADAAoAAAAAAAAAAAADAAsAAAAAAAAAAAAEAAQAAAAIAAAAAAAEAAUAAAAAAAAAAAAEAAYAAAAAAAAAAAAEAAcAAAAAAAAAAAAEAAgAAAAEAAAAAAAEAAkAAAAMAAAAAAAEAAoAAAAAAAAAAAAEAAsAAAAAAAAAAAAFAAQAAAAIAAAAAAAFAAUAAAAAAAAAAAAFAAYAAAAAAAAAAAAFAAcAAAAEAAAAAAAFAAgAAAAAAAAAAAAFAAkAAAAMAAAAAAAFAAoAAAAAAAAAAAAFAAsAAAAEAAAAAAAGAAQAAAAIAAAAAAAGAAUAAAAAAAAAAAAGAAYAAAAEAAAAAAAGAAcAAAAAAAAAAAAGAAgAAAAAAAAAAAAGAAkAAAAMAAAAAAAGAAoAAAAEAAAAAAAGAAsAAAAAAAAAAAAHAAQAAAAIAAAAAAAHAAUAAAAEAAAAAAAHAAYAAAAAAAAAAAAHAAcAAAAAAAAAAAAHAAgAAAAAAAAAAAAHAAkAAAAMAAAAAAAHAAoAAAAAAAAAAAAHAAsAAAAAAAAAAAAIAAQAAAAIAAAAAAAIAAUAAAAAAAAAAAAIAAYAAAAAAAAAAAAIAAcAAAAAAAAAAAAIAAgAAAAEAAAAAAAIAAkAAAAMAAAAAAAIAAoAAAAAAAAAAAAIAAsAAAAAAAAAAAAJAAQAAAAIAAAAAAAJAAUAAAAAAAAAAAAJAAYAAAAAAAAAAAAJAAcAAAAEAAAAAAAJAAgAAAAAAAAAAAAJAAkAAAAMAAAAAAAJAAoAAAAAAAAAAAAJAAsAAAAEAAAAAAAKAAQAAAAIAAAAAAAKAAUAAAAAAAAAAAAKAAYAAAAEAAAAAAAKAAcAAAAAAAAAAAAKAAgAAAAAAAAAAAAKAAkAAAAMAAAAAAAKAAoAAAAEAAAAAAAKAAsAAAAAAAAAAAALAAQAAAAIAAAAAAALAAUAAAAEAAAAAAALAAYAAAAAAAAAAAALAAcAAAAAAAAAAAALAAgAAAAAAAAAAAALAAkAAAAMAAAAAAALAAoAAAAAAAAAAAALAAsAAAAAAAAAAAAMAAQAAAAIAAAAAAAMAAUAAAAAAAAAAAAMAAYAAAAAAAAAAAAMAAcAAAAAAAAAAAAMAAgAAAAEAAAAAAAMAAkAAAAMAAAAAAAMAAoAAAAAAAAAAAAMAAsAAAAAAAAAAAANAAQAAAAIAAAAAAANAAUAAAAAAAAAAAANAAYAAAAAAAAAAAANAAcAAAAEAAAAAAANAAgAAAAAAAAAAAANAAkAAAAMAAAAAAANAAoAAAAAAAAAAAANAAsAAAAEAAAAAAAOAAQAAAAIAAAAAAAOAAUAAAAAAAAAAAAOAAYAAAAEAAAAAAAOAAcAAAAAAAAAAAAOAAgAAAAAAAAAAAAOAAkAAAAMAAAAAAAOAAoAAAAEAAAAAAAOAAsAAAAAAAAAAAAPAAQAAAAIAAAAAAAPAAUAAAAEAAAAAAAPAAYAAAAAAAAAAAAPAAcAAAAAAAAAAAAPAAgAAAAAAAAAAAAPAAkAAAAMAAAAAAAPAAoAAAAAAAAAAAAPAAsAAAAAAAAAAAAQAAQAAAAIAAAAAAAQAAUAAAAAAAAAAAAQAAYAAAAAAAAAAAAQAAcAAAAAAAAAAAAQAAgAAAAEAAAAAAAQAAkAAAAMAAAAAAAQAAoAAAAAAAAAAAAQAAsAAAAAAAAAAAARAAQAAAAIAAAAAAARAAUAAAAAAAAAAAARAAYAAAAAAAAAAAARAAcAAAAEAAAAAAARAAgAAAAAAAAAAAARAAkAAAAMAAAAAAARAAoAAAAAAAAAAAARAAsAAAAEAAAAAAASAAQAAAAIAAAAAAASAAUAAAAAAAAAAAASAAYAAAAEAAAAAAASAAcAAAAAAAAAAAASAAgAAAAAAAAAAAASAAkAAAAMAAAAAAASAAoAAAAEAAAAAAASAAsAAAAAAAAAAAATAAQAAAAIAAAAAAATAAUAAAAEAAAAAAATAAYAAAAAAAAAAAATAAcAAAAAAAAAAAATAAgAAAAAAAAAAAATAAkAAAAMAAAAAAATAAoAAAAAAAAAAAATAAsAAAAAAAAAAAA=")
-tile_set = ExtResource("R2")
+tile_map_data = PackedByteArray("AAAAAAUAAAAEAAEAAAABAAUAAAADAAEAAAACAAUAAAACAAEAAAADAAUAAAABAAEAAAAEAAUAAAABAAEAAAAFAAUAAAAAAAEAAAAGAAUAAAAEAAEAAAAHAAUAAAADAAEAAAAIAAUAAAADAAEAAAAJAAUAAAACAAEAAAAKAAUAAAABAAEAAAALAAUAAAAAAAEAAAAMAAUAAAAAAAEAAAANAAUAAAAEAAEAAAAOAAUAAAADAAEAAAAPAAUAAAACAAEAAAAQAAUAAAACAAEAAAARAAUAAAABAAEAAAASAAUAAAAAAAEAAAATAAUAAAAEAAEAAAAAAAYAAAABAAIAAAABAAYAAAABAAEAAAACAAYAAAACAAEAAAADAAYAAAACAAEAAAAEAAYAAAADAAEAAAAFAAYAAAADAAEAAAAGAAYAAAAEAAEAAAAHAAYAAAAEAAEAAAAIAAYAAAAAAAEAAAAJAAYAAAAAAAEAAAAKAAYAAAABAAEAAAALAAYAAAABAAEAAAAMAAYAAAACAAEAAAANAAYAAAACAAEAAAAOAAYAAAADAAEAAAAPAAYAAAADAAMAAAAQAAYAAAAEAAMAAAARAAYAAAAEAAMAAAASAAYAAAAAAAMAAAATAAYAAAAAAAIAAAAAAAcAAAADAAIAAAABAAcAAAAEAAEAAAACAAcAAAABAAEAAAADAAcAAAADAAEAAAAEAAcAAAAAAAEAAAAFAAcAAAABAAEAAAAGAAcAAAADAAEAAAAHAAcAAAAAAAEAAAAIAAcAAAACAAEAAAAJAAcAAAADAAEAAAAKAAcAAAAAAAEAAAALAAcAAAACAAEAAAAMAAcAAAAEAAEAAAANAAcAAAAAAAEAAAAOAAcAAAACAAEAAAAPAAcAAAAEAAEAAAAQAAcAAAABAAEAAAARAAcAAAACAAEAAAASAAcAAAAEAAEAAAATAAcAAAABAAIAAAAAAAgAAAAAAAIAAAABAAgAAAADAAEAAAACAAgAAAABAAEAAAADAAgAAAAEAAEAAAAEAAgAAAACAAEAAAAFAAgAAAAAAAEAAAAGAAgAAAADAAEAAAAHAAgAAAABAAEAAAAIAAgAAAAEAAEAAAAJAAgAAAACAAEAAAAKAAgAAAAAAAEAAAALAAgAAAADAAEAAAAMAAgAAAABAAEAAAANAAgAAAAEAAEAAAAOAAgAAAACAAEAAAAPAAgAAAAAAAEAAAAQAAgAAAADAAEAAAARAAgAAAABAAEAAAASAAgAAAAEAAEAAAATAAgAAAACAAIAAAAAAAkAAAACAAIAAAABAAkAAAABAAEAAAACAAkAAAAAAAEAAAADAAkAAAAEAAEAAAAEAAkAAAAEAAEAAAAFAAkAAAADAAEAAAAGAAkAAAACAAEAAAAHAAkAAAABAAEAAAAIAAkAAAABAAEAAAAJAAkAAAAAAAEAAAAKAAkAAAAEAAEAAAALAAkAAAADAAEAAAAMAAkAAAADAAEAAAANAAkAAAACAAEAAAAOAAkAAAABAAEAAAAPAAkAAAAAAAEAAAAQAAkAAAAAAAEAAAARAAkAAAAEAAEAAAASAAkAAAADAAEAAAATAAkAAAACAAIAAAAAAAoAAAAEAAIAAAABAAoAAAAEAAEAAAACAAoAAAAAAAEAAAADAAoAAAAAAAEAAAAEAAoAAAABAAEAAAAFAAoAAAABAAEAAAAGAAoAAAACAAEAAAAHAAoAAAACAAEAAAAIAAoAAAADAAEAAAAJAAoAAAADAAEAAAAKAAoAAAAEAAEAAAALAAoAAAAEAAEAAAAMAAoAAAAAAAEAAAANAAoAAAAAAAEAAAAOAAoAAAABAAEAAAAPAAoAAAABAAEAAAAQAAoAAAACAAEAAAARAAoAAAACAAEAAAASAAoAAAADAAEAAAATAAoAAAADAAIAAAAAAAsAAAABAAEAAAABAAsAAAACAAEAAAACAAsAAAAEAAEAAAADAAsAAAABAAEAAAAEAAsAAAADAAEAAAAFAAsAAAAEAAEAAAAGAAsAAAABAAEAAAAHAAsAAAADAAEAAAAIAAsAAAAAAAEAAAAJAAsAAAABAAEAAAAKAAsAAAADAAEAAAALAAsAAAAAAAEAAAAMAAsAAAACAAEAAAANAAsAAAADAAEAAAAOAAsAAAAAAAEAAAAPAAsAAAACAAEAAAAQAAsAAAAEAAEAAAARAAsAAAAAAAEAAAASAAsAAAACAAEAAAATAAsAAAAEAAEAAAA=")
+tile_set = ExtResource("MetroFloor")
+collision_enabled = false
 
-[node name="TerminalWall" type="TextureRect" parent="Environment" unique_id=1720944652]
-offset_right = 640.0
-offset_bottom = 160.0
-mouse_filter = 2
-texture = SubResource("Atlas1")
-expand_mode = 1
+[node name="ConcourseTactile" type="TileMapLayer" parent="Environment"]
+position = Vector2(0, -4)
+texture_filter = 1
+tile_map_data = PackedByteArray("AAABAAgAAAAAAAQAAAACAAgAAAAAAAQAAAADAAgAAAAAAAQAAAAEAAgAAAAAAAQAAAAFAAgAAAAAAAQAAAAGAAgAAAAAAAQAAAAHAAgAAAAAAAQAAAAIAAgAAAAAAAQAAAAJAAgAAAAAAAQAAAAKAAgAAAAAAAQAAAALAAgAAAAFAAQAAAALAAcAAAADAAQAAAARAAcAAAAFAAQAAAARAAYAAAALAAQAAAAMAAcAAAAAAAQAAAANAAcAAAAAAAQAAAAOAAcAAAAAAAQAAAAPAAcAAAAAAAQAAAAQAAcAAAAAAAQAAAA=")
+tile_set = ExtResource("MetroFloor")
+collision_enabled = false
+
+[node name="MetroArchitecture" parent="Environment" instance=ExtResource("MetroArchitecture")]
 
 [node name="RouteBoard" type="TextureRect" parent="Environment" unique_id=1675723324]
 offset_left = 208.0
 offset_top = 31.0
 mouse_filter = 2
 texture = ExtResource("R4")
-
-[node name="Bench" type="TextureRect" parent="Environment" unique_id=1377840514]
-offset_left = 72.0
-offset_top = 139.0
-offset_right = 168.0
-offset_bottom = 183.0
-mouse_filter = 2
-texture = SubResource("Atlas2")
-expand_mode = 1
 
 [node name="Plant" type="TextureRect" parent="Environment" unique_id=1735216738]
 offset_left = 9.0
@@ -97,11 +84,6 @@ mouse_filter = 2
 texture = SubResource("Atlas5")
 expand_mode = 1
 
-[node name="Portal" type="TextureRect" parent="Environment" unique_id=82349235]
-offset_left = 484.0
-mouse_filter = 2
-texture = ExtResource("R9")
-
 [node name="PortalText" type="Label" parent="Environment" unique_id=1174156305]
 offset_left = 494.0
 offset_top = 39.0
@@ -109,7 +91,7 @@ offset_right = 602.0
 theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 11
-text = "出口   /   EXIT"
+text = "2 号口 · EXIT 2"
 horizontal_alignment = 1
 
 [node name="Reader" type="Node2D" parent="Environment" unique_id=482637563]
@@ -127,90 +109,7 @@ position = Vector2(-24, -20)
 [node name="LaneEnd" type="Marker2D" parent="Environment/Reader" unique_id=1058953450]
 position = Vector2(24, 24)
 
-[node name="Top" type="Sprite2D" parent="Environment/Reader" unique_id=979447724]
-z_index = 1
-position = Vector2(-32, -86)
-texture = ExtResource("9_h1b6t")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 64, 64)
-region_filter_clip_enabled = true
-
-[node name="Bottom" type="Sprite2D" parent="Environment/Reader" unique_id=881675377]
-position = Vector2(-32, -20)
-texture = ExtResource("9_h1b6t")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 64, 64)
-region_filter_clip_enabled = true
-
-[node name="Rail33" type="Sprite2D" parent="Environment/Reader" unique_id=189342465]
-position = Vector2(-16, 30)
-texture = ExtResource("9_h1b6t")
-centered = false
-region_enabled = true
-region_rect = Rect2(96, 0, 32, 32)
-region_filter_clip_enabled = true
-
-[node name="Rail36" type="Sprite2D" parent="Environment/Reader" unique_id=838172053]
-position = Vector2(-16, -82)
-texture = ExtResource("9_h1b6t")
-centered = false
-region_enabled = true
-region_rect = Rect2(96, 0, 32, 32)
-region_filter_clip_enabled = true
-
-[node name="Rail34" type="Sprite2D" parent="Environment/Reader" unique_id=2040818228]
-position = Vector2(-16, 86)
-texture = ExtResource("9_h1b6t")
-centered = false
-region_enabled = true
-region_rect = Rect2(96, 0, 32, 32)
-region_filter_clip_enabled = true
-
-[node name="Rail35" type="Sprite2D" parent="Environment/Reader" unique_id=1613643846]
-position = Vector2(-16, 118)
-texture = ExtResource("9_h1b6t")
-centered = false
-region_enabled = true
-region_rect = Rect2(96, 0, 32, 32)
-region_filter_clip_enabled = true
-
-[node name="Rail65" type="Sprite2D" parent="Environment/Reader" unique_id=812476442]
-position = Vector2(-16, 54)
-texture = ExtResource("9_h1b6t")
-centered = false
-region_enabled = true
-region_rect = Rect2(96, 0, 32, 32)
-region_filter_clip_enabled = true
-
-[node name="Flap" type="Sprite2D" parent="Environment/Reader" unique_id=648249080]
-position = Vector2(-5, -49)
-texture = ExtResource("9_h1b6t")
-centered = false
-region_enabled = true
-region_rect = Rect2(66, 0, 10, 25)
-region_filter_clip_enabled = true
-
-[node name="Lower" type="Sprite2D" parent="Environment/Reader" unique_id=1648692139]
-position = Vector2(5, -2)
-rotation = 3.1415927
-texture = ExtResource("9_h1b6t")
-centered = false
-flip_v = true
-region_enabled = true
-region_rect = Rect2(66, 0, 10, 25)
-region_filter_clip_enabled = true
-
-[node name="Lamp0" type="Polygon2D" parent="Environment/Reader" unique_id=1613989236]
-position = Vector2(-26, -67)
-color = Color(1, 0.76862746, 0.35686275, 1)
-polygon = PackedVector2Array(0, 0, 12, 0, 12, 3, 0, 3)
-
-[node name="Lamp66" type="Polygon2D" parent="Environment/Reader" unique_id=1721015482]
-position = Vector2(-26, -1)
-color = Color(1, 0.76862746, 0.35686275, 1)
-polygon = PackedVector2Array(0, 0, 12, 0, 12, 3, 0, 3)
+[node name="Model" parent="Environment/Reader" instance=ExtResource("FareGateModel")]
 
 [node name="NPCs" type="Node2D" parent="." unique_id=1001845887]
 
@@ -229,3 +128,29 @@ position = Vector2(120, 128)
 vocabulary_word = "椅子"
 interaction_offset = Vector2(0, 92)
 room_keys = PackedStringArray("S09-exit")
+[node name="PedestrianWayfindingBoard" type="ColorRect" parent="Environment"]
+offset_left = 472.0
+offset_top = 61.0
+offset_right = 631.0
+offset_bottom = 82.0
+mouse_filter = 2
+color = Color(0.2745, 0.3647, 0.3255, 1)
+
+[node name="PedestrianWayfinding" type="Label" parent="Environment"]
+offset_left = 472.0
+offset_top = 61.0
+offset_right = 631.0
+offset_bottom = 82.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.94, 0.85, 1)
+theme_override_fonts/font = ExtResource("Line2Font")
+theme_override_font_sizes/font_size = 8
+text = "南京路步行街  ·  PEDESTRIAN ST."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ToStreet" type="Marker2D" parent="Exits"]
+position = Vector2(548, 234)
+
+[node name="FromPlatform" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(120, 234)

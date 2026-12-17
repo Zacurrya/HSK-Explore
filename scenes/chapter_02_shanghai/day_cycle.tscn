@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://byc35xmdrsce1"]
 
+[ext_resource type="PackedScene" path="res://scenes/chapter_02_shanghai/parts/cycleway_cycle_traffic.tscn" id="CycleTraffic"]
 [ext_resource type="Texture2D" uid="uid://ce5epebdc0ox1" path="res://assets/art/backgrounds/huangpu_cycleway.png" id="R2"]
 
 [node name="DayCycle" type="Node2D" unique_id=531265008]
@@ -25,6 +26,8 @@ offset_right = 134.0
 offset_bottom = 1.0
 mouse_filter = 2
 color = Color(0.454902, 0.521569, 0.607843, 1)
+
+[node name="CycleLaneTraffic" parent="Environment" instance=ExtResource("CycleTraffic")]
 
 [node name="NPCs" type="Node2D" parent="." unique_id=1386977663]
 

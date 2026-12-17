@@ -1,0 +1,280 @@
+[gd_scene format=3]
+
+[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="Font"]
+
+[sub_resource type="BoxMesh" id="Box0"]
+size = Vector3(30, 1.1, 16)
+
+[sub_resource type="StandardMaterial3D" id="Lead"]
+albedo_color = Color(0.24, 0.31, 0.4, 1)
+roughness = 0.87
+metallic_specular = 0.19
+
+[sub_resource type="BoxMesh" id="Box1"]
+size = Vector3(27.8, 1.1, 2)
+
+[sub_resource type="StandardMaterial3D" id="Pearl"]
+albedo_color = Color(0.78, 0.82, 0.86, 1)
+roughness = 0.87
+metallic_specular = 0.19
+
+[sub_resource type="BoxMesh" id="Box2"]
+size = Vector3(27.9, 0.12, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="Shadow"]
+albedo_color = Color(0.15, 0.2, 0.28, 1)
+roughness = 0.87
+metallic_specular = 0.19
+
+[sub_resource type="BoxMesh" id="Box3"]
+size = Vector3(27.8, 1.46, 2)
+
+[sub_resource type="BoxMesh" id="Box4"]
+size = Vector3(27.8, 1.82, 2)
+
+[sub_resource type="BoxMesh" id="Box5"]
+size = Vector3(27.8, 2.18, 2)
+
+[sub_resource type="BoxMesh" id="Box6"]
+size = Vector3(24.3, 9.8, 1.5)
+
+[sub_resource type="StandardMaterial3D" id="DeepGlass"]
+albedo_color = Color(0.2, 0.35, 0.44, 1)
+roughness = 0.87
+metallic_specular = 0.19
+
+[sub_resource type="BoxMesh" id="Box7"]
+size = Vector3(18.5, 0.18, 9.1)
+
+[sub_resource type="BoxMesh" id="Box8"]
+size = Vector3(25.1, 1, 11)
+
+[sub_resource type="BoxMesh" id="Box9"]
+size = Vector3(23, 0.97, 9.4)
+
+[sub_resource type="BoxMesh" id="Box10"]
+size = Vector3(1.2, 9.7, 11.6)
+
+[sub_resource type="StandardMaterial3D" id="LightSide"]
+albedo_color = Color(0.58, 0.66, 0.74, 1)
+roughness = 0.87
+metallic_specular = 0.19
+
+[sub_resource type="BoxMesh" id="Box11"]
+size = Vector3(1.49, 11.3, 1.8)
+
+[sub_resource type="BoxMesh" id="Box12"]
+size = Vector3(0.24, 10.88, 0.37)
+
+[sub_resource type="BoxMesh" id="Box13"]
+size = Vector3(8.8, 0.11, 0.29)
+
+[sub_resource type="StandardMaterial3D" id="Lamp"]
+albedo_color = Color(0.94, 0.79, 0.52, 1)
+roughness = 0.87
+metallic_specular = 0.19
+
+[sub_resource type="BoxMesh" id="Box14"]
+size = Vector3(5.2, 8.6, 0.4)
+
+[sub_resource type="StandardMaterial3D" id="GlassLine"]
+albedo_color = Color(0.57, 0.77, 0.83, 1)
+roughness = 0.87
+metallic_specular = 0.19
+
+[sub_resource type="BoxMesh" id="Box15"]
+size = Vector3(4.8, 8.16, 0.11)
+
+[sub_resource type="BoxMesh" id="Box16"]
+size = Vector3(0.2, 1.06, 0.29)
+
+[sub_resource type="BoxMesh" id="Box17"]
+size = Vector3(30.4, 0.59, 7.9)
+
+[sub_resource type="StandardMaterial3D" id="Blush"]
+albedo_color = Color(0.74, 0.35, 0.52, 1)
+roughness = 0.87
+metallic_specular = 0.19
+
+[sub_resource type="BoxMesh" id="Box18"]
+size = Vector3(30.2, 1.73, 8.2)
+
+[sub_resource type="BoxMesh" id="Box19"]
+size = Vector3(29.4, 0.38, 0.34)
+
+[sub_resource type="BoxMesh" id="Box20"]
+size = Vector3(13.5, 1.52, 0.3)
+
+[node name="GateOne" type="Node3D"]
+metadata/reference = "Street-level Gate 1 interpretation, not a surveyed vestibule."
+
+[node name="GroundLevel" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.55, 82)
+mesh = SubResource("Box0")
+material_override = SubResource("Lead")
+
+[node name="GraniteTread0" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.55, 89.1)
+mesh = SubResource("Box1")
+material_override = SubResource("Pearl")
+
+[node name="ContrastingTreadLine0" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.12, 89.95)
+mesh = SubResource("Box2")
+material_override = SubResource("Shadow")
+
+[node name="GraniteTread1" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.73, 87.75)
+mesh = SubResource("Box3")
+material_override = SubResource("Pearl")
+
+[node name="ContrastingTreadLine1" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.48, 88.6)
+mesh = SubResource("Box2")
+material_override = SubResource("Shadow")
+
+[node name="GraniteTread2" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.91, 86.4)
+mesh = SubResource("Box4")
+material_override = SubResource("Pearl")
+
+[node name="ContrastingTreadLine2" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.84, 87.25)
+mesh = SubResource("Box2")
+material_override = SubResource("Shadow")
+
+[node name="GraniteTread3" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.09, 85.05)
+mesh = SubResource("Box5")
+material_override = SubResource("Pearl")
+
+[node name="ContrastingTreadLine3" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.2, 85.9)
+mesh = SubResource("Box2")
+material_override = SubResource("Shadow")
+
+[node name="WarmTintedRecess" type="MeshInstance3D" parent="."]
+position = Vector3(0, 5.8, 73.35)
+mesh = SubResource("Box6")
+material_override = SubResource("DeepGlass")
+
+[node name="ShadowedEntranceMat" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.1, 79.25)
+mesh = SubResource("Box7")
+material_override = SubResource("Shadow")
+
+[node name="DeepVestibuleFloor" type="MeshInstance3D" parent="."]
+position = Vector3(0, 1.22, 78.5)
+mesh = SubResource("Box8")
+material_override = SubResource("Lead")
+
+[node name="DarkUpperInnerLintel" type="MeshInstance3D" parent="."]
+position = Vector3(0, 9.18, 77.1)
+mesh = SubResource("Box9")
+material_override = SubResource("Shadow")
+
+[node name="WestFoldedSidePanel" type="MeshInstance3D" parent="."]
+position = Vector3(-13.52, 5.85, 77.8)
+mesh = SubResource("Box10")
+material_override = SubResource("LightSide")
+
+[node name="WestBrightGateJamb" type="MeshInstance3D" parent="."]
+position = Vector3(-13.12, 6.65, 83.07)
+mesh = SubResource("Box11")
+material_override = SubResource("Pearl")
+
+[node name="WestInkLine" type="MeshInstance3D" parent="."]
+position = Vector3(-12.23, 6.92, 83.82)
+mesh = SubResource("Box12")
+material_override = SubResource("Lead")
+
+[node name="WestSoffitStrip" type="MeshInstance3D" parent="."]
+position = Vector3(-6.5, 9.25, 79)
+mesh = SubResource("Box13")
+material_override = SubResource("Lamp")
+
+[node name="WestOpenGlazedDoor" type="MeshInstance3D" parent="."]
+position = Vector3(-8.7, 5.8, 75.6)
+rotation = Vector3(0, -0.37, 0)
+mesh = SubResource("Box14")
+material_override = SubResource("GlassLine")
+
+[node name="WestDoorInnerPane" type="MeshInstance3D" parent="."]
+position = Vector3(-8.62, 5.8, 75.87)
+rotation = Vector3(0, -0.37, 0)
+mesh = SubResource("Box15")
+material_override = SubResource("DeepGlass")
+
+[node name="WestSmallHandle" type="MeshInstance3D" parent="."]
+position = Vector3(-6.97, 5.23, 76.62)
+mesh = SubResource("Box16")
+material_override = SubResource("Pearl")
+
+[node name="EastFoldedSidePanel" type="MeshInstance3D" parent="."]
+position = Vector3(13.52, 5.85, 77.8)
+mesh = SubResource("Box10")
+material_override = SubResource("LightSide")
+
+[node name="EastBrightGateJamb" type="MeshInstance3D" parent="."]
+position = Vector3(13.12, 6.65, 83.07)
+mesh = SubResource("Box11")
+material_override = SubResource("Pearl")
+
+[node name="EastInkLine" type="MeshInstance3D" parent="."]
+position = Vector3(12.23, 6.92, 83.82)
+mesh = SubResource("Box12")
+material_override = SubResource("Lead")
+
+[node name="EastSoffitStrip" type="MeshInstance3D" parent="."]
+position = Vector3(6.5, 9.25, 79)
+mesh = SubResource("Box13")
+material_override = SubResource("Lamp")
+
+[node name="EastOpenGlazedDoor" type="MeshInstance3D" parent="."]
+position = Vector3(8.7, 5.8, 75.6)
+rotation = Vector3(0, 0.37, 0)
+mesh = SubResource("Box14")
+material_override = SubResource("GlassLine")
+
+[node name="EastDoorInnerPane" type="MeshInstance3D" parent="."]
+position = Vector3(8.62, 5.8, 75.87)
+rotation = Vector3(0, 0.37, 0)
+mesh = SubResource("Box15")
+material_override = SubResource("DeepGlass")
+
+[node name="EastSmallHandle" type="MeshInstance3D" parent="."]
+position = Vector3(6.97, 5.23, 76.62)
+mesh = SubResource("Box16")
+material_override = SubResource("Pearl")
+
+[node name="CappingMetalInBlush" type="MeshInstance3D" parent="."]
+position = Vector3(0, 12.08, 80.78)
+mesh = SubResource("Box17")
+material_override = SubResource("Blush")
+
+[node name="DeepWelcomingCanopy" type="MeshInstance3D" parent="."]
+position = Vector3(0, 11, 80.6)
+mesh = SubResource("Box18")
+material_override = SubResource("Pearl")
+
+[node name="CanopyShadowStrip" type="MeshInstance3D" parent="."]
+position = Vector3(0, 10.27, 84.7)
+mesh = SubResource("Box19")
+material_override = SubResource("Lead")
+
+[node name="NumberedEntrancePlaque" type="MeshInstance3D" parent="."]
+position = Vector3(0, 11.15, 84.92)
+mesh = SubResource("Box20")
+material_override = SubResource("Shadow")
+
+[node name="GateOneInscription" type="Label3D" parent="."]
+position = Vector3(0, 11.16, 85.1)
+modulate = Color(0.92, 0.83, 0.70, 1)
+outline_size = 0
+font = ExtResource("Font")
+font_size = 38
+pixel_size = 0.027
+text = "GATE 1  /  ENTRY"
+
+[node name="ApproachCentre" type="Marker3D" parent="."]
+position = Vector3(0, 0, 90)

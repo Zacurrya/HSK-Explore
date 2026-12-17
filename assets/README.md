@@ -23,7 +23,7 @@ Use descriptive lowercase names with underscores. Keep the original source art a
 - `art/cinematics/arrival/a320_shadow.png` — retained because the original curriculum guide references it.
 - `art/ui/game_icon.png` — pixel-art application icon.
 - `data/curriculum_act1.json` — rough Act 1 curriculum and dialogue guide; keep it as source reference and verify textbook-derived content before extending it.
-- `audio/music/` holds the scene music loops: `river_lights.wav` (menu and flight), `music_night_gate_loop.wav`, `music_rain_loop.wav`, `music_maglev_loop.wav`, `music_riverside_loop.wav`, `music_arrival_loop.wav` and `canal_letters.ogg`. The superseded skyline loop is available in Git history; its name in the original curriculum guide is historical, not a runtime asset path.
+- `audio/music/` holds the scene music loops: `river_lights.wav` (flight), `music_night_gate_loop.wav`, `music_rain_loop.wav`, `music_maglev_loop.wav`, `music_riverside_loop.wav`, `music_arrival_loop.wav` and `canal_letters.ogg`. The superseded skyline loop is available in Git history; its name in the original curriculum guide is historical, not a runtime asset path.
 
 ## Pudong journey
 
@@ -33,7 +33,7 @@ Use descriptive lowercase names with underscores. Keep the original source art a
 
 ## Sound and navigation
 
-- The menu and the flight use the original 24-second instrumental loop `audio/music/river_lights.wav`; the flight keeps it until landing or skip. Terminal and Maglev sequences retain their own music.
+- The chapter reel uses seven original menu-only loops in `audio/music/chapter_menu/`; the selected shot controls the music and draft chapters have no theme. The flight keeps `audio/music/river_lights.wav` until landing or skip. Terminal and Maglev sequences retain their own music.
 - `audio/sfx/` contains short synthesized cues for the cabin chime, water pour, ticket reader, passing train, advancing dialogue and correct recall. The Sound autoload saves the mute setting in `user://sound.cfg`.
 - Continue resumes the current stop. Replay starts the flight again and preserves vocabulary history. Choosing a traveller starts a new route checkpoint.
 
@@ -119,16 +119,19 @@ Use a `blank` beat with the answer, sentence with full-width blanks, pinyin with
 
 ### Checkpoints and object discovery
 
+- [World cues](../docs/INTERACTION_CUES.md) use a [gold glint](art/ui/interaction_glint.png) for objects and a [mint doorway](art/ui/interaction_path.png) for available paths. Both are native-scale transparent overlays, separate from NPC bubbles.
+
 - `data/checkpoints.json` maps a route source or `J-` stage ID to a boss. Each entry supplies the world position, traveller appearance, introduction and five sentence builders. Each round contains the English prompt, ordered word tiles, literal gloss and optional alternate orders. Use distinct tiles within each round and words introduced before the checkpoint. Three correct sentences unlock the exit. The `bosses` save section lasts for the current journey.
-- `data/object_words.json` maps a rendered room ID to lists of `[word, world_x, pointer_y, approach_y]`. The closest eligible fixture within 42 pixels of its approach point gets a white chevron when no story or conversation prompt is active. Each word must appear in the curriculum’s HSK 1 list and have a flashcard and both pronunciation clips.
+- `data/object_words.json` maps a rendered room ID to lists of `[word, world_x, pointer_y, approach_y]`. The closest eligible fixture within 42 pixels of its approach point gets a gold glint when no story or conversation prompt is active. Each word must appear in the curriculum’s HSK 1 list and have a flashcard and both pronunciation clips.
 - Run `PUDONG_TEST=1 XDG_DATA_HOME=$(mktemp -d) godot --headless --script tests/checkpoints.gd` to check the vocabulary list, object discovery, baggage handoff, retries and saved unlocks.
 
 ## Suzhou tile libraries
 
-Use the three Godot TileSet resources in `assets/tilesets` with nearest filtering on a 32 px grid. Keep the PNGs in `assets/art/props` at their original paths. Multi-cell pieces retain their full size. The game draws the same atlas regions through the journey renderer. Collisions are handled by the level scripts.
+Use the Godot TileSet resources in `assets/tilesets` with nearest filtering on a 32 px grid. Keep the PNGs in `assets/art/props` at their original paths. Multi-cell pieces retain their full size. The game draws the same atlas regions through the journey renderer. Collisions are handled by the level scripts.
 
 | Library | Pieces |
 | --- | --- |
+| pingjiang_stone | The playable district’s two paving variants, four horizontal quay pieces and two vertical embankments. Run `python3 tools/draw_pingjiang_stone.py` to rebuild the PNG in `art/tilesets` and matching resource. |
 | pingjiang | Stone paving, quay, stone crossing, willow, four shop and gate variants, fruit stall, planter, planks, lantern reflection and four river frames |
 | suzhou_routes | Station locker bank, road, windows, canal embankment and east–west bridge |
 | shuangta_noodles | Wooden floor, table with seats, counter, lattice wall, pantry, cooking range, utensils, rug, lantern, plant and four steam frames |
@@ -137,7 +140,7 @@ Use river frames 0–3 at 5 fps and steam frames 0–3 at 6 fps. Shop names are 
 
 Run `python3 tools/draw_suzhou_tiles.py` with Pillow installed to rebuild the original atlases and resources. Add `--pieces /tmp/suzhou-pieces` to export the 35 PNG pieces separately.
 
-The original pixel-art establishing shot in `art/cinematics/suzhou/pingjiang_entrance.png` is shown on arrival by taxi. The old town uses native atlas tiles for play.
+The original pixel-art establishing shot in `art/cinematics/suzhou/pingjiang_entrance.png` is shown on arrival by taxi. The old town combines native atlas tiles with the [live 3D district](../docs/SUZHOU.md#pingjiang-25d-scenery).
 
 ## Modular workwear
 

@@ -1,0 +1,391 @@
+[gd_scene format=4]
+
+[ext_resource type="TileSet" path="res://assets/tilesets/bund_streets.tres" id="Paving"]
+[ext_resource type="PackedScene" path="res://scenes/chapter_02_shanghai/parts/pearl_frontage.tscn" id="Tower"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="Bubble"]
+[ext_resource type="Texture2D" path="res://assets/art/props/bund_city/book_cart.png" id="Postcards"]
+[ext_resource type="Texture2D" path="res://assets/art/props/bund_city/flower_bench.png" id="Bench"]
+[ext_resource type="Texture2D" path="res://assets/art/props/bund_city/plane_tree.png" id="PlaneTree"]
+[ext_resource type="Texture2D" path="res://assets/art/tilesets/bund_streets.png" id="Pavement"]
+[ext_resource type="Texture2D" path="res://assets/art/props/hotel_and_shop.png" id="Cooler"]
+[ext_resource type="Texture2D" path="res://assets/art/props/refreshments.png" id="Drinks"]
+[ext_resource type="Script" path="res://scripts/characters/depth_traveller.gd" id="Depth"]
+[ext_resource type="Script" path="res://scripts/chapter_02_shanghai/pearl_camera.gd" id="Snapshot"]
+
+[sub_resource type="RectangleShape2D" id="Footprint"]
+size = Vector2(2, 2)
+
+[sub_resource type="Image" id="HandheldPixels"]
+data = {
+"data": PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAAAAAAiHzP/Ih8z/yIfM/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAiHzP/Ih8z/yIfM/8iHzP/hZ2q///83f+Fnar/Ih8z/yIfM/8iHzP/Ih8z/wAAAAAAAAAAIh8z/4Wdqv+Fnar/QFBq/0BQav9AUGr/hZ2q/9VWV//VVlf/QFBq/yIfM/8AAAAAAAAAACIfM/9AUGr/Ih8z///83f///N3/Z8Tb/2fE2/8iHzP/Ih8z///83f8iHzP/AAAAAPrDj//6w4//QFBq/yIfM/+Fnar/Z8Tb/0BQav9nxNv/Ih8z/0BQav8iHzP/+sOP//rDj//6w4//+sOP/0BQav8iHzP/Z8Tb/0BQav+Fnar/QFBq/yIfM/9AUGr/Ih8z//rDj//6w4//Ih8z//rDj/9AUGr/Ih8z/yIfM/8iHzP/Ih8z/yIfM/9AUGr/QFBq//rDj//6w4//Ih8z/yIfM/8iHzP/Ih8z/0BQav9AUGr/QFBq/0BQav9AUGr/QFBq/yIfM/8iHzP/Ih8z/wAAAAAAAAAAAAAAACIfM/8iHzP/Ih8z/yIfM/8iHzP/Ih8z/yIfM/8iHzP/AAAAAAAAAAAAAAAA"),
+"format": "RGBA8",
+"height": 9,
+"mipmaps": false,
+"width": 13
+}
+
+[sub_resource type="ImageTexture" id="Handheld"]
+image = SubResource("HandheldPixels")
+
+[sub_resource type="Image" id="TwinklePixels"]
+data = {
+"data": PackedByteArray("AAAAAAAAAAAAAAAA9dWN/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/83f8AAAAAAAAAAAAAAAAAAAAAAAAAAPXVjf///N3/9dWN/wAAAAAAAAAA9dWN///83f///N3///zd///83f///N3/9dWN/wAAAAAAAAAA9dWN///83f/11Y3/AAAAAAAAAAAAAAAAAAAAAAAAAAD//N3/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA9dWN/wAAAAAAAAAAAAAAAA=="),
+"format": "RGBA8",
+"height": 7,
+"mipmaps": false,
+"width": 7
+}
+
+[sub_resource type="ImageTexture" id="Twinkle"]
+image = SubResource("TwinklePixels")
+
+[node name="day_pearl_forecourt" type="Node2D"]
+texture_filter = 1
+y_sort_enabled = true
+metadata/world_width = 768
+metadata/world_height = 448
+metadata/native_click_navigation = true
+metadata/native_chunks = PackedStringArray("airport_floor", "shanghai_native")
+
+[node name="Environment" type="Node2D" parent="."]
+z_index = -2
+
+[node name="CityPlaza" type="TileMapLayer" parent="Environment"]
+tile_map_data = PackedByteArray("AAAAAAUAAAACAAAAAAABAAUAAAADAAAAAAACAAUAAAAAAAAAAAADAAUAAAABAAAAAAAEAAUAAAACAAAAAAAFAAUAAAADAAAAAAAGAAUAAAAAAAAAAAAHAAUAAAABAAAAAAAIAAUAAAAKAAAAAAAJAAUAAAAHAAAAAAAKAAUAAAAEAAAAAAALAAUAAAAFAAAAAAAMAAUAAAAGAAAAAAANAAUAAAAHAAAAAAAOAAUAAAAEAAAAAAAPAAUAAAAJAAAAAAAQAAUAAAACAAAAAAARAAUAAAADAAAAAAASAAUAAAAAAAAAAAATAAUAAAABAAAAAAAUAAUAAAACAAAAAAAVAAUAAAADAAAAAAAWAAUAAAAAAAAAAAAXAAUAAAABAAAAAAAAAAYAAAAIAAAAAAABAAYAAAAJAAAAAAACAAYAAAAKAAAAAAADAAYAAAALAAAAAAAEAAYAAAAIAAAAAAAFAAYAAAAJAAAAAAAGAAYAAAAKAAAAAAAHAAYAAAALAAAAAAAIAAYAAAAIAAAAAAAJAAYAAAAFAAAAAAAKAAYAAAAGAAAAAAALAAYAAAAHAAAAAAAMAAYAAAAEAAAAAAANAAYAAAAFAAAAAAAOAAYAAAAGAAAAAAAPAAYAAAALAAAAAAAQAAYAAAAIAAAAAAARAAYAAAAJAAAAAAASAAYAAAAKAAAAAAATAAYAAAALAAAAAAAUAAYAAAAIAAAAAAAVAAYAAAAJAAAAAAAWAAYAAAAKAAAAAAAXAAYAAAALAAAAAAAAAAcAAAACAAAAAAABAAcAAAADAAAAAAACAAcAAAAAAAAAAAADAAcAAAABAAAAAAAEAAcAAAACAAAAAAAFAAcAAAADAAAAAAAGAAcAAAAAAAAAAAAHAAcAAAABAAAAAAAIAAcAAAAKAAAAAAAJAAcAAAAHAAAAAAAKAAcAAAAEAAAAAAALAAcAAAAFAAAAAAAMAAcAAAAGAAAAAAANAAcAAAAHAAAAAAAOAAcAAAAEAAAAAAAPAAcAAAAJAAAAAAAQAAcAAAACAAAAAAARAAcAAAADAAAAAAASAAcAAAAAAAAAAAATAAcAAAABAAAAAAAUAAcAAAACAAAAAAAVAAcAAAADAAAAAAAWAAcAAAAAAAAAAAAXAAcAAAABAAAAAAAAAAgAAAAAAAAAAAABAAgAAAABAAAAAAACAAgAAAACAAAAAAADAAgAAAADAAAAAAAEAAgAAAAAAAAAAAAFAAgAAAABAAAAAAAGAAgAAAACAAAAAAAHAAgAAAADAAAAAAAIAAgAAAAIAAAAAAAJAAgAAAAFAAAAAAAKAAgAAAAGAAAAAAALAAgAAAAHAAAAAAAMAAgAAAAEAAAAAAANAAgAAAAFAAAAAAAOAAgAAAAGAAAAAAAPAAgAAAALAAAAAAAQAAgAAAAAAAAAAAARAAgAAAABAAAAAAASAAgAAAACAAAAAAATAAgAAAADAAAAAAAUAAgAAAAAAAAAAAAVAAgAAAABAAAAAAAWAAgAAAACAAAAAAAXAAgAAAADAAAAAAAAAAkAAAACAAAAAAABAAkAAAADAAAAAAACAAkAAAAAAAAAAAADAAkAAAABAAAAAAAEAAkAAAACAAAAAAAFAAkAAAADAAAAAAAGAAkAAAAAAAAAAAAHAAkAAAABAAAAAAAIAAkAAAAKAAAAAAAJAAkAAAAHAAAAAAAKAAkAAAAEAAAAAAALAAkAAAAFAAAAAAAMAAkAAAAGAAAAAAANAAkAAAAHAAAAAAAOAAkAAAAEAAAAAAAPAAkAAAAJAAAAAAAQAAkAAAACAAAAAAARAAkAAAADAAAAAAASAAkAAAAAAAAAAAATAAkAAAABAAAAAAAUAAkAAAACAAAAAAAVAAkAAAADAAAAAAAWAAkAAAAAAAAAAAAXAAkAAAABAAAAAAAAAAoAAAAAAAAAAAABAAoAAAABAAAAAAACAAoAAAACAAAAAAADAAoAAAADAAAAAAAEAAoAAAAAAAAAAAAFAAoAAAABAAAAAAAGAAoAAAACAAAAAAAHAAoAAAADAAAAAAAIAAoAAAAIAAAAAAAJAAoAAAAFAAAAAAAKAAoAAAAGAAAAAAALAAoAAAAHAAAAAAAMAAoAAAAEAAAAAAANAAoAAAAFAAAAAAAOAAoAAAAGAAAAAAAPAAoAAAALAAAAAAAQAAoAAAAAAAAAAAARAAoAAAABAAAAAAASAAoAAAACAAAAAAATAAoAAAADAAAAAAAUAAoAAAAAAAAAAAAVAAoAAAABAAAAAAAWAAoAAAACAAAAAAAXAAoAAAADAAAAAAAAAAsAAAAKAAAAAAABAAsAAAALAAAAAAACAAsAAAAIAAAAAAADAAsAAAAJAAAAAAAEAAsAAAAKAAAAAAAFAAsAAAALAAAAAAAGAAsAAAAIAAAAAAAHAAsAAAAJAAAAAAAIAAsAAAAKAAAAAAAJAAsAAAAHAAAAAAAKAAsAAAAEAAAAAAALAAsAAAAFAAAAAAAMAAsAAAAGAAAAAAANAAsAAAAHAAAAAAAOAAsAAAAEAAAAAAAPAAsAAAAJAAAAAAAQAAsAAAAKAAAAAAARAAsAAAALAAAAAAASAAsAAAAIAAAAAAATAAsAAAAJAAAAAAAUAAsAAAAKAAAAAAAVAAsAAAALAAAAAAAWAAsAAAAIAAAAAAAXAAsAAAAJAAAAAAAAAAwAAAAAAAAAAAABAAwAAAABAAAAAAACAAwAAAACAAAAAAADAAwAAAADAAAAAAAEAAwAAAAAAAAAAAAFAAwAAAABAAAAAAAGAAwAAAACAAAAAAAHAAwAAAADAAAAAAAIAAwAAAAIAAAAAAAJAAwAAAAFAAAAAAAKAAwAAAAGAAAAAAALAAwAAAAHAAAAAAAMAAwAAAAEAAAAAAANAAwAAAAFAAAAAAAOAAwAAAAGAAAAAAAPAAwAAAALAAAAAAAQAAwAAAAAAAAAAAARAAwAAAABAAAAAAASAAwAAAACAAAAAAATAAwAAAADAAAAAAAUAAwAAAAAAAAAAAAVAAwAAAABAAAAAAAWAAwAAAACAAAAAAAXAAwAAAADAAAAAAAAAA0AAAACAAAAAAABAA0AAAADAAAAAAACAA0AAAAAAAAAAAADAA0AAAABAAAAAAAEAA0AAAACAAAAAAAFAA0AAAADAAAAAAAGAA0AAAAAAAAAAAAHAA0AAAABAAAAAAAIAA0AAAAKAAAAAAAJAA0AAAAHAAAAAAAKAA0AAAAEAAAAAAALAA0AAAAFAAAAAAAMAA0AAAAGAAAAAAANAA0AAAAHAAAAAAAOAA0AAAAEAAAAAAAPAA0AAAAJAAAAAAAQAA0AAAACAAAAAAARAA0AAAADAAAAAAASAA0AAAAAAAAAAAATAA0AAAABAAAAAAAUAA0AAAACAAAAAAAVAA0AAAADAAAAAAAWAA0AAAAAAAAAAAAXAA0AAAABAAAAAAA=")
+tile_set = ExtResource("Paving")
+
+[node name="Bedding" type="TileMapLayer" parent="Environment"]
+tile_map_data = PackedByteArray("AAAAAAYAAAAIAAMAAAABAAYAAAAJAAMAAAACAAYAAAAKAAMAAAADAAYAAAAIAAMAAAAEAAYAAAAJAAMAAAAFAAYAAAAKAAMAAAAGAAYAAAAIAAMAAAAHAAYAAAAJAAMAAAAQAAYAAAAJAAMAAAARAAYAAAAKAAMAAAASAAYAAAAIAAMAAAATAAYAAAAJAAMAAAAUAAYAAAAKAAMAAAAVAAYAAAAIAAMAAAAWAAYAAAAJAAMAAAAXAAYAAAAKAAMAAAA=")
+tile_set = ExtResource("Paving")
+
+[node name="PearlFrontage" parent="Environment" instance=ExtResource("Tower")]
+
+[node name="DepthTraveller" type="Node2D" parent="."]
+script = ExtResource("Depth")
+
+[node name="NPCs" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="PostcardSeller" type="Node2D" parent="NPCs"]
+position = Vector2(214, 286)
+metadata/dialogue_id = "shanghai.fact.pearl_postcards"
+
+[node name="Shadow" type="Sprite2D" parent="NPCs/PostcardSeller"]
+position = Vector2(0, -1)
+texture = ExtResource("Pavement")
+region_enabled = true
+region_rect = Rect2(0, 197, 96, 22)
+scale = Vector2(0.32, 0.34)
+modulate = Color(1, 1, 1, 0.48)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/PostcardSeller"]
+position = Vector2(0, -30)
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 672, 64, 96)
+
+[node name="InteractionBubble" parent="NPCs/PostcardSeller" instance=ExtResource("Bubble")]
+position = Vector2(0, -61)
+dialogue_id = "shanghai.fact.pearl_postcards"
+interaction_offset = Vector2(0, 72)
+interaction_radius = 37.0
+room_keys = PackedStringArray("day_pearl_forecourt")
+
+[node name="PosingVisitor" type="Node2D" parent="NPCs"]
+position = Vector2(516, 268)
+
+[node name="Shadow" type="Sprite2D" parent="NPCs/PosingVisitor"]
+position = Vector2(0, -1)
+texture = ExtResource("Pavement")
+region_enabled = true
+region_rect = Rect2(0, 197, 96, 22)
+scale = Vector2(0.32, 0.34)
+modulate = Color(1, 1, 1, 0.48)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/PosingVisitor"]
+position = Vector2(0, -30)
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 96, 64, 96)
+
+[node name="Companion" type="Node2D" parent="NPCs"]
+position = Vector2(555, 268)
+
+[node name="Shadow" type="Sprite2D" parent="NPCs/Companion"]
+position = Vector2(0, -1)
+texture = ExtResource("Pavement")
+region_enabled = true
+region_rect = Rect2(0, 197, 96, 22)
+scale = Vector2(0.32, 0.34)
+modulate = Color(1, 1, 1, 0.48)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Companion"]
+position = Vector2(0, -30)
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 480, 64, 96)
+
+[node name="Photographer" type="Node2D" parent="NPCs"]
+position = Vector2(516, 335)
+metadata/dialogue_id = "shanghai.fact.pearl_camera"
+
+[node name="Shadow" type="Sprite2D" parent="NPCs/Photographer"]
+position = Vector2(0, -1)
+texture = ExtResource("Pavement")
+region_enabled = true
+region_rect = Rect2(0, 197, 96, 22)
+scale = Vector2(0.32, 0.34)
+modulate = Color(1, 1, 1, 0.48)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Photographer"]
+position = Vector2(0, -30)
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(128, 192, 64, 96)
+
+[node name="Camera" type="Sprite2D" parent="NPCs/Photographer"]
+position = Vector2(-14, -26)
+texture = SubResource("Handheld")
+script = ExtResource("Snapshot")
+shutter_offset = 2.1
+
+[node name="Glint" type="Sprite2D" parent="NPCs/Photographer/Camera"]
+visible = false
+position = Vector2(-6, -4)
+texture = SubResource("Twinkle")
+
+[node name="InteractionBubble" parent="NPCs/Photographer" instance=ExtResource("Bubble")]
+position = Vector2(0, -61)
+dialogue_id = "shanghai.fact.pearl_camera"
+interaction_offset = Vector2(0, 72)
+interaction_radius = 37.0
+room_keys = PackedStringArray("day_pearl_forecourt")
+
+[node name="Sightseer" type="Node2D" parent="NPCs"]
+position = Vector2(275, 311)
+
+[node name="Shadow" type="Sprite2D" parent="NPCs/Sightseer"]
+position = Vector2(0, -1)
+texture = ExtResource("Pavement")
+region_enabled = true
+region_rect = Rect2(0, 197, 96, 22)
+scale = Vector2(0.32, 0.34)
+modulate = Color(1, 1, 1, 0.48)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Sightseer"]
+position = Vector2(0, -30)
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(128, 2688, 64, 96)
+
+[node name="Camera" type="Sprite2D" parent="NPCs/Sightseer"]
+position = Vector2(-14, -26)
+texture = SubResource("Handheld")
+script = ExtResource("Snapshot")
+shutter_offset = 3.6
+
+[node name="Glint" type="Sprite2D" parent="NPCs/Sightseer/Camera"]
+visible = false
+position = Vector2(-6, -4)
+texture = SubResource("Twinkle")
+
+[node name="WaterVendor" type="Node2D" parent="NPCs"]
+position = Vector2(623, 326)
+metadata/dialogue_id = "shanghai.fact.pearl_drinks"
+
+[node name="Shadow" type="Sprite2D" parent="NPCs/WaterVendor"]
+position = Vector2(0, -1)
+texture = ExtResource("Pavement")
+region_enabled = true
+region_rect = Rect2(0, 197, 96, 22)
+scale = Vector2(0.32, 0.34)
+modulate = Color(1, 1, 1, 0.48)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/WaterVendor"]
+position = Vector2(0, -30)
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 1824, 64, 96)
+
+[node name="InteractionBubble" parent="NPCs/WaterVendor" instance=ExtResource("Bubble")]
+position = Vector2(0, -61)
+dialogue_id = "shanghai.fact.pearl_drinks"
+interaction_offset = Vector2(0, 72)
+interaction_radius = 37.0
+room_keys = PackedStringArray("day_pearl_forecourt")
+
+[node name="Visitor" type="Node2D" parent="NPCs"]
+position = Vector2(570, 333)
+
+[node name="Shadow" type="Sprite2D" parent="NPCs/Visitor"]
+position = Vector2(0, -1)
+texture = ExtResource("Pavement")
+region_enabled = true
+region_rect = Rect2(0, 197, 96, 22)
+scale = Vector2(0.32, 0.34)
+modulate = Color(1, 1, 1, 0.48)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Visitor"]
+position = Vector2(0, -30)
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(192, 384, 64, 96)
+
+[node name="Attendant" type="Node2D" parent="NPCs"]
+position = Vector2(250, 240)
+
+[node name="Shadow" type="Sprite2D" parent="NPCs/Attendant"]
+position = Vector2(0, -1)
+texture = ExtResource("Pavement")
+region_enabled = true
+region_rect = Rect2(0, 197, 96, 22)
+scale = Vector2(0.32, 0.34)
+modulate = Color(1, 1, 1, 0.48)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/Attendant"]
+position = Vector2(0, -30)
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 1536, 64, 96)
+
+[node name="PostcardCart" type="Node2D" parent="."]
+position = Vector2(143, 300)
+
+[node name="Art" type="Sprite2D" parent="PostcardCart"]
+position = Vector2(0, -44)
+texture = ExtResource("Postcards")
+
+[node name="EastBench" type="Node2D" parent="."]
+position = Vector2(648, 252)
+
+[node name="Art" type="Sprite2D" parent="EastBench"]
+position = Vector2(0, -26)
+texture = ExtResource("Bench")
+
+[node name="WestTree" type="Node2D" parent="."]
+position = Vector2(67, 249)
+
+[node name="Art" type="Sprite2D" parent="WestTree"]
+position = Vector2(0, -72)
+texture = ExtResource("PlaneTree")
+
+[node name="EastTree" type="Node2D" parent="."]
+position = Vector2(709, 248)
+
+[node name="Art" type="Sprite2D" parent="EastTree"]
+position = Vector2(0, -72)
+texture = ExtResource("PlaneTree")
+
+[node name="SouthTree" type="Node2D" parent="."]
+position = Vector2(748, 437)
+
+[node name="Art" type="Sprite2D" parent="SouthTree"]
+position = Vector2(0, -72)
+texture = ExtResource("PlaneTree")
+
+[node name="DrinksStall" type="Node2D" parent="."]
+position = Vector2(674, 326)
+
+[node name="Cooler" type="Sprite2D" parent="DrinksStall"]
+position = Vector2(0, -22)
+texture = ExtResource("Cooler")
+region_enabled = true
+region_rect = Rect2(0, 127, 64, 44)
+
+[node name="Foot" type="Sprite2D" parent="DrinksStall"]
+position = Vector2(0, -2)
+texture = ExtResource("Cooler")
+region_enabled = true
+region_rect = Rect2(0, 250, 64, 4)
+
+[node name="Display" type="Sprite2D" parent="DrinksStall"]
+position = Vector2(1, -52)
+texture = ExtResource("Drinks")
+
+[node name="Collisions" type="Node2D" parent="."]
+
+[node name="WestPlinth" type="StaticBody2D" parent="Collisions"]
+position = Vector2(157, 210)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/WestPlinth"]
+scale = Vector2(157, 16)
+shape = SubResource("Footprint")
+
+[node name="EastPlinth" type="StaticBody2D" parent="Collisions"]
+position = Vector2(611, 210)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/EastPlinth"]
+scale = Vector2(157, 16)
+shape = SubResource("Footprint")
+
+[node name="PostcardCart" type="StaticBody2D" parent="Collisions"]
+position = Vector2(143, 288)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/PostcardCart"]
+scale = Vector2(44, 11)
+shape = SubResource("Footprint")
+
+[node name="EastBench" type="StaticBody2D" parent="Collisions"]
+position = Vector2(648, 241)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/EastBench"]
+scale = Vector2(60, 10)
+shape = SubResource("Footprint")
+
+[node name="WestTree" type="StaticBody2D" parent="Collisions"]
+position = Vector2(67, 240)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/WestTree"]
+scale = Vector2(20.5, 9)
+shape = SubResource("Footprint")
+
+[node name="EastTree" type="StaticBody2D" parent="Collisions"]
+position = Vector2(709, 239)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/EastTree"]
+scale = Vector2(20.5, 9)
+shape = SubResource("Footprint")
+
+[node name="SouthTree" type="StaticBody2D" parent="Collisions"]
+position = Vector2(748, 423)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/SouthTree"]
+scale = Vector2(20.5, 9)
+shape = SubResource("Footprint")
+
+[node name="Drinks" type="StaticBody2D" parent="Collisions"]
+position = Vector2(674, 315)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Drinks"]
+scale = Vector2(30, 10)
+shape = SubResource("Footprint")
+
+[node name="Objectives" type="Node2D" parent="."]
+
+[node name="pearl_gate_approach" type="Marker2D" parent="Objectives"]
+position = Vector2(384, 216)
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="pearl_gate_approach" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(384, 329)
+
+[node name="pearl_gate_approach_tower_ticket" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(384, 280)
+
+[node name="pearl_gate_approach_tower_lift" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(384, 280)
+
+[node name="Exits" type="Node2D" parent="."]
+
+[node name="pearl_gate_approach_pearl_plaza_return" type="Marker2D" parent="Exits"]
+position = Vector2(384, 368)

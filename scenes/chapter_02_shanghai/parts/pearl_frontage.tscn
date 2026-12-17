@@ -1,0 +1,204 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/art/props/shanghai/lujiazui_plaza.glb" id="Plaza"]
+[ext_resource type="PackedScene" path="res://assets/art/props/shanghai/oriental_pearl.glb" id="Pearl"]
+[ext_resource type="PackedScene" path="res://scenes/chapter_02_shanghai/parts/pearl_gate_one.tscn" id="GateOne"]
+[ext_resource type="Shader" path="res://scripts/chapter_02_shanghai/pearl_silhouette.gdshader" id="Ink"]
+
+[sub_resource type="ViewportTexture" id="DistrictImage"]
+resource_local_to_scene = true
+viewport_path = NodePath("District")
+
+[sub_resource type="ShaderMaterial" id="InkOverlay"]
+shader = ExtResource("Ink")
+
+[sub_resource type="Environment" id="PearlAtmosphere"]
+ambient_light_source = 2
+ambient_light_color = Color(0.80, 0.83, 0.94, 1)
+ambient_light_energy = 0.74
+
+[sub_resource type="Gradient" id="Dusk"]
+offsets = PackedFloat32Array(0.0, 0.48, 0.78, 1.0)
+colors = PackedColorArray(0.25,0.40,0.61,1, 0.53,0.65,0.77,1, 0.92,0.72,0.69,1, 0.97,0.76,0.63,1)
+
+[sub_resource type="GradientTexture2D" id="PearlSky"]
+gradient = SubResource("Dusk")
+width = 16
+height = 320
+fill_to = Vector2(0, 1)
+
+[sub_resource type="StandardMaterial3D" id="LobbyShade"]
+albedo_color = Color(0.23, 0.17, 0.25, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="InsidePaving"]
+albedo_color = Color(0.64, 0.48, 0.34, 1)
+roughness = 0.92
+
+[sub_resource type="StandardMaterial3D" id="WarmLobbyStrip"]
+shading_mode = 0
+albedo_color = Color(0.82, 0.63, 0.42, 1)
+
+[sub_resource type="BoxMesh" id="LobbyStrip"]
+size = Vector3(15.2, 0.22, 0.34)
+
+[sub_resource type="BoxMesh" id="InnerThreshold"]
+size = Vector3(15.2, 0.19, 17)
+
+[sub_resource type="BoxMesh" id="LobbyUpright"]
+size = Vector3(0.24, 6.48, 0.32)
+
+[sub_resource type="BoxMesh" id="InnerWall"]
+size = Vector3(3.8, 6.5, 0.32)
+
+[sub_resource type="BoxMesh" id="GuideLights"]
+size = Vector3(2.1, 0.18, 0.4)
+
+[sub_resource type="BoxMesh" id="Mat"]
+size = Vector3(8.4, 0.08, 10.2)
+
+[sub_resource type="StandardMaterial3D" id="GlassReflection"]
+albedo_color = Color(0.20, 0.32, 0.41, 1)
+
+[sub_resource type="StandardMaterial3D" id="RoseMat"]
+albedo_color = Color(0.50, 0.17, 0.22, 1)
+
+[node name="PearlFrontage" type="Node2D"]
+texture_filter = 1
+
+[node name="Sky" type="TextureRect" parent="."]
+offset_right = 768.0
+offset_bottom = 185.0
+mouse_filter = 2
+texture = SubResource("PearlSky")
+expand_mode = 1
+
+[node name="Tower" type="Sprite2D" parent="."]
+material = SubResource("InkOverlay")
+texture = SubResource("DistrictImage")
+centered = false
+
+[node name="District" type="SubViewport" parent="."]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+gui_disable_input = true
+size = Vector2i(768, 268)
+render_target_update_mode = 2
+
+[node name="Camera" type="Camera3D" parent="District"]
+position = Vector3(0, 12.2, 120)
+rotation = Vector3(0.24, 0, 0)
+projection = 0
+fov = 78
+near = 1.35
+far = 1400.0
+current = true
+environment = SubResource("PearlAtmosphere")
+
+[node name="Sun" type="DirectionalLight3D" parent="District"]
+rotation = Vector3(-0.8, -0.66, 0)
+light_color = Color(1, 0.88, 0.74, 1)
+light_energy = 1.19
+
+[node name="HighStreet" parent="District" instance=ExtResource("Plaza")]
+position = Vector3(-440, -5, -110)
+
+[node name="OrientalPearl" parent="District" instance=ExtResource("Pearl")]
+scale = Vector3(1.33, 1.03, 1)
+
+[node name="GateOne" parent="District" instance=ExtResource("GateOne")]
+position = Vector3(0, 0, 8.5)
+scale = Vector3(1.18, 2.11, 0.9)
+
+[node name="GroundLevel" parent="District/GateOne" index="0"]
+position = Vector3(0, 0.82, 79.6)
+
+[node name="GraniteTread0" parent="District/GateOne" index="1"]
+position = Vector3(0, 0.86, 88.37)
+scale = Vector3(1, 0.49, 1)
+
+[node name="ContrastingTreadLine0" parent="District/GateOne" index="2"]
+position = Vector3(0, 1.12, 89.34)
+
+[node name="WarmTintedRecess" parent="District/GateOne" index="9"]
+position = Vector3(0, 5.8, 74.5)
+material_override = SubResource("LobbyShade")
+
+[node name="ShadowedEntranceMat" parent="District/GateOne" index="10"]
+material_override = SubResource("InsidePaving")
+
+[node name="WestOpenGlazedDoor" parent="District/GateOne" index="17"]
+position = Vector3(-11.1, 5.8, 77.0)
+rotation = Vector3(0, -1.22, 0)
+
+[node name="WestDoorInnerPane" parent="District/GateOne" index="18"]
+position = Vector3(-10.9, 5.8, 77.1)
+rotation = Vector3(0, -1.22, 0)
+
+[node name="WestSmallHandle" parent="District/GateOne" index="19"]
+position = Vector3(-10, 5.23, 79.2)
+
+[node name="EastOpenGlazedDoor" parent="District/GateOne" index="24"]
+position = Vector3(11.1, 5.8, 77.0)
+rotation = Vector3(0, 1.22, 0)
+
+[node name="EastDoorInnerPane" parent="District/GateOne" index="25"]
+position = Vector3(10.9, 5.8, 77.1)
+rotation = Vector3(0, 1.22, 0)
+
+[node name="EastSmallHandle" parent="District/GateOne" index="26"]
+position = Vector3(10, 5.23, 79.2)
+
+[node name="GateOneInscription" parent="District/GateOne" index="31"]
+scale = Vector3(1.0, 0.53, 1)
+font_size = 64
+pixel_size = 0.044
+text = "1 号门"
+
+[node name="LobbySoffitLight" type="MeshInstance3D" parent="District/GateOne"]
+position = Vector3(0, 8.84, 79.4)
+mesh = SubResource("LobbyStrip")
+material_override = SubResource("WarmLobbyStrip")
+
+[node name="InnerThreshold" type="MeshInstance3D" parent="District/GateOne"]
+position = Vector3(0, 2.2, 75)
+mesh = SubResource("InnerThreshold")
+material_override = SubResource("InsidePaving")
+
+[node name="InnerLeftReveal" type="MeshInstance3D" parent="District/GateOne"]
+position = Vector3(-5.65, 5.52, 76.4)
+mesh = SubResource("LobbyUpright")
+material_override = SubResource("InsidePaving")
+
+[node name="InnerRightReveal" type="MeshInstance3D" parent="District/GateOne"]
+position = Vector3(5.65, 5.52, 76.4)
+mesh = SubResource("LobbyUpright")
+material_override = SubResource("InsidePaving")
+
+[node name="WestWindow" type="MeshInstance3D" parent="District/GateOne"]
+position = Vector3(-7.62, 5.5, 76.1)
+mesh = SubResource("InnerWall")
+material_override = SubResource("GlassReflection")
+
+[node name="EastWindow" type="MeshInstance3D" parent="District/GateOne"]
+position = Vector3(7.62, 5.5, 76.1)
+mesh = SubResource("InnerWall")
+material_override = SubResource("GlassReflection")
+
+[node name="WestLight" type="MeshInstance3D" parent="District/GateOne"]
+position = Vector3(-7.42, 8.10, 76.49)
+mesh = SubResource("GuideLights")
+material_override = SubResource("WarmLobbyStrip")
+
+[node name="EastLight" type="MeshInstance3D" parent="District/GateOne"]
+position = Vector3(7.42, 8.10, 76.49)
+mesh = SubResource("GuideLights")
+material_override = SubResource("WarmLobbyStrip")
+
+[node name="WelcomeMat" type="MeshInstance3D" parent="District/GateOne"]
+position = Vector3(0, 2.37, 80.8)
+mesh = SubResource("Mat")
+material_override = SubResource("RoseMat")
+
+[editable path="District/GateOne"]

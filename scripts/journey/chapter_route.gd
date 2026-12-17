@@ -2,9 +2,39 @@ extends RefCounted
 ## Each stop owns its arrival, walking objective and interaction sequence.
 const Lessons := preload("res://scripts/ui/lesson_cards.gd")
 const Sequence := preload("res://scripts/journey/lesson_sequence.gd")
+var terminal_transfer := preload("res://scripts/chapter_01_arrival/terminal_transfer.gd").new()
 var arrival := preload("res://scripts/chapter_03_suzhou/station_arrival.gd").new()
 var suzhou := preload("res://scripts/chapter_03_suzhou/suzhou_controller.gd").new()
+var noodle_alley := preload("res://scripts/chapter_03_suzhou/noodle_alley.gd").new()
+var lujiazui_taxi := preload("res://scripts/chapter_02_shanghai/lujiazui_taxi.gd").new()
 var stops: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/chapter_routes.json"))
+const MOPED_STOPS := "res://assets/data/moped_journey.json"
+const HSR_ARRIVALS := {
+	"gate_pair": preload("res://scenes/chapter_02_shanghai/cinematics/hongqiao_arrival.tscn"),
+	"suzhou_station": preload("res://scenes/chapter_03_suzhou/cinematics/suzhou_station_arrival.tscn"),
+}
+const LANDMARK_ARRIVALS := preload("res://scripts/journey/landmark_arrivals.gd")
+const ROAD_RECAPS := {
+	"suzhou_moped_shop": preload("res://scenes/shared/road_stops/cinematics/road_recap.tscn"),
+	"longjing_tea_shop": preload("res://scenes/shared/road_stops/cinematics/hangzhou_ride.tscn"),
+	"huangshan_summit": preload("res://scenes/shared/road_stops/cinematics/huangshan_ride.tscn"),
+	"kiln_courtyard": preload("res://scenes/shared/road_stops/cinematics/jingdezhen_ride.tscn"),
+	"yellow_crane_floor_05": preload("res://scenes/shared/road_stops/cinematics/wuhan_ride.tscn"),
+}
+const PEARL_GATE := preload("res://scripts/chapter_02_shanghai/pearl_gate_visit.gd")
+const HSR_ARRIVAL_ORIGIN := {"gate_pair":"rail", "suzhou_station":"express"}
+var station_arrival_view
+const LEGACY_WUHAN := {
+	"dream_plaza_snow_leisure":"dream_plaza_food_entertainment",
+	"wuhan_campus":"optics_valley_pedestrian_street",
+	"campus_cafe":"dream_plaza_food_entertainment",
+	"campus_classroom":"dream_plaza_upper_gallery",
+	"wuhan_library":"dream_plaza_upper_gallery",
+	"wuhan_lakeside":"yellow_crane_approach",
+	"campus_cinema":"dream_plaza_upper_gallery"
+}
+var wuhan_finale := preload("res://scripts/chapter_07_wuhan/wuhan_finale.gd").new()
+
 var game
 var stage := ""
 var data: Dictionary
@@ -12,6 +42,7 @@ var active := false
 
 func _init() -> void:
 	stops.merge(JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/crossings.json")))
+	stops.merge(JSON.parse_string(FileAccess.get_file_as_string(MOPED_STOPS)))
 
 func airport(host, id: String) -> void:
 	game = host
@@ -28,24 +59,44 @@ func start(host) -> void:
 	game.art.cleared = false
 	game.art.mounted_bike = -1
 	var saved: String = game.book.file.get_value("book","jiangnan","bed")
+	saved = LEGACY_WUHAN.get(saved,saved)
 	enter(saved if stops.has(saved) else "bed",true)
 
-func enter(id: String, restoring := false) -> void:
+func enter(id: String, restoring := false, from_previous := false) -> void:
+	# A new room/stop owns its own narrative. No delayed Lin Tao text survives it.
+	if not game.tao_alert_text.is_empty():
+		game._clear()
 	var previous_stop := stage
 	if id=="together":
 		game.book.file.set_value("visited_suzhou","reunited",true)
 	stage = id
 	data = stops[id]
+	if id==PEARL_GATE.LIFT:
+		game.book.file.set_value(PEARL_GATE.FLAG_GROUP,PEARL_GATE.TICKET_FLAG,true)
 	var a = game.art
 	a.room = data.area
+	# The market’s near tables sit above the player at z=1. Keep the entire
+	# lesson UI above them, including cards created by the next callback.
+	if id=="suzhou_market" or previous_stop=="suzhou_market":
+		game.ui.z_index = 2 if id=="suzhou_market" else 0
 	a.day.stage = stage
 	if is_instance_valid(a.locations):
 		a.locations.select(a.room,stage)
+		if a.room=="potters_room":
+			a.locations.current.set_morning(data.get("morning",false))
+			if data.get("morning",false):
+				game.book.file.set_value("book","potters_rested",true)
+		if a.room=="day_garden":
+			a.locations.current.enter_stop(id,from_previous)
 		if a.room in a.day.walks.rooms:
 			a.locations.sync_locals(a.day.walks.rooms[a.room])
 	suzhou.enter(self)
 	a.reader.configure(data.get("reader",""),a.elapsed,restoring)
 	a.day.exits = data.get("exits",[])
+	a.day.return_gate = _return_gate()
+	# The inn is an optional doorway, not a second numbered story route.
+	if data.has("lodging") and (id!="ceramics_district" or not game.book.file.get_value("book","potters_rested",false)):
+		a.day.exits = [{"to":data.lodging,"x":0,"y":0}]
 	for gate in a.day.exits:
 		var point: Vector2 = a.location_point("Exits/"+id+"_"+str(gate.to),Vector2(gate.x,gate.y))
 		gate.x = point.x
@@ -69,6 +120,8 @@ func enter(id: String, restoring := false) -> void:
 	a.day.expression = 0
 	a.day.follow = Vector2(477,220)
 	game.current = {"source":"J-"+id,"room":data.room,"objective":data.objective,"x":data.target[0],"y":data.target[1]}
+	if data.has("after_stay") and a.day.exits.is_empty():
+		game.current.objective = data.after_stay
 	var target: Vector2 = a.location_point("Objectives/"+id,Vector2(game.current.x,game.current.y))
 	var stage_bubble = a.locations.story_bubble(a.room,id)
 	if stage_bubble != null and stage_bubble.story_stage==id:
@@ -76,20 +129,44 @@ func enter(id: String, restoring := false) -> void:
 	if a.reader.state in ["machine","ticket"]:
 		target = a.reader.target(a)
 	if a.room=="day_rail":
-		if id=="rail_desk":
+		if id=="rail_desk" and stage_bubble == null:
 			target = a.location_point("Environment/TicketOffice/Talk",target)
 		a.hongqiao.visitors = a.locations.bind_dialogue(game.dialogue_catalog.group("shanghai.hongqiao."),a.traffic.skins)
+	if data.has("chapter"):
+		if stage_bubble == null or stage_bubble.story_stage != id:
+			target = a.location_point(data.marker,a.location_point(data.get("fallback_marker",data.marker),target))
+		a.riding_moped = data.get("road",false)
+		game.book.file.set_value("book","chapter",data.chapter)
+	else:
+		a.riding_moped = false
 	game.current.x = target.x
 	game.current.y = target.y
 	var spawn: Array = data.get("arrivals",{}).get(previous_stop,data.get("spawn",[]))
-	if not spawn.is_empty():
+	if data.has("arrival"):
+		var size: Vector2 = a.locations.authored_world_size()
+		var entry_path := String(data.arrival)
+		if not restoring and previous_stop==data.get("next","") and is_instance_valid(a.locations.current) and a.locations.current.has_node("SpawnPoints/FromNext"):
+			entry_path = "SpawnPoints/FromNext"
+		elif not restoring and id=="ceramics_district" and previous_stop in ["potters_room","potters_morning"]:
+			entry_path = "SpawnPoints/FromInn"
+		a.feet = a.location_point(entry_path,Vector2(80,270)).clamp(Vector2(22,35),size-Vector2(22,35))
+	elif not spawn.is_empty():
 		var spawn_name := id+"_"+previous_stop if data.get("arrivals",{}).has(previous_stop) else id
 		a.feet = a.location_point("SpawnPoints/"+spawn_name,Vector2(spawn[0],spawn[1]))
+	if id==PEARL_GATE.GATE:
+		a.face = 0 if PEARL_GATE.is_lobby(previous_stop) else 2
+	if id=="documents" and previous_stop=="passage":
+		terminal_transfer.arrive(a)
 	a.day.walks.enter(a.room,a.feet,a.day,a.locations)
-	if restoring and a.reader.state=="open":
+	if restoring and a.room=="day_garden" and spawn.is_empty():
+		a.feet = target
+	elif restoring and a.reader.state=="open":
 		a.feet = a.reader.target(a)
 	elif a.room in ["day_suzhou_pond","day_suzhou_garden"]:
-		a.day.follow = a.feet + Vector2(-42,3)
+		a.day.follow = a.feet + (Vector2(-30,-29) if a.feet.x < 120 else Vector2(-42,3))
+		a.day.walks.trail.append(a.feet)
+	elif id==suzhou.AFTERGLOW and (restoring or previous_stop!=suzhou.WUMEN):
+		a.feet = a.location_point("SpawnPoints/"+id,a.location_point("Objectives/"+suzhou.WUMEN,a.feet))
 	elif restoring and a.room in a.hongqiao.WIDTH:
 		if spawn.is_empty():
 			a.feet = Vector2(data.target[0]-110,252)
@@ -100,7 +177,7 @@ func enter(id: String, restoring := false) -> void:
 		if stops[previous_id].area==a.room:
 			var p: Array = stops[previous_id].target
 			a.feet = a.location_point("Objectives/"+previous_id,Vector2(p[0],p[1]))
-	elif restoring and spawn.is_empty() and id not in ["suzhou_station","station_rank","bridge","bed"] and a.room not in a.day.walks.rooms:
+	elif restoring and spawn.is_empty() and not data.has("arrival") and id not in ["suzhou_station","station_rank","bridge","bed"] and a.room not in a.day.walks.rooms:
 		var previous_id := previous(id)
 		if stops[previous_id].area==a.room:
 			var p: Array = stops[previous_id].target
@@ -110,24 +187,36 @@ func enter(id: String, restoring := false) -> void:
 	if game.stop==game.book.route.stops.size() and id!="bed":
 		if is_instance_valid(game.rain_audio):
 			game.rain_audio.stop()
-		var music := "maglev" if a.room=="day_train" else "arrival"
-		if a.room=="day_cycle":
-			music = "riverside"
-		elif a.room.begins_with("day_suzhou") or a.room in ["day_express","day_station_rank","day_canal","day_pingjiang"]:
-			music = "canal"
-		if not game.music.playing or not game.music.stream.resource_path.ends_with("canal_letters.ogg" if music=="canal" else music+"_loop.wav"):
-			game._music(music)
+		if not game.regional_audio.enter(game,a.room,int(data.get("chapter",0))):
+			var music := "maglev" if a.room=="day_train" else "arrival"
+			if a.room=="day_express":
+				music = "canal"
+			if not game.music.playing or not game.music.stream.resource_path.ends_with("canal_letters.ogg" if music=="canal" else music+"_loop.wav"):
+				game._music(music)
+		if not restoring and previous_stop!=id:
+			if id=="ferry_cabin" and previous_stop=="ferry_board":
+				Sound.play("ferry_board")
+			elif id=="huangshan_summit":
+				Sound.play("viewpoint")
+			elif id=="porcelain_workshop":
+				Sound.play("porcelain")
 	if id in ["wake","lift"]:
 		a.hotel.guest = null
 	if id=="wake":
 		a.face = 0
 	if game.stop==game.book.route.stops.size():
-		a.picked = id not in ["bed","wake","train","west_train","express"]
+		a.picked = not data.has("chapter") and id not in ["bed","wake","train","west_train","express"]
 		if suzhou.visited("stored"):
 			a.picked = false
 		game.book.file.set_value("book","jiangnan",stage)
+	if id==noodle_alley.STAGE:
+		noodle_alley.enter(game)
 	game.book.save()
-	if id=="suzhou_station" and previous_stop in ["station_rank","suzhou_waiting_room","suzhou_information"]:
+	if restoring and not game.is_scene_preview() and ROAD_RECAPS.has(id) and game.book.file.get_value("road_recaps","pending","")==id:
+		_road_recap(true)
+	elif id==suzhou.AFTERGLOW:
+		suzhou.afterglow()
+	elif game.is_scene_preview() or (id=="suzhou_station" and previous_stop in ["station_rank","suzhou_waiting_room","suzhou_information"]):
 		hud()
 	else:
 		run(data.get("intro",[]),0,hud)
@@ -142,6 +231,8 @@ func tao_intro_pending() -> bool:
 	return stage=="together" and not suzhou.ready() and not suzhou.visited("tao_walk_review")
 
 func story_target_available() -> bool:
+	if game.art.room=="day_garden":
+		return not game.art.locations.current.walking
 	# The market and garden exits remain usable after Tao's one-time walk review.
 	return stage!="together" or suzhou.ready() or tao_intro_pending()
 
@@ -166,6 +257,12 @@ func hud() -> void:
 		_track_tao()
 	elif not story_target_available():
 		a.marker = 0
+		if a.room=="day_garden":
+			a.story_npc = false
+	if stage=="passage":
+		terminal_transfer.follow(game)
+	if stage==noodle_alley.STAGE:
+		noodle_alley.hud(game)
 	game._update_interaction()
 
 func _track_tao() -> void:
@@ -177,6 +274,19 @@ func _track_tao() -> void:
 
 func tick(delta: float) -> void:
 	var a = game.art
+	if stage==noodle_alley.STAGE:
+		noodle_alley.tick(game,delta)
+		return
+	if a.room=="day_garden" and a.locations.current.walking:
+		if a.locations.current.advance_tour(a.feet,delta):
+			a.story_npc = true
+			a.marker = game.current.x
+	if a.room=="west_lake_walk":
+		var guide = west_lake_guide()
+		if guide != null:
+			guide.tick(game,delta)
+	if stage=="passage":
+		terminal_transfer.follow(game)
 	if data.has("stopper") and a.feet.x>=data.stopper:
 		interact()
 	elif a.room in a.day.walks.rooms:
@@ -185,13 +295,15 @@ func tick(delta: float) -> void:
 		if tao_intro_pending():
 			_track_tao()
 	elif a.room in ["day_suzhou_pond","day_suzhou_garden"] and not a.day.departed:
-		var destination: Vector2 = a.feet
-		var before: Vector2 = a.day.follow
-		a.day.follow = before.move_toward(destination,minf(delta*145,maxf(0,before.distance_to(destination)-40)))
-		a.day.walking = before!=a.day.follow
-		if a.day.walking:
-			a.day.direction = 3 if destination.x>before.x else 1
+		# Follow the player's breadcrumbs around the new pond inlets.
+		a.day.walks.follow(a,delta)
 
+
+func west_lake_guide() -> Node2D:
+	var a = game.art
+	if a.room!="west_lake_walk" or not is_instance_valid(a.locations.current):
+		return null
+	return a.locations.current.get_node_or_null("NPCs/WestLakeGuide") as Node2D
 
 func near_visitor() -> Dictionary:
 	if active and game.art.room=="day_rail":
@@ -200,14 +312,65 @@ func near_visitor() -> Dictionary:
 				return visitor
 	return {}
 
+func _return_gate() -> Marker2D:
+	# A chapter room can point back to its immediate predecessor. The path
+	# icon must never advertise an inactive marker or skip a chapter.
+	if int(data.get("chapter",0)) in [4,5,6,7] and is_instance_valid(game.art.locations.current):
+		var gate := game.art.locations.current.get_node_or_null("Exits/Previous") as Marker2D
+		if gate != null:
+			var back := String(gate.get_meta("destination",""))
+			if stops.has(back) and stops[back].get("next","")==stage:
+				return gate
+	return null
+
 func near_exit() -> String:
-	for gate in data.get("exits",[]):
+	var back := _return_gate()
+	if back!=null and game.art.feet.distance_to(back.position)<32:
+		return String(back.get_meta("destination"))
+	for gate in game.art.day.exits:
 		if game.art.feet.distance_to(Vector2(gate.x,gate.y))<32:
 			return gate.to
 	return ""
 
 func interact() -> void:
+	if PEARL_GATE.at_window(game):
+		if not is_instance_valid(station_arrival_view):
+			game._clear()
+			_play_arrival_film(PEARL_GATE.WINDOW_FILM,run.bind(data.beats,0,advance) if stage==PEARL_GATE.VIEW else hud)
+		return
+	if game.art.room=="day_garden" and not story_target_available():
+		return
 	var exit := near_exit()
+	if stage=="together" and exit=="suzhou_market":
+		game._before_exit(noodle_alley.choose.bind(self))
+		return
+	if stage==PEARL_GATE.STREET:
+		# Walk back via the plaza, without replaying the guide's lesson or film.
+		_transition(PEARL_GATE.GATE)
+		return
+	if stage==PEARL_GATE.GATE:
+		if exit==PEARL_GATE.STREET:
+			_transition(exit)
+			return
+		# The film cannot open the door. Reach its separately authored target
+		# and deliberately interact, including on returning to the plaza.
+		if game.art.feet.distance_to(Vector2(game.current.x,game.current.y)) < float(data.interaction_radius):
+			var entry := PEARL_GATE.entrance_stop(game.book)
+			if entry==PEARL_GATE.LIFT:
+				_transition(entry)
+			else:
+				game._before_exit(_transition.bind(entry))
+		return
+	if PEARL_GATE.is_lobby(stage) and exit==PEARL_GATE.GATE:
+		# Stepping back into the plaza is navigation, not another language lesson.
+		_transition(exit)
+		return
+	if stage==noodle_alley.STAGE:
+		if exit=="together":
+			_transition("together")
+		elif noodle_alley.ready(game):
+			noodle_alley.finish(self)
+		return
 	if exit=="locker":
 		arrival.locker(game)
 		return
@@ -215,8 +378,29 @@ func interact() -> void:
 		game._before_exit(_transition.bind(exit))
 		return
 	game._clear()
+	if data.get("final_hsk1",false):
+		var repeat: bool = game.book.file.get_value("wuhan_finale","complete",false)
+		wuhan_finale.start(game,hud if repeat or game.is_scene_preview() else _road_recap)
+		return
+	if data.has("challenge"):
+		_moped_checkpoint()
+		return
+	if data.get("moped_offer",false):
+		# A save can land between accepting the key and leaving the workshop.
+		if not game.is_scene_preview() and game.book.file.get_value("book","electric_moped",false):
+			advance()
+			return
+		run(data.beats,0,_accept_moped)
+		return
 	if stage in ["suzhou_station","south_end"]:
 		advance()
+		return
+	if stage==suzhou.AFTERGLOW:
+		# No unrelated optional drills in the middle of reporting a theft.
+		_transition(data.next)
+		return
+	if stage==suzhou.WUMEN:
+		suzhou.at_wumen_crest()
 		return
 	if stage=="station_rank":
 		arrival.travel(game,false)
@@ -239,7 +423,7 @@ func interact() -> void:
 		a.day.approaching = false
 	elif data.get("reader","")=="ticket" or stage in ["platform","rail","west"]:
 		Sound.play("gate")
-	if data.get("exits",[]).size()>0 and stage not in ["together","ferry_cross"]:
+	if data.get("exits",[]).size()>0 and stage not in ["together","ferry_cross"] and not PEARL_GATE.is_lobby(stage):
 		if data.has("tea") and suzhou.visited(stage) and not suzhou.visited("tea"):
 			run(data.tea,0,func():
 				game.book.file.set_value("visited_suzhou","tea",true)
@@ -264,15 +448,53 @@ func interact() -> void:
 		return
 	run(data.get("beats",[]),0,advance)
 
+func _accept_moped() -> void:
+	if not game.book.file.get_value("book","electric_moped",false):
+		Sound.play("moped_ready")
+	game.book.file.set_value("book","electric_moped",true)
+	game.book.save()
+	advance()
+
+func _moped_checkpoint() -> void:
+	var beats: Array = []
+	if not game.book.file.get_value("moped_checkpoints",stage,false):
+		beats.append_array(data.get("beats",[]))
+		if beats.is_empty():
+			beats.append(["thought","Before moving on, let me recall a couple of words from the journey."])
+		for prompt: Array in data.challenge:
+			if game.book.records.has(prompt[0]):
+				beats.append(["recall",prompt[0],prompt[1]])
+	run(beats,0,_finish_moped_checkpoint)
+
+func _finish_moped_checkpoint() -> void:
+	game.book.file.set_value("moped_checkpoints",stage,true)
+	game.book.save()
+	if data.get("finish",false):
+		game._note("","From the top of Yellow Crane Tower, the roads I took feel a little less far apart.",hud)
+	else:
+		advance()
+
 func advance() -> void:
+	if lujiazui_taxi.can_offer(self):
+		lujiazui_taxi.offer(self)
+		return
 	var id: String = data.next
-	if not stops.has(id) or stops[id].area!=data.area:
+	# Pearl’s review remains at the lobby door, never between guide and film.
+	if id!=PEARL_GATE.GATE and (not stops.has(id) or stops[id].area!=data.area):
 		game._before_exit(_transition.bind(id))
 	else:
 		_transition(id)
 
 func _transition(id: String) -> void:
+	if is_instance_valid(station_arrival_view):
+		return
+	if (not game.is_scene_preview() and ROAD_RECAPS.has(stage) and id==data.next
+			and stops[id].get("road",false) and not game.book.file.get_value("road_recaps",stage,false)):
+		_road_recap()
+		return
 	game._clear()
+	if not game.is_scene_preview() and stage=="passage" and id=="documents":
+		await terminal_transfer.descend(game)
 	if id in ["immigration","information"]:
 		active = false
 		game.art.day.stage = ""
@@ -280,10 +502,59 @@ func _transition(id: String) -> void:
 		game.stop += 1
 		game.fade.cross(game._enter)
 		return
-	if stops[id].area==data.area and id!="wake":
-		enter(id)
+	var film := LANDMARK_ARRIVALS.film_for(stage,id)
+	if HSR_ARRIVAL_ORIGIN.has(id) and HSR_ARRIVAL_ORIGIN[id] == stage:
+		film = HSR_ARRIVALS[id]
+	var watched := LANDMARK_ARRIVALS.seen_key(id)
+	if not game.is_scene_preview() and film != null and not game.book.file.get_value("cinematics_seen",watched,false):
+		_play_arrival_film(film,func():
+			game.book.file.set_value("cinematics_seen",watched,true)
+			enter(id)
+		)
+		return
+	var overnight := id=="wake" or bool(stops[id].get("morning",false))
+	if stops[id].area==data.area and not overnight:
+		enter(id,false,true)
 	else:
-		game.fade.cross(enter.bind(id),0.75 if id=="wake" else 0.28)
+		game.fade.cross(enter.bind(id),0.75 if overnight else 0.28)
+
+func _road_recap(restoring := false) -> void:
+	# The key, checkpoint or tower result has already been committed. An
+	# interrupted recap restores the still, not the graded interaction.
+	game._clear()
+	if not restoring:
+		game.book.file.set_value("road_recaps","pending",stage)
+		game.book.save()
+	_play_arrival_film(ROAD_RECAPS[stage],func():
+		game.book.file.erase_section_key("road_recaps","pending")
+		game.book.file.set_value("road_recaps",stage,true)
+		if data.get("final_hsk1",false):
+			game.book.save()
+			hud()
+		else:
+			# enter() persists the acknowledgement together with the new road.
+			enter(data.next)
+	)
+	if restoring:
+		station_arrival_view.skip_shot()
+
+func preview_pearl_gate() -> void:
+	if not game.is_scene_preview() or stage!=PEARL_GATE.GATE or is_instance_valid(station_arrival_view):
+		return
+	# This preview is an explicit way to see the film again, not a save write.
+	game._clear()
+	_play_arrival_film(PEARL_GATE.FILM,hud)
+
+func _play_arrival_film(film: PackedScene, done: Callable) -> void:
+	station_arrival_view = film.instantiate()
+	game.add_child(station_arrival_view)
+	await station_arrival_view.finished
+	# Keep the film’s opaque end frame through the existing transition fade.
+	game.fade.cross(func():
+		station_arrival_view.queue_free()
+		station_arrival_view = null
+		done.call()
+	)
 
 func run(beats: Array, index: int, done: Callable) -> void:
 	if index==beats.size():
@@ -318,6 +589,7 @@ func run(beats: Array, index: int, done: Callable) -> void:
 				a.day.started = a.elapsed
 				if is_instance_valid(game.rain_audio):
 					game.rain_audio.stop()
+				game.regional_audio.leave(game)
 				game.music.stream = preload("res://assets/audio/music/canal_letters.ogg")
 				game.music.volume_db = -10
 				game.music.play()
@@ -333,6 +605,9 @@ func run(beats: Array, index: int, done: Callable) -> void:
 			game._note("LIN TAO",beat[2],next)
 		"chapter":
 			game._note("CHAPTER 3",beat[1],next)
+		"yard_dawn":
+			a.locations.current.daybreak()
+			next.call()
 		"message": game._tao_message(beat[1],next)
 		"if_known":
 			if game.book.records.has(beat[1]):
@@ -347,6 +622,21 @@ func run(beats: Array, index: int, done: Callable) -> void:
 		"serve":
 			a.day.suzhou.served = true
 			next.call()
+		"noodle_feast":
+			game._clear()
+			var meal := preload("res://scenes/chapter_03_suzhou/noodle_feast.tscn").instantiate()
+			game.ui.add_child(meal)
+			game._button("Continue",Rect2(468,300,112,32),next,true)
+		"noodle_cook":
+			game._clear()
+			game._frame(beat[1],beat[2])
+			game._button(beat[5],Rect2(128,296,164,32),func():
+				if game.book.records.has(beat[3]):
+					game._recall(beat[3],beat[4],next)
+				else:
+					game._queue_vocab([beat[3]],0,next)
+			)
+			game._button("Continue",Rect2(382,296,132,32),next,true)
 
 # The three short sets explicitly revisit earlier numbers, even on existing saves.
 func digits(beat: Array, i: int, next: Callable) -> void:

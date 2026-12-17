@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/wuhan/dream_finless_porpoise.tscn" id="1_7jukp"]
+[ext_resource type="PackedScene" path="res://assets/models/wuhan/dream_atrium_egg.tscn" id="2_28ecw"]
+
+[sub_resource type="Environment" id="Environment_naey0"]
+ambient_light_source = 2
+ambient_light_color = Color(0.8901961, 0.89411765, 0.85882354, 1)
+ambient_light_energy = 0.73
+
+[node name="DreamForecourtLiveLandmarks" type="Node2D" unique_id=301248136]
+texture_filter = 1
+
+[node name="StreetRender" type="SubViewportContainer" parent="." unique_id=1336144531]
+offset_right = 512.0
+offset_bottom = 528.0
+mouse_filter = 2
+stretch = true
+
+[node name="SharedWuhanWorld" type="SubViewport" parent="StreetRender" unique_id=1664387847]
+own_world_3d = true
+transparent_bg = true
+gui_disable_input = true
+size = Vector2i(512, 528)
+render_target_update_mode = 1
+
+[node name="SoftLocalLight" type="WorldEnvironment" parent="StreetRender/SharedWuhanWorld" unique_id=748933214]
+environment = SubResource("Environment_naey0")
+
+[node name="DirectionalHighlights" type="DirectionalLight3D" parent="StreetRender/SharedWuhanWorld" unique_id=1586985364]
+transform = Transform3D(0.88294756, 0.39813447, -0.24878204, 0, 0.52991927, 0.8480481, 0.46947157, -0.748782, 0.46789092, 0, 0, 0)
+light_color = Color(1, 0.94509804, 0.80784315, 1)
+light_energy = 0.73
+
+[node name="SharedLocalCamera" type="Camera3D" parent="StreetRender/SharedWuhanWorld" unique_id=488380816]
+transform = Transform3D(1, 0, 0, 0, 0.8571673, 0.5150381, 0, -0.5150381, 0.8571673, 0, 87.55647, 145.71844)
+projection = 1
+current = true
+size = 26.4
+near = 0.1
+far = 380.0
+
+[node name="EditableLandmarks" type="Node3D" parent="StreetRender/SharedWuhanWorld" unique_id=1335587597]
+
+[node name="LeapingFinlessPorpoise" type="Node3D" parent="StreetRender/SharedWuhanWorld/EditableLandmarks" unique_id=79465479 instance=ExtResource("1_7jukp")]
+transform = Transform3D(1.09, 0, 0, 0, 1.36, 0, 0, 0, 1.15, 0.8, 0, -14.75619)
+metadata/original_foot = Vector2(880, 160)
+metadata/footprint_name = "Wall5"
+
+[node name="EggAtriumAndWaterfallDisplay" type="Node3D" parent="StreetRender/SharedWuhanWorld/EditableLandmarks" unique_id=1965228944 instance=ExtResource("2_28ecw")]
+transform = Transform3D(1.02, 0, 0, 0, 1, 0, 0, 0, 1.26, 0, 0, 11.649624)
+metadata/original_foot = Vector2(864, 432)
+metadata/footprint_name = ""

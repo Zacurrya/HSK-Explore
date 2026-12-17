@@ -1,28 +1,29 @@
-# Main menu: editor-time generation
+# Main menu: editor and chapter reel
 
-The playable `scenes/ui/main_menu.tscn` is a saved, editable Control scene. Open it in the Local 2D editor and save any manual adjustments normally. Runtime logic remains in `scripts/ui/main_menu.gd`.
+The playable `scenes/ui/main_menu.tscn` is a saved, editable Control scene. Open it in Godot's Local 2D editor. The reusable ChapterReel slate and its two buttons are authored in `scenes/ui/chapter_reel_controls.tscn`; runtime behaviour lives in `scripts/ui/main_menu.gd`.
 
-To generate a fresh copy, open `tools/generate_main_menu.gd` in Godot's script editor, then select File > Run (Ctrl+Shift+X). The script writes `scenes/ui/main_menu_generated.tscn`, assigns ownership to every generated node and saves a PackedScene. It refuses to overwrite an existing copy. Review the generated copy before manually replacing the playable scene. No generation occurs on game launch or scene open.
+To generate a fresh copy, open `tools/generate_main_menu.gd` in Godot's script editor, then select File > Run (Ctrl+Shift+X). It writes `scenes/ui/main_menu_generated.tscn` and refuses to overwrite an existing copy. Review the generated copy before replacing the playable scene. No generation takes place at launch.
 
-The default editor view shows the saved-game button layout; the hidden FreshNewGameButton is used for a new player. The shared Actions group moves up 16 pixels for a fresh save. NewGameOverlay is hidden by default; toggle its visibility temporarily to edit the confirmation dialog, then hide it again. The game sets it to hidden on startup. Shanghai's animated shader and the clock retain their runtime behaviour. Theme resources under assets/art/ui control the two button styles.
+The editor shows the saved-game controls; fresh saves use the hidden FreshNewGameButton and move the shared Actions group up 16 pixels. NewGameOverlay is hidden in the editor, then shown only on confirmation. The clock shows local time in China. The two button styles live in `assets/art/ui`.
 
-Manual smoke tests: open the Local scene tree, move a button, save, reopen, run F6 with a fresh save and an existing save, test Practice/back, mute/voice, New Game cancel and confirm (with a disposable save), Continue and New Game flight transitions, and check 640x360 and 1920x1080. Run the generator separately and confirm a second run does not overwrite the output.
+## Chapter reel
 
-## Chapter backgrounds and gradient
+The reel opens on the saved chapter when available or Pudong for a new player. The previous/next controls browse the seven implemented chapters, wrap at both ends, and **never** choose a starting level or edit the save. Each still loads only when selected. There is no autoplay, motion, campaign scene running behind the menu, or plate for the chapter 8–9 drafts. Keep the visual subject on the right, clear of the title, scrim and lower-right controls. Commit a 640×360 PNG with no baked text or UI.
 
-The runtime controller chooses the menu location from the existing save. Fresh saves use Pudong, settled/Shanghai saves use Shanghai, and the express/Suzhou route uses Suzhou. Future implemented chapters set `book.chapter` (4–8; Beijing is a reserved theme slot, not chapter 8 gameplay). No future chapter is unlocked just by this theme table. The controller changes the existing Panorama texture, location label, wordmark accent and Shade shader color without rebuilding the native scene. New textures use aspect-covered display and disable the old Shanghai-specific sky shader; missing textures safely use current art or the saved Shanghai base. Original Shanghai animated sky remains the fallback. The menu generator still creates the same editable base layout.
+The image sources are all project art or original pixel work:
 
-Add the PNGs below under `assets/art/backgrounds/chapter_menus/`; Godot imports them normally. Art is not assumed present until the PNGs are committed. Use 16:9, no baked-in UI, nearest filtering and a composition legible with the left gradient.
+| Plate | Composition and reference |
+| --- | --- |
+| Pudong | Existing arrival cutscene window and cloud bank, reframed toward the window. |
+| Shanghai | Existing Shanghai Bund cutscene panorama, framed to give the illuminated Huangpu skyline most of the spread. |
+| Suzhou | Existing Pingjiang canal art, framed around black-roofed white houses and the water. |
+| Hangzhou | **West Lake at dawn**. Original 96-colour pixel illustration: Jixian Pavilion, its stone approach and open red bays, a passing skiff and misty western hills. References: [Stefan Fussan’s pavilion photograph](https://commons.wikimedia.org/wiki/File:Jixianting,_West_Lake,_Hangzhou,_China.jpg) and [Hangzhou’s summer lotus guide](https://eng.hangzhou.gov.cn/col/col811217/art/2026/art_c0ec5a9502aa4c4c9a5972e2427595f0.html). |
+| Huangshan | Existing mountain sunrise plus original foreground cliffs, cloud contours and wind-shaped pines. Geography: [UNESCO, Mount Huangshan](https://whc.unesco.org/en/list/547/). |
+| Jingdezhen | Original working porcelain-kiln view with an egg-shaped wood kiln and blue-and-white vessels. Reference: [Jingdezhen city government, ancient ceramic kiln traditions](https://www.jdz.gov.cn/zwzx/jrcd/t1056776.shtml). |
+| Wuhan | The game's Yellow Crane Tower render above a painted Yangtze with a river crossing. Geography: [Wuhan city government, Yellow Crane Tower](https://english.wuhan.gov.cn/H_1/NWP/202511/t20251109_2674173.shtml). |
 
-| File | Location | Gradient |
-| --- | --- | --- |
-| pudong_menu.png | Pudong airport | Indigo |
-| shanghai_menu.png | Shanghai Bund | Violet |
-| suzhou_menu.png | Pingjiang Road canal | Plum |
-| hangzhou_menu.png | West Lake | Deep jade |
-| huangshan_menu.png | Huangshan | Slate blue |
-| jingdezhen_menu.png | Taoxichuan | Porcelain blue |
-| wuhan_menu.png | Yellow Crane Tower | Burgundy |
-| beijing_menu.png | Forbidden City | Imperial red |
+The committed `assets/art/backgrounds/chapter_menus/hangzhou_menu.png` is the finished menu illustration. Keep it independent of the live West Lake pavilion and retain its import UID. The reel uses the existing Hangzhou music cue.
 
-Verify with a fresh save and real saves from each implemented chapter; check 640×360 and widescreen, new-game confirmation, practice and return to menu, missing assets and save migration. Future theme slots can be tested with a disposable save. No static node positions are changed.
+To rebuild the **other six** PNGs, run `godot --rendering-method gl_compatibility --script tools/render_menu_landmarks.gd -- /absolute/path/to/stills` on a display, then `python3 tools/compose_chapter_reel.py /absolute/path/to/stills` from the repository root. The bake only renders the Wuhan tower in 3D, and neither tool is loaded during gameplay.
+
+Visual regression: capture the fresh and saved menus before and after visual edits at 640×360, a wide mobile aspect, and any size materially affected. Inspect scene framing, text contrast, button positions and confirmation. Check every chapter, input/focus in both directions, Practice/back, mute/voice, Exit, and save-sensitive New Game and Continue. Run the headless behavioural regression in `tests/chapter_reel.gd` with an isolated `XDG_DATA_HOME` (the fixture writes a disposable save).

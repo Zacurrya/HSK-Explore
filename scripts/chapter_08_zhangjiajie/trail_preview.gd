@@ -1,0 +1,360 @@
+extends Control
+const Cues := preload("res://scripts/journey/interaction_cues.gd")
+## Save-isolated playable route. No chapter unlock or campaign save mutation.
+const Book := preload("res://scripts/journey/word_book.gd")
+const Traveller := preload("res://scripts/characters/traveller.gd")
+const Catalog := preload("res://scripts/journey/dialogue_catalog.gd")
+const Speech := preload("res://scripts/ui/character_speech.gd")
+const Ruby := preload("res://scripts/ui/pinyin_line.gd")
+const Motion := preload("res://scripts/chapter_08_zhangjiajie/trail_motion.gd")
+const TRAIL := "res://assets/data/chapter_08_zhangjiajie/trail.json"
+const PHOTO := "zjj.mei.photo"
+const CAR_TIME := 4.25
+const LADDER := "tianmen_ladder"
+const CALL := "zjj.mei.call"
+const LOOK_TIME := 7.2
+var park_origin := "wulingyuan_south_gate"
+var book := Book.new()
+var from_picker := false
+var motion := Motion.new()
+var scripts := Catalog.new()
+var content: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(TRAIL))
+@onready var places := $World/Places
+@onready var traveller: Node2D = $World/Traveller
+@onready var note: Panel = $HUD/Note
+@onready var action: Button = $HUD/Action
+@onready var touch := DisplayServer.is_touchscreen_available() or OS.has_feature("mobile")
+var points: Array[Node2D] = []
+var active: Node2D
+var pending: Node2D
+var timer := 0.0
+var mode := "walk"
+var encounter := {}
+var beats: Array = []
+var scenery: Array[Sprite2D] = []
+
+func _ready() -> void:
+	book.memory_only = true
+	traveller.get_node("Sprite").texture = Traveller.player_sheet(book.avatar,book.look)
+	action.pressed.connect(interact)
+	if from_picker:$HUD/Close.text = "Scene list"
+	$HUD/Close.pressed.connect(leave)
+	$HUD/Skip.pressed.connect(skip)
+	$HUD/Note/Continue.pressed.connect(advance)
+	$HUD/Note/Hint.pressed.connect(hint)
+	visit("wulingyuan_south_gate",false)
+
+func leave() -> void:
+	get_tree().change_scene_to_file("res://scenes/ui/scene_preview_picker.tscn" if from_picker else "res://scenes/ui/main_menu.tscn")
+
+func visit(key:String, returning:bool, spawn:String = "") -> void:
+	active = null
+	pending = null
+	points.clear()
+	scenery.clear()
+	places.select(key)
+	if spawn.is_empty():
+		spawn = "Returning" if returning else "Arrival"
+	traveller.position = places.point("SpawnPoints/"+spawn,Vector2.ZERO)
+	for group in ["Exits","Objectives","NPCs"]:
+		for obj in places.current.get_node(group).get_children():
+			if obj.has_node("Beacon") or obj.has_node("InteractionBubble"):
+				points.append(obj)
+	for obj in places.current.get_node("Environment").get_children():
+		if key==LADDER and obj.has_node("Inscription"):
+			var plate:CenterContainer = obj.get_node("Inscription")
+			if plate.get_child_count()>0:continue # The descent shortcut reuses the scene.
+			var word:String = plate.get_meta("word")
+			var reading:String = content[LADDER].tablets[word] if book.records.has(word) else "? ?"
+			var line := Ruby.new(word,reading,16,8)
+			for column in line.get_children():
+				column.get_child(1).add_theme_font_override("font",Ruby.HANZI)
+			plate.add_child(line)
+		if obj.has_meta("parallax"):
+			scenery.append(obj)
+	motion.setup(places)
+	$HUD/Header/Area.text = "08   /   "+content[key].name
+	$HUD/Header/Goal.text = content[key].objective
+	$Water.volume_db = -12 if key=="golden_whip_stream" else -23 if key in ["wulingyuan_south_gate","shuirao_simen"] else -65
+	$Wind.volume_db = -12 if key in ["yuanjiajie_ridge",LADDER] else -20
+	set_mode("walk")
+	frame_world()
+	find_active()
+
+func set_mode(value:String) -> void:
+	mode = value
+	note.visible = mode=="talk"
+	$HUD/Stick.visible = touch and mode=="walk"
+	$HUD/Skip.visible = mode in ["lift_up","lift_down","photo","gate"]
+	$HUD/Painting.visible = mode=="photo"
+	$HUD/Tianmen.visible = mode=="gate"
+	# At the summit the camera holds the whole opening above the railing.
+	# Keep the speakers in view rather than covering both with the call card.
+	var summit:bool = mode=="talk" and places.current_key==LADDER and places.current.climbed(traveller.position)==places.current.total
+	if note.visible:
+		var side := Control.PRESET_CENTER_TOP if summit else Control.PRESET_CENTER_BOTTOM
+		note.set_anchors_and_offsets_preset(side,Control.PRESET_MODE_KEEP_SIZE,9)
+	$HUD/Header.visible = mode=="walk" or (mode=="talk" and not summit)
+	$HUD/Close.visible = mode=="walk"
+	action.visible = false
+	motion.path.clear()
+	pending = null
+	timer = 0
+
+func _process(delta:float) -> void:
+	if mode == "walk":
+		var axis := Input.get_vector("ui_left","ui_right","ui_up","ui_down")
+		axis += Vector2(int(Input.is_key_pressed(KEY_D))-int(Input.is_key_pressed(KEY_A)),int(Input.is_key_pressed(KEY_S))-int(Input.is_key_pressed(KEY_W)))
+		var stick := Vector2(Input.get_joy_axis(0,JOY_AXIS_LEFT_X),Input.get_joy_axis(0,JOY_AXIS_LEFT_Y))
+		if stick.length()>.25:
+			axis += stick
+		axis += $HUD/Stick.direction
+		if not axis.is_zero_approx():
+			pending = null
+		motion.step(traveller,axis,delta)
+		frame_world()
+		find_active()
+		if pending and motion.path.is_empty():
+			if pending.position.distance_to(traveller.position)<62:
+				active = pending
+				interact()
+			pending = null
+	elif mode in ["lift_up","lift_down"]:
+		timer += delta
+		var t := smoothstep(0.0,CAR_TIME,timer)
+		move_car(t if mode=="lift_up" else 1-t)
+		if timer>=CAR_TIME:
+			skip()
+	elif mode=="gate":
+		timer += delta
+		tilt_up()
+		if timer>=LOOK_TIME:
+			skip()
+	elif mode=="photo":
+		timer += delta
+		if timer>5.3:
+			skip()
+
+func look_up(arriving:bool) -> void:
+	set_mode("gate")
+	$HUD/Tianmen/Transfer.visible = arriving
+	$HUD/Tianmen/Transfer/Title.text = content[LADDER].arrival
+	$HUD/Tianmen/Transfer/Route.text = content[LADDER].transfer
+	get_node("/root/Sound").play("viewpoint")
+	tilt_up()
+
+func tilt_up() -> void:
+	var view := $HUD/Tianmen/View as TextureRect
+	var t := smoothstep(.55,LOOK_TIME-1.15,timer)
+	view.position.y = roundf((size.y-view.size.y)*(1.0-t))
+	$HUD/Tianmen/Transfer.modulate.a = 1.0-smoothstep(2.45,3.35,timer)
+
+func frame_world() -> void:
+	var dimensions := Vector2(places.current.get_meta("world_width"),places.current.get_meta("world_height"))
+	var origin := (traveller.position-size*Vector2(.5,.63)).clamp(Vector2.ZERO,(dimensions-size).max(Vector2.ZERO)).round()
+	if places.current_key==LADDER:
+		# A fixed central axis keeps the climb, railings and side landings
+		# visible together, even while walking out to a terrace.
+		origin.x = roundf(places.point("SpawnPoints/Arrival",Vector2.ZERO).x-size.x*.5)
+		origin.y = roundf(maxf(0.0,origin.y-72.0*(1.0-smoothstep(0,240,origin.y))))
+		var height:int = places.current.climbed(traveller.position)
+		var total:int = places.current.total
+		var goal:String = content[LADDER].progress % [height,total]
+		if height==total:
+			goal = content[LADDER].finish if book.encounter_completed(CALL) else content[LADDER].summit
+		$HUD/Header/Goal.text = goal
+	$World.position = -origin
+	for layer in scenery:
+		layer.offset.x = roundf(origin.x*float(layer.get_meta("parallax")))
+	# Keep the higher cliff layers legible at the second overlook.
+	if places.current_key=="yuanjiajie_ridge":
+		$HUD/Header/Goal.text = content.done if book.encounter_completed(PHOTO) else content.yuanjiajie_ridge.objective
+
+func available(point:Node2D) -> bool:
+	# The shortcut at the South Gate is always open. On the ridge finish
+	# the photo first, so the day trip never steals the current objective.
+	return not (point.name=="Trip" and places.current_key=="yuanjiajie_ridge" and not book.encounter_completed(PHOTO))
+
+func find_active() -> void:
+	var best := 62.0
+	active = null
+	for p in points:
+		if not available(p):
+			p.get_node("Beacon").hide()
+			continue
+		var dist := p.position.distance_to(traveller.position)
+		if p.has_node("InteractionBubble"):
+			p.z_index = 6 if p.position.y>traveller.position.y else 4
+			p.get_node("InteractionBubble").set_prompt(dist<155)
+		if p.has_node("Beacon"):
+			var cue := p.get_node("Beacon") as Sprite2D
+			cue.visible = Cues.clear_of_player(p.position+cue.position,traveller.position)
+		if dist < best:
+			active = p
+			best = dist
+	action.visible = active != null
+	if active:
+		var verb := "Talk"
+		if active.has_node("Beacon"):
+			var key := "back" if active.name=="Previous" else String(active.name).to_lower()
+			verb = content[places.current_key][key]
+		action.text = ("" if touch else "E   ")+verb
+
+func _unhandled_input(event:InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		if mode=="walk":leave()
+		elif mode=="talk":advance()
+		else:skip()
+	elif event.is_action_pressed("ui_accept") or (event is InputEventKey and event.keycode==KEY_E and event.pressed and not event.echo):
+		if mode=="walk":interact()
+		elif mode=="talk":advance()
+		else:skip()
+	elif (event is InputEventMouseButton and event.pressed and event.button_index==MOUSE_BUTTON_LEFT) or (event is InputEventScreenTouch and event.pressed):
+		if mode=="walk":tap(event.position)
+	else:
+		return
+	get_viewport().set_input_as_handled()
+
+func tap(screen:Vector2) -> void:
+	var target:Vector2 = screen - $World.position
+	pending = null
+	var best := 39.0
+	for p in points:
+		if not available(p):continue
+		var above := 65 if p.has_node("InteractionBubble") else 24
+		var d := target.distance_to(Vector2(p.position.x,clampf(target.y,p.position.y-above,p.position.y)))
+		if d<best:
+			best = d
+			pending = p
+	if pending:
+		target = pending.position
+		# A tap on a speaker should stop beside their face rather than hiding it.
+		if pending.has_node("InteractionBubble"):
+			var side := Vector2.RIGHT if traveller.position.x>target.x else Vector2.LEFT
+			for offset in [side*40.0,-side*40.0,Vector2.DOWN*40.0]:
+				if motion.clear(target+offset) and motion.travel(traveller.position,target+offset,false):
+					return
+	if not motion.travel(traveller.position,target,pending!=null):
+		pending = null
+
+func interact() -> void:
+	if not active or mode!="walk":return
+	var item := active
+	active = null
+	var backwards := item.name=="Previous"
+	if item.has_meta("destination"):
+		var to:String = item.get_meta("destination")
+		if to==LADDER:
+			park_origin = places.current_key
+			visit(to,false)
+			look_up(true)
+		elif places.current_key==LADDER:
+			visit(park_origin,false,"FromTianmen")
+		elif to=="yuanjiajie_ridge":
+			start_lift(true)
+		elif places.current_key=="yuanjiajie_ridge":
+			visit(to,true)
+			start_lift(false)
+		else:
+			visit(to,backwards)
+	elif item.name=="Look":
+		look_up(false)
+	elif item.name=="Call":
+		motion.facing = 2
+		traveller.get_node("Sprite").frame_coords = Vector2i(motion.facing,0)
+		places.current.get_node("NPCs/Mei/InteractionBubble").set_prompt(false)
+		encounter = {"dialogue_id":CALL}
+		beats = content[LADDER].conversation.duplicate()
+		if book.encounter_completed(CALL):
+			beats = [content[LADDER].portrait]
+		elif book.encounter_completed("zjj.tianmen.wish"):
+			beats.insert(1,content[LADDER].wish)
+		set_mode("talk")
+		advance()
+	elif item.name=="Descent":
+		visit(LADDER,true)
+	elif item.name=="Photo":
+		get_node("/root/Sound").play("viewpoint")
+		set_mode("photo")
+	elif item.name=="Vista":
+		plaque(content.vista_note)
+	else:
+		encounter = scripts.get_entry(item.get_meta("dialogue_id"))
+		if encounter.has("after_call") and book.encounter_completed(CALL):
+			plaque(encounter.after_call)
+		elif book.encounter_completed(PHOTO) and encounter.has("after"):
+			plaque(encounter.after)
+		else:
+			beats = encounter.beats.duplicate()
+			if encounter.has("known") and not book.records.has(encounter.known):
+				beats = encounter.fallback.duplicate()
+			set_mode("talk")
+			advance()
+
+func start_lift(up:bool) -> void:
+	set_mode("lift_up" if up else "lift_down")
+	traveller.get_node("Sprite").frame_coords = Vector2i(0,0)
+	places.current.get_node("Environment/Shaft/World").render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	move_car(0.0 if up else 1.0)
+
+func move_car(progress:float) -> void:
+	var floor_point:Vector2 = places.point("Objectives/CarFloor",Vector2.ZERO)
+	traveller.position = floor_point.lerp(places.point("Objectives/Top",Vector2.ZERO),progress)
+	var car:Node3D = places.current.get_node("Environment/Shaft/World/Lift/CentralCar")
+	car.position.y = -16.0 + (floor_point.y-traveller.position.y)/32.0
+	frame_world()
+
+func skip() -> void:
+	match mode:
+		"gate":
+			set_mode("walk")
+			find_active()
+		"lift_up":
+			visit("yuanjiajie_ridge",false)
+		"lift_down":
+			move_car(0)
+			places.current.get_node("Environment/Shaft/World").render_target_update_mode = SubViewport.UPDATE_ONCE
+			traveller.position = places.point("SpawnPoints/Returning",Vector2.ZERO)
+			traveller.get_node("Sprite").frame_coords = Vector2i(motion.facing,0)
+			set_mode("walk")
+			frame_world()
+		"photo":
+			book.complete_encounter(PHOTO)
+			plaque(content.photo_note)
+
+func plaque(line:String) -> void:
+	encounter = {}
+	beats = [["say",content[places.current_key].name,line]]
+	set_mode("talk")
+	advance()
+
+func advance() -> void:
+	for old in $HUD/Note/Reading.get_children():
+		$HUD/Note/Reading.remove_child(old)
+		old.queue_free()
+	if beats.is_empty():
+		if not encounter.is_empty():Catalog.complete(book,encounter)
+		encounter = {}
+		set_mode("walk")
+		return
+	var beat:Array = beats.pop_front()
+	var cue:bool = beat[0]=="direction"
+	$HUD/Note/Hint.visible = cue
+	$HUD/Note/Reading.visible = cue
+	$HUD/Note/Line.visible = not cue
+	$HUD/Note/Speaker.text = beat[3] if cue else beat[1]
+	if cue:
+		var prompt := Ruby.new(beat[1],beat[2],26,13)
+		var glyph := prompt.get_child(0).get_child(1) as Label
+		glyph.add_theme_font_override("font",Ruby.HANZI)
+		$HUD/Note/Reading.add_child(prompt)
+		$Voice.stream = Speech.clip(beat[1])
+		if $Voice.stream:$Voice.play()
+	else:
+		$HUD/Note/Line.text = beat[2]
+
+func hint() -> void:
+	$HUD/Note/Hint.hide()
+	$HUD/Note/Reading.hide()
+	$HUD/Note/Line.show()
+	$HUD/Note/Line.text = encounter.hint

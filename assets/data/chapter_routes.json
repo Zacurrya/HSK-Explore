@@ -25,17 +25,17 @@
       ],
       [
         "thought",
-        "Tao’s my friend from China. Two years of talking online, and we’ve never met in person."
+        "Two years of calls with my friend in Suzhou. I know his laugh by heart. I’ve never heard it in the same room."
       ],
       [
         "ride",
         0,
-        "I’ll show you my favourite streets. We can ride along the canal before breakfast."
+        "I’ll bring two bikes. You can smell my aunt’s broth halfway down the alley."
       ],
       [
         "face",
         5,
-        "You helped me find my way in English. Come to China and let me show you around."
+        "You got me through my first conversation in English. My turn to help you."
       ],
       [
         "words",
@@ -50,7 +50,7 @@
       [
         "say",
         "LIN TAO",
-        "With close relationships, the linking particle de can be left out. Both forms are correct. Keep it for ordinary possessions."
+        "For ‘my friend’, you can keep the little linking word de or leave it out. For ‘my luggage’, keep it."
       ],
       [
         "line",
@@ -79,10 +79,10 @@
         [
           "我",
           "的",
-          "包"
+          "行李"
         ],
-        "I · linking particle · bag",
-        "My bag (keep the particle)."
+        "I · linking particle · luggage",
+        "My luggage (keep the particle)."
       ],
       [
         "order",
@@ -96,6 +96,11 @@
       [
         "words",
         "等"
+      ],
+      [
+        "say",
+        "LIN TAO",
+        "Where am I waiting? Put zài and the place before the action. Listen for Suzhou just before “wait”."
       ],
       [
         "line",
@@ -124,7 +129,7 @@
       ],
       [
         "thought",
-        "That’s why I came. Tomorrow I’ll finally see him."
+        "I’ve said hello to him a hundred times. So why am I lying here practising it?"
       ]
     ],
     "next": "wake"
@@ -144,7 +149,7 @@
     "intro": [
       [
         "message",
-        "Did you get to Shanghai okay? If you’re free tonight, how about meeting in Suzhou?"
+        "Made it to Shanghai? I’m free this afternoon. Still up for Suzhou?"
       ],
       [
         "thought",
@@ -157,7 +162,7 @@
       [
         "say",
         "YOU   ·   MESSAGE",
-        "Made it! I’ll catch an evening train. See you tonight!"
+        "I’m here! I’ll catch the afternoon train. Save me some noodles."
       ]
     ],
     "beats": [
@@ -173,7 +178,7 @@
       ],
       [
         "line",
-        "LIN TAO",
+        "YOU",
         [
           "我",
           "的",
@@ -219,7 +224,7 @@
     "beats": [
       [
         "thought",
-        "Before I go downstairs, I remember how to talk about a friend's things."
+        "Which little word can I drop when the luggage belongs to a friend?"
       ],
       [
         "line",
@@ -228,19 +233,19 @@
           "你",
           "朋友",
           "的",
-          "包"
+          "行李"
         ],
-        "you · friend · linking · bag",
-        "Your friend's bag."
+        "you · friend · linking · luggage",
+        "Your friend’s luggage."
       ],
       [
         "order",
-        "Your friend's bag (omit the particle between you and friend).",
+        "Your friend’s luggage (leave out de between ‘you’ and ‘friend’).",
         [
           "你",
           "朋友",
           "的",
-          "包"
+          "行李"
         ],
         "朋友"
       ],
@@ -354,22 +359,22 @@
           "你",
           "朋友",
           "的",
-          "包",
+          "行李",
           "吗"
         ],
-        "that · is · you · friend · linking · bag · question",
-        "Is that your friend's bag?"
+        "that · is · you · friend · linking · luggage · question",
+        "Is that your friend's luggage?"
       ],
       [
         "order",
-        "Is that your friend's bag? Use the shorter form for ‘your friend’.",
+        "Is that your friend's luggage? Use the shorter form for ‘your friend’.",
         [
           "那",
           "是",
           "你",
           "朋友",
           "的",
-          "包",
+          "行李",
           "吗"
         ],
         "的"
@@ -657,7 +662,7 @@
         "train"
       ]
     ],
-    "next": "yu_reader"
+    "next": "yuyuan_arrival_platform"
   },
   "exit": {
     "area": "day_exit",
@@ -685,7 +690,7 @@
   "pond": {
     "area": "day_garden",
     "room": "YU GARDEN",
-    "objective": "Walk along the koi pond",
+    "objective": "Join the guide by the koi pond",
     "spawn": [
       40,
       267
@@ -697,7 +702,7 @@
     "beats": [
       [
         "say",
-        "MR WU",
+        "GARDEN GUIDE",
         "See that flash of gold under the lotus leaves?"
       ],
       [
@@ -712,7 +717,7 @@
       ],
       [
         "line",
-        "MR WU",
+        "GARDEN GUIDE",
         [
           "我",
           "看",
@@ -737,12 +742,12 @@
       ],
       [
         "say",
-        "MR WU",
-        "Use subject + 正在 + action. 正在 says the action is happening right now; it goes before the verb, not at the end."
+        "GARDEN GUIDE",
+        "You’ve met zài in “I’m in Shanghai”. For an action happening right now, put zhèngzài just before the action."
       ],
       [
         "line",
-        "MR WU",
+        "GARDEN GUIDE",
         [
           "我",
           "正在",
@@ -769,7 +774,7 @@
   "koi": {
     "area": "day_garden",
     "room": "YU GARDEN",
-    "objective": "Watch the fish by the railing",
+    "objective": "Watch the fish with the guide",
     "target": [
       534,
       244
@@ -788,12 +793,12 @@
       ],
       [
         "say",
-        "MR WU",
-        "Look, that fish is swimming away! In Mandarin the same progressive marker works with a fish as with a person."
+        "GARDEN GUIDE",
+        "Look! That fish is swimming away. This time the fish comes first, because it’s doing the swimming."
       ],
       [
         "line",
-        "MR WU",
+        "GARDEN GUIDE",
         [
           "鱼",
           "正在",
@@ -801,16 +806,6 @@
         ],
         "fish · right now · swim",
         "The fish is swimming."
-      ],
-      [
-        "order",
-        "The fish is swimming.",
-        [
-          "鱼",
-          "正在",
-          "游泳"
-        ],
-        "正在"
       ],
       [
         "compose",
@@ -1020,7 +1015,7 @@
         "west_train"
       ]
     ],
-    "next": "rail_reader"
+    "next": "hongqiao_arrival_platform"
   },
   "rail": {
     "area": "day_transfer",
@@ -1661,6 +1656,153 @@
       ]
     }
   },
+  "panmen_quay": {
+    "area": "day_suzhou_panmen",
+    "room": "SUZHOU  •  PANMEN MOAT",
+    "objective": "Take the steps to the lantern passage",
+    "spawn": [142, 360],
+    "target": [969, 233],
+    "interaction_radius": 34,
+    "next": "wumen_bridge"
+  },
+  "wumen_bridge": {
+    "area": "day_suzhou_wumen",
+    "room": "SUZHOU  •  WUMEN BRIDGE",
+    "objective": "Climb the stone steps to meet Lin Tao",
+    "spawn": [145, 485],
+    "target": [708, 350],
+    "next": "wumen_afterglow"
+  },
+  "wumen_afterglow": {
+    "area": "day_suzhou_wumen",
+    "room": "SUZHOU  •  WUMEN BRIDGE",
+    "objective": "Go down the left steps to the quay",
+    "target": [
+      145,
+      445
+    ],
+    "next": "panmen_help"
+  },
+  "panmen_help": {
+    "area": "day_suzhou_panmen_lane",
+    "room": "SUZHOU  •  PANMEN",
+    "objective": "Find the boatman by the water",
+    "spawn": [
+      64,
+      361
+    ],
+    "target": [
+      164,
+      364
+    ],
+    "next": "panmen_office",
+    "beats": [
+      [
+        "say",
+        "BOATMAN",
+        "Back already? Where’s your friend?"
+      ],
+      [
+        "say",
+        "YOU",
+        "He’s not my… Look at this. How do I report a theft?"
+      ],
+      [
+        "say",
+        "BOATMAN",
+        "See that lit window up the steps? Ask for Ms Chen. She’ll help you make the call."
+      ]
+    ]
+  },
+  "panmen_office": {
+    "area": "day_suzhou_panmen_lane",
+    "room": "SUZHOU  •  PANMEN",
+    "objective": "Ask for help at the window up the steps",
+    "target": [
+      432,
+      270
+    ],
+    "next": "panmen_yard_gate",
+    "beats": [
+      [
+        "say",
+        "MS CHEN",
+        "Take a breath. We’ll call the police together. Which city did he say he’d be in?"
+      ],
+      [
+        "words",
+        "北京"
+      ],
+      [
+        "if_known",
+        "他",
+        [
+          [
+            "if_known",
+            "去",
+            [
+              [
+                "if_known",
+                "想",
+                [
+                  [
+                    "line",
+                    "YOU",
+                    [
+                      "他",
+                      "想",
+                      "去",
+                      "北京",
+                      "。"
+                    ],
+                    "he · wants to · go · Beijing",
+                    "He wants to go to Beijing."
+                  ],
+                  [
+                    "blank",
+                    "想",
+                    "他＿去北京。",
+                    "tā _ qù běi jīng _",
+                    "He wants to go to Beijing."
+                  ]
+                ]
+              ]
+            ]
+          ]
+        ]
+      ],
+      [
+        "thought",
+        "Ms Chen stays with me through the report and a call to my consulate. She only gets up to refill my tea."
+      ],
+      [
+        "say",
+        "MS CHEN",
+        "And you? Where did you want to go before all this?"
+      ],
+      [
+        "say",
+        "YOU",
+        "Hangzhou. I wanted to see the lake at sunrise. But my train’s gone."
+      ],
+      [
+        "say",
+        "MS CHEN",
+        "My sister lends out electric mopeds. Go past the willow. Her workshop is through the gate with two red lanterns."
+      ]
+    ]
+  },
+  "panmen_yard_gate": {
+    "area": "day_suzhou_panmen_lane",
+    "room": "SUZHOU  •  PANMEN",
+    "objective": "Enter the gate with two red lanterns",
+    "target": [
+      1088,
+      257
+    ],
+    "interaction_radius": 32,
+    "next": "suzhou_moped_shop"
+  },
   "bridge": {
     "area": "day_canal",
     "room": "SUZHOU  •  PINGJIANG ROAD",
@@ -1682,12 +1824,12 @@
       [
         "face",
         2,
-        "Wait. Is that really you?"
+        "Can you hear me?"
       ],
       [
         "face",
         1,
-        "Two years of video calls, and your voice sounds exactly the same!"
+        "Sorry. Two years of video calls and that’s still the first thing I say."
       ],
       [
         "words",
@@ -1696,7 +1838,7 @@
       [
         "face",
         7,
-        "We finally get to meet in person. Ready for the grand tour?"
+        "So that’s your laugh in person. It usually reaches me half a second late."
       ],
       [
         "recall",
@@ -1742,7 +1884,7 @@
       [
         "face",
         0,
-        "Shuangta Market is that way, and the garden is up the canal. Pick whichever you want to see first."
+        "Noodles at Shuangta Market or a walk in the garden? You pick. I’ll follow."
       ]
     ],
     "next": "together",
@@ -1821,6 +1963,11 @@
         "船"
       ],
       [
+        "say",
+        "LIN TAO",
+        "You can shorten zhèngzài to zài. Before a place it tells you where. Before an action it means it’s happening now."
+      ],
+      [
         "line",
         "LIN TAO",
         [
@@ -1880,9 +2027,31 @@
       212
     ]
   },
+  "suzhou_noodle_alley": {
+    "area": "day_suzhou_noodle_alley",
+    "room": "SUZHOU  •  OLD TOWN ALLEY",
+    "objective": "Follow Tao through the lanes",
+    "spawn": [
+      114,
+      1008
+    ],
+    "target": [
+      1936,
+      869
+    ],
+    "exits": [
+      {
+        "x": 67,
+        "y": 1008,
+        "to": "together"
+      }
+    ],
+    "beats": [],
+    "next": "suzhou_market"
+  },
   "suzhou_market": {
     "area": "day_suzhou_market",
-    "room": "SHUANGTA MARKET  •  NOODLE SHOP",
+    "room": "SUZHOU  •  FAMILY NOODLE SHOP",
     "objective": "Listen to customers and order Suzhou noodles",
     "spawn": [
       320,
@@ -1898,7 +2067,7 @@
       320,
       192
     ],
-    "host": "NOODLE SELLER",
+    "host": "AUNTIE · COOK",
     "repeat": "Enjoy the noodles! The lane on the right leads toward the garden.",
     "exits": [
       {
@@ -1959,6 +2128,11 @@
       [
         "words",
         "想"
+      ],
+      [
+        "say",
+        "LIN TAO",
+        "The first customer used yào with a dish. Listen to the second: xiǎng comes before an action, like “eat”."
       ],
       [
         "line",
@@ -2036,7 +2210,7 @@
     "tea": [
       [
         "say",
-        "NOODLE SELLER",
+        "AUNTIE · COOK",
         "Thirsty? There’s a pot on the counter."
       ],
       [
@@ -2097,7 +2271,7 @@
       ],
       [
         "say",
-        "NOODLE SELLER",
+        "AUNTIE · COOK",
         "Try our Suzhou-style noodles. Here’s the menu name."
       ],
       [
@@ -2132,7 +2306,7 @@
       ],
       [
         "line",
-        "NOODLE SELLER",
+        "AUNTIE · COOK",
         [
           "三",
           "碗",
@@ -2149,6 +2323,9 @@
         "say",
         "LIN TAO",
         "One bowl for you, two for me. What? I skipped lunch!"
+      ],
+      [
+        "noodle_feast"
       ],
       [
         "compose",
@@ -2174,8 +2351,16 @@
       ],
       [
         "say",
-        "NOODLE SELLER",
+        "AUNTIE · COOK",
         "Coming right up. The lane on the right leads toward the garden."
+      ],
+      [
+        "noodle_cook",
+        "AUNTIE · COOK",
+        "The broth’s just off the stove. Watch your first sip.",
+        "热",
+        "From the steaming bowl, how do you say ‘hot’ in Mandarin?",
+        "Practise with Auntie"
       ]
     ],
     "followup_objective": "Return to the noodle counter when ready to order"
@@ -2257,11 +2442,11 @@
       [
         "say",
         "GARDEN VISITOR",
-        "The first part means I; the second part marks a group. Together they mean we."
+        "Add the group ending to ‘I’ for ‘we’. Imagine you’re back in Shanghai, planning a trip together."
       ],
       [
         "line",
-        "YOU",
+        "YOU   ·   PRACTISING",
         [
           "我们",
           "去",
@@ -2272,7 +2457,7 @@
       ],
       [
         "compose",
-        "We're going to Suzhou.",
+        "Two friends at Hongqiao: “We’re going to Suzhou.”",
         [
           "我们",
           "去",
@@ -2608,7 +2793,7 @@
   "suzhou_information": {
     "area": "day_suzhou_information",
     "room": "SUZHOU STATION  •  INFORMATION",
-    "objective": "Check the station information or return to the platform",
+    "objective": "Ask at the information desk or return to the platform",
     "spawn": [
       550,
       263
@@ -2620,10 +2805,15 @@
     "intro": [
       [
         "thought",
-        "The staff point towards the exit upstairs."
+        "I could ask where the exit is before going back to the platform."
       ]
     ],
     "beats": [
+      [
+        "say",
+        "INFORMATION CLERK",
+        "Take the escalator up to the exit. The door on the right goes back to the platform."
+      ],
       [
         "if_known",
         "出口",
@@ -2642,7 +2832,7 @@
       ]
     ],
     "host": "INFORMATION",
-    "repeat": "The staff point towards the exit upstairs.",
+    "repeat": "The exit is upstairs. The door on the right leads back to the platform.",
     "next": "suzhou_station",
     "exits": [
       {
@@ -2826,7 +3016,7 @@
   "garden_rockery": {
     "area": "day_garden",
     "room": "YU GARDEN • GRAND ROCKERY",
-    "objective": "Explore the rockery and meet the guide",
+    "objective": "Follow the guide to the Grand Rockery",
     "target": [
       1000,
       252
@@ -2849,8 +3039,9 @@
           "很",
           "好看"
         ],
-        "Yu Garden · very · nice-looking",
-        "Yu Garden is lovely."
+        "Yu Garden · hěn · lovely",
+        "Yu Garden is lovely.",
+        "describing"
       ],
       [
         "order",
@@ -2865,7 +3056,7 @@
       [
         "say",
         "GARDEN GUIDE",
-        "These fish live here in the garden. The linking particle can connect a place to something associated with it, not just ownership."
+        "The fish belong here. Put de after the place to link it to the fish, just as you’d link an owner to a bag."
       ],
       [
         "line",
@@ -2877,16 +3068,6 @@
         ],
         "Yu Garden · linking · fish",
         "The fish at Yu Garden."
-      ],
-      [
-        "order",
-        "The fish at Yu Garden.",
-        [
-          "豫园",
-          "的",
-          "鱼"
-        ],
-        "的"
       ],
       [
         "order",
@@ -2904,7 +3085,7 @@
   "garden_jade": {
     "area": "day_garden",
     "room": "YU GARDEN • JADE ROCK",
-    "objective": "Find the Jade Rock and describe the view",
+    "objective": "Follow the guide to Jade Rock",
     "target": [
       1490,
       430
@@ -2912,7 +3093,7 @@
     "beats": [
       [
         "say",
-        "VISITOR",
+        "GARDEN GUIDE",
         "I love the shapes in these rocks. The holes and winding paths are part of the garden design."
       ],
       [
@@ -2921,14 +3102,15 @@
       ],
       [
         "line",
-        "VISITOR",
+        "GARDEN GUIDE",
         [
           "鱼",
           "很",
           "漂亮"
         ],
-        "fish · very · beautiful",
-        "The fish are beautiful."
+        "fish · hěn · beautiful",
+        "The fish are beautiful.",
+        "describing"
       ],
       [
         "order",
@@ -2938,16 +3120,16 @@
           "很",
           "漂亮"
         ],
-        "漂亮"
+        "很"
       ],
       [
         "say",
-        "VISITOR",
-        "Put a description before the linking particle and the noun after it. Compare the full sentence with the noun phrase."
+        "GARDEN GUIDE",
+        "“The fish are beautiful” is a sentence. For just “beautiful fish”, put the description first, then de, then the fish."
       ],
       [
         "line",
-        "VISITOR",
+        "GARDEN GUIDE",
         [
           "漂亮",
           "的",
@@ -2983,7 +3165,7 @@
   "garden_pavilion": {
     "area": "day_garden",
     "room": "YU GARDEN • INNER GARDEN",
-    "objective": "Find the Inner Garden pavilion",
+    "objective": "Follow the guide to the pavilion",
     "target": [
       2050,
       660
@@ -2991,7 +3173,7 @@
     "beats": [
       [
         "say",
-        "GARDEN VISITOR",
+        "GARDEN GUIDE",
         "It's a lovely spot for a photo. What would you tell Tao about the fish?"
       ],
       [
@@ -3042,7 +3224,7 @@
       ],
       [
         "say",
-        "GARDEN VISITOR",
+        "GARDEN GUIDE",
         "The covered path leads to the exit. Enjoy the Bund!"
       ]
     ],
@@ -3409,6 +3591,11 @@
         "Ride a boat."
       ],
       [
+        "say",
+        "FERRY STAFF",
+        "Say how you’re travelling first. Then add qù and the place you’re going."
+      ],
+      [
         "line",
         "YOU",
         [
@@ -3436,7 +3623,7 @@
       ["river_crossing"],
       [
         "thought",
-        "The historic buildings drift away behind us. Pudong is getting closer."
+        "There’s our pier! The little le at the end tells me the situation has changed. We’re here now."
       ],
       [
         "words",
@@ -3525,10 +3712,10 @@
   "lujiazui_tower": {
     "area": "day_lujiazui",
     "room": "LUJIAZUI • PEARL TOWER PLAZA",
-    "objective": "Find the Oriental Pearl Tower entrance",
+    "objective": "Meet the guide at the Oriental Pearl viewing point",
     "target": [
-      1010,
-      255
+      851,
+      299
     ],
     "beats": [
       [
@@ -3562,7 +3749,56 @@
         "lujiazui_tower"
       ]
     ],
-    "next": "tower_ticket"
+    "next": "pearl_gate_approach"
+  },
+  "pearl_gate_approach": {
+    "area": "day_pearl_forecourt",
+    "room": "ORIENTAL PEARL · CITY PLAZA",
+    "objective": "Walk up the steps to Gate 1",
+    "target": [
+      384,
+      216
+    ],
+    "interaction_radius": 21,
+    "beats": [],
+    "next": "tower_ticket",
+    "spawn": [
+      384,
+      329
+    ],
+    "arrivals": {
+      "tower_ticket": [
+        384,
+        280
+      ],
+      "tower_lift": [
+        384,
+        280
+      ]
+    },
+    "exits": [
+      {
+        "to": "pearl_plaza_return",
+        "x": 384,
+        "y": 368
+      }
+    ]
+  },
+  "pearl_plaza_return": {
+    "area": "day_lujiazui",
+    "room": "LUJIAZUI · CENTURY AVENUE",
+    "objective": "Follow the path to the tower plaza",
+    "target": [
+      949,
+      240
+    ],
+    "interaction_radius": 24,
+    "beats": [],
+    "next": "pearl_gate_approach",
+    "spawn": [
+      949,
+      296
+    ]
   },
   "tower_ticket": {
     "area": "day_pearl_lobby",
@@ -3625,6 +3861,13 @@
     "spawn": [
       80,
       490
+    ],
+    "exits": [
+      {
+        "to": "pearl_gate_approach",
+        "x": 111,
+        "y": 534
+      }
     ]
   },
   "tower_lift": {
@@ -3647,7 +3890,20 @@
         "tower_lift"
       ]
     ],
-    "next": "tower_view"
+    "next": "tower_view",
+    "exits": [
+      {
+        "to": "pearl_gate_approach",
+        "x": 111,
+        "y": 534
+      }
+    ],
+    "arrivals": {
+      "pearl_gate_approach": [
+        80,
+        490
+      ]
+    }
   },
   "tower_view": {
     "area": "day_pearl_deck",
@@ -3670,8 +3926,9 @@
           "很",
           "漂亮"
         ],
-        "Shanghai · very · beautiful",
-        "Shanghai is beautiful."
+        "Shanghai · hěn · beautiful",
+        "Shanghai is beautiful.",
+        "describing"
       ],
       [
         "order",
@@ -3809,18 +4066,11 @@
     ]
   },
   "west_transfer": {
-    "area": "day_hall",
-    "room": "EAST NANJING ROAD • LINE 10 TRANSFER",
-    "objective": "Continue to the Line 10 platform for Hongqiao",
-    "spawn": [
-      412,
-      254
-    ],
-    "target": [
-      565,
-      231
-    ],
-    "reader": "open",
+    "area": "day_nanjing_transfer",
+    "room": "EAST NANJING RD  •  TRANSFER",
+    "objective": "Follow Line 10 signs within the paid area",
+    "spawn": [77, 248],
+    "target": [552, 230],
     "beats": [
       [
         "thought",
@@ -3833,5 +4083,35 @@
       ]
     ],
     "next": "west"
+  },
+  "yuyuan_arrival_platform": {
+    "area": "day_yuyuan_arrival_platform",
+    "room": "YUYUAN GARDEN  •  LINE 10 PLATFORM",
+    "objective": "Follow signs upstairs to Exit 3",
+    "spawn": [
+      77,
+      248
+    ],
+    "target": [
+      548,
+      231
+    ],
+    "next": "yu_reader",
+    "beats": []
+  },
+  "hongqiao_arrival_platform": {
+    "area": "day_hongqiao_arrival_platform",
+    "room": "HONGQIAO RAILWAY STATION  •  LINE 10 PLATFORM",
+    "objective": "Go upstairs to the B1 metro exit",
+    "spawn": [
+      77,
+      248
+    ],
+    "target": [
+      548,
+      231
+    ],
+    "next": "rail_reader",
+    "beats": []
   }
 }

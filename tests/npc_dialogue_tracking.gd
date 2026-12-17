@@ -12,7 +12,19 @@ func _test() -> void:
 		quit(2)
 		return
 	var catalog := Catalog.new()
-	assert(catalog.entries.size()==47)
+	# The catalogue now spans multiple chapters. Check every registered
+	# collection rather than pinning the count to the original 47 entries.
+	var expected := 0
+	var manifest: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(Catalog.MANIFEST))
+	for source in manifest.sources:
+		var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(source.path))
+		if source.has("nested"):
+			for room in data.values():
+				expected += room.get(source.nested,[]).size()
+		else:
+			for collection in source.collections:
+				expected += data[collection].size()
+	assert(expected>=47 and catalog.entries.size()==expected)
 	var book := Book.new()
 	assert(book.coverage().total==300)
 	book.learn("水")
@@ -50,11 +62,13 @@ func _test() -> void:
 	host.select("pudong_terminal")
 	assert(host.crowd_nodes("terminal").size()==8)
 	assert(host.dialogue_node("boss.S08")!=null)
-	var object = host.nearby_object_bubble("S02",Vector2(62,219))
+	assert(host.nearby_object_bubble("S02",Vector2(62,219))==null)
+	assert(host.nearby_object_bubble("S02-water",Vector2(62,219))==null)
+	var object = host.nearby_object_bubble("S02-water",Vector2(1634,220))
 	assert(object!=null and object.vocabulary_word=="椅子")
 	object.position.x += 100
-	assert(host.nearby_object_bubble("S02",Vector2(62,219))==null)
-	assert(host.nearby_object_bubble("S02",Vector2(162,219))==object)
+	assert(host.nearby_object_bubble("S02-water",Vector2(1634,220))==null)
+	assert(host.nearby_object_bubble("S02-water",Vector2(1734,220))==object)
 	host.free()
 	print("NPC catalogue, native placement and learning progress smoke test passed")
 	quit()

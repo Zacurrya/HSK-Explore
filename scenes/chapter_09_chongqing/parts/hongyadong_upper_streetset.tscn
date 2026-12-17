@@ -1,0 +1,4691 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/props/chongqing_streets/brick.png" id="brick"]
+[ext_resource type="Texture2D" path="res://assets/art/props/chongqing_streets/cliff.png" id="cliff"]
+[ext_resource type="Texture2D" path="res://assets/art/props/chongqing_streets/plaster.png" id="plaster"]
+[ext_resource type="Texture2D" path="res://assets/art/props/chongqing_streets/tile.png" id="tile"]
+[ext_resource type="Texture2D" path="res://assets/art/props/chongqing_streets/wood.png" id="wood"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_474d5c"]
+shading_mode = 0
+albedo_color = Color(0.27843, 0.30196, 0.36078, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_9b7673"]
+shading_mode = 0
+albedo_color = Color(0.60784, 0.46275, 0.45098, 1)
+albedo_texture = ExtResource("plaster")
+texture_filter = 0
+uv1_triplanar = true
+uv1_scale = Vector3(0.9, 0.9, 0.9)
+
+[sub_resource type="StandardMaterial3D" id="Mat_624448"]
+shading_mode = 0
+albedo_color = Color(0.38431, 0.26667, 0.28235, 1)
+albedo_texture = ExtResource("wood")
+texture_filter = 0
+uv1_triplanar = true
+uv1_scale = Vector3(0.9, 0.9, 0.9)
+
+[sub_resource type="StandardMaterial3D" id="Mat_4f4453"]
+shading_mode = 0
+albedo_color = Color(0.30980, 0.26667, 0.32549, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_c7a878"]
+shading_mode = 0
+albedo_color = Color(0.78039, 0.65882, 0.47059, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_9a8470"]
+shading_mode = 0
+albedo_color = Color(0.60392, 0.51765, 0.43922, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_3f4149"]
+shading_mode = 0
+albedo_color = Color(0.24706, 0.25490, 0.28627, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_daab65"]
+shading_mode = 0
+albedo_color = Color(0.85490, 0.67059, 0.39608, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_ffe09a"]
+shading_mode = 0
+albedo_color = Color(1.00000, 0.87843, 0.60392, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_905c50"]
+shading_mode = 0
+albedo_color = Color(0.56471, 0.36078, 0.31373, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_977464"]
+shading_mode = 0
+albedo_color = Color(0.59216, 0.45490, 0.39216, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_53566c"]
+shading_mode = 0
+albedo_color = Color(0.32549, 0.33725, 0.42353, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_6a7089"]
+shading_mode = 0
+albedo_color = Color(0.41569, 0.43922, 0.53725, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_80564e"]
+shading_mode = 0
+albedo_color = Color(0.50196, 0.33725, 0.30588, 1)
+albedo_texture = ExtResource("wood")
+texture_filter = 0
+uv1_triplanar = true
+uv1_scale = Vector3(0.9, 0.9, 0.9)
+
+[sub_resource type="StandardMaterial3D" id="Mat_53566a"]
+shading_mode = 0
+albedo_color = Color(0.32549, 0.33725, 0.41569, 1)
+albedo_texture = ExtResource("cliff")
+texture_filter = 0
+uv1_triplanar = true
+uv1_scale = Vector3(0.9, 0.9, 0.9)
+
+[sub_resource type="StandardMaterial3D" id="Mat_b08266"]
+shading_mode = 0
+albedo_color = Color(0.69020, 0.50980, 0.40000, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_8e6154"]
+shading_mode = 0
+albedo_color = Color(0.55686, 0.38039, 0.32941, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_986454"]
+shading_mode = 0
+albedo_color = Color(0.59608, 0.39216, 0.32941, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_bbb0a1"]
+shading_mode = 0
+albedo_color = Color(0.73333, 0.69020, 0.63137, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_46506c"]
+shading_mode = 0
+albedo_color = Color(0.27451, 0.31373, 0.42353, 1)
+albedo_texture = ExtResource("tile")
+texture_filter = 0
+uv1_triplanar = true
+uv1_scale = Vector3(0.9, 0.9, 0.9)
+
+[sub_resource type="StandardMaterial3D" id="Mat_535d70"]
+shading_mode = 0
+albedo_color = Color(0.32549, 0.36471, 0.43922, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_677087"]
+shading_mode = 0
+albedo_color = Color(0.40392, 0.43922, 0.52941, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_323a4b"]
+shading_mode = 0
+albedo_color = Color(0.19608, 0.22745, 0.29412, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_7f7e8a"]
+shading_mode = 0
+albedo_color = Color(0.49804, 0.49412, 0.54118, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_333c4b"]
+shading_mode = 0
+albedo_color = Color(0.20000, 0.23529, 0.29412, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_69554e"]
+shading_mode = 0
+albedo_color = Color(0.41176, 0.33333, 0.30588, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_8d494c"]
+shading_mode = 0
+albedo_color = Color(0.55294, 0.28627, 0.29804, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_d27750"]
+shading_mode = 0
+albedo_color = Color(0.82353, 0.46667, 0.31373, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_91909a"]
+shading_mode = 0
+albedo_color = Color(0.56863, 0.56471, 0.60392, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_6a697d"]
+shading_mode = 0
+albedo_color = Color(0.41569, 0.41176, 0.49020, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_777b88"]
+shading_mode = 0
+albedo_color = Color(0.46667, 0.48235, 0.53333, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_77758a"]
+shading_mode = 0
+albedo_color = Color(0.46667, 0.45882, 0.54118, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_495063"]
+shading_mode = 0
+albedo_color = Color(0.28627, 0.31373, 0.38824, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_4c5368"]
+shading_mode = 0
+albedo_color = Color(0.29804, 0.32549, 0.40784, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_586581"]
+shading_mode = 0
+albedo_color = Color(0.34510, 0.39608, 0.50588, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_626477"]
+shading_mode = 0
+albedo_color = Color(0.38431, 0.39216, 0.46667, 1)
+albedo_texture = ExtResource("brick")
+texture_filter = 0
+uv1_triplanar = true
+uv1_scale = Vector3(0.9, 0.9, 0.9)
+
+[sub_resource type="StandardMaterial3D" id="Mat_7b7884"]
+shading_mode = 0
+albedo_color = Color(0.48235, 0.47059, 0.51765, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_586174"]
+shading_mode = 0
+albedo_color = Color(0.34510, 0.38039, 0.45490, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_3d485b"]
+shading_mode = 0
+albedo_color = Color(0.23922, 0.28235, 0.35686, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_4c4f66"]
+shading_mode = 0
+albedo_color = Color(0.29804, 0.30980, 0.40000, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_464958"]
+shading_mode = 0
+albedo_color = Color(0.27451, 0.28627, 0.34510, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_48495d"]
+shading_mode = 0
+albedo_color = Color(0.28235, 0.28627, 0.36471, 1)
+
+[sub_resource type="BoxMesh" id="Box_0"]
+size = Vector3(3.75, 0.21875, 0.40625)
+
+[sub_resource type="BoxMesh" id="Box_1"]
+size = Vector3(3.25, 1.6875, 0.78125)
+
+[sub_resource type="BoxMesh" id="Box_2"]
+size = Vector3(0.15625, 1.6875, 0.84375)
+
+[sub_resource type="BoxMesh" id="Box_3"]
+size = Vector3(0.15625, 1.6875, 0.9375)
+
+[sub_resource type="BoxMesh" id="Box_4"]
+size = Vector3(0.78125, 1.5312, 0.3125)
+
+[sub_resource type="BoxMesh" id="Box_5"]
+size = Vector3(0.0625, 0.078125, 0.1875)
+
+[sub_resource type="BoxMesh" id="Box_6"]
+size = Vector3(0.75, 0.09375, 0.5)
+
+[sub_resource type="BoxMesh" id="Box_7"]
+size = Vector3(0.65625, 0.875, 0.25)
+
+[sub_resource type="BoxMesh" id="Box_8"]
+size = Vector3(0.5625, 0.78125, 0.125)
+
+[sub_resource type="BoxMesh" id="Box_9"]
+size = Vector3(0.5, 0.04375, 0.125)
+
+[sub_resource type="BoxMesh" id="Box_10"]
+size = Vector3(0.03125, 0.84375, 0.1875)
+
+[sub_resource type="BoxMesh" id="Box_11"]
+size = Vector3(0.71875, 0.0625, 0.3125)
+
+[sub_resource type="BoxMesh" id="Box_12"]
+size = Vector3(3.4062, 0.125, 1.0312)
+
+[sub_resource type="BoxMesh" id="Box_13"]
+size = Vector3(0.53125, 0.75, 0.25)
+
+[sub_resource type="BoxMesh" id="Box_14"]
+size = Vector3(0.4375, 0.65625, 0.125)
+
+[sub_resource type="BoxMesh" id="Box_15"]
+size = Vector3(0.375, 0.04375, 0.125)
+
+[sub_resource type="BoxMesh" id="Box_16"]
+size = Vector3(0.03125, 0.71875, 0.1875)
+
+[sub_resource type="BoxMesh" id="Box_17"]
+size = Vector3(0.59375, 0.0625, 0.3125)
+
+[sub_resource type="BoxMesh" id="Box_18"]
+size = Vector3(3.625, 0.09375, 1.2812)
+
+[sub_resource type="BoxMesh" id="Box_19"]
+size = Vector3(3.5, 0.10938, 0.40625)
+
+[sub_resource type="BoxMesh" id="Box_20"]
+size = Vector3(3.5, 0.078125, 0.25)
+
+[sub_resource type="BoxMesh" id="Box_21"]
+size = Vector3(3.5, 0.046875, 0.25)
+
+[sub_resource type="BoxMesh" id="Box_22"]
+size = Vector3(0.08125, 0.4375, 0.28125)
+
+[sub_resource type="BoxMesh" id="Box_23"]
+size = Vector3(0.13125, 0.09375, 0.3125)
+
+[sub_resource type="BoxMesh" id="Box_25"]
+size = Vector3(3.0966, 0.04375, 0.5625)
+
+[sub_resource type="BoxMesh" id="Box_26"]
+size = Vector3(2.4773, 0.04375, 0.5625)
+
+[sub_resource type="BoxMesh" id="Box_27"]
+size = Vector3(1.858, 0.04375, 0.5625)
+
+[sub_resource type="BoxMesh" id="Box_28"]
+size = Vector3(1.2386, 0.04375, 0.5625)
+
+[sub_resource type="BoxMesh" id="Box_29"]
+size = Vector3(0.61932, 0.04375, 0.5625)
+
+[sub_resource type="BoxMesh" id="Box_30"]
+size = Vector3(3.5938, 0.10312, 1.125)
+
+[sub_resource type="BoxMesh" id="Box_31"]
+size = Vector3(3.4375, 0.04375, 1.0625)
+
+[sub_resource type="BoxMesh" id="Box_32"]
+size = Vector3(0.3125, 0.090625, 0.4375)
+
+[sub_resource type="BoxMesh" id="Box_33"]
+size = Vector3(3.4062, 0.125, 0.34375)
+
+[sub_resource type="BoxMesh" id="Box_34"]
+size = Vector3(0.09375, 0.125, 0.1875)
+
+[sub_resource type="BoxMesh" id="Box_35"]
+size = Vector3(0.125, 0.3125, 0.25)
+
+[sub_resource type="BoxMesh" id="Box_37"]
+size = Vector3(3.875, 0.21875, 0.40625)
+
+[sub_resource type="BoxMesh" id="Box_38"]
+size = Vector3(3.375, 1.5625, 0.78125)
+
+[sub_resource type="BoxMesh" id="Box_39"]
+size = Vector3(0.15625, 1.5625, 0.84375)
+
+[sub_resource type="BoxMesh" id="Box_40"]
+size = Vector3(0.15625, 1.5625, 0.9375)
+
+[sub_resource type="BoxMesh" id="Box_41"]
+size = Vector3(0.78125, 1.4062, 0.3125)
+
+[sub_resource type="BoxMesh" id="Box_42"]
+size = Vector3(3.5312, 0.125, 1.0312)
+
+[sub_resource type="BoxMesh" id="Box_43"]
+size = Vector3(3.75, 0.09375, 1.2812)
+
+[sub_resource type="BoxMesh" id="Box_44"]
+size = Vector3(3.625, 0.10938, 0.40625)
+
+[sub_resource type="BoxMesh" id="Box_45"]
+size = Vector3(3.625, 0.078125, 0.25)
+
+[sub_resource type="BoxMesh" id="Box_46"]
+size = Vector3(3.625, 0.046875, 0.25)
+
+[sub_resource type="BoxMesh" id="Box_48"]
+size = Vector3(3.2102, 0.04375, 0.5625)
+
+[sub_resource type="BoxMesh" id="Box_49"]
+size = Vector3(2.5682, 0.04375, 0.5625)
+
+[sub_resource type="BoxMesh" id="Box_50"]
+size = Vector3(1.9261, 0.04375, 0.5625)
+
+[sub_resource type="BoxMesh" id="Box_51"]
+size = Vector3(1.2841, 0.04375, 0.5625)
+
+[sub_resource type="BoxMesh" id="Box_52"]
+size = Vector3(0.64205, 0.04375, 0.5625)
+
+[sub_resource type="BoxMesh" id="Box_53"]
+size = Vector3(3.7188, 0.10312, 1.125)
+
+[sub_resource type="BoxMesh" id="Box_54"]
+size = Vector3(3.5625, 0.04375, 1.0625)
+
+[sub_resource type="BoxMesh" id="Box_55"]
+size = Vector3(3.5312, 0.125, 0.34375)
+
+[sub_resource type="BoxMesh" id="Box_56"]
+size = Vector3(4.25, 0.21875, 0.40625)
+
+[sub_resource type="BoxMesh" id="Box_57"]
+size = Vector3(3.75, 1.625, 0.78125)
+
+[sub_resource type="BoxMesh" id="Box_58"]
+size = Vector3(0.15625, 1.625, 0.84375)
+
+[sub_resource type="BoxMesh" id="Box_59"]
+size = Vector3(0.15625, 1.625, 0.9375)
+
+[sub_resource type="BoxMesh" id="Box_60"]
+size = Vector3(0.78125, 1.4688, 0.3125)
+
+[sub_resource type="BoxMesh" id="Box_61"]
+size = Vector3(3.9062, 0.125, 1.0312)
+
+[sub_resource type="BoxMesh" id="Box_62"]
+size = Vector3(4.125, 0.09375, 1.2812)
+
+[sub_resource type="BoxMesh" id="Box_63"]
+size = Vector3(4, 0.10938, 0.40625)
+
+[sub_resource type="BoxMesh" id="Box_64"]
+size = Vector3(4, 0.078125, 0.25)
+
+[sub_resource type="BoxMesh" id="Box_65"]
+size = Vector3(4, 0.046875, 0.25)
+
+[sub_resource type="BoxMesh" id="Box_67"]
+size = Vector3(3.5511, 0.04375, 0.5625)
+
+[sub_resource type="BoxMesh" id="Box_68"]
+size = Vector3(2.8409, 0.04375, 0.5625)
+
+[sub_resource type="BoxMesh" id="Box_69"]
+size = Vector3(2.1307, 0.04375, 0.5625)
+
+[sub_resource type="BoxMesh" id="Box_70"]
+size = Vector3(1.4205, 0.04375, 0.5625)
+
+[sub_resource type="BoxMesh" id="Box_71"]
+size = Vector3(0.71023, 0.04375, 0.5625)
+
+[sub_resource type="BoxMesh" id="Box_72"]
+size = Vector3(4.0938, 0.10312, 1.125)
+
+[sub_resource type="BoxMesh" id="Box_73"]
+size = Vector3(3.9375, 0.04375, 1.0625)
+
+[sub_resource type="BoxMesh" id="Box_74"]
+size = Vector3(3.9062, 0.125, 0.34375)
+
+[sub_resource type="BoxMesh" id="Box_75"]
+size = Vector3(3.25, 0.21875, 0.40625)
+
+[sub_resource type="BoxMesh" id="Box_76"]
+size = Vector3(2.75, 1.5625, 0.78125)
+
+[sub_resource type="BoxMesh" id="Box_77"]
+size = Vector3(2.9062, 0.125, 1.0312)
+
+[sub_resource type="BoxMesh" id="Box_78"]
+size = Vector3(3.125, 0.09375, 1.2812)
+
+[sub_resource type="BoxMesh" id="Box_79"]
+size = Vector3(3, 0.10938, 0.40625)
+
+[sub_resource type="BoxMesh" id="Box_80"]
+size = Vector3(3, 0.078125, 0.25)
+
+[sub_resource type="BoxMesh" id="Box_81"]
+size = Vector3(3, 0.046875, 0.25)
+
+[sub_resource type="BoxMesh" id="Box_83"]
+size = Vector3(2.642, 0.04375, 0.5625)
+
+[sub_resource type="BoxMesh" id="Box_84"]
+size = Vector3(2.1136, 0.04375, 0.5625)
+
+[sub_resource type="BoxMesh" id="Box_85"]
+size = Vector3(1.5852, 0.04375, 0.5625)
+
+[sub_resource type="BoxMesh" id="Box_86"]
+size = Vector3(1.0568, 0.04375, 0.5625)
+
+[sub_resource type="BoxMesh" id="Box_87"]
+size = Vector3(0.52841, 0.04375, 0.5625)
+
+[sub_resource type="BoxMesh" id="Box_88"]
+size = Vector3(3.0938, 0.10312, 1.125)
+
+[sub_resource type="BoxMesh" id="Box_89"]
+size = Vector3(2.9375, 0.04375, 1.0625)
+
+[sub_resource type="BoxMesh" id="Box_90"]
+size = Vector3(2.9062, 0.125, 0.34375)
+
+[sub_resource type="BoxMesh" id="Box_91"]
+size = Vector3(4.5938, 0.21875, 0.40625)
+
+[sub_resource type="BoxMesh" id="Box_92"]
+size = Vector3(4.0938, 1.625, 0.78125)
+
+[sub_resource type="BoxMesh" id="Box_93"]
+size = Vector3(4.25, 0.125, 1.0312)
+
+[sub_resource type="BoxMesh" id="Box_94"]
+size = Vector3(4.1875, 0.09375, 1)
+
+[sub_resource type="BoxMesh" id="Box_96"]
+size = Vector3(3.8636, 0.04375, 0.5625)
+
+[sub_resource type="BoxMesh" id="Box_97"]
+size = Vector3(3.0909, 0.04375, 0.5625)
+
+[sub_resource type="BoxMesh" id="Box_98"]
+size = Vector3(2.3182, 0.04375, 0.5625)
+
+[sub_resource type="BoxMesh" id="Box_99"]
+size = Vector3(1.5455, 0.04375, 0.5625)
+
+[sub_resource type="BoxMesh" id="Box_100"]
+size = Vector3(0.77273, 0.04375, 0.5625)
+
+[sub_resource type="BoxMesh" id="Box_101"]
+size = Vector3(4.4375, 0.10312, 1.125)
+
+[sub_resource type="BoxMesh" id="Box_102"]
+size = Vector3(4.2812, 0.04375, 1.0625)
+
+[sub_resource type="BoxMesh" id="Box_103"]
+size = Vector3(0.34375, 0.125, 0.34375)
+
+[sub_resource type="BoxMesh" id="Box_104"]
+size = Vector3(5.8438, 0.10938, 0.40625)
+
+[sub_resource type="BoxMesh" id="Box_105"]
+size = Vector3(5.8438, 0.078125, 0.25)
+
+[sub_resource type="BoxMesh" id="Box_106"]
+size = Vector3(5.8438, 0.046875, 0.25)
+
+[sub_resource type="BoxMesh" id="Box_107"]
+size = Vector3(14.719, 0.10938, 0.40625)
+
+[sub_resource type="BoxMesh" id="Box_108"]
+size = Vector3(14.719, 0.078125, 0.25)
+
+[sub_resource type="BoxMesh" id="Box_109"]
+size = Vector3(14.719, 0.046875, 0.25)
+
+[sub_resource type="BoxMesh" id="Box_110"]
+size = Vector3(5.5625, 0.10938, 0.40625)
+
+[sub_resource type="BoxMesh" id="Box_111"]
+size = Vector3(5.5625, 0.078125, 0.25)
+
+[sub_resource type="BoxMesh" id="Box_112"]
+size = Vector3(5.5625, 0.046875, 0.25)
+
+[sub_resource type="BoxMesh" id="Box_113"]
+size = Vector3(10.562, 0.8125, 0.75)
+
+[sub_resource type="BoxMesh" id="Box_114"]
+size = Vector3(10.688, 0.15625, 1)
+
+[sub_resource type="BoxMesh" id="Box_115"]
+size = Vector3(10.562, 0.15625, 0.71875)
+
+[sub_resource type="BoxMesh" id="Box_116"]
+size = Vector3(10.562, 0.03125, 0.71875)
+
+[sub_resource type="BoxMesh" id="Box_117"]
+size = Vector3(0.046875, 0.25, 0.71875)
+
+[sub_resource type="BoxMesh" id="Box_118"]
+size = Vector3(11.5, 0.8125, 0.75)
+
+[sub_resource type="BoxMesh" id="Box_119"]
+size = Vector3(11.625, 0.15625, 1)
+
+[sub_resource type="BoxMesh" id="Box_120"]
+size = Vector3(11.5, 0.15625, 0.71875)
+
+[sub_resource type="BoxMesh" id="Box_121"]
+size = Vector3(11.5, 0.03125, 0.71875)
+
+[sub_resource type="BoxMesh" id="Box_122"]
+size = Vector3(9.7188, 0.6875, 0.75)
+
+[sub_resource type="BoxMesh" id="Box_123"]
+size = Vector3(9.8438, 0.15625, 1)
+
+[sub_resource type="BoxMesh" id="Box_124"]
+size = Vector3(9.7188, 0.15625, 0.71875)
+
+[sub_resource type="BoxMesh" id="Box_125"]
+size = Vector3(9.7188, 0.03125, 0.71875)
+
+[sub_resource type="BoxMesh" id="Box_126"]
+size = Vector3(10.281, 0.10938, 0.40625)
+
+[sub_resource type="BoxMesh" id="Box_127"]
+size = Vector3(10.281, 0.078125, 0.25)
+
+[sub_resource type="BoxMesh" id="Box_128"]
+size = Vector3(10.281, 0.046875, 0.25)
+
+[sub_resource type="BoxMesh" id="Box_129"]
+size = Vector3(11.188, 0.10938, 0.40625)
+
+[sub_resource type="BoxMesh" id="Box_130"]
+size = Vector3(11.188, 0.078125, 0.25)
+
+[sub_resource type="BoxMesh" id="Box_131"]
+size = Vector3(11.188, 0.046875, 0.25)
+
+[sub_resource type="BoxMesh" id="Box_132"]
+size = Vector3(9.6875, 0.10938, 0.40625)
+
+[sub_resource type="BoxMesh" id="Box_133"]
+size = Vector3(9.6875, 0.078125, 0.25)
+
+[sub_resource type="BoxMesh" id="Box_134"]
+size = Vector3(9.6875, 0.046875, 0.25)
+
+[sub_resource type="BoxMesh" id="Box_135"]
+size = Vector3(9.7812, 0.15625, 0.625)
+
+[sub_resource type="BoxMesh" id="Box_136"]
+size = Vector3(2.3438, 0.15625, 0.28125)
+
+[sub_resource type="BoxMesh" id="Box_137"]
+size = Vector3(1.2188, 0.0625, 0.03125)
+
+[sub_resource type="BoxMesh" id="Box_138"]
+size = Vector3(0.75, 0.0625, 0.03125)
+
+[sub_resource type="BoxMesh" id="Box_139"]
+size = Vector3(0.6875, 0.0625, 0.03125)
+
+[sub_resource type="BoxMesh" id="Box_140"]
+size = Vector3(1.7188, 0.0625, 0.03125)
+
+[sub_resource type="BoxMesh" id="Box_141"]
+size = Vector3(1.5, 0.0625, 0.03125)
+
+[sub_resource type="BoxMesh" id="Box_142"]
+size = Vector3(0.96875, 0.0625, 0.03125)
+
+[sub_resource type="BoxMesh" id="Box_143"]
+size = Vector3(1.1875, 0.0625, 0.03125)
+
+[sub_resource type="BoxMesh" id="Box_144"]
+size = Vector3(2.1875, 2.375, 0.46875)
+
+[sub_resource type="BoxMesh" id="Box_145"]
+size = Vector3(0.15625, 1.9375, 0.53125)
+
+[sub_resource type="BoxMesh" id="Box_146"]
+size = Vector3(1.5, 1.9688, 0.28125)
+
+[sub_resource type="BoxMesh" id="Box_147"]
+size = Vector3(0.0625, 1.9688, 0.3125)
+
+[sub_resource type="BoxMesh" id="Box_148"]
+size = Vector3(3.125, 0.75, 0.4375)
+
+[sub_resource type="BoxMesh" id="Box_149"]
+size = Vector3(0.125, 1.5625, 0.28125)
+
+[sub_resource type="BoxMesh" id="Box_150"]
+size = Vector3(2.25, 0.71875, 0.375)
+
+[sub_resource type="PrismMesh" id="Form_0"]
+size = Vector3(3.40625, 0.65625, 1.03125)
+
+[sub_resource type="SphereMesh" id="Form_1"]
+radius = 0.5
+height = 1.0
+radial_segments = 10
+rings = 5
+
+[sub_resource type="SphereMesh" id="Form_2"]
+radius = 0.5
+height = 1.0
+radial_segments = 10
+rings = 5
+
+[sub_resource type="PrismMesh" id="Form_3"]
+size = Vector3(3.53125, 0.65625, 1.03125)
+
+[sub_resource type="SphereMesh" id="Form_4"]
+radius = 0.5
+height = 1.0
+radial_segments = 10
+rings = 5
+
+[sub_resource type="SphereMesh" id="Form_5"]
+radius = 0.5
+height = 1.0
+radial_segments = 10
+rings = 5
+
+[sub_resource type="PrismMesh" id="Form_6"]
+size = Vector3(3.90625, 0.65625, 1.03125)
+
+[sub_resource type="SphereMesh" id="Form_7"]
+radius = 0.5
+height = 1.0
+radial_segments = 10
+rings = 5
+
+[sub_resource type="SphereMesh" id="Form_8"]
+radius = 0.5
+height = 1.0
+radial_segments = 10
+rings = 5
+
+[sub_resource type="PrismMesh" id="Form_9"]
+size = Vector3(2.90625, 0.65625, 1.03125)
+
+[sub_resource type="SphereMesh" id="Form_10"]
+radius = 0.5
+height = 1.0
+radial_segments = 10
+rings = 5
+
+[sub_resource type="SphereMesh" id="Form_11"]
+radius = 0.5
+height = 1.0
+radial_segments = 10
+rings = 5
+
+[sub_resource type="PrismMesh" id="Form_12"]
+size = Vector3(4.25000, 0.65625, 1.03125)
+
+[sub_resource type="SphereMesh" id="Form_13"]
+radius = 0.5
+height = 1.0
+radial_segments = 10
+rings = 5
+
+[sub_resource type="SphereMesh" id="Form_14"]
+radius = 0.5
+height = 1.0
+radial_segments = 10
+rings = 5
+
+[node name="ChongqingStreetSet" type="Node2D"]
+texture_filter = 1
+
+[node name="ViewportFrame" type="SubViewportContainer" parent="."]
+offset_right = 1024.0
+offset_bottom = 480.0
+mouse_filter = 2
+stretch = true
+stretch_shrink = 1
+
+[node name="Render" type="SubViewport" parent="ViewportFrame"]
+own_world_3d = true
+handle_input_locally = false
+size = Vector2i(1024, 480)
+transparent_bg = true
+render_target_update_mode = 1
+
+[node name="Set" type="Node3D" parent="ViewportFrame/Render"]
+
+[node name="Camera" type="Camera3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(0, 0, 52)
+rotation_degrees = Vector3(0, 0, 0)
+projection = 1
+size = 15.0
+current = true
+
+[node name="CangbaiLowHouseFootShadow" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-12.125, 0.625, 0.03125)
+cast_shadow = 0
+mesh = SubResource("Box_0")
+material_override = SubResource("Mat_474d5c")
+
+[node name="CangbaiLowHouseWall0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-12.25, 1.5625, 0)
+cast_shadow = 0
+mesh = SubResource("Box_1")
+material_override = SubResource("Mat_9b7673")
+
+[node name="CangbaiLowHouseFarJamb0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-13.781, 1.5625, 0.09375)
+cast_shadow = 0
+mesh = SubResource("Box_2")
+material_override = SubResource("Mat_624448")
+
+[node name="CangbaiLowHouseNearJamb0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-10.75, 1.5625, 0.09375)
+cast_shadow = 0
+mesh = SubResource("Box_3")
+material_override = SubResource("Mat_624448")
+
+[node name="CangbaiLowHouseThresholdDoor" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-13.062, 1.4844, 0.53125)
+cast_shadow = 0
+mesh = SubResource("Box_4")
+material_override = SubResource("Mat_4f4453")
+
+[node name="CangbaiLowHouseDoorHandle" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-12.844, 1.3125, 0.75)
+cast_shadow = 0
+mesh = SubResource("Box_5")
+material_override = SubResource("Mat_c7a878")
+
+[node name="CangbaiLowHouseDoorStep" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-13.062, 0.6875, 0.53125)
+cast_shadow = 0
+mesh = SubResource("Box_6")
+material_override = SubResource("Mat_9a8470")
+
+[node name="CangbaiLowHouseWindow0_2Frame" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-12.25, 1.5938, 0.59375)
+cast_shadow = 0
+mesh = SubResource("Box_7")
+material_override = SubResource("Mat_3f4149")
+
+[node name="CangbaiLowHouseWindow0_2Glass" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-12.25, 1.5938, 0.71875)
+cast_shadow = 0
+mesh = SubResource("Box_8")
+material_override = SubResource("Mat_daab65")
+
+[node name="CangbaiLowHouseWindow0_2Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-12.25, 1.75, 0.8125)
+cast_shadow = 0
+mesh = SubResource("Box_9")
+material_override = SubResource("Mat_ffe09a")
+
+[node name="CangbaiLowHouseWindow0_2Mullion" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-12.25, 1.5938, 0.84375)
+cast_shadow = 0
+mesh = SubResource("Box_10")
+material_override = SubResource("Mat_905c50")
+
+[node name="CangbaiLowHouseWindow0_2Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-12.25, 1.1406, 0.84375)
+cast_shadow = 0
+mesh = SubResource("Box_11")
+material_override = SubResource("Mat_977464")
+
+[node name="CangbaiLowHouseWindow0_3Frame" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-11.438, 1.5938, 0.59375)
+cast_shadow = 0
+mesh = SubResource("Box_7")
+material_override = SubResource("Mat_3f4149")
+
+[node name="CangbaiLowHouseWindow0_3Glass" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-11.438, 1.5938, 0.71875)
+cast_shadow = 0
+mesh = SubResource("Box_8")
+material_override = SubResource("Mat_53566c")
+
+[node name="CangbaiLowHouseWindow0_3Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-11.438, 1.75, 0.8125)
+cast_shadow = 0
+mesh = SubResource("Box_9")
+material_override = SubResource("Mat_6a7089")
+
+[node name="CangbaiLowHouseWindow0_3Mullion" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-11.438, 1.5938, 0.84375)
+cast_shadow = 0
+mesh = SubResource("Box_10")
+material_override = SubResource("Mat_905c50")
+
+[node name="CangbaiLowHouseWindow0_3Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-11.438, 1.1406, 0.84375)
+cast_shadow = 0
+mesh = SubResource("Box_11")
+material_override = SubResource("Mat_977464")
+
+[node name="CangbaiLowHouseFloorBeam0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-12.25, 0.71875, 0.34375)
+cast_shadow = 0
+mesh = SubResource("Box_12")
+material_override = SubResource("Mat_624448")
+
+[node name="CangbaiLowHouseWall1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-12.25, 3.25, 0)
+cast_shadow = 0
+mesh = SubResource("Box_1")
+material_override = SubResource("Mat_9b7673")
+
+[node name="CangbaiLowHouseFarJamb1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-13.781, 3.25, 0.09375)
+cast_shadow = 0
+mesh = SubResource("Box_2")
+material_override = SubResource("Mat_624448")
+
+[node name="CangbaiLowHouseNearJamb1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-10.75, 3.25, 0.09375)
+cast_shadow = 0
+mesh = SubResource("Box_3")
+material_override = SubResource("Mat_624448")
+
+[node name="CangbaiLowHouseWindow1_1Frame" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-13.062, 3.2812, 0.59375)
+cast_shadow = 0
+mesh = SubResource("Box_13")
+material_override = SubResource("Mat_3f4149")
+
+[node name="CangbaiLowHouseWindow1_1Glass" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-13.062, 3.2812, 0.71875)
+cast_shadow = 0
+mesh = SubResource("Box_14")
+material_override = SubResource("Mat_daab65")
+
+[node name="CangbaiLowHouseWindow1_1Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-13.062, 3.4125, 0.8125)
+cast_shadow = 0
+mesh = SubResource("Box_15")
+material_override = SubResource("Mat_ffe09a")
+
+[node name="CangbaiLowHouseWindow1_1Mullion" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-13.062, 3.2812, 0.84375)
+cast_shadow = 0
+mesh = SubResource("Box_16")
+material_override = SubResource("Mat_905c50")
+
+[node name="CangbaiLowHouseWindow1_1Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-13.062, 2.8906, 0.84375)
+cast_shadow = 0
+mesh = SubResource("Box_17")
+material_override = SubResource("Mat_977464")
+
+[node name="CangbaiLowHouseWindow1_2Frame" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-12.25, 3.2812, 0.59375)
+cast_shadow = 0
+mesh = SubResource("Box_13")
+material_override = SubResource("Mat_3f4149")
+
+[node name="CangbaiLowHouseWindow1_2Glass" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-12.25, 3.2812, 0.71875)
+cast_shadow = 0
+mesh = SubResource("Box_14")
+material_override = SubResource("Mat_53566c")
+
+[node name="CangbaiLowHouseWindow1_2Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-12.25, 3.4125, 0.8125)
+cast_shadow = 0
+mesh = SubResource("Box_15")
+material_override = SubResource("Mat_6a7089")
+
+[node name="CangbaiLowHouseWindow1_2Mullion" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-12.25, 3.2812, 0.84375)
+cast_shadow = 0
+mesh = SubResource("Box_16")
+material_override = SubResource("Mat_905c50")
+
+[node name="CangbaiLowHouseWindow1_2Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-12.25, 2.8906, 0.84375)
+cast_shadow = 0
+mesh = SubResource("Box_17")
+material_override = SubResource("Mat_977464")
+
+[node name="CangbaiLowHouseWindow1_3Frame" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-11.438, 3.2812, 0.59375)
+cast_shadow = 0
+mesh = SubResource("Box_13")
+material_override = SubResource("Mat_3f4149")
+
+[node name="CangbaiLowHouseWindow1_3Glass" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-11.438, 3.2812, 0.71875)
+cast_shadow = 0
+mesh = SubResource("Box_14")
+material_override = SubResource("Mat_daab65")
+
+[node name="CangbaiLowHouseWindow1_3Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-11.438, 3.4125, 0.8125)
+cast_shadow = 0
+mesh = SubResource("Box_15")
+material_override = SubResource("Mat_ffe09a")
+
+[node name="CangbaiLowHouseWindow1_3Mullion" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-11.438, 3.2812, 0.84375)
+cast_shadow = 0
+mesh = SubResource("Box_16")
+material_override = SubResource("Mat_905c50")
+
+[node name="CangbaiLowHouseWindow1_3Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-11.438, 2.8906, 0.84375)
+cast_shadow = 0
+mesh = SubResource("Box_17")
+material_override = SubResource("Mat_977464")
+
+[node name="CangbaiLowHouseFloorBeam1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-12.25, 2.4062, 0.34375)
+cast_shadow = 0
+mesh = SubResource("Box_12")
+material_override = SubResource("Mat_624448")
+
+[node name="CangbaiLowHouseBalconyWalk1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-12.25, 2.375, 0.71875)
+cast_shadow = 0
+mesh = SubResource("Box_18")
+material_override = SubResource("Mat_80564e")
+
+[node name="CangbaiLowHouseBalconyRails1Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-12.25, 2.375, 1)
+cast_shadow = 0
+mesh = SubResource("Box_19")
+material_override = SubResource("Mat_53566a")
+
+[node name="CangbaiLowHouseBalconyRails1UpperRail" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-12.25, 2.8125, 1.125)
+cast_shadow = 0
+mesh = SubResource("Box_20")
+material_override = SubResource("Mat_b08266")
+
+[node name="CangbaiLowHouseBalconyRails1LowerRail" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-12.25, 2.5938, 1.125)
+cast_shadow = 0
+mesh = SubResource("Box_21")
+material_override = SubResource("Mat_8e6154")
+
+[node name="CangbaiLowHouseBalconyRails1Post0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-14, 2.625, 1.1562)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_986454")
+
+[node name="CangbaiLowHouseBalconyRails1PostFinial0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-14, 2.8594, 1.1875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CangbaiLowHouseBalconyRails1Post1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-13.562, 2.625, 1.1562)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_986454")
+
+[node name="CangbaiLowHouseBalconyRails1Post2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-13, 2.625, 1.1562)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_986454")
+
+[node name="CangbaiLowHouseBalconyRails1Post3" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-12.438, 2.625, 1.1562)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_986454")
+
+[node name="CangbaiLowHouseBalconyRails1PostFinial3" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-12.438, 2.8594, 1.1875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CangbaiLowHouseBalconyRails1Post4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-11.875, 2.625, 1.1562)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_986454")
+
+[node name="CangbaiLowHouseBalconyRails1Post5" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-11.312, 2.625, 1.1562)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_986454")
+
+[node name="CangbaiLowHouseBalconyRails1Post6" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-10.5, 2.625, 1.1562)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_986454")
+
+[node name="CangbaiLowHouseBalconyRails1PostFinial6" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-10.5, 2.8594, 1.1875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CangbaiLowHouseRoofClayRoof" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-12.25, 4.2656, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Form_0")
+material_override = SubResource("Mat_46506c")
+
+[node name="CangbaiLowHouseRoofTileCoursing2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-12.25, 4, 0.9375)
+cast_shadow = 0
+mesh = SubResource("Box_25")
+material_override = SubResource("Mat_535d70")
+
+[node name="CangbaiLowHouseRoofTileCoursing6" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-12.25, 4.125, 0.9375)
+cast_shadow = 0
+mesh = SubResource("Box_26")
+material_override = SubResource("Mat_677087")
+
+[node name="CangbaiLowHouseRoofTileCoursing10" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-12.25, 4.25, 0.9375)
+cast_shadow = 0
+mesh = SubResource("Box_27")
+material_override = SubResource("Mat_535d70")
+
+[node name="CangbaiLowHouseRoofTileCoursing14" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-12.25, 4.375, 0.9375)
+cast_shadow = 0
+mesh = SubResource("Box_28")
+material_override = SubResource("Mat_535d70")
+
+[node name="CangbaiLowHouseRoofTileCoursing18" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-12.25, 4.5, 0.9375)
+cast_shadow = 0
+mesh = SubResource("Box_29")
+material_override = SubResource("Mat_677087")
+
+[node name="CangbaiLowHouseRoofDripEave" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-12.25, 3.9375, 0.8125)
+cast_shadow = 0
+mesh = SubResource("Box_30")
+material_override = SubResource("Mat_323a4b")
+
+[node name="CangbaiLowHouseRoofTileEndEdge" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-12.25, 3.9688, 0.96875)
+cast_shadow = 0
+mesh = SubResource("Box_31")
+material_override = SubResource("Mat_7f7e8a")
+
+[node name="CangbaiLowHouseRoofUpturnedGable-1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-14.078, 4.0625, 0.96875)
+rotation_degrees = Vector3(0, 0, 143.13)
+cast_shadow = 0
+mesh = SubResource("Box_32")
+material_override = SubResource("Mat_677087")
+
+[node name="CangbaiLowHouseRoofUpturnedGable1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-10.422, 4.0625, 0.96875)
+rotation_degrees = Vector3(0, 0, 36.87)
+cast_shadow = 0
+mesh = SubResource("Box_32")
+material_override = SubResource("Mat_677087")
+
+[node name="CangbaiLowHouseRoofRafterShadow" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-12.125, 3.8125, 0.9375)
+cast_shadow = 0
+mesh = SubResource("Box_33")
+material_override = SubResource("Mat_333c4b")
+
+[node name="CangbaiLowHouseRoofRafterEnd0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-13.385, 3.8125, 1.1562)
+cast_shadow = 0
+mesh = SubResource("Box_34")
+material_override = SubResource("Mat_69554e")
+
+[node name="CangbaiLowHouseRoofRafterEnd1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-12.818, 3.8125, 1.1562)
+cast_shadow = 0
+mesh = SubResource("Box_34")
+material_override = SubResource("Mat_69554e")
+
+[node name="CangbaiLowHouseRoofRafterEnd2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-12.25, 3.8125, 1.1562)
+cast_shadow = 0
+mesh = SubResource("Box_34")
+material_override = SubResource("Mat_69554e")
+
+[node name="CangbaiLowHouseRoofRafterEnd3" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-11.682, 3.8125, 1.1562)
+cast_shadow = 0
+mesh = SubResource("Box_34")
+material_override = SubResource("Mat_69554e")
+
+[node name="CangbaiLowHouseRoofRafterEnd4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-11.115, 3.8125, 1.1562)
+cast_shadow = 0
+mesh = SubResource("Box_34")
+material_override = SubResource("Mat_69554e")
+
+[node name="CangbaiLowHousePendant0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-13.594, 2.2188, 0.875)
+cast_shadow = 0
+mesh = SubResource("Box_35")
+material_override = SubResource("Mat_8d494c")
+
+[node name="CangbaiLowHouseLantern0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-13.594, 2.0938, 0.90625)
+cast_shadow = 0
+mesh = SubResource("Form_1")
+material_override = SubResource("Mat_d27750")
+scale = Vector3(0.18750, 0.18750, 0.15625)
+
+[node name="CangbaiLowHousePendant1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-10.875, 2.2188, 0.875)
+cast_shadow = 0
+mesh = SubResource("Box_35")
+material_override = SubResource("Mat_8d494c")
+
+[node name="CangbaiLowHouseLantern1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-10.875, 2.0938, 0.90625)
+cast_shadow = 0
+mesh = SubResource("Form_2")
+material_override = SubResource("Mat_d27750")
+scale = Vector3(0.18750, 0.18750, 0.15625)
+
+[node name="CangbaiRearShopFootShadow" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-2.375, 0.78125, 0.03125)
+cast_shadow = 0
+mesh = SubResource("Box_37")
+material_override = SubResource("Mat_474d5c")
+
+[node name="CangbaiRearShopWall0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-2.5, 1.6562, 0)
+cast_shadow = 0
+mesh = SubResource("Box_38")
+material_override = SubResource("Mat_9b7673")
+
+[node name="CangbaiRearShopFarJamb0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-4.0938, 1.6562, 0.09375)
+cast_shadow = 0
+mesh = SubResource("Box_39")
+material_override = SubResource("Mat_624448")
+
+[node name="CangbaiRearShopNearJamb0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-0.9375, 1.6562, 0.09375)
+cast_shadow = 0
+mesh = SubResource("Box_40")
+material_override = SubResource("Mat_624448")
+
+[node name="CangbaiRearShopThresholdDoor" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-3.3438, 1.5781, 0.53125)
+cast_shadow = 0
+mesh = SubResource("Box_41")
+material_override = SubResource("Mat_4f4453")
+
+[node name="CangbaiRearShopDoorHandle" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-3.125, 1.4688, 0.75)
+cast_shadow = 0
+mesh = SubResource("Box_5")
+material_override = SubResource("Mat_c7a878")
+
+[node name="CangbaiRearShopDoorStep" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-3.3438, 0.84375, 0.53125)
+cast_shadow = 0
+mesh = SubResource("Box_6")
+material_override = SubResource("Mat_9a8470")
+
+[node name="CangbaiRearShopWindow0_2Frame" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-2.5, 1.6875, 0.59375)
+cast_shadow = 0
+mesh = SubResource("Box_7")
+material_override = SubResource("Mat_3f4149")
+
+[node name="CangbaiRearShopWindow0_2Glass" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-2.5, 1.6875, 0.71875)
+cast_shadow = 0
+mesh = SubResource("Box_8")
+material_override = SubResource("Mat_daab65")
+
+[node name="CangbaiRearShopWindow0_2Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-2.5, 1.8438, 0.8125)
+cast_shadow = 0
+mesh = SubResource("Box_9")
+material_override = SubResource("Mat_ffe09a")
+
+[node name="CangbaiRearShopWindow0_2Mullion" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-2.5, 1.6875, 0.84375)
+cast_shadow = 0
+mesh = SubResource("Box_10")
+material_override = SubResource("Mat_905c50")
+
+[node name="CangbaiRearShopWindow0_2Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-2.5, 1.2344, 0.84375)
+cast_shadow = 0
+mesh = SubResource("Box_11")
+material_override = SubResource("Mat_977464")
+
+[node name="CangbaiRearShopWindow0_3Frame" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-1.6562, 1.6875, 0.59375)
+cast_shadow = 0
+mesh = SubResource("Box_7")
+material_override = SubResource("Mat_3f4149")
+
+[node name="CangbaiRearShopWindow0_3Glass" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-1.6562, 1.6875, 0.71875)
+cast_shadow = 0
+mesh = SubResource("Box_8")
+material_override = SubResource("Mat_53566c")
+
+[node name="CangbaiRearShopWindow0_3Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-1.6562, 1.8438, 0.8125)
+cast_shadow = 0
+mesh = SubResource("Box_9")
+material_override = SubResource("Mat_6a7089")
+
+[node name="CangbaiRearShopWindow0_3Mullion" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-1.6562, 1.6875, 0.84375)
+cast_shadow = 0
+mesh = SubResource("Box_10")
+material_override = SubResource("Mat_905c50")
+
+[node name="CangbaiRearShopWindow0_3Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-1.6562, 1.2344, 0.84375)
+cast_shadow = 0
+mesh = SubResource("Box_11")
+material_override = SubResource("Mat_977464")
+
+[node name="CangbaiRearShopFloorBeam0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-2.5, 0.875, 0.34375)
+cast_shadow = 0
+mesh = SubResource("Box_42")
+material_override = SubResource("Mat_624448")
+
+[node name="CangbaiRearShopWall1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-2.5, 3.2188, 0)
+cast_shadow = 0
+mesh = SubResource("Box_38")
+material_override = SubResource("Mat_9b7673")
+
+[node name="CangbaiRearShopFarJamb1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-4.0938, 3.2188, 0.09375)
+cast_shadow = 0
+mesh = SubResource("Box_39")
+material_override = SubResource("Mat_624448")
+
+[node name="CangbaiRearShopNearJamb1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-0.9375, 3.2188, 0.09375)
+cast_shadow = 0
+mesh = SubResource("Box_40")
+material_override = SubResource("Mat_624448")
+
+[node name="CangbaiRearShopWindow1_1Frame" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-3.3438, 3.25, 0.59375)
+cast_shadow = 0
+mesh = SubResource("Box_13")
+material_override = SubResource("Mat_3f4149")
+
+[node name="CangbaiRearShopWindow1_1Glass" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-3.3438, 3.25, 0.71875)
+cast_shadow = 0
+mesh = SubResource("Box_14")
+material_override = SubResource("Mat_daab65")
+
+[node name="CangbaiRearShopWindow1_1Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-3.3438, 3.3812, 0.8125)
+cast_shadow = 0
+mesh = SubResource("Box_15")
+material_override = SubResource("Mat_ffe09a")
+
+[node name="CangbaiRearShopWindow1_1Mullion" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-3.3438, 3.25, 0.84375)
+cast_shadow = 0
+mesh = SubResource("Box_16")
+material_override = SubResource("Mat_905c50")
+
+[node name="CangbaiRearShopWindow1_1Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-3.3438, 2.8594, 0.84375)
+cast_shadow = 0
+mesh = SubResource("Box_17")
+material_override = SubResource("Mat_977464")
+
+[node name="CangbaiRearShopWindow1_2Frame" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-2.5, 3.25, 0.59375)
+cast_shadow = 0
+mesh = SubResource("Box_13")
+material_override = SubResource("Mat_3f4149")
+
+[node name="CangbaiRearShopWindow1_2Glass" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-2.5, 3.25, 0.71875)
+cast_shadow = 0
+mesh = SubResource("Box_14")
+material_override = SubResource("Mat_53566c")
+
+[node name="CangbaiRearShopWindow1_2Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-2.5, 3.3812, 0.8125)
+cast_shadow = 0
+mesh = SubResource("Box_15")
+material_override = SubResource("Mat_6a7089")
+
+[node name="CangbaiRearShopWindow1_2Mullion" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-2.5, 3.25, 0.84375)
+cast_shadow = 0
+mesh = SubResource("Box_16")
+material_override = SubResource("Mat_905c50")
+
+[node name="CangbaiRearShopWindow1_2Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-2.5, 2.8594, 0.84375)
+cast_shadow = 0
+mesh = SubResource("Box_17")
+material_override = SubResource("Mat_977464")
+
+[node name="CangbaiRearShopWindow1_3Frame" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-1.6562, 3.25, 0.59375)
+cast_shadow = 0
+mesh = SubResource("Box_13")
+material_override = SubResource("Mat_3f4149")
+
+[node name="CangbaiRearShopWindow1_3Glass" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-1.6562, 3.25, 0.71875)
+cast_shadow = 0
+mesh = SubResource("Box_14")
+material_override = SubResource("Mat_daab65")
+
+[node name="CangbaiRearShopWindow1_3Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-1.6562, 3.3812, 0.8125)
+cast_shadow = 0
+mesh = SubResource("Box_15")
+material_override = SubResource("Mat_ffe09a")
+
+[node name="CangbaiRearShopWindow1_3Mullion" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-1.6562, 3.25, 0.84375)
+cast_shadow = 0
+mesh = SubResource("Box_16")
+material_override = SubResource("Mat_905c50")
+
+[node name="CangbaiRearShopWindow1_3Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-1.6562, 2.8594, 0.84375)
+cast_shadow = 0
+mesh = SubResource("Box_17")
+material_override = SubResource("Mat_977464")
+
+[node name="CangbaiRearShopFloorBeam1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-2.5, 2.4375, 0.34375)
+cast_shadow = 0
+mesh = SubResource("Box_42")
+material_override = SubResource("Mat_624448")
+
+[node name="CangbaiRearShopBalconyWalk1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-2.5, 2.4062, 0.71875)
+cast_shadow = 0
+mesh = SubResource("Box_43")
+material_override = SubResource("Mat_80564e")
+
+[node name="CangbaiRearShopBalconyRails1Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-2.5, 2.4062, 1)
+cast_shadow = 0
+mesh = SubResource("Box_44")
+material_override = SubResource("Mat_53566a")
+
+[node name="CangbaiRearShopBalconyRails1UpperRail" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-2.5, 2.8438, 1.125)
+cast_shadow = 0
+mesh = SubResource("Box_45")
+material_override = SubResource("Mat_b08266")
+
+[node name="CangbaiRearShopBalconyRails1LowerRail" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-2.5, 2.625, 1.125)
+cast_shadow = 0
+mesh = SubResource("Box_46")
+material_override = SubResource("Mat_8e6154")
+
+[node name="CangbaiRearShopBalconyRails1Post0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-4.3125, 2.6562, 1.1562)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_986454")
+
+[node name="CangbaiRearShopBalconyRails1PostFinial0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-4.3125, 2.8906, 1.1875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CangbaiRearShopBalconyRails1Post1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-3.875, 2.6562, 1.1562)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_986454")
+
+[node name="CangbaiRearShopBalconyRails1Post2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-3.3125, 2.6562, 1.1562)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_986454")
+
+[node name="CangbaiRearShopBalconyRails1Post3" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-2.75, 2.6562, 1.1562)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_986454")
+
+[node name="CangbaiRearShopBalconyRails1PostFinial3" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-2.75, 2.8906, 1.1875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CangbaiRearShopBalconyRails1Post4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-2.1875, 2.6562, 1.1562)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_986454")
+
+[node name="CangbaiRearShopBalconyRails1Post5" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-1.625, 2.6562, 1.1562)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_986454")
+
+[node name="CangbaiRearShopBalconyRails1Post6" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-1.0625, 2.6562, 1.1562)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_986454")
+
+[node name="CangbaiRearShopBalconyRails1PostFinial6" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-1.0625, 2.8906, 1.1875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CangbaiRearShopBalconyRails1Post7" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-0.6875, 2.6562, 1.1562)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_986454")
+
+[node name="CangbaiRearShopBalconyRails1PostFinial7" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-0.6875, 2.8906, 1.1875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CangbaiRearShopRoofClayRoof" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-2.5, 4.1719, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Form_3")
+material_override = SubResource("Mat_46506c")
+
+[node name="CangbaiRearShopRoofTileCoursing2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-2.5, 3.9062, 0.9375)
+cast_shadow = 0
+mesh = SubResource("Box_48")
+material_override = SubResource("Mat_535d70")
+
+[node name="CangbaiRearShopRoofTileCoursing6" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-2.5, 4.0312, 0.9375)
+cast_shadow = 0
+mesh = SubResource("Box_49")
+material_override = SubResource("Mat_677087")
+
+[node name="CangbaiRearShopRoofTileCoursing10" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-2.5, 4.1562, 0.9375)
+cast_shadow = 0
+mesh = SubResource("Box_50")
+material_override = SubResource("Mat_535d70")
+
+[node name="CangbaiRearShopRoofTileCoursing14" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-2.5, 4.2812, 0.9375)
+cast_shadow = 0
+mesh = SubResource("Box_51")
+material_override = SubResource("Mat_535d70")
+
+[node name="CangbaiRearShopRoofTileCoursing18" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-2.5, 4.4062, 0.9375)
+cast_shadow = 0
+mesh = SubResource("Box_52")
+material_override = SubResource("Mat_677087")
+
+[node name="CangbaiRearShopRoofDripEave" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-2.5, 3.8438, 0.8125)
+cast_shadow = 0
+mesh = SubResource("Box_53")
+material_override = SubResource("Mat_323a4b")
+
+[node name="CangbaiRearShopRoofTileEndEdge" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-2.5, 3.875, 0.96875)
+cast_shadow = 0
+mesh = SubResource("Box_54")
+material_override = SubResource("Mat_7f7e8a")
+
+[node name="CangbaiRearShopRoofUpturnedGable-1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-4.3906, 3.9688, 0.96875)
+rotation_degrees = Vector3(0, 0, 143.13)
+cast_shadow = 0
+mesh = SubResource("Box_32")
+material_override = SubResource("Mat_677087")
+
+[node name="CangbaiRearShopRoofUpturnedGable1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-0.60938, 3.9688, 0.96875)
+rotation_degrees = Vector3(0, 0, 36.87)
+cast_shadow = 0
+mesh = SubResource("Box_32")
+material_override = SubResource("Mat_677087")
+
+[node name="CangbaiRearShopRoofRafterShadow" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-2.375, 3.7188, 0.9375)
+cast_shadow = 0
+mesh = SubResource("Box_55")
+material_override = SubResource("Mat_333c4b")
+
+[node name="CangbaiRearShopRoofRafterEnd0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-3.6771, 3.7188, 1.1562)
+cast_shadow = 0
+mesh = SubResource("Box_34")
+material_override = SubResource("Mat_69554e")
+
+[node name="CangbaiRearShopRoofRafterEnd1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-3.0885, 3.7188, 1.1562)
+cast_shadow = 0
+mesh = SubResource("Box_34")
+material_override = SubResource("Mat_69554e")
+
+[node name="CangbaiRearShopRoofRafterEnd2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-2.5, 3.7188, 1.1562)
+cast_shadow = 0
+mesh = SubResource("Box_34")
+material_override = SubResource("Mat_69554e")
+
+[node name="CangbaiRearShopRoofRafterEnd3" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-1.9115, 3.7188, 1.1562)
+cast_shadow = 0
+mesh = SubResource("Box_34")
+material_override = SubResource("Mat_69554e")
+
+[node name="CangbaiRearShopRoofRafterEnd4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-1.3229, 3.7188, 1.1562)
+cast_shadow = 0
+mesh = SubResource("Box_34")
+material_override = SubResource("Mat_69554e")
+
+[node name="CangbaiRearShopPendant0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-3.9062, 2.25, 0.875)
+cast_shadow = 0
+mesh = SubResource("Box_35")
+material_override = SubResource("Mat_8d494c")
+
+[node name="CangbaiRearShopLantern0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-3.9062, 2.125, 0.90625)
+cast_shadow = 0
+mesh = SubResource("Form_4")
+material_override = SubResource("Mat_d27750")
+scale = Vector3(0.18750, 0.18750, 0.15625)
+
+[node name="CangbaiRearShopPendant1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-1.0625, 2.25, 0.875)
+cast_shadow = 0
+mesh = SubResource("Box_35")
+material_override = SubResource("Mat_8d494c")
+
+[node name="CangbaiRearShopLantern1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-1.0625, 2.125, 0.90625)
+cast_shadow = 0
+mesh = SubResource("Form_5")
+material_override = SubResource("Mat_d27750")
+scale = Vector3(0.18750, 0.18750, 0.15625)
+
+[node name="SlopeCafeFootShadow" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(1.4688, 0.8125, 0.03125)
+cast_shadow = 0
+mesh = SubResource("Box_56")
+material_override = SubResource("Mat_474d5c")
+
+[node name="SlopeCafeWall0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(1.3438, 1.7188, 0)
+cast_shadow = 0
+mesh = SubResource("Box_57")
+material_override = SubResource("Mat_9b7673")
+
+[node name="SlopeCafeFarJamb0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-0.4375, 1.7188, 0.09375)
+cast_shadow = 0
+mesh = SubResource("Box_58")
+material_override = SubResource("Mat_624448")
+
+[node name="SlopeCafeNearJamb0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(3.0938, 1.7188, 0.09375)
+cast_shadow = 0
+mesh = SubResource("Box_59")
+material_override = SubResource("Mat_624448")
+
+[node name="SlopeCafeThresholdDoor" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(0.21875, 1.6406, 0.53125)
+cast_shadow = 0
+mesh = SubResource("Box_60")
+material_override = SubResource("Mat_4f4453")
+
+[node name="SlopeCafeDoorHandle" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(0.4375, 1.5, 0.75)
+cast_shadow = 0
+mesh = SubResource("Box_5")
+material_override = SubResource("Mat_c7a878")
+
+[node name="SlopeCafeDoorStep" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(0.21875, 0.875, 0.53125)
+cast_shadow = 0
+mesh = SubResource("Box_6")
+material_override = SubResource("Mat_9a8470")
+
+[node name="SlopeCafeWindow0_2Frame" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(0.96875, 1.75, 0.59375)
+cast_shadow = 0
+mesh = SubResource("Box_7")
+material_override = SubResource("Mat_3f4149")
+
+[node name="SlopeCafeWindow0_2Glass" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(0.96875, 1.75, 0.71875)
+cast_shadow = 0
+mesh = SubResource("Box_8")
+material_override = SubResource("Mat_daab65")
+
+[node name="SlopeCafeWindow0_2Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(0.96875, 1.9062, 0.8125)
+cast_shadow = 0
+mesh = SubResource("Box_9")
+material_override = SubResource("Mat_ffe09a")
+
+[node name="SlopeCafeWindow0_2Mullion" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(0.96875, 1.75, 0.84375)
+cast_shadow = 0
+mesh = SubResource("Box_10")
+material_override = SubResource("Mat_905c50")
+
+[node name="SlopeCafeWindow0_2Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(0.96875, 1.2969, 0.84375)
+cast_shadow = 0
+mesh = SubResource("Box_11")
+material_override = SubResource("Mat_977464")
+
+[node name="SlopeCafeWindow0_3Frame" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(1.7188, 1.75, 0.59375)
+cast_shadow = 0
+mesh = SubResource("Box_7")
+material_override = SubResource("Mat_3f4149")
+
+[node name="SlopeCafeWindow0_3Glass" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(1.7188, 1.75, 0.71875)
+cast_shadow = 0
+mesh = SubResource("Box_8")
+material_override = SubResource("Mat_53566c")
+
+[node name="SlopeCafeWindow0_3Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(1.7188, 1.9062, 0.8125)
+cast_shadow = 0
+mesh = SubResource("Box_9")
+material_override = SubResource("Mat_6a7089")
+
+[node name="SlopeCafeWindow0_3Mullion" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(1.7188, 1.75, 0.84375)
+cast_shadow = 0
+mesh = SubResource("Box_10")
+material_override = SubResource("Mat_905c50")
+
+[node name="SlopeCafeWindow0_3Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(1.7188, 1.2969, 0.84375)
+cast_shadow = 0
+mesh = SubResource("Box_11")
+material_override = SubResource("Mat_977464")
+
+[node name="SlopeCafeWindow0_4Frame" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(2.4688, 1.75, 0.59375)
+cast_shadow = 0
+mesh = SubResource("Box_7")
+material_override = SubResource("Mat_3f4149")
+
+[node name="SlopeCafeWindow0_4Glass" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(2.4688, 1.75, 0.71875)
+cast_shadow = 0
+mesh = SubResource("Box_8")
+material_override = SubResource("Mat_daab65")
+
+[node name="SlopeCafeWindow0_4Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(2.4688, 1.9062, 0.8125)
+cast_shadow = 0
+mesh = SubResource("Box_9")
+material_override = SubResource("Mat_ffe09a")
+
+[node name="SlopeCafeWindow0_4Mullion" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(2.4688, 1.75, 0.84375)
+cast_shadow = 0
+mesh = SubResource("Box_10")
+material_override = SubResource("Mat_905c50")
+
+[node name="SlopeCafeWindow0_4Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(2.4688, 1.2969, 0.84375)
+cast_shadow = 0
+mesh = SubResource("Box_11")
+material_override = SubResource("Mat_977464")
+
+[node name="SlopeCafeFloorBeam0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(1.3438, 0.90625, 0.34375)
+cast_shadow = 0
+mesh = SubResource("Box_61")
+material_override = SubResource("Mat_624448")
+
+[node name="SlopeCafeWall1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(1.3438, 3.3438, 0)
+cast_shadow = 0
+mesh = SubResource("Box_57")
+material_override = SubResource("Mat_9b7673")
+
+[node name="SlopeCafeFarJamb1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-0.4375, 3.3438, 0.09375)
+cast_shadow = 0
+mesh = SubResource("Box_58")
+material_override = SubResource("Mat_624448")
+
+[node name="SlopeCafeNearJamb1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(3.0938, 3.3438, 0.09375)
+cast_shadow = 0
+mesh = SubResource("Box_59")
+material_override = SubResource("Mat_624448")
+
+[node name="SlopeCafeWindow1_1Frame" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(0.21875, 3.375, 0.59375)
+cast_shadow = 0
+mesh = SubResource("Box_13")
+material_override = SubResource("Mat_3f4149")
+
+[node name="SlopeCafeWindow1_1Glass" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(0.21875, 3.375, 0.71875)
+cast_shadow = 0
+mesh = SubResource("Box_14")
+material_override = SubResource("Mat_daab65")
+
+[node name="SlopeCafeWindow1_1Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(0.21875, 3.5063, 0.8125)
+cast_shadow = 0
+mesh = SubResource("Box_15")
+material_override = SubResource("Mat_ffe09a")
+
+[node name="SlopeCafeWindow1_1Mullion" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(0.21875, 3.375, 0.84375)
+cast_shadow = 0
+mesh = SubResource("Box_16")
+material_override = SubResource("Mat_905c50")
+
+[node name="SlopeCafeWindow1_1Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(0.21875, 2.9844, 0.84375)
+cast_shadow = 0
+mesh = SubResource("Box_17")
+material_override = SubResource("Mat_977464")
+
+[node name="SlopeCafeWindow1_2Frame" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(0.96875, 3.375, 0.59375)
+cast_shadow = 0
+mesh = SubResource("Box_13")
+material_override = SubResource("Mat_3f4149")
+
+[node name="SlopeCafeWindow1_2Glass" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(0.96875, 3.375, 0.71875)
+cast_shadow = 0
+mesh = SubResource("Box_14")
+material_override = SubResource("Mat_53566c")
+
+[node name="SlopeCafeWindow1_2Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(0.96875, 3.5063, 0.8125)
+cast_shadow = 0
+mesh = SubResource("Box_15")
+material_override = SubResource("Mat_6a7089")
+
+[node name="SlopeCafeWindow1_2Mullion" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(0.96875, 3.375, 0.84375)
+cast_shadow = 0
+mesh = SubResource("Box_16")
+material_override = SubResource("Mat_905c50")
+
+[node name="SlopeCafeWindow1_2Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(0.96875, 2.9844, 0.84375)
+cast_shadow = 0
+mesh = SubResource("Box_17")
+material_override = SubResource("Mat_977464")
+
+[node name="SlopeCafeWindow1_3Frame" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(1.7188, 3.375, 0.59375)
+cast_shadow = 0
+mesh = SubResource("Box_13")
+material_override = SubResource("Mat_3f4149")
+
+[node name="SlopeCafeWindow1_3Glass" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(1.7188, 3.375, 0.71875)
+cast_shadow = 0
+mesh = SubResource("Box_14")
+material_override = SubResource("Mat_daab65")
+
+[node name="SlopeCafeWindow1_3Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(1.7188, 3.5063, 0.8125)
+cast_shadow = 0
+mesh = SubResource("Box_15")
+material_override = SubResource("Mat_ffe09a")
+
+[node name="SlopeCafeWindow1_3Mullion" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(1.7188, 3.375, 0.84375)
+cast_shadow = 0
+mesh = SubResource("Box_16")
+material_override = SubResource("Mat_905c50")
+
+[node name="SlopeCafeWindow1_3Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(1.7188, 2.9844, 0.84375)
+cast_shadow = 0
+mesh = SubResource("Box_17")
+material_override = SubResource("Mat_977464")
+
+[node name="SlopeCafeWindow1_4Frame" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(2.4688, 3.375, 0.59375)
+cast_shadow = 0
+mesh = SubResource("Box_13")
+material_override = SubResource("Mat_3f4149")
+
+[node name="SlopeCafeWindow1_4Glass" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(2.4688, 3.375, 0.71875)
+cast_shadow = 0
+mesh = SubResource("Box_14")
+material_override = SubResource("Mat_daab65")
+
+[node name="SlopeCafeWindow1_4Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(2.4688, 3.5063, 0.8125)
+cast_shadow = 0
+mesh = SubResource("Box_15")
+material_override = SubResource("Mat_ffe09a")
+
+[node name="SlopeCafeWindow1_4Mullion" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(2.4688, 3.375, 0.84375)
+cast_shadow = 0
+mesh = SubResource("Box_16")
+material_override = SubResource("Mat_905c50")
+
+[node name="SlopeCafeWindow1_4Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(2.4688, 2.9844, 0.84375)
+cast_shadow = 0
+mesh = SubResource("Box_17")
+material_override = SubResource("Mat_977464")
+
+[node name="SlopeCafeFloorBeam1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(1.3438, 2.5312, 0.34375)
+cast_shadow = 0
+mesh = SubResource("Box_61")
+material_override = SubResource("Mat_624448")
+
+[node name="SlopeCafeBalconyWalk1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(1.3438, 2.5, 0.71875)
+cast_shadow = 0
+mesh = SubResource("Box_62")
+material_override = SubResource("Mat_80564e")
+
+[node name="SlopeCafeBalconyRails1Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(1.3438, 2.5, 1)
+cast_shadow = 0
+mesh = SubResource("Box_63")
+material_override = SubResource("Mat_53566a")
+
+[node name="SlopeCafeBalconyRails1UpperRail" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(1.3438, 2.9375, 1.125)
+cast_shadow = 0
+mesh = SubResource("Box_64")
+material_override = SubResource("Mat_b08266")
+
+[node name="SlopeCafeBalconyRails1LowerRail" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(1.3438, 2.7188, 1.125)
+cast_shadow = 0
+mesh = SubResource("Box_65")
+material_override = SubResource("Mat_8e6154")
+
+[node name="SlopeCafeBalconyRails1Post0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-0.65625, 2.75, 1.1562)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_986454")
+
+[node name="SlopeCafeBalconyRails1PostFinial0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-0.65625, 2.9844, 1.1875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="SlopeCafeBalconyRails1Post1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-0.21875, 2.75, 1.1562)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_986454")
+
+[node name="SlopeCafeBalconyRails1Post2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(0.34375, 2.75, 1.1562)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_986454")
+
+[node name="SlopeCafeBalconyRails1Post3" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(0.90625, 2.75, 1.1562)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_986454")
+
+[node name="SlopeCafeBalconyRails1PostFinial3" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(0.90625, 2.9844, 1.1875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="SlopeCafeBalconyRails1Post4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(1.4688, 2.75, 1.1562)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_986454")
+
+[node name="SlopeCafeBalconyRails1Post5" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(2.0312, 2.75, 1.1562)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_986454")
+
+[node name="SlopeCafeBalconyRails1Post6" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(2.5938, 2.75, 1.1562)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_986454")
+
+[node name="SlopeCafeBalconyRails1PostFinial6" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(2.5938, 2.9844, 1.1875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="SlopeCafeBalconyRails1Post7" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(3.3438, 2.75, 1.1562)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_986454")
+
+[node name="SlopeCafeBalconyRails1PostFinial7" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(3.3438, 2.9844, 1.1875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="SlopeCafeRoofClayRoof" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(1.3438, 4.3281, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Form_6")
+material_override = SubResource("Mat_46506c")
+
+[node name="SlopeCafeRoofTileCoursing2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(1.3438, 4.0625, 0.9375)
+cast_shadow = 0
+mesh = SubResource("Box_67")
+material_override = SubResource("Mat_535d70")
+
+[node name="SlopeCafeRoofTileCoursing6" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(1.3438, 4.1875, 0.9375)
+cast_shadow = 0
+mesh = SubResource("Box_68")
+material_override = SubResource("Mat_677087")
+
+[node name="SlopeCafeRoofTileCoursing10" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(1.3438, 4.3125, 0.9375)
+cast_shadow = 0
+mesh = SubResource("Box_69")
+material_override = SubResource("Mat_535d70")
+
+[node name="SlopeCafeRoofTileCoursing14" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(1.3438, 4.4375, 0.9375)
+cast_shadow = 0
+mesh = SubResource("Box_70")
+material_override = SubResource("Mat_535d70")
+
+[node name="SlopeCafeRoofTileCoursing18" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(1.3438, 4.5625, 0.9375)
+cast_shadow = 0
+mesh = SubResource("Box_71")
+material_override = SubResource("Mat_677087")
+
+[node name="SlopeCafeRoofDripEave" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(1.3438, 4, 0.8125)
+cast_shadow = 0
+mesh = SubResource("Box_72")
+material_override = SubResource("Mat_323a4b")
+
+[node name="SlopeCafeRoofTileEndEdge" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(1.3438, 4.0312, 0.96875)
+cast_shadow = 0
+mesh = SubResource("Box_73")
+material_override = SubResource("Mat_7f7e8a")
+
+[node name="SlopeCafeRoofUpturnedGable-1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-0.73438, 4.125, 0.96875)
+rotation_degrees = Vector3(0, 0, 143.13)
+cast_shadow = 0
+mesh = SubResource("Box_32")
+material_override = SubResource("Mat_677087")
+
+[node name="SlopeCafeRoofUpturnedGable1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(3.4219, 4.125, 0.96875)
+rotation_degrees = Vector3(0, 0, 36.87)
+cast_shadow = 0
+mesh = SubResource("Box_32")
+material_override = SubResource("Mat_677087")
+
+[node name="SlopeCafeRoofRafterShadow" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(1.4688, 3.875, 0.9375)
+cast_shadow = 0
+mesh = SubResource("Box_74")
+material_override = SubResource("Mat_333c4b")
+
+[node name="SlopeCafeRoofRafterEnd0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(0.041667, 3.875, 1.1562)
+cast_shadow = 0
+mesh = SubResource("Box_34")
+material_override = SubResource("Mat_69554e")
+
+[node name="SlopeCafeRoofRafterEnd1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(0.69271, 3.875, 1.1562)
+cast_shadow = 0
+mesh = SubResource("Box_34")
+material_override = SubResource("Mat_69554e")
+
+[node name="SlopeCafeRoofRafterEnd2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(1.3438, 3.875, 1.1562)
+cast_shadow = 0
+mesh = SubResource("Box_34")
+material_override = SubResource("Mat_69554e")
+
+[node name="SlopeCafeRoofRafterEnd3" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(1.9948, 3.875, 1.1562)
+cast_shadow = 0
+mesh = SubResource("Box_34")
+material_override = SubResource("Mat_69554e")
+
+[node name="SlopeCafeRoofRafterEnd4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(2.6458, 3.875, 1.1562)
+cast_shadow = 0
+mesh = SubResource("Box_34")
+material_override = SubResource("Mat_69554e")
+
+[node name="SlopeCafePendant0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-0.25, 2.3438, 0.875)
+cast_shadow = 0
+mesh = SubResource("Box_35")
+material_override = SubResource("Mat_8d494c")
+
+[node name="SlopeCafeLantern0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-0.25, 2.2188, 0.90625)
+cast_shadow = 0
+mesh = SubResource("Form_7")
+material_override = SubResource("Mat_d27750")
+scale = Vector3(0.18750, 0.18750, 0.15625)
+
+[node name="SlopeCafePendant1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(2.9688, 2.3438, 0.875)
+cast_shadow = 0
+mesh = SubResource("Box_35")
+material_override = SubResource("Mat_8d494c")
+
+[node name="SlopeCafeLantern1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(2.9688, 2.2188, 0.90625)
+cast_shadow = 0
+mesh = SubResource("Form_8")
+material_override = SubResource("Mat_d27750")
+scale = Vector3(0.18750, 0.18750, 0.15625)
+
+[node name="CangbaiRestoredBayFootShadow" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(5.25, 0.75, 0.03125)
+cast_shadow = 0
+mesh = SubResource("Box_75")
+material_override = SubResource("Mat_474d5c")
+
+[node name="CangbaiRestoredBayWall0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(5.125, 1.625, 0)
+cast_shadow = 0
+mesh = SubResource("Box_76")
+material_override = SubResource("Mat_9b7673")
+
+[node name="CangbaiRestoredBayFarJamb0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(3.8438, 1.625, 0.09375)
+cast_shadow = 0
+mesh = SubResource("Box_39")
+material_override = SubResource("Mat_624448")
+
+[node name="CangbaiRestoredBayNearJamb0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(6.375, 1.625, 0.09375)
+cast_shadow = 0
+mesh = SubResource("Box_40")
+material_override = SubResource("Mat_624448")
+
+[node name="CangbaiRestoredBayThresholdDoor" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(4.6667, 1.5469, 0.53125)
+cast_shadow = 0
+mesh = SubResource("Box_41")
+material_override = SubResource("Mat_4f4453")
+
+[node name="CangbaiRestoredBayDoorHandle" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(4.8854, 1.4375, 0.75)
+cast_shadow = 0
+mesh = SubResource("Box_5")
+material_override = SubResource("Mat_c7a878")
+
+[node name="CangbaiRestoredBayDoorStep" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(4.6667, 0.8125, 0.53125)
+cast_shadow = 0
+mesh = SubResource("Box_6")
+material_override = SubResource("Mat_9a8470")
+
+[node name="CangbaiRestoredBayWindow0_2Frame" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(5.5833, 1.6562, 0.59375)
+cast_shadow = 0
+mesh = SubResource("Box_7")
+material_override = SubResource("Mat_3f4149")
+
+[node name="CangbaiRestoredBayWindow0_2Glass" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(5.5833, 1.6562, 0.71875)
+cast_shadow = 0
+mesh = SubResource("Box_8")
+material_override = SubResource("Mat_daab65")
+
+[node name="CangbaiRestoredBayWindow0_2Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(5.5833, 1.8125, 0.8125)
+cast_shadow = 0
+mesh = SubResource("Box_9")
+material_override = SubResource("Mat_ffe09a")
+
+[node name="CangbaiRestoredBayWindow0_2Mullion" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(5.5833, 1.6562, 0.84375)
+cast_shadow = 0
+mesh = SubResource("Box_10")
+material_override = SubResource("Mat_905c50")
+
+[node name="CangbaiRestoredBayWindow0_2Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(5.5833, 1.2031, 0.84375)
+cast_shadow = 0
+mesh = SubResource("Box_11")
+material_override = SubResource("Mat_977464")
+
+[node name="CangbaiRestoredBayFloorBeam0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(5.125, 0.84375, 0.34375)
+cast_shadow = 0
+mesh = SubResource("Box_77")
+material_override = SubResource("Mat_624448")
+
+[node name="CangbaiRestoredBayWall1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(5.125, 3.1875, 0)
+cast_shadow = 0
+mesh = SubResource("Box_76")
+material_override = SubResource("Mat_9b7673")
+
+[node name="CangbaiRestoredBayFarJamb1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(3.8438, 3.1875, 0.09375)
+cast_shadow = 0
+mesh = SubResource("Box_39")
+material_override = SubResource("Mat_624448")
+
+[node name="CangbaiRestoredBayNearJamb1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(6.375, 3.1875, 0.09375)
+cast_shadow = 0
+mesh = SubResource("Box_40")
+material_override = SubResource("Mat_624448")
+
+[node name="CangbaiRestoredBayWindow1_1Frame" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(4.6667, 3.2188, 0.59375)
+cast_shadow = 0
+mesh = SubResource("Box_13")
+material_override = SubResource("Mat_3f4149")
+
+[node name="CangbaiRestoredBayWindow1_1Glass" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(4.6667, 3.2188, 0.71875)
+cast_shadow = 0
+mesh = SubResource("Box_14")
+material_override = SubResource("Mat_daab65")
+
+[node name="CangbaiRestoredBayWindow1_1Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(4.6667, 3.35, 0.8125)
+cast_shadow = 0
+mesh = SubResource("Box_15")
+material_override = SubResource("Mat_ffe09a")
+
+[node name="CangbaiRestoredBayWindow1_1Mullion" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(4.6667, 3.2188, 0.84375)
+cast_shadow = 0
+mesh = SubResource("Box_16")
+material_override = SubResource("Mat_905c50")
+
+[node name="CangbaiRestoredBayWindow1_1Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(4.6667, 2.8281, 0.84375)
+cast_shadow = 0
+mesh = SubResource("Box_17")
+material_override = SubResource("Mat_977464")
+
+[node name="CangbaiRestoredBayWindow1_2Frame" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(5.5833, 3.2188, 0.59375)
+cast_shadow = 0
+mesh = SubResource("Box_13")
+material_override = SubResource("Mat_3f4149")
+
+[node name="CangbaiRestoredBayWindow1_2Glass" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(5.5833, 3.2188, 0.71875)
+cast_shadow = 0
+mesh = SubResource("Box_14")
+material_override = SubResource("Mat_53566c")
+
+[node name="CangbaiRestoredBayWindow1_2Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(5.5833, 3.35, 0.8125)
+cast_shadow = 0
+mesh = SubResource("Box_15")
+material_override = SubResource("Mat_6a7089")
+
+[node name="CangbaiRestoredBayWindow1_2Mullion" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(5.5833, 3.2188, 0.84375)
+cast_shadow = 0
+mesh = SubResource("Box_16")
+material_override = SubResource("Mat_905c50")
+
+[node name="CangbaiRestoredBayWindow1_2Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(5.5833, 2.8281, 0.84375)
+cast_shadow = 0
+mesh = SubResource("Box_17")
+material_override = SubResource("Mat_977464")
+
+[node name="CangbaiRestoredBayFloorBeam1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(5.125, 2.4062, 0.34375)
+cast_shadow = 0
+mesh = SubResource("Box_77")
+material_override = SubResource("Mat_624448")
+
+[node name="CangbaiRestoredBayBalconyWalk1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(5.125, 2.375, 0.71875)
+cast_shadow = 0
+mesh = SubResource("Box_78")
+material_override = SubResource("Mat_80564e")
+
+[node name="CangbaiRestoredBayBalconyRails1Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(5.125, 2.375, 1)
+cast_shadow = 0
+mesh = SubResource("Box_79")
+material_override = SubResource("Mat_53566a")
+
+[node name="CangbaiRestoredBayBalconyRails1UpperRail" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(5.125, 2.8125, 1.125)
+cast_shadow = 0
+mesh = SubResource("Box_80")
+material_override = SubResource("Mat_b08266")
+
+[node name="CangbaiRestoredBayBalconyRails1LowerRail" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(5.125, 2.5938, 1.125)
+cast_shadow = 0
+mesh = SubResource("Box_81")
+material_override = SubResource("Mat_8e6154")
+
+[node name="CangbaiRestoredBayBalconyRails1Post0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(3.625, 2.625, 1.1562)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_986454")
+
+[node name="CangbaiRestoredBayBalconyRails1PostFinial0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(3.625, 2.8594, 1.1875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CangbaiRestoredBayBalconyRails1Post1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(4.0625, 2.625, 1.1562)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_986454")
+
+[node name="CangbaiRestoredBayBalconyRails1Post2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(4.625, 2.625, 1.1562)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_986454")
+
+[node name="CangbaiRestoredBayBalconyRails1Post3" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(5.1875, 2.625, 1.1562)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_986454")
+
+[node name="CangbaiRestoredBayBalconyRails1PostFinial3" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(5.1875, 2.8594, 1.1875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CangbaiRestoredBayBalconyRails1Post4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(5.75, 2.625, 1.1562)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_986454")
+
+[node name="CangbaiRestoredBayBalconyRails1Post5" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(6.3125, 2.625, 1.1562)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_986454")
+
+[node name="CangbaiRestoredBayBalconyRails1Post6" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(6.625, 2.625, 1.1562)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_986454")
+
+[node name="CangbaiRestoredBayBalconyRails1PostFinial6" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(6.625, 2.8594, 1.1875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CangbaiRestoredBayWall2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(5.125, 4.75, 0)
+cast_shadow = 0
+mesh = SubResource("Box_76")
+material_override = SubResource("Mat_9b7673")
+
+[node name="CangbaiRestoredBayFarJamb2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(3.8438, 4.75, 0.09375)
+cast_shadow = 0
+mesh = SubResource("Box_39")
+material_override = SubResource("Mat_624448")
+
+[node name="CangbaiRestoredBayNearJamb2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(6.375, 4.75, 0.09375)
+cast_shadow = 0
+mesh = SubResource("Box_40")
+material_override = SubResource("Mat_624448")
+
+[node name="CangbaiRestoredBayWindow2_1Frame" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(4.6667, 4.7812, 0.59375)
+cast_shadow = 0
+mesh = SubResource("Box_13")
+material_override = SubResource("Mat_3f4149")
+
+[node name="CangbaiRestoredBayWindow2_1Glass" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(4.6667, 4.7812, 0.71875)
+cast_shadow = 0
+mesh = SubResource("Box_14")
+material_override = SubResource("Mat_53566c")
+
+[node name="CangbaiRestoredBayWindow2_1Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(4.6667, 4.9125, 0.8125)
+cast_shadow = 0
+mesh = SubResource("Box_15")
+material_override = SubResource("Mat_6a7089")
+
+[node name="CangbaiRestoredBayWindow2_1Mullion" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(4.6667, 4.7812, 0.84375)
+cast_shadow = 0
+mesh = SubResource("Box_16")
+material_override = SubResource("Mat_905c50")
+
+[node name="CangbaiRestoredBayWindow2_1Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(4.6667, 4.3906, 0.84375)
+cast_shadow = 0
+mesh = SubResource("Box_17")
+material_override = SubResource("Mat_977464")
+
+[node name="CangbaiRestoredBayWindow2_2Frame" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(5.5833, 4.7812, 0.59375)
+cast_shadow = 0
+mesh = SubResource("Box_13")
+material_override = SubResource("Mat_3f4149")
+
+[node name="CangbaiRestoredBayWindow2_2Glass" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(5.5833, 4.7812, 0.71875)
+cast_shadow = 0
+mesh = SubResource("Box_14")
+material_override = SubResource("Mat_daab65")
+
+[node name="CangbaiRestoredBayWindow2_2Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(5.5833, 4.9125, 0.8125)
+cast_shadow = 0
+mesh = SubResource("Box_15")
+material_override = SubResource("Mat_ffe09a")
+
+[node name="CangbaiRestoredBayWindow2_2Mullion" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(5.5833, 4.7812, 0.84375)
+cast_shadow = 0
+mesh = SubResource("Box_16")
+material_override = SubResource("Mat_905c50")
+
+[node name="CangbaiRestoredBayWindow2_2Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(5.5833, 4.3906, 0.84375)
+cast_shadow = 0
+mesh = SubResource("Box_17")
+material_override = SubResource("Mat_977464")
+
+[node name="CangbaiRestoredBayFloorBeam2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(5.125, 3.9688, 0.34375)
+cast_shadow = 0
+mesh = SubResource("Box_77")
+material_override = SubResource("Mat_624448")
+
+[node name="CangbaiRestoredBayRoofClayRoof" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(5.125, 5.7031, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Form_9")
+material_override = SubResource("Mat_46506c")
+
+[node name="CangbaiRestoredBayRoofTileCoursing2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(5.125, 5.4375, 0.9375)
+cast_shadow = 0
+mesh = SubResource("Box_83")
+material_override = SubResource("Mat_535d70")
+
+[node name="CangbaiRestoredBayRoofTileCoursing6" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(5.125, 5.5625, 0.9375)
+cast_shadow = 0
+mesh = SubResource("Box_84")
+material_override = SubResource("Mat_677087")
+
+[node name="CangbaiRestoredBayRoofTileCoursing10" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(5.125, 5.6875, 0.9375)
+cast_shadow = 0
+mesh = SubResource("Box_85")
+material_override = SubResource("Mat_535d70")
+
+[node name="CangbaiRestoredBayRoofTileCoursing14" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(5.125, 5.8125, 0.9375)
+cast_shadow = 0
+mesh = SubResource("Box_86")
+material_override = SubResource("Mat_535d70")
+
+[node name="CangbaiRestoredBayRoofTileCoursing18" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(5.125, 5.9375, 0.9375)
+cast_shadow = 0
+mesh = SubResource("Box_87")
+material_override = SubResource("Mat_677087")
+
+[node name="CangbaiRestoredBayRoofDripEave" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(5.125, 5.375, 0.8125)
+cast_shadow = 0
+mesh = SubResource("Box_88")
+material_override = SubResource("Mat_323a4b")
+
+[node name="CangbaiRestoredBayRoofTileEndEdge" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(5.125, 5.4062, 0.96875)
+cast_shadow = 0
+mesh = SubResource("Box_89")
+material_override = SubResource("Mat_7f7e8a")
+
+[node name="CangbaiRestoredBayRoofUpturnedGable-1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(3.5469, 5.5, 0.96875)
+rotation_degrees = Vector3(0, 0, 143.13)
+cast_shadow = 0
+mesh = SubResource("Box_32")
+material_override = SubResource("Mat_677087")
+
+[node name="CangbaiRestoredBayRoofUpturnedGable1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(6.7031, 5.5, 0.96875)
+rotation_degrees = Vector3(0, 0, 36.87)
+cast_shadow = 0
+mesh = SubResource("Box_32")
+material_override = SubResource("Mat_677087")
+
+[node name="CangbaiRestoredBayRoofRafterShadow" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(5.25, 5.25, 0.9375)
+cast_shadow = 0
+mesh = SubResource("Box_90")
+material_override = SubResource("Mat_333c4b")
+
+[node name="CangbaiRestoredBayRoofRafterEnd0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(4.1562, 5.25, 1.1562)
+cast_shadow = 0
+mesh = SubResource("Box_34")
+material_override = SubResource("Mat_69554e")
+
+[node name="CangbaiRestoredBayRoofRafterEnd1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(4.6406, 5.25, 1.1562)
+cast_shadow = 0
+mesh = SubResource("Box_34")
+material_override = SubResource("Mat_69554e")
+
+[node name="CangbaiRestoredBayRoofRafterEnd2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(5.125, 5.25, 1.1562)
+cast_shadow = 0
+mesh = SubResource("Box_34")
+material_override = SubResource("Mat_69554e")
+
+[node name="CangbaiRestoredBayRoofRafterEnd3" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(5.6094, 5.25, 1.1562)
+cast_shadow = 0
+mesh = SubResource("Box_34")
+material_override = SubResource("Mat_69554e")
+
+[node name="CangbaiRestoredBayRoofRafterEnd4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(6.0938, 5.25, 1.1562)
+cast_shadow = 0
+mesh = SubResource("Box_34")
+material_override = SubResource("Mat_69554e")
+
+[node name="CangbaiRestoredBayPendant0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(4.0312, 2.2188, 0.875)
+cast_shadow = 0
+mesh = SubResource("Box_35")
+material_override = SubResource("Mat_8d494c")
+
+[node name="CangbaiRestoredBayLantern0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(4.0312, 2.0938, 0.90625)
+cast_shadow = 0
+mesh = SubResource("Form_10")
+material_override = SubResource("Mat_d27750")
+scale = Vector3(0.18750, 0.18750, 0.15625)
+
+[node name="CangbaiRestoredBayPendant1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(6.25, 2.2188, 0.875)
+cast_shadow = 0
+mesh = SubResource("Box_35")
+material_override = SubResource("Mat_8d494c")
+
+[node name="CangbaiRestoredBayLantern1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(6.25, 2.0938, 0.90625)
+cast_shadow = 0
+mesh = SubResource("Form_11")
+material_override = SubResource("Mat_d27750")
+scale = Vector3(0.18750, 0.18750, 0.15625)
+
+[node name="EntryWingFootShadow" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(13.812, 0.96875, 0.03125)
+cast_shadow = 0
+mesh = SubResource("Box_91")
+material_override = SubResource("Mat_474d5c")
+
+[node name="EntryWingWall0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(13.688, 1.875, 0)
+cast_shadow = 0
+mesh = SubResource("Box_92")
+material_override = SubResource("Mat_9b7673")
+
+[node name="EntryWingFarJamb0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(11.734, 1.875, 0.09375)
+cast_shadow = 0
+mesh = SubResource("Box_58")
+material_override = SubResource("Mat_624448")
+
+[node name="EntryWingNearJamb0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(15.609, 1.875, 0.09375)
+cast_shadow = 0
+mesh = SubResource("Box_59")
+material_override = SubResource("Mat_624448")
+
+[node name="EntryWingThresholdDoor" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(12.459, 1.7969, 0.53125)
+cast_shadow = 0
+mesh = SubResource("Box_60")
+material_override = SubResource("Mat_4f4453")
+
+[node name="EntryWingDoorHandle" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(12.678, 1.6562, 0.75)
+cast_shadow = 0
+mesh = SubResource("Box_5")
+material_override = SubResource("Mat_c7a878")
+
+[node name="EntryWingDoorStep" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(12.459, 1.0312, 0.53125)
+cast_shadow = 0
+mesh = SubResource("Box_6")
+material_override = SubResource("Mat_9a8470")
+
+[node name="EntryWingWindow0_2Frame" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(13.278, 1.9062, 0.59375)
+cast_shadow = 0
+mesh = SubResource("Box_7")
+material_override = SubResource("Mat_3f4149")
+
+[node name="EntryWingWindow0_2Glass" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(13.278, 1.9062, 0.71875)
+cast_shadow = 0
+mesh = SubResource("Box_8")
+material_override = SubResource("Mat_daab65")
+
+[node name="EntryWingWindow0_2Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(13.278, 2.0625, 0.8125)
+cast_shadow = 0
+mesh = SubResource("Box_9")
+material_override = SubResource("Mat_ffe09a")
+
+[node name="EntryWingWindow0_2Mullion" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(13.278, 1.9062, 0.84375)
+cast_shadow = 0
+mesh = SubResource("Box_10")
+material_override = SubResource("Mat_905c50")
+
+[node name="EntryWingWindow0_2Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(13.278, 1.4531, 0.84375)
+cast_shadow = 0
+mesh = SubResource("Box_11")
+material_override = SubResource("Mat_977464")
+
+[node name="EntryWingWindow0_3Frame" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(14.097, 1.9062, 0.59375)
+cast_shadow = 0
+mesh = SubResource("Box_7")
+material_override = SubResource("Mat_3f4149")
+
+[node name="EntryWingWindow0_3Glass" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(14.097, 1.9062, 0.71875)
+cast_shadow = 0
+mesh = SubResource("Box_8")
+material_override = SubResource("Mat_53566c")
+
+[node name="EntryWingWindow0_3Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(14.097, 2.0625, 0.8125)
+cast_shadow = 0
+mesh = SubResource("Box_9")
+material_override = SubResource("Mat_6a7089")
+
+[node name="EntryWingWindow0_3Mullion" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(14.097, 1.9062, 0.84375)
+cast_shadow = 0
+mesh = SubResource("Box_10")
+material_override = SubResource("Mat_905c50")
+
+[node name="EntryWingWindow0_3Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(14.097, 1.4531, 0.84375)
+cast_shadow = 0
+mesh = SubResource("Box_11")
+material_override = SubResource("Mat_977464")
+
+[node name="EntryWingWindow0_4Frame" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(14.916, 1.9062, 0.59375)
+cast_shadow = 0
+mesh = SubResource("Box_7")
+material_override = SubResource("Mat_3f4149")
+
+[node name="EntryWingWindow0_4Glass" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(14.916, 1.9062, 0.71875)
+cast_shadow = 0
+mesh = SubResource("Box_8")
+material_override = SubResource("Mat_daab65")
+
+[node name="EntryWingWindow0_4Reflect" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(14.916, 2.0625, 0.8125)
+cast_shadow = 0
+mesh = SubResource("Box_9")
+material_override = SubResource("Mat_ffe09a")
+
+[node name="EntryWingWindow0_4Mullion" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(14.916, 1.9062, 0.84375)
+cast_shadow = 0
+mesh = SubResource("Box_10")
+material_override = SubResource("Mat_905c50")
+
+[node name="EntryWingWindow0_4Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(14.916, 1.4531, 0.84375)
+cast_shadow = 0
+mesh = SubResource("Box_11")
+material_override = SubResource("Mat_977464")
+
+[node name="EntryWingFloorBeam0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(13.688, 1.0625, 0.34375)
+cast_shadow = 0
+mesh = SubResource("Box_93")
+material_override = SubResource("Mat_624448")
+
+[node name="EntryWingInnerGallery" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(13.688, 1.2812, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_94")
+material_override = SubResource("Mat_624448")
+
+[node name="EntryWingRoofClayRoof" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(13.688, 2.8594, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Form_12")
+material_override = SubResource("Mat_46506c")
+
+[node name="EntryWingRoofTileCoursing2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(13.688, 2.5938, 0.9375)
+cast_shadow = 0
+mesh = SubResource("Box_96")
+material_override = SubResource("Mat_535d70")
+
+[node name="EntryWingRoofTileCoursing6" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(13.688, 2.7188, 0.9375)
+cast_shadow = 0
+mesh = SubResource("Box_97")
+material_override = SubResource("Mat_677087")
+
+[node name="EntryWingRoofTileCoursing10" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(13.688, 2.8438, 0.9375)
+cast_shadow = 0
+mesh = SubResource("Box_98")
+material_override = SubResource("Mat_535d70")
+
+[node name="EntryWingRoofTileCoursing14" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(13.688, 2.9688, 0.9375)
+cast_shadow = 0
+mesh = SubResource("Box_99")
+material_override = SubResource("Mat_535d70")
+
+[node name="EntryWingRoofTileCoursing18" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(13.688, 3.0938, 0.9375)
+cast_shadow = 0
+mesh = SubResource("Box_100")
+material_override = SubResource("Mat_677087")
+
+[node name="EntryWingRoofDripEave" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(13.688, 2.5312, 0.8125)
+cast_shadow = 0
+mesh = SubResource("Box_101")
+material_override = SubResource("Mat_323a4b")
+
+[node name="EntryWingRoofTileEndEdge" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(13.688, 2.5625, 0.96875)
+cast_shadow = 0
+mesh = SubResource("Box_102")
+material_override = SubResource("Mat_7f7e8a")
+
+[node name="EntryWingRoofUpturnedGable-1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(11.438, 2.6562, 0.96875)
+rotation_degrees = Vector3(0, 0, 143.13)
+cast_shadow = 0
+mesh = SubResource("Box_32")
+material_override = SubResource("Mat_677087")
+
+[node name="EntryWingRoofUpturnedGable1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(15.938, 2.6562, 0.96875)
+rotation_degrees = Vector3(0, 0, 36.87)
+cast_shadow = 0
+mesh = SubResource("Box_32")
+material_override = SubResource("Mat_677087")
+
+[node name="EntryWingRoofRidgeTerminal" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(13.688, 3.125, 0.53125)
+cast_shadow = 0
+mesh = SubResource("Box_103")
+material_override = SubResource("Mat_677087")
+
+[node name="EntryWingPendant0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(11.922, 2.5, 0.875)
+cast_shadow = 0
+mesh = SubResource("Box_35")
+material_override = SubResource("Mat_8d494c")
+
+[node name="EntryWingLantern0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(11.922, 2.375, 0.90625)
+cast_shadow = 0
+mesh = SubResource("Form_13")
+material_override = SubResource("Mat_d27750")
+scale = Vector3(0.18750, 0.18750, 0.15625)
+
+[node name="EntryWingPendant1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(15.484, 2.5, 0.875)
+cast_shadow = 0
+mesh = SubResource("Box_35")
+material_override = SubResource("Mat_8d494c")
+
+[node name="EntryWingLantern1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(15.484, 2.375, 0.90625)
+cast_shadow = 0
+mesh = SubResource("Form_14")
+material_override = SubResource("Mat_d27750")
+scale = Vector3(0.18750, 0.18750, 0.15625)
+
+[node name="CangbaiRoadEdge4Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-12.953, -0.6875, 0.28125)
+cast_shadow = 0
+mesh = SubResource("Box_104")
+material_override = SubResource("Mat_53566a")
+
+[node name="CangbaiRoadEdge4UpperRail" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-12.953, -0.25, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_105")
+material_override = SubResource("Mat_91909a")
+
+[node name="CangbaiRoadEdge4LowerRail" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-12.953, -0.46875, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_106")
+material_override = SubResource("Mat_6a697d")
+
+[node name="CangbaiRoadEdge4Post0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-15.875, -0.4375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiRoadEdge4PostFinial0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-15.875, -0.20312, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CangbaiRoadEdge4Post1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-15.438, -0.4375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiRoadEdge4Post2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-14.875, -0.4375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiRoadEdge4Post3" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-14.312, -0.4375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiRoadEdge4PostFinial3" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-14.312, -0.20312, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CangbaiRoadEdge4Post4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-13.75, -0.4375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiRoadEdge4Post5" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-13.188, -0.4375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiRoadEdge4Post6" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-12.625, -0.4375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiRoadEdge4PostFinial6" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-12.625, -0.20312, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CangbaiRoadEdge4Post7" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-12.062, -0.4375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiRoadEdge4Post8" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-11.5, -0.4375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiRoadEdge4Post9" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-10.938, -0.4375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiRoadEdge4PostFinial9" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-10.938, -0.20312, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CangbaiRoadEdge4Post10" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-10.375, -0.4375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiRoadEdge4Post11" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-10.031, -0.4375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiRoadEdge4PostFinial11" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-10.031, -0.20312, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CangbaiByRoad4Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-12.953, -2.3125, 0.28125)
+cast_shadow = 0
+mesh = SubResource("Box_104")
+material_override = SubResource("Mat_53566a")
+
+[node name="CangbaiByRoad4UpperRail" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-12.953, -1.875, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_105")
+material_override = SubResource("Mat_91909a")
+
+[node name="CangbaiByRoad4LowerRail" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-12.953, -2.0938, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_106")
+material_override = SubResource("Mat_6a697d")
+
+[node name="CangbaiByRoad4Post0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-15.875, -2.0625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiByRoad4PostFinial0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-15.875, -1.8281, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CangbaiByRoad4Post1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-15.438, -2.0625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiByRoad4Post2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-14.875, -2.0625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiByRoad4Post3" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-14.312, -2.0625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiByRoad4PostFinial3" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-14.312, -1.8281, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CangbaiByRoad4Post4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-13.75, -2.0625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiByRoad4Post5" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-13.188, -2.0625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiByRoad4Post6" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-12.625, -2.0625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiByRoad4PostFinial6" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-12.625, -1.8281, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CangbaiByRoad4Post7" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-12.062, -2.0625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiByRoad4Post8" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-11.5, -2.0625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiByRoad4Post9" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-10.938, -2.0625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiByRoad4PostFinial9" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-10.938, -1.8281, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CangbaiByRoad4Post10" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-10.375, -2.0625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiByRoad4Post11" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-10.031, -2.0625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiByRoad4PostFinial11" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-10.031, -1.8281, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CangbaiRoadEdge278Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(0.046875, -0.6875, 0.28125)
+cast_shadow = 0
+mesh = SubResource("Box_107")
+material_override = SubResource("Mat_53566a")
+
+[node name="CangbaiRoadEdge278UpperRail" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(0.046875, -0.25, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_108")
+material_override = SubResource("Mat_91909a")
+
+[node name="CangbaiRoadEdge278LowerRail" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(0.046875, -0.46875, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_109")
+material_override = SubResource("Mat_6a697d")
+
+[node name="CangbaiRoadEdge278Post0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-7.3125, -0.4375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiRoadEdge278PostFinial0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-7.3125, -0.20312, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CangbaiRoadEdge278Post1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-6.875, -0.4375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiRoadEdge278Post2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-6.3125, -0.4375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiRoadEdge278Post3" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-5.75, -0.4375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiRoadEdge278PostFinial3" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-5.75, -0.20312, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CangbaiRoadEdge278Post4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-5.1875, -0.4375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiRoadEdge278Post5" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-4.625, -0.4375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiRoadEdge278Post6" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-4.0625, -0.4375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiRoadEdge278PostFinial6" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-4.0625, -0.20312, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CangbaiRoadEdge278Post7" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-3.5, -0.4375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiRoadEdge278Post8" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-2.9375, -0.4375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiRoadEdge278Post9" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-2.375, -0.4375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiRoadEdge278PostFinial9" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-2.375, -0.20312, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CangbaiRoadEdge278Post10" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-1.8125, -0.4375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiRoadEdge278Post11" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-1.25, -0.4375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiRoadEdge278Post12" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-0.6875, -0.4375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiRoadEdge278PostFinial12" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-0.6875, -0.20312, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CangbaiRoadEdge278Post13" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-0.125, -0.4375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiRoadEdge278Post14" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(0.4375, -0.4375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiRoadEdge278Post15" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(1, -0.4375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiRoadEdge278PostFinial15" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(1, -0.20312, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CangbaiRoadEdge278Post16" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(1.5625, -0.4375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiRoadEdge278Post17" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(2.125, -0.4375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiRoadEdge278Post18" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(2.6875, -0.4375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiRoadEdge278PostFinial18" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(2.6875, -0.20312, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CangbaiRoadEdge278Post19" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(3.25, -0.4375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiRoadEdge278Post20" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(3.8125, -0.4375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiRoadEdge278Post21" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(4.375, -0.4375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiRoadEdge278PostFinial21" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(4.375, -0.20312, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CangbaiRoadEdge278Post22" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(4.9375, -0.4375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiRoadEdge278Post23" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(5.5, -0.4375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiRoadEdge278Post24" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(6.0625, -0.4375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiRoadEdge278PostFinial24" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(6.0625, -0.20312, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CangbaiRoadEdge278Post25" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(6.625, -0.4375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiRoadEdge278Post26" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(7.4062, -0.4375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiRoadEdge278PostFinial26" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(7.4062, -0.20312, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CangbaiByRoad278Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(0.046875, -2.3125, 0.28125)
+cast_shadow = 0
+mesh = SubResource("Box_107")
+material_override = SubResource("Mat_53566a")
+
+[node name="CangbaiByRoad278UpperRail" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(0.046875, -1.875, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_108")
+material_override = SubResource("Mat_91909a")
+
+[node name="CangbaiByRoad278LowerRail" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(0.046875, -2.0938, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_109")
+material_override = SubResource("Mat_6a697d")
+
+[node name="CangbaiByRoad278Post0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-7.3125, -2.0625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiByRoad278PostFinial0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-7.3125, -1.8281, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CangbaiByRoad278Post1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-6.875, -2.0625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiByRoad278Post2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-6.3125, -2.0625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiByRoad278Post3" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-5.75, -2.0625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiByRoad278PostFinial3" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-5.75, -1.8281, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CangbaiByRoad278Post4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-5.1875, -2.0625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiByRoad278Post5" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-4.625, -2.0625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiByRoad278Post6" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-4.0625, -2.0625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiByRoad278PostFinial6" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-4.0625, -1.8281, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CangbaiByRoad278Post7" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-3.5, -2.0625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiByRoad278Post8" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-2.9375, -2.0625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiByRoad278Post9" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-2.375, -2.0625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiByRoad278PostFinial9" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-2.375, -1.8281, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CangbaiByRoad278Post10" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-1.8125, -2.0625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiByRoad278Post11" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-1.25, -2.0625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiByRoad278Post12" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-0.6875, -2.0625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiByRoad278PostFinial12" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-0.6875, -1.8281, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CangbaiByRoad278Post13" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-0.125, -2.0625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiByRoad278Post14" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(0.4375, -2.0625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiByRoad278Post15" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(1, -2.0625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiByRoad278PostFinial15" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(1, -1.8281, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CangbaiByRoad278Post16" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(1.5625, -2.0625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiByRoad278Post17" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(2.125, -2.0625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiByRoad278Post18" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(2.6875, -2.0625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiByRoad278PostFinial18" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(2.6875, -1.8281, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CangbaiByRoad278Post19" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(3.25, -2.0625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiByRoad278Post20" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(3.8125, -2.0625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiByRoad278Post21" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(4.375, -2.0625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiByRoad278PostFinial21" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(4.375, -1.8281, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CangbaiByRoad278Post22" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(4.9375, -2.0625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiByRoad278Post23" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(5.5, -2.0625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiByRoad278Post24" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(6.0625, -2.0625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiByRoad278PostFinial24" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(6.0625, -1.8281, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CangbaiByRoad278Post25" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(6.625, -2.0625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiByRoad278Post26" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(7.4062, -2.0625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiByRoad278PostFinial26" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(7.4062, -1.8281, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CangbaiRoadEdge841Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(13.062, -0.6875, 0.28125)
+cast_shadow = 0
+mesh = SubResource("Box_110")
+material_override = SubResource("Mat_53566a")
+
+[node name="CangbaiRoadEdge841UpperRail" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(13.062, -0.25, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_111")
+material_override = SubResource("Mat_91909a")
+
+[node name="CangbaiRoadEdge841LowerRail" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(13.062, -0.46875, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_112")
+material_override = SubResource("Mat_6a697d")
+
+[node name="CangbaiRoadEdge841Post0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(10.281, -0.4375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiRoadEdge841PostFinial0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(10.281, -0.20312, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CangbaiRoadEdge841Post1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(10.719, -0.4375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiRoadEdge841Post2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(11.281, -0.4375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiRoadEdge841Post3" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(11.844, -0.4375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiRoadEdge841PostFinial3" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(11.844, -0.20312, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CangbaiRoadEdge841Post4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(12.406, -0.4375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiRoadEdge841Post5" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(12.969, -0.4375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiRoadEdge841Post6" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(13.531, -0.4375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiRoadEdge841PostFinial6" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(13.531, -0.20312, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CangbaiRoadEdge841Post7" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(14.094, -0.4375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiRoadEdge841Post8" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(14.656, -0.4375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiRoadEdge841Post9" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(15.219, -0.4375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiRoadEdge841PostFinial9" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(15.219, -0.20312, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CangbaiRoadEdge841Post10" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(15.844, -0.4375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiRoadEdge841PostFinial10" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(15.844, -0.20312, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CangbaiByRoad841Sill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(13.062, -2.3125, 0.28125)
+cast_shadow = 0
+mesh = SubResource("Box_110")
+material_override = SubResource("Mat_53566a")
+
+[node name="CangbaiByRoad841UpperRail" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(13.062, -1.875, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_111")
+material_override = SubResource("Mat_91909a")
+
+[node name="CangbaiByRoad841LowerRail" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(13.062, -2.0938, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_112")
+material_override = SubResource("Mat_6a697d")
+
+[node name="CangbaiByRoad841Post0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(10.281, -2.0625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiByRoad841PostFinial0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(10.281, -1.8281, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CangbaiByRoad841Post1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(10.719, -2.0625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiByRoad841Post2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(11.281, -2.0625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiByRoad841Post3" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(11.844, -2.0625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiByRoad841PostFinial3" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(11.844, -1.8281, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CangbaiByRoad841Post4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(12.406, -2.0625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiByRoad841Post5" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(12.969, -2.0625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiByRoad841Post6" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(13.531, -2.0625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiByRoad841PostFinial6" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(13.531, -1.8281, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CangbaiByRoad841Post7" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(14.094, -2.0625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiByRoad841Post8" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(14.656, -2.0625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiByRoad841Post9" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(15.219, -2.0625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiByRoad841PostFinial9" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(15.219, -1.8281, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CangbaiByRoad841Post10" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(15.844, -2.0625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CangbaiByRoad841PostFinial10" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(15.844, -1.8281, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="Upper11thPlatformLeftRetainer" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-10.719, -5.5938, 0)
+cast_shadow = 0
+mesh = SubResource("Box_113")
+material_override = SubResource("Mat_53566a")
+
+[node name="Upper11thPlatformLeftWallCap" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-10.719, -5.1875, 0.21875)
+cast_shadow = 0
+mesh = SubResource("Box_114")
+material_override = SubResource("Mat_77758a")
+
+[node name="Upper11thPlatformLeftFoot" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-10.719, -5.9688, 0.28125)
+cast_shadow = 0
+mesh = SubResource("Box_115")
+material_override = SubResource("Mat_495063")
+
+[node name="Upper11thPlatformLeftCourse11" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-10.719, -5.5312, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_116")
+material_override = SubResource("Mat_495063")
+
+[node name="Upper11thPlatformLeftCourse21" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-10.719, -5.8438, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_116")
+material_override = SubResource("Mat_495063")
+
+[node name="Upper11thPlatformLeftKey16_4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-15.281, -5.3125, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_117")
+material_override = SubResource("Mat_495063")
+
+[node name="Upper11thPlatformLeftKey53_4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-14.125, -5.3125, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_117")
+material_override = SubResource("Mat_495063")
+
+[node name="Upper11thPlatformLeftKey90_4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-12.969, -5.3125, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_117")
+material_override = SubResource("Mat_495063")
+
+[node name="Upper11thPlatformLeftKey127_4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-11.812, -5.3125, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_117")
+material_override = SubResource("Mat_495063")
+
+[node name="Upper11thPlatformLeftKey164_4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-10.656, -5.3125, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_117")
+material_override = SubResource("Mat_495063")
+
+[node name="Upper11thPlatformLeftKey201_4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-9.5, -5.3125, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_117")
+material_override = SubResource("Mat_495063")
+
+[node name="Upper11thPlatformLeftKey238_4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-8.3438, -5.3125, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_117")
+material_override = SubResource("Mat_495063")
+
+[node name="Upper11thPlatformLeftKey275_4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-7.1875, -5.3125, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_117")
+material_override = SubResource("Mat_495063")
+
+[node name="Upper11thPlatformLeftKey312_4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-6.0312, -5.3125, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_117")
+material_override = SubResource("Mat_495063")
+
+[node name="Upper11thPlatformRightRetainer" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(10.219, -5.5938, 0)
+cast_shadow = 0
+mesh = SubResource("Box_118")
+material_override = SubResource("Mat_53566a")
+
+[node name="Upper11thPlatformRightWallCap" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(10.219, -5.1875, 0.21875)
+cast_shadow = 0
+mesh = SubResource("Box_119")
+material_override = SubResource("Mat_77758a")
+
+[node name="Upper11thPlatformRightFoot" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(10.219, -5.9688, 0.28125)
+cast_shadow = 0
+mesh = SubResource("Box_120")
+material_override = SubResource("Mat_495063")
+
+[node name="Upper11thPlatformRightCourse11" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(10.219, -5.5312, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_121")
+material_override = SubResource("Mat_495063")
+
+[node name="Upper11thPlatformRightCourse21" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(10.219, -5.8438, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_121")
+material_override = SubResource("Mat_495063")
+
+[node name="Upper11thPlatformRightKey16_4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(5.1875, -5.3125, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_117")
+material_override = SubResource("Mat_495063")
+
+[node name="Upper11thPlatformRightKey53_4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(6.3438, -5.3125, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_117")
+material_override = SubResource("Mat_495063")
+
+[node name="Upper11thPlatformRightKey90_4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(7.5, -5.3125, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_117")
+material_override = SubResource("Mat_495063")
+
+[node name="Upper11thPlatformRightKey127_4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(8.6562, -5.3125, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_117")
+material_override = SubResource("Mat_495063")
+
+[node name="Upper11thPlatformRightKey164_4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(9.8125, -5.3125, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_117")
+material_override = SubResource("Mat_495063")
+
+[node name="Upper11thPlatformRightKey201_4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(10.969, -5.3125, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_117")
+material_override = SubResource("Mat_495063")
+
+[node name="Upper11thPlatformRightKey238_4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(12.125, -5.3125, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_117")
+material_override = SubResource("Mat_495063")
+
+[node name="Upper11thPlatformRightKey275_4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(13.281, -5.3125, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_117")
+material_override = SubResource("Mat_495063")
+
+[node name="Upper11thPlatformRightKey312_4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(14.438, -5.3125, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_117")
+material_override = SubResource("Mat_495063")
+
+[node name="Upper11thPlatformRightKey349_4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(15.594, -5.3125, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_117")
+material_override = SubResource("Mat_495063")
+
+[node name="Upper11thCentralCantileverRetainer" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-0.5, -6.2188, 0)
+cast_shadow = 0
+mesh = SubResource("Box_122")
+material_override = SubResource("Mat_53566a")
+
+[node name="Upper11thCentralCantileverWallCap" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-0.5, -5.875, 0.21875)
+cast_shadow = 0
+mesh = SubResource("Box_123")
+material_override = SubResource("Mat_77758a")
+
+[node name="Upper11thCentralCantileverFoot" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-0.5, -6.5312, 0.28125)
+cast_shadow = 0
+mesh = SubResource("Box_124")
+material_override = SubResource("Mat_495063")
+
+[node name="Upper11thCentralCantileverCourse11" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-0.5, -6.2188, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_125")
+material_override = SubResource("Mat_495063")
+
+[node name="Upper11thCentralCantileverKey16_4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-4.6406, -6, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_117")
+material_override = SubResource("Mat_495063")
+
+[node name="Upper11thCentralCantileverKey53_4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-3.4844, -6, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_117")
+material_override = SubResource("Mat_495063")
+
+[node name="Upper11thCentralCantileverKey90_4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-2.3281, -6, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_117")
+material_override = SubResource("Mat_495063")
+
+[node name="Upper11thCentralCantileverKey127_4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-1.1719, -6, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_117")
+material_override = SubResource("Mat_495063")
+
+[node name="Upper11thCentralCantileverKey164_4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-0.015625, -6, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_117")
+material_override = SubResource("Mat_495063")
+
+[node name="Upper11thCentralCantileverKey201_4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(1.1406, -6, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_117")
+material_override = SubResource("Mat_495063")
+
+[node name="Upper11thCentralCantileverKey238_4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(2.2969, -6, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_117")
+material_override = SubResource("Mat_495063")
+
+[node name="Upper11thCentralCantileverKey275_4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(3.4531, -6, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_117")
+material_override = SubResource("Mat_495063")
+
+[node name="HighWalkLeftRailingSill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-10.609, -5.1875, 0.28125)
+cast_shadow = 0
+mesh = SubResource("Box_126")
+material_override = SubResource("Mat_53566a")
+
+[node name="HighWalkLeftRailingUpperRail" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-10.609, -4.75, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_127")
+material_override = SubResource("Mat_91909a")
+
+[node name="HighWalkLeftRailingLowerRail" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-10.609, -4.9688, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_128")
+material_override = SubResource("Mat_6a697d")
+
+[node name="HighWalkLeftRailingPost0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-15.75, -4.9375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="HighWalkLeftRailingPostFinial0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-15.75, -4.7031, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="HighWalkLeftRailingPost1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-15.312, -4.9375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="HighWalkLeftRailingPost2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-14.75, -4.9375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="HighWalkLeftRailingPost3" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-14.188, -4.9375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="HighWalkLeftRailingPostFinial3" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-14.188, -4.7031, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="HighWalkLeftRailingPost4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-13.625, -4.9375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="HighWalkLeftRailingPost5" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-13.062, -4.9375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="HighWalkLeftRailingPost6" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-12.5, -4.9375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="HighWalkLeftRailingPostFinial6" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-12.5, -4.7031, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="HighWalkLeftRailingPost7" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-11.938, -4.9375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="HighWalkLeftRailingPost8" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-11.375, -4.9375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="HighWalkLeftRailingPost9" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-10.812, -4.9375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="HighWalkLeftRailingPostFinial9" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-10.812, -4.7031, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="HighWalkLeftRailingPost10" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-10.25, -4.9375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="HighWalkLeftRailingPost11" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-9.6875, -4.9375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="HighWalkLeftRailingPost12" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-9.125, -4.9375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="HighWalkLeftRailingPostFinial12" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-9.125, -4.7031, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="HighWalkLeftRailingPost13" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-8.5625, -4.9375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="HighWalkLeftRailingPost14" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-8, -4.9375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="HighWalkLeftRailingPost15" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-7.4375, -4.9375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="HighWalkLeftRailingPostFinial15" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-7.4375, -4.7031, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="HighWalkLeftRailingPost16" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-6.875, -4.9375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="HighWalkLeftRailingPost17" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-6.3125, -4.9375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="HighWalkLeftRailingPost18" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-5.75, -4.9375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="HighWalkLeftRailingPostFinial18" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-5.75, -4.7031, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="HighWalkLeftRailingPost19" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-5.4688, -4.9375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="HighWalkLeftRailingPostFinial19" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-5.4688, -4.7031, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="HighWalkRightRailingSill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(10.062, -5.1875, 0.28125)
+cast_shadow = 0
+mesh = SubResource("Box_129")
+material_override = SubResource("Mat_53566a")
+
+[node name="HighWalkRightRailingUpperRail" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(10.062, -4.75, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_130")
+material_override = SubResource("Mat_91909a")
+
+[node name="HighWalkRightRailingLowerRail" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(10.062, -4.9688, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_131")
+material_override = SubResource("Mat_6a697d")
+
+[node name="HighWalkRightRailingPost0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(4.4688, -4.9375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="HighWalkRightRailingPostFinial0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(4.4688, -4.7031, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="HighWalkRightRailingPost1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(4.9062, -4.9375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="HighWalkRightRailingPost2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(5.4688, -4.9375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="HighWalkRightRailingPost3" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(6.0312, -4.9375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="HighWalkRightRailingPostFinial3" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(6.0312, -4.7031, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="HighWalkRightRailingPost4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(6.5938, -4.9375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="HighWalkRightRailingPost5" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(7.1562, -4.9375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="HighWalkRightRailingPost6" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(7.7188, -4.9375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="HighWalkRightRailingPostFinial6" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(7.7188, -4.7031, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="HighWalkRightRailingPost7" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(8.2812, -4.9375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="HighWalkRightRailingPost8" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(8.8438, -4.9375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="HighWalkRightRailingPost9" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(9.4062, -4.9375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="HighWalkRightRailingPostFinial9" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(9.4062, -4.7031, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="HighWalkRightRailingPost10" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(9.9688, -4.9375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="HighWalkRightRailingPost11" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(10.531, -4.9375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="HighWalkRightRailingPost12" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(11.094, -4.9375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="HighWalkRightRailingPostFinial12" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(11.094, -4.7031, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="HighWalkRightRailingPost13" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(11.656, -4.9375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="HighWalkRightRailingPost14" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(12.219, -4.9375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="HighWalkRightRailingPost15" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(12.781, -4.9375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="HighWalkRightRailingPostFinial15" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(12.781, -4.7031, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="HighWalkRightRailingPost16" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(13.344, -4.9375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="HighWalkRightRailingPost17" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(13.906, -4.9375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="HighWalkRightRailingPost18" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(14.469, -4.9375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="HighWalkRightRailingPostFinial18" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(14.469, -4.7031, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="HighWalkRightRailingPost19" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(15.031, -4.9375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="HighWalkRightRailingPost20" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(15.656, -4.9375, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="HighWalkRightRailingPostFinial20" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(15.656, -4.7031, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CentralBalconyRailingSill" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-0.46875, -5.875, 0.28125)
+cast_shadow = 0
+mesh = SubResource("Box_132")
+material_override = SubResource("Mat_53566a")
+
+[node name="CentralBalconyRailingUpperRail" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-0.46875, -5.4375, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_133")
+material_override = SubResource("Mat_91909a")
+
+[node name="CentralBalconyRailingLowerRail" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-0.46875, -5.6562, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_134")
+material_override = SubResource("Mat_6a697d")
+
+[node name="CentralBalconyRailingPost0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-5.3125, -5.625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CentralBalconyRailingPostFinial0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-5.3125, -5.3906, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CentralBalconyRailingPost1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-4.875, -5.625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CentralBalconyRailingPost2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-4.3125, -5.625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CentralBalconyRailingPost3" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-3.75, -5.625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CentralBalconyRailingPostFinial3" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-3.75, -5.3906, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CentralBalconyRailingPost4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-3.1875, -5.625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CentralBalconyRailingPost5" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-2.625, -5.625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CentralBalconyRailingPost6" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-2.0625, -5.625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CentralBalconyRailingPostFinial6" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-2.0625, -5.3906, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CentralBalconyRailingPost7" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-1.5, -5.625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CentralBalconyRailingPost8" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-0.9375, -5.625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CentralBalconyRailingPost9" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-0.375, -5.625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CentralBalconyRailingPostFinial9" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-0.375, -5.3906, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CentralBalconyRailingPost10" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(0.1875, -5.625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CentralBalconyRailingPost11" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(0.75, -5.625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CentralBalconyRailingPost12" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(1.3125, -5.625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CentralBalconyRailingPostFinial12" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(1.3125, -5.3906, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CentralBalconyRailingPost13" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(1.875, -5.625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CentralBalconyRailingPost14" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(2.4375, -5.625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CentralBalconyRailingPost15" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(3, -5.625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CentralBalconyRailingPostFinial15" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(3, -5.3906, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CentralBalconyRailingPost16" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(3.5625, -5.625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CentralBalconyRailingPost17" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(4.375, -5.625, 0.4375)
+cast_shadow = 0
+mesh = SubResource("Box_22")
+material_override = SubResource("Mat_777b88")
+
+[node name="CentralBalconyRailingPostFinial17" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(4.375, -5.3906, 0.46875)
+cast_shadow = 0
+mesh = SubResource("Box_23")
+material_override = SubResource("Mat_bbb0a1")
+
+[node name="CantileverSlab" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-0.5, -6.125, 0.75)
+cast_shadow = 0
+mesh = SubResource("Box_135")
+material_override = SubResource("Mat_53566a")
+
+[node name="UpperCliffStone28" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-15.125, -5.5, 1.5)
+cast_shadow = 0
+mesh = SubResource("Box_136")
+material_override = SubResource("Mat_4c5368")
+
+[node name="UpperCliffStone134" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-11.812, -5.6562, 1.5)
+cast_shadow = 0
+mesh = SubResource("Box_136")
+material_override = SubResource("Mat_4c5368")
+
+[node name="UpperCliffStone280" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-7.25, -5.6562, 1.5)
+cast_shadow = 0
+mesh = SubResource("Box_136")
+material_override = SubResource("Mat_4c5368")
+
+[node name="UpperCliffStone390" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-3.8125, -6.5, 1.5)
+cast_shadow = 0
+mesh = SubResource("Box_136")
+material_override = SubResource("Mat_4c5368")
+
+[node name="UpperCliffStone574" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(1.9375, -6.4375, 1.5)
+cast_shadow = 0
+mesh = SubResource("Box_136")
+material_override = SubResource("Mat_4c5368")
+
+[node name="UpperCliffStone704" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(6, -5.5938, 1.5)
+cast_shadow = 0
+mesh = SubResource("Box_136")
+material_override = SubResource("Mat_4c5368")
+
+[node name="UpperCliffStone889" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(11.781, -5.5938, 1.5)
+cast_shadow = 0
+mesh = SubResource("Box_136")
+material_override = SubResource("Mat_4c5368")
+
+[node name="UpperCliffStone966" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(14.188, -5.625, 1.5)
+cast_shadow = 0
+mesh = SubResource("Box_136")
+material_override = SubResource("Mat_4c5368")
+
+[node name="WaterStreak0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-12.469, -6.5, 0.25)
+cast_shadow = 0
+mesh = SubResource("Box_137")
+material_override = SubResource("Mat_586581")
+
+[node name="WaterStreak1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-7.9062, -7.1875, 0.25)
+cast_shadow = 0
+mesh = SubResource("Box_138")
+material_override = SubResource("Mat_586581")
+
+[node name="WaterStreak2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-4.875, -6.7188, 0.25)
+cast_shadow = 0
+mesh = SubResource("Box_139")
+material_override = SubResource("Mat_586581")
+
+[node name="WaterStreak3" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-0.4375, -7, 0.25)
+cast_shadow = 0
+mesh = SubResource("Box_140")
+material_override = SubResource("Mat_586581")
+
+[node name="WaterStreak4" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(3.5938, -7.375, 0.25)
+cast_shadow = 0
+mesh = SubResource("Box_137")
+material_override = SubResource("Mat_586581")
+
+[node name="WaterStreak5" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(7.4688, -6.8438, 0.25)
+cast_shadow = 0
+mesh = SubResource("Box_141")
+material_override = SubResource("Mat_586581")
+
+[node name="WaterStreak6" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(11.438, -6.4688, 0.25)
+cast_shadow = 0
+mesh = SubResource("Box_142")
+material_override = SubResource("Mat_586581")
+
+[node name="WaterStreak7" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(12.656, -7.25, 0.25)
+cast_shadow = 0
+mesh = SubResource("Box_143")
+material_override = SubResource("Mat_586581")
+
+[node name="HongyadongElevenPosts" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(12.594, 1.75, 1.5)
+cast_shadow = 0
+mesh = SubResource("Box_144")
+material_override = SubResource("Mat_626477")
+
+[node name="ElevatorJamb-27" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(11.75, 1.5312, 1.625)
+cast_shadow = 0
+mesh = SubResource("Box_145")
+material_override = SubResource("Mat_7b7884")
+
+[node name="ElevatorJamb27" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(13.438, 1.5312, 1.625)
+cast_shadow = 0
+mesh = SubResource("Box_145")
+material_override = SubResource("Mat_7b7884")
+
+[node name="ElevatorDoors" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(12.594, 1.5312, 1.7812)
+cast_shadow = 0
+mesh = SubResource("Box_146")
+material_override = SubResource("Mat_586174")
+
+[node name="ElevatorMeetingJamb" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(12.594, 1.5312, 1.9375)
+cast_shadow = 0
+mesh = SubResource("Box_147")
+material_override = SubResource("Mat_3d485b")
+
+[node name="ElevatorHeader" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(12.594, 2.875, 1.9062)
+cast_shadow = 0
+mesh = SubResource("Box_148")
+material_override = SubResource("Mat_4c4f66")
+
+[node name="CangbaiPost" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-6.5625, 1.5625, 1.4375)
+cast_shadow = 0
+mesh = SubResource("Box_149")
+material_override = SubResource("Mat_464958")
+
+[node name="CangbaiStreetSign" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-6.5625, 2.2812, 1.625)
+cast_shadow = 0
+mesh = SubResource("Box_150")
+material_override = SubResource("Mat_48495d")

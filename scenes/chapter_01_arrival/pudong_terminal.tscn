@@ -31,7 +31,7 @@ color = Color(0.094118, 0.141176, 0.239216, 1)
 position = Vector2(640, 0)
 
 [node name="pudong_rest_area" parent="Environment" unique_id=1722008938 instance=ExtResource("R4")]
-position = Vector2(1264, 0)
+position = Vector2(1280, 0)
 
 [node name="pudong_information" parent="Environment" unique_id=2009390212 instance=ExtResource("R5")]
 position = Vector2(1920, 0)
@@ -51,6 +51,9 @@ position = Vector2(3840, 0)
 
 [node name="SpawnPoints" type="Node2D" parent="." unique_id=281964500]
 
+[node name="JetBridge" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(86, 224)
+
 [node name="InformationArrival" type="Marker2D" parent="SpawnPoints" unique_id=1418398494]
 position = Vector2(2201, 250)
 
@@ -63,7 +66,7 @@ position = Vector2(694, 246)
 position = Vector2(560, 231)
 
 [node name="S02_water" type="Marker2D" parent="Objectives" unique_id=1893993061]
-position = Vector2(1799, 231)
+position = Vector2(1744, 222)
 
 [node name="S04" type="Marker2D" parent="Objectives" unique_id=1182864980]
 position = Vector2(2395, 231)
@@ -87,12 +90,12 @@ metadata/dialogue_id = "arrival.encounter.10"
 metadata/native_dialogue_sprite = true
 
 [node name="Actor_arrival_encounter_11" type="Node2D" parent="NPCs"]
-position = Vector2(393, 204)
+position = Vector2(393, 216)
 metadata/dialogue_id = "arrival.encounter.11"
 metadata/native_dialogue_sprite = true
 
 [node name="Actor_arrival_encounter_12" type="Node2D" parent="NPCs"]
-position = Vector2(447, 199)
+position = Vector2(447, 216)
 metadata/dialogue_id = "arrival.encounter.12"
 metadata/native_dialogue_sprite = true
 
@@ -102,12 +105,13 @@ metadata/dialogue_id = "arrival.encounter.14"
 metadata/native_dialogue_sprite = true
 
 [node name="Crowd_S02_0" type="Node2D" parent="NPCs"]
-position = Vector2(208, 256)
+position = Vector2(155, 248)
 metadata/crowd_room = "S02"
 metadata/skin_index = 4
 metadata/pace = 56.0
-metadata/route = PackedVector2Array(-44, 256, 684, 256)
-metadata/lane = Vector2(237, 313)
+metadata/route = PackedVector2Array(46, 248, 676, 248)
+metadata/lane = Vector2(216, 252)
+metadata/one_way_exit = true
 [node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_S02_0"]
 texture_filter = 1
 position = Vector2(0, -27)
@@ -117,12 +121,13 @@ region_enabled = true
 region_rect = Rect2(0, 2304, 64, 96)
 
 [node name="Crowd_S02_1" type="Node2D" parent="NPCs"]
-position = Vector2(448, 298)
+position = Vector2(502, 247)
 metadata/crowd_room = "S02"
 metadata/skin_index = 5
 metadata/pace = 69.0
-metadata/route = PackedVector2Array(684, 298, -44, 298)
-metadata/lane = Vector2(237, 313)
+metadata/route = PackedVector2Array(46, 247, 676, 247)
+metadata/lane = Vector2(216, 252)
+metadata/one_way_exit = true
 [node name="Sprite" type="Sprite2D" parent="NPCs/Crowd_S02_1"]
 texture_filter = 1
 position = Vector2(0, -27)
@@ -264,7 +269,7 @@ region_enabled = true
 region_rect = Rect2(0, 1632, 64, 96)
 
 [node name="ArrivalAttendant" type="Node2D" parent="NPCs"]
-position = Vector2(476, 173)
+position = Vector2(592, 219)
 metadata/dialogue_id = "arrival.story.attendant"
 metadata/animated_attendant = true
 [node name="Sprite" type="Sprite2D" parent="NPCs/ArrivalAttendant"]
@@ -346,13 +351,6 @@ kind = "orange"
 dialogue_id = "boss.S08"
 
 [node name="Discoveries" type="Node2D" parent="."]
-
-[node name="ObjectWord_1" parent="Discoveries" instance=ExtResource("InteractionBubble")]
-position = Vector2(62, 126)
-kind = "white"
-vocabulary_word = "椅子"
-interaction_offset = Vector2(0, 93)
-room_keys = PackedStringArray("S02", "S02-water")
 
 [node name="ObjectWord_2" parent="Discoveries" instance=ExtResource("InteractionBubble")]
 position = Vector2(1634, 111)

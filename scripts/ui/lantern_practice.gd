@@ -21,6 +21,7 @@ const ALIASES := {
 	"漂亮": ["pretty", "beautiful"], "好看": ["good looking", "nice looking", "pretty", "beautiful"]
 }
 var game
+var back: Callable
 var deck: Array = []
 var active: Array = []
 var missed: Array = []
@@ -39,9 +40,10 @@ var feedback_left := 0.0
 var speed_index := 0
 var definitions: Dictionary = {}
 
-func open(host) -> void:
+func open(host, return_to: Callable = Callable()) -> void:
 	_stop()
 	game = host
+	back = return_to if return_to.is_valid() else game._book
 	game._clear()
 	game._panel(Rect2(113,54,414,252),false)
 	game._label("LANTERN FESTIVAL",Rect2(124,68,392,26),16,game.GOLD)
@@ -50,7 +52,7 @@ func open(host) -> void:
 	game._button("Falling lanterns",Rect2(148,192,165,32),start.bind(true),true)
 	game._button("No timer",Rect2(327,192,165,32),start.bind(false))
 	game._button("Listen and translate",Rect2(219,237,202,30),start.bind(false,true))
-	game._back(Vector2(129,265),game._book)
+	game._back(Vector2(129,265),back)
 
 func start(speed: bool, audio := false, retry: Array = []) -> void:
 	_stop()
@@ -317,13 +319,13 @@ func _stop() -> void:
 
 func _leave() -> void:
 	_stop()
-	game._book()
+	back.call()
 
 func _finish() -> void:
 	_stop()
 	game._clear()
 	game._panel(Rect2(119,24,402,312),false)
-	game._back(Vector2(134,297),game._book)
+	game._back(Vector2(134,297),back)
 	game._label("LANTERNS LIT",Rect2(135,50,370,24),14,game.MINT)
 	game._label("%d / %d" % [hits,count],Rect2(135,80,370,46),28,game.GOLD)
 	if count == 0:
@@ -339,7 +341,7 @@ func _finish() -> void:
 			game._label("Best perfect English round · %.1f s" % best,Rect2(135,161,370,22),12,game.MINT)
 	if not missed.is_empty():
 		game._button("Review missed lanterns",Rect2(185,195,270,32),_correction.bind(0),true)
-	game._button("Play again",Rect2(234,248,172,32),open.bind(game),missed.is_empty())
+	game._button("Play again",Rect2(234,248,172,32),open.bind(game,back),missed.is_empty())
 
 func _correction(index: int) -> void:
 	if index >= missed.size():

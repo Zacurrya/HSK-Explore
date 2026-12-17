@@ -1,0 +1,83 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/jingdezhen/ming_gourd_kiln.tscn" id="1_lrbx6"]
+[ext_resource type="PackedScene" path="res://assets/models/jingdezhen/timber_kiln_shelter.tscn" id="2_rslf3"]
+[ext_resource type="PackedScene" path="res://assets/models/jingdezhen/stacked_saggar_store.tscn" id="3_stq0i"]
+[ext_resource type="PackedScene" path="res://assets/models/jingdezhen/porcelain_sorting_bench.tscn" id="4_3rflw"]
+[ext_resource type="PackedScene" path="res://assets/models/jingdezhen/split_firewood_rack.tscn" id="5_vllmx"]
+
+[ext_resource type="Shader" path="res://assets/models/jingdezhen/porcelain_ink.gdshader" id="Ink"]
+
+[sub_resource type="ShaderMaterial" id="InkMaterial"]
+shader = ExtResource("Ink")
+
+[sub_resource type="Environment" id="Environment_s6ljk"]
+ambient_light_source = 2
+ambient_light_color = Color(0.8392157, 0.87058824, 0.85882354, 1)
+ambient_light_energy = 0.68
+
+[node name="KilnCourtyardLiveModels" type="Node2D" unique_id=1020595925]
+texture_filter = 1
+
+[node name="HeritageModelLayer" type="SubViewportContainer" parent="." unique_id=1454420467]
+material = SubResource("InkMaterial")
+offset_right = 1024.0
+offset_bottom = 640.0
+mouse_filter = 2
+stretch = true
+
+[node name="SharedKilnCourtyard" type="SubViewport" parent="HeritageModelLayer" unique_id=1851665800]
+own_world_3d = true
+transparent_bg = true
+gui_disable_input = true
+size = Vector2i(1024, 640)
+render_target_update_mode = 1
+
+[node name="KilnDaylight" type="WorldEnvironment" parent="HeritageModelLayer/SharedKilnCourtyard" unique_id=256268911]
+environment = SubResource("Environment_s6ljk")
+
+[node name="WarmCourtyardSun" type="DirectionalLight3D" parent="HeritageModelLayer/SharedKilnCourtyard" unique_id=1085757760]
+transform = Transform3D(0.88294756, 0.3749367, -0.28253505, 0, 0.60181504, 0.79863554, 0.46947157, -0.7051533, 0.5313711, 0, 0, 0)
+light_color = Color(0.9843137, 0.8901961, 0.7607843, 1)
+light_energy = 0.82
+
+[node name="CourtyardCamera" type="Camera3D" parent="HeritageModelLayer/SharedKilnCourtyard" unique_id=1381905146]
+transform = Transform3D(1, 0, 0, 0, 0.79863554, 0.60181504, 0, -0.60181504, 0.79863554, 0, 42.127052, 55.904488)
+projection = 1
+current = true
+size = 26.666666
+near = 0.1
+far = 175.0
+
+[node name="EditableExhibits" type="Node3D" parent="HeritageModelLayer/SharedKilnCourtyard" unique_id=2117624269]
+
+[node name="MingGourdKiln" type="Node3D" parent="HeritageModelLayer/SharedKilnCourtyard/EditableExhibits" unique_id=1650131031 instance=ExtResource("1_lrbx6")]
+transform = Transform3D(0.9986295, 0, -0.058616273, 0, 1.16, 0, 0.05233596, 0, 1.1184651, 7.3333335, 0, 0)
+metadata/reference = "https://whc.unesco.org/en/documents/225876"
+metadata/map_foot = Vector2(688, 320)
+metadata/footprint_node = "Wall12"
+
+[node name="TimberKilnHouse" type="Node3D" parent="HeritageModelLayer/SharedKilnCourtyard/EditableExhibits" unique_id=816422668 instance=ExtResource("2_rslf3")]
+transform = Transform3D(1.71, 0, 0, 0, 0.91, 0, 0, 0, 1.17, 0, 0, -18.831923)
+metadata/map_foot = Vector2(512, 48)
+metadata/footprint_node = "Wall0"
+
+[node name="ApprenticeSaggarDisplay" type="Node3D" parent="HeritageModelLayer/SharedKilnCourtyard/EditableExhibits" unique_id=1055466263 instance=ExtResource("3_stq0i")]
+transform = Transform3D(1.0285884, 0, 0.07484042, 0, 1, 0, -0.053906035, 0, 1.4280401, -14.666667, 0, -7.7543206)
+metadata/map_foot = Vector2(160, 208)
+metadata/footprint_node = "Wall5"
+
+[node name="MasterSortingTable" type="Node3D" parent="HeritageModelLayer/SharedKilnCourtyard/EditableExhibits" unique_id=756762844 instance=ExtResource("4_3rflw")]
+transform = Transform3D(0.91873914, 0, -0.06803674, 0, 1.1, 0, 0.048149083, 0, 1.2982184, 14.666667, 0, -7.7543206)
+metadata/map_foot = Vector2(864, 208)
+metadata/footprint_node = "Wall7"
+
+[node name="VisitorFuelExhibit" type="Node3D" parent="HeritageModelLayer/SharedKilnCourtyard/EditableExhibits" unique_id=635845830 instance=ExtResource("5_vllmx")]
+transform = Transform3D(1.02, 0, 0, 0, 1.14, 0, 0, 0, 1.29, -4.6666665, 0, 17.724161)
+metadata/map_foot = Vector2(400, 576)
+metadata/footprint_node = "Wall21"
+
+[node name="LowerSaggars" type="Node3D" parent="HeritageModelLayer/SharedKilnCourtyard/EditableExhibits" unique_id=1968721841 instance=ExtResource("3_stq0i")]
+transform = Transform3D(1.2928784, 0, -0.11184546, 0, 1.17, 0, 0.135887, 0, 1.0641385, -7.3333335, 0, -2.2155201)
+metadata/map_foot = Vector2(336, 288)
+metadata/footprint_node = "Wall10"
