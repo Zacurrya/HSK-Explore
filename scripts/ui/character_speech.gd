@@ -12,6 +12,14 @@ static func clip(text: String) -> AudioStream:
 	# The entire line can itself be a legacy phrase, e.g. 这是我的包.
 	return Pronunciation.clip(key)
 
+static func source_caption(text: String) -> String:
+	var key := Pronunciation.canonical(text)
+	if Library.CHARACTERS.has(key):
+		return "Authored character audio"
+	if Library.SENTENCES.has(key):
+		return "Synthesized Mandarin · complete utterance"
+	return Pronunciation.source_caption(key)
+
 static func speech(game, text: String, rect: Rect2, autoplay := true) -> bool:
 	var audio := clip(text)
 	if audio == null:

@@ -2,6 +2,7 @@ extends SceneTree
 
 const Pronunciation := preload("res://scripts/ui/pronunciation_library.gd")
 const FullLine := preload("res://scripts/ui/character_speech.gd")
+const WordBook := preload("res://scripts/journey/word_book.gd")
 const Resources := preload("res://scripts/ui/mandarin_audio_resources.gd")
 
 func _initialize() -> void:
@@ -24,6 +25,14 @@ func _test() -> void:
 		assert(word_pair != null)
 		if mode=="both":
 			assert(word_pair is AudioStreamPlaylist and word_pair.stream_count==2)
+	var active_words: Array = WordBook.new().words.keys()
+	active_words.append_array(["热水","冷水","上","海"])
+	for word in active_words:
+		assert(Pronunciation.clip(word)!=null,"Missing audio for "+word)
+	for line in ["行李在哪儿？","那是你的行李吗？","这是我的行李。","您要水吗？"]:
+		var voice := FullLine.clip(line)
+		assert(voice is AudioStreamOggVorbis and voice.get_length()>1.0,line)
+		assert(FullLine.source_caption(line).begins_with("Synthesized Mandarin"))
 	var exact := FullLine.clip("我要面条。")
 	assert(exact != null and exact==FullLine.clip("我 要 面 条 ."))
 	assert(FullLine.clip("我不是从月球来的。")==null)
@@ -31,5 +40,23 @@ func _test() -> void:
 		for word in group:
 			for voice in group[word]:
 				assert(group[word][voice].get_length()>=.20,word)
-	print("Mandarin: both native repairs, single-voice fallback, legacy paired voices, whole-line lookup and audio resources verified")
+	var game = load("res://scenes/shared/journey.tscn").instantiate()
+	root.add_child(game)
+	game._choose(1)
+	game._night_dialogue("ARRIVALS ATTENDANT","行李在哪儿？","xíng li zài nǎr",[],func(): pass)
+	var replay := game.ui.get_node("Pronunciation") as Button
+	assert(replay != null and "complete utterance" in replay.tooltip_text)
+	var player: AudioStreamPlayer
+	for node in game.ui.get_children():
+		if node is AudioStreamPlayer:
+			player = node
+			break
+	assert(player != null and not player.playing and player.stream==FullLine.clip("行李在哪儿？"))
+	replay.pressed.emit()
+	assert(player.playing)
+	game.session_cards._sentence_feedback(true,"这是我的行李。","zhè shì wǒ de xíng li",func(): pass)
+	assert(game.ui.has_node("Pronunciation"))
+	game.queue_free()
+	await create_timer(1.2).timeout
+	print("Mandarin: both native repairs, single-voice fallback, legacy paired voices, whole-line lookup, playable active vocabulary and airport sentences verified")
 	quit()

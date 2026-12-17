@@ -6,7 +6,6 @@ const History := preload("res://scripts/ui/card_history.gd")
 const Ruby := preload("res://scripts/ui/pinyin_line.gd")
 const CompleteSpeech := preload("res://scripts/ui/character_speech.gd")
 const Flashcard := preload("res://scripts/ui/vocab_flashcard.gd")
-const Pronunciation := preload("res://scripts/ui/pronunciation_library.gd")
 const PAPER := Color.WHITE
 const THOUGHT := Color("#ffbd7a")
 const MINT := Color("#9ce6d8")
@@ -188,9 +187,9 @@ func _listen(word: String, rect: Rect2, autoplay := false, speech: AudioStream =
 	var button = Flashcard.audio_button(voice)
 	button.position = rect.position
 	button.size = rect.size
-	var provenance := Pronunciation.source_caption(word)
+	var provenance := CompleteSpeech.source_caption(word)
 	if not provenance.is_empty():
-		button.tooltip_text = provenance
+		button.tooltip_text += "\n"+provenance
 	game.ui.add_child(button)
 	if autoplay:
 		voice.play()
@@ -198,7 +197,8 @@ func _listen(word: String, rect: Rect2, autoplay := false, speech: AudioStream =
 func _night_dialogue(speaker: String, sentence: String, reading: String, words: Array, next: Callable, reviewed := false) -> void:
 	game._clear()
 	_panel(Rect2(53,211,534,126))
-	_label(speaker,Rect2(65,217,510,20),12,MINT)
+	_label(speaker,Rect2(65,217,465,20),12,MINT)
+	CompleteSpeech.speech(game,sentence,Rect2(543,216,29,25),false)
 	_annotated_dialogue(sentence,words,Rect2(65,235,510,60),19,12)
 	var unseen = false
 	for word in words:

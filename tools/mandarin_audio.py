@@ -57,7 +57,7 @@ def inventory():
             routes[route]["words"].add(text)
         if not mandarin(text):
             return
-        if whole or (len(re.findall(HAN,text))>=3 and re.search(r"[。？！!?]",text)):
+        if whole or (len(re.findall(HAN,text))>=2 and re.search(r"[。？！!?]",text)):
             if len(re.findall(HAN,text))>=2:
                 store=routes[route]["sentences"]
                 if len(text)>len(store.get(key(text),"")):
@@ -72,6 +72,8 @@ def inventory():
                     continue
                 if k in ("line","sentence","tokens","model","answer_tokens"):
                     tokens(x,route)
+                if isinstance(x,str) and re.search(r"_(?:text|caption)_\d+$",k):
+                    add(x.strip(),route,True)
                 scan(x,route)
         elif isinstance(v,list):
             if len(v)>2 and isinstance(v[0],str):
@@ -91,6 +93,11 @@ def inventory():
         for stop,d in read(DATA/name).items():
             if isinstance(d,dict):
                 scan(d,chapter(d.get("area",stop)))
+    # Shared language/encounter data also owns live lessons outside the
+    # chapter folders (e.g. baggage cues and the shop checkout responses).
+    for filename,group in (("language","arrival"),("services","shanghai"),
+                           ("neighbours","shanghai"),("counters","arrival")):
+        scan(read(DATA/(filename+".json")),group)
     for folder in sorted(DATA.glob("chapter_[0-9][0-9]_*")):
         route=AREAS[int(folder.name.split("_")[1])-1]
         for p in folder.glob("*.json"):
