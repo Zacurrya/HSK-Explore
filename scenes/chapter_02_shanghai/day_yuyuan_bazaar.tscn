@@ -1,20 +1,12 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
 
-[ext_resource type="Texture2D" path="res://assets/art/backgrounds/jiangnan.png" id="E1"]
+[ext_resource type="Texture2D" path="res://assets/art/backgrounds/yuyuan_bazaar_street.png" id="E1"]
 [ext_resource type="TileSet" path="res://assets/tilesets/shanghai_waterfront_cells.tres" id="E2"]
 [ext_resource type="Texture2D" path="res://assets/art/props/suzhou_old_town.png" id="E3"]
 [ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="E4"]
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="E6"]
-
-[sub_resource type="AtlasTexture" id="S1"]
-atlas = ExtResource("E1")
-region = Rect2(0, 420, 1254, 412)
-
-[sub_resource type="AtlasTexture" id="S2"]
-atlas = ExtResource("E1")
-region = Rect2(0, 420, 1254, 412)
 
 [sub_resource type="AtlasTexture" id="S3"]
 atlas = ExtResource("E3")
@@ -56,22 +48,13 @@ offset_bottom = 360.0
 mouse_filter = 2
 color = Color(0.137255, 0.231373, 0.235294, 1)
 
-[node name="Panorama_0" type="TextureRect" parent="Environment"]
+[node name="BazaarStreetBackdrop" type="TextureRect" parent="Environment"]
 offset_left = 0.0
-offset_top = 0.0
-offset_right = 640.0
-offset_bottom = 211.0
-mouse_filter = 2
-texture = SubResource("S1")
-expand_mode = 1
-
-[node name="Panorama_640" type="TextureRect" parent="Environment"]
-offset_left = 640.0
 offset_top = 0.0
 offset_right = 960.0
 offset_bottom = 211.0
 mouse_filter = 2
-texture = SubResource("S2")
+texture = ExtResource("E1")
 expand_mode = 1
 
 [node name="BazaarPaving" type="TileMapLayer" parent="Environment"]

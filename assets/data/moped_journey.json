@@ -1,0 +1,537 @@
+{
+  "suzhou_moped_shop": {
+    "area": "suzhou_moped_shop",
+    "room": "Suzhou repair yard",
+    "objective": "Ask about the electric moped",
+    "target": [
+      760,
+      270
+    ],
+    "next": "road_hangzhou",
+    "beats": [
+      [
+        "thought",
+        "Tao has my passport. The railway leg will have to wait."
+      ],
+      [
+        "say",
+        "MECHANIC",
+        "You can borrow the workshop’s electric moped. Helmet first. Take the back roads, and stop to charge between cities."
+      ],
+      [
+        "say",
+        "MECHANIC",
+        "There’s a lane behind the yard. Ride it to the marker, then we’ll skip ahead to the next town."
+      ]
+    ],
+    "chapter": 3,
+    "spawn": [
+      60,
+      272
+    ],
+    "marker": "Objectives/Next",
+    "moped_offer": true
+  },
+  "road_hangzhou": {
+    "area": "road_hangzhou",
+    "room": "Suzhou outskirts",
+    "objective": "Ride the canal road towards Hangzhou",
+    "target": [
+      760,
+      270
+    ],
+    "next": "hangzhou_guesthouse_lane",
+    "beats": [],
+    "chapter": 4,
+    "road": true,
+    "spawn": [
+      60,
+      272
+    ],
+    "marker": "Objectives/Next",
+    "scenery": "canal"
+  },
+  "road_huangshan": {
+    "area": "road_huangshan",
+    "room": "West of Hangzhou",
+    "objective": "Ride towards the Huangshan foothills",
+    "target": [
+      760,
+      270
+    ],
+    "next": "huangshan_lodge",
+    "beats": [],
+    "chapter": 5,
+    "road": true,
+    "spawn": [
+      60,
+      272
+    ],
+    "marker": "Objectives/Next",
+    "scenery": "tea"
+  },
+  "road_jingdezhen": {
+    "area": "road_jingdezhen",
+    "room": "Huangshan foothills",
+    "objective": "Ride towards Jingdezhen",
+    "target": [
+      760,
+      270
+    ],
+    "next": "ceramics_district",
+    "beats": [],
+    "chapter": 6,
+    "road": true,
+    "spawn": [
+      60,
+      272
+    ],
+    "marker": "Objectives/Next",
+    "scenery": "ridge"
+  },
+  "road_wuhan": {
+    "area": "road_wuhan",
+    "room": "West of Jingdezhen",
+    "objective": "Ride towards Wuhan",
+    "target": [
+      760,
+      270
+    ],
+    "next": "wuhan_campus",
+    "beats": [],
+    "chapter": 7,
+    "road": true,
+    "spawn": [
+      60,
+      272
+    ],
+    "marker": "Objectives/Next",
+    "scenery": "river"
+  },
+  "hangzhou_guesthouse_lane": {
+    "area": "hangzhou_guesthouse_lane",
+    "room": "Guesthouse lane",
+    "objective": "Find the way to Guesthouse",
+    "target": [
+      760,
+      270
+    ],
+    "next": "hangzhou_guesthouse",
+    "beats": [],
+    "chapter": 4,
+    "marker": "Exits/Next",
+    "arrival": "SpawnPoints/Arrival"
+  },
+  "hangzhou_guesthouse": {
+    "area": "hangzhou_guesthouse",
+    "room": "Guesthouse",
+    "objective": "Find the way to West Lake",
+    "target": [
+      760,
+      270
+    ],
+    "next": "west_lake_walk",
+    "beats": [],
+    "chapter": 4,
+    "marker": "Exits/Next",
+    "arrival": "SpawnPoints/Arrival"
+  },
+  "west_lake_walk": {
+    "area": "west_lake_walk",
+    "room": "West Lake",
+    "objective": "Find the way to Longjing tea village",
+    "target": [
+      760,
+      270
+    ],
+    "next": "longjing_tea_village",
+    "beats": [],
+    "chapter": 4,
+    "marker": "Exits/Next",
+    "arrival": "SpawnPoints/Arrival"
+  },
+  "longjing_tea_village": {
+    "area": "longjing_tea_village",
+    "room": "Longjing tea village",
+    "objective": "Find the way to Longjing tea shop",
+    "target": [
+      760,
+      270
+    ],
+    "next": "longjing_tea_shop",
+    "beats": [],
+    "chapter": 4,
+    "marker": "Exits/Next",
+    "arrival": "SpawnPoints/Arrival"
+  },
+  "longjing_tea_shop": {
+    "area": "longjing_tea_shop",
+    "room": "Longjing tea shop",
+    "objective": "Check the route and recall what you know",
+    "target": [
+      760,
+      270
+    ],
+    "next": "road_huangshan",
+    "beats": [],
+    "chapter": 4,
+    "marker": "Objectives/TravelCheckpoint",
+    "arrival": "SpawnPoints/Arrival",
+    "challenge": [
+      [
+        "茶",
+        "What did you learn to call tea?"
+      ],
+      [
+        "去",
+        "What is the verb for going somewhere?"
+      ]
+    ],
+    "finish": false,
+    "fallback_marker": "Objectives/tea_master"
+  },
+  "huangshan_lodge": {
+    "area": "huangshan_lodge",
+    "room": "Huangshan foothills lodge",
+    "objective": "Find the way to Huangshan trailhead",
+    "target": [
+      760,
+      270
+    ],
+    "next": "huangshan_trailhead",
+    "beats": [],
+    "chapter": 5,
+    "marker": "Exits/Next",
+    "arrival": "SpawnPoints/Arrival"
+  },
+  "huangshan_trailhead": {
+    "area": "huangshan_trailhead",
+    "room": "Huangshan trailhead",
+    "objective": "Find the way to Mountain shelter",
+    "target": [
+      760,
+      270
+    ],
+    "next": "huangshan_shelter",
+    "beats": [],
+    "chapter": 5,
+    "marker": "Exits/Next",
+    "arrival": "SpawnPoints/Arrival"
+  },
+  "huangshan_shelter": {
+    "area": "huangshan_shelter",
+    "room": "Mountain shelter",
+    "objective": "Find the way to Trail clinic",
+    "target": [
+      760,
+      270
+    ],
+    "next": "huangshan_clinic",
+    "beats": [],
+    "chapter": 5,
+    "marker": "Exits/Next",
+    "arrival": "SpawnPoints/Arrival"
+  },
+  "huangshan_clinic": {
+    "area": "huangshan_clinic",
+    "room": "Trail clinic",
+    "objective": "Find the way to Huangshan viewpoint",
+    "target": [
+      760,
+      270
+    ],
+    "next": "huangshan_summit",
+    "beats": [],
+    "chapter": 5,
+    "marker": "Exits/Next",
+    "arrival": "SpawnPoints/Arrival"
+  },
+  "huangshan_summit": {
+    "area": "huangshan_summit",
+    "room": "Huangshan viewpoint",
+    "objective": "Check the route and recall what you know",
+    "target": [
+      760,
+      270
+    ],
+    "next": "road_jingdezhen",
+    "beats": [],
+    "chapter": 5,
+    "marker": "Objectives/TravelCheckpoint",
+    "arrival": "SpawnPoints/Arrival",
+    "challenge": [
+      [
+        "左",
+        "Which word means left?"
+      ],
+      [
+        "右",
+        "Which word means right?"
+      ]
+    ],
+    "finish": false,
+    "fallback_marker": "Objectives/mountain_keeper"
+  },
+  "ceramics_district": {
+    "area": "ceramics_district",
+    "room": "Jingdezhen ceramics district",
+    "objective": "Find the way to Porcelain workshop",
+    "target": [
+      760,
+      270
+    ],
+    "next": "porcelain_workshop",
+    "beats": [],
+    "chapter": 6,
+    "marker": "Exits/Next",
+    "arrival": "SpawnPoints/Arrival"
+  },
+  "porcelain_workshop": {
+    "area": "porcelain_workshop",
+    "room": "Porcelain workshop",
+    "objective": "Find the way to Porcelain showroom",
+    "target": [
+      760,
+      270
+    ],
+    "next": "porcelain_showroom",
+    "beats": [],
+    "chapter": 6,
+    "marker": "Exits/Next",
+    "arrival": "SpawnPoints/Arrival"
+  },
+  "porcelain_showroom": {
+    "area": "porcelain_showroom",
+    "room": "Porcelain showroom",
+    "objective": "Find the way to Lunch shop",
+    "target": [
+      760,
+      270
+    ],
+    "next": "jingdezhen_lunch_shop",
+    "beats": [],
+    "chapter": 6,
+    "marker": "Exits/Next",
+    "arrival": "SpawnPoints/Arrival"
+  },
+  "jingdezhen_lunch_shop": {
+    "area": "jingdezhen_lunch_shop",
+    "room": "Lunch shop",
+    "objective": "Find the way to Kiln courtyard",
+    "target": [
+      760,
+      270
+    ],
+    "next": "kiln_courtyard",
+    "beats": [],
+    "chapter": 6,
+    "marker": "Exits/Next",
+    "arrival": "SpawnPoints/Arrival"
+  },
+  "kiln_courtyard": {
+    "area": "kiln_courtyard",
+    "room": "Kiln courtyard",
+    "objective": "Check the route and recall what you know",
+    "target": [
+      760,
+      270
+    ],
+    "next": "road_wuhan",
+    "beats": [],
+    "chapter": 6,
+    "marker": "Objectives/TravelCheckpoint",
+    "arrival": "SpawnPoints/Arrival",
+    "challenge": [
+      [
+        "碗",
+        "Which measure word counts bowls?"
+      ],
+      [
+        "三",
+        "Type the word for three."
+      ]
+    ],
+    "finish": false,
+    "fallback_marker": "Objectives/porcelain_master"
+  },
+  "wuhan_campus": {
+    "area": "wuhan_campus",
+    "room": "HUST campus",
+    "objective": "Find the way to Campus café",
+    "target": [
+      760,
+      270
+    ],
+    "next": "campus_cafe",
+    "beats": [],
+    "chapter": 7,
+    "marker": "Exits/Next",
+    "arrival": "SpawnPoints/Arrival"
+  },
+  "campus_cafe": {
+    "area": "campus_cafe",
+    "room": "Campus café",
+    "objective": "Find the way to Classroom",
+    "target": [
+      760,
+      270
+    ],
+    "next": "campus_classroom",
+    "beats": [],
+    "chapter": 7,
+    "marker": "Exits/Next",
+    "arrival": "SpawnPoints/Arrival"
+  },
+  "campus_classroom": {
+    "area": "campus_classroom",
+    "room": "Classroom",
+    "objective": "Find the way to Library",
+    "target": [
+      760,
+      270
+    ],
+    "next": "wuhan_library",
+    "beats": [],
+    "chapter": 7,
+    "marker": "Exits/Next",
+    "arrival": "SpawnPoints/Arrival"
+  },
+  "wuhan_library": {
+    "area": "wuhan_library",
+    "room": "Library",
+    "objective": "Find the way to Campus lakeside",
+    "target": [
+      760,
+      270
+    ],
+    "next": "wuhan_lakeside",
+    "beats": [],
+    "chapter": 7,
+    "marker": "Exits/Next",
+    "arrival": "SpawnPoints/Arrival"
+  },
+  "wuhan_lakeside": {
+    "area": "wuhan_lakeside",
+    "room": "Campus lakeside",
+    "objective": "Find the way to Campus cinema",
+    "target": [
+      760,
+      270
+    ],
+    "next": "campus_cinema",
+    "beats": [],
+    "chapter": 7,
+    "marker": "Exits/Next",
+    "arrival": "SpawnPoints/Arrival"
+  },
+  "campus_cinema": {
+    "area": "campus_cinema",
+    "room": "Campus cinema",
+    "objective": "Find the way to Yellow Crane Tower approach",
+    "target": [
+      760,
+      270
+    ],
+    "next": "yellow_crane_approach",
+    "beats": [],
+    "chapter": 7,
+    "marker": "Exits/Next",
+    "arrival": "SpawnPoints/Arrival"
+  },
+  "yellow_crane_approach": {
+    "area": "yellow_crane_approach",
+    "room": "Yellow Crane Tower approach",
+    "objective": "Find the way to Yellow Crane Tower, first floor",
+    "target": [
+      760,
+      270
+    ],
+    "next": "yellow_crane_floor_01",
+    "beats": [],
+    "chapter": 7,
+    "marker": "Exits/Next",
+    "arrival": "SpawnPoints/Arrival"
+  },
+  "yellow_crane_floor_01": {
+    "area": "yellow_crane_floor_01",
+    "room": "Yellow Crane Tower, first floor",
+    "objective": "Find the way to Yellow Crane Tower, second floor",
+    "target": [
+      760,
+      270
+    ],
+    "next": "yellow_crane_floor_02",
+    "beats": [],
+    "chapter": 7,
+    "marker": "Exits/Next",
+    "arrival": "SpawnPoints/Arrival"
+  },
+  "yellow_crane_floor_02": {
+    "area": "yellow_crane_floor_02",
+    "room": "Yellow Crane Tower, second floor",
+    "objective": "Find the way to Yellow Crane Tower, third floor",
+    "target": [
+      760,
+      270
+    ],
+    "next": "yellow_crane_floor_03",
+    "beats": [],
+    "chapter": 7,
+    "marker": "Exits/Next",
+    "arrival": "SpawnPoints/Arrival"
+  },
+  "yellow_crane_floor_03": {
+    "area": "yellow_crane_floor_03",
+    "room": "Yellow Crane Tower, third floor",
+    "objective": "Find the way to Yellow Crane Tower, fourth floor",
+    "target": [
+      760,
+      270
+    ],
+    "next": "yellow_crane_floor_04",
+    "beats": [],
+    "chapter": 7,
+    "marker": "Exits/Next",
+    "arrival": "SpawnPoints/Arrival"
+  },
+  "yellow_crane_floor_04": {
+    "area": "yellow_crane_floor_04",
+    "room": "Yellow Crane Tower, fourth floor",
+    "objective": "Find the way to Yellow Crane Tower viewpoint",
+    "target": [
+      760,
+      270
+    ],
+    "next": "yellow_crane_floor_05",
+    "beats": [],
+    "chapter": 7,
+    "marker": "Exits/Next",
+    "arrival": "SpawnPoints/Arrival"
+  },
+  "yellow_crane_floor_05": {
+    "area": "yellow_crane_floor_05",
+    "room": "Yellow Crane Tower viewpoint",
+    "objective": "Check the route and recall what you know",
+    "target": [
+      760,
+      270
+    ],
+    "next": "yellow_crane_floor_05",
+    "beats": [],
+    "chapter": 7,
+    "marker": "Objectives/TravelCheckpoint",
+    "arrival": "SpawnPoints/Arrival",
+    "challenge": [
+      [
+        "朋友",
+        "What is the word for a friend?"
+      ],
+      [
+        "看",
+        "Which verb means to look at or watch?"
+      ]
+    ],
+    "finish": true,
+    "fallback_marker": "Objectives/white_gold_teacher"
+  }
+}

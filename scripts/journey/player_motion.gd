@@ -89,6 +89,8 @@ func tick(delta: float) -> void:
 		speed = 230.0
 	elif game.art.room=="day_bund":
 		speed = 96.0 * clampf(0.85+(game.art.feet.y-213.0)/420.0,0.85,1.5)
+	elif game.art.riding_moped:
+		speed = 210.0
 	var velocity = direction.limit_length()*speed
 	if game.art.room!="S02-water" or game.art.feet.x>=640:
 		game.art.traffic.advance(delta,game.art.feet)
@@ -191,7 +193,7 @@ func tick(delta: float) -> void:
 		var motion: Vector2 = velocity*delta
 		if not game.art.day.walks.path.is_empty() and game.art.locations.uses_native_click_navigation():
 			motion = motion.limit_length(origin.distance_to(game.destination))
-		var proposed: Vector2 = (origin+motion).clamp(Vector2(22,213),size-Vector2(22,35))
+		var proposed: Vector2 = (origin+motion).clamp(Vector2(22,game.art.locations.authored_walk_top()),size-Vector2(22,35))
 		next = origin
 		var obstacles: Array[Rect2] = game.art.locations.authored_collisions()
 		for axis in [0,1]:

@@ -1,8 +1,10 @@
-[gd_scene load_steps=24 format=3]
+[gd_scene load_steps=27 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
 
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="GreyboxBubble"]
+
+[ext_resource type="PackedScene" path="res://scenes/chapter_04_hangzhou/parts/west_lake_terrain.tscn" id="Terrain"]
 
 [sub_resource type="RectangleShape2D" id="Rect_0"]
 size = Vector2(1088, 96)
@@ -44,7 +46,7 @@ size = Vector2(224, 96)
 size = Vector2(160, 224)
 
 [sub_resource type="RectangleShape2D" id="Rect_13"]
-size = Vector2(224, 128)
+size = Vector2(224, 32)
 
 [sub_resource type="RectangleShape2D" id="Rect_14"]
 size = Vector2(128, 128)
@@ -69,6 +71,12 @@ size = Vector2(960, 32)
 
 [sub_resource type="RectangleShape2D" id="Rect_21"]
 size = Vector2(1088, 96)
+
+[sub_resource type="RectangleShape2D" id="LakeSouthBank"]
+size = Vector2(224, 32)
+
+[sub_resource type="RectangleShape2D" id="FootCrossing"]
+size = Vector2(224, 64)
 
 [node name="west_lake_walk" type="Node2D"]
 texture_filter = 1
@@ -98,6 +106,7 @@ metadata/greybox = true
 
 
 [node name="Ground" type="ColorRect" parent="Environment"]
+visible = false
 offset_left = 0.0
 offset_top = 0.0
 offset_right = 1088.0
@@ -122,6 +131,7 @@ collision_mask = 0
 shape = SubResource("Rect_1")
 
 [node name="Floor2" type="ColorRect" parent="Environment"]
+visible = false
 offset_left = 64.0
 offset_top = 96.0
 offset_right = 1024.0
@@ -146,6 +156,7 @@ collision_mask = 0
 shape = SubResource("Rect_3")
 
 [node name="Floor4" type="ColorRect" parent="Environment"]
+visible = false
 offset_left = 64.0
 offset_top = 128.0
 offset_right = 160.0
@@ -170,6 +181,7 @@ collision_mask = 0
 shape = SubResource("Rect_5")
 
 [node name="Floor6" type="ColorRect" parent="Environment"]
+visible = false
 offset_left = 256.0
 offset_top = 128.0
 offset_right = 1024.0
@@ -186,6 +198,7 @@ collision_mask = 0
 shape = SubResource("Rect_6")
 
 [node name="Floor7" type="ColorRect" parent="Environment"]
+visible = false
 offset_left = 64.0
 offset_top = 192.0
 offset_right = 1024.0
@@ -202,6 +215,7 @@ collision_mask = 0
 shape = SubResource("Rect_7")
 
 [node name="Floor8" type="ColorRect" parent="Environment"]
+visible = false
 offset_left = 64.0
 offset_top = 256.0
 offset_right = 224.0
@@ -226,6 +240,7 @@ collision_mask = 0
 shape = SubResource("Rect_9")
 
 [node name="Floor10" type="ColorRect" parent="Environment"]
+visible = false
 offset_left = 384.0
 offset_top = 256.0
 offset_right = 640.0
@@ -250,6 +265,7 @@ collision_mask = 0
 shape = SubResource("Rect_11")
 
 [node name="Floor12" type="ColorRect" parent="Environment"]
+visible = false
 offset_left = 864.0
 offset_top = 256.0
 offset_right = 1024.0
@@ -266,7 +282,7 @@ collision_mask = 0
 shape = SubResource("Rect_12")
 
 [node name="Wall13" type="StaticBody2D" parent="Collisions"]
-position = Vector2(336, 416)
+position = Vector2(336, 368)
 collision_layer = 1
 collision_mask = 0
 
@@ -274,6 +290,7 @@ collision_mask = 0
 shape = SubResource("Rect_13")
 
 [node name="Floor14" type="ColorRect" parent="Environment"]
+visible = false
 offset_left = 448.0
 offset_top = 352.0
 offset_right = 576.0
@@ -298,6 +315,7 @@ collision_mask = 0
 shape = SubResource("Rect_15")
 
 [node name="Floor16" type="ColorRect" parent="Environment"]
+visible = false
 offset_left = 64.0
 offset_top = 480.0
 offset_right = 1024.0
@@ -314,6 +332,7 @@ collision_mask = 0
 shape = SubResource("Rect_16")
 
 [node name="Floor17" type="ColorRect" parent="Environment"]
+visible = false
 offset_left = 64.0
 offset_top = 544.0
 offset_right = 800.0
@@ -338,6 +357,7 @@ collision_mask = 0
 shape = SubResource("Rect_18")
 
 [node name="Floor19" type="ColorRect" parent="Environment"]
+visible = false
 offset_left = 896.0
 offset_top = 544.0
 offset_right = 1024.0
@@ -354,6 +374,7 @@ collision_mask = 0
 shape = SubResource("Rect_19")
 
 [node name="Floor20" type="ColorRect" parent="Environment"]
+visible = false
 offset_left = 64.0
 offset_top = 608.0
 offset_right = 1024.0
@@ -378,6 +399,7 @@ collision_mask = 0
 shape = SubResource("Rect_21")
 
 [node name="Fixture0" type="ColorRect" parent="Environment"]
+visible = false
 offset_left = 160.0
 offset_top = 128.0
 offset_right = 256.0
@@ -386,6 +408,7 @@ mouse_filter = 2
 color = Color(0.4667, 0.5294, 0.5451, 1)
 
 [node name="Fixture1" type="ColorRect" parent="Environment"]
+visible = false
 offset_left = 800.0
 offset_top = 544.0
 offset_right = 896.0
@@ -394,11 +417,12 @@ mouse_filter = 2
 color = Color(0.4667, 0.5294, 0.5451, 1)
 
 [node name="LocationLabel" type="Label" parent="Environment"]
+visible = false
 offset_left = 16.0
 offset_top = 8.0
 theme_override_colors/font_color = Color(1.0000, 1.0000, 1.0000, 1)
 theme_override_font_sizes/font_size = 12
-text = "West Lake promenade  |  GREYBOX"
+text = "West Lake promenade"
 mouse_filter = 2
 
 [node name="Arrival" type="Marker2D" parent="SpawnPoints"]
@@ -525,6 +549,7 @@ position = Vector2(176, 584)
 metadata/dialogue_id = "hangzhou.story.boat_visitor.22"
 
 [node name="Zone0" type="Label" parent="Environment"]
+visible = false
 offset_left = 72.0
 offset_top = 100.0
 theme_override_colors/font_color = Color(0.7882, 0.8157, 0.8235, 1)
@@ -533,6 +558,7 @@ text = "Upper terrace"
 mouse_filter = 2
 
 [node name="Zone1" type="Label" parent="Environment"]
+visible = false
 offset_left = 72.0
 offset_top = 484.0
 theme_override_colors/font_color = Color(0.7882, 0.8157, 0.8235, 1)
@@ -541,6 +567,7 @@ text = "Lower promenade"
 mouse_filter = 2
 
 [node name="Zone2" type="Label" parent="Environment"]
+visible = false
 offset_left = 72.0
 offset_top = 196.0
 theme_override_colors/font_color = Color(0.7882, 0.8157, 0.8235, 1)
@@ -549,6 +576,7 @@ text = "West path"
 mouse_filter = 2
 
 [node name="Zone3" type="Label" parent="Environment"]
+visible = false
 offset_left = 872.0
 offset_top = 196.0
 theme_override_colors/font_color = Color(0.7882, 0.8157, 0.8235, 1)
@@ -557,6 +585,7 @@ text = "East path"
 mouse_filter = 2
 
 [node name="Zone4" type="Label" parent="Environment"]
+visible = false
 offset_left = 392.0
 offset_top = 228.0
 theme_override_colors/font_color = Color(0.7882, 0.8157, 0.8235, 1)
@@ -675,3 +704,21 @@ dialogue_id = "hangzhou.fact.west_lake_walk.ambient_04"
 interaction_offset = Vector2(0, 84)
 room_keys = PackedStringArray("west_lake_walk")
 metadata/draft_encounter_ids = PackedStringArray()
+
+[node name="Terrain" parent="Environment" instance=ExtResource("Terrain")]
+
+[node name="LakeSouthBank" type="StaticBody2D" parent="Collisions"]
+position = Vector2(336, 464)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/LakeSouthBank"]
+shape = SubResource("LakeSouthBank")
+
+[node name="FootCrossing" type="StaticBody2D" parent="Walkable"]
+position = Vector2(336, 416)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/FootCrossing"]
+shape = SubResource("FootCrossing")

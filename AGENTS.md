@@ -36,6 +36,11 @@ Store cinematic-only backgrounds, close-ups, and cutscene animation layers under
 
 Follow the world-art rules in [models.md](docs/models.md).
 
+- Give each new chapter a native, buildable 32 px tileset: walkable ground, wall and edge joins, corners and relevant stair/lift/bridge modules come before decorative props. Verify route continuity, collisions, atlas transparency and camera seams on a rendered view when available.
+- Keep routes between cities geographically inspired, not literal travel instructions. After the Chapter 3 passport loss, use the electric moped and compressed road legs. Connect optional or short contextual checkpoints to already-taught concepts; never make an untaught word a surprise gate.
+- For every player-visible change, capture before-and-after views from matching positions, scale and game state. Inspect the actual images for composition, readable assets and text, character scale, depth ordering, collision/visual alignment, consistency and every affected seam. Capture relevant gameplay states and both desktop/mobile sizes if affected. Keep evidence with the change or test notes. When a live Godot screenshot is unavailable, label offline renders or scene composites clearly; do not claim a live visual review or treat headless tests as visual approval.
+- In 2.5D work, inspect both the model and its in-game framing. Keep 2D player control/footprints stable and do not repeat gameplay backgrounds across unrelated districts. Preserve an existing cinematic when it already establishes the right place and composition.
+
 - Keep story objectives orange. Use speech bubbles only for people and small chevrons for objects and entrances. Keep the walking HUD clear of permanent button labels, legends and footer bars.
 - For custom travellers, composite body, clothes, eyes and hair in that order, starting from a fresh copy of the base for each appearance.
 - Give NPC dialogue and typed recall separate cards. Keep the hint action visually secondary and leave sentence tiles neutral until the player navigates.

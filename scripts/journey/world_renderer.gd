@@ -221,6 +221,8 @@ func _draw() -> void:
 			draw_set_transform(Vector2(i*640-offset,0))
 			_floor()
 			_terminal(ROOMS[i])
+	elif is_instance_valid(locations.current) and (riding_moped or locations.current.get_meta("greybox",false) or room=="suzhou_moped_shop"):
+		pass # The entire background is a saved native scene.
 	else:
 		_floor()
 		if room.begins_with("day_"):
@@ -300,9 +302,11 @@ func _draw() -> void:
 	paint_rect(Rect2(ground.x-13,ground.y-3,26,5),Color("#39283969"))
 	if room in ["S09-night-street","day_cycle"] and mounted_bike>=0:
 		_draw_bike(ground,mounted_bike,face)
+	if riding_moped:
+		_piece(Rect2(ground-Vector2(24,26),Vector2(48,28)),Rect2(face*48,0,48,28),MOPED_SPRITES)
 	if traveller:
-		var phase := 0 if mounted_bike>=0 else int(step_time*10)%4
-		_piece(Rect2(ground-Vector2(20,60 if mounted_bike<0 else 72),Vector2(40,60)),Rect2(face*64,phase*96,64,96),Traveller.idle(traveller,elapsed) if not moving else traveller)
+		var phase := 0 if mounted_bike>=0 or riding_moped else int(step_time*10)%4
+		_piece(Rect2(ground-Vector2(20,68 if riding_moped else (60 if mounted_bike<0 else 72)),Vector2(40,60)),Rect2(face*64,phase*96,64,96),Traveller.idle(traveller,elapsed) if not moving else traveller)
 	if picked:
 		prop(19,ground.x-20,ground.y-1)
 	if room in ["day_street","day_bund"]:
@@ -852,6 +856,8 @@ func _coffee_machine(at: Vector2) -> void:
 	paint_texture(preload("res://assets/art/props/airport_coffee.png"),at-Vector2(32,92))
 
 var bike_positions: Array[Vector2] = [Vector2(440,300),Vector2(510,300),Vector2(1620,300)]
+const MOPED_SPRITES := preload("res://assets/art/vehicles/electric_moped.png")
+var riding_moped := false
 var mounted_bike := -1
 
 func nearby_bike() -> int:

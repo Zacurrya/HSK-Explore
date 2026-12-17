@@ -1,8 +1,10 @@
-[gd_scene load_steps=27 format=3]
+[gd_scene load_steps=28 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
 
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="GreyboxBubble"]
+
+[ext_resource type="PackedScene" path="res://scenes/chapter_04_hangzhou/parts/longjing_terraces.tscn" id="Terrain"]
 
 [sub_resource type="RectangleShape2D" id="Rect_0"]
 size = Vector2(1024, 96)
@@ -107,6 +109,7 @@ metadata/greybox = true
 
 
 [node name="Ground" type="ColorRect" parent="Environment"]
+visible = false
 offset_left = 0.0
 offset_top = 0.0
 offset_right = 1024.0
@@ -131,6 +134,7 @@ collision_mask = 0
 shape = SubResource("Rect_1")
 
 [node name="Floor2" type="ColorRect" parent="Environment"]
+visible = false
 offset_left = 64.0
 offset_top = 96.0
 offset_right = 960.0
@@ -155,6 +159,7 @@ collision_mask = 0
 shape = SubResource("Rect_3")
 
 [node name="Floor4" type="ColorRect" parent="Environment"]
+visible = false
 offset_left = 64.0
 offset_top = 160.0
 offset_right = 128.0
@@ -179,6 +184,7 @@ collision_mask = 0
 shape = SubResource("Rect_5")
 
 [node name="Floor6" type="ColorRect" parent="Environment"]
+visible = false
 offset_left = 192.0
 offset_top = 160.0
 offset_right = 832.0
@@ -203,6 +209,7 @@ collision_mask = 0
 shape = SubResource("Rect_7")
 
 [node name="Floor8" type="ColorRect" parent="Environment"]
+visible = false
 offset_left = 896.0
 offset_top = 160.0
 offset_right = 960.0
@@ -219,6 +226,7 @@ collision_mask = 0
 shape = SubResource("Rect_8")
 
 [node name="Floor9" type="ColorRect" parent="Environment"]
+visible = false
 offset_left = 64.0
 offset_top = 256.0
 offset_right = 288.0
@@ -243,6 +251,7 @@ collision_mask = 0
 shape = SubResource("Rect_10")
 
 [node name="Floor11" type="ColorRect" parent="Environment"]
+visible = false
 offset_left = 384.0
 offset_top = 256.0
 offset_right = 640.0
@@ -267,6 +276,7 @@ collision_mask = 0
 shape = SubResource("Rect_12")
 
 [node name="Floor13" type="ColorRect" parent="Environment"]
+visible = false
 offset_left = 736.0
 offset_top = 256.0
 offset_right = 960.0
@@ -283,6 +293,7 @@ collision_mask = 0
 shape = SubResource("Rect_13")
 
 [node name="Floor14" type="ColorRect" parent="Environment"]
+visible = false
 offset_left = 64.0
 offset_top = 320.0
 offset_right = 640.0
@@ -299,6 +310,7 @@ collision_mask = 0
 shape = SubResource("Rect_14")
 
 [node name="Floor15" type="ColorRect" parent="Environment"]
+visible = false
 offset_left = 64.0
 offset_top = 384.0
 offset_right = 960.0
@@ -315,6 +327,7 @@ collision_mask = 0
 shape = SubResource("Rect_15")
 
 [node name="Floor16" type="ColorRect" parent="Environment"]
+visible = false
 offset_left = 64.0
 offset_top = 448.0
 offset_right = 288.0
@@ -339,6 +352,7 @@ collision_mask = 0
 shape = SubResource("Rect_17")
 
 [node name="Floor18" type="ColorRect" parent="Environment"]
+visible = false
 offset_left = 448.0
 offset_top = 448.0
 offset_right = 960.0
@@ -355,6 +369,7 @@ collision_mask = 0
 shape = SubResource("Rect_18")
 
 [node name="Floor19" type="ColorRect" parent="Environment"]
+visible = false
 offset_left = 64.0
 offset_top = 480.0
 offset_right = 960.0
@@ -371,6 +386,7 @@ collision_mask = 0
 shape = SubResource("Rect_19")
 
 [node name="Floor20" type="ColorRect" parent="Environment"]
+visible = false
 offset_left = 64.0
 offset_top = 544.0
 offset_right = 352.0
@@ -395,6 +411,7 @@ collision_mask = 0
 shape = SubResource("Rect_21")
 
 [node name="Floor22" type="ColorRect" parent="Environment"]
+visible = false
 offset_left = 448.0
 offset_top = 544.0
 offset_right = 960.0
@@ -411,6 +428,7 @@ collision_mask = 0
 shape = SubResource("Rect_22")
 
 [node name="Floor23" type="ColorRect" parent="Environment"]
+visible = false
 offset_left = 64.0
 offset_top = 608.0
 offset_right = 960.0
@@ -435,6 +453,7 @@ collision_mask = 0
 shape = SubResource("Rect_24")
 
 [node name="Fixture0" type="ColorRect" parent="Environment"]
+visible = false
 offset_left = 128.0
 offset_top = 160.0
 offset_right = 192.0
@@ -443,6 +462,7 @@ mouse_filter = 2
 color = Color(0.4667, 0.5294, 0.5451, 1)
 
 [node name="Fixture1" type="ColorRect" parent="Environment"]
+visible = false
 offset_left = 832.0
 offset_top = 160.0
 offset_right = 896.0
@@ -451,6 +471,7 @@ mouse_filter = 2
 color = Color(0.4667, 0.5294, 0.5451, 1)
 
 [node name="Fixture2" type="ColorRect" parent="Environment"]
+visible = false
 offset_left = 352.0
 offset_top = 544.0
 offset_right = 448.0
@@ -459,11 +480,12 @@ mouse_filter = 2
 color = Color(0.4667, 0.5294, 0.5451, 1)
 
 [node name="LocationLabel" type="Label" parent="Environment"]
+visible = false
 offset_left = 16.0
 offset_top = 8.0
 theme_override_colors/font_color = Color(1.0000, 1.0000, 1.0000, 1)
 theme_override_font_sizes/font_size = 12
-text = "Tea village and stalls  |  GREYBOX"
+text = "Tea village and stalls"
 mouse_filter = 2
 
 [node name="Arrival" type="Marker2D" parent="SpawnPoints"]
@@ -654,6 +676,7 @@ position = Vector2(528, 424)
 metadata/dialogue_id = "hangzhou.story.tea_wholesaler.28"
 
 [node name="Zone0" type="Label" parent="Environment"]
+visible = false
 offset_left = 72.0
 offset_top = 484.0
 theme_override_colors/font_color = Color(0.7882, 0.8157, 0.8235, 1)
@@ -662,6 +685,7 @@ text = "Lower courtyard"
 mouse_filter = 2
 
 [node name="Zone1" type="Label" parent="Environment"]
+visible = false
 offset_left = 72.0
 offset_top = 100.0
 theme_override_colors/font_color = Color(0.7882, 0.8157, 0.8235, 1)
@@ -670,6 +694,7 @@ text = "West slope"
 mouse_filter = 2
 
 [node name="Zone2" type="Label" parent="Environment"]
+visible = false
 offset_left = 744.0
 offset_top = 100.0
 theme_override_colors/font_color = Color(0.7882, 0.8157, 0.8235, 1)
@@ -678,6 +703,7 @@ text = "East slope"
 mouse_filter = 2
 
 [node name="Zone3" type="Label" parent="Environment"]
+visible = false
 offset_left = 200.0
 offset_top = 100.0
 theme_override_colors/font_color = Color(0.7882, 0.8157, 0.8235, 1)
@@ -686,6 +712,7 @@ text = "Upper terrace"
 mouse_filter = 2
 
 [node name="Zone4" type="Label" parent="Environment"]
+visible = false
 offset_left = 392.0
 offset_top = 228.0
 theme_override_colors/font_color = Color(0.7882, 0.8157, 0.8235, 1)
@@ -804,3 +831,10 @@ dialogue_id = "hangzhou.fact.longjing_tea_village.ambient_04"
 interaction_offset = Vector2(0, 84)
 room_keys = PackedStringArray("longjing_tea_village")
 metadata/draft_encounter_ids = PackedStringArray()
+
+[node name="Terrain" parent="Environment" instance=ExtResource("Terrain")]
+
+[node name="LongjingTeaCheckpoint" type="Marker2D" parent="Objectives"]
+position = Vector2(560, 360)
+metadata/checkpoint_id = "hangzhou.longjing_tea"
+metadata/topic = "tea"

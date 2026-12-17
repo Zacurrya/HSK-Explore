@@ -34,6 +34,14 @@ Walk or tap to route around obstacles. Approach the locals with blue bubbles and
 
 Edit the street and dining room layouts, local greetings and optional recall in `assets/data/chapter_03_suzhou/suzhou_walks.json`. Keep exit positions in `jiangnan.json` aligned with the doors. The atlas regions are drawn in `scripts/chapter_03_suzhou/district_art.gd`. Footprints and tap routes live in `scripts/chapter_03_suzhou/district_navigation.gd`.
 
+## Pingjiang 2.5D scenery
+
+The five crossings and twelve southern house/shop fronts in `day_pingjiang.tscn` now use original Blender models under `assets/art/props/pingjiang_3d/`. The fictional stepped arch takes its cue from [Suzhou’s account of Shouxing Bridge](https://english.suzhou.gov.cn/szsenglish/szoldtown/202411/053d9780504b40b49ef016963baab237.shtml); neither bridge is a measured reconstruction. The three houses have tea jars, folded silks or steamers. The north-bank shops, people, water, collision and lessons remain 2D.
+
+Edit a model or its orthographic camera under **ModelViews**. The seven transparent views have independent 3D worlds. They render live in the editor and once on entry or resume in the game. The existing **Environment** controls show the resulting textures with nearest filtering; keep each sign with its house and the bridge centre lines aligned to `suzhou_walks.json`. Move placements here, not in the legacy drawing fallback. The missing-scene generator will not overwrite an existing scene.
+
+Run `blender -b --factory-startup -P tools/generate_pingjiang_models.py -- /tmp/pingjiang` with a new output directory to rebuild the GLBs. Import with Godot, then run `godot --headless --script tests/pingjiang_models.gd` to check projected bounds, house footprints, taps, crossings and re-entry. Set `SNAP=/tmp/pingjiang-` without `--headless` to save the seven rendered projections.
+
 ## Cumulative restaurant encounter
 
 The existing Shuangta Market sequence extends the current Shanghai journey. Breakfast introduces 吃 and 碗 alongside 面条; customers model 我要面条, 我想吃面条, 想吃面条 and 要面条. Tao orders 我想点三碗苏式面. Only 想, 苏式面 and 点 are new core targets at the counter on the intended route. Missing earlier targets get a refresher through the shared word queue. 苏式面 means Suzhou-style noodles (if vegetarian noodles were intended, use 素食面 instead). The garden can be visited first. If 想 is not yet learned, skip the optional transfer there; the restaurant remains its introduction. When the market is visited first, the garden reuses 想 with 看.

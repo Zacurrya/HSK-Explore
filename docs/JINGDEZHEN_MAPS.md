@@ -1,0 +1,9 @@
+# Jingdezhen market and porcelain workshop
+
+The ceramics district is a fictionalized interpretation of Taoxichuan, not a surveyed copy. [The Jingdezhen municipal description](https://jdz.gov.cn/zjcd/mljdz/tscd/t932897.shtml) describes a public square and ceramics studios in the former Yuzhou Porcelain Factory, with historic industrial buildings and kilns conserved. This informed the red-brick façades, capped chimney, broad courtyard, and smaller lanes. The workshop distinguishes throwing, drying, tool storage, and packing; the blue-and-white pieces and cobalt accent use [UNESCO's Jingdezhen porcelain industry reference](https://whc.unesco.org/en/list/1765/), not a claim about a particular surviving interior or operating factory.
+
+- `assets/tilesets/jingdezhen_market.tres` imports `assets/art/tilesets/jingdezhen_market.png` at 32×32 px with zero margins or spacing; `jingdezhen_market.json` is the atlas key.
+- The same tile kit provides separate tone families for the paved outdoor market and the workshop rooms. Floor variants are opaque; curbs, detail overlays, roofs and fixtures use real alpha. The two-tile chimney sits outside the walkable footprint.
+- Both original scenes use native TileMapLayers for the floors, edge details and factory walls, and separate editable props for the pottery stall, packing, wheel, racks and tools. Existing walkable regions, collisions, speakers, language objectives and exits remain authoritative.
+- Regenerate only the reusable art with `python3 tools/author_jingdezhen_market.py` (Pillow). The optional `--apply-layout` is a one-time migration for original greyboxes: it refuses to replace scenes with the new native layout. Edit those scenes directly in Godot.
+- Run `godot --headless --script tests/jingdezhen_market_layout.gd` to validate the actual atlas and the connected original walking network.

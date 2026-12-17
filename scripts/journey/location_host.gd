@@ -40,7 +40,10 @@ const GREYBOX_CHAPTERS := {
   "optics_valley_skybridge": "chapter_07_wuhan"
 }
 const DIRECTORY := "res://scenes/"
+const ExpressWindow := preload("res://scripts/chapter_03_suzhou/express_window.gd")
 static func scene_path(key: String) -> String:
+	if key in ["suzhou_moped_shop","road_hangzhou","road_huangshan","road_jingdezhen","road_wuhan"]:
+		return DIRECTORY+"shared/road_stops/"+key+".tscn"
 	if GREYBOX_CHAPTERS.has(key):
 		return DIRECTORY+String(GREYBOX_CHAPTERS[key])+"/"+key+".tscn"
 	var chapter := "chapter_02_shanghai"
@@ -160,7 +163,6 @@ func sync_camera(art) -> void:
 			pillars.position.x = -int(fposmod((art.elapsed-art.day.started)*130,160))
 	if has_chunk("native_express"):
 		var elapsed: float = art.elapsed-art.day.started
-		var view: Texture2D = preload("res://assets/art/backgrounds/jiangnan.png") if elapsed>=8 else preload("res://assets/art/backgrounds/shanghai_riverside_panorama.png")
 		var index := 0
 		for child in current.get_node("Environment").get_children():
 			if child.name.begins_with("ExpressWindow") and child is TextureRect:
@@ -172,8 +174,7 @@ func sync_camera(art) -> void:
 					t = t.duplicate() as AtlasTexture
 					window.texture = t
 					window.set_meta("animated",true)
-				t.atlas = view
-				t.region = Rect2(int(fposmod(elapsed*120+index*128,view.get_width()-128)),135 if elapsed>=8 else 108,128,57)
+				t.region = ExpressWindow.region(elapsed, index)
 				index += 1
 	if has_chunk("native_shop_clerk"):
 		art.shop.set_obstacles(collision_rects())
@@ -495,14 +496,18 @@ func nearby_fact(feet: Vector2) -> InteractionBubble:
 ## Click routes are derived from native authored rectangles, not duplicated maps.
 ## Opt-in for larger Shanghai locations with winding walking routes.
 func uses_native_click_navigation() -> bool:
-	return is_instance_valid(current) and current.get_meta("native_click_navigation",false)
+	return is_instance_valid(current) and (current.get_meta("native_click_navigation",false) or current.get_meta("greybox",false))
+
+func authored_walk_top() -> float:
+	return 35.0 if is_instance_valid(current) and current.get_meta("greybox",false) else 213.0
 
 func authored_walk_path(feet: Vector2, target: Vector2) -> PackedVector2Array:
 	if not uses_native_click_navigation():
 		return PackedVector2Array()
 	const STEP := 8
 	var size := authored_world_size()
-	var walk_bounds := Rect2(Vector2(22,213),size-Vector2(44,248))
+	var top := authored_walk_top()
+	var walk_bounds := Rect2(Vector2(22,top),size-Vector2(44,top+35))
 	var grid := AStarGrid2D.new()
 	grid.region = Rect2i(0,0,ceili(size.x/STEP),ceili(size.y/STEP))
 	grid.cell_size = Vector2(STEP,STEP)

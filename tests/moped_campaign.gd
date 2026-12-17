@@ -1,0 +1,83 @@
+extends SceneTree
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+func _click(root_node: Node, label: String) -> bool:
+	for button in root_node.find_children("*","Button",true,false):
+		if button.is_visible_in_tree() and not button.disabled and button.text==label:
+			button.pressed.emit()
+			return true
+	return false
+
+func _run() -> void:
+	if OS.get_environment("PUDONG_TEST")!="1" or FileAccess.file_exists("user://pudong_words.cfg"):
+		quit(2)
+		return
+	change_scene_to_file("res://scenes/shared/journey.tscn")
+	await scene_changed
+	var game = current_scene
+	game._choose(0)
+	game.stop = game.book.route.stops.size()
+	game.chapter.game = game
+	game.chapter.active = true
+	game.book.file.set_value("visited_suzhou","complete",true)
+	game.book.learn("茶")
+	game.book.learn("去")
+	game.chapter.enter("together")
+	game.chapter.suzhou.passport()
+	assert(_click(game.ui,"Find a moped"))
+	await create_timer(.7).timeout
+	assert(game.chapter.stage=="suzhou_moped_shop")
+	game.art.feet = Vector2(game.current.x,game.current.y)
+	game._interact()
+	for step in 3:
+		assert(_click(game.ui,"Continue"),"The mechanic's loan dialogue should be playable")
+	await create_timer(.7).timeout
+	assert(game.chapter.stage=="road_hangzhou" and game.art.riding_moped)
+	assert(game.book.file.get_value("book","electric_moped",false))
+	game.art.day.walks.path = game.art.locations.authored_walk_path(game.art.feet,Vector2(game.current.x,game.current.y))
+	assert(not game.art.day.walks.path.is_empty())
+	for step in 540:
+		game.player_motion.tick(1.0/60.0)
+		if game.art.day.walks.path.is_empty():
+			break
+	assert(game.art.feet.distance_to(Vector2(game.current.x,game.current.y))<12,"Could not ride to the road exit")
+	game._interact()
+	await create_timer(.7).timeout
+	assert(game.chapter.stage=="hangzhou_guesthouse_lane" and not game.art.riding_moped)
+	var seen := {}
+	var riders := 1
+	var wins := 0
+	while not seen.has(game.chapter.stage):
+		var stage: String = game.chapter.stage
+		seen[stage] = true
+		var goal := Vector2(game.current.x,game.current.y)
+		var path: PackedVector2Array = game.art.locations.authored_walk_path(game.art.feet,goal)
+		assert(not path.is_empty() and path[-1].distance_to(goal)<20,"Blocked route or objective: "+stage+" "+str(goal))
+		if game.art.riding_moped:
+			riders += 1
+		game.art.feet = goal
+		game._interact()
+		if game.chapter.data.has("challenge"):
+			assert(_click(game.ui,"Continue"))
+			for step in 4:
+				var field := root.gui_get_focus_owner() as LineEdit
+				if field==null: break
+				field.text_submitted.emit(game.answer)
+			wins += 1
+		if stage=="yellow_crane_floor_05":
+			break
+		await create_timer(.82).timeout
+		assert(game.chapter.stage!=stage,"Did not advance from "+stage)
+	assert(riders==4 and wins==4 and seen.has("yellow_crane_floor_05"))
+	assert(game.book.file.get_value("moped_checkpoints","yellow_crane_floor_05",false))
+	assert(game.book.file.get_value("book","chapter",0)==7)
+	var restored := preload("res://scripts/journey/word_book.gd").new()
+	assert(restored.file.get_value("book","electric_moped",false))
+	assert(restored.file.get_value("book","jiangnan","")=="yellow_crane_floor_05")
+	print("Moped acquisition, all four road legs, city rooms, checkpoints and save passed")
+	game._clear()
+	game.queue_free()
+	await create_timer(1.5).timeout
+	quit()

@@ -120,8 +120,12 @@ func passport() -> void:
 	book.opened()
 	book.identity(game.art.traveller,game.book.player_name)
 	book.suzhou()
-	game._button("Explore Suzhou",Rect2(153,275,156,30),game.chapter.hud,true)
-	game._button("Route map",Rect2(331,275,156,30),_map)
+	game._button("Explore Suzhou",Rect2(100,275,130,30),game.chapter.hud,true)
+	game._button("Route map",Rect2(255,275,130,30),_map)
+	game._button("Find a moped",Rect2(410,275,130,30),_seek_moped)
+
+func _seek_moped() -> void:
+	game.chapter._transition("suzhou_moped_shop")
 
 func _map() -> void:
 	game._clear()
@@ -142,5 +146,5 @@ func _map() -> void:
 		game._ruby(place,Rect2(x-65,89,130,45),17,11,label.reading)
 		game._label(["Shanghai","Suzhou","Hong Kong"][i],Rect2(x-65,151,130,22),14)
 		game._label(["ARRIVAL","HERE","FINAL MEETING"][i],Rect2(x-65,177,130,19),11,game.MINT)
-	game._label("Explore each province before meeting Tao again. More routes will open in future chapters.",Rect2(125,208,390,46),13)
+	game._label("Overland route: Hangzhou → Huangshan → Jingdezhen → Wuhan.",Rect2(125,208,390,46),13)
 	game._button("Passport",Rect2(245,266,150,30),passport,true)

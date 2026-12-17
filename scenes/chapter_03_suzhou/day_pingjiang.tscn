@@ -8,6 +8,41 @@
 [ext_resource type="Texture2D" uid="uid://blok1k1lt2wes" path="res://assets/art/props/suzhou_routes.png" id="R3"]
 [ext_resource type="Texture2D" uid="uid://xtoob0one3u0" path="res://assets/art/characters/crowds/pudong_people.png" id="R4"]
 
+[ext_resource type="Script" path="res://scripts/chapter_03_suzhou/pingjiang_model_views.gd" id="ViewRefresh"]
+[ext_resource type="PackedScene" uid="uid://blgdvym5qd0ub" path="res://assets/art/props/pingjiang_3d/tea_house.glb" id="TeaHouse"]
+[ext_resource type="PackedScene" uid="uid://ddipe4wjnoijk" path="res://assets/art/props/pingjiang_3d/silk_house.glb" id="SilkHouse"]
+[ext_resource type="PackedScene" uid="uid://cl1benr7k3621" path="res://assets/art/props/pingjiang_3d/steamer_house.glb" id="SteamerHouse"]
+[ext_resource type="PackedScene" uid="uid://wj3qt2ijhoq2" path="res://assets/art/props/pingjiang_3d/stone_arch.glb" id="StoneArch"]
+[ext_resource type="PackedScene" uid="uid://c37tcqv8glmji" path="res://assets/art/props/pingjiang_3d/slab_bridge.glb" id="SlabBridge"]
+
+[sub_resource type="ViewportTexture" id="TeaHouseViewTexture"]
+resource_local_to_scene = true
+viewport_path = NodePath("ModelViews/TeaHouseView")
+
+[sub_resource type="ViewportTexture" id="SilkHouseViewTexture"]
+resource_local_to_scene = true
+viewport_path = NodePath("ModelViews/SilkHouseView")
+
+[sub_resource type="ViewportTexture" id="SteamerHouseViewTexture"]
+resource_local_to_scene = true
+viewport_path = NodePath("ModelViews/SteamerHouseView")
+
+[sub_resource type="ViewportTexture" id="ArchAcrossTexture"]
+resource_local_to_scene = true
+viewport_path = NodePath("ModelViews/ArchAcross")
+
+[sub_resource type="ViewportTexture" id="ArchAlongTexture"]
+resource_local_to_scene = true
+viewport_path = NodePath("ModelViews/ArchAlong")
+
+[sub_resource type="ViewportTexture" id="SlabAcrossTexture"]
+resource_local_to_scene = true
+viewport_path = NodePath("ModelViews/SlabAcross")
+
+[sub_resource type="ViewportTexture" id="SlabAlongTexture"]
+resource_local_to_scene = true
+viewport_path = NodePath("ModelViews/SlabAlong")
+
 [sub_resource type="AtlasTexture" id="Atlas1"]
 atlas = ExtResource("R2")
 region = Rect2(0, 0, 128, 64)
@@ -1336,18 +1371,6 @@ region = Rect2(128, 0, 32, 64)
 atlas = ExtResource("R2")
 region = Rect2(128, 0, 32, 64)
 
-[sub_resource type="AtlasTexture" id="Atlas333"]
-atlas = ExtResource("R2")
-region = Rect2(512, 0, 128, 224)
-
-[sub_resource type="AtlasTexture" id="Atlas334"]
-atlas = ExtResource("R2")
-region = Rect2(512, 0, 128, 224)
-
-[sub_resource type="AtlasTexture" id="Atlas335"]
-atlas = ExtResource("R2")
-region = Rect2(512, 0, 128, 224)
-
 [sub_resource type="AtlasTexture" id="Atlas336"]
 atlas = ExtResource("R2")
 region = Rect2(192, 160, 128, 64)
@@ -1368,85 +1391,29 @@ region = Rect2(0, 160, 96, 64)
 atlas = ExtResource("R2")
 region = Rect2(0, 160, 96, 64)
 
-[sub_resource type="AtlasTexture" id="Atlas341"]
-atlas = ExtResource("R2")
-region = Rect2(0, 224, 192, 160)
-
-[sub_resource type="AtlasTexture" id="Atlas342"]
-atlas = ExtResource("R2")
-region = Rect2(192, 224, 192, 160)
-
 [sub_resource type="AtlasTexture" id="Atlas343"]
 atlas = ExtResource("R2")
 region = Rect2(640, 0, 128, 160)
-
-[sub_resource type="AtlasTexture" id="Atlas344"]
-atlas = ExtResource("R2")
-region = Rect2(192, 224, 192, 160)
-
-[sub_resource type="AtlasTexture" id="Atlas345"]
-atlas = ExtResource("R2")
-region = Rect2(384, 224, 192, 160)
 
 [sub_resource type="AtlasTexture" id="Atlas346"]
 atlas = ExtResource("R2")
 region = Rect2(640, 0, 128, 160)
 
-[sub_resource type="AtlasTexture" id="Atlas347"]
-atlas = ExtResource("R2")
-region = Rect2(192, 224, 192, 160)
-
-[sub_resource type="AtlasTexture" id="Atlas348"]
-atlas = ExtResource("R2")
-region = Rect2(384, 224, 192, 160)
-
 [sub_resource type="AtlasTexture" id="Atlas349"]
 atlas = ExtResource("R2")
 region = Rect2(640, 0, 128, 160)
-
-[sub_resource type="AtlasTexture" id="Atlas350"]
-atlas = ExtResource("R2")
-region = Rect2(384, 224, 192, 160)
-
-[sub_resource type="AtlasTexture" id="Atlas351"]
-atlas = ExtResource("R2")
-region = Rect2(0, 224, 192, 160)
 
 [sub_resource type="AtlasTexture" id="Atlas352"]
 atlas = ExtResource("R2")
 region = Rect2(640, 0, 128, 160)
 
-[sub_resource type="AtlasTexture" id="Atlas353"]
-atlas = ExtResource("R2")
-region = Rect2(384, 224, 192, 160)
-
-[sub_resource type="AtlasTexture" id="Atlas354"]
-atlas = ExtResource("R2")
-region = Rect2(0, 224, 192, 160)
-
 [sub_resource type="AtlasTexture" id="Atlas355"]
 atlas = ExtResource("R2")
 region = Rect2(640, 0, 128, 160)
 
-[sub_resource type="AtlasTexture" id="Atlas356"]
-atlas = ExtResource("R2")
-region = Rect2(0, 224, 192, 160)
-
-[sub_resource type="AtlasTexture" id="Atlas357"]
-atlas = ExtResource("R2")
-region = Rect2(192, 224, 192, 160)
-
 [sub_resource type="AtlasTexture" id="Atlas358"]
 atlas = ExtResource("R2")
 region = Rect2(640, 0, 128, 160)
-
-[sub_resource type="AtlasTexture" id="Atlas359"]
-atlas = ExtResource("R3")
-region = Rect2(320, 0, 224, 128)
-
-[sub_resource type="AtlasTexture" id="Atlas360"]
-atlas = ExtResource("R3")
-region = Rect2(320, 0, 224, 128)
 
 [sub_resource type="AtlasTexture" id="Atlas361"]
 atlas = ExtResource("R4")
@@ -1497,6 +1464,119 @@ texture_filter = 1
 metadata/native_chunks = PackedStringArray("airport_floor", "native_pingjiang_full", "native_market_locals")
 metadata/world_origin_x = 0
 metadata/scroll_x = true
+
+[node name="ModelViews" type="Node" parent="."]
+script = ExtResource("ViewRefresh")
+
+[node name="TeaHouseView" type="SubViewport" parent="ModelViews"]
+own_world_3d = true
+transparent_bg = true
+gui_disable_input = true
+size = Vector2i(192, 160)
+
+[node name="Camera" type="Camera3D" parent="ModelViews/TeaHouseView"]
+transform = Transform3D(1, 0, 0, 0, 0.92718385, 0.37460659, 0, -0.37460659, 0.92718385, 0, 9.52034655, 17.72422517)
+projection = 1
+current = true
+size = 6.66666667
+far = 40.0
+
+[node name="TeaHouse" parent="ModelViews/TeaHouseView" instance=ExtResource("TeaHouse")]
+transform = Transform3D(0.92646107, 0, -0.08715574, 0, 0.96000000, 0, 0.08105484, 0, 0.99619470, 0, 0, 0)
+
+[node name="SilkHouseView" type="SubViewport" parent="ModelViews"]
+own_world_3d = true
+transparent_bg = true
+gui_disable_input = true
+size = Vector2i(192, 160)
+
+[node name="Camera" type="Camera3D" parent="ModelViews/SilkHouseView"]
+transform = Transform3D(1, 0, 0, 0, 0.92718385, 0.37460659, 0, -0.37460659, 0.92718385, 0, 9.52034655, 17.72422517)
+projection = 1
+current = true
+size = 6.66666667
+far = 40.0
+
+[node name="SilkHouse" parent="ModelViews/SilkHouseView" instance=ExtResource("SilkHouse")]
+transform = Transform3D(0.92646107, 0, -0.08715574, 0, 0.96000000, 0, 0.08105484, 0, 0.99619470, 0, 0, 0)
+
+[node name="SteamerHouseView" type="SubViewport" parent="ModelViews"]
+own_world_3d = true
+transparent_bg = true
+gui_disable_input = true
+size = Vector2i(192, 160)
+
+[node name="Camera" type="Camera3D" parent="ModelViews/SteamerHouseView"]
+transform = Transform3D(1, 0, 0, 0, 0.92718385, 0.37460659, 0, -0.37460659, 0.92718385, 0, 9.52034655, 17.72422517)
+projection = 1
+current = true
+size = 6.66666667
+far = 40.0
+
+[node name="SteamerHouse" parent="ModelViews/SteamerHouseView" instance=ExtResource("SteamerHouse")]
+transform = Transform3D(0.92646107, 0, -0.08715574, 0, 0.96000000, 0, 0.08105484, 0, 0.99619470, 0, 0, 0)
+
+[node name="ArchAcross" type="SubViewport" parent="ModelViews"]
+own_world_3d = true
+transparent_bg = true
+gui_disable_input = true
+size = Vector2i(256, 160)
+
+[node name="Camera" type="Camera3D" parent="ModelViews/ArchAcross"]
+transform = Transform3D(1, 0, 0, 0, 0.81915204, 0.57357644, 0, -0.57357644, 0.81915204, 0, 11.47152873, 16.38304089)
+projection = 1
+current = true
+size = 6.66666667
+far = 40.0
+
+[node name="StoneArch" parent="ModelViews/ArchAcross" instance=ExtResource("StoneArch")]
+
+[node name="ArchAlong" type="SubViewport" parent="ModelViews"]
+own_world_3d = true
+transparent_bg = true
+gui_disable_input = true
+size = Vector2i(128, 256)
+
+[node name="Camera" type="Camera3D" parent="ModelViews/ArchAlong"]
+transform = Transform3D(1, 0, 0, 0, 0.57357644, 0.81915204, 0, -0.81915204, 0.57357644, 0, 16.38304089, 11.47152873)
+projection = 1
+current = true
+size = 10.66666667
+far = 40.0
+
+[node name="StoneArch" parent="ModelViews/ArchAlong" instance=ExtResource("StoneArch")]
+transform = Transform3D(0.00000000, 0, 0.70000000, 0, 1.00000000, 0, -1.00000000, 0, 0.00000000, 0, 0, 0)
+
+[node name="SlabAcross" type="SubViewport" parent="ModelViews"]
+own_world_3d = true
+transparent_bg = true
+gui_disable_input = true
+size = Vector2i(256, 160)
+
+[node name="Camera" type="Camera3D" parent="ModelViews/SlabAcross"]
+transform = Transform3D(1, 0, 0, 0, 0.81915204, 0.57357644, 0, -0.57357644, 0.81915204, 0, 11.47152873, 16.38304089)
+projection = 1
+current = true
+size = 6.66666667
+far = 40.0
+
+[node name="SlabBridge" parent="ModelViews/SlabAcross" instance=ExtResource("SlabBridge")]
+
+[node name="SlabAlong" type="SubViewport" parent="ModelViews"]
+own_world_3d = true
+transparent_bg = true
+gui_disable_input = true
+size = Vector2i(128, 256)
+
+[node name="Camera" type="Camera3D" parent="ModelViews/SlabAlong"]
+transform = Transform3D(1, 0, 0, 0, 0.57357644, 0.81915204, 0, -0.81915204, 0.57357644, 0, 16.38304089, 11.47152873)
+projection = 1
+current = true
+size = 10.66666667
+far = 40.0
+
+[node name="SlabBridge" parent="ModelViews/SlabAlong" instance=ExtResource("SlabBridge")]
+transform = Transform3D(0.00000000, 0, 0.70000000, 0, 1.00000000, 0, -1.00000000, 0, 0.00000000, 0, 0, 0)
 
 [node name="Environment" type="Node2D" parent="." unique_id=177316036]
 
@@ -4549,29 +4629,29 @@ expand_mode = 1
 
 [node name="Bridge" type="TextureRect" parent="Environment" unique_id=1373041317]
 offset_left = 224.0
-offset_top = 224.0
+offset_top = 208.0
 offset_right = 352.0
-offset_bottom = 448.0
+offset_bottom = 464.0
 mouse_filter = 2
-texture = SubResource("Atlas333")
+texture = SubResource("SlabAlongTexture")
 expand_mode = 1
 
 [node name="Bridge_2" type="TextureRect" parent="Environment" unique_id=1401373317]
 offset_left = 704.0
-offset_top = 224.0
+offset_top = 208.0
 offset_right = 832.0
-offset_bottom = 448.0
+offset_bottom = 464.0
 mouse_filter = 2
-texture = SubResource("Atlas334")
+texture = SubResource("ArchAlongTexture")
 expand_mode = 1
 
 [node name="Bridge_3" type="TextureRect" parent="Environment" unique_id=1553862021]
 offset_left = 1184.0
-offset_top = 224.0
+offset_top = 208.0
 offset_right = 1312.0
-offset_bottom = 448.0
+offset_bottom = 464.0
 mouse_filter = 2
-texture = SubResource("Atlas335")
+texture = SubResource("SlabAlongTexture")
 expand_mode = 1
 
 [node name="Stall" type="TextureRect" parent="Environment" unique_id=2147446521]
@@ -4625,13 +4705,13 @@ offset_top = 544.0
 offset_right = 512.0
 offset_bottom = 704.0
 mouse_filter = 2
-texture = SubResource("Atlas341")
+texture = SubResource("TeaHouseViewTexture")
 expand_mode = 1
 
 [node name="HouseName" type="Label" parent="Environment" unique_id=2137488450]
-offset_left = 368.0
+offset_left = 362.0
 offset_top = 599.0
-offset_right = 464.0
+offset_right = 458.0
 theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
@@ -4643,13 +4723,13 @@ offset_top = 544.0
 offset_right = 192.0
 offset_bottom = 704.0
 mouse_filter = 2
-texture = SubResource("Atlas342")
+texture = SubResource("SilkHouseViewTexture")
 expand_mode = 1
 
 [node name="SideShopName" type="Label" parent="Environment" unique_id=627830151]
-offset_left = 48.0
+offset_left = 42.0
 offset_top = 599.0
-offset_right = 144.0
+offset_right = 138.0
 theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
@@ -4671,13 +4751,13 @@ offset_top = 544.0
 offset_right = 1152.0
 offset_bottom = 704.0
 mouse_filter = 2
-texture = SubResource("Atlas344")
+texture = SubResource("SilkHouseViewTexture")
 expand_mode = 1
 
 [node name="HouseName_2" type="Label" parent="Environment" unique_id=1683026127]
-offset_left = 1008.0
+offset_left = 1002.0
 offset_top = 599.0
-offset_right = 1104.0
+offset_right = 1098.0
 theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
@@ -4690,13 +4770,13 @@ offset_top = 544.0
 offset_right = 1536.0
 offset_bottom = 704.0
 mouse_filter = 2
-texture = SubResource("Atlas345")
+texture = SubResource("TeaHouseViewTexture")
 expand_mode = 1
 
 [node name="SideShopName_2" type="Label" parent="Environment" unique_id=1549691372]
-offset_left = 1392.0
+offset_left = 1386.0
 offset_top = 599.0
-offset_right = 1488.0
+offset_right = 1482.0
 theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
@@ -4718,13 +4798,13 @@ offset_top = 832.0
 offset_right = 512.0
 offset_bottom = 992.0
 mouse_filter = 2
-texture = SubResource("Atlas347")
+texture = SubResource("SilkHouseViewTexture")
 expand_mode = 1
 
 [node name="HouseName_3" type="Label" parent="Environment" unique_id=2043246547]
-offset_left = 368.0
+offset_left = 362.0
 offset_top = 887.0
-offset_right = 464.0
+offset_right = 458.0
 theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
@@ -4736,13 +4816,13 @@ offset_top = 832.0
 offset_right = 192.0
 offset_bottom = 992.0
 mouse_filter = 2
-texture = SubResource("Atlas348")
+texture = SubResource("SteamerHouseViewTexture")
 expand_mode = 1
 
 [node name="SideShopName_3" type="Label" parent="Environment" unique_id=391484107]
-offset_left = 48.0
+offset_left = 42.0
 offset_top = 887.0
-offset_right = 144.0
+offset_right = 138.0
 theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
@@ -4764,13 +4844,13 @@ offset_top = 832.0
 offset_right = 1152.0
 offset_bottom = 992.0
 mouse_filter = 2
-texture = SubResource("Atlas350")
+texture = SubResource("SteamerHouseViewTexture")
 expand_mode = 1
 
 [node name="HouseName_4" type="Label" parent="Environment" unique_id=230485902]
-offset_left = 1008.0
+offset_left = 1002.0
 offset_top = 887.0
-offset_right = 1104.0
+offset_right = 1098.0
 theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
@@ -4783,13 +4863,13 @@ offset_top = 832.0
 offset_right = 1536.0
 offset_bottom = 992.0
 mouse_filter = 2
-texture = SubResource("Atlas351")
+texture = SubResource("TeaHouseViewTexture")
 expand_mode = 1
 
 [node name="SideShopName_4" type="Label" parent="Environment" unique_id=391533636]
-offset_left = 1392.0
+offset_left = 1386.0
 offset_top = 887.0
-offset_right = 1488.0
+offset_right = 1482.0
 theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
@@ -4811,13 +4891,13 @@ offset_top = 1120.0
 offset_right = 512.0
 offset_bottom = 1280.0
 mouse_filter = 2
-texture = SubResource("Atlas353")
+texture = SubResource("SilkHouseViewTexture")
 expand_mode = 1
 
 [node name="HouseName_5" type="Label" parent="Environment" unique_id=869398387]
-offset_left = 368.0
+offset_left = 362.0
 offset_top = 1175.0
-offset_right = 464.0
+offset_right = 458.0
 theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
@@ -4829,13 +4909,13 @@ offset_top = 1120.0
 offset_right = 192.0
 offset_bottom = 1280.0
 mouse_filter = 2
-texture = SubResource("Atlas354")
+texture = SubResource("SilkHouseViewTexture")
 expand_mode = 1
 
 [node name="SideShopName_5" type="Label" parent="Environment" unique_id=404332346]
-offset_left = 48.0
+offset_left = 42.0
 offset_top = 1175.0
-offset_right = 144.0
+offset_right = 138.0
 theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
@@ -4857,13 +4937,13 @@ offset_top = 1120.0
 offset_right = 1152.0
 offset_bottom = 1280.0
 mouse_filter = 2
-texture = SubResource("Atlas356")
+texture = SubResource("SilkHouseViewTexture")
 expand_mode = 1
 
 [node name="HouseName_6" type="Label" parent="Environment" unique_id=347691392]
-offset_left = 1008.0
+offset_left = 1002.0
 offset_top = 1175.0
-offset_right = 1104.0
+offset_right = 1098.0
 theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
@@ -4876,13 +4956,13 @@ offset_top = 1120.0
 offset_right = 1536.0
 offset_bottom = 1280.0
 mouse_filter = 2
-texture = SubResource("Atlas357")
+texture = SubResource("TeaHouseViewTexture")
 expand_mode = 1
 
 [node name="SideShopName_6" type="Label" parent="Environment" unique_id=116981744]
-offset_left = 1392.0
+offset_left = 1386.0
 offset_top = 1175.0
-offset_right = 1488.0
+offset_right = 1482.0
 theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
@@ -4900,20 +4980,20 @@ expand_mode = 1
 
 [node name="Crossing" type="TextureRect" parent="Environment" unique_id=2059281280]
 offset_left = 608.0
-offset_top = 704.0
+offset_top = 688.0
 offset_right = 864.0
-offset_bottom = 832.0
+offset_bottom = 848.0
 mouse_filter = 2
-texture = SubResource("Atlas359")
+texture = SubResource("ArchAcrossTexture")
 expand_mode = 1
 
 [node name="Crossing_2" type="TextureRect" parent="Environment" unique_id=1919994462]
 offset_left = 608.0
-offset_top = 992.0
+offset_top = 976.0
 offset_right = 864.0
-offset_bottom = 1120.0
+offset_bottom = 1136.0
 mouse_filter = 2
-texture = SubResource("Atlas360")
+texture = SubResource("SlabAcrossTexture")
 expand_mode = 1
 
 [node name="SouthEnd" type="Node2D" parent="Environment" unique_id=2025186918]

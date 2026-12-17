@@ -5,6 +5,7 @@ const Sequence := preload("res://scripts/journey/lesson_sequence.gd")
 var arrival := preload("res://scripts/chapter_03_suzhou/station_arrival.gd").new()
 var suzhou := preload("res://scripts/chapter_03_suzhou/suzhou_controller.gd").new()
 var stops: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/chapter_routes.json"))
+const MOPED_STOPS := "res://assets/data/moped_journey.json"
 var game
 var stage := ""
 var data: Dictionary
@@ -12,6 +13,7 @@ var active := false
 
 func _init() -> void:
 	stops.merge(JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/crossings.json")))
+	stops.merge(JSON.parse_string(FileAccess.get_file_as_string(MOPED_STOPS)))
 
 func airport(host, id: String) -> void:
 	game = host
@@ -79,10 +81,19 @@ func enter(id: String, restoring := false) -> void:
 		if id=="rail_desk":
 			target = a.location_point("Environment/TicketOffice/Talk",target)
 		a.hongqiao.visitors = a.locations.bind_dialogue(game.dialogue_catalog.group("shanghai.hongqiao."),a.traffic.skins)
+	if data.has("chapter"):
+		target = a.location_point(data.marker,a.location_point(data.get("fallback_marker",data.marker),target))
+		a.riding_moped = data.get("road",false)
+		game.book.file.set_value("book","chapter",data.chapter)
+	else:
+		a.riding_moped = false
 	game.current.x = target.x
 	game.current.y = target.y
 	var spawn: Array = data.get("arrivals",{}).get(previous_stop,data.get("spawn",[]))
-	if not spawn.is_empty():
+	if data.has("arrival"):
+		var size: Vector2 = a.locations.authored_world_size()
+		a.feet = a.location_point(data.arrival,Vector2(80,270)).clamp(Vector2(22,35),size-Vector2(22,35))
+	elif not spawn.is_empty():
 		var spawn_name := id+"_"+previous_stop if data.get("arrivals",{}).has(previous_stop) else id
 		a.feet = a.location_point("SpawnPoints/"+spawn_name,Vector2(spawn[0],spawn[1]))
 	a.day.walks.enter(a.room,a.feet,a.day,a.locations)
@@ -122,7 +133,7 @@ func enter(id: String, restoring := false) -> void:
 	if id=="wake":
 		a.face = 0
 	if game.stop==game.book.route.stops.size():
-		a.picked = id not in ["bed","wake","train","west_train","express"]
+		a.picked = not data.has("chapter") and id not in ["bed","wake","train","west_train","express"]
 		if suzhou.visited("stored"):
 			a.picked = false
 		game.book.file.set_value("book","jiangnan",stage)
@@ -215,6 +226,12 @@ func interact() -> void:
 		game._before_exit(_transition.bind(exit))
 		return
 	game._clear()
+	if data.has("challenge"):
+		_moped_checkpoint()
+		return
+	if data.get("moped_offer",false):
+		run(data.beats,0,_accept_moped)
+		return
 	if stage in ["suzhou_station","south_end"]:
 		advance()
 		return
@@ -263,6 +280,28 @@ func interact() -> void:
 			)
 		return
 	run(data.get("beats",[]),0,advance)
+
+func _accept_moped() -> void:
+	game.book.file.set_value("book","electric_moped",true)
+	game.book.save()
+	advance()
+
+func _moped_checkpoint() -> void:
+	var beats: Array = []
+	if not game.book.file.get_value("moped_checkpoints",stage,false):
+		beats.append(["thought","Before moving on, let me recall a couple of words from the journey."])
+		for prompt: Array in data.challenge:
+			if game.book.records.has(prompt[0]):
+				beats.append(["recall",prompt[0],prompt[1]])
+	run(beats,0,_finish_moped_checkpoint)
+
+func _finish_moped_checkpoint() -> void:
+	game.book.file.set_value("moped_checkpoints",stage,true)
+	game.book.save()
+	if data.get("finish",false):
+		game._note("","From the top of Yellow Crane Tower, the roads I took feel a little less far apart.",hud)
+	else:
+		advance()
 
 func advance() -> void:
 	var id: String = data.next

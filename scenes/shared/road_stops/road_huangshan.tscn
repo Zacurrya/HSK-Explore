@@ -1,0 +1,490 @@
+[gd_scene format=3]
+
+[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="1_lb3u0"]
+
+[node name="road_huangshan" type="Node2D" unique_id=1858769559]
+texture_filter = 1
+metadata/world_width = 960.0
+metadata/world_height = 416.0
+metadata/scroll_x = true
+metadata/world_origin_x = 0
+metadata/native_click_navigation = true
+metadata/native_chunks = PackedStringArray("airport_floor", "shanghai_native")
+
+[node name="Environment" type="Node2D" parent="." unique_id=309305500]
+
+[node name="FullBleed" type="ColorRect" parent="Environment" unique_id=1150475458]
+offset_right = 960.0
+offset_bottom = 416.0
+mouse_filter = 2
+color = Color(0.7372549, 0.72156864, 0.5686275, 1)
+
+[node name="Horizon" type="ColorRect" parent="Environment" unique_id=107214121]
+offset_top = 93.0
+offset_right = 960.0
+offset_bottom = 216.0
+mouse_filter = 2
+color = Color(0.27450982, 0.40784314, 0.3372549, 1)
+
+[node name="FarVerge" type="ColorRect" parent="Environment" unique_id=93230636]
+offset_top = 189.0
+offset_right = 960.0
+offset_bottom = 240.0
+mouse_filter = 2
+color = Color(0.31764707, 0.49019608, 0.33333334, 1)
+
+[node name="RoadShoulder" type="ColorRect" parent="Environment" unique_id=1769475999]
+offset_top = 225.0
+offset_right = 960.0
+offset_bottom = 337.0
+mouse_filter = 2
+color = Color(0.7411765, 0.69803923, 0.627451, 1)
+
+[node name="RoadSurface" type="ColorRect" parent="Environment" unique_id=648661336]
+offset_top = 232.0
+offset_right = 960.0
+offset_bottom = 329.0
+mouse_filter = 2
+color = Color(0.4117647, 0.3882353, 0.40392157, 1)
+
+[node name="NearVerge" type="ColorRect" parent="Environment" unique_id=549749879]
+offset_top = 337.0
+offset_right = 960.0
+offset_bottom = 416.0
+mouse_filter = 2
+color = Color(0.5137255, 0.627451, 0.47843137, 1)
+
+[node name="DistantBank0" type="ColorRect" parent="Environment" unique_id=1468781442]
+offset_top = 125.0
+offset_right = 96.0
+offset_bottom = 185.0
+mouse_filter = 2
+color = Color(0.5686275, 0.6666667, 0.4627451, 1)
+
+[node name="RoadLine0" type="ColorRect" parent="Environment" unique_id=33291320]
+offset_left = 11.0
+offset_top = 278.0
+offset_right = 50.0
+offset_bottom = 280.0
+mouse_filter = 2
+color = Color(0.7254902, 0.68235296, 0.6313726, 1)
+
+[node name="FarGrass0" type="ColorRect" parent="Environment" unique_id=278531103]
+offset_left = 12.0
+offset_top = 207.0
+offset_right = 46.0
+offset_bottom = 210.0
+mouse_filter = 2
+color = Color(0.5686275, 0.6666667, 0.4627451, 1)
+
+[node name="NearGrass0" type="ColorRect" parent="Environment" unique_id=1602186022]
+offset_left = 56.0
+offset_top = 350.0
+offset_right = 79.0
+offset_bottom = 354.0
+mouse_filter = 2
+color = Color(0.5686275, 0.6666667, 0.4627451, 1)
+
+[node name="DistantBank1" type="ColorRect" parent="Environment" unique_id=1993523330]
+offset_left = 96.0
+offset_top = 154.0
+offset_right = 192.0
+offset_bottom = 214.0
+mouse_filter = 2
+color = Color(0.5686275, 0.6666667, 0.4627451, 1)
+
+[node name="RoadLine1" type="ColorRect" parent="Environment" unique_id=432770726]
+offset_left = 107.0
+offset_top = 278.0
+offset_right = 146.0
+offset_bottom = 280.0
+mouse_filter = 2
+color = Color(0.7254902, 0.68235296, 0.6313726, 1)
+
+[node name="FarGrass1" type="ColorRect" parent="Environment" unique_id=1639566043]
+offset_left = 108.0
+offset_top = 207.0
+offset_right = 142.0
+offset_bottom = 210.0
+mouse_filter = 2
+color = Color(0.5686275, 0.6666667, 0.4627451, 1)
+
+[node name="NearGrass1" type="ColorRect" parent="Environment" unique_id=218485887]
+offset_left = 152.0
+offset_top = 350.0
+offset_right = 175.0
+offset_bottom = 354.0
+mouse_filter = 2
+color = Color(0.5686275, 0.6666667, 0.4627451, 1)
+
+[node name="DistantBank2" type="ColorRect" parent="Environment" unique_id=301343819]
+offset_left = 192.0
+offset_top = 132.0
+offset_right = 288.0
+offset_bottom = 192.0
+mouse_filter = 2
+color = Color(0.5686275, 0.6666667, 0.4627451, 1)
+
+[node name="RoadLine2" type="ColorRect" parent="Environment" unique_id=404082802]
+offset_left = 203.0
+offset_top = 278.0
+offset_right = 242.0
+offset_bottom = 280.0
+mouse_filter = 2
+color = Color(0.7254902, 0.68235296, 0.6313726, 1)
+
+[node name="FarGrass2" type="ColorRect" parent="Environment" unique_id=1104749991]
+offset_left = 204.0
+offset_top = 207.0
+offset_right = 238.0
+offset_bottom = 210.0
+mouse_filter = 2
+color = Color(0.5686275, 0.6666667, 0.4627451, 1)
+
+[node name="NearGrass2" type="ColorRect" parent="Environment" unique_id=533133494]
+offset_left = 248.0
+offset_top = 350.0
+offset_right = 271.0
+offset_bottom = 354.0
+mouse_filter = 2
+color = Color(0.5686275, 0.6666667, 0.4627451, 1)
+
+[node name="DistantBank3" type="ColorRect" parent="Environment" unique_id=134765056]
+offset_left = 288.0
+offset_top = 110.0
+offset_right = 384.0
+offset_bottom = 170.0
+mouse_filter = 2
+color = Color(0.5686275, 0.6666667, 0.4627451, 1)
+
+[node name="RoadLine3" type="ColorRect" parent="Environment" unique_id=1168666367]
+offset_left = 299.0
+offset_top = 278.0
+offset_right = 338.0
+offset_bottom = 280.0
+mouse_filter = 2
+color = Color(0.7254902, 0.68235296, 0.6313726, 1)
+
+[node name="FarGrass3" type="ColorRect" parent="Environment" unique_id=563906989]
+offset_left = 300.0
+offset_top = 207.0
+offset_right = 334.0
+offset_bottom = 210.0
+mouse_filter = 2
+color = Color(0.5686275, 0.6666667, 0.4627451, 1)
+
+[node name="NearGrass3" type="ColorRect" parent="Environment" unique_id=2028442141]
+offset_left = 344.0
+offset_top = 350.0
+offset_right = 367.0
+offset_bottom = 354.0
+mouse_filter = 2
+color = Color(0.5686275, 0.6666667, 0.4627451, 1)
+
+[node name="DistantBank4" type="ColorRect" parent="Environment" unique_id=13635078]
+offset_left = 384.0
+offset_top = 139.0
+offset_right = 480.0
+offset_bottom = 199.0
+mouse_filter = 2
+color = Color(0.5686275, 0.6666667, 0.4627451, 1)
+
+[node name="RoadLine4" type="ColorRect" parent="Environment" unique_id=22875668]
+offset_left = 395.0
+offset_top = 278.0
+offset_right = 434.0
+offset_bottom = 280.0
+mouse_filter = 2
+color = Color(0.7254902, 0.68235296, 0.6313726, 1)
+
+[node name="FarGrass4" type="ColorRect" parent="Environment" unique_id=952048791]
+offset_left = 396.0
+offset_top = 207.0
+offset_right = 430.0
+offset_bottom = 210.0
+mouse_filter = 2
+color = Color(0.5686275, 0.6666667, 0.4627451, 1)
+
+[node name="NearGrass4" type="ColorRect" parent="Environment" unique_id=480471879]
+offset_left = 440.0
+offset_top = 350.0
+offset_right = 463.0
+offset_bottom = 354.0
+mouse_filter = 2
+color = Color(0.5686275, 0.6666667, 0.4627451, 1)
+
+[node name="DistantBank5" type="ColorRect" parent="Environment" unique_id=1966989982]
+offset_left = 480.0
+offset_top = 117.0
+offset_right = 576.0
+offset_bottom = 177.0
+mouse_filter = 2
+color = Color(0.5686275, 0.6666667, 0.4627451, 1)
+
+[node name="RoadLine5" type="ColorRect" parent="Environment" unique_id=2138340259]
+offset_left = 491.0
+offset_top = 278.0
+offset_right = 530.0
+offset_bottom = 280.0
+mouse_filter = 2
+color = Color(0.7254902, 0.68235296, 0.6313726, 1)
+
+[node name="FarGrass5" type="ColorRect" parent="Environment" unique_id=797075514]
+offset_left = 492.0
+offset_top = 207.0
+offset_right = 526.0
+offset_bottom = 210.0
+mouse_filter = 2
+color = Color(0.5686275, 0.6666667, 0.4627451, 1)
+
+[node name="NearGrass5" type="ColorRect" parent="Environment" unique_id=1850838480]
+offset_left = 536.0
+offset_top = 350.0
+offset_right = 559.0
+offset_bottom = 354.0
+mouse_filter = 2
+color = Color(0.5686275, 0.6666667, 0.4627451, 1)
+
+[node name="DistantBank6" type="ColorRect" parent="Environment" unique_id=723273412]
+offset_left = 576.0
+offset_top = 146.0
+offset_right = 672.0
+offset_bottom = 206.0
+mouse_filter = 2
+color = Color(0.5686275, 0.6666667, 0.4627451, 1)
+
+[node name="RoadLine6" type="ColorRect" parent="Environment" unique_id=1024091495]
+offset_left = 587.0
+offset_top = 278.0
+offset_right = 626.0
+offset_bottom = 280.0
+mouse_filter = 2
+color = Color(0.7254902, 0.68235296, 0.6313726, 1)
+
+[node name="FarGrass6" type="ColorRect" parent="Environment" unique_id=2011596656]
+offset_left = 588.0
+offset_top = 207.0
+offset_right = 622.0
+offset_bottom = 210.0
+mouse_filter = 2
+color = Color(0.5686275, 0.6666667, 0.4627451, 1)
+
+[node name="NearGrass6" type="ColorRect" parent="Environment" unique_id=840304186]
+offset_left = 632.0
+offset_top = 350.0
+offset_right = 655.0
+offset_bottom = 354.0
+mouse_filter = 2
+color = Color(0.5686275, 0.6666667, 0.4627451, 1)
+
+[node name="DistantBank7" type="ColorRect" parent="Environment" unique_id=400459814]
+offset_left = 672.0
+offset_top = 124.0
+offset_right = 768.0
+offset_bottom = 184.0
+mouse_filter = 2
+color = Color(0.5686275, 0.6666667, 0.4627451, 1)
+
+[node name="RoadLine7" type="ColorRect" parent="Environment" unique_id=132294294]
+offset_left = 683.0
+offset_top = 278.0
+offset_right = 722.0
+offset_bottom = 280.0
+mouse_filter = 2
+color = Color(0.7254902, 0.68235296, 0.6313726, 1)
+
+[node name="FarGrass7" type="ColorRect" parent="Environment" unique_id=714387738]
+offset_left = 684.0
+offset_top = 207.0
+offset_right = 718.0
+offset_bottom = 210.0
+mouse_filter = 2
+color = Color(0.5686275, 0.6666667, 0.4627451, 1)
+
+[node name="NearGrass7" type="ColorRect" parent="Environment" unique_id=970677268]
+offset_left = 728.0
+offset_top = 350.0
+offset_right = 751.0
+offset_bottom = 354.0
+mouse_filter = 2
+color = Color(0.5686275, 0.6666667, 0.4627451, 1)
+
+[node name="DistantBank8" type="ColorRect" parent="Environment" unique_id=526853177]
+offset_left = 768.0
+offset_top = 153.0
+offset_right = 864.0
+offset_bottom = 213.0
+mouse_filter = 2
+color = Color(0.5686275, 0.6666667, 0.4627451, 1)
+
+[node name="RoadLine8" type="ColorRect" parent="Environment" unique_id=413258510]
+offset_left = 779.0
+offset_top = 278.0
+offset_right = 818.0
+offset_bottom = 280.0
+mouse_filter = 2
+color = Color(0.7254902, 0.68235296, 0.6313726, 1)
+
+[node name="FarGrass8" type="ColorRect" parent="Environment" unique_id=2057668105]
+offset_left = 780.0
+offset_top = 207.0
+offset_right = 814.0
+offset_bottom = 210.0
+mouse_filter = 2
+color = Color(0.5686275, 0.6666667, 0.4627451, 1)
+
+[node name="NearGrass8" type="ColorRect" parent="Environment" unique_id=17778680]
+offset_left = 824.0
+offset_top = 350.0
+offset_right = 847.0
+offset_bottom = 354.0
+mouse_filter = 2
+color = Color(0.5686275, 0.6666667, 0.4627451, 1)
+
+[node name="DistantBank9" type="ColorRect" parent="Environment" unique_id=1059957435]
+offset_left = 864.0
+offset_top = 131.0
+offset_right = 960.0
+offset_bottom = 191.0
+mouse_filter = 2
+color = Color(0.5686275, 0.6666667, 0.4627451, 1)
+
+[node name="RoadLine9" type="ColorRect" parent="Environment" unique_id=1134497100]
+offset_left = 875.0
+offset_top = 278.0
+offset_right = 914.0
+offset_bottom = 280.0
+mouse_filter = 2
+color = Color(0.7254902, 0.68235296, 0.6313726, 1)
+
+[node name="FarGrass9" type="ColorRect" parent="Environment" unique_id=1396473421]
+offset_left = 876.0
+offset_top = 207.0
+offset_right = 910.0
+offset_bottom = 210.0
+mouse_filter = 2
+color = Color(0.5686275, 0.6666667, 0.4627451, 1)
+
+[node name="NearGrass9" type="ColorRect" parent="Environment" unique_id=773891576]
+offset_left = 920.0
+offset_top = 350.0
+offset_right = 943.0
+offset_bottom = 354.0
+mouse_filter = 2
+color = Color(0.5686275, 0.6666667, 0.4627451, 1)
+
+[node name="DistancePost0" type="ColorRect" parent="Environment" unique_id=820935988]
+offset_left = 95.0
+offset_top = 204.0
+offset_right = 99.0
+offset_bottom = 225.0
+mouse_filter = 2
+color = Color(0.8862745, 0.8509804, 0.7607843, 1)
+
+[node name="DistancePost1" type="ColorRect" parent="Environment" unique_id=471412652]
+offset_left = 176.0
+offset_top = 204.0
+offset_right = 180.0
+offset_bottom = 225.0
+mouse_filter = 2
+color = Color(0.8862745, 0.8509804, 0.7607843, 1)
+
+[node name="DistancePost2" type="ColorRect" parent="Environment" unique_id=516970484]
+offset_left = 257.0
+offset_top = 204.0
+offset_right = 261.0
+offset_bottom = 225.0
+mouse_filter = 2
+color = Color(0.8862745, 0.8509804, 0.7607843, 1)
+
+[node name="DistancePost3" type="ColorRect" parent="Environment" unique_id=1256838894]
+offset_left = 338.0
+offset_top = 204.0
+offset_right = 342.0
+offset_bottom = 225.0
+mouse_filter = 2
+color = Color(0.8862745, 0.8509804, 0.7607843, 1)
+
+[node name="DistancePost4" type="ColorRect" parent="Environment" unique_id=845046800]
+offset_left = 419.0
+offset_top = 204.0
+offset_right = 423.0
+offset_bottom = 225.0
+mouse_filter = 2
+color = Color(0.8862745, 0.8509804, 0.7607843, 1)
+
+[node name="DistancePost5" type="ColorRect" parent="Environment" unique_id=1904120327]
+offset_left = 500.0
+offset_top = 204.0
+offset_right = 504.0
+offset_bottom = 225.0
+mouse_filter = 2
+color = Color(0.8862745, 0.8509804, 0.7607843, 1)
+
+[node name="DistancePost6" type="ColorRect" parent="Environment" unique_id=552841836]
+offset_left = 581.0
+offset_top = 204.0
+offset_right = 585.0
+offset_bottom = 225.0
+mouse_filter = 2
+color = Color(0.8862745, 0.8509804, 0.7607843, 1)
+
+[node name="DistancePost7" type="ColorRect" parent="Environment" unique_id=1017325032]
+offset_left = 662.0
+offset_top = 204.0
+offset_right = 666.0
+offset_bottom = 225.0
+mouse_filter = 2
+color = Color(0.8862745, 0.8509804, 0.7607843, 1)
+
+[node name="DistancePost8" type="ColorRect" parent="Environment" unique_id=927533017]
+offset_left = 743.0
+offset_top = 204.0
+offset_right = 747.0
+offset_bottom = 225.0
+mouse_filter = 2
+color = Color(0.8862745, 0.8509804, 0.7607843, 1)
+
+[node name="DistancePost9" type="ColorRect" parent="Environment" unique_id=1910492768]
+offset_left = 824.0
+offset_top = 204.0
+offset_right = 828.0
+offset_bottom = 225.0
+mouse_filter = 2
+color = Color(0.8862745, 0.8509804, 0.7607843, 1)
+
+[node name="DistancePost10" type="ColorRect" parent="Environment" unique_id=1485578140]
+offset_left = 905.0
+offset_top = 204.0
+offset_right = 909.0
+offset_bottom = 225.0
+mouse_filter = 2
+color = Color(0.8862745, 0.8509804, 0.7607843, 1)
+
+[node name="RouteSign" type="Label" parent="Environment" unique_id=583468132]
+offset_left = 748.0
+offset_top = 203.0
+offset_right = 748.0
+offset_bottom = 203.0
+theme_override_fonts/font = ExtResource("1_lb3u0")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(1, 0.9411765, 0.78039217, 1)
+theme_override_colors/font_outline_color = Color(0.12156863, 0.18039216, 0.21960784, 1)
+theme_override_constants/outline_size = 3
+text = "WEST OF HANGZHOU"
+
+[node name="NPCs" type="Node2D" parent="." unique_id=699060296]
+
+[node name="Collisions" type="Node2D" parent="." unique_id=1221266119]
+
+[node name="Objectives" type="Node2D" parent="." unique_id=314372262]
+
+[node name="Next" type="Marker2D" parent="Objectives" unique_id=1770470665]
+position = Vector2(870, 270)
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=1428963997]
+
+[node name="Arrival" type="Marker2D" parent="SpawnPoints" unique_id=792009203]
+position = Vector2(60, 272)
+
+[node name="Exits" type="Node2D" parent="." unique_id=435879442]

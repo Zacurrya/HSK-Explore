@@ -5,6 +5,7 @@ const RIDES := preload("res://assets/art/characters/story/lin_tao_rides.png")
 const WATERFRONT := preload("res://assets/art/props/waterfront.png")
 const PLATES := preload("res://assets/art/backgrounds/jiangnan.png")
 const HSR := preload("res://assets/art/props/high_speed_rail.png")
+const ExpressWindow := preload("res://scripts/chapter_03_suzhou/express_window.gd")
 var walks := preload("res://scripts/chapter_03_suzhou/district_navigation.gd").new()
 var district := preload("res://scripts/chapter_03_suzhou/district_art.gd").new()
 var suzhou := preload("res://scripts/chapter_03_suzhou/suzhou_art.gd").new()
@@ -238,12 +239,9 @@ func bullet(a,time: float) -> void:
 	if a.native_has("native_express"):
 		return
 	a.paint_rect(Rect2(0,0,640,360),Color("#1a1e29"))
-	var town := time >= 8
-	var view := PLATES if town else preload("res://assets/art/backgrounds/shanghai_riverside_panorama.png")
-	for i in 4:
+	for i in ExpressWindow.PANE_COUNT:
 		var x := 64+i*128
-		var start := int(fposmod(time*120+i*128,view.get_width()-128))
-		a._piece(Rect2(x,65,128,57),Rect2(start,135 if town else 108,128,57),view)
+		a._piece(Rect2(Vector2(x,65),ExpressWindow.PANE_SIZE),ExpressWindow.region(time,i),ExpressWindow.PANORAMA)
 		place(a,HSR,4,0,4,4,x,32)
 		for y in range(160,360,64):
 			for j in [0,64]:
