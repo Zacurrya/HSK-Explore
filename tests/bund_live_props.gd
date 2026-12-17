@@ -17,7 +17,7 @@ func _check_scene() -> void:
 	root.add_child(city)
 	var overlay := city.get_node("Environment/LiveStreetProps") as Node2D
 	var viewports := city.find_children("*","SubViewport",true,false)
-	_check(viewports.size()==1,"All 27 Bund props have one shared 3D framebuffer")
+	_check(viewports.size()==1,"All 16 live Bund props have one shared 3D framebuffer")
 	var frame := overlay.get_node("StreetModelRender") as SubViewportContainer
 	var v := viewports[0] as SubViewport
 	_check(v.transparent_bg and v.own_world_3d and v.gui_disable_input,"A rendering-only transparent 3D layer")
@@ -28,8 +28,8 @@ func _check_scene() -> void:
 	_check(camera!=null and camera.projection==Camera3D.PROJECTION_ORTHOGONAL,"One orthographic view")
 	var model_group := v.get_node("VehiclesAndStreetscape")
 	var spec: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(SPEC))
-	_check(model_group.get_child_count()==27 and spec.items.size()==27,"Eight vehicles, eleven plane trees and eight lamps")
-	var count := {"city_bus":0,"saloon":0,"taxi":0,"globe_lamp":0,"plane_tree":0}
+	_check(model_group.get_child_count()==16 and spec.items.size()==16,"Eight vehicles and eight lamps")
+	var count := {"city_bus":0,"saloon":0,"taxi":0,"globe_lamp":0}
 	for placement in spec.items:
 		var prop := model_group.get_node(String(placement.name)) as Node3D
 		var model := String(placement.model)
@@ -42,11 +42,15 @@ func _check_scene() -> void:
 		_check(projected.distance_to(anchor)<0.1,"Projection is registered to the authored 2D foot: "+String(placement.name))
 		if placement.has("footprint"):
 			var collision := city.get_node("Collisions/"+String(placement.footprint)) as StaticBody2D
-			_check(projected.distance_to(collision.position)<0.1,"Trunks and lamp bases align with unchanged blockers")
+			_check(projected.distance_to(collision.position)<0.1,"Lamp bases align with unchanged blockers")
 		else:
 			_check(projected.y>=512 and projected.y<=770,"Traffic stays within the established motor road")
 			_check(not (projected.x>=384 and projected.x<=512) and not (projected.x>=1312 and projected.x<=1440),"No vehicle at a zebra crossing")
-	_check(count=={"city_bus":2,"saloon":2,"taxi":4,"globe_lamp":8,"plane_tree":11},"All requested variants preserved")
+	_check(count=={"city_bus":2,"saloon":2,"taxi":4,"globe_lamp":8},"All requested variants preserved")
+	for prefix in [["AvenueTree",7],["PlaneTree",4]]:
+		for i in range(prefix[1]):
+			var tree := city.get_node_or_null("Environment/"+prefix[0]+str(i)) as TextureRect
+			_check(tree != null and tree.texture.resource_path.ends_with("/plane_tree.png"),"Original painted 2D trees are restored")
 	if errors==0:
 		print("Bund live props, single viewport, feet and blocker registration passed")
 	quit(0 if errors==0 else 1)
