@@ -34,7 +34,7 @@ Store cinematic-only backgrounds, close-ups, and cutscene animation layers under
 - Keep fixtures at their native pixel dimensions. Use 32 px grid tiles for floors and repeatable architectural modules, with multi-cell extents for larger props. Review NPC sightlines at character scale.
 - Use orange speech bubbles for story progression, blue for optional vocabulary or tasks, and white for tips and ambient conversation. Keep optional encounters independent of the story stop.
 
-Follow the world-art rules in [models.md](docs/models.md).
+Follow the world-art rules in [models.md](docs/models.md). For live meshes on scrolling tile maps, apply the [projection and ink checks](docs/models.md#fitting-live-meshes-to-pixel-maps). Do not ship until the feet and raised edges hold registration across a full pan and matched desktop and phone-sized gameplay captures have been inspected.
 
 - Give each new chapter a native, buildable 32 px tileset: walkable ground, wall and edge joins, corners and relevant stair/lift/bridge modules come before decorative props. Verify route continuity, collisions, atlas transparency and camera seams on a rendered view when available.
 - Keep routes between cities geographically inspired, not literal travel instructions. After the Chapter 3 passport loss, use the electric moped and compressed road legs. Connect optional or short contextual checkpoints to already-taught concepts; never make an untaught word a surprise gate.

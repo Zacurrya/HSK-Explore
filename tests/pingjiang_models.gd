@@ -23,17 +23,16 @@ func _test() -> void:
 	assert(view.mouse_filter == Control.MOUSE_FILTER_IGNORE)
 	assert(viewport.size == Vector2i(640,360) and viewport.transparent_bg and viewport.gui_disable_input)
 	assert(viewport.render_target_update_mode in [SubViewport.UPDATE_ALWAYS,SubViewport.UPDATE_WHEN_VISIBLE])
-	assert(viewport.get_camera_3d() == view.camera and view.camera.projection == Camera3D.PROJECTION_PERSPECTIVE)
+	assert(viewport.get_camera_3d() == view.camera and view.camera.projection == Camera3D.PROJECTION_ORTHOGONAL)
+	assert(view.camera.keep_aspect == Camera3D.KEEP_HEIGHT and view.camera.size == 15)
+	assert(view.texture_filter == CanvasItem.TEXTURE_FILTER_NEAREST and view.material is ShaderMaterial)
 	assert(view.district.get_child_count() == 17)
-	assert(view.willows.get_child_count() == 10)
-	assert(scene.find_children("Willow*","TextureRect",true,false).is_empty())
-	for tree: Node3D in view.willows.get_children():
-		assert(tree.scene_file_path.ends_with("/willow.glb"))
-		assert(tree.find_children("*","MeshInstance3D",true,false).size() == 4)
-		var foot := view.map_point(tree.global_position).round()
-		assert(int(foot.y) in [169,183,175,617,641,905,929,1193,1217], str(tree.name, " ", foot))
-		view.track_camera(foot-CENTRE)
-		assert(view.camera.unproject_position(tree.global_position).distance_to(CENTRE)<1.0)
+	# The painted bank trees stay on the 2D layer, not in the model pass.
+	var trees := scene.find_children("Willow*","TextureRect",true,false)
+	assert(trees.size() == 10)
+	for tree: TextureRect in trees:
+		assert(tree.texture is AtlasTexture and tree.get_parent() == scene.get_node("Environment"))
+		assert(roundi(tree.get_rect().end.y) in [176,190,182,624,648,912,936,1200,1224],str(tree.get_rect()))
 	var nav := Navigation.new()
 	nav.enter("day_pingjiang",Vector2(768,224),{"follow":Vector2.ZERO},host)
 	var houses := 0
@@ -72,27 +71,35 @@ func _test() -> void:
 			assert(box.size.x>=166 and box.size.y>=137)
 			var plaque := prop.get_node(prop.get_meta("plaque")) as Label
 			assert(plaque.visible and plaque.get_rect().has_point(view.position+view.camera.unproject_position(prop.to_global(view.PLAQUE))))
+			assert(is_equal_approx(plaque.self_modulate.a,1.0))
 			houses += 1
 	assert(bridges == 5 and houses == 12)
-	# Camera motion exposes opposite faces, unlike a cached projection.
-	var arch := view.district.get_node("Crossing") as Node3D
+	# The second row of signs would collide with the bottom HUD on the arch.
+	view.track_camera(Vector2(736,768)-Vector2(320,208))
+	var lower := view.district.get_node("House_3") as Node3D
+	var lettering := lower.get_node(lower.get_meta("plaque")) as Label
+	assert(lettering.visible and is_zero_approx(lettering.self_modulate.a))
+	# Sweep both axes, including the last clamped screen. The original 8°
+	# lens passed a centre-only check but bent the banks toward the corners.
 	var house := view.district.get_node("House") as Node3D
 	var home := house.transform
-	var a := _parallax(view,arch,Vector2(540,768))
-	var b := _parallax(view,arch,Vector2(916,768))
-	assert(a>5 and b< -5)
-	print("Approach/depart front-back disparity (px) ",a," / ",b)
 	var max_visible := 0
-	for x in range(0,897,32):
-		for y in range(0,953,32):
-			view.track_camera(Vector2(x,y))
+	var max_error := 0.0
+	var edge := Vector2(nav.layout.size[0],nav.layout.size[1]) - view.size
+	for x in range(0,int(edge.x)+32,32):
+		for y in range(0,int(edge.y)+32,32):
+			var origin := Vector2(x,y).min(edge)
+			view.track_camera(origin)
+			assert(view.position == origin)
 			var visible := 0
 			for prop: Node3D in view.district.get_children():
 				if prop.visible:
 					visible += 1
+					max_error = maxf(max_error,_registration_error(view.camera,prop.global_position,origin))
 			max_visible = maxi(max_visible,visible)
-	assert(max_visible<17)
-	print("Peak coarse visibility ", max_visible, " / 17 before renderer frustum culling")
+	assert(max_visible > 0 and max_visible < 17)
+	assert(max_error < 0.005,str("Worst district pan error in native pixels: ",max_error))
+	print("Peak coarse visibility ",max_visible," / 17. Maximum pan error: ",max_error," native px.")
 	house.position.x += 1.0
 	view.track_camera(Vector2(96,500))
 	await process_frame
@@ -118,11 +125,15 @@ func _project(prop: Node3D, camera: Camera3D) -> Rect2:
 			box = box.expand(camera.unproject_position(item.to_global(v)))
 	return box
 
-func _parallax(view: DistrictView, prop: Node3D, at: Vector2) -> float:
-	view.track_camera(at-CENTRE)
-	var front := view.camera.unproject_position(prop.to_global(Vector3(0,0,3)))
-	var back := view.camera.unproject_position(prop.to_global(Vector3(0,0,-3)))
-	return front.x-back.x
+func _registration_error(camera: Camera3D, point: Vector3, origin: Vector2) -> float:
+	# Check both the foot and a raised 2 m chord, independently of map_point().
+	var pitch := deg_to_rad(48.0)
+	var foot := Vector2(point.x,point.z*sin(pitch))*24.0 - origin
+	var error := camera.unproject_position(point).distance_to(foot)
+	for dx: float in [-1.0,1.0]:
+		var top := camera.unproject_position(point+Vector3(dx,2.0,0.0))
+		error = maxf(error,top.distance_to(foot+Vector2(dx,-2*cos(pitch))*24.0))
+	return error
 
 func _cross(nav, start: Vector2, end: Vector2) -> void:
 	assert(nav.walkable(start) and nav.walkable(end))

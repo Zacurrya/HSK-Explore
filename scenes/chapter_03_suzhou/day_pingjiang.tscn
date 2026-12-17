@@ -19,6 +19,11 @@
 
 [ext_resource type="PackedScene" path="res://assets/art/vehicles/canal/pingjiang_sampan.glb" id="Sampan"]
 
+[ext_resource type="Shader" path="res://scripts/chapter_03_suzhou/pingjiang_ink.gdshader" id="Ink"]
+
+[sub_resource type="ShaderMaterial" id="PaintedEdge"]
+shader = ExtResource("Ink")
+
 [sub_resource type="AtlasTexture" id="Atlas1"]
 atlas = ExtResource("Stone")
 region = Rect2(0, 64, 128, 64)
@@ -4495,6 +4500,7 @@ texture = SubResource("Atlas332")
 expand_mode = 1
 
 [node name="DistrictView" type="SubViewportContainer" parent="Environment"]
+material = SubResource("PaintedEdge")
 offset_right = 640.0
 offset_bottom = 360.0
 mouse_filter = 2
@@ -4511,7 +4517,8 @@ render_target_update_mode = 2
 [node name="Camera" type="Camera3D" parent="Environment/DistrictView/World"]
 transform = Transform3D(1, 0, 0, 0, 0.6691306063588582, 0.7431448254773942, 0, -0.7431448254773942, 0.6691306063588582, 13.333333333333334, 79.70599597165985, 81.85984659971768)
 current = true
-fov = 8.0
+projection = 1
+size = 15.0
 near = 8.0
 far = 180.0
 

@@ -1,11 +1,12 @@
 extends SubViewportContainer
-## One shared 3D pass. The authored 2D map scrolls behind it; the camera
-## translates through the district, so we see the sides of objects as we pass.
+## One live orthographic pass. Move parallel to the tile plane, with the same
+## integer scroll as the 2D locations. Never aim at a passing building.
 const PIXELS_PER_METRE := 24.0
 const PLAQUE := Vector3(0, 105, 68) / PIXELS_PER_METRE
 const CULL_MARGIN := 192.0
 
 @onready var camera: Camera3D = $World/Camera
+@onready var _camera_home := camera.position
 @onready var district: Node3D = $World/District
 @onready var sampans: Node3D = $World/SampanFleet
 
@@ -35,10 +36,10 @@ func map_point(point: Vector3) -> Vector2:
 func track_camera(origin: Vector2) -> void:
 	# Cancel the location host's scroll for this one native-resolution frame.
 	position = origin
-	var centre := origin + size / 2
-	var distance := size.y / (2 * PIXELS_PER_METRE * tan(deg_to_rad(camera.fov / 2)))
-	var ground := Vector3(centre.x, 0, centre.y / camera.basis.z.y) / PIXELS_PER_METRE
-	camera.position = ground + camera.basis.z * distance
+	# The authored camera sees map (0, 0) at its top left. At a fixed pitch
+	# each world Z metre covers only sin(pitch) of a horizontal metre.
+	var offset := Vector3(origin.x, 0, origin.y / camera.basis.z.y) / PIXELS_PER_METRE
+	camera.position = _camera_home + offset
 	# Coarse district culling, then Godot frustum-culls individual mesh parts.
 	var bounds := Rect2(origin, size).grow(CULL_MARGIN)
 	for boat: Node3D in sampans.get_children():
@@ -46,9 +47,11 @@ func track_camera(origin: Vector2) -> void:
 	for prop: Node3D in district.get_children():
 		prop.visible = bounds.has_point(map_point(prop.global_position))
 		if prop.has_meta("plaque"):
-			# Keep the existing native font sharp while the plaque recedes.
+			# The text stays a 2D label on the live 3D signboard.
 			var label := prop.get_node(prop.get_meta("plaque")) as Label
 			label.visible = prop.visible
 			if prop.visible:
 				var point := camera.unproject_position(prop.to_global(PLAQUE))
 				label.position = (origin + point - label.size / 2).round()
+				# Fade only the lettering as it passes beneath the objective HUD.
+				label.self_modulate.a = smoothstep(24.0,38.0,size.y-point.y)

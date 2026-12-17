@@ -38,11 +38,11 @@ Edit the street and dining room layouts, local greetings and optional recall in 
 
 Open `scenes/chapter_03_suzhou/day_pingjiang.tscn` in Godot and expand **Environment → DistrictView → World → District**. Select **District** (a Node3D) for the 3D editor. Its five crossings (`Bridge` through `Bridge_3`, `Crossing` and `Crossing_2`) and twelve southern storefronts (`House` and `SideShop` groups) are individually placed **GLB scene instances** from `assets/art/props/pingjiang_3d/`. Edit their transforms directly. There are no per-building or per-bridge TextureRects, cached viewport textures or private model cameras.
 
-**World → Camera** tracks the same map origin as the 2D player through one transparent 640×360 playfield. The perspective camera looks down 48° at the map; one metre projects to 24 px horizontally at centre. Map Y corresponds to 24 × sin(48°) px per metre along Z. Moving past the arch reveals opposite faces. The location host only moves the camera and cancels scroll on the shared frame. Engine frustum culling follows a coarse off-screen visibility check. Native 2D labels track the shop plaques. Keep house and bridge footprints aligned with `suzhou_walks.json`; north-bank shops, water, walking, collision, NPCs and lessons stay 2D.
+**World → Camera** uses a 15 m vertical orthographic frame in one transparent 640×360 playfield. The authored camera points down 48°, with map (0, 0) at top left. Each metre along X covers 24 px; each metre along Z covers 24 × sin(48°) px vertically. The camera translates parallel to the map by the same scroll as the tiles. Its angle, the footprint of each arch and the apparent width of each shop stay constant. The hulls still bob and turn. The shared `pingjiang_ink.gdshader` uses one native texel of cool stone or plum ink on silhouettes, leaving the interior paint visible. Keep footprints aligned with `suzhou_walks.json`; plaques, north-bank shops, water, walking, collision, NPCs and lessons stay 2D. See [the model guide](models.md#fitting-live-meshes-to-pixel-maps).
 
 This is a compressed fictional district. [Pingjiang's lanes](https://english.suzhou.gov.cn/szsenglish/News/202409/802206fc131e4531b2592b1e15b9ba78.shtml) and [the account of Shouxing's Wukang stone arch](https://english.suzhou.gov.cn/szsenglish/szoldtown/202411/053d9780504b40b49ef016963baab237.shtml) inform the old-town setting. [Panmen and Wumen](https://english.suzhou.gov.cn/szsenglish/szcmyz/202512/6a849c0db7df40848cdd91234e5ed0b4.shtml) are separate references for stepped granite and masonry, not landmarks relocated to Pingjiang. Light stone coping contrasts with damp courses and darker joints beneath; limewash, charcoal tile, wood and lanterns remain distinct.
 
-Use a fresh output directory for `blender -b --factory-startup -P tools/generate_pingjiang_models.py -- /tmp/pingjiang`. Compare before replacing GLBs and keep their import settings: each model embeds a nearest-sampled 32×32 paint palette so Compatibility displays the same colours as Blender. Rebuild the local paving and quay atlas with `python3 tools/draw_pingjiang_stone.py`. After a Godot import, run `godot --headless --script tests/pingjiang_models.gd` to check projected extents, opposite viewing angles, tap paths, culling and room re-entry. For a visual comparison, use the same player coordinates before and after: (540,768), (736,768), (916,768) for the arch, (768,340) for the north crossing and (252,691) for the silk and tea houses.
+Use a fresh output directory for `blender -b --factory-startup -P tools/generate_pingjiang_models.py -- /tmp/pingjiang`. Compare before replacing GLBs and keep their import settings: each model embeds a nearest-sampled 32×32 paint palette so Compatibility displays the same colours as Blender. Rebuild the local paving and quay atlas with `python3 tools/draw_pingjiang_stone.py`. After a Godot import, run `godot --headless --script tests/pingjiang_models.gd`. This checks projected extents, all five crossings in both directions, tap paths, culling and room re-entry. Across both scroll axes, including the clamped edges, the foot and two raised endpoints of each visible model must stay within 0.005 native px of their map coordinates, with a 2 m span holding at 48 px.
 
 ## Cumulative restaurant encounter
 
@@ -77,9 +77,17 @@ PUDONG_TEST=1 GARDEN_FIRST=1 XDG_DATA_HOME=$(mktemp -d) godot --headless --scrip
 
 The breakfast-to-noodle-shop test plays both encounters on one fresh save, skipping the travel between them. It checks that Shanghai introduces and practises 吃, 碗 and 面条, and that Shuangta Market asks the player to recall all three without opening new vocabulary cards for them.
 
-For screenshots, remove `--headless` on a rendered display and set `SNAP` to an absolute filename prefix.
+For before/after captures use the same walk test on a rendered display, separately for each revision. In a Linux shell:
 
-The twelve shop entrances are square to the authored paths (no baked-in yaw); the perspective camera still exposes opposite side walls as the player passes. There are ten editable willow instances in the same viewport, culled independently, with the original canal-bank anchors. The original four-frame koi sheet is regenerated by `tools/draw_pingjiang_koi.py` and feeds both ambient koi and the existing counting challenge, without changing fish counts or lessons. See [Suzhou’s Pingjiang neighbourhood profile](https://english.suzhou.gov.cn/szsenglish/sz4ajjq/201911/39c24a78b929414cb00a80f1ec75865f.shtml) for the waterside and planting context.
+```sh
+out=$(mktemp -d)
+PUDONG_TEST=1 XDG_DATA_HOME=$(mktemp -d) SNAP="$out/d_" godot --resolution 640x360 --script tests/suzhou_walks.gd
+PUDONG_TEST=1 XDG_DATA_HOME=$(mktemp -d) SNAP="$out/p_" PHONE_VIEW=1 godot --resolution 640x360 --script tests/suzhou_walks.gd
+```
+
+Compare `arch_west`, `arch_centre` and `arch_east` (walk targets x=544, 736, 906 at y=768) in order. The bridge should meet the same stones at both approaches, and its rails should not fan out. Compare roof edges, plaque centring, tree layering and the canal edge at `alley` and `shop_north`. The second run uses an 844×390 stretched window, not a physical phone.
+
+The twelve shop entrances are square to the authored paths. Ten painted 2D willows stay at the canal-bank anchors outside the model pass. The original four-frame koi sheet is regenerated by `tools/draw_pingjiang_koi.py` and feeds both ambient koi and the existing counting challenge, without changing fish counts or lessons. See [Suzhou’s Pingjiang neighbourhood profile](https://english.suzhou.gov.cn/szsenglish/sz4ajjq/201911/39c24a78b929414cb00a80f1ec75865f.shtml) for the waterside and planting context.
 
 ### Painted sampans
 

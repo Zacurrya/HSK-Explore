@@ -19,15 +19,20 @@ func _walk(point: Vector2) -> void:
 	assert(g.art.feet.distance_to(point)<10,str([point,g.art.feet]))
 
 func _snap(id: String) -> void:
-	if OS.has_environment("SNAP"):
+	if OS.has_environment("SNAP") and DisplayServer.get_name()!="headless":
+		g.art.locations.sync_camera(g.art)
 		await process_frame
 		await RenderingServer.frame_post_draw
-		root.get_texture().get_image().save_png(OS.get_environment("SNAP")+id+".png")
+		assert(root.get_texture().get_image().save_png(OS.get_environment("SNAP")+id+".png")==OK)
 
 func _run() -> void:
 	if OS.get_environment("PUDONG_TEST")!="1" or FileAccess.file_exists("user://pudong_words.cfg"):
 		quit(2)
 		return
+	if OS.get_environment("PHONE_VIEW")=="1":
+		root.size = Vector2i(844,390)
+		root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_IGNORE
+		root.content_scale_stretch = Window.CONTENT_SCALE_STRETCH_FRACTIONAL
 	change_scene_to_file("res://scenes/shared/journey.tscn")
 	await scene_changed
 	g = current_scene
@@ -203,7 +208,14 @@ func _arrival() -> void:
 	await _snap("lane")
 	_walk(Vector2(265,768))
 	await _snap("alley")
+	_walk(Vector2(544,768))
+	await _snap("arch_west")
+	_walk(Vector2(736,768))
+	await _snap("arch_centre")
 	_walk(Vector2(906,768))
+	await _snap("arch_east")
+	_walk(Vector2(906,544))
+	await _snap("shop_north")
 	_walk(Vector2(906,488))
 	g._interact()
 	await create_timer(.85).timeout
