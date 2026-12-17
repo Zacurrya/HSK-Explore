@@ -13,3 +13,15 @@ static func is_lobby(id: String) -> bool:
 
 static func entrance_stop(book) -> String:
 	return LIFT if book.file.get_value(FLAG_GROUP,TICKET_FLAG,false) else TICKET
+
+# The deck reuses its authored story viewpoint for a second, ungraded look.
+# Returning to the glass must never re-enter the stop or replay the phone text.
+const VIEW := "tower_view"
+const RETURN_TO_LIFT := "tower_exit"
+const WINDOW_FILM := preload("res://scenes/chapter_02_shanghai/cinematics/pearl_observation.tscn")
+
+static func at_window(game) -> bool:
+	if game.art.room!="day_pearl_deck" or game.chapter.stage not in [VIEW, RETURN_TO_LIFT]:
+		return false
+	var window := game.art.locations.current.get_node_or_null("Objectives/"+VIEW) as Marker2D
+	return window!=null and game.art.feet.distance_to(window.position)<float(game.chapter.stops[VIEW].get("interaction_radius",42))

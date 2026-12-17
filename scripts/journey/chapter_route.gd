@@ -322,6 +322,11 @@ func near_exit() -> String:
 	return ""
 
 func interact() -> void:
+	if PEARL_GATE.at_window(game):
+		if not is_instance_valid(station_arrival_view):
+			game._clear()
+			_play_arrival_film(PEARL_GATE.WINDOW_FILM,run.bind(data.beats,0,advance) if stage==PEARL_GATE.VIEW else hud)
+		return
 	if game.art.room=="day_garden" and not story_target_available():
 		return
 	var exit := near_exit()

@@ -1,0 +1,154 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/chapter_02_shanghai/pearl_observation.gd" id="Move"]
+[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="Font"]
+[ext_resource type="Texture2D" path="res://assets/art/cinematics/shanghai/pearl_west.png" id="West"]
+[ext_resource type="Shader" path="res://scripts/chapter_02_shanghai/huangpu_glints.gdshader" id="Glints"]
+[ext_resource type="PackedScene" path="res://scenes/chapter_02_shanghai/parts/pearl_window_post.tscn" id="Post"]
+
+[sub_resource type="ShaderMaterial" id="Water"]
+resource_local_to_scene = true
+shader = ExtResource("Glints")
+
+[sub_resource type="StyleBoxFlat" id="Chip"]
+bg_color = Color(0.0784, 0.1412, 0.2353, 0.7529)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.8549, 0.9137, 0.9373, 0.8235)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+
+[node name="PearlObservation" type="CanvasLayer"]
+layer = 24
+script = ExtResource("Move")
+
+[node name="View" type="SubViewportContainer" parent="."]
+texture_filter = 1
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 0
+
+[node name="Glass" type="SubViewport" parent="View"]
+disable_3d = true
+handle_input_locally = false
+gui_disable_input = true
+size = Vector2i(640, 360)
+canvas_item_default_texture_filter = 0
+render_target_update_mode = 4
+
+[node name="Puxi" type="TextureRect" parent="View/Glass"]
+material = SubResource("Water")
+texture_filter = 1
+offset_left = -13.0
+offset_top = -1.0
+offset_right = 659.0
+offset_bottom = 377.0
+texture = ExtResource("West")
+expand_mode = 1
+
+[node name="ViewEnd" type="Marker2D" parent="View/Glass"]
+position = Vector2(-26,-4)
+
+[node name="Reflection" type="Node2D" parent="View/Glass"]
+position = Vector2(0,0)
+
+[node name="EastPanel" type="Polygon2D" parent="View/Glass/Reflection"]
+color = Color(0.84,0.94,1,0.105)
+polygon = PackedVector2Array(468,-5,522,-5,287,365, 233,365)
+
+[node name="EastGlint" type="Polygon2D" parent="View/Glass/Reflection"]
+color = Color(0.92,0.99,1,0.12)
+polygon = PackedVector2Array(529,-5,535,-5,300,365,294,365)
+
+[node name="WestPanel" type="Polygon2D" parent="View/Glass/Reflection"]
+color = Color(0.73,0.92,1,0.11)
+polygon = PackedVector2Array(210,-5,231,-5, -4,365,-25,365)
+
+[node name="WestGlint" type="Polygon2D" parent="View/Glass/Reflection"]
+color = Color(0.91,0.96,1,0.12)
+polygon = PackedVector2Array(235,-5,240,-5,5,365,0,365)
+
+[node name="CeilingEcho" type="Polygon2D" parent="View/Glass/Reflection"]
+color = Color(1.0,0.97,0.79,0.35)
+polygon = PackedVector2Array(229,16,283,16,278,20,224,20)
+
+[node name="CeilingEcho2" type="Polygon2D" parent="View/Glass/Reflection"]
+color = Color(1.0,0.97,0.79,0.32)
+polygon = PackedVector2Array(421,16,475,16,479,20,425,20)
+
+[node name="ReflectionEnd" type="Marker2D" parent="View/Glass"]
+position = Vector2(-66,-24)
+
+[node name="Left" parent="View/Glass" instance=ExtResource("Post")]
+position = Vector2(105,0)
+
+[node name="LeftEnd" type="Marker2D" parent="View/Glass"]
+position = Vector2(43,0)
+
+[node name="Right" parent="View/Glass" instance=ExtResource("Post")]
+position = Vector2(535,0)
+scale = Vector2(-1,1)
+
+[node name="RightEnd" type="Marker2D" parent="View/Glass"]
+position = Vector2(597,0)
+
+[node name="Rail" type="Node2D" parent="View/Glass"]
+position = Vector2(0,314)
+
+[node name="Tint" type="Polygon2D" parent="View/Glass/Rail"]
+color = Color(0.1922, 0.2902, 0.3804, 0.3529)
+polygon = PackedVector2Array(0,16,640,16,640,90,0,90)
+
+[node name="GlassEdge" type="Polygon2D" parent="View/Glass/Rail"]
+color = Color(0.5294, 0.7333, 0.8118, 0.7373)
+polygon = PackedVector2Array(0,23,640,23,640,27,0,27)
+
+[node name="Steel" type="Polygon2D" parent="View/Glass/Rail"]
+color = Color(0.098, 0.149, 0.2471, 1.0)
+polygon = PackedVector2Array(0,0,640,0,640,19,0,19)
+
+[node name="Gold" type="Polygon2D" parent="View/Glass/Rail"]
+color = Color(0.7294, 0.4588, 0.298, 1.0)
+polygon = PackedVector2Array(0,2,640,2,640,11,0,11)
+
+[node name="Stripe" type="Polygon2D" parent="View/Glass/Rail"]
+color = Color(0.9529, 0.7176, 0.4627, 1.0)
+polygon = PackedVector2Array(0,3,640,3,640,8,0,8)
+
+[node name="Light" type="Polygon2D" parent="View/Glass/Rail"]
+color = Color(1.0, 0.9647, 0.7686, 1.0)
+polygon = PackedVector2Array(0,3,640,3,640,5,0,5)
+
+[node name="Bevel" type="Polygon2D" parent="View/Glass/Rail"]
+color = Color(0.3137, 0.4392, 0.5137, 1.0)
+polygon = PackedVector2Array(0,14,640,14,640,17,0,17)
+
+[node name="RailEnd" type="Marker2D" parent="View/Glass"]
+position = Vector2(0,352)
+
+[node name="Shade" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0,0,0,1)
+
+[node name="Skip" type="Button" parent="."]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -88.0
+offset_top = -54.0
+offset_right = -16.0
+offset_bottom = -14.0
+theme_override_styles/normal = SubResource("Chip")
+theme_override_styles/focus = SubResource("Chip")
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 13
+text = "Skip"

@@ -15,6 +15,8 @@ func _near_janitor() -> bool:
 	return game.art.room == "hotel_corridor" and game.art.feet.distance_to(Vector2(448,232)) < 40
 
 func _near() -> bool:
+	if game.art.room=="day_pearl_deck" and game.chapter.active and game.chapter.PEARL_GATE.at_window(game):
+		return true
 	if _near_janitor():
 		return true
 	if not game.checkpoint.boss.is_empty() and game.art.feet.distance_to(Vector2(game.checkpoint.boss.at[0],game.checkpoint.boss.at[1]))<45:
