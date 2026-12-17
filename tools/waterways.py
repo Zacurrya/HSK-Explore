@@ -6,7 +6,6 @@ rng=random.Random(812)
 art=Path('assets/art')
 props=art/'props'
 sh=Path('scenes/chapter_02_shanghai')
-su=Path('scenes/chapter_03_suzhou')
 def canvas(w,h):
  global im,d
  im=Image.new('RGBA',(w,h))
@@ -205,51 +204,5 @@ for upper in [False,True]:
  direction=s[s.index('[node name="Direction"'):].split('\n\n')[0]
  s=s.replace(direction+'\n\n','')+'\n'+direction+'\n'
  (file if upper else sh/'day_ferry_cabin.tscn').write_text(s)
-# Moving foreground on a saved river stage.
-def river(name,sy,h,screen,script):
- return f'''[gd_scene format=3]
-[ext_resource type="Texture2D" path="res://assets/art/backgrounds/jiangnan.png" id="E1"]
-[ext_resource type="TileSet" path="res://assets/tilesets/pingjiang_water.tres" id="E2"]
-[ext_resource type="Script" path="res://scripts/{script}.gd" id="Script"]
-[ext_resource type="Texture2D" path="res://assets/art/cinematics/shanghai/dongjin.png" id="Boat"]
-[ext_resource type="Texture2D" path="res://assets/art/props/willow.png" id="Tree"]
-
-[node name="{name}" type="Node2D"]
-texture_filter = 1
-script = ExtResource("Script")
-
-[node name="Environment" type="Node2D" parent="."]
-show_behind_parent = true
-'''+layer('Water',[(x,y,rng.randrange(4),0) for y in range(12) for x in range(-5,21)])+f'''
-[node name="Skyline" type="Sprite2D" parent="Environment"]
-texture = ExtResource("E1")
-centered = false
-scale = Vector2({screen/1254}, {screen/1254})
-region_enabled = true
-region_rect = Rect2(0, {sy}, 1254, {h})
-'''
-# The hand-authored river_crossing scene owns the live 3D ferry and camera.
-s=river('CanalRide',183,129,740,'chapter_03_suzhou/canal_challenge')
-for j in range(22):
- s+=f"""
-[node name="Ripple{j}" type="Sprite2D" parent="Environment"]
-position = Vector2({-10+rng.randrange(10)}, {76+j*3})
-centered = false
-scale = Vector2(0.6, 0.6)
-modulate = Color(0.7, 0.95, 1, {(22-j)*0.026})
-texture = ExtResource("E1")
-region_enabled = true
-region_rect = Rect2(0, {306-j*4}, 1254, 5)
-"""
-for i,x in enumerate([0,16]):
- s+=layer(['Left','Right'][i],[(u,v,(2-i) if u==x+(0 if i else 3) else 0,1) for u in range(x,x+4) for v in range(2)],(0,66))
- s+=layer('Quay'+str(i),[(u,v,((2-i) if u==x+(0 if i else 3) else 0)+(4 if v==0 else 0),1) for u in range(x,x+4) for v in range(9)],(0,130))
- s+=layer('Grass'+str(i),[(x+(0 if i else 3),v,6+v%2,0) for v in (0,2,5)],(0,129))
-for x in [0,36,69,512,552,600]:
- s+=f'''
-[node name="Willow{x}" type="Sprite2D" parent="Environment"]
-position = Vector2({x}, -24)
-centered = false
-texture = ExtResource("Tree")
-'''
-(su/'canal_ride.tscn').write_text(s)
+# canal_ride.tscn now owns the hand-authored live boat and continuous far bank.
+# tools/build_pingjiang_lesson_reach.py only bakes its near bank subscene.

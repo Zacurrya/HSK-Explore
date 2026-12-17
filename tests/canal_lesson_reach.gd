@@ -55,11 +55,15 @@ func _run() -> void:
 	assert(stage.bridge_columns().size()==2)
 	assert(ride.has_node("Environment/Reach/FarGraniteBank") and ride.has_node("Environment/Reach/NearGraniteBank"))
 	Engine.time_scale = 3
+	var bank := ride.get_node("Environment/Skyline") as Sprite2D
+	assert(bank.texture.resource_path == "res://assets/art/backgrounds/pingjiang_far_bank.png")
+	var previous_bank_x := bank.position.x
 	var previous_scroll := 0.0
 	for frame in 4500:
 		await process_frame
 		if not is_instance_valid(ride) or game.current.source=="J-stone-bridge":
 			assert(directions==4 and fish_turns==3 and attempted_wrong)
+			assert(previous_bank_x < -204, "Far bank must move past both old 102px wrap points")
 			assert(marked.has("wake") and marked.has("open") and marked.has("under-arch") and marked.has("under-beam"))
 			Engine.time_scale = 1
 			print("Pingjiang: four turns, seated player and crew, passing boat, all fish prompts, and both bridge crossings passed.")
@@ -70,6 +74,9 @@ func _run() -> void:
 		var actual_scroll: float = ride._scroll()
 		assert(actual_scroll >= previous_scroll-.1, "The boat advances continuously between lesson prompts")
 		previous_scroll = actual_scroll
+		assert(bank.position.x <= previous_bank_x, "Distant houses must never jump backwards")
+		assert(bank.position.x + bank.texture.get_width() >= 640, "Far bank cannot uncover an empty edge")
+		previous_bank_x = bank.position.x
 		if ride.side!=0 and ride.travel==0.0:
 			await _snap("open")
 		if ride.travel > .28 and ride.travel < .55:

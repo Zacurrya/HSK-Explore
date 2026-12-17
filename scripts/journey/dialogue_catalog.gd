@@ -49,6 +49,41 @@ static func run(game, item: Dictionary, done: Callable) -> void:
 	game.chapter.game = game
 	game.chapter.run(item.get("beats",[]),0,finish)
 
+# Select only words actually introduced on this save from this resident's authored
+# exchange. Respect if_known branches and the delay before a second graded try.
+static func resident_words(book, beats: Array) -> Array:
+	var pool: Array = []
+	for beat: Array in beats:
+		if beat.is_empty(): continue
+		var words: Array = []
+		match beat[0]:
+			"words": words=beat.slice(1)
+			"recall", "blank", "vocab_recall": words=[beat[1]]
+			"if_known":
+				if book.records.has(beat[1]):
+					words=resident_words(book,beat[2])
+		for word in words:
+			if word not in pool and book.records.has(word) and book.words.has(word):
+				pool.append(word)
+	return pool
+
+static func revisit(game, item: Dictionary, done: Callable) -> void:
+	var pool := resident_words(game.book,item.get("beats",[]))
+	if pool.is_empty():
+		game._note(item.speaker,"Good to see you again.",done)
+		return
+	var due: String = game.book.contextual_review(pool)
+	var study: String = due if not due.is_empty() else String(pool[0])
+	game._clear()
+	game._frame(item.speaker,"Want to try a word from last time?" if not due.is_empty() else "Want to hear one of our words again?")
+	if not due.is_empty():
+		var prompt := "How do you say “%s”?" % game.book.words[study][1]
+		game._button("Review a word",Rect2(155,283,151,34),game._recall.bind(study,prompt,done))
+	else:
+		# An immediate repeat is a voluntary ungraded reminder, not another hit.
+		game._button("Show word",Rect2(155,283,151,34),game._show_vocab_card.bind(study,"Continue",done))
+	game._button("Keep walking",Rect2(329,283,156,34),done,true)
+
 func group(prefix: String) -> Array:
 	var result: Array = []
 	for id in entries:

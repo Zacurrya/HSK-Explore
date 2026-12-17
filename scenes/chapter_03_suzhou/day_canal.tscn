@@ -1,134 +1,100 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene format=3]
 
-[ext_resource type="Font" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
-[ext_resource type="Texture2D" path="res://assets/art/backgrounds/jiangnan.png" id="R2"]
-[ext_resource type="Texture2D" path="res://assets/art/props/waterfront.png" id="R3"]
+[ext_resource type="Texture2D" path="res://assets/art/backgrounds/pingjiang_day.png" id="Day"]
+[ext_resource type="Texture2D" path="res://assets/art/props/suzhou/pingjiang/riverside_homes.png" id="Homes"]
+[ext_resource type="Texture2D" path="res://assets/art/props/suzhou/pingjiang/huxiangshi.png" id="Arch"]
+[ext_resource type="Texture2D" path="res://assets/art/props/suzhou/pingjiang/willow_tips.png" id="Leaves"]
+[ext_resource type="Texture2D" path="res://assets/art/props/suzhou/pingjiang/dapple.png" id="Shade"]
+[ext_resource type="Texture2D" path="res://assets/art/props/sampan.png" id="Boat"]
+[ext_resource type="TileSet" path="res://assets/tilesets/pingjiang_stone.tres" id="Stone"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/story/lin_tao.png" id="Tao"]
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="Bubble"]
 
-[sub_resource type="AtlasTexture" id="Atlas1"]
-atlas = ExtResource("R2")
-region = Rect2(0, 3, 1254, 412)
+[sub_resource type="Shader" id="Ripple"]
+code = "shader_type canvas_item;
+render_mode unshaded;
 
-[sub_resource type="AtlasTexture" id="Atlas2"]
-atlas = ExtResource("R3")
-region = Rect2(0, 384, 128, 32)
+void fragment() {
+    float y = floor(UV.y / TEXTURE_PIXEL_SIZE.y);
+    float tick = floor(TIME * 5.0);
+    float drift = step(124.0, y) * round(2.0 * sin(tick * 0.39 + y * 1.1));
+    COLOR = texture(TEXTURE, UV + vec2(drift * TEXTURE_PIXEL_SIZE.x, 0.0));
+}"
 
-[sub_resource type="AtlasTexture" id="Atlas3"]
-atlas = ExtResource("R3")
-region = Rect2(128, 384, 128, 32)
-
-[sub_resource type="AtlasTexture" id="Atlas4"]
-atlas = ExtResource("R3")
-region = Rect2(256, 384, 128, 32)
-
-[sub_resource type="AtlasTexture" id="Atlas5"]
-atlas = ExtResource("R3")
-region = Rect2(384, 384, 128, 32)
-
-[sub_resource type="AtlasTexture" id="Atlas6"]
-atlas = ExtResource("R3")
-region = Rect2(512, 384, 128, 32)
-
-[sub_resource type="AtlasTexture" id="Atlas7"]
-atlas = ExtResource("R3")
-region = Rect2(0, 416, 640, 160)
+[sub_resource type="ShaderMaterial" id="River"]
+shader = SubResource("Ripple")
 
 [node name="DayCanal" type="Node2D"]
 texture_filter = 1
-metadata/native_chunks = PackedStringArray("airport_floor", "riverside_day_canal")
+metadata/native_chunks = PackedStringArray("airport_floor", "pingjiang_meeting")
 metadata/world_origin_x = 0
 metadata/scroll_x = true
 
 [node name="Environment" type="Node2D" parent="."]
 
+[node name="MorningWater" type="Sprite2D" parent="Environment"]
+material = SubResource("River")
+texture = ExtResource("Day")
+centered = false
+
+[node name="RiversideHomes" type="Sprite2D" parent="Environment"]
+texture = ExtResource("Homes")
+centered = false
+
+[node name="HuxiangshiBridge" type="Sprite2D" parent="Environment"]
+position = Vector2(239, 63)
+texture = ExtResource("Arch")
+centered = false
+
+[node name="Skiff" type="Sprite2D" parent="Environment"]
+position = Vector2(95, 159)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("Boat")
+
+[node name="WillowTips" type="Sprite2D" parent="Environment"]
+texture = ExtResource("Leaves")
+centered = false
+
+[node name="Quay" type="TileMapLayer" parent="Environment"]
+position = Vector2(48, 224)
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAAEAAAAAAAAAAIAAAAIAAAAAAAAAAAAAAAMAAAAAAAAAAIAAAAQAAAAAAAAAAAAAAAAAAIAAAAAAAIAAAAEAAIAAAAAAAAAAAAIAAIAAAAAAAIAAAAMAAIAAAAAAAAAAAAQAAIAAAAAAAIAAAAAAAQAAAAAAAAAAAAEAAQAAAAAAAIAAAAIAAQAAAAAAAAAAAAMAAQAAAAAAAIAAAAQAAQAAAAAAAAAAAA=")
+tile_set = ExtResource("Stone")
+
+[node name="GraniteRail" type="TileMapLayer" parent="Environment"]
+position = Vector2(0, 179)
+tile_map_data = PackedByteArray("AAAAAAAAAAAEAAIAAAABAAAAAAAFAAIAAAACAAAAAAAEAAIAAAADAAAAAAAFAAIAAAAEAAAAAAAEAAIAAAAFAAAAAAAFAAIAAAAGAAAAAAAEAAIAAAAHAAAAAAAFAAIAAAAIAAAAAAAEAAIAAAAJAAAAAAAFAAIAAAAKAAAAAAAEAAIAAAALAAAAAAAFAAIAAAAMAAAAAAAEAAIAAAANAAAAAAAFAAIAAAAOAAAAAAAEAAIAAAAPAAAAAAAFAAIAAAAQAAAAAAAEAAIAAAARAAAAAAAFAAIAAAASAAAAAAAEAAIAAAATAAAAAAAFAAIAAAA=")
+tile_set = ExtResource("Stone")
+
+[node name="TreeShade" type="Sprite2D" parent="Environment"]
+position = Vector2(0, 192)
+texture = ExtResource("Shade")
+centered = false
 
 [node name="NPCs" type="Node2D" parent="."]
 
+[node name="LinTao" type="Node2D" parent="NPCs"]
+position = Vector2(477, 220)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/LinTao"]
+position = Vector2(0, -30)
+scale = Vector2(0.3125, 0.3125)
+texture = ExtResource("Tao")
+region_enabled = true
+region_rect = Rect2(128, 0, 128, 192)
+
+[node name="StoryPrompt" parent="NPCs/LinTao" instance=ExtResource("Bubble")]
+position = Vector2(0, -62)
+kind = "orange"
+story_stage = "bridge"
+interaction_offset = Vector2(-37, 68)
 
 [node name="Collisions" type="Node2D" parent="."]
 
-
 [node name="SpawnPoints" type="Node2D" parent="."]
-
-
-[node name="Objectives" type="Node2D" parent="."]
-
-
-[node name="Exits" type="Node2D" parent="."]
-
-
-[node name="Background" type="ColorRect" parent="Environment"]
-offset_left = 0
-offset_top = 0
-offset_right = 640
-offset_bottom = 360
-mouse_filter = 2
-color = Color(0.094118, 0.141176, 0.239216, 1)
-
-[node name="Panorama" type="TextureRect" parent="Environment"]
-offset_left = 0
-offset_top = 0
-offset_right = 640
-offset_bottom = 211
-mouse_filter = 2
-texture = SubResource("Atlas1")
-expand_mode = 1
-
-[node name="Railing" type="TextureRect" parent="Environment"]
-offset_left = 0
-offset_top = 179
-offset_right = 128
-offset_bottom = 211
-mouse_filter = 2
-texture = SubResource("Atlas2")
-expand_mode = 1
-
-[node name="Railing_2" type="TextureRect" parent="Environment"]
-offset_left = 128
-offset_top = 179
-offset_right = 256
-offset_bottom = 211
-mouse_filter = 2
-texture = SubResource("Atlas3")
-expand_mode = 1
-
-[node name="Railing_3" type="TextureRect" parent="Environment"]
-offset_left = 256
-offset_top = 179
-offset_right = 384
-offset_bottom = 211
-mouse_filter = 2
-texture = SubResource("Atlas4")
-expand_mode = 1
-
-[node name="Railing_4" type="TextureRect" parent="Environment"]
-offset_left = 384
-offset_top = 179
-offset_right = 512
-offset_bottom = 211
-mouse_filter = 2
-texture = SubResource("Atlas5")
-expand_mode = 1
-
-[node name="Railing_5" type="TextureRect" parent="Environment"]
-offset_left = 512
-offset_top = 179
-offset_right = 640
-offset_bottom = 211
-mouse_filter = 2
-texture = SubResource("Atlas6")
-expand_mode = 1
-
-[node name="Walkway" type="TextureRect" parent="Environment"]
-offset_left = 0
-offset_top = 211
-offset_right = 640
-offset_bottom = 371
-mouse_filter = 2
-texture = SubResource("Atlas7")
-expand_mode = 1
 
 [node name="bridge" type="Marker2D" parent="SpawnPoints"]
 position = Vector2(48, 265)
 
-[node name="bridge_2" type="Marker2D" parent="Objectives"]
-position = Vector2(440, 226)
+[node name="Objectives" type="Node2D" parent="."]
+
+[node name="Exits" type="Node2D" parent="."]

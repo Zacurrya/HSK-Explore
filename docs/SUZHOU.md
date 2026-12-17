@@ -34,6 +34,12 @@ Walk or tap to route around obstacles. Approach the locals with blue bubbles and
 
 Edit the street and dining room layouts, local greetings and optional recall in `assets/data/chapter_03_suzhou/suzhou_walks.json`. Keep exit positions in `jiangnan.json` aligned with the doors. The atlas regions are drawn in `scripts/chapter_03_suzhou/district_art.gd`. Footprints and tap routes live in `scripts/chapter_03_suzhou/district_navigation.gd`.
 
+## Daylight meeting on Pingjiang Road
+
+This is the traveller's first **real** meeting with Tao after the Shanghai dream. It takes place in daylight on the Pingjiang quay, not on the sunset bridge at Panmen. The raised stone arch is drawn after Hu Xiangshi Bridge: the [Suzhou local-history office](https://dfzb.suzhou.gov.cn/dfzb/szdq/201811/93f014f81a794a7292a8b29a427149d0.shtml) records a 13.2 m bridge with a 6 m span and stepped approaches. The opposite bank and camera angle are compressed for gameplay, not an exact site survey.
+
+Edit the approach in `scenes/chapter_03_suzhou/day_canal.tscn`. The houses, arch, boat, willow and stone paving are separate editable layers. Move `NPCs/LinTao` to move Tao, his orange prompt, collision and conversation target together. The moving boat lesson has a separate continuous daylight far bank; the Shanghai dream and Wumen reveal retain their original dusk art. To intentionally regenerate the original pixel art, run `godot --headless --script tools/paint_pingjiang_meeting.gd -- --bake`. Run `tests/pingjiang_meeting.gd` in a fresh test save for arrival, click/touch, save restoration, expressions and transition into the two-bank map.
+
 ## Pingjiang 2.5D scenery
 
 Open `scenes/chapter_03_suzhou/day_pingjiang.tscn` in Godot and expand **Environment → DistrictView → World → District**. Select **District** (a Node3D) for the 3D editor. Its five crossings (`Bridge` through `Bridge_3`, `Crossing` and `Crossing_2`) and twelve southern storefronts (`House` and `SideShop` groups) are individually placed **GLB scene instances** from `assets/art/props/pingjiang_3d/`. Edit their transforms directly. There are no per-building or per-bridge TextureRects, cached viewport textures or private model cameras.
@@ -52,7 +58,7 @@ The existing Shuangta Market sequence extends the current Shanghai journey. Brea
 
 Finish the order and the pond conversation, then return to Pingjiang Road. The garden entrance conversation is optional. Visit the noodle seller again for tea. The boat has four bends, three sightings and three counts. Type Hanzi or pinyin and press Enter. For steering, a direction alone or with 往 or 向 works. For counting, give the whole phrase, such as 两条鱼 or liang tiao yu. A missed response stops the boat. Retry or choose “With help” to continue. Only the first independent attempt updates mastery.
 
-The eight bridge topics draw from learned words, preferring recent misses and due items. A topic without a known example drops out. The written pronoun prompt uses visible characters. The reveal and the farewell are ungraded. The optional tea and post-escape Hong Kong encounters reuse 想 away from the original order.
+The eight bridge topics draw from learned words, preferring recent misses and due items. A topic without a known example drops out. The written pronoun prompt uses visible characters. The reveal and the farewell are ungraded. The optional tea stop reuses 想 away from the original order. After the escape, Tao’s message names the Forbidden City in Beijing. The player follows the Panmen quay and repair-yard route before travelling by moped.
 
 The existing save section `visited_suzhou` tracks the market, pond, tea, boat and completion. Quitting during the ride returns to the dock. Quitting after landing lets the traveller start the bridge conversation again. After the escape, the bridge offers replay and free exploration. The phone opens the journey passport and schematic route map. The nationwide challenge is a story goal. No future city is required to resume exploring.
 

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c5m55x4wdfshy"]
 
 [ext_resource type="PackedScene" path="res://scenes/chapter_03_suzhou/parts/canal_hull_stage.tscn" id="CanalHullStage"]
-[ext_resource type="Texture2D" uid="uid://bxqko6nqkm17w" path="res://assets/art/backgrounds/jiangnan.png" id="E1"]
+[ext_resource type="Texture2D" path="res://assets/art/backgrounds/pingjiang_far_bank.png" id="E1"]
 [ext_resource type="AudioStream" uid="uid://0p272x1mmen0" path="res://assets/audio/sfx/suzhou_oar.wav" id="Oar"]
 [ext_resource type="PackedScene" uid="uid://c7u3ji0di8k35" path="res://scenes/chapter_03_suzhou/parts/pingjiang_lesson_reach.tscn" id="Reach"]
 [ext_resource type="Script" uid="uid://bgfryv6v78jka" path="res://scripts/chapter_03_suzhou/canal_challenge.gd" id="Script"]
@@ -20,11 +20,8 @@ volume_db = -8.0
 show_behind_parent = true
 
 [node name="Skyline" type="Sprite2D" parent="Environment" unique_id=25678504]
-scale = Vector2(0.5901116, 0.5901116)
 texture = ExtResource("E1")
 centered = false
-region_enabled = true
-region_rect = Rect2(0, 183, 1254, 129)
 
 [node name="Reach" parent="Environment" unique_id=1701662370 instance=ExtResource("Reach")]
 position = Vector2(-16, 0)
