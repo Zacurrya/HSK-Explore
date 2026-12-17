@@ -1128,10 +1128,13 @@ func _next() -> void:
 func _next_stop() -> void:
 	stop += 1
 	if stop < book.route.stops.size():
-		if maglev_phase == MaglevPhase.CABIN:
+		var from_maglev := maglev_phase == MaglevPhase.CABIN
+		if from_maglev:
 			art.feet = Vector2(54,250)
 			maglev_phase = MaglevPhase.TICKET
 		_enter()
+		if from_maglev and current.source=="S09-metro":
+			transit_journey._line2_approach()
 	else:
 		_hotel()
 

@@ -82,10 +82,49 @@ func _say_two() -> void:
 	game.attendant_voice.stream = Pronunciation.clip("二")
 	game.attendant_voice.play()
 
+var line2_departure_access := "Stairs"
+
+func _line2_room(key: String, spawn: String, target: String, title: String, objective: String) -> void:
+	game.art.room = key
+	game.art.reader.configure("",game.art.elapsed)
+	game.art.feet = game.art.location_point(spawn,Vector2(88,241))
+	game.art.face = 3
+	var exit: Vector2 = game.art.location_point(target,Vector2(542,234))
+	game.current.x = exit.x
+	game.current.y = exit.y
+	game.current.room = title
+	game.current.objective = objective
+	game._hud()
+
+func _line2_approach() -> void:
+	game.at_platform = false
+	_line2_room("S09-line2-approach","SpawnPoints/FromMaglev","Exits/Line2Entrance",
+		"LONGYANG ROAD  •  TRANSFER","Follow the green Line 2 signs")
+
+func _line2_ticket_hall() -> void:
+	game.art.room = "S09-metro"
+	game.art.feet = Vector2(66,248)
+	game.art.face = 3
+	game.art.reader.configure("machine",game.art.elapsed)
+	game.current.x = game.art.reader.target(game.art).x
+	game.current.y = game.art.reader.target(game.art).y
+	game.current.room = "LONGYANG ROAD  •  TICKET HALL"
+	game.current.objective = "Get a Line 2 ticket at the machine"
+	game.at_platform = false
+	game._hud()
+
+func _line2_connector() -> String:
+	for key in ["Stairs","Escalator"]:
+		var door: Vector2 = game.art.location_point("Exits/"+key,Vector2.ZERO)
+		if door!=Vector2.ZERO and game.art.feet.distance_to(door)<35:
+			return key
+	return ""
+
 func _line2_platform() -> void:
 	game.art.room = "S09-line2-platform"
 	game.art.reader.configure("",game.art.elapsed)
-	game.art.feet = game.art.location_point("SpawnPoints/Line2Arrival",Vector2(88,248))
+	var entry := "FromEscalator" if line2_departure_access=="Escalator" else "Line2Arrival"
+	game.art.feet = game.art.location_point("SpawnPoints/"+entry,Vector2(88,248))
 	game.art.face = 3
 	var platform_end: Vector2 = game.art.location_point("Objectives/Line2Board",Vector2(542,228))
 	game.current.x = platform_end.x
@@ -97,6 +136,7 @@ func _line2_platform() -> void:
 func _board_metro() -> void:
 	game._clear()
 	if game.art.room=="S09-metro":
+		line2_departure_access = _line2_connector()
 		game._cross_exit(_line2_platform)
 		return
 	game._panel(Rect2(128,82,384,253))
@@ -107,11 +147,15 @@ func _board_metro() -> void:
 func _arrive() -> void:
 	game.at_platform = false
 	game._clear()
-	game._cross_exit(_station_exit)
+	game._cross_exit(_line2_nanjing_platform)
+
+func _line2_nanjing_platform() -> void:
+	_line2_room("S09-nanjing-platform","SpawnPoints/FromLine2","Exits/ExitHall",
+		"EAST NANJING ROAD  •  LINE 2","Leave the platform and follow Exit 2 to the concourse")
 
 func _station_exit() -> void:
 	game.art.room = "S09-exit"
-	game.art.feet = Vector2(120,234)
+	game.art.feet = game.art.location_point("SpawnPoints/FromPlatform",Vector2(120,234))
 	game.current.room = "EAST NANJING ROAD"
 	game.current.objective = game.current.leave
 	game.art.reader.configure("ticket",game.art.elapsed)

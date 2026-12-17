@@ -1,0 +1,212 @@
+[gd_scene load_steps=16 format=3]
+
+[sub_resource type="StandardMaterial3D" id="petrol"]
+shading_mode = 0
+albedo_color = Color(0.12744, 0.25016, 0.27889, 1)
+
+[sub_resource type="StandardMaterial3D" id="petrol_edge"]
+shading_mode = 0
+albedo_color = Color(0.2384, 0.3564, 0.36131, 1)
+
+[sub_resource type="StandardMaterial3D" id="steel_dark"]
+shading_mode = 0
+albedo_color = Color(0.12214, 0.18116, 0.21586, 1)
+
+[sub_resource type="StandardMaterial3D" id="steel_side"]
+shading_mode = 0
+albedo_color = Color(0.29177, 0.36625, 0.38643, 1)
+
+[sub_resource type="StandardMaterial3D" id="steel_top"]
+shading_mode = 0
+albedo_color = Color(0.50289, 0.57758, 0.59062, 1)
+
+[sub_resource type="BoxMesh" id="Mesh1"]
+material = SubResource("steel_dark")
+size = Vector3(0.156, 0.046, 0.425)
+
+[sub_resource type="BoxMesh" id="Mesh2"]
+material = SubResource("steel_side")
+size = Vector3(0.097, 0.308, 0.12)
+
+[sub_resource type="BoxMesh" id="Mesh3"]
+material = SubResource("steel_dark")
+size = Vector3(1.57, 0.06, 0.097)
+
+[sub_resource type="BoxMesh" id="Mesh4"]
+material = SubResource("petrol")
+size = Vector3(0.486, 0.042, 0.38)
+
+[sub_resource type="BoxMesh" id="Mesh5"]
+material = SubResource("petrol_edge")
+size = Vector3(0.462, 0.031, 0.025)
+
+[sub_resource type="BoxMesh" id="Mesh6"]
+material = SubResource("petrol")
+size = Vector3(0.479, 0.295, 0.049)
+
+[sub_resource type="BoxMesh" id="Mesh7"]
+material = SubResource("petrol_edge")
+size = Vector3(0.433, 0.024, 0.059)
+
+[sub_resource type="BoxMesh" id="Mesh8"]
+material = SubResource("steel_top")
+size = Vector3(0.067, 0.252, 0.037)
+
+[sub_resource type="BoxMesh" id="Mesh9"]
+material = SubResource("steel_side")
+size = Vector3(0.031, 0.134, 0.037)
+
+[sub_resource type="BoxMesh" id="Mesh10"]
+material = SubResource("steel_top")
+size = Vector3(0.046, 0.036, 0.251)
+
+[node name="ThreeSeatMetroBench" type="Node3D"]
+
+[node name="LeftFloorPad" type="MeshInstance3D" parent="."]
+position = Vector3(-0.62, 0.024, 0.002)
+cast_shadow = 0
+mesh = SubResource("Mesh1")
+
+[node name="LeftSupport" type="MeshInstance3D" parent="."]
+position = Vector3(-0.62, 0.178, -0.1)
+cast_shadow = 0
+mesh = SubResource("Mesh2")
+
+[node name="RightFloorPad" type="MeshInstance3D" parent="."]
+position = Vector3(0.62, 0.024, 0.002)
+cast_shadow = 0
+mesh = SubResource("Mesh1")
+
+[node name="RightSupport" type="MeshInstance3D" parent="."]
+position = Vector3(0.62, 0.178, -0.1)
+cast_shadow = 0
+mesh = SubResource("Mesh2")
+
+[node name="CrossMember" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.253, -0.09)
+cast_shadow = 0
+mesh = SubResource("Mesh3")
+
+[node name="Seat1Pan" type="MeshInstance3D" parent="."]
+position = Vector3(-0.54, 0.328, 0.018)
+cast_shadow = 0
+mesh = SubResource("Mesh4")
+
+[node name="Seat1RolledLip" type="MeshInstance3D" parent="."]
+position = Vector3(-0.54, 0.337, 0.208)
+cast_shadow = 0
+mesh = SubResource("Mesh5")
+
+[node name="Seat1Back" type="MeshInstance3D" parent="."]
+position = Vector3(-0.54, 0.496, -0.164)
+cast_shadow = 0
+mesh = SubResource("Mesh6")
+rotation_degrees = Vector3(-11, 0, 0)
+
+[node name="Seat1BackCrown" type="MeshInstance3D" parent="."]
+position = Vector3(-0.54, 0.646, -0.193)
+cast_shadow = 0
+mesh = SubResource("Mesh7")
+rotation_degrees = Vector3(-11, 0, 0)
+
+[node name="Seat1EndSupport" type="MeshInstance3D" parent="."]
+position = Vector3(-0.54, 0.412, -0.15)
+cast_shadow = 0
+mesh = SubResource("Mesh8")
+rotation_degrees = Vector3(-11, 0, 0)
+
+[node name="Seat2Pan" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.328, 0.018)
+cast_shadow = 0
+mesh = SubResource("Mesh4")
+
+[node name="Seat2RolledLip" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.337, 0.208)
+cast_shadow = 0
+mesh = SubResource("Mesh5")
+
+[node name="Seat2Back" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.496, -0.164)
+cast_shadow = 0
+mesh = SubResource("Mesh6")
+rotation_degrees = Vector3(-11, 0, 0)
+
+[node name="Seat2BackCrown" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.646, -0.193)
+cast_shadow = 0
+mesh = SubResource("Mesh7")
+rotation_degrees = Vector3(-11, 0, 0)
+
+[node name="Seat2EndSupport" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.412, -0.15)
+cast_shadow = 0
+mesh = SubResource("Mesh8")
+rotation_degrees = Vector3(-11, 0, 0)
+
+[node name="Seat3Pan" type="MeshInstance3D" parent="."]
+position = Vector3(0.54, 0.328, 0.018)
+cast_shadow = 0
+mesh = SubResource("Mesh4")
+
+[node name="Seat3RolledLip" type="MeshInstance3D" parent="."]
+position = Vector3(0.54, 0.337, 0.208)
+cast_shadow = 0
+mesh = SubResource("Mesh5")
+
+[node name="Seat3Back" type="MeshInstance3D" parent="."]
+position = Vector3(0.54, 0.496, -0.164)
+cast_shadow = 0
+mesh = SubResource("Mesh6")
+rotation_degrees = Vector3(-11, 0, 0)
+
+[node name="Seat3BackCrown" type="MeshInstance3D" parent="."]
+position = Vector3(0.54, 0.646, -0.193)
+cast_shadow = 0
+mesh = SubResource("Mesh7")
+rotation_degrees = Vector3(-11, 0, 0)
+
+[node name="Seat3EndSupport" type="MeshInstance3D" parent="."]
+position = Vector3(0.54, 0.412, -0.15)
+cast_shadow = 0
+mesh = SubResource("Mesh8")
+rotation_degrees = Vector3(-11, 0, 0)
+
+[node name="ArmPost0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.79, 0.386, 0.116)
+cast_shadow = 0
+mesh = SubResource("Mesh9")
+
+[node name="ArmRest0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.79, 0.457, 0.051)
+cast_shadow = 0
+mesh = SubResource("Mesh10")
+
+[node name="ArmPost1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.27, 0.386, 0.116)
+cast_shadow = 0
+mesh = SubResource("Mesh9")
+
+[node name="ArmRest1" type="MeshInstance3D" parent="."]
+position = Vector3(-0.27, 0.457, 0.051)
+cast_shadow = 0
+mesh = SubResource("Mesh10")
+
+[node name="ArmPost2" type="MeshInstance3D" parent="."]
+position = Vector3(0.27, 0.386, 0.116)
+cast_shadow = 0
+mesh = SubResource("Mesh9")
+
+[node name="ArmRest2" type="MeshInstance3D" parent="."]
+position = Vector3(0.27, 0.457, 0.051)
+cast_shadow = 0
+mesh = SubResource("Mesh10")
+
+[node name="ArmPost3" type="MeshInstance3D" parent="."]
+position = Vector3(0.79, 0.386, 0.116)
+cast_shadow = 0
+mesh = SubResource("Mesh9")
+
+[node name="ArmRest3" type="MeshInstance3D" parent="."]
+position = Vector3(0.79, 0.457, 0.051)
+cast_shadow = 0
+mesh = SubResource("Mesh10")

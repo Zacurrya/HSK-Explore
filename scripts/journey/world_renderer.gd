@@ -257,8 +257,8 @@ func _draw() -> void:
 			day.draw(self)
 			if room=="day_dream":
 				return
-		elif room=="S09-line2-platform":
-			pass # The editable Line 2 platform is already mounted by LocationHost.
+		elif room in ["S09-line2-platform","S09-line2-approach","S09-nanjing-platform"]:
+			pass # Native Line 2 stage is mounted by LocationHost.
 		elif room=="maglev_platform":
 			_platform()
 		elif room=="maglev_link":
@@ -474,7 +474,7 @@ static func draw_bubble(canvas: CanvasItem, at: Vector2, kind: String, active :=
 		canvas.draw_rect(Rect2(point+Vector2(i-1,-1),Vector2(2,2)),NIGHT)
 
 func _floor() -> void:
-	if not native_has("airport_floor"):
+	if not native_has("airport_floor") and not native_has("metro_paving") and not native_has("native_line2_route"):
 		_floor_paint()
 
 func _floor_paint() -> void:

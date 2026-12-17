@@ -34,7 +34,7 @@ func _test() -> void:
 	assert(a.reader.state == "open")
 	await create_timer(.42).timeout
 	assert(a.reader.resolve(a,Vector2(465,234)).x > 456)
-	a.feet = Vector2(548,234)
+	a.feet = a.location_point("Exits/Stairs",Vector2.ZERO)
 	g._interact()
 	await create_timer(.65).timeout
 	assert(a.room == "S09-line2-platform")
@@ -47,6 +47,11 @@ func _test() -> void:
 	g._interact()
 	assert(not g.walking)
 	g._arrive()
+	await create_timer(.65).timeout
+	assert(a.room == "S09-nanjing-platform" and a.reader.state.is_empty())
+	a.feet = a.location_point("Exits/ExitHall",Vector2.ZERO)
+	assert(g._near())
+	g._interact()
 	await create_timer(.65).timeout
 	assert(a.room == "S09-exit" and a.reader.state == "ticket")
 	a.feet = a.reader.target(a)
@@ -72,6 +77,7 @@ func _test() -> void:
 	assert(a.room == "day_transfer" and a.reader.state == "ticket")
 	assert(a.reader.target(a).x == 391)
 	g.queue_free()
+	await create_timer(1.0).timeout
 	await process_frame
 	print("Station flow passed: Longyang ticket hall → platform → exit gate; paid East Nanjing transfer → Line 10; Hongqiao metro exit retained")
 	quit()

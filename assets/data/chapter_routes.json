@@ -657,7 +657,7 @@
         "train"
       ]
     ],
-    "next": "yu_reader"
+    "next": "yuyuan_arrival_platform"
   },
   "exit": {
     "area": "day_exit",
@@ -1020,7 +1020,7 @@
         "west_train"
       ]
     ],
-    "next": "rail_reader"
+    "next": "hongqiao_arrival_platform"
   },
   "rail": {
     "area": "day_transfer",
@@ -3864,5 +3864,35 @@
       ]
     ],
     "next": "west"
+  },
+  "yuyuan_arrival_platform": {
+    "area": "day_yuyuan_arrival_platform",
+    "room": "YUYUAN GARDEN  •  LINE 10 PLATFORM",
+    "objective": "Follow signs upstairs to Exit 3",
+    "spawn": [
+      77,
+      248
+    ],
+    "target": [
+      548,
+      231
+    ],
+    "next": "yu_reader",
+    "beats": []
+  },
+  "hongqiao_arrival_platform": {
+    "area": "day_hongqiao_arrival_platform",
+    "room": "HONGQIAO RAILWAY STATION  •  LINE 10 PLATFORM",
+    "objective": "Go upstairs to the B1 metro exit",
+    "spawn": [
+      77,
+      248
+    ],
+    "target": [
+      548,
+      231
+    ],
+    "next": "rail_reader",
+    "beats": []
   }
 }

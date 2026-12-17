@@ -40,8 +40,12 @@ func _near() -> bool:
 	if game.art.room=="hotel_room":
 		return game.art.feet.distance_to(Vector2(157,215))<35 or (game.art.phone_ringing and game.art.feet.distance_to(Vector2(208,214))<40)
 	if game.art.room in ["S09-metro","S09-exit"]:
-		var aim = Vector2(game.current.x,234) if game.art.reader.state=="open" else game.art.reader.target(game.art)
+		if game.art.room=="S09-metro" and game.art.reader.state=="open":
+			return not game.transit_journey._line2_connector().is_empty()
+		var aim = game.art.location_point("Exits/ToStreet",Vector2(game.current.x,234)) if game.art.reader.state=="open" else game.art.reader.target(game.art)
 		return game.art.feet.distance_to(aim)<38
+	if game.art.room in ["S09-line2-approach","S09-nanjing-platform"]:
+		return game.art.feet.distance_to(Vector2(game.current.x,game.current.y))<38
 	if game.art.room=="S09-curb":
 		return game.art.cab_time>=4.1 and game.art.feet.distance_to(Vector2(game.current.x,252))<53
 	if game.art.cleared:
@@ -162,7 +166,10 @@ func _interact() -> void:
 		if game.art.room in ["S09-metro","S09-exit"] and game.art.reader.state=="ticket":
 			Sound.play("gate")
 			game.art.reader.configure("open",game.art.elapsed)
-			game.current.x = 548
+			var exit_path := "Exits/Stairs" if game.art.room=="S09-metro" else "Exits/ToStreet"
+			var landing: Vector2 = game.art.location_point(exit_path,Vector2(548,234))
+			game.current.x = landing.x
+			game.current.y = landing.y
 			game.current.objective = game.current.board if game.at_platform else game.current.outside
 			game._hud()
 			return
@@ -186,6 +193,12 @@ func _interact() -> void:
 		elif game.current.get("at_guide",false):
 			game.chapter.game = game
 			game.chapter.run(game.book.route.discount_lesson,0,game._enter)
+		elif game.art.room=="S09-line2-approach":
+			game._clear()
+			game._cross_exit(game.transit_journey._line2_ticket_hall)
+		elif game.art.room=="S09-nanjing-platform":
+			game._clear()
+			game._cross_exit(game.transit_journey._station_exit)
 		elif game.art.room=="S09-exit":
 			game._clear()
 			game._cross_exit(game._outside)

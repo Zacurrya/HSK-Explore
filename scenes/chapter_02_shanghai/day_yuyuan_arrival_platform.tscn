@@ -1,0 +1,107 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/chapter_02_shanghai/parts/line10_yuyuan_platform_wall.tscn" id="LineTenShell"]
+[ext_resource type="TileSet" path="res://assets/tilesets/shanghai_metro_finishes.tres" id="MetroFinishes"]
+[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="L10Font"]
+
+[node name="Line10ArrivalPlatform" type="Node2D"]
+texture_filter = 1
+metadata/native_chunks = PackedStringArray("airport_floor","native_metro","shanghai_native")
+metadata/world_origin_x = 0
+metadata/world_width = 640
+metadata/world_height = 360
+metadata/scroll_x = false
+metadata/native_click_navigation = true
+metadata/transit_v1 = true
+
+[node name="Environment" type="Node2D" parent="."]
+
+[node name="StationFloor" type="TileMapLayer" parent="Environment"]
+texture_filter = 1
+tile_set = ExtResource("MetroFinishes")
+position = Vector2(0, 0)
+tile_map_data = PackedByteArray("AAAAAAYAAAADAAEAAAABAAYAAAACAAEAAAACAAYAAAABAAEAAAADAAYAAAAEAAEAAAAEAAYAAAADAAEAAAAFAAYAAAACAAEAAAAGAAYAAAABAAEAAAAHAAYAAAAEAAEAAAAIAAYAAAADAAEAAAAJAAYAAAACAAEAAAAKAAYAAAABAAEAAAALAAYAAAAEAAEAAAAMAAYAAAADAAEAAAANAAYAAAACAAEAAAAOAAYAAAABAAEAAAAPAAYAAAAEAAEAAAAQAAYAAAADAAEAAAARAAYAAAACAAEAAAASAAYAAAABAAEAAAATAAYAAAAEAAEAAAAAAAcAAAACAAEAAAABAAcAAAACAAEAAAACAAcAAAACAAEAAAADAAcAAAACAAEAAAAEAAcAAAACAAEAAAAFAAcAAAACAAEAAAAGAAcAAAACAAEAAAAHAAcAAAACAAEAAAAIAAcAAAACAAEAAAAJAAcAAAACAAEAAAAKAAcAAAACAAEAAAALAAcAAAACAAEAAAAMAAcAAAACAAEAAAANAAcAAAACAAEAAAAOAAcAAAACAAEAAAAPAAcAAAACAAEAAAAQAAcAAAACAAEAAAARAAcAAAACAAEAAAASAAcAAAACAAEAAAATAAcAAAACAAEAAAAAAAgAAAABAAEAAAABAAgAAAACAAEAAAACAAgAAAADAAEAAAADAAgAAAAEAAEAAAAEAAgAAAABAAEAAAAFAAgAAAACAAEAAAAGAAgAAAADAAEAAAAHAAgAAAAEAAEAAAAIAAgAAAABAAEAAAAJAAgAAAACAAEAAAAKAAgAAAADAAEAAAALAAgAAAAEAAEAAAAMAAgAAAABAAEAAAANAAgAAAACAAEAAAAOAAgAAAADAAEAAAAPAAgAAAAEAAEAAAAQAAgAAAABAAEAAAARAAgAAAACAAEAAAASAAgAAAADAAEAAAATAAgAAAAEAAEAAAAAAAkAAAAEAAEAAAABAAkAAAACAAEAAAACAAkAAAAEAAEAAAADAAkAAAACAAEAAAAEAAkAAAAEAAEAAAAFAAkAAAACAAEAAAAGAAkAAAAEAAEAAAAHAAkAAAACAAEAAAAIAAkAAAAEAAEAAAAJAAkAAAACAAEAAAAKAAkAAAAEAAEAAAALAAkAAAACAAEAAAAMAAkAAAAEAAEAAAANAAkAAAACAAEAAAAOAAkAAAAEAAEAAAAPAAkAAAACAAEAAAAQAAkAAAAEAAEAAAARAAkAAAACAAEAAAASAAkAAAAEAAEAAAATAAkAAAACAAEAAAAAAAoAAAADAAEAAAABAAoAAAACAAEAAAACAAoAAAABAAEAAAADAAoAAAAEAAEAAAAEAAoAAAADAAEAAAAFAAoAAAACAAEAAAAGAAoAAAABAAEAAAAHAAoAAAAEAAEAAAAIAAoAAAADAAEAAAAJAAoAAAACAAEAAAAKAAoAAAABAAEAAAALAAoAAAAEAAEAAAAMAAoAAAADAAEAAAANAAoAAAACAAEAAAAOAAoAAAABAAEAAAAPAAoAAAAEAAEAAAAQAAoAAAADAAEAAAARAAoAAAACAAEAAAASAAoAAAABAAEAAAATAAoAAAAEAAEAAAAAAAsAAAACAAEAAAABAAsAAAACAAEAAAACAAsAAAACAAEAAAADAAsAAAACAAEAAAAEAAsAAAACAAEAAAAFAAsAAAACAAEAAAAGAAsAAAACAAEAAAAHAAsAAAACAAEAAAAIAAsAAAACAAEAAAAJAAsAAAACAAEAAAAKAAsAAAACAAEAAAALAAsAAAACAAEAAAAMAAsAAAACAAEAAAANAAsAAAACAAEAAAAOAAsAAAACAAEAAAAPAAsAAAACAAEAAAAQAAsAAAACAAEAAAARAAsAAAACAAEAAAASAAsAAAACAAEAAAATAAsAAAACAAEAAAA=")
+
+[node name="PlatformSetback" type="TileMapLayer" parent="Environment"]
+texture_filter = 1
+tile_set = ExtResource("MetroFinishes")
+position = Vector2(0, 23)
+tile_map_data = PackedByteArray("AAAAAAYAAAABAAUAAAABAAYAAAAAAAUAAAACAAYAAAADAAUAAAADAAYAAAAAAAUAAAAEAAYAAAAAAAUAAAAFAAYAAAAAAAUAAAAGAAYAAAAAAAUAAAAHAAYAAAAAAAUAAAAIAAYAAAAAAAUAAAAJAAYAAAAAAAUAAAAKAAYAAAAAAAUAAAALAAYAAAAAAAUAAAAMAAYAAAAAAAUAAAANAAYAAAAAAAUAAAAOAAYAAAAAAAUAAAAPAAYAAAAAAAUAAAAQAAYAAAAAAAUAAAARAAYAAAAAAAUAAAASAAYAAAAAAAUAAAATAAYAAAACAAUAAAA=")
+
+[node name="TactileGuide" type="TileMapLayer" parent="Environment"]
+texture_filter = 1
+tile_set = ExtResource("MetroFinishes")
+position = Vector2(0, 0)
+tile_map_data = PackedByteArray("AAACAAkAAAAAAAQAAAADAAkAAAAAAAQAAAAEAAkAAAAAAAQAAAAFAAkAAAAAAAQAAAAGAAkAAAAAAAQAAAAHAAkAAAAAAAQAAAAIAAkAAAAAAAQAAAAJAAkAAAAAAAQAAAAKAAkAAAAAAAQAAAALAAkAAAAAAAQAAAAMAAkAAAAAAAQAAAANAAkAAAAAAAQAAAAOAAkAAAAAAAQAAAAPAAkAAAAAAAQAAAAQAAkAAAAAAAQAAAARAAkAAAAAAAQAAAA=")
+
+[node name="PlatformAndLaneMarkings" type="TileMapLayer" parent="Environment"]
+texture_filter = 1
+tile_set = ExtResource("MetroFinishes")
+position = Vector2(0, 0)
+tile_map_data = PackedByteArray("AAACAAcAAAAIAAUAAAACAAgAAAAEAAUAAAA=")
+
+[node name="LineTenShell" parent="Environment" instance=ExtResource("LineTenShell")]
+
+[node name="StationName" type="Label" parent="Environment"]
+offset_left = 188.5
+offset_top = 85.0
+offset_right = 407.5
+offset_bottom = 101.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("L10Font")
+theme_override_font_sizes/font_size = 13
+theme_override_colors/font_color = Color(0.86, 0.77, 0.94, 1)
+theme_override_colors/font_outline_color = Color(0.07, 0.11, 0.13, 1)
+theme_override_constants/outline_size = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "10    YUYUAN GARDEN"
+
+[node name="StairWayfinding" type="Label" parent="Environment"]
+offset_left = 486.0
+offset_top = 42.0
+offset_right = 610.0
+offset_bottom = 58.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("L10Font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.98, 0.93, 0.82, 1)
+theme_override_colors/font_outline_color = Color(0.07, 0.11, 0.13, 1)
+theme_override_constants/outline_size = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "CONCOURSE ↑"
+
+[node name="Exit3Wayfinding" type="Label" parent="Environment"]
+offset_left = 470.0
+offset_top = 209.0
+offset_right = 626.0
+offset_bottom = 225.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("L10Font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.98, 0.93, 0.82, 1)
+theme_override_colors/font_outline_color = Color(0.07, 0.11, 0.13, 1)
+theme_override_constants/outline_size = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "Exit 3  •  Fuyou Road"
+
+[node name="NPCs" type="Node2D" parent="."]
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="yuyuan_arrival_platform" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(77, 248)
+
+[node name="Objectives" type="Node2D" parent="."]
+
+[node name="yuyuan_arrival_platform" type="Marker2D" parent="Objectives"]
+position = Vector2(548, 231)
+
+[node name="Exits" type="Node2D" parent="."]
+
+[node name="yuyuan_arrival_platform_yu_reader" type="Marker2D" parent="Exits"]
+position = Vector2(548, 231)
+
+[node name="Collisions" type="Node2D" parent="."]

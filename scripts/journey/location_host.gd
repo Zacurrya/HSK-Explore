@@ -36,6 +36,8 @@ const DIRECTORY := "res://scenes/"
 const Footing := preload("res://scripts/characters/pedestrian_footing.gd")
 const ExpressWindow := preload("res://scripts/chapter_03_suzhou/express_window.gd")
 static func scene_path(key: String) -> String:
+	if key in ["wulingyuan_south_gate", "golden_whip_stream", "shuirao_simen", "bailong_station", "yuanjiajie_ridge"]:
+		return DIRECTORY+"chapter_08_zhangjiajie/"+key+".tscn"
 	if key in ["suzhou_moped_shop","road_hangzhou","road_huangshan","road_jingdezhen","road_wuhan"]:
 		return DIRECTORY+"shared/road_stops/"+key+".tscn"
 	if GREYBOX_CHAPTERS.has(key):
@@ -55,6 +57,8 @@ static func scene_path(key: String) -> String:
 ## Stable curriculum/room keys are independent of descriptive scene filenames.
 const SCENE_FILES := {
 	"S09-metro":"longyang_road_platform",
+	"S09-line2-approach":"longyang_maglev_transfer",
+	"S09-nanjing-platform":"east_nanjing_line2_arrival",
 	"S09-line2-platform":"longyang_line2_boarding",
 	"S09-exit":"east_nanjing_road_exit",
 	"day_exit_exit":"line_10_exit",

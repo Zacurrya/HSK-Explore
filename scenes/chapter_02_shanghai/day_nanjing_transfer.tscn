@@ -1,8 +1,9 @@
 [gd_scene format=3]
 
-[ext_resource type="TileSet" path="res://assets/tilesets/airport_native.tres" id="Floor"]
-[ext_resource type="PackedScene" path="res://scenes/chapter_02_shanghai/parts/east_nanjing_paid_transfer_wall.tscn" id="Architecture"]
-[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="Font"]
+[ext_resource type="PackedScene" path="res://scenes/chapter_02_shanghai/parts/line10_nanjing_interchange.tscn" id="LineTenShell"]
+[ext_resource type="TileSet" path="res://assets/tilesets/shanghai_metro_finishes.tres" id="MetroFinishes"]
+[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="L10Font"]
+
 
 [ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Commuters"]
 
@@ -15,6 +16,86 @@ metadata/world_height = 360
 metadata/scroll_x = false
 
 [node name="Environment" type="Node2D" parent="."]
+
+[node name="StationFloor" type="TileMapLayer" parent="Environment"]
+texture_filter = 1
+tile_set = ExtResource("MetroFinishes")
+position = Vector2(0, 0)
+tile_map_data = PackedByteArray("AAAAAAYAAAADAAAAAAABAAYAAAACAAAAAAACAAYAAAABAAAAAAADAAYAAAAEAAAAAAAEAAYAAAAGAAAAAAAFAAYAAAACAAAAAAAGAAYAAAABAAAAAAAHAAYAAAAEAAAAAAAIAAYAAAADAAAAAAAJAAYAAAACAAAAAAAKAAYAAAABAAAAAAALAAYAAAAEAAAAAAAMAAYAAAADAAAAAAANAAYAAAACAAAAAAAOAAYAAAABAAAAAAAPAAYAAAAGAAAAAAAQAAYAAAADAAAAAAARAAYAAAACAAAAAAASAAYAAAABAAAAAAATAAYAAAAEAAAAAAAAAAcAAAACAAAAAAABAAcAAAACAAAAAAACAAcAAAACAAAAAAADAAcAAAACAAAAAAAEAAcAAAAGAAAAAAAFAAcAAAACAAAAAAAGAAcAAAACAAAAAAAHAAcAAAACAAAAAAAIAAcAAAACAAAAAAAJAAcAAAACAAAAAAAKAAcAAAACAAAAAAALAAcAAAACAAAAAAAMAAcAAAACAAAAAAANAAcAAAACAAAAAAAOAAcAAAACAAAAAAAPAAcAAAAGAAAAAAAQAAcAAAACAAAAAAARAAcAAAACAAAAAAASAAcAAAACAAAAAAATAAcAAAACAAAAAAAAAAgAAAABAAAAAAABAAgAAAACAAAAAAACAAgAAAADAAAAAAADAAgAAAAEAAAAAAAEAAgAAAAGAAAAAAAFAAgAAAACAAAAAAAGAAgAAAADAAAAAAAHAAgAAAAEAAAAAAAIAAgAAAABAAAAAAAJAAgAAAACAAAAAAAKAAgAAAADAAAAAAALAAgAAAAEAAAAAAAMAAgAAAABAAAAAAANAAgAAAACAAAAAAAOAAgAAAADAAAAAAAPAAgAAAAGAAAAAAAQAAgAAAABAAAAAAARAAgAAAACAAAAAAASAAgAAAADAAAAAAATAAgAAAAEAAAAAAAAAAkAAAAEAAAAAAABAAkAAAACAAAAAAACAAkAAAAEAAAAAAADAAkAAAACAAAAAAAEAAkAAAAGAAAAAAAFAAkAAAACAAAAAAAGAAkAAAAEAAAAAAAHAAkAAAACAAAAAAAIAAkAAAAEAAAAAAAJAAkAAAACAAAAAAAKAAkAAAAEAAAAAAALAAkAAAACAAAAAAAMAAkAAAAEAAAAAAANAAkAAAACAAAAAAAOAAkAAAAEAAAAAAAPAAkAAAAGAAAAAAAQAAkAAAAEAAAAAAARAAkAAAACAAAAAAASAAkAAAAEAAAAAAATAAkAAAACAAAAAAAAAAoAAAADAAAAAAABAAoAAAACAAAAAAACAAoAAAABAAAAAAADAAoAAAAEAAAAAAAEAAoAAAAGAAAAAAAFAAoAAAACAAAAAAAGAAoAAAABAAAAAAAHAAoAAAAEAAAAAAAIAAoAAAADAAAAAAAJAAoAAAACAAAAAAAKAAoAAAABAAAAAAALAAoAAAAEAAAAAAAMAAoAAAADAAAAAAANAAoAAAACAAAAAAAOAAoAAAABAAAAAAAPAAoAAAAGAAAAAAAQAAoAAAADAAAAAAARAAoAAAACAAAAAAASAAoAAAABAAAAAAATAAoAAAAEAAAAAAAAAAsAAAACAAAAAAABAAsAAAACAAAAAAACAAsAAAACAAAAAAADAAsAAAACAAAAAAAEAAsAAAAGAAAAAAAFAAsAAAACAAAAAAAGAAsAAAACAAAAAAAHAAsAAAACAAAAAAAIAAsAAAACAAAAAAAJAAsAAAACAAAAAAAKAAsAAAACAAAAAAALAAsAAAACAAAAAAAMAAsAAAACAAAAAAANAAsAAAACAAAAAAAOAAsAAAACAAAAAAAPAAsAAAAGAAAAAAAQAAsAAAACAAAAAAARAAsAAAACAAAAAAASAAsAAAACAAAAAAATAAsAAAACAAAAAAA=")
+
+[node name="TactileGuide" type="TileMapLayer" parent="Environment"]
+texture_filter = 1
+tile_set = ExtResource("MetroFinishes")
+position = Vector2(0, 0)
+tile_map_data = PackedByteArray("AAARAAcAAAALAAQAAAACAAgAAAAAAAQAAAADAAgAAAAAAAQAAAAEAAgAAAAAAAQAAAAFAAgAAAAAAAQAAAAGAAgAAAAAAAQAAAAHAAgAAAAAAAQAAAAIAAgAAAAAAAQAAAAJAAgAAAAAAAQAAAAKAAgAAAAAAAQAAAALAAgAAAAAAAQAAAAMAAgAAAAAAAQAAAANAAgAAAAAAAQAAAAOAAgAAAAAAAQAAAAPAAgAAAAAAAQAAAAQAAgAAAAAAAQAAAARAAgAAAAFAAQAAAARAAgAAAAAAAQAAAA=")
+
+[node name="InlaidWayfindingBorder" type="TileMapLayer" parent="Environment"]
+texture_filter = 1
+tile_set = ExtResource("MetroFinishes")
+position = Vector2(0, 0)
+tile_map_data = PackedByteArray("AAABAAoAAAAAAAYAAAACAAoAAAAAAAYAAAADAAoAAAAAAAYAAAAEAAoAAAAAAAYAAAAFAAoAAAAAAAYAAAAGAAoAAAAAAAYAAAAHAAoAAAAAAAYAAAAIAAoAAAAAAAYAAAAJAAoAAAAAAAYAAAAKAAoAAAAAAAYAAAALAAoAAAAAAAYAAAAMAAoAAAAAAAYAAAANAAoAAAAAAAYAAAAOAAoAAAAAAAYAAAAPAAoAAAAAAAYAAAAQAAoAAAAAAAYAAAARAAoAAAAAAAYAAAASAAoAAAAAAAYAAAA=")
+
+[node name="LineTenShell" parent="Environment" instance=ExtResource("LineTenShell")]
+
+[node name="FromLineTwo" type="Label" parent="Environment"]
+offset_left = 22.0
+offset_top = 48.0
+offset_right = 120.0
+offset_bottom = 64.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("L10Font")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.79, 0.91, 0.92, 1)
+theme_override_colors/font_outline_color = Color(0.07, 0.11, 0.13, 1)
+theme_override_constants/outline_size = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "LINE 2"
+
+[node name="TransferGuide" type="Label" parent="Environment"]
+offset_left = 208.0
+offset_top = 48.0
+offset_right = 440.0
+offset_bottom = 64.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("L10Font")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.86, 0.77, 0.94, 1)
+theme_override_colors/font_outline_color = Color(0.07, 0.11, 0.13, 1)
+theme_override_constants/outline_size = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "PAID TRANSFER  /  LINE 10 →"
+
+[node name="Branch" type="Label" parent="Environment"]
+offset_left = 501.0
+offset_top = 40.0
+offset_right = 603.0
+offset_bottom = 56.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("L10Font")
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.86, 0.77, 0.94, 1)
+theme_override_colors/font_outline_color = Color(0.07, 0.11, 0.13, 1)
+theme_override_constants/outline_size = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "LINE 10 ↓"
+
+[node name="StreetReliefCaption" type="Label" parent="Environment"]
+offset_left = 257.0
+offset_top = 171.0
+offset_right = 447.0
+offset_bottom = 183.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("L10Font")
+theme_override_font_sizes/font_size = 9
+theme_override_colors/font_color = Color(0.98, 0.93, 0.82, 1)
+theme_override_colors/font_outline_color = Color(0.07, 0.11, 0.13, 1)
+theme_override_constants/outline_size = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "Nanjing Road streetscape"
 
 [node name="NPCs" type="Node2D" parent="."]
 
@@ -37,81 +118,6 @@ scale = Vector2(0.625, 0.625)
 texture = ExtResource("Commuters")
 region_enabled = true
 region_rect = Rect2(64, 384, 64, 96)
-
-[node name="FloorTone" type="ColorRect" parent="Environment"]
-offset_right = 640.0
-offset_bottom = 360.0
-mouse_filter = 2
-color = Color(0.114, 0.16, 0.23, 1)
-
-[node name="AirportFloor" type="TileMapLayer" parent="Environment"]
-tile_map_data = PackedByteArray("AAAAAAYAAAAEAAAAAAAAAAcAAAAAAAAAAAAAAAgAAAAEAAAAAAAAAAkAAAAAAAAAAAAAAAoAAAAEAAAAAAAAAAsAAAAAAAAAAAABAAYAAAAAAAAAAAABAAcAAAAAAAAAAAABAAgAAAAAAAAAAAABAAkAAAAAAAAAAAABAAoAAAAAAAAAAAABAAsAAAAAAAAAAAACAAYAAAAAAAAAAAACAAcAAAAAAAAAAAACAAgAAAAAAAAAAAACAAkAAAAAAAAAAAACAAoAAAAAAAAAAAACAAsAAAAAAAAAAAADAAYAAAAAAAAAAAADAAcAAAAEAAAAAAADAAgAAAAAAAAAAAADAAkAAAAEAAAAAAADAAoAAAAAAAAAAAADAAsAAAAEAAAAAAAEAAYAAAAAAAAAAAAEAAcAAAAAAAAAAAAEAAgAAAAAAAAAAAAEAAkAAAAAAAAAAAAEAAoAAAAAAAAAAAAEAAsAAAAAAAAAAAAFAAYAAAAAAAAAAAAFAAcAAAAAAAAAAAAFAAgAAAAAAAAAAAAFAAkAAAAAAAAAAAAFAAoAAAAAAAAAAAAFAAsAAAAAAAAAAAAGAAYAAAAEAAAAAAAGAAcAAAAAAAAAAAAGAAgAAAAEAAAAAAAGAAkAAAAAAAAAAAAGAAoAAAAEAAAAAAAGAAsAAAAAAAAAAAAHAAYAAAAAAAAAAAAHAAcAAAAAAAAAAAAHAAgAAAAAAAAAAAAHAAkAAAAAAAAAAAAHAAoAAAAAAAAAAAAHAAsAAAAAAAAAAAAIAAYAAAAAAAAAAAAIAAcAAAAAAAAAAAAIAAgAAAAAAAAAAAAIAAkAAAAAAAAAAAAIAAoAAAAAAAAAAAAIAAsAAAAAAAAAAAAJAAYAAAAAAAAAAAAJAAcAAAAEAAAAAAAJAAgAAAAAAAAAAAAJAAkAAAAEAAAAAAAJAAoAAAAAAAAAAAAJAAsAAAAEAAAAAAAKAAYAAAAAAAAAAAAKAAcAAAAAAAAAAAAKAAgAAAAAAAAAAAAKAAkAAAAAAAAAAAAKAAoAAAAAAAAAAAAKAAsAAAAAAAAAAAALAAYAAAAAAAAAAAALAAcAAAAAAAAAAAALAAgAAAAAAAAAAAALAAkAAAAAAAAAAAALAAoAAAAAAAAAAAALAAsAAAAAAAAAAAAMAAYAAAAEAAAAAAAMAAcAAAAAAAAAAAAMAAgAAAAEAAAAAAAMAAkAAAAAAAAAAAAMAAoAAAAEAAAAAAAMAAsAAAAAAAAAAAANAAYAAAAAAAAAAAANAAcAAAAAAAAAAAANAAgAAAAAAAAAAAANAAkAAAAAAAAAAAANAAoAAAAAAAAAAAANAAsAAAAAAAAAAAAOAAYAAAAAAAAAAAAOAAcAAAAAAAAAAAAOAAgAAAAAAAAAAAAOAAkAAAAAAAAAAAAOAAoAAAAAAAAAAAAOAAsAAAAAAAAAAAAPAAYAAAAAAAAAAAAPAAcAAAAEAAAAAAAPAAgAAAAAAAAAAAAPAAkAAAAEAAAAAAAPAAoAAAAAAAAAAAAPAAsAAAAEAAAAAAAQAAYAAAAAAAAAAAAQAAcAAAAAAAAAAAAQAAgAAAAAAAAAAAAQAAkAAAAAAAAAAAAQAAoAAAAAAAAAAAAQAAsAAAAAAAAAAAARAAYAAAAAAAAAAAARAAcAAAAAAAAAAAARAAgAAAAAAAAAAAARAAkAAAAAAAAAAAARAAoAAAAAAAAAAAARAAsAAAAAAAAAAAASAAYAAAAEAAAAAAASAAcAAAAAAAAAAAASAAgAAAAEAAAAAAASAAkAAAAAAAAAAAASAAoAAAAEAAAAAAASAAsAAAAAAAAAAAATAAYAAAAAAAAAAAATAAcAAAAAAAAAAAATAAgAAAAAAAAAAAATAAkAAAAAAAAAAAATAAoAAAAAAAAAAAATAAsAAAAAAAAAAAA=")
-tile_set = ExtResource("Floor")
-
-[node name="Architecture" parent="Environment" instance=ExtResource("Architecture")]
-
-[node name="FromLineTwoPanel" type="ColorRect" parent="Environment"]
-offset_left = 19.0
-offset_top = 47.0
-offset_right = 122.0
-offset_bottom = 71.0
-mouse_filter = 2
-color = Color(0.125, 0.19, 0.26, 1)
-
-[node name="FromLineTwo" type="Label" parent="Environment"]
-offset_left = 19.0
-offset_top = 48.0
-offset_right = 122.0
-offset_bottom = 70.0
-mouse_filter = 2
-theme_override_colors/font_color = Color(0.974, 0.933, 0.84, 1)
-theme_override_fonts/font = ExtResource("Font")
-theme_override_font_sizes/font_size = 11
-text = "FROM  LINE 2"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="TransferGuidePanel" type="ColorRect" parent="Environment"]
-offset_left = 157.0
-offset_top = 50.0
-offset_right = 481.0
-offset_bottom = 74.0
-mouse_filter = 2
-color = Color(0.125, 0.19, 0.26, 1)
-
-[node name="TransferGuide" type="Label" parent="Environment"]
-offset_left = 157.0
-offset_top = 51.0
-offset_right = 481.0
-offset_bottom = 73.0
-mouse_filter = 2
-theme_override_colors/font_color = Color(0.974, 0.933, 0.84, 1)
-theme_override_fonts/font = ExtResource("Font")
-theme_override_font_sizes/font_size = 11
-text = "10  •  TRANSFER  →  HONGQIAO RAILWAY STATION"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="BranchPanel" type="ColorRect" parent="Environment"]
-offset_left = 493.0
-offset_top = 37.0
-offset_right = 607.0
-offset_bottom = 61.0
-mouse_filter = 2
-color = Color(0.125, 0.19, 0.26, 1)
-
-[node name="Branch" type="Label" parent="Environment"]
-offset_left = 493.0
-offset_top = 38.0
-offset_right = 607.0
-offset_bottom = 60.0
-mouse_filter = 2
-theme_override_colors/font_color = Color(0.974, 0.933, 0.84, 1)
-theme_override_fonts/font = ExtResource("Font")
-theme_override_font_sizes/font_size = 11
-text = "10   ↑   TRAINS"
-horizontal_alignment = 1
-vertical_alignment = 1
 
 [node name="west_transfer" type="Marker2D" parent="SpawnPoints"]
 position = Vector2(77, 248)
