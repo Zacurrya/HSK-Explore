@@ -1,21 +1,11 @@
-[gd_scene load_steps=12 format=4]
+[gd_scene load_steps=10 format=4]
 
 [ext_resource type="TileSet" path="res://assets/tilesets/high_speed_rail.tres" id="New1"]
 [ext_resource type="Texture2D" path="res://assets/art/props/hongqiao.png" id="New2"]
 [ext_resource type="Texture2D" path="res://assets/art/props/high_speed_rail.png" id="New3"]
 [ext_resource type="Font" path="res://assets/art/ui/fonts/noto_sc.otf" id="New4"]
 
-[sub_resource type="AtlasTexture" id="Extra2"]
-atlas = ExtResource("New2")
-region = Rect2(0, 0, 256, 192)
-
-[sub_resource type="AtlasTexture" id="Extra3"]
-atlas = ExtResource("New2")
-region = Rect2(0, 0, 256, 192)
-
-[sub_resource type="AtlasTexture" id="Extra4"]
-atlas = ExtResource("New2")
-region = Rect2(0, 0, 128, 192)
+[ext_resource type="PackedScene" path="res://scenes/chapter_03_suzhou/parts/suzhou_station_service_hall.tscn" id="ServiceHallArchitecture"]
 
 [sub_resource type="AtlasTexture" id="Extra5"]
 atlas = ExtResource("New2")
@@ -65,32 +55,7 @@ position = Vector2(16, 16)
 tile_map_data = PackedByteArray("AAAAAAUAAAAKAAAAAAAAAAcAAAAKAAAAAAAAAAkAAAAKAAAAAAACAAUAAAAKAAAAAAACAAcAAAAKAAAAAAACAAkAAAAKAAAAAAAEAAUAAAAKAAAAAAAEAAcAAAAKAAAAAAAEAAkAAAAKAAAAAAAGAAUAAAAKAAAAAAAGAAcAAAAKAAAAAAAGAAkAAAAKAAAAAAAIAAUAAAAKAAAAAAAIAAcAAAAKAAAAAAAIAAkAAAAKAAAAAAAKAAUAAAAKAAAAAAAKAAcAAAAKAAAAAAAKAAkAAAAKAAAAAAAMAAUAAAAKAAAAAAAMAAcAAAAKAAAAAAAMAAkAAAAKAAAAAAAOAAUAAAAKAAAAAAAOAAcAAAAKAAAAAAAOAAkAAAAKAAAAAAAQAAUAAAAKAAAAAAAQAAcAAAAKAAAAAAAQAAkAAAAKAAAAAAASAAUAAAAKAAAAAAASAAcAAAAKAAAAAAASAAkAAAAKAAAAAAA=")
 tile_set = ExtResource("New1")
 
-[node name="WallWest" type="TextureRect" parent="Environment"]
-offset_left = 0
-offset_top = 0
-offset_right = 256
-offset_bottom = 192
-mouse_filter = 2
-texture = SubResource("Extra2")
-expand_mode = 1
-
-[node name="WallCentre" type="TextureRect" parent="Environment"]
-offset_left = 256
-offset_top = 0
-offset_right = 512
-offset_bottom = 192
-mouse_filter = 2
-texture = SubResource("Extra3")
-expand_mode = 1
-
-[node name="WallEast" type="TextureRect" parent="Environment"]
-offset_left = 512
-offset_top = 0
-offset_right = 640
-offset_bottom = 192
-mouse_filter = 2
-texture = SubResource("Extra4")
-expand_mode = 1
+[node name="ServiceHallArchitecture" parent="Environment" instance=ExtResource("ServiceHallArchitecture")]
 
 [node name="BenchWest" type="TextureRect" parent="Environment"]
 offset_left = 64

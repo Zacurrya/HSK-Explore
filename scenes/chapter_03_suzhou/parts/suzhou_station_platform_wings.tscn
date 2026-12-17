@@ -1,0 +1,498 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Mat_6b7981"]
+shading_mode = 0
+albedo_color = Color(0.41961, 0.47451, 0.50588, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_b6b9ac"]
+shading_mode = 0
+albedo_color = Color(0.71373, 0.72549, 0.67451, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_556468"]
+shading_mode = 0
+albedo_color = Color(0.33333, 0.39216, 0.40784, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_6c8794"]
+shading_mode = 0
+albedo_color = Color(0.42353, 0.52941, 0.58039, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_819ba5"]
+shading_mode = 0
+albedo_color = Color(0.50588, 0.60784, 0.64706, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_bdc6bc"]
+shading_mode = 0
+albedo_color = Color(0.74118, 0.77647, 0.73725, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_c2cac1"]
+shading_mode = 0
+albedo_color = Color(0.76078, 0.79216, 0.75686, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_525d63"]
+shading_mode = 0
+albedo_color = Color(0.32157, 0.36471, 0.38824, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_85948d"]
+shading_mode = 0
+albedo_color = Color(0.52157, 0.58039, 0.55294, 1)
+
+[sub_resource type="BoxMesh" id="Box_0"]
+size = Vector3(6.0312, 4.1562, 0.96875)
+
+[sub_resource type="BoxMesh" id="Box_1"]
+size = Vector3(6.0312, 2.8438, 0.75)
+
+[sub_resource type="BoxMesh" id="Box_2"]
+size = Vector3(1.8125, 2.2188, 0.3125)
+
+[sub_resource type="BoxMesh" id="Box_3"]
+size = Vector3(1.5938, 1.9375, 0.125)
+
+[sub_resource type="BoxMesh" id="Box_4"]
+size = Vector3(1.5938, 0.96875, 0.09375)
+
+[sub_resource type="BoxMesh" id="Box_5"]
+size = Vector3(1.5938, 0.0625, 0.21875)
+
+[sub_resource type="BoxMesh" id="Box_6"]
+size = Vector3(0.09375, 2, 0.21875)
+
+[sub_resource type="BoxMesh" id="Box_7"]
+size = Vector3(1.1556, 0.0625, 0.375)
+
+[sub_resource type="BoxMesh" id="Box_8"]
+size = Vector3(1.1556, 0.0625, 0.375)
+
+[sub_resource type="BoxMesh" id="Box_9"]
+size = Vector3(6.0312, 0.625, 0.9375)
+
+[sub_resource type="BoxMesh" id="Box_10"]
+size = Vector3(6.0312, 0.375, 0.75)
+
+[sub_resource type="BoxMesh" id="Box_11"]
+size = Vector3(1.1556, 0.0625, 0.375)
+
+[sub_resource type="BoxMesh" id="Box_12"]
+size = Vector3(1.1556, 0.0625, 0.375)
+
+[node name="SuzhouStationPlatformWings" type="Node2D"]
+texture_filter = 1
+
+[node name="ViewportFrame" type="SubViewportContainer" parent="."]
+offset_right = 640.0
+offset_bottom = 128.0
+mouse_filter = 2
+stretch = true
+stretch_shrink = 2
+
+[node name="Render" type="SubViewport" parent="ViewportFrame"]
+own_world_3d = true
+handle_input_locally = false
+size = Vector2i(320, 64)
+transparent_bg = true
+render_target_update_mode = 2
+
+[node name="Set" type="Node3D" parent="ViewportFrame/Render"]
+
+[node name="Camera" type="Camera3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(0, 1.1, 18)
+rotation_degrees = Vector3(-3.5, 0, 0)
+projection = 1
+size = 4.0
+current = true
+
+[node name="WingRecessWest" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-7, 0, -0.125)
+cast_shadow = 0
+mesh = SubResource("Box_0")
+material_override = SubResource("Mat_6b7981")
+
+[node name="LimestoneWingWest" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-7, 0.6875, 0.28125)
+cast_shadow = 0
+mesh = SubResource("Box_1")
+material_override = SubResource("Mat_b6b9ac")
+
+[node name="WindowRecessWest0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-8.9375, -0.09375, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_2")
+material_override = SubResource("Mat_556468")
+
+[node name="GlazingWest0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-8.9375, -0.09375, 0.59375)
+cast_shadow = 0
+mesh = SubResource("Box_3")
+material_override = SubResource("Mat_6c8794")
+
+[node name="GlazingSkyWest0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-8.9375, 0.39062, 0.6875)
+cast_shadow = 0
+mesh = SubResource("Box_4")
+material_override = SubResource("Mat_819ba5")
+
+[node name="HorizontalMullionWest0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-8.9375, -0.33594, 0.75)
+cast_shadow = 0
+mesh = SubResource("Box_5")
+material_override = SubResource("Mat_bdc6bc")
+
+[node name="VerticalMullionWest0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-8.9375, -0.09375, 0.75)
+cast_shadow = 0
+mesh = SubResource("Box_6")
+material_override = SubResource("Mat_bdc6bc")
+
+[node name="RhombusWest0_0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-9.3041, 0.3325, 0.84375)
+rotation_degrees = Vector3(0, 0, 49.305)
+cast_shadow = 0
+mesh = SubResource("Box_7")
+material_override = SubResource("Mat_c2cac1")
+
+[node name="RhombusWest0_1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-8.5709, 0.3325, 0.84375)
+rotation_degrees = Vector3(0, 0, -49.305)
+cast_shadow = 0
+mesh = SubResource("Box_7")
+material_override = SubResource("Mat_c2cac1")
+
+[node name="RhombusWest0_2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-8.5709, -0.52, 0.84375)
+rotation_degrees = Vector3(0, 0, -130.69)
+cast_shadow = 0
+mesh = SubResource("Box_7")
+material_override = SubResource("Mat_c2cac1")
+
+[node name="RhombusWest0_3" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-9.3041, -0.52, 0.84375)
+rotation_degrees = Vector3(0, 0, 130.69)
+cast_shadow = 0
+mesh = SubResource("Box_7")
+material_override = SubResource("Mat_c2cac1")
+
+[node name="WindowRecessWest1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-7, -0.09375, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_2")
+material_override = SubResource("Mat_556468")
+
+[node name="GlazingWest1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-7, -0.09375, 0.59375)
+cast_shadow = 0
+mesh = SubResource("Box_3")
+material_override = SubResource("Mat_6c8794")
+
+[node name="GlazingSkyWest1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-7, 0.39062, 0.6875)
+cast_shadow = 0
+mesh = SubResource("Box_4")
+material_override = SubResource("Mat_819ba5")
+
+[node name="HorizontalMullionWest1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-7, -0.33594, 0.75)
+cast_shadow = 0
+mesh = SubResource("Box_5")
+material_override = SubResource("Mat_bdc6bc")
+
+[node name="VerticalMullionWest1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-7, -0.09375, 0.75)
+cast_shadow = 0
+mesh = SubResource("Box_6")
+material_override = SubResource("Mat_bdc6bc")
+
+[node name="RhombusWest1_0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-7.3666, 0.3325, 0.84375)
+rotation_degrees = Vector3(0, 0, 49.305)
+cast_shadow = 0
+mesh = SubResource("Box_8")
+material_override = SubResource("Mat_c2cac1")
+
+[node name="RhombusWest1_1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-6.6334, 0.3325, 0.84375)
+rotation_degrees = Vector3(0, 0, -49.305)
+cast_shadow = 0
+mesh = SubResource("Box_8")
+material_override = SubResource("Mat_c2cac1")
+
+[node name="RhombusWest1_2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-6.6334, -0.52, 0.84375)
+rotation_degrees = Vector3(0, 0, -130.69)
+cast_shadow = 0
+mesh = SubResource("Box_8")
+material_override = SubResource("Mat_c2cac1")
+
+[node name="RhombusWest1_3" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-7.3666, -0.52, 0.84375)
+rotation_degrees = Vector3(0, 0, 130.69)
+cast_shadow = 0
+mesh = SubResource("Box_8")
+material_override = SubResource("Mat_c2cac1")
+
+[node name="WindowRecessWest2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-5.0625, -0.09375, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_2")
+material_override = SubResource("Mat_556468")
+
+[node name="GlazingWest2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-5.0625, -0.09375, 0.59375)
+cast_shadow = 0
+mesh = SubResource("Box_3")
+material_override = SubResource("Mat_6c8794")
+
+[node name="GlazingSkyWest2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-5.0625, 0.39062, 0.6875)
+cast_shadow = 0
+mesh = SubResource("Box_4")
+material_override = SubResource("Mat_819ba5")
+
+[node name="HorizontalMullionWest2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-5.0625, -0.33594, 0.75)
+cast_shadow = 0
+mesh = SubResource("Box_5")
+material_override = SubResource("Mat_bdc6bc")
+
+[node name="VerticalMullionWest2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-5.0625, -0.09375, 0.75)
+cast_shadow = 0
+mesh = SubResource("Box_6")
+material_override = SubResource("Mat_bdc6bc")
+
+[node name="RhombusWest2_0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-5.4291, 0.3325, 0.84375)
+rotation_degrees = Vector3(0, 0, 49.305)
+cast_shadow = 0
+mesh = SubResource("Box_8")
+material_override = SubResource("Mat_c2cac1")
+
+[node name="RhombusWest2_1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-4.6959, 0.3325, 0.84375)
+rotation_degrees = Vector3(0, 0, -49.305)
+cast_shadow = 0
+mesh = SubResource("Box_8")
+material_override = SubResource("Mat_c2cac1")
+
+[node name="RhombusWest2_2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-4.6959, -0.52, 0.84375)
+rotation_degrees = Vector3(0, 0, -130.69)
+cast_shadow = 0
+mesh = SubResource("Box_8")
+material_override = SubResource("Mat_c2cac1")
+
+[node name="RhombusWest2_3" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-5.4291, -0.52, 0.84375)
+rotation_degrees = Vector3(0, 0, 130.69)
+cast_shadow = 0
+mesh = SubResource("Box_8")
+material_override = SubResource("Mat_c2cac1")
+
+[node name="WingRoofBeamWest" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-7, 1.5312, 0.6875)
+cast_shadow = 0
+mesh = SubResource("Box_9")
+material_override = SubResource("Mat_525d63")
+
+[node name="WingKickPlateWest" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-7, -1.5938, 0.5625)
+cast_shadow = 0
+mesh = SubResource("Box_10")
+material_override = SubResource("Mat_85948d")
+
+[node name="WingRecessEast" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(7, 0, -0.125)
+cast_shadow = 0
+mesh = SubResource("Box_0")
+material_override = SubResource("Mat_6b7981")
+
+[node name="LimestoneWingEast" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(7, 0.6875, 0.28125)
+cast_shadow = 0
+mesh = SubResource("Box_1")
+material_override = SubResource("Mat_b6b9ac")
+
+[node name="WindowRecessEast0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(5.0625, -0.09375, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_2")
+material_override = SubResource("Mat_556468")
+
+[node name="GlazingEast0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(5.0625, -0.09375, 0.59375)
+cast_shadow = 0
+mesh = SubResource("Box_3")
+material_override = SubResource("Mat_6c8794")
+
+[node name="GlazingSkyEast0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(5.0625, 0.39062, 0.6875)
+cast_shadow = 0
+mesh = SubResource("Box_4")
+material_override = SubResource("Mat_819ba5")
+
+[node name="HorizontalMullionEast0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(5.0625, -0.33594, 0.75)
+cast_shadow = 0
+mesh = SubResource("Box_5")
+material_override = SubResource("Mat_bdc6bc")
+
+[node name="VerticalMullionEast0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(5.0625, -0.09375, 0.75)
+cast_shadow = 0
+mesh = SubResource("Box_6")
+material_override = SubResource("Mat_bdc6bc")
+
+[node name="RhombusEast0_0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(4.6959, 0.3325, 0.84375)
+rotation_degrees = Vector3(0, 0, 49.305)
+cast_shadow = 0
+mesh = SubResource("Box_11")
+material_override = SubResource("Mat_c2cac1")
+
+[node name="RhombusEast0_1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(5.4291, 0.3325, 0.84375)
+rotation_degrees = Vector3(0, 0, -49.305)
+cast_shadow = 0
+mesh = SubResource("Box_11")
+material_override = SubResource("Mat_c2cac1")
+
+[node name="RhombusEast0_2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(5.4291, -0.52, 0.84375)
+rotation_degrees = Vector3(0, 0, -130.69)
+cast_shadow = 0
+mesh = SubResource("Box_11")
+material_override = SubResource("Mat_c2cac1")
+
+[node name="RhombusEast0_3" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(4.6959, -0.52, 0.84375)
+rotation_degrees = Vector3(0, 0, 130.69)
+cast_shadow = 0
+mesh = SubResource("Box_11")
+material_override = SubResource("Mat_c2cac1")
+
+[node name="WindowRecessEast1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(7, -0.09375, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_2")
+material_override = SubResource("Mat_556468")
+
+[node name="GlazingEast1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(7, -0.09375, 0.59375)
+cast_shadow = 0
+mesh = SubResource("Box_3")
+material_override = SubResource("Mat_6c8794")
+
+[node name="GlazingSkyEast1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(7, 0.39062, 0.6875)
+cast_shadow = 0
+mesh = SubResource("Box_4")
+material_override = SubResource("Mat_819ba5")
+
+[node name="HorizontalMullionEast1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(7, -0.33594, 0.75)
+cast_shadow = 0
+mesh = SubResource("Box_5")
+material_override = SubResource("Mat_bdc6bc")
+
+[node name="VerticalMullionEast1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(7, -0.09375, 0.75)
+cast_shadow = 0
+mesh = SubResource("Box_6")
+material_override = SubResource("Mat_bdc6bc")
+
+[node name="RhombusEast1_0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(6.6334, 0.3325, 0.84375)
+rotation_degrees = Vector3(0, 0, 49.305)
+cast_shadow = 0
+mesh = SubResource("Box_12")
+material_override = SubResource("Mat_c2cac1")
+
+[node name="RhombusEast1_1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(7.3666, 0.3325, 0.84375)
+rotation_degrees = Vector3(0, 0, -49.305)
+cast_shadow = 0
+mesh = SubResource("Box_12")
+material_override = SubResource("Mat_c2cac1")
+
+[node name="RhombusEast1_2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(7.3666, -0.52, 0.84375)
+rotation_degrees = Vector3(0, 0, -130.69)
+cast_shadow = 0
+mesh = SubResource("Box_12")
+material_override = SubResource("Mat_c2cac1")
+
+[node name="RhombusEast1_3" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(6.6334, -0.52, 0.84375)
+rotation_degrees = Vector3(0, 0, 130.69)
+cast_shadow = 0
+mesh = SubResource("Box_12")
+material_override = SubResource("Mat_c2cac1")
+
+[node name="WindowRecessEast2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(8.9375, -0.09375, 0.40625)
+cast_shadow = 0
+mesh = SubResource("Box_2")
+material_override = SubResource("Mat_556468")
+
+[node name="GlazingEast2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(8.9375, -0.09375, 0.59375)
+cast_shadow = 0
+mesh = SubResource("Box_3")
+material_override = SubResource("Mat_6c8794")
+
+[node name="GlazingSkyEast2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(8.9375, 0.39062, 0.6875)
+cast_shadow = 0
+mesh = SubResource("Box_4")
+material_override = SubResource("Mat_819ba5")
+
+[node name="HorizontalMullionEast2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(8.9375, -0.33594, 0.75)
+cast_shadow = 0
+mesh = SubResource("Box_5")
+material_override = SubResource("Mat_bdc6bc")
+
+[node name="VerticalMullionEast2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(8.9375, -0.09375, 0.75)
+cast_shadow = 0
+mesh = SubResource("Box_6")
+material_override = SubResource("Mat_bdc6bc")
+
+[node name="RhombusEast2_0" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(8.5709, 0.3325, 0.84375)
+rotation_degrees = Vector3(0, 0, 49.305)
+cast_shadow = 0
+mesh = SubResource("Box_12")
+material_override = SubResource("Mat_c2cac1")
+
+[node name="RhombusEast2_1" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(9.3041, 0.3325, 0.84375)
+rotation_degrees = Vector3(0, 0, -49.305)
+cast_shadow = 0
+mesh = SubResource("Box_12")
+material_override = SubResource("Mat_c2cac1")
+
+[node name="RhombusEast2_2" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(9.3041, -0.52, 0.84375)
+rotation_degrees = Vector3(0, 0, -130.69)
+cast_shadow = 0
+mesh = SubResource("Box_12")
+material_override = SubResource("Mat_c2cac1")
+
+[node name="RhombusEast2_3" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(8.5709, -0.52, 0.84375)
+rotation_degrees = Vector3(0, 0, 130.69)
+cast_shadow = 0
+mesh = SubResource("Box_12")
+material_override = SubResource("Mat_c2cac1")
+
+[node name="WingRoofBeamEast" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(7, 1.5312, 0.6875)
+cast_shadow = 0
+mesh = SubResource("Box_9")
+material_override = SubResource("Mat_525d63")
+
+[node name="WingKickPlateEast" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(7, -1.5938, 0.5625)
+cast_shadow = 0
+mesh = SubResource("Box_10")
+material_override = SubResource("Mat_85948d")

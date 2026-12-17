@@ -14709,108 +14709,6 @@
         "region": null
       },
       {
-        "kind": "texture",
-        "name": "Railing",
-        "parent": "Environment",
-        "p": "res://assets/art/props/waterfront.png",
-        "x": 0,
-        "y": 179,
-        "w": 128,
-        "h": 32,
-        "region": [
-          0,
-          192,
-          128,
-          32
-        ],
-        "tint": null
-      },
-      {
-        "kind": "texture",
-        "name": "Railing_2",
-        "parent": "Environment",
-        "p": "res://assets/art/props/waterfront.png",
-        "x": 128,
-        "y": 179,
-        "w": 128,
-        "h": 32,
-        "region": [
-          128,
-          192,
-          128,
-          32
-        ],
-        "tint": null
-      },
-      {
-        "kind": "texture",
-        "name": "Railing_3",
-        "parent": "Environment",
-        "p": "res://assets/art/props/waterfront.png",
-        "x": 256,
-        "y": 179,
-        "w": 128,
-        "h": 32,
-        "region": [
-          256,
-          192,
-          128,
-          32
-        ],
-        "tint": null
-      },
-      {
-        "kind": "texture",
-        "name": "Railing_4",
-        "parent": "Environment",
-        "p": "res://assets/art/props/waterfront.png",
-        "x": 384,
-        "y": 179,
-        "w": 128,
-        "h": 32,
-        "region": [
-          384,
-          192,
-          128,
-          32
-        ],
-        "tint": null
-      },
-      {
-        "kind": "texture",
-        "name": "Railing_5",
-        "parent": "Environment",
-        "p": "res://assets/art/props/waterfront.png",
-        "x": 512,
-        "y": 179,
-        "w": 128,
-        "h": 32,
-        "region": [
-          512,
-          192,
-          128,
-          32
-        ],
-        "tint": null
-      },
-      {
-        "kind": "texture",
-        "name": "Walkway",
-        "parent": "Environment",
-        "p": "res://assets/art/props/waterfront.png",
-        "x": 0,
-        "y": 211,
-        "w": 640,
-        "h": 160,
-        "region": [
-          0,
-          224,
-          640,
-          160
-        ],
-        "tint": null
-      },
-      {
         "kind": "marker",
         "name": "bund",
         "parent": "SpawnPoints",
@@ -14850,7 +14748,7 @@
     ],
     "world_size": [
       1920,
-      800
+      1235
     ],
     "click_navigation": true,
     "collision_parts": [
@@ -15592,106 +15490,12 @@
         ]
       },
       {
-        "kind": "texture",
-        "name": "StationWall",
+        "kind": "instance",
+        "name": "ConcourseArchitecture",
         "parent": "Environment",
-        "p": "res://assets/art/props/hongqiao.png",
+        "p": "res://scenes/chapter_03_suzhou/parts/suzhou_station_concourse.tscn",
         "x": 0,
-        "y": 33,
-        "w": 128,
-        "h": 128,
-        "region": [
-          0,
-          0,
-          128,
-          128
-        ],
-        "tint": null
-      },
-      {
-        "kind": "texture",
-        "name": "StationWall_2",
-        "parent": "Environment",
-        "p": "res://assets/art/props/hongqiao.png",
-        "x": 128,
-        "y": 33,
-        "w": 128,
-        "h": 128,
-        "region": [
-          0,
-          0,
-          128,
-          128
-        ],
-        "tint": null
-      },
-      {
-        "kind": "texture",
-        "name": "StationWall_3",
-        "parent": "Environment",
-        "p": "res://assets/art/props/hongqiao.png",
-        "x": 256,
-        "y": 33,
-        "w": 128,
-        "h": 128,
-        "region": [
-          0,
-          0,
-          128,
-          128
-        ],
-        "tint": null
-      },
-      {
-        "kind": "texture",
-        "name": "StationWall_4",
-        "parent": "Environment",
-        "p": "res://assets/art/props/hongqiao.png",
-        "x": 384,
-        "y": 33,
-        "w": 128,
-        "h": 128,
-        "region": [
-          0,
-          0,
-          128,
-          128
-        ],
-        "tint": null
-      },
-      {
-        "kind": "texture",
-        "name": "StationWall_5",
-        "parent": "Environment",
-        "p": "res://assets/art/props/hongqiao.png",
-        "x": 512,
-        "y": 33,
-        "w": 128,
-        "h": 128,
-        "region": [
-          0,
-          0,
-          128,
-          128
-        ],
-        "tint": null
-      },
-      {
-        "kind": "texture",
-        "name": "Exit",
-        "parent": "Environment",
-        "p": "res://assets/art/props/suzhou/station/Modern Station Glass Doors_ Entrance and Exit.png",
-        "x": 493,
-        "y": 101,
-        "w": 128,
-        "h": 86,
-        "region": [
-          762,
-          352,
-          636,
-          429
-        ],
-        "tint": null
+        "y": 0
       },
       {
         "kind": "texture",
@@ -15835,36 +15639,12 @@
         "c": "253448"
       },
       {
-        "kind": "texture",
-        "name": "LowerWestWall",
+        "kind": "instance",
+        "name": "PlatformArchitecture",
         "parent": "Environment",
-        "p": "res://assets/art/props/hongqiao.png",
+        "p": "res://scenes/chapter_03_suzhou/parts/suzhou_station_platform_wings.tscn",
         "x": 0,
-        "y": 352,
-        "w": 192,
-        "h": 128,
-        "region": [
-          0,
-          0,
-          192,
-          128
-        ]
-      },
-      {
-        "kind": "texture",
-        "name": "LowerEastWall",
-        "parent": "Environment",
-        "p": "res://assets/art/props/hongqiao.png",
-        "x": 448,
-        "y": 352,
-        "w": 192,
-        "h": 128,
-        "region": [
-          64,
-          0,
-          192,
-          128
-        ]
+        "y": 352
       },
       {
         "kind": "tilemap",
@@ -16459,21 +16239,12 @@
         "c": "18243d"
       },
       {
-        "kind": "texture",
-        "name": "StationWall",
+        "kind": "instance",
+        "name": "StationEntrance",
         "parent": "Environment",
-        "p": "res://assets/art/props/hongqiao.png",
+        "p": "res://scenes/chapter_03_suzhou/parts/suzhou_station_facade.tscn",
         "x": 0,
-        "y": 32,
-        "w": 128,
-        "h": 128,
-        "region": [
-          0,
-          0,
-          128,
-          128
-        ],
-        "tint": null
+        "y": 0
       },
       {
         "kind": "texture",
@@ -16523,23 +16294,6 @@
           0,
           128,
           96
-        ],
-        "tint": null
-      },
-      {
-        "kind": "texture",
-        "name": "StationWall_2",
-        "parent": "Environment",
-        "p": "res://assets/art/props/hongqiao.png",
-        "x": 128,
-        "y": 32,
-        "w": 128,
-        "h": 128,
-        "region": [
-          0,
-          0,
-          128,
-          128
         ],
         "tint": null
       },
@@ -16596,23 +16350,6 @@
       },
       {
         "kind": "texture",
-        "name": "StationWall_3",
-        "parent": "Environment",
-        "p": "res://assets/art/props/hongqiao.png",
-        "x": 256,
-        "y": 32,
-        "w": 128,
-        "h": 128,
-        "region": [
-          0,
-          0,
-          128,
-          128
-        ],
-        "tint": null
-      },
-      {
-        "kind": "texture",
         "name": "Pavement_5",
         "parent": "Environment",
         "p": "res://assets/art/props/pingjiang.png",
@@ -16664,23 +16401,6 @@
       },
       {
         "kind": "texture",
-        "name": "StationWall_4",
-        "parent": "Environment",
-        "p": "res://assets/art/props/hongqiao.png",
-        "x": 384,
-        "y": 32,
-        "w": 128,
-        "h": 128,
-        "region": [
-          0,
-          0,
-          128,
-          128
-        ],
-        "tint": null
-      },
-      {
-        "kind": "texture",
         "name": "Pavement_7",
         "parent": "Environment",
         "p": "res://assets/art/props/pingjiang.png",
@@ -16727,23 +16447,6 @@
           0,
           128,
           96
-        ],
-        "tint": null
-      },
-      {
-        "kind": "texture",
-        "name": "StationWall_5",
-        "parent": "Environment",
-        "p": "res://assets/art/props/hongqiao.png",
-        "x": 512,
-        "y": 32,
-        "w": 128,
-        "h": 128,
-        "region": [
-          0,
-          0,
-          128,
-          128
         ],
         "tint": null
       },
@@ -16898,22 +16601,6 @@
           160,
           96,
           64
-        ]
-      },
-      {
-        "kind": "texture",
-        "name": "StationEntrance",
-        "parent": "Environment",
-        "p": "res://assets/art/props/suzhou/station/Modern Station Glass Doors_ Entrance and Exit.png",
-        "x": 124,
-        "y": 32,
-        "w": 184,
-        "h": 128,
-        "region": [
-          52,
-          352,
-          633,
-          429
         ]
       },
       {
@@ -30749,52 +30436,12 @@
         ]
       },
       {
-        "kind": "texture",
-        "name": "WallWest",
+        "kind": "instance",
+        "name": "ServiceHallArchitecture",
         "parent": "Environment",
-        "p": "res://assets/art/props/hongqiao.png",
+        "p": "res://scenes/chapter_03_suzhou/parts/suzhou_station_service_hall.tscn",
         "x": 0,
-        "y": 0,
-        "w": 256,
-        "h": 192,
-        "region": [
-          0,
-          0,
-          256,
-          192
-        ]
-      },
-      {
-        "kind": "texture",
-        "name": "WallCentre",
-        "parent": "Environment",
-        "p": "res://assets/art/props/hongqiao.png",
-        "x": 256,
-        "y": 0,
-        "w": 256,
-        "h": 192,
-        "region": [
-          0,
-          0,
-          256,
-          192
-        ]
-      },
-      {
-        "kind": "texture",
-        "name": "WallEast",
-        "parent": "Environment",
-        "p": "res://assets/art/props/hongqiao.png",
-        "x": 512,
-        "y": 0,
-        "w": 128,
-        "h": 192,
-        "region": [
-          0,
-          0,
-          128,
-          192
-        ]
+        "y": 0
       },
       {
         "kind": "texture",
@@ -31168,52 +30815,12 @@
         ]
       },
       {
-        "kind": "texture",
-        "name": "WallWest",
+        "kind": "instance",
+        "name": "ServiceHallArchitecture",
         "parent": "Environment",
-        "p": "res://assets/art/props/hongqiao.png",
+        "p": "res://scenes/chapter_03_suzhou/parts/suzhou_station_service_hall.tscn",
         "x": 0,
-        "y": 0,
-        "w": 256,
-        "h": 192,
-        "region": [
-          0,
-          0,
-          256,
-          192
-        ]
-      },
-      {
-        "kind": "texture",
-        "name": "WallCentre",
-        "parent": "Environment",
-        "p": "res://assets/art/props/hongqiao.png",
-        "x": 256,
-        "y": 0,
-        "w": 256,
-        "h": 192,
-        "region": [
-          0,
-          0,
-          256,
-          192
-        ]
-      },
-      {
-        "kind": "texture",
-        "name": "WallEast",
-        "parent": "Environment",
-        "p": "res://assets/art/props/hongqiao.png",
-        "x": 512,
-        "y": 0,
-        "w": 128,
-        "h": 192,
-        "region": [
-          0,
-          0,
-          128,
-          192
-        ]
+        "y": 0
       },
       {
         "kind": "texture",

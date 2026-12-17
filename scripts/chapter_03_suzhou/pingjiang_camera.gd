@@ -1,0 +1,36 @@
+extends SubViewportContainer
+## One shared 3D pass. The authored 2D map scrolls behind it; the camera
+## translates through the district, so we see the sides of objects as we pass.
+const PIXELS_PER_METRE := 24.0
+const PLAQUE := Vector3(0, 105, 68) / PIXELS_PER_METRE
+const CULL_MARGIN := 192.0
+
+@onready var camera: Camera3D = $World/Camera
+@onready var district: Node3D = $World/District
+
+func _ready() -> void:
+	# Never forward pointer events to the 3D layer; taps route on the 2D map.
+	set_mouse_filter(Control.MOUSE_FILTER_IGNORE)
+	track_camera(position)
+
+func map_point(point: Vector3) -> Vector2:
+	return Vector2(point.x, point.z * camera.basis.z.y) * PIXELS_PER_METRE
+
+func track_camera(origin: Vector2) -> void:
+	# Cancel the location host's scroll for this one native-resolution frame.
+	position = origin
+	var centre := origin + size / 2
+	var distance := size.y / (2 * PIXELS_PER_METRE * tan(deg_to_rad(camera.fov / 2)))
+	var ground := Vector3(centre.x, 0, centre.y / camera.basis.z.y) / PIXELS_PER_METRE
+	camera.position = ground + camera.basis.z * distance
+	# Coarse district culling, then Godot frustum-culls individual mesh parts.
+	var bounds := Rect2(origin, size).grow(CULL_MARGIN)
+	for prop: Node3D in district.get_children():
+		prop.visible = bounds.has_point(map_point(prop.global_position))
+		if prop.has_meta("plaque"):
+			# Keep the existing native font sharp while the plaque recedes.
+			var label := prop.get_node(prop.get_meta("plaque")) as Label
+			label.visible = prop.visible
+			if prop.visible:
+				var point := camera.unproject_position(prop.to_global(PLAQUE))
+				label.position = (origin + point - label.size / 2).round()

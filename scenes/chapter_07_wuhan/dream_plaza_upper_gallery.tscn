@@ -799,7 +799,7 @@ mouse_filter = 2
 [node name="bookshop_assistant" type="Node2D" parent="NPCs"]
 position = Vector2(400, 208)
 metadata/dialogue_id = "wuhan.optional.dream_plaza_upper_gallery.bookshop_assistant"
-metadata/dialogue_ids = PackedStringArray("wuhan.optional.dream_plaza_upper_gallery.bookshop_assistant")
+metadata/dialogue_ids = PackedStringArray("wuhan.optional.dream_plaza_upper_gallery.bookshop_assistant", "wuhan.lesson.city.09")
 metadata/locations = PackedStringArray("Dream Plaza - upper gallery")
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/bookshop_assistant"]
@@ -817,12 +817,12 @@ text = "Bookshop assistant"
 mouse_filter = 2
 
 [node name="InteractionBubble" parent="NPCs/bookshop_assistant" instance=ExtResource("GreyboxBubble")]
+dialogue_id = "wuhan.lesson.city.09"
 position = Vector2(0, -84)
 kind = "blue"
-dialogue_id = "wuhan.optional.dream_plaza_upper_gallery.bookshop_assistant"
 interaction_offset = Vector2(0, 84)
 room_keys = PackedStringArray("dream_plaza_upper_gallery")
-metadata/draft_encounter_ids = PackedStringArray("wuhan.optional.dream_plaza_upper_gallery.bookshop_assistant")
+metadata/draft_encounter_ids = PackedStringArray("wuhan.optional.dream_plaza_upper_gallery.bookshop_assistant", "wuhan.lesson.city.09")
 
 [node name="bookshop_assistant" type="Marker2D" parent="Objectives"]
 position = Vector2(400, 232)
@@ -831,7 +831,7 @@ metadata/dialogue_id = "wuhan.optional.dream_plaza_upper_gallery.bookshop_assist
 [node name="electronics_assistant" type="Node2D" parent="NPCs"]
 position = Vector2(1328, 496)
 metadata/dialogue_id = "wuhan.optional.dream_plaza_upper_gallery.electronics_assistant"
-metadata/dialogue_ids = PackedStringArray("wuhan.optional.dream_plaza_upper_gallery.electronics_assistant")
+metadata/dialogue_ids = PackedStringArray("wuhan.optional.dream_plaza_upper_gallery.electronics_assistant", "wuhan.lesson.city.07")
 metadata/locations = PackedStringArray("Dream Plaza - upper gallery")
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/electronics_assistant"]
@@ -849,12 +849,12 @@ text = "Electronics assistant"
 mouse_filter = 2
 
 [node name="InteractionBubble" parent="NPCs/electronics_assistant" instance=ExtResource("GreyboxBubble")]
+dialogue_id = "wuhan.lesson.city.07"
 position = Vector2(0, -84)
 kind = "blue"
-dialogue_id = "wuhan.optional.dream_plaza_upper_gallery.electronics_assistant"
 interaction_offset = Vector2(0, 84)
 room_keys = PackedStringArray("dream_plaza_upper_gallery")
-metadata/draft_encounter_ids = PackedStringArray("wuhan.optional.dream_plaza_upper_gallery.electronics_assistant")
+metadata/draft_encounter_ids = PackedStringArray("wuhan.optional.dream_plaza_upper_gallery.electronics_assistant", "wuhan.lesson.city.07")
 
 [node name="electronics_assistant" type="Marker2D" parent="Objectives"]
 position = Vector2(1328, 520)
@@ -863,7 +863,7 @@ metadata/dialogue_id = "wuhan.optional.dream_plaza_upper_gallery.electronics_ass
 [node name="cinema_visitor" type="Node2D" parent="NPCs"]
 position = Vector2(1552, 784)
 metadata/dialogue_id = "wuhan.optional.dream_plaza_upper_gallery.cinema_visitor"
-metadata/dialogue_ids = PackedStringArray("wuhan.optional.dream_plaza_upper_gallery.cinema_visitor")
+metadata/dialogue_ids = PackedStringArray("wuhan.optional.dream_plaza_upper_gallery.cinema_visitor", "wuhan.lesson.city.12")
 metadata/locations = PackedStringArray("Dream Plaza - upper gallery")
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/cinema_visitor"]
@@ -881,12 +881,12 @@ text = "Cinema visitor"
 mouse_filter = 2
 
 [node name="InteractionBubble" parent="NPCs/cinema_visitor" instance=ExtResource("GreyboxBubble")]
+dialogue_id = "wuhan.lesson.city.12"
 position = Vector2(0, -84)
 kind = "blue"
-dialogue_id = "wuhan.optional.dream_plaza_upper_gallery.cinema_visitor"
 interaction_offset = Vector2(0, 84)
 room_keys = PackedStringArray("dream_plaza_upper_gallery")
-metadata/draft_encounter_ids = PackedStringArray("wuhan.optional.dream_plaza_upper_gallery.cinema_visitor")
+metadata/draft_encounter_ids = PackedStringArray("wuhan.optional.dream_plaza_upper_gallery.cinema_visitor", "wuhan.lesson.city.12")
 
 [node name="cinema_visitor" type="Marker2D" parent="Objectives"]
 position = Vector2(1552, 808)

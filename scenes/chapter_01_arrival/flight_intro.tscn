@@ -1,11 +1,25 @@
 [gd_scene format=3 uid="uid://uor7kjk3jc2r"]
 
 [ext_resource type="Texture2D" uid="uid://b4dqyxbcnbjny" path="res://assets/art/cinematics/arrival/chapter_one.png" id="City"]
-[ext_resource type="Texture2D" uid="uid://8au62wurebuk" path="res://assets/art/cinematics/arrival/river_jet.png" id="Jet"]
+[ext_resource type="PackedScene" path="res://assets/art/cinematics/arrival/river_jet.glb" id="Jet"]
+[ext_resource type="PackedScene" path="res://assets/art/cinematics/arrival/pudong_runway.glb" id="Runway"]
 [ext_resource type="AudioStream" uid="uid://dccc6g0xwu78f" path="res://assets/audio/music/river_lights.wav" id="Music"]
 [ext_resource type="Script" uid="uid://cky7x08o16t7i" path="res://scripts/chapter_01_arrival/flight_intro.gd" id="Script"]
 [ext_resource type="Texture2D" uid="uid://bky2sjsdy01bx" path="res://assets/art/cinematics/arrival/river_sky.png" id="Sky"]
 [ext_resource type="Shader" uid="uid://dpc84s8iu8im2" path="res://scripts/chapter_01_arrival/river_sky.gdshader" id="SkyShader"]
+
+[sub_resource type="Environment" id="Atmosphere"]
+ambient_light_source = 2
+ambient_light_color = Color(0.81, 0.86, 1, 1)
+ambient_light_energy = 0.46
+
+[sub_resource type="ViewportTexture" id="FlightViewImage"]
+resource_local_to_scene = true
+viewport_path = NodePath("FlightView")
+
+[sub_resource type="ViewportTexture" id="RunwayViewImage"]
+resource_local_to_scene = true
+viewport_path = NodePath("RunwayView")
 
 [sub_resource type="ShaderMaterial" id="SkyMaterial"]
 shader = ExtResource("SkyShader")
@@ -38,6 +52,22 @@ mouse_filter = 2
 texture = ExtResource("City")
 expand_mode = 1
 
+[node name="Runway" type="ColorRect" parent="."]
+modulate = Color(1, 1, 1, 0)
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.14, 0.12, 0.32, 1)
+
+[node name="Ground" type="TextureRect" parent="Runway"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = SubResource("RunwayViewImage")
+expand_mode = 1
+
 [node name="Sky" type="TextureRect" parent="." unique_id=1299357873]
 material = SubResource("SkyMaterial")
 offset_right = 640.0
@@ -47,15 +77,70 @@ texture = ExtResource("Sky")
 expand_mode = 1
 
 [node name="Plane" type="TextureRect" parent="." unique_id=297227343]
-texture_filter = 3
-offset_left = 263.0
-offset_top = 111.0
-offset_right = 374.0
-offset_bottom = 165.0
+texture_filter = 1
+offset_left = 256.0
+offset_top = 102.0
+offset_right = 384.0
+offset_bottom = 174.0
 mouse_filter = 2
-texture = ExtResource("Jet")
+texture = SubResource("FlightViewImage")
 expand_mode = 1
-stretch_mode = 5
+
+[node name="Touchdown" type="Marker2D" parent="."]
+position = Vector2(320, 198)
+
+[node name="FlightView" type="SubViewport" parent="."]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+gui_disable_input = true
+size = Vector2i(128, 72)
+render_target_update_mode = 2
+
+[node name="Camera" type="Camera3D" parent="FlightView"]
+position = Vector3(0, 14.07910, 88.89195)
+rotation = Vector3(-0.157080, 0, 0)
+projection = 1
+current = true
+size = 24.32
+far = 270
+environment = SubResource("Atmosphere")
+
+[node name="Sun" type="DirectionalLight3D" parent="FlightView"]
+rotation = Vector3(-0.8, -0.66, 0)
+light_color = Color(1, 0.88, 0.74, 1)
+light_energy = 0.94
+
+[node name="Jet" parent="FlightView" instance=ExtResource("Jet")]
+rotation = Vector3(0, -0.35, 0)
+
+[node name="RunwayView" type="SubViewport" parent="."]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+gui_disable_input = true
+size = Vector2i(640, 360)
+render_target_update_mode = 2
+
+[node name="Camera" type="Camera3D" parent="RunwayView"]
+position = Vector3(0, 112.83240, 641.99742)
+rotation = Vector3(-0.157080, 0, 0)
+projection = 1
+current = true
+size = 121.6
+far = 1950
+environment = SubResource("Atmosphere")
+
+[node name="Sun" type="DirectionalLight3D" parent="RunwayView"]
+rotation = Vector3(-0.8, -0.66, 0)
+light_color = Color(1, 0.88, 0.74, 1)
+light_energy = 0.94
+
+[node name="Airport" parent="RunwayView" instance=ExtResource("Runway")]
+position = Vector3(135, 0, 0)
+
+[node name="Rollout" type="Marker3D" parent="RunwayView"]
+position = Vector3(-134, 0, 0)
 
 [node name="Music" type="AudioStreamPlayer" parent="." unique_id=1795913879]
 stream = ExtResource("Music")

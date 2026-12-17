@@ -67,10 +67,22 @@ func _run() -> void:
 				field.text_submitted.emit(game.answer)
 			wins += 1
 		if stage=="yellow_crane_floor_05":
+			assert(_click(game.ui,"Continue"))
+			for step in 8:
+				var prompt := root.gui_get_focus_owner() as LineEdit
+				if prompt==null:
+					break
+				prompt.text_submitted.emit(game.answer)
+			assert(game.book.file.get_value("wuhan_finale","complete",false))
+			assert(game.book.file.get_value("wuhan_finale","correct",0)>0)
+			wins += 1
 			break
 		await create_timer(.82).timeout
 		assert(game.chapter.stage!=stage,"Did not advance from "+stage)
 	assert(riders==4 and wins==4 and seen.has("yellow_crane_floor_05"))
+	for location in ["optics_valley_pedestrian_street","optics_valley_skybridge","dream_plaza_food_entertainment"]:
+		assert(seen.has(location))
+	assert(not seen.has("wuhan_campus") and not seen.has("campus_classroom"))
 	assert(game.book.file.get_value("moped_checkpoints","yellow_crane_floor_05",false))
 	assert(game.book.file.get_value("book","chapter",0)==7)
 	var restored := preload("res://scripts/journey/word_book.gd").new()

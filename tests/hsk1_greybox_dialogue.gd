@@ -39,6 +39,9 @@ func _initialize() -> void:
 			assert(bubble.applies_to(recipe.id))
 			assert(bubble.get_meta("draft_encounter_ids") == PackedStringArray(item.ids))
 			assert(bubble.position + bubble.interaction_offset == Vector2.ZERO)
+			if item.has("playable_id"):
+				assert(bubble.dialogue_id == item.playable_id)
+				assert(not catalog.get_entry(item.playable_id).is_empty())
 			if item.has("ambient_id"):
 				assert(bubble.kind == "white" and bubble.dialogue_id == item.ambient_id)
 				assert(actor.get_meta("dialogue_id") == item.ambient_id)
@@ -50,6 +53,6 @@ func _initialize() -> void:
 				covered[id] = true
 		root.free()
 	assert(covered.size() == entries.size())
-	assert(ambient.size() == 118)
+	assert(ambient.size() == 98)
 	print("Greybox encounter IDs, exercises, ambient dialogue and native speech bubbles passed")
 	quit()

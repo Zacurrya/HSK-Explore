@@ -20,12 +20,6 @@ const GREYBOX_CHAPTERS := {
   "jingdezhen_lunch_shop": "chapter_06_jingdezhen",
   "kiln_courtyard": "chapter_06_jingdezhen",
   "wuhan_station": "chapter_07_wuhan",
-  "wuhan_campus": "chapter_07_wuhan",
-  "campus_cafe": "chapter_07_wuhan",
-  "campus_classroom": "chapter_07_wuhan",
-  "wuhan_library": "chapter_07_wuhan",
-  "wuhan_lakeside": "chapter_07_wuhan",
-  "campus_cinema": "chapter_07_wuhan",
   "yellow_crane_approach": "chapter_07_wuhan",
   "yellow_crane_floor_01": "chapter_07_wuhan",
   "yellow_crane_floor_02": "chapter_07_wuhan",
@@ -183,6 +177,9 @@ func sync_camera(art) -> void:
 	if has_chunk("native_hotel_state"):
 		_sync_hotel(art)
 	if has_chunk("native_pingjiang_full"):
+		var district_view := current.get_node_or_null("Environment/DistrictView")
+		if district_view != null:
+			district_view.track_camera(-position)
 		var motion := current.get_node_or_null("Environment/CanalMotion") as Node2D
 		if motion != null and not motion.has_meta("connected"):
 			motion.draw.connect(_draw_canal.bind(motion,art))
@@ -485,7 +482,7 @@ func nearby_fact(feet: Vector2) -> InteractionBubble:
 	var selected: InteractionBubble
 	var best := INF
 	for bubble in interaction_bubbles:
-		if not bubble.dialogue_id.contains(".fact."):
+		if not bubble.dialogue_id.contains(".fact.") and not bubble.dialogue_id.begins_with("wuhan.lesson."):
 			continue
 		var distance := feet.distance_to(dialogue_position(bubble)+Vector2(bubble.interaction_offset))
 		if distance < float(bubble.interaction_radius) and distance < best:

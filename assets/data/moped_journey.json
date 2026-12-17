@@ -97,7 +97,7 @@
       760,
       270
     ],
-    "next": "wuhan_campus",
+    "next": "optics_valley_pedestrian_street",
     "beats": [],
     "chapter": 7,
     "road": true,
@@ -354,90 +354,6 @@
     "finish": false,
     "fallback_marker": "Objectives/porcelain_master"
   },
-  "wuhan_campus": {
-    "area": "wuhan_campus",
-    "room": "HUST campus",
-    "objective": "Find the way to Campus café",
-    "target": [
-      760,
-      270
-    ],
-    "next": "campus_cafe",
-    "beats": [],
-    "chapter": 7,
-    "marker": "Exits/Next",
-    "arrival": "SpawnPoints/Arrival"
-  },
-  "campus_cafe": {
-    "area": "campus_cafe",
-    "room": "Campus café",
-    "objective": "Find the way to Classroom",
-    "target": [
-      760,
-      270
-    ],
-    "next": "campus_classroom",
-    "beats": [],
-    "chapter": 7,
-    "marker": "Exits/Next",
-    "arrival": "SpawnPoints/Arrival"
-  },
-  "campus_classroom": {
-    "area": "campus_classroom",
-    "room": "Classroom",
-    "objective": "Find the way to Library",
-    "target": [
-      760,
-      270
-    ],
-    "next": "wuhan_library",
-    "beats": [],
-    "chapter": 7,
-    "marker": "Exits/Next",
-    "arrival": "SpawnPoints/Arrival"
-  },
-  "wuhan_library": {
-    "area": "wuhan_library",
-    "room": "Library",
-    "objective": "Find the way to Campus lakeside",
-    "target": [
-      760,
-      270
-    ],
-    "next": "wuhan_lakeside",
-    "beats": [],
-    "chapter": 7,
-    "marker": "Exits/Next",
-    "arrival": "SpawnPoints/Arrival"
-  },
-  "wuhan_lakeside": {
-    "area": "wuhan_lakeside",
-    "room": "Campus lakeside",
-    "objective": "Find the way to Campus cinema",
-    "target": [
-      760,
-      270
-    ],
-    "next": "campus_cinema",
-    "beats": [],
-    "chapter": 7,
-    "marker": "Exits/Next",
-    "arrival": "SpawnPoints/Arrival"
-  },
-  "campus_cinema": {
-    "area": "campus_cinema",
-    "room": "Campus cinema",
-    "objective": "Find the way to Yellow Crane Tower approach",
-    "target": [
-      760,
-      270
-    ],
-    "next": "yellow_crane_approach",
-    "beats": [],
-    "chapter": 7,
-    "marker": "Exits/Next",
-    "arrival": "SpawnPoints/Arrival"
-  },
   "yellow_crane_approach": {
     "area": "yellow_crane_approach",
     "room": "Yellow Crane Tower approach",
@@ -511,7 +427,7 @@
   "yellow_crane_floor_05": {
     "area": "yellow_crane_floor_05",
     "room": "Yellow Crane Tower viewpoint",
-    "objective": "Check the route and recall what you know",
+    "objective": "Face the final HSK 1 challenge at Yellow Crane Tower",
     "target": [
       760,
       270
@@ -521,17 +437,92 @@
     "chapter": 7,
     "marker": "Objectives/TravelCheckpoint",
     "arrival": "SpawnPoints/Arrival",
-    "challenge": [
-      [
-        "朋友",
-        "What is the word for a friend?"
-      ],
-      [
-        "看",
-        "Which verb means to look at or watch?"
-      ]
-    ],
     "finish": true,
-    "fallback_marker": "Objectives/white_gold_teacher"
+    "fallback_marker": "Objectives/white_gold_teacher",
+    "final_hsk1": true
+  },
+  "optics_valley_pedestrian_street": {
+    "area": "optics_valley_pedestrian_street",
+    "room": "Optics Valley pedestrian street",
+    "objective": "Look for the stairway to the elevated walkway",
+    "marker": "Exits/To_optics_valley_skybridge_3",
+    "target": [
+      640,
+      360
+    ],
+    "arrival": "SpawnPoints/Arrival",
+    "chapter": 7,
+    "next": "optics_valley_skybridge",
+    "beats": []
+  },
+  "optics_valley_skybridge": {
+    "area": "optics_valley_skybridge",
+    "room": "Optics Valley skybridge",
+    "objective": "Head down for the short ride to Dream Plaza",
+    "marker": "Exits/To_optics_valley_pedestrian_street_2",
+    "target": [
+      640,
+      360
+    ],
+    "arrival": "SpawnPoints/Arrival",
+    "chapter": 7,
+    "next": "dream_plaza_ground_floor",
+    "beats": []
+  },
+  "dream_plaza_ground_floor": {
+    "area": "dream_plaza_ground_floor",
+    "room": "Dream Plaza entrance hall",
+    "objective": "Take the escalator to the gallery",
+    "marker": "Exits/To_dream_plaza_upper_gallery_3",
+    "target": [
+      640,
+      360
+    ],
+    "arrival": "SpawnPoints/Arrival",
+    "chapter": 7,
+    "next": "dream_plaza_upper_gallery",
+    "beats": []
+  },
+  "dream_plaza_upper_gallery": {
+    "area": "dream_plaza_upper_gallery",
+    "room": "Dream Plaza upper gallery",
+    "objective": "Follow the signs for food and entertainment",
+    "marker": "Exits/To_dream_plaza_food_entertainment_3",
+    "target": [
+      640,
+      360
+    ],
+    "arrival": "SpawnPoints/Arrival",
+    "chapter": 7,
+    "next": "dream_plaza_food_entertainment",
+    "beats": []
+  },
+  "dream_plaza_food_entertainment": {
+    "area": "dream_plaza_food_entertainment",
+    "room": "Dream Plaza food and entertainment",
+    "objective": "Take the lift to the snow park",
+    "marker": "Exits/To_dream_plaza_upper_gallery_1",
+    "target": [
+      640,
+      360
+    ],
+    "arrival": "SpawnPoints/Arrival",
+    "chapter": 7,
+    "next": "dream_plaza_snow_leisure",
+    "beats": []
+  },
+  "dream_plaza_snow_leisure": {
+    "area": "dream_plaza_snow_leisure",
+    "room": "Dream Plaza snow park",
+    "objective": "Leave the mall and head to the river",
+    "marker": "Exits/To_dream_plaza_upper_gallery",
+    "target": [
+      640,
+      360
+    ],
+    "arrival": "SpawnPoints/Arrival",
+    "chapter": 7,
+    "next": "yellow_crane_approach",
+    "beats": []
   }
 }

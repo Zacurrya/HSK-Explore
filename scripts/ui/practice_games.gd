@@ -1,8 +1,8 @@
 extends PanelContainer
-## Two optional recognition games. The deck is a snapshot, never a WordBook writer.
+## Optional sequence game. The deck is a snapshot, never a WordBook writer.
 const Ruby := preload("res://scripts/ui/pinyin_line.gd")
 const Speech := preload("res://scripts/ui/pronunciation_library.gd")
-enum Phase { MENU, PAIRS, MISMATCH, PAIRED, LISTEN, ORDER, RESULT }
+enum Phase { MENU, LISTEN, ORDER, RESULT }
 
 @onready var stops := %Stops.get_children()
 @onready var meanings := %Meanings.get_children()
@@ -11,18 +11,13 @@ var close: Callable
 var vocabulary := {}
 var route: Array = []
 var tickets: Array = []
-var matched: Array = []
-var turns := 0
-var left := -1
-var right := -1
 var picks: Array = []
 var clips: Array = []
 var next_clip := -1
 var reading := false
 
 func _ready() -> void:
-	%Pairs.pressed.connect(_start.bind(false))
-	%Echo.pressed.connect(_start.bind(true))
+	%Echo.pressed.connect(_start)
 	%Back.pressed.connect(_back)
 	%Action.pressed.connect(_advance)
 	%Replay.pressed.connect(_replay)
@@ -53,10 +48,9 @@ func _menu() -> void:
 	%Read.hide()
 	%Action.hide()
 	var locked := _deal().size() < 2
-	%Pairs.disabled = locked
 	%Echo.disabled = locked
-	%Prompt.text = "Learn two words with different meanings to unlock these games." if locked else "Play with words from your book. Scores stay in this round."
-	(%Back if locked else %Pairs).grab_focus()
+	%Prompt.text = "Learn two words with different meanings to unlock Station Echo." if locked else "Play with words from your book. Scores stay in this round."
+	(%Back if locked else %Echo).grab_focus()
 
 func _back() -> void:
 	if phase == Phase.MENU:
@@ -89,7 +83,7 @@ func _deal() -> Array:
 			break
 	return dealt
 
-func _start(echo: bool) -> void:
+func _start() -> void:
 	route = _deal()
 	if route.size() < 2:
 		_menu()
@@ -100,17 +94,12 @@ func _start(echo: bool) -> void:
 	%Board.show()
 	%Meanings.show()
 	%Back.text = "Games"
-	%Heading.text = "Station Echo" if echo else "Ticket Pairs"
-	%Action.visible = echo
+	%Heading.text = "Station Echo"
+	%Action.show()
 	for i in stops.size():
 		stops[i].visible = i < route.size()
 		meanings[i].visible = i < route.size()
-	if echo:
-		_start_echo()
-	else:
-		matched.clear()
-		turns = 0
-		_reset_pair()
+	_start_echo()
 
 func _ticket(button: Button, caption: String, enabled: bool, word := "") -> void:
 	for child in button.get_children():
@@ -128,10 +117,7 @@ func _ticket(button: Button, caption: String, enabled: bool, word := "") -> void
 			column.alignment = BoxContainer.ALIGNMENT_CENTER
 
 func _stop_pressed(i: int) -> void:
-	if phase == Phase.PAIRS and left < 0 and route[i] not in matched:
-		left = i
-		_pairs()
-	elif phase in [Phase.LISTEN,Phase.ORDER]:
+	if phase in [Phase.LISTEN,Phase.ORDER]:
 		if reading:
 			_echo_clues(i)
 			_focus_first(meanings)
@@ -140,52 +126,9 @@ func _stop_pressed(i: int) -> void:
 			_play(i)
 
 func _meaning_pressed(i: int) -> void:
-	if phase == Phase.PAIRS and right < 0 and tickets[i] not in matched:
-		right = i
-		_pairs()
-	elif phase == Phase.ORDER and tickets[i] not in picks:
+	if phase == Phase.ORDER and tickets[i] not in picks:
 		picks.append(tickets[i])
 		_order()
-
-func _reset_pair() -> void:
-	phase = Phase.PAIRS
-	left = -1
-	right = -1
-	%Action.hide()
-	%Prompt.text = "Turn over a ticket on each side. Find all the matching pairs."
-	_pairs()
-
-func _pairs() -> void:
-	if left >= 0 and right >= 0:
-		turns += 1
-		if route[left] != tickets[right]:
-			phase = Phase.MISMATCH
-			%Prompt.text = "Not a pair. Mandarin ticket %d means “%s”." % [left+1,vocabulary[route[left]][1]]
-			%Action.text = "Turn back"
-		else:
-			Sound.play("right")
-			matched.append(route[left])
-			left = -1
-			right = -1
-			%Prompt.text = "A match! Find another pair."
-			if matched.size() == route.size():
-				phase = Phase.PAIRED
-				# Line up the translations for a final, self-paced read-through.
-				tickets = route.duplicate()
-				%Prompt.text = "All pairs found! Here they are side by side."
-				%Action.text = "Play again"
-	var counter := "1 turn" if turns == 1 else "%d turns" % turns
-	%Score.text = "%d/%d pairs   ·   %s" % [matched.size(),route.size(),counter]
-	for i in route.size():
-		var show_word: bool = i == left or route[i] in matched
-		var show_meaning: bool = i == right or tickets[i] in matched
-		_ticket(stops[i],"" if show_word else "Mandarin  %d" % (i+1),left < 0 and not show_word,route[i] if show_word else "")
-		_ticket(meanings[i],vocabulary[tickets[i]][1] if show_meaning else "English  %d" % (i+1),right < 0 and not show_meaning)
-	%Action.visible = phase != Phase.PAIRS
-	if %Action.visible:
-		%Action.grab_focus()
-	else:
-		_focus_first(meanings if left >= 0 else stops)
 
 func _focus_first(buttons: Array) -> void:
 	for button in buttons:
@@ -286,10 +229,8 @@ func _result() -> void:
 
 func _advance() -> void:
 	match phase:
-		Phase.MISMATCH:
-			_reset_pair()
-		Phase.PAIRED,Phase.RESULT:
-			_start(phase == Phase.RESULT)
+		Phase.RESULT:
+			_start()
 		Phase.LISTEN:
 			_order()
 		Phase.ORDER:

@@ -805,14 +805,14 @@ position = Vector2(624, 720)
 
 [node name="To_dream_plaza_upper_gallery_1" type="Marker2D" parent="Exits"]
 position = Vector2(720, 752)
-metadata/destination = "dream_plaza_upper_gallery"
+metadata/destination = "dream_plaza_snow_leisure"
 
 [node name="To_dream_plaza_upper_gallery_1Sign" type="Label" parent="Environment"]
 offset_left = 690.0
 offset_top = 760.0
 theme_override_colors/font_color = Color(1.0000, 1.0000, 1.0000, 1)
 theme_override_font_sizes/font_size = 12
-text = "Return to upper gallery"
+text = "Lift to the snow park"
 mouse_filter = 2
 
 [node name="food_court_vendor" type="Node2D" parent="NPCs"]
@@ -850,7 +850,7 @@ metadata/dialogue_id = "wuhan.optional.dream_plaza_food_entertainment.food_court
 [node name="drink_vendor" type="Node2D" parent="NPCs"]
 position = Vector2(944, 272)
 metadata/dialogue_id = "wuhan.optional.dream_plaza_food_entertainment.drink_vendor"
-metadata/dialogue_ids = PackedStringArray("wuhan.optional.dream_plaza_food_entertainment.drink_vendor")
+metadata/dialogue_ids = PackedStringArray("wuhan.optional.dream_plaza_food_entertainment.drink_vendor", "wuhan.lesson.city.05")
 metadata/locations = PackedStringArray("Dream Plaza - food and leisure")
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/drink_vendor"]
@@ -868,12 +868,12 @@ text = "Drink vendor"
 mouse_filter = 2
 
 [node name="InteractionBubble" parent="NPCs/drink_vendor" instance=ExtResource("GreyboxBubble")]
+dialogue_id = "wuhan.lesson.city.05"
 position = Vector2(0, -84)
 kind = "blue"
-dialogue_id = "wuhan.optional.dream_plaza_food_entertainment.drink_vendor"
 interaction_offset = Vector2(0, 84)
 room_keys = PackedStringArray("dream_plaza_food_entertainment")
-metadata/draft_encounter_ids = PackedStringArray("wuhan.optional.dream_plaza_food_entertainment.drink_vendor")
+metadata/draft_encounter_ids = PackedStringArray("wuhan.optional.dream_plaza_food_entertainment.drink_vendor", "wuhan.lesson.city.05")
 
 [node name="drink_vendor" type="Marker2D" parent="Objectives"]
 position = Vector2(944, 296)
@@ -882,7 +882,7 @@ metadata/dialogue_id = "wuhan.optional.dream_plaza_food_entertainment.drink_vend
 [node name="leisure_guest" type="Node2D" parent="NPCs"]
 position = Vector2(880, 752)
 metadata/dialogue_id = "wuhan.optional.dream_plaza_food_entertainment.leisure_guest"
-metadata/dialogue_ids = PackedStringArray("wuhan.optional.dream_plaza_food_entertainment.leisure_guest")
+metadata/dialogue_ids = PackedStringArray("wuhan.optional.dream_plaza_food_entertainment.leisure_guest", "wuhan.lesson.city.06")
 metadata/locations = PackedStringArray("Dream Plaza - food and leisure")
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/leisure_guest"]
@@ -900,12 +900,12 @@ text = "Leisure guest"
 mouse_filter = 2
 
 [node name="InteractionBubble" parent="NPCs/leisure_guest" instance=ExtResource("GreyboxBubble")]
+dialogue_id = "wuhan.lesson.city.06"
 position = Vector2(0, -84)
 kind = "blue"
-dialogue_id = "wuhan.optional.dream_plaza_food_entertainment.leisure_guest"
 interaction_offset = Vector2(0, 84)
 room_keys = PackedStringArray("dream_plaza_food_entertainment")
-metadata/draft_encounter_ids = PackedStringArray("wuhan.optional.dream_plaza_food_entertainment.leisure_guest")
+metadata/draft_encounter_ids = PackedStringArray("wuhan.optional.dream_plaza_food_entertainment.leisure_guest", "wuhan.lesson.city.06")
 
 [node name="leisure_guest" type="Marker2D" parent="Objectives"]
 position = Vector2(880, 776)

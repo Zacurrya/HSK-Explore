@@ -228,29 +228,7 @@ scale = Vector2({screen/1254}, {screen/1254})
 region_enabled = true
 region_rect = Rect2(0, {sy}, 1254, {h})
 '''
-s='''[gd_scene format=3]
-
-[ext_resource type="Texture2D" path="res://assets/art/backgrounds/dongjin_pudong.png" id="E1"]
-[ext_resource type="Script" path="res://scripts/chapter_02_shanghai/river_crossing.gd" id="Script"]
-[ext_resource type="Texture2D" path="res://assets/art/cinematics/shanghai/dongjin.png" id="Boat"]
-
-[node name="Crossing" type="Node2D"]
-texture_filter = 1
-script = ExtResource("Script")
-
-[node name="Environment" type="Node2D" parent="."]
-
-[node name="Skyline" type="Sprite2D" parent="Environment"]
-texture = ExtResource("E1")
-centered = false
-scale = Vector2(0.405863, 0.405863)
-'''+marker('Environment','PanEnd',-80,0)
-s+='''
-[node name="Ferry" type="Sprite2D" parent="."]
-position = Vector2(-96, 302)
-texture = ExtResource("Boat")
-'''+marker('.','Arrival',740,269)
-(sh/'river_crossing.tscn').write_text(s)
+# The hand-authored river_crossing scene owns the live 3D ferry and camera.
 s=river('CanalRide',183,129,740,'chapter_03_suzhou/canal_challenge')
 for j in range(22):
  s+=f"""

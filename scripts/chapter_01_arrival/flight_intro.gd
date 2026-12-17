@@ -1,12 +1,8 @@
 extends Node2D
 ## Flight with a fading chapter heading. Skip or finish transitions through a fade.
 
-const CITY := preload("res://assets/art/cinematics/arrival/chapter_one.png")
-const SKY := preload("res://assets/art/cinematics/arrival/river_sky.png")
-const JET := preload("res://assets/art/cinematics/arrival/river_jet.png")
 const VIEW_SIZE := Vector2(640, 360)
 const INTRO_DURATION := 10.5
-const PLANE_WIDTH := 111.0
 const ARRIVAL_SCENE := "res://scenes/chapter_01_arrival/arrival_window.tscn"
 
 @onready var sky: TextureRect = $Sky
@@ -15,6 +11,13 @@ const ARRIVAL_SCENE := "res://scenes/chapter_01_arrival/arrival_window.tscn"
 @onready var city_authored_rect := Rect2(city.position,city.size)
 @onready var sky_authored_rect := Rect2(sky.position,sky.size)
 @onready var plane_authored_rect := Rect2(plane.position,plane.size)
+@onready var jet: Node3D = $FlightView/Jet
+@onready var gear: Node3D = $FlightView/Jet/Undercarriage
+@onready var runway: ColorRect = $Runway
+@onready var airport: Node3D = $RunwayView/Airport
+@onready var approach_start := airport.position
+@onready var jet_attitude := jet.rotation
+@onready var runway_rect := Rect2(runway.position, runway.size)
 var flight_time := 0.0
 var skyline_offset := 0.34
 @onready var heading: Control = $HUD/Heading
@@ -73,7 +76,22 @@ func _update_framing(progress: float) -> void:
 	city.position = city_authored_rect.position*factor+center_delta
 	city.position.x += (frame.x-city.size.x)*(skyline_offset-0.34)
 	plane.size = plane_authored_rect.size*factor
-	plane.position = plane_authored_rect.position*factor+center_delta
+	# Match the authored landing mark without moving the skyline or the HUD.
+	var descent := smoothstep(7.15, 9.68, flight_time)
+	var landing: Vector2 = $Touchdown.position - plane_authored_rect.size * 0.5
+	plane.position = plane_authored_rect.position.lerp(landing, descent)*factor+center_delta
+	jet.rotation.y = lerpf(jet_attitude.y, 0.0, smoothstep(2.0, 8.5, flight_time))
+	jet.rotation.x = jet_attitude.x - 0.11 * sin(PI * smoothstep(0.0, 7.0, flight_time))
+	jet.rotation.z = jet_attitude.z + 0.06 * descent * (1.0 - smoothstep(9.66, 10.12, flight_time))
+	var deployed := smoothstep(6.3, 7.22, flight_time)
+	gear.visible = deployed > 0.0
+	gear.scale.y = lerpf(0.22, 1.0, deployed)
+	runway.size = runway_rect.size*factor
+	runway.position = runway_rect.position*factor+center_delta
+	runway.modulate.a = smoothstep(7.3, 7.90, flight_time)
+	runway.visible = runway.modulate.a > 0.0
+	var roll := clampf((flight_time - 7.3) / (INTRO_DURATION - 7.3), 0.0, 1.0)
+	airport.position = approach_start.lerp($RunwayView/Rollout.position, roll)
 	sky.size = sky_authored_rect.size*factor
 	sky.position = sky_authored_rect.position*factor+center_delta
 	sky.position.x += minf(0.0,frame.x-sky.size.x)*progress

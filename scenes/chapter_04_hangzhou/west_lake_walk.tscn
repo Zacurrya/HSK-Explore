@@ -1,10 +1,12 @@
-[gd_scene load_steps=27 format=3]
+[gd_scene load_steps=28 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
 
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="GreyboxBubble"]
 
 [ext_resource type="PackedScene" path="res://scenes/chapter_04_hangzhou/parts/west_lake_terrain.tscn" id="Terrain"]
+
+[ext_resource type="PackedScene" path="res://scenes/chapter_04_hangzhou/parts/west_lake_landmarks_3d.tscn" id="LakeLandmarks3D"]
 
 [sub_resource type="RectangleShape2D" id="Rect_0"]
 size = Vector2(1088, 96)
@@ -706,6 +708,10 @@ room_keys = PackedStringArray("west_lake_walk")
 metadata/draft_encounter_ids = PackedStringArray()
 
 [node name="Terrain" parent="Environment" instance=ExtResource("Terrain")]
+
+[node name="Landmarks3D" parent="Environment" instance=ExtResource("LakeLandmarks3D")]
+position = Vector2(764, 452)
+metadata/footprint = NodePath("../../Collisions/Wall18")
 
 [node name="LakeSouthBank" type="StaticBody2D" parent="Collisions"]
 position = Vector2(336, 464)

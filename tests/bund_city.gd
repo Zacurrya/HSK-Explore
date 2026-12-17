@@ -1,7 +1,7 @@
 extends SceneTree
 ## Native city-side paths and the unchanged passenger-ferry transition.
 const BASE := "Environment/CitySide/Objectives/"
-const ROUTE_SIZE := Vector2(1920, 800)
+const ROUTE_SIZE := Vector2(1920, 1235)
 
 func _initialize() -> void:
 	call_deferred("_run")
@@ -50,23 +50,52 @@ func _run() -> void:
 	var original_location: Node2D = host.current
 	assert(game.art.room == "day_bund" and game.art.feet == Vector2(33, 250))
 	assert(host.authored_world_size() == ROUTE_SIZE)
+	assert(game.art.vertical_scroll() == 0.0, "Spawn should show the full skyline")
 	assert(host.uses_native_click_navigation())
 	assert(host.authored_collisions().size() >= 8)
 	assert(host.dialogue_node("shanghai.fact.fuzhou_books") != null)
 	var panorama := original_location.get_node("Environment/Panorama") as TextureRect
 	assert(panorama.texture.get_size() == Vector2(1920, 211) and panorama.size.x == ROUTE_SIZE.x)
 	assert(not original_location.has_node("Environment/Expansion/Environment/Panorama_640"))
+	var street := original_location.get_node("Environment/CitySide/Environment")
+	var bike := street.get_node("ProtectedCycleway") as TileMapLayer
+	var road := street.get_node("ZhongshanEastRoad") as TileMapLayer
+	var paving := original_location.get_node("Environment/Expansion/Environment/BundPaving") as TileMapLayer
+	assert(bike.tile_set == road.tile_set and bike.tile_set == paving.tile_set)
+	assert(paving.get_used_cells().size() == 60 * 5 and road.get_used_cells().size() == 60 * 8)
+	var blockers: Array[Rect2] = host.authored_collisions()
+	for column in 60:
+		var crossing := column in range(12,16) or column in range(41,45)
+		for row in 2:
+			assert(bike.get_cell_atlas_coords(Vector2i(column,row)).y == 3)
+		for row in 8:
+			var tile := road.get_cell_atlas_coords(Vector2i(column,row))
+			assert(tile.y == 2 and (tile.x == 12) == crossing)
+			var point := road.position + road.map_to_local(Vector2i(column,row))
+			var blocked := false
+			for box in blockers:
+				blocked = blocked or box.has_point(point)
+			assert(blocked != crossing, "Traffic and crossing do not match at %s" % point)
 	var hankou := landmark(host, "HankouCrossing")
 	var fuzhou := landmark(host, "FuzhouCrossing")
 	var court := landmark(host, "BookshopCourt")
 	assert(hankou == Vector2(448, 376) and fuzhou == Vector2(1376, 376))
-	assert(court == Vector2(1040, 594))
+	assert(court == Vector2(1040, 1160))
 	route(host, game.art.feet, Vector2(game.current.x, game.current.y))
 	route(host, game.art.feet, host.point("Objectives/return", Vector2(597, 290)))
 	walk(game, hankou)
+	walk(game, Vector2(hankou.x, 432))
+	walk(game, Vector2(fuzhou.x, 432))
+	walk(game, Vector2(hankou.x, 432))
 	walk(game, Vector2(hankou.x, 624))
+	walk(game, Vector2(hankou.x, 1150))
 	walk(game, court)
 	assert(game.art.vertical_scroll() > 200 and game.art.scroll() > 0)
+	walk(game, Vector2(1130, 1150))
+	var books = host.nearby_fact(game.art.feet)
+	assert(books != null and books.dialogue_id == "shanghai.fact.fuzhou_books")
+	assert(game.chapter.stage == "bund", "Optional detour advanced the story")
+	walk(game, Vector2(fuzhou.x, 1150))
 	walk(game, Vector2(fuzhou.x, 624))
 	walk(game, fuzhou)
 	game.chapter.enter("ferry_board")
