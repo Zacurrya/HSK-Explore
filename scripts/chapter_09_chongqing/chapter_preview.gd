@@ -20,6 +20,12 @@ var walking := false
 var art := {"room":"", "feet":Vector2.ZERO,"locations":null}
 var chat_primary: Button
 var nav := StreetWalk.new()
+var bike := preload("res://scripts/chapter_09_chongqing/district_moped.gd").new()
+var road_destination := ""
+var last_road_district := ""
+var journey_stage := "clock"
+@onready var compass: Polygon2D = $HUD/Compass
+
 var scopes: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(Note))
 var markers := {}
 var talkers := {}
@@ -139,7 +145,16 @@ func enter(room: String, spawn: String) -> void:
 	art.feet = locations.point("SpawnPoints/"+spawn,Vector2.INF)
 	assert(art.feet!=Vector2.INF,room+" lacks "+spawn)
 	nav.setup(locations)
+	bike.setup(self)
+	if room==bike.ROAD:
+		last_road_district = spawn
+		match spawn:
+			"from_food_lane":road_destination="to_clock" if journey_stage=="clock" else "to_hongyadong"
+			"from_clock":
+				road_destination="to_food_lane" if road_destination=="to_food_lane" else "to_hongyadong"
+			"from_hongyadong":road_destination="to_clock"
 	_liveliness(locations.current.get_node("Environment"))
+	_promenade()
 	assert(nav.clear(art.feet),room+" has obstructed spawn: "+spawn)
 	_ambience(scopes[room].bed)
 	markers.clear()
@@ -153,7 +168,9 @@ func enter(room: String, spawn: String) -> void:
 	for marker in locations.current.get_node("Exits").get_children():
 		assert(scopes[room].exits.has(marker.name),"Undocumented exit "+room+"/"+marker.name)
 		markers[String(marker.name)] = marker.position
-		_ping(marker,Color("#ffc373"))
+		# The compass gives guidance, so do not hang a permanent beacon on
+		# every road exit. Existing preview rooms retain their current UI.
+		if room!=bike.ROAD:_ping(marker,Color("#ffc373"))
 	for key in ["RevealPoint"]+scopes[room].get("fixtures",{}).keys():
 		var point: Marker2D = locations.current.get_node_or_null("EncounterAnchors/"+key)
 		if point!=null:
@@ -174,6 +191,29 @@ func _ping(marker: Marker2D, color: Color) -> void:
 	chevron.name = "PreviewChevron"
 	chevron.z_index = 4
 	marker.add_child(chevron)
+
+func _promenade() -> void:
+	var hosts: Node = locations.current.get_node_or_null("Promenades")
+	if not is_instance_valid(hosts):return
+	for endpoint in hosts.get_children():
+		var actor: Node2D = locations.current.get_node("NPCs/"+String(endpoint.name))
+		var pic: Sprite2D = actor.get_node("Sprite")
+		var home := actor.position
+		var far:Vector2 = endpoint.position
+		var duration := home.distance_to(far)/35.0
+		var horiz := absf(home.x-far.x)>absf(home.y-far.y)
+		var forward := (3 if far.x>home.x else 1) if horiz else (0 if far.y>home.y else 2)
+		var back := (1 if forward==3 else 3) if horiz else (2 if forward==0 else 0)
+		var loop := actor.create_tween().set_loops()
+		loop.tween_interval(1.0+fposmod(home.x,.91))
+		loop.tween_callback(func():pic.region_rect.position.x=forward*64)
+		loop.tween_property(actor,"position",far,duration)
+		loop.tween_interval(1.1)
+		loop.tween_callback(func():pic.region_rect.position.x=back*64)
+		loop.tween_property(actor,"position",home,duration)
+		var gait := pic.create_tween().set_loops()
+		gait.tween_property(pic,"position:y",-28,.21)
+		gait.tween_property(pic,"position:y",-27,.21)
 
 # Authored sprites only. No procedural scenery or moving collision bounds.
 func _liveliness(environment: Node) -> void:
@@ -206,7 +246,8 @@ func _process(dt: float) -> void:
 		dir += stick.direction
 		if dir.length()>.04:pending=""
 		var pos:Vector2 = art.feet
-		art.feet = nav.step(pos,dir,dt)
+		var input_nav = bike.lanes if bike.mounted else nav
+		art.feet = input_nav.step(pos,dir,dt)
 		var moved:Vector2 = art.feet-pos
 		if not moved.is_zero_approx():
 			facing = (3 if moved.x>0 else 1) if absf(moved.x)>absf(moved.y) else (0 if moved.y>0 else 2)
@@ -214,8 +255,10 @@ func _process(dt: float) -> void:
 		else:
 			frame_distance=0
 		frame()
+		bike.frame(self,dt)
+		compass.update_guide(self,input_nav,goal_key(),dt)
 		refresh()
-		if not pending.is_empty() and nav.path.is_empty():
+		if not pending.is_empty() and input_nav.path.is_empty():
 			var used := pending
 			pending = ""
 			if art.feet.distance_to(anchor(used))<radius(used):use(used)
@@ -234,16 +277,57 @@ func frame() -> void:
 	var dim:Vector2 = locations.authored_world_size()
 	# Let a traveller taking the central path see the whole clock above them.
 	var aim_y := 218.0
+	if art.room==bike.ROAD:
+		aim_y = 215 if bike.mounted else 211
 	if art.room=="cq_jiefangbei":
 		aim_y = lerpf(235,333,smoothstep(0.0,135.0,minf(p.x-180,854-p.x)))
 	$Street.position = -(p-Vector2(320,aim_y)).clamp(Vector2.ZERO,(dim-Vector2(640,360)).max(Vector2.ZERO)).round()
 	traveller.position = p.round()
 	player.frame_coords = Vector2i(facing,int(frame_distance/12.0)%4)
 
+func goal_key() -> String:
+	if art.room==bike.ROAD:
+		if not bike.mounted:return road_destination
+		var exit_bays := {"to_food_lane":"shibati","to_clock":"jiefangbei","to_hongyadong":"cangbai"}
+		return "park_"+exit_bays.get(road_destination,"jiefangbei")
+	match art.room:
+		"cq_jiaochangkou_upper":return "to_shibati" if not saw_view else "to_liziba"
+		"cq_shibati_lower":return "to_food_lane" if not saw_view else "to_jiaochangkou"
+		"cq_food_lane":
+			return "to_shibati" if saw_view else ("to_jiefangbei" if food.completed(self,"cook_listen_order") else "to_hotpot_shop")
+		"cq_hotpot_shop":
+			if food.completed(self,"share_hotpot"):return "to_food_lane"
+			if food.completed(self,"serve_two_tables"):return "hotpot_seat"
+			if food.completed(self,"cook_listen_order"):return "serve_two_tables"
+			return "cook_listen_order"
+		"cq_jiefangbei":
+			return "to_inn" if saw_view and inn.stage<inn.Stay.CHECKED_OUT else ("to_food_lane" if saw_view else "to_hongyadong")
+		"cq_hongyadong_upper":return "to_jiefangbei" if saw_view else "to_riverfront"
+		"cq_hongyadong_river":return "to_upper" if saw_view else "RevealPoint"
+		"cq_inn_lobby":
+			if inn.stage in [inn.Stay.VISITOR,inn.Stay.MORNING]:return "inn_desk"
+			return "inn_lift" if inn.stage==inn.Stay.CHECKED_IN else "inn_front"
+		"cq_clock_room":return "sleep" if inn.stage==inn.Stay.CHECKED_IN else "down_to_desk"
+		"cq_bayi_lane":
+			if inn.stage==inn.Stay.CARRYING:return "share_buns"
+			return "back_square" if inn.stage==inn.Stay.SHARED else "breakfast"
+	return ""
+
+func goal_anchor(key:String) -> Vector2:
+	if key.begins_with("park_"):return bike.point(self,key.trim_prefix("park_"),"Parking")
+	return anchor(key)
+
 func radius(key: String) -> float:
+	if key=="mount":return 29.0
+	if key=="park":return bike.GARAGE_RADIUS
 	return USE_RADIUS if markers.has(key) and not talkers.has(key) else 49.0
 
 func anchor(key: String) -> Vector2:
+	if bike.is_road(self):
+		if key=="mount":return bike.parked_access(self)
+		if key=="park":
+			var near:String = bike.nearest_bay(self)
+			return bike.point(self,near,"Parking") if not near.is_empty() else Vector2.INF
 	if markers.has(key):return markers[key]
 	if key=="walk_food_lane":
 		var guide: Node2D = locations.current.get_node_or_null("NPCs/Guide")
@@ -252,6 +336,10 @@ func anchor(key: String) -> Vector2:
 
 func verbs() -> Dictionary:
 	var out := {}
+	if bike.mounted:
+		if not bike.nearest_bay(self).is_empty():out.park = "Park and get off"
+		return out
+	if bike.is_road(self):out.mount = "Get on the moped"
 	for key in scopes[art.room].exits:
 		out[key] = scopes[art.room].exits[key][1 if key=="to_liziba" else 2]
 	for key in talkers:out[key] = scopes[art.room].locals[key][1]
@@ -270,6 +358,11 @@ func verbs() -> Dictionary:
 	return out
 
 func refresh() -> void:
+	if bike.mounted:
+		active = "park" if not bike.nearest_bay(self).is_empty() else ""
+		action.visible = not active.is_empty()
+		if action.visible:action.text = ("" if touch else "E   ")+"Park and get off"
+		return
 	active = food.update_prompts(self)
 	var closest:float = art.feet.distance_to(anchor(active)) if not active.is_empty() else INF
 	for key in markers:
@@ -281,11 +374,21 @@ func refresh() -> void:
 		if d<radius(key) and d<closest:
 			active = key
 			closest = d
+	if bike.is_road(self):
+		var distance:float=art.feet.distance_to(bike.parked_access(self))
+		if distance<radius("mount") and distance<closest:active="mount"
 	action.visible = not active.is_empty()
 	if action.visible:action.text = ("" if touch else "E   ")+verbs()[active]
 
 func tap(at: Vector2) -> void:
 	var position_on_map: Vector2 = at-$Street.position
+	# Tapping a painted bay drives up to it without dismounting automatically.
+	# A press on the action removes control from neither the rider nor a path.
+	var input_nav = bike.lanes if bike.mounted else nav
+	if bike.mounted:
+		pending = ""
+		input_nav.target(art.feet,position_on_map,false)
+		return
 	var best := TAP_RADIUS
 	pending = ""
 	for key in verbs():
@@ -301,7 +404,7 @@ func tap(at: Vector2) -> void:
 		if d<best:
 			pending = key
 			best = d
-	if not nav.target(art.feet,anchor(pending) if not pending.is_empty() else position_on_map,not pending.is_empty()):
+	if not input_nav.target(art.feet,anchor(pending) if not pending.is_empty() else position_on_map,not pending.is_empty()):
 		pending = ""
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -327,6 +430,18 @@ func interact() -> void:
 	if mode=="street" and not active.is_empty():use(active)
 
 func use(key: String) -> void:
+	if bike.mounted:
+		if key=="park":bike.dismount(self)
+		return
+	if key=="mount":
+		bike.mount(self)
+		return
+	if key=="to_clock" and bike.is_road(self):
+		journey_stage="hongyadong"
+		enter("cq_jiefangbei","from_hongyadong" if last_road_district=="from_hongyadong" else "from_food_lane")
+		return
+	if key=="to_food_lane" and art.room=="cq_jiefangbei":road_destination="to_food_lane"
+	if key=="to_hongyadong" and art.room=="cq_jiefangbei":road_destination="to_hongyadong"
 	if inn.interact(self,key):return
 	if scopes[art.room].exits.has(key):
 		var exit: Array = scopes[art.room].exits[key]
@@ -450,8 +565,14 @@ func _hud() -> void:
 	elif art.room=="cq_hongyadong_river" and saw_view:
 		goal = "Take in the view or return to the upper street."
 	$HUD/Header/Goal.text = inn.goal(self,goal)
+	if art.room==bike.ROAD:
+		var goal_title := {"to_clock":"the clock square","to_hongyadong":"Hongyadong","to_food_lane":"the food lane"}
+		var place:String=goal_title.get(road_destination,"your next stop")
+		$HUD/Header/Goal.text = ("Follow the lanes to %s. Park at a P sign." if bike.mounted else "Walk to %s or take your moped from its P bay.") % place
 	stick.visible = touch
 	frame()
+	bike.frame(self,0.0)
+	compass.update_guide(self,bike.lanes if bike.mounted else nav,goal_key(),1.0)
 	refresh()
 
 func _drop_cards() -> void:
@@ -468,6 +589,8 @@ func _clear() -> void:
 	_bed_volume(-29.0)
 	pending = ""
 	nav.path.clear()
+	bike.lanes.path.clear()
+	compass.hide()
 	action.hide()
 	stick.hide()
 

@@ -29,7 +29,7 @@
     "exits":{
       "to_shibati":["cq_shibati_lower","from_food_lane","Go back to Shibati"],
       "to_hotpot_shop":["cq_hotpot_shop","from_food_lane","Enter the hotpot shop"],
-      "to_jiefangbei":["cq_jiefangbei","from_food_lane","Walk to Jiefangbei","Up past the last food stall, a clock tower rises above the stalls. You follow the crowd to the pedestrian square."]
+      "to_jiefangbei":["cq_yuzhong_roads","from_food_lane","Out to the Yuzhong roads"]
     }
   },
   "cq_hotpot_shop": {
@@ -47,9 +47,9 @@
       "supper_guest":["Family","Chat at the food stall"]
     },
     "exits":{
-      "to_food_lane":["cq_food_lane","from_jiefangbei","Back to Shibati","The smell of chilli oil leads you back down to the food lane."],
+      "to_food_lane":["cq_yuzhong_roads","from_clock","Road back to Shibati"],
       "to_inn":["cq_inn_lobby","from_plaza","Enter the inn"],
-      "to_hongyadong":["cq_hongyadong_upper","from_jiefangbei","Walk to Hongyadong","You leave the square for Cangbai Road. The lights are coming on above the Jialing River."]
+      "to_hongyadong":["cq_yuzhong_roads","from_clock","Road towards Hongyadong"]
     }
   },
   "cq_inn_lobby": {
@@ -89,7 +89,7 @@
     "bed":"city",
     "locals":{"BalconyView":["Photographer","Look from the balcony","PHOTOGRAPHER","You walked in at street level, right? We’re on floor eleven. Take the lift down to the first floor and you’ll step outside onto another street."]},
     "exits":{
-      "to_jiefangbei":["cq_jiefangbei","from_hongyadong","Back to Jiefangbei","Follow Cangbai Road back towards the clock."],
+      "to_jiefangbei":["cq_yuzhong_roads","from_hongyadong","Back to Cangbai Road"],
       "to_riverfront":["cq_hongyadong_river","from_upper","Take the lift to 1F","From Cangbai Road, ride down to the riverside entrance on Jiabin Road."]
     }
   },
@@ -99,5 +99,47 @@
     "bed":"waterfront",
     "locals":{"bridge_sketch":["Artist","Look at the sketch","SKETCH ARTIST","The bridge beside the lights? That’s Qiansimen, across the Jialing. When I draw this place, I start with the cables and work my way down to the water."]},
     "exits":{"to_upper":["cq_hongyadong_upper","from_riverfront","Take the lift to 11F"]}
+  },
+  "cq_yuzhong_roads": {
+    "title": "Yuzhong · Local roads",
+    "goal": "Follow the pavements or ride between the marked parking bays.",
+    "bed": "city",
+    "locals": {
+      "road_help": [
+        "Mechanic",
+        "Talk to the mechanic",
+        "MECHANIC",
+        "There’s your moped. Ride on the marked roads, and look for the P signs when you want to get off. The stairs are quicker on foot."
+      ],
+      "road_corners": [
+        "CrossingLocal",
+        "Talk to the local",
+        "LOCAL",
+        "You can cut across to the clock here or take the longer road past the tea stall. The alleys off the main road are for people on foot."
+      ],
+      "road_tea": [
+        "TeaStall",
+        "Talk to the tea seller",
+        "TEA SELLER",
+        "If you’re going to the river, follow the tea stalls all the way to Cangbai Road. Leave your bike at the last bay: the lift won’t take it."
+      ]
+    },
+    "exits": {
+      "to_food_lane": [
+        "cq_food_lane",
+        "from_jiefangbei",
+        "Walk to the Shibati food lane"
+      ],
+      "to_clock": [
+        "cq_jiefangbei",
+        "from_food_lane",
+        "Walk into the clock square"
+      ],
+      "to_hongyadong": [
+        "cq_hongyadong_upper",
+        "from_jiefangbei",
+        "Walk to Hongyadong"
+      ]
+    }
   }
 }

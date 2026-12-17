@@ -4,6 +4,8 @@
 [ext_resource type="Script" path="res://scripts/journey/location_host.gd" id="Location"]
 [ext_resource type="PackedScene" path="res://scenes/ui/touch_joystick.tscn" id="Stick"]
 
+[ext_resource type="Script" path="res://scripts/chapter_09_chongqing/route_compass.gd" id="Compass"]
+
 [sub_resource type="StyleBoxFlat" id="Overlay"]
 bg_color = Color(0.044,0.080,0.123,0.93)
 corner_radius_top_left = 4
@@ -72,6 +74,19 @@ theme_override_font_sizes/font_size = 13
 theme_override_styles/normal = SubResource("Overlay")
 
 [node name="Stick" parent="HUD" instance=ExtResource("Stick")]
+
+[node name="Compass" type="Polygon2D" parent="HUD"]
+visible = false
+z_index = 1
+polygon = PackedVector2Array(-11,-8, 11,0, -11,8, -6,0)
+color = Color(1, 0.761, 0.408, 1)
+script = ExtResource("Compass")
+
+[node name="Outline" type="Line2D" parent="HUD/Compass"]
+z_index = -1
+points = PackedVector2Array(-11,-8, 11,0, -11,8, -6,0, -11,-8)
+width = 3.5
+default_color = Color(0.09, 0.13, 0.185, 1)
 
 [node name="Interface" type="Control" parent="HUD"]
 offset_right = 640.0

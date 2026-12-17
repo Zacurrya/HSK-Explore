@@ -2,18 +2,22 @@ extends RefCounted
 ## Both input modes use native collision rectangles and the same foot clearance.
 const GRID_STEP := 8
 const PACE := 149.0
+var pace := PACE
+var require_surface := false
 var path := PackedVector2Array()
 var grid := AStarGrid2D.new()
 var bounds := Rect2()
 var walls: Array[Rect2] = []
 var surfaces: Array[Rect2] = []
 
-func setup(host) -> void:
+func setup(host, mode := "Walkable", speed := PACE) -> void:
+	pace = speed
+	require_surface = mode!="Walkable"
 	path.clear()
 	var size: Vector2 = host.authored_world_size()
 	bounds = Rect2(Vector2(6,25),size-Vector2(12,31))
 	walls = host.authored_collisions()
-	surfaces = host.region_rects("Walkable")
+	surfaces = host.region_rects(mode)
 	grid.region = Rect2i(0,0,ceili(size.x/GRID_STEP),ceili(size.y/GRID_STEP))
 	grid.cell_size = Vector2.ONE*GRID_STEP
 	grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
@@ -29,7 +33,7 @@ func clear(point:Vector2) -> bool:
 		if box.grow(5).has_point(point):
 			return false
 	if surfaces.is_empty():
-		return true
+		return not require_surface
 	for box in surfaces:
 		if box.has_point(point):return true
 	return false
@@ -48,16 +52,18 @@ func _nearest(at:Vector2, radius:int) -> Vector2i:
 				best=id
 	return best
 
-func target(feet:Vector2, at:Vector2, interactive:bool) -> bool:
-	path.clear()
+func route(feet:Vector2, at:Vector2, interactive:=true) -> PackedVector2Array:
 	var a := _nearest(feet,2)
 	var b := _nearest(at,4 if interactive else 8)
-	if a.x<0 or b.x<0:return false
-	path = grid.get_point_path(a,b)
+	if a.x<0 or b.x<0:return []
+	return grid.get_point_path(a,b)
+
+func target(feet:Vector2, at:Vector2, interactive:bool) -> bool:
+	path = route(feet,at,interactive)
 	return not path.is_empty()
 
 func step(feet:Vector2, direction:Vector2, dt:float) -> Vector2:
-	var budget := PACE*minf(dt,.09)
+	var budget := pace*minf(dt,.09)
 	if not direction.is_zero_approx():
 		path.clear()
 		var axis := direction.normalized()

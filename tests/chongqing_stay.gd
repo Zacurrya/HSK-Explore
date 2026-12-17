@@ -108,7 +108,12 @@ func run() -> void:
 	press("Continue")
 	await room("cq_jiefangbei")
 	use("to_hongyadong")
-	press("Continue")
+	await room("cq_yuzhong_roads")
+	# The bike is still by Shibati since we entered the lodging standalone.
+	# Cangbai has a continuous pedestrian route, without summoning another.
+	assert(game.bike.bay=="shibati" and not game.bike.mounted)
+	walk(game.anchor("to_hongyadong"))
+	use("to_hongyadong")
 	await room("cq_hongyadong_upper")
 	assert(game.book.records==story and FileAccess.get_file_as_bytes(SAVE)==saved)
 	print("Chongqing stay OK: plaza, key, window, dawn, breakfast, balcony. Unchanged save. Frames: ",captures)

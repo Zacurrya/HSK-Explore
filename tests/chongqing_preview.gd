@@ -78,6 +78,33 @@ func use(key: String) -> void:
 		if game.mode!="street":break
 	print("Used ", key, ": ", game.mode," ",game.art.room)
 
+func ride(to:Vector2) -> void:
+	assert(game.bike.mounted and game.bike.lanes.clear(to))
+	assert(game.bike.lanes.target(game.art.feet,to,true))
+	for i in 1050:
+		game._process(.033)
+		if game.bike.lanes.path.is_empty():break
+	assert(game.bike.mounted and game.art.feet.distance_to(to)<13.0,
+		str([game.art.room,game.art.feet,to]))
+
+func mount() -> void:
+	walk(game.anchor("mount"))
+	assert(game.active=="mount")
+	game.action.pressed.emit()
+	assert(game.bike.mounted and not game.player.visible)
+	assert(game.bike.rider_visual.visible)
+	assert(game.bike.lanes.clear(game.art.feet))
+	assert(not game.bike.parked_visual.visible)
+
+func dismount(bay:String) -> void:
+	ride(game.bike.point(game,bay,"Parking"))
+	assert(game.active=="park")
+	game.action.pressed.emit()
+	assert(not game.bike.mounted and game.bike.bay==bay)
+	assert(game.player.visible and game.bike.parked_visual.visible)
+	assert(game.nav.clear(game.art.feet))
+	assert(not game.bike.lanes.clear(game.art.feet))
+
 func run() -> void:
 	if OS.get_environment("PUDONG_TEST")!="1" or FileAccess.file_exists(SAVE):
 		quit(2)
@@ -227,7 +254,61 @@ func run() -> void:
 	use("to_food_lane")
 	await room("cq_food_lane")
 	use("to_jiefangbei")
+	await room("cq_yuzhong_roads")
+	assert(game.bed_key=="city" and game.locations.authored_world_size()==Vector2(2240,992))
+	use("road_help")
 	press("Continue")
+	walk(game.anchor("mount"))
+	await snap("14f_moped_stand")
+	assert(game.compass.visible)
+	mount()
+	await snap("14g_moped_mounted")
+	var road = game.bike.lanes
+	var route: PackedVector2Array = road.route(game.art.feet,game.goal_anchor(game.goal_key()))
+	var distance := 0.0
+	for i in range(1,route.size()):distance += route[i].distance_to(route[i-1])
+	assert(distance>950.0,"The plaza road should exceed 950 px: actual %s" % distance)
+	assert(not road.clear(game.anchor("to_clock")) and not game.verbs().has("to_clock"))
+	assert(not game.nav.clear(Vector2(347,485)) and road.clear(Vector2(347,485)))
+	var original_point:Vector2=game.art.feet
+	if game.touch:
+		var start_touch := InputEventScreenTouch.new()
+		start_touch.index = 2
+		start_touch.position = game.stick.size*.5
+		start_touch.pressed = true
+		game.stick._gui_input(start_touch)
+		var drag := InputEventScreenDrag.new()
+		drag.index = 2
+		drag.position = game.stick.get_global_transform_with_canvas()*(game.stick.size*.5+Vector2(0,-27))
+		game.stick._input(drag)
+		for i in 8:game._process(.034)
+		start_touch.pressed = false
+		game.stick._input(start_touch)
+	else:
+		Input.action_press("ui_up")
+		for i in 8:game._process(.034)
+		Input.action_release("ui_up")
+	assert(game.art.feet.y<original_point.y-25.0)
+	assert(game.bike.rider_visual.frame_coords.x==2)
+	ride(Vector2(573,487))
+	await snap("14h_moped_junction")
+	ride(Vector2(586,355))
+	assert(game.compass.course.y<-.5)
+	assert(game.compass.waypoint.is_finite() and game.compass.SAFE_AREA.has_point(game.compass.position))
+	assert(game.compass._clear_ray(road,game.art.feet,game.compass.waypoint))
+	await snap("14j_moped_turn")
+	ride(Vector2(690,275))
+	assert(game.compass.course.x>.55)
+	await snap("14k_moped_orbit")
+	game.use("to_food_lane") # No shortcuts from a mounted state.
+	assert(game.art.room=="cq_yuzhong_roads" and game.bike.mounted)
+	ride(Vector2(925,270))
+	assert(game.active.is_empty())
+	game.use("park")
+	assert(game.bike.mounted)
+	dismount("jiefangbei")
+	await snap("14m_moped_parked")
+	use("to_clock")
 	await room("cq_jiefangbei")
 	assert(game.bed_key=="city")
 	await snap("14c_square_entry")
@@ -242,8 +323,17 @@ func run() -> void:
 	use("supper_guest")
 	press("Continue")
 	use("to_hongyadong")
-	press("Continue")
+	await room("cq_yuzhong_roads")
+	assert(game.bike.bay=="jiefangbei" and not game.bike.mounted)
+	mount()
+	ride(Vector2(1634,266))
+	await snap("14n_upper_road")
+	ride(Vector2(1995,574))
+	await snap("14p_cangbai")
+	dismount("cangbai")
+	use("to_hongyadong")
 	await room("cq_hongyadong_upper")
+	assert(not game.bike.mounted and not is_instance_valid(game.bike.parked_visual))
 	await snap("15_hongyadong_upper")
 	use("BalconyView")
 	press("Continue")
@@ -274,10 +364,18 @@ func run() -> void:
 	use("to_upper")
 	await room("cq_hongyadong_upper")
 	use("to_jiefangbei")
+	await room("cq_yuzhong_roads")
+	assert(game.bike.bay=="cangbai")
+	mount()
+	ride(Vector2(1984,748))
+	dismount("halfway")
+	use("road_tea")
 	press("Continue")
-	await room("cq_jiefangbei")
+	mount()
+	ride(Vector2(1299,740))
+	await snap("21_moped_evening_return")
+	dismount("shibati")
 	use("to_food_lane")
-	press("Continue")
 	await room("cq_food_lane")
 	use("to_shibati")
 	await room("cq_shibati_lower")
@@ -287,7 +385,7 @@ func run() -> void:
 	await room("cq_liziba_viewpoint")
 	assert(game.book.records==ledger)
 	assert(FileAccess.get_file_as_bytes(SAVE)==immutable)
-	print("Connected Chongqing: both station/street handoffs, playable change of level, courier, retries, two tables and dinner, plaza, photo normal or skipped, full return; unchanged save. Captures: ",captures)
+	print("Connected Chongqing: rail and street handoffs, dinner, moped parking, independent sidewalk navigation, compass turns, plaza and photo, reverse path; unchanged save. Captures: ",captures)
 	# Do not quit on the same audio mix as the final station cross-fade.
 	Engine.time_scale = original_delta
 	game.ambience.stop()
