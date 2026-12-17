@@ -1,6 +1,8 @@
 extends SceneTree
 ## Geometry/priority and native walking behaviour. No permanent save.
 const Host := preload("res://scripts/journey/location_host.gd")
+const Riders := preload("res://tools/build_cycle_rider_atlas.gd")
+const RIDER_ATLAS := "res://assets/art/vehicles/shanghai_cycle_riders.png"
 
 func _initialize() -> void:
 	call_deferred("_run")
@@ -23,6 +25,7 @@ func _run() -> void:
 	var east := traffic.get_node("East/YellowCourier") as PathFollow2D
 	var west := traffic.get_node("West/BlueCourierWest") as PathFollow2D
 	assert(east.get_parent().position.y == 451 and west.get_parent().position.y == 419)
+	_check_profile_atlas(traffic)
 	var p0 := east.position.x
 	var p1 := west.position.x
 	assert(absf(p0-355.0)<6 and absf(p1-176.0)<6,str([p0,p1,east.progress,west.progress]))
@@ -59,8 +62,40 @@ func _run() -> void:
 	game.chapter.enter("cycle")
 	var cycle = host.current.get_node("Environment/CycleLaneTraffic")
 	assert(cycle.crossings.is_empty())
+	_check_profile_atlas(cycle)
 	assert(game.art.mounted_bike == 0)
 	game.chapter.enter("ferry_board")
 	assert(game.art.room == "day_bund" and game.art.mounted_bike == -1)
-	print("Cycle traffic followed both lanes, yielded at both zebra crossings, maintained rider spacing and left both player routes open")
+	print("Cycle traffic used the preserved face in both directions, followed both lanes, yielded at zebra crossings and left both player routes open")
+	game._clear()
+	game.queue_free()
+	await create_timer(.7).timeout
 	quit()
+
+
+func _check_profile_atlas(traffic: Node2D) -> void:
+	for lane in traffic.get_children():
+		var west: bool = lane.name=="West"
+		for child in lane.get_children():
+			var sprite := child.get_node("Rider") as Sprite2D
+			assert(sprite.texture.resource_path==RIDER_ATLAS)
+			assert(sprite.texture.get_size()==Vector2(384,160))
+			assert(sprite.hframes==4 and sprite.vframes==2 and not sprite.flip_h)
+			assert(sprite.position==Vector2(0,-36))
+			assert((sprite.frame>=4) == west)
+			assert(sprite.get_rect().size==Vector2(96,80))
+	var sample := (traffic.get_child(0).get_child(0).get_node("Rider") as Sprite2D).texture.get_image()
+	assert(sample.detect_alpha()==Image.ALPHA_BLEND)
+	for row in 2:
+		for index in 4:
+			var west := row==1
+			var profile := Riders.profile(index,west)
+			var origin := Vector2i(index*96,row*80)+Riders.profile_position(west)
+			var unchanged := 0
+			for y in range(23,32):
+				for x in (range(0,17) if west else range(25,42)):
+					var at := Vector2i(x,y)
+					var color := profile.get_pixelv(at)
+					if color.a==1.0 and color==sample.get_pixelv(origin+at):
+						unchanged += 1
+			assert(unchanged>20,str([index,west,unchanged]))

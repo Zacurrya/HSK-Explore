@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" path="res://scenes/chapter_09_chongqing/parts/hongyadong_upper_streetset.tscn" id="StreetSet"]
 [ext_resource type="TileSet" path="res://assets/tilesets/chongqing_streets.tres" id="StreetTiles"]
 [ext_resource type="Texture2D" path="res://assets/art/backgrounds/chongqing/cangbai_dusk.png" id="Sky"]
+[ext_resource type="PackedScene" path="res://scenes/chapter_09_chongqing/parts/hongyadong_upper_skyline.tscn" id="Skyline"]
 [ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="CqFont"]
 
 [sub_resource type="StyleBoxFlat" id="Plaque"]
@@ -57,9 +58,11 @@ metadata/authored_chongqing_elevation = true
 
 [node name="Environment" type="Node2D" parent="."]
 
-[node name="PaintedDistantCity" type="Sprite2D" parent="Environment"]
+[node name="SkyAndRiverAtmosphere" type="Sprite2D" parent="Environment"]
 centered = false
 texture = ExtResource("Sky")
+
+[node name="SkylineAssets" parent="Environment" instance=ExtResource("Skyline")]
 
 [node name="JialingBelowTheBalcony" type="TileMapLayer" parent="Environment"]
 position = Vector2(0,407)

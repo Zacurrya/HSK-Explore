@@ -1,6 +1,6 @@
 """Paint Yu Garden's 32px zero-gutter source 2. Run explicitly with Pillow.
 
-Only writes the new PNG and key. Tile coordinates are a stable contract with the
+Writes the atlas, key, and sculpted end ornament. Tile coordinates are a stable contract with the
 TileSet and the saved scene; the old atlas sources are deliberately untouched.
 """
 from pathlib import Path
@@ -444,8 +444,8 @@ for x in range(W):
 # Relief details are original pixels, rather than a photo cutout. The real
 # Cloud-Piercing Dragon has two long nose whiskers, a single dominant eye in
 # profile, neat tooth rows, swept antlers and ridged, fan-shaped mane locks.
-# Paint over the existing broad crest separately so the body, plaster, and
-# tile at the other end still match the neighboring moon-gate piece.
+# The head is a separate ornament so it can project beyond the end of the
+# wall without occupying a neighboring atlas cell or altering the wall body.
 def carved_dragon_head():
     low = "#243041"
     edge = "#2e3e4e"
@@ -562,8 +562,13 @@ def carved_dragon_head():
     d.point((19,24),fill=ridge)
 
 
-carved_dragon_head()
 finish()
+# Keep this at the size of the drawn coordinates, including the whiskers.
+# A native Sprite2D below the wall's foot-sort group owns its world position.
+img = Image.new("RGBA", (100, 64))
+d = ImageDraw.Draw(img)
+carved_dragon_head()
+img.save(ART.parent / "props" / "yu_garden_dragon_head.png", optimize=True)
 
 # Halls' Dragon Wall ends immediately against this particular moon gate.
 # Join its cap and upper plaster on the gate's left shoulder only. Keep the

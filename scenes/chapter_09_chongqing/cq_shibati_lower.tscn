@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" path="res://scenes/chapter_09_chongqing/parts/shibati_lower_streetset.tscn" id="StreetSet"]
 [ext_resource type="TileSet" path="res://assets/tilesets/chongqing_streets.tres" id="StreetTiles"]
 [ext_resource type="Texture2D" path="res://assets/art/backgrounds/chongqing/shibati_ridge.png" id="Sky"]
+[ext_resource type="PackedScene" path="res://scenes/chapter_09_chongqing/parts/shibati_lower_skyline.tscn" id="Skyline"]
 [ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="CqFont"]
 [ext_resource type="Texture2D" path="res://assets/art/backgrounds/chongqing/shibati_terrain.png" id="Slope"]
 
@@ -73,9 +74,11 @@ metadata/authored_chongqing_elevation = true
 
 [node name="Environment" type="Node2D" parent="."]
 
-[node name="PaintedDistantCity" type="Sprite2D" parent="Environment"]
+[node name="SkyAndRiverAtmosphere" type="Sprite2D" parent="Environment"]
 centered = false
 texture = ExtResource("Sky")
+
+[node name="SkylineAssets" parent="Environment" instance=ExtResource("Skyline")]
 
 [node name="PaintedHillside" type="Sprite2D" parent="Environment"]
 centered = false

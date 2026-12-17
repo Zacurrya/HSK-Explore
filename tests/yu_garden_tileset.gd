@@ -85,6 +85,10 @@ func _test() -> void:
 				var id := [name,cell]
 				assert(not layered.has(id),str(id))
 				layered[id] = layer
+		for spec in item.get("sprites",[]):
+			var ornament := object.get_node(spec.name) as Sprite2D
+			assert(ornament.texture.resource_path==spec.texture and not ornament.centered,spec.name)
+			assert(ornament.position==Vector2(spec.at[0],spec.at[1]),spec.name)
 		for index in item.get("signs",[]):
 			assert(object.has_node("Sign"+str(int(index))),item.name)
 	for layer in garden.get_node("Environment").get_children():

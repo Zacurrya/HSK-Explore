@@ -576,6 +576,7 @@ def write_level(key):
 [ext_resource type="PackedScene" path="{terrain}" id="StreetSet"]
 [ext_resource type="TileSet" path="res://assets/tilesets/chongqing_streets.tres" id="StreetTiles"]
 [ext_resource type="Texture2D" path="res://assets/art/backgrounds/chongqing/{sky}.png" id="Sky"]
+[ext_resource type="PackedScene" path="res://scenes/chapter_09_chongqing/parts/{key}_skyline.tscn" id="Skyline"]
 [ext_resource type="FontFile" path="{FONT}" id="CqFont"]{terrain_ref}
 
 [sub_resource type="StyleBoxFlat" id="Plaque"]
@@ -600,9 +601,11 @@ metadata/authored_chongqing_elevation = true
 
 [node name="Environment" type="Node2D" parent="."]
 
-[node name="PaintedDistantCity" type="Sprite2D" parent="Environment"]
+[node name="SkyAndRiverAtmosphere" type="Sprite2D" parent="Environment"]
 centered = false
 texture = ExtResource("Sky")
+
+[node name="SkylineAssets" parent="Environment" instance=ExtResource("Skyline")]
 
 '''
     if key=="hongyadong_river":

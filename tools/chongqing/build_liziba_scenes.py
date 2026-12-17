@@ -424,12 +424,12 @@ color = Color(0.23,0.27,0.27,1)
         x,y=pos
         t+=marker("Exits",name,x,y,q)
     for i,(tag,x,y,w,label) in enumerate(hints_signs[id]):
-        t+=sign(tag,x,y,w,plate,label,h=29,size=10 if i>0 else 11)
+        t+=sign(tag,x,y,w,plate,label,h=21 if tag=="TrainFilm" else 29,size=9 if tag=="TrainFilm" else (10 if i>0 else 11))
     for details in roles: t+=actor(*details)
     (SC/(id+".tscn")).write_text(t.rstrip()+"\n")
 
 hints_signs={
- "cq_liziba_viewpoint":[("StreetRailID",16,41,198,"2  ·  李子坝 LIZIBA STATION"),("Jialing",17,144,134,"嘉陵江 · JIALING RIVER"),("StairWay",434,139,96,"楼梯 · STAIRS"),("LiftWay",526,139,101,"电梯 · LIFT  ↑")],
+ "cq_liziba_viewpoint":[("StreetRailID",16,41,198,"2  ·  李子坝 LIZIBA STATION"),("Jialing",17,144,134,"嘉陵江 · JIALING RIVER"),("TrainFilm",57,176,124,"看火车  •  WATCH TRAIN"),("StairWay",434,139,96,"楼梯 · STAIRS"),("LiftWay",526,139,101,"电梯 · LIFT  ↑")],
  "cq_liziba_stairs":[("StairLevel",15,34,220,"李子坝 · STREET TO CONCOURSE"),("ToConcourse",410,56,194,"↑  站厅 CONCOURSE")],
  "cq_liziba_lift":[("LiftLevel",15,34,217,"李子坝 · LIFT TO CONCOURSE"),("LiftDirection",398,54,207,"↑  站厅 CONCOURSE")],
  "cq_liziba_concourse":[("ConcourseLevel",15,35,223,"2  ·  李子坝 LIZIBA CONCOURSE"),("Towards",423,54,185,"较场口  JIAOCHANGKOU  →")],
@@ -443,8 +443,8 @@ def build():
     make_tiles()
     P="cq_liziba_"
     room(P+"viewpoint","liziba_exterior",0,"LIZIBA  •  RIVERSIDE VIEWPOINT",
-         "Watch Line 2 pass through the building. Take stairs or lift to the station.",
-         [("Stairs",(483,244),P+"stairs"),("Lift",(575,244),P+"lift")],
+         "Watch the train from the viewing rail, or take the stairs or lift.",
+         [("WatchTrain",(123,239),"establishing"),("Stairs",(483,244),P+"stairs"),("Lift",(575,244),P+"lift")],
          [("LookingUp",328,236,4,2),("WaitingAtTheRail",219,224,2,3)])
     room(P+"stairs","liziba_stair_landings",1,"LIZIBA  •  STAIRS",
          "Go up the main staircase to the concourse, or return to the viewpoint.",

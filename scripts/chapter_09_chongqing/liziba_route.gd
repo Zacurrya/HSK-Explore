@@ -13,6 +13,7 @@ const ROOMS := {
 }
 const Traveller := preload("res://scripts/characters/traveller.gd")
 const Stick := preload("res://scenes/ui/touch_joystick.tscn")
+const Establishing := preload("res://scenes/chapter_09_chongqing/liziba_establishing.tscn")
 const RailFilm := preload("res://scripts/chapter_09_chongqing/liziba_ride.gd")
 const DURATION := 5.5
 const SPEED := 138.0
@@ -36,6 +37,8 @@ var train: Node3D
 var nearest: Marker2D
 var touch: Control
 var film: Node2D
+var establishing
+var had_touch_before_shot := false
 var elapsed := 0.0
 var railway_time := 0.0
 var walking_distance := 0.0
@@ -55,6 +58,8 @@ func _ready() -> void:
 	open_room(entry_room)
 
 func open_room(id: String, enter := "StreetEntry") -> void:
+	if is_instance_valid(establishing):
+		establishing.finish()
 	if not ROOMS.has(id):
 		id = "cq_liziba_viewpoint"
 	if is_instance_valid(space):
@@ -93,6 +98,9 @@ func open_room(id: String, enter := "StreetEntry") -> void:
 
 func _physics_process(dt: float) -> void:
 	elapsed += dt
+	if is_instance_valid(establishing):
+		establishing.advance(dt)
+		return
 	if changing:
 		return
 	if ride_time>=0:
@@ -125,7 +133,7 @@ func _physics_process(dt: float) -> void:
 		if feet.distance_to(destination)<3.1:
 			if is_instance_valid(nearest) and nearest.position.distance_to(destination)<4:
 				interact()
-				if changing or ride_time>=0 or exit_delivered:
+				if is_instance_valid(establishing) or changing or ride_time>=0 or exit_delivered:
 					return
 			direction = Vector2.ZERO
 			destination = Vector2.ZERO
@@ -162,13 +170,20 @@ func _update_target() -> void:
 	if interact_button.visible:
 		interact_button.text = {
 			"Back":"Back  [E]","Viewpoint":"Back to street  [E]","Stairs":"Use stairs  [E]",
-			"Lift":"Use lift  [E]","Landing":"Go upstairs  [E]","Doors":"Take lift  [E]",
+			"Lift":"Use lift  [E]","WatchTrain":"Watch train  [E]","Landing":"Go upstairs  [E]","Doors":"Take lift  [E]",
 			"Platform":"To platform  [E]","Train":"Board  [E]","UpperStreet":"Exit  [E]",
 			"Concourse":"Back to concourse  [E]"
 		}.get(nearest.name,"Continue  [E]")
 
+func _input(event: InputEvent) -> void:
+	if not is_instance_valid(establishing):
+		return
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode in [KEY_E,KEY_ENTER,KEY_KP_ENTER,KEY_ESCAPE]:
+		get_viewport().set_input_as_handled()
+		establishing.finish()
+
 func _unhandled_input(event: InputEvent) -> void:
-	if changing:
+	if is_instance_valid(establishing) or changing:
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode in [KEY_E,KEY_ENTER,KEY_KP_ENTER] or (ride_time>=0 and event.keycode==KEY_ESCAPE):
@@ -195,6 +210,9 @@ func _set_destination(where: Vector2) -> void:
 	destination = chosen if chosen!=Vector2.ZERO else where.clamp(walk_bounds.position,walk_bounds.end)
 
 func interact() -> void:
+	if is_instance_valid(establishing):
+		establishing.finish()
+		return
 	if changing or exit_delivered:
 		return
 	if ride_time>=0:
@@ -203,6 +221,9 @@ func interact() -> void:
 	if nearest==null:
 		return
 	var to := str(nearest.get_meta("destination"))
+	if to=="establishing":
+		_start_establishing()
+		return
 	if to=="ride":
 		if railway_time<1.05:
 			cue.text = "Wait until the train is stopped."
@@ -258,6 +279,33 @@ func _change_room(id: String, spawn: String) -> void:
 	await create_tween().tween_property(blackout,"modulate:a",0.0,.18).finished
 	blackout.hide()
 	changing = false
+
+func _start_establishing() -> void:
+	if is_instance_valid(establishing) or room_id!="cq_liziba_viewpoint":
+		return
+	establishing = Establishing.instantiate()
+	add_child(establishing)
+	if not establishing.begin(space.get_node("Environment/NativeSet")):
+		establishing.queue_free()
+		establishing = null
+		return
+	establishing.finished.connect(_end_establishing)
+	destination = Vector2.ZERO
+	bay.hide()
+	$Traveller.hide()
+	had_touch_before_shot = is_instance_valid(touch) and touch.visible
+	$UI.hide()
+
+func _end_establishing() -> void:
+	var done = establishing
+	establishing = null
+	done.queue_free()
+	bay.show()
+	$Traveller.show()
+	$UI.show()
+	if is_instance_valid(touch):
+		touch.visible = had_touch_before_shot
+	_update_target()
 
 func _start_ride() -> void:
 	destination = Vector2.ZERO

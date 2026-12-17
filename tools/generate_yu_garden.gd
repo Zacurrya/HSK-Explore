@@ -59,6 +59,13 @@ func _run() -> void:
 					_paint_cell(layer,cell)
 					moved[id].append(xy)
 			attach(root,anchor,layer,id)
+		for spec in object.get("sprites",[]):
+			var ornament := Sprite2D.new()
+			ornament.texture = load(spec.texture) as Texture2D
+			ornament.centered = false
+			ornament.position = Vector2(spec.at[0],spec.at[1])
+			ornament.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			attach(root,anchor,ornament,spec.name)
 	for id in recipe.layers:
 		var layer := TileMapLayer.new()
 		layer.tile_set = TILES

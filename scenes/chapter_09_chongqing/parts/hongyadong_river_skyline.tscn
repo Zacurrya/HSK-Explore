@@ -1,0 +1,222 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/chapter_09_chongqing/skyline_parallax.gd" id="Parallax"]
+[ext_resource type="Texture2D" path="res://assets/art/props/chongqing_skyline/dusk/jiangbei_cluster_residence.png" id="jiangbei_cluster_residence"]
+[ext_resource type="Texture2D" path="res://assets/art/props/chongqing_skyline/dusk/jiangbei_low_riverfront.png" id="jiangbei_low_riverfront"]
+[ext_resource type="Texture2D" path="res://assets/art/props/chongqing_skyline/dusk/jiangbei_waterfront_office.png" id="jiangbei_waterfront_office"]
+[ext_resource type="Texture2D" path="res://assets/art/props/chongqing_skyline/dusk/minquan_housing.png" id="minquan_housing"]
+[ext_resource type="Texture2D" path="res://assets/art/props/chongqing_skyline/dusk/northbank_finance.png" id="northbank_finance"]
+[ext_resource type="Texture2D" path="res://assets/art/props/chongqing_skyline/dusk/ridge_pencil_residence.png" id="ridge_pencil_residence"]
+[ext_resource type="Texture2D" path="res://assets/art/props/chongqing_skyline/dusk/wfc_crystal.png" id="wfc_crystal"]
+[ext_resource type="Texture2D" path="res://assets/art/props/chongqing_skyline/dusk/yingli_crown.png" id="yingli_crown"]
+[ext_resource type="Texture2D" path="res://assets/art/props/chongqing_skyline/dusk/yuzhong_banded_hotel.png" id="yuzhong_banded_hotel"]
+[ext_resource type="Texture2D" path="res://assets/art/props/chongqing_skyline/dusk/yuzhong_office_terraces.png" id="yuzhong_office_terraces"]
+[ext_resource type="Texture2D" path="res://assets/art/props/chongqing_skyline/dusk/yuzhong_warehouse_block.png" id="yuzhong_warehouse_block"]
+
+[node name="SkylineAssets" type="Node2D"]
+texture_filter = 1
+script = ExtResource("Parallax")
+
+[node name="Far" type="Node2D" parent="."]
+modulate = Color(0.67, 0.74, 0.91, 0.64)
+
+[node name="YuzhongWarehouseBlock01" type="Sprite2D" parent="Far"]
+position = Vector2(-34, 113)
+centered = false
+texture = ExtResource("yuzhong_warehouse_block")
+
+[node name="YuzhongBandedHotel02" type="Sprite2D" parent="Far"]
+position = Vector2(28, 66)
+centered = false
+texture = ExtResource("yuzhong_banded_hotel")
+
+[node name="MinquanHousing03" type="Sprite2D" parent="Far"]
+position = Vector2(96, 78)
+centered = false
+texture = ExtResource("minquan_housing")
+
+[node name="YuzhongOfficeTerraces04" type="Sprite2D" parent="Far"]
+position = Vector2(171, 36)
+centered = false
+texture = ExtResource("yuzhong_office_terraces")
+
+[node name="YuzhongBandedHotel05" type="Sprite2D" parent="Far"]
+position = Vector2(250, 42)
+centered = false
+texture = ExtResource("yuzhong_banded_hotel")
+
+[node name="RidgePencilResidence06" type="Sprite2D" parent="Far"]
+position = Vector2(299, 53)
+centered = false
+texture = ExtResource("ridge_pencil_residence")
+
+[node name="MinquanHousing07" type="Sprite2D" parent="Far"]
+position = Vector2(349, 59)
+centered = false
+texture = ExtResource("minquan_housing")
+
+[node name="YuzhongWarehouseBlock08" type="Sprite2D" parent="Far"]
+position = Vector2(414, 90)
+centered = false
+texture = ExtResource("yuzhong_warehouse_block")
+
+[node name="YuzhongBandedHotel09" type="Sprite2D" parent="Far"]
+position = Vector2(476, 46)
+centered = false
+texture = ExtResource("yuzhong_banded_hotel")
+
+[node name="YuzhongOfficeTerraces10" type="Sprite2D" parent="Far"]
+position = Vector2(532, 41)
+centered = false
+texture = ExtResource("yuzhong_office_terraces")
+
+[node name="YuzhongWarehouseBlock11" type="Sprite2D" parent="Far"]
+position = Vector2(640, 96)
+centered = false
+texture = ExtResource("yuzhong_warehouse_block")
+
+[node name="JiangbeiLowRiverfront12" type="Sprite2D" parent="Far"]
+position = Vector2(708, 118)
+centered = false
+texture = ExtResource("jiangbei_low_riverfront")
+
+[node name="JiangbeiClusterResidence13" type="Sprite2D" parent="Far"]
+position = Vector2(767, 89)
+centered = false
+texture = ExtResource("jiangbei_cluster_residence")
+
+[node name="JiangbeiWaterfrontOffice14" type="Sprite2D" parent="Far"]
+position = Vector2(849, 61)
+centered = false
+texture = ExtResource("jiangbei_waterfront_office")
+
+[node name="JiangbeiClusterResidence15" type="Sprite2D" parent="Far"]
+position = Vector2(927, 90)
+centered = false
+texture = ExtResource("jiangbei_cluster_residence")
+
+[node name="JiangbeiLowRiverfront16" type="Sprite2D" parent="Far"]
+position = Vector2(1000, 117)
+centered = false
+texture = ExtResource("jiangbei_low_riverfront")
+
+[node name="Mid" type="Node2D" parent="."]
+modulate = Color(0.83, 0.88, 1, 0.97)
+
+[node name="YuzhongBandedHotel01" type="Sprite2D" parent="Mid"]
+position = Vector2(-4, 75)
+centered = false
+texture = ExtResource("yuzhong_banded_hotel")
+
+[node name="YuzhongOfficeTerraces02" type="Sprite2D" parent="Mid"]
+position = Vector2(69, 74)
+centered = false
+texture = ExtResource("yuzhong_office_terraces")
+
+[node name="WfcCrystal03" type="Sprite2D" parent="Mid"]
+position = Vector2(171, 70)
+centered = false
+texture = ExtResource("wfc_crystal")
+
+[node name="YuzhongBandedHotel04" type="Sprite2D" parent="Mid"]
+position = Vector2(245, 70)
+centered = false
+texture = ExtResource("yuzhong_banded_hotel")
+
+[node name="YuzhongOfficeTerraces05" type="Sprite2D" parent="Mid"]
+position = Vector2(303, 64)
+centered = false
+texture = ExtResource("yuzhong_office_terraces")
+
+[node name="YingliCrown06" type="Sprite2D" parent="Mid"]
+position = Vector2(403, 82)
+centered = false
+texture = ExtResource("yingli_crown")
+
+[node name="YuzhongWarehouseBlock07" type="Sprite2D" parent="Mid"]
+position = Vector2(494, 113)
+centered = false
+texture = ExtResource("yuzhong_warehouse_block")
+
+[node name="YuzhongOfficeTerraces08" type="Sprite2D" parent="Mid"]
+position = Vector2(576, 70)
+centered = false
+texture = ExtResource("yuzhong_office_terraces")
+
+[node name="MinquanHousing09" type="Sprite2D" parent="Mid"]
+position = Vector2(661, 105)
+centered = false
+texture = ExtResource("minquan_housing")
+
+[node name="JiangbeiLowRiverfront10" type="Sprite2D" parent="Mid"]
+position = Vector2(772, 123)
+centered = false
+texture = ExtResource("jiangbei_low_riverfront")
+
+[node name="JiangbeiWaterfrontOffice11" type="Sprite2D" parent="Mid"]
+position = Vector2(837, 74)
+centered = false
+texture = ExtResource("jiangbei_waterfront_office")
+
+[node name="NorthbankFinance12" type="Sprite2D" parent="Mid"]
+position = Vector2(905, 57)
+centered = false
+texture = ExtResource("northbank_finance")
+
+[node name="JiangbeiClusterResidence13" type="Sprite2D" parent="Mid"]
+position = Vector2(961, 102)
+centered = false
+texture = ExtResource("jiangbei_cluster_residence")
+
+[node name="NorthbankFinance14" type="Sprite2D" parent="Mid"]
+position = Vector2(1064, 66)
+centered = false
+texture = ExtResource("northbank_finance")
+
+[node name="Near" type="Node2D" parent="."]
+modulate = Color(0.93, 0.94, 1, 1)
+
+[node name="MinquanHousing01" type="Sprite2D" parent="Near"]
+position = Vector2(23, 116)
+centered = false
+texture = ExtResource("minquan_housing")
+
+[node name="YuzhongWarehouseBlock02" type="Sprite2D" parent="Near"]
+position = Vector2(120, 129)
+centered = false
+texture = ExtResource("yuzhong_warehouse_block")
+
+[node name="MinquanHousing03" type="Sprite2D" parent="Near"]
+position = Vector2(266, 106)
+centered = false
+texture = ExtResource("minquan_housing")
+
+[node name="YuzhongWarehouseBlock04" type="Sprite2D" parent="Near"]
+position = Vector2(345, 137)
+centered = false
+texture = ExtResource("yuzhong_warehouse_block")
+
+[node name="YuzhongBandedHotel05" type="Sprite2D" parent="Near"]
+position = Vector2(561, 90)
+centered = false
+texture = ExtResource("yuzhong_banded_hotel")
+
+[node name="YuzhongWarehouseBlock06" type="Sprite2D" parent="Near"]
+position = Vector2(665, 138)
+centered = false
+texture = ExtResource("yuzhong_warehouse_block")
+
+[node name="JiangbeiLowRiverfront07" type="Sprite2D" parent="Near"]
+position = Vector2(825, 148)
+centered = false
+texture = ExtResource("jiangbei_low_riverfront")
+
+[node name="JiangbeiClusterResidence08" type="Sprite2D" parent="Near"]
+position = Vector2(923, 118)
+centered = false
+texture = ExtResource("jiangbei_cluster_residence")
+
+[node name="JiangbeiWaterfrontOffice09" type="Sprite2D" parent="Near"]
+position = Vector2(995, 94)
+centered = false
+texture = ExtResource("jiangbei_waterfront_office")

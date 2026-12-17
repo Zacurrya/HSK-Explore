@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Optional art source for the Chongqing street kit and distant skyline plates."""
+"""Optional art source for street tiles and building-free Chongqing atmosphere."""
 from pathlib import Path
 from random import Random
 from PIL import Image, ImageDraw, ImageColor
@@ -105,9 +105,9 @@ def mesh_materials():
         tile.save(PROP/(kind+".png"), optimize=True)
 
 
-def skyline(name,width,height,night,seed):
-    # One coherent plate, not a spray of sprites. Graphic clusters in four
-    # subdued depth bands; all actual walking structures are separate meshes.
+def atmosphere(name,width,height,night,seed):
+    # Sky, broad mountain silhouette and river haze only. The skyline itself
+    # is made from individually authored, separately moving Sprite2D assets.
     r=Random(seed)
     half=(width//2,height//2)
     im=Image.new("RGB",half)
@@ -130,23 +130,21 @@ def skyline(name,width,height,night,seed):
         x+=r.randrange(9,31)
     hill.extend(((half[0]+6,250),(0,250)))
     d.polygon(hill,fill=rgb("495371" if night else "91a8a6"))
-    for band,foot in enumerate((112,126,146)):
-        x=-8
-        k=(("4b5270","434960","333d54") if night else ("8ba3a4","7f9594","738587"))[band]
-        while x<half[0]+4:
-            w=r.randrange(8,34); h=r.randrange(15,52 if band<2 else 71)
-            if r.random()<.14:
-                h+=r.randrange(8,29)
-            y=foot-h-r.randrange(1,10)
-            d.polygon([(x,foot),(x,y+3),(x+2,y+3),(x+2,y),(x+w-4,y),(x+w-4,y+2),(x+w-1,y+2),(x+w-1,foot)],fill=rgb(k))
-            d.rectangle((x+w-4,y+4,x+w-1,foot),fill=shade(k,-7))
-            d.line((x+3,y+3,x+w-5,y+3),fill=shade(k,7))
-            for xx in range(x+4,x+w-4,4):
-                for yy in range(y+8,foot-4,5):
-                    if r.random() < (0.28 if night else .22):
-                        color=blend(k,"e2a466",r.uniform(.28,.55)) if night else shade(k,r.choice((-13,10,14)))
-                        d.line((xx,yy,xx+1,yy),fill=color)
-            x+=w+r.randrange(2,6)
+    # Low haze on the far-bank slopes gives each free-standing sprite a
+    # believable footing at the left and right extremes of parallax. This
+    # contains no roof, window, or other man-made forms.
+    ridge_curve=[(-12,89)]
+    x=-12
+    old=89
+    while x<half[0]+24:
+        x+=r.randrange(12,32)
+        target=max(84,min(102,old+r.randrange(-5,6)))
+        ridge_curve.append((x,target))
+        old=target
+    ridge_curve+= [(half[0]+40,160),(0,160)]
+    d.polygon(ridge_curve,fill=rgb("525b76" if night else "92a7a2"))
+    for x,y in ridge_curve[1:-2]:
+        d.line((x-8,y+1,x+5,y+1),fill=rgb("586078" if night else "9aacaa"))
     if night:
         d.rectangle((0,153,half[0],half[1]),fill=rgb("3e4e69"))
         for i in range(210):
@@ -204,8 +202,8 @@ def shibati_terrain():
 if __name__=="__main__":
     texture_sheet()
     mesh_materials()
-    skyline("upper_town",1152,480,False,301)
-    skyline("shibati_ridge",1152,640,False,188)
+    atmosphere("upper_town",1152,480,False,301)
+    atmosphere("shibati_ridge",1152,640,False,188)
     shibati_terrain()
-    skyline("cangbai_dusk",1024,480,True,84)
-    skyline("jiabin_dusk",1152,512,True,409)
+    atmosphere("cangbai_dusk",1024,480,True,84)
+    atmosphere("jiabin_dusk",1152,512,True,409)

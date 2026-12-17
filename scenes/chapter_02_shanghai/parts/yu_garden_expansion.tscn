@@ -8,6 +8,8 @@
 
 [ext_resource type="Script" path="res://scripts/characters/depth_traveller.gd" id="DepthTravellerScript"]
 
+[ext_resource type="Texture2D" path="res://assets/art/props/yu_garden_dragon_head.png" id="DragonHead"]
+
 [sub_resource type="RectangleShape2D" id="KoiPond"]
 size = Vector2(512, 128)
 
@@ -394,6 +396,12 @@ tile_set = ExtResource("Tiles")
 position = Vector2(-1536, -400)
 tile_map_data = PackedByteArray("AAAkAAkAAgAQAAkAAAAuAAkAAgAMAAsAAAA=")
 tile_set = ExtResource("Tiles")
+
+[node name="DragonWallEndOrnament" type="Sprite2D" parent="Depth/DragonWallJadeGate"]
+position = Vector2(-408, -112)
+texture_filter = 1
+texture = ExtResource("DragonHead")
+centered = false
 
 [node name="WestMoonGateWall" type="Node2D" parent="Depth"]
 position = Vector2(224, 592)

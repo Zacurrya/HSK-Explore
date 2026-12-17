@@ -1,6 +1,6 @@
 extends RefCounted
 ## Attach the same yellow airport roller at the painted hand in each walk cel.
-## Coordinates are in the author's 64×96 grid (see tools/build_player_avatar_atlases.py).
+## Coordinates are in the preserved traveller's 64×96 cel grid.
 const ART := preload("res://assets/art/props/rollers.png")
 const SHELL := Rect2(44,8,22,24)
 const CASE_SIZE := Vector2(16,18)

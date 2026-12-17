@@ -72,3 +72,38 @@ realistic 3D. Fine shadows with strong blue and amber contrast. Wide horizontal,
 art remains legible in center 640x360 crop. No text or watermark, no frame, no
 copyrighted-movie style, no cherry blossoms. No sky lantern festival, no
 overscaled humans."
+
+## Editable tower silhouettes
+
+The four street rooms instance their own `parts/*_skyline.tscn` after
+the sky/ridge and before the playable 3D depth set. Those parts contain
+ordinary `Sprite2D` nodes with individual transparent building textures.
+Moving a tower in an editor depth group changes its position without
+repainting the rest. The three groups follow about 46%, 68% and 86% of
+sideways camera movement, pixel-snapped, with more restrained vertical
+motion. Ground, river reflections, landmarks, labels, and player feet
+do not inherit this motion. The atmospheric textures contain no buildings.
+
+The skylines are original illustrated profiles and deliberately condensed
+views. Jiaochangkou and the upper Shibati slopes lean on local Yuzhong
+residential and office forms. Jiefangbei's WFC faceted crown and the
+Yingli IFC's slender pointed form motivate their respective sprites
+around the upper street and in the background on the Yuzhong side of
+Hongyadong. The Jiangbeizui-inspired business and residential blocks on
+the far bank go beyond the open eastern Jiabin view, not behind Liziba's
+railway building. Liziba's existing native station, train and
+terrace/water stage are not a painted skyscraper strip. The stand-alone
+train and Hongyadong dusk cinematic assets are unchanged.
+
+Design sources: [Chongqing's Jiefangbei townscape](https://english.cq.gov.cn/specials/explore/PhotoPerfectSpots/202608/t20260810_15912652.html);
+[Chongqing city lighting and skyline study](https://cgj.cq.gov.cn/zwxx_173/gsgg/tzgg/202409/P020240911346051300308.pdf);
+[CTBUH's World Financial Center profile](https://www.skyscrapercenter.com/building/id/376);
+[Yingli development's IFC description](https://www.yingligj.com/frontend/web/misc/ShowyFINALIZEDCIRCULAR4Sep08.pdf#page=127).
+
+To re-author, run `tools/paint_chongqing_skyline.py` for transparent source
+sprites and `tools/build_chongqing_skyline.py` for editor placements.
+`tests/chongqing_skyline.gd` verifies distinct assets, clipping-free native
+scale, reversible depth movement and an unmoved foreground.
+`tests/chongqing_preview.gd`, in a temporary save directory with
+`PUDONG_TEST=1`, exercises the full released Scene Preview draft journey and
+verifies the campaign save is byte-identical.

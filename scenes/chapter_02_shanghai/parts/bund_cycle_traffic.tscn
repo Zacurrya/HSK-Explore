@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/chapter_02_shanghai/cycle_lane_traffic.gd" id="LaneScript"]
-[ext_resource type="Texture2D" path="res://assets/art/vehicles/cycle_traffic.png" id="Riders"]
+[ext_resource type="Texture2D" path="res://assets/art/vehicles/shanghai_cycle_riders.png" id="Riders"]
 
 [sub_resource type="Curve2D" id="East"]
 _data = {
@@ -34,6 +34,7 @@ metadata/pace = 95.0
 position = Vector2(0, -36)
 texture = ExtResource("Riders")
 hframes = 4
+vframes = 2
 frame = 0
 
 [node name="RedCommuter" type="PathFollow2D" parent="East"]
@@ -46,6 +47,7 @@ metadata/pace = 101.0
 position = Vector2(0, -36)
 texture = ExtResource("Riders")
 hframes = 4
+vframes = 2
 frame = 3
 
 [node name="BlueCourier" type="PathFollow2D" parent="East"]
@@ -58,6 +60,7 @@ metadata/pace = 88.0
 position = Vector2(0, -36)
 texture = ExtResource("Riders")
 hframes = 4
+vframes = 2
 frame = 2
 
 [node name="West" type="Path2D" parent="."]
@@ -74,8 +77,8 @@ metadata/pace = 84.0
 position = Vector2(0, -36)
 texture = ExtResource("Riders")
 hframes = 4
-frame = 2
-flip_h = true
+vframes = 2
+frame = 6
 
 [node name="SageCommuter" type="PathFollow2D" parent="West"]
 position = Vector2(568, 0)
@@ -87,8 +90,8 @@ metadata/pace = 94.0
 position = Vector2(0, -36)
 texture = ExtResource("Riders")
 hframes = 4
-frame = 1
-flip_h = true
+vframes = 2
+frame = 5
 
 [node name="YellowCourierWest" type="PathFollow2D" parent="West"]
 position = Vector2(1430, 0)
@@ -100,8 +103,8 @@ metadata/pace = 90.0
 position = Vector2(0, -36)
 texture = ExtResource("Riders")
 hframes = 4
-frame = 0
-flip_h = true
+vframes = 2
+frame = 4
 
 [node name="RedCommuterWest" type="PathFollow2D" parent="West"]
 position = Vector2(1787, 0)
@@ -113,5 +116,5 @@ metadata/pace = 98.0
 position = Vector2(0, -36)
 texture = ExtResource("Riders")
 hframes = 4
-frame = 3
-flip_h = true
+vframes = 2
+frame = 7
