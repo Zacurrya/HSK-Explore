@@ -1,0 +1,303 @@
+[gd_scene format=3]
+
+[ext_resource type="TileSet" path="res://assets/tilesets/express_car_tiles.tres" id="DeckTiles"]
+
+[ext_resource type="Texture2D" path="res://assets/art/backgrounds/hongqiao_suzhou_rail_dusk.png" id="Outside"]
+[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="Font"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Cast"]
+[ext_resource type="Script" path="res://scripts/chapter_03_suzhou/express_traveller.gd" id="Depth"]
+[ext_resource type="Texture2D" path="res://assets/art/props/express_coach/service_shell.png" id="service_shell"]
+[ext_resource type="Texture2D" path="res://assets/art/props/express_coach/service_back.png" id="service_back"]
+[ext_resource type="Texture2D" path="res://assets/art/props/express_coach/service_counter.png" id="service_counter"]
+[ext_resource type="Texture2D" path="res://assets/art/props/express_coach/seat.png" id="seat"]
+[ext_resource type="Texture2D" path="res://assets/art/props/express_coach/armrest.png" id="armrest"]
+[ext_resource type="Texture2D" path="res://assets/art/props/express_coach/seated_legs.png" id="seated_legs"]
+[ext_resource type="Texture2D" path="res://assets/art/props/express_coach/folding_table.png" id="folding_table"]
+
+[sub_resource type="AtlasTexture" id="Pane0"]
+atlas = ExtResource("Outside")
+region = Rect2(0, 0, 128, 57)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Pane1"]
+atlas = ExtResource("Outside")
+region = Rect2(128, 0, 128, 57)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Pane2"]
+atlas = ExtResource("Outside")
+region = Rect2(256, 0, 128, 57)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Pane3"]
+atlas = ExtResource("Outside")
+region = Rect2(384, 0, 128, 57)
+filter_clip = true
+
+[node name="ExpressDining" type="Node2D"]
+texture_filter = 1
+metadata/native_chunks = PackedStringArray("airport_floor", "native_express")
+metadata/native_region = true
+metadata/world_origin_x = 0
+metadata/scroll_x = true
+
+[node name="Environment" type="Node2D" parent="."]
+
+[node name="CutawayBackdrop" type="ColorRect" parent="Environment"]
+offset_right = 640
+offset_bottom = 360
+color = Color(0.10, 0.14, 0.18, 1)
+mouse_filter = 2
+
+[node name="ExpressWindow" type="TextureRect" parent="Environment"]
+offset_left = 82
+offset_top = 56
+offset_right = 210
+offset_bottom = 113
+mouse_filter = 2
+texture = SubResource("Pane0")
+expand_mode = 1
+
+[node name="ExpressWindow_2" type="TextureRect" parent="Environment"]
+offset_left = 210
+offset_top = 56
+offset_right = 338
+offset_bottom = 113
+mouse_filter = 2
+texture = SubResource("Pane1")
+expand_mode = 1
+
+[node name="ExpressWindow_3" type="TextureRect" parent="Environment"]
+offset_left = 338
+offset_top = 56
+offset_right = 466
+offset_bottom = 113
+mouse_filter = 2
+texture = SubResource("Pane2")
+expand_mode = 1
+
+[node name="ExpressWindow_4" type="TextureRect" parent="Environment"]
+offset_left = 466
+offset_top = 56
+offset_right = 594
+offset_bottom = 113
+mouse_filter = 2
+texture = SubResource("Pane3")
+expand_mode = 1
+
+[node name="Shell" type="Sprite2D" parent="Environment"]
+position = Vector2(0, 0)
+texture = ExtResource("service_shell")
+centered = false
+
+[node name="ModularDeck" type="TileMapLayer" parent="Environment"]
+position = Vector2(32, 122)
+tile_set = ExtResource("DeckTiles")
+tile_map_data = PackedByteArray("AAABAAAAAAACAAAAAAACAAAAAAABAAAAAAADAAAAAAAAAAAAAAAEAAAAAAACAAAAAAAFAAAAAAABAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAACAAAAAAAIAAAAAAABAAAAAAAJAAAAAAAAAAAAAAAKAAAAAAACAAAAAAALAAAAAAABAAAAAAAMAAAAAAAAAAAAAAANAAAAAAACAAAAAAAOAAAAAAABAAAAAAAPAAAAAAAAAAAAAAAQAAAAAAACAAAAAAARAAAAAAABAAAAAAABAAEAAAAAAAAAAAACAAEAAAACAAAAAAADAAEAAAABAAAAAAAEAAEAAAAAAAAAAAAFAAEAAAACAAAAAAAGAAEAAAABAAAAAAAHAAEAAAAAAAAAAAAIAAEAAAACAAAAAAAJAAEAAAABAAAAAAAKAAEAAAAAAAAAAAALAAEAAAACAAAAAAAMAAEAAAABAAAAAAANAAEAAAAAAAAAAAAOAAEAAAACAAAAAAAPAAEAAAABAAAAAAAQAAEAAAAAAAAAAAARAAEAAAACAAAAAAABAAIAAAABAAIAAAACAAIAAAAAAAIAAAADAAIAAAACAAIAAAAEAAIAAAABAAIAAAAFAAIAAAAAAAIAAAAGAAIAAAACAAIAAAAHAAIAAAABAAIAAAAIAAIAAAAAAAIAAAAJAAIAAAACAAIAAAAKAAIAAAABAAIAAAALAAIAAAAAAAIAAAAMAAIAAAACAAIAAAANAAIAAAABAAIAAAAOAAIAAAAAAAIAAAAPAAIAAAACAAIAAAAQAAIAAAABAAIAAAARAAIAAAAAAAIAAAABAAMAAAACAAEAAAACAAMAAAABAAEAAAADAAMAAAAAAAEAAAAEAAMAAAACAAEAAAAFAAMAAAABAAEAAAAGAAMAAAAAAAEAAAAHAAMAAAACAAEAAAAIAAMAAAABAAEAAAAJAAMAAAAAAAEAAAAKAAMAAAACAAEAAAALAAMAAAABAAEAAAAMAAMAAAAAAAEAAAANAAMAAAACAAEAAAAOAAMAAAABAAEAAAAPAAMAAAAAAAEAAAAQAAMAAAACAAEAAAARAAMAAAABAAEAAAABAAQAAAAAAAMAAAACAAQAAAACAAMAAAADAAQAAAABAAMAAAAEAAQAAAAAAAMAAAAFAAQAAAACAAMAAAAGAAQAAAABAAMAAAAHAAQAAAAAAAMAAAAIAAQAAAACAAMAAAAJAAQAAAABAAMAAAAKAAQAAAAAAAMAAAALAAQAAAACAAMAAAAMAAQAAAABAAMAAAANAAQAAAAAAAMAAAAOAAQAAAACAAMAAAAPAAQAAAABAAMAAAAQAAQAAAAAAAMAAAARAAQAAAACAAMAAAABAAUAAAABAAAAAAACAAUAAAAAAAAAAAADAAUAAAACAAAAAAAEAAUAAAABAAAAAAAFAAUAAAAAAAAAAAAGAAUAAAACAAAAAAAHAAUAAAABAAAAAAAIAAUAAAAAAAAAAAAJAAUAAAACAAAAAAAKAAUAAAABAAAAAAALAAUAAAAAAAAAAAAMAAUAAAACAAAAAAANAAUAAAABAAAAAAAOAAUAAAAAAAAAAAAPAAUAAAACAAAAAAAQAAUAAAABAAAAAAARAAUAAAAAAAAAAAA=")
+
+[node name="Galley" type="Sprite2D" parent="Environment"]
+position = Vector2(66, 37)
+texture = ExtResource("service_back")
+centered = false
+
+[node name="SeatGangway" type="ColorRect" parent="Environment"]
+offset_left = 20
+offset_top = 169
+offset_right = 60
+offset_bottom = 188
+color = Color(0.17, 0.24, 0.27, 1)
+mouse_filter = 2
+
+[node name="Text" type="Label" parent="Environment/SeatGangway"]
+offset_right = 40
+offset_bottom = 19
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.97, 0.86, 0.61, 1)
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 10
+text = "‹ 04"
+
+[node name="DiningSign" type="ColorRect" parent="Environment"]
+offset_left = 110
+offset_top = 25
+offset_right = 246
+offset_bottom = 44
+color = Color(0.17, 0.24, 0.27, 1)
+mouse_filter = 2
+
+[node name="Text" type="Label" parent="Environment/DiningSign"]
+offset_right = 136
+offset_bottom = 19
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.97, 0.86, 0.61, 1)
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 10
+text = "05    餐车"
+
+[node name="Display" type="ColorRect" parent="Environment"]
+offset_left = 194
+offset_top = 79
+offset_right = 313
+offset_bottom = 98
+color = Color(0.17, 0.24, 0.27, 0)
+mouse_filter = 2
+
+[node name="Text" type="Label" parent="Environment/Display"]
+offset_right = 130
+offset_bottom = 19
+horizontal_alignment = 1
+vertical_alignment = 1
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.97, 0.86, 0.61, 1)
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 12
+text = "饮品   ·   简餐"
+
+[node name="Attendant" type="Sprite2D" parent="Environment"]
+position = Vector2(197, 114)
+texture = ExtResource("Cast")
+centered = false
+scale = Vector2(0.625, 0.625)
+region_enabled = true
+region_rect = Rect2(0, 576, 64, 96)
+region_filter_clip_enabled = true
+
+[node name="Counter" type="Sprite2D" parent="Environment"]
+position = Vector2(73, 155)
+texture = ExtResource("service_counter")
+centered = false
+
+[node name="SideSeat0" type="Sprite2D" parent="Environment"]
+position = Vector2(350, 142)
+texture = ExtResource("seat")
+centered = false
+
+[node name="SideArmrest0" type="Sprite2D" parent="Environment"]
+position = Vector2(350, 142)
+texture = ExtResource("armrest")
+centered = false
+
+[node name="Table0" type="Sprite2D" parent="Environment"]
+position = Vector2(395, 148)
+texture = ExtResource("folding_table")
+centered = false
+
+[node name="SideSeat1" type="Sprite2D" parent="Environment"]
+position = Vector2(454, 142)
+texture = ExtResource("seat")
+centered = false
+
+[node name="SideArmrest1" type="Sprite2D" parent="Environment"]
+position = Vector2(454, 142)
+texture = ExtResource("armrest")
+centered = false
+
+[node name="DinerLegs" type="Sprite2D" parent="Environment"]
+position = Vector2(466, 170)
+texture = ExtResource("seated_legs")
+centered = false
+
+[node name="Diner" type="Sprite2D" parent="Environment"]
+position = Vector2(456, 130)
+texture = ExtResource("Cast")
+centered = false
+scale = Vector2(0.6, 0.6)
+region_enabled = true
+region_rect = Rect2(192, 480, 64, 66)
+region_filter_clip_enabled = true
+
+[node name="DinerArm" type="Sprite2D" parent="Environment"]
+position = Vector2(454, 142)
+texture = ExtResource("armrest")
+centered = false
+
+[node name="Table1" type="Sprite2D" parent="Environment"]
+position = Vector2(499, 148)
+texture = ExtResource("folding_table")
+centered = false
+
+[node name="SideSeat2" type="Sprite2D" parent="Environment"]
+position = Vector2(527, 142)
+texture = ExtResource("seat")
+centered = false
+
+[node name="SideArmrest2" type="Sprite2D" parent="Environment"]
+position = Vector2(527, 142)
+texture = ExtResource("armrest")
+centered = false
+
+[node name="DepthTraveller" type="Node2D" parent="."]
+script = ExtResource("Depth")
+
+[node name="NearBank" type="Node2D" parent="."]
+
+[node name="SideSeat0" type="Sprite2D" parent="NearBank"]
+position = Vector2(356, 267)
+texture = ExtResource("seat")
+centered = false
+
+[node name="SideArmrest0" type="Sprite2D" parent="NearBank"]
+position = Vector2(356, 267)
+texture = ExtResource("armrest")
+centered = false
+
+[node name="Table0" type="Sprite2D" parent="NearBank"]
+position = Vector2(398, 255)
+texture = ExtResource("folding_table")
+centered = false
+
+[node name="SideSeat1" type="Sprite2D" parent="NearBank"]
+position = Vector2(468, 267)
+texture = ExtResource("seat")
+centered = false
+
+[node name="SideArmrest1" type="Sprite2D" parent="NearBank"]
+position = Vector2(468, 267)
+texture = ExtResource("armrest")
+centered = false
+
+[node name="Table1" type="Sprite2D" parent="NearBank"]
+position = Vector2(510, 255)
+texture = ExtResource("folding_table")
+centered = false
+
+[node name="SideSeat2" type="Sprite2D" parent="NearBank"]
+position = Vector2(541, 267)
+texture = ExtResource("seat")
+centered = false
+
+[node name="SideArmrest2" type="Sprite2D" parent="NearBank"]
+position = Vector2(541, 267)
+texture = ExtResource("armrest")
+centered = false
+
+[node name="NPCs" type="Node2D" parent="."]
+
+[node name="Collisions" type="Node2D" parent="."]
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="express_dining" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(46, 233)
+
+[node name="Objectives" type="Node2D" parent="."]
+
+[node name="Exits" type="Node2D" parent="."]
+
+[node name="Interactions" type="Node2D" parent="."]
+
+[node name="ToVestibule" type="Marker2D" parent="Interactions"]
+position = Vector2(40, 231)
+
+[node name="Server" type="Marker2D" parent="Interactions"]
+position = Vector2(218, 224)
+
+[node name="Passenger" type="Marker2D" parent="Interactions"]
+position = Vector2(486, 225)
+
+[node name="express_dining" type="Marker2D" parent="Objectives"]
+position = Vector2(218, 224)

@@ -45,6 +45,8 @@ func layout_chunk(key: String, painter: Callable) -> void:
 		return
 	super.layout_chunk(key,painter)
 
+var express_seat := Vector2.ZERO
+var express_started := -1.0
 var feet := Vector2(52, 250)
 var face := 0
 var avatar := 0

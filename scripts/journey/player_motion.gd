@@ -3,6 +3,7 @@ extends RefCounted
 var game
 var touch_stick: Control
 const TouchStick := preload("res://scenes/ui/touch_joystick.tscn")
+const ExpressTrip := preload("res://scripts/chapter_03_suzhou/express_trip.gd")
 const Art := preload("res://scripts/journey/world_renderer.gd")
 const Footing := preload("res://scripts/characters/pedestrian_footing.gd")
 var corridor_detour := PackedVector2Array()
@@ -46,7 +47,7 @@ func tick(delta: float) -> void:
 			game.maglev_phase = MaglevPhase.CABIN
 			game.maglev_lesson.look_out()
 		return
-	if not game.walking:
+	if not game.walking or game.art.express_seat!=Vector2.ZERO:
 		return
 	if game.art.room=="S09-curb":
 		game.art.cab_time += delta
@@ -206,8 +207,8 @@ func tick(delta: float) -> void:
 		next = game.art.hongqiao.move(game.art.feet,(game.art.feet+velocity*delta).clamp(Vector2(22,213),Vector2(game.art.limit(),604)))
 		if next==game.art.feet:
 			game.destination = Vector2.ZERO
-	if game.art.room=="day_express":
-		next = next.clamp(Vector2(47,214),Vector2(596,259))
+	if ExpressTrip.authored(game):
+		next = next.clamp(ExpressTrip.AISLE.position,ExpressTrip.AISLE.end)
 	if game.art.room in ["day_street","day_cycle"]:
 		next.y = maxf(251,next.y)
 	if game.art.room in game.art.day.walks.rooms:
@@ -306,7 +307,7 @@ func handle_input(event: InputEvent) -> void:
 	elif event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_V:
 		game._book()
 	elif (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT) or (
-			event is InputEventScreenTouch and event.pressed and game.art.room in ["S02","S02-water","day_welcome","day_documents","day_claim","S03","S04","S05","S07","maglev_longyang_platform","S09-night-street","day_yuyuan_bazaar","day_lujiazui","day_pearl_forecourt","day_pearl_lobby","day_pearl_deck","day_canal","day_suzhou_garden","day_suzhou_pond","day_express"]):
+			event is InputEventScreenTouch and event.pressed and (ExpressTrip.authored(game) or game.art.room in ["S02","S02-water","day_welcome","day_documents","day_claim","S03","S04","S05","S07","maglev_longyang_platform","S09-night-street","day_yuyuan_bazaar","day_lujiazui","day_pearl_forecourt","day_pearl_lobby","day_pearl_deck","day_canal","day_suzhou_garden","day_suzhou_pond"])):
 		corridor_detour.clear()
 		var point: Vector2 = game.get_global_transform_with_canvas().affine_inverse()*event.position + Vector2(game.art.scroll(),game.art.vertical_scroll())
 		var aisle := _bridge_aisle()
@@ -319,9 +320,9 @@ func handle_input(event: InputEvent) -> void:
 		if game.art.room=="S02-water" and absf(point.x-game.current.x)<45 and point.y<=game.current.y+20.0:
 			game.destination = Vector2(game.current.x,game.current.y)
 			return
-		if game.art.room=="day_express":
-			# Tapping the actual platform door should select its aisle-side threshold.
-			game.destination = Vector2(game.current.x,game.current.y) if Rect2(485,43,104,179).has_point(point) else point.clamp(Vector2(47,214),Vector2(596,259))
+		if ExpressTrip.authored(game):
+			if game.art.express_seat==Vector2.ZERO:
+				game.destination = ExpressTrip.touch_aim(game,point)
 			return
 		if game.art.room=="day_cycle":
 			game.destination = Vector2(clampf(point.x,22,game.art.limit()),game.art.feet.y)

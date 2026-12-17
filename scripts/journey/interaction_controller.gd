@@ -16,6 +16,8 @@ func _near_janitor() -> bool:
 	return game.art.room == "hotel_corridor" and game.art.feet.distance_to(Vector2(448,232)) < 40
 
 func _near() -> bool:
+	if game.chapter.ExpressTrip.authored(game):
+		return game.chapter.ExpressTrip.near(game)!=""
 	if game.art.room=="day_pearl_deck" and game.chapter.active and game.chapter.PEARL_GATE.at_window(game):
 		return true
 	if _near_janitor():
@@ -130,12 +132,15 @@ func _update_interaction() -> void:
 		var width:=clampf(ceilf(font.get_string_size(game.action.text,HORIZONTAL_ALIGNMENT_LEFT,-1,game.action.get_theme_font_size("font_size")).x)+26.0,66,184)
 		game.action.position.x=622-width
 		game.action.size.x=width
-
+	if game.chapter.ExpressTrip.authored(game):
+		game.chapter.ExpressTrip.sync(game)
 
 func _interact() -> void:
 	if not game.walking:
 		return
 	_update_interaction()
+	if game.chapter.ExpressTrip.authored(game) and game.chapter.ExpressTrip.interact(game):
+		return
 	if _near_janitor():
 		game._note("Housekeeper","你好！ I'm cleaning the rooms. Before you go, do you remember how to say thank you?",func():
 			if game.book.records.has("谢谢"):

@@ -1533,14 +1533,14 @@
   "express": {
     "area": "day_express",
     "room": "HIGH-SPEED RAIL",
-    "objective": "Collect your bag and get off at Suzhou",
+    "objective": "Find seat 06D or explore the train",
     "spawn": [
-      86,
-      244
+      89,
+      232
     ],
     "target": [
-      542,
-      217
+      600,
+      234
     ],
     "intro": [
       [
@@ -1588,6 +1588,8 @@
     ],
     "next": "suzhou_station"
   },
+  "express_vestibule": {"area": "day_express_vestibule", "room": "HIGH-SPEED RAIL · VESTIBULE", "objective": "Collect your suitcase", "spawn": [54, 232], "target": [300, 220], "beats": [], "next": "suzhou_station"},
+  "express_dining": {"area": "day_express_dining", "room": "HIGH-SPEED RAIL · DINING CAR", "objective": "Meet the attendant at the counter", "spawn": [62, 233], "target": [218, 224], "beats": [], "next": "express_vestibule"},
   "suzhou_station": {
     "area": "day_suzhou_station",
     "room": "SUZHOU STATION",

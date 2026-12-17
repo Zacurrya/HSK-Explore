@@ -44,7 +44,7 @@ static func scene_path(key: String) -> String:
 	if GREYBOX_CHAPTERS.has(key):
 		return DIRECTORY+String(GREYBOX_CHAPTERS[key])+"/"+key+".tscn"
 	var chapter := "chapter_02_shanghai"
-	if key.begins_with("day_suzhou") or key in ["day_pingjiang","day_station_rank","day_express","day_canal"]:
+	if key.begins_with("day_suzhou") or key in ["day_pingjiang","day_station_rank","day_express","day_express_vestibule","day_express_dining","day_canal"]:
 		chapter = "chapter_03_suzhou"
 	elif key.begins_with("S09") or key.begins_with("pudong") or key.begins_with("link") or key.begins_with("maglev") or key in ["immigration","baggage_claim","day_welcome","day_documents","day_claim","day_balcony","nanjing_road_exit"]:
 		chapter = "chapter_01_arrival"
@@ -65,7 +65,9 @@ const SCENE_FILES := {
 	"day_exit_exit":"line_10_exit",
 	"day_hall_normal":"line_10_concourse",
 	"day_platform_normal":"line_10_platform",
-	"day_station_rank":"suzhou_south_square"
+	"day_station_rank":"suzhou_south_square",
+	"day_express_vestibule":"express_vestibule",
+	"day_express_dining":"express_dining"
 }
 
 const KoiSwim := preload("res://scripts/chapter_03_suzhou/koi_swim.gd")
@@ -221,7 +223,7 @@ func sync_camera(art) -> void:
 		if pillars != null:
 			pillars.position.x = -int(fposmod((art.elapsed-art.day.started)*130,160))
 	if has_chunk("native_express"):
-		var elapsed: float = art.elapsed-art.day.started
+		var elapsed: float = art.elapsed-(art.express_started if art.express_started>=0.0 else art.day.started)
 		var index := 0
 		for child in current.get_node("Environment").get_children():
 			if child.name.begins_with("ExpressWindow") and child is TextureRect:

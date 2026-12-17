@@ -1,5 +1,6 @@
 extends RefCounted
 ## Each stop owns its arrival, walking objective and interaction sequence.
+const ExpressTrip := preload("res://scripts/chapter_03_suzhou/express_trip.gd")
 const Lessons := preload("res://scripts/ui/lesson_cards.gd")
 const Sequence := preload("res://scripts/journey/lesson_sequence.gd")
 var terminal_transfer := preload("res://scripts/chapter_01_arrival/terminal_transfer.gd").new()
@@ -189,7 +190,7 @@ func enter(id: String, restoring := false, from_previous := false) -> void:
 			game.rain_audio.stop()
 		if not game.regional_audio.enter(game,a.room,int(data.get("chapter",0))):
 			var music := "maglev" if a.room=="day_train" else "arrival"
-			if a.room=="day_express":
+			if a.room in ExpressTrip.ROOMS:
 				music = "canal"
 			if not game.music.playing or not game.music.stream.resource_path.ends_with("canal_letters.ogg" if music=="canal" else music+"_loop.wav"):
 				game._music(music)
@@ -209,6 +210,7 @@ func enter(id: String, restoring := false, from_previous := false) -> void:
 		if suzhou.visited("stored"):
 			a.picked = false
 		game.book.file.set_value("book","jiangnan",stage)
+	ExpressTrip.enter(game,previous_stop,restoring)
 	if id==noodle_alley.STAGE:
 		noodle_alley.enter(game)
 	game.book.save()
@@ -216,7 +218,7 @@ func enter(id: String, restoring := false, from_previous := false) -> void:
 		_road_recap(true)
 	elif id==suzhou.AFTERGLOW:
 		suzhou.afterglow()
-	elif game.is_scene_preview() or (id=="suzhou_station" and previous_stop in ["station_rank","suzhou_waiting_room","suzhou_information"]):
+	elif game.is_scene_preview() or (id=="express" and previous_stop=="express_vestibule") or (id=="suzhou_station" and previous_stop in ["station_rank","suzhou_waiting_room","suzhou_information"]):
 		hud()
 	else:
 		run(data.get("intro",[]),0,hud)
@@ -503,7 +505,7 @@ func _transition(id: String) -> void:
 		game.fade.cross(game._enter)
 		return
 	var film := LANDMARK_ARRIVALS.film_for(stage,id)
-	if HSR_ARRIVAL_ORIGIN.has(id) and HSR_ARRIVAL_ORIGIN[id] == stage:
+	if HSR_ARRIVAL_ORIGIN.has(id) and (HSR_ARRIVAL_ORIGIN[id] == stage or (id=="suzhou_station" and stage=="express_vestibule")):
 		film = HSR_ARRIVALS[id]
 	var watched := LANDMARK_ARRIVALS.seen_key(id)
 	if not game.is_scene_preview() and film != null and not game.book.file.get_value("cinematics_seen",watched,false):

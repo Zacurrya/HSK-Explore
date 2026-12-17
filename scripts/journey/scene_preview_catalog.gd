@@ -25,6 +25,9 @@ const GROUPS := [
 		["Hongqiao Platform 8","chapter","rail_platform"],
 	]],
 	["3 · Suzhou", [
+		["Hongqiao–Suzhou carriage","chapter","express"],
+		["Express vestibule","chapter","express_vestibule"],
+		["Express dining car","chapter","express_dining"],
 		["Suzhou railway station","chapter","suzhou_station"],
 		["Station waiting hall","chapter","suzhou_waiting_room"],
 		["Pingjiang Road south entrance","chapter","south_end"],
