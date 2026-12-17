@@ -36,6 +36,11 @@ func _check() -> void:
 		_expect(ground.tile_set==palette,key+": shared TileSet")
 		_expect(ground.texture_filter==CanvasItem.TEXTURE_FILTER_PARENT_NODE and terrain.texture_filter==CanvasItem.TEXTURE_FILTER_NEAREST,key+": nearest-neighbour")
 		for layer in terrain.get_children():
+			if key=="west_lake_walk" and layer.name=="ShoreLight":
+				var light:=layer as Sprite2D
+				_expect(light!=null and not light.centered and light.texture.get_size()*light.scale==world_size,
+					"Shore-light tint stays aligned to the full lake footprint without collision")
+				continue
 			if layer.name=="Fittings":
 				_expect(layer.y_sort_enabled and layer.get_child_count()>10,key+": depth fixtures")
 				for piece in layer.get_children():
@@ -67,6 +72,12 @@ func _check() -> void:
 			_expect((Vector2(target)*STEP).distance_to(p)<48,key+": accessible anchor "+String(anchor.name))
 			_expect(not nav.get_id_path(_nearest(start,nav),target).is_empty(),key+": connected anchor "+String(anchor.name))
 		if key=="west_lake_walk":
+			var water:=terrain.get_node("OpenLake") as TileMapLayer
+			var ripples:=water.tile_set.get_source(0) as TileSetAtlasSource
+			_expect(ripples.texture_region_size==Vector2i(32,32) and ripples.get_tiles_count()==128,
+				"Ripple carpet is a native 16 by 8 library of 32 px water cells")
+			for wet in water.get_used_cells():
+				_expect(water.get_cell_atlas_coords(wet)==Vector2i(wet.x%16,wet.y%8),"Ripple pattern preserves its edge joins")
 			var crossing := terrain.get_node("Crossings") as TileMapLayer
 			_expect(crossing.get_used_cells().size()==14,"Walkway spans both lanes of the lake crossing")
 			var bridge_start := Vector2i(26,52)

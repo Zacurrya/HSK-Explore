@@ -166,13 +166,16 @@ metadata/native_click_navigation = true
 [node name="Environment" type="Node2D" parent="."]
 
 '''
+    resources+='[ext_resource type="PackedScene" path="res://scenes/chapter_09_chongqing/parts/river_direction_post.tscn" id="Sign"]\n'
     out+=view()+floors()+blocks()
+    out+='[node name="BackAlongRiver" parent="Environment" instance=ExtResource("Sign")]\nposition = Vector2(33,500)\n\n[node name="EnamelFace" parent="Environment/BackAlongRiver" index="1"]\ntext = "←洪崖洞"\n\n'
+
     out+='[node name="NPCs" type="Node2D" parent="."]\n\n'
     streets.RESIDENTS['chaotianmen']=NPCS
     out+=streets.people('chaotianmen').replace('chongqing.street.','chongqing.chaotianmen.').replace('chongqing.chaotianmen.quay','chongqing.fact.chaotianmen_quay')
     for who,x,y,*_ in NPCS:
         if who not in PATROL:COLLISIONS[who]=(x-12,y-8,x+12,y+3)
-    for group,items in {'Promenades':PATROL, 'SpawnPoints':{'from_line_one':(104,265)},'Exits':{},
+    for group,items in {'Promenades':PATROL, 'SpawnPoints':{'from_line_one':(104,265),'from_promenade':(62,552)},'Exits':{'to_promenade':(34,552)},
                         'EncounterAnchors':{'sample':(348,248),'quay':(956,518),'sketch':(1474,252)}}.items():
         out+=f'[node name="{group}" type="Node2D" parent="."]\n\n'
         for name,pos in items.items():out+=f'[node name="{name}" type="Marker2D" parent="{group}"]\nposition = Vector2{pos}\n\n'
@@ -189,7 +192,7 @@ collision_mask = 0
 shape = SubResource("{name}")
 
 '''
-    ROOM.write_text((resources+out).rstrip()+'\n')
+    ROOM.write_text((resources+out).rstrip()+'\n\n[editable path="Environment/BackAlongRiver"]\n')
 
 
 if __name__=='__main__':

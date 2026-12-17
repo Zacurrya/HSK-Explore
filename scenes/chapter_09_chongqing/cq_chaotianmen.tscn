@@ -27,6 +27,8 @@
 [ext_resource type="Texture2D" path="res://assets/art/props/chongqing_skyline/day/jiangbei_low_riverfront.png" id="jiangbei_low_riverfront"]
 [ext_resource type="Texture2D" path="res://assets/art/props/chongqing_skyline/day/ridge_pencil_residence.png" id="ridge_pencil_residence"]
 
+[ext_resource type="PackedScene" path="res://scenes/chapter_09_chongqing/parts/river_direction_post.tscn" id="Sign"]
+
 [sub_resource type="RectangleShape2D" id="Station"]
 size = Vector2(865, 73)
 
@@ -619,6 +621,12 @@ texture = ExtResource("bales")
 position = Vector2(422, 459)
 centered = false
 texture = ExtResource("bales")
+
+[node name="BackAlongRiver" parent="Environment" instance=ExtResource("Sign")]
+position = Vector2(33,500)
+
+[node name="EnamelFace" parent="Environment/BackAlongRiver" index="1"]
+text = "←洪崖洞"
 
 [node name="NPCs" type="Node2D" parent="."]
 
@@ -1223,3 +1231,11 @@ collision_mask = 0
 
 [node name="Shape" type="CollisionShape2D" parent="Collisions/Watchman"]
 shape = SubResource("Watchman")
+
+[node name="to_promenade" type="Marker2D" parent="Exits"]
+position = Vector2(34, 552)
+
+[node name="from_promenade" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(62, 552)
+
+[editable path="Environment/BackAlongRiver"]

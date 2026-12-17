@@ -192,14 +192,15 @@ func _seek_moped() -> void:
 func _map() -> void:
 	game._clear()
 	game._panel(Rect2(81,43,478,274))
-	game._label("NATIONWIDE JOURNEY  •  ROUTE MAP",Rect2(95,58,450,26),15,game.GOLD)
+	game._label("STAMP BOOK  •  ROUTE MAP",Rect2(95,58,450,26),15,game.GOLD)
 	var route := Control.new()
 	game.ui.add_child(route)
 	route.draw.connect(func():
 		route.draw_line(Vector2(161,139),Vector2(312,139),game.MINT,3)
 		route.draw_dashed_line(Vector2(312,139),Vector2(477,139),game.GOLD,2,6)
-		for x in [161,312,477]:
-			route.draw_circle(Vector2(x,139),7,game.GOLD if x==477 else game.MINT)
+		for x in [161,312]:
+			route.draw_circle(Vector2(x,139),7,game.MINT)
+		route.draw_circle(Vector2(477,139),7,game.GOLD,false,2)
 	)
 	for i in 3:
 		var place: String = ["上海","苏州","北京"][i]
@@ -207,6 +208,11 @@ func _map() -> void:
 		var label: Dictionary = game.book.understood([place])
 		game._ruby(place,Rect2(x-65,89,130,45),17,11,label.reading)
 		game._label(["Shanghai","Suzhou","Beijing"][i],Rect2(x-65,151,130,22),14)
-		game._label(["ARRIVAL","HERE","FORBIDDEN CITY"][i],Rect2(x-65,177,130,19),11,game.MINT)
-	game._label("Overland route: Hangzhou → Huangshan → Jingdezhen → Wuhan.",Rect2(125,208,390,46),13)
+		game._label(["ARRIVAL","HERE","TAO’S NOTE: FORBIDDEN CITY"][i],Rect2(x-80,174,160,20),10,game.GOLD if i==2 else game.MINT)
+	# These are pages in the keepsake, not travel buttons or learned words.
+	game._label("PAGES AFTER SUZHOU",Rect2(97,201,446,16),10,game.MINT)
+	var stops: Array=data.stamp_route
+	for i in range(0,stops.size(),3):
+		var line: String="  →  ".join(stops.slice(i,i+3))
+		game._label(line,Rect2(94,220+int(i/3.0)*19,452,19),13)
 	game._button("Stamp book",Rect2(245,266,150,30),passport,true)

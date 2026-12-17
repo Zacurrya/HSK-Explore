@@ -1,27 +1,45 @@
 extends "res://scripts/chapter_09_chongqing/chapter_preview.gd"
-## Independent pedestrian draft. Inherit the actual chapter's navigation, cards,
-## traveller and touch support, without adding any campaign or moped links.
+## Same optional walk for the through chapter and the independent scene picker.
+## Do not replace the book, the required-route checkpoint or the player's traveller.
+@export var quay_only := false
 const DISTRICT := "cq_chaotianmen"
 const NOTES := "res://assets/data/chapter_09_chongqing/chaotianmen.json"
-const SAVE_SECTION := "chaotianmen_preview"
+const SAVE_SECTION := "chaotianmen_scarf"
 var visit: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(NOTES))
 var lines := {}
 var quay_x: float
-var arriving := true
+var arriving := false
 var layered: Array[Node2D] = []
 
-# Base preview sets up the selected traveller and memory-only book first.
-func start_rail(_first_room := "cq_liziba_viewpoint") -> void:
-	scopes = {DISTRICT:visit.district}
+func _ready() -> void:
+	scopes[DISTRICT] = visit.district
 	for record in visit.encounters:
 		lines[record.dialogue_id] = record
+	arriving = quay_only
+	super()
+
+func start_rail(first_room := "cq_liziba_viewpoint") -> void:
+	if not quay_only:
+		super(first_room)
+		return
 	enter(DISTRICT,"from_line_one")
+	# A quick return to the picker must not leave an Ogg loop on a retired node.
+	create_tween().tween_interval(.35).finished.connect(_start_bed)
+
+func enter(room: String, spawn: String) -> void:
+	layered.clear()
+	super(room,spawn)
+	if room!=DISTRICT:return
+	if quay_only:
+		markers.erase("to_promenade")
+		locations.current.get_node("Environment/BackAlongRiver").hide()
+	locations.current.get_node("Environment/FinishedSample").visible = _returned()
+	if not quay_only:
+		# This branch continues at dusk; keep the independent daytime art preview.
+		locations.current.get_node("Environment").modulate = Color(.80,.78,.89)
 	for prop in locations.current.get_node("Environment").get_children():
 		if prop.has_meta("depth_y"):layered.append(prop)
 	quay_x = locations.point("EncounterAnchors/quay", Vector2.ZERO).x
-	# Match the rail preview: a quick return to the scene picker should
-	# never start an Ogg loop on a node that is already leaving the tree.
-	create_tween().tween_interval(.35).finished.connect(_start_bed)
 	var boat: Sprite2D = locations.current.get_node("Environment/Barge")
 	var east: Marker2D = locations.current.get_node("Environment/Downstream")
 	var west: Marker2D = locations.current.get_node("Environment/Upstream")
@@ -47,12 +65,17 @@ func _start_bed() -> void:
 
 func _process(dt: float) -> void:
 	super(dt)
-	if mode=="street":
+	if art.room==DISTRICT and mode=="street":
 		if art.feet.x>quay_x+24:_ambience("waterfront")
 		if art.feet.x<quay_x-24:_ambience("market")
 
 func frame() -> void:
 	super()
+	if art.room=="cq_liangjiang_walk":
+		# The tower top must clear the lesson HUD when viewing the bridge from the upper path.
+		var focus := lerpf(275.0,220.0,smoothstep(280.0,385.0,art.feet.y))
+		$Street.position.y = -roundf(clampf(art.feet.y-focus,0,locations.authored_world_size().y-360))
+	if art.room!=DISTRICT:return
 	for prop in layered:
 		prop.z_index = 3 if art.feet.y<prop.get_meta("depth_y") else 0
 	# On the upper terrace frame the shop names and arch below the header.
@@ -73,12 +96,19 @@ func _carrying() -> bool:
 func _returned() -> bool:
 	return book.encounter_completed(_line("sample").dialogue_id)
 
+func verbs() -> Dictionary:
+	var actions := super()
+	if quay_only:actions.erase("to_promenade")
+	return actions
+
 func goal_key() -> String:
+	if art.room!=DISTRICT:return super()
 	if _returned():return ""
 	return "sketch" if _asking() and not _carrying() else "sample"
 
 func _hud() -> void:
 	super()
+	if art.room!=DISTRICT:return
 	if _returned():
 		$HUD/Header/Goal.text = visit.goals.done
 	elif _carrying():
@@ -87,7 +117,7 @@ func _hud() -> void:
 		$HUD/Header/Goal.text = visit.goals.out
 
 func use(key: String) -> void:
-	if not talkers.has(key):
+	if art.room!=DISTRICT or not talkers.has(key):
 		super(key)
 		return
 	var line := _line(key)
@@ -116,6 +146,7 @@ func use(key: String) -> void:
 
 func _accept() -> void:
 	book.file.set_value(SAVE_SECTION,"accepted",true)
+	book.save()
 	_hud()
 
 func _pick_label() -> void:
@@ -124,7 +155,7 @@ func _pick_label() -> void:
 		if not book.records.has(word):
 			_show_label(line.label)
 			return
-	# Draft-only, ungraded and optional: no progress or mastery is inferred.
+	# Ungraded and optional: no progress or mastery is inferred.
 	_clear()
 	_frame(line.speaker,line.question)
 	for i in line.choices.size():

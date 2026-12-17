@@ -86,8 +86,8 @@ STREETS={
         "pavement":[(0,216,1152,272),(0,335,1152,427)],
         "roads":[(0,272,1152,335)],
         "walks":[(20,214,1131,273),(590,258,682,347),(20,332,1131,421)],
-        "spawns":{"from_upper":(116,245)},
-        "exits":{"to_upper":(83,242)},
+        "spawns":{"from_upper":(116,245),"from_walk":(1102,398)},
+        "exits":{"to_upper":(83,242),"to_walk":(1108,407)},
         "hooks":{"RevealPoint":(757,387),"safe_crossing":(635,303),"bridge_sketch":(1041,373)},
         "signs":[("洪崖洞  1F",92,145,90,13,1),("11F  ↑",136,180,47,11,1)],
     },
@@ -608,7 +608,7 @@ def write_level(key):
     if key=="jiaochangkou_upper":
         terrain_ref="\n"+streets.REF+"\n"+shops.REF
     if key=="hongyadong_river":
-        terrain_ref="\n"+streets.REF
+        terrain_ref="\n"+streets.REF+'\n[ext_resource type="PackedScene" path="res://scenes/chapter_09_chongqing/parts/river_direction_post.tscn" id="Sign"]'
     if key=="jiefangbei":
         terrain_ref='\n[ext_resource type="Texture2D" path="res://assets/art/props/chongqing_streets/jiefangbei_clock.png" id="Monument"]\n'+INN_TEXTURE
     t=f'''[gd_scene format=3]
@@ -682,6 +682,8 @@ texture = ExtResource("Sky")
         t+=artwork("ClockInn",782,148,"entrance")
     for i,value in enumerate(spec["signs"]):
         t+=txt(f"Wayfinding{i}",*value)
+    if key=="hongyadong_river":
+        t+='[node name="RiverwalkSteps" type="TileMapLayer" parent="Environment"]\nposition = Vector2(1088,393)\ntile_set = ExtResource("Yuzhong")\ntile_map_data = PackedByteArray("AAAAAAAAAAAAAAIAAAABAAAAAAAAAAIAAAA=")\n\n[node name="RiversideDirections" parent="Environment" instance=ExtResource("Sign")]\nposition = Vector2(1124,347)\n\n'
     for group,d in (("NPCs",{}),("SpawnPoints",spec["spawns"]),("Exits",spec["exits"]),("EncounterAnchors",spec["hooks"])):
         t+=f'[node name="{group}" type="Node2D" parent="."]\n\n'
         if group=='NPCs': t+=frontage.people(key)

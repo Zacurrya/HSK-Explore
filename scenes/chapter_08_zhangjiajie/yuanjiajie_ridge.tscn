@@ -89,6 +89,36 @@ text = "<  Lift"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="TownShuttlePost" type="Sprite2D" parent="Environment"]
+z_index = 1
+position = Vector2(1220, 188)
+texture = ExtResource("waypost")
+centered = false
+
+[node name="FirstLine" type="Label" parent="Environment/TownShuttlePost"]
+offset_left = 8.0
+offset_top = 9.0
+offset_right = 113.0
+offset_bottom = 24.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.91, 0.7, 1)
+theme_override_font_sizes/font_size = 11
+text = "Town shuttle"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SecondLine" type="Label" parent="Environment/TownShuttlePost"]
+offset_left = 8.0
+offset_top = 23.0
+offset_right = 113.0
+offset_bottom = 38.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.91, 0.7, 1)
+theme_override_font_sizes/font_size = 11
+text = "Tianmen trip"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Pine" type="Sprite2D" parent="Environment"]
 position = Vector2(1402, 103)
 centered = false

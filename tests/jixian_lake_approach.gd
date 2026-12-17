@@ -33,7 +33,7 @@ func go(p: Vector2, radius := 13.0) -> void:
 # Never pre-mark a lesson or replace movement by assigning player coordinates.
 func press_choice(lesson, caption: String) -> bool:
 	for b in lesson.body.find_children("*","Button",true,false):
-		if b.text==caption:
+		if b.is_visible_in_tree() and not b.disabled and not String(b.name).begins_with("Slot") and b.text==caption:
 			b.pressed.emit()
 			return true
 	return false
@@ -56,15 +56,14 @@ func finish_guesthouse_turns() -> bool:
 		for step in 100:
 			if lesson.closed: break
 			match lesson.page:
-				"opening","study","model","feedback","sentence_feedback":
+				"opening","study","model","feedback","sentence_feedback","handoff":
 					if not press_choice(lesson,"Continue"): return false
 				"recall":
 					var fields = lesson.body.find_children("*","LineEdit",true,false)
 					if fields.is_empty():
-						if not press_choice(lesson,"%s · %s"%[lesson.terms[lesson.quiz_word][0],lesson.quiz_word]): return false
+						if not press_choice(lesson,lesson.quiz_word+"   "+String(lesson.book.words[lesson.quiz_word][0])): return false
 					else:
-						fields[0].text=lesson.quiz_word
-						if not press_choice(lesson,"Check"): return false
+						fields[0].text_submitted.emit(lesson.quiz_word)
 				"build":
 					for token in lesson.frame.answer:
 						if not press_choice(lesson,token): return false

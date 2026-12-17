@@ -10,6 +10,8 @@
 [ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Crowd"]
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="Prompt"]
 
+[ext_resource type="PackedScene" path="res://scenes/chapter_09_chongqing/parts/river_direction_post.tscn" id="Sign"]
+
 [sub_resource type="StyleBoxFlat" id="Plaque"]
 content_margin_left = 3.0
 content_margin_right = 3.0
@@ -439,6 +441,14 @@ text = "11F  ↑"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="RiverwalkSteps" type="TileMapLayer" parent="Environment"]
+position = Vector2(1088,393)
+tile_set = ExtResource("Yuzhong")
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAIAAAABAAAAAAAAAAIAAAA=")
+
+[node name="RiversideDirections" parent="Environment" instance=ExtResource("Sign")]
+position = Vector2(1124,347)
+
 [node name="NPCs" type="Node2D" parent="."]
 
 [node name="Vendor" type="Node2D" parent="NPCs"]
@@ -619,3 +629,9 @@ position = Vector2(1069.0, 353.0)
 
 [node name="Shape" type="CollisionShape2D" parent="Collisions/Boundary12"]
 shape = SubResource("Ledge12")
+
+[node name="to_walk" type="Marker2D" parent="Exits"]
+position = Vector2(1108, 407)
+
+[node name="from_walk" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(1102, 398)

@@ -139,3 +139,5 @@ def physics():
 if __name__=='__main__':
     if '--replace' not in sys.argv: raise SystemExit('Use --replace to intentionally rebuild the Hubin shoreline parts; the host and actor edits are never overwritten.')
     atlas();terrain();fittings();physics()
+    from apply_hubin_water import apply
+    apply()

@@ -1,9 +1,7 @@
 # Chaotianmen · Two colours of silk
 
 **Scene Preview → Chapter drafts → Chongqing · Chaotianmen river walk**, or F6 on
-`scenes/dev/chaotianmen_walk.tscn`. This is a separate, walkable study, not
-another unlocked chapter or a change to the Liziba–Hongyadong route. It
-borrows the selected traveller, voice and vocabulary, with a memory-only
+`scenes/dev/chaotianmen_walk.tscn`. This entrance is a separate daytime, save-isolated study. The same editable quay can also be reached at dusk through the [playable Liangjianghui promenade](CHONGQING_PREVIEW.md#the-jialing-river-walk-optional) during Chapter 9. The independent preview borrows the selected traveller, voice and vocabulary, with a memory-only
 WordBook. **Scene list** returns to the same entry; F6 returns to the menu.
 
 ## On foot
@@ -17,8 +15,7 @@ WordBook. **Scene list** returns to the same entry; F6 returns to the menu.
 * Xiao Rui gives you a sketch of the two currents. If both tea and water
   were introduced in the saved book, you can recognise the label for water.
   Both options end with the actual word, pinyin, meaning and playback. With
-  no prior introduction, see that card directly. No scoring, retry loop,
-  learning flag, inventory, moped or campaign checkpoint is involved.
+  no prior introduction, see that card directly. The optional sketch never gives a language grade, unlock or word introduction. A through-route visitor can save the scarf errand and come back; a standalone visitor never writes the campaign save.
 * Go back by a different staircase. Talk to Jin to see the striped sample
   replace the bolts of cloth in her display. The station entrance remains
   scenery, not a link to another train ride.

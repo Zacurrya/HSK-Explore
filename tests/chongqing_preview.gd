@@ -219,8 +219,8 @@ func run() -> void:
 	await snap("12a_hotpot_kitchen")
 	use("cook_listen_order")
 	press("Continue")
-	var clip: AudioStreamPlayer=game.ui.get_node("ChongqingPhrase")
-	assert(clip.playing and clip.stream.get_length()>1.0)
+	var phrases:=game.ui.find_children("*","AudioStreamPlayer",true,false) as Array
+	assert(phrases.any(func(clip): return clip.playing and clip.stream!=null and clip.stream.resource_path.begins_with("res://assets/audio/voice/chongqing/one_") and clip.stream.get_length()>1.0), "Shared card must play the full recorded order")
 	assert(game.ui.find_children("*","Label",true,false).any(func(label): return label.text=="yí"), "Full phrase includes the pinyin and punctuation placeholders")
 	await snap("13_listen_in_shop")
 	press("Continue")

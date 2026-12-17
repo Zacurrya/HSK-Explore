@@ -99,7 +99,20 @@
     "goal":"Cross at the zebra crossing and turn back to see the lights.",
     "bed":"waterfront",
     "locals":{"bridge_sketch":["Artist","Look at the sketch","SKETCH ARTIST","The bridge beside the lights? That’s Qiansimen, across the Jialing. When I draw this place, I start with the cables and work my way down to the water."]},
-    "exits":{"to_upper":["cq_hongyadong_upper","from_riverfront","Take the lift to 11F"]}
+    "exits":{
+      "to_upper":["cq_hongyadong_upper","from_riverfront","Take the lift to 11F"],
+      "to_walk":["cq_liangjiang_walk","from_hongyadong","Take the riverside steps"]
+    }
+  },
+  "cq_liangjiang_walk": {
+    "title":"Liangjianghui · Jialing river walk",
+    "goal":"Across the landing, the river path leads to the old textile quay.",
+    "bed":"waterfront",
+    "locals":{"porter":["FormerPorter","Talk by the flood gauge","OLD PORTER","We used to haul the cloth up from the boats. My daughter takes her bolts down the other way now. Look for her orange awning above the old quay."]},
+    "exits":{
+      "to_hongyadong":["cq_hongyadong_river","from_walk","Climb to Jiabin Road"],
+      "to_quay":["cq_chaotianmen","from_promenade","Walk to the textile quay"]
+    }
   },
   "cq_yuzhong_roads": {
     "title": "Yuzhong · Local roads",
