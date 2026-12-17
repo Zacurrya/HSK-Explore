@@ -83,7 +83,7 @@ albedo_color = Color(0.44313726, 0.23921569, 0.21176471, 1)
 metallic_specular = 0.12
 roughness = 0.9
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s03t1"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_262me"]
 resource_name = "RoofShade"
 cull_mode = 2
 albedo_color = Color(0.5568628, 0.35686275, 0.14901961, 1)
@@ -111,7 +111,7 @@ _surfaces = [{
 }, {
 "aabb": AABB(-10.4, 6.16, -3.5, 1.9499998, 2.2399998, 7),
 "format": 34359738375,
-"material": SubResource("StandardMaterial3D_s03t1"),
+"material": SubResource("StandardMaterial3D_262me"),
 "primitive": 3,
 "uv_scale": Vector4(0, 0, 0, 0),
 "vertex_count": 6,
@@ -783,483 +783,488 @@ _surfaces = [{
 "vertex_data": PackedByteArray("rkdhPilczz/NzEw+ZmYmP1K4vj+kcD2/uB6FPhWupz9mZua+rkdhPilczz/NzEw+uB4FP6Rw3T8fhWu+ZmYmP1K4vj+kcD2/q7T+UkhIsqartP5SSEiypuetU0pbPfOlq7T+UkhIsqZ/u7tb+lDAqKu0/lJISLKm")
 }]
 
-[node name="YellowCraneExterior" type="Node2D" unique_id=447728951]
+[node name="YellowCraneExterior" type="Node2D" unique_id=967656932]
 texture_filter = 1
+metadata/projection_px_per_metre = 26.5
 
-[node name="LiveTowerView" type="SubViewportContainer" parent="." unique_id=88864085]
+[node name="LiveTowerView" type="SubViewportContainer" parent="." unique_id=1147981275]
 material = SubResource("ShaderMaterial_mqcox")
-offset_right = 568.0
-offset_bottom = 310.0
+offset_right = 1024.0
+offset_bottom = 640.0
 mouse_filter = 2
 stretch = true
 
-[node name="ModelViewport" type="SubViewport" parent="LiveTowerView" unique_id=1522811645]
+[node name="ModelViewport" type="SubViewport" parent="LiveTowerView" unique_id=1005330543]
 own_world_3d = true
 transparent_bg = true
 gui_disable_input = true
-size = Vector2i(568, 310)
+size = Vector2i(1024, 640)
 render_target_update_mode = 1
 
-[node name="YellowCraneTower" type="Node3D" parent="LiveTowerView/ModelViewport" unique_id=1632917229 instance=ExtResource("2_u7vgr")]
-transform = Transform3D(2.15,0,0,0,2.15,0,0,0,2.15,0,0,-35.65)
+[node name="YellowCraneTower" type="Node3D" parent="LiveTowerView/ModelViewport" unique_id=1524760102 instance=ExtResource("2_u7vgr")]
+metadata/design_height_metres = 51.41
+metadata/lower_roof_width_metres = 30.0
 metadata/art_reference = "Qing-derived 1985 Yellow Crane Tower on Snake Hill. Clipped corners, split golden eaves and four principal gables per tier; original game-scale interpretation."
 
-[node name="Ambience" type="WorldEnvironment" parent="LiveTowerView/ModelViewport" unique_id=503885792]
+[node name="Ambience" type="WorldEnvironment" parent="LiveTowerView/ModelViewport" unique_id=1152917483]
 environment = SubResource("Environment_j4j5c")
 
-[node name="Sun" type="DirectionalLight3D" parent="LiveTowerView/ModelViewport" unique_id=774047738]
+[node name="Sun" type="DirectionalLight3D" parent="LiveTowerView/ModelViewport" unique_id=384344472]
 transform = Transform3D(0.8571673, 0.38870415, -0.33789536, 0, 0.656059, 0.75470954, 0.5150381, -0.64691234, 0.56235236, 0, 0, 0)
 light_color = Color(1, 0.9411765, 0.8117647, 1)
 light_energy = 0.68
 
-[node name="ElevationCamera" type="Camera3D" parent="LiveTowerView/ModelViewport" unique_id=624389251]
-transform = Transform3D(1, 0, 0, 0, 0.9935327, 0.113546595, 0, -0.113546595, 0.9935327, 0, 41, 140)
+[node name="ElevationCamera" type="Camera3D" parent="LiveTowerView/ModelViewport" unique_id=2001398264]
+transform = Transform3D(1, 0, 0, 0, 0.9935327, 0.113546595, 0, -0.113546595, 0.9935327, 0, 26.614883, 152.43362)
 projection = 1
 current = true
-size = 65.5
+size = 24.150944
 near = 0.25
 far = 350.0
 
-[node name="RidgeEntranceGate" type="Node3D" parent="LiveTowerView/ModelViewport" unique_id=1495329149]
+[node name="RidgeEntranceGate" type="Node3D" parent="LiveTowerView/ModelViewport" unique_id=1379288869]
 transform = Transform3D(0.9986295, 0, 0.05233596, 0, 1, 0, -0.05233596, 0, 0.9986295, 30.3, 0, -193.75308)
+visible = false
 
-[node name="StoneGateShoe-7_3" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=359445097]
+[node name="StoneGateShoe-7_3" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=2074743380]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.3, 0.46, 0)
 material_override = SubResource("StandardMaterial3D_d2e6w")
 mesh = SubResource("BoxMesh_gq5wg")
 
-[node name="RedGateColumn-7_3" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=261217499]
+[node name="RedGateColumn-7_3" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=1574269618]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.3, 3, 0)
 material_override = SubResource("StandardMaterial3D_7b1v6")
 mesh = SubResource("CylinderMesh_vj3nk")
 
-[node name="BracketCorbel-7_3" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=680832007]
+[node name="BracketCorbel-7_3" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=672952873]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.3, 5.1, 0)
 material_override = SubResource("StandardMaterial3D_7lbra")
 mesh = SubResource("BoxMesh_7xcuc")
 
-[node name="StoneGateShoe7_3" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=153871633]
+[node name="StoneGateShoe7_3" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=1116902106]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.3, 0.46, 0)
 material_override = SubResource("StandardMaterial3D_d2e6w")
 mesh = SubResource("BoxMesh_gq5wg")
 
-[node name="RedGateColumn7_3" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=567264014]
+[node name="RedGateColumn7_3" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=2084571946]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.3, 3, 0)
 material_override = SubResource("StandardMaterial3D_7b1v6")
 mesh = SubResource("CylinderMesh_2mgvd")
 
-[node name="BracketCorbel7_3" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=243864476]
+[node name="BracketCorbel7_3" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=1230260558]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.3, 5.1, 0)
 material_override = SubResource("StandardMaterial3D_7lbra")
 mesh = SubResource("BoxMesh_7xcuc")
 
-[node name="TallLintel" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=292635488]
+[node name="TallLintel" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=574004619]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.45, 0)
 material_override = SubResource("StandardMaterial3D_7b1v6")
 mesh = SubResource("BoxMesh_584da")
 
-[node name="GoldLintelRail" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=1424683444]
+[node name="GoldLintelRail" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=1410212037]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.12, 2.22)
 material_override = SubResource("StandardMaterial3D_ocudp")
 mesh = SubResource("BoxMesh_tu5hu")
 
-[node name="GlazedNamePanel" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=835190560]
+[node name="GlazedNamePanel" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=1111997245]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.61, 2.17)
 material_override = SubResource("StandardMaterial3D_4d0gw")
 mesh = SubResource("BoxMesh_51hlw")
 
-[node name="ShelteringHipRoof" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=1823865914]
+[node name="ShelteringHipRoof" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=1859553450]
 mesh = SubResource("ArrayMesh_6w1ac")
 
-[node name="RakedTile0_-1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=590059958]
+[node name="RakedTile0_-1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=2082866762]
 transform = Transform3D(0.8805482, 0.42225245, -0.21526216, -0.42225245, 0.4926278, -0.7609341, -0.21526216, 0.7609341, 0.6120796, -9.34, 7.29, -1.73)
 material_override = SubResource("StandardMaterial3D_7lbra")
 mesh = SubResource("CylinderMesh_ux2l6")
 
-[node name="RakedTile0_1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=782737095]
+[node name="RakedTile0_1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=819059867]
 transform = Transform3D(0.8805482, 0.42225245, 0.21526216, -0.42225245, 0.4926278, 0.7609341, 0.21526216, -0.7609341, 0.6120796, -9.34, 7.29, 1.73)
 material_override = SubResource("StandardMaterial3D_7lbra")
 mesh = SubResource("CylinderMesh_dqqsi")
 
-[node name="RakedTile1_-1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=1182178615]
+[node name="RakedTile1_-1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=1973720611]
 transform = Transform3D(0.90042245, 0.38663262, -0.19938546, -0.38663262, 0.5011902, -0.7741599, -0.19938546, 0.7741599, 0.60076773, -8.406, 7.29, -1.73)
 material_override = SubResource("StandardMaterial3D_7lbra")
 mesh = SubResource("CylinderMesh_j07ko")
 
-[node name="RakedTile1_1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=1717484520]
+[node name="RakedTile1_1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=1453685375]
 transform = Transform3D(0.90042245, 0.38663262, 0.19938546, -0.38663262, 0.5011902, 0.7741599, 0.19938546, -0.7741599, 0.60076773, -8.406, 7.29, 1.73)
 material_override = SubResource("StandardMaterial3D_7lbra")
 mesh = SubResource("CylinderMesh_y0b0q")
 
-[node name="RakedTile2_-1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=1293437423]
+[node name="RakedTile2_-1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=7874785]
 transform = Transform3D(0.91920656, 0.34919462, -0.18199569, -0.34919462, 0.50924224, -0.7865974, -0.18199569, 0.7865974, 0.5900357, -7.472, 7.29, -1.73)
 material_override = SubResource("StandardMaterial3D_7lbra")
 mesh = SubResource("CylinderMesh_dknru")
 
-[node name="RakedTile2_1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=273779509]
+[node name="RakedTile2_1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=430205108]
 transform = Transform3D(0.91920656, 0.34919462, 0.18199569, -0.34919462, 0.50924224, 0.7865974, 0.18199569, -0.7865974, 0.5900357, -7.472, 7.29, 1.73)
 material_override = SubResource("StandardMaterial3D_7lbra")
 mesh = SubResource("CylinderMesh_xpsk5")
 
-[node name="RakedTile3_-1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=1920433191]
+[node name="RakedTile3_-1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=401127464]
 transform = Transform3D(0.9366349, 0.31000727, -0.16312745, -0.31000727, 0.5166787, -0.7980843, -0.16312745, 0.7980843, 0.5800438, -6.538, 7.29, -1.73)
 material_override = SubResource("StandardMaterial3D_7lbra")
 mesh = SubResource("CylinderMesh_62xeu")
 
-[node name="RakedTile3_1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=1938077241]
+[node name="RakedTile3_1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=1992223184]
 transform = Transform3D(0.9366349, 0.31000727, 0.16312745, -0.31000727, 0.5166787, 0.7980843, 0.16312745, -0.7980843, 0.5800438, -6.538, 7.29, 1.73)
 material_override = SubResource("StandardMaterial3D_7lbra")
 mesh = SubResource("CylinderMesh_kmo60")
 
-[node name="RakedTile4_-1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=272339775]
+[node name="RakedTile4_-1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=402514831]
 transform = Transform3D(0.9524386, 0.26917428, -0.14284939, -0.26917428, 0.52339447, -0.8084575, -0.14284939, 0.8084575, 0.5709559, -5.604, 7.29, -1.73)
 material_override = SubResource("StandardMaterial3D_7lbra")
 mesh = SubResource("CylinderMesh_00b8f")
 
-[node name="RakedTile4_1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=1827249225]
+[node name="RakedTile4_1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=823664909]
 transform = Transform3D(0.9524386, 0.26917428, 0.14284939, -0.26917428, 0.52339447, 0.8084575, 0.14284939, -0.8084575, 0.5709559, -5.604, 7.29, 1.73)
 material_override = SubResource("StandardMaterial3D_7lbra")
 mesh = SubResource("CylinderMesh_t2k3i")
 
-[node name="RakedTile5_-1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=463124496]
+[node name="RakedTile5_-1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=1162060015]
 transform = Transform3D(0.9663536, 0.22683692, -0.121267274, -0.22683692, 0.52928615, -0.81755805, -0.121267274, 0.81755805, 0.5629325, -4.67, 7.29, -1.73)
 material_override = SubResource("StandardMaterial3D_7lbra")
 mesh = SubResource("CylinderMesh_h1xdp")
 
-[node name="RakedTile5_1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=163694152]
+[node name="RakedTile5_1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=733220663]
 transform = Transform3D(0.9663536, 0.22683692, 0.121267274, -0.22683692, 0.52928615, 0.81755805, 0.121267274, -0.81755805, 0.5629325, -4.67, 7.29, 1.73)
 material_override = SubResource("StandardMaterial3D_7lbra")
 mesh = SubResource("CylinderMesh_gqbvi")
 
-[node name="RakedTile6_-1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=517415154]
+[node name="RakedTile6_-1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=756993872]
 transform = Transform3D(0.978131, 0.18317398, -0.09852452, -0.18317398, 0.5342574, -0.82523715, -0.09852452, 0.82523715, 0.5561264, -3.736, 7.29, -1.73)
 material_override = SubResource("StandardMaterial3D_7lbra")
 mesh = SubResource("CylinderMesh_tkgnf")
 
-[node name="RakedTile6_1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=704970493]
+[node name="RakedTile6_1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=733098192]
 transform = Transform3D(0.978131, 0.18317398, 0.09852452, -0.18317398, 0.5342574, 0.82523715, 0.09852452, -0.82523715, 0.5561264, -3.736, 7.29, 1.73)
 material_override = SubResource("StandardMaterial3D_7lbra")
 mesh = SubResource("CylinderMesh_akot5")
 
-[node name="RakedTile7_-1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=1402538601]
+[node name="RakedTile7_-1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=1702088741]
 transform = Transform3D(0.9875476, 0.13840006, -0.074800946, -0.13840006, 0.53822243, -0.83136153, -0.074800946, 0.83136153, 0.5506749, -2.802, 7.29, -1.73)
 material_override = SubResource("StandardMaterial3D_7lbra")
 mesh = SubResource("CylinderMesh_hfqsg")
 
-[node name="RakedTile7_1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=1653526166]
+[node name="RakedTile7_1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=740985770]
 transform = Transform3D(0.9875476, 0.13840006, 0.074800946, -0.13840006, 0.53822243, 0.83136153, 0.074800946, -0.83136153, 0.5506749, -2.802, 7.29, 1.73)
 material_override = SubResource("StandardMaterial3D_7lbra")
 mesh = SubResource("CylinderMesh_kl64c")
 
-[node name="RakedTile8_-1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=1901930764]
+[node name="RakedTile8_-1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=24944140]
 transform = Transform3D(0.99441653, 0.092761576, -0.05030924, -0.092761576, 0.5411092, -0.8358207, -0.05030924, 0.8358207, 0.54669267, -1.868, 7.29, -1.73)
 material_override = SubResource("StandardMaterial3D_7lbra")
 mesh = SubResource("CylinderMesh_msl6b")
 
-[node name="RakedTile8_1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=75527797]
+[node name="RakedTile8_1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=1764569651]
 transform = Transform3D(0.99441653, 0.092761576, 0.05030924, -0.092761576, 0.5411092, 0.8358207, 0.05030924, -0.8358207, 0.54669267, -1.868, 7.29, 1.73)
 material_override = SubResource("StandardMaterial3D_7lbra")
 mesh = SubResource("CylinderMesh_3dokf")
 
-[node name="RakedTile9_-1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=1787409704]
+[node name="RakedTile9_-1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=1380498373]
 transform = Transform3D(0.99859667, 0.046531174, -0.025289215, -0.046531174, 0.54286385, -0.83853066, -0.025289215, 0.83853066, 0.5442672, -0.934, 7.29, -1.73)
 material_override = SubResource("StandardMaterial3D_7lbra")
 mesh = SubResource("CylinderMesh_niict")
 
-[node name="RakedTile9_1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=1548494408]
+[node name="RakedTile9_1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=30040342]
 transform = Transform3D(0.99859667, 0.046531174, 0.025289215, -0.046531174, 0.54286385, 0.83853066, 0.025289215, -0.83853066, 0.5442672, -0.934, 7.29, 1.73)
 material_override = SubResource("StandardMaterial3D_7lbra")
 mesh = SubResource("CylinderMesh_ytcja")
 
-[node name="RakedTile10_-1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=1466378002]
+[node name="RakedTile10_-1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=1396923096]
 transform = Transform3D(1, 0, 0, 0, 0.5434525, -0.8394399, 0, 0.8394399, 0.5434525, 0, 7.29, -1.73)
 material_override = SubResource("StandardMaterial3D_7lbra")
 mesh = SubResource("CylinderMesh_5a8ul")
 
-[node name="RakedTile10_1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=2087444814]
+[node name="RakedTile10_1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=701884781]
 transform = Transform3D(1, 0, 0, 0, 0.5434525, 0.8394399, 0, -0.8394399, 0.5434525, 0, 7.29, 1.73)
 material_override = SubResource("StandardMaterial3D_7lbra")
 mesh = SubResource("CylinderMesh_14o3x")
 
-[node name="RakedTile11_-1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=1086946815]
+[node name="RakedTile11_-1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=254684667]
 transform = Transform3D(0.99859667, -0.046531174, 0.025289215, 0.046531174, 0.54286385, -0.83853066, 0.025289215, 0.83853066, 0.5442672, 0.934, 7.29, -1.73)
 material_override = SubResource("StandardMaterial3D_7lbra")
 mesh = SubResource("CylinderMesh_mgi2l")
 
-[node name="RakedTile11_1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=383223452]
+[node name="RakedTile11_1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=1565710672]
 transform = Transform3D(0.99859667, -0.046531174, -0.025289215, 0.046531174, 0.54286385, 0.83853066, -0.025289215, -0.83853066, 0.5442672, 0.934, 7.29, 1.73)
 material_override = SubResource("StandardMaterial3D_7lbra")
 mesh = SubResource("CylinderMesh_bbg0u")
 
-[node name="RakedTile12_-1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=1521182335]
+[node name="RakedTile12_-1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=1880158646]
 transform = Transform3D(0.99441653, -0.092761576, 0.05030924, 0.092761576, 0.5411092, -0.8358207, 0.05030924, 0.8358207, 0.54669267, 1.868, 7.29, -1.73)
 material_override = SubResource("StandardMaterial3D_7lbra")
 mesh = SubResource("CylinderMesh_mft4j")
 
-[node name="RakedTile12_1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=875973923]
+[node name="RakedTile12_1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=494594637]
 transform = Transform3D(0.99441653, -0.092761576, -0.05030924, 0.092761576, 0.5411092, 0.8358207, -0.05030924, -0.8358207, 0.54669267, 1.868, 7.29, 1.73)
 material_override = SubResource("StandardMaterial3D_7lbra")
 mesh = SubResource("CylinderMesh_2wfab")
 
-[node name="RakedTile13_-1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=817246461]
+[node name="RakedTile13_-1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=1955286937]
 transform = Transform3D(0.9875476, -0.13840006, 0.074800946, 0.13840006, 0.53822243, -0.83136153, 0.074800946, 0.83136153, 0.5506749, 2.802, 7.29, -1.73)
 material_override = SubResource("StandardMaterial3D_7lbra")
 mesh = SubResource("CylinderMesh_p7807")
 
-[node name="RakedTile13_1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=1492478980]
+[node name="RakedTile13_1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=847390244]
 transform = Transform3D(0.9875476, -0.13840006, -0.074800946, 0.13840006, 0.53822243, 0.83136153, -0.074800946, -0.83136153, 0.5506749, 2.802, 7.29, 1.73)
 material_override = SubResource("StandardMaterial3D_7lbra")
 mesh = SubResource("CylinderMesh_3ird6")
 
-[node name="RakedTile14_-1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=211115500]
+[node name="RakedTile14_-1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=1322104776]
 transform = Transform3D(0.978131, -0.18317398, 0.09852452, 0.18317398, 0.5342574, -0.82523715, 0.09852452, 0.82523715, 0.5561264, 3.736, 7.29, -1.73)
 material_override = SubResource("StandardMaterial3D_7lbra")
 mesh = SubResource("CylinderMesh_d6qx1")
 
-[node name="RakedTile14_1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=2015394238]
+[node name="RakedTile14_1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=615216259]
 transform = Transform3D(0.978131, -0.18317398, -0.09852452, 0.18317398, 0.5342574, 0.82523715, -0.09852452, -0.82523715, 0.5561264, 3.736, 7.29, 1.73)
 material_override = SubResource("StandardMaterial3D_7lbra")
 mesh = SubResource("CylinderMesh_cxghp")
 
-[node name="RakedTile15_-1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=453282773]
+[node name="RakedTile15_-1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=1611690281]
 transform = Transform3D(0.9663536, -0.22683692, 0.121267274, 0.22683692, 0.52928615, -0.81755805, 0.121267274, 0.81755805, 0.5629325, 4.67, 7.29, -1.73)
 material_override = SubResource("StandardMaterial3D_7lbra")
 mesh = SubResource("CylinderMesh_0o12x")
 
-[node name="RakedTile15_1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=1633724277]
+[node name="RakedTile15_1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=802548311]
 transform = Transform3D(0.9663536, -0.22683692, -0.121267274, 0.22683692, 0.52928615, 0.81755805, -0.121267274, -0.81755805, 0.5629325, 4.67, 7.29, 1.73)
 material_override = SubResource("StandardMaterial3D_7lbra")
 mesh = SubResource("CylinderMesh_055i6")
 
-[node name="RakedTile16_-1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=1662614630]
+[node name="RakedTile16_-1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=393282745]
 transform = Transform3D(0.9524386, -0.26917428, 0.14284939, 0.26917428, 0.52339447, -0.8084575, 0.14284939, 0.8084575, 0.5709559, 5.604, 7.29, -1.73)
 material_override = SubResource("StandardMaterial3D_7lbra")
 mesh = SubResource("CylinderMesh_21dle")
 
-[node name="RakedTile16_1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=630177682]
+[node name="RakedTile16_1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=291311556]
 transform = Transform3D(0.9524386, -0.26917428, -0.14284939, 0.26917428, 0.52339447, 0.8084575, -0.14284939, -0.8084575, 0.5709559, 5.604, 7.29, 1.73)
 material_override = SubResource("StandardMaterial3D_7lbra")
 mesh = SubResource("CylinderMesh_10c8h")
 
-[node name="RakedTile17_-1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=1993946155]
+[node name="RakedTile17_-1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=1432118145]
 transform = Transform3D(0.9366349, -0.31000727, 0.16312745, 0.31000727, 0.5166787, -0.7980843, 0.16312745, 0.7980843, 0.5800438, 6.538, 7.29, -1.73)
 material_override = SubResource("StandardMaterial3D_7lbra")
 mesh = SubResource("CylinderMesh_yw7og")
 
-[node name="RakedTile17_1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=1183192974]
+[node name="RakedTile17_1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=1523965481]
 transform = Transform3D(0.9366349, -0.31000727, -0.16312745, 0.31000727, 0.5166787, 0.7980843, -0.16312745, -0.7980843, 0.5800438, 6.538, 7.29, 1.73)
 material_override = SubResource("StandardMaterial3D_7lbra")
 mesh = SubResource("CylinderMesh_365ce")
 
-[node name="RakedTile18_-1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=1449122607]
+[node name="RakedTile18_-1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=367916867]
 transform = Transform3D(0.91920656, -0.34919462, 0.18199569, 0.34919462, 0.50924224, -0.7865974, 0.18199569, 0.7865974, 0.5900357, 7.472, 7.29, -1.73)
 material_override = SubResource("StandardMaterial3D_7lbra")
 mesh = SubResource("CylinderMesh_gcg6n")
 
-[node name="RakedTile18_1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=2068496443]
+[node name="RakedTile18_1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=1124557715]
 transform = Transform3D(0.91920656, -0.34919462, -0.18199569, 0.34919462, 0.50924224, 0.7865974, -0.18199569, -0.7865974, 0.5900357, 7.472, 7.29, 1.73)
 material_override = SubResource("StandardMaterial3D_7lbra")
 mesh = SubResource("CylinderMesh_6l2nd")
 
-[node name="RakedTile19_-1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=1449478003]
+[node name="RakedTile19_-1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=1864131184]
 transform = Transform3D(0.90042245, -0.38663262, 0.19938546, 0.38663262, 0.5011902, -0.7741599, 0.19938546, 0.7741599, 0.60076773, 8.406, 7.29, -1.73)
 material_override = SubResource("StandardMaterial3D_7lbra")
 mesh = SubResource("CylinderMesh_gibll")
 
-[node name="RakedTile19_1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=518706644]
+[node name="RakedTile19_1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=280602521]
 transform = Transform3D(0.90042245, -0.38663262, -0.19938546, 0.38663262, 0.5011902, 0.7741599, -0.19938546, -0.7741599, 0.60076773, 8.406, 7.29, 1.73)
 material_override = SubResource("StandardMaterial3D_7lbra")
 mesh = SubResource("CylinderMesh_ggkca")
 
-[node name="RakedTile20_-1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=1764183241]
+[node name="RakedTile20_-1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=1841720989]
 transform = Transform3D(0.8805482, -0.42225245, 0.21526216, 0.42225245, 0.4926278, -0.7609341, 0.21526216, 0.7609341, 0.6120796, 9.34, 7.29, -1.73)
 material_override = SubResource("StandardMaterial3D_7lbra")
 mesh = SubResource("CylinderMesh_q8o48")
 
-[node name="RakedTile20_1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=1944161591]
+[node name="RakedTile20_1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/RidgeEntranceGate" unique_id=1640221959]
 transform = Transform3D(0.8805482, -0.42225245, -0.21526216, 0.42225245, 0.4926278, 0.7609341, -0.21526216, -0.7609341, 0.6120796, 9.34, 7.29, 1.73)
 material_override = SubResource("StandardMaterial3D_7lbra")
 mesh = SubResource("CylinderMesh_8nogo")
 
-[node name="ShengxiangStupa" type="Node3D" parent="LiveTowerView/ModelViewport" unique_id=1351279370]
+[node name="ShengxiangStupa" type="Node3D" parent="LiveTowerView/ModelViewport" unique_id=1875756237]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31, 0, -171.73567)
+visible = false
 metadata/art_reference = "https://ylj.wuhan.gov.cn/zwgk/zwxxgkzl_12298/jggk_12304/xsdwszjzz_12308/202001/t20200110_726398.shtml"
 
-[node name="StonePlinth" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/ShengxiangStupa" unique_id=1380320144]
+[node name="StonePlinth" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/ShengxiangStupa" unique_id=1967447239]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.38, 0)
 material_override = SubResource("StandardMaterial3D_kbjpo")
 mesh = SubResource("ArrayMesh_20x1y")
 
-[node name="CarvedLotusBase" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/ShengxiangStupa" unique_id=1043493338]
+[node name="CarvedLotusBase" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/ShengxiangStupa" unique_id=1513765417]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.91, 0)
 material_override = SubResource("StandardMaterial3D_gthfp")
 mesh = SubResource("ArrayMesh_rp42q")
 
-[node name="SquareStarterCourse" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/ShengxiangStupa" unique_id=408210913]
+[node name="SquareStarterCourse" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/ShengxiangStupa" unique_id=1383831470]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.27, 0)
 material_override = SubResource("StandardMaterial3D_vbl8c")
 mesh = SubResource("ArrayMesh_b2o1p")
 
-[node name="BellShapedStoneBody" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/ShengxiangStupa" unique_id=1796779009]
+[node name="BellShapedStoneBody" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/ShengxiangStupa" unique_id=2108616458]
 mesh = SubResource("ArrayMesh_aj06a")
 
-[node name="RingedFinialCore" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/ShengxiangStupa" unique_id=72571123]
+[node name="RingedFinialCore" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/ShengxiangStupa" unique_id=1264887748]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.92, 0)
 material_override = SubResource("StandardMaterial3D_kbjpo")
 mesh = SubResource("CylinderMesh_tmei2")
 
-[node name="CarvedFinialRing0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/ShengxiangStupa" unique_id=534054783]
+[node name="CarvedFinialRing0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/ShengxiangStupa" unique_id=51135668]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.8599997, 0)
 material_override = SubResource("StandardMaterial3D_gthfp")
 mesh = SubResource("CylinderMesh_lyini")
 
-[node name="CarvedFinialRing1" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/ShengxiangStupa" unique_id=1643817141]
+[node name="CarvedFinialRing1" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/ShengxiangStupa" unique_id=190491917]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.1000004, 0)
 material_override = SubResource("StandardMaterial3D_gthfp")
 mesh = SubResource("CylinderMesh_feu0j")
 
-[node name="CarvedFinialRing2" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/ShengxiangStupa" unique_id=473253096]
+[node name="CarvedFinialRing2" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/ShengxiangStupa" unique_id=549690456]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.34, 0)
 material_override = SubResource("StandardMaterial3D_gthfp")
 mesh = SubResource("CylinderMesh_sllgt")
 
-[node name="CarvedFinialRing3" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/ShengxiangStupa" unique_id=31810161]
+[node name="CarvedFinialRing3" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/ShengxiangStupa" unique_id=310580331]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.58, 0)
 material_override = SubResource("StandardMaterial3D_gthfp")
 mesh = SubResource("CylinderMesh_jhre5")
 
-[node name="CarvedFinialRing4" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/ShengxiangStupa" unique_id=1935970189]
+[node name="CarvedFinialRing4" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/ShengxiangStupa" unique_id=739402462]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.8199997, 0)
 material_override = SubResource("StandardMaterial3D_gthfp")
 mesh = SubResource("CylinderMesh_whoye")
 
-[node name="CarvedFinialRing5" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/ShengxiangStupa" unique_id=583304365]
+[node name="CarvedFinialRing5" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/ShengxiangStupa" unique_id=2110328979]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.06, 0)
 material_override = SubResource("StandardMaterial3D_gthfp")
 mesh = SubResource("CylinderMesh_jghjs")
 
-[node name="CarvedFinialRing6" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/ShengxiangStupa" unique_id=428104935]
+[node name="CarvedFinialRing6" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/ShengxiangStupa" unique_id=112761566]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.3, 0)
 material_override = SubResource("StandardMaterial3D_gthfp")
 mesh = SubResource("CylinderMesh_hdggo")
 
-[node name="CarvedFinialRing7" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/ShengxiangStupa" unique_id=1016091316]
+[node name="CarvedFinialRing7" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/ShengxiangStupa" unique_id=1361913212]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.54, 0)
 material_override = SubResource("StandardMaterial3D_gthfp")
 mesh = SubResource("CylinderMesh_qhdak")
 
-[node name="FinialCanopy" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/ShengxiangStupa" unique_id=688973890]
+[node name="FinialCanopy" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/ShengxiangStupa" unique_id=696755172]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.04, 0)
 material_override = SubResource("StandardMaterial3D_vbl8c")
 mesh = SubResource("CylinderMesh_eop2j")
 
-[node name="BronzeCraneCourt" type="Node3D" parent="LiveTowerView/ModelViewport" unique_id=1785764221]
+[node name="BronzeCraneCourt" type="Node3D" parent="LiveTowerView/ModelViewport" unique_id=483171438]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.7, 0, -11.008698)
+visible = false
 
-[node name="DarkRockPlinth" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/BronzeCraneCourt" unique_id=925659215]
+[node name="DarkRockPlinth" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/BronzeCraneCourt" unique_id=632301655]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, 0)
 material_override = SubResource("StandardMaterial3D_eyc46")
 mesh = SubResource("ArrayMesh_haurt")
 
-[node name="BronzeMount" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/BronzeCraneCourt" unique_id=482697110]
+[node name="BronzeMount" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/BronzeCraneCourt" unique_id=962939394]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.76, 0)
 material_override = SubResource("StandardMaterial3D_abtqj")
 mesh = SubResource("ArrayMesh_yqb26")
 
-[node name="BronzeCrane-1_0" type="Node3D" parent="LiveTowerView/ModelViewport/BronzeCraneCourt" unique_id=24465036]
+[node name="BronzeCrane-1_0" type="Node3D" parent="LiveTowerView/ModelViewport/BronzeCraneCourt" unique_id=2063235586]
 transform = Transform3D(0.9563048, 0, -0.2923717, 0, 1, 0, 0.2923717, 0, 0.9563048, -1.42, 0.9, -0.35)
 
-[node name="CraneLowerLeg" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/BronzeCraneCourt/BronzeCrane-1_0" unique_id=1583154863]
+[node name="CraneLowerLeg" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/BronzeCraneCourt/BronzeCrane-1_0" unique_id=424804125]
 transform = Transform3D(0.9941753, 0.106583714, 0.015979933, -0.106583714, 0.9503346, 0.29241067, 0.015979933, -0.29241067, 0.9561593, -0.23355001, 0.325, -0.050000004)
 material_override = SubResource("StandardMaterial3D_021nu")
 mesh = SubResource("CylinderMesh_hltrm")
 
-[node name="CraneThigh" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/BronzeCraneCourt/BronzeCrane-1_0" unique_id=624461304]
+[node name="CraneThigh" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/BronzeCraneCourt/BronzeCrane-1_0" unique_id=1738685090]
 transform = Transform3D(0.99736404, 0.07196179, -0.009297883, -0.07196179, 0.9645673, -0.25383353, -0.009297883, 0.25383353, 0.9672032, -0.16875, 1.03, -0.050000004)
 material_override = SubResource("StandardMaterial3D_ctpju")
 mesh = SubResource("CylinderMesh_2vrhu")
 
-[node name="@MeshInstance3D@2" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/BronzeCraneCourt/BronzeCrane-1_0" unique_id=1948786599]
+[node name="@MeshInstance3D@2" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/BronzeCraneCourt/BronzeCrane-1_0" unique_id=1065814595]
 transform = Transform3D(0.99612164, -0.087012224, -0.013058404, 0.087012224, 0.952154, 0.2929705, -0.013058404, -0.2929705, 0.9560323, 0.1903, 0.325, -0.050000004)
 material_override = SubResource("StandardMaterial3D_021nu")
 mesh = SubResource("CylinderMesh_iwbw4")
 
-[node name="@MeshInstance3D@3" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/BronzeCraneCourt/BronzeCrane-1_0" unique_id=314253151]
+[node name="@MeshInstance3D@3" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/BronzeCraneCourt/BronzeCrane-1_0" unique_id=365722803]
 transform = Transform3D(0.9982476, -0.058686636, 0.0075860154, 0.058686636, 0.9654077, -0.25405467, 0.0075860154, 0.25405467, 0.9671601, 0.1375, 1.03, -0.050000004)
 material_override = SubResource("StandardMaterial3D_ctpju")
 mesh = SubResource("CylinderMesh_ieql7")
 
-[node name="CastCraneBody" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/BronzeCraneCourt/BronzeCrane-1_0" unique_id=1173427028]
+[node name="CastCraneBody" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/BronzeCraneCourt/BronzeCrane-1_0" unique_id=477238115]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
 material_override = SubResource("StandardMaterial3D_ctpju")
 mesh = SubResource("SphereMesh_ivxag")
 
-[node name="CurvedLowerNeck" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/BronzeCraneCourt/BronzeCrane-1_0" unique_id=1926506855]
+[node name="CurvedLowerNeck" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/BronzeCraneCourt/BronzeCrane-1_0" unique_id=2056558531]
 transform = Transform3D(0.9865367, 0.16058175, -0.03096562, -0.16058175, 0.91531575, -0.36933798, -0.03096562, 0.36933798, 0.92877907, 0.05, 1.8349999, 0.45499998)
 material_override = SubResource("StandardMaterial3D_ctpju")
 mesh = SubResource("CylinderMesh_28qre")
 
-[node name="CurvedUpperNeck" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/BronzeCraneCourt/BronzeCrane-1_0" unique_id=1151213345]
+[node name="CurvedUpperNeck" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/BronzeCraneCourt/BronzeCrane-1_0" unique_id=1304132614]
 transform = Transform3D(0.9908393, 0.13300167, 0.023410708, -0.13300167, 0.9310119, 0.33989316, 0.023410708, -0.33989316, 0.9401726, 0.145, 2.435, 0.45499998)
 material_override = SubResource("StandardMaterial3D_021nu")
 mesh = SubResource("CylinderMesh_16hrc")
 
-[node name="CrestAndBeak" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/BronzeCraneCourt/BronzeCrane-1_0" unique_id=291968337]
+[node name="CrestAndBeak" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/BronzeCraneCourt/BronzeCrane-1_0" unique_id=963305287]
 transform = Transform3D(0.97549534, 0.16795458, -0.14212693, -0.16795458, 0.15115911, -0.9741366, -0.14212693, 0.9741366, 0.17566377, 0.24, 2.795, 0.63)
 material_override = SubResource("StandardMaterial3D_021nu")
 mesh = SubResource("CylinderMesh_nak8s")
 
-[node name="FeatheredCastWing-1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/BronzeCraneCourt/BronzeCrane-1_0" unique_id=1230214731]
+[node name="FeatheredCastWing-1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/BronzeCraneCourt/BronzeCrane-1_0" unique_id=1322838412]
 mesh = SubResource("ArrayMesh_l44ix")
 
-[node name="FeatheredCastWing1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/BronzeCraneCourt/BronzeCrane-1_0" unique_id=1581487156]
+[node name="FeatheredCastWing1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/BronzeCraneCourt/BronzeCrane-1_0" unique_id=1063939285]
 mesh = SubResource("ArrayMesh_4pd2t")
 
-[node name="BronzeCrane1_0" type="Node3D" parent="LiveTowerView/ModelViewport/BronzeCraneCourt" unique_id=1851039417]
+[node name="BronzeCrane1_0" type="Node3D" parent="LiveTowerView/ModelViewport/BronzeCraneCourt" unique_id=105696577]
 transform = Transform3D(0.9563048, 0, 0.2923717, 0, 1, 0, -0.2923717, 0, 0.9563048, 1.42, 0.9, 0.35)
 
-[node name="CraneLowerLeg" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/BronzeCraneCourt/BronzeCrane1_0" unique_id=667378271]
+[node name="CraneLowerLeg" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/BronzeCraneCourt/BronzeCrane1_0" unique_id=244345627]
 transform = Transform3D(0.9941753, 0.106583714, 0.015979933, -0.106583714, 0.9503346, 0.29241067, 0.015979933, -0.29241067, 0.9561593, -0.23355001, 0.325, -0.050000004)
 material_override = SubResource("StandardMaterial3D_021nu")
 mesh = SubResource("CylinderMesh_xr5v0")
 
-[node name="CraneThigh" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/BronzeCraneCourt/BronzeCrane1_0" unique_id=1360028059]
+[node name="CraneThigh" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/BronzeCraneCourt/BronzeCrane1_0" unique_id=679972498]
 transform = Transform3D(0.99736404, 0.07196179, -0.009297883, -0.07196179, 0.9645673, -0.25383353, -0.009297883, 0.25383353, 0.9672032, -0.16875, 1.03, -0.050000004)
 material_override = SubResource("StandardMaterial3D_ctpju")
 mesh = SubResource("CylinderMesh_3xdyu")
 
-[node name="@MeshInstance3D@4" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/BronzeCraneCourt/BronzeCrane1_0" unique_id=140774651]
+[node name="@MeshInstance3D@4" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/BronzeCraneCourt/BronzeCrane1_0" unique_id=1323083863]
 transform = Transform3D(0.99612164, -0.087012224, -0.013058404, 0.087012224, 0.952154, 0.2929705, -0.013058404, -0.2929705, 0.9560323, 0.1903, 0.325, -0.050000004)
 material_override = SubResource("StandardMaterial3D_021nu")
 mesh = SubResource("CylinderMesh_7qr6p")
 
-[node name="@MeshInstance3D@5" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/BronzeCraneCourt/BronzeCrane1_0" unique_id=917030970]
+[node name="@MeshInstance3D@5" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/BronzeCraneCourt/BronzeCrane1_0" unique_id=1552160359]
 transform = Transform3D(0.9982476, -0.058686636, 0.0075860154, 0.058686636, 0.9654077, -0.25405467, 0.0075860154, 0.25405467, 0.9671601, 0.1375, 1.03, -0.050000004)
 material_override = SubResource("StandardMaterial3D_ctpju")
 mesh = SubResource("CylinderMesh_gr5lu")
 
-[node name="CastCraneBody" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/BronzeCraneCourt/BronzeCrane1_0" unique_id=674284681]
+[node name="CastCraneBody" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/BronzeCraneCourt/BronzeCrane1_0" unique_id=1769715071]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 0)
 material_override = SubResource("StandardMaterial3D_ctpju")
 mesh = SubResource("SphereMesh_lwf3o")
 
-[node name="CurvedLowerNeck" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/BronzeCraneCourt/BronzeCrane1_0" unique_id=1936721002]
+[node name="CurvedLowerNeck" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/BronzeCraneCourt/BronzeCrane1_0" unique_id=135957134]
 transform = Transform3D(0.9865367, -0.16058175, 0.03096562, 0.16058175, 0.91531575, -0.36933798, 0.03096562, 0.36933798, 0.92877907, -0.05, 1.8349999, 0.45499998)
 material_override = SubResource("StandardMaterial3D_ctpju")
 mesh = SubResource("CylinderMesh_g6b3b")
 
-[node name="CurvedUpperNeck" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/BronzeCraneCourt/BronzeCrane1_0" unique_id=859684440]
+[node name="CurvedUpperNeck" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/BronzeCraneCourt/BronzeCrane1_0" unique_id=1517065722]
 transform = Transform3D(0.9908393, -0.13300167, -0.023410708, 0.13300167, 0.9310119, 0.33989316, -0.023410708, -0.33989316, 0.9401726, -0.145, 2.435, 0.45499998)
 material_override = SubResource("StandardMaterial3D_021nu")
 mesh = SubResource("CylinderMesh_yw1oj")
 
-[node name="CrestAndBeak" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/BronzeCraneCourt/BronzeCrane1_0" unique_id=1758801533]
+[node name="CrestAndBeak" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/BronzeCraneCourt/BronzeCrane1_0" unique_id=727551268]
 transform = Transform3D(0.97549534, -0.16795458, 0.14212693, 0.16795458, 0.15115911, -0.9741366, 0.14212693, 0.9741366, 0.17566377, -0.24, 2.795, 0.63)
 material_override = SubResource("StandardMaterial3D_021nu")
 mesh = SubResource("CylinderMesh_uadns")
 
-[node name="FeatheredCastWing-1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/BronzeCraneCourt/BronzeCrane1_0" unique_id=943398010]
+[node name="FeatheredCastWing-1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/BronzeCraneCourt/BronzeCrane1_0" unique_id=519335239]
 mesh = SubResource("ArrayMesh_5uttf")
 
-[node name="FeatheredCastWing1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/BronzeCraneCourt/BronzeCrane1_0" unique_id=854121672]
+[node name="FeatheredCastWing1_0" type="MeshInstance3D" parent="LiveTowerView/ModelViewport/BronzeCraneCourt/BronzeCrane1_0" unique_id=768719899]
 mesh = SubResource("ArrayMesh_cev5o")

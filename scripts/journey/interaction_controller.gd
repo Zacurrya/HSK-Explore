@@ -3,6 +3,8 @@ extends RefCounted
 var game
 var nearby_fact: Dictionary = {}
 var nearby_guide: Node2D
+var instrument: Node2D
+var instrument_slot := -1
 const Art := preload("res://scripts/journey/world_renderer.gd")
 const Cues := preload("res://scripts/journey/interaction_cues.gd")
 const MaglevPhase = preload("res://scripts/chapter_01_arrival/transit_journey.gd").MaglevPhase
@@ -87,6 +89,11 @@ func _update_interaction() -> void:
 		var fact = game.art.locations.nearby_fact(game.art.feet)
 		if fact != null:
 			nearby_fact = game.dialogue_catalog.get_entry(fact.dialogue_id)
+	instrument = null
+	instrument_slot = -1
+	if game.art.room == "porcelain_showroom" and game.chapter.active and not _near() and nearby_fact.is_empty():
+		instrument = game.art.locations.current.get_node_or_null("%PorcelainTrio")
+		if is_instance_valid(instrument):instrument_slot = instrument.near(game.art.feet)
 	var closest = absf(game.art.feet.x-game.current.x) if _near() else INF
 	if game.art.airport() or game.art.room=="S09-night-street":
 		for index in game.art.encounters.size():
@@ -106,7 +113,7 @@ func _update_interaction() -> void:
 	if _near() or game.encounter_index>=0:
 		game.checkpoint.object_word = ""
 		game.art.discovery = Vector2.ZERO
-	game.action.disabled = game.art.hongqiao.dining.nearby(game.art).is_empty() and nearby_fact.is_empty() and nearby_guide==null and game.art.day.walks.nearby(game.art.feet).is_empty() and game.chapter.near_visitor().is_empty() and game.checkpoint.object_word.is_empty() and not _near() and game.encounter_index<0 and not (game.art.room=="S09-night-street" and (game.art.mounted_bike>=0 or game.art.nearby_bike()>=0))
+	game.action.disabled = instrument_slot < 0 and game.art.hongqiao.dining.nearby(game.art).is_empty() and nearby_fact.is_empty() and nearby_guide==null and game.art.day.walks.nearby(game.art.feet).is_empty() and game.chapter.near_visitor().is_empty() and game.checkpoint.object_word.is_empty() and not _near() and game.encounter_index<0 and not (game.art.room=="S09-night-street" and (game.art.mounted_bike>=0 or game.art.nearby_bike()>=0))
 	game.action.visible = not game.action.disabled
 	var heading = game.ui.get_node_or_null("Objective/GoalHeading")
 	if heading!=null:
@@ -117,6 +124,7 @@ func _update_interaction() -> void:
 		var verb := "Interact"
 		if game.chapter.near_resident():
 			verb="Talk"
+		elif instrument_slot >= 0:verb = instrument.action_text(instrument_slot)
 		elif not game.checkpoint.object_word.is_empty():
 			var word:String=game.checkpoint.object_word
 			var gloss:String=game.book.words.get(word,["",""])[1]
@@ -165,6 +173,11 @@ func _interact() -> void:
 		return
 	if not game.checkpoint.boss.is_empty() and _near():
 		game.checkpoint.begin()
+		return
+	if instrument_slot >= 0 and is_instance_valid(instrument):
+		game.art.face = 1 if instrument_slot == 3 else 2
+		game.art.queue_redraw()
+		instrument.use(instrument_slot)
 		return
 	if is_instance_valid(nearby_guide):
 		nearby_guide.interact(game)

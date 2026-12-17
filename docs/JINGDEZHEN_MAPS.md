@@ -44,3 +44,7 @@ After the Huangshan ride, the yellow double doors beneath a bed pictogram in the
 [The district’s former factories and modern hotels](https://davidchipperfield.com/projects/cultural-district-jingdezhen) inspired the fictional guest room, sawtooth roofs and chimney view. The blue-and-white shelf, ink drawing and tea ring tie the room to the story. For the shared art sources, see [the Chongqing overnight notes](CHONGQING_PREVIEW.md#overnight-in-yuzhong-optional).
 
 Run `PUDONG_TEST=1 XDG_DATA_HOME="$(mktemp -d)" godot --headless --script tests/potters_room.gd` with and without `PHONE_VIEW=1` for click paths and simulated joystick. Use a graphical display with `OUT` set to an existing directory for captures.
+
+## A playable showroom table
+
+The three blue-and-white vases at the north-east bench are voluntary instruments made by the fictional workshop, not artifacts to handle. Ring them with the regular action and replay the last four notes from the right end. See [optional-play audit and test coverage](OPTIONAL_PLAY_AUDIT.md). No lesson, mastery award, story flag or saved sequence is attached to the table.

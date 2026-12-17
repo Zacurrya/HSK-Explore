@@ -7015,8 +7015,31 @@ bottom_radius = 0.24
 height = 1.72
 radial_segments = 10
 
+[sub_resource type="BoxMesh" id="WestFrontPart1"]
+size = Vector3(1.95, 3.2, 0.26)
+
+[sub_resource type="BoxMesh" id="WestFrontPart3"]
+size = Vector3(1.54, 1.62, 0.16)
+
+[sub_resource type="BoxMesh" id="WestFrontPart5"]
+size = Vector3(0.085, 1.62, 0.12)
+
+[sub_resource type="BoxMesh" id="WestFrontPart7"]
+size = Vector3(1.53, 0.1, 0.12)
+
+[sub_resource type="BoxMesh" id="WestFrontPart9"]
+size = Vector3(7.65, 0.21, 0.45)
+
+[sub_resource type="BoxMesh" id="WestFrontPart10"]
+size = Vector3(0.1, 1.4, 0.14)
+
+[sub_resource type="BoxMesh" id="WestFrontPart11"]
+size = Vector3(7.67, 0.11, 0.14)
+
 [node name="YellowCraneTower" type="Node3D" unique_id=1632917229]
 metadata/art_reference = "Qing-derived 1985 Yellow Crane Tower on Snake Hill. Clipped corners, split golden eaves and four principal gables per tier; original game-scale interpretation."
+metadata/design_height_metres = 51.41
+metadata/lower_roof_width_metres = 30.0
 
 [node name="GraniteTerraces" type="Node3D" parent="." unique_id=733561568]
 
@@ -7751,6 +7774,181 @@ modulate = Color(0.9019608, 0.7372549, 0.4, 1)
 text = "气吞云梦"
 font = ExtResource("1_2q4jf")
 outline_size = 0
+
+[node name="HumanSideLight-1_0" type="MeshInstance3D" parent="Storey01/Elevation0/WestFrontEntrance" unique_id=1742959582]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.85, 1.6, 0.31)
+material_override = SubResource("StandardMaterial3D_ebngh")
+mesh = SubResource("WestFrontPart1")
+
+[node name="HumanSideLattice-1_0" type="MeshInstance3D" parent="Storey01/Elevation0/WestFrontEntrance" unique_id=1357037395]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.85, 2.18, 0.5)
+material_override = SubResource("StandardMaterial3D_prmlw")
+mesh = SubResource("WestFrontPart3")
+
+[node name="HumanVertical-1_0-0_52" type="MeshInstance3D" parent="Storey01/Elevation0/WestFrontEntrance" unique_id=939712475]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.37, 2.18, 0.62)
+material_override = SubResource("StandardMaterial3D_bn1b6")
+mesh = SubResource("WestFrontPart5")
+
+[node name="HumanVertical-1_00_0" type="MeshInstance3D" parent="Storey01/Elevation0/WestFrontEntrance" unique_id=1412149308]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.85, 2.18, 0.62)
+material_override = SubResource("StandardMaterial3D_bn1b6")
+mesh = SubResource("WestFrontPart5")
+
+[node name="HumanVertical-1_00_52" type="MeshInstance3D" parent="Storey01/Elevation0/WestFrontEntrance" unique_id=1301483205]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.33, 2.18, 0.62)
+material_override = SubResource("StandardMaterial3D_bn1b6")
+mesh = SubResource("WestFrontPart5")
+
+[node name="HumanHorizontal-1_01_63" type="MeshInstance3D" parent="Storey01/Elevation0/WestFrontEntrance" unique_id=1901507153]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.85, 1.63, 0.64)
+material_override = SubResource("StandardMaterial3D_ocudp")
+mesh = SubResource("WestFrontPart7")
+
+[node name="HumanHorizontal-1_02_17" type="MeshInstance3D" parent="Storey01/Elevation0/WestFrontEntrance" unique_id=1727289480]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.85, 2.17, 0.64)
+material_override = SubResource("StandardMaterial3D_ocudp")
+mesh = SubResource("WestFrontPart7")
+
+[node name="HumanHorizontal-1_02_7" type="MeshInstance3D" parent="Storey01/Elevation0/WestFrontEntrance" unique_id=1154345213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.85, 2.7, 0.64)
+material_override = SubResource("StandardMaterial3D_ocudp")
+mesh = SubResource("WestFrontPart7")
+
+[node name="HumanSideLight1_0" type="MeshInstance3D" parent="Storey01/Elevation0/WestFrontEntrance" unique_id=471857788]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.85, 1.6, 0.31)
+material_override = SubResource("StandardMaterial3D_ebngh")
+mesh = SubResource("WestFrontPart1")
+
+[node name="HumanSideLattice1_0" type="MeshInstance3D" parent="Storey01/Elevation0/WestFrontEntrance" unique_id=916766930]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.85, 2.18, 0.5)
+material_override = SubResource("StandardMaterial3D_prmlw")
+mesh = SubResource("WestFrontPart3")
+
+[node name="HumanVertical1_0-0_52" type="MeshInstance3D" parent="Storey01/Elevation0/WestFrontEntrance" unique_id=1816589624]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.33, 2.18, 0.62)
+material_override = SubResource("StandardMaterial3D_bn1b6")
+mesh = SubResource("WestFrontPart5")
+
+[node name="HumanVertical1_00_0" type="MeshInstance3D" parent="Storey01/Elevation0/WestFrontEntrance" unique_id=1907975542]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.85, 2.18, 0.62)
+material_override = SubResource("StandardMaterial3D_bn1b6")
+mesh = SubResource("WestFrontPart5")
+
+[node name="HumanVertical1_00_52" type="MeshInstance3D" parent="Storey01/Elevation0/WestFrontEntrance" unique_id=1046472367]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.37, 2.18, 0.62)
+material_override = SubResource("StandardMaterial3D_bn1b6")
+mesh = SubResource("WestFrontPart5")
+
+[node name="HumanHorizontal1_01_63" type="MeshInstance3D" parent="Storey01/Elevation0/WestFrontEntrance" unique_id=1800880981]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.85, 1.63, 0.64)
+material_override = SubResource("StandardMaterial3D_ocudp")
+mesh = SubResource("WestFrontPart7")
+
+[node name="HumanHorizontal1_02_17" type="MeshInstance3D" parent="Storey01/Elevation0/WestFrontEntrance" unique_id=1635188159]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.85, 2.17, 0.64)
+material_override = SubResource("StandardMaterial3D_ocudp")
+mesh = SubResource("WestFrontPart7")
+
+[node name="HumanHorizontal1_02_7" type="MeshInstance3D" parent="Storey01/Elevation0/WestFrontEntrance" unique_id=1540804591]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.85, 2.7, 0.64)
+material_override = SubResource("StandardMaterial3D_ocudp")
+mesh = SubResource("WestFrontPart7")
+
+[node name="PedestrianLintel" type="MeshInstance3D" parent="Storey01/Elevation0/WestFrontEntrance" unique_id=969562754]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.32, 0.4)
+material_override = SubResource("StandardMaterial3D_7b1v6")
+mesh = SubResource("WestFrontPart9")
+
+[node name="TransomBar0" type="MeshInstance3D" parent="Storey01/Elevation0/WestFrontEntrance" unique_id=794651257]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.44, 4.18, 0.42)
+material_override = SubResource("StandardMaterial3D_bn1b6")
+mesh = SubResource("WestFrontPart10")
+
+[node name="TransomBar1" type="MeshInstance3D" parent="Storey01/Elevation0/WestFrontEntrance" unique_id=710273007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.01, 4.18, 0.42)
+material_override = SubResource("StandardMaterial3D_bn1b6")
+mesh = SubResource("WestFrontPart10")
+
+[node name="TransomBar2" type="MeshInstance3D" parent="Storey01/Elevation0/WestFrontEntrance" unique_id=1330710777]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.58, 4.18, 0.42)
+material_override = SubResource("StandardMaterial3D_bn1b6")
+mesh = SubResource("WestFrontPart10")
+
+[node name="TransomBar3" type="MeshInstance3D" parent="Storey01/Elevation0/WestFrontEntrance" unique_id=63702970]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.15, 4.18, 0.42)
+material_override = SubResource("StandardMaterial3D_bn1b6")
+mesh = SubResource("WestFrontPart10")
+
+[node name="TransomBar4" type="MeshInstance3D" parent="Storey01/Elevation0/WestFrontEntrance" unique_id=567769377]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.72, 4.18, 0.42)
+material_override = SubResource("StandardMaterial3D_bn1b6")
+mesh = SubResource("WestFrontPart10")
+
+[node name="TransomBar5" type="MeshInstance3D" parent="Storey01/Elevation0/WestFrontEntrance" unique_id=1766528636]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.29, 4.18, 0.42)
+material_override = SubResource("StandardMaterial3D_bn1b6")
+mesh = SubResource("WestFrontPart10")
+
+[node name="TransomBar6" type="MeshInstance3D" parent="Storey01/Elevation0/WestFrontEntrance" unique_id=1434149186]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.86, 4.18, 0.42)
+material_override = SubResource("StandardMaterial3D_bn1b6")
+mesh = SubResource("WestFrontPart10")
+
+[node name="TransomBar7" type="MeshInstance3D" parent="Storey01/Elevation0/WestFrontEntrance" unique_id=956553035]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.43, 4.18, 0.42)
+material_override = SubResource("StandardMaterial3D_bn1b6")
+mesh = SubResource("WestFrontPart10")
+
+[node name="TransomBar8" type="MeshInstance3D" parent="Storey01/Elevation0/WestFrontEntrance" unique_id=788754073]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.18, 0.42)
+material_override = SubResource("StandardMaterial3D_bn1b6")
+mesh = SubResource("WestFrontPart10")
+
+[node name="TransomBar9" type="MeshInstance3D" parent="Storey01/Elevation0/WestFrontEntrance" unique_id=1036968774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.43, 4.18, 0.42)
+material_override = SubResource("StandardMaterial3D_bn1b6")
+mesh = SubResource("WestFrontPart10")
+
+[node name="TransomBar10" type="MeshInstance3D" parent="Storey01/Elevation0/WestFrontEntrance" unique_id=316822673]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.86, 4.18, 0.42)
+material_override = SubResource("StandardMaterial3D_bn1b6")
+mesh = SubResource("WestFrontPart10")
+
+[node name="TransomBar11" type="MeshInstance3D" parent="Storey01/Elevation0/WestFrontEntrance" unique_id=398954698]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.29, 4.18, 0.42)
+material_override = SubResource("StandardMaterial3D_bn1b6")
+mesh = SubResource("WestFrontPart10")
+
+[node name="TransomBar12" type="MeshInstance3D" parent="Storey01/Elevation0/WestFrontEntrance" unique_id=585642558]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.72, 4.18, 0.42)
+material_override = SubResource("StandardMaterial3D_bn1b6")
+mesh = SubResource("WestFrontPart10")
+
+[node name="TransomBar13" type="MeshInstance3D" parent="Storey01/Elevation0/WestFrontEntrance" unique_id=746425693]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.15, 4.18, 0.42)
+material_override = SubResource("StandardMaterial3D_bn1b6")
+mesh = SubResource("WestFrontPart10")
+
+[node name="TransomBar14" type="MeshInstance3D" parent="Storey01/Elevation0/WestFrontEntrance" unique_id=1772540384]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.58, 4.18, 0.42)
+material_override = SubResource("StandardMaterial3D_bn1b6")
+mesh = SubResource("WestFrontPart10")
+
+[node name="TransomBar15" type="MeshInstance3D" parent="Storey01/Elevation0/WestFrontEntrance" unique_id=959358812]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.01, 4.18, 0.42)
+material_override = SubResource("StandardMaterial3D_bn1b6")
+mesh = SubResource("WestFrontPart10")
+
+[node name="TransomBar16" type="MeshInstance3D" parent="Storey01/Elevation0/WestFrontEntrance" unique_id=1943356932]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.44, 4.18, 0.42)
+material_override = SubResource("StandardMaterial3D_bn1b6")
+mesh = SubResource("WestFrontPart10")
+
+[node name="TransomStretcher" type="MeshInstance3D" parent="Storey01/Elevation0/WestFrontEntrance" unique_id=550623667]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.15, 0.48)
+material_override = SubResource("StandardMaterial3D_ocudp")
+mesh = SubResource("WestFrontPart11")
 
 [node name="ThresholdCentre" type="Marker3D" parent="Storey01/Elevation0/WestFrontEntrance" unique_id=2128877301]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 3.9)

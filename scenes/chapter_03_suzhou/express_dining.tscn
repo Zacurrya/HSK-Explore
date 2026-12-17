@@ -1,4 +1,8 @@
 [gd_scene format=3]
+[ext_resource type="Texture2D" path="res://assets/art/props/express_coach/buffet_screen.png" id="buffet_screen"]
+[ext_resource type="Texture2D" path="res://assets/art/props/express_coach/daylight_buffet.png" id="daylight_buffet"]
+[ext_resource type="Texture2D" path="res://assets/art/props/express_coach/buffet_front.png" id="buffet_front"]
+
 
 [ext_resource type="TileSet" path="res://assets/tilesets/express_car_tiles.tres" id="DeckTiles"]
 
@@ -50,40 +54,44 @@ color = Color(0.10, 0.14, 0.18, 1)
 mouse_filter = 2
 
 [node name="ExpressWindow" type="TextureRect" parent="Environment"]
-offset_left = 82
-offset_top = 56
-offset_right = 210
-offset_bottom = 113
+offset_left = 0
+offset_top = 52
+offset_right = 128
+offset_bottom = 109
 mouse_filter = 2
 texture = SubResource("Pane0")
 expand_mode = 1
+scale = Vector2(1.25, 1)
 
 [node name="ExpressWindow_2" type="TextureRect" parent="Environment"]
-offset_left = 210
-offset_top = 56
-offset_right = 338
-offset_bottom = 113
+offset_left = 160
+offset_top = 52
+offset_right = 288
+offset_bottom = 109
 mouse_filter = 2
 texture = SubResource("Pane1")
 expand_mode = 1
+scale = Vector2(1.25, 1)
 
 [node name="ExpressWindow_3" type="TextureRect" parent="Environment"]
-offset_left = 338
-offset_top = 56
-offset_right = 466
-offset_bottom = 113
+offset_left = 320
+offset_top = 52
+offset_right = 448
+offset_bottom = 109
 mouse_filter = 2
 texture = SubResource("Pane2")
 expand_mode = 1
+scale = Vector2(1.25, 1)
 
 [node name="ExpressWindow_4" type="TextureRect" parent="Environment"]
-offset_left = 466
-offset_top = 56
-offset_right = 594
-offset_bottom = 113
+offset_left = 480
+offset_top = 52
+offset_right = 608
+offset_bottom = 109
 mouse_filter = 2
 texture = SubResource("Pane3")
 expand_mode = 1
+scale = Vector2(1.25, 1)
 
 [node name="Shell" type="Sprite2D" parent="Environment"]
 position = Vector2(0, 0)
@@ -95,8 +103,13 @@ position = Vector2(32, 122)
 tile_set = ExtResource("DeckTiles")
 tile_map_data = PackedByteArray("AAABAAAAAAACAAAAAAACAAAAAAABAAAAAAADAAAAAAAAAAAAAAAEAAAAAAACAAAAAAAFAAAAAAABAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAACAAAAAAAIAAAAAAABAAAAAAAJAAAAAAAAAAAAAAAKAAAAAAACAAAAAAALAAAAAAABAAAAAAAMAAAAAAAAAAAAAAANAAAAAAACAAAAAAAOAAAAAAABAAAAAAAPAAAAAAAAAAAAAAAQAAAAAAACAAAAAAARAAAAAAABAAAAAAABAAEAAAAAAAAAAAACAAEAAAACAAAAAAADAAEAAAABAAAAAAAEAAEAAAAAAAAAAAAFAAEAAAACAAAAAAAGAAEAAAABAAAAAAAHAAEAAAAAAAAAAAAIAAEAAAACAAAAAAAJAAEAAAABAAAAAAAKAAEAAAAAAAAAAAALAAEAAAACAAAAAAAMAAEAAAABAAAAAAANAAEAAAAAAAAAAAAOAAEAAAACAAAAAAAPAAEAAAABAAAAAAAQAAEAAAAAAAAAAAARAAEAAAACAAAAAAABAAIAAAABAAIAAAACAAIAAAAAAAIAAAADAAIAAAACAAIAAAAEAAIAAAABAAIAAAAFAAIAAAAAAAIAAAAGAAIAAAACAAIAAAAHAAIAAAABAAIAAAAIAAIAAAAAAAIAAAAJAAIAAAACAAIAAAAKAAIAAAABAAIAAAALAAIAAAAAAAIAAAAMAAIAAAACAAIAAAANAAIAAAABAAIAAAAOAAIAAAAAAAIAAAAPAAIAAAACAAIAAAAQAAIAAAABAAIAAAARAAIAAAAAAAIAAAABAAMAAAACAAEAAAACAAMAAAABAAEAAAADAAMAAAAAAAEAAAAEAAMAAAACAAEAAAAFAAMAAAABAAEAAAAGAAMAAAAAAAEAAAAHAAMAAAACAAEAAAAIAAMAAAABAAEAAAAJAAMAAAAAAAEAAAAKAAMAAAACAAEAAAALAAMAAAABAAEAAAAMAAMAAAAAAAEAAAANAAMAAAACAAEAAAAOAAMAAAABAAEAAAAPAAMAAAAAAAEAAAAQAAMAAAACAAEAAAARAAMAAAABAAEAAAABAAQAAAAAAAMAAAACAAQAAAACAAMAAAADAAQAAAABAAMAAAAEAAQAAAAAAAMAAAAFAAQAAAACAAMAAAAGAAQAAAABAAMAAAAHAAQAAAAAAAMAAAAIAAQAAAACAAMAAAAJAAQAAAABAAMAAAAKAAQAAAAAAAMAAAALAAQAAAACAAMAAAAMAAQAAAABAAMAAAANAAQAAAAAAAMAAAAOAAQAAAACAAMAAAAPAAQAAAABAAMAAAAQAAQAAAAAAAMAAAARAAQAAAACAAMAAAABAAUAAAABAAAAAAACAAUAAAAAAAAAAAADAAUAAAACAAAAAAAEAAUAAAABAAAAAAAFAAUAAAAAAAAAAAAGAAUAAAACAAAAAAAHAAUAAAABAAAAAAAIAAUAAAAAAAAAAAAJAAUAAAACAAAAAAAKAAUAAAABAAAAAAALAAUAAAAAAAAAAAAMAAUAAAACAAAAAAANAAUAAAABAAAAAAAOAAUAAAAAAAAAAAAPAAUAAAACAAAAAAAQAAUAAAABAAAAAAARAAUAAAAAAAAAAAA=")
 
+[node name="RakingWindowLight" type="Sprite2D" parent="Environment"]
+position = Vector2(0, 0)
+texture = ExtResource("daylight_buffet")
+centered = false
+
 [node name="Galley" type="Sprite2D" parent="Environment"]
-position = Vector2(66, 37)
+position = Vector2(6, 39)
 texture = ExtResource("service_back")
 centered = false
 
@@ -105,7 +118,7 @@ offset_left = 20
 offset_top = 169
 offset_right = 60
 offset_bottom = 188
-color = Color(0.17, 0.24, 0.27, 1)
+color = Color(0.18, 0.23, 0.27, 1)
 mouse_filter = 2
 
 [node name="Text" type="Label" parent="Environment/SeatGangway"]
@@ -120,16 +133,16 @@ theme_override_font_sizes/font_size = 10
 text = "‹ 04"
 
 [node name="DiningSign" type="ColorRect" parent="Environment"]
-offset_left = 110
-offset_top = 25
-offset_right = 246
-offset_bottom = 44
-color = Color(0.17, 0.24, 0.27, 1)
+offset_left = 18
+offset_top = 18
+offset_right = 95
+offset_bottom = 36
+color = Color(0.18, 0.23, 0.27, 1)
 mouse_filter = 2
 
 [node name="Text" type="Label" parent="Environment/DiningSign"]
-offset_right = 136
-offset_bottom = 19
+offset_right = 77
+offset_bottom = 18
 horizontal_alignment = 1
 vertical_alignment = 1
 mouse_filter = 2
@@ -139,16 +152,16 @@ theme_override_font_sizes/font_size = 10
 text = "05    餐车"
 
 [node name="Display" type="ColorRect" parent="Environment"]
-offset_left = 194
-offset_top = 79
-offset_right = 313
-offset_bottom = 98
-color = Color(0.17, 0.24, 0.27, 0)
+offset_left = 166
+offset_top = 18
+offset_right = 286
+offset_bottom = 36
+color = Color(0.17, 0.24, 0.27, 1)
 mouse_filter = 2
 
 [node name="Text" type="Label" parent="Environment/Display"]
-offset_right = 130
-offset_bottom = 19
+offset_right = 120
+offset_bottom = 18
 horizontal_alignment = 1
 vertical_alignment = 1
 mouse_filter = 2
@@ -169,6 +182,11 @@ region_filter_clip_enabled = true
 [node name="Counter" type="Sprite2D" parent="Environment"]
 position = Vector2(73, 155)
 texture = ExtResource("service_counter")
+centered = false
+
+[node name="BuffetPartition" type="Sprite2D" parent="Environment"]
+position = Vector2(330, 81)
+texture = ExtResource("buffet_screen")
 centered = false
 
 [node name="SideSeat0" type="Sprite2D" parent="Environment"]
@@ -221,12 +239,14 @@ texture = ExtResource("folding_table")
 centered = false
 
 [node name="SideSeat2" type="Sprite2D" parent="Environment"]
-position = Vector2(527, 142)
+position = Vector2(573, 142)
+scale = Vector2(-1, 1)
 texture = ExtResource("seat")
 centered = false
 
 [node name="SideArmrest2" type="Sprite2D" parent="Environment"]
-position = Vector2(527, 142)
+position = Vector2(573, 142)
+scale = Vector2(-1, 1)
 texture = ExtResource("armrest")
 centered = false
 
@@ -246,7 +266,7 @@ texture = ExtResource("armrest")
 centered = false
 
 [node name="Table0" type="Sprite2D" parent="NearBank"]
-position = Vector2(398, 255)
+position = Vector2(398, 273)
 texture = ExtResource("folding_table")
 centered = false
 
@@ -261,18 +281,25 @@ texture = ExtResource("armrest")
 centered = false
 
 [node name="Table1" type="Sprite2D" parent="NearBank"]
-position = Vector2(510, 255)
+position = Vector2(510, 273)
 texture = ExtResource("folding_table")
 centered = false
 
 [node name="SideSeat2" type="Sprite2D" parent="NearBank"]
-position = Vector2(541, 267)
+position = Vector2(587, 267)
+scale = Vector2(-1, 1)
 texture = ExtResource("seat")
 centered = false
 
 [node name="SideArmrest2" type="Sprite2D" parent="NearBank"]
-position = Vector2(541, 267)
+position = Vector2(587, 267)
+scale = Vector2(-1, 1)
 texture = ExtResource("armrest")
+centered = false
+
+[node name="NearBulkhead" type="Sprite2D" parent="."]
+position = Vector2(0, 264)
+texture = ExtResource("buffet_front")
 centered = false
 
 [node name="NPCs" type="Node2D" parent="."]

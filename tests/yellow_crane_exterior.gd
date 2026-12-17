@@ -16,9 +16,12 @@ func _test() -> void:
 	var outline := surface.material as ShaderMaterial
 	assert(outline != null and outline.shader.resource_path.ends_with("tower_ink_contour.gdshader"))
 	assert(viewport.transparent_bg and viewport.own_world_3d)
-	assert(viewport.size == Vector2i(568,310))
+	assert(viewport.size == Vector2i(1024,640))
 	assert(viewport.get_node("ElevationCamera") is Camera3D)
 	var tower := viewport.get_node("YellowCraneTower") as Node3D
+	assert(tower.scale.is_equal_approx(Vector3.ONE))
+	assert(tower.get_meta("design_height_metres")==51.41 and tower.get_meta("lower_roof_width_metres")==30.0)
+	assert(is_equal_approx(float(viewport.size.y)/(viewport.get_node("ElevationCamera") as Camera3D).size,26.5))
 	for i in range(1,6):
 		var level := tower.get_node("Storey%02d" % i)
 		var roof := level.get_node("UpturnedGoldenEaves/GlazedFacetsAndRidges") as MeshInstance3D
@@ -40,9 +43,10 @@ func _test() -> void:
 	assert(entrance.get_node("OpenRedDoor-1_0/TimberLeaf") is MeshInstance3D)
 	assert(entrance.get_node("OpenRedDoor1_0/TimberLeaf") is MeshInstance3D)
 	assert(not tower.has_node("Storey01/Elevation0/CinnabarPier2"), "A central pier must not block the entrance")
-	var doorway_top: Vector2 = camera.unproject_position(entrance.to_global(Vector3(0,5.25,2.0)))
+	assert(entrance.get_node("PedestrianLintel") is MeshInstance3D)
+	var doorway_top: Vector2 = camera.unproject_position(entrance.to_global(Vector3(0,3.2,2.0)))
 	var doorway_bottom: Vector2 = camera.unproject_position(entrance.to_global(Vector3(0,0.1,2.0)))
-	assert(doorway_bottom.y-doorway_top.y>48,"A standing traveller must fit under the entrance")
+	assert(doorway_bottom.y-doorway_top.y>75 and doorway_bottom.y-doorway_top.y<90,"A standing traveller must fit under the entrance")
 	var front := entrance.get_node("StairFootCentre") as Marker3D
 	var threshold := entrance.get_node("ThresholdCentre") as Marker3D
 	var projected := camera.unproject_position(front.global_position)+landmark.position
@@ -51,7 +55,11 @@ func _test() -> void:
 	assert((camera.unproject_position(threshold.global_position)+landmark.position).distance_to(aim)<3,"Place the interaction on the actual door sill")
 	assert(absf((camera.unproject_position(threshold.global_position)+landmark.position).x-aim.x)<1.0)
 	var prior := viewport.get_node("RidgeEntranceGate") as Node3D
-	assert((camera.unproject_position(prior.global_position)+landmark.position).distance_to(aim)>100)
+	assert(not prior.visible, "Do not stamp miniature site landmarks onto the main doorway.")
+	for key in ["ShengxiangCourt","ThreeChuMemorialArch","ReturnedCranesPool"]:
+		var piece:=host.current.get_node("OverheadFixtures/"+key) as Sprite2D
+		assert(piece.visible and piece.texture!=null and piece.position.distance_to(aim)>160)
+	assert(host.current.get_node("Environment/WestParkPaving") is TileMapLayer)
 	assert(viewport.get_node("ShengxiangStupa/FinialCanopy") is MeshInstance3D)
 	assert(host.current.get_node("Exits/Next").get_meta("destination")=="yellow_crane_floor_01")
 	var route := host.authored_walk_path(host.point("SpawnPoints/Arrival",Vector2.ZERO),aim)

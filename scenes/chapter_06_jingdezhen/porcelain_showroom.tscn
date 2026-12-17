@@ -10,6 +10,9 @@
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="GreyboxBubble"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/crowds/local_residents.png" id="LocalCast"]
 
+[ext_resource type="Script" path="res://scripts/chapter_06_jingdezhen/porcelain_trio.gd" id="Trio"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/exploration/porcelain.ogg" id="PorcelainTone"]
+
 [sub_resource type="RectangleShape2D" id="Rect_0"]
 size = Vector2(896, 96)
 
@@ -1157,13 +1160,70 @@ region_enabled = true
 region_rect = Rect2(192, 384, 96, 96)
 region_filter_clip_enabled = true
 
-[node name="Vases624_320" type="Sprite2D" parent="Environment"]
+[node name="PorcelainTrio" type="Sprite2D" parent="Environment"]
+unique_name_in_owner = true
+script = ExtResource("Trio")
 position = Vector2(624, 320)
 texture = ExtResource("Passage")
 offset = Vector2(0, -48)
 region_enabled = true
 region_rect = Rect2(96, 384, 96, 96)
 region_filter_clip_enabled = true
+
+
+[node name="Reach" type="Node2D" parent="Environment/PorcelainTrio"]
+
+[node name="Left" type="Marker2D" parent="Environment/PorcelainTrio/Reach"]
+position = Vector2(-29, 24)
+
+[node name="Tall" type="Marker2D" parent="Environment/PorcelainTrio/Reach"]
+position = Vector2(-2, 24)
+
+[node name="Right" type="Marker2D" parent="Environment/PorcelainTrio/Reach"]
+position = Vector2(29, 24)
+
+[node name="Replay" type="Marker2D" parent="Environment/PorcelainTrio/Reach"]
+position = Vector2(57, 20)
+
+[node name="Rims" type="Node2D" parent="Environment/PorcelainTrio"]
+
+[node name="Left" type="Line2D" parent="Environment/PorcelainTrio/Rims"]
+position = Vector2(-29, -62)
+modulate = Color(1, 1, 1, 0)
+points = PackedVector2Array(-7, -1, -5, 1, 5, 1, 7, -1)
+width = 2.0
+default_color = Color(1, 0.91, 0.63, 1)
+
+[node name="Tall" type="Line2D" parent="Environment/PorcelainTrio/Rims"]
+position = Vector2(-2, -85)
+modulate = Color(1, 1, 1, 0)
+points = PackedVector2Array(-10, -1, -8, 1, 8, 1, 10, -1)
+width = 2.0
+default_color = Color(1, 0.91, 0.63, 1)
+
+[node name="Right" type="Line2D" parent="Environment/PorcelainTrio/Rims"]
+position = Vector2(29, -62)
+modulate = Color(1, 1, 1, 0)
+points = PackedVector2Array(-7, -1, -5, 1, 5, 1, 7, -1)
+width = 2.0
+default_color = Color(1, 0.91, 0.63, 1)
+
+[node name="Tones" type="Node" parent="Environment/PorcelainTrio"]
+
+[node name="Left" type="AudioStreamPlayer" parent="Environment/PorcelainTrio/Tones"]
+stream = ExtResource("PorcelainTone")
+pitch_scale = 0.8
+volume_db = -15.0
+
+[node name="Tall" type="AudioStreamPlayer" parent="Environment/PorcelainTrio/Tones"]
+stream = ExtResource("PorcelainTone")
+pitch_scale = 0.6
+volume_db = -15.0
+
+[node name="Right" type="AudioStreamPlayer" parent="Environment/PorcelainTrio/Tones"]
+stream = ExtResource("PorcelainTone")
+pitch_scale = 1.0
+volume_db = -15.0
 
 [node name="PineStudy432_352" type="Sprite2D" parent="Environment"]
 position = Vector2(432, 352)

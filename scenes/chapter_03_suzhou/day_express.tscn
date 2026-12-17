@@ -1,4 +1,5 @@
 [gd_scene format=3 uid="uid://bsi03ogm4mqpd"]
+[ext_resource type="Texture2D" path="res://assets/art/props/express_coach/daylight_seating.png" id="daylight_seating"]
 
 [ext_resource type="TileSet" path="res://assets/tilesets/express_car_tiles.tres" id="DeckTiles"]
 
@@ -48,40 +49,44 @@ color = Color(0.10, 0.14, 0.18, 1)
 mouse_filter = 2
 
 [node name="ExpressWindow" type="TextureRect" parent="Environment"]
-offset_left = 82
-offset_top = 56
-offset_right = 210
-offset_bottom = 113
+offset_left = 0
+offset_top = 52
+offset_right = 128
+offset_bottom = 109
 mouse_filter = 2
 texture = SubResource("Pane0")
 expand_mode = 1
+scale = Vector2(1.25, 1)
 
 [node name="ExpressWindow_2" type="TextureRect" parent="Environment"]
-offset_left = 210
-offset_top = 56
-offset_right = 338
-offset_bottom = 113
+offset_left = 160
+offset_top = 52
+offset_right = 288
+offset_bottom = 109
 mouse_filter = 2
 texture = SubResource("Pane1")
 expand_mode = 1
+scale = Vector2(1.25, 1)
 
 [node name="ExpressWindow_3" type="TextureRect" parent="Environment"]
-offset_left = 338
-offset_top = 56
-offset_right = 466
-offset_bottom = 113
+offset_left = 320
+offset_top = 52
+offset_right = 448
+offset_bottom = 109
 mouse_filter = 2
 texture = SubResource("Pane2")
 expand_mode = 1
+scale = Vector2(1.25, 1)
 
 [node name="ExpressWindow_4" type="TextureRect" parent="Environment"]
-offset_left = 466
-offset_top = 56
-offset_right = 594
-offset_bottom = 113
+offset_left = 480
+offset_top = 52
+offset_right = 608
+offset_bottom = 109
 mouse_filter = 2
 texture = SubResource("Pane3")
 expand_mode = 1
+scale = Vector2(1.25, 1)
 
 [node name="CoachShell" type="Sprite2D" parent="Environment"]
 position = Vector2(0, 0)
@@ -93,12 +98,17 @@ position = Vector2(32, 122)
 tile_set = ExtResource("DeckTiles")
 tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAACAAAAAAACAAAAAAABAAAAAAADAAAAAAAAAAAAAAAEAAAAAAACAAAAAAAFAAAAAAABAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAACAAAAAAAIAAAAAAABAAAAAAAJAAAAAAAAAAAAAAAKAAAAAAACAAAAAAALAAAAAAABAAAAAAAMAAAAAAAAAAAAAAANAAAAAAACAAAAAAAOAAAAAAABAAAAAAAPAAAAAAAAAAAAAAAQAAAAAAACAAAAAAAAAAEAAAABAAAAAAABAAEAAAAAAAAAAAACAAEAAAACAAAAAAADAAEAAAABAAAAAAAEAAEAAAAAAAAAAAAFAAEAAAACAAAAAAAGAAEAAAABAAAAAAAHAAEAAAAAAAAAAAAIAAEAAAACAAAAAAAJAAEAAAABAAAAAAAKAAEAAAAAAAAAAAALAAEAAAACAAAAAAAMAAEAAAABAAAAAAANAAEAAAAAAAAAAAAOAAEAAAACAAAAAAAPAAEAAAABAAAAAAAQAAEAAAAAAAAAAAAAAAIAAAACAAIAAAABAAIAAAABAAIAAAACAAIAAAAAAAIAAAADAAIAAAACAAIAAAAEAAIAAAABAAIAAAAFAAIAAAAAAAIAAAAGAAIAAAACAAIAAAAHAAIAAAABAAIAAAAIAAIAAAAAAAIAAAAJAAIAAAACAAIAAAAKAAIAAAABAAIAAAALAAIAAAAAAAIAAAAMAAIAAAACAAIAAAANAAIAAAABAAIAAAAOAAIAAAAAAAIAAAAPAAIAAAACAAIAAAAQAAIAAAABAAIAAAAAAAMAAAAAAAEAAAABAAMAAAACAAEAAAACAAMAAAABAAEAAAADAAMAAAAAAAEAAAAEAAMAAAACAAEAAAAFAAMAAAABAAEAAAAGAAMAAAAAAAEAAAAHAAMAAAACAAEAAAAIAAMAAAABAAEAAAAJAAMAAAAAAAEAAAAKAAMAAAACAAEAAAALAAMAAAABAAEAAAAMAAMAAAAAAAEAAAANAAMAAAACAAEAAAAOAAMAAAABAAEAAAAPAAMAAAAAAAEAAAAQAAMAAAACAAEAAAAAAAQAAAABAAMAAAABAAQAAAAAAAMAAAACAAQAAAACAAMAAAADAAQAAAABAAMAAAAEAAQAAAAAAAMAAAAFAAQAAAACAAMAAAAGAAQAAAABAAMAAAAHAAQAAAAAAAMAAAAIAAQAAAACAAMAAAAJAAQAAAABAAMAAAAKAAQAAAAAAAMAAAALAAQAAAACAAMAAAAMAAQAAAABAAMAAAANAAQAAAAAAAMAAAAOAAQAAAACAAMAAAAPAAQAAAABAAMAAAAQAAQAAAAAAAMAAAAAAAUAAAACAAAAAAABAAUAAAABAAAAAAACAAUAAAAAAAAAAAADAAUAAAACAAAAAAAEAAUAAAABAAAAAAAFAAUAAAAAAAAAAAAGAAUAAAACAAAAAAAHAAUAAAABAAAAAAAIAAUAAAAAAAAAAAAJAAUAAAACAAAAAAAKAAUAAAABAAAAAAALAAUAAAAAAAAAAAAMAAUAAAACAAAAAAANAAUAAAABAAAAAAAOAAUAAAAAAAAAAAAPAAUAAAACAAAAAAAQAAUAAAABAAAAAAA=")
 
+[node name="RakingWindowLight" type="Sprite2D" parent="Environment"]
+position = Vector2(0, 0)
+texture = ExtResource("daylight_seating")
+centered = false
+
 [node name="CarPanel" type="ColorRect" parent="Environment"]
 offset_left = 19
-offset_top = 25
+offset_top = 2
 offset_right = 79
-offset_bottom = 44
-color = Color(0.17, 0.24, 0.27, 1)
+offset_bottom = 20
+color = Color(0.18, 0.23, 0.27, 1)
 mouse_filter = 2
 
 [node name="Text" type="Label" parent="Environment/CarPanel"]
@@ -114,10 +124,10 @@ text = "04   二等座"
 
 [node name="Display" type="ColorRect" parent="Environment"]
 offset_left = 452
-offset_top = 25
+offset_top = 2
 offset_right = 564
-offset_bottom = 44
-color = Color(0.17, 0.24, 0.27, 1)
+offset_bottom = 20
+color = Color(0.18, 0.23, 0.27, 1)
 mouse_filter = 2
 
 [node name="Text" type="Label" parent="Environment/Display"]
@@ -136,7 +146,7 @@ offset_left = 574
 offset_top = 173
 offset_right = 616
 offset_bottom = 192
-color = Color(0.17, 0.24, 0.27, 1)
+color = Color(0.18, 0.23, 0.27, 1)
 mouse_filter = 2
 
 [node name="Text" type="Label" parent="Environment/GangwayMark"]
@@ -154,17 +164,17 @@ text = "餐车 ›"
 position = Vector2(66, 0)
 
 [node name="SeatF" type="Sprite2D" parent="Environment/Row01"]
-position = Vector2(0, 114)
+position = Vector2(0, 127)
 texture = ExtResource("seat")
 centered = false
 
 [node name="LegsF" type="Sprite2D" parent="Environment/Row01"]
-position = Vector2(12, 142)
+position = Vector2(12, 155)
 texture = ExtResource("seated_legs")
 centered = false
 
 [node name="PassengerF" type="Sprite2D" parent="Environment/Row01"]
-position = Vector2(2, 102)
+position = Vector2(2, 115)
 texture = ExtResource("Cast")
 centered = false
 scale = Vector2(0.6, 0.6)
@@ -173,7 +183,7 @@ region_rect = Rect2(192, 96, 64, 66)
 region_filter_clip_enabled = true
 
 [node name="ArmrestF" type="Sprite2D" parent="Environment/Row01"]
-position = Vector2(0, 114)
+position = Vector2(0, 127)
 texture = ExtResource("armrest")
 centered = false
 
@@ -191,12 +201,12 @@ centered = false
 position = Vector2(139, 0)
 
 [node name="SeatF" type="Sprite2D" parent="Environment/Row02"]
-position = Vector2(0, 114)
+position = Vector2(0, 127)
 texture = ExtResource("seat")
 centered = false
 
 [node name="ArmrestF" type="Sprite2D" parent="Environment/Row02"]
-position = Vector2(0, 114)
+position = Vector2(0, 127)
 texture = ExtResource("armrest")
 centered = false
 
@@ -228,12 +238,12 @@ centered = false
 position = Vector2(212, 0)
 
 [node name="SeatF" type="Sprite2D" parent="Environment/Row03"]
-position = Vector2(0, 114)
+position = Vector2(0, 127)
 texture = ExtResource("seat")
 centered = false
 
 [node name="ArmrestF" type="Sprite2D" parent="Environment/Row03"]
-position = Vector2(0, 114)
+position = Vector2(0, 127)
 texture = ExtResource("armrest")
 centered = false
 
@@ -246,17 +256,17 @@ centered = false
 position = Vector2(285, 0)
 
 [node name="SeatF" type="Sprite2D" parent="Environment/Row04"]
-position = Vector2(0, 114)
+position = Vector2(0, 127)
 texture = ExtResource("seat")
 centered = false
 
 [node name="LegsF" type="Sprite2D" parent="Environment/Row04"]
-position = Vector2(12, 142)
+position = Vector2(12, 155)
 texture = ExtResource("seated_legs")
 centered = false
 
 [node name="PassengerF" type="Sprite2D" parent="Environment/Row04"]
-position = Vector2(2, 102)
+position = Vector2(2, 115)
 texture = ExtResource("Cast")
 centered = false
 scale = Vector2(0.6, 0.6)
@@ -265,7 +275,7 @@ region_rect = Rect2(192, 288, 64, 66)
 region_filter_clip_enabled = true
 
 [node name="ArmrestF" type="Sprite2D" parent="Environment/Row04"]
-position = Vector2(0, 114)
+position = Vector2(0, 127)
 texture = ExtResource("armrest")
 centered = false
 
@@ -283,12 +293,12 @@ centered = false
 position = Vector2(358, 0)
 
 [node name="SeatF" type="Sprite2D" parent="Environment/Row05"]
-position = Vector2(0, 114)
+position = Vector2(0, 127)
 texture = ExtResource("seat")
 centered = false
 
 [node name="ArmrestF" type="Sprite2D" parent="Environment/Row05"]
-position = Vector2(0, 114)
+position = Vector2(0, 127)
 texture = ExtResource("armrest")
 centered = false
 
@@ -320,12 +330,12 @@ centered = false
 position = Vector2(431, 0)
 
 [node name="SeatF" type="Sprite2D" parent="Environment/Row06"]
-position = Vector2(0, 114)
+position = Vector2(0, 127)
 texture = ExtResource("seat")
 centered = false
 
 [node name="ArmrestF" type="Sprite2D" parent="Environment/Row06"]
-position = Vector2(0, 114)
+position = Vector2(0, 127)
 texture = ExtResource("armrest")
 centered = false
 
@@ -343,17 +353,17 @@ centered = false
 position = Vector2(504, 0)
 
 [node name="SeatF" type="Sprite2D" parent="Environment/Row07"]
-position = Vector2(0, 114)
+position = Vector2(0, 127)
 texture = ExtResource("seat")
 centered = false
 
 [node name="LegsF" type="Sprite2D" parent="Environment/Row07"]
-position = Vector2(12, 142)
+position = Vector2(12, 155)
 texture = ExtResource("seated_legs")
 centered = false
 
 [node name="PassengerF" type="Sprite2D" parent="Environment/Row07"]
-position = Vector2(2, 102)
+position = Vector2(2, 115)
 texture = ExtResource("Cast")
 centered = false
 scale = Vector2(0.6, 0.6)
@@ -362,7 +372,7 @@ region_rect = Rect2(192, 480, 64, 66)
 region_filter_clip_enabled = true
 
 [node name="ArmrestF" type="Sprite2D" parent="Environment/Row07"]
-position = Vector2(0, 114)
+position = Vector2(0, 127)
 texture = ExtResource("armrest")
 centered = false
 
@@ -378,9 +388,9 @@ centered = false
 
 [node name="SeatNumber4" type="ColorRect" parent="Environment"]
 offset_left = 66
-offset_top = 100
+offset_top = 103
 offset_right = 106
-offset_bottom = 119
+offset_bottom = 122
 color = Color(0.17, 0.24, 0.27, 0)
 mouse_filter = 2
 
@@ -397,9 +407,9 @@ text = "04 · D F"
 
 [node name="SeatNumber5" type="ColorRect" parent="Environment"]
 offset_left = 139
-offset_top = 100
+offset_top = 103
 offset_right = 179
-offset_bottom = 119
+offset_bottom = 122
 color = Color(0.17, 0.24, 0.27, 0)
 mouse_filter = 2
 
@@ -416,9 +426,9 @@ text = "05 · D F"
 
 [node name="SeatNumber6" type="ColorRect" parent="Environment"]
 offset_left = 212
-offset_top = 100
+offset_top = 103
 offset_right = 252
-offset_bottom = 119
+offset_bottom = 122
 color = Color(0.17, 0.24, 0.27, 0)
 mouse_filter = 2
 
@@ -435,9 +445,9 @@ text = "06 · D F"
 
 [node name="SeatNumber7" type="ColorRect" parent="Environment"]
 offset_left = 285
-offset_top = 100
+offset_top = 103
 offset_right = 325
-offset_bottom = 119
+offset_bottom = 122
 color = Color(0.17, 0.24, 0.27, 0)
 mouse_filter = 2
 
@@ -454,9 +464,9 @@ text = "07 · D F"
 
 [node name="SeatNumber8" type="ColorRect" parent="Environment"]
 offset_left = 358
-offset_top = 100
+offset_top = 103
 offset_right = 398
-offset_bottom = 119
+offset_bottom = 122
 color = Color(0.17, 0.24, 0.27, 0)
 mouse_filter = 2
 
@@ -473,9 +483,9 @@ text = "08 · D F"
 
 [node name="SeatNumber9" type="ColorRect" parent="Environment"]
 offset_left = 431
-offset_top = 100
+offset_top = 103
 offset_right = 471
-offset_bottom = 119
+offset_bottom = 122
 color = Color(0.17, 0.24, 0.27, 0)
 mouse_filter = 2
 
@@ -492,9 +502,9 @@ text = "09 · D F"
 
 [node name="SeatNumber10" type="ColorRect" parent="Environment"]
 offset_left = 504
-offset_top = 100
+offset_top = 103
 offset_right = 544
-offset_bottom = 119
+offset_bottom = 122
 color = Color(0.17, 0.24, 0.27, 0)
 mouse_filter = 2
 

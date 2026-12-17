@@ -35,6 +35,8 @@ func _run() -> void:
 		palette[pair[0]] = material
 
 	var model := Node3D.new()
+	model.set_meta("design_height_metres",51.41)
+	model.set_meta("lower_roof_width_metres",30.0)
 	model.name = "YellowCraneTower"
 	model.set_meta("art_reference", "Qing-derived 1985 Yellow Crane Tower on Snake Hill. Clipped corners, split golden eaves and four principal gables per tier; original game-scale interpretation.")
 	_terrace(model)
@@ -203,6 +205,18 @@ func _front_entrance(root_node: Node, face: Node3D, base: float, width: float) -
 	plaque.modulate = Color("#e6bc66")
 	plaque.outline_size = 0
 	_attach(root_node,portal,plaque,"WestPlaque")
+	# Human doors sit within the much taller ceremonial timber opening.
+	for side: float in [-1.0,1.0]:
+		_box(root_node,portal,"HumanSideLight"+str(side),Vector3(side*2.85,1.60,0.31),Vector3(1.95,3.20,0.26),"SideRed")
+		_box(root_node,portal,"HumanSideLattice"+str(side),Vector3(side*2.85,2.18,0.50),Vector3(1.54,1.62,0.16),"LatticeShadow")
+		for x in [-.52,0.0,.52]:
+			_box(root_node,portal,"HumanVertical"+str(side)+str(x),Vector3(side*2.85+x,2.18,.62),Vector3(.085,1.62,.12),"BrushedBeam")
+		for yy in [1.63,2.17,2.7]:
+			_box(root_node,portal,"HumanHorizontal"+str(side)+str(yy),Vector3(side*2.85,yy,.64),Vector3(1.53,.10,.12),"GoldFrame")
+	_box(root_node,portal,"PedestrianLintel",Vector3(0,3.32,.4),Vector3(7.65,.21,.45),"TimberRed")
+	for j in range(17):
+		_box(root_node,portal,"TransomBar%d"%j,Vector3((j-8)*.43,4.18,.42),Vector3(.10,1.4,.14),"BrushedBeam")
+	_box(root_node,portal,"TransomStretcher",Vector3(0,4.15,.48),Vector3(7.67,.11,.14),"GoldFrame")
 	var threshold := Marker3D.new()
 	threshold.position = Vector3(0,0.12,3.9)
 	_attach(root_node,portal,threshold,"ThresholdCentre")
@@ -376,7 +390,7 @@ func _view() -> Node2D:
 	view_root.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	var panel := SubViewportContainer.new()
 	panel.position = Vector2.ZERO
-	panel.size = Vector2(568,310)
+	panel.size = Vector2(1024,640)
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	panel.stretch = true
 	var ink := ShaderMaterial.new()
@@ -384,15 +398,14 @@ func _view() -> Node2D:
 	panel.material = ink
 	_attach(view_root,view_root,panel,"LiveTowerView")
 	var viewport := SubViewport.new()
-	viewport.size = Vector2i(568,310)
+	viewport.size = Vector2i(1024,640)
 	viewport.transparent_bg = true
 	viewport.own_world_3d = true
 	viewport.gui_disable_input = true
 	viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
 	_attach(view_root,panel,viewport,"ModelViewport")
 	var tower := (load(MODEL) as PackedScene).instantiate()
-	tower.scale = Vector3.ONE * 2.15
-	tower.position.z = (1.0-2.15)*31.0
+	tower.scale = Vector3.ONE
 	_attach(view_root,viewport,tower,"YellowCraneTower")
 	var daylight := WorldEnvironment.new()
 	var ambience := Environment.new()
@@ -408,8 +421,18 @@ func _view() -> Node2D:
 	_attach(view_root,viewport,sunlight,"Sun")
 	var camera := Camera3D.new()
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
-	camera.size = 65.5
-	camera.transform = Transform3D(Basis(),Vector3(0,41,140)).looking_at(Vector3(0,25,0))
+	# 1 model unit = 1 m. At the west door, a 49 px visitor reads as ~1.85 m.
+	# Retain the fixed orthographic yaw, roll and pitch. The close approach
+	# shows the ground storey; the far taxi view shows the whole silhouette.
+	const PX_PER_METRE := 26.5
+	camera.size = 640.0/PX_PER_METRE
+	var orientation := Transform3D(Basis(),Vector3(0,41,140)).looking_at(Vector3(0,25,0)).basis
+	# These are node-local points: this freshly authored scene is not yet in a tree.
+	var threshold := tower.get_node("Storey01/Elevation0/WestFrontEntrance/ThresholdCentre") as Marker3D
+	var sill := threshold.position+(threshold.get_parent() as Node3D).position
+	var focus := sill+orientation.y*((520.0-320.0)/PX_PER_METRE)
+	camera.transform = Transform3D(orientation,focus+orientation.z*140.0)
+	view_root.set_meta("projection_px_per_metre",PX_PER_METRE)
 	camera.near = 0.25
 	camera.far = 350
 	camera.current = true
@@ -417,6 +440,10 @@ func _view() -> Node2D:
 	_park_gate(view_root,viewport,camera)
 	_stone_stupa(view_root,viewport,camera)
 	_crane_pair(view_root,viewport,camera)
+	# The old miniature landmarks were placed beside the doorway in projection.
+	# The actual park landmarks now stand independently on the walking route.
+	for landmark in ["ShengxiangStupa","RidgeEntranceGate","BronzeCraneCourt"]:
+		(viewport.get_node(landmark) as Node3D).visible = false
 	return view_root
 
 func _park_gate(root_node: Node, viewport: SubViewport, camera: Camera3D) -> void:
