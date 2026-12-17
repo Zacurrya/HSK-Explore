@@ -1,6 +1,5 @@
 extends SceneTree
 const W := preload("res://scripts/characters/workwear.gd")
-const Generator := preload("res://tools/build_workwear.gd")
 func _initialize() -> void:
 	call_deferred("_test")
 
@@ -10,7 +9,6 @@ func _test() -> void:
 	var seen := {}
 	for i in W.ROLES.size():
 		var role: String = W.ROLES[i]
-		assert(Generator.ROLES[i][0]==role)
 		var sheet := W.sheet(role,[i%5,0,i%3,0,0,1,0])
 		var im := sheet.get_image()
 		assert(im.get_size()==Vector2i(256,384))

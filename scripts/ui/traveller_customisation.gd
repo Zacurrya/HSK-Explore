@@ -2,6 +2,7 @@ extends RefCounted
 ## traveller customisation; session owns persistent state and scene lifecycle.
 var game
 const Traveller := preload("res://scripts/characters/traveller.gd")
+const PlayerWardrobe := preload("res://scripts/characters/player_wardrobe.gd")
 const Passport := preload("res://scripts/ui/passport.gd")
 const COLORS := [
 	["Porcelain","Peach","Honey","Amber","Espresso"],
@@ -64,12 +65,12 @@ func _booklet() -> void:
 
 func _select() -> void:
 	_booklet()
-	game.passport.identity(Traveller.sheet(game.book.avatar,game.draft),game.draft_name)
+	game.passport.identity(PlayerWardrobe.sheet(game.book.avatar,game.draft),game.draft_name)
 	game._label("Choose your traveller",Rect2(326,55,225,25),14,INK)
 	for i in 4:
 		var b = game._button(["Indigo","Coral","Sunflower","Custom"][i],Rect2(338+(i%2)*102,89+int(i/2)*76,96,72),_edit.bind(i),i==game.book.avatar)
 		Passport.style_button(b)
-		b.icon = Traveller.headshot(Traveller.sheet(i,game.draft))
+		b.icon = Traveller.headshot(PlayerWardrobe.sheet(i,game.draft))
 		b.expand_icon = true
 		b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		b.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
@@ -136,7 +137,7 @@ func _cycle(slot: int, amount: int) -> void:
 	_refresh_preview()
 
 func _refresh_preview() -> void:
-	game.passport.identity(Traveller.sheet(game.selected,game.draft),"")
+	game.passport.identity(PlayerWardrobe.sheet(game.selected,game.draft),"")
 	if game.selected==3:
 		for i in OPTIONS.size():
 			var label = game.ui.get_node("Option"+str(i)) as Label
@@ -161,7 +162,7 @@ func _choose(index: int, introduction := false) -> void:
 		game.book.file.erase_section("bosses")
 	game.book.avatar = index
 	game.art.avatar = index
-	game.art.traveller = Traveller.sheet(index,game.book.look)
+	game.art.traveller = PlayerWardrobe.sheet(index,game.book.look)
 	game.book.file.set_value("book","checked_in",false)
 	game.book.file.set_value("book","settled_in",false)
 	game.book.file.set_value("book","first_night_complete",false)

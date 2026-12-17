@@ -1,7 +1,7 @@
 @tool
 extends RefCounted
 ## Each outfit is independent of the character identity. Keep these IDs stable.
-const Traveller := preload("res://scripts/characters/traveller.gd")
+const People := preload("res://scripts/characters/world_people.gd")
 const GARMENTS := preload("res://assets/art/characters/uniforms/workwear.png")
 const HATS := preload("res://assets/art/characters/headwear/work_hats.png")
 const ROLES := ["seven_eleven","lawson","familymart","barista","server","chef","janitor","construction","florist","courier","gardener","housekeeping","hotel_porter","station_staff","bakery","tea_shop"]
@@ -14,17 +14,12 @@ static func sheet(role: String, look: Array, headwear: int = Hat.AUTO) -> Textur
 		push_error("Unknown uniform "+role)
 		return null
 	var garment := GARMENTS.get_image().get_region(Rect2i(0,index*384,256,384))
-	var result := Traveller.sheet(3,look,ImageTexture.create_from_image(garment))
 	var hat: int = DEFAULT_HATS.get(role,Hat.NONE) if headwear==Hat.AUTO else headwear
-	if hat==Hat.NONE:
-		return result
-	var hats := HATS.get_image()
-	var source := Rect2i(0,(hat-Hat.HARD_HAT)*96,256,96)
-	var open := result.get_image()
-	var blink: Image = result.get_meta("blink").get_image()
-	for row in 4:
-		open.blend_rect(hats,source,Vector2i(0,row*96))
-	blink.blend_rect(hats,source,Vector2i.ZERO)
-	var dressed := ImageTexture.create_from_image(open)
-	dressed.set_meta("blink",ImageTexture.create_from_image(blink))
-	return dressed
+	var layers: Image = null
+	if hat in [Hat.HARD_HAT,Hat.CHEF,Hat.SERVICE]:
+		var source := Rect2i(0,(hat-Hat.HARD_HAT)*96,256,96)
+		var idle := HATS.get_image().get_region(source)
+		layers = Image.create(256,192,false,Image.FORMAT_RGBA8)
+		layers.blit_rect(idle,Rect2i(0,0,256,96),Vector2i.ZERO)
+		layers.blit_rect(idle,Rect2i(0,0,256,95),Vector2i(0,97))
+	return People.sheet(look,garment,layers,"%s/%d" % [role,hat])

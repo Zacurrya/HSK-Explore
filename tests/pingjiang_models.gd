@@ -25,6 +25,15 @@ func _test() -> void:
 	assert(viewport.render_target_update_mode in [SubViewport.UPDATE_ALWAYS,SubViewport.UPDATE_WHEN_VISIBLE])
 	assert(viewport.get_camera_3d() == view.camera and view.camera.projection == Camera3D.PROJECTION_PERSPECTIVE)
 	assert(view.district.get_child_count() == 17)
+	assert(view.willows.get_child_count() == 10)
+	assert(scene.find_children("Willow*","TextureRect",true,false).is_empty())
+	for tree: Node3D in view.willows.get_children():
+		assert(tree.scene_file_path.ends_with("/willow.glb"))
+		assert(tree.find_children("*","MeshInstance3D",true,false).size() == 4)
+		var foot := view.map_point(tree.global_position).round()
+		assert(int(foot.y) in [169,183,175,617,641,905,929,1193,1217], str(tree.name, " ", foot))
+		view.track_camera(foot-CENTRE)
+		assert(view.camera.unproject_position(tree.global_position).distance_to(CENTRE)<1.0)
 	var nav := Navigation.new()
 	nav.enter("day_pingjiang",Vector2(768,224),{"follow":Vector2.ZERO},host)
 	var houses := 0
@@ -55,6 +64,7 @@ func _test() -> void:
 			_cross(nav,Vector2(584,centre.y),Vector2(888,centre.y))
 			bridges += 1
 		else:
+			assert(absf(prop.transform.basis.x.z)<0.0001 and absf(prop.transform.basis.z.x)<0.0001)
 			var y := centre.y-129
 			assert(int(centre.x) in [96,416,1056,1440] and y in nav.layout.blocks)
 			assert(not nav.walkable(centre))

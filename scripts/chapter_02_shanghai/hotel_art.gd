@@ -2,7 +2,8 @@ extends RefCounted
 
 const SHEET := preload("res://assets/art/props/river_hotel.png")
 const Passenger := preload("res://scripts/characters/walking_passenger.gd")
-const Traveller := preload("res://scripts/characters/traveller.gd")
+const People := preload("res://scripts/characters/world_people.gd")
+const Uniform := preload("res://scripts/characters/workwear.gd")
 var guest: Passenger
 var janitor_skin: Texture2D
 
@@ -47,15 +48,15 @@ func hall(a,breakfast:bool) -> void:
 func corridor(a) -> void:
 	a.layout_chunk("hotel_corridor",corridor_layout.bind(a))
 	if janitor_skin == null:
-		janitor_skin = Traveller.sheet(3,[1,0,4,0,0,1,0])
-	a._piece(Rect2(428,172,40,60),Rect2(0,0,64,96),Traveller.idle(janitor_skin,a.elapsed))
+		janitor_skin = Uniform.sheet("janitor",People.CAST[10])
+	a._piece(Rect2(428,172,40,60),Rect2(0,0,64,96),People.idle(janitor_skin,a.elapsed))
 	if a.feet.distance_to(Vector2(448,232)) < 75:
 		a._bubble(Vector2(448,163),"blue",true)
 	if guest==null and is_instance_valid(a.locations):
 		var actors: Array = a.locations.crowd_nodes("hotel_corridor")
 		if not actors.is_empty():
 			var actor: Node2D = actors[0]
-			guest = Passenger.new(Traveller.sheet(3,[3,2,1,2,3,1,2]),float(actor.get_meta("pace",71.0)),a.locations.crowd_route(actor),actor.get_meta("lane",Vector2(214,267)))
+			guest = Passenger.new(People.sheet(People.CAST[20]),float(actor.get_meta("pace",71.0)),a.locations.crowd_route(actor),actor.get_meta("lane",Vector2(214,267)))
 			guest.feet = a.locations.dialogue_position(actor)
 			guest.bind_actor(actor,a.locations.current)
 	if guest!=null and guest.feet.y<=a.feet.y:

@@ -62,6 +62,7 @@ const SCENE_FILES := {
 	"day_station_rank":"suzhou_south_square"
 }
 
+const KoiSwim := preload("res://scripts/chapter_03_suzhou/koi_swim.gd")
 const ALIASES := {"S03":"immigration","S05":"baggage_claim","S09-night-street":"night_street","S09-hotel":"hotel_exterior","S09-curb":"nanjing_road_exit","S02":"pudong_terminal","S02-water":"pudong_terminal","S04":"pudong_terminal","S07":"pudong_terminal","S08":"pudong_terminal","customs":"pudong_terminal","corridor":"pudong_terminal"}
 var current: Node2D
 var current_key := ""
@@ -232,15 +233,14 @@ func sync_locals(layout: Dictionary) -> void:
 
 func _draw_canal(canvas: Node2D, art) -> void:
 	var t: float = art.elapsed
-	var fish := preload("res://assets/art/props/koi.png")
 	var boat := preload("res://assets/art/props/sampan.png")
 	var map: Dictionary = art.day.walks.rooms["day_pingjiang"]
 	for i in 12:
-		canvas.draw_texture(fish,Vector2(int(map.bridges[i%3])+roundi(124+48*sin(t*.55+i*3)),roundi(345+34*sin(t*.85+i))))
+		KoiSwim.paint(canvas,Vector2(int(map.bridges[i%3])+roundi(124+48*sin(t*.55+i*3)),roundi(345+34*sin(t*.85+i))),t,i,cos(t*.55+i*3)>=0.0)
 	for i in 2:
 		canvas.draw_texture(boat,Vector2(roundi(fposmod(t*29+846*i+460,1770))-180,306+i*52+roundi(sin(t*2)*2)))
 	for i in 6:
-		canvas.draw_texture(fish,Vector2(656+i*28,550+int(fposmod(t*20+i*137,735))))
+		KoiSwim.paint(canvas,Vector2(656+i*28,550+int(fposmod(t*20+i*137,735))),t,i+12,i%2==0)
 
 # Native fixture geometry is also the source for the existing movement solver.
 func baggage_rect(index: int) -> Rect2:

@@ -2,7 +2,7 @@ extends Node2D
 ## A bend has a solid bank on one side and a navigable branch on the other.
 const ATLAS := preload("res://assets/art/props/suzhou_old_town.png")
 const BOAT := preload("res://assets/art/props/sampan.png")
-const FISH := preload("res://assets/art/props/koi.png")
+const KoiSwim := preload("res://scripts/chapter_03_suzhou/koi_swim.gd")
 const ARCH := preload("res://assets/art/props/canal_arch.png")
 const NUMBERS := ["一","两","三","四","五","六","七","八","九"]
 var chapter
@@ -117,7 +117,7 @@ func _draw() -> void:
 				for i in fish:
 					var at := Vector2(288+(i%5)*44,88+floori(i/5.0)*36)
 					at += Vector2(6*sin(clock+i),4*cos(clock*2+i))
-					draw_texture(FISH,at.round())
+					KoiSwim.paint(self,at,clock,i,cos(clock+i)>=0.0)
 	var turn := minf(1,travel*3)
 	var center := Vector2(320+side*440*travel*travel,164-72*turn) if side else Vector2(217+travel*545,161)
 	center.y += roundf(sin(clock*3)*2)

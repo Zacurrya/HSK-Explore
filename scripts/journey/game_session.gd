@@ -30,6 +30,7 @@ var history := History.new()
 @onready var ui: Control = $Interface
 @onready var music: AudioStreamPlayer = $Music
 const Traveller := preload("res://scripts/characters/traveller.gd")
+const PlayerWardrobe := preload("res://scripts/characters/player_wardrobe.gd")
 const COLORS := [
 	["Porcelain","Peach","Honey","Amber","Espresso"],
 	["Brown","Teal","Green","Blue","Hazel"],
@@ -119,7 +120,7 @@ func _ready() -> void:
 		if book.route.stops[stop].source=="S06-exit" and not book.records.has("个"):
 			stop = book.route.stops.find_custom(func(s): return s.source=="S06")
 		art.avatar = book.avatar
-		art.traveller = Traveller.sheet(book.avatar,book.look)
+		art.traveller = PlayerWardrobe.sheet(book.avatar,book.look)
 		art.feet.x = Art.zone(book.route.stops[stop].source)*640+52
 		art.picked = stop >= book.route.stops.find_custom(func(s): return s.source == "S06")
 		_enter()

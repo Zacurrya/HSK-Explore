@@ -7,6 +7,7 @@ const CULL_MARGIN := 192.0
 
 @onready var camera: Camera3D = $World/Camera
 @onready var district: Node3D = $World/District
+@onready var willows: Node3D = $World/Willows
 
 func _ready() -> void:
 	# Never forward pointer events to the 3D layer; taps route on the 2D map.
@@ -25,6 +26,8 @@ func track_camera(origin: Vector2) -> void:
 	camera.position = ground + camera.basis.z * distance
 	# Coarse district culling, then Godot frustum-culls individual mesh parts.
 	var bounds := Rect2(origin, size).grow(CULL_MARGIN)
+	for tree: Node3D in willows.get_children():
+		tree.visible = bounds.has_point(map_point(tree.global_position))
 	for prop: Node3D in district.get_children():
 		prop.visible = bounds.has_point(map_point(prop.global_position))
 		if prop.has_meta("plaque"):
