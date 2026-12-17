@@ -60,11 +60,17 @@ const GROUPS := [
 		["Kiln courtyard","chapter","kiln_courtyard"],
 	]],
 	["7 · Wuhan", [
+		["River road into Wuhan","chapter","road_wuhan"],
 		["Optics Valley pedestrian street","chapter","optics_valley_pedestrian_street"],
 		["Optics Valley skybridge","chapter","optics_valley_skybridge"],
 		["Dream Plaza entrance hall","chapter","dream_plaza_ground_floor"],
 		["Dream Plaza upper gallery","chapter","dream_plaza_upper_gallery"],
+		["Dream Plaza food hall","chapter","dream_plaza_food_entertainment"],
 		["Yellow Crane Tower approach","chapter","yellow_crane_approach"],
+		["Tower · Crane mural","chapter","yellow_crane_floor_01"],
+		["Tower · History gallery","chapter","yellow_crane_floor_02"],
+		["Tower · Poetry gallery","chapter","yellow_crane_floor_03"],
+		["Tower · Brush gallery","chapter","yellow_crane_floor_04"],
 		["Yellow Crane Tower viewpoint","chapter","yellow_crane_floor_05"],
 	]],
 ]

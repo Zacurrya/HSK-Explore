@@ -93,16 +93,17 @@
   },
   "road_wuhan": {
     "area": "road_wuhan",
-    "room": "West of Jingdezhen",
-    "objective": "Ride towards Wuhan",
+    "room": "Wuhan river road",
+    "objective": "Ride along the river to Wuhan",
     "target": [
-      760,
+      870,
       270
     ],
     "next": "optics_valley_pedestrian_street",
     "beats": [],
     "chapter": 7,
     "road": true,
+    "arrival": "SpawnPoints/Arrival",
     "spawn": [
       60,
       272
@@ -383,10 +384,10 @@
   "yellow_crane_floor_01": {
     "area": "yellow_crane_floor_01",
     "room": "Yellow Crane Tower, first floor",
-    "objective": "Find the way to Yellow Crane Tower, second floor",
+    "objective": "Pass the crane mural. Take the right stairs",
     "target": [
-      760,
-      270
+      656,
+      112
     ],
     "next": "yellow_crane_floor_02",
     "beats": [],
@@ -397,10 +398,10 @@
   "yellow_crane_floor_02": {
     "area": "yellow_crane_floor_02",
     "room": "Yellow Crane Tower, second floor",
-    "objective": "Find the way to Yellow Crane Tower, third floor",
+    "objective": "Find the left stairs in the history gallery",
     "target": [
-      760,
-      270
+      112,
+      112
     ],
     "next": "yellow_crane_floor_03",
     "beats": [],
@@ -411,10 +412,10 @@
   "yellow_crane_floor_03": {
     "area": "yellow_crane_floor_03",
     "room": "Yellow Crane Tower, third floor",
-    "objective": "Find the way to Yellow Crane Tower, fourth floor",
+    "objective": "Pass the poets. Take the right stairs",
     "target": [
-      760,
-      270
+      656,
+      112
     ],
     "next": "yellow_crane_floor_04",
     "beats": [],
@@ -425,10 +426,10 @@
   "yellow_crane_floor_04": {
     "area": "yellow_crane_floor_04",
     "room": "Yellow Crane Tower, fourth floor",
-    "objective": "Find the way to Yellow Crane Tower viewpoint",
+    "objective": "Take the left stairs to the river view",
     "target": [
-      760,
-      270
+      112,
+      112
     ],
     "next": "yellow_crane_floor_05",
     "beats": [],
@@ -439,10 +440,10 @@
   "yellow_crane_floor_05": {
     "area": "yellow_crane_floor_05",
     "room": "Yellow Crane Tower viewpoint",
-    "objective": "Face the final HSK 1 challenge at Yellow Crane Tower",
+    "objective": "Meet the White Gold Teacher for your HSK 1 review",
     "target": [
-      760,
-      270
+      608,
+      144
     ],
     "next": "yellow_crane_floor_05",
     "beats": [],
@@ -456,11 +457,11 @@
   "optics_valley_pedestrian_street": {
     "area": "optics_valley_pedestrian_street",
     "room": "Optics Valley pedestrian street",
-    "objective": "Look for the stairway to the elevated walkway",
-    "marker": "Exits/To_optics_valley_skybridge_3",
+    "objective": "Head east past the fountains, then south to the stairs",
+    "marker": "Exits/Next",
     "target": [
-      640,
-      360
+      1488,
+      824
     ],
     "arrival": "SpawnPoints/Arrival",
     "chapter": 7,
@@ -470,11 +471,11 @@
   "optics_valley_skybridge": {
     "area": "optics_valley_skybridge",
     "room": "Optics Valley skybridge",
-    "objective": "Head down for the short ride to Dream Plaza",
-    "marker": "Exits/To_optics_valley_pedestrian_street_2",
+    "objective": "Cross east to Line 2 for Dream Plaza",
+    "marker": "Exits/Next",
     "target": [
-      640,
-      360
+      1104,
+      368
     ],
     "arrival": "SpawnPoints/Arrival",
     "chapter": 7,
@@ -484,11 +485,11 @@
   "dream_plaza_ground_floor": {
     "area": "dream_plaza_ground_floor",
     "room": "Dream Plaza entrance hall",
-    "objective": "Take the escalator to the gallery",
-    "marker": "Exits/To_dream_plaza_upper_gallery_3",
+    "objective": "Walk through the arch to the escalator",
+    "marker": "Exits/Next",
     "target": [
-      640,
-      360
+      864,
+      624
     ],
     "arrival": "SpawnPoints/Arrival",
     "chapter": 7,
@@ -498,11 +499,11 @@
   "dream_plaza_upper_gallery": {
     "area": "dream_plaza_upper_gallery",
     "room": "Dream Plaza upper gallery",
-    "objective": "Follow the signs to the food hall",
-    "marker": "Exits/To_dream_plaza_food_entertainment_3",
+    "objective": "Turn right at the atrium, then head up to the food hall",
+    "marker": "Exits/Next",
     "target": [
-      640,
-      360
+      1456,
+      176
     ],
     "arrival": "SpawnPoints/Arrival",
     "chapter": 7,
@@ -512,11 +513,11 @@
   "dream_plaza_food_entertainment": {
     "area": "dream_plaza_food_entertainment",
     "room": "Dream Plaza food hall",
-    "objective": "Leave Dream Plaza for the river",
+    "objective": "Pass the lunch tables and leave for Snake Hill",
     "marker": "Exits/ToRiver",
     "target": [
-      640,
-      360
+      768,
+      760
     ],
     "arrival": "SpawnPoints/Arrival",
     "chapter": 7,

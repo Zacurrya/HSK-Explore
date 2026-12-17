@@ -16046,8 +16046,8 @@
         "kind": "npc",
         "parent": "NPCs",
         "name": "tower_curator",
-        "x": 144,
-        "y": 176,
+        "x": 560,
+        "y": 168,
         "speaker": "Tower Curator",
         "ids": [
           "wuhan.story.tower_curator.16"
@@ -16062,8 +16062,8 @@
         "kind": "marker",
         "parent": "Objectives",
         "name": "tower_curator",
-        "x": 144,
-        "y": 200,
+        "x": 560,
+        "y": 192,
         "dialogue_id": "wuhan.story.tower_curator.16"
       },
       {
@@ -16940,8 +16940,8 @@
         "kind": "npc",
         "parent": "NPCs",
         "name": "tower_calligrapher",
-        "x": 144,
-        "y": 176,
+        "x": 560,
+        "y": 168,
         "speaker": "Tower Calligrapher",
         "ids": [
           "wuhan.story.tower_calligrapher.18"
@@ -16956,8 +16956,8 @@
         "kind": "marker",
         "parent": "Objectives",
         "name": "tower_calligrapher",
-        "x": 144,
-        "y": 200,
+        "x": 560,
+        "y": 192,
         "dialogue_id": "wuhan.story.tower_calligrapher.18"
       },
       {
@@ -17417,8 +17417,8 @@
         "kind": "npc",
         "parent": "NPCs",
         "name": "white_gold_teacher",
-        "x": 144,
-        "y": 176,
+        "x": 650,
+        "y": 144,
         "speaker": "White Gold Teacher",
         "ids": [
           "wuhan.story.white_gold_teacher.19"
@@ -17433,8 +17433,8 @@
         "kind": "marker",
         "parent": "Objectives",
         "name": "white_gold_teacher",
-        "x": 144,
-        "y": 200,
+        "x": 608,
+        "y": 144,
         "dialogue_id": "wuhan.story.white_gold_teacher.19"
       },
       {
@@ -18406,15 +18406,15 @@
       {
         "kind": "marker",
         "parent": "Exits",
-        "name": "To_wuhan_campus_1",
-        "x": 336,
-        "y": 144,
-        "destination": "optics_valley_pedestrian_street"
+        "name": "Previous",
+        "x": 752,
+        "y": 192,
+        "destination": "optics_valley_skybridge"
       },
       {
         "kind": "label",
         "parent": "Environment",
-        "name": "To_wuhan_campus_1Sign",
+        "name": "PreviousSign",
         "x": 306,
         "y": 152,
         "text": "To Optics Valley",
@@ -20474,13 +20474,15 @@
         "x": 432,
         "y": 496,
         "speaker": "Friends at Lunch",
-        "ids": [],
+        "ids": [
+          "wuhan.lesson.city.08"
+        ],
         "zones": [
           "Wushang Dream Plaza | L3 leisure and food draft"
         ],
         "color": "7895bd",
-        "bubble_kind": "white",
-        "ambient_id": "wuhan.fact.dream_plaza_food_entertainment.ambient_02"
+        "bubble_kind": "blue",
+        "playable_id": "wuhan.lesson.city.08"
       },
       {
         "kind": "npc",
@@ -22192,15 +22194,15 @@
       {
         "kind": "marker",
         "parent": "Exits",
-        "name": "To_wuhan_campus_1",
-        "x": 176,
-        "y": 176,
-        "destination": "wuhan_station"
+        "name": "Previous",
+        "x": 112,
+        "y": 528,
+        "destination": "road_wuhan"
       },
       {
         "kind": "label",
         "parent": "Environment",
-        "name": "To_wuhan_campus_1Sign",
+        "name": "PreviousSign",
         "x": 146,
         "y": 184,
         "text": "Luoxiong Road metro",
@@ -22271,7 +22273,7 @@
         "parent": "NPCs",
         "name": "snack_seller",
         "x": 816,
-        "y": 592,
+        "y": 652,
         "speaker": "Snack seller",
         "ids": [
           "wuhan.optional.optics_valley_pedestrian_street.snack_seller"
@@ -22287,7 +22289,7 @@
         "parent": "Objectives",
         "name": "snack_seller",
         "x": 816,
-        "y": 616,
+        "y": 676,
         "dialogue_id": "wuhan.optional.optics_valley_pedestrian_street.snack_seller"
       },
       {
@@ -22295,7 +22297,7 @@
         "parent": "NPCs",
         "name": "student_shopper",
         "x": 1328,
-        "y": 592,
+        "y": 652,
         "speaker": "Student shopper",
         "ids": [
           "wuhan.optional.optics_valley_pedestrian_street.student_shopper",
@@ -22313,7 +22315,7 @@
         "parent": "Objectives",
         "name": "student_shopper",
         "x": 1328,
-        "y": 616,
+        "y": 676,
         "dialogue_id": "wuhan.optional.optics_valley_pedestrian_street.student_shopper"
       },
       {
@@ -22321,7 +22323,7 @@
         "parent": "NPCs",
         "name": "street_musician",
         "x": 1872,
-        "y": 592,
+        "y": 652,
         "speaker": "Street musician",
         "ids": [
           "wuhan.optional.optics_valley_pedestrian_street.street_musician",
@@ -22339,7 +22341,7 @@
         "parent": "Objectives",
         "name": "street_musician",
         "x": 1872,
-        "y": 616,
+        "y": 676,
         "dialogue_id": "wuhan.optional.optics_valley_pedestrian_street.street_musician"
       },
       {

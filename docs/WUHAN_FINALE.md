@@ -11,3 +11,23 @@ Architectural reference: [Wuhan municipal guide to Yellow Crane Tower](https://e
 Tests (fresh saves): `tests/wuhan_finale.gd`, `tests/wuhan_native_maps.gd`, `tests/yellow_crane_exterior.gd` and `tests/moped_campaign.gd`.
 
 Dream Plaza uses three playable areas (atrium, upper gallery and food hall). The former snow-park autosave redirects to the food hall and the postcard attendant retains 读, 读书 and 写. The food-hall exit now leads straight to Snake Hill. The mall-size fact cites [Wuhan Commerce Bureau’s reporting](https://sw.wuhan.gov.cn/xwdt/mtbd/202611/t20261110_2877093.shtml) and [Wushang’s description](https://www.wushang.com.cn/view/4080.html): around 800,000 m² total floor area and a single all-commercial complex, not a claim about largest leasable retail area.
+
+## Twelve playable stops, both ways
+
+The river road leads into the west end of Optics Valley. Follow its changing shopfronts east and turn south for the elevated walk. A passenger there points out the Line 2 connection to Baotong Temple. The cut to Dream Plaza represents a journey across districts, not adjacent buildings. The atrium and upper walk lead to a food hall, then the route cuts to Snake Hill. Each of the eleven connections has a physical way back, a return landing on the appropriate side of the room, and an immediate-predecessor check. Returning does not replay objectives or award a lesson.
+
+The five original pixel murals interpret the themes described in the [Wuhan Education Bureau account](https://jyj.wuhan.gov.cn/zwdt/jydt/202408/t20240813_2441493.shtml) and [People's Education Press account](https://www.pep.com.cn/rjdt/mtbd/202408/t20240826_1994374.shtml): crane in the clouds, tower history, poets, brush painting and the Yangtze. Alternating staircases, window positions, red screens, floor patterns and room sizes are gameplay choices, not surveyed interiors. The teacher is beside the actual fifth-floor interaction point. The painted pine points beyond the review to Lin Tao in Beijing's Forbidden City; this does not unlock a playable Beijing.
+
+### Editing and verification
+
+- The shipped scenes are the editable source for layout. Open their TileMapLayer, Environment, NPCs, Exits and SpawnPoints in Godot. The road uses the regular rider renderer. Architectural props, residents and the walking traveller use foot-level depth where they meet. Existing editable landmark meshes remain separate.
+- To regenerate the original 40-tile, 32-pixel bank and 37 fixtures, run `python tools/draw_wuhan_galleries.py` and import in Godot. `godot --headless --script tools/bake_wuhan_galleries.gd` is a one-time migration; it skips upgraded rooms so it cannot overwrite subsequent placements. Do not regenerate live maps with the historical greybox recipe.
+- Verify on disposable saves. This walks forwards, checks every return and re-entry, answers all 13 local recalls and the five review prompts, checks the retired stops, and reloads the outcome.
+
+```sh
+for mode in keys stick path; do
+  XDG_DATA_HOME="$(mktemp -d)" PUDONG_TEST=1 WUHAN_CONTROL="$mode" godot --headless --script tests/wuhan_journey.gd
+done
+```
+
+Godot renders at 640×360 and 844×390 were compared at the same 21 world positions and during the journey. Early captures exposed a teacher far from the interaction, busy rugs, restaurant seating that cut through planters, misplaced glass trim and the traveller drawing over gate roofs. The final pass aligns the teacher with the review, clears the seating and central aisles, clips the trim and sorts the occluding elements. Touch and the wide phone display are simulated, not physical-device checks.

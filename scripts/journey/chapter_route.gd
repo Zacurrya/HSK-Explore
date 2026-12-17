@@ -290,7 +290,7 @@ func near_visitor() -> Dictionary:
 func near_exit() -> String:
 	# A chapter room can point back to its immediate predecessor without replaying
 	# that room's objectives or opting into the Suzhou open-route dialogue branch.
-	if int(data.get("chapter",0)) in [4,5,6] and is_instance_valid(game.art.locations.current):
+	if int(data.get("chapter",0)) in [4,5,6,7] and is_instance_valid(game.art.locations.current):
 		var gate := game.art.locations.current.get_node_or_null("Exits/Previous") as Marker2D
 		if gate != null and game.art.feet.distance_to(gate.position)<32:
 			var back := String(gate.get_meta("destination",""))
