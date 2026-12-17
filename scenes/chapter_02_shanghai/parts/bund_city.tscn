@@ -3,11 +3,6 @@
 [ext_resource type="TileSet" path="res://assets/tilesets/bund_streets.tres" id="1_5k8jl"]
 [ext_resource type="Texture2D" path="res://assets/art/props/bund_city/pier_clock.png" id="2_xi5df"]
 [ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="3_wwwdk"]
-[ext_resource type="Texture2D" path="res://assets/art/props/bund_city/aqua_bus.png" id="4_oda2d"]
-[ext_resource type="Texture2D" path="res://assets/art/props/bund_city/red_cab.png" id="5_ferw0"]
-[ext_resource type="Texture2D" path="res://assets/art/props/bund_city/pearl_car.png" id="6_alc1x"]
-[ext_resource type="Texture2D" path="res://assets/art/props/bund_city/plane_tree.png" id="7_bvyp6"]
-[ext_resource type="Texture2D" path="res://assets/art/props/bund_city/boulevard_lamp.png" id="8_blyk4"]
 [ext_resource type="Texture2D" path="res://assets/art/props/bund_city/HankouCouncil.png" id="9_u1ec7"]
 [ext_resource type="Texture2D" path="res://assets/art/props/bund_city/MetropoleHotel.png" id="10_mpqor"]
 [ext_resource type="Texture2D" path="res://assets/art/props/bund_city/FuzhouMansion.png" id="11_iv5br"]
@@ -17,6 +12,7 @@
 [ext_resource type="Texture2D" path="res://assets/art/characters/crowds/pudong_people.png" id="15_syljq"]
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="16_ar5oj"]
 [ext_resource type="Script" path="res://scripts/journey/interaction_bubble.gd" id="17_hv6yv"]
+[ext_resource type="PackedScene" path="res://scenes/chapter_02_shanghai/parts/bund_live_props.tscn" id="BundLiveProps"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_iyofi"]
 size = Vector2(384, 8)
@@ -193,175 +189,6 @@ theme_override_colors/font_outline_color = Color(0.12156863, 0.18039216, 0.21960
 theme_override_constants/outline_size = 3
 text = "FERRY PIER"
 
-[node name="CityBus" type="TextureRect" parent="Environment" unique_id=591101586]
-offset_left = 128.0
-offset_top = 606.0
-offset_right = 320.0
-offset_bottom = 686.0
-mouse_filter = 2
-texture = ExtResource("4_oda2d")
-expand_mode = 1
-
-[node name="TaxiNorth" type="TextureRect" parent="Environment" unique_id=296238128]
-offset_left = 544.0
-offset_top = 502.0
-offset_right = 672.0
-offset_bottom = 558.0
-mouse_filter = 2
-texture = ExtResource("5_ferw0")
-expand_mode = 1
-
-[node name="ShanghaiSaloon" type="TextureRect" parent="Environment" unique_id=1441342678]
-offset_left = 1120.0
-offset_top = 634.0
-offset_right = 1248.0
-offset_bottom = 686.0
-mouse_filter = 2
-texture = ExtResource("6_alc1x")
-expand_mode = 1
-
-[node name="FerryBus" type="TextureRect" parent="Environment" unique_id=1556893483]
-offset_left = 1504.0
-offset_top = 606.0
-offset_right = 1696.0
-offset_bottom = 686.0
-mouse_filter = 2
-texture = ExtResource("4_oda2d")
-expand_mode = 1
-
-[node name="PearlSaloon" type="TextureRect" parent="Environment" unique_id=402877938]
-offset_left = 736.0
-offset_top = 698.0
-offset_right = 864.0
-offset_bottom = 750.0
-mouse_filter = 2
-texture = ExtResource("6_alc1x")
-expand_mode = 1
-
-[node name="TaxiSouth" type="TextureRect" parent="Environment" unique_id=2039763548]
-offset_left = 1472.0
-offset_top = 566.0
-offset_right = 1600.0
-offset_bottom = 622.0
-mouse_filter = 2
-texture = ExtResource("5_ferw0")
-expand_mode = 1
-
-[node name="HankouTaxi" type="TextureRect" parent="Environment" unique_id=1113289311]
-offset_top = 566.0
-offset_right = 128.0
-offset_bottom = 622.0
-mouse_filter = 2
-texture = ExtResource("5_ferw0")
-expand_mode = 1
-
-[node name="VisitorCab" type="TextureRect" parent="Environment" unique_id=2073727131]
-offset_left = 928.0
-offset_top = 502.0
-offset_right = 1056.0
-offset_bottom = 558.0
-mouse_filter = 2
-texture = ExtResource("5_ferw0")
-expand_mode = 1
-
-[node name="AvenueTree0" type="TextureRect" parent="Environment" unique_id=949161247]
-offset_top = 651.0
-offset_right = 128.0
-offset_bottom = 795.0
-mouse_filter = 2
-texture = ExtResource("7_bvyp6")
-expand_mode = 1
-
-[node name="AvenueTree1" type="TextureRect" parent="Environment" unique_id=1191697881]
-offset_left = 214.0
-offset_top = 651.0
-offset_right = 342.0
-offset_bottom = 795.0
-mouse_filter = 2
-texture = ExtResource("7_bvyp6")
-expand_mode = 1
-
-[node name="AvenueTree2" type="TextureRect" parent="Environment" unique_id=1761738849]
-offset_left = 545.0
-offset_top = 651.0
-offset_right = 673.0
-offset_bottom = 795.0
-mouse_filter = 2
-texture = ExtResource("7_bvyp6")
-expand_mode = 1
-
-[node name="AvenueTree3" type="TextureRect" parent="Environment" unique_id=2040663914]
-offset_left = 872.0
-offset_top = 651.0
-offset_right = 1000.0
-offset_bottom = 795.0
-mouse_filter = 2
-texture = ExtResource("7_bvyp6")
-expand_mode = 1
-
-[node name="AvenueTree4" type="TextureRect" parent="Environment" unique_id=1638915751]
-offset_left = 1116.0
-offset_top = 651.0
-offset_right = 1244.0
-offset_bottom = 795.0
-mouse_filter = 2
-texture = ExtResource("7_bvyp6")
-expand_mode = 1
-
-[node name="AvenueTree5" type="TextureRect" parent="Environment" unique_id=225217437]
-offset_left = 1482.0
-offset_top = 651.0
-offset_right = 1610.0
-offset_bottom = 795.0
-mouse_filter = 2
-texture = ExtResource("7_bvyp6")
-expand_mode = 1
-
-[node name="AvenueTree6" type="TextureRect" parent="Environment" unique_id=218074300]
-offset_left = 1758.0
-offset_top = 651.0
-offset_right = 1886.0
-offset_bottom = 795.0
-mouse_filter = 2
-texture = ExtResource("7_bvyp6")
-expand_mode = 1
-
-[node name="BoulevardLight0" type="TextureRect" parent="Environment" unique_id=1511025486]
-offset_left = 128.0
-offset_top = 663.0
-offset_right = 192.0
-offset_bottom = 791.0
-mouse_filter = 2
-texture = ExtResource("8_blyk4")
-expand_mode = 1
-
-[node name="BoulevardLight1" type="TextureRect" parent="Environment" unique_id=1844334860]
-offset_left = 674.0
-offset_top = 663.0
-offset_right = 738.0
-offset_bottom = 791.0
-mouse_filter = 2
-texture = ExtResource("8_blyk4")
-expand_mode = 1
-
-[node name="BoulevardLight2" type="TextureRect" parent="Environment" unique_id=2130876374]
-offset_left = 1006.0
-offset_top = 663.0
-offset_right = 1070.0
-offset_bottom = 791.0
-mouse_filter = 2
-texture = ExtResource("8_blyk4")
-expand_mode = 1
-
-[node name="BoulevardLight3" type="TextureRect" parent="Environment" unique_id=635561361]
-offset_left = 1630.0
-offset_top = 663.0
-offset_right = 1694.0
-offset_bottom = 791.0
-mouse_filter = 2
-texture = ExtResource("8_blyk4")
-expand_mode = 1
-
 [node name="HankouCouncil" type="TextureRect" parent="Environment" unique_id=843535127]
 offset_left = 24.0
 offset_top = 867.0
@@ -425,77 +252,8 @@ mouse_filter = 2
 texture = ExtResource("13_gvo82")
 expand_mode = 1
 
-[node name="PlaneTree0" type="TextureRect" parent="Environment" unique_id=1379279453]
-offset_left = 236.0
-offset_top = 978.0
-offset_right = 364.0
-offset_bottom = 1122.0
-mouse_filter = 2
-texture = ExtResource("7_bvyp6")
-expand_mode = 1
-
-[node name="PlaneTree1" type="TextureRect" parent="Environment" unique_id=2141254343]
-offset_left = 536.0
-offset_top = 978.0
-offset_right = 664.0
-offset_bottom = 1122.0
-mouse_filter = 2
-texture = ExtResource("7_bvyp6")
-expand_mode = 1
-
-[node name="PlaneTree2" type="TextureRect" parent="Environment" unique_id=1005879205]
-offset_left = 1187.0
-offset_top = 978.0
-offset_right = 1315.0
-offset_bottom = 1122.0
-mouse_filter = 2
-texture = ExtResource("7_bvyp6")
-expand_mode = 1
-
-[node name="PlaneTree3" type="TextureRect" parent="Environment" unique_id=1162314745]
-offset_left = 1452.0
-offset_top = 978.0
-offset_right = 1580.0
-offset_bottom = 1122.0
-mouse_filter = 2
-texture = ExtResource("7_bvyp6")
-expand_mode = 1
-
-[node name="ArcadeLamp0" type="TextureRect" parent="Environment" unique_id=751212286]
-offset_left = 28.0
-offset_top = 984.0
-offset_right = 92.0
-offset_bottom = 1112.0
-mouse_filter = 2
-texture = ExtResource("8_blyk4")
-expand_mode = 1
-
-[node name="ArcadeLamp1" type="TextureRect" parent="Environment" unique_id=1937840313]
-offset_left = 747.0
-offset_top = 984.0
-offset_right = 811.0
-offset_bottom = 1112.0
-mouse_filter = 2
-texture = ExtResource("8_blyk4")
-expand_mode = 1
-
-[node name="ArcadeLamp2" type="TextureRect" parent="Environment" unique_id=916752607]
-offset_left = 879.0
-offset_top = 984.0
-offset_right = 943.0
-offset_bottom = 1112.0
-mouse_filter = 2
-texture = ExtResource("8_blyk4")
-expand_mode = 1
-
-[node name="ArcadeLamp3" type="TextureRect" parent="Environment" unique_id=1111662122]
-offset_left = 1564.0
-offset_top = 984.0
-offset_right = 1628.0
-offset_bottom = 1112.0
-mouse_filter = 2
-texture = ExtResource("8_blyk4")
-expand_mode = 1
+[node name="LiveStreetProps" parent="Environment" instance=ExtResource("BundLiveProps")]
+position = Vector2(0, 448)
 
 [node name="BooksOnWheels" type="TextureRect" parent="Environment" unique_id=1742511508]
 offset_left = 981.0
