@@ -1,13 +1,12 @@
 [gd_scene format=3 uid="uid://dx1cwd7oo5o2d"]
 
 [ext_resource type="Texture2D" uid="uid://dbk0n1nq16bt7" path="res://assets/art/props/general/Pixel Art Bench Sprite Sheet.png" id="6_apakk"]
+[ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="CjkFont"]
+[ext_resource type="FontFile" uid="uid://dhl02oqpo54o4" path="res://assets/art/ui/fonts/pixelify_sans.ttf" id="PixelFont"]
 [ext_resource type="Texture2D" uid="uid://dmkecyqe4jye7" path="res://assets/art/props/pingjiang.png" id="R3"]
 [ext_resource type="Texture2D" uid="uid://blok1k1lt2wes" path="res://assets/art/props/suzhou_routes.png" id="R4"]
-[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/local_walkers.png" id="Walkers"]
-[ext_resource type="FontFile" path="res://assets/art/ui/fonts/pixelify_sans.ttf" id="PixelFont"]
-[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="CjkFont"]
-
 [ext_resource type="PackedScene" path="res://scenes/chapter_03_suzhou/parts/suzhou_station_facade.tscn" id="StationEntrance"]
+[ext_resource type="Texture2D" uid="uid://bef8osa7tyxn6" path="res://assets/art/characters/crowds/local_walkers.png" id="Walkers"]
 
 [sub_resource type="AtlasTexture" id="Atlas2"]
 atlas = ExtResource("R3")
@@ -93,10 +92,6 @@ region = Rect2(0, 384, 256, 384)
 atlas = ExtResource("Walkers")
 region = Rect2(0, 768, 256, 384)
 
-[sub_resource type="AtlasTexture" id="WalkerSheet3"]
-atlas = ExtResource("Walkers")
-region = Rect2(0, 1152, 256, 384)
-
 [sub_resource type="RectangleShape2D" id="RoadShape"]
 size = Vector2(640, 74)
 
@@ -111,7 +106,7 @@ metadata/native_click_navigation = true
 
 [node name="Environment" type="Node2D" parent="." unique_id=1619537941]
 
-[node name="StationEntrance" parent="Environment" instance=ExtResource("StationEntrance")]
+[node name="StationEntrance" parent="Environment" unique_id=1826830493 instance=ExtResource("StationEntrance")]
 
 [node name="Pavement" type="TextureRect" parent="Environment" unique_id=529848126]
 offset_top = 160.0
@@ -246,298 +241,256 @@ texture = SubResource("Atlas20")
 expand_mode = 1
 
 [node name="Flowerbed" type="TextureRect" parent="Environment" unique_id=20118306]
-offset_left = 4.0
-offset_top = 159.0
-offset_right = 76.0
-offset_bottom = 207.0
+offset_left = 8.0
+offset_top = 136.0
+offset_right = 80.0
+offset_bottom = 184.0
+scale = Vector2(0.75, 0.75)
 mouse_filter = 2
 texture = SubResource("Atlas23")
 expand_mode = 1
-scale = Vector2(0.75, 0.75)
 
 [node name="Flowerbed_2" type="TextureRect" parent="Environment" unique_id=319112867]
+visible = false
 offset_left = 4.0
 offset_top = 159.0
 offset_right = 76.0
 offset_bottom = 207.0
+scale = Vector2(0.75, 0.75)
 mouse_filter = 2
 texture = SubResource("Atlas24")
 expand_mode = 1
-scale = Vector2(0.75, 0.75)
-visible = false
 
 [node name="Flowerbed_3" type="TextureRect" parent="Environment" unique_id=1956748312]
-offset_left = 564.0
-offset_top = 159.0
-offset_right = 636.0
-offset_bottom = 207.0
+offset_left = 560.0
+offset_top = 136.0
+offset_right = 632.0
+offset_bottom = 184.0
+scale = Vector2(0.75, 0.75)
 mouse_filter = 2
 texture = SubResource("Atlas24")
 expand_mode = 1
-scale = Vector2(0.75, 0.75)
 
-[node name="StationNameBoard" type="ColorRect" parent="Environment"]
+[node name="Flowerbed_4" type="TextureRect" parent="Environment" unique_id=1543064605]
+offset_left = 352.0
+offset_top = 136.0
+offset_right = 424.0
+offset_bottom = 184.0
+scale = Vector2(0.75, 0.75)
+mouse_filter = 2
+texture = SubResource("Atlas24")
+expand_mode = 1
+
+[node name="StationNameBoard" type="ColorRect" parent="Environment" unique_id=1146955797]
 offset_left = 131.0
 offset_top = 43.0
 offset_right = 301.0
 offset_bottom = 68.0
-color = Color(0.12, 0.19, 0.22, 1)
 mouse_filter = 2
+color = Color(0.12, 0.19, 0.22, 1)
 
-[node name="StationNameTrim" type="ColorRect" parent="Environment"]
+[node name="StationNameTrim" type="ColorRect" parent="Environment" unique_id=206111375]
 offset_left = 131.0
 offset_top = 43.0
 offset_right = 301.0
 offset_bottom = 45.0
-color = Color(0.83, 0.72, 0.47, 1)
 mouse_filter = 2
+color = Color(0.83, 0.72, 0.47, 1)
 
-[node name="StationChinese" type="Label" parent="Environment"]
+[node name="StationChinese" type="Label" parent="Environment" unique_id=193502139]
 offset_left = 133.0
 offset_top = 45.0
 offset_right = 299.0
 offset_bottom = 58.0
-mouse_filter = 2
+theme_override_colors/font_color = Color(0.97, 0.94, 0.83, 1)
 theme_override_fonts/font = ExtResource("CjkFont")
 theme_override_font_sizes/font_size = 11
-theme_override_colors/font_color = Color(0.97, 0.94, 0.83, 1)
 text = "苏州站"
 horizontal_alignment = 1
 
-[node name="StationEnglish" type="Label" parent="Environment"]
+[node name="StationEnglish" type="Label" parent="Environment" unique_id=1500188671]
 offset_left = 133.0
 offset_top = 58.0
 offset_right = 299.0
 offset_bottom = 67.0
-mouse_filter = 2
+theme_override_colors/font_color = Color(0.76, 0.85, 0.83, 1)
 theme_override_fonts/font = ExtResource("PixelFont")
 theme_override_font_sizes/font_size = 8
-theme_override_colors/font_color = Color(0.76, 0.85, 0.83, 1)
 text = "SUZHOU RAILWAY STATION"
 horizontal_alignment = 1
 
-[node name="PickupAwning" type="ColorRect" parent="Environment"]
+[node name="PickupAwning" type="ColorRect" parent="Environment" unique_id=1901141294]
 offset_left = 332.0
 offset_top = 167.0
 offset_right = 635.0
 offset_bottom = 181.0
-color = Color(0.18, 0.24, 0.27, 1)
 mouse_filter = 2
+color = Color(0.18, 0.24, 0.27, 1)
 
-[node name="AwningEdge" type="ColorRect" parent="Environment"]
+[node name="AwningEdge" type="ColorRect" parent="Environment" unique_id=821635532]
 offset_left = 332.0
 offset_top = 180.0
 offset_right = 635.0
 offset_bottom = 183.0
-color = Color(0.67, 0.72, 0.67, 1)
 mouse_filter = 2
+color = Color(0.67, 0.72, 0.67, 1)
 
-[node name="PickupCanopyPostWest" type="ColorRect" parent="Environment"]
+[node name="PickupCanopyPostWest" type="ColorRect" parent="Environment" unique_id=651756479]
 offset_left = 338.0
 offset_top = 180.0
 offset_right = 343.0
 offset_bottom = 207.0
-color = Color(0.62, 0.68, 0.65, 1)
 mouse_filter = 2
+color = Color(0.62, 0.68, 0.65, 1)
 
-[node name="PickupCanopyPostEast" type="ColorRect" parent="Environment"]
+[node name="PickupCanopyPostEast" type="ColorRect" parent="Environment" unique_id=1073350861]
 offset_left = 624.0
 offset_top = 180.0
 offset_right = 629.0
 offset_bottom = 207.0
-color = Color(0.62, 0.68, 0.65, 1)
 mouse_filter = 2
+color = Color(0.62, 0.68, 0.65, 1)
 
-[node name="PickupBoard" type="Label" parent="Environment"]
+[node name="PickupBoard" type="Label" parent="Environment" unique_id=429204293]
 offset_left = 345.0
 offset_top = 168.0
 offset_right = 500.0
 offset_bottom = 180.0
-mouse_filter = 2
+theme_override_colors/font_color = Color(0.97, 0.91, 0.71, 1)
 theme_override_fonts/font = ExtResource("PixelFont")
 theme_override_font_sizes/font_size = 9
-theme_override_colors/font_color = Color(0.97, 0.91, 0.71, 1)
 text = "SOUTH SQUARE • PICK-UP"
 horizontal_alignment = 1
 
-[node name="PickupSubheading" type="Label" parent="Environment"]
-offset_left = 342.0
-offset_top = 183.0
-offset_right = 453.0
-offset_bottom = 193.0
-mouse_filter = 2
-theme_override_fonts/font = ExtResource("PixelFont")
-theme_override_font_sizes/font_size = 7
-theme_override_colors/font_color = Color(0.82, 0.87, 0.81, 1)
-text = "RIDE-HAIL  •  GROUND LEVEL"
-horizontal_alignment = 1
-
-[node name="ArrivalDisplay" type="ColorRect" parent="Environment"]
-offset_left = 456.0
-offset_top = 185.0
-offset_right = 520.0
-offset_bottom = 202.0
-color = Color(0.06, 0.12, 0.13, 1)
-mouse_filter = 2
-
-[node name="ArrivalDisplayText" type="Label" parent="Environment/ArrivalDisplay"]
-offset_left = 2.0
-offset_top = 1.0
-offset_right = 62.0
-offset_bottom = 16.0
-mouse_filter = 2
-theme_override_fonts/font = ExtResource("PixelFont")
-theme_override_font_sizes/font_size = 7
+[node name="ArrivalDisplayText" type="Label" parent="Environment" unique_id=454152798]
+offset_left = 488.0
+offset_top = 165.0
+offset_right = 548.0
+offset_bottom = 180.0
 theme_override_colors/font_color = Color(0.49, 0.88, 0.72, 1)
+theme_override_fonts/font = ExtResource("PixelFont")
+theme_override_font_sizes/font_size = 7
 text = "A 01    B 02"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="QueueRail" type="ColorRect" parent="Environment"]
+[node name="QueueRail" type="ColorRect" parent="Environment" unique_id=1801313219]
 offset_left = 350.0
 offset_top = 215.0
 offset_right = 621.0
 offset_bottom = 218.0
-color = Color(0.75, 0.79, 0.73, 1)
 mouse_filter = 2
+color = Color(0.75, 0.79, 0.73, 1)
 
-[node name="QueueRailLower" type="ColorRect" parent="Environment"]
+[node name="QueueRailLower" type="ColorRect" parent="Environment" unique_id=1655290260]
 offset_left = 350.0
 offset_top = 225.0
 offset_right = 621.0
 offset_bottom = 227.0
-color = Color(0.43, 0.51, 0.51, 1)
 mouse_filter = 2
+color = Color(0.43, 0.51, 0.51, 1)
 
-[node name="QueuePosts" type="ColorRect" parent="Environment"]
+[node name="QueuePosts" type="ColorRect" parent="Environment" unique_id=266832028]
 offset_left = 350.0
 offset_top = 214.0
 offset_right = 353.0
 offset_bottom = 229.0
-color = Color(0.77, 0.79, 0.72, 1)
 mouse_filter = 2
+color = Color(0.77, 0.79, 0.72, 1)
 
-[node name="QueuePost2" type="ColorRect" parent="Environment"]
+[node name="QueuePost2" type="ColorRect" parent="Environment" unique_id=395728614]
 offset_left = 400.0
 offset_top = 214.0
 offset_right = 403.0
 offset_bottom = 229.0
-color = Color(0.77, 0.79, 0.72, 1)
 mouse_filter = 2
+color = Color(0.77, 0.79, 0.72, 1)
 
-[node name="QueuePost3" type="ColorRect" parent="Environment"]
+[node name="QueuePost3" type="ColorRect" parent="Environment" unique_id=956324725]
 offset_left = 454.0
 offset_top = 214.0
 offset_right = 457.0
 offset_bottom = 229.0
-color = Color(0.77, 0.79, 0.72, 1)
 mouse_filter = 2
+color = Color(0.77, 0.79, 0.72, 1)
 
-[node name="QueuePost4" type="ColorRect" parent="Environment"]
+[node name="QueuePost4" type="ColorRect" parent="Environment" unique_id=249387800]
 offset_left = 508.0
 offset_top = 214.0
 offset_right = 511.0
 offset_bottom = 229.0
-color = Color(0.77, 0.79, 0.72, 1)
 mouse_filter = 2
+color = Color(0.77, 0.79, 0.72, 1)
 
-[node name="QueuePost5" type="ColorRect" parent="Environment"]
+[node name="QueuePost5" type="ColorRect" parent="Environment" unique_id=1475600249]
 offset_left = 561.0
 offset_top = 214.0
 offset_right = 564.0
 offset_bottom = 229.0
-color = Color(0.77, 0.79, 0.72, 1)
 mouse_filter = 2
+color = Color(0.77, 0.79, 0.72, 1)
 
-[node name="PickupBayA" type="ColorRect" parent="Environment"]
+[node name="PickupBayA" type="ColorRect" parent="Environment" unique_id=1370135791]
 offset_left = 370.0
 offset_top = 246.0
 offset_right = 433.0
 offset_bottom = 258.0
-color = Color(0.16, 0.41, 0.49, 0.85)
 mouse_filter = 2
+color = Color(0.16, 0.41, 0.49, 0.85)
 
-[node name="PickupBayB" type="ColorRect" parent="Environment"]
+[node name="PickupBayB" type="ColorRect" parent="Environment" unique_id=907405759]
 offset_left = 445.0
 offset_top = 246.0
 offset_right = 508.0
 offset_bottom = 258.0
-color = Color(0.16, 0.41, 0.49, 0.85)
 mouse_filter = 2
+color = Color(0.16, 0.41, 0.49, 0.85)
 
-[node name="BayA" type="Label" parent="Environment"]
+[node name="BayA" type="Label" parent="Environment" unique_id=957566270]
 offset_left = 370.0
 offset_top = 246.0
 offset_right = 433.0
 offset_bottom = 258.0
-mouse_filter = 2
+theme_override_colors/font_color = Color(0.98, 0.96, 0.85, 1)
 theme_override_fonts/font = ExtResource("PixelFont")
 theme_override_font_sizes/font_size = 8
-theme_override_colors/font_color = Color(0.98, 0.96, 0.85, 1)
 text = "A"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="BayB" type="Label" parent="Environment"]
+[node name="BayB" type="Label" parent="Environment" unique_id=1333724926]
 offset_left = 445.0
 offset_top = 246.0
 offset_right = 508.0
 offset_bottom = 258.0
-mouse_filter = 2
+theme_override_colors/font_color = Color(0.98, 0.96, 0.85, 1)
 theme_override_fonts/font = ExtResource("PixelFont")
 theme_override_font_sizes/font_size = 8
-theme_override_colors/font_color = Color(0.98, 0.96, 0.85, 1)
 text = "B"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="OldTownWayfinding" type="ColorRect" parent="Environment"]
-offset_left = 531.0
-offset_top = 185.0
-offset_right = 620.0
-offset_bottom = 210.0
-color = Color(0.15, 0.31, 0.29, 1)
-mouse_filter = 2
-
-[node name="OldTownText" type="Label" parent="Environment/OldTownWayfinding"]
-offset_left = 1.0
-offset_top = 3.0
-offset_right = 88.0
-offset_bottom = 14.0
-mouse_filter = 2
-theme_override_fonts/font = ExtResource("PixelFont")
-theme_override_font_sizes/font_size = 8
-theme_override_colors/font_color = Color(0.94, 0.94, 0.82, 1)
-text = "OLD TOWN  →"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="OldTownArrow" type="Label" parent="Environment/OldTownWayfinding"]
-offset_left = 1.0
-offset_top = 13.0
-offset_right = 88.0
-offset_bottom = 24.0
-mouse_filter = 2
-theme_override_fonts/font = ExtResource("PixelFont")
-theme_override_font_sizes/font_size = 7
-theme_override_colors/font_color = Color(0.73, 0.87, 0.76, 1)
-text = "PINGJIANG ROAD"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-
 [node name="OutdoorBench" type="TextureRect" parent="Environment" unique_id=950472837]
-offset_left = 88.0
-offset_top = 165.0
-offset_right = 168.0
-offset_bottom = 205.0
+offset_left = 8.0
+offset_top = 168.0
+offset_right = 88.0
+offset_bottom = 208.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_o5gfl")
+expand_mode = 1
+
+[node name="OutdoorBench2" type="TextureRect" parent="Environment" unique_id=1306363258]
+offset_left = 112.0
+offset_top = 168.0
+offset_right = 192.0
+offset_bottom = 208.0
 mouse_filter = 2
 texture = SubResource("AtlasTexture_o5gfl")
 expand_mode = 1
 
 [node name="NPCs" type="Node2D" parent="." unique_id=1385620261]
 
-[node name="CrossingPassengerWest" type="Node2D" parent="NPCs"]
+[node name="CrossingPassengerWest" type="Node2D" parent="NPCs" unique_id=215752746]
 position = Vector2(88, 239)
 metadata/crowd_room = "day_station_rank"
 metadata/local_resident = "South Square passenger 01"
@@ -545,14 +498,14 @@ metadata/pace = 34.0
 metadata/lane = Vector2(213, 258)
 metadata/route = PackedVector2Array(88, 239, 152, 239, 88, 239)
 
-[node name="Sprite" type="Sprite2D" parent="NPCs/CrossingPassengerWest"]
+[node name="Sprite" type="Sprite2D" parent="NPCs/CrossingPassengerWest" unique_id=2042495288]
 position = Vector2(0, -27)
 scale = Vector2(0.55, 0.55)
 texture = SubResource("WalkerSheet0")
 region_enabled = true
 region_rect = Rect2(0, 0, 64, 96)
 
-[node name="GatePassenger" type="Node2D" parent="NPCs"]
+[node name="GatePassenger" type="Node2D" parent="NPCs" unique_id=1481257387]
 position = Vector2(286, 240)
 metadata/crowd_room = "day_station_rank"
 metadata/local_resident = "South Square passenger 02"
@@ -560,14 +513,14 @@ metadata/pace = 26.0
 metadata/lane = Vector2(213, 258)
 metadata/route = PackedVector2Array(286, 240, 320, 240, 286, 240)
 
-[node name="Sprite" type="Sprite2D" parent="NPCs/GatePassenger"]
+[node name="Sprite" type="Sprite2D" parent="NPCs/GatePassenger" unique_id=1911810138]
 position = Vector2(0, -27)
 scale = Vector2(0.55, 0.55)
 texture = SubResource("WalkerSheet1")
 region_enabled = true
 region_rect = Rect2(0, 0, 64, 96)
 
-[node name="SouthSquarePassenger" type="Node2D" parent="NPCs"]
+[node name="SouthSquarePassenger" type="Node2D" parent="NPCs" unique_id=1013901442]
 position = Vector2(320, 254)
 metadata/crowd_room = "day_station_rank"
 metadata/local_resident = "South Square passenger 03"
@@ -575,7 +528,7 @@ metadata/pace = 18.0
 metadata/lane = Vector2(213, 258)
 metadata/route = PackedVector2Array(320, 254, 330, 254, 320, 254)
 
-[node name="Sprite" type="Sprite2D" parent="NPCs/SouthSquarePassenger"]
+[node name="Sprite" type="Sprite2D" parent="NPCs/SouthSquarePassenger" unique_id=436031395]
 position = Vector2(0, -27)
 scale = Vector2(0.55, 0.55)
 texture = SubResource("WalkerSheet2")
@@ -584,10 +537,10 @@ region_rect = Rect2(0, 0, 64, 96)
 
 [node name="Collisions" type="Node2D" parent="." unique_id=706940486]
 
-[node name="RoadBoundary" type="Node2D" parent="Collisions"]
+[node name="RoadBoundary" type="Node2D" parent="Collisions" unique_id=1521211230]
 position = Vector2(320, 294)
 
-[node name="Shape" type="CollisionShape2D" parent="Collisions/RoadBoundary"]
+[node name="Shape" type="CollisionShape2D" parent="Collisions/RoadBoundary" unique_id=1276715617]
 shape = SubResource("RoadShape")
 
 [node name="SpawnPoints" type="Node2D" parent="." unique_id=1228145585]

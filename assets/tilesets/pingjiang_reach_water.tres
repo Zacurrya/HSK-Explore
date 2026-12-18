@@ -1,10 +1,10 @@
-[gd_resource type="TileSet" format=3]
+[gd_resource type="TileSet" format=3 uid="uid://cv1mw2l5fmo2n"]
 
-[ext_resource type="Texture2D" path="res://assets/art/tilesets/pingjiang_reach_water.png" id="Lake"]
+[ext_resource type="Texture2D" uid="uid://ce502upux240b" path="res://assets/art/tilesets/pingjiang_reach_water.png" id="Lake"]
 
 [sub_resource type="TileSetAtlasSource" id="Ripples"]
 texture = ExtResource("Lake")
-texture_region_size = Vector2i(32,32)
+texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 1:0/0 = 0
 2:0/0 = 0
@@ -135,5 +135,5 @@ texture_region_size = Vector2i(32,32)
 15:7/0 = 0
 
 [resource]
-tile_size = Vector2i(32,32)
+tile_size = Vector2i(32, 32)
 sources/0 = SubResource("Ripples")
