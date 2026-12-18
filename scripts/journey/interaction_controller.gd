@@ -40,7 +40,7 @@ func _baggage_reach() -> float:
 func _proximity_action() -> String:
 	if game.art.room=="S05":
 		if game.encounter_index>=0 or game.current.source=="S06":return "Talk"
-		if game.current.source=="S05":return "Check suitcase"
+		if game.current.source=="S05":return ("Continue" if game.book.airport_case_claimed() else "Choose suitcase")
 		if game.current.source=="S06-exit":return "Go to customs"
 	return ""
 

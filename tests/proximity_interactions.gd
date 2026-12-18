@@ -71,7 +71,7 @@ func input_action()->void:
 func bag_choices() -> int:
 	var n:=0
 	for button in g.ui.find_children("*","Button",true,false):
-		if is_instance_valid(button.icon) and button.text.is_empty():n+=1
+		if String(button.name).begins_with("Case") and button.text.is_empty():n+=1
 	return n
 
 func _run()->void:
@@ -91,10 +91,10 @@ func _run()->void:
 		var Reach = load("res://scripts/journey/interaction_reach.gd")
 		must(Reach.fixture(Vector2(belt.end.x+36,belt.get_center().y),belt,36)==1296.0,"exact radius included")
 		must(Reach.fixture(Vector2(belt.end.x+36,belt.end.y+36),belt,36)==INF,"diagonal square corner excluded")
-	await near(front,front-Vector2(0,24));action("Check suitcase")
-	await near(tail,tail+Vector2(0,29));action("Check suitcase")
+	await near(front,front-Vector2(0,24));action("Choose suitcase")
+	await near(tail,tail+Vector2(0,29));action("Choose suitcase")
 	await shot("01-belt-bottom")
-	await near(side,side+Vector2(35,0));action("Check suitcase")
+	await near(side,side+Vector2(35,0));action("Choose suitcase")
 	await shot("02-belt-side")
 	if baseline and g.art.room=="S05":
 		print("BASELINE body outside legacy centre = ",g.art.feet)
@@ -103,7 +103,7 @@ func _run()->void:
 		# visible touch button / E must still open exactly the same target.
 		g.art.face=3
 		await input_action()
-		must(not g.walking and bag_choices()==3,"single press opened suitcase choices from the side")
+		must(not g.walking and bag_choices()==5,"single press opened suitcase choices from the side")
 		await shot("03-suitcase-choice")
 		begin_stage("S05")
 	await near(tail+Vector2(0,28),tail+Vector2(0,46))
@@ -124,7 +124,7 @@ func _run()->void:
 		must(not g.walking and line!=null,"Talk prompt opens the correct conversation, not the suitcase")
 		await shot("05-real-npc")
 		g._hud()
-	await near(by_belt,by_belt+Vector2(0,-14));action("Check suitcase")
+	await near(by_belt,by_belt+Vector2(0,-14));action("Choose suitcase")
 	if not baseline:
 		must(g.encounter_index<0,"nearest overlap switches back to belt")
 		must(g.current.source=="S05" and not g.art.picked,"no customs or collection bypass")

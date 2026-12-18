@@ -57,14 +57,18 @@ func cross_native(at: Vector2, key: String, target_room: String) -> bool:
 	for tick in 100:
 		game._process(1.0/60.0)
 		if game.fade.busy:break
-	# Let the real fade complete. Holding the previous direction deliberately
-	# exercises the arrival setback; a real path cannot bounce at a spawn.
+	# Let the real fade complete without issuing a new destination. This
+	# exercises the arrival setback and ensures a spawn cannot retrigger it.
 	if not check(game.fade.busy,"No threshold from %s at %s" % [game.art.room,game.art.feet]):
 		Input.action_release(key)
 		return false
-	await create_timer(.62).timeout
 	Input.action_release(key)
-	if not check(game.art.room==target_room and not game.fade.busy,"arrival bounced or went to the wrong scene: "+game.art.room):return false
+	var deadline := Time.get_ticks_msec()+6000
+	while game.fade.busy and Time.get_ticks_msec()<deadline:
+		await process_frame
+	for frame in 2:
+		await process_frame
+	if not check(game.art.room==target_room and not game.fade.busy,"expected %s after fade, saw %s (busy=%s)" % [target_room,game.art.room,game.fade.busy]):return false
 	return true
 
 func _run() -> void:

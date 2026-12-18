@@ -37,27 +37,32 @@ func _run() -> void:
 		await _pointer(game.action)
 	else:
 		await _key(KEY_E)
-	var cases:=_buttons().filter(func(b):return b.text=="" and b.icon!=null and b.name!="Previous text")
-	assert(cases.size()==3,"Expected the three real suitcases")
-	await _pointer(cases[2]) # Yellow suitcase in lower claim.
+	var cases:=_buttons().filter(func(b):return String(b.name).begins_with("Case"))
+	assert(cases.size()==5,"Expected five on-belt choices")
+	assert(not game.book.airport_case_claimed() and not game.art.picked)
+	var red := _button(game.ui,"Case2")
+	assert(red!=null)
+	await _capture("suitcases-on-belt")
+	if phone:
+		await _pointer(red)
+	else:
+		for i in cases.size():
+			if root.gui_get_focus_owner()==red:break
+			await _key(KEY_RIGHT)
+		assert(root.gui_get_focus_owner()==red and not game.book.airport_case_claimed())
+		await _key(KEY_ENTER,true)
+	assert(game.book.airport_case_claimed() and game.art.picked and game.book.suitcase_colour==2)
 	for _index in 14:
 		if game.lessons.target=="不是":break
 		var next:=_button(game.ui,"Continue")
 		assert(next!=null,"No advance before the red-suitcase question")
 		await _pointer(next)
-	assert(game.lessons.target=="不是" and _visible_labels().any(func(t):return t.contains("red bag")))
+	assert(game.lessons.target=="不是" and _visible_labels().any(func(t):return t.contains("yellow bag") and t.contains("Yours is red")))
 	var options:=_baggage_options()
 	assert(options.size()==2)
-	if OS.get_environment("CHOICE_BASELINE")=="1":
-		assert(root.gui_get_focus_owner()==null,"Baseline already put focus on the option row")
-		await _key(KEY_RIGHT)
-		assert(root.gui_get_focus_owner() not in options,"Baseline arrows already move among options")
-		await _capture("red-suitcase")
-		quit()
-		return
-	await _choice_fixture(options,"不是",KEY_ENTER,"red-suitcase")
+	await _choice_fixture(options,"不是",KEY_ENTER,"yellow-decoy")
 	assert(game.lessons.target=="是","A held confirm skipped the next prompt")
-	await _choice_fixture(_baggage_options(),"是",KEY_SPACE,"yellow-suitcase")
+	await _choice_fixture(_baggage_options(),"是",KEY_SPACE,"red-suitcase")
 	assert(game.lessons.target.is_empty() and game.current.source=="S05")
 
 	# A separate shared vocabulary hint offers three choices; accepting the

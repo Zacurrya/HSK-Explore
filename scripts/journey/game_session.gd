@@ -21,6 +21,7 @@ var checkpoint := preload("res://scripts/journey/checkpoint.gd").new()
 var chapter := preload("res://scripts/journey/chapter_route.gd").new()
 @onready var taxi_dialogue := preload("res://scripts/chapter_01_arrival/taxi_dialogue.gd").new(self)
 @onready var hotel_journey := preload("res://scripts/chapter_02_shanghai/hotel_journey.gd").new(self)
+@onready var baggage_choice := preload("res://scripts/chapter_01_arrival/baggage_choice.gd").new(self)
 @onready var airport_encounters := preload("res://scripts/chapter_01_arrival/airport_encounters.gd").new(self)
 @onready var maglev_lesson := preload("res://scripts/chapter_01_arrival/maglev_lesson.gd").new(self)
 @onready var transit_journey := preload("res://scripts/chapter_01_arrival/transit_journey.gd").new(self)
@@ -34,7 +35,6 @@ const History := preload("res://scripts/ui/card_history.gd")
 var history := History.new()
 @onready var ui: Control = $Interface
 @onready var music: AudioStreamPlayer = $Music
-const Suitcase := preload("res://scripts/characters/suitcase_style.gd")
 const Traveller := preload("res://scripts/characters/traveller.gd")
 const COLORS := [
 	["Porcelain","Peach","Honey","Amber","Espresso"],
@@ -44,7 +44,6 @@ const COLORS := [
 ]
 const OPTIONS := [Traveller.SKINS, Traveller.EYES, Traveller.STYLES, Traveller.HAIR, Traveller.SHIRTS, Traveller.SHAPES, Traveller.ARCHES]
 var draft: Array = book.look.duplicate()
-var draft_suitcase: int = book.suitcase_colour
 var draft_name: String = book.player_name
 var selected := 0
 const Passport := preload("res://scripts/ui/passport.gd")
@@ -242,6 +241,7 @@ func _start_road_rain() -> void:
 		rain_audio.play()
 
 func _clear() -> void:
+	art.claim_phase = -1.0
 	_dismiss_tao_alert()
 	ui.position = Vector2.ZERO
 	if is_instance_valid(feedback):
@@ -467,7 +467,9 @@ func _enter() -> void:
 	art.day.return_gate = null
 	current = book.route.stops[stop].duplicate()
 	if current.source=="S05":
-		current.objective = Suitcase.fill(current.objective,book.suitcase_colour)
+		art.picked = book.airport_case_claimed()
+		if art.picked:
+			current.objective = airport_encounters.content.suitcase_pick.resume
 	current.x += Art.zone(current.source)*640
 	book.remember(current.source)
 	card = 0
@@ -674,6 +676,9 @@ func _near() -> bool:
 	return interactions._near()
 
 func _input(event: InputEvent) -> void:
+	if baggage_choice.handle_input(event):
+		get_viewport().set_input_as_handled()
+		return
 	if is_scene_preview() and event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		if is_instance_valid(chapter.station_arrival_view):
@@ -721,20 +726,8 @@ func _side_word(item: Dictionary) -> void:
 func _interact() -> void:
 	interactions._interact()
 
-func _pick_bag(retry := false) -> void:
-	_clear()
-	var colour := book.suitcase_colour
-	var prompt_key := "retry" if retry else "prompt"
-	_frame(current.room,Suitcase.fill(airport_encounters.content.suitcase_pick[prompt_key],colour))
-	var choices := Suitcase.alternatives(colour)
-	choices.append(colour)
-	for i in range(choices.size()):
-		var handler := _collected_suitcase if choices[i]==colour else _pick_bag.bind(true)
-		var button := _button("",Rect2(118+i*141,239,122,83),handler,i==0)
-		button.icon = Suitcase.icon(choices[i])
-		button.accessibility_name = Suitcase.NAMES[choices[i]]+" suitcase"
-		button.expand_icon = true
-		button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+func _pick_bag() -> void:
+	baggage_choice.open()
 
 const YuanAmount := preload("res://scripts/ui/yuan_amount.gd")
 

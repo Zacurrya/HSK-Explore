@@ -455,8 +455,8 @@ func _onward() -> void:
 			_press(game.lessons.target)
 			continue
 		var selected: Button=buttons[0]
-		if room=="S05" and buttons.size()==3 and selected.text=="":
-			selected=buttons[2]
+		if room=="S05" and game.baggage_choice.is_open():
+			selected=game.ui.get_node("Case0") as Button
 		for name in ["Which country are you from?","Where are you from?","四十元","Take water","我要水，谢谢。","Skip view","Skip arrival","Learn words","Learn word","Continue","Try it","的" if src.begins_with("S1") else "吗"]:
 			var found := _find_button(game.ui,name)
 			if found and found in buttons:

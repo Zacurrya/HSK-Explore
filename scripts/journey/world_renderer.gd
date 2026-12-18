@@ -166,6 +166,7 @@ var active_encounter := -1
 const BUBBLE_COLORS := {"orange":Color("#edab61"), "blue":Color("#8bc8ef"), "white":Color("#f1eee6")}
 const Suitcase := preload("res://scripts/characters/suitcase_style.gd")
 var suitcase_colour := Suitcase.YELLOW
+var claim_phase := -1.0
 const LuggageGrip := preload("res://scripts/characters/luggage_grip.gd")
 const Traveller := preload("res://scripts/characters/traveller.gd")
 var residential := false
@@ -596,13 +597,22 @@ func _terminal_fixtures(section: String) -> void:
 			person(3,0,363,200)
 			person(1,1,165,206,34)
 
+# The picker uses these same rectangles, not a second representation of the belt.
+func claim_case_rect(colour: int, center := Vector2.INF) -> Rect2:
+	if not center.is_finite():
+		var belt := locations.baggage_rect(2)
+		center = belt.get_center() if belt.has_area() else Vector2(160,285)
+	var clock := claim_phase if claim_phase>=0.0 else elapsed
+	var angle := fposmod(clock*.6+float(colour)*TAU/Suitcase.NAMES.size()+2.0,TAU)
+	var bag := center+Vector2(105*cos(angle),25*sin(angle))
+	return Rect2((bag-Vector2(11,32)).round(),Vector2(22,32))
+
 # Existing raster carousel and luggage art, repeated in a walkable six-belt hall.
 func _baggage_hall() -> void:
 	layout_chunk("baggage_claim",_baggage_layout)
 	if not native_has("native_baggage_signs") and not native_has("terminal_strip_baggage"):
 		_sign(18,8,"行李提取 / BAGGAGE RECLAIM")
 		_sign(400,8,"航班 / FLIGHT     转盘 / BELT")
-	var decoys := Suitcase.alternatives(suitcase_colour)
 	for i in range(6):
 		var center := Vector2(160+320*(i%2),105+180*int(i/2))
 		if native_has("native_baggage_signs") or native_has("terminal_strip_baggage"):
@@ -612,15 +622,16 @@ func _baggage_hall() -> void:
 			center = belt.get_center()
 		if not native_has("native_baggage_signs") and not native_has("terminal_strip_baggage"):
 			_sign(int(center.x)-28,int(center.y)-65,"BELT "+str(i+1))
-		for j in range(3):
-			if i==2 and j==2 and picked:
-				continue
-			var phase := fposmod(elapsed*.6+j*TAU/3+i,TAU)
-			var bag := center+Vector2(105*cos(phase),25*sin(phase))
-			if i==2:
-				var colour := suitcase_colour if j==2 else decoys[j]
-				_piece(Rect2((bag-Vector2(11,32)).round(),Vector2(22,32)),Suitcase.belt_region(colour),Suitcase.ART)
-			else:
+		if i==2:
+			var cases := range(Suitcase.NAMES.size())
+			cases.sort_custom(func(a:int,b:int):return claim_case_rect(a,center).position.y<claim_case_rect(b,center).position.y)
+			for colour in cases:
+				if not (colour==suitcase_colour and picked):
+					_piece(claim_case_rect(colour,center),Suitcase.belt_region(colour),Suitcase.ART)
+		else:
+			for j in range(3):
+				var phase := fposmod(elapsed*.6+j*TAU/3+i,TAU)
+				var bag := center+Vector2(105*cos(phase),25*sin(phase))
 				prop(17+(j+i)%3,bag.x,bag.y)
 		person(1,i%4,center.x+104,center.y+69,32)
 		if i==2:

@@ -50,6 +50,26 @@ func _init() -> void:
 		look[7] = clampi(look[7],0,Traveller.GLASSES.size()-1)
 		look[8] = clampi(look[8],0,Traveller.BAGS.size()-1)
 
+func airport_case_claimed() -> bool:
+	if file.get_value("book","airport_case_claimed",false):
+		return true
+	# Older builds saved as they graded, but did not mark the pickup itself.
+	# A successful Belt 3 answer is evidence that a legacy player did pick.
+	if file.get_value("book","checkpoint","")!="S05":
+		return false
+	for word in ["是","不是"]:
+		if "S05" in records.get(word,{}).get("places",[]):
+			return true
+	return false
+
+func claim_airport_case(colour: int) -> bool:
+	if airport_case_claimed() or Suitcase.valid(colour)!=colour:
+		return false
+	suitcase_colour = colour
+	file.set_value("book","airport_case_claimed",true)
+	save()
+	return true
+
 func save() -> void:
 	file.set_value("book","attempts",attempts)
 	file.set_value("book", "words", records)

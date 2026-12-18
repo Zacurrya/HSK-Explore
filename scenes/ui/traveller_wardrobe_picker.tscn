@@ -1,10 +1,8 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://scenes/ui/suitcase_picker_row.tscn" id="Case"]
-
 [node name="WardrobePicker" type="Control"]
 offset_left = 324.0
-offset_top = 86.0
+offset_top = 88.0
 offset_right = 555.0
 offset_bottom = 255.0
 mouse_filter = 2
@@ -14,7 +12,7 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-theme_override_constants/separation = 3
+theme_override_constants/separation = 8
 mouse_filter = 2
 
 [node name="Option0" type="HBoxContainer" parent="Rows"]
@@ -109,9 +107,6 @@ vertical_alignment = 1
 layout_mode = 2
 custom_minimum_size = Vector2(31,30)
 text = "›"
-
-[node name="Suitcase" parent="Rows" instance=ExtResource("Case")]
-layout_mode = 2
 
 [node name="Direction" type="HBoxContainer" parent="Rows"]
 layout_mode = 2
