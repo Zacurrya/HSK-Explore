@@ -106,6 +106,11 @@ func _run() -> void:
 	await shot("wuhan-onward-offer")
 	assert(button(game,Road.copy.stay) and game.walking and not book.file.has_section(Road.SECTION))
 	game.chapter.interact();assert(button(game,"Continue"));assert(button(game,Road.copy.ride8))
+	assert(game.walking and game.chapter.stage==Road.JOIN)
+	await preload("res://tests/helpers/wuhan_departure_driver.gd").reach_bridge(game)
+	game.chapter.station_arrival_view.skip_shot()
+	await create_timer(.85).timeout
+	await preload("res://tests/helpers/wuhan_departure_driver.gd").reach_park(game)
 	await room_ready()
 	assert(game.chapter.stage=="arrival_forest_gate" and game.art.riding_moped)
 	assert(preload("res://tests/helpers/city_arrival_driver.gd").park(game))

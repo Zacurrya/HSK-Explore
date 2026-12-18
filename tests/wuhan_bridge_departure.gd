@@ -30,7 +30,7 @@ func _run() -> void:
 	game.stop = game.book.route.stops.size()
 	game.chapter.game = game
 	game.chapter.active = true
-	game.chapter.stage = "yellow_crane_floor_05"
+	game.chapter.enter("yellow_crane_floor_05")
 	game.book.memory_only = false
 	game.book.file.clear()
 	game.book.file.set_value("book", "chapter", 7)
@@ -41,16 +41,20 @@ func _run() -> void:
 	game.book.learn("朋友")
 	game.book.learn("水")
 	game.book.save()
+	game.chapter.hud()
 	print("bridge test: offer ready")
 	var book = game.book
 	var vocabulary: Dictionary = book.records.duplicate(true)
 	var attempts: int = book.attempts
-	var bytes_before := FileAccess.get_file_as_bytes(SAVE)
 	game.chapter._offer_zhangjiajie()
 	var ride: Button = _button("Ride to Zhangjiajie")
 	assert(ride != null, "Chapter 7 offer should expose its onward action")
 	assert(ResourceLoader.exists(FILM), "Departure cinematic scene is registered")
 	ride.pressed.emit()
+	assert(game.walking and game.chapter.stage=="yellow_crane_floor_05","Accepting travel must return walking control")
+	assert(not is_instance_valid(game.chapter.station_arrival_view),"No cinematic from inside the tower")
+	await preload("res://tests/helpers/wuhan_departure_driver.gd").reach_bridge(game,phone)
+	var bytes_before := FileAccess.get_file_as_bytes(SAVE)
 	await process_frame
 	var film = game.get_node_or_null("FirstBridgeDeparture")
 	print("bridge test: cinematic added")
@@ -95,8 +99,12 @@ func _run() -> void:
 		film.skip_shot() # A second input during the fade cannot schedule another handoff.
 	assert(full_play or film.closing, "The shot should be skippable with the on-screen control and keyboard/touch input")
 	var deadline := Time.get_ticks_msec() + 8000
-	while (current_scene == null or not ("arrival_chapter" in current_scene) or current_scene.arrival_chapter!=8) and Time.get_ticks_msec() < deadline:
+	while game.chapter.stage!="road_hunan" and Time.get_ticks_msec() < deadline:
 		await process_frame
+	assert(game.chapter.stage=="road_hunan","Bridge returns control on the Hunan road")
+	assert(book.file.get_value("book","chapter",0)==7 and book.file.get_value("onward_journey","active",0)==0)
+	await preload("res://tests/helpers/wuhan_departure_driver.gd").reach_park(game,phone)
+	await scene_changed
 	assert(current_scene!=null and current_scene.chapter.stage=="arrival_forest_gate" and current_scene.art.riding_moped,"Film and skip return control on the approach road")
 	assert(preload("res://tests/helpers/city_arrival_driver.gd").park(current_scene,phone))
 	assert(preload("res://tests/helpers/city_arrival_driver.gd").walk_in(current_scene,phone))
@@ -108,7 +116,7 @@ func _run() -> void:
 	assert(book.file.get_value("wuhan_finale", "correct", 0) == 12)
 	assert(book.file.get_value("wuhan_finale", "questions", 0) == 15)
 	assert(book.records == vocabulary and book.attempts == attempts, "Departing must not change vocabulary or attempts")
-	print("Wuhan bridge: offer, %s, park, walk into Chapter 8, unchanged mastery and onward save passed (phone=%s)." % ["full ride" if full_play else "skip",phone])
+	print("Wuhan bridge: offer, tower descent, collect moped, %s, Hunan road, park, walk into Chapter 8, unchanged mastery and onward save passed (phone=%s)." % ["full ride" if full_play else "skip",phone])
 	game=null
 	unload_current_scene()
 	await process_frame

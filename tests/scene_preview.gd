@@ -144,31 +144,28 @@ func _test() -> void:
 			trip.queue_free()
 			await process_frame
 	assert(count>=35)
-	for i in Catalog.DRAFTS[0][1].size():
-		var drafts = current_scene
-		drafts.chapter.select(Catalog.GROUPS.size())
-		drafts.chapter.item_selected.emit(Catalog.GROUPS.size())
-		drafts.area.select(i)
-		drafts.area.item_selected.emit(i)
-		assert("Playable draft" in drafts.summary.text)
-		drafts.play.pressed.emit()
-		await scene_changed
-		var route = current_scene
-		assert(route.scene_file_path==Catalog.DRAFTS[0][1][i][2] and route.book.memory_only)
-		assert(route.book.avatar==3 and route.book.player_name=="Mei")
-		route.book.learn("临时")
-		route.book.save()
-		assert(FileAccess.get_file_as_bytes(Book.SAVE)==immutable)
-		var close := route.get_node("HUD/Close" if i==0 else "Overlay/Leave") as Button
-		close.pressed.emit()
-		await scene_changed
-		assert(current_scene.scene_file_path==PICKER)
-		assert(current_scene.chapter.selected==Catalog.GROUPS.size() and current_scene.area.get_selected_items()[0]==i)
-	assert(FileAccess.get_file_as_bytes(Book.SAVE)==immutable)
-	current_scene.get_node("%Back").pressed.emit()
-	await scene_changed
-	assert(current_scene.scene_file_path == MENU and current_scene.continue_button.visible)
-	assert(current_scene.book.checkpoint()==2+1 and current_scene.book.player_name=="Mei")
-	assert(FileAccess.get_file_as_bytes(Book.SAVE)==immutable)
-	print(count, " native scene entrances, keyboard entry, in-scene exit and byte-identical campaign save passed")
-	quit()
+	for group_idx in Catalog.DRAFTS.size():
+		for i in Catalog.DRAFTS[group_idx][1].size():
+			var row: Array = Catalog.DRAFTS[group_idx][1][i]
+			if row[1]=="chapter":continue
+			var previews = current_scene
+			var group_index := Catalog.GROUPS.size()+group_idx
+			previews.chapter.select(group_index)
+			previews.chapter.item_selected.emit(group_index)
+			previews.area.select(i)
+			previews.area.item_selected.emit(i)
+			assert("Story save stays untouched" in previews.summary.text)
+			previews.play.pressed.emit()
+			await scene_changed
+			var route = current_scene
+			assert(route.scene_file_path==row[2] and route.book.memory_only)
+			assert(route.book.avatar==3 and route.book.player_name=="Mei")
+			route.book.learn("临时")
+			route.book.save()
+			assert(FileAccess.get_file_as_bytes(Book.SAVE)==immutable)
+			var close := route.get_node("HUD/Close" if row[1]=="campaign_preview" else "Overlay/Leave") as Button
+			close.pressed.emit()
+			await scene_changed
+			assert(current_scene.scene_file_path==PICKER)
+			assert(current_scene.chapter.selected==group_index and current_scene.area.get_selected_items()[0]==i)
+

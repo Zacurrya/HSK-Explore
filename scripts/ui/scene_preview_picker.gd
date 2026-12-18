@@ -45,7 +45,7 @@ func _choose_chapter(index: int) -> void:
 
 func _choose_area(index: int) -> void:
 	Catalog.last_area = index
-	summary.text = rows[index][0] + ("\nPlayable draft. Story save stays untouched." if rows[index][1]=="draft" else "\nStart at the usual entrance.")
+	summary.text = rows[index][0] + ("\nStory chapter preview. Story save stays untouched." if rows[index][1]=="campaign_preview" else ("\nPlayable draft. Story save stays untouched." if rows[index][1]=="draft" else "\nStart at the usual entrance."))
 	_reveal_area(index)
 
 func _reveal_area(index: int) -> void:
@@ -83,11 +83,11 @@ func _start() -> void:
 	opening = true
 	var entry: Array = rows[area.get_selected_items()[0]]
 	var trip: Node
-	if entry[1]=="draft":
+	if entry[1] in ["draft","campaign_preview"]:
 		var scene := load(entry[2]) as PackedScene
 		if scene==null:
 			opening = false
-			summary.text = "This playable draft isn’t available in this build."
+			summary.text = "This scene isn’t available in this build."
 			return
 		trip = scene.instantiate()
 		trip.from_picker = true

@@ -17,11 +17,19 @@ static func approach_for(from:String,to:String) -> String:
 	return ""
 
 static func handles(route) -> bool:
-	return route.active and (route.data.has("park_goal") or route.stage=="road_wuhan")
+	return route.active and (route.data.has("park_goal") or route.data.get("collect_moped",false) or route.stage=="road_wuhan")
 
 static func enter(route,previous:String,restoring:bool) -> void:
 	if not handles(route):return
 	var game=route.game
+	if route.data.get("collect_moped",false):
+		var mounted:bool=restoring and game.book.file.get_value(route.Onward.SECTION,"departure_mounted",false)
+		game.art.riding_moped=mounted
+		game.art.feet=game.art.location_point(PARK if mounted else WALK,game.art.feet)
+		var vehicle=game.art.locations.current.get_node_or_null(VEHICLE)
+		if vehicle:vehicle.visible=not mounted
+		_gates(route,not mounted)
+		return
 	var parked:bool=restoring and game.book.file.get_value(SECTION,"parked_at","")==route.stage
 	var from_taxi:bool=route.stage=="road_wuhan" and previous=="optics_valley_pedestrian_street" and not restoring
 	var from_market:bool=route.stage=="arrival_kiln_lane" and previous=="ceramics_district" and not restoring
@@ -47,6 +55,12 @@ static func objective(route) -> void:
 	if not handles(route):return
 	var g=route.game
 	var mounted:bool=g.art.riding_moped
+	if route.data.get("collect_moped",false):
+		var destination:Vector2=g.art.location_point("SpawnPoints/Arrival" if mounted else PARK,Vector2(g.current.x,g.current.y))
+		g.current.x=destination.x
+		g.current.y=destination.y
+		g.current.objective=route.data.ride_goal if mounted else route.data.objective
+		return
 	var goal:Vector2=g.art.location_point(PARK if mounted else WALK,Vector2(g.current.x,g.current.y))
 	g.current.x=goal.x;g.current.y=goal.y
 	g.current.objective=route.data.get("park_goal","Park at the riverfront cycle bay") if mounted else route.data.get("walk_goal","Walk along the kerb to the waiting taxi")
@@ -60,6 +74,9 @@ const TIPS := {
 }
 static func verb(route) -> String:
 	if not handles(route):return ""
+	if route.data.get("collect_moped",false):
+		if route.game.art.feet.distance_to(Vector2(route.game.current.x,route.game.current.y))>32:return ""
+		return "Leave Wuhan" if route.game.art.riding_moped else "Collect moped"
 	if not route.game.art.riding_moped and route.stage in TIPS:
 		var local:Vector2=route.game.art.location_point("Objectives/LocalTip",Vector2.INF)
 		if route.game.art.feet.distance_to(local)<31:return "Talk"
@@ -72,6 +89,23 @@ static func interact(route) -> bool:
 	var action:=verb(route)
 	if action.is_empty():return true
 	var game=route.game
+	if route.data.get("collect_moped",false):
+		if not route.Onward.departing(game.book):return true
+		if game.art.riding_moped:
+			route._transition(route.data.next)
+		else:
+			game.art.riding_moped=true
+			game.art.feet=game.art.location_point(PARK,game.art.feet)
+			game.destination=game.art.feet
+			game.art.day.walks.path.clear()
+			game.book.file.set_value(route.Onward.SECTION,"departure_mounted",true)
+			if game.book.file.has_section_key(SECTION,"parked_at"):game.book.file.erase_section_key(SECTION,"parked_at")
+			game.book.save()
+			var vehicle=game.art.locations.current.get_node_or_null(VEHICLE)
+			if vehicle:vehicle.visible=false
+			_gates(route,false)
+			route.hud()
+		return true
 	if action=="Talk":
 		var line:Array=TIPS[route.stage]
 		game._note(line[0],line[1],route.hud)

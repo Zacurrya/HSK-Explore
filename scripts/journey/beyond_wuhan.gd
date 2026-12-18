@@ -14,6 +14,9 @@ var bubble: Node2D
 var prior_kind := ""
 var temporary := false
 
+static func departing(book) -> bool:
+	return not book.memory_only and book.file.get_value("wuhan_finale","complete",false) and book.file.get_value(SECTION,"departing_8",false)
+
 static func number(book) -> int:
 	# Reserved old chapter integers are not proof that a campaign transition happened.
 	if not book.file.get_value("wuhan_finale","complete",false):return 0
@@ -29,6 +32,10 @@ static func pending_arrival(book) -> int:
 static func begin_arrival(tree:SceneTree,book,chapter:int) -> void:
 	if book.memory_only or not book.file.get_value("wuhan_finale","complete",false):return
 	if chapter not in [8,9] or (chapter==9 and not book.file.get_value(SECTION,"mountain_photo_trip",false)):return
+	if chapter==8 and departing(book):
+		if book.file.has_section_key(SECTION,"departing_8"):book.file.erase_section_key(SECTION,"departing_8")
+		if book.file.has_section_key(SECTION,"departure_mounted"):book.file.erase_section_key(SECTION,"departure_mounted")
+		if book.file.has_section_key("city_arrival","parked_at"):book.file.erase_section_key("city_arrival","parked_at")
 	# Revisit a legitimately reached destination as before, including older saves.
 	if pending_arrival(book)==0 and (not read_state(book,chapter).is_empty() or book.file.get_value(SECTION,"entered_"+str(chapter),false)):
 		go(tree,book,chapter)
@@ -43,6 +50,8 @@ static func begin_arrival(tree:SceneTree,book,chapter:int) -> void:
 static func go(tree:SceneTree,book,chapter:int) -> void:
 	if book.memory_only or not book.file.get_value("wuhan_finale","complete",false):return
 	if chapter==7:
+		if book.file.has_section_key(SECTION,"departing_8"):book.file.erase_section_key(SECTION,"departing_8")
+		if book.file.has_section_key(SECTION,"departure_mounted"):book.file.erase_section_key(SECTION,"departure_mounted")
 		var trip = load("res://scenes/shared/journey.tscn").instantiate()
 		book.file.set_value(SECTION,"active",0)
 		book.file.set_value("book","jiangnan",JOIN)

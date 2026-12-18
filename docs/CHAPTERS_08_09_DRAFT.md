@@ -1,5 +1,5 @@
 # HSK Explore after Wuhan: Zhangjiajie and Chongqing
-**Status:** playable chapters end at the Wuhan HSK 1 finale. This is a preproduction draft, not an unlocked route. Zhangjiajie is Chapter 8; Chongqing is provisionally Chapter 9. Use slug IDs, not chapter numbers, for new scenes and save keys so Chongqing can become Chapter 10 without breaking progress.
+**Status:** Zhangjiajie is playable Chapter 8 in the campaign, reached after the Wuhan HSK 1 review. The player descends Yellow Crane Tower, returns to the riverside moped bay, rides out of Wuhan and continues along a compressed Hunan road to the Forest Park approach. Chongqing is Chapter 9; its remaining work is tracked below. Use slug IDs, not chapter numbers, for new scenes and save keys so Chongqing can become Chapter 10 without breaking progress.
 
 ## Chapter 8 · Zhangjiajie — From the stream to the pillars
 
@@ -39,4 +39,4 @@ References: [Chongqing’s Liziba station](https://english.cq.gov.cn/specials/ex
 
 - One separate owner for each chapter’s map and assets; a separate curriculum review checks actual unlocked vocabulary and protects Wuhan as the last HSK 1 assessment. Existing chapter art, story and learning improvements continue independently.
 - One shared Godot viewport/layer per coherent 3D stage where it fits; real scene geometry with painted materials, baked source available to edit. Use 2D for walkable ground, precise collision, characters, text and signage where appropriate. Check silhouettes before producing whole asset families.
-- Keep menu and saves at seven playable chapters until new chapters really pass. Draft cue sheets and camera tests are not finished music or playable chapters.
+- The menu and saves recognize Chapter 8 as playable after the physical road and park entrance. Draft cue sheets and camera tests are not finished music.

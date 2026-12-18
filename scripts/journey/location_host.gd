@@ -4,6 +4,7 @@ const GREYBOX_CHAPTERS := {
   "arrival_donghe": "chapter_04_hangzhou",
   "arrival_tangkou": "chapter_05_huangshan",
   "arrival_kiln_lane": "chapter_06_jingdezhen",
+  "road_hunan": "chapter_08_zhangjiajie",
   "arrival_forest_gate": "chapter_08_zhangjiajie",
   "arrival_liziba": "chapter_09_chongqing",
   "hangzhou_station": "chapter_04_hangzhou",

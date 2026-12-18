@@ -1,6 +1,6 @@
 # Chapter 8: Mei’s photograph
 
-**Campaign:** after the Yellow Crane Tower review, choose **Ride to Zhangjiajie**. Orange-bubble residents, Mei’s ridge photograph and the Tianmen summit call lead to the road to Chongqing. **Isolated preview:** select **Scene preview → Chapter drafts → Zhangjiajie · Mei’s photograph**, open
+**Campaign:** after the Yellow Crane Tower review, choose **Ride to Zhangjiajie**, walk downstairs through all tower galleries, take the return taxi from the approach to the riverside bay, collect the moped, ride to the bridge, and then ride the Hunan countryside road. Park at the Forest Park approach and enter on foot. Orange-bubble residents, Mei’s ridge photograph and the Tianmen summit call lead to the road to Chongqing. **Isolated preview:** select **Scene preview → 8 · Zhangjiajie → Zhangjiajie · Mei’s photograph**, open
 `scenes/dev/zhangjiajie_trail.tscn` and press F6 in Godot, or from the project root:
 
 ```sh

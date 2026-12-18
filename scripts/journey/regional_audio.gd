@@ -23,7 +23,7 @@ const ACOUSTICS := {
 	"day_ferry_cabin":"waterfront","day_huangpu_ferry":"waterfront",
 	"day_station_rank":"city","day_canal":"canal","day_suzhou_panmen_lane":"canal","day_suzhou_panmen":"canal","day_suzhou_wumen":"canal","day_pingjiang":"canal",
 	"day_suzhou_market":"market","day_suzhou_garden":"lake","day_suzhou_pond":"lake",
-	"road_hangzhou":"lake","road_huangshan":"mountain","road_river_descent":"mountain","road_jingdezhen":"mountain","road_wuhan":"city",
+	"road_hunan":"mountain","road_hangzhou":"lake","road_huangshan":"mountain","road_river_descent":"mountain","road_jingdezhen":"mountain","road_wuhan":"city",
 	"hangzhou_guesthouse_lane":"lake","west_lake_walk":"lake","longjing_tea_village":"lake",
 	"huangshan_trailhead":"mountain","huangshan_summit":"mountain",
 	"ceramics_district":"market","porcelain_workshop":"kiln",

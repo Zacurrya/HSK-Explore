@@ -615,7 +615,7 @@ func _location_caption(location: String) -> void:
 	caption.name = "Location"
 	caption.position = Vector2(340,334)
 	caption.size = Vector2(287,24)
-	if art.room in ["road_hangzhou","road_huangshan","road_jingdezhen","road_wuhan"]:
+	if art.room in ["road_hangzhou","road_huangshan","road_jingdezhen","road_wuhan","road_hunan"]:
 		caption.add_theme_constant_override("outline_size",5)
 	ui.add_child(caption)
 

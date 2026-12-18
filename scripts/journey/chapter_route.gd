@@ -66,6 +66,7 @@ func _sync_resident() -> void:
 	loc.required_actor = null
 	if base_objective.is_empty():return
 	for key in base_objective: game.current[key]=base_objective[key]
+	if _tower_departure():return
 	var entry := Residents.next_for_room(game.book,stage)
 	if entry.is_empty():return
 	var actor = loc.current.get_node_or_null(entry.actor)
@@ -380,6 +381,11 @@ func hud() -> void:
 	_sync_resident()
 	RainMoped.show_target(self)
 	CityArrivals.objective(self)
+	if _tower_departure():
+		var down: Vector2 = game.art.location_point("Exits/Previous",Vector2(game.current.x,game.current.y))
+		game.current.x = down.x
+		game.current.y = down.y
+		game.current.objective = Onward.copy.depart_taxi if stage=="yellow_crane_approach" else Onward.copy.depart_tower
 	if data.has("followup") and suzhou.visited(stage+"_first_exchange") and not suzhou.visited(stage):
 		game.current.objective = data.followup_objective
 	game._hud()
@@ -458,6 +464,9 @@ func near_visitor() -> Dictionary:
 
 const Threshold := preload("res://scripts/journey/walkthrough_threshold.gd")
 
+func _tower_departure() -> bool:
+	return stage.begins_with("yellow_crane_") and Onward.departing(game.book)
+
 func _walking_destination(marker: Marker2D) -> String:
 	if not Threshold.is_threshold(marker):return ""
 	var key := String(marker.name)
@@ -469,6 +478,7 @@ func _walking_destination(marker: Marker2D) -> String:
 	if stage==RAIN_SHELTER and key=="ToRoad":
 		return RAIN_DEPARTURE if _heard_shelter() else RAIN_APPROACH
 	if key=="Previous":
+		if _tower_departure() and stage=="yellow_crane_approach":return "wuhan_moped_departure"
 		var back := _return_gate()
 		return String(back.get_meta("destination")) if back==marker else ""
 	if key=="Next":
@@ -494,7 +504,7 @@ func has_walking_door() -> bool:
 
 func walking_objective() -> bool:
 	if not active or not is_instance_valid(game.art.locations.current):return false
-	var target := game.art.locations.current.get_node_or_null(String(data.get("marker","__not_a_door"))) as Marker2D
+	var target := game.art.locations.current.get_node_or_null("Exits/Previous" if _tower_departure() else String(data.get("marker","__not_a_door"))) as Marker2D
 	return target!=null and not _walking_destination(target).is_empty()
 
 func at_walking_door() -> bool:
@@ -533,9 +543,13 @@ func walk_through(before: Vector2, after: Vector2) -> bool:
 			if not game.walking:return true
 	if ExpressTrip.authored(game):return ExpressTrip.walk_through(game,before,after)
 	if CityArrivals.handles(self):
+		if data.get("collect_moped",false):return false
 		var gate := room.get_node_or_null(CityArrivals.WALK) as Marker2D
 		if not game.art.riding_moped and gate and Threshold.crossed(room,gate,before,after):
-			_transition(String(data.next))
+			if data.get("onward",0)!=0:
+				CityArrivals.interact(self)
+			else:
+				_transition(String(data.next))
 			return true
 		return false
 	var exits := room.get_node_or_null("Exits")
@@ -570,7 +584,7 @@ func near_exit() -> String:
 		return (RAIN_DEPARTURE if _heard_shelter() else RAIN_APPROACH) if game.art.feet.distance_to(door) < 32.0 else ""
 	var back := _return_gate()
 	if back!=null and game.art.feet.distance_to(back.position)<32:
-		return String(back.get_meta("destination"))
+		return "wuhan_moped_departure" if _tower_departure() and stage=="yellow_crane_approach" else String(back.get_meta("destination"))
 	for gate in game.art.day.exits:
 		if not resident.is_empty() and gate.to==data.next:continue
 		if game.art.feet.distance_to(Vector2(gate.x,gate.y))<32:
@@ -640,7 +654,15 @@ func interact() -> void:
 		arrival.locker(game)
 		return
 	if exit!="":
-		game._before_exit(_transition.bind(exit))
+		if _tower_departure():_transition(exit)
+		else:game._before_exit(_transition.bind(exit))
+		return
+	if _tower_departure():
+		hud()
+		return
+	if stage=="road_hunan":
+		if game.art.feet.distance_to(Vector2(game.current.x,game.current.y))<42:
+			_transition("arrival_forest_gate")
 		return
 	game._clear()
 	if data.get("final_hsk1",false):
@@ -760,6 +782,18 @@ func advance() -> void:
 		_transition(id)
 
 func _transition(id: String) -> void:
+	if id=="wuhan_moped_departure" and not Onward.departing(game.book):return
+	if stage=="wuhan_moped_departure" and id=="road_hunan":
+		if not game.art.riding_moped or not Onward.departing(game.book) or is_instance_valid(station_arrival_view):return
+		game._clear()
+		_play_arrival_film(preload("res://scenes/chapter_07_wuhan/cinematics/first_bridge_departure.tscn"),enter.bind(id))
+		return
+	if stage=="road_hunan" and id=="arrival_forest_gate":
+		if game.is_scene_preview():
+			game.fade.cross(enter.bind(id),0.28)
+		elif Onward.departing(game.book):
+			Onward.begin_arrival(game.get_tree(),game.book,8)
+		return
 	var gate := CityArrivals.approach_for(stage,id)
 	if not gate.is_empty():id=gate
 	if is_instance_valid(station_arrival_view):
@@ -832,10 +866,11 @@ func _offer_zhangjiajie() -> void:
 	game._button(Onward.copy.ride8,Rect2(300,287,215,31),_start_zhangjiajie_departure,true)
 
 func _start_zhangjiajie_departure() -> void:
-	if is_instance_valid(station_arrival_view):
-		return
-	game._clear()
-	_play_arrival_film(preload("res://scenes/chapter_07_wuhan/cinematics/first_bridge_departure.tscn"),Onward.begin_arrival.bind(game.get_tree(),game.book,8))
+	if is_instance_valid(station_arrival_view) or game.is_scene_preview() or not game.book.file.get_value("wuhan_finale","complete",false):return
+	game.book.file.set_value(Onward.SECTION,"departing_8",true)
+	if game.book.file.has_section_key(Onward.SECTION,"departure_mounted"):game.book.file.erase_section_key(Onward.SECTION,"departure_mounted")
+	game.book.save()
+	hud()
 
 func preview_pearl_gate() -> void:
 	if not game.is_scene_preview() or stage!=PEARL_GATE.GATE or is_instance_valid(station_arrival_view):

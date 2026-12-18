@@ -83,11 +83,14 @@ const GROUPS := [
 	]],
 ]
 const DRAFTS := [
-	["Chapter drafts", [
-		["Zhangjiajie · Mei’s photograph","draft","res://scenes/dev/zhangjiajie_trail.tscn"],
+	["8 · Zhangjiajie", [
+		["Zhangjiajie · Mei’s photograph","campaign_preview","res://scenes/dev/zhangjiajie_trail.tscn"],
+		["Hunan countryside road","chapter","road_hunan"],
+		["Forest Park south arrival","chapter","arrival_forest_gate"],
+	]],
+	["9 · Chongqing (preview)", [
 		["Chongqing · From Liziba to Hongyadong","draft","res://scenes/dev/chongqing_route.tscn"],
 		["Chongqing · Chaotianmen river walk","draft","res://scenes/dev/chaotianmen_walk.tscn"],
-		["Forest Park south arrival","chapter","arrival_forest_gate"],
 		["Liziba hillside arrival","chapter","arrival_liziba"],
 	]],
 ]
