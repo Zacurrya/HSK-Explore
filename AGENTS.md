@@ -110,6 +110,10 @@ Keep narration, spoken lines, individual vocabulary, grammar notes, example sent
 - Before generating, modifying or importing a tileset, read [.agents/skills/tileset-design/SKILL.md](.agents/skills/tileset-design/SKILL.md). A tileset must support constructing a level from repeatable walkable ground and modular edges/corners/walls/roofs/water, not merely contain attractive props. Inspect actual PNG grid/alpha and test assembled surfaces before claiming it is ready.
 - The new Yu Garden painted PNG is normalized to `assets/art/tilesets/yu_garden_native.png` and registered as source 1 in `assets/tilesets/yu_garden.tres`. Keep source 0 intact until its existing scene cells are migrated deliberately. See `assets/art/tilesets/yu_garden_native_index.json` and `tools/normalize_yu_garden_atlas.py`.
 
+### Prices as Mandarin practice
+
+Write the price or fare shown to players using Chinese numerals and 元 on written signs or 块 in everyday speech. Give learners a model and tone-marked pinyin before asking them to compare, say, or build a price. Keep English translations and prompts as support; don’t print Arabic-digit currency amounts. Non-monetary numbers (room, seat, route, time) retain their own notation.
+
 ## Dialogue pacing
 
 - Prioritize brief, purposeful exchanges. Introduce no more than three genuinely new target words in a required encounter and skip already introduced vocabulary cards. Teach one phrase or grammar contrast at a time, then ask for one meaningful application. Do not stack several immediate tests of the same construction; move additional recall to a later NPC, travel stop or optional practice.

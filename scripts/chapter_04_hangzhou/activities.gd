@@ -16,6 +16,8 @@ var prints := [0, 1, 2, 0, 1, 2]
 var album: Array[Button] = []
 var pairs := 0
 var turning := false
+const YuanAmount := preload("res://scripts/ui/yuan_amount.gd")
+var market_tag: HBoxContainer
 const PORTRAITS := preload("res://assets/art/characters/crowds/local_residents.png")
 const ROWS := [5, 6, 2]
 
@@ -37,11 +39,14 @@ func begin(game, activity:String, next:Callable) -> void:
 		album[0].grab_focus()
 		return
 	if kind=="Market":
+		message.position.x=89
+		message.size.x=320
+		_market_amount(int(copy.target))
 		var prices: Array = copy.prices.map(func(price):return int(price))
 		prices.shuffle()
 		copy.prices = prices
 		for i in prices.size():
-			var b:Button = game._button("¥%d"%prices[i],Rect2(123+140*i,218,114,40),_pick.bind(i))
+			var b:Button = game._word_button(YuanAmount.text(prices[i]),Rect2(123+140*i,218,114,40),_pick.bind(i),false,"",YuanAmount.reading(prices[i]))
 			b.toggle_mode = true
 			packets.append(b)
 		packets[0].grab_focus()
@@ -97,19 +102,33 @@ func _act() -> void:
 	else:
 		done.call()
 
+func _market_amount(value:int) -> void:
+	if is_instance_valid(market_tag):
+		remove_child(market_tag)
+		market_tag.queue_free()
+	market_tag=YuanAmount.Ruby.new(YuanAmount.text(value),YuanAmount.reading(value),15,10)
+	market_tag.position=Vector2(411,14)
+	market_tag.size=Vector2(116,36)
+	add_child(market_tag)
+	# Above the header panel added by the session, but still owned by this activity.
+	market_tag.z_index=1
+
 func _pick(i:int) -> void:
 	if selection==i:
 		selection=-1
+		_market_amount(int(copy.target))
 		message.text=copy.goal
 	elif selection<0:
 		selection=i
-		message.text=copy.cart%(12-int(copy.prices[i]))
+		message.text=copy.cart
+		_market_amount(int(copy.target)-int(copy.prices[i]))
 	else:
 		var cost := int(copy.prices[i])+int(copy.prices[selection])
-		if cost==12:
+		if cost==int(copy.target):
 			done.call()
 			return
-		message.text=copy.retry%cost
+		message.text=copy.retry
+		_market_amount(cost)
 		selection=-1
 		for packet in packets:packet.button_pressed=false
 

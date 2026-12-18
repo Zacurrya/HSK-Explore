@@ -102,7 +102,7 @@ func _run() -> void:
 	follow_tap(Vector2(640,240))
 	tap_at(Vector2(392,240),Vector2(392,240))
 	follow_tap(Vector2(392,240))
-	# Walk to the first rental at its actual footprint. Pay locally, then steer
+	# Walk to the first rental at its actual footprint. Unlock the bike, then steer
 	# over both old 640px seams using the real movement controller.
 	walk_segment(Vector2(392,300))
 	assert(game.art.vertical_scroll()>60)
@@ -111,9 +111,8 @@ func _run() -> void:
 	assert(game.art.nearby_bike()==0)
 	game.phone_apps.game = game
 	game.phone_apps.bike = game.art.nearby_bike()
-	game.phone_apps.total = 1
-	game.phone_apps.order = "Bike hire"
-	game.phone_apps._pay()
+	game.phone_apps._service(2)
+	game.ui.get_node("TravelPhone/Detail/First").pressed.emit()
 	assert(game.art.mounted_bike==0)
 	await view("ride",Vector2(864,295))
 	tap_at(Vector2(664,240),Vector2(664,240))

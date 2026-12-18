@@ -54,7 +54,7 @@ use `--resolution 640x360` or `PHONE_VIEW=1` with `--resolution 844x390`.
 The latter is simulated landscape touch, not a physical phone test.
 
 The test checks the painted block and tree depth, trunk collision, two-way
-detours across the alley, scrolled taps, rental payment, mounting, parking,
+detours across the alley, scrolled taps, bike unlock, mounting, parking,
 both doors, the automatic passerby stop and 五块 reply, lift, corridor and
 room 1708's first-night save flag. `tests/seven_eleven.gd` separately
 covers the full bread, water and cashier interaction.

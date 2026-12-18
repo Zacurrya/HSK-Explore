@@ -86,7 +86,6 @@
   ],
   "night_finish_text_2": "水五块。",
   "night_finish_text_3": "shuǐ wǔ kuài _",
-  "night_bread_price_text_1": "The bread is five yuan too. Ten yuan altogether. Here’s your bag.",
   "night_price_guest_tokens_1": [
     "水",
     "多少",
@@ -201,12 +200,6 @@
       "I'm hungry now."
     ]
   ],
-  "night_water_shelf_tokens": [
-    "和",
-    "五",
-    "块"
-  ],
-  "night_water_shelf_text": "The bread and water have separate price labels. The water costs five yuan.",
   "hotel_welcome_review": [
     [
       "if_known",
@@ -248,6 +241,56 @@
       ],
       "apology",
       "I'm sorry."
+    ]
+  ],
+  "night_water_shelf": [
+    [
+      "words",
+      "和",
+      "五",
+      "块"
+    ],
+    [
+      "line",
+      "WATER SHELF",
+      [
+        "五",
+        "块"
+      ],
+      "five · yuan",
+      "Five yuan."
+    ]
+  ],
+  "night_basket_total": [
+    [
+      "line",
+      "CASHIER",
+      [
+        "面包",
+        "五",
+        "块"
+      ],
+      "bread · five · yuan",
+      "The bread is five yuan too."
+    ],
+    [
+      "words",
+      "十"
+    ],
+    [
+      "recall",
+      "十",
+      "The bread and water have the same price. For the two together, type only the total in Mandarin."
+    ],
+    [
+      "line",
+      "CASHIER",
+      [
+        "十",
+        "块"
+      ],
+      "ten · yuan",
+      "Ten yuan altogether. Here’s your bag."
     ]
   ]
 }

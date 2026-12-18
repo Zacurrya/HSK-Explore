@@ -1,5 +1,5 @@
 extends Node2D
-## Visual-only linkage; the shared MetroGate owns payment, anchors and collision.
+## Visual-only linkage; the shared MetroGate owns ticket validation, anchors and collision.
 @onready var assembly := $Frame/Render/Assembly
 @onready var north_leaf := assembly.get_node("NorthLeaf") as Node3D
 @onready var south_leaf := assembly.get_node("SouthLeaf") as Node3D

@@ -1,12 +1,9 @@
 extends RefCounted
-## All orders are local to this journey. No external payment or location services.
+## Local travel and delivery actions. No external services.
 const PhoneScene := preload("res://scenes/ui/travel_phone.tscn")
 enum App { TAXI, FOOD, BIKE }
 var game
 var phone: Control
-var order := ""
-var total := 0
-var receipt := ""
 var target := 0
 var bike := -1
 var meal := ""
@@ -81,7 +78,7 @@ func _detail(title: String, body: String, first: String, action: Callable, secon
 		secondary.hide()
 	else:
 		_connect("Detail/Second",second,alternate)
-	var back := _connect("Detail/Back","Back",_cancel if total else game._phone)
+	var back := _connect("Detail/Back","Back",game._phone)
 	if first.is_empty():
 		back.grab_focus()
 	else:
@@ -94,36 +91,32 @@ func launch(app: int) -> void:
 	if app==App.BIKE and game.art.mounted_bike>=0:
 		game.art.bike_positions[game.art.mounted_bike] = game.art.feet
 		game.art.mounted_bike = -1
-		receipt = "Ride ended"
 		game._return_to_place()
 		return
 	var data: Array = game.book.route.apps[app]
 	game._queue_vocab([data[0]],0,game._recall.bind(data[0],data[1],_service.bind(app)))
 
 func _service(app: int) -> void:
-	if total:
-		_checkout()
-		return
 	match app:
 		App.TAXI:
 			if game.art.room=="S09-curb":
-				_bill("Hotel taxi")
+				_detail("Taxi","A car can meet you at the curb.","Call taxi",_call_curb_taxi)
 			elif game.art.room=="S09-night-street" and game.art.mounted_bike<0:
 				target = 1680 if game.art.feet.x<900 else 320
-				_bill("Taxi to store" if target==1680 else "Taxi to hotel")
+				_detail("Taxi","Ride to the convenience store?" if target==1680 else "Ride back to the hotel?","Take ride",_take_street_taxi)
 			else:
 				_message("Book from the station taxi rank or on the hotel street.")
 		App.FOOD:
 			if meal:
 				_detail("Food delivery",meal,"Eat now",_eat)
 			else:
-				_detail("Food delivery","Choose a snack.","Bread  ¥%d" % _price("Bread"),_bill.bind("Bread"),"Tea  ¥%d" % _price("Tea"),_bill.bind("Tea"))
+				_detail("Food delivery","Choose a snack.","Bread",_deliver.bind("Bread"),"Tea",_deliver.bind("Tea"))
 		App.BIKE:
 			bike = game.art.nearby_bike()
 			if game.art.room!="S09-night-street" or bike<0:
 				_message("Stand beside a mint bike on the hotel street to unlock it.")
 			else:
-				_bill("Bike hire")
+				_detail("Bike hire","The bike beside you is ready.","Unlock bike",_mount_bike)
 
 func _eat() -> void:
 	meal = ""
@@ -131,49 +124,27 @@ func _eat() -> void:
 	game.book.save()
 	_message("That hit the spot!")
 
-func _price(item: String) -> int:
-	return int(game.book.route.phone_prices[item])
-
-func _bill(item: String) -> void:
-	order = item
-	total = _price(item)
-	_checkout()
-
-func _checkout() -> void:
-	_detail("Confirm order","%s\n¥%d" % [order,total],"Confirm",_pay,"Cancel",_cancel)
-
-func _cancel() -> void:
-	total = 0
-	order = ""
-	game._phone()
-
-func _pay() -> void:
-	if not total:
-		return
-	receipt = "Paid  ¥%d  ·  %s" % [total,order]
-	var recent: Array = game.book.file.get_value("phone","recent",[])
-	recent.push_front(receipt)
-	game.book.file.set_value("phone","recent",recent.slice(0,5))
-	game.book.file.set_value("phone","spent",total+int(game.book.file.get_value("phone","spent",0)))
-	if order in ["Bread","Tea"]:
-		meal = order+" delivered"
-		game.book.file.set_value("phone","delivery",meal)
+func _deliver(item: String) -> void:
+	meal = item+" delivered"
+	game.book.file.set_value("phone","delivery",meal)
 	game.book.save()
-	total = 0
-	Sound.play("right")
-	match order:
-		"Bike hire":
-			game.art.mounted_bike = bike
-			game._return_to_place()
-		"Hotel taxi":
-			game.art.cab_time = 4.2
-			game._return_to_place()
-			game.current.objective = "Your taxi is here. Walk to the curb."
-		"Taxi to store","Taxi to hotel":
-			game._clear()
-			game.fade.cross(_arrive)
-		_:
-			_message(meal)
+	_message(meal)
+
+func _mount_bike() -> void:
+	if bike<0 or game.art.nearby_bike()!=bike:
+		_message("Stand beside a mint bike on the hotel street to unlock it.")
+		return
+	game.art.mounted_bike = bike
+	game._return_to_place()
+
+func _call_curb_taxi() -> void:
+	game.art.cab_time = 4.2
+	game._return_to_place()
+	game.current.objective = "Your taxi is here. Walk to the curb."
+
+func _take_street_taxi() -> void:
+	game._clear()
+	game.fade.cross(_arrive)
 
 func _arrive() -> void:
 	game.art.feet = Vector2(target,238)

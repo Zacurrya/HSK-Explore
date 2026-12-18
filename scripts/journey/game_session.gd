@@ -735,14 +735,22 @@ func _pick_bag(retry := false) -> void:
 		button.expand_icon = true
 		button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
+const YuanAmount := preload("res://scripts/ui/yuan_amount.gd")
+
 func _fare(retry := false) -> void:
 	_clear()
 	var fare: Dictionary = book.route.maglev_fare
 	var standard := int(fare.standard_yuan)
 	var discount := int(fare.boarding_pass_discount_yuan)
-	_frame(current.room,fare.retry % discount if retry else fare.prompt % [standard,discount])
-	_button("¥%d" % standard,Rect2(122,268,185,45),_fare.bind(true),true)
-	_button("¥%d" % (standard-discount),Rect2(333,268,185,45),_question)
+	_frame(current.room,"")
+	_label(fare.retry if retry else fare.prompt,Rect2(70,193,500,25),14)
+	_label(fare.standard_label,Rect2(110,229,110,32),12)
+	_ruby(YuanAmount.text(standard),Rect2(217,224,70,43),17,10,YuanAmount.reading(standard))
+	_label(fare.discount_label,Rect2(318,229,108,32),12)
+	_ruby(YuanAmount.text(discount),Rect2(423,224,68,43),17,10,YuanAmount.reading(discount))
+	_word_button(YuanAmount.text(standard),Rect2(122,270,185,45),_fare.bind(true),true,"",YuanAmount.reading(standard))
+	var reduced := standard-discount
+	_word_button(YuanAmount.text(reduced),Rect2(333,270,185,45),_question,false,"",YuanAmount.reading(reduced))
 
 func _note(title: String, text: String, then: Callable, caption := "Continue", tint := PAPER, highlights: Array = []) -> void:
 	session_cards._note(title,text,then,caption,tint,highlights)

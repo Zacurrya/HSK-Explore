@@ -342,7 +342,8 @@ func enter_night_shop() -> void:
 	_night_walk("S12-night-bread","7-ELEVEN","Collect bread from the shelf")
 
 func _night_water_shelf() -> void:
-	game._note("",content["night_water_shelf_text"],game._queue_vocab.bind(content["night_water_shelf_tokens"],0,_night_walk.bind("S12-night-cashier","7-ELEVEN",content["night_walk_interact_text_11"])))
+	game.chapter.game=game
+	game.chapter.run(content.night_water_shelf,0,_night_walk.bind("S12-night-cashier","7-ELEVEN",content["night_walk_interact_text_11"]))
 
 func _night_shop_order() -> void:
 	game.chapter.game = game
@@ -365,7 +366,7 @@ func _night_finish() -> void:
 	game._night_dialogue("CASHIER",content["night_finish_text_2"],content["night_finish_text_3"],content["night_finish_tokens_1"],_night_bread_price)
 
 func _night_bread_price() -> void:
-	game._note("CASHIER",content["night_bread_price_text_1"],_night_shop_exit)
+	game.chapter.run(content.night_basket_total,0,_night_shop_exit)
 
 func _night_shop_exit() -> void:
 	_night_walk("S12-night-shop-exit","7-ELEVEN","Walk back to the hotel")

@@ -78,6 +78,9 @@ func _run() -> void:
 						if face==a.prints[0]:continue
 						a.album[a.prints.find(face)].pressed.emit();a.album[a.prints.rfind(face)].pressed.emit()
 				"Market":
+					assert(a.market_tag.get_child_count()==3)
+					for p in [4,6,8]:
+						assert(a.packets[a.copy.prices.find(p)].text=={4:"四元",6:"六元",8:"八元"}[p])
 					for price in [4,6]:a.packets[a.copy.prices.find(price)].pressed.emit()
 					assert(g.ui.has_node("Activities"))
 					for price in [4,8]:

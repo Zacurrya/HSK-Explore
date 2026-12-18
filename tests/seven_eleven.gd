@@ -55,7 +55,7 @@ func _run() -> void:
 	await _settle()
 	assert(game.art.room=="S09-night-street" and game.current.source=="S12-night-price-guest")
 	assert(steps>200 and seen==STOPS)
-	for word in ["水","面包","多少"]:
+	for word in ["水","面包","多少","十"]:
 		assert(word in typed, str(typed))
 	assert(saw_total and "我要面包和水" in typed and "水多少钱" in typed)
 	assert(not is_instance_valid(stage))

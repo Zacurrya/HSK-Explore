@@ -9,10 +9,11 @@
     "retry": "Wait until both ends are inside the frame"
   },
   "Market": {
-    "goal": "Choose two teas for exactly 12 yuan",
+    "goal": "Choose two teas to match this total",
+    "target": 12,
     "prices": [4, 6, 8],
-    "cart": "%d yuan left   ·   Choose your second tea",
-    "retry": "That pair costs %d yuan. Try another pair."
+    "cart": "Choose another tea worth this much",
+    "retry": "That was the pair’s total. Try again."
   },
   "Pour": {
     "goal": "Stop when the tea reaches the green band",

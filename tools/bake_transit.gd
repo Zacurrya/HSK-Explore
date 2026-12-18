@@ -103,7 +103,7 @@ func _initialize() -> void:
 			booth("TicketOffice",1920,0,"HONGQIAO   •   TICKETS","RAIL SERVICE",Vector2(128,576))
 			booth("Coffee",384,1,"PLATFORM COFFEE","COFFEE   •   BREAD",Vector2(0,192))
 			erase_nodes(["Plant_2","TicketKiosk","Tickets"])
-			booth("Tea",1024,2,"TEA HOUSE","HOT TEA   •   ¥4",Vector2(0,384))
+			booth("Tea",1024,2,"TEA HOUSE","热茶   •   四元",Vector2(0,384))
 			place.set_meta("tea_bay",true)
 			place.get_node("Objectives/rail_desk").free()
 		elif key=="immigration":

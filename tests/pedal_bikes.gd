@@ -90,7 +90,7 @@ func _run() -> void:
 	assert(a.traveller.get_image().get_data()==stable and game.book.look==CUSTOM)
 	a.face=3
 	await _snapshot("riverside")
-	# Same rig via the real hotel rental checkout. The case remains in the
+	# Same rig via the hotel bike-hire service. The case remains in the
 	# story save and moves to the bike carrier, then back to the walking grip.
 	game.chapter.active=false
 	a.mounted_bike=-1
@@ -103,9 +103,8 @@ func _run() -> void:
 	var hire_pos: Vector2 = a.feet
 	game.phone_apps.game=game
 	game.phone_apps.bike=a.nearby_bike()
-	game.phone_apps.total=1
-	game.phone_apps.order="Bike hire"
-	game.phone_apps._pay()
+	game.phone_apps._service(2)
+	game.ui.get_node("TravelPhone/Detail/First").pressed.emit()
 	assert(a.mounted_bike==0 and a.feet==hire_pos and a.picked)
 	a.face=3
 	await _snapshot("rental-loaded")
