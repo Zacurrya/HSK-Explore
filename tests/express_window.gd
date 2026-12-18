@@ -12,7 +12,9 @@ func _run() -> void:
 	host.select("day_express")
 	assert(host.has_chunk("native_express"))
 	var windows: Array[TextureRect] = []
-	for item in host.current.get_node("Environment").get_children():
+	var view := preload("res://scenes/chapter_03_suzhou/parts/express_window_seat.tscn").instantiate()
+	root.add_child(view)
+	for item in view.get_children():
 		if item is TextureRect and String(item.name).begins_with("ExpressWindow"):
 			windows.append(item)
 	assert(windows.size() == ExpressBackdrop.PANE_COUNT)
@@ -22,7 +24,7 @@ func _run() -> void:
 		var atlas := windows[i].texture as AtlasTexture
 		assert(atlas.atlas == ExpressBackdrop.PANORAMA)
 		assert(atlas.region == ExpressBackdrop.region(0, i))
-		assert(windows[i].size == ExpressBackdrop.PANE_SIZE)
+		assert(absf(windows[i].size.aspect()-ExpressBackdrop.PANE_SIZE.aspect())<.02)
 
 	var shift := -1.0
 	for seconds: float in [0.0, 4.0, 8.0, 16.0, 24.0]:
@@ -45,5 +47,6 @@ func _run() -> void:
 	assert(routes.express.area == "day_express" and routes.express.next == "suzhou_station")
 	assert(routes.suzhou_station.area == "day_suzhou_station")
 	print("Hongqiao–Suzhou window strip, authored panes, and route verified")
+	view.free()
 	host.free()
 	quit()

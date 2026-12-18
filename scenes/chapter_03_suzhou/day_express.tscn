@@ -1,852 +1,867 @@
 [gd_scene format=3 uid="uid://bsi03ogm4mqpd"]
-[ext_resource type="Texture2D" path="res://assets/art/props/express_coach/daylight_seating.png" id="daylight_seating"]
-
-[ext_resource type="TileSet" path="res://assets/tilesets/express_car_tiles.tres" id="DeckTiles"]
-
-[ext_resource type="Texture2D" path="res://assets/art/backgrounds/hongqiao_suzhou_rail_dusk.png" id="Outside"]
-[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="Font"]
+[ext_resource type="TileSet" path="res://assets/tilesets/express_bays.tres" id="Tiles"]
+[ext_resource type="Texture2D" path="res://assets/art/props/express_coach/bay/liner.png" id="liner"]
+[ext_resource type="Texture2D" path="res://assets/art/props/express_coach/bay/bulkhead.png" id="bulkhead"]
+[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="Type"]
+[ext_resource type="Script" path="res://scripts/chapter_03_suzhou/express_traveller.gd" id="Traveller"]
+[ext_resource type="Texture2D" path="res://assets/art/props/express_coach/bay/facing_seat.png" id="facing_seat"]
+[ext_resource type="Texture2D" path="res://assets/art/props/express_coach/bay/lap.png" id="lap"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Cast"]
-[ext_resource type="Script" path="res://scripts/chapter_03_suzhou/express_traveller.gd" id="Depth"]
-[ext_resource type="Texture2D" path="res://assets/art/props/express_coach/shell.png" id="shell"]
-[ext_resource type="Texture2D" path="res://assets/art/props/express_coach/seat.png" id="seat"]
-[ext_resource type="Texture2D" path="res://assets/art/props/express_coach/armrest.png" id="armrest"]
-[ext_resource type="Texture2D" path="res://assets/art/props/express_coach/seated_legs.png" id="seated_legs"]
-[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="InteractionBubble"]
+[ext_resource type="Texture2D" path="res://assets/art/props/express_coach/bay/facing_arms.png" id="facing_arms"]
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="Bubble"]
 
-[sub_resource type="AtlasTexture" id="Pane0"]
-atlas = ExtResource("Outside")
-region = Rect2(0, 0, 128, 57)
-filter_clip = true
+[sub_resource type="RectangleShape2D" id="BoxLeftShell"]
+size = Vector2(132,640)
 
-[sub_resource type="AtlasTexture" id="Pane1"]
-atlas = ExtResource("Outside")
-region = Rect2(128, 0, 128, 57)
-filter_clip = true
+[sub_resource type="RectangleShape2D" id="BoxRightShell"]
+size = Vector2(129,640)
 
-[sub_resource type="AtlasTexture" id="Pane2"]
-atlas = ExtResource("Outside")
-region = Rect2(256, 0, 128, 57)
-filter_clip = true
+[sub_resource type="RectangleShape2D" id="BoxPortSeatBank"]
+size = Vector2(152,538)
 
-[sub_resource type="AtlasTexture" id="Pane3"]
-atlas = ExtResource("Outside")
-region = Rect2(384, 0, 128, 57)
-filter_clip = true
+[sub_resource type="RectangleShape2D" id="BoxStarboardSeatBank"]
+size = Vector2(121,538)
 
-[node name="DayExpress" type="Node2D"]
+
+[node name="FuxingSeats" type="Node2D"]
 texture_filter = 1
 metadata/native_chunks = PackedStringArray("airport_floor", "native_express")
 metadata/native_region = true
-metadata/world_origin_x = 0
-metadata/scroll_x = true
+metadata/world_width = 640
+metadata/world_height = 640
+metadata/scroll_x = false
 
 [node name="Environment" type="Node2D" parent="."]
 
-[node name="CutawayBackdrop" type="ColorRect" parent="Environment"]
-offset_right = 640
-offset_bottom = 360
-color = Color(0.10, 0.14, 0.18, 1)
-mouse_filter = 2
+[node name="Floor" type="TileMapLayer" parent="Environment"]
+tile_set = ExtResource("Tiles")
+tile_map_data = PackedByteArray("AAADAAAAAAAAAAIAAAAEAAAAAAABAAAAAAAFAAAAAAACAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAABAAAAAAAIAAAAAAACAAAAAAAJAAAAAAAAAAEAAAAKAAAAAAABAAEAAAALAAAAAAACAAEAAAAMAAAAAAAAAAAAAAANAAAAAAABAAAAAAAOAAAAAAACAAAAAAAPAAAAAAAAAAAAAAAQAAAAAAABAAIAAAADAAEAAAACAAIAAAAEAAEAAAAAAAAAAAAFAAEAAAABAAAAAAAGAAEAAAACAAAAAAAHAAEAAAAAAAAAAAAIAAEAAAABAAAAAAAJAAEAAAACAAEAAAAKAAEAAAAAAAEAAAALAAEAAAABAAEAAAAMAAEAAAACAAAAAAANAAEAAAAAAAAAAAAOAAEAAAABAAAAAAAPAAEAAAACAAAAAAAQAAEAAAAAAAIAAAADAAIAAAABAAIAAAAEAAIAAAACAAAAAAAFAAIAAAAAAAAAAAAGAAIAAAABAAAAAAAHAAIAAAACAAAAAAAIAAIAAAAAAAAAAAAJAAIAAAABAAEAAAAKAAIAAAACAAEAAAALAAIAAAAAAAEAAAAMAAIAAAABAAAAAAANAAIAAAACAAAAAAAOAAIAAAAAAAAAAAAPAAIAAAABAAAAAAAQAAIAAAACAAIAAAADAAMAAAAAAAIAAAAEAAMAAAABAAAAAAAFAAMAAAACAAAAAAAGAAMAAAAAAAAAAAAHAAMAAAABAAAAAAAIAAMAAAACAAAAAAAJAAMAAAAAAAEAAAAKAAMAAAABAAEAAAALAAMAAAACAAEAAAAMAAMAAAAAAAAAAAANAAMAAAABAAAAAAAOAAMAAAACAAAAAAAPAAMAAAAAAAAAAAAQAAMAAAABAAIAAAADAAQAAAACAAIAAAAEAAQAAAAAAAAAAAAFAAQAAAABAAAAAAAGAAQAAAACAAAAAAAHAAQAAAAAAAAAAAAIAAQAAAABAAAAAAAJAAQAAAACAAEAAAAKAAQAAAAAAAEAAAALAAQAAAABAAEAAAAMAAQAAAACAAAAAAANAAQAAAAAAAAAAAAOAAQAAAABAAAAAAAPAAQAAAACAAAAAAAQAAQAAAAAAAIAAAADAAUAAAABAAIAAAAEAAUAAAACAAAAAAAFAAUAAAAAAAAAAAAGAAUAAAABAAAAAAAHAAUAAAACAAAAAAAIAAUAAAAAAAAAAAAJAAUAAAABAAEAAAAKAAUAAAACAAEAAAALAAUAAAAAAAEAAAAMAAUAAAABAAAAAAANAAUAAAACAAAAAAAOAAUAAAAAAAAAAAAPAAUAAAABAAAAAAAQAAUAAAACAAIAAAADAAYAAAAAAAIAAAAEAAYAAAABAAAAAAAFAAYAAAACAAAAAAAGAAYAAAAAAAAAAAAHAAYAAAABAAAAAAAIAAYAAAACAAAAAAAJAAYAAAAAAAEAAAAKAAYAAAABAAEAAAALAAYAAAACAAEAAAAMAAYAAAAAAAAAAAANAAYAAAABAAAAAAAOAAYAAAACAAAAAAAPAAYAAAAAAAAAAAAQAAYAAAABAAIAAAADAAcAAAACAAIAAAAEAAcAAAAAAAAAAAAFAAcAAAABAAAAAAAGAAcAAAACAAAAAAAHAAcAAAAAAAAAAAAIAAcAAAABAAAAAAAJAAcAAAACAAEAAAAKAAcAAAAAAAEAAAALAAcAAAABAAEAAAAMAAcAAAACAAAAAAANAAcAAAAAAAAAAAAOAAcAAAABAAAAAAAPAAcAAAACAAAAAAAQAAcAAAAAAAIAAAADAAgAAAABAAIAAAAEAAgAAAACAAAAAAAFAAgAAAAAAAAAAAAGAAgAAAABAAAAAAAHAAgAAAACAAAAAAAIAAgAAAAAAAAAAAAJAAgAAAABAAEAAAAKAAgAAAACAAEAAAALAAgAAAAAAAEAAAAMAAgAAAABAAAAAAANAAgAAAACAAAAAAAOAAgAAAAAAAAAAAAPAAgAAAABAAAAAAAQAAgAAAACAAIAAAADAAkAAAAAAAIAAAAEAAkAAAABAAAAAAAFAAkAAAACAAAAAAAGAAkAAAAAAAAAAAAHAAkAAAABAAAAAAAIAAkAAAACAAAAAAAJAAkAAAAAAAEAAAAKAAkAAAABAAEAAAALAAkAAAACAAEAAAAMAAkAAAAAAAAAAAANAAkAAAABAAAAAAAOAAkAAAACAAAAAAAPAAkAAAAAAAAAAAAQAAkAAAABAAIAAAADAAoAAAACAAIAAAAEAAoAAAAAAAAAAAAFAAoAAAABAAAAAAAGAAoAAAACAAAAAAAHAAoAAAAAAAAAAAAIAAoAAAABAAAAAAAJAAoAAAACAAEAAAAKAAoAAAAAAAEAAAALAAoAAAABAAEAAAAMAAoAAAACAAAAAAANAAoAAAAAAAAAAAAOAAoAAAABAAAAAAAPAAoAAAACAAAAAAAQAAoAAAAAAAIAAAADAAsAAAABAAIAAAAEAAsAAAACAAAAAAAFAAsAAAAAAAAAAAAGAAsAAAABAAAAAAAHAAsAAAACAAAAAAAIAAsAAAAAAAAAAAAJAAsAAAABAAEAAAAKAAsAAAACAAEAAAALAAsAAAAAAAEAAAAMAAsAAAABAAAAAAANAAsAAAACAAAAAAAOAAsAAAAAAAAAAAAPAAsAAAABAAAAAAAQAAsAAAACAAIAAAADAAwAAAAAAAIAAAAEAAwAAAABAAAAAAAFAAwAAAACAAAAAAAGAAwAAAAAAAAAAAAHAAwAAAABAAAAAAAIAAwAAAACAAAAAAAJAAwAAAAAAAEAAAAKAAwAAAABAAEAAAALAAwAAAACAAEAAAAMAAwAAAAAAAAAAAANAAwAAAABAAAAAAAOAAwAAAACAAAAAAAPAAwAAAAAAAAAAAAQAAwAAAABAAIAAAADAA0AAAACAAIAAAAEAA0AAAAAAAAAAAAFAA0AAAABAAAAAAAGAA0AAAACAAAAAAAHAA0AAAAAAAAAAAAIAA0AAAABAAAAAAAJAA0AAAACAAEAAAAKAA0AAAAAAAEAAAALAA0AAAABAAEAAAAMAA0AAAACAAAAAAANAA0AAAAAAAAAAAAOAA0AAAABAAAAAAAPAA0AAAACAAAAAAAQAA0AAAAAAAIAAAADAA4AAAABAAIAAAAEAA4AAAACAAAAAAAFAA4AAAAAAAAAAAAGAA4AAAABAAAAAAAHAA4AAAACAAAAAAAIAA4AAAAAAAAAAAAJAA4AAAABAAEAAAAKAA4AAAACAAEAAAALAA4AAAAAAAEAAAAMAA4AAAABAAAAAAANAA4AAAACAAAAAAAOAA4AAAAAAAAAAAAPAA4AAAABAAAAAAAQAA4AAAACAAIAAAADAA8AAAAAAAIAAAAEAA8AAAABAAAAAAAFAA8AAAACAAAAAAAGAA8AAAAAAAAAAAAHAA8AAAABAAAAAAAIAA8AAAACAAAAAAAJAA8AAAAAAAEAAAAKAA8AAAABAAEAAAALAA8AAAACAAEAAAAMAA8AAAAAAAAAAAANAA8AAAABAAAAAAAOAA8AAAACAAAAAAAPAA8AAAAAAAAAAAAQAA8AAAABAAIAAAADABAAAAACAAIAAAAEABAAAAAAAAAAAAAFABAAAAABAAAAAAAGABAAAAACAAAAAAAHABAAAAAAAAAAAAAIABAAAAABAAAAAAAJABAAAAACAAEAAAAKABAAAAAAAAEAAAALABAAAAABAAEAAAAMABAAAAACAAAAAAANABAAAAAAAAAAAAAOABAAAAABAAAAAAAPABAAAAACAAAAAAAQABAAAAAAAAIAAAADABEAAAABAAIAAAAEABEAAAACAAAAAAAFABEAAAAAAAAAAAAGABEAAAABAAAAAAAHABEAAAACAAAAAAAIABEAAAAAAAAAAAAJABEAAAABAAEAAAAKABEAAAACAAEAAAALABEAAAAAAAEAAAAMABEAAAABAAAAAAANABEAAAACAAAAAAAOABEAAAAAAAAAAAAPABEAAAABAAAAAAAQABEAAAACAAIAAAADABIAAAAAAAIAAAAEABIAAAABAAAAAAAFABIAAAACAAAAAAAGABIAAAAAAAAAAAAHABIAAAABAAAAAAAIABIAAAACAAAAAAAJABIAAAAAAAEAAAAKABIAAAABAAEAAAALABIAAAACAAEAAAAMABIAAAAAAAAAAAANABIAAAABAAAAAAAOABIAAAACAAAAAAAPABIAAAAAAAAAAAAQABIAAAABAAIAAAADABMAAAACAAIAAAAEABMAAAAAAAAAAAAFABMAAAABAAAAAAAGABMAAAACAAAAAAAHABMAAAAAAAAAAAAIABMAAAABAAAAAAAJABMAAAACAAEAAAAKABMAAAAAAAEAAAALABMAAAABAAEAAAAMABMAAAACAAAAAAANABMAAAAAAAAAAAAOABMAAAABAAAAAAAPABMAAAACAAAAAAAQABMAAAAAAAIAAAA=")
 
-[node name="ExpressWindow" type="TextureRect" parent="Environment"]
+[node name="PortMatte" type="ColorRect" parent="Environment"]
 offset_left = 0
-offset_top = 52
-offset_right = 128
-offset_bottom = 109
+offset_top = -64
+offset_right = 118
+offset_bottom = 704
+color = Color(0.0824, 0.1059, 0.1333, 1)
 mouse_filter = 2
-texture = SubResource("Pane0")
-expand_mode = 1
-scale = Vector2(1.25, 1)
 
-[node name="ExpressWindow_2" type="TextureRect" parent="Environment"]
-offset_left = 160
-offset_top = 52
-offset_right = 288
-offset_bottom = 109
+[node name="StarboardMatte" type="ColorRect" parent="Environment"]
+offset_left = 522
+offset_top = -64
+offset_right = 640
+offset_bottom = 704
+color = Color(0.0824, 0.1059, 0.1333, 1)
 mouse_filter = 2
-texture = SubResource("Pane1")
-expand_mode = 1
-scale = Vector2(1.25, 1)
 
-[node name="ExpressWindow_3" type="TextureRect" parent="Environment"]
-offset_left = 320
-offset_top = 52
-offset_right = 448
-offset_bottom = 109
+[node name="Liner118_0" type="Sprite2D" parent="Environment"]
+position = Vector2(118, 0)
+texture = ExtResource("liner")
+centered = false
+scale = Vector2(1,1)
+
+[node name="Liner118_64" type="Sprite2D" parent="Environment"]
+position = Vector2(118, 64)
+texture = ExtResource("liner")
+centered = false
+scale = Vector2(1,1)
+
+[node name="Liner118_128" type="Sprite2D" parent="Environment"]
+position = Vector2(118, 128)
+texture = ExtResource("liner")
+centered = false
+scale = Vector2(1,1)
+
+[node name="Liner118_192" type="Sprite2D" parent="Environment"]
+position = Vector2(118, 192)
+texture = ExtResource("liner")
+centered = false
+scale = Vector2(1,1)
+
+[node name="Liner118_256" type="Sprite2D" parent="Environment"]
+position = Vector2(118, 256)
+texture = ExtResource("liner")
+centered = false
+scale = Vector2(1,1)
+
+[node name="Liner118_320" type="Sprite2D" parent="Environment"]
+position = Vector2(118, 320)
+texture = ExtResource("liner")
+centered = false
+scale = Vector2(1,1)
+
+[node name="Liner118_384" type="Sprite2D" parent="Environment"]
+position = Vector2(118, 384)
+texture = ExtResource("liner")
+centered = false
+scale = Vector2(1,1)
+
+[node name="Liner118_448" type="Sprite2D" parent="Environment"]
+position = Vector2(118, 448)
+texture = ExtResource("liner")
+centered = false
+scale = Vector2(1,1)
+
+[node name="Liner118_512" type="Sprite2D" parent="Environment"]
+position = Vector2(118, 512)
+texture = ExtResource("liner")
+centered = false
+scale = Vector2(1,1)
+
+[node name="Liner118_576" type="Sprite2D" parent="Environment"]
+position = Vector2(118, 576)
+texture = ExtResource("liner")
+centered = false
+scale = Vector2(1,1)
+
+[node name="Liner522_0" type="Sprite2D" parent="Environment"]
+position = Vector2(522, 0)
+texture = ExtResource("liner")
+centered = false
+scale = Vector2(-1,1)
+
+[node name="Liner522_64" type="Sprite2D" parent="Environment"]
+position = Vector2(522, 64)
+texture = ExtResource("liner")
+centered = false
+scale = Vector2(-1,1)
+
+[node name="Liner522_128" type="Sprite2D" parent="Environment"]
+position = Vector2(522, 128)
+texture = ExtResource("liner")
+centered = false
+scale = Vector2(-1,1)
+
+[node name="Liner522_192" type="Sprite2D" parent="Environment"]
+position = Vector2(522, 192)
+texture = ExtResource("liner")
+centered = false
+scale = Vector2(-1,1)
+
+[node name="Liner522_256" type="Sprite2D" parent="Environment"]
+position = Vector2(522, 256)
+texture = ExtResource("liner")
+centered = false
+scale = Vector2(-1,1)
+
+[node name="Liner522_320" type="Sprite2D" parent="Environment"]
+position = Vector2(522, 320)
+texture = ExtResource("liner")
+centered = false
+scale = Vector2(-1,1)
+
+[node name="Liner522_384" type="Sprite2D" parent="Environment"]
+position = Vector2(522, 384)
+texture = ExtResource("liner")
+centered = false
+scale = Vector2(-1,1)
+
+[node name="Liner522_448" type="Sprite2D" parent="Environment"]
+position = Vector2(522, 448)
+texture = ExtResource("liner")
+centered = false
+scale = Vector2(-1,1)
+
+[node name="Liner522_512" type="Sprite2D" parent="Environment"]
+position = Vector2(522, 512)
+texture = ExtResource("liner")
+centered = false
+scale = Vector2(-1,1)
+
+[node name="Liner522_576" type="Sprite2D" parent="Environment"]
+position = Vector2(522, 576)
+texture = ExtResource("liner")
+centered = false
+scale = Vector2(-1,1)
+
+[node name="RunnerEdge288" type="ColorRect" parent="Environment"]
+offset_left = 288
+offset_top = 36
+offset_right = 290
+offset_bottom = 610
+color = Color(0.6627, 0.6745, 0.6039, 1)
 mouse_filter = 2
-texture = SubResource("Pane2")
-expand_mode = 1
-scale = Vector2(1.25, 1)
 
-[node name="ExpressWindow_4" type="TextureRect" parent="Environment"]
-offset_left = 480
-offset_top = 52
-offset_right = 608
-offset_bottom = 109
+[node name="RunnerPiping288" type="ColorRect" parent="Environment"]
+offset_left = 290
+offset_top = 36
+offset_right = 291
+offset_bottom = 610
+color = Color(0.5059, 0.5882, 0.5529, 1)
 mouse_filter = 2
-texture = SubResource("Pane3")
-expand_mode = 1
-scale = Vector2(1.25, 1)
 
-[node name="CoachShell" type="Sprite2D" parent="Environment"]
-position = Vector2(0, 0)
-texture = ExtResource("shell")
+[node name="RunnerEdge384" type="ColorRect" parent="Environment"]
+offset_left = 384
+offset_top = 36
+offset_right = 386
+offset_bottom = 610
+color = Color(0.6627, 0.6745, 0.6039, 1)
+mouse_filter = 2
+
+[node name="RunnerPiping384" type="ColorRect" parent="Environment"]
+offset_left = 386
+offset_top = 36
+offset_right = 387
+offset_bottom = 610
+color = Color(0.5059, 0.5882, 0.5529, 1)
+mouse_filter = 2
+
+[node name="FarBulkhead" type="Sprite2D" parent="Environment"]
+position = Vector2(118, 0)
+texture = ExtResource("bulkhead")
 centered = false
 
-[node name="ModularDeck" type="TileMapLayer" parent="Environment"]
-position = Vector2(32, 122)
-tile_set = ExtResource("DeckTiles")
-tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAABAAAAAAACAAAAAAACAAAAAAABAAAAAAADAAAAAAAAAAAAAAAEAAAAAAACAAAAAAAFAAAAAAABAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAACAAAAAAAIAAAAAAABAAAAAAAJAAAAAAAAAAAAAAAKAAAAAAACAAAAAAALAAAAAAABAAAAAAAMAAAAAAAAAAAAAAANAAAAAAACAAAAAAAOAAAAAAABAAAAAAAPAAAAAAAAAAAAAAAQAAAAAAACAAAAAAAAAAEAAAABAAAAAAABAAEAAAAAAAAAAAACAAEAAAACAAAAAAADAAEAAAABAAAAAAAEAAEAAAAAAAAAAAAFAAEAAAACAAAAAAAGAAEAAAABAAAAAAAHAAEAAAAAAAAAAAAIAAEAAAACAAAAAAAJAAEAAAABAAAAAAAKAAEAAAAAAAAAAAALAAEAAAACAAAAAAAMAAEAAAABAAAAAAANAAEAAAAAAAAAAAAOAAEAAAACAAAAAAAPAAEAAAABAAAAAAAQAAEAAAAAAAAAAAAAAAIAAAACAAIAAAABAAIAAAABAAIAAAACAAIAAAAAAAIAAAADAAIAAAACAAIAAAAEAAIAAAABAAIAAAAFAAIAAAAAAAIAAAAGAAIAAAACAAIAAAAHAAIAAAABAAIAAAAIAAIAAAAAAAIAAAAJAAIAAAACAAIAAAAKAAIAAAABAAIAAAALAAIAAAAAAAIAAAAMAAIAAAACAAIAAAANAAIAAAABAAIAAAAOAAIAAAAAAAIAAAAPAAIAAAACAAIAAAAQAAIAAAABAAIAAAAAAAMAAAAAAAEAAAABAAMAAAACAAEAAAACAAMAAAABAAEAAAADAAMAAAAAAAEAAAAEAAMAAAACAAEAAAAFAAMAAAABAAEAAAAGAAMAAAAAAAEAAAAHAAMAAAACAAEAAAAIAAMAAAABAAEAAAAJAAMAAAAAAAEAAAAKAAMAAAACAAEAAAALAAMAAAABAAEAAAAMAAMAAAAAAAEAAAANAAMAAAACAAEAAAAOAAMAAAABAAEAAAAPAAMAAAAAAAEAAAAQAAMAAAACAAEAAAAAAAQAAAABAAMAAAABAAQAAAAAAAMAAAACAAQAAAACAAMAAAADAAQAAAABAAMAAAAEAAQAAAAAAAMAAAAFAAQAAAACAAMAAAAGAAQAAAABAAMAAAAHAAQAAAAAAAMAAAAIAAQAAAACAAMAAAAJAAQAAAABAAMAAAAKAAQAAAAAAAMAAAALAAQAAAACAAMAAAAMAAQAAAABAAMAAAANAAQAAAAAAAMAAAAOAAQAAAACAAMAAAAPAAQAAAABAAMAAAAQAAQAAAAAAAMAAAAAAAUAAAACAAAAAAABAAUAAAABAAAAAAACAAUAAAAAAAAAAAADAAUAAAACAAAAAAAEAAUAAAABAAAAAAAFAAUAAAAAAAAAAAAGAAUAAAACAAAAAAAHAAUAAAABAAAAAAAIAAUAAAAAAAAAAAAJAAUAAAACAAAAAAAKAAUAAAABAAAAAAALAAUAAAAAAAAAAAAMAAUAAAACAAAAAAANAAUAAAABAAAAAAAOAAUAAAAAAAAAAAAPAAUAAAACAAAAAAAQAAUAAAABAAAAAAA=")
-
-[node name="RakingWindowLight" type="Sprite2D" parent="Environment"]
-position = Vector2(0, 0)
-texture = ExtResource("daylight_seating")
+[node name="NearBulkhead" type="Sprite2D" parent="Environment"]
+position = Vector2(522, 640)
+texture = ExtResource("bulkhead")
 centered = false
+scale = Vector2(-1,-1)
 
-[node name="CarPanel" type="ColorRect" parent="Environment"]
-offset_left = 19
-offset_top = 2
-offset_right = 79
-offset_bottom = 20
-color = Color(0.18, 0.23, 0.27, 1)
+[node name="GangwayPlaque" type="ColorRect" parent="Environment"]
+offset_left = 271
+offset_top = 14
+offset_right = 372
+offset_bottom = 29
+color = Color(0.2667, 0.3529, 0.3843, 1)
 mouse_filter = 2
 
-[node name="Text" type="Label" parent="Environment/CarPanel"]
-offset_right = 60
-offset_bottom = 19
+[node name="Legend" type="Label" parent="Environment/GangwayPlaque"]
+offset_right = 101
+offset_bottom = 15
+mouse_filter = 2
 horizontal_alignment = 1
 vertical_alignment = 1
-mouse_filter = 2
-theme_override_colors/font_color = Color(0.97, 0.86, 0.61, 1)
-theme_override_fonts/font = ExtResource("Font")
+theme_override_fonts/font = ExtResource("Type")
 theme_override_font_sizes/font_size = 10
-text = "04   二等座"
+theme_override_colors/font_color = Color(0.94,0.91,0.76,1)
+text = "过道  ·  餐车 ›"
 
-[node name="Display" type="ColorRect" parent="Environment"]
-offset_left = 452
-offset_top = 2
-offset_right = 564
-offset_bottom = 20
-color = Color(0.18, 0.23, 0.27, 1)
-mouse_filter = 2
-
-[node name="Text" type="Label" parent="Environment/Display"]
-offset_right = 112
-offset_bottom = 19
-horizontal_alignment = 1
-vertical_alignment = 1
-mouse_filter = 2
-theme_override_colors/font_color = Color(0.97, 0.86, 0.61, 1)
-theme_override_fonts/font = ExtResource("Font")
-theme_override_font_sizes/font_size = 10
-text = "虹桥  ›  苏州"
-
-[node name="GangwayMark" type="ColorRect" parent="Environment"]
-offset_left = 574
-offset_top = 173
-offset_right = 616
-offset_bottom = 192
-color = Color(0.18, 0.23, 0.27, 1)
-mouse_filter = 2
-
-[node name="Text" type="Label" parent="Environment/GangwayMark"]
-offset_right = 42
-offset_bottom = 19
-horizontal_alignment = 1
-vertical_alignment = 1
-mouse_filter = 2
-theme_override_colors/font_color = Color(0.97, 0.86, 0.61, 1)
-theme_override_fonts/font = ExtResource("Font")
-theme_override_font_sizes/font_size = 10
-text = "餐车 ›"
-
-[node name="Row01" type="Node2D" parent="Environment"]
-position = Vector2(66, 0)
-
-[node name="SeatF" type="Sprite2D" parent="Environment/Row01"]
-position = Vector2(0, 127)
-texture = ExtResource("seat")
-centered = false
-
-[node name="LegsF" type="Sprite2D" parent="Environment/Row01"]
-position = Vector2(12, 155)
-texture = ExtResource("seated_legs")
-centered = false
-
-[node name="PassengerF" type="Sprite2D" parent="Environment/Row01"]
-position = Vector2(2, 115)
-texture = ExtResource("Cast")
-centered = false
-scale = Vector2(0.6, 0.6)
-region_enabled = true
-region_rect = Rect2(192, 96, 64, 66)
-region_filter_clip_enabled = true
-
-[node name="ArmrestF" type="Sprite2D" parent="Environment/Row01"]
-position = Vector2(0, 127)
-texture = ExtResource("armrest")
-centered = false
-
-[node name="SeatD" type="Sprite2D" parent="Environment/Row01"]
-position = Vector2(0, 152)
-texture = ExtResource("seat")
-centered = false
-
-[node name="ArmrestD" type="Sprite2D" parent="Environment/Row01"]
-position = Vector2(0, 152)
-texture = ExtResource("armrest")
-centered = false
-
-[node name="Row02" type="Node2D" parent="Environment"]
-position = Vector2(139, 0)
-
-[node name="SeatF" type="Sprite2D" parent="Environment/Row02"]
-position = Vector2(0, 127)
-texture = ExtResource("seat")
-centered = false
-
-[node name="ArmrestF" type="Sprite2D" parent="Environment/Row02"]
-position = Vector2(0, 127)
-texture = ExtResource("armrest")
-centered = false
-
-[node name="SeatD" type="Sprite2D" parent="Environment/Row02"]
-position = Vector2(0, 152)
-texture = ExtResource("seat")
-centered = false
-
-[node name="LegsD" type="Sprite2D" parent="Environment/Row02"]
-position = Vector2(12, 180)
-texture = ExtResource("seated_legs")
-centered = false
-
-[node name="PassengerD" type="Sprite2D" parent="Environment/Row02"]
-position = Vector2(2, 140)
-texture = ExtResource("Cast")
-centered = false
-scale = Vector2(0.6, 0.6)
-region_enabled = true
-region_rect = Rect2(192, 192, 64, 66)
-region_filter_clip_enabled = true
-
-[node name="ArmrestD" type="Sprite2D" parent="Environment/Row02"]
-position = Vector2(0, 152)
-texture = ExtResource("armrest")
-centered = false
-
-[node name="Row03" type="Node2D" parent="Environment"]
-position = Vector2(212, 0)
-
-[node name="SeatF" type="Sprite2D" parent="Environment/Row03"]
-position = Vector2(0, 127)
-texture = ExtResource("seat")
-centered = false
-
-[node name="ArmrestF" type="Sprite2D" parent="Environment/Row03"]
-position = Vector2(0, 127)
-texture = ExtResource("armrest")
-centered = false
-
-[node name="SeatD" type="Sprite2D" parent="Environment/Row03"]
-position = Vector2(0, 152)
-texture = ExtResource("seat")
-centered = false
-
-[node name="Row04" type="Node2D" parent="Environment"]
-position = Vector2(285, 0)
-
-[node name="SeatF" type="Sprite2D" parent="Environment/Row04"]
-position = Vector2(0, 127)
-texture = ExtResource("seat")
-centered = false
-
-[node name="LegsF" type="Sprite2D" parent="Environment/Row04"]
-position = Vector2(12, 155)
-texture = ExtResource("seated_legs")
-centered = false
-
-[node name="PassengerF" type="Sprite2D" parent="Environment/Row04"]
-position = Vector2(2, 115)
-texture = ExtResource("Cast")
-centered = false
-scale = Vector2(0.6, 0.6)
-region_enabled = true
-region_rect = Rect2(192, 288, 64, 66)
-region_filter_clip_enabled = true
-
-[node name="ArmrestF" type="Sprite2D" parent="Environment/Row04"]
-position = Vector2(0, 127)
-texture = ExtResource("armrest")
-centered = false
-
-[node name="SeatD" type="Sprite2D" parent="Environment/Row04"]
-position = Vector2(0, 152)
-texture = ExtResource("seat")
-centered = false
-
-[node name="ArmrestD" type="Sprite2D" parent="Environment/Row04"]
-position = Vector2(0, 152)
-texture = ExtResource("armrest")
-centered = false
-
-[node name="Row05" type="Node2D" parent="Environment"]
-position = Vector2(358, 0)
-
-[node name="SeatF" type="Sprite2D" parent="Environment/Row05"]
-position = Vector2(0, 127)
-texture = ExtResource("seat")
-centered = false
-
-[node name="ArmrestF" type="Sprite2D" parent="Environment/Row05"]
-position = Vector2(0, 127)
-texture = ExtResource("armrest")
-centered = false
-
-[node name="SeatD" type="Sprite2D" parent="Environment/Row05"]
-position = Vector2(0, 152)
-texture = ExtResource("seat")
-centered = false
-
-[node name="LegsD" type="Sprite2D" parent="Environment/Row05"]
-position = Vector2(12, 180)
-texture = ExtResource("seated_legs")
-centered = false
-
-[node name="PassengerD" type="Sprite2D" parent="Environment/Row05"]
-position = Vector2(2, 140)
-texture = ExtResource("Cast")
-centered = false
-scale = Vector2(0.6, 0.6)
-region_enabled = true
-region_rect = Rect2(192, 576, 64, 66)
-region_filter_clip_enabled = true
-
-[node name="ArmrestD" type="Sprite2D" parent="Environment/Row05"]
-position = Vector2(0, 152)
-texture = ExtResource("armrest")
-centered = false
-
-[node name="Row06" type="Node2D" parent="Environment"]
-position = Vector2(431, 0)
-
-[node name="SeatF" type="Sprite2D" parent="Environment/Row06"]
-position = Vector2(0, 127)
-texture = ExtResource("seat")
-centered = false
-
-[node name="ArmrestF" type="Sprite2D" parent="Environment/Row06"]
-position = Vector2(0, 127)
-texture = ExtResource("armrest")
-centered = false
-
-[node name="SeatD" type="Sprite2D" parent="Environment/Row06"]
-position = Vector2(0, 152)
-texture = ExtResource("seat")
-centered = false
-
-[node name="ArmrestD" type="Sprite2D" parent="Environment/Row06"]
-position = Vector2(0, 152)
-texture = ExtResource("armrest")
-centered = false
-
-[node name="Row07" type="Node2D" parent="Environment"]
-position = Vector2(504, 0)
-
-[node name="SeatF" type="Sprite2D" parent="Environment/Row07"]
-position = Vector2(0, 127)
-texture = ExtResource("seat")
-centered = false
-
-[node name="LegsF" type="Sprite2D" parent="Environment/Row07"]
-position = Vector2(12, 155)
-texture = ExtResource("seated_legs")
-centered = false
-
-[node name="PassengerF" type="Sprite2D" parent="Environment/Row07"]
-position = Vector2(2, 115)
-texture = ExtResource("Cast")
-centered = false
-scale = Vector2(0.6, 0.6)
-region_enabled = true
-region_rect = Rect2(192, 480, 64, 66)
-region_filter_clip_enabled = true
-
-[node name="ArmrestF" type="Sprite2D" parent="Environment/Row07"]
-position = Vector2(0, 127)
-texture = ExtResource("armrest")
-centered = false
-
-[node name="SeatD" type="Sprite2D" parent="Environment/Row07"]
-position = Vector2(0, 152)
-texture = ExtResource("seat")
-centered = false
-
-[node name="ArmrestD" type="Sprite2D" parent="Environment/Row07"]
-position = Vector2(0, 152)
-texture = ExtResource("armrest")
-centered = false
-
-[node name="SeatNumber4" type="ColorRect" parent="Environment"]
-offset_left = 66
-offset_top = 103
-offset_right = 106
-offset_bottom = 122
-color = Color(0.17, 0.24, 0.27, 0)
-mouse_filter = 2
-
-[node name="Text" type="Label" parent="Environment/SeatNumber4"]
-offset_right = 40
-offset_bottom = 19
-horizontal_alignment = 1
-vertical_alignment = 1
-mouse_filter = 2
-theme_override_colors/font_color = Color(0.23, 0.31, 0.31, 1)
-theme_override_fonts/font = ExtResource("Font")
-theme_override_font_sizes/font_size = 8
-text = "04 · D F"
-
-[node name="SeatNumber5" type="ColorRect" parent="Environment"]
-offset_left = 139
-offset_top = 103
-offset_right = 179
-offset_bottom = 122
-color = Color(0.17, 0.24, 0.27, 0)
-mouse_filter = 2
-
-[node name="Text" type="Label" parent="Environment/SeatNumber5"]
-offset_right = 40
-offset_bottom = 19
-horizontal_alignment = 1
-vertical_alignment = 1
-mouse_filter = 2
-theme_override_colors/font_color = Color(0.23, 0.31, 0.31, 1)
-theme_override_fonts/font = ExtResource("Font")
-theme_override_font_sizes/font_size = 8
-text = "05 · D F"
-
-[node name="SeatNumber6" type="ColorRect" parent="Environment"]
-offset_left = 212
-offset_top = 103
-offset_right = 252
-offset_bottom = 122
-color = Color(0.17, 0.24, 0.27, 0)
-mouse_filter = 2
-
-[node name="Text" type="Label" parent="Environment/SeatNumber6"]
-offset_right = 40
-offset_bottom = 19
-horizontal_alignment = 1
-vertical_alignment = 1
-mouse_filter = 2
-theme_override_colors/font_color = Color(0.23, 0.31, 0.31, 1)
-theme_override_fonts/font = ExtResource("Font")
-theme_override_font_sizes/font_size = 8
-text = "06 · D F"
-
-[node name="SeatNumber7" type="ColorRect" parent="Environment"]
-offset_left = 285
-offset_top = 103
-offset_right = 325
-offset_bottom = 122
-color = Color(0.17, 0.24, 0.27, 0)
-mouse_filter = 2
-
-[node name="Text" type="Label" parent="Environment/SeatNumber7"]
-offset_right = 40
-offset_bottom = 19
-horizontal_alignment = 1
-vertical_alignment = 1
-mouse_filter = 2
-theme_override_colors/font_color = Color(0.23, 0.31, 0.31, 1)
-theme_override_fonts/font = ExtResource("Font")
-theme_override_font_sizes/font_size = 8
-text = "07 · D F"
-
-[node name="SeatNumber8" type="ColorRect" parent="Environment"]
-offset_left = 358
-offset_top = 103
-offset_right = 398
-offset_bottom = 122
-color = Color(0.17, 0.24, 0.27, 0)
-mouse_filter = 2
-
-[node name="Text" type="Label" parent="Environment/SeatNumber8"]
-offset_right = 40
-offset_bottom = 19
-horizontal_alignment = 1
-vertical_alignment = 1
-mouse_filter = 2
-theme_override_colors/font_color = Color(0.23, 0.31, 0.31, 1)
-theme_override_fonts/font = ExtResource("Font")
-theme_override_font_sizes/font_size = 8
-text = "08 · D F"
-
-[node name="SeatNumber9" type="ColorRect" parent="Environment"]
-offset_left = 431
-offset_top = 103
-offset_right = 471
-offset_bottom = 122
-color = Color(0.17, 0.24, 0.27, 0)
-mouse_filter = 2
-
-[node name="Text" type="Label" parent="Environment/SeatNumber9"]
-offset_right = 40
-offset_bottom = 19
-horizontal_alignment = 1
-vertical_alignment = 1
-mouse_filter = 2
-theme_override_colors/font_color = Color(0.23, 0.31, 0.31, 1)
-theme_override_fonts/font = ExtResource("Font")
-theme_override_font_sizes/font_size = 8
-text = "09 · D F"
-
-[node name="SeatNumber10" type="ColorRect" parent="Environment"]
-offset_left = 504
-offset_top = 103
-offset_right = 544
-offset_bottom = 122
-color = Color(0.17, 0.24, 0.27, 0)
-mouse_filter = 2
-
-[node name="Text" type="Label" parent="Environment/SeatNumber10"]
-offset_right = 40
-offset_bottom = 19
-horizontal_alignment = 1
-vertical_alignment = 1
-mouse_filter = 2
-theme_override_colors/font_color = Color(0.23, 0.31, 0.31, 1)
-theme_override_fonts/font = ExtResource("Font")
-theme_override_font_sizes/font_size = 8
-text = "10 · D F"
+[node name="Foreground" type="Node2D" parent="."]
 
 [node name="DepthTraveller" type="Node2D" parent="."]
-script = ExtResource("Depth")
-
-[node name="SeatForeground" type="Node2D" parent="."]
-
-[node name="TicketSeatArmrest" type="Sprite2D" parent="SeatForeground"]
-position = Vector2(212, 152)
-texture = ExtResource("armrest")
-centered = false
-
-[node name="NearBank" type="Node2D" parent="."]
-
-[node name="Row01" type="Node2D" parent="NearBank"]
-position = Vector2(66, 0)
-
-[node name="SeatC" type="Sprite2D" parent="NearBank/Row01"]
-position = Vector2(0, 237)
-texture = ExtResource("seat")
-centered = false
-
-[node name="ArmrestC" type="Sprite2D" parent="NearBank/Row01"]
-position = Vector2(0, 237)
-texture = ExtResource("armrest")
-centered = false
-
-[node name="SeatB" type="Sprite2D" parent="NearBank/Row01"]
-position = Vector2(0, 257)
-texture = ExtResource("seat")
-centered = false
-
-[node name="ArmrestB" type="Sprite2D" parent="NearBank/Row01"]
-position = Vector2(0, 257)
-texture = ExtResource("armrest")
-centered = false
-
-[node name="SeatA" type="Sprite2D" parent="NearBank/Row01"]
-position = Vector2(0, 277)
-texture = ExtResource("seat")
-centered = false
-
-[node name="ArmrestA" type="Sprite2D" parent="NearBank/Row01"]
-position = Vector2(0, 277)
-texture = ExtResource("armrest")
-centered = false
-
-[node name="Row02" type="Node2D" parent="NearBank"]
-position = Vector2(139, 0)
-
-[node name="SeatC" type="Sprite2D" parent="NearBank/Row02"]
-position = Vector2(0, 237)
-texture = ExtResource("seat")
-centered = false
-
-[node name="ArmrestC" type="Sprite2D" parent="NearBank/Row02"]
-position = Vector2(0, 237)
-texture = ExtResource("armrest")
-centered = false
-
-[node name="SeatB" type="Sprite2D" parent="NearBank/Row02"]
-position = Vector2(0, 257)
-texture = ExtResource("seat")
-centered = false
-
-[node name="LegsB" type="Sprite2D" parent="NearBank/Row02"]
-position = Vector2(12, 285)
-texture = ExtResource("seated_legs")
-centered = false
-
-[node name="PassengerB" type="Sprite2D" parent="NearBank/Row02"]
-position = Vector2(2, 245)
-texture = ExtResource("Cast")
-centered = false
-scale = Vector2(0.6, 0.6)
-region_enabled = true
-region_rect = Rect2(192, 384, 64, 66)
-region_filter_clip_enabled = true
-
-[node name="ArmrestB" type="Sprite2D" parent="NearBank/Row02"]
-position = Vector2(0, 257)
-texture = ExtResource("armrest")
-centered = false
-
-[node name="SeatA" type="Sprite2D" parent="NearBank/Row02"]
-position = Vector2(0, 277)
-texture = ExtResource("seat")
-centered = false
-
-[node name="ArmrestA" type="Sprite2D" parent="NearBank/Row02"]
-position = Vector2(0, 277)
-texture = ExtResource("armrest")
-centered = false
-
-[node name="Row03" type="Node2D" parent="NearBank"]
-position = Vector2(212, 0)
-
-[node name="SeatC" type="Sprite2D" parent="NearBank/Row03"]
-position = Vector2(0, 237)
-texture = ExtResource("seat")
-centered = false
-
-[node name="ArmrestC" type="Sprite2D" parent="NearBank/Row03"]
-position = Vector2(0, 237)
-texture = ExtResource("armrest")
-centered = false
-
-[node name="SeatB" type="Sprite2D" parent="NearBank/Row03"]
-position = Vector2(0, 257)
-texture = ExtResource("seat")
-centered = false
-
-[node name="ArmrestB" type="Sprite2D" parent="NearBank/Row03"]
-position = Vector2(0, 257)
-texture = ExtResource("armrest")
-centered = false
-
-[node name="SeatA" type="Sprite2D" parent="NearBank/Row03"]
-position = Vector2(0, 277)
-texture = ExtResource("seat")
-centered = false
-
-[node name="ArmrestA" type="Sprite2D" parent="NearBank/Row03"]
-position = Vector2(0, 277)
-texture = ExtResource("armrest")
-centered = false
-
-[node name="Row04" type="Node2D" parent="NearBank"]
-position = Vector2(285, 0)
-
-[node name="SeatC" type="Sprite2D" parent="NearBank/Row04"]
-position = Vector2(0, 237)
-texture = ExtResource("seat")
-centered = false
-
-[node name="ArmrestC" type="Sprite2D" parent="NearBank/Row04"]
-position = Vector2(0, 237)
-texture = ExtResource("armrest")
-centered = false
-
-[node name="SeatB" type="Sprite2D" parent="NearBank/Row04"]
-position = Vector2(0, 257)
-texture = ExtResource("seat")
-centered = false
-
-[node name="ArmrestB" type="Sprite2D" parent="NearBank/Row04"]
-position = Vector2(0, 257)
-texture = ExtResource("armrest")
-centered = false
-
-[node name="SeatA" type="Sprite2D" parent="NearBank/Row04"]
-position = Vector2(0, 277)
-texture = ExtResource("seat")
-centered = false
-
-[node name="ArmrestA" type="Sprite2D" parent="NearBank/Row04"]
-position = Vector2(0, 277)
-texture = ExtResource("armrest")
-centered = false
-
-[node name="Row05" type="Node2D" parent="NearBank"]
-position = Vector2(358, 0)
-
-[node name="SeatC" type="Sprite2D" parent="NearBank/Row05"]
-position = Vector2(0, 237)
-texture = ExtResource("seat")
-centered = false
-
-[node name="LegsC" type="Sprite2D" parent="NearBank/Row05"]
-position = Vector2(12, 265)
-texture = ExtResource("seated_legs")
-centered = false
-
-[node name="PassengerC" type="Sprite2D" parent="NearBank/Row05"]
-position = Vector2(2, 225)
-texture = ExtResource("Cast")
-centered = false
-scale = Vector2(0.6, 0.6)
-region_enabled = true
-region_rect = Rect2(192, 96, 64, 66)
-region_filter_clip_enabled = true
-
-[node name="ArmrestC" type="Sprite2D" parent="NearBank/Row05"]
-position = Vector2(0, 237)
-texture = ExtResource("armrest")
-centered = false
-
-[node name="SeatB" type="Sprite2D" parent="NearBank/Row05"]
-position = Vector2(0, 257)
-texture = ExtResource("seat")
-centered = false
-
-[node name="ArmrestB" type="Sprite2D" parent="NearBank/Row05"]
-position = Vector2(0, 257)
-texture = ExtResource("armrest")
-centered = false
-
-[node name="SeatA" type="Sprite2D" parent="NearBank/Row05"]
-position = Vector2(0, 277)
-texture = ExtResource("seat")
-centered = false
-
-[node name="ArmrestA" type="Sprite2D" parent="NearBank/Row05"]
-position = Vector2(0, 277)
-texture = ExtResource("armrest")
-centered = false
-
-[node name="Row06" type="Node2D" parent="NearBank"]
-position = Vector2(431, 0)
-
-[node name="SeatC" type="Sprite2D" parent="NearBank/Row06"]
-position = Vector2(0, 237)
-texture = ExtResource("seat")
-centered = false
-
-[node name="ArmrestC" type="Sprite2D" parent="NearBank/Row06"]
-position = Vector2(0, 237)
-texture = ExtResource("armrest")
-centered = false
-
-[node name="SeatB" type="Sprite2D" parent="NearBank/Row06"]
-position = Vector2(0, 257)
-texture = ExtResource("seat")
-centered = false
-
-[node name="ArmrestB" type="Sprite2D" parent="NearBank/Row06"]
-position = Vector2(0, 257)
-texture = ExtResource("armrest")
-centered = false
-
-[node name="SeatA" type="Sprite2D" parent="NearBank/Row06"]
-position = Vector2(0, 277)
-texture = ExtResource("seat")
-centered = false
-
-[node name="LegsA" type="Sprite2D" parent="NearBank/Row06"]
-position = Vector2(12, 305)
-texture = ExtResource("seated_legs")
-centered = false
-
-[node name="PassengerA" type="Sprite2D" parent="NearBank/Row06"]
-position = Vector2(2, 265)
-texture = ExtResource("Cast")
-centered = false
-scale = Vector2(0.6, 0.6)
-region_enabled = true
-region_rect = Rect2(192, 480, 64, 66)
-region_filter_clip_enabled = true
-
-[node name="ArmrestA" type="Sprite2D" parent="NearBank/Row06"]
-position = Vector2(0, 277)
-texture = ExtResource("armrest")
-centered = false
-
-[node name="Row07" type="Node2D" parent="NearBank"]
-position = Vector2(504, 0)
-
-[node name="SeatC" type="Sprite2D" parent="NearBank/Row07"]
-position = Vector2(0, 237)
-texture = ExtResource("seat")
-centered = false
-
-[node name="ArmrestC" type="Sprite2D" parent="NearBank/Row07"]
-position = Vector2(0, 237)
-texture = ExtResource("armrest")
-centered = false
-
-[node name="SeatB" type="Sprite2D" parent="NearBank/Row07"]
-position = Vector2(0, 257)
-texture = ExtResource("seat")
-centered = false
-
-[node name="ArmrestB" type="Sprite2D" parent="NearBank/Row07"]
-position = Vector2(0, 257)
-texture = ExtResource("armrest")
-centered = false
-
-[node name="SeatA" type="Sprite2D" parent="NearBank/Row07"]
-position = Vector2(0, 277)
-texture = ExtResource("seat")
-centered = false
-
-[node name="ArmrestA" type="Sprite2D" parent="NearBank/Row07"]
-position = Vector2(0, 277)
-texture = ExtResource("armrest")
-centered = false
-
-[node name="NPCs" type="Node2D" parent="."]
+script = ExtResource("Traveller")
 
 [node name="Collisions" type="Node2D" parent="."]
 
-[node name="SpawnPoints" type="Node2D" parent="."]
+[node name="NPCs" type="Node2D" parent="."]
 
-[node name="express" type="Marker2D" parent="SpawnPoints"]
-position = Vector2(89, 232)
+[node name="Interactions" type="Node2D" parent="."]
+
+[node name="SpawnPoints" type="Node2D" parent="."]
 
 [node name="Objectives" type="Node2D" parent="."]
 
 [node name="Exits" type="Node2D" parent="."]
 
-[node name="Interactions" type="Node2D" parent="."]
+[node name="LeftShell" type="StaticBody2D" parent="Collisions"]
+position = Vector2(66.0,320.0)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/LeftShell"]
+shape = SubResource("BoxLeftShell")
+
+[node name="RightShell" type="StaticBody2D" parent="Collisions"]
+position = Vector2(575.5,320.0)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/RightShell"]
+shape = SubResource("BoxRightShell")
+
+[node name="Row03" type="Node2D" parent="Environment"]
+
+[node name="SeatA" type="Sprite2D" parent="Environment/Row03"]
+position = Vector2(139, 71)
+texture = ExtResource("facing_seat")
+centered = false
+
+[node name="SeatB" type="Sprite2D" parent="Environment/Row03"]
+position = Vector2(188, 71)
+texture = ExtResource("facing_seat")
+centered = false
+
+[node name="SeatC" type="Sprite2D" parent="Environment/Row03"]
+position = Vector2(237, 71)
+texture = ExtResource("facing_seat")
+centered = false
+
+[node name="SeatD" type="Sprite2D" parent="Environment/Row03"]
+position = Vector2(391, 71)
+texture = ExtResource("facing_seat")
+centered = false
+
+[node name="SeatF" type="Sprite2D" parent="Environment/Row03"]
+position = Vector2(440, 71)
+texture = ExtResource("facing_seat")
+centered = false
+
+[node name="SeatFLap" type="Sprite2D" parent="Environment/Row03"]
+position = Vector2(449, 99)
+texture = ExtResource("lap")
+centered = false
+
+[node name="SeatFGuest" type="Sprite2D" parent="Environment/Row03"]
+position = Vector2(441,60)
+centered = false
+texture = ExtResource("Cast")
+scale = Vector2(0.64,0.64)
+region_enabled = true
+region_rect = Rect2(0,384,64,65)
+region_filter_clip_enabled = true
+
+[node name="SeatFArms" type="Sprite2D" parent="Environment/Row03"]
+position = Vector2(440, 71)
+texture = ExtResource("facing_arms")
+centered = false
+
+[node name="NumberPlaque" type="ColorRect" parent="Environment/Row03"]
+offset_left = 285
+offset_top = 86
+offset_right = 309
+offset_bottom = 101
+color = Color(0.2667, 0.3529, 0.3843, 1)
+mouse_filter = 2
+
+[node name="Legend" type="Label" parent="Environment/Row03/NumberPlaque"]
+offset_right = 24
+offset_bottom = 15
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("Type")
+theme_override_font_sizes/font_size = 9
+theme_override_colors/font_color = Color(0.94,0.91,0.76,1)
+text = "03"
+
+[node name="Row04" type="Node2D" parent="Environment"]
+
+[node name="SeatA" type="Sprite2D" parent="Environment/Row04"]
+position = Vector2(139, 148)
+texture = ExtResource("facing_seat")
+centered = false
+
+[node name="SeatB" type="Sprite2D" parent="Environment/Row04"]
+position = Vector2(188, 148)
+texture = ExtResource("facing_seat")
+centered = false
+
+[node name="SeatBLap" type="Sprite2D" parent="Environment/Row04"]
+position = Vector2(197, 176)
+texture = ExtResource("lap")
+centered = false
+
+[node name="SeatBGuest" type="Sprite2D" parent="Environment/Row04"]
+position = Vector2(189,137)
+centered = false
+texture = ExtResource("Cast")
+scale = Vector2(0.64,0.64)
+region_enabled = true
+region_rect = Rect2(0,576,64,65)
+region_filter_clip_enabled = true
+
+[node name="SeatBArms" type="Sprite2D" parent="Environment/Row04"]
+position = Vector2(188, 148)
+texture = ExtResource("facing_arms")
+centered = false
+
+[node name="SeatC" type="Sprite2D" parent="Environment/Row04"]
+position = Vector2(237, 148)
+texture = ExtResource("facing_seat")
+centered = false
+
+[node name="SeatD" type="Sprite2D" parent="Environment/Row04"]
+position = Vector2(391, 148)
+texture = ExtResource("facing_seat")
+centered = false
+
+[node name="SeatF" type="Sprite2D" parent="Environment/Row04"]
+position = Vector2(440, 148)
+texture = ExtResource("facing_seat")
+centered = false
+
+[node name="NumberPlaque" type="ColorRect" parent="Environment/Row04"]
+offset_left = 285
+offset_top = 163
+offset_right = 309
+offset_bottom = 178
+color = Color(0.2667, 0.3529, 0.3843, 1)
+mouse_filter = 2
+
+[node name="Legend" type="Label" parent="Environment/Row04/NumberPlaque"]
+offset_right = 24
+offset_bottom = 15
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("Type")
+theme_override_font_sizes/font_size = 9
+theme_override_colors/font_color = Color(0.94,0.91,0.76,1)
+text = "04"
+
+[node name="Row05" type="Node2D" parent="Environment"]
+
+[node name="SeatA" type="Sprite2D" parent="Environment/Row05"]
+position = Vector2(139, 225)
+texture = ExtResource("facing_seat")
+centered = false
+
+[node name="SeatALap" type="Sprite2D" parent="Environment/Row05"]
+position = Vector2(148, 253)
+texture = ExtResource("lap")
+centered = false
+
+[node name="SeatAGuest" type="Sprite2D" parent="Environment/Row05"]
+position = Vector2(140,214)
+centered = false
+texture = ExtResource("Cast")
+scale = Vector2(0.64,0.64)
+region_enabled = true
+region_rect = Rect2(0,480,64,65)
+region_filter_clip_enabled = true
+
+[node name="SeatAArms" type="Sprite2D" parent="Environment/Row05"]
+position = Vector2(139, 225)
+texture = ExtResource("facing_arms")
+centered = false
+
+[node name="SeatB" type="Sprite2D" parent="Environment/Row05"]
+position = Vector2(188, 225)
+texture = ExtResource("facing_seat")
+centered = false
+
+[node name="SeatC" type="Sprite2D" parent="Environment/Row05"]
+position = Vector2(237, 225)
+texture = ExtResource("facing_seat")
+centered = false
+
+[node name="SeatD" type="Sprite2D" parent="Environment/Row05"]
+position = Vector2(391, 225)
+texture = ExtResource("facing_seat")
+centered = false
+
+[node name="SeatDLap" type="Sprite2D" parent="Environment/Row05"]
+position = Vector2(400, 253)
+texture = ExtResource("lap")
+centered = false
+
+[node name="SeatDGuest" type="Sprite2D" parent="Environment/Row05"]
+position = Vector2(392,214)
+centered = false
+texture = ExtResource("Cast")
+scale = Vector2(0.64,0.64)
+region_enabled = true
+region_rect = Rect2(0,96,64,65)
+region_filter_clip_enabled = true
+
+[node name="SeatDArms" type="Sprite2D" parent="Environment/Row05"]
+position = Vector2(391, 225)
+texture = ExtResource("facing_arms")
+centered = false
+
+[node name="SeatF" type="Sprite2D" parent="Environment/Row05"]
+position = Vector2(440, 225)
+texture = ExtResource("facing_seat")
+centered = false
+
+[node name="NumberPlaque" type="ColorRect" parent="Environment/Row05"]
+offset_left = 285
+offset_top = 240
+offset_right = 309
+offset_bottom = 255
+color = Color(0.2667, 0.3529, 0.3843, 1)
+mouse_filter = 2
+
+[node name="Legend" type="Label" parent="Environment/Row05/NumberPlaque"]
+offset_right = 24
+offset_bottom = 15
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("Type")
+theme_override_font_sizes/font_size = 9
+theme_override_colors/font_color = Color(0.94,0.91,0.76,1)
+text = "05"
+
+[node name="Row06" type="Node2D" parent="Environment"]
+
+[node name="SeatA" type="Sprite2D" parent="Environment/Row06"]
+position = Vector2(139, 302)
+texture = ExtResource("facing_seat")
+centered = false
+
+[node name="SeatB" type="Sprite2D" parent="Environment/Row06"]
+position = Vector2(188, 302)
+texture = ExtResource("facing_seat")
+centered = false
+
+[node name="SeatBLap" type="Sprite2D" parent="Environment/Row06"]
+position = Vector2(197, 330)
+texture = ExtResource("lap")
+centered = false
+
+[node name="SeatBGuest" type="Sprite2D" parent="Environment/Row06"]
+position = Vector2(189,291)
+centered = false
+texture = ExtResource("Cast")
+scale = Vector2(0.64,0.64)
+region_enabled = true
+region_rect = Rect2(0,288,64,65)
+region_filter_clip_enabled = true
+
+[node name="SeatBArms" type="Sprite2D" parent="Environment/Row06"]
+position = Vector2(188, 302)
+texture = ExtResource("facing_arms")
+centered = false
+
+[node name="SeatC" type="Sprite2D" parent="Environment/Row06"]
+position = Vector2(237, 302)
+texture = ExtResource("facing_seat")
+centered = false
+
+[node name="SeatD" type="Sprite2D" parent="Environment/Row06"]
+position = Vector2(391, 302)
+texture = ExtResource("facing_seat")
+centered = false
+
+[node name="SeatDArms" type="Sprite2D" parent="Foreground"]
+position = Vector2(391, 302)
+texture = ExtResource("facing_arms")
+centered = false
+
+[node name="SeatF" type="Sprite2D" parent="Environment/Row06"]
+position = Vector2(440, 302)
+texture = ExtResource("facing_seat")
+centered = false
+
+[node name="NumberPlaque" type="ColorRect" parent="Environment/Row06"]
+offset_left = 285
+offset_top = 317
+offset_right = 309
+offset_bottom = 332
+color = Color(0.2667, 0.3529, 0.3843, 1)
+mouse_filter = 2
+
+[node name="Legend" type="Label" parent="Environment/Row06/NumberPlaque"]
+offset_right = 24
+offset_bottom = 15
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("Type")
+theme_override_font_sizes/font_size = 9
+theme_override_colors/font_color = Color(0.94,0.91,0.76,1)
+text = "06"
+
+[node name="SeatTagPlaque" type="ColorRect" parent="Environment/Row06"]
+offset_left = 389
+offset_top = 357
+offset_right = 421
+offset_bottom = 372
+color = Color(0.2667, 0.3529, 0.3843, 1)
+mouse_filter = 2
+
+[node name="Legend" type="Label" parent="Environment/Row06/SeatTagPlaque"]
+offset_right = 32
+offset_bottom = 15
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("Type")
+theme_override_font_sizes/font_size = 9
+theme_override_colors/font_color = Color(0.94,0.91,0.76,1)
+text = "06D"
+
+[node name="Row07" type="Node2D" parent="Environment"]
+
+[node name="SeatA" type="Sprite2D" parent="Environment/Row07"]
+position = Vector2(139, 379)
+texture = ExtResource("facing_seat")
+centered = false
+
+[node name="SeatB" type="Sprite2D" parent="Environment/Row07"]
+position = Vector2(188, 379)
+texture = ExtResource("facing_seat")
+centered = false
+
+[node name="SeatC" type="Sprite2D" parent="Environment/Row07"]
+position = Vector2(237, 379)
+texture = ExtResource("facing_seat")
+centered = false
+
+[node name="SeatD" type="Sprite2D" parent="Environment/Row07"]
+position = Vector2(391, 379)
+texture = ExtResource("facing_seat")
+centered = false
+
+[node name="SeatF" type="Sprite2D" parent="Environment/Row07"]
+position = Vector2(440, 379)
+texture = ExtResource("facing_seat")
+centered = false
+
+[node name="SeatFLap" type="Sprite2D" parent="Environment/Row07"]
+position = Vector2(449, 407)
+texture = ExtResource("lap")
+centered = false
+
+[node name="SeatFGuest" type="Sprite2D" parent="Environment/Row07"]
+position = Vector2(441,368)
+centered = false
+texture = ExtResource("Cast")
+scale = Vector2(0.64,0.64)
+region_enabled = true
+region_rect = Rect2(0,0,64,65)
+region_filter_clip_enabled = true
+
+[node name="SeatFArms" type="Sprite2D" parent="Environment/Row07"]
+position = Vector2(440, 379)
+texture = ExtResource("facing_arms")
+centered = false
+
+[node name="NumberPlaque" type="ColorRect" parent="Environment/Row07"]
+offset_left = 285
+offset_top = 394
+offset_right = 309
+offset_bottom = 409
+color = Color(0.2667, 0.3529, 0.3843, 1)
+mouse_filter = 2
+
+[node name="Legend" type="Label" parent="Environment/Row07/NumberPlaque"]
+offset_right = 24
+offset_bottom = 15
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("Type")
+theme_override_font_sizes/font_size = 9
+theme_override_colors/font_color = Color(0.94,0.91,0.76,1)
+text = "07"
+
+[node name="Row08" type="Node2D" parent="Environment"]
+
+[node name="SeatA" type="Sprite2D" parent="Environment/Row08"]
+position = Vector2(139, 456)
+texture = ExtResource("facing_seat")
+centered = false
+
+[node name="SeatB" type="Sprite2D" parent="Environment/Row08"]
+position = Vector2(188, 456)
+texture = ExtResource("facing_seat")
+centered = false
+
+[node name="SeatC" type="Sprite2D" parent="Environment/Row08"]
+position = Vector2(237, 456)
+texture = ExtResource("facing_seat")
+centered = false
+
+[node name="SeatCLap" type="Sprite2D" parent="Environment/Row08"]
+position = Vector2(246, 484)
+texture = ExtResource("lap")
+centered = false
+
+[node name="SeatCGuest" type="Sprite2D" parent="Environment/Row08"]
+position = Vector2(238,445)
+centered = false
+texture = ExtResource("Cast")
+scale = Vector2(0.64,0.64)
+region_enabled = true
+region_rect = Rect2(0,480,64,65)
+region_filter_clip_enabled = true
+
+[node name="SeatCArms" type="Sprite2D" parent="Environment/Row08"]
+position = Vector2(237, 456)
+texture = ExtResource("facing_arms")
+centered = false
+
+[node name="SeatD" type="Sprite2D" parent="Environment/Row08"]
+position = Vector2(391, 456)
+texture = ExtResource("facing_seat")
+centered = false
+
+[node name="SeatF" type="Sprite2D" parent="Environment/Row08"]
+position = Vector2(440, 456)
+texture = ExtResource("facing_seat")
+centered = false
+
+[node name="NumberPlaque" type="ColorRect" parent="Environment/Row08"]
+offset_left = 285
+offset_top = 471
+offset_right = 309
+offset_bottom = 486
+color = Color(0.2667, 0.3529, 0.3843, 1)
+mouse_filter = 2
+
+[node name="Legend" type="Label" parent="Environment/Row08/NumberPlaque"]
+offset_right = 24
+offset_bottom = 15
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("Type")
+theme_override_font_sizes/font_size = 9
+theme_override_colors/font_color = Color(0.94,0.91,0.76,1)
+text = "08"
+
+[node name="Row09" type="Node2D" parent="Environment"]
+
+[node name="SeatA" type="Sprite2D" parent="Environment/Row09"]
+position = Vector2(139, 533)
+texture = ExtResource("facing_seat")
+centered = false
+
+[node name="SeatALap" type="Sprite2D" parent="Environment/Row09"]
+position = Vector2(148, 561)
+texture = ExtResource("lap")
+centered = false
+
+[node name="SeatAGuest" type="Sprite2D" parent="Environment/Row09"]
+position = Vector2(140,522)
+centered = false
+texture = ExtResource("Cast")
+scale = Vector2(0.64,0.64)
+region_enabled = true
+region_rect = Rect2(0,192,64,65)
+region_filter_clip_enabled = true
+
+[node name="SeatAArms" type="Sprite2D" parent="Environment/Row09"]
+position = Vector2(139, 533)
+texture = ExtResource("facing_arms")
+centered = false
+
+[node name="SeatB" type="Sprite2D" parent="Environment/Row09"]
+position = Vector2(188, 533)
+texture = ExtResource("facing_seat")
+centered = false
+
+[node name="SeatC" type="Sprite2D" parent="Environment/Row09"]
+position = Vector2(237, 533)
+texture = ExtResource("facing_seat")
+centered = false
+
+[node name="SeatD" type="Sprite2D" parent="Environment/Row09"]
+position = Vector2(391, 533)
+texture = ExtResource("facing_seat")
+centered = false
+
+[node name="SeatDLap" type="Sprite2D" parent="Environment/Row09"]
+position = Vector2(400, 561)
+texture = ExtResource("lap")
+centered = false
+
+[node name="SeatDGuest" type="Sprite2D" parent="Environment/Row09"]
+position = Vector2(392,522)
+centered = false
+texture = ExtResource("Cast")
+scale = Vector2(0.64,0.64)
+region_enabled = true
+region_rect = Rect2(0,576,64,65)
+region_filter_clip_enabled = true
+
+[node name="SeatDArms" type="Sprite2D" parent="Environment/Row09"]
+position = Vector2(391, 533)
+texture = ExtResource("facing_arms")
+centered = false
+
+[node name="SeatF" type="Sprite2D" parent="Environment/Row09"]
+position = Vector2(440, 533)
+texture = ExtResource("facing_seat")
+centered = false
+
+[node name="NumberPlaque" type="ColorRect" parent="Environment/Row09"]
+offset_left = 285
+offset_top = 548
+offset_right = 309
+offset_bottom = 563
+color = Color(0.2667, 0.3529, 0.3843, 1)
+mouse_filter = 2
+
+[node name="Legend" type="Label" parent="Environment/Row09/NumberPlaque"]
+offset_right = 24
+offset_bottom = 15
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("Type")
+theme_override_font_sizes/font_size = 9
+theme_override_colors/font_color = Color(0.94,0.91,0.76,1)
+text = "09"
+
+[node name="PortSeatBank" type="StaticBody2D" parent="Collisions"]
+position = Vector2(208.0,316.0)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/PortSeatBank"]
+shape = SubResource("BoxPortSeatBank")
+
+[node name="StarboardSeatBank" type="StaticBody2D" parent="Collisions"]
+position = Vector2(451.5,316.0)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/StarboardSeatBank"]
+shape = SubResource("BoxStarboardSeatBank")
+
+[node name="CoachThreePlaque" type="ColorRect" parent="Environment"]
+offset_left = 145
+offset_top = 13
+offset_right = 251
+offset_bottom = 28
+color = Color(0.2667, 0.3529, 0.3843, 1)
+mouse_filter = 2
+
+[node name="Legend" type="Label" parent="Environment/CoachThreePlaque"]
+offset_right = 106
+offset_bottom = 15
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("Type")
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.94,0.91,0.76,1)
+text = "03  ·  二等座"
+
+[node name="DestinationPlaque" type="ColorRect" parent="Environment"]
+offset_left = 398
+offset_top = 13
+offset_right = 506
+offset_bottom = 28
+color = Color(0.2667, 0.3529, 0.3843, 1)
+mouse_filter = 2
+
+[node name="Legend" type="Label" parent="Environment/DestinationPlaque"]
+offset_right = 108
+offset_bottom = 15
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("Type")
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.94,0.91,0.76,1)
+text = "上海虹桥 › 苏州"
 
 [node name="Seat" type="Marker2D" parent="Interactions"]
-position = Vector2(239, 222)
+position = Vector2(378,335)
 
 [node name="SeatPose" type="Marker2D" parent="Interactions"]
-position = Vector2(212, 152)
+position = Vector2(391,302)
 
 [node name="ToVestibule" type="Marker2D" parent="Interactions"]
-position = Vector2(600, 234)
+position = Vector2(337,44)
+
+[node name="express" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(336,576)
 
 [node name="express" type="Marker2D" parent="Objectives"]
-position = Vector2(600, 234)
+position = Vector2(337,44)
 
 [node name="Discoveries" type="Node2D" parent="."]
 
-[node name="Chair0" parent="Discoveries" instance=ExtResource("InteractionBubble")]
-position = Vector2(88, 151)
+[node name="Chair0" parent="Discoveries" instance=ExtResource("Bubble")]
+position = Vector2(265,91)
 vocabulary_word = "椅子"
-interaction_offset = Vector2(0, 73)
+interaction_offset = Vector2(34,29)
 room_keys = PackedStringArray("day_express")
 
-[node name="Chair1" parent="Discoveries" instance=ExtResource("InteractionBubble")]
-position = Vector2(338, 151)
+[node name="Chair1" parent="Discoveries" instance=ExtResource("Bubble")]
+position = Vector2(265,396)
 vocabulary_word = "椅子"
-interaction_offset = Vector2(0, 73)
+interaction_offset = Vector2(34,29)
 room_keys = PackedStringArray("day_express")
 
-[node name="Chair2" parent="Discoveries" instance=ExtResource("InteractionBubble")]
-position = Vector2(487, 151)
+[node name="Chair2" parent="Discoveries" instance=ExtResource("Bubble")]
+position = Vector2(265,483)
 vocabulary_word = "椅子"
-interaction_offset = Vector2(0, 73)
+interaction_offset = Vector2(34,29)
 room_keys = PackedStringArray("day_express")

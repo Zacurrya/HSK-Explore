@@ -207,8 +207,6 @@ func tick(delta: float) -> void:
 		next = game.art.hongqiao.move(game.art.feet,(game.art.feet+velocity*delta).clamp(Vector2(22,213),Vector2(game.art.limit(),604)))
 		if next==game.art.feet:
 			game.destination = Vector2.ZERO
-	if ExpressTrip.authored(game):
-		next = next.clamp(ExpressTrip.AISLE.position,ExpressTrip.AISLE.end)
 	if game.art.room in ["day_street","day_cycle"]:
 		next.y = maxf(251,next.y)
 	if game.art.room in game.art.day.walks.rooms:
@@ -307,7 +305,7 @@ func handle_input(event: InputEvent) -> void:
 	elif event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_V:
 		game._book()
 	elif (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT) or (
-			event is InputEventScreenTouch and event.pressed and (ExpressTrip.authored(game) or game.art.room in ["S02","S02-water","day_welcome","day_documents","day_claim","S03","S04","S05","S07","maglev_longyang_platform","S09-night-street","day_yuyuan_bazaar","day_lujiazui","day_pearl_forecourt","day_pearl_lobby","day_pearl_deck","day_canal","day_suzhou_garden","day_suzhou_pond","day_station_rank"])):
+			event is InputEventScreenTouch and event.pressed and (ExpressTrip.authored(game) or game.art.room in ["S02","S02-water","day_welcome","day_documents","day_claim","S03","S04","S05","S07","maglev_longyang_platform","S09-night-street","day_yuyuan_bazaar","day_lujiazui","day_pearl_forecourt","day_pearl_lobby","day_pearl_deck","day_canal","day_suzhou_garden","day_suzhou_pond","day_station_rank","day_rail_platform"])):
 		corridor_detour.clear()
 		var point: Vector2 = game.get_global_transform_with_canvas().affine_inverse()*event.position + Vector2(game.art.scroll(),game.art.vertical_scroll())
 		var aisle := _bridge_aisle()

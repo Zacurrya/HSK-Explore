@@ -1,330 +1,443 @@
-[gd_scene format=3]
-[ext_resource type="Texture2D" path="res://assets/art/props/express_coach/buffet_screen.png" id="buffet_screen"]
-[ext_resource type="Texture2D" path="res://assets/art/props/express_coach/daylight_buffet.png" id="daylight_buffet"]
-[ext_resource type="Texture2D" path="res://assets/art/props/express_coach/buffet_front.png" id="buffet_front"]
-
-
-[ext_resource type="TileSet" path="res://assets/tilesets/express_car_tiles.tres" id="DeckTiles"]
-
-[ext_resource type="Texture2D" path="res://assets/art/backgrounds/hongqiao_suzhou_rail_dusk.png" id="Outside"]
-[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="Font"]
+[gd_scene format=3 uid="uid://cce3gqwd2s36m"]
+[ext_resource type="TileSet" path="res://assets/tilesets/express_bays.tres" id="Tiles"]
+[ext_resource type="Texture2D" path="res://assets/art/props/express_coach/bay/liner.png" id="liner"]
+[ext_resource type="Texture2D" path="res://assets/art/props/express_coach/bay/bulkhead.png" id="bulkhead"]
+[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="Type"]
+[ext_resource type="Script" path="res://scripts/chapter_03_suzhou/express_traveller.gd" id="Traveller"]
+[ext_resource type="Texture2D" path="res://assets/art/props/express_coach/bay/inner_wall.png" id="inner_wall"]
+[ext_resource type="Texture2D" path="res://assets/art/props/express_coach/bay/galley.png" id="galley"]
+[ext_resource type="Texture2D" path="res://assets/art/props/express_coach/bay/urn.png" id="urn"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Cast"]
-[ext_resource type="Script" path="res://scripts/chapter_03_suzhou/express_traveller.gd" id="Depth"]
-[ext_resource type="Texture2D" path="res://assets/art/props/express_coach/service_shell.png" id="service_shell"]
-[ext_resource type="Texture2D" path="res://assets/art/props/express_coach/service_back.png" id="service_back"]
-[ext_resource type="Texture2D" path="res://assets/art/props/express_coach/service_counter.png" id="service_counter"]
-[ext_resource type="Texture2D" path="res://assets/art/props/express_coach/seat.png" id="seat"]
-[ext_resource type="Texture2D" path="res://assets/art/props/express_coach/armrest.png" id="armrest"]
-[ext_resource type="Texture2D" path="res://assets/art/props/express_coach/seated_legs.png" id="seated_legs"]
-[ext_resource type="Texture2D" path="res://assets/art/props/express_coach/folding_table.png" id="folding_table"]
+[ext_resource type="Texture2D" path="res://assets/art/props/express_coach/bay/bar.png" id="bar"]
+[ext_resource type="Texture2D" path="res://assets/art/props/express_coach/bay/booth.png" id="booth"]
+[ext_resource type="Texture2D" path="res://assets/art/props/express_coach/bay/facing_seat.png" id="facing_seat"]
+[ext_resource type="Texture2D" path="res://assets/art/props/express_coach/bay/lap.png" id="lap"]
+[ext_resource type="Texture2D" path="res://assets/art/props/express_coach/bay/facing_arms.png" id="facing_arms"]
+[ext_resource type="Texture2D" path="res://assets/art/props/express_coach/bay/table.png" id="table"]
+[ext_resource type="Texture2D" path="res://assets/art/props/express_coach/bay/tray.png" id="tray"]
+[ext_resource type="Texture2D" path="res://assets/art/props/express_coach/bay/low_cabinet.png" id="low_cabinet"]
 
-[sub_resource type="AtlasTexture" id="Pane0"]
-atlas = ExtResource("Outside")
-region = Rect2(0, 0, 128, 57)
-filter_clip = true
+[sub_resource type="RectangleShape2D" id="BoxLeftShell"]
+size = Vector2(132,384)
 
-[sub_resource type="AtlasTexture" id="Pane1"]
-atlas = ExtResource("Outside")
-region = Rect2(128, 0, 128, 57)
-filter_clip = true
+[sub_resource type="RectangleShape2D" id="BoxRightShell"]
+size = Vector2(129,384)
 
-[sub_resource type="AtlasTexture" id="Pane2"]
-atlas = ExtResource("Outside")
-region = Rect2(256, 0, 128, 57)
-filter_clip = true
+[sub_resource type="RectangleShape2D" id="BoxLowReturn"]
+size = Vector2(126,51)
 
-[sub_resource type="AtlasTexture" id="Pane3"]
-atlas = ExtResource("Outside")
-region = Rect2(384, 0, 128, 57)
-filter_clip = true
+[sub_resource type="RectangleShape2D" id="BoxServiceArea"]
+size = Vector2(147,151)
 
-[node name="ExpressDining" type="Node2D"]
+[sub_resource type="RectangleShape2D" id="BoxFamilyBooth"]
+size = Vector2(98,131)
+
+[sub_resource type="RectangleShape2D" id="BoxSingleBooth"]
+size = Vector2(98,89)
+
+
+[node name="FuxingBuffet" type="Node2D"]
 texture_filter = 1
 metadata/native_chunks = PackedStringArray("airport_floor", "native_express")
 metadata/native_region = true
-metadata/world_origin_x = 0
-metadata/scroll_x = true
+metadata/world_width = 640
+metadata/world_height = 384
+metadata/scroll_x = false
 
 [node name="Environment" type="Node2D" parent="."]
 
-[node name="CutawayBackdrop" type="ColorRect" parent="Environment"]
-offset_right = 640
-offset_bottom = 360
-color = Color(0.10, 0.14, 0.18, 1)
-mouse_filter = 2
+[node name="Floor" type="TileMapLayer" parent="Environment"]
+tile_set = ExtResource("Tiles")
+tile_map_data = PackedByteArray("AAADAAAAAAAAAAIAAAAEAAAAAAABAAAAAAAFAAAAAAACAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAABAAAAAAAIAAAAAAACAAAAAAAJAAAAAAAAAAEAAAAKAAAAAAABAAEAAAALAAAAAAACAAEAAAAMAAAAAAAAAAAAAAANAAAAAAABAAAAAAAOAAAAAAACAAAAAAAPAAAAAAAAAAAAAAAQAAAAAAABAAIAAAADAAEAAAACAAIAAAAEAAEAAAAAAAAAAAAFAAEAAAABAAAAAAAGAAEAAAACAAAAAAAHAAEAAAAAAAAAAAAIAAEAAAABAAAAAAAJAAEAAAACAAEAAAAKAAEAAAAAAAEAAAALAAEAAAABAAEAAAAMAAEAAAACAAAAAAANAAEAAAAAAAAAAAAOAAEAAAABAAAAAAAPAAEAAAACAAAAAAAQAAEAAAAAAAIAAAADAAIAAAABAAIAAAAEAAIAAAACAAAAAAAFAAIAAAAAAAAAAAAGAAIAAAABAAAAAAAHAAIAAAACAAAAAAAIAAIAAAAAAAAAAAAJAAIAAAABAAEAAAAKAAIAAAACAAEAAAALAAIAAAAAAAEAAAAMAAIAAAABAAAAAAANAAIAAAACAAAAAAAOAAIAAAAAAAAAAAAPAAIAAAABAAAAAAAQAAIAAAACAAIAAAADAAMAAAAAAAIAAAAEAAMAAAABAAAAAAAFAAMAAAACAAAAAAAGAAMAAAAAAAAAAAAHAAMAAAABAAAAAAAIAAMAAAACAAAAAAAJAAMAAAAAAAEAAAAKAAMAAAABAAEAAAALAAMAAAACAAEAAAAMAAMAAAAAAAAAAAANAAMAAAABAAAAAAAOAAMAAAACAAAAAAAPAAMAAAAAAAAAAAAQAAMAAAABAAIAAAADAAQAAAACAAIAAAAEAAQAAAAAAAAAAAAFAAQAAAABAAAAAAAGAAQAAAACAAAAAAAHAAQAAAAAAAAAAAAIAAQAAAABAAAAAAAJAAQAAAACAAEAAAAKAAQAAAAAAAEAAAALAAQAAAABAAEAAAAMAAQAAAACAAAAAAANAAQAAAAAAAAAAAAOAAQAAAABAAAAAAAPAAQAAAACAAAAAAAQAAQAAAAAAAIAAAADAAUAAAABAAIAAAAEAAUAAAACAAAAAAAFAAUAAAAAAAAAAAAGAAUAAAABAAAAAAAHAAUAAAACAAAAAAAIAAUAAAAAAAAAAAAJAAUAAAABAAEAAAAKAAUAAAACAAEAAAALAAUAAAAAAAEAAAAMAAUAAAABAAAAAAANAAUAAAACAAAAAAAOAAUAAAAAAAAAAAAPAAUAAAABAAAAAAAQAAUAAAACAAIAAAADAAYAAAAAAAIAAAAEAAYAAAABAAAAAAAFAAYAAAACAAAAAAAGAAYAAAAAAAAAAAAHAAYAAAABAAAAAAAIAAYAAAACAAAAAAAJAAYAAAAAAAEAAAAKAAYAAAABAAEAAAALAAYAAAACAAEAAAAMAAYAAAAAAAAAAAANAAYAAAABAAAAAAAOAAYAAAACAAAAAAAPAAYAAAAAAAAAAAAQAAYAAAABAAIAAAADAAcAAAACAAIAAAAEAAcAAAAAAAAAAAAFAAcAAAABAAAAAAAGAAcAAAACAAAAAAAHAAcAAAAAAAAAAAAIAAcAAAABAAAAAAAJAAcAAAACAAEAAAAKAAcAAAAAAAEAAAALAAcAAAABAAEAAAAMAAcAAAACAAAAAAANAAcAAAAAAAAAAAAOAAcAAAABAAAAAAAPAAcAAAACAAAAAAAQAAcAAAAAAAIAAAADAAgAAAABAAIAAAAEAAgAAAACAAAAAAAFAAgAAAAAAAAAAAAGAAgAAAABAAAAAAAHAAgAAAACAAAAAAAIAAgAAAAAAAAAAAAJAAgAAAABAAEAAAAKAAgAAAACAAEAAAALAAgAAAAAAAEAAAAMAAgAAAABAAAAAAANAAgAAAACAAAAAAAOAAgAAAAAAAAAAAAPAAgAAAABAAAAAAAQAAgAAAACAAIAAAADAAkAAAAAAAIAAAAEAAkAAAABAAAAAAAFAAkAAAACAAAAAAAGAAkAAAAAAAAAAAAHAAkAAAABAAAAAAAIAAkAAAACAAAAAAAJAAkAAAAAAAEAAAAKAAkAAAABAAEAAAALAAkAAAACAAEAAAAMAAkAAAAAAAAAAAANAAkAAAABAAAAAAAOAAkAAAACAAAAAAAPAAkAAAAAAAAAAAAQAAkAAAABAAIAAAADAAoAAAACAAIAAAAEAAoAAAAAAAAAAAAFAAoAAAABAAAAAAAGAAoAAAACAAAAAAAHAAoAAAAAAAAAAAAIAAoAAAABAAAAAAAJAAoAAAACAAEAAAAKAAoAAAAAAAEAAAALAAoAAAABAAEAAAAMAAoAAAACAAAAAAANAAoAAAAAAAAAAAAOAAoAAAABAAAAAAAPAAoAAAACAAAAAAAQAAoAAAAAAAIAAAADAAsAAAABAAIAAAAEAAsAAAACAAAAAAAFAAsAAAAAAAAAAAAGAAsAAAABAAAAAAAHAAsAAAACAAAAAAAIAAsAAAAAAAAAAAAJAAsAAAABAAEAAAAKAAsAAAACAAEAAAALAAsAAAAAAAEAAAAMAAsAAAABAAAAAAANAAsAAAACAAAAAAAOAAsAAAAAAAAAAAAPAAsAAAABAAAAAAAQAAsAAAACAAIAAAA=")
 
-[node name="ExpressWindow" type="TextureRect" parent="Environment"]
+[node name="PortMatte" type="ColorRect" parent="Environment"]
 offset_left = 0
-offset_top = 52
-offset_right = 128
-offset_bottom = 109
+offset_top = -64
+offset_right = 118
+offset_bottom = 448
+color = Color(0.0824, 0.1059, 0.1333, 1)
 mouse_filter = 2
-texture = SubResource("Pane0")
-expand_mode = 1
-scale = Vector2(1.25, 1)
 
-[node name="ExpressWindow_2" type="TextureRect" parent="Environment"]
-offset_left = 160
-offset_top = 52
-offset_right = 288
-offset_bottom = 109
+[node name="StarboardMatte" type="ColorRect" parent="Environment"]
+offset_left = 522
+offset_top = -64
+offset_right = 640
+offset_bottom = 448
+color = Color(0.0824, 0.1059, 0.1333, 1)
 mouse_filter = 2
-texture = SubResource("Pane1")
-expand_mode = 1
-scale = Vector2(1.25, 1)
 
-[node name="ExpressWindow_3" type="TextureRect" parent="Environment"]
-offset_left = 320
-offset_top = 52
-offset_right = 448
-offset_bottom = 109
+[node name="Liner118_0" type="Sprite2D" parent="Environment"]
+position = Vector2(118, 0)
+texture = ExtResource("liner")
+centered = false
+scale = Vector2(1,1)
+
+[node name="Liner118_64" type="Sprite2D" parent="Environment"]
+position = Vector2(118, 64)
+texture = ExtResource("liner")
+centered = false
+scale = Vector2(1,1)
+
+[node name="Liner118_128" type="Sprite2D" parent="Environment"]
+position = Vector2(118, 128)
+texture = ExtResource("liner")
+centered = false
+scale = Vector2(1,1)
+
+[node name="Liner118_192" type="Sprite2D" parent="Environment"]
+position = Vector2(118, 192)
+texture = ExtResource("liner")
+centered = false
+scale = Vector2(1,1)
+
+[node name="Liner118_256" type="Sprite2D" parent="Environment"]
+position = Vector2(118, 256)
+texture = ExtResource("liner")
+centered = false
+scale = Vector2(1,1)
+
+[node name="Liner118_320" type="Sprite2D" parent="Environment"]
+position = Vector2(118, 320)
+texture = ExtResource("liner")
+centered = false
+scale = Vector2(1,1)
+
+[node name="Liner522_0" type="Sprite2D" parent="Environment"]
+position = Vector2(522, 0)
+texture = ExtResource("liner")
+centered = false
+scale = Vector2(-1,1)
+
+[node name="Liner522_64" type="Sprite2D" parent="Environment"]
+position = Vector2(522, 64)
+texture = ExtResource("liner")
+centered = false
+scale = Vector2(-1,1)
+
+[node name="Liner522_128" type="Sprite2D" parent="Environment"]
+position = Vector2(522, 128)
+texture = ExtResource("liner")
+centered = false
+scale = Vector2(-1,1)
+
+[node name="Liner522_192" type="Sprite2D" parent="Environment"]
+position = Vector2(522, 192)
+texture = ExtResource("liner")
+centered = false
+scale = Vector2(-1,1)
+
+[node name="Liner522_256" type="Sprite2D" parent="Environment"]
+position = Vector2(522, 256)
+texture = ExtResource("liner")
+centered = false
+scale = Vector2(-1,1)
+
+[node name="Liner522_320" type="Sprite2D" parent="Environment"]
+position = Vector2(522, 320)
+texture = ExtResource("liner")
+centered = false
+scale = Vector2(-1,1)
+
+[node name="RunnerEdge288" type="ColorRect" parent="Environment"]
+offset_left = 288
+offset_top = 36
+offset_right = 290
+offset_bottom = 354
+color = Color(0.6627, 0.6745, 0.6039, 1)
 mouse_filter = 2
-texture = SubResource("Pane2")
-expand_mode = 1
-scale = Vector2(1.25, 1)
 
-[node name="ExpressWindow_4" type="TextureRect" parent="Environment"]
-offset_left = 480
-offset_top = 52
-offset_right = 608
-offset_bottom = 109
+[node name="RunnerPiping288" type="ColorRect" parent="Environment"]
+offset_left = 290
+offset_top = 36
+offset_right = 291
+offset_bottom = 354
+color = Color(0.5059, 0.5882, 0.5529, 1)
 mouse_filter = 2
-texture = SubResource("Pane3")
-expand_mode = 1
-scale = Vector2(1.25, 1)
 
-[node name="Shell" type="Sprite2D" parent="Environment"]
-position = Vector2(0, 0)
-texture = ExtResource("service_shell")
+[node name="RunnerEdge384" type="ColorRect" parent="Environment"]
+offset_left = 384
+offset_top = 36
+offset_right = 386
+offset_bottom = 354
+color = Color(0.6627, 0.6745, 0.6039, 1)
+mouse_filter = 2
+
+[node name="RunnerPiping384" type="ColorRect" parent="Environment"]
+offset_left = 386
+offset_top = 36
+offset_right = 387
+offset_bottom = 354
+color = Color(0.5059, 0.5882, 0.5529, 1)
+mouse_filter = 2
+
+[node name="FarBulkhead" type="Sprite2D" parent="Environment"]
+position = Vector2(118, 0)
+texture = ExtResource("bulkhead")
 centered = false
 
-[node name="ModularDeck" type="TileMapLayer" parent="Environment"]
-position = Vector2(32, 122)
-tile_set = ExtResource("DeckTiles")
-tile_map_data = PackedByteArray("AAABAAAAAAACAAAAAAACAAAAAAABAAAAAAADAAAAAAAAAAAAAAAEAAAAAAACAAAAAAAFAAAAAAABAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAACAAAAAAAIAAAAAAABAAAAAAAJAAAAAAAAAAAAAAAKAAAAAAACAAAAAAALAAAAAAABAAAAAAAMAAAAAAAAAAAAAAANAAAAAAACAAAAAAAOAAAAAAABAAAAAAAPAAAAAAAAAAAAAAAQAAAAAAACAAAAAAARAAAAAAABAAAAAAABAAEAAAAAAAAAAAACAAEAAAACAAAAAAADAAEAAAABAAAAAAAEAAEAAAAAAAAAAAAFAAEAAAACAAAAAAAGAAEAAAABAAAAAAAHAAEAAAAAAAAAAAAIAAEAAAACAAAAAAAJAAEAAAABAAAAAAAKAAEAAAAAAAAAAAALAAEAAAACAAAAAAAMAAEAAAABAAAAAAANAAEAAAAAAAAAAAAOAAEAAAACAAAAAAAPAAEAAAABAAAAAAAQAAEAAAAAAAAAAAARAAEAAAACAAAAAAABAAIAAAABAAIAAAACAAIAAAAAAAIAAAADAAIAAAACAAIAAAAEAAIAAAABAAIAAAAFAAIAAAAAAAIAAAAGAAIAAAACAAIAAAAHAAIAAAABAAIAAAAIAAIAAAAAAAIAAAAJAAIAAAACAAIAAAAKAAIAAAABAAIAAAALAAIAAAAAAAIAAAAMAAIAAAACAAIAAAANAAIAAAABAAIAAAAOAAIAAAAAAAIAAAAPAAIAAAACAAIAAAAQAAIAAAABAAIAAAARAAIAAAAAAAIAAAABAAMAAAACAAEAAAACAAMAAAABAAEAAAADAAMAAAAAAAEAAAAEAAMAAAACAAEAAAAFAAMAAAABAAEAAAAGAAMAAAAAAAEAAAAHAAMAAAACAAEAAAAIAAMAAAABAAEAAAAJAAMAAAAAAAEAAAAKAAMAAAACAAEAAAALAAMAAAABAAEAAAAMAAMAAAAAAAEAAAANAAMAAAACAAEAAAAOAAMAAAABAAEAAAAPAAMAAAAAAAEAAAAQAAMAAAACAAEAAAARAAMAAAABAAEAAAABAAQAAAAAAAMAAAACAAQAAAACAAMAAAADAAQAAAABAAMAAAAEAAQAAAAAAAMAAAAFAAQAAAACAAMAAAAGAAQAAAABAAMAAAAHAAQAAAAAAAMAAAAIAAQAAAACAAMAAAAJAAQAAAABAAMAAAAKAAQAAAAAAAMAAAALAAQAAAACAAMAAAAMAAQAAAABAAMAAAANAAQAAAAAAAMAAAAOAAQAAAACAAMAAAAPAAQAAAABAAMAAAAQAAQAAAAAAAMAAAARAAQAAAACAAMAAAABAAUAAAABAAAAAAACAAUAAAAAAAAAAAADAAUAAAACAAAAAAAEAAUAAAABAAAAAAAFAAUAAAAAAAAAAAAGAAUAAAACAAAAAAAHAAUAAAABAAAAAAAIAAUAAAAAAAAAAAAJAAUAAAACAAAAAAAKAAUAAAABAAAAAAALAAUAAAAAAAAAAAAMAAUAAAACAAAAAAANAAUAAAABAAAAAAAOAAUAAAAAAAAAAAAPAAUAAAACAAAAAAAQAAUAAAABAAAAAAARAAUAAAAAAAAAAAA=")
-
-[node name="RakingWindowLight" type="Sprite2D" parent="Environment"]
-position = Vector2(0, 0)
-texture = ExtResource("daylight_buffet")
+[node name="NearBulkhead" type="Sprite2D" parent="Environment"]
+position = Vector2(522, 384)
+texture = ExtResource("bulkhead")
 centered = false
+scale = Vector2(-1,-1)
 
-[node name="Galley" type="Sprite2D" parent="Environment"]
-position = Vector2(6, 39)
-texture = ExtResource("service_back")
-centered = false
-
-[node name="SeatGangway" type="ColorRect" parent="Environment"]
-offset_left = 20
-offset_top = 169
-offset_right = 60
-offset_bottom = 188
-color = Color(0.18, 0.23, 0.27, 1)
+[node name="GangwayPlaque" type="ColorRect" parent="Environment"]
+offset_left = 271
+offset_top = 14
+offset_right = 372
+offset_bottom = 29
+color = Color(0.2667, 0.3529, 0.3843, 1)
 mouse_filter = 2
 
-[node name="Text" type="Label" parent="Environment/SeatGangway"]
-offset_right = 40
-offset_bottom = 19
+[node name="Legend" type="Label" parent="Environment/GangwayPlaque"]
+offset_right = 101
+offset_bottom = 15
+mouse_filter = 2
 horizontal_alignment = 1
 vertical_alignment = 1
-mouse_filter = 2
-theme_override_colors/font_color = Color(0.97, 0.86, 0.61, 1)
-theme_override_fonts/font = ExtResource("Font")
+theme_override_fonts/font = ExtResource("Type")
 theme_override_font_sizes/font_size = 10
-text = "‹ 04"
+theme_override_colors/font_color = Color(0.94,0.91,0.76,1)
+text = "过道  ·  05"
 
-[node name="DiningSign" type="ColorRect" parent="Environment"]
-offset_left = 18
-offset_top = 18
-offset_right = 95
-offset_bottom = 36
-color = Color(0.18, 0.23, 0.27, 1)
-mouse_filter = 2
-
-[node name="Text" type="Label" parent="Environment/DiningSign"]
-offset_right = 77
-offset_bottom = 18
-horizontal_alignment = 1
-vertical_alignment = 1
-mouse_filter = 2
-theme_override_colors/font_color = Color(0.97, 0.86, 0.61, 1)
-theme_override_fonts/font = ExtResource("Font")
-theme_override_font_sizes/font_size = 10
-text = "05    餐车"
-
-[node name="Display" type="ColorRect" parent="Environment"]
-offset_left = 166
-offset_top = 18
-offset_right = 286
-offset_bottom = 36
-color = Color(0.17, 0.24, 0.27, 1)
-mouse_filter = 2
-
-[node name="Text" type="Label" parent="Environment/Display"]
-offset_right = 120
-offset_bottom = 18
-horizontal_alignment = 1
-vertical_alignment = 1
-mouse_filter = 2
-theme_override_colors/font_color = Color(0.97, 0.86, 0.61, 1)
-theme_override_fonts/font = ExtResource("Font")
-theme_override_font_sizes/font_size = 12
-text = "饮品   ·   简餐"
-
-[node name="Attendant" type="Sprite2D" parent="Environment"]
-position = Vector2(197, 114)
-texture = ExtResource("Cast")
-centered = false
-scale = Vector2(0.625, 0.625)
-region_enabled = true
-region_rect = Rect2(0, 576, 64, 96)
-region_filter_clip_enabled = true
-
-[node name="Counter" type="Sprite2D" parent="Environment"]
-position = Vector2(73, 155)
-texture = ExtResource("service_counter")
-centered = false
-
-[node name="BuffetPartition" type="Sprite2D" parent="Environment"]
-position = Vector2(330, 81)
-texture = ExtResource("buffet_screen")
-centered = false
-
-[node name="SideSeat0" type="Sprite2D" parent="Environment"]
-position = Vector2(350, 142)
-texture = ExtResource("seat")
-centered = false
-
-[node name="SideArmrest0" type="Sprite2D" parent="Environment"]
-position = Vector2(350, 142)
-texture = ExtResource("armrest")
-centered = false
-
-[node name="Table0" type="Sprite2D" parent="Environment"]
-position = Vector2(395, 148)
-texture = ExtResource("folding_table")
-centered = false
-
-[node name="SideSeat1" type="Sprite2D" parent="Environment"]
-position = Vector2(454, 142)
-texture = ExtResource("seat")
-centered = false
-
-[node name="SideArmrest1" type="Sprite2D" parent="Environment"]
-position = Vector2(454, 142)
-texture = ExtResource("armrest")
-centered = false
-
-[node name="DinerLegs" type="Sprite2D" parent="Environment"]
-position = Vector2(466, 170)
-texture = ExtResource("seated_legs")
-centered = false
-
-[node name="Diner" type="Sprite2D" parent="Environment"]
-position = Vector2(456, 130)
-texture = ExtResource("Cast")
-centered = false
-scale = Vector2(0.6, 0.6)
-region_enabled = true
-region_rect = Rect2(192, 480, 64, 66)
-region_filter_clip_enabled = true
-
-[node name="DinerArm" type="Sprite2D" parent="Environment"]
-position = Vector2(454, 142)
-texture = ExtResource("armrest")
-centered = false
-
-[node name="Table1" type="Sprite2D" parent="Environment"]
-position = Vector2(499, 148)
-texture = ExtResource("folding_table")
-centered = false
-
-[node name="SideSeat2" type="Sprite2D" parent="Environment"]
-position = Vector2(573, 142)
-scale = Vector2(-1, 1)
-texture = ExtResource("seat")
-centered = false
-
-[node name="SideArmrest2" type="Sprite2D" parent="Environment"]
-position = Vector2(573, 142)
-scale = Vector2(-1, 1)
-texture = ExtResource("armrest")
-centered = false
+[node name="Foreground" type="Node2D" parent="."]
 
 [node name="DepthTraveller" type="Node2D" parent="."]
-script = ExtResource("Depth")
-
-[node name="NearBank" type="Node2D" parent="."]
-
-[node name="SideSeat0" type="Sprite2D" parent="NearBank"]
-position = Vector2(356, 267)
-texture = ExtResource("seat")
-centered = false
-
-[node name="SideArmrest0" type="Sprite2D" parent="NearBank"]
-position = Vector2(356, 267)
-texture = ExtResource("armrest")
-centered = false
-
-[node name="Table0" type="Sprite2D" parent="NearBank"]
-position = Vector2(398, 273)
-texture = ExtResource("folding_table")
-centered = false
-
-[node name="SideSeat1" type="Sprite2D" parent="NearBank"]
-position = Vector2(468, 267)
-texture = ExtResource("seat")
-centered = false
-
-[node name="SideArmrest1" type="Sprite2D" parent="NearBank"]
-position = Vector2(468, 267)
-texture = ExtResource("armrest")
-centered = false
-
-[node name="Table1" type="Sprite2D" parent="NearBank"]
-position = Vector2(510, 273)
-texture = ExtResource("folding_table")
-centered = false
-
-[node name="SideSeat2" type="Sprite2D" parent="NearBank"]
-position = Vector2(587, 267)
-scale = Vector2(-1, 1)
-texture = ExtResource("seat")
-centered = false
-
-[node name="SideArmrest2" type="Sprite2D" parent="NearBank"]
-position = Vector2(587, 267)
-scale = Vector2(-1, 1)
-texture = ExtResource("armrest")
-centered = false
-
-[node name="NearBulkhead" type="Sprite2D" parent="."]
-position = Vector2(0, 264)
-texture = ExtResource("buffet_front")
-centered = false
-
-[node name="NPCs" type="Node2D" parent="."]
+script = ExtResource("Traveller")
 
 [node name="Collisions" type="Node2D" parent="."]
 
-[node name="SpawnPoints" type="Node2D" parent="."]
+[node name="NPCs" type="Node2D" parent="."]
 
-[node name="express_dining" type="Marker2D" parent="SpawnPoints"]
-position = Vector2(46, 233)
+[node name="Interactions" type="Node2D" parent="."]
+
+[node name="SpawnPoints" type="Node2D" parent="."]
 
 [node name="Objectives" type="Node2D" parent="."]
 
 [node name="Exits" type="Node2D" parent="."]
 
-[node name="Interactions" type="Node2D" parent="."]
+[node name="LeftShell" type="StaticBody2D" parent="Collisions"]
+position = Vector2(66.0,192.0)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/LeftShell"]
+shape = SubResource("BoxLeftShell")
+
+[node name="RightShell" type="StaticBody2D" parent="Collisions"]
+position = Vector2(575.5,192.0)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/RightShell"]
+shape = SubResource("BoxRightShell")
+
+[node name="BarLabelPlaque" type="ColorRect" parent="Environment"]
+offset_left = 140
+offset_top = 52
+offset_right = 267
+offset_bottom = 67
+color = Color(0.2667, 0.3529, 0.3843, 1)
+mouse_filter = 2
+
+[node name="Legend" type="Label" parent="Environment/BarLabelPlaque"]
+offset_right = 127
+offset_bottom = 15
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("Type")
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.94,0.91,0.76,1)
+text = "05  ·  餐吧"
+
+[node name="TableLabelPlaque" type="ColorRect" parent="Environment"]
+offset_left = 410
+offset_top = 52
+offset_right = 502
+offset_bottom = 67
+color = Color(0.2667, 0.3529, 0.3843, 1)
+mouse_filter = 2
+
+[node name="Legend" type="Label" parent="Environment/TableLabelPlaque"]
+offset_right = 92
+offset_bottom = 15
+mouse_filter = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+theme_override_fonts/font = ExtResource("Type")
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.94,0.91,0.76,1)
+text = "用餐区"
+
+[node name="GalleyBulkhead" type="Sprite2D" parent="Environment"]
+position = Vector2(141, 48)
+texture = ExtResource("inner_wall")
+centered = false
+scale = Vector2(1.20,1)
+
+[node name="ServiceShelf" type="Sprite2D" parent="Environment"]
+position = Vector2(146, 70)
+texture = ExtResource("galley")
+centered = false
+
+[node name="Urn" type="Sprite2D" parent="Environment"]
+position = Vector2(236, 88)
+texture = ExtResource("urn")
+centered = false
+
+[node name="Attendant" type="Sprite2D" parent="Environment"]
+position = Vector2(211,112)
+centered = false
+texture = ExtResource("Cast")
+scale = Vector2(0.64,0.64)
+region_enabled = true
+region_rect = Rect2(0,576,64,96)
+region_filter_clip_enabled = true
+
+[node name="Counter" type="Sprite2D" parent="Environment"]
+position = Vector2(146, 159)
+texture = ExtResource("bar")
+centered = false
+
+[node name="WindowBooth" type="Sprite2D" parent="Environment"]
+position = Vector2(409, 66)
+texture = ExtResource("booth")
+centered = false
+
+[node name="MotherSeat" type="Sprite2D" parent="Environment"]
+position = Vector2(416, 110)
+texture = ExtResource("facing_seat")
+centered = false
+
+[node name="MotherSeatLap" type="Sprite2D" parent="Environment"]
+position = Vector2(425, 138)
+texture = ExtResource("lap")
+centered = false
+
+[node name="MotherSeatGuest" type="Sprite2D" parent="Environment"]
+position = Vector2(417,99)
+centered = false
+texture = ExtResource("Cast")
+scale = Vector2(0.64,0.64)
+region_enabled = true
+region_rect = Rect2(0,192,64,65)
+region_filter_clip_enabled = true
+
+[node name="MotherSeatArms" type="Sprite2D" parent="Environment"]
+position = Vector2(416, 110)
+texture = ExtResource("facing_arms")
+centered = false
+
+[node name="FamilyTable" type="Sprite2D" parent="Environment"]
+position = Vector2(415, 170)
+texture = ExtResource("table")
+centered = false
+
+[node name="OrderTray" type="Sprite2D" parent="Environment"]
+position = Vector2(434, 171)
+texture = ExtResource("tray")
+centered = false
+visible = false
+
+[node name="ChildSeat" type="Sprite2D" parent="Environment"]
+position = Vector2(463, 110)
+texture = ExtResource("facing_seat")
+centered = false
+
+[node name="ChildLap" type="Sprite2D" parent="Environment"]
+position = Vector2(474, 139)
+texture = ExtResource("lap")
+centered = false
+scale = Vector2(0.8,0.8)
+
+[node name="Daughter" type="Sprite2D" parent="Environment"]
+position = Vector2(470,108)
+texture = ExtResource("Cast")
+centered = false
+scale = Vector2(0.50,0.50)
+region_enabled = true
+region_rect = Rect2(0,480,64,67)
+
+[node name="ChildArms" type="Sprite2D" parent="Environment"]
+position = Vector2(463, 110)
+texture = ExtResource("facing_arms")
+centered = false
+
+[node name="ViewBooth" type="Sprite2D" parent="Environment"]
+position = Vector2(409, 225)
+texture = ExtResource("booth")
+centered = false
+
+[node name="SingleSeat" type="Sprite2D" parent="Environment"]
+position = Vector2(419, 252)
+texture = ExtResource("facing_seat")
+centered = false
+
+[node name="SingleSeatLap" type="Sprite2D" parent="Environment"]
+position = Vector2(428, 280)
+texture = ExtResource("lap")
+centered = false
+
+[node name="SingleSeatGuest" type="Sprite2D" parent="Environment"]
+position = Vector2(420,241)
+centered = false
+texture = ExtResource("Cast")
+scale = Vector2(0.64,0.64)
+region_enabled = true
+region_rect = Rect2(0,384,64,65)
+region_filter_clip_enabled = true
+
+[node name="SingleSeatArms" type="Sprite2D" parent="Environment"]
+position = Vector2(419, 252)
+texture = ExtResource("facing_arms")
+centered = false
+
+[node name="SingleTable" type="Sprite2D" parent="Environment"]
+position = Vector2(422, 303)
+texture = ExtResource("table")
+centered = false
+
+[node name="LowCabinet" type="Sprite2D" parent="Environment"]
+position = Vector2(145, 278)
+texture = ExtResource("low_cabinet")
+centered = false
+
+[node name="LowReturn" type="StaticBody2D" parent="Collisions"]
+position = Vector2(203.0,300.5)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/LowReturn"]
+shape = SubResource("BoxLowReturn")
+
+[node name="ServiceArea" type="StaticBody2D" parent="Collisions"]
+position = Vector2(211.5,124.5)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/ServiceArea"]
+shape = SubResource("BoxServiceArea")
+
+[node name="FamilyBooth" type="StaticBody2D" parent="Collisions"]
+position = Vector2(458.0,138.5)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/FamilyBooth"]
+shape = SubResource("BoxFamilyBooth")
+
+[node name="SingleBooth" type="StaticBody2D" parent="Collisions"]
+position = Vector2(457.0,286.5)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/SingleBooth"]
+shape = SubResource("BoxSingleBooth")
 
 [node name="ToVestibule" type="Marker2D" parent="Interactions"]
-position = Vector2(40, 231)
+position = Vector2(336,338)
 
 [node name="Server" type="Marker2D" parent="Interactions"]
-position = Vector2(218, 224)
+position = Vector2(298,185)
 
 [node name="Passenger" type="Marker2D" parent="Interactions"]
-position = Vector2(486, 225)
+position = Vector2(393,178)
+
+[node name="Window" type="Marker2D" parent="Interactions"]
+position = Vector2(391,270)
+
+[node name="express_dining" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(336,314)
 
 [node name="express_dining" type="Marker2D" parent="Objectives"]
-position = Vector2(218, 224)
+position = Vector2(393,178)
