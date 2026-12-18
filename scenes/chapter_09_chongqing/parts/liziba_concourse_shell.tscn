@@ -1,118 +1,49 @@
 [gd_scene format=4]
 
-[ext_resource type="TileSet" path="res://assets/tilesets/liziba_hall_stone.tres" id="Hall"]
+[ext_resource type="TileSet" path="res://assets/tilesets/liziba_native.tres" id="Native"]
+
+
 [ext_resource type="Texture2D" path="res://assets/art/props/chongqing_streets/liziba_hall_fixtures.png" id="Fixtures"]
 [ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="Font"]
 
-[node name="LizibaPaidConcourse" type="Node2D"]
-texture_filter = 1
+[ext_resource type="Texture2D" path="res://assets/art/props/chongqing_streets/liziba_frontage_kit.png" id="Module"]
 
-[node name="PolishedTerrazzo" type="TileMapLayer" parent="."]
-position = Vector2(0, 0)
-tile_set = ExtResource("Hall")
-tile_map_data = PackedByteArray("AAAAAAUAAAADAAAAAAABAAUAAAAGAAAAAAACAAUAAAABAAAAAAADAAUAAAAEAAAAAAAEAAUAAAADAAAAAAAFAAUAAAAGAAAAAAAGAAUAAAABAAAAAAAHAAUAAAAEAAAAAAAIAAUAAAADAAAAAAAJAAUAAAAGAAAAAAAKAAUAAAABAAAAAAALAAUAAAAEAAAAAAAMAAUAAAADAAAAAAANAAUAAAAGAAAAAAAOAAUAAAABAAAAAAAPAAUAAAAEAAAAAAAQAAUAAAADAAAAAAARAAUAAAAGAAAAAAASAAUAAAABAAAAAAATAAUAAAAEAAAAAAAAAAYAAAAGAAAAAAABAAYAAAABAAAAAAACAAYAAAAEAAAAAAADAAYAAAADAAAAAAAEAAYAAAAGAAAAAAAFAAYAAAABAAAAAAAGAAYAAAAEAAAAAAAHAAYAAAADAAAAAAAIAAYAAAAGAAAAAAAJAAYAAAABAAAAAAAKAAYAAAAEAAAAAAALAAYAAAADAAAAAAAMAAYAAAAGAAAAAAANAAYAAAABAAAAAAAOAAYAAAAEAAAAAAAPAAYAAAADAAAAAAAQAAYAAAAGAAAAAAARAAYAAAABAAAAAAASAAYAAAAEAAAAAAATAAYAAAADAAAAAAAAAAcAAAABAAAAAAABAAcAAAAEAAAAAAACAAcAAAADAAAAAAADAAcAAAAGAAAAAAAEAAcAAAABAAAAAAAFAAcAAAAEAAAAAAAGAAcAAAADAAAAAAAHAAcAAAAGAAAAAAAIAAcAAAABAAAAAAAJAAcAAAAEAAAAAAAKAAcAAAADAAAAAAALAAcAAAAGAAAAAAAMAAcAAAABAAAAAAANAAcAAAAEAAAAAAAOAAcAAAADAAAAAAAPAAcAAAAGAAAAAAAQAAcAAAABAAAAAAARAAcAAAAEAAAAAAASAAcAAAADAAAAAAATAAcAAAAGAAAAAAAAAAgAAAAEAAAAAAABAAgAAAADAAAAAAACAAgAAAAGAAAAAAADAAgAAAABAAAAAAAEAAgAAAAEAAAAAAAFAAgAAAADAAAAAAAGAAgAAAAGAAAAAAAHAAgAAAABAAAAAAAIAAgAAAAEAAAAAAAJAAgAAAADAAAAAAAKAAgAAAAGAAAAAAALAAgAAAABAAAAAAAMAAgAAAAEAAAAAAANAAgAAAADAAAAAAAOAAgAAAAGAAAAAAAPAAgAAAABAAAAAAAQAAgAAAAEAAAAAAARAAgAAAADAAAAAAASAAgAAAAGAAAAAAATAAgAAAABAAAAAAAAAAkAAAADAAAAAAABAAkAAAAGAAAAAAACAAkAAAABAAAAAAADAAkAAAAEAAAAAAAEAAkAAAADAAAAAAAFAAkAAAAGAAAAAAAGAAkAAAABAAAAAAAHAAkAAAAEAAAAAAAIAAkAAAADAAAAAAAJAAkAAAAGAAAAAAAKAAkAAAABAAAAAAALAAkAAAAEAAAAAAAMAAkAAAADAAAAAAANAAkAAAAGAAAAAAAOAAkAAAABAAAAAAAPAAkAAAAEAAAAAAAQAAkAAAADAAAAAAARAAkAAAAGAAAAAAASAAkAAAABAAAAAAATAAkAAAAEAAAAAAAAAAoAAAAGAAAAAAABAAoAAAABAAAAAAACAAoAAAAEAAAAAAADAAoAAAADAAAAAAAEAAoAAAAGAAAAAAAFAAoAAAABAAAAAAAGAAoAAAAEAAAAAAAHAAoAAAADAAAAAAAIAAoAAAAGAAAAAAAJAAoAAAABAAAAAAAKAAoAAAAEAAAAAAALAAoAAAADAAAAAAAMAAoAAAAGAAAAAAANAAoAAAABAAAAAAAOAAoAAAAEAAAAAAAPAAoAAAADAAAAAAAQAAoAAAAGAAAAAAARAAoAAAABAAAAAAASAAoAAAAEAAAAAAATAAoAAAADAAAAAAAAAAsAAAABAAAAAAABAAsAAAAEAAAAAAACAAsAAAADAAAAAAADAAsAAAAGAAAAAAAEAAsAAAABAAAAAAAFAAsAAAAEAAAAAAAGAAsAAAADAAAAAAAHAAsAAAAGAAAAAAAIAAsAAAABAAAAAAAJAAsAAAAEAAAAAAAKAAsAAAADAAAAAAALAAsAAAAGAAAAAAAMAAsAAAABAAAAAAANAAsAAAAEAAAAAAAOAAsAAAADAAAAAAAPAAsAAAAGAAAAAAAQAAsAAAABAAAAAAARAAsAAAAEAAAAAAASAAsAAAADAAAAAAATAAsAAAAGAAAAAAA=")
-collision_enabled = false
+[node name="LizibaConcourseArchitecture" type="Node2D"]
+texture_filter = 1
 
 [node name="CladdingAndSoffit" type="TileMapLayer" parent="."]
 position = Vector2(0, -4)
-tile_set = ExtResource("Hall")
-tile_map_data = PackedByteArray("AAAAAAAAAAAAAAIAAAABAAAAAAAAAAIAAAACAAAAAAAAAAIAAAADAAAAAAABAAIAAAAEAAAAAAAAAAIAAAAFAAAAAAAAAAIAAAAGAAAAAAAAAAIAAAAHAAAAAAABAAIAAAAIAAAAAAAAAAIAAAAJAAAAAAAAAAIAAAAKAAAAAAAAAAIAAAALAAAAAAABAAIAAAAMAAAAAAAAAAIAAAANAAAAAAAAAAIAAAAOAAAAAAAAAAIAAAAPAAAAAAABAAIAAAAQAAAAAAAAAAIAAAARAAAAAAAAAAIAAAASAAAAAAAAAAIAAAATAAAAAAABAAIAAAAAAAEAAAAEAAIAAAABAAEAAAAFAAIAAAACAAEAAAAEAAIAAAADAAEAAAAFAAIAAAAEAAEAAAAEAAIAAAAFAAEAAAAFAAIAAAAGAAEAAAAEAAIAAAAHAAEAAAAFAAIAAAAIAAEAAAAEAAIAAAAJAAEAAAAFAAIAAAAKAAEAAAAEAAIAAAALAAEAAAAFAAIAAAAMAAEAAAAEAAIAAAANAAEAAAAFAAIAAAAOAAEAAAAEAAIAAAAPAAEAAAAFAAIAAAAQAAEAAAAEAAIAAAARAAEAAAAFAAIAAAASAAEAAAAEAAIAAAATAAEAAAAFAAIAAAAAAAIAAAAAAAEAAAABAAIAAAABAAEAAAACAAIAAAAAAAEAAAADAAIAAAABAAEAAAAEAAIAAAAAAAEAAAAFAAIAAAABAAEAAAAGAAIAAAAAAAEAAAAHAAIAAAABAAEAAAAIAAIAAAAAAAEAAAAJAAIAAAABAAEAAAAKAAIAAAAAAAEAAAALAAIAAAABAAEAAAAMAAIAAAAAAAEAAAANAAIAAAABAAEAAAAOAAIAAAAAAAEAAAAPAAIAAAABAAEAAAAQAAIAAAAAAAEAAAARAAIAAAABAAEAAAASAAIAAAAAAAEAAAATAAIAAAABAAEAAAAAAAMAAAACAAEAAAABAAMAAAADAAEAAAACAAMAAAACAAEAAAADAAMAAAADAAEAAAAEAAMAAAACAAEAAAAFAAMAAAADAAEAAAAGAAMAAAACAAEAAAAHAAMAAAADAAEAAAAIAAMAAAACAAEAAAAJAAMAAAADAAEAAAAKAAMAAAACAAEAAAALAAMAAAADAAEAAAAMAAMAAAACAAEAAAANAAMAAAADAAEAAAAOAAMAAAACAAEAAAAPAAMAAAADAAEAAAAQAAMAAAACAAEAAAARAAMAAAADAAEAAAASAAMAAAACAAEAAAATAAMAAAADAAEAAAAAAAQAAAAAAAEAAAABAAQAAAABAAEAAAACAAQAAAAAAAEAAAADAAQAAAABAAEAAAAEAAQAAAAAAAEAAAAFAAQAAAABAAEAAAAGAAQAAAAAAAEAAAAHAAQAAAABAAEAAAAIAAQAAAAAAAEAAAAJAAQAAAABAAEAAAAKAAQAAAAAAAEAAAALAAQAAAABAAEAAAAMAAQAAAAAAAEAAAANAAQAAAABAAEAAAAOAAQAAAAAAAEAAAAPAAQAAAABAAEAAAAQAAQAAAAAAAEAAAARAAQAAAABAAEAAAASAAQAAAAAAAEAAAATAAQAAAABAAEAAAAAAAUAAAAEAAEAAAABAAUAAAAFAAEAAAACAAUAAAAEAAEAAAADAAUAAAAFAAEAAAAEAAUAAAAEAAEAAAAFAAUAAAAFAAEAAAAGAAUAAAAEAAEAAAAHAAUAAAAFAAEAAAAIAAUAAAAEAAEAAAAJAAUAAAAFAAEAAAAKAAUAAAAEAAEAAAALAAUAAAAFAAEAAAAMAAUAAAAEAAEAAAANAAUAAAAFAAEAAAAOAAUAAAAEAAEAAAAPAAUAAAAFAAEAAAAQAAUAAAAEAAEAAAARAAUAAAAFAAEAAAASAAUAAAAEAAEAAAATAAUAAAAFAAEAAAA=")
-collision_enabled = false
-
-[node name="TactileWay" type="TileMapLayer" parent="."]
-position = Vector2(0, 246)
-tile_set = ExtResource("Hall")
-tile_map_data = PackedByteArray("AAACAAAAAAABAAMAAAADAAAAAAAAAAMAAAAEAAAAAAABAAMAAAAFAAAAAAAAAAMAAAAGAAAAAAABAAMAAAAHAAAAAAAAAAMAAAAIAAAAAAABAAMAAAAJAAAAAAAAAAMAAAAKAAAAAAABAAMAAAALAAAAAAAAAAMAAAAMAAAAAAABAAMAAAANAAAAAAAAAAMAAAAOAAAAAAABAAMAAAAPAAAAAAAAAAMAAAAQAAAAAAACAAMAAAA=")
-collision_enabled = false
-
-[node name="StairTactileApproach" type="TileMapLayer" parent="."]
-position = Vector2(0, 222)
-tile_set = ExtResource("Hall")
-tile_map_data = PackedByteArray("AAAQAAAAAAADAAMAAAA=")
+tile_set = ExtResource("Native")
+tile_map_data = PackedByteArray("AAAAAAAAAAACAAQAAAABAAAAAAACAAQAAAACAAAAAAACAAQAAAADAAAAAAADAAQAAAAEAAAAAAACAAQAAAAFAAAAAAACAAQAAAAGAAAAAAACAAQAAAAHAAAAAAADAAQAAAAIAAAAAAACAAQAAAAJAAAAAAACAAQAAAAKAAAAAAACAAQAAAALAAAAAAADAAQAAAAMAAAAAAACAAQAAAANAAAAAAACAAQAAAAOAAAAAAACAAQAAAAPAAAAAAADAAQAAAAQAAAAAAACAAQAAAARAAAAAAACAAQAAAASAAAAAAACAAQAAAATAAAAAAADAAQAAAAAAAEAAAAEAAQAAAABAAEAAAAEAAQAAAACAAEAAAAEAAQAAAADAAEAAAAEAAQAAAAEAAEAAAAEAAQAAAAFAAEAAAAEAAQAAAAGAAEAAAAEAAQAAAAHAAEAAAAEAAQAAAAIAAEAAAAEAAQAAAAJAAEAAAAEAAQAAAAKAAEAAAAEAAQAAAALAAEAAAAEAAQAAAAMAAEAAAAEAAQAAAANAAEAAAAEAAQAAAAOAAEAAAAEAAQAAAAPAAEAAAAEAAQAAAAQAAEAAAAEAAQAAAARAAEAAAAEAAQAAAASAAEAAAAEAAQAAAATAAEAAAAEAAQAAAAAAAIAAAAAAAIAAAABAAIAAAABAAIAAAACAAIAAAAAAAIAAAADAAIAAAABAAIAAAAEAAIAAAAAAAIAAAAFAAIAAAABAAIAAAAGAAIAAAAAAAIAAAAHAAIAAAABAAIAAAAIAAIAAAAAAAIAAAAJAAIAAAABAAIAAAAKAAIAAAAAAAIAAAALAAIAAAABAAIAAAAMAAIAAAAAAAIAAAANAAIAAAABAAIAAAAOAAIAAAAAAAIAAAAPAAIAAAABAAIAAAAQAAIAAAAAAAIAAAARAAIAAAABAAIAAAASAAIAAAAAAAIAAAATAAIAAAABAAIAAAAAAAMAAAAFAAQAAAABAAMAAAAFAAQAAAACAAMAAAAFAAQAAAADAAMAAAAFAAQAAAAEAAMAAAAFAAQAAAAFAAMAAAAFAAQAAAAGAAMAAAAFAAQAAAAHAAMAAAAFAAQAAAAIAAMAAAAFAAQAAAAJAAMAAAAFAAQAAAAKAAMAAAAFAAQAAAALAAMAAAAFAAQAAAAMAAMAAAAFAAQAAAANAAMAAAAFAAQAAAAOAAMAAAAFAAQAAAAPAAMAAAAFAAQAAAAQAAMAAAAFAAQAAAARAAMAAAAFAAQAAAASAAMAAAAFAAQAAAATAAMAAAAFAAQAAAAAAAQAAAAAAAIAAAABAAQAAAABAAIAAAACAAQAAAAAAAIAAAADAAQAAAABAAIAAAAEAAQAAAAAAAIAAAAFAAQAAAABAAIAAAAGAAQAAAAAAAIAAAAHAAQAAAABAAIAAAAIAAQAAAAAAAIAAAAJAAQAAAABAAIAAAAKAAQAAAAAAAIAAAALAAQAAAABAAIAAAAMAAQAAAAAAAIAAAANAAQAAAABAAIAAAAOAAQAAAAAAAIAAAAPAAQAAAABAAIAAAAQAAQAAAAAAAIAAAARAAQAAAABAAIAAAASAAQAAAAAAAIAAAATAAQAAAABAAIAAAAAAAUAAAAGAAQAAAABAAUAAAAGAAQAAAACAAUAAAAGAAQAAAADAAUAAAAGAAQAAAAEAAUAAAAGAAQAAAAFAAUAAAAGAAQAAAAGAAUAAAAGAAQAAAAHAAUAAAAGAAQAAAAIAAUAAAAGAAQAAAAJAAUAAAAGAAQAAAAKAAUAAAAGAAQAAAALAAUAAAAGAAQAAAAMAAUAAAAGAAQAAAANAAUAAAAGAAQAAAAOAAUAAAAGAAQAAAAPAAUAAAAGAAQAAAAQAAUAAAAGAAQAAAARAAUAAAAGAAQAAAASAAUAAAAGAAQAAAATAAUAAAAGAAQAAAA=")
 collision_enabled = false
 
 [node name="PlatformStairFlight" type="Sprite2D" parent="."]
-position = Vector2(465, 93)
+position = Vector2(472, 95)
 texture = ExtResource("Fixtures")
 centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 140, 132)
 
-[node name="StreetReturnPassage" type="Sprite2D" parent="."]
-position = Vector2(13, 109)
-texture = ExtResource("Fixtures")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 212, 65, 112)
-
-[node name="ExitOne" type="Label" parent="."]
-offset_left = 17.0
-offset_top = 105.0
-offset_right = 71.0
-offset_bottom = 124.0
-mouse_filter = 2
-theme_override_fonts/font = ExtResource("Font")
-theme_override_font_sizes/font_size = 10
-theme_override_colors/font_color = Color(0.94, 0.94, 0.83, 1)
-text = "出口  1"
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="WestStonePier" type="Sprite2D" parent="."]
-position = Vector2(67, 53)
+position = Vector2(191, 53)
 texture = ExtResource("Fixtures")
 centered = false
 region_enabled = true
 region_rect = Rect2(144, 0, 34, 144)
 
 [node name="EastStonePier" type="Sprite2D" parent="."]
-position = Vector2(610, 55)
+position = Vector2(614, 55)
 texture = ExtResource("Fixtures")
 centered = false
 region_enabled = true
 region_rect = Rect2(144, 0, 34, 144)
 
 [node name="ServiceWindow" type="Sprite2D" parent="."]
-position = Vector2(102, 112)
+position = Vector2(212, 114)
 texture = ExtResource("Fixtures")
 centered = false
 region_enabled = true
 region_rect = Rect2(224, 0, 100, 80)
-
-[node name="ConcourseRiverPrint" type="Sprite2D" parent="."]
-position = Vector2(263, 97)
-texture = ExtResource("Fixtures")
-centered = false
-region_enabled = true
-region_rect = Rect2(0, 144, 150, 61)
-
-[node name="MidStonePier" type="Sprite2D" parent="."]
-position = Vector2(215, 54)
-texture = ExtResource("Fixtures")
-centered = false
-region_enabled = true
-region_rect = Rect2(144, 0, 34, 144)
-
-[node name="FireSafetyCupboard" type="Sprite2D" parent="."]
-position = Vector2(427, 139)
-texture = ExtResource("Fixtures")
-centered = false
-region_enabled = true
-region_rect = Rect2(70, 212, 28, 41)
-
-[node name="FareReader0" type="Sprite2D" parent="."]
-position = Vector2(158, 165)
-texture = ExtResource("Fixtures")
-centered = false
-region_enabled = true
-region_rect = Rect2(184, 0, 34, 48)
-
-[node name="FareReader1" type="Sprite2D" parent="."]
-position = Vector2(192, 165)
-texture = ExtResource("Fixtures")
-centered = false
-region_enabled = true
-region_rect = Rect2(184, 0, 34, 48)
 
 [node name="LizibaIdentityBoard" type="Sprite2D" parent="."]
 position = Vector2(86, 54)
@@ -147,35 +78,187 @@ text = "李子坝  Liziba"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+
+[node name="StreetHallLining" type="ColorRect" parent="."]
+offset_left = 16.0
+offset_top = 106.0
+offset_right = 94.0
+offset_bottom = 222.0
+color = Color(0.29,0.35,0.34,1)
+mouse_filter = 2
+
+[node name="StreetHallFace" type="ColorRect" parent="."]
+offset_left = 22.0
+offset_top = 112.0
+offset_right = 89.0
+offset_bottom = 222.0
+color = Color(0.62,0.63,0.54,1)
+mouse_filter = 2
+
+[node name="StreetHallRecess" type="ColorRect" parent="."]
+offset_left = 29.0
+offset_top = 125.0
+offset_right = 82.0
+offset_bottom = 221.0
+color = Color(0.20,0.29,0.27,1)
+mouse_filter = 2
+
+[node name="StreetHallUpperReveal" type="ColorRect" parent="."]
+offset_left = 32.0
+offset_top = 129.0
+offset_right = 78.0
+offset_bottom = 147.0
+color = Color(0.40,0.48,0.43,1)
+mouse_filter = 2
+
+[node name="StreetHallDoorLight" type="ColorRect" parent="."]
+offset_left = 40.0
+offset_top = 133.0
+offset_right = 69.0
+offset_bottom = 136.0
+color = Color(0.87,0.81,0.60,1)
+mouse_filter = 2
+
+[node name="StreetHallPerspective" type="Polygon2D" parent="."]
+color = Color(0.47,0.50,0.42,1)
+polygon = PackedVector2Array(47,190,63,190,82,220,29,220)
+
+[node name="StreetHallThreshold" type="ColorRect" parent="."]
+offset_left = 25.0
+offset_top = 219.0
+offset_right = 85.0
+offset_bottom = 222.0
+color = Color(0.73,0.74,0.63,1)
+mouse_filter = 2
+
+[node name="StreetLift" type="Sprite2D" parent="."]
+position = Vector2(104, 128)
+texture = ExtResource("Module")
+centered = false
+scale = Vector2(0.76, 0.76)
+region_enabled = true
+region_rect = Rect2(165, 109, 111, 119)
+
+
+[node name="PlatformLift" type="Sprite2D" parent="."]
+position = Vector2(388, 128)
+texture = ExtResource("Module")
+centered = false
+scale = Vector2(0.76, 0.76)
+region_enabled = true
+region_rect = Rect2(165, 109, 111, 119)
+
+
+[node name="GateWallPilaster" type="ColorRect" parent="."]
+offset_left = 303.0
+offset_top = 107.0
+offset_right = 333.0
+offset_bottom = 205.0
+color = Color(0.36,0.45,0.39,1)
+mouse_filter = 2
+
+[node name="GateWallPilasterFacing" type="ColorRect" parent="."]
+offset_left = 308.0
+offset_top = 107.0
+offset_right = 329.0
+offset_bottom = 201.0
+color = Color(0.60,0.66,0.56,1)
+mouse_filter = 2
+
+[node name="GateWallPlinth" type="ColorRect" parent="."]
+offset_left = 303.0
+offset_top = 190.0
+offset_right = 333.0
+offset_bottom = 205.0
+color = Color(0.30,0.40,0.37,1)
+mouse_filter = 2
+
 [node name="PlatformDestinationBoard" type="Sprite2D" parent="."]
-position = Vector2(466, 55)
+position = Vector2(479, 74)
 texture = ExtResource("Fixtures")
 centered = false
+scale = Vector2(1, 1)
 region_enabled = true
 region_rect = Rect2(152, 144, 134, 33)
 
-[node name="Line2Platform" type="Label" parent="."]
-offset_left = 468.0
-offset_top = 62.0
-offset_right = 490.0
-offset_bottom = 85.0
+
+[node name="PlatformHeader" type="Label" parent="."]
+offset_left = 481.0
+offset_top = 77.0
+offset_right = 611.0
+offset_bottom = 101.0
 mouse_filter = 2
+theme_override_colors/font_color = Color(0.97,0.91,0.72,1)
 theme_override_fonts/font = ExtResource("Font")
-theme_override_font_sizes/font_size = 14
-theme_override_colors/font_color = Color(0.94, 0.94, 0.83, 1)
-text = "2"
+theme_override_font_sizes/font_size = 11
+theme_override_fonts/font = ExtResource("Font")
+text = "2  站台  •  Platform  8F"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Jiaochangkou" type="Label" parent="."]
-offset_left = 492.0
-offset_top = 59.0
-offset_right = 594.0
-offset_bottom = 84.0
+
+[node name="StreetReturnSignBacking" type="ColorRect" parent="."]
+offset_left = 12.0
+offset_top = 84.0
+offset_right = 97.0
+offset_bottom = 108.0
+color = Color(0.18,0.29,0.27,1)
 mouse_filter = 2
+
+[node name="StreetDown" type="Label" parent="."]
+offset_left = 12.0
+offset_top = 84.0
+offset_right = 97.0
+offset_bottom = 108.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.97,0.91,0.72,1)
 theme_override_fonts/font = ExtResource("Font")
-theme_override_font_sizes/font_size = 13
-theme_override_colors/font_color = Color(0.94, 0.94, 0.83, 1)
-text = "较场口方向"
+theme_override_font_sizes/font_size = 12
+theme_override_fonts/font = ExtResource("Font")
+text = "↓  1F  出口"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StreetLiftBackplate" type="ColorRect" parent="."]
+offset_left = 103.0
+offset_top = 105.0
+offset_right = 187.0
+offset_bottom = 127.0
+color = Color(0.18,0.29,0.27,1)
+mouse_filter = 2
+
+[node name="PlatformLiftBackplate" type="ColorRect" parent="."]
+offset_left = 388.0
+offset_top = 105.0
+offset_right = 472.0
+offset_bottom = 127.0
+color = Color(0.18,0.29,0.27,1)
+mouse_filter = 2
+
+[node name="StreetLiftID" type="Label" parent="."]
+offset_left = 104.0
+offset_top = 105.0
+offset_right = 188.0
+offset_bottom = 129.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.97,0.91,0.72,1)
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 12
+theme_override_fonts/font = ExtResource("Font")
+text = "↓  1F  电梯"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlatformLiftID" type="Label" parent="."]
+offset_left = 388.0
+offset_top = 105.0
+offset_right = 472.0
+offset_bottom = 129.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.97,0.91,0.72,1)
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 12
+theme_override_fonts/font = ExtResource("Font")
+text = "↑  8F  电梯"
 horizontal_alignment = 1
 vertical_alignment = 1

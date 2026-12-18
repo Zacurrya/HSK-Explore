@@ -335,7 +335,7 @@ func interact() -> void:
 		if item.name=="Call" and _finished_mountain():
 			book.file.set_value(Onward.SECTION,"mountain_photo_trip",true)
 			_save_place(true)
-			Onward.go(get_tree(),book,9)
+			Onward.begin_arrival(get_tree(),book,9)
 			return
 		if item.name in ["Next","Trip"] and not residents.item.is_empty():
 			plaque(String(residents.item.get("lead",residents.item.objective)))

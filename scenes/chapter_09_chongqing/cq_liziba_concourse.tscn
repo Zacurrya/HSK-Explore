@@ -1,37 +1,318 @@
 [gd_scene format=4]
 
-[ext_resource type="PackedScene" path="res://scenes/chapter_09_chongqing/parts/liziba_concourse_shell.tscn" id="Stage"]
-[ext_resource type="TileSet" path="res://assets/tilesets/chongqing_liziba.tres" id="Floor"]
-[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="Font"]
-[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Crowd"]
+[ext_resource type="TileSet" path="res://assets/tilesets/liziba_native.tres" id="Native"]
+
+
 [ext_resource type="Texture2D" path="res://assets/art/props/chongqing_streets/yuzhong.png" id="Frontage"]
+[ext_resource type="Texture2D" path="res://assets/art/props/chongqing_streets/liziba_hall_fixtures.png" id="Fixtures"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Crowd"]
+[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="Font"]
+[ext_resource type="PackedScene" path="res://scenes/chapter_09_chongqing/parts/liziba_concourse_shell.tscn" id="Shell"]
 
 [node name="cq_liziba_concourse" type="Node2D"]
 texture_filter = 1
 metadata/room_id = "cq_liziba_concourse"
-metadata/title = "LIZIBA  •  CONCOURSE"
-metadata/hint = "Follow the green Line 2 signs towards Jiaochangkou."
-metadata/bounds = Rect2(40, 224, 566, 43)
+metadata/title = "LIZIBA  •  STATION HALL, 7F"
+metadata/hint = "Cross the ticket gates for the Line 2 stairs and lift."
+metadata/bounds = Rect2(20, 203, 602, 145)
+metadata/walk_bays = [Rect2(20, 203, 280, 145), Rect2(300, 226, 34, 32), Rect2(300, 285, 34, 38), Rect2(334, 203, 288, 145)]
 
 [node name="Environment" type="Node2D" parent="."]
 
-[node name="FloorColour" type="ColorRect" parent="Environment"]
-offset_right = 640.0
-offset_bottom = 360.0
-mouse_filter = 2
-color = Color(0.23,0.27,0.27,1)
 
-[node name="NativeSet" parent="Environment" instance=ExtResource("Stage")]
+
+
+[node name="UnpaidTerrazzo" type="TileMapLayer" parent="Environment"]
+position = Vector2(0, 192)
+texture_filter = 1
+tile_set = ExtResource("Native")
+collision_enabled = false
+tile_map_data = PackedByteArray("AAAAAAAAAAAIAAEAAAAAAAEAAAAJAAEAAAAAAAIAAAAKAAEAAAAAAAMAAAALAAEAAAAAAAQAAAAIAAEAAAABAAAAAAALAAEAAAABAAEAAAAIAAEAAAABAAIAAAAJAAEAAAABAAMAAAAKAAEAAAABAAQAAAALAAEAAAACAAAAAAAKAAEAAAACAAEAAAALAAEAAAACAAIAAAAIAAEAAAACAAMAAAAJAAEAAAACAAQAAAAKAAEAAAADAAAAAAAJAAEAAAADAAEAAAAKAAEAAAADAAIAAAALAAEAAAADAAMAAAAIAAEAAAADAAQAAAAJAAEAAAAEAAAAAAAIAAEAAAAEAAEAAAAJAAEAAAAEAAIAAAAKAAEAAAAEAAMAAAALAAEAAAAEAAQAAAAIAAEAAAAFAAAAAAALAAEAAAAFAAEAAAAIAAEAAAAFAAIAAAAJAAEAAAAFAAMAAAAKAAEAAAAFAAQAAAALAAEAAAAGAAAAAAAKAAEAAAAGAAEAAAALAAEAAAAGAAIAAAAIAAEAAAAGAAMAAAAJAAEAAAAGAAQAAAAKAAEAAAAHAAAAAAAJAAEAAAAHAAEAAAAKAAEAAAAHAAIAAAALAAEAAAAHAAMAAAAIAAEAAAAHAAQAAAAJAAEAAAAIAAAAAAAIAAEAAAAIAAEAAAAJAAEAAAAIAAIAAAAKAAEAAAAIAAMAAAALAAEAAAAIAAQAAAAIAAEAAAAJAAAAAAALAAEAAAAJAAEAAAAIAAEAAAAJAAIAAAAJAAEAAAAJAAMAAAAKAAEAAAAJAAQAAAALAAEAAAA=")
+
+[node name="PaidTerrazzo" type="TileMapLayer" parent="Environment"]
+position = Vector2(320, 192)
+texture_filter = 1
+tile_set = ExtResource("Native")
+collision_enabled = false
+tile_map_data = PackedByteArray("AAAAAAAAAAAMAAEAAAAAAAEAAAANAAEAAAAAAAIAAAAOAAEAAAAAAAMAAAAPAAEAAAAAAAQAAAAMAAEAAAABAAAAAAAPAAEAAAABAAEAAAAMAAEAAAABAAIAAAANAAEAAAABAAMAAAAOAAEAAAABAAQAAAAPAAEAAAACAAAAAAAOAAEAAAACAAEAAAAPAAEAAAACAAIAAAAMAAEAAAACAAMAAAANAAEAAAACAAQAAAAOAAEAAAADAAAAAAANAAEAAAADAAEAAAAOAAEAAAADAAIAAAAPAAEAAAADAAMAAAAMAAEAAAADAAQAAAANAAEAAAAEAAAAAAAMAAEAAAAEAAEAAAANAAEAAAAEAAIAAAAOAAEAAAAEAAMAAAAPAAEAAAAEAAQAAAAMAAEAAAAFAAAAAAAPAAEAAAAFAAEAAAAMAAEAAAAFAAIAAAANAAEAAAAFAAMAAAAOAAEAAAAFAAQAAAAPAAEAAAAGAAAAAAAOAAEAAAAGAAEAAAAPAAEAAAAGAAIAAAAMAAEAAAAGAAMAAAANAAEAAAAGAAQAAAAOAAEAAAAHAAAAAAANAAEAAAAHAAEAAAAOAAEAAAAHAAIAAAAPAAEAAAAHAAMAAAAMAAEAAAAHAAQAAAANAAEAAAAIAAAAAAAMAAEAAAAIAAEAAAANAAEAAAAIAAIAAAAOAAEAAAAIAAMAAAAPAAEAAAAIAAQAAAAMAAEAAAAJAAAAAAAPAAEAAAAJAAEAAAAMAAEAAAAJAAIAAAANAAEAAAAJAAMAAAAOAAEAAAAJAAQAAAAPAAEAAAAKAAAAAAAOAAEAAAAKAAEAAAAPAAEAAAAKAAIAAAAMAAEAAAAKAAMAAAANAAEAAAAKAAQAAAAOAAEAAAA=")
+
+[node name="TactileToStandardGate" type="TileMapLayer" parent="Environment"]
+position = Vector2(64, 227)
+texture_filter = 1
+tile_set = ExtResource("Native")
+collision_enabled = false
+tile_map_data = PackedByteArray("AAAAAAAAAAAEAAMAAAABAAAAAAAEAAMAAAACAAAAAAAEAAMAAAADAAAAAAAEAAMAAAAEAAAAAAAEAAMAAAAFAAAAAAAEAAMAAAAGAAAAAAAEAAMAAAAHAAAAAAAEAAMAAAAIAAAAAAAEAAMAAAAJAAAAAAAEAAMAAAAKAAAAAAAEAAMAAAALAAAAAAAEAAMAAAAMAAAAAAAEAAMAAAANAAAAAAAEAAMAAAAOAAAAAAAEAAMAAAAPAAAAAAAEAAMAAAA=")
+
+[node name="TactileFromStreetLift" type="TileMapLayer" parent="Environment"]
+position = Vector2(128, 243)
+texture_filter = 1
+tile_set = ExtResource("Native")
+collision_enabled = false
+tile_map_data = PackedByteArray("AAAAAAAAAAAFAAMAAAAAAAEAAAAFAAMAAAA=")
+
+[node name="TactileToPlatformLift" type="TileMapLayer" parent="Environment"]
+position = Vector2(421, 243)
+texture_filter = 1
+tile_set = ExtResource("Native")
+collision_enabled = false
+tile_map_data = PackedByteArray("AAAAAAAAAAAFAAMAAAAAAAEAAAAFAAMAAAA=")
+
+[node name="TactileToAccessibleGate" type="TileMapLayer" parent="Environment"]
+position = Vector2(144, 290)
+texture_filter = 1
+tile_set = ExtResource("Native")
+collision_enabled = false
+tile_map_data = PackedByteArray("AAAAAAAAAAAEAAMAAAABAAAAAAAEAAMAAAACAAAAAAAEAAMAAAADAAAAAAAEAAMAAAAEAAAAAAAEAAMAAAAFAAAAAAAEAAMAAAAGAAAAAAAEAAMAAAAHAAAAAAAEAAMAAAAIAAAAAAAEAAMAAAA=")
+
+[node name="TactileGateJunctionWest" type="TileMapLayer" parent="Environment"]
+position = Vector2(128, 227)
+texture_filter = 1
+tile_set = ExtResource("Native")
+collision_enabled = false
+tile_map_data = PackedByteArray("AAAAAAAAAAAJAAMAAAA=")
+
+[node name="TactileGateJunctionEast" type="TileMapLayer" parent="Environment"]
+position = Vector2(421, 227)
+texture_filter = 1
+tile_set = ExtResource("Native")
+collision_enabled = false
+tile_map_data = PackedByteArray("AAAAAAAAAAAKAAMAAAA=")
+
+[node name="ForegroundWall" type="TileMapLayer" parent="Environment"]
+position = Vector2(0, 348)
+texture_filter = 1
+tile_set = ExtResource("Native")
+collision_enabled = false
+tile_map_data = PackedByteArray("AAAAAAAAAAAGAAQAAAABAAAAAAAGAAQAAAACAAAAAAAGAAQAAAADAAAAAAAGAAQAAAAEAAAAAAAGAAQAAAAFAAAAAAAGAAQAAAAGAAAAAAAGAAQAAAAHAAAAAAAGAAQAAAAIAAAAAAAGAAQAAAAJAAAAAAAGAAQAAAAKAAAAAAAGAAQAAAALAAAAAAAGAAQAAAAMAAAAAAAGAAQAAAANAAAAAAAGAAQAAAAOAAAAAAAGAAQAAAAPAAAAAAAGAAQAAAAQAAAAAAAGAAQAAAARAAAAAAAGAAQAAAASAAAAAAAGAAQAAAATAAAAAAAGAAQAAAA=")
+
+[node name="ForegroundWallCoping" type="TileMapLayer" parent="Environment"]
+position = Vector2(0, 345)
+texture_filter = 1
+tile_set = ExtResource("Native")
+collision_enabled = false
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAMAAAABAAAAAAAAAAMAAAACAAAAAAAAAAMAAAADAAAAAAAAAAMAAAAEAAAAAAAAAAMAAAAFAAAAAAAAAAMAAAAGAAAAAAAAAAMAAAAHAAAAAAAAAAMAAAAIAAAAAAAAAAMAAAAJAAAAAAAAAAMAAAAKAAAAAAAAAAMAAAALAAAAAAAAAAMAAAAMAAAAAAAAAAMAAAANAAAAAAAAAAMAAAAOAAAAAAAAAAMAAAAPAAAAAAAAAAMAAAAQAAAAAAAAAAMAAAARAAAAAAAAAAMAAAASAAAAAAAAAAMAAAATAAAAAAAAAAMAAAA=")
+
+[node name="NativeSet" parent="Environment" instance=ExtResource("Shell")]
+
+[node name="DepthArt" type="Node2D" parent="."]
+
 
 [node name="Signage" type="Node2D" parent="."]
 
+
 [node name="SpawnPoints" type="Node2D" parent="."]
+
 
 [node name="Exits" type="Node2D" parent="."]
 
+
 [node name="Traversal" type="Node2D" parent="."]
 
+
 [node name="NPCs" type="Node2D" parent="."]
+
+
+
+
+[node name="WallReturnAtNorth" type="Node2D" parent="DepthArt"]
+position = Vector2(317,222)
+
+[node name="Base" type="ColorRect" parent="DepthArt/WallReturnAtNorth"]
+offset_left = -23.0
+offset_top = -34.0
+offset_right = 16.0
+offset_bottom = 0.0
+color = Color(0.23,0.36,0.33,1)
+mouse_filter = 2
+
+[node name="Face" type="ColorRect" parent="DepthArt/WallReturnAtNorth"]
+offset_left = -20.0
+offset_top = -34.0
+offset_right = 13.0
+offset_bottom = -3.0
+color = Color(0.40,0.51,0.46,1)
+mouse_filter = 2
+
+[node name="Cap" type="ColorRect" parent="DepthArt/WallReturnAtNorth"]
+offset_left = -24.0
+offset_top = -40.0
+offset_right = 17.0
+offset_bottom = -33.0
+color = Color(0.71,0.72,0.62,1)
+mouse_filter = 2
+
+[node name="CapShadow" type="ColorRect" parent="DepthArt/WallReturnAtNorth"]
+offset_left = -23.0
+offset_top = -33.0
+offset_right = 16.0
+offset_bottom = -31.0
+color = Color(0.30,0.39,0.35,1)
+mouse_filter = 2
+
+[node name="CentreGateIsland" type="Node2D" parent="DepthArt"]
+position = Vector2(317,283)
+
+[node name="Base" type="ColorRect" parent="DepthArt/CentreGateIsland"]
+offset_left = -23.0
+offset_top = -28.0
+offset_right = 16.0
+offset_bottom = 0.0
+color = Color(0.23,0.36,0.33,1)
+mouse_filter = 2
+
+[node name="Face" type="ColorRect" parent="DepthArt/CentreGateIsland"]
+offset_left = -20.0
+offset_top = -28.0
+offset_right = 13.0
+offset_bottom = -3.0
+color = Color(0.40,0.51,0.46,1)
+mouse_filter = 2
+
+[node name="Cap" type="ColorRect" parent="DepthArt/CentreGateIsland"]
+offset_left = -24.0
+offset_top = -34.0
+offset_right = 17.0
+offset_bottom = -27.0
+color = Color(0.72,0.74,0.64,1)
+mouse_filter = 2
+
+[node name="CapShadow" type="ColorRect" parent="DepthArt/CentreGateIsland"]
+offset_left = -23.0
+offset_top = -27.0
+offset_right = 16.0
+offset_bottom = -25.0
+color = Color(0.30,0.39,0.35,1)
+mouse_filter = 2
+
+[node name="WallReturnAtSouth" type="Node2D" parent="DepthArt"]
+position = Vector2(317,350)
+
+[node name="Base" type="ColorRect" parent="DepthArt/WallReturnAtSouth"]
+offset_left = -23.0
+offset_top = -24.0
+offset_right = 16.0
+offset_bottom = 0.0
+color = Color(0.23,0.36,0.33,1)
+mouse_filter = 2
+
+[node name="Face" type="ColorRect" parent="DepthArt/WallReturnAtSouth"]
+offset_left = -20.0
+offset_top = -24.0
+offset_right = 13.0
+offset_bottom = -3.0
+color = Color(0.40,0.51,0.46,1)
+mouse_filter = 2
+
+[node name="Cap" type="ColorRect" parent="DepthArt/WallReturnAtSouth"]
+offset_left = -24.0
+offset_top = -30.0
+offset_right = 17.0
+offset_bottom = -23.0
+color = Color(0.67,0.69,0.60,1)
+mouse_filter = 2
+
+[node name="CapShadow" type="ColorRect" parent="DepthArt/WallReturnAtSouth"]
+offset_left = -23.0
+offset_top = -23.0
+offset_right = 16.0
+offset_bottom = -21.0
+color = Color(0.30,0.39,0.35,1)
+mouse_filter = 2
+
+[node name="StandardGateReader" type="Node2D" parent="DepthArt"]
+position = Vector2(313, 225)
+
+[node name="Art" type="Sprite2D" parent="DepthArt/StandardGateReader"]
+position = Vector2(-14, -42)
+texture = ExtResource("Fixtures")
+centered = false
+scale = Vector2(0.88, 0.88)
+region_enabled = true
+region_rect = Rect2(184, 0, 34, 48)
+
+
+[node name="SharedGateReader" type="Node2D" parent="DepthArt"]
+position = Vector2(313, 283)
+
+[node name="Art" type="Sprite2D" parent="DepthArt/SharedGateReader"]
+position = Vector2(-14, -42)
+texture = ExtResource("Fixtures")
+centered = false
+scale = Vector2(0.88, 0.88)
+region_enabled = true
+region_rect = Rect2(184, 0, 34, 48)
+
+
+[node name="AccessibleGateReader" type="Node2D" parent="DepthArt"]
+position = Vector2(313, 328)
+
+[node name="Art" type="Sprite2D" parent="DepthArt/AccessibleGateReader"]
+position = Vector2(-14, -42)
+texture = ExtResource("Fixtures")
+centered = false
+scale = Vector2(0.88, 0.88)
+region_enabled = true
+region_rect = Rect2(184, 0, 34, 48)
+
+
+[node name="DirectionLED0" type="ColorRect" parent="Signage"]
+offset_left = 317.0
+offset_top = 194.0
+offset_right = 323.0
+offset_bottom = 197.0
+mouse_filter = 2
+color = Color(0.67,0.84,0.59,1)
+
+[node name="DirectionLED1" type="ColorRect" parent="Signage"]
+offset_left = 317.0
+offset_top = 253.0
+offset_right = 323.0
+offset_bottom = 256.0
+mouse_filter = 2
+color = Color(0.67,0.84,0.59,1)
+
+[node name="DirectionLED2" type="ColorRect" parent="Signage"]
+offset_left = 317.0
+offset_top = 298.0
+offset_right = 323.0
+offset_bottom = 301.0
+mouse_filter = 2
+color = Color(0.67,0.84,0.59,1)
+
+[node name="GateWayfindingBoard" type="ColorRect" parent="Signage"]
+offset_left = 271.0
+offset_top = 70.0
+offset_right = 365.0
+offset_bottom = 99.0
+color = Color(0.15,0.31,0.28,1)
+mouse_filter = 2
+
+[node name="GateWayfinding" type="Label" parent="Signage"]
+offset_left = 273.0
+offset_top = 70.0
+offset_right = 363.0
+offset_bottom = 98.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.97,0.91,0.72,1)
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 11
+theme_override_fonts/font = ExtResource("Font")
+text = "检票  Gates"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WaitingSeat" type="Node2D" parent="DepthArt"]
+position = Vector2(560, 330)
+metadata/footprint = Rect2(-32,-6,64,9)
+
+[node name="Art" type="Sprite2D" parent="DepthArt/WaitingSeat"]
+position = Vector2(-40, -28)
+texture = ExtResource("Frontage")
+centered = false
+scale = Vector2(1, 1)
+region_enabled = true
+region_rect = Rect2(392, 260, 80, 28)
+
 
 [node name="StreetEntry" type="Marker2D" parent="SpawnPoints"]
 position = Vector2(97, 247)
@@ -40,10 +321,13 @@ position = Vector2(97, 247)
 position = Vector2(70, 243)
 
 [node name="FromLift" type="Marker2D" parent="SpawnPoints"]
-position = Vector2(109, 247)
+position = Vector2(146, 247)
 
 [node name="FromPlatform" type="Marker2D" parent="SpawnPoints"]
 position = Vector2(494, 247)
+
+[node name="FromPlatformLift" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(433, 250)
 
 [node name="Up" type="Marker2D" parent="Traversal"]
 position = Vector2(529, 169)
@@ -56,12 +340,46 @@ metadata/destination = "cq_liziba_viewpoint"
 position = Vector2(541, 237)
 metadata/destination = "cq_liziba_platform"
 
+
+[node name="PlatformLift" type="Marker2D" parent="Exits"]
+position = Vector2(433, 241)
+metadata/destination = "cq_liziba_platform"
+
+[node name="StreetLift" type="Marker2D" parent="Exits"]
+position = Vector2(146, 241)
+metadata/destination = "cq_liziba_viewpoint"
+
+[node name="PlatformLiftThreshold" type="Marker2D" parent="Traversal"]
+position = Vector2(432, 199)
+
+[node name="StreetLiftThreshold" type="Marker2D" parent="Traversal"]
+position = Vector2(146, 199)
+
+[node name="ExitDownThreshold" type="Marker2D" parent="Traversal"]
+position = Vector2(54, 205)
+[node name="Network" type="Marker2D" parent="Exits"]
+position = Vector2(214, 286)
+metadata/story_note = "The hall is on 7F. Trains stop one floor above, inside the same building."
+
 [node name="StationStaff" type="Node2D" parent="NPCs"]
-position = Vector2(321, 246)
+position = Vector2(214, 267)
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/StationStaff"]
-position = Vector2(0,-27)
-scale = Vector2(0.5625, 0.5625)
+position = Vector2(-18, -54)
 texture = ExtResource("Crowd")
+centered = false
+scale = Vector2(0.5625, 0.5625)
 region_enabled = true
 region_rect = Rect2(0, 288, 64, 96)
+
+
+[node name="LocalWaiting" type="Node2D" parent="NPCs"]
+position = Vector2(568, 273)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/LocalWaiting"]
+position = Vector2(-18, -54)
+texture = ExtResource("Crowd")
+centered = false
+scale = Vector2(0.5625, 0.5625)
+region_enabled = true
+region_rect = Rect2(192, 192, 64, 96)

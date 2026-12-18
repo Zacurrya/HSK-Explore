@@ -42,6 +42,7 @@ const GROUPS := [
 		["Suzhou repair yard","chapter","suzhou_moped_shop"],
 	]],
 	["4 · Hangzhou", [
+		["Donghe canal landing","chapter","arrival_donghe"],
 		["Guesthouse lane","chapter","hangzhou_guesthouse_lane"],
 		["Guesthouse courtyard","chapter","hangzhou_guesthouse"],
 		["West Lake walkway","chapter","west_lake_walk"],
@@ -49,6 +50,7 @@ const GROUPS := [
 		["Tea shop","chapter","longjing_tea_shop"],
 	]],
 	["5 · Huangshan", [
+		["Tangkou lodge approach","chapter","arrival_tangkou"],
 		["Foothills lodge","chapter","huangshan_lodge"],
 		["Mountain trailhead","chapter","huangshan_trailhead"],
 		["Mountain shelter","chapter","huangshan_shelter"],
@@ -57,6 +59,7 @@ const GROUPS := [
 	]],
 	["6 · Jingdezhen", [
 		["Rain road and shelter","chapter","road_jingdezhen"],
+		["Kiln workers’ entrance","chapter","arrival_kiln_lane"],
 		["Ceramics district","chapter","ceramics_district"],
 		["Porcelain workshop","chapter","porcelain_workshop"],
 		["Porcelain showroom","chapter","porcelain_showroom"],
@@ -84,6 +87,8 @@ const DRAFTS := [
 		["Zhangjiajie · Mei’s photograph","draft","res://scenes/dev/zhangjiajie_trail.tscn"],
 		["Chongqing · From Liziba to Hongyadong","draft","res://scenes/dev/chongqing_route.tscn"],
 		["Chongqing · Chaotianmen river walk","draft","res://scenes/dev/chaotianmen_walk.tscn"],
+		["Forest Park south arrival","chapter","arrival_forest_gate"],
+		["Liziba hillside arrival","chapter","arrival_liziba"],
 	]],
 ]
 static var last_chapter := 0

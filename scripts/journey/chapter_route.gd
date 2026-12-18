@@ -15,6 +15,7 @@ const RAIN_APPROACH := "road_jingdezhen"
 const RAIN_SHELTER := "road_jingdezhen_shelter" # Preserve older checkpoint IDs.
 const RAIN_DEPARTURE := "road_jingdezhen_departure"
 const RAIN_DONE := "jingdezhen_rain_shelter_done"
+const CityArrivals := preload("res://scripts/journey/city_arrivals.gd")
 const RainMoped := preload("res://scripts/chapter_06_jingdezhen/rain_moped_stop.gd")
 var rain_shelter_weather := preload("res://scripts/chapter_06_jingdezhen/rain_shelter_weather.gd").new()
 const HSR_ARRIVALS := {
@@ -112,6 +113,7 @@ func _start_resident_lesson() -> void:
 func _init() -> void:
 	stops.merge(JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/crossings.json")))
 	stops.merge(JSON.parse_string(FileAccess.get_file_as_string(MOPED_STOPS)))
+	stops.merge(JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/city_arrivals.json")))
 
 func airport(host, id: String) -> void:
 	game = host
@@ -168,6 +170,11 @@ func enter(id: String, restoring := false, from_previous := false) -> void:
 	# The inn is an optional doorway, not a second numbered story route.
 	if data.has("lodging") and (id!="ceramics_district" or not game.book.file.get_value("book","potters_rested",false)):
 		a.day.exits = [{"to":data.lodging,"x":0,"y":0}]
+	if id=="ceramics_district":
+		if not restoring:
+			game.book.file.set_value(CityArrivals.SECTION,"through_kiln_gate",previous_stop=="arrival_kiln_lane")
+		a.day.exits=a.day.exits.duplicate(true)
+		a.day.exits.append({"to":"arrival_kiln_lane","x":0,"y":0})
 	for gate in a.day.exits:
 		var point: Vector2 = a.location_point("Exits/"+id+"_"+str(gate.to),Vector2(gate.x,gate.y))
 		gate.x = point.x
@@ -191,7 +198,7 @@ func enter(id: String, restoring := false, from_previous := false) -> void:
 	a.day.expression = 0
 	a.day.follow = Vector2.ZERO
 	game.current = {"source":"J-"+id,"room":data.room,"objective":data.objective,"x":data.target[0],"y":data.target[1]}
-	if data.has("after_stay") and a.day.exits.is_empty():
+	if data.has("after_stay") and (a.day.exits.is_empty() or (id=="ceramics_district" and game.book.file.get_value("book","potters_rested",false))):
 		game.current.objective = data.after_stay
 	var target: Vector2 = a.location_point("Objectives/"+id,Vector2(game.current.x,game.current.y))
 	var stage_bubble = a.locations.story_bubble(a.room,id)
@@ -218,6 +225,8 @@ func enter(id: String, restoring := false, from_previous := false) -> void:
 		var entry_path := String(data.arrival)
 		if not restoring and previous_stop==data.get("next","") and is_instance_valid(a.locations.current) and a.locations.current.has_node("SpawnPoints/FromNext"):
 			entry_path = "SpawnPoints/FromNext"
+		elif id=="ceramics_district" and game.book.file.get_value(CityArrivals.SECTION,"through_kiln_gate",false):
+			entry_path = "SpawnPoints/FromKilnGate"
 		elif not restoring and id=="ceramics_district" and previous_stop in ["potters_room","potters_morning"]:
 			entry_path = "SpawnPoints/FromInn"
 		a.feet = a.location_point(entry_path,Vector2(80,270)).clamp(Vector2(22,35),size-Vector2(22,35))
@@ -291,6 +300,7 @@ func enter(id: String, restoring := false, from_previous := false) -> void:
 	if id==noodle_alley.STAGE:
 		noodle_alley.enter(game)
 	RainMoped.enter(self,previous_stop,restoring)
+	CityArrivals.enter(self,previous_stop,restoring)
 	game.book.save()
 	if a.locations.current != null:
 		var rain_field = a.locations.current.get_node_or_null("Environment/RainField")
@@ -338,6 +348,7 @@ func hud() -> void:
 	suzhou.objective()
 	_sync_resident()
 	RainMoped.show_target(self)
+	CityArrivals.objective(self)
 	if data.has("followup") and suzhou.visited(stage+"_first_exchange") and not suzhou.visited(stage):
 		game.current.objective = data.followup_objective
 	game._hud()
@@ -442,7 +453,7 @@ func interact() -> void:
 	if arrival.near_cab(game):
 		arrival.travel(game,true)
 		return
-	if RainMoped.interact(self):
+	if CityArrivals.interact(self) or RainMoped.interact(self):
 		return
 	if stage==RAIN_SHELTER:
 		var door := near_exit()
@@ -621,6 +632,8 @@ func advance() -> void:
 		_transition(id)
 
 func _transition(id: String) -> void:
+	var gate := CityArrivals.approach_for(stage,id)
+	if not gate.is_empty():id=gate
 	if is_instance_valid(station_arrival_view):
 		return
 	if (not game.is_scene_preview() and ROAD_RECAPS.has(stage) and id==data.next
@@ -690,7 +703,7 @@ func _start_zhangjiajie_departure() -> void:
 	if is_instance_valid(station_arrival_view):
 		return
 	game._clear()
-	_play_arrival_film(preload("res://scenes/chapter_07_wuhan/cinematics/first_bridge_departure.tscn"),Onward.go.bind(game.get_tree(),game.book,8))
+	_play_arrival_film(preload("res://scenes/chapter_07_wuhan/cinematics/first_bridge_departure.tscn"),Onward.begin_arrival.bind(game.get_tree(),game.book,8))
 
 func preview_pearl_gate() -> void:
 	if not game.is_scene_preview() or stage!=PEARL_GATE.GATE or is_instance_valid(station_arrival_view):

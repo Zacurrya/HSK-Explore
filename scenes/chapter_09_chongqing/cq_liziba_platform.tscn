@@ -1,69 +1,228 @@
 [gd_scene format=4]
 
-[ext_resource type="PackedScene" path="res://scenes/chapter_09_chongqing/parts/liziba_platform_shell.tscn" id="Stage"]
-[ext_resource type="TileSet" path="res://assets/tilesets/chongqing_liziba.tres" id="Floor"]
-[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="Font"]
-[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Crowd"]
+[ext_resource type="TileSet" path="res://assets/tilesets/liziba_native.tres" id="Native"]
+
+
 [ext_resource type="Texture2D" path="res://assets/art/props/chongqing_streets/yuzhong.png" id="Frontage"]
+[ext_resource type="Texture2D" path="res://assets/art/props/chongqing_streets/liziba_hall_fixtures.png" id="Fixtures"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Crowd"]
+[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="Font"]
+[ext_resource type="PackedScene" path="res://scenes/chapter_09_chongqing/parts/liziba_platform_shell.tscn" id="Stage"]
+
+[ext_resource type="Texture2D" path="res://assets/art/props/chongqing_streets/liziba_frontage_kit.png" id="Module"]
 
 [node name="cq_liziba_platform" type="Node2D"]
 texture_filter = 1
 metadata/room_id = "cq_liziba_platform"
-metadata/title = "LIZIBA  •  LINE 2 PLATFORM"
-metadata/hint = "Board the train towards Jiaochangkou. Stay behind the tactile edge."
-metadata/bounds = Rect2(40, 234, 566, 43)
+metadata/title = "LIZIBA  •  PLATFORM, 8F"
+metadata/hint = "Wait behind the edge. Board the stopped train for Jiaochangkou."
+metadata/bounds = Rect2(24, 233, 596, 149)
+metadata/walk_bays = [Rect2(24, 233, 596, 85), Rect2(24, 318, 171, 64), Rect2(195, 337, 179, 45), Rect2(374, 318, 246, 64)]
 
 [node name="Environment" type="Node2D" parent="."]
 
-[node name="FloorColour" type="ColorRect" parent="Environment"]
-offset_right = 640.0
-offset_bottom = 360.0
-mouse_filter = 2
-color = Color(0.23,0.27,0.27,1)
-
-[node name="WalkableFloor" type="TileMapLayer" parent="Environment"]
-position = Vector2(0, 0)
-texture_filter = 1
-tile_map_data = PackedByteArray("AAAAAAYAAAACAAIAAAABAAYAAAAHAAIAAAACAAYAAAAEAAIAAAADAAYAAAABAAIAAAAEAAYAAAAGAAIAAAAFAAYAAAADAAIAAAAGAAYAAAAAAAIAAAAHAAYAAAAFAAIAAAAIAAYAAAACAAIAAAAJAAYAAAAHAAIAAAAKAAYAAAAEAAIAAAALAAYAAAABAAIAAAAMAAYAAAAGAAIAAAANAAYAAAADAAIAAAAOAAYAAAAAAAIAAAAPAAYAAAAFAAIAAAAQAAYAAAACAAIAAAARAAYAAAAHAAIAAAASAAYAAAAEAAIAAAATAAYAAAABAAIAAAAAAAcAAAAFAAIAAAABAAcAAAADAAIAAAACAAcAAAABAAIAAAADAAcAAAAHAAIAAAAEAAcAAAAFAAIAAAAFAAcAAAADAAIAAAAGAAcAAAABAAIAAAAHAAcAAAAHAAIAAAAIAAcAAAAFAAIAAAAJAAcAAAADAAIAAAAKAAcAAAABAAIAAAALAAcAAAAHAAIAAAAMAAcAAAAFAAIAAAANAAcAAAADAAIAAAAOAAcAAAABAAIAAAAPAAcAAAAHAAIAAAAQAAcAAAAFAAIAAAARAAcAAAADAAIAAAASAAcAAAABAAIAAAATAAcAAAAHAAIAAAAAAAgAAAAAAAIAAAABAAgAAAAHAAIAAAACAAgAAAAGAAIAAAADAAgAAAAFAAIAAAAEAAgAAAAEAAIAAAAFAAgAAAADAAIAAAAGAAgAAAACAAIAAAAHAAgAAAABAAIAAAAIAAgAAAAAAAIAAAAJAAgAAAAHAAIAAAAKAAgAAAAGAAIAAAALAAgAAAAFAAIAAAAMAAgAAAAEAAIAAAANAAgAAAADAAIAAAAOAAgAAAACAAIAAAAPAAgAAAABAAIAAAAQAAgAAAAAAAIAAAARAAgAAAAHAAIAAAASAAgAAAAGAAIAAAATAAgAAAAFAAIAAAAAAAkAAAADAAIAAAABAAkAAAADAAIAAAACAAkAAAADAAIAAAADAAkAAAADAAIAAAAEAAkAAAADAAIAAAAFAAkAAAADAAIAAAAGAAkAAAADAAIAAAAHAAkAAAADAAIAAAAIAAkAAAADAAIAAAAJAAkAAAADAAIAAAAKAAkAAAADAAIAAAALAAkAAAADAAIAAAAMAAkAAAADAAIAAAANAAkAAAADAAIAAAAOAAkAAAADAAIAAAAPAAkAAAADAAIAAAAQAAkAAAADAAIAAAARAAkAAAADAAIAAAASAAkAAAADAAIAAAATAAkAAAADAAIAAAAAAAoAAAAGAAIAAAABAAoAAAAHAAIAAAACAAoAAAAAAAIAAAADAAoAAAABAAIAAAAEAAoAAAACAAIAAAAFAAoAAAADAAIAAAAGAAoAAAAEAAIAAAAHAAoAAAAFAAIAAAAIAAoAAAAGAAIAAAAJAAoAAAAHAAIAAAAKAAoAAAAAAAIAAAALAAoAAAABAAIAAAAMAAoAAAACAAIAAAANAAoAAAADAAIAAAAOAAoAAAAEAAIAAAAPAAoAAAAFAAIAAAAQAAoAAAAGAAIAAAARAAoAAAAHAAIAAAASAAoAAAAAAAIAAAATAAoAAAABAAIAAAAAAAsAAAABAAIAAAABAAsAAAADAAIAAAACAAsAAAAFAAIAAAADAAsAAAAHAAIAAAAEAAsAAAABAAIAAAAFAAsAAAADAAIAAAAGAAsAAAAFAAIAAAAHAAsAAAAHAAIAAAAIAAsAAAABAAIAAAAJAAsAAAADAAIAAAAKAAsAAAAFAAIAAAALAAsAAAAHAAIAAAAMAAsAAAABAAIAAAANAAsAAAADAAIAAAAOAAsAAAAFAAIAAAAPAAsAAAAHAAIAAAAQAAsAAAABAAIAAAARAAsAAAADAAIAAAASAAsAAAAFAAIAAAATAAsAAAAHAAIAAAA=")
-tile_set = ExtResource("Floor")
-collision_enabled = false
 
 [node name="NativeSet" parent="Environment" instance=ExtResource("Stage")]
 
-[node name="TactileRoute" type="TileMapLayer" parent="Environment"]
-position = Vector2(0, 226)
+
+[node name="PlatformSoffit" type="TileMapLayer" parent="Environment"]
+position = Vector2(0, 0)
 texture_filter = 1
-tile_map_data = PackedByteArray("AAACAAAAAAAAAAMAAAADAAAAAAAAAAMAAAAEAAAAAAAAAAMAAAAFAAAAAAAAAAMAAAAGAAAAAAAAAAMAAAAHAAAAAAAAAAMAAAAIAAAAAAAAAAMAAAAJAAAAAAAAAAMAAAAKAAAAAAAAAAMAAAALAAAAAAAAAAMAAAAMAAAAAAAAAAMAAAANAAAAAAAAAAMAAAAOAAAAAAAAAAMAAAAPAAAAAAAAAAMAAAAQAAAAAAAAAAMAAAARAAAAAAAAAAMAAAASAAAAAAAAAAMAAAA=")
-tile_set = ExtResource("Floor")
+tile_set = ExtResource("Native")
 collision_enabled = false
+tile_map_data = PackedByteArray("AAAAAAAAAAACAAQAAAABAAAAAAACAAQAAAACAAAAAAADAAQAAAADAAAAAAACAAQAAAAEAAAAAAACAAQAAAAFAAAAAAACAAQAAAAGAAAAAAACAAQAAAAHAAAAAAACAAQAAAAIAAAAAAACAAQAAAAJAAAAAAADAAQAAAAKAAAAAAACAAQAAAALAAAAAAACAAQAAAAMAAAAAAACAAQAAAANAAAAAAACAAQAAAAOAAAAAAACAAQAAAAPAAAAAAACAAQAAAAQAAAAAAADAAQAAAARAAAAAAACAAQAAAASAAAAAAACAAQAAAATAAAAAAACAAQAAAA=")
 
-[node name="WaitingSeats0" type="Sprite2D" parent="Environment"]
-position = Vector2(244, 183)
-texture = ExtResource("Frontage")
-region_enabled = true
-region_rect = Rect2(384, 192, 96, 96)
+[node name="PlatformBulkhead" type="TileMapLayer" parent="Environment"]
+position = Vector2(0, 27)
+texture_filter = 1
+tile_set = ExtResource("Native")
+collision_enabled = false
+tile_map_data = PackedByteArray("AAAAAAAAAAAEAAQAAAABAAAAAAAEAAQAAAACAAAAAAAEAAQAAAADAAAAAAAEAAQAAAAEAAAAAAAEAAQAAAAFAAAAAAAEAAQAAAAGAAAAAAAEAAQAAAAHAAAAAAAEAAQAAAAIAAAAAAAEAAQAAAAJAAAAAAAEAAQAAAAKAAAAAAAEAAQAAAALAAAAAAAEAAQAAAAMAAAAAAAEAAQAAAANAAAAAAAEAAQAAAAOAAAAAAAEAAQAAAAPAAAAAAAEAAQAAAAQAAAAAAAEAAQAAAARAAAAAAAEAAQAAAASAAAAAAAEAAQAAAATAAAAAAAEAAQAAAA=")
 
-[node name="WaitingSeats1" type="Sprite2D" parent="Environment"]
-position = Vector2(320, 183)
-texture = ExtResource("Frontage")
+[node name="BoardingApron" type="TileMapLayer" parent="Environment"]
+position = Vector2(0, -8)
+texture_filter = 1
+tile_set = ExtResource("Native")
+collision_enabled = false
+tile_map_data = PackedByteArray("AAAAAAcAAAAMAAEAAAABAAcAAAANAAEAAAACAAcAAAAOAAEAAAADAAcAAAAPAAEAAAAEAAcAAAAMAAEAAAAFAAcAAAANAAEAAAAGAAcAAAAOAAEAAAAHAAcAAAAMAAEAAAAIAAcAAAANAAEAAAAJAAcAAAAOAAEAAAAKAAcAAAAPAAEAAAALAAcAAAAMAAEAAAAMAAcAAAANAAEAAAANAAcAAAAOAAEAAAAOAAcAAAAMAAEAAAAPAAcAAAANAAEAAAAQAAcAAAAOAAEAAAARAAcAAAAPAAEAAAASAAcAAAAMAAEAAAATAAcAAAANAAEAAAAAAAgAAAAPAAEAAAABAAgAAAAMAAEAAAACAAgAAAANAAEAAAADAAgAAAAOAAEAAAAEAAgAAAAMAAEAAAAFAAgAAAANAAEAAAAGAAgAAAAOAAEAAAAHAAgAAAAPAAEAAAAIAAgAAAAMAAEAAAAJAAgAAAANAAEAAAAKAAgAAAAOAAEAAAALAAgAAAAMAAEAAAAMAAgAAAANAAEAAAANAAgAAAAOAAEAAAAOAAgAAAAPAAEAAAAPAAgAAAAMAAEAAAAQAAgAAAANAAEAAAARAAgAAAAOAAEAAAASAAgAAAAMAAEAAAATAAgAAAANAAEAAAAAAAkAAAAOAAEAAAABAAkAAAAMAAEAAAACAAkAAAANAAEAAAADAAkAAAAOAAEAAAAEAAkAAAAPAAEAAAAFAAkAAAAMAAEAAAAGAAkAAAANAAEAAAAHAAkAAAAOAAEAAAAIAAkAAAAMAAEAAAAJAAkAAAANAAEAAAAKAAkAAAAOAAEAAAALAAkAAAAPAAEAAAAMAAkAAAAMAAEAAAANAAkAAAANAAEAAAAOAAkAAAAOAAEAAAAPAAkAAAAMAAEAAAAQAAkAAAANAAEAAAARAAkAAAAOAAEAAAASAAkAAAAPAAEAAAATAAkAAAAMAAEAAAAAAAoAAAAOAAEAAAABAAoAAAAPAAEAAAACAAoAAAAMAAEAAAADAAoAAAANAAEAAAAEAAoAAAAOAAEAAAAFAAoAAAAMAAEAAAAGAAoAAAANAAEAAAAHAAoAAAAOAAEAAAAIAAoAAAAPAAEAAAAJAAoAAAAMAAEAAAAKAAoAAAANAAEAAAALAAoAAAAOAAEAAAAMAAoAAAAMAAEAAAANAAoAAAANAAEAAAAOAAoAAAAOAAEAAAAPAAoAAAAPAAEAAAAQAAoAAAAMAAEAAAARAAoAAAANAAEAAAASAAoAAAAOAAEAAAATAAoAAAAMAAEAAAAAAAsAAAANAAEAAAABAAsAAAAOAAEAAAACAAsAAAAMAAEAAAADAAsAAAANAAEAAAAEAAsAAAAOAAEAAAAFAAsAAAAPAAEAAAAGAAsAAAAMAAEAAAAHAAsAAAANAAEAAAAIAAsAAAAOAAEAAAAJAAsAAAAMAAEAAAAKAAsAAAANAAEAAAALAAsAAAAOAAEAAAAMAAsAAAAPAAEAAAANAAsAAAAMAAEAAAAOAAsAAAANAAEAAAAPAAsAAAAOAAEAAAAQAAsAAAAMAAEAAAARAAsAAAANAAEAAAASAAsAAAAOAAEAAAATAAsAAAAPAAEAAAAAAAwAAAANAAEAAAABAAwAAAAOAAEAAAACAAwAAAAPAAEAAAADAAwAAAAMAAEAAAAEAAwAAAANAAEAAAAFAAwAAAAOAAEAAAAGAAwAAAAMAAEAAAAHAAwAAAANAAEAAAAIAAwAAAAOAAEAAAAJAAwAAAAPAAEAAAAKAAwAAAAMAAEAAAALAAwAAAANAAEAAAAMAAwAAAAOAAEAAAANAAwAAAAMAAEAAAAOAAwAAAANAAEAAAAPAAwAAAAOAAEAAAAQAAwAAAAPAAEAAAARAAwAAAAMAAEAAAASAAwAAAANAAEAAAATAAwAAAAOAAEAAAAAAA0AAAAMAAEAAAABAA0AAAANAAEAAAACAA0AAAAOAAEAAAADAA0AAAAMAAEAAAAEAA0AAAANAAEAAAAFAA0AAAAOAAEAAAAGAA0AAAAPAAEAAAAHAA0AAAAMAAEAAAAIAA0AAAANAAEAAAAJAA0AAAAOAAEAAAAKAA0AAAAMAAEAAAALAA0AAAANAAEAAAAMAA0AAAAOAAEAAAANAA0AAAAPAAEAAAAOAA0AAAAMAAEAAAAPAA0AAAANAAEAAAAQAA0AAAAOAAEAAAARAA0AAAAMAAEAAAASAA0AAAANAAEAAAATAA0AAAAOAAEAAAAAAA4AAAAMAAEAAAABAA4AAAANAAEAAAACAA4AAAAOAAEAAAADAA4AAAAPAAEAAAAEAA4AAAAMAAEAAAAFAA4AAAANAAEAAAAGAA4AAAAOAAEAAAAHAA4AAAAMAAEAAAAIAA4AAAANAAEAAAAJAA4AAAAOAAEAAAAKAA4AAAAPAAEAAAALAA4AAAAMAAEAAAAMAA4AAAANAAEAAAANAA4AAAAOAAEAAAAOAA4AAAAMAAEAAAAPAA4AAAANAAEAAAAQAA4AAAAOAAEAAAARAA4AAAAPAAEAAAASAA4AAAAMAAEAAAATAA4AAAANAAEAAAA=")
+
+[node name="SafetySetback" type="TileMapLayer" parent="Environment"]
+position = Vector2(0, -8)
+texture_filter = 1
+tile_set = ExtResource("Native")
+collision_enabled = false
+tile_map_data = PackedByteArray("AAAAAAcAAAAMAAMAAAABAAcAAAAMAAMAAAACAAcAAAAMAAMAAAADAAcAAAAMAAMAAAAEAAcAAAAMAAMAAAAFAAcAAAAMAAMAAAAGAAcAAAAMAAMAAAAHAAcAAAAMAAMAAAAIAAcAAAAMAAMAAAAJAAcAAAAMAAMAAAAKAAcAAAAMAAMAAAALAAcAAAAMAAMAAAAMAAcAAAAMAAMAAAANAAcAAAAMAAMAAAAOAAcAAAAMAAMAAAAPAAcAAAAMAAMAAAAQAAcAAAAMAAMAAAARAAcAAAAMAAMAAAASAAcAAAAMAAMAAAATAAcAAAAMAAMAAAA=")
+
+[node name="QueueGuides" type="TileMapLayer" parent="Environment"]
+position = Vector2(0, 0)
+texture_filter = 1
+tile_set = ExtResource("Native")
+collision_enabled = false
+tile_map_data = PackedByteArray("AAAPAAcAAAAPAAMAAAARAAcAAAAPAAMAAAAQAAgAAAAOAAMAAAA=")
+
+[node name="ConcourseTerrazzo" type="TileMapLayer" parent="Environment"]
+position = Vector2(0, 0)
+texture_filter = 1
+tile_set = ExtResource("Native")
+collision_enabled = false
+tile_map_data = PackedByteArray("AAAAAAoAAAAIAAEAAAABAAoAAAAJAAEAAAACAAoAAAAKAAEAAAADAAoAAAALAAEAAAAEAAoAAAAIAAEAAAAFAAoAAAAIAAEAAAAGAAoAAAAJAAEAAAAHAAoAAAAKAAEAAAAIAAoAAAALAAEAAAAJAAoAAAAIAAEAAAAKAAoAAAAIAAEAAAALAAoAAAAJAAEAAAAMAAoAAAAKAAEAAAANAAoAAAALAAEAAAAOAAoAAAAIAAEAAAAPAAoAAAAIAAEAAAAQAAoAAAAJAAEAAAARAAoAAAAKAAEAAAASAAoAAAALAAEAAAATAAoAAAAIAAEAAAAAAAsAAAALAAEAAAABAAsAAAAIAAEAAAACAAsAAAAIAAEAAAADAAsAAAAJAAEAAAAEAAsAAAAKAAEAAAAFAAsAAAALAAEAAAAGAAsAAAAIAAEAAAAHAAsAAAAIAAEAAAAIAAsAAAAJAAEAAAAJAAsAAAAKAAEAAAAKAAsAAAALAAEAAAALAAsAAAAIAAEAAAAMAAsAAAAIAAEAAAANAAsAAAAJAAEAAAAOAAsAAAAKAAEAAAAPAAsAAAALAAEAAAAQAAsAAAAIAAEAAAARAAsAAAAIAAEAAAASAAsAAAAJAAEAAAATAAsAAAAKAAEAAAAAAAwAAAAJAAEAAAABAAwAAAAKAAEAAAACAAwAAAALAAEAAAADAAwAAAAIAAEAAAAEAAwAAAAIAAEAAAAFAAwAAAAJAAEAAAAGAAwAAAAKAAEAAAAHAAwAAAALAAEAAAAIAAwAAAAIAAEAAAAJAAwAAAAIAAEAAAAKAAwAAAAJAAEAAAALAAwAAAAKAAEAAAAMAAwAAAALAAEAAAANAAwAAAAIAAEAAAAOAAwAAAAIAAEAAAAPAAwAAAAJAAEAAAAQAAwAAAAKAAEAAAARAAwAAAALAAEAAAASAAwAAAAIAAEAAAATAAwAAAAIAAEAAAA=")
+
+[node name="WaitingBayInlay" type="TileMapLayer" parent="Environment"]
+position = Vector2(0, 0)
+texture_filter = 1
+tile_set = ExtResource("Native")
+collision_enabled = false
+tile_map_data = PackedByteArray("AAAAAAoAAAAAAAQAAAABAAoAAAAAAAQAAAACAAoAAAAAAAQAAAADAAoAAAAAAAQAAAAEAAoAAAAAAAQAAAAFAAoAAAAAAAQAAAAGAAoAAAAAAAQAAAAHAAoAAAAAAAQAAAAIAAoAAAAAAAQAAAAJAAoAAAAAAAQAAAAKAAoAAAAAAAQAAAALAAoAAAAAAAQAAAAMAAoAAAAAAAQAAAANAAoAAAAAAAQAAAAOAAoAAAAAAAQAAAAPAAoAAAAAAAQAAAAQAAoAAAAAAAQAAAARAAoAAAAAAAQAAAASAAoAAAAAAAQAAAATAAoAAAAAAAQAAAA=")
+
+[node name="DirectionalGuide" type="TileMapLayer" parent="Environment"]
+position = Vector2(0, 235)
+texture_filter = 1
+tile_set = ExtResource("Native")
+collision_enabled = false
+tile_map_data = PackedByteArray("AAABAAAAAAAOAAMAAAAQAAAAAAAOAAMAAAA=")
+
+[node name="WestLowerPier" type="Sprite2D" parent="Environment"]
+position = Vector2(198, 40)
+texture = ExtResource("Fixtures")
+centered = false
+scale = Vector2(0.83, 1.25)
 region_enabled = true
-region_rect = Rect2(384, 192, 96, 96)
+region_rect = Rect2(144, 0, 34, 144)
+
+
+[node name="EastLowerPier" type="Sprite2D" parent="Environment"]
+position = Vector2(387, 40)
+texture = ExtResource("Fixtures")
+centered = false
+scale = Vector2(0.83, 1.25)
+region_enabled = true
+region_rect = Rect2(144, 0, 34, 144)
+
+
+[node name="VerticalCoreShadow" type="ColorRect" parent="Environment"]
+offset_left = 0.0
+offset_top = 79.0
+offset_right = 221.0
+offset_bottom = 231.0
+color = Color(0.30,0.41,0.39,1)
+mouse_filter = 2
+
+[node name="VerticalCorePanels" type="ColorRect" parent="Environment"]
+offset_left = 0.0
+offset_top = 77.0
+offset_right = 213.0
+offset_bottom = 226.0
+color = Color(0.62,0.67,0.59,1)
+mouse_filter = 2
+
+[node name="VerticalCoreSkirting" type="ColorRect" parent="Environment"]
+offset_left = 0.0
+offset_top = 211.0
+offset_right = 213.0
+offset_bottom = 227.0
+color = Color(0.36,0.45,0.42,1)
+mouse_filter = 2
+
+[node name="VerticalCoreSeam76" type="ColorRect" parent="Environment"]
+offset_left = 76.0
+offset_top = 80.0
+offset_right = 77.0
+offset_bottom = 211.0
+color = Color(0.44,0.54,0.49,1)
+mouse_filter = 2
+
+[node name="VerticalCoreSeam117" type="ColorRect" parent="Environment"]
+offset_left = 117.0
+offset_top = 80.0
+offset_right = 118.0
+offset_bottom = 211.0
+color = Color(0.44,0.54,0.49,1)
+mouse_filter = 2
+
+[node name="VerticalCoreSeam214" type="ColorRect" parent="Environment"]
+offset_left = 214.0
+offset_top = 80.0
+offset_right = 215.0
+offset_bottom = 211.0
+color = Color(0.44,0.54,0.49,1)
+mouse_filter = 2
+
+[node name="PlatformToHall" type="Sprite2D" parent="Environment"]
+position = Vector2(7, 117)
+texture = ExtResource("Fixtures")
+centered = false
+scale = Vector2(1, 1)
+region_enabled = true
+region_rect = Rect2(0, 212, 65, 112)
+
+
+[node name="HallLiftFrame" type="Sprite2D" parent="Environment"]
+position = Vector2(134, 142)
+texture = ExtResource("Module")
+centered = false
+scale = Vector2(0.74,0.74)
+region_enabled = true
+region_rect = Rect2(166,109,110,122)
+
+[node name="DepthArt" type="Node2D" parent="."]
+
 
 [node name="Signage" type="Node2D" parent="."]
 
+
 [node name="SpawnPoints" type="Node2D" parent="."]
+
 
 [node name="Exits" type="Node2D" parent="."]
 
+
 [node name="Traversal" type="Node2D" parent="."]
 
+
 [node name="NPCs" type="Node2D" parent="."]
+
+
+[node name="DoubleWaitingSeatWest" type="Node2D" parent="DepthArt"]
+position = Vector2(244, 337)
+metadata/footprint = Rect2(-32,-6,64,9)
+
+[node name="Art" type="Sprite2D" parent="DepthArt/DoubleWaitingSeatWest"]
+position = Vector2(-40, -28)
+texture = ExtResource("Frontage")
+centered = false
+scale = Vector2(1, 1)
+region_enabled = true
+region_rect = Rect2(392, 260, 80, 28)
+
+
+[node name="DoubleWaitingSeatEast" type="Node2D" parent="DepthArt"]
+position = Vector2(324, 337)
+metadata/footprint = Rect2(-32,-6,64,9)
+
+[node name="Art" type="Sprite2D" parent="DepthArt/DoubleWaitingSeatEast"]
+position = Vector2(-40, -28)
+texture = ExtResource("Frontage")
+centered = false
+scale = Vector2(1, 1)
+region_enabled = true
+region_rect = Rect2(392, 260, 80, 28)
+
 
 [node name="StreetEntry" type="Marker2D" parent="SpawnPoints"]
 position = Vector2(98, 245)
 
 [node name="FromJiaochangkou" type="Marker2D" parent="SpawnPoints"]
 position = Vector2(496, 259)
+
+[node name="FromHallLift" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(175, 246)
+
+[node name="HallLiftThreshold" type="Marker2D" parent="Traversal"]
+position = Vector2(175, 211)
+
+[node name="ConcourseLift" type="Marker2D" parent="Exits"]
+position = Vector2(175, 245)
+metadata/destination = "cq_liziba_concourse"
 
 [node name="Concourse" type="Marker2D" parent="Exits"]
 position = Vector2(54, 241)
@@ -73,96 +232,113 @@ metadata/destination = "cq_liziba_concourse"
 position = Vector2(541, 238)
 metadata/destination = "ride"
 
-[node name="PlatformPlate" type="ColorRect" parent="Signage"]
-offset_left = 15.0
-offset_top = 36.0
-offset_right = 234.0
-offset_bottom = 65.0
-mouse_filter = 2
-color = Color(0.23,0.38,0.32, 1)
-
-[node name="Platform" type="Label" parent="Signage"]
-offset_left = 15.0
-offset_top = 36.0
-offset_right = 234.0
-offset_bottom = 65.0
-mouse_filter = 2
-theme_override_fonts/font = ExtResource("Font")
-theme_override_font_sizes/font_size = 11
-theme_override_colors/font_color = Color(0.94,0.92,0.85,1)
-text = "2  ·  李子坝 LIZIBA PLATFORM"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="JiaochangkouDirectionPlate" type="ColorRect" parent="Signage"]
-offset_left = 288.0
-offset_top = 54.0
-offset_right = 571.0
-offset_bottom = 83.0
-mouse_filter = 2
-color = Color(0.23,0.38,0.32, 1)
-
-[node name="JiaochangkouDirection" type="Label" parent="Signage"]
-offset_left = 288.0
-offset_top = 54.0
-offset_right = 571.0
-offset_bottom = 83.0
-mouse_filter = 2
-theme_override_fonts/font = ExtResource("Font")
-theme_override_font_sizes/font_size = 10
-theme_override_colors/font_color = Color(0.94,0.92,0.85,1)
-text = "较场口方向 · Toward Jiaochangkou"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="BoardPlate" type="ColorRect" parent="Signage"]
-offset_left = 497.0
-offset_top = 85.0
-offset_right = 600.0
-offset_bottom = 114.0
-mouse_filter = 2
-color = Color(0.23,0.38,0.32, 1)
-
-[node name="Board" type="Label" parent="Signage"]
-offset_left = 497.0
-offset_top = 85.0
-offset_right = 600.0
-offset_bottom = 114.0
-mouse_filter = 2
-theme_override_fonts/font = ExtResource("Font")
-theme_override_font_sizes/font_size = 10
-theme_override_colors/font_color = Color(0.94,0.92,0.85,1)
-text = "上车 · Board"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="ExitPlate" type="ColorRect" parent="Signage"]
-offset_left = 15.0
-offset_top = 70.0
-offset_right = 120.0
-offset_bottom = 95.0
-mouse_filter = 2
-color = Color(0.23,0.38,0.32,1)
-
-[node name="Exit" type="Label" parent="Signage"]
-offset_left = 15.0
-offset_top = 70.0
-offset_right = 120.0
-offset_bottom = 95.0
-mouse_filter = 2
-theme_override_fonts/font = ExtResource("Font")
-theme_override_font_sizes/font_size = 10
-theme_override_colors/font_color = Color(0.94,0.92,0.85,1)
-text = "←  出口 · Exit"
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="WaitingBay" type="Marker2D" parent="Exits"]
+position = Vector2(405, 350)
+metadata/story_note = "A low hum passes through the screen doors. The next train is coming."
 
 [node name="WaitingPassenger" type="Node2D" parent="NPCs"]
-position = Vector2(384, 254)
+position = Vector2(411, 327)
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/WaitingPassenger"]
-position = Vector2(0,-27)
-scale = Vector2(0.5625, 0.5625)
+position = Vector2(-18, -54)
 texture = ExtResource("Crowd")
+centered = false
+scale = Vector2(0.5625, 0.5625)
 region_enabled = true
 region_rect = Rect2(128, 192, 64, 96)
+
+
+[node name="PassengerAhead" type="Node2D" parent="NPCs"]
+position = Vector2(548, 287)
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/PassengerAhead"]
+position = Vector2(-18, -54)
+texture = ExtResource("Crowd")
+centered = false
+scale = Vector2(0.5625, 0.5625)
+region_enabled = true
+region_rect = Rect2(128, 576, 64, 96)
+
+
+[node name="IDPanel" type="ColorRect" parent="Signage"]
+offset_left = 20.0
+offset_top = 54.0
+offset_right = 186.0
+offset_bottom = 75.0
+color = Color(0.15,0.29,0.26,1)
+mouse_filter = 2
+
+[node name="Line2" type="Label" parent="Signage"]
+offset_left = 20.0
+offset_top = 54.0
+offset_right = 186.0
+offset_bottom = 75.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.97,0.91,0.72,1)
+theme_override_font_sizes/font_size = 10
+theme_override_fonts/font = ExtResource("Font")
+text = "2    李子坝  Liziba"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DestinationPanel" type="ColorRect" parent="Signage"]
+offset_left = 377.0
+offset_top = 54.0
+offset_right = 558.0
+offset_bottom = 75.0
+color = Color(0.15,0.29,0.26,1)
+mouse_filter = 2
+
+[node name="TrainDirection" type="Label" parent="Signage"]
+offset_left = 377.0
+offset_top = 54.0
+offset_right = 558.0
+offset_bottom = 75.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.97,0.91,0.72,1)
+theme_override_font_sizes/font_size = 9
+theme_override_fonts/font = ExtResource("Font")
+text = "较场口方向  ·  Jiaochangkou  →"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SmallExitBoard" type="ColorRect" parent="Signage"]
+offset_left = 10.0
+offset_top = 108.0
+offset_right = 75.0
+offset_bottom = 123.0
+color = Color(0.15,0.29,0.26,1)
+mouse_filter = 2
+
+[node name="StairExit" type="Label" parent="Signage"]
+offset_left = 10.0
+offset_top = 108.0
+offset_right = 75.0
+offset_bottom = 123.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.97,0.91,0.72,1)
+theme_override_font_sizes/font_size = 9
+theme_override_fonts/font = ExtResource("Font")
+text = "←  7F  出口"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HallLiftBoard" type="ColorRect" parent="Signage"]
+offset_left = 140.0
+offset_top = 129.0
+offset_right = 210.0
+offset_bottom = 147.0
+color = Color(0.15,0.29,0.26,1)
+mouse_filter = 2
+
+[node name="HallLiftCaption" type="Label" parent="Signage"]
+offset_left = 140.0
+offset_top = 129.0
+offset_right = 210.0
+offset_bottom = 147.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 10
+text = "↓  7F  电梯"
+horizontal_alignment = 1
+vertical_alignment = 1

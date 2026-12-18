@@ -95,16 +95,24 @@ func _run() -> void:
 		film.skip_shot() # A second input during the fade cannot schedule another handoff.
 	assert(full_play or film.closing, "The shot should be skippable with the on-screen control and keyboard/touch input")
 	var deadline := Time.get_ticks_msec() + 8000
-	while (current_scene == null or not current_scene.scene_file_path.ends_with("zhangjiajie_trail.tscn")) and Time.get_ticks_msec() < deadline:
+	while (current_scene == null or not ("arrival_chapter" in current_scene) or current_scene.arrival_chapter!=8) and Time.get_ticks_msec() < deadline:
 		await process_frame
-	assert(current_scene != null and current_scene.scene_file_path.ends_with("zhangjiajie_trail.tscn"), "Skipping should hand off to Chapter 8")
+	assert(current_scene!=null and current_scene.chapter.stage=="arrival_forest_gate" and current_scene.art.riding_moped,"Film and skip return control on the approach road")
+	assert(preload("res://tests/helpers/city_arrival_driver.gd").park(current_scene,phone))
+	assert(preload("res://tests/helpers/city_arrival_driver.gd").walk_in(current_scene,phone))
+	await scene_changed
+	assert(current_scene.scene_file_path.ends_with("zhangjiajie_trail.tscn"),"Nobody reaches the park until the player walks in")
 	assert(book.file.get_value("onward_journey", "active", 0) == 8)
 	assert(book.file.get_value("book", "chapter", 0) == 8)
 	assert(book.file.get_value("wuhan_finale", "complete", false), "The Wuhan finale completion must survive the handoff")
 	assert(book.file.get_value("wuhan_finale", "correct", 0) == 12)
 	assert(book.file.get_value("wuhan_finale", "questions", 0) == 15)
 	assert(book.records == vocabulary and book.attempts == attempts, "Departing must not change vocabulary or attempts")
-	print("Wuhan bridge departure: Chapter 7 offer, painted ride, skip, and Chapter 8 save handoff passed (phone=%s)." % phone)
+	print("Wuhan bridge: offer, %s, park, walk into Chapter 8, unchanged mastery and onward save passed (phone=%s)." % ["full ride" if full_play else "skip",phone])
+	game=null
+	unload_current_scene()
+	await process_frame
+	await process_frame
 	quit()
 
 func _button(text: String) -> Button:

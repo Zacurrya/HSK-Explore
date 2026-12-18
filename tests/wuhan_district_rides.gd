@@ -30,7 +30,9 @@ func _run() -> void:
 		for back in 2:
 			var fr:String=LINKS.PAIRS[i][back]
 			var to:String=LINKS.PAIRS[i][1-back]
+			preload("res://tests/helpers/road_resident_driver.gd").completed_local_turns_fixture(game.book,fr)
 			game.chapter.enter(fr,true)
+			if fr=="road_wuhan" and game.art.riding_moped:assert(preload("res://tests/helpers/city_arrival_driver.gd").park(game,mobile))
 			var goal:=Vector2(game.current.x,game.current.y)
 			if back: goal=game.art.locations.current.get_node("Exits/Previous").position
 			var path:PackedVector2Array=game.art.locations.authored_walk_path(game.art.feet,goal,game.player_motion.standing_footing())
@@ -42,7 +44,7 @@ func _run() -> void:
 			assert(game.art.feet.distance_to(goal)<19)
 			game._interact()
 			var film=game.chapter.station_arrival_view
-			assert(is_instance_valid(film) and film.leg==i and film.backwards==bool(back))
+			assert(is_instance_valid(film) and film.leg==i and film.backwards==bool(back),str(["expected transfer",fr,to,i,back,game.chapter.stage,game.art.feet,goal,game.chapter.near_exit(),game.current]))
 			assert(game.chapter.stage==fr and game.book.file.get_value("book","jiangnan","")==fr)
 			if not back:
 				for ts in [.42,3.18,5.56]:
@@ -63,6 +65,7 @@ func _run() -> void:
 				if game.chapter.stage==to and not game.fade.busy:break
 			assert(game.chapter.stage==to)
 			var spawn:Node2D=game.art.locations.current.get_node("SpawnPoints/FromNext" if back else "SpawnPoints/Arrival")
+			if to=="road_wuhan":spawn=game.art.locations.current.get_node("Objectives/WalkIntoTown")
 			assert(spawn.position.is_equal_approx(game.art.feet))
 			assert(game.book.file.get_value("book","electric_moped",false) and not game.book.file.get_value("wuhan_finale","complete",false))
 	print("PASS: 6 bidirectional same-bank boardings, entrance spawns, pre-arrival saves and moped continuity (phone=",mobile,")")

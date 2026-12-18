@@ -1,6 +1,11 @@
 extends Node2D
 ## Loads the authored location as an actual child scene. Static transforms belong to the scene.
 const GREYBOX_CHAPTERS := {
+  "arrival_donghe": "chapter_04_hangzhou",
+  "arrival_tangkou": "chapter_05_huangshan",
+  "arrival_kiln_lane": "chapter_06_jingdezhen",
+  "arrival_forest_gate": "chapter_08_zhangjiajie",
+  "arrival_liziba": "chapter_09_chongqing",
   "hangzhou_station": "chapter_04_hangzhou",
   "hangzhou_guesthouse_lane": "chapter_04_hangzhou",
   "hangzhou_guesthouse": "chapter_04_hangzhou",

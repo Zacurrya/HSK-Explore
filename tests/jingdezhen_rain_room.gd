@@ -183,6 +183,12 @@ func _run() -> void:
 	deferred_review.last_exit_room=""
 	game._interact()
 	assert(_button("Skip"),"The existing optional spaced review should remain at the mounted road exit")
+	await _in_stage("arrival_kiln_lane")
+	assert(preload("res://tests/helpers/city_arrival_driver.gd").park(game,phone))
+	assert(preload("res://tests/helpers/city_arrival_driver.gd").walk_in(game,phone))
+	if is_instance_valid(game.chapter.station_arrival_view):
+		game.chapter.station_arrival_view.skip_shot.call_deferred()
+		await game.chapter.station_arrival_view.finished
 	await _in_stage("ceramics_district")
 	assert(not game.art.riding_moped and game.book.file.get_value("book",DONE,false))
 	print("PASS: campaign rain, park, on-foot entrance and exit, physical same moped remount, both save checkpoints, no rain afterward, cannot leave on foot, onward ride ("+("touch" if phone else "keyboard")+")")

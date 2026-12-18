@@ -11,7 +11,7 @@ static func film_for(from: String, destination: String) -> PackedScene:
 		return WEST_LAKE
 	if from=="huangshan_clinic" and destination=="huangshan_summit":
 		return PEAK
-	if from=="road_jingdezhen" and destination=="ceramics_district":
+	if from in ["road_jingdezhen","arrival_kiln_lane"] and destination=="ceramics_district":
 		return MARKET
 	if from=="lujiazui_tower" and destination=="pearl_gate_approach":
 		return PEARL

@@ -76,6 +76,7 @@ func _lesson(id: String, speaker: Node2D) -> void:
 
 func _change(stage: String,back: bool) -> void:
 	var expected: String = LEVELS[LEVELS.find(stage)+(-1 if back else 1)]
+	if stage=="road_wuhan" and game.art.riding_moped:assert(preload("res://tests/helpers/city_arrival_driver.gd").park(game))
 	var goal := Vector2(game.current.x,game.current.y)
 	if back: goal = game.art.locations.current.get_node("Exits/Previous").position
 	_walk(goal)
@@ -88,6 +89,7 @@ func _change(stage: String,back: bool) -> void:
 		if game.walking and game.chapter.stage==expected and not game.fade.busy: break
 	assert(game.chapter.stage==expected and game.walking, str([stage,expected,game.chapter.stage]))
 	var spawn := "SpawnPoints/FromNext" if back else "SpawnPoints/Arrival"
+	if expected=="road_wuhan":spawn="Objectives/WalkIntoTown"
 	assert(game.art.feet.is_equal_approx(game.art.locations.current.get_node(spawn).position),stage+": "+spawn)
 
 func _run() -> void:

@@ -16,6 +16,7 @@ const Stick := preload("res://scenes/ui/touch_joystick.tscn")
 const Establishing := preload("res://scenes/chapter_09_chongqing/liziba_establishing.tscn")
 const RailFilm := preload("res://scripts/chapter_09_chongqing/liziba_ride.gd")
 const DURATION := 5.5
+const WalkFloor := preload("res://scripts/chapter_09_chongqing/liziba_walk_floor.gd")
 const SPEED := 138.0
 const PLATFORM := "cq_liziba_platform"
 const CONCOURSE := "cq_liziba_concourse"
@@ -38,6 +39,13 @@ var room_id := ""
 var feet := Vector2.ZERO
 var walk_bounds := Rect2()
 var destination := Vector2.ZERO
+var floor_plan := WalkFloor.new()
+var tap_path := PackedVector2Array()
+var camera_offset := Vector2.ZERO
+var elevation_time := -1.0
+var elevation_origin := Vector2.ZERO
+var film_live_set:Node2D
+var tapped_marker:Marker2D
 var train: Node3D
 var nearest: Marker2D
 var touch: Control
@@ -90,6 +98,12 @@ func open_room(id: String, enter := "StreetEntry") -> void:
 	entered_from = enter
 	can_return = id=="cq_liziba_viewpoint" and enter!="StreetEntry"
 	walk_bounds = space.get_meta("bounds")
+	floor_plan.rebuild(space,walk_bounds)
+	tap_path.clear()
+	tapped_marker=null
+	elevation_time = -1.0
+	camera_offset = Vector2.ZERO
+	bay.position = Vector2.ZERO
 	var marker := space.get_node_or_null("SpawnPoints/"+enter) as Marker2D
 	if marker==null:
 		marker = space.get_node("SpawnPoints/StreetEntry") as Marker2D
@@ -118,6 +132,14 @@ func _physics_process(dt: float) -> void:
 	if is_instance_valid(establishing):
 		establishing.advance(dt)
 		return
+	if elevation_time>=0.0:
+		elevation_time+=dt
+		var fraction:=smoothstep(.12,2.4,elevation_time)*(1.0-smoothstep(3.9,6.2,elevation_time))
+		camera_offset=Vector2(lerpf(elevation_origin.x,40.0,fraction),lerpf(elevation_origin.y,-1044.0,fraction))
+		bay.position=-camera_offset.round()
+		$Traveller.position=feet.round()+bay.position
+		if elevation_time>=6.2:_end_elevation()
+		return
 	if changing:
 		return
 	if ride_time>=0:
@@ -130,6 +152,19 @@ func _physics_process(dt: float) -> void:
 	if exit_delivered:
 		return
 	railway_time += dt
+	var traffic:=space.get_node_or_null("Environment/StreetTraffic")
+	if traffic:
+		var west:=traffic.get_node("OncomingTaxi") as Sprite2D
+		var east:=traffic.get_node("DepartingCar") as Sprite2D
+		var near_crossing:=feet.x>563 and feet.x<910 and feet.y<296
+		# Creep exactly to the stop line, even at low frame rates. Resume only
+		# when the nearby pedestrian has left the junction.
+		var west_next:=west.position.x+dt*67
+		var east_next:=east.position.x-dt*65
+		if near_crossing and west.position.x<=548:west_next=minf(548,west_next)
+		if near_crossing and east.position.x>=831:east_next=maxf(831,east_next)
+		west.position.x=west_next if west_next<1070 else -140.0
+		east.position.x=east_next if east_next> -140 else 1070.0
 	if is_instance_valid(train):
 		if room_id=="cq_liziba_viewpoint":
 			# No teleport with any car in view: restart fully to the left.
@@ -144,20 +179,23 @@ func _physics_process(dt: float) -> void:
 	if is_instance_valid(touch) and touch.visible:
 		direction += touch.direction
 	if not direction.is_zero_approx():
-		destination = Vector2.ZERO
-	elif not destination.is_zero_approx():
-		direction = feet.direction_to(destination)
-		if feet.distance_to(destination)<3.1:
-			if is_instance_valid(nearest) and nearest.position.distance_to(destination)<4:
+		tap_path.clear()
+		tapped_marker=null
+		destination=Vector2.ZERO
+	elif not tap_path.is_empty():
+		while not tap_path.is_empty() and feet.distance_to(tap_path[0])<1.0:
+			tap_path.remove_at(0)
+		if tap_path.is_empty():
+			destination=Vector2.ZERO
+			if is_instance_valid(tapped_marker) and nearest==tapped_marker:
+				tapped_marker=null
 				interact()
-				if is_instance_valid(establishing) or changing or ride_time>=0 or exit_delivered:
-					return
-			direction = Vector2.ZERO
-			destination = Vector2.ZERO
+				if is_instance_valid(establishing) or elevation_time>=0 or changing or ride_time>=0 or exit_delivered:return
+		else:
+			direction=feet.direction_to(tap_path[0])
 	var step := direction.limit_length()*SPEED*dt
-	if not destination.is_zero_approx():
-		step = step.limit_length(feet.distance_to(destination))
-	var next := (feet+step).clamp(walk_bounds.position,walk_bounds.end)
+	if not tap_path.is_empty():step=step.limit_length(feet.distance_to(tap_path[0]))
+	var next:=floor_plan.move_feet(feet,step)
 	var moved := next-feet
 	if not moved.is_zero_approx():
 		walking_distance += moved.length()
@@ -172,19 +210,36 @@ func _physics_process(dt: float) -> void:
 
 func _return_direction() -> String:
 	if room_id==PLATFORM and entered_from=="FromJiaochangkou":return "Concourse"
-	if room_id==CONCOURSE and entered_from=="FromPlatform":return "Viewpoint"
+	if room_id==CONCOURSE and entered_from in ["FromPlatform","FromPlatformLift"]:return "Viewpoint"
 	return ""
 
 func _room_hint() -> String:
 	match _return_direction():
 		"Concourse":return "Liziba. Walk back along the platform to the concourse."
-		"Viewpoint":return "Follow the street exit down to the riverside viewing plaza."
+		"Viewpoint":return "Cross back through the gates. The stairs and lift lead to the street."
 	return space.get_meta("hint")
 
 func _update_player(walk := false) -> void:
+	# Older campaign saves can contain feet on what is now an active traffic lane.
+	if not changing and not floor_plan.on_floor(feet):feet=floor_plan.closest(feet)
 	var frame := int(walking_distance/13.0)%4 if walk else 0
 	player.region_rect = Rect2(face*64,frame*96,64,96)
-	$Traveller.position = feet.round()
+	# Keep the photograph and boarding composition stationary until the
+	# passenger walks into an expanded lower bay. HUD remains in screen space.
+	if room_id=="cq_liziba_viewpoint":
+		camera_offset.x=clampf(feet.x-320,0,416)
+		camera_offset.y=clampf(feet.y-252,-226,183)
+	else:
+		camera_offset=Vector2(0,clampf(feet.y-267,0,maxf(0,walk_bounds.end.y-267)))
+	bay.position = -camera_offset.round()
+	$Traveller.position = feet.round()+bay.position
+	var order := space.get_node_or_null("DepthArt")
+	if order:
+		for prop:Node2D in order.get_children():
+			prop.z_index=2 if feet.y<prop.position.y else 0
+	if space.has_node("NPCs"):
+		for npc:Node2D in space.get_node("NPCs").get_children():
+			npc.z_index=2 if feet.y<npc.position.y else 0
 
 func _update_target() -> void:
 	nearest = null
@@ -217,10 +272,14 @@ func _update_target() -> void:
 			"Back":"Back  [E]","Viewpoint":"Back to street  [E]","Stairs":"Use stairs  [E]",
 			"Lift":"Use lift  [E]","WatchTrain":"Watch train  [E]","Landing":"Go upstairs  [E]","Doors":"Take lift  [E]",
 			"Platform":"To platform  [E]","Train":"Board  [E]","UpperStreet":"Exit  [E]",
-			"Concourse":"Back to concourse  [E]"
+			"Concourse":"Back to concourse  [E]", "ConcourseLift":"Lift to 7F  [E]", "StreetLift":"Lift to street  [E]", "PlatformLift":"Lift to 8F  [E]", "Elevation":"Look up  [E]", "RiverSteps":"Read plaque  [E]", "Network":"Check route  [E]", "WaitingBay":"Listen  [E]"
 		}.get(nearest.name,"Continue  [E]")
 
 func _input(event: InputEvent) -> void:
+	if elevation_time>=0 and event is InputEventKey and event.pressed and not event.echo and event.keycode in [KEY_E,KEY_ENTER,KEY_KP_ENTER,KEY_ESCAPE]:
+		get_viewport().set_input_as_handled()
+		_end_elevation()
+		return
 	if not is_instance_valid(establishing):
 		return
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode in [KEY_E,KEY_ENTER,KEY_KP_ENTER,KEY_ESCAPE]:
@@ -228,6 +287,7 @@ func _input(event: InputEvent) -> void:
 		establishing.finish()
 
 func _unhandled_input(event: InputEvent) -> void:
+	if elevation_time>=0: return
 	if is_instance_valid(establishing) or changing:
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
@@ -245,16 +305,21 @@ func _unhandled_input(event: InputEvent) -> void:
 func _set_destination(where: Vector2) -> void:
 	if where.y>308:
 		return # HUD and thumbstick never steer the player.
+	var point := space.get_global_transform_with_canvas().affine_inverse()*where
 	var best := 30.0
-	var chosen := Vector2.ZERO
-	for m: Marker2D in space.get_node("Exits").get_children():
-		var d := m.position.distance_to(where)
+	tapped_marker=null
+	for marker:Marker2D in space.get_node("Exits").get_children():
+		var d:=marker.position.distance_to(point)
 		if d<best:
-			chosen = m.position
-			best = d
-	destination = chosen if chosen!=Vector2.ZERO else where.clamp(walk_bounds.position,walk_bounds.end)
+			tapped_marker=marker
+			best=d
+	destination=tapped_marker.position if is_instance_valid(tapped_marker) else floor_plan.closest(point)
+	tap_path=floor_plan.path(feet,destination)
 
 func interact() -> void:
+	if elevation_time>=0:
+		_end_elevation()
+		return
 	if is_instance_valid(establishing):
 		establishing.finish()
 		return
@@ -268,7 +333,21 @@ func interact() -> void:
 	if return_trip.is_valid() and nearest==space.get_node_or_null("SpawnPoints/StreetEntry"):
 		return_trip.call()
 		return
+	if nearest.has_meta("story_note"):
+		cue.text=String(nearest.get_meta("story_note"))
+		cue_flash=5.0
+		return
 	var to := str(nearest.get_meta("destination"))
+	if to=="tower_elevation":
+		elevation_origin=camera_offset
+		elevation_time=0.0
+		destination=Vector2.ZERO
+		tap_path.clear()
+		cue.text="The rail deck is 26 metres above street level."
+		heading.point(Vector2.ZERO,false)
+		interact_button.text="Back to street"
+		if touch:touch.hide()
+		return
 	if to=="establishing":
 		_start_establishing()
 		return
@@ -297,14 +376,25 @@ func interact() -> void:
 		spawn = "FromLift" if room_id=="cq_liziba_lift" else "FromStairs"
 		_follow_landing(to,spawn)
 	elif to==PLATFORM and room_id==CONCOURSE:
-		_follow_landing(to,spawn)
+		if nearest.name=="PlatformLift":
+			_follow_landing(to,"FromHallLift","PlatformLiftThreshold")
+		else:
+			_follow_landing(to,spawn)
+	elif to=="cq_liziba_viewpoint" and room_id==CONCOURSE:
+		var via_lift:=nearest.name=="StreetLift"
+		_follow_landing(to,"FromStreetLift" if via_lift else "FromStation","StreetLiftThreshold" if via_lift else "ExitDownThreshold")
+	elif to=="cq_liziba_viewpoint" and room_id in ["cq_liziba_stairs","cq_liziba_lift"]:
+		_change_room(to,"FromStation")
 	elif to==CONCOURSE and room_id==PLATFORM:
-		_change_room(to,"FromPlatform")
+		if nearest.name=="ConcourseLift":
+			_follow_landing(to,"FromPlatformLift","HallLiftThreshold")
+		else:
+			_change_room(to,"FromPlatform")
 	else:
 		_change_room(to,spawn)
 
-func _follow_landing(id: String, spawn: String) -> void:
-	var step: Marker2D = space.get_node("Traversal/Up")
+func _follow_landing(id: String, spawn: String, threshold := "Up") -> void:
+	var step: Marker2D = space.get_node("Traversal/"+threshold)
 	var origin := feet
 	var direction := step.position-origin
 	changing = true
@@ -312,6 +402,13 @@ func _follow_landing(id: String, spawn: String) -> void:
 	interact_button.hide()
 	if touch!=null:
 		touch.hide()
+	if room_id=="cq_liziba_lift":
+		var left:Sprite2D=space.get_node("Environment/LeftLiftLeaf")
+		var right:Sprite2D=space.get_node("Environment/RightLiftLeaf")
+		var opening:=create_tween().set_parallel()
+		opening.tween_property(left,"position:x",left.position.x-20,.24)
+		opening.tween_property(right,"position:x",right.position.x+20,.24)
+		await opening.finished
 	var climb := create_tween().set_trans(Tween.TRANS_SINE)
 	climb.tween_method(func(t: float):
 		feet = origin+direction*t
@@ -332,12 +429,23 @@ func _change_room(id: String, spawn: String) -> void:
 	blackout.hide()
 	changing = false
 
+func _end_elevation()->void:
+	elevation_time=-1
+	_update_player()
+	_update_target()
+	cue.text=_room_hint()
+	if touch:touch.show()
+
 func _start_establishing() -> void:
 	if is_instance_valid(establishing) or room_id!="cq_liziba_viewpoint":
 		return
 	establishing = Establishing.instantiate()
 	add_child(establishing)
-	if not establishing.begin(space.get_node("Environment/NativeSet")):
+	film_live_set=space.get_node("Environment/NativeSet")
+	film_live_set.show()
+	if not establishing.begin(film_live_set):
+		film_live_set.hide()
+		film_live_set=null
 		establishing.queue_free()
 		establishing = null
 		return
@@ -350,6 +458,8 @@ func _start_establishing() -> void:
 
 func _end_establishing() -> void:
 	var done = establishing
+	if is_instance_valid(film_live_set):film_live_set.hide()
+	film_live_set=null
 	establishing = null
 	done.queue_free()
 	bay.show()

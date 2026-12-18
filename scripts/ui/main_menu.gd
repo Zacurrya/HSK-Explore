@@ -173,6 +173,9 @@ func _start(resume: bool) -> void:
 	await music.fade_out(.32)
 	if resume:
 		var onward := preload("res://scripts/journey/beyond_wuhan.gd")
+		if onward.pending_arrival(book)!=0:
+			onward.begin_arrival(get_tree(),book,onward.pending_arrival(book))
+			return
 		if onward.number(book)!=0:
 			onward.go(get_tree(),book,onward.number(book))
 			return

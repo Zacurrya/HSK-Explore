@@ -21,6 +21,25 @@ static func number(book) -> int:
 	if n==9 and not book.file.get_value(SECTION,"mountain_photo_trip",false):return 8
 	return n if FILES.has(n) else 0
 
+static func pending_arrival(book) -> int:
+	if book.memory_only or not book.file.get_value("wuhan_finale","complete",false):return 0
+	var n:=int(book.file.get_value(SECTION,"arriving",0))
+	return n if n==8 or (n==9 and book.file.get_value(SECTION,"mountain_photo_trip",false)) else 0
+
+static func begin_arrival(tree:SceneTree,book,chapter:int) -> void:
+	if book.memory_only or not book.file.get_value("wuhan_finale","complete",false):return
+	if chapter not in [8,9] or (chapter==9 and not book.file.get_value(SECTION,"mountain_photo_trip",false)):return
+	# Revisit a legitimately reached destination as before, including older saves.
+	if pending_arrival(book)==0 and (not read_state(book,chapter).is_empty() or book.file.get_value(SECTION,"entered_"+str(chapter),false)):
+		go(tree,book,chapter)
+		return
+	book.file.set_value(SECTION,"arriving",chapter)
+	book.save()
+	var trip=load("res://scenes/shared/journey.tscn").instantiate()
+	trip.book=book
+	trip.arrival_chapter=chapter
+	tree.change_scene_to_node(trip)
+
 static func go(tree:SceneTree,book,chapter:int) -> void:
 	if book.memory_only or not book.file.get_value("wuhan_finale","complete",false):return
 	if chapter==7:
@@ -35,6 +54,9 @@ static func go(tree:SceneTree,book,chapter:int) -> void:
 		return
 	if not FILES.has(chapter):return
 	if chapter==9 and not book.file.get_value(SECTION,"mountain_photo_trip",false):return
+	if book.file.has_section_key(SECTION,"arriving"):
+		book.file.erase_section_key(SECTION,"arriving")
+	book.file.set_value(SECTION,"entered_"+str(chapter),true)
 	var scene = load(FILES[chapter]).instantiate()
 	scene.campaign = true
 	scene.book = book

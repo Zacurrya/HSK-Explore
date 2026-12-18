@@ -22,9 +22,12 @@ func rail_tap(key: String) -> void:
 	var marker: Marker2D = r.space.get_node("Exits/"+key)
 	var t := InputEventScreenTouch.new()
 	t.pressed = true
-	t.position = marker.position
+	t.position = r.space.get_global_transform_with_canvas()*marker.position
+	assert(Rect2(0,0,640,308).has_point(t.position),str([key,t.position]))
 	root.push_input(t,true)
-	for i in 425:
+	t=t.duplicate();t.pressed=false;root.push_input(t,true)
+	# Includes travelling to and back from the actual junction, not straight into traffic.
+	for i in 1100:
 		r._physics_process(.016)
 		if is_instance_valid(r.establishing) or r.changing or r.ride_time>=0 or r.exit_delivered:break
 

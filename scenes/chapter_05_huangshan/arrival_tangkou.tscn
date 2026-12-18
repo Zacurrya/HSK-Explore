@@ -1,0 +1,449 @@
+[gd_scene format=4]
+
+[ext_resource type="Texture2D" path="res://assets/art/props/wuhan/curb_cycle_bay.png" id="R0"]
+[ext_resource type="Texture2D" path="res://assets/art/tilesets/huangshan_ascent.png" id="R1"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/local_residents.png" id="R2"]
+[ext_resource type="TileSet" path="res://assets/tilesets/huangshan_ascent.tres" id="R3"]
+[ext_resource type="TileSet" path="res://assets/tilesets/bund_streets.tres" id="R4"]
+[ext_resource type="TileSet" path="res://assets/tilesets/yuzhong.tres" id="R5"]
+[ext_resource type="Texture2D" path="res://assets/art/vehicles/electric_moped.png" id="R6"]
+
+[sub_resource type="RectangleShape2D" id="B0"]
+size = Vector2(45, 7)
+
+[sub_resource type="RectangleShape2D" id="B1"]
+size = Vector2(1024, 10)
+
+[sub_resource type="RectangleShape2D" id="B2"]
+size = Vector2(1024, 40)
+
+[sub_resource type="RectangleShape2D" id="B3"]
+size = Vector2(45, 9)
+
+[sub_resource type="RectangleShape2D" id="B4"]
+size = Vector2(1024, 121)
+
+[sub_resource type="RectangleShape2D" id="B5"]
+size = Vector2(52, 15)
+
+[sub_resource type="RectangleShape2D" id="B6"]
+size = Vector2(52, 15)
+
+[sub_resource type="RectangleShape2D" id="B7"]
+size = Vector2(52, 15)
+
+[sub_resource type="RectangleShape2D" id="B8"]
+size = Vector2(52, 15)
+
+[sub_resource type="RectangleShape2D" id="B9"]
+size = Vector2(52, 15)
+
+[sub_resource type="RectangleShape2D" id="B10"]
+size = Vector2(52, 15)
+
+[sub_resource type="RectangleShape2D" id="B11"]
+size = Vector2(20, 8)
+
+[sub_resource type="RectangleShape2D" id="B12"]
+size = Vector2(20, 8)
+
+[sub_resource type="RectangleShape2D" id="B13"]
+size = Vector2(49, 10)
+
+[sub_resource type="RectangleShape2D" id="B14"]
+size = Vector2(16, 6)
+
+[node name="ArrivalTangkou" type="Node2D"]
+texture_filter = 1
+metadata/world_width = 1024.0
+metadata/world_height = 480.0
+metadata/native_region = true
+metadata/native_click_navigation = true
+metadata/native_chunks = PackedStringArray("airport_floor","shanghai_native")
+
+[node name="Environment" type="Node2D" parent="."]
+
+[node name="Ground0" type="TileMapLayer" parent="Environment"]
+z_index = -10
+tile_map_data = PackedByteArray("AAAAAAAAAAANAAoAAAABAAAAAAAIAA0AAAACAAAAAAAPAAwAAAADAAAAAAAGAAwAAAAEAAAAAAANAAoAAAAFAAAAAAAIAA0AAAAGAAAAAAAPAAwAAAAHAAAAAAAGAAwAAAAIAAAAAAANAAoAAAAJAAAAAAAIAA0AAAAKAAAAAAAPAAwAAAALAAAAAAAGAAwAAAAMAAAAAAANAAoAAAANAAAAAAAIAA0AAAAOAAAAAAAPAAwAAAAPAAAAAAAGAAwAAAAQAAAAAAANAAoAAAARAAAAAAAIAA0AAAASAAAAAAAPAAwAAAATAAAAAAAGAAwAAAAUAAAAAAANAAoAAAAVAAAAAAAIAA0AAAAWAAAAAAAPAAwAAAAXAAAAAAAGAAwAAAAYAAAAAAANAAoAAAAZAAAAAAAIAA0AAAAaAAAAAAAPAAwAAAAbAAAAAAAGAAwAAAAcAAAAAAANAAoAAAAdAAAAAAAIAA0AAAAeAAAAAAAPAAwAAAAfAAAAAAAGAAwAAAAAAAEAAAAIAA0AAAABAAEAAAAPAAwAAAACAAEAAAAGAAwAAAADAAEAAAAGAAwAAAAEAAEAAAANAAoAAAAFAAEAAAAIAA0AAAAGAAEAAAAIAA0AAAAHAAEAAAAPAAwAAAAIAAEAAAAGAAwAAAAJAAEAAAAGAAwAAAAKAAEAAAANAAoAAAALAAEAAAAIAA0AAAAMAAEAAAAIAA0AAAANAAEAAAAPAAwAAAAOAAEAAAAGAAwAAAAPAAEAAAAGAAwAAAAQAAEAAAANAAoAAAARAAEAAAAIAA0AAAASAAEAAAAIAA0AAAATAAEAAAAPAAwAAAAUAAEAAAAGAAwAAAAVAAEAAAAGAAwAAAAWAAEAAAANAAoAAAAXAAEAAAAIAA0AAAAYAAEAAAAIAA0AAAAZAAEAAAAPAAwAAAAaAAEAAAAGAAwAAAAbAAEAAAAGAAwAAAAcAAEAAAANAAoAAAAdAAEAAAAIAA0AAAAeAAEAAAAIAA0AAAAfAAEAAAAPAAwAAAAAAAIAAAAPAAwAAAABAAIAAAAGAAwAAAACAAIAAAAGAAwAAAADAAIAAAAGAAwAAAAEAAIAAAANAAoAAAAFAAIAAAANAAoAAAAGAAIAAAANAAoAAAAHAAIAAAAIAA0AAAAIAAIAAAAIAA0AAAAJAAIAAAAIAA0AAAAKAAIAAAAPAAwAAAALAAIAAAAPAAwAAAAMAAIAAAAPAAwAAAANAAIAAAAGAAwAAAAOAAIAAAAGAAwAAAAPAAIAAAAGAAwAAAAQAAIAAAANAAoAAAARAAIAAAANAAoAAAASAAIAAAANAAoAAAATAAIAAAAIAA0AAAAUAAIAAAAIAA0AAAAVAAIAAAAIAA0AAAAWAAIAAAAPAAwAAAAXAAIAAAAPAAwAAAAYAAIAAAAPAAwAAAAZAAIAAAAGAAwAAAAaAAIAAAAGAAwAAAAbAAIAAAAGAAwAAAAcAAIAAAANAAoAAAAdAAIAAAANAAoAAAAeAAIAAAANAAoAAAAfAAIAAAAIAA0AAAAAAAMAAAAGAAwAAAABAAMAAAAGAAwAAAACAAMAAAAGAAwAAAADAAMAAAAGAAwAAAAEAAMAAAAGAAwAAAAFAAMAAAAGAAwAAAAGAAMAAAAGAAwAAAAHAAMAAAAGAAwAAAAIAAMAAAAGAAwAAAAJAAMAAAAGAAwAAAAKAAMAAAAGAAwAAAALAAMAAAAGAAwAAAAMAAMAAAAGAAwAAAANAAMAAAAGAAwAAAAOAAMAAAAGAAwAAAAPAAMAAAAGAAwAAAAQAAMAAAAGAAwAAAARAAMAAAAGAAwAAAASAAMAAAAGAAwAAAATAAMAAAAGAAwAAAAUAAMAAAAGAAwAAAAVAAMAAAAGAAwAAAAWAAMAAAAGAAwAAAAXAAMAAAAGAAwAAAAYAAMAAAAGAAwAAAAZAAMAAAAGAAwAAAAaAAMAAAAGAAwAAAAbAAMAAAAGAAwAAAAcAAMAAAAGAAwAAAAdAAMAAAAGAAwAAAAeAAMAAAAGAAwAAAAfAAMAAAAGAAwAAAAAAAQAAAAMAAoAAAABAAQAAAAMAAoAAAACAAQAAAAMAAoAAAADAAQAAAAFAAwAAAAEAAQAAAAFAAwAAAAFAAQAAAAFAAwAAAAGAAQAAAAOAAwAAAAHAAQAAAAOAAwAAAAIAAQAAAAOAAwAAAAJAAQAAAAHAA0AAAAKAAQAAAAHAA0AAAALAAQAAAAHAA0AAAAMAAQAAAAMAAoAAAANAAQAAAAMAAoAAAAOAAQAAAAMAAoAAAAPAAQAAAAFAAwAAAAQAAQAAAAFAAwAAAARAAQAAAAFAAwAAAASAAQAAAAOAAwAAAATAAQAAAAOAAwAAAAUAAQAAAAOAAwAAAAVAAQAAAAHAA0AAAAWAAQAAAAHAA0AAAAXAAQAAAAHAA0AAAAYAAQAAAAMAAoAAAAZAAQAAAAMAAoAAAAaAAQAAAAMAAoAAAAbAAQAAAAFAAwAAAAcAAQAAAAFAAwAAAAdAAQAAAAFAAwAAAAeAAQAAAAOAAwAAAAfAAQAAAAOAAwAAAAAAAUAAAABAA0AAAABAAUAAAABAA0AAAACAAUAAAAGAAoAAAADAAUAAAAPAAoAAAAEAAUAAAAPAAoAAAAFAAUAAAAIAAwAAAAGAAUAAAABAA0AAAAHAAUAAAABAA0AAAAIAAUAAAAGAAoAAAAJAAUAAAAPAAoAAAAKAAUAAAAPAAoAAAALAAUAAAAIAAwAAAAMAAUAAAABAA0AAAANAAUAAAABAA0AAAAOAAUAAAAGAAoAAAAPAAUAAAAPAAoAAAAQAAUAAAAPAAoAAAARAAUAAAAIAAwAAAASAAUAAAABAA0AAAATAAUAAAABAA0AAAAUAAUAAAAGAAoAAAAVAAUAAAAPAAoAAAAWAAUAAAAPAAoAAAAXAAUAAAAIAAwAAAAYAAUAAAABAA0AAAAZAAUAAAABAA0AAAAaAAUAAAAGAAoAAAAbAAUAAAAPAAoAAAAcAAUAAAAPAAoAAAAdAAUAAAAIAAwAAAAeAAUAAAABAA0AAAAfAAUAAAABAA0AAAAAAAYAAAAIAAwAAAABAAYAAAABAA0AAAACAAYAAAAGAAoAAAADAAYAAAAPAAoAAAAEAAYAAAAIAAwAAAAFAAYAAAABAA0AAAAGAAYAAAAGAAoAAAAHAAYAAAAPAAoAAAAIAAYAAAAIAAwAAAAJAAYAAAABAA0AAAAKAAYAAAAGAAoAAAALAAYAAAAPAAoAAAAMAAYAAAAIAAwAAAANAAYAAAABAA0AAAAOAAYAAAAGAAoAAAAPAAYAAAAPAAoAAAAQAAYAAAAIAAwAAAARAAYAAAABAA0AAAASAAYAAAAGAAoAAAATAAYAAAAPAAoAAAAUAAYAAAAIAAwAAAAVAAYAAAABAA0AAAAWAAYAAAAGAAoAAAAXAAYAAAAPAAoAAAAYAAYAAAAIAAwAAAAZAAYAAAABAA0AAAAaAAYAAAAGAAoAAAAbAAYAAAAPAAoAAAAcAAYAAAAIAAwAAAAdAAYAAAABAA0AAAAeAAYAAAAGAAoAAAAfAAYAAAAPAAoAAAAAAAcAAAAPAAoAAAABAAcAAAAIAAwAAAACAAcAAAABAA0AAAADAAcAAAAPAAoAAAAEAAcAAAAIAAwAAAAFAAcAAAABAA0AAAAGAAcAAAAPAAoAAAAHAAcAAAAIAAwAAAAIAAcAAAABAA0AAAAJAAcAAAAPAAoAAAAKAAcAAAAIAAwAAAALAAcAAAABAA0AAAAMAAcAAAAPAAoAAAANAAcAAAAIAAwAAAAOAAcAAAABAA0AAAAPAAcAAAAPAAoAAAAQAAcAAAAIAAwAAAARAAcAAAABAA0AAAASAAcAAAAPAAoAAAATAAcAAAAIAAwAAAAUAAcAAAABAA0AAAAVAAcAAAAPAAoAAAAWAAcAAAAIAAwAAAAXAAcAAAABAA0AAAAYAAcAAAAPAAoAAAAZAAcAAAAIAAwAAAAaAAcAAAABAA0AAAAbAAcAAAAPAAoAAAAcAAcAAAAIAAwAAAAdAAcAAAABAA0AAAAeAAcAAAAPAAoAAAAfAAcAAAAIAAwAAAAAAAgAAAAGAAoAAAABAAgAAAAPAAoAAAACAAgAAAABAA0AAAADAAgAAAAPAAoAAAAEAAgAAAAIAAwAAAAFAAgAAAAGAAoAAAAGAAgAAAAIAAwAAAAHAAgAAAABAA0AAAAIAAgAAAAPAAoAAAAJAAgAAAABAA0AAAAKAAgAAAAGAAoAAAALAAgAAAAIAAwAAAAMAAgAAAAGAAoAAAANAAgAAAAPAAoAAAAOAAgAAAABAA0AAAAPAAgAAAAPAAoAAAAQAAgAAAAIAAwAAAARAAgAAAAGAAoAAAASAAgAAAAIAAwAAAATAAgAAAABAA0AAAAUAAgAAAAPAAoAAAAVAAgAAAABAA0AAAAWAAgAAAAGAAoAAAAXAAgAAAAIAAwAAAAYAAgAAAAGAAoAAAAZAAgAAAAPAAoAAAAaAAgAAAABAA0AAAAbAAgAAAAPAAoAAAAcAAgAAAAIAAwAAAAdAAgAAAAGAAoAAAAeAAgAAAAIAAwAAAAfAAgAAAABAA0AAAA=")
+tile_set = ExtResource("R3")
+collision_enabled = false
+
+[node name="Ground1" type="TileMapLayer" parent="Environment"]
+z_index = -10
+tile_map_data = PackedByteArray("AAAAAAkAAAAFAAEAAAABAAkAAAAFAAEAAAACAAkAAAAFAAEAAAADAAkAAAAFAAEAAAAEAAkAAAAFAAEAAAAFAAkAAAAFAAEAAAAGAAkAAAAFAAEAAAAHAAkAAAAFAAEAAAAIAAkAAAAFAAEAAAAJAAkAAAAFAAEAAAAKAAkAAAAFAAEAAAALAAkAAAAFAAEAAAAMAAkAAAAFAAEAAAANAAkAAAAFAAEAAAAOAAkAAAAFAAEAAAAPAAkAAAAFAAEAAAAQAAkAAAAHAAAAAAARAAkAAAAFAAAAAAASAAkAAAAHAAAAAAATAAkAAAAFAAAAAAAUAAkAAAAHAAAAAAAVAAkAAAAFAAAAAAAWAAkAAAAHAAAAAAAXAAkAAAAFAAEAAAAYAAkAAAAFAAEAAAAZAAkAAAAFAAEAAAAaAAkAAAAFAAEAAAAbAAkAAAAFAAEAAAAcAAkAAAAFAAEAAAAdAAkAAAAFAAEAAAAeAAkAAAAFAAEAAAAfAAkAAAAFAAEAAAAAAAoAAAACAAIAAAABAAoAAAAAAAIAAAACAAoAAAACAAIAAAADAAoAAAABAAIAAAAEAAoAAAADAAIAAAAFAAoAAAABAAIAAAAGAAoAAAAAAAIAAAAHAAoAAAACAAIAAAAIAAoAAAAAAAIAAAAJAAoAAAADAAIAAAAKAAoAAAABAAIAAAALAAoAAAADAAIAAAAMAAoAAAACAAIAAAANAAoAAAAAAAIAAAAOAAoAAAACAAIAAAAPAAoAAAABAAIAAAAQAAoAAAADAAIAAAARAAoAAAABAAIAAAASAAoAAAAAAAIAAAATAAoAAAACAAIAAAAUAAoAAAAAAAIAAAAVAAoAAAADAAIAAAAWAAoAAAABAAIAAAAXAAoAAAADAAIAAAAYAAoAAAACAAIAAAAZAAoAAAAAAAIAAAAaAAoAAAACAAIAAAAbAAoAAAABAAIAAAAcAAoAAAADAAIAAAAdAAoAAAABAAIAAAAeAAoAAAAAAAIAAAAfAAoAAAACAAIAAAAAAAsAAAABAAIAAAABAAsAAAADAAIAAAACAAsAAAACAAIAAAADAAsAAAABAAIAAAAEAAsAAAADAAIAAAAFAAsAAAACAAIAAAAGAAsAAAABAAIAAAAHAAsAAAADAAIAAAAIAAsAAAACAAIAAAAJAAsAAAABAAIAAAAKAAsAAAADAAIAAAALAAsAAAACAAIAAAAMAAsAAAABAAIAAAANAAsAAAADAAIAAAAOAAsAAAACAAIAAAAPAAsAAAABAAIAAAAQAAsAAAADAAIAAAARAAsAAAACAAIAAAASAAsAAAABAAIAAAATAAsAAAADAAIAAAAUAAsAAAACAAIAAAAVAAsAAAABAAIAAAAWAAsAAAADAAIAAAAXAAsAAAACAAIAAAAYAAsAAAABAAIAAAAZAAsAAAADAAIAAAAaAAsAAAACAAIAAAAbAAsAAAABAAIAAAAcAAsAAAADAAIAAAAdAAsAAAACAAIAAAAeAAsAAAABAAIAAAAfAAsAAAADAAIAAAAAAAwAAAAAAAIAAAABAAwAAAAEAAIAAAACAAwAAAAEAAIAAAADAAwAAAABAAIAAAAEAAwAAAAAAAIAAAAFAAwAAAADAAIAAAAGAAwAAAACAAIAAAAHAAwAAAAEAAIAAAAIAAwAAAAEAAIAAAAJAAwAAAADAAIAAAAKAAwAAAACAAIAAAALAAwAAAABAAIAAAAMAAwAAAAAAAIAAAANAAwAAAAEAAIAAAAOAAwAAAAEAAIAAAAPAAwAAAABAAIAAAAQAAwAAAAAAAIAAAARAAwAAAADAAIAAAASAAwAAAACAAIAAAATAAwAAAAEAAIAAAAUAAwAAAAEAAIAAAAVAAwAAAADAAIAAAAWAAwAAAACAAIAAAAXAAwAAAABAAIAAAAYAAwAAAAAAAIAAAAZAAwAAAAEAAIAAAAaAAwAAAAEAAIAAAAbAAwAAAABAAIAAAAcAAwAAAAAAAIAAAAdAAwAAAADAAIAAAAeAAwAAAACAAIAAAAfAAwAAAAEAAIAAAAAAA0AAAADAAIAAAABAA0AAAACAAIAAAACAA0AAAABAAIAAAADAA0AAAABAAIAAAAEAA0AAAAAAAIAAAAFAA0AAAADAAIAAAAGAA0AAAADAAIAAAAHAA0AAAACAAIAAAAIAA0AAAABAAIAAAAJAA0AAAABAAIAAAAKAA0AAAAAAAIAAAALAA0AAAADAAIAAAAMAA0AAAADAAIAAAANAA0AAAACAAIAAAAOAA0AAAABAAIAAAAPAA0AAAABAAIAAAAQAA0AAAAAAAIAAAARAA0AAAADAAIAAAASAA0AAAADAAIAAAATAA0AAAACAAIAAAAUAA0AAAABAAIAAAAVAA0AAAABAAIAAAAWAA0AAAAAAAIAAAAXAA0AAAADAAIAAAAYAA0AAAADAAIAAAAZAA0AAAACAAIAAAAaAA0AAAABAAIAAAAbAA0AAAABAAIAAAAcAA0AAAAAAAIAAAAdAA0AAAADAAIAAAAeAA0AAAADAAIAAAAfAA0AAAACAAIAAAA=")
+tile_set = ExtResource("R4")
+collision_enabled = false
+
+[node name="Ground2" type="TileMapLayer" parent="Environment"]
+z_index = -10
+tile_map_data = PackedByteArray("AAAAAA4AAAAKAAIAAAABAA4AAAAKAAIAAAACAA4AAAAKAAIAAAADAA4AAAAKAAIAAAAEAA4AAAAKAAIAAAAFAA4AAAAKAAIAAAAGAA4AAAAKAAIAAAAHAA4AAAAKAAIAAAAIAA4AAAAKAAIAAAAJAA4AAAAKAAIAAAAKAA4AAAAKAAIAAAALAA4AAAAKAAIAAAAMAA4AAAAKAAIAAAANAA4AAAAKAAIAAAAOAA4AAAAKAAIAAAAPAA4AAAAKAAIAAAAQAA4AAAAKAAIAAAARAA4AAAAKAAIAAAASAA4AAAAKAAIAAAATAA4AAAAKAAIAAAAUAA4AAAAKAAIAAAAVAA4AAAAKAAIAAAAWAA4AAAAKAAIAAAAXAA4AAAAKAAIAAAAYAA4AAAAKAAIAAAAZAA4AAAAKAAIAAAAaAA4AAAAKAAIAAAAbAA4AAAAKAAIAAAAcAA4AAAAKAAIAAAAdAA4AAAAKAAIAAAAeAA4AAAAKAAIAAAAfAA4AAAAKAAIAAAA=")
+tile_set = ExtResource("R5")
+collision_enabled = false
+
+[node name="BayEnds3" type="TileMapLayer" parent="Environment"]
+z_index = -7
+tile_map_data = PackedByteArray("AAAQAAkAAAAHAAEAAAAWAAkAAAAHAAEAAAA=")
+tile_set = ExtResource("R4")
+collision_enabled = false
+
+[node name="InnPath4" type="TileMapLayer" parent="Environment"]
+z_index = -7
+tile_map_data = PackedByteArray("AAAEAAMAAAABAA0AAAAFAAMAAAAGAAoAAAAGAAMAAAAPAAoAAAA=")
+tile_set = ExtResource("R3")
+collision_enabled = false
+
+[node name="Steps5" type="TileMapLayer" parent="Environment"]
+z_index = -7
+tile_map_data = PackedByteArray("AAAEAAQAAAAKAA0AAAAEAAUAAAALAA0AAAAEAAYAAAALAA0AAAAEAAcAAAAMAA0AAAAFAAQAAAANAA0AAAAFAAUAAAAOAA0AAAAFAAYAAAAOAA0AAAAFAAcAAAAPAA0AAAAGAAQAAAAAAA4AAAAGAAUAAAABAA4AAAAGAAYAAAABAA4AAAAGAAcAAAACAA4AAAA=")
+tile_set = ExtResource("R3")
+collision_enabled = false
+
+[node name="CycleRack1" type="Sprite2D" parent="Environment"]
+position = Vector2(548, 290)
+z_index = -1
+texture = ExtResource("R0")
+offset = Vector2(0, -24.5)
+scale = Vector2(1, 1)
+
+[node name="Plaster2" type="Sprite2D" parent="Environment"]
+position = Vector2(112, 129)
+z_index = -1
+texture = ExtResource("R1")
+offset = Vector2(0, -32)
+scale = Vector2(1, 1)
+region_enabled = true
+region_rect = Rect2(32, 256, 32, 64)
+region_filter_clip_enabled = true
+
+[node name="Roofleft3" type="Sprite2D" parent="Environment"]
+position = Vector2(112, 79)
+z_index = -1
+texture = ExtResource("R1")
+offset = Vector2(0, -32)
+scale = Vector2(1, 1)
+region_enabled = true
+region_rect = Rect2(288, 160, 32, 64)
+region_filter_clip_enabled = true
+
+[node name="Screen4" type="Sprite2D" parent="Environment"]
+position = Vector2(144, 129)
+z_index = -1
+texture = ExtResource("R1")
+offset = Vector2(0, -32)
+scale = Vector2(1, 1)
+region_enabled = true
+region_rect = Rect2(416, 160, 32, 64)
+region_filter_clip_enabled = true
+
+[node name="Roofmid5" type="Sprite2D" parent="Environment"]
+position = Vector2(144, 79)
+z_index = -1
+texture = ExtResource("R1")
+offset = Vector2(0, -32)
+scale = Vector2(1, 1)
+region_enabled = true
+region_rect = Rect2(320, 160, 32, 64)
+region_filter_clip_enabled = true
+
+[node name="Door6" type="Sprite2D" parent="Environment"]
+position = Vector2(176, 129)
+z_index = -1
+texture = ExtResource("R1")
+offset = Vector2(0, -32)
+scale = Vector2(1, 1)
+region_enabled = true
+region_rect = Rect2(0, 256, 32, 64)
+region_filter_clip_enabled = true
+
+[node name="Roofmid7" type="Sprite2D" parent="Environment"]
+position = Vector2(176, 79)
+z_index = -1
+texture = ExtResource("R1")
+offset = Vector2(0, -32)
+scale = Vector2(1, 1)
+region_enabled = true
+region_rect = Rect2(320, 160, 32, 64)
+region_filter_clip_enabled = true
+
+[node name="Screen8" type="Sprite2D" parent="Environment"]
+position = Vector2(208, 129)
+z_index = -1
+texture = ExtResource("R1")
+offset = Vector2(0, -32)
+scale = Vector2(1, 1)
+region_enabled = true
+region_rect = Rect2(416, 160, 32, 64)
+region_filter_clip_enabled = true
+
+[node name="Roofmid9" type="Sprite2D" parent="Environment"]
+position = Vector2(208, 79)
+z_index = -1
+texture = ExtResource("R1")
+offset = Vector2(0, -32)
+scale = Vector2(1, 1)
+region_enabled = true
+region_rect = Rect2(320, 160, 32, 64)
+region_filter_clip_enabled = true
+
+[node name="Plaster10" type="Sprite2D" parent="Environment"]
+position = Vector2(240, 129)
+z_index = -1
+texture = ExtResource("R1")
+offset = Vector2(0, -32)
+scale = Vector2(1, 1)
+region_enabled = true
+region_rect = Rect2(32, 256, 32, 64)
+region_filter_clip_enabled = true
+
+[node name="Roofmid11" type="Sprite2D" parent="Environment"]
+position = Vector2(240, 79)
+z_index = -1
+texture = ExtResource("R1")
+offset = Vector2(0, -32)
+scale = Vector2(1, 1)
+region_enabled = true
+region_rect = Rect2(320, 160, 32, 64)
+region_filter_clip_enabled = true
+
+[node name="Screen12" type="Sprite2D" parent="Environment"]
+position = Vector2(272, 129)
+z_index = -1
+texture = ExtResource("R1")
+offset = Vector2(0, -32)
+scale = Vector2(1, 1)
+region_enabled = true
+region_rect = Rect2(416, 160, 32, 64)
+region_filter_clip_enabled = true
+
+[node name="Roofright13" type="Sprite2D" parent="Environment"]
+position = Vector2(272, 79)
+z_index = -1
+texture = ExtResource("R1")
+offset = Vector2(0, -32)
+scale = Vector2(1, 1)
+region_enabled = true
+region_rect = Rect2(352, 160, 32, 64)
+region_filter_clip_enabled = true
+
+[node name="Outcrop014" type="Sprite2D" parent="Environment"]
+position = Vector2(35, 164)
+z_index = -1
+texture = ExtResource("R1")
+offset = Vector2(0, -48)
+scale = Vector2(1, 1)
+region_enabled = true
+region_rect = Rect2(0, 160, 96, 96)
+region_filter_clip_enabled = true
+
+[node name="Crooked15" type="Sprite2D" parent="Environment"]
+position = Vector2(297, 180)
+z_index = -1
+texture = ExtResource("R1")
+offset = Vector2(0, -64)
+scale = Vector2(1, 1)
+region_enabled = true
+region_rect = Rect2(224, 0, 128, 128)
+region_filter_clip_enabled = true
+
+[node name="Outcrop216" type="Sprite2D" parent="Environment"]
+position = Vector2(440, 146)
+z_index = -1
+texture = ExtResource("R1")
+offset = Vector2(0, -48)
+scale = Vector2(1, 1)
+region_enabled = true
+region_rect = Rect2(192, 160, 96, 96)
+region_filter_clip_enabled = true
+
+[node name="Bent_Pine17" type="Sprite2D" parent="Environment"]
+position = Vector2(632, 163)
+z_index = -1
+texture = ExtResource("R1")
+offset = Vector2(0, -80)
+scale = Vector2(1, 1)
+region_enabled = true
+region_rect = Rect2(0, 0, 224, 160)
+region_filter_clip_enabled = true
+
+[node name="Crooked18" type="Sprite2D" parent="Environment"]
+position = Vector2(850, 139)
+z_index = -1
+texture = ExtResource("R1")
+offset = Vector2(0, -64)
+scale = Vector2(1, 1)
+region_enabled = true
+region_rect = Rect2(224, 0, 128, 128)
+region_filter_clip_enabled = true
+
+[node name="Outcrop119" type="Sprite2D" parent="Environment"]
+position = Vector2(980, 190)
+z_index = -1
+texture = ExtResource("R1")
+offset = Vector2(0, -48)
+scale = Vector2(1, 1)
+region_enabled = true
+region_rect = Rect2(96, 160, 96, 96)
+region_filter_clip_enabled = true
+
+[node name="Rucksack20" type="Sprite2D" parent="Environment"]
+position = Vector2(112, 189)
+z_index = -1
+texture = ExtResource("R1")
+offset = Vector2(0, -32)
+scale = Vector2(1, 1)
+region_enabled = true
+region_rect = Rect2(32, 320, 32, 64)
+region_filter_clip_enabled = true
+
+[node name="Rucksack21" type="Sprite2D" parent="Environment"]
+position = Vector2(240, 189)
+z_index = -1
+texture = ExtResource("R1")
+offset = Vector2(0, -32)
+scale = Vector2(1, 1)
+region_enabled = true
+region_rect = Rect2(32, 320, 32, 64)
+region_filter_clip_enabled = true
+
+[node name="Bench22" type="Sprite2D" parent="Environment"]
+position = Vector2(425, 203)
+z_index = -1
+texture = ExtResource("R1")
+offset = Vector2(0, -32)
+scale = Vector2(1, 1)
+region_enabled = true
+region_rect = Rect2(288, 256, 32, 64)
+region_filter_clip_enabled = true
+
+[node name="Porter23" type="Sprite2D" parent="Environment"]
+position = Vector2(290, 226)
+z_index = -1
+texture = ExtResource("R2")
+offset = Vector2(0, -48)
+scale = Vector2(0.5625, 0.5625)
+region_enabled = true
+region_rect = Rect2(0, 1440, 64, 96)
+region_filter_clip_enabled = true
+
+[node name="ArrivalMoped" type="Sprite2D" parent="Environment"]
+position = Vector2(620, 260)
+visible = false
+texture = ExtResource("R6")
+region_enabled = true
+region_rect = Rect2(64, 0, 64, 72)
+
+[node name="NPCs" type="Node2D" parent="."]
+
+[node name="Objectives" type="Node2D" parent="."]
+
+[node name="LocalTip" type="Marker2D" parent="Objectives"]
+position = Vector2(321, 238)
+
+[node name="ParkMoped" type="Marker2D" parent="Objectives"]
+position = Vector2(620, 309)
+
+[node name="WalkIntoTown" type="Marker2D" parent="Objectives"]
+position = Vector2(170, 172)
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="Arrival" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(52, 349)
+
+[node name="StandByMoped" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(649, 287)
+
+[node name="Exits" type="Node2D" parent="."]
+
+[node name="Collisions" type="Node2D" parent="."]
+
+[node name="CycleRack1" type="StaticBody2D" parent="Collisions"]
+position = Vector2(548, 286.5)
+[node name="Shape" type="CollisionShape2D" parent="Collisions/CycleRack1"]
+shape = SubResource("B0")
+disabled = false
+
+[node name="PedestrianCurb" type="StaticBody2D" parent="Collisions"]
+position = Vector2(512, 268)
+[node name="Shape" type="CollisionShape2D" parent="Collisions/PedestrianCurb"]
+shape = SubResource("B1")
+disabled = false
+
+[node name="NearVerge" type="StaticBody2D" parent="Collisions"]
+position = Vector2(512, 462)
+[node name="Shape" type="CollisionShape2D" parent="Collisions/NearVerge"]
+shape = SubResource("B2")
+disabled = false
+
+[node name="ParkedBike" type="StaticBody2D" parent="Collisions"]
+position = Vector2(620.5, 287.5)
+[node name="Shape" type="CollisionShape2D" parent="Collisions/ParkedBike"]
+shape = SubResource("B3")
+disabled = true
+
+[node name="TreeLine" type="StaticBody2D" parent="Collisions"]
+position = Vector2(512, 60.5)
+[node name="Shape" type="CollisionShape2D" parent="Collisions/TreeLine"]
+shape = SubResource("B4")
+disabled = false
+
+[node name="Outcrop014" type="StaticBody2D" parent="Collisions"]
+position = Vector2(35, 156.5)
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Outcrop014"]
+shape = SubResource("B5")
+disabled = false
+
+[node name="Crooked15" type="StaticBody2D" parent="Collisions"]
+position = Vector2(297, 172.5)
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Crooked15"]
+shape = SubResource("B6")
+disabled = false
+
+[node name="Outcrop216" type="StaticBody2D" parent="Collisions"]
+position = Vector2(440, 138.5)
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Outcrop216"]
+shape = SubResource("B7")
+disabled = false
+
+[node name="Bent_Pine17" type="StaticBody2D" parent="Collisions"]
+position = Vector2(632, 155.5)
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Bent_Pine17"]
+shape = SubResource("B8")
+disabled = false
+
+[node name="Crooked18" type="StaticBody2D" parent="Collisions"]
+position = Vector2(850, 131.5)
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Crooked18"]
+shape = SubResource("B9")
+disabled = false
+
+[node name="Outcrop119" type="StaticBody2D" parent="Collisions"]
+position = Vector2(980, 182.5)
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Outcrop119"]
+shape = SubResource("B10")
+disabled = false
+
+[node name="Rucksack20" type="StaticBody2D" parent="Collisions"]
+position = Vector2(112, 185)
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Rucksack20"]
+shape = SubResource("B11")
+disabled = false
+
+[node name="Rucksack21" type="StaticBody2D" parent="Collisions"]
+position = Vector2(240, 185)
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Rucksack21"]
+shape = SubResource("B12")
+disabled = false
+
+[node name="Bench22" type="StaticBody2D" parent="Collisions"]
+position = Vector2(425, 198)
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Bench22"]
+shape = SubResource("B13")
+disabled = false
+
+[node name="PorterFeet" type="StaticBody2D" parent="Collisions"]
+position = Vector2(290, 223)
+[node name="Shape" type="CollisionShape2D" parent="Collisions/PorterFeet"]
+shape = SubResource("B14")
+disabled = false

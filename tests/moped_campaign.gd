@@ -48,7 +48,7 @@ func _run() -> void:
 	assert(game.art.feet.distance_to(Vector2(game.current.x,game.current.y))<12,"Could not ride to the road exit")
 	game._interact()
 	await create_timer(.7).timeout
-	assert(game.chapter.stage=="hangzhou_guesthouse_lane" and not game.art.riding_moped)
+	assert(game.chapter.stage=="arrival_donghe" and game.art.riding_moped)
 	var seen := {}
 	var riders := 1
 	var wins := 0
@@ -64,7 +64,11 @@ func _run() -> void:
 			await _finish_rain_shelter_intro(game)
 		assert(preload("res://tests/helpers/road_resident_driver.gd").walk_and_talk(game),"Required residents at "+stage)
 		var goal := Vector2(game.current.x,game.current.y)
-		if stage=="road_jingdezhen":
+		if game.chapter.CityArrivals.handles(game.chapter):
+			assert(preload("res://tests/helpers/city_arrival_driver.gd").park(game))
+			riders+=1
+			goal=game.art.location_point("Objectives/WalkIntoTown",Vector2.INF)
+		elif stage=="road_jingdezhen":
 			game.art.feet=game.art.locations.current.get_node("Objectives/ParkMoped").position
 			game._interact()
 			assert(not game.art.riding_moped,"Park before walking up to the shelter")
@@ -119,9 +123,9 @@ func _run() -> void:
 		if stage=="road_jingdezhen":
 			assert(game.chapter.stage=="road_jingdezhen_shelter","Road marker opens the shelter stop")
 		if stage=="road_jingdezhen_departure":
-			assert(game.chapter.stage=="ceramics_district" and not game.art.riding_moped,"Road resumes to ceramics on foot")
+			assert(game.chapter.stage=="arrival_kiln_lane" and game.art.riding_moped,"Ride from the shelter into the city approach")
 		assert(game.chapter.stage!=stage,"Did not advance from "+stage)
-	assert(riders==6 and wins==4 and seen.has("yellow_crane_floor_05"))
+	assert(riders==9 and wins==4 and seen.has("yellow_crane_floor_05"))
 	assert(seen.has("road_river_descent"),"Huangshan descent must lead into the existing rain-road checkpoint")
 	assert(seen.has("road_jingdezhen_shelter"))
 	for location in ["optics_valley_pedestrian_street","optics_valley_skybridge","dream_plaza_food_entertainment"]:

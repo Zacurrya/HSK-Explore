@@ -92,6 +92,7 @@ var page := 0
 var book_only := false
 var review_location := "Tea Lane"
 var resume := false
+var arrival_chapter := 0
 var preview_entry: Array = []
 var review_active := false
 var feedback: PanelContainer
@@ -118,6 +119,13 @@ func _ready() -> void:
 	_center()
 	if is_scene_preview():
 		_start_scene_preview()
+		return
+	if arrival_chapter in [8,9] and chapter.Onward.pending_arrival(book)==arrival_chapter:
+		_apply_saved_traveller()
+		stop=book.route.stops.size()
+		chapter.game=self
+		chapter.active=true
+		chapter.enter(chapter.CityArrivals.ONWARD[arrival_chapter],true)
 		return
 	if book_only:
 		art.hide()

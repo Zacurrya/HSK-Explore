@@ -5,6 +5,7 @@ const MUSIC := "res://assets/audio/music/exploration/"
 const BEDS := "res://assets/audio/ambience/exploration/"
 const BY_CHAPTER := {3:"suzhou",4:"hangzhou",5:"huangshan",6:"jingdezhen",7:"wuhan"}
 const BY_ROOM := {
+	"arrival_forest_gate":"huangshan","arrival_liziba":"wuhan",
 	"day_suzhou_noodle_alley":"suzhou",
 	"day_street":"shanghai","day_hall":"shanghai","day_platform":"shanghai",
 	"day_exit":"shanghai","day_cycle":"shanghai","day_bund":"shanghai","day_garden":"shanghai",
@@ -16,6 +17,7 @@ const BY_ROOM := {
 	"day_suzhou_pond":"suzhou","day_suzhou_waiting_room":"suzhou","day_suzhou_information":"suzhou",
 }
 const ACOUSTICS := {
+	"arrival_donghe":"canal","arrival_tangkou":"mountain","arrival_kiln_lane":"market","arrival_forest_gate":"mountain","arrival_liziba":"city",
 	"day_street":"city","day_bund":"waterfront","day_cycle":"waterfront",
 	"day_garden":"lake","day_yuyuan_bazaar":"market","day_lujiazui":"city","day_pearl_forecourt":"city",
 	"day_ferry_cabin":"waterfront","day_huangpu_ferry":"waterfront",
