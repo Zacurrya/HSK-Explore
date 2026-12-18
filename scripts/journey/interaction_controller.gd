@@ -20,12 +20,14 @@ func _near_janitor() -> bool:
 func _near() -> bool:
 	if game.chapter.active and game.chapter.fruit.near(game)!="":return true
 	if game.chapter.ExpressTrip.authored(game):
-		return game.chapter.ExpressTrip.near(game)!=""
+		var marker:String=game.chapter.ExpressTrip.near(game)
+		return not marker.is_empty() and not game.chapter.ExpressTrip.is_gangway(game,marker)
 	if game.chapter.near_resident() or game.chapter.arrival.near_cab(game):return true
 	if game.art.room=="day_pearl_deck" and game.chapter.active and game.chapter.PEARL_GATE.at_window(game):
 		return true
 	if _near_janitor():
 		return true
+	if game.chapter.at_walking_door() or game.hotel_journey.at_walking_door():return false
 	if not game.checkpoint.boss.is_empty() and game.art.feet.distance_to(Vector2(game.checkpoint.boss.at[0],game.checkpoint.boss.at[1]))<45:
 		return true
 	if game.chapter.active and game.art.room=="day_garden" and game.chapter.stage!="leave_garden":
@@ -39,7 +41,7 @@ func _near() -> bool:
 		if game.chapter.RainMoped.uses(game.chapter.stage):
 			return not game.chapter.RainMoped.verb(game.chapter).is_empty()
 		var radius := float(game.chapter.data.get("interaction_radius",42.0))
-		return game.chapter.near_exit()!="" or (game.chapter.story_target_available() and game.art.feet.distance_to(Vector2(game.current.x,game.current.y))<radius)
+		return game.chapter.near_exit()!="" or (not game.chapter.walking_objective() and game.chapter.story_target_available() and game.art.feet.distance_to(Vector2(game.current.x,game.current.y))<radius)
 	if game.current.get("source","") in ["S12-night-corridor","S12-night-home-room"]:
 		return game.art.feet.distance_to(Vector2(30,240))<35 or game.art.feet.distance_to(Vector2(1032,218))<35
 	if game.current.get("source","") in ["S12-night-lobby","S12-night-home-lift"]:

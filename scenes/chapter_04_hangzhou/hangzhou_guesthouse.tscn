@@ -330,10 +330,12 @@ metadata/dialogue_id = "hangzhou.story.photo_guest.19"
 
 [node name="Previous" type="Marker2D" parent="Exits" unique_id=848796905]
 position = Vector2(112, 624)
+metadata/walk_through_size = Vector2(34, 26)
 metadata/destination = "hangzhou_guesthouse_lane"
 
 [node name="Next" type="Marker2D" parent="Exits" unique_id=1398618608]
 position = Vector2(848, 120)
+metadata/walk_through_size = Vector2(34, 26)
 metadata/destination = "west_lake_walk"
 [node name="Terrain" parent="Environment" instance=ExtResource("Art")]
 

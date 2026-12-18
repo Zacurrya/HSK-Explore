@@ -453,3 +453,21 @@ func _leave_room_early() -> void:
 		_night_walk("S12-night-room","HOTEL ROOM","Leave your room",157,215)
 		_night_walk_interact())
 
+
+
+const Threshold := preload("res://scripts/journey/walkthrough_threshold.gd")
+const CHECK_IN_DOOR := "Exits/Room1708"
+
+func has_walking_door() -> bool:
+	return not game.chapter.active and game.art.room=="hotel_corridor" and game.current.get("source","")=="S09-hotel-corridor"
+
+func at_walking_door() -> bool:
+	return has_walking_door() and game.art.feet.distance_to(game.art.location_point(CHECK_IN_DOOR,Vector2.INF))<33
+
+func walk_through(before: Vector2, after: Vector2) -> bool:
+	if not has_walking_door():return false
+	var room: Node2D = game.art.locations.current
+	var marker := room.get_node_or_null(CHECK_IN_DOOR) as Marker2D if room else null
+	if not marker or not Threshold.crossed(room,marker,before,after):return false
+	_inspect_hotel_door()
+	return true

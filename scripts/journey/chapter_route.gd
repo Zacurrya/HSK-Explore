@@ -428,6 +428,73 @@ func near_visitor() -> Dictionary:
 				return visitor
 	return {}
 
+const Threshold := preload("res://scripts/journey/walkthrough_threshold.gd")
+
+func _walking_destination(marker: Marker2D) -> String:
+	if not Threshold.is_threshold(marker):return ""
+	var key := String(marker.name)
+	if stage==RAIN_SHELTER and key=="ToRoad":
+		return RAIN_DEPARTURE if _heard_shelter() else RAIN_APPROACH
+	if key=="Previous":
+		var back := _return_gate()
+		return String(back.get_meta("destination")) if back==marker else ""
+	if key=="Next":
+		# The native forward door comes after the required resident and any
+		# separately authored lesson. Never infer eligibility from a sign alone.
+		var to := String(data.get("next",""))
+		if resident.is_empty() and data.get("beats",[]).is_empty() and stops.has(to) and stops[to].area!=data.area:
+			return to
+		return ""
+	for gate in game.art.day.exits:
+		if key==stage+"_"+str(gate.to) and (resident.is_empty() or gate.to!=data.next):
+			return str(gate.to)
+	return ""
+
+func has_walking_door() -> bool:
+	if not active:return false
+	if CityArrivals.handles(self):return not game.art.riding_moped and Threshold.is_threshold(game.art.locations.current.get_node_or_null(CityArrivals.WALK))
+	var exits = game.art.locations.current.get_node_or_null("Exits") if is_instance_valid(game.art.locations.current) else null
+	if exits:
+		for marker in exits.get_children():
+			if Threshold.is_threshold(marker):return true
+	return false
+
+func walking_objective() -> bool:
+	if not active or not is_instance_valid(game.art.locations.current):return false
+	var target := game.art.locations.current.get_node_or_null(String(data.get("marker","__not_a_door"))) as Marker2D
+	return target!=null and not _walking_destination(target).is_empty()
+
+func at_walking_door() -> bool:
+	if not has_walking_door():return false
+	var room: Node2D = game.art.locations.current
+	if CityArrivals.handles(self):
+		var point := NodePath(CityArrivals.WALK)
+		return game.art.feet.distance_to(game.art.locations.point(point,Vector2.INF))<32
+	for marker in room.get_node("Exits").get_children():
+		if marker is Marker2D and not _walking_destination(marker).is_empty() and game.art.feet.distance_to(game.art.locations.point("Exits/"+str(marker.name),Vector2.INF))<32:
+			return true
+	return false
+
+func walk_through(before: Vector2, after: Vector2) -> bool:
+	if not active or not is_instance_valid(game.art.locations.current):return false
+	var room: Node2D = game.art.locations.current
+	if ExpressTrip.authored(game):return ExpressTrip.walk_through(game,before,after)
+	if CityArrivals.handles(self):
+		var gate := room.get_node_or_null(CityArrivals.WALK) as Marker2D
+		if not game.art.riding_moped and gate and Threshold.crossed(room,gate,before,after):
+			_transition(String(data.next))
+			return true
+		return false
+	var exits := room.get_node_or_null("Exits")
+	if not exits:return false
+	for marker in exits.get_children():
+		if marker is Marker2D and Threshold.crossed(room,marker,before,after):
+			var to := _walking_destination(marker)
+			if not to.is_empty():
+				_transition(to)
+				return true
+	return false
+
 func _return_gate() -> Marker2D:
 	# A chapter room can point back to its immediate predecessor. The path
 	# icon must never advertise an inactive marker or skip a chapter.

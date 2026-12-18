@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/ui/room_fade.tscn" id="RoomFade"]
+
 [ext_resource type="PackedScene" path="res://scenes/ui/objective_card.tscn" id="ObjectiveCard"]
 
 [ext_resource type="PackedScene" path="res://scenes/ui/goal_heading.tscn" id="Heading"]
@@ -245,3 +247,5 @@ text = "Skip"
 focus_mode = 0
 theme_override_font_sizes/font_size = 12
 theme_override_styles/normal = SubResource("Glass")
+
+[node name="RoomFade" parent="." instance=ExtResource("RoomFade")]

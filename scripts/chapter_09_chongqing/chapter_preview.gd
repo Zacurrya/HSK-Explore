@@ -1,6 +1,8 @@
 extends Node2D
 ## Shared city route; direct launches are save-isolated. Campaign entry is explicit.
 const Onward := preload("res://scripts/journey/beyond_wuhan.gd")
+const Threshold := preload("res://scripts/journey/walkthrough_threshold.gd")
+@onready var room_fade = $RoomFade
 const REQUIRED := "__resident"
 var campaign := false
 var residents := Onward.new()
@@ -336,7 +338,24 @@ func _liveliness(environment: Node) -> void:
 			reflection.tween_property(prop,"modulate:a",.40,pulse)
 			reflection.tween_property(prop,"modulate:a",1.,pulse)
 
+func _walking_exit(key: String) -> bool:
+	return not bike.mounted and scopes[art.room].exits.has(key) and markers.has(key) and Threshold.is_threshold(locations.current.get_node_or_null("Exits/"+key)) and _awaiting(key).is_empty()
+
+func _cross_walkthrough(before: Vector2, after: Vector2) -> bool:
+	if bike.mounted or before.is_equal_approx(after):return false
+	for key in scopes[art.room].exits:
+		var marker := locations.current.get_node_or_null("Exits/"+key) as Marker2D
+		if markers.has(key) and marker and Threshold.crossed(locations.current,marker,before,after) and _walking_exit(key):
+			nav.path.clear()
+			pending = ""
+			active = ""
+			action.hide()
+			room_fade.cross(use.bind(key))
+			return true
+	return false
+
 func _process(dt: float) -> void:
+	if room_fade.busy:return
 	if mode=="reveal":
 		reveal_time += dt
 		if reveal_time>=6.0:finish_reveal()
@@ -348,6 +367,7 @@ func _process(dt: float) -> void:
 		var pos:Vector2 = art.feet
 		var input_nav = bike.lanes if bike.mounted else nav
 		art.feet = input_nav.step(pos,dir,dt)
+		if _cross_walkthrough(pos,art.feet):return
 		var moved:Vector2 = art.feet-pos
 		if not moved.is_zero_approx():
 			facing = (3 if moved.x>0 else 1) if absf(moved.x)>absf(moved.y) else (0 if moved.y>0 else 2)
@@ -465,6 +485,7 @@ func refresh() -> void:
 	active = food.update_prompts(self)
 	var closest:float = art.feet.distance_to(anchor(active)) if not active.is_empty() else INF
 	for key in markers:
+		if _walking_exit(key):continue
 		var d:float = art.feet.distance_to(markers[key])
 		if talkers.has(key):
 			var npc: Node2D = talkers[key]
@@ -510,11 +531,11 @@ func tap(at: Vector2) -> void:
 		if d<best:
 			pending = key
 			best = d
-	if not input_nav.target(art.feet,anchor(pending) if not pending.is_empty() else position_on_map,not pending.is_empty()):
+	if not input_nav.target(art.feet,anchor(pending) if not pending.is_empty() else position_on_map,not pending.is_empty()) or (not pending.is_empty() and _walking_exit(pending)):
 		pending = ""
 
 func _unhandled_input(event: InputEvent) -> void:
-	if mode=="resident":return
+	if mode=="resident" or room_fade.busy:return
 	if mode=="rail":
 		if event.is_action_pressed("ui_cancel") and is_instance_valid(rail) and rail.ride_time<0:
 			get_viewport().set_input_as_handled()

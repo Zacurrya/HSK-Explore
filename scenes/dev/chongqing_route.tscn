@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/ui/room_fade.tscn" id="RoomFade"]
+
 [ext_resource type="PackedScene" path="res://scenes/ui/objective_card.tscn" id="ObjectiveCard"]
 
 [ext_resource type="Script" path="res://scripts/chapter_09_chongqing/chaotianmen_walk.gd" id="Route"]
@@ -116,3 +118,5 @@ offset_bottom = 349.0
 text = "Skip view"
 focus_mode = 0
 theme_override_styles/normal = SubResource("Overlay")
+
+[node name="RoomFade" parent="." instance=ExtResource("RoomFade")]

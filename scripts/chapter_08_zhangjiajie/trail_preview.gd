@@ -1,6 +1,8 @@
 extends Control
 @onready var heading := $HUD/Header/GoalHeading
 ## Shared authored route. Only a deliberate Wuhan handoff enables campaign persistence.
+const Threshold := preload("res://scripts/journey/walkthrough_threshold.gd")
+@onready var room_fade = $RoomFade
 const Onward := preload("res://scripts/journey/beyond_wuhan.gd")
 var campaign := false
 var residents := Onward.new()
@@ -153,6 +155,7 @@ func set_mode(value:String) -> void:
 	timer = 0
 
 func _process(delta:float) -> void:
+	if room_fade.busy:return
 	if mode == "walk":
 		var axis := Input.get_vector("ui_left","ui_right","ui_up","ui_down")
 		axis += Vector2(int(Input.is_key_pressed(KEY_D))-int(Input.is_key_pressed(KEY_A)),int(Input.is_key_pressed(KEY_S))-int(Input.is_key_pressed(KEY_W)))
@@ -162,7 +165,14 @@ func _process(delta:float) -> void:
 		axis += $HUD/Stick.direction
 		if not axis.is_zero_approx():
 			pending = null
+		var before := traveller.position
 		motion.step(traveller,axis,delta)
+		for doorway in places.current.get_node("Exits").get_children():
+			if _walking_exit(doorway) and Threshold.crossed(places.current,doorway,before,traveller.position):
+				motion.path.clear()
+				pending = null
+				room_fade.cross(visit.bind(String(doorway.get_meta("destination")),doorway.name=="Previous"))
+				return
 		frame_world()
 		find_active()
 		if pending and motion.path.is_empty():
@@ -236,13 +246,16 @@ func available(point:Node2D) -> bool:
 	# the photo first, so the day trip never steals the current objective.
 	return not (point.name=="Trip" and places.current_key=="yuanjiajie_ridge" and not book.encounter_completed(PHOTO))
 
+func _walking_exit(marker: Node2D) -> bool:
+	return Threshold.is_threshold(marker) and (marker.name!="Next" or not campaign or residents.item.is_empty())
+
 func find_active() -> void:
 	if campaign and places.current_key=="wulingyuan_south_gate" and not can_return:
 		can_return=traveller.position.distance_to(places.point("SpawnPoints/Arrival",traveller.position))>62
 	var best := 62.0
 	active = null
 	for p in points:
-		if not available(p):
+		if not available(p) or _walking_exit(p):
 			continue
 		var dist := p.position.distance_to(traveller.position)
 		if p.has_node("InteractionBubble"):
@@ -280,7 +293,7 @@ func find_active() -> void:
 		action.text = ("" if touch else "E   ")+verb
 
 func _unhandled_input(event:InputEvent) -> void:
-	if mode=="resident":return
+	if mode=="resident" or room_fade.busy:return
 	if event.is_action_pressed("ui_cancel"):
 		if mode=="walk":leave()
 		elif mode=="talk":advance()
@@ -315,7 +328,7 @@ func tap(screen:Vector2) -> void:
 			for offset in [side*40.0,-side*40.0,Vector2.DOWN*40.0]:
 				if motion.clear(target+offset) and motion.travel(traveller.position,target+offset,false):
 					return
-	if not motion.travel(traveller.position,target,pending!=null):
+	if not motion.travel(traveller.position,target,pending!=null) or (pending and _walking_exit(pending)):
 		pending = null
 
 func interact() -> void:

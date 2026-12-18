@@ -75,6 +75,7 @@ func trail_residents() -> void:
 func walk_gate(id:String) -> void:
 	var p:Node2D=game.places.current.get_node(id)
 	await trail_walk_to(p)
+	if game.room_fade.busy:await game.room_fade.get_tree().create_timer(.55).timeout
 func simulate_city_actor() -> void:
 	while not game.residents.item.is_empty():
 		assert(game.approach.is_finite(),str(game.residents.item))

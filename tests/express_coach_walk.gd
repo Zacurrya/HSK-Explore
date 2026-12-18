@@ -47,6 +47,7 @@ func includes_line(value:String)->bool:
 	return game.ui.find_children("*","Label",true,false).any(func(l):return l.is_visible_in_tree() and l.text==value)
 
 func pace(pt: Vector2) -> void:
+	if game.fade.busy:return
 	for axis in [1,0]:
 		if absf(game.art.feet[axis]-pt[axis])<3:continue
 		var positive: bool=pt[axis]>game.art.feet[axis]
@@ -54,20 +55,25 @@ func pace(pt: Vector2) -> void:
 		await key(code,true)
 		for i in 900:
 			game.player_motion.tick(1.0/60)
-			if absf(game.art.feet[axis]-pt[axis])<3:break
+			if game.fade.busy or absf(game.art.feet[axis]-pt[axis])<3:break
 		await key(code,false)
+		if game.fade.busy:return
 	assert(game.art.feet.distance_to(pt)<5,"blocked %s -> %s"%[game.art.feet,pt])
-func walk(marker: String, art_point: Vector2) -> void:
+func walk(marker: String, art_point: Vector2, through := false) -> void:
 	var pt: Vector2=game.art.location_point("Interactions/"+marker,Vector2.ZERO)
 	if phone:
-		while absf(game.art.feet.y-pt.y)>128:
+		while not game.fade.busy and absf(game.art.feet.y-pt.y)>128:
 			var small:=Vector2(337,game.art.feet.y+signf(pt.y-game.art.feet.y)*90.0)
 			await tap(small-Vector2(game.art.scroll(),game.art.vertical_scroll()))
 			await steps()
-		await tap(art_point-Vector2(game.art.scroll(),game.art.vertical_scroll()))
-		await steps()
+		if not game.fade.busy:
+			await tap(art_point-Vector2(game.art.scroll(),game.art.vertical_scroll()))
+			await steps()
 	else:
 		await pace(Vector2(337,game.art.feet.y));await pace(Vector2(337,pt.y));await pace(pt)
+	if through:
+		assert(game.fade.busy,"Walked through "+marker+" without a button")
+		return
 	assert(game.art.feet.distance_to(pt)<7,"bad click on %s / at %s need %s"%[marker,game.art.feet,pt])
 	assert(game.chapter.ExpressTrip.near(game)==marker)
 func steps() -> void:
@@ -108,7 +114,7 @@ func finish(stop_at: String="") -> void:
 				if is_instance_valid(primary) and primary.is_visible_in_tree() and not primary.is_queued_for_deletion():primary.pressed.emit()
 	assert(false,"stuck at %s: %s"%[game.chapter.stage,game.ui.find_children("*","Button",true,false).map(func(b):return b.text)])
 func travel(m: String, tap_at: Vector2, stage: String) -> void:
-	await walk(m,tap_at);await use()
+	await walk(m,tap_at,true)
 	for frame in 300:
 		await process_frame
 		if game.walking and not game.fade.busy and game.chapter.stage==stage:return

@@ -7,6 +7,20 @@ const DINER := "day_express_dining"
 const ROOMS := [SEATS,VESTIBULE,DINER]
 const GROUP := "suzhou_express"
 const REACH := 32.0
+const Threshold := preload("res://scripts/journey/walkthrough_threshold.gd")
+const GANGWAYS := {"ToVestibule":"express_vestibule","ToDiner":"express_dining","ToSeats":"express"}
+
+static func is_gangway(game,key:String) -> bool:
+	return GANGWAYS.has(key) and Threshold.is_threshold(game.art.locations.current.get_node_or_null("Interactions/"+key))
+
+static func walk_through(game,before:Vector2,after:Vector2) -> bool:
+	var room:Node2D=game.art.locations.current
+	for key in GANGWAYS:
+		var marker := room.get_node_or_null("Interactions/"+key) as Marker2D
+		if marker and Threshold.crossed(room,marker,before,after):
+			game.chapter._transition(GANGWAYS[key])
+			return true
+	return false
 
 static func authored(game) -> bool:
 	return game.chapter.active and game.art.room in ROOMS and is_instance_valid(game.art.locations.current)

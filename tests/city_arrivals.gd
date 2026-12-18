@@ -60,7 +60,7 @@ func run():
 			assert(not walls.any(func(w):return w.has_point(Vector2(e.x,165))),"Doorway must remain open")
 		assert(Drive.move_to(g,e,phone),"Walking: "+spec[0]+" feet="+str(g.art.feet)+" gate="+str(e))
 		await shot(spec[0]+"-walk")
-		assert(Drive.press(g,phone))
+		assert(g.fade.busy or is_instance_valid(g.chapter.station_arrival_view) or Drive.press(g,phone))
 		if is_instance_valid(g.chapter.station_arrival_view):
 			if phone:g.chapter.station_arrival_view.skip_shot.call_deferred()
 			await g.chapter.station_arrival_view.finished
@@ -74,10 +74,12 @@ func run():
 			g.chapter.start(g)
 			assert(g.chapter.stage=="ceramics_district" and inner.distance_to(g.art.feet)<4,"Continue at the inner side of the gate")
 			assert(Drive.move_to(g,g.art.location_point("Exits/ceramics_district_arrival_kiln_lane",Vector2.INF),phone))
-			assert(Drive.press(g,phone));await create_timer(.7).timeout
+			assert(g.fade.busy);await create_timer(.7).timeout
 			assert(g.chapter.stage=="arrival_kiln_lane" and not g.art.riding_moped and g.art.feet.distance_to(e)<5)
 			assert(g.art.locations.current.get_node("Environment/ArrivalMoped").visible)
-			assert(Drive.press(g,phone));await create_timer(.7).timeout
+			assert(not g.fade.busy, "Spawning on the threshold must not bounce back")
+			assert(Drive.move_to(g,e+Vector2(0,56),phone))
+			assert(Drive.walk_in(g,phone));await create_timer(.7).timeout
 			assert(g.chapter.stage=="ceramics_district" and g.book.attempts==tries)
 		print("PASS ",spec[0]," parked and walked in, no mastery mutation")
 	if kiln_only:

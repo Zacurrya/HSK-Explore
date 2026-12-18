@@ -25,6 +25,7 @@ static func move_to(game,goal:Vector2,touch:bool) -> bool:
 					for act in acts:Input.action_press(act)
 					game.player_motion.tick(.012)
 					for act in acts:Input.action_release(act)
+		if game.fade.busy or is_instance_valid(game.chapter.station_arrival_view):return true
 		if game.art.feet.distance_to(start)<1.0:return false
 	return game.art.feet.distance_to(goal)<12
 
@@ -43,4 +44,4 @@ static func park(game,touch:bool=false) -> bool:
 
 static func walk_in(game,touch:bool=false) -> bool:
 	var p:Vector2=game.art.location_point("Objectives/WalkIntoTown",Vector2.INF)
-	return move_to(game,p,touch) and press(game,touch)
+	return move_to(game,p,touch) and (game.fade.busy or is_instance_valid(game.chapter.station_arrival_view) or press(game,touch))

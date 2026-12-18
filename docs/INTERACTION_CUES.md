@@ -32,3 +32,30 @@ Test using separate clean user data folders. Run tests/interaction_cues.gd,
 the chapter traversal tests and tests/zhangjiajie_trail.gd. For screenshot
 comparisons, run tests/hud_cue_views.gd on a real display with PUDONG_TEST=1
 and SHOTS set to an existing absolute output directory.
+
+## Ordinary walk-through thresholds
+
+A marked physical doorway or continuing path changes rooms only when the
+traveller's **feet enter** the threshold after the normal collision check. It
+uses a short opaque fade; no extra confirmation or departure quiz at that
+door. Show the doorway in the world, not an icon floating over it. Add
+`metadata/walk_through_size = Vector2(width, height)` to its native Marker2D;
+the controller validates the current route and progression before using the
+same arrival/spawn as the existing transition. A traveller who is already
+inside on resume or arrival can walk out without bouncing back; approaching
+again from outside rearms it.
+
+Do not mark boarding, fares, bed, optional conversations or lifts like this;
+those deliberately require interaction. Locked story routes still cannot skip
+residents or required language. Pre-existing explicit controls remain on
+unmarked routes. The ordinary internal Hongqiao–Suzhou coach gangways are
+marked; get off at the platform deliberately with your suitcase.
+
+`tests/walk_through_doors.gd` uses isolated checkpoints and actual arrow-key or
+simulated touch movement for Room 1708, Hangzhou guesthouse each way, Yellow
+Crane stairs, Golden Whip Stream and a Chongqing hotpot door. It checks the
+source checkpoint while fading, no vocabulary credit, and a blocked route
+before its mandatory encounter. Set `PUDONG_TEST=1`, use a clean
+`XDG_DATA_HOME`, and set `DOOR_TOUCH=1` for the touch profile and optional
+`DOOR_SHOTS` for native captures. The coach, trail, onward and arrival tests
+cover their longer sequences separately.
