@@ -1,0 +1,7 @@
+# Hangzhou: four actions before a conversation
+
+The guesthouse guest can pair Grandma Sun’s family photos; the passenger at West Lake lends the player a camera to frame a passing boat; Fang Lin’s counter asks the player to find two teas within a budget; the tasting-table guest asks for help pouring. Walking directly to the activity works; speaking to its orange-bubble resident first gives an in-world invitation pointing to the station. The people, targets and existing Mandarin dialogue are retained. Actions do not award learning: the existing lesson and its graded recall still follow. Older completed turns remain completed, and revisiting does not create an activity debt.
+
+The source image for the counter, baskets, packet, canister and teapot is the existing Hangzhou courtyard atlas. The moving boat is the lake’s world sprite, not a second illustration. The photo renderer restores the boat’s authored position when the camera closes.
+
+**Check:** With a fresh temporary save directory, run `PUDONG_TEST=1 godot --headless -s res://tests/hangzhou_resident_activities.gd`; for rendered captures point `ACTIVITY_SHOTS` at an existing output folder. `PHONE_VIEW=1` tests the 844×390 view and sends touchscreen events to the tea seller’s price buttons. The small fixture seeds preceding neighbours only in each test room. The companion `tests/road_residents.gd` exercises all actual graded resident turns, including retries. Neither test is a continuous first-time human playthrough.

@@ -65,17 +65,38 @@ func _sync_resident() -> void:
 	if is_instance_valid(marker):point=loc.dialogue_position(marker)
 	else:point+=Vector2(0,15)
 	loc.required_actor=actor
+	if entry.has("station"):point=loc.point(entry.station,point)
 	resident=entry
 	game.current.x=point.x
 	game.current.y=point.y
 	game.current.objective=entry.objective
 
 func near_resident() -> bool:
-	return active and not resident.is_empty() and game.art.feet.distance_to(Vector2(game.current.x,game.current.y))<46
+	if not active or resident.is_empty():return false
+	if game.art.feet.distance_to(Vector2(game.current.x,game.current.y))<46:return true
+	return _near_activity_inviter()
+
+func _near_activity_inviter() -> bool:
+	if not resident.has("activity"):return false
+	var actor = game.art.locations.required_actor
+	return is_instance_valid(actor) and game.art.feet.distance_to(game.art.locations.dialogue_position(actor))<46
+
 
 func _meet_resident() -> void:
 	if resident_open or not near_resident():return
+	if _near_activity_inviter() and game.art.feet.distance_to(Vector2(game.current.x,game.current.y))>=46:
+		game._note(resident.speaker,resident.invitation,hud)
+		return
 	resident_open=true
+	game._clear()
+	if resident.has("activity"):
+		var activity = preload("res://scenes/chapter_04_hangzhou/parts/activities.tscn").instantiate()
+		game.ui.add_child(activity)
+		activity.begin(game,resident.activity,_start_resident_lesson)
+	else:
+		_start_resident_lesson()
+
+func _start_resident_lesson() -> void:
 	game._clear()
 	Residents.start(game,game.book,resident,func():resident_open=false;hud())
 

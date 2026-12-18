@@ -164,7 +164,9 @@ func _run() -> void:
 						unload_current_scene()
 						await process_frame;await process_frame
 						quit();return
+				g.art.locations.sync_camera(g.art)
 				g._interact()
+				preload("res://tests/helpers/road_resident_driver.gd").do_activity(g)
 				for child in g.get_children():
 					if child is Lesson and not child.is_queued_for_deletion():panel=child;break
 			else:
