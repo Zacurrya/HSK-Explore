@@ -8,6 +8,7 @@ const GREYBOX_CHAPTERS := {
   "longjing_tea_village": "chapter_04_hangzhou",
   "longjing_tea_shop": "chapter_04_hangzhou",
   "huangshan_rail_arrival": "chapter_05_huangshan",
+  "road_river_descent": "chapter_05_huangshan",
   "huangshan_lodge": "chapter_05_huangshan",
   "huangshan_trailhead": "chapter_05_huangshan",
   "huangshan_shelter": "chapter_05_huangshan",

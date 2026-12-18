@@ -111,7 +111,8 @@ func _run() -> void:
 		if stage=="road_jingdezhen_shelter":
 			assert(game.chapter.stage=="ceramics_district" and not game.art.riding_moped,"Shelter exit reaches ceramics on foot")
 		assert(game.chapter.stage!=stage,"Did not advance from "+stage)
-	assert(riders==4 and wins==4 and seen.has("yellow_crane_floor_05"))
+	assert(riders==5 and wins==4 and seen.has("yellow_crane_floor_05"))
+	assert(seen.has("road_river_descent"),"Huangshan descent must lead into the existing rain-road checkpoint")
 	assert(seen.has("road_jingdezhen_shelter"))
 	for location in ["optics_valley_pedestrian_street","optics_valley_skybridge","dream_plaza_food_entertainment"]:
 		assert(seen.has(location))

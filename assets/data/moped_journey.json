@@ -72,6 +72,18 @@
     "marker": "Objectives/Next",
     "scenery": "tea"
   },
+  "road_river_descent": {
+    "area": "road_river_descent",
+    "room": "Huangshan river valley",
+    "objective": "Follow the river road towards Jingdezhen",
+    "target": [2980, 800],
+    "next": "road_jingdezhen",
+    "beats": [],
+    "chapter": 5,
+    "road": true,
+    "marker": "Objectives/Next",
+    "arrival": "SpawnPoints/Arrival"
+  },
   "road_jingdezhen": {
     "area": "road_jingdezhen",
     "room": "Huangshan foothills",
@@ -302,7 +314,7 @@
       760,
       270
     ],
-    "next": "road_jingdezhen",
+    "next": "road_river_descent",
     "beats": [
       ["thought", "The keeper smiles at my sketch. “Send it to Wen in Jingdezhen.” I’ll walk back to the lodge and ride it over myself."]
     ],

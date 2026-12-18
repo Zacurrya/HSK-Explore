@@ -55,7 +55,7 @@ func _test() -> void:
 	_continue()
 	preload("res://tests/road_recaps.gd").advance(game)
 	await create_timer(1.0).timeout
-	assert(game.chapter.stage=="road_jingdezhen")
+	assert(game.chapter.stage=="road_river_descent")
 	assert(game.book.file.get_value("moped_checkpoints","huangshan_summit",false))
 	assert(game.book.attempts==earlier_attempts)
 	_meet(TOWER)

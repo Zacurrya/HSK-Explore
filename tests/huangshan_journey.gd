@@ -1,11 +1,12 @@
 extends SceneTree
 ## Test the actual world, foot solver, dialogue cards and transitions in a fresh profile.
 ## PUDONG_TEST=1 XDG_DATA_HOME=$(mktemp -d) godot --headless --script tests/huangshan_journey.gd
-const ROOMS := ["road_huangshan","huangshan_lodge","huangshan_trailhead","huangshan_shelter","huangshan_clinic","huangshan_summit","road_jingdezhen","road_jingdezhen_shelter","ceramics_district"]
+const ROOMS := ["road_huangshan","huangshan_lodge","huangshan_trailhead","huangshan_shelter","huangshan_clinic","huangshan_summit","road_river_descent","road_jingdezhen","road_jingdezhen_shelter","ceramics_district"]
 const ANSWERS := {"lodge_cook":"热","forecast_attendant":"冷","unwell_guest":"喝","clinic_receptionist":"热","ridge_artist":"看"}
 # Cross every flight, not just the shortest path to the next door.
 # Capture during actual traversal, not only on the transition frames.
 const DETOURS := {
+	"road_river_descent": [Vector2(455,255),Vector2(971,513),Vector2(1390,692),Vector2(1780,406),Vector2(2200,669),Vector2(2610,893)],
 	"huangshan_lodge": [Vector2(217,180),Vector2(217,480),Vector2(495,480),Vector2(495,176),Vector2(732,192),Vector2(732,464)],
 	"huangshan_trailhead": [Vector2(309,586),Vector2(310,397),Vector2(147,403),Vector2(157,151),Vector2(664,166),Vector2(668,398),Vector2(865,398),Vector2(867,599)],
 	"huangshan_shelter": [Vector2(125,548),Vector2(125,277),Vector2(394,215),Vector2(395,562),Vector2(739,438),Vector2(737,190)],
@@ -285,7 +286,7 @@ func _test() -> void:
 		game.chapter.hud()
 		_check(game.chapter.stage==room and game.art.feet==_arrival_position(room),room+": old save")
 	game.chapter.enter(ROOMS[0])
-	for i in range(8):
+	for i in range(ROOMS.size()-1):
 		if game.chapter.stage!=ROOMS[i]:
 			break
 		print("Chapter 5: "+ROOMS[i])
@@ -301,6 +302,11 @@ func _test() -> void:
 			await _transfer(i-1,false)
 			if game.chapter.stage!=ROOMS[i]:
 				break
+		if ROOMS[i]=="road_river_descent":
+			_check(game.art.riding_moped,"Mountain road mounts the existing moped")
+			var boxes: Array[Rect2] = game.art.locations.authored_collisions()
+			for cliff in [Vector2(710,490),Vector2(1150,449),Vector2(1720,244)]:
+				_check(boxes.any(func(box: Rect2): return box.has_point(cliff)),"Rider can cross mountain face at %s" % cliff)
 		var path: Array = DETOURS.get(ROOMS[i],[])
 		for n in path.size():
 			_go(path[n])
