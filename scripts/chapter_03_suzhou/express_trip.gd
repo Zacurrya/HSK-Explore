@@ -232,7 +232,7 @@ static func order(game) -> void:
 		return
 	var drink := status(game,"served")
 	var word := "水" if drink else "面包"
-	var prompt := "Ask for something to drink with your roll." if drink else "You’re hungry on the way to Suzhou. Ask for something to eat."
+	var prompt := "Type the Mandarin word for “water”." if drink else "Type the Mandarin word for “bread”."
 	game._note("Attendant","What can I get you to drink?" if drink else "The rolls are still warm. Hungry?",func():
 		game._recall(word,prompt,func():
 			remember(game,"served_drink" if drink else "served")
@@ -252,7 +252,7 @@ static func look_out(game) -> void:
 # learning opportunity; never count them as new first-attempt mastery.
 static func family_sentence(game, ready:Callable, first := 0) -> void:
 	var expected := ["她","要","面包"]
-	game._bag_response_order("Tell the attendant what the daughter wants.",expected,"面包",func():
+	game._bag_response_order("She wants bread.",expected,"面包",func():
 		if game.exercise_selection!=expected:
 			family_sentence(game,ready,game.learning_prompt_id)
 			return

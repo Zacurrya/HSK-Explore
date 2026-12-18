@@ -82,7 +82,7 @@ static func submit(value: String, game, sentence: String, reading: String, done:
 static func show(game, prompt: String, sentence: String, reading: String, done: Callable) -> void:
 	game._clear()
 	game._panel(Rect2(88,213,464,124))
-	game._label("TYPE THE FULL MANDARIN SENTENCE",Rect2(98,219,444,18),11,game.MINT)
+	game._label("TRANSLATE INTO MANDARIN · TYPE THE WHOLE LINE",Rect2(98,219,444,18),11,game.MINT)
 	game._label(prompt,Rect2(98,238,444,39),13)
 	var field := LineEdit.new()
 	field.placeholder_text = "Type pinyin or Hanzi"
@@ -113,7 +113,7 @@ static func compose(game, beat: Array, done: Callable) -> void:
 	var id: int = game.book.begin_prompt()
 	game._clear()
 	game._panel(Rect2(88,213,464,124))
-	game._label("TYPE THE FULL MANDARIN SENTENCE",Rect2(98,219,444,18),11,game.MINT)
+	game._label("TRANSLATE INTO MANDARIN · TYPE THE WHOLE LINE",Rect2(98,219,444,18),11,game.MINT)
 	game._label(beat[1],Rect2(98,238,444,39),13)
 	var field := LineEdit.new()
 	field.placeholder_text = "Type pinyin or Hanzi"

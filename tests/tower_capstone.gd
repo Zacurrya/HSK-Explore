@@ -148,9 +148,15 @@ func _run() -> void:
 			await snap("02-correction")
 			var reopened=Book.new()
 			assert(reopened.file.get_value(boss.DRAFT,"next",-1)==2 and reopened.file.get_value(boss.DRAFT,"correct",-1)==1)
+			# A bookmark from before the wording pass keeps its actual questions
+			# and score, but must not resurrect its old ambiguous display copy.
+			var old_rows:Array=reopened.file.get_value(boss.DRAFT,"questions").duplicate(true)
+			var current_source:String=old_rows[10][1]
+			old_rows[10][1]="Tell the traveller what to say."
+			reopened.file.set_value(boss.DRAFT,"questions",old_rows)
 			game.book=reopened;book=reopened
 			meet_teacher(); await press("Continue")
-			assert(book.attempts==before+2 and boss.rounds.size()==15)
+			assert(book.attempts==before+2 and boss.rounds.size()==15 and boss.rounds[10][1]==current_source and boss.correct==1)
 			continue
 		if button("Continue") and not button("Rest here") and not book.file.get_value(boss.SAVE,"complete",false):
 			await press("Continue")

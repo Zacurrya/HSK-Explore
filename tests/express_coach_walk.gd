@@ -35,6 +35,17 @@ func use() -> void:
 		Input.emulate_mouse_from_touch=false
 	else:
 		await key(KEY_E,true);await key(KEY_E,false)
+func type_line(value:String) -> void:
+	for ch in value:
+		var e:=InputEventKey.new()
+		e.keycode=ch.to_upper().unicode_at(0)
+		e.unicode=ch.unicode_at(0)
+		e.pressed=true;root.push_input(e,true)
+		e.pressed=false;root.push_input(e,true)
+
+func includes_line(value:String)->bool:
+	return game.ui.find_children("*","Label",true,false).any(func(l):return l.is_visible_in_tree() and l.text==value)
+
 func pace(pt: Vector2) -> void:
 	for axis in [1,0]:
 		if absf(game.art.feet[axis]-pt[axis])<3:continue
@@ -166,18 +177,39 @@ func _run() -> void:
 		if not leaf.visible:break
 	assert(not leaf.visible);await snap("toilet")
 	await travel("ToDiner",Vector2(334,48),"express_dining")
+	# Standalone counter order: the speaker sets the scene, but the actual field
+	# names the one food noun the validator accepts, not a guessed request.
+	if fixture!="assisted":
+		await walk("Server",Vector2(216,178));await use()
+		assert(includes_line("The rolls are still warm. Hungry?"))
+		await snap("bread-context")
+		await finish("field")
+		assert(includes_line("Type the Mandarin word for “bread”.") and game.answer=="面包")
+		await snap("bread-task")
+		type_line("mianbao");await process_frame
+		assert(game.chapter.ExpressTrip.status(game,"served"))
+		await finish()
 	await walk("Passenger",Vector2(442,156));await snap("dining");await use();await snap("request");await finish()
 	assert(game.chapter.ExpressTrip.status(game,"family_asked"))
 	await walk("Server",Vector2(216,178));await use()
 	if fixture!="assisted":
-		await finish("sentence");assert(game.ui.has_node("Slot0"))
+		assert(includes_line("I’ve got their tray. First, tell me what her daughter wants."))
+		await snap("order-context")
+		await finish("sentence");assert(game.ui.has_node("Slot0") and includes_line("She wants bread."))
 		await snap("order")
 		for tile in ["我","要","面包"]:game._append_tile(tile)
 		game._submit_sentence()
 		assert(not game.chapter.ExpressTrip.status(game,"tray_ready"))
 		await finish("sentence")
-		for tile in ["她","要","面包"]:game._append_tile(tile)
-		game._submit_sentence()
+		if phone:
+			Input.emulate_mouse_from_touch=true
+			for tile in ["她","要","面包"]:await tap(button(tile).get_global_rect().get_center())
+			await tap(button("Check").get_global_rect().get_center())
+			Input.emulate_mouse_from_touch=false
+		else:
+			type_line("ta yao mianbao ")
+			assert(game.exercise_selection==["她","要","面包"])
+			game._submit_sentence()
 		await finish("drink");assert(is_instance_valid(button("水")))
 		button("面包").pressed.emit();assert(not game.chapter.ExpressTrip.status(game,"tray_ready"))
 		await finish("drink");button("水").pressed.emit()

@@ -110,7 +110,31 @@ func _run() -> void:
 	_check(book.file.get_value("wuhan_finale","correct",0)==2)
 	_check(book.file.get_value("wuhan_finale","questions",0)==2)
 	_check(not FileAccess.file_exists(book.SAVE))
-	print("Visible first card, delayed gap, contextual miss, three legacy warm-ups, empty and weak pools passed")
+	# An airport passenger needs a ticket, not a guess about what is in their hand.
+	# Use the real route row and shared controls, independently of the menu's save.
+	game.chapter.active=false
+	for i:int in book.route.stops.size():
+		if book.route.stops[i].source=="S08":
+			game.stop=i
+			break
+	game._enter()
+	book.learn("票")
+	var attempts_before:int=book.attempts
+	game._question()
+	_check(game.current.practice_context["0"] in _labels() and _fields().is_empty(),"Show the situation before asking for an answer")
+	_press("Continue")
+	_check(game.recall_prompt=="Type the Mandarin word for “ticket”." and _fields().size()==1)
+	_fields()[0].text_submitted.emit("piao")
+	_check(book.attempts==attempts_before+1 and game.card==1,"Only the graded task counts")
+	# Reverse recall names its direction; the card must not display the English key.
+	book.learn("水")
+	var hits_before:int=book.records["水"].hits
+	var reverse_done: Array = [false]
+	game.vocabulary_review.vocab_card("水","english",func():reverse_done[0]=true)
+	_check("TRANSLATE THIS WORD INTO ENGLISH" in _labels() and not "water" in _labels() and _fields().size()==1)
+	_fields()[0].text_submitted.emit("water")
+	_check(reverse_done[0] and book.records["水"].hits==hits_before+1)
+	print("Airport context → exact ticket task → onward, reverse English recall, delayed gap, contextual miss and three legacy warm-ups passed")
 	game._clear()
 	game.queue_free()
 	await create_timer(1.3).timeout

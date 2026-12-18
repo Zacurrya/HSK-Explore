@@ -50,7 +50,7 @@ func _sentence_order() -> void:
 	panel_width = clampf(panel_width,360.0,540.0)
 	var left = (640-panel_width)/2
 	game._panel(Rect2(left,151,panel_width,186))
-	game._label("ARRANGE THE TILES IN MANDARIN",Rect2(left+10,155,panel_width-20,18),11,game.MINT)
+	game._label("TRANSLATE INTO MANDARIN · ARRANGE THE TILES",Rect2(left+10,155,panel_width-20,18),11,game.MINT)
 	game._label(game.exercise.meaning,Rect2(left+10,174,panel_width-20,29 if not game.checkpoint.building else 23),13)
 	if game.checkpoint.building:
 		game.checkpoint.frame_card()

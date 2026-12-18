@@ -768,6 +768,10 @@ func _question(after_action := false) -> void:
 		return
 	var line: Array = current.cards[card].duplicate()
 	line[0] = line[0].replace("{name}",book.player_name if book.player_name else "traveller")
+	var situation:String=current.get("practice_context",{}).get(str(card),"")
+	if not after_action and not situation.is_empty():
+		_note("",situation,_question.bind(true))
+		return
 	if current.source=="S08" and line[1]=="快":
 		maglev_lesson.window(line,after_action)
 	elif not after_action and current.source=="S02" and card==1:

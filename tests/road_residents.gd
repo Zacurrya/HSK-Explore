@@ -64,6 +64,12 @@ func solve(panel) -> bool:
 					check(panel.book.written_passed(key) and panel.book.file.get_value(panel.book.WRITTEN_FIRST,key,true)==false,"Retry didn't keep the first written miss")
 					written_first_wrong=true
 				elif not preload("res://tests/helpers/road_resident_driver.gd").answer_written(panel):return check(false,"Unplayable written card "+panel.page)
+			"reply_context":
+				var prior_attempts:int=panel.book.attempts
+				var labels=panel.body.find_children("*","Label",true,false).map(func(l):return l.text)
+				if not check(panel.frame.reply_context in labels and not panel.body.has_node("Slot0"),"Missing situation before translation"):return false
+				if first_builder:await photo("07-reply-context")
+				if not check(press(panel,"Continue") and panel.page=="build" and panel.book.attempts==prior_attempts,"Reading the context must not grade or skip the task"):return false
 			"opening","study","model":
 				if panel.page=="study" and interactions==0 and i==1:
 					check(panel.body.texture_filter==CanvasItem.TEXTURE_FILTER_NEAREST,"Preserve core pixel edges at fractional screen scale")
@@ -101,6 +107,7 @@ func solve(panel) -> bool:
 				if not check(press(panel,"Continue"),"No success acknowledgement"):return false
 			"build":
 				if first_builder:
+					check(panel.frame.prompt in panel.body.find_children("*","Label",true,false).map(func(l):return l.text),"Exact English source missing from builder")
 					check(panel.body.has_node("Slot0") and panel.body.has_node("TileInput"),"Resident builder must use the original slot and typing controls")
 					await photo("08-builder")
 					if OS.get_environment("ROAD_WIDE")=="1":
@@ -147,6 +154,12 @@ func _run() -> void:
 	g.chapter.game=g;g.chapter.active=true
 	Residents.load_data()
 	g.book.memory_only=true
+	# Only for isolated captures: the opening Hangzhou frame needs the early
+	# words “you” and “go”. Do not add these to the from-scratch coverage run.
+	if OS.get_environment("ROAD_PROMPT_CAPTURE")=="1":
+		assert(OS.get_environment("ROAD_CAPTURE_ONLY")=="1")
+		g.book.learn("你")
+		g.book.learn("去")
 	var chapter_totals:={}
 	for name in Residents._ordered:
 		var sample:Dictionary=Residents._rooms[name][0]

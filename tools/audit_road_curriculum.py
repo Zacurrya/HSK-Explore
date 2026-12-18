@@ -49,8 +49,13 @@ def main():
             assert entry["actor"].startswith("NPCs/") and f'name="{entry["actor"].split("/")[1]}"' in text, (room,entry["actor"])
             assert 1<=len(entry["targets"])<=3 and set(entry["targets"])<=words
             covered.update(entry["targets"])
-            for key in ("opening","speaker","objective","model","gloss","prompt","answer"):
+            for key in ("opening","speaker","objective","model","gloss","reply_context","prompt","answer"):
                 assert entry[key],(entry["id"],key)
+            # Validate the split without guessing a translation from the model gloss:
+            # e.g. a model might order one cup but the actual answer orders two.
+            assert entry["reply_context"] != entry["prompt"], entry["id"]
+            assert not re.search(r"[一-鿿]", entry["prompt"]), ("Leaked Mandarin in English source", entry["id"])
+            assert not re.match(r"(Ask |Tell |Say |Type |Build |Give |React |Greet )",entry["prompt"]), ("Instruction instead of source",entry["id"])
             if "skill" in entry:
                 assert entry["rule"] and entry["skill"] not in grammar and set(entry["answer"]+entry["model"])<=words,(room,entry)
                 grammar.add(entry["skill"])

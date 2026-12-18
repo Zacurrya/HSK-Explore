@@ -158,6 +158,16 @@ func _check_word(picked:String,is_delayed:bool) -> void:
 
 func _compose() -> void:
 	if frame.answer.is_empty() or not _all_known(frame.answer) or not _all_known(frame.model):_handoff();return
+	# Context is not a question or a new attempt. A replayed earlier frame uses
+	# that resident's situation, not the current speaker's unrelated request.
+	page="reply_context"
+	var situation:String=frame.reply_context
+	var speaker:String=frame.speaker if situation.begins_with("“") else ""
+	if frame.id!=item.id:speaker="Travel notes · "+frame.speaker
+	cards._note(speaker,situation,_start_build)
+
+func _start_build() -> void:
+	if page!="reply_context":return
 	answer_sets=[frame.answer]
 	for alt in frame.get("alternatives",[]):
 		if _all_known(alt):answer_sets.append(alt)

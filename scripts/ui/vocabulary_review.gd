@@ -392,7 +392,7 @@ func vocab_card(word: String, mode: String, done: Callable) -> void:
 	stack.add_theme_constant_override("separation",6)
 	panel.add_child(stack)
 	var heading := Label.new()
-	heading.text = "RECALL THE ENGLISH MEANING" if mode == "english" else "RECALL THE PINYIN"
+	heading.text = "TRANSLATE THIS WORD INTO ENGLISH" if mode == "english" else "WRITE THIS WORD IN PINYIN"
 	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	heading.add_theme_font_size_override("font_size",11)
 	heading.add_theme_color_override("font_color",MINT)

@@ -109,8 +109,16 @@ func _begin() -> void:
 	if int(file.get_value(DRAFT,"version",0))==VERSION:
 		var saved: Array = file.get_value(DRAFT,"questions",[])
 		# Preserve the original ticket order even when yesterday's due words changed.
-		if not saved.is_empty() and saved.size()<=15 and saved.all(_valid_saved):
-			rounds=saved
+		# Wording isn't part of a learned skill. Keep the earned score and exact
+		# bookmark, but refresh the display copy from the current authored row.
+		var restored:Array=[]
+		if saved.size()<=15:
+			for old:Variant in saved:
+				var current:=_restore_saved(old)
+				if current.is_empty():break
+				restored.append(current)
+		if not saved.is_empty() and restored.size()==saved.size():
+			rounds=restored
 			index=clampi(int(file.get_value(DRAFT,"next",0)),0,rounds.size())
 			correct=clampi(int(file.get_value(DRAFT,"correct",0)),0,index)
 	if rounds.is_empty():
@@ -122,18 +130,20 @@ func _begin() -> void:
 	var description: String = rules.resume if index>0 else (rules.ready if _full() else rules.short)
 	game._note(SPEAKER,description,_round.bind(index))
 
-func _valid_saved(item: Variant) -> bool:
-	if not item is Array or item.size()<2 or not game.book.records.has(item[0]) or not game.book.words.has(item[0]): return false
-	if item.size()==2 or (item.size()==4 and item[3]=="guided"):
-		for pool: Array in rules.rounds:
-			for row: Array in pool:
-				if row[0]==item[0] and row[1]==item[1]: return true
+func _restore_saved(item: Variant) -> Array:
+	if not item is Array or item.size()<2 or not game.book.records.has(item[0]) or not game.book.words.has(item[0]): return []
+	if item.size()==2 or (item.size()==4 and item[3]=="guided" and item[2]==[]):
+		for pool:Array in rules.rounds:
+			for row:Array in pool:
+				if row[0]==item[0]: return row.duplicate(true) if item.size()==2 else [row[0],row[1],[],"guided"]
 	elif item.size() in [5,6] and item[3] in ["order","gap"]:
-		for pool: Array in (rules.orders if item[3]=="order" else rules.memories):
-			for row: Array in pool:
-				if row[0]==item[0] and row[1]==item[1] and row[2]==item[4] and _safe_frame(row):
-					return item == (_order(row) if item[3]=="order" else _gap(row))
-	return false
+		for pool:Array in (rules.orders if item[3]=="order" else rules.memories):
+			for row:Array in pool:
+				if row[0]!=item[0] or row[2]!=item[4] or not _safe_frame(row):continue
+				var canonical:=_order(row) if item[3]=="order" else _gap(row)
+				# Ignore ONLY the old display phrase, never tokens, gaps or alternatives.
+				if item.slice(2)==canonical.slice(2):return canonical
+	return []
 
 func _full() -> bool:
 	return rounds.size()==15 and not rounds.any(func(q): return q.size()>3 and q[3]=="guided")

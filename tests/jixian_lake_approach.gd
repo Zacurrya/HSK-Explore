@@ -56,7 +56,7 @@ func finish_guesthouse_turns() -> bool:
 		for step in 100:
 			if lesson.closed: break
 			match lesson.page:
-				"opening","study","model","feedback","sentence_feedback","handoff":
+				"opening","study","model","reply_context","feedback","sentence_feedback","handoff":
 					if not press_choice(lesson,"Continue"): return false
 				"recall":
 					var fields = lesson.body.find_children("*","LineEdit",true,false)

@@ -46,7 +46,7 @@ static func walk_and_talk(game) -> bool:
 			match panel.page:
 				"written_study","written_review","written_feedback":
 					if not answer_written(panel):return false
-				"opening","study","model","feedback","sentence_feedback","handoff":
+				"opening","study","model","reply_context","feedback","sentence_feedback","handoff":
 					var pressed:=false
 					for button in panel.body.find_children("*","Button",true,false):
 						if button.text=="Continue":

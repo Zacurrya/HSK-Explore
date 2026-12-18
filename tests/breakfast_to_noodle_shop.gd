@@ -84,7 +84,7 @@ func _play(stage: String) -> bool:
 					introduced[word] = true
 		var field := root.gui_get_focus_owner() as LineEdit
 		if field != null:
-			if _has_label("TYPE THE FULL MANDARIN SENTENCE"):
+			if _has_label("TRANSLATE INTO MANDARIN · TYPE THE WHOLE LINE"):
 				field.text_submitted.emit("我要一碗面条" if stage=="breakfast" else "我想点一碗面条")
 			else:
 				var word: String = game.answer

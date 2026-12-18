@@ -19,14 +19,15 @@
 			],
 			"gloss": "Where are you going?",
 			"rule": "A question word stays where the answer belongs; don't add 吗. 谁 asks about a person; 哪里 asks about a place.",
-			"prompt": "Ask where I'm going, using 哪里.",
+			"prompt": "Where are you going?",
 			"answer": [
 				"你",
 				"去",
 				"哪里"
 			],
 			"skill": "question-position",
-			"lead": "Another traveller is looking from a scrap of paper to the houses across the lane."
+			"lead": "Another traveller is looking from a scrap of paper to the houses across the lane.",
+			"reply_context": "“I've got my bag too. Ask me about my next stop.”"
 		},
 		{
 			"id": "resident.hangzhou_guesthouse_lane.ambient_01.2",
@@ -46,13 +47,14 @@
 			],
 			"gloss": "Hello (polite).",
 			"rule": "你 is the everyday you. 您 is the respectful you. 你好 is a whole greeting.",
-			"prompt": "Greet the host respectfully.",
+			"prompt": "Hello. (Respectful greeting.)",
 			"answer": [
 				"您",
 				"好"
 			],
 			"recovery": true,
-			"lead": "A neighbour leans out to greet someone at the guesthouse."
+			"lead": "A neighbour leans out to greet someone at the guesthouse.",
+			"reply_context": "“Here comes our host. She's older than us; greet her first.”"
 		},
 		{
 			"id": "resident.longjing_tea_village.shopkeeper.2",
@@ -73,14 +75,15 @@
 			],
 			"gloss": "The shop is over there.",
 			"rule": "",
-			"prompt": "Build the complete Mandarin sentence meaning “The supermarket is over there.”",
+			"prompt": "The supermarket is over there.",
 			"answer": [
 				"超市",
 				"在",
 				"那边"
 			],
 			"literal": "shop · at · over there",
-			"lead": "The laneside shopkeeper lifts the lid off a tin. It smells like tea."
+			"lead": "The laneside shopkeeper lifts the lid off a tin. It smells like tea.",
+			"reply_context": "“A visitor wants the supermarket, not my little tea shop. Point them down the lane.”"
 		}
 	],
 	"hangzhou_guesthouse": [
@@ -103,14 +106,15 @@
 			],
 			"gloss": "Stay three days.",
 			"rule": "A duration can go after the action: 住三天 means stay three days.",
-			"prompt": "Tell the host you're staying two days. Just give the action and duration.",
+			"prompt": "Stay two days.",
 			"answer": [
 				"住",
 				"两",
 				"天"
 			],
 			"skill": "duration",
-			"lead": "Grandma Sun has a room to let, but she needs to know how long you'll stay."
+			"lead": "Grandma Sun has a room to let, but she needs to know how long you'll stay.",
+			"reply_context": "“How long do you need the room? Just give me the length of your stay.”"
 		},
 		{
 			"id": "resident.hangzhou_guesthouse.host_grandpa.3",
@@ -131,14 +135,15 @@
 			],
 			"gloss": "I get up in the morning.",
 			"rule": "Put the time before the action, not at the end. Both 我早上起床 and 早上我起床 have the time before 起床.",
-			"prompt": "Say you get up in the morning, starting with 我.",
+			"prompt": "I get up in the morning.",
 			"answer": [
 				"我",
 				"早上",
 				"起床"
 			],
 			"skill": "time-before-action",
-			"lead": "Grandpa Lu is already up. He's set out an extra cup."
+			"lead": "Grandpa Lu is already up. He's set out an extra cup.",
+			"reply_context": "“I'm up before the kettle boils. When do you get up?”"
 		},
 		{
 			"id": "resident.hangzhou_guesthouse.host_grandma.4",
@@ -165,13 +170,14 @@
 			],
 			"gloss": "He is my father.",
 			"rule": "Remember how Tao said ‘my friend’ without de? We often do the same with close family members. Both versions are correct.",
-			"prompt": "Build the Mandarin phrase meaning “My father (use the shorter form).”.",
+			"prompt": "My father. (Short form.)",
 			"answer": [
 				"我",
 				"爸爸"
 			],
 			"literal": "he · is · I · possessive · father",
-			"lead": "Grandma Sun turns a family photograph round so you can see the faces."
+			"lead": "Grandma Sun turns a family photograph round so you can see the faces.",
+			"reply_context": "“Who's that in your family photo? You can use the familiar short form.”"
 		}
 	],
 	"west_lake_walk": [
@@ -196,7 +202,7 @@
 			],
 			"gloss": "This is my dog.",
 			"rule": "Put the owner before 的 and the thing owned after it. 我的狗 means my dog.",
-			"prompt": "Tell the walker this is your cat (your line begins with 这).",
+			"prompt": "This is my cat.",
 			"answer": [
 				"这",
 				"是",
@@ -205,7 +211,8 @@
 				"猫"
 			],
 			"skill": "attributive-de",
-			"lead": "A walker calls after a dog. Something in the shade has caught its eye."
+			"lead": "A walker calls after a dog. Something in the shade has caught its eye.",
+			"reply_context": "The walker has mistaken the cat for someone else's. Introduce it."
 		},
 		{
 			"id": "resident.west_lake_walk.lake_photographer.2",
@@ -226,14 +233,15 @@
 			],
 			"gloss": "They look lovely.",
 			"rule": "它 is it. Add 们 for a group: 它们 for animals or things, 她们 for women, 他们 for a male or mixed group.",
-			"prompt": "Say the animals look lovely.",
+			"prompt": "They look lovely. (The animals.)",
 			"answer": [
 				"它们",
 				"很",
 				"好看"
 			],
 			"skill": "plural-men",
-			"lead": "The lake photographer has two small faces in the frame. Neither is looking at the camera."
+			"lead": "The lake photographer has two small faces in the frame. Neither is looking at the camera.",
+			"reply_context": "“Look at those two by the lake! What do you think of them?”"
 		},
 		{
 			"id": "resident.west_lake_walk.boat_visitor.3",
@@ -255,7 +263,7 @@
 			],
 			"gloss": "I think it's fun.",
 			"rule": "",
-			"prompt": "Tell the visitor “I think it looks nice.”",
+			"prompt": "I think it looks nice.",
 			"answer": [
 				"我",
 				"觉得",
@@ -263,7 +271,8 @@
 				"好看"
 			],
 			"literal": "I · think · very · fun",
-			"lead": "A passenger still has a boat ticket in hand. The ride seems to have made their day."
+			"lead": "A passenger still has a boat ticket in hand. The ride seems to have made their day.",
+			"reply_context": "“I can't decide whether to take a picture. What do you think?”"
 		},
 		{
 			"id": "resident.west_lake_walk.boat_visitor.4",
@@ -288,14 +297,15 @@
 			],
 			"gloss": "I saw it.",
 			"rule": "看 is the action of looking. 看见 tells us you actually saw something. 了 can mark the completed event.",
-			"prompt": "Say you saw it.",
+			"prompt": "I saw it.",
 			"answer": [
 				"我",
 				"看见",
 				"了"
 			],
 			"recovery": true,
-			"lead": "Someone peers through the reeds. Every time the boat comes into sight, it slips away again."
+			"lead": "Someone peers through the reeds. Every time the boat comes into sight, it slips away again.",
+			"reply_context": "“Did you catch the moment the boat came round the bend?”"
 		}
 	],
 	"longjing_tea_village": [
@@ -319,7 +329,7 @@
 			],
 			"gloss": "We all drink tea.",
 			"rule": "都 comes after the people it refers to and before what they do: 我们都喝茶.",
-			"prompt": "Tell the picker you all drink tea, starting with 我们.",
+			"prompt": "We all drink tea.",
 			"answer": [
 				"我们",
 				"都",
@@ -327,7 +337,8 @@
 				"茶"
 			],
 			"skill": "scope-dou",
-			"lead": "Luo Yin sets out cups for the whole family."
+			"lead": "Luo Yin sets out cups for the whole family.",
+			"reply_context": "“I'm setting out cups. Is everyone in your group having tea?”"
 		},
 		{
 			"id": "resident.longjing_tea_village.tea_vendor.3",
@@ -353,7 +364,7 @@
 			],
 			"gloss": "This one is expensive; that one is cheap.",
 			"rule": "Practise the two price statements separately before contrasting them.",
-			"prompt": "Point at the cheaper tea and say “That one is cheap.”",
+			"prompt": "That one is cheap.",
 			"answer": [
 				"那",
 				"个",
@@ -366,7 +377,8 @@
 					"便宜"
 				]
 			],
-			"lead": "Fang Lin puts two teas side by side. Their prices aren't the same."
+			"lead": "Fang Lin puts two teas side by side. Their prices aren't the same.",
+			"reply_context": "“Those two tins look alike. Point out the cheaper one.”"
 		},
 		{
 			"id": "resident.longjing_tea_village.tea_picker.5",
@@ -388,7 +400,7 @@
 			],
 			"gloss": "I like drinking tea.",
 			"rule": "喜欢 comes before the activity you like.",
-			"prompt": "Say you like drinking tea.",
+			"prompt": "I like drinking tea.",
 			"answer": [
 				"我",
 				"喜欢",
@@ -396,7 +408,8 @@
 				"茶"
 			],
 			"recovery": true,
-			"lead": "The tea picker has left a space beside the basket just big enough for a cup."
+			"lead": "The tea picker has left a space beside the basket just big enough for a cup.",
+			"reply_context": "“I pick these leaves every morning. Do you enjoy drinking tea?”"
 		},
 		{
 			"id": "resident.longjing_tea_village.shopkeeper.6",
@@ -416,13 +429,14 @@
 			],
 			"gloss": "How much money?",
 			"rule": "多少钱 asks for a price. You don't need 吗 at the end.",
-			"prompt": "Ask the price.",
+			"prompt": "How much?",
 			"answer": [
 				"多少",
 				"钱"
 			],
 			"recovery": true,
-			"lead": "The shopkeeper turns over the last packet. Its price is hard to make out."
+			"lead": "The shopkeeper turns over the last packet. Its price is hard to make out.",
+			"reply_context": "The price isn't marked on the tea. Ask the shopkeeper."
 		}
 	],
 	"longjing_tea_shop": [
@@ -448,7 +462,7 @@
 			],
 			"gloss": "I'd like to eat a steamed bun.",
 			"rule": "",
-			"prompt": "Build the complete Mandarin sentence meaning “I want two buns.”",
+			"prompt": "I want two steamed buns.",
 			"answer": [
 				"我",
 				"要",
@@ -457,7 +471,8 @@
 				"包子"
 			],
 			"literal": "I · would like · eat · one · classifier · bun",
-			"lead": "Cai Yu is laying a table and is a few things short."
+			"lead": "Cai Yu is laying a table and is a few things short.",
+			"reply_context": "One bun for each of you? Tell the server how many to put on the plate."
 		},
 		{
 			"id": "resident.longjing_tea_shop.breakfast_vendor.2",
@@ -479,7 +494,7 @@
 			],
 			"gloss": "I'd like to eat an apple.",
 			"rule": "",
-			"prompt": "Choose an egg instead of an apple. Say “I'd like to eat an egg.”",
+			"prompt": "I'd like to eat an egg.",
 			"answer": [
 				"我",
 				"想",
@@ -489,7 +504,8 @@
 				"鸡蛋"
 			],
 			"literal": "I · would like · eat · apple",
-			"lead": "Gao Peng hasn't put all the food away. There are eggs and apples, too."
+			"lead": "Gao Peng hasn't put all the food away. There are eggs and apples, too.",
+			"reply_context": "“There are apples and eggs for breakfast. Tell me which you feel like eating.”"
 		},
 		{
 			"id": "resident.longjing_tea_shop.tea_vendor.3",
@@ -510,13 +526,14 @@
 			],
 			"gloss": "I'd like tea.",
 			"rule": "After one person says what they want, a person or topic plus 呢 asks 'what about …?'",
-			"prompt": "Now turn to the guest and ask 'What about you?'",
+			"prompt": "What about you?",
 			"answer": [
 				"你",
 				"呢"
 			],
 			"skill": "topic-ne",
-			"lead": "Fang Lin keeps hold of the teapot, waiting to hear what you'll have."
+			"lead": "Fang Lin keeps hold of the teapot, waiting to hear what you'll have.",
+			"reply_context": "You've given your own order. Let the other guest have a turn."
 		},
 		{
 			"id": "resident.longjing_tea_shop.tea_guests.4",
@@ -541,14 +558,15 @@
 			],
 			"gloss": "Please have some tea.",
 			"rule": "",
-			"prompt": "Invite a guest to have tea.",
+			"prompt": "Please have some tea.",
 			"answer": [
 				"请",
 				"喝",
 				"茶"
 			],
 			"recovery": true,
-			"lead": "At the tasting table, someone holds out both hands for a cup."
+			"lead": "At the tasting table, someone holds out both hands for a cup.",
+			"reply_context": "Your guest's cup is full. Invite them to start."
 		}
 	],
 	"huangshan_lodge": [
@@ -571,14 +589,15 @@
 			],
 			"gloss": "One item of clothing.",
 			"rule": "Between a number and a noun, use the appropriate classifier. 件 counts pieces of clothing; 两 before a classifier means two.",
-			"prompt": "Ask for two items of clothing, using just the quantity and noun.",
+			"prompt": "Two items of clothing.",
 			"answer": [
 				"两",
 				"件",
 				"衣服"
 			],
 			"skill": "classifier-clothing",
-			"lead": "Chen Fei holds a jacket out, then looks at the weather."
+			"lead": "Chen Fei holds a jacket out, then looks at the weather.",
+			"reply_context": "“I'm counting the clothes for your trip. Give me the quantity and the item.”"
 		},
 		{
 			"id": "resident.huangshan_lodge.lodge_helper.2",
@@ -599,14 +618,15 @@
 			],
 			"gloss": "Inside the room.",
 			"rule": "Words like 上、下、前、后、里、外 say where things are. A place goes before its position word.",
-			"prompt": "Tell the guest 'inside the room', beginning with 在.",
+			"prompt": "Inside the room.",
 			"answer": [
 				"在",
 				"房间",
 				"里"
 			],
 			"skill": "location-phrases",
-			"lead": "Wang Tao is counting heads. Two friends aren't where he expected them."
+			"lead": "Wang Tao is counting heads. Two friends aren't where he expected them.",
+			"reply_context": "A guest is looking for their bag. Tell them where it is."
 		},
 		{
 			"id": "resident.huangshan_lodge.lodge_host.3",
@@ -626,13 +646,14 @@
 			],
 			"gloss": "Half an hour.",
 			"rule": "点 names the hour on a clock. 小时 tells how long an action takes. 半小时 is half an hour.",
-			"prompt": "Answer with a duration: half an hour.",
+			"prompt": "Half an hour.",
 			"answer": [
 				"半",
 				"小时"
 			],
 			"skill": "clock-duration",
-			"lead": "Huang Yan checks the time. Not everyone has made it to the lodge yet."
+			"lead": "Huang Yan checks the time. Not everyone has made it to the lodge yet.",
+			"reply_context": "“I can hold your room. How much time do you need?”"
 		},
 		{
 			"id": "resident.huangshan_lodge.room_attendant.4",
@@ -651,13 +672,14 @@
 			],
 			"gloss": "First.",
 			"rule": "第 before a number gives its order. 第一 means first; 第二 means second.",
-			"prompt": "Read the second place number.",
+			"prompt": "Second.",
 			"answer": [
 				"第",
 				"二"
 			],
 			"skill": "ordinal",
-			"lead": "Fang Xi has the group numbers. A zero at the start makes yours easy to misread."
+			"lead": "Fang Xi has the group numbers. A zero at the start makes yours easy to misread.",
+			"reply_context": "The first guest is already at the desk. Which place is yours in the queue?"
 		}
 	],
 	"huangshan_trailhead": [
@@ -680,14 +702,15 @@
 			],
 			"gloss": "The weather is cold.",
 			"rule": "You do not need 是 before a plain adjective here. 天气很冷 means the weather is cold.",
-			"prompt": "Tell the ranger the weather is hot.",
+			"prompt": "The weather is hot.",
 			"answer": [
 				"天气",
 				"很",
 				"热"
 			],
 			"skill": "adjective-predicate",
-			"lead": "The forecast attendant has today's weather ready for the walkers."
+			"lead": "The forecast attendant has today's weather ready for the walkers.",
+			"reply_context": "A hiker at the trailhead is wondering whether to take off a layer."
 		},
 		{
 			"id": "resident.huangshan_trailhead.hiker.2",
@@ -707,13 +730,14 @@
 			],
 			"gloss": "It has started raining.",
 			"rule": "雨 is rain, the thing. 下雨 is the action of raining. A temporary weather report can end in 了 for a newly changed situation.",
-			"prompt": "The weather just changed. Tell the hiker it has started raining.",
+			"prompt": "It has started raining.",
 			"answer": [
 				"下雨",
 				"了"
 			],
 			"skill": "noun-verb-rain",
-			"lead": "A hiker points to two weather pictures. Only one shows rain."
+			"lead": "A hiker points to two weather pictures. Only one shows rain.",
+			"reply_context": "The first drops are hitting the path. Tell the hiker what's changed."
 		},
 		{
 			"id": "resident.huangshan_trailhead.path_guide.3",
@@ -734,12 +758,13 @@
 			],
 			"gloss": "Up, down, ahead (sign labels).",
 			"rule": "上 and 下 are directional characters: the short mark is above or below the horizontal reference line.",
-			"prompt": "Type the single Mandarin direction character meaning ‘down’.",
+			"prompt": "Down.",
 			"answer": [
 				"下"
 			],
 			"literal": "up · down · front",
-			"lead": "The guide traces two paths from the same fork; only one leads up to the shelter."
+			"lead": "The guide traces two paths from the same fork; only one leads up to the shelter.",
+			"reply_context": "Your companion can't read the sign for the descent. Give them just the direction."
 		},
 		{
 			"id": "resident.huangshan_trailhead.trail_volunteer.4",
@@ -760,14 +785,15 @@
 			],
 			"gloss": "We go up.",
 			"rule": "",
-			"prompt": "Say we go down.",
+			"prompt": "We're going down.",
 			"answer": [
 				"我们",
 				"下",
 				"去"
 			],
 			"recovery": true,
-			"lead": "The volunteer flips the trail card. The way back doesn't look the same."
+			"lead": "The volunteer flips the trail card. The way back doesn't look the same.",
+			"reply_context": "The volunteer is counting hikers heading each way. Tell them your plan."
 		}
 	],
 	"huangshan_shelter": [
@@ -790,14 +816,15 @@
 			],
 			"gloss": "He's speaking right now.",
 			"rule": "",
-			"prompt": "Point to the woman and say “She is speaking right now.”",
+			"prompt": "She is speaking right now.",
 			"answer": [
 				"她",
 				"正在",
 				"说话"
 			],
 			"literal": "he · in progress · speak",
-			"lead": "The guide goes quiet. Someone outside the shelter is trying to be heard."
+			"lead": "The guide goes quiet. Someone outside the shelter is trying to be heard.",
+			"reply_context": "The trail guide can't hear from here. Tell him what the woman is doing."
 		},
 		{
 			"id": "resident.huangshan_shelter.unwell_guest.3",
@@ -818,7 +845,7 @@
 			],
 			"gloss": "I've fallen ill.",
 			"rule": "The sentence-final particle here marks a new situation. Negated completed events normally use mei, without the completion particle.",
-			"prompt": "Tell the receptionist “My friend has fallen ill.”",
+			"prompt": "My friend has fallen ill.",
 			"answer": [
 				"我",
 				"朋友",
@@ -835,7 +862,8 @@
 					"了"
 				]
 			],
-			"lead": "One hiker hasn't picked up their pack. They don't feel well enough to carry on."
+			"lead": "One hiker hasn't picked up their pack. They don't feel well enough to carry on.",
+			"reply_context": "It's your friend who needs help. Explain that to the receptionist."
 		},
 		{
 			"id": "resident.huangshan_shelter.shelter_host.4",
@@ -857,7 +885,7 @@
 			],
 			"gloss": "May I sit?",
 			"rule": "A modal comes before the action. 会 is knowing how; 能 is being able in these conditions; 可以 gives permission.",
-			"prompt": "Ask the host if you may sit.",
+			"prompt": "May I sit?",
 			"answer": [
 				"我",
 				"可以",
@@ -865,7 +893,8 @@
 				"吗"
 			],
 			"skill": "modal-ability-permission",
-			"lead": "The shelter host makes a space. Their friend might be able to help with the call."
+			"lead": "The shelter host makes a space. Their friend might be able to help with the call.",
+			"reply_context": "There's one dry seat left. Check with the host before you take it."
 		},
 		{
 			"id": "resident.huangshan_shelter.unwell_guest.5",
@@ -887,7 +916,7 @@
 			],
 			"gloss": "I'd like to drink water.",
 			"rule": "",
-			"prompt": "Ask for water.",
+			"prompt": "I'd like to drink water.",
 			"answer": [
 				"我",
 				"想",
@@ -895,7 +924,8 @@
 				"水"
 			],
 			"recovery": true,
-			"lead": "The hiker at the bench shifts over and sets down a water bottle."
+			"lead": "The hiker at the bench shifts over and sets down a water bottle.",
+			"reply_context": "You've come in from the trail. Tell the host what you'd like to drink."
 		}
 	],
 	"huangshan_clinic": [
@@ -918,7 +948,7 @@
 			],
 			"gloss": "The doctor is here.",
 			"rule": "",
-			"prompt": "Ask “Where is the doctor?”",
+			"prompt": "Where is the doctor?",
 			"answer": [
 				"医生",
 				"在",
@@ -932,7 +962,8 @@
 					"哪里"
 				]
 			],
-			"lead": "Hu Yu holds the clinic door for a hiker with a question."
+			"lead": "Hu Yu holds the clinic door for a hiker with a question.",
+			"reply_context": "Your friend needs the doctor, but the reception desk is empty."
 		},
 		{
 			"id": "resident.huangshan_clinic.ambient_01.2",
@@ -950,12 +981,13 @@
 			],
 			"gloss": "It's okay.",
 			"rule": "",
-			"prompt": "Type the Mandarin word or phrase meaning “It's okay.”",
+			"prompt": "It's okay.",
 			"answer": [
 				"没关系"
 			],
 			"literal": "it doesn't matter",
-			"lead": "The hiker looks up, relieved that someone found help."
+			"lead": "The hiker looks up, relieved that someone found help.",
+			"reply_context": "The visitor apologises for brushing against your bag. Put them at ease."
 		},
 		{
 			"id": "resident.huangshan_clinic.clinic_receptionist.3",
@@ -976,14 +1008,15 @@
 			],
 			"gloss": "How old is she?",
 			"rule": "几岁 asks a child's age. It is already a question; no 吗.",
-			"prompt": "Ask how old she is.",
+			"prompt": "How old is she?",
 			"answer": [
 				"她",
 				"几",
 				"岁"
 			],
 			"recovery": true,
-			"lead": "The receptionist pauses with a pencil over the age box, not the room number."
+			"lead": "The receptionist pauses with a pencil over the age box, not the room number.",
+			"reply_context": "The receptionist needs the girl's age. Ask her companion."
 		},
 		{
 			"id": "resident.huangshan_lodge.lodge_cook.6",
@@ -1005,7 +1038,7 @@
 			],
 			"gloss": "I'd like to eat bread.",
 			"rule": "",
-			"prompt": "Say you'd like bread to eat.",
+			"prompt": "I'd like to eat bread.",
 			"answer": [
 				"我",
 				"想",
@@ -1013,7 +1046,8 @@
 				"面包"
 			],
 			"recovery": true,
-			"lead": "A hiker opens a lunch bag. There's bread left for the walk up."
+			"lead": "A hiker opens a lunch bag. There's bread left for the walk up.",
+			"reply_context": "The cook is packing food for the climb. Tell them what you'd like to eat."
 		}
 	],
 	"huangshan_summit": [
@@ -1035,13 +1069,14 @@
 			],
 			"gloss": "Don't go.",
 			"rule": "不要 before an action tells someone not to do it. 没有 means an item or condition is absent, not an instruction to stop.",
-			"prompt": "Ask the group not to go.",
+			"prompt": "Don't go.",
 			"answer": [
 				"不要",
 				"去"
 			],
 			"skill": "negative-imperative",
-			"lead": "The mountain keeper rubs their hands. That last cup didn't quite warm them up."
+			"lead": "The mountain keeper rubs their hands. That last cup didn't quite warm them up.",
+			"reply_context": "The group is about to take the closed trail. Call them back."
 		},
 		{
 			"id": "resident.huangshan_summit.ridge_artist.2",
@@ -1060,14 +1095,15 @@
 			],
 			"gloss": "So beautiful!",
 			"rule": "太 + adjective + 了 expresses a strong reaction. Here it means 'so beautiful!', not an unwelcome excess.",
-			"prompt": "React to the view: 'So beautiful!'",
+			"prompt": "So beautiful!",
 			"answer": [
 				"太",
 				"漂亮",
 				"了"
 			],
 			"skill": "exclamation",
-			"lead": "The ridge artist tucks a drawing under one arm against the cold."
+			"lead": "The ridge artist tucks a drawing under one arm against the cold.",
+			"reply_context": "The clouds part over the ridge. The artist turns to see your reaction."
 		},
 		{
 			"id": "resident.huangshan_summit.ridge_artist.3",
@@ -1087,13 +1123,14 @@
 			],
 			"gloss": "It really looks lovely.",
 			"rule": "",
-			"prompt": "Say it really looks lovely.",
+			"prompt": "It really looks lovely.",
 			"answer": [
 				"真",
 				"好看"
 			],
 			"recovery": true,
-			"lead": "The artist looks from a brush-shaped rock to one shaped like a person."
+			"lead": "The artist looks from a brush-shaped rock to one shaped like a person.",
+			"reply_context": "The artist holds up the finished sketch. Tell them what you think."
 		}
 	],
 	"ceramics_district": [
@@ -1114,13 +1151,14 @@
 			],
 			"gloss": "Hello there (answering a phone).",
 			"rule": "喂 is how you answer a phone. Use 喂 on the phone, not as the everyday greeting when meeting someone face to face.",
-			"prompt": "Answer the ringing phone, then greet the caller.",
+			"prompt": "Hello? Hello! (Answer the phone, then greet the caller.)",
 			"answer": [
 				"喂",
 				"你好"
 			],
 			"skill": "hello-interjection",
-			"lead": "Yan Hui holds a phone out so you can hear the question about a cup."
+			"lead": "Yan Hui holds a phone out so you can hear the question about a cup.",
+			"reply_context": "The phone's ringing. Pick it up and greet the person on the line."
 		},
 		{
 			"id": "resident.ceramics_district.delivery_driver.2",
@@ -1141,14 +1179,15 @@
 			],
 			"gloss": "The gentleman is driving.",
 			"rule": "",
-			"prompt": "Describe the woman driving: “The lady is driving.”",
+			"prompt": "The lady is driving.",
 			"answer": [
 				"女士",
 				"正在",
 				"开车"
 			],
 			"literal": "gentleman · currently · drive",
-			"lead": "Zhao Kai is looking between a driver and the person waiting for a delivery."
+			"lead": "Zhao Kai is looking between a driver and the person waiting for a delivery.",
+			"reply_context": "The customer is watching for the driver. Tell them who is at the wheel."
 		},
 		{
 			"id": "resident.ceramics_district.showroom_customer.3",
@@ -1167,7 +1206,7 @@
 			],
 			"gloss": "How is this cup?",
 			"rule": "",
-			"prompt": "Point at the other cup. Ask “How is that cup?”",
+			"prompt": "How is that cup?",
 			"answer": [
 				"那个",
 				"杯子",
@@ -1182,7 +1221,8 @@
 					"怎么样"
 				]
 			],
-			"lead": "Xiao Min turns a cup over. It isn't quite what she remembers ordering."
+			"lead": "Xiao Min turns a cup over. It isn't quite what she remembers ordering.",
+			"reply_context": "The customer liked this cup. Ask about the one farther away."
 		},
 		{
 			"id": "resident.ceramics_district.delivery_driver.4",
@@ -1204,7 +1244,7 @@
 			],
 			"gloss": "I came by train.",
 			"rule": "坐 comes before the kind of transport.",
-			"prompt": "Say you came by taxi.",
+			"prompt": "I came by taxi.",
 			"answer": [
 				"我",
 				"坐",
@@ -1212,7 +1252,8 @@
 				"来"
 			],
 			"recovery": true,
-			"lead": "A driver waves from beside a small car. The taxi is waiting for someone else."
+			"lead": "A driver waves from beside a small car. The taxi is waiting for someone else.",
+			"reply_context": "The driver asks how you got to the ceramics district."
 		}
 	],
 	"porcelain_workshop": [
@@ -1236,7 +1277,7 @@
 			],
 			"gloss": "I work at the company.",
 			"rule": "For where you do something, put 在 + place before the action. The whole phrase describes the action.",
-			"prompt": "Tell the manager you work at the company.",
+			"prompt": "I work at the company.",
 			"answer": [
 				"我",
 				"在",
@@ -1244,7 +1285,8 @@
 				"工作"
 			],
 			"skill": "location-adverbial",
-			"lead": "Liu Jing leaves the workshop door open. You needn't take the job to look inside."
+			"lead": "Liu Jing leaves the workshop door open. You needn't take the job to look inside.",
+			"reply_context": "The workshop manager is asking where you work."
 		},
 		{
 			"id": "resident.porcelain_workshop.workshop_assistant.2",
@@ -1266,7 +1308,7 @@
 			],
 			"gloss": "I finish work at five.",
 			"rule": "Some familiar words combine an action and its object: 上班, 下班, 上课, 看病. Keep the expression together in a simple statement; put when before the action.",
-			"prompt": "Tell the assistant you finish work at six.",
+			"prompt": "I finish work at six.",
 			"answer": [
 				"我",
 				"六",
@@ -1274,7 +1316,8 @@
 				"下班"
 			],
 			"skill": "verb-object-compounds",
-			"lead": "Pan Hao has clay on both hands. This isn't quite the end of his shift."
+			"lead": "Pan Hao has clay on both hands. This isn't quite the end of his shift.",
+			"reply_context": "“I'm trying to arrange a handover. What time do you finish?”"
 		},
 		{
 			"id": "resident.porcelain_workshop.tool_keeper.3",
@@ -1296,14 +1339,15 @@
 			],
 			"gloss": "The cup is on the table.",
 			"rule": "Position follows the noun: 桌子上 means on the table. Use 在 before the location: 杯子在桌子上。",
-			"prompt": "Find the chair and say “The chair is on this side.”",
+			"prompt": "The chair is over here.",
 			"answer": [
 				"椅子",
 				"在",
 				"这边"
 			],
 			"literal": "cup · at · table · on",
-			"lead": "Xie Jun is searching for a cup that was on the worktable a moment ago."
+			"lead": "Xie Jun is searching for a cup that was on the worktable a moment ago.",
+			"reply_context": "The assistant needs somewhere to sit. Call them over to the chair."
 		},
 		{
 			"id": "resident.porcelain_workshop.tool_keeper.6",
@@ -1324,14 +1368,15 @@
 			],
 			"gloss": "I want this one.",
 			"rule": "",
-			"prompt": "Ask for that one.",
+			"prompt": "I want that one.",
 			"answer": [
 				"我",
 				"要",
 				"那个"
 			],
 			"recovery": true,
-			"lead": "The tool keeper stops with two boxes open. A bowl won't fit in the cup box."
+			"lead": "The tool keeper stops with two boxes open. A bowl won't fit in the cup box.",
+			"reply_context": "There are two tools on the bench. Ask for the one out of reach."
 		}
 	],
 	"porcelain_showroom": [
@@ -1357,7 +1402,7 @@
 			],
 			"gloss": "I only want one cup.",
 			"rule": "",
-			"prompt": "Confirm a different order: “I only want two cups.”",
+			"prompt": "I only want two cups.",
 			"answer": [
 				"我",
 				"只",
@@ -1367,7 +1412,8 @@
 				"杯子"
 			],
 			"literal": "I · only · want · one · classifier · cup",
-			"lead": "Yu Ye narrows a whole display down to a single piece."
+			"lead": "Yu Ye narrows a whole display down to a single piece.",
+			"reply_context": "The customer is wrapping too many cups. Correct the order before they finish."
 		},
 		{
 			"id": "resident.porcelain_showroom.family_customer.2",
@@ -1387,14 +1433,15 @@
 			],
 			"gloss": "Three people in a family.",
 			"rule": "Use 口 to count family members. Two cups use 两个, but a family of three is 三口人.",
-			"prompt": "The customer says there are four people in her family. Give just the quantity and noun.",
+			"prompt": "Four people. (Family members.)",
 			"answer": [
 				"四",
 				"口",
 				"人"
 			],
 			"skill": "family-classifier",
-			"lead": "Shi Lan wants one sample book for the whole family."
+			"lead": "Shi Lan wants one sample book for the whole family.",
+			"reply_context": "“I'm setting the family table. How many family members are coming?”"
 		},
 		{
 			"id": "resident.porcelain_showroom.family_customer.3",
@@ -1415,14 +1462,15 @@
 			],
 			"gloss": "They (the women) are here.",
 			"rule": "他 and 她 sound the same; their written forms differ. 他们 is used for a male or mixed group, 她们 for women.",
-			"prompt": "Point to the women and say they're here (use their written pronoun).",
+			"prompt": "They're here. (The women.)",
 			"answer": [
 				"她们",
 				"在",
 				"这里"
 			],
 			"recovery": true,
-			"lead": "A customer is arranging a photograph. The makers should stand with their own work."
+			"lead": "A customer is arranging a photograph. The makers should stand with their own work.",
+			"reply_context": "Two women have just arrived. Let the person looking for them know."
 		}
 	],
 	"jingdezhen_lunch_shop": [
@@ -1445,14 +1493,15 @@
 			],
 			"gloss": "This is rice.",
 			"rule": "是 links a thing to its identity or category. It does not stand before an ordinary action like 吃.",
-			"prompt": "Identify the dish: this is rice.",
+			"prompt": "This is rice.",
 			"answer": [
 				"这",
 				"是",
 				"米饭"
 			],
 			"skill": "noun-clause-shi",
-			"lead": "Luo Bo is serving the dishes while they're still hot."
+			"lead": "Luo Bo is serving the dishes while they're still hot.",
+			"reply_context": "The person beside you doesn't recognise the dish. Identify it for them."
 		},
 		{
 			"id": "resident.jingdezhen_lunch_shop.lunch_customer.2",
@@ -1473,14 +1522,15 @@
 			],
 			"gloss": "The dumplings are delicious.",
 			"rule": "",
-			"prompt": "Try the noodles and say “The noodles are delicious.”",
+			"prompt": "The noodles are delicious.",
 			"answer": [
 				"面条儿",
 				"很",
 				"好吃"
 			],
 			"literal": "dumplings · very · tasty",
-			"lead": "Shi Qing can't quite choose between the dumplings and the noodles."
+			"lead": "Shi Qing can't quite choose between the dumplings and the noodles.",
+			"reply_context": "You've tasted the noodles. The lunch cook wants to know what you think."
 		},
 		{
 			"id": "resident.jingdezhen_lunch_shop.lunch_cook.3",
@@ -1499,7 +1549,7 @@
 			],
 			"gloss": "I'm cooking right now.",
 			"rule": "现在 locates an event in time; 正在 marks ongoing action. 我现在正在做饭 and 现在我正在做饭 both work.",
-			"prompt": "Build the Mandarin sentence meaning “I am cooking right now.”.",
+			"prompt": "Right now, I'm cooking.",
 			"answer": [
 				"现在",
 				"我",
@@ -1515,7 +1565,8 @@
 					"做饭"
 				]
 			],
-			"lead": "Jiang Feng has put down the ladle for a moment."
+			"lead": "Jiang Feng has put down the ladle for a moment.",
+			"reply_context": "Someone calls while you're at the stove. Explain why you can't come over."
 		},
 		{
 			"id": "resident.jingdezhen_lunch_shop.lunch_cook.4",
@@ -1537,7 +1588,7 @@
 			],
 			"gloss": "I cook in the restaurant.",
 			"rule": "Put the location before the action.",
-			"prompt": "Say you cook in the restaurant.",
+			"prompt": "I cook at the restaurant.",
 			"answer": [
 				"我",
 				"在",
@@ -1545,7 +1596,8 @@
 				"做饭"
 			],
 			"recovery": true,
-			"lead": "The cook puts today's dish in one of the bowls made next door."
+			"lead": "The cook puts today's dish in one of the bowls made next door.",
+			"reply_context": "The lunch customer is asking where you cook."
 		}
 	],
 	"kiln_courtyard": [
@@ -1568,7 +1620,7 @@
 			],
 			"gloss": "She is my teacher.",
 			"rule": "",
-			"prompt": "Introduce the man: “He is my teacher.”",
+			"prompt": "He's my teacher.",
 			"answer": [
 				"他",
 				"是",
@@ -1585,7 +1637,8 @@
 					"老师"
 				]
 			],
-			"lead": "Jiang Xun has spotted a familiar teacher in a photograph."
+			"lead": "Jiang Xun has spotted a familiar teacher in a photograph.",
+			"reply_context": "Another apprentice hasn't met the man beside you. Introduce him."
 		},
 		{
 			"id": "resident.kiln_courtyard.apprentice.2",
@@ -1607,7 +1660,7 @@
 			],
 			"gloss": "I give you a cup.",
 			"rule": "With 给, say who receives the thing first and the thing itself second: 给 + person + thing.",
-			"prompt": "Say you give me a cup.",
+			"prompt": "I give you a cup.",
 			"answer": [
 				"我",
 				"给",
@@ -1616,7 +1669,8 @@
 			],
 			"recovery": true,
 			"skill": "two-objects",
-			"lead": "The apprentice is guarding a cup that can't be moved until the kiln cools."
+			"lead": "The apprentice is guarding a cup that can't be moved until the kiln cools.",
+			"reply_context": "The apprentice doesn't know who gets the cup. Tell them you're giving it to them."
 		},
 		{
 			"id": "resident.porcelain_workshop.delivery_dispatcher.5",
@@ -1638,7 +1692,7 @@
 			],
 			"gloss": "What time will you arrive?",
 			"rule": "Come is motion towards the reference point, go away from it, return to a previous place; arrive names the destination or arrival time.",
-			"prompt": "Build the Mandarin sentence meaning “I arrive at six.”.",
+			"prompt": "I arrive at six.",
 			"answer": [
 				"我",
 				"六",
@@ -1646,7 +1700,8 @@
 				"到"
 			],
 			"literal": "you · what hour · arrive",
-			"lead": "The foreman notices the driver arrive. There's time for one question before loading."
+			"lead": "The foreman notices the driver arrive. There's time for one question before loading.",
+			"reply_context": "The dispatcher is arranging the delivery. Tell them when you'll arrive."
 		}
 	],
 	"optics_valley_pedestrian_street": [
@@ -1670,7 +1725,7 @@
 			],
 			"gloss": "Do you know him?",
 			"rule": "",
-			"prompt": "The volunteer points to a woman. Ask “Do you know her?”",
+			"prompt": "Do you know her?",
 			"answer": [
 				"你",
 				"认识",
@@ -1678,7 +1733,8 @@
 				"吗"
 			],
 			"literal": "you · know · him · question",
-			"lead": "The heritage volunteer takes a closer look at the faces in Wen's photograph."
+			"lead": "The heritage volunteer takes a closer look at the faces in Wen's photograph.",
+			"reply_context": "The volunteer points out a woman in the crowd. Ask your companion about her."
 		},
 		{
 			"id": "resident.optics_valley_pedestrian_street.student_shopper.2",
@@ -1699,7 +1755,7 @@
 			],
 			"gloss": "She's my classmate.",
 			"rule": "With close relations or established personal associations, 的 can be left out: 我同学. Keep it when identifying that classmate's property.",
-			"prompt": "Introduce your classmate as a woman using the shorter form.",
+			"prompt": "She's my classmate. (Short form.)",
 			"answer": [
 				"她",
 				"是",
@@ -1707,7 +1763,8 @@
 				"同学"
 			],
 			"skill": "close-relative-de",
-			"lead": "Ding Min is browsing at the bookstall. Her classmate came with her."
+			"lead": "Ding Min is browsing at the bookstall. Her classmate came with her.",
+			"reply_context": "The student beside you has never met her. Introduce her."
 		},
 		{
 			"id": "resident.optics_valley_pedestrian_street.street_musician.3",
@@ -1728,7 +1785,7 @@
 			],
 			"gloss": "The song sounds nice.",
 			"rule": "Use good-to-hear for sound and good-to-look-at for appearance.",
-			"prompt": "Describe the singer: “She is singing a song.”",
+			"prompt": "She's singing a song.",
 			"answer": [
 				"她",
 				"正在",
@@ -1736,7 +1793,8 @@
 				"歌"
 			],
 			"literal": "song · very · nice-sounding",
-			"lead": "Wu Lei has turned towards a voice carrying along the walkway."
+			"lead": "Wu Lei has turned towards a voice carrying along the walkway.",
+			"reply_context": "Your companion can hear music around the corner. Tell them what the singer is doing."
 		},
 		{
 			"id": "resident.optics_valley_pedestrian_street.student_shopper.4",
@@ -1760,7 +1818,7 @@
 			],
 			"gloss": "Is this your book?",
 			"rule": "A statement followed by 吗 becomes a yes/no question; do not move the verb.",
-			"prompt": "Ask if this is my book, addressing me as 你.",
+			"prompt": "Is this your book?",
 			"answer": [
 				"这",
 				"是",
@@ -1771,7 +1829,8 @@
 			],
 			"recovery": true,
 			"skill": "question-ma",
-			"lead": "A student turns a forgotten book over. It might belong to their friend."
+			"lead": "A student turns a forgotten book over. It might belong to their friend.",
+			"reply_context": "Someone has left a book behind. Check with the student next to you."
 		}
 	],
 	"optics_valley_skybridge": [
@@ -1792,12 +1851,13 @@
 			],
 			"gloss": "Sunday.",
 			"rule": "Put 星期 before the day. Both 星期日 and 星期天 mean Sunday.",
-			"prompt": "Give the everyday name for Sunday.",
+			"prompt": "Sunday. (Everyday form.)",
 			"answer": [
 				"星期天"
 			],
 			"skill": "weekday",
-			"lead": "Two visitors have marked the same Sunday with different words."
+			"lead": "Two visitors have marked the same Sunday with different words.",
+			"reply_context": "“I'm writing down a day for our walk. Give me the everyday name for it.”"
 		},
 		{
 			"id": "resident.optics_valley_skybridge.bridge_photographer.2",
@@ -1819,7 +1879,7 @@
 			],
 			"gloss": "Let's go hang out.",
 			"rule": "",
-			"prompt": "Invite your friend: “Let's go drink tea.”",
+			"prompt": "Let's go drink tea.",
 			"answer": [
 				"我们",
 				"去",
@@ -1828,7 +1888,8 @@
 				"吧"
 			],
 			"literal": "we · go · have fun · suggestion",
-			"lead": "Zhao Lin has a photo of the people who are coming to meet him."
+			"lead": "Zhao Lin has a photo of the people who are coming to meet him.",
+			"reply_context": "Your friend has put away the camera. Invite them for tea."
 		},
 		{
 			"id": "resident.optics_valley_skybridge.viewpoint_visitor.3",
@@ -1850,7 +1911,7 @@
 			],
 			"gloss": "Eight tonight.",
 			"rule": "Say the day before the part of the day and then the clock time.",
-			"prompt": "Give the time eight tonight.",
+			"prompt": "Eight o'clock tonight.",
 			"answer": [
 				"今天",
 				"晚上",
@@ -1858,7 +1919,8 @@
 				"点"
 			],
 			"recovery": true,
-			"lead": "A visitor by the rail checks the time again. The group is meeting after dark."
+			"lead": "A visitor by the rail checks the time again. The group is meeting after dark.",
+			"reply_context": "The visitor needs the meeting time. Give just the day, part of day and hour."
 		}
 	],
 	"dream_plaza_ground_floor": [
@@ -1883,7 +1945,7 @@
 			],
 			"gloss": "Is he a student?",
 			"rule": "For a yes/no question you can repeat the verb around 不: 是不是. Do not add 吗 to that pattern.",
-			"prompt": "Ask if she is a student, using 是不是.",
+			"prompt": "Is she a student? (Use the affirmative-negative pattern.)",
 			"answer": [
 				"她",
 				"是",
@@ -1892,7 +1954,8 @@
 				"学生"
 			],
 			"skill": "positive-negative-question",
-			"lead": "Xie Lan is sorting out which school groups have arrived for the fair."
+			"lead": "Xie Lan is sorting out which school groups have arrived for the fair.",
+			"reply_context": "The attendant isn't sure whether the visitor is a student. Ask someone who knows."
 		},
 		{
 			"id": "resident.dream_plaza_ground_floor.mall_visitor.2",
@@ -1913,14 +1976,15 @@
 			],
 			"gloss": "She's a secondary school student.",
 			"rule": "",
-			"prompt": "Point to the younger pupil. Say “He is a primary school student.”",
+			"prompt": "He's a primary school student.",
 			"answer": [
 				"他",
 				"是",
 				"小学生"
 			],
 			"literal": "she · is · secondary pupil",
-			"lead": "At the striped stall, Tang Jie wonders which pupils belong with which school."
+			"lead": "At the striped stall, Tang Jie wonders which pupils belong with which school.",
+			"reply_context": "The visitor points to the younger pupil. Explain who he is."
 		},
 		{
 			"id": "resident.dream_plaza_ground_floor.cashier.3",
@@ -1940,13 +2004,14 @@
 			],
 			"gloss": "Number nine.",
 			"rule": "",
-			"prompt": "Read the tag marked number eight.",
+			"prompt": "Number eight.",
 			"answer": [
 				"八",
 				"号"
 			],
 			"recovery": true,
-			"lead": "The cashier turns over a numbered ticket. Three bags are still waiting to be claimed."
+			"lead": "The cashier turns over a numbered ticket. Three bags are still waiting to be claimed.",
+			"reply_context": "The desk wants the number on the tag, not the number of people waiting."
 		}
 	],
 	"dream_plaza_upper_gallery": [
@@ -1970,7 +2035,7 @@
 			],
 			"gloss": "Our class starts at nine.",
 			"rule": "",
-			"prompt": "Build the Mandarin sentence meaning “I finish class at ten.”.",
+			"prompt": "I finish class at ten.",
 			"answer": [
 				"我",
 				"十",
@@ -1978,7 +2043,8 @@
 				"下课"
 			],
 			"literal": "we · nine · hour · attend class",
-			"lead": "Shen Ping is comparing the time on the workshop notice with the time now."
+			"lead": "Shen Ping is comparing the time on the workshop notice with the time now.",
+			"reply_context": "The assistant is arranging a time to meet after class."
 		},
 		{
 			"id": "resident.dream_plaza_upper_gallery.bookshop_assistant.2",
@@ -1998,14 +2064,15 @@
 			],
 			"gloss": "One book.",
 			"rule": "本 counts books. A number describing a noun comes before that noun, with the classifier between them.",
-			"prompt": "Ask for two books, giving just the quantity and noun.",
+			"prompt": "Two books.",
 			"answer": [
 				"两",
 				"本",
 				"书"
 			],
 			"skill": "book-classifier",
-			"lead": "Qiu Wen is making space at the reading corner for one more book."
+			"lead": "Qiu Wen is making space at the reading corner for one more book.",
+			"reply_context": "The bookseller has the titles already. Give just the quantity and the item."
 		},
 		{
 			"id": "resident.dream_plaza_upper_gallery.cinema_visitor.3",
@@ -2027,7 +2094,7 @@
 			],
 			"gloss": "I'd like to watch a film.",
 			"rule": "",
-			"prompt": "Ask your friend “What film would you like to watch?”",
+			"prompt": "What film would you like to watch?",
 			"answer": [
 				"你",
 				"想",
@@ -2036,7 +2103,8 @@
 				"电影"
 			],
 			"literal": "I · would like · watch · film",
-			"lead": "Xiao Yi has a choice: the cinema or the television in the lounge."
+			"lead": "Xiao Yi has a choice: the cinema or the television in the lounge.",
+			"reply_context": "You're at the cinema together. Let your friend choose."
 		},
 		{
 			"id": "resident.dream_plaza_upper_gallery.bookshop_assistant.4",
@@ -2060,7 +2128,7 @@
 			],
 			"gloss": "This is my friend's book.",
 			"rule": "的 connects the owner to what is owned. The first possessive before a close friend can be left out.",
-			"prompt": "Say this is my friend's book, using the shorter 我朋友.",
+			"prompt": "This is my friend's book. (Use the short form of “my friend”.)",
 			"answer": [
 				"这",
 				"是",
@@ -2070,7 +2138,8 @@
 				"书"
 			],
 			"recovery": true,
-			"lead": "The bookseller opens the cover. Someone has written a name inside."
+			"lead": "The bookseller opens the cover. Someone has written a name inside.",
+			"reply_context": "The bookseller thinks the book is yours. Explain who owns it."
 		}
 	],
 	"dream_plaza_food_entertainment": [
@@ -2095,7 +2164,7 @@
 			],
 			"gloss": "Can you speak Chinese?",
 			"rule": "Chinese language and written characters are different terms; do not assume a shared character gives the whole meaning.",
-			"prompt": "Reply “I can speak Chinese.”",
+			"prompt": "I can speak Chinese.",
 			"answer": [
 				"我",
 				"会",
@@ -2111,7 +2180,8 @@
 					"中文"
 				]
 			],
-			"lead": "Fan An has left a place at the café conversation table."
+			"lead": "Fan An has left a place at the café conversation table.",
+			"reply_context": "The vendor offers to switch languages. Tell them what you can speak."
 		},
 		{
 			"id": "resident.dream_plaza_food_entertainment.leisure_guest.2",
@@ -2132,7 +2202,7 @@
 			],
 			"gloss": "I'm studying Chinese.",
 			"rule": "学 means learn; 学习 means study. 字 refers to a written character, and 汉字 to Chinese characters. Return to writing once 写 is taught.",
-			"prompt": "Tell your partner “We are studying Chinese.”",
+			"prompt": "We're studying Chinese.",
 			"answer": [
 				"我们",
 				"正在",
@@ -2148,7 +2218,8 @@
 					"中文"
 				]
 			],
-			"lead": "Shi Lei has a notebook open to an English lesson."
+			"lead": "Shi Lei has a notebook open to an English lesson.",
+			"reply_context": "A guest notices your notes and asks what the two of you are doing."
 		},
 		{
 			"id": "resident.dream_plaza_food_entertainment.food_court_vendor.3",
@@ -2170,7 +2241,7 @@
 			],
 			"gloss": "I would like to eat a steamed bun.",
 			"rule": "想 + verb expresses what you'd like to do. 要 + noun can be an order for an item.",
-			"prompt": "Tell the vendor you'd like to eat a steamed bun.",
+			"prompt": "I'd like to eat steamed buns.",
 			"answer": [
 				"我",
 				"想",
@@ -2179,7 +2250,8 @@
 			],
 			"recovery": true,
 			"skill": "desire",
-			"lead": "The vendor pauses with the bun tongs open. Was that an order or just a thought?"
+			"lead": "The vendor pauses with the bun tongs open. Was that an order or just a thought?",
+			"reply_context": "The vendor is ready to take your order. Tell them what you'd like to eat."
 		}
 	],
 	"wulingyuan_south_gate": [
@@ -2202,13 +2274,14 @@
 			],
 			"gloss": "I’m here.",
 			"rule": "这里 and 这儿 both mean here; 这边 points to this side.",
-			"prompt": "Tell Mei you are here (use 这里).",
+			"prompt": "I'm here.",
 			"answer": [
 				"我",
 				"在",
 				"这里"
 			],
-			"lead": "Mei holds an old photograph beside the park map."
+			"lead": "Mei holds an old photograph beside the park map.",
+			"reply_context": "Mei is looking around the gate for you. Call out so she can find you."
 		},
 		{
 			"id": "resident.wulingyuan_south_gate.Ranger.2",
@@ -2229,14 +2302,15 @@
 			],
 			"gloss": "I don't know.",
 			"rule": "不 before the verb negates a fact or habit. 不知道 means not knowing; 没有 means not having or that something did not happen.",
-			"prompt": "Tell the ranger you don't know.",
+			"prompt": "I don't know.",
 			"answer": [
 				"我",
 				"不",
 				"知道"
 			],
 			"skill": "negative-bu",
-			"lead": "The ranger follows a line on the map towards the stream."
+			"lead": "The ranger follows a line on the map towards the stream.",
+			"reply_context": "The ranger is waiting for an answer. Tell him honestly that you aren't sure."
 		},
 		{
 			"id": "resident.wulingyuan_south_gate.Hiker.3",
@@ -2258,14 +2332,15 @@
 			],
 			"gloss": "I eat breakfast in the morning.",
 			"rule": "Put when before what you do.",
-			"prompt": "Say you eat breakfast in the morning.",
+			"prompt": "I eat breakfast in the morning.",
 			"answer": [
 				"我",
 				"早上",
 				"吃",
 				"早饭"
 			],
-			"lead": "An early hiker is finishing breakfast while the rest of the group gathers."
+			"lead": "An early hiker is finishing breakfast while the rest of the group gathers.",
+			"reply_context": "The hiker is comparing morning routines. Tell them yours."
 		},
 		{
 			"id": "resident.wulingyuan_south_gate.Ranger.4",
@@ -2286,7 +2361,7 @@
 			],
 			"gloss": "It's really big here.",
 			"rule": "真 adds genuine emphasis. 很 commonly links a subject to an adjective even when English wouldn't say 'very'.",
-			"prompt": "React that it's really big here.",
+			"prompt": "It's really big here.",
 			"answer": [
 				"这里",
 				"真",
@@ -2294,7 +2369,8 @@
 			],
 			"recovery": true,
 			"skill": "degree",
-			"lead": "The ranger looks back at another group arriving. They're having trouble seeing past this one."
+			"lead": "The ranger looks back at another group arriving. They're having trouble seeing past this one.",
+			"reply_context": "The view opens up beyond the gate. Tell the ranger your first impression."
 		}
 	],
 	"golden_whip_stream": [
@@ -2319,7 +2395,7 @@
 			],
 			"gloss": "My younger brother and I are both coming.",
 			"rule": "和 joins people or objects. With two people doing the same action, place 都 after the pair.",
-			"prompt": "Say you and your younger sister are both coming.",
+			"prompt": "My younger sister and I are both coming.",
 			"answer": [
 				"我",
 				"和",
@@ -2328,7 +2404,8 @@
 				"来"
 			],
 			"skill": "coordination",
-			"lead": "A walker watches for family on opposite sides of the stream."
+			"lead": "A walker watches for family on opposite sides of the stream.",
+			"reply_context": "The walker is counting the group. Let them know who will join."
 		},
 		{
 			"id": "resident.golden_whip_stream.Photographer.2",
@@ -2350,14 +2427,15 @@
 			],
 			"gloss": "She's my daughter.",
 			"rule": "With a close family member, 我的女儿 and 我女儿 can both work.",
-			"prompt": "Point out your older sister, using the short form.",
+			"prompt": "She's my older sister. (Short form.)",
 			"answer": [
 				"她",
 				"是",
 				"我",
 				"姐姐"
 			],
-			"lead": "The photographer wants to get three relatives in the same picture."
+			"lead": "The photographer wants to get three relatives in the same picture.",
+			"reply_context": "The photographer asks who is standing beside you. Introduce her."
 		},
 		{
 			"id": "resident.golden_whip_stream.Mei.3",
@@ -2380,7 +2458,7 @@
 			],
 			"gloss": "I'd like to drink a little water.",
 			"rule": "一点儿 + noun is a small amount. 一些水 means some water; 有些人 means some people.",
-			"prompt": "Ask for a little water.",
+			"prompt": "I'd like to drink a little water.",
 			"answer": [
 				"我",
 				"想",
@@ -2388,7 +2466,8 @@
 				"一点儿",
 				"水"
 			],
-			"lead": "Mei gives her water bottle a shake. It sounds almost empty."
+			"lead": "Mei gives her water bottle a shake. It sounds almost empty.",
+			"reply_context": "Mei offers you her bottle. Tell her you only want a little."
 		},
 		{
 			"id": "resident.golden_whip_stream.Photographer.4",
@@ -2411,7 +2490,7 @@
 			],
 			"gloss": "My friend and I are here.",
 			"rule": "们 can mark a group of people; 和 joins people together.",
-			"prompt": "Say your friend and you are here.",
+			"prompt": "My friend and I are here.",
 			"answer": [
 				"我",
 				"和",
@@ -2420,7 +2499,8 @@
 				"这里"
 			],
 			"recovery": true,
-			"lead": "The stream photographer has the shot lined up, but not everyone is in it yet."
+			"lead": "The stream photographer has the shot lined up, but not everyone is in it yet.",
+			"reply_context": "The photographer can't see you from the bridge. Call back for both of you."
 		}
 	],
 	"shuirao_simen": [
@@ -2445,7 +2525,7 @@
 			],
 			"gloss": "It is nine oh five now.",
 			"rule": "For clock time, put 点 after the hour, then the minutes and 分.",
-			"prompt": "Tell a passenger it is nine oh five now.",
+			"prompt": "It's five past nine now.",
 			"answer": [
 				"现在",
 				"九",
@@ -2453,7 +2533,8 @@
 				"五",
 				"分"
 			],
-			"lead": "The shuttle driver has a departure time in mind, not quite on the hour."
+			"lead": "The shuttle driver has a departure time in mind, not quite on the hour.",
+			"reply_context": "A passenger in the queue asks you for the time."
 		},
 		{
 			"id": "resident.shuirao_simen.Traveller.2",
@@ -2475,14 +2556,15 @@
 			],
 			"gloss": "I want to sleep at night.",
 			"rule": "Time goes before 想 and the action.",
-			"prompt": "Say you want to sleep at night.",
+			"prompt": "I want to sleep at night.",
 			"answer": [
 				"我",
 				"晚上",
 				"想",
 				"睡觉"
 			],
-			"lead": "A traveller waiting for the bus is already yawning."
+			"lead": "A traveller waiting for the bus is already yawning.",
+			"reply_context": "The traveller is discussing plans for tonight. Tell them yours."
 		},
 		{
 			"id": "resident.shuirao_simen.Driver.3",
@@ -2502,13 +2584,14 @@
 			],
 			"gloss": "Five minutes.",
 			"rule": "",
-			"prompt": "Tell the group four minutes.",
+			"prompt": "Four minutes.",
 			"answer": [
 				"四",
 				"分钟"
 			],
 			"recovery": true,
-			"lead": "The driver glances back at the waiting group. Picking them up changes the journey time."
+			"lead": "The driver glances back at the waiting group. Picking them up changes the journey time.",
+			"reply_context": "The group is watching for the shuttle. Give just the length of the wait."
 		}
 	],
 	"bailong_station": [
@@ -2532,7 +2615,7 @@
 			],
 			"gloss": "These are ours.",
 			"rule": "这 and 那 become plural with 些: 这些 (these) and 那些 (those). 哪些 asks which ones.",
-			"prompt": "Say those are ours.",
+			"prompt": "Those are ours.",
 			"answer": [
 				"那些",
 				"是",
@@ -2540,7 +2623,8 @@
 				"的"
 			],
 			"skill": "demonstrative",
-			"lead": "The lift attendant separates one group's folded route cards from the next group's."
+			"lead": "The lift attendant separates one group's folded route cards from the next group's.",
+			"reply_context": "Someone is about to move the bags over there. Tell them who they belong to."
 		},
 		{
 			"id": "resident.bailong_station.Waiting.2",
@@ -2562,7 +2646,7 @@
 			],
 			"gloss": "I'll take another quick look.",
 			"rule": "一下 after a verb makes the action brief. 再 before the verb means do it once more.",
-			"prompt": "Offer to take another quick look.",
+			"prompt": "I'll take another quick look.",
 			"answer": [
 				"我",
 				"再",
@@ -2570,7 +2654,8 @@
 				"一下"
 			],
 			"skill": "brief-action",
-			"lead": "A passenger is checking the railing and can't see the doors at the same time."
+			"lead": "A passenger is checking the railing and can't see the doors at the same time.",
+			"reply_context": "The attendant thinks a bag is missing. Offer to check again."
 		},
 		{
 			"id": "resident.bailong_station.Attendant.3",
@@ -2591,14 +2676,15 @@
 			],
 			"gloss": "Three people.",
 			"rule": "",
-			"prompt": "Say six people.",
+			"prompt": "Six people.",
 			"answer": [
 				"六",
 				"个",
 				"人"
 			],
 			"recovery": true,
-			"lead": "The attendant counts the spaces in the lift before calling the next group."
+			"lead": "The attendant counts the spaces in the lift before calling the next group.",
+			"reply_context": "The attendant needs a headcount before the lift doors close."
 		}
 	],
 	"yuanjiajie_ridge": [
@@ -2621,14 +2707,15 @@
 			],
 			"gloss": "Which one do you like?",
 			"rule": "哪个 asks which one. Put it where the chosen item would be, without 吗.",
-			"prompt": "Ask which one I like.",
+			"prompt": "Which one do you like?",
 			"answer": [
 				"你",
 				"喜欢",
 				"哪个"
 			],
 			"skill": "question-ge",
-			"lead": "Mei holds up two pictures. Which one will mean more to Dad?"
+			"lead": "Mei holds up two pictures. Which one will mean more to Dad?",
+			"reply_context": "Mei is comparing the views from two paths. Ask which she prefers."
 		},
 		{
 			"id": "resident.yuanjiajie_ridge.Visitor.2",
@@ -2650,14 +2737,15 @@
 			],
 			"gloss": "That child is over there.",
 			"rule": "",
-			"prompt": "Say that child is over there.",
+			"prompt": "That child is over there.",
 			"answer": [
 				"那个",
 				"小朋友",
 				"在",
 				"那里"
 			],
-			"lead": "Two children are trying to stand as tall as the pillars. A visitor watches them pose."
+			"lead": "Two children are trying to stand as tall as the pillars. A visitor watches them pose.",
+			"reply_context": "A visitor is looking for a child. Point them in the right direction."
 		},
 		{
 			"id": "resident.yuanjiajie_ridge.Hiker.3",
@@ -2678,14 +2766,15 @@
 			],
 			"gloss": "Where are you going?",
 			"rule": "哪 asks which; 哪儿 asks where; 那儿 means there.",
-			"prompt": "Ask where I'm going.",
+			"prompt": "Where are you going?",
 			"answer": [
 				"你",
 				"去",
 				"哪儿"
 			],
 			"recovery": true,
-			"lead": "A hiker points across the ravine. Following the nearer ridge would miss the view."
+			"lead": "A hiker points across the ravine. Following the nearer ridge would miss the view.",
+			"reply_context": "The hiker reaches the fork at the same time as you. Ask about their route."
 		}
 	],
 	"tianmen_ladder": [
@@ -2709,7 +2798,7 @@
 			],
 			"gloss": "March the fifth.",
 			"rule": "Dates run from larger to smaller: year, month, day. 日 is common in writing; 号 is common in speech.",
-			"prompt": "Read the date April the fifth (written form).",
+			"prompt": "April fifth. (Written date.)",
 			"answer": [
 				"四",
 				"月",
@@ -2717,7 +2806,8 @@
 				"日"
 			],
 			"skill": "calendar-order",
-			"lead": "The stair guide turns over a postcard. Someone has dated the climb."
+			"lead": "The stair guide turns over a postcard. Someone has dated the climb.",
+			"reply_context": "The guide is filling out the trail register. Give the date as it would appear in writing."
 		},
 		{
 			"id": "resident.tianmen_ladder.Grandpa.2",
@@ -2739,14 +2829,15 @@
 			],
 			"gloss": "I'll come again next year.",
 			"rule": "",
-			"prompt": "Say that you will come again next year.",
+			"prompt": "I'll come again next year.",
 			"answer": [
 				"我",
 				"明年",
 				"还",
 				"来"
 			],
-			"lead": "An older walker recognises this terrace. Last year it was as far as he got."
+			"lead": "An older walker recognises this terrace. Last year it was as far as he got.",
+			"reply_context": "Grandpa asks whether this will be your last visit to the mountain."
 		},
 		{
 			"id": "resident.tianmen_ladder.Sister.3",
@@ -2767,14 +2858,15 @@
 			],
 			"gloss": "I'm outside.",
 			"rule": "The suffix 边 makes a side or direction: 这边 this side, 那边 that side, 外边 outside.",
-			"prompt": "Tell the guide you're outside.",
+			"prompt": "I'm outside.",
 			"answer": [
 				"我",
 				"在",
 				"外边"
 			],
 			"skill": "suffix-bian",
-			"lead": "An older sister holds back by the rail. She wants a word before the next flight."
+			"lead": "An older sister holds back by the rail. She wants a word before the next flight.",
+			"reply_context": "The guide is looking for you indoors. Call back and tell them where you are."
 		},
 		{
 			"id": "resident.tianmen_ladder.Guide.4",
@@ -2794,14 +2886,15 @@
 			],
 			"gloss": "One hundred.",
 			"rule": "Say 一百 for one hundred; 百 comes after the digit. Likewise 一千 means one thousand.",
-			"prompt": "Read one thousand.",
+			"prompt": "One thousand.",
 			"answer": [
 				"一",
 				"千"
 			],
 			"recovery": true,
 			"skill": "number-hundred",
-			"lead": "The guide recognises a face from a lower landing."
+			"lead": "The guide recognises a face from a lower landing.",
+			"reply_context": "Your group is comparing big numbers on the climb. Read this round number aloud."
 		}
 	],
 	"cq_jiaochangkou_upper": [
@@ -2825,7 +2918,7 @@
 			],
 			"gloss": "I'm going to look for a friend.",
 			"rule": "Two actions can happen in sequence without 'and'. In 去找朋友, finding the friend is the purpose of going.",
-			"prompt": "Say you are going to look for a friend.",
+			"prompt": "I'm going to look for a friend.",
 			"answer": [
 				"我",
 				"去",
@@ -2833,7 +2926,8 @@
 				"朋友"
 			],
 			"skill": "serial-purpose",
-			"lead": "A courier turns the bag round. There's no full name on the order."
+			"lead": "A courier turns the bag round. There's no full name on the order.",
+			"reply_context": "The courier asks why you're heading up the hill."
 		},
 		{
 			"id": "resident.cq_jiaochangkou_upper.FruitSeller.2",
@@ -2856,7 +2950,7 @@
 			],
 			"gloss": "I'd like two apples.",
 			"rule": "两 usually goes before a classifier; 一半 is one half of something.",
-			"prompt": "Order two apples.",
+			"prompt": "I want two apples.",
 			"answer": [
 				"我",
 				"要",
@@ -2864,7 +2958,8 @@
 				"个",
 				"苹果"
 			],
-			"lead": "The fruit seller has two apples and children waiting to share them."
+			"lead": "The fruit seller has two apples and children waiting to share them.",
+			"reply_context": "The fruit seller is waiting with a bag. Tell them what to put in it."
 		},
 		{
 			"id": "resident.cq_jiaochangkou_upper.Courier.3",
@@ -2887,7 +2982,7 @@
 			],
 			"gloss": "Excuse me, what's your name?",
 			"rule": "叫什么名字 asks for a name. 请问 softens the question.",
-			"prompt": "Ask politely for my name.",
+			"prompt": "Excuse me, what's your name?",
 			"answer": [
 				"请问",
 				"你",
@@ -2896,7 +2991,8 @@
 				"名字"
 			],
 			"recovery": true,
-			"lead": "The courier finds a first name after all. It isn't enough to shout it across a busy street."
+			"lead": "The courier finds a first name after all. It isn't enough to shout it across a busy street.",
+			"reply_context": "You've met the courier twice without catching their name. Ask politely."
 		}
 	],
 	"cq_shibati_lower": [
@@ -2919,13 +3015,14 @@
 			],
 			"gloss": "We'll go in the afternoon.",
 			"rule": "Use the time before 去; it can also come before the subject.",
-			"prompt": "Say we'll go in the afternoon.",
+			"prompt": "We're going in the afternoon.",
 			"answer": [
 				"我们",
 				"下午",
 				"去"
 			],
-			"lead": "Xiao He picks a patch of shade to watch the foot traffic."
+			"lead": "Xiao He picks a patch of shade to watch the foot traffic.",
+			"reply_context": "The guide wants to know when your group plans to go."
 		},
 		{
 			"id": "resident.cq_shibati_lower.Sister.2",
@@ -2947,14 +3044,15 @@
 			],
 			"gloss": "He's my son.",
 			"rule": "",
-			"prompt": "Say he's your son.",
+			"prompt": "He's my son.",
 			"answer": [
 				"他",
 				"是",
 				"我",
 				"儿子"
 			],
-			"lead": "The tea seller laughs: her children never agree on the quickest way through these steps."
+			"lead": "The tea seller laughs: her children never agree on the quickest way through these steps.",
+			"reply_context": "Someone asks how you're related to the boy beside you."
 		},
 		{
 			"id": "resident.cq_shibati_lower.Guide.3",
@@ -2976,7 +3074,7 @@
 			],
 			"gloss": "I came by train.",
 			"rule": "In 坐火车来, the first action tells how the second is done: come by taking the train.",
-			"prompt": "Tell the guide you came by plane.",
+			"prompt": "I came by plane.",
 			"answer": [
 				"我",
 				"坐",
@@ -2985,7 +3083,8 @@
 			],
 			"recovery": true,
 			"skill": "serial-means",
-			"lead": "Xiao He has been comparing journeys. Someone came by train after a much longer flight."
+			"lead": "Xiao He has been comparing journeys. Someone came by train after a much longer flight.",
+			"reply_context": "The guide is comparing people's journeys. Say how you got here."
 		}
 	],
 	"cq_food_lane": [
@@ -3008,13 +3107,14 @@
 			],
 			"gloss": "What is today's date?",
 			"rule": "几 asks for a number. Here 号 means day of the month, not an address.",
-			"prompt": "Ask for today's date.",
+			"prompt": "What's today's date?",
 			"answer": [
 				"今天",
 				"几",
 				"号"
 			],
-			"lead": "Xiao He unfolds a slip with today's date and the shop hours on it."
+			"lead": "Xiao He unfolds a slip with today's date and the shop hours on it.",
+			"reply_context": "The guide is filling in a date on the order slip. Check it with the vendor."
 		},
 		{
 			"id": "resident.cq_food_lane.Vendor.2",
@@ -3034,12 +3134,13 @@
 			],
 			"gloss": "It's a little hot.",
 			"rule": "有点儿 before an adjective describes a degree. 一点儿水 is instead a small amount of water.",
-			"prompt": "Tell the vendor it is a little hot.",
+			"prompt": "It's a little hot.",
 			"answer": [
 				"有点儿",
 				"热"
 			],
-			"lead": "The noodle vendor offers a taste before the bowls go to the table."
+			"lead": "The noodle vendor offers a taste before the bowls go to the table.",
+			"reply_context": "The vendor offers you a taste. Tell them how the food feels."
 		},
 		{
 			"id": "resident.cq_food_lane.Vendor.3",
@@ -3060,7 +3161,7 @@
 			],
 			"gloss": "Ten yuan.",
 			"rule": "Put the number first. 块 is everyday speech for yuan; 元 is common in writing. 钱 can follow 块.",
-			"prompt": "Give the price five yuan using 块钱.",
+			"prompt": "Five yuan. (Everyday spoken form.)",
 			"answer": [
 				"五",
 				"块",
@@ -3068,7 +3169,8 @@
 			],
 			"recovery": true,
 			"skill": "prices",
-			"lead": "A vendor holds up a whole bowl and a half portion."
+			"lead": "A vendor holds up a whole bowl and a half portion.",
+			"reply_context": "Someone couldn't hear the vendor. Repeat the price in everyday speech."
 		}
 	],
 	"cq_hotpot_shop": [
@@ -3092,14 +3194,15 @@
 			],
 			"gloss": "I eat lunch at noon.",
 			"rule": "",
-			"prompt": "Say you eat lunch at noon.",
+			"prompt": "I eat lunch at noon.",
 			"answer": [
 				"我",
 				"中午",
 				"吃",
 				"午饭"
 			],
-			"lead": "Auntie Zhou has more than one pot going. They aren't all for the same meal."
+			"lead": "Auntie Zhou has more than one pot going. They aren't all for the same meal.",
+			"reply_context": "The cook asks about your usual lunch break."
 		},
 		{
 			"id": "resident.cq_hotpot_shop.GuestOne.2",
@@ -3120,13 +3223,14 @@
 			],
 			"gloss": "I want to sleep.",
 			"rule": "想 goes before a verb. 不想 says you do not want to do it.",
-			"prompt": "Say you want to sleep.",
+			"prompt": "I want to sleep.",
 			"answer": [
 				"我",
 				"想",
 				"睡觉"
 			],
-			"lead": "At the first table someone looks at the time. Hotpot wasn't the last plan for tonight."
+			"lead": "At the first table someone looks at the time. Hotpot wasn't the last plan for tonight.",
+			"reply_context": "The guest is suggesting plans after dinner. Tell them what you'd rather do."
 		},
 		{
 			"id": "resident.cq_hotpot_shop.GuestTwo.3",
@@ -3148,7 +3252,7 @@
 			],
 			"gloss": "We're in the middle of eating.",
 			"rule": "正在 before the verb marks ongoing action. 呢 can reinforce that the action is still going on: 我们正在吃呢.",
-			"prompt": "Say you're all still eating (use 我们, 正在 and 呢).",
+			"prompt": "We're still eating.",
 			"answer": [
 				"我们",
 				"正在",
@@ -3157,7 +3261,8 @@
 			],
 			"recovery": true,
 			"skill": "progressive-ne",
-			"lead": "At the next table a hand reaches for the bowls. Not everyone has put down their chopsticks."
+			"lead": "At the next table a hand reaches for the bowls. Not everyone has put down their chopsticks.",
+			"reply_context": "A server reaches for the bowls. Let them know your group hasn't finished."
 		}
 	],
 	"cq_jiefangbei": [
@@ -3181,7 +3286,7 @@
 			],
 			"gloss": "I only want milk.",
 			"rule": "只 before the verb means only; don't confuse it with the animal classifier 只, pronounced zhī rather than zhǐ.",
-			"prompt": "Tell the barista you only want tea.",
+			"prompt": "I only want tea.",
 			"answer": [
 				"我",
 				"只",
@@ -3189,7 +3294,8 @@
 				"茶"
 			],
 			"skill": "restrictive-zhi",
-			"lead": "By the clock, the barista is checking which drink needs milk."
+			"lead": "By the clock, the barista is checking which drink needs milk.",
+			"reply_context": "The barista offers to add a snack. Clarify your order."
 		},
 		{
 			"id": "resident.cq_jiefangbei.Child.2",
@@ -3214,7 +3320,7 @@
 			],
 			"gloss": "Dad's at home; Mum is too.",
 			"rule": "Give one statement, then a second with 也 before its verb. You don't need an English-style 'and' between them.",
-			"prompt": "Say Dad's at home and Mum is too, starting with 爸爸.",
+			"prompt": "Dad is at home. Mum is at home too.",
 			"answer": [
 				"爸爸",
 				"在",
@@ -3225,7 +3331,8 @@
 				"家"
 			],
 			"skill": "parallel-ye",
-			"lead": "A child at the flower stall is trying to keep count as the family gathers its bags."
+			"lead": "A child at the flower stall is trying to keep count as the family gathers its bags.",
+			"reply_context": "The child asks where your parents are. Tell them about both parents."
 		}
 	],
 	"cq_hongyadong_upper": [
@@ -3250,7 +3357,7 @@
 			],
 			"gloss": "I read books and also write characters.",
 			"rule": "还 before the second action can add something else that you do. The subject needn't be repeated.",
-			"prompt": "Say you read books and also write characters.",
+			"prompt": "I read books and also write characters.",
 			"answer": [
 				"我",
 				"读书",
@@ -3259,7 +3366,8 @@
 				"字"
 			],
 			"skill": "parallel-hai",
-			"lead": "A photographer holds the postcard up to the balcony light. There’s space for one line."
+			"lead": "A photographer holds the postcard up to the balcony light. There’s space for one line.",
+			"reply_context": "The photographer asks what you do with your notebook."
 		},
 		{
 			"id": "resident.cq_hongyadong_upper.Guide.2",
@@ -3278,12 +3386,13 @@
 			],
 			"gloss": "Goodbye.",
 			"rule": "",
-			"prompt": "Say goodbye.",
+			"prompt": "Goodbye.",
 			"answer": [
 				"再见"
 			],
 			"recovery": true,
-			"lead": "The guide pauses while neighbours on the balcony say their goodbyes."
+			"lead": "The guide pauses while neighbours on the balcony say their goodbyes.",
+			"reply_context": "It's time to carry on along the river. Leave the guide with a farewell."
 		}
 	],
 	"cq_hongyadong_river": [
@@ -3304,12 +3413,13 @@
 			],
 			"gloss": "It sounds lovely!",
 			"rule": "When the subject is obvious from the scene, a reaction can stand alone. 好听！ is a complete response to the song.",
-			"prompt": "React to the song, not to the view.",
+			"prompt": "It sounds lovely.",
 			"answer": [
 				"好听"
 			],
 			"skill": "no-subject",
-			"lead": "The river painter remembers a song, a meal and a view. They don't all take the same compliment."
+			"lead": "The river painter remembers a song, a meal and a view. They don't all take the same compliment.",
+			"reply_context": "A musician finishes a phrase. Let the artist know you enjoyed listening."
 		},
 		{
 			"id": "resident.longjing_tea_village.receipt_clerk.4",
@@ -3330,7 +3440,7 @@
 			],
 			"gloss": "This one is ten yuan.",
 			"rule": "",
-			"prompt": "Read the other price tag: “This one is twenty yuan.”",
+			"prompt": "This one is twenty yuan.",
 			"answer": [
 				"这个",
 				"二",
@@ -3347,7 +3457,8 @@
 					"元"
 				]
 			],
-			"lead": "The vendor puts two packets side by side. They aren't filled to the same level."
+			"lead": "The vendor puts two packets side by side. They aren't filled to the same level.",
+			"reply_context": "Someone points to the other price tag. Read that one for them."
 		}
 	],
 	"yellow_crane_approach": [
@@ -3369,13 +3480,14 @@
 			],
 			"gloss": "Today is Sunday.",
 			"rule": "A calendar or time expression can itself be the predicate: 今天星期日. You don't need to insert 是.",
-			"prompt": "Say today is Sunday, using the formal word for Sunday.",
+			"prompt": "Today is Sunday. (Formal form.)",
 			"answer": [
 				"今天",
 				"星期日"
 			],
 			"skill": "time-predicate",
-			"lead": "Someone has sketched the roof twice in different light. There's a date on the postcard."
+			"lead": "Someone has sketched the roof twice in different light. There's a date on the postcard.",
+			"reply_context": "The returning guest is completing a form. Give today's day in its formal wording."
 		}
 	],
 	"yellow_crane_floor_01": [
@@ -3398,14 +3510,15 @@
 			],
 			"gloss": "Two people.",
 			"rule": "Count with 一、二; before a classifier use 两个 for two things.",
-			"prompt": "Tell the clerk there are two people (give just the number, classifier and noun).",
+			"prompt": "Two people.",
 			"answer": [
 				"两",
 				"个",
 				"人"
 			],
 			"recovery": true,
-			"lead": "The ticket clerk checks a group number against the cups waiting for the visitors."
+			"lead": "The ticket clerk checks a group number against the cups waiting for the visitors.",
+			"reply_context": "The clerk is counting guests for the room. Give just the number and the noun."
 		}
 	],
 	"yellow_crane_floor_02": [
@@ -3430,7 +3543,7 @@
 			],
 			"gloss": "There is a phone here.",
 			"rule": "Describe what a place contains with place + 有 + quantity + noun. This differs from using 有 for what someone owns.",
-			"prompt": "Tell the assistant there is a phone here.",
+			"prompt": "There's a mobile phone here.",
 			"answer": [
 				"这里",
 				"有",
@@ -3439,7 +3552,8 @@
 				"手机"
 			],
 			"skill": "existential-you",
-			"lead": "The assistant has a photograph on a computer, but a different device for making a call."
+			"lead": "The assistant has a photograph on a computer, but a different device for making a call.",
+			"reply_context": "The assistant is looking for a phone. Tell them you've found one here."
 		}
 	],
 	"yellow_crane_floor_03": [
@@ -3462,14 +3576,15 @@
 			],
 			"gloss": "I didn't hear it.",
 			"rule": "听 is the action of listening; 听见 is successfully hearing something. 没有 before a past event says it didn't happen.",
-			"prompt": "Tell the visitor you didn't hear it.",
+			"prompt": "I didn't hear it.",
 			"answer": [
 				"我",
 				"没有",
 				"听见"
 			],
 			"skill": "hear-result",
-			"lead": "Someone in the listening alcove isn't sure whether they heard a bell or a child."
+			"lead": "Someone in the listening alcove isn't sure whether they heard a bell or a child.",
+			"reply_context": "The visitor is waiting for a reply. Explain that you missed what was said."
 		}
 	],
 	"yellow_crane_floor_04": [
@@ -3492,14 +3607,15 @@
 			],
 			"gloss": "We are at home.",
 			"rule": "",
-			"prompt": "Tell Grandpa we're at home.",
+			"prompt": "We're at home.",
 			"answer": [
 				"我们",
 				"在",
 				"家"
 			],
 			"recovery": true,
-			"lead": "The calligrapher compares two strips of paper. One names a person; one includes the family."
+			"lead": "The calligrapher compares two strips of paper. One names a person; one includes the family.",
+			"reply_context": "Grandpa wants to know where both of you are. Answer for the two of you."
 		}
 	]
 }

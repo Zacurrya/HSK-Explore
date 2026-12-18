@@ -139,7 +139,7 @@ func _run() -> void:
 			if panel.page=="handoff":break
 			match panel.page:
 				"written_study","written_review","written_feedback":must(preload("res://tests/helpers/road_resident_driver.gd").answer_written(panel),"Written turn "+panel.page)
-				"opening","study","model":must(button(panel,"Continue"),"Study control")
+				"opening","study","model","reply_context":must(button(panel,"Continue"),"Study control")
 				"recall":panel._check_word(panel.quiz_word,panel.cursor>=panel.focal.size())
 				"build":
 					for token in panel.frame.answer:panel.exercises._append_tile(token)
