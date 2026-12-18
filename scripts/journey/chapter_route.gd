@@ -7,6 +7,7 @@ var terminal_transfer := preload("res://scripts/chapter_01_arrival/terminal_tran
 var arrival := preload("res://scripts/chapter_03_suzhou/station_arrival.gd").new()
 var suzhou := preload("res://scripts/chapter_03_suzhou/suzhou_controller.gd").new()
 var noodle_alley := preload("res://scripts/chapter_03_suzhou/noodle_alley.gd").new()
+var sketch_handoff := preload("res://scripts/chapter_06_jingdezhen/sketch_handoff.gd").new()
 var lujiazui_taxi := preload("res://scripts/chapter_02_shanghai/lujiazui_taxi.gd").new()
 var stops: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/chapter_routes.json"))
 const MOPED_STOPS := "res://assets/data/moped_journey.json"
@@ -132,6 +133,7 @@ func enter(id: String, restoring := false, from_previous := false) -> void:
 		if a.room in a.day.walks.rooms:
 			a.locations.sync_locals(a.day.walks.rooms[a.room])
 	suzhou.enter(self)
+	sketch_handoff.enter(self,id)
 	a.reader.configure(data.get("reader",""),a.elapsed,restoring)
 	a.day.exits = data.get("exits",[])
 	a.day.return_gate = _return_gate()
@@ -399,6 +401,8 @@ func interact() -> void:
 		if game.art.feet.distance_to(shelter_position) > 54.0:
 			return
 		_transition("road_jingdezhen_shelter")
+		return
+	if sketch_handoff.interact(self):
 		return
 	if not resident.is_empty():
 		if near_resident():_meet_resident();return

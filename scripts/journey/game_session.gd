@@ -575,7 +575,7 @@ func _hud() -> void:
 	objective.add_theme_color_override("font_color",Art.BUBBLE_COLORS.orange)
 	objective.add_theme_color_override("font_outline_color",INK)
 	objective.add_theme_constant_override("outline_size",4)
-	if art.room in ["road_hangzhou","road_huangshan","road_wuhan"]:
+	if art.room in ["road_hangzhou","road_huangshan","road_jingdezhen","road_wuhan"]:
 		# Busy verge tiles need stronger lettering contrast without a permanent footer.
 		objective.add_theme_color_override("font_color",Color("#ffc38a"))
 		objective.add_theme_constant_override("outline_size",6)
@@ -608,7 +608,7 @@ func _location_caption(location: String) -> void:
 	caption.name = "Location"
 	caption.position = Vector2(340,334)
 	caption.size = Vector2(287,24)
-	if art.room in ["road_hangzhou","road_huangshan","road_wuhan"]:
+	if art.room in ["road_hangzhou","road_huangshan","road_jingdezhen","road_wuhan"]:
 		caption.add_theme_constant_override("outline_size",5)
 	ui.add_child(caption)
 

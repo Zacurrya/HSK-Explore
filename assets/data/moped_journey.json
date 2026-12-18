@@ -341,31 +341,26 @@
   "potters_room": {
     "area": "potters_room",
     "room": "Potter’s guest room",
-    "objective": "Sleep by the blue quilt or leave",
-    "target": [408,219],
+    "objective": "Put the mountain sketch under the tea cup",
+    "target": [120,226],
     "next": "potters_morning",
     "chapter": 6,
-    "marker": "Objectives/potters_room",
+    "marker": "Objectives/potters_sketch",
     "arrival": "SpawnPoints/Arrival",
     "lodging": "ceramics_district",
-    "beats": [
-      ["thought","The moped’s locked up. My helmet’s still warm."],
-      ["thought","I smooth out the sketch from Huangshan and slip it under the teacup. Tomorrow I’ll take it to Wen."]
-    ]
+    "beats": []
   },
   "potters_morning": {
     "area": "potters_room",
     "room": "Potter’s guest room · Morning",
-    "objective": "Take your sketch and check out",
-    "target": [320,309],
+    "objective": "Take the sketch and check out",
+    "target": [120,226],
     "next": "ceramics_district",
     "chapter": 6,
-    "marker": "Objectives/potters_morning",
+    "marker": "Objectives/potters_sketch",
     "arrival": "SpawnPoints/Wake",
     "morning": true,
-    "beats": [
-      ["thought","There’s a tea ring round the mountain now. It looks like the rim of a plate. I wonder if Wen will see it too."]
-    ]
+    "beats": []
   },
   "porcelain_workshop": {
     "area": "porcelain_workshop",
