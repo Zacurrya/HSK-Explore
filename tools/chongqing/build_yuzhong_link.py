@@ -6,6 +6,7 @@ from random import Random
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 from build_chongqing_streets import txt
+from chongqing.city_depth import compose as compose_depth
 from chongqing import yuzhong_frontage as frontage, yuzhong_shops as shop, yuzhong_tiles as kit
 
 W, H, S = 70, 31, 32
@@ -355,7 +356,7 @@ position = Vector2(1220, -100)
         out+=f'[node name="{group}" type="Node2D" parent="."]\n\n'
         for i,(x,y,x1,y1) in enumerate(items):
             out+=f'[node name="Block{i}" type="StaticBody2D" parent="{group}"]\nposition = Vector2({(x+x1)*S/2}, {(y+y1)*S/2})\ncollision_layer = 0\ncollision_mask = 0\n\n[node name="Shape" type="CollisionShape2D" parent="{group}/Block{i}"]\nshape = SubResource("{group}{i}")\n\n'
-    (scenes/"cq_yuzhong_roads.tscn").write_text(out.rstrip()+"\n")
+    (scenes/"cq_yuzhong_roads.tscn").write_text(compose_depth("yuzhong_roads",out).rstrip()+"\n")
 
 
 if __name__=="__main__":

@@ -7,6 +7,11 @@
 [ext_resource type="Texture2D" path="res://assets/art/props/chongqing_skyline/day/yuzhong_banded_hotel.png" id="yuzhong_banded_hotel"]
 [ext_resource type="Texture2D" path="res://assets/art/props/chongqing_skyline/day/yuzhong_office_terraces.png" id="yuzhong_office_terraces"]
 [ext_resource type="Texture2D" path="res://assets/art/props/chongqing_skyline/day/yuzhong_warehouse_block.png" id="yuzhong_warehouse_block"]
+[ext_resource type="Texture2D" path="res://assets/art/props/chongqing_skyline/day/far_minquan_housing.png" id="far_minquan_housing"]
+[ext_resource type="Texture2D" path="res://assets/art/props/chongqing_skyline/day/far_ridge_pencil_residence.png" id="far_ridge_pencil_residence"]
+[ext_resource type="Texture2D" path="res://assets/art/props/chongqing_skyline/day/far_yuzhong_banded_hotel.png" id="far_yuzhong_banded_hotel"]
+[ext_resource type="Texture2D" path="res://assets/art/props/chongqing_skyline/day/far_yuzhong_office_terraces.png" id="far_yuzhong_office_terraces"]
+[ext_resource type="Texture2D" path="res://assets/art/props/chongqing_skyline/day/far_yuzhong_warehouse_block.png" id="far_yuzhong_warehouse_block"]
 
 [node name="SkylineAssets" type="Node2D"]
 texture_filter = 1
@@ -16,84 +21,84 @@ script = ExtResource("Parallax")
 modulate = Color(0.63, 0.76, 0.78, 0.64)
 
 [node name="YuzhongWarehouseBlock01" type="Sprite2D" parent="Far"]
-position = Vector2(-50, 80)
+position = Vector2(-41, 104)
 centered = false
-texture = ExtResource("yuzhong_warehouse_block")
+texture = ExtResource("far_yuzhong_warehouse_block")
 
 [node name="MinquanHousing02" type="Sprite2D" parent="Far"]
-position = Vector2(10, 53)
+position = Vector2(18, 84)
 centered = false
-texture = ExtResource("minquan_housing")
+texture = ExtResource("far_minquan_housing")
 
 [node name="RidgePencilResidence03" type="Sprite2D" parent="Far"]
-position = Vector2(95, 49)
+position = Vector2(101, 83)
 centered = false
-texture = ExtResource("ridge_pencil_residence")
+texture = ExtResource("far_ridge_pencil_residence")
 
 [node name="YuzhongBandedHotel04" type="Sprite2D" parent="Far"]
-position = Vector2(128, 39)
+position = Vector2(135, 76)
 centered = false
-texture = ExtResource("yuzhong_banded_hotel")
+texture = ExtResource("far_yuzhong_banded_hotel")
 
 [node name="YuzhongOfficeTerraces05" type="Sprite2D" parent="Far"]
-position = Vector2(174, 35)
+position = Vector2(185, 73)
 centered = false
-texture = ExtResource("yuzhong_office_terraces")
+texture = ExtResource("far_yuzhong_office_terraces")
 
 [node name="MinquanHousing06" type="Sprite2D" parent="Far"]
-position = Vector2(263, 54)
+position = Vector2(271, 85)
 centered = false
-texture = ExtResource("minquan_housing")
+texture = ExtResource("far_minquan_housing")
 
 [node name="YuzhongBandedHotel07" type="Sprite2D" parent="Far"]
-position = Vector2(331, 32)
+position = Vector2(338, 69)
 centered = false
-texture = ExtResource("yuzhong_banded_hotel")
+texture = ExtResource("far_yuzhong_banded_hotel")
 
 [node name="RidgePencilResidence08" type="Sprite2D" parent="Far"]
-position = Vector2(443, 28)
+position = Vector2(449, 62)
 centered = false
-texture = ExtResource("ridge_pencil_residence")
+texture = ExtResource("far_ridge_pencil_residence")
 
 [node name="YuzhongOfficeTerraces09" type="Sprite2D" parent="Far"]
-position = Vector2(478, 19)
+position = Vector2(489, 57)
 centered = false
-texture = ExtResource("yuzhong_office_terraces")
+texture = ExtResource("far_yuzhong_office_terraces")
 
 [node name="MinquanHousing10" type="Sprite2D" parent="Far"]
-position = Vector2(551, 51)
+position = Vector2(559, 82)
 centered = false
-texture = ExtResource("minquan_housing")
+texture = ExtResource("far_minquan_housing")
 
 [node name="YuzhongBandedHotel11" type="Sprite2D" parent="Far"]
-position = Vector2(629, 36)
+position = Vector2(636, 73)
 centered = false
-texture = ExtResource("yuzhong_banded_hotel")
+texture = ExtResource("far_yuzhong_banded_hotel")
 
 [node name="YuzhongWarehouseBlock12" type="Sprite2D" parent="Far"]
-position = Vector2(709, 79)
+position = Vector2(718, 103)
 centered = false
-texture = ExtResource("yuzhong_warehouse_block")
+texture = ExtResource("far_yuzhong_warehouse_block")
 
 [node name="MinquanHousing13" type="Sprite2D" parent="Far"]
-position = Vector2(785, 71)
+position = Vector2(793, 102)
 centered = false
-texture = ExtResource("minquan_housing")
+texture = ExtResource("far_minquan_housing")
 
 [node name="YuzhongBandedHotel14" type="Sprite2D" parent="Far"]
-position = Vector2(850, 51)
+position = Vector2(857, 88)
 centered = false
-texture = ExtResource("yuzhong_banded_hotel")
+texture = ExtResource("far_yuzhong_banded_hotel")
 
 [node name="MinquanHousing15" type="Sprite2D" parent="Far"]
-position = Vector2(912, 65)
+position = Vector2(920, 96)
 centered = false
-texture = ExtResource("minquan_housing")
+texture = ExtResource("far_minquan_housing")
 
 [node name="YuzhongOfficeTerraces16" type="Sprite2D" parent="Far"]
-position = Vector2(986, 48)
+position = Vector2(997, 86)
 centered = false
-texture = ExtResource("yuzhong_office_terraces")
+texture = ExtResource("far_yuzhong_office_terraces")
 
 [node name="Mid" type="Node2D" parent="."]
 modulate = Color(0.79, 0.88, 0.89, 0.92)

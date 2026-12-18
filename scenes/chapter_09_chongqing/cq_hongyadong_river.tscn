@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://assets/art/props/chongqing_streets/hongya_gallery.png" id="DepthGallery"]
 [ext_resource type="PackedScene" path="res://scenes/chapter_09_chongqing/parts/hongyadong_river_streetset.tscn" id="StreetSet"]
 [ext_resource type="TileSet" path="res://assets/tilesets/chongqing_streets.tres" id="StreetTiles"]
 [ext_resource type="Texture2D" path="res://assets/art/backgrounds/chongqing/jiabin_dusk.png" id="Sky"]
@@ -126,6 +127,13 @@ tile_map_data = PackedByteArray("AAAGAAAAAAADAAwAAAAOAAEAAAABAAwAAAAYAAEAAAABAAw
 
 [node name="EditableStreetDepth" parent="Environment" instance=ExtResource("StreetSet")]
 
+[node name="JiabinTimberArcade" type="Sprite2D" parent="Environment"]
+position = Vector2(454, 49)
+centered = false
+texture = ExtResource("DepthGallery")
+self_modulate = Color(0.78, 0.77, 0.94, 1)
+flip_h = true
+
 [node name="Fig0" type="Sprite2D" parent="Environment"]
 position = Vector2(5, 172)
 texture = ExtResource("Frontage")
@@ -193,20 +201,8 @@ region_enabled = true
 region_rect = Rect2(192, 192, 96, 96)
 flip_h = true
 
-[node name="Trough11" type="Sprite2D" parent="Environment"]
-position = Vector2(301, 293)
-texture = ExtResource("Frontage")
-region_enabled = true
-region_rect = Rect2(480, 0, 96, 96)
-
 [node name="Trough12" type="Sprite2D" parent="Environment"]
 position = Vector2(389, 293)
-texture = ExtResource("Frontage")
-region_enabled = true
-region_rect = Rect2(480, 0, 96, 96)
-
-[node name="Trough13" type="Sprite2D" parent="Environment"]
-position = Vector2(752, 293)
 texture = ExtResource("Frontage")
 region_enabled = true
 region_rect = Rect2(480, 0, 96, 96)
@@ -247,24 +243,6 @@ texture = ExtResource("Frontage")
 region_enabled = true
 region_rect = Rect2(192, 96, 96, 96)
 
-[node name="Strings20" type="Sprite2D" parent="Environment"]
-position = Vector2(542, 106)
-texture = ExtResource("Frontage")
-region_enabled = true
-region_rect = Rect2(192, 96, 96, 96)
-
-[node name="Strings21" type="Sprite2D" parent="Environment"]
-position = Vector2(638, 106)
-texture = ExtResource("Frontage")
-region_enabled = true
-region_rect = Rect2(192, 96, 96, 96)
-
-[node name="Strings22" type="Sprite2D" parent="Environment"]
-position = Vector2(734, 106)
-texture = ExtResource("Frontage")
-region_enabled = true
-region_rect = Rect2(192, 96, 96, 96)
-
 [node name="Strings23" type="Sprite2D" parent="Environment"]
 position = Vector2(830, 106)
 texture = ExtResource("Frontage")
@@ -276,48 +254,6 @@ position = Vector2(926, 106)
 texture = ExtResource("Frontage")
 region_enabled = true
 region_rect = Rect2(192, 96, 96, 96)
-
-[node name="Pendant25" type="Sprite2D" parent="Environment"]
-position = Vector2(63, 75)
-texture = ExtResource("Frontage")
-region_enabled = true
-region_rect = Rect2(96, 288, 96, 96)
-
-[node name="Pendant26" type="Sprite2D" parent="Environment"]
-position = Vector2(143, 75)
-texture = ExtResource("Frontage")
-region_enabled = true
-region_rect = Rect2(96, 288, 96, 96)
-
-[node name="Pendant27" type="Sprite2D" parent="Environment"]
-position = Vector2(300, 75)
-texture = ExtResource("Frontage")
-region_enabled = true
-region_rect = Rect2(96, 288, 96, 96)
-
-[node name="Pendant28" type="Sprite2D" parent="Environment"]
-position = Vector2(474, 75)
-texture = ExtResource("Frontage")
-region_enabled = true
-region_rect = Rect2(96, 288, 96, 96)
-
-[node name="Pendant29" type="Sprite2D" parent="Environment"]
-position = Vector2(555, 75)
-texture = ExtResource("Frontage")
-region_enabled = true
-region_rect = Rect2(96, 288, 96, 96)
-
-[node name="Pendant30" type="Sprite2D" parent="Environment"]
-position = Vector2(711, 75)
-texture = ExtResource("Frontage")
-region_enabled = true
-region_rect = Rect2(96, 288, 96, 96)
-
-[node name="Pendant31" type="Sprite2D" parent="Environment"]
-position = Vector2(944, 75)
-texture = ExtResource("Frontage")
-region_enabled = true
-region_rect = Rect2(96, 288, 96, 96)
 
 [node name="JiabinLights32" type="Sprite2D" parent="Environment"]
 position = Vector2(49, 443)

@@ -175,17 +175,17 @@ func _lane() -> int:
 	for x in [2,3,4,14,15,16,31,32]:
 		_paint(ground,Vector2i(x,11),"drain")
 	_detail("FamilyDoor",25,Vector2(768,288))
-	for i in 11:
+	for i in [0,1,2,6,7,8]:
 		_detail("LanternString"+str(i),8,Vector2(40+i*96,194))
 	for i in [63,325,570,952]:
 		_detail("Fig"+str(i),0,Vector2(i,306))
 	_detail("Chillies",17,Vector2(141,303))
 	_detail("Vegetables",17,Vector2(423,306))
 	_detail("HotSnacks",9,Vector2(1042,307))
-	_detail("Pottery",18,Vector2(646,307))
+	_detail("CoveredTeaCounter",10,Vector2(645,305))
 	_detail("SteamOutside",26,Vector2(765,254))
 	_detail("Market",11,Vector2(876,302))
-	for i in [91,172,254,492,574,838,920,1003]:
+	for i in [91,172,492,838,920]:
 		_detail("Blooms"+str(i),4,Vector2(i,450))
 	_sign("Shibati","← 十八梯",Vector2(18,202),93)
 	_sign("Stall","小吃",Vector2(157,223),90)

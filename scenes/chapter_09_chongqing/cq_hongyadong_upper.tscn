@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://assets/art/props/chongqing_streets/hongya_gallery.png" id="DepthGallery"]
+[ext_resource type="Texture2D" path="res://assets/art/props/chongqing_streets/hillside_flats.png" id="DepthFlats"]
 [ext_resource type="PackedScene" path="res://scenes/chapter_09_chongqing/parts/hongyadong_upper_streetset.tscn" id="StreetSet"]
 [ext_resource type="TileSet" path="res://assets/tilesets/chongqing_streets.tres" id="StreetTiles"]
 [ext_resource type="Texture2D" path="res://assets/art/backgrounds/chongqing/cangbai_dusk.png" id="Sky"]
@@ -116,19 +118,20 @@ texture_filter = 1
 tile_set = ExtResource("StreetTiles")
 tile_map_data = PackedByteArray("AAAAAAAAAAAAAAUAAAABAAAAAAAFAAUAAAACAAAAAAACAAUAAAADAAAAAAAFAAUAAAAEAAAAAAAAAAUAAAAFAAAAAAAFAAUAAAAGAAAAAAAEAAUAAAAHAAAAAAAEAAUAAAAIAAAAAAAAAAUAAAAJAAAAAAAFAAUAAAAKAAAAAAACAAUAAAALAAAAAAAFAAUAAAAMAAAAAAAAAAUAAAANAAAAAAAFAAUAAAAOAAAAAAACAAUAAAAPAAAAAAAFAAUAAAAQAAAAAAAAAAUAAAARAAAAAAAFAAUAAAASAAAAAAACAAUAAAATAAAAAAAFAAUAAAAUAAAAAAAAAAUAAAAVAAAAAAAFAAUAAAAWAAAAAAACAAUAAAAXAAAAAAAFAAUAAAAYAAAAAAAEAAUAAAAZAAAAAAAEAAUAAAAaAAAAAAACAAUAAAAbAAAAAAAFAAUAAAAcAAAAAAAAAAUAAAAdAAAAAAAFAAUAAAAeAAAAAAACAAUAAAAfAAAAAAAFAAUAAAAAAAEAAAABAAUAAAABAAEAAAACAAUAAAACAAEAAAADAAUAAAADAAEAAAAAAAUAAAAEAAEAAAABAAUAAAAFAAEAAAACAAUAAAAGAAEAAAAEAAUAAAAHAAEAAAAEAAUAAAAIAAEAAAABAAUAAAAJAAEAAAACAAUAAAAKAAEAAAADAAUAAAALAAEAAAAAAAUAAAAMAAEAAAABAAUAAAANAAEAAAACAAUAAAAOAAEAAAADAAUAAAAPAAEAAAAAAAUAAAAQAAEAAAABAAUAAAARAAEAAAACAAUAAAASAAEAAAADAAUAAAATAAEAAAAAAAUAAAAUAAEAAAABAAUAAAAVAAEAAAACAAUAAAAWAAEAAAADAAUAAAAXAAEAAAAAAAUAAAAYAAEAAAAEAAUAAAAZAAEAAAAEAAUAAAAaAAEAAAADAAUAAAAbAAEAAAAAAAUAAAAcAAEAAAABAAUAAAAdAAEAAAACAAUAAAAeAAEAAAADAAUAAAAfAAEAAAAAAAUAAAA=")
 
+[node name="CangbaiRearApartments" type="Sprite2D" parent="Environment"]
+position = Vector2(408, -24)
+centered = false
+texture = ExtResource("DepthFlats")
+self_modulate = Color(0.58, 0.61, 0.74, 1)
+flip_h = true
+
 [node name="EditableStreetDepth" parent="Environment" instance=ExtResource("StreetSet")]
 
-[node name="Fig0" type="Sprite2D" parent="Environment"]
-position = Vector2(24, 167)
-texture = ExtResource("Frontage")
-region_enabled = true
-region_rect = Rect2(192, 0, 96, 96)
-
-[node name="Fig1" type="Sprite2D" parent="Environment"]
-position = Vector2(205, 165)
-texture = ExtResource("Frontage")
-region_enabled = true
-region_rect = Rect2(288, 0, 96, 96)
+[node name="CangbaiTimberGallery" type="Sprite2D" parent="Environment"]
+position = Vector2(-32, 48)
+centered = false
+texture = ExtResource("DepthGallery")
+self_modulate = Color(0.78, 0.77, 0.87, 1)
 
 [node name="Fig2" type="Sprite2D" parent="Environment"]
 position = Vector2(364, 165)
@@ -147,12 +150,6 @@ position = Vector2(578, 167)
 texture = ExtResource("Frontage")
 region_enabled = true
 region_rect = Rect2(288, 96, 96, 96)
-
-[node name="Lantern5" type="Sprite2D" parent="Environment"]
-position = Vector2(146, 169)
-texture = ExtResource("Frontage")
-region_enabled = true
-region_rect = Rect2(96, 96, 96, 96)
 
 [node name="Lantern6" type="Sprite2D" parent="Environment"]
 position = Vector2(473, 169)
@@ -174,18 +171,6 @@ region_rect = Rect2(480, 0, 96, 96)
 
 [node name="CangbaiGarden9" type="Sprite2D" parent="Environment"]
 position = Vector2(338, 273)
-texture = ExtResource("Frontage")
-region_enabled = true
-region_rect = Rect2(480, 0, 96, 96)
-
-[node name="CangbaiGarden10" type="Sprite2D" parent="Environment"]
-position = Vector2(433, 273)
-texture = ExtResource("Frontage")
-region_enabled = true
-region_rect = Rect2(480, 0, 96, 96)
-
-[node name="CangbaiGarden11" type="Sprite2D" parent="Environment"]
-position = Vector2(609, 273)
 texture = ExtResource("Frontage")
 region_enabled = true
 region_rect = Rect2(480, 0, 96, 96)

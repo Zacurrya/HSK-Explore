@@ -1,5 +1,8 @@
 [gd_scene format=3]
 
+[ext_resource type="TileSet" path="res://assets/tilesets/chaotianmen.tres" id="DepthDeck"]
+[ext_resource type="Texture2D" path="res://assets/art/props/chongqing_streets/hillside_flats.png" id="DepthFlats"]
+[ext_resource type="Texture2D" path="res://assets/art/props/chongqing_streets/shibati_courtyard.png" id="DepthCourt"]
 [ext_resource type="PackedScene" path="res://scenes/chapter_09_chongqing/parts/shibati_lower_streetset.tscn" id="StreetSet"]
 [ext_resource type="TileSet" path="res://assets/tilesets/chongqing_streets.tres" id="StreetTiles"]
 [ext_resource type="Texture2D" path="res://assets/art/backgrounds/chongqing/shibati_ridge.png" id="Sky"]
@@ -95,6 +98,12 @@ texture = ExtResource("Sky")
 
 [node name="SkylineAssets" parent="Environment" instance=ExtResource("Skyline")]
 
+[node name="HomesAboveUpperStairs" type="Sprite2D" parent="Environment"]
+position = Vector2(407, 37)
+centered = false
+texture = ExtResource("DepthFlats")
+self_modulate = Color(0.82, 0.85, 0.86, 1)
+
 [node name="PaintedHillside" type="Sprite2D" parent="Environment"]
 centered = false
 texture = ExtResource("Slope")
@@ -141,37 +150,40 @@ texture_filter = 1
 tile_set = ExtResource("StreetTiles")
 tile_map_data = PackedByteArray("AAAAAAAAAAAAAAEAAAABAAAAAAADAAEAAAACAAAAAAACAAEAAAADAAAAAAABAAEAAAAEAAAAAAAAAAEAAAAAAAEAAAADAAEAAAABAAEAAAADAAEAAAACAAEAAAADAAEAAAADAAEAAAADAAEAAAAEAAEAAAADAAEAAAAAAAIAAAACAAEAAAABAAIAAAADAAEAAAACAAIAAAAAAAEAAAADAAIAAAABAAEAAAAEAAIAAAADAAEAAAA=")
 
+[node name="FaceBelowUpperTerrace" type="TileMapLayer" parent="Environment"]
+position = Vector2(16, 282)
+tile_set = ExtResource("DepthDeck")
+texture_filter = 1
+collision_enabled = false
+tile_map_data = PackedByteArray("AAAAAAAAAAACAAIAAAABAAAAAAAAAAIAAAACAAAAAAABAAIAAAADAAAAAAADAAIAAAAEAAAAAAAAAAIAAAAFAAAAAAACAAIAAAAGAAAAAAAAAAIAAAAHAAAAAAABAAIAAAAIAAAAAAADAAIAAAAJAAAAAAAAAAIAAAA=")
+
+[node name="FaceBelowTeaTerrace" type="TileMapLayer" parent="Environment"]
+position = Vector2(384, 427)
+tile_set = ExtResource("DepthDeck")
+texture_filter = 1
+collision_enabled = false
+tile_map_data = PackedByteArray("AAAAAAAAAAABAAIAAAABAAAAAAADAAIAAAACAAAAAAAAAAIAAAADAAAAAAACAAIAAAAEAAAAAAABAAIAAAAFAAAAAAABAAIAAAAGAAAAAAADAAIAAAAHAAAAAAAAAAIAAAAIAAAAAAACAAIAAAAJAAAAAAABAAIAAAA=")
+
 [node name="EditableStreetDepth" parent="Environment" instance=ExtResource("StreetSet")]
+
+[node name="CourtyardOnFirstLanding" type="Sprite2D" parent="Environment"]
+position = Vector2(12, 67)
+centered = false
+texture = ExtResource("DepthCourt")
+self_modulate = Color(0.88, 0.87, 0.82, 1)
+
+[node name="LowerMarketWorkshops" type="Sprite2D" parent="Environment"]
+position = Vector2(862, 331)
+centered = false
+texture = ExtResource("DepthCourt")
+self_modulate = Color(0.76, 0.78, 0.76, 1)
+flip_h = true
 
 [node name="DistantFig0" type="Sprite2D" parent="Environment"]
 position = Vector2(41, 171)
 texture = ExtResource("Frontage")
 region_enabled = true
 region_rect = Rect2(96, 0, 96, 96)
-
-[node name="Fig1" type="Sprite2D" parent="Environment"]
-position = Vector2(318, 167)
-texture = ExtResource("Frontage")
-region_enabled = true
-region_rect = Rect2(0, 0, 96, 96)
-
-[node name="Fig2" type="Sprite2D" parent="Environment"]
-position = Vector2(434, 169)
-texture = ExtResource("Frontage")
-region_enabled = true
-region_rect = Rect2(96, 0, 96, 96)
-
-[node name="Fig3" type="Sprite2D" parent="Environment"]
-position = Vector2(498, 169)
-texture = ExtResource("Frontage")
-region_enabled = true
-region_rect = Rect2(0, 0, 96, 96)
-
-[node name="UpperMarket4" type="Sprite2D" parent="Environment"]
-position = Vector2(184, 172)
-texture = ExtResource("Frontage")
-region_enabled = true
-region_rect = Rect2(480, 96, 96, 96)
 
 [node name="Spices5" type="Sprite2D" parent="Environment"]
 position = Vector2(286, 301)
@@ -185,26 +197,8 @@ texture = ExtResource("Frontage")
 region_enabled = true
 region_rect = Rect2(96, 0, 96, 96)
 
-[node name="Fig7" type="Sprite2D" parent="Environment"]
-position = Vector2(79, 290)
-texture = ExtResource("Frontage")
-region_enabled = true
-region_rect = Rect2(0, 0, 96, 96)
-
 [node name="Fig8" type="Sprite2D" parent="Environment"]
 position = Vector2(108, 328)
-texture = ExtResource("Frontage")
-region_enabled = true
-region_rect = Rect2(0, 0, 96, 96)
-
-[node name="Fig9" type="Sprite2D" parent="Environment"]
-position = Vector2(194, 363)
-texture = ExtResource("Frontage")
-region_enabled = true
-region_rect = Rect2(96, 0, 96, 96)
-
-[node name="Fig10" type="Sprite2D" parent="Environment"]
-position = Vector2(293, 411)
 texture = ExtResource("Frontage")
 region_enabled = true
 region_rect = Rect2(0, 0, 96, 96)
@@ -214,12 +208,6 @@ position = Vector2(220, 449)
 texture = ExtResource("Frontage")
 region_enabled = true
 region_rect = Rect2(96, 0, 96, 96)
-
-[node name="Fig12" type="Sprite2D" parent="Environment"]
-position = Vector2(356, 450)
-texture = ExtResource("Frontage")
-region_enabled = true
-region_rect = Rect2(0, 0, 96, 96)
 
 [node name="Fig13" type="Sprite2D" parent="Environment"]
 position = Vector2(428, 494)
@@ -251,23 +239,11 @@ texture = ExtResource("Frontage")
 region_enabled = true
 region_rect = Rect2(0, 0, 96, 96)
 
-[node name="Evergreen18" type="Sprite2D" parent="Environment"]
-position = Vector2(838, 268)
-texture = ExtResource("Frontage")
-region_enabled = true
-region_rect = Rect2(96, 0, 96, 96)
-
 [node name="Evergreen19" type="Sprite2D" parent="Environment"]
 position = Vector2(970, 302)
 texture = ExtResource("Frontage")
 region_enabled = true
 region_rect = Rect2(96, 0, 96, 96)
-
-[node name="Evergreen20" type="Sprite2D" parent="Environment"]
-position = Vector2(1131, 374)
-texture = ExtResource("Frontage")
-region_enabled = true
-region_rect = Rect2(0, 0, 96, 96)
 
 [node name="Evergreen21" type="Sprite2D" parent="Environment"]
 position = Vector2(1057, 274)
@@ -275,20 +251,8 @@ texture = ExtResource("Frontage")
 region_enabled = true
 region_rect = Rect2(0, 0, 96, 96)
 
-[node name="Evergreen22" type="Sprite2D" parent="Environment"]
-position = Vector2(1123, 239)
-texture = ExtResource("Frontage")
-region_enabled = true
-region_rect = Rect2(96, 0, 96, 96)
-
 [node name="MarketGarden23" type="Sprite2D" parent="Environment"]
 position = Vector2(418, 385)
-texture = ExtResource("Frontage")
-region_enabled = true
-region_rect = Rect2(384, 0, 96, 96)
-
-[node name="MarketGarden24" type="Sprite2D" parent="Environment"]
-position = Vector2(501, 384)
 texture = ExtResource("Frontage")
 region_enabled = true
 region_rect = Rect2(384, 0, 96, 96)
@@ -298,24 +262,6 @@ position = Vector2(655, 384)
 texture = ExtResource("Frontage")
 region_enabled = true
 region_rect = Rect2(384, 0, 96, 96)
-
-[node name="BridgeLanterns26" type="Sprite2D" parent="Environment"]
-position = Vector2(107, 87)
-texture = ExtResource("Frontage")
-region_enabled = true
-region_rect = Rect2(192, 96, 96, 96)
-
-[node name="BridgeLanterns27" type="Sprite2D" parent="Environment"]
-position = Vector2(203, 87)
-texture = ExtResource("Frontage")
-region_enabled = true
-region_rect = Rect2(192, 96, 96, 96)
-
-[node name="BridgeLanterns28" type="Sprite2D" parent="Environment"]
-position = Vector2(299, 87)
-texture = ExtResource("Frontage")
-region_enabled = true
-region_rect = Rect2(192, 96, 96, 96)
 
 [node name="TeaLanterns29" type="Sprite2D" parent="Environment"]
 position = Vector2(510, 237)
@@ -358,24 +304,6 @@ position = Vector2(1127, 470)
 texture = ExtResource("Frontage")
 region_enabled = true
 region_rect = Rect2(0, 0, 96, 96)
-
-[node name="LowerLanterns36" type="Sprite2D" parent="Environment"]
-position = Vector2(934, 370)
-texture = ExtResource("Frontage")
-region_enabled = true
-region_rect = Rect2(192, 96, 96, 96)
-
-[node name="LowerLanterns37" type="Sprite2D" parent="Environment"]
-position = Vector2(1030, 370)
-texture = ExtResource("Frontage")
-region_enabled = true
-region_rect = Rect2(192, 96, 96, 96)
-
-[node name="LowerLanterns38" type="Sprite2D" parent="Environment"]
-position = Vector2(1126, 370)
-texture = ExtResource("Frontage")
-region_enabled = true
-region_rect = Rect2(192, 96, 96, 96)
 
 [node name="Wayfinding0" type="Label" parent="Environment"]
 offset_left = 634.0

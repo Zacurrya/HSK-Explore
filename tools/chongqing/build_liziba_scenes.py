@@ -4,6 +4,7 @@ from pathlib import Path
 import random
 import struct
 import yuzhong_frontage as frontage
+from city_depth import compose as compose_depth
 import paint_liziba_hall as hall
 from PIL import Image, ImageDraw
 
@@ -435,7 +436,7 @@ color = Color(0.23,0.27,0.27,1)
     for i,(tag,x,y,w,label) in enumerate(hints_signs[id]):
         t+=sign(tag,x,y,w,plate,label,h=21 if tag=="TrainFilm" else 29,size=9 if tag=="TrainFilm" else (10 if i>0 else 11))
     for details in roles: t+=actor(*details)
-    (SC/(id+".tscn")).write_text(t.rstrip()+"\n")
+    (SC/(id+".tscn")).write_text(compose_depth(id,t).rstrip()+"\n")
 
 hints_signs={
  "cq_liziba_viewpoint":[("StreetRailID",16,17,150,"2  ·  李子坝 LIZIBA"),("TrainFilm",75,139,102,"看火车  •  Watch train"),("StairWay",439,122,85,"楼梯 · Stairs"),("LiftWay",538,122,76,"电梯 · Lift")],

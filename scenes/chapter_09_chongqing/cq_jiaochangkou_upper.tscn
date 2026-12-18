@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://assets/art/props/chongqing_streets/hillside_flats.png" id="DepthFlats"]
 [ext_resource type="PackedScene" path="res://scenes/chapter_09_chongqing/parts/jiaochangkou_upper_streetset.tscn" id="StreetSet"]
 [ext_resource type="TileSet" path="res://assets/tilesets/chongqing_streets.tres" id="StreetTiles"]
 [ext_resource type="Texture2D" path="res://assets/art/backgrounds/chongqing/upper_town.png" id="Sky"]
@@ -143,6 +144,19 @@ tile_set = ExtResource("Yuzhong")
 tile_map_data = PackedByteArray("AAAFAAoAAAAJAAYAAAAFAAsAAAAJAAYAAAAJAAgAAAALAAYAAAAJAAkAAAALAAYAAAAXAAoAAAAJAAYAAAAXAAsAAAAJAAYAAAAbAAgAAAALAAYAAAAbAAkAAAALAAYAAAA=")
 
 [node name="EditableStreetDepth" parent="Environment" instance=ExtResource("StreetSet")]
+
+[node name="HomesAboveStation" type="Sprite2D" parent="Environment"]
+position = Vector2(36, -45)
+centered = false
+texture = ExtResource("DepthFlats")
+self_modulate = Color(0.75, 0.80, 0.86, 1)
+
+[node name="HomesAboveMarket" type="Sprite2D" parent="Environment"]
+position = Vector2(624, -29)
+centered = false
+texture = ExtResource("DepthFlats")
+self_modulate = Color(0.82, 0.85, 0.86, 1)
+flip_h = true
 
 [node name="MetroFromLiziba" type="Sprite2D" parent="Environment"]
 texture = ExtResource("Fronts")

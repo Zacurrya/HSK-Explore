@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Write the four native, editable skyline placements; map and camera stay separate."""
 from pathlib import Path
+from PIL import Image
 from paint_chongqing_skyline import TOWERS
 
 SCENE_ROOT=Path(__file__).resolve().parents[1]/"scenes/chapter_09_chongqing/parts"
@@ -78,12 +79,29 @@ MODULATE={
 }
 
 
+def distance_asset(mood, ref):
+    # Native pixel footprints, not fractional engine scale. A distant residential
+    # floor should use less than one fifth of the street-level shop-floor pitch.
+    home=SCENE_ROOT.parents[2]/"assets/art/props/chongqing_skyline"/mood
+    src=Image.open(home/(ref+".png")).convert("RGBA")
+    size=tuple(max(1,(v*11+8)//16) for v in src.size)
+    out=src.resize(size,Image.Resampling.BOX)
+    out.putalpha(out.getchannel("A").point(lambda a:255 if a>=128 else 0))
+    target=home/("far_"+ref+".png")
+    if not target.exists() or Image.open(target).convert("RGBA").tobytes()!=out.tobytes():
+        out.save(target,optimize=True)
+    return size
+
+
 def build(area,mood,layout):
     use=sorted({ref for layer in layout.values() for _,_,ref in layer})
     data=['[gd_scene format=3]','',
           '[ext_resource type="Script" path="res://scripts/chapter_09_chongqing/skyline_parallax.gd" id="Parallax"]']
+    far={ref:distance_asset(mood,ref) for _,_,ref in layout["Far"]}
     for ref in use:
         data.append(f'[ext_resource type="Texture2D" path="{ART}{mood}/{ref}.png" id="{ref}"]')
+    for ref in sorted(far):
+        data.append(f'[ext_resource type="Texture2D" path="{ART}{mood}/far_{ref}.png" id="far_{ref}"]')
     data.extend(('', '[node name="SkylineAssets" type="Node2D"]',
                  'texture_filter = 1','script = ExtResource("Parallax")',''))
     for band,placements in layout.items():
@@ -91,12 +109,14 @@ def build(area,mood,layout):
                      f'modulate = {MODULATE[mood][band]}',''))
         for n,(x,y,ref) in enumerate(placements,1):
             t=TOWERS[ref]
+            w,h=far[ref] if band=="Far" else (t.width,t.height)
+            tex=("far_" if band=="Far" else "")+ref
             name=ref.title().replace("_","")
             # floor() is explicit. Centering at half-odd dimensions would
             # blur the parallax silhouette or move the feet 1 px on phones.
             data.extend((f'[node name="{name}{n:02d}" type="Sprite2D" parent="{band}"]',
-                         f'position = Vector2({x-t.width//2}, {y-t.height+2})',
-                         'centered = false',f'texture = ExtResource("{ref}")',''))
+                         f'position = Vector2({x-w//2}, {y-h+2})',
+                         'centered = false',f'texture = ExtResource("{tex}")',''))
     (SCENE_ROOT/(area+"_skyline.tscn")).write_text("\n".join(data))
 
 

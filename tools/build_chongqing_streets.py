@@ -5,6 +5,7 @@ The saved TileMapLayers, range checks, markers and 3D nodes are the shipped
 resources. Godot does not generate buildings or walking routes at runtime.
 """
 from pathlib import Path
+from chongqing.city_depth import compose as compose_depth
 from random import Random
 from math import hypot,degrees,atan2
 import struct
@@ -240,6 +241,8 @@ def roof(s,n,x,y,w,h,z,style):
 
 
 def house(s,n,x,foot,w,floors=2,style="plain",lit=False,z=0):
+    if s.key=="shibati_lower" and n in ("NorthShop","NorthHall","NorthAncillary","AlleyWorkshop","StreetEnd"): return
+    if s.key=="hongyadong_upper" and n=="CangbaiLowHouse": return
     h=41 if n.startswith("StiltGallery") else (52 if style=="grand" else 48+(sum(map(ord,n))%4)*2)
     b=s.box
     t0=sum(map(ord,n))%4
@@ -281,6 +284,7 @@ def house(s,n,x,foot,w,floors=2,style="plain",lit=False,z=0):
 
 
 def shop_canopy(s,n,x,foot,w,c,z=14):
+    if s.key=="shibati_lower" and n in ("NorthShopEntry","WorkshopEntry"): return
     b=s.box
     b(n+"Awning",x,foot-42,w,7,16,z+7,c)
     b(n+"AwningDarkEdge",x,foot-38,w+3,2,22,z+15,"634c47" if s.night else "5d6156")
@@ -698,7 +702,7 @@ position = Vector2({(l+r)/2}, {(top+bottom)/2})
 shape = SubResource("Ledge{i}")
 
 '''
-    (LEVEL/("cq_"+key+".tscn")).write_text(t.rstrip()+"\n")
+    (LEVEL/("cq_"+key+".tscn")).write_text(compose_depth(key,t).rstrip()+"\n")
 
 
 if __name__=="__main__":
