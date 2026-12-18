@@ -48,6 +48,7 @@ const Onward := preload("res://scripts/journey/beyond_wuhan.gd")
 var wuhan_finale := preload("res://scripts/chapter_07_wuhan/wuhan_finale.gd").new()
 
 var game
+var fruit := preload("res://scripts/chapter_03_suzhou/fruit_run.gd").new()
 var stage := ""
 var data: Dictionary
 var active := false
@@ -332,6 +333,7 @@ func tao_intro_pending() -> bool:
 	return stage=="together" and not suzhou.ready() and not suzhou.visited("tao_walk_review")
 
 func story_target_available() -> bool:
+	if stage==fruit.STOP:return false
 	if game.art.room=="day_garden":
 		return not game.art.locations.current.walking
 	# The market and garden exits remain usable after Tao's one-time walk review.
@@ -344,6 +346,7 @@ func _finish_tao_walk_review() -> void:
 	hud()
 
 func hud() -> void:
+	fruit.refresh(game)
 	if stage==RAIN_SHELTER and _heard_shelter():
 		var door: Vector2 = game.art.location_point("Exits/ToRoad",Vector2(320,321))
 		game.current.x = door.x
@@ -385,6 +388,7 @@ func _track_tao() -> void:
 	a.marker_y = a.day.follow.y
 
 func tick(delta: float) -> void:
+	fruit.refresh(game)
 	var a = game.art
 	if stage==noodle_alley.STAGE:
 		noodle_alley.tick(game,delta)

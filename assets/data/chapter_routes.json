@@ -1907,6 +1907,7 @@
       212
     ],
     "arrivals": {
+      "suzhou_dongshan": [250,502],
       "suzhou_market": [
         288,
         216
@@ -4113,6 +4114,28 @@
       231
     ],
     "next": "rail_reader",
+    "beats": []
+  },
+  "suzhou_dongshan": {
+    "area": "day_suzhou_dongshan",
+    "room": "SUZHOU  •  DONGSHAN",
+    "objective": "Help pack the grower’s fruit, or follow the bus sign back",
+    "target": [
+      480,
+      260
+    ],
+    "spawn": [
+      522,
+      288
+    ],
+    "next": "together",
+    "intro": [
+      [
+        "say",
+        "DONGSHAN GROWER",
+        "My sister sent you from the canal! See the low tree on the left? Bring one ripe cluster to the packing shed. The bus sign shows the way back."
+      ]
+    ],
     "beats": []
   }
 }

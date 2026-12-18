@@ -172,6 +172,9 @@ func nearby(feet: Vector2) -> Dictionary:
 	return best
 
 func visit(game, person: Dictionary) -> void:
+	if String(person.dialogue_id) in [game.chapter.fruit.SELLER,game.chapter.fruit.GROWER]:
+		game.chapter.fruit.talk(game,person.dialogue_id)
+		return
 	var book = game.book
 	var checks := {}
 	for task in person.checks:

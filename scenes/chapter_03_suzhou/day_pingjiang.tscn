@@ -21,6 +21,9 @@
 
 [ext_resource type="Shader" path="res://scripts/chapter_03_suzhou/pingjiang_ink.gdshader" id="Ink"]
 
+[ext_resource type="Texture2D" path="res://assets/art/props/suzhou/fruit/empty.png" id="FruitEmpty"]
+[ext_resource type="Texture2D" path="res://assets/art/props/suzhou/fruit/packed.png" id="FruitBag"]
+
 [sub_resource type="ShaderMaterial" id="PaintedEdge"]
 shader = ExtResource("Ink")
 
@@ -5260,3 +5263,32 @@ kind = "white"
 dialogue_id = "suzhou.fact.old_city"
 interaction_offset = Vector2(0, 72)
 room_keys = PackedStringArray("day_pingjiang")
+
+[node name="FruitRun" type="Node2D" parent="."]
+texture_filter = 1
+
+[node name="KitchenBasket" type="Sprite2D" parent="FruitRun"]
+position = Vector2(209,466)
+texture_filter = 1
+scale = Vector2(1.2,1.2)
+texture = ExtResource("FruitEmpty")
+
+[node name="Carry" type="Sprite2D" parent="FruitRun"]
+position = Vector2(0,0)
+texture_filter = 1
+scale = Vector2(0.7,0.7)
+texture = ExtResource("FruitBag")
+visible = false
+z_index = 3
+
+[node name="Apples" type="Marker2D" parent="FruitRun"]
+position = Vector2(146,494)
+
+[node name="Loquats" type="Marker2D" parent="FruitRun"]
+position = Vector2(62,494)
+
+[node name="Kitchen" type="Marker2D" parent="FruitRun"]
+position = Vector2(209,493)
+
+[node name="together_suzhou_dongshan" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(250,502)

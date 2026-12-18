@@ -1,0 +1,69 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/chapter_03_suzhou/dongshan_bus.gd" id="Bus"]
+
+[node name="BusRide" type="Control"]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+script = ExtResource("Bus")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.078,0.133,0.153,1)
+
+[node name="Map" type="Node2D" parent="."]
+
+[node name="LakeTai" type="Polygon2D" parent="Map"]
+polygon = PackedVector2Array(0,57,65,63,102,88,148,108,177,115,205,123,242,142,257,162,245,170,230,172,213,181,213,191,225,195,241,190,261,179,277,179,299,194,319,224,0,224)
+color = Color(0.19,0.40,0.42,1)
+
+[node name="Route" type="Line2D" parent="Map"]
+points = PackedVector2Array(430,91,431,118,397,136,359,143,306,145,269,164,221,181)
+width = 3.0
+default_color = Color(0.79,0.69,0.48,1)
+
+[node name="Bus" type="Polygon2D" parent="Map"]
+polygon = PackedVector2Array(-6,-3,5,-3,6,-2,6,3,-6,3)
+color = Color(1,0.83,0.5,1)
+
+[node name="City" type="Label" parent="."]
+offset_left = 439.0
+offset_top = 76.0
+text = "Suzhou old city"
+
+[node name="Transfer" type="Label" parent="."]
+offset_left = 438.0
+offset_top = 111.0
+text = "Wuzhong transfer"
+theme_override_font_sizes/font_size = 12
+
+[node name="Farm" type="Label" parent="."]
+offset_left = 228.0
+offset_top = 176.0
+text = "Dongshan"
+
+[node name="Water" type="Label" parent="."]
+offset_left = 55.0
+offset_top = 162.0
+text = "Lake Tai"
+modulate = Color(0.78,0.87,0.82,1)
+
+[node name="Title" type="Label" parent="."]
+offset_top = 17.0
+offset_right = 640.0
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 17
+
+[node name="Caption" type="Label" parent="."]
+offset_left = 65.0
+offset_top = 223.0
+offset_right = 575.0
+offset_bottom = 269.0
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 14

@@ -1,0 +1,115 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/props/suzhou/fruit/loquat_sprig.png" id="Sprig"]
+[ext_resource type="Texture2D" path="res://assets/art/props/suzhou/fruit/empty.png" id="FruitEmpty"]
+[ext_resource type="Texture2D" path="res://assets/art/props/suzhou/fruit/harvested.png" id="FarmBag"]
+[ext_resource type="Texture2D" path="res://assets/art/backgrounds/dongshan_loquat_clearing.png" id="Paint"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/local_residents.png" id="Grower"]
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="Speech"]
+
+[sub_resource type="RectangleShape2D" id="Ground"]
+size = Vector2(572,96)
+
+[sub_resource type="AtlasTexture" id="Farmer"]
+atlas = ExtResource("Grower")
+region = Rect2(0, 3168, 64, 96)
+filter_clip = true
+
+[node name="Dongshan" type="Node2D"]
+texture_filter = 1
+metadata/native_region = true
+metadata/native_chunks = PackedStringArray("native_market_locals")
+
+[node name="Environment" type="Node2D" parent="."]
+
+
+[node name="Grove" type="Sprite2D" parent="Environment"]
+texture = ExtResource("Paint")
+centered = false
+
+[node name="NPCs" type="Node2D" parent="."]
+
+
+[node name="Grower" type="Node2D" parent="NPCs"]
+position = Vector2(480,237)
+metadata/dialogue_id = "suzhou.dongshan.grower"
+metadata/native_dialogue_sprite = true
+
+[node name="FarmerSprite" type="Sprite2D" parent="NPCs/Grower"]
+position = Vector2(0,-25)
+scale = Vector2(0.65,0.65)
+texture = SubResource("Farmer")
+
+[node name="InteractionBubble" parent="NPCs/Grower" instance=ExtResource("Speech")]
+position = Vector2(0,-58)
+kind = "blue"
+dialogue_id = "suzhou.dongshan.grower"
+
+[node name="Walkable" type="Node2D" parent="."]
+
+
+[node name="Clearing" type="StaticBody2D" parent="Walkable"]
+position = Vector2(320,279)
+
+[node name="Shape" type="CollisionShape2D" parent="Walkable/Clearing"]
+shape = SubResource("Ground")
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+
+[node name="suzhou_dongshan" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(522,288)
+
+[node name="Objectives" type="Node2D" parent="."]
+
+
+[node name="suzhou_dongshan" type="Marker2D" parent="Objectives"]
+position = Vector2(480,260)
+
+[node name="FruitRun" type="Node2D" parent="."]
+
+
+[node name="KitchenBasket" type="Sprite2D" parent="FruitRun"]
+position = Vector2(423,245)
+texture_filter = 1
+scale = Vector2(1.35,1.35)
+texture = ExtResource("FruitEmpty")
+
+[node name="Carry" type="Sprite2D" parent="FruitRun"]
+position = Vector2(0,0)
+texture_filter = 1
+scale = Vector2(0.7,0.7)
+texture = ExtResource("FarmBag")
+visible = false
+z_index = 3
+
+[node name="Tree" type="Marker2D" parent="FruitRun"]
+position = Vector2(147,241)
+
+[node name="Kitchen" type="Marker2D" parent="FruitRun"]
+position = Vector2(423,262)
+
+[node name="ReturnBus" type="Marker2D" parent="FruitRun"]
+position = Vector2(568,303)
+
+[node name="PathPost" type="Line2D" parent="FruitRun"]
+points = PackedVector2Array(568,299,568,273)
+width = 4.0
+default_color = Color(0.33,0.25,0.18,1)
+
+[node name="BusWay" type="Polygon2D" parent="FruitRun"]
+polygon = PackedVector2Array(549,271,579,271,587,277,579,283,549,283)
+color = Color(0.65,0.47,0.28,1)
+
+[node name="BusStop" type="Label" parent="FruitRun"]
+offset_left = 551.0
+offset_top = 269.0
+offset_right = 584.0
+offset_bottom = 284.0
+text = "BUS"
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 10
+
+[node name="LowCluster" type="Sprite2D" parent="FruitRun"]
+position = Vector2(148,198)
+texture = ExtResource("Sprig")

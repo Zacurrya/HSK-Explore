@@ -18,6 +18,7 @@ func _near_janitor() -> bool:
 	return game.art.room == "hotel_corridor" and game.art.feet.distance_to(Vector2(448,232)) < 40
 
 func _near() -> bool:
+	if game.chapter.active and game.chapter.fruit.near(game)!="":return true
 	if game.chapter.ExpressTrip.authored(game):
 		return game.chapter.ExpressTrip.near(game)!=""
 	if game.chapter.near_resident() or game.chapter.arrival.near_cab(game):return true
@@ -124,7 +125,9 @@ func _update_interaction() -> void:
 		heading.point(target-game.art.feet,target.is_finite() and game.art.feet.distance_to(target)>36)
 	if game.action.visible:
 		var verb := "Interact"
-		if game.chapter.arrival.near_cab(game):verb="Board taxi"
+		var fruit_key: String = game.chapter.fruit.near(game)
+		if not fruit_key.is_empty():verb={"ReturnBus":"Catch the bus","Tree":"Pick a cluster","Kitchen":"Pack basket"}.get(fruit_key,"Choose fruit")
+		elif game.chapter.arrival.near_cab(game):verb="Board taxi"
 		elif game.chapter.near_resident():
 			verb=game.chapter.resident.get("verb","Talk") if game.art.feet.distance_to(Vector2(game.current.x,game.current.y))<46 else "Talk"
 		elif game.chapter.CityArrivals.handles(game.chapter):verb=game.chapter.CityArrivals.verb(game.chapter)
@@ -159,6 +162,10 @@ func _interact() -> void:
 	if not game.walking:
 		return
 	_update_interaction()
+	var fruit_key: String = game.chapter.fruit.near(game)
+	if not fruit_key.is_empty():
+		game.chapter.fruit.use(game,fruit_key)
+		return
 	if game.chapter.ExpressTrip.authored(game) and game.chapter.ExpressTrip.interact(game):
 		return
 	if game.chapter.near_resident():
