@@ -34,7 +34,11 @@ func prepare(host) -> void:
 			boss.at = [at.x,at.y]
 			boss.source = game.current.source
 			boss.native_actor = true
-			game.art.locations.set_actor_sheet(actor,preload("res://scripts/characters/traveller.gd").sheet(3,boss.look),42)
+			if actor.get_meta("authored_checkpoint_sprite",false):
+				game.current.x=at.x
+				game.current.y=at.y
+			else:
+				game.art.locations.set_actor_sheet(actor,preload("res://scripts/characters/traveller.gd").sheet(3,boss.look),42)
 	game.art.boss = boss
 
 func nearby_object() -> void:

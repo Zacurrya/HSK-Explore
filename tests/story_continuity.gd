@@ -51,6 +51,7 @@ func _test() -> void:
 	var earlier_attempts: int=game.book.attempts
 	var known: Array = game.book.records.keys()
 	_meet("huangshan_summit")
+	assert(preload("res://tests/helpers/pine_study_driver.gd").complete(game),"Required Pine Study did not open")
 	assert(_has_text("Jingdezhen"))
 	_continue()
 	preload("res://tests/road_recaps.gd").advance(game)

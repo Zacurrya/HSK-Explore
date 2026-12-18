@@ -4,7 +4,7 @@
 [ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
 [ext_resource type="Texture2D" uid="uid://eaaaabs7n0eh" path="res://assets/art/props/river_hotel.png" id="R2"]
 [ext_resource type="Texture2D" uid="uid://xtoob0one3u0" path="res://assets/art/characters/crowds/pudong_people.png" id="R3"]
-[ext_resource type="Texture2D" uid="uid://b87dmdkyuikro" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/local_residents.png" id="ManagerCast"]
 
 [sub_resource type="AtlasTexture" id="Atlas1"]
 atlas = ExtResource("R2")
@@ -570,20 +570,21 @@ color = Color(0.454902, 0.521569, 0.607843, 1)
 [node name="NPCs" type="Node2D" parent="." unique_id=1400690293]
 
 [node name="ManagerQiao" type="Node2D" parent="NPCs" unique_id=1718394077]
-position = Vector2(365, 285)
+position = Vector2(151, 312)
+metadata/authored_checkpoint_sprite = true
 metadata/dialogue_id = "boss.J-door"
 metadata/boss_actor = true
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/ManagerQiao" unique_id=2066616700]
 texture_filter = 1
-position = Vector2(-256, 18.5)
+position = Vector2(0, -31.5)
 scale = Vector2(0.65625, 0.65625)
-texture = ExtResource("Residents")
+texture = ExtResource("ManagerCast")
 region_enabled = true
-region_rect = Rect2(0, 1536, 64, 96)
+region_rect = Rect2(0, 1344, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/ManagerQiao" unique_id=1643257688 instance=ExtResource("InteractionBubble")]
-position = Vector2(-256, -21)
+position = Vector2(0, -65)
 kind = "orange"
 dialogue_id = "boss.J-door"
 room_keys = PackedStringArray()

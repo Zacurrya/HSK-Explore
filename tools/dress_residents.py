@@ -34,15 +34,18 @@ region_rect = Rect2(0, {96*n}, 64, 96)
    region=re.search(r'region_rect = Rect2\((\d+), (\d+), 128, 192\)',block)
    if region and 'scale = Vector2(' in block:
     if name=='Barista' and path.stem=='day_tea':n=19
-    if path.stem=='hotel_lobby':n=16
+    manager=path.stem=='hotel_lobby' and who=='ManagerQiao'
+    if manager:n=14 # capless hotel jacket on local_residents.png
     if int(region[2])==576 and n>=20 and int(region[1])<256:n=17
     block=block.replace(region[0],f'region_rect = Rect2({int(region[1])//2}, {96*n}, 64, 96)')
     block=re.sub(r'scale = Vector2\(([-.0-9]+), ([-.0-9]+)\)',lambda m:f'scale = Vector2({2*float(m[1])}, {2*float(m[2])})',block)
-    block=block.replace(f'ExtResource("{crowd[1]}")','ExtResource("Residents")')
+    block=block.replace(f'ExtResource("{crowd[1]}")','ExtResource("ManagerCast")' if manager else 'ExtResource("Residents")')
   out.append('[node '+block)
  new=''.join(out)
  if new==s:continue
- if 'id="Residents"' not in s:
+ if 'ExtResource("ManagerCast")' in new and 'id="ManagerCast"' not in s:
+  new=new.replace('\n','\n\n[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/local_residents.png" id="ManagerCast"]\n',1)
+ if 'ExtResource("Residents")' in new and 'id="Residents"' not in s:
   new=new.replace('\n','\n\n[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]\n',1)
  for key in crowds:
   if f'ExtResource("{key}")' in new:continue

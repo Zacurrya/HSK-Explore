@@ -80,6 +80,7 @@ func _test() -> void:
 	# Together with the upcoming two checkpoint answers, meet the 3-answer retry interval.
 	game.book.grade("三",true,"J-kiln_courtyard")
 	_meet(TEA)
+	assert(preload("res://tests/helpers/pine_study_driver.gd").complete(game),"Required Pine Study did not open")
 	_button("Continue")
 	for i in 2:
 		var field := root.gui_get_focus_owner() as LineEdit
