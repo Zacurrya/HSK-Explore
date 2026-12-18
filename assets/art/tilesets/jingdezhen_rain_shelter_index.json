@@ -1,0 +1,25 @@
+{
+  "cell_size": 32,
+  "columns": 16,
+  "rows": 12,
+  "spacing": 0,
+  "margin": 0,
+  "families": [
+    {"name": "asphalt", "cells": [{"row": 0, "columns": [0, 7]}, {"row": 8, "columns": [0, 7]}, {"row": 11, "columns": [12, 15]}], "intended_use": "Repeatable road surface."},
+    {"name": "paving", "cells": [{"row": 0, "columns": [8, 11]}, {"row": 4, "columns": [8, 11]}, {"row": 7, "columns": [12, 15]}, {"row": 11, "columns": [0, 7]}], "intended_use": "Shelter apron and walkable paved floor."},
+    {"name": "gravel", "cells": [{"row": 0, "columns": [12, 15]}, {"row": 4, "columns": [12, 15]}, {"row": 8, "columns": [12, 15]}, {"row": 11, "columns": [8, 11]}], "intended_use": "Roadside shoulder and drainage verge."},
+    {"name": "water", "cells": [{"row": 1, "columns": [0, 1]}, {"row": 5, "columns": [8, 11]}, {"row": 9, "columns": [0, 7]}], "intended_use": "Wet ground and runoff accents."},
+    {"name": "puddle", "cells": [{"row": 1, "columns": [2, 3]}, {"row": 5, "columns": [12, 15]}, {"row": 9, "columns": [8, 11]}], "intended_use": "Rain puddles placed over the road and shelter apron."},
+    {"name": "curb", "cells": [{"row": 1, "columns": [4, 7]}, {"row": 5, "columns": [0, 7]}, {"row": 7, "columns": [8, 11]}, {"row": 9, "columns": [12, 15]}], "intended_use": "Raised edge between road, verge, and shelter floor."},
+    {"name": "timber", "cells": [{"row": 1, "columns": [8, 11]}, {"row": 4, "columns": [0, 7]}, {"row": 6, "columns": [12, 15]}, {"row": 8, "columns": [8, 11]}, {"row": 10, "columns": [12, 15]}], "intended_use": "Shelter deck and bench material."},
+    {"name": "roof", "cells": [{"row": 2, "columns": [0, 7]}, {"row": 3, "columns": [0, 7]}, {"row": 7, "columns": [0, 7]}], "intended_use": "Shelter roof repeat tiles and fascia."},
+    {"name": "support_posts", "cells": [{"row": 2, "columns": [8, 11]}, {"row": 3, "columns": [8, 11]}, {"row": 6, "columns": [0, 7]}, {"row": 10, "columns": [8, 11]}], "intended_use": "Vertical posts supporting the shelter roof."},
+    {"name": "screen", "cells": [{"row": 1, "columns": [12, 15]}, {"row": 2, "columns": [12, 15]}, {"row": 3, "columns": [12, 15]}, {"row": 6, "columns": [8, 11]}, {"row": 10, "columns": [0, 7]}], "intended_use": "Shelter wind screens and wall panels."}
+  ],
+  "props": {
+    "source": "assets/art/props/jingdezhen/rain_shelter_props.png",
+    "size": [256, 160],
+    "intended_use": "Standalone truck, parked mopeds, shelter sign, and bench sprites."
+  },
+  "construction_note": "This kit supplies repeatable fill surfaces; the Jingdezhen shelter scene authors its unique roof edges, screen ends, collision boundaries, and road layout as native scene nodes."
+}
