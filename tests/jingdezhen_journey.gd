@@ -208,6 +208,8 @@ func _transfer(index: int, backwards: bool) -> void:
 		await game.chapter.station_arrival_view.finished
 		await create_timer(.7).timeout
 	_check(game.chapter.stage==dest,"Failed to transfer from "+here+" to "+dest)
+	if dest=="road_jingdezhen" and game.chapter.stage==dest:
+		_check(await preload("res://tests/helpers/shelter_opening_driver.gd").complete(game),"Read the rain onset thought before riding")
 	if game.chapter.stage==dest and backwards:
 		var spawn: Vector2 = game.art.locations.current.get_node("SpawnPoints/FromNext").position
 		_check(game.art.feet==spawn,"Return spawn at "+dest)
@@ -261,6 +263,7 @@ func _test() -> void:
 		game.chapter.hud()
 		_check(game.chapter.stage==room and game.art.feet==_arrival_position(room),room+": old save")
 	game.chapter.enter(ROOMS[0])
+	_check(await preload("res://tests/helpers/shelter_opening_driver.gd").complete(game),"Rain opening returns to riding")
 	for i in range(9):
 		if game.chapter.stage!=ROOMS[i]:
 			break

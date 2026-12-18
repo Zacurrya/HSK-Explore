@@ -16,6 +16,7 @@ const RAIN_SHELTER := "road_jingdezhen_shelter" # Preserve older checkpoint IDs.
 const RAIN_DEPARTURE := "road_jingdezhen_departure"
 const RAIN_DONE := "jingdezhen_rain_shelter_done"
 const RainMoped := preload("res://scripts/chapter_06_jingdezhen/rain_moped_stop.gd")
+var rain_shelter_weather := preload("res://scripts/chapter_06_jingdezhen/rain_shelter_weather.gd").new()
 const HSR_ARRIVALS := {
 	"gate_pair": preload("res://scenes/chapter_02_shanghai/cinematics/hongqiao_arrival.tscn"),
 	"suzhou_station": preload("res://scenes/chapter_03_suzhou/cinematics/suzhou_station_arrival.tscn"),
@@ -254,10 +255,14 @@ func enter(id: String, restoring := false, from_previous := false) -> void:
 			a.feet = Vector2(p[0],p[1])
 		else:
 			a.feet = Vector2(45,265)
+	var under_rain: bool = id==RAIN_APPROACH or (id==RAIN_SHELTER and not _heard_shelter())
 	if game.stop==game.book.route.stops.size() and id!="bed":
-		if is_instance_valid(game.rain_audio):
+		if is_instance_valid(game.rain_audio) and game.rain_audio!=rain_shelter_weather.player:
 			game.rain_audio.stop()
-		if not game.regional_audio.enter(game,a.room,int(data.get("chapter",0))):
+		if under_rain:
+			if not game.music.playing or game.music.stream.resource_path!="res://assets/audio/music/music_rain_loop.wav":
+				game._music("rain")
+		elif not game.regional_audio.enter(game,a.room,int(data.get("chapter",0))):
 			var music := "maglev" if a.room=="day_train" else "arrival"
 			if a.room in ExpressTrip.ROOMS:
 				music = "canal"
@@ -291,12 +296,9 @@ func enter(id: String, restoring := false, from_previous := false) -> void:
 		var rain_field = a.locations.current.get_node_or_null("Environment/RainField")
 		if rain_field != null:
 			rain_field.visible = id == RAIN_APPROACH
-	if id == RAIN_APPROACH or (id == RAIN_SHELTER and not _heard_shelter()):
-		game._start_road_rain()
-		if id == RAIN_SHELTER:
-			game.rain_audio.volume_db = -31.0
-	elif previous_stop in [RAIN_APPROACH, RAIN_SHELTER, RAIN_DEPARTURE] and is_instance_valid(game.rain_audio):
-		game.rain_audio.stop()
+	rain_shelter_weather.apply(game,"outside" if id==RAIN_APPROACH else ("roof" if under_rain else ""))
+	if rain_shelter_weather.opening(self,restoring):
+		return
 	if restoring and not game.is_scene_preview() and ROAD_RECAPS.has(id) and game.book.file.get_value("road_recaps","pending","")==id:
 		_road_recap(true)
 	elif id==suzhou.AFTERGLOW:
@@ -582,8 +584,7 @@ func _accept_moped() -> void:
 func _finish_rain_shelter() -> void:
 	game.book.file.set_value("book",RAIN_DONE,true)
 	game.book.save()
-	if is_instance_valid(game.rain_audio):
-		game.rain_audio.stop()
+	rain_shelter_weather.apply(game,"")
 	hud()
 
 func _moped_checkpoint() -> void:

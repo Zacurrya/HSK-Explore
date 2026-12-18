@@ -54,6 +54,8 @@ func _run() -> void:
 	var wins := 0
 	while not seen.has(game.chapter.stage):
 		var stage: String = game.chapter.stage
+		if stage=="road_jingdezhen":
+			assert(await preload("res://tests/helpers/shelter_opening_driver.gd").complete(game))
 		seen[stage] = true
 		assert(game.art.riding_moped==(bool(game.chapter.data.get("road",false)) and stage!="road_jingdezhen_departure"),stage+": vehicle state follows route data")
 		if stage=="road_jingdezhen_shelter":

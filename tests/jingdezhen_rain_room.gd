@@ -50,7 +50,27 @@ func _run() -> void:
 	else:
 		game.chapter.enter(EXTERIOR)
 		await process_frame
-	assert(game.art.riding_moped and game.walking)
+	assert(game.art.riding_moped and not game.walking)
+	var outdoor: AudioStreamOggVorbis=game.rain_audio.stream
+	assert(outdoor.resource_name=="JingdezhenOutdoorRain" and outdoor.loop and game.rain_audio.playing)
+	assert(game.art.locations.current.get_node("Environment/RainField").visible)
+	assert(not game.book.file.get_value("book","jingdezhen_weather_opening_seen",false),"Rain must start first")
+	for frame in 100:
+		if game.book.file.get_value("book","jingdezhen_weather_opening_seen",false):break
+		await create_timer(.025).timeout
+	assert(game.rain_audio.get_playback_position()>=.5,"The rain stream must be playing for at least half a second before the thought")
+	var thought_seen:=false
+	for label in game.ui.find_children("*","Label",true,false):
+		if "That came on fast." in label.text:
+			thought_seen=true
+			var thought_top: CanvasItem=label
+			while thought_top.get_parent()!=game.ui:
+				thought_top=thought_top.get_parent()
+			assert(thought_top.z_index>game.art.locations.current.get_node("Environment/RainField").z_index,"Rain may not cover thought text")
+	assert(thought_seen and not game.walking,"Player thought precedes the playable ride")
+	await _shot("00-rain-thought")
+	assert(_button("Continue"))
+	assert(game.walking)
 	game._interact()
 	assert(game.chapter.stage==EXTERIOR,"A distant waypoint cannot open the shelter")
 	var road:Node2D=game.art.locations.current
@@ -89,7 +109,9 @@ func _run() -> void:
 	await _in_stage(SHELTER)
 	assert(game.art.room=="jingdezhen_rain_interior" and game.walking and not game.art.riding_moped)
 	assert(not game.book.records.has("下雨"))
-	assert(game.rain_audio.playing and game.rain_audio.volume_db<=-30)
+	var roof:AudioStreamOggVorbis=game.rain_audio.stream
+	assert(game.rain_audio.playing and roof.loop and roof.resource_name=="JingdezhenRoofRain")
+	assert(outdoor.packet_sequence!=roof.packet_sequence,"Outdoors and roof patter must be distinct recordings")
 	assert(game.art.locations.current.get_node("NPCs").get_child_count()==3)
 	assert(not game.art.locations.current.has_node("Environment/RainField"))
 	assert(not game.art.locations.current.has_node("Environment/ParkedMopedA"))
@@ -102,6 +124,7 @@ func _run() -> void:
 	game._interact()
 	await _in_stage(EXTERIOR)
 	assert(not game.art.riding_moped and game.art.feet.distance_to(pulled_in)<12.0)
+	assert(game.walking and game.rain_audio.playing and game.rain_audio.stream.resource_name=="JingdezhenOutdoorRain")
 	assert(not game.book.file.get_value("book",DONE,false))
 	game._interact()
 	await _in_stage(SHELTER)
@@ -122,7 +145,7 @@ func _run() -> void:
 	await _in_stage(DEPARTURE)
 	assert(not game.art.riding_moped and game.art.feet.distance_to(pulled_in)<12.0)
 	assert(not game.art.locations.current.get_node("Environment/RainField").visible)
-	assert(not game.rain_audio.playing)
+	assert(not is_instance_valid(game.rain_audio) or not game.rain_audio.playing)
 	assert(game.art.locations.current.get_node("NPCs").get_child_count()==0)
 	var same_moped:Sprite2D=game.art.locations.current.get_node("Environment/ParkedPlayerMoped")
 	assert(same_moped.visible and same_moped.position==original_spot and same_moped.texture==game.art.PlayerMoped.VEHICLE)

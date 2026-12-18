@@ -111,6 +111,8 @@ func _test() -> void:
 			if entry[2]=="road_jingdezhen":
 				var rain := trip.art.locations.current.get_node("Environment/RainField") as Node2D
 				assert(trip.art.riding_moped and rain != null and rain.visible and rain.z_index>5)
+				assert(trip.walking and not trip.book.file.get_value("book","jingdezhen_weather_opening_seen",false))
+				assert(trip.rain_audio.playing and trip.rain_audio.stream.resource_name=="JingdezhenOutdoorRain")
 				var before_raining: float = rain.elapsed
 				await create_timer(.1).timeout
 				assert(rain.elapsed>before_raining)

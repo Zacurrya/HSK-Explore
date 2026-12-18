@@ -1,22 +1,35 @@
 # Jingdezhen rain road
 
-A fresh exterior art pass: wet slate tarmac, mossy verge and retaining
-walls, drain, darker concrete bay, truck, foliage, a small stone shelter
-with amber door lamp and a separate foothills/kiln panorama. It uses one
-slate–moss–amber palette, nearest filtering, native 32 px TileMapLayers,
-portable sprite assets and physical collision. The interior is unchanged.
-This is a fictional stop, using [Jingdezhen's regional kiln
-landscape](https://whc.unesco.org/en/list/1765/) as inspiration, not a
-reconstruction of a particular roadside building.
+The road keeps the existing slate tarmac, mossy verge, drain, dark
+concrete bay and separate foothills/kiln panorama. The shelter is a
+straight-on concrete elevation, with a central doorway and a thin,
+level corrugated eave. Only the nearby pull-off dressing was replaced:
+a gray utility van sits on its own footprint, with a low bench,
+two bollards and a wheel stop. The interior and mountains are unchanged.
+This is a fictional stop, inspired by [Jingdezhen's regional kiln
+landscape](https://whc.unesco.org/en/list/1765/), not a reconstruction of
+one building.
 
-The production prop sheet and separate backdrop were made with built-in
-image generation (matching muted 16-bit Jiangxi foothills, simple
-gray-brick/corrugated shelter, light tarp truck, camphor foliage, steel
-rail and mossy retaining wall), cropped to tightly keyed prop regions,
-and reduced onto the game's pixel grid. The backdrop deliberately has
-no baked rain. Heavy rain is visible over the tarmac only while it is
-actually raining. It stops after the weather conversation, while the
-road surfaces and puddles remain wet.
+The elevation and separate pull-off sheet were authored with built-in
+image generation, keyed to transparency and placed at native scale as
+individual Sprite2D regions. The background has no baked-in rain.
+Heavy rain visibly starts when the rider reaches this stretch; after
+about 0.82 seconds of rain the player thinks they need somewhere dry,
+then resumes driving. This short story beat is once per campaign save,
+not a lesson or a requirement of Scene Preview.
+
+The open-air effect is a stereo wash with separate hard-surface taps,
+synthesized specifically for this game. The roof effect was made from
+the project's existing Pudong window recording
+(`assets/audio/sfx/window_rain.wav`, added in `918be2e`), with a
+short seam splice and a rolloff for the covered acoustic. These are
+different Ogg streams, not two volume settings on the same stream;
+the 0.24-second doorway fade swaps them in either direction. The
+existing rain music remains a separate soundtrack. The ambient SFX
+stops after the weather conversation, while the tarmac stays wet.
+`tools/recipes/jingdezhen_rain_audio.py --out <scratch directory>`
+re-creates both loops and refuses to overwrite existing files. No
+third-party recordings were added.
 
 Pull into the shelter bay, **Park moped**, and walk through the door.
 The moped beside the steps is the same shared vehicle atlas as the one
