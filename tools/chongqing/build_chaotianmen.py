@@ -33,6 +33,7 @@ COLLISIONS = {
     'Supper':(1423,437,1508,512),'PortDepot':(64,430,128,505),
     'PortLamp':(140,435,159,503),'Bench':(1572,530,1664,563),
     'LowerTree':(1867,445,1911,511),'Books':(422,435,485,504),
+    'QuayParapetFoot':(0,592,2048,608),
     'WestBollards':(295,566,413,604),'EastBollards':(1264,566,1382,604)
 }
 WALK = {'Station':(16,244,881,317),'Confluence':(1102,246,2032,317),'Quay':(16,506,2032,594)}
@@ -41,10 +42,11 @@ for n,t in enumerate(STAIRS):
 PATROL = {'Buyer':(600,236),'HillWalker':(1622,231),'Messenger':(293,496),'Stroller':(1537,490)}
 
 
-def layer(name,cells,z=0):
+def layer(name,cells,z=0,dy=0):
     raw=b'\x00\x00'+b''.join(pack('<6h',x,y,0,col,row,0) for (x,y),(col,row) in sorted(cells.items()))
+    placement=f"position = Vector2(0, {dy})\n" if dy else ""
     return f'''[node name="{name}" type="TileMapLayer" parent="Environment"]
-z_index = {z}
+{placement}z_index = {z}
 texture_filter = 1
 tile_set = ExtResource("T")
 tile_map_data = PackedByteArray("{b64encode(raw).decode()}")
@@ -54,7 +56,7 @@ tile_map_data = PackedByteArray("{b64encode(raw).decode()}")
 
 def floors():
     rng=Random(873)
-    floor,wall,steps,balcony,ivy,water={},{},{},{},{},{}
+    floor,wall,steps,balcony,ivy,water,quayrail={},{},{},{},{},{},{}
     for x in range(64):
         for y in range(7,10):
             floor[x,y]=(rng.randrange(4)+(0 if x<28 else 4),0)
@@ -65,7 +67,8 @@ def floors():
         for y in [19,20]:water[x,y]=(rng.randrange(4)+(4 if x>44 else 0),4)
         if x<13:floor[x,8]=(4 if x!=3 else 5,1)
         if x>=28:wall[x,6]=(0 if x==28 else 2 if x==63 else 1,3)
-        balcony[x,19]=(0 if x==0 else 2 if x==63 else 1,3)
+        # Keep each post on the last row of *dry masonry*, not the first water row.
+        quayrail[x,18]=(0 if x==0 else 2 if x==63 else 1,3)
         flight=next((s for s in STAIRS if s<=x<s+5),None)
         if flight is not None:
             for y in range(10,15):steps[x,y]=(7 if y==12 else 6,1)
@@ -78,7 +81,7 @@ def floors():
                 balcony[x,10]=(0 if x-6 in STAIRS else 2 if x+2 in STAIRS else 1,3)
                 if x in (0,1,10,11,24,25,26,27,28,29,30,31,32,40,41,42,50,51,60,61,62,63):
                     ivy[x,11]=(rng.randrange(4,8),3)
-    return layer('Water',water)+layer('Paving',floor)+layer('Masonry',wall)+layer('StoneSteps',steps)+layer('Balustrades',balcony,3)+layer('TrailingVines',ivy)
+    return layer('Water',water)+layer('Paving',floor)+layer('Masonry',wall)+layer('StoneSteps',steps)+layer('Balustrades',balcony,3)+layer('QuayFrontGuard',quayrail,3,-8)+layer('TrailingVines',ivy)
 
 
 def sprite(name,tex,x,y,props='',parent='Environment'):

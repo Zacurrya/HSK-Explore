@@ -86,7 +86,7 @@ STREETS={
     "hongyadong_river":{
         "pavement":[(0,216,1152,272),(0,335,1152,427)],
         "roads":[(0,272,1152,335)],
-        "walks":[(20,214,1131,273),(590,258,682,347),(20,332,1131,421)],
+        "walks":[(20,214,1131,273),(590,258,682,347),(20,332,1131,418)],
         "spawns":{"from_upper":(116,245),"from_walk":(1102,398)},
         "exits":{"to_upper":(83,242),"to_walk":(1108,407)},
         "hooks":{"RevealPoint":(757,387),"safe_crossing":(635,303),"bridge_sketch":(1041,373)},
@@ -469,7 +469,8 @@ def jiabin(s):
         if i in (1,3,4) and s0>22:
             roof(s,f"DetachedUpperRoof{i}",x-20,s0+4,w*.75,21,-1,"grand")
     brick_wall(s,"QuayRetainingFoot",576,438,1160,38,13)
-    rail(s,"QuaysideGuardPosts",8,1145,422)
+    # Set back from the coping: a full strip of stone is visible underneath the posts.
+    rail(s,"QuaysideGuardPosts",8,1145,414)
     for lo,hi in ((6,588),(684,1146)):
         rail(s,"RiversideRoadGuard"+str(lo),lo,hi,337)
         rail(s,"HongyaFacadeCurb"+str(lo),lo,hi,272)

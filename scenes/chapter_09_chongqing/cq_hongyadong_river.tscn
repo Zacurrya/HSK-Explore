@@ -7,11 +7,10 @@
 [ext_resource type="PackedScene" path="res://scenes/chapter_09_chongqing/parts/hongyadong_river_skyline.tscn" id="Skyline"]
 [ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="CqFont"]
 [ext_resource type="TileSet" path="res://assets/tilesets/yuzhong.tres" id="Yuzhong"]
+[ext_resource type="PackedScene" path="res://scenes/chapter_09_chongqing/parts/river_direction_post.tscn" id="Sign"]
 [ext_resource type="Texture2D" path="res://assets/art/props/chongqing_streets/yuzhong.png" id="Frontage"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Crowd"]
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="Prompt"]
-
-[ext_resource type="PackedScene" path="res://scenes/chapter_09_chongqing/parts/river_direction_post.tscn" id="Sign"]
 
 [sub_resource type="StyleBoxFlat" id="Plaque"]
 content_margin_left = 3.0
@@ -37,13 +36,13 @@ size = Vector2(590, 59)
 size = Vector2(470, 59)
 
 [sub_resource type="RectangleShape2D" id="Ledge5"]
-size = Vector2(20, 89)
+size = Vector2(20, 86)
 
 [sub_resource type="RectangleShape2D" id="Ledge6"]
-size = Vector2(21, 89)
+size = Vector2(21, 86)
 
 [sub_resource type="RectangleShape2D" id="Ledge7"]
-size = Vector2(1152, 91)
+size = Vector2(1152, 94)
 
 [sub_resource type="RectangleShape2D" id="Ledge8"]
 size = Vector2(20, 10)
@@ -470,10 +469,16 @@ metadata/manual_prompt = true
 [node name="from_upper" type="Marker2D" parent="SpawnPoints"]
 position = Vector2(116, 245)
 
+[node name="from_walk" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(1102, 398)
+
 [node name="Exits" type="Node2D" parent="."]
 
 [node name="to_upper" type="Marker2D" parent="Exits"]
 position = Vector2(83, 242)
+
+[node name="to_walk" type="Marker2D" parent="Exits"]
+position = Vector2(1108, 407)
 
 [node name="EncounterAnchors" type="Node2D" parent="."]
 
@@ -519,19 +524,19 @@ position = Vector2(917.0, 302.5)
 shape = SubResource("Ledge4")
 
 [node name="Boundary5" type="StaticBody2D" parent="Collisions"]
-position = Vector2(10.0, 376.5)
+position = Vector2(10.0, 375.0)
 
 [node name="Shape" type="CollisionShape2D" parent="Collisions/Boundary5"]
 shape = SubResource("Ledge5")
 
 [node name="Boundary6" type="StaticBody2D" parent="Collisions"]
-position = Vector2(1141.5, 376.5)
+position = Vector2(1141.5, 375.0)
 
 [node name="Shape" type="CollisionShape2D" parent="Collisions/Boundary6"]
 shape = SubResource("Ledge6")
 
 [node name="Boundary7" type="StaticBody2D" parent="Collisions"]
-position = Vector2(576.0, 466.5)
+position = Vector2(576.0, 465.0)
 
 [node name="Shape" type="CollisionShape2D" parent="Collisions/Boundary7"]
 shape = SubResource("Ledge7")
@@ -565,9 +570,3 @@ position = Vector2(1069.0, 353.0)
 
 [node name="Shape" type="CollisionShape2D" parent="Collisions/Boundary12"]
 shape = SubResource("Ledge12")
-
-[node name="to_walk" type="Marker2D" parent="Exits"]
-position = Vector2(1108, 407)
-
-[node name="from_walk" type="Marker2D" parent="SpawnPoints"]
-position = Vector2(1102, 398)
