@@ -2,7 +2,7 @@
   "welcome": {
     "area": "day_welcome",
     "room": "T2  •  M ARRIVALS",
-    "objective": "Ask the guide about your bottle",
+    "objective": "Meet the arrivals guide",
     "spawn": [
       59,
       294
@@ -42,25 +42,15 @@
         "Welcome!"
       ],
       [
-        "say",
-        "ARRIVALS GUIDE",
-        "Filled your bottle? Keep it handy. The escalator and lift both lead to the passport desks. Baggage comes after that."
-      ],
-      [
         "words",
         "水",
         "瓶",
         "水瓶"
       ],
       [
-        "say",
-        "ARRIVALS GUIDE",
-        "The contents come first. Water, then bottle."
-      ],
-      [
         "recall",
         "瓶",
-        "Which part of the word means bottle?"
+        "Type the Mandarin word for “bottle”."
       ]
     ],
     "next": "passage"

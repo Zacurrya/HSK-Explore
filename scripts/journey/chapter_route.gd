@@ -2,6 +2,8 @@ extends RefCounted
 ## Each stop owns its arrival, walking objective and interaction sequence.
 const ExpressTrip := preload("res://scripts/chapter_03_suzhou/express_trip.gd")
 const Lessons := preload("res://scripts/ui/lesson_cards.gd")
+const PineStudy := preload("res://scripts/shared/story/pine_study.gd")
+const GateCrossing := preload("res://scripts/chapter_02_shanghai/garden_gate_crossing.gd")
 const Sequence := preload("res://scripts/journey/lesson_sequence.gd")
 var terminal_transfer := preload("res://scripts/chapter_01_arrival/terminal_transfer.gd").new()
 var arrival := preload("res://scripts/chapter_03_suzhou/station_arrival.gd").new()
@@ -86,7 +88,7 @@ func near_resident() -> bool:
 	return _near_activity_inviter()
 
 func _near_activity_inviter() -> bool:
-	if not resident.has("activity") or Residents.spoken_cleared(game.book,resident):return false
+	if (not resident.has("activity") and not resident.has("study")) or Residents.spoken_cleared(game.book,resident):return false
 	var actor = game.art.locations.required_actor
 	return is_instance_valid(actor) and game.art.feet.distance_to(game.art.locations.dialogue_position(actor))<46
 
@@ -98,7 +100,9 @@ func _meet_resident() -> void:
 		return
 	resident_open=true
 	game._clear()
-	if resident.has("activity") and not Residents.spoken_cleared(game.book,resident):
+	if resident.has("study") and not Residents.spoken_cleared(game.book,resident):
+		PineStudy.open(game,resident.study,_start_resident_lesson)
+	elif resident.has("activity") and not Residents.spoken_cleared(game.book,resident):
 		var activity = preload("res://scenes/chapter_04_hangzhou/parts/activities.tscn").instantiate()
 		game.ui.add_child(activity)
 		activity.begin(game,resident.activity,_start_resident_lesson)
@@ -733,6 +737,8 @@ func run(beats: Array, index: int, done: Callable) -> void:
 		return
 	var a = game.art
 	match beat[0]:
+		"gate_crossing": GateCrossing.play(game,next)
+		"pine_study": PineStudy.open(game,beat[1],next)
 		"tower_rehearsal": wuhan_finale.rehearse(game,beat[1],next)
 		"river_crossing":
 			game._clear()

@@ -6,6 +6,9 @@ func enter(chapter, stage: String) -> void:
 	var scene: Node = chapter.game.art.locations.current
 	if not is_instance_valid(scene):
 		return
+	if stage in ["potters_room","potters_morning","kiln_courtyard"]:
+		var page = scene.get_node_or_null("Environment/SketchAtWen" if stage=="kiln_courtyard" else "Environment/SketchUnderCup")
+		if page:page.show_ink(chapter.game.book.file.get_value(SECTION,"mountain_pencil_v1",[]))
 	if stage in ["potters_room", "potters_morning"]:
 		var save = chapter.game.book.file
 		var placed := bool(save.get_value(SECTION, "sketch_placed", false))

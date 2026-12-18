@@ -64,7 +64,8 @@ func tick(delta: float) -> void:
 	if stick.length()>0.25:
 		direction += stick
 	direction += Vector2(int(Input.is_key_pressed(KEY_D))-int(Input.is_key_pressed(KEY_A)),int(Input.is_key_pressed(KEY_S))-int(Input.is_key_pressed(KEY_W)))
-	if direction != Vector2.ZERO:
+	var manual_steering:bool=direction!=Vector2.ZERO
+	if manual_steering:
 		game.art.day.walks.path.clear()
 		corridor_detour.clear()
 		game.destination = Vector2.ZERO
@@ -275,8 +276,11 @@ func tick(delta: float) -> void:
 		game._night_price_guest()
 		return
 	game._update_interaction()
-	if direction != Vector2.ZERO and game.get_viewport().gui_get_focus_owner() != null:
-		game.get_viewport().gui_get_focus_owner().release_focus()
+	# A waypoint against an NPC can keep requesting motion even when the
+	# traveller is stationary. It must not cancel the HUD tap between down/up.
+	var focused=game.get_viewport().gui_get_focus_owner()
+	if manual_steering and focused!=null and not (focused is BaseButton and focused.button_pressed):
+		focused.release_focus()
 
 func handle_input(event: InputEvent) -> void:
 	if not game.walking and not game.fade.busy and is_instance_valid(game.chat_primary):

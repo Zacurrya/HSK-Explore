@@ -64,6 +64,8 @@ static func walk_and_talk(game) -> bool:
 	return true
 
 static func do_activity(game) -> void:
+	if game.ui.has_node("PineStudy"):
+		preload("res://tests/helpers/pine_study_driver.gd").complete(game)
 	var activity = game.ui.get_node_or_null("Activities")
 	if activity:
 		match activity.kind:

@@ -1,6 +1,7 @@
 extends SceneTree
 ## Test the actual world, foot solver, dialogue cards and transitions in a fresh profile.
 ## PUDONG_TEST=1 XDG_DATA_HOME=$(mktemp -d) godot --headless --script tests/huangshan_journey.gd
+const ArrivalDriver := preload("res://tests/helpers/city_arrival_driver.gd")
 const ROOMS := ["road_huangshan","huangshan_lodge","huangshan_trailhead","huangshan_shelter","huangshan_clinic","huangshan_summit","road_river_descent","road_jingdezhen","road_jingdezhen_shelter","road_jingdezhen_departure","ceramics_district"]
 const ANSWERS := {"lodge_cook":"热","forecast_attendant":"冷","unwell_guest":"喝","clinic_receptionist":"热","ridge_artist":"看"}
 # Cross every flight, not just the shortest path to the next door.
@@ -208,6 +209,7 @@ func _transfer(index: int, backwards: bool) -> void:
 		_button("Continue") # old/seeded save: model before recall
 		if _button("水"): _button("Continue")
 	if here=="huangshan_summit" and not backwards:
+		preload("res://tests/helpers/pine_study_driver.gd").complete(game)
 		_check(_button("Continue"),"Keeper opens checkpoint")
 		while _button("Continue"):
 			pass
@@ -220,6 +222,15 @@ func _transfer(index: int, backwards: bool) -> void:
 	await create_timer(.75).timeout
 	if is_instance_valid(game.chapter.station_arrival_view):
 		await game.chapter.station_arrival_view.finished
+		await create_timer(.72).timeout
+	# Later campaign revisions added a playable parking bay and walk-in between these two named stops.
+	if not backwards and game.chapter.stage!=dest and game.chapter.CityArrivals.handles(game.chapter) and game.chapter.data.get("next","")==dest:
+		if game.art.riding_moped:
+			_check(ArrivalDriver.park(game,control=="stick"),"Park at "+str(game.chapter.stage))
+		_check(ArrivalDriver.walk_in(game,control=="stick"),"Walk into "+dest)
+		if is_instance_valid(game.chapter.station_arrival_view):
+			game.chapter.station_arrival_view.skip_shot.call_deferred()
+			await game.chapter.station_arrival_view.finished
 		await create_timer(.72).timeout
 	_check(game.chapter.stage==dest,"Failed to transfer from "+here+" to "+dest)
 	if dest=="road_jingdezhen" and game.chapter.stage==dest:

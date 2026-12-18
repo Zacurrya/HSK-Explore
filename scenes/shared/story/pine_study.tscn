@@ -1,0 +1,252 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/shared/story/pine_study.gd" id="Study"]
+[ext_resource type="Script" path="res://scripts/shared/story/field_ink.gd" id="Ink"]
+[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="Font"]
+[ext_resource type="Texture2D" path="res://assets/art/props/wuhan_tower_overlook.png" id="Overlook"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/story/lin_tao.png" id="Tao"]
+[sub_resource type="AtlasTexture" id="Window"]
+atlas = ExtResource("Overlook")
+region = Rect2(120,0,185,64)
+[sub_resource type="AtlasTexture" id="Teacher"]
+atlas = ExtResource("Residents")
+region = Rect2(0,2784,64,70)
+[sub_resource type="AtlasTexture" id="TaoPhoto"]
+atlas = ExtResource("Tao")
+region = Rect2(0,0,128,140)
+[node name="PineStudy" type="Control"]
+offset_right = 640
+offset_bottom = 360
+mouse_filter = 0
+focus_mode = 2
+script = ExtResource("Study")
+
+[node name="Mat" type="ColorRect" parent="."]
+offset_left = 0
+offset_top = 0
+offset_right = 640
+offset_bottom = 360
+mouse_filter = 2
+color = Color(0.075,0.173,0.192,1)
+
+[node name="Cup" type="TextureRect" parent="."]
+visible = false
+offset_left = 143
+offset_top = 46
+offset_right = 497
+offset_bottom = 265
+mouse_filter = 2
+texture_filter = 1
+expand_mode = 1
+
+[node name="Lens" type="Control" parent="."]
+visible = false
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+
+[node name="Brass" type="ColorRect" parent="Lens"]
+offset_left = 496
+offset_top = 83
+offset_right = 615
+offset_bottom = 184
+mouse_filter = 2
+color = Color(0.62,0.529,0.376,1)
+
+[node name="Zoom" type="TextureRect" parent="Lens"]
+offset_left = 500
+offset_top = 87
+offset_right = 611
+offset_bottom = 180
+mouse_filter = 2
+texture_filter = 1
+expand_mode = 1
+
+[node name="Sketch" type="Control" parent="."]
+visible = false
+offset_left = 0
+offset_top = 0
+offset_right = 0
+offset_bottom = 0
+mouse_filter = 2
+
+[node name="Sky" type="ColorRect" parent="Sketch"]
+offset_left = 20
+offset_top = 64
+offset_right = 294
+offset_bottom = 246
+mouse_filter = 2
+color = Color(0.545,0.655,0.643,1)
+
+[node name="Clouds" type="TextureRect" parent="Sketch/Sky"]
+offset_right = 274
+offset_bottom = 182
+expand_mode = 1
+mouse_filter = 2
+texture_filter = 1
+[node name="Pine" type="TextureRect" parent="Sketch"]
+offset_left = 31
+offset_top = 68
+offset_right = 286
+offset_bottom = 244
+mouse_filter = 2
+texture_filter = 1
+expand_mode = 1
+
+[node name="Shadow" type="ColorRect" parent="Sketch"]
+offset_left = 323
+offset_top = 82
+offset_right = 616
+offset_bottom = 246
+mouse_filter = 2
+color = Color(0.055,0.125,0.141,1)
+
+[node name="Page" type="ColorRect" parent="Sketch"]
+offset_left = 318
+offset_top = 76
+offset_right = 610
+offset_bottom = 240
+mouse_filter = 2
+color = Color(0.914,0.875,0.745,1)
+
+[node name="Shelf" type="TextureRect" parent="."]
+visible = false
+offset_left = 0
+offset_top = 28
+offset_right = 640
+offset_bottom = 263
+mouse_filter = 2
+texture_filter = 1
+expand_mode = 1
+
+[node name="Slip" type="ColorRect" parent="."]
+visible = false
+offset_left = 26
+offset_top = 220
+offset_right = 115
+offset_bottom = 258
+mouse_filter = 2
+color = Color(0.914,0.875,0.745,1)
+
+[node name="Photo" type="ColorRect" parent="."]
+visible = false
+offset_left = 134
+offset_top = 48
+offset_right = 506
+offset_bottom = 250
+color = Color(0.89,0.84,0.70,1)
+mouse_filter = 2
+[node name="Print" type="TextureRect" parent="Photo"]
+offset_left = 10
+offset_top = 9
+offset_right = 362
+offset_bottom = 184
+texture = SubResource("Window")
+texture_filter = 1
+expand_mode = 1
+clip_contents = true
+mouse_filter = 2
+[node name="Teacher" type="TextureRect" parent="Photo/Print"]
+offset_left = 37
+offset_top = 28
+offset_right = 175
+offset_bottom = 190
+texture = SubResource("Teacher")
+expand_mode = 1
+mouse_filter = 2
+[node name="Tao" type="TextureRect" parent="Photo/Print"]
+offset_left = 167
+offset_top = 12
+offset_right = 326
+offset_bottom = 190
+texture = SubResource("TaoPhoto")
+expand_mode = 1
+mouse_filter = 2
+[node name="Back" type="Label" parent="Photo"]
+visible = false
+offset_left = 24
+offset_top = 17
+offset_right = 354
+offset_bottom = 181
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(0.15,0.25,0.28,1)
+vertical_alignment = 1
+autowrap_mode = 2
+mouse_filter = 2
+
+[node name="Ink" type="Control" parent="."]
+offset_left = 0
+offset_top = 0
+offset_right = 640
+offset_bottom = 265
+mouse_filter = 2
+script = ExtResource("Ink")
+
+[node name="Header" type="ColorRect" parent="."]
+offset_left = 0
+offset_top = 0
+offset_right = 640
+offset_bottom = 40
+mouse_filter = 2
+color = Color(0.082,0.18,0.192,1)
+
+[node name="Seam" type="ColorRect" parent="."]
+offset_left = 0
+offset_top = 39
+offset_right = 640
+offset_bottom = 40
+mouse_filter = 2
+color = Color(0.553,0.502,0.384,1)
+
+[node name="Title" type="Label" parent="."]
+offset_left = 20
+offset_top = 5
+offset_right = 622
+offset_bottom = 34
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.945,0.847,0.643,1)
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Foot" type="ColorRect" parent="."]
+offset_left = 0
+offset_top = 264
+offset_right = 640
+offset_bottom = 360
+mouse_filter = 2
+color = Color(0.078,0.165,0.176,1)
+
+[node name="Rule" type="ColorRect" parent="."]
+offset_left = 19
+offset_top = 265
+offset_right = 621
+offset_bottom = 266
+mouse_filter = 2
+color = Color(0.388,0.455,0.424,1)
+
+[node name="Hint" type="Label" parent="."]
+offset_left = 20
+offset_top = 269
+offset_right = 619
+offset_bottom = 312
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 14
+theme_override_colors/font_color = Color(0.945,0.91,0.808,1)
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Confirm" type="Button" parent="."]
+visible = false
+offset_left = 378
+offset_top = 314
+offset_right = 620
+offset_bottom = 352
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 15

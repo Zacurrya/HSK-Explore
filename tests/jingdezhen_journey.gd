@@ -2,6 +2,7 @@ extends SceneTree
 ## Test the actual world, foot solver, dialogue cards and transitions in a fresh profile.
 ## JINGDEZHEN_CONTROL=tap|keys|stick. Add JINGDEZHEN_UNSEEN=1 to test a fresh book.
 ## PUDONG_TEST=1 XDG_DATA_HOME=$(mktemp -d) godot --headless --script tests/jingdezhen_journey.gd
+const ArrivalDriver := preload("res://tests/helpers/city_arrival_driver.gd")
 const ROOMS := ["road_jingdezhen","road_jingdezhen_shelter","road_jingdezhen_departure","ceramics_district","porcelain_workshop","porcelain_showroom","jingdezhen_lunch_shop","kiln_courtyard","road_wuhan","optics_valley_pedestrian_street"]
 const ANSWERS := {"showroom_customer":"看","tool_keeper":"水","ceramic_customer":"茶","lunch_cook":"三","apprentice":"碗"}
 var game
@@ -23,6 +24,7 @@ func _check(ok: bool, note: String) -> void:
 
 func _arrival_position(room: String) -> Vector2:
 	var marker := "RainShelterArrival" if room=="road_jingdezhen_departure" else "Arrival"
+	if room=="ceramics_district" and game.book.file.get_value(game.chapter.CityArrivals.SECTION,"through_kiln_gate",false):marker="FromKilnGate"
 	return game.art.locations.current.get_node("SpawnPoints/"+marker).position
 
 func _button(text: String) -> bool:
@@ -192,6 +194,7 @@ func _transfer(index: int, backwards: bool) -> void:
 	game._interact()
 	if here=="kiln_courtyard" and not backwards:
 		var answers := 0
+		preload("res://tests/helpers/pine_study_driver.gd").complete(game)
 		_check(_button("Continue"),"Wen opens checkpoint")
 		for i in 8:
 			if _button("Continue"):
@@ -207,6 +210,15 @@ func _transfer(index: int, backwards: bool) -> void:
 	if is_instance_valid(game.chapter.station_arrival_view):
 		await game.chapter.station_arrival_view.finished
 		await create_timer(.7).timeout
+	# Later campaign revisions added a playable parking bay and walk-in between these two named stops.
+	if not backwards and game.chapter.stage!=dest and game.chapter.CityArrivals.handles(game.chapter) and game.chapter.data.get("next","")==dest:
+		if game.art.riding_moped:
+			_check(ArrivalDriver.park(game,control=="stick"),"Park at "+str(game.chapter.stage))
+		_check(ArrivalDriver.walk_in(game,control=="stick"),"Walk into "+dest)
+		if is_instance_valid(game.chapter.station_arrival_view):
+			game.chapter.station_arrival_view.skip_shot.call_deferred()
+			await game.chapter.station_arrival_view.finished
+		await create_timer(.72).timeout
 	_check(game.chapter.stage==dest,"Failed to transfer from "+here+" to "+dest)
 	if dest=="road_jingdezhen" and game.chapter.stage==dest:
 		_check(await preload("res://tests/helpers/shelter_opening_driver.gd").complete(game),"Read the rain onset thought before riding")

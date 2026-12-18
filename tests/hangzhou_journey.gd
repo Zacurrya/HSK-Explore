@@ -1,6 +1,7 @@
 extends SceneTree
 ## Test the actual world, foot solver, dialogue cards and transitions in a fresh profile.
 ## PUDONG_TEST=1 XDG_DATA_HOME=$(mktemp -d) godot --headless --script tests/hangzhou_journey.gd
+const ArrivalDriver := preload("res://tests/helpers/city_arrival_driver.gd")
 const ROOMS := ["road_hangzhou","hangzhou_guesthouse_lane","hangzhou_guesthouse","west_lake_walk","longjing_tea_village","longjing_tea_shop","road_huangshan","huangshan_lodge"]
 const ANSWERS := {"guesthouse_guest":"桥","host_daughter":"我妈妈","lake_photographer":"船","tea_picker":"绿茶","tea_server":"我想喝茶"}
 var game
@@ -146,6 +147,7 @@ func _transfer(index: int, backwards: bool) -> void:
 	if here=="west_lake_walk" and not backwards:
 		_button("Continue") # required written model, if not already studied
 	if here=="longjing_tea_shop" and not backwards:
+		preload("res://tests/helpers/pine_study_driver.gd").complete(game)
 		_check(_button("Continue"),"Tea master opens checkpoint")
 		for i in 2:
 			var field := root.gui_get_focus_owner() as LineEdit
@@ -156,6 +158,15 @@ func _transfer(index: int, backwards: bool) -> void:
 	if here=="hangzhou_guesthouse" and dest=="west_lake_walk" and is_instance_valid(game.chapter.station_arrival_view):
 		game.chapter.station_arrival_view.skip_shot()
 	await create_timer(.85).timeout
+	# Later campaign revisions added a playable parking bay and walk-in between these two named stops.
+	if not backwards and game.chapter.stage!=dest and game.chapter.CityArrivals.handles(game.chapter) and game.chapter.data.get("next","")==dest:
+		if game.art.riding_moped:
+			_check(ArrivalDriver.park(game,control=="stick"),"Park at "+str(game.chapter.stage))
+		_check(ArrivalDriver.walk_in(game,control=="stick"),"Walk into "+dest)
+		if is_instance_valid(game.chapter.station_arrival_view):
+			game.chapter.station_arrival_view.skip_shot.call_deferred()
+			await game.chapter.station_arrival_view.finished
+		await create_timer(.72).timeout
 	_check(game.chapter.stage==dest,"Failed to transfer from "+here+" to "+dest)
 	if game.chapter.stage==dest and backwards:
 		var spawn: Vector2 = game.art.locations.current.get_node("SpawnPoints/FromNext").position

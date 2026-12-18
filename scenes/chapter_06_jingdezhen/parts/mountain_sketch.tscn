@@ -2,7 +2,10 @@
 
 [ext_resource type="Texture2D" path="res://assets/art/props/wayside_inns.png" id="InnArt"]
 
+[ext_resource type="Script" path="res://scripts/chapter_06_jingdezhen/mountain_page.gd" id="Ink"]
+
 [node name="MountainSketch" type="Sprite2D"]
+script = ExtResource("Ink")
 texture_filter = 1
 texture = ExtResource("InnArt")
 centered = false
