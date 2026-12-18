@@ -105,6 +105,7 @@ func review(game, id: String, place: String, next: Callable, written_model := fa
 func present_recognition(card:Control,options:Array,choose:Callable) -> void:
 	var choices:HBoxContainer=card.get_node("Choices")
 	choices.show()
+	var buttons: Array[Button] = []
 	for i in options.size():
 		var button:Button=choices.get_child(i)
 		button.show()
@@ -112,7 +113,8 @@ func present_recognition(card:Control,options:Array,choose:Callable) -> void:
 		button.add_theme_font_override("font",Ruby.HANZI)
 		button.add_theme_font_size_override("font_size",30)
 		button.pressed.connect(choose.bind(options[i]),CONNECT_ONE_SHOT)
-		if i==0:button.grab_focus()
+		buttons.append(button)
+	PixelUI.focus_choice_row(buttons)
 
 func _answer(game,id: String,place: String,correct: bool,prompt: int,next: Callable) -> void:
 	game.book.grade_hanzi(id,correct,place,prompt)
@@ -234,6 +236,7 @@ func _practice(game, id: String, next: Callable, place := "practice") -> void:
 	options.shuffle()
 	var choices: HBoxContainer = card.get_node("Choices")
 	choices.show()
+	var buttons: Array[Button] = []
 	for i in options.size():
 		var button: Button = choices.get_child(i)
 		button.show()
@@ -242,9 +245,9 @@ func _practice(game, id: String, next: Callable, place := "practice") -> void:
 			button.add_theme_font_override("font",Ruby.HANZI)
 			button.add_theme_font_size_override("font_size",30)
 		button.pressed.connect(_answer.bind(game,id,place,options[i]==expected,prompt_id,next),CONNECT_ONE_SHOT)
-		if i == 0:
-			button.grab_focus()
+		buttons.append(button)
 	_back(card, "Back" if place == "practice" else "Skip", next)
+	PixelUI.focus_choice_row(buttons)
 
 func offer(game, id: String, message: String, next: Callable) -> void:
 	var item: Dictionary = game.book.route.hanzi_lessons[id]

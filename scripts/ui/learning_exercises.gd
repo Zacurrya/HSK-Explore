@@ -323,7 +323,9 @@ func _missing_word() -> void:
 	game._clear()
 	game._frame("CHOOSE THE WORD FOR THE BLANK",game.exercise.meaning)
 	game._ruby(game.exercise.sentence,Rect2(78,228,484,43),24,12)
+	var buttons: Array[Button] = []
 	for i in game.exercise.choices.size():
 		var word: String = game.exercise.choices[i]
-		game._word_button(word,Rect2(65+i*171,279,165,40),game._grade.bind(word),i==0)
+		buttons.append(game._word_button(word,Rect2(65+i*171,279,165,40),game._grade.bind(word)))
+	PixelUI.focus_choice_row(buttons)
 

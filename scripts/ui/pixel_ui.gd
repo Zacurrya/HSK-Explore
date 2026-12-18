@@ -33,6 +33,17 @@ static func primary(button: Button) -> void:
 		button.add_theme_stylebox_override(state,frame(fill,Color("#b88046"),4))
 		button.add_theme_color_override("font_"+("" if state=="normal" else state+"_")+"color",Color("#14223d"))
 
+## Horizontal answer groups share native keyboard/D-pad focus. The built-in
+## ui_accept presses only the focused button (Enter/Space); arrows never grade.
+static func focus_choice_row(buttons: Array[Button]) -> void:
+	var ready: Array[Button] = buttons.filter(func(button):return button.is_visible_in_tree() and not button.disabled)
+	if ready.is_empty():return
+	for i in ready.size():
+		var button := ready[i]
+		button.focus_neighbor_left = button.get_path_to(ready[posmod(i-1,ready.size())])
+		button.focus_neighbor_right = button.get_path_to(ready[posmod(i+1,ready.size())])
+	ready[0].grab_focus()
+
 static func replay_hint(button: Button) -> void:
 	button.accessibility_name = "Replay pronunciation"
 	var tip := Label.new()

@@ -173,10 +173,12 @@ func present_choices(meaning:String,question:Array,options:Array,choose:Callable
 		game._ruby(question[0],Rect2(65,225,510,39),17,11,question[1])
 	else:
 		game._frame("CHOOSE THE WORD",meaning)
+	var buttons: Array[Button] = []
 	for i in options.size():
 		var w:String=options[i]
 		var py:String=game.book.words[w][0]
-		game._word_button(w,Rect2(65+172*i,272,164,44),choose.bind(w),i==0,w+"   "+py,py)
+		buttons.append(game._word_button(w,Rect2(65+172*i,272,164,44),choose.bind(w),false,w+"   "+py,py))
+	PixelUI.focus_choice_row(buttons)
 
 func _grade(chosen: String, hinted := false) -> void:
 	game.words_since_recall.clear()

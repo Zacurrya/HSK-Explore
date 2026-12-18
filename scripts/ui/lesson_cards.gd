@@ -19,6 +19,7 @@ static func written(game, beat: Array, next: Callable) -> void:
 	game._label(beat[3],Rect2(122,211,396,52),14)
 	var options := [beat[1],beat[2]]
 	options.shuffle()
+	var buttons: Array[Button] = []
 	for i in 2:
 		var pick: String = options[i]
 		var respond := func():
@@ -30,7 +31,8 @@ static func written(game, beat: Array, next: Callable) -> void:
 				game.vocabulary_review._success(beat[1])
 			else:
 				game.session_cards._show_vocab_card(beat[1],"Continue",next,"REMINDER")
-		game._word_button(pick,Rect2(190+140*i,269,118,49),respond,i==0)
+		buttons.append(game._word_button(pick,Rect2(190+140*i,269,118,49),respond))
+	game.PixelUI.focus_choice_row(buttons)
 
 static func dialogue(game, beat: Array, next: Callable) -> void:
 	game._clear()

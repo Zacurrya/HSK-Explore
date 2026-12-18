@@ -65,10 +65,12 @@ func _check(i: int) -> void:
 	game._label(task[0],Rect2(132,207,376,43),13)
 	var choices := [task[1],task[2]]
 	choices.shuffle()
+	var buttons: Array[Button] = []
 	for j in 2:
 		var word: String = choices[j]
 		var reading: String = game.book.words[word][0] if game.book.words.has(word) else task[3]
-		game._word_button(word,Rect2(183+j*147,258,127,44),_answer.bind(i,word),false,"",reading)
+		buttons.append(game._word_button(word,Rect2(183+j*147,258,127,44),_answer.bind(i,word),false,"",reading))
+	game.PixelUI.focus_choice_row(buttons)
 	if revisiting:
 		game._back(Vector2(130,304),done)
 
