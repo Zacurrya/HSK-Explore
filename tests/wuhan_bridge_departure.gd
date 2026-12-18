@@ -1,6 +1,6 @@
 extends SceneTree
 ## Isolated route/skip/save and two-size shot capture.
-## PUDONG_TEST=1 XDG_DATA_HOME="$(mktemp -d)" SHOTDIR=/workspace/work/bridge-shots godot --headless -s tests/wuhan_bridge_departure.gd
+## PUDONG_TEST=1 XDG_DATA_HOME="$(mktemp -d)" SHOTDIR=/workspace/work/bridge-shots godot -s tests/wuhan_bridge_departure.gd
 const FILM := "res://scenes/chapter_07_wuhan/cinematics/first_bridge_departure.tscn"
 const SAVE := "user://pudong_words.cfg"
 var game: Node
@@ -36,9 +36,15 @@ func _run() -> void:
 	game.book.file.set_value("book", "chapter", 7)
 	game.book.file.set_value("book", "jiangnan", "yellow_crane_floor_05")
 	game.book.file.set_value("wuhan_finale", "complete", true)
+	game.book.file.set_value("wuhan_finale", "correct", 12)
+	game.book.file.set_value("wuhan_finale", "questions", 15)
+	game.book.learn("朋友")
+	game.book.learn("水")
 	game.book.save()
 	print("bridge test: offer ready")
 	var book = game.book
+	var vocabulary: Dictionary = book.records.duplicate(true)
+	var attempts: int = book.attempts
 	var bytes_before := FileAccess.get_file_as_bytes(SAVE)
 	game.chapter._offer_zhangjiajie()
 	var ride: Button = _button("Ride to Zhangjiajie")
@@ -49,7 +55,8 @@ func _run() -> void:
 	var film = game.get_node_or_null("FirstBridgeDeparture")
 	print("bridge test: cinematic added")
 	assert(film != null, "The onward action should begin the bridge shot")
-	assert(film.get_node("Plane/Painting").texture.get_size() == Vector2(640, 360))
+	assert(film.get_node("Plane/Painting").texture.get_size() == Vector2(672, 378))
+	assert(film.custom_rider, "The cinematic should use the currently selected traveller’s moped atlas")
 	assert(book.file.get_value("book", "chapter", 0) == 7)
 	assert(book.file.get_value("onward_journey", "active", 0) == 0)
 	assert(book.file.get_value("wuhan_finale", "complete", false))
@@ -62,11 +69,15 @@ func _run() -> void:
 		film._pose()
 		var coverage: Rect2 = plate.get_global_transform() * plate.get_rect()
 		assert(coverage.encloses(Rect2(0,0,640,360)), "The map underneath must never peek through the bridge film")
-	film.elapsed = 3.65
+	film.set_process(false)
+	var suffix := "-phone" if phone else "-desktop"
+	for frame in [["approach", 1.23], ["mid", 3.1], ["departure", 6.4]]:
+		film.elapsed = frame[1]
+		film._pose()
+		await _capture("wuhan-bridge"+suffix+"-"+frame[0]+".png")
+	film.elapsed = 0.0
 	film._pose()
-	var captured := await _capture("wuhan-bridge-phone.png" if phone else "wuhan-bridge-desktop.png")
-	if captured:
-		print("bridge test: captured mid-shot")
+	film.set_process(true)
 	assert(book.file.get_value("book", "chapter", 0) == 7, "The camera shot must not advance the saved chapter")
 	assert(FileAccess.get_file_as_bytes(SAVE) == bytes_before, "The shot must not write or change save data before the handoff")
 	var full_play := OS.get_environment("BRIDGE_AUTOPLAY") == "1"
@@ -80,6 +91,8 @@ func _run() -> void:
 		key.keycode = KEY_E
 		key.pressed = true
 		film._input(key)
+	if not full_play:
+		film.skip_shot() # A second input during the fade cannot schedule another handoff.
 	assert(full_play or film.closing, "The shot should be skippable with the on-screen control and keyboard/touch input")
 	var deadline := Time.get_ticks_msec() + 8000
 	while (current_scene == null or not current_scene.scene_file_path.ends_with("zhangjiajie_trail.tscn")) and Time.get_ticks_msec() < deadline:
@@ -88,7 +101,10 @@ func _run() -> void:
 	assert(book.file.get_value("onward_journey", "active", 0) == 8)
 	assert(book.file.get_value("book", "chapter", 0) == 8)
 	assert(book.file.get_value("wuhan_finale", "complete", false), "The Wuhan finale completion must survive the handoff")
-	print("Wuhan bridge departure: Chapter 7 offer, live top-down ride, skip, and Chapter 8 save handoff passed (phone=%s)." % phone)
+	assert(book.file.get_value("wuhan_finale", "correct", 0) == 12)
+	assert(book.file.get_value("wuhan_finale", "questions", 0) == 15)
+	assert(book.records == vocabulary and book.attempts == attempts, "Departing must not change vocabulary or attempts")
+	print("Wuhan bridge departure: Chapter 7 offer, painted ride, skip, and Chapter 8 save handoff passed (phone=%s)." % phone)
 	quit()
 
 func _button(text: String) -> Button:
@@ -101,9 +117,10 @@ func _capture(filename: String) -> bool:
 	if shots.is_empty():
 		return false
 	if DisplayServer.get_name() == "headless":
-		print("Headless capture unavailable: use the offline preview in SHOTDIR.")
+		print("Headless capture unavailable.")
 		return false
 	await process_frame
+	await RenderingServer.frame_post_draw
 	var texture := root.get_texture()
 	if texture == null:
 		print("Display capture unavailable: the root window has no texture.")

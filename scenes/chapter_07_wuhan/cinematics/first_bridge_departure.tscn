@@ -1,11 +1,14 @@
 [gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/chapter_07_wuhan/bridge_departure.gd" id="1_controller"]
-[ext_resource type="Script" path="res://scripts/chapter_07_wuhan/bridge_departure_flow.gd" id="2_flow"]
 [ext_resource type="Texture2D" path="res://assets/art/cinematics/wuhan/first_bridge_departure.png" id="3_plate"]
 [ext_resource type="Texture2D" path="res://assets/art/cinematics/wuhan/first_bridge_moped.png" id="4_moped"]
 [ext_resource type="FontFile" path="res://assets/art/ui/fonts/pixelify_sans.ttf" id="5_display"]
 [ext_resource type="Theme" path="res://assets/art/ui/menu_primary.tres" id="6_button"]
+
+[sub_resource type="Curve2D" id="Curve_ride"]
+_data = {"points": PackedVector2Array(0, 0, 0, 0, 176, 17, 0, 0, 0, 0, 116, 2, 0, 0, 0, 0, 16, -21, 0, 0, 0, 0, -94, -48, 0, 0, 0, 0, -187, -70, 0, 0, 0, 0, -240, -81)}
+point_count = 6
 
 [node name="FirstBridgeDeparture" type="CanvasLayer"]
 layer = 90
@@ -18,24 +21,12 @@ position = Vector2(320, 180)
 texture_filter = 1
 texture = ExtResource("3_plate")
 
-[node name="WaterFlow" type="Node2D" parent="Plane"]
-position = Vector2(-320, -180)
-script = ExtResource("2_flow")
+[node name="DeckPath" type="Path2D" parent="Plane"]
+curve = SubResource("Curve_ride")
 
 [node name="Moped" type="Sprite2D" parent="Plane"]
-position = Vector2(132, 120)
 texture_filter = 1
 texture = ExtResource("4_moped")
-scale = Vector2(0.55, 0.55)
-
-[node name="WestwardLine" type="Line2D" parent="Plane"]
-points = PackedVector2Array(-98, -126, -157, -166, -225, -224, -286, -280)
-width = 2.0
-default_color = Color(0.97, 0.75, 0.39, 1)
-begin_cap_mode = 2
-end_cap_mode = 2
-antialiased = false
-modulate = Color(1, 1, 1, 0)
 
 [node name="HUD" type="Control" parent="."]
 layout_mode = 3
@@ -45,17 +36,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-
-[node name="Warmth" type="ColorRect" parent="HUD"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(0.96, 0.77, 0.42, 1)
-modulate = Color(1, 1, 1, 0)
 
 [node name="IntroShade" type="ColorRect" parent="HUD"]
 layout_mode = 1
@@ -69,56 +49,57 @@ color = Color(0.035, 0.075, 0.09, 1)
 
 [node name="Heading" type="Control" parent="HUD"]
 layout_mode = 0
-offset_left = 22.0
-offset_top = 18.0
-offset_right = 331.0
-offset_bottom = 102.0
+offset_left = 203.0
+offset_top = 17.0
+offset_right = 437.0
+offset_bottom = 77.0
+mouse_filter = 2
 
 [node name="Backing" type="ColorRect" parent="HUD/Heading"]
 layout_mode = 0
-offset_right = 309.0
-offset_bottom = 84.0
+offset_right = 234.0
+offset_bottom = 60.0
 mouse_filter = 2
-color = Color(0.035, 0.075, 0.09, 0.89)
+color = Color(0.074, 0.069, 0.107, 0.82)
 
 [node name="Rule" type="ColorRect" parent="HUD/Heading"]
 layout_mode = 0
-offset_top = 8.0
-offset_bottom = 72.0
-offset_right = 3.0
+offset_left = 78.0
+offset_right = 156.0
+offset_bottom = 2.0
 mouse_filter = 2
-color = Color(0.91, 0.65, 0.34, 1)
+color = Color(0.96, 0.70, 0.4, 1)
 
 [node name="Eyebrow" type="Label" parent="HUD/Heading"]
 layout_mode = 0
-offset_left = 13.0
 offset_top = 5.0
-offset_right = 284.0
-offset_bottom = 23.0
-theme_override_colors/font_color = Color(0.93, 0.78, 0.55, 1)
-theme_override_font_sizes/font_size = 11
+offset_right = 234.0
+offset_bottom = 21.0
+theme_override_colors/font_color = Color(0.99, 0.80, 0.58, 1)
+theme_override_font_sizes/font_size = 10
 text = "WUHAN · YANGTZE RIVER"
+horizontal_alignment = 1
 
 [node name="Title" type="Label" parent="HUD/Heading"]
 layout_mode = 0
-offset_left = 11.0
-offset_top = 20.0
-offset_right = 296.0
-offset_bottom = 52.0
+offset_top = 18.0
+offset_right = 234.0
+offset_bottom = 40.0
 theme_override_fonts/font = ExtResource("5_display")
-theme_override_colors/font_color = Color(0.97, 0.91, 0.78, 1)
-theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(1, 0.93, 0.80, 1)
+theme_override_font_sizes/font_size = 23
 text = "THE FIRST BRIDGE"
+horizontal_alignment = 1
 
 [node name="Banks" type="Label" parent="HUD/Heading"]
 layout_mode = 0
-offset_left = 13.0
-offset_top = 55.0
-offset_right = 292.0
-offset_bottom = 77.0
-theme_override_colors/font_color = Color(0.75, 0.85, 0.8, 1)
-theme_override_font_sizes/font_size = 12
-text = "WUCHANG  →  HANYANG"
+offset_top = 40.0
+offset_right = 234.0
+offset_bottom = 56.0
+theme_override_colors/font_color = Color(0.84, 0.84, 0.87, 1)
+theme_override_font_sizes/font_size = 10
+text = "WUCHANG TO HANYANG"
+horizontal_alignment = 1
 
 [node name="Caption" type="Label" parent="HUD"]
 layout_mode = 0
@@ -127,16 +108,19 @@ offset_top = 319.0
 offset_right = 348.0
 offset_bottom = 346.0
 theme_override_fonts/font = ExtResource("5_display")
-theme_override_colors/font_color = Color(0.98, 0.85, 0.61, 1)
-theme_override_font_sizes/font_size = 17
+theme_override_colors/font_color = Color(1, 0.92, 0.78, 1)
+theme_override_colors/font_outline_color = Color(0.14, 0.10, 0.14, 0.94)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 15
 text = "SNAKE HILL · WUCHANG"
 
 [node name="EndCard" type="Control" parent="HUD"]
 layout_mode = 0
-offset_left = 397.0
-offset_top = 272.0
-offset_right = 617.0
-offset_bottom = 335.0
+offset_left = 23.0
+offset_top = 267.0
+offset_right = 243.0
+offset_bottom = 330.0
+mouse_filter = 2
 modulate = Color(1, 1, 1, 0)
 
 [node name="Backing" type="ColorRect" parent="HUD/EndCard"]

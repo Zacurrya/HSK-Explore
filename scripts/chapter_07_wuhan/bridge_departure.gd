@@ -1,28 +1,35 @@
 extends CanvasLayer
-## A short, skippable top-down departure over the Wuhan Yangtze River Bridge.
+## A short, skippable painted departure over the Wuhan Yangtze River Bridge.
 ## It only stages the transition; ChapterRoute keeps ownership of campaign state.
 signal finished
 
 const DURATION := 7.2
-const FROM := Vector2(136.0, 116.0) # Southeast landing, Snake Hill / Wuchang.
-const TO := Vector2(-94.0, -130.0) # Northwest landing, Tortoise Hill / Hanyang.
+const Rider := preload("res://scripts/characters/player_moped.gd")
 
 var elapsed := 0.0
 var closing := false
+var custom_rider := false
 
 @onready var plane: Node2D = $Plane
 @onready var moped: Sprite2D = $Plane/Moped
-@onready var route_glow: Line2D = $Plane/WestwardLine
+@onready var deck_path: Path2D = $Plane/DeckPath
 @onready var intro_shade: ColorRect = $HUD/IntroShade
-@onready var warmth: ColorRect = $HUD/Warmth
 @onready var fade: ColorRect = $HUD/Fade
 @onready var heading: Control = $HUD/Heading
-@onready var banks: Label = $HUD/Heading/Banks
 @onready var caption: Label = $HUD/Caption
 @onready var end_card: Control = $HUD/EndCard
 @onready var skip: Button = $HUD/Skip
 
 func _ready() -> void:
+	# The same atlas as the open-world moped keeps the player's custom outfit.
+	var host := get_parent()
+	if host.get("art") != null and is_instance_valid(host.art.traveller):
+		moped.texture = ImageTexture.create_from_image(Rider.compose(host.art.traveller))
+		moped.centered = false
+		moped.offset = -Rider.CONTACT
+		moped.hframes = 4
+		moped.vframes = 6
+		custom_rider = true
 	skip.pressed.connect(skip_shot)
 	skip.grab_focus()
 	_pose()
@@ -36,34 +43,28 @@ func _process(delta: float) -> void:
 		finish_shot(false)
 
 func _pose() -> void:
-	var intro := smoothstep(0.0, 0.9, elapsed)
-	var travel := clampf((elapsed - 1.0) / 4.4, 0.0, 1.0)
-	var ride := smoothstep(0.0, 1.0, travel)
-	var drift := Vector2(lerpf(-2.0, 12.0, ride), lerpf(7.0, -7.0, ride)).round()
-	plane.position = Vector2(320.0, 180.0) + drift
-	var zoom := lerpf(1.075, 1.0, smoothstep(0.0, 1.0, minf(elapsed / 3.0, 1.0)))
-	zoom = lerpf(zoom, 1.025, smoothstep(0.55, 1.0, ride))
-	# Keep the painting over the entire viewport, even at the pan extremes.
-	var overscan := 1.0 + maxf((absf(drift.x) + 1.0) / 320.0, (absf(drift.y) + 1.0) / 180.0)
-	plane.scale = Vector2.ONE * maxf(zoom, overscan)
-	moped.position = FROM.lerp(TO, ride).round() + Vector2(0.0, sin(elapsed * 14.0) * 0.65)
-	moped.rotation = -PI / 4.0
-	moped.modulate.a = smoothstep(0.24, 0.7, elapsed)
+	var intro := smoothstep(0.0, 0.75, elapsed)
+	var ride := clampf((elapsed - 0.65) / 4.95, 0.0, 1.0)
+	# The widening near deck and the view compress distance cinematically.
+	# Project the rider down the painted lane, easing as distance increases.
+	var distance := 1.0 - pow(1.0 - ride, 1.35)
+	plane.position = Vector2(320, 180) + Vector2(lerpf(-8.0, 8.0, ride), lerpf(3.0, -3.0, ride)).round()
+	moped.position = deck_path.curve.sample_baked(deck_path.curve.get_baked_length() * distance).round()
+	var size := roundf(lerpf(32.0, 10.0, distance)) / 72.0
+	moped.scale = Vector2.ONE * size
+	moped.modulate.a = smoothstep(0.42, 0.92, elapsed) * (1.0 - smoothstep(0.94, 1.0, ride))
+	if custom_rider:
+		moped.frame_coords = Vector2i(1, int(elapsed * Rider.FPS) % 4)
 	intro_shade.modulate.a = 1.0 - intro
-	heading.modulate.a = smoothstep(0.32, 0.92, elapsed)
-	caption.modulate.a = heading.modulate.a
-	warmth.modulate.a = 0.12 * smoothstep(4.6, 6.2, elapsed)
-	var depart := smoothstep(0.74, 0.96, ride)
-	end_card.modulate.a = depart
-	end_card.scale = Vector2.ONE * lerpf(0.96, 1.0, depart)
-	if elapsed < 2.3:
+	heading.modulate.a = smoothstep(0.26, 0.82, elapsed) * (1.0 - smoothstep(1.95, 2.68, elapsed))
+	caption.modulate.a = intro * (1.0 - smoothstep(5.55, 6.1, elapsed))
+	end_card.modulate.a = smoothstep(5.58, 6.24, elapsed)
+	if elapsed < 1.9:
 		caption.text = "SNAKE HILL · WUCHANG"
-	elif elapsed < 4.9:
-		caption.text = "ACROSS THE YANGTZE"
+	elif elapsed < 4.4:
+		caption.text = ""
 	else:
 		caption.text = "TORTOISE HILL · HANYANG"
-	var route_alpha := smoothstep(0.84, 0.99, ride)
-	route_glow.modulate.a = route_alpha
 
 func _input(event: InputEvent) -> void:
 	var key := event as InputEventKey
@@ -84,8 +85,6 @@ func finish_shot(skipped: bool) -> void:
 	skip.disabled = true
 	skip.release_focus()
 	if not skipped:
-		var amber := create_tween()
-		amber.tween_property(warmth, "modulate:a", 0.38, 0.22)
-		await amber.finished
+		await get_tree().create_timer(0.16).timeout
 	await create_tween().tween_property(fade, "modulate:a", 1.0, 0.2 if skipped else 0.38).finished
 	finished.emit()
