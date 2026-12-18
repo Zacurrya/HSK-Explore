@@ -163,13 +163,13 @@ func _call() -> void:
 	_react()
 
 func _pocket() -> void:
-	game._note("",data.afterglow.check,passport,"Continue",game.THOUGHT)
+	game._note("",data.afterglow.check,passport.bind(true),"Open cover",game.THOUGHT)
 
 func _down_to_quay() -> void:
 	_remember("stamp_checked")
 	game._note("",data.afterglow.resolve,game.chapter.hud,"Continue",game.THOUGHT)
 
-func passport() -> void:
+func passport(reveal_cover := false) -> void:
 	game._clear()
 	var book := preload("res://scripts/ui/passport.gd").new()
 	game.ui.add_child(book)
@@ -178,6 +178,11 @@ func passport() -> void:
 	book.identity(game.art.traveller,game.book.player_name)
 	book.suzhou()
 	if game.chapter.stage==AFTERGLOW:
+		book.position.y = 36
+		if reveal_cover:
+			await book.unfold()
+		game._panel(Rect2(133,247,374,25))
+		game._label(data.afterglow.verified,Rect2(141,248,358,23),14,game.THOUGHT)
 		game._button("Route map",Rect2(149,275,150,30),_map)
 		game._button("Find help",Rect2(341,275,150,30),_down_to_quay,true)
 		return

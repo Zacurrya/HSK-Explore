@@ -7,6 +7,7 @@ const ALT := preload("res://assets/art/cinematics/suzhou/alternate_salute.png")
 const FAREWELL := preload("res://assets/art/cinematics/suzhou/lin_tao_farewell.png")
 const HELI := preload("res://assets/art/cinematics/suzhou/canal_helicopter.png")
 const WILLOW := preload("res://assets/art/props/willow.png")
+const TaoBrows := preload("res://scripts/characters/lin_tao_eyebrows.gd")
 const Day := preload("res://scripts/journey/regional_world_renderer.gd")
 var game
 var chapter
@@ -95,7 +96,10 @@ func _paint(a: Node2D, index: int) -> void:
 				var col := 1 if expression<0 else expression%4
 				var row := 0 if expression<0 else 4+int(expression/4)
 				var y := 109-lift
-				a.draw_texture_rect_region(Day.TAO,Rect2(346,y,64,96),Rect2(col*128,row*192,128,192))
+				var actor_frame := Rect2(346,y,64,96)
+				a.draw_texture_rect_region(Day.TAO,actor_frame,Rect2(col*128,row*192,128,192))
+				for stroke in TaoBrows.aligned(actor_frame,1 if expression<0 else 0):
+					a.draw_rect(stroke,TaoBrows.INK)
 				if expression==7:
 					var flutter := int(clock*10)%4 if wind>.1 else 0
 					a.draw_texture_rect_region(ROBE,Rect2(360,y+49,72,54),Rect2(flutter*72,0,72,54))

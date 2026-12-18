@@ -1,5 +1,6 @@
 extends RefCounted
 
+const TaoBrows := preload("res://scripts/characters/lin_tao_eyebrows.gd")
 const TAO := preload("res://assets/art/characters/story/lin_tao.png")
 const RIDES := preload("res://assets/art/characters/story/lin_tao_rides.png")
 const WATERFRONT := preload("res://assets/art/props/waterfront.png")
@@ -221,7 +222,10 @@ func tao(a,at: Vector2,face: int,step: int,expressive := false) -> void:
 	if expressive:
 		face = expression%4
 		step = 4+int(expression/4)
-	a._piece(Rect2(at.round()-Vector2(width/2,width*1.5),Vector2(width,width*1.5)),Rect2(face*128,step*192,128,192),TAO)
+	var frame := Rect2(at.round()-Vector2(width/2,width*1.5),Vector2(width,width*1.5))
+	a._piece(frame,Rect2(face*128,step*192,128,192),TAO)
+	for stroke in TaoBrows.aligned(frame,0 if expressive else face):
+		a.paint_rect(stroke,TaoBrows.INK)
 
 func suzhou_station(a) -> void:
 	a.paint_rect(Rect2(0,0,640,360),Color("#253448"))

@@ -1,7 +1,7 @@
 extends SceneTree
 ## PUDONG_TEST=1 XDG_DATA_HOME=$(mktemp -d) godot --headless --script tests/suzhou_afterglow.gd
 ## PHONE_VIEW=1 exercises a touch stick. SNAP is a prefix for rendered PNGs.
-const WordBook := preload("res://scripts/journey/word_book.gd")
+var WordBook: GDScript
 const Speech := preload("res://scripts/ui/character_speech.gd")
 var game
 var chapter
@@ -26,6 +26,8 @@ func _run() -> void:
 	change_scene_to_file("res://scenes/shared/journey.tscn")
 	await scene_changed
 	game=current_scene
+	# Load here so their dependent chapter scripts see the Sound autoload.
+	WordBook=load("res://scripts/journey/word_book.gd")
 	game.set_process(false)
 	game.book.look=[3,1,7,3,2,1,1,0,0]
 	game.book.player_name="Mei"
@@ -58,7 +60,7 @@ func _run() -> void:
 	var prior=game.art.feet
 	game._clear()
 	game.art.hide()
-	su.view=preload("res://scenes/chapter_03_suzhou/bridge_escape_cinematic.tscn").instantiate()
+	su.view=load("res://scenes/chapter_03_suzhou/bridge_escape_cinematic.tscn").instantiate()
 	game.add_child(su.view)
 	su.view.start(su)
 	su.view.shot=2
@@ -87,7 +89,13 @@ func _run() -> void:
 	_click("Call Tao")
 	assert(_has(su.data.afterglow.call))
 	_click("Check the pocket")
-	_click("Continue")
+	assert(_has(su.data.afterglow.check) and not _has(su.data.afterglow.verified))
+	_click("Open cover")
+	assert(not _has(su.data.afterglow.verified))
+	await _capture("cover")
+	await create_timer(.82).timeout
+	assert(_has("TRAVEL STAMP BOOK") and _has(su.data.afterglow.verified))
+	assert(not su.visited("stamp_checked"))
 	await _capture("book")
 	var before_map=game.book.file.encode_to_text()
 	_click("Route map")
@@ -154,7 +162,7 @@ func _run() -> void:
 	_click("Continue")
 	assert(not game.book.file.get_value("book","electric_moped",false))
 	_click("Continue")
-	preload("res://tests/road_recaps.gd").advance(game)
+	load("res://tests/road_recaps.gd").advance(game)
 	await create_timer(.72).timeout
 	assert(chapter.stage=="road_hangzhou" and game.art.riding_moped)
 	assert(WordBook.new().file.get_value("book","electric_moped"))

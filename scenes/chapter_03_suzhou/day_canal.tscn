@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/characters/lin_tao_eyebrows.gd" id="LinTaoBrows"]
 [ext_resource type="Texture2D" path="res://assets/art/backgrounds/pingjiang_day.png" id="Day"]
 [ext_resource type="Texture2D" path="res://assets/art/props/suzhou/pingjiang/riverside_homes.png" id="Homes"]
 [ext_resource type="Texture2D" path="res://assets/art/props/suzhou/pingjiang/huxiangshi.png" id="Arch"]
@@ -81,6 +82,10 @@ scale = Vector2(0.3125, 0.3125)
 texture = ExtResource("Tao")
 region_enabled = true
 region_rect = Rect2(128, 0, 128, 192)
+
+[node name="Brows" type="Node2D" parent="NPCs/LinTao"]
+position = Vector2(0, -30)
+script = ExtResource("LinTaoBrows")
 
 [node name="StoryPrompt" parent="NPCs/LinTao" instance=ExtResource("Bubble")]
 position = Vector2(0, -62)

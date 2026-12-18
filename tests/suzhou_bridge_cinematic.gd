@@ -10,6 +10,11 @@ func _test() -> void:
 	if OS.get_environment("PUDONG_TEST")!="1" or FileAccess.file_exists("user://pudong_words.cfg"):
 		quit(2)
 		return
+	root.content_scale_size=Vector2i(640,360)
+	root.size=Vector2i(844,390) if OS.get_environment("PHONE_VIEW")=="1" else Vector2i(640,360)
+	if OS.get_environment("PHONE_VIEW")=="1":
+		root.content_scale_aspect=Window.CONTENT_SCALE_ASPECT_IGNORE
+		root.content_scale_stretch=Window.CONTENT_SCALE_STRETCH_FRACTIONAL
 	change_scene_to_file("res://scenes/shared/journey.tscn")
 	await scene_changed
 	game = current_scene
@@ -23,15 +28,10 @@ func _test() -> void:
 	var view = su.view
 	assert(view.scene_file_path.ends_with("bridge_escape_cinematic.tscn"))
 	assert(view.shot==4 and view.portrait.visible)
-	assert(view.get_node("Portrait/CameraPush/CalmTao").texture==view.get_node("Portrait/CameraPush/CloakedTao").texture)
-	var calm: Sprite2D = view.get_node("Portrait/CameraPush/CalmTao")
-	var cloak: Sprite2D = view.get_node("Portrait/CameraPush/CloakedTao")
-	assert(calm.region_enabled and cloak.region_enabled)
-	assert(calm.region_rect.end.x==cloak.region_rect.position.x)
+	var calm: Sprite2D = view.portrait.calm
+	assert(calm.region_enabled and calm.texture==view.portrait.hair.texture)
+	assert(calm.region_rect.end.x==view.portrait.hair.uv[0].x)
 	assert(view.portrait.camera_scale == view.portrait.framing.scale and view.portrait.camera_scale.x>0)
-	if view.portrait.rail != null:
-		assert(cloak.get_index()<view.portrait.rail.get_index())
-		assert(view.portrait.rail.texture==view.portrait.plate.texture)
 	assert(calm.is_visible_in_tree() and view.portrait.plate.is_visible_in_tree())
 	var capture: AudioEffectCapture
 	if OS.has_environment("TAO_AUDIO"):
@@ -45,6 +45,7 @@ func _test() -> void:
 	await create_timer(.92).timeout
 	assert(not view.rotor.playing and not view.revealed and view.wind==0.0)
 	assert(_card(su.data.finale[0][-1]))
+	await _snap("01-calm")
 	if capture!=null:
 		capture.clear_buffer()
 	_next().pressed.emit()
@@ -61,7 +62,16 @@ func _test() -> void:
 		assert(mix.size()>100 and peak>.002,"Rotor audio must actually reach its bus before the visible gust")
 	await create_timer(1.12).timeout
 	assert(view.revealed and view.wind>0.1 and view.portrait.cloak.visible and not view.portrait.calm.visible)
-	assert(view.portrait.cloak.material.get_shader_parameter("wind")>0.1)
+	var hair: PackedVector2Array = view.portrait.hair.polygon
+	var cape: PackedVector2Array = view.portrait.right_cape.polygon
+	var torso: PackedVector2Array = view.portrait.torso.polygon
+	var atlas_uv: PackedVector2Array = view.portrait.hair.uv
+	await _snap("02-wind-a")
+	await create_timer(.26).timeout
+	await _snap("03-wind-b")
+	assert(view.portrait.hair.polygon != hair and view.portrait.right_cape.polygon != cape)
+	assert(view.portrait.hair.uv == atlas_uv and view.portrait.torso.polygon == torso)
+	assert(view.portrait.cloak.material==null, "The figure must move without full-cel UV warping")
 	assert(_card(su.data.finale[1][-1]))
 	for index in range(2,su.data.finale.size()):
 		_next().pressed.emit()
@@ -97,6 +107,15 @@ func _test() -> void:
 	if capture!=null:
 		AudioServer.remove_bus(AudioServer.get_bus_index("RotorTest"))
 	quit()
+
+func _snap(label: String) -> void:
+	if DisplayServer.get_name()=="headless" or not OS.has_environment("SNAP"):
+		return
+	await process_frame
+	await RenderingServer.frame_post_draw
+	var frame := root.get_texture().get_image()
+	assert(frame.get_size()==root.size)
+	assert(frame.save_png(OS.get_environment("SNAP")+label+".png")==OK)
 
 func _next() -> Button:
 	for button in game.ui.find_children("*","Button",true,false):

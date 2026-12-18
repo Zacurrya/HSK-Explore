@@ -1,4 +1,5 @@
 [gd_scene format=3]
+[ext_resource type="Script" path="res://scripts/characters/lin_tao_eyebrows.gd" id="LinTaoBrows"]
 [ext_resource type="TileSet" path="res://assets/tilesets/wumen_moat.tres" id="Tiles"]
 [ext_resource type="Texture2D" path="res://assets/art/props/panmen/wumen_moat_props.png" id="Props"]
 [ext_resource type="PackedScene" path="res://assets/art/props/panmen/wumen_bridge.glb" id="Wumen"]
@@ -869,6 +870,10 @@ texture = ExtResource("Tao")
 scale = Vector2(0.3125, 0.3125)
 region_enabled = true
 region_rect = Rect2(128, 0, 128, 192)
+
+[node name="Brows" type="Node2D" parent="NPCs/LinTao"]
+position = Vector2(0, -30)
+script = ExtResource("LinTaoBrows")
 
 [node name="StoryPrompt" parent="NPCs/LinTao" instance=ExtResource("Bubble")]
 position = Vector2(0, -60)
