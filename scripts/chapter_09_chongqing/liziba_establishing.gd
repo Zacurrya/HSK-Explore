@@ -14,9 +14,6 @@ const EXIT_CUT := 4.0
 @onready var anchor: Node2D = $Shot
 @onready var rig: Node3D = $FilmRig
 @onready var frontage: Node3D = $FilmFrontage
-@export var film_sky: Environment
-var service_bay: MeshInstance3D
-var original_service_visible := false
 @onready var title: Label = $Titles/Title
 @onready var skip: Button = $Titles/Skip
 @onready var veil: ColorRect = $Fade/Veil
@@ -32,7 +29,6 @@ var original_index := -1
 var original_stage := Transform2D.IDENTITY
 var original_frame := Rect2()
 var original_train := Transform3D.IDENTITY
-var sky_scales := {}
 var elapsed := 0.0
 var active := false
 
@@ -54,13 +50,6 @@ func begin(source: Node2D) -> bool:
 	original_stage = stage.transform
 	original_frame = Rect2(frame.position,frame.size)
 	original_train = train.transform
-	# The gameplay camera never sees the ends of these distant sky planes.
-	# Extend the existing scenery only during the lateral dolly so there is
-	# no renderer-clear-colour seam behind the departing train.
-	for piece in gameplay_camera.get_parent().get_children():
-		if piece is MeshInstance3D and String(piece.name).begins_with("SkyHaze"):
-			sky_scales[piece] = piece.scale
-			piece.scale.x *= 2.7
 	stage.reparent(anchor,false)
 	stage.transform = Transform2D.IDENTITY
 	frame.position = Vector2.ZERO
@@ -69,13 +58,7 @@ func begin(source: Node2D) -> bool:
 	shot_camera.name = "LizibaFilmCamera"
 	shot_camera.projection = Camera3D.PROJECTION_ORTHOGONAL
 	shot_camera.far = gameplay_camera.far
-	shot_camera.environment = film_sky
-	service_bay = gameplay_camera.get_parent().get_node_or_null("UpperServiceBay") as MeshInstance3D
-	if service_bay!=null:
-		original_service_visible = service_bay.visible
-		service_bay.hide()
-	else:
-		frontage.get_node("ServiceReturn").hide()
+	shot_camera.environment = gameplay_camera.environment
 	frontage.reparent(gameplay_camera.get_parent(),false)
 	gameplay_camera.get_parent().add_child(shot_camera)
 	shot_camera.make_current()
@@ -122,11 +105,6 @@ func finish() -> void:
 	# crowd state, rail phase and the player's choice never change.
 	train.transform = original_train
 	frontage.reparent(self,false)
-	if is_instance_valid(service_bay):
-		service_bay.visible = original_service_visible
-	for piece in sky_scales:
-		piece.scale = sky_scales[piece]
-	sky_scales.clear()
 	gameplay_camera.make_current()
 	shot_camera.queue_free()
 	stage.reparent(original_parent,false)

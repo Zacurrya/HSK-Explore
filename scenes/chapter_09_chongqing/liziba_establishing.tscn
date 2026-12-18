@@ -19,17 +19,15 @@ void fragment() {
 	float ink = smoothstep(0.14, 0.38, max(0.0, edge - shade));
 	vec3 colour = source * vec3(0.985, 1.015, 1.03) + vec3(0.015, -0.009, -0.012);
 	colour = clamp(colour, 0.0, 1.0);
-	colour = floor(colour * 40.0 + 0.5) / 40.0;
+	// Keep smooth sky haze out of the palette edge pass.
+	float is_sky = smoothstep(0.05, 0.15, source.b - source.r) * smoothstep(0.59, 0.7, shade);
+	colour = mix(floor(colour * 40.0 + 0.5) / 40.0, colour, is_sky);
 	COLOR = vec4(mix(colour, colour * vec3(0.65, 0.73, 0.79), ink * 0.65), 1.0);
 }
 "
 
 [sub_resource type="ShaderMaterial" id="GradeMaterial"]
 shader = SubResource("FilmInk")
-
-[sub_resource type="Environment" id="FilmSky"]
-background_mode = 1
-background_color = Color(0.51765, 0.56863, 0.62745, 1)
 
 [sub_resource type="StandardMaterial3D" id="PortalShade"]
 shading_mode = 0
@@ -38,10 +36,6 @@ albedo_color = Color(0.41, 0.42, 0.41, 1)
 [sub_resource type="StandardMaterial3D" id="GuideStone"]
 shading_mode = 0
 albedo_color = Color(0.57, 0.57, 0.53, 1)
-
-[sub_resource type="StandardMaterial3D" id="ServiceConcrete"]
-shading_mode = 0
-albedo_color = Color(0.55686, 0.56863, 0.50196, 1)
 
 [sub_resource type="BoxMesh" id="PortalCrown"]
 size = Vector3(0.42, 0.3, 3.65)
@@ -54,9 +48,6 @@ size = Vector3(51, 1.04, 0.65)
 
 [sub_resource type="BoxMesh" id="EastGuidePierFinish"]
 size = Vector3(44, 1.04, 0.65)
-
-[sub_resource type="BoxMesh" id="ServiceBayClearance"]
-size = Vector3(3, 12.7, 6.4)
 
 [sub_resource type="StyleBoxFlat" id="ButtonStyle"]
 bg_color = Color(0.11, 0.17, 0.19, 0.92)
@@ -73,7 +64,6 @@ corner_radius_bottom_left = 4
 [node name="LizibaEstablishing" type="Node2D"]
 texture_filter = 1
 script = ExtResource("Film")
-film_sky = SubResource("FilmSky")
 
 [node name="Shot" type="Node2D" parent="."]
 
@@ -164,12 +154,6 @@ position = Vector3(42.87, 14.55, 0.45)
 cast_shadow = 0
 mesh = SubResource("EastGuidePierFinish")
 material_override = SubResource("GuideStone")
-
-[node name="ServiceReturn" type="MeshInstance3D" parent="FilmFrontage"]
-position = Vector3(22.5, 7.55, 1.6)
-cast_shadow = 0
-mesh = SubResource("ServiceBayClearance")
-material_override = SubResource("ServiceConcrete")
 
 [node name="Grade" type="CanvasLayer" parent="."]
 layer = 13

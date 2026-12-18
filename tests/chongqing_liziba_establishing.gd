@@ -33,8 +33,7 @@ func _verify() -> void:
 	var view := frame.get_node("Render") as SubViewport
 	var original_frame := Rect2(frame.position,frame.size)
 	var camera := view.get_camera_3d()
-	var sky := view.get_node("Set/SkyHazeLow") as MeshInstance3D
-	var sky_scale := sky.scale
+	var sky := camera.environment
 	var train: Node3D = route.train
 	assert(camera!=null and train!=null)
 	var original_camera := camera.transform
@@ -72,7 +71,7 @@ func _verify() -> void:
 		assert(set.get_parent()==original_parent and set.get_index()==original_index)
 		assert(view.get_camera_3d()==camera and camera.transform.is_equal_approx(original_camera))
 		assert(Rect2(frame.position,frame.size)==original_frame and train.transform.is_equal_approx(pose))
-		assert(sky.scale.is_equal_approx(sky_scale))
+		assert(camera.environment==sky)
 		assert(route.touch.is_visible_in_tree() and route.get_node("Traveller").visible)
 		await process_frame
 	# A full second stop from a different approach still doesn't autoplay.
