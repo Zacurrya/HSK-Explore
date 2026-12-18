@@ -570,6 +570,10 @@ func _hud() -> void:
 	objective.add_theme_color_override("font_color",Art.BUBBLE_COLORS.orange)
 	objective.add_theme_color_override("font_outline_color",INK)
 	objective.add_theme_constant_override("outline_size",4)
+	if art.room in ["road_hangzhou","road_huangshan","road_wuhan"]:
+		# Busy verge tiles need stronger lettering contrast without a permanent footer.
+		objective.add_theme_color_override("font_color",Color("#ffc38a"))
+		objective.add_theme_constant_override("outline_size",6)
 	objective.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ui.add_child(objective)
 	var heading := preload("res://scenes/ui/goal_heading.tscn").instantiate() as Control
@@ -599,6 +603,8 @@ func _location_caption(location: String) -> void:
 	caption.name = "Location"
 	caption.position = Vector2(340,334)
 	caption.size = Vector2(287,24)
+	if art.room in ["road_hangzhou","road_huangshan","road_wuhan"]:
+		caption.add_theme_constant_override("outline_size",5)
 	ui.add_child(caption)
 
 var phone_apps := preload("res://scripts/ui/travel_phone.gd").new()

@@ -49,6 +49,21 @@ func _run() -> void:
 	_check(game.answer=="水" and game.recall_question.is_empty(),"No unknown drink frame")
 	_fields()[0].text_submitted.emit("shui")
 	_check(calls==3)
+	# A single room exit is one review opportunity, even when several missed
+	# words are ready. The second eligible lapse should remain for a later stop.
+	for word in ["吃","喝"]:
+		book.learn(word)
+		book.grade(word,false,"test")
+	for word in ["我","要","一"]:
+		book.grade(word,true,"test")
+	_check(book.attempts>=book.records["吃"].review_after and book.attempts>=book.records["喝"].review_after)
+	game._before_exit(_done)
+	_check(game.art.recall_visible,"A due miss is offered at the exit")
+	_press("Continue")
+	_check(game.answer=="吃" and _fields().size()==1,"Only the oldest eligible miss is offered")
+	_fields()[0].text_submitted.emit("chi")
+	_check(calls==4 and _fields().is_empty(),"The second miss waits for a later opportunity")
+	_check(not book.records["喝"].has("last_exit_room"),"The deferred miss is not consumed")
 	game.words_since_recall.clear()
 	game._recall("的","Possession",func(): pass)
 	_press("Continue") # vocabulary
@@ -80,7 +95,7 @@ func _run() -> void:
 	last.start(game,_done)
 	_check(last.rounds.is_empty())
 	_press("Continue")
-	_check(calls==4 and not book.file.get_value("wuhan_finale","complete",false))
+	_check(calls==5 and not book.file.get_value("wuhan_finale","complete",false))
 	for word in ["名字","你","左"]:
 		book.learn(word)
 	book.grade("左",true,"test")

@@ -2,6 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://drlitwanl3dvq" path="res://assets/art/tilesets/wuhan_galleries.png" id="Gallery"]
 
+[ext_resource type="Texture2D" path="res://assets/art/tilesets/wuhan_road_bend.png" id="RoadBend"]
+
 [sub_resource type="TileSetAtlasSource" id="Atlas"]
 texture = ExtResource("Gallery")
 texture_region_size = Vector2i(32, 32)
@@ -70,6 +72,31 @@ texture_region_size = Vector2i(32, 32)
 6:7/0 = 0
 7:7/0 = 0
 
+[sub_resource type="TileSetAtlasSource" id="RoadBendAtlas"]
+texture = ExtResource("RoadBend")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+
 [resource]
 tile_size = Vector2i(32, 32)
 sources/0 = SubResource("Atlas")
+sources/1 = SubResource("RoadBendAtlas")

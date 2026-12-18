@@ -132,6 +132,8 @@ func _update_interaction() -> void:
 		elif nearby_guide!=null or not nearby_fact.is_empty() or game.encounter_index>=0:verb="Talk"
 		elif game.chapter.active and game.chapter.near_exit()!="":
 			verb="Return" if is_instance_valid(game.art.day.return_gate) and game.art.feet.distance_to(game.art.day.return_gate.position)<32 else "Go through"
+		elif _near() and game.art.room in ["road_hangzhou","road_huangshan"]:verb="Arrive"
+		elif _near() and game.art.room=="road_wuhan":verb="Park moped"
 		elif game.art.story_npc and _near():verb="Talk"
 		elif _near() and Cues.is_object(game.current,game.art):verb="Use"
 		var key := "A" if not Input.get_connected_joypads().is_empty() else "E"

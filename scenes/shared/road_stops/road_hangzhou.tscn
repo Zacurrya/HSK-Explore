@@ -3,6 +3,8 @@
 [ext_resource type="PackedScene" path="res://scenes/chapter_04_hangzhou/parts/canal_road_collisions.tscn" id="Collisions"]
 [ext_resource type="PackedScene" path="res://scenes/chapter_04_hangzhou/parts/canal_road_walkable.tscn" id="Walkable"]
 
+[ext_resource type="Texture2D" path="res://assets/art/props/road_hangzhou_destination.png" id="DestinationSign"]
+
 [node name="road_hangzhou" type="Node2D" unique_id=2061563083]
 texture_filter = 1
 metadata/world_width = 960.0
@@ -32,3 +34,7 @@ position = Vector2(60, 272)
 [node name="Collisions" parent="." instance=ExtResource("Collisions")]
 
 [node name="Walkable" parent="." instance=ExtResource("Walkable")]
+
+[node name="DestinationSign" type="Sprite2D" parent="Environment"]
+position = Vector2(910, 207)
+texture = ExtResource("DestinationSign")

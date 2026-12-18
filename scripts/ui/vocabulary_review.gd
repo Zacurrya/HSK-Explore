@@ -339,7 +339,9 @@ func _before_exit(proceed: Callable) -> void:
 		proceed.call()
 		return
 	misses.sort_custom(func(a,b): return game.book.records[a].get("review_after",0)<game.book.records[b].get("review_after",0))
-	var selected = misses.slice(0,2)
+	# Keep each room exit to one due item. A second missed word waits for the
+	# next opportunity instead of turning a brief contextual review into a set.
+	var selected = misses.slice(0,1)
 	for word in selected:
 		var entry: Dictionary = game.book.records[word]
 		entry.last_exit_room = game.art.room
@@ -350,7 +352,7 @@ func _before_exit(proceed: Callable) -> void:
 		proceed.call()
 	game._clear()
 	game.art.recall_visible = true
-	game._note("RECALL GUY","Before you go, want to try a couple of things you missed?",_exit_practice.bind(selected,0,next))
+	game._note("RECALL GUY","Before you go, want to try one thing you missed?",_exit_practice.bind(selected,0,next))
 	game._button("Skip",Rect2(141,303,56,26),next)
 
 
