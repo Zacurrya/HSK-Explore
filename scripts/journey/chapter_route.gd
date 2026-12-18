@@ -628,7 +628,13 @@ func _offer_zhangjiajie() -> void:
 	game._clear()
 	game._frame(Onward.copy.wuhan_title,Onward.copy.wuhan_offer)
 	game._button(Onward.copy.stay,Rect2(119,287,150,31),hud)
-	game._button(Onward.copy.ride8,Rect2(300,287,215,31),Onward.go.bind(game.get_tree(),game.book,8),true)
+	game._button(Onward.copy.ride8,Rect2(300,287,215,31),_start_zhangjiajie_departure,true)
+
+func _start_zhangjiajie_departure() -> void:
+	if is_instance_valid(station_arrival_view):
+		return
+	game._clear()
+	_play_arrival_film(preload("res://scenes/chapter_07_wuhan/cinematics/first_bridge_departure.tscn"),Onward.go.bind(game.get_tree(),game.book,8))
 
 func preview_pearl_gate() -> void:
 	if not game.is_scene_preview() or stage!=PEARL_GATE.GATE or is_instance_valid(station_arrival_view):
