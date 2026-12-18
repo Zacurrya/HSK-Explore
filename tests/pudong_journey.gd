@@ -380,10 +380,16 @@ func _onward() -> void:
 					assert(visited in rooms,visited)
 				Engine.time_scale = 1
 				return
+			if room=="S03" and game.art.cleared:
+				game.destination = game.art.location_point("Exits/ToMezzanine",Vector2(2184,168))
+				for frame in range(300):
+					game._process(1.0/60.0)
+					if game.fade.busy:break
+				continue
 			if room=="day_balcony":
 				# Walk over the study landing and across the lower threshold. Do
 				# not teleport to the objective and press an obsolete E prompt.
-				game.destination = game.art.locations.current.at_x(596)
+				game.destination = game.art.locations.current.at_x(640)
 				for frame in range(400):
 					game._process(1.0/60.0)
 					if not game.walking or game.fade.busy:break

@@ -1,6 +1,5 @@
 [gd_scene format=4 uid="uid://dli8y2360yeki"]
 [ext_resource type="Texture2D" path="res://assets/art/props/pudong_mezzanine/roof.png" id="roof"]
-[ext_resource type="Texture2D" path="res://assets/art/props/pudong_mezzanine/passage.png" id="passage"]
 [ext_resource type="Texture2D" path="res://assets/art/props/pudong_mezzanine/trolley.png" id="trolley"]
 [ext_resource type="Texture2D" path="res://assets/art/props/pudong_mezzanine/machine.png" id="machine"]
 [ext_resource type="Texture2D" path="res://assets/art/props/pudong_mezzanine/near_balustrade.png" id="near_balustrade"]
@@ -10,9 +9,7 @@
 [ext_resource type="Texture2D" path="res://assets/art/props/pudong_mezzanine/structural_pier.png" id="structural_pier"]
 [ext_resource type="Texture2D" path="res://assets/art/props/pudong_mezzanine/sign_fascia.png" id="sign_fascia"]
 [ext_resource type="Texture2D" path="res://assets/art/props/pudong_mezzanine/guard.png" id="guard"]
-[ext_resource type="Texture2D" path="res://assets/art/props/pudong_mezzanine/cladding.png" id="cladding"]
 [ext_resource type="Texture2D" path="res://assets/art/props/pudong_mezzanine/apron.png" id="apron"]
-[ext_resource type="Texture2D" path="res://assets/art/props/pudong_mezzanine/reclaim_portal.png" id="reclaim_portal"]
 [ext_resource type="Texture2D" path="res://assets/art/props/pudong_mezzanine/treads_0.png" id="treads_0"]
 [ext_resource type="Texture2D" path="res://assets/art/props/pudong_mezzanine/treads_1.png" id="treads_1"]
 [ext_resource type="Texture2D" path="res://assets/art/props/pudong_mezzanine/treads_2.png" id="treads_2"]
@@ -23,7 +20,7 @@
 [ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="font"]
 
 [sub_resource type="Curve2D" id="walk_axis"]
-_data = {"points": PackedVector2Array(0,0,0,0,44,112, 0,0,0,0,156,112, 0,0,0,0,460,264, 0,0,0,0,596,264)}
+_data = {"points": PackedVector2Array(0,0,0,0,0,112, 0,0,0,0,156,112, 0,0,0,0,460,264, 0,0,0,0,640,264)}
 point_count = 4
 
 [sub_resource type="SpriteFrames" id="step_motion"]
@@ -97,21 +94,21 @@ texture = ExtResource("glazing_bar")
 expand_mode = 1
 stretch_mode = 1
 
-[node name="Sill" type="TextureRect" parent="Environment/CurtainWall"]
+[node name="GlazingBase" type="TextureRect" parent="Environment/CurtainWall"]
 offset_left = 0
-offset_top = 259
+offset_top = 253
 offset_right = 640
-offset_bottom = 275
+offset_bottom = 257
 texture_repeat = 2
 mouse_filter = 2
-texture = ExtResource("landing_section")
+texture = ExtResource("glazing_bar")
 expand_mode = 1
 stretch_mode = 1
 
 [node name="LowerConcourse" type="TileMapLayer" parent="Environment"]
-position = Vector2(0, 270)
+position = Vector2(0, 256)
 tile_set = ExtResource("floor")
-tile_map_data = PackedByteArray("AAAAAAAAAAAMAAMAAAAAAAEAAAAOAAMAAAAAAAIAAAAMAAMAAAABAAAAAAANAAMAAAABAAEAAAAPAAMAAAABAAIAAAANAAMAAAACAAAAAAAOAAMAAAACAAEAAAAMAAMAAAACAAIAAAAOAAMAAAADAAAAAAAPAAMAAAADAAEAAAANAAMAAAADAAIAAAAPAAMAAAAEAAAAAAAMAAMAAAAEAAEAAAAOAAMAAAAEAAIAAAAMAAMAAAAFAAAAAAANAAMAAAAFAAEAAAAPAAMAAAAFAAIAAAANAAMAAAAGAAAAAAAOAAMAAAAGAAEAAAAMAAMAAAAGAAIAAAAOAAMAAAAHAAAAAAAPAAMAAAAHAAEAAAANAAMAAAAHAAIAAAAPAAMAAAAIAAAAAAAMAAMAAAAIAAEAAAAOAAMAAAAIAAIAAAAMAAMAAAAJAAAAAAANAAMAAAAJAAEAAAAPAAMAAAAJAAIAAAANAAMAAAAKAAAAAAAOAAMAAAAKAAEAAAAMAAMAAAAKAAIAAAAOAAMAAAALAAAAAAAPAAMAAAALAAEAAAANAAMAAAALAAIAAAAPAAMAAAAMAAAAAAAMAAMAAAAMAAEAAAAOAAMAAAAMAAIAAAAMAAMAAAANAAAAAAANAAMAAAANAAEAAAAPAAMAAAANAAIAAAANAAMAAAAOAAAAAAAOAAMAAAAOAAEAAAAMAAMAAAAOAAIAAAAOAAMAAAAPAAAAAAAPAAMAAAAPAAEAAAANAAMAAAAPAAIAAAAPAAMAAAAQAAAAAAAMAAMAAAAQAAEAAAAOAAMAAAAQAAIAAAAMAAMAAAARAAAAAAANAAMAAAARAAEAAAAPAAMAAAARAAIAAAANAAMAAAASAAAAAAAOAAMAAAASAAEAAAAMAAMAAAASAAIAAAAOAAMAAAATAAAAAAAPAAMAAAATAAEAAAANAAMAAAATAAIAAAAPAAMAAAA=")
+tile_map_data = PackedByteArray("AAAAAAAAAAAMAAMAAAAAAAEAAAAOAAMAAAAAAAIAAAAMAAMAAAAAAAMAAAAOAAMAAAABAAAAAAANAAMAAAABAAEAAAAPAAMAAAABAAIAAAANAAMAAAABAAMAAAAPAAMAAAACAAAAAAAOAAMAAAACAAEAAAAMAAMAAAACAAIAAAAOAAMAAAACAAMAAAAMAAMAAAADAAAAAAAPAAMAAAADAAEAAAANAAMAAAADAAIAAAAPAAMAAAADAAMAAAANAAMAAAAEAAAAAAAMAAMAAAAEAAEAAAAOAAMAAAAEAAIAAAAMAAMAAAAEAAMAAAAOAAMAAAAFAAAAAAANAAMAAAAFAAEAAAAPAAMAAAAFAAIAAAANAAMAAAAFAAMAAAAPAAMAAAAGAAAAAAAOAAMAAAAGAAEAAAAMAAMAAAAGAAIAAAAOAAMAAAAGAAMAAAAMAAMAAAAHAAAAAAAPAAMAAAAHAAEAAAANAAMAAAAHAAIAAAAPAAMAAAAHAAMAAAANAAMAAAAIAAAAAAAMAAMAAAAIAAEAAAAOAAMAAAAIAAIAAAAMAAMAAAAIAAMAAAAOAAMAAAAJAAAAAAANAAMAAAAJAAEAAAAPAAMAAAAJAAIAAAANAAMAAAAJAAMAAAAPAAMAAAAKAAAAAAAOAAMAAAAKAAEAAAAMAAMAAAAKAAIAAAAOAAMAAAAKAAMAAAAMAAMAAAALAAAAAAAPAAMAAAALAAEAAAANAAMAAAALAAIAAAAPAAMAAAALAAMAAAANAAMAAAAMAAAAAAAMAAMAAAAMAAEAAAAOAAMAAAAMAAIAAAAMAAMAAAAMAAMAAAAOAAMAAAANAAAAAAANAAMAAAANAAEAAAAPAAMAAAANAAIAAAANAAMAAAANAAMAAAAPAAMAAAAOAAAAAAAOAAMAAAAOAAEAAAAMAAMAAAAOAAIAAAAOAAMAAAAOAAMAAAAMAAMAAAAPAAAAAAAPAAMAAAAPAAEAAAANAAMAAAAPAAIAAAAPAAMAAAAPAAMAAAANAAMAAAAQAAAAAAAMAAMAAAAQAAEAAAAOAAMAAAAQAAIAAAAMAAMAAAAQAAMAAAAOAAMAAAARAAAAAAANAAMAAAARAAEAAAAPAAMAAAARAAIAAAANAAMAAAARAAMAAAAPAAMAAAASAAAAAAAOAAMAAAASAAEAAAAMAAMAAAASAAIAAAAOAAMAAAASAAMAAAAMAAMAAAATAAAAAAAPAAMAAAATAAEAAAANAAMAAAATAAIAAAAPAAMAAAATAAMAAAANAAMAAAA=")
 collision_enabled = false
 modulate = Color(0.87,0.88,0.87,1)
 
@@ -153,19 +150,8 @@ texture = ExtResource("roof")
 
 [node name="UpperLanding" type="Node2D" parent="Environment"]
 
-[node name="VestibuleWall" type="TextureRect" parent="Environment/UpperLanding"]
-offset_left = 0
-offset_top = 0
-offset_right = 113
-offset_bottom = 105
-texture_repeat = 2
-mouse_filter = 2
-texture = ExtResource("cladding")
-expand_mode = 1
-stretch_mode = 1
-
 [node name="Slab" type="TextureRect" parent="Environment/UpperLanding"]
-offset_left = 0
+offset_left = -32
 offset_top = 104
 offset_right = 164
 offset_bottom = 137
@@ -181,19 +167,14 @@ centered = false
 texture = ExtResource("structural_pier")
 scale = Vector2(1.28, 0.82)
 
-[node name="PassportHallThreshold" type="Sprite2D" parent="Environment/UpperLanding"]
-position = Vector2(5, 25)
-centered = false
-texture = ExtResource("passage")
+[node name="ImmigrationDirection" type="Node2D" parent="Environment/UpperLanding"]
 
-[node name="FromPassportControl" type="Node2D" parent="Environment/UpperLanding"]
-
-[node name="BacklitFascia" type="Sprite2D" parent="Environment/UpperLanding/FromPassportControl"]
+[node name="BacklitFascia" type="Sprite2D" parent="Environment/UpperLanding/ImmigrationDirection"]
 position = Vector2(3, 117)
 centered = false
 texture = ExtResource("sign_fascia")
 
-[node name="Chinese" type="Label" parent="Environment/UpperLanding/FromPassportControl"]
+[node name="Chinese" type="Label" parent="Environment/UpperLanding/ImmigrationDirection"]
 offset_left = 12
 offset_top = 117
 offset_right = 111
@@ -202,9 +183,9 @@ mouse_filter = 2
 theme_override_fonts/font = ExtResource("font")
 theme_override_font_sizes/font_size = 11
 theme_override_colors/font_color = Color(0.99,0.85,0.58,1)
-text = "边防检查"
+text = "←　边防检查"
 
-[node name="English" type="Label" parent="Environment/UpperLanding/FromPassportControl"]
+[node name="English" type="Label" parent="Environment/UpperLanding/ImmigrationDirection"]
 offset_left = 12
 offset_top = 129
 offset_right = 111
@@ -217,56 +198,61 @@ text = "Immigration"
 
 [node name="LowerLanding" type="Node2D" parent="Environment"]
 
-[node name="BaggageVestibuleWall" type="TextureRect" parent="Environment/LowerLanding"]
-offset_left = 520
-offset_top = 149
-offset_right = 640
-offset_bottom = 268
-texture_repeat = 2
+[node name="Suspension0" type="ColorRect" parent="Environment/LowerLanding"]
+offset_left = 536
+offset_right = 538
+offset_top = 16
+offset_bottom = 74
 mouse_filter = 2
-texture = ExtResource("cladding")
-expand_mode = 1
-stretch_mode = 1
+color = Color(0.40,0.45,0.46,1)
 
-[node name="ReclaimThreshold" type="Sprite2D" parent="Environment/LowerLanding"]
-position = Vector2(535, 179)
-centered = false
-texture = ExtResource("reclaim_portal")
-
-[node name="Slab" type="TextureRect" parent="Environment/LowerLanding"]
-offset_left = 451
-offset_top = 256
-offset_right = 640
-offset_bottom = 289
-texture_repeat = 2
+[node name="SuspensionHighlight0" type="ColorRect" parent="Environment/LowerLanding"]
+offset_left = 536
+offset_right = 537
+offset_top = 16
+offset_bottom = 73
 mouse_filter = 2
-texture = ExtResource("landing_section")
-expand_mode = 1
-stretch_mode = 1
+color = Color(0.63,0.66,0.65,1)
 
-[node name="ToReclaim" type="Node2D" parent="Environment/LowerLanding"]
+[node name="Suspension1" type="ColorRect" parent="Environment/LowerLanding"]
+offset_left = 620
+offset_right = 622
+offset_top = 48
+offset_bottom = 74
+mouse_filter = 2
+color = Color(0.40,0.45,0.46,1)
 
-[node name="BacklitFascia" type="Sprite2D" parent="Environment/LowerLanding/ToReclaim"]
-position = Vector2(525, 151)
+[node name="SuspensionHighlight1" type="ColorRect" parent="Environment/LowerLanding"]
+offset_left = 620
+offset_right = 621
+offset_top = 48
+offset_bottom = 73
+mouse_filter = 2
+color = Color(0.63,0.66,0.65,1)
+
+[node name="BaggageDirection" type="Node2D" parent="Environment/LowerLanding"]
+
+[node name="BacklitFascia" type="Sprite2D" parent="Environment/LowerLanding/BaggageDirection"]
+position = Vector2(522, 72)
 centered = false
 texture = ExtResource("sign_fascia")
 
-[node name="Chinese" type="Label" parent="Environment/LowerLanding/ToReclaim"]
-offset_left = 534
-offset_top = 151
-offset_right = 633
-offset_bottom = 163
+[node name="Chinese" type="Label" parent="Environment/LowerLanding/BaggageDirection"]
+offset_left = 531
+offset_top = 72
+offset_right = 630
+offset_bottom = 84
 mouse_filter = 2
 theme_override_fonts/font = ExtResource("font")
 theme_override_font_sizes/font_size = 11
 theme_override_colors/font_color = Color(0.99,0.85,0.58,1)
 text = "行李提取　→"
 
-[node name="English" type="Label" parent="Environment/LowerLanding/ToReclaim"]
-offset_left = 534
-offset_top = 163
-offset_right = 633
-offset_bottom = 175
+[node name="English" type="Label" parent="Environment/LowerLanding/BaggageDirection"]
+offset_left = 531
+offset_top = 84
+offset_right = 630
+offset_bottom = 96
 mouse_filter = 2
 theme_override_fonts/font = ExtResource("font")
 theme_override_font_sizes/font_size = 9
@@ -300,7 +286,7 @@ centered = false
 texture = ExtResource("near_balustrade")
 
 [node name="UpperGuard" type="TextureRect" parent="Environment/Descent"]
-offset_left = 0
+offset_left = -45
 offset_top = 91
 offset_right = 90
 offset_bottom = 119
@@ -326,10 +312,17 @@ curve = SubResource("walk_axis")
 [node name="balcony" type="Marker2D" parent="SpawnPoints"]
 position = Vector2(60, 112)
 
+[node name="balcony_claim" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(592, 264)
+
 [node name="LandingStudy" type="Marker2D" parent="Objectives"]
 position = Vector2(526, 264)
 metadata/walk_through_size = Vector2(12, 18)
 
+[node name="FromImmigration" type="Marker2D" parent="Exits"]
+position = Vector2(5, 112)
+metadata/walk_through_size = Vector2(22, 22)
+
 [node name="Next" type="Marker2D" parent="Exits"]
-position = Vector2(594, 264)
-metadata/walk_through_size = Vector2(16, 22)
+position = Vector2(634, 264)
+metadata/walk_through_size = Vector2(24, 22)

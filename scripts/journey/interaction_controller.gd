@@ -94,8 +94,7 @@ func _near() -> bool:
 		return game.art.feet.distance_to(Vector2(game.current.x,game.current.y))<38
 	if game.art.room=="S09-curb":
 		return game.art.cab_time>=4.1 and game.art.feet.distance_to(Vector2(game.current.x,252))<53
-	if game.art.cleared:
-		return game.art.feet.distance_to(Vector2(game.current.x,177))<36
+	if game.art.room=="S03" and game.art.cleared:return false # Physical threshold, not a second interaction.
 	if game.art.room=="S05":return _baggage_reach()<INF
 	if game.current.source=="S03":
 		return absf(game.art.feet.x-game.current.x)<30 and absf(game.art.feet.y-game.current.y)<15

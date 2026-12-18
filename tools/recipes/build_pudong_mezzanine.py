@@ -13,13 +13,13 @@ def v(x,y):return "Vector2(%s, %s)"%(x,y)
 def node(name,kind,parent=None,**attrs):
     scene.append('\n[node name="%s" type="%s"%s]'%(name,kind,' parent="%s"'%parent if parent else ''))
     scene.extend(f"{k} = {val}" for k,val in attrs.items())
-for key in ["roof","passage","trolley","machine","near_balustrade","curtain_post","glazing_bar","landing_section","structural_pier","sign_fascia","guard","cladding","apron","reclaim_portal"]+["treads_%d"%i for i in range(4)]:
+for key in ["roof","trolley","machine","near_balustrade","curtain_post","glazing_bar","landing_section","structural_pier","sign_fascia","guard","apron"]+["treads_%d"%i for i in range(4)]:
     ext("Texture2D",art+key+".png",key)
 ext("Script","scripts/characters/depth_traveller.gd","traveller")
 ext("Script","scripts/chapter_01_arrival/mezzanine_passage.gd","motion")
 ext("TileSet","assets/tilesets/pudong_t2.tres","floor")
 ext("FontFile","assets/art/ui/fonts/noto_sc.otf","font")
-scene.extend(['\n[sub_resource type="Curve2D" id="walk_axis"]','_data = {"points": PackedVector2Array(0,0,0,0,44,112, 0,0,0,0,156,112, 0,0,0,0,460,264, 0,0,0,0,596,264)}','point_count = 4'])
+scene.extend(['\n[sub_resource type="Curve2D" id="walk_axis"]','_data = {"points": PackedVector2Array(0,0,0,0,0,112, 0,0,0,0,156,112, 0,0,0,0,460,264, 0,0,0,0,640,264)}','point_count = 4'])
 frames = ", ".join('{"duration": 1.0, "texture": '+res("treads_%d"%i)+'}' for i in range(4))
 scene.extend(['\n[sub_resource type="SpriteFrames" id="step_motion"]','animations = [{"frames": ['+frames+'], "loop": true, "name": &"default", "speed": 4.0}]'])
 def group(n,parent):node(n,'Node2D',parent)
@@ -46,8 +46,8 @@ C=E+'/CurtainWall'
 for i,x in enumerate([74,196,317,439,560]):sprite('Post%d'%i,'curtain_post',x,-4,C,modulate='Color(0.73,0.79,0.81,1)')
 tile('UpperTransom','glazing_bar',0,64,640,3,C)
 tile('LowerTransom','glazing_bar',0,218,640,3,C)
-tile('Sill','landing_section',0,259,640,16,C)
-floor('LowerConcourse',0,270,20,3,E)
+tile('GlazingBase','glazing_bar',0,253,640,4,C)
+floor('LowerConcourse',0,256,20,4,E)
 group('RoofStructure',E)
 R=E+'/RoofStructure'
 # One crop from each successive bay, with independent editable ribs.
@@ -55,27 +55,28 @@ for n,x in [('West',-103),('East',308)]:
     for j,px in enumerate([x+102,x+302]):sprite(n+'Support'+str(j),'structural_pier',px,33,R,scale=v(1.0,1.37))
     sprite(n+'SlattedCanopy','roof',x,-50,R)
 group('UpperLanding',E);U=E+'/UpperLanding'
-# The vestibule stands on a slab, not against the sky.
-tile('VestibuleWall','cladding',0,0,113,105,U)
-tile('Slab','landing_section',0,104,164,33,U)
+# The indoor mezzanine continues left past the cut, in front of continuous glass.
+tile('Slab','landing_section',-32,104,196,33,U)
 sprite('SlabPier','structural_pier',89,132,U,scale=v(1.28,0.82))
-sprite('PassportHallThreshold','passage',5,25,U)
-sign('FromPassportControl',U,3,117,'边防检查','Immigration')
+sign('ImmigrationDirection',U,3,117,'←　边防检查','Immigration')
 group('LowerLanding',E);L=E+'/LowerLanding'
-tile('BaggageVestibuleWall','cladding',520,149,120,119,L)
-sprite('ReclaimThreshold','reclaim_portal',535,179,L)
-tile('Slab','landing_section',451,256,189,33,L)
-sign('ToReclaim',L,525,151,'行李提取　→','Baggage claim')
+# Same walking surface to the east edge; only a ceiling-mounted wayfinding sign.
+for i,(x,start) in enumerate([(536,16),(620,48)]):
+    node('Suspension%d'%i,'ColorRect',L,offset_left=x,offset_right=x+2,offset_top=start,offset_bottom=74,mouse_filter=2,color='Color(0.40,0.45,0.46,1)')
+    node('SuspensionHighlight%d'%i,'ColorRect',L,offset_left=x,offset_right=x+1,offset_top=start,offset_bottom=73,mouse_filter=2,color='Color(0.63,0.66,0.65,1)')
+sign('BaggageDirection',L,522,72,'行李提取　→','Baggage claim')
 sprite('ParkedBaggageTrolley','trolley',39,263,E)
 group('Descent',E);D=E+'/Descent'
 sprite('EscalatorTreadsAndFarRail','machine',88,75,D)
 node('MovingStepsAndLandingCombs','AnimatedSprite2D',D,position=v(89,104),centered='false',sprite_frames='SubResource("step_motion")',autoplay='&"default"')
 node('DepthTraveller','Node2D',D,script=res('traveller'))
 sprite('NearGlassAndRubber','near_balustrade',90,83,D)
-tile('UpperGuard','guard',0,91,90,28,D)
+tile('UpperGuard','guard',-45,91,135,28,D)
 node('Footpath','Path2D','.',curve='SubResource("walk_axis")')
 for g in ['NPCs','Collisions','SpawnPoints','Objectives','Exits']:group(g,'.')
 node('balcony','Marker2D','SpawnPoints',position=v(60,112))
+node('balcony_claim','Marker2D','SpawnPoints',position=v(592,264))
 node('LandingStudy','Marker2D','Objectives',position=v(526,264),**{'metadata/walk_through_size':v(12,18)})
-node('Next','Marker2D','Exits',position=v(594,264),**{'metadata/walk_through_size':v(16,22)})
+node('FromImmigration','Marker2D','Exits',position=v(5,112),**{'metadata/walk_through_size':v(22,22)})
+node('Next','Marker2D','Exits',position=v(634,264),**{'metadata/walk_through_size':v(24,22)})
 dest.write_text('\n'.join(scene)+'\n')

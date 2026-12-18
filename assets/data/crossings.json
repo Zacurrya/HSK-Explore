@@ -158,11 +158,14 @@
       60,
       112
     ],
-    "target": [
-      581,
-      264
-    ],
+    "arrivals": {
+      "claim": [592, 264]
+    },
+    "target": [634, 264],
     "next": "claim",
+    "edge_links": {
+      "FromImmigration": "cleared_passport"
+    },
     "marker": "Exits/Next",
     "landing_lesson": {
       "marker": "Objectives/LandingStudy",
@@ -225,6 +228,9 @@
         "Type the Mandarin word for ‘luggage’."
       ]
     ],
+    "edge_links": {
+      "ToMezzanine": "balcony"
+    },
     "next": "information"
   },
   "breakfast": {

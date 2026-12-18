@@ -461,6 +461,11 @@ const Threshold := preload("res://scripts/journey/walkthrough_threshold.gd")
 func _walking_destination(marker: Marker2D) -> String:
 	if not Threshold.is_threshold(marker):return ""
 	var key := String(marker.name)
+	var link := String(data.get("edge_links",{}).get(key,""))
+	if link=="cleared_passport":
+		# A scene-preview jump cannot grant passport clearance.
+		return link if not game.is_scene_preview() and game.stop<game.book.route.stops.size() and game.book.route.stops[game.stop].source=="S03" else ""
+	if not link.is_empty() and stops.has(link):return link
 	if stage==RAIN_SHELTER and key=="ToRoad":
 		return RAIN_DEPARTURE if _heard_shelter() else RAIN_APPROACH
 	if key=="Previous":
@@ -509,8 +514,15 @@ func _after_landing_study() -> void:
 	if not game.walking:hud()
 
 func walk_through(before: Vector2, after: Vector2) -> bool:
-	if not active or not is_instance_valid(game.art.locations.current):return false
+	if game==null or not is_instance_valid(game.art.locations.current):return false
 	var room: Node2D = game.art.locations.current
+	if not active:
+		if game.art.room=="S03" and game.art.cleared and after.y<before.y:
+			var exit := room.get_node_or_null("Exits/ToMezzanine") as Marker2D
+			if exit and Threshold.crossed(room,exit,before,after):
+				game._descend()
+				return true
+		return false
 	if data.has("landing_lesson") and after.x>before.x:
 		var lesson: Dictionary = data.landing_lesson
 		var landing := room.get_node_or_null(NodePath(lesson.marker)) as Marker2D
@@ -757,6 +769,10 @@ func _transition(id: String) -> void:
 	game._clear()
 	if not game.is_scene_preview() and stage=="passage" and id=="documents":
 		await terminal_transfer.descend(game)
+	if id=="cleared_passport":
+		active = false
+		game.fade.cross(game._return_to_cleared_passport,0.28)
+		return
 	if id in ["immigration","information"]:
 		active = false
 		game.art.day.stage = ""

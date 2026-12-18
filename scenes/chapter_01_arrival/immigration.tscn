@@ -5184,9 +5184,16 @@ room_keys = PackedStringArray()
 [node name="Initial" type="Marker2D" parent="SpawnPoints" unique_id=118581059]
 position = Vector2(176, 566)
 
+[node name="FromMezzanine" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(264, 203)
+
 [node name="Objectives" type="Node2D" parent="." unique_id=917676015]
 
 [node name="S03" type="Marker2D" parent="Objectives" unique_id=428311491]
 position = Vector2(176, 251)
 
 [node name="Exits" type="Node2D" parent="." unique_id=1864542927]
+
+[node name="ToMezzanine" type="Marker2D" parent="Exits"]
+position = Vector2(264, 168)
+metadata/walk_through_size = Vector2(28, 20)

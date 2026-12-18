@@ -84,8 +84,8 @@ func tick(delta: float) -> void:
 			direction = game.art.feet.direction_to(game.destination)
 			if game.art.room=="day_balcony":
 				direction = Vector2(signf(game.destination.x-game.art.feet.x),0)
-	if game.art.room=="day_balcony" and direction.x==0:
-		direction = Vector2(direction.y,0)
+	if game.art.room=="day_balcony":
+		direction.y = 0
 	if game.art.room=="day_cycle":
 		direction.y = 0
 	game.art.moving = direction != Vector2.ZERO
@@ -202,7 +202,7 @@ func tick(delta: float) -> void:
 				else:
 					next = game.art.feet
 	if game.art.room=="day_balcony":
-		next = game.art.locations.current.at_x(next.x)
+		next = game.art.locations.current.at_x(game.art.feet.x+velocity.x*delta)
 	if game.art.room=="day_rail":
 		next = game.art.hongqiao.move(game.art.feet,(game.art.feet+velocity*delta).clamp(Vector2(22,213),Vector2(game.art.limit(),604)))
 		if next==game.art.feet:
@@ -405,7 +405,7 @@ func handle_input(event: InputEvent) -> void:
 			return
 		if game.art.room=="S03":
 			if game.art.cleared:
-				game.destination = Vector2(game.current.x,174)
+				game.destination = Vector2(game.current.x,166)
 			else:
 				game.destination = Vector2(game.current.x,game.current.y) if point.y<game.current.y+7 else point.clamp(Vector2(2066,game.current.y-3),Vector2(2126,585))
 			return

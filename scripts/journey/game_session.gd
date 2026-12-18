@@ -1046,6 +1046,29 @@ func _descend() -> void:
 	art.cleared = false
 	_before_exit(chapter.airport.bind(self,"balcony"))
 
+func _return_to_cleared_passport() -> void:
+	# Backtracking never runs the passport exercise or increments the route stop.
+	current = book.route.stops[stop].duplicate()
+	card = current.cards.size()
+	art.room = "S03"
+	art.day.stage = ""
+	art.day.exits = []
+	art.day.npc = []
+	art.feet = art.location_point("SpawnPoints/FromMezzanine",Vector2(2184,201))
+	art.face = 0
+	_show_cleared_passport()
+
+
+func _show_cleared_passport() -> void:
+	chapter.game = self
+	art.cleared = true
+	var point := art.location_point("Exits/ToMezzanine",Vector2(2184,168))
+	current.x = point.x
+	current.y = point.y
+	current.objective = "Head up into the arrivals hall"
+	_hud()
+
+
 func _thanks_explanation() -> void:
 	_clear()
 	_panel(Rect2(76,146,488,191))
@@ -1094,10 +1117,7 @@ func _next() -> void:
 	elif current.source=="S02-water":
 		chapter.airport(self,"welcome")
 	elif current.source=="S03":
-		art.cleared = true
-		current.x = 2184
-		current.objective = "Walk through the door behind the officer"
-		_hud()
+		_show_cleared_passport()
 	else:
 		var next_room := str(book.route.stops[stop+1].source) if stop+1<book.route.stops.size() else "hotel_lobby"
 		if next_room==art.room:

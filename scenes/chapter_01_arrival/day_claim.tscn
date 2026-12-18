@@ -206,6 +206,10 @@ position = Vector2(1013, 230)
 
 [node name="Exits" type="Node2D" parent="." unique_id=151559933]
 
+[node name="ToMezzanine" type="Marker2D" parent="Exits"]
+position = Vector2(22, 262)
+metadata/walk_through_size = Vector2(28, 96)
+
 [node name="Discoveries" type="Node2D" parent="." unique_id=1946300909]
 
 [node name="ObjectWord_1" parent="Discoveries" instance=ExtResource("InteractionBubble")]
