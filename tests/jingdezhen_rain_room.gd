@@ -51,8 +51,26 @@ func _run() -> void:
 	assert(game.art.riding_moped and game.walking)
 	game._interact()
 	assert(game.chapter.stage==EXTERIOR,"A distant waypoint cannot open the shelter")
-	await _walk_to(Vector2(500,270),18.0)
-	assert(game.art.feet.distance_to(Vector2(500,270))<18.0)
+	var road:Node2D=game.art.locations.current
+	var door:Vector2=road.get_node("Objectives/RainShelter").position
+	var pulled_in:Vector2=road.get_node("SpawnPoints/RainShelterArrival").position
+	var onward:Vector2=road.get_node("Objectives/Next").position
+	var weather:Node2D=road.get_node("Environment/RainField")
+	if not old:
+		var footprint = road.get_node("Collisions/ShelterFootprint")
+		assert(footprint.position.y+footprint.get_node("Shape").shape.size.y/2.0 < 288.0)
+		assert(door.y<288.0 and onward.y>288.0)
+		assert(weather.visible and weather.z_index>5 and not weather.easing)
+		assert(weather.cover.has_point(road.get_node("Environment/ShelterDoor").position-Vector2(0,25)))
+		var time_before:float=weather.elapsed
+		await create_timer(.18).timeout
+		assert(weather.elapsed>time_before,"Rain must actually animate while riding")
+		await _walk_to(Vector2(260,onward.y),18.0)
+		await _shot("00-riding")
+		await create_timer(.18).timeout
+		await _shot("00-riding-second-frame")
+	await _walk_to(door,18.0)
+	assert(game.art.feet.distance_to(door)<18.0)
 	await _shot("01-doorway")
 	game._interact()
 	await _in_stage(SHELTER)
@@ -75,7 +93,7 @@ func _run() -> void:
 	assert(game.chapter.near_exit()==EXTERIOR)
 	game._interact()
 	await _in_stage(EXTERIOR)
-	assert(game.art.riding_moped and game.art.feet.distance_to(Vector2(500,270))<25.0)
+	assert(game.art.riding_moped and game.art.feet.distance_to(pulled_in)<12.0)
 	assert(not game.book.file.get_value("book",DONE,false))
 	game._interact()
 	await _in_stage(SHELTER)
@@ -94,17 +112,20 @@ func _run() -> void:
 	assert(game.chapter.near_exit()==DEPARTURE)
 	game._interact()
 	await _in_stage(DEPARTURE)
-	assert(game.art.riding_moped and game.art.feet.distance_to(Vector2(500,270))<22.0)
-	assert(not game.art.locations.current.get_node("Environment/RainField").visible)
+	assert(game.art.riding_moped and game.art.feet.distance_to(pulled_in)<12.0)
+	var lighter = game.art.locations.current.get_node("Environment/RainField")
+	assert(lighter.visible and lighter.easing and game.rain_audio.playing and game.rain_audio.volume_db==-25.0)
 	assert(game.art.locations.current.get_node("NPCs").get_child_count()==0)
 	game.chapter.start(game)
 	await _in_stage(DEPARTURE)
-	assert(game.art.riding_moped and game.art.feet.distance_to(Vector2(500,270))<22.0)
-	await _walk_to(Vector2(870,270),17.0)
+	assert(game.art.riding_moped and game.art.feet.distance_to(pulled_in)<12.0)
+	await _walk_to(Vector2(734,onward.y),17.0)
+	await _shot("04-lighter-rain")
+	await _walk_to(onward,17.0)
 	game._interact()
 	await _in_stage("ceramics_district")
 	assert(not game.art.riding_moped and game.book.file.get_value("book",DONE,false))
-	print("PASS: ridden exterior, walkable room, both exits/re-entry, three indoor NPCs, rain sound, retained weather lesson, save migration and outbound ride ("+("touch" if phone else "keyboard")+")")
+	print("PASS: ridden exterior, walkable room, both exits/re-entry, three indoor NPCs, strong animated approach rain and lighter departure, retained weather lesson, save migration and outbound ride ("+("touch" if phone else "keyboard")+")")
 	game._clear()
 	unload_current_scene()
 	await process_frame

@@ -2,11 +2,27 @@
 
 [ext_resource type="Texture2D" path="res://assets/art/props/jingdezhen/porcelain_passage.png" id="Passage"]
 [ext_resource type="TileSet" path="res://assets/tilesets/jingdezhen_rain_shelter.tres" id="ShelterTiles"]
+[ext_resource type="TileSet" path="res://assets/tilesets/jingdezhen_wet_road.tres" id="WetRoad"]
 [ext_resource type="Texture2D" path="res://assets/art/props/jingdezhen/rain_shelter_props.png" id="ShelterProps"]
 [ext_resource type="Texture2D" path="res://assets/art/vehicles/electric_moped.png" id="Moped"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
 [ext_resource type="Script" path="res://scripts/chapter_06_jingdezhen/rain_field.gd" id="RainField"]
 [ext_resource type="Texture2D" path="res://assets/art/props/jingdezhen/shelter_room_props.png" id="InteriorProps"]
+
+[sub_resource type="RectangleShape2D" id="UpperCutShape"]
+size = Vector2(960, 156)
+
+[sub_resource type="RectangleShape2D" id="WestRailShape"]
+size = Vector2(370, 14)
+
+[sub_resource type="RectangleShape2D" id="EastRailShape"]
+size = Vector2(180, 14)
+
+[sub_resource type="RectangleShape2D" id="ShelterFootprint"]
+size = Vector2(192, 54)
+
+[sub_resource type="RectangleShape2D" id="BikeFootprint"]
+size = Vector2(40, 10)
 
 [sub_resource type="RectangleShape2D" id="TruckShape"]
 size = Vector2(114, 14)
@@ -30,23 +46,23 @@ metadata/native_chunks = PackedStringArray()
 [node name="Objectives" type="Node2D" parent="." unique_id=2078945616]
 
 [node name="Next" type="Marker2D" parent="Objectives" unique_id=1070979496]
-position = Vector2(870, 270)
+position = Vector2(870, 326)
 
 [node name="RainShelter" type="Marker2D" parent="Objectives"]
-position = Vector2(500, 270)
+position = Vector2(500, 250)
 
 [node name="SpawnPoints" type="Node2D" parent="." unique_id=637547596]
 
 [node name="Arrival" type="Marker2D" parent="SpawnPoints" unique_id=127054249]
-position = Vector2(60, 272)
+position = Vector2(60, 326)
 
 [node name="RainShelterArrival" type="Marker2D" parent="SpawnPoints"]
-position = Vector2(500, 286)
+position = Vector2(500, 269)
 
 [node name="Exits" type="Node2D" parent="." unique_id=775474015]
 
 [node name="road_jingdezhen_departure_ceramics_district" type="Marker2D" parent="Exits"]
-position = Vector2(870, 270)
+position = Vector2(870, 326)
 
 [node name="Foothills" type="Sprite2D" parent="Environment"]
 position = Vector2(480, 224)
@@ -139,393 +155,87 @@ region_rect = Rect2(0, 224, 128, 160)
 region_filter_clip_enabled = true
 z_index = -7
 
-[node name="Verge48_263" type="Sprite2D" parent="Environment"]
-position = Vector2(48, 263)
-texture = ExtResource("Passage")
-offset = Vector2(0, -48)
-region_enabled = true
-region_rect = Rect2(416, 480, 96, 96)
-region_filter_clip_enabled = true
+
+[node name="MeadowAndCut" type="TileMapLayer" parent="Environment"]
+position = Vector2(0, 0)
 z_index = -6
+tile_set = ExtResource("WetRoad")
+tile_map_data = PackedByteArray("AAAAAAYAAAAKAAEAAAAAAAcAAAAJAAEAAAAAAAgAAAAIAAEAAAAAAAwAAAAIAAEAAAABAAYAAAAJAAEAAAABAAcAAAAIAAEAAAABAAgAAAALAAEAAAABAAwAAAALAAEAAAACAAYAAAAIAAEAAAACAAcAAAALAAEAAAACAAgAAAAKAAEAAAACAAwAAAAKAAEAAAADAAYAAAAIAAEAAAADAAcAAAALAAEAAAADAAgAAAAKAAEAAAADAAwAAAAKAAEAAAAEAAYAAAALAAEAAAAEAAcAAAAKAAEAAAAEAAgAAAAJAAEAAAAEAAwAAAAJAAEAAAAFAAYAAAAKAAEAAAAFAAcAAAAJAAEAAAAFAAgAAAAIAAEAAAAFAAwAAAAIAAEAAAAGAAYAAAAKAAEAAAAGAAcAAAAJAAEAAAAGAAgAAAAIAAEAAAAGAAwAAAAIAAEAAAAHAAYAAAAJAAEAAAAHAAcAAAAIAAEAAAAHAAgAAAALAAEAAAAHAAwAAAALAAEAAAAIAAYAAAAIAAEAAAAIAAcAAAALAAEAAAAIAAgAAAAKAAEAAAAIAAwAAAAKAAEAAAAJAAYAAAAIAAEAAAAJAAcAAAALAAEAAAAJAAgAAAAKAAEAAAAJAAwAAAAKAAEAAAAKAAYAAAALAAEAAAAKAAcAAAAKAAEAAAAKAAgAAAAJAAEAAAAKAAwAAAAJAAEAAAALAAYAAAAKAAEAAAALAAcAAAAJAAEAAAALAAgAAAAIAAEAAAALAAwAAAAIAAEAAAAMAAYAAAAKAAEAAAAMAAcAAAAJAAEAAAAMAAgAAAAIAAEAAAAMAAwAAAAIAAEAAAANAAYAAAAJAAEAAAANAAcAAAAIAAEAAAANAAgAAAALAAEAAAANAAwAAAALAAEAAAAOAAYAAAAIAAEAAAAOAAcAAAALAAEAAAAOAAgAAAAKAAEAAAAOAAwAAAAKAAEAAAAPAAYAAAAIAAEAAAAPAAcAAAALAAEAAAAPAAgAAAAKAAEAAAAPAAwAAAAKAAEAAAAQAAYAAAALAAEAAAAQAAcAAAAKAAEAAAAQAAgAAAAJAAEAAAAQAAwAAAAJAAEAAAARAAYAAAAKAAEAAAARAAcAAAAJAAEAAAARAAgAAAAIAAEAAAARAAwAAAAIAAEAAAASAAYAAAAKAAEAAAASAAcAAAAJAAEAAAASAAgAAAAIAAEAAAASAAwAAAAIAAEAAAATAAYAAAAJAAEAAAATAAcAAAAIAAEAAAATAAgAAAALAAEAAAATAAwAAAALAAEAAAAUAAYAAAAIAAEAAAAUAAcAAAALAAEAAAAUAAgAAAAKAAEAAAAUAAwAAAAKAAEAAAAVAAYAAAAIAAEAAAAVAAcAAAALAAEAAAAVAAgAAAAKAAEAAAAVAAwAAAAKAAEAAAAWAAYAAAALAAEAAAAWAAcAAAAKAAEAAAAWAAgAAAAJAAEAAAAWAAwAAAAJAAEAAAAXAAYAAAAKAAEAAAAXAAcAAAAJAAEAAAAXAAgAAAAIAAEAAAAXAAwAAAAIAAEAAAAYAAYAAAAKAAEAAAAYAAcAAAAJAAEAAAAYAAgAAAAIAAEAAAAYAAwAAAAIAAEAAAAZAAYAAAAJAAEAAAAZAAcAAAAIAAEAAAAZAAgAAAALAAEAAAAZAAwAAAALAAEAAAAaAAYAAAAIAAEAAAAaAAcAAAALAAEAAAAaAAgAAAAKAAEAAAAaAAwAAAAKAAEAAAAbAAYAAAAIAAEAAAAbAAcAAAALAAEAAAAbAAgAAAAKAAEAAAAbAAwAAAAKAAEAAAAcAAYAAAALAAEAAAAcAAcAAAAKAAEAAAAcAAgAAAAJAAEAAAAcAAwAAAAJAAEAAAAdAAYAAAAKAAEAAAAdAAcAAAAJAAEAAAAdAAgAAAAIAAEAAAAdAAwAAAAIAAEAAAA=")
 
-[node name="Verge48_427" type="Sprite2D" parent="Environment"]
-position = Vector2(48, 427)
-texture = ExtResource("Passage")
-offset = Vector2(0, -48)
-region_enabled = true
-region_rect = Rect2(416, 480, 96, 96)
-region_filter_clip_enabled = true
-z_index = -6
-
-[node name="Railing48_226" type="Sprite2D" parent="Environment"]
-position = Vector2(48, 226)
-texture = ExtResource("Passage")
-offset = Vector2(0, -16)
-region_enabled = true
-region_rect = Rect2(544, 672, 96, 32)
-region_filter_clip_enabled = true
-z_index = -4
-
-[node name="Asphalt48_344" type="Sprite2D" parent="Environment"]
-position = Vector2(48, 344)
-texture = ExtResource("Passage")
-offset = Vector2(0, -64)
-region_enabled = true
-region_rect = Rect2(128, 224, 96, 128)
-region_filter_clip_enabled = true
+[node name="TwoLanePavement" type="TileMapLayer" parent="Environment"]
+position = Vector2(0, 0)
 z_index = -5
+tile_set = ExtResource("WetRoad")
+tile_map_data = PackedByteArray("AAAAAAkAAAADAAAAAAAAAAoAAAAGAAAAAAAAAAsAAAAJAAAAAAABAAkAAAACAAAAAAABAAoAAAANAAAAAAABAAsAAAAIAAAAAAACAAkAAAABAAAAAAACAAoAAAAEAAAAAAACAAsAAAALAAAAAAADAAkAAAABAAAAAAADAAoAAAAEAAAAAAADAAsAAAALAAAAAAAEAAkAAAAAAAAAAAAEAAoAAAAPAAAAAAAEAAsAAAAKAAAAAAAFAAkAAAADAAAAAAAFAAoAAAAGAAAAAAAFAAsAAAAJAAAAAAAGAAkAAAADAAAAAAAGAAoAAAAGAAAAAAAGAAsAAAAJAAAAAAAHAAkAAAACAAAAAAAHAAoAAAANAAAAAAAHAAsAAAAIAAAAAAAIAAkAAAABAAAAAAAIAAoAAAAEAAAAAAAIAAsAAAALAAAAAAAJAAkAAAABAAAAAAAJAAoAAAAEAAAAAAAJAAsAAAALAAAAAAAKAAkAAAAAAAAAAAAKAAoAAAAPAAAAAAAKAAsAAAAKAAAAAAALAAkAAAADAAAAAAALAAoAAAAGAAAAAAALAAsAAAAJAAAAAAAMAAoAAAAGAAAAAAAMAAsAAAAJAAAAAAANAAoAAAANAAAAAAANAAsAAAAIAAAAAAAOAAoAAAAEAAAAAAAOAAsAAAALAAAAAAAPAAoAAAAEAAAAAAAPAAsAAAALAAAAAAAQAAoAAAAPAAAAAAAQAAsAAAAKAAAAAAARAAoAAAAGAAAAAAARAAsAAAAJAAAAAAASAAoAAAAGAAAAAAASAAsAAAAJAAAAAAATAAoAAAANAAAAAAATAAsAAAAIAAAAAAAUAAoAAAAEAAAAAAAUAAsAAAALAAAAAAAVAAoAAAAEAAAAAAAVAAsAAAALAAAAAAAWAAoAAAAPAAAAAAAWAAsAAAAKAAAAAAAXAAoAAAAGAAAAAAAXAAsAAAAJAAAAAAAYAAkAAAADAAAAAAAYAAoAAAAGAAAAAAAYAAsAAAAJAAAAAAAZAAkAAAACAAAAAAAZAAoAAAANAAAAAAAZAAsAAAAIAAAAAAAaAAkAAAABAAAAAAAaAAoAAAAEAAAAAAAaAAsAAAALAAAAAAAbAAkAAAABAAAAAAAbAAoAAAAEAAAAAAAbAAsAAAALAAAAAAAcAAkAAAAAAAAAAAAcAAoAAAAPAAAAAAAcAAsAAAAKAAAAAAAdAAkAAAADAAAAAAAdAAoAAAAGAAAAAAAdAAsAAAAJAAAAAAAMAAkAAAAJAAMAAAANAAkAAAAIAAMAAAAOAAkAAAALAAMAAAAPAAkAAAAIAAMAAAAQAAkAAAALAAMAAAARAAkAAAAIAAMAAAASAAkAAAALAAMAAAATAAkAAAAIAAMAAAAUAAkAAAALAAMAAAAVAAkAAAAIAAMAAAAWAAkAAAALAAMAAAAXAAkAAAAKAAMAAAA=")
 
-[node name="Verge144_263" type="Sprite2D" parent="Environment"]
-position = Vector2(144, 263)
-texture = ExtResource("Passage")
-offset = Vector2(0, -48)
-region_enabled = true
-region_rect = Rect2(416, 480, 96, 96)
-region_filter_clip_enabled = true
-z_index = -6
-
-[node name="Verge144_427" type="Sprite2D" parent="Environment"]
-position = Vector2(144, 427)
-texture = ExtResource("Passage")
-offset = Vector2(0, -48)
-region_enabled = true
-region_rect = Rect2(416, 480, 96, 96)
-region_filter_clip_enabled = true
-z_index = -6
-
-[node name="Railing144_226" type="Sprite2D" parent="Environment"]
-position = Vector2(144, 226)
-texture = ExtResource("Passage")
-offset = Vector2(0, -16)
-region_enabled = true
-region_rect = Rect2(544, 672, 96, 32)
-region_filter_clip_enabled = true
+[node name="RoadsideDrainage" type="TileMapLayer" parent="Environment"]
+position = Vector2(0, 0)
 z_index = -4
+tile_set = ExtResource("WetRoad")
+tile_map_data = PackedByteArray("AAAAAAgAAAAFAAEAAAABAAgAAAAGAAEAAAACAAgAAAAEAAEAAAADAAgAAAAFAAEAAAAEAAgAAAAGAAEAAAAFAAgAAAAHAAEAAAAGAAgAAAAFAAEAAAAHAAgAAAAGAAEAAAAIAAgAAAAHAAEAAAAJAAgAAAAEAAEAAAAKAAgAAAAGAAEAAAALAAgAAAAHAAEAAAAYAAgAAAAFAAEAAAAZAAgAAAAGAAEAAAAaAAgAAAAHAAEAAAAbAAgAAAAEAAEAAAAcAAgAAAAGAAEAAAAdAAgAAAAHAAEAAAAAAAwAAAAFAAEAAAABAAwAAAAGAAEAAAACAAwAAAAHAAEAAAADAAwAAAAFAAEAAAAEAAwAAAAGAAEAAAAFAAwAAAAEAAEAAAAGAAwAAAAFAAEAAAAHAAwAAAAGAAEAAAAIAAwAAAAHAAEAAAAJAAwAAAAFAAEAAAAKAAwAAAAGAAEAAAALAAwAAAAHAAEAAAAMAAwAAAAFAAEAAAANAAwAAAAGAAEAAAAOAAwAAAAHAAEAAAAPAAwAAAAFAAEAAAAQAAwAAAAEAAEAAAARAAwAAAAHAAEAAAASAAwAAAAFAAEAAAATAAwAAAAGAAEAAAAUAAwAAAAHAAEAAAAVAAwAAAAFAAEAAAAWAAwAAAAGAAEAAAAXAAwAAAAHAAEAAAAYAAwAAAAFAAEAAAAZAAwAAAAEAAEAAAAaAAwAAAAHAAEAAAAbAAwAAAAFAAEAAAAcAAwAAAAGAAEAAAAdAAwAAAAHAAEAAAA=")
 
-[node name="Asphalt144_344" type="Sprite2D" parent="Environment"]
-position = Vector2(144, 344)
-texture = ExtResource("Passage")
-offset = Vector2(0, -64)
-region_enabled = true
-region_rect = Rect2(128, 224, 96, 128)
-region_filter_clip_enabled = true
-z_index = -5
-
-[node name="Verge240_263" type="Sprite2D" parent="Environment"]
-position = Vector2(240, 263)
-texture = ExtResource("Passage")
-offset = Vector2(0, -48)
-region_enabled = true
-region_rect = Rect2(416, 480, 96, 96)
-region_filter_clip_enabled = true
-z_index = -6
-
-[node name="Verge240_427" type="Sprite2D" parent="Environment"]
-position = Vector2(240, 427)
-texture = ExtResource("Passage")
-offset = Vector2(0, -48)
-region_enabled = true
-region_rect = Rect2(416, 480, 96, 96)
-region_filter_clip_enabled = true
-z_index = -6
-
-[node name="Railing240_226" type="Sprite2D" parent="Environment"]
-position = Vector2(240, 226)
-texture = ExtResource("Passage")
-offset = Vector2(0, -16)
-region_enabled = true
-region_rect = Rect2(544, 672, 96, 32)
-region_filter_clip_enabled = true
+[node name="PavedPullOff" type="TileMapLayer" parent="Environment"]
+position = Vector2(0, 0)
 z_index = -4
+tile_set = ExtResource("WetRoad")
+tile_map_data = PackedByteArray("AAAMAAcAAAABAAEAAAAMAAgAAAAMAAEAAAANAAcAAAAAAAEAAAANAAgAAAAPAAEAAAAOAAcAAAADAAEAAAAOAAgAAAAOAAEAAAAPAAcAAAADAAEAAAAPAAgAAAAOAAEAAAAQAAcAAAACAAEAAAAQAAgAAAANAAEAAAARAAcAAAABAAEAAAARAAgAAAAMAAEAAAASAAcAAAABAAEAAAASAAgAAAAMAAEAAAATAAcAAAAAAAEAAAATAAgAAAAPAAEAAAAUAAcAAAADAAEAAAAUAAgAAAAOAAEAAAAVAAcAAAADAAEAAAAVAAgAAAAOAAEAAAAWAAcAAAACAAEAAAAWAAgAAAANAAEAAAAXAAcAAAABAAEAAAAXAAgAAAAMAAEAAAA=")
 
-[node name="Asphalt240_344" type="Sprite2D" parent="Environment"]
-position = Vector2(240, 344)
-texture = ExtResource("Passage")
-offset = Vector2(0, -64)
-region_enabled = true
-region_rect = Rect2(128, 224, 96, 128)
-region_filter_clip_enabled = true
-z_index = -5
+[node name="ShelterApron" type="TileMapLayer" parent="Environment"]
+position = Vector2(0, 0)
+z_index = -3
+tile_set = ExtResource("WetRoad")
+tile_map_data = PackedByteArray("AAANAAYAAAABAAMAAAAOAAYAAAAAAAMAAAAPAAYAAAAAAAMAAAAQAAYAAAADAAMAAAARAAYAAAACAAMAAAASAAYAAAACAAMAAAA=")
 
-[node name="Verge336_263" type="Sprite2D" parent="Environment"]
-position = Vector2(336, 263)
-texture = ExtResource("Passage")
-offset = Vector2(0, -48)
-region_enabled = true
-region_rect = Rect2(416, 480, 96, 96)
-region_filter_clip_enabled = true
-z_index = -6
+[node name="SetbackGuardrail" type="TileMapLayer" parent="Environment"]
+position = Vector2(0, 8)
+z_index = -3
+tile_set = ExtResource("WetRoad")
+tile_map_data = PackedByteArray("AAAAAAYAAAAGAAMAAAABAAYAAAAFAAMAAAACAAYAAAAEAAMAAAADAAYAAAAEAAMAAAAEAAYAAAAHAAMAAAAFAAYAAAAGAAMAAAAGAAYAAAAGAAMAAAAHAAYAAAAFAAMAAAAIAAYAAAAEAAMAAAAJAAYAAAAEAAMAAAAKAAYAAAAHAAMAAAALAAYAAAAGAAMAAAAYAAYAAAAGAAMAAAAZAAYAAAAFAAMAAAAaAAYAAAAEAAMAAAAbAAYAAAAEAAMAAAAcAAYAAAAHAAMAAAAdAAYAAAAGAAMAAAA=")
 
-[node name="Verge336_427" type="Sprite2D" parent="Environment"]
-position = Vector2(336, 427)
-texture = ExtResource("Passage")
-offset = Vector2(0, -48)
-region_enabled = true
-region_rect = Rect2(416, 480, 96, 96)
-region_filter_clip_enabled = true
-z_index = -6
+[node name="WetPuddles" type="TileMapLayer" parent="Environment"]
+position = Vector2(0, 0)
+z_index = -3
+tile_set = ExtResource("WetRoad")
+tile_map_data = PackedByteArray("AAABAAoAAAAAAAIAAAAEAAsAAAAGAAIAAAAJAAkAAAAEAAIAAAALAAsAAAACAAIAAAAOAAgAAAADAAIAAAAQAAsAAAACAAIAAAASAAkAAAAFAAIAAAAVAAsAAAACAAIAAAAXAAkAAAAHAAIAAAAaAAoAAAAEAAIAAAAcAAsAAAABAAIAAAAJAAgAAAAHAAIAAAAPAAcAAAAFAAIAAAAUAAgAAAAAAAIAAAA=")
 
-[node name="Railing336_226" type="Sprite2D" parent="Environment"]
-position = Vector2(336, 226)
-texture = ExtResource("Passage")
-offset = Vector2(0, -16)
-region_enabled = true
-region_rect = Rect2(544, 672, 96, 32)
-region_filter_clip_enabled = true
-z_index = -4
+[node name="ParkingStops" type="TileMapLayer" parent="Environment"]
+position = Vector2(0, 0)
+z_index = -3
+tile_set = ExtResource("WetRoad")
+tile_map_data = PackedByteArray("AAANAAcAAAAAAAQAAAARAAcAAAABAAQAAAATAAcAAAACAAQAAAAXAAcAAAAAAAQAAAA=")
 
-[node name="Asphalt336_344" type="Sprite2D" parent="Environment"]
-position = Vector2(336, 344)
-texture = ExtResource("Passage")
-offset = Vector2(0, -64)
-region_enabled = true
-region_rect = Rect2(128, 224, 96, 128)
-region_filter_clip_enabled = true
-z_index = -5
 
-[node name="Verge432_263" type="Sprite2D" parent="Environment"]
-position = Vector2(432, 263)
-texture = ExtResource("Passage")
-offset = Vector2(0, -48)
-region_enabled = true
-region_rect = Rect2(416, 480, 96, 96)
-region_filter_clip_enabled = true
-z_index = -6
+[node name="ShelterContactShade" type="Polygon2D" parent="Environment"]
+polygon = PackedVector2Array(417, 201, 606, 201, 611, 216, 401, 216)
+color = Color(0.11, 0.15, 0.16, 0.58)
+z_index = -2
 
-[node name="Verge432_427" type="Sprite2D" parent="Environment"]
-position = Vector2(432, 427)
-texture = ExtResource("Passage")
-offset = Vector2(0, -48)
-region_enabled = true
-region_rect = Rect2(416, 480, 96, 96)
-region_filter_clip_enabled = true
-z_index = -6
-
-[node name="Railing432_226" type="Sprite2D" parent="Environment"]
-position = Vector2(432, 226)
-texture = ExtResource("Passage")
-offset = Vector2(0, -16)
-region_enabled = true
-region_rect = Rect2(544, 672, 96, 32)
-region_filter_clip_enabled = true
-z_index = -4
-
-[node name="Asphalt432_344" type="Sprite2D" parent="Environment"]
-position = Vector2(432, 344)
-texture = ExtResource("Passage")
-offset = Vector2(0, -64)
-region_enabled = true
-region_rect = Rect2(128, 224, 96, 128)
-region_filter_clip_enabled = true
-z_index = -5
-
-[node name="Verge528_263" type="Sprite2D" parent="Environment"]
-position = Vector2(528, 263)
-texture = ExtResource("Passage")
-offset = Vector2(0, -48)
-region_enabled = true
-region_rect = Rect2(416, 480, 96, 96)
-region_filter_clip_enabled = true
-z_index = -6
-
-[node name="Verge528_427" type="Sprite2D" parent="Environment"]
-position = Vector2(528, 427)
-texture = ExtResource("Passage")
-offset = Vector2(0, -48)
-region_enabled = true
-region_rect = Rect2(416, 480, 96, 96)
-region_filter_clip_enabled = true
-z_index = -6
-
-[node name="Railing528_226" type="Sprite2D" parent="Environment"]
-position = Vector2(528, 226)
-texture = ExtResource("Passage")
-offset = Vector2(0, -16)
-region_enabled = true
-region_rect = Rect2(544, 672, 96, 32)
-region_filter_clip_enabled = true
-z_index = -4
-
-[node name="Asphalt528_344" type="Sprite2D" parent="Environment"]
-position = Vector2(528, 344)
-texture = ExtResource("Passage")
-offset = Vector2(0, -64)
-region_enabled = true
-region_rect = Rect2(128, 224, 96, 128)
-region_filter_clip_enabled = true
-z_index = -5
-
-[node name="Verge624_263" type="Sprite2D" parent="Environment"]
-position = Vector2(624, 263)
-texture = ExtResource("Passage")
-offset = Vector2(0, -48)
-region_enabled = true
-region_rect = Rect2(416, 480, 96, 96)
-region_filter_clip_enabled = true
-z_index = -6
-
-[node name="Verge624_427" type="Sprite2D" parent="Environment"]
-position = Vector2(624, 427)
-texture = ExtResource("Passage")
-offset = Vector2(0, -48)
-region_enabled = true
-region_rect = Rect2(416, 480, 96, 96)
-region_filter_clip_enabled = true
-z_index = -6
-
-[node name="Railing624_226" type="Sprite2D" parent="Environment"]
-position = Vector2(624, 226)
-texture = ExtResource("Passage")
-offset = Vector2(0, -16)
-region_enabled = true
-region_rect = Rect2(544, 672, 96, 32)
-region_filter_clip_enabled = true
-z_index = -4
-
-[node name="Asphalt624_344" type="Sprite2D" parent="Environment"]
-position = Vector2(624, 344)
-texture = ExtResource("Passage")
-offset = Vector2(0, -64)
-region_enabled = true
-region_rect = Rect2(128, 224, 96, 128)
-region_filter_clip_enabled = true
-z_index = -5
-
-[node name="Verge720_263" type="Sprite2D" parent="Environment"]
-position = Vector2(720, 263)
-texture = ExtResource("Passage")
-offset = Vector2(0, -48)
-region_enabled = true
-region_rect = Rect2(416, 480, 96, 96)
-region_filter_clip_enabled = true
-z_index = -6
-
-[node name="Verge720_427" type="Sprite2D" parent="Environment"]
-position = Vector2(720, 427)
-texture = ExtResource("Passage")
-offset = Vector2(0, -48)
-region_enabled = true
-region_rect = Rect2(416, 480, 96, 96)
-region_filter_clip_enabled = true
-z_index = -6
-
-[node name="Railing720_226" type="Sprite2D" parent="Environment"]
-position = Vector2(720, 226)
-texture = ExtResource("Passage")
-offset = Vector2(0, -16)
-region_enabled = true
-region_rect = Rect2(544, 672, 96, 32)
-region_filter_clip_enabled = true
-z_index = -4
-
-[node name="Asphalt720_344" type="Sprite2D" parent="Environment"]
-position = Vector2(720, 344)
-texture = ExtResource("Passage")
-offset = Vector2(0, -64)
-region_enabled = true
-region_rect = Rect2(128, 224, 96, 128)
-region_filter_clip_enabled = true
-z_index = -5
-
-[node name="Verge816_263" type="Sprite2D" parent="Environment"]
-position = Vector2(816, 263)
-texture = ExtResource("Passage")
-offset = Vector2(0, -48)
-region_enabled = true
-region_rect = Rect2(416, 480, 96, 96)
-region_filter_clip_enabled = true
-z_index = -6
-
-[node name="Verge816_427" type="Sprite2D" parent="Environment"]
-position = Vector2(816, 427)
-texture = ExtResource("Passage")
-offset = Vector2(0, -48)
-region_enabled = true
-region_rect = Rect2(416, 480, 96, 96)
-region_filter_clip_enabled = true
-z_index = -6
-
-[node name="Railing816_226" type="Sprite2D" parent="Environment"]
-position = Vector2(816, 226)
-texture = ExtResource("Passage")
-offset = Vector2(0, -16)
-region_enabled = true
-region_rect = Rect2(544, 672, 96, 32)
-region_filter_clip_enabled = true
-z_index = -4
-
-[node name="Asphalt816_344" type="Sprite2D" parent="Environment"]
-position = Vector2(816, 344)
-texture = ExtResource("Passage")
-offset = Vector2(0, -64)
-region_enabled = true
-region_rect = Rect2(128, 224, 96, 128)
-region_filter_clip_enabled = true
-z_index = -5
-
-[node name="Verge912_263" type="Sprite2D" parent="Environment"]
-position = Vector2(912, 263)
-texture = ExtResource("Passage")
-offset = Vector2(0, -48)
-region_enabled = true
-region_rect = Rect2(416, 480, 96, 96)
-region_filter_clip_enabled = true
-z_index = -6
-
-[node name="Verge912_427" type="Sprite2D" parent="Environment"]
-position = Vector2(912, 427)
-texture = ExtResource("Passage")
-offset = Vector2(0, -48)
-region_enabled = true
-region_rect = Rect2(416, 480, 96, 96)
-region_filter_clip_enabled = true
-z_index = -6
-
-[node name="Railing912_226" type="Sprite2D" parent="Environment"]
-position = Vector2(912, 226)
-texture = ExtResource("Passage")
-offset = Vector2(0, -16)
-region_enabled = true
-region_rect = Rect2(544, 672, 96, 32)
-region_filter_clip_enabled = true
-z_index = -4
-
-[node name="Asphalt912_344" type="Sprite2D" parent="Environment"]
-position = Vector2(912, 344)
-texture = ExtResource("Passage")
-offset = Vector2(0, -64)
-region_enabled = true
-region_rect = Rect2(128, 224, 96, 128)
-region_filter_clip_enabled = true
-z_index = -5
+[node name="TruckContactShade" type="Polygon2D" parent="Environment"]
+polygon = PackedVector2Array(640, 220, 753, 220, 770, 238, 632, 239)
+color = Color(0.13, 0.18, 0.19, 0.38)
+z_index = -2
 
 [node name="RainField" type="Node2D" parent="Environment"]
-visible = false
-z_index = -3
+z_index = 12
 script = ExtResource("RainField")
-
-[node name="ShelterDeck" type="TileMapLayer" parent="Environment"]
-z_index = -2
-tile_map_data = PackedByteArray("AAANAAcAAAAFAAQAAAAOAAcAAAAGAAQAAAAPAAcAAAAHAAQAAAAQAAcAAAAAAAQAAAARAAcAAAABAAQAAAASAAcAAAACAAQAAAANAAgAAAAFAAQAAAAOAAgAAAAGAAQAAAAPAAgAAAAHAAQAAAAQAAgAAAAAAAQAAAARAAgAAAABAAQAAAASAAgAAAACAAQAAAA=")
-tile_set = ExtResource("ShelterTiles")
+world_bounds = Rect2(0, 0, 960, 416)
+cover = Rect2(419, 90, 187, 129)
+splash_bounds = Rect2(0, 255, 960, 145)
 
 [node name="ShelterWalls" type="TileMapLayer" parent="Environment"]
+position = Vector2(0, -38)
 z_index = -2
 tile_map_data = PackedByteArray("AAAOAAYAAAAMAAIAAAAPAAYAAAANAAIAAAAQAAYAAAAOAAIAAAARAAYAAAAPAAIAAAANAAYAAAAAAAYAAAANAAcAAAAAAAYAAAASAAYAAAABAAYAAAASAAcAAAABAAYAAAA=")
 tile_set = ExtResource("ShelterTiles")
 
 [node name="ShelterRoof" type="TileMapLayer" parent="Environment"]
+position = Vector2(0, -38)
 z_index = -1
 tile_map_data = PackedByteArray("AAANAAQAAAAAAAIAAAAOAAQAAAABAAIAAAAPAAQAAAACAAIAAAAQAAQAAAADAAIAAAARAAQAAAAEAAIAAAASAAQAAAAFAAIAAAANAAUAAAAAAAMAAAAOAAUAAAABAAMAAAAPAAUAAAACAAMAAAAQAAUAAAADAAMAAAARAAUAAAAEAAMAAAASAAUAAAAFAAMAAAA=")
 tile_set = ExtResource("ShelterTiles")
 
-[node name="WetPuddles" type="TileMapLayer" parent="Environment"]
-z_index = -4
-tile_map_data = PackedByteArray("AAAKAAkAAAAKAAkAAAAMAAkAAAAIAAkAAAATAAkAAAADAAEAAAAWAAkAAAAOAAUAAAA=")
-tile_set = ExtResource("ShelterTiles")
-
 [node name="ShelterFascia" type="Sprite2D" parent="Environment"]
-position = Vector2(448, 151)
+position = Vector2(448, 113)
 texture = ExtResource("ShelterProps")
 centered = false
 region_enabled = true
@@ -533,7 +243,7 @@ region_rect = Rect2(0, 80, 128, 32)
 z_index = 0
 
 [node name="ShelterSignText" type="Label" parent="Environment"]
-position = Vector2(455, 160)
+position = Vector2(455, 122)
 size = Vector2(114, 18)
 z_index = 1
 theme_override_colors/font_color = Color(0.12, 0.16, 0.22, 1)
@@ -545,17 +255,17 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="OpenShelterDoor" type="Polygon2D" parent="Environment"]
-polygon = PackedVector2Array(479, 185, 521, 185, 521, 248, 479, 248)
+polygon = PackedVector2Array(479, 147, 521, 147, 521, 210, 479, 210)
 color = Color(0.14, 0.09, 0.06, 1)
 z_index = -1
 
 [node name="DoorWarmth" type="Polygon2D" parent="Environment"]
-polygon = PackedVector2Array(484, 210, 516, 210, 516, 247, 484, 247)
+polygon = PackedVector2Array(484, 172, 516, 172, 516, 209, 484, 209)
 color = Color(0.16, 0.12, 0.08, 1)
 z_index = -1
 
 [node name="ShelterDoor" type="Sprite2D" parent="Environment"]
-position = Vector2(500, 253)
+position = Vector2(500, 215)
 offset = Vector2(0, -44)
 texture = ExtResource("InteriorProps")
 region_enabled = true
@@ -564,7 +274,7 @@ region_filter_clip_enabled = true
 z_index = -1
 
 [node name="ParkedMopedA" type="Sprite2D" parent="Environment"]
-position = Vector2(294, 178)
+position = Vector2(394, 171)
 texture = ExtResource("Moped")
 centered = false
 region_enabled = true
@@ -572,7 +282,7 @@ region_rect = Rect2(64, 0, 64, 72)
 region_filter_clip_enabled = true
 
 [node name="ParkedMopedB" type="Sprite2D" parent="Environment"]
-position = Vector2(357, 181)
+position = Vector2(528, 172)
 texture = ExtResource("Moped")
 centered = false
 region_enabled = true
@@ -580,14 +290,51 @@ region_rect = Rect2(192, 0, 64, 72)
 region_filter_clip_enabled = true
 
 [node name="Truck" type="Sprite2D" parent="Environment"]
-position = Vector2(638, 206)
+position = Vector2(634, 160)
 texture = ExtResource("ShelterProps")
 centered = false
 region_enabled = true
 region_rect = Rect2(0, 0, 128, 80)
 
 [node name="TruckCollision" type="StaticBody2D" parent="Collisions"]
-position = Vector2(702, 281)
+position = Vector2(698, 235)
 
 [node name="Shape" type="CollisionShape2D" parent="Collisions/TruckCollision"]
 shape = SubResource("TruckShape")
+
+
+[node name="UpperCut" type="StaticBody2D" parent="Collisions"]
+position = Vector2(480, 78)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/UpperCut"]
+shape = SubResource("UpperCutShape")
+
+[node name="WestRail" type="StaticBody2D" parent="Collisions"]
+position = Vector2(185, 217)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/WestRail"]
+shape = SubResource("WestRailShape")
+
+[node name="EastRail" type="StaticBody2D" parent="Collisions"]
+position = Vector2(870, 217)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/EastRail"]
+shape = SubResource("EastRailShape")
+
+[node name="ShelterFootprint" type="StaticBody2D" parent="Collisions"]
+position = Vector2(512, 180)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/ShelterFootprint"]
+shape = SubResource("ShelterFootprint")
+
+[node name="BikeAFootprint" type="StaticBody2D" parent="Collisions"]
+position = Vector2(425, 233)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/BikeAFootprint"]
+shape = SubResource("BikeFootprint")
+
+[node name="BikeBFootprint" type="StaticBody2D" parent="Collisions"]
+position = Vector2(560, 234)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/BikeBFootprint"]
+shape = SubResource("BikeFootprint")

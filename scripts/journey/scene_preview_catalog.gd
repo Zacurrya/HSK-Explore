@@ -56,6 +56,7 @@ const GROUPS := [
 		["Huangshan viewpoint","chapter","huangshan_summit"],
 	]],
 	["6 · Jingdezhen", [
+		["Rain road and shelter","chapter","road_jingdezhen"],
 		["Ceramics district","chapter","ceramics_district"],
 		["Porcelain workshop","chapter","porcelain_workshop"],
 		["Porcelain showroom","chapter","porcelain_showroom"],

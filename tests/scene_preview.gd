@@ -108,6 +108,21 @@ func _test() -> void:
 			var blockers: Array[Rect2] = trip.art.locations.authored_collisions()
 			for box in blockers:
 				assert(not box.grow(2).has_point(feet), str([entry, feet, box]))
+			if entry[2]=="road_jingdezhen":
+				var rain := trip.art.locations.current.get_node("Environment/RainField") as Node2D
+				assert(trip.art.riding_moped and rain != null and rain.visible and rain.z_index>5)
+				var before_raining: float = rain.elapsed
+				await create_timer(.1).timeout
+				assert(rain.elapsed>before_raining)
+				var park:Vector2=trip.art.locations.current.get_node("Objectives/RainShelter").position
+				trip.art.feet=park
+				trip.chapter.interact()
+				for frame in 120:
+					await process_frame
+					if trip.chapter.stage=="road_jingdezhen_shelter" and not trip.fade.busy:break
+				assert(trip.art.room=="jingdezhen_rain_interior" and not trip.art.riding_moped)
+				assert(not trip.art.locations.current.has_node("Environment/RainField"))
+				assert(trip.book.memory_only and FileAccess.get_file_as_bytes(Book.SAVE)==immutable)
 			if entry[2]=="suzhou_station":
 				# Native concourse -> waiting room exit, no train cinematic.
 				trip.art.feet = Vector2(64,520)

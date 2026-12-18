@@ -90,7 +90,7 @@
     "objective": "Pull over at the shelter door",
     "target": [
       500,
-      270
+      250
     ],
     "next": "road_jingdezhen_shelter",
     "beats": [],
@@ -98,9 +98,9 @@
     "road": true,
     "spawn": [
       60,
-      272
+      326
     ],
-    "arrivals": {"road_jingdezhen_shelter": [500, 286]},
+    "arrivals": {"road_jingdezhen_shelter": [500, 269]},
     "marker": "Objectives/RainShelter",
     "scenery": "ridge"
   },
@@ -130,15 +130,15 @@
     "area": "road_jingdezhen",
     "room": "Huangshan foothills",
     "objective": "Ride onward to Jingdezhen",
-    "target": [870, 270],
+    "target": [870, 326],
     "next": "ceramics_district",
     "beats": [],
     "chapter": 6,
     "road": true,
     "arrival": "SpawnPoints/RainShelterArrival",
     "exits": [
-      {"to": "road_jingdezhen_shelter", "x": 500, "y": 270},
-      {"to": "ceramics_district", "x": 870, "y": 270}
+      {"to": "road_jingdezhen_shelter", "x": 500, "y": 250},
+      {"to": "ceramics_district", "x": 870, "y": 326}
     ],
     "marker": "Objectives/Next",
     "scenery": "ridge"

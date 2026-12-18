@@ -102,11 +102,10 @@ func _audit_room(room: String) -> void:
 	_step(room)
 	if room == "road_jingdezhen":
 		var wet := host.current.get_node("Environment/WetPuddles") as TileMapLayer
-		var index: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/art/tilesets/jingdezhen_rain_shelter_index.json"))
-		var puddles: Array = index.families.filter(func(family): return family.name == "puddle")[0].cells
+		_check(wet.tile_set.resource_path.ends_with("jingdezhen_wet_road.tres"),"Puddles belong to the new wet-road atlas")
 		for cell in wet.get_used_cells():
 			var uv := wet.get_cell_atlas_coords(cell)
-			_check(puddles.any(func(p): return uv.y == int(p.row) and uv.x >= int(p.columns[0]) and uv.x <= int(p.columns[1])), "Puddle layer must use puddles, not solid curbs")
+			_check(uv.y==2 and uv.x in range(8), "Puddle layer must use transparent puddles, not solid kerbs")
 	if room == "road_wuhan":
 		return # The outbound ride belongs to the following chapter.
 	var floating_labels: Array = host.current.find_children("*","Label",true,false).filter(func(label): return label.name!="ShelterSignText")

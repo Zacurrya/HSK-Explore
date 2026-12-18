@@ -286,14 +286,17 @@ func enter(id: String, restoring := false, from_previous := false) -> void:
 		noodle_alley.enter(game)
 	game.book.save()
 	if a.locations.current != null:
-		var rain_field := a.locations.current.get_node_or_null("Environment/RainField") as CanvasItem
+		var rain_field = a.locations.current.get_node_or_null("Environment/RainField")
 		if rain_field != null:
-			rain_field.visible = id == RAIN_APPROACH
-	if id == RAIN_APPROACH or (id == RAIN_SHELTER and not _heard_shelter()):
+			rain_field.visible = id in [RAIN_APPROACH, RAIN_DEPARTURE]
+			rain_field.easing = id == RAIN_DEPARTURE
+	if id in [RAIN_APPROACH, RAIN_DEPARTURE] or (id == RAIN_SHELTER and not _heard_shelter()):
 		game._start_road_rain()
 		if id == RAIN_SHELTER:
 			game.rain_audio.volume_db = -31.0
-	elif previous_stop in [RAIN_APPROACH, RAIN_SHELTER] and is_instance_valid(game.rain_audio):
+		elif id == RAIN_DEPARTURE:
+			game.rain_audio.volume_db = -25.0
+	elif previous_stop in [RAIN_APPROACH, RAIN_SHELTER, RAIN_DEPARTURE] and is_instance_valid(game.rain_audio):
 		game.rain_audio.stop()
 	if restoring and not game.is_scene_preview() and ROAD_RECAPS.has(id) and game.book.file.get_value("road_recaps","pending","")==id:
 		_road_recap(true)
