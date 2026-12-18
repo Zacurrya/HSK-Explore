@@ -160,8 +160,6 @@ var marker := 0.0
 var marker_y := 193.0
 var encounters: Array = []
 var show_prompts := false
-var recall_visible := false
-var recall_skin: Texture2D
 var phone_buzzing := false
 var neighbours: Array = []
 var active_encounter := -1
@@ -368,11 +366,6 @@ func _draw() -> void:
 		draw_set_transform(camera_offset)
 	if room in reader.ROOMS:
 		reader.paint(self)
-	if recall_visible:
-		if recall_skin==null:
-			recall_skin = Traveller.sheet(3,[2,2,0,4,3,1,2])
-		var visitor := ground + Vector2(-47 if ground.x-offset>300 else 47,-9)
-		_piece(Rect2(visitor-Vector2(20,60),Vector2(40,60)),Rect2(0,0,64,96),Traveller.idle(recall_skin,elapsed))
 	if phone_buzzing:
 		var pocket := ground + Vector2(15+roundf(sin(elapsed*44)*4),-22)
 		paint_texture_rect(preload("res://assets/art/ui/phone_icon.png"),Rect2(pocket,Vector2(16,16)),false)

@@ -86,10 +86,9 @@ func _test() -> void:
 		var field := root.gui_get_focus_owner() as LineEdit
 		assert(field!=null and game.answer in ["去","茶"])
 		field.text_submitted.emit(game.answer)
-	assert(game.art.recall_visible and not is_instance_valid(game.chapter.station_arrival_view))
-	_button("Skip")
+	assert(game.phone_reminder.pending()=="水","Due reminder exists but cannot stop the recap")
 	var film = game.chapter.station_arrival_view
-	assert(not game.art.recall_visible and not game.walking and film.action.has_focus())
+	assert(is_instance_valid(film) and not game.walking and film.action.has_focus())
 	assert(film.rider.texture.get_image().get_data()==Rider.compose(game.art.traveller).get_data())
 	assert(film.get_node("Summary/Recall").text=="2 words recalled here")
 	var bank: Vector2 = film.get_node("Bank").position

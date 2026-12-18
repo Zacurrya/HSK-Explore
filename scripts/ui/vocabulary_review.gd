@@ -79,7 +79,7 @@ func _close_book() -> void:
 	else:
 		game._return_to_place()
 
-func _recall(word: String, prompt: String, done: Callable, question: Array = []) -> void:
+func _recall(word: String, prompt: String, done: Callable, question: Array = [], cancelled := Callable()) -> void:
 	hint_pool = []
 	if not game.book.words.has(word):
 		push_warning("Unknown recall target: "+word)
@@ -88,7 +88,7 @@ func _recall(word: String, prompt: String, done: Callable, question: Array = [])
 	if not game.book.records.has(word):
 		# An interrupted lesson or legacy save should see the missing card,
 		# not have an invisible introduction immediately graded as a test.
-		var resume := _recall.bind(word,prompt,done,question)
+		var resume := _recall.bind(word,prompt,done,question,cancelled)
 		if game.book.route.particles.has(word):
 			resume = game._note.bind("",game.book.route.particles[word].rule,resume)
 		game._queue_vocab([word],0,resume)
@@ -106,7 +106,16 @@ func _recall(word: String, prompt: String, done: Callable, question: Array = [])
 			prompt = lesson.single_prompt
 	game.recall_question = question
 	game.recall_prompt = prompt
-	present_prompt(prompt,question,_typed,_choices)
+	present_prompt(prompt,question,_typed,func():
+		_choices()
+		_phone_back(cancelled))
+	_phone_back(cancelled)
+
+func _phone_back(cancelled:Callable) -> void:
+	if cancelled.is_valid():
+		var back=game._back(Vector2(18,15),cancelled)
+		back.accessibility_name="Return to phone"
+		back.tooltip_text="Return to phone"
 
 func present_prompt(prompt:String,question:Array,submit:Callable,hint:Callable) -> void:
 	var top = 188 if not question.is_empty() else 229
@@ -327,45 +336,10 @@ func _practised_gap(word: String) -> Array:
 	var gap: Dictionary = game.book.understood(tokens)
 	return [gap.line,gap.reading.replace("?","_"),frame[1]]
 
-func _exit_practice(words: Array, index: int, next: Callable) -> void:
-	if index==words.size():
-		next.call()
-		return
-	var word: String = words[index]
-	var advance = _exit_practice.bind(words,index+1,next)
-	var sentence := _practised_gap(word)
-	if not sentence.is_empty():
-		_fill_blank(word,sentence,advance)
-	else:
-		_recall(word,"How do you say “%s”?" % game.book.words[word][1],advance)
-
-func _before_exit(proceed: Callable) -> void:
-	var misses: Array = game.book.records.keys().filter(func(word):
-		var entry: Dictionary = game.book.records[word]
-		var offered_here: bool = entry.get("last_exit_room","")==game.art.room
-		var waiting: bool = game.book.attempts<entry.get("last_exit_attempt",-5)+2
-		var spaced: bool = game.book.attempts>=entry.get("review_after",0)
-		return game.book.words.has(word) and spaced and entry.get("lapsed",false) and not (offered_here and waiting)
-	)
-	if misses.is_empty() or game.art.room.is_empty():
-		proceed.call()
-		return
-	misses.sort_custom(func(a,b): return game.book.records[a].get("review_after",0)<game.book.records[b].get("review_after",0))
-	# Keep each room exit to one due item. A second missed word waits for the
-	# next opportunity instead of turning a brief contextual review into a set.
-	var selected = misses.slice(0,1)
-	for word in selected:
-		var entry: Dictionary = game.book.records[word]
-		entry.last_exit_room = game.art.room
-		entry.last_exit_attempt = game.book.attempts
-	game.book.save()
-	var next = func():
-		game.art.recall_visible = false
-		proceed.call()
-	game._clear()
-	game.art.recall_visible = true
-	game._note("RECALL GUY","Before you go, want to try one thing you missed?",_exit_practice.bind(selected,0,next),"Continue",game.PAPER,[],next)
-
+func _phone_lapse(word:String, finished:Callable, cancelled:Callable) -> void:
+	var sentence:=_practised_gap(word)
+	var prompt:="Type the Mandarin word for “%s”." % game.book.words[word][1]
+	_recall(word,prompt if sentence.is_empty() else "Fill in the blank · "+sentence[2],finished,[] if sentence.is_empty() else [sentence[0],sentence[1]],cancelled)
 
 func _review_menu(word: String) -> void:
 	game._clear()

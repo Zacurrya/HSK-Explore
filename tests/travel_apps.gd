@@ -90,23 +90,14 @@ func _run() -> void:
 		game._typed(game.book.words[item.review][0])
 		assert(game.walking)
 	game.art.feet = Vector2(1840,231)
-	# Earlier practice deliberately missed one answer. Recall Guy offers a
-	# retry at the exit, then the immigration route continues.
+	# A genuinely due miss never delays the transfer out of the gallery.
 	game.book.grade("水",false,"test")
+	for word in ["我","一","喝"]:
+		game.book.learn(word);game.book.grade(word,true,"test")
+	var attempts:int=game.book.attempts
 	game._interact()
-	assert(game.art.recall_visible)
-	for button in game.ui.find_children("*","Button",true,false):
-		if button.text=="Continue":
-			button.pressed.emit()
-			break
-	for step in 3:
-		var field := root.gui_get_focus_owner() as LineEdit
-		if not is_instance_valid(field) or not game.art.recall_visible:
-			break
-		field.text_submitted.emit(game.book.words[game.answer][0])
-	assert(not game.art.recall_visible)
 	await create_timer(.8).timeout
-	assert(game.chapter.stage=="welcome")
+	assert(game.chapter.stage=="welcome" and game.phone_reminder.pending()=="水" and game.book.attempts==attempts)
 	game.chapter.active=false
 	game.art.day.npc=[]
 	game.art.room="S09-night-street"

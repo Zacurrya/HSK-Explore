@@ -46,7 +46,9 @@ func open(host) -> void:
 		_connect("Home/Local","Where was I?",_detail.bind("Travel notes",memory,"",Callable()))
 	else:
 		local.hide()
-	_connect("Home/Practice","Practice vocabulary",game._phone_practice)
+	var has_reminder:bool=not game.phone_reminder.pending().is_empty()
+	var practice:=_connect("Home/Practice","1 practice reminder" if has_reminder else "Practice vocabulary",_reminder if has_reminder else game._phone_practice)
+	if has_reminder:practice.grab_focus()
 	var config := ConfigFile.new()
 	config.load("user://pronunciation.cfg")
 	var voice: String = config.get_value("audio","voice","female")
@@ -83,6 +85,19 @@ func _detail(title: String, body: String, first: String, action: Callable, secon
 		back.grab_focus()
 	else:
 		primary.grab_focus()
+
+func _reminder() -> void:
+	if game.phone_reminder.pending().is_empty():game._phone();return
+	_detail("Practice reminder","One word you missed is ready to try again. Review now or leave it for later.","Review word",_review_notice,"Dismiss reminder",_dismiss_notice)
+	var notebook:=_connect("Detail/Third","Practice notebook",game._phone_practice)
+	notebook.show()
+
+func _review_notice() -> void:
+	game.phone_reminder.review(_reminder,game._phone)
+
+func _dismiss_notice() -> void:
+	game.phone_reminder.dismiss()
+	game._phone()
 
 func launch(app: int) -> void:
 	if app==App.TAXI and game.art.room=="day_station_rank":

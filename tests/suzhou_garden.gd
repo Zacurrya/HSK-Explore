@@ -168,11 +168,6 @@ func _interact() -> void:
 func _exit_to(stage: String) -> void:
 	assert(game.chapter.near_exit()==stage,str([stage,game.chapter.near_exit(),art.feet]))
 	_interact()
-	if art.recall_visible:
-		for button in game.ui.find_children("*","Button",true,false):
-			if button.text=="Skip" and button.is_visible_in_tree():
-				button.pressed.emit()
-				break
 	await create_timer(.8).timeout
 	assert(game.walking and game.chapter.stage==stage,str([stage,game.chapter.stage]))
 	_sync()

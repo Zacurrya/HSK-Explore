@@ -604,7 +604,9 @@ func _phone_button() -> void:
 	phone.expand_icon = true
 	phone.focus_mode = Control.FOCUS_NONE
 	phone.z_index = 10
-	phone.tooltip_text = "Open phone"
+	phone.tooltip_text = "Open phone (P)"
+	phone.accessibility_name = "Open phone"
+	phone_reminder.decorate(phone)
 
 func _location_caption(location: String) -> void:
 	var caption := LocationCaption.new(location)
@@ -616,6 +618,7 @@ func _location_caption(location: String) -> void:
 	ui.add_child(caption)
 
 var phone_apps := preload("res://scripts/ui/travel_phone.gd").new()
+@onready var phone_reminder := preload("res://scripts/journey/phone_practice_reminder.gd").new(self)
 
 func _phone() -> void:
 	phone_apps.open(self)
@@ -953,10 +956,8 @@ func _cross_exit(change: Callable, seconds := 0.18) -> void:
 	)
 
 func _before_exit(proceed: Callable) -> void:
-	vocabulary_review._before_exit(proceed)
-
-func _exit_practice(words: Array, index: int, next: Callable) -> void:
-	vocabulary_review._exit_practice(words,index,next)
+	phone_reminder.offer()
+	proceed.call()
 
 func _fill_blank(word: String, sentence: Array, done: Callable) -> void:
 	vocabulary_review._fill_blank(word,sentence,done)

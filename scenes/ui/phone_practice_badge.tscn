@@ -1,0 +1,55 @@
+[gd_scene load_steps=3 format=3]
+
+[sub_resource type="StyleBoxFlat" id="Dot"]
+bg_color = Color(0.5686, 0.8863, 0.7961, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.0863, 0.1412, 0.1882, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+
+[sub_resource type="StyleBoxFlat" id="Toast"]
+bg_color = Color(0.0863, 0.1412, 0.1882, 0.96)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3922, 0.6431, 0.6353, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
+
+[node name="PracticeBadge" type="Control"]
+mouse_filter = 2
+
+[node name="Unread" type="Panel" parent="."]
+offset_left = 26.0
+offset_top = 1.0
+offset_right = 34.0
+offset_bottom = 9.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Dot")
+
+[node name="Toast" type="Panel" parent="."]
+visible = false
+offset_left = -133.0
+offset_top = 29.0
+offset_right = 35.0
+offset_bottom = 56.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Toast")
+
+[node name="Title" type="Label" parent="Toast"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.8667, 0.9529, 0.902, 1)
+theme_override_font_sizes/font_size = 11
+text = "Phone · Practice reminder"
+horizontal_alignment = 1
+vertical_alignment = 1

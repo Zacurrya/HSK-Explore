@@ -115,8 +115,6 @@ func _run() -> void:
 	g.book.file.set_value("visited_suzhou","noodle_alley_ride",true)
 	await _snap("noodles")
 	g._interact()
-	if g.art.recall_visible:
-		_press("Skip")
 	_press("Go to the shop")
 	await create_timer(.8).timeout
 	assert(route.stage=="suzhou_market" and g.walking)
@@ -131,8 +129,6 @@ func _run() -> void:
 	_walk(Vector2(320,420))
 	assert(route.near_exit()=="together")
 	g._interact()
-	if g.art.recall_visible:
-		_press("Skip")
 	await create_timer(.8).timeout
 	assert(route.stage=="together")
 	_walk(Vector2(1248,176))
