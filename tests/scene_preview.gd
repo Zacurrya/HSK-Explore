@@ -114,8 +114,11 @@ func _test() -> void:
 				var before_raining: float = rain.elapsed
 				await create_timer(.1).timeout
 				assert(rain.elapsed>before_raining)
-				var park:Vector2=trip.art.locations.current.get_node("Objectives/RainShelter").position
+				var park:Vector2=trip.art.locations.current.get_node("Objectives/ParkMoped").position
 				trip.art.feet=park
+				trip.chapter.interact()
+				assert(not trip.art.riding_moped and trip.art.locations.current.get_node("Environment/ParkedPlayerMoped").visible)
+				trip.art.feet=trip.art.locations.current.get_node("Objectives/RainShelter").position
 				trip.chapter.interact()
 				for frame in 120:
 					await process_frame

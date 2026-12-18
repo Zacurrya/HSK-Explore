@@ -34,6 +34,8 @@ func _near() -> bool:
 	if game.chapter.active and game.art.room == "day_bund":
 		return game.art.feet.distance_to(Vector2(game.current.x,game.current.y)) < 60
 	if game.chapter.active:
+		if game.chapter.RainMoped.uses(game.chapter.stage):
+			return not game.chapter.RainMoped.verb(game.chapter).is_empty()
 		var radius := float(game.chapter.data.get("interaction_radius",42.0))
 		return game.chapter.near_exit()!="" or (game.chapter.story_target_available() and game.art.feet.distance_to(Vector2(game.current.x,game.current.y))<radius)
 	if game.current.get("source","") in ["S12-night-corridor","S12-night-home-room"]:
@@ -125,9 +127,9 @@ func _update_interaction() -> void:
 		if game.chapter.arrival.near_cab(game):verb="Board taxi"
 		elif game.chapter.near_resident():
 			verb=game.chapter.resident.get("verb","Talk") if game.art.feet.distance_to(Vector2(game.current.x,game.current.y))<46 else "Talk"
-		elif game.chapter.active and _near() and game.chapter.stage==game.chapter.RAIN_APPROACH:verb="Enter shelter"
+		elif game.chapter.active and game.chapter.RainMoped.uses(game.chapter.stage):
+			verb=game.chapter.RainMoped.verb(game.chapter)
 		elif game.chapter.active and game.chapter.stage==game.chapter.RAIN_SHELTER and game.chapter.near_exit()!="":verb="Step outside"
-		elif game.chapter.active and game.chapter.stage==game.chapter.RAIN_DEPARTURE and game.chapter.near_exit()==game.chapter.RAIN_SHELTER:verb="Enter shelter"
 		elif instrument_slot >= 0:verb = instrument.action_text(instrument_slot)
 		elif not game.checkpoint.object_word.is_empty():
 			var word:String=game.checkpoint.object_word

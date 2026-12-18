@@ -89,8 +89,8 @@
     "room": "Huangshan foothills",
     "objective": "Pull over at the shelter door",
     "target": [
-      500,
-      250
+      489,
+      231
     ],
     "next": "road_jingdezhen_shelter",
     "beats": [],
@@ -100,7 +100,7 @@
       60,
       326
     ],
-    "arrivals": {"road_jingdezhen_shelter": [500, 269]},
+    "arrivals": {"road_jingdezhen_shelter": [489, 246]},
     "marker": "Objectives/RainShelter",
     "scenery": "ridge"
   },
@@ -119,7 +119,7 @@
       ["say", "TRUCK DRIVER", "We can wait here. Jingdezhen is close."],
       ["order", "It's raining today.", ["今天", "下雨"], "下雨"],
       ["order", "The weather is very cold.", ["天气", "很", "冷"], "冷"],
-      ["thought", "Drops trickle down the window. The truck driver checks the hills while the moped rider warms their hands. The rain has eased enough to ride again."]
+      ["thought", "Drops trickle down the window. The truck driver checks the hills while the moped rider warms their hands. The last drops have stopped. My moped is still outside."]
     ],
     "chapter": 6,
     "road": false,
@@ -137,7 +137,7 @@
     "road": true,
     "arrival": "SpawnPoints/RainShelterArrival",
     "exits": [
-      {"to": "road_jingdezhen_shelter", "x": 500, "y": 250},
+      {"to": "road_jingdezhen_shelter", "x": 489, "y": 231},
       {"to": "ceramics_district", "x": 870, "y": 326}
     ],
     "marker": "Objectives/Next",

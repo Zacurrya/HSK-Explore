@@ -25,7 +25,9 @@ func _run() -> void:
 	change_scene_to_file("res://scenes/shared/journey.tscn")
 	await scene_changed
 	game=current_scene
+	game.book.look=[3,2,2,1,2,3,1,0,0]
 	game._choose(0)
+	var appearance: Array = game.book.look.duplicate()
 	game.stop=game.book.route.stops.size()
 	game.chapter.game=game
 	game.chapter.active=true
@@ -53,32 +55,38 @@ func _run() -> void:
 	assert(game.chapter.stage==EXTERIOR,"A distant waypoint cannot open the shelter")
 	var road:Node2D=game.art.locations.current
 	var door:Vector2=road.get_node("Objectives/RainShelter").position
+	var bay:Vector2=road.get_node("Objectives/ParkMoped").position
 	var pulled_in:Vector2=road.get_node("SpawnPoints/RainShelterArrival").position
+	var mounted_spawn:Vector2=road.get_node("SpawnPoints/MountedResume").position
 	var onward:Vector2=road.get_node("Objectives/Next").position
 	var weather:Node2D=road.get_node("Environment/RainField")
-	if not old:
-		var footprint = road.get_node("Collisions/ShelterFootprint")
-		assert(footprint.position.y+footprint.get_node("Shape").shape.size.y/2.0 < 288.0)
-		assert(door.y<288.0 and onward.y>288.0)
-		assert(weather.visible and weather.z_index>5 and not weather.easing)
-		assert(weather.cover.has_point(road.get_node("Environment/ShelterDoor").position-Vector2(0,25)))
-		var time_before:float=weather.elapsed
-		await create_timer(.18).timeout
-		assert(weather.elapsed>time_before,"Rain must actually animate while riding")
-		await _walk_to(Vector2(260,onward.y),18.0)
-		await _shot("00-riding")
-		await create_timer(.18).timeout
-		await _shot("00-riding-second-frame")
+	var footprint = road.get_node("Collisions/ShelterFootprint")
+	assert(footprint.position.y+footprint.get_node("Shape").shape.size.y/2.0 < 288.0)
+	assert(door.y<288.0 and bay.distance_to(door)>60.0 and onward.y>288.0)
+	assert(weather.visible and weather.z_index>5)
+	assert(weather.cover.has_point(door-Vector2(0,17)))
+	var time_before:float=weather.elapsed
+	await create_timer(.18).timeout
+	assert(weather.elapsed>time_before,"Rain must actually animate while riding")
+	await _walk_to(Vector2(260,onward.y),18.0)
+	await _shot("00-riding")
+	await create_timer(.18).timeout
+	await _shot("00-riding-second-frame")
+	await _walk_to(bay,18.0)
+	assert(game.chapter.RainMoped.verb(game.chapter)=="Park moped")
+	game._interact()
+	assert(not game.art.riding_moped)
+	var parked:Sprite2D=road.get_node("Environment/ParkedPlayerMoped")
+	assert(parked.visible and parked.texture==game.art.PlayerMoped.VEHICLE)
+	var original_spot:Vector2=parked.position
+	assert(game.book.file.get_value("jingdezhen_shelter_parking","parked_in_rain",false))
+	game.chapter.start(game)
+	await _in_stage(EXTERIOR)
+	assert(not game.art.riding_moped and game.art.locations.current.get_node("Environment/ParkedPlayerMoped").visible)
 	await _walk_to(door,18.0)
-	assert(game.art.feet.distance_to(door)<18.0)
 	await _shot("01-doorway")
 	game._interact()
 	await _in_stage(SHELTER)
-	if old:
-		await _lesson()
-		await _shot("02-old-shelter")
-		quit()
-		return
 	assert(game.art.room=="jingdezhen_rain_interior" and game.walking and not game.art.riding_moped)
 	assert(not game.book.records.has("下雨"))
 	assert(game.rain_audio.playing and game.rain_audio.volume_db<=-30)
@@ -93,7 +101,7 @@ func _run() -> void:
 	assert(game.chapter.near_exit()==EXTERIOR)
 	game._interact()
 	await _in_stage(EXTERIOR)
-	assert(game.art.riding_moped and game.art.feet.distance_to(pulled_in)<12.0)
+	assert(not game.art.riding_moped and game.art.feet.distance_to(pulled_in)<12.0)
 	assert(not game.book.file.get_value("book",DONE,false))
 	game._interact()
 	await _in_stage(SHELTER)
@@ -112,20 +120,49 @@ func _run() -> void:
 	assert(game.chapter.near_exit()==DEPARTURE)
 	game._interact()
 	await _in_stage(DEPARTURE)
-	assert(game.art.riding_moped and game.art.feet.distance_to(pulled_in)<12.0)
-	var lighter = game.art.locations.current.get_node("Environment/RainField")
-	assert(lighter.visible and lighter.easing and game.rain_audio.playing and game.rain_audio.volume_db==-25.0)
+	assert(not game.art.riding_moped and game.art.feet.distance_to(pulled_in)<12.0)
+	assert(not game.art.locations.current.get_node("Environment/RainField").visible)
+	assert(not game.rain_audio.playing)
 	assert(game.art.locations.current.get_node("NPCs").get_child_count()==0)
+	var same_moped:Sprite2D=game.art.locations.current.get_node("Environment/ParkedPlayerMoped")
+	assert(same_moped.visible and same_moped.position==original_spot and same_moped.texture==game.art.PlayerMoped.VEHICLE)
+	await _shot("04-exit-on-foot")
+	# A historical departure checkpoint had no parking section. It must now
+	# default to the same on-foot retrieval, never mount or lose the bike.
+	game.book.file.erase_section("jingdezhen_shelter_parking")
+	game.book.save()
 	game.chapter.start(game)
 	await _in_stage(DEPARTURE)
-	assert(game.art.riding_moped and game.art.feet.distance_to(pulled_in)<12.0)
-	await _walk_to(Vector2(734,onward.y),17.0)
-	await _shot("04-lighter-rain")
+	assert(not game.art.riding_moped and game.art.feet.distance_to(pulled_in)<12.0)
+	assert(game.book.look==appearance)
+	# The road departure won't let an on-foot save bypass the bike.
 	await _walk_to(onward,17.0)
 	game._interact()
+	assert(game.chapter.stage==DEPARTURE and not game.art.riding_moped)
+	await _walk_to(game.art.locations.current.get_node("Objectives/MopedApproach").position,14.0)
+	assert(game.chapter.RainMoped.verb(game.chapter)=="Mount moped")
+	await _shot("05-collect-moped")
+	game._interact()
+	assert(game.art.riding_moped and not game.art.locations.current.get_node("Environment/ParkedPlayerMoped").visible)
+	await _shot("06-remounted")
+	game.chapter.start(game)
+	await _in_stage(DEPARTURE)
+	assert(game.art.riding_moped and game.art.feet.distance_to(mounted_spawn)<12.0)
+	var restored = preload("res://scripts/journey/word_book.gd").new()
+	assert(restored.file.get_value("jingdezhen_shelter_parking","remounted_after_rain",false))
+	assert(restored.look==appearance)
+	await _walk_to(Vector2(734,onward.y),17.0)
+	await _shot("07-onward-no-rain")
+	await _walk_to(onward,17.0)
+	var deferred_review:Dictionary=game.book.records["冷"]
+	deferred_review.lapsed=true
+	deferred_review.review_after=0
+	deferred_review.last_exit_room=""
+	game._interact()
+	assert(_button("Skip"),"The existing optional spaced review should remain at the mounted road exit")
 	await _in_stage("ceramics_district")
 	assert(not game.art.riding_moped and game.book.file.get_value("book",DONE,false))
-	print("PASS: ridden exterior, walkable room, both exits/re-entry, three indoor NPCs, strong animated approach rain and lighter departure, retained weather lesson, save migration and outbound ride ("+("touch" if phone else "keyboard")+")")
+	print("PASS: campaign rain, park, on-foot entrance and exit, physical same moped remount, both save checkpoints, no rain afterward, cannot leave on foot, onward ride ("+("touch" if phone else "keyboard")+")")
 	game._clear()
 	unload_current_scene()
 	await process_frame

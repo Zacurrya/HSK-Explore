@@ -1,7 +1,7 @@
 extends SceneTree
 ## Test the actual world, foot solver, dialogue cards and transitions in a fresh profile.
 ## PUDONG_TEST=1 XDG_DATA_HOME=$(mktemp -d) godot --headless --script tests/huangshan_journey.gd
-const ROOMS := ["road_huangshan","huangshan_lodge","huangshan_trailhead","huangshan_shelter","huangshan_clinic","huangshan_summit","road_river_descent","road_jingdezhen","road_jingdezhen_shelter","ceramics_district"]
+const ROOMS := ["road_huangshan","huangshan_lodge","huangshan_trailhead","huangshan_shelter","huangshan_clinic","huangshan_summit","road_river_descent","road_jingdezhen","road_jingdezhen_shelter","road_jingdezhen_departure","ceramics_district"]
 const ANSWERS := {"lodge_cook":"热","forecast_attendant":"冷","unwell_guest":"喝","clinic_receptionist":"热","ridge_artist":"看"}
 # Cross every flight, not just the shortest path to the next door.
 # Capture during actual traversal, not only on the transition frames.
@@ -31,7 +31,7 @@ func _check(ok: bool, note: String) -> void:
 		push_error(note)
 
 func _arrival_position(room: String) -> Vector2:
-	var marker := "RainShelterArrival" if room=="road_jingdezhen_shelter" else "Arrival"
+	var marker := "RainShelterArrival" if room=="road_jingdezhen_departure" else "Arrival"
 	return game.art.locations.current.get_node("SpawnPoints/"+marker).position
 
 func _button(text: String) -> bool:
@@ -118,7 +118,7 @@ func _audit_room(room: String) -> void:
 	var host = game.art.locations
 	var arrived: Vector2 = _arrival_position(room)
 	_check(game.art.feet.is_equal_approx(arrived),room+": fresh arrival")
-	_check(game.art.riding_moped==bool(game.chapter.data.get("road",false)),room+": vehicle state")
+	_check(game.art.riding_moped==(bool(game.chapter.data.get("road",false)) and room!="road_jingdezhen_departure"),room+": vehicle state")
 	_step(room)
 	var group: Node2D = host.current.get_node_or_null("NPCs")
 	if group==null:
@@ -176,22 +176,30 @@ func _transfer(index: int, backwards: bool) -> void:
 	if backwards:
 		goal = game.art.locations.current.get_node("Exits/Previous").position
 	elif here=="road_jingdezhen":
-		var shelter_marker := game.art.locations.current.get_node_or_null("Objectives/RainShelter") as Marker2D
-		_check(shelter_marker!=null,"Road must author the rain-shelter approach marker")
-		if shelter_marker!=null:
-			goal = game.art.locations.dialogue_position(shelter_marker)
+		var bay:Vector2=game.art.locations.current.get_node("Objectives/ParkMoped").position
+		if not _go(bay,24):return
+		game._interact()
+		_check(not game.art.riding_moped,"Park before walking to the shelter")
+		goal=game.art.locations.current.get_node("Objectives/RainShelter").position
 	elif here=="road_jingdezhen_shelter":
-		var next_marker := game.art.locations.current.get_node_or_null("Objectives/Next") as Marker2D
-		_check(next_marker!=null,"Shelter must author the ceramics exit marker")
-		if next_marker!=null:
-			goal = next_marker.position
+		if not _go(goal,25):return
+		game._interact()
+		await _finish_rain_shelter_intro()
+		goal=game.art.locations.current.get_node("Exits/ToRoad").position
+	elif here=="road_jingdezhen_departure":
+		var bay:Vector2=game.art.locations.current.get_node("Objectives/MopedApproach").position
+		_check(not game.art.riding_moped,"Walk out to the same parked moped")
+		if not _go(bay,24):return
+		game._interact()
+		_check(game.art.riding_moped,"Explicitly mount before following the road")
+		goal=game.art.locations.current.get_node("Objectives/Next").position
 	if not _go(goal,31):
 		return
 	if not backwards and here in ["road_jingdezhen","road_jingdezhen_shelter"]:
 		var route: PackedVector2Array = game.art.locations.authored_walk_path(game.art.feet,goal,game.player_motion.standing_footing())
 		_check(not route.is_empty() and route[-1].distance_to(goal)<32,here+": authored marker is walkable")
 	if here=="road_jingdezhen_shelter" and not backwards:
-		_check(game.chapter.near_exit()==dest,"Shelter objective routes to ceramics")
+		_check(game.chapter.near_exit()==dest,"Shelter returns to the moped pull-off")
 	if backwards:
 		_check(game.chapter.near_exit()==dest,here+": reverse route")
 	await _snapshot(here+("_reverse" if backwards else "_forward"))
@@ -214,8 +222,6 @@ func _transfer(index: int, backwards: bool) -> void:
 		await game.chapter.station_arrival_view.finished
 		await create_timer(.72).timeout
 	_check(game.chapter.stage==dest,"Failed to transfer from "+here+" to "+dest)
-	if here=="road_jingdezhen" and game.chapter.stage=="road_jingdezhen_shelter":
-		await _finish_rain_shelter_intro()
 	if game.chapter.stage==dest and backwards:
 		var spawn: Vector2 = game.art.locations.current.get_node("SpawnPoints/FromNext").position
 		_check(game.art.feet==spawn,"Return spawn at "+dest)

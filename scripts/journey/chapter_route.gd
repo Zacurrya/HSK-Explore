@@ -15,6 +15,7 @@ const RAIN_APPROACH := "road_jingdezhen"
 const RAIN_SHELTER := "road_jingdezhen_shelter" # Preserve older checkpoint IDs.
 const RAIN_DEPARTURE := "road_jingdezhen_departure"
 const RAIN_DONE := "jingdezhen_rain_shelter_done"
+const RainMoped := preload("res://scripts/chapter_06_jingdezhen/rain_moped_stop.gd")
 const HSR_ARRIVALS := {
 	"gate_pair": preload("res://scenes/chapter_02_shanghai/cinematics/hongqiao_arrival.tscn"),
 	"suzhou_station": preload("res://scenes/chapter_03_suzhou/cinematics/suzhou_station_arrival.tscn"),
@@ -284,18 +285,16 @@ func enter(id: String, restoring := false, from_previous := false) -> void:
 		base_objective={"x":game.current.x,"y":game.current.y,"objective":game.current.objective}
 	if id==noodle_alley.STAGE:
 		noodle_alley.enter(game)
+	RainMoped.enter(self,previous_stop,restoring)
 	game.book.save()
 	if a.locations.current != null:
 		var rain_field = a.locations.current.get_node_or_null("Environment/RainField")
 		if rain_field != null:
-			rain_field.visible = id in [RAIN_APPROACH, RAIN_DEPARTURE]
-			rain_field.easing = id == RAIN_DEPARTURE
-	if id in [RAIN_APPROACH, RAIN_DEPARTURE] or (id == RAIN_SHELTER and not _heard_shelter()):
+			rain_field.visible = id == RAIN_APPROACH
+	if id == RAIN_APPROACH or (id == RAIN_SHELTER and not _heard_shelter()):
 		game._start_road_rain()
 		if id == RAIN_SHELTER:
 			game.rain_audio.volume_db = -31.0
-		elif id == RAIN_DEPARTURE:
-			game.rain_audio.volume_db = -25.0
 	elif previous_stop in [RAIN_APPROACH, RAIN_SHELTER, RAIN_DEPARTURE] and is_instance_valid(game.rain_audio):
 		game.rain_audio.stop()
 	if restoring and not game.is_scene_preview() and ROAD_RECAPS.has(id) and game.book.file.get_value("road_recaps","pending","")==id:
@@ -333,9 +332,10 @@ func hud() -> void:
 		var door: Vector2 = game.art.location_point("Exits/ToRoad",Vector2(320,321))
 		game.current.x = door.x
 		game.current.y = door.y
-		game.current.objective = "Step outside and ride toward Jingdezhen"
+		game.current.objective = "Step outside to collect your moped"
 	suzhou.objective()
 	_sync_resident()
+	RainMoped.show_target(self)
 	if data.has("followup") and suzhou.visited(stage+"_first_exchange") and not suzhou.visited(stage):
 		game.current.objective = data.followup_objective
 	game._hud()
@@ -422,6 +422,8 @@ func _heard_shelter() -> bool:
 	return game.book.file.get_value("book",RAIN_DONE,false)
 
 func near_exit() -> String:
+	if RainMoped.uses(stage):
+		return RainMoped.near_exit(self)
 	if stage == RAIN_SHELTER:
 		var door: Vector2 = game.art.location_point("Exits/ToRoad",Vector2.INF)
 		return (RAIN_DEPARTURE if _heard_shelter() else RAIN_APPROACH) if game.art.feet.distance_to(door) < 32.0 else ""
@@ -438,15 +440,7 @@ func interact() -> void:
 	if arrival.near_cab(game):
 		arrival.travel(game,true)
 		return
-	if stage=="road_jingdezhen" and data.get("next","")=="road_jingdezhen_shelter":
-		var shelter_marker := game.art.locations.current.get_node_or_null("Objectives/RainShelter") as Marker2D
-		if shelter_marker == null:
-			push_error("Jingdezhen rain shelter route marker is missing.")
-			return
-		var shelter_position: Vector2 = game.art.locations.dialogue_position(shelter_marker)
-		if game.art.feet.distance_to(shelter_position) > 54.0:
-			return
-		_transition("road_jingdezhen_shelter")
+	if RainMoped.interact(self):
 		return
 	if stage==RAIN_SHELTER:
 		var door := near_exit()
@@ -455,9 +449,6 @@ func interact() -> void:
 		elif not _heard_shelter() and game.art.feet.distance_to(Vector2(game.current.x,game.current.y)) < 42.0:
 			game._clear()
 			run(data.beats,0,_finish_rain_shelter)
-		return
-	if stage==RAIN_DEPARTURE and near_exit()==RAIN_SHELTER:
-		_transition(RAIN_SHELTER)
 		return
 	if sketch_handoff.interact(self):
 		return
@@ -619,8 +610,8 @@ func advance() -> void:
 		lujiazui_taxi.offer(self)
 		return
 	var id: String = data.next
-	if stage=="road_jingdezhen" and id=="road_jingdezhen_shelter":
-		_transition(id)
+	if RainMoped.uses(stage):
+		RainMoped.interact(self)
 		return
 	# Pearl’s review remains at the lobby door, never between guide and film.
 	if id!=PEARL_GATE.GATE and (not stops.has(id) or stops[id].area!=data.area):

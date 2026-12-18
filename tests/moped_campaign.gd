@@ -55,7 +55,7 @@ func _run() -> void:
 	while not seen.has(game.chapter.stage):
 		var stage: String = game.chapter.stage
 		seen[stage] = true
-		assert(game.art.riding_moped==bool(game.chapter.data.get("road",false)),stage+": vehicle state follows route data")
+		assert(game.art.riding_moped==(bool(game.chapter.data.get("road",false)) and stage!="road_jingdezhen_departure"),stage+": vehicle state follows route data")
 		if stage=="road_jingdezhen_shelter":
 			game.art.feet = Vector2(game.current.x,game.current.y)
 			game._interact()
@@ -63,12 +63,18 @@ func _run() -> void:
 		assert(preload("res://tests/helpers/road_resident_driver.gd").walk_and_talk(game),"Required residents at "+stage)
 		var goal := Vector2(game.current.x,game.current.y)
 		if stage=="road_jingdezhen":
-			var shelter_marker := game.art.locations.current.get_node_or_null("Objectives/RainShelter") as Marker2D
-			assert(shelter_marker!=null,"Road must author the rain-shelter approach marker")
-			if shelter_marker!=null:
-				goal = game.art.locations.dialogue_position(shelter_marker)
+			game.art.feet=game.art.locations.current.get_node("Objectives/ParkMoped").position
+			game._interact()
+			assert(not game.art.riding_moped,"Park before walking up to the shelter")
+			riders += 1
+			goal=game.art.locations.current.get_node("Objectives/RainShelter").position
 		elif stage=="road_jingdezhen_shelter":
-			goal = game.art.locations.current.get_node("Exits/ToRoad").position
+			goal=game.art.locations.current.get_node("Exits/ToRoad").position
+		elif stage=="road_jingdezhen_departure":
+			game.art.feet=game.art.locations.current.get_node("Objectives/MopedApproach").position
+			game._interact()
+			assert(game.art.riding_moped,"Mount the same moped on returning outside")
+			goal=game.art.locations.current.get_node("Objectives/Next").position
 		var path: PackedVector2Array = game.art.locations.authored_walk_path(game.art.feet,goal)
 		assert(not path.is_empty() and path[-1].distance_to(goal)<20,"Blocked route or objective: "+stage+" "+str(goal))
 		if game.art.riding_moped:

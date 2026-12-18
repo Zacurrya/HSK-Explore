@@ -98,7 +98,7 @@ func _audit_room(room: String) -> void:
 	var host = game.art.locations
 	var arrived: Vector2 = _arrival_position(room)
 	_check(game.art.feet.is_equal_approx(arrived),room+": fresh arrival")
-	_check(game.art.riding_moped==bool(game.chapter.data.get("road",false)),room+": vehicle state")
+	_check(game.art.riding_moped==(bool(game.chapter.data.get("road",false)) and room!="road_jingdezhen_departure"),room+": vehicle state")
 	_step(room)
 	if room == "road_jingdezhen":
 		var wet := host.current.get_node("Environment/WetPuddles") as TileMapLayer
@@ -163,15 +163,23 @@ func _transfer(index: int, backwards: bool) -> void:
 	if backwards:
 		goal = game.art.locations.current.get_node("Exits/Previous").position
 	elif here=="road_jingdezhen":
-		var shelter_marker := game.art.locations.current.get_node_or_null("Objectives/RainShelter") as Marker2D
-		_check(shelter_marker!=null,"Road must author the rain-shelter approach marker")
-		if shelter_marker!=null:
-			goal = game.art.locations.dialogue_position(shelter_marker)
+		var bay:Vector2=game.art.locations.current.get_node("Objectives/ParkMoped").position
+		if not _go(bay,24):return
+		game._interact()
+		_check(not game.art.riding_moped,"Park before walking to the shelter")
+		goal=game.art.locations.current.get_node("Objectives/RainShelter").position
 	elif here=="road_jingdezhen_shelter":
 		if not _go(goal,25):return
 		game._interact()
 		await _finish_rain_shelter_intro()
-		goal = game.art.locations.current.get_node("Exits/ToRoad").position
+		goal=game.art.locations.current.get_node("Exits/ToRoad").position
+	elif here=="road_jingdezhen_departure":
+		var bay:Vector2=game.art.locations.current.get_node("Objectives/MopedApproach").position
+		_check(not game.art.riding_moped,"Walk out to the same parked moped")
+		if not _go(bay,24):return
+		game._interact()
+		_check(game.art.riding_moped,"Explicitly mount before following the road")
+		goal=game.art.locations.current.get_node("Objectives/Next").position
 	if not _go(goal,31):
 		return
 	if not backwards and here in ["road_jingdezhen","road_jingdezhen_shelter"]:
