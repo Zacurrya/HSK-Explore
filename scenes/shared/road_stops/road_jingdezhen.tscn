@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" path="res://assets/art/vehicles/electric_moped.png" id="Moped"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
 [ext_resource type="Script" path="res://scripts/chapter_06_jingdezhen/rain_field.gd" id="RainField"]
+[ext_resource type="Texture2D" path="res://assets/art/props/jingdezhen/shelter_room_props.png" id="InteriorProps"]
 
 [sub_resource type="RectangleShape2D" id="TruckShape"]
 size = Vector2(114, 14)
@@ -44,7 +45,7 @@ position = Vector2(500, 286)
 
 [node name="Exits" type="Node2D" parent="." unique_id=775474015]
 
-[node name="road_jingdezhen_shelter_ceramics_district" type="Marker2D" parent="Exits"]
+[node name="road_jingdezhen_departure_ceramics_district" type="Marker2D" parent="Exits"]
 position = Vector2(870, 270)
 
 [node name="Foothills" type="Sprite2D" parent="Environment"]
@@ -543,12 +544,23 @@ text = "RAIN SHELTER"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ShelterBench" type="Sprite2D" parent="Environment"]
-position = Vector2(430, 240)
-texture = ExtResource("ShelterProps")
-centered = false
+[node name="OpenShelterDoor" type="Polygon2D" parent="Environment"]
+polygon = PackedVector2Array(479, 185, 521, 185, 521, 248, 479, 248)
+color = Color(0.14, 0.09, 0.06, 1)
+z_index = -1
+
+[node name="DoorWarmth" type="Polygon2D" parent="Environment"]
+polygon = PackedVector2Array(484, 210, 516, 210, 516, 247, 484, 247)
+color = Color(0.16, 0.12, 0.08, 1)
+z_index = -1
+
+[node name="ShelterDoor" type="Sprite2D" parent="Environment"]
+position = Vector2(500, 253)
+offset = Vector2(0, -44)
+texture = ExtResource("InteriorProps")
 region_enabled = true
-region_rect = Rect2(0, 128, 128, 32)
+region_rect = Rect2(331, 0, 99, 88)
+region_filter_clip_enabled = true
 z_index = -1
 
 [node name="ParkedMopedA" type="Sprite2D" parent="Environment"]
@@ -579,36 +591,3 @@ position = Vector2(702, 281)
 
 [node name="Shape" type="CollisionShape2D" parent="Collisions/TruckCollision"]
 shape = SubResource("TruckShape")
-
-[node name="TruckDriver" type="Node2D" parent="NPCs"]
-position = Vector2(592, 265)
-metadata/story_role = "Truck driver"
-
-[node name="Sprite" type="Sprite2D" parent="NPCs/TruckDriver"]
-position = Vector2(0, -26)
-scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
-region_enabled = true
-region_rect = Rect2(0, 2208, 64, 96)
-
-[node name="MopedRider" type="Node2D" parent="NPCs"]
-position = Vector2(448, 264)
-metadata/story_role = "Moped rider"
-
-[node name="Sprite" type="Sprite2D" parent="NPCs/MopedRider"]
-position = Vector2(0, -26)
-scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
-region_enabled = true
-region_rect = Rect2(0, 384, 64, 96)
-
-[node name="MopedRiderTwo" type="Node2D" parent="NPCs"]
-position = Vector2(560, 264)
-metadata/story_role = "Moped rider"
-
-[node name="Sprite" type="Sprite2D" parent="NPCs/MopedRiderTwo"]
-position = Vector2(0, -26)
-scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
-region_enabled = true
-region_rect = Rect2(0, 2688, 64, 96)

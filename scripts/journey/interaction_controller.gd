@@ -125,6 +125,9 @@ func _update_interaction() -> void:
 		if game.chapter.arrival.near_cab(game):verb="Board taxi"
 		elif game.chapter.near_resident():
 			verb=game.chapter.resident.get("verb","Talk") if game.art.feet.distance_to(Vector2(game.current.x,game.current.y))<46 else "Talk"
+		elif game.chapter.active and _near() and game.chapter.stage==game.chapter.RAIN_APPROACH:verb="Enter shelter"
+		elif game.chapter.active and game.chapter.stage==game.chapter.RAIN_SHELTER and game.chapter.near_exit()!="":verb="Step outside"
+		elif game.chapter.active and game.chapter.stage==game.chapter.RAIN_DEPARTURE and game.chapter.near_exit()==game.chapter.RAIN_SHELTER:verb="Enter shelter"
 		elif instrument_slot >= 0:verb = instrument.action_text(instrument_slot)
 		elif not game.checkpoint.object_word.is_empty():
 			var word:String=game.checkpoint.object_word

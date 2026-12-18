@@ -57,6 +57,8 @@ func _run() -> void:
 		seen[stage] = true
 		assert(game.art.riding_moped==bool(game.chapter.data.get("road",false)),stage+": vehicle state follows route data")
 		if stage=="road_jingdezhen_shelter":
+			game.art.feet = Vector2(game.current.x,game.current.y)
+			game._interact()
 			await _finish_rain_shelter_intro(game)
 		assert(preload("res://tests/helpers/road_resident_driver.gd").walk_and_talk(game),"Required residents at "+stage)
 		var goal := Vector2(game.current.x,game.current.y)
@@ -66,17 +68,14 @@ func _run() -> void:
 			if shelter_marker!=null:
 				goal = game.art.locations.dialogue_position(shelter_marker)
 		elif stage=="road_jingdezhen_shelter":
-			var next_marker := game.art.locations.current.get_node_or_null("Objectives/Next") as Marker2D
-			assert(next_marker!=null,"Shelter must author the ceramics exit marker")
-			if next_marker!=null:
-				goal = next_marker.position
+			goal = game.art.locations.current.get_node("Exits/ToRoad").position
 		var path: PackedVector2Array = game.art.locations.authored_walk_path(game.art.feet,goal)
 		assert(not path.is_empty() and path[-1].distance_to(goal)<20,"Blocked route or objective: "+stage+" "+str(goal))
 		if game.art.riding_moped:
 			riders += 1
 		game.art.feet = goal
 		if stage=="road_jingdezhen_shelter":
-			assert(game.chapter.near_exit()=="ceramics_district","Shelter objective exits to ceramics")
+			assert(game.chapter.near_exit()=="road_jingdezhen_departure","Shelter returns to the road and the rider’s parked moped")
 		game._interact()
 		if stage in ["west_lake_walk","huangshan_shelter"]:
 			_click(game.ui,"Continue") # written model or migration catch-up
@@ -111,10 +110,10 @@ func _run() -> void:
 			await create_timer(.62).timeout
 		if stage=="road_jingdezhen":
 			assert(game.chapter.stage=="road_jingdezhen_shelter","Road marker opens the shelter stop")
-		if stage=="road_jingdezhen_shelter":
-			assert(game.chapter.stage=="ceramics_district" and not game.art.riding_moped,"Shelter exit reaches ceramics on foot")
+		if stage=="road_jingdezhen_departure":
+			assert(game.chapter.stage=="ceramics_district" and not game.art.riding_moped,"Road resumes to ceramics on foot")
 		assert(game.chapter.stage!=stage,"Did not advance from "+stage)
-	assert(riders==5 and wins==4 and seen.has("yellow_crane_floor_05"))
+	assert(riders==6 and wins==4 and seen.has("yellow_crane_floor_05"))
 	assert(seen.has("road_river_descent"),"Huangshan descent must lead into the existing rain-road checkpoint")
 	assert(seen.has("road_jingdezhen_shelter"))
 	for location in ["optics_valley_pedestrian_street","optics_valley_skybridge","dream_plaza_food_entertainment"]:
@@ -125,7 +124,7 @@ func _run() -> void:
 	var restored := preload("res://scripts/journey/word_book.gd").new()
 	assert(restored.file.get_value("book","electric_moped",false))
 	assert(restored.file.get_value("book","jiangnan","")=="yellow_crane_floor_05")
-	print("Moped acquisition, all four road legs, city rooms, checkpoints and save passed")
+	print("Moped acquisition, the six mounted legs, city rooms, checkpoints and save passed")
 	game._clear()
 	game.queue_free()
 	await create_timer(1.5).timeout

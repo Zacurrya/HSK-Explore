@@ -15,6 +15,7 @@ const GREYBOX_CHAPTERS := {
   "huangshan_clinic": "chapter_05_huangshan",
   "huangshan_summit": "chapter_05_huangshan",
   "jingdezhen_station": "chapter_06_jingdezhen",
+  "jingdezhen_rain_interior": "chapter_06_jingdezhen",
   "potters_room": "chapter_06_jingdezhen",
   "ceramics_district": "chapter_06_jingdezhen",
   "porcelain_workshop": "chapter_06_jingdezhen",

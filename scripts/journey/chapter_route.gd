@@ -11,6 +11,10 @@ var sketch_handoff := preload("res://scripts/chapter_06_jingdezhen/sketch_handof
 var lujiazui_taxi := preload("res://scripts/chapter_02_shanghai/lujiazui_taxi.gd").new()
 var stops: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/chapter_routes.json"))
 const MOPED_STOPS := "res://assets/data/moped_journey.json"
+const RAIN_APPROACH := "road_jingdezhen"
+const RAIN_SHELTER := "road_jingdezhen_shelter" # Preserve older checkpoint IDs.
+const RAIN_DEPARTURE := "road_jingdezhen_departure"
+const RAIN_DONE := "jingdezhen_rain_shelter_done"
 const HSR_ARRIVALS := {
 	"gate_pair": preload("res://scenes/chapter_02_shanghai/cinematics/hongqiao_arrival.tscn"),
 	"suzhou_station": preload("res://scenes/chapter_03_suzhou/cinematics/suzhou_station_arrival.tscn"),
@@ -284,10 +288,12 @@ func enter(id: String, restoring := false, from_previous := false) -> void:
 	if a.locations.current != null:
 		var rain_field := a.locations.current.get_node_or_null("Environment/RainField") as CanvasItem
 		if rain_field != null:
-			rain_field.visible = id in ["road_jingdezhen", "road_jingdezhen_shelter"]
-	if id in ["road_jingdezhen", "road_jingdezhen_shelter"]:
+			rain_field.visible = id == RAIN_APPROACH
+	if id == RAIN_APPROACH or (id == RAIN_SHELTER and not _heard_shelter()):
 		game._start_road_rain()
-	elif previous_stop in ["road_jingdezhen", "road_jingdezhen_shelter"] and is_instance_valid(game.rain_audio):
+		if id == RAIN_SHELTER:
+			game.rain_audio.volume_db = -31.0
+	elif previous_stop in [RAIN_APPROACH, RAIN_SHELTER] and is_instance_valid(game.rain_audio):
 		game.rain_audio.stop()
 	if restoring and not game.is_scene_preview() and ROAD_RECAPS.has(id) and game.book.file.get_value("road_recaps","pending","")==id:
 		_road_recap(true)
@@ -320,6 +326,11 @@ func _finish_tao_walk_review() -> void:
 	hud()
 
 func hud() -> void:
+	if stage==RAIN_SHELTER and _heard_shelter():
+		var door: Vector2 = game.art.location_point("Exits/ToRoad",Vector2(320,321))
+		game.current.x = door.x
+		game.current.y = door.y
+		game.current.objective = "Step outside and ride toward Jingdezhen"
 	suzhou.objective()
 	_sync_resident()
 	if data.has("followup") and suzhou.visited(stage+"_first_exchange") and not suzhou.visited(stage):
@@ -330,7 +341,7 @@ func hud() -> void:
 	a.marker_y = game.current.y
 	if a.room in a.hongqiao.dining.ROOMS:
 		a.marker = 0
-	a.story_npc = not resident.is_empty() or stage in ["bridge","lobby","rail_desk","suzhou_market","suzhou_garden"] or data.has("npc") or tao_intro_pending() or a.locations.story_bubble(a.room,stage)!=null
+	a.story_npc = (stage==RAIN_SHELTER and not _heard_shelter()) or not resident.is_empty() or stage in ["bridge","lobby","rail_desk","suzhou_market","suzhou_garden"] or data.has("npc") or tao_intro_pending() or a.locations.story_bubble(a.room,stage)!=null
 	if not resident.is_empty():
 		# The physical resident already owns a bubble; suppress the generic feet-target duplicate.
 		a.marker=0
@@ -404,7 +415,13 @@ func _return_gate() -> Marker2D:
 				return gate
 	return null
 
+func _heard_shelter() -> bool:
+	return game.book.file.get_value("book",RAIN_DONE,false)
+
 func near_exit() -> String:
+	if stage == RAIN_SHELTER:
+		var door: Vector2 = game.art.location_point("Exits/ToRoad",Vector2.INF)
+		return (RAIN_DEPARTURE if _heard_shelter() else RAIN_APPROACH) if game.art.feet.distance_to(door) < 32.0 else ""
 	var back := _return_gate()
 	if back!=null and game.art.feet.distance_to(back.position)<32:
 		return String(back.get_meta("destination"))
@@ -427,6 +444,17 @@ func interact() -> void:
 		if game.art.feet.distance_to(shelter_position) > 54.0:
 			return
 		_transition("road_jingdezhen_shelter")
+		return
+	if stage==RAIN_SHELTER:
+		var door := near_exit()
+		if not door.is_empty():
+			_transition(door)
+		elif not _heard_shelter() and game.art.feet.distance_to(Vector2(game.current.x,game.current.y)) < 42.0:
+			game._clear()
+			run(data.beats,0,_finish_rain_shelter)
+		return
+	if stage==RAIN_DEPARTURE and near_exit()==RAIN_SHELTER:
+		_transition(RAIN_SHELTER)
 		return
 	if sketch_handoff.interact(self):
 		return
@@ -556,6 +584,13 @@ func _accept_moped() -> void:
 	game.book.file.set_value("book","electric_moped",true)
 	game.book.save()
 	advance()
+
+func _finish_rain_shelter() -> void:
+	game.book.file.set_value("book",RAIN_DONE,true)
+	game.book.save()
+	if is_instance_valid(game.rain_audio):
+		game.rain_audio.stop()
+	hud()
 
 func _moped_checkpoint() -> void:
 	var beats: Array = []

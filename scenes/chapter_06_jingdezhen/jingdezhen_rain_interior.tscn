@@ -1,0 +1,320 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/characters/depth_traveller.gd" id="DepthPlayer"]
+[ext_resource type="TileSet" path="res://assets/tilesets/jingdezhen_shelter_room.tres" id="Tile"]
+[ext_resource type="Texture2D" path="res://assets/art/props/jingdezhen/shelter_room_props.png" id="Props"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/local_residents.png" id="Residents"]
+
+[sub_resource type="RectangleShape2D" id="North"]
+size = Vector2(576, 91)
+
+[sub_resource type="RectangleShape2D" id="Left"]
+size = Vector2(32, 264)
+
+[sub_resource type="RectangleShape2D" id="Right"]
+size = Vector2(32, 264)
+
+[sub_resource type="RectangleShape2D" id="SouthL"]
+size = Vector2(300, 24)
+
+[sub_resource type="RectangleShape2D" id="SouthR"]
+size = Vector2(300, 24)
+
+[sub_resource type="RectangleShape2D" id="BenchLeft"]
+size = Vector2(130, 21)
+
+[sub_resource type="RectangleShape2D" id="BenchRight"]
+size = Vector2(126, 21)
+
+[sub_resource type="RectangleShape2D" id="TeaTable"]
+size = Vector2(85, 24)
+
+[sub_resource type="RectangleShape2D" id="Cabinet"]
+size = Vector2(78, 24)
+
+[sub_resource type="RectangleShape2D" id="Coats"]
+size = Vector2(29, 15)
+
+[sub_resource type="RectangleShape2D" id="Threshold"]
+size = Vector2(64, 10)
+
+
+[node name="JingdezhenRainInterior" type="Node2D"]
+texture_filter = 1
+y_sort_enabled = true
+metadata/world_width = 640.0
+metadata/world_height = 352.0
+metadata/world_origin_x = 0
+metadata/native_click_navigation = true
+metadata/native_region = true
+
+[node name="Environment" type="Node2D" parent="."]
+
+[node name="Frame" type="Polygon2D" parent="Environment"]
+z_index = -5
+polygon = PackedVector2Array(0, 0, 640, 0, 640, 360, 0, 360)
+color = Color(0.08, 0.105, 0.10, 1)
+
+[node name="Floor" type="TileMapLayer" parent="Environment"]
+z_index = -4
+tile_set = ExtResource("Tile")
+tile_map_data = PackedByteArray("AAABAAMAAAAEAAAAAAABAAQAAAADAAAAAAABAAUAAAACAAAAAAABAAYAAAABAAAAAAABAAcAAAAAAAAAAAABAAgAAAAFAAAAAAABAAkAAAAEAAAAAAACAAMAAAAFAAAAAAACAAQAAAAEAAAAAAACAAUAAAADAAAAAAACAAYAAAACAAAAAAACAAcAAAABAAAAAAACAAgAAAAAAAAAAAACAAkAAAAFAAAAAAADAAMAAAAAAAAAAAADAAQAAAAFAAAAAAADAAUAAAAEAAAAAAADAAYAAAADAAAAAAADAAcAAAACAAAAAAADAAgAAAABAAAAAAADAAkAAAAAAAAAAAAEAAMAAAABAAAAAAAEAAQAAAAAAAAAAAAEAAUAAAAFAAAAAAAEAAYAAAAEAAAAAAAEAAcAAAADAAAAAAAEAAgAAAACAAAAAAAEAAkAAAABAAAAAAAFAAMAAAACAAAAAAAFAAQAAAABAAAAAAAFAAUAAAAAAAAAAAAFAAYAAAAFAAAAAAAFAAcAAAAEAAAAAAAFAAgAAAADAAAAAAAFAAkAAAACAAAAAAAGAAMAAAADAAAAAAAGAAQAAAACAAAAAAAGAAUAAAABAAAAAAAGAAYAAAAAAAAAAAAGAAcAAAAFAAAAAAAGAAgAAAAEAAAAAAAGAAkAAAADAAAAAAAHAAMAAAAEAAAAAAAHAAQAAAADAAAAAAAHAAUAAAACAAAAAAAHAAYAAAABAAAAAAAHAAcAAAAAAAAAAAAHAAgAAAAFAAAAAAAHAAkAAAAEAAAAAAAIAAMAAAAFAAAAAAAIAAQAAAAEAAAAAAAIAAUAAAADAAAAAAAIAAYAAAACAAAAAAAIAAcAAAABAAAAAAAIAAgAAAAAAAAAAAAIAAkAAAAFAAAAAAAJAAMAAAAAAAAAAAAJAAQAAAAFAAAAAAAJAAUAAAAEAAAAAAAJAAYAAAADAAAAAAAJAAcAAAACAAAAAAAJAAgAAAABAAAAAAAJAAkAAAAAAAAAAAAKAAMAAAABAAAAAAAKAAQAAAAAAAAAAAAKAAUAAAAFAAAAAAAKAAYAAAAEAAAAAAAKAAcAAAADAAAAAAAKAAgAAAACAAAAAAAKAAkAAAABAAAAAAALAAMAAAACAAAAAAALAAQAAAABAAAAAAALAAUAAAAAAAAAAAALAAYAAAAFAAAAAAALAAcAAAAEAAAAAAALAAgAAAADAAAAAAALAAkAAAACAAAAAAAMAAMAAAADAAAAAAAMAAQAAAACAAAAAAAMAAUAAAABAAAAAAAMAAYAAAAAAAAAAAAMAAcAAAAFAAAAAAAMAAgAAAAEAAAAAAAMAAkAAAADAAAAAAANAAMAAAAEAAAAAAANAAQAAAADAAAAAAANAAUAAAACAAAAAAANAAYAAAABAAAAAAANAAcAAAAAAAAAAAANAAgAAAAFAAAAAAANAAkAAAAEAAAAAAAOAAMAAAAFAAAAAAAOAAQAAAAEAAAAAAAOAAUAAAADAAAAAAAOAAYAAAACAAAAAAAOAAcAAAABAAAAAAAOAAgAAAAAAAAAAAAOAAkAAAAFAAAAAAAPAAMAAAAAAAAAAAAPAAQAAAAFAAAAAAAPAAUAAAAEAAAAAAAPAAYAAAADAAAAAAAPAAcAAAACAAAAAAAPAAgAAAABAAAAAAAPAAkAAAAAAAAAAAAQAAMAAAABAAAAAAAQAAQAAAAAAAAAAAAQAAUAAAAFAAAAAAAQAAYAAAAEAAAAAAAQAAcAAAADAAAAAAAQAAgAAAACAAAAAAAQAAkAAAABAAAAAAARAAMAAAACAAAAAAARAAQAAAABAAAAAAARAAUAAAAAAAAAAAARAAYAAAAFAAAAAAARAAcAAAAEAAAAAAARAAgAAAADAAAAAAARAAkAAAACAAAAAAASAAMAAAADAAAAAAASAAQAAAACAAAAAAASAAUAAAABAAAAAAASAAYAAAAAAAAAAAASAAcAAAAFAAAAAAASAAgAAAAEAAAAAAASAAkAAAADAAAAAAA=")
+
+[node name="Wall" type="TileMapLayer" parent="Environment"]
+z_index = -4
+tile_set = ExtResource("Tile")
+tile_map_data = PackedByteArray("AAABAAEAAAAEAAEAAAABAAIAAAABAAEAAAACAAEAAAAFAAEAAAACAAIAAAACAAEAAAADAAEAAAAAAAEAAAADAAIAAAADAAEAAAAEAAEAAAABAAEAAAAEAAIAAAAEAAEAAAAFAAEAAAACAAEAAAAFAAIAAAAFAAEAAAAGAAEAAAADAAEAAAAGAAIAAAAAAAEAAAAHAAEAAAAEAAEAAAAHAAIAAAABAAEAAAAIAAEAAAAFAAEAAAAIAAIAAAACAAEAAAAJAAEAAAAAAAEAAAAJAAIAAAADAAEAAAAKAAEAAAABAAEAAAAKAAIAAAAEAAEAAAALAAEAAAACAAEAAAALAAIAAAAFAAEAAAAMAAEAAAADAAEAAAAMAAIAAAAAAAEAAAANAAEAAAAEAAEAAAANAAIAAAABAAEAAAAOAAEAAAAFAAEAAAAOAAIAAAACAAEAAAAPAAEAAAAAAAEAAAAPAAIAAAADAAEAAAAQAAEAAAABAAEAAAAQAAIAAAAEAAEAAAARAAEAAAACAAEAAAARAAIAAAAFAAEAAAASAAEAAAADAAEAAAASAAIAAAAAAAEAAAA=")
+
+[node name="WallSkirting" type="TileMapLayer" parent="Environment"]
+z_index = -4
+tile_set = ExtResource("Tile")
+tile_map_data = PackedByteArray("AAABAAMAAAABAAIAAAACAAMAAAACAAIAAAADAAMAAAADAAIAAAAEAAMAAAAEAAIAAAAFAAMAAAAFAAIAAAAGAAMAAAAAAAIAAAAHAAMAAAABAAIAAAAIAAMAAAACAAIAAAAJAAMAAAADAAIAAAAKAAMAAAAEAAIAAAALAAMAAAAFAAIAAAAMAAMAAAAAAAIAAAANAAMAAAABAAIAAAAOAAMAAAACAAIAAAAPAAMAAAADAAIAAAAQAAMAAAAEAAIAAAARAAMAAAAFAAIAAAASAAMAAAAAAAIAAAA=")
+
+[node name="BoundaryTrim" type="TileMapLayer" parent="Environment"]
+z_index = -1
+tile_set = ExtResource("Tile")
+tile_map_data = PackedByteArray("AAABAAAAAAAIAAAAAAACAAAAAAAIAAAAAAADAAAAAAAIAAAAAAAEAAAAAAAIAAAAAAAFAAAAAAAIAAAAAAAGAAAAAAAIAAAAAAAHAAAAAAAIAAAAAAAIAAAAAAAIAAAAAAAJAAAAAAAIAAAAAAAKAAAAAAAIAAAAAAALAAAAAAAIAAAAAAAMAAAAAAAIAAAAAAANAAAAAAAIAAAAAAAOAAAAAAAIAAAAAAAPAAAAAAAIAAAAAAAQAAAAAAAIAAAAAAARAAAAAAAIAAAAAAASAAAAAAAIAAAAAAAAAAEAAAAIAAEAAAATAAEAAAAIAAEAAAAAAAIAAAAJAAEAAAATAAIAAAAJAAEAAAAAAAMAAAAHAAEAAAATAAMAAAAHAAEAAAAAAAQAAAAIAAEAAAATAAQAAAAIAAEAAAAAAAUAAAAJAAEAAAATAAUAAAAJAAEAAAAAAAYAAAAHAAEAAAATAAYAAAAHAAEAAAAAAAcAAAAIAAEAAAATAAcAAAAIAAEAAAAAAAgAAAAJAAEAAAATAAgAAAAJAAEAAAAAAAkAAAAHAAEAAAATAAkAAAAHAAEAAAAAAAoAAAAHAAAAAAABAAoAAAAIAAAAAAACAAoAAAAJAAAAAAADAAoAAAAHAAAAAAAEAAoAAAAIAAAAAAAFAAoAAAAJAAAAAAAGAAoAAAAHAAAAAAAHAAoAAAAIAAAAAAAIAAoAAAAJAAAAAAALAAoAAAAJAAAAAAAMAAoAAAAHAAAAAAANAAoAAAAIAAAAAAAOAAoAAAAJAAAAAAAPAAoAAAAHAAAAAAAQAAoAAAAIAAAAAAARAAoAAAAJAAAAAAASAAoAAAAHAAAAAAATAAoAAAAIAAAAAAAJAAoAAAAGAAIAAAAKAAoAAAAHAAIAAAA=")
+
+
+[node name="AmberPool" type="Polygon2D" parent="Environment"]
+z_index = -2
+polygon = PackedVector2Array(35, 144, 129, 112, 218, 139, 254, 195, 232, 227, 141, 239, 55, 215)
+color = Color(0.92, 0.65, 0.32, 0.08)
+
+[node name="AmberPoolSmall" type="Polygon2D" parent="Environment"]
+z_index = -2
+polygon = PackedVector2Array(440, 130, 526, 97, 595, 129, 605, 211, 517, 229, 438, 194)
+color = Color(0.92, 0.65, 0.32, 0.10)
+
+[node name="MatLip" type="Polygon2D" parent="Environment"]
+z_index = -2
+polygon = PackedVector2Array(271, 304, 369, 304, 376, 323, 264, 323)
+color = Color(0.23, 0.24, 0.18, 0.96)
+
+[node name="WetMat" type="Polygon2D" parent="Environment"]
+z_index = -2
+polygon = PackedVector2Array(278, 302, 361, 302, 370, 322, 269, 322)
+color = Color(0.32, 0.32, 0.23, 0.95)
+
+[node name="DoorLight" type="Polygon2D" parent="Environment"]
+z_index = -2
+polygon = PackedVector2Array(296, 336, 344, 336, 358, 304, 282, 304)
+color = Color(0.43, 0.65, 0.64, 0.19)
+
+[node name="Furniture" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="StormWindowA" type="Sprite2D" parent="Furniture"]
+position = Vector2(235, 106)
+z_index = -1
+texture = ExtResource("Props")
+offset = Vector2(0, -41)
+region_enabled = true
+region_rect = Rect2(145, 84, 156, 82)
+region_filter_clip_enabled = true
+
+[node name="StormWindowB" type="Sprite2D" parent="Furniture"]
+position = Vector2(408, 106)
+z_index = -1
+texture = ExtResource("Props")
+offset = Vector2(0, -41)
+region_enabled = true
+region_rect = Rect2(145, 84, 156, 82)
+region_filter_clip_enabled = true
+
+[node name="LanternA" type="Sprite2D" parent="Furniture"]
+position = Vector2(110, 81)
+z_index = 0
+texture = ExtResource("Props")
+offset = Vector2(0, -12)
+region_enabled = true
+region_rect = Rect2(298, 0, 24, 23)
+region_filter_clip_enabled = true
+
+[node name="LanternB" type="Sprite2D" parent="Furniture"]
+position = Vector2(541, 84)
+z_index = 0
+texture = ExtResource("Props")
+offset = Vector2(0, -12)
+region_enabled = true
+region_rect = Rect2(298, 0, 24, 23)
+region_filter_clip_enabled = true
+
+[node name="BenchWest" type="Sprite2D" parent="Furniture"]
+position = Vector2(142, 163)
+z_index = 0
+texture = ExtResource("Props")
+offset = Vector2(0, -32)
+region_enabled = true
+region_rect = Rect2(105, 0, 133, 63)
+region_filter_clip_enabled = true
+
+[node name="BenchEast" type="Sprite2D" parent="Furniture"]
+position = Vector2(505, 172)
+z_index = 0
+texture = ExtResource("Props")
+offset = Vector2(0, -32)
+region_enabled = true
+region_rect = Rect2(105, 0, 133, 63)
+region_filter_clip_enabled = true
+
+[node name="ThermosTable" type="Sprite2D" parent="Furniture"]
+position = Vector2(318, 212)
+z_index = 0
+texture = ExtResource("Props")
+offset = Vector2(0, -38)
+region_enabled = true
+region_rect = Rect2(0, 0, 102, 76)
+region_filter_clip_enabled = true
+
+[node name="WetCoats" type="Sprite2D" parent="Furniture"]
+position = Vector2(71, 267)
+z_index = 0
+texture = ExtResource("Props")
+offset = Vector2(0, -38)
+region_enabled = true
+region_rect = Rect2(242, 0, 45, 76)
+region_filter_clip_enabled = true
+
+[node name="Counter" type="Sprite2D" parent="Furniture"]
+position = Vector2(560, 276)
+z_index = 0
+texture = ExtResource("Props")
+offset = Vector2(0, -39)
+region_enabled = true
+region_rect = Rect2(54, 82, 88, 78)
+region_filter_clip_enabled = true
+
+[node name="DryTowels" type="Sprite2D" parent="Furniture"]
+position = Vector2(93, 294)
+z_index = 0
+texture = ExtResource("Props")
+offset = Vector2(0, -21)
+region_enabled = true
+region_rect = Rect2(0, 82, 47, 42)
+region_filter_clip_enabled = true
+
+[node name="DepthTraveller" type="Node2D" parent="."]
+script = ExtResource("DepthPlayer")
+
+[node name="NPCs" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="TruckDriver" type="Node2D" parent="NPCs"]
+position = Vector2(418, 188)
+metadata/story_role = "Truck driver"
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/TruckDriver"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2208, 64, 96)
+region_filter_clip_enabled = true
+
+[node name="MopedRider" type="Node2D" parent="NPCs"]
+position = Vector2(204, 215)
+metadata/story_role = "Moped rider"
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/MopedRider"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 384, 64, 96)
+region_filter_clip_enabled = true
+
+[node name="MopedRiderTwo" type="Node2D" parent="NPCs"]
+position = Vector2(478, 223)
+metadata/story_role = "Moped rider"
+
+[node name="Sprite" type="Sprite2D" parent="NPCs/MopedRiderTwo"]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 2688, 64, 96)
+region_filter_clip_enabled = true
+
+[node name="Objectives" type="Node2D" parent="."]
+
+[node name="WeatherTalk" type="Marker2D" parent="Objectives"]
+position = Vector2(214, 232)
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+
+[node name="Arrival" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(320, 285)
+
+[node name="Exits" type="Node2D" parent="."]
+
+[node name="ToRoad" type="Marker2D" parent="Exits"]
+position = Vector2(320, 321)
+
+[node name="Collisions" type="Node2D" parent="."]
+
+[node name="North" type="StaticBody2D" parent="Collisions"]
+position = Vector2(320, 78)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/North"]
+shape = SubResource("North")
+
+[node name="Left" type="StaticBody2D" parent="Collisions"]
+position = Vector2(16, 204)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Left"]
+shape = SubResource("Left")
+
+[node name="Right" type="StaticBody2D" parent="Collisions"]
+position = Vector2(624, 204)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Right"]
+shape = SubResource("Right")
+
+[node name="SouthL" type="StaticBody2D" parent="Collisions"]
+position = Vector2(150, 327)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/SouthL"]
+shape = SubResource("SouthL")
+
+[node name="SouthR" type="StaticBody2D" parent="Collisions"]
+position = Vector2(490, 327)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/SouthR"]
+shape = SubResource("SouthR")
+
+[node name="BenchLeft" type="StaticBody2D" parent="Collisions"]
+position = Vector2(142, 155)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/BenchLeft"]
+shape = SubResource("BenchLeft")
+
+[node name="BenchRight" type="StaticBody2D" parent="Collisions"]
+position = Vector2(505, 161)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/BenchRight"]
+shape = SubResource("BenchRight")
+
+[node name="TeaTable" type="StaticBody2D" parent="Collisions"]
+position = Vector2(318, 201)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/TeaTable"]
+shape = SubResource("TeaTable")
+
+[node name="Cabinet" type="StaticBody2D" parent="Collisions"]
+position = Vector2(560, 263)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Cabinet"]
+shape = SubResource("Cabinet")
+
+[node name="Coats" type="StaticBody2D" parent="Collisions"]
+position = Vector2(71, 261)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Coats"]
+shape = SubResource("Coats")
+
+[node name="Threshold" type="StaticBody2D" parent="Collisions"]
+position = Vector2(320, 346)
+
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Threshold"]
+shape = SubResource("Threshold")

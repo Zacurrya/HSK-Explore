@@ -87,7 +87,7 @@
   "road_jingdezhen": {
     "area": "road_jingdezhen",
     "room": "Huangshan foothills",
-    "objective": "Ride towards Jingdezhen",
+    "objective": "Pull over at the shelter door",
     "target": [
       500,
       270
@@ -100,20 +100,18 @@
       60,
       272
     ],
+    "arrivals": {"road_jingdezhen_shelter": [500, 286]},
     "marker": "Objectives/RainShelter",
     "scenery": "ridge"
   },
   "road_jingdezhen_shelter": {
-    "area": "road_jingdezhen",
+    "area": "jingdezhen_rain_interior",
     "room": "Rain shelter · Huangshan road",
-    "objective": "Take cover and wait for the rain to ease",
-    "target": [
-      870,
-      270
-    ],
-    "next": "ceramics_district",
-    "intro": [
-      ["say", "MOPED RIDER", "The road is all rain now. I was going to Jingdezhen too. Let's wait here."],
+    "objective": "Talk to the waiting riders",
+    "target": [214, 232],
+    "next": "road_jingdezhen_departure",
+    "beats": [
+      ["say", "MOPED RIDER", "The road is all rain now. I was going to Jingdezhen too. The bench is dry. Let's wait here."],
       ["words", "下雨"],
       ["line", "YOU", ["今天", "下雨"], "today · rain", "It's raining today."],
       ["if_known", "天气", [["say", "TRUCK DRIVER", "今天天气好不好？"]]],
@@ -121,26 +119,29 @@
       ["say", "TRUCK DRIVER", "We can wait here. Jingdezhen is close."],
       ["order", "It's raining today.", ["今天", "下雨"], "下雨"],
       ["order", "The weather is very cold.", ["天气", "很", "冷"], "冷"],
-      ["thought", "The road glistens under the shelter. The truck driver checks the hills while the moped rider warms their hands."]
+      ["thought", "Drops trickle down the window. The truck driver checks the hills while the moped rider warms their hands. The rain has eased enough to ride again."]
     ],
-    "beats": [],
     "chapter": 6,
     "road": false,
-    "spawn": [
-      500,
-      270
-    ],
+    "arrival": "SpawnPoints/Arrival",
+    "marker": "Objectives/WeatherTalk"
+  },
+  "road_jingdezhen_departure": {
+    "area": "road_jingdezhen",
+    "room": "Huangshan foothills",
+    "objective": "Ride onward to Jingdezhen",
+    "target": [870, 270],
+    "next": "ceramics_district",
+    "beats": [],
+    "chapter": 6,
+    "road": true,
     "arrival": "SpawnPoints/RainShelterArrival",
     "exits": [
-      {
-        "to": "ceramics_district",
-        "x": 870,
-        "y": 270
-      }
+      {"to": "road_jingdezhen_shelter", "x": 500, "y": 270},
+      {"to": "ceramics_district", "x": 870, "y": 270}
     ],
     "marker": "Objectives/Next",
-    "scenery": "ridge",
-    "shelter": true
+    "scenery": "ridge"
   },
   "road_wuhan": {
     "area": "road_wuhan",

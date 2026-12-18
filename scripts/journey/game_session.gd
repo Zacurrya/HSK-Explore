@@ -227,6 +227,8 @@ func _start_road_rain() -> void:
 	# Use the existing shared rain setup: it owns both the looped rain SFX and
 	# the rain music bed, and is also used by the opening arrival scene.
 	_start_rain()
+	if not rain_audio.playing:
+		rain_audio.play()
 
 func _clear() -> void:
 	_dismiss_tao_alert()

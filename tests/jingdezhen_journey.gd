@@ -2,7 +2,7 @@ extends SceneTree
 ## Test the actual world, foot solver, dialogue cards and transitions in a fresh profile.
 ## JINGDEZHEN_CONTROL=tap|keys|stick. Add JINGDEZHEN_UNSEEN=1 to test a fresh book.
 ## PUDONG_TEST=1 XDG_DATA_HOME=$(mktemp -d) godot --headless --script tests/jingdezhen_journey.gd
-const ROOMS := ["road_jingdezhen","road_jingdezhen_shelter","ceramics_district","porcelain_workshop","porcelain_showroom","jingdezhen_lunch_shop","kiln_courtyard","road_wuhan","optics_valley_pedestrian_street"]
+const ROOMS := ["road_jingdezhen","road_jingdezhen_shelter","road_jingdezhen_departure","ceramics_district","porcelain_workshop","porcelain_showroom","jingdezhen_lunch_shop","kiln_courtyard","road_wuhan","optics_valley_pedestrian_street"]
 const ANSWERS := {"showroom_customer":"看","tool_keeper":"水","ceramic_customer":"茶","lunch_cook":"三","apprentice":"碗"}
 var game
 var stick
@@ -22,7 +22,7 @@ func _check(ok: bool, note: String) -> void:
 		push_error(note)
 
 func _arrival_position(room: String) -> Vector2:
-	var marker := "RainShelterArrival" if room=="road_jingdezhen_shelter" else "Arrival"
+	var marker := "RainShelterArrival" if room=="road_jingdezhen_departure" else "Arrival"
 	return game.art.locations.current.get_node("SpawnPoints/"+marker).position
 
 func _button(text: String) -> bool:
@@ -100,7 +100,7 @@ func _audit_room(room: String) -> void:
 	_check(game.art.feet.is_equal_approx(arrived),room+": fresh arrival")
 	_check(game.art.riding_moped==bool(game.chapter.data.get("road",false)),room+": vehicle state")
 	_step(room)
-	if room == "road_jingdezhen_shelter":
+	if room == "road_jingdezhen":
 		var wet := host.current.get_node("Environment/WetPuddles") as TileMapLayer
 		var index: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/art/tilesets/jingdezhen_rain_shelter_index.json"))
 		var puddles: Array = index.families.filter(func(family): return family.name == "puddle")[0].cells
@@ -169,17 +169,17 @@ func _transfer(index: int, backwards: bool) -> void:
 		if shelter_marker!=null:
 			goal = game.art.locations.dialogue_position(shelter_marker)
 	elif here=="road_jingdezhen_shelter":
-		var next_marker := game.art.locations.current.get_node_or_null("Objectives/Next") as Marker2D
-		_check(next_marker!=null,"Shelter must author the ceramics exit marker")
-		if next_marker!=null:
-			goal = next_marker.position
+		if not _go(goal,25):return
+		game._interact()
+		await _finish_rain_shelter_intro()
+		goal = game.art.locations.current.get_node("Exits/ToRoad").position
 	if not _go(goal,31):
 		return
 	if not backwards and here in ["road_jingdezhen","road_jingdezhen_shelter"]:
 		var route: PackedVector2Array = game.art.locations.authored_walk_path(game.art.feet,goal,game.player_motion.standing_footing())
 		_check(not route.is_empty() and route[-1].distance_to(goal)<32,here+": authored marker is walkable")
 	if here=="road_jingdezhen_shelter" and not backwards:
-		_check(game.chapter.near_exit()==dest,"Shelter objective routes to ceramics")
+		_check(game.chapter.near_exit()==dest,"Shelter door returns to the same rainy road")
 	if backwards:
 		_check(game.chapter.near_exit()==dest,here+": reverse route")
 	game._interact()
@@ -201,8 +201,6 @@ func _transfer(index: int, backwards: bool) -> void:
 		await game.chapter.station_arrival_view.finished
 		await create_timer(.7).timeout
 	_check(game.chapter.stage==dest,"Failed to transfer from "+here+" to "+dest)
-	if here=="road_jingdezhen" and game.chapter.stage=="road_jingdezhen_shelter":
-		await _finish_rain_shelter_intro()
 	if game.chapter.stage==dest and backwards:
 		var spawn: Vector2 = game.art.locations.current.get_node("SpawnPoints/FromNext").position
 		_check(game.art.feet==spawn,"Return spawn at "+dest)
@@ -256,16 +254,16 @@ func _test() -> void:
 		game.chapter.hud()
 		_check(game.chapter.stage==room and game.art.feet==_arrival_position(room),room+": old save")
 	game.chapter.enter(ROOMS[0])
-	for i in range(8):
+	for i in range(9):
 		if game.chapter.stage!=ROOMS[i]:
 			break
 		print("Chapter 6: "+ROOMS[i])
 		_audit_room(ROOMS[i])
-		if i in [2,3,4,5,6]:
+		if i in [3,4,5,6,7]:
 			await _practice()
 		if not game.walking:
 			break
-		if i in [3,4,5,6]:
+		if i in [4,5,6,7]:
 			await _transfer(i,true)
 			if game.chapter.stage!=ROOMS[i-1]:
 				break
