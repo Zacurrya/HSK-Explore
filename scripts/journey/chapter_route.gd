@@ -517,7 +517,9 @@ func walk_through(before: Vector2, after: Vector2) -> bool:
 	if game==null or not is_instance_valid(game.art.locations.current):return false
 	var room: Node2D = game.art.locations.current
 	if not active:
-		if game.art.room=="S03" and game.art.cleared and after.y<before.y:
+		if game.art.room=="S03" and game.art.cleared:
+			# Let players already against the wall align sideways into the
+			# actual opening. The narrow authored zone still rejects the wall.
 			var exit := room.get_node_or_null("Exits/ToMezzanine") as Marker2D
 			if exit and Threshold.crossed(room,exit,before,after):
 				game._descend()

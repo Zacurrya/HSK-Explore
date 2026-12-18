@@ -71,6 +71,18 @@ func cross_native(at: Vector2, key: String, target_room: String) -> bool:
 	if not check(game.art.room==target_room and not game.fade.busy,"expected %s after fade, saw %s (busy=%s)" % [target_room,game.art.room,game.fade.busy]):return false
 	return true
 
+func approach_off_axis(side: String, x: float) -> bool:
+	Input.action_press(side)
+	for frame in 30:
+		game._process(1.0/60.0)
+		if absf(game.art.feet.x-x)<2:break
+	Input.action_release(side)
+	Input.action_press("ui_up")
+	for frame in 35:game._process(1.0/60.0)
+	Input.action_release("ui_up")
+	return check(not game.fade.busy and game.art.room=="S03" and absf(game.art.feet.x-x)<2 and game.art.feet.y<=167,"The wall beside the exit allowed a crossing: "+str(game.art.feet))
+
+
 func _run() -> void:
 	if not check(OS.get_environment("PUDONG_TEST")=="1" and not FileAccess.file_exists("user://pudong_words.cfg"),"Run with a disposable, fresh user directory."):return
 	root.content_scale_size=Vector2i(640,360)
@@ -104,7 +116,16 @@ func _run() -> void:
 	if not check(not game._near() and not game.action.visible,"a manual prompt is still visible at the upper edge"):return
 	if not await cross_native(Vector2(0,112), "ui_left", "S03"):return
 	if not check(game.art.cleared and game.stop==passport_stop and game.card==game.current.cards.size() and game.book.checkpoint()==passport_stop,"backtracking reopened the passport exam or changed its checkpoint"):return
-	if not await cross_native(passport_gate, "ui_up", "day_balcony"):return
+	if phone:
+		if not await cross_native(passport_gate, "ui_up", "day_balcony"):return
+	else:
+		# At either off-axis wall, holding Up alone must not open it. Finding
+		# the opening sideways should work without having to first step back.
+		if not approach_off_axis("ui_left",2148):return
+		if not await cross_native(passport_gate, "ui_right", "day_balcony"):return
+		if not await cross_native(Vector2(0,112), "ui_left", "S03"):return
+		if not approach_off_axis("ui_right",2208):return
+		if not await cross_native(passport_gate, "ui_left", "day_balcony"):return
 	if eligibility!="unready":
 		# Spoken prerequisites as learned in the prior campaign; no reading score.
 		game.book.learn("人")
