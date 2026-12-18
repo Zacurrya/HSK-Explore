@@ -353,29 +353,37 @@ color = Color(0.62, 0.68, 0.65, 1)
 
 [node name="PickupBoard" type="Label" parent="Environment" unique_id=429204293]
 offset_left = 345.0
-offset_top = 168.0
-offset_right = 500.0
+offset_top = 165.0
+offset_right = 484.0
 offset_bottom = 180.0
 theme_override_colors/font_color = Color(0.97, 0.91, 0.71, 1)
-theme_override_fonts/font = ExtResource("PixelFont")
-theme_override_font_sizes/font_size = 9
-text = "SOUTH SQUARE • PICK-UP"
+theme_override_fonts/font = ExtResource("CjkFont")
+theme_override_font_sizes/font_size = 11
+text = "网约车  ·  RIDE-HAIL"
 horizontal_alignment = 1
 
 [node name="ArrivalDisplayText" type="Label" parent="Environment" unique_id=454152798]
 offset_left = 488.0
-offset_top = 165.0
-offset_right = 548.0
+offset_top = 166.0
+offset_right = 551.0
 offset_bottom = 180.0
 theme_override_colors/font_color = Color(0.49, 0.88, 0.72, 1)
-theme_override_fonts/font = ExtResource("PixelFont")
-theme_override_font_sizes/font_size = 7
-text = "A 01    B 02"
+theme_override_fonts/font = ExtResource("CjkFont")
+theme_override_font_sizes/font_size = 10
+text = "A区  ·  BAY A"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="QueueRail" type="ColorRect" parent="Environment" unique_id=1801313219]
 offset_left = 350.0
+offset_top = 215.0
+offset_right = 427.0
+offset_bottom = 218.0
+mouse_filter = 2
+color = Color(0.75, 0.79, 0.73, 1)
+
+[node name="QueueRailEast" type="ColorRect" parent="Environment"]
+offset_left = 471.0
 offset_top = 215.0
 offset_right = 621.0
 offset_bottom = 218.0
@@ -384,6 +392,14 @@ color = Color(0.75, 0.79, 0.73, 1)
 
 [node name="QueueRailLower" type="ColorRect" parent="Environment" unique_id=1655290260]
 offset_left = 350.0
+offset_top = 225.0
+offset_right = 427.0
+offset_bottom = 227.0
+mouse_filter = 2
+color = Color(0.43, 0.51, 0.51, 1)
+
+[node name="QueueRailLowerEast" type="ColorRect" parent="Environment"]
+offset_left = 471.0
 offset_top = 225.0
 offset_right = 621.0
 offset_bottom = 227.0
@@ -407,9 +423,9 @@ mouse_filter = 2
 color = Color(0.77, 0.79, 0.72, 1)
 
 [node name="QueuePost3" type="ColorRect" parent="Environment" unique_id=956324725]
-offset_left = 454.0
+offset_left = 471.0
 offset_top = 214.0
-offset_right = 457.0
+offset_right = 474.0
 offset_bottom = 229.0
 mouse_filter = 2
 color = Color(0.77, 0.79, 0.72, 1)
@@ -431,42 +447,22 @@ mouse_filter = 2
 color = Color(0.77, 0.79, 0.72, 1)
 
 [node name="PickupBayA" type="ColorRect" parent="Environment" unique_id=1370135791]
-offset_left = 370.0
-offset_top = 246.0
-offset_right = 433.0
-offset_bottom = 258.0
-mouse_filter = 2
-color = Color(0.16, 0.41, 0.49, 0.85)
-
-[node name="PickupBayB" type="ColorRect" parent="Environment" unique_id=907405759]
-offset_left = 445.0
-offset_top = 246.0
-offset_right = 508.0
-offset_bottom = 258.0
+offset_left = 357.0
+offset_top = 247.0
+offset_right = 529.0
+offset_bottom = 257.0
 mouse_filter = 2
 color = Color(0.16, 0.41, 0.49, 0.85)
 
 [node name="BayA" type="Label" parent="Environment" unique_id=957566270]
-offset_left = 370.0
-offset_top = 246.0
-offset_right = 433.0
-offset_bottom = 258.0
+offset_left = 357.0
+offset_top = 244.0
+offset_right = 529.0
+offset_bottom = 257.0
 theme_override_colors/font_color = Color(0.98, 0.96, 0.85, 1)
 theme_override_fonts/font = ExtResource("PixelFont")
-theme_override_font_sizes/font_size = 8
+theme_override_font_sizes/font_size = 9
 text = "A"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="BayB" type="Label" parent="Environment" unique_id=1333724926]
-offset_left = 445.0
-offset_top = 246.0
-offset_right = 508.0
-offset_bottom = 258.0
-theme_override_colors/font_color = Color(0.98, 0.96, 0.85, 1)
-theme_override_fonts/font = ExtResource("PixelFont")
-theme_override_font_sizes/font_size = 8
-text = "B"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -561,6 +557,9 @@ position = Vector2(550, 237)
 
 [node name="station_rank" type="Marker2D" parent="Objectives" unique_id=581669994]
 position = Vector2(572, 237)
+
+[node name="TaxiPickup" type="Marker2D" parent="Objectives"]
+position = Vector2(451, 246)
 
 [node name="Exits" type="Node2D" parent="." unique_id=1137242585]
 

@@ -1,5 +1,7 @@
 extends RefCounted
 ## Local station services. The PIN is a memory exercise, never a mastery score.
+const CAB_ROLL_SECONDS := 2.45
+const CURB_MARKER := "Objectives/TaxiPickup"
 const SECTION := "visited_suzhou"
 const ENTRANCE := preload("res://assets/art/cinematics/suzhou/pingjiang_entrance.png")
 var pin := ""
@@ -79,17 +81,43 @@ func _toggle(g) -> void:
 	Sound.play("gate")
 	g._note("LOCKER A12","Suitcase stored. Return here to collect it." if store else "Unlocked. I have my suitcase again.",g.chapter.hud)
 
+# Hold the called car at the scene-authored curb until the player boards.
+# A request is local to this visit; chapter entry resets day.pose.
+static func draw_cab(canvas, elapsed: float) -> void:
+	# Author one kerb point: the rear passenger door stops just below it.
+	var curb: Vector2 = canvas.location_point(CURB_MARKER,Vector2.INF)
+	if not curb.is_finite():return
+	var x := roundf(lerpf(-170.0,curb.x-84.0,smoothstep(0.0,CAB_ROLL_SECONDS,elapsed)))
+	var corner := Vector2(x,curb.y-2.0)
+	canvas.draw_texture(preload("res://assets/art/vehicles/shanghai_cab.png"),corner)
+	canvas.draw_string(preload("res://assets/art/ui/fonts/noto_sc.otf"),corner+Vector2(69,12),"TAXI",HORIZONTAL_ALIGNMENT_LEFT,-1,6,Color("#213449"))
+
+func cab_called(g) -> bool:
+	return g.art.room=="day_station_rank" and g.art.day.pose=="taxi"
+
+func boarding_point(g) -> Vector2:
+	return g.art.location_point(CURB_MARKER,Vector2.INF)
+
+func near_cab(g) -> bool:
+	return cab_called(g) and g.art.elapsed-g.art.day.started>=CAB_ROLL_SECONDS and g.art.feet.distance_to(boarding_point(g))<26
+
 func book_taxi(g) -> void:
 	_screen(g,"PICK-UP")
-	g._label("South Square · Ride-hail\n↓\nPingjiang Road\nSouth entrance",Rect2(217,69,206,123),14)
-	g._button("Request car",Rect2(229,222,182,32),travel.bind(g,true),true)
+	g._label("Pick-up: Bay A at the curb\n↓\nPingjiang Road\nSouth entrance",Rect2(217,69,206,123),14)
+	if cab_called(g):
+		g._button("Back to Bay A",Rect2(229,222,182,32),g.chapter.hud,true)
+	else:
+		g._button("Request car",Rect2(229,222,182,32),_call_cab.bind(g),true)
+
+func _call_cab(g) -> void:
+	g.art.day.started = g.art.elapsed
+	g.art.day.pose = "taxi"
+	g.current.objective = "Meet your car at Bay A"
+	g.chapter.hud()
 
 func travel(g, taxi: bool) -> void:
+	if taxi and not near_cab(g):return
 	g._clear()
-	if taxi:
-		g.art.day.started = g.art.elapsed
-		g.art.day.pose = "taxi"
-		await g.get_tree().create_timer(2.9).timeout
 	var target: String = "together" if g.chapter.suzhou.visited("reunited") else g.chapter.data.next
 	if not taxi:
 		g.chapter._transition(target)

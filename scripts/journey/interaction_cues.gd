@@ -50,6 +50,7 @@ static func paint(canvas:CanvasItem, at:Vector2, heading:int) -> void:
 static func campaign_target(g) -> Vector2:
 	var a=g.art
 	if not g.walking or not a.show_prompts or a.story_npc or not g.checkpoint.boss.is_empty() or a.marker<=0 or a.room in a.hongqiao.dining.ROOMS:return Vector2.INF
+	if g.chapter.arrival.cab_called(g):return g.chapter.arrival.boarding_point(g)
 	if a.room in a.reader.ROOMS:
 		if a.reader.state in ["machine","ticket"]:return a.reader.target(a)
 		if a.room=="S09-metro" and a.reader.state=="open":

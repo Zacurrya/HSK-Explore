@@ -5,6 +5,7 @@ const RIDES := preload("res://assets/art/characters/story/lin_tao_rides.png")
 const WATERFRONT := preload("res://assets/art/props/waterfront.png")
 const PLATES := preload("res://assets/art/backgrounds/jiangnan.png")
 const HSR := preload("res://assets/art/props/high_speed_rail.png")
+const StationArrival := preload("res://scripts/chapter_03_suzhou/station_arrival.gd")
 const ExpressWindow := preload("res://scripts/chapter_03_suzhou/express_window.gd")
 var walks := preload("res://scripts/chapter_03_suzhou/district_navigation.gd").new()
 var district := preload("res://scripts/chapter_03_suzhou/district_art.gd").new()
@@ -46,7 +47,7 @@ func draw(a) -> void:
 		"day_station_rank":
 			a.layout_chunk("suzhou_station_rank",station_rank_layout.bind(a))
 			if pose=="taxi":
-				a.RainyArrival.cab(a,time+1.65)
+				StationArrival.draw_cab(a,time)
 			return
 		"day_suzhou_waiting_room","day_suzhou_information":
 			return # Native editor-authored station service rooms.

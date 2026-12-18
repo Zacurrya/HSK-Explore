@@ -193,7 +193,12 @@ func _arrival() -> void:
 	await _snap("booking")
 	_press("Request car")
 	await create_timer(2.65).timeout
+	assert(g.walking and route.stage=="station_rank")
+	assert(not route.arrival.near_cab(g),"Requesting from the phone did not mean boarding at the station door")
+	g.art.feet=route.arrival.boarding_point(g)
+	assert(route.arrival.near_cab(g))
 	await _snap("taxi")
+	g._interact()
 	await create_timer(1.1).timeout
 	await _snap("shot")
 	_press("Continue")

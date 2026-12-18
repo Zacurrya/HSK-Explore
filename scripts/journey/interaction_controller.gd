@@ -20,7 +20,7 @@ func _near_janitor() -> bool:
 func _near() -> bool:
 	if game.chapter.ExpressTrip.authored(game):
 		return game.chapter.ExpressTrip.near(game)!=""
-	if game.chapter.near_resident():return true
+	if game.chapter.near_resident() or game.chapter.arrival.near_cab(game):return true
 	if game.art.room=="day_pearl_deck" and game.chapter.active and game.chapter.PEARL_GATE.at_window(game):
 		return true
 	if _near_janitor():
@@ -122,7 +122,8 @@ func _update_interaction() -> void:
 		heading.get_parent().position.x = 32 if heading.visible else 12
 	if game.action.visible:
 		var verb := "Interact"
-		if game.chapter.near_resident():
+		if game.chapter.arrival.near_cab(game):verb="Board taxi"
+		elif game.chapter.near_resident():
 			verb="Talk"
 		elif instrument_slot >= 0:verb = instrument.action_text(instrument_slot)
 		elif not game.checkpoint.object_word.is_empty():

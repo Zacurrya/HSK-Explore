@@ -392,6 +392,9 @@ func near_exit() -> String:
 	return ""
 
 func interact() -> void:
+	if arrival.near_cab(game):
+		arrival.travel(game,true)
+		return
 	if stage=="road_jingdezhen" and data.get("next","")=="road_jingdezhen_shelter":
 		var shelter_marker := game.art.locations.current.get_node_or_null("Objectives/RainShelter") as Marker2D
 		if shelter_marker == null:
