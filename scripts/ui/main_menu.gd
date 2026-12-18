@@ -1,6 +1,9 @@
 extends Control
 ## Static menu layout is baked in main_menu.tscn. Only behaviour belongs here.
 const Journey := preload("res://scenes/shared/journey.tscn")
+const Onward := preload("res://scripts/journey/beyond_wuhan.gd")
+const SOUND_ON := preload("res://assets/art/ui/sound_on.png")
+const SOUND_OFF := preload("res://assets/art/ui/sound_off.png")
 var book := preload("res://scripts/journey/word_book.gd").new()
 var opening := false
 var voice_settings := ConfigFile.new()
@@ -18,7 +21,14 @@ const SHOTS := [
 	["huangshan","Huangshan","Above the sea of clouds","252d46","ffe1ad"],
 	["jingdezhen","Jingdezhen","Fire in the porcelain kiln","271f31","ffd0a2"],
 	["wuhan","Wuhan","From Snake Hill at sunset","34223a","ffcd89"],
+	["zhangjiajie","Zhangjiajie","Yuanjiajie overlook","203a37","e0e7ae"],
+	["chongqing","Chongqing","Hongyadong at dusk","302139","ffc98a"],
 ]
+const ONWARD_PLATES := {
+	8: "res://assets/art/cinematics/zhangjiajie/yuanjiajie_painted_overlook.png",
+	9: "res://assets/art/cinematics/chongqing/hongyadong_dusk.png",
+}
+const SCORED_CHAPTERS := 7
 var active_shot := 0
 
 @onready var menu: Control = $Menu
@@ -28,11 +38,8 @@ var active_shot := 0
 @onready var new_game_button: Button = $Menu/Buttons/NewGameButton
 @onready var fresh_button: Button = $Menu/Buttons/FreshNewGameButton
 @onready var words: Button = $Menu/Buttons/Actions/PracticeButton
-@onready var sound_button: Button = $Menu/Buttons/Actions/SoundButton
+@onready var sound_button: Button = $SoundButton
 @onready var voice_button: Button = $Menu/Buttons/Actions/VoiceButton
-@onready var reel: Control = $Menu/ChapterReel
-@onready var reel_previous: Button = $Menu/ChapterReel/Previous
-@onready var reel_next: Button = $Menu/ChapterReel/Next
 @onready var fallback_plate: Texture2D = $Panorama.texture
 @onready var clock: Label = $Clock
 @onready var music: Node = $Music
@@ -66,17 +73,15 @@ func _ready() -> void:
 	exit_button.pressed.connect(_exit_game)
 	var preview_button: Button = $Menu/Buttons/Actions/ScenePreviewButton
 	preview_button.pressed.connect(_open_scene_preview)
-	reel_previous.pressed.connect(_step_shot.bind(-1))
-	reel_next.pressed.connect(_step_shot.bind(1))
 	var start_button := continue_button if has_save else fresh_button
-	for control in [start_button,new_game_button,words,sound_button,voice_button,exit_button]:
-		control.focus_neighbor_right = control.get_path_to(reel_previous)
+	for control in [start_button,new_game_button,words,voice_button]:
+		control.focus_neighbor_right = control.get_path_to(sound_button)
 	exit_button.focus_neighbor_right = exit_button.get_path_to(preview_button)
 	preview_button.focus_neighbor_left = preview_button.get_path_to(exit_button)
-	preview_button.focus_neighbor_right = preview_button.get_path_to(reel_previous)
+	preview_button.focus_neighbor_right = preview_button.get_path_to(sound_button)
 	preview_button.focus_neighbor_top = preview_button.get_path_to(voice_button)
-	reel_previous.focus_neighbor_left = reel_previous.get_path_to(start_button)
-	reel_next.focus_neighbor_right = reel_next.get_path_to(start_button)
+	sound_button.focus_neighbor_left = sound_button.get_path_to(preview_button)
+	sound_button.focus_neighbor_top = sound_button.get_path_to(start_button)
 	cancel.pressed.connect(_cancel_new_game)
 	confirm.pressed.connect(_confirm_new_game)
 	overlay.hide()
@@ -93,23 +98,23 @@ func _menu_chapter() -> int:
 	if book.checkpoint()<0:
 		return 1
 	var explicit := int(book.file.get_value("book","chapter",0))
-	if explicit>=4 and explicit<=SHOTS.size():
-		return explicit
-	if explicit>SHOTS.size():
-		return SHOTS.size() # An older reserved theme never adds a playable chapter.
+	var arriving := Onward.pending_arrival(book)
+	if arriving != 0:
+		return arriving
+	var onward := Onward.number(book)
+	if onward != 0:
+		return onward
+	if explicit>=4:
+		return mini(explicit,SCORED_CHAPTERS) # Reserved integers alone do not unlock onward chapters.
 	if book.file.get_value("book","first_night_complete",false):
 		var saved: String = book.file.get_value("book","jiangnan","bed")
 		return 3 if saved in SUZHOU_STOPS else 2
 	return 2 if book.file.get_value("book","settled_in",false) else 1
 
-func _step_shot(direction: int) -> void:
-	if not opening and not overlay.visible and menu.visible:
-		_show_shot(posmod(active_shot-1+direction,SHOTS.size())+1)
-
 func _show_shot(chapter_id: int) -> void:
 	active_shot = clampi(chapter_id,1,SHOTS.size())
 	var entry: Array = SHOTS[active_shot-1]
-	var path := MENU_DIR+String(entry[0])+"_menu.png"
+	var path: String = ONWARD_PLATES.get(active_shot, MENU_DIR+String(entry[0])+"_menu.png")
 	var panorama: TextureRect = $Panorama
 	var shade := $Shade.material as ShaderMaterial
 	var accent := Color(String(entry[4]))
@@ -118,13 +123,10 @@ func _show_shot(chapter_id: int) -> void:
 	$Menu/Wordmark/Location.add_theme_color_override("font_color",accent)
 	$Menu/Wordmark/Explore.add_theme_color_override("font_color",accent)
 	$Menu/Wordmark/Accent.color = accent
-	$Menu/ChapterReel/Progress.text = "CHAPTER REEL  %02d / %02d" % [active_shot,SHOTS.size()]
-	$Menu/ChapterReel/Progress.add_theme_color_override("font_color",accent)
-	$Menu/ChapterReel/Place.text = entry[1]
-	$Menu/ChapterReel/Shot.text = entry[2]
+	$Menu/Wordmark/Location.text = "Chapter %d · %s" % [active_shot,entry[1]]
 	clock.tooltip_text = "China local time"
 	# Only load the active still. No hidden gameplay cameras or all-chapter
-	# preloads, and no autoplay that would change a user's selected shot.
+	# preloads, and no manual or automatic browsing.
 	var plate := load(path) as Texture2D if ResourceLoader.exists(path) else null
 	panorama.material = null
 	panorama.texture = plate if plate else fallback_plate
@@ -145,14 +147,19 @@ func _update_words() -> void:
 	words.text = "Practice   ·   %d due" % book.due().size() if not words.disabled else "Practice"
 
 func _toggle() -> void:
+	if opening or overlay.visible or not menu.visible:
+		return
 	Sound.toggle()
 	_sound_label()
 
 func _sound_label() -> void:
-	sound_button.text = "Sound   ·   Off" if AudioServer.is_bus_mute(0) else "Sound   ·   On"
+	var muted := AudioServer.is_bus_mute(0)
+	sound_button.icon = SOUND_OFF if muted else SOUND_ON
+	sound_button.tooltip_text = "Unmute sound" if muted else "Mute sound"
 
 func _review() -> void:
 	menu.hide()
+	sound_button.hide()
 	var reader := Journey.instantiate()
 	reader.book_only = true
 	reader.review_location = "Menu"
@@ -161,6 +168,8 @@ func _review() -> void:
 		reader.queue_free()
 		_update_words()
 		menu.show()
+		sound_button.show()
+		_sound_label()
 		words.grab_focus()
 	)
 	add_child(reader)
@@ -172,12 +181,11 @@ func _start(resume: bool) -> void:
 	Sound.play("page")
 	await music.fade_out(.32)
 	if resume:
-		var onward := preload("res://scripts/journey/beyond_wuhan.gd")
-		if onward.pending_arrival(book)!=0:
-			onward.begin_arrival(get_tree(),book,onward.pending_arrival(book))
+		if Onward.pending_arrival(book)!=0:
+			Onward.begin_arrival(get_tree(),book,Onward.pending_arrival(book))
 			return
-		if onward.number(book)!=0:
-			onward.go(get_tree(),book,onward.number(book))
+		if Onward.number(book)!=0:
+			Onward.go(get_tree(),book,Onward.number(book))
 			return
 		var trip := Journey.instantiate()
 		trip.resume = true
@@ -202,21 +210,21 @@ func _new_game() -> void:
 		return
 	previous_focus = get_viewport().gui_get_focus_owner()
 	buttons.hide()
-	reel.hide()
+	sound_button.hide()
 	overlay.show()
 	cancel.grab_focus()
 
 func _cancel_new_game() -> void:
 	overlay.hide()
 	buttons.show()
-	reel.show()
+	sound_button.show()
 	if is_instance_valid(previous_focus):
 		previous_focus.grab_focus()
 
 func _confirm_new_game() -> void:
 	overlay.hide()
 	buttons.show()
-	reel.show()
+	sound_button.show()
 	book.records.clear()
 	book.file.clear()
 	book.avatar = 0

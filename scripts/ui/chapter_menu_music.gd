@@ -1,5 +1,5 @@
 extends Node
-## Title-only score. Listen to the authored gallery chapter, not gameplay progress.
+## Title-only score. Listen to the current saved chapter selected by the title screen.
 const CUE_ROOT := "res://assets/audio/music/chapter_menu/"
 const CUES: PackedStringArray = ["pudong", "shanghai", "suzhou", "hangzhou", "huangshan", "jingdezhen", "wuhan"]
 const BASE_DB := -13.0
@@ -79,7 +79,7 @@ func _crossfade(chapter: int, seconds: float) -> void:
 func _mix(t: float, from: Dictionary, chapter: int) -> void:
 	for key: int in _voices:
 		var previous: float = from.get(key, 0.0)
-		# A constant-power blend avoids a dip, including on rapid reel changes.
+		# A constant-power blend avoids a dip, including when the current cue changes.
 		var target := 1.0 if key == chapter else 0.0
 		_set_gain(key, sqrt(lerpf(previous * previous, target, t)))
 

@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://jqdxkbdcrgde" path="res://assets/art/backgrounds/shanghai_menu.png" id="Sky"]
 [ext_resource type="Material" path="res://assets/art/ui/menu_sky_material.tres" id="SkyMaterial"]
 
-[ext_resource type="PackedScene" path="res://scenes/ui/chapter_reel_controls.tscn" id="ChapterReel"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/sound_on.png" id="SoundOn"]
 
 [node name="MainMenu" type="Control" unique_id=1395620980]
 texture_filter = 1
@@ -115,7 +115,7 @@ offset_right = 312.0
 offset_bottom = 142.0
 theme_override_colors/font_color = Color(1, 0.819608, 0.537255, 1)
 theme_override_font_sizes/font_size = 13
-text = "A Mandarin journey"
+text = "Chapter 1 · Pudong"
 
 [node name="Buttons" type="Control" parent="Menu" unique_id=727397935]
 anchors_preset = 0
@@ -166,43 +166,50 @@ offset_bottom = 252.0
 theme = ExtResource("Secondary")
 text = "Practice"
 
-[node name="SoundButton" type="Button" parent="Menu/Buttons/Actions" unique_id=448883605]
+[node name="VoiceButton" type="Button" parent="Menu/Buttons/Actions" unique_id=1879586474]
 layout_mode = 0
 offset_left = 40.0
 offset_top = 259.0
 offset_right = 202.0
 offset_bottom = 286.0
 theme = ExtResource("Secondary")
-text = "Sound   ·   On"
+text = "Voice   ·   Female"
 
-[node name="VoiceButton" type="Button" parent="Menu/Buttons/Actions" unique_id=1879586474]
+[node name="ExitButton" type="Button" parent="Menu/Buttons/Actions"]
 layout_mode = 0
 offset_left = 40.0
 offset_top = 293.0
 offset_right = 202.0
 offset_bottom = 320.0
 theme = ExtResource("Secondary")
-text = "Voice   ·   Female"
-
-[node name="ExitButton" type="Button" parent="Menu/Buttons/Actions"]
-layout_mode = 0
-offset_left = 40.0
-offset_top = 327.0
-offset_right = 202.0
-offset_bottom = 354.0
-theme = ExtResource("Secondary")
 text = "Exit Game"
 
 [node name="ScenePreviewButton" type="Button" parent="Menu/Buttons/Actions"]
 layout_mode = 0
 offset_left = 212.0
-offset_top = 327.0
+offset_top = 293.0
 offset_right = 330.0
-offset_bottom = 354.0
+offset_bottom = 320.0
 theme = ExtResource("Secondary")
 text = "Scene preview"
 
-[node name="ChapterReel" parent="Menu" instance=ExtResource("ChapterReel")]
+[node name="SoundButton" type="Button" parent="." unique_id=448883605]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -56.0
+offset_top = -56.0
+offset_right = -12.0
+offset_bottom = -12.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("Secondary")
+icon = ExtResource("SoundOn")
+icon_alignment = 1
+tooltip_text = "Mute sound"
 
 [node name="Clock" type="Label" parent="." unique_id=668543658]
 layout_mode = 1

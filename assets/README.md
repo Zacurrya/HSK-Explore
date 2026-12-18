@@ -21,7 +21,7 @@ Use descriptive lowercase names with underscores. Keep the original source art a
 - `art/cinematics/arrival/shanghai_maglev_night.png` — night Maglev cinematic plate, also sampled for the train vocabulary card.
 - `art/characters/story/keeper_legacy.png` — small pixel sprite for the tea keeper, used by `scripts/journey/china_map_art.gd`.
 - `art/cinematics/arrival/a320_shadow.png` — retained because the original curriculum guide references it.
-- `art/ui/game_icon.png` — pixel-art application icon.
+- `art/ui/game_icon.png` — pixel-art application icon (Chinese gateway and open book).
 - `data/curriculum_act1.json` — rough Act 1 curriculum and dialogue guide; keep it as source reference and verify textbook-derived content before extending it.
 - `audio/music/` holds the scene music loops: `river_lights.wav` (flight), `music_night_gate_loop.wav`, `music_rain_loop.wav`, `music_maglev_loop.wav`, `music_riverside_loop.wav`, `music_arrival_loop.wav` and `canal_letters.ogg`. The superseded skyline loop is available in Git history; its name in the original curriculum guide is historical, not a runtime asset path.
 
@@ -33,7 +33,7 @@ Use descriptive lowercase names with underscores. Keep the original source art a
 
 ## Sound and navigation
 
-- The chapter reel uses seven original menu-only loops in `audio/music/chapter_menu/`; the selected shot controls the music and draft chapters have no theme. The flight keeps `audio/music/river_lights.wav` until landing or skip. Terminal and Maglev sequences retain their own music.
+- The main menu uses seven original menu-only loops in `audio/music/chapter_menu/`; the saved chapter controls the background and music. Onward chapters use their existing cinematic art and have no dedicated menu score. The flight keeps `audio/music/river_lights.wav` until landing or skip. Terminal and Maglev sequences retain their own music.
 - `audio/sfx/` contains short synthesized cues for the cabin chime, water pour, ticket reader, passing train, advancing dialogue and correct recall. The Sound autoload saves the mute setting in `user://sound.cfg`.
 - Continue resumes the current stop. Replay starts the flight again and preserves vocabulary history. Choosing a traveller starts a new route checkpoint.
 
