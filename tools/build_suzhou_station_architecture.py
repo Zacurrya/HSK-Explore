@@ -76,45 +76,8 @@ def exterior():
     s.save("SuzhouOldTownStationFacade",OUT/"suzhou_station_facade.tscn")
 
 
-def hall(style):
-    upper=style=="concourse"
-    h=160 if upper else 192
-    s=Set(height=h); b=s.box
-    b("StationHallShell",320,h/2,690,h+32,21,-30,"a5a799")
-    b("LimestoneBase",320,h-20,690,47,24,-5,"9fa99d")
-    b("CeilingFascia",320,22 if upper else 26,690,29,42,10,"535f60")
-    for x in (50,156,262,368,474,580):
-        b("RecessedCeilingLight"+str(x),x,17,79,6,11,29,"d0d5c1")
-    for x in (27,96,163,230,297,364,431,498,565,628):
-        bay(b,str(x),x,108 if upper else 106,55,69 if upper else 102,-5)
-    for x in (5,58,128,195,263,331,399,466,533,601,638):
-        b("InteriorPier"+str(x),x,103,8,126,18,8,"cdcec1")
-        b("InnerFace"+str(x),x+3,103,3,123,23,9,"9ea79b")
-    truss_y=51 if upper else 44
-    for x in range(0,640,64):
-        diag(b,"TrussUp"+str(x),x,truss_y+11,x+32,truss_y-11,4,23,"7a8b89")
-        diag(b,"TrussDown"+str(x),x+32,truss_y-11,x+64,truss_y+11,4,23,"adb8a7")
-    if upper:
-        door(b,"EastExit",560,135,119,73)
-    b("InteriorStoneSkirt",320,h-4,682,7,23,22,"6f8078")
-    s.save("SuzhouStationConcourse" if upper else "SuzhouStationServiceHall",
-           OUT / f"suzhou_station_{style}.tscn")
-
-
-def platform():
-    s=Set(height=128,transparent=True); b=s.box
-    for tag,x in (("West",96),("East",544)):
-        b("WingRecess"+tag,x,64,193,133,31,-4,"6b7981")
-        b("LimestoneWing"+tag,x,42,193,91,24,9,"b6b9ac")
-        for i, dx in enumerate((-62,0,62)):
-            bay(b,tag+str(i),x+dx,67,51,62,13)
-        b("WingRoofBeam"+tag,x,15,193,20,30,22,"525d63")
-        b("WingKickPlate"+tag,x,115,193,12,24,18,"85948d")
-    s.save("SuzhouStationPlatformWings",OUT/"suzhou_station_platform_wings.tscn")
-
-
 if __name__ == "__main__":
+    import sys
+    if sys.argv[1:] != ["--replace-exterior"]:
+        raise SystemExit("Usage: build_suzhou_station_architecture.py --replace-exterior (updates the South Square facade only)")
     exterior()
-    hall("concourse")
-    hall("service_hall")
-    platform()

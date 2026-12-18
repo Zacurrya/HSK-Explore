@@ -16,7 +16,7 @@ func _test() -> void:
 			"PlatformArchitecture": "suzhou_station_platform_wings",
 		},
 		"day_station_rank": {"StationEntrance": "suzhou_station_facade"},
-		"day_suzhou_information": {"ServiceHallArchitecture": "suzhou_station_service_hall"},
+		"day_suzhou_information": {"ServiceHallArchitecture": "suzhou_station_information_wall"},
 		"day_suzhou_waiting_room": {"ServiceHallArchitecture": "suzhou_station_service_hall"},
 	}
 	for key: String in sets:
@@ -25,11 +25,12 @@ func _test() -> void:
 		for name: String in sets[key]:
 			var architecture := host.current.get_node("Environment/" + name) as Node2D
 			assert(architecture.scene_file_path.ends_with("/" + sets[key][name] + ".tscn"))
-			assert(architecture.find_children("*", "MeshInstance3D").size() >= 30)
-			assert(architecture.find_children("*", "CollisionShape3D").is_empty())
-			assert(architecture.find_children("*", "TextureRect").is_empty())
-			var display := architecture.get_node("ViewportFrame") as SubViewportContainer
-			assert(display.mouse_filter == Control.MOUSE_FILTER_IGNORE)
+			if key=="day_station_rank":
+				assert(architecture.find_children("*", "MeshInstance3D").size() >= 30)
+				assert(architecture.get_node("ViewportFrame").mouse_filter==Control.MOUSE_FILTER_IGNORE)
+			else:
+				assert(architecture.find_children("*", "TileMapLayer").size()>=1)
+				assert(architecture.find_children("*", "Sprite2D").size()>=4)
 			var matches := 0
 			for node in recipes[key].nodes:
 				if node.name == name:
@@ -43,8 +44,17 @@ func _test() -> void:
 	assert(host.point("Exits/suzhou_station_locker",Vector2.ZERO) == Vector2(158,219))
 	assert(host.point("SpawnPoints/suzhou_station_station_rank",Vector2.ZERO) == Vector2(557,263))
 	assert(host.point("SpawnPoints/suzhou_station",Vector2.ZERO) == Vector2(75,520))
-	assert(host.region_rects("Walkable").size() == 4)
-	assert(host.current.has_node("Environment/Escalators"))
+	assert(host.region_rects("Walkable").size() == 3)
+	assert(host.current.has_node("Walkable/ArrivalPassage"))
+	var passage: Rect2 = host.region_rects("Walkable")[1]
+	for rect in host.region_rects("Walkable"):
+		if rect.has_point(Vector2(320,410)): passage = rect
+	assert(passage.has_point(Vector2(268,410)) and passage.has_point(Vector2(365,410)))
+	assert(not passage.has_point(Vector2(80,410)) and not passage.has_point(Vector2(545,410)))
+	host.select("day_suzhou_information")
+	var clerk=host.current.get_node("Environment/InformationClerk")
+	assert(clerk.position.y > host.current.get_node("Environment/InformationCounter").position.y)
+	assert(clerk.get_node("InteractionBubble").global_position+clerk.get_node("InteractionBubble").interaction_offset==host.point("Objectives/suzhou_information",Vector2.ZERO))
 	host.select("day_station_rank")
 	assert(host.point("Objectives/station_rank",Vector2.ZERO) == Vector2(572,237))
 	assert(host.point("Exits/station_rank_suzhou_station",Vector2.ZERO) == Vector2(216,218))

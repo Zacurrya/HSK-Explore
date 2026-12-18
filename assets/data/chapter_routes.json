@@ -1593,7 +1593,7 @@
   "suzhou_station": {
     "area": "day_suzhou_station",
     "room": "SUZHOU STATION",
-    "objective": "Take the escalator up to the exit • Lockers upstairs",
+    "objective": "Follow the arrival passage to South Square",
     "spawn": [
       75,
       520
@@ -1605,7 +1605,7 @@
     "intro": [
       [
         "thought",
-        "Tao’s pin is on Pingjiang Road. I’ll take the escalator up to the exit. I can leave my suitcase in the locker upstairs first."
+        "Tao’s pin is on Pingjiang Road. I’ll follow the arrival passage to South Square. There’s luggage storage in the hall if I need it."
       ],
       [
         "hanzi",
@@ -2814,7 +2814,7 @@
       [
         "say",
         "INFORMATION CLERK",
-        "Take the escalator up to the exit. The door on the right goes back to the platform."
+        "The right-hand door takes you back to the platform. From there, follow the central stairs to the arrivals hall. South Square is beyond the lockers."
       ],
       [
         "if_known",
@@ -2834,7 +2834,7 @@
       ]
     ],
     "host": "INFORMATION",
-    "repeat": "The exit is upstairs. The door on the right leads back to the platform.",
+    "repeat": "South Square is beyond the lockers in the arrivals hall. The right-hand door here leads back to the platform.",
     "next": "suzhou_station",
     "exits": [
       {

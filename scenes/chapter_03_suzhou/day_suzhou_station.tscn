@@ -1,10 +1,6 @@
 [gd_scene format=4 uid="uid://c5vkucwgbuqu6"]
 
 [ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="WalkingCast"]
-[ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
-[ext_resource type="Texture2D" uid="uid://blok1k1lt2wes" path="res://assets/art/props/suzhou_routes.png" id="R3"]
-[ext_resource type="TileSet" uid="uid://bonycuoh2pk3t" path="res://assets/tilesets/high_speed_rail.tres" id="R4"]
-[ext_resource type="Texture2D" uid="uid://cumedm54512k5" path="res://assets/art/props/hongqiao.png" id="R5"]
 
 [ext_resource type="PackedScene" path="res://scenes/chapter_03_suzhou/parts/suzhou_station_concourse.tscn" id="ConcourseArchitecture"]
 
@@ -16,49 +12,10 @@
 size = Vector2(596, 100)
 
 [sub_resource type="RectangleShape2D" id="Extra22"]
-size = Vector2(80, 216)
-
-[sub_resource type="RectangleShape2D" id="Extra23"]
-size = Vector2(84, 216)
+size = Vector2(176, 216)
 
 [sub_resource type="RectangleShape2D" id="Extra24"]
 size = Vector2(596, 64)
-
-[sub_resource type="AtlasTexture" id="Atlas37"]
-atlas = ExtResource("R3")
-region = Rect2(0, 0, 160, 128)
-
-[sub_resource type="AtlasTexture" id="BenchAtlas"]
-atlas = ExtResource("R5")
-region = Rect2(128, 192, 192, 64)
-
-[sub_resource type="AtlasTexture" id="PlantAtlas"]
-atlas = ExtResource("R5")
-region = Rect2(576, 192, 64, 64)
-
-[sub_resource type="AtlasTexture" id="Extra5"]
-atlas = ExtResource("R5")
-region = Rect2(640, 192, 256, 160)
-
-[sub_resource type="AtlasTexture" id="Extra12"]
-atlas = ExtResource("R5")
-region = Rect2(352, 320, 128, 32)
-
-[sub_resource type="AtlasTexture" id="Extra13"]
-atlas = ExtResource("R5")
-region = Rect2(352, 320, 128, 32)
-
-[sub_resource type="AtlasTexture" id="Extra14"]
-atlas = ExtResource("R5")
-region = Rect2(352, 320, 128, 32)
-
-[sub_resource type="AtlasTexture" id="Extra15"]
-atlas = ExtResource("R5")
-region = Rect2(352, 320, 128, 32)
-
-[sub_resource type="AtlasTexture" id="Extra16"]
-atlas = ExtResource("R5")
-region = Rect2(352, 320, 128, 32)
 
 [node name="DaySuzhouStation" type="Node2D" unique_id=1618906787]
 texture_filter = 1
@@ -76,21 +33,13 @@ collision_mask = 0
 [node name="Shape" type="CollisionShape2D" parent="Walkable/UpperConcourse" unique_id=1392090065]
 shape = SubResource("Extra21")
 
-[node name="UpEscalator" type="StaticBody2D" parent="Walkable" unique_id=400054050]
-position = Vector2(268, 404)
+[node name="ArrivalPassage" type="StaticBody2D" parent="Walkable" unique_id=400054050]
+position = Vector2(320, 404)
 collision_layer = 0
 collision_mask = 0
 
-[node name="Shape" type="CollisionShape2D" parent="Walkable/UpEscalator" unique_id=493188900]
+[node name="Shape" type="CollisionShape2D" parent="Walkable/ArrivalPassage" unique_id=493188900]
 shape = SubResource("Extra22")
-
-[node name="DownEscalator" type="StaticBody2D" parent="Walkable" unique_id=1872793659]
-position = Vector2(368, 404)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Walkable/DownEscalator" unique_id=1080469875]
-shape = SubResource("Extra23")
 
 [node name="LowerPlatform" type="StaticBody2D" parent="Walkable" unique_id=1245999356]
 position = Vector2(320, 512)
@@ -108,214 +57,10 @@ offset_bottom = 736.0
 mouse_filter = 2
 color = Color(0.145098, 0.203922, 0.282353, 1)
 
-[node name="ConcourseFloor" type="TileMapLayer" parent="Environment" unique_id=1417505721]
-position = Vector2(16, 16)
-tile_map_data = PackedByteArray("AAAAAAUAAAAKAAAAAAAAAAcAAAAKAAAAAAAAAAkAAAAKAAAAAAAAAAsAAAAKAAAAAAACAAUAAAAKAAAAAAACAAcAAAAKAAAAAAACAAkAAAAKAAAAAAACAAsAAAAKAAAAAAAEAAUAAAAKAAAAAAAEAAcAAAAKAAAAAAAEAAkAAAAKAAAAAAAEAAsAAAAKAAAAAAAGAAUAAAAKAAAAAAAGAAcAAAAKAAAAAAAGAAkAAAAKAAAAAAAGAAsAAAAKAAAAAAAIAAUAAAAKAAAAAAAIAAcAAAAKAAAAAAAIAAkAAAAKAAAAAAAIAAsAAAAKAAAAAAAKAAUAAAAKAAAAAAAKAAcAAAAKAAAAAAAKAAkAAAAKAAAAAAAKAAsAAAAKAAAAAAAMAAUAAAAKAAAAAAAMAAcAAAAKAAAAAAAMAAkAAAAKAAAAAAAMAAsAAAAKAAAAAAAOAAUAAAAKAAAAAAAOAAcAAAAKAAAAAAAOAAkAAAAKAAAAAAAOAAsAAAAKAAAAAAAQAAUAAAAKAAAAAAAQAAcAAAAKAAAAAAAQAAkAAAAKAAAAAAAQAAsAAAAKAAAAAAASAAUAAAAKAAAAAAASAAcAAAAKAAAAAAASAAkAAAAKAAAAAAASAAsAAAAKAAAAAAA=")
-tile_set = ExtResource("R4")
-
 [node name="ConcourseArchitecture" parent="Environment" instance=ExtResource("ConcourseArchitecture")]
 
-[node name="Locker" type="TextureRect" parent="Environment" unique_id=369082296]
-offset_left = 64.0
-offset_top = 67.0
-offset_right = 224.0
-offset_bottom = 195.0
-mouse_filter = 2
-texture = SubResource("Atlas37")
-expand_mode = 1
-
-[node name="WaitingBench" type="TextureRect" parent="Environment" unique_id=1311238327]
-offset_left = 240.0
-offset_top = 128.0
-offset_right = 432.0
-offset_bottom = 192.0
-mouse_filter = 2
-texture = SubResource("BenchAtlas")
-expand_mode = 1
-
-[node name="ConcoursePlant" type="TextureRect" parent="Environment" unique_id=1945107853]
-offset_top = 136.0
-offset_right = 64.0
-offset_bottom = 200.0
-mouse_filter = 2
-texture = SubResource("PlantAtlas")
-expand_mode = 1
-
-[node name="LockerSign" type="Node2D" parent="Environment" unique_id=1504770646]
-position = Vector2(104, 39)
-
-[node name="Background" type="ColorRect" parent="Environment/LockerSign" unique_id=1090460894]
-offset_left = -16.0
-offset_top = 9.0
-offset_right = 92.0
-offset_bottom = 28.0
-mouse_filter = 2
-color = Color(0.094118, 0.141176, 0.239216, 1)
-
-[node name="Highlight" type="ColorRect" parent="Environment/LockerSign" unique_id=277146584]
-offset_right = 108.0
-offset_bottom = 1.0
-mouse_filter = 2
-color = Color(0.454902, 0.521569, 0.607843, 1)
-
-[node name="Text" type="Label" parent="Environment/LockerSign" unique_id=547875962]
-offset_left = -7.0
-offset_top = 10.0
-offset_right = 74.0
-offset_bottom = 25.0
-theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
-theme_override_fonts/font = ExtResource("R1")
-theme_override_font_sizes/font_size = 10
-text = "LUGGAGE  •  A12"
-
-[node name="StationSign" type="Node2D" parent="Environment" unique_id=1047772751]
-position = Vector2(251, 68)
-
-[node name="Background" type="ColorRect" parent="Environment/StationSign" unique_id=1756916828]
-offset_left = 23.0
-offset_top = 5.0
-offset_right = 180.0
-offset_bottom = 24.0
-mouse_filter = 2
-color = Color(0.094118, 0.141176, 0.239216, 1)
-
-[node name="Highlight" type="ColorRect" parent="Environment/StationSign" unique_id=2145728735]
-offset_right = 157.0
-offset_bottom = 1.0
-mouse_filter = 2
-color = Color(0.454902, 0.521569, 0.607843, 1)
-
-[node name="Text" type="Label" parent="Environment/StationSign" unique_id=1273827172]
-offset_left = 32.0
-offset_top = 6.0
-offset_right = 165.0
-offset_bottom = 21.0
-theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
-theme_override_fonts/font = ExtResource("R1")
-theme_override_font_sizes/font_size = 10
-text = "苏州站  ·  SUZHOU STATION"
-
-[node name="ExitSign" type="Node2D" parent="Environment" unique_id=1194552084]
-position = Vector2(510, 75)
-
-[node name="Background" type="ColorRect" parent="Environment/ExitSign" unique_id=1192551281]
-offset_left = 2.0
-offset_top = -27.0
-offset_right = 92.0
-offset_bottom = -8.0
-mouse_filter = 2
-color = Color(0.094118, 0.141176, 0.239216, 1)
-
-[node name="Highlight" type="ColorRect" parent="Environment/ExitSign" unique_id=295102920]
-offset_right = 90.0
-offset_bottom = 1.0
-mouse_filter = 2
-color = Color(0.454902, 0.521569, 0.607843, 1)
-
-[node name="Text" type="Label" parent="Environment/ExitSign" unique_id=243531291]
-offset_left = 20.0
-offset_top = -26.0
-offset_right = 74.0
-offset_bottom = -11.0
-theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
-theme_override_fonts/font = ExtResource("R1")
-theme_override_font_sizes/font_size = 10
-text = "出口  /  EXIT"
-
-[node name="LowerLevelBackdrop" type="ColorRect" parent="Environment" unique_id=262894815]
-offset_top = 360.0
-offset_right = 640.0
-offset_bottom = 736.0
-mouse_filter = 2
-color = Color(0.145098, 0.203922, 0.282353, 1)
-
 [node name="PlatformArchitecture" parent="Environment" instance=ExtResource("PlatformArchitecture")]
-position = Vector2(0, 352)
-
-[node name="LowerPlatformFloor" type="TileMapLayer" parent="Environment" unique_id=1495850790]
-position = Vector2(16, 16)
-tile_map_data = PackedByteArray("AAAAAA8AAAAKAAAAAAAAABEAAAAKAAAAAAACAA8AAAAKAAAAAAACABEAAAAKAAAAAAAEAA8AAAAKAAAAAAAEABEAAAAKAAAAAAAGAA8AAAAKAAAAAAAGABEAAAAKAAAAAAAIAA8AAAAKAAAAAAAIABEAAAAKAAAAAAAKAA8AAAAKAAAAAAAKABEAAAAKAAAAAAAMAA8AAAAKAAAAAAAMABEAAAAKAAAAAAAOAA8AAAAKAAAAAAAOABEAAAAKAAAAAAAQAA8AAAAKAAAAAAAQABEAAAAKAAAAAAASAA8AAAAKAAAAAAASABEAAAAKAAAAAAA=")
-tile_set = ExtResource("R4")
-
-[node name="EscalatorLanding" type="TileMapLayer" parent="Environment" unique_id=1512695509]
-position = Vector2(16, 16)
-tile_map_data = PackedByteArray("AAAGAAkAAAAKAAAAAAAGAAsAAAAKAAAAAAAGAA0AAAAKAAAAAAAIAAkAAAAKAAAAAAAIAAsAAAAKAAAAAAAIAA0AAAAKAAAAAAAKAAkAAAAKAAAAAAAKAAsAAAAKAAAAAAAKAA0AAAAKAAAAAAAMAAkAAAAKAAAAAAAMAAsAAAAKAAAAAAAMAA0AAAAKAAAAAAA=")
-tile_set = ExtResource("R4")
-
-[node name="Escalators" type="TextureRect" parent="Environment" unique_id=134791563]
-offset_left = 192.0
-offset_top = 320.0
-offset_right = 448.0
-offset_bottom = 480.0
-mouse_filter = 2
-texture = SubResource("Extra5")
-expand_mode = 1
-
-[node name="UpSign" type="Label" parent="Environment" unique_id=895018372]
-offset_left = 200.0
-offset_top = 328.0
-offset_right = 312.0
-offset_bottom = 345.0
-theme_override_colors/font_color = Color(1, 0.941176, 0.741176, 1)
-theme_override_fonts/font = ExtResource("R1")
-theme_override_font_sizes/font_size = 11
-text = "↑  EXIT"
-horizontal_alignment = 1
-
-[node name="DownSign" type="Label" parent="Environment" unique_id=144471040]
-offset_left = 316.0
-offset_top = 328.0
-offset_right = 428.0
-offset_bottom = 345.0
-theme_override_colors/font_color = Color(1, 0.941176, 0.741176, 1)
-theme_override_fonts/font = ExtResource("R1")
-theme_override_font_sizes/font_size = 11
-text = "↓  PLATFORM"
-horizontal_alignment = 1
-
-[node name="PlatformEdge0" type="TextureRect" parent="Environment" unique_id=1307637421]
-offset_top = 546.0
-offset_right = 128.0
-offset_bottom = 578.0
-mouse_filter = 2
-texture = SubResource("Extra12")
-expand_mode = 1
-
-[node name="PlatformEdge1" type="TextureRect" parent="Environment" unique_id=503043167]
-offset_left = 128.0
-offset_top = 546.0
-offset_right = 256.0
-offset_bottom = 578.0
-mouse_filter = 2
-texture = SubResource("Extra13")
-expand_mode = 1
-
-[node name="PlatformEdge2" type="TextureRect" parent="Environment" unique_id=1614465847]
-offset_left = 256.0
-offset_top = 546.0
-offset_right = 384.0
-offset_bottom = 578.0
-mouse_filter = 2
-texture = SubResource("Extra14")
-expand_mode = 1
-
-[node name="PlatformEdge3" type="TextureRect" parent="Environment" unique_id=546086169]
-offset_left = 384.0
-offset_top = 546.0
-offset_right = 512.0
-offset_bottom = 578.0
-mouse_filter = 2
-texture = SubResource("Extra15")
-expand_mode = 1
-
-[node name="PlatformEdge4" type="TextureRect" parent="Environment" unique_id=845813334]
-offset_left = 512.0
-offset_top = 546.0
-offset_right = 640.0
-offset_bottom = 578.0
-mouse_filter = 2
-texture = SubResource("Extra16")
-expand_mode = 1
+position = Vector2(0, 320)
 
 [node name="RollingStock" parent="Environment" instance=ExtResource("RollingStock")]
 
