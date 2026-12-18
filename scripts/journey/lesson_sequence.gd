@@ -1,5 +1,6 @@
 extends RefCounted
 ## Common authored lesson beats; location scripts retain world-specific actions.
+const Listening := preload("res://scripts/ui/listening_card.gd")
 const Cards := preload("res://scripts/ui/lesson_cards.gd")
 const SentenceInput := preload("res://scripts/ui/sentence_input.gd")
 
@@ -32,6 +33,7 @@ static func dispatch(game, beat: Array, next: Callable) -> bool:
 		"hanzi_required_review": game.hanzi.required_review(game,beat[1],beat[2],next)
 		"hanzi_offer": game.hanzi.offer(game,beat[1],beat[2],next)
 		"hanzi_offer_review": game.hanzi.offer_review(game,beat[1],beat[2],beat[3],next)
+		"listen": Listening.story(game,beat[1],next)
 		"written": Cards.written(game,beat,next)
 		_: return false
 	return true

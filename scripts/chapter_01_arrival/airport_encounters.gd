@@ -1,4 +1,5 @@
 extends RefCounted
+const Listening := preload("res://scripts/ui/listening_card.gd")
 ## airport encounters: feature logic; Journey retains session and UI ownership.
 var game
 var bag_prompt_id := 0
@@ -56,7 +57,7 @@ func _name_reply_done() -> void:
 	game._ruby("我叫",Rect2(120,217,400,43),19,12,"wǒ jiào")
 	game._label(String(content.name_reply_result) % name,Rect2(120,263,400,20),15)
 	game._label("My name is "+name+".",Rect2(120,283,400,17),12,game.MINT)
-	game._button("Continue",Rect2(263,303,114,26),game._next,true)
+	game._button("Continue",Rect2(263,303,114,26),Listening.story.bind(game,"name",game._next),true)
 
 func _passport_origin() -> void:
 	passport_prompt_id = game.book.begin_prompt()

@@ -1,5 +1,6 @@
 extends "res://scripts/ui/learning_card_host.gd"
 ## Content and first-attempt ledgers only. The visuals and input are shared with Journey.
+const Listening := preload("res://scripts/ui/listening_card.gd")
 const Handoffs := "res://scripts/journey/road_handoffs.gd"
 const GROUP := "road_residents_v1"
 var item:Dictionary
@@ -218,7 +219,7 @@ func _handoff() -> void:
 	book.file.set_value("road_first_turn_v1",item.room,true)
 	book.file.set_value(GROUP,item.id,true)
 	book.save()
-	_begin_written()
+	Listening.road(self,item.room,_begin_written)
 
 func _begin_written() -> void:
 	written.begin(self,item,_clue)

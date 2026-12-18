@@ -2,6 +2,7 @@ extends RefCounted
 ## vocabulary review; session owns persistent state and scene lifecycle.
 var game
 var hint_pool: Array = [] # Optional authored distractors, always filtered by the learner’s vocabulary.
+const Listening := preload("res://scripts/ui/listening_card.gd")
 const PixelUI := preload("res://scripts/ui/pixel_ui.gd")
 const Ruby := preload("res://scripts/ui/pinyin_line.gd")
 const Icons := preload("res://scripts/ui/vocab_icons.gd")
@@ -25,7 +26,8 @@ func _book() -> void:
 	var due = game.book.due()
 	var pages = maxi(1,ceili(words.size()/5.0))
 	game._panel(Rect2(37,31,566,298),false)
-	game._label("PRACTICE     /     %d seen     ·     %d due     /     %d of %d" % [words.size(),due.size(),game.page+1,pages],Rect2(45,42,550,23),15,GOLD)
+	game._label("PRACTICE     /     %d seen     ·     %d due     /     %d of %d" % [words.size(),due.size(),game.page+1,pages],Rect2(45,42,430,23),14,GOLD)
+	game._button("Listening",Rect2(483,39,108,27),Listening.practice.bind(game,_book))
 	for i in range(game.page*5,mini(game.page*5+5,words.size())):
 		var w: String = words[i]
 		var data: Array = game.book.words[w]

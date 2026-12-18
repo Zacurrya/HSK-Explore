@@ -54,6 +54,18 @@ static func walk_and_talk(game) -> bool:
 							pressed=true
 							break
 					if not pressed:return false
+				"listening":
+					var voice=panel.ui.get_node_or_null("ListeningVoice")
+					var wanted:String="Continue"
+					if voice:
+						wanted=preload("res://scripts/ui/listening_card.gd").find_question(voice.get_meta("question_id")).answer
+					var pressed:=false
+					for button in panel.body.find_children("*","Button",true,false):
+						if button.text==wanted:
+							button.pressed.emit()
+							pressed=true
+							break
+					if not pressed:return false
 				"recall":panel._check_word(panel.quiz_word,panel.cursor>=panel.focal.size())
 				"build":
 					for token in panel.frame.answer:panel.exercises._append_tile(token)
