@@ -1,7 +1,7 @@
 extends SceneTree
 ## Test the actual world, foot solver, dialogue cards and transitions in a fresh profile.
 ## PUDONG_TEST=1 XDG_DATA_HOME=$(mktemp -d) godot --headless --script tests/huangshan_journey.gd
-const ROOMS := ["road_huangshan","huangshan_lodge","huangshan_trailhead","huangshan_shelter","huangshan_clinic","huangshan_summit","road_jingdezhen","ceramics_district"]
+const ROOMS := ["road_huangshan","huangshan_lodge","huangshan_trailhead","huangshan_shelter","huangshan_clinic","huangshan_summit","road_jingdezhen","road_jingdezhen_shelter","ceramics_district"]
 const ANSWERS := {"lodge_cook":"热","forecast_attendant":"冷","unwell_guest":"喝","clinic_receptionist":"热","ridge_artist":"看"}
 # Cross every flight, not just the shortest path to the next door.
 # Capture during actual traversal, not only on the transition frames.
@@ -29,10 +29,20 @@ func _check(ok: bool, note: String) -> void:
 		errors += 1
 		push_error(note)
 
+func _arrival_position(room: String) -> Vector2:
+	var marker := "RainShelterArrival" if room=="road_jingdezhen_shelter" else "Arrival"
+	return game.art.locations.current.get_node("SpawnPoints/"+marker).position
+
 func _button(text: String) -> bool:
 	for node in game.ui.find_children("*","Button",true,false):
 		if node.is_visible_in_tree() and not node.disabled and node.text==text:
 			node.pressed.emit()
+			return true
+	return false
+
+func _has_button(text: String) -> bool:
+	for node in game.ui.find_children("*","Button",true,false):
+		if node.is_visible_in_tree() and node.text==text:
 			return true
 	return false
 
@@ -105,9 +115,9 @@ func _step(room: String) -> void:
 
 func _audit_room(room: String) -> void:
 	var host = game.art.locations
-	var arrived: Vector2 = host.current.get_node("SpawnPoints/Arrival").position
+	var arrived: Vector2 = _arrival_position(room)
 	_check(game.art.feet.is_equal_approx(arrived),room+": fresh arrival")
-	_check(game.art.riding_moped==(room.begins_with("road_")),room+": vehicle state")
+	_check(game.art.riding_moped==bool(game.chapter.data.get("road",false)),room+": vehicle state")
 	_step(room)
 	var group: Node2D = host.current.get_node_or_null("NPCs")
 	if group==null:
@@ -164,8 +174,23 @@ func _transfer(index: int, backwards: bool) -> void:
 	var goal := Vector2(game.current.x,game.current.y)
 	if backwards:
 		goal = game.art.locations.current.get_node("Exits/Previous").position
+	elif here=="road_jingdezhen":
+		var shelter_marker := game.art.locations.current.get_node_or_null("Objectives/RainShelter") as Marker2D
+		_check(shelter_marker!=null,"Road must author the rain-shelter approach marker")
+		if shelter_marker!=null:
+			goal = game.art.locations.dialogue_position(shelter_marker)
+	elif here=="road_jingdezhen_shelter":
+		var next_marker := game.art.locations.current.get_node_or_null("Objectives/Next") as Marker2D
+		_check(next_marker!=null,"Shelter must author the ceramics exit marker")
+		if next_marker!=null:
+			goal = next_marker.position
 	if not _go(goal,31):
 		return
+	if not backwards and here in ["road_jingdezhen","road_jingdezhen_shelter"]:
+		var route: PackedVector2Array = game.art.locations.authored_walk_path(game.art.feet,goal,game.player_motion.standing_footing())
+		_check(not route.is_empty() and route[-1].distance_to(goal)<32,here+": authored marker is walkable")
+	if here=="road_jingdezhen_shelter" and not backwards:
+		_check(game.chapter.near_exit()==dest,"Shelter objective routes to ceramics")
 	if backwards:
 		_check(game.chapter.near_exit()==dest,here+": reverse route")
 	await _snapshot(here+("_reverse" if backwards else "_forward"))
@@ -187,9 +212,34 @@ func _transfer(index: int, backwards: bool) -> void:
 		await game.chapter.station_arrival_view.finished
 		await create_timer(.72).timeout
 	_check(game.chapter.stage==dest,"Failed to transfer from "+here+" to "+dest)
+	if here=="road_jingdezhen" and game.chapter.stage=="road_jingdezhen_shelter":
+		await _finish_rain_shelter_intro()
 	if game.chapter.stage==dest and backwards:
 		var spawn: Vector2 = game.art.locations.current.get_node("SpawnPoints/FromNext").position
 		_check(game.art.feet==spawn,"Return spawn at "+dest)
+
+func _finish_rain_shelter_intro() -> void:
+	for step in 40:
+		if game.walking:
+			break
+		if game.exercise.get("kind","")=="order" and _has_button("Check"):
+			for tile in game.exercise.tiles:
+				game._append_tile(tile)
+			if _button("Check"):
+				continue
+		elif _button("Continue"):
+			pass
+		else:
+			await process_frame
+	if not game.walking:
+		var buttons: Array[String] = []
+		for button in game.ui.find_children("*","Button",true,false):
+			if button.is_visible_in_tree(): buttons.append(button.text+":"+str(button.disabled))
+		var labels: Array[String] = []
+		for label in game.ui.find_children("*","Label",true,false):
+			if label.is_visible_in_tree(): labels.append(label.text)
+		print("Shelter intro still active; exercise=",game.exercise," selection=",game.exercise_selection," answer=",game.answer," buttons=",buttons," labels=",labels)
+	_check(game.walking,"Rain-shelter vocabulary and order tasks should finish into the playable room")
 
 func _snapshot(tag: String) -> void:
 	var dest := OS.get_environment("SHOTS")
@@ -221,7 +271,7 @@ func _test() -> void:
 	game.stop = game.book.route.stops.size()
 	game.book.file.set_value("book","electric_moped",true)
 	game.book.file.set_value("visited_suzhou","complete",true)
-	for word in ["我","茶","去","想","喝","很","左","右"]:
+	for word in ["我","茶","去","想","喝","很","左","右","今天","天气","冷"]:
 		game.book.learn(word)
 	stick = preload("res://scenes/ui/touch_joystick.tscn").instantiate()
 	game.add_child(stick)
@@ -233,9 +283,9 @@ func _test() -> void:
 		game.book.file.set_value("book","jiangnan",room)
 		game.chapter.start(game)
 		game.chapter.hud()
-		_check(game.chapter.stage==room and game.art.feet==game.art.locations.current.get_node("SpawnPoints/Arrival").position,room+": old save")
+		_check(game.chapter.stage==room and game.art.feet==_arrival_position(room),room+": old save")
 	game.chapter.enter(ROOMS[0])
-	for i in range(7):
+	for i in range(8):
 		if game.chapter.stage!=ROOMS[i]:
 			break
 		print("Chapter 5: "+ROOMS[i])

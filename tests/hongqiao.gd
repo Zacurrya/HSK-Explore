@@ -42,6 +42,18 @@ func run() -> void:
 	g.chapter.game = g
 	for w in ["咖啡","上海","我","的","包","在","哪儿","行李","要","热","茶","块","他","她","等","朋友","正在","买","票","入口","这","是","你","吗","那","不是","张"]:
 		g.book.learn(w)
+	var hsk1 := {}
+	for entry in JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/curriculum_act1.json")).hsk1_words:
+		hsk1[entry.word] = true
+	var coffee_content: Dictionary = g.art.hongqiao.dining.content.day_coffee
+	for beat in coffee_content.beats+coffee_content.revisit_beats:
+		var tokens: Array = []
+		match beat[0]:
+			"words": tokens=beat.slice(1)
+			"recall": tokens=[beat[1]]
+			"line","order": tokens=beat[2]
+		for token in tokens:
+			assert(hsk1.has(token),"Kite Coffee contains a non-HSK1 Mandarin token: "+str(token))
 	for w in "一二三四五六七八九":
 		assert(g.book.words.has(w) and g.Pronunciation.clip(w)!=null and g.Flashcard.PICTURES.has(w))
 	var bookings := 0
@@ -88,15 +100,34 @@ func run() -> void:
 		await ride("Environment/"+trip[0]+"/Use","day_dining")
 		await snap("dining_"+trip[0])
 		await ride("Environment/"+trip[1]+"/Use",trip[2])
+		if trip[2]=="day_coffee":
+			var guest = a.locations.current.get_node("NPCs/SleepingPassenger")
+			assert(guest.get_node("Asleep").visible and not guest.get_node("Awake").visible)
+			assert(guest.get_node("SleepMarks").visible)
+			assert(not a.locations.current.get_node("Environment/CoffeeForPassenger").visible)
 		await snap(trip[2])
 		a.feet = a.location_point("Environment/Bar/Talk",Vector2.ZERO)
 		g._update_interaction()
 		assert(g.action.visible)
 		g._interact()
 		await finish()
+		if trip[2]=="day_coffee":
+			assert(g.book.file.get_value("book","hongqiao_guest_coffee_given",false))
+			assert(not a.locations.current.get_node("NPCs/SleepingPassenger/Asleep").visible)
+			assert(not a.locations.current.get_node("NPCs/SleepingPassenger/SleepMarks").visible)
+			assert(a.locations.current.get_node("NPCs/SleepingPassenger/Awake").visible)
+			assert(a.locations.current.get_node("Environment/CoffeeForPassenger").visible)
+			await snap("day_coffee_guest_awake")
 		await ride("Exits/Door","day_dining")
 		await ride("Environment/"+trip[3]+"/Use","day_rail")
 		assert(g.current.source==rail_source and g.chapter.stage=="boarding")
+		if trip[2]=="day_coffee":
+			await ride("Environment/West/Use","day_dining")
+			await ride("Environment/Coffee/Use","day_coffee")
+			assert(a.locations.current.get_node("NPCs/SleepingPassenger/Awake").visible)
+			assert(a.locations.current.get_node("Environment/CoffeeForPassenger").visible)
+			await ride("Exits/Door","day_dining")
+			await ride("Environment/East/Use","day_rail")
 	for word in ["想","面包","买","在","块","她","他","五","七","吗","不是"]:
 		assert(g.book.records[word].hits>0,word)
 	g.chapter.enter("rail_desk")

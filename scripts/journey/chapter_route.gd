@@ -7,6 +7,7 @@ var terminal_transfer := preload("res://scripts/chapter_01_arrival/terminal_tran
 var arrival := preload("res://scripts/chapter_03_suzhou/station_arrival.gd").new()
 var suzhou := preload("res://scripts/chapter_03_suzhou/suzhou_controller.gd").new()
 var noodle_alley := preload("res://scripts/chapter_03_suzhou/noodle_alley.gd").new()
+var sketch_handoff := preload("res://scripts/chapter_06_jingdezhen/sketch_handoff.gd").new()
 var lujiazui_taxi := preload("res://scripts/chapter_02_shanghai/lujiazui_taxi.gd").new()
 var stops: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/chapter_routes.json"))
 const MOPED_STOPS := "res://assets/data/moped_journey.json"
@@ -132,6 +133,7 @@ func enter(id: String, restoring := false, from_previous := false) -> void:
 		if a.room in a.day.walks.rooms:
 			a.locations.sync_locals(a.day.walks.rooms[a.room])
 	suzhou.enter(self)
+	sketch_handoff.enter(self,id)
 	a.reader.configure(data.get("reader",""),a.elapsed,restoring)
 	a.day.exits = data.get("exits",[])
 	a.day.return_gate = _return_gate()
@@ -256,6 +258,14 @@ func enter(id: String, restoring := false, from_previous := false) -> void:
 	if id==noodle_alley.STAGE:
 		noodle_alley.enter(game)
 	game.book.save()
+	if a.locations.current != null:
+		var rain_field := a.locations.current.get_node_or_null("Environment/RainField") as CanvasItem
+		if rain_field != null:
+			rain_field.visible = id in ["road_jingdezhen", "road_jingdezhen_shelter"]
+	if id in ["road_jingdezhen", "road_jingdezhen_shelter"]:
+		game._start_road_rain()
+	elif previous_stop in ["road_jingdezhen", "road_jingdezhen_shelter"] and is_instance_valid(game.rain_audio):
+		game.rain_audio.stop()
 	if restoring and not game.is_scene_preview() and ROAD_RECAPS.has(id) and game.book.file.get_value("road_recaps","pending","")==id:
 		_road_recap(true)
 	elif id==suzhou.AFTERGLOW:
@@ -382,6 +392,18 @@ func near_exit() -> String:
 	return ""
 
 func interact() -> void:
+	if stage=="road_jingdezhen" and data.get("next","")=="road_jingdezhen_shelter":
+		var shelter_marker := game.art.locations.current.get_node_or_null("Objectives/RainShelter") as Marker2D
+		if shelter_marker == null:
+			push_error("Jingdezhen rain shelter route marker is missing.")
+			return
+		var shelter_position: Vector2 = game.art.locations.dialogue_position(shelter_marker)
+		if game.art.feet.distance_to(shelter_position) > 54.0:
+			return
+		_transition("road_jingdezhen_shelter")
+		return
+	if sketch_handoff.interact(self):
+		return
 	if not resident.is_empty():
 		if near_resident():_meet_resident();return
 		# Going back is harmless. Do not let an activity trigger remotely or a forward exit skip it.
@@ -533,6 +555,9 @@ func advance() -> void:
 		lujiazui_taxi.offer(self)
 		return
 	var id: String = data.next
+	if stage=="road_jingdezhen" and id=="road_jingdezhen_shelter":
+		_transition(id)
+		return
 	# Pearl’s review remains at the lobby door, never between guide and film.
 	if id!=PEARL_GATE.GATE and (not stops.has(id) or stops[id].area!=data.area):
 		game._before_exit(_transition.bind(id))

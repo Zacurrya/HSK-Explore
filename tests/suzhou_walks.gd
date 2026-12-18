@@ -191,7 +191,7 @@ func _arrival() -> void:
 	g._phone()
 	g.ui.find_child("Taxi",true,false).pressed.emit()
 	await _snap("booking")
-	_press("Call taxi")
+	_press("Request car")
 	await create_timer(2.65).timeout
 	await _snap("taxi")
 	await create_timer(1.1).timeout

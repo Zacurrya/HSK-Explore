@@ -24,6 +24,8 @@ func _run() -> void:
 	game.book.file.set_value("visited_suzhou","complete",true)
 	game.book.learn("茶")
 	game.book.learn("去")
+	for word in ["今天","天气","冷"]:
+		game.book.learn(word)
 	game.chapter.enter("together")
 	game.chapter.suzhou.passport()
 	assert(_click(game.ui,"Find a moped"))
@@ -53,13 +55,28 @@ func _run() -> void:
 	while not seen.has(game.chapter.stage):
 		var stage: String = game.chapter.stage
 		seen[stage] = true
+		assert(game.art.riding_moped==bool(game.chapter.data.get("road",false)),stage+": vehicle state follows route data")
+		if stage=="road_jingdezhen_shelter":
+			await _finish_rain_shelter_intro(game)
 		assert(preload("res://tests/helpers/road_resident_driver.gd").walk_and_talk(game),"Required residents at "+stage)
 		var goal := Vector2(game.current.x,game.current.y)
+		if stage=="road_jingdezhen":
+			var shelter_marker := game.art.locations.current.get_node_or_null("Objectives/RainShelter") as Marker2D
+			assert(shelter_marker!=null,"Road must author the rain-shelter approach marker")
+			if shelter_marker!=null:
+				goal = game.art.locations.dialogue_position(shelter_marker)
+		elif stage=="road_jingdezhen_shelter":
+			var next_marker := game.art.locations.current.get_node_or_null("Objectives/Next") as Marker2D
+			assert(next_marker!=null,"Shelter must author the ceramics exit marker")
+			if next_marker!=null:
+				goal = next_marker.position
 		var path: PackedVector2Array = game.art.locations.authored_walk_path(game.art.feet,goal)
 		assert(not path.is_empty() and path[-1].distance_to(goal)<20,"Blocked route or objective: "+stage+" "+str(goal))
 		if game.art.riding_moped:
 			riders += 1
 		game.art.feet = goal
+		if stage=="road_jingdezhen_shelter":
+			assert(game.chapter.near_exit()=="ceramics_district","Shelter objective exits to ceramics")
 		game._interact()
 		if game.chapter.data.has("challenge"):
 			assert(_click(game.ui,"Continue"))
@@ -89,8 +106,13 @@ func _run() -> void:
 		if is_instance_valid(game.chapter.station_arrival_view):
 			await game.chapter.station_arrival_view.finished
 			await create_timer(.62).timeout
+		if stage=="road_jingdezhen":
+			assert(game.chapter.stage=="road_jingdezhen_shelter","Road marker opens the shelter stop")
+		if stage=="road_jingdezhen_shelter":
+			assert(game.chapter.stage=="ceramics_district" and not game.art.riding_moped,"Shelter exit reaches ceramics on foot")
 		assert(game.chapter.stage!=stage,"Did not advance from "+stage)
 	assert(riders==4 and wins==4 and seen.has("yellow_crane_floor_05"))
+	assert(seen.has("road_jingdezhen_shelter"))
 	for location in ["optics_valley_pedestrian_street","optics_valley_skybridge","dream_plaza_food_entertainment"]:
 		assert(seen.has(location))
 	assert(not seen.has("wuhan_campus") and not seen.has("campus_classroom"))
@@ -104,3 +126,17 @@ func _run() -> void:
 	game.queue_free()
 	await create_timer(1.5).timeout
 	quit()
+
+func _finish_rain_shelter_intro(game) -> void:
+	for step in 40:
+		if game.walking:
+			break
+		if game.exercise.get("kind","")=="order":
+			for tile in game.exercise.tiles:
+				game._append_tile(tile)
+			if _click(game.ui,"Check"):
+				continue
+		if _click(game.ui,"Continue"):
+			continue
+		await process_frame
+	assert(game.walking,"Rain-shelter vocabulary and order tasks should end in a playable room")

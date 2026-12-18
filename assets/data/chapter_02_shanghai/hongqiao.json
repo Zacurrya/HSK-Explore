@@ -231,18 +231,69 @@
           "I’d like to buy bread."
         ],
         [
-          "recall",
-          "咖啡",
-          "Type the Mandarin word for ‘coffee’."
+          "say",
+          "BARISTA",
+          "A passenger by the window nodded off while waiting for her train. Would you get a coffee for her?"
+        ],
+        [
+          "words",
+          "她",
+          "给"
+        ],
+        [
+          "line",
+          "BARISTA",
+          [
+            "我",
+            "给",
+            "她",
+            "买",
+            "这个"
+          ],
+          "I · for · her · buy · this",
+          "I’ll buy this one for her."
         ],
         [
           "order",
-          "I’d like to buy coffee.",
+          "Say that you’ll buy this one for her.",
+          [
+            "我",
+            "给",
+            "她",
+            "买",
+            "这个"
+          ],
+          "给"
+        ],
+        [
+          "say",
+          "BARISTA",
+          "One coffee for the woman by the window. I’ll take it over."
+        ],
+        [
+          "line",
+          "PASSENGER",
+          [
+            "谢谢"
+          ],
+          "thank you",
+          "Thank you."
+        ]
+      ],
+      "revisit_beats": [
+        [
+          "say",
+          "BARISTA",
+          "What would you like today?"
+        ],
+        [
+          "order",
+          "I’d like to buy this one.",
           [
             "我",
             "想",
             "买",
-            "咖啡"
+            "这个"
           ],
           "想"
         ]

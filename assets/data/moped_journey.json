@@ -77,10 +77,10 @@
     "room": "Huangshan foothills",
     "objective": "Ride towards Jingdezhen",
     "target": [
-      760,
+      500,
       270
     ],
-    "next": "ceramics_district",
+    "next": "road_jingdezhen_shelter",
     "beats": [],
     "chapter": 6,
     "road": true,
@@ -88,8 +88,47 @@
       60,
       272
     ],
-    "marker": "Objectives/Next",
+    "marker": "Objectives/RainShelter",
     "scenery": "ridge"
+  },
+  "road_jingdezhen_shelter": {
+    "area": "road_jingdezhen",
+    "room": "Rain shelter · Huangshan road",
+    "objective": "Take cover and wait for the rain to ease",
+    "target": [
+      870,
+      270
+    ],
+    "next": "ceramics_district",
+    "intro": [
+      ["say", "MOPED RIDER", "The road is all rain now. I was going to Jingdezhen too. Let's wait here."],
+      ["words", "下雨"],
+      ["line", "YOU", ["今天", "下雨"], "today · rain", "It's raining today."],
+      ["if_known", "天气", [["say", "TRUCK DRIVER", "今天天气好不好？"]]],
+      ["if_known", "冷", [["line", "YOU", ["天气", "很", "冷"], "weather · very · cold", "The weather is very cold."]]],
+      ["say", "TRUCK DRIVER", "We can wait here. Jingdezhen is close."],
+      ["order", "It's raining today.", ["今天", "下雨"], "下雨"],
+      ["order", "The weather is very cold.", ["天气", "很", "冷"], "冷"],
+      ["thought", "The road glistens under the shelter. The truck driver checks the hills while the moped rider warms their hands."]
+    ],
+    "beats": [],
+    "chapter": 6,
+    "road": false,
+    "spawn": [
+      500,
+      270
+    ],
+    "arrival": "SpawnPoints/RainShelterArrival",
+    "exits": [
+      {
+        "to": "ceramics_district",
+        "x": 870,
+        "y": 270
+      }
+    ],
+    "marker": "Objectives/Next",
+    "scenery": "ridge",
+    "shelter": true
   },
   "road_wuhan": {
     "area": "road_wuhan",
@@ -302,31 +341,26 @@
   "potters_room": {
     "area": "potters_room",
     "room": "Potter’s guest room",
-    "objective": "Sleep by the blue quilt or leave",
-    "target": [408,219],
+    "objective": "Put the mountain sketch under the tea cup",
+    "target": [120,226],
     "next": "potters_morning",
     "chapter": 6,
-    "marker": "Objectives/potters_room",
+    "marker": "Objectives/potters_sketch",
     "arrival": "SpawnPoints/Arrival",
     "lodging": "ceramics_district",
-    "beats": [
-      ["thought","The moped’s locked up. My helmet’s still warm."],
-      ["thought","I smooth out the sketch from Huangshan and slip it under the teacup. Tomorrow I’ll take it to Wen."]
-    ]
+    "beats": []
   },
   "potters_morning": {
     "area": "potters_room",
     "room": "Potter’s guest room · Morning",
-    "objective": "Take your sketch and check out",
-    "target": [320,309],
+    "objective": "Take the sketch and check out",
+    "target": [120,226],
     "next": "ceramics_district",
     "chapter": 6,
-    "marker": "Objectives/potters_morning",
+    "marker": "Objectives/potters_sketch",
     "arrival": "SpawnPoints/Wake",
     "morning": true,
-    "beats": [
-      ["thought","There’s a tea ring round the mountain now. It looks like the rim of a plate. I wonder if Wen will see it too."]
-    ]
+    "beats": []
   },
   "porcelain_workshop": {
     "area": "porcelain_workshop",
