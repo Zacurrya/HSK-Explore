@@ -5,10 +5,10 @@ const Onward := preload("res://scripts/journey/beyond_wuhan.gd")
 const Book := preload("res://scripts/journey/word_book.gd")
 const DIR := "res://scenes/chapter_09_chongqing/"
 const DETAILS := {
-	"shibati_lower": ["HomesAboveUpperStairs","CourtyardOnFirstLanding","FaceBelowUpperTerrace","FaceBelowTeaTerrace","LowerMarketWorkshops"],
+	"shibati_lower": ["NorthCourtyardMain","TerraceWallFaces","StairFlights","QuietSideCourtyard","LowerMainTeaShop"],
 	"hongyadong_upper": ["CangbaiTimberGallery"], "hongyadong_river": ["JiabinTimberArcade"],
-	"jiefangbei": ["MinquanRetailPodium","LiberationMonument"], "food_lane":["CoveredTeaCounter"],
-	"yuzhong_roads": ["CourtBehindStationCanopy","MarketEave1472"], "jiaochangkou_upper":["HomesAboveStation"],
+	"jiefangbei": ["NorthDepartmentStore","CrossOfGraniteStreets","LiberationMonument"], "food_lane":["TwoMarketLevels","CoveredServiceCounter","FamilyHotpotEntrance"],
+	"yuzhong_roads": ["LinjiangmenEntrance","CangbaiApproachShops","LowerRoadBalustrade"], "jiaochangkou_upper":["MainStationEntry","DownhillSteps"],
 	"liziba_viewpoint": ["JialingLookoutRail","LookoutGraniteApron","DeckEntries"]}
 
 func _initialize() -> void:
@@ -23,7 +23,8 @@ func run() -> void:
 		var env:Node=room.get_node("Environment")
 		for id in DETAILS[key]: assert(env.has_node(id),key+"/"+id)
 		if key=="shibati_lower":
-			assert(env.get_node("HomesAboveUpperStairs").get_index()<env.get_node("PaintedHillside").get_index())
+			assert(env.get_node("SkylineAssets").get_index()<env.get_node("HillstoneBacking").get_index())
+			assert(room.get_meta("world_height")==960 and room.get_node("Exits/to_food_lane").position.y>850)
 			assert(not env.has_node("BridgeLanterns26"))
 		if key=="food_lane": assert(not env.has_node("Pottery"))
 		if key=="liziba_viewpoint":
@@ -47,5 +48,19 @@ func run() -> void:
 	assert(current_scene.campaign and not book.memory_only and current_scene.rail.room_id=="cq_liziba_viewpoint")
 	assert(current_scene.rail.space.has_node("Environment/JialingLookoutRail"))
 	assert(book.records==old and Onward.number(book)==9)
-	print("Eight connected Chongqing maps have grounded architecture, native skyline depth, unobstructed Liziba exits, and the real eligible campaign entry with no unearned learning.")
+	# A player who saved on the old lower lane must not spawn inside the
+	# rebuilt retaining wall. Existing rehearsal/completion flags survive.
+	book.file.set_value("chongqing_food_draft","confirm_levels",true)
+	Onward.remember(book,9,{"room":"cq_shibati_lower","spawn":"from_food_lane","view":false,"feet":Vector2(1074,564)})
+	Onward.go(self,book,9)
+	await scene_changed
+	await process_frame
+	assert(current_scene.art.room=="cq_shibati_lower")
+	assert(current_scene.art.feet==Vector2(1326,890) and current_scene.nav.clear(current_scene.art.feet))
+	assert(book.file.get_value("chongqing_food_draft","confirm_levels") and book.records==old)
+	print("Chongqing native city layers, eligible campaign entry, and legacy Shibati save recovery with unchanged learning.")
+	current_scene.ambience.stop()
+	current_scene.queue_free()
+	for i in 16: await process_frame
+	await create_timer(.50).timeout
 	quit()

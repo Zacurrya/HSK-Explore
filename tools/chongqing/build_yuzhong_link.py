@@ -1,4 +1,5 @@
 """Explicit editor-time export for the continuous Yuzhong road loop."""
+import argparse
 import sys
 from pathlib import Path
 from random import Random
@@ -6,10 +7,10 @@ from random import Random
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 from build_chongqing_streets import txt
-from chongqing.city_depth import compose as compose_depth
+from recipes import chongqing_native_blocks as native
 from chongqing import yuzhong_frontage as frontage, yuzhong_shops as shop, yuzhong_tiles as kit
 
-W, H, S = 70, 31, 32
+W, H, S = 80, 31, 32
 
 
 def cells(x0, y0, x1, y1):
@@ -45,7 +46,7 @@ PAVING = union((0,10,17,12),(0,16,17,19),(15,5,17,27),(15,5,67,7),
                (64,7,67,27),(17,25,67,27),(0,25,15,27),
                (23,13,39,15),(23,19,39,21),(23,15,25,19),(37,15,39,19),
                (44,13,57,15),(44,19,57,21),(44,15,46,19),(55,15,57,19),
-               (12,19,15,25))
+               (12,19,15,25), (66,21,80,23), (66,25,80,27), (77,22,80,26))
 STEPS = cells(12,19,15,25)
 CROSS_H = union((11,12,13,16),(27,7,29,13),(49,7,51,13),(28,20,30,25),(50,20,52,25))
 CROSS_V = union((17,16,23,18),(39,16,44,18),(57,16,64,18))
@@ -83,8 +84,8 @@ def terrain():
     stone=cells(0,5,W,H)-ROAD-MOTOR-WALK
     planter=union((0,9,14,10),(65,4,70,5),(67,13,70,20),(0,27,70,29)) & stone
     result=kit.layer("SandstoneAndTerraces",texture(stone-planter,'rock'))
-    result+=kit.layer("TerraceGardens",texture(planter,'garden'))
-    result+=kit.layer("StonePaving",texture(WALK-CROSS-STEPS,'paving'))
+    result+=kit.layer("TerraceGardens",texture(planter|cells(70,23,77,25),'garden'))
+    result+=native.layer("StonePaving",{p:((0,1,3,2,0,1,3)[(p[0]*5+p[1]*7)%7],1) for p in WALK-CROSS-STEPS})
     result+=kit.layer("UpperAndMarketAsphalt",texture(MOTOR,'asphalt'))
     result+=kit.layer("ProtectedTwoWayTrack",texture(TRACK-CONFLICTS,'track'))
     result+=kit.layer("FlushCycleCrossings",texture(CONFLICTS,'conflict'))
@@ -192,8 +193,8 @@ def terrain():
         for x,y in cells(x0,y0,x1,y1):
             bays[x,y]='stall_'+('V' if x1-x0==1 else 'H')
     result+=kit.layer("OffLineParkingStalls",bays)
-    result+=kit.layer("LowerEdgeDrain",{(x,27):'terrace_cap' for x in range(70)})
-    result+=kit.layer("RiversideRail",{(x,27):'fence' for x in range(70)})
+    result+=kit.layer("LowerEdgeDrain",{(x,27):'terrace_cap' for x in range(W)})
+    result+=native.layer("LowerRoadBalustrade",{(x,27):(1,3) for x in range(W)})
     return result
 
 
@@ -224,31 +225,27 @@ def city():
         piece(key,x,y)
         out+=txt('Portal'+str(count),word,x,y-104,121,14,0)
 
-    # A residential ledge above the repair yard, two quieter mixed-use
-    # blocks below the arterial and the crown behind the pedestrian square.
-    for x,key in [(64,'Tea'),(256,'Bakery')]:
-        piece('Apartment',x,128)
-        piece(key+'_roof',x,32)
-        shopfront(key,x,320)
-    piece('Office',448,96)
-    piece('Apartment',448,192)
-    piece('RepairDoor',416,320)
-    out+=txt('ServiceSign','修车',416,211,70,14,0)
-    # Apartment and office floors can project above the north movement
-    # limit; skyline buildings remain visible over the lower station roofs.
-    for x in [576,768,960,1344,1728,1920]:
-        piece('Apartment' if x in (576,960,1728) else 'Office',x,-32)
-    for x,k in [(576,'Chemist'),(768,'Books'),(960,'Flower'),(1344,'Tea'),(1728,'Noodle'),(1920,'Bakery')]:
-        shopfront(k,x,160)
-    station('Passage',1152,160,'解放碑  ↑')
-    station('Metro',1536,160,'2  临江门')
-    piece('NightTree',2080,160)
-    # The lower laneway is tucked under the raised upper road.
-    for x,key in [(896,'Noodle'),(1088,'Tea'),(1568,'Books')]:
-        shopfront(key,x,608,True)
-    piece('EastEntry',1712,608)
-    piece('Terrace',96,800)
-    shopfront('Flower',288,800)
+    # Full-size storefront feet stop above the pedestrian bands. The island
+    # bays are necessarily lower: a tall roof there would cover the upper walk.
+    A=native.place
+    out+=A('WesternSnackShop', 'Restaurant',-42,320)
+    out+=A('ShibatiApartmentEdge','Mixed',180,320,flip=True)
+    piece('RepairDoor',438,320)
+    out+=txt('ServiceSign','修车',438,211,63,14,0)
+    out+=A('GroceryAndHomes','Mixed',515,160)
+    out+=A('NorthClockDistrict','Dept',748,160,tint='0.86,0.88,0.89,1')
+    out+=A('LinjiangmenNeighbourTea','Mixed',1243,160,flip=True)
+    out+=A('LinjiangmenEntrance','Metro',1436,161)
+    out+=native.sign('LinjiangmenFascia','2  临江门',1453,53,167)
+    out+=A('LinjiangmenBookAndGrocer','Dept',1682,160,tint='0.91,0.94,0.96,1')
+    out+=A('CangbaiStreetFront','Restaurant',1981,160)
+    out+=txt('ToClockSquare','解放碑  ↑',1152,133,121,15,0)
+    for x, tint, flip in [(790,'0.90,0.92,0.96,1',False),(1011,'0.75,0.82,0.91,1',True),(1521,'0.86,0.87,0.91,1',False)]:
+        out+=A('IslandMerchant'+str(x),'Market',x,603,flip=flip,tint=tint)
+    out+=A('LowerServiceTerraceShop','Market',150,800,flip=True,tint='0.81,0.88,0.91,1')
+    out+=A('CangbaiApproachShops','Mixed',2194,672,flip=True,tint='0.83,0.87,0.91,1')
+    out+=native.prop('CliffPathEntrancePlanter',2337,719,384,0)
+    out+=native.sign('CangbaiGateSign','洪崖洞  →',2416,674,112)
     piece('PlaneTree',88,800)
     piece('NightTree',333,319)
     piece('PlaneTree',511,160)
@@ -267,12 +264,9 @@ def city():
     piece('Northbound',1919,492)
     for x in range(96,2350,192):
         piece('Eave',x,992)
-    for i in range(7):
-        piece(('FlowerWall','BrickEnd','BrickEnd')[i%3],2192,96*(i+1))
-    piece('EastStair',2192,800)
-    out+=txt('EastWay','洪崖洞',2192,693,83,14,0)
-    piece('NightTree',2204,520)
-    piece('BrickEnd',2192,896)
+    for i in range(6):
+        piece(('FlowerWall','BrickEnd','BrickEnd')[i%3],2220,96*(i+1))
+    piece('NightTree',2498,660)
     # Street furniture belongs outside active crossings and the parking surface.
     for k,(x,y) in enumerate(SIGNS):
         piece('Parking',x,y)
@@ -286,13 +280,13 @@ def marker(name, group, at):
     return f'[node name="{name}" type="Marker2D" parent="{group}"]\nposition = Vector2{at}\n\n'
 
 
-def author():
-    scenes=ROOT/"scenes/chapter_09_chongqing"
+def author(dest):
+    art_deps=''.join(native.refs('FontFile' if k=='CentralFont' else 'Texture2D',k,p if p.startswith('res:') else native.ART+p+'.png') for k,p in native.CENTRAL.items())
     out=f'''[gd_scene format=3]
 
 {kit.REF}
 {shop.REF}
-[ext_resource type="PackedScene" path="res://scenes/chapter_09_chongqing/parts/hongyadong_upper_skyline.tscn" id="East"]
+{native.refs("TileSet","CentralKit",native.KIT)}{native.refs("Texture2D","StreetProps",native.PROP)}{art_deps}[ext_resource type="PackedScene" path="res://scenes/chapter_09_chongqing/parts/hongyadong_upper_skyline.tscn" id="East"]
 [ext_resource type="PackedScene" path="res://scenes/chapter_09_chongqing/parts/jiaochangkou_upper_skyline.tscn" id="West"]
 [ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="CqFont"]
 {frontage.cast_refs("yuzhong_roads")}
@@ -313,14 +307,14 @@ metadata/native_click_navigation = true
 [node name="Environment" type="Node2D" parent="."]
 
 [node name="MountainLight" type="Polygon2D" parent="Environment"]
-polygon = PackedVector2Array(0,-128,2240,-128,2240,992,0,992)
+polygon = PackedVector2Array(0,-128,{W*S},-128,{W*S},992,0,992)
 color = Color(0.54,0.61,0.67,1)
 
 [node name="SkylineWest" parent="Environment" instance=ExtResource("West")]
 position = Vector2(0,-116)
 
 [node name="SkylineEast" parent="Environment" instance=ExtResource("East")]
-position = Vector2(1220, -100)
+position = Vector2(1220, -68)
 
 '''
     out+=terrain()+city()
@@ -339,9 +333,9 @@ position = Vector2(1220, -100)
                      "Tourist":(1625,823),"CangbaiGuest":(2122,456)}.items():
         out+=marker(name,"Promenades",pos)
     for key,rows in {
-        "SpawnPoints":{"from_food_lane":(106,562),"from_clock":(1162,192),"from_hongyadong":(2080,797),
+        "SpawnPoints":{"from_food_lane":(106,562),"from_clock":(1162,192),"from_hongyadong":(2474,699),
                        "from_jiaochangkou":(1536,195)},
-        "Exits":{"to_food_lane":(122,564),"to_clock":(1152,168),"to_hongyadong":(2122,764),
+        "Exits":{"to_food_lane":(122,564),"to_clock":(1152,168),"to_hongyadong":(2516,693),
                  "to_jiaochangkou":(1536,168)},
         "EncounterAnchors":{"road_help":(165,565),"road_corners":(933,192),"road_tea":(1362,838)},
         "Parking":{k:v[0] for k,v in BAYS.items()},
@@ -356,10 +350,16 @@ position = Vector2(1220, -100)
         out+=f'[node name="{group}" type="Node2D" parent="."]\n\n'
         for i,(x,y,x1,y1) in enumerate(items):
             out+=f'[node name="Block{i}" type="StaticBody2D" parent="{group}"]\nposition = Vector2({(x+x1)*S/2}, {(y+y1)*S/2})\ncollision_layer = 0\ncollision_mask = 0\n\n[node name="Shape" type="CollisionShape2D" parent="{group}/Block{i}"]\nshape = SubResource("{group}{i}")\n\n'
-    (scenes/"cq_yuzhong_roads.tscn").write_text(compose_depth("yuzhong_roads",out).rstrip()+"\n")
+    dest.write_text(out.rstrip()+"\n")
 
 
 if __name__=="__main__":
-    kit.export()
-    shop.export()
-    author()
+    ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--out',type=Path,required=True)
+    ap.add_argument('--replace',action='store_true')
+    args=ap.parse_args()
+    if args.out.exists() and not args.replace:ap.error('output already exists')
+    kit.grounds()
+    kit.lines()
+    kit.junction_kit()
+    author(args.out)

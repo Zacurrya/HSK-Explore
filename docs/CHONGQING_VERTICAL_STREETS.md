@@ -1,5 +1,7 @@
 # Chongqing vertical street work package
 
+> **Current central route:** see [the native central rebuild](CHONGQING_NATIVE_CENTRAL_REBUILD.md). This older design describes the prototype central street layout and art; its Hongyadong/Liziba notes are separate. Do not regenerate the rebuilt central rooms using the old all-room exporter.
+
 An unreleased set for the Chapter 9 draft. Five rooms are saved under
 `scenes/chapter_09_chongqing/`; they do not change story, save, released menu,
 curriculum data, or another owner's district. The integration harness must

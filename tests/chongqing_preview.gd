@@ -255,7 +255,7 @@ func run() -> void:
 	await room("cq_food_lane")
 	use("to_jiefangbei")
 	await room("cq_yuzhong_roads")
-	assert(game.bed_key=="city" and game.locations.authored_world_size()==Vector2(2240,992))
+	assert(game.bed_key=="city" and game.locations.authored_world_size()==Vector2(2560,992))
 	use("road_help")
 	press("Continue")
 	walk(game.anchor("mount"))

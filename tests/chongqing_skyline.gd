@@ -15,7 +15,8 @@ func _run() -> void:
 		var view := map.get_node("Environment/SkylineAssets") as Node2D
 		assert(view.scene_file_path.ends_with("_skyline.tscn"))
 		assert(not map.has_node("Environment/PaintedDistantCity"))
-		assert(map.has_node("Environment/EditableStreetDepth"))
+		var front_name: String = {"cq_jiaochangkou_upper":"StationAndStairheadPaving","cq_shibati_lower":"WellWornPaving","cq_jiefangbei":"CrossOfGraniteStreets"}.get(key,"EditableStreetDepth")
+		assert(map.has_node("Environment/"+front_name))
 		var names := {}
 		for band in ["Far","Mid","Near"]:
 			var layer := view.get_node(band) as Node2D
@@ -29,7 +30,7 @@ func _run() -> void:
 		assert(names.size()>=5)
 		var far := view.get_node("Far") as Node2D
 		var near_layer := view.get_node("Near") as Node2D
-		var front := map.get_node("Environment/EditableStreetDepth") as Node2D
+		var front := map.get_node("Environment/"+front_name) as Node2D
 		var far_home := far.global_position
 		var near_home := near_layer.global_position
 		var front_home := front.global_position
