@@ -122,7 +122,6 @@ func _update_interaction() -> void:
 	if heading!=null:
 		var target := Cues.campaign_target(game)
 		heading.point(target-game.art.feet,target.is_finite() and game.art.feet.distance_to(target)>36)
-		heading.get_parent().position.x = 32 if heading.visible else 12
 	if game.action.visible:
 		var verb := "Interact"
 		if game.chapter.arrival.near_cab(game):verb="Board taxi"

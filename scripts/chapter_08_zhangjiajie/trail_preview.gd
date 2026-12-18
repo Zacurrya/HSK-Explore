@@ -100,7 +100,7 @@ func visit(key:String, returning:bool, spawn:String = "") -> void:
 		if key=="wulingyuan_south_gate":
 			points.append(places.current.get_node("SpawnPoints/Arrival"))
 		_save_place()
-	$HUD/Header/Area.text = "08   /   "+content[key].name
+	$HUD/Header/Name.text = "08   /   "+content[key].name
 	$HUD/Header/Goal.text = content[key].objective
 	$Water.volume_db = -12 if key=="golden_whip_stream" else -23 if key in ["wulingyuan_south_gate","shuirao_simen"] else -65
 	$Wind.volume_db = -12 if key in ["yuanjiajie_ridge",LADDER] else -20
@@ -145,7 +145,7 @@ func set_mode(value:String) -> void:
 	if note.visible:
 		var side := Control.PRESET_CENTER_TOP if summit else Control.PRESET_CENTER_BOTTOM
 		note.set_anchors_and_offsets_preset(side,Control.PRESET_MODE_KEEP_SIZE,9)
-	$HUD/Header.visible = mode=="walk" or (mode=="talk" and not summit)
+	$HUD/Header.visible = mode=="walk"
 	$HUD/Close.visible = mode=="walk"
 	action.visible = false
 	motion.path.clear()
@@ -267,7 +267,6 @@ func find_active() -> void:
 	elif campaign and places.current_key==LADDER and _finished_mountain():goal=places.current.get_node("Objectives/Call")
 	if goal!=null:heading.point(goal.position-traveller.position,active!=goal and available(goal))
 	else:heading.point(Vector2.ZERO,false)
-	$HUD/Header/Goal.offset_left = 30 if heading.visible else 11
 	action.visible = active != null
 	if active:
 		var verb := "Talk"

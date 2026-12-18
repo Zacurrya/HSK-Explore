@@ -66,3 +66,36 @@ Courier” tells the player nothing about why the courier matters.
   travellers and late-chapter saves. A full seeded curriculum simulation is
   not an independent fresh human playthrough. Selected scenes were inspected
   on two viewport sizes, not every dialogue branch or a physical phone.
+
+## Walking HUD and the reason for the next stop
+
+There is one shared objective card, `scenes/ui/objective_card.tscn`, for the
+Journey, Wulingyuan/Tianmen, Liziba and Chongqing walking controllers. It uses
+the previous upper-left Shibati card's dark backing, a quiet location heading
+and a short warm-coloured goal. The bearing, where applicable, belongs inside
+that card; don't draw the same objective in a second label. Reserve the right
+edge for phone/leave controls. Clear the walking HUD while the player is
+reading dialogue, using the phone, or watching a full-screen film.
+
+Keep the situation and the short walking reminder distinct. In Suzhou the
+traveller already has Tao's pin, but doesn't know which station exit to use.
+That thought belongs before the player regains control, not on a permanent
+banner. In Jiaochangkou an order has no name: offer to identify it, not to
+read a nonexistent label. Let both travellers remain visible when approached.
+At a checkpoint, let the gatekeeper's actual concern provide the context;
+there is no need to tell the player to “pass a challenge”.
+
+The pass checked the existing route and resident handoffs, including those that
+already gave a reason, rather than putting an extra explanation on every stop.
+It changes 33 existing pieces of English copy across the five progression-data
+files: 12 main route fields, 6 checkpoint fields, 2 crossings, 12 resident
+departures, and 1 resident objective. No Mandarin answer, required conversation,
+branch, resident ID, credit, or existing score is changed by these copy edits.
+
+`tests/objective_story_hud.gd` checks two isolated Continue saves: a Suzhou
+station thought followed by its actual walking card, and a walk from the
+Jiaochangkou station exit to the courier. It checks control bounds, long-copy
+wrapping, hiding the card during phone/dialogue, and no credit on greeting.
+Use `PUDONG_TEST=1` with an empty test profile; `HUD_PHONE=1` simulates touch
+and `HUD_SHOTS` optionally captures actual frames. These are playable saved
+entry points, not a continuous fresh campaign or a physical-device test.

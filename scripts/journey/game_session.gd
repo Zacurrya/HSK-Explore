@@ -571,30 +571,15 @@ func _hud() -> void:
 			current.y = at.y
 			art.marker = at.x
 	checkpoint.prepare(self)
-	var objective := Label.new()
-	objective.name = "Objective"
+	var objective = preload("res://scenes/ui/objective_card.tscn").instantiate()
+	ui.add_child(objective)
+	objective.place.text = current.room
 	objective.text = current.objective
 	if current.source=="S02-water" and art.feet.x<640:
 		objective.text = book.route.arrival_steps.gate
 	if not checkpoint.boss.is_empty():
 		objective.text = checkpoint.boss.objective
-	objective.position = Vector2(32,332)
-	objective.size = Vector2(386,24)
-	objective.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	objective.add_theme_font_size_override("font_size",13)
-	objective.add_theme_color_override("font_color",Art.BUBBLE_COLORS.orange)
-	objective.add_theme_color_override("font_outline_color",INK)
-	objective.add_theme_constant_override("outline_size",4)
-	if art.room in ["road_hangzhou","road_huangshan","road_jingdezhen","road_wuhan"]:
-		# Busy verge tiles need stronger lettering contrast without a permanent footer.
-		objective.add_theme_color_override("font_color",Color("#ffc38a"))
-		objective.add_theme_constant_override("outline_size",6)
-	objective.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	ui.add_child(objective)
-	var heading := preload("res://scenes/ui/goal_heading.tscn").instantiate() as Control
-	heading.position = Vector2(-21,4)
-	objective.add_child(heading)
-	_location_bar(current.room)
+	_phone_button()
 	action = _button("Use",Rect2(514,278,108,40),_interact)
 	action.accessibility_name = "Interact"
 	action.tooltip_text = "E / A"
@@ -604,6 +589,9 @@ func _hud() -> void:
 
 func _location_bar(location: String) -> void:
 	_location_caption(location)
+	_phone_button()
+
+func _phone_button() -> void:
 	var phone := _button("",Rect2(603,1,35,26),_phone)
 	phone.name = "Phone"
 	phone.icon = preload("res://assets/art/ui/phone_icon.png")

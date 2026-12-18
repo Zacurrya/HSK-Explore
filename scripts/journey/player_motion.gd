@@ -164,9 +164,9 @@ func tick(delta: float) -> void:
 			if not game.current.get("filled",false):
 				objective = steps.gate if next.x<640 else (steps.corridor if next.x<1728 else objective)
 			game.ui.get_node("Objective").text = objective
-			game.ui.get_node("Location").text = game.book.route.stops[0].room if next.x<640 else ("ARRIVALS  •  LINK" if next.x<1728 else game.current.room)
+			game.ui.get_node("Objective/Name").text = game.book.route.stops[0].room if next.x<640 else ("ARRIVALS  •  LINK" if next.x<1728 else game.current.room)
 		elif game.current.source=="link_walk":
-			game.ui.get_node("Location").text = "ARRIVALS  •  "+game.current.areas[int(next.x/640)]
+			game.ui.get_node("Objective/Name").text = "ARRIVALS  •  "+game.current.areas[int(next.x/640)]
 		elif game.current.source=="S03":
 			next = game.art.feet+velocity*delta
 			if game.art.cleared:
@@ -178,7 +178,7 @@ func tick(delta: float) -> void:
 		else:
 			next.x = maxf(next.x,3222 if game.current.source in ["S07","S08"] else 1942)
 			if game.current.source=="S07":
-				game.ui.get_node("Location").text = "PUDONG  •  CUSTOMS" if next.x<3840 else game.current.room
+				game.ui.get_node("Objective/Name").text = "PUDONG  •  CUSTOMS" if next.x<3840 else game.current.room
 				game.ui.get_node("Objective").text = "Follow the green channel to arrivals" if next.x<3840 else game.current.objective
 	if game.art.room=="hotel_corridor":
 		next = next.clamp(Vector2(22,213),Vector2(1054,270))

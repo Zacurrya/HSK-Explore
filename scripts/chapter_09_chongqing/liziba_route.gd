@@ -28,10 +28,10 @@ const TRAIN_STOP_X := -13.935
 @export var force_touch := false
 @onready var bay: Node2D = $District
 @onready var player: Sprite2D = $Traveller/Player
-@onready var title: Label = $UI/Margin/Title
-@onready var cue: Label = $UI/Margin/Cue
+@onready var title: Label = $UI/Margin/Header/Name
+@onready var cue: Label = $UI/Margin/Header/Goal
 @onready var interact_button: Button = $UI/Margin/Interact
-@onready var heading := $UI/Margin/GoalHeading
+@onready var heading := $UI/Margin/Header/GoalHeading
 @onready var blackout: ColorRect = $Transition/Veil
 
 var space: Node2D
@@ -119,6 +119,7 @@ func open_room(id: String, enter := "StreetEntry") -> void:
 		train.position.x = -72.0+railway_time*4.75 if id=="cq_liziba_viewpoint" else (TRAIN_STOP_X if railway_time==TRAIN_STOP_TIME else 20.0)
 	ride_time = -1.0
 	nearest = null
+	$UI/Margin/Header.show()
 	title.text = space.get_meta("title")
 	cue.text = _room_hint()
 	if is_instance_valid(touch):
@@ -257,7 +258,6 @@ func _update_target() -> void:
 	var aim := space.get_node_or_null("Exits/"+hint_exit) as Node2D if not hint_exit.is_empty() else null
 	if aim!=null:heading.point(aim.position-feet,aim!=nearest and not exit_delivered)
 	else:heading.point(Vector2.ZERO,false)
-	cue.offset_left=32 if heading.visible else 12
 	if return_trip.is_valid() and room_id=="cq_liziba_viewpoint":
 		var entry:=space.get_node("SpawnPoints/StreetEntry") as Marker2D
 		if feet.distance_to(entry.position)>34:can_return=true
@@ -360,7 +360,6 @@ func interact() -> void:
 		return
 	if to=="cq_jiaochangkou_upper":
 		heading.point(Vector2.ZERO,false)
-		cue.offset_left=12
 		exit_delivered = true
 		title.text = "JIAOCHANGKOU  •  UPPER STREET"
 		cue.text = "Transfer complete. The upper street leads towards Shibati."
@@ -480,7 +479,7 @@ func _start_ride(returning := false) -> void:
 	add_child(film)
 	move_child(film,$UI.get_index())
 	heading.point(Vector2.ZERO,false)
-	cue.offset_left=12
+	$UI/Margin/Header.hide()
 	ride_time = 0.0
 	title.text = "LINE 2  •  JIAOCHANGKOU → LIZIBA" if returning else "LINE 2  •  LIZIBA → JIAOCHANGKOU"
 	cue.text = "Along the Jialing River"

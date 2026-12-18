@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/ui/objective_card.tscn" id="ObjectiveCard"]
+
 [ext_resource type="PackedScene" path="res://scenes/ui/goal_heading.tscn" id="Heading"]
 [ext_resource type="Script" path="res://scripts/chapter_08_zhangjiajie/trail_preview.gd" id="Control"]
 [ext_resource type="Script" path="res://scripts/journey/location_host.gd" id="Host"]
@@ -71,37 +73,7 @@ anchor_bottom = 1.0
 mouse_filter = 2
 z_index = 45
 
-[node name="Header" type="Panel" parent="HUD"]
-offset_left = 9.0
-offset_top = 8.0
-offset_right = 351.0
-offset_bottom = 55.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("Glass")
-
-[node name="Area" type="Label" parent="HUD/Header"]
-offset_left = 11.0
-offset_top = 4.0
-offset_right = 339.0
-offset_bottom = 21.0
-theme_override_colors/font_color = Color(0.93, 0.96, 0.9, 1)
-theme_override_font_sizes/font_size = 11
-mouse_filter = 2
-
-[node name="Goal" type="Label" parent="HUD/Header"]
-offset_left = 11.0
-offset_top = 19.0
-offset_right = 338.0
-offset_bottom = 43.0
-theme_override_colors/font_color = Color(1.0, 0.73, 0.4, 1)
-theme_override_font_sizes/font_size = 12
-mouse_filter = 2
-
-[node name="GoalHeading" parent="HUD/Header" instance=ExtResource("Heading")]
-offset_left = 10.0
-offset_top = 23.0
-offset_right = 26.0
-offset_bottom = 39.0
+[node name="Header" parent="HUD" instance=ExtResource("ObjectiveCard")]
 
 [node name="Close" type="Button" parent="HUD"]
 anchor_left = 1.0

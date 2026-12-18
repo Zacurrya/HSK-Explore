@@ -1,4 +1,5 @@
 extends RefCounted
+const ObjectiveCard := preload("res://scripts/ui/objective_card.gd")
 ## Only the Hongqiao–Suzhou CR400AF train. Do not reuse for the airport Maglev.
 const SEATS := "day_express"
 const VESTIBULE := "day_express_vestibule"
@@ -69,7 +70,7 @@ static func sync(game) -> void:
 		game.action.text = verb if DisplayServer.is_touchscreen_available() or OS.has_feature("mobile") else ("E" if Input.get_connected_joypads().is_empty() else "A")+"  "+verb
 		game.action.position.x = 501
 		game.action.size.x = 121
-	var objective := game.ui.get_node_or_null("Objective") as Label
+	var objective := game.ui.get_node_or_null("Objective") as ObjectiveCard
 	if objective==null:
 		return
 	var target := "ToVestibule"
@@ -90,7 +91,6 @@ static func sync(game) -> void:
 	if heading!=null:
 		var delta: Vector2 = game.art.location_point("Interactions/"+target,game.art.feet)-game.art.feet if target!="" else Vector2.ZERO
 		heading.point(delta,delta.length()>36)
-		objective.position.x = 32 if heading.visible else 12
 
 static func enter(game, previous: String, restoring: bool) -> void:
 	game.art.express_seat = Vector2.ZERO

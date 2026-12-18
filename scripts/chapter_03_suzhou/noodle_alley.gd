@@ -1,4 +1,5 @@
 extends RefCounted
+const ObjectiveCard := preload("res://scripts/ui/objective_card.gd")
 ## A slow, forgiving follow ride. Static geometry and guide path come from Godot.
 const STAGE := "suzhou_noodle_alley"
 const ROOM := "day_suzhou_noodle_alley"
@@ -114,7 +115,7 @@ func _update_rider(g, delta: float) -> void:
 	a.day.pedal_time += absf(lead-before)/154.0 if a.day.walking else -a.day.pedal_time
 	var at_end := ready(g)
 	a.mounted_bike=-1 if at_end else 0
-	var objective := g.ui.get_node_or_null("Objective") as Label
+	var objective := g.ui.get_node_or_null("Objective") as ObjectiveCard
 	if objective!=null:
 		objective.text=content.ready if at_end else content.following
 	if not is_instance_valid(objective):

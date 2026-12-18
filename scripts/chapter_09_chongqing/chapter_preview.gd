@@ -238,7 +238,19 @@ func _bind_resident() -> void:
 	# Use the authored speaker position. A counter or banister may separate
 	# the speaker from the nearest navigable spot where a player can talk.
 	var path := nav.route(art.feet,residents.actor.position,true)
-	if not path.is_empty():approach=path[-1]
+	if not path.is_empty():
+		approach=path[-1]
+		# An unconstrained approach snaps to the speaker’s feet. If there’s room,
+		# stop beside them so both bodies remain visible during the conversation.
+		if approach.distance_to(residents.actor.position)<20:
+			var side:float = -1 if art.feet.x<=residents.actor.position.x else 1
+			for offset in [Vector2(26*side,0),Vector2(-26*side,0),Vector2(0,28)]:
+				var nearby:Vector2=residents.actor.position+offset
+				if not nav.clear(nearby):continue
+				var beside:=nav.route(art.feet,nearby,true)
+				if not beside.is_empty() and beside[-1].distance_to(nearby)<7:
+					approach=beside[-1]
+					break
 	if approach.is_finite() and approach.distance_to(residents.actor.position)<=64:return
 	var best := INF
 	for x in range(-64,65,8):
@@ -694,6 +706,7 @@ func _visit_earlier(item:Dictionary) -> void:
 func _hud() -> void:
 	_drop_cards()
 	mode = "street"
+	$HUD/Header.show()
 	_bed_volume(-26 if art.room in [inn.ROOM,inn.LOBBY] else -16)
 	walking = true
 	$HUD/Header/Name.text = scopes[art.room].title
@@ -741,6 +754,7 @@ func _drop_cards() -> void:
 		child.queue_free()
 
 func _clear() -> void:
+	$HUD/Header.hide()
 	_drop_cards()
 	walking = false
 	mode = "dialogue"

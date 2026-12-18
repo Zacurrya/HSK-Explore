@@ -37,6 +37,7 @@ func _mount() -> void:
 	_center()
 
 func _center() -> void:
+	if not is_inside_tree() or not get_viewport():return
 	offset=((get_viewport().get_visible_rect().size-Vector2(640,360))*0.5).floor()
 
 func _clear() -> void:
