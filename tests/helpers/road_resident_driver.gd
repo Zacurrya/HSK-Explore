@@ -8,7 +8,23 @@ static func completed_local_turns_fixture(book, room:String) -> void:
 	Residents.load_data()
 	for item in Residents._rooms.get(room,[]):
 		book.file.set_value(Residents.RECORDS,item.id,true)
-	# Do not introduce any words, credit a quiz or change a boss score.
+		completed_written_fixture(book,item.id)
+	# This explicitly SEEDED written fixture is for unrelated map tests, not curriculum evidence.
+	# It must not introduce spoken words or change a boss score.
+
+static func completed_written_fixture(book,id:String) -> void:
+	for task in Residents.Written.tasks_for(id):
+		var k:String=task[1]
+		book.file.set_value(book.WRITTEN_MODELS,k,true)
+		if task[0]=="review":
+			book.file.set_value(book.WRITTEN_PASSED,k,true)
+
+static func answer_written(panel) -> bool:
+	var wanted:String=panel.written.answer if panel.page=="written_review" else ("Try again" if panel.page=="written_feedback" else "Continue")
+	for button in panel.body.find_children("*","Button",true,false):
+		if button.is_visible_in_tree() and not button.disabled and button.text==wanted:
+			button.pressed.emit();return true
+	return false
 
 static func walk_and_talk(game) -> bool:
 	if game.chapter.resident.is_empty():return true
@@ -28,6 +44,8 @@ static func walk_and_talk(game) -> bool:
 		for step in 80:
 			if panel.closed:break
 			match panel.page:
+				"written_study","written_review","written_feedback":
+					if not answer_written(panel):return false
 				"opening","study","model","feedback","sentence_feedback","handoff":
 					var pressed:=false
 					for button in panel.body.find_children("*","Button",true,false):

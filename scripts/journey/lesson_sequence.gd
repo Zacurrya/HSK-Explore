@@ -28,6 +28,8 @@ static func dispatch(game, beat: Array, next: Callable) -> bool:
 			Cards.dialogue(game,beat,next)
 		"hanzi": game.hanzi.teach(game,beat[1],next)
 		"hanzi_review": game.hanzi.review(game,beat[1],beat[2],next)
+		"hanzi_required": game.hanzi.required_study(game,beat[1],next)
+		"hanzi_required_review": game.hanzi.required_review(game,beat[1],beat[2],next)
 		"hanzi_offer": game.hanzi.offer(game,beat[1],beat[2],next)
 		"hanzi_offer_review": game.hanzi.offer_review(game,beat[1],beat[2],beat[3],next)
 		"written": Cards.written(game,beat,next)

@@ -17,6 +17,8 @@ var prompt_id:=0
 var retrying:=false
 var answer_sets:Array=[]
 var closed:=false
+var written_only:=false
+var written:=preload("res://scripts/ui/classic_written_turn.gd").new()
 
 # Interface used by the shared tile builder; state is local to this encounter.
 var exercises:=preload("res://scripts/ui/learning_exercises.gd").new(self)
@@ -41,7 +43,8 @@ func prepare(owner_book, details:Dictionary, word_data:Dictionary, done:Callable
 
 func _ready() -> void:
 	_mount()
-	_start_course()
+	if written_only:_begin_written()
+	else:_start_course()
 
 func _start_course() -> void:
 	# Do not turn a mixed recovery visit into a second quiz on earlier successes.
@@ -200,6 +203,17 @@ func _check_sentence(built:Array) -> void:
 		exercises.present_correction("".join(frame.answer),_reading_for(frame.answer),"Try again",_reset_build)
 
 func _handoff() -> void:
+	# Commit only completed spoken work. A quit during the written turn must
+	# not require the learner to repeat it or manufacture a spoken completion.
+	book.file.set_value("road_first_turn_v1",item.room,true)
+	book.file.set_value(GROUP,item.id,true)
+	book.save()
+	_begin_written()
+
+func _begin_written() -> void:
+	written.begin(self,item,_clue)
+
+func _clue() -> void:
 	# Narrative follows the player's actual next neighbour, and is not an
 	# activity receipt. Don't add a generic “correct” card just to dismiss it.
 	var clue:String=load(Handoffs).clue(book,item) if ResourceLoader.exists(Handoffs) else ""
@@ -210,8 +224,5 @@ func _handoff() -> void:
 func _finish() -> void:
 	if closed:return
 	closed=true
-	book.file.set_value("road_first_turn_v1",item.room,true)
-	book.file.set_value(GROUP,item.id,true)
-	book.save()
 	queue_free()
 	finished.call()

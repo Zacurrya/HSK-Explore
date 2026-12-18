@@ -657,6 +657,12 @@ func finish_reveal() -> void:
 func _river_result() -> void:
 	if not saw_view or not campaign:return
 	var next:=Onward.Residents.first_pending(book,4,9)
+	if book.file.get_value(Onward.SECTION,"complete",false) and not next.is_empty():
+		# A traveller who finished an older edition keeps the ending, not a
+		# fabricated written result. A separate action points to open study.
+		_note(Onward.copy.cq_title,Onward.copy.cq_done,_hud)
+		_button("Reading notes",Rect2(115,285,162,32),_reading_revisit.bind(next))
+		return
 	if Onward.Residents.finished_itinerary(book):
 		if not book.file.get_value(Onward.SECTION,"complete",false):
 			book.file.set_value(Onward.SECTION,"complete",true)
@@ -671,6 +677,11 @@ func _river_result() -> void:
 		chat_primary=_button(Onward.copy.stay,Rect2(125,286,153,32),_hud,true)
 		if int(next.chapter)<9:
 			_button("Revisit "+place,Rect2(288,286,235,32),_visit_earlier.bind(next))
+
+func _reading_revisit(item:Dictionary) -> void:
+	var place:=String(item.room).trim_prefix("cq_").capitalize()
+	_note("Reading notes",place+": "+String(item.get("lead",item.objective)),_hud)
+	if int(item.chapter)<9:_button("Revisit "+place,Rect2(110,285,195,32),_visit_earlier.bind(item))
 
 func _visit_earlier(item:Dictionary) -> void:
 	_save_city()

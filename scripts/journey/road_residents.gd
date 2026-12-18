@@ -1,5 +1,6 @@
 extends RefCounted
 ## Actual people on the required route. Merely parsing / walking into a room never teaches a word.
+const Written := preload("res://scripts/journey/classic_written_route.gd")
 const LESSON := preload("res://scripts/ui/road_resident_lesson.gd")
 const RECORDS := "road_residents_v1"
 static var _rooms: Dictionary = {}
@@ -19,9 +20,12 @@ static func load_data() -> void:
 			item.chapter=int(entry[0])
 			if item.has("skill"):_skills[item.skill]=item
 
-static func cleared(book,item:Dictionary) -> bool:
+static func spoken_cleared(book,item:Dictionary) -> bool:
 	if book.file.get_value(RECORDS,item.id,false): return true
 	return item.get("recovery",false) and (not item.has("skill") or book.file.has_section_key("road_grammar_first_v1",item.skill)) and item.targets.all(func(w):return book.records.get(w,{}).get("hits",0)>0)
+
+static func cleared(book,item:Dictionary) -> bool:
+	return spoken_cleared(book,item) and Written.contact_done(book,item.id)
 
 static func next_for_room(book, room_id:String, except_id:String="") -> Dictionary:
 	load_data()
@@ -68,7 +72,7 @@ static func coverage(book) -> Dictionary:
 
 static func finished_itinerary(book) -> bool:
 	var s:=coverage(book)
-	return s.rooms_remaining==0 and s.total==s.introduced and s.total==s.attempted and s.patterns==s.patterns_attempted
+	return s.rooms_remaining==0 and s.total==s.introduced and s.total==s.attempted and s.patterns==s.patterns_attempted and Written.finished(book)
 
 static func start(parent:Node, book, item:Dictionary, done:Callable):
 	load_data()
@@ -76,6 +80,7 @@ static func start(parent:Node, book, item:Dictionary, done:Callable):
 		done.call()
 		return null
 	var panel:=LESSON.new()
+	panel.written_only=spoken_cleared(book,item)
 	panel.prepare(book,item,lexicon,done)
 	panel.skill_library=_skills
 	parent.add_child(panel)

@@ -51,6 +51,10 @@ func run() -> void:
 	for area in [Room,"cq_food_lane"]:
 		for row in residents[area]:
 			seed.set_value("road_residents_v1",row.id,true)
+			# Seed previously completed study for this isolated hotpot fixture.
+			for task in preload("res://scripts/journey/classic_written_route.gd").tasks_for(row.id):
+				seed.set_value("classic_written_models_v1",task[1],true)
+				if task[0]=="review":seed.set_value("classic_written_passed_v1",task[1],true)
 	assert(seed.save(SAVE)==OK)
 	var chapter:=Route.instantiate()
 	chapter.campaign=true

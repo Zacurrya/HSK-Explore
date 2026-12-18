@@ -221,6 +221,16 @@ func present_reminder(word:String,caption:String,next:Callable) -> void:
 func _success(word: String) -> void:
 	_success_bubble(Ruby.new(word,game.book.words[word][0],16,10,INK,INK),game.book.words[word][1])
 
+## Shared success cue for written forms. Radicals and components must not
+## acquire pinyin or a made-up standalone reading just to show feedback.
+func confirm_written(value:String,meaning:String="") -> void:
+	var shape:=Label.new()
+	shape.text=value
+	shape.add_theme_font_override("font",Ruby.HANZI)
+	shape.add_theme_font_size_override("font_size",17)
+	shape.add_theme_color_override("font_color",INK)
+	_success_bubble(shape,meaning)
+
 ## Sentence builders use the same brief, non-modal cue as a correct word recall.
 ## Advance to the intended card/objective first so the cue survives its UI reset.
 func confirm_sentence(sentence: String, reading: String, next: Callable) -> void:

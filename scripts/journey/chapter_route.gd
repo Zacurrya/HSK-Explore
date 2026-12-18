@@ -65,11 +65,13 @@ func _sync_resident() -> void:
 	if is_instance_valid(marker):point=loc.dialogue_position(marker)
 	else:point+=Vector2(0,15)
 	loc.required_actor=actor
-	if entry.has("station"):point=loc.point(entry.station,point)
+	var resume_reading:=Residents.spoken_cleared(game.book,entry)
+	# A returning reader talks to the person, not a completed activity prop.
+	if entry.has("station") and not resume_reading:point=loc.point(entry.station,point)
 	resident=entry
 	game.current.x=point.x
 	game.current.y=point.y
-	game.current.objective=entry.objective
+	game.current.objective=("Read with "+String(entry.speaker)) if resume_reading else entry.objective
 
 func near_resident() -> bool:
 	if not active or resident.is_empty():return false
@@ -77,7 +79,7 @@ func near_resident() -> bool:
 	return _near_activity_inviter()
 
 func _near_activity_inviter() -> bool:
-	if not resident.has("activity"):return false
+	if not resident.has("activity") or Residents.spoken_cleared(game.book,resident):return false
 	var actor = game.art.locations.required_actor
 	return is_instance_valid(actor) and game.art.feet.distance_to(game.art.locations.dialogue_position(actor))<46
 
@@ -89,7 +91,7 @@ func _meet_resident() -> void:
 		return
 	resident_open=true
 	game._clear()
-	if resident.has("activity"):
+	if resident.has("activity") and not Residents.spoken_cleared(game.book,resident):
 		var activity = preload("res://scenes/chapter_04_hangzhou/parts/activities.tscn").instantiate()
 		game.ui.add_child(activity)
 		activity.begin(game,resident.activity,_start_resident_lesson)

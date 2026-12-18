@@ -197,7 +197,8 @@ func _transfer(index: int, backwards: bool) -> void:
 	await _snapshot(here+("_reverse" if backwards else "_forward"))
 	game._interact()
 	if here=="huangshan_shelter" and not backwards:
-		_button("Keep walking")
+		_button("Continue") # old/seeded save: model before recall
+		if _button("水"): _button("Continue")
 	if here=="huangshan_summit" and not backwards:
 		_check(_button("Continue"),"Keeper opens checkpoint")
 		while _button("Continue"):

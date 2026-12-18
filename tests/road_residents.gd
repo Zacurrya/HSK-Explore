@@ -11,6 +11,11 @@ var _failures:Array=[]
 var model_shot:=false
 var first_builder:=true
 var first_recall:=true
+var written_first_wrong:=false
+var written_cards:=0
+var written_model_capture:=false
+var written_radical_capture:=false
+var written_quiz_capture:=false
 var used_frames:=0
 var room_count:=0
 
@@ -37,9 +42,28 @@ func photo(label:String)->void:
 
 func solve(panel) -> bool:
 	var start_hits:int=panel.book.attempts
-	for i in 70:
+	for i in 96:
 		used_frames+=1
 		match panel.page:
+			"written_study","written_review","written_feedback":
+				written_cards+=1
+				if panel.page=="written_study" and not written_model_capture:
+					await photo("10-written-model");written_model_capture=true
+				if panel.page=="written_study" and panel.written.key.begins_with("r:") and not written_radical_capture:
+					await photo("11-written-radical");written_radical_capture=true
+				if panel.page=="written_review" and not written_quiz_capture:
+					await photo("12-written-quiz");written_quiz_capture=true
+				if panel.page=="written_review" and not written_first_wrong:
+					var key:String=panel.written.key
+					check(panel.book.written_studied(key),"Untaught written item: "+key)
+					var other:String=panel.written.candidates.filter(func(v):return v!=panel.written.answer)[0]
+					check(press(panel,other),"Missing wrong shape choice")
+					check(not panel.book.written_passed(key),"Miss manufactured written success")
+					check(press(panel,"Try again"),"Missing written reminder")
+					check(press(panel,panel.written.answer),"Missing corrected written answer")
+					check(panel.book.written_passed(key) and panel.book.file.get_value(panel.book.WRITTEN_FIRST,key,true)==false,"Retry didn't keep the first written miss")
+					written_first_wrong=true
+				elif not preload("res://tests/helpers/road_resident_driver.gd").answer_written(panel):return check(false,"Unplayable written card "+panel.page)
 			"opening","study","model":
 				if panel.page=="study" and interactions==0 and i==1:
 					check(panel.body.texture_filter==CanvasItem.TEXTURE_FILTER_NEAREST,"Preserve core pixel edges at fractional screen scale")
@@ -97,7 +121,7 @@ func solve(panel) -> bool:
 			_:
 				push_error("Unexpected lesson state "+panel.page);return false
 		if panel.closed:
-			check(panel.book.attempts>start_hits,"Turn had no graded interaction")
+			check(panel.written_only or panel.book.attempts>start_hits,"Spoken turn had no graded interaction")
 			return true
 	return check(false,"Lesson stalled: "+panel.item.id)
 
@@ -187,6 +211,9 @@ func _run() -> void:
 			check(g.chapter.resident.is_empty(),"Exit did not reopen: "+name)
 		chapter_totals[sample.chapter]=Residents.coverage(g.book)
 		print("RESIDENT ROOM ",name," ",g.book.records.size()-before," new / ",interactions-room_start," interactions / ",used_frames-pages_start," modal steps")
+	var written_stats=Residents.Written.coverage(g.book)
+	print("WRITTEN ",written_stats,"; actual rendered-card actions ",written_cards)
+	check(Residents.Written.finished(g.book) and written_first_wrong,"Written coverage not earned")
 	var stats=Residents.coverage(g.book)
 	check(stats.total==300 and stats.introduced==300,"Missing teaching "+str(stats))
 	check(stats.attempted==300 and stats.rooms_remaining==0 and Residents.finished_itinerary(g.book),"Unattempted core words "+str(stats))

@@ -78,6 +78,9 @@ func _run() -> void:
 		if stage=="road_jingdezhen_shelter":
 			assert(game.chapter.near_exit()=="ceramics_district","Shelter objective exits to ceramics")
 		game._interact()
+		if stage in ["west_lake_walk","huangshan_shelter"]:
+			_click(game.ui,"Continue") # written model or migration catch-up
+			if _click(game.ui,"水"): _click(game.ui,"Continue")
 		if game.chapter.data.has("challenge"):
 			assert(_click(game.ui,"Continue"))
 			for step in 4:

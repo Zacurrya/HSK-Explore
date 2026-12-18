@@ -25,11 +25,16 @@ func _run() -> void:
 		g._choose(0)
 		g.stop=g.book.route.stops.size()
 		g.chapter.game=g;g.chapter.active=true
-		for i in range(stop[1]):g.book.file.set_value(Residents.RECORDS,Residents._rooms[stop[0]][i].id,true)
+		for i in range(stop[1]):
+			# Isolate this minigame only: earlier spoken AND written turns are seeded, not earned.
+			var earlier:String=Residents._rooms[stop[0]][i].id
+			g.book.file.set_value(Residents.RECORDS,earlier,true)
+			preload("res://tests/helpers/road_resident_driver.gd").completed_written_fixture(g.book,earlier)
 		g.chapter.enter(stop[0],true)
 		await process_frame
 		var item:Dictionary=g.chapter.resident
 		assert(item.id==Residents._rooms[stop[0]][stop[1]].id)
+		var written_before=Residents.Written.coverage(g.book)
 		var target=Vector2(g.current.x,g.current.y)
 		var path:PackedVector2Array=g.art.locations.authored_walk_path(g.art.feet,target)
 		assert(not path.is_empty() and path[-1].distance_to(target)<40.0)
@@ -87,6 +92,7 @@ func _run() -> void:
 		for child in g.get_children():
 			if child is Lesson and not child.is_queued_for_deletion():panel=child;break
 		assert(panel!=null and panel.item.id==item.id)
+		assert(Residents.Written.coverage(g.book)==written_before,"Completing an activity cannot grant reading marks")
 		assert(not g.book.file.get_value(Residents.RECORDS,item.id,false),"A minigame cannot skip graded learning")
 		print("PASS ",stop[0]," ",item.id," original lesson entered without credit")
 	unload_current_scene()

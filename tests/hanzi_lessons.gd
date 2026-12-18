@@ -34,10 +34,10 @@ func run() -> void:
 			for beat in beats:
 				if not beat is Array or beat.is_empty():
 					continue
-				if beat[0] in ["hanzi","hanzi_review","hanzi_offer","hanzi_offer_review"]:
+				if beat[0] in ["hanzi","hanzi_review","hanzi_offer","hanzi_offer_review","hanzi_required","hanzi_required_review"]:
 					assert(lessons.has(beat[1]))
 					shape_count += 1
-					if beat[0] in ["hanzi","hanzi_offer"]:
+					if beat[0] in ["hanzi","hanzi_offer","hanzi_required"]:
 						introduced[beat[1]]=stage
 					else:
 						reviews[beat[1]]=stage

@@ -41,8 +41,9 @@ func answer() -> void:
 	assert(is_instance_valid(panel))
 	var guard:=0
 	while not panel.closed:
-		guard+=1;assert(guard<44,"did not finish "+str(panel.item.id))
+		guard+=1;assert(guard<72,"did not finish "+str(panel.item.id))
 		match panel.page:
+			"written_study","written_review","written_feedback": assert(preload("res://tests/helpers/road_resident_driver.gd").answer_written(panel))
 			"recall":
 				var choice: String=panel.quiz_word+"   "+panel.book.words[panel.quiz_word][0]
 				if not button(panel,choice):
@@ -63,11 +64,12 @@ func trail_residents() -> void:
 	var room:String=game.places.current_key
 	while not game.residents.item.is_empty():
 		var id:String=game.residents.item.id
+		var details:Dictionary=game.residents.item.duplicate(true)
 		await trail_walk_to(game.residents.actor)
 		assert(game.mode=="resident",str([room,id,game.traveller.position,game.residents.actor.position]))
 		if steps==0:await shot("01-first-conversation")
 		await answer()
-		assert(game.book.file.get_value(Road.Residents.RECORDS,id,false))
+		assert(Road.Residents.cleared(game.book,details),"Real or previously waived spoken turn plus actual written work")
 		assert(game.places.current_key==room and game.mode=="walk")
 	print("Physical speakers and graded responses: ",room)
 func walk_gate(id:String) -> void:
@@ -194,6 +196,10 @@ func _run() -> void:
 	assert(not Road.Residents.finished_itinerary(book))
 	for skill in Road.Residents._skills:
 		book.file.set_value("road_grammar_first_v1",skill,true)
+	assert(not Road.Residents.finished_itinerary(book),"Spoken-only legacy fixture must not pass new written requirements")
+	for room in Road.Residents._rooms:
+		for row in Road.Residents._rooms[room]:
+			preload("res://tests/helpers/road_resident_driver.gd").completed_written_fixture(book,row.id)
 	book.save()
 	assert(Road.Residents.finished_itinerary(book))
 	Road.go(self,book,9);await room_ready()

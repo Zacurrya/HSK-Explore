@@ -16,10 +16,7 @@ show the model again; a separate Picture clue button opens an exact-codepoint
 art/glyph pair when an asset exists. A picture is a memory aid, not writing
 history or completion credit.
 
-West Lake offers a short optional model for standalone 水 to players who already
-know the spoken word. Huangshan shelter offers the delayed recognition only if
-that form was studied. Both interactions focus the regular route continuation
-by default, and “Keep walking” or “Skip” advances normally with no penalty.
+West Lake models standalone 水 and the three-dot water radical for every unstudied traveller. Huangshan shelter requires one recognition attempt after the model; an incorrect attempt receives a correction, never a hit. Travellers on older saves who skipped West Lake see the full model before they are tested at the shelter. The two cards do not teach a spoken word, grant a boss score, or regrade a previously attempted shelter review. All other optional notebook practice stays available. This introductory pair shares the notebook ledger. The separate [compulsory classic 150 written route](CLASSIC_WRITTEN.md) uses an independent ledger; optional play cannot complete or bypass it.
 The middle hook, left folded stroke and right strokes follow the [Education
 Ministry dictionary's regular-script model](https://dict.variants.moe.edu.tw/dictView.jsp?ID=23284&la=0).
 

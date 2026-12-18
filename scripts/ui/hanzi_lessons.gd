@@ -54,9 +54,9 @@ func _back(card: Control, caption: String, next: Callable) -> void:
 	button.show()
 	button.pressed.connect(next,CONNECT_ONE_SHOT)
 
-func teach(game, id: String, next: Callable, revisit := false, skippable := false) -> void:
+func teach(game, id: String, next: Callable, revisit := false, skippable := false, written_model := false) -> void:
 	var item: Dictionary = game.book.route.hanzi_lessons[id]
-	if not _ready_for(game,item) or (game.book.hanzi_progress(id).studied and not revisit):
+	if (not written_model and not _ready_for(game,item)) or (game.book.hanzi_progress(id).studied and not revisit):
 		next.call()
 		return
 	var card := _card(game,item.title,item.note)
@@ -67,12 +67,26 @@ func teach(game, id: String, next: Callable, revisit := false, skippable := fals
 	)
 	if revisit or skippable:
 		_back(card,"Back" if revisit else "Skip",next)
-	_aid_button(game,card,item,teach.bind(game,id,next,revisit,skippable))
+	_aid_button(game,card,item,teach.bind(game,id,next,revisit,skippable,written_model))
 
-func review(game, id: String, place: String, next: Callable) -> void:
+## A required written model provides its own reading and meaning without unlocking
+## it in the spoken course. Saves arriving beyond the model see it before recall.
+func required_study(game, id: String, next: Callable) -> void:
+	teach(game,id,next,false,false,true)
+
+func required_review(game, id: String, place: String, next: Callable) -> void:
+	var entry: Dictionary = game.book.hanzi_progress(id)
+	if entry.places.has(place):
+		next.call()
+	elif not entry.studied:
+		required_study(game,id,review.bind(game,id,place,next,true))
+	else:
+		review(game,id,place,next,true)
+
+func review(game, id: String, place: String, next: Callable, written_model := false) -> void:
 	var item: Dictionary = game.book.route.hanzi_lessons[id]
 	var entry: Dictionary = game.book.hanzi_progress(id)
-	if not entry.studied or not _ready_for(game,item) or (place!="practice" and entry.places.has(place)):
+	if not entry.studied or (not written_model and not _ready_for(game,item)) or (place!="practice" and entry.places.has(place)):
 		next.call()
 		return
 	var card := _card(game,"Recognise the Hanzi",item.prompt)

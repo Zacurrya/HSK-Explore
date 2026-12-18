@@ -245,3 +245,31 @@ func grade_hanzi(id: String, correct: bool, place: String, prompt_id: int) -> vo
 	entry.due = Time.get_unix_time_from_system() + (INTERVALS[mini(int(entry.hits)-1,INTERVALS.size()-1)] if correct else 60)
 	file.set_value("hanzi",id,entry)
 	save()
+
+# Classic written HSK: never infer study from a visit, a spoken score, older
+# optional notes, or a saved ending. Only real model/answer actions write.
+const WRITTEN_MODELS := "classic_written_models_v1"
+const WRITTEN_FIRST := "classic_written_first_v1"
+const WRITTEN_PASSED := "classic_written_passed_v1"
+func written_studied(key:String)->bool:return bool(file.get_value(WRITTEN_MODELS,key,false))
+func written_passed(key:String)->bool:return bool(file.get_value(WRITTEN_PASSED,key,false))
+
+func written_study(key:String) -> void:
+	var route_index=preload("res://scripts/journey/classic_written_route.gd")
+	route_index.load_data()
+	if written_studied(key):return
+	var value:=key.substr(2)
+	if key.begins_with("w:") and value in route_index.word_forms:
+		file.set_value(WRITTEN_MODELS,key,true)
+		# The canonical study card displays this entire word and its glyphs.
+		for glyph in value:file.set_value(WRITTEN_MODELS,"g:"+glyph,true)
+	elif (key.begins_with("r:") and route_index.radicals.has(value)) or (key.begins_with("v:") and route_index.contrasts.has(value)):
+		file.set_value(WRITTEN_MODELS,key,true)
+	else:return
+	save()
+
+func written_attempt(key:String,correct:bool) -> void:
+	if not written_studied(key) or written_passed(key):return
+	if not file.has_section_key(WRITTEN_FIRST,key):file.set_value(WRITTEN_FIRST,key,correct)
+	if correct:file.set_value(WRITTEN_PASSED,key,true)
+	save()

@@ -67,6 +67,7 @@ func selector_audit() -> void:
 			must(not expectation.is_empty() and Handoffs.clue(fresh,item)==expectation,"Selected handoff: "+str(item.id))
 			must(not item.objective.begins_with("Talk to ") and not item.lead.is_empty(),"Generic "+str(item.id))
 			fresh.file.set_value(Residents.RECORDS,item.id,true)
+			preload("res://tests/helpers/road_resident_driver.gd").completed_written_fixture(fresh,item.id)
 			must(Handoffs.clue(fresh,item)==expectation,"Changed on close: "+str(item.id))
 			n+=1
 	var lane:Array=Residents._rooms.hangzhou_guesthouse_lane
@@ -74,6 +75,7 @@ func selector_audit() -> void:
 	for w in lane[1].targets:
 		fresh.learn(w)
 		fresh.records[w].hits=1
+	preload("res://tests/helpers/road_resident_driver.gd").completed_written_fixture(fresh,lane[1].id)
 	var prior:=fresh.records.duplicate(true) as Dictionary
 	var encoded:String=fresh.file.encode_to_text()
 	must(Handoffs.clue(fresh,lane[0])==lane[2].lead,"Don't send the player to a skipped recovery visit")
@@ -95,6 +97,7 @@ func _run() -> void:
 	# Seed only earlier completions in this precise story slice; retain an old score.
 	var rows:Array=Residents._rooms[Room]
 	game.book.file.set_value(Residents.RECORDS,rows[0].id,true)
+	preload("res://tests/helpers/road_resident_driver.gd").completed_written_fixture(game.book,rows[0].id)
 	game.book.file.set_value("wuhan_finale","correct",4)
 	game.book.save()
 	game.chapter.enter(Room,true);mute_goal()
@@ -135,6 +138,7 @@ func _run() -> void:
 		for step in 60:
 			if panel.page=="handoff":break
 			match panel.page:
+				"written_study","written_review","written_feedback":must(preload("res://tests/helpers/road_resident_driver.gd").answer_written(panel),"Written turn "+panel.page)
 				"opening","study","model":must(button(panel,"Continue"),"Study control")
 				"recall":panel._check_word(panel.quiz_word,panel.cursor>=panel.focal.size())
 				"build":

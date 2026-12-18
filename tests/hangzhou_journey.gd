@@ -143,6 +143,8 @@ func _transfer(index: int, backwards: bool) -> void:
 	if backwards:
 		_check(game.chapter.near_exit()==dest,here+": reverse route")
 	game._interact()
+	if here=="west_lake_walk" and not backwards:
+		_button("Continue") # required written model, if not already studied
 	if here=="longjing_tea_shop" and not backwards:
 		_check(_button("Continue"),"Tea master opens checkpoint")
 		for i in 2:
