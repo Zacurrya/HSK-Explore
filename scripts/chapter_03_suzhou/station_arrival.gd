@@ -80,9 +80,9 @@ func _toggle(g) -> void:
 	g._note("LOCKER A12","Suitcase stored. Return here to collect it." if store else "Unlocked. I have my suitcase again.",g.chapter.hud)
 
 func book_taxi(g) -> void:
-	_screen(g,"TAXI")
-	g._label("South Square\n↓\nPingjiang Road\nSouth entrance",Rect2(217,69,206,123),16)
-	g._button("Call taxi",Rect2(229,222,182,32),travel.bind(g,true),true)
+	_screen(g,"PICK-UP")
+	g._label("South Square · Ride-hail\n↓\nPingjiang Road\nSouth entrance",Rect2(217,69,206,123),14)
+	g._button("Request car",Rect2(229,222,182,32),travel.bind(g,true),true)
 
 func travel(g, taxi: bool) -> void:
 	g._clear()

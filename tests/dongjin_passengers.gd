@@ -87,7 +87,7 @@ func run() -> void:
 	await process_frame
 	await process_frame
 	var pier = game.art.locations.current.get_node("Environment/EastJinlingBoarding")
-	assert(pier.get_node("PontoonGrating").get_used_cells().size()==6)
+	assert(pier.get_node("PontoonGrating").get_used_cells().size()==12)
 	var canopy_pos: Vector2 = pier.get_node("BerthCanopy").get_global_transform_with_canvas().origin
 	print("Boarding canopy/feet: ",canopy_pos, " / ",game.art.feet, " camera ", game.art.locations.position)
 	assert(Rect2(0,0,640,360).has_point(canopy_pos) and pier.is_visible_in_tree())
@@ -155,7 +155,11 @@ func run() -> void:
 	assert(game.chapter.stage=="lujiazui_arrival" and frame_count==2)
 	assert(game.book.file.get_value("book","jiangnan")=="lujiazui_arrival")
 	await create_timer(.8).timeout
-	assert(game.art.locations.current.has_node("Environment/WharfExit/DongchangSign"))
+	var landing = game.art.locations.current.get_node("Environment/WharfExit")
+	assert(landing.has_node("DongchangSign") and landing.has_node("TicketStation"))
+	assert(landing.get_node("LandingDeck").get_used_cells().size()==18)
+	assert(landing.get_node("GangwayGrating").get_used_cells().size()==6)
+	assert(Rect2(7,211,192,96).has_point(game.art.feet),"Arrival spawn should be on the walkable Dongchang platform")
 	await photo("06_arrival")
-	print("Dongjin: walked pier, saloon, upper-deck, stairs and two optional passengers; model→balcony→Dongchang. Known = ",known, ", window = ",root.size)
+	print("Dongjin: walked the East Jinling gangway, saloon, upper-deck, stairs and two optional passengers; arrived on the walkable Dongchang platform. Known = ",known, ", window = ",root.size)
 	game.queue_free();await create_timer(.6).timeout;quit()

@@ -281,15 +281,23 @@ for cabin in (True,False):
 # gangway and threshold below. Keep the surrounding promenade and its occupants visible.
 pier='[gd_scene format=4]\n'+E+Prs(['canopy','kiosk'])+ext('PackedScene','scenes/chapter_02_shanghai/parts/dongjin_berth_vessel.tscn','Moored')+'\n[node name="JinlingLanding" type="Node2D"]\ntexture_filter=1\n'
 pier+='\n[node name="BerthingVessel" parent="." instance=ExtResource("Moored")]\n'+pos(199,-65)
-pier+=tiles('PontoonGrating',79,-5,3,2,4,'.')+sprite('BerthCanopy','canopy',32,-60,'.')+sign('Plaque','金陵东路渡口',79,-40,11,'.')
-pier+=poly('LandingLeftCheek',[(67,-5),(78,-5),(80,57),(67,59)],'Color(0.28,0.38,0.34,1)','.')+poly('LandingRightCheek',[(176,-5),(183,-7),(195,54),(176,59)],'Color(0.28,0.38,0.34,1)','.')
+pier+=tiles('PontoonGrating',79,-5,3,4,4,'.')+sprite('BerthCanopy','canopy',32,-60,'.')+sign('Plaque','金陵东路渡口',79,-40,11,'.')
+pier+=poly('LandingLeftCheek',[(67,-5),(78,-5),(78,121),(67,123)],'Color(0.28,0.38,0.34,1)','.')+poly('LandingRightCheek',[(176,-5),(183,-7),(183,121),(176,123)],'Color(0.28,0.38,0.34,1)','.')
 for i in (0,1):
- x=77 if i==0 else 175;dx=-6 if i==0 else 10
- for j in (0,21,43,59):
-  posx=x+int(j*dx/59);pier+=rect('GatePost%d_%d'%(i,j),posx,-10+j,3,11,'#687969','.')
- pier+=poly('PassageRail'+str(i),[(x,-13),(x+2,-13),(x+dx+3,47),(x+dx,47)],'Color(0.82,0.81,0.69,1)','.')
-pier+=sprite('Reader','kiosk',147,12,'.')+rect('GangwayEdge',78,-1,3,61,'#596e65','.')+rect('GangwayLip',79,56,97,3,'#c3a361','.')
+ x=77 if i==0 else 175
+ for j in (0,21,43,65,87,109,123):
+  pier+=rect('GatePost%d_%d'%(i,j),x,-10+j,3,11,'#687969','.')
+ pier+=poly('PassageRail'+str(i),[(x,-13),(x+2,-13),(x+2,111),(x,111)],'Color(0.82,0.81,0.69,1)','.')
+pier+=sprite('Reader','kiosk',147,12,'.')+rect('GangwayEdge',78,-1,3,125,'#596e65','.')+rect('GangwayLip',79,120,97,3,'#c3a361','.')
 (sc/'parts/dongjin_pier.tscn').write_text(pier)
+
+# Dongchang's arrival landing mirrors the pedestrian gangway and ticket point at
+# East Jinling. It stays inside the existing continuous Lujiazui plaza scene.
+landing='[gd_scene format=4]\n'+ext('TileSet','assets/tilesets/dongjin_passenger.tres','Kit')+ext('FontFile','assets/art/ui/fonts/noto_sc.otf','Font')+ext('Texture2D','assets/art/props/dongjin/canopy.png','canopy')+ext('Texture2D','assets/art/props/dongjin/kiosk.png','kiosk')
+landing+='\n[node name="WharfExit" type="Node2D"]\ntexture_filter=1\n'
+landing+=tiles('LandingDeck',0,60,6,3,1,'.')+tiles('GangwayGrating',0,60,2,3,4,'.')
+landing+=sprite('BerthCanopy','canopy',0,0,'.')+sign('DongchangSign','东昌路渡口',38,21,12,'.')+sprite('TicketStation','kiosk',108,38,'.')
+(sc/'parts/dongchang_landing.tscn').write_text(landing)
 # Register in already-discovered cultural conversations; neither is a story gate.
 p=root/'assets/data/chapter_02_shanghai/cultural_npcs.json';obj=json.loads(p.read_text())
 for k,sp,pref,word,q in [('tea','COMMUTER','Would you hold my cup for a second? I need both hands on those stairs.','茶','What was in her cup: how do you say tea?'),('ticket_recall','PASSENGER','The wind keeps trying to steal this little paper ticket. I’d better put it in my pocket.','票','What is the little paper ticket called?')]:

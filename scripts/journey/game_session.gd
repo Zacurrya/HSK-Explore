@@ -223,6 +223,11 @@ func _music(track: String) -> void:
 		music.stream = load("res://assets/audio/music/music_"+track+"_loop.wav")
 	music.play()
 
+func _start_road_rain() -> void:
+	# Use the existing shared rain setup: it owns both the looped rain SFX and
+	# the rain music bed, and is also used by the opening arrival scene.
+	_start_rain()
+
 func _clear() -> void:
 	_dismiss_tao_alert()
 	ui.position = Vector2.ZERO

@@ -270,8 +270,8 @@ func station_rank_layout(a) -> void:
 		district.tile(a,district.streets,0,5,x,118)
 	place(a,HSR,12,4,2,4,58,46)
 	a._sign(52,84,"STATION")
-	a._sign(264,76,"SOUTH SQUARE  •  TAXI")
-	a._sign(504,120,"WALK TO TOWN →")
+	a._sign(264,76,"SOUTH SQUARE  •  PICK-UP")
+	a._sign(504,120,"OLD TOWN  →")
 
 func layout_jobs(a) -> Dictionary:
 	var jobs := {

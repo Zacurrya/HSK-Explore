@@ -39,31 +39,40 @@ def door(b, tag, x, width, y=119, height=72):
 
 def exterior():
     s=Set(); b=s.box
-    b("SkyBehindRoofs",320,25,690,140,4,-83,"778993")
-    b("LimestoneFoundation",320,109,700,115,23,-24,"91968f")
-    b("WhiteStoneFacade",320,107,674,96,20,-8,"d2d0c3")
+    # The real Suzhou station mixes Jiangnan white walls and dark tile with a
+    # modern glazed hall. Keep that layered silhouette, but avoid the tall,
+    # repeated temple gables that made the old frontage read as a pavilion.
+    b("SkyBehindRoof",320,28,700,142,4,-83,"778993")
+    b("StationMass",320,104,700,116,23,-24,"91968f")
+    b("WhiteStoneFacade",320,105,674,100,20,-8,"d2d0c3")
     b("WallPlinth",320,151,684,17,28,4,"969e96")
-    for x in (31,89,330,386,442,498,554,610):
-        bay(b,str(x),x,112,37,55,6)
-    for x in (5,61,116,312,348,406,462,518,574,637):
-        b("WhitePier"+str(x),x,111,10,91,27,13,"dad9cc")
-        b("PierRebate"+str(x),x+4,111,3,88,28,17,"b3b7a9")
-    door(b,"Main",216,164,119,72)
-    # The roof volume has overlapping, low angular gables and no pagoda ornament.
-    for name,x,w,ridge in (("West",73,155,35),("Porch",216,216,15),
-                           ("Centre",391,186,23),("East",553,186,37)):
-        eave=72
-        b("RoofFascia"+name,x,eave,w+6,11,24,13,"3e4b53")
-        b("GableBacking"+name,x,61,w-8,21,16,3,"6c7a7a")
-        for i in range(7):
-            half=w/2*(1-i/9)
-            y=eave-i*(eave-ridge)/8
-            b(f"RoofCourse{name}_{i}",x,y,2*half,7,30-i,11-i,"4f5a5d" if i%2 else "414e55")
-        diag(b,"WestBlackTileEave"+name,x-w/2,eave,x,ridge,6,25,"343d46")
-        diag(b,"EastBlackTileEave"+name,x,ridge,x+w/2,eave,6,25,"343d46")
-        diag(b,"WestEaveHighlight"+name,x-w/2,eave-3,x,ridge-3,2,29,"6b7878")
-        diag(b,"EastEaveHighlight"+name,x,ridge-3,x+w/2,eave-3,2,29,"6b7878")
-        b("SteelFrieze"+name,x,77,w-3,3,21,24,"80908a")
+    for x in (28,91,154,344,408,486,549,612):
+        bay(b,str(x),x,112,47,58,6)
+    for x in (5,65,126,184,320,376,440,456,514,575,637):
+        b("WhitePier"+str(x),x,111,11,94,27,13,"dad9cc")
+        b("PierRebate"+str(x),x+4,111,3,91,28,17,"b3b7a9")
+    # Central doors and the broad overhang read as an arrival hall instead of
+    # a row of unrelated houses. A short dark-tile edge preserves local style.
+    door(b,"Main",216,164,119,74)
+    b("MainCanopyUnderside",216,76,246,15,38,23,"414c50")
+    b("MainCanopyFace",216,69,248,7,41,26,"aab1a5")
+    b("MainCanopyTileEdge",216,80,258,5,45,29,"343d46")
+    for x in range(101,332,32):
+        b("CanopyLight"+str(x),x,79,10,2,10,34,"d9d4ad")
+    # One low, shallow roof line and two overlapping wings echo the station's
+    # abstracted Suzhou roof forms without four steep competing peaks.
+    b("RoofCore",320,37,706,27,38,7,"424e54")
+    b("RoofTop",320,23,690,8,36,11,"6b7778")
+    b("RoofShadow",320,53,706,5,48,17,"303b42")
+    diag(b,"RoofLeftSlope",0,52,244,31,9,26,"343d46")
+    diag(b,"RoofRightSlope",244,31,488,52,9,26,"343d46")
+    diag(b,"RoofLeftHighlight",0,47,244,26,2,31,"7d8983")
+    diag(b,"RoofRightHighlight",244,26,488,47,2,31,"7d8983")
+    b("RoofEastWing",566,47,181,24,33,15,"515c61")
+    b("RoofWestWing",74,47,181,24,33,15,"515c61")
+    b("WingWhiteEdge",74,59,181,4,36,18,"c4c7ba")
+    b("WingWhiteEdgeEast",566,59,181,4,36,18,"c4c7ba")
+    b("DiamondBeam",320,93,442,4,27,22,"89978e")
     s.save("SuzhouOldTownStationFacade",OUT/"suzhou_station_facade.tscn")
 
 

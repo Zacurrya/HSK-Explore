@@ -4,6 +4,7 @@
 
 [ext_resource type="Texture2D" path="res://assets/art/props/hongqiao_dining.png" id="1_48ho1"]
 [ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="2_lsob5"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/vocab_icons.png" id="CoffeeIcons"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_it4tk"]
 texture = ExtResource("1_48ho1")
@@ -128,6 +129,50 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="NPCs" type="Node2D" parent="." unique_id=1365936863]
+
+[node name="SleepingPassenger" type="Node2D" parent="NPCs"]
+position = Vector2(84, 250)
+
+[node name="Asleep" type="Sprite2D" parent="NPCs/SleepingPassenger"]
+texture_filter = 1
+rotation = -1.570796
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 96, 64, 96)
+region_filter_clip_enabled = true
+
+[node name="SleepMarks" type="Label" parent="NPCs/SleepingPassenger"]
+offset_left = -12.0
+offset_top = -42.0
+offset_right = 24.0
+offset_bottom = -26.0
+theme_override_fonts/font = ExtResource("2_lsob5")
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.878431, 0.894118, 0.933333, 1)
+text = "z z"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Awake" type="Sprite2D" parent="NPCs/SleepingPassenger"]
+visible = false
+position = Vector2(70, 8)
+texture_filter = 1
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 96, 64, 96)
+region_filter_clip_enabled = true
+
+[node name="CoffeeForPassenger" type="Sprite2D" parent="Environment"]
+visible = false
+position = Vector2(118, 246)
+texture_filter = 1
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("CoffeeIcons")
+region_enabled = true
+region_rect = Rect2(160, 64, 32, 32)
+region_filter_clip_enabled = true
 
 [node name="SpawnPoints" type="Node2D" parent="." unique_id=1508376167]
 
