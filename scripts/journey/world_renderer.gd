@@ -235,6 +235,8 @@ func paint_traveller(canvas: Node2D, ground: Vector2) -> void:
 
 
 func _draw() -> void:
+	if room=="day_balcony" and native_has("mezzanine_machine"):
+		return # Authored treads, real traveller and near balustrade own all draw ordering.
 	if descending or room=="day_balcony":
 		_descent()
 		return

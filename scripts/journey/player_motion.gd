@@ -202,8 +202,7 @@ func tick(delta: float) -> void:
 				else:
 					next = game.art.feet
 	if game.art.room=="day_balcony":
-		next.x = clampf(next.x,44,596)
-		next.y = 112+clampf((next.x-156)*.5,0,152)
+		next = game.art.locations.current.at_x(next.x)
 	if game.art.room=="day_rail":
 		next = game.art.hongqiao.move(game.art.feet,(game.art.feet+velocity*delta).clamp(Vector2(22,213),Vector2(game.art.limit(),604)))
 		if next==game.art.feet:
@@ -313,9 +312,12 @@ func handle_input(event: InputEvent) -> void:
 	elif event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_V:
 		game._book()
 	elif (event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT) or (
-			event is InputEventScreenTouch and event.pressed and (game.chapter.has_walking_door() or game.hotel_journey.has_walking_door() or game.art.room in ["day_pingjiang","day_suzhou_dongshan"] or ExpressTrip.authored(game) or game.chapter.CityArrivals.handles(game.chapter) or game.art.room=="ceramics_district" or game.art.room in ["S02","S02-water","day_welcome","day_documents","day_claim","S03","S04","S05","S07","maglev_longyang_platform","S09-night-street","day_yuyuan_bazaar","day_lujiazui","day_pearl_forecourt","day_pearl_lobby","day_pearl_deck","day_canal","day_suzhou_garden","day_suzhou_pond","day_suzhou_station","day_suzhou_information","day_suzhou_waiting_room","day_station_rank","day_rail_platform"])):
+			event is InputEventScreenTouch and event.pressed and (game.chapter.has_walking_door() or game.hotel_journey.has_walking_door() or game.art.room in ["day_pingjiang","day_suzhou_dongshan"] or ExpressTrip.authored(game) or game.chapter.CityArrivals.handles(game.chapter) or game.art.room=="ceramics_district" or game.art.room in ["S02","S02-water","day_welcome","day_documents","day_balcony","day_claim","S03","S04","S05","S07","maglev_longyang_platform","S09-night-street","day_yuyuan_bazaar","day_lujiazui","day_pearl_forecourt","day_pearl_lobby","day_pearl_deck","day_canal","day_suzhou_garden","day_suzhou_pond","day_suzhou_station","day_suzhou_information","day_suzhou_waiting_room","day_station_rank","day_rail_platform"])):
 		corridor_detour.clear()
 		var point: Vector2 = game.get_global_transform_with_canvas().affine_inverse()*event.position + Vector2(game.art.scroll(),game.art.vertical_scroll())
+		if game.art.room=="day_balcony":
+			game.destination = game.art.locations.current.at_x(point.x)
+			return
 		var aisle := _bridge_aisle()
 		if aisle.has_area():
 			# A tap on the sign, a passenger or the wall should lead onto the
