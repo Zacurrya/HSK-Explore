@@ -740,8 +740,8 @@ func _fare(retry := false) -> void:
 	var reduced := standard-discount
 	_word_button(YuanAmount.text(reduced),Rect2(333,270,185,45),_question,false,"",YuanAmount.reading(reduced))
 
-func _note(title: String, text: String, then: Callable, caption := "Continue", tint := PAPER, highlights: Array = []) -> void:
-	session_cards._note(title,text,then,caption,tint,highlights)
+func _note(title: String, text: String, then: Callable, caption := "Continue", tint := PAPER, highlights: Array = [], on_skip := Callable()) -> void:
+	session_cards._note(title,text,then,caption,tint,highlights,on_skip)
 
 func _beat(text: String, then: Callable, caption := "Continue") -> void:
 	session_cards._beat(text,then,caption)

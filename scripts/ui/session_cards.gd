@@ -77,7 +77,7 @@ func _picture(texture: Texture2D, at: Vector2) -> TextureRect:
 	game.ui.add_child(view)
 	return view
 
-func _note(title: String, text: String, then: Callable, caption := "Continue", tint := PAPER, highlights: Array = []) -> void:
+func _note(title: String, text: String, then: Callable, caption := "Continue", tint := PAPER, highlights: Array = [], on_skip := Callable()) -> void:
 	game._clear()
 	var panel = PanelContainer.new()
 	var style = PixelUI.card()
@@ -87,8 +87,6 @@ func _note(title: String, text: String, then: Callable, caption := "Continue", t
 	panel.custom_minimum_size.x = clampf(text.length()*6+28,258,380)
 	panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	game.ui.add_child(panel)
-	if caption!="Back":
-		game.history.attach(game.ui,panel)
 	var stack = VBoxContainer.new()
 	panel.add_child(stack)
 	for line in [title,text]:
@@ -117,17 +115,32 @@ func _note(title: String, text: String, then: Callable, caption := "Continue", t
 		label.add_theme_font_size_override("font_size",11 if line==title else 12)
 		label.add_theme_color_override("font_color",MINT if line==title else tint)
 		stack.add_child(label)
+	# Keep history, optional Skip, and Continue in the same flow layout.
+	# Their controls should never depend on the text's resulting card width.
+	var footer := HBoxContainer.new()
+	footer.add_theme_constant_override("separation",8)
+	stack.add_child(footer)
 	var button: Button
 	if caption=="Back":
 		button = History.arrow(then)
-		stack.add_child(button)
-		button.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		footer.add_child(button)
 	else:
+		game.history.attach(game.ui,panel,footer)
+		if on_skip.is_valid():
+			var skip: Button = _button("Skip",Rect2(0,0,56,24),on_skip)
+			skip.reparent(footer,false)
+			skip.custom_minimum_size = Vector2(56,24)
+			skip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			skip.add_theme_font_size_override("font_size",11)
+		var gap := Control.new()
+		gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		footer.add_child(gap)
 		button = _button(caption,Rect2(0,0,82,24),then)
 		PixelUI.primary(button)
-		button.reparent(stack,false)
-		button.size_flags_horizontal = Control.SIZE_SHRINK_END
+		button.reparent(footer,false)
 		button.custom_minimum_size = Vector2(82,24)
+		button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	button.add_theme_font_size_override("font_size",11)
 	button.grab_focus()
 	panel.minimum_size_changed.connect(panel.reset_size,CONNECT_DEFERRED)

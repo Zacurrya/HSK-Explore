@@ -362,8 +362,7 @@ func _before_exit(proceed: Callable) -> void:
 		proceed.call()
 	game._clear()
 	game.art.recall_visible = true
-	game._note("RECALL GUY","Before you go, want to try one thing you missed?",_exit_practice.bind(selected,0,next))
-	game._button("Skip",Rect2(141,303,56,26),next)
+	game._note("RECALL GUY","Before you go, want to try one thing you missed?",_exit_practice.bind(selected,0,next),"Continue",game.PAPER,[],next)
 
 
 func _review_menu(word: String) -> void:

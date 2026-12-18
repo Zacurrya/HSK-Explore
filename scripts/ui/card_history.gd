@@ -29,11 +29,14 @@ static func arrow(handler: Callable, description := "Back") -> Button:
 	button.pressed.connect(handler)
 	return button
 
-func attach(ui: Control, panel: Control) -> void:
+func attach(ui: Control, panel: Control, footer: HBoxContainer = null) -> void:
 	active = true
 	if pages.is_empty():
 		return
 	var back := arrow(_open.bind(ui),"Previous text")
+	if footer != null:
+		footer.add_child(back)
+		return
 	ui.add_child(back)
 	var align := func():
 		back.position = Vector2(maxf(1,panel.position.x-37),panel.position.y+panel.size.y-27)
