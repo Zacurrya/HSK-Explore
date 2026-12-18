@@ -4,6 +4,9 @@ const ROOMS := ["day_dining","day_coffee","day_tea"]
 const STAIRS := ["West","East"]
 const SHOPS := {"Coffee":"day_coffee","Tea":"day_tea"}
 const GUEST_COFFEE_FLAG := "hongqiao_guest_coffee_given"
+const CUP_READY_FLAG := "hongqiao_guest_coffee_ready"
+const PASSENGER := "NPCs/SleepingPassenger"
+var carrying_coffee := false
 var rail_objective: Dictionary
 var content: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/chapter_02_shanghai/hongqiao.json")).dining
 
@@ -17,7 +20,9 @@ func nearby(a) -> String:
 			if a.feet.distance_to(a.location_point("Environment/"+shop+"/Use",Vector2.ZERO))<47:
 				return shop
 	elif a.room in ROOMS:
-		if a.feet.distance_to(a.location_point("Environment/Bar/Talk",Vector2.ZERO))<40:
+		if a.room=="day_coffee" and carrying_coffee and a.feet.distance_to(a.location_point(PASSENGER+"/Handoff",Vector2.ZERO))<34:
+			return "Deliver"
+		if (a.room!="day_coffee" or not carrying_coffee) and a.feet.distance_to(a.location_point("Environment/Bar/Talk",Vector2.ZERO))<40:
 			return "Order"
 		if a.feet.distance_to(a.location_point("Exits/Door",Vector2.ZERO))<33:
 			return "Exit"
@@ -32,10 +37,22 @@ func animate(a) -> void:
 
 func prompts(a) -> void:
 	if a.show_prompts and a.room in ROOMS and a.room!="day_dining":
-		a._bubble(a.location_point("Environment/Bar/Bubble",Vector2.ZERO),"blue",nearby(a)=="Order")
+		var deliver: bool = a.room=="day_coffee" and carrying_coffee
+		var point: String = PASSENGER+"/Bubble" if deliver else "Environment/Bar/Bubble"
+		a._bubble(a.location_point(point,Vector2.ZERO),"blue",nearby(a)==("Deliver" if deliver else "Order"))
 
 func interact(g, choice: String) -> void:
-	if choice=="Order":
+	if choice=="Deliver":
+		if not carrying_coffee:
+			return
+		carrying_coffee = false
+		g.book.file.set_value("book",GUEST_COFFEE_FLAG,true)
+		g.book.file.erase_section_key("book",CUP_READY_FLAG)
+		g.book.save()
+		_set_passenger_pose(g.art,true)
+		g.current.objective = content.day_coffee.objective
+		g.chapter.run(content.day_coffee.delivery_beats,0,g.chapter.hud)
+	elif choice=="Order":
 		var room_data: Dictionary = content[g.art.room]
 		var beats: Array = room_data.get("beats",[])
 		var done: Callable = g.chapter.hud
@@ -45,9 +62,10 @@ func interact(g, choice: String) -> void:
 				beats = room_data.get("revisit_beats",beats)
 			else:
 				done = func():
-					g.book.file.set_value("book",GUEST_COFFEE_FLAG,true)
+					carrying_coffee = true
+					g.book.file.set_value("book",CUP_READY_FLAG,true)
 					g.book.save()
-					_set_passenger_pose(g.art,true)
+					g.current.objective = room_data.carry_objective
 					g.chapter.hud()
 		g.chapter.run(beats,0,done)
 	else:
@@ -94,6 +112,7 @@ func travel(g, choice: String) -> void:
 		a.room = dest
 		if dest=="day_coffee":
 			a.locations.select(dest)
+			carrying_coffee = bool(g.book.file.get_value("book",CUP_READY_FLAG,false)) and not bool(g.book.file.get_value("book",GUEST_COFFEE_FLAG,false))
 			_set_passenger_pose(a,bool(g.book.file.get_value("book",GUEST_COFFEE_FLAG,false)))
 		a.traffic.populate(dest,a.locations)
 		a.feet = a.location_point(anchor,Vector2.ZERO)
@@ -102,7 +121,8 @@ func travel(g, choice: String) -> void:
 		if down:
 			g.current = rail_objective
 		else:
-			g.current = {"source":"J-"+dest,"room":content[dest].room,"objective":content[dest].objective,"x":-100,"y":0}
+			var objective: String = content.day_coffee.carry_objective if dest=="day_coffee" and carrying_coffee else content[dest].objective
+			g.current = {"source":"J-"+dest,"room":content[dest].room,"objective":objective,"x":-100,"y":0}
 	)
 	if down:
 		await g.create_tween().tween_property(a,"feet",a.location_point("Environment/"+choice+"/Return",a.feet),1.25).finished

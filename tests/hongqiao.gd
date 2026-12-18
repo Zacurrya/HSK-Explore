@@ -8,7 +8,11 @@ func snap(id: String) -> void:
 		await process_frame
 		await process_frame
 		await RenderingServer.frame_post_draw
-		root.get_texture().get_image().save_png(OS.get_environment("SNAP")+id+".png")
+		var path := OS.get_environment("SNAP")+id+".png"
+		assert(root.get_texture().get_image().save_png(path)==OK)
+		if OS.get_environment("PHONE_VIEW")=="1" and not OS.get_environment("DISPLAY").is_empty() and id.begins_with("day_coffee"):
+			var handle := DisplayServer.window_get_native_handle(DisplayServer.WINDOW_HANDLE)
+			assert(OS.execute("import",PackedStringArray(["-silent","-window",str(handle),OS.get_environment("SNAP")+"window-"+id+".png"]))==0)
 
 func finish() -> void:
 	for step in 24:
@@ -33,6 +37,9 @@ func run() -> void:
 	if OS.get_environment("PUDONG_TEST")!="1" or FileAccess.file_exists("user://pudong_words.cfg"):
 		quit(2)
 		return
+	if OS.get_environment("PHONE_VIEW")=="1":
+		root.content_scale_stretch = Window.CONTENT_SCALE_STRETCH_FRACTIONAL
+		root.size = Vector2i(844,390)
 	change_scene_to_file("res://scenes/shared/journey.tscn")
 	await scene_changed
 	g = current_scene
@@ -46,7 +53,7 @@ func run() -> void:
 	for entry in JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/curriculum_act1.json")).hsk1_words:
 		hsk1[entry.word] = true
 	var coffee_content: Dictionary = g.art.hongqiao.dining.content.day_coffee
-	for beat in coffee_content.beats+coffee_content.revisit_beats:
+	for beat in coffee_content.beats+coffee_content.delivery_beats+coffee_content.revisit_beats:
 		var tokens: Array = []
 		match beat[0]:
 			"words": tokens=beat.slice(1)
@@ -94,9 +101,14 @@ func run() -> void:
 	var a = g.art
 	var rail_source: String = g.current.source
 	for trip in [["West","Coffee","day_coffee","East"],["East","Tea","day_tea","West"]]:
-		var step_frame: Rect2 = a.locations.current.get_node("Environment/"+trip[0]+"/Steps").region_rect
-		await create_timer(0.12).timeout
-		assert(a.locations.current.get_node("Environment/"+trip[0]+"/Steps").region_rect!=step_frame)
+		var belt: Sprite2D = a.locations.current.get_node("Environment/"+trip[0]+"/Steps")
+		var step_frame: Rect2 = belt.region_rect
+		# A loaded display may sample the same cel after a full belt cycle.
+		# Observe actual frames instead of assuming a fixed 120 ms separation.
+		for frame in 180:
+			await process_frame
+			if belt.region_rect!=step_frame: break
+		assert(belt.region_rect!=step_frame,"Escalator never advanced to another frame")
 		await ride("Environment/"+trip[0]+"/Use","day_dining")
 		await snap("dining_"+trip[0])
 		await ride("Environment/"+trip[1]+"/Use",trip[2])
@@ -112,6 +124,27 @@ func run() -> void:
 		g._interact()
 		await finish()
 		if trip[2]=="day_coffee":
+			assert(not g.book.file.get_value("book","hongqiao_guest_coffee_given",false))
+			assert(g.book.file.get_value("book","hongqiao_guest_coffee_ready",false))
+			assert(a.locations.current.get_node("NPCs/SleepingPassenger/Asleep").visible)
+			assert(not a.locations.current.get_node("Environment/CoffeeForPassenger").visible)
+			await ride("Exits/Door","day_dining")
+			await ride("Environment/Coffee/Use","day_coffee")
+			assert(g.current.objective==coffee_content.carry_objective)
+			var handoff: Vector2 = a.location_point("NPCs/SleepingPassenger/Handoff",Vector2.ZERO)
+			assert(handoff!=Vector2.ZERO)
+			for waypoint in [Vector2(a.feet.x,handoff.y),handoff]:
+				g.destination = waypoint
+				for frame in 300:
+					g.player_motion.tick(1.0/60.0)
+					if g.destination==Vector2.ZERO: break
+				assert(a.feet.distance_to(waypoint)<6,"Walkway to the table is blocked at %s" % a.feet)
+			g._update_interaction()
+			await snap("day_coffee_carry")
+			assert(g.action.visible and a.hongqiao.dining.nearby(a)=="Deliver")
+			g._interact()
+			await finish()
+			assert(not g.book.file.has_section_key("book","hongqiao_guest_coffee_ready"))
 			assert(g.book.file.get_value("book","hongqiao_guest_coffee_given",false))
 			assert(not a.locations.current.get_node("NPCs/SleepingPassenger/Asleep").visible)
 			assert(not a.locations.current.get_node("NPCs/SleepingPassenger/SleepMarks").visible)

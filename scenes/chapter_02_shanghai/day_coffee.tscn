@@ -1,10 +1,11 @@
 [gd_scene format=4]
 
 [ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
+[ext_resource type="Texture2D" path="res://assets/art/props/express_coach/seated_legs.png" id="SeatedLegs"]
 
 [ext_resource type="Texture2D" path="res://assets/art/props/hongqiao_dining.png" id="1_48ho1"]
 [ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="2_lsob5"]
-[ext_resource type="Texture2D" path="res://assets/art/ui/vocab_icons.png" id="CoffeeIcons"]
+
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_it4tk"]
 texture = ExtResource("1_48ho1")
@@ -89,13 +90,28 @@ position = Vector2(0, 222)
 [node name="Bubble" type="Marker2D" parent="Environment/Bar" unique_id=1592496886]
 position = Vector2(0, 93)
 
-[node name="Table0" type="Sprite2D" parent="Environment" unique_id=801340919]
+[node name="WindowTable" type="Node2D" parent="Environment"]
 position = Vector2(24, 218)
+
+[node name="LeftBack" type="Sprite2D" parent="Environment/WindowTable"]
 texture = ExtResource("1_48ho1")
 centered = false
 region_enabled = true
-region_rect = Rect2(384, 192, 120, 64)
-region_filter_clip_enabled = true
+region_rect = Rect2(384, 192, 34, 24)
+
+[node name="RightBack" type="Sprite2D" parent="Environment/WindowTable"]
+position = Vector2(85, 0)
+texture = ExtResource("1_48ho1")
+centered = false
+region_enabled = true
+region_rect = Rect2(469, 192, 35, 24)
+
+[node name="Furniture" type="Sprite2D" parent="Environment/WindowTable"]
+position = Vector2(0, 24)
+texture = ExtResource("1_48ho1")
+centered = false
+region_enabled = true
+region_rect = Rect2(384, 216, 120, 40)
 
 [node name="Table1" type="Sprite2D" parent="Environment" unique_id=1748002963]
 position = Vector2(496, 218)
@@ -131,48 +147,73 @@ vertical_alignment = 1
 [node name="NPCs" type="Node2D" parent="." unique_id=1365936863]
 
 [node name="SleepingPassenger" type="Node2D" parent="NPCs"]
-position = Vector2(84, 250)
+position = Vector2(42, 255)
 
-[node name="Asleep" type="Sprite2D" parent="NPCs/SleepingPassenger"]
-texture_filter = 1
-rotation = -1.570796
+[node name="SeatedLegs" type="Sprite2D" parent="NPCs/SleepingPassenger"]
+position = Vector2(-8, -3)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("SeatedLegs")
+centered = false
+
+[node name="Asleep" type="Node2D" parent="NPCs/SleepingPassenger"]
+
+[node name="Torso" type="Sprite2D" parent="NPCs/SleepingPassenger/Asleep"]
+position = Vector2(-16, -11)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("Residents")
+centered = false
 region_enabled = true
-region_rect = Rect2(0, 96, 64, 96)
-region_filter_clip_enabled = true
+region_rect = Rect2(0, 149, 64, 23)
+
+[node name="BowedHead" type="Sprite2D" parent="NPCs/SleepingPassenger/Asleep"]
+position = Vector2(-15, -35)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("Residents")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 96, 64, 55)
 
 [node name="SleepMarks" type="Label" parent="NPCs/SleepingPassenger"]
-offset_left = -12.0
-offset_top = -42.0
-offset_right = 24.0
-offset_bottom = -26.0
+offset_left = 5
+offset_top = -52
+offset_right = 29
+offset_bottom = -37
 theme_override_fonts/font = ExtResource("2_lsob5")
 theme_override_font_sizes/font_size = 10
-theme_override_colors/font_color = Color(0.878431, 0.894118, 0.933333, 1)
+theme_override_colors/font_color = Color(0.20, 0.27, 0.36, 1)
 text = "z z"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Awake" type="Sprite2D" parent="NPCs/SleepingPassenger"]
 visible = false
-position = Vector2(70, 8)
-texture_filter = 1
+position = Vector2(-16, -38)
 scale = Vector2(0.5, 0.5)
 texture = ExtResource("Residents")
+centered = false
 region_enabled = true
-region_rect = Rect2(0, 96, 64, 96)
-region_filter_clip_enabled = true
+region_rect = Rect2(0, 96, 64, 76)
+
+[node name="Handoff" type="Marker2D" parent="NPCs/SleepingPassenger"]
+position = Vector2(44, 43)
+
+[node name="Bubble" type="Marker2D" parent="NPCs/SleepingPassenger"]
+position = Vector2(0, -53)
+
+[node name="TableEdge" type="Sprite2D" parent="NPCs"]
+position = Vector2(47, 242)
+texture = ExtResource("1_48ho1")
+centered = false
+region_enabled = true
+region_rect = Rect2(407, 216, 74, 12)
 
 [node name="CoffeeForPassenger" type="Sprite2D" parent="Environment"]
 visible = false
-position = Vector2(118, 246)
-texture_filter = 1
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("CoffeeIcons")
+position = Vector2(62, 229)
+texture = ExtResource("1_48ho1")
+centered = false
 region_enabled = true
-region_rect = Rect2(160, 64, 32, 32)
-region_filter_clip_enabled = true
+region_rect = Rect2(420, 203, 14, 13)
 
 [node name="SpawnPoints" type="Node2D" parent="." unique_id=1508376167]
 
