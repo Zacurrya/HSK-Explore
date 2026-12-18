@@ -31,6 +31,7 @@ func check_scene(from:String,to:String,path:String,name:String)->void:
 	must(Drive.move_to(g,target,phone),"Reached "+name+" "+str([g.art.feet,target]))
 	must(g.fade.busy,"No extra prompt at "+name)
 	if g.fade.busy:
+		await shot(name+"-threshold")
 		must(g.chapter.stage==from and g.book.file.get_value("book","jiangnan","")==from,"Save stays in the source until black frame")
 		await create_timer(.11).timeout
 		await shot(name+"-fading")
@@ -81,6 +82,7 @@ func late_doors()->void:
 	change_scene_to_file("res://scenes/dev/chongqing_route.tscn")
 	await scene_changed
 	g=current_scene;g.set_process(false)
+	g._leave_rail("cq_jiaochangkou_upper")
 	g.enter("cq_food_lane","from_shibati")
 	var hotpot:Vector2=g.markers.to_hotpot_shop
 	var route:PackedVector2Array=g.nav.route(g.art.feet,hotpot,true)
@@ -139,5 +141,5 @@ func _run()->void:
 	Residents.completed_local_turns_fixture(g.book,"yellow_crane_floor_02");g.chapter.hud()
 	await check_scene("yellow_crane_floor_02","yellow_crane_floor_03","Exits/Next","03-tower-stairs")
 	await late_doors()
-	print("Ordinary doors: hotel, guesthouse forward/back, Yellow Crane stairs, required encounter latch, arrivals copy. Simulated touch=",phone," failures=",failures)
+	print("Ordinary doors: hotel, Hangzhou both ways, Yellow Crane stairs, Golden Whip Stream, hotpot; required latch and arrivals copy. Simulated touch=",phone," failures=",failures)
 	unload_current_scene();await process_frame;quit(0 if failures.is_empty() else 1)
