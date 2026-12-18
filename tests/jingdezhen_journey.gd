@@ -100,6 +100,13 @@ func _audit_room(room: String) -> void:
 	_check(game.art.feet.is_equal_approx(arrived),room+": fresh arrival")
 	_check(game.art.riding_moped==bool(game.chapter.data.get("road",false)),room+": vehicle state")
 	_step(room)
+	if room == "road_jingdezhen_shelter":
+		var wet := host.current.get_node("Environment/WetPuddles") as TileMapLayer
+		var index: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/art/tilesets/jingdezhen_rain_shelter_index.json"))
+		var puddles: Array = index.families.filter(func(family): return family.name == "puddle")[0].cells
+		for cell in wet.get_used_cells():
+			var uv := wet.get_cell_atlas_coords(cell)
+			_check(puddles.any(func(p): return uv.y == int(p.row) and uv.x >= int(p.columns[0]) and uv.x <= int(p.columns[1])), "Puddle layer must use puddles, not solid curbs")
 	if room == "road_wuhan":
 		return # The outbound ride belongs to the following chapter.
 	var floating_labels: Array = host.current.find_children("*","Label",true,false).filter(func(label): return label.name!="ShelterSignText")

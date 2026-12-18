@@ -133,7 +133,6 @@ func enter(id: String, restoring := false, from_previous := false) -> void:
 		if a.room in a.day.walks.rooms:
 			a.locations.sync_locals(a.day.walks.rooms[a.room])
 	suzhou.enter(self)
-	sketch_handoff.enter(self,id)
 	a.reader.configure(data.get("reader",""),a.elapsed,restoring)
 	a.day.exits = data.get("exits",[])
 	a.day.return_gate = _return_gate()
@@ -253,6 +252,7 @@ func enter(id: String, restoring := false, from_previous := false) -> void:
 			a.picked = false
 		game.book.file.set_value("book","jiangnan",stage)
 	ExpressTrip.enter(game,previous_stop,restoring)
+	sketch_handoff.enter(self,id)
 	if int(data.get("chapter",0)) in [4,5,6,7]:
 		base_objective={"x":game.current.x,"y":game.current.y,"objective":game.current.objective}
 	if id==noodle_alley.STAGE:

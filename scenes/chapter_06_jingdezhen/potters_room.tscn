@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/chapter_06_jingdezhen/parts/mountain_sketch.tscn" id="Sketch"]
+
 [ext_resource type="Texture2D" path="res://assets/art/props/wayside_inns.png" id="InnArt"]
 [ext_resource type="TileSet" path="res://assets/tilesets/wayside_inns.tres" id="InnTile"]
 [ext_resource type="Script" path="res://scripts/journey/inn_light.gd" id="Daylight"]
@@ -111,22 +113,25 @@ region_enabled = true
 region_rect = Rect2(240, 352, 144, 80)
 region_filter_clip_enabled = true
 
-[node name="SketchUnderCup" type="Node2D" parent="Environment"]
+[node name="BareWritingSurface" type="Sprite2D" parent="Environment/TeaAndSketch"]
+position = Vector2(91, 26)
+centered = false
+texture = ExtResource("InnArt")
+region_enabled = true
+region_rect = Rect2(301, 378, 30, 17)
+region_filter_clip_enabled = true
+
+[node name="SketchUnderCup" parent="Environment" instance=ExtResource("Sketch")]
 visible = false
-position = Vector2(124, 143)
-z_index = 2
+position = Vector2(74, 145)
 
-[node name="Paper" type="Polygon2D" parent="Environment/SketchUnderCup"]
-polygon = PackedVector2Array(-16, -10, 16, -10, 16, 10, -16, 10)
-color = Color(0.88, 0.81, 0.66, 1)
-
-[node name="Pine" type="Polygon2D" parent="Environment/SketchUnderCup"]
-polygon = PackedVector2Array(0, -7, -4, 0, 4, 0, 0, -3, -6, 5, 6, 5)
-color = Color(0.22, 0.39, 0.31, 1)
-
-[node name="Trunk" type="Polygon2D" parent="Environment/SketchUnderCup"]
-polygon = PackedVector2Array(-1, 4, 1, 4, 1, 8, -1, 8)
-color = Color(0.49, 0.31, 0.2, 1)
+[node name="CupOverSketch" type="Sprite2D" parent="Environment"]
+position = Vector2(69, 140)
+centered = false
+texture = ExtResource("InnArt")
+region_enabled = true
+region_rect = Rect2(277, 374, 22, 13)
+region_filter_clip_enabled = true
 
 [node name="Fronds" type="Sprite2D" parent="Environment"]
 position = Vector2(562, 112)

@@ -12,6 +12,7 @@ func _run() -> void:
 	var game = current_scene
 	game._choose(0)
 	game.stop = game.book.route.stops.size()
+	game.book.file.set_value("visited_suzhou", "stored", true)
 	game.chapter.game = game
 	game.chapter.active = true
 	game.chapter.enter("potters_room", true)
@@ -26,6 +27,12 @@ func _run() -> void:
 	assert(game.book.file.get_value("jingdezhen_story", "sketch_placed", false))
 	assert(sketch.visible)
 	assert(game.current.objective == "Go to bed or leave")
+	game.book = preload("res://scripts/journey/word_book.gd").new()
+	game.chapter.start(game)
+	assert(game.chapter.stage == "potters_room")
+	assert(sketch.visible)
+	assert(game.current.objective == "Go to bed or leave")
+	assert(Vector2(game.current.x, game.current.y) == room.get_node("Objectives/potters_room").position)
 	game.chapter.enter("potters_morning", true)
 	await process_frame
 	game.art.feet = Vector2(120, 226)
@@ -33,6 +40,13 @@ func _run() -> void:
 	assert(game.book.file.get_value("jingdezhen_story", "sketch_carried", false))
 	assert(not sketch.visible)
 	assert(game.current.objective == "Check out with the sketch")
+	# Re-enter after pickup: no duplicate sketch on the desk or stale pickup objective.
+	game.book = preload("res://scripts/journey/word_book.gd").new()
+	game.chapter.start(game)
+	assert(game.chapter.stage == "potters_morning")
+	assert(not sketch.visible)
+	assert(game.current.objective == "Check out with the sketch")
+	assert(Vector2(game.current.x, game.current.y) == room.get_node("Objectives/potters_morning").position)
 	game.chapter.enter("kiln_courtyard", true)
 	await process_frame
 	var wen := game.art.locations.current.get_node("NPCs/porcelain_master") as Node2D
@@ -43,6 +57,13 @@ func _run() -> void:
 	game.chapter.sketch_handoff.interact(game.chapter)
 	assert(game.book.file.get_value("jingdezhen_story", "sketch_handed", false))
 	assert(game.art.locations.current.get_node("Environment/SketchAtWen").visible)
+	game.chapter.enter("potters_morning", true)
+	assert(not game.art.locations.current.get_node("Environment/SketchUnderCup").visible)
+	assert(game.current.objective == "Check out")
+	assert(not game.book.file.get_value("jingdezhen_story", "sketch_carried", true))
+	game.art.feet = Vector2(120, 226)
+	assert(not game.chapter.sketch_handoff.interact(game.chapter))
+	assert(not game.book.file.get_value("jingdezhen_story", "sketch_carried", true))
 	print("Jingdezhen sketch is placed, collected and visibly handed to Wen through player interactions")
 	game._clear()
 	game.queue_free()

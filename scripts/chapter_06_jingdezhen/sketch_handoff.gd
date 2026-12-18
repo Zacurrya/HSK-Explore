@@ -7,7 +7,15 @@ func enter(chapter, stage: String) -> void:
 	if not is_instance_valid(scene):
 		return
 	if stage in ["potters_room", "potters_morning"]:
-		_set_visible(scene, "Environment/SketchUnderCup", bool(chapter.game.book.file.get_value(SECTION, "sketch_placed", false)))
+		var save = chapter.game.book.file
+		var placed := bool(save.get_value(SECTION, "sketch_placed", false))
+		var carried := bool(save.get_value(SECTION, "sketch_carried", false))
+		var handed := bool(save.get_value(SECTION, "sketch_handed", false))
+		_set_visible(scene, "Environment/SketchUnderCup", placed and not carried and not handed)
+		if stage == "potters_room" and (placed or handed):
+			_set_target(chapter, "Objectives/potters_room", "Go to bed or leave")
+		elif stage == "potters_morning" and (carried or handed):
+			_set_target(chapter, "Objectives/potters_morning", "Check out" if handed else "Check out with the sketch")
 	elif stage == "kiln_courtyard":
 		_set_visible(scene, "Environment/SketchAtWen", bool(chapter.game.book.file.get_value(SECTION, "sketch_handed", false)))
 
@@ -28,7 +36,7 @@ func interact(chapter) -> bool:
 			_focus(chapter, "Objectives/potters_room", "Go to bed or leave")
 			return true
 		"potters_morning":
-			if bool(game.book.file.get_value(SECTION, "sketch_carried", false)):
+			if bool(game.book.file.get_value(SECTION, "sketch_carried", false)) or bool(game.book.file.get_value(SECTION, "sketch_handed", false)):
 				return false
 			if not _at_marker(game, "Objectives/potters_sketch"):
 				return false
@@ -52,7 +60,7 @@ func _at_marker(game, path: String) -> bool:
 	var marker := game.art.locations.current.get_node_or_null(path) as Marker2D
 	return marker != null and game.art.feet.distance_to(game.art.locations.dialogue_position(marker)) < 54.0
 
-func _focus(chapter, path: String, objective: String) -> void:
+func _set_target(chapter, path: String, objective: String) -> void:
 	var game = chapter.game
 	var marker := game.art.locations.current.get_node_or_null(path) as Marker2D
 	if marker == null:
@@ -61,6 +69,11 @@ func _focus(chapter, path: String, objective: String) -> void:
 	game.current.x = point.x
 	game.current.y = point.y
 	game.current.objective = objective
+
+func _focus(chapter, path: String, objective: String) -> void:
+	_set_target(chapter, path, objective)
+	var game = chapter.game
+	chapter.base_objective = {"x":game.current.x,"y":game.current.y,"objective":game.current.objective}
 	game.book.save()
 	game._hud()
 	game._update_interaction()

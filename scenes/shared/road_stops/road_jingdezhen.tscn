@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" path="res://assets/art/props/jingdezhen/porcelain_passage.png" id="Passage"]
 [ext_resource type="TileSet" path="res://assets/tilesets/jingdezhen_rain_shelter.tres" id="ShelterTiles"]
 [ext_resource type="Texture2D" path="res://assets/art/props/jingdezhen/rain_shelter_props.png" id="ShelterProps"]
+[ext_resource type="Texture2D" path="res://assets/art/vehicles/electric_moped.png" id="Moped"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
 [ext_resource type="Script" path="res://scripts/chapter_06_jingdezhen/rain_field.gd" id="RainField"]
 
@@ -519,7 +520,7 @@ tile_set = ExtResource("ShelterTiles")
 
 [node name="WetPuddles" type="TileMapLayer" parent="Environment"]
 z_index = -4
-tile_map_data = PackedByteArray("AAAKAAkAAAAKAAkAAAALAAkAAAALAAkAAAAMAAkAAAAIAAkAAAATAAkAAAAPAAkAAAAUAAkAAAAMAAkAAAAVAAkAAAANAAkAAAAWAAkAAAAOAAkAAAA=")
+tile_map_data = PackedByteArray("AAAKAAkAAAAKAAkAAAAMAAkAAAAIAAkAAAATAAkAAAADAAEAAAAWAAkAAAAOAAUAAAA=")
 tile_set = ExtResource("ShelterTiles")
 
 [node name="ShelterFascia" type="Sprite2D" parent="Environment"]
@@ -551,20 +552,20 @@ region_rect = Rect2(0, 128, 128, 32)
 z_index = -1
 
 [node name="ParkedMopedA" type="Sprite2D" parent="Environment"]
-position = Vector2(424, 250)
-scale = Vector2(1.15, 1.15)
-texture = ExtResource("ShelterProps")
+position = Vector2(294, 178)
+texture = ExtResource("Moped")
 centered = false
 region_enabled = true
-region_rect = Rect2(128, 96, 64, 32)
+region_rect = Rect2(64, 0, 64, 72)
+region_filter_clip_enabled = true
 
 [node name="ParkedMopedB" type="Sprite2D" parent="Environment"]
-position = Vector2(529, 250)
-scale = Vector2(1.15, 1.15)
-texture = ExtResource("ShelterProps")
+position = Vector2(357, 181)
+texture = ExtResource("Moped")
 centered = false
 region_enabled = true
-region_rect = Rect2(192, 96, 64, 32)
+region_rect = Rect2(192, 0, 64, 72)
+region_filter_clip_enabled = true
 
 [node name="Truck" type="Sprite2D" parent="Environment"]
 position = Vector2(638, 206)
@@ -580,7 +581,7 @@ position = Vector2(702, 281)
 shape = SubResource("TruckShape")
 
 [node name="TruckDriver" type="Node2D" parent="NPCs"]
-position = Vector2(704, 271)
+position = Vector2(592, 265)
 metadata/story_role = "Truck driver"
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/TruckDriver"]
