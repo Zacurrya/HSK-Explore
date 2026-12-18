@@ -2,6 +2,8 @@ extends RefCounted
 ## traveller customisation; session owns persistent state and scene lifecycle.
 var game
 const Traveller := preload("res://scripts/characters/traveller.gd")
+const SuitcaseRow := preload("res://scenes/ui/suitcase_picker_row.tscn")
+const Suitcase := preload("res://scripts/characters/suitcase_style.gd")
 const WardrobePicker := preload("res://scenes/ui/traveller_wardrobe_picker.tscn")
 const Passport := preload("res://scripts/ui/passport.gd")
 const COLORS := [
@@ -16,6 +18,7 @@ const WARDROBE_SLOTS := [4,7,8]
 var wardrobe_view := false
 var facing := 0
 var picker: Control
+var suitcase_row: Control
 
 func _init(host) -> void:
 	game = host
@@ -95,6 +98,7 @@ func _select() -> void:
 
 func _edit(index: int, wardrobe := false) -> void:
 	_booklet()
+	suitcase_row = null
 	wardrobe_view = wardrobe and index==3
 	if not wardrobe_view:
 		facing = 0
@@ -136,7 +140,11 @@ func _edit(index: int, wardrobe := false) -> void:
 			value.add_theme_color_override("font_color",INK)
 			game.ui.add_child(value)
 	else:
-		game._label("Enter your name under the photo.",Rect2(342,119,190,62),14,INK)
+		game._label("Enter your name under the photo.",Rect2(335,97,218,45),14,INK)
+		var row := SuitcaseRow.instantiate() as Control
+		game.ui.add_child(row)
+		row.position = Vector2(326,155)
+		_connect_suitcase_row(row)
 	Passport.style_button(game._back(Vector2(84,273),_select),true)
 	if index==3:
 		var tab = game._button("Face & hair" if wardrobe_view else "Wardrobe",Rect2(325,273,98,26),_edit.bind(index,not wardrobe_view))
@@ -159,16 +167,36 @@ func _wardrobe_picker() -> void:
 		Passport.style_button(row.get_node("Next"))
 		row.get_node("Previous").pressed.connect(_cycle.bind(WARDROBE_SLOTS[i],-1))
 		row.get_node("Next").pressed.connect(_cycle.bind(WARDROBE_SLOTS[i],1))
+	_connect_suitcase_row(picker.get_node("Rows/Suitcase"))
 	for side in [["Front",0],["Side",3],["Back",2]]:
 		var button := picker.get_node("Rows/Direction/"+side[0]) as Button
 		Passport.style_button(button)
 		button.pressed.connect(_turn.bind(side[1]))
+
+func _connect_suitcase_row(row: Control) -> void:
+	suitcase_row = row
+	for pair in [["Previous",-1],["Next",1]]:
+		var button := row.get_node(pair[0]) as Button
+		Passport.style_button(button)
+		button.pressed.connect(_cycle_suitcase.bind(pair[1]))
+
+func _cycle_suitcase(amount: int) -> void:
+	game.draft_suitcase = posmod(game.draft_suitcase+amount,Suitcase.NAMES.size())
+	_refresh_suitcase()
+
+func _refresh_suitcase() -> void:
+	if not is_instance_valid(suitcase_row):
+		return
+	var colour: int = game.draft_suitcase
+	suitcase_row.get_node("Selection/Icon").texture = Suitcase.icon(colour)
+	suitcase_row.get_node("Selection/Choice").text = Suitcase.NAMES[colour]
 
 func _turn(heading: int) -> void:
 	facing = heading
 	_refresh_preview()
 
 func _refresh_preview() -> void:
+	_refresh_suitcase()
 	game.passport.identity(Traveller.player_sheet(game.selected,game.draft),"",facing,wardrobe_view)
 	if game.selected!=3:
 		return
@@ -190,6 +218,7 @@ func _confirm() -> void:
 		return
 	game.book.player_name = game.draft_name
 	game.book.look = game.draft.duplicate()
+	game.book.suitcase_colour = game.draft_suitcase
 	game._clear()
 	game.fade.cross(_choose.bind(game.selected,true))
 
@@ -201,8 +230,7 @@ func _choose(index: int, introduction := false) -> void:
 	if game.book.file.has_section("bosses"):
 		game.book.file.erase_section("bosses")
 	game.book.avatar = index
-	game.art.avatar = index
-	game.art.traveller = Traveller.player_sheet(index,game.book.look)
+	game._apply_saved_traveller()
 	game.book.file.set_value("book","checked_in",false)
 	game.book.file.set_value("book","settled_in",false)
 	game.book.file.set_value("book","first_night_complete",false)

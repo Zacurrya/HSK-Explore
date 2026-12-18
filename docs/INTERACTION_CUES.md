@@ -59,3 +59,23 @@ before its mandatory encounter. Set `PUDONG_TEST=1`, use a clean
 `XDG_DATA_HOME`, and set `DOOR_TOUCH=1` for the touch profile and optional
 `DOOR_SHOTS` for native captures. The coach, trail, onward and arrival tests
 cover their longer sequences separately.
+
+## Interacting from the radius
+
+Measure E, controller and touch reach from the traveller's feet in world
+coordinates. An NPC or small object has a circular radius about its feet or
+authored interaction anchor. For a long fixture, measure to the closest point
+on its existing footprint, then apply the radius. Do not require a particular
+facing or make an ordinary floor tap snap to a scripted dialogue waypoint.
+
+Where luggage and an NPC overlap in Pudong, the nearer eligible target owns
+both the displayed action and the press. When distances are equal the story
+fixture wins, so jitter between two available options does not change its
+priority. Closed routes and unstarted visits still use their existing gates;
+a physical automatic door isn't another E target.
+
+The in-game radius test walks to Belt 3 from above, to its side and below it,
+switches between it and the nearby traveller in the overlap, and checks that
+an out-of-range press cannot open the suitcase. Run with `PUDONG_TEST=1`, a
+clean `XDG_DATA_HOME` and `tests/proximity_interactions.gd`; set
+`PROXIMITY_TOUCH=1` for tap-to-walk and simulated button presses.

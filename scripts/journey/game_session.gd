@@ -34,6 +34,7 @@ const History := preload("res://scripts/ui/card_history.gd")
 var history := History.new()
 @onready var ui: Control = $Interface
 @onready var music: AudioStreamPlayer = $Music
+const Suitcase := preload("res://scripts/characters/suitcase_style.gd")
 const Traveller := preload("res://scripts/characters/traveller.gd")
 const COLORS := [
 	["Porcelain","Peach","Honey","Amber","Espresso"],
@@ -43,6 +44,7 @@ const COLORS := [
 ]
 const OPTIONS := [Traveller.SKINS, Traveller.EYES, Traveller.STYLES, Traveller.HAIR, Traveller.SHIRTS, Traveller.SHAPES, Traveller.ARCHES]
 var draft: Array = book.look.duplicate()
+var draft_suitcase: int = book.suitcase_colour
 var draft_name: String = book.player_name
 var selected := 0
 const Passport := preload("res://scripts/ui/passport.gd")
@@ -163,6 +165,7 @@ func is_scene_preview() -> bool:
 
 func _apply_saved_traveller() -> void:
 	art.avatar = book.avatar
+	art.suitcase_colour = book.suitcase_colour
 	art.traveller = Traveller.player_sheet(book.avatar,book.look)
 
 func _start_scene_preview() -> void:
@@ -463,6 +466,8 @@ func _enter() -> void:
 	art.day.exits = []
 	art.day.return_gate = null
 	current = book.route.stops[stop].duplicate()
+	if current.source=="S05":
+		current.objective = Suitcase.fill(current.objective,book.suitcase_colour)
 	current.x += Art.zone(current.source)*640
 	book.remember(current.source)
 	card = 0
@@ -715,11 +720,16 @@ func _interact() -> void:
 
 func _pick_bag(retry := false) -> void:
 	_clear()
-	_frame(current.room, "My suitcase is yellow. Look again." if retry else "My suitcase is yellow. Which bag is mine?")
-	for i in range(3):
-		var handler := _collected_yellow_bag if i==2 else _pick_bag.bind(true)
+	var colour := book.suitcase_colour
+	var prompt_key := "retry" if retry else "prompt"
+	_frame(current.room,Suitcase.fill(airport_encounters.content.suitcase_pick[prompt_key],colour))
+	var choices := Suitcase.alternatives(colour)
+	choices.append(colour)
+	for i in range(choices.size()):
+		var handler := _collected_suitcase if choices[i]==colour else _pick_bag.bind(true)
 		var button := _button("",Rect2(118+i*141,239,122,83),handler,i==0)
-		button.icon = Art.Tiles.icon(17+i)
+		button.icon = Suitcase.icon(choices[i])
+		button.accessibility_name = Suitcase.NAMES[choices[i]]+" suitcase"
 		button.expand_icon = true
 		button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 
@@ -1440,8 +1450,8 @@ func _passport_region_reaction() -> void:
 func _passport_region_followup() -> void:
 	airport_encounters._passport_region_followup()
 
-func _collected_yellow_bag() -> void:
-	airport_encounters._collected_yellow_bag()
+func _collected_suitcase() -> void:
+	airport_encounters._collected_suitcase()
 
 func _bag_man_question(reviewed: bool) -> void:
 	airport_encounters._bag_man_question(reviewed)

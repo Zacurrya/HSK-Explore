@@ -422,14 +422,20 @@ func _claim_path(point: Vector2) -> PackedVector2Array:
 	var obstacles: Array[Rect2] = []
 	for i in 6:
 		obstacles.append(host.baggage_rect(i))
-	# Tapping a case, the counting traveller or a door targets its walkable
-	# approach. A straight line cuts through two rows of moving belts.
-	if game.current.source=="S05" and obstacles[2].grow_side(SIDE_TOP,40).has_point(target):
-		target = Vector2(game.current.x,game.current.y)-origin
+	# Only a tap on the actual belt or a character's sprite gets an
+	# approach waypoint. The walkable floor around them stays directly
+	# tappable instead of snapping the player to the centre of the aisle.
+	if game.current.source=="S05" and obstacles[2].has_point(target):
+		var belt := obstacles[2]
+		var from:Vector2 = game.art.feet-origin
+		var edge := from.clamp(belt.position,belt.end)
+		target = (edge+edge.direction_to(from)*17).clamp(bounds.position,bounds.end)
 	elif game.current.source=="S06":
-		var bubble = host.story_bubble("S05")
-		if bubble and point.distance_to(host.dialogue_position(bubble)+Vector2(0,28))<42:
-			target = Vector2(game.current.x,game.current.y)-origin
+		var actor = host.current.get_node_or_null("NPCs/CountingTraveller")
+		if is_instance_valid(actor):
+			var foot:Vector2 = host.dialogue_position(actor)-origin
+			if Rect2(foot-Vector2(18,59),Vector2(36,63)).has_point(target):
+				target = foot+Vector2(28 if game.art.feet.x>foot.x+origin.x else -28,0)
 	elif game.current.source=="S06-exit" and absf(point.x-game.current.x)<64 and point.y<105:
 		target = Vector2(game.current.x,game.current.y)-origin
 	for item in game.art.encounters:

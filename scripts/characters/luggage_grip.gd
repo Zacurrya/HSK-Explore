@@ -1,8 +1,7 @@
 extends RefCounted
-## Attach the same yellow airport roller at the painted hand in each walk cel.
+## Attach the same airport roller at the painted hand in each walk cel.
 ## Coordinates are in the preserved traveller's 64×96 cel grid.
-const ART := preload("res://assets/art/props/rollers.png")
-const SHELL := Rect2(44,8,22,24)
+const Suitcase := preload("res://scripts/characters/suitcase_style.gd")
 const CASE_SIZE := Vector2(16,18)
 
 static func hand_socket(face: int, phase: int) -> Vector2:
@@ -26,7 +25,7 @@ static func pose(body: Rect2, face: int, phase: int) -> Array[Vector2]:
 	# Only the handle follows the hand's bob. The wheels stay on the floor.
 	return [hand, Vector2(x, body.end.y - CASE_SIZE.y * zoom).round()]
 
-static func paint(canvas: CanvasItem, body: Rect2, face: int, phase: int) -> void:
+static func paint(canvas: CanvasItem, body: Rect2, face: int, phase: int, colour := Suitcase.YELLOW) -> void:
 	var points := pose(body,face,phase)
 	var hand := points[0]
 	var top := points[1]
@@ -36,4 +35,4 @@ static func paint(canvas: CanvasItem, body: Rect2, face: int, phase: int) -> voi
 	canvas.draw_line(hand+Vector2(2,0),top+Vector2(2,0),Color("#a59aa0"),1)
 	canvas.draw_line(hand-Vector2(2,0),hand+Vector2(2,0),Color("#53455b"),1)
 	var size := CASE_SIZE * (body.size.y / 60.0)
-	canvas.draw_texture_rect_region(ART,Rect2(top-Vector2(size.x * 0.5,0),size),SHELL)
+	canvas.draw_texture_rect_region(Suitcase.ART,Rect2(top-Vector2(size.x * 0.5,0),size),Suitcase.shell_region(colour))

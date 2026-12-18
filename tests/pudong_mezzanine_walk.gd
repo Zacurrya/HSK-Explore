@@ -5,6 +5,7 @@ var game
 var phone: bool = OS.get_environment("PHONE_VIEW") == "1"
 var capture_dir: String = OS.get_environment("MEZZ_SHOTS")
 var before: bool = OS.get_environment("MEZZ_BASELINE") == "1"
+var eligibility: String = OS.get_environment("MEZZ_LESSON")
 
 func _initialize() -> void:
 	call_deferred("_run")
@@ -35,7 +36,7 @@ func snap(label: String) -> void:
 		var path := capture_dir.path_join(("phone-" if phone else "desktop-") + label + ".png")
 		assert(root.get_texture().get_image().save_png(path) == OK)
 
-func walk_until(x: float) -> bool:
+func walk_until(x: float, stop_for: String = "") -> bool:
 	var key := "ui_left" if x < game.art.feet.x else "ui_right"
 	if phone and not before:
 		tap(Vector2(x, 112 + clampf((x-156)*.5, 0, 152)))
@@ -44,6 +45,9 @@ func walk_until(x: float) -> bool:
 	for tick in 300:
 		game._process(1.0/60.0)
 		var at: Vector2 = game.art.feet
+		if (stop_for=="study" and not game.walking and not game.fade.busy) or (stop_for=="door" and game.fade.busy):
+			Input.action_release(key)
+			return true
 		if absf(at.y-(112+clampf((at.x-156)*.5, 0,152))) > 1.0:
 			Input.action_release(key)
 			return check(false,"Feet left the walking line: " + str(at))
@@ -81,24 +85,41 @@ func _run() -> void:
 		if not check(room.at_x(-400)==Vector2(44,112) and room.at_x(1400)==Vector2(596,264),"walk axis is not bounded at either landing"):return
 		var rig := room.get_node("Environment/Descent")
 		if not check(rig.get_node("MovingStepsAndLandingCombs").get_index()<rig.get_node("DepthTraveller").get_index() and rig.get_node("DepthTraveller").get_index()<rig.get_node("NearGlassAndRubber").get_index(),"traveller not between steps and near glass"):return
+	if not before and eligibility!="unready":
+		# Spoken prerequisites as learned in the prior campaign; no reading score.
+		game.book.learn("人")
+		game.book.learn("你")
+		if eligibility=="studied":game.book.mark_hanzi_studied("person")
+	var words_before: Dictionary = game.book.records.duplicate(true)
 	await snap("upper")
 	if not walk_until(310):return
 	await snap("incline")
 	if not walk_until(250):return # Test uphill input as well as downhill.
+	if not before and eligibility not in ["unready","studied"]:
+		if not walk_until(545,"study"):return
+		if not check(not game.walking and game.art.feet.x<550 and not game.book.hanzi_progress("person").studied,"written lesson missing or early credit"):return
+		var card: Control = game.ui.get_node_or_null("HanziCard")
+		if not check(card!=null,"study landing did not show the shared written-form card"):return
+		card.get_node("Main").pressed.emit()
+		if not check(game.walking and game.book.hanzi_progress("person").studied,"written lesson did not return control on the landing"):return
 	if not walk_until(580):return
 	await snap("lower")
-	if not check(game._near(),"lower threshold unreachable"):return
-	if phone:
-		game.action.pressed.emit()
-	else:
+	if before:
 		keyboard_interact()
-	for i in 100:
-		await process_frame
-		for button in game.ui.find_children("*","Button",true,false):
-			if button.text=="Continue" and button.is_visible_in_tree():
-				button.pressed.emit()
-				break
-		if game.art.room=="day_claim" and not game.fade.busy:break
+		for i in 100:
+			await process_frame
+			for button in game.ui.find_children("*","Button",true,false):
+				if button.text=="Continue" and button.is_visible_in_tree():
+					button.pressed.emit()
+					break
+			if game.art.room=="day_claim" and not game.fade.busy:break
+	else:
+		if not check(not game._near() and not game.action.visible,"a manual door prompt is still visible"):return
+		if not walk_until(596,"door"):return
+		if not check(game.fade.busy,"the walking threshold did not start its fade"):return
+		await create_timer(.8).timeout
+		if not check(game.book.records==words_before,"the written lesson or door awarded spoken credit"):return
+		if not check(game.book.hanzi_progress("person").studied==(eligibility!="unready"),"written lesson eligibility changed"):return
 	if not check(game.chapter.stage=="claim" and game.art.room=="day_claim","claim hall did not open through the lower door"):return
 	if not check(game.art.avatar==1,"the selected traveller changed"):return
 	print("PASS passport exit -> upper landing -> incline -> lower landing -> arrivals shops: ", "simulated touch" if phone else "keyboard", "; saved avatar preserved.")

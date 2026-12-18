@@ -12,6 +12,8 @@ var _graded_prompts: Dictionary = {}
 var route: Dictionary
 var avatar := 0
 var player_name := ""
+const Suitcase := preload("res://scripts/characters/suitcase_style.gd")
+var suitcase_colour := Suitcase.YELLOW
 const Traveller := preload("res://scripts/characters/traveller.gd")
 var look := [1,0,0,0,0,0,0,0,0]
 var file := ConfigFile.new()
@@ -39,6 +41,7 @@ func _init() -> void:
 		records = file.get_value("book", "words", {})
 		avatar = clampi(file.get_value("book", "avatar", 0), 0, 3)
 		player_name = file.get_value("book","name","")
+		suitcase_colour = Suitcase.valid(file.get_value("book","suitcase_colour",Suitcase.YELLOW))
 		look = file.get_value("book","look",look)
 		look[0] = clampi(look[0],0,4)
 		while look.size()<9:
@@ -53,6 +56,7 @@ func save() -> void:
 	file.set_value("book", "avatar", avatar)
 	file.set_value("book","name",player_name)
 	file.set_value("book","look",look)
+	file.set_value("book","suitcase_colour",suitcase_colour)
 	if not memory_only and file.save(SAVE) != OK:
 		push_warning("Could not save vocabulary progress.")
 

@@ -1,4 +1,5 @@
 extends RefCounted
+const Suitcase := preload("res://scripts/characters/suitcase_style.gd")
 const ObjectiveCard := preload("res://scripts/ui/objective_card.gd")
 ## Only the Hongqiao–Suzhou CR400AF train. Do not reuse for the airport Maglev.
 const SEATS := "day_express"
@@ -70,7 +71,11 @@ static func sync(game) -> void:
 	game.art.marker = 0
 	var cab := game.art.locations.current as Node2D
 	if game.art.room==VESTIBULE:
-		cab.get_node("Environment/PlayerCase").visible = not baggage(game)
+		var luggage := cab.get_node("Environment/PlayerCase") as Sprite2D
+		luggage.visible = not baggage(game)
+		if int(luggage.get_meta("suitcase_colour",-1))!=game.book.suitcase_colour:
+			luggage.texture = Suitcase.rack_icon(game.book.suitcase_colour)
+			luggage.set_meta("suitcase_colour",game.book.suitcase_colour)
 	if game.art.room==DINER:
 		cab.get_node("Environment/OrderTray").visible = status(game,"meal_delivered")
 	var name := near(game)

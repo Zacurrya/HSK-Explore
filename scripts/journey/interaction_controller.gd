@@ -5,6 +5,8 @@ var nearby_fact: Dictionary = {}
 var nearby_guide: Node2D
 var instrument: Node2D
 var instrument_slot := -1
+const Reach := preload("res://scripts/journey/interaction_reach.gd")
+var baggage_dismissed := ""
 const Art := preload("res://scripts/journey/world_renderer.gd")
 const Cues := preload("res://scripts/journey/interaction_cues.gd")
 const MaglevPhase = preload("res://scripts/chapter_01_arrival/transit_journey.gd").MaglevPhase
@@ -16,6 +18,31 @@ func _init(host) -> void:
 
 func _near_janitor() -> bool:
 	return game.art.room == "hotel_corridor" and game.art.feet.distance_to(Vector2(448,232)) < 40
+
+func _baggage_reach() -> float:
+	var a = game.art
+	var loc = a.locations
+	var point := Vector2(game.current.x,game.current.get("y",350))
+	match game.current.source:
+		"S05":
+			# Belt 3 is a wide fixture, not the former single marker above it.
+			var belt: Rect2 = loc.baggage_rect(2)
+			belt.position.x += float(loc.current.get_meta("world_origin_x",0)) if is_instance_valid(loc.current) else Art.zone("S05")*640
+			return Reach.fixture(a.feet,belt,36.0)
+		"S06":
+			var counting = loc.current.get_node_or_null("NPCs/CountingTraveller") if is_instance_valid(loc.current) else null
+			if is_instance_valid(counting):
+				var bubble = loc.story_bubble("S05")
+				var radius: float = bubble.interaction_radius if bubble!=null else 42.0
+				return Reach.point(a.feet,loc.dialogue_position(counting),radius)
+	return Reach.point(a.feet,point,45.0)
+
+func _proximity_action() -> String:
+	if game.art.room=="S05":
+		if game.encounter_index>=0 or game.current.source=="S06":return "Talk"
+		if game.current.source=="S05":return "Check suitcase"
+		if game.current.source=="S06-exit":return "Go to customs"
+	return ""
 
 func _near() -> bool:
 	if game.chapter.active and game.chapter.fruit.near(game)!="":return true
@@ -41,7 +68,7 @@ func _near() -> bool:
 		if game.chapter.RainMoped.uses(game.chapter.stage):
 			return not game.chapter.RainMoped.verb(game.chapter).is_empty()
 		var radius := float(game.chapter.data.get("interaction_radius",42.0))
-		return game.chapter.near_exit()!="" or (not game.chapter.walking_objective() and game.chapter.story_target_available() and game.art.feet.distance_to(Vector2(game.current.x,game.current.y))<radius)
+		return game.chapter.near_exit()!="" or (not game.chapter.walking_objective() and game.chapter.story_target_available() and Reach.point(game.art.feet,Vector2(game.current.x,game.current.y),radius)<INF)
 	if game.current.get("source","") in ["S12-night-corridor","S12-night-home-room"]:
 		return game.art.feet.distance_to(Vector2(30,240))<35 or game.art.feet.distance_to(Vector2(1032,218))<35
 	if game.current.get("source","") in ["S12-night-lobby","S12-night-home-lift"]:
@@ -69,8 +96,7 @@ func _near() -> bool:
 		return game.art.cab_time>=4.1 and game.art.feet.distance_to(Vector2(game.current.x,252))<53
 	if game.art.cleared:
 		return game.art.feet.distance_to(Vector2(game.current.x,177))<36
-	if game.current.source in ["S05","S06","S06-exit"]:
-		return game.art.feet.distance_to(Vector2(game.current.x,game.current.get("y",350)))<45
+	if game.art.room=="S05":return _baggage_reach()<INF
 	if game.current.source=="S03":
 		return absf(game.art.feet.x-game.current.x)<30 and absf(game.art.feet.y-game.current.y)<15
 	if game.current.source == "S08" and game.maglev_phase == MaglevPhase.DOORS:
@@ -80,46 +106,62 @@ func _near() -> bool:
 
 func _update_interaction() -> void:
 	game.encounter_index = -1
-	if game.current.get("source","") in ["S05","S06-exit"]:
-		# The interaction button replaces the overhead cue at the destination.
-		game.art.marker = 0 if _near() else game.current.x
+	var primary := _near()
+	if game.art.room!="S05":baggage_dismissed=""
 	nearby_fact = {}
 	nearby_guide = null
-	if game.chapter.active and game.art.room=="west_lake_walk" and not _near():
+	if game.chapter.active and game.art.room=="west_lake_walk" and not primary:
 		var guide = game.chapter.west_lake_guide()
 		if guide != null:
 			guide.refresh(game)
 			if guide.in_reach(game):
 				nearby_guide = guide
-	if game.chapter.active and not _near():
+	if game.chapter.active and not primary:
 		var fact = game.art.locations.nearby_fact(game.art.feet)
 		if fact != null:
 			nearby_fact = game.dialogue_catalog.get_entry(fact.dialogue_id)
 	instrument = null
 	instrument_slot = -1
-	if game.art.room == "porcelain_showroom" and game.chapter.active and not _near() and nearby_fact.is_empty():
+	if game.art.room == "porcelain_showroom" and game.chapter.active and not primary and nearby_fact.is_empty():
 		instrument = game.art.locations.current.get_node_or_null("%PorcelainTrio")
 		if is_instance_valid(instrument):instrument_slot = instrument.near(game.art.feet)
-	var closest = absf(game.art.feet.x-game.current.x) if _near() else INF
+	var baggage: bool = game.art.room=="S05"
+	var radial: bool = game.art.room in ["S05","S09-night-street","link_walk"]
+	var closest: float = INF
+	if primary:
+		if baggage:closest = _baggage_reach()
+		elif radial:closest = game.art.feet.distance_squared_to(Vector2(game.current.x,game.current.get("y",231)))
+		else:closest = pow(game.art.feet.x-game.current.x,2)
 	if game.art.airport() or game.art.room=="S09-night-street":
 		for index in game.art.encounters.size():
 			var item: Dictionary = game.art.encounters[index]
 			var x: float = Art.zone(item.section)*640+item.x
-			var distance = game.art.feet.distance_to(Vector2(x,item.y)) if game.art.room in ["S05","S09-night-street","link_walk"] else absf(game.art.feet.x-x)
-			if absf(game.art.feet.x-game.dismissed_encounter_x)>=55:
-				game.dismissed_encounter_x = -1000.0
-			if is_equal_approx(x,game.dismissed_encounter_x):
-				continue
-			var radius = 56 if game.art.room in ["S09-night-street","link_walk"] else 43
-			if distance < radius and distance < closest:
+			var target := Vector2(x,item.y)
+			var radius: float = float(item.get("reach_radius",43.0)) if baggage else (56.0 if radial else 43.0)
+			if baggage:
+				# Clear the just-read NPC on leaving their full two-dimensional
+				# radius, not merely by changing your x coordinate.
+				if String(item.get("dialogue_id",""))==baggage_dismissed:
+					if Reach.point(game.art.feet,target,radius+12.0)<INF:continue
+					baggage_dismissed=""
+			else:
+				if absf(game.art.feet.x-game.dismissed_encounter_x)>=55:
+					game.dismissed_encounter_x = -1000.0
+				if is_equal_approx(x,game.dismissed_encounter_x):continue
+			var feet: Vector2 = game.art.feet if radial else Vector2(game.art.feet.x,target.y)
+			var distance := Reach.point(feet,target,radius)
+			if distance < closest:
 				closest = distance
 				game.encounter_index = index
+	if game.current.get("source","") in ["S05","S06-exit"]:
+		# Keep the objective cue when a nearer passer-by owns the action.
+		game.art.marker = 0 if primary and game.encounter_index<0 else game.current.x
 	game.art.active_encounter = game.encounter_index
 	game.checkpoint.nearby_object()
-	if _near() or game.encounter_index>=0:
+	if primary or game.encounter_index>=0:
 		game.checkpoint.object_word = ""
 		game.art.discovery = Vector2.ZERO
-	game.action.disabled = instrument_slot < 0 and game.art.hongqiao.dining.nearby(game.art).is_empty() and nearby_fact.is_empty() and nearby_guide==null and game.art.day.walks.nearby(game.art.feet).is_empty() and game.chapter.near_visitor().is_empty() and game.checkpoint.object_word.is_empty() and not _near() and game.encounter_index<0 and not (game.art.room=="S09-night-street" and (game.art.mounted_bike>=0 or game.art.nearby_bike()>=0))
+	game.action.disabled = instrument_slot < 0 and game.art.hongqiao.dining.nearby(game.art).is_empty() and nearby_fact.is_empty() and nearby_guide==null and game.art.day.walks.nearby(game.art.feet).is_empty() and game.chapter.near_visitor().is_empty() and game.checkpoint.object_word.is_empty() and not primary and game.encounter_index<0 and not (game.art.room=="S09-night-street" and (game.art.mounted_bike>=0 or game.art.nearby_bike()>=0))
 	game.action.visible = not game.action.disabled
 	var heading = game.ui.get_node_or_null("Objective/GoalHeading")
 	if heading!=null:
@@ -128,7 +170,9 @@ func _update_interaction() -> void:
 	if game.action.visible:
 		var verb := "Interact"
 		var fruit_key: String = game.chapter.fruit.near(game)
-		if not fruit_key.is_empty():verb={"ReturnBus":"Catch the bus","Tree":"Pick a cluster","Kitchen":"Pack basket"}.get(fruit_key,"Choose fruit")
+		var nearby_action := _proximity_action()
+		if not nearby_action.is_empty():verb=nearby_action
+		elif not fruit_key.is_empty():verb={"ReturnBus":"Catch the bus","Tree":"Pick a cluster","Kitchen":"Pack basket"}.get(fruit_key,"Choose fruit")
 		elif game.chapter.arrival.near_cab(game):verb="Board taxi"
 		elif game.chapter.near_resident():
 			verb=game.chapter.resident.get("verb","Talk") if game.art.feet.distance_to(Vector2(game.current.x,game.current.y))<46 else "Talk"
@@ -144,10 +188,10 @@ func _update_interaction() -> void:
 		elif nearby_guide!=null or not nearby_fact.is_empty() or game.encounter_index>=0:verb="Talk"
 		elif game.chapter.active and game.chapter.near_exit()!="":
 			verb="Return" if is_instance_valid(game.art.day.return_gate) and game.art.feet.distance_to(game.art.day.return_gate.position)<32 else "Go through"
-		elif _near() and game.art.room in ["road_hangzhou","road_huangshan"]:verb="Arrive"
-		elif _near() and game.art.room=="road_wuhan":verb="Park moped"
-		elif game.art.story_npc and _near():verb="Talk"
-		elif _near() and Cues.is_object(game.current,game.art):verb="Use"
+		elif primary and game.art.room in ["road_hangzhou","road_huangshan"]:verb="Arrive"
+		elif primary and game.art.room=="road_wuhan":verb="Park moped"
+		elif game.art.story_npc and primary:verb="Talk"
+		elif primary and Cues.is_object(game.current,game.art):verb="Use"
 		var key := "A" if not Input.get_connected_joypads().is_empty() else "E"
 		var is_touch := DisplayServer.is_touchscreen_available() or OS.has_feature("mobile")
 		game.action.text = verb if is_touch else key+"  "+verb
@@ -311,7 +355,10 @@ func _interact() -> void:
 
 func _chat(item: Dictionary) -> void:
 	game.active_blue_key = Dialogue.id_for(item)
-	game.dismissed_encounter_x = Art.zone(item.section)*640+item.x
+	if game.art.room=="S05":
+		baggage_dismissed = item.get("dialogue_id","")
+	else:
+		game.dismissed_encounter_x = Art.zone(item.section)*640+item.x
 	game._clear()
 	game._panel(Rect2(108,235,424,100))
 	game._label(item.speaker,Rect2(118,240,404,18),11,MINT)

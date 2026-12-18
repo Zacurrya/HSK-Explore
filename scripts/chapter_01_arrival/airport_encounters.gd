@@ -125,7 +125,7 @@ func _passport_region_reaction() -> void:
 func _passport_region_followup() -> void:
 	game._note("",content["passport_region_followup_text_1"],game._leave_desk,"Continue",Color("#f3dfbd"))
 
-func _collected_yellow_bag() -> void:
+func _collected_suitcase() -> void:
 	bag_prompt_id = game.book.begin_prompt()
 	game.art.picked = true
 	_bag_man_question(false)

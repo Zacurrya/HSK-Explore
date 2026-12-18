@@ -475,9 +475,20 @@ func at_walking_door() -> bool:
 			return true
 	return false
 
+# Existing written study and any due exit recall belong on the landing, not
+# on the doorway. An ineligible/previously studied traveller walks straight on.
+func _after_landing_study() -> void:
+	if not game.walking:hud()
+
 func walk_through(before: Vector2, after: Vector2) -> bool:
 	if not active or not is_instance_valid(game.art.locations.current):return false
 	var room: Node2D = game.art.locations.current
+	if data.has("landing_lesson") and after.x>before.x:
+		var lesson: Dictionary = data.landing_lesson
+		var landing := room.get_node_or_null(NodePath(lesson.marker)) as Marker2D
+		if landing and Threshold.crossed(room,landing,before,after):
+			run(lesson.beats,0,game._before_exit.bind(_after_landing_study))
+			if not game.walking:return true
 	if ExpressTrip.authored(game):return ExpressTrip.walk_through(game,before,after)
 	if CityArrivals.handles(self):
 		var gate := room.get_node_or_null(CityArrivals.WALK) as Marker2D

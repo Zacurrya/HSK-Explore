@@ -228,6 +228,7 @@ func _confirm_new_game() -> void:
 	book.records.clear()
 	book.file.clear()
 	book.avatar = 0
+	book.suitcase_colour = book.Suitcase.YELLOW
 	book.player_name = ""
 	book.look = [1,0,0,0,0,0,0]
 	book.save()

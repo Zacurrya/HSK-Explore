@@ -326,5 +326,10 @@ curve = SubResource("walk_axis")
 [node name="balcony" type="Marker2D" parent="SpawnPoints"]
 position = Vector2(60, 112)
 
-[node name="balcony_2" type="Marker2D" parent="Objectives"]
-position = Vector2(581, 264)
+[node name="LandingStudy" type="Marker2D" parent="Objectives"]
+position = Vector2(526, 264)
+metadata/walk_through_size = Vector2(12, 18)
+
+[node name="Next" type="Marker2D" parent="Exits"]
+position = Vector2(594, 264)
+metadata/walk_through_size = Vector2(16, 22)

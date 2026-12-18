@@ -41,6 +41,7 @@ const GREYBOX_CHAPTERS := {
   "optics_valley_skybridge": "chapter_07_wuhan"
 }
 const DIRECTORY := "res://scenes/"
+const Reach := preload("res://scripts/journey/interaction_reach.gd")
 const Footing := preload("res://scripts/characters/pedestrian_footing.gd")
 const ExpressWindow := preload("res://scripts/chapter_03_suzhou/express_window.gd")
 static func scene_path(key: String) -> String:
@@ -397,6 +398,8 @@ func bind_dialogue(items: Array, skins: Array = []) -> Array:
 		copy.x = at.x-zone*640
 		copy.y = at.y
 		copy.native_actor = actor.get_meta("native_dialogue_sprite",false)
+		var talk = bubble_ids.get(item.get("dialogue_id",""))
+		if is_instance_valid(talk):copy.reach_radius = talk.interaction_radius
 		var index := int(actor.get_meta("skin_index",-1))
 		var sprite := actor.get_node_or_null("Sprite") as Sprite2D
 		if sprite != null and index>=0 and index<skins.size():
@@ -480,8 +483,8 @@ func nearby_object_bubble(room: String, feet: Vector2) -> InteractionBubble:
 		if String(bubble.vocabulary_word).is_empty() or not bubble.applies_to(room):
 			continue
 		var anchor := dialogue_position(bubble)+Vector2(bubble.interaction_offset)
-		var gap := feet.distance_to(anchor)
-		if gap<distance and gap<float(bubble.interaction_radius):
+		var gap := Reach.point(feet,anchor,bubble.interaction_radius)
+		if gap<distance:
 			nearest = bubble
 			distance = gap
 	return nearest
@@ -566,8 +569,8 @@ func nearby_fact(feet: Vector2) -> InteractionBubble:
 	for bubble in interaction_bubbles:
 		if not bubble.dialogue_id.contains(".fact.") and not Dialogue.is_resident_lesson(bubble.dialogue_id):
 			continue
-		var distance := feet.distance_to(dialogue_position(bubble)+Vector2(bubble.interaction_offset))
-		if distance < float(bubble.interaction_radius) and distance < best:
+		var distance := Reach.point(feet,dialogue_position(bubble)+bubble.interaction_offset,bubble.interaction_radius)
+		if distance < best:
 			selected = bubble
 			best = distance
 	return selected

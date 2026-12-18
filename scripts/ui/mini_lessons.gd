@@ -1,5 +1,6 @@
 extends RefCounted
 ## Each lesson has at most three targets. Give feedback once, even after a miss.
+const Suitcase := preload("res://scripts/characters/suitcase_style.gd")
 var game
 var lesson: Dictionary
 var done: Callable
@@ -62,7 +63,7 @@ func _check(i: int) -> void:
 	var task: Array = lesson.checks[i]
 	target = task[1]
 	game._panel(Rect2(118,199,404,138),not revisiting)
-	game._label(task[0],Rect2(132,207,376,43),13)
+	game._label(Suitcase.fill(task[0],game.book.suitcase_colour),Rect2(132,207,376,43),13)
 	var choices := [task[1],task[2]]
 	choices.shuffle()
 	var buttons: Array[Button] = []

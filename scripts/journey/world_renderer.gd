@@ -166,6 +166,8 @@ var phone_buzzing := false
 var neighbours: Array = []
 var active_encounter := -1
 const BUBBLE_COLORS := {"orange":Color("#edab61"), "blue":Color("#8bc8ef"), "white":Color("#f1eee6")}
+const Suitcase := preload("res://scripts/characters/suitcase_style.gd")
+var suitcase_colour := Suitcase.YELLOW
 const LuggageGrip := preload("res://scripts/characters/luggage_grip.gd")
 const Traveller := preload("res://scripts/characters/traveller.gd")
 var residential := false
@@ -225,12 +227,12 @@ func paint_traveller(canvas: Node2D, ground: Vector2) -> void:
 			PlayerMoped.paint(canvas,traveller,ground,face,moving,step_time,pose!=traveller)
 			return
 		if mounted_bike>=0:
-			PedalRider.paint(canvas,traveller,ground,face,moving,step_time,pose!=traveller,picked)
+			PedalRider.paint(canvas,traveller,ground,face,moving,step_time,pose!=traveller,picked,suitcase_colour)
 			return
 		var phase := int(step_time*10)%4
 		var body := Rect2(ground-Vector2(20,60)*terminal_transfer_scale,Vector2(40,60)*terminal_transfer_scale)
 		if picked and terminal_transfer_opacity>0.98:
-			LuggageGrip.paint(canvas,body,face,phase)
+			LuggageGrip.paint(canvas,body,face,phase,suitcase_colour)
 		canvas.paint_texture_rect_region(pose,body,Rect2(face*64,phase*96,64,96),Color(1,1,1,terminal_transfer_opacity))
 
 
@@ -607,6 +609,7 @@ func _baggage_hall() -> void:
 	if not native_has("native_baggage_signs") and not native_has("terminal_strip_baggage"):
 		_sign(18,8,"行李提取 / BAGGAGE RECLAIM")
 		_sign(400,8,"航班 / FLIGHT     转盘 / BELT")
+	var decoys := Suitcase.alternatives(suitcase_colour)
 	for i in range(6):
 		var center := Vector2(160+320*(i%2),105+180*int(i/2))
 		if native_has("native_baggage_signs") or native_has("terminal_strip_baggage"):
@@ -621,7 +624,11 @@ func _baggage_hall() -> void:
 				continue
 			var phase := fposmod(elapsed*.6+j*TAU/3+i,TAU)
 			var bag := center+Vector2(105*cos(phase),25*sin(phase))
-			prop(17+((j if i==2 else j+i)%3),bag.x,bag.y)
+			if i==2:
+				var colour := suitcase_colour if j==2 else decoys[j]
+				_piece(Rect2((bag-Vector2(11,32)).round(),Vector2(22,32)),Suitcase.belt_region(colour),Suitcase.ART)
+			else:
+				prop(17+(j+i)%3,bag.x,bag.y)
 		person(1,i%4,center.x+104,center.y+69,32)
 		if i==2:
 			person(3,2,center.x-95,center.y+68)
