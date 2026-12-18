@@ -1,8 +1,10 @@
-[gd_resource type="TileSet" format=3]
-[ext_resource type="Texture2D" path="res://assets/art/props/express_coach/bay/surfaces.png" id="Deck"]
+[gd_resource type="TileSet" format=3 uid="uid://6xqh6d8g0ha6"]
+
+[ext_resource type="Texture2D" uid="uid://gb52uqf8y55t" path="res://assets/art/props/express_coach/bay/surfaces.png" id="Deck"]
+
 [sub_resource type="TileSetAtlasSource" id="Map"]
 texture = ExtResource("Deck")
-texture_region_size = Vector2i(32,32)
+texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 1:0/0 = 0
 2:0/0 = 0
@@ -12,6 +14,7 @@ texture_region_size = Vector2i(32,32)
 0:2/0 = 0
 1:2/0 = 0
 2:2/0 = 0
+
 [resource]
 tile_size = Vector2i(32, 32)
 sources/0 = SubResource("Map")

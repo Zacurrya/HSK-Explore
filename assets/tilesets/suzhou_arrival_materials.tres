@@ -1,10 +1,10 @@
-[gd_resource type="TileSet" format=3]
+[gd_resource type="TileSet" format=3 uid="uid://ba0mmepxv1a1o"]
 
-[ext_resource type="Texture2D" path="res://assets/art/tilesets/suzhou_arrival_materials.png" id="Texture"]
+[ext_resource type="Texture2D" uid="uid://c5x2gs5ubxcdn" path="res://assets/art/tilesets/suzhou_arrival_materials.png" id="Texture"]
 
 [sub_resource type="TileSetAtlasSource" id="Atlas"]
 texture = ExtResource("Texture")
-texture_region_size = Vector2i(32,32)
+texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
 1:0/0 = 0
 2:0/0 = 0
@@ -32,5 +32,5 @@ texture_region_size = Vector2i(32,32)
 3:2/0 = 0
 
 [resource]
-tile_size = Vector2i(32,32)
+tile_size = Vector2i(32, 32)
 sources/0 = SubResource("Atlas")

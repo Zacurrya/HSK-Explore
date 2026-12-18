@@ -1,15 +1,13 @@
-[gd_scene format=3]
+[gd_scene format=4 uid="uid://dhs4alhcipp2r"]
 
-[ext_resource type="Script" path="res://scripts/characters/lin_tao_eyebrows.gd" id="LinTaoBrows"]
-[ext_resource type="Texture2D" path="res://assets/art/backgrounds/pingjiang_day.png" id="Day"]
-[ext_resource type="Texture2D" path="res://assets/art/props/suzhou/pingjiang/riverside_homes.png" id="Homes"]
-[ext_resource type="Texture2D" path="res://assets/art/props/suzhou/pingjiang/huxiangshi.png" id="Arch"]
-[ext_resource type="Texture2D" path="res://assets/art/props/suzhou/pingjiang/willow_tips.png" id="Leaves"]
-[ext_resource type="Texture2D" path="res://assets/art/props/suzhou/pingjiang/dapple.png" id="Shade"]
-[ext_resource type="Texture2D" path="res://assets/art/props/sampan.png" id="Boat"]
-[ext_resource type="TileSet" path="res://assets/tilesets/pingjiang_stone.tres" id="Stone"]
-[ext_resource type="Texture2D" path="res://assets/art/characters/story/lin_tao.png" id="Tao"]
+[ext_resource type="Texture2D" uid="uid://cjrxbx6uj1c5t" path="res://assets/art/props/suzhou/pingjiang/huxiangshi.png" id="Arch"]
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="Bubble"]
+[ext_resource type="Texture2D" uid="uid://dsl23e27s2k3p" path="res://assets/art/backgrounds/pingjiang_day.png" id="Day"]
+[ext_resource type="Texture2D" uid="uid://otbjdtg25osh" path="res://assets/art/props/suzhou/pingjiang/riverside_homes.png" id="Homes"]
+[ext_resource type="Texture2D" uid="uid://8wip1m5nymm" path="res://assets/art/props/suzhou/pingjiang/willow_tips.png" id="Leaves"]
+[ext_resource type="Texture2D" uid="uid://bicuxomm0wtog" path="res://assets/art/props/suzhou/pingjiang/dapple.png" id="Shade"]
+[ext_resource type="TileSet" uid="uid://c80b712ep7u8o" path="res://assets/tilesets/pingjiang_stone.tres" id="Stone"]
+[ext_resource type="Texture2D" uid="uid://b50hox4voj4n6" path="res://assets/art/characters/story/lin_tao.png" id="Tao"]
 
 [sub_resource type="Shader" id="Ripple"]
 code = "shader_type canvas_item;
@@ -25,81 +23,75 @@ void fragment() {
 [sub_resource type="ShaderMaterial" id="River"]
 shader = SubResource("Ripple")
 
-[node name="DayCanal" type="Node2D"]
+[node name="DayCanal" type="Node2D" unique_id=1554691880]
 texture_filter = 1
 metadata/native_chunks = PackedStringArray("airport_floor", "pingjiang_meeting")
 metadata/world_origin_x = 0
 metadata/scroll_x = true
 
-[node name="Environment" type="Node2D" parent="."]
+[node name="Environment" type="Node2D" parent="." unique_id=395903670]
 
-[node name="MorningWater" type="Sprite2D" parent="Environment"]
+[node name="MorningWater" type="Sprite2D" parent="Environment" unique_id=1088773916]
 material = SubResource("River")
 texture = ExtResource("Day")
 centered = false
 
-[node name="RiversideHomes" type="Sprite2D" parent="Environment"]
+[node name="RiversideHomes" type="Sprite2D" parent="Environment" unique_id=686396940]
 texture = ExtResource("Homes")
 centered = false
 
-[node name="HuxiangshiBridge" type="Sprite2D" parent="Environment"]
-position = Vector2(239, 63)
+[node name="HuxiangshiBridge" type="Sprite2D" parent="Environment" unique_id=1332885136]
+position = Vector2(223.00002, 66)
+scale = Vector2(1, 0.9583333)
 texture = ExtResource("Arch")
 centered = false
 
-[node name="Skiff" type="Sprite2D" parent="Environment"]
-position = Vector2(95, 159)
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("Boat")
-
-[node name="WillowTips" type="Sprite2D" parent="Environment"]
+[node name="WillowTips" type="Sprite2D" parent="Environment" unique_id=1949537069]
 texture = ExtResource("Leaves")
 centered = false
 
-[node name="Quay" type="TileMapLayer" parent="Environment"]
+[node name="Quay" type="TileMapLayer" parent="Environment" unique_id=1279707085]
 position = Vector2(48, 224)
 tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAAEAAAAAAAAAAIAAAAIAAAAAAAAAAAAAAAMAAAAAAAAAAIAAAAQAAAAAAAAAAAAAAAAAAIAAAAAAAIAAAAEAAIAAAAAAAAAAAAIAAIAAAAAAAIAAAAMAAIAAAAAAAAAAAAQAAIAAAAAAAIAAAAAAAQAAAAAAAAAAAAEAAQAAAAAAAIAAAAIAAQAAAAAAAAAAAAMAAQAAAAAAAIAAAAQAAQAAAAAAAAAAAA=")
 tile_set = ExtResource("Stone")
 
-[node name="GraniteRail" type="TileMapLayer" parent="Environment"]
+[node name="GraniteRail" type="TileMapLayer" parent="Environment" unique_id=1743729141]
 position = Vector2(0, 179)
 tile_map_data = PackedByteArray("AAAAAAAAAAAEAAIAAAABAAAAAAAFAAIAAAACAAAAAAAEAAIAAAADAAAAAAAFAAIAAAAEAAAAAAAEAAIAAAAFAAAAAAAFAAIAAAAGAAAAAAAEAAIAAAAHAAAAAAAFAAIAAAAIAAAAAAAEAAIAAAAJAAAAAAAFAAIAAAAKAAAAAAAEAAIAAAALAAAAAAAFAAIAAAAMAAAAAAAEAAIAAAANAAAAAAAFAAIAAAAOAAAAAAAEAAIAAAAPAAAAAAAFAAIAAAAQAAAAAAAEAAIAAAARAAAAAAAFAAIAAAASAAAAAAAEAAIAAAATAAAAAAAFAAIAAAA=")
 tile_set = ExtResource("Stone")
 
-[node name="TreeShade" type="Sprite2D" parent="Environment"]
-position = Vector2(0, 192)
+[node name="TreeShade" type="Sprite2D" parent="Environment" unique_id=156623599]
+position = Vector2(0, 224)
+scale = Vector2(1, 1.0476191)
 texture = ExtResource("Shade")
 centered = false
 
-[node name="NPCs" type="Node2D" parent="."]
+[node name="NPCs" type="Node2D" parent="." unique_id=1373119601]
 
-[node name="LinTao" type="Node2D" parent="NPCs"]
+[node name="LinTao" type="Node2D" parent="NPCs" unique_id=676888629]
 position = Vector2(477, 220)
 
-[node name="Sprite" type="Sprite2D" parent="NPCs/LinTao"]
-position = Vector2(0, -30)
+[node name="Sprite" type="Sprite2D" parent="NPCs/LinTao" unique_id=185162894]
+position = Vector2(-4.9999995, -12.000002)
 scale = Vector2(0.3125, 0.3125)
 texture = ExtResource("Tao")
 region_enabled = true
 region_rect = Rect2(128, 0, 128, 192)
 
-[node name="Brows" type="Node2D" parent="NPCs/LinTao"]
-position = Vector2(0, -30)
-script = ExtResource("LinTaoBrows")
-
-[node name="StoryPrompt" parent="NPCs/LinTao" instance=ExtResource("Bubble")]
-position = Vector2(0, -62)
+[node name="StoryPrompt" parent="NPCs/LinTao" unique_id=399625933 instance=ExtResource("Bubble")]
+position = Vector2(6, -48)
 kind = "orange"
 story_stage = "bridge"
 interaction_offset = Vector2(-37, 68)
+room_keys = PackedStringArray()
 
-[node name="Collisions" type="Node2D" parent="."]
+[node name="Collisions" type="Node2D" parent="." unique_id=177637614]
 
-[node name="SpawnPoints" type="Node2D" parent="."]
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=2091876744]
 
-[node name="bridge" type="Marker2D" parent="SpawnPoints"]
+[node name="bridge" type="Marker2D" parent="SpawnPoints" unique_id=72034815]
 position = Vector2(48, 265)
 
-[node name="Objectives" type="Node2D" parent="."]
+[node name="Objectives" type="Node2D" parent="." unique_id=840461640]
 
-[node name="Exits" type="Node2D" parent="."]
+[node name="Exits" type="Node2D" parent="." unique_id=439728151]
