@@ -79,3 +79,15 @@ switches between it and the nearby traveller in the overlap, and checks that
 an out-of-range press cannot open the suitcase. Run with `PUDONG_TEST=1`, a
 clean `XDG_DATA_HOME` and `tests/proximity_interactions.gd`; set
 `PROXIMITY_TOUCH=1` for tap-to-walk and simulated button presses.
+
+For ordinary residents, the click-to-walk stopping point directs movement, not
+conversation eligibility. The player can stand in the radius around the
+speaker's actual feet, even on the other side of the marked approach. Safe
+counter positions still work. Only a tap on the NPC's sprite should redirect a
+nearby floor tap to their approach. A distinct physical study station or
+activity continues to use its own interaction position.
+
+`tests/resident_physical_reach.gd` walks to the far side of the Hangzhou
+guesthouse host and the Jiaochangkou courier, still inside the speakers' real
+radius but outside the old waypoint radius. It exercises one E press or the
+simulated touch action; use `RESIDENT_TOUCH=1` for touch and an isolated profile.

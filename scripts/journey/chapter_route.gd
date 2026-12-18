@@ -52,6 +52,8 @@ var fruit := preload("res://scripts/chapter_03_suzhou/fruit_run.gd").new()
 var stage := ""
 var data: Dictionary
 var active := false
+const Reach := preload("res://scripts/journey/interaction_reach.gd")
+const RESIDENT_RADIUS := 46.0
 const Residents := preload("res://scripts/journey/road_residents.gd")
 var resident: Dictionary = {}
 var base_objective: Dictionary = {}
@@ -83,20 +85,42 @@ func _sync_resident() -> void:
 	game.current.y=point.y
 	game.current.objective=("Read with "+String(entry.speaker)) if resume_reading else entry.objective
 
+func _resident_station_reach() -> bool:
+	return Reach.point(game.art.feet,Vector2(game.current.x,game.current.y),RESIDENT_RADIUS)<INF
+
+func _resident_actor_reach() -> bool:
+	var actor = game.art.locations.required_actor
+	return is_instance_valid(actor) and Reach.point(game.art.feet,game.art.locations.dialogue_position(actor),RESIDENT_RADIUS)<INF
+
 func near_resident() -> bool:
 	if not active or resident.is_empty():return false
-	if game.art.feet.distance_to(Vector2(game.current.x,game.current.y))<46:return true
-	return _near_activity_inviter()
+	if _resident_station_reach():return true
+	if _near_activity_inviter():return true
+	# The approach tells tap-to-walk where to stop. It is not the only
+	# place to stand for an ordinary conversation. A separate activity
+	# still needs its own equipment, or an invitation from its host.
+	if resident.has("station") and not Residents.spoken_cleared(game.book,resident):return false
+	return _resident_actor_reach()
+
+## A tap on a painted NPC can use their marked approach; an ordinary tap on
+## walkable ground beside the resident must stay on that ground.
+func taps_resident(point:Vector2) -> bool:
+	var actor = game.art.locations.required_actor
+	if not is_instance_valid(actor):return false
+	var at:Vector2=game.art.locations.dialogue_position(actor)
+	if resident.has("station") and not Residents.spoken_cleared(game.book,resident):
+		# Retain the existing equipment hotspot.
+		if Reach.point(point,Vector2(game.current.x,game.current.y-45),70.0)<INF:return true
+	return Rect2(at-Vector2(21,65),Vector2(42,69)).has_point(point)
 
 func _near_activity_inviter() -> bool:
 	if (not resident.has("activity") and not resident.has("study")) or Residents.spoken_cleared(game.book,resident):return false
-	var actor = game.art.locations.required_actor
-	return is_instance_valid(actor) and game.art.feet.distance_to(game.art.locations.dialogue_position(actor))<46
+	return _resident_actor_reach()
 
 
 func _meet_resident() -> void:
 	if resident_open or not near_resident():return
-	if _near_activity_inviter() and game.art.feet.distance_to(Vector2(game.current.x,game.current.y))>=46:
+	if _near_activity_inviter() and not _resident_station_reach():
 		game._note(resident.speaker,resident.invitation,hud)
 		return
 	resident_open=true
@@ -422,11 +446,15 @@ func west_lake_guide() -> Node2D:
 	return a.locations.current.get_node_or_null("NPCs/WestLakeGuide") as Node2D
 
 func near_visitor() -> Dictionary:
+	var closest := INF
+	var found := {}
 	if active and game.art.room=="day_rail":
 		for visitor in game.art.hongqiao.visitors:
-			if game.art.feet.distance_to(Vector2(visitor.x,visitor.y))<52:
-				return visitor
-	return {}
+			var distance := Reach.point(game.art.feet,Vector2(visitor.x,visitor.y),52.0)
+			if distance<closest:
+				closest=distance
+				found=visitor
+	return found
 
 const Threshold := preload("res://scripts/journey/walkthrough_threshold.gd")
 

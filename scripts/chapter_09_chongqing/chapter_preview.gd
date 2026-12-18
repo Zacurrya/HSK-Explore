@@ -1,6 +1,8 @@
 extends Node2D
 ## Shared city route; direct launches are save-isolated. Campaign entry is explicit.
 const Onward := preload("res://scripts/journey/beyond_wuhan.gd")
+const Reach := preload("res://scripts/journey/interaction_reach.gd")
+const RESIDENT_RADIUS := 46.0
 const Threshold := preload("res://scripts/journey/walkthrough_threshold.gd")
 @onready var room_fade = $RoomFade
 const REQUIRED := "__resident"
@@ -381,7 +383,9 @@ func _process(dt: float) -> void:
 		if not pending.is_empty() and input_nav.path.is_empty():
 			var used := pending
 			pending = ""
-			if art.feet.distance_to(anchor(used))<radius(used):use(used)
+			if used==REQUIRED:
+				if _resident_reach()<INF:use(used)
+			elif Reach.point(art.feet,anchor(used),radius(used))<INF:use(used)
 
 func frame() -> void:
 	var p:Vector2 = art.feet
@@ -476,6 +480,18 @@ func verbs() -> Dictionary:
 	if campaign and is_instance_valid(residents.actor):out[REQUIRED]=Onward.copy.talk+residents.item.speaker
 	return out
 
+func _resident_reach() -> float:
+	if not campaign or not is_instance_valid(residents.actor):return INF
+	var at: Vector2 = locations.dialogue_position(residents.actor)
+	var distance := Reach.point(art.feet,at,RESIDENT_RADIUS)
+	if distance<INF:return distance
+	# A recessed or elevated counter can put the nearest walkable point
+	# outside the speaker's reach. Keep that counter's customer side usable
+	# without enlarging its actionable circle to the next pavement.
+	if approach.is_finite() and approach.distance_squared_to(at)>RESIDENT_RADIUS*RESIDENT_RADIUS:
+		return Reach.point(art.feet,approach,23.0)
+	return INF
+
 func refresh() -> void:
 	if bike.mounted:
 		active = "park" if not bike.nearest_bay(self).is_empty() else ""
@@ -499,7 +515,7 @@ func refresh() -> void:
 		if distance<radius("mount") and distance<closest:active="mount"
 	if campaign:
 		residents.prompt(art.feet)
-		if is_instance_valid(residents.actor) and art.feet.distance_to(approach)<46:active=REQUIRED
+		if _resident_reach()<INF:active=REQUIRED
 	action.visible = not active.is_empty()
 	if action.visible:action.text = ("" if touch else "E   ")+verbs()[active]
 

@@ -353,6 +353,9 @@ func handle_input(event: InputEvent) -> void:
 			game.destination = point.clamp(Vector2(22,game.art.locations.authored_walk_top()),game.art.locations.authored_world_size()-Vector2(22,35))
 			if game.art.room in ["day_suzhou_garden","day_suzhou_pond"]:
 				game.destination = game.art.day.suzhou.walk_target(game.art,point,Vector2(game.current.x,game.current.y),game.destination)
+			elif game.chapter.active and not game.chapter.resident.is_empty():
+				if game.chapter.taps_resident(point):
+					game.destination = Vector2(game.current.x,game.current.y)
 			elif point.distance_to(Vector2(game.current.x,game.current.y-45))<70:
 				game.destination = Vector2(game.current.x,game.current.y)
 			if game.art.locations.uses_native_click_navigation():
