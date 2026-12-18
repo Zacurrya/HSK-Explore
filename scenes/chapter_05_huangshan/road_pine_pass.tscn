@@ -1,0 +1,755 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/tilesets/huangshan_ascent.png" id="Rock"]
+[ext_resource type="Texture2D" path="res://assets/art/tilesets/hangzhou_courtyard.png" id="Road"]
+[ext_resource type="TileSet" path="res://assets/tilesets/hangzhou_courtyard.tres" id="Tiles"]
+[ext_resource type="PackedScene" path="res://scenes/chapter_05_huangshan/parts/pass_pavilion.tscn" id="Shelter"]
+[ext_resource type="PackedScene" path="res://scenes/shared/road_stops/traffic.tscn" id="Traffic"]
+[ext_resource type="Script" path="res://scripts/chapter_05_huangshan/shower.gd" id="Shower"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/window_rain.wav" id="Bed"]
+[ext_resource type="Texture2D" path="res://assets/art/backgrounds/storm_peaks.png" id="Peaks"]
+
+[sub_resource type="RectangleShape2D" id="Apron"]
+size = Vector2(2048, 416)
+
+[sub_resource type="RectangleShape2D" id="North"]
+size = Vector2(2048, 224)
+
+[sub_resource type="RectangleShape2D" id="South"]
+size = Vector2(2048, 64)
+
+[node name="road_pine_pass"  type="Node2D"]
+texture_filter = 1
+metadata/world_width = 2048
+metadata/world_height = 416
+metadata/native_region = true
+metadata/native_click_navigation = true
+
+[node name="Environment" parent="." type="Node2D"]
+
+[node name="Sky" parent="Environment" type="Sprite2D"]
+position = Vector2(1024, 112)
+z_index = -10
+texture = ExtResource("Peaks")
+
+[node name="ShoulderAndRoad" parent="Environment" type="TileMapLayer"]
+z_index = -9
+tile_map_data = PackedByteArray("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")
+tile_set = ExtResource("Tiles")
+collision_enabled = false
+
+[node name="CenterLine" parent="Environment" type="TileMapLayer"]
+z_index = -8
+tile_map_data = PackedByteArray("AAAAAAkAAAANAAwAAAACAAkAAAANAAwAAAAEAAkAAAANAAwAAAAGAAkAAAANAAwAAAAIAAkAAAANAAwAAAAKAAkAAAANAAwAAAAMAAkAAAANAAwAAAAOAAkAAAANAAwAAAAQAAkAAAANAAwAAAASAAkAAAANAAwAAAAUAAkAAAANAAwAAAAWAAkAAAANAAwAAAAYAAkAAAANAAwAAAAaAAkAAAANAAwAAAAcAAkAAAANAAwAAAAeAAkAAAANAAwAAAAgAAkAAAANAAwAAAAiAAkAAAANAAwAAAAkAAkAAAANAAwAAAAmAAkAAAANAAwAAAAoAAkAAAANAAwAAAAqAAkAAAANAAwAAAAsAAkAAAANAAwAAAAuAAkAAAANAAwAAAAwAAkAAAANAAwAAAAyAAkAAAANAAwAAAA0AAkAAAANAAwAAAA2AAkAAAANAAwAAAA4AAkAAAANAAwAAAA6AAkAAAANAAwAAAA8AAkAAAANAAwAAAA+AAkAAAANAAwAAAA=")
+tile_set = ExtResource("Tiles")
+collision_enabled = false
+
+[node name="Pine92" parent="Environment" type="Sprite2D"]
+position = Vector2(92, 212)
+z_index = -7
+texture = ExtResource("Rock")
+offset = Vector2(0, -80)
+region_enabled = true
+region_rect = Rect2(0, 0, 224, 160)
+self_modulate = Color(0.71, 0.82, 0.89, 1)
+
+[node name="Pine430" parent="Environment" type="Sprite2D"]
+position = Vector2(430, 212)
+z_index = -7
+texture = ExtResource("Rock")
+offset = Vector2(0, -80)
+region_enabled = true
+region_rect = Rect2(0, 0, 224, 160)
+self_modulate = Color(0.71, 0.82, 0.89, 1)
+
+[node name="Pine642" parent="Environment" type="Sprite2D"]
+position = Vector2(642, 212)
+z_index = -7
+texture = ExtResource("Rock")
+offset = Vector2(0, -80)
+region_enabled = true
+region_rect = Rect2(0, 0, 224, 160)
+self_modulate = Color(0.71, 0.82, 0.89, 1)
+
+[node name="Pine1080" parent="Environment" type="Sprite2D"]
+position = Vector2(1080, 212)
+z_index = -7
+texture = ExtResource("Rock")
+offset = Vector2(0, -80)
+region_enabled = true
+region_rect = Rect2(0, 0, 224, 160)
+self_modulate = Color(0.71, 0.82, 0.89, 1)
+
+[node name="Pine1230" parent="Environment" type="Sprite2D"]
+position = Vector2(1230, 212)
+z_index = -7
+texture = ExtResource("Rock")
+offset = Vector2(0, -80)
+region_enabled = true
+region_rect = Rect2(0, 0, 224, 160)
+self_modulate = Color(0.71, 0.82, 0.89, 1)
+
+[node name="Crag128" parent="Environment" type="Sprite2D"]
+position = Vector2(128, 219)
+z_index = -6
+texture = ExtResource("Rock")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(96, 160, 96, 96)
+
+[node name="Crag273" parent="Environment" type="Sprite2D"]
+position = Vector2(273, 219)
+z_index = -6
+texture = ExtResource("Rock")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(96, 160, 96, 96)
+
+[node name="Crag394" parent="Environment" type="Sprite2D"]
+position = Vector2(394, 219)
+z_index = -6
+texture = ExtResource("Rock")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(96, 160, 96, 96)
+
+[node name="Crag572" parent="Environment" type="Sprite2D"]
+position = Vector2(572, 219)
+z_index = -6
+texture = ExtResource("Rock")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(96, 160, 96, 96)
+
+[node name="Crag735" parent="Environment" type="Sprite2D"]
+position = Vector2(735, 219)
+z_index = -6
+texture = ExtResource("Rock")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(96, 160, 96, 96)
+
+[node name="Crag819" parent="Environment" type="Sprite2D"]
+position = Vector2(819, 219)
+z_index = -6
+texture = ExtResource("Rock")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(96, 160, 96, 96)
+
+[node name="Crag1000" parent="Environment" type="Sprite2D"]
+position = Vector2(1000, 219)
+z_index = -6
+texture = ExtResource("Rock")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(96, 160, 96, 96)
+
+[node name="Crag1240" parent="Environment" type="Sprite2D"]
+position = Vector2(1240, 219)
+z_index = -6
+texture = ExtResource("Rock")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(96, 160, 96, 96)
+
+[node name="Crag1340" parent="Environment" type="Sprite2D"]
+position = Vector2(1340, 219)
+z_index = -6
+texture = ExtResource("Rock")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(96, 160, 96, 96)
+
+[node name="Rail16" parent="Environment" type="Sprite2D"]
+position = Vector2(16, 224)
+z_index = -5
+texture = ExtResource("Road")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(224, 224, 32, 32)
+
+[node name="Rail48" parent="Environment" type="Sprite2D"]
+position = Vector2(48, 224)
+z_index = -5
+texture = ExtResource("Road")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(224, 224, 32, 32)
+
+[node name="Rail80" parent="Environment" type="Sprite2D"]
+position = Vector2(80, 224)
+z_index = -5
+texture = ExtResource("Road")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(224, 224, 32, 32)
+
+[node name="Rail112" parent="Environment" type="Sprite2D"]
+position = Vector2(112, 224)
+z_index = -5
+texture = ExtResource("Road")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(224, 224, 32, 32)
+
+[node name="Rail144" parent="Environment" type="Sprite2D"]
+position = Vector2(144, 224)
+z_index = -5
+texture = ExtResource("Road")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(224, 224, 32, 32)
+
+[node name="Rail176" parent="Environment" type="Sprite2D"]
+position = Vector2(176, 224)
+z_index = -5
+texture = ExtResource("Road")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(224, 224, 32, 32)
+
+[node name="Rail208" parent="Environment" type="Sprite2D"]
+position = Vector2(208, 224)
+z_index = -5
+texture = ExtResource("Road")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(224, 224, 32, 32)
+
+[node name="Rail240" parent="Environment" type="Sprite2D"]
+position = Vector2(240, 224)
+z_index = -5
+texture = ExtResource("Road")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(224, 224, 32, 32)
+
+[node name="Rail272" parent="Environment" type="Sprite2D"]
+position = Vector2(272, 224)
+z_index = -5
+texture = ExtResource("Road")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(224, 224, 32, 32)
+
+[node name="Rail304" parent="Environment" type="Sprite2D"]
+position = Vector2(304, 224)
+z_index = -5
+texture = ExtResource("Road")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(224, 224, 32, 32)
+
+[node name="Rail336" parent="Environment" type="Sprite2D"]
+position = Vector2(336, 224)
+z_index = -5
+texture = ExtResource("Road")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(224, 224, 32, 32)
+
+[node name="Rail368" parent="Environment" type="Sprite2D"]
+position = Vector2(368, 224)
+z_index = -5
+texture = ExtResource("Road")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(224, 224, 32, 32)
+
+[node name="Rail400" parent="Environment" type="Sprite2D"]
+position = Vector2(400, 224)
+z_index = -5
+texture = ExtResource("Road")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(224, 224, 32, 32)
+
+[node name="Rail432" parent="Environment" type="Sprite2D"]
+position = Vector2(432, 224)
+z_index = -5
+texture = ExtResource("Road")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(224, 224, 32, 32)
+
+[node name="Rail464" parent="Environment" type="Sprite2D"]
+position = Vector2(464, 224)
+z_index = -5
+texture = ExtResource("Road")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(224, 224, 32, 32)
+
+[node name="Rail496" parent="Environment" type="Sprite2D"]
+position = Vector2(496, 224)
+z_index = -5
+texture = ExtResource("Road")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(224, 224, 32, 32)
+
+[node name="Rail528" parent="Environment" type="Sprite2D"]
+position = Vector2(528, 224)
+z_index = -5
+texture = ExtResource("Road")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(224, 224, 32, 32)
+
+[node name="Rail560" parent="Environment" type="Sprite2D"]
+position = Vector2(560, 224)
+z_index = -5
+texture = ExtResource("Road")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(224, 224, 32, 32)
+
+[node name="Rail592" parent="Environment" type="Sprite2D"]
+position = Vector2(592, 224)
+z_index = -5
+texture = ExtResource("Road")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(224, 224, 32, 32)
+
+[node name="Rail624" parent="Environment" type="Sprite2D"]
+position = Vector2(624, 224)
+z_index = -5
+texture = ExtResource("Road")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(224, 224, 32, 32)
+
+[node name="Rail656" parent="Environment" type="Sprite2D"]
+position = Vector2(656, 224)
+z_index = -5
+texture = ExtResource("Road")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(224, 224, 32, 32)
+
+[node name="Rail688" parent="Environment" type="Sprite2D"]
+position = Vector2(688, 224)
+z_index = -5
+texture = ExtResource("Road")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(224, 224, 32, 32)
+
+[node name="Rail720" parent="Environment" type="Sprite2D"]
+position = Vector2(720, 224)
+z_index = -5
+texture = ExtResource("Road")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(224, 224, 32, 32)
+
+[node name="Rail752" parent="Environment" type="Sprite2D"]
+position = Vector2(752, 224)
+z_index = -5
+texture = ExtResource("Road")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(224, 224, 32, 32)
+
+[node name="Rail784" parent="Environment" type="Sprite2D"]
+position = Vector2(784, 224)
+z_index = -5
+texture = ExtResource("Road")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(224, 224, 32, 32)
+
+[node name="Rail816" parent="Environment" type="Sprite2D"]
+position = Vector2(816, 224)
+z_index = -5
+texture = ExtResource("Road")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(224, 224, 32, 32)
+
+[node name="Rail848" parent="Environment" type="Sprite2D"]
+position = Vector2(848, 224)
+z_index = -5
+texture = ExtResource("Road")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(224, 224, 32, 32)
+
+[node name="Rail880" parent="Environment" type="Sprite2D"]
+position = Vector2(880, 224)
+z_index = -5
+texture = ExtResource("Road")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(224, 224, 32, 32)
+
+[node name="Rail912" parent="Environment" type="Sprite2D"]
+position = Vector2(912, 224)
+z_index = -5
+texture = ExtResource("Road")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(224, 224, 32, 32)
+
+[node name="Rail944" parent="Environment" type="Sprite2D"]
+position = Vector2(944, 224)
+z_index = -5
+texture = ExtResource("Road")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(224, 224, 32, 32)
+
+[node name="Rail976" parent="Environment" type="Sprite2D"]
+position = Vector2(976, 224)
+z_index = -5
+texture = ExtResource("Road")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(224, 224, 32, 32)
+
+[node name="Rail1008" parent="Environment" type="Sprite2D"]
+position = Vector2(1008, 224)
+z_index = -5
+texture = ExtResource("Road")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(224, 224, 32, 32)
+
+[node name="Rail1040" parent="Environment" type="Sprite2D"]
+position = Vector2(1040, 224)
+z_index = -5
+texture = ExtResource("Road")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(224, 224, 32, 32)
+
+[node name="Rail1072" parent="Environment" type="Sprite2D"]
+position = Vector2(1072, 224)
+z_index = -5
+texture = ExtResource("Road")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(224, 224, 32, 32)
+
+[node name="Rail1104" parent="Environment" type="Sprite2D"]
+position = Vector2(1104, 224)
+z_index = -5
+texture = ExtResource("Road")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(224, 224, 32, 32)
+
+[node name="Rail1136" parent="Environment" type="Sprite2D"]
+position = Vector2(1136, 224)
+z_index = -5
+texture = ExtResource("Road")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(224, 224, 32, 32)
+
+[node name="Rail1168" parent="Environment" type="Sprite2D"]
+position = Vector2(1168, 224)
+z_index = -5
+texture = ExtResource("Road")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(224, 224, 32, 32)
+
+[node name="Rail1200" parent="Environment" type="Sprite2D"]
+position = Vector2(1200, 224)
+z_index = -5
+texture = ExtResource("Road")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(224, 224, 32, 32)
+
+[node name="Rail1232" parent="Environment" type="Sprite2D"]
+position = Vector2(1232, 224)
+z_index = -5
+texture = ExtResource("Road")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(224, 224, 32, 32)
+
+[node name="Rail1264" parent="Environment" type="Sprite2D"]
+position = Vector2(1264, 224)
+z_index = -5
+texture = ExtResource("Road")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(224, 224, 32, 32)
+
+[node name="Rail1296" parent="Environment" type="Sprite2D"]
+position = Vector2(1296, 224)
+z_index = -5
+texture = ExtResource("Road")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(224, 224, 32, 32)
+
+[node name="Rail1328" parent="Environment" type="Sprite2D"]
+position = Vector2(1328, 224)
+z_index = -5
+texture = ExtResource("Road")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(224, 224, 32, 32)
+
+[node name="Rail1360" parent="Environment" type="Sprite2D"]
+position = Vector2(1360, 224)
+z_index = -5
+texture = ExtResource("Road")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(224, 224, 32, 32)
+
+[node name="Rail1392" parent="Environment" type="Sprite2D"]
+position = Vector2(1392, 224)
+z_index = -5
+texture = ExtResource("Road")
+offset = Vector2(0, -16)
+region_enabled = true
+region_rect = Rect2(224, 224, 32, 32)
+
+[node name="Pine1451" parent="Environment" type="Sprite2D"]
+position = Vector2(1451, 192)
+z_index = -6
+texture = ExtResource("Rock")
+offset = Vector2(0, -64)
+region_enabled = true
+region_rect = Rect2(224, 0, 128, 128)
+
+[node name="Pine1998" parent="Environment" type="Sprite2D"]
+position = Vector2(1998, 192)
+z_index = -6
+texture = ExtResource("Rock")
+offset = Vector2(0, -64)
+region_enabled = true
+region_rect = Rect2(224, 0, 128, 128)
+
+[node name="Bank32" parent="Environment" type="Sprite2D"]
+position = Vector2(32, 400)
+z_index = -4
+texture = ExtResource("Rock")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(0, 640, 64, 96)
+
+[node name="Bank128" parent="Environment" type="Sprite2D"]
+position = Vector2(128, 400)
+z_index = -4
+texture = ExtResource("Rock")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(0, 640, 64, 96)
+
+[node name="Bank224" parent="Environment" type="Sprite2D"]
+position = Vector2(224, 400)
+z_index = -4
+texture = ExtResource("Rock")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(0, 640, 64, 96)
+
+[node name="Bank320" parent="Environment" type="Sprite2D"]
+position = Vector2(320, 400)
+z_index = -4
+texture = ExtResource("Rock")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(0, 640, 64, 96)
+
+[node name="Bank416" parent="Environment" type="Sprite2D"]
+position = Vector2(416, 400)
+z_index = -4
+texture = ExtResource("Rock")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(0, 640, 64, 96)
+
+[node name="Bank512" parent="Environment" type="Sprite2D"]
+position = Vector2(512, 400)
+z_index = -4
+texture = ExtResource("Rock")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(0, 640, 64, 96)
+
+[node name="Bank608" parent="Environment" type="Sprite2D"]
+position = Vector2(608, 400)
+z_index = -4
+texture = ExtResource("Rock")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(0, 640, 64, 96)
+
+[node name="Bank704" parent="Environment" type="Sprite2D"]
+position = Vector2(704, 400)
+z_index = -4
+texture = ExtResource("Rock")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(0, 640, 64, 96)
+
+[node name="Bank800" parent="Environment" type="Sprite2D"]
+position = Vector2(800, 400)
+z_index = -4
+texture = ExtResource("Rock")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(0, 640, 64, 96)
+
+[node name="Bank896" parent="Environment" type="Sprite2D"]
+position = Vector2(896, 400)
+z_index = -4
+texture = ExtResource("Rock")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(0, 640, 64, 96)
+
+[node name="Bank992" parent="Environment" type="Sprite2D"]
+position = Vector2(992, 400)
+z_index = -4
+texture = ExtResource("Rock")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(0, 640, 64, 96)
+
+[node name="Bank1088" parent="Environment" type="Sprite2D"]
+position = Vector2(1088, 400)
+z_index = -4
+texture = ExtResource("Rock")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(0, 640, 64, 96)
+
+[node name="Bank1184" parent="Environment" type="Sprite2D"]
+position = Vector2(1184, 400)
+z_index = -4
+texture = ExtResource("Rock")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(0, 640, 64, 96)
+
+[node name="Bank1280" parent="Environment" type="Sprite2D"]
+position = Vector2(1280, 400)
+z_index = -4
+texture = ExtResource("Rock")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(0, 640, 64, 96)
+
+[node name="Bank1376" parent="Environment" type="Sprite2D"]
+position = Vector2(1376, 400)
+z_index = -4
+texture = ExtResource("Rock")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(0, 640, 64, 96)
+
+[node name="Bank1472" parent="Environment" type="Sprite2D"]
+position = Vector2(1472, 400)
+z_index = -4
+texture = ExtResource("Rock")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(0, 640, 64, 96)
+
+[node name="Bank1568" parent="Environment" type="Sprite2D"]
+position = Vector2(1568, 400)
+z_index = -4
+texture = ExtResource("Rock")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(0, 640, 64, 96)
+
+[node name="Bank1664" parent="Environment" type="Sprite2D"]
+position = Vector2(1664, 400)
+z_index = -4
+texture = ExtResource("Rock")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(0, 640, 64, 96)
+
+[node name="Bank1760" parent="Environment" type="Sprite2D"]
+position = Vector2(1760, 400)
+z_index = -4
+texture = ExtResource("Rock")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(0, 640, 64, 96)
+
+[node name="Bank1856" parent="Environment" type="Sprite2D"]
+position = Vector2(1856, 400)
+z_index = -4
+texture = ExtResource("Rock")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(0, 640, 64, 96)
+
+[node name="Bank1952" parent="Environment" type="Sprite2D"]
+position = Vector2(1952, 400)
+z_index = -4
+texture = ExtResource("Rock")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(0, 640, 64, 96)
+
+[node name="Pavilion" parent="." instance=ExtResource("Shelter")]
+position = Vector2(1408, 0)
+
+[node name="Traffic" parent="." instance=ExtResource("Traffic")]
+
+[node name="Turnout" parent="." type="Marker2D"]
+position = Vector2(1472, 305)
+
+[node name="Rain" parent="." type="Node2D"]
+script = ExtResource("Shower")
+z_index = -1
+
+[node name="Sound" parent="Rain" type="AudioStreamPlayer"]
+stream = ExtResource("Bed")
+volume_db = -19.0
+autoplay = true
+
+[node name="Objectives" parent="." type="Node2D"]
+
+[node name="SpawnPoints" parent="." type="Node2D"]
+
+[node name="Exits" parent="." type="Node2D"]
+
+[node name="Arrival" parent="SpawnPoints" type="Marker2D"]
+position = Vector2(64, 260)
+
+[node name="Next" parent="Objectives" type="Marker2D"]
+position = Vector2(1651, 260)
+
+[node name="Collisions" parent="." type="Node2D"]
+
+[node name="Walkable" parent="." type="Node2D"]
+
+[node name="Apron" parent="Walkable" type="StaticBody2D"]
+position = Vector2(1024, 208)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" parent="Walkable/Apron" type="CollisionShape2D"]
+shape = SubResource("Apron")
+
+[node name="North" parent="Collisions" type="StaticBody2D"]
+position = Vector2(1024, 112)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" parent="Collisions/North" type="CollisionShape2D"]
+shape = SubResource("North")
+
+[node name="South" parent="Collisions" type="StaticBody2D"]
+position = Vector2(1024, 384)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" parent="Collisions/South" type="CollisionShape2D"]
+shape = SubResource("South")

@@ -1,0 +1,210 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/tilesets/huangshan_ascent.png" id="Rock"]
+[ext_resource type="TileSet" path="res://assets/tilesets/hangzhou_courtyard.tres" id="Tiles"]
+[ext_resource type="Texture2D" path="res://assets/art/vehicles/electric_moped.png" id="Bike"]
+[ext_resource type="PackedScene" path="res://scenes/chapter_05_huangshan/parts/pass_pavilion.tscn" id="Shelter"]
+[ext_resource type="Script" path="res://scripts/chapter_05_huangshan/shower.gd" id="Shower"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/window_rain.wav" id="Bed"]
+[ext_resource type="Texture2D" path="res://assets/art/backgrounds/storm_peaks.png" id="Peaks"]
+[ext_resource type="Script" path="res://scripts/chapter_05_huangshan/pass_pavilion.gd" id="Lesson"]
+
+[sub_resource type="RectangleShape2D" id="Apron"]
+size = Vector2(640, 416)
+
+[sub_resource type="RectangleShape2D" id="North"]
+size = Vector2(640, 184)
+
+[sub_resource type="RectangleShape2D" id="South"]
+size = Vector2(640, 106)
+
+[sub_resource type="RectangleShape2D" id="West"]
+size = Vector2(120, 48)
+
+[sub_resource type="RectangleShape2D" id="East"]
+size = Vector2(128, 48)
+
+[sub_resource type="RectangleShape2D" id="Bike"]
+size = Vector2(52, 12)
+
+[node name="mountain_pavilion"  type="Node2D"]
+texture_filter = 1
+metadata/world_width = 640
+metadata/world_height = 416
+metadata/native_region = true
+metadata/native_click_navigation = true
+script = ExtResource("Lesson")
+
+[node name="Environment" parent="." type="Node2D"]
+
+[node name="Sky" parent="Environment" type="Sprite2D"]
+position = Vector2(-384, 112)
+z_index = -10
+texture = ExtResource("Peaks")
+
+[node name="ShoulderAndRoad" parent="Environment" type="TileMapLayer"]
+z_index = -9
+tile_map_data = PackedByteArray("AAAAAAYAAAAFAAIAAAABAAYAAAAJAAAAAAACAAYAAAAHAAEAAAADAAYAAAADAAMAAAAEAAYAAAAHAAEAAAAFAAYAAAAHAAEAAAAGAAYAAAAHAAEAAAAHAAYAAAAHAAEAAAAIAAYAAAAHAAEAAAAJAAYAAAADAAMAAAAKAAYAAAADAAMAAAALAAYAAAAHAAEAAAAMAAYAAAAJAAAAAAANAAYAAAAJAAAAAAAOAAYAAAAHAAEAAAAPAAYAAAAJAAAAAAAQAAYAAAAJAAAAAAARAAYAAAADAAMAAAASAAYAAAAJAAAAAAATAAYAAAAHAAEAAAAAAAcAAAAEAAIAAAABAAcAAAAIAAAAAAACAAcAAAAGAAEAAAADAAcAAAACAAMAAAAEAAcAAAACAAMAAAAFAAcAAAACAAMAAAAGAAcAAAAIAAAAAAAHAAcAAAAEAAIAAAAIAAcAAAAGAAEAAAAJAAcAAAAEAAIAAAAKAAcAAAAEAAIAAAALAAcAAAAIAAAAAAAMAAcAAAAGAAEAAAANAAcAAAACAAMAAAAOAAcAAAAIAAAAAAAPAAcAAAAIAAAAAAAQAAcAAAACAAMAAAARAAcAAAAGAAEAAAASAAcAAAACAAMAAAATAAcAAAAGAAEAAAAAAAgAAAAIAAAAAAABAAgAAAAEAAIAAAACAAgAAAAGAAEAAAADAAgAAAAIAAAAAAAEAAgAAAAGAAEAAAAFAAgAAAAGAAEAAAAGAAgAAAAGAAEAAAAHAAgAAAAEAAIAAAAIAAgAAAAEAAIAAAAJAAgAAAAIAAAAAAAKAAgAAAAGAAEAAAALAAgAAAACAAMAAAAMAAgAAAACAAMAAAANAAgAAAAIAAAAAAAOAAgAAAAEAAIAAAAPAAgAAAAGAAEAAAAQAAgAAAACAAMAAAARAAgAAAACAAMAAAASAAgAAAACAAMAAAATAAgAAAAGAAEAAAAAAAkAAAAEAAIAAAABAAkAAAAGAAEAAAACAAkAAAAGAAEAAAADAAkAAAAEAAIAAAAEAAkAAAACAAMAAAAFAAkAAAAEAAIAAAAGAAkAAAAEAAIAAAAHAAkAAAAIAAAAAAAIAAkAAAAIAAAAAAAJAAkAAAAIAAAAAAAKAAkAAAAGAAEAAAALAAkAAAACAAMAAAAMAAkAAAAGAAEAAAANAAkAAAAGAAEAAAAOAAkAAAACAAMAAAAPAAkAAAACAAMAAAAQAAkAAAACAAMAAAARAAkAAAACAAMAAAASAAkAAAAGAAEAAAATAAkAAAAIAAAAAAAAAAoAAAACAAMAAAABAAoAAAAGAAEAAAACAAoAAAAEAAIAAAADAAoAAAACAAMAAAAEAAoAAAAEAAIAAAAFAAoAAAAEAAIAAAAGAAoAAAACAAMAAAAHAAoAAAAIAAAAAAAIAAoAAAAGAAEAAAAJAAoAAAAGAAEAAAAKAAoAAAAGAAEAAAALAAoAAAAEAAIAAAAMAAoAAAACAAMAAAANAAoAAAACAAMAAAAOAAoAAAAIAAAAAAAPAAoAAAACAAMAAAAQAAoAAAAIAAAAAAARAAoAAAAGAAEAAAASAAoAAAAIAAAAAAATAAoAAAAGAAEAAAAAAAsAAAAJAAAAAAABAAsAAAAHAAEAAAACAAsAAAAJAAAAAAADAAsAAAADAAMAAAAEAAsAAAADAAMAAAAFAAsAAAAFAAIAAAAGAAsAAAADAAMAAAAHAAsAAAAFAAIAAAAIAAsAAAAHAAEAAAAJAAsAAAAJAAAAAAAKAAsAAAADAAMAAAALAAsAAAADAAMAAAAMAAsAAAAFAAIAAAANAAsAAAAJAAAAAAAOAAsAAAAHAAEAAAAPAAsAAAAJAAAAAAAQAAsAAAADAAMAAAARAAsAAAAFAAIAAAASAAsAAAAHAAEAAAATAAsAAAAHAAEAAAAAAAwAAAAHAAEAAAABAAwAAAAHAAEAAAACAAwAAAAHAAEAAAADAAwAAAAFAAIAAAAEAAwAAAAJAAAAAAAFAAwAAAAFAAIAAAAGAAwAAAAJAAAAAAAHAAwAAAAFAAIAAAAIAAwAAAAJAAAAAAAJAAwAAAAJAAAAAAAKAAwAAAAFAAIAAAALAAwAAAAFAAIAAAAMAAwAAAAHAAEAAAANAAwAAAAJAAAAAAAOAAwAAAADAAMAAAAPAAwAAAADAAMAAAAQAAwAAAAJAAAAAAARAAwAAAADAAMAAAASAAwAAAAJAAAAAAATAAwAAAAJAAAAAAA=")
+tile_set = ExtResource("Tiles")
+collision_enabled = false
+
+[node name="CenterLine" parent="Environment" type="TileMapLayer"]
+z_index = -8
+tile_map_data = PackedByteArray("AAAAAAkAAAANAAwAAAACAAkAAAANAAwAAAAEAAkAAAANAAwAAAAGAAkAAAANAAwAAAAIAAkAAAANAAwAAAAKAAkAAAANAAwAAAAMAAkAAAANAAwAAAAOAAkAAAANAAwAAAAQAAkAAAANAAwAAAASAAkAAAANAAwAAAA=")
+tile_set = ExtResource("Tiles")
+collision_enabled = false
+
+[node name="Pine43" parent="Environment" type="Sprite2D"]
+position = Vector2(43, 192)
+z_index = -6
+texture = ExtResource("Rock")
+offset = Vector2(0, -64)
+region_enabled = true
+region_rect = Rect2(224, 0, 128, 128)
+
+[node name="Pine590" parent="Environment" type="Sprite2D"]
+position = Vector2(590, 192)
+z_index = -6
+texture = ExtResource("Rock")
+offset = Vector2(0, -64)
+region_enabled = true
+region_rect = Rect2(224, 0, 128, 128)
+
+[node name="Bank32" parent="Environment" type="Sprite2D"]
+position = Vector2(32, 400)
+z_index = -4
+texture = ExtResource("Rock")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(0, 640, 64, 96)
+
+[node name="Bank128" parent="Environment" type="Sprite2D"]
+position = Vector2(128, 400)
+z_index = -4
+texture = ExtResource("Rock")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(0, 640, 64, 96)
+
+[node name="Bank224" parent="Environment" type="Sprite2D"]
+position = Vector2(224, 400)
+z_index = -4
+texture = ExtResource("Rock")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(0, 640, 64, 96)
+
+[node name="Bank320" parent="Environment" type="Sprite2D"]
+position = Vector2(320, 400)
+z_index = -4
+texture = ExtResource("Rock")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(0, 640, 64, 96)
+
+[node name="Bank416" parent="Environment" type="Sprite2D"]
+position = Vector2(416, 400)
+z_index = -4
+texture = ExtResource("Rock")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(0, 640, 64, 96)
+
+[node name="Bank512" parent="Environment" type="Sprite2D"]
+position = Vector2(512, 400)
+z_index = -4
+texture = ExtResource("Rock")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(0, 640, 64, 96)
+
+[node name="Bank608" parent="Environment" type="Sprite2D"]
+position = Vector2(608, 400)
+z_index = -4
+texture = ExtResource("Rock")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(0, 640, 64, 96)
+
+[node name="Pavilion" parent="." instance=ExtResource("Shelter")]
+
+[node name="Rain" parent="." type="Node2D"]
+script = ExtResource("Shower")
+z_index = -1
+
+[node name="Sound" parent="Rain" type="AudioStreamPlayer"]
+stream = ExtResource("Bed")
+volume_db = -19.0
+autoplay = true
+
+[node name="Objectives" parent="." type="Node2D"]
+
+[node name="SpawnPoints" parent="." type="Node2D"]
+
+[node name="Exits" parent="." type="Node2D"]
+
+[node name="JadeMoped" parent="Environment" type="Sprite2D"]
+position = Vector2(198, 261)
+z_index = -1
+texture = ExtResource("Bike")
+offset = Vector2(0, -36)
+region_enabled = true
+region_rect = Rect2(192, 0, 64, 72)
+
+[node name="Arrival" parent="SpawnPoints" type="Marker2D"]
+position = Vector2(243, 260)
+
+[node name="Next" parent="Objectives" type="Marker2D"]
+position = Vector2(243, 260)
+
+[node name="Collisions" parent="." type="Node2D"]
+
+[node name="Walkable" parent="." type="Node2D"]
+
+[node name="Apron" parent="Walkable" type="StaticBody2D"]
+position = Vector2(320, 208)
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" parent="Walkable/Apron" type="CollisionShape2D"]
+shape = SubResource("Apron")
+
+[node name="North" parent="Collisions" type="StaticBody2D"]
+position = Vector2(320, 92)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" parent="Collisions/North" type="CollisionShape2D"]
+shape = SubResource("North")
+
+[node name="South" parent="Collisions" type="StaticBody2D"]
+position = Vector2(320, 363)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" parent="Collisions/South" type="CollisionShape2D"]
+shape = SubResource("South")
+
+[node name="West" parent="Collisions" type="StaticBody2D"]
+position = Vector2(60, 208)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" parent="Collisions/West" type="CollisionShape2D"]
+shape = SubResource("West")
+
+[node name="East" parent="Collisions" type="StaticBody2D"]
+position = Vector2(576, 208)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" parent="Collisions/East" type="CollisionShape2D"]
+shape = SubResource("East")
+
+[node name="Bike" parent="Collisions" type="StaticBody2D"]
+position = Vector2(197, 257)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" parent="Collisions/Bike" type="CollisionShape2D"]
+shape = SubResource("Bike")

@@ -1,0 +1,287 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/tilesets/huangshan_ascent.png" id="Rock"]
+[ext_resource type="Texture2D" path="res://assets/art/tilesets/hangzhou_courtyard.png" id="Road"]
+[ext_resource type="TileSet" path="res://assets/tilesets/hangzhou_courtyard.tres" id="Tiles"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/local_walkers.png" id="People"]
+[ext_resource type="Texture2D" path="res://assets/art/vehicles/electric_moped.png" id="Bike"]
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="Bubble"]
+
+[node name="Pavilion"  type="Node2D"]
+
+[node name="Environment" parent="." type="Node2D"]
+
+[node name="Stone" parent="Environment" type="TileMapLayer"]
+z_index = -5
+tile_map_data = PackedByteArray("AAADAAUAAAAAAAAAAAADAAYAAAAAAAAAAAADAAcAAAAAAAAAAAAEAAUAAAAAAAAAAAAEAAYAAAAAAAAAAAAEAAcAAAAAAAAAAAAFAAUAAAAAAAAAAAAFAAYAAAAAAAAAAAAFAAcAAAAAAAAAAAAGAAUAAAAAAAAAAAAGAAYAAAAAAAAAAAAGAAcAAAAAAAAAAAAHAAUAAAAAAAAAAAAHAAYAAAAAAAAAAAAHAAcAAAAAAAAAAAAIAAUAAAAAAAAAAAAIAAYAAAAAAAAAAAAIAAcAAAAAAAAAAAAJAAUAAAAAAAAAAAAJAAYAAAAAAAAAAAAJAAcAAAAAAAAAAAAKAAUAAAAAAAAAAAAKAAYAAAAAAAAAAAAKAAcAAAAAAAAAAAALAAUAAAAAAAAAAAALAAYAAAAAAAAAAAALAAcAAAAAAAAAAAAMAAUAAAAAAAAAAAAMAAYAAAAAAAAAAAAMAAcAAAAAAAAAAAANAAUAAAAAAAAAAAANAAYAAAAAAAAAAAANAAcAAAAAAAAAAAAOAAUAAAAAAAAAAAAOAAYAAAAAAAAAAAAOAAcAAAAAAAAAAAAPAAUAAAAAAAAAAAAPAAYAAAAAAAAAAAAPAAcAAAAAAAAAAAAQAAUAAAAAAAAAAAAQAAYAAAAAAAAAAAAQAAcAAAAAAAAAAAA=")
+tile_set = ExtResource("Tiles")
+collision_enabled = false
+
+[node name="Deck" parent="Environment" type="TileMapLayer"]
+z_index = -4
+tile_map_data = PackedByteArray("AAAEAAUAAAADAAAAAAAFAAUAAAADAAAAAAAGAAUAAAADAAAAAAAHAAUAAAADAAAAAAAIAAUAAAADAAAAAAAJAAUAAAADAAAAAAAKAAUAAAADAAAAAAALAAUAAAADAAAAAAAMAAUAAAADAAAAAAANAAUAAAADAAAAAAAOAAUAAAADAAAAAAAPAAUAAAADAAAAAAA=")
+tile_set = ExtResource("Tiles")
+collision_enabled = false
+
+[node name="Edge144" parent="Environment" type="Sprite2D"]
+position = Vector2(144, 192)
+z_index = -3
+texture = ExtResource("Rock")
+offset = Vector2(0, -32)
+region_enabled = true
+region_rect = Rect2(288, 256, 32, 64)
+
+[node name="Edge496" parent="Environment" type="Sprite2D"]
+position = Vector2(496, 192)
+z_index = -3
+texture = ExtResource("Rock")
+offset = Vector2(0, -32)
+region_enabled = true
+region_rect = Rect2(288, 256, 32, 64)
+
+[node name="Post144" parent="Environment" type="Sprite2D"]
+position = Vector2(144, 192)
+z_index = -3
+texture = ExtResource("Road")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(128, 224, 32, 96)
+
+[node name="Post240" parent="Environment" type="Sprite2D"]
+position = Vector2(240, 192)
+z_index = -3
+texture = ExtResource("Road")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(128, 224, 32, 96)
+
+[node name="Post400" parent="Environment" type="Sprite2D"]
+position = Vector2(400, 192)
+z_index = -3
+texture = ExtResource("Road")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(128, 224, 32, 96)
+
+[node name="Post496" parent="Environment" type="Sprite2D"]
+position = Vector2(496, 192)
+z_index = -3
+texture = ExtResource("Road")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(128, 224, 32, 96)
+
+[node name="Roof112" parent="Environment" type="Sprite2D"]
+position = Vector2(112, 109)
+z_index = -2
+texture = ExtResource("Road")
+offset = Vector2(0, -32)
+region_enabled = true
+region_rect = Rect2(32, 224, 32, 64)
+
+[node name="Roof144" parent="Environment" type="Sprite2D"]
+position = Vector2(144, 109)
+z_index = -2
+texture = ExtResource("Road")
+offset = Vector2(0, -32)
+region_enabled = true
+region_rect = Rect2(64, 224, 32, 64)
+
+[node name="Roof176" parent="Environment" type="Sprite2D"]
+position = Vector2(176, 109)
+z_index = -2
+texture = ExtResource("Road")
+offset = Vector2(0, -32)
+region_enabled = true
+region_rect = Rect2(64, 224, 32, 64)
+
+[node name="Roof208" parent="Environment" type="Sprite2D"]
+position = Vector2(208, 109)
+z_index = -2
+texture = ExtResource("Road")
+offset = Vector2(0, -32)
+region_enabled = true
+region_rect = Rect2(64, 224, 32, 64)
+
+[node name="Roof240" parent="Environment" type="Sprite2D"]
+position = Vector2(240, 109)
+z_index = -2
+texture = ExtResource("Road")
+offset = Vector2(0, -32)
+region_enabled = true
+region_rect = Rect2(64, 224, 32, 64)
+
+[node name="Roof272" parent="Environment" type="Sprite2D"]
+position = Vector2(272, 109)
+z_index = -2
+texture = ExtResource("Road")
+offset = Vector2(0, -32)
+region_enabled = true
+region_rect = Rect2(64, 224, 32, 64)
+
+[node name="Roof304" parent="Environment" type="Sprite2D"]
+position = Vector2(304, 109)
+z_index = -2
+texture = ExtResource("Road")
+offset = Vector2(0, -32)
+region_enabled = true
+region_rect = Rect2(64, 224, 32, 64)
+
+[node name="Roof336" parent="Environment" type="Sprite2D"]
+position = Vector2(336, 109)
+z_index = -2
+texture = ExtResource("Road")
+offset = Vector2(0, -32)
+region_enabled = true
+region_rect = Rect2(64, 224, 32, 64)
+
+[node name="Roof368" parent="Environment" type="Sprite2D"]
+position = Vector2(368, 109)
+z_index = -2
+texture = ExtResource("Road")
+offset = Vector2(0, -32)
+region_enabled = true
+region_rect = Rect2(64, 224, 32, 64)
+
+[node name="Roof400" parent="Environment" type="Sprite2D"]
+position = Vector2(400, 109)
+z_index = -2
+texture = ExtResource("Road")
+offset = Vector2(0, -32)
+region_enabled = true
+region_rect = Rect2(64, 224, 32, 64)
+
+[node name="Roof432" parent="Environment" type="Sprite2D"]
+position = Vector2(432, 109)
+z_index = -2
+texture = ExtResource("Road")
+offset = Vector2(0, -32)
+region_enabled = true
+region_rect = Rect2(64, 224, 32, 64)
+
+[node name="Roof464" parent="Environment" type="Sprite2D"]
+position = Vector2(464, 109)
+z_index = -2
+texture = ExtResource("Road")
+offset = Vector2(0, -32)
+region_enabled = true
+region_rect = Rect2(64, 224, 32, 64)
+
+[node name="Roof496" parent="Environment" type="Sprite2D"]
+position = Vector2(496, 109)
+z_index = -2
+texture = ExtResource("Road")
+offset = Vector2(0, -32)
+region_enabled = true
+region_rect = Rect2(64, 224, 32, 64)
+
+[node name="Roof528" parent="Environment" type="Sprite2D"]
+position = Vector2(528, 109)
+z_index = -2
+texture = ExtResource("Road")
+offset = Vector2(0, -32)
+region_enabled = true
+region_rect = Rect2(96, 224, 32, 64)
+
+[node name="Lantern121" parent="Environment" type="Sprite2D"]
+position = Vector2(121, 154)
+z_index = -2
+texture = ExtResource("Rock")
+offset = Vector2(0, -32)
+region_enabled = true
+region_rect = Rect2(64, 256, 32, 64)
+
+[node name="Lantern519" parent="Environment" type="Sprite2D"]
+position = Vector2(519, 154)
+z_index = -2
+texture = ExtResource("Rock")
+offset = Vector2(0, -32)
+region_enabled = true
+region_rect = Rect2(64, 256, 32, 64)
+
+[node name="Parked89" parent="Environment" type="Sprite2D"]
+position = Vector2(89, 225)
+z_index = -2
+texture = ExtResource("Bike")
+offset = Vector2(0, -36)
+region_enabled = true
+region_rect = Rect2(64, 0, 64, 72)
+self_modulate = Color(1, 0.76, 0.57, 1)
+
+[node name="Parked539" parent="Environment" type="Sprite2D"]
+position = Vector2(539, 225)
+z_index = -2
+texture = ExtResource("Bike")
+offset = Vector2(0, -36)
+region_enabled = true
+region_rect = Rect2(192, 0, 64, 72)
+self_modulate = Color(1, 0.76, 0.57, 1)
+
+[node name="Parked590" parent="Environment" type="Sprite2D"]
+position = Vector2(590, 225)
+z_index = -2
+texture = ExtResource("Bike")
+offset = Vector2(0, -36)
+region_enabled = true
+region_rect = Rect2(192, 0, 64, 72)
+self_modulate = Color(1, 0.76, 0.57, 1)
+
+[node name="Canopy" parent="." type="ReferenceRect"]
+visible = false
+offset_left = 100.0
+offset_top = 98.0
+offset_right = 540.0
+offset_bottom = 229.0
+
+[node name="NPCs" parent="." type="Node2D"]
+
+[node name="Lan" parent="NPCs" type="Node2D"]
+position = Vector2(191, 181)
+
+[node name="Sprite" parent="NPCs/Lan" type="Sprite2D"]
+z_index = -1
+texture = ExtResource("People")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 96)
+scale = Vector2(0.625, 0.625)
+
+[node name="InteractionBubble" parent="NPCs/Lan" instance=ExtResource("Bubble")]
+position = Vector2(0, -72)
+kind = "orange"
+dialogue_id = "pass.rider.Lan"
+interaction_offset = Vector2(0, 100)
+
+[node name="Jun" parent="NPCs" type="Node2D"]
+position = Vector2(320, 181)
+
+[node name="Sprite" parent="NPCs/Jun" type="Sprite2D"]
+z_index = -1
+texture = ExtResource("People")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(0, 1536, 64, 96)
+scale = Vector2(0.625, 0.625)
+
+[node name="InteractionBubble" parent="NPCs/Jun" instance=ExtResource("Bubble")]
+position = Vector2(0, -72)
+kind = "orange"
+dialogue_id = "pass.rider.Jun"
+interaction_offset = Vector2(0, 100)
+
+[node name="Qiao" parent="NPCs" type="Node2D"]
+position = Vector2(450, 181)
+
+[node name="Sprite" parent="NPCs/Qiao" type="Sprite2D"]
+z_index = -1
+texture = ExtResource("People")
+offset = Vector2(0, -48)
+region_enabled = true
+region_rect = Rect2(0, 1920, 64, 96)
+scale = Vector2(0.625, 0.625)
+
+[node name="InteractionBubble" parent="NPCs/Qiao" instance=ExtResource("Bubble")]
+position = Vector2(0, -72)
+kind = "orange"
+dialogue_id = "pass.rider.Qiao"
+interaction_offset = Vector2(0, 100)

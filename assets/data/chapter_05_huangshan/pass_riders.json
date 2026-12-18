@@ -1,0 +1,55 @@
+[
+  {
+    "actor": "Lan",
+    "objective": "Take cover with Lan",
+    "beats": [
+      ["say","LAN · COURIER","Quick, under the roof! My gloves are soaked. Can you tell the riders behind us what just started?"],
+      ["words","下雨","了"],
+      ["line","LAN · COURIER",["下雨","了"],"rain · change of state","It’s started raining."],
+      ["recall","下雨","What’s the two-character expression for ‘to rain’?"]
+    ],
+    "review": {
+      "天气":"What word means ‘weather’?",
+      "冷":"Which word means ‘cold’?",
+      "雪":"What’s the word for ‘snow’?",
+      "雨":"Name the thing falling on the roof. What’s the noun ‘rain’?"
+    },
+    "finish": [
+      ["say","LAN · COURIER","My phone’s dry, at least. I’ll send your voice message to the other riders."],
+      ["compose","Tell the others “It’s started raining.”",["下雨","了"],"下雨"]
+    ]
+  },
+  {
+    "actor": "Jun",
+    "objective": "Ask Jun about a passport",
+    "beats": [
+      ["say","JUN · RIDER","You lost your passport? When I needed a replacement, I started with one short sentence."],
+      ["words","我","需要","护照"],
+      ["line","JUN · RIDER",["我","需要","护照"],"I · need · passport","I need a passport."],
+      ["recall","需要","Which two-character verb means ‘to need’?"],
+      ["say","JUN · RIDER","Now try it yourself. What do you need?"],
+      ["compose","Tell Jun “I need a passport.”",["我","需要","护照"],"护照"],
+      ["say","JUN · RIDER","I’ve heard the forgeries in Chongqing can fool anyone. That’s just a rider’s tale, though. I’d call my consulate."]
+    ]
+  },
+  {
+    "actor": "Qiao",
+    "objective": "Warm up with Qiao",
+    "beats": [
+      ["say","QIAO · RIDER","Here, a little hot water for the road. I’ve tucked your sketch into a dry bag."]
+    ],
+    "review": {
+      "喝":"Which verb means ‘to drink’?",
+      "热":"What word describes the temperature of hot water? Say ‘hot’.",
+      "水":"What did Qiao pour into the cup? Say ‘water’.",
+      "杯子":"Name the ‘cup’ in two characters.",
+      "前":"Which single direction word means ‘in front’?",
+      "下":"Which single direction word means ‘down’?"
+    },
+    "finish": [
+      ["words","水"],
+      ["compose","Use Jun’s pattern. Tell Qiao “I need water.”",["我","需要","水"],"需要"],
+      ["say","QIAO · RIDER","Hear that? The rain’s easing off. Past the river villages you’ll see the kiln chimneys of Jingdezhen."]
+    ]
+  }
+]

@@ -309,6 +309,8 @@ func _finish_tao_walk_review() -> void:
 func hud() -> void:
 	suzhou.objective()
 	_sync_resident()
+	if stage=="mountain_pavilion":
+		game.art.locations.current.guide(self)
 	if data.has("followup") and suzhou.visited(stage+"_first_exchange") and not suzhou.visited(stage):
 		game.current.objective = data.followup_objective
 	game._hud()
@@ -318,6 +320,9 @@ func hud() -> void:
 	if a.room in a.hongqiao.dining.ROOMS:
 		a.marker = 0
 	a.story_npc = not resident.is_empty() or stage in ["bridge","lobby","rail_desk","suzhou_market","suzhou_garden"] or data.has("npc") or tao_intro_pending() or a.locations.story_bubble(a.room,stage)!=null
+	if stage=="mountain_pavilion" and is_instance_valid(a.locations.required_actor):
+		a.story_npc = true
+		a.marker = 0
 	if not resident.is_empty():
 		# The physical resident already owns a bubble; suppress the generic feet-target duplicate.
 		a.marker=0
@@ -424,6 +429,9 @@ func _set_lodge_entrance() -> void:
 	game.current.objective = data.on_foot
 
 func interact() -> void:
+	if stage=="mountain_pavilion" and is_instance_valid(game.art.locations.required_actor):
+		game.art.locations.current.talk(self)
+		return
 	if data.has("on_foot") and game.art.riding_moped:
 		game.art.locations.current.get_node("Objectives/Next/Parked").show()
 		_set_lodge_entrance()
@@ -670,7 +678,15 @@ func _offer_zhangjiajie() -> void:
 	game._clear()
 	game._frame(Onward.copy.wuhan_title,Onward.copy.wuhan_offer)
 	game._button(Onward.copy.stay,Rect2(119,287,150,31),hud)
-	game._button(Onward.copy.ride8,Rect2(300,287,215,31),Onward.go.bind(game.get_tree(),game.book,8),true)
+	game._button(Onward.copy.ride8,Rect2(300,287,215,31),_start_zhangjiajie_departure,true)
+
+func _start_zhangjiajie_departure() -> void:
+	game._clear()
+	var departure := preload("res://scenes/chapter_07_wuhan/cinematics/first_bridge_departure.tscn").instantiate()
+	game.add_child(departure)
+	await departure.finished
+	departure.queue_free()
+	Onward.go(game.get_tree(),game.book,8)
 
 func preview_pearl_gate() -> void:
 	if not game.is_scene_preview() or stage!=PEARL_GATE.GATE or is_instance_valid(station_arrival_view):

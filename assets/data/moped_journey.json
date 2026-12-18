@@ -77,9 +77,41 @@
     "marker": "Objectives/Next",
     "scenery": "tea"
   },
+  "road_pine_pass": {
+    "area": "road_pine_pass",
+    "room": "Huangshan pass",
+    "objective": "Park at the rain shelter",
+    "target": [1651,260],
+    "next": "mountain_pavilion",
+    "chapter": 5,
+    "road": true,
+    "marker": "Objectives/Next",
+    "arrival": "SpawnPoints/Arrival"
+  },
+  "mountain_pavilion": {
+    "area": "mountain_pavilion",
+    "room": "Pine pass shelter",
+    "objective": "Get back on your jade moped",
+    "target": [243,260],
+    "next": "road_river_descent",
+    "chapter": 5,
+    "marker": "Objectives/Next",
+    "arrival": "SpawnPoints/Arrival"
+  },
+  "road_river_descent": {
+    "area": "road_river_descent",
+    "room": "River villages",
+    "objective": "Follow the river towards the kilns",
+    "target": [1842,260],
+    "next": "road_jingdezhen",
+    "chapter": 6,
+    "road": true,
+    "marker": "Objectives/Next",
+    "arrival": "SpawnPoints/Arrival"
+  },
   "road_jingdezhen": {
     "area": "road_jingdezhen",
-    "room": "Huangshan foothills",
+    "room": "Jingdezhen outskirts",
     "objective": "Ride towards Jingdezhen",
     "target": [
       760,
@@ -268,7 +300,7 @@
       760,
       270
     ],
-    "next": "road_jingdezhen",
+    "next": "road_pine_pass",
     "beats": [
       ["thought", "The keeper smiles at my sketch. “Send it to Wen in Jingdezhen.” I’ll walk back to the lodge and ride it over myself."]
     ],
