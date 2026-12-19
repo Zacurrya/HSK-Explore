@@ -1,6 +1,9 @@
 extends RefCounted
 ## Local travel, practice and journey tools. No external services.
 const PhoneScene := preload("res://scenes/ui/travel_phone.tscn")
+const HOTEL_CURB := "Objectives/HotelTaxiCurb"
+const SHOP_CURB := "Objectives/ShopTaxiCurb"
+const PICKUP_RADIUS := 72.0
 enum App { TAXI = 0, BIKE = 2 }
 var game
 var phone: Control
@@ -39,7 +42,9 @@ func open(host) -> void:
 	var hotel_street: bool = game.art.room == "S09-night-street"
 	var mounted: bool = game.art.mounted_bike >= 0
 	var waiting_at_curb: bool = game.art.room == "S09-curb" and game.art.cab_time < 4.1
-	if waiting_at_curb or game.art.room == "day_station_rank" or (hotel_street and not mounted):
+	var outbound_street: bool = hotel_street and not mounted and game.current.get("source") == "S12-night-street"
+	var return_street: bool = not game.fade.busy and not _street_pickup().is_empty()
+	if waiting_at_curb or game.art.room == "day_station_rank" or outbound_street or return_street:
 		_connect("Home/Tools/Taxi", "Taxi", launch.bind(App.TAXI)).show()
 	if hotel_street and (mounted or game.art.nearby_bike() >= 0):
 		_connect("Home/Tools/Bike", "End ride" if mounted else "Bike hire", launch.bind(App.BIKE)).show()
@@ -118,6 +123,9 @@ func launch(app: int) -> void:
 	if app==App.TAXI and game.art.room=="day_station_rank":
 		game.chapter.arrival.book_taxi(game)
 		return
+	if app==App.TAXI and game.art.room=="S09-night-street" and game.current.get("source")!="S12-night-street":
+		_show_return_taxi()
+		return
 	if app==App.BIKE and game.art.mounted_bike>=0:
 		game.art.bike_positions[game.art.mounted_bike] = game.art.feet
 		game.art.mounted_bike = -1
@@ -131,7 +139,7 @@ func _service(app: int) -> void:
 		App.TAXI:
 			if game.art.room=="S09-curb":
 				_detail("Taxi","A car can meet you at the curb.","Call taxi",_call_curb_taxi)
-			elif game.art.room=="S09-night-street" and game.art.mounted_bike<0:
+			elif game.art.room=="S09-night-street" and game.art.mounted_bike<0 and game.current.get("source")=="S12-night-street":
 				target = 1680 if game.art.feet.x<900 else 320
 				_detail("Taxi","Ride to the convenience store?" if target==1680 else "Ride back to the hotel?","Take ride",_take_street_taxi)
 			else:
@@ -162,6 +170,43 @@ func _take_street_taxi() -> void:
 func _arrive() -> void:
 	game.art.feet = Vector2(target,238)
 	game._return_to_place()
+
+func _street_pickup() -> String:
+	# This return beat follows the shop visit AND the required roadside lesson.
+	# Both destinations are pavement in this one location, never a chapter jump.
+	if game.art.room != "S09-night-street" or game.current.get("source") != "S12-night-home":
+		return ""
+	if game.chapter.active or game.review_active or game.art.mounted_bike >= 0 or game.art.riding_moped or game.art.taxi_ride:
+		return ""
+	var hotel: Vector2 = game.art.location_point(HOTEL_CURB, Vector2.INF)
+	var shop: Vector2 = game.art.location_point(SHOP_CURB, Vector2.INF)
+	if hotel == Vector2.INF or shop == Vector2.INF:
+		return ""
+	if game.art.feet.distance_to(hotel) <= PICKUP_RADIUS:
+		return HOTEL_CURB
+	if game.art.feet.distance_to(shop) <= PICKUP_RADIUS:
+		return SHOP_CURB
+	return ""
+
+func _show_return_taxi() -> void:
+	var origin := _street_pickup()
+	if origin.is_empty():
+		game._phone()
+		return
+	var from_hotel := origin == HOTEL_CURB
+	var from_name := "Hotel curb" if from_hotel else "7-Eleven curb"
+	var to_name := "7-Eleven curb" if from_hotel else "Hotel curb"
+	_detail("Taxi", from_name + "\n↓\n" + to_name, "Ride to " + to_name, _return_taxi.bind(origin))
+
+func _return_taxi(origin: String) -> void:
+	if game.fade.busy or _street_pickup() != origin:
+		return
+	var dropoff := SHOP_CURB if origin == HOTEL_CURB else HOTEL_CURB
+	game._clear()
+	game.fade.cross(func():
+		if _street_pickup() == origin:
+			game.art.feet = game.art.location_point(dropoff, game.art.feet)
+		game._return_to_place())
 
 func _message(text: String) -> void:
 	_detail("Travel",text,"",Callable())
