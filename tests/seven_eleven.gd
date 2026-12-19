@@ -160,7 +160,7 @@ func _cards() -> void:
 		var field := root.gui_get_focus_owner() as LineEdit
 		if field:
 			var reply: String = game.answer
-			if "TRANSLATE INTO MANDARIN · TYPE THE WHOLE LINE" in lines or "I want bread and water." in lines:
+			if "TRANSLATE" in lines or "I want bread and water." in lines:
 				reply = "我要面包和水" if not "How much is the water?" in lines else "水多少钱"
 			typed.append(reply)
 			field.text_submitted.emit(reply)

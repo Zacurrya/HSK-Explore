@@ -60,6 +60,9 @@ func interact(g, choice: String) -> void:
 			var guest_awake := bool(g.book.file.get_value("book",GUEST_COFFEE_FLAG,false))
 			if guest_awake:
 				beats = room_data.get("revisit_beats",beats)
+				var labels: Dictionary = room_data.get("label_practice",{})
+				if not labels.is_empty():
+					done = g.learning_exercises.offer_match.bind(labels.words,labels.invite,g.chapter.hud)
 			else:
 				done = func():
 					carrying_coffee = true

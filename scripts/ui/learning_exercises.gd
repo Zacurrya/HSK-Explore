@@ -16,6 +16,13 @@ var order_missed := false
 var submit_selection := Callable()
 var allowed_counts:Array=[]
 var leave_builder:=Callable()
+const MatchBoard := preload("res://scenes/ui/matching_board.tscn")
+const Card := preload("res://scenes/ui/card_content.tscn")
+var match_board: Control
+var match_card: PanelContainer
+var match_optional_exit := Callable()
+var match_words: Array = []
+var match_resolved := false
 
 func _init(host) -> void:
 	game = host
@@ -51,7 +58,7 @@ func _sentence_order() -> void:
 	panel_width = clampf(panel_width,452.0,540.0)
 	var left = (640-panel_width)/2
 	game._panel(Rect2(left,151,panel_width,186),false)
-	game._label("TRANSLATE INTO MANDARIN · ARRANGE THE TILES",Rect2(left+10,155,panel_width-20,18),11,game.MINT)
+	game._label("ARRANGE THE SENTENCE",Rect2(left+10,155,panel_width-20,18),11,game.MINT)
 	game._label(game.exercise.meaning,Rect2(left+10,174,panel_width-20,29 if not game.checkpoint.building else 23),13)
 	if game.checkpoint.building:
 		game.checkpoint.frame_card()
@@ -241,58 +248,129 @@ func present_correction(sentence:String,reading:String,caption:String,next:Calla
 		button=panel.add_action(caption,next,true)
 	button.grab_focus()
 
-func _translation_match(message := "Choose a Chinese word, then its meaning.") -> void:
+func _translation_match(message := "") -> void:
+	match_optional_exit = Callable()
+	match_words = game.exercise.words.duplicate()
+	_open_matching(game.exercise_choices,message)
+
+## Optional world interactions practise only already-learned items. This card
+## has no grade or encounter flag, and leaving follows the original callback.
+func can_match(words: Array) -> bool:
+	if words.size() < 2 or words.size() > 3:return false
+	var meanings := {}
+	for word: String in words:
+		if not game.book.records.has(word) or not game.book.words.has(word):return false
+		var meaning: String = game.book.words[word][1]
+		if meanings.has(meaning):return false # Indistinguishable prompts belong in a different set.
+		meanings[meaning] = true
+	return true
+
+func offer_match(words: Array, context: String, leave: Callable, alternative := Callable(), alternative_label := "") -> void:
+	if not can_match(words):
+		(alternative if alternative.is_valid() else leave).call()
+		return
 	game._clear()
-	game._panel(Rect2(58,113,524,224))
-	game._label("MATCH THE TRANSLATION",Rect2(69,118,502,22),12,game.MINT)
-	game._label(message,Rect2(69,142,502,32),14)
-	var font = ThemeDB.fallback_font
-	var minimum = font.get_string_size("MMMMM",HORIZONTAL_ALIGNMENT_LEFT,-1,14).x + 24.0
-	for i in game.exercise.words.size():
-		var word: String = game.exercise.words[i]
-		var translation: String = game.exercise_choices[i]
-		var meaning: String = game.book.words[translation][1]
-		var reading: String = game.book.words[word][0]
-		var lw = clampf(maxf(font.get_string_size(word,HORIZONTAL_ALIGNMENT_LEFT,-1,17).x,font.get_string_size(reading,HORIZONTAL_ALIGNMENT_LEFT,-1,10).x)+32.0,minimum,227.0)
-		var rw = clampf(font.get_string_size(meaning,HORIZONTAL_ALIGNMENT_LEFT,-1,12).x+24.0,minimum,232.0)
-		var left = game._word_button(word,Rect2(190-lw/2,177+i*40,lw,37),_select_match.bind(word))
-		if _is_matched(word) or word==game.match_word:
-			game._label("✓" if _is_matched(word) else "›",Rect2(190-lw/2-18,177+i*40,16,35),14,game.MINT)
-		left.disabled = _is_matched(word)
-		var right = game._button(meaning,Rect2(447-rw/2,177+i*40,rw,34),_match_translation.bind(translation))
-		right.add_theme_font_size_override("font_size",12)
-		right.disabled = game.match_word.is_empty() or _is_matched(translation)
-	game._button("Show answers",Rect2(391,300,172,30),_show_matches)
+	var menu := Card.instantiate()
+	game.ui.add_child(menu)
+	menu.configure(430)
+	menu.label(context,14)
+	menu.show_back(leave)
+	if alternative.is_valid():menu.add_action(alternative_label,alternative)
+	menu.add_action("Match the labels",optional_match.bind(words,"",leave),true).grab_focus()
+
+func optional_match(words: Array, context: String, leave: Callable) -> void:
+	if not can_match(words):
+		leave.call()
+		return
+	match_optional_exit = leave
+	match_words = words.duplicate()
+	var shuffled: Array = words.duplicate()
+	shuffled.shuffle()
+	if shuffled == words:shuffled.reverse()
+	game.exercise_selection = []
+	_open_matching(shuffled,context)
+
+func _open_matching(translations: Array, context: String) -> void:
+	game._clear()
+	game.match_word = ""
+	game.match_missed = false
+	match_resolved = false
+	match_card = Card.instantiate()
+	game.ui.add_child(match_card)
+	match_card.configure(480)
+	match_card.label("MATCH THE WORDS",11,game.MINT)
+	if not context.is_empty():match_card.label(context,13)
+	match_board = MatchBoard.instantiate()
+	match_card.content.add_child(match_board)
+	var left: Array = []
+	var right: Array = []
+	for word: String in match_words:
+		left.append({"id":word,"word":word,"reading":game.book.words[word][0]})
+	for word: String in translations:
+		right.append({"id":word,"meaning":game.book.words[word][1]})
+	match_board.configure(left,right)
+	match_board.refresh(game.match_word,game.exercise_selection)
+	match_board.selected.connect(_select_match)
+	match_board.attempted.connect(_try_match)
+	if match_optional_exit.is_valid():match_card.show_back(_leave_optional_match)
+	else:game.history.attach(game.ui,match_card,match_card.footer)
+	match_card.add_action("Show answers",_show_matches,true)
 
 func _is_matched(word: String) -> bool:
 	return game.exercise_selection.has(word)
 
 func _select_match(word: String) -> void:
+	if match_resolved or _is_matched(word):return
 	game.match_word = word
-	_translation_match("Which meaning matches %s?" % word)
+	match_board.refresh(word,game.exercise_selection)
+
+func _try_match(word: String, meaning_id: String) -> void:
+	if word == game.match_word:_match_translation(meaning_id)
 
 func _match_translation(word: String) -> void:
-	if game.match_word!=word:
+	if match_resolved or game.match_word.is_empty() or _is_matched(word):return
+	if game.match_word != word:
 		game.match_missed = true
-		_translation_match("Try another meaning for %s." % game.match_word)
+		match_board.refresh(game.match_word,game.exercise_selection,"Try a different meaning.")
 		return
 	game.exercise_selection.append(word)
 	game.match_word = ""
-	if game.exercise_selection.size() == game.exercise.words.size():
-		game._grade("" if game.match_missed else game.answer)
+	if game.exercise_selection.size() == match_words.size():
+		match_resolved = true
+		match_board.refresh("",game.exercise_selection,"All pairs matched.",true)
+		match_card.footer.get_node("Actions").get_child(0).hide()
+		if match_optional_exit.is_valid():
+			match_card.add_action("Continue",_leave_optional_match,true).grab_focus()
+		else:
+			# Keep the final connection visible for a brief beat, then use the
+			# established grade, feedback and story callback (including a first miss).
+			var board := match_board
+			game.get_tree().create_timer(.4).timeout.connect(func():
+				if is_instance_valid(board) and is_instance_valid(game) and board == match_board:
+					while is_instance_valid(board) and not board.is_queued_for_deletion() and not game.ui.visible:
+						await game.ui.visibility_changed
+						# Let the history reader restore its focus before advancing.
+						await game.get_tree().process_frame
+					if is_instance_valid(board) and not board.is_queued_for_deletion():
+						game._grade("" if game.match_missed else game.answer))
 	else:
-		_translation_match("Match another pair.")
+		match_board.refresh("",game.exercise_selection,"Match another pair.")
+		match_board.focus_first()
+
+func _leave_optional_match() -> void:
+	var leave := match_optional_exit
+	match_optional_exit = Callable()
+	leave.call()
 
 func _show_matches() -> void:
-	game._clear()
-	game.book.grade(game.answer,false,game.current.source,not game.review_active and not game.book_only,game.learning_prompt_id)
-	game._panel(Rect2(58,118,524,219))
-	game._label("TRANSLATIONS",Rect2(69,128,502,24),12,game.MINT)
-	for index in game.exercise.words.size():
-		var word: String = game.exercise.words[index]
-		game._ruby(word,Rect2(103,157+index*39,180,36),17,10)
-		game._label(game.book.words[word][1],Rect2(303,157+index*39,234,36),14)
-	game._button("Continue",Rect2(222,287,196,40),game.callback,true)
+	if match_resolved:return
+	match_resolved = true
+	var leave: Callable = _leave_optional_match if match_optional_exit.is_valid() else game.callback
+	if not match_optional_exit.is_valid():
+		game.book.grade(game.answer,false,game.current.source,not game.review_active and not game.book_only,game.learning_prompt_id)
+	match_board.refresh("",match_words,"Here are the correct pairs.",true)
+	match_card.footer.get_node("Actions").get_child(0).hide()
+	match_card.add_action("Continue",leave,true).grab_focus()
 
 
 func _bag_response_order(prompt: String, tiles: Array, word: String, done: Callable, alternatives: Array = []) -> void:
@@ -341,12 +419,12 @@ func _begin_practice(word: String, prompt: String) -> void:
 				game.exercise_choices.reverse()
 			game.match_word = ""
 			game.match_missed = false
-			_translation_match()
+			_translation_match(game.exercise.get("context", ""))
 
 
 func _missing_word() -> void:
 	game._clear()
-	game._frame("CHOOSE THE WORD FOR THE BLANK",game.exercise.meaning)
+	game._frame("FILL IN THE BLANKS",game.exercise.meaning)
 	game._ruby(game.exercise.sentence,Rect2(78,228,484,43),24,12)
 	var buttons: Array[Button] = []
 	for i in game.exercise.choices.size():

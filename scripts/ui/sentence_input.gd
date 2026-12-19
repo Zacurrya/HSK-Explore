@@ -85,7 +85,7 @@ static func _entry(game,prompt:String) -> LineEdit:
 	var touch:bool=preload("res://scripts/ui/vocab_flashcard.gd").touch_keyboard_enabled()
 	panel.configure(464,209 if touch else 337)
 	game.history.attach(game.ui,panel,panel.footer)
-	panel.label("TRANSLATE INTO MANDARIN · TYPE THE WHOLE LINE",11,game.MINT)
+	panel.label("TRANSLATE",11,game.MINT)
 	panel.label(prompt,13)
 	return panel.answer_entry(game.ui,touch,"Check","Check this sentence",0)
 

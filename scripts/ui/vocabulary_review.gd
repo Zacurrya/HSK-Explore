@@ -123,13 +123,19 @@ func _navigation(panel:Control, cancelled:Callable) -> void:
 		game.history.active=true
 		panel.show_back(cancelled,"Return to phone")
 
+static func _question_heading(question: Array, translating: bool) -> String:
+	if not question.is_empty() and ("＿" in String(question[0]) or "___" in String(question[0])):
+		return "FILL IN THE BLANKS"
+	return "TRANSLATE" if translating else ""
+
 func present_prompt(prompt:String,question:Array,submit:Callable,hint:Callable,translate:=false,heading:="",auto_word_match:=true,cancelled:=Callable()) -> void:
 	var panel:=preload("res://scenes/ui/card_content.tscn").instantiate()
 	game.ui.add_child(panel)
 	var touch:=Flashcard.touch_keyboard_enabled()
 	panel.configure(434,209 if touch else 337)
 	_navigation(panel,cancelled)
-	panel.label(heading if not heading.is_empty() else ("TRANSLATE" if translate or not question.is_empty() else "TYPE ONE MANDARIN WORD OR EXPRESSION"),11,MINT)
+	var title := _question_heading(question,translate) if heading.is_empty() else heading
+	if not title.is_empty():panel.label(title,11,MINT)
 	panel.label(prompt,13)
 	if not question.is_empty():
 		panel.content.add_child(Ruby.new(question[0],question[1],19,12))
@@ -194,12 +200,14 @@ func present_choices(meaning:String,question:Array,options:Array,choose:Callable
 	game.ui.add_child(panel)
 	panel.configure(510)
 	_navigation(panel,cancelled)
-	panel.label("TRANSLATE" if translate or not question.is_empty() else "CHOOSE THE WORD",12,MINT)
+	var title := _question_heading(question,false)
+	if not title.is_empty():panel.label(title,12,MINT)
 	if not question.is_empty():
 		panel.label(prompt,14)
 		panel.content.add_child(Ruby.new(question[0],question[1],17,11))
 	else:
-		panel.label("Choose the Mandarin word for “%s”." % meaning if translate else meaning,14)
+		var wording := meaning if meaning.ends_with("?") or meaning.ends_with("？") else "Choose the Mandarin word for “%s”." % meaning
+		panel.label(wording,14)
 	var row:=HBoxContainer.new()
 	row.alignment=BoxContainer.ALIGNMENT_CENTER
 	panel.content.add_child(row)
@@ -402,11 +410,12 @@ func vocab_card(word: String, mode: String, done: Callable) -> void:
 	stack.add_theme_constant_override("separation",6)
 	panel.add_child(stack)
 	var heading := Label.new()
-	heading.text = "TRANSLATE THIS WORD INTO ENGLISH" if mode == "english" else "WRITE THIS WORD IN PINYIN"
+	heading.text = "TRANSLATE"
 	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	heading.add_theme_font_size_override("font_size",11)
 	heading.add_theme_color_override("font_color",MINT)
-	stack.add_child(heading)
+	if mode == "english":stack.add_child(heading)
+	else:heading.free()
 	# Images are optional and omitted for English recall so they cannot give the answer away.
 	var card := Flashcard.new(word,item[0],item[1],mode,mode!="english")
 	stack.add_child(card)

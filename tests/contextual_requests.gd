@@ -115,10 +115,10 @@ func advance_to(expect:Callable) -> bool:
 					break
 			if not accepted:must(false,"Missing written stop action: "+label_to_press);return false
 			continue
-		if label("I want tea.") and not label("TRANSLATE INTO MANDARIN · ARRANGE THE TILES") and not tea_model_seen:
+		if label("I want tea.") and not label("ARRANGE THE SENTENCE") and not tea_model_seen:
 			tea_model_seen=true
 			await shot("01-tea-model")
-		if label("TRANSLATE INTO MANDARIN · ARRANGE THE TILES"):
+		if label("ARRANGE THE SENTENCE"):
 			if game.exercise.get("meaning","")=="I want tea.":
 				tea_practice_seen=true
 				await shot("02-tea-practice")
@@ -180,7 +180,7 @@ func hotel_phone() -> void:
 	game.art.feet=Vector2(220,218)
 	await interact()
 	if not await advance_to(func():return field()!=null and label("I want water.")):return
-	must(label("TRANSLATE INTO MANDARIN · TYPE THE WHOLE LINE") and not label("我要水"),"Assessment asks for the whole line without showing its answer")
+	must(label("TRANSLATE") and not label("我要水"),"Assessment asks for the whole line without showing its answer")
 	must(tea_practice_seen and game.book.sentence_practised(TEA),"Hotel test has genuine earlier practice")
 	must(not game.book.sentence_practised(["我","要","水"]),"First independent retrieval uses a different drink")
 	await shot("03-hotel-phone-request")

@@ -41,8 +41,15 @@ func _hotel_checked_in() -> void:
 	game.book.save()
 	game._clear()
 	game._location_bar("HOTEL RECEPTION")
-	game._frame("CHECKED IN",content["hotel_text_1"] % (game.book.player_name if game.book.player_name else "traveller"))
-	game._button("Go upstairs",Rect2(213,283,214,39),_go_hotel_corridor,true)
+	var panel := preload("res://scenes/ui/card_content.tscn").instantiate()
+	game.ui.add_child(panel)
+	panel.configure(430)
+	panel.label("CHECKED IN",12,game.MINT)
+	panel.label(content["hotel_text_1"] % (game.book.player_name if game.book.player_name else "traveller"),14)
+	var slips: Dictionary = content.travel_slips
+	if game.learning_exercises.can_match(slips.words):
+		panel.add_action("Sort the travel slips",game.learning_exercises.optional_match.bind(slips.words,slips.context,_hotel_checked_in))
+	panel.add_action("Go upstairs",_go_hotel_corridor,true).grab_focus()
 
 func _settle_in() -> void:
 	game._clear()

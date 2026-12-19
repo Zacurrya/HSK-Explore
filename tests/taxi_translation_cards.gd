@@ -89,7 +89,7 @@ func _run() -> void:
 			root.push_input(event,true)
 		await process_frame
 	assert(game.book.records["名字"].hits==1 and game.book.attempts==initial+1)
-	assert(labels(game.ui).has("TRANSLATE INTO MANDARIN · TYPE THE WHOLE LINE") and labels(game.ui).has("Write: What is your name?"),"The existing whole-line exercise did not follow the word")
+	assert(labels(game.ui).has("TRANSLATE") and labels(game.ui).has("Write: What is your name?"),"The existing whole-line exercise did not follow the word")
 	# Sparse save: show the real dialogue and prerequisite flashcards, no silent grade.
 	game.book.records.erase("名字")
 	game._taxi_name()
@@ -101,7 +101,7 @@ func _run() -> void:
 	await hit("Continue")
 	var before_hint:int=game.book.attempts
 	await hit("Show a hint")
-	assert(labels(game.ui).has("TRANSLATE") and labels(game.ui).has("Choose the Mandarin word for “name”."))
+	assert(not labels(game.ui).has("TRANSLATE") and labels(game.ui).has("Choose the Mandarin word for “name”."))
 	var choice:Button
 	for b in game.ui.find_children("*","Button",true,false):
 		if b.text.begins_with("名字   "):choice=b;break
@@ -109,9 +109,9 @@ func _run() -> void:
 	assert(game.book.attempts==before_hint and game.book.records["名字"].hits==0,"Hinted completion incorrectly awarded recall credit")
 	# Existing genuine cloze still shows only the blank, with the typed and hints heading changed.
 	game._recall("水","Type only the missing word: I want water.",func():pass,["我要＿。","wǒ yào _ _"])
-	assert(labels(game.ui).has("TRANSLATE") and contains(game.ui,"＿") and not contains(game.ui,"水"))
+	assert(labels(game.ui).has("FILL IN THE BLANKS") and contains(game.ui,"＿") and not contains(game.ui,"水"))
 	await hit("Show a hint")
-	assert(labels(game.ui).has("TRANSLATE") and contains(game.ui,"＿"))
+	assert(labels(game.ui).has("FILL IN THE BLANKS") and contains(game.ui,"＿"))
 	print("PASS real Shanghai taxi: line + audio, separate answer-safe translation, matched Back, history, accepted pinyin, sparse prerequisite, hint and actual cloze; touch keyboard=",phone)
 	game._clear();game.queue_free();await create_timer(.4).timeout;quit()
 

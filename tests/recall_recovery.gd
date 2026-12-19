@@ -131,7 +131,7 @@ func _run() -> void:
 	var hits_before:int=book.records["水"].hits
 	var reverse_done: Array = [false]
 	game.vocabulary_review.vocab_card("水","english",func():reverse_done[0]=true)
-	_check("TRANSLATE THIS WORD INTO ENGLISH" in _labels() and not "water" in _labels() and _fields().size()==1)
+	_check("TRANSLATE" in _labels() and not "water" in _labels() and _fields().size()==1)
 	_fields()[0].text_submitted.emit("water")
 	_check(reverse_done[0] and book.records["水"].hits==hits_before+1)
 	print("Airport context → exact ticket task → onward, reverse English recall, delayed gap, contextual miss and three legacy warm-ups passed")

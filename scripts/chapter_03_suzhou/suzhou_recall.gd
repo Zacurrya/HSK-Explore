@@ -24,8 +24,7 @@ func ask(tokens: Array, word: String, task: String, clue: Array, next: Callable,
 func _show() -> void:
 	game._clear()
 	game.answer = target
-	var scope := "TYPE THE FULL MANDARIN PHRASE" if expected.size()>1 else ("TRANSLATE" if not context.is_empty() and "＿" in String(context[0]) else "TYPE ONE MANDARIN WORD OR EXPRESSION")
-	game.vocabulary_review.present_prompt(prompt,context,_submit,_hint,false,scope,expected.size()==1)
+	game.vocabulary_review.present_prompt(prompt,context,_submit,_hint,false,"",expected.size()==1)
 
 func _hint() -> void:
 	graded = true

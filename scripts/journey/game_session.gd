@@ -815,7 +815,7 @@ func _reset_tiles() -> void:
 func _submit_sentence() -> void:
 	learning_exercises._submit_sentence()
 
-func _translation_match(message := "Choose a Chinese word, then its meaning.") -> void:
+func _translation_match(message := "") -> void:
 	learning_exercises._translation_match(message)
 
 func _is_matched(word: String) -> bool:

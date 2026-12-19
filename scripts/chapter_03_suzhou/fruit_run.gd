@@ -42,7 +42,7 @@ func talk(game, who: String) -> void:
 			if game.chapter.stage=="together":
 				game._frame(lines.seller,lines.field_trip)
 				game._button("Visit Dongshan",Rect2(98,284,150,32),travel.bind(game,true),true)
-				game._button("Review fruit",Rect2(254,284,140,32),review.bind(game))
+				game._button("Review fruit",Rect2(254,284,140,32),_basket_labels.bind(game))
 				game._button("Keep walking",Rect2(400,284,142,32),game.chapter.hud)
 			else:
 				game._note(lines.seller,lines.city_done,game.chapter.hud)
@@ -64,6 +64,9 @@ func _teach(game) -> void:
 	game._queue_vocab(FRUIT_TARGETS,0,func():
 		mark(game,"started")
 		game._note(lines.seller,lines.order,game.chapter.hud))
+
+func _basket_labels(game) -> void:
+	game.learning_exercises.offer_match(FRUIT_TARGETS,lines.label_practice,game.chapter.hud,review.bind(game),"Practise speaking")
 
 func review(game) -> void:
 	# A naked word recall uses the established question and its own first-attempt bookkeeping.
