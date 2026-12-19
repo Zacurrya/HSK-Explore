@@ -67,6 +67,8 @@ func _run() -> void:
 				await RenderingServer.frame_post_draw
 				root.get_texture().get_image().save_png(OS.get_environment("SNAP")+shot+".png")
 		assert(g.words_since_recall.size()<=3)
+		if preload("res://tests/helpers/road_resident_driver.gd").answer_early_if_open(g):
+			continue
 		if g.walking:
 			if su.visited("complete"):
 				assert(rounds==7 and mapped and su.visited("stamp_checked"))

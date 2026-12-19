@@ -59,9 +59,13 @@ func _study_glyph() -> void:
 	var candidates:Array=pool.keys().filter(func(g):return not book.file.get_value("road_glyph_shown",g,false))
 	if candidates.is_empty():candidates=pool.keys()
 	sampled=candidates.pick_random();word=pool[sampled].pick_random()
+	_show_study()
+
+func _show_study() -> void:
 	page="character_study"
 	var card:Control=hanzi._card(self,"In a word you know","Notice %s in %s."%[sampled,word])
 	_sample(card)
+	hanzi.picture_clues(self,card,[sampled],_show_study)
 	hanzi._footer(card,"Add to notes",func():book.file.set_value("road_glyph_shown",sampled,true);book.save();_menu())
 	hanzi._back(card,"Back without saving",_menu)
 

@@ -10,10 +10,12 @@ var queue:Array
 var key:String
 var answer:String
 var candidates:Array
+var placed:=""
 var marked:bool=false
+var can_pause:=true
 
-func begin(panel:Node,contact:Dictionary,finish:Callable) -> void:
-	host=panel;item=contact;done=finish
+func begin(panel:Node,contact:Dictionary,finish:Callable, pause_allowed:=true) -> void:
+	host=panel;item=contact;done=finish;can_pause=pause_allowed
 	queue=Route.tasks_for(contact.id)
 	_next()
 
@@ -31,7 +33,7 @@ func _next() -> void:
 			if host.book.written_studied(key):continue
 			_study(key,_next);return
 		if host.book.written_passed(key):continue
-		if not host.book.written_studied(key):
+		if not host.book.written_studied(key) or not host.book.written_studied(Route.model_for(key)):
 			# Legacy/imported checkpoints may arrive after the original model.
 			_study(Route.model_for(key),_review);return
 		_review();return
@@ -77,23 +79,51 @@ func _study(model_key:String,continuation:Callable) -> void:
 		for g in value:characters.append(g)
 		note="Read the characters from left to right: "+" · ".join(characters)+"." if value.length()>1 else "This word is written with a single character."
 		if value in ["哪儿","那儿","这儿"]:note="Here 儿 finishes a place word. Read the whole form, not just its first character."
+		note=Route.tips.get(value,note)
 		examples=[_example(value,term[0],term[1])]
+		# A worked grammar example pairs the form with words already introduced
+		# on this save. It is not a new spoken introduction or a scored answer.
+		var sample:Array=Route.examples.get(model_key,[])
+		if not sample.is_empty() and sample[0].all(func(w):return w==value or host.book.records.has(w)):
+			examples.append(_example("".join(sample[0]),sample[1],sample[2]))
 		var vocab_icons=preload("res://scripts/ui/vocab_icons.gd");vocab_icons._load()
 		icon=vocab_icons.catalog.vocab_icons.get(value,"")
 	host.page="written_study"
 	var card:Control=_card(title,note)
 	ink._examples(card,{"examples":examples,"icon":icon if not icon.is_empty() else "question"})
 	if icon.is_empty():card.get_node("Mnemonic").hide()
-	ink._back(card,"Pause here",_rest)
+	ink.picture_clues(host,card,examples.map(func(e):return e.char),_study.bind(model_key,continuation),not model_key.begins_with("w:"))
+	if can_pause:ink._back(card,"Pause here",_rest)
 	ink._footer(card,"Continue",func():
 		if not is_instance_valid(host) or host.page!="written_study":return
 		host.book.written_study(model_key)
 		continuation.call())
 
+func _assemble_word(word:String) -> void:
+	# A whole-word prompt alone cannot check order. Use only already modelled
+	# glyphs (never pinyin buttons) and keep success ungraded until all slots fit.
+	answer=word.substr(placed.length(),1)
+	candidates=[answer]
+	var seen:Array=Route.index.rs_by_character.keys()
+	seen.shuffle()
+	# Include a later letter so remembering the order really matters.
+	for char_at in word+"".join(seen):
+		if char_at not in candidates and host.book.written_studied("g:"+char_at):
+			candidates.append(char_at)
+		if candidates.size()==3:break
+	if candidates.size()<2:
+		# The authored assembly words all have at least two distinct glyphs.
+		push_error("No modelled letter contrast for "+word);return
+	var blanks:="□".repeat(word.length()-placed.length())
+	_present("Build the written word for “%s”.  %s%s"%[Route.terms[word][1],placed,blanks],"Build the Hanzi")
+
 func _review() -> void:
+	placed=""
 	var prefix:=key.left(2);var value:=key.substr(2)
 	var prompt:String
 	answer=Route.choice_for(key)
+	if prefix=="w:" and value in Route.assemble:
+		_assemble_word(value);return
 	if prefix=="v:":
 		var contrast:Dictionary=Route.contrasts[value]
 		candidates=contrast.examples.map(func(e):return e[0])
@@ -125,32 +155,38 @@ func _review() -> void:
 		"r:":prompt="Which dictionary radical would you use to look up %s?"%Route.radicals[value].anchor
 	_present(prompt)
 
-func _present(prompt:String) -> void:
+func _present(prompt:String,title:="Recognise the Hanzi") -> void:
 	candidates.shuffle()
 	host.page="written_review";marked=false
-	var card:Control=_card("Recognise the Hanzi",prompt)
+	var card:Control=_card(title,prompt)
 	ink.present_recognition(card,candidates,_choose)
-	ink._back(card,"Pause here",_rest)
+	if can_pause:ink._back(card,"Pause here",_rest)
 
 func _choose(value:String) -> void:
 	if not is_instance_valid(host) or host.page!="written_review" or marked:return
 	marked=true
 	var correct:=value==answer
+	if correct and key.begins_with("w:") and key.substr(2) in Route.assemble:
+		placed+=value
+		if placed.length()<key.substr(2).length():
+			_assemble_word(key.substr(2));return
 	host.book.written_attempt(key,correct)
 	if correct:
 		# Hear the existing success sound, but never pronounce an isolated radical.
 		var view:=host
-		var picked:=answer
+		var picked:=Route.choice_for(key)
 		_next()
 		view.review.confirm_written(picked)
 		view._leave_receipt()
 		return
 	host.page="written_feedback"
 	var note:=""
-	if key.begins_with("w:"):note="%s means “%s”."%[answer, Route.terms[answer][1]]
+	if key.begins_with("w:"):
+		var term:Array=Route.terms[key.substr(2)]
+		note="%s (%s) means “%s”."%[key.substr(2),term[0],term[1]]
 	elif key.begins_with("g:"):note="%s is the missing character in %s."%[answer,Route.contexts[key]]
 	elif key.begins_with("v:"):note=Route.contrasts[key.substr(2)].note
 	else:note="For %s, look under %s (%s)." % [Route.radicals[key.substr(2)].anchor,answer,Route.radicals[key.substr(2)].label]
 	var card:Control=_card("Take another look",note)
 	ink._footer(card,"Try again",_review)
-	ink._back(card,"Pause here",_rest)
+	if can_pause:ink._back(card,"Pause here",_rest)

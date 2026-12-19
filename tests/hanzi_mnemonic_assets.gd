@@ -2,7 +2,7 @@ extends SceneTree
 ## Data, font and texture QA for the optional written-form assets. No game state is loaded.
 const MNEMONICS := preload("res://scripts/ui/hanzi_mnemonics.gd")
 const FONT := preload("res://assets/art/ui/fonts/fusion/hanzi.otf")
-const LEARNER_GLYPHS := "女人大小木山水火日月口亻氵中入明"
+const ORIGINAL_GLYPHS := "女人大小木山水火日月口亻氵中入明"
 const INK := Color("#fff2cd")
 
 func _initialize() -> void:
@@ -11,8 +11,9 @@ func _initialize() -> void:
 func _check() -> void:
 	assert(MNEMONICS.label() == "Memory picture, not character history")
 	var used_regions := {}
-	for i in range(LEARNER_GLYPHS.length()):
-		var character := LEARNER_GLYPHS.substr(i, 1)
+	var entries:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(MNEMONICS.CATALOG_PATH)).entries
+	for ch in ORIGINAL_GLYPHS:assert(entries.has(ch))
+	for character:String in entries:
 		assert(FONT.has_char(character.unicode_at(0)), "%s needs the same font as PinyinLine" % character)
 		var entry := MNEMONICS.lookup(character)
 		assert(entry.get("codepoint") == "U+%04X" % character.unicode_at(0))
@@ -39,10 +40,10 @@ func _check() -> void:
 	assert(MNEMONICS.lookup("亻").pinyin.is_empty() and MNEMONICS.lookup("氵").pinyin.is_empty())
 	assert(MNEMONICS.lookup("女").pinyin == "nǚ" and MNEMONICS.lookup("水").pinyin == "shuǐ")
 	assert(MNEMONICS.lookup("人").cue.contains("legs") and MNEMONICS.lookup("女").cue.contains("dancer"))
-	for absent in ["", "人 ", "冰水", "好", "𠮷"]:
+	for absent in ["", "人 ", "冰水", "妹妹", "𠮷"]:
 		assert(MNEMONICS.lookup(absent).is_empty() and MNEMONICS.texture(absent) == null)
 	var edited := MNEMONICS.lookup("女")
 	edited.region[0] = -100
 	assert(MNEMONICS.texture("女").region.position == Vector2.ZERO)
-	print("16 exact-form mnemonic pairs, genuine font coverage, unique atlas cells, optional lookup and accessible cues passed")
+	print(entries.size()," exact-form mnemonic pairs, genuine font coverage, unique atlas cells, optional lookup and accessible cues passed")
 	quit()

@@ -130,7 +130,8 @@
       [
         "thought",
         "I’ve said hello to him a hundred times. So why am I lying here practising it?"
-      ]
+      ],
+      ["reading_stop", "ink.bed"]
     ],
     "next": "wake"
   },
@@ -391,7 +392,8 @@
       [
         "listen",
         "hotel"
-      ]
+      ],
+      ["reading_stop", "ink.lobby"]
     ],
     "next": "door"
   },
@@ -506,7 +508,8 @@
         "say",
         "MRS CHEN",
         "Line 10. It’s just one stop. Follow the purple signs."
-      ]
+      ],
+      ["reading_stop", "ink.street"]
     ],
     "next": "entry"
   },
@@ -586,7 +589,8 @@
         "hanzi",
         "grass",
         "hall"
-      ]
+      ],
+      ["reading_stop", "ink.hall"]
     ],
     "next": "gate",
     "reader": "machine"
@@ -636,7 +640,8 @@
         "hanzi",
         "numbers",
         "platform"
-      ]
+      ],
+      ["reading_stop", "ink.platform"]
     ],
     "next": "train"
   },
@@ -779,7 +784,8 @@
       [
         "listen",
         "fish"
-      ]
+      ],
+      ["reading_stop", "ink.pond"]
     ],
     "next": "koi"
   },
@@ -1025,7 +1031,8 @@
         "hanzi",
         "train",
         "west_train"
-      ]
+      ],
+      ["reading_stop", "ink.west_train"]
     ],
     "next": "hongqiao_arrival_platform"
   },
@@ -1181,7 +1188,8 @@
         "hanzi_review",
         "food",
         "gate_pair"
-      ]
+      ],
+      ["reading_stop", "ink.gate_pair"]
     ],
     "next": "gate_four",
     "spawn": [
@@ -1303,7 +1311,8 @@
       [
         "listen",
         "time_suzhou"
-      ]
+      ],
+      ["reading_stop", "ink.gate_four"]
     ],
     "next": "rail_desk",
     "npc": [
@@ -1420,7 +1429,8 @@
       [
         "listen",
         "ticket"
-      ]
+      ],
+      ["reading_stop", "ink.rail_desk"]
     ],
     "next": "rail_visitor"
   },
@@ -1546,7 +1556,8 @@
         "hanzi",
         "ten",
         "rail_platform"
-      ]
+      ],
+      ["reading_stop", "ink.rail_platform"]
     ],
     "next": "express",
     "spawn": [
@@ -1608,7 +1619,8 @@
         "hanzi",
         "wood",
         "express"
-      ]
+      ],
+      ["reading_stop", "ink.express"]
     ],
     "next": "suzhou_station"
   },
@@ -1737,7 +1749,8 @@
         "say",
         "BOATMAN",
         "See that lit window up the steps? Ask for Ms Chen. She’ll help you make the call."
-      ]
+      ],
+      ["reading_stop", "ink.panmen_help"]
     ]
   },
   "panmen_office": {
@@ -1815,7 +1828,8 @@
         "say",
         "MS CHEN",
         "My sister lends out electric mopeds. Go past the willow. Her workshop is through the gate with two red lanterns."
-      ]
+      ],
+      ["reading_stop", "ink.panmen_office"]
     ]
   },
   "panmen_yard_gate": {
@@ -1911,7 +1925,8 @@
         "face",
         0,
         "Noodles at Shuangta Market or a walk in the garden? You pick. I’ll follow."
-      ]
+      ],
+      ["reading_stop", "ink.bridge"]
     ],
     "next": "together",
     "intro": [
@@ -2050,7 +2065,8 @@
       [
         "listen",
         "watch"
-      ]
+      ],
+      ["reading_stop", "ink.together"]
     ],
     "next": "together",
     "spawn": [
@@ -2239,7 +2255,8 @@
       [
         "listen",
         "noodle"
-      ]
+      ],
+      ["reading_stop", "ink.suzhou_market"]
     ],
     "next": "suzhou_market",
     "tea": [
@@ -2396,7 +2413,8 @@
         "热",
         "From the steaming bowl, how do you say ‘hot’ in Mandarin?",
         "Practise with Auntie"
-      ]
+      ],
+      ["reading_stop", "ink.suzhou_market:followup"]
     ],
     "followup_objective": "Return to the noodle counter when ready to order"
   },
@@ -2509,7 +2527,8 @@
       [
         "listen",
         "we"
-      ]
+      ],
+      ["reading_stop", "ink.suzhou_garden"]
     ],
     "next": "suzhou_garden"
   },
@@ -2587,7 +2606,8 @@
         "hanzi_review",
         "wood",
         "suzhou_pond"
-      ]
+      ],
+      ["reading_stop", "ink.suzhou_pond"]
     ],
     "next": "suzhou_pond"
   },
@@ -3002,7 +3022,8 @@
         "say",
         "VISITOR",
         "Thank you! The ticketed garden is through the gate beyond the public teahouse."
-      ]
+      ],
+      ["reading_stop", "ink.bazaar_bridge"]
     ],
     "next": "bazaar_gate"
   },
@@ -3276,7 +3297,8 @@
       [
         "listen",
         "garden_fish"
-      ]
+      ],
+      ["reading_stop", "ink.garden_pavilion"]
     ],
     "next": "leave_garden"
   },
@@ -3381,7 +3403,8 @@
       [
         "listen",
         "time"
-      ]
+      ],
+      ["reading_stop", "ink.bund_time"]
     ],
     "next": "bund_now"
   },
@@ -3710,7 +3733,8 @@
       [
         "listen",
         "ferry"
-      ]
+      ],
+      ["reading_stop", "ink.ferry_cross"]
     ],
     "next": "lujiazui_arrival",
     "spawn": [
@@ -3813,7 +3837,8 @@
         "hanzi_review",
         "metal",
         "lujiazui_tower"
-      ]
+      ],
+      ["reading_stop", "ink.lujiazui_tower"]
     ],
     "next": "pearl_gate_approach"
   },
@@ -4045,7 +4070,8 @@
       [
         "listen",
         "river"
-      ]
+      ],
+      ["reading_stop", "ink.tower_view"]
     ],
     "next": "tower_exit",
     "spawn": [
@@ -4150,7 +4176,8 @@
         "hanzi_review",
         "eye",
         "west_transfer"
-      ]
+      ],
+      ["reading_stop", "ink.west_transfer"]
     ],
     "next": "west"
   },

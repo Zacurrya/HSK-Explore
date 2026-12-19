@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
+import hanzi_picture_studies as studies
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSET = ROOT / "assets/art/ui/hanzi"
@@ -249,7 +250,7 @@ def main() -> None:
     if not args.replace and any(p.exists() for p in paths):
         parser.error("Existing artwork left intact. Add --replace to rebuild.")
     ASSET.mkdir(parents=True, exist_ok=True)
-    shape = (TILE * COLS, TILE * ((len(ENTRIES) + COLS - 1) // COLS))
+    shape = (TILE * COLS, TILE * ((len(ENTRIES + studies.ENTRIES) + COLS - 1) // COLS))
     glyphs = Image.new("RGBA", shape)
     art = Image.new("RGBA", shape)
     index = {
@@ -259,12 +260,17 @@ def main() -> None:
         "art_atlas": "res://assets/art/ui/hanzi/mnemonic_art.png",
         "entries": {},
     }
-    for n, (char, pinyin, meaning, title, cue, alt, art_id, x) in enumerate(ENTRIES):
+    for n, (char, pinyin, meaning, title, cue, alt, art_id, x) in enumerate(ENTRIES + studies.ENTRIES):
         px, py = n % COLS * TILE, n // COLS * TILE
         glyphs.paste(render_glyph(char, x).resize((TILE, TILE), Image.Resampling.NEAREST), (px, py))
-        art.paste(render_art(art_id).resize((TILE, TILE), Image.Resampling.NEAREST), (px, py))
+        painting = studies.render(char,render_art) if char in studies.PARTS else render_art(art_id)
+        art.paste(painting.resize((TILE, TILE), Image.Resampling.NEAREST), (px, py))
         index["entries"][char] = dict(codepoint=f"U+{ord(char):04X}", pinyin=pinyin, meaning=meaning,
                                       title=title, cue=cue, alt=alt, region=[px, py, TILE, TILE])
+        if char in studies.PARTS:
+            index["entries"][char]["shape_anchors"] = studies.PARTS[char]
+        if char == "妹":
+            index["entries"][char]["inspect_also"] = ["女", "未"]
     glyphs.save(paths[0], optimize=True)
     art.save(paths[1], optimize=True)
     CATALOG.write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
