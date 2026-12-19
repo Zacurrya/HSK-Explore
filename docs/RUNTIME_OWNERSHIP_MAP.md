@@ -13,6 +13,27 @@ Do not rename `journey` to another catch-all. The native `scenes/shared/journey.
 
 The menu/picker still launches the ordinary `scenes/shared/journey.tscn`. Its host owns the WordBook and marks that instance memory-only **before** applying the traveller or entering any room. The preview strip (`scripts/ui/scene_preview_session.gd`) resolves the picker entry, requests the appropriate existing room handler, checks the mounted world, and owns returning to the picker. It does not hold the host, write a save, or implement a lesson. Escape during a station shot still skips that shot before returning on the next Escape. Ordinary campaign and notebook entry never mount the strip.
 
+## Pudong passport inspection boundary
+
+- `passport_inspection_stage.gd` owns the arrivals queue markers and movement, the temporary passport prop, and the cleared-hall positioning and objective. It takes the world/UI it actually animates plus the traveller’s display name. It cannot save, grade, open routes, or build new location layout.
+- The existing Chapter 1 `airport_encounters.gd` owns inspection dialogue and shared lesson continuations. It asks the session to advance **only after** the desk closes. The session still owns the current stop/card, the HUD, the separate character-customisation passport, and the shared vocabulary sequence used beyond Pudong.
+- The `S03` room and save checkpoint, native scene paths, and session script UID are unchanged. Clearing the officer exchange and returning from the mezzanine are separate entry points; a return sets the cleared state without replaying or grading the exchange.
+
+## File review: next isolated patches
+
+The priority is mixed ownership, not line count. Snapshot before the passport extraction:
+
+| Existing owner | Size | Next isolated change |
+| --- | ---: | --- |
+| `game_session.gd` | 1,513 lines | First audit still-live callback APIs and separate other feature-only behaviors. Move the host to `scripts/session/play_session_host.gd` only after it is focused; preserve the native root scene and existing script UID. |
+| `chapter_route.gd` | 1,048 | Separate room mounting/activation from chapter specials one validated feature at a time. Keep stage IDs and dynamic return paths stable; migrate routing separately from code moves. |
+| `world_renderer.gd` | 902 | Inventory native-scene coverage before moving or deleting compatibility painters. Keep traveller/dynamic effects distinct from obsolete static layout and preserve draw order. |
+| `player_motion.gd` | 545 | Its ten methods conceal a long frame dispatcher. Add keyboard/touch tests for each travel mode before extracting chapter-specific motion; share foot/reach math, not whole controllers. |
+| `interaction_controller.gd` | 386 | Separate interaction selection from dispatch by following existing reach helpers and feature call sites, not by creating a global registry with host access. |
+| `word_book.gd` | 322 | Keep one persistent writer. A later paths-only move must check compatibility, fresh/resumed versions and memory-only previews. |
+
+Shared card and audio ownership are separate from this pass. A focused script is allowed to be long; size alone is not grounds to split a cohesive UI.
+
 ## Next owners for the 34 remaining scripts
 
 Proposed boundaries, **not** directories already shipped. Keep existing feature folders when possible; don't create an empty scaffold or move everything at once.

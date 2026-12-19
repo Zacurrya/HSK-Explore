@@ -1,14 +1,62 @@
 extends RefCounted
 const Listening := preload("res://scripts/ui/listening_card.gd")
+const PassportStage := preload("res://scripts/chapter_01_arrival/passport_inspection_stage.gd")
+const Passport := preload("res://scripts/ui/passport.gd")
+const Ruby := preload("res://scripts/ui/pinyin_line.gd")
 ## airport encounters: feature logic; Journey retains session and UI ownership.
 var game
 var bag_prompt_id := 0
 var passport_prompt_id := 0
+var document: Passport
 const SentenceInput := preload("res://scripts/ui/sentence_input.gd")
 var content: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/chapter_01_arrival/airport_dialogue.json"))
 
 func _init(host) -> void:
 	game = host
+
+func inspect_queue(reviewed: bool = false) -> void:
+	game._clear()
+	game._panel(Rect2(120,205,400,132))
+	game._label("PASSPORT OFFICER → WOMAN IN FRONT",Rect2(130,211,380,18),12,game.MINT)
+	game._ruby("你是哪国人？",Rect2(130,233,380,42),19,12,_queue_reading(["你","是","哪","国","人","？"]))
+	game._label("Where are you from?" if reviewed else "",Rect2(130,276,380,22),13)
+	game._button("Continue",Rect2(264,302,112,28),_queue_reply if reviewed else queue_question_lesson.bind(inspect_queue.bind(true)),true)
+
+
+func _queue_reply(reviewed: bool = false) -> void:
+	game._clear()
+	game._panel(Rect2(120,205,400,132))
+	game._label("WOMAN IN FRONT",Rect2(130,211,380,18),12,game.MINT)
+	game._ruby("我是法国人。",Rect2(130,233,380,42),19,12,_queue_reading(["我","是","法国","人","。"]))
+	game._label("I'm from France." if reviewed else "",Rect2(130,276,380,22),13)
+	game._button("Continue",Rect2(264,302,112,28),_queue_check if reviewed else queue_reply_lesson.bind(_queue_reply.bind(true)),true)
+
+
+func _queue_reading(words: Array) -> String:
+	var units := PackedStringArray()
+	for word in words:
+		if word in ["？","。"]:
+			units.append("_")
+		elif game.book.records.has(word) and Ruby.SYLLABLES.has(word):
+			for syllable in Ruby.SYLLABLES[word]:
+				units.append(syllable)
+		else:
+			for i in String(word).length():
+				units.append("?")
+	return " ".join(units)
+
+func _queue_check() -> void:
+	game._clear()
+	await PassportStage.move_to_waiting(game.art)
+	_run_beats(game.current.queue_check,_inspect_own_passport)
+
+func _inspect_own_passport() -> void:
+	game.lessons.start(game,"people",_step_forward)
+
+func _step_forward() -> void:
+	game._clear()
+	await PassportStage.move_to_counter(game.art)
+	game._queue_vocab(["你好","您","您好"],0,_passport_politeness)
 
 func _passport_politeness() -> void:
 	game._note("",content["passport_politeness_text_1"],_passport_greet)
@@ -18,10 +66,24 @@ func _passport_greet() -> void:
 
 func _passport_show_document() -> void:
 	game._clear()
-	await game.fade.cross(game._place_passport)
+	await game.fade.cross(_place_passport)
 	game._panel(Rect2(117,260,406,75))
 	game._label(game.book.route.arrival_steps.desk,Rect2(125,265,390,25),13)
-	game._button("Continue",Rect2(263,295,114,30),game._inspect_photo,true)
+	game._button("Continue",Rect2(263,295,114,30),_inspect_photo,true)
+
+func _place_passport() -> void:
+	document = PassportStage.place_document(game.art,game.ui,game.book.player_name)
+
+func _inspect_photo() -> void:
+	game.history.remember(game.ui)
+	await PassportStage.unfold_document(game.ui,document)
+	Passport.style_button(game._button("Continue",Rect2(263,273,114,28),_passport_origin,true),true)
+
+func _leave_desk() -> void:
+	game._clear()
+	await game.fade.cross(PassportStage.clear_desk.bind(game.art))
+	document = null
+	game._continue_after_passport_inspection()
 
 func _run_beats(beats: Array, done: Callable) -> void:
 	game.chapter.game = game
@@ -118,13 +180,13 @@ func _passport_region_reaction() -> void:
 		"TR":"Turkish","SA":"Saudi Arabian","AE":"Emirati","UA":"Ukrainian"
 	}
 	if region == "US" or not nationalities.has(region):
-		game._leave_desk()
+		_leave_desk()
 		return
 	var nationality: String = nationalities[region]
 	game._note("PASSPORT OFFICER",content["passport_region_reaction_text_1"]+nationality+".",_passport_region_followup)
 
 func _passport_region_followup() -> void:
-	game._note("",content["passport_region_followup_text_1"],game._leave_desk,"Continue",Color("#f3dfbd"))
+	game._note("",content["passport_region_followup_text_1"],_leave_desk,"Continue",Color("#f3dfbd"))
 
 func _collected_suitcase() -> void:
 	bag_prompt_id = game.book.begin_prompt()

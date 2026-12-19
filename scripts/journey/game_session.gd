@@ -45,10 +45,10 @@ var draft: Array = book.look.duplicate()
 var draft_name: String = book.player_name
 var selected := 0
 const Passport := preload("res://scripts/ui/passport.gd")
+const PassportStage := preload("res://scripts/chapter_01_arrival/passport_inspection_stage.gd")
 var passport: Passport
 const SceneFade := preload("res://scripts/ui/scene_fade.gd")
 @onready var fade: SceneFade = $Fade
-var inspecting := false
 var name_input: LineEdit
 var at_platform := false
 var rain_audio: AudioStreamPlayer
@@ -280,36 +280,8 @@ func _cycle(slot: int, amount: int) -> void:
 func _refresh_preview() -> void:
 	traveller_customisation._refresh_preview()
 
-func _inspection(reviewed: bool = false) -> void:
-	_clear()
-	_panel(Rect2(120,205,400,132))
-	_label("PASSPORT OFFICER → WOMAN IN FRONT",Rect2(130,211,380,18),12,MINT)
-	_ruby("你是哪国人？",Rect2(130,233,380,42),19,12,_queue_reading(["你","是","哪","国","人","？"]))
-	_label("Where are you from?" if reviewed else "",Rect2(130,276,380,22),13)
-	_button("Continue",Rect2(264,302,112,28),_queue_reply if reviewed else airport_encounters.queue_question_lesson.bind(_inspection.bind(true)),true)
-
-
-func _queue_reply(reviewed: bool = false) -> void:
-	_clear()
-	_panel(Rect2(120,205,400,132))
-	_label("WOMAN IN FRONT",Rect2(130,211,380,18),12,MINT)
-	_ruby("我是法国人。",Rect2(130,233,380,42),19,12,_queue_reading(["我","是","法国","人","。"]))
-	_label("I'm from France." if reviewed else "",Rect2(130,276,380,22),13)
-	_button("Continue",Rect2(264,302,112,28),_queue_check if reviewed else airport_encounters.queue_reply_lesson.bind(_queue_reply.bind(true)),true)
-
-
-func _queue_reading(words: Array) -> String:
-	var units := PackedStringArray()
-	for word in words:
-		if word in ["？","。"]:
-			units.append("_")
-		elif book.records.has(word) and Ruby.SYLLABLES.has(word):
-			for syllable in Ruby.SYLLABLES[word]:
-				units.append(syllable)
-		else:
-			for i in String(word).length():
-				units.append("?")
-	return " ".join(units)
+func _inspection() -> void:
+	airport_encounters.inspect_queue()
 
 
 func _queue_vocab(words: Array, index: int, next: Callable) -> void:
@@ -347,60 +319,7 @@ func _shi_example(next: Callable) -> void:
 
 
 
-func _queue_check() -> void:
-	_clear()
-	var line := create_tween()
-	line.tween_property(art.traffic,"queue_progress",1.0,1.2)
-	line.parallel().tween_property(art,"feet:y",art.location_point("NPCs/Waiting",Vector2(2096,275)).y,0.6)
-	await line.finished
-	chapter.game = self
-	chapter.run(current.queue_check,0,_inspect_own_passport)
-
-func _inspect_own_passport() -> void:
-	lessons.start(self,"people",_step_forward)
-
-func _step_forward() -> void:
-	_clear()
-	inspecting = true
-	var queue := create_tween()
-	queue.tween_property(art.traffic,"queue_progress",2.0,1.2)
-	queue.tween_property(art,"feet:y",art.location_point("NPCs/Counter",Vector2(2096,221)).y,.3)
-	await queue.finished
-	_queue_vocab(["你好","您","您好"],0,_passport_politeness)
-
-func _passport_politeness() -> void:
-	airport_encounters._passport_politeness()
-
-func _passport_greet() -> void:
-	airport_encounters._passport_greet()
-
-func _passport_show_document() -> void:
-	await airport_encounters._passport_show_document()
-
-func _place_passport() -> void:
-	art.desk = true
-	passport = Passport.new()
-	ui.add_child(passport)
-	passport.position = Vector2(-46,49)
-	passport.closed()
-	passport.identity(art.traveller,book.player_name)
-	create_tween().tween_property(passport,"position:y",35,.24)
-
-func _inspect_photo() -> void:
-	history.remember(ui)
-	for node in ui.get_children():
-		if node!=passport:
-			ui.remove_child(node)
-			node.queue_free()
-	create_tween().tween_property(passport,"position:x",76,.3)
-	Sound.play("page")
-	await passport.unfold(true)
-	Passport.style_button(_button("Continue",Rect2(263,273,114,28),_passport_origin,true),true)
-
-func _leave_desk() -> void:
-	_clear()
-	await fade.cross(func(): art.desk = false)
-	inspecting = false
+func _continue_after_passport_inspection() -> void:
 	# The greeting was completed before presenting the passport.
 	if current.source == "S03" and card == 0:
 		_next()
@@ -456,13 +375,7 @@ func _enter() -> void:
 		art.feet = art.location_point("SpawnPoints/JetBridge",art.feet)
 		art.face = 3
 	elif current.source=="S03":
-		art.traffic.queue_progress = 0
-		var line_end := art.location_point("NPCs/QueueEnd",Vector2(2096,325))
-		current.x = line_end.x
-		current.y = line_end.y
-		art.feet = art.location_point("SpawnPoints/Initial",Vector2(2096,566))
-		art.face = 2
-		current.objective = "Join the foreigners’ queue on the left"
+		PassportStage.join_queue(art,current)
 	elif current.source=="S04":
 		art.feet = art.location_point("SpawnPoints/InformationArrival",Vector2(2201,250))
 	elif current.source=="S05":
@@ -1019,22 +932,13 @@ func _return_to_cleared_passport() -> void:
 	# Backtracking never runs the passport exercise or increments the route stop.
 	current = book.route.stops[stop].duplicate()
 	card = current.cards.size()
-	art.room = "S03"
-	art.day.stage = ""
-	art.day.exits = []
-	art.day.npc = []
-	art.feet = art.location_point("SpawnPoints/FromMezzanine",Vector2(2184,201))
-	art.face = 0
+	PassportStage.return_from_mezzanine(art)
 	_show_cleared_passport()
 
 
 func _show_cleared_passport() -> void:
 	chapter.game = self
-	art.cleared = true
-	var point := art.location_point("Exits/ToMezzanine",Vector2(2184,168))
-	current.x = point.x
-	current.y = point.y
-	current.objective = "Head up into the arrivals hall"
+	PassportStage.mark_cleared(art,current)
 	_hud()
 
 
@@ -1418,27 +1322,6 @@ func _corridor_hud() -> void:
 
 func _inspect_hotel_door() -> void:
 	await hotel_journey._inspect_hotel_door()
-
-func _passport_origin() -> void:
-	airport_encounters._passport_origin()
-
-func _passport_origin_recall() -> void:
-	airport_encounters._passport_origin_recall()
-
-func _passport_origin_answer(correct: bool) -> void:
-	airport_encounters._passport_origin_answer(correct)
-
-func _passport_origin_reply() -> void:
-	airport_encounters._passport_origin_reply()
-
-func _passport_origin_feedback() -> void:
-	airport_encounters._passport_origin_feedback()
-
-func _passport_region_reaction() -> void:
-	airport_encounters._passport_region_reaction()
-
-func _passport_region_followup() -> void:
-	airport_encounters._passport_region_followup()
 
 func _collected_suitcase() -> void:
 	airport_encounters._collected_suitcase()
