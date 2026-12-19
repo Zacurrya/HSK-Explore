@@ -28,6 +28,8 @@ and save IDs are unchanged. See `tests/interaction_cues.gd` for proximity and
 anchor checks, `tests/objective_visibility.gd` for layer/occlusion checks, and
 `tests/walk_through_doors.gd` for keyboard and simulated-touch traversal.
 
+For the story reason behind an objective, see the [motivation audit](OBJECTIVE_MOTIVATION.md).
+
 ## Ordinary walk-through thresholds
 
 A marked physical doorway or continuing path changes rooms only when the

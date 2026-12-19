@@ -15,6 +15,8 @@ Reference this file when making art, content, code, or layout decisions for the 
 11. **Vocabulary pictures:** Every current and planned HSK 1 vocabulary item must map to a semantic picture in `assets/data/vocab_icons.json`. Reuse meaningful visual symbols for closely related words; add a new atlas tile when needed. Preserve illustration and icon cues on teaching cards and the vocabulary book, but hide any image that gives away the meaning on an assessment.
 12. **Native scene authoring:** Design and edit static levels and UI in the Godot editor. The saved scene or resource is authoritative. Do not generate layouts with scripts or recipes; validate the native scenes rather than regenerating them.
 
+13. **Give the player a reason first.** A player should be able to say “I’m doing this because…” without reading the objective card. Let a character ask for something, let the player notice a relevant clue, or let a real need arise (hunger, a missing bag, a promise). Establish it before or as the HUD changes. Don’t rely on a line heard only after reaching the target or on an optional NPC the player might miss. If the reason is already clear, don’t interrupt play to explain it again.
+
 ### Location text in the world
 
 Do not float an additional name over a landmark, guide, or objective. Keep necessary station, safety, location signs like those encountered in real life. Put other signage on plausible physical fixtures, Chinese first when

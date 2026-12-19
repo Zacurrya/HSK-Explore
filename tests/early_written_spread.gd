@@ -68,6 +68,8 @@ func _run()->void:
 	game._apply_saved_traveller()
 	game.chapter.game=game;game.chapter.active=true
 	game.chapter.enter("welcome",true)
+	if not game.walking:
+		game.get_viewport().gui_get_focus_owner().pressed.emit() # Acknowledge the arrival cue before driving this fixture.
 	# This guide's own conversation already taught these words on the ordinary route.
 	# Seed spoken-only knowledge to focus this fixture on the written ledger, and
 	# use the actual NPC interaction. Never provide a model or grade via a fixture.

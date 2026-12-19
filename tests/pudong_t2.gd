@@ -49,6 +49,8 @@ func _test() -> void:
 	Engine.time_scale = 4.0
 	for key in ["Escalator","Lift","Stairs"]:
 		game.chapter.enter("welcome")
+		if not game.walking:
+			game.get_viewport().gui_get_focus_owner().pressed.emit() # Acknowledge the arrival cue before driving this fixture.
 		assert(a.locations.authored_world_size()==Vector2(1280,512))
 		assert(a.traffic.people.size()==5)
 		assert(a.locations.nearby_fact(Vector2(647,217))!=null)
@@ -77,6 +79,8 @@ func _test() -> void:
 		assert(game._near())
 		print("Arrivals M → 2F via ",key," → passport hall: OK")
 	game.chapter.enter("claim")
+	if not game.walking:
+		game.get_viewport().gui_get_focus_owner().pressed.emit() # Acknowledge the arrival cue before driving this fixture.
 	assert(a.traffic.people.size()==4)
 	assert(a.locations.nearby_fact(Vector2(458,221))!=null)
 	walk_to(Vector2(game.current.x,game.current.y))

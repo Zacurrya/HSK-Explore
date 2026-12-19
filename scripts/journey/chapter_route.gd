@@ -347,7 +347,14 @@ func enter(id: String, restoring := false, from_previous := false) -> void:
 	elif game.is_scene_preview() or (id=="express" and previous_stop=="express_vestibule") or (id=="suzhou_station" and previous_stop in ["station_rank","suzhou_waiting_room","suzhou_information"]):
 		hud()
 	else:
-		run(data.get("intro",[]),0,hud)
+		var cue: Array = data.get("first_arrival",[])
+		if not cue.is_empty() and not game.book.file.get_value("arrival_cues",id,false):
+			game._note(cue[0],cue[1],func():
+				game.book.file.set_value("arrival_cues",id,true)
+				game.book.save()
+				run(data.get("intro",[]),0,hud))
+		else:
+			run(data.get("intro",[]),0,hud)
 
 func previous(id: String) -> String:
 	for key in stops:

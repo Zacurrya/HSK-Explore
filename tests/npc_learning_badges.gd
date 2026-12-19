@@ -48,6 +48,8 @@ func run() -> void:
 	g.book.memory_only=true;g.chapter.game=g;g.chapter.active=true
 	g.book.records.clear()
 	g.chapter.enter("welcome",true)
+	if not g.walking:
+		g.get_viewport().gui_get_focus_owner().pressed.emit() # Acknowledge the arrival cue before driving this fixture.
 	var actor=g.art.locations.dialogue_node("shanghai.story.welcome")
 	var bubble=actor.get_node("InteractionBubble") if actor.has_node("InteractionBubble") else g.art.locations.story_bubble(g.art.room,g.chapter.stage)
 	var at:Vector2=Vector2(g.current.x,g.current.y)

@@ -963,7 +963,7 @@
       ],
       [
         "message",
-        "Grandpa and I used to ride that ferry! Have you been across to Pudong yet?"
+        "Grandpa loved that ferry. Ask a passenger where to board for Pudong."
       ]
     ],
     "next": "bund_time"
@@ -1048,7 +1048,7 @@
       [
         "say",
         "STATION STAFF",
-        "Taking the Suzhou train? I’ll check your travel document here. Departures are upstairs. That traveller by gates 1A and 2A is holding her ticket upside down."
+        "Your papers are fine. A traveller just went up to 1A holding her ticket upside down. If you see her, could you help?"
       ],
       [
         "recall",
@@ -1118,7 +1118,7 @@
   "gate_pair": {
     "area": "day_rail",
     "room": "HONGQIAO  •  2F",
-    "objective": "Meet the visitor by gates 1A–2A",
+    "objective": "Help the traveller read her ticket",
     "target": [
       632,
       242
@@ -1153,7 +1153,7 @@
       [
         "say",
         "ANA",
-        "Thanks! My friend's meeting me at the metro. Those two by gates 3A and 4A thought they could board together. Now they're comparing their tickets."
+        "Thanks! My friend's meeting me at the metro. Would you help those two by 3A as well? They’re on different trains but think they share a gate."
       ],
       [
         "line",
@@ -1205,7 +1205,7 @@
   "gate_four": {
     "area": "day_rail",
     "room": "HONGQIAO  •  2F",
-    "objective": "Find the couple by gates 3A–4A",
+    "objective": "Help the couple check their gates",
     "target": [
       1160,
       242
@@ -3362,7 +3362,7 @@
   "bund_time": {
     "area": "day_bund",
     "room": "THE BUND • PROMENADE",
-    "objective": "Meet the visitor by the historic waterfront",
+    "objective": "Ask about the ferry to Pudong",
     "target": [
       980,
       252
@@ -3371,7 +3371,7 @@
       [
         "say",
         "VISITOR",
-        "I'm going to Pudong this afternoon. When are you going?"
+        "Pudong? I’m taking the ferry this afternoon too. When are you going?"
       ],
       [
         "words",
@@ -3455,7 +3455,7 @@
       [
         "say",
         "VISITOR",
-        "Grandpa took that ferry? You can see it come in from the river terrace before you buy your ticket."
+        "The pier’s past the river terrace. You can see the ferry come in from there."
       ],
       [
         "listen",
