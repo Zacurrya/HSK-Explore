@@ -170,6 +170,10 @@ func enter(id: String, restoring := false, from_previous := false) -> void:
 	resident={}
 	base_objective={}
 	var previous_stop := stage
+	# Resolve this shared location's story phase before mounting an actor or
+	# selecting a prompt, objective, spawn, or saved continuation.
+	if id==suzhou.WUMEN and game.book.file.get_value(suzhou.SAVE,"complete",false):
+		id=suzhou.AFTERGLOW
 	if id=="together":
 		game.book.file.set_value("visited_suzhou","reunited",true)
 	stage = id
