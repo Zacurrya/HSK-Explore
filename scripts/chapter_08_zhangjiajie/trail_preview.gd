@@ -15,6 +15,7 @@ const Ruby := preload("res://scripts/ui/pinyin_line.gd")
 const Motion := preload("res://scripts/chapter_08_zhangjiajie/trail_motion.gd")
 const TRAIL := "res://assets/data/chapter_08_zhangjiajie/trail.json"
 const GateHiker := preload("res://scripts/chapter_08_zhangjiajie/mei_gate.gd")
+const DepartureTrial := preload("res://scripts/ui/chapter_trial.gd")
 var gate_hiker: GateHiker
 const PHOTO := "zjj.mei.photo"
 const CAR_TIME := 4.25
@@ -63,11 +64,15 @@ func _ready() -> void:
 	var room := String(state.get("room","wulingyuan_south_gate"))
 	if not content.has(room) or not content[room] is Dictionary or not content[room].has("name"):room="wulingyuan_south_gate"
 	visit(room,false,state.get("spawn",""))
-	if state.has("feet") and motion.clear(state.feet):
-		traveller.position=state.feet
-		if places.current_key==LADDER:places.current.get_node("StairLife").place_party(traveller.position,motion)
-		frame_world()
-		find_active()
+	if state.has("feet"):
+		var feet: Vector2 = state.feet
+		if places.current_key==LADDER:
+			feet=places.current.saved_feet(feet,state.get("feet_layout",1))
+		if motion.clear(feet):
+			traveller.position=feet
+			if places.current_key==LADDER:places.current.get_node("StairLife").place_party(feet,motion)
+			frame_world()
+			find_active()
 	_save_place(true)
 
 func leave() -> void:
@@ -124,7 +129,9 @@ func visit(key:String, returning:bool, spawn:String = "") -> void:
 func _save_place(with_feet := false) -> void:
 	if not campaign or not is_instance_valid(places) or not is_instance_valid(places.current):return
 	var state := {"room":places.current_key,"origin":park_origin,"spawn":arriving}
-	if with_feet and mode=="walk":state.feet=traveller.position
+	if with_feet and mode=="walk":
+		state.feet=traveller.position
+		if places.current_key==LADDER:state.feet_layout=places.current.FEET_LAYOUT
 	Onward.remember(book,8,state)
 
 func _bind_resident() -> void:
@@ -359,9 +366,12 @@ func interact() -> void:
 			Onward.go(get_tree(),book,7)
 			return
 		if item.name=="Call" and _finished_mountain():
-			book.file.set_value(Onward.SECTION,"mountain_photo_trip",true)
-			_save_place(true)
-			Onward.begin_arrival(get_tree(),book,9)
+			if book.file.get_value(Onward.SECTION,"mountain_photo_trip",false):
+				_leave_for_chongqing()
+			else:
+				_save_place(true) # A quit between turns returns to the railing.
+				set_mode("resident")
+				DepartureTrial.new().start(self,book,"tianmen_farewell",_leave_for_chongqing)
 			return
 		if item.name in ["Next","Trip"] and not residents.item.is_empty():
 			plaque(String(residents.item.get("lead",residents.item.objective)))
@@ -557,3 +567,11 @@ func _resume_climb() -> void:
 	set_mode("walk")
 	frame_world()
 	find_active()
+
+func _leave_for_chongqing() -> void:
+	# Keep the rail landing for a later return from Chongqing, even if the
+	# last interaction was the farewell modal rather than free walking.
+	set_mode("walk")
+	book.file.set_value(Onward.SECTION,"mountain_photo_trip",true)
+	_save_place(true)
+	Onward.begin_arrival(get_tree(),book,9)

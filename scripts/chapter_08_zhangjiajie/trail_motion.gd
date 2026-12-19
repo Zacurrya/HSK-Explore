@@ -8,10 +8,14 @@ var terrain: TileMapLayer
 var obstacles: Array[Rect2]
 var facing := 0
 var stride := 0.0
+var room_to_terrain := Transform2D.IDENTITY
+var riser_layer := -1
 
 func setup(host, moving_actor: Node2D = null) -> void:
 	path.clear()
 	terrain = host.current.get_node("Environment/Footpath")
+	room_to_terrain = terrain.global_transform.affine_inverse()*host.current.global_transform
+	riser_layer = terrain.tile_set.get_custom_data_layer_by_name("risers")
 	obstacles.clear()
 	for fixture in host.current.get_node("Environment").get_children():
 		if fixture.has_meta("foot_obstacle"):
@@ -25,19 +29,24 @@ func setup(host, moving_actor: Node2D = null) -> void:
 	grid.offset = Vector2.ONE * CELL / 2
 	grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
 	grid.update()
+	grid.fill_solid_region(grid.region, true)
+	var terrain_to_room := room_to_terrain.affine_inverse()
+	var half := Vector2(terrain.tile_set.tile_size)*0.5
 	for tile in terrain.get_used_cells():
-		for i in 4:
-			for j in 4:
-				var id := tile * 4 + Vector2i(i, j)
-				grid.set_point_solid(id, not clear(grid.get_point_position(id)))
-	for y in grid.region.end.y:
-		for x in grid.region.end.x:
-			if terrain.get_cell_source_id(Vector2i(x/4,y/4)) < 0:
-				grid.set_point_solid(Vector2i(x,y))
+		var centre := terrain.map_to_local(tile)
+		# The native path layers are axis-aligned. Include every grid centre
+		# inside the authored tile's footprint, even on the longer grades.
+		var from := Vector2i(((terrain_to_room*(centre-half)-grid.offset)/CELL).ceil())
+		var to := Vector2i(((terrain_to_room*(centre+half)-grid.offset)/CELL).ceil())
+		for y in range(from.y,to.y):
+			for x in range(from.x,to.x):
+				var id := Vector2i(x,y)
+				if grid.is_in_boundsv(id):
+					grid.set_point_solid(id,not clear(grid.get_point_position(id)))
 
 func clear(at: Vector2) -> bool:
 	for test in [Vector2(-7, -4),Vector2(7, -4),Vector2(-7,4),Vector2(7,4)]:
-		if terrain.get_cell_source_id(terrain.local_to_map(at+test)) < 0:
+		if terrain.get_cell_source_id(terrain.local_to_map(room_to_terrain*(at+test))) < 0:
 			return false
 	for box in obstacles:
 		if box.has_point(at):
@@ -70,9 +79,15 @@ func travel(at: Vector2, target: Vector2, near_object: bool) -> bool:
 
 func step(actor: Node2D, axis: Vector2, delta: float) -> void:
 	var start := actor.position
-	var atlas := terrain.get_cell_atlas_coords(terrain.local_to_map(start))
+	var cell := terrain.local_to_map(room_to_terrain*start)
+	var atlas := terrain.get_cell_atlas_coords(cell)
 	var slow := atlas.y == 5 or (atlas.y == 1 and atlas.x in [8,9,10,11])
-	var budget := minf(.1,delta) * (103.0 if slow else 153.0)
+	var pace := 103.0 if slow else 153.0
+	if riser_layer>=0:
+		var tile := terrain.get_cell_tile_data(cell)
+		# In the side-on art the five-riser tiles are the steeper pitches.
+		if tile and tile.get_custom_data_by_layer_id(riser_layer)==5:pace=136.0
+	var budget := minf(.1,delta)*pace
 	if not axis.is_zero_approx():
 		path.clear()
 		axis = axis.normalized()

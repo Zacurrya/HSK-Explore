@@ -100,22 +100,22 @@ func ladder() -> void:
 	game.get_node("HUD/Skip").pressed.emit()
 	assert(game.mode=="walk" and not view.is_visible_in_tree())
 	approach(base)
-	assert(not game.motion.clear(Vector2(534,6030)) and not game.motion.clear(Vector2(746,6030)))
+	assert(not game.motion.clear(peak.saved_feet(Vector2(534,6030),1)) and not game.motion.clear(peak.saved_feet(Vector2(746,6030),1)))
 	# Each arrival can be reached on one uninterrupted hold, or turn off onto
 	# any of the five terraces. No stair is tied to frame count or key taps.
 	var before:int=0
 	for stop in [["Bay1","Grandpa"],["Bay2","Climber"],["Bay4","Sister"],["Bay6","Watcher"],["Bay8","Brother"],["Call","Mei"]]:
 		var target:Vector2=peak.get_node("Objectives/"+stop[0]).position
 		hold("ui_up")
-		for i in 400:
+		for i in 650:
 			game._process(.04)
 			var count:int=peak.climbed(actor.position)
 			assert(count>=before and count<=999)
 			before=count
-			if absf(actor.position.y-6020)<4:await shot("climbing")
-			if absf(actor.position.y-4910)<4:await shot("steep")
-			if absf(actor.position.y-3880)<4:await shot("mist")
-			if absf(actor.position.y-414)<4:await shot("threshold")
+			if absf(actor.position.y-peak.saved_feet(Vector2(640,6020),1).y)<4:await shot("climbing")
+			if absf(actor.position.y-peak.saved_feet(Vector2(640,4910),1).y)<4:await shot("steep")
+			if absf(actor.position.y-peak.saved_feet(Vector2(640,3880),1).y)<4:await shot("mist")
+			if absf(actor.position.y-peak.saved_feet(Vector2(640,414),1).y)<4:await shot("threshold")
 			if actor.position.y<=target.y:break
 		release("ui_up")
 		assert(absf(actor.position.y-target.y)<8,"Blocked on the ladder at "+str(actor.position))
@@ -159,7 +159,7 @@ func ladder() -> void:
 	game.advance()
 	# No teleports while walking down; returns through exactly the same flights.
 	hold("ui_down")
-	for i in 1200:
+	for i in 2400:
 		game._process(.04)
 		var count:int=peak.climbed(actor.position)
 		assert(count<=before)
@@ -297,14 +297,15 @@ func run() -> void:
 	await use("Exits/Trip","gate")
 	game.skip()
 	# Second ascent only uses taps in front of the player, inside the viewport.
-	for i in 60:
+	var top:float=game.places.current.saved_feet(Vector2(640,473),1).y
+	for i in 80:
 		var here:Vector2 = game.traveller.position
-		if here.y<=473:break
-		var next:=Vector2(640,maxf(410,here.y-140))
+		if here.y<=top:break
+		var next:=Vector2(640,maxf(top-40,here.y-140))
 		var screen:Vector2=next+game.get_node("World").position
 		assert(Rect2(Vector2.ZERO,game.size).has_point(screen))
 		approach(next)
-	assert(game.traveller.position.y<=473)
+	assert(game.traveller.position.y<=top)
 	await use("Objectives/Call","talk")
 	game.advance()
 	await use("Objectives/Descent","tianmen_ladder")

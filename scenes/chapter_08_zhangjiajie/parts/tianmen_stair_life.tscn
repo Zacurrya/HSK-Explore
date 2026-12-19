@@ -6,59 +6,61 @@
 script = ExtResource("life")
 [node name="Walkers" type="Node2D" parent="."]
 [node name="RedScarf" parent="Walkers" instance=ExtResource("hiker")]
-position = Vector2(586, 6030)
+position = Vector2(586, 8869)
 metadata/look = 0
 metadata/pace = 32.0
 [node name="Return" type="Marker2D" parent="Walkers/RedScarf"]
-position = Vector2(0,-1150)
+position = Vector2(0, -1725)
 [node name="Backpacker" parent="Walkers" instance=ExtResource("hiker")]
-position = Vector2(711, 4590)
+position = Vector2(711, 6709)
 metadata/look = 7
 metadata/pace = 40.0
 [node name="Return" type="Marker2D" parent="Walkers/Backpacker"]
-position = Vector2(0,1200)
+position = Vector2(0, 1800)
 [node name="PineJacket" parent="Walkers" instance=ExtResource("hiker")]
-position = Vector2(582, 4055)
+position = Vector2(582, 5906)
 metadata/look = 4
 metadata/pace = 36.0
 [node name="Return" type="Marker2D" parent="Walkers/PineJacket"]
-position = Vector2(0,-1090)
+position = Vector2(0, -1635)
 [node name="DayTripper" parent="Walkers" instance=ExtResource("hiker")]
-position = Vector2(706, 2660)
+position = Vector2(706, 3714)
 metadata/look = 5
 metadata/pace = 32.0
 [node name="Return" type="Marker2D" parent="Walkers/DayTripper"]
-position = Vector2(0,1450)
+position = Vector2(0, 2175)
 [node name="GreyJacket" parent="Walkers" instance=ExtResource("hiker")]
-position = Vector2(584, 2600)
+position = Vector2(584, 3724)
 metadata/look = 3
 metadata/pace = 44.0
 [node name="Return" type="Marker2D" parent="Walkers/GreyJacket"]
-position = Vector2(0,-1360)
+position = Vector2(0, -2040)
 [node name="LastFlight" parent="Walkers" instance=ExtResource("hiker")]
-position = Vector2(704, 570)
+position = Vector2(704, 679)
 metadata/look = 2
 metadata/pace = 31.0
 [node name="Return" type="Marker2D" parent="Walkers/LastFlight"]
-position = Vector2(0,1220)
+position = Vector2(0, 1830)
 [node name="BesidePlayer" type="Marker2D" parent="."]
 position = Vector2(33, -5)
+[node name="CaveApproach" type="Marker2D" parent="."]
+position = Vector2(640, 510)
 [node name="Wisps" type="Node2D" parent="."]
 [node name="LowerCurl" parent="Wisps" instance=ExtResource("cloud")]
-position = Vector2(643, 3998)
+position = Vector2(643, 5821)
 scale = Vector2(0.85,1.12)
 [node name="LowerShred" parent="Wisps" instance=ExtResource("cloud")]
-position = Vector2(568, 3900)
+position = Vector2(568, 5674)
 scale = Vector2(0.51,0.74)
 [node name="MiddleCurl" parent="Wisps" instance=ExtResource("cloud")]
-position = Vector2(658, 3140)
+position = Vector2(658, 4534)
 scale = Vector2(0.92,1.2)
 [node name="MiddleShred" parent="Wisps" instance=ExtResource("cloud")]
-position = Vector2(681, 3078)
+position = Vector2(681, 4441)
 scale = Vector2(0.43,0.62)
 [node name="UpperCurl" parent="Wisps" instance=ExtResource("cloud")]
-position = Vector2(625, 2390)
+position = Vector2(625, 3409)
 scale = Vector2(0.76,0.92)
 [node name="UpperShred" parent="Wisps" instance=ExtResource("cloud")]
-position = Vector2(699, 2288)
+position = Vector2(699, 3256)
 scale = Vector2(0.45,0.55)

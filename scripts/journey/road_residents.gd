@@ -20,6 +20,12 @@ static func load_data() -> void:
 			item.chapter=int(entry[0])
 			if item.has("skill"):_skills[item.skill]=item
 
+static func sentence_source(room: String, id: String) -> Dictionary:
+	load_data()
+	for entry: Dictionary in _rooms.get(room,[]):
+		if entry.id==id:return entry
+	return {}
+
 static func spoken_cleared(book,item:Dictionary) -> bool:
 	if book.file.get_value(RECORDS,item.id,false): return true
 	return item.get("recovery",false) and (not item.has("skill") or book.file.has_section_key("road_grammar_first_v1",item.skill)) and item.targets.all(func(w):return book.records.get(w,{}).get("hits",0)>0)

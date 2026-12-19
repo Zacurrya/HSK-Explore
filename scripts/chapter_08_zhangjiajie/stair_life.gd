@@ -14,6 +14,7 @@ var alongside := true
 var detour := PackedVector2Array()
 @onready var mei: Node2D = $"../NPCs/Mei"
 @onready var portrait: Sprite2D = mei.get_node("Sprite")
+@onready var cave_approach: Marker2D = $CaveApproach
 
 func _ready() -> void:
 	summit = mei.position
@@ -34,7 +35,7 @@ func _ready() -> void:
 
 func place_party(feet: Vector2, motion) -> void:
 	# One-time placement on entry or load. Never warp a companion during a climb.
-	alongside = feet.y > summit.y+210
+	alongside = feet.y >= cave_approach.position.y
 	mei.position = _side(feet,motion) if alongside else summit
 	mei.get_node("InteractionBubble").visible = not alongside
 	facing = 2 if alongside else 1
@@ -64,7 +65,7 @@ func _side(feet: Vector2, motion) -> Vector2:
 	return feet
 
 func _follow(feet: Vector2, delta: float, motion) -> void:
-	var target: Vector2 = summit if feet.y < summit.y+210 else _side(feet,motion)
+	var target: Vector2 = summit if feet.y < cave_approach.position.y else _side(feet,motion)
 	var before := mei.position
 	var stride := minf(delta,.1)*minf(215.0,140.0+before.distance_to(target)*.85)
 	var goal := target

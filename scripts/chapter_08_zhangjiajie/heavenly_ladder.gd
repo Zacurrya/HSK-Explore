@@ -1,6 +1,7 @@
 extends Node2D
 ## The artwork, not a timer or the traveller's total distance, defines the climb.
 ## Every tile across each flight carries the number of treads visible in that row.
+const FEET_LAYOUT := 2
 @onready var path: TileMapLayer = $Environment/Footpath
 var risers := PackedInt32Array()
 var below := PackedInt32Array()
@@ -25,3 +26,8 @@ func climbed(feet: Vector2) -> int:
 	var height := path.tile_set.tile_size.y
 	var through := 1.0 - fposmod(point.y,height)/height
 	return below[row] + floori(through*risers[row])
+
+func saved_feet(feet: Vector2, layout: int) -> Vector2:
+	# The original path put its untransformed cells directly in room space.
+	# Resolve that same tile and fraction along the row on the longer flight.
+	return to_local(path.to_global(feet)) if layout<FEET_LAYOUT else feet

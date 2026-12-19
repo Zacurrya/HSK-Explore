@@ -50,7 +50,9 @@ func answer() -> void:
 					var fields=panel.find_children("*","LineEdit",true,false)
 					assert(not fields.is_empty());fields[0].text_submitted.emit(panel.quiz_word)
 			"build":
-				for w in panel.item.answer:assert(button(panel,w),w)
+				# A review can replay the preceding practised frame; answer the
+				# sentence actually displayed, not this NPC's default text.
+				for w in panel.frame.answer:assert(button(panel,w),w)
 				assert(button(panel,"Check"))
 			_: assert(button(panel,"Continue"),str([panel.page,panel.item.id]))
 	steps+=1
@@ -83,6 +85,43 @@ func walk_gate(id:String) -> void:
 	var p:Node2D=game.places.current.get_node(id)
 	await trail_walk_to(p)
 	if game.room_fade.busy:await game.room_fade.get_tree().create_timer(.55).timeout
+func finish_tianmen_farewell() -> void:
+	var trial=game.get_node_or_null("ChapterTrial")
+	assert(is_instance_valid(trial),"The farewell opens only after the summit call")
+	var attempts:int=game.book.attempts
+	var original_book=game.book
+	var novice := Book.new()
+	novice.file.clear()
+	novice.records={}
+	assert(trial.Frames.turns(novice,"tianmen_farewell").is_empty(),"Never test unpractised language")
+	var bypass: Array[bool]=[]
+	trial.get_script().new().start(game,novice,"tianmen_farewell",func():bypass.append(true))
+	assert(bypass==[true],"Legacy saves with no eligible turns must be allowed to leave")
+	var seen:Array[String]=[]
+	while not trial.is_queued_for_deletion():
+		assert(button(trial,"Continue"))
+		seen.append(trial.exercise.id)
+		if seen.size()==1:
+			await shot("tianmen-summit-farewell")
+			var wrong: Array=trial.exercise.tiles.duplicate()
+			wrong.reverse()
+			for token in wrong:assert(button(trial,token),token)
+			assert(button(trial,"Check"))
+			assert(not original_book.file.has_section_key(trial.LEDGER,"tianmen_farewell:"+seen[-1]))
+			assert(button(trial,"Try again"))
+		for token in trial.exercise.tiles:assert(button(trial,token),token)
+		assert(button(trial,"Check"))
+		assert(original_book.file.get_value(trial.LEDGER,"tianmen_farewell:"+seen[-1],false))
+	assert(seen==["resident.yuanjiajie_ridge.Mei.1","resident.tianmen_ladder.Grandpa.2"])
+	assert(original_book.attempts==attempts,"The farewell does not double-grade vocabulary")
+func seed_farewell_practice() -> void:
+	# This route fixture begins at Wuhan with a near-empty dictionary. Replay
+	# the prior source ledger so the summit also sees a fully practised profile.
+	var sources:Array=JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/chapter_trials/tianmen_farewell.json"))
+	for source in sources:
+		var lesson:=Road.Residents.sentence_source(source.room,source.lesson)
+		for word in lesson.answer:game.book.learn(word)
+		game.book.record_sentence_practice(lesson.answer)
 func walk_to_service(action_key:String, caption:String) -> void:
 	assert(game.mode=="street" and game.verbs().get(action_key,"")==caption)
 	var spot:Vector2=game.anchor(action_key)
@@ -209,7 +248,9 @@ func _run() -> void:
 	assert(game.mode=="talk")
 	while game.mode=="talk":game.advance()
 	assert(game._finished_mountain() and Road.number(game.book)==8)
+	seed_farewell_practice()
 	await walk_gate("Objectives/Call")
+	await finish_tianmen_farewell()
 	await room_ready()
 	assert(game.chapter.stage=="arrival_liziba" and game.art.riding_moped)
 	assert(preload("res://tests/helpers/city_arrival_driver.gd").park(game))
