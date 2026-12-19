@@ -25,7 +25,7 @@ func _show() -> void:
 	game._clear()
 	game.answer = target
 	game._panel(Rect2(92,171,456,166))
-	var scope := "TYPE THE FULL MANDARIN PHRASE" if expected.size()>1 else ("FILL ONLY THE BLANK" if not context.is_empty() and "＿" in String(context[0]) else "TYPE ONE MANDARIN WORD OR EXPRESSION")
+	var scope := "TYPE THE FULL MANDARIN PHRASE" if expected.size()>1 else ("TRANSLATE" if not context.is_empty() and "＿" in String(context[0]) else "TYPE ONE MANDARIN WORD OR EXPRESSION")
 	game._label(scope,Rect2(105,177,430,19),11,game.MINT)
 	game._label(prompt,Rect2(105,197,430,41),13)
 	if not context.is_empty():

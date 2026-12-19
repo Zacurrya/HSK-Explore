@@ -1,6 +1,7 @@
 extends RefCounted
 ## vocabulary review; session owns persistent state and scene lifecycle.
 var game
+var translation_prompt := false
 var hint_pool: Array = [] # Optional authored distractors, always filtered by the learner’s vocabulary.
 const Listening := preload("res://scripts/ui/listening_card.gd")
 const PixelUI := preload("res://scripts/ui/pixel_ui.gd")
@@ -81,8 +82,12 @@ func _close_book() -> void:
 	else:
 		game._return_to_place()
 
-func _recall(word: String, prompt: String, done: Callable, question: Array = [], cancelled := Callable()) -> void:
+func translate_word(word:String, meaning:String, done:Callable) -> void:
+	_recall(word,"Type the Mandarin word for “%s”." % meaning,done,[],Callable(),true)
+
+func _recall(word: String, prompt: String, done: Callable, question: Array = [], cancelled := Callable(), translate := false) -> void:
 	hint_pool = []
+	translation_prompt = translate
 	if not game.book.words.has(word):
 		push_warning("Unknown recall target: "+word)
 		done.call()
@@ -90,7 +95,7 @@ func _recall(word: String, prompt: String, done: Callable, question: Array = [],
 	if not game.book.records.has(word):
 		# An interrupted lesson or legacy save should see the missing card,
 		# not have an invisible introduction immediately graded as a test.
-		var resume := _recall.bind(word,prompt,done,question,cancelled)
+		var resume := _recall.bind(word,prompt,done,question,cancelled,translate)
 		if game.book.route.particles.has(word):
 			resume = game._note.bind("",game.book.route.particles[word].rule,resume)
 		game._queue_vocab([word],0,resume)
@@ -110,7 +115,7 @@ func _recall(word: String, prompt: String, done: Callable, question: Array = [],
 	game.recall_prompt = prompt
 	present_prompt(prompt,question,_typed,func():
 		_choices()
-		_phone_back(cancelled))
+		_phone_back(cancelled),translate)
 	_phone_back(cancelled)
 
 func _phone_back(cancelled:Callable) -> void:
@@ -119,10 +124,10 @@ func _phone_back(cancelled:Callable) -> void:
 		back.accessibility_name="Return to phone"
 		back.tooltip_text="Return to phone"
 
-func present_prompt(prompt:String,question:Array,submit:Callable,hint:Callable) -> void:
+func present_prompt(prompt:String,question:Array,submit:Callable,hint:Callable,translate:=false) -> void:
 	var top = 188 if not question.is_empty() else 229
 	game._panel(Rect2(103,top,434,337-top))
-	game._label("FILL ONLY THE BLANK" if not question.is_empty() else "TYPE ONE MANDARIN WORD OR EXPRESSION",Rect2(112,top+5,416,18),11,MINT)
+	game._label("TRANSLATE" if translate or not question.is_empty() else "TYPE ONE MANDARIN WORD OR EXPRESSION",Rect2(112,top+5,416,18),11,MINT)
 	game._label(prompt,Rect2(112,top+23,416,36),13)
 	if not question.is_empty():
 		game._ruby(question[0],Rect2(116,245,408,40),19,12,question[1])
@@ -176,12 +181,14 @@ func _choices() -> void:
 	game.options = game.options.slice(0,2)
 	game.options.append(game.answer)
 	game.options.shuffle()
-	present_choices(game.book.words[game.answer][1],game.recall_question,game.options,func(w):_grade(w,true),game.recall_prompt)
+	present_choices(game.book.words[game.answer][1],game.recall_question,game.options,func(w):_grade(w,true),game.recall_prompt,translation_prompt)
 
-func present_choices(meaning:String,question:Array,options:Array,choose:Callable,prompt:="") -> void:
+func present_choices(meaning:String,question:Array,options:Array,choose:Callable,prompt:="",translate:=false) -> void:
 	if not question.is_empty():
-		game._frame("FILL IN THE BLANK",prompt.trim_prefix("Fill in the blank · "))
+		game._frame("TRANSLATE",prompt)
 		game._ruby(question[0],Rect2(65,225,510,39),17,11,question[1])
+	elif translate:
+		game._frame("TRANSLATE","Choose the Mandarin word for “%s”." % meaning)
 	else:
 		game._frame("CHOOSE THE WORD",meaning)
 	var buttons: Array[Button] = []
@@ -320,7 +327,7 @@ func _success_bubble(answer: Control, translation: String, under_voice := false)
 	fade.tween_callback(game.feedback.queue_free)
 
 func _fill_blank(word: String, sentence: Array, done: Callable) -> void:
-	_recall(word,"Fill in the blank · "+sentence[2],done,[sentence[0],sentence[1]])
+	_recall(word,"Type only the missing word: "+sentence[2],done,[sentence[0],sentence[1]])
 
 # Only restore a gap in a sentence actually attempted. Old saves stored
 # pre-rendered text with no token provenance; keep their lapse, not an unsafe gap.
@@ -341,7 +348,7 @@ func _practised_gap(word: String) -> Array:
 func _phone_lapse(word:String, finished:Callable, cancelled:Callable) -> void:
 	var sentence:=_practised_gap(word)
 	var prompt:="Type the Mandarin word for “%s”." % game.book.words[word][1]
-	_recall(word,prompt if sentence.is_empty() else "Fill in the blank · "+sentence[2],finished,[] if sentence.is_empty() else [sentence[0],sentence[1]],cancelled)
+	_recall(word,prompt if sentence.is_empty() else "Type only the missing word: "+sentence[2],finished,[] if sentence.is_empty() else [sentence[0],sentence[1]],cancelled)
 
 func _review_menu(word: String) -> void:
 	game._clear()

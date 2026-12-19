@@ -122,7 +122,7 @@ func _note(title: String, text: String, then: Callable, caption := "Continue", t
 	stack.add_child(footer)
 	var button: Button
 	if caption=="Back":
-		button = History.arrow(then)
+		button = History.arrow(then,"Back",true)
 		footer.add_child(button)
 	else:
 		game.history.attach(game.ui,panel,footer)

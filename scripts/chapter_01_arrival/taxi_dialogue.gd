@@ -90,9 +90,12 @@ func _taxi_question_sentence() -> void:
 	_taxi_sentence(content["language_question"][0],content["language_question"][1],content["language_question"][2],_taxi_name)
 
 func _taxi_name() -> void:
-	var line: Array = game.book.route.taxi.name
+	var question:Dictionary = game.book.route.taxi.name
 	game.current.source = game.book.route.taxi.source
-	game._recall(line[3],line[2],_taxi_name_sentence,line)
+	# Hear/see the driver's complete question first. Do not reuse it as a blank:
+	# the question itself contains the word the next card asks the player to recall.
+	game._night_dialogue("TAXI DRIVER",question.line,question.reading,question.tokens,
+		game.vocabulary_review.translate_word.bind(question.target,question.meaning,_taxi_name_sentence))
 
 func _taxi_name_sentence() -> void:
 	_taxi_sentence(content["name_question"][0],content["name_question"][1],content["name_question"][2],_taxi_reply)

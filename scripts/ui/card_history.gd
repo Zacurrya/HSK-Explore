@@ -10,7 +10,7 @@ var current: Control
 var focus: Control
 var index := 0
 
-static func arrow(handler: Callable, description := "Back") -> Button:
+static func arrow(handler: Callable, description := "Back", learning_card := false) -> Button:
 	var button := Button.new()
 	button.icon = ICON
 	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -23,8 +23,8 @@ static func arrow(handler: Callable, description := "Back") -> Button:
 	button.custom_minimum_size = Vector2(32,24)
 	button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	for state in ["normal","pressed","focus","hover"]:
-		var edge := Color("#627699") if state=="normal" else Color("#ffdc96")
-		var style := PixelUI.frame(Color("#253d60"),edge,4)
+		var edge := (PixelUI.CARD_EDGE if learning_card else Color("#627699")) if state=="normal" else Color("#ffdc96")
+		var style := PixelUI.frame(PixelUI.CARD_FILL if learning_card else Color("#253d60"),edge,4)
 		button.add_theme_stylebox_override(state,style)
 	button.pressed.connect(handler)
 	return button
@@ -33,7 +33,7 @@ func attach(ui: Control, panel: Control, footer: HBoxContainer = null) -> void:
 	active = true
 	if pages.is_empty():
 		return
-	var back := arrow(_open.bind(ui),"Previous text")
+	var back := arrow(_open.bind(ui),"Previous text",true)
 	if footer != null:
 		footer.add_child(back)
 		return
@@ -112,7 +112,7 @@ func _turn(step: int) -> void:
 		stack.add_child(label)
 	var row := HBoxContainer.new()
 	stack.add_child(row)
-	var previous := arrow(_turn.bind(-1),"Earlier")
+	var previous := arrow(_turn.bind(-1),"Earlier",true)
 	row.add_child(previous)
 	previous.disabled = index==0
 	previous.modulate.a = .35 if previous.disabled else 1.0

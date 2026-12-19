@@ -1,6 +1,8 @@
 extends RefCounted
 ## Small raster nine-patches keep the corners on the same grid at any card size.
 static var textures := {}
+const CARD_FILL := Color("#08090be8")
+const CARD_EDGE := Color("#81848e")
 
 static func frame(fill: Color, edge: Color, cut := 5, border := 1) -> StyleBoxTexture:
 	var key := [fill,edge,cut,border]
@@ -24,7 +26,7 @@ static func frame(fill: Color, edge: Color, cut := 5, border := 1) -> StyleBoxTe
 	return box
 
 static func card() -> StyleBoxTexture:
-	return frame(Color("#08090be8"),Color("#81848e"),7)
+	return frame(CARD_FILL,CARD_EDGE,7)
 
 static func primary(button: Button) -> void:
 	button.add_theme_font_size_override("font_size",11)
