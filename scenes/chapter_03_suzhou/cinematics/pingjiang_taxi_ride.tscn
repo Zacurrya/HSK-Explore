@@ -1,0 +1,107 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/chapter_03_suzhou/pingjiang_taxi_ride.gd" id="Ride"]
+[ext_resource type="Texture2D" path="res://assets/art/backgrounds/pingjiang_day.png" id="Sky"]
+[ext_resource type="Texture2D" path="res://assets/art/backgrounds/pingjiang_far_bank.png" id="Bank"]
+[ext_resource type="Texture2D" path="res://assets/art/tilesets/pingjiang_reach_water.png" id="Water"]
+[ext_resource type="Texture2D" path="res://assets/art/cinematics/suzhou/ride_road.png" id="Road"]
+[ext_resource type="Texture2D" path="res://assets/art/vehicles/shanghai_cab.png" id="Cab"]
+[ext_resource type="Texture2D" path="res://assets/art/cinematics/suzhou/ride_hedge.png" id="Hedge"]
+[ext_resource type="FontFile" path="res://assets/art/ui/fonts/pixelify_sans.ttf" id="Font"]
+
+[sub_resource type="Animation" id="AcrossTown"]
+resource_name = "journey"
+length = 5.2
+tracks/0/type = "value"
+tracks/0/path = NodePath("Street/Taxi:position")
+tracks/0/keys = {"times": PackedFloat32Array(0, 1.6, 3.8, 5.2), "transitions": PackedFloat32Array(0.8, 1, 0.75, 1), "update": 0, "values": [Vector2(-150, 200), Vector2(155, 200), Vector2(300, 200), Vector2(505, 200)]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Street/FarBank:position")
+tracks/1/keys = {"times": PackedFloat32Array(0, 5.2), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(0, 68), Vector2(-265, 68)]}
+tracks/2/type = "value"
+tracks/2/path = NodePath("Street/BridgeRoad:region_rect")
+tracks/2/keys = {"times": PackedFloat32Array(0, 5.2), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Rect2(0, 0, 640, 160), Rect2(668, 0, 640, 160)]}
+tracks/3/type = "value"
+tracks/3/path = NodePath("Street/NearVerge:region_rect")
+tracks/3/keys = {"times": PackedFloat32Array(0, 5.2), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Rect2(0, 0, 640, 58), Rect2(925, 0, 640, 58)]}
+tracks/4/type = "value"
+tracks/4/path = NodePath("Street/FilmFade:modulate")
+tracks/4/keys = {"times": PackedFloat32Array(0, 0.32, 4.9, 5.2), "transitions": PackedFloat32Array(1, 1, 1, 1), "update": 0, "values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]}
+
+[sub_resource type="AnimationLibrary" id="Films"]
+_data = {&"journey": SubResource("AcrossTown")}
+
+[node name="PingjiangTaxiRide" type="Control"]
+z_index = 5
+texture_filter = 1
+offset_right = 640.0
+offset_bottom = 360.0
+clip_contents = true
+script = ExtResource("Ride")
+
+[node name="Street" type="Node2D" parent="."]
+
+[node name="OpaqueSky" type="ColorRect" parent="Street"]
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.55, 0.78, 0.81, 1)
+
+[node name="Sky" type="Sprite2D" parent="Street"]
+texture = ExtResource("Sky")
+scale = Vector2(1,1.36)
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 640, 50)
+
+[node name="FarBank" type="Sprite2D" parent="Street"]
+position = Vector2(0, 68)
+texture = ExtResource("Bank")
+centered = false
+
+[node name="Canal" type="Sprite2D" parent="Street"]
+texture_repeat = 2
+position = Vector2(0, 148)
+texture = ExtResource("Water")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 640, 106)
+
+[node name="BridgeRoad" type="Sprite2D" parent="Street"]
+texture_repeat = 2
+position = Vector2(0, 200)
+texture = ExtResource("Road")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 640, 160)
+
+[node name="Taxi" type="Sprite2D" parent="Street"]
+position = Vector2(-150, 200)
+texture = ExtResource("Cab")
+centered = false
+
+[node name="NearVerge" type="Sprite2D" parent="Street"]
+texture_repeat = 2
+position = Vector2(0, 310)
+texture = ExtResource("Hedge")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 640, 58)
+
+[node name="FilmFade" type="ColorRect" parent="Street"]
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.025, 0.07, 0.09, 1)
+
+[node name="Skip" type="Button" parent="."]
+offset_left = 550.0
+offset_top = 302.0
+offset_right = 625.0
+offset_bottom = 345.0
+theme_override_fonts/font = ExtResource("Font")
+theme_override_font_sizes/font_size = 16
+text = "Skip"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("Films")}

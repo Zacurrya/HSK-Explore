@@ -113,7 +113,6 @@ func run() -> void:
 	mount()
 	for pt in [Vector2(567,491),Vector2(564,251),Vector2(980,254),Vector2(1272,336),Vector2(1280,536),Vector2(1269,744)]:
 		ride(pt)
-		assert(game.compass.waypoint.is_finite() and game.compass._clear_ray(game.bike.lanes,game.art.feet,game.compass.waypoint))
 		await snap("12_ride_%d_%d" % [pt.x,pt.y])
 	dismount("halfway")
 	assert(not game.bike.mounted)

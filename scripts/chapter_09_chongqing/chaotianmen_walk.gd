@@ -111,11 +111,11 @@ func _hud() -> void:
 	super()
 	if art.room!=DISTRICT:return
 	if _returned():
-		$HUD/Header/Goal.text = visit.goals.done
+		$HUD/Header.text = visit.goals.done
 	elif _carrying():
-		$HUD/Header/Goal.text = visit.goals.back
+		$HUD/Header.text = visit.goals.back
 	elif _asking():
-		$HUD/Header/Goal.text = visit.goals.out
+		$HUD/Header.text = visit.goals.out
 
 func use(key: String) -> void:
 	if art.room!=DISTRICT or not talkers.has(key):

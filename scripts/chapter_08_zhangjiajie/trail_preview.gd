@@ -1,5 +1,4 @@
 extends Control
-@onready var heading := $HUD/Header/GoalHeading
 ## Shared authored route. Only a deliberate Wuhan handoff enables campaign persistence.
 const Threshold := preload("res://scripts/shared/interaction/walkthrough_threshold.gd")
 @onready var room_fade = $RoomFade
@@ -102,8 +101,8 @@ func visit(key:String, returning:bool, spawn:String = "") -> void:
 		if key=="wulingyuan_south_gate":
 			points.append(places.current.get_node("SpawnPoints/Arrival"))
 		_save_place()
-	$HUD/Header/Name.text = "08   /   "+content[key].name
-	$HUD/Header/Goal.text = content[key].objective
+	$ObjectiveHUD/Header/Name.text = "08   /   "+content[key].name
+	$ObjectiveHUD/Header.text = content[key].objective
 	$Water.volume_db = -12 if key=="golden_whip_stream" else -23 if key in ["wulingyuan_south_gate","shuirao_simen"] else -65
 	$Wind.volume_db = -12 if key in ["yuanjiajie_ridge",LADDER] else -20
 	set_mode("walk")
@@ -147,7 +146,7 @@ func set_mode(value:String) -> void:
 	if note.visible:
 		var side := Control.PRESET_CENTER_TOP if summit else Control.PRESET_CENTER_BOTTOM
 		note.set_anchors_and_offsets_preset(side,Control.PRESET_MODE_KEEP_SIZE,9)
-	$HUD/Header.visible = mode=="walk"
+	$ObjectiveHUD/Header.visible = mode=="walk"
 	$HUD/Close.visible = mode=="walk"
 	action.visible = false
 	motion.path.clear()
@@ -226,18 +225,18 @@ func frame_world() -> void:
 		var goal:String = content[LADDER].progress % [height,total]
 		if height==total:
 			goal = content[LADDER].finish if book.encounter_completed(CALL) else content[LADDER].summit
-		$HUD/Header/Goal.text = goal
+		$ObjectiveHUD/Header.text = goal
 	$World.position = -origin
 	for layer in scenery:
 		layer.offset.x = roundf(origin.x*float(layer.get_meta("parallax")))
 	# Keep the higher cliff layers legible at the second overlook.
 	if places.current_key=="yuanjiajie_ridge":
-		$HUD/Header/Goal.text = content.done if book.encounter_completed(PHOTO) else content.yuanjiajie_ridge.objective
+		$ObjectiveHUD/Header.text = content.done if book.encounter_completed(PHOTO) else content.yuanjiajie_ridge.objective
 
 	if campaign:
-		if not residents.item.is_empty():$HUD/Header/Goal.text=residents.item.objective
-		elif places.current_key==LADDER and _finished_mountain():$HUD/Header/Goal.text=Onward.copy.ch8_done
-		elif places.current_key=="wulingyuan_south_gate" and not book.encounter_completed(PHOTO):$HUD/Header/Goal.text=content.wulingyuan_south_gate.next
+		if not residents.item.is_empty():$ObjectiveHUD/Header.text=residents.item.objective
+		elif places.current_key==LADDER and _finished_mountain():$ObjectiveHUD/Header.text=Onward.copy.ch8_done
+		elif places.current_key=="wulingyuan_south_gate" and not book.encounter_completed(PHOTO):$ObjectiveHUD/Header.text=content.wulingyuan_south_gate.next
 
 func available(point:Node2D) -> bool:
 	if campaign and point.name=="Arrival" and not can_return:return false
@@ -264,22 +263,10 @@ func find_active() -> void:
 		if dist < best:
 			active = p
 			best = dist
-	# The heading belongs to the current journal goal only: not every available
-	# detour, rest bay or exit. The action itself remains proximity-based.
-	var focus := "Exits/Next"
-	match places.current_key:
-		"wulingyuan_south_gate":focus = "Exits/Next" if book.encounter_completed("zjj.mei.gate") else "NPCs/Mei"
-		"yuanjiajie_ridge":focus = "Exits/Trip" if book.encounter_completed(PHOTO) else "Objectives/Photo"
-		"tianmen_ladder":focus = "Objectives/Descent" if book.encounter_completed(CALL) else "Objectives/Call"
-	var goal:Node2D = places.current.get_node_or_null(focus)
 	if campaign:
 		residents.prompt(traveller.position)
 		if is_instance_valid(residents.actor) and traveller.position.distance_to(residents.actor.position)<54:
 			active=residents.actor
-	if campaign and is_instance_valid(residents.actor):goal=residents.actor
-	elif campaign and places.current_key==LADDER and _finished_mountain():goal=places.current.get_node("Objectives/Call")
-	if goal!=null:heading.point(goal.position-traveller.position,active!=goal and available(goal))
-	else:heading.point(Vector2.ZERO,false)
 	action.visible = active != null
 	if active:
 		var verb := "Talk"

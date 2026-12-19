@@ -56,7 +56,7 @@ func _test() -> void:
 	assert(clerk.position.y > host.current.get_node("Environment/InformationCounter").position.y)
 	assert(clerk.get_node("InteractionBubble").global_position+clerk.get_node("InteractionBubble").interaction_offset==host.point("Objectives/suzhou_information",Vector2.ZERO))
 	host.select("day_station_rank")
-	assert(host.point("Objectives/station_rank",Vector2.ZERO) == Vector2(572,237))
+	assert(host.point("Objectives/station_rank",Vector2.ZERO) == Vector2(451,246))
 	assert(host.point("Exits/station_rank_suzhou_station",Vector2.ZERO) == Vector2(216,218))
 	assert(host.authored_world_size() == Vector2(640,360))
 	assert(host.current.has_node("Environment/PickupAwning"))

@@ -231,6 +231,7 @@ func enter(id: String, restoring := false, from_previous := false) -> void:
 	if data.has("after_stay") and (a.day.exits.is_empty() or (id=="ceramics_district" and game.book.file.get_value("book","potters_rested",false))):
 		game.current.objective = data.after_stay
 	var target: Vector2 = a.location_point(data.get("marker","Objectives/"+id),Vector2(game.current.x,game.current.y))
+	if id=="station_rank":target = arrival.boarding_point(game)
 	var stage_bubble = a.locations.story_bubble(a.room,id)
 	if stage_bubble != null and stage_bubble.story_stage==id:
 		target = a.locations.dialogue_position(stage_bubble)+stage_bubble.interaction_offset
@@ -359,6 +360,7 @@ func tao_intro_pending() -> bool:
 
 func story_target_available() -> bool:
 	if stage==fruit.STOP:return false
+	if stage=="station_rank":return not arrival.cab_called(game)
 	if game.art.room=="day_garden":
 		return not game.art.locations.current.walking
 	# The market and garden exits remain usable after Tao's one-time walk review.
@@ -474,6 +476,7 @@ func _walking_destination(marker: Marker2D) -> String:
 	if link=="cleared_passport":
 		# A scene-preview jump cannot grant passport clearance.
 		return link if not game.is_scene_preview() and game.stop<game.book.route.stops.size() and game.book.route.stops[game.stop].source=="S03" else ""
+	if stage==arrival.CURB and key=="CanalLane" and suzhou.visited("reunited"):return "together"
 	if not link.is_empty() and stops.has(link):return link
 	if stage==RAIN_SHELTER and key=="ToRoad":
 		return RAIN_DEPARTURE if _heard_shelter() else RAIN_APPROACH
@@ -593,7 +596,7 @@ func near_exit() -> String:
 
 func interact() -> void:
 	if arrival.near_cab(game):
-		arrival.travel(game,true)
+		arrival.ride(game)
 		return
 	if CityArrivals.interact(self) or RainMoped.interact(self):
 		return
@@ -650,6 +653,9 @@ func interact() -> void:
 		elif noodle_alley.ready(game):
 			noodle_alley.finish(self)
 		return
+	if stage==arrival.CURB and exit=="station_rank":
+		arrival.ride(game,true)
+		return
 	if exit=="locker":
 		arrival.locker(game)
 		return
@@ -690,7 +696,11 @@ func interact() -> void:
 		suzhou.at_wumen_crest()
 		return
 	if stage=="station_rank":
-		arrival.travel(game,false)
+		if arrival.at_rank(game) and not arrival.cab_called(game):arrival.book_taxi(game)
+		else:hud()
+		return
+	if stage==arrival.CURB:
+		hud() # Walk into the lane; an interaction cannot skip the approach.
 		return
 	if stage=="together":
 		if suzhou.ready():
@@ -782,6 +792,8 @@ func advance() -> void:
 		_transition(id)
 
 func _transition(id: String) -> void:
+	# First travel to the old town is boarding a real car, not a generic forward edge.
+	if stage=="station_rank" and id in [arrival.CURB,"south_end","together"]:return
 	if id=="wuhan_moped_departure" and not Onward.departing(game.book):return
 	if stage=="wuhan_moped_departure" and id=="road_hunan":
 		if not game.art.riding_moped or not Onward.departing(game.book) or is_instance_valid(station_arrival_view):return

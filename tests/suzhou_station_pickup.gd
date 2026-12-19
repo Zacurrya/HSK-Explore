@@ -58,6 +58,16 @@ func go():
 	await create_timer(.95).timeout
 	assert(g.chapter.stage=="station_rank")
 	await snap("exterior")
+	var before_words:Dictionary=g.book.records.duplicate(true)
+	var before_attempts:int=g.book.attempts
+	var door:Vector2=g.art.feet
+	g.art.feet=Vector2(572,237)
+	g._update_interaction()
+	assert(not g._near(),"East pavement is not a taxi or walk-through exit")
+	g._interact()
+	g.chapter._transition("south_end")
+	assert(g.walking and g.chapter.stage=="station_rank")
+	g.art.feet=door
 	g._phone()
 	g.ui.find_child("Taxi",true,false).pressed.emit()
 	press("Request car")
@@ -108,10 +118,57 @@ func go():
 		await key(KEY_E,true)
 		await key(KEY_E,false)
 	await create_timer(1.20).timeout
-	await snap("arrived")
-	press("Continue")
+	assert(is_instance_valid(g.chapter.station_arrival_view))
+	await snap("ride")
+	if OS.has_environment("PHONE_VIEW"):
+		await tap(g.chapter.station_arrival_view.get_node("Skip").get_global_rect().get_center())
+	else:
+		await create_timer(4.3).timeout
+	await create_timer(1.1).timeout
+	assert(g.walking and g.chapter.stage=="pingjiang_curb")
+	assert(g.art.feet==Vector2(128,263),str(g.art.feet))
+	assert(g.book.file.get_value("book","jiangnan")=="pingjiang_curb")
+	assert(not g.chapter.suzhou.visited("reunited"))
+	assert(g.book.records==before_words and g.book.attempts==before_attempts)
+	await snap("curb")
+	g.chapter.start(g)
+	assert(g.chapter.stage=="pingjiang_curb")
+	assert(g.art.feet==Vector2(128,263))
+	if OS.has_environment("PHONE_VIEW"):
+		Input.emulate_mouse_from_touch=false
+		await tap(Vector2(427,144))
+		for i in 1300:
+			g.player_motion.tick(1./60)
+			if g.fade.busy or not g.walking or g.chapter.stage!="pingjiang_curb":break
+	else:
+		await key(KEY_RIGHT,true)
+		for i in 500:
+			g.player_motion.tick(1./60)
+			if g.art.feet.x>=426:break
+		await key(KEY_RIGHT,false)
+		await snap("bridge")
+		await key(KEY_UP,true)
+		for i in 360:
+			g.player_motion.tick(1./60)
+			if g.fade.busy:break
+		await key(KEY_UP,false)
 	await create_timer(.95).timeout
-	assert(g.chapter.stage=="south_end")
+	assert(g.chapter.stage=="south_end",str([g.chapter.stage,g.art.feet,g.destination]))
+	assert(not g.chapter.suzhou.visited("reunited"))
+	await snap("east-bank")
+	# A legacy old-town checkpoint resumes without kidnapping the player.
+	g.chapter.enter("south_end",true)
+	assert(g.art.room=="day_pingjiang")
+	g.art.feet=Vector2(906,1264)
+	g._interact()
+	await create_timer(.95).timeout
+	assert(g.chapter.stage=="pingjiang_curb" and g.art.feet==Vector2(426,171))
+	g.art.feet=Vector2(53,265)
+	g._interact()
+	assert(is_instance_valid(g.chapter.station_arrival_view))
+	g.chapter.station_arrival_view.skip_shot()
+	await create_timer(1.2).timeout
+	assert(g.chapter.stage=="station_rank" and g.art.feet==Vector2(451,246))
 	assert(not g.chapter.arrival.cab_called(g))
 	unload_current_scene()
 	await create_timer(.3).timeout

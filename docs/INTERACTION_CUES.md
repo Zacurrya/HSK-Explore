@@ -1,37 +1,32 @@
 # Objective and interaction HUD
 
-The eight-direction tab belongs beside the **existing objective text**. It shows
-the bearing to one active walkable target, not a turn-by-turn route through
-walls. Entering reach hides the tab. Controls, reach, tap destinations, save
-flags and gates remain in the gameplay systems; the tab cannot intercept input.
-An available object or route gets one temporary action button: e.g. **Inspect
-chair**, **Use** or **Return**. On touch it is a button; on keyboard/controller it
-also shows the interaction key. There is no fixed legend or new footer.
+The upper-left walking card is a screen-space HUD. It never points at an
+objective, draws a compass or marks a destination in the world. Native HUD
+layers keep the card above every world prop and below full-screen fades and
+cinematics. It is non-interactive; all movement and action hit areas remain in
+the existing systems. An available nearby interaction still displays one
+temporary action button, with the usual keyboard/controller key and touch role.
 
-- Do not hang starbursts, door pictograms or beacons above world positions.
-  Put real station signs on their fixtures. Do not paint objective arrows into
-  the tiles. Use the active objective's authored approach, not its decoration's
-  or overhead label's position. Never infer semantics from translated text.
-- Keep orange story bubbles, blue/white encounters, boss score stars and
-  physical art/light details. Do not point out the correct train door in the
-  carriage-number test. Vocabulary fixtures and return gates keep their editor
-  anchors and eligibility rules even though the anchors have no world art.
-- Mountain exits / objectives use an **interaction** boolean metadata flag on
-  their Marker2D, distinct from non-interactive lift/summit geometry. Walking
-  near a valid target reveals the existing descriptive action; the small tab
-  follows only the journal goal. Never advertise the locked ridge day trip.
-- Chongqing streets already have path-aware orbit navigation. Do not add a
-  second compass. Liziba's station footer shows a bearing on single-onward-route stops.
-  Where there are several equal choices, its hint and real signs name them;
-  nearby verbs select the actual door or fixture.
-- When adding an object or a route, preserve accessibility names and ensure
-  only the action actually performed is described. Keep assessment answers
-  out of the HUD until they have been earned.
+Use the card for intent, progress or a clue that matters: reclaim a suitcase,
+meet someone at an identifiable landmark, learn a transport choice or bring a
+supper order to the cook. If the only instruction is to step through an obvious
+door or continue up the only staircase, omit the instruction rather than
+rewriting it. The compact location heading remains. NPC motivations belong in
+the scene, not only in this card.
 
-Test using separate clean user data folders. Run tests/interaction_cues.gd,
-the chapter traversal tests and tests/zhangjiajie_trail.gd. For screenshot
-comparisons, run tests/hud_cue_views.gd on a real display with PUDONG_TEST=1
-and SHOTS set to an existing absolute output directory.
+Retain native station wayfinding, ticket/route symbols, real signage, spoken
+turn guidance, orange story bubbles, optional white/blue speech, boss score
+stars and nearby interactions. No directions to an assessment answer. Never
+erase the underlying marker, collision thresholds, accessibility labels or
+prerequisites when retiring a HUD instruction.
+
+The scan covers arrival, Shanghai/Suzhou, the intercity moped and connected
+city route tables, Hangzhou to Wuhan, the independent Zhangjiajie walker, and
+Chongqing's street, rail and Chaotianmen controllers. The pass inventoried 273
+authored objective/goal strings across ten data files. The destination geometry
+and save IDs are unchanged. See `tests/interaction_cues.gd` for proximity and
+anchor checks, `tests/objective_visibility.gd` for layer/occlusion checks, and
+`tests/walk_through_doors.gd` for keyboard and simulated-touch traversal.
 
 ## Ordinary walk-through thresholds
 

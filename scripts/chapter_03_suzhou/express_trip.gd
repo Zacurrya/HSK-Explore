@@ -93,24 +93,15 @@ static func sync(game) -> void:
 	var objective := game.ui.get_node_or_null("Objective") as ObjectiveCard
 	if objective==null:
 		return
-	var target := "ToVestibule"
 	if game.art.express_seat!=Vector2.ZERO:
 		objective.text = "Seat 06D · Stand when you’re ready"
-		target = ""
 	elif game.art.room==VESTIBULE:
-		objective.text = "Take the suitcase from the rack" if not baggage(game) else "Leave the train for Suzhou Station"
-		target = "PlatformDoor" if baggage(game) else "Luggage"
+		objective.text = "" if baggage(game) else "Take the suitcase from the rack"
 	elif game.art.room==DINER:
-		target = "ToVestibule" if status(game,"meal_delivered") else ("Passenger" if status(game,"tray_ready") or not status(game,"family_asked") else "Server")
-		objective.text = {"ToVestibule":"Return to the vestibule when you're ready","Server":"Collect the order at the counter","Passenger":"Bring the tray back to the window table" if status(game,"tray_ready") else "A passenger by the window catches your eye"}[target]
+		objective.text = "" if status(game,"meal_delivered") else ("Bring the tray back to the window table" if status(game,"tray_ready") else ("Collect the order at the counter" if status(game,"family_asked") else "A passenger by the window catches your eye"))
 	else:
-		objective.text = "Take seat 06D or follow the aisle to the end of the car"
-		target = "ToVestibule" if game.book.file.get_value(GROUP,"seated",false) else "Seat"
-	# Compatible with the game's objective HUD. Do not attach floating beacons.
-	var heading := objective.get_node_or_null("GoalHeading")
-	if heading!=null:
-		var delta: Vector2 = game.art.location_point("Interactions/"+target,game.art.feet)-game.art.feet if target!="" else Vector2.ZERO
-		heading.point(delta,delta.length()>36)
+		objective.text = "" if game.book.file.get_value(GROUP,"seated",false) else "Your seat is 06D"
+
 
 static func enter(game, previous: String, restoring: bool) -> void:
 	game.art.express_seat = Vector2.ZERO

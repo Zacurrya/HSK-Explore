@@ -34,7 +34,6 @@ var bike := preload("res://scripts/chapter_09_chongqing/district_moped.gd").new(
 var road_destination := ""
 var last_road_district := ""
 var journey_stage := "clock"
-@onready var compass: Polygon2D = $HUD/Compass
 
 var scopes: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(Note))
 var markers := {}
@@ -378,7 +377,6 @@ func _process(dt: float) -> void:
 			frame_distance=0
 		frame()
 		bike.frame(self,dt)
-		compass.update_guide(self,input_nav,goal_key(),dt)
 		refresh()
 		if not pending.is_empty() and input_nav.path.is_empty():
 			var used := pending
@@ -769,18 +767,17 @@ func _hud() -> void:
 		goal = "Take Line 2 back to Liziba or return to the steps."
 	elif art.room=="cq_hongyadong_river" and saw_view:
 		goal = "Take the riverside steps to the old quay, or ride the lift to 11F."
-	$HUD/Header/Goal.text = inn.goal(self,goal)
+	$HUD/Header.text = inn.goal(self,goal)
 	if art.room==bike.ROAD:
 		var goal_title := {"to_clock":"the clock square","to_hongyadong":"Hongyadong","to_food_lane":"the food lane"}
 		var place:String=goal_title.get(road_destination,"your next stop")
-		$HUD/Header/Goal.text = ("Follow the green cycle track to %s. Park at a P sign." if bike.mounted else "Walk to %s or take your moped from its P bay.") % place
+		$HUD/Header.text = ("Follow the green cycle track to %s. Park at a P sign." if bike.mounted else "Walk to %s or take your moped from its P bay.") % place
 	if campaign:
-		if not residents.item.is_empty():$HUD/Header/Goal.text=residents.item.objective
+		if not residents.item.is_empty():$HUD/Header.text=residents.item.objective
 		_save_city()
 	stick.visible = touch
 	frame()
 	bike.frame(self,0.0)
-	compass.update_guide(self,bike.lanes if bike.mounted else nav,goal_key(),1.0)
 	refresh()
 
 func _drop_cards() -> void:
@@ -799,7 +796,6 @@ func _clear() -> void:
 	pending = ""
 	nav.path.clear()
 	bike.lanes.path.clear()
-	compass.hide()
 	action.hide()
 	stick.hide()
 

@@ -10,7 +10,7 @@ var voice_settings := ConfigFile.new()
 var previous_focus: Control
 signal chapter_shot_selected(chapter: int)
 
-const SUZHOU_STOPS := ["express","suzhou_station","station_rank","south_end","bridge","together","suzhou_market","suzhou_garden","suzhou_pond","suzhou_waiting_room","suzhou_information","panmen_quay","wumen_bridge","wumen_afterglow","panmen_help","panmen_office","panmen_yard_gate","suzhou_moped_shop"]
+const SUZHOU_STOPS := ["express","suzhou_station","station_rank","pingjiang_curb","south_end","bridge","together","suzhou_market","suzhou_garden","suzhou_pond","suzhou_waiting_room","suzhou_information","panmen_quay","wumen_bridge","wumen_afterglow","panmen_help","panmen_office","panmen_yard_gate","suzhou_moped_shop"]
 const MENU_DIR := "res://assets/art/backgrounds/chapter_menus/"
 # slug, place, shot title, contrast tint, highlight
 const SHOTS := [

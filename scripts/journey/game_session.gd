@@ -1,5 +1,4 @@
 extends Node2D
-const Cues := preload("res://scripts/journey/interaction_cues.gd")
 const PixelUI := preload("res://scripts/ui/pixel_ui.gd")
 const PreviewStrip := preload("res://scenes/ui/scene_preview_strip.tscn")
 const PreviewCatalog := preload("res://scripts/journey/scene_preview_catalog.gd")
@@ -33,7 +32,7 @@ var chapter := preload("res://scripts/journey/chapter_route.gd").new()
 @onready var interactions := preload("res://scripts/journey/interaction_controller.gd").new(self)
 const History := preload("res://scripts/ui/card_history.gd")
 var history := History.new()
-@onready var ui: Control = $Interface
+@onready var ui: Control = $InterfaceLayer/Interface
 @onready var music: AudioStreamPlayer = $Music
 const Traveller := preload("res://scripts/characters/traveller.gd")
 const COLORS := [
@@ -442,13 +441,11 @@ func _bubble_guide() -> void:
 	var icons := Control.new()
 	icons.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ui.add_child(icons)
-	var kinds := ["orange","blue","white","heading"]
+	var kinds := ["orange","blue","white","controls"]
 	icons.draw.connect(func():
 		for i in kinds.size():
 			var at := Vector2(143,132+i*35)
-			if kinds[i]=="heading":
-				Cues.paint(icons,at,0)
-			else:
+			if kinds[i]!="controls":
 				Art.draw_bubble(icons,at,kinds[i])
 	)
 	for i in kinds.size():

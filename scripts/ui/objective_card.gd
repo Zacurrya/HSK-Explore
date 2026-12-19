@@ -3,16 +3,17 @@ extends Panel
 ## Keep the card roughly the length of the short sentence, not the screen.
 @onready var place: Label = $Name
 @onready var goal: Label = $Goal
-@onready var bearing: Control = $GoalHeading
 var text: String:
 	get: return goal.text
-	set(value): goal.text = value
+	set(value):
+		if goal.text!=value:
+			goal.text = value
+			_layout()
 
 func _ready() -> void:
 	get_viewport().size_changed.connect(_layout)
 	goal.minimum_size_changed.connect(_layout)
 	place.minimum_size_changed.connect(_layout)
-	bearing.visibility_changed.connect(_layout)
 	_layout()
 
 func _safe_rect() -> Rect2:
@@ -36,14 +37,14 @@ func _layout() -> void:
 		safe.position -= parent_pos
 	var font := goal.get_theme_font("font")
 	var n := goal.get_theme_font_size("font_size")
-	var inset := 30.0 if bearing.visible else 9.0
+	var has_goal := not goal.text.strip_edges().is_empty()
+	goal.visible = has_goal
 	# Leave room for the scene list/phone in the top right in landscape.
 	var available := maxf(110, minf(386, safe.size.x - 240))
 	var line := font.get_string_size(goal.text,HORIZONTAL_ALIGNMENT_LEFT,-1,n).x
 	var title := place.get_theme_font("font").get_string_size(place.text,HORIZONTAL_ALIGNMENT_LEFT,-1,place.get_theme_font_size("font_size")).x
-	var width := ceilf(clampf(maxf(line+inset+10,title+19), minf(180,available),available))
+	var width := ceilf(clampf(maxf(line+19,title+19), minf(180,available),available))
 	position = (safe.position + Vector2(8,8)).round()
-	goal.offset_left = inset
 	size.x = width
 	# Label rewraps at native pixel size; all lines stay inside the backing.
-	size.y = ceilf(22+goal.get_minimum_size().y+6)
+	size.y = ceilf(22+goal.get_minimum_size().y+6) if has_goal else 22.0

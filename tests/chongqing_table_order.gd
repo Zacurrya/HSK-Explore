@@ -72,7 +72,7 @@ func run() -> void:
 		quit()
 		return
 	serving(false,false)
-	assert(game.active==Side and game.action.visible and game.goal_key().is_empty() and not game.compass.visible)
+	assert(game.active==Side and game.action.visible and game.goal_key().is_empty() and not game.has_node("HUD/Compass"))
 	var records:Dictionary=game.book.records.duplicate(true)
 	focus_table(Side)
 	await hit(button("Two portions"))
