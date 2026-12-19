@@ -1,6 +1,8 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/journey/interaction_bubble.gd" id="1"]
+
+[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="2_count_font"]
 
 [node name="InteractionBubble" type="Node2D"]
 z_index = 30
@@ -27,3 +29,27 @@ color = Color(0.094, 0.141, 0.239, 1)
 [node name="Dot3" type="Polygon2D" parent="."]
 polygon = PackedVector2Array(4, -1, 6, -1, 6, 1, 4, 1)
 color = Color(0.094, 0.141, 0.239, 1)
+
+[node name="WideFill" type="Polygon2D" parent="."]
+visible = false
+polygon = PackedVector2Array(-20, -5, -17, -8, 17, -8, 20, -5, 20, 4, 17, 7, 0, 7, -5, 11, -5, 7, -17, 7, -20, 4)
+
+[node name="WideOutline" type="Line2D" parent="."]
+visible = false
+points = PackedVector2Array(-20, -5, -17, -8, 17, -8, 20, -5, 20, 4, 17, 7, 0, 7, -5, 11, -5, 7, -17, 7, -20, 4)
+closed = true
+width = 1.0
+default_color = Color(0.094, 0.141, 0.239, 1)
+
+[node name="LearningCount" type="Label" parent="."]
+visible = false
+offset_left = -20.0
+offset_top = -9.0
+offset_right = 20.0
+offset_bottom = 8.0
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("2_count_font")
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.094, 0.141, 0.239, 1)
+horizontal_alignment = 1
+vertical_alignment = 1

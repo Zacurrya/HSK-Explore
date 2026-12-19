@@ -86,3 +86,19 @@ activity continues to use its own interaction position.
 guesthouse host and the Jiaochangkou courier, still inside the speakers' real
 radius but outside the old waypoint radius. It exercises one E press or the
 simulated touch action; use `RESIDENT_TOUCH=1` for touch and an isolated profile.
+
+## Numbers in NPC bubbles
+
+A numbered bubble shows how many **new words and grammar rules** that speaker
+offers on this visit, not the number of lines, questions, XP, or written drills.
+The standard dots remain for an ordinary chat, review, or written-only catch-up.
+An offered spoken word is counted once, including previously unseen parts
+actually taught by the same sequence. The label changes from e.g. 3 to 三 only
+when the player has studied those **written** glyphs. Opening a room awards
+nothing.
+
+Keep introductions in authored word beats. If a dialogue line explicitly
+teaches a reusable grammar point, give its existing `say` beat a fourth
+element, `{"teaches_rule":"time-before-action"}`, reusing the canonical
+skill key wherever possible. Do not tag ordinary dialogue or quizzes. The
+same identifier records actual model presentation without grading the player.

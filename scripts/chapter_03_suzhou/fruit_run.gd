@@ -58,8 +58,10 @@ func talk(game, who: String) -> void:
 		else:
 			review(game)
 
+const FRUIT_TARGETS := ["水果","苹果"]
+
 func _teach(game) -> void:
-	game._queue_vocab(["水果","苹果"],0,func():
+	game._queue_vocab(FRUIT_TARGETS,0,func():
 		mark(game,"started")
 		game._note(lines.seller,lines.order,game.chapter.hud))
 

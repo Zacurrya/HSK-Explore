@@ -101,6 +101,7 @@ func bind(book,room:String,root:Node2D) -> void:
 			bubble.queue_free()
 		else:
 			bubble.kind = prior_kind
+			bubble.set_learning_count("")
 			bubble.set_prompt(false)
 	bubble=null
 	actor=null
@@ -117,6 +118,7 @@ func bind(book,room:String,root:Node2D) -> void:
 		bubble.position=Vector2(0,-58)
 		actor.add_child(bubble)
 		temporary=true
+	bubble.set_learning_count(Residents.learning_label(book,item))
 	prior_kind=bubble.kind
 	bubble.kind="orange"
 

@@ -85,6 +85,24 @@ func learn(word: String) -> void:
 		records[word] = {"level":0, "due":0, "hits":0, "places":[], "review_after":attempts+2}
 		save()
 
+# Spoken grammar exposure is not a grade or a requirement. Keep the existing
+# road scheduler signals compatible with old saves; on new saves distinguish
+# scheduling an unavailable model from actually seeing its explanation.
+const GRAMMAR_MODELS := "grammar_models_seen_v1"
+const MODEL_PENDING := "road_skill_model_pending_v1"
+func has_seen_rule(key: String) -> bool:
+	return file.get_value(GRAMMAR_MODELS,key,false) or (file.get_value("road_skill_met_v1",key,false) and not file.get_value(MODEL_PENDING,key,false))
+
+func schedule_road_skill(key: String) -> void:
+	if not has_seen_rule(key): file.set_value(MODEL_PENDING,key,true)
+	file.set_value("road_skill_met_v1",key,true)
+
+func view_grammar_rule(key: String) -> void:
+	if key.is_empty() or file.get_value(GRAMMAR_MODELS,key,false): return
+	if file.has_section_key(MODEL_PENDING,key): file.erase_section_key(MODEL_PENDING,key)
+	file.set_value(GRAMMAR_MODELS,key,true)
+	save()
+
 func record_chapter_answer(correct: bool, prompt_id := 0) -> void:
 	if prompt_id>0:
 		if _graded_prompts.has(prompt_id):

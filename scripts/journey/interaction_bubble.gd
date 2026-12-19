@@ -17,6 +17,13 @@ extends Node2D
 @export var interaction_radius := 42.0
 const COLORS := {"white":Color("#fff8e3"),"blue":Color("#83cfff"),"orange":Color("#ffb15f")}
 
+var _learning_count := ""
+
+func set_learning_count(value: String) -> void:
+	if _learning_count != value:
+		_learning_count = value
+		_refresh()
+
 func _ready() -> void:
 	_refresh()
 	if not Engine.is_editor_hint():
@@ -26,13 +33,26 @@ func _refresh() -> void:
 	var fill := get_node_or_null("Fill") as Polygon2D
 	if fill != null:
 		fill.color = COLORS.get(kind,Color.WHITE)
-		for part in ["Fill","Outline","Dot1","Dot2","Dot3"]:
-			get_node(part).visible = vocabulary_word.is_empty()
+		var label := get_node_or_null("LearningCount") as Label
+		var numbered := not _learning_count.is_empty() and vocabulary_word.is_empty()
+		var wide := numbered and _learning_count.length() >= 2 and not _learning_count.is_valid_int()
+		var wide_fill := get_node_or_null("WideFill") as Polygon2D
+		if wide_fill:
+			wide_fill.color = fill.color
+			wide_fill.visible = wide
+			get_node("WideOutline").visible = wide
+		if label:
+			label.text = _learning_count
+			label.visible = numbered
+		for part in ["Dot1","Dot2","Dot3"]:
+			get_node(part).visible = vocabulary_word.is_empty() and not numbered
+		for part in ["Fill","Outline"]:
+			get_node(part).visible = vocabulary_word.is_empty() and not wide
 		queue_redraw()
 
 func set_prompt(enabled: bool, active := true, color_kind := "") -> void:
 	visible = enabled
-	if not color_kind.is_empty():
+	if not color_kind.is_empty() and color_kind != kind:
 		kind = color_kind
 	modulate = Color.WHITE if active else Color(0.91,0.91,0.91,1)
 

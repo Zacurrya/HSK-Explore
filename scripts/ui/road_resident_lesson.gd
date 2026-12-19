@@ -83,20 +83,25 @@ func _study() -> void:
 func _all_known(tokens:Array) -> bool:
 	return tokens.all(func(t):return book.records.has(t) and book.words.has(t))
 
+## Shared by the read-only NPC preview and the actual lesson. On migrated saves
+## an eligible earlier frame can replace this speaker's own model.
+static func rules_in(details: Dictionary) -> Array:
+	var keys: Array = details.get("teaches_rules",[]).duplicate()
+	if details.has("skill") and details.skill not in keys: keys.append(details.skill)
+	return keys
+
+static func display_frame(progress, own: Dictionary, library: Dictionary, available: Callable) -> Dictionary:
+	var ready: bool = own.has("skill") and own.model.all(available) and own.answer.all(available) and not progress.file.has_section_key("road_grammar_first_v1",own.skill)
+	if not ready:
+		for key in library:
+			var prior: Dictionary = library[key]
+			if (progress.file.get_value("road_skill_met_v1",key,false) or own.get("skill","") == key) and not progress.file.has_section_key("road_grammar_first_v1",key) and prior.model.all(available) and prior.answer.all(available):
+				return prior
+	return own
+
 func _model() -> void:
-	# Unseen prerequisite words must not become quizzes on a migrated save.
-	frame=item
-	if item.has("skill"):book.file.set_value("road_skill_met_v1",item.skill,true)
-	# On older saves a frame may have been heard before its prerequisite words.
-	# Revisit one eligible *earlier* frame here instead of testing unseen words or
-	# silently losing the grammar. The change of speaker is explicit in the notebook.
-	var own_ready:bool=item.has("skill") and _all_known(item.model) and _all_known(item.answer) and not book.file.has_section_key("road_grammar_first_v1",item.skill)
-	if not own_ready:
-		for key in skill_library:
-			var prior:Dictionary=skill_library[key]
-			if book.file.get_value("road_skill_met_v1",key,false) and not book.file.has_section_key("road_grammar_first_v1",key) and _all_known(prior.model) and _all_known(prior.answer):
-				frame=prior
-				break
+	if item.has("skill"): book.schedule_road_skill(item.skill)
+	frame = display_frame(book,item,skill_library,func(term): return book.records.has(term) and book.words.has(term))
 	if frame.model.is_empty() or not _all_known(frame.model):
 		_quiz_next();return
 	page="model"
@@ -104,7 +109,9 @@ func _model() -> void:
 	var next:=_quiz_next
 	if not String(frame.rule).is_empty():
 		var worked_example:Array=["".join(frame.model),_reading_for(frame.model),frame.gloss]
-		next=cards._note.bind("Grammar in use",frame.rule,_quiz_next,"Continue",PAPER,[],Callable(),worked_example)
+		next=func():
+			for key in rules_in(frame): book.view_grammar_rule(key)
+			cards._note("Grammar in use",frame.rule,_quiz_next,"Continue",PAPER,[],Callable(),worked_example)
 	LessonCards.present_dialogue(self,item.speaker if frame.id==item.id else "Travel notes · "+frame.speaker,
 		frame.model,{"line":"".join(frame.model)},frame.get("literal",""),frame.gloss,next,book.words)
 

@@ -8,6 +8,8 @@ static func dispatch(game, beat: Array, next: Callable) -> bool:
 	match beat[0]:
 		"thought": game._note("",beat[1],next,"Continue",game.THOUGHT,beat[2] if beat.size()>2 else [])
 		"say":
+			if beat.size() > 3 and beat[3] is Dictionary and beat[3].has("teaches_rule"):
+				game.book.view_grammar_rule(beat[3].teaches_rule)
 			game._note(beat[1],beat[2],next)
 			Cards.speech(game,beat[2],Rect2(491,241,29,26))
 		"words": game._queue_vocab(beat.slice(1),0,next)
@@ -24,7 +26,9 @@ static func dispatch(game, beat: Array, next: Callable) -> bool:
 				var cue: Dictionary = game.book.route.line_support[beat[5]]
 				if not game.book.records.has(cue.word):
 					var model := Cards.dialogue.bind(game,beat,next)
-					game._queue_vocab([cue.word],0,game._note.bind(beat[1],cue.rule,model))
+					game._queue_vocab([cue.word],0,func():
+						if cue.has("teaches_rule"): game.book.view_grammar_rule(cue.teaches_rule)
+						game._note(beat[1],cue.rule,model))
 					return true
 			Cards.dialogue(game,beat,next)
 		"reading_stop": preload("res://scripts/ui/early_written_lesson.gd").start(game,beat[1],next)

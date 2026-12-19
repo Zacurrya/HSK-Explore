@@ -358,6 +358,7 @@ func _queue_vocab(words: Array, index: int, next: Callable) -> void:
 
 
 func _shi_example(next: Callable) -> void:
+	book.view_grammar_rule("noun-clause-shi")
 	_clear()
 	_panel(Rect2(96,180,448,157))
 	_label("Use shì to identify someone or something.",Rect2(108,188,424,30),13)
@@ -517,6 +518,7 @@ func _enter() -> void:
 	_hud()
 
 func _hud() -> void:
+	preload("res://scripts/journey/npc_learning_prompts.gd").refresh(self)
 	words_since_recall.clear()
 	_clear()
 	history.pages.clear()
@@ -807,6 +809,8 @@ func _literal(value: String, y: int) -> void:
 	_label(value,Rect2(65,y,510,21),12,MINT)
 
 func _particle(word: String) -> void:
+	var key: String = {"的":"attributive-de","吗":"question-ma"}.get(word,"")
+	if not key.is_empty(): book.view_grammar_rule(key)
 	var lesson: Dictionary = book.route.particles[word]
 	_note(lesson.title,lesson.rule,_example.bind(word),"Example")
 

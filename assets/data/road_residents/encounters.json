@@ -147,6 +147,7 @@
 		},
 		{
 			"id": "resident.hangzhou_guesthouse.host_grandma.4",
+			"teaches_rules": ["close-relative-de"],
 			"room": "hangzhou_guesthouse",
 			"actor": "NPCs/host_grandma",
 			"speaker": "Grandma Sun",
@@ -276,6 +277,7 @@
 		},
 		{
 			"id": "resident.west_lake_walk.boat_visitor.4",
+			"teaches_rules": ["result-see", "completed-le"],
 			"room": "west_lake_walk",
 			"actor": "NPCs/boat_visitor",
 			"speaker": "Boat passenger",
@@ -382,6 +384,7 @@
 		},
 		{
 			"id": "resident.longjing_tea_village.tea_picker.5",
+			"teaches_rules": ["like-action"],
 			"room": "longjing_tea_village",
 			"actor": "NPCs/tea_picker",
 			"speaker": "Tea picker",
@@ -413,6 +416,7 @@
 		},
 		{
 			"id": "resident.longjing_tea_village.shopkeeper.6",
+			"teaches_rules": ["question-position"],
 			"room": "longjing_tea_village",
 			"actor": "NPCs/shopkeeper",
 			"speaker": "Village shopkeeper",
@@ -830,6 +834,7 @@
 		},
 		{
 			"id": "resident.huangshan_shelter.unwell_guest.3",
+			"teaches_rules": ["change-le", "negative-completed"],
 			"room": "huangshan_shelter",
 			"actor": "NPCs/unwell_guest",
 			"speaker": "Unwell Guest",
@@ -993,6 +998,7 @@
 		},
 		{
 			"id": "resident.huangshan_clinic.clinic_receptionist.3",
+			"teaches_rules": ["age-predicate", "question-position"],
 			"room": "huangshan_clinic",
 			"actor": "NPCs/clinic_receptionist",
 			"speaker": "Clinic receptionist",
@@ -1228,6 +1234,7 @@
 		},
 		{
 			"id": "resident.ceramics_district.delivery_driver.4",
+			"teaches_rules": ["transport-zuo"],
 			"room": "ceramics_district",
 			"actor": "NPCs/delivery_driver",
 			"speaker": "Delivery driver",
@@ -1323,6 +1330,7 @@
 		},
 		{
 			"id": "resident.porcelain_workshop.tool_keeper.3",
+			"teaches_rules": ["location-phrases"],
 			"room": "porcelain_workshop",
 			"actor": "NPCs/tool_keeper",
 			"speaker": "Xie Jun",
@@ -1450,6 +1458,7 @@
 		},
 		{
 			"id": "resident.porcelain_showroom.family_customer.3",
+			"teaches_rules": ["plural-men"],
 			"room": "porcelain_showroom",
 			"actor": "NPCs/family_customer",
 			"speaker": "Catalogue customer",
@@ -1539,6 +1548,7 @@
 		},
 		{
 			"id": "resident.jingdezhen_lunch_shop.lunch_cook.3",
+			"teaches_rules": ["time-before-action", "progressive"],
 			"room": "jingdezhen_lunch_shop",
 			"actor": "NPCs/lunch_cook",
 			"speaker": "Jiang Feng",
@@ -1575,6 +1585,7 @@
 		},
 		{
 			"id": "resident.jingdezhen_lunch_shop.lunch_cook.4",
+			"teaches_rules": ["location-adverbial"],
 			"room": "jingdezhen_lunch_shop",
 			"actor": "NPCs/lunch_cook",
 			"speaker": "Lunch cook",
@@ -1898,6 +1909,7 @@
 		},
 		{
 			"id": "resident.optics_valley_skybridge.viewpoint_visitor.3",
+			"teaches_rules": ["time-large-to-small"],
 			"room": "optics_valley_skybridge",
 			"actor": "NPCs/viewpoint_visitor",
 			"speaker": "Visitor by the rail",
@@ -2113,6 +2125,7 @@
 		},
 		{
 			"id": "resident.dream_plaza_upper_gallery.bookshop_assistant.4",
+			"teaches_rules": ["attributive-de", "close-relative-de"],
 			"room": "dream_plaza_upper_gallery",
 			"actor": "NPCs/bookshop_assistant",
 			"speaker": "Bookseller",
@@ -2319,6 +2332,7 @@
 		},
 		{
 			"id": "resident.wulingyuan_south_gate.Hiker.3",
+			"teaches_rules": ["time-before-action"],
 			"room": "wulingyuan_south_gate",
 			"actor": "NPCs/Hiker",
 			"speaker": "Early hiker",
@@ -2414,6 +2428,7 @@
 		},
 		{
 			"id": "resident.golden_whip_stream.Photographer.2",
+			"teaches_rules": ["close-relative-de"],
 			"room": "golden_whip_stream",
 			"actor": "NPCs/Photographer",
 			"speaker": "Family photographer",
@@ -2444,6 +2459,7 @@
 		},
 		{
 			"id": "resident.golden_whip_stream.Mei.3",
+			"teaches_rules": ["small-quantity"],
 			"room": "golden_whip_stream",
 			"actor": "NPCs/Mei",
 			"speaker": "Mei",
@@ -2476,6 +2492,7 @@
 		},
 		{
 			"id": "resident.golden_whip_stream.Photographer.4",
+			"teaches_rules": ["plural-men", "coordination"],
 			"room": "golden_whip_stream",
 			"actor": "NPCs/Photographer",
 			"speaker": "Stream photographer",
@@ -2511,6 +2528,7 @@
 	"shuirao_simen": [
 		{
 			"id": "resident.shuirao_simen.Driver.1",
+			"teaches_rules": ["clock-hour-minute"],
 			"room": "shuirao_simen",
 			"actor": "NPCs/Driver",
 			"speaker": "Shuttle driver",
@@ -2543,6 +2561,7 @@
 		},
 		{
 			"id": "resident.shuirao_simen.Traveller.2",
+			"teaches_rules": ["time-before-action"],
 			"room": "shuirao_simen",
 			"actor": "NPCs/Traveller",
 			"speaker": "Waiting traveller",
@@ -2936,6 +2955,7 @@
 		},
 		{
 			"id": "resident.cq_jiaochangkou_upper.FruitSeller.2",
+			"teaches_rules": ["two-before-classifier"],
 			"room": "cq_jiaochangkou_upper",
 			"actor": "NPCs/FruitSeller",
 			"speaker": "Fruit seller",
@@ -3003,6 +3023,7 @@
 	"cq_shibati_lower": [
 		{
 			"id": "resident.cq_shibati_lower.Guide.1",
+			"teaches_rules": ["time-before-action"],
 			"room": "cq_shibati_lower",
 			"actor": "NPCs/Guide",
 			"speaker": "Xiao He",
@@ -3095,6 +3116,7 @@
 	"cq_food_lane": [
 		{
 			"id": "resident.cq_food_lane.Guide.1",
+			"teaches_rules": ["calendar-day-question"],
 			"room": "cq_food_lane",
 			"actor": "NPCs/Guide",
 			"speaker": "Xiao He",
@@ -3123,6 +3145,7 @@
 		},
 		{
 			"id": "resident.cq_food_lane.Vendor.2",
+			"teaches_rules": ["degree", "small-quantity"],
 			"room": "cq_food_lane",
 			"actor": "NPCs/Vendor",
 			"speaker": "Noodle vendor",
@@ -3211,6 +3234,7 @@
 		},
 		{
 			"id": "resident.cq_hotpot_shop.GuestOne.2",
+			"teaches_rules": ["desire-action", "negative-bu"],
 			"room": "cq_hotpot_shop",
 			"actor": "NPCs/GuestOne",
 			"speaker": "Neighbour at table one",
@@ -3498,6 +3522,7 @@
 	"yellow_crane_floor_01": [
 		{
 			"id": "resident.huangshan_lodge.room_attendant.5",
+			"teaches_rules": ["two-before-classifier"],
 			"room": "yellow_crane_floor_01",
 			"actor": "NPCs/tower_ticket_clerk",
 			"speaker": "Tower ticket clerk",

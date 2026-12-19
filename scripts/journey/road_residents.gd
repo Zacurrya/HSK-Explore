@@ -74,6 +74,18 @@ static func finished_itinerary(book) -> bool:
 	var s:=coverage(book)
 	return s.rooms_remaining==0 and s.total==s.introduced and s.total==s.attempted and s.patterns==s.patterns_attempted and Written.finished(book)
 
+## Only the spoken portion contributes new vocabulary and grammar. Written-only
+## catch-up and repeated/corrective exercises do not advertise new spoken items.
+static func learning_label(book, item: Dictionary) -> String:
+	if item.is_empty() or spoken_cleared(book,item): return ""
+	var offer := preload("res://scripts/journey/learning_offer.gd").new(book)
+	for term in item.targets: offer.word(term,false)
+	var available := func(term): return book.words.has(term) and offer.known(term)
+	var frame: Dictionary = LESSON.display_frame(book,item,_skills,available)
+	if not frame.rule.is_empty() and not frame.model.is_empty() and frame.model.all(available):
+		for key in LESSON.rules_in(frame): offer.rule(key)
+	return offer.label()
+
 static func start(parent:Node, book, item:Dictionary, done:Callable):
 	load_data()
 	if item.is_empty() or cleared(book,item):

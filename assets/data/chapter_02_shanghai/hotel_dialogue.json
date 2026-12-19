@@ -17,13 +17,13 @@
   "night_repeat_question_text_3": "You · hungry · question?   You · thirsty · question?",
   "night_repeat_question_text_4": "Are you hungry? Are you thirsty?",
   "drink_request_model": [
-    ["say", "RECEPTION", "There’s tea in the lobby. If you’d like some, put who wants it first, then ‘want’, then the drink."],
+    ["say", "RECEPTION", "There’s tea in the lobby. If you’d like some, put who wants it first, then ‘want’, then the drink.", {"teaches_rule":"desire"}],
     ["words", "我", "要", "茶"],
     ["line", "YOU", ["我", "要", "茶"], "I · want · tea", "I want tea."],
     ["order", "I want tea.", ["我", "要", "茶"], "要"]
   ],
   "drink_request_legacy_model": [
-    ["say", "ROOM SERVICE", "To tell me what you’d like, say who wants it, then ‘want’, then the drink. Here’s how you’d ask for tea."],
+    ["say", "ROOM SERVICE", "To tell me what you’d like, say who wants it, then ‘want’, then the drink. Here’s how you’d ask for tea.", {"teaches_rule":"desire"}],
     ["words", "我", "要", "茶"],
     ["line", "EXAMPLE", ["我", "要", "茶"], "I · want · tea", "I want tea."],
     ["order", "I want tea.", ["我", "要", "茶"], "要"]
