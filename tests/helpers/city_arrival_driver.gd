@@ -40,7 +40,11 @@ static func press(game,touch:bool) -> bool:
 
 static func park(game,touch:bool=false) -> bool:
 	var p:Vector2=game.art.location_point("Objectives/ParkMoped",Vector2.INF)
-	return move_to(game,p,touch) and press(game,touch) and not game.art.riding_moped
+	# The marker can sit on the rack; approach from the drivable side if needed.
+	for offset in [Vector2.ZERO, Vector2(0,25), Vector2(0,-25), Vector2(-25,0), Vector2(25,0)]:
+		if move_to(game,p+offset,touch) and press(game,touch) and not game.art.riding_moped:
+			return true
+	return false
 
 static func walk_in(game,touch:bool=false) -> bool:
 	var p:Vector2=game.art.location_point("Objectives/WalkIntoTown",Vector2.INF)
