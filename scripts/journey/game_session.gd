@@ -1,4 +1,5 @@
 extends Node2D
+const DialogueData := preload("res://scripts/journey/dialogue_catalog.gd")
 const PixelUI := preload("res://scripts/ui/pixel_ui.gd")
 const PreviewStrip := preload("res://scenes/ui/scene_preview_strip.tscn")
 const PreviewSession := preload("res://scripts/ui/scene_preview_session.gd")
@@ -955,7 +956,7 @@ func _thanks_explanation() -> void:
 	_button("Continue",Rect2(438,304,112,26),_thanks_clerk_recall,true)
 
 func _thanks_clerk_recall() -> void:
-	_recall("谢谢您","Type ‘thank you’ followed by the respectful pronoun ‘you’.",_next)
+	_recall("谢谢您",DialogueData.text_line("line/shared/game_session/_thanks_clerk_recall/type_thank_you_followed_by_b84326c1"),_next)
 
 func _next() -> void:
 	if current.source=="S04" and card==2 and not book.records.has("谢谢你"):

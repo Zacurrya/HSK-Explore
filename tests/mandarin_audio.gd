@@ -1,4 +1,5 @@
 extends SceneTree
+const DialogueData := preload("res://scripts/journey/dialogue_catalog.gd")
 
 const Pronunciation := preload("res://scripts/ui/pronunciation_library.gd")
 const FullLine := preload("res://scripts/ui/character_speech.gd")
@@ -53,7 +54,7 @@ func _test() -> void:
 	var late_words: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/road_residents/words.json"))
 	for word in late_words:
 		assert((Pronunciation.clip(word)==null)==backlog.missing_words.has(word),"Stale word recording queue: "+word)
-	var rooms: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/road_residents/encounters.json"))
+	var rooms: Dictionary = DialogueData.document("road_residents/encounters")
 	for room in rooms.values():
 		for encounter in room:
 			var model: String = "".join(encounter.model)

@@ -1,4 +1,5 @@
 extends RefCounted
+const DialogueData := preload("res://scripts/journey/dialogue_catalog.gd")
 const Listening := preload("res://scripts/ui/listening_card.gd")
 const PassportStage := preload("res://scripts/chapter_01_arrival/passport_inspection_stage.gd")
 const Passport := preload("res://scripts/ui/passport.gd")
@@ -9,7 +10,7 @@ var bag_prompt_id := 0
 var passport_prompt_id := 0
 var document: Passport
 const SentenceInput := preload("res://scripts/ui/sentence_input.gd")
-var content: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/chapter_01_arrival/airport_dialogue.json"))
+var content: Dictionary = DialogueData.document("chapter_01_arrival/airport_dialogue")
 
 func _init(host) -> void:
 	game = host

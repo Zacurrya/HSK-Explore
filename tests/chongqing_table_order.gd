@@ -1,4 +1,5 @@
 extends "res://tests/chongqing_preview.gd"
+const DialogueData := preload("res://scripts/journey/dialogue_catalog.gd")
 ## Independent restaurant fixture, including migrated saves, no assumed HSK credit.
 const Route := preload("res://scenes/dev/chongqing_route.tscn")
 const SaveSection := "chongqing_food_draft"
@@ -113,7 +114,7 @@ func run() -> void:
 		Input.emulate_mouse_from_touch=true
 	var seed:=ConfigFile.new()
 	seed.set_value("onward_journey","ch9",{"room":Room,"spawn":"from_food_lane"})
-	var residents:Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/road_residents/encounters.json"))
+	var residents:Dictionary = DialogueData.document("road_residents/encounters")
 	for area in [Room,"cq_food_lane"]:
 		for row in residents[area]:
 			if row.id not in ["resident.cq_hotpot_shop.Cook.1","resident.cq_hotpot_shop.GuestOne.2"]:

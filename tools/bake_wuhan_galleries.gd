@@ -1,4 +1,5 @@
 extends SceneTree
+const DialogueData := preload("res://scripts/journey/dialogue_catalog.gd")
 ## One-time, offline migration. The saved scenes, not this script, are the game.
 ## Re-running on already upgraded rooms never erases manual placements.
 const BANK := preload("res://assets/tilesets/wuhan_galleries.tres")
@@ -37,7 +38,7 @@ func _initialize() -> void:
 	call_deferred("_bake")
 
 func _bake() -> void:
-	var route: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/moped_journey.json"))
+	var route: Dictionary = DialogueData.document("moped_journey")
 	for i in ROUTE.size():
 		var room: String = ROUTE[i]
 		var path := (DIR if i else "res://scenes/shared/road_stops/")+room+".tscn"

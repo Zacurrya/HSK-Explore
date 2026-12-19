@@ -1,0 +1,1027 @@
+{
+  "version": 2,
+  "records": [
+    {
+      "id": "arrival.fact.mezzanine",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "dialogue_id": "arrival.fact.mezzanine",
+        "type": "white",
+        "speaker": "TRANSFER HOST",
+        "source_url": "https://m.airchina.com.cn/c/invoke/bdgl/sha@pgzhcn",
+        "beats": [
+          [
+            "say",
+            "TRANSFER HOST",
+            "See the M on that board? We're on Terminal 2's mezzanine. International arrivals go down to the second floor for passport checks."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "arrival.fact.shopping",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "dialogue_id": "arrival.fact.shopping",
+        "type": "white",
+        "speaker": "SHOP ASSISTANT",
+        "source_url": "https://english.shanghai.gov.cn/en-Individuals-ShoppingandTaxRefund-Duty-freeshopping/20260918/0af1b3b24bf44438b7a8cbbb8dff6c23.html",
+        "beats": [
+          [
+            "say",
+            "SHOP ASSISTANT",
+            "Most people expect duty-free shops before a flight. Here at Pudong, you can also shop on arrival before you leave customs."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "table/chapter_01_arrival/cultural_npcs",
+      "kind": "table",
+      "status": "active",
+      "data": {
+        "facts": [
+          {
+            "$record": "arrival.fact.mezzanine"
+          },
+          {
+            "$record": "arrival.fact.shopping"
+          }
+        ]
+      }
+    },
+    {
+      "id": "table/chapter_01_arrival/airport_dialogue",
+      "kind": "table",
+      "status": "active",
+      "data": {
+        "baggage_tag_reading": [
+          [
+            "reading_stop",
+            "ink.baggage_tag"
+          ]
+        ],
+        "suitcase_pick": {
+          "prompt": "Pick a suitcase off the belt",
+          "resume": "Continue at belt 3"
+        },
+        "passport_politeness_text_1": "你好 (nǐ hǎo) is an everyday greeting. 您好 (nín hǎo) is more respectful, especially with older people or in formal situations.",
+        "passport_greet_text_1": "您好",
+        "passport_greet_text_2": "Say hello to the officer (respectfully).",
+        "passport_origin_tokens_1": [
+          "你",
+          "是",
+          "哪",
+          "国",
+          "人"
+        ],
+        "passport_origin_text_2": "你是哪国人？",
+        "passport_origin_text_3": "nǐ shì nǎ guó rén _",
+        "passport_origin_recall_tokens_1": [
+          "你",
+          "是",
+          "哪",
+          "国",
+          "人",
+          "？"
+        ],
+        "passport_origin_recall_text_2": "你是哪国人？",
+        "passport_origin_recall_text_3": "What is the officer asking you?",
+        "passport_origin_answer_text_1": "Think back to the woman in the queue.",
+        "passport_origin_answer_tokens_2": [
+          "我",
+          "是",
+          "美国",
+          "人"
+        ],
+        "passport_origin_reply_tokens_1": [
+          "我",
+          "是",
+          "美国",
+          "人"
+        ],
+        "passport_origin_reply_text_2": "Say: I am from America.",
+        "passport_origin_reply_text_3": "美国",
+        "passport_origin_feedback_text_1": "我是美国人。",
+        "passport_origin_feedback_text_2": "wǒ shì měi guó rén _",
+        "passport_origin_feedback_text_3": "Literal: I be America person.",
+        "passport_origin_feedback_text_4": "I am from America.",
+        "passport_region_reaction_text_1": "Weird… your passport says you're ",
+        "passport_region_followup_text_1": "Well, at least my Chinese was right.",
+        "bag_man_question_tokens_1": [
+          "那",
+          "是",
+          "你",
+          "的",
+          "行李",
+          "吗"
+        ],
+        "bag_man_question_text_2": "那是你的行李吗？",
+        "bag_man_hesitate_text_1": "I glance at my suitcase. I recognise some words, but I'm not sure what he means.",
+        "bag_man_apology_text_1": "Sorry, I meant the luggage you’re picking up. Let me show you what I asked.",
+        "bag_man_words_tokens_1": [
+          "那",
+          "是",
+          "你",
+          "的",
+          "行李"
+        ],
+        "bag_man_context_text_1": "那是你的行李吗？",
+        "bag_man_context_text_2": "I was asking if that's your luggage. Notice the extra character at the end?",
+        "bag_man_particle_tokens_1": [
+          "吗"
+        ],
+        "bag_man_explain_text_1": "Adding that particle to a statement turns it into a yes-or-no question.",
+        "bag_man_recall_text_1": "那是你的行李＿？",
+        "bag_man_recall_text_2": "nà shì nǐ de xíng li _ _",
+        "bag_man_recall_text_3": "Which particle makes this a yes-or-no question?",
+        "bag_man_answer_text_1": "The question particle goes at the end.",
+        "bag_man_answer_text_2": "I nod and take hold of my suitcase. He smiles.",
+        "bag_reply_tokens_1": [
+          "这",
+          "是",
+          "我",
+          "的",
+          "行李"
+        ],
+        "bag_reply_text_2": "This is my luggage.",
+        "bag_reply_text_3": "行李",
+        "bag_water_question_tokens_1": [
+          "这",
+          "是",
+          "你",
+          "的",
+          "水瓶",
+          "吗"
+        ],
+        "bag_water_question_text_2": "这是你的水瓶吗？",
+        "bag_water_question_text_3": "zhè shì nǐ de shuǐ píng ma _",
+        "bag_water_reply_text_1": "Type the full Mandarin reply: This is my water bottle.",
+        "bag_water_typed_text_1": "这是我的水瓶。",
+        "bag_water_typed_text_2": "zhè shì wǒ de shuǐ píng _",
+        "bag_water_hint_tokens_1": [
+          "这",
+          "是",
+          "我",
+          "的",
+          "水瓶"
+        ],
+        "bag_water_hint_text_2": "This is my water bottle.",
+        "bag_water_hint_text_3": "水瓶",
+        "passport_origin_choices": [
+          "Which country are you from?",
+          "What is your name?"
+        ],
+        "bag_context_reading_prefix": "nà shì nǐ de xíng li ",
+        "particle_question": "吗",
+        "particle_possessive": "的",
+        "queue_question_lesson": [
+          [
+            "words",
+            "你",
+            "是"
+          ],
+          [
+            "line",
+            "PASSPORT OFFICER",
+            [
+              "你",
+              "是"
+            ],
+            "you · are",
+            "You are…"
+          ],
+          [
+            "words",
+            "哪",
+            "国",
+            "人"
+          ],
+          [
+            "say",
+            "PASSPORT OFFICER",
+            "The character for country has an enclosing frame. The character for person is a simple two-stroke shape. Together with a country name, person tells you someone's nationality."
+          ],
+          [
+            "recall",
+            "人",
+            "Type the Mandarin word meaning ‘person’."
+          ],
+          [
+            "recall",
+            "哪",
+            "Which word means ‘which’?"
+          ],
+          [
+            "line",
+            "",
+            [
+              "哪",
+              "国",
+              "人"
+            ],
+            "which · country · person",
+            "A person from which country?"
+          ],
+          [
+            "say",
+            "",
+            "Start with who you’re talking to, then ‘are’, then the question phrase."
+          ],
+          [
+            "line",
+            "PASSPORT OFFICER",
+            [
+              "你",
+              "是",
+              "哪",
+              "国",
+              "人"
+            ],
+            "you · are · which · country · person",
+            "Where are you from?"
+          ],
+          [
+            "order",
+            "Where are you from?",
+            [
+              "你",
+              "是",
+              "哪",
+              "国",
+              "人"
+            ],
+            "哪"
+          ]
+        ],
+        "queue_reply_lesson": [
+          [
+            "words",
+            "我",
+            "法国",
+            "人"
+          ],
+          [
+            "line",
+            "WOMAN IN FRONT",
+            [
+              "法国",
+              "人"
+            ],
+            "France · person",
+            "French person"
+          ],
+          [
+            "line",
+            "WOMAN IN FRONT",
+            [
+              "我",
+              "是",
+              "法国",
+              "人"
+            ],
+            "I · am · France · person",
+            "I'm French."
+          ],
+          [
+            "order",
+            "I'm French.",
+            [
+              "我",
+              "是",
+              "法国",
+              "人"
+            ],
+            "法国"
+          ],
+          [
+            "vocab_recall",
+            "法国",
+            "pinyin"
+          ]
+        ],
+        "name_question_tokens": [
+          "你",
+          "叫",
+          "什么",
+          "名字"
+        ],
+        "name_question_text": "你叫什么名字？",
+        "name_question_lesson": [
+          [
+            "say",
+            "PASSPORT OFFICER",
+            "Sorry! I was asking for your name."
+          ],
+          [
+            "words",
+            "叫",
+            "什么"
+          ],
+          [
+            "say",
+            "PASSPORT OFFICER",
+            "The character for ‘to be called’ has the mouth component on the left. It is a useful clue in some speech-related characters, but it does not tell you the whole meaning."
+          ],
+          [
+            "recall",
+            "什么",
+            "Type the Mandarin question word meaning ‘what’."
+          ],
+          [
+            "line",
+            "PASSPORT OFFICER",
+            [
+              "你",
+              "叫"
+            ],
+            "you · are called",
+            "You are called…"
+          ],
+          [
+            "words",
+            "名字"
+          ],
+          [
+            "line",
+            "PASSPORT OFFICER",
+            [
+              "什么",
+              "名字"
+            ],
+            "what · name",
+            "What name?"
+          ],
+          [
+            "order",
+            "What name?",
+            [
+              "什么",
+              "名字"
+            ],
+            "什么"
+          ],
+          [
+            "say",
+            "PASSPORT OFFICER",
+            "The question word goes where the answer belongs. Start with ‘you are called’, then ‘what name’.",
+            {
+              "teaches_rule": "question-position"
+            }
+          ],
+          [
+            "line",
+            "PASSPORT OFFICER",
+            [
+              "你",
+              "叫",
+              "什么",
+              "名字"
+            ],
+            "you · are called · what · name",
+            "What's your name?"
+          ],
+          [
+            "order",
+            "What's your name?",
+            [
+              "你",
+              "叫",
+              "什么",
+              "名字"
+            ],
+            "名字"
+          ],
+          [
+            "vocab_recall",
+            "名字",
+            "english"
+          ]
+        ],
+        "name_answer_explanation": "To answer, start with 我叫, followed by your own name.",
+        "name_reply_tokens": [
+          "我",
+          "叫"
+        ],
+        "name_reply_prompt": "Start your reply: I am called…",
+        "name_reply_result": "我叫%s。",
+        "bag_question_practice": [
+          [
+            "line",
+            "ELDERLY MAN",
+            [
+              "你",
+              "的",
+              "行李"
+            ],
+            "you · possessive · luggage",
+            "Your luggage"
+          ],
+          [
+            "line",
+            "ELDERLY MAN",
+            [
+              "那",
+              "是",
+              "你",
+              "的",
+              "行李",
+              "吗"
+            ],
+            "that · is · you · possessive · luggage · question",
+            "Is that your luggage?"
+          ],
+          [
+            "order",
+            "Is that your luggage?",
+            [
+              "那",
+              "是",
+              "你",
+              "的",
+              "行李",
+              "吗"
+            ],
+            "吗"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "table/chapter_01_arrival/taxi_dialogue",
+      "kind": "table",
+      "status": "active",
+      "data": {
+        "taxi_origin_tokens_1": [
+          "你",
+          "是",
+          "哪",
+          "国",
+          "人",
+          "？"
+        ],
+        "taxi_origin_text_2": "What is the driver asking?",
+        "taxi_confused_text_1": "… What did he just say? I have no idea.",
+        "taxi_english_text_1": "“Oh, sorry! I was asking where you’re from.”",
+        "taxi_lesson_text_1": "“Nǎ guó means ‘which country’. Listen for it in my question.”",
+        "taxi_answer_text_1": "Where are you from?",
+        "taxi_answer_text_2": "你是哪国人？",
+        "taxi_answer_text_3": "nǐ shì nǎ guó rén _",
+        "taxi_nationality_text_1": "是",
+        "taxi_nationality_text_2": "Recall the word meaning am / is / are.",
+        "taxi_country_text_1": "美国",
+        "taxi_country_text_2": "How do you say America?",
+        "taxi_speak_tokens_1": [
+          "你",
+          "说",
+          "中文",
+          "吗"
+        ],
+        "taxi_speak_text_2": "你说中文吗？",
+        "taxi_speak_text_3": "nǐ shuō zhōng wén ma _",
+        "taxi_recall_you_text_1": "你",
+        "taxi_recall_you_text_2": "How do you say ‘you’?",
+        "taxi_recall_speak_text_1": "说",
+        "taxi_recall_speak_text_2": "Recall the verb to speak.",
+        "taxi_recall_chinese_text_1": "中文",
+        "taxi_recall_chinese_text_2": "How do you say Chinese (language)?",
+        "taxi_recall_ma_text_1": "Which particle makes this a yes/no question?",
+        "taxi_recall_ma_text_2": "你说中文＿？",
+        "taxi_recall_ma_text_3": "nǐ shuō zhōng wén _ _",
+        "taxi_ma_answer_text_1": "你说中文吗？",
+        "taxi_ma_answer_text_2": "nǐ shuō zhōng wén ma _",
+        "taxi_ma_answer_text_3": "You · speak · Chinese · question?",
+        "taxi_ma_answer_text_4": "Do you speak Chinese?",
+        "origin_reply": [
+          "Reply: I am American.",
+          "我是美国人。",
+          "wǒ shì měi guó rén _"
+        ],
+        "language_question": [
+          "Write: Do you speak Chinese?",
+          "你说中文吗？",
+          "nǐ shuō zhōng wén ma _"
+        ],
+        "name_question": [
+          "Write: What is your name?",
+          "你叫什么名字？",
+          "nǐ jiào shén me míng zi _"
+        ],
+        "particle_question": "吗",
+        "particle_possessive": "的"
+      }
+    },
+    {
+      "id": "table/chapter_01_arrival/transit_dialogue",
+      "kind": "table",
+      "status": "active",
+      "data": {
+        "maglev_interact_text_1": "èr _",
+        "maglev_interact_tokens_2": [
+          "一",
+          "二",
+          "三"
+        ],
+        "maglev_interact_text_3": "The door says %s. Your ticket says 二. Try another door.",
+        "ticket_closeup_text_1": "Which carriage? I can’t read the number…",
+        "line2_platform_label": "LONGYANG ROAD  •  LINE 2",
+        "line2_platform_board": "Board the westbound Line 2 train",
+        "board_metro_text_1": "2   /   WESTBOUND     ·     6 STOPS"
+      }
+    },
+    {
+      "id": "table/chapter_01_arrival/pudong",
+      "kind": "table",
+      "status": "active",
+      "data": {
+        "basics": [
+          [
+            "HANZI",
+            "中",
+            "Chinese characters are called hanzi. Here’s one:"
+          ],
+          [
+            "PINYIN",
+            "zhōng",
+            "Pinyin shows pronunciation. Look above the hanzi to see how it sounds."
+          ],
+          [
+            "PRONUNCIATION",
+            "一",
+            "Try pressing the speaker to hear how to say “one” in Chinese."
+          ],
+          [
+            "TONES",
+            "ā   á   ǎ   à",
+            "Chinese has four main tones. Listen and copy the pitch on the next few cards. You don’t need to memorise the characters yet."
+          ],
+          [
+            "FIRST TONE",
+            "ā  →",
+            "Keep your voice high and steady. Listen to the first example, then try copying it."
+          ],
+          [
+            "SECOND TONE",
+            "á  ↗",
+            "Let your voice rise, like a surprised ‘Really?’ Listen and copy the example."
+          ],
+          [
+            "THIRD TONE",
+            "ǎ  ↘↗",
+            "Let your voice dip low, then rise. Listen and try saying it slowly."
+          ],
+          [
+            "FOURTH TONE",
+            "à  ↘",
+            "Start high and drop your voice quickly. Listen and copy the example."
+          ],
+          [
+            "NEUTRAL TONE",
+            "a",
+            "Some syllables have no tone mark. They are short and light. Just listen for now."
+          ]
+        ],
+        "chapter_title": "A River of Stars",
+        "arrival_thought": "Shànghǎi. Zhōngguó. Pǔdōng.\nI caught three names. If this were one of Tao’s voice notes, I’d play it again.",
+        "arrival_summary": "欢迎来到中国上海浦东国际机场。",
+        "captain": [
+          [
+            "各位旅客，欢迎来到中国。",
+            "中国"
+          ],
+          [
+            "本次航班已抵达上海。",
+            "上海"
+          ],
+          [
+            "这里是浦东国际机场。",
+            "浦东"
+          ]
+        ],
+        "tone_choices": [
+          "1 · High",
+          "2 · Rising",
+          "3 · Low / dipping",
+          "4 · Falling"
+        ],
+        "tone_examples": {
+          "FIRST TONE": [
+            [
+              "三",
+              "sān"
+            ],
+            [
+              "中",
+              "zhōng"
+            ]
+          ],
+          "SECOND TONE": [
+            [
+              "人",
+              "rén"
+            ],
+            [
+              "国",
+              "guó"
+            ]
+          ],
+          "THIRD TONE": [
+            [
+              "水",
+              "shuǐ"
+            ],
+            [
+              "五",
+              "wǔ"
+            ]
+          ],
+          "FOURTH TONE": [
+            [
+              "票",
+              "piào"
+            ],
+            [
+              "四",
+              "sì"
+            ]
+          ],
+          "NEUTRAL TONE": [
+            [
+              "谢谢",
+              "xiè xie"
+            ]
+          ]
+        },
+        "tone_questions": [
+          [
+            "中",
+            "zhōng",
+            0
+          ],
+          [
+            "国",
+            "guó",
+            1
+          ],
+          [
+            "五",
+            "wǔ",
+            2
+          ],
+          [
+            "四",
+            "sì",
+            3
+          ]
+        ],
+        "tone_recall_prompt": "Listen and choose the tone.  %d / %d",
+        "tone_correct_feedback": "Correct! %s · %s",
+        "tone_reminder_feedback": "This was %s · %s. Listen again if you like.",
+        "tone_audio_unavailable": "Audio unavailable. You can continue."
+      }
+    },
+    {
+      "id": "table/chapter_01_arrival/arrival_route",
+      "kind": "table",
+      "status": "active",
+      "data": {
+        "bubbles": {
+          "title": "PEOPLE, OBJECTS AND PATHS",
+          "controls": "Move with arrows/WASD or tap the floor. Press E or tap the action when you’re nearby.",
+          "orange": "Talk to them to move the story forward.",
+          "blue": "Optional practice. On any bubble, a number counts new words and grammar rules.",
+          "white": "Stop for a tip or a quick chat."
+        },
+        "stops": [
+          {
+            "source": "S02",
+            "room": "T2  •  JET BRIDGE",
+            "objective": "Walk right along the jet bridge",
+            "x": 560,
+            "cards": [
+              [
+                "“Hello!” The attendant smiles as you leave the aircraft.",
+                "你好",
+                "Say hello (everyday greeting)."
+              ],
+              [
+                "“You dropped this!”",
+                "谢谢",
+                "Say thank you (short form)."
+              ],
+              [
+                "The attendant smiles in reply to your thanks. ‘You're welcome.’",
+                "不客气",
+                "Type the Mandarin expression used to reply ‘you're welcome’ after someone thanks you."
+              ]
+            ]
+          },
+          {
+            "source": "S02-water",
+            "room": "ARRIVALS  •  REST AREA",
+            "objective": "Refill your bottle at the drinking-water station",
+            "x": 464,
+            "cards": [
+              [
+                "It’s self-serve. The station has two taps. I’ll fill my bottle.",
+                "水",
+                "Type the Mandarin word for ‘water’."
+              ],
+              [
+                "Hot water is a popular drink in China. Try the red tap.",
+                "热",
+                "Type the Mandarin adjective ‘hot’."
+              ],
+              [
+                "Prefer cold water? Use the blue tap.",
+                "冷",
+                "Type the Mandarin adjective ‘cold’."
+              ],
+              [
+                "Choose a drink",
+                "water",
+                "Hot or cold?"
+              ]
+            ]
+          },
+          {
+            "source": "S03",
+            "queue_check": [
+              [
+                "say",
+                "TRAVELLER AHEAD",
+                "I caught the officer’s question, but I missed her answer. Did you hear it?"
+              ],
+              [
+                "recall",
+                "法国",
+                "Type the Mandarin name for “France”."
+              ],
+              [
+                "say",
+                "TRAVELLER AHEAD",
+                "France! Thanks. I’d better get my passport ready."
+              ],
+              [
+                "reading_stop",
+                "ink.S03"
+              ]
+            ],
+            "room": "IMMIGRATION",
+            "objective": "Join the immigration queue",
+            "x": 176,
+            "cards": [
+              [
+                "Say hello (respectfully).",
+                "",
+                "您好"
+              ],
+              [
+                "你叫什么名字？",
+                "名字",
+                "Type the Mandarin word for ‘name’ (the thing the officer asked for)."
+              ],
+              [
+                "Type the Mandarin name for “China”.",
+                "",
+                "中国",
+                "“Thank you, {name}.”"
+              ]
+            ]
+          },
+          {
+            "source": "S04",
+            "room": "INFORMATION",
+            "objective": "Ask at the information desk about your luggage",
+            "x": 475,
+            "exercises": {
+              "1": {
+                "kind": "order",
+                "meaning": "Where is the luggage?",
+                "tiles": [
+                  "行李",
+                  "在",
+                  "哪儿"
+                ]
+              }
+            },
+            "cards": [
+              [
+                "You show your baggage tag. The clerk points to the luggage sign.",
+                "行李",
+                "Type the Mandarin word for ‘luggage’."
+              ],
+              [
+                "行李在哪儿？",
+                "哪儿",
+                "Which word asks about a place?"
+              ],
+              [
+                "Say thank you (short form).",
+                "",
+                "谢谢",
+                "“Carousel 3, straight ahead.”"
+              ],
+              [
+                "The clerk points to your baggage tag.",
+                "particle",
+                "的"
+              ]
+            ]
+          },
+          {
+            "source": "S05",
+            "room": "BAGGAGE RECLAIM  •  3",
+            "objective": "Choose a suitcase from belt 3",
+            "x": 160,
+            "y": 326,
+            "cards": []
+          },
+          {
+            "source": "S06",
+            "room": "BAGGAGE RECLAIM  •  4",
+            "objective": "Help the traveller count bags at belt 4",
+            "x": 385,
+            "cards": [
+              [
+                "“Can you help me count the bags on belt 4? I see one blue bag.”",
+                "一",
+                "How many blue bags?"
+              ],
+              [
+                "“One blue, one red and one yellow. That makes three!”",
+                "三",
+                "How many bags altogether?"
+              ]
+            ]
+          },
+          {
+            "source": "S06-exit",
+            "room": "BAGGAGE RECLAIM",
+            "objective": "Walk through the door to customs",
+            "x": 320,
+            "y": 86,
+            "cards": []
+          },
+          {
+            "source": "S07",
+            "room": "PUDONG  •  RAIL LINK",
+            "objective": "Follow the Maglev sign to the ticket machine",
+            "x": 445,
+            "cards": [
+              [
+                "The ticket machine offers a single journey to Longyang Road.",
+                "票",
+                "Type the Mandarin word for ‘ticket’."
+              ],
+              [
+                "Type only the Mandarin number “one”.",
+                "",
+                "一"
+              ],
+              [
+                "Thank the attendant (using the respectful form of you).",
+                "",
+                "谢谢您"
+              ]
+            ],
+            "practice_context": {
+              "1": "The attendant counts one traveller and waits for the quantity."
+            }
+          },
+          {
+            "source": "S08",
+            "room": "PUDONG  •  RAIL LINK",
+            "objective": "Follow the Maglev signs to the terminal link",
+            "x": 565,
+            "cards": [
+              [
+                "Type the Mandarin word for “ticket”.",
+                "",
+                "票"
+              ],
+              [
+                "二！",
+                "二",
+                "Type only the Mandarin number “two”."
+              ],
+              [
+                "真快！",
+                "快",
+                "What word did she use for “fast”?"
+              ],
+              [
+                "A trolley rattles down the aisle. The girl points to a basket of warm rolls.",
+                "service",
+                ""
+              ]
+            ],
+            "practice_context": {
+              "0": "I’ll need to show my ticket before I can board."
+            }
+          },
+          {
+            "source": "S09-metro",
+            "room": "LONGYANG ROAD  •  TICKET HALL",
+            "objective": "Get a Line 2 ticket at the machine",
+            "issued": "Here’s your single-journey QR ticket. Scan it at the entrance and keep it to scan again at East Nanjing Road.",
+            "tap": "Scan your Line 2 ticket at the reader",
+            "leave": "Scan your ticket at the East Nanjing Road exit",
+            "board": "Pass the gate. Take the stairs or escalator to Line 2",
+            "outside": "Walk through to the station exit",
+            "x": 264,
+            "cards": [
+              [
+                "The Maglev ends here. Follow the green Line 2 signs.",
+                "地铁",
+                "Type the Mandarin word for ‘metro’ or ‘subway’."
+              ],
+              [
+                "Type the Mandarin word for “ticket”.",
+                "",
+                "票"
+              ],
+              [
+                "去饭店。",
+                "饭店",
+                "Type the Mandarin word for ‘hotel’ used in this lesson."
+              ]
+            ],
+            "practice_context": {
+              "1": "This time I need a ticket for the metro, not the Maglev."
+            }
+          },
+          {
+            "source": "S09-hotel",
+            "room": "SHANGHAI  •  HOTEL",
+            "objective": "Walk to the hotel entrance",
+            "x": 320,
+            "exercises": {
+              "0": {
+                "kind": "match",
+                "context": "The receptionist is sorting slips from your trip.",
+                "words": [
+                  "饭店",
+                  "票",
+                  "行李"
+                ]
+              }
+            },
+            "cards": [
+              [
+                "Match the words you remember.",
+                "",
+                "饭店"
+              ],
+              [
+                "Type the respectful Mandarin greeting “hello”.",
+                "",
+                "您好"
+              ],
+              [
+                "Type the Mandarin word for ‘water’ (one word).",
+                "",
+                "水",
+                "The receptionist points to the labels on the bottles."
+              ]
+            ]
+          }
+        ],
+        "concourse": {
+          "source": "link_walk",
+          "objective": "Follow the signs to immigration",
+          "x": 1840,
+          "room": "ARRIVALS  •  GALLERY",
+          "areas": [
+            "GALLERY",
+            "TEA LOUNGE",
+            "ARRIVAL FORMS"
+          ]
+        },
+        "arrival_steps": {
+          "junction": "Continue right to the Arrivals doors",
+          "bag": "My passport… Did I put it in my bag?",
+          "gate": "Have your passport ready for immigration",
+          "thirst": "I’m thirsty after that flight. And my bottle’s empty…",
+          "corridor": "Find water past the moving walkway",
+          "desk": "You set your passport on the counter.",
+          "queue": "Wait behind the yellow line.",
+          "boarding_pass": "She hands back your boarding pass.",
+          "child": "“Mum, count the lights with me! One, two… Wait, I missed ten!”"
+        },
+        "maglev_fare": {
+          "guide_x": 237,
+          "guide_objective": "Ask the rail guide about the boarding pass discount",
+          "standard_yuan": 50,
+          "boarding_pass_discount_yuan": 10,
+          "standard_label": "Single ticket",
+          "discount_label": "Pass saves",
+          "prompt": "Which ticket price includes your boarding-pass discount?",
+          "retry": "That’s the full fare. Take the discount off the ticket price."
+        }
+      }
+    }
+  ]
+}

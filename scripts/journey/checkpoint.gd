@@ -1,4 +1,5 @@
 extends RefCounted
+const DialogueData := preload("res://scripts/journey/dialogue_catalog.gd")
 ## A scored story challenge. Ordinary recall and the word book remain independent.
 const PASS_STARS := 3
 const STAR := [
@@ -12,7 +13,7 @@ const STAR := [
 	" ### ### ",
 	" #     # "
 ]
-var bosses: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/checkpoints.json"))
+var bosses: Dictionary = DialogueData.document("checkpoints")
 var objects: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/object_words.json"))
 var game
 var boss: Dictionary

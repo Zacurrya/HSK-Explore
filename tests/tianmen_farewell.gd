@@ -1,4 +1,5 @@
 extends "res://tests/tianmen_stair_life.gd"
+const DialogueData := preload("res://scripts/journey/dialogue_catalog.gd")
 ## Native summit encounter: correct chapter context, actual buttons on both
 ## layouts, and a reload between the two turns without redoing a 999-step climb.
 const Book := preload("res://scripts/journey/word_book.gd")
@@ -21,7 +22,7 @@ func seed_summit_profile() -> void:
 	var layout:int=location.FEET_LAYOUT
 	location.free()
 	Road.remember(b,8,{"room":"tianmen_ladder","origin":"yuanjiajie_ridge","spawn":"Arrival","feet":summit,"feet_layout":layout})
-	var sources:Array=JSON.parse_string(FileAccess.get_file_as_string(Frames.DIRECTORY+"tianmen_farewell.json"))
+	var sources:Array=DialogueData.document(Frames.DIRECTORY+"tianmen_farewell")
 	for source in sources:
 		var lesson:=Road.Residents.sentence_source(source.room,source.lesson)
 		for word in lesson.answer:b.learn(word)

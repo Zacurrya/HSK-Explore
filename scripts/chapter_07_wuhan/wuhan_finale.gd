@@ -1,6 +1,7 @@
 extends RefCounted
+const DialogueData := preload("res://scripts/journey/dialogue_catalog.gd")
 ## A Wuhan checkpoint, not a certificate for the unseen chapters beyond it.
-const SOURCE := "res://assets/data/chapter_07_wuhan/finale.json"
+const SOURCE := "chapter_07_wuhan/finale"
 const SAVE := "wuhan_finale"
 const DRAFT := "wuhan_tower_bookmark"
 const REPLAY := "wuhan_tower_replay"
@@ -16,7 +17,7 @@ var correct := 0
 var replaying := false
 
 func _init() -> void:
-	rules = JSON.parse_string(FileAccess.get_file_as_string(SOURCE))
+	rules = DialogueData.document(SOURCE)
 
 func _word_pool(index: int) -> Array:
 	return rules.rounds[index].filter(func(p): return game.book.words.has(p[0]) and game.book.records.has(p[0]))
@@ -237,7 +238,7 @@ func rehearse(host, level: int, done: Callable) -> void:
 				invite="We can go over a word from your notebook before you climb the next flight."
 				break
 	if items.is_empty():
-		game._note(info[0],"Enjoy the climb. We can practise together once you’ve made a few entries in your notebook.",done)
+		game._note(info[0],DialogueData.text_line("line/chapter_07_wuhan/wuhan_finale/rehearse/enjoy_the_climb_we_can_a8750471"),done)
 		return
 	_offer_frame(info[0],invite)
 	game._button("Keep walking",Rect2(117,286,164,33),done,true)
@@ -255,7 +256,7 @@ func _practice_item(speaker: String, items: Array, index: int, done: Callable) -
 		else:
 			var line: Dictionary=game.book.understood(item[4])
 			game._clear()
-			game._frame(speaker,"Let’s say this one together first.")
+			game._frame(speaker,DialogueData.text_line("line/chapter_07_wuhan/wuhan_finale/_practice_item/let_s_say_this_one_deb26d3d"))
 			game._ruby(line.line,Rect2(95,237,450,44),20,13,line.reading)
 			game._button("Try it",Rect2(389,290,155,33),send,true)
 	elif item.size()<3 and not _practised_word(item[0]):

@@ -1,4 +1,5 @@
 extends RefCounted
+const DialogueData := preload("res://scripts/journey/dialogue_catalog.gd")
 ## Listening is a separate comprehension skill: whole recorded utterances,
 ## no transcript until feedback, and no credit for written or spoken recall.
 const Content:=preload("res://scenes/ui/card_content.tscn")
@@ -6,10 +7,10 @@ const Ruby:=preload("res://scripts/ui/pinyin_line.gd")
 const Speech := preload("res://scripts/ui/character_speech.gd")
 const FIRST := "listening_first_v1"
 const ROAD := "listening_road_v1"
-const DATA := "res://assets/data/listening_questions.json"
+const DATA := "listening_questions"
 
 static func catalog() -> Dictionary:
-	return JSON.parse_string(FileAccess.get_file_as_string(DATA))
+	return DialogueData.document(DATA)
 
 static func eligible(book, item:Dictionary) -> bool:
 	for token in item.tokens:

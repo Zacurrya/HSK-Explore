@@ -1,102 +1,15 @@
 {
-  "version": 1,
-  "sources": [
-    {
-      "path": "res://assets/data/chapter_01_arrival/cultural_npcs.json",
-      "collections": [
-        "facts"
-      ]
-    },
-    {
-      "path": "res://assets/data/neighbours.json",
-      "collections": [
-        "encounters",
-        "neighbourhood"
-      ]
-    },
-    {
-      "path": "res://assets/data/chapter_02_shanghai/hongqiao.json",
-      "collections": [
-        "visitors"
-      ]
-    },
-    {
-      "path": "res://assets/data/chapter_03_suzhou/suzhou_walks.json",
-      "nested": "locals"
-    },
-    {
-      "path": "res://assets/data/chapter_02_shanghai/cultural_npcs.json",
-      "collections": [
-        "facts"
-      ]
-    },
-    {
-      "path": "res://assets/data/chapter_03_suzhou/cultural_npcs.json",
-      "collections": [
-        "facts"
-      ]
-    },
-    {
-      "path": "res://assets/data/chapter_04_hangzhou/cultural_npcs.json",
-      "collections": [
-        "facts",
-        "encounters"
-      ]
-    },
-    {
-      "path": "res://assets/data/chapter_05_huangshan/cultural_npcs.json",
-      "collections": [
-        "facts",
-        "encounters"
-      ]
-    },
-    {
-      "path": "res://assets/data/chapter_06_jingdezhen/cultural_npcs.json",
-      "collections": [
-        "facts",
-        "encounters"
-      ]
-    },
-    {
-      "path": "res://assets/data/chapter_07_wuhan/cultural_npcs.json",
-      "collections": [
-        "facts"
-      ]
-    },
-    {
-      "path": "res://assets/data/chapter_07_wuhan/city_lessons.json",
-      "collections": [
-        "encounters"
-      ]
-    },
-    {
-      "path": "res://assets/data/chapter_08_zhangjiajie/trail.json",
-      "collections": [
-        "encounters"
-      ]
-    },
-    {
-      "path": "res://assets/data/chapter_09_chongqing/chaotianmen.json",
-      "collections": [
-        "encounters"
-      ]
-    }
-  ],
-  "sequence_sources": [
-    "res://assets/data/chapter_routes.json",
-    "res://assets/data/crossings.json",
-    "res://assets/data/chapter_03_suzhou/suzhou.json"
-  ],
-  "legacy_text_sources": [
-    "res://assets/data/chapter_01_arrival/airport_dialogue.json",
-    "res://assets/data/chapter_01_arrival/taxi_dialogue.json",
-    "res://assets/data/chapter_01_arrival/transit_dialogue.json",
-    "res://assets/data/chapter_02_shanghai/hotel_dialogue.json"
-  ],
-  "draft_sources": [
-    "res://assets/data/chapter_04_hangzhou/npc_story_draft.json",
-    "res://assets/data/chapter_05_huangshan/npc_story_draft.json",
-    "res://assets/data/chapter_06_jingdezhen/npc_story_draft.json",
-    "res://assets/data/chapter_07_wuhan/npc_story_draft.json"
+  "version": 2,
+  "chapters": [
+    "res://assets/data/chapter_01_arrival/dialogue.json",
+    "res://assets/data/shared/dialogue.json",
+    "res://assets/data/chapter_02_shanghai/dialogue.json",
+    "res://assets/data/chapter_03_suzhou/dialogue.json",
+    "res://assets/data/chapter_04_hangzhou/dialogue.json",
+    "res://assets/data/chapter_05_huangshan/dialogue.json",
+    "res://assets/data/chapter_06_jingdezhen/dialogue.json",
+    "res://assets/data/chapter_07_wuhan/dialogue.json",
+    "res://assets/data/chapter_08_zhangjiajie/dialogue.json",
+    "res://assets/data/chapter_09_chongqing/dialogue.json"
   ]
 }

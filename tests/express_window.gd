@@ -1,4 +1,5 @@
 extends SceneTree
+const DialogueData := preload("res://scripts/journey/dialogue_catalog.gd")
 ## Asset and runtime coordinate checks for the uninterrupted train window.
 const ExpressBackdrop := preload("res://scripts/chapter_03_suzhou/express_window.gd")
 const Host := preload("res://scripts/journey/location_host.gd")
@@ -43,7 +44,7 @@ func _run() -> void:
 	assert(ExpressBackdrop.region(-2.0, 0) == ExpressBackdrop.region(0.0, 0))
 
 	# No chapter routing is consumed by the window animation.
-	var routes: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/chapter_routes.json"))
+	var routes: Dictionary = DialogueData.document("chapter_routes")
 	assert(routes.express.area == "day_express" and routes.express.next == "suzhou_station")
 	assert(routes.suzhou_station.area == "day_suzhou_station")
 	print("Hongqiao–Suzhou window strip, authored panes, and route verified")

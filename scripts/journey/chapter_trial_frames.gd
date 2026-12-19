@@ -1,14 +1,15 @@
 extends RefCounted
+const DialogueData := preload("res://scripts/journey/dialogue_catalog.gd")
 ## A chapter ending can only call back to an actual resident sentence the player
 ## has both learned and previously practised. Never invent a sentence or award
 ## a discovery just because a city was visited.
 const Residents := preload("res://scripts/journey/road_residents.gd")
-const DIRECTORY := "res://assets/data/chapter_trials/"
+const DIRECTORY := "chapter_trials/"
 
 static func turns(book, trial: String) -> Array:
-	var path := DIRECTORY+trial+".json"
-	if not FileAccess.file_exists(path):return []
-	var authored: Array = JSON.parse_string(FileAccess.get_file_as_string(path))
+	var key := DIRECTORY+trial
+	if not DialogueData.has_document(key):return []
+	var authored: Array = DialogueData.document(key)
 	var result: Array = []
 	for entry: Dictionary in authored:
 		var lesson := Residents.sentence_source(entry.room,entry.lesson)

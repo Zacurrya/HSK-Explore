@@ -1,4 +1,5 @@
 extends SceneTree
+const DialogueData := preload("res://scripts/journey/dialogue_catalog.gd")
 ## Mount the saved native locations addressed by live route data and controller keys.
 ## Checks scene/marker contracts and physical floor continuity, not editor input files.
 const Host := preload("res://scripts/journey/location_host.gd")
@@ -176,7 +177,7 @@ func _test() -> void:
 func _native_route_keys() -> Dictionary:
 	var result := {}
 	# Resolve actual story IDs and stage-dependent aliases, not just files which happen to exist.
-	var stops: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/chapter_routes.json"))
+	var stops: Variant = DialogueData.document("chapter_routes")
 	assert(stops is Dictionary and not stops.is_empty(), "Missing chapter routes")
 	for stage: String in stops:
 		result[Registry.canonical_key(stops[stage].area, stage)] = true

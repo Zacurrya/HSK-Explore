@@ -1,9 +1,10 @@
 extends RefCounted
+const DialogueData := preload("res://scripts/journey/dialogue_catalog.gd")
 ## Feet, exits and fixtures share world coordinates. Taps use the same bounds as walking.
 const CELL := 8
 const STREET := "day_pingjiang"
 const SHOP := "day_suzhou_market"
-var rooms: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/chapter_03_suzhou/suzhou_walks.json"))
+var rooms: Dictionary = DialogueData.document("chapter_03_suzhou/suzhou_walks")
 var layout: Dictionary
 var bounds: Rect2
 var blocks: Array[Rect2] = []

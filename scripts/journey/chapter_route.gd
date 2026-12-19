@@ -1,4 +1,5 @@
 extends RefCounted
+const DialogueData := preload("res://scripts/journey/dialogue_catalog.gd")
 ## Each stop owns its arrival, walking objective and interaction sequence.
 const ExpressTrip := preload("res://scripts/chapter_03_suzhou/express_trip.gd")
 const Lessons := preload("res://scripts/ui/lesson_cards.gd")
@@ -12,8 +13,8 @@ var suzhou := preload("res://scripts/chapter_03_suzhou/suzhou_controller.gd").ne
 var noodle_alley := preload("res://scripts/chapter_03_suzhou/noodle_alley.gd").new()
 var sketch_handoff := preload("res://scripts/chapter_06_jingdezhen/sketch_handoff.gd").new()
 var lujiazui_taxi := preload("res://scripts/chapter_02_shanghai/lujiazui_taxi.gd").new()
-var stops: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/chapter_routes.json"))
-const MOPED_STOPS := "res://assets/data/moped_journey.json"
+var stops: Dictionary = DialogueData.document("chapter_routes")
+const MOPED_STOPS := "moped_journey"
 const RAIN_APPROACH := "road_jingdezhen"
 const RAIN_SHELTER := "road_jingdezhen_shelter" # Preserve older checkpoint IDs.
 const RAIN_DEPARTURE := "road_jingdezhen_departure"
@@ -143,9 +144,9 @@ func _start_resident_lesson() -> void:
 
 
 func _init() -> void:
-	stops.merge(JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/crossings.json")))
-	stops.merge(JSON.parse_string(FileAccess.get_file_as_string(MOPED_STOPS)))
-	stops.merge(JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/city_arrivals.json")))
+	stops.merge(DialogueData.document("crossings"))
+	stops.merge(DialogueData.document(MOPED_STOPS))
+	stops.merge(DialogueData.document("city_arrivals"))
 
 func airport(host, id: String) -> void:
 	game = host
@@ -808,7 +809,7 @@ func _finish_moped_checkpoint() -> void:
 	game.book.file.set_value("moped_checkpoints",stage,true)
 	game.book.save()
 	if data.get("finish",false):
-		game._note("","From the top of Yellow Crane Tower, the roads I took feel a little less far apart.",hud)
+		game._note("",DialogueData.text_line("line/chapter_07_wuhan/chapter_route/_finish_moped_checkpoint/from_the_top_of_yellow_dbfb9c9b"),hud)
 	else:
 		advance()
 

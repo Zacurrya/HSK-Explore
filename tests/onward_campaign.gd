@@ -1,4 +1,5 @@
 extends SceneTree
+const DialogueData := preload("res://scripts/journey/dialogue_catalog.gd")
 ## Entry-level integration: an actual old Wuhan save, real native controls, resident UI,
 ## side paths, preview isolation, Continue/reentry and no phantom completion on load.
 const Road := preload("res://scripts/journey/beyond_wuhan.gd")
@@ -119,7 +120,7 @@ func finish_tianmen_farewell() -> void:
 func seed_trial_practice(trial: String) -> void:
 	# This route fixture begins at Wuhan with a near-empty dictionary. Replay
 	# the prior source ledger so the summit also sees a fully practised profile.
-	var sources:Array=JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/chapter_trials/"+trial+".json"))
+	var sources:Array=DialogueData.document("chapter_trials/"+trial)
 	for source in sources:
 		var lesson:=Road.Residents.sentence_source(source.room,source.lesson)
 		for word in lesson.answer:game.book.learn(word)

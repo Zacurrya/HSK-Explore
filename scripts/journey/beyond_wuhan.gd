@@ -1,12 +1,13 @@
 extends RefCounted
+const DialogueData := preload("res://scripts/journey/dialogue_catalog.gd")
 ## Explicit campaign entry. Direct scene launches and the scene picker are always previews.
 const Residents := preload("res://scripts/journey/road_residents.gd")
 const Bubble := preload("res://scenes/shared/interaction_bubble.tscn")
 const SECTION := "onward_journey"
 const FILES := {8:"res://scenes/dev/zhangjiajie_trail.tscn",9:"res://scenes/dev/chongqing_route.tscn"}
-const TEXT := "res://assets/data/campaign_beyond_wuhan.json"
+const TEXT := "campaign_beyond_wuhan"
 const JOIN := "yellow_crane_floor_05"
-static var copy: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(TEXT))
+static var copy: Dictionary = DialogueData.document(TEXT)
 
 var item := {}
 var actor: Node2D

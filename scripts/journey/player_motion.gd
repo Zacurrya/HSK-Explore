@@ -1,4 +1,5 @@
 extends RefCounted
+const DialogueData := preload("res://scripts/journey/dialogue_catalog.gd")
 ## player motion: feature logic; Journey retains session and UI ownership.
 var game
 var touch_stick: Control
@@ -37,7 +38,7 @@ func tick(delta: float) -> void:
 	if game.walking and game.art.room=="hotel_room" and game.phone_delay>=0:
 		game.phone_delay -= delta
 		if game.phone_delay<=0:
-			game._note("","The phone on the desk is ringing.",game._night_call_prompt)
+			game._note("",DialogueData.text_line("line/chapter_02_shanghai/player_motion/tick/the_phone_on_the_desk_7f3415cd"),game._night_call_prompt)
 	if game.art.ride >= 0:
 		game.art.ride += delta
 		if game.art.ride >= 6:

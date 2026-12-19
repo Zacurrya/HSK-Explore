@@ -1,4 +1,5 @@
 extends SceneTree
+const DialogueData := preload("res://scripts/journey/dialogue_catalog.gd")
 ## Start at a seeded pre-reveal reunion. Actually walk to the seller, pack, ride, harvest and return.
 var g
 var phone := OS.get_environment("PHONE_VIEW")=="1"
@@ -204,7 +205,7 @@ func run():
 	check(not g.book.records.has("枇杷") and not g.chapter.suzhou.ready(),"Optional stop changed required progression")
 	var saved=preload("res://scripts/journey/word_book.gd").new()
 	check(saved.encounter_completed("suzhou.fruit.delivered") and saved.file.get_value("book","jiangnan")=="together","Invalid persistent save")
-	var breakfast: Dictionary=JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/road_residents/encounters.json")).longjing_tea_shop[1]
+	var breakfast: Dictionary=DialogueData.document("road_residents/encounters").longjing_tea_shop[1]
 	check(breakfast.answer.back()=="苹果","Breakfast recall mismatch")
 	print("FRUIT RUN PASS; keyboard/touch=",phone," errors=",failures)
 	g.queue_free()

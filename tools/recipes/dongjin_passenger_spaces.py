@@ -298,12 +298,8 @@ landing+='\n[node name="WharfExit" type="Node2D"]\ntexture_filter=1\n'
 landing+=tiles('LandingDeck',0,60,6,3,1,'.')+tiles('GangwayGrating',0,60,2,3,4,'.')
 landing+=sprite('BerthCanopy','canopy',0,0,'.')+sign('DongchangSign','东昌路渡口',38,21,12,'.')+sprite('TicketStation','kiosk',108,38,'.')
 (sc/'parts/dongchang_landing.tscn').write_text(landing)
-# Register in already-discovered cultural conversations; neither is a story gate.
-p=root/'assets/data/chapter_02_shanghai/cultural_npcs.json';obj=json.loads(p.read_text())
-for k,sp,pref,word,q in [('tea','COMMUTER','Would you hold my cup for a second? I need both hands on those stairs.','茶','What was in her cup: how do you say tea?'),('ticket_recall','PASSENGER','The wind keeps trying to steal this little paper ticket. I’d better put it in my pocket.','票','What is the little paper ticket called?')]:
- id='shanghai.fact.ferry_'+k
- if not any(f['dialogue_id']==id for f in obj['facts']):obj['facts'].append({'dialogue_id':id,'type':'blue','speaker':sp,'beats':[['say',sp,pref],['if_known',word,[['recall',word,q]]]]})
-if obj!=json.loads(p.read_text()):p.write_text(json.dumps(obj,indent=2,ensure_ascii=False)+'\n')
+# Ferry NPC content is already authored in chapter_02_shanghai/dialogue.json.
+# This legacy art recipe must not overwrite the canonical gameplay dialogue.
 # Recover the wider, hand-painted river view from the original sequence. Adjust the
 # violet/magenta twilight cast, retaining reflected gold light and full tower silhouettes.
 source=Image.open(root/'assets/art/backgrounds/dongjin_pudong.png').convert('RGB')

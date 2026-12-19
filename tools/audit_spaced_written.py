@@ -6,9 +6,10 @@ import json
 from collections import Counter
 from pathlib import Path
 from audit_classic_written import audit, audit_route
+from dialogue_data import read_data
 D = Path(__file__).resolve().parents[1] / 'assets/data'
 def read(path):
-    return json.loads((D / (path + '.json')).read_text())
+    return read_data(path)
 def beats(node):
     if isinstance(node, dict):
         for value in node.values(): yield from beats(value)

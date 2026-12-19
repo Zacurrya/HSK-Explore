@@ -24,8 +24,8 @@ The [Hongqiao station guide](https://www.travelchinaguide.com/china-trains/shang
 
 A fresh main-route run through the first hotel night counted distinct graded locations in the word book. Four, five and 在 had none. 他, 她, 哪儿, 行李, 张, 块, 茶, 要 and 不是 each had one. This measures recorded practice opportunities, excluding ungraded dialogue and incidental use in sentence builders.
 
-- Edit the story in `assets/data/chapter_routes.json`. Visitors introduce 1–3 and 4–6 before the clerk covers 7–9. Read the gate separately from the coach and seat. Remember the one-handed eight after helping Amina, then use the coach number on the platform.
-- Edit seven optional conversations in `assets/data/chapter_02_shanghai/hongqiao.json`. The porter revisits location and luggage, the barista and tea seller 我想买 and 7-Eleven vocabulary, the guide pronouns and ongoing actions, and the volunteer ticket ownership and negation. Maya and Eli need help on the B side.
+- Edit the story in `assets/data/shared/dialogue.json` (record `table/chapter_routes`). Visitors introduce 1–3 and 4–6 before the clerk covers 7–9. Read the gate separately from the coach and seat. Remember the one-handed eight after helping Amina, then use the coach number on the platform.
+- Edit seven optional conversations in `assets/data/chapter_02_shanghai/dialogue.json` (record `table/chapter_02_shanghai/hongqiao`). The porter revisits location and luggage, the barista and tea seller 我想买 and 7-Eleven vocabulary, the guide pronouns and ongoing actions, and the volunteer ticket ownership and negation. Maya and Eli need help on the B side.
 - Keep booking destinations aligned with the boards in `scripts/chapter_02_shanghai/hongqiao.gd`. The hall spans 112 × 25 tiles. Leave a clear path on both sides of the seating.
 
 ## Next pass

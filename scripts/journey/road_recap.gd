@@ -1,9 +1,10 @@
 extends Control
+const DialogueData := preload("res://scripts/journey/dialogue_catalog.gd")
 ## A moving, ungraded end title. Its parent owns the real stop, save and fade.
 signal finished
 
 const Rider := preload("res://scripts/characters/player_moped.gd")
-const NOTES := "res://assets/data/road_recaps.json"
+const NOTES := "road_recaps"
 const REVEAL := 1.5
 const SETTLE := 2.0
 const HOLD := 6.5
@@ -24,7 +25,7 @@ func _ready() -> void:
 		set_process_input(false)
 		set_process(false)
 		return
-	var notes: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(NOTES))
+	var notes: Dictionary = DialogueData.document(NOTES)
 	var route = game.chapter
 	var note: Dictionary = notes[route.stage]
 	var chapter := int(route.data.chapter)

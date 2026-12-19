@@ -1,0 +1,1659 @@
+{
+  "version": 2,
+  "records": [
+    {
+      "id": "suzhou.day_pingjiang.0",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "x": 142,
+        "y": 192,
+        "skin": 0,
+        "name": "TEA MERCHANT",
+        "intro": "The leaves have just opened. I’ll pour you a little cup.",
+        "checks": [
+          [
+            "茶",
+            "Type the Mandarin word for ‘tea’."
+          ],
+          [
+            "喝",
+            "Type the Mandarin verb ‘to drink’."
+          ],
+          [
+            "水",
+            "Type the Mandarin word for ‘water’."
+          ]
+        ],
+        "dialogue_id": "suzhou.day_pingjiang.0"
+      }
+    },
+    {
+      "id": "suzhou.day_pingjiang.1",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "x": 472,
+        "y": 184,
+        "skin": 1,
+        "name": "SILK SELLER",
+        "intro": "A visitor has left a bag at my stall. Can you help?",
+        "checks": [
+          [
+            "包",
+            "Type the Mandarin word for ‘bag’."
+          ],
+          [
+            "的",
+            "Fill the blank with the particle linking ‘you’ to ‘bag’.",
+            "这是你＿包吗？",
+            "zhè shì nǐ _ bāo ma _",
+            [
+              "这",
+              "是",
+              "你",
+              "包",
+              "吗"
+            ]
+          ]
+        ],
+        "dialogue_id": "suzhou.day_pingjiang.1"
+      }
+    },
+    {
+      "id": "suzhou.day_pingjiang.2",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "x": 652,
+        "y": 187,
+        "skin": 2,
+        "name": "BOOKSELLER",
+        "intro": "My friend and I met online. Today we’re finally meeting at the bookshop.",
+        "checks": [
+          [
+            "朋友",
+            "Type the Mandarin noun ‘friend’."
+          ],
+          [
+            "见面",
+            "Which word means meeting face to face?"
+          ],
+          [
+            "我们",
+            "Type the Mandarin pronoun ‘we’."
+          ]
+        ],
+        "dialogue_id": "suzhou.day_pingjiang.2"
+      }
+    },
+    {
+      "id": "suzhou.day_pingjiang.3",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "x": 1056,
+        "y": 184,
+        "skin": 3,
+        "name": "BAKER",
+        "intro": "Fresh bread for the walk back along the canal?",
+        "checks": [
+          [
+            "面包",
+            "Type the Mandarin word for ‘bread’."
+          ],
+          [
+            "买",
+            "Which verb means to buy something?"
+          ],
+          [
+            "要",
+            "Fill the blank with the verb meaning ‘want’; the rest of the bread order is provided.",
+            "＿面包，谢谢。",
+            "_ miàn bāo _ xiè xie _",
+            [
+              "面包",
+              "谢谢"
+            ]
+          ]
+        ],
+        "dialogue_id": "suzhou.day_pingjiang.3"
+      }
+    },
+    {
+      "id": "suzhou.day_pingjiang.4",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "x": 1492,
+        "y": 185,
+        "skin": 0,
+        "name": "GARDEN GUIDE",
+        "intro": "The moon gate just west of here leads to the garden.",
+        "checks": [
+          [
+            "入口",
+            "Type the Mandarin word for “entrance”."
+          ],
+          [
+            "出口",
+            "Type the Mandarin word for “exit”."
+          ],
+          [
+            "去",
+            "Fill only the blank with the verb meaning ‘to go’.",
+            "我想＿苏州。",
+            "wǒ xiǎng _ sū zhōu _",
+            [
+              "我",
+              "想",
+              "苏州"
+            ]
+          ]
+        ],
+        "dialogue_id": "suzhou.day_pingjiang.4"
+      }
+    },
+    {
+      "id": "suzhou.day_pingjiang.5",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "x": 236,
+        "y": 456,
+        "skin": 1,
+        "name": "FRUIT SELLER",
+        "intro": "My baskets came across the water this morning.",
+        "checks": [
+          [
+            "船",
+            "Type the Mandarin noun ‘boat’."
+          ],
+          [
+            "桥",
+            "Type the Mandarin word for ‘bridge’."
+          ],
+          [
+            "钱",
+            "Type the Mandarin word for ‘money’."
+          ]
+        ],
+        "dialogue_id": "suzhou.day_pingjiang.5"
+      }
+    },
+    {
+      "id": "suzhou.day_pingjiang.6",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "x": 496,
+        "y": 456,
+        "skin": 2,
+        "name": "CANAL PAINTER",
+        "intro": "The fish keep darting out from under the willow. I’m trying to sketch them.",
+        "checks": [
+          [
+            "鱼",
+            "Type the Mandarin word for ‘fish’."
+          ],
+          [
+            "看",
+            "What verb means to look or watch?"
+          ],
+          [
+            "看见",
+            "Type the Mandarin verb for “to catch sight of”, not “to look”."
+          ],
+          [
+            "条",
+            "Fill only the blank with the measure word used for fish.",
+            "两＿鱼",
+            "liǎng _ yú",
+            [
+              "两",
+              "鱼"
+            ]
+          ]
+        ],
+        "dialogue_id": "suzhou.day_pingjiang.6"
+      }
+    },
+    {
+      "id": "suzhou.day_pingjiang.7",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "x": 1016,
+        "y": 456,
+        "skin": 3,
+        "name": "MARKET PORTER",
+        "intro": "I carry bowls to the noodle shop across the water.",
+        "checks": [
+          [
+            "碗",
+            "Which measure word counts my bowls?"
+          ],
+          [
+            "苏式面",
+            "Type the Mandarin name of ‘Suzhou-style noodles’."
+          ],
+          [
+            "点",
+            "Fill only the blank with the verb meaning ‘to order’ food.",
+            "我想＿面条。",
+            "wǒ xiǎng _ miàn tiáo _",
+            [
+              "我",
+              "想",
+              "面条"
+            ]
+          ]
+        ],
+        "dialogue_id": "suzhou.day_pingjiang.7"
+      }
+    },
+    {
+      "id": "suzhou.day_pingjiang.8",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "x": 1320,
+        "y": 456,
+        "skin": 1,
+        "name": "VISITOR",
+        "intro": "I arrived here on the train from Shanghai. Have we met before?",
+        "checks": [
+          [
+            "火车",
+            "Type the Mandarin word for ‘train’."
+          ],
+          [
+            "站",
+            "Type the Mandarin word for ‘station’ or ‘stop’."
+          ],
+          [
+            "苏州",
+            "Type the Mandarin name for “Suzhou”."
+          ]
+        ],
+        "dialogue_id": "suzhou.day_pingjiang.8"
+      }
+    },
+    {
+      "id": "suzhou.day_pingjiang.9",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "x": 538,
+        "y": 724,
+        "skin": 1,
+        "name": "TEA SHOP OWNER",
+        "intro": "We bring the tea over from the other bank.",
+        "checks": [
+          [
+            "桥",
+            "Type the Mandarin word for ‘bridge’."
+          ],
+          [
+            "茶",
+            "Type the Mandarin word for ‘tea’."
+          ]
+        ],
+        "dialogue_id": "suzhou.day_pingjiang.9"
+      }
+    },
+    {
+      "id": "suzhou.day_pingjiang.10",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "x": 938,
+        "y": 1016,
+        "skin": 0,
+        "name": "CYCLIST",
+        "intro": "I ride down here for a bowl of noodles after work.",
+        "checks": [
+          [
+            "面条",
+            "Type the general Mandarin word for ‘noodles’."
+          ],
+          [
+            "碗",
+            "Type the Mandarin word for ‘bowl’."
+          ]
+        ],
+        "dialogue_id": "suzhou.day_pingjiang.10"
+      }
+    },
+    {
+      "id": "suzhou.day_suzhou_market.0",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "x": 194,
+        "y": 206,
+        "skin": 0,
+        "name": "REGULAR",
+        "intro": "I always start with a simple order.",
+        "checks": [
+          [
+            "面条",
+            "What’s the general word for noodles?"
+          ],
+          [
+            "要",
+            "Fill only the blank with the direct verb meaning ‘want’.",
+            "我＿面条。",
+            "wǒ _ miàn tiáo _",
+            [
+              "我",
+              "面条"
+            ]
+          ]
+        ],
+        "dialogue_id": "suzhou.day_suzhou_market.0"
+      }
+    },
+    {
+      "id": "suzhou.day_suzhou_market.1",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "x": 238,
+        "y": 206,
+        "skin": 1,
+        "name": "CUSTOMER",
+        "intro": "My lunch is getting cold. Let’s eat!",
+        "checks": [
+          [
+            "吃",
+            "Type the Mandarin verb ‘to eat’."
+          ],
+          [
+            "想",
+            "Fill only the blank with the verb meaning ‘would like to’.",
+            "我＿吃面条。",
+            "wǒ _ chī miàn tiáo _",
+            [
+              "我",
+              "吃",
+              "面条"
+            ]
+          ]
+        ],
+        "dialogue_id": "suzhou.day_suzhou_market.1"
+      }
+    },
+    {
+      "id": "suzhou.day_suzhou_market.2",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "x": 448,
+        "y": 206,
+        "skin": 2,
+        "name": "DINER",
+        "intro": "We share the table, but everyone gets a bowl.",
+        "checks": [
+          [
+            "碗",
+            "Type the measure word for bowlfuls of noodles."
+          ],
+          [
+            "三",
+            "One for you and two for Tao. How many in total?"
+          ],
+          [
+            "她们",
+            "Two women have ordered noodles. Which written “they” refers to them?",
+            "written",
+            "他们"
+          ]
+        ],
+        "dialogue_id": "suzhou.day_suzhou_market.2"
+      }
+    },
+    {
+      "id": "suzhou.day_suzhou_market.3",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "x": 438,
+        "y": 336,
+        "skin": 3,
+        "name": "SERVER",
+        "intro": "I’m taking drinks to the window table.",
+        "checks": [
+          [
+            "茶",
+            "Type the Mandarin word for ‘tea’."
+          ],
+          [
+            "杯子",
+            "Type the Mandarin word for ‘cup’."
+          ],
+          [
+            "喝",
+            "Fill only the blank with the verb ‘to drink’.",
+            "我想＿茶。",
+            "wǒ xiǎng _ chá _",
+            [
+              "我",
+              "想",
+              "茶"
+            ]
+          ]
+        ],
+        "dialogue_id": "suzhou.day_suzhou_market.3"
+      }
+    },
+    {
+      "id": "suzhou.dongshan.grower",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "x": 480,
+        "y": 237,
+        "name": "DONGSHAN GROWER",
+        "skin": 1,
+        "intro": "My family sends the loquats to town. Can you help pack the baskets?",
+        "checks": [],
+        "dialogue_id": "suzhou.dongshan.grower"
+      }
+    },
+    {
+      "id": "table/chapter_03_suzhou/suzhou_walks",
+      "kind": "table",
+      "status": "active",
+      "data": {
+        "day_pingjiang": {
+          "size": [
+            1536,
+            1312
+          ],
+          "bounds": [
+            22,
+            176,
+            1492,
+            1118
+          ],
+          "bridges": [
+            288,
+            768,
+            1248
+          ],
+          "shops": [
+            [
+              0,
+              "TEA HOUSE"
+            ],
+            [
+              1,
+              "NOODLES"
+            ],
+            [
+              2,
+              "SILK"
+            ],
+            [
+              0,
+              "BOOKS"
+            ],
+            [
+              2,
+              "INK & BRUSH"
+            ],
+            [
+              1,
+              "BAKERY"
+            ],
+            [
+              3,
+              "GARDEN"
+            ],
+            [
+              0,
+              "TEA LEAVES"
+            ]
+          ],
+          "willows": [
+            32,
+            552,
+            944,
+            1384
+          ],
+          "stalls": [
+            96,
+            864
+          ],
+          "flowers": [
+            368,
+            1104,
+            1408
+          ],
+          "locals": [
+            {
+              "$record": "suzhou.day_pingjiang.0"
+            },
+            {
+              "$record": "suzhou.day_pingjiang.1"
+            },
+            {
+              "$record": "suzhou.day_pingjiang.2"
+            },
+            {
+              "$record": "suzhou.day_pingjiang.3"
+            },
+            {
+              "$record": "suzhou.day_pingjiang.4"
+            },
+            {
+              "$record": "suzhou.day_pingjiang.5"
+            },
+            {
+              "$record": "suzhou.day_pingjiang.6"
+            },
+            {
+              "$record": "suzhou.day_pingjiang.7"
+            },
+            {
+              "$record": "suzhou.day_pingjiang.8"
+            },
+            {
+              "$record": "suzhou.day_pingjiang.9"
+            },
+            {
+              "$record": "suzhou.day_pingjiang.10"
+            }
+          ],
+          "crossings": [
+            768,
+            1056
+          ],
+          "blocks": [
+            544,
+            832,
+            1120
+          ],
+          "lanes": [
+            "XUANQIAO ALLEY",
+            "DINGXIANG ALLEY"
+          ],
+          "houses": [
+            "TEA",
+            "EMBROIDERY",
+            "FANS",
+            "PASTRIES",
+            "SILK",
+            "CALLIGRAPHY"
+          ],
+          "side_shops": [
+            "SILK",
+            "BOOKS",
+            "SWEETS",
+            "HERBS",
+            "PAPER",
+            "TEA"
+          ]
+        },
+        "day_suzhou_market": {
+          "size": [
+            640,
+            448
+          ],
+          "bounds": [
+            22,
+            182,
+            596,
+            249
+          ],
+          "tables": [
+            [
+              48,
+              176
+            ],
+            [
+              464,
+              176
+            ],
+            [
+              48,
+              304
+            ],
+            [
+              464,
+              304
+            ]
+          ],
+          "locals": [
+            {
+              "$record": "suzhou.day_suzhou_market.0"
+            },
+            {
+              "$record": "suzhou.day_suzhou_market.1"
+            },
+            {
+              "$record": "suzhou.day_suzhou_market.2"
+            },
+            {
+              "$record": "suzhou.day_suzhou_market.3"
+            }
+          ]
+        },
+        "day_suzhou_waiting_room": {
+          "size": [
+            640,
+            360
+          ],
+          "bounds": [
+            22,
+            213,
+            596,
+            100
+          ],
+          "tables": [],
+          "locals": [],
+          "native_regions": true
+        },
+        "day_suzhou_information": {
+          "size": [
+            640,
+            360
+          ],
+          "bounds": [
+            22,
+            213,
+            596,
+            100
+          ],
+          "tables": [],
+          "locals": [],
+          "native_regions": true
+        },
+        "day_suzhou_station": {
+          "size": [
+            640,
+            736
+          ],
+          "bounds": [
+            22,
+            213,
+            596,
+            331
+          ],
+          "tables": [],
+          "locals": [],
+          "native_regions": true
+        },
+        "day_suzhou_dongshan": {
+          "size": [
+            640,
+            360
+          ],
+          "bounds": [
+            34,
+            231,
+            572,
+            96
+          ],
+          "tables": [],
+          "locals": [
+            {
+              "$record": "suzhou.dongshan.grower"
+            }
+          ],
+          "native_regions": true
+        }
+      }
+    },
+    {
+      "id": "suzhou.fact.pingjiang_layout",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "dialogue_id": "suzhou.fact.pingjiang_layout",
+        "type": "white",
+        "speaker": "LOCAL RESIDENT",
+        "source_url": "https://english.suzhou.gov.cn/szsenglish/sz4ajjq/201911/39c24a78b929414cb00a80f1ec75865f.shtml",
+        "beats": [
+          [
+            "say",
+            "LOCAL RESIDENT",
+            "Pingjiang is special because its roads and canals run alongside each other. People could travel through the old city by land or by water."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "suzhou.fact.canal_heritage",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "dialogue_id": "suzhou.fact.canal_heritage",
+        "type": "white",
+        "speaker": "BOAT ENTHUSIAST",
+        "source_url": "https://english.suzhou.gov.cn/szsenglish/szdtcyb/202411/066c4903706b4f6f934636a3e0bb2357.shtml",
+        "beats": [
+          [
+            "say",
+            "BOAT ENTHUSIAST",
+            "Suzhou's waterways form part of the wider Grand Canal heritage. The old streets, small bridges and homes show how closely life here was tied to water."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "suzhou.fact.old_city",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "dialogue_id": "suzhou.fact.old_city",
+        "type": "white",
+        "speaker": "WALKING TOUR GUIDE",
+        "source_url": "https://english.suzhou.gov.cn/szsenglish/szlsjq/201611/f7661df49e8e47419e09ea8dd70c2434.shtml",
+        "beats": [
+          [
+            "say",
+            "WALKING TOUR GUIDE",
+            "Pingjiang Road lies in the northeast of the old city. The area still preserves a traditional network of narrow lanes and parallel waterways."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "table/chapter_03_suzhou/cultural_npcs",
+      "kind": "table",
+      "status": "active",
+      "data": {
+        "facts": [
+          {
+            "$record": "suzhou.fact.pingjiang_layout"
+          },
+          {
+            "$record": "suzhou.fact.canal_heritage"
+          },
+          {
+            "$record": "suzhou.fact.old_city"
+          }
+        ]
+      }
+    },
+    {
+      "id": "table/chapter_03_suzhou/suzhou",
+      "kind": "table",
+      "status": "active",
+      "data": {
+        "dock": [
+          [
+            "words",
+            "我",
+            "你"
+          ],
+          [
+            "say",
+            "LIN TAO",
+            "The boatman waves both of us over. How would he address us?"
+          ],
+          [
+            "words",
+            "们",
+            "我们",
+            "你们"
+          ],
+          [
+            "line",
+            "LIN TAO",
+            [
+              "你们"
+            ],
+            "you · plural",
+            "You (plural)."
+          ],
+          [
+            "say",
+            "LIN TAO",
+            "Add men to wǒ for “we”, or to nǐ for “you all”. Listen for that same ending when the boatman calls us over."
+          ],
+          [
+            "recall",
+            "你们",
+            "Type the plural Mandarin pronoun ‘you’ (speaking to two people)."
+          ],
+          [
+            "words",
+            "想",
+            "坐",
+            "船"
+          ],
+          [
+            "line",
+            "LIN TAO",
+            [
+              "我",
+              "想",
+              "坐",
+              "船",
+              "。"
+            ],
+            "I · would like · ride · boat",
+            "I’d like to take a boat ride."
+          ],
+          [
+            "recall",
+            "坐",
+            "Type the Mandarin verb for “to take” a boat."
+          ],
+          [
+            "say",
+            "BOATMAN",
+            "I’ll row. You watch the banks and call the turns."
+          ],
+          [
+            "reading_stop",
+            "ink.dock"
+          ]
+        ],
+        "left": [
+          [
+            "say",
+            "BOATMAN",
+            "Our first bend! Watch the open water ahead."
+          ],
+          [
+            "words",
+            "左"
+          ]
+        ],
+        "right": [
+          [
+            "say",
+            "BOATMAN",
+            "The next bend goes the other way."
+          ],
+          [
+            "words",
+            "右"
+          ],
+          [
+            "hanzi",
+            "left_right",
+            "right"
+          ]
+        ],
+        "choice": [
+          [
+            "words",
+            "往",
+            "还是"
+          ],
+          [
+            "line",
+            "BOATMAN",
+            [
+              "往",
+              "左",
+              "还是",
+              "往",
+              "右",
+              "？"
+            ],
+            "towards · left · or · towards · right",
+            "Left or right?"
+          ]
+        ],
+        "people": [
+          [
+            "say",
+            "LIN TAO",
+            "There go the boatman and his passengers. Write about them as a group."
+          ],
+          [
+            "words",
+            "他们",
+            "她们"
+          ],
+          [
+            "say",
+            "LIN TAO",
+            "Both plural pronouns use the same suffix and sound identical. Choose the written form for an all-female group or the usual mixed group."
+          ],
+          [
+            "written",
+            "他们",
+            "她们",
+            "Which “they” includes the boatman and both women?"
+          ],
+          [
+            "hanzi_review",
+            "woman",
+            "people"
+          ]
+        ],
+        "look": [
+          [
+            "words",
+            "看",
+            "见"
+          ],
+          [
+            "if_known",
+            "见面",
+            [
+              [
+                "line",
+                "LIN TAO",
+                [
+                  "见面"
+                ],
+                "meet · face",
+                "Meet in person."
+              ]
+            ]
+          ],
+          [
+            "say",
+            "LIN TAO",
+            "Remember meeting face to face? Take the “see” from that word and put it after “look”."
+          ],
+          [
+            "words",
+            "看见"
+          ],
+          [
+            "line",
+            "LIN TAO",
+            [
+              "我",
+              "看",
+              "鱼"
+            ],
+            "I · look at · fish",
+            "I look at fish."
+          ],
+          [
+            "line",
+            "LIN TAO",
+            [
+              "我",
+              "看见",
+              "鱼"
+            ],
+            "I · see · fish",
+            "I see fish."
+          ],
+          [
+            "say",
+            "LIN TAO",
+            "The eye component at the bottom of the character for look is a reminder of looking. The compound with the result verb means actually seeing something."
+          ],
+          [
+            "recall",
+            "看见",
+            "Type the Mandarin verb for “to catch sight of”, not “to look”."
+          ],
+          [
+            "words",
+            "你",
+            "什么",
+            "了"
+          ],
+          [
+            "compose",
+            "I see a boat.",
+            [
+              "我",
+              "看见",
+              "船"
+            ],
+            "看见",
+            [
+              [
+                "我",
+                "看见",
+                "船",
+                "了"
+              ]
+            ]
+          ],
+          [
+            "say",
+            "BOATMAN",
+            "What did you just spot? Keep “what” in the spot where the fish or boat would go. At the end, le tells us something has just changed."
+          ],
+          [
+            "line",
+            "BOATMAN",
+            [
+              "你",
+              "看见",
+              "什么",
+              "了",
+              "？"
+            ],
+            "you · saw · what · new situation",
+            "What did you see?"
+          ]
+        ],
+        "count": [
+          [
+            "words",
+            "几",
+            "条",
+            "鱼"
+          ],
+          [
+            "say",
+            "BOATMAN",
+            "Hear the tiáo in miàntiáo? It means a strip. For long, slim things like fish, put tiáo between the number and the fish.",
+            {
+              "teaches_rule": "classifier-long"
+            }
+          ],
+          [
+            "words",
+            "一",
+            "两",
+            "三"
+          ],
+          [
+            "say",
+            "BOATMAN",
+            "Use liǎng for two before this counter. Use èr when counting aloud.",
+            {
+              "teaches_rule": "two-before-classifier"
+            }
+          ],
+          [
+            "line",
+            "BOATMAN",
+            [
+              "一",
+              "条",
+              "鱼"
+            ],
+            "one · counter · fish",
+            "One fish."
+          ],
+          [
+            "line",
+            "BOATMAN",
+            [
+              "两",
+              "条",
+              "鱼"
+            ],
+            "two · counter · fish",
+            "Two fish."
+          ],
+          [
+            "line",
+            "BOATMAN",
+            [
+              "三",
+              "条",
+              "鱼"
+            ],
+            "three · counter · fish",
+            "Three fish."
+          ],
+          [
+            "recall",
+            "条",
+            "Which measure word did you hear for fish?"
+          ],
+          [
+            "line",
+            "BOATMAN",
+            [
+              "我",
+              "看见",
+              "两",
+              "条",
+              "鱼"
+            ],
+            "I · see · two · counter · fish",
+            "I see two fish."
+          ],
+          [
+            "compose",
+            "I see three fish.",
+            [
+              "我",
+              "看见",
+              "三",
+              "条",
+              "鱼"
+            ],
+            "条",
+            [
+              [
+                "我",
+                "看见",
+                "三",
+                "条",
+                "鱼",
+                "了"
+              ]
+            ]
+          ],
+          [
+            "line",
+            "BOATMAN",
+            [
+              "你",
+              "看见",
+              "几",
+              "条",
+              "鱼",
+              "？"
+            ],
+            "you · see · how many · counter · fish",
+            "How many fish can you see?"
+          ]
+        ],
+        "landing": [
+          [
+            "say",
+            "LIN TAO",
+            "You made it to Wumen Bridge. You remembered more than I expected."
+          ],
+          [
+            "thought",
+            "He ticks something off in a little notebook and snaps it shut."
+          ],
+          [
+            "say",
+            "LIN TAO",
+            "One last game. Let’s retrace our trip, starting with that very first call."
+          ],
+          [
+            "hanzi_review",
+            "left_right",
+            "landing"
+          ],
+          [
+            "reading_stop",
+            "ink.landing"
+          ]
+        ],
+        "finale": [
+          [
+            "thought",
+            "Tao looks down. One corner of his mouth curls up."
+          ],
+          [
+            "say",
+            "LIN TAO",
+            "Hahahahaha!"
+          ],
+          [
+            "say",
+            "LIN TAO",
+            "You really thought I was just your language exchange buddy?"
+          ],
+          [
+            "say",
+            "LIN TAO",
+            "Two years of calls. The invitation. The trains. Those three bowls of noodles. Even the fish!"
+          ],
+          [
+            "say",
+            "LIN TAO",
+            "I tricked you into coming here to learn Chinese! And you fell for it. Every. Single. Word."
+          ],
+          [
+            "say",
+            "LIN TAO",
+            "Keep going. Every province, every stamp. When you catch up with me, we’ll play for real."
+          ],
+          [
+            "say",
+            "YOU",
+            "Hang on. Was any of it real?"
+          ],
+          [
+            "thought",
+            "He looks away. The roar overhead swallows his answer."
+          ]
+        ],
+        "farewell": [
+          "北京见！",
+          "běi jīng jiàn _",
+          "Beijing · see (you)",
+          "See you in Beijing!"
+        ],
+        "rounds": [
+          [
+            [
+              "我 叫",
+              "叫",
+              "Complete the phrase ‘I am called…’: type only the missing verb."
+            ],
+            [
+              "我 是 你 的 朋友",
+              "朋友",
+              "“I am your friend.” Fill only the word meaning “friend”."
+            ],
+            [
+              "我 是 你 的 朋友",
+              "是",
+              "“I am your friend.” Fill only the verb meaning “am”."
+            ]
+          ],
+          [
+            [
+              "他 是 我 的 朋友",
+              "他",
+              "Your message about me says “He is my friend.” Write “he”."
+            ],
+            [
+              "她 在 看 鱼",
+              "她",
+              "Remember the woman at the canal? Write “she” in her caption."
+            ]
+          ],
+          [
+            [
+              "这 是 你 的 行李 吗",
+              "的",
+              "At baggage claim, link “you” to “luggage” to ask if it’s yours."
+            ],
+            [
+              "这 是 你 的 行李 吗",
+              "吗",
+              "Is this your luggage? Finish the yes-or-no question."
+            ]
+          ],
+          [
+            [
+              "火车 站 在 哪儿",
+              "哪儿",
+              "Type only the missing Mandarin question word meaning ‘where’."
+            ],
+            [
+              "火车 站 在 哪儿",
+              "火车",
+              "Ask where the train station is. Put “train” before “station”."
+            ],
+            [
+              "你 在 哪儿",
+              "哪儿",
+              "Type only the missing Mandarin question word meaning ‘where’."
+            ]
+          ],
+          [
+            [
+              "我 想 点 三 碗 苏式面",
+              "想",
+              "“I’d like to order three bowls of Suzhou-style noodles.” Fill only “would like to”."
+            ],
+            [
+              "我 要 面条",
+              "要",
+              "Use the first customer’s direct “want” with noodles."
+            ],
+            [
+              "我 想 点 三 碗 苏式面",
+              "点",
+              "Fill only the verb meaning “to order” food."
+            ],
+            [
+              "我 要 三 碗 面条",
+              "要",
+              "“I want three bowls of noodles.” Fill only the direct verb “want”."
+            ],
+            [
+              "我 想 点 三 碗 苏式面",
+              "苏式面",
+              "Fill only the name of the dish: “Suzhou-style noodles”."
+            ]
+          ],
+          [
+            [
+              "三 碗 面条",
+              "碗",
+              "Type only the missing measure word for bowls."
+            ],
+            [
+              "两 条 鱼",
+              "条",
+              "And two fish? Fill in their counter."
+            ],
+            [
+              "三 碗 面条",
+              "三",
+              "One for you, two for me. How many altogether?"
+            ],
+            [
+              "两 条 鱼",
+              "两",
+              "Two fish. Which “two” goes before the counter?"
+            ]
+          ],
+          [
+            [
+              "往 左",
+              "左",
+              "Type only the Mandarin direction word ‘left’."
+            ],
+            [
+              "往 右",
+              "右",
+              "Type only the Mandarin direction word ‘right’."
+            ]
+          ],
+          [
+            [
+              "我 看见 鱼 了",
+              "看见",
+              "“I saw a fish.” Fill only the verb meaning “caught sight of”."
+            ],
+            [
+              "我 想 看 鱼",
+              "看",
+              "“I want to watch fish.” Fill only the verb meaning “watch”."
+            ],
+            [
+              "我 想 坐 船",
+              "船",
+              "Fill only the word meaning “boat”."
+            ]
+          ]
+        ],
+        "objectives": {
+          "dock": "Board the boat by the bridge",
+          "bridge": "Return to the Wumen Bridge landing",
+          "complete": "Explore Suzhou or revisit the bridge",
+          "return": "Return to Pingjiang Road",
+          "free": "Explore Suzhou",
+          "garden": "Visit the garden pond to the east",
+          "market": "Order noodles at the market to the west"
+        },
+        "stamp_route": [
+          "Hangzhou",
+          "Huangshan",
+          "Jingdezhen",
+          "Wuhan",
+          "Zhangjiajie",
+          "Chongqing"
+        ],
+        "afterglow": {
+          "first": "I said “see you” without thinking. Now I’m alone on the bridge, and my hands won’t stop shaking.",
+          "message": "I took your passport. Check the inside pocket. I’ll be waiting at the Forbidden City in Beijing.",
+          "reaction": "He knows I need that to get home. He’s the one who told me to keep it there.",
+          "call": "One ring. He hangs up. I try again. Straight to voicemail.",
+          "check": "That’s my passport cover. But it’s too light.",
+          "verified": "It’s a stamp book. My passport is gone.",
+          "resolve": "My train leaves in an hour. I need to report this. The boatman’s still down by the water."
+        }
+      }
+    },
+    {
+      "id": "table/chapter_03_suzhou/fruit_run",
+      "kind": "table",
+      "status": "active",
+      "data": {
+        "seller": "FRUIT SELLER",
+        "grower": "DONGSHAN GROWER",
+        "offer": "My lunch order is ready to go, except for the fruit. Could you pack an apple for the cook?",
+        "order": "An apple, please. Pick one from the stall, then put it in the cook’s empty basket beside me.",
+        "stock_check": [
+          [
+            "words",
+            "有",
+            "个",
+            "一"
+          ],
+          [
+            "line",
+            "FRUIT SELLER",
+            [
+              "我",
+              "有",
+              "一",
+              "个",
+              "苹果"
+            ],
+            "I · have · one · classifier · apple",
+            "I have one apple."
+          ],
+          [
+            "say",
+            "FRUIT SELLER",
+            "You've picked it up now. Tell the cook what's in your hand, not what you want to buy."
+          ],
+          [
+            "compose",
+            "I have one apple.",
+            [
+              "我",
+              "有",
+              "一",
+              "个",
+              "苹果"
+            ],
+            "有",
+            []
+          ]
+        ],
+        "after_pick": "That’s the apple. The empty basket beside me is for the noodle kitchen.",
+        "wrong": "Those little golden ones are loquats from Dongshan. They’re fruit too, but the cook asked for an apple. Try the other basket.",
+        "city_done": "Perfect. That apple’s for the cook. The golden loquats came from my sister’s orchard out by Lake Tai.",
+        "field_trip": "Want to see where our loquats grow? My sister’s in Dongshan, about thirty-seven kilometres southwest of the old city. We can take the bus there and back.",
+        "farm_intro": "See the low branch at the edge of the clearing? One cluster is ready. Bring it to the empty basket outside the packing shed.",
+        "farm_deliver": "Hold them gently by the stem. My empty basket is beside the packing shed.",
+        "farm_done": "That cluster is ready for the stand. I need a label that covers loquats AND apples, not just one kind.",
+        "label_practice": "Two baskets are headed to the kitchen: one for apples and one for mixed fruit. Help me put the labels on the right baskets.",
+        "recall": "Write the Mandarin word for the category “fruit”.",
+        "sources": [
+          "https://english.suzhou.gov.cn/szsenglish/atav/202501/9e55e354e3bb4573beab1f83598eda80.shtml",
+          "https://www.suzhou.gov.cn/szsrmzf/szyw/202606/4aaa371b58604f24ac9a376335d60912.shtml"
+        ]
+      }
+    },
+    {
+      "id": "table/chapter_03_suzhou/noodle_alley",
+      "kind": "table",
+      "status": "active",
+      "data": {
+        "speaker": "LIN TAO",
+        "hint_title": "LIN TAO   ·   CLUE",
+        "invitation": "My aunt runs a little noodle shop. Take my spare bike. Stay close and I’ll call the turns.",
+        "revisit": "The shortcut still leads to the noodle shop. Want to ride the alley again?",
+        "arrival": "See the little bowl by the door? My aunt saves a bit of fish for the alley cat. Come in before he gets ours too.",
+        "ready": "Go inside for noodles",
+        "following": "Follow Tao through the lanes",
+        "cues": [
+          {
+            "id": "left",
+            "words": [
+              "往",
+              "左"
+            ],
+            "voice": "往左！",
+            "english": "Left, onto the bridge!",
+            "hint": "Up over the canal",
+            "literal": "towards · left",
+            "arrow": "↑"
+          },
+          {
+            "id": "right",
+            "words": [
+              "往",
+              "右"
+            ],
+            "voice": "往右！",
+            "english": "Right, by the shutters!",
+            "hint": "Past the wooden shutters",
+            "literal": "towards · right",
+            "arrow": "→"
+          },
+          {
+            "id": "again",
+            "words": [
+              "这边",
+              "往",
+              "右"
+            ],
+            "voice": "这边，往右！",
+            "english": "Right, at the lanterns!",
+            "hint": "Down past the lanterns",
+            "literal": "this way · towards · right",
+            "arrow": "↓"
+          }
+        ],
+        "asides": [
+          {
+            "id": "fish",
+            "words": [
+              "看",
+              "鱼"
+            ],
+            "voice": "看，鱼！",
+            "english": "Look at the fish!",
+            "hint": "By the railing…",
+            "literal": "look · fish",
+            "marker": "Koi"
+          },
+          {
+            "id": "cat",
+            "words": [
+              "小",
+              "猫",
+              "也",
+              "看见",
+              "了"
+            ],
+            "voice": "小猫也看见了！",
+            "english": "The cat’s spotted them too!",
+            "hint": "My aunt’s best customer!",
+            "literal": "little · cat · also · see · [change]",
+            "marker": "Hunter"
+          },
+          {
+            "id": "regular",
+            "words": [
+              "它",
+              "在",
+              "等",
+              "我"
+            ],
+            "voice": "它在等我。",
+            "english": "He’s waiting for me.",
+            "hint": "Who got here first?",
+            "literal": "he · [ongoing] · wait · me",
+            "marker": "Supper"
+          }
+        ]
+      }
+    },
+    {
+      "id": "line/chapter_03_suzhou/express_trip/interact/that_s_mine_the_wheels_2ff95b63",
+      "kind": "line",
+      "status": "active",
+      "data": "That’s mine. The wheels rattle across the join in the floor."
+    },
+    {
+      "id": "line/chapter_03_suzhou/express_trip/interact/my_suitcase_is_still_on_b68dc71f",
+      "kind": "line",
+      "status": "active",
+      "data": "My suitcase is still on the rack. I should grab it before getting off."
+    },
+    {
+      "id": "line/chapter_03_suzhou/express_trip/family/perfect_timing_look_the_canals_059a9297",
+      "kind": "line",
+      "status": "active",
+      "data": "Perfect timing. Look, the canals are already getting wider. Suzhou won’t be long now."
+    },
+    {
+      "id": "line/chapter_03_suzhou/express_trip/family/the_roll_s_for_her_e136c652",
+      "kind": "line",
+      "status": "active",
+      "data": "The roll’s for her and the water’s mine. Thank you! There’s room at our table if you’d like to stay."
+    },
+    {
+      "id": "line/chapter_03_suzhou/express_trip/family/a_roll_for_my_daughter_b659ffc8",
+      "kind": "line",
+      "status": "active",
+      "data": "A roll for my daughter, a bottle of water for me. The counter’s just across the aisle."
+    },
+    {
+      "id": "line/chapter_03_suzhou/express_trip/family/are_you_going_to_the_034e4e6d",
+      "kind": "line",
+      "status": "active",
+      "data": "Are you going to the counter? My daughter’s finally settled by the window. Could you bring us something to eat and drink?"
+    },
+    {
+      "id": "line/chapter_03_suzhou/express_trip/family/a_roll_for_my_daughter_d40fa6d6",
+      "kind": "line",
+      "status": "active",
+      "data": "A roll for my daughter and a bottle of water for me, please."
+    },
+    {
+      "id": "line/chapter_03_suzhou/express_trip/order/all_sorted_at_the_window_03132bae",
+      "kind": "line",
+      "status": "active",
+      "data": "All sorted at the window table. The gangway back to your bag is behind you."
+    },
+    {
+      "id": "line/chapter_03_suzhou/express_trip/order/their_order_is_on_your_23842062",
+      "kind": "line",
+      "status": "active",
+      "data": "Their order is on your tray. The window table is on your right."
+    },
+    {
+      "id": "line/chapter_03_suzhou/express_trip/order/one_roll_in_the_paper_f634b943",
+      "kind": "line",
+      "status": "active",
+      "data": "One roll in the paper bag and a bottle beside it. Mind the tray as you cross the aisle."
+    },
+    {
+      "id": "line/chapter_03_suzhou/express_trip/order/i_ve_got_their_tray_ca27d2fa",
+      "kind": "line",
+      "status": "active",
+      "data": "I’ve got their tray. First, tell me what her daughter wants."
+    },
+    {
+      "id": "line/chapter_03_suzhou/express_trip/order/i_ve_put_the_roll_fe4920c4",
+      "kind": "line",
+      "status": "active",
+      "data": "I’ve put the roll and the water together for them."
+    },
+    {
+      "id": "line/chapter_03_suzhou/express_trip/order/your_order_s_complete_there_35c07899",
+      "kind": "line",
+      "status": "active",
+      "data": "Your order’s complete. There’s a free table just past the counter."
+    },
+    {
+      "id": "line/chapter_03_suzhou/express_trip/order/we_sell_bread_rolls_and_ff199431",
+      "kind": "line",
+      "status": "active",
+      "data": "We sell bread rolls and bottled water here. I can give you a hand when you’re ready."
+    },
+    {
+      "id": "line/chapter_03_suzhou/express_trip/order/one_bottle_here_you_go_e85664b2",
+      "kind": "line",
+      "status": "active",
+      "data": "One bottle. Here you go."
+    },
+    {
+      "id": "line/chapter_03_suzhou/express_trip/order/here_s_your_roll_still_413a6933",
+      "kind": "line",
+      "status": "active",
+      "data": "Here’s your roll, still warm from the oven."
+    },
+    {
+      "id": "line/chapter_03_suzhou/station_arrival/_toggle/suitcase_stored_return_here_to_b2e52baa",
+      "kind": "line",
+      "status": "active",
+      "data": "Suitcase stored. Return here to collect it."
+    },
+    {
+      "id": "line/chapter_03_suzhou/station_arrival/_toggle/unlocked_i_have_my_suitcase_4a8b4476",
+      "kind": "line",
+      "status": "active",
+      "data": "Unlocked. I have my suitcase again."
+    }
+  ]
+}

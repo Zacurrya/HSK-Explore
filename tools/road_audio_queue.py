@@ -36,7 +36,7 @@ def build():
     root=audio.DATA/"road_residents"
     words=audio.read(root/"words.json")
     locations=audio.read(root/"room_order.json")
-    lessons=audio.read(root/"encounters.json")
+    lessons=audio.read_data("road_residents/encounters")
     word_queue={}; line_queue={}; word_stats={}; line_stats={}
     def enqueue(target,store,ctx,pinyin,meaning):
         if target not in store:store[target]={"pinyin":pinyin,"meaning":meaning,**ctx}

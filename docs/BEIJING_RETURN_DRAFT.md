@@ -1,6 +1,6 @@
 # After Hongyadong: the other side of the photograph
 
-**Design proposal, not playable.** No selection in the menu, resource registration, promises of a release or changes to existing saves. Chapter number deliberately unassigned. The present Chongqing ending in `assets/data/campaign_beyond_wuhan.json` explicitly says that Lin Tao is waiting **in the Forbidden City in Beijing**. Keep his promise there; don't send the player to another distant city for an intermediate boss.
+**Design proposal, not playable.** No selection in the menu, resource registration, promises of a release or changes to existing saves. Chapter number deliberately unassigned. The present Chongqing ending in `assets/data/shared/dialogue.json` (record `table/campaign_beyond_wuhan`) explicitly says that Lin Tao is waiting **in the Forbidden City in Beijing**. Keep his promise there; don't send the player to another distant city for an intermediate boss.
 
 ## Why the player goes
 

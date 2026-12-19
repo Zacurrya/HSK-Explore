@@ -1,13 +1,14 @@
 extends SceneTree
+const DialogueData := preload("res://scripts/journey/dialogue_catalog.gd")
 const Cues := preload("res://scripts/journey/interaction_cues.gd")
 const Drive := preload("res://tests/helpers/city_arrival_driver.gd")
-const TRAIL := "res://assets/data/chapter_08_zhangjiajie/trail.json"
+const TRAIL := "chapter_08_zhangjiajie/trail"
 
 func _initialize() -> void:
 	call_deferred("_run")
 
 func _trail() -> void:
-	var locations:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(TRAIL))
+	var locations:Dictionary=DialogueData.document(TRAIL)
 	for key in locations:
 		if not (locations[key] is Dictionary and locations[key].has("objective")):continue
 		var place:Node=(load("res://scenes/chapter_08_zhangjiajie/"+key+".tscn") as PackedScene).instantiate()

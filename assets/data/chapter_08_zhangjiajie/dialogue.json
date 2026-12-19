@@ -1,0 +1,1193 @@
+{
+  "version": 2,
+  "records": [
+    {
+      "id": "zjj.fact.tianmen.ladder",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "dialogue_id": "zjj.fact.tianmen.ladder",
+        "source": "https://tyj.hunan.gov.cn/tyj/tslm/qmjs/202509/t20250902_33793493.html",
+        "beats": [
+          [
+            "say",
+            "Mountain guide",
+            "There are 999 steps up to the cave. Five gentler stretches, four steep ones. Take a break on the side terraces."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "zjj.fact.tianmen.rest",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "dialogue_id": "zjj.fact.tianmen.rest",
+        "source": "https://lyj.hunan.gov.cn/tslm_71206/slly/slgy/201512/t20151227_2587623.html",
+        "beats": [
+          [
+            "say",
+            "Visitor",
+            "There are five places to rest and make a wish. I always stop at the one for a long life. My wife says it’s just to catch my breath."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "zjj.tianmen.rest",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "dialogue_id": "zjj.tianmen.rest",
+        "known": "水",
+        "fallback": [
+          [
+            "say",
+            "Fellow climber",
+            "I packed two bottles of water. My brother packed his camera and forgot everything else. Take a sip before the next climb."
+          ]
+        ],
+        "beats": [
+          [
+            "say",
+            "Fellow climber",
+            "My brother’s asking for something from my bag. Can you tell what he needs?"
+          ],
+          [
+            "direction",
+            "水",
+            "shuǐ",
+            "From the stairs"
+          ]
+        ],
+        "hint": "Water. I’m glad I packed a second bottle."
+      }
+    },
+    {
+      "id": "zjj.tianmen.wish",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "dialogue_id": "zjj.tianmen.wish",
+        "beats": [
+          [
+            "say",
+            "Visitor",
+            "Calling your friend’s dad from the top? Tell him someone on the steps wished him a long life. You don’t need to tell him who."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "zjj.tianmen.watch",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "dialogue_id": "zjj.tianmen.watch",
+        "beats": [
+          [
+            "say",
+            "Hiker at the rail",
+            "My biggest mistake was looking down. I’m staying here until my legs stop shaking."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "zjj.tianmen.photo",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "dialogue_id": "zjj.tianmen.photo",
+        "beats": [
+          [
+            "say",
+            "Photographer",
+            "I’ve spent half the morning taking pictures of that opening. Nearly forgot to turn around and look back down."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "zjj.mei.cave",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "dialogue_id": "zjj.mei.cave",
+        "beats": [
+          [
+            "say",
+            "Mei",
+            "Dad used to carry me on his shoulders when I got tired. Let’s call him. There’s a good signal by the railing."
+          ]
+        ],
+        "after_call": "The last time I climbed these steps, I was on his shoulders. Now look at us."
+      }
+    },
+    {
+      "id": "zjj.mei.gate",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "dialogue_id": "zjj.mei.gate",
+        "beats": [
+          [
+            "say",
+            "Mei · Fellow hiker",
+            "Excuse me! Dad took this photo when he and Mum got married. He hasn’t been back since, and he never told me exactly where it was."
+          ],
+          [
+            "say",
+            "Mei",
+            "Two peaks and a crooked pine. I’d love to take the same photo for him, but I can’t find the way. Do you mind if I follow you?"
+          ]
+        ],
+        "reminder": "Two peaks and a crooked pine. I’ll stay with you and keep an eye out.",
+        "after_photo": "Look at them together. Same pine, same peaks, only ours is in colour.",
+        "after_call": "Dad says he’d rather keep the one with us in it."
+      }
+    },
+    {
+      "id": "zjj.mei.ford",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "dialogue_id": "zjj.mei.ford",
+        "beats": [
+          [
+            "say",
+            "Mei",
+            "I think those are the stepping stones. Which way do you hear me say?"
+          ],
+          [
+            "direction",
+            "右",
+            "yòu",
+            "Mei"
+          ]
+        ],
+        "hint": "Right, down the steps to the ford. The upper bridge leads to the same trail."
+      }
+    },
+    {
+      "id": "zjj.driver",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "dialogue_id": "zjj.driver",
+        "beats": [
+          [
+            "say",
+            "Shuttle driver",
+            "The valley paths meet here. I’ll take you to the foot of the cliff. You’ll need the lift for Yuanjiajie."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "zjj.attendant",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "dialogue_id": "zjj.attendant",
+        "beats": [
+          [
+            "say",
+            "Lift attendant",
+            "Take the middle car. Watch the tree line as you go up. The trail picks up again on the ridge."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "zjj.hiker",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "dialogue_id": "zjj.hiker",
+        "beats": [
+          [
+            "say",
+            "Hiker",
+            "Which way was the lift? Your friend called it out at the bend."
+          ],
+          [
+            "direction",
+            "左",
+            "zuǒ",
+            "Mei’s call"
+          ]
+        ],
+        "hint": "Left, back past the bend. Mei is the other way."
+      }
+    },
+    {
+      "id": "zjj.mei.ridge",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "dialogue_id": "zjj.mei.ridge",
+        "beats": [
+          [
+            "say",
+            "Mei",
+            "Here! Stand by the post. See how the peaks separate, with a little strip of sky between them? That’s Dad’s picture."
+          ]
+        ],
+        "after": "I’m going to frame them side by side."
+      }
+    },
+    {
+      "id": "table/chapter_08_zhangjiajie/trail",
+      "kind": "table",
+      "status": "active",
+      "data": {
+        "wulingyuan_south_gate": {
+          "name": "Wulingyuan · South Gate",
+          "objective": "Find the trail into the valley",
+          "photo_clue": "Look for the crooked pine in Mei’s photo",
+          "trip": "Day trip to Tianmen",
+          "next": "Walk to Golden Whip Stream"
+        },
+        "golden_whip_stream": {
+          "name": "Golden Whip Stream",
+          "objective": "Follow the ford or climb to the footbridge",
+          "upstream": "Look upstream",
+          "back": "Return to the gate",
+          "next": "Continue to Shuirao Simen"
+        },
+        "shuirao_simen": {
+          "name": "Shuirao Simen",
+          "objective": "Board the green valley shuttle",
+          "back": "Walk back to the stream",
+          "next": "Shuttle to the lift"
+        },
+        "bailong_station": {
+          "name": "Bailong · Valley station",
+          "objective": "Ride the Bailong Lift to the ridge",
+          "back": "Shuttle to Four Gates",
+          "next": "Ride the glass lift"
+        },
+        "yuanjiajie_ridge": {
+          "name": "Yuanjiajie · Ridge path",
+          "objective": "Look for the crooked pine between two peaks",
+          "back": "Return by lift",
+          "vista": "Look across the valley",
+          "photo": "Take Mei’s photo",
+          "trip": "Next day · Tianmen"
+        },
+        "tianmen_ladder": {
+          "name": "Tianmen Mountain · Heavenly Ladder",
+          "objective": "Walk up to Tianmen Cave",
+          "progress": "Climb to the cave     %d / %d steps",
+          "summit": "999 steps · Call Mei’s dad by the railing",
+          "finish": "Walk back down, or take the shortcut left",
+          "back": "Back to the park",
+          "look": "Look up at the cave",
+          "call": "Call Mei’s dad",
+          "descent": "Back to the square",
+          "arrival": "Tianmen Mountain · The next morning",
+          "transfer": "After a night in town, we reach the square below the cave.",
+          "tablets": {
+            "如意": "rú yì",
+            "青云": "qīng yún",
+            "长生": "cháng shēng",
+            "琴瑟": "qín sè",
+            "有余": "yǒu yú"
+          },
+          "conversation": [
+            [
+              "say",
+              "Mei",
+              "Dad? We’re right under the arch. Can you see the clouds through it?"
+            ],
+            [
+              "say",
+              "Dad",
+              "I can. Now turn the camera round a bit, would you?"
+            ],
+            [
+              "say",
+              "Mei",
+              "This way?"
+            ],
+            [
+              "say",
+              "Dad",
+              "There you are. That’s the picture I want to keep."
+            ]
+          ],
+          "wish": [
+            "say",
+            "Mei",
+            "Someone on the steps made a wish for you, Dad. A long life."
+          ],
+          "portrait": [
+            "say",
+            "Mei",
+            "He’s set our picture as his wallpaper. Look at that grin."
+          ]
+        },
+        "ride": "Bailong lift",
+        "done": "Photo taken · Back left for the Tianmen trip",
+        "photo_note": "Mei holds the pictures together. “Dad can’t climb any more. Now he gets to see it in colour. Tomorrow, let’s call him from Tianmen.”",
+        "vista_note": "One crooked pine, just like the print. But the peaks line up here. Try the next terrace, beyond the timber walk.",
+        "encounters": [
+          {
+            "$record": "zjj.fact.tianmen.ladder"
+          },
+          {
+            "$record": "zjj.fact.tianmen.rest"
+          },
+          {
+            "$record": "zjj.tianmen.rest"
+          },
+          {
+            "$record": "zjj.tianmen.wish"
+          },
+          {
+            "$record": "zjj.tianmen.watch"
+          },
+          {
+            "$record": "zjj.tianmen.photo"
+          },
+          {
+            "$record": "zjj.mei.cave"
+          },
+          {
+            "$record": "zjj.mei.gate"
+          },
+          {
+            "$record": "zjj.mei.ford"
+          },
+          {
+            "$record": "zjj.driver"
+          },
+          {
+            "$record": "zjj.attendant"
+          },
+          {
+            "$record": "zjj.hiker"
+          },
+          {
+            "$record": "zjj.mei.ridge"
+          }
+        ]
+      }
+    },
+    {
+      "id": "table/chapter_08_zhangjiajie/mei_ride",
+      "kind": "table",
+      "status": "active",
+      "data": {
+        "speaker": "Mei",
+        "talk": "Talk to Mei about the print",
+        "offer": "I'd like to give Dad the print myself. I'm heading to Chongqing too, and I've got my own bike by the park gate. Want to take the river road together?",
+        "accept": "Ride with Mei",
+        "later": "Stay a while",
+        "plan": "The short descent takes us to the shuttle. Our bikes are where we left them, by the south gate.",
+        "pickup_title": "Forest Park · South Gate",
+        "pickup_goal": "Collect your moped beside Mei’s bike",
+        "depart_goal": "Ride to the end of the road with Mei",
+        "depart_verb": "Set off together",
+        "shuttle": "Take the shuttle to our bikes",
+        "arrival": "Thanks for riding with me. I'll take the print from here. The train goes right through the building across the road.",
+        "film_caption": "LATER · WULING MOUNTAINS",
+        "film_subtitle": "The old road towards Chongqing"
+      }
+    },
+    {
+      "id": "table/chapter_08_zhangjiajie/stair_recall",
+      "kind": "table",
+      "status": "active",
+      "data": {
+        "zjj.tianmen.rest": {
+          "speaker": "Fellow climber",
+          "context": "I brought tea and water. Mei's picked tea. What about you?",
+          "meaning": "I want water.",
+          "tiles": [
+            "我",
+            "要",
+            "水"
+          ]
+        },
+        "zjj.tianmen.watch": {
+          "speaker": "Hiker at the rail",
+          "context": "My friend’s looking for us inside the rest hut. She’s on speaker. Tell her where you are.",
+          "meaning": "I'm outside.",
+          "tiles": [
+            "我",
+            "在",
+            "外边"
+          ]
+        },
+        "zjj.tianmen.photo": {
+          "speaker": "Photographer",
+          "context": "Imagine building this. Every year I take a photo from this step. Will you be back next year too?",
+          "meaning": "I'll come again next year.",
+          "tiles": [
+            "我",
+            "明年",
+            "还",
+            "来"
+          ]
+        }
+      }
+    },
+    {
+      "id": "resident.wulingyuan_south_gate.Mei.1",
+      "kind": "resident",
+      "status": "active",
+      "data": {
+        "id": "resident.wulingyuan_south_gate.Mei.1",
+        "room": "wulingyuan_south_gate",
+        "actor": "NPCs/Mei",
+        "speaker": "Mei",
+        "objective": "Look at the photograph by the trail map",
+        "targets": [
+          "这边",
+          "这里",
+          "这儿"
+        ],
+        "opening": "Look at the back. Dad pencilled in the stream, but not the lookout. Can you point out where we are on the trail map?",
+        "model": [
+          "我",
+          "在",
+          "这里"
+        ],
+        "gloss": "I’m here.",
+        "rule": "这里 and 这儿 both mean here; 这边 points to this side.",
+        "prompt": "I'm here.",
+        "answer": [
+          "我",
+          "在",
+          "这里"
+        ],
+        "lead": "Mei holds an old photograph beside the park map.",
+        "reply_context": "Mei is tracing the stream on the trail map. Point out where you are now."
+      }
+    },
+    {
+      "id": "resident.wulingyuan_south_gate.Ranger.2",
+      "kind": "resident",
+      "status": "active",
+      "data": {
+        "id": "resident.wulingyuan_south_gate.Ranger.2",
+        "room": "wulingyuan_south_gate",
+        "actor": "NPCs/Ranger",
+        "speaker": "Gate ranger",
+        "objective": "Trace the trail from the gate",
+        "targets": [
+          "知道",
+          "那",
+          "那边"
+        ],
+        "opening": "Do you see the sign beyond the rail? That is the path to the stream.",
+        "model": [
+          "我",
+          "不",
+          "知道"
+        ],
+        "gloss": "I don't know.",
+        "rule": "不 before the verb negates a fact or habit. 不知道 means not knowing; 没有 means not having or that something did not happen.",
+        "prompt": "I don't know.",
+        "answer": [
+          "我",
+          "不",
+          "知道"
+        ],
+        "skill": "negative-bu",
+        "lead": "The ranger follows a line on the map towards the stream.",
+        "reply_context": "The ranger is waiting for an answer. Tell him honestly that you aren't sure."
+      }
+    },
+    {
+      "id": "resident.wulingyuan_south_gate.Hiker.3",
+      "kind": "resident",
+      "status": "active",
+      "data": {
+        "id": "resident.wulingyuan_south_gate.Hiker.3",
+        "teaches_rules": [
+          "time-before-action"
+        ],
+        "room": "wulingyuan_south_gate",
+        "actor": "NPCs/Hiker",
+        "speaker": "Early hiker",
+        "objective": "Hear how the early hiker arrived",
+        "targets": [
+          "早",
+          "早上",
+          "早饭"
+        ],
+        "opening": "The breakfast stall was open when I got here. I had time for a hot bun before the bus pulled up.",
+        "model": [
+          "我",
+          "早上",
+          "吃",
+          "早饭"
+        ],
+        "gloss": "I eat breakfast in the morning.",
+        "rule": "Put when before what you do.",
+        "prompt": "I eat breakfast in the morning.",
+        "answer": [
+          "我",
+          "早上",
+          "吃",
+          "早饭"
+        ],
+        "lead": "An early hiker is finishing breakfast while the rest of the group gathers.",
+        "reply_context": "The hiker is comparing morning routines. Tell them yours."
+      }
+    },
+    {
+      "id": "resident.wulingyuan_south_gate.Ranger.4",
+      "kind": "resident",
+      "status": "active",
+      "data": {
+        "id": "resident.wulingyuan_south_gate.Ranger.4",
+        "room": "wulingyuan_south_gate",
+        "actor": "NPCs/Ranger",
+        "speaker": "Gate ranger",
+        "objective": "Make room for the next group",
+        "targets": [
+          "大",
+          "大家",
+          "人"
+        ],
+        "opening": "This is a big group. Could everyone stand where the next group can see you?",
+        "model": [
+          "这里",
+          "真",
+          "大"
+        ],
+        "gloss": "It's really big here.",
+        "rule": "真 adds genuine emphasis. 很 commonly links a subject to an adjective even when English wouldn't say 'very'.",
+        "prompt": "It's really big here.",
+        "answer": [
+          "这里",
+          "真",
+          "大"
+        ],
+        "recovery": true,
+        "skill": "degree",
+        "lead": "The ranger looks back at another group arriving. They're having trouble seeing past this one.",
+        "reply_context": "The view opens up beyond the gate. Tell the ranger your first impression."
+      }
+    },
+    {
+      "id": "resident.golden_whip_stream.Walker.1",
+      "kind": "resident",
+      "status": "active",
+      "data": {
+        "id": "resident.golden_whip_stream.Walker.1",
+        "room": "golden_whip_stream",
+        "actor": "NPCs/Walker",
+        "speaker": "Stream-side walker",
+        "objective": "Find the stream walker's family",
+        "targets": [
+          "弟弟",
+          "妹妹",
+          "家人"
+        ],
+        "opening": "My little brother crossed first. My little sister is still looking for fish with our family.",
+        "model": [
+          "我",
+          "和",
+          "弟弟",
+          "都",
+          "来"
+        ],
+        "gloss": "My younger brother and I are both coming.",
+        "rule": "和 joins people or objects. With two people doing the same action, place 都 after the pair.",
+        "prompt": "My younger sister and I are both coming.",
+        "answer": [
+          "我",
+          "和",
+          "妹妹",
+          "都",
+          "来"
+        ],
+        "skill": "coordination",
+        "lead": "A walker watches for family on opposite sides of the stream.",
+        "reply_context": "The walker is counting the group. Let them know who will join."
+      }
+    },
+    {
+      "id": "resident.golden_whip_stream.Photographer.2",
+      "kind": "resident",
+      "status": "active",
+      "data": {
+        "id": "resident.golden_whip_stream.Photographer.2",
+        "teaches_rules": [
+          "close-relative-de"
+        ],
+        "room": "golden_whip_stream",
+        "actor": "NPCs/Photographer",
+        "speaker": "Family photographer",
+        "objective": "Help frame the family photo",
+        "targets": [
+          "哥哥",
+          "姐姐",
+          "女儿"
+        ],
+        "opening": "Three people in the photo: my elder brother, my elder sister, and my daughter in the middle.",
+        "model": [
+          "她",
+          "是",
+          "我",
+          "女儿"
+        ],
+        "gloss": "She's my daughter.",
+        "rule": "With a close family member, 我的女儿 and 我女儿 can both work.",
+        "prompt": "She's my older sister. (Short form.)",
+        "answer": [
+          "她",
+          "是",
+          "我",
+          "姐姐"
+        ],
+        "lead": "The photographer wants to get three relatives in the same picture.",
+        "reply_context": "The photographer asks who is standing beside you. Introduce her."
+      }
+    },
+    {
+      "id": "resident.golden_whip_stream.Mei.3",
+      "kind": "resident",
+      "status": "active",
+      "data": {
+        "id": "resident.golden_whip_stream.Mei.3",
+        "teaches_rules": [
+          "small-quantity"
+        ],
+        "room": "golden_whip_stream",
+        "actor": "NPCs/Mei",
+        "speaker": "Mei",
+        "objective": "Share a little water with Mei",
+        "targets": [
+          "一点儿",
+          "一些",
+          "有些"
+        ],
+        "opening": "My bottle's almost empty. Just a little water, please. Some of the others have more.",
+        "model": [
+          "我",
+          "想",
+          "喝",
+          "一点儿",
+          "水"
+        ],
+        "gloss": "I'd like to drink a little water.",
+        "rule": "一点儿 + noun is a small amount. 一些水 means some water; 有些人 means some people.",
+        "prompt": "I'd like to drink a little water.",
+        "answer": [
+          "我",
+          "想",
+          "喝",
+          "一点儿",
+          "水"
+        ],
+        "lead": "Mei gives her water bottle a shake. It sounds almost empty.",
+        "reply_context": "Mei offers you her bottle. Tell her you only want a little."
+      }
+    },
+    {
+      "id": "resident.golden_whip_stream.Photographer.4",
+      "kind": "resident",
+      "status": "active",
+      "data": {
+        "id": "resident.golden_whip_stream.Photographer.4",
+        "teaches_rules": [
+          "plural-men",
+          "coordination"
+        ],
+        "room": "golden_whip_stream",
+        "actor": "NPCs/Photographer",
+        "speaker": "Stream photographer",
+        "objective": "Wait for the missing friends",
+        "targets": [
+          "和",
+          "朋友",
+          "们"
+        ],
+        "opening": "I'm waiting for my friends. Once they're all here we can take the photo together.",
+        "model": [
+          "我",
+          "和",
+          "朋友",
+          "在",
+          "这里"
+        ],
+        "gloss": "My friend and I are here.",
+        "rule": "们 can mark a group of people; 和 joins people together.",
+        "prompt": "My friend and I are here.",
+        "answer": [
+          "我",
+          "和",
+          "朋友",
+          "在",
+          "这里"
+        ],
+        "recovery": true,
+        "lead": "The stream photographer has the shot lined up, but not everyone is in it yet.",
+        "reply_context": "The photographer can't see you from the bridge. Call back for both of you."
+      }
+    },
+    {
+      "id": "resident.shuirao_simen.Driver.1",
+      "kind": "resident",
+      "status": "active",
+      "data": {
+        "id": "resident.shuirao_simen.Driver.1",
+        "teaches_rules": [
+          "clock-hour-minute"
+        ],
+        "room": "shuirao_simen",
+        "actor": "NPCs/Driver",
+        "speaker": "Shuttle driver",
+        "objective": "Check the shuttle's departure time",
+        "targets": [
+          "时候",
+          "现在",
+          "分"
+        ],
+        "opening": "It's nine oh five now. Come up when I open the door, not when the clock strikes nine.",
+        "model": [
+          "现在",
+          "九",
+          "点",
+          "五",
+          "分"
+        ],
+        "gloss": "It is nine oh five now.",
+        "rule": "For clock time, put 点 after the hour, then the minutes and 分.",
+        "prompt": "It's five past nine now.",
+        "answer": [
+          "现在",
+          "九",
+          "点",
+          "五",
+          "分"
+        ],
+        "lead": "The shuttle driver has a departure time in mind, not quite on the hour.",
+        "reply_context": "A passenger in the queue asks you for the time."
+      }
+    },
+    {
+      "id": "resident.shuirao_simen.Traveller.2",
+      "kind": "resident",
+      "status": "active",
+      "data": {
+        "id": "resident.shuirao_simen.Traveller.2",
+        "teaches_rules": [
+          "time-before-action"
+        ],
+        "room": "shuirao_simen",
+        "actor": "NPCs/Traveller",
+        "speaker": "Waiting traveller",
+        "objective": "Hear about the last shuttle",
+        "targets": [
+          "白天",
+          "晚",
+          "睡觉"
+        ],
+        "opening": "In the daytime I walk. At night I want to sleep; the last shuttle gets in late.",
+        "model": [
+          "我",
+          "晚上",
+          "想",
+          "睡觉"
+        ],
+        "gloss": "I want to sleep at night.",
+        "rule": "Time goes before 想 and the action.",
+        "prompt": "I want to sleep at night.",
+        "answer": [
+          "我",
+          "晚上",
+          "想",
+          "睡觉"
+        ],
+        "lead": "A traveller waiting for the bus is already yawning.",
+        "reply_context": "The traveller is discussing plans for tonight. Tell them yours."
+      }
+    },
+    {
+      "id": "resident.shuirao_simen.Driver.3",
+      "kind": "resident",
+      "status": "active",
+      "data": {
+        "id": "resident.shuirao_simen.Driver.3",
+        "room": "shuirao_simen",
+        "actor": "NPCs/Driver",
+        "speaker": "Shuttle driver",
+        "objective": "Count the minutes to the stop",
+        "targets": [
+          "分钟",
+          "四",
+          "五"
+        ],
+        "opening": "Four minutes if we leave now. Five if we wait for the walkers coming up the path. They look out of breath.",
+        "model": [
+          "五",
+          "分钟"
+        ],
+        "gloss": "Five minutes.",
+        "rule": "",
+        "prompt": "Four minutes.",
+        "answer": [
+          "四",
+          "分钟"
+        ],
+        "recovery": true,
+        "lead": "The driver glances back at the waiting group. Picking them up changes the journey time.",
+        "reply_context": "The group is watching for the shuttle. Give just the length of the wait."
+      }
+    },
+    {
+      "id": "resident.bailong_station.Attendant.1",
+      "kind": "resident",
+      "status": "active",
+      "data": {
+        "id": "resident.bailong_station.Attendant.1",
+        "room": "bailong_station",
+        "actor": "NPCs/Attendant",
+        "speaker": "Lift attendant",
+        "objective": "Collect the group's route cards",
+        "targets": [
+          "哪些",
+          "那些",
+          "这些"
+        ],
+        "opening": "I have folded route cards for the ride. These are ours; those go to the next group.",
+        "model": [
+          "这些",
+          "是",
+          "我们",
+          "的"
+        ],
+        "gloss": "These are ours.",
+        "rule": "这 and 那 become plural with 些: 这些 (these) and 那些 (those). 哪些 asks which ones.",
+        "prompt": "Those are ours.",
+        "answer": [
+          "那些",
+          "是",
+          "我们",
+          "的"
+        ],
+        "skill": "demonstrative",
+        "lead": "The lift attendant separates one group's folded route cards from the next group's.",
+        "reply_context": "Someone is about to move the bags over there. Tell them who they belong to."
+      }
+    },
+    {
+      "id": "resident.bailong_station.Waiting.2",
+      "kind": "resident",
+      "status": "active",
+      "data": {
+        "id": "resident.bailong_station.Waiting.2",
+        "room": "bailong_station",
+        "actor": "NPCs/Waiting",
+        "speaker": "Waiting passenger",
+        "objective": "Watch the doors with a passenger",
+        "targets": [
+          "有的",
+          "再",
+          "一下"
+        ],
+        "opening": "Some passengers wait by the railing. I'll look once more. Can you check the doors for a moment?",
+        "model": [
+          "我",
+          "再",
+          "看",
+          "一下"
+        ],
+        "gloss": "I'll take another quick look.",
+        "rule": "一下 after a verb makes the action brief. 再 before the verb means do it once more.",
+        "prompt": "I'll take another quick look.",
+        "answer": [
+          "我",
+          "再",
+          "看",
+          "一下"
+        ],
+        "skill": "brief-action",
+        "lead": "A passenger is checking the railing and can't see the doors at the same time.",
+        "reply_context": "The attendant thinks a bag is missing. Offer to check again."
+      }
+    },
+    {
+      "id": "resident.bailong_station.Attendant.3",
+      "kind": "resident",
+      "status": "active",
+      "data": {
+        "id": "resident.bailong_station.Attendant.3",
+        "room": "bailong_station",
+        "actor": "NPCs/Attendant",
+        "speaker": "Lift attendant",
+        "objective": "Keep the lift group together",
+        "targets": [
+          "六",
+          "七",
+          "三"
+        ],
+        "opening": "There are three places in this group, six in the next and seven after that. Let's keep groups together.",
+        "model": [
+          "三",
+          "个",
+          "人"
+        ],
+        "gloss": "Three people.",
+        "rule": "",
+        "prompt": "Six people.",
+        "answer": [
+          "六",
+          "个",
+          "人"
+        ],
+        "recovery": true,
+        "lead": "The attendant counts the spaces in the lift before calling the next group.",
+        "reply_context": "The attendant needs a headcount before the lift doors close."
+      }
+    },
+    {
+      "id": "resident.yuanjiajie_ridge.Mei.1",
+      "kind": "resident",
+      "status": "active",
+      "data": {
+        "id": "resident.yuanjiajie_ridge.Mei.1",
+        "room": "yuanjiajie_ridge",
+        "actor": "NPCs/Mei",
+        "speaker": "Mei",
+        "objective": "Choose a photograph for Mei's dad",
+        "targets": [
+          "哪个",
+          "那里",
+          "千"
+        ],
+        "opening": "We took a thousand photos, or so it feels. Which one should I send Dad? The one from over there?",
+        "model": [
+          "你",
+          "喜欢",
+          "哪个"
+        ],
+        "gloss": "Which one do you like?",
+        "rule": "哪个 asks which one. Put it where the chosen item would be, without 吗.",
+        "prompt": "Which one do you like?",
+        "answer": [
+          "你",
+          "喜欢",
+          "哪个"
+        ],
+        "skill": "question-ge",
+        "lead": "Mei holds up two pictures. Which one will mean more to Dad?",
+        "reply_context": "Mei is comparing the views from two paths. Ask which she prefers."
+      }
+    },
+    {
+      "id": "resident.yuanjiajie_ridge.Visitor.2",
+      "kind": "resident",
+      "status": "active",
+      "data": {
+        "id": "resident.yuanjiajie_ridge.Visitor.2",
+        "room": "yuanjiajie_ridge",
+        "actor": "NPCs/Visitor",
+        "speaker": "Ridge visitor",
+        "objective": "Frame the children against the peaks",
+        "targets": [
+          "男",
+          "女",
+          "小朋友"
+        ],
+        "opening": "The boy and girl are trying to stand tall like the rock pillars. The little girl can't keep a straight face.",
+        "model": [
+          "那个",
+          "小朋友",
+          "在",
+          "那里"
+        ],
+        "gloss": "That child is over there.",
+        "rule": "",
+        "prompt": "That child is over there.",
+        "answer": [
+          "那个",
+          "小朋友",
+          "在",
+          "那里"
+        ],
+        "lead": "Two children are trying to stand as tall as the pillars. A visitor watches them pose.",
+        "reply_context": "A visitor is looking for a child. Point them in the right direction."
+      }
+    },
+    {
+      "id": "resident.yuanjiajie_ridge.Hiker.3",
+      "kind": "resident",
+      "status": "active",
+      "data": {
+        "id": "resident.yuanjiajie_ridge.Hiker.3",
+        "room": "yuanjiajie_ridge",
+        "actor": "NPCs/Hiker",
+        "speaker": "Looking-out hiker",
+        "objective": "Look across the ravine",
+        "targets": [
+          "哪",
+          "哪儿",
+          "那儿"
+        ],
+        "opening": "See where I'm pointing? The ridge across the ravine, not the rocks down below. That's the one in her picture.",
+        "model": [
+          "你",
+          "去",
+          "哪儿"
+        ],
+        "gloss": "Where are you going?",
+        "rule": "哪 asks which; 哪儿 asks where; 那儿 means there.",
+        "prompt": "Where are you going?",
+        "answer": [
+          "你",
+          "去",
+          "哪儿"
+        ],
+        "recovery": true,
+        "lead": "A hiker points across the ravine. Following the nearer ridge would miss the view.",
+        "reply_context": "The hiker reaches the fork at the same time as you. Ask about their route."
+      }
+    },
+    {
+      "id": "resident.tianmen_ladder.Guide.1",
+      "kind": "resident",
+      "status": "active",
+      "data": {
+        "id": "resident.tianmen_ladder.Guide.1",
+        "room": "tianmen_ladder",
+        "actor": "NPCs/Guide",
+        "speaker": "Stair guide",
+        "objective": "Date the postcard on the steps",
+        "targets": [
+          "日",
+          "月",
+          "年"
+        ],
+        "opening": "A visitor wrote the date on a postcard at the bottom of the steps. Year first, then month and day.",
+        "model": [
+          "三",
+          "月",
+          "五",
+          "日"
+        ],
+        "gloss": "March the fifth.",
+        "rule": "Dates run from larger to smaller: year, month, day. 日 is common in writing; 号 is common in speech.",
+        "prompt": "April fifth. (Written date.)",
+        "answer": [
+          "四",
+          "月",
+          "五",
+          "日"
+        ],
+        "skill": "calendar-order",
+        "lead": "The stair guide turns over a postcard. Someone has dated the climb.",
+        "reply_context": "The guide is filling out the trail register. Give the date as it would appear in writing."
+      }
+    },
+    {
+      "id": "resident.tianmen_ladder.Grandpa.2",
+      "kind": "resident",
+      "status": "active",
+      "data": {
+        "id": "resident.tianmen_ladder.Grandpa.2",
+        "room": "tianmen_ladder",
+        "actor": "NPCs/Grandpa",
+        "speaker": "Grandpa on the terrace",
+        "objective": "Compare this climb with last year's",
+        "targets": [
+          "去年",
+          "今年",
+          "明年"
+        ],
+        "opening": "Last year I stopped here. This year I managed another flight. Next year? We'll see!",
+        "model": [
+          "我",
+          "明年",
+          "还",
+          "来"
+        ],
+        "gloss": "I'll come again next year.",
+        "rule": "",
+        "prompt": "I'll come again next year.",
+        "answer": [
+          "我",
+          "明年",
+          "还",
+          "来"
+        ],
+        "lead": "An older walker recognises this terrace. Last year it was as far as he got.",
+        "reply_context": "Grandpa asks whether this will be your last visit to the mountain."
+      }
+    },
+    {
+      "id": "resident.tianmen_ladder.Sister.3",
+      "kind": "resident",
+      "status": "active",
+      "data": {
+        "id": "resident.tianmen_ladder.Sister.3",
+        "room": "tianmen_ladder",
+        "actor": "NPCs/Sister",
+        "speaker": "Older sister",
+        "objective": "Wait beside the railing",
+        "targets": [
+          "外边",
+          "边",
+          "事"
+        ],
+        "opening": "Wait by my side, not outside the rail. I have something to tell you before we head up again.",
+        "model": [
+          "我",
+          "在",
+          "外边"
+        ],
+        "gloss": "I'm outside.",
+        "rule": "The suffix 边 makes a side or direction: 这边 this side, 那边 that side, 外边 outside.",
+        "prompt": "I'm outside.",
+        "answer": [
+          "我",
+          "在",
+          "外边"
+        ],
+        "skill": "suffix-bian",
+        "lead": "An older sister holds back by the rail. She wants a word before the next flight.",
+        "reply_context": "The guide is looking for you indoors. Call back and tell them where you are."
+      }
+    },
+    {
+      "id": "resident.tianmen_ladder.Guide.4",
+      "kind": "resident",
+      "status": "active",
+      "data": {
+        "id": "resident.tianmen_ladder.Guide.4",
+        "room": "tianmen_ladder",
+        "actor": "NPCs/Guide",
+        "speaker": "Stair guide",
+        "objective": "Find where the group first met",
+        "targets": [
+          "百",
+          "了",
+          "见"
+        ],
+        "opening": "We met at the hundredth step. At the summit we'll be able to say we have met here before.",
+        "model": [
+          "一",
+          "百"
+        ],
+        "gloss": "One hundred.",
+        "rule": "Say 一百 for one hundred; 百 comes after the digit. Likewise 一千 means one thousand.",
+        "prompt": "One thousand.",
+        "answer": [
+          "一",
+          "千"
+        ],
+        "recovery": true,
+        "skill": "number-hundred",
+        "lead": "The guide recognises a face from a lower landing.",
+        "reply_context": "Your group is comparing big numbers on the climb. Read this round number aloud."
+      }
+    }
+  ]
+}

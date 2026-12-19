@@ -1,4 +1,5 @@
 extends Node2D
+const DialogueData := preload("res://scripts/journey/dialogue_catalog.gd")
 ## Shared city route; direct launches are save-isolated. Campaign entry is explicit.
 const Onward := preload("res://scripts/journey/beyond_wuhan.gd")
 const ChapterTrial := preload("res://scripts/ui/chapter_trial.gd")
@@ -18,7 +19,7 @@ const FoodVisit := preload("res://scripts/chapter_09_chongqing/food_visit.gd")
 const StreetWalk := preload("res://scripts/chapter_09_chongqing/street_walk.gd")
 const Cards := preload("res://scripts/ui/session_cards.gd")
 const History := preload("res://scripts/ui/card_history.gd")
-const Note := "res://assets/data/chapter_09_chongqing/preview_route.json"
+const Note := "chapter_09_chongqing/preview_route"
 const Painting := "res://assets/art/cinematics/chongqing/hongyadong_dusk.png"
 const CLOSE := "res://scenes/ui/scene_preview_picker.tscn"
 const TAP_RADIUS := 34.0
@@ -36,7 +37,7 @@ var road_destination := ""
 var last_road_district := ""
 var journey_stage := "clock"
 
-var scopes: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(Note))
+var scopes: Dictionary = DialogueData.document(Note)
 var markers := {}
 var talkers := {}
 var ambience: AudioStreamPlayer
@@ -657,21 +658,21 @@ func use(key: String) -> void:
 			enter(exit[0],exit[1])
 	elif key=="take_list":
 		if food.completed(self,"cook_listen_order"):
-			_note("COURIER","You made it to Auntie Zhou’s! Did she make you stay for a bowl too?",_hud)
+			_note("COURIER",DialogueData.text_line("line/chapter_09_chongqing/chapter_preview/use/you_made_it_to_auntie_41217520"),_hud)
 		elif food.completed(self,key):
-			_note("COURIER","The supper order is in your pocket. Cross at the stripes, then take the stone steps down to Shibati.",_hud)
+			_note("COURIER",DialogueData.text_line("line/chapter_09_chongqing/chapter_preview/use/the_supper_order_is_in_0fc89963"),_hud)
 		else:
 			_clear()
-			_frame("COURIER","I’m waiting on a delivery here. Could you take this supper order down to Auntie Zhou? Red awning, just past the Shibati steps.")
+			_frame("COURIER",DialogueData.text_line("line/chapter_09_chongqing/chapter_preview/use/i_m_waiting_on_a_276e849e"))
 			chat_primary = _button("Take the order",Rect2(342,290,155,32),_accept_order,true)
 			_button("Not this time",Rect2(144,290,153,32),_hud)
 	elif key=="supper_guest":
 		if food.completed(self,"share_hotpot"):
-			_note("XIAO HE’S NEIGHBOUR","So Auntie Zhou saved you a seat! Last time she said ‘one more bite’, I missed the last train. Try the balcony before the lights come on.",_hud)
+			_note("XIAO HE’S NEIGHBOUR",DialogueData.text_line("line/chapter_09_chongqing/chapter_preview/use/so_auntie_zhou_saved_you_a508148c"),_hud)
 		elif food.completed(self,"cook_listen_order"):
-			_note("XIAO HE’S NEIGHBOUR","Have you eaten yet? Once the two tables have their orders, there’s a seat for you too.",_hud)
+			_note("XIAO HE’S NEIGHBOUR",DialogueData.text_line("line/chapter_09_chongqing/chapter_preview/use/have_you_eaten_yet_once_fc96ab85"),_hud)
 		else:
-			_note("XIAO HE’S NEIGHBOUR","Hungry? Head down to Shibati. My neighbour runs a little hotpot place under a red awning.",_hud)
+			_note("XIAO HE’S NEIGHBOUR",DialogueData.text_line("line/chapter_09_chongqing/chapter_preview/use/hungry_head_down_to_shibati_4eaf3a15"),_hud)
 	elif key=="bridge_sketch" and _postcard_waits():
 		if Reach.point(art.feet,anchor(key),radius(key))==INF:return
 		_clear()
@@ -695,7 +696,7 @@ func use(key: String) -> void:
 
 func _accept_order() -> void:
 	book.file.set_value(food.SAVE,"take_list",true)
-	_note("COURIER","One table wants two portions, the other wants one. I’ve written it down. Tell her I’ll bring the vegetables after the rush.",_hud)
+	_note("COURIER",DialogueData.text_line("line/chapter_09_chongqing/chapter_preview/_accept_order/one_table_wants_two_portions_f57dcc14"),_hud)
 
 func _lift(descending:bool,done:Callable) -> void:
 	_clear()
