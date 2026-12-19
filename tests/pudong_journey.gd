@@ -17,7 +17,7 @@ func _press(label: String) -> void:
 
 func _find_button(parent: Node, label: String) -> Button:
 	for child in parent.get_children():
-		if child is Button and (child.text == label or child.name == label):
+		if child is Button and (child.text == label or child.name == label or child.accessibility_name == label):
 			return child
 		var nested := _find_button(child,label)
 		if nested:

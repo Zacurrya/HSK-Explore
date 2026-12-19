@@ -1,18 +1,18 @@
 extends RefCounted
-## Local travel and delivery actions. No external services.
+## Local travel, practice and journey tools. No external services.
 const PhoneScene := preload("res://scenes/ui/travel_phone.tscn")
-enum App { TAXI, FOOD, BIKE }
+enum App { TAXI = 0, BIKE = 2 }
 var game
 var phone: Control
 var target := 0
 var bike := -1
-var meal := ""
 
 func _show(home: bool) -> void:
 	game._clear()
 	phone = PhoneScene.instantiate() as Control
 	game.ui.add_child(phone)
 	phone.get_node("Home").visible = home
+	phone.get_node("HomeWallpaper").visible = home
 	phone.get_node("Detail").visible = not home
 
 func _connect(path: String, caption: String, action: Callable) -> Button:
@@ -33,7 +33,6 @@ func _back_key(event: InputEvent) -> void:
 
 func open(host) -> void:
 	game = host
-	meal = game.book.file.get_value("phone","delivery","")
 	_show(true)
 	# Only advertise rides the player can actually start or end at this location.
 	# Story-owned bicycles in later chapters are not hotel-street rentals.
@@ -41,31 +40,34 @@ func open(host) -> void:
 	var mounted: bool = game.art.mounted_bike >= 0
 	var waiting_at_curb: bool = game.art.room == "S09-curb" and game.art.cab_time < 4.1
 	if waiting_at_curb or game.art.room == "day_station_rank" or (hotel_street and not mounted):
-		_connect("Home/Taxi", "Taxi", launch.bind(App.TAXI)).show()
+		_connect("Home/Tools/Taxi", "Taxi", launch.bind(App.TAXI)).show()
 	if hotel_street and (mounted or game.art.nearby_bike() >= 0):
-		_connect("Home/Bike", "End ride" if mounted else "Bike hire", launch.bind(App.BIKE)).show()
-	_connect("Home/Food", "Delivery ready" if meal else "Food delivery", launch.bind(App.FOOD))
+		_connect("Home/Tools/Bike", "End ride" if mounted else "Bike hire", launch.bind(App.BIKE)).show()
 	var memory:String=""
 	if game.chapter.active and int(game.chapter.data.get("chapter",0)) in [4,5,6,7]:
 		memory=String(game.chapter.resident.get("lead",""))
 		if memory.is_empty():memory=preload("res://scripts/journey/road_handoffs.gd").departure(game.chapter.stage)
 	if game.art.room=="day_suzhou_station":
-		_connect("Home/Local","Luggage locker · A12",game.chapter.arrival.locker.bind(game)).show()
+		_connect("Home/Tools/Local", "Locker A12", game.chapter.arrival.locker.bind(game)).show()
 	elif game.art.room=="day_pingjiang":
-		_connect("Home/Local","Old town map",game.chapter.arrival.map.bind(game)).show()
+		_connect("Home/Tools/Local", "Old town map", game.chapter.arrival.map.bind(game)).show()
 	elif not memory.is_empty():
-		_connect("Home/Local","Where was I?",_detail.bind("Travel notes",memory,"",Callable())).show()
+		_connect("Home/Tools/Local", "Where was I?", _detail.bind("Travel notes",memory,"",Callable())).show()
 	var has_reminder:bool=not game.phone_reminder.pending().is_empty()
 	var practice:=_connect("Home/Practice","1 practice reminder" if has_reminder else "Practice vocabulary",_reminder if has_reminder else game._phone_practice)
 	practice.grab_focus()
 	if not game.is_scene_preview():
-		_connect("Home/Utilities/Settings", "Settings", settings)
+		_connect("Home/Header/Settings", "", settings)
 	else:
-		phone.get_node("Home/Utilities/Settings").hide()
-	_connect("Home/Utilities/Menu", "Main menu", game._menu)
+		phone.get_node("Home/Header/Settings").hide()
+	_connect("Home/Menu", "Main menu", game._menu)
 	if game.chapter.active and game.chapter.suzhou.visited("complete"):
-		_connect("Home/Passport", "Journey passport", game.chapter.suzhou.passport).show()
-	_connect("Home/Close", "Close phone", game._return_to_place)
+		_connect("Home/Tools/Passport", "Passport", game.chapter.suzhou.passport).show()
+	_connect("Home/Header/Close", "", game._return_to_place)
+	var tools := phone.get_node("Home/Tools") as GridContainer
+	var has_tools := tools.get_children().any(func(tool): return tool.visible)
+	tools.visible = has_tools
+	phone.get_node("Home/ToolsTitle").visible = has_tools
 
 func settings(focus_sound := false) -> void:
 	var config := ConfigFile.new()
@@ -111,6 +113,8 @@ func _dismiss_notice() -> void:
 	game._phone()
 
 func launch(app: int) -> void:
+	if app not in [App.TAXI, App.BIKE]:
+		return
 	if app==App.TAXI and game.art.room=="day_station_rank":
 		game.chapter.arrival.book_taxi(game)
 		return
@@ -119,7 +123,7 @@ func launch(app: int) -> void:
 		game.art.mounted_bike = -1
 		game._return_to_place()
 		return
-	var data: Array = game.book.route.apps[app]
+	var data: Array = game.book.route.phone_rides["taxi" if app == App.TAXI else "bike"]
 	game._queue_vocab([data[0]],0,game._recall.bind(data[0],data[1],_service.bind(app)))
 
 func _service(app: int) -> void:
@@ -132,29 +136,12 @@ func _service(app: int) -> void:
 				_detail("Taxi","Ride to the convenience store?" if target==1680 else "Ride back to the hotel?","Take ride",_take_street_taxi)
 			else:
 				_message("Book from the station taxi rank or on the hotel street.")
-		App.FOOD:
-			if meal:
-				_detail("Food delivery",meal,"Eat now",_eat)
-			else:
-				_detail("Food delivery","Choose a snack.","Bread",_deliver.bind("Bread"),"Tea",_deliver.bind("Tea"))
 		App.BIKE:
 			bike = game.art.nearby_bike()
 			if game.art.room!="S09-night-street" or bike<0:
 				_message("Stand beside a mint bike on the hotel street to unlock it.")
 			else:
 				_detail("Bike hire","The bike beside you is ready.","Unlock bike",_mount_bike)
-
-func _eat() -> void:
-	meal = ""
-	game.book.file.set_value("phone","delivery",meal)
-	game.book.save()
-	_message("That hit the spot!")
-
-func _deliver(item: String) -> void:
-	meal = item+" delivered"
-	game.book.file.set_value("phone","delivery",meal)
-	game.book.save()
-	_message(meal)
 
 func _mount_bike() -> void:
 	if bike<0 or game.art.nearby_bike()!=bike:

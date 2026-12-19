@@ -22,15 +22,10 @@ func _run() -> void:
 	game._phone()
 	await snap("phone")
 	var apps = game.phone_apps
-	assert(game.ui.has_node("TravelPhone/Home/Bike"))
+	assert(game.ui.has_node("TravelPhone/Home/Tools/Bike"))
 	assert(not game.ui.has_node("TravelPhone/Home/Pay"))
-	apps.launch(1)
-	game._typed("waimai")
-	game.ui.get_node("TravelPhone/Detail/First").pressed.emit()
-	assert(apps.meal=="Bread delivered")
+	assert(not game.ui.has_node("TravelPhone/Home/Food"))
 	assert(not game.book.file.has_section_key("phone","spent") and not game.book.file.has_section_key("phone","recent"))
-	await snap("delivery")
-	apps._eat()
 	game._phone_practice()
 	await snap("book")
 	var lights = game.lanterns
@@ -142,16 +137,14 @@ func _run() -> void:
 	assert(game.book.file.get_section_keys("street").size()==7)
 	var saved = preload("res://scripts/journey/word_book.gd").new()
 	assert(not saved.file.has_section_key("phone","spent") and not saved.file.has_section_key("phone","recent"))
-	# An older traveller keeps the completed delivery; obsolete keys are ignored rather than rewritten.
+	# An older traveller retains all legacy delivery values even though there is no app.
 	game.book.file.set_value("phone","spent",32)
 	game.book.file.set_value("phone","recent",["legacy record"])
 	game.book.file.set_value("phone","delivery","Tea delivered")
 	game.book.save()
 	game._phone()
-	assert(apps.meal=="Tea delivered")
-	apps._service(1)
-	game.ui.get_node("TravelPhone/Detail/First").pressed.emit()
-	assert(not apps.meal and game.book.file.get_value("phone","spent")==32)
+	assert(game.book.file.get_value("phone","delivery")=="Tea delivered")
+	assert(game.book.file.get_value("phone","spent")==32)
 	assert(game.book.file.get_value("phone","recent")==["legacy record"])
 	current_scene.queue_free()
 	await create_timer(1.6).timeout

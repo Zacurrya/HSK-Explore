@@ -6,6 +6,13 @@
 [ext_resource type="PackedScene" path="res://scenes/chapter_02_shanghai/parts/pearl_gate_one.tscn" id="Gate"]
 [ext_resource type="Shader" path="res://scripts/chapter_02_shanghai/pearl_silhouette.gdshader" id="Ink"]
 
+[ext_resource type="Texture2D" path="res://assets/art/tilesets/bund_streets.png" id="PlazaStones"]
+[ext_resource type="Shader" path="res://scripts/chapter_02_shanghai/pearl_plaza_stone.gdshader" id="StoneSurface"]
+[ext_resource type="Texture2D" path="res://assets/art/props/bund_city/book_cart.png" id="Postcards"]
+[ext_resource type="Texture2D" path="res://assets/art/props/bund_city/plane_tree.png" id="PlaneTree"]
+[ext_resource type="Texture2D" path="res://assets/art/props/bund_city/flower_bench.png" id="FlowerBench"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
+
 [sub_resource type="ShaderMaterial" id="InkOverlay"]
 shader = ExtResource("Ink")
 
@@ -27,21 +34,9 @@ fill_to = Vector2(0, 1)
 [sub_resource type="BoxMesh" id="Box0"]
 size = Vector3(540, 1.4, 370)
 
-[sub_resource type="StandardMaterial3D" id="Concrete"]
-albedo_color = Color(0.62, 0.61, 0.64, 1)
-roughness = 0.87
-metallic_specular = 0.19
-
-[sub_resource type="BoxMesh" id="Box1"]
-size = Vector3(212, 0.038, 0.13)
-
-[sub_resource type="StandardMaterial3D" id="Seam"]
-albedo_color = Color(0.39, 0.4, 0.47, 1)
-roughness = 0.87
-metallic_specular = 0.19
-
-[sub_resource type="BoxMesh" id="Box2"]
-size = Vector3(0.15, 0.033, 69)
+[sub_resource type="ShaderMaterial" id="PlazaPaving"]
+shader = ExtResource("StoneSurface")
+shader_parameter/paving_atlas = ExtResource("PlazaStones")
 
 [sub_resource type="BoxMesh" id="Box3"]
 size = Vector3(0.7, 0.058, 57)
@@ -234,110 +229,68 @@ light_energy = 1.11
 
 [node name="LujiazuiLowSilhouettes" type="Node3D" parent="View/Viewport/Rig"]
 
+[node name="PlazaLife" type="Node3D" parent="View/Viewport/Rig/Forecourt"]
+
+[node name="WestPlaneTree" type="Sprite3D" parent="View/Viewport/Rig/Forecourt/PlazaLife"]
+position = Vector3(-15.4, 3.24, 144)
+pixel_size = 0.045
+texture_filter = 0
+texture = ExtResource("PlaneTree")
+alpha_cut = 1
+
+[node name="EastPlaneTree" type="Sprite3D" parent="View/Viewport/Rig/Forecourt/PlazaLife"]
+position = Vector3(16.8, 3.24, 144.8)
+pixel_size = 0.045
+flip_h = true
+texture_filter = 0
+texture = ExtResource("PlaneTree")
+alpha_cut = 1
+
+[node name="PostcardCart" type="Sprite3D" parent="View/Viewport/Rig/Forecourt/PlazaLife"]
+position = Vector3(-9.75, 1.54, 147.5)
+pixel_size = 0.035
+texture_filter = 0
+texture = ExtResource("Postcards")
+alpha_cut = 1
+
+[node name="PostcardSeller" type="Sprite3D" parent="View/Viewport/Rig/Forecourt/PlazaLife"]
+position = Vector3(-7.08, 0.96, 147.3)
+pixel_size = 0.02
+texture_filter = 0
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 672, 64, 96)
+alpha_cut = 1
+
+[node name="FlowerBench" type="Sprite3D" parent="View/Viewport/Rig/Forecourt/PlazaLife"]
+position = Vector3(10.9, 0.728, 142)
+pixel_size = 0.028
+texture_filter = 0
+texture = ExtResource("FlowerBench")
+alpha_cut = 1
+
+[node name="PosingVisitor" type="Sprite3D" parent="View/Viewport/Rig/Forecourt/PlazaLife"]
+position = Vector3(7.18, 0.96, 142.2)
+pixel_size = 0.02
+texture_filter = 0
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 96, 64, 96)
+alpha_cut = 1
+
+[node name="Companion" type="Sprite3D" parent="View/Viewport/Rig/Forecourt/PlazaLife"]
+position = Vector3(8.45, 0.936, 142.5)
+pixel_size = 0.0195
+texture_filter = 0
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 480, 64, 96)
+alpha_cut = 1
+
 [node name="SharedGraniteGround" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
 position = Vector3(0, -0.7, 45)
 mesh = SubResource("Box0")
-material_override = SubResource("Concrete")
-
-[node name="RecessedTransverseJoint0" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
-position = Vector3(0, 0.035, 90)
-mesh = SubResource("Box1")
-material_override = SubResource("Seam")
-
-[node name="RecessedTransverseJoint1" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
-position = Vector3(0, 0.035, 98.2)
-mesh = SubResource("Box1")
-material_override = SubResource("Seam")
-
-[node name="RecessedTransverseJoint2" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
-position = Vector3(0, 0.035, 106.4)
-mesh = SubResource("Box1")
-material_override = SubResource("Seam")
-
-[node name="RecessedTransverseJoint3" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
-position = Vector3(0, 0.035, 114.6)
-mesh = SubResource("Box1")
-material_override = SubResource("Seam")
-
-[node name="RecessedTransverseJoint4" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
-position = Vector3(0, 0.035, 122.8)
-mesh = SubResource("Box1")
-material_override = SubResource("Seam")
-
-[node name="RecessedTransverseJoint5" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
-position = Vector3(0, 0.035, 131)
-mesh = SubResource("Box1")
-material_override = SubResource("Seam")
-
-[node name="RecessedTransverseJoint6" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
-position = Vector3(0, 0.035, 139.2)
-mesh = SubResource("Box1")
-material_override = SubResource("Seam")
-
-[node name="RecessedTransverseJoint7" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
-position = Vector3(0, 0.035, 147.4)
-mesh = SubResource("Box1")
-material_override = SubResource("Seam")
-
-[node name="RecessedTransverseJoint8" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
-position = Vector3(0, 0.035, 155.6)
-mesh = SubResource("Box1")
-material_override = SubResource("Seam")
-
-[node name="RecessedTransverseJoint9" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
-position = Vector3(0, 0.035, 163.8)
-mesh = SubResource("Box1")
-material_override = SubResource("Seam")
-
-[node name="RecessedLongitudinalJoint0" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
-position = Vector3(-88, 0.027, 123)
-mesh = SubResource("Box2")
-material_override = SubResource("Seam")
-
-[node name="RecessedLongitudinalJoint1" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
-position = Vector3(-68.5, 0.027, 123)
-mesh = SubResource("Box2")
-material_override = SubResource("Seam")
-
-[node name="RecessedLongitudinalJoint2" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
-position = Vector3(-49, 0.027, 123)
-mesh = SubResource("Box2")
-material_override = SubResource("Seam")
-
-[node name="RecessedLongitudinalJoint3" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
-position = Vector3(-29.5, 0.027, 123)
-mesh = SubResource("Box2")
-material_override = SubResource("Seam")
-
-[node name="RecessedLongitudinalJoint4" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
-position = Vector3(-10, 0.027, 123)
-mesh = SubResource("Box2")
-material_override = SubResource("Seam")
-
-[node name="RecessedLongitudinalJoint5" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
-position = Vector3(9.5, 0.027, 123)
-mesh = SubResource("Box2")
-material_override = SubResource("Seam")
-
-[node name="RecessedLongitudinalJoint6" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
-position = Vector3(29, 0.027, 123)
-mesh = SubResource("Box2")
-material_override = SubResource("Seam")
-
-[node name="RecessedLongitudinalJoint7" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
-position = Vector3(48.5, 0.027, 123)
-mesh = SubResource("Box2")
-material_override = SubResource("Seam")
-
-[node name="RecessedLongitudinalJoint8" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
-position = Vector3(68, 0.027, 123)
-mesh = SubResource("Box2")
-material_override = SubResource("Seam")
-
-[node name="RecessedLongitudinalJoint9" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
-position = Vector3(87.5, 0.027, 123)
-mesh = SubResource("Box2")
-material_override = SubResource("Seam")
+material_override = SubResource("PlazaPaving")
 
 [node name="LeftPavingEdge" type="MeshInstance3D" parent="View/Viewport/Rig/Forecourt"]
 position = Vector3(-15.33, 0.028, 120)

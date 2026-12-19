@@ -1,6 +1,8 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/art/ui/travel_apps.png" id="Icons"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/phone_glyphs.svg" id="Glyphs"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/phone_wallpaper.svg" id="Wallpaper"]
 
 [sub_resource type="StyleBoxFlat" id="Body"]
 bg_color = Color(0.0980, 0.1098, 0.1412, 1)
@@ -69,21 +71,6 @@ corner_radius_bottom_right = 9
 corner_radius_bottom_left = 9
 corner_detail = 2
 
-[sub_resource type="StyleBoxFlat" id="Food"]
-content_margin_left = 8.0
-content_margin_right = 8.0
-bg_color = Color(0.6510, 0.2980, 0.3490, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.9373, 0.6118, 0.6157, 1)
-corner_radius_top_left = 9
-corner_radius_top_right = 9
-corner_radius_bottom_right = 9
-corner_radius_bottom_left = 9
-corner_detail = 2
-
 [sub_resource type="StyleBoxFlat" id="Bike"]
 content_margin_left = 8.0
 content_margin_right = 8.0
@@ -129,13 +116,25 @@ corner_detail = 2
 atlas = ExtResource("Icons")
 region = Rect2(0, 0, 24, 24)
 
-[sub_resource type="AtlasTexture" id="FoodIcon"]
-atlas = ExtResource("Icons")
-region = Rect2(24, 0, 24, 24)
-
 [sub_resource type="AtlasTexture" id="BikeIcon"]
 atlas = ExtResource("Icons")
 region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="GearIcon"]
+atlas = ExtResource("Glyphs")
+region = Rect2(0, 0, 20, 20)
+
+[sub_resource type="AtlasTexture" id="CloseIcon"]
+atlas = ExtResource("Glyphs")
+region = Rect2(20, 0, 20, 20)
+
+[sub_resource type="AtlasTexture" id="NotebookIcon"]
+atlas = ExtResource("Glyphs")
+region = Rect2(40, 0, 20, 20)
+
+[sub_resource type="AtlasTexture" id="PassportIcon"]
+atlas = ExtResource("Glyphs")
+region = Rect2(60, 0, 20, 20)
 
 [node name="TravelPhone" type="Control"]
 offset_left = 222.0
@@ -276,128 +275,146 @@ offset_bottom = 40.0
 mouse_filter = 2
 color = Color(0.2510, 0.3804, 0.4157, 1)
 
+[node name="HomeWallpaper" type="TextureRect" parent="."]
+offset_left = 7.0
+offset_top = 164.0
+offset_right = 189.0
+offset_bottom = 338.0
+mouse_filter = 2
+texture = ExtResource("Wallpaper")
+
 [node name="Home" type="VBoxContainer" parent="."]
 offset_left = 16.0
-offset_top = 47.0
+offset_top = 45.0
 offset_right = 180.0
-offset_bottom = 328.0
+offset_bottom = 327.0
 mouse_filter = 2
+theme_override_constants/separation = 7
+
+[node name="Header" type="HBoxContainer" parent="Home"]
 theme_override_constants/separation = 4
 
-[node name="Heading" type="Label" parent="Home"]
+[node name="Heading" type="Label" parent="Home/Header"]
+size_flags_horizontal = 3
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.7804, 0.8902, 0.8471, 1)
-theme_override_font_sizes/font_size = 15
-text = "My journey"
+theme_override_font_sizes/font_size = 16
+text = "Journey"
+
+[node name="Settings" type="Button" parent="Home/Header"]
+custom_minimum_size = Vector2(34, 32)
+tooltip_text = "Settings"
+accessibility_name = "Settings"
+theme_override_styles/normal = SubResource("Button")
+theme_override_styles/hover = SubResource("Focus")
+theme_override_styles/pressed = SubResource("Focus")
+theme_override_styles/focus = SubResource("Focus")
+icon = SubResource("GearIcon")
+icon_alignment = 1
+
+[node name="Close" type="Button" parent="Home/Header"]
+custom_minimum_size = Vector2(34, 32)
+tooltip_text = "Close phone"
+accessibility_name = "Close phone"
+theme_override_styles/normal = SubResource("Button")
+theme_override_styles/hover = SubResource("Focus")
+theme_override_styles/pressed = SubResource("Focus")
+theme_override_styles/focus = SubResource("Focus")
+icon = SubResource("CloseIcon")
+icon_alignment = 1
 
 [node name="Practice" type="Button" parent="Home"]
-custom_minimum_size = Vector2(0, 31)
+custom_minimum_size = Vector2(0, 53)
 theme_override_font_sizes/font_size = 12
+theme_override_constants/h_separation = 7
 theme_override_styles/normal = SubResource("Action")
 theme_override_styles/hover = SubResource("PrimaryFocus")
 theme_override_styles/pressed = SubResource("PrimaryFocus")
 theme_override_styles/focus = SubResource("PrimaryFocus")
 text = "Practice vocabulary"
+icon = SubResource("NotebookIcon")
 
-[node name="Local" type="Button" parent="Home"]
-custom_minimum_size = Vector2(0, 26)
-theme_override_font_sizes/font_size = 12
-theme_override_styles/normal = SubResource("Button")
-theme_override_styles/hover = SubResource("Focus")
-theme_override_styles/pressed = SubResource("Focus")
-theme_override_styles/focus = SubResource("Focus")
-text = "Old town map"
+[node name="ToolsTitle" type="Label" parent="Home"]
 visible = false
-
-[node name="Passport" type="Button" parent="Home"]
-custom_minimum_size = Vector2(0, 26)
-theme_override_font_sizes/font_size = 12
-theme_override_styles/normal = SubResource("Button")
-theme_override_styles/hover = SubResource("Focus")
-theme_override_styles/pressed = SubResource("Focus")
-theme_override_styles/focus = SubResource("Focus")
-text = "Journey passport"
-visible = false
-
-[node name="Services" type="Label" parent="Home"]
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.7804, 0.8902, 0.8471, 1)
 theme_override_font_sizes/font_size = 11
-text = "Services here"
+text = "On this leg"
 
-[node name="Food" type="Button" parent="Home"]
-custom_minimum_size = Vector2(0, 29)
-theme_override_font_sizes/font_size = 12
-theme_override_styles/normal = SubResource("Food")
+[node name="Tools" type="GridContainer" parent="Home"]
+visible = false
+columns = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+
+[node name="Local" type="Button" parent="Home/Tools"]
+visible = false
+custom_minimum_size = Vector2(79, 43)
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("Button")
 theme_override_styles/hover = SubResource("Focus")
 theme_override_styles/pressed = SubResource("Focus")
 theme_override_styles/focus = SubResource("Focus")
-text = "Food delivery"
-icon = SubResource("FoodIcon")
-alignment = 0
-theme_override_constants/h_separation = 8
+text = "Local map"
 
-[node name="Taxi" type="Button" parent="Home"]
-custom_minimum_size = Vector2(0, 29)
-theme_override_font_sizes/font_size = 12
+[node name="Passport" type="Button" parent="Home/Tools"]
+visible = false
+custom_minimum_size = Vector2(79, 43)
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("Button")
+theme_override_styles/hover = SubResource("Focus")
+theme_override_styles/pressed = SubResource("Focus")
+theme_override_styles/focus = SubResource("Focus")
+text = "Passport"
+accessibility_name = "Journey passport"
+tooltip_text = "Journey passport"
+icon = SubResource("PassportIcon")
+icon_alignment = 1
+vertical_icon_alignment = 0
+
+[node name="Taxi" type="Button" parent="Home/Tools"]
+visible = false
+custom_minimum_size = Vector2(79, 43)
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
 theme_override_styles/normal = SubResource("Taxi")
 theme_override_styles/hover = SubResource("Focus")
 theme_override_styles/pressed = SubResource("Focus")
 theme_override_styles/focus = SubResource("Focus")
 text = "Taxi"
 icon = SubResource("TaxiIcon")
-alignment = 0
-theme_override_constants/h_separation = 8
-visible = false
+icon_alignment = 1
+vertical_icon_alignment = 0
 
-[node name="Bike" type="Button" parent="Home"]
-custom_minimum_size = Vector2(0, 29)
-theme_override_font_sizes/font_size = 12
+[node name="Bike" type="Button" parent="Home/Tools"]
+visible = false
+custom_minimum_size = Vector2(79, 43)
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 11
 theme_override_styles/normal = SubResource("Bike")
 theme_override_styles/hover = SubResource("Focus")
 theme_override_styles/pressed = SubResource("Focus")
 theme_override_styles/focus = SubResource("Focus")
 text = "Bike hire"
 icon = SubResource("BikeIcon")
-alignment = 0
-theme_override_constants/h_separation = 8
-visible = false
+icon_alignment = 1
+vertical_icon_alignment = 0
 
 [node name="Spacer" type="Control" parent="Home"]
 mouse_filter = 2
 size_flags_vertical = 3
 
-[node name="Utilities" type="HBoxContainer" parent="Home"]
-theme_override_constants/separation = 4
-
-[node name="Settings" type="Button" parent="Home/Utilities"]
-custom_minimum_size = Vector2(0, 26)
-theme_override_font_sizes/font_size = 12
-theme_override_styles/normal = SubResource("Button")
-theme_override_styles/hover = SubResource("Focus")
-theme_override_styles/pressed = SubResource("Focus")
-theme_override_styles/focus = SubResource("Focus")
-text = "Settings"
-size_flags_horizontal = 3
-
-[node name="Menu" type="Button" parent="Home/Utilities"]
-custom_minimum_size = Vector2(0, 26)
+[node name="Menu" type="Button" parent="Home"]
+custom_minimum_size = Vector2(94, 28)
+size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 12
 theme_override_styles/normal = SubResource("Button")
 theme_override_styles/hover = SubResource("Focus")
 theme_override_styles/pressed = SubResource("Focus")
 theme_override_styles/focus = SubResource("Focus")
 text = "Main menu"
-size_flags_horizontal = 3
-
-[node name="Close" type="Button" parent="Home"]
-custom_minimum_size = Vector2(0, 27)
-theme_override_font_sizes/font_size = 12
-theme_override_styles/normal = SubResource("Button")
-theme_override_styles/hover = SubResource("Focus")
-theme_override_styles/pressed = SubResource("Focus")
-theme_override_styles/focus = SubResource("Focus")
-text = "Close phone"
 
 [node name="Detail" type="Control" parent="."]
 offset_left = 0.0

@@ -3840,7 +3840,7 @@
       ],
       ["reading_stop", "ink.lujiazui_tower"]
     ],
-    "next": "pearl_gate_approach"
+    "next": "pearl_plaza_return"
   },
   "pearl_gate_approach": {
     "area": "day_pearl_forecourt",
@@ -3878,7 +3878,14 @@
   "pearl_plaza_return": {
     "area": "day_lujiazui",
     "room": "LUJIAZUI · CENTURY AVENUE",
-    "objective": "Follow the path to the tower plaza",
+    "objective": "Follow the guide’s path into the tower plaza",
+    "marker": "Exits/PlazaWalk",
+    "edge_links": {
+      "PlazaWalk": "pearl_gate_approach"
+    },
+    "arrivals": {
+      "lujiazui_tower": []
+    },
     "target": [
       949,
       240
