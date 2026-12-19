@@ -92,3 +92,27 @@ static func pool_for(key:String)->Array:
 
 static func model_for(key:String) -> String:
 	return "w:"+String(contexts[key]) if key.begins_with("g:") else key
+
+## Reading a local line is ungraded. A fresh or imported notebook never sees
+## an unknown token as a prerequisite; it still gets the focal model and gloss.
+static func local_example(contact:Dictionary, value:String, book) -> Array:
+	for line in contact.get("written_source",{}).get("lines",[]):
+		var tokens:Array=line[0]
+		if not tokens.has(value):continue
+		if not tokens.all(func(t):return terms.has(t) and (t==value or book.records.has(t))):continue
+		var syllables:=PackedStringArray()
+		for t in tokens:
+			var units:Array=preload("res://scripts/ui/pinyin_line.gd").SYLLABLES.get(t,[])
+			syllables.append(" ".join(units) if units.size()==String(t).length() else terms[t][0])
+		return [tokens," ".join(syllables),line[1]]
+	return []
+
+## Only label an example local when the learner knows the word and its
+## primary dictionary radical really matches. Do not infer from appearances.
+static func radical_in_scene(contact:Dictionary, id:String, book) -> String:
+	for token in contact.get("targets",[])+contact.get("model",[]):
+		if not book.records.has(token):continue
+		for character in token:
+			var indexes:Array=index.rs_by_character.get(character,[])
+			if not indexes.is_empty() and String(indexes[0]).get_slice(".",0).trim_suffix("'")==id:return character
+	return ""

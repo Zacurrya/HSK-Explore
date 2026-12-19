@@ -85,7 +85,7 @@ func _sync_resident() -> void:
 	resident=entry
 	game.current.x=point.x
 	game.current.y=point.y
-	game.current.objective=("Read with "+String(entry.speaker)) if resume_reading else entry.objective
+	game.current.objective=entry.get("written_objective",entry.objective) if resume_reading else entry.objective
 
 func _resident_station_reach() -> bool:
 	return Reach.point(game.art.feet,Vector2(game.current.x,game.current.y),RESIDENT_RADIUS)<INF

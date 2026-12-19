@@ -31,9 +31,9 @@ The 116 road contacts are still the complete, backward-compatible catch-up route
 | 1 · Pudong | 10 | 16 | 9 | 1 |
 | 2 · Shanghai | 25 | 34 | 36 | 2 |
 | 3 · Suzhou | 11 | 12 | 14 | 2 |
-| 4 · Hangzhou | 18 | 36 | 38 | 2 |
-| 5 · Huangshan | 19 | 37 | 47 | 3 |
-| 6 · Jingdezhen | 18 | 30 | 45 | 1 |
+| 4 · Hangzhou | 18 | 37 | 29 | 1 |
+| 5 · Huangshan | 19 | 36 | 48 | 4 |
+| 6 · Jingdezhen | 18 | 30 | 53 | 1 |
 | 7 · Wuhan | 22 | 43 | 52 | 2 |
 | 8 · Zhangjiajie | 21 | 38 | 47 | 2 |
 | 9 · Chongqing | 18 | 8 | 61 | 3 |
@@ -44,3 +44,11 @@ This is the authored first-delivery distribution when all linked conversations a
 At the airport, for example, the arrivals guide shows 水 and 中国; the documents desk later asks the player to recognise 水, and at immigration the player reconstructs 中国 in order. A wrong second character is a first miss for the **word**, not halfway credit. Eighteen selected words now use character-by-character reconstruction on the established Hanzi card instead of whole-word recognition. It is written production from a character bank, **not** freehand handwriting or stroke-order assessment. Choices contain only modelled glyphs. Twenty-four contextual word/grammar examples supplement the reading model only when the surrounding vocabulary is already known. Pinyin and translations stay on the model; they do not reveal the answer during recall. The existing 83 resident rule-and-model frames now also keep their worked example, pinyin and English on the rule card itself. A rule is still shown only after its model words are known; it creates no additional scored turn.
 
 Reproduce the matrix with `python3 tools/audit_spaced_written.py`. Run `tests/early_written_spread.gd` with a disposable empty `XDG_DATA_HOME` and `PUDONG_TEST=1`; `PHONE_VIEW=1` uses simulated touch. The test opens the first contact in its real scene, then dispatches the actual early beats in order. It checks partial words, wrong-then-right, persisted first attempts, no double marks and no changes to spoken scores. It is not a continuous full-game walk.
+
+### Contextual written sources (Hangzhou, Huangshan and Jingdezhen)
+
+These three chapters contain 55 resident encounters. Their 84 scheduled word models occur in the local conversation or in a short, authored reading source tied to its action. Examples: the Longjing packet tags use 元, while Fang Lin quotes the same prices using 块; a hiker seeking a doctor meets 医生, which the player recognises again at the clinic; the family reads the sample book in the porcelain showroom, while the lunch customer talks about 菜. The spoken targets, Wen's photograph and onward story gates are unchanged.
+
+Each source has a brief heading, a situational caption and one or more short Chinese excerpts with English glosses. The existing Hanzi card can show a worked excerpt only if its other words are known. Quotes are not new spoken targets. A few relevant, delayed recognition prompts refer to the object currently in use; other delayed prompts belong to the player's travel notes, not to a new demand by an NPC. If the original model was acknowledged after this update, ordinary recognition can recall its saved source. Legacy results keep their original keys; no source or grade is inferred from visiting a room.
+
+Run `python3 tools/audit_contextual_written.py` for contact-by-contact source membership and blind-prompt checks, together with the full schedule audit above. Run `tests/contextual_written_encounters.gd` on desktop and with `PHONE_VIEW=1` to exercise a returning learner's real controls in Longjing, Huangshan and Jingdezhen.

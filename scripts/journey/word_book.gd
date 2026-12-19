@@ -301,7 +301,7 @@ const WRITTEN_PASSED := "classic_written_passed_v1"
 func written_studied(key:String)->bool:return bool(file.get_value(WRITTEN_MODELS,key,false))
 func written_passed(key:String)->bool:return bool(file.get_value(WRITTEN_PASSED,key,false))
 
-func written_study(key:String) -> void:
+func written_study(key:String, origin:="") -> void:
 	var route_index=preload("res://scripts/journey/classic_written_route.gd")
 	route_index.load_data()
 	if written_studied(key):return
@@ -313,6 +313,7 @@ func written_study(key:String) -> void:
 	elif (key.begins_with("r:") and route_index.radicals.has(value)) or (key.begins_with("v:") and route_index.contrasts.has(value)):
 		file.set_value(WRITTEN_MODELS,key,true)
 	else:return
+	if not origin.is_empty():file.set_value("classic_written_origin_v1",key,origin)
 	save()
 
 func written_attempt(key:String,correct:bool) -> void:

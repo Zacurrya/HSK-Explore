@@ -141,22 +141,22 @@ func sparse_recognition() -> void:
 	var book := Book.new()
 	# Make an isolated late checkpoint with every earlier local task satisfied except r:23.
 	var review_contact:Dictionary={}
-	for entry in Resident._rooms["longjing_tea_shop"]:
+	for entry in Resident._rooms["huangshan_clinic"]:
 		for task in Written.tasks_for(entry.id):
 			if task==["review","r:23"]:review_contact=entry
 	assert(must(not review_contact.is_empty()))
 	book.file.clear()
 	book.records.clear()
-	for entry in Resident._rooms["longjing_tea_shop"]:
+	for entry in Resident._rooms["huangshan_clinic"]:
 		checkpoint(book,entry,"r:23")
 	book.attempts=21
 	book.learn("水")
-	game=await load_live(book,"longjing_tea_shop")
+	game=await load_live(book,"huangshan_clinic")
 	var before_words:Dictionary=book.records.duplicate(true)
 	game.art.feet=Vector2(game.current.x,game.current.y)
 	await key(KEY_E)
 	var panel=panel_for(game)
-	check(not game.ui.has_node("Activities"),"returning reader need not repeat the already-completed tea minigame")
+	check(not game.ui.has_node("Activities"),"returning reader resumes the clinic’s outstanding written turn")
 	assert(must(panel!=null and panel.written.key=="r:23"))
 	var card:Control=panel.ui.get_node("HanziCard")
 	check(panel.page=="written_study" and not card.get_node("Choices").visible,"migrated late checkpoint shows the actual missing model before recall")

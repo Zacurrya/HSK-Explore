@@ -110,7 +110,11 @@ func _audit_room(room: String) -> void:
 			_check(uv.y==2 and uv.x in range(8), "Puddle layer must use transparent puddles, not solid kerbs")
 	if room == "road_wuhan":
 		return # The outbound ride belongs to the following chapter.
-	var floating_labels: Array = host.current.find_children("*","Label",true,false).filter(func(label): return label.name!="ShelterSignText")
+	# The real speech bubble owns a count label as part of its artwork, not a floating place sign.
+	var floating_labels:Array=host.current.find_children("*","Label",true,false).filter(func(label):
+		if label.name=="ShelterSignText":return false
+		var bubble:Node=label.owner
+		return not (is_instance_valid(bubble) and bubble.scene_file_path=="res://scenes/shared/interaction_bubble.tscn" and label==bubble.get_node_or_null("Artwork/LearningCount")))
 	_check(floating_labels.is_empty(),room+": stale floating labels")
 	var group: Node2D = host.current.get_node_or_null("NPCs")
 	if group==null:
@@ -204,7 +208,12 @@ func _transfer(index: int, backwards: bool) -> void:
 				break
 			field.text_submitted.emit(game.answer)
 			answers += 1
-		_check(answers==(0 if unknown else 2),"Checkpoint should recall only the two known words")
+		# The end trial now requests a *previously practised* sentence, not the
+		# two isolated checkpoint words from the retired quiz. This navigation
+		# fixture seeds single words only; the full trial is tested in chapter_trials.
+		_check(game.chapter.TrialFrames.turns(game.book,here).is_empty(),"Isolated words must not unlock Wen’s sentence trial")
+		_check(answers==0,"Wen must not grade an unpractised answer")
+		_check(game.book.file.get_value("moped_checkpoints","kiln_courtyard",false),"Wen still hands over her clue with a sparse notebook")
 		preload("res://tests/road_recaps.gd").advance(game)
 	await create_timer(.78).timeout
 	if is_instance_valid(game.chapter.station_arrival_view):

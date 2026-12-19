@@ -5,13 +5,13 @@
 			"room": "hangzhou_guesthouse_lane",
 			"actor": "NPCs/guesthouse_guest",
 			"speaker": "Guesthouse Guest",
-			"objective": "Find where the guest is staying",
+			"objective": "Find the guesthouse from the restaurant",
 			"targets": [
 				"哪里",
 				"谁",
 				"怎么"
 			],
-			"opening": "I'm visiting too! Who are you looking for? How are you getting there?",
+			"opening": "I'm looking for the guesthouse too. The directions on this scrap start at a restaurant. Where are you headed?",
 			"model": [
 				"你",
 				"去",
@@ -26,8 +26,28 @@
 				"哪里"
 			],
 			"skill": "question-position",
-			"lead": "Another traveller is looking from a scrap of paper to the houses across the lane.",
-			"reply_context": "“I've got my bag too. Ask me about my next stop.”"
+			"lead": "Another traveller has directions from the restaurant, but can't find the guesthouse.",
+			"reply_context": "“I've got my bag too. Ask me about my next stop.”",
+			"written_source": {
+				"title": "The traveller's directions",
+				"lines": [
+					[
+						[
+							"饭馆"
+						],
+						"restaurant"
+					],
+					[
+						[
+							"怎么",
+							"去"
+						],
+						"how to get there"
+					]
+				],
+				"caption": "The traveller's directions start at a restaurant, not at the guesthouse."
+			},
+			"written_objective": "Check the traveller’s directions"
 		},
 		{
 			"id": "resident.hangzhou_guesthouse_lane.ambient_01.2",
@@ -54,7 +74,20 @@
 			],
 			"recovery": true,
 			"lead": "A neighbour leans out to greet someone at the guesthouse.",
-			"reply_context": "“Here comes our host. She's older than us; greet her first.”"
+			"reply_context": "“Here comes our host. She's older than us; greet her first.”",
+			"written_source": {
+				"title": "At the guesthouse gate",
+				"lines": [
+					[
+						[
+							"你",
+							"好"
+						],
+						"hello"
+					]
+				],
+				"caption": "Listen for the neighbour's greeting as the host arrives."
+			}
 		},
 		{
 			"id": "resident.longjing_tea_village.shopkeeper.2",
@@ -83,7 +116,19 @@
 			],
 			"literal": "shop · at · over there",
 			"lead": "The laneside shopkeeper lifts the lid off a tin. It smells like tea.",
-			"reply_context": "“A visitor wants the supermarket, not my little tea shop. Point them down the lane.”"
+			"reply_context": "“A visitor wants the supermarket, not my little tea shop. Point them down the lane.”",
+			"written_source": {
+				"title": "The shop sign",
+				"lines": [
+					[
+						[
+							"商店"
+						],
+						"shop"
+					]
+				],
+				"caption": "The small shop sells tea; the supermarket is farther down the lane."
+			}
 		}
 	],
 	"hangzhou_guesthouse": [
@@ -114,7 +159,24 @@
 			],
 			"skill": "duration",
 			"lead": "Grandma Sun has a room to let, but she needs to know how long you'll stay.",
-			"reply_context": "“How long do you need the room? Just give me the length of your stay.”"
+			"reply_context": "“How long do you need the room? Just give me the length of your stay.”",
+			"written_source": {
+				"title": "The guest register",
+				"lines": [
+					[
+						[
+							"住",
+							"两",
+							"天"
+						],
+						"stay two days"
+					]
+				],
+				"caption": "Grandma needs to know how long to keep the room for you."
+			},
+			"written_questions": {
+				"w:怎么": "The host offers directions. Which word asks how to get there?"
+			}
 		},
 		{
 			"id": "resident.hangzhou_guesthouse.host_grandpa.3",
@@ -143,11 +205,28 @@
 			],
 			"skill": "time-before-action",
 			"lead": "Grandpa Lu is already up. He's set out an extra cup.",
-			"reply_context": "“I'm up before the kettle boils. When do you get up?”"
+			"reply_context": "“I'm up before the kettle boils. When do you get up?”",
+			"written_source": {
+				"title": "Before breakfast",
+				"lines": [
+					[
+						[
+							"起床"
+						],
+						"to get up"
+					]
+				],
+				"caption": "Grandpa has already put the kettle on by the time everyone else gets up."
+			},
+			"written_questions": {
+				"w:饭馆": "Grandpa suggests breakfast out. Which sign marks a restaurant?"
+			}
 		},
 		{
 			"id": "resident.hangzhou_guesthouse.host_grandma.4",
-			"teaches_rules": ["close-relative-de"],
+			"teaches_rules": [
+				"close-relative-de"
+			],
 			"room": "hangzhou_guesthouse",
 			"actor": "NPCs/host_grandma",
 			"speaker": "Grandma Sun",
@@ -161,7 +240,7 @@
 				"家人",
 				"爸爸"
 			],
-			"opening": "This is my home. These photos are of my family; that is my father.",
+			"opening": "This is my family. Turn the photo over: Beijing. That's where my father lived when it was taken.",
 			"model": [
 				"他",
 				"是",
@@ -178,7 +257,27 @@
 			],
 			"literal": "he · is · I · possessive · father",
 			"lead": "Grandma Sun turns a family photograph round so you can see the faces.",
-			"reply_context": "“Who's that in your family photo? You can use the familiar short form.”"
+			"reply_context": "“Who's that in your family photo? You can use the familiar short form.”",
+			"written_source": {
+				"title": "Grandma's photo album",
+				"lines": [
+					[
+						[
+							"我",
+							"家"
+						],
+						"my family"
+					],
+					[
+						[
+							"北京"
+						],
+						"Beijing"
+					]
+				],
+				"caption": "Grandma turns over the photograph of her father. The place is written on the back."
+			},
+			"written_objective": "Look at the back of the family photo"
 		}
 	],
 	"west_lake_walk": [
@@ -213,7 +312,29 @@
 			],
 			"skill": "attributive-de",
 			"lead": "A walker calls after a dog. Something in the shade has caught its eye.",
-			"reply_context": "The walker has mistaken the cat for someone else's. Introduce it."
+			"reply_context": "The walker has mistaken the cat for someone else's. Introduce it.",
+			"written_source": {
+				"title": "The dog walker's photograph",
+				"lines": [
+					[
+						[
+							"我",
+							"的",
+							"狗"
+						],
+						"my dog"
+					],
+					[
+						[
+							"我",
+							"的",
+							"猫"
+						],
+						"my cat"
+					]
+				],
+				"caption": "The walker owns the dog; whose cat is in the picture?"
+			}
 		},
 		{
 			"id": "resident.west_lake_walk.lake_photographer.2",
@@ -242,7 +363,20 @@
 			],
 			"skill": "plural-men",
 			"lead": "The lake photographer has two small faces in the frame. Neither is looking at the camera.",
-			"reply_context": "“Look at those two by the lake! What do you think of them?”"
+			"reply_context": "“Look at those two by the lake! What do you think of them?”",
+			"written_source": {
+				"title": "The lakeside photograph",
+				"lines": [
+					[
+						[
+							"很",
+							"漂亮"
+						],
+						"very beautiful"
+					]
+				],
+				"caption": "The photographer is talking about the cats, not just the view."
+			}
 		},
 		{
 			"id": "resident.west_lake_walk.boat_visitor.3",
@@ -255,7 +389,7 @@
 				"觉得",
 				"高兴"
 			],
-			"opening": "I enjoyed the boat ride. What did you think?",
+			"opening": "Goodbye! Oh, are you taking the next boat? I had such a good time. What did you think?",
 			"model": [
 				"我",
 				"觉得",
@@ -273,11 +407,33 @@
 			],
 			"literal": "I · think · very · fun",
 			"lead": "A passenger still has a boat ticket in hand. The ride seems to have made their day.",
-			"reply_context": "“I can't decide whether to take a picture. What do you think?”"
+			"reply_context": "“I can't decide whether to take a picture. What do you think?”",
+			"written_source": {
+				"title": "At the boat landing",
+				"lines": [
+					[
+						[
+							"很",
+							"高兴"
+						],
+						"very happy"
+					],
+					[
+						[
+							"再见"
+						],
+						"goodbye"
+					]
+				],
+				"caption": "The visitor waves to the crew after a good trip."
+			}
 		},
 		{
 			"id": "resident.west_lake_walk.boat_visitor.4",
-			"teaches_rules": ["result-see", "completed-le"],
+			"teaches_rules": [
+				"result-see",
+				"completed-le"
+			],
 			"room": "west_lake_walk",
 			"actor": "NPCs/boat_visitor",
 			"speaker": "Boat passenger",
@@ -307,7 +463,31 @@
 			],
 			"recovery": true,
 			"lead": "Someone peers through the reeds. Every time the boat comes into sight, it slips away again.",
-			"reply_context": "“Did you catch the moment the boat came round the bend?”"
+			"reply_context": "“Did you catch the moment the boat came round the bend?”",
+			"written_source": {
+				"title": "Through the reeds",
+				"lines": [
+					[
+						[
+							"看",
+							"这",
+							"个",
+							"小",
+							"的"
+						],
+						"look at the little one"
+					],
+					[
+						[
+							"看见",
+							"了"
+						],
+						"saw it"
+					]
+				],
+				"caption": "Looking for the boat isn't the same as having seen it."
+			},
+			"written_objective": "Check what the boat passenger saw"
 		}
 	],
 	"longjing_tea_village": [
@@ -340,7 +520,22 @@
 			],
 			"skill": "scope-dou",
 			"lead": "Luo Yin sets out cups for the whole family.",
-			"reply_context": "“I'm setting out cups. Is everyone in your group having tea?”"
+			"reply_context": "“I'm setting out cups. Is everyone in your group having tea?”",
+			"written_source": {
+				"title": "Around Luo Yin's table",
+				"lines": [
+					[
+						[
+							"都",
+							"爱",
+							"喝",
+							"茶"
+						],
+						"all love drinking tea"
+					]
+				],
+				"caption": "Nobody needs a different drink: the whole family likes tea."
+			}
 		},
 		{
 			"id": "resident.longjing_tea_village.tea_vendor.3",
@@ -357,7 +552,7 @@
 				"贵",
 				"便宜"
 			],
-			"opening": "I sell tea here. This one is expensive; that one is cheaper.",
+			"opening": "Those two packets make the total. Now listen to how I'd say the prices aloud. Which packet is cheaper?",
 			"model": [
 				"这个",
 				"贵",
@@ -380,11 +575,34 @@
 				]
 			],
 			"lead": "Fang Lin puts two teas side by side. Their prices aren't the same.",
-			"reply_context": "“Those two tins look alike. Point out the cheaper one.”"
+			"reply_context": "“Those two tins look alike. Point out the cheaper one.”",
+			"written_source": {
+				"title": "Fang Lin's price quote",
+				"lines": [
+					[
+						[
+							"四",
+							"块"
+						],
+						"four yuan"
+					],
+					[
+						[
+							"八",
+							"块"
+						],
+						"eight yuan"
+					]
+				],
+				"caption": "The packet tags use 元. Fang Lin says 块 for the same prices."
+			},
+			"written_objective": "Compare Fang Lin’s tea prices"
 		},
 		{
 			"id": "resident.longjing_tea_village.tea_picker.5",
-			"teaches_rules": ["like-action"],
+			"teaches_rules": [
+				"like-action"
+			],
 			"room": "longjing_tea_village",
 			"actor": "NPCs/tea_picker",
 			"speaker": "Tea picker",
@@ -412,11 +630,27 @@
 			],
 			"recovery": true,
 			"lead": "The tea picker has left a space beside the basket just big enough for a cup.",
-			"reply_context": "“I pick these leaves every morning. Do you enjoy drinking tea?”"
+			"reply_context": "“I pick these leaves every morning. Do you enjoy drinking tea?”",
+			"written_source": {
+				"title": "Tea by the basket",
+				"lines": [
+					[
+						[
+							"喜欢",
+							"喝",
+							"茶"
+						],
+						"like drinking tea"
+					]
+				],
+				"caption": "The picker keeps a cup beside the basket for breaks."
+			}
 		},
 		{
 			"id": "resident.longjing_tea_village.shopkeeper.6",
-			"teaches_rules": ["question-position"],
+			"teaches_rules": [
+				"question-position"
+			],
 			"room": "longjing_tea_village",
 			"actor": "NPCs/shopkeeper",
 			"speaker": "Village shopkeeper",
@@ -440,7 +674,27 @@
 			],
 			"recovery": true,
 			"lead": "The shopkeeper turns over the last packet. Its price is hard to make out.",
-			"reply_context": "The price isn't marked on the tea. Ask the shopkeeper."
+			"reply_context": "The price isn't marked on the tea. Ask the shopkeeper.",
+			"written_source": {
+				"title": "The last packet",
+				"lines": [
+					[
+						[
+							"多少",
+							"钱"
+						],
+						"how much money?"
+					],
+					[
+						[
+							"买",
+							"茶"
+						],
+						"buy tea"
+					]
+				],
+				"caption": "Only one packet is left. You need the price before you buy it."
+			}
 		}
 	],
 	"longjing_tea_shop": [
@@ -476,7 +730,20 @@
 			],
 			"literal": "I · would like · eat · one · classifier · bun",
 			"lead": "Cai Yu is laying a table and is a few things short.",
-			"reply_context": "One bun for each of you? Tell the server how many to put on the plate."
+			"reply_context": "One bun for each of you? Tell the server how many to put on the plate.",
+			"written_source": {
+				"title": "The tasting table",
+				"lines": [
+					[
+						[
+							"杯子"
+						],
+						"cup"
+					]
+				],
+				"caption": "Cai Yu needs a cup before the tasting can begin."
+			},
+			"written_objective": "Check what belongs on the tea table"
 		},
 		{
 			"id": "resident.longjing_tea_shop.breakfast_vendor.2",
@@ -511,7 +778,30 @@
 			],
 			"literal": "I · would like · eat · one · classifier · egg",
 			"lead": "Gao Peng hasn't put all the food away. There are eggs and apples, too.",
-			"reply_context": "Gao Peng offers an egg. You would rather eat one apple for breakfast."
+			"reply_context": "Gao Peng offers an egg. You would rather eat one apple for breakfast.",
+			"written_source": {
+				"title": "The breakfast plate",
+				"lines": [
+					[
+						[
+							"水果"
+						],
+						"fruit"
+					],
+					[
+						[
+							"苹果"
+						],
+						"apple"
+					]
+				],
+				"caption": "There's more than one breakfast on the table. Gao Peng offers you a choice."
+			},
+			"written_objective": "Check the breakfast choices",
+			"written_questions": {
+				"w:钱": "Gao Peng adds up breakfast. Which word means money?",
+				"w:块": "The breakfast price uses the everyday word for yuan. Which is it?"
+			}
 		},
 		{
 			"id": "resident.longjing_tea_shop.tea_vendor.3",
@@ -539,7 +829,20 @@
 			],
 			"skill": "topic-ne",
 			"lead": "Fang Lin keeps hold of the teapot, waiting to hear what you'll have.",
-			"reply_context": "You've given your own order. Let the other guest have a turn."
+			"reply_context": "You've given your own order. Let the other guest have a turn.",
+			"written_source": {
+				"title": "Whose turn to order?",
+				"lines": [
+					[
+						[
+							"你",
+							"呢"
+						],
+						"what about you?"
+					]
+				],
+				"caption": "You've ordered your tea. Give the next guest a turn."
+			}
 		},
 		{
 			"id": "resident.longjing_tea_shop.tea_guests.4",
@@ -572,7 +875,37 @@
 			],
 			"recovery": true,
 			"lead": "At the tasting table, someone holds out both hands for a cup.",
-			"reply_context": "Your guest's cup is full. Invite them to start."
+			"reply_context": "Your guest's cup is full. Invite them to start.",
+			"written_source": {
+				"title": "Passing the teacup",
+				"lines": [
+					[
+						[
+							"请",
+							"喝",
+							"茶"
+						],
+						"please have some tea"
+					],
+					[
+						[
+							"谢谢"
+						],
+						"thank you"
+					],
+					[
+						[
+							"不客气"
+						],
+						"you're welcome"
+					]
+				],
+				"caption": "The guest's cup is full. Now you can invite them to drink."
+			},
+			"written_objective": "Finish passing the guest’s tea",
+			"written_questions": {
+				"w:喝": "Your guest has a full cup. Which character invites them to drink?"
+			}
 		}
 	],
 	"huangshan_lodge": [
@@ -587,7 +920,7 @@
 				"衣服",
 				"件"
 			],
-			"opening": "It's cold. Which clothes will you wear?",
+			"opening": "It's colder on the mountain. How many pieces of clothing are you taking?",
 			"model": [
 				"一",
 				"件",
@@ -603,7 +936,21 @@
 			],
 			"skill": "classifier-clothing",
 			"lead": "Chen Fei holds a jacket out, then looks at the weather.",
-			"reply_context": "“I'm counting the clothes for your trip. Give me the quantity and the item.”"
+			"reply_context": "“I'm counting the clothes for your trip. Give me the quantity and the item.”",
+			"written_source": {
+				"title": "The clothes rail",
+				"lines": [
+					[
+						[
+							"两",
+							"件",
+							"衣服"
+						],
+						"two items of clothing"
+					]
+				],
+				"caption": "The clerk counts the clothes you've chosen before packing them."
+			}
 		},
 		{
 			"id": "resident.huangshan_lodge.lodge_helper.2",
@@ -616,7 +963,7 @@
 				"里",
 				"外"
 			],
-			"opening": "One friend is behind the lodge; another is inside.",
+			"opening": "One friend is behind the lodge. The other went inside with your bag. Which room did they mean?",
 			"model": [
 				"在",
 				"房间",
@@ -632,7 +979,29 @@
 			],
 			"skill": "location-phrases",
 			"lead": "Wang Tao is counting heads. Two friends aren't where he expected them.",
-			"reply_context": "A guest is looking for their bag. Tell them where it is."
+			"reply_context": "A guest is looking for their bag. Tell them where it is.",
+			"written_source": {
+				"title": "The missing bag",
+				"lines": [
+					[
+						[
+							"在",
+							"房间",
+							"里"
+						],
+						"inside the room"
+					],
+					[
+						[
+							"在",
+							"后面"
+						],
+						"at the back"
+					]
+				],
+				"caption": "One friend went behind the lodge. Your bag went inside."
+			},
+			"written_objective": "Check the bag’s location"
 		},
 		{
 			"id": "resident.huangshan_lodge.lodge_host.3",
@@ -645,7 +1014,7 @@
 				"一半",
 				"小时"
 			],
-			"opening": "We have half an hour before the group leaves. Half the group is already here.",
+			"opening": "We leave at two this afternoon. Half the group is here; the others still have half an hour.",
 			"model": [
 				"半",
 				"小时"
@@ -659,7 +1028,22 @@
 			],
 			"skill": "clock-duration",
 			"lead": "Huang Yan checks the time. Not everyone has made it to the lodge yet.",
-			"reply_context": "“I can hold your room. How much time do you need?”"
+			"reply_context": "“I can hold your room. How much time do you need?”",
+			"written_source": {
+				"title": "The departure board",
+				"lines": [
+					[
+						[
+							"下午",
+							"两",
+							"点"
+						],
+						"two in the afternoon"
+					]
+				],
+				"caption": "You need the departure time to work out if there's time to rest."
+			},
+			"written_objective": "Check the group’s departure time"
 		},
 		{
 			"id": "resident.huangshan_lodge.room_attendant.4",
@@ -685,7 +1069,19 @@
 			],
 			"skill": "ordinal",
 			"lead": "Fang Xi has the group numbers. A zero at the start makes yours easy to misread.",
-			"reply_context": "The first guest is already at the desk. Which place is yours in the queue?"
+			"reply_context": "The first guest is already at the desk. Which place is yours in the queue?",
+			"written_source": {
+				"title": "The room code",
+				"lines": [
+					[
+						[
+							"零"
+						],
+						"zero"
+					]
+				],
+				"caption": "Fang Xi points out the first digit of the room code."
+			}
 		}
 	],
 	"huangshan_trailhead": [
@@ -716,7 +1112,29 @@
 			],
 			"skill": "adjective-predicate",
 			"lead": "The forecast attendant has today's weather ready for the walkers.",
-			"reply_context": "A hiker at the trailhead is wondering whether to take off a layer."
+			"reply_context": "A hiker at the trailhead is wondering whether to take off a layer.",
+			"written_source": {
+				"title": "Today's forecast",
+				"lines": [
+					[
+						[
+							"天气",
+							"很",
+							"冷"
+						],
+						"it's cold"
+					],
+					[
+						[
+							"很",
+							"热"
+						],
+						"very hot"
+					]
+				],
+				"caption": "The forecast will help you decide whether to keep your extra layer on."
+			},
+			"written_objective": "Check the trail forecast"
 		},
 		{
 			"id": "resident.huangshan_trailhead.hiker.2",
@@ -743,7 +1161,20 @@
 			],
 			"skill": "noun-verb-rain",
 			"lead": "A hiker points to two weather pictures. Only one shows rain.",
-			"reply_context": "The first drops are hitting the path. Tell the hiker what's changed."
+			"reply_context": "The first drops are hitting the path. Tell the hiker what's changed.",
+			"written_source": {
+				"title": "The first raindrops",
+				"lines": [
+					[
+						[
+							"下雨",
+							"了"
+						],
+						"it's started raining"
+					]
+				],
+				"caption": "The first drops settle the argument about the weather."
+			}
 		},
 		{
 			"id": "resident.huangshan_trailhead.path_guide.3",
@@ -770,7 +1201,22 @@
 			],
 			"literal": "up · down · front",
 			"lead": "The guide traces two paths from the same fork; only one leads up to the shelter.",
-			"reply_context": "Your companion can't read the sign for the descent. Give them just the direction."
+			"reply_context": "Your companion can't read the sign for the descent. Give them just the direction.",
+			"written_source": {
+				"title": "The upper path",
+				"lines": [
+					[
+						[
+							"上"
+						],
+						"up"
+					]
+				],
+				"caption": "Two paths split here. The sign distinguishes up from down."
+			},
+			"written_questions": {
+				"w:后面": "The trail sign points back behind you. Which words mean “at the back”?"
+			}
 		},
 		{
 			"id": "resident.huangshan_trailhead.trail_volunteer.4",
@@ -799,7 +1245,20 @@
 			],
 			"recovery": true,
 			"lead": "The volunteer flips the trail card. The way back doesn't look the same.",
-			"reply_context": "The volunteer is counting hikers heading each way. Tell them your plan."
+			"reply_context": "The volunteer is counting hikers heading each way. Tell them your plan.",
+			"written_source": {
+				"title": "The return arrow",
+				"lines": [
+					[
+						[
+							"下",
+							"去"
+						],
+						"go down"
+					]
+				],
+				"caption": "The volunteer turns the sign over to show the return direction."
+			}
 		}
 	],
 	"huangshan_shelter": [
@@ -830,11 +1289,28 @@
 			],
 			"literal": "he · in progress · speak",
 			"lead": "The guide goes quiet. Someone outside the shelter is trying to be heard.",
-			"reply_context": "The trail guide can't hear from here. Tell him what the woman is doing."
+			"reply_context": "The trail guide can't hear from here. Tell him what the woman is doing.",
+			"written_source": {
+				"title": "A voice outside",
+				"lines": [
+					[
+						[
+							"她",
+							"正在",
+							"说话"
+						],
+						"she is speaking"
+					]
+				],
+				"caption": "You can hear the woman outside even though you can't see her."
+			}
 		},
 		{
 			"id": "resident.huangshan_shelter.unwell_guest.3",
-			"teaches_rules": ["change-le", "negative-completed"],
+			"teaches_rules": [
+				"change-le",
+				"negative-completed"
+			],
 			"room": "huangshan_shelter",
 			"actor": "NPCs/unwell_guest",
 			"speaker": "Unwell Guest",
@@ -870,7 +1346,21 @@
 				]
 			],
 			"lead": "One hiker hasn't picked up their pack. They don't feel well enough to carry on.",
-			"reply_context": "It's your friend who needs help. Explain that to the receptionist."
+			"reply_context": "It's your friend who needs help. Explain that to the receptionist.",
+			"written_source": {
+				"title": "The hiker's request",
+				"lines": [
+					[
+						[
+							"找",
+							"医生"
+						],
+						"find a doctor"
+					]
+				],
+				"caption": "Your friend feels ill. Find the word for the person who can help."
+			},
+			"written_objective": "Find out what the sick hiker needs"
 		},
 		{
 			"id": "resident.huangshan_shelter.shelter_host.4",
@@ -901,7 +1391,29 @@
 			],
 			"skill": "modal-ability-permission",
 			"lead": "The shelter host makes a space. Their friend might be able to help with the call.",
-			"reply_context": "There's one dry seat left. Check with the host before you take it."
+			"reply_context": "There's one dry seat left. Check with the host before you take it.",
+			"written_source": {
+				"title": "Permission to rest",
+				"lines": [
+					[
+						[
+							"能",
+							"坐",
+							"吗"
+						],
+						"may I sit?"
+					],
+					[
+						[
+							"会",
+							"说",
+							"中文"
+						],
+						"can speak Chinese"
+					]
+				],
+				"caption": "Before taking the last dry seat, check that you're allowed to sit."
+			}
 		},
 		{
 			"id": "resident.huangshan_shelter.unwell_guest.5",
@@ -932,7 +1444,27 @@
 			],
 			"recovery": true,
 			"lead": "The hiker at the bench shifts over and sets down a water bottle.",
-			"reply_context": "You've come in from the trail. Tell the host what you'd like to drink."
+			"reply_context": "You've come in from the trail. Tell the host what you'd like to drink.",
+			"written_source": {
+				"title": "A rest at the bench",
+				"lines": [
+					[
+						[
+							"坐",
+							"下"
+						],
+						"sit down"
+					],
+					[
+						[
+							"喝",
+							"水"
+						],
+						"drink water"
+					]
+				],
+				"caption": "There's space on the bench and water for thirsty hikers."
+			}
 		}
 	],
 	"huangshan_clinic": [
@@ -970,7 +1502,31 @@
 				]
 			],
 			"lead": "Hu Yu holds the clinic door for a hiker with a question.",
-			"reply_context": "Your friend needs the doctor, but the reception desk is empty."
+			"reply_context": "Your friend needs the doctor, but the reception desk is empty.",
+			"written_source": {
+				"title": "At the clinic desk",
+				"lines": [
+					[
+						[
+							"医院"
+						],
+						"hospital"
+					],
+					[
+						[
+							"对不起"
+						],
+						"sorry"
+					]
+				],
+				"caption": "The doctor is here. The hospital is a different place."
+			},
+			"written_objective": "Find the doctor at the desk",
+			"written_questions": {
+				"w:医生": "The hiker needs the doctor, not the hospital. Build the word for the person.",
+				"g:医": "On the doctor’s sign, which character goes before 生?",
+				"r:23": "At the desk, you look up 医. Which dictionary radical takes you to it?"
+			}
 		},
 		{
 			"id": "resident.huangshan_clinic.ambient_01.2",
@@ -994,11 +1550,26 @@
 			],
 			"literal": "it doesn't matter",
 			"lead": "The hiker looks up, relieved that someone found help.",
-			"reply_context": "The visitor apologises for brushing against your bag. Put them at ease."
+			"reply_context": "The visitor apologises for brushing against your bag. Put them at ease.",
+			"written_source": {
+				"title": "The hiker's reply",
+				"lines": [
+					[
+						[
+							"没关系"
+						],
+						"it's all right"
+					]
+				],
+				"caption": "You brush against the hiker's bag and hear a reassuring reply."
+			}
 		},
 		{
 			"id": "resident.huangshan_clinic.clinic_receptionist.3",
-			"teaches_rules": ["age-predicate", "question-position"],
+			"teaches_rules": [
+				"age-predicate",
+				"question-position"
+			],
 			"room": "huangshan_clinic",
 			"actor": "NPCs/clinic_receptionist",
 			"speaker": "Clinic receptionist",
@@ -1024,7 +1595,28 @@
 			],
 			"recovery": true,
 			"lead": "The receptionist pauses with a pencil over the age box, not the room number.",
-			"reply_context": "The receptionist needs the girl's age. Ask her companion."
+			"reply_context": "The receptionist needs the girl's age. Ask her companion.",
+			"written_source": {
+				"title": "The child's clinic form",
+				"lines": [
+					[
+						[
+							"她",
+							"几",
+							"岁"
+						],
+						"how old is she?"
+					],
+					[
+						[
+							"写",
+							"名字"
+						],
+						"write a name"
+					]
+				],
+				"caption": "The receptionist has the child's name but still needs her age."
+			}
 		},
 		{
 			"id": "resident.huangshan_lodge.lodge_cook.6",
@@ -1055,7 +1647,20 @@
 			],
 			"recovery": true,
 			"lead": "A hiker opens a lunch bag. There's bread left for the walk up.",
-			"reply_context": "The cook is packing food for the climb. Tell them what you'd like to eat."
+			"reply_context": "The cook is packing food for the climb. Tell them what you'd like to eat.",
+			"written_source": {
+				"title": "The shared lunch",
+				"lines": [
+					[
+						[
+							"吃",
+							"面包"
+						],
+						"eat bread"
+					]
+				],
+				"caption": "The hiker has bread to share before the climb."
+			}
 		}
 	],
 	"huangshan_summit": [
@@ -1070,7 +1675,7 @@
 				"没有",
 				"有点儿"
 			],
-			"opening": "I don't want more tea. I don't have any food, and I'm a little cold.",
+			"opening": "I don't have anything to eat, but I've got plenty of tea, thanks. Wait, is your group taking the closed path?",
 			"model": [
 				"不要",
 				"去"
@@ -1084,7 +1689,22 @@
 			],
 			"skill": "negative-imperative",
 			"lead": "The mountain keeper rubs their hands. That last cup didn't quite warm them up.",
-			"reply_context": "The group is about to take the closed trail. Call them back."
+			"reply_context": "The group is about to take the closed trail. Call them back.",
+			"written_source": {
+				"title": "At the summit shelter",
+				"lines": [
+					[
+						[
+							"没",
+							"有",
+							"吃",
+							"的"
+						],
+						"there is nothing to eat"
+					]
+				],
+				"caption": "The keeper still has tea but no food left to share."
+			}
 		},
 		{
 			"id": "resident.huangshan_summit.ridge_artist.2",
@@ -1111,7 +1731,24 @@
 			],
 			"skill": "exclamation",
 			"lead": "The ridge artist tucks a drawing under one arm against the cold.",
-			"reply_context": "The clouds part over the ridge. The artist turns to see your reaction."
+			"reply_context": "The clouds part over the ridge. The artist turns to see your reaction.",
+			"written_source": {
+				"title": "A break in the clouds",
+				"lines": [
+					[
+						[
+							"太",
+							"漂亮",
+							"了"
+						],
+						"so beautiful!"
+					]
+				],
+				"caption": "After waiting in the shelter, the artist finally gets a clear view."
+			},
+			"written_questions": {
+				"w:冷": "The artist comes inside to warm up. Which character describes the air outside?"
+			}
 		},
 		{
 			"id": "resident.huangshan_summit.ridge_artist.3",
@@ -1124,7 +1761,7 @@
 				"很",
 				"真"
 			],
-			"opening": "That rock looks like a brush. That one really does look like someone holding it. You see it too, don't you?",
+			"opening": "See the outline of that rock? What does it look like to you? I'll try drawing it.",
 			"model": [
 				"真",
 				"好看"
@@ -1138,7 +1775,29 @@
 			],
 			"recovery": true,
 			"lead": "The artist looks from a brush-shaped rock to one shaped like a person.",
-			"reply_context": "The artist holds up the finished sketch. Tell them what you think."
+			"reply_context": "The artist holds up the finished sketch. Tell them what you think.",
+			"written_source": {
+				"title": "The artist's sketch",
+				"lines": [
+					[
+						[
+							"这",
+							"是",
+							"什么"
+						],
+						"what is this?"
+					],
+					[
+						[
+							"很",
+							"好看"
+						],
+						"looks lovely"
+					]
+				],
+				"caption": "The artist turns the sketch so you can compare it with the rock."
+			},
+			"written_objective": "Look at the artist’s sketch"
 		}
 	],
 	"ceramics_district": [
@@ -1166,7 +1825,25 @@
 			],
 			"skill": "hello-interjection",
 			"lead": "Yan Hui holds a phone out so you can hear the question about a cup.",
-			"reply_context": "The phone's ringing. Pick it up and greet the person on the line."
+			"reply_context": "The phone's ringing. Pick it up and greet the person on the line.",
+			"written_source": {
+				"title": "The workshop call",
+				"lines": [
+					[
+						[
+							"打电话"
+						],
+						"make a phone call"
+					],
+					[
+						[
+							"喂"
+						],
+						"hello (on the phone)"
+					]
+				],
+				"caption": "The phone is ringing. Someone wants news of the painted cup."
+			}
 		},
 		{
 			"id": "resident.ceramics_district.delivery_driver.2",
@@ -1195,7 +1872,19 @@
 			],
 			"literal": "gentleman · currently · drive",
 			"lead": "Zhao Kai is looking between a driver and the person waiting for a delivery.",
-			"reply_context": "The customer is watching for the driver. Tell them who is at the wheel."
+			"reply_context": "The customer is watching for the driver. Tell them who is at the wheel.",
+			"written_source": {
+				"title": "The delivery slip",
+				"lines": [
+					[
+						[
+							"先生"
+						],
+						"Mr"
+					]
+				],
+				"caption": "The slip is addressed to the gentleman at the wheel, not the customer beside him."
+			}
 		},
 		{
 			"id": "resident.ceramics_district.showroom_customer.3",
@@ -1230,11 +1919,27 @@
 				]
 			],
 			"lead": "Xiao Min turns a cup over. It isn't quite what she remembers ordering.",
-			"reply_context": "The customer liked this cup. Ask about the one farther away."
+			"reply_context": "The customer liked this cup. Ask about the one farther away.",
+			"written_source": {
+				"title": "The customer's cup",
+				"lines": [
+					[
+						[
+							"这个",
+							"杯子",
+							"怎么样"
+						],
+						"how is this cup?"
+					]
+				],
+				"caption": "The customer is deciding between this cup and the one farther away."
+			}
 		},
 		{
 			"id": "resident.ceramics_district.delivery_driver.4",
-			"teaches_rules": ["transport-zuo"],
+			"teaches_rules": [
+				"transport-zuo"
+			],
 			"room": "ceramics_district",
 			"actor": "NPCs/delivery_driver",
 			"speaker": "Delivery driver",
@@ -1244,7 +1949,7 @@
 				"出租车",
 				"火车"
 			],
-			"opening": "The ceramics came by train. The small car here is mine; the taxi across the lane is waiting for a passenger.",
+			"opening": "My last shipment came by plane; these pots came by train. That taxi isn't mine. How did you get here?",
 			"model": [
 				"我",
 				"坐",
@@ -1262,7 +1967,27 @@
 			],
 			"recovery": true,
 			"lead": "A driver waves from beside a small car. The taxi is waiting for someone else.",
-			"reply_context": "The driver asks how you got to the ceramics district."
+			"reply_context": "The driver asks how you got to the ceramics district.",
+			"written_source": {
+				"title": "The driver's delivery note",
+				"lines": [
+					[
+						[
+							"坐",
+							"出租车"
+						],
+						"take a taxi"
+					],
+					[
+						[
+							"飞机"
+						],
+						"airplane"
+					]
+				],
+				"caption": "One shipment came by air, the other by train. The taxi is for the passenger."
+			},
+			"written_objective": "Check the driver’s delivery note"
 		}
 	],
 	"porcelain_workshop": [
@@ -1295,7 +2020,21 @@
 			],
 			"skill": "location-adverbial",
 			"lead": "Liu Jing leaves the workshop door open. You needn't take the job to look inside.",
-			"reply_context": "The workshop manager is asking where you work."
+			"reply_context": "The workshop manager is asking where you work.",
+			"written_source": {
+				"title": "Wen's workshop",
+				"lines": [
+					[
+						[
+							"在",
+							"这里",
+							"工作"
+						],
+						"work here"
+					]
+				],
+				"caption": "Liu Jing recognises the painted pine and invites you into the workshop."
+			}
 		},
 		{
 			"id": "resident.porcelain_workshop.workshop_assistant.2",
@@ -1326,11 +2065,35 @@
 			],
 			"skill": "verb-object-compounds",
 			"lead": "Pan Hao has clay on both hands. This isn't quite the end of his shift.",
-			"reply_context": "“I'm trying to arrange a handover. What time do you finish?”"
+			"reply_context": "“I'm trying to arrange a handover. What time do you finish?”",
+			"written_source": {
+				"title": "The shift handover",
+				"lines": [
+					[
+						[
+							"五",
+							"点",
+							"下班"
+						],
+						"finish work at five"
+					],
+					[
+						[
+							"六",
+							"点",
+							"下班"
+						],
+						"finish work at six"
+					]
+				],
+				"caption": "One shift ends at five; the other ends at six. The handover depends on it."
+			}
 		},
 		{
 			"id": "resident.porcelain_workshop.tool_keeper.3",
-			"teaches_rules": ["location-phrases"],
+			"teaches_rules": [
+				"location-phrases"
+			],
 			"room": "porcelain_workshop",
 			"actor": "NPCs/tool_keeper",
 			"speaker": "Xie Jun",
@@ -1357,7 +2120,33 @@
 			],
 			"literal": "cup · at · table · on",
 			"lead": "Xie Jun is searching for a cup that was on the worktable a moment ago.",
-			"reply_context": "The assistant needs somewhere to sit. Call them over to the chair."
+			"reply_context": "The assistant needs somewhere to sit. Call them over to the chair.",
+			"written_source": {
+				"title": "The packing bench",
+				"lines": [
+					[
+						[
+							"桌子",
+							"上"
+						],
+						"on the table"
+					],
+					[
+						[
+							"椅子"
+						],
+						"chair"
+					],
+					[
+						[
+							"开"
+						],
+						"open"
+					]
+				],
+				"caption": "The cup is on the bench. The assistant needs the chair beside it."
+			},
+			"written_objective": "Find the cup on the packing bench"
 		},
 		{
 			"id": "resident.porcelain_workshop.tool_keeper.6",
@@ -1386,7 +2175,20 @@
 			],
 			"recovery": true,
 			"lead": "The tool keeper stops with two boxes open. A bowl won't fit in the cup box.",
-			"reply_context": "There are two tools on the bench. Ask for the one out of reach."
+			"reply_context": "There are two tools on the bench. Ask for the one out of reach.",
+			"written_source": {
+				"title": "The packing boxes",
+				"lines": [
+					[
+						[
+							"这",
+							"个"
+						],
+						"this one"
+					]
+				],
+				"caption": "Two boxes are within reach. Only one is meant for these bowls."
+			}
 		}
 	],
 	"porcelain_showroom": [
@@ -1426,7 +2228,22 @@
 			],
 			"literal": "I · only · want · one · classifier · cup",
 			"lead": "Yu Ye narrows a whole display down to a single piece.",
-			"reply_context": "The customer is wrapping too many cups. Correct the order before they finish."
+			"reply_context": "The customer is wrapping too many cups. Correct the order before they finish.",
+			"written_source": {
+				"title": "The showroom shelf",
+				"lines": [
+					[
+						[
+							"这",
+							"些",
+							"杯子"
+						],
+						"these cups"
+					]
+				],
+				"caption": "The branch on the painted cup distinguishes it from the others."
+			},
+			"written_objective": "Compare the cups on the shelf"
 		},
 		{
 			"id": "resident.porcelain_showroom.family_customer.2",
@@ -1438,7 +2255,7 @@
 				"口",
 				"本"
 			],
-			"opening": "There are three people in my family. Could I see one sample book?",
+			"opening": "There are three of us at home. Could we read one sample book together before we choose a set?",
 			"model": [
 				"三",
 				"口",
@@ -1454,11 +2271,38 @@
 			],
 			"skill": "family-classifier",
 			"lead": "Shi Lan wants one sample book for the whole family.",
-			"reply_context": "“I'm setting the family table. How many family members are coming?”"
+			"reply_context": "“I'm setting the family table. How many family members are coming?”",
+			"written_source": {
+				"title": "The sample catalogue",
+				"lines": [
+					[
+						[
+							"一",
+							"本",
+							"书"
+						],
+						"one book"
+					],
+					[
+						[
+							"读",
+							"书"
+						],
+						"read a book"
+					]
+				],
+				"caption": "The family wants to read one sample book before choosing a set."
+			},
+			"written_objective": "Check the family’s sample catalogue",
+			"written_questions": {
+				"w:椅子": "The family needs a chair to look through the catalogue. Which label names it?"
+			}
 		},
 		{
 			"id": "resident.porcelain_showroom.family_customer.3",
-			"teaches_rules": ["plural-men"],
+			"teaches_rules": [
+				"plural-men"
+			],
 			"room": "porcelain_showroom",
 			"actor": "NPCs/family_customer",
 			"speaker": "Catalogue customer",
@@ -1484,7 +2328,21 @@
 			],
 			"recovery": true,
 			"lead": "A customer is arranging a photograph. The makers should stand with their own work.",
-			"reply_context": "Two women have just arrived. Let the person looking for them know."
+			"reply_context": "Two women have just arrived. Let the person looking for them know.",
+			"written_source": {
+				"title": "Beside the finished pots",
+				"lines": [
+					[
+						[
+							"他",
+							"做",
+							"的"
+						],
+						"he made it"
+					]
+				],
+				"caption": "The makers are here for a photograph with their finished pieces."
+			}
 		}
 	],
 	"jingdezhen_lunch_shop": [
@@ -1515,7 +2373,19 @@
 			],
 			"skill": "noun-clause-shi",
 			"lead": "Luo Bo is serving the dishes while they're still hot.",
-			"reply_context": "The person beside you doesn't recognise the dish. Identify it for them."
+			"reply_context": "The person beside you doesn't recognise the dish. Identify it for them.",
+			"written_source": {
+				"title": "At the lunch counter",
+				"lines": [
+					[
+						[
+							"米饭"
+						],
+						"cooked rice"
+					]
+				],
+				"caption": "The person beside you doesn't recognise the bowl of rice."
+			}
 		},
 		{
 			"id": "resident.jingdezhen_lunch_shop.lunch_customer.2",
@@ -1528,7 +2398,7 @@
 				"面条儿",
 				"好吃"
 			],
-			"opening": "The dumplings are delicious, and I like noodles too.",
+			"opening": "Those are today's two dishes: dumplings and noodles. I've tried the dumplings. How are the noodles?",
 			"model": [
 				"饺子",
 				"很",
@@ -1544,11 +2414,32 @@
 			],
 			"literal": "dumplings · very · tasty",
 			"lead": "Shi Qing can't quite choose between the dumplings and the noodles.",
-			"reply_context": "You've tasted the noodles. The lunch cook wants to know what you think."
+			"reply_context": "You've tasted the noodles. The lunch cook wants to know what you think.",
+			"written_source": {
+				"title": "Today's dishes",
+				"lines": [
+					[
+						[
+							"菜",
+							"很",
+							"好吃"
+						],
+						"the dish is delicious"
+					]
+				],
+				"caption": "Two dishes are ready. Which did you actually taste?"
+			},
+			"written_objective": "Compare today’s two dishes",
+			"written_questions": {
+				"w:吃": "You want to eat the dumplings. Which character names that action?"
+			}
 		},
 		{
 			"id": "resident.jingdezhen_lunch_shop.lunch_cook.3",
-			"teaches_rules": ["time-before-action", "progressive"],
+			"teaches_rules": [
+				"time-before-action",
+				"progressive"
+			],
 			"room": "jingdezhen_lunch_shop",
 			"actor": "NPCs/lunch_cook",
 			"speaker": "Jiang Feng",
@@ -1581,11 +2472,28 @@
 				]
 			],
 			"lead": "Jiang Feng has put down the ladle for a moment.",
-			"reply_context": "Someone calls while you're at the stove. Explain why you can't come over."
+			"reply_context": "Someone calls while you're at the stove. Explain why you can't come over.",
+			"written_source": {
+				"title": "Wen's lunch",
+				"lines": [
+					[
+						[
+							"正在",
+							"做",
+							"饭"
+						],
+						"cooking a meal"
+					]
+				],
+				"caption": "Wen's lunch hasn't been collected. The cook suspects she's still at the kiln."
+			},
+			"written_objective": "Check whether Wen’s lunch is ready"
 		},
 		{
 			"id": "resident.jingdezhen_lunch_shop.lunch_cook.4",
-			"teaches_rules": ["location-adverbial"],
+			"teaches_rules": [
+				"location-adverbial"
+			],
 			"room": "jingdezhen_lunch_shop",
 			"actor": "NPCs/lunch_cook",
 			"speaker": "Lunch cook",
@@ -1613,7 +2521,23 @@
 			],
 			"recovery": true,
 			"lead": "The cook puts today's dish in one of the bowls made next door.",
-			"reply_context": "The lunch customer is asking where you cook."
+			"reply_context": "The lunch customer is asking where you cook.",
+			"written_source": {
+				"title": "The cook's answer",
+				"lines": [
+					[
+						[
+							"在",
+							"饭店"
+						],
+						"at the restaurant"
+					]
+				],
+				"caption": "The bowls come from next door, but the food was cooked here."
+			},
+			"written_questions": {
+				"w:请": "The cook invites you to eat. Which word makes it a polite invitation?"
+			}
 		}
 	],
 	"kiln_courtyard": [
@@ -1654,7 +2578,22 @@
 				]
 			],
 			"lead": "Jiang Xun has spotted a familiar teacher in a photograph.",
-			"reply_context": "Another apprentice hasn't met the man beside you. Introduce him."
+			"reply_context": "Another apprentice hasn't met the man beside you. Introduce him.",
+			"written_source": {
+				"title": "The apprentice's introduction",
+				"lines": [
+					[
+						[
+							"我",
+							"的",
+							"老师"
+						],
+						"my teacher"
+					]
+				],
+				"caption": "The apprentice can tell you which potter taught her."
+			},
+			"written_objective": "Identify the apprentice’s teacher"
 		},
 		{
 			"id": "resident.kiln_courtyard.apprentice.2",
@@ -1686,7 +2625,20 @@
 			"recovery": true,
 			"skill": "two-objects",
 			"lead": "The apprentice is guarding a cup that can't be moved until the kiln cools.",
-			"reply_context": "The apprentice doesn't know who gets the cup. Tell them you're giving it to them."
+			"reply_context": "The apprentice doesn't know who gets the cup. Tell them you're giving it to them.",
+			"written_source": {
+				"title": "The kiln handover",
+				"lines": [
+					[
+						[
+							"新",
+							"东西"
+						],
+						"something new"
+					]
+				],
+				"caption": "The new cup has an owner; make sure it reaches the right hands."
+			}
 		},
 		{
 			"id": "resident.porcelain_workshop.delivery_dispatcher.5",
@@ -1717,7 +2669,32 @@
 			],
 			"literal": "you · what hour · arrive",
 			"lead": "The foreman notices the driver arrive. There's time for one question before loading.",
-			"reply_context": "The dispatcher is arranging the delivery. Tell them when you'll arrive."
+			"reply_context": "The dispatcher is arranging the delivery. Tell them when you'll arrive.",
+			"written_source": {
+				"title": "The delivery time",
+				"lines": [
+					[
+						[
+							"六",
+							"点",
+							"来"
+						],
+						"come at six"
+					],
+					[
+						[
+							"回",
+							"家"
+						],
+						"go home"
+					]
+				],
+				"caption": "The driver is here now. The foreman needs to know when to expect her back."
+			},
+			"written_questions": {
+				"w:飞机": "The driver asks how the earlier shipment travelled. Which word means airplane?",
+				"w:读": "The driver needs someone to read the delivery slip aloud. Which character means “read”?"
+			}
 		}
 	],
 	"optics_valley_pedestrian_street": [
@@ -1909,7 +2886,9 @@
 		},
 		{
 			"id": "resident.optics_valley_skybridge.viewpoint_visitor.3",
-			"teaches_rules": ["time-large-to-small"],
+			"teaches_rules": [
+				"time-large-to-small"
+			],
 			"room": "optics_valley_skybridge",
 			"actor": "NPCs/viewpoint_visitor",
 			"speaker": "Visitor by the rail",
@@ -2125,7 +3104,10 @@
 		},
 		{
 			"id": "resident.dream_plaza_upper_gallery.bookshop_assistant.4",
-			"teaches_rules": ["attributive-de", "close-relative-de"],
+			"teaches_rules": [
+				"attributive-de",
+				"close-relative-de"
+			],
 			"room": "dream_plaza_upper_gallery",
 			"actor": "NPCs/bookshop_assistant",
 			"speaker": "Qiu Wen · Bookseller",
@@ -2332,7 +3314,9 @@
 		},
 		{
 			"id": "resident.wulingyuan_south_gate.Hiker.3",
-			"teaches_rules": ["time-before-action"],
+			"teaches_rules": [
+				"time-before-action"
+			],
 			"room": "wulingyuan_south_gate",
 			"actor": "NPCs/Hiker",
 			"speaker": "Early hiker",
@@ -2428,7 +3412,9 @@
 		},
 		{
 			"id": "resident.golden_whip_stream.Photographer.2",
-			"teaches_rules": ["close-relative-de"],
+			"teaches_rules": [
+				"close-relative-de"
+			],
 			"room": "golden_whip_stream",
 			"actor": "NPCs/Photographer",
 			"speaker": "Family photographer",
@@ -2459,7 +3445,9 @@
 		},
 		{
 			"id": "resident.golden_whip_stream.Mei.3",
-			"teaches_rules": ["small-quantity"],
+			"teaches_rules": [
+				"small-quantity"
+			],
 			"room": "golden_whip_stream",
 			"actor": "NPCs/Mei",
 			"speaker": "Mei",
@@ -2492,7 +3480,10 @@
 		},
 		{
 			"id": "resident.golden_whip_stream.Photographer.4",
-			"teaches_rules": ["plural-men", "coordination"],
+			"teaches_rules": [
+				"plural-men",
+				"coordination"
+			],
 			"room": "golden_whip_stream",
 			"actor": "NPCs/Photographer",
 			"speaker": "Stream photographer",
@@ -2528,7 +3519,9 @@
 	"shuirao_simen": [
 		{
 			"id": "resident.shuirao_simen.Driver.1",
-			"teaches_rules": ["clock-hour-minute"],
+			"teaches_rules": [
+				"clock-hour-minute"
+			],
 			"room": "shuirao_simen",
 			"actor": "NPCs/Driver",
 			"speaker": "Shuttle driver",
@@ -2561,7 +3554,9 @@
 		},
 		{
 			"id": "resident.shuirao_simen.Traveller.2",
-			"teaches_rules": ["time-before-action"],
+			"teaches_rules": [
+				"time-before-action"
+			],
 			"room": "shuirao_simen",
 			"actor": "NPCs/Traveller",
 			"speaker": "Waiting traveller",
@@ -2956,7 +3951,9 @@
 		},
 		{
 			"id": "resident.cq_jiaochangkou_upper.FruitSeller.2",
-			"teaches_rules": ["two-before-classifier"],
+			"teaches_rules": [
+				"two-before-classifier"
+			],
 			"room": "cq_jiaochangkou_upper",
 			"actor": "NPCs/FruitSeller",
 			"speaker": "Fruit seller",
@@ -3024,7 +4021,9 @@
 	"cq_shibati_lower": [
 		{
 			"id": "resident.cq_shibati_lower.Guide.1",
-			"teaches_rules": ["time-before-action"],
+			"teaches_rules": [
+				"time-before-action"
+			],
 			"room": "cq_shibati_lower",
 			"actor": "NPCs/Guide",
 			"speaker": "Xiao He",
@@ -3117,7 +4116,9 @@
 	"cq_food_lane": [
 		{
 			"id": "resident.cq_food_lane.Guide.1",
-			"teaches_rules": ["calendar-day-question"],
+			"teaches_rules": [
+				"calendar-day-question"
+			],
 			"room": "cq_food_lane",
 			"actor": "NPCs/Guide",
 			"speaker": "Xiao He",
@@ -3146,7 +4147,10 @@
 		},
 		{
 			"id": "resident.cq_food_lane.Vendor.2",
-			"teaches_rules": ["degree", "small-quantity"],
+			"teaches_rules": [
+				"degree",
+				"small-quantity"
+			],
 			"room": "cq_food_lane",
 			"actor": "NPCs/Vendor",
 			"speaker": "Noodle vendor",
@@ -3235,7 +4239,10 @@
 		},
 		{
 			"id": "resident.cq_hotpot_shop.GuestOne.2",
-			"teaches_rules": ["desire-action", "negative-bu"],
+			"teaches_rules": [
+				"desire-action",
+				"negative-bu"
+			],
 			"room": "cq_hotpot_shop",
 			"actor": "NPCs/GuestOne",
 			"speaker": "Neighbour at table one",
@@ -3523,7 +4530,9 @@
 	"yellow_crane_floor_01": [
 		{
 			"id": "resident.huangshan_lodge.room_attendant.5",
-			"teaches_rules": ["two-before-classifier"],
+			"teaches_rules": [
+				"two-before-classifier"
+			],
 			"room": "yellow_crane_floor_01",
 			"actor": "NPCs/tower_ticket_clerk",
 			"speaker": "Tower ticket clerk",

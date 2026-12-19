@@ -72,19 +72,24 @@ func _study(model_key:String,continuation:Callable) -> void:
 		note=radical.note
 		examples=[_example(Route.radical_head(value),"","dictionary head"),_example(radical.anchor,"","look it up here")]
 		if radical.shape!=Route.radical_head(value):examples.append(_example(radical.shape,"","form in this example"))
+		var nearby:=Route.radical_in_scene(item,value,host.book)
+		if not nearby.is_empty() and nearby!=radical.anchor and examples.size()<3:
+			examples.append(_example(nearby,"","in this conversation"))
 	else:
 		var term:Array=Route.terms[value]
-		title="Read with "+String(item.speaker)
+		title=String(item.get("written_source",{}).get("title","Written words")) if Route.tasks_for(item.id).has(["study",model_key]) else "Your travel notes"
 		var characters:=PackedStringArray()
 		for g in value:characters.append(g)
 		note="Read the characters from left to right: "+" · ".join(characters)+"." if value.length()>1 else "This word is written with a single character."
 		if value in ["哪儿","那儿","这儿"]:note="Here 儿 finishes a place word. Read the whole form, not just its first character."
+		if item.has("written_source") and Route.tasks_for(item.id).has(["study",model_key]):note=item.written_source.caption
 		note=Route.tips.get(value,note)
 		examples=[_example(value,term[0],term[1])]
 		# A worked grammar example pairs the form with words already introduced
 		# on this save. It is not a new spoken introduction or a scored answer.
-		var sample:Array=Route.examples.get(model_key,[])
-		if not sample.is_empty() and sample[0].all(func(w):return w==value or host.book.records.has(w)):
+		var sample:Array=Route.local_example(item,value,host.book)
+		if sample.is_empty() and not item.has("written_source"):sample=Route.examples.get(model_key,[])
+		if not sample.is_empty() and "".join(sample[0])!=value and sample[0].all(func(w):return w==value or host.book.records.has(w)):
 			examples.append(_example("".join(sample[0]),sample[1],sample[2]))
 		var vocab_icons=preload("res://scripts/ui/vocab_icons.gd");vocab_icons._load()
 		icon=vocab_icons.catalog.vocab_icons.get(value,"")
@@ -99,7 +104,10 @@ func _study(model_key:String,continuation:Callable) -> void:
 	if can_pause:ink._back(card,"Pause here",_rest)
 	ink._footer(card,"Continue",func():
 		if not is_instance_valid(host) or host.page!="written_study":return
-		host.book.written_study(model_key)
+		# Place names describe words actually printed at this encounter.
+		# Independent radical/shape exercises retain neutral notebook provenance.
+		var origin:String=String(item.get("written_source",{}).get("title","")) if model_key.begins_with("w:") and Route.tasks_for(item.id).has(["study",model_key]) else ""
+		host.book.written_study(model_key,origin)
 		continuation.call())
 
 func _assemble_word(word:String) -> void:
@@ -118,7 +126,8 @@ func _assemble_word(word:String) -> void:
 		# The authored assembly words all have at least two distinct glyphs.
 		push_error("No modelled letter contrast for "+word);return
 	var blanks:="□".repeat(word.length()-placed.length())
-	_present("Build the written word for “%s”.  %s%s"%[Route.terms[word][1],placed,blanks],"Build the Hanzi")
+	var question:String=item.get("written_questions",{}).get(key,"Build the written word for “%s”."%Route.terms[word][1])
+	_present("%s  %s%s"%[question,placed,blanks],_review_title())
 
 func _review() -> void:
 	placed=""
@@ -130,7 +139,7 @@ func _review() -> void:
 	if prefix=="v:":
 		var contrast:Dictionary=Route.contrasts[value]
 		candidates=contrast.examples.map(func(e):return e[0])
-		_present(contrast.question);return
+		_present(contrast.question,_review_title());return
 	var alt_key:=""
 	var pool:Array=Route.pool_for(key).duplicate()
 	pool.shuffle();candidates=[answer]
@@ -156,7 +165,12 @@ func _review() -> void:
 			var context:String=Route.contexts[key]
 			prompt="Which character belongs in %s (“%s”)?"%[context.replace(value,"□"),Route.terms[context][1]]
 		"r:":prompt="Which dictionary radical would you use to look up %s?"%Route.radicals[value].anchor
-	_present(prompt)
+	_present(item.get("written_questions",{}).get(key,prompt),_review_title())
+
+func _review_title() -> String:
+	if item.get("written_questions",{}).has(key):return String(item.written_source.title)
+	var origin:String=host.book.file.get_value("classic_written_origin_v1",Route.model_for(key),"")
+	return "Your travel notes" if origin.is_empty() else "Recall · "+origin
 
 func _present(prompt:String,title:="Recognise the Hanzi") -> void:
 	candidates.shuffle()
