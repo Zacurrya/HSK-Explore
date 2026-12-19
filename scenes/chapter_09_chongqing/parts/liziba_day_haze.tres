@@ -1,4 +1,4 @@
-[gd_resource type="Environment" format=3]
+[gd_resource type="Environment" format=3 uid="uid://b4c8ckc7hhxh1"]
 
 [sub_resource type="Shader" id="SkyHaze"]
 code = "shader_type sky;
@@ -15,9 +15,9 @@ void sky() {
 shader = SubResource("SkyHaze")
 
 [sub_resource type="Sky" id="LizibaSky"]
-radiance_size = 0
-process_mode = 1
 sky_material = SubResource("SkyMaterial")
+process_mode = 1
+radiance_size = 0
 
 [resource]
 background_mode = 2

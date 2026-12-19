@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://b6lltq50xuqwh"]
 
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="InteractionBubble"]
+[ext_resource type="Texture2D" uid="uid://78g05j1c1spy" path="res://assets/art/characters/crowds/local_residents.png" id="ManagerCast"]
 [ext_resource type="FontFile" uid="uid://cmar7ah74h2pn" path="res://assets/art/ui/fonts/noto_sc.otf" id="R1"]
 [ext_resource type="Texture2D" uid="uid://eaaaabs7n0eh" path="res://assets/art/props/river_hotel.png" id="R2"]
 [ext_resource type="Texture2D" uid="uid://xtoob0one3u0" path="res://assets/art/characters/crowds/pudong_people.png" id="R3"]
-[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/local_residents.png" id="ManagerCast"]
 
 [sub_resource type="AtlasTexture" id="Atlas1"]
 atlas = ExtResource("R2")
@@ -434,9 +434,9 @@ text = "1F"
 horizontal_alignment = 1
 
 [node name="SignBoard" type="TextureRect" parent="Environment" unique_id=958227175]
-offset_left = 224.0
-offset_top = 28.0
-offset_right = 416.0
+offset_left = 236.0
+offset_top = 40.0
+offset_right = 402.4
 offset_bottom = 92.0
 mouse_filter = 2
 texture = SubResource("Atlas29")
@@ -444,8 +444,9 @@ expand_mode = 1
 
 [node name="ReceptionSign" type="Label" parent="Environment" unique_id=860609423]
 offset_left = 240.0
-offset_top = 52.0
+offset_top = 57.0
 offset_right = 400.0
+offset_bottom = 75.0
 theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 12
@@ -544,7 +545,7 @@ texture = SubResource("Atlas38")
 expand_mode = 1
 
 [node name="StoryBubble" parent="Environment/Receptionist" unique_id=1719363263 instance=ExtResource("InteractionBubble")]
-position = Vector2(0, -62)
+position = Vector2(16, -65)
 kind = "orange"
 story_room = "hotel_lobby"
 room_keys = PackedStringArray()
@@ -577,14 +578,14 @@ metadata/boss_actor = true
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/ManagerQiao" unique_id=2066616700]
 texture_filter = 1
-position = Vector2(0, -31.5)
+position = Vector2(9, -8)
 scale = Vector2(0.65625, 0.65625)
 texture = ExtResource("ManagerCast")
 region_enabled = true
 region_rect = Rect2(0, 1344, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/ManagerQiao" unique_id=1643257688 instance=ExtResource("InteractionBubble")]
-position = Vector2(0, -65)
+position = Vector2(25, -48)
 kind = "orange"
 dialogue_id = "boss.J-door"
 room_keys = PackedStringArray()

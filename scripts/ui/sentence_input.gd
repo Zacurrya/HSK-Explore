@@ -14,10 +14,10 @@ static func matches(book, value: String, sentence: String, reading: String) -> b
 ## spelling can use multiple equal chips; different words tied for best match
 ## stay selectable rather than being guessed from the solution.
 static func tile_matches(book, value: String, remaining: Array, allow_pinyin := true) -> Array[String]:
-	var matches: Array[String] = []
+	var word_matches: Array[String] = []
 	var search := _tile_key(book,value)
 	if search.is_empty():
-		return matches
+		return word_matches
 	var best := 0
 	for word in remaining:
 		if word==value:
@@ -34,10 +34,10 @@ static func tile_matches(book, value: String, remaining: Array, allow_pinyin := 
 				score = 1
 		if score>best:
 			best = score
-			matches.clear()
+			word_matches.clear()
 		if score>0 and score==best and word not in matches:
-			matches.append(word)
-	return matches
+			word_matches.append(word)
+	return word_matches
 
 ## Allow a single slip in a longer reading, but never turn a very short
 ## guess, a partial Hanzi answer or punctuation into an unrelated block.
