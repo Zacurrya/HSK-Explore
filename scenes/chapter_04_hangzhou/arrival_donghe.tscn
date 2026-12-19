@@ -607,14 +607,10 @@ region_rect = Rect2(64, 0, 64, 72)
 
 [node name="NPCs" type="Node2D" parent="." unique_id=804562403]
 
-<<<<<<< HEAD
-[node name="Objectives" type="Node2D" parent="." unique_id=432219814]
-=======
 [node name="CanalVolunteer" parent="NPCs" instance=ExtResource("Volunteer")]
 position = Vector2(440, 209)
 
-[node name="Objectives" type="Node2D" parent="."]
->>>>>>> 8380899e284ba6a86290a45fb5733c1ad27d7da7
+[node name="Objectives" type="Node2D" parent="." unique_id=432219814]
 
 [node name="LocalTip" type="Marker2D" parent="Objectives" unique_id=1907371155]
 position = Vector2(934, 213)
