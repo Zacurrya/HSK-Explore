@@ -13,6 +13,7 @@ Reference this file when making art, content, code, or layout decisions for the 
 9. **Keep the inspiration original:** Use Wagotabi as a high-level reference for combining travel, exploration, and language learning. Do not copy its characters, maps, writing, UI, or distinctive art.
 10. **Written-form learning:** Teach character structure through a short illustrated mnemonic, visible components or stroke order at a walking stop. Revisit one previously studied shape at another location, using bare Hanzi choices without pinyin or picture hints. Character practice has independent progress and must never inflate spoken vocabulary or boss scores. The visual mnemonic is a memory aid, not necessarily historical character etymology.
 11. **Vocabulary pictures:** Every current and planned HSK 1 vocabulary item must map to a semantic picture in `assets/data/vocab_icons.json`. Reuse meaningful visual symbols for closely related words; add a new atlas tile when needed. Preserve illustration and icon cues on teaching cards and the vocabulary book, but hide any image that gives away the meaning on an assessment.
+12. **Native scene authoring:** Design and edit static levels and UI in the Godot editor. The saved scene or resource is authoritative. Do not generate layouts with scripts or recipes; validate the native scenes rather than regenerating them.
 
 ### Location text in the world
 
