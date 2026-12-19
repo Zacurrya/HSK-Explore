@@ -121,11 +121,6 @@ func _service(app: int) -> void:
 				_detail("Taxi","Ride to the convenience store?" if target==1680 else "Ride back to the hotel?","Take ride",_take_street_taxi)
 			else:
 				_message("Book from the station taxi rank or on the hotel street.")
-		App.FOOD:
-			if meal:
-				_detail("Food delivery",meal,"Eat now",_eat)
-			else:
-				_detail("Food delivery","Choose a snack.","Bread",_deliver.bind("Bread"),"Tea",_deliver.bind("Tea"))
 		App.BIKE:
 			bike = game.art.nearby_bike()
 			if game.art.room!="S09-night-street" or bike<0:
@@ -133,17 +128,6 @@ func _service(app: int) -> void:
 			else:
 				_detail("Bike hire","The bike beside you is ready.","Unlock bike",_mount_bike)
 
-func _eat() -> void:
-	meal = ""
-	game.book.file.set_value("phone","delivery",meal)
-	game.book.save()
-	_message("That hit the spot!")
-
-func _deliver(item: String) -> void:
-	meal = item+" delivered"
-	game.book.file.set_value("phone","delivery",meal)
-	game.book.save()
-	_message(meal)
 
 func _mount_bike() -> void:
 	if bike<0 or game.art.nearby_bike()!=bike:

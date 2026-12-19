@@ -1,16 +1,16 @@
 [gd_scene format=3 uid="uid://c2ki8wayk4cjp"]
 
-[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="GreyboxBubble"]
-[ext_resource type="Texture2D" uid="uid://b87dmdkyuikro" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
 [ext_resource type="PackedScene" path="res://scenes/chapter_04_hangzhou/parts/courtyard_inn.tscn" id="Art"]
-[ext_resource type="Script" path="res://scripts/characters/depth_traveller.gd" id="DepthPlayer"]
 [ext_resource type="PackedScene" path="res://scenes/chapter_04_hangzhou/parts/courtyard_inn_collisions.tscn" id="Collisions"]
+[ext_resource type="Script" uid="uid://n3fri4xmbnwe" path="res://scripts/characters/depth_traveller.gd" id="DepthPlayer"]
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="GreyboxBubble"]
+[ext_resource type="Texture2D" uid="uid://78g05j1c1spy" path="res://assets/art/characters/crowds/local_residents.png" id="LocalCast"]
+[ext_resource type="Texture2D" uid="uid://b87dmdkyuikro" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
 [ext_resource type="PackedScene" path="res://scenes/chapter_04_hangzhou/parts/courtyard_inn_walkable.tscn" id="Walkable"]
-[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/local_residents.png" id="LocalCast"]
 
 [node name="hangzhou_guesthouse" type="Node2D" unique_id=1070881840]
-texture_filter = 1
 y_sort_enabled = true
+texture_filter = 1
 metadata/world_width = 960
 metadata/world_height = 736
 metadata/native_region = true
@@ -18,6 +18,8 @@ metadata/native_click_navigation = true
 
 [node name="Environment" type="Node2D" parent="." unique_id=991635668]
 y_sort_enabled = true
+
+[node name="Terrain" parent="Environment" unique_id=1209425637 instance=ExtResource("Art")]
 
 [node name="NPCs" type="Node2D" parent="." unique_id=264055826]
 y_sort_enabled = true
@@ -284,6 +286,9 @@ metadata/draft_encounter_ids = PackedStringArray()
 [node name="Arrival" type="Marker2D" parent="SpawnPoints" unique_id=862625801]
 position = Vector2(496, 560)
 
+[node name="FromNext" type="Marker2D" parent="SpawnPoints" unique_id=2086909849]
+position = Vector2(844, 216)
+
 [node name="Objectives" type="Node2D" parent="." unique_id=1189073065]
 
 [node name="host_grandma" type="Marker2D" parent="Objectives" unique_id=1303666558]
@@ -326,6 +331,9 @@ metadata/dialogue_id = "hangzhou.story.neighbour_parent.18"
 position = Vector2(447, 214)
 metadata/dialogue_id = "hangzhou.story.photo_guest.19"
 
+[node name="Album" type="Marker2D" parent="Objectives" unique_id=763969347]
+position = Vector2(784, 408)
+
 [node name="Exits" type="Node2D" parent="." unique_id=43696686]
 
 [node name="Previous" type="Marker2D" parent="Exits" unique_id=848796905]
@@ -337,17 +345,11 @@ metadata/destination = "hangzhou_guesthouse_lane"
 position = Vector2(848, 120)
 metadata/walk_through_size = Vector2(34, 26)
 metadata/destination = "west_lake_walk"
-[node name="Terrain" parent="Environment" instance=ExtResource("Art")]
 
-[node name="Collisions" parent="." instance=ExtResource("Collisions")]
+[node name="Collisions" parent="." unique_id=1031244484 instance=ExtResource("Collisions")]
 
-[node name="Walkable" parent="." instance=ExtResource("Walkable")]
+[node name="Walkable" parent="." unique_id=841003617 instance=ExtResource("Walkable")]
+position = Vector2(0, 768)
 
-[node name="DepthTraveller" type="Node2D" parent="."]
+[node name="DepthTraveller" type="Node2D" parent="." unique_id=1308262422]
 script = ExtResource("DepthPlayer")
-
-[node name="FromNext" type="Marker2D" parent="SpawnPoints"]
-position = Vector2(844, 216)
-
-[node name="Album" type="Marker2D" parent="Objectives"]
-position = Vector2(784, 408)
