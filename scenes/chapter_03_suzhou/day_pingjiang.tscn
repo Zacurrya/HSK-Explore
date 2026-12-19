@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://blgdvym5qd0ub" path="res://assets/art/props/pingjiang_3d/tea_house.glb" id="TeaHouse"]
 [ext_resource type="PackedScene" uid="uid://ddipe4wjnoijk" path="res://assets/art/props/pingjiang_3d/silk_house.glb" id="SilkHouse"]
 [ext_resource type="PackedScene" uid="uid://cl1benr7k3621" path="res://assets/art/props/pingjiang_3d/steamer_house.glb" id="SteamerHouse"]
+[ext_resource type="PackedScene" path="res://scenes/chapter_03_suzhou/parts/yuan_brush_workshop.tscn" id="BrushWorkshop"]
 [ext_resource type="PackedScene" uid="uid://wj3qt2ijhoq2" path="res://assets/art/props/pingjiang_3d/stone_arch.glb" id="StoneArch"]
 [ext_resource type="PackedScene" uid="uid://c37tcqv8glmji" path="res://assets/art/props/pingjiang_3d/slab_bridge.glb" id="SlabBridge"]
 
@@ -4587,7 +4588,7 @@ metadata/plaque = NodePath("../../../../HouseName_5")
 transform = Transform3D(0.92, 0, 0, 0, 1.2, 0, 0, 0, 0.62, 4, 0, 70.02896997)
 metadata/plaque = NodePath("../../../../SideShopName_5")
 
-[node name="House_6" parent="Environment/DistrictView/World/District" unique_id=1688405766 instance=ExtResource("SilkHouse")]
+[node name="House_6" parent="Environment/DistrictView/World/District" unique_id=1688405766 instance=ExtResource("BrushWorkshop")]
 transform = Transform3D(0.92, 0, 0, 0, 1.2, 0, 0, 0, 0.62, 44, 0, 70.02896997)
 metadata/plaque = NodePath("../../../../HouseName_6")
 
@@ -4798,7 +4799,7 @@ offset_right = 1098.0
 theme_override_colors/font_color = Color(1, 0.827451, 0.494118, 1)
 theme_override_fonts/font = ExtResource("R1")
 theme_override_font_sizes/font_size = 10
-text = "CALLIGRAPHY"
+text = "书画坊"
 horizontal_alignment = 1
 
 [node name="SideShopName_6" type="Label" parent="Environment" unique_id=116981744]

@@ -1,10 +1,11 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/art/props/suzhou_station/bench.png" id="Bench"]
+[ext_resource type="Texture2D" path="res://assets/art/props/suzhou/pingjiang/yuan_stone_bench.png" id="Bench"]
 [ext_resource type="Texture2D" path="res://assets/art/props/suzhou/pingjiang/dapple.png" id="Dapple"]
 [ext_resource type="Texture2D" path="res://assets/art/props/suzhou_old_town.png" id="TownProps"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/crowds/local_walkers.png" id="Walkers"]
-[ext_resource type="Texture2D" path="res://assets/art/props/suzhou/pingjiang/riverside_homes.png" id="Homes"]
+[ext_resource type="Texture2D" path="res://assets/art/props/suzhou/pingjiang/yuan_east_balcony.png" id="Balcony"]
+[ext_resource type="Texture2D" path="res://assets/art/props/suzhou/pingjiang/yuan_west_courtyard.png" id="Courtyard"]
 [ext_resource type="Texture2D" path="res://assets/art/tilesets/pingjiang_stone.png" id="Stone"]
 [ext_resource type="Texture2D" path="res://assets/art/tilesets/pingjiang_reach_water.png" id="Water"]
 [ext_resource type="Texture2D" path="res://assets/art/cinematics/suzhou/ride_road.png" id="Asphalt"]
@@ -75,24 +76,18 @@ texture = ExtResource("Stone")
 region_rect = Rect2(218, 0, 18, 32)
 axis_stretch_vertical = 1
 
-[node name="TileRoofsEast" type="Sprite2D" parent="Environment"]
-position = Vector2(484, -18)
-scale = Vector2(1.25, 1.25)
-texture = ExtResource("Homes")
+[node name="EastBankTimberGallery" type="Sprite2D" parent="Environment"]
+position = Vector2(465, 1)
+texture = ExtResource("Balcony")
 centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 160, 147)
 
-[node name="TileRoofsWest" type="Sprite2D" parent="Environment"]
-position = Vector2(-91, -20)
-scale = Vector2(1.1, 1.1)
-texture = ExtResource("Homes")
+[node name="WestBankCourtyardGate" type="Sprite2D" parent="Environment"]
+position = Vector2(-6, -1)
+texture = ExtResource("Courtyard")
 centered = false
-region_enabled = true
-region_rect = Rect2(0, 0, 320, 154)
 
 [node name="QuaysidePlanter" type="Sprite2D" parent="Environment"]
-position = Vector2(584, 173)
+position = Vector2(579, 191)
 texture = ExtResource("TownProps")
 centered = false
 region_enabled = true
@@ -162,10 +157,10 @@ texture = ExtResource("Taxi")
 centered = false
 
 [node name="LanePlaque" type="ColorRect" parent="Environment"]
-offset_left = 499.0
-offset_top = 89.0
-offset_right = 553.0
-offset_bottom = 103.0
+offset_left = 489.0
+offset_top = 106.0
+offset_right = 543.0
+offset_bottom = 120.0
 mouse_filter = 2
 color = Color(0.20, 0.27, 0.23, 1)
 

@@ -83,6 +83,54 @@ func walk_gate(id:String) -> void:
 	var p:Node2D=game.places.current.get_node(id)
 	await trail_walk_to(p)
 	if game.room_fade.busy:await game.room_fade.get_tree().create_timer(.55).timeout
+func walk_to_service(action_key:String, caption:String) -> void:
+	assert(game.mode=="street" and game.verbs().get(action_key,"")==caption)
+	var spot:Vector2=game.anchor(action_key)
+	assert(spot.is_finite() and game.nav.target(game.art.feet,spot,true))
+	for i in 1300:
+		game._process(.055)
+		if game.nav.path.is_empty():break
+	assert(game.active==action_key and game.action.is_visible_in_tree() and game.action.text.ends_with(caption),
+		str([action_key,game.active,game.art.feet,spot]))
+	if OS.get_environment("ONWARD_PHONE")=="1":
+		for down in [true,false]:
+			var event:=InputEventScreenTouch.new()
+			event.position=root.get_final_transform()*game.action.get_global_transform_with_canvas()*(game.action.size*.5)
+			event.pressed=down
+			Input.parse_input_event(event)
+			Input.flush_buffered_events()
+			await process_frame
+	else:
+		for down in [true,false]:
+			var event:=InputEventKey.new()
+			event.keycode=KEY_E
+			event.physical_keycode=KEY_E
+			event.pressed=down
+			root.push_input(event,true)
+
+func play_hotpot_shift() -> void:
+	assert(game.mode=="dialogue" and not game.food.completed(game,"cook_listen_order"))
+	for beat in 3:assert(button(game,"Continue"))
+	assert(button(game,"一份豆皮，谢谢。"))
+	assert(button(game,"Continue"))
+	assert(game.mode=="street" and game.food.shift_active(game))
+	var records:Dictionary=game.book.records.duplicate(true)
+	# Serve right first, so this checks a live side choice rather than
+	# defaulting to the currently assigned resident on the left.
+	var orders:=[["serve_other_table","table_two","One portion"],["serve_two_tables","table_one","Two portions"]]
+	for order in orders:
+		await walk_to_service(order[0],"Listen to the order")
+		assert(game.mode=="dialogue" and button(game,order[2]))
+		assert(game.mode=="street" and game.food.pending_table(game)==order[1] and not game.food.completed(game,order[1]))
+		await walk_to_service("collect_order","Collect the tray")
+		var tray:Node2D=game.locations.current.get_node("ServingTray")
+		assert(tray.is_visible_in_tree() and tray.get_node("Second").visible==(order[1]=="table_one"))
+		if order[1]=="table_two":await shot("hotpot-one-portion-carried")
+		await walk_to_service("deliver_order","Set down the order")
+		assert(not tray.visible and game.food.completed(game,order[1]) and game.food.pending_table(game).is_empty())
+	assert(game.food.completed(game,"serve_two_tables") and game.verbs().has("hotpot_seat") and game.book.records==records)
+	await shot("hotpot-both-orders-delivered")
+
 func simulate_city_actor() -> void:
 	while not game.residents.item.is_empty():
 		assert(game.approach.is_finite(),str(game.residents.item))
@@ -91,13 +139,17 @@ func simulate_city_actor() -> void:
 			game._process(.055)
 			if game.mode=="resident" or game.nav.path.is_empty():break
 		assert(game.mode=="resident",str([game.art.room,game.residents.item.id,game.art.feet,game.approach]))
+		var resident_id:String=game.residents.item.id
 		await answer()
+		if resident_id=="resident.cq_hotpot_shop.Cook.1" and game.mode=="dialogue":await play_hotpot_shift()
+		assert(game.mode=="street",resident_id)
 func _run() -> void:
 	if OS.get_environment("PUDONG_TEST")!="1" or FileAccess.file_exists(Book.SAVE):quit(2);return
 	shots=OS.get_environment("ONWARD_SHOTS")
 	if OS.get_environment("ONWARD_PHONE")=="1":
 		root.content_scale_stretch=Window.CONTENT_SCALE_STRETCH_FRACTIONAL
 		root.size=Vector2i(844,390)
+		Input.emulate_mouse_from_touch=true
 	var book:=Book.new()
 	book.look=[3,2,2,1,2,3,1,0,0];book.player_name="Ming";book.avatar=3
 	for flag in ["electric_moped","checked_in","settled_in","first_night_complete"]:book.file.set_value("book",flag,true)

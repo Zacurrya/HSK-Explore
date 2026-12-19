@@ -19,6 +19,8 @@
 [ext_resource type="Texture2D" path="res://assets/art/props/zhangjiajie/bench.png" id="bench"]
 [ext_resource type="Texture2D" path="res://assets/art/props/zhangjiajie/pine_1.png" id="pine_1"]
 
+[ext_resource type="PackedScene" path="res://scenes/chapter_08_zhangjiajie/parts/tianmen_stair_life.tscn" id="StairLife"]
+
 [node name="tianmen_ladder" type="Node2D" ]
 script = ExtResource("Grade")
 metadata/world_width = 1280
@@ -29,6 +31,8 @@ metadata/world_height = 6400
 
 [node name="NPCs" type="Node2D" parent="."]
 
+
+[node name="StairLife" parent="." instance=ExtResource("StairLife")]
 
 [node name="SpawnPoints" type="Node2D" parent="."]
 
@@ -378,7 +382,7 @@ texture = ExtResource("tianmen_wishes")
 [node name="Watcher" type="Node2D" parent="NPCs"]
 position = Vector2(875, 2225)
 z_index = 4
-metadata/dialogue_id = ""
+metadata/dialogue_id = "zjj.tianmen.watch"
 
 [node name="Shadow" type="Sprite2D" parent="NPCs/Watcher"]
 texture = ExtResource("shadow")
@@ -389,6 +393,13 @@ scale = Vector2(0.59375, 0.59375)
 texture = ExtResource("Residents")
 region_enabled = true
 region_rect = Rect2(128, 2688, 64, 96)
+
+[node name="InteractionBubble" parent="NPCs/Watcher" instance=ExtResource("Bubble")]
+position = Vector2(0, -66)
+kind = "blue"
+dialogue_id = "zjj.tianmen.watch"
+interaction_offset = Vector2(0, 66)
+interaction_radius = 61.0
 
 [node name="LedgePine_2" type="Sprite2D" parent="Environment"]
 position = Vector2(341, 1539)
@@ -454,6 +465,7 @@ texture = ExtResource("tianmen_wishes")
 position = Vector2(716, 297)
 z_index = 4
 metadata/dialogue_id = "zjj.mei.cave"
+metadata/walks_with_player = true
 
 [node name="Shadow" type="Sprite2D" parent="NPCs/Mei"]
 texture = ExtResource("shadow")

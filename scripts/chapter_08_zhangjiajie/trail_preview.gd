@@ -20,6 +20,9 @@ const PHOTO := "zjj.mei.photo"
 const CAR_TIME := 4.25
 const LADDER := "tianmen_ladder"
 const CALL := "zjj.mei.call"
+const FieldRecall := preload("res://scripts/ui/optional_sentence_recall.gd")
+const FIELD_PRACTICE := "res://assets/data/chapter_08_zhangjiajie/stair_recall.json"
+var stair_exercises: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(FIELD_PRACTICE))
 const LOOK_TIME := 7.2
 const BROOK_TIME := 5.0
 var park_origin := "wulingyuan_south_gate"
@@ -62,6 +65,7 @@ func _ready() -> void:
 	visit(room,false,state.get("spawn",""))
 	if state.has("feet") and motion.clear(state.feet):
 		traveller.position=state.feet
+		if places.current_key==LADDER:places.current.get_node("StairLife").place_party(traveller.position,motion)
 		frame_world()
 		find_active()
 	_save_place(true)
@@ -96,7 +100,12 @@ func visit(key:String, returning:bool, spawn:String = "") -> void:
 			plate.add_child(line)
 		if obj.has_meta("parallax"):
 			scenery.append(obj)
-	motion.setup(places)
+	if key==LADDER:
+		var life = places.current.get_node("StairLife")
+		motion.setup(places,life.mei)
+		life.place_party(traveller.position,motion)
+	else:
+		motion.setup(places)
 	arriving=spawn
 	can_return=false
 	if campaign:
@@ -171,6 +180,10 @@ func _process(delta:float) -> void:
 		motion.step(traveller,axis,delta)
 		if _mei_walk_trigger(before):
 			return
+		if places.current_key==LADDER:
+			var life = places.current.get_node("StairLife")
+			traveller.position = life.pass_people(before,traveller.position,motion)
+			life.step(traveller.position,delta,motion)
 		for doorway in places.current.get_node("Exits").get_children():
 			if _walking_exit(doorway) and Threshold.crossed(places.current,doorway,before,traveller.position):
 				motion.path.clear()
@@ -250,6 +263,7 @@ func frame_world() -> void:
 		elif places.current_key=="wulingyuan_south_gate" and not book.encounter_completed(PHOTO):$ObjectiveHUD/Header.text=content.wulingyuan_south_gate.photo_clue if book.encounter_completed(GateHiker.INTRO) else content.wulingyuan_south_gate.objective
 
 func available(point:Node2D) -> bool:
+	if point.get_meta("walks_with_player",false) and places.current.get_node("StairLife").alongside:return false
 	if campaign and point.name=="Arrival" and not can_return:return false
 	if campaign and point.name=="Trip" and not book.encounter_completed(PHOTO):return false
 	# The shortcut at the South Gate is always open. On the ridge finish
@@ -402,7 +416,11 @@ func interact() -> void:
 			plaque(encounter.after)
 		else:
 			beats = encounter.beats.duplicate()
-			if encounter.has("known") and not book.records.has(encounter.known):
+			var field: Dictionary = stair_exercises.get(encounter.get("dialogue_id",""),{})
+			if places.current_key==LADDER and _can_rehearse(field):
+				beats = [["say",field.speaker,field.context]]
+				encounter.stair_recall = field
+			elif encounter.has("known") and not book.records.has(encounter.known):
 				beats = encounter.fallback.duplicate()
 			set_mode("talk")
 			advance()
@@ -492,8 +510,18 @@ func advance() -> void:
 		old.queue_free()
 	if beats.is_empty():
 		var was_mei_intro:bool = encounter.get("dialogue_id","")==GateHiker.INTRO
-		if not encounter.is_empty():Catalog.complete(book,encounter)
+		var field: Dictionary = encounter.get("stair_recall",{})
+		if not encounter.is_empty() and field.is_empty():Catalog.complete(book,encounter)
 		encounter = {}
+		if not field.is_empty():
+			set_mode("resident")
+			var panel := FieldRecall.new()
+			panel.name = "StairRecall"
+			panel.exercise = field
+			panel.finished = _resume_climb
+			panel.book = book
+			add_child(panel)
+			return
 		set_mode("walk")
 		if was_mei_intro and _mei_lesson_due():
 			_save_place(true)
@@ -520,3 +548,12 @@ func hint() -> void:
 	$HUD/Note/Reading.hide()
 	$HUD/Note/Line.show()
 	$HUD/Note/Line.text = encounter.hint
+
+func _can_rehearse(field: Dictionary) -> bool:
+	# A new or old save with missing practice gets the ordinary human line instead.
+	return campaign and not field.is_empty() and book.sentence_practised(field.tiles) and field.tiles.all(func(word):return book.words.has(word) and book.records.has(word))
+
+func _resume_climb() -> void:
+	set_mode("walk")
+	frame_world()
+	find_active()

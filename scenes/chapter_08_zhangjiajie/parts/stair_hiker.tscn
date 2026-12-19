@@ -1,0 +1,13 @@
+[gd_scene format=3]
+[ext_resource type="Texture2D" path="res://assets/art/props/zhangjiajie/shadow.png" id="shadow"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/local_walkers.png" id="people"]
+[node name="Hiker" type="Node2D"]
+z_index = 4
+[node name="Shadow" type="Sprite2D" parent="."]
+texture = ExtResource("shadow")
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(0, -26)
+scale = Vector2(0.5625, 0.5625)
+texture = ExtResource("people")
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 96)

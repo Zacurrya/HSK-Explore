@@ -1,5 +1,16 @@
 [gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://assets/art/props/suzhou_station/south_entrance_glass.png" id="ArrivalHall"]
+
+[sub_resource type="StandardMaterial3D" id="GlassDepth"]
+shading_mode = 0
+texture_filter = 0
+albedo_texture = ExtResource("ArrivalHall")
+
+[sub_resource type="QuadMesh" id="HallBeyondDoors"]
+material = SubResource("GlassDepth")
+size = Vector2(5.125, 2.2812)
+
 [sub_resource type="StandardMaterial3D" id="Mat_778993"]
 shading_mode = 0
 albedo_color = Color(0.46667, 0.53725, 0.57647, 1)
@@ -223,12 +234,12 @@ offset_right = 640.0
 offset_bottom = 160.0
 mouse_filter = 2
 stretch = true
-stretch_shrink = 2
+stretch_shrink = 1
 
 [node name="Render" type="SubViewport" parent="ViewportFrame"]
 own_world_3d = true
 handle_input_locally = false
-size = Vector2i(320, 80)
+size = Vector2i(640, 160)
 render_target_update_mode = 2
 
 [node name="Set" type="Node3D" parent="ViewportFrame/Render"]
@@ -883,6 +894,11 @@ position = Vector3(-3.25, -0.75625, 0.53125)
 cast_shadow = 0
 mesh = SubResource("Box_17")
 material_override = SubResource("Mat_7796a1")
+
+[node name="SouthHallBehindGlass" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
+position = Vector3(-3.25, -1.2188, 0.7)
+cast_shadow = 0
+mesh = SubResource("HallBeyondDoors")
 
 [node name="DoorFrameMain134" type="MeshInstance3D" parent="ViewportFrame/Render/Set"]
 position = Vector3(-5.8125, -1.2188, 0.53125)

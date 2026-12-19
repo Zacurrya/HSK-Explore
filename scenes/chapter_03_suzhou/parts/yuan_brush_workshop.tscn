@@ -1,0 +1,130 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/props/suzhou/pingjiang/brush_house_front.png" id="FrontArt"]
+[ext_resource type="Texture2D" path="res://assets/art/props/suzhou/pingjiang/brush_house_tiles.png" id="SlateArt"]
+
+[sub_resource type="StandardMaterial3D" id="Lime"]
+shading_mode = 0
+albedo_color = Color(0.75, 0.76, 0.68, 1)
+[sub_resource type="StandardMaterial3D" id="Slate"]
+shading_mode = 0
+albedo_color = Color(0.22, 0.26, 0.27, 1)
+[sub_resource type="StandardMaterial3D" id="Granite"]
+shading_mode = 0
+albedo_color = Color(0.52, 0.55, 0.5, 1)
+[sub_resource type="StandardMaterial3D" id="Eaves"]
+shading_mode = 0
+albedo_color = Color(0.225, 0.196, 0.175, 1)
+[sub_resource type="StandardMaterial3D" id="Panel"]
+shading_mode = 0
+texture_filter = 0
+albedo_texture = ExtResource("FrontArt")
+[sub_resource type="StandardMaterial3D" id="Pantiles"]
+shading_mode = 0
+texture_filter = 0
+albedo_texture = ExtResource("SlateArt")
+[sub_resource type="StandardMaterial3D" id="PlaqueFace"]
+shading_mode = 0
+albedo_color = Color(0.19, 0.28, 0.25, 1)
+
+[sub_resource type="BoxMesh" id="Plinth"]
+material = SubResource("Granite")
+size = Vector3(7.14, 0.22, 5.43)
+[sub_resource type="BoxMesh" id="Walls"]
+material = SubResource("Lime")
+size = Vector3(6.86, 4.13, 4.86)
+[sub_resource type="QuadMesh" id="Doorway"]
+material = SubResource("Panel")
+size = Vector2(6.86, 4.13)
+[sub_resource type="BoxMesh" id="Frieze"]
+material = SubResource("Eaves")
+size = Vector3(7.05, 0.46, 5.14)
+[sub_resource type="BoxMesh" id="RoofBody"]
+material = SubResource("Slate")
+size = Vector3(7.72, 0.16, 3.02)
+[sub_resource type="QuadMesh" id="Pitch"]
+material = SubResource("Pantiles")
+size = Vector2(7.72, 3.02)
+[sub_resource type="BoxMesh" id="Ridge"]
+material = SubResource("Slate")
+size = Vector3(7.83, 0.13, 0.21)
+[sub_resource type="BoxMesh" id="Tablet"]
+material = SubResource("PlaqueFace")
+size = Vector3(2.52, 0.57, 0.14)
+[sub_resource type="BoxMesh" id="Sill"]
+material = SubResource("Granite")
+size = Vector3(2.15, 0.18, 0.73)
+
+[node name="BrushWorkshop" type="Node3D"]
+
+[node name="StoneFooting" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.11, 0)
+mesh = SubResource("Plinth")
+
+[node name="LimewashedHall" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.2, -0.02)
+mesh = SubResource("Walls")
+
+[node name="TimberFrontAndBrushRack" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.2, 2.425)
+mesh = SubResource("Doorway")
+
+[node name="Lintel" type="MeshInstance3D" parent="."]
+position = Vector3(0, 4.42, 0)
+mesh = SubResource("Frieze")
+
+[node name="RearRoof" type="MeshInstance3D" parent="."]
+position = Vector3(0, 5.08, -1.442)
+rotation_degrees = Vector3(-17, 0, 0)
+mesh = SubResource("RoofBody")
+[node name="RearPantiles" type="MeshInstance3D" parent="RearRoof"]
+position = Vector3(0, 0.082, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+mesh = SubResource("Pitch")
+
+[node name="StreetRoof" type="MeshInstance3D" parent="."]
+position = Vector3(0, 5.08, 1.442)
+rotation_degrees = Vector3(17, 0, 0)
+mesh = SubResource("RoofBody")
+[node name="StreetPantiles" type="MeshInstance3D" parent="StreetRoof"]
+position = Vector3(0, 0.082, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+mesh = SubResource("Pitch")
+
+[node name="CapRidge" type="MeshInstance3D" parent="."]
+position = Vector3(0, 5.59, 0)
+mesh = SubResource("Ridge")
+
+[node name="CarvedBoard" type="MeshInstance3D" parent="."]
+position = Vector3(0, 4.375, 2.833)
+mesh = SubResource("Tablet")
+
+[node name="WorkshopStep" type="MeshInstance3D" parent="."]
+position = Vector3(-1.49, 0.15, 2.63)
+mesh = SubResource("Sill")
+
+[node name="WindowCanopy" type="MeshInstance3D" parent="."]
+position = Vector3(1.42, 3.55, 2.77)
+rotation_degrees = Vector3(12, 0, 0)
+scale = Vector3(0.456, 0.56, 0.265)
+mesh = SubResource("RoofBody")
+[node name="WindowTiles" type="MeshInstance3D" parent="WindowCanopy"]
+position = Vector3(0, 0.084, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+mesh = SubResource("Pitch")
+
+[node name="DisplaySill" type="MeshInstance3D" parent="."]
+position = Vector3(1.44, 1.0, 2.57)
+scale = Vector3(0.418, 0.38, 0.07)
+mesh = SubResource("Frieze")
+
+[node name="WestRidgeEnd" type="MeshInstance3D" parent="."]
+position = Vector3(-3.72, 5.65, 0)
+rotation_degrees = Vector3(0, 0, -18)
+scale = Vector3(0.055, 1.12, 1.15)
+mesh = SubResource("Ridge")
+[node name="EastRidgeEnd" type="MeshInstance3D" parent="."]
+position = Vector3(3.72, 5.65, 0)
+rotation_degrees = Vector3(0, 0, 18)
+scale = Vector3(0.055, 1.12, 1.15)
+mesh = SubResource("Ridge")

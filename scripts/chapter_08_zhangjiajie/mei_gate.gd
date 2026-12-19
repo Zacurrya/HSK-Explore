@@ -1,7 +1,7 @@
 extends Node2D
 ## One short walk from Mei's map to the trail before the existing lesson.
 const Motion := preload("res://scripts/chapter_08_zhangjiajie/trail_motion.gd")
-const Wardrobe := preload("res://scripts/characters/workwear.gd")
+const Appearance := preload("res://scripts/chapter_08_zhangjiajie/mei_appearance.gd")
 const INTRO := "zjj.mei.gate"
 const FIRST_LESSON := "resident.wulingyuan_south_gate.Mei.1"
 const CONVERSATION_GAP := 47.0
@@ -29,12 +29,7 @@ func walked_into_range(before:Vector2,after:Vector2) -> bool:
 func start_approach(host,traveller_feet:Vector2) -> void:
 	meeting_started = true
 	dismiss_prompt()
-	# Match the established Mei slot in residents.png, using the full source
-	# sheet instead of that atlas's standing-only row.
-	sprite.texture = Wardrobe.sheet("seven_eleven",[0,4,0,4,1,1,1])
-	sprite.region_enabled = false
-	sprite.hframes = 4
-	sprite.vframes = 4
+	Appearance.use_walk_frames(sprite)
 	approach = Motion.new()
 	approach.setup(host,self)
 	var best := INF

@@ -115,7 +115,8 @@ func run() -> void:
 	same_save(before)
 	await snap("03-feedback-at-the-easel")
 	assert(game.book.file.get_value(PATTERNS,"progressive-ne")==false)
-	use("to_promenade")
+	walk(game.anchor("to_promenade")) # Native walk-through doorway; no interaction button.
+	if game.room_fade.busy:await create_timer(.65).timeout
 	assert(game.art.room=="cq_liangjiang_walk")
 	print("Optional Chaotianmen recall: unchanged errand, eligible campaign only, skip, correction, Space assembly, success and river exit; exact save unchanged by practice.")
 	quit()
