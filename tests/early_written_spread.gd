@@ -110,7 +110,11 @@ func _run()->void:
 			if panel.page=="written_study":
 				if stop.id=="ink.welcome" and k=="w:水":
 					check(not game.book.written_studied(k),"Merely opening does not introduce")
+					var first_card:Control=panel.ui.get_node("HanziCard")
+					check(first_card.get_node("FirstShapeNote").visible, "First actual arrivals guide model includes the brief written-shape concept")
 					await save_view("airport-water")
+				if stop.id=="ink.welcome" and k=="w:中国":
+					check(not panel.ui.get_node("HanziCard/FirstShapeNote").visible, "The next real model does not repeat the beginner concept")
 				if stop.id=="ink.bridge" and k=="w:她":
 					await save_view("suzhou-pronouns")
 				if not await choose(panel,"Continue"):quit(1);return

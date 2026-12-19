@@ -24,13 +24,8 @@ func ask(tokens: Array, word: String, task: String, clue: Array, next: Callable,
 func _show() -> void:
 	game._clear()
 	game.answer = target
-	game._panel(Rect2(92,171,456,166))
 	var scope := "TYPE THE FULL MANDARIN PHRASE" if expected.size()>1 else ("TRANSLATE" if not context.is_empty() and "＿" in String(context[0]) else "TYPE ONE MANDARIN WORD OR EXPRESSION")
-	game._label(scope,Rect2(105,177,430,19),11,game.MINT)
-	game._label(prompt,Rect2(105,197,430,41),13)
-	if not context.is_empty():
-		game._ruby(context[0],Rect2(104,239,432,45),19,12,context[1])
-	game._answer_field(_submit,_hint)
+	game.vocabulary_review.present_prompt(prompt,context,_submit,_hint,false,scope,expected.size()==1)
 
 func _hint() -> void:
 	graded = true

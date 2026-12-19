@@ -113,25 +113,31 @@ func _recall(word: String, prompt: String, done: Callable, question: Array = [],
 			prompt = lesson.single_prompt
 	game.recall_question = question
 	game.recall_prompt = prompt
-	present_prompt(prompt,question,_typed,func():
-		_choices()
-		_phone_back(cancelled),translate)
-	_phone_back(cancelled)
+	present_prompt(prompt,question,_typed,_choices.bind(cancelled),translate,"",true,cancelled)
 
-func _phone_back(cancelled:Callable) -> void:
-	if cancelled.is_valid():
-		var back=game._back(Vector2(18,15),cancelled)
-		back.accessibility_name="Return to phone"
-		back.tooltip_text="Return to phone"
+func _navigation(panel:Control, cancelled:Callable) -> void:
+	if not cancelled.is_valid():
+		game.history.attach(game.ui,panel,panel.footer)
+	else:
+		# Returning to the phone is navigation, not a second history arrow.
+		game.history.active=true
+		panel.show_back(cancelled,"Return to phone")
 
-func present_prompt(prompt:String,question:Array,submit:Callable,hint:Callable,translate:=false) -> void:
-	var top = 188 if not question.is_empty() else 229
-	game._panel(Rect2(103,top,434,337-top))
-	game._label("TRANSLATE" if translate or not question.is_empty() else "TYPE ONE MANDARIN WORD OR EXPRESSION",Rect2(112,top+5,416,18),11,MINT)
-	game._label(prompt,Rect2(112,top+23,416,36),13)
+func present_prompt(prompt:String,question:Array,submit:Callable,hint:Callable,translate:=false,heading:="",auto_word_match:=true,cancelled:=Callable()) -> void:
+	var panel:=preload("res://scenes/ui/card_content.tscn").instantiate()
+	game.ui.add_child(panel)
+	var touch:=Flashcard.touch_keyboard_enabled()
+	panel.configure(434,209 if touch else 337)
+	_navigation(panel,cancelled)
+	panel.label(heading if not heading.is_empty() else ("TRANSLATE" if translate or not question.is_empty() else "TYPE ONE MANDARIN WORD OR EXPRESSION"),11,MINT)
+	panel.label(prompt,13)
 	if not question.is_empty():
-		game._ruby(question[0],Rect2(116,245,408,40),19,12,question[1])
-	_answer_field(submit,hint)
+		panel.content.add_child(Ruby.new(question[0],question[1],19,12))
+	var field:LineEdit=panel.answer_entry(game.ui,touch,"Need a hint?","Show a hint",30)
+	field.text_submitted.connect(submit)
+	field.text_changed.connect(func(value:String):
+		if auto_word_match and not value.strip_edges().is_empty() and game.book.matches(game.answer,value):submit.call(value))
+	field.get_node("../Hint").pressed.connect(hint)
 
 func _answer_field(submit: Callable, hint_action: Callable) -> void:
 	var field = LineEdit.new()
@@ -172,7 +178,7 @@ func _typed(value: String) -> void:
 		return
 	_grade(game.answer if game.book.matches(game.answer,value) else "")
 
-func _choices() -> void:
+func _choices(cancelled:=Callable()) -> void:
 	game._clear()
 	game.options = hint_pool.filter(func(w): return w!=game.answer and game.book.records.has(w) and game.book.words.has(w))
 	if game.options.is_empty(): game.options = game.book.records.keys().filter(func(w): return game.book.words.has(w))
@@ -181,21 +187,30 @@ func _choices() -> void:
 	game.options = game.options.slice(0,2)
 	game.options.append(game.answer)
 	game.options.shuffle()
-	present_choices(game.book.words[game.answer][1],game.recall_question,game.options,func(w):_grade(w,true),game.recall_prompt,translation_prompt)
+	present_choices(game.book.words[game.answer][1],game.recall_question,game.options,func(w):_grade(w,true),game.recall_prompt,translation_prompt,cancelled)
 
-func present_choices(meaning:String,question:Array,options:Array,choose:Callable,prompt:="",translate:=false) -> void:
+func present_choices(meaning:String,question:Array,options:Array,choose:Callable,prompt:="",translate:=false,cancelled:=Callable()) -> void:
+	var panel:=preload("res://scenes/ui/card_content.tscn").instantiate()
+	game.ui.add_child(panel)
+	panel.configure(510)
+	_navigation(panel,cancelled)
+	panel.label("TRANSLATE" if translate or not question.is_empty() else "CHOOSE THE WORD",12,MINT)
 	if not question.is_empty():
-		game._frame("TRANSLATE",prompt)
-		game._ruby(question[0],Rect2(65,225,510,39),17,11,question[1])
-	elif translate:
-		game._frame("TRANSLATE","Choose the Mandarin word for “%s”." % meaning)
+		panel.label(prompt,14)
+		panel.content.add_child(Ruby.new(question[0],question[1],17,11))
 	else:
-		game._frame("CHOOSE THE WORD",meaning)
-	var buttons: Array[Button] = []
-	for i in options.size():
-		var w:String=options[i]
+		panel.label("Choose the Mandarin word for “%s”." % meaning if translate else meaning,14)
+	var row:=HBoxContainer.new()
+	row.alignment=BoxContainer.ALIGNMENT_CENTER
+	panel.content.add_child(row)
+	var buttons:Array[Button]=[]
+	for w in options:
 		var py:String=game.book.words[w][0]
-		buttons.append(game._word_button(w,Rect2(65+172*i,272,164,44),choose.bind(w),false,w+"   "+py,py))
+		var b:Button=game._word_button(w,Rect2(0,0,90,44),choose.bind(w),false,w+"   "+py,py)
+		b.custom_minimum_size=Vector2(90,44)
+		b.size_flags_horizontal=Control.SIZE_EXPAND_FILL
+		b.reparent(row,false)
+		buttons.append(b)
 	PixelUI.focus_choice_row(buttons)
 
 func _grade(chosen: String, hinted := false) -> void:
@@ -230,13 +245,24 @@ func _grade(chosen: String, hinted := false) -> void:
 	present_reminder(game.answer,"Continue",game.callback)
 
 func present_reminder(word:String,caption:String,next:Callable) -> void:
-	game._panel(Rect2(116,151,408,186))
-	game._label("REMINDER",Rect2(126,157,388,20),12,MINT)
-	game._label("Listen and try saying it once." if preload("res://scripts/ui/character_speech.gd").clip(word)!=null else "Read the pinyin and try saying it once.",Rect2(126,180,388,26),14)
-	game._ruby(word,Rect2(156,210,328,53),29,15,game.book.words[word][0])
-	game._label(game.book.words[word][1],Rect2(136,266,368,25),14,MINT)
-	game._listen(word,Rect2(474,224,34,26),true)
-	game._button(caption,Rect2(400,299,112,30),next,true)
+	var panel:=preload("res://scenes/ui/card_content.tscn").instantiate()
+	game.ui.add_child(panel)
+	panel.configure(408)
+	game.history.attach(game.ui,panel,panel.footer)
+	panel.label("REMINDER",12,MINT)
+	var audio:=preload("res://scripts/ui/character_speech.gd").clip(word)
+	panel.label("Listen and try saying it once." if audio else "Read the pinyin and try saying it once.",14)
+	panel.content.add_child(Ruby.new(word,game.book.words[word][0],29,15))
+	panel.label(game.book.words[word][1],14,MINT)
+	if audio:
+		var voice:=AudioStreamPlayer.new()
+		voice.stream=audio
+		game.ui.add_child(voice)
+		var replay:=Flashcard.audio_button(voice)
+		panel.footer.get_node("Leading").add_child(replay)
+		panel.footer.get_node("Leading").show()
+		voice.play()
+	panel.add_action(caption,next,true).grab_focus()
 
 func _success(word: String) -> void:
 	_success_bubble(Ruby.new(word,game.book.words[word][0],16,10,INK,INK),game.book.words[word][1])

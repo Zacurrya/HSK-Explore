@@ -38,7 +38,7 @@ func choose(b: Button) -> void:
 
 func button(panel, word: String) -> Button:
 	for b in panel.body.find_children("*","Button",true,false):
-		if b.text==word and b.is_visible_in_tree() and not b.disabled:return b
+		if word in [b.text,b.accessibility_name,b.accessibility_description] and b.is_visible_in_tree() and not b.disabled:return b
 	assert(false,word)
 	return null
 
@@ -66,10 +66,10 @@ func exercise(who:String, target:Array, outcome:String) -> void:
 	# Context precedes the question. The requested sentence is never supplied on the question card.
 	await choose(game.get_node("HUD/Note/Continue"))
 	var panel:Node=game.get_node("StairRecall")
-	assert(game.mode=="resident" and panel.exercise.tiles==target and panel.body.has_node("SkipRecall"))
+	assert(game.mode=="resident" and panel.exercise.tiles==target and panel.body.has_node("TileInput/Navigation/SkipRecall"))
 	if who=="Watcher":await shot("recall")
 	if outcome=="skip":
-		await choose(panel.body.get_node("SkipRecall"))
+		await choose(panel.body.get_node("TileInput/Navigation/SkipRecall"))
 	else:
 		var order:=target.duplicate()
 		if outcome=="wrong":order.reverse()

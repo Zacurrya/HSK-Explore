@@ -15,6 +15,7 @@ var order_missed := false
 ## chip selection, drag, IME and touch keyboard still use the same builder.
 var submit_selection := Callable()
 var allowed_counts:Array=[]
+var leave_builder:=Callable()
 
 func _init(host) -> void:
 	game = host
@@ -47,9 +48,9 @@ func _sentence_order() -> void:
 		panel_width = maxf(390,panel_width)
 	elif game.current.source=="S05":
 		panel_width = maxf(panel_width,360)
-	panel_width = clampf(panel_width,360.0,540.0)
+	panel_width = clampf(panel_width,452.0,540.0)
 	var left = (640-panel_width)/2
-	game._panel(Rect2(left,151,panel_width,186))
+	game._panel(Rect2(left,151,panel_width,186),false)
 	game._label("TRANSLATE INTO MANDARIN · ARRANGE THE TILES",Rect2(left+10,155,panel_width-20,18),11,game.MINT)
 	game._label(game.exercise.meaning,Rect2(left+10,174,panel_width-20,29 if not game.checkpoint.building else 23),13)
 	if game.checkpoint.building:
@@ -97,15 +98,29 @@ func _sentence_order() -> void:
 			space.modulate.a = .25
 			space.set_drag_forwarding(Callable(),_accept_word,_drop_word.bind(-1))
 		bank_x += bank_widths[i]+6
-	var reset = game._button("Reset",Rect2(350,302,62,27),_reset_tiles)
-	reset.add_theme_stylebox_override("disabled",reset.get_theme_stylebox("normal"))
-	reset.disabled = game.exercise_selection.count("")==game.exercise_selection.size()
-	var complete := _can_submit()
-	var submit = game._button("Check",Rect2(420,302,64,27),_submit_sentence,complete)
-	submit.add_theme_stylebox_override("disabled",submit.get_theme_stylebox("normal"))
-	submit.disabled = not complete
-	var input := TypingCard.instantiate()
+	var input:=TypingCard.instantiate()
 	game.ui.add_child(input)
+	var nav:HBoxContainer=input.get_node("Navigation")
+	if leave_builder.is_valid():
+		var leave:Button=nav.get_node("Back")
+		leave.name="SkipRecall"
+		leave.accessibility_name="Skip practice"
+		leave.accessibility_description="Leave this optional practice"
+		leave.tooltip_text="Skip practice"
+		leave.show()
+		leave.pressed.connect(leave_builder)
+	else:
+		game.history.attach(game.ui,input,nav)
+	var reset:Button=input.get_node("Commands/Reset")
+	reset.pressed.connect(_reset_tiles)
+	reset.disabled=game.exercise_selection.count("")==game.exercise_selection.size()
+	var complete:=_can_submit()
+	var submit:Button=input.get_node("Commands/Check")
+	submit.pressed.connect(_submit_sentence)
+	if complete:
+		PixelUI.primary(submit)
+		submit.grab_focus()
+	submit.disabled=not complete
 	input.picked.connect(_append_tile)
 	input.undo.connect(_undo_last_tile)
 	input.check.connect(_submit_sentence)
@@ -212,9 +227,19 @@ func _reveal_order_correction() -> void:
 
 func present_correction(sentence:String,reading:String,caption:String,next:Callable) -> void:
 	game._clear()
-	game._frame("REMINDER","The correct order is:")
-	game._ruby(sentence,Rect2(137,236,366,45),22,12,reading)
-	game._button(caption,Rect2(222,287,196,40),next,true)
+	var panel:=preload("res://scenes/ui/card_content.tscn").instantiate()
+	game.ui.add_child(panel)
+	panel.configure(420)
+	panel.label("REMINDER",12,game.MINT)
+	panel.label("The correct order is:",14)
+	panel.content.add_child(Ruby.new(sentence,reading,22,12))
+	var button:Button
+	if caption.begins_with("Back"):
+		button=panel.show_back(next,caption)
+	else:
+		game.history.attach(game.ui,panel,panel.footer)
+		button=panel.add_action(caption,next,true)
+	button.grab_focus()
 
 func _translation_match(message := "Choose a Chinese word, then its meaning.") -> void:
 	game._clear()

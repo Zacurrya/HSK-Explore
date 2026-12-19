@@ -1,6 +1,8 @@
 extends RefCounted
 ## Listening is a separate comprehension skill: whole recorded utterances,
 ## no transcript until feedback, and no credit for written or spoken recall.
+const Content:=preload("res://scenes/ui/card_content.tscn")
+const Ruby:=preload("res://scripts/ui/pinyin_line.gd")
 const Speech := preload("res://scripts/ui/character_speech.gd")
 const FIRST := "listening_first_v1"
 const ROAD := "listening_road_v1"
@@ -75,16 +77,19 @@ static func practice(game,back:Callable,last: String="") -> void:
 		if eligible(game.book,item):pool.append(item)
 	if pool.is_empty() or AudioServer.is_bus_mute(0):
 		game._clear()
-		game._panel(Rect2(98,198,444,139),false)
-		game._label("LISTENING",Rect2(110,205,420,20),12,game.MINT)
+		var panel:=Content.instantiate()
+		game.ui.add_child(panel)
+		panel.configure(444)
+		panel.label("LISTENING",12,game.MINT)
+		var leave:Button=panel.show_back(back)
 		if AudioServer.is_bus_mute(0):
-			game._label("Sound is off. Turn it on to practise listening.",Rect2(110,231,420,45),14)
-			game._button("Enable sound",Rect2(290,295,228,31),func():
+			panel.label("Sound is off. Turn it on to practise listening.",14)
+			panel.add_action("Enable sound",func():
 				if AudioServer.is_bus_mute(0):game.get_tree().root.get_node("Sound").toggle()
-				practice(game,back,last),true)
+				practice(game,back,last),true).grab_focus()
 		else:
-			game._label("Learn and practise more phrases to unlock listening questions.",Rect2(110,231,420,45),14)
-		game._button("Back",Rect2(122,295,152,31),back,pool.is_empty())
+			panel.label("Learn and practise more phrases to unlock listening questions.",14)
+			leave.grab_focus()
 		return
 	var fresh:Array=pool.filter(func(item):return item.id!=last and not game.book.file.has_section_key(FIRST,item.id))
 	var other:Array=pool.filter(func(item):return item.id!=last)
@@ -98,21 +103,28 @@ static func present(game,item:Dictionary,next:Callable,back:=Callable()) -> void
 		next.call()
 		return
 	game._clear()
-	game._panel(Rect2(82,112,476,225),false)
-	game._label("LISTENING",Rect2(96,118,448,19),12,game.MINT)
-	game._label(item.question,Rect2(96,140,448,35),16)
+	var panel:=Content.instantiate()
+	game.ui.add_child(panel)
+	panel.configure(476)
+	panel.label("LISTENING",12,game.MINT)
+	panel.label(item.question,16)
 	var voice:=AudioStreamPlayer.new()
 	voice.name="ListeningVoice"
 	voice.stream=clip
 	voice.set_meta("question_id",item.id)
 	game.ui.add_child(voice)
-	game._button("Replay audio",Rect2(218,179,204,32),func():voice.play(),true)
+	panel.add_action("Replay audio",func():voice.play(),true).grab_focus()
 	var options:Array=item.options.duplicate()
 	options.shuffle()
 	var locked:=[false]
 	for i in options.size():
 		var option:String=options[i]
-		var button:Button=game._button(option,Rect2(106,217+i*36,428,32),func():
+		var button:=Button.new()
+		button.text=option
+		button.custom_minimum_size.y=32
+		button.add_theme_font_size_override("font_size",14)
+		panel.content.add_child(button)
+		button.pressed.connect(func():
 			if locked[0]:return
 			locked[0]=true
 			if AudioServer.is_bus_mute(0):
@@ -130,19 +142,21 @@ static func present(game,item:Dictionary,next:Callable,back:=Callable()) -> void
 		shortcut.events=[key]
 		button.shortcut=shortcut
 		button.tooltip_text="Press %d" % (i+1)
-	if back.is_valid():game._button("Back",Rect2(93,179,100,32),back)
+	if back.is_valid():panel.show_back(back)
 	voice.play()
 
 static func _feedback(game,item:Dictionary,clip:AudioStream,correct:bool,next:Callable,back:Callable) -> void:
 	game._clear()
-	game._panel(Rect2(82,138,476,199),false)
-	game._label("CORRECT" if correct else "LISTEN AGAIN",Rect2(96,145,448,20),12,game.MINT if correct else game.GOLD)
-	game._ruby("".join(item.tokens),Rect2(99,169,442,54),20,12,item.pinyin)
-	game._label(item.meaning,Rect2(99,228,442,30),14)
-	game._label("Answer: "+item.answer,Rect2(99,260,442,27),13,game.MINT)
+	var panel:=Content.instantiate()
+	game.ui.add_child(panel)
+	panel.configure(476)
+	panel.label("CORRECT" if correct else "LISTEN AGAIN",12,game.MINT if correct else game.GOLD)
+	panel.content.add_child(Ruby.new("".join(item.tokens),item.pinyin,20,12))
+	panel.label(item.meaning,14)
+	panel.label("Answer: "+item.answer,13,game.MINT)
 	var voice:=AudioStreamPlayer.new()
 	voice.stream=clip
 	game.ui.add_child(voice)
-	game._button("Replay audio",Rect2(97,296,135,31),func():voice.play())
-	if back.is_valid():game._button("Back",Rect2(242,296,100,31),back)
-	game._button("Continue",Rect2(369,296,173,31),next,true)
+	if back.is_valid():panel.show_back(back)
+	panel.add_action("Replay audio",func():voice.play())
+	panel.add_action("Continue",next,true).grab_focus()

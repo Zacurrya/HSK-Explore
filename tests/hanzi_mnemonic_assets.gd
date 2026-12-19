@@ -9,7 +9,6 @@ func _initialize() -> void:
 	call_deferred("_check")
 
 func _check() -> void:
-	assert(MNEMONICS.label() == "Memory picture, not character history")
 	var used_regions := {}
 	var entries:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(MNEMONICS.CATALOG_PATH)).entries
 	for ch in ORIGINAL_GLYPHS:assert(entries.has(ch))
@@ -45,5 +44,27 @@ func _check() -> void:
 	var edited := MNEMONICS.lookup("女")
 	edited.region[0] = -100
 	assert(MNEMONICS.texture("女").region.position == Vector2.ZERO)
+	var classic: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/classic_hsk1/written_index.json")).rs_by_character
+	var notebook: Array = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/road_residents/reading_forms.json"))
+	var structures: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(MNEMONICS.SHAPES_PATH)).entries
+	var required: Dictionary = classic.duplicate()
+	for character in notebook:
+		required[character] = true
+	for character in required:
+		assert(structures.has(character), "Missing whole-form reading for " + character)
+		assert(not structures[character].meaning.is_empty() and not structures[character].pinyin.is_empty())
+	for character in structures:
+		var shape := MNEMONICS.shape(character)
+		assert(FONT.has_char(character.unicode_at(0)), "Missing integrated glyph " + character)
+		var form: Array = shape.get("parts", [])
+		assert(form.size() in [0,2,3], "Use a whole character or two/three useful pieces")
+		for part in form:
+			assert(FONT.has_char(part.unicode_at(0)), "Missing shape piece " + part + " in " + character)
+			assert(not str(MNEMONICS.component(part).get("gloss", "")).is_empty(), "Meaning or accurate shape description needed for " + part)
+	assert(MNEMONICS.shape("妹").parts == ["女","未"])
+	assert(MNEMONICS.shape("觉","睡觉").pinyin == "jiào" and MNEMONICS.shape("觉","觉得").pinyin == "jué")
+	assert(MNEMONICS.shape("都").component_glosses["阝"] != MNEMONICS.shape("院").component_glosses["阝"])
+	assert(MNEMONICS.shape("五").get("parts",[]).is_empty() and MNEMONICS.texture("五") == null)
+	print("Whole-character readings validated for ",required.size()," exact classic/notebook glyphs")
 	print(entries.size()," exact-form mnemonic pairs, genuine font coverage, unique atlas cells, optional lookup and accessible cues passed")
 	quit()

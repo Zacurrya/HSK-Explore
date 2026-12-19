@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[sub_resource type="StyleBoxEmpty" id="Empty"]
+
+[node name="RecallEntry" type="HBoxContainer"]
+size_flags_horizontal=3
+theme_override_constants/separation=4
+
+[node name="Answer" type="LineEdit" parent="."]
+layout_mode=2
+custom_minimum_size=Vector2(80,34)
+size_flags_horizontal=3
+placeholder_text="Type pinyin or Hanzi"
+accessibility_name="Type pinyin or Hanzi"
+max_length=30
+keep_editing_on_text_submit=true
+theme_override_font_sizes/font_size=14
+
+[node name="Hint" type="Button" parent="."]
+layout_mode=2
+custom_minimum_size=Vector2(94,34)
+text="Need a hint?"
+accessibility_name="Show a hint"
+tooltip_text="Get help with this answer"
+theme_override_font_sizes/font_size=12
+theme_override_styles/normal=SubResource("Empty")
+theme_override_styles/pressed=SubResource("Empty")
+theme_override_styles/hover=SubResource("Empty")

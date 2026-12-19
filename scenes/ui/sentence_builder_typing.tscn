@@ -3,6 +3,8 @@
 [ext_resource type="Script" path="res://scripts/ui/sentence_builder_typing.gd" id="Typing"]
 [ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="Noto"]
 
+[ext_resource type="PackedScene" path="res://scenes/ui/card_footer.tscn" id="Footer"]
+
 [node name="TileInput" type="Control"]
 offset_left = 156.0
 offset_top = 302.0
@@ -44,3 +46,29 @@ offset_left = -152.0
 offset_top = 41.0
 offset_right = 480.0
 offset_bottom = 182.0
+
+[node name="Navigation" parent="." instance=ExtResource("Footer")]
+layout_mode = 0
+offset_left = -51.0
+offset_top = -3.0
+offset_right = -7.0
+offset_bottom = 31.0
+
+[node name="Commands" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 194.0
+offset_right = 328.0
+offset_bottom = 27.0
+theme_override_constants/separation = 8
+
+[node name="Reset" type="Button" parent="Commands"]
+layout_mode = 2
+custom_minimum_size = Vector2(62, 27)
+text = "Reset"
+theme_override_font_sizes/font_size = 12
+
+[node name="Check" type="Button" parent="Commands"]
+layout_mode = 2
+custom_minimum_size = Vector2(64, 27)
+text = "Check"
+theme_override_font_sizes/font_size = 12

@@ -1,5 +1,4 @@
 extends RefCounted
-const PixelUI := preload("res://scripts/ui/pixel_ui.gd")
 ## Only remember visible text. Re-reading a card never runs a game callback.
 const ICON := preload("res://assets/art/ui/back_arrow.png")
 const Ruby := preload("res://scripts/ui/pinyin_line.gd")
@@ -9,39 +8,52 @@ var reader: PanelContainer
 var current: Control
 var focus: Control
 var index := 0
+var saved_caret := 0
+var selection := Vector2i(-1,-1)
 
-static func arrow(handler: Callable, description := "Back", learning_card := false) -> Button:
-	var button := Button.new()
-	button.icon = ICON
-	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	button.name = description
-	button.tooltip_text = description
-	var tooltip_theme := Theme.new()
-	tooltip_theme.set_font_size("font_size","TooltipLabel",10)
-	button.theme = tooltip_theme
-	button.accessibility_name = description
-	button.custom_minimum_size = Vector2(32,24)
-	button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	for state in ["normal","pressed","focus","hover"]:
-		var edge := (PixelUI.CARD_EDGE if learning_card else Color("#627699")) if state=="normal" else Color("#ffdc96")
-		var style := PixelUI.frame(PixelUI.CARD_FILL if learning_card else Color("#253d60"),edge,4)
-		button.add_theme_stylebox_override(state,style)
-	button.pressed.connect(handler)
+const Back := preload("res://scenes/ui/card_back.tscn")
+const Content := preload("res://scenes/ui/card_content.tscn")
+
+static func arrow(handler:Callable, description:="Back", _learning_card:=false) -> Button:
+	var button:Button = Back.instantiate()
+	_bind(button,handler,description)
 	return button
 
-func attach(ui: Control, panel: Control, footer: HBoxContainer = null) -> void:
-	active = true
-	if pages.is_empty():
+static func _bind(button:Button,handler:Callable,description:String) -> void:
+	button.name=description
+	button.accessibility_name="Back"
+	button.accessibility_description=description
+	button.tooltip_text=description
+	button.pressed.connect(handler)
+	button.show()
+
+static func style_existing(button:Button,description:="Back") -> void:
+	button.theme=preload("res://assets/art/ui/card_back_theme.tres")
+	button.text=""
+	button.icon=ICON
+	button.icon_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	button.texture_filter=CanvasItem.TEXTURE_FILTER_NEAREST
+	button.accessibility_name=description
+	button.tooltip_text=description
+	button.mouse_default_cursor_shape=Control.CURSOR_POINTING_HAND
+
+func attach(ui:Control,panel:Control,footer:HBoxContainer=null) -> void:
+	active=true
+	if pages.is_empty():return
+	if footer!=null:
+		_bind(footer.get_node("Back"),_open.bind(ui),"Previous text")
 		return
-	var back := arrow(_open.bind(ui),"Previous text",true)
-	if footer != null:
-		footer.add_child(back)
-		return
-	ui.add_child(back)
-	var align := func():
-		back.position = Vector2(maxf(1,panel.position.x-37),panel.position.y+panel.size.y-27)
-	panel.item_rect_changed.connect(align)
-	align.call()
+	# Legacy fixed-body panels have no reserved internal footer. Dock to the
+	# lower left of their edge, not to a chapter-specific coordinate. Parenting
+	# to the panel keeps it attached when the on-screen keyboard raises it.
+	var back:=arrow(_open.bind(ui),"Previous text",true)
+	panel.add_child(back)
+	back.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
+	var right_edge:=maxf(2,46-panel.position.x)
+	back.offset_left=right_edge-44
+	back.offset_right=right_edge
+	back.offset_top=-34
+	back.offset_bottom=0
 
 func remember(ui: Control) -> void:
 	if not active:
@@ -79,6 +91,14 @@ func _collect(node: Node, lines: Array) -> void:
 func _open(ui: Control) -> void:
 	current = ui
 	focus = ui.get_viewport().gui_get_focus_owner()
+	if focus is Button and focus.name=="Previous text":
+		for field in ui.find_children("*","LineEdit",true,false):
+			if field.is_visible_in_tree():
+				focus=field
+				break
+	if focus is LineEdit:
+		saved_caret=focus.caret_column
+		selection=Vector2i(focus.get_selection_from_column(),focus.get_selection_to_column()) if focus.has_selection() else Vector2i(-1,-1)
 	current.hide()
 	index = pages.size()
 	_turn(-1)
@@ -92,40 +112,16 @@ func _turn(step: int) -> void:
 		current.show()
 		if is_instance_valid(focus):
 			focus.grab_focus()
+			if focus is LineEdit:
+				focus.caret_column=saved_caret
+				if selection.x>=0:focus.select(selection.x,selection.y)
 		return
-	reader = PanelContainer.new()
+	var page:=Content.instantiate()
+	reader=page
 	current.get_parent().add_child(reader)
-	var style := PixelUI.card()
-	style.set_content_margin_all(12)
-	reader.add_theme_stylebox_override("panel",style)
-	var stack := VBoxContainer.new()
-	reader.add_child(stack)
+	page.configure(454)
 	for line in pages[index]:
-		var label := Label.new()
-		label.text = line[0]
-		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		label.custom_minimum_size.x = 430
-		label.size.x = 430
-		label.add_theme_color_override("font_color",line[1])
-		label.add_theme_font_size_override("font_size",line[2])
-		stack.add_child(label)
-	var row := HBoxContainer.new()
-	stack.add_child(row)
-	var previous := arrow(_turn.bind(-1),"Earlier",true)
-	row.add_child(previous)
-	previous.disabled = index==0
-	previous.modulate.a = .35 if previous.disabled else 1.0
-	var gap := Control.new()
-	gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(gap)
-	var next := Button.new()
-	next.text = "Return" if index==pages.size()-1 else "Next"
-	next.custom_minimum_size = Vector2(72,24)
-	PixelUI.primary(next)
-	next.pressed.connect(_turn.bind(1))
-	row.add_child(next)
-	next.grab_focus()
-	reader.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	reader.reset_size()
-	reader.position = Vector2(93,336-reader.size.y)
+		page.label(line[0],line[2],line[1])
+	var previous:Button=page.show_back(_turn.bind(-1),"Earlier")
+	previous.disabled=index==0
+	page.add_action("Return" if index==pages.size()-1 else "Next",_turn.bind(1),true).grab_focus()

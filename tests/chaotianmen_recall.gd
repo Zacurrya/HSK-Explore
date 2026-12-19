@@ -9,6 +9,10 @@ func activate(button:Button) -> void:
 	if not phone:
 		button.pressed.emit()
 		return
+	# A key can rebuild the native footer during this same input tick. Measure
+	# its rendered rect after Godot has completed its container layout.
+	await process_frame
+	await process_frame
 	var event := InputEventScreenTouch.new()
 	event.position = root.get_final_transform()*button.get_global_transform_with_canvas()*(button.size/2.0)
 	event.pressed = true
@@ -21,7 +25,7 @@ func activate(button:Button) -> void:
 
 func panel_button(panel:Node, caption:String) -> Button:
 	for b in panel.body.find_children("*","Button",true,false):
-		if b.text==caption and b.is_visible_in_tree():return b
+		if caption in [b.text,b.accessibility_name,b.accessibility_description] and b.is_visible_in_tree():return b
 	assert(false,"Missing "+caption)
 	return null
 
@@ -32,7 +36,7 @@ func ask() -> Node:
 	var modal:Node = game.get_node("QuayRecall")
 	assert(game.mode=="resident" and not game.get_node("Overlay/Leave").is_visible_in_tree())
 	assert(modal.body.has_node("Slot3") and modal.body.has_node("TileInput/Word"))
-	assert(modal.body.has_node("SkipRecall"))
+	assert(modal.body.has_node("TileInput/Navigation/SkipRecall"))
 	return modal
 
 func same_save(data:PackedByteArray) -> void:
@@ -87,7 +91,7 @@ func run() -> void:
 	same_save(before)
 	var panel:=await ask()
 	await snap("01-known-sentence")
-	await activate(panel.body.get_node("SkipRecall"))
+	await activate(panel.body.get_node("TileInput/Navigation/SkipRecall"))
 	await process_frame
 	same_save(before)
 	panel=await ask()

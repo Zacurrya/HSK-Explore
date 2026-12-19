@@ -1,0 +1,106 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/hanzi_memory_part.tscn" id="Part"]
+[ext_resource type="FontFile" path="res://assets/art/ui/fonts/fusion/hanzi.otf" id="HanziFont"]
+
+[node name="Memory" type="HBoxContainer"]
+visible = false
+offset_left = 12.0
+offset_top = 41.0
+offset_right = 444.0
+offset_bottom = 137.0
+mouse_filter = 2
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="A" parent="." instance=ExtResource("Part")]
+visible = false
+layout_mode = 2
+
+[node name="PlusA" type="Label" parent="."]
+visible = false
+custom_minimum_size = Vector2(15, 64)
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(0.65, 0.73, 0.71, 1)
+text = "+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="B" parent="." instance=ExtResource("Part")]
+visible = false
+layout_mode = 2
+
+[node name="PlusB" type="Label" parent="."]
+visible = false
+custom_minimum_size = Vector2(15, 64)
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(0.65, 0.73, 0.71, 1)
+text = "+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="C" parent="." instance=ExtResource("Part")]
+visible = false
+layout_mode = 2
+
+[node name="AssemblyArrow" type="Label" parent="."]
+visible = false
+custom_minimum_size = Vector2(26, 64)
+layout_mode = 2
+size_flags_vertical = 0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 19
+theme_override_colors/font_color = Color(0.61, 0.90, 0.85, 1)
+text = "→"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SingleArt" type="TextureRect" parent="."]
+visible = false
+texture_filter = 1
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Whole" type="VBoxContainer" parent="."]
+custom_minimum_size = Vector2(98, 92)
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 1
+alignment = 0
+
+[node name="Pinyin" type="Label" parent="Whole"]
+custom_minimum_size = Vector2(98, 20)
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 15
+theme_override_colors/font_color = Color(0.61, 0.90, 0.85, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Glyph" type="Label" parent="Whole"]
+custom_minimum_size = Vector2(98, 45)
+layout_mode = 2
+mouse_filter = 2
+theme_override_fonts/font = ExtResource("HanziFont")
+theme_override_font_sizes/font_size = 40
+theme_override_colors/font_color = Color(1, 0.83, 0.55, 1)
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Meaning" type="Label" parent="Whole"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.87, 0.91, 0.90, 1)
+horizontal_alignment = 1
+vertical_alignment = 0
+autowrap_mode = 2

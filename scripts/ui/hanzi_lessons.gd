@@ -48,11 +48,17 @@ func _footer(card: Control, caption: String, next: Callable, focus := true) -> v
 	if focus:
 		button.grab_focus()
 
-func _back(card: Control, caption: String, next: Callable) -> void:
-	var button: Button = card.get_node("Alternate")
-	button.text = caption
+func _back(card: Control, caption: String, next: Callable) -> Button:
+	var is_back := caption.begins_with("Back")
+	var button: Button = card.get_node("Back" if is_back else "Alternate")
+	if is_back:
+		button.accessibility_name = caption
+		button.tooltip_text = caption
+	else:
+		button.text = caption
 	button.show()
 	button.pressed.connect(next,CONNECT_ONE_SHOT)
+	return button
 
 func teach(game, id: String, next: Callable, revisit := false, skippable := false, written_model := false) -> void:
 	var item: Dictionary = game.book.route.hanzi_lessons[id]
@@ -61,6 +67,7 @@ func teach(game, id: String, next: Callable, revisit := false, skippable := fals
 		return
 	var card := _card(game,item.title,item.note)
 	_examples(card,item)
+	first_shape_note(game,card)
 	_footer(card,"Continue",func():
 		game.book.mark_hanzi_studied(id)
 		next.call()
@@ -168,57 +175,93 @@ func menu(game, exit: Callable = Callable()) -> void:
 	refresh.disabled = review_ids.is_empty()
 	if not review_ids.is_empty():
 		refresh.pressed.connect(teach.bind(game,review_ids[0],menu.bind(game,back),true))
-	_back(card,"Back",back)
-	(review_button if not review_button.disabled else learn_button if not learn_button.disabled else card.get_node("Alternate")).grab_focus()
+	var back_button := _back(card,"Back",back)
+	(review_button if not review_button.disabled else learn_button if not learn_button.disabled else back_button).grab_focus()
 
 func _aid_button(game, card: Control, item: Dictionary, back: Callable) -> void:
 	var character: String = item.get("mnemonic", item.answer)
 	picture_clues(game, card, [character], back)
 
+## No extra modal or save flag: the first real study acknowledgement already
+## writes its own ledger. Pause or back out and the beginner tip remains available.
+func first_shape_note(game, card: Control) -> void:
+	if not game.book.first_hanzi_study():
+		return
+	var body: Label = card.get_node("Body")
+	var first: Label = card.get_node("FirstShapeNote/Body")
+	first.text = body.text
+	first.add_theme_font_override("font", body.get_theme_font("font"))
+	body.hide()
+	card.get_node("FirstShapeNote").show()
+
 ## Only teaching/reveal callers expose this. No question renderer calls it.
-## Compound words are inspected by exact written form, never by the word icon.
-func picture_clues(game, card: Control, samples: Array, back: Callable, radical_context := false) -> void:
+## Offer a shape for *each* exact character, even when best learned as a whole.
+func picture_clues(game, card: Control, samples: Array, back: Callable, radical_context := false, context := "") -> void:
 	var forms: Array[String] = []
+	var words: Array[String] = []
 	for sample in samples:
 		for character in str(sample):
-			if not forms.has(character) and not Mnemonics.lookup(character).is_empty():
+			var n: int = character.unicode_at(0)
+			var is_han := (n >= 0x3400 and n <= 0x9fff) or (n >= 0x20000 and n <= 0x323af)
+			if is_han and not forms.has(character):
 				forms.append(character)
+				words.append(str(sample) if context.is_empty() else context)
 	if forms.is_empty():
 		return
-	# Family study can inspect the sister's two anchors without teaching new
-	# vocabulary or crediting its component "not yet" as a required word.
-	for primary in forms.duplicate():
-		for anchor in Mnemonics.lookup(primary).get("inspect_also", []):
-			if anchor not in forms and not Mnemonics.lookup(anchor).is_empty():
-				forms.append(anchor)
 	var button: Button = card.get_node("Aid")
-	button.text = "Picture clue"
+	button.text = "See shapes"
 	button.show()
-	button.pressed.connect(_picture.bind(game, forms, 0, back, radical_context), CONNECT_ONE_SHOT)
+	button.pressed.connect(_picture.bind(game, forms, words, 0, back, radical_context), CONNECT_ONE_SHOT)
 
-func _picture(game, forms: Array[String], at: int, back: Callable, radical_context: bool) -> void:
+func _picture(game, forms: Array[String], words: Array[String], at: int, back: Callable, radical_context: bool) -> void:
 	var character := forms[at]
-	var info := Mnemonics.lookup(character)
-	var card := _card(game, info.title, info.cue)
-	var disclaimer: Label = card.get_node("MemoryDisclaimer")
-	disclaimer.text = "Memory aid, not history"
-	disclaimer.accessibility_name = Mnemonics.label()
-	disclaimer.show()
-	var art: TextureRect = card.get_node("MemoryArt")
-	var glyph: TextureRect = card.get_node("MemoryGlyph")
-	var reading: Label = card.get_node("MemoryPinyin")
-	art.texture = Mnemonics.texture(character)
-	glyph.texture = Mnemonics.texture(character, false)
-	art.accessibility_name = info.alt
-	glyph.accessibility_name = character + ": " + str(info.meaning)
-	art.show()
-	glyph.show()
-	reading.text = "" if radical_context else str(info.pinyin)
-	reading.visible = not reading.text.is_empty()
-	_back(card, "Back", back)
+	var info := Mnemonics.shape(character, words[at])
+	var card := _card(game, "How it’s written", "")
+	card.get_node("Body").hide()
+	var row: Control = card.get_node("Memory")
+	var parts: Array = info.get("parts", [])
+	var slots := ["A","B","C"]
+	for i in parts.size():
+		var key: String = parts[i]
+		var item := Mnemonics.component(key)
+		var slot: Control = row.get_node(slots[i])
+		var symbol: Label = slot.get_node("Face/Glyph")
+		var art: TextureRect = slot.get_node("Face/Art")
+		var gloss: Label = slot.get_node("Gloss")
+		symbol.text = key
+		gloss.text = info.get("component_glosses", {}).get(key, item.get("gloss", "written part"))
+		art.texture = Mnemonics.texture(key)
+		art.visible = art.texture != null
+		art.accessibility_name = Mnemonics.lookup(key).get("alt", "")
+		symbol.accessibility_name = key + ": " + gloss.text
+		slot.show()
+	row.get_node("PlusA").visible = parts.size() >= 2
+	row.get_node("PlusB").visible = parts.size() >= 3
+	row.get_node("AssemblyArrow").visible = not parts.is_empty()
+	var standalone: TextureRect = row.get_node("SingleArt")
+	if parts.is_empty():
+		standalone.texture = Mnemonics.texture(character)
+		standalone.visible = standalone.texture != null
+		standalone.accessibility_name = Mnemonics.lookup(character).get("alt", "")
+	var reading: Label = row.get_node("Whole/Pinyin")
+	var glyph: Label = row.get_node("Whole/Glyph")
+	var meaning: Label = row.get_node("Whole/Meaning")
+	reading.text = "" if radical_context else str(info.get("pinyin", ""))
+	glyph.text = character
+	meaning.text = info.get("meaning", "")
+	if meaning.text.is_empty():
+		meaning.text = "written form"
+	glyph.accessibility_name = character + ": " + meaning.text
+	row.show()
+	var cue: Label = card.get_node("MemoryCue")
+	cue.text = info.get("cue", "")
+	if parts.is_empty() and not standalone.visible:
+		cue.text = "Learn this shape as a whole."
+	cue.visible = not cue.text.is_empty()
+	var back_button := _back(card, "Back", back)
 	if at + 1 < forms.size():
-		_footer(card, "Next picture", _picture.bind(game, forms, at + 1, back, radical_context), false)
-	card.get_node("Alternate").grab_focus()
+		_footer(card, "Next shape", _picture.bind(game, forms, words, at + 1, back, radical_context), false)
+	back_button.grab_focus()
 
 func _studied(game) -> Array[String]:
 	var deck: Array[String] = []

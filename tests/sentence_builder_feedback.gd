@@ -115,9 +115,11 @@ func _run() -> void:
 	var green: Texture2D = (game.feedback.get_theme_stylebox("panel") as StyleBoxTexture).texture
 	verify(_cue_count()==1,"Baseline regular word recall plays the standard success cue")
 	_drop_cues()
-	# Exercise the actual last required pond sentence and its real route callback.
-	var beats: Array = game.chapter.data.beats
-	game.chapter.run(beats,beats.size()-1,game.chapter.advance)
+	# Select the real pond order itself, not the last index: the listening and
+	# written stops now follow it and have separate progression tests.
+	var beats:Array=game.chapter.data.beats.filter(func(beat):return beat[0]=="order" and beat[2]==POND)
+	assert(beats.size()==1,"The actual garden order is missing")
+	game.chapter.run(beats,0,game.chapter.advance)
 	_fill_tiles(POND)
 	await _snapshot("before_check")
 	_click("Check")
@@ -134,7 +136,7 @@ func _run() -> void:
 	_click("Check")
 	verify(callbacks==1 and kept_narration and _label_exists("watching the fish"),"A purposeful following dialogue is still shown")
 	var voices: Array = game.ui.get_children().filter(func(node): return node is AudioStreamPlayer and node.playing)
-	verify(voices.size()==1 and game.ui.has_node("Pronunciation"),"The next authored whole-utterance voice still plays and can replay")
+	verify(voices.size()==1 and game.ui.find_child("Pronunciation",true,false)!=null,"The next authored whole-utterance voice still plays and can replay")
 	for node in sound.get_children():
 		if node is AudioStreamPlayer and node.stream!=null and node.stream.resource_path.ends_with("/right.wav"):
 			verify(node.volume_db < -14.0,"The single success cue sits underneath the next live voice")

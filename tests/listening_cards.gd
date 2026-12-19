@@ -68,7 +68,7 @@ func _run()->void:
 	Listening.present(host,item,func():finished[0]=true)
 	var voice:=host.ui.get_node_or_null("ListeningVoice") as AudioStreamPlayer
 	check(voice!=null and voice.stream!=null,"Missing replayable clip")
-	for child in host.ui.get_children():
+	for child in host.ui.find_children("*","Control",true,false):
 		if child is Label:check(child.text!="".join(item.tokens),"Transcript leaked before answering")
 		if child is Button and child.text=="Replay audio":child.pressed.emit()
 	press(host,item.options[1])
@@ -84,13 +84,14 @@ func _run()->void:
 	Listening.story(host,"hello",func():finished[0]=true)
 	check(finished[0] and not host.book.file.has_section_key(Listening.FIRST,"hello"),"Muted story blocked or graded")
 	AudioServer.set_bus_mute(0,false)
+	host._clear()
 	host.queue_free()
-	await process_frame
+	for i in 4:await process_frame
 	print("Listening contract: ",failures," failures")
 	quit(0 if failures==0 else 1)
 
 func press(host:Host,caption:String)->void:
-	for child in host.ui.get_children():
+	for child in host.ui.find_children("*","Control",true,false):
 		if child is Button and child.text==caption:
 			child.pressed.emit()
 			return

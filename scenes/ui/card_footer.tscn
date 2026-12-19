@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/ui/card_back.tscn" id="Back"]
+
+[node name="Footer" type="HBoxContainer"]
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Back" parent="." instance=ExtResource("Back")]
+visible = false
+layout_mode = 2
+
+[node name="Leading" type="HBoxContainer" parent="."]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Space" type="Control" parent="."]
+layout_mode = 2
+mouse_filter = 2
+size_flags_horizontal = 3
+
+[node name="Actions" type="HBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6

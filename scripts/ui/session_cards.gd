@@ -1,6 +1,7 @@
 extends RefCounted
 ## session cards; session owns persistent state and scene lifecycle.
 var game
+const Content := preload("res://scenes/ui/card_content.tscn")
 const PixelUI := preload("res://scripts/ui/pixel_ui.gd")
 const History := preload("res://scripts/ui/card_history.gd")
 const Ruby := preload("res://scripts/ui/pinyin_line.gd")
@@ -79,16 +80,10 @@ func _picture(texture: Texture2D, at: Vector2) -> TextureRect:
 
 func _note(title: String, text: String, then: Callable, caption := "Continue", tint := PAPER, highlights: Array = [], on_skip := Callable(), example: Array = []) -> void:
 	game._clear()
-	var panel = PanelContainer.new()
-	var style = PixelUI.card()
-	for side in [SIDE_LEFT,SIDE_TOP,SIDE_RIGHT,SIDE_BOTTOM]:
-		style.set_content_margin(side,8)
-	panel.add_theme_stylebox_override("panel",style)
-	panel.custom_minimum_size.x = clampf(text.length()*6+28,258,380)
-	panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	var panel := Content.instantiate()
 	game.ui.add_child(panel)
-	var stack = VBoxContainer.new()
-	panel.add_child(stack)
+	panel.configure(clampf(text.length()*6+28,258,380))
+	var stack:VBoxContainer = panel.content
 	for line in [title,text]:
 		if line.is_empty():
 			continue
@@ -97,7 +92,6 @@ func _note(title: String, text: String, then: Callable, caption := "Continue", t
 			body.fit_content = true
 			body.scroll_active = false
 			body.bbcode_enabled = true
-			body.custom_minimum_size.x = panel.custom_minimum_size.x-16
 			body.add_theme_font_size_override("normal_font_size",12)
 			body.add_theme_color_override("default_color",THOUGHT)
 			var marked: String = line
@@ -108,8 +102,6 @@ func _note(title: String, text: String, then: Callable, caption := "Continue", t
 			continue
 		var label = Label.new()
 		label.text = line
-		label.custom_minimum_size.x = panel.custom_minimum_size.x-16
-		label.size.x = label.custom_minimum_size.x
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		label.add_theme_font_size_override("font_size",11 if line==title else 12)
@@ -127,38 +119,14 @@ func _note(title: String, text: String, then: Callable, caption := "Continue", t
 		stack.add_child(translation)
 	# Keep history, optional Skip, and Continue in the same flow layout.
 	# Their controls should never depend on the text's resulting card width.
-	var footer := HBoxContainer.new()
-	footer.add_theme_constant_override("separation",8)
-	stack.add_child(footer)
-	var button: Button
+	var button:Button
 	if caption=="Back":
-		button = History.arrow(then,"Back",true)
-		footer.add_child(button)
+		button=panel.show_back(then)
 	else:
-		game.history.attach(game.ui,panel,footer)
-		if on_skip.is_valid():
-			var skip: Button = _button("Skip",Rect2(0,0,56,24),on_skip)
-			skip.reparent(footer,false)
-			skip.custom_minimum_size = Vector2(56,24)
-			skip.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-			skip.add_theme_font_size_override("font_size",11)
-		var gap := Control.new()
-		gap.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		gap.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		footer.add_child(gap)
-		button = _button(caption,Rect2(0,0,82,24),then)
-		PixelUI.primary(button)
-		button.reparent(footer,false)
-		button.custom_minimum_size = Vector2(82,24)
-		button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	button.add_theme_font_size_override("font_size",11)
+		game.history.attach(game.ui,panel,panel.footer)
+		if on_skip.is_valid():panel.add_action("Skip",on_skip)
+		button=panel.add_action(caption,then,true)
 	button.grab_focus()
-	panel.minimum_size_changed.connect(panel.reset_size,CONNECT_DEFERRED)
-	panel.reset_size()
-	var anchor = func():
-		panel.position = Vector2(320-panel.size.x/2,336-panel.size.y)
-	panel.resized.connect(anchor)
-	anchor.call()
 
 func _beat(text: String, then: Callable, caption := "Continue") -> void:
 	_note("",text,then,caption)
@@ -219,21 +187,18 @@ func _listen(word: String, rect: Rect2, autoplay := false, speech: AudioStream =
 
 func _night_dialogue(speaker: String, sentence: String, reading: String, words: Array, next: Callable, reviewed := false) -> void:
 	game._clear()
-	_panel(Rect2(53,211,534,126))
-	_label(speaker,Rect2(65,217,465,20),12,MINT)
-	CompleteSpeech.speech(game,sentence,Rect2(543,216,29,25),false)
-	_annotated_dialogue(sentence,words,Rect2(65,235,510,60),19,12)
-	var unseen = false
-	for word in words:
-		if not game.book.records.has(word):
-			unseen = true
-			break
-	if unseen and not reviewed:
-		_button("Learn words",Rect2(394,299,174,30),game._queue_vocab.bind(words,0,_night_dialogue.bind(speaker,sentence,reading,words,next,true)),true)
-	else:
-		_button("Continue",Rect2(394,299,174,30),next,true)
+	var unseen:=words.any(func(w):return not game.book.records.has(w))
+	var teach:bool=unseen and not reviewed
+	var on_continue:Callable=game._queue_vocab.bind(words,0,_night_dialogue.bind(speaker,sentence,reading,words,next,true)) if teach else next
+	load("res://scripts/ui/lesson_cards.gd").present_dialogue(game,speaker,words,{"line":sentence,"reading":reading},"","",on_continue,{},null,"Learn words" if teach else "Continue",true,false)
 
 func _annotated_dialogue(sentence: String, words: Array, rect: Rect2, hanzi_size: int, pinyin_size: int) -> void:
+	var row := annotated_line(game.book,sentence,words,hanzi_size,pinyin_size)
+	game.ui.add_child(row)
+	row.position = rect.position
+	row.size = rect.size
+
+static func annotated_line(book,sentence:String,words:Array,hanzi_size:int,pinyin_size:int) -> HBoxContainer:
 	var row = HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("separation",3)
@@ -247,7 +212,7 @@ func _annotated_dialogue(sentence: String, words: Array, rect: Rect2, hanzi_size
 		for candidate in candidates:
 			if sentence.substr(index,String(candidate).length())==candidate:
 				token = candidate
-				known = game.book.records.has(candidate) and game.book.words.has(candidate) and Ruby.SYLLABLES.has(candidate)
+				known = book.records.has(candidate) and book.words.has(candidate) and Ruby.SYLLABLES.has(candidate)
 				break
 		var reading = PackedStringArray()
 		if known:
@@ -259,7 +224,7 @@ func _annotated_dialogue(sentence: String, words: Array, rect: Rect2, hanzi_size
 		group.add_theme_constant_override("separation",0)
 		group.add_child(Ruby.new(token," ".join(reading),hanzi_size,pinyin_size))
 		var gloss = Label.new()
-		gloss.text = String(game.book.words[token][1]) if known else ""
+		gloss.text = String(book.words[token][1]) if known else ""
 		if known and token in ["那","是","你","的","包","吗"]:
 			gloss.text = {"那":"that","是":"be","你":"you","的":"'s","包":"bag","吗":"?"}[token]
 		gloss.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -267,9 +232,7 @@ func _annotated_dialogue(sentence: String, words: Array, rect: Rect2, hanzi_size
 		group.add_child(gloss)
 		row.add_child(group)
 		index += token.length()
-	game.ui.add_child(row)
-	row.position = rect.position
-	row.size = rect.size
+	return row
 
 func _sentence_feedback(correct: bool, sentence: String, reading: String, done: Callable) -> void:
 	if correct:
@@ -297,17 +260,11 @@ func _show_vocab_card(word: String, caption: String, next: Callable, feedback_ti
 ## Presentation only: callers own *when* studying is saved; opening or replaying
 ## a picture must never grade a response or implicitly advance a story flag.
 func present_vocab(word:String,pinyin:String,meaning:String,caption:String,next:Callable,feedback_title:="") -> Button:
-	var panel = PanelContainer.new()
-	panel.position.y = 80
-	var style = PixelUI.card()
-	for side in [SIDE_LEFT,SIDE_TOP,SIDE_RIGHT,SIDE_BOTTOM]:
-		style.set_content_margin(side,16 if side in [SIDE_LEFT,SIDE_RIGHT] else 10)
-	panel.add_theme_stylebox_override("panel",style)
+	var panel := Content.instantiate()
 	game.ui.add_child(panel)
-	game.history.attach(game.ui,panel)
-	var stack = VBoxContainer.new()
+	game.history.attach(game.ui,panel,panel.footer)
+	var stack:VBoxContainer = panel.content
 	stack.add_theme_constant_override("separation",8)
-	panel.add_child(stack)
 	if not feedback_title.is_empty():
 		var heading := Label.new()
 		heading.text = feedback_title
@@ -317,19 +274,7 @@ func present_vocab(word:String,pinyin:String,meaning:String,caption:String,next:
 		stack.add_child(heading)
 	var flashcard = Flashcard.new(word,pinyin,meaning)
 	stack.add_child(flashcard)
-	panel.custom_minimum_size.x = flashcard.lesson_width()
-	var proceed = Button.new()
-	proceed.text = caption
-	PixelUI.primary(proceed)
-	proceed.custom_minimum_size = Vector2(82,24)
-	proceed.size_flags_horizontal = Control.SIZE_SHRINK_END
-	proceed.pressed.connect(next)
-	stack.add_child(proceed)
-	var position_card = func():
-		if is_instance_valid(panel) and not panel.is_queued_for_deletion():
-			panel.reset_size()
-			panel.position = Vector2(floorf((640-panel.size.x)/2),337-panel.size.y)
-	panel.minimum_size_changed.connect(position_card)
-	position_card.call()
+	panel.configure(flashcard.lesson_width())
+	var proceed:Button=panel.add_action(caption,next,true)
 	proceed.grab_focus()
 	return proceed

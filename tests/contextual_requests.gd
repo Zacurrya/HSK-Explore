@@ -100,6 +100,21 @@ func advance_to(expect:Callable) -> bool:
 	for i in 60:
 		await process_frame
 		if expect.call():return true
+		# The real check-in now includes a compulsory written stop on a separate
+		# CanvasLayer. Complete it through its controls, never bypass the ledger.
+		var written=null
+		for node in game.get_children():
+			if node.get_script()==preload("res://scripts/ui/early_written_lesson.gd") and not node.is_queued_for_deletion():written=node;break
+		if written!=null:
+			var label_to_press:String=written.written.answer if written.page=="written_review" else "Continue"
+			var accepted:=false
+			for b:Button in written.ui.find_children("*","Button",true,false):
+				if b.is_visible_in_tree() and not b.disabled and b.text==label_to_press:
+					await press(b)
+					accepted=true
+					break
+			if not accepted:must(false,"Missing written stop action: "+label_to_press);return false
+			continue
 		if label("I want tea.") and not label("TRANSLATE INTO MANDARIN · ARRANGE THE TILES") and not tea_model_seen:
 			tea_model_seen=true
 			await shot("01-tea-model")
@@ -241,4 +256,6 @@ func _run() -> void:
 	await hotel_phone()
 	if not legacy and failures.is_empty():await coach()
 	print("Contextual Mandarin requests: touch=",phone," legacy=",legacy," failures=",failures)
-	unload_current_scene();await process_frame;quit(0 if failures.is_empty() else 1)
+	unload_current_scene()
+	await create_timer(.7).timeout # let the final shared feedback/audio release
+	quit(0 if failures.is_empty() else 1)

@@ -50,11 +50,7 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_position_card)
 	thought.text = book.route.arrival_thought
 	# Style the saved controls with the shared raster UI helpers; no nodes are generated here.
-	var back_style := preload("res://scripts/ui/card_history.gd").arrow(_previous_page)
-	for state in ["normal","pressed","focus","hover"]:
-		back.add_theme_stylebox_override(state,back_style.get_theme_stylebox(state))
-	back.theme = back_style.theme
-	back_style.free()
+	preload("res://scripts/ui/card_history.gd").style_existing(back)
 	back.pressed.connect(_previous_page)
 	PixelUI.primary(next_button)
 	next_button.pressed.connect(_next_page)

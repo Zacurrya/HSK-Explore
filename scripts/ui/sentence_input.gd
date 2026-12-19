@@ -79,23 +79,23 @@ static func submit(value: String, game, sentence: String, reading: String, done:
 	else:
 		game._sentence_feedback(false,sentence,reading,done)
 
-static func show(game, prompt: String, sentence: String, reading: String, done: Callable) -> void:
+static func _entry(game,prompt:String) -> LineEdit:
+	var panel:=preload("res://scenes/ui/card_content.tscn").instantiate()
+	game.ui.add_child(panel)
+	var touch:bool=preload("res://scripts/ui/vocab_flashcard.gd").touch_keyboard_enabled()
+	panel.configure(464,209 if touch else 337)
+	game.history.attach(game.ui,panel,panel.footer)
+	panel.label("TRANSLATE INTO MANDARIN · TYPE THE WHOLE LINE",11,game.MINT)
+	panel.label(prompt,13)
+	return panel.answer_entry(game.ui,touch,"Check","Check this sentence",0)
+
+static func show(game, prompt:String, sentence:String, reading:String, done:Callable) -> void:
 	game._clear()
-	game._panel(Rect2(88,213,464,124))
-	game._label("TRANSLATE INTO MANDARIN · TYPE THE WHOLE LINE",Rect2(98,219,444,18),11,game.MINT)
-	game._label(prompt,Rect2(98,238,444,39),13)
-	var field := LineEdit.new()
-	field.placeholder_text = "Type pinyin or Hanzi"
-	field.position = Vector2(102,286)
-	field.size = Vector2(310,34)
-	field.add_theme_font_size_override("font_size",14)
-	game.ui.add_child(field)
-	var check := func(value: String):
-		if field.get_parent()==game.ui:
-			submit(value,game,sentence,reading,done)
+	var field:=_entry(game,prompt)
+	var check:=func(value:String):
+		if field.is_inside_tree():submit(value,game,sentence,reading,done)
 	field.text_submitted.connect(check)
-	game._button("Check",Rect2(420,286,118,34),func(): check.call(field.text),true)
-	field.grab_focus()
+	field.get_node("../Hint").pressed.connect(func():check.call(field.text))
 
 ## Independent production following an authored model and a tile exercise.
 ## Each allowed token sequence is explicit, never guessed from English.
@@ -112,15 +112,7 @@ static func compose(game, beat: Array, done: Callable) -> void:
 	var model: Dictionary = game.book.understood(beat[2])
 	var id: int = game.book.begin_prompt()
 	game._clear()
-	game._panel(Rect2(88,213,464,124))
-	game._label("TRANSLATE INTO MANDARIN · TYPE THE WHOLE LINE",Rect2(98,219,444,18),11,game.MINT)
-	game._label(beat[1],Rect2(98,238,444,39),13)
-	var field := LineEdit.new()
-	field.placeholder_text = "Type pinyin or Hanzi"
-	field.position = Vector2(102,286)
-	field.size = Vector2(258,34)
-	field.add_theme_font_size_override("font_size",14)
-	game.ui.add_child(field)
+	var field:=_entry(game,beat[1])
 	var answered := [false]
 	var check := func(value: String, reveal: bool = false):
 		if answered[0] or (not reveal and normalize(game.book,value).is_empty()):
@@ -146,6 +138,6 @@ static func compose(game, beat: Array, done: Callable) -> void:
 			var answer: Dictionary = game.book.understood(accepted)
 			game.vocabulary_review.confirm_sentence(answer.line,answer.reading,done)
 	field.text_submitted.connect(check)
-	game._button("Check",Rect2(365,286,78,34),func(): check.call(field.text),true)
-	game._button("Show answer",Rect2(447,286,96,34),func(): check.call("",true))
-	field.grab_focus()
+	field.get_node("../Hint").pressed.connect(func():check.call(field.text))
+	var panel=game.ui.get_node("Card")
+	panel.add_action("Show answer",func():check.call("",true))

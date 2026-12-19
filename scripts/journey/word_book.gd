@@ -263,6 +263,11 @@ func record_sentence_practice(tokens: Array) -> void:
 	save()
 
 # Written-form study is separate from spoken vocabulary and chapter scores.
+## Show the short shape-reading tip only on a traveller's first actual model.
+## Earlier saves already have written study records; don't interrupt their route.
+func first_hanzi_study() -> bool:
+	return not file.has_section("hanzi") and not file.has_section(WRITTEN_MODELS) and not file.has_section("road_glyph_shown")
+
 func hanzi_progress(id: String) -> Dictionary:
 	return file.get_value("hanzi",id,{"studied":false,"hits":0,"misses":0,"places":[],"due":0.0})
 

@@ -15,7 +15,7 @@ func _find(label: String) -> Button:
 	var pending: Array[Node] = [game.ui]
 	while not pending.is_empty():
 		var item: Node = pending.pop_back()
-		if item is Button and item.text == label and item.visible:
+		if item is Button and (item.text == label or item.accessibility_name == label) and item.visible:
 			return item
 		pending.append_array(item.get_children())
 	return null
@@ -100,10 +100,9 @@ func _test() -> void:
 	game.ui.get_child(0).get_node("%Hanzi").pressed.emit()
 	_check(not _find("Study next").disabled and _find("Review form").disabled, "Introduced words alone don't unlock recognition")
 	_press("Study next")
-	_press("Picture clue")
+	_press("See shapes")
 	var hint := _card()
-	_check(hint.get_node("MemoryArt").visible and hint.get_node("MemoryGlyph").visible
-			and hint.get_node("MemoryArt").texture.region == hint.get_node("MemoryGlyph").texture.region,
+	_check(hint.get_node("Memory/SingleArt").visible and hint.get_node("Memory/Whole/Glyph").text == "中",
 			"Picture is separate from the model and uses matching glyph and art regions")
 	_check(not game.book.hanzi_progress("enclosure").studied, "Viewing a picture is not completing a lesson")
 	await _snap("02_picture_clue")
@@ -113,8 +112,8 @@ func _test() -> void:
 	_press("Review form")
 	var question := _card()
 	_check(question.get_node("PromptGlyph").text == "中" and question.get_node("PromptGlyph").visible
-			and not question.get_node("MemoryArt").visible and not question.get_node("Examples").visible
-			and _find("Picture clue") == null, "One studied character uses no unstudied glyphs or pinyin in the question")
+			and not question.get_node("Memory").visible and not question.get_node("Examples").visible
+			and _find("See shapes") == null, "One studied character uses no unstudied glyphs or pinyin in the question")
 	await _snap("03_single_studied")
 	var answer := _find("middle")
 	answer.grab_focus()

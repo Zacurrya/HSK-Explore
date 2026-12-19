@@ -1,0 +1,17 @@
+[gd_resource type="Theme" format=3]
+
+[sub_resource type="StyleBoxEmpty" id="Bare"]
+
+[resource]
+Button/colors/icon_normal_color = Color(0.96,0.96,0.96,1)
+Button/colors/icon_focus_color = Color(1,1.25,1.70,1)
+Button/colors/icon_hover_color = Color(1,1.25,1.70,1)
+Button/colors/icon_pressed_color = Color(1,1.25,1.70,1)
+Button/colors/icon_disabled_color = Color(0.65,0.65,0.65,0.65)
+Button/constants/icon_max_width = 14
+Button/styles/normal = SubResource("Bare")
+Button/styles/pressed = SubResource("Bare")
+Button/styles/focus = SubResource("Bare")
+Button/styles/hover = SubResource("Bare")
+Button/styles/disabled = SubResource("Bare")
+TooltipLabel/font_sizes/font_size = 10

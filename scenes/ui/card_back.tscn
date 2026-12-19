@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/ui/back_arrow.png" id="Arrow"]
+[ext_resource type="Theme" path="res://assets/art/ui/card_back_theme.tres" id="Theme"]
+
+[node name="Back" type="Button"]
+custom_minimum_size = Vector2(44, 34)
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme = ExtResource("Theme")
+icon = ExtResource("Arrow")
+icon_alignment = 1
+tooltip_text = "Back"
+accessibility_name = "Back"
+mouse_default_cursor_shape = 2
+texture_filter = 1

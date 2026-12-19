@@ -11,6 +11,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 import hanzi_picture_studies as studies
+import hanzi_picture_neighbourhood as neighbourhood
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSET = ROOT / "assets/art/ui/hanzi"
@@ -250,7 +251,9 @@ def main() -> None:
     if not args.replace and any(p.exists() for p in paths):
         parser.error("Existing artwork left intact. Add --replace to rebuild.")
     ASSET.mkdir(parents=True, exist_ok=True)
-    shape = (TILE * COLS, TILE * ((len(ENTRIES + studies.ENTRIES) + COLS - 1) // COLS))
+    all_entries = ENTRIES + studies.ENTRIES + neighbourhood.ENTRIES
+    assert len(set(x[0] for x in all_entries)) == len(all_entries), "Every form has one slot"
+    shape = (TILE * COLS, TILE * ((len(all_entries) + COLS - 1) // COLS))
     glyphs = Image.new("RGBA", shape)
     art = Image.new("RGBA", shape)
     index = {
@@ -260,15 +263,21 @@ def main() -> None:
         "art_atlas": "res://assets/art/ui/hanzi/mnemonic_art.png",
         "entries": {},
     }
-    for n, (char, pinyin, meaning, title, cue, alt, art_id, x) in enumerate(ENTRIES + studies.ENTRIES):
+    for n, (char, pinyin, meaning, title, cue, alt, art_id, x) in enumerate(all_entries):
         px, py = n % COLS * TILE, n // COLS * TILE
         glyphs.paste(render_glyph(char, x).resize((TILE, TILE), Image.Resampling.NEAREST), (px, py))
-        painting = studies.render(char,render_art) if char in studies.PARTS else render_art(art_id)
+        if char in neighbourhood.PARTS:
+            painting = neighbourhood.render(char,render_art,studies.render)
+        elif char in studies.PARTS:
+            painting = studies.render(char,render_art)
+        else:
+            painting = render_art(art_id)
         art.paste(painting.resize((TILE, TILE), Image.Resampling.NEAREST), (px, py))
         index["entries"][char] = dict(codepoint=f"U+{ord(char):04X}", pinyin=pinyin, meaning=meaning,
                                       title=title, cue=cue, alt=alt, region=[px, py, TILE, TILE])
-        if char in studies.PARTS:
-            index["entries"][char]["shape_anchors"] = studies.PARTS[char]
+        for anchors in [studies.PARTS, neighbourhood.PARTS]:
+            if char in anchors:
+                index["entries"][char]["shape_anchors"] = anchors[char]
         if char == "妹":
             index["entries"][char]["inspect_also"] = ["女", "未"]
     glyphs.save(paths[0], optimize=True)

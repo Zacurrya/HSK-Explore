@@ -44,8 +44,8 @@ func _menu() -> void:
 		action.disabled=pool.is_empty() if i==0 else n<2
 		action.show()
 		action.pressed.connect([_study_glyph,_test_glyph][i],CONNECT_ONE_SHOT)
-	hanzi._back(card,"Back",_close_journal)
-	(card.get_node("Alternate") if pool.is_empty() else choices.get_child(0)).grab_focus()
+	var back_button: Button = hanzi._back(card,"Back",_close_journal)
+	(back_button if pool.is_empty() else choices.get_child(0)).grab_focus()
 
 func _sample(card:Control) -> void:
 	var icons=preload("res://scripts/ui/vocab_icons.gd")
@@ -63,9 +63,10 @@ func _study_glyph() -> void:
 
 func _show_study() -> void:
 	page="character_study"
-	var card:Control=hanzi._card(self,"In a word you know","Notice %s in %s."%[sampled,word])
+	var card:Control=hanzi._card(self,"In a word you know","Look closely at the writing in a word you’ve already learned.")
 	_sample(card)
-	hanzi.picture_clues(self,card,[sampled],_show_study)
+	hanzi.first_shape_note(self,card)
+	hanzi.picture_clues(self,card,[sampled],_show_study,false,word)
 	hanzi._footer(card,"Add to notes",func():book.file.set_value("road_glyph_shown",sampled,true);book.save();_menu())
 	hanzi._back(card,"Back without saving",_menu)
 

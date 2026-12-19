@@ -5,6 +5,10 @@ const Traveller := preload("res://scripts/characters/traveller.gd")
 const AudioLibrary := preload("res://scripts/ui/pronunciation_library.gd")
 const Tiles = preload("res://scripts/chapter_01_arrival/terminal_tiles.gd")
 var missed := false
+# Stop after the real early airport card flow when requesting matched captures.
+var card_only := OS.get_environment("AIRPORT_CARDS_ONLY") == "1"
+var card_phone := OS.get_environment("PHONE_VIEW") == "1"
+var card_shots := OS.get_environment("SNAP")
 
 func _initialize() -> void:
 	call_deferred("_run")
@@ -23,6 +27,30 @@ func _find_button(parent: Node, label: String) -> Button:
 		if nested:
 			return nested
 	return null
+
+func _use_card_action(button: Button) -> void:
+	assert(button != null and button.is_visible_in_tree() and not button.disabled)
+	await process_frame
+	await process_frame
+	if not card_phone:
+		button.grab_focus()
+		_key(KEY_ENTER)
+		await process_frame
+		return
+	var at := root.get_final_transform() * button.get_global_rect().get_center()
+	for down in [true,false]:
+		var touch := InputEventScreenTouch.new()
+		touch.position = at
+		touch.pressed = down
+		Input.parse_input_event(touch)
+		Input.flush_buffered_events()
+		await process_frame
+
+func _card_shot(label: String) -> void:
+	if not card_only or card_shots.is_empty() or DisplayServer.get_name() == "headless":return
+	await process_frame
+	await RenderingServer.frame_post_draw
+	assert(root.get_texture().get_image().save_png(card_shots.path_join(label+".png"))==OK)
 
 func _key(code: Key) -> void:
 	var event := InputEventKey.new()
@@ -63,6 +91,12 @@ func _run() -> void:
 		printerr("Use PUDONG_TEST=1 and a clean, isolated user data directory.")
 		quit(2)
 		return
+	if card_only:
+		root.content_scale_size = Vector2i(640,360)
+		root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_IGNORE
+		root.content_scale_stretch = Window.CONTENT_SCALE_STRETCH_FRACTIONAL
+		root.size = Vector2i(844,390) if card_phone else Vector2i(640,360)
+		Input.emulate_mouse_from_touch = card_phone
 	var wardrobe := Traveller.sheet(3,[1,0,0,0]).get_image()
 	var original := wardrobe.get_data()
 	Traveller.sheet(3,[4,1,1,2])
@@ -152,7 +186,10 @@ func _run() -> void:
 			assert(absf(word_line.get_global_rect().get_center().x-current_scene.card.get_global_rect().get_center().x)<=1)
 			assert(current_scene.card.get_global_rect().encloses(listen.get_global_rect()))
 			assert(current_scene.card.get_global_rect().end.y <= root.get_visible_rect().end.y)
-	current_scene.back.pressed.emit()
+	if card_only:
+		await _card_shot("01-flight-back")
+		await _use_card_action(current_scene.back)
+	else:current_scene.back.pressed.emit()
 	assert(current_scene.vocabulary and current_scene.page==2)
 	current_scene._next_page()
 	await process_frame
@@ -199,13 +236,29 @@ func _run() -> void:
 	var typed := root.gui_get_focus_owner() as LineEdit
 	typed.text = "kaf"
 	var prior_records: Dictionary = game.book.records.duplicate(true)
-	_press("Previous text")
+	typed.caret_column=2
+	await _card_shot("02-airport-recall")
+	if card_only:
+		var back := _find_button(game.ui,"Previous text")
+		assert(back.text.is_empty() and back.accessibility_name=="Back")
+		await _use_card_action(back)
+	else:_press("Previous text")
 	assert(not game.ui.visible)
-	_find_button(game.history.reader,"Return").pressed.emit()
-	assert(game.ui.visible and root.gui_get_focus_owner()==typed and typed.text=="kaf")
+	await _card_shot("03-airport-history")
+	var return_action := _find_button(game.history.reader,"Return")
+	if card_only:await _use_card_action(return_action)
+	else:return_action.pressed.emit()
+	assert(game.ui.visible and root.gui_get_focus_owner()==typed and typed.text=="kaf" and typed.caret_column==2)
 	assert(game.book.records==prior_records)
 	game._typed("kafei")
 	assert(game.stop==0 and game.book.records.has("咖啡"))
+	if card_only:
+		game._clear()
+		game.queue_free()
+		await create_timer(.4).timeout
+		print("PASS real flight and airport cards: Back, lesson selection, exact draft/caret, grading; phone layout=",card_phone)
+		quit()
+		return
 	game.art.feet = Vector2(52,250)
 	_press("Phone")
 	_press("Pronunciation · Woman")

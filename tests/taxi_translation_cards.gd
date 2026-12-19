@@ -57,19 +57,21 @@ func _run() -> void:
 	assert(field()!=null and game.book.attempts==initial)
 	var backing:=button(game.ui,"Previous text")
 	assert(backing!=null and root.get_visible_rect().encloses(backing.get_global_rect()))
-	var out:=backing.get_theme_stylebox("normal") as StyleBoxTexture
-	var panel:=game.ui.find_children("*","Panel",true,false)[0] as Panel
-	var card:=panel.get_theme_stylebox("panel") as StyleBoxTexture
-	assert(out.texture.get_image().get_pixel(5,0)==card.texture.get_image().get_pixel(11,0),"Back border does not match the card")
-	assert(out.texture.get_image().get_pixel(5,5)==card.texture.get_image().get_pixel(9,9),"Back fill does not match the card")
+	assert(backing.text.is_empty() and backing.accessibility_name=="Back")
+	for state in ["normal","pressed","hover","focus"]:
+		assert(backing.get_theme_stylebox(state) is StyleBoxEmpty,"Back must remain borderless and transparent: "+state)
+	assert(backing.icon!=null and backing.get_theme_constant("icon_max_width")<=14)
 	assert(not backing.get_global_rect().intersects(field().get_global_rect()),"Back overlaps the answer field")
 	await snap("02-translation")
+	field().text="mi"
+	field().caret_column=1
 	await hit("Previous text")
 	assert(not game.ui.visible and is_instance_valid(game.history.reader) and contains(game.history.reader,"名字"))
 	assert(game.book.attempts==initial,"Rereading graded a response")
 	await snap("03-back-to-driver")
 	await activate(button(game.history.reader,"Return"))
-	assert(game.ui.visible and field()!=null and field().text.is_empty())
+	assert(game.ui.visible and field()!=null and field().text=="mi" and field().caret_column==1,"Rereading lost the partial reply or caret")
+	field().clear()
 	# The original accepted target and first-attempt count are unchanged.
 	var keyboard:=game.ui.get_node_or_null("TouchKeyboard") as Control
 	if phone:

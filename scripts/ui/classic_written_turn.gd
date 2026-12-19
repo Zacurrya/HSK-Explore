@@ -92,7 +92,10 @@ func _study(model_key:String,continuation:Callable) -> void:
 	var card:Control=_card(title,note)
 	ink._examples(card,{"examples":examples,"icon":icon if not icon.is_empty() else "question"})
 	if icon.is_empty():card.get_node("Mnemonic").hide()
-	ink.picture_clues(host,card,examples.map(func(e):return e.char),_study.bind(model_key,continuation),not model_key.begins_with("w:"))
+	ink.first_shape_note(host,card)
+	# The authored sample sentence is practice, not a second set of study targets.
+	var samples := [value] if model_key.begins_with("w:") else examples.map(func(e):return e.char)
+	ink.picture_clues(host,card,samples,_study.bind(model_key,continuation),not model_key.begins_with("w:"))
 	if can_pause:ink._back(card,"Pause here",_rest)
 	ink._footer(card,"Continue",func():
 		if not is_instance_valid(host) or host.page!="written_study":return
