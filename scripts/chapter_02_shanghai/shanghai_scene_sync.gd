@@ -55,7 +55,7 @@ func _show_minibar_frame(minibar: TextureRect, is_open: bool) -> void:
 	if minibar == null or not minibar.texture is AtlasTexture:
 		return
 	var minibar_atlas := minibar.texture as AtlasTexture
-	var region := Rect2(MINIBAR_FRAME.x if is_open else 0, 0, MINIBAR_FRAME.x, MINIBAR_FRAME.y)
+	var region := Rect2(MINIBAR_FRAME.x if is_open else 0.0, 0, MINIBAR_FRAME.x, MINIBAR_FRAME.y)
 	if minibar_atlas.region != region:
 		minibar_atlas = minibar_atlas.duplicate() as AtlasTexture
 		minibar_atlas.region = region
