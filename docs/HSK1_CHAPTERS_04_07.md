@@ -1,6 +1,6 @@
 # HSK 1 curriculum and narrative plan — Chapters 4–7
 
-Status: extended curriculum proposal. The route itself is playable; see [story continuity](STORY_CONTINUITY.md) for the current checkpoint dialogue, progression and campaign boundary. Based on the repository's HSK 1 (2025 syllabus) 300-word list in [curriculum_act1.json](../assets/data/curriculum_act1.json), not a claim about independently verified textbook pages. Read [AGENTS](../AGENTS.md) and [DESIGN_RULES](../DESIGN_RULES.md) before implementing. The four new chapters are the remainder of HSK 1; later HSK levels are intentionally not fully allocated here.
+Status: extended curriculum proposal. The route itself is playable; see [story continuity](STORY_CONTINUITY.md) for the current checkpoint dialogue, progression and campaign boundary. Based on the repository's HSK 1 (2025 syllabus) 300-word list in [table/curriculum_act1](../assets/data/shared/dialogue.json), not a claim about independently verified textbook pages. Read [AGENTS](../AGENTS.md) and [DESIGN_RULES](../DESIGN_RULES.md) before implementing. The four new chapters are the remainder of HSK 1; later HSK levels are intentionally not fully allocated here.
 
 ## Scope and canon
 
@@ -31,7 +31,7 @@ All clue tokens are explicit authored boundaries (punctuation handled separately
 
 ## Coverage method
 
-Static scan of 12 existing data files (curriculum scenes, arrival cards, word beats, word fields and optional object lists). These are **evidence of possible existing introductions**, not proof of mandatory runtime exposure or mastery. 215 unique core words explicitly assigned to chapter 4–7 encounters below, 85 remaining core words carry early-source evidence and require a chapter 4 entry audit and distributed recovery if absent. Total: 300 distinct source-list words, zero unmapped and zero off-list core targets. Optional/conditional/legacy evidence is deliberately not counted as guaranteed. [Full word ledger](../assets/data/hsk1_chapters_04_07_plan.json) includes pinyin, source evidence and destination for all 300. Preserve exact syllabus orthography (面条儿 vs existing 面条; 星期日 and 星期天 separate). Do not count proper names or supplemental words towards HSK 1. The ledger is planning data, not runtime loaded.
+Static scan of 12 existing data files (curriculum scenes, arrival cards, word beats, word fields and optional object lists). These are **evidence of possible existing introductions**, not proof of mandatory runtime exposure or mastery. 215 unique core words explicitly assigned to chapter 4–7 encounters below, 85 remaining core words carry early-source evidence and require a chapter 4 entry audit and distributed recovery if absent. Total: 300 distinct source-list words, zero unmapped and zero off-list core targets. Optional/conditional/legacy evidence is deliberately not counted as guaranteed. [Full word ledger](../assets/data/shared/dialogue.json) includes pinyin, source evidence and destination for all 300. Preserve exact syllabus orthography (面条儿 vs existing 面条; 星期日 and 星期天 separate). Do not count proper names or supplemental words towards HSK 1. The ledger is planning data, not runtime loaded.
 
 ### Core grammar progression and character teaching
 

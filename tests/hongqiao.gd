@@ -1,4 +1,5 @@
 extends SceneTree
+const DialogueData := preload("res://scripts/journey/dialogue_catalog.gd")
 var g
 func _initialize() -> void:
 	call_deferred("run")
@@ -50,7 +51,7 @@ func run() -> void:
 	for w in ["咖啡","上海","我","的","包","在","哪儿","行李","要","热","茶","块","他","她","等","朋友","正在","买","票","入口","这","是","你","吗","那","不是","张"]:
 		g.book.learn(w)
 	var hsk1 := {}
-	for entry in JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/curriculum_act1.json")).hsk1_words:
+	for entry in DialogueData.document("curriculum_act1").hsk1_words:
 		hsk1[entry.word] = true
 	var coffee_content: Dictionary = g.art.hongqiao.dining.content.day_coffee
 	for beat in coffee_content.beats+coffee_content.delivery_beats+coffee_content.revisit_beats:

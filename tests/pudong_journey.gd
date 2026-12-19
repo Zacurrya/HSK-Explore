@@ -1,4 +1,5 @@
 extends SceneTree
+const DialogueData := preload("res://scripts/journey/dialogue_catalog.gd")
 ## Run with an isolated XDG_DATA_HOME. This exercises the real save/reload path.
 var game
 const Traveller := preload("res://scripts/characters/traveller.gd")
@@ -66,7 +67,7 @@ func _key(code: Key) -> void:
 func _early_audio_words() -> Dictionary:
 	var book := preload("res://scripts/journey/word_book.gd").new()
 	var expected := {"热水":true,"冷水":true,"上":true,"海":true,"欢迎":true,"对不起":true}
-	var curriculum: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/curriculum_act1.json"))
+	var curriculum: Dictionary = DialogueData.document("curriculum_act1")
 	for scene in curriculum.scenes:
 		for item in scene.new_words:
 			expected[item.word]=true

@@ -6,6 +6,27 @@ import re
 
 from dialogue_data import DATA, records, document
 
+# Explicit inventory of independent non-dialogue data. A new JSON file must
+# either be registered as a chapter dialogue file or be reviewed and listed
+# here with a non-dialogue purpose; avoid recreating silent side channels.
+NON_DIALOGUE = {
+    "audio/mandarin_sources.json",  # provenance and text-to-clip lookup
+    "character_voice_manifests.json",
+    "chapter_03_suzhou/suzhou_voice_manifest.json",
+    "chapter_07_wuhan/geography_reference.json",
+    "classic_hsk1/road_plan.json",  # written retrieval schedule, not prompts
+    "classic_hsk1/word_assembly.json",
+    "classic_hsk1/written_index.json",
+    "hanzi_mnemonics.json",  # glyph/illustration cues and asset regions
+    "hanzi_structure.json",
+    "object_words.json",
+    "road_residents/reading_forms.json",
+    "road_residents/room_order.json",
+    "road_residents/words.json",
+    "vocab_icons.json",
+    "vocabulary.json",
+}
+
 # Minimum arity of current common and story-specific playable beats. New
 # dispatch types must be added here alongside the chapter controller.
 MIN_ARGS = {"say": 3, "thought": 2, "words": 2, "line": 5, "recall": 3,
@@ -41,6 +62,11 @@ def audit():
     manifest = json.loads((DATA / "dialogue_catalog.json").read_text(encoding="utf8"))
     assert set(manifest) == {"version", "chapters"} and manifest["version"] == 2
     assert len(manifest["chapters"]) == len(set(manifest["chapters"]))
+    registered = {path.removeprefix("res://assets/data/") for path in manifest["chapters"]}
+    assert all(path.endswith("/dialogue.json") for path in registered), registered
+    actual = {path.relative_to(DATA).as_posix() for path in DATA.rglob("*.json")}
+    unexpected = actual - registered - NON_DIALOGUE - {"dialogue_catalog.json"}
+    assert not unexpected, f"Unreviewed data files: {sorted(unexpected)}"
     rs = records()
     counts = Counter()
     used = Counter()

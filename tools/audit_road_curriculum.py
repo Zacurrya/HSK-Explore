@@ -29,7 +29,7 @@ def main():
     parser.add_argument("--official-pdf",type=Path)
     parser.add_argument("--map",action="store_true",help="print each resident's room, word, and grammar")
     args=parser.parse_args()
-    catalogue=json.loads((ROOT / "assets/data/curriculum_act1.json").read_text())
+    catalogue=read_data("curriculum_act1")
     words={entry["word"] for entry in catalogue["hsk1_words"]}
     terms=read("words"); forms=set(read("reading_forms")); encounters=read("encounters"); order=read("room_order")
     assert catalogue["meta"]["level"]=="HSK 1 (2025 syllabus)" and words==terms.keys()

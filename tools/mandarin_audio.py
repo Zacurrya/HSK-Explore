@@ -29,7 +29,7 @@ def mandarin(s):
     return bool(re.search(HAN,s) and all(re.fullmatch(HAN,c) or c in PUNCT or c.isdigit() for c in s.strip()))
 
 def vocab():
-    words={v["word"]:v.get("pinyin","") for s in read(DATA/"curriculum_act1.json")["scenes"] for v in s["new_words"]}
+    words={v["word"]:v.get("pinyin","") for s in read_data("curriculum_act1")["scenes"] for v in s["new_words"]}
     combined={}
     for src in MERGE:
         for k,v in read_data(src).items():
@@ -109,7 +109,7 @@ def inventory():
     for source in active_tables():
         if source.startswith("chapter_") and source[8:10].isdigit():
             scan(read_data(source), AREAS[int(source[8:10])-1])
-    for s in read(DATA/"curriculum_act1.json")["scenes"]:
+    for s in read_data("curriculum_act1")["scenes"]:
         for v in s["new_words"]:add(v["word"],"arrival")
     return words,routes
 

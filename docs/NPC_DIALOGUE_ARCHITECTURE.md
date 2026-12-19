@@ -17,6 +17,8 @@ Draft encounters use status `draft`, an internal `draft/<dialogue_id>` record ID
 
 Example: the hotel content is record `table/chapter_02_shanghai/hotel_dialogue` in `chapter_02_shanghai/dialogue.json`. The airport and Shanghai optional contacts are indexed by their existing IDs; edits belong to the encounter records, not the reference in the shared neighbours table.
 
+The original Act 1 scripted curriculum (`table/curriculum_act1`), later chapter clue proposal (`table/hsk1_chapters_04_07_plan`, draft), Hanzi teaching prompts, written-route examples, radical notes, shape contrasts and compound explanations also live in the shared dialogue file. Dictionaries, character glyph/illustration catalogues, audio clip manifests (including transcript lookup keys), written inventories, room ordering and geography references remain independent because they are not authored conversations or lesson sequences. Do not add playable dialogue to those files.
+
 Keep the existing beat dispatch and save ownership unchanged. The shared catalogue is a data owner, not a new game-session or grading owner. Specialized payloads still use their existing controller-specific fields for now; do not put new authored text into those controllers.
 
 ## Single ownership

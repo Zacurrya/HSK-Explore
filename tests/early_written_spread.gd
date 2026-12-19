@@ -1,4 +1,5 @@
 extends SceneTree
+const DialogueData := preload("res://scripts/journey/dialogue_catalog.gd")
 ## Scoped card-input audit. It does not pretend to walk nine chapters:
 ## the physical first stop is opened on the actual arrivals guide, then the
 ## remaining early beats are dispatched in order, incl. a wrong assembly/retry.
@@ -88,7 +89,7 @@ func _run()->void:
 	var before:Dictionary=game.book.records.duplicate(true)
 	var attempts:int=game.book.attempts
 	var physical=true
-	var early=JSON.parse_string(FileAccess.get_file_as_string(Route.DIR+"early_walk.json"))
+	var early=DialogueData.document("classic_hsk1/early_walk")
 	for stop in early:
 		finished_turn=false
 		if not physical:

@@ -1,4 +1,5 @@
 extends RefCounted
+const DialogueData := preload("res://scripts/journey/dialogue_catalog.gd")
 ## Authored written route; no save mutation on load, inspection or room entry.
 const DIR := "res://assets/data/classic_hsk1/"
 static var index:Dictionary={}
@@ -19,13 +20,13 @@ static func load_data() -> void:
 	index=JSON.parse_string(FileAccess.get_file_as_string(DIR+"written_index.json"))
 	var plan:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(DIR+"road_plan.json"))
 	contacts=plan.contacts;contexts=plan.glyph_contexts
-	for stop in JSON.parse_string(FileAccess.get_file_as_string(DIR+"early_walk.json")):
+	for stop in DialogueData.document("classic_hsk1/early_walk"):
 		story[stop.id]=stop
-	tips=JSON.parse_string(FileAccess.get_file_as_string(DIR+"reading_tips.json"))
+	tips=DialogueData.document("classic_hsk1/reading_tips")
 	assemble=JSON.parse_string(FileAccess.get_file_as_string(DIR+"word_assembly.json"))
-	examples=JSON.parse_string(FileAccess.get_file_as_string(DIR+"reading_examples.json"))
-	contrasts=JSON.parse_string(FileAccess.get_file_as_string(DIR+"shape_contrasts.json"))
-	radicals=JSON.parse_string(FileAccess.get_file_as_string(DIR+"radical_teaching.json"))
+	examples=DialogueData.document("classic_hsk1/reading_examples")
+	contrasts=DialogueData.document("classic_hsk1/shape_contrasts")
+	radicals=DialogueData.document("classic_hsk1/radical_teaching")
 	terms=JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/road_residents/words.json"))
 	terms.merge(index.reading_only)
 	for entry in index.entries:

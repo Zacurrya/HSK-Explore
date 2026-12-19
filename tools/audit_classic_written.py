@@ -70,8 +70,8 @@ def audit_route(doc):
     directory = SOURCE.parent
     read = lambda p: json.loads(p.read_text())
     schedule = read(directory / "road_plan.json")
-    radicals = read(directory / "radical_teaching.json")
-    pairs = read(directory / "shape_contrasts.json")
+    radicals = document("classic_hsk1/radical_teaching")
+    pairs = document("classic_hsk1/shape_contrasts")
     residents = document("road_residents/encounters")
     rooms = read(directory.parent / "road_residents" / "room_order.json")
     route = [(int(chapter), room, item["id"]) for chapter, room in rooms for item in residents[room]]

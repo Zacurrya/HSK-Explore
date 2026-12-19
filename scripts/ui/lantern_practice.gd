@@ -1,4 +1,5 @@
 extends RefCounted
+const DialogueData := preload("res://scripts/journey/dialogue_catalog.gd")
 ## Optional English meaning retrieval. No story grades; missed lanterns get a correction.
 const Flashcard := preload("res://scripts/ui/vocab_flashcard.gd")
 const FONT := preload("res://assets/art/ui/fonts/noto_sc.otf")
@@ -345,7 +346,7 @@ func _save_best() -> void:
 func _load_definitions() -> void:
 	if not definitions.is_empty():
 		return
-	var data = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/curriculum_act1.json"))
+	var data = DialogueData.document("curriculum_act1")
 	if data is Dictionary:
 		for entry in data.get("hsk1_words",[]):
 			definitions[entry.word] = entry.get("definitions",[])

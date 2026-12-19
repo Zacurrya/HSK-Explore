@@ -24,8 +24,8 @@ func _init() -> void:
 	for source in ["chapter_01_arrival/pudong","vocabulary","language","neighbours","services","chapter_01_arrival/arrival_route","counters","hanzi_lessons","vocab_icons"]:
 		var section: Dictionary = DialogueData.document(source) if DialogueData.has_document(source) else JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/%s.json" % source))
 		route.merge(section)
-	route.parts = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/word_parts.json"))
-	var act: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/curriculum_act1.json"))
+	route.parts = DialogueData.document("word_parts")
+	var act: Dictionary = DialogueData.document("curriculum_act1")
 	for item in act.get("hsk1_words",[]):
 		core_words[item.word] = true
 	for scene in act.scenes:

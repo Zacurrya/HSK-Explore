@@ -43,7 +43,7 @@ See [Two sides of Shanghai](SHANGHAI_EXPANSION.md): expand Yu Garden, take the D
 
 ## Playable HSK 1 continuation
 
-The [curriculum specification](HSK1_CHAPTERS_04_07.md) and [300-word ledger](../assets/data/hsk1_chapters_04_07_plan.json) describe intended coverage, not proof of teaching every item. The checkpoints below are live.
+The [curriculum specification](HSK1_CHAPTERS_04_07.md) and [300-word ledger](../assets/data/shared/dialogue.json) describe intended coverage, not proof of teaching every item. The checkpoints below are live.
 
 | Chapter | Region and story | Challenge / reward |
 | --- | --- | --- |

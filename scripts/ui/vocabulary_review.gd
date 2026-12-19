@@ -1,4 +1,5 @@
 extends RefCounted
+const DialogueData := preload("res://scripts/journey/dialogue_catalog.gd")
 ## vocabulary review; session owns persistent state and scene lifecycle.
 var game
 var translation_prompt := false
@@ -438,7 +439,7 @@ func vocab_card(word: String, mode: String, done: Callable) -> void:
 			return value.strip_edges()!=word and game.book.normalize(value)==game.book.normalize(item[0])
 		else:
 			var meanings: Array = [item[1]]
-			var curriculum = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/curriculum_act1.json"))
+			var curriculum = DialogueData.document("curriculum_act1")
 			if curriculum is Dictionary:
 				for entry in curriculum.get("hsk1_words",[]):
 					if entry.word == word:

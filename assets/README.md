@@ -22,7 +22,7 @@ Use descriptive lowercase names with underscores. Keep the original source art a
 - `art/characters/story/keeper_legacy.png` — small pixel sprite for the tea keeper, used by `scripts/journey/china_map_art.gd`.
 - `art/cinematics/arrival/a320_shadow.png` — retained because the original curriculum guide references it.
 - `art/ui/game_icon.png` — pixel-art application icon (Chinese gateway and open book).
-- `data/curriculum_act1.json` — rough Act 1 curriculum and dialogue guide; keep it as source reference and verify textbook-derived content before extending it.
+- `table/curriculum_act1` in `data/shared/dialogue.json` — rough Act 1 curriculum and dialogue guide; keep it as source reference and verify textbook-derived content before extending it.
 - `audio/music/` holds the scene music loops: `river_lights.wav` (flight), `music_night_gate_loop.wav`, `music_rain_loop.wav`, `music_maglev_loop.wav`, `music_riverside_loop.wav`, `music_arrival_loop.wav` and `canal_letters.ogg`. The superseded skyline loop is available in Git history; its name in the original curriculum guide is historical, not a runtime asset path.
 
 ## Pudong journey
@@ -87,12 +87,12 @@ Runtime content lives in [data/](data), with chapter-specific files in their cha
 
 | File | Owns |
 | --- | --- |
-| `curriculum_act1.json` | Original curriculum reference and base dictionary, read from each scene’s new words |
+| `table/curriculum_act1` | Original curriculum reference and base dictionary, read from each scene’s new words |
 | `dialogue_catalog.json` | Registry of the canonical chapter/shared dialogue files |
 | `chapter_NN_name/dialogue.json` | Chapter NPC records, narration, prompts, authored sequences and feature tables |
 | `shared/dialogue.json` | Cross-chapter dialogue, route and language tables; e.g. `table/neighbours`, `table/chapter_routes`, `table/services` |
 | `vocabulary.json` | Additions and corrections to the base dictionary |
-| `word_parts.json` | Compound word components and meaning |
+| `table/word_parts` | Compound word components and meaning |
 
 Use stable record IDs for authored content and load tables via `DialogueCatalog.document(key)`. The chapter/shared files are the only editable versions of the registered dialogue payloads. See [NPC dialogue architecture](../docs/NPC_DIALOGUE_ARCHITECTURE.md) for the exact schema and validation steps.
 
