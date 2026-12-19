@@ -2,17 +2,17 @@
 
 [ext_resource type="Script" path="res://scripts/chapter_01_arrival/taxi_presentation.gd" id="View"]
 [ext_resource type="Texture2D" path="res://assets/art/vehicles/shanghai_cab.png" id="PaintedCab"]
-[ext_resource type="Texture2D" path="res://assets/art/cinematics/arrival/shanghai_taxi_driver_seated.png" id="PaintedDriver"]
-[ext_resource type="Texture2D" path="res://assets/art/cinematics/arrival/residential_taxi.png" id="CabinPlate"]
+[ext_resource type="Texture2D" path="res://assets/art/cinematics/arrival/shanghai_taxi_cabin_foreground.png" id="PaintedCabin"]
 
-[sub_resource type="Shader" id="DashboardBlend"]
+[sub_resource type="Shader" id="ClearWindshield"]
 code = "shader_type canvas_item;
 void fragment() {
-	COLOR.a *= 1.0 - smoothstep(0.84, 0.98, UV.y);
+	// Keep the original glass exact; don't blend near-zero matte specks.
+	if (COLOR.a < 0.012) { discard; }
 }"
 
-[sub_resource type="ShaderMaterial" id="LowerCabin"]
-shader = SubResource("DashboardBlend")
+[sub_resource type="ShaderMaterial" id="CleanCabinMatte"]
+shader = SubResource("ClearWindshield")
 
 [node name="TaxiPresentation" type="Node2D"]
 script = ExtResource("View")
@@ -26,20 +26,11 @@ mouse_filter = 2
 texture = ExtResource("PaintedCab")
 expand_mode = 1
 
-[node name="TaxiDriver" type="Node2D" parent="."]
+[node name="TaxiCabin" type="TextureRect" parent="."]
 visible = false
-
-[node name="SeatedPortrait" type="TextureRect" parent="TaxiDriver"]
-material = SubResource("LowerCabin")
-offset_left = 11.0
-offset_top = 131.0
-offset_right = 200.0
-offset_bottom = 320.0
+material = SubResource("CleanCabinMatte")
+offset_right = 640.0
+offset_bottom = 360.0
 mouse_filter = 2
-texture = ExtResource("PaintedDriver")
+texture = ExtResource("PaintedCabin")
 expand_mode = 1
-
-[node name="OriginalSeatForeground" type="Polygon2D" parent="TaxiDriver"]
-texture = ExtResource("CabinPlate")
-polygon = PackedVector2Array(0, 266, 48, 267, 66, 272, 80, 281, 90, 296, 97, 318, 103, 344, 104, 360, 0, 360)
-uv = PackedVector2Array(0, 798, 144, 801, 198, 816, 240, 843, 270, 888, 291, 954, 309, 1032, 312, 1080, 0, 1080)

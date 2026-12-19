@@ -2,6 +2,7 @@ extends SceneTree
 ## PUDONG_TEST=1 XDG_DATA_HOME="$(mktemp -d)" godot --headless -s tests/shanghai_taxi.gd
 ## On a real display set TAXI_CAPTURE to an existing output folder.
 var game
+var phone := OS.get_environment("PHONE_VIEW")=="1"
 
 func _initialize() -> void:
 	call_deferred("_test")
@@ -10,9 +11,16 @@ func _test() -> void:
 	if OS.get_environment("PUDONG_TEST")!="1" or FileAccess.file_exists("user://pudong_words.cfg"):
 		quit(2)
 		return
+	root.content_scale_size=Vector2i(640,360)
+	root.content_scale_mode=Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
+	root.content_scale_aspect=Window.CONTENT_SCALE_ASPECT_IGNORE
+	root.content_scale_stretch=Window.CONTENT_SCALE_STRETCH_FRACTIONAL
+	root.size=Vector2i(844,390) if phone else Vector2i(640,360)
+	Input.emulate_mouse_from_touch=phone
 	change_scene_to_file("res://scenes/shared/journey.tscn")
 	await scene_changed
 	game = current_scene
+	game.book.memory_only = true
 	game._choose(0)
 	for i in game.book.route.stops.size():
 		if game.book.route.stops[i].source=="S09-metro":
@@ -30,25 +38,39 @@ func _test() -> void:
 	assert(stage.exterior.size.is_equal_approx(Vector2(160,80)) and is_equal_approx(stage.exterior.position.y,244.0),str(stage.exterior.get_rect()))
 	assert(stage.find_children("*","Node3D",true,false).is_empty())
 	assert(stage.find_children("*","SubViewport",true,false).is_empty())
-	var seat := stage.get_node("TaxiDriver/OriginalSeatForeground") as Polygon2D
-	assert(seat.texture.resource_path=="res://assets/art/cinematics/arrival/residential_taxi.png")
-	var portrait := stage.get_node("TaxiDriver/SeatedPortrait") as TextureRect
-	assert(portrait.texture.resource_path.ends_with("shanghai_taxi_driver_seated.png"))
-	assert(portrait.texture.get_image().detect_alpha()==Image.ALPHA_BLEND)
-	assert(portrait.position.x<40 and portrait.position.y<160)
+	var cabin := stage.get_node("TaxiCabin") as TextureRect
+	assert(cabin.size==Vector2(640,360) and cabin.mouse_filter==Control.MOUSE_FILTER_IGNORE)
+	assert(cabin.texture.resource_path.ends_with("shanghai_taxi_cabin_foreground.png"))
+	var image := cabin.texture.get_image()
+	assert(image.detect_alpha()==Image.ALPHA_BLEND)
+	assert(_alpha_at(image,Vector2(.48,.39))<.01 and _alpha_at(image,Vector2(.8,.4))<.01,
+		"Keep the original street pixels behind a truly clear windshield")
+	assert(_alpha_at(image,Vector2(.17,.4))>.97 and _alpha_at(image,Vector2(.5,.92))>.97,
+		"The driver and dashboard belong to the same solid foreground")
 	await _snap("painted-pull-up")
 	assert(not game._near())
 	game.art.cab_time = 4.12
 	stage.sync(game.art)
 	assert(is_equal_approx(stage.exterior.position.x,367) and game._near())
-	game._interact()
+	game._update_interaction()
+	if phone: await _tap(game.action)
+	else: await _key(KEY_E)
 	await _settle()
-	assert(game.art.taxi_ride and not game.art.residential and not stage.exterior.visible)
-	game._taxi_origin()
+	assert(game.art.taxi_ride and not game.art.residential and not stage.exterior.visible and not cabin.visible)
+	assert(game.rain_audio!=null and game.rain_audio.playing)
+	await _snap("bund-window")
+	await _activate(_button("Continue journey"))
 	stage.sync(game.art)
-	assert(stage.cabin.visible and not stage.exterior.visible)
+	assert(game.art.residential and cabin.visible and not stage.exterior.visible)
 	assert(game.ui.find_children("*","Label",true,false).any(func(label): return label.text=="TAXI DRIVER"))
-	await _snap("required-cabin")
+	await _verify_pane(cabin)
+	var next:=_button("Next")
+	# The dialogue pass may change the first button's caption; use live focus
+	# when it is a shared dialogue button rather than the legacy Next.
+	if next==null:next=root.gui_get_focus_owner() as Button
+	assert(next!=null and game.ui.is_ancestor_of(next))
+	await _activate(next)
+	assert(game.art.taxi_ride and cabin.visible and game.rain_audio.playing)
 	await game._leave_taxi()
 	await process_frame
 	assert(game.current.source=="S09-hotel" and game.art.room=="S09-hotel")
@@ -116,7 +138,7 @@ func _test() -> void:
 		assert(game.current.source=="J-lujiazui_tower" and game.walking)
 		assert(tower_target.is_equal_approx(Vector2(game.current.x,game.current.y)))
 		assert(not game.chapter.lujiazui_taxi.can_offer(game.chapter))
-	print("Shanghai Taxi: original painted taxi, 2D seated driver, curb timing, unchanged hotel spawn/departure, optional walk, ride and skip all passed.")
+	print("Shanghai Taxi: preserved Bund window, transparent cabin and active rain, live taxi dialogue and unchanged hotel drop; optional walk, ride and skip passed. Phone view: "+str(phone))
 	game._clear()
 	game.queue_free()
 	await create_timer(.7).timeout
@@ -136,11 +158,66 @@ func _settle() -> void:
 		await process_frame
 	assert(false,"Taxi fade did not complete")
 
-func _snap(key: String) -> void:
+func _alpha_at(image:Image,uv:Vector2) -> float:
+	return image.get_pixelv(Vector2i(Vector2(image.get_size())*uv)).a
+
+func _verify_pane(cabin:TextureRect) -> void:
+	if OS.get_environment("TAXI_CAPTURE").is_empty():return
+	var old_time:float=game.art.elapsed
+	game.art.set_process(false)
+	game.art.elapsed=3.8
+	game.art.queue_redraw()
+	var with_cab:=await _snap("required-cabin")
+	cabin.hide()
+	var no_cab:=await _snap("")
+	cabin.show()
+	game.art.elapsed=4.31
+	game.art.queue_redraw()
+	var later:=await _snap("rain-advanced")
+	var scale:=Vector2(with_cab.get_size())/Vector2(640,360)
+	var glass:=Rect2i(Vector2i(Vector2(260,88)*scale),Vector2i(Vector2(210,115)*scale))
+	var pane:=with_cab.get_region(glass).get_data()
+	assert(pane==no_cab.get_region(glass).get_data(),"Cabin repainted protected street/rain pixels")
+	assert(pane!=later.get_region(glass).get_data(),"Rain must still animate over the same street silhouette")
+	print("Clear windshield: ",glass.size.x*glass.size.y," equal raw pixels; rain changes across fixed clock samples.")
+	game.art.elapsed=old_time
+	game.art.set_process(true)
+
+func _activate(button:Button) -> void:
+	assert(is_instance_valid(button) and button.is_visible_in_tree())
+	if phone:
+		await _tap(button)
+	else:
+		assert(root.gui_get_focus_owner()==button)
+		await _key(KEY_ENTER)
+
+func _key(code:Key) -> void:
+	for down in [true,false]:
+		var event:=InputEventKey.new()
+		event.keycode=code
+		event.physical_keycode=code
+		event.pressed=down
+		root.push_input(event,true)
+		await process_frame
+
+func _tap(button:Button) -> void:
+	assert(button.visible and not button.disabled)
+	var at:=root.get_final_transform()*button.get_global_rect().get_center()
+	for down in [true,false]:
+		var event:=InputEventScreenTouch.new()
+		event.index=0
+		event.pressed=down
+		event.position=at
+		Input.parse_input_event(event)
+		Input.flush_buffered_events()
+		await process_frame
+
+func _snap(key: String) -> Image:
 	var output := OS.get_environment("TAXI_CAPTURE")
-	if output.is_empty():
-		return
+	if output.is_empty():return null
 	await process_frame
 	await RenderingServer.frame_post_draw
-	var file := output.path_join(key+".png")
-	assert(root.get_texture().get_image().save_png(file)==OK)
+	var image:=root.get_texture().get_image()
+	if not key.is_empty():
+		assert(image.save_png(output.path_join(key+".png"))==OK)
+	return image

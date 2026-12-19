@@ -1,9 +1,9 @@
 extends Node2D
-## Reuse the original painted taxi on three roads and the seated pixel layer inside.
+## Reuse the original painted taxi on three roads and the transparent cabin inside.
 const TRIP_LENGTH := 3.65
 const WHEEL_CONTACT := 72.0
 @onready var exterior: TextureRect = $TaxiExterior
-@onready var cabin: Node2D = $TaxiDriver
+@onready var cabin: TextureRect = $TaxiCabin
 var trip := false
 var trip_start := 0.0
 var pick := Vector2.ZERO
