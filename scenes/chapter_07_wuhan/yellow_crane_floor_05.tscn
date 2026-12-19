@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" path="res://assets/art/props/wuhan/bronze_lamp.png" id="16_vir7p"]
 [ext_resource type="Texture2D" path="res://assets/art/props/wuhan/porcelain_azalea.png" id="17_bepju"]
 [ext_resource type="Texture2D" path="res://assets/art/props/yellow_crane_terrace_medallion.png" id="CraneMedallion"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/story/he_xiangu_wuhan.svg" id="MsHe"]
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="GreyboxBubble"]
 [ext_resource type="Texture2D" path="res://assets/art/props/snake_hill_natural.png" id="HillProps"]
 [ext_resource type="Texture2D" path="res://assets/art/backgrounds/yellow_crane_overlook.png" id="LookoutLandscape"]
@@ -500,10 +501,8 @@ metadata/locations = PackedStringArray("Tower floor 5")
 
 [node name="Sprite" type="Sprite2D" parent="NPCs/white_gold_teacher" unique_id=430519628]
 position = Vector2(0, -26)
-scale = Vector2(0.546875, 0.546875)
-texture = ExtResource("Residents")
-region_enabled = true
-region_rect = Rect2(0, 2784, 64, 96)
+texture_filter = 1
+texture = ExtResource("MsHe")
 
 [node name="InteractionBubble" type="Node2D" parent="NPCs/white_gold_teacher" unique_id=134078176 instance=ExtResource("GreyboxBubble")]
 z_index = 30

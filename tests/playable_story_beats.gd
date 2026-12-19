@@ -161,7 +161,8 @@ func _run() -> void:
 				if phone:await tap(page,Vector2(230,130));await tap(page,Vector2(380,130))
 				else:await click_key(KEY_ENTER);await click_key(KEY_RIGHT);await click_key(KEY_ENTER)
 				await capture("photo-front");await finished(page)
-				check(page.photo_back and page.get_node("Photo/Back").visible,"Photo never flipped to the address")
+				check(page.photo_back and page.get_node("Photo/Back").visible,"Photo never flipped to the signed note")
+				check("passport" in page.get_node("Photo/Back").text and "Ms He" in page.get_node("Photo/Back").text,"No lead from the witness")
 		check(page.progress and page.confirm.visible,"No successful interaction "+room)
 		await capture(room);await finished(page)
 		check(not g.ui.has_node("PineStudy"),"Could not close "+room)
@@ -206,5 +207,23 @@ func _run() -> void:
 		g.chapter.enter("huangshan_summit",true)
 		g.art.feet=Vector2(g.current.x,g.current.y);g._interact()
 		check(not g.ui.has_node("PineStudy"),"Old finished checkpoint retroactively gated on sketch")
+	if not before:
+		# Independently seed the fair to its last resident, not the tower flag:
+		# the player must hear Bookseller Qiu place Ms He at the river windows.
+		change_scene_to_file("res://scenes/shared/journey.tscn");await scene_changed
+		g=current_scene;g._choose(0);g.stop=g.book.route.stops.size();g.chapter.game=g;g.chapter.active=true
+		var fair="dream_plaza_upper_gallery"
+		for item in Residents._rooms[fair]:
+			if not item.id.ends_with("bookshop_assistant.4"):
+				g.book.file.set_value(Residents.RECORDS,item.id,true)
+				Driver.completed_written_fixture(g.book,item.id)
+		await enter_at(fair,false)
+		check(g.chapter.resident.get("id","").ends_with("bookshop_assistant.4"),"Missing Bookseller Qiu on the playable route")
+		await use()
+		var heard:=false
+		for label in g.find_children("*","Control",true,false):
+			if (label is Label or label is RichTextLabel) and label.is_visible_in_tree() and "river windows" in label.text: heard=true
+		check(heard,"Bookseller’s confirmation not visible")
+		await capture("wuhan-bookfair-witness")
 	print("STORY STUDY ",("BASELINE" if before else "CHANGED")," ",("TOUCH" if phone else "DESKTOP")," ",("FAIL" if bad else "PASS"))
 	g._clear();g.queue_free();await create_timer(.4).timeout;quit(1 if bad else 0)

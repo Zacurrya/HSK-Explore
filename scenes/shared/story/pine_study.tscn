@@ -4,14 +4,14 @@
 [ext_resource type="Script" path="res://scripts/shared/story/field_ink.gd" id="Ink"]
 [ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="Font"]
 [ext_resource type="Texture2D" path="res://assets/art/props/wuhan_tower_overlook.png" id="Overlook"]
-[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/story/he_xiangu_wuhan.svg" id="MsHe"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/story/lin_tao.png" id="Tao"]
 [sub_resource type="AtlasTexture" id="Window"]
 atlas = ExtResource("Overlook")
 region = Rect2(120,0,185,64)
 [sub_resource type="AtlasTexture" id="Teacher"]
-atlas = ExtResource("Residents")
-region = Rect2(0,2784,64,70)
+atlas = ExtResource("MsHe")
+region = Rect2(0,0,36,41)
 [sub_resource type="AtlasTexture" id="TaoPhoto"]
 atlas = ExtResource("Tao")
 region = Rect2(0,0,128,140)
@@ -172,7 +172,7 @@ offset_top = 17
 offset_right = 354
 offset_bottom = 181
 theme_override_fonts/font = ExtResource("Font")
-theme_override_font_sizes/font_size = 19
+theme_override_font_sizes/font_size = 17
 theme_override_colors/font_color = Color(0.15,0.25,0.28,1)
 vertical_alignment = 1
 autowrap_mode = 2

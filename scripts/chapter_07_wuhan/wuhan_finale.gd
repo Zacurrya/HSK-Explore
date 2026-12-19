@@ -6,7 +6,8 @@ const DRAFT := "wuhan_tower_bookmark"
 const REPLAY := "wuhan_tower_replay"
 const VERSION := 2
 const STAGE := "yellow_crane_floor_05"
-const SPEAKER := "WHITE GOLD TEACHER"
+const SPEAKER := "MS HE"
+const REVEALED := "HE XIANGU"
 var rounds: Array = []
 var rules: Dictionary
 var game
@@ -88,9 +89,9 @@ func start(host, done: Callable) -> void:
 	if replaying:
 		# Old and new results stand; taking the new/repeat challenge is voluntary.
 		if _plan().is_empty():
-			game._note(SPEAKER,rules.already_complete,then)
+			game._note(REVEALED,rules.already_complete,then)
 		else:
-			_offer_frame(SPEAKER,rules.already_complete)
+			_offer_frame(REVEALED,rules.already_complete)
 			game._button("Resume review" if game.book.file.has_section(DRAFT) else "Try tower review",Rect2(118,286,166,33),_begin)
 			game._button("Continue",Rect2(342,286,166,33),_leave,true)
 		return
@@ -128,7 +129,7 @@ func _begin() -> void:
 		_finish()
 		return
 	var description: String = rules.resume if index>0 else (rules.ready if _full() else rules.short)
-	game._note(SPEAKER,description,_round.bind(index))
+	game._note(REVEALED if replaying else SPEAKER,rules.welcome if index==0 and not replaying else description,_round.bind(index))
 
 func _restore_saved(item: Variant) -> Array:
 	if not item is Array or item.size()<2 or not game.book.records.has(item[0]) or not game.book.words.has(item[0]): return []
@@ -208,7 +209,7 @@ func _finish() -> void:
 	if file.has_section(DRAFT): file.erase_section(DRAFT)
 	game.book.save()
 	var report := "%d/%d without hints. " % [correct,rounds.size()] if _full() else "Personal review: %d/%d without hints. " % [correct,rounds.size()]
-	game._note(SPEAKER,report+("Your first tower result is unchanged." if replaying else rules.complete),_leave)
+	game._note(REVEALED,report+("Your first tower result is unchanged." if replaying else rules.complete),_leave)
 
 func rehearse(host, level: int, done: Callable) -> void:
 	game=host

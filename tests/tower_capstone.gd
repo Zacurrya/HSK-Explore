@@ -60,6 +60,12 @@ func snap(id: String) -> void:
 	await RenderingServer.frame_post_draw
 	root.get_texture().get_image().save_png(OS.get_environment("TOWER_SHOTS").path_join(id+".png"))
 
+func visible_text(part:String) -> bool:
+	for node in game.ui.find_children("*","Control",true,false):
+		if (node is Label or node is RichTextLabel) and node.is_visible_in_tree() and part in node.text:
+			return true
+	return false
+
 func meet_teacher() -> void:
 	game.chapter.enter(TOWER,true)
 	game.art.feet=Vector2(game.current.x,game.current.y)
@@ -124,8 +130,19 @@ func _run() -> void:
 			if game.walking: break
 		assert(game.walking and book.attempts>prior and book.records.size()==known)
 		print("Rehearsed with ",id)
-	meet_teacher()
-	assert(button("Continue"))
+	# The person in Wen’s photograph must be recognizable at the river windows.
+	game.chapter.enter(TOWER,true)
+	game.art.feet=Vector2(game.current.x,game.current.y)
+	game.art._process(0)
+	var ms_he:Sprite2D=game.art.locations.current.get_node("NPCs/white_gold_teacher/Sprite")
+	var photo=preload("res://scenes/shared/story/pine_study.tscn").instantiate()
+	var face:AtlasTexture=photo.get_node("Photo/Print/Teacher").texture
+	assert(face.atlas==ms_he.texture and ms_he.texture.get_size()==Vector2(36,54))
+	photo.free()
+	await snap("00-witness-at-window")
+	game._interact()
+	assert(button("Continue") and visible_text("MS HE") and visible_text("passport slipped") and not visible_text("He Xiangu"))
+	await snap("00-witness-answer")
 	await press("Continue")
 	assert(boss._full() and boss.rounds.size()==15)
 	var before:int=book.attempts
@@ -171,6 +188,7 @@ func _run() -> void:
 	assert(book.file.get_value(boss.SAVE,"correct",0)==12 and book.file.get_value(boss.SAVE,"questions",0)==15)
 	assert(book.file.get_value(boss.SAVE,"format","")=="full" and book.file.get_value(boss.SAVE,"version",0)==2)
 	assert(not book.file.has_section(boss.DRAFT) and book.records.size()==known)
+	assert(visible_text("He Xiangu") and visible_text("Forbidden City"))
 	await snap("15-score")
 	# Completed v1 must bypass the new exam without writing a version-2 score or altering the onward flag.
 	book.file.erase_section(boss.SAVE)

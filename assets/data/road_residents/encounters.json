@@ -1732,7 +1732,7 @@
 				"大学",
 				"大学生"
 			],
-			"opening": "Wen sent you? I don't know the man in her photo. A bookseller at the Dream Plaza school fair has an album of old Wuhan. She might recognise the doorway.",
+			"opening": "Looking for Bookseller Qiu? Her bookstall is upstairs at the Dream Plaza fair. I don't know the man in your photo. Does your friend?",
 			"model": [
 				"你",
 				"认识",
@@ -2073,7 +2073,7 @@
 				"书",
 				"书店"
 			],
-			"opening": "You can read books in the reading corner. Which book would you like?",
+			"opening": "Wen sent you? I’m Qiu. Ms He left an album here; I keep it with the books people can read at the fair.",
 			"model": [
 				"一",
 				"本",
@@ -2128,14 +2128,14 @@
 			"teaches_rules": ["attributive-de", "close-relative-de"],
 			"room": "dream_plaza_upper_gallery",
 			"actor": "NPCs/bookshop_assistant",
-			"speaker": "Bookseller",
-			"objective": "Return a book to its owner",
+			"speaker": "Qiu Wen · Bookseller",
+			"objective": "Ask Bookseller Qiu about the photograph",
 			"targets": [
 				"书",
 				"字",
 				"的"
 			],
-			"opening": "Here’s the doorway from Wen’s photo, below Yellow Crane Tower. The album belongs to my friend. See her name inside the cover?",
+			"opening": "That’s my friend Ms He. She bound this album; see her name inside? She’s repairing its twin today, by the river windows at Yellow Crane Tower.",
 			"model": [
 				"这",
 				"是",
@@ -2156,8 +2156,8 @@
 				"书"
 			],
 			"recovery": true,
-			"lead": "The bookseller opens the cover. Someone has written a name inside.",
-			"reply_context": "The bookseller thinks the book is yours. Explain who owns it."
+			"lead": "Bookseller Qiu opens the album. Yellow thread holds the spine together; Ms He signed the endpaper.",
+			"reply_context": "A visitor thinks Bookseller Qiu owns the album. Take her part and explain whose book it is."
 		}
 	],
 	"dream_plaza_food_entertainment": [
