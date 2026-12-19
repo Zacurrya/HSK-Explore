@@ -9,6 +9,10 @@ Do not rename `journey` to another catch-all. The native `scenes/shared/journey.
 - Former `station_dining.gd` → `scripts/chapter_02_shanghai/hongqiao_dining.gd`: only Hongqiao owns the café, guest delivery and platform excursion. Moving the behavior to its one real caller makes more sense than putting another service in shared.
 - Both helper scripts, the dining script and their three UID sidecars moved unchanged. Only explicit resource paths changed. No forwarding copies, subclasses, autoloads or changes to room IDs were necessary.
 
+## Preview session boundary
+
+The menu/picker still launches the ordinary `scenes/shared/journey.tscn`. Its host owns the WordBook and marks that instance memory-only **before** applying the traveller or entering any room. The preview strip (`scripts/ui/scene_preview_session.gd`) resolves the picker entry, requests the appropriate existing room handler, checks the mounted world, and owns returning to the picker. It does not hold the host, write a save, or implement a lesson. Escape during a station shot still skips that shot before returning on the next Escape. Ordinary campaign and notebook entry never mount the strip.
+
 ## Next owners for the 34 remaining scripts
 
 Proposed boundaries, **not** directories already shipped. Keep existing feature folders when possible; don't create an empty scaffold or move everything at once.

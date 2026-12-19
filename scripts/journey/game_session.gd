@@ -1,8 +1,7 @@
 extends Node2D
 const PixelUI := preload("res://scripts/ui/pixel_ui.gd")
 const PreviewStrip := preload("res://scenes/ui/scene_preview_strip.tscn")
-const PreviewCatalog := preload("res://scripts/journey/scene_preview_catalog.gd")
-const PREVIEW_PICKER := "res://scenes/ui/scene_preview_picker.tscn"
+const PreviewSession := preload("res://scripts/ui/scene_preview_session.gd")
 const SentenceInput := preload("res://scripts/ui/sentence_input.gd")
 
 @export var starting_stop := 0
@@ -94,6 +93,7 @@ var review_location := "Tea Lane"
 var resume := false
 var arrival_chapter := 0
 var preview_entry: Array = []
+var preview_session: PreviewSession
 var review_active := false
 var feedback: PanelContainer
 signal book_closed
@@ -167,53 +167,31 @@ func _apply_saved_traveller() -> void:
 	art.traveller = Traveller.player_sheet(book.avatar,book.look)
 
 func _start_scene_preview() -> void:
-	# This instance loaded the current passport into its own ConfigFile. All
-	# subsequent changes go to that disposable object, never the campaign file.
+	# The host owns the book. Fence it before any preview setup can run a lesson.
 	book.memory_only = true
 	_apply_saved_traveller()
-	var mode: String = preview_entry[1]
-	var id: String = preview_entry[2]
 	art.face = 0
 	_music("night_gate")
-	match mode:
-		"arrival":
-			stop = book.route.stops.find_custom(func(entry): return entry.source==id)
-			if stop<0:
-				_preview_unavailable()
-				return
-			art.feet.x = Art.zone(id)*640+52
-			_enter()
-		"chapter", "airport":
-			if not chapter.stops.has(id):
-				_preview_unavailable()
-				return
-			stop = book.route.stops.size() if mode=="chapter" else book.route.stops.find_custom(func(entry): return entry.source=="S02-water")
-			chapter.game = self
-			chapter.active = true
-			chapter.enter(id)
-		"shop":
-			stop = book.route.stops.size()
-			hotel_journey.enter_night_shop()
-		_:
-			_preview_unavailable()
-			return
-	art.locations.sync_camera(art)
-	if not is_instance_valid(art.locations.current):
-		_preview_unavailable()
-		return
-	art.queue_redraw()
-	var strip := PreviewStrip.instantiate()
-	add_child(strip)
-	strip.get_node("Dock/SceneList").pressed.connect(_return_to_preview_picker)
-	if mode=="chapter" and id==chapter.PEARL_GATE.GATE:
-		chapter.preview_pearl_gate()
+	preview_session = PreviewStrip.instantiate()
+	add_child(preview_session)
+	preview_session.arrival_requested.connect(_enter_preview_arrival)
+	preview_session.chapter_requested.connect(_enter_preview_chapter)
+	preview_session.shop_requested.connect(_enter_preview_shop)
+	preview_session.launch(preview_entry, book.route.stops, art, chapter)
 
-func _preview_unavailable() -> void:
-	PreviewCatalog.notice = "This entrance is unavailable in this build."
-	call_deferred("_return_to_preview_picker")
+func _enter_preview_arrival(index: int) -> void:
+	stop = index
+	_enter()
 
-func _return_to_preview_picker() -> void:
-	get_tree().change_scene_to_file(PREVIEW_PICKER)
+func _enter_preview_chapter(index: int, id: String) -> void:
+	stop = index
+	chapter.game = self
+	chapter.active = true
+	chapter.enter(id)
+
+func _enter_preview_shop(index: int) -> void:
+	stop = index
+	hotel_journey.enter_night_shop()
 
 func _center() -> void:
 	position = ((get_viewport_rect().size - Vector2(640,360))/2).floor()
@@ -672,12 +650,9 @@ func _input(event: InputEvent) -> void:
 	if baggage_choice.handle_input(event):
 		get_viewport().set_input_as_handled()
 		return
-	if is_scene_preview() and event.is_action_pressed("ui_cancel"):
+	if is_instance_valid(preview_session) and event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
-		if is_instance_valid(chapter.station_arrival_view):
-			chapter.station_arrival_view.skip_shot()
-		else:
-			_return_to_preview_picker()
+		preview_session.cancel(chapter.station_arrival_view)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if walking and not fade.busy and event.is_action_pressed("ui_focus_next") and not get_viewport().gui_get_focus_owner():

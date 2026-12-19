@@ -72,6 +72,8 @@ func _test() -> void:
 	# Write actual sandbox progress and demonstrate that bytes cannot escape.
 	assert(live.book.records.has("水"))
 	live.book.learn("临时")
+	live.book.complete_encounter("test.scene_preview")
+	assert(live.book.encounter_completed("test.scene_preview"))
 	live.book.file.set_value("book","checkpoint","S07")
 	live.book.save()
 	assert(FileAccess.get_file_as_bytes(Book.SAVE) == immutable)
@@ -86,6 +88,14 @@ func _test() -> void:
 	assert(returned_list.get_item_rect(6).end.y <= returned_scroll.value+returned_scroll.page+1.0)
 
 	var journey := load("res://scenes/shared/journey.tscn") as PackedScene
+	await _check_entrances_and_return(journey, immutable)
+	if "--lifecycle-only" in OS.get_cmdline_user_args():
+		print("Preview lifecycle: PASS")
+		quit()
+		return
+	# Exhaustive chapter smoke tests below expect to begin in the picker.
+	current_scene.get_node("Menu/Buttons/Actions/ScenePreviewButton").pressed.emit()
+	await scene_changed
 	var count := 0
 	for group in Catalog.GROUPS:
 		for entry in group[1]:
@@ -168,4 +178,49 @@ func _test() -> void:
 			await scene_changed
 			assert(current_scene.scene_file_path==PICKER)
 			assert(current_scene.chapter.selected==group_index and current_scene.area.get_selected_items()[0]==i)
+	print("Scene preview: PASS (", count, " ordinary entrances plus draft picks)")
+	quit()
 
+func _check_entrances_and_return(journey: PackedScene, immutable: PackedByteArray) -> void:
+	for args in [
+		[["Jet bridge", "arrival", "S02"], "S02"],
+		[["Arrivals", "airport", "welcome"], "welcome"],
+		[["Shop", "shop", "convenience_store"], "convenience_store"],
+	]:
+		var trip = journey.instantiate()
+		trip.preview_entry = args[0]
+		change_scene_to_node(trip)
+		await scene_changed
+		assert(trip.book.memory_only and trip.walking)
+		assert(trip.get_node("ScenePreviewStrip").visible)
+		assert(trip.ui.is_visible_in_tree() and trip.art.locations.current != null)
+		match args[0][1]:
+			"arrival": assert(trip.current.source == args[1])
+			"airport": assert(trip.chapter.active and trip.chapter.stage == args[1])
+			"shop": assert(trip.art.room == args[1])
+		assert(FileAccess.get_file_as_bytes(Book.SAVE) == immutable)
+		var escape := InputEventKey.new()
+		escape.keycode = KEY_ESCAPE
+		escape.pressed = true
+		root.push_input(escape)
+		await scene_changed
+		assert(current_scene.scene_file_path == PICKER)
+		assert(not current_scene.get_node("%Identity").text.is_empty())
+		assert(FileAccess.get_file_as_bytes(Book.SAVE) == immutable)
+
+	# An unavailable target must leave the host and report via the picker,
+	# without falling through to new-game startup or persisting a stop.
+	var unavailable = journey.instantiate()
+	unavailable.preview_entry = ["Missing destination", "chapter", "not_a_route_id"]
+	change_scene_to_node(unavailable)
+	for frame in 12:
+		await process_frame
+		if current_scene != null and current_scene.scene_file_path == PICKER and "unavailable" in current_scene.summary.text:
+			break
+	assert(current_scene.scene_file_path == PICKER and "unavailable" in current_scene.summary.text)
+	current_scene.get_node("%Back").pressed.emit()
+	await scene_changed
+	assert(current_scene.scene_file_path == MENU and current_scene.continue_button.visible)
+	assert(not current_scene.book.memory_only and not current_scene.book.encounter_completed("test.scene_preview"))
+	assert(not current_scene.book.records.has("临时"))
+	assert(FileAccess.get_file_as_bytes(Book.SAVE) == immutable)

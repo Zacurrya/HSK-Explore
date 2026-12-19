@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/ui/scene_preview_session.gd" id="PreviewSession"]
+
 [sub_resource type="StyleBoxFlat" id="PreviewBadge"]
 bg_color = Color(0.08,0.13,0.21,0.95)
 content_margin_left = 7.0
@@ -11,6 +13,7 @@ border_color = Color(0.85,0.67,0.45,1)
 
 [node name="ScenePreviewStrip" type="CanvasLayer"]
 layer = 45
+script = ExtResource("PreviewSession")
 
 [node name="Dock" type="HBoxContainer" parent="."]
 anchors_preset = 1
