@@ -1,4 +1,5 @@
 extends Control
+const DialogueData := preload("res://scripts/journey/dialogue_catalog.gd")
 ## Actions take place before the corresponding word practice. They never grade language.
 var kind: String
 var copy: Dictionary
@@ -24,7 +25,7 @@ const ROWS := [5, 6, 2]
 func begin(game, activity:String, next:Callable) -> void:
 	kind = activity
 	done = next
-	copy = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/chapter_04_hangzhou/activities.json"))[kind]
+	copy = DialogueData.document("chapter_04_hangzhou/activities")[kind]
 	get_node(kind).show()
 	game._panel(Rect2(86,12,468,40),false)
 	game._label(copy.goal,Rect2(92,18,456,28),14,game.GOLD)

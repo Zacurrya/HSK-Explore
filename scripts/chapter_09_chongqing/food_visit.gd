@@ -1,4 +1,5 @@
 extends RefCounted
+const DialogueData := preload("res://scripts/journey/dialogue_catalog.gd")
 ## Draft-scoped encounters. The host owns entering scenes, travel, HUD and global word records.
 const SAVE := "chongqing_food_draft"
 const MINT := Color("#9ce6d8")
@@ -134,17 +135,17 @@ func interact(game, id: String, done: Callable) -> bool:
 	match id:
 		"confirm_levels":
 			if completed(game,id):
-				game._note("XIAO HE","You know both ways now. The food lane is just off the lower landing.",done)
+				game._note("XIAO HE",DialogueData.text_line("line/chapter_09_chongqing/food_visit/interact/you_know_both_ways_now_3cb5a03c"),done)
 			else:
 				_direction_primer(game,done)
 		"food_vendor":
-			game._note("SNACK VENDOR","Look for 火锅 (huǒ guō, hotpot) on the red sign. That’s Auntie Zhou’s family place. You can smell the chilli oil from here.",done)
+			game._note("SNACK VENDOR",DialogueData.text_line("line/chapter_09_chongqing/food_visit/interact/look_for_hu_gu_hotpot_f23294d4"),done)
 		"hotpot_seat":
 			if not completed(game,"serve_two_tables"):return false
 			_share_pot(game,0,done)
 		"cook_listen_order":
 			if completed(game,id):
-				game._note("AUNTIE ZHOU","The tofu skin is ready. Listen closely before bringing each table its plates.",done)
+				game._note("AUNTIE ZHOU",DialogueData.text_line("line/chapter_09_chongqing/food_visit/interact/the_tofu_skin_is_ready_9fad05a1"),done)
 			else:
 				var intro := "The supper order! You’ve saved me a trip." if completed(game,"take_list") else "Hungry? Pull up a stool. I’m one pair of hands short."
 				game._note("AUNTIE ZHOU",intro+" That’s 豆皮 (dòu pí), tofu skin. Listen for how many portions each table wants.",
@@ -176,7 +177,7 @@ func interact(game, id: String, done: Callable) -> bool:
 
 func _direction_primer(game, done: Callable) -> void:
 	# The geometric prompt is on the lower stairs, where both levels are visible.
-	game._note("XIAO HE","This is the lower landing. Hear how we describe following the stairs down, then back up.",
+	game._note("XIAO HE",DialogueData.text_line("line/chapter_09_chongqing/food_visit/_direction_primer/this_is_the_lower_landing_77b1e64c"),
 		_teach.bind(game,"down",_teach.bind(game,"up",_route_questions.bind(game,0,done))))
 
 func _route_questions(game, step: int, done: Callable) -> void:
@@ -241,7 +242,7 @@ func _cook_recall(game, done: Callable, retry := false) -> void:
 		var phrase: Array = PHRASES["one" if is_one else "two"]
 		var choice: Button = game._button(phrase[0],Rect2(106+index*218,261,196,45),func():
 			if is_one:
-				game._note("AUNTIE ZHOU","One portion for you. Now listen for what the two tables ordered.",
+				game._note("AUNTIE ZHOU",DialogueData.text_line("line/chapter_09_chongqing/food_visit/_cook_recall/one_portion_for_you_now_4e203e25"),
 					_finish.bind(game,"cook_listen_order",done))
 			else:
 				_cook_recall(game,done,true)
@@ -256,10 +257,10 @@ func _serve_table(game, done: Callable, right_first := false) -> void:
 		game._note("YOUR ORDER",service_hint(game),done)
 		return
 	if not completed(game,"cook_listen_order"):
-		game._note("DINNER GUEST","Auntie Zhou will show you how we order. She’s at the counter.",done)
+		game._note("DINNER GUEST",DialogueData.text_line("line/chapter_09_chongqing/food_visit/_serve_table/auntie_zhou_will_show_you_f92f4941"),done)
 		return
 	if completed(game,"serve_two_tables"):
-		game._note("DINNER GUEST","Both orders landed at the right tables. Thanks for helping out!",done)
+		game._note("DINNER GUEST",DialogueData.text_line("line/chapter_09_chongqing/food_visit/_serve_table/both_orders_landed_at_the_aa4fe7ff"),done)
 		return
 	if right_first or completed(game,"table_one"):
 		_check_phrase(game,"Listen to the guest at the right table. What should you bring?","one",["One portion","Two portions"],0,
@@ -282,17 +283,17 @@ func _served(game, table: String, done: Callable) -> void:
 	game.book.save()
 	sync_servings(game)
 	if table=="table_one" and not both:
-		game._note("LEFT TABLE","That’s ours. There’s another order across the aisle.",done)
+		game._note("LEFT TABLE",DialogueData.text_line("line/chapter_09_chongqing/food_visit/_served/that_s_ours_there_s_1749b067"),done)
 	else:
 		done.call()
 
 func _offer_guide(game, done: Callable) -> void:
 	var guide := game.art.locations.current.get_node_or_null("NPCs/Guide") as Node2D
 	if guide==null or guide.has_meta("walked_this_visit"):
-		game._note("XIAO HE","It’s the shop up the little stone steps, under the red awning.",done)
+		game._note("XIAO HE",DialogueData.text_line("line/chapter_09_chongqing/food_visit/_offer_guide/it_s_the_shop_up_b0d45352"),done)
 		return
 	game._clear()
-	game._frame("XIAO HE","Want me to show you where Auntie Zhou is cooking?")
+	game._frame("XIAO HE",DialogueData.text_line("line/chapter_09_chongqing/food_visit/_offer_guide/want_me_to_show_you_f52e22c5"))
 	game.chat_primary = game._button("Walk together",Rect2(342,290,155,32),func():
 		guide.set_meta("walked_this_visit",true)
 		var destination: Vector2 = game.art.locations.point("EncounterAnchors/guide_end",Vector2(688,357))

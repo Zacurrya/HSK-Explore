@@ -1,4 +1,5 @@
 extends RefCounted
+const DialogueData := preload("res://scripts/journey/dialogue_catalog.gd")
 ## A voluntary market order and a separate grower's outing. The shop is never a shortcut through the story.
 const CITY := "day_pingjiang"
 const FARM := "day_suzhou_dongshan"
@@ -10,7 +11,7 @@ const TRAVEL := preload("res://scenes/chapter_03_suzhou/parts/dongshan_bus.tscn"
 const EMPTY := preload("res://assets/art/props/suzhou/fruit/empty.png")
 const PACKED := preload("res://assets/art/props/suzhou/fruit/packed.png")
 const HARVESTED := preload("res://assets/art/props/suzhou/fruit/harvested.png")
-var lines: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/chapter_03_suzhou/fruit_run.json"))
+var lines: Dictionary = DialogueData.document("chapter_03_suzhou/fruit_run")
 
 func done(game, key: String) -> bool:
 	return game.book.encounter_completed(PREFIX + key)

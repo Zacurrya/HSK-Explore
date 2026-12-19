@@ -28,7 +28,7 @@ func _run() -> void:
 					assert(book.words.has(word),"Missing playable dictionary entry: "+word)
 					covered[word] = true
 	assert(covered.size()==37, str(covered.size()))
-	var route: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/moped_journey.json"))
+	var route: Dictionary = Catalog.document("moped_journey")
 	assert(route.road_wuhan.next=="optics_valley_pedestrian_street")
 	assert(route.yellow_crane_floor_05.final_hsk1)
 	assert(not ResourceLoader.exists("res://scenes/chapter_07_wuhan/wuhan_campus.tscn"))

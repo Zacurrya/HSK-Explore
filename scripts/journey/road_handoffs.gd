@@ -1,7 +1,8 @@
 extends RefCounted
+const DialogueData := preload("res://scripts/journey/dialogue_catalog.gd")
 ## Choose a story lead from the real unfinished queue rather than assuming every
 ## player sees the same neighbour next. Read-only, including on migrated saves.
-const LANDINGS := "res://assets/data/road_residents/departures.json"
+const LANDINGS := "road_residents/departures"
 static var _landings:Dictionary={}
 
 static func clue(book, item:Dictionary) -> String:
@@ -13,5 +14,5 @@ static func clue(book, item:Dictionary) -> String:
 	return departure(item.room)
 
 static func departure(room:String) -> String:
-	if _landings.is_empty():_landings=JSON.parse_string(FileAccess.get_file_as_string(LANDINGS))
+	if _landings.is_empty():_landings=DialogueData.document(LANDINGS)
 	return String(_landings.get(room,""))

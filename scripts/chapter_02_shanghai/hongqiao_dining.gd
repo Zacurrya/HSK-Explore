@@ -1,4 +1,5 @@
 extends RefCounted
+const DialogueData := preload("res://scripts/journey/dialogue_catalog.gd")
 ## Optional excursions keep the active train objective and its checkpoint intact.
 const ROOMS := ["day_dining","day_coffee","day_tea"]
 const STAIRS := ["West","East"]
@@ -8,7 +9,7 @@ const CUP_READY_FLAG := "hongqiao_guest_coffee_ready"
 const PASSENGER := "NPCs/SleepingPassenger"
 var carrying_coffee := false
 var rail_objective: Dictionary
-var content: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/chapter_02_shanghai/hongqiao.json")).dining
+var content: Dictionary = DialogueData.document("chapter_02_shanghai/hongqiao").dining
 
 func nearby(a) -> String:
 	if a.room in ["day_rail","day_dining"]:

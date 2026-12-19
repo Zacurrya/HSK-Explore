@@ -1,4 +1,5 @@
 extends RefCounted
+const DialogueData := preload("res://scripts/journey/dialogue_catalog.gd")
 ## Introductions never count as successful recalls. Only the first attempt counts.
 signal prompt_graded(id: int, independently_correct: bool)
 const SAVE := "user://pudong_words.cfg"
@@ -21,7 +22,7 @@ var memory_only := false
 
 func _init() -> void:
 	for source in ["chapter_01_arrival/pudong","vocabulary","language","neighbours","services","chapter_01_arrival/arrival_route","counters","hanzi_lessons","vocab_icons"]:
-		var section: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/%s.json" % source))
+		var section: Dictionary = DialogueData.document(source) if DialogueData.has_document(source) else JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/%s.json" % source))
 		route.merge(section)
 	route.parts = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/word_parts.json"))
 	var act: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/curriculum_act1.json"))

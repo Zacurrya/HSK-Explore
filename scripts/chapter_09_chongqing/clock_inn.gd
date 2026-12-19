@@ -1,11 +1,12 @@
 extends RefCounted
+const DialogueData := preload("res://scripts/journey/dialogue_catalog.gd")
 ## Draft narrative state lives exactly as long as the preview, never in the campaign.
 const LOBBY := "cq_inn_lobby"
 const ROOM := "cq_clock_room"
 const LANE := "cq_bayi_lane"
 enum Stay { VISITOR, CHECKED_IN, MORNING, CHECKED_OUT, CARRYING, SHARED, EVENING }
 var stage := Stay.VISITOR
-var text: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/chapter_09_chongqing/clock_inn.json"))
+var text: Dictionary = DialogueData.document("chapter_09_chongqing/clock_inn")
 
 func arrive(game) -> void:
 	if game.art.room=="cq_jiefangbei" and stage>=Stay.CHECKED_OUT:

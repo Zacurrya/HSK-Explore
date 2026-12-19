@@ -1,9 +1,10 @@
 extends RefCounted
+const DialogueData := preload("res://scripts/journey/dialogue_catalog.gd")
 const Lessons := preload("res://scripts/ui/lesson_cards.gd")
 const SAVE := "visited_suzhou"
 const WUMEN := "wumen_bridge"
 const AFTERGLOW := "wumen_afterglow"
-var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/chapter_03_suzhou/suzhou.json"))
+var data: Dictionary = DialogueData.document("chapter_03_suzhou/suzhou")
 var quiz := preload("res://scripts/chapter_03_suzhou/suzhou_recall.gd").new()
 var game
 var view: Node2D

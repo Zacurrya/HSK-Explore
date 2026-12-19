@@ -1,4 +1,5 @@
 extends "res://tests/chongqing_table_order.gd"
+const DialogueData := preload("res://scripts/journey/dialogue_catalog.gd")
 ## Re-enter the actual crossing at the fruit seller after the courier's lesson.
 func run() -> void:
 	if OS.get_environment("PUDONG_TEST")!="1" or FileAccess.file_exists(SAVE):quit(2);return
@@ -9,7 +10,7 @@ func run() -> void:
 	var area:="cq_jiaochangkou_upper"
 	var seed:=ConfigFile.new()
 	seed.set_value("onward_journey","ch9",{"room":area,"spawn":"from_shibati"})
-	var rows:Array=JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/road_residents/encounters.json"))[area]
+	var rows:Array=DialogueData.document("road_residents/encounters")[area]
 	seed.set_value("road_residents_v1",rows[0].id,true)
 	for row in rows.slice(0,2):
 		for task in preload("res://scripts/journey/classic_written_route.gd").tasks_for(row.id):

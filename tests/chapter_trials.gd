@@ -1,4 +1,5 @@
 extends SceneTree
+const DialogueData := preload("res://scripts/journey/dialogue_catalog.gd")
 ## Real native road encounters; never run with a player's save. Standalone
 ## riverside handoff is also exercised by onward_campaign.gd.
 const Frames := preload("res://scripts/journey/chapter_trial_frames.gd")
@@ -40,7 +41,7 @@ func shoot(id: String) -> void:
 	assert(root.get_texture().get_image().save_png(dir.path_join(id+".png"))==OK)
 
 func practise(book, stage: String, record := true) -> void:
-	var authored: Array=JSON.parse_string(FileAccess.get_file_as_string(Frames.DIRECTORY+stage+".json"))
+	var authored: Array=DialogueData.document(Frames.DIRECTORY+stage)
 	for entry:Dictionary in authored:
 		var lesson=Resident.sentence_source(entry.room,entry.lesson)
 		assert(not lesson.is_empty())

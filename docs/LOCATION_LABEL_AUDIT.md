@@ -18,7 +18,7 @@ unchanged. The names are based on [Shanghai's official account of the six
 garden areas](https://www.shwm.gov.cn/TrueCMS/shwmw/wmyw/content/00f4b481-2ab5-48fb-a61f-30595576c96b.html).
 [Yuyuan's municipal account](https://www.shanghai.gov.cn/nw4411/20250809/d6fa49c8960f450397cb9805212e24e0.html) uses 穿云龙墙 for the ornamented wall; [the district's garden notes](https://yptimes.shyp.gov.cn/html/2013-08/06/content_7_7.htm) name 大假山 and 玉玲珑.
 
-`assets/data/chapter_02_shanghai/cultural_npcs.json` uses the existing optional
+`assets/data/chapter_02_shanghai/dialogue.json` (record `table/chapter_02_shanghai/cultural_npcs`) uses the existing optional
 facts `shanghai.fact.{garden_origin,rockery,dragon_wall,jade_rock,wanhua,dianchun,inner_garden}`
 to show one relevant name. Each remains a single white-bubble reading, no
 new word records, lessons, tour stops, recall prompts or new unlocks.

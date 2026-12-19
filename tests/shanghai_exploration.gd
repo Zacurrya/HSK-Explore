@@ -1,7 +1,8 @@
 extends SceneTree
+const DialogueData := preload("res://scripts/journey/dialogue_catalog.gd")
 ## Native collision paths and the actual chapter's ticket/lift/deck transitions.
 const Host := preload("res://scripts/journey/location_host.gd")
-const ROUTES := "res://assets/data/chapter_routes.json"
+const ROUTES := "chapter_routes"
 
 func _initialize() -> void:
 	call_deferred("_test")
@@ -25,7 +26,7 @@ func walk(host, from: Vector2, to: Vector2) -> void:
 	print(host.current_key," ",from," -> ",to,": ",path.size()," waypoints")
 
 func _test() -> void:
-	var routes: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(ROUTES))
+	var routes: Dictionary = DialogueData.document(ROUTES)
 	var host := Host.new()
 	root.add_child(host)
 	host.select("day_garden","pond")

@@ -212,4 +212,4 @@ for key,n,city,room,next_id,walk,verb,park,gate,onward in DATA:
  data=dict(area='arrival_'+key,room=room,chapter=n,objective='Pull into the marked bay',park_goal='Pull into the marked bay and park',walk_goal=walk,enter_verb=verb,target=[park,224 if key=='liziba' else 309],next=next_id,arrival='SpawnPoints/Arrival',marker='Objectives/ParkMoped',road=True,beats=[])
  if onward:data['onward']=onward
  route['arrival_'+key]=data
-p=out/'assets/data/city_arrivals.json';p.parent.mkdir(parents=True);p.write_text(json.dumps(route,indent=2,ensure_ascii=False)+'\n')
+p=out/'city_arrivals_dialogue_candidate.json';p.write_text(json.dumps({'id':'table/city_arrivals','kind':'table','status':'active','data':route},indent=2,ensure_ascii=False)+'\n')

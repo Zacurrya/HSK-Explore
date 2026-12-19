@@ -1,9 +1,10 @@
 extends RefCounted
+const DialogueData := preload("res://scripts/journey/dialogue_catalog.gd")
 ## One optional invitation; the existing forest bay and Liziba arrival own the vehicles.
 const SECTION := "zjj_mei_bike_trip"
 const BAY := "zjj_mei_bikes"
 const LIZIBA := "arrival_liziba"
-static var copy: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/chapter_08_zhangjiajie/mei_ride.json"))
+static var copy: Dictionary = DialogueData.document("chapter_08_zhangjiajie/mei_ride")
 
 static func phase(book) -> String:
 	return String(book.file.get_value(SECTION,"phase","")) if not book.memory_only else ""

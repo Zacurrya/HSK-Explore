@@ -1,4 +1,5 @@
 extends Node2D
+const DialogueData := preload("res://scripts/journey/dialogue_catalog.gd")
 ## Flight with a fading chapter heading. Skip or finish transitions through a fade.
 
 const VIEW_SIZE := Vector2(640, 360)
@@ -43,7 +44,7 @@ func _ready() -> void:
 	music.play()
 	engine.stream = _engine_loop()
 	engine.play()
-	var route: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/chapter_01_arrival/pudong.json"))
+	var route: Dictionary = DialogueData.document("chapter_01_arrival/pudong")
 	$HUD/Heading/Chapter.text = ("Chapter 1  ·  "+route.chapter_title).to_upper()
 	$HUD/Skip.pressed.connect(_finish_flight)
 	fade_rect.modulate.a = 1.0

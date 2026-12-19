@@ -1,9 +1,10 @@
 extends Control
+const DialogueData := preload("res://scripts/journey/dialogue_catalog.gd")
 ## Native foreground actors on three authored, original location plates. Bidirectional
 ## films do not write story state. All locomotion/checkpoint changes stay with Journey.
 signal finished
 @export_enum("Riverfront taxi", "Metro Line 2", "Snake Hill taxi") var leg := 0
-var copy: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/chapter_07_wuhan/district_rides.json"))
+var copy: Dictionary = DialogueData.document("chapter_07_wuhan/district_rides")
 const TO := ["optics_valley_pedestrian_street","dream_plaza_ground_floor","yellow_crane_approach"]
 const CARS := [preload("res://assets/art/vehicles/wuchang_cab.png"),preload("res://assets/art/cinematics/wuhan/line2_car.png")]
 const SECONDS := 6.4

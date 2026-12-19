@@ -9,7 +9,7 @@ Courier” tells the player nothing about why the courier matters.
 
 - The 116 authored resident encounters in 38 rooms have individual goals and
   short English observations (`lead`) in
-  `assets/data/road_residents/encounters.json`. The observations don't announce
+  `assets/data/shared/dialogue.json` (record `table/road_residents/encounters`). The observations don't announce
   a new Mandarin word or reveal a tested answer. The clue for an already
   cleared or unnecessary recovery conversation must not be presented.
 - `road_handoffs.gd` selects the next *actual* unfinished turn in the same

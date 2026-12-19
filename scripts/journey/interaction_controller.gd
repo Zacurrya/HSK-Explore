@@ -217,12 +217,12 @@ func _interact() -> void:
 		game.chapter.interact()
 		return
 	if _near_janitor():
-		game._note("Housekeeper","你好！ I'm cleaning the rooms. Before you go, do you remember how to say thank you?",func():
+		game._note("Housekeeper",Dialogue.text_line("line/chapter_02_shanghai/interaction_controller/_interact/i_m_cleaning_the_rooms_944e1bc1"),func():
 			if game.book.records.has("谢谢"):
-				game._recall("谢谢","How do you say thank you?",func():
-					game._note("Housekeeper","不客气！ You're welcome. Enjoy your stay!",game._return_to_place))
+				game._recall("谢谢",Dialogue.text_line("line/chapter_02_shanghai/interaction_controller/_interact/how_do_you_say_thank_d712e5ec"),func():
+					game._note("Housekeeper",Dialogue.text_line("line/chapter_02_shanghai/interaction_controller/_interact/you_re_welcome_enjoy_your_1c846ffb"),game._return_to_place))
 			else:
-				game._note("Housekeeper","谢谢 means thank you.",game._return_to_place))
+				game._note("Housekeeper",Dialogue.text_line("line/chapter_02_shanghai/interaction_controller/_interact/means_thank_you_e7259c56"),game._return_to_place))
 		return
 	# Required promenade objectives must take precedence over optional encounters.
 	if game.chapter.active and game.art.room == "day_bund" and game.art.feet.distance_to(Vector2(game.current.x,game.current.y)) < 60:

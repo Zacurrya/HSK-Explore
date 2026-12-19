@@ -1,9 +1,10 @@
 extends RefCounted
+const DialogueData := preload("res://scripts/journey/dialogue_catalog.gd")
 const ObjectiveCard := preload("res://scripts/ui/objective_card.gd")
 ## A slow, forgiving follow ride. Static geometry and guide path come from Godot.
 const STAGE := "suzhou_noodle_alley"
 const ROOM := "day_suzhou_noodle_alley"
-const DATA := "res://assets/data/chapter_03_suzhou/noodle_alley.json"
+const DATA := "chapter_03_suzhou/noodle_alley"
 const Caption := preload("res://scenes/chapter_03_suzhou/parts/cycle_caption.tscn")
 const Ruby := preload("res://scripts/ui/pinyin_line.gd")
 const LINES := {
@@ -24,7 +25,7 @@ var heard := {}
 var aside := -1
 var remaining := 0.0
 var caption: Panel
-var content: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DATA))
+var content: Dictionary = DialogueData.document(DATA)
 var course := Curve2D.new()
 var corners: Array[float] = []
 var lead := 0.0

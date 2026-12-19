@@ -1,4 +1,5 @@
 extends RefCounted
+const DialogueData := preload("res://scripts/journey/dialogue_catalog.gd")
 ## Local station services. The PIN is a memory exercise, never a mastery score.
 const CAB_ROLL_SECONDS := 2.45
 const CURB_MARKER := "Objectives/TaxiPickup"
@@ -80,7 +81,7 @@ func _toggle(g) -> void:
 	g.book.save()
 	g.art.picked = not store
 	Sound.play("gate")
-	g._note("LOCKER A12","Suitcase stored. Return here to collect it." if store else "Unlocked. I have my suitcase again.",g.chapter.hud)
+	g._note("LOCKER A12",DialogueData.text_line("line/chapter_03_suzhou/station_arrival/_toggle/suitcase_stored_return_here_to_b2e52baa") if store else DialogueData.text_line("line/chapter_03_suzhou/station_arrival/_toggle/unlocked_i_have_my_suitcase_4a8b4476"),g.chapter.hud)
 
 # Hold the called car at the scene-authored curb until the player boards.
 # A request is local to this visit; chapter entry resets day.pose.

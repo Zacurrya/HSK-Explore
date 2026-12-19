@@ -1,4 +1,5 @@
 extends RefCounted
+const DialogueData := preload("res://scripts/journey/dialogue_catalog.gd")
 
 const SHEET := preload("res://assets/art/props/hongqiao.png")
 const GOLD := Color("#ffda63")
@@ -9,7 +10,7 @@ var passengers: Array = []
 const DEST := ["NANJING","HANGZHOU","WUXI","BEIJING","HEFEI","BEIJING","NANJING","SUZHOU","WUXI","WUHAN"]
 var dining := preload("res://scripts/chapter_02_shanghai/hongqiao_dining.gd").new()
 const WIDTH := {"day_dining":1280,"day_transfer":1024,"day_rail":3584,"day_rail_platform":1792}
-var visitors: Array = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/chapter_02_shanghai/hongqiao.json")).visitors
+var visitors: Array = DialogueData.document("chapter_02_shanghai/hongqiao").visitors
 var blocks: Array[Rect2] = []
 
 func _init() -> void:

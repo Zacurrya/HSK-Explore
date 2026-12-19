@@ -5,11 +5,12 @@ from collections import Counter
 import hashlib
 import json
 from pathlib import Path
+from dialogue_data import read_data
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "assets/data/road_residents"
-def read(name): return json.loads((DATA / (name + ".json")).read_text())
+def read(name): return read_data("road_residents/" + name)
 def digest(values): return hashlib.sha256("\n".join(sorted(values)).encode()).hexdigest()
 
 def verify_pdf(path, words, forms):

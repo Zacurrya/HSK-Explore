@@ -1,4 +1,5 @@
 extends RefCounted
+const DialogueData := preload("res://scripts/journey/dialogue_catalog.gd")
 const Suitcase := preload("res://scripts/characters/suitcase_style.gd")
 const SentenceInput := preload("res://scripts/ui/sentence_input.gd")
 const ObjectiveCard := preload("res://scripts/ui/objective_card.gd")
@@ -147,10 +148,10 @@ static func interact(game) -> bool:
 			game.book.file.set_value(GROUP,"luggage",true)
 			game.book.save()
 			game.art.picked = true
-			game._note("","That’s mine. The wheels rattle across the join in the floor.",game.chapter.hud)
+			game._note("",DialogueData.text_line("line/chapter_03_suzhou/express_trip/interact/that_s_mine_the_wheels_2ff95b63"),game.chapter.hud)
 		"PlatformDoor":
 			if not baggage(game):
-				game._note("","My suitcase is still on the rack. I should grab it before getting off.",game.chapter.hud)
+				game._note("",DialogueData.text_line("line/chapter_03_suzhou/express_trip/interact/my_suitcase_is_still_on_b68dc71f"),game.chapter.hud)
 			else:
 				game.art.picked = false
 				# Keep the original 桥 lesson, conditional apology and Hanzi beat.
@@ -197,15 +198,15 @@ static func knows(game, words: Array) -> bool:
 
 static func family(game) -> void:
 	if status(game,"meal_delivered"):
-		game._note("Mum","Perfect timing. Look, the canals are already getting wider. Suzhou won’t be long now.",game.chapter.hud)
+		game._note("Mum",DialogueData.text_line("line/chapter_03_suzhou/express_trip/family/perfect_timing_look_the_canals_059a9297"),game.chapter.hud)
 	elif status(game,"tray_ready"):
 		remember(game,"meal_delivered")
 		game.art.locations.current.get_node("Environment/OrderTray").visible = true
-		game._note("Mum","The roll’s for her and the water’s mine. Thank you! There’s room at our table if you’d like to stay.",game.chapter.hud)
+		game._note("Mum",DialogueData.text_line("line/chapter_03_suzhou/express_trip/family/the_roll_s_for_her_e136c652"),game.chapter.hud)
 	elif status(game,"family_asked"):
-		game._note("Mum","A roll for my daughter, a bottle of water for me. The counter’s just across the aisle.",game.chapter.hud)
+		game._note("Mum",DialogueData.text_line("line/chapter_03_suzhou/express_trip/family/a_roll_for_my_daughter_b659ffc8"),game.chapter.hud)
 	else:
-		game._note("Mum","Are you going to the counter? My daughter’s finally settled by the window. Could you bring us something to eat and drink?",func():
+		game._note("Mum",DialogueData.text_line("line/chapter_03_suzhou/express_trip/family/are_you_going_to_the_034e4e6d"),func():
 			var accept := func():
 				remember(game,"family_asked")
 				game.chapter.hud()
@@ -215,31 +216,31 @@ static func family(game) -> void:
 					["line","MUM",["我","要","水","，","谢谢","。"],"I · want · water / thank you","I’d like water, thank you."]
 				],0,accept)
 			else:
-				game._note("Mum","A roll for my daughter and a bottle of water for me, please.",accept))
+				game._note("Mum",DialogueData.text_line("line/chapter_03_suzhou/express_trip/family/a_roll_for_my_daughter_d40fa6d6"),accept))
 
 static func order(game) -> void:
 	if status(game,"tray_ready"):
-		game._note("Attendant","All sorted at the window table. The gangway back to your bag is behind you." if status(game,"meal_delivered") else "Their order is on your tray. The window table is on your right.",game.chapter.hud)
+		game._note("Attendant",DialogueData.text_line("line/chapter_03_suzhou/express_trip/order/all_sorted_at_the_window_03132bae") if status(game,"meal_delivered") else DialogueData.text_line("line/chapter_03_suzhou/express_trip/order/their_order_is_on_your_23842062"),game.chapter.hud)
 		return
 	if status(game,"family_asked"):
 		var ready := func():
 			remember(game,"served")
 			remember(game,"served_drink")
 			remember(game,"tray_ready")
-			game._note("Attendant","One roll in the paper bag and a bottle beside it. Mind the tray as you cross the aisle.",game.chapter.hud)
+			game._note("Attendant",DialogueData.text_line("line/chapter_03_suzhou/express_trip/order/one_roll_in_the_paper_f634b943"),game.chapter.hud)
 		if knows(game,["她","我","要","面包","水"]):
-			game._note("Attendant","I’ve got their tray. First, tell me what her daughter wants.",func():
+			game._note("Attendant",DialogueData.text_line("line/chapter_03_suzhou/express_trip/order/i_ve_got_their_tray_ca27d2fa"),func():
 				family_sentence(game,ready))
 		else:
-			game._note("Attendant","I’ve put the roll and the water together for them.",ready)
+			game._note("Attendant",DialogueData.text_line("line/chapter_03_suzhou/express_trip/order/i_ve_put_the_roll_fe4920c4"),ready)
 		return
 	# Solo customers and older saves keep their available service. Never sell
 	# the same order twice. Helping the family remains completely optional.
 	if status(game,"served_drink"):
-		game._note("Attendant","Your order’s complete. There’s a free table just past the counter.",game.chapter.hud)
+		game._note("Attendant",DialogueData.text_line("line/chapter_03_suzhou/express_trip/order/your_order_s_complete_there_35c07899"),game.chapter.hud)
 		return
 	if not knows(game,["面包","水"]):
-		game._note("Attendant","We sell bread rolls and bottled water here. I can give you a hand when you’re ready.",game.chapter.hud)
+		game._note("Attendant",DialogueData.text_line("line/chapter_03_suzhou/express_trip/order/we_sell_bread_rolls_and_ff199431"),game.chapter.hud)
 		return
 	var drink := status(game,"served")
 	var word := "水" if drink else "面包"
@@ -251,7 +252,7 @@ static func order(game) -> void:
 		context = "Let’s read the label on your order before I hand it over."
 	var served := func():
 		remember(game,"served_drink" if drink else "served")
-		game._note("Attendant","One bottle. Here you go." if drink else "Here’s your roll, still warm from the oven.",game.chapter.hud)
+		game._note("Attendant",DialogueData.text_line("line/chapter_03_suzhou/express_trip/order/one_bottle_here_you_go_e85664b2") if drink else DialogueData.text_line("line/chapter_03_suzhou/express_trip/order/here_s_your_roll_still_413a6933"),game.chapter.hud)
 	game._note("Attendant",context,func():
 		if ready_for_request:
 			SentenceInput.compose(game,["compose",line,["我","要",word],word,[["我","要",word,"谢谢"],["我","想","要",word]]],served)

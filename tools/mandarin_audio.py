@@ -5,6 +5,7 @@ from collections import defaultdict
 import json
 from pathlib import Path
 import re
+from dialogue_data import read_data, active_tables
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/"assets/data"
@@ -31,7 +32,7 @@ def vocab():
     words={v["word"]:v.get("pinyin","") for s in read(DATA/"curriculum_act1.json")["scenes"] for v in s["new_words"]}
     combined={}
     for src in MERGE:
-        for k,v in read(DATA/(src+".json")).items():
+        for k,v in read_data(src).items():
             combined.setdefault(k,v)
     words.update({k:v[0] for k,v in combined.get("supplement",{}).items() if v})
     words.update({x["word"]:x.get("pinyin","") for x in combined.get("encounters",[]) if "word" in x})
@@ -92,19 +93,22 @@ def inventory():
         elif isinstance(v,str):
             add(v.strip(),route)
     for name in ("chapter_routes.json","moped_journey.json","crossings.json"):
-        for stop,d in read(DATA/name).items():
+        for stop,d in read_data(name.removesuffix(".json")).items():
             if isinstance(d,dict):
                 scan(d,chapter(d.get("area",stop)))
     # Shared language/encounter data also owns live lessons outside the
     # chapter folders (e.g. baggage cues and the shop checkout responses).
     for filename,group in (("language","arrival"),("services","shanghai"),
                            ("neighbours","shanghai"),("counters","arrival")):
-        scan(read(DATA/(filename+".json")),group)
+        scan(read_data(filename),group)
     for folder in sorted(DATA.glob("chapter_[0-9][0-9]_*")):
         route=AREAS[int(folder.name.split("_")[1])-1]
         for p in folder.glob("*.json"):
-            if "manifest" not in p.name and "draft" not in p.name:
+            if "manifest" not in p.name and "draft" not in p.name and p.name != "dialogue.json":
                 scan(read(p),route)
+    for source in active_tables():
+        if source.startswith("chapter_") and source[8:10].isdigit():
+            scan(read_data(source), AREAS[int(source[8:10])-1])
     for s in read(DATA/"curriculum_act1.json")["scenes"]:
         for v in s["new_words"]:add(v["word"],"arrival")
     return words,routes

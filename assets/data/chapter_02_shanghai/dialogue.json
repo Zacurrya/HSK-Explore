@@ -1,0 +1,1431 @@
+{
+  "version": 2,
+  "records": [
+    {
+      "id": "shanghai.hongqiao.0",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "speaker": "Porter",
+        "x": 352,
+        "y": 295,
+        "skin": 4,
+        "beats": [
+          [
+            "say",
+            "PORTER",
+            "She found her suitcase. Now she can’t see the shoulder bag she carried with her. Here’s the word for that bag."
+          ],
+          [
+            "words",
+            "包"
+          ],
+          [
+            "line",
+            "PORTER",
+            [
+              "我",
+              "的",
+              "包",
+              "在",
+              "哪儿"
+            ],
+            "I · possessive · bag · at · where",
+            "Where is my bag?"
+          ],
+          [
+            "order",
+            "Where is my bag?",
+            [
+              "我",
+              "的",
+              "包",
+              "在",
+              "哪儿"
+            ],
+            "在"
+          ],
+          [
+            "recall",
+            "行李",
+            "Type the Mandarin word for ‘luggage’."
+          ]
+        ],
+        "dialogue_id": "shanghai.hongqiao.0"
+      }
+    },
+    {
+      "id": "shanghai.hongqiao.3",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "speaker": "Guide",
+        "x": 1535,
+        "y": 285,
+        "skin": 3,
+        "beats": [
+          [
+            "say",
+            "GUIDE",
+            "A woman is waiting in Shanghai for her friend. A man is buying a ticket. Help me label the photos."
+          ],
+          [
+            "order",
+            "She’s waiting for a friend in Shanghai.",
+            [
+              "她",
+              "在",
+              "上海",
+              "等",
+              "朋友"
+            ],
+            "她"
+          ],
+          [
+            "order",
+            "He’s buying a ticket right now.",
+            [
+              "他",
+              "正在",
+              "买",
+              "票"
+            ],
+            "他"
+          ]
+        ],
+        "dialogue_id": "shanghai.hongqiao.3"
+      }
+    },
+    {
+      "id": "shanghai.hongqiao.4",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "speaker": "Maya • India",
+        "x": 2096,
+        "y": 560,
+        "skin": 5,
+        "beats": [
+          [
+            "say",
+            "MAYA",
+            "I’m near the B gates. Can you read the gate number on my booking?"
+          ],
+          [
+            "words",
+            "五"
+          ],
+          [
+            "ticket",
+            "Maya",
+            "Hefei",
+            5,
+            "B",
+            3,
+            "07F",
+            "Which gate number does Maya need?"
+          ],
+          [
+            "recall",
+            "入口",
+            "Type the Mandarin word for “entrance”."
+          ]
+        ],
+        "dialogue_id": "shanghai.hongqiao.4"
+      }
+    },
+    {
+      "id": "shanghai.hongqiao.5",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "speaker": "Eli • Australia",
+        "x": 2685,
+        "y": 431,
+        "skin": 7,
+        "beats": [
+          [
+            "say",
+            "ELI",
+            "The seat and the gate both have a seven on my booking. Which is which?"
+          ],
+          [
+            "words",
+            "七"
+          ],
+          [
+            "ticket",
+            "Eli",
+            "Nanjing",
+            7,
+            "B",
+            2,
+            "07A",
+            "Which gate number does Eli need?"
+          ],
+          [
+            "recall",
+            "哪儿",
+            "Which word asks where?"
+          ]
+        ],
+        "dialogue_id": "shanghai.hongqiao.5"
+      }
+    },
+    {
+      "id": "shanghai.hongqiao.6",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "speaker": "Rail volunteer",
+        "x": 3150,
+        "y": 284,
+        "skin": 4,
+        "beats": [
+          [
+            "say",
+            "VOLUNTEER",
+            "Someone left a ticket on the bench. Ask the traveller if it’s hers."
+          ],
+          [
+            "order",
+            "Is this your ticket?",
+            [
+              "这",
+              "是",
+              "你",
+              "的",
+              "票",
+              "吗"
+            ],
+            "吗"
+          ],
+          [
+            "order",
+            "That isn’t my ticket.",
+            [
+              "那",
+              "不是",
+              "我",
+              "的",
+              "票"
+            ],
+            "不是"
+          ]
+        ],
+        "dialogue_id": "shanghai.hongqiao.6"
+      }
+    },
+    {
+      "id": "table/chapter_02_shanghai/hongqiao",
+      "kind": "table",
+      "status": "active",
+      "data": {
+        "visitors": [
+          {
+            "$record": "shanghai.hongqiao.0"
+          },
+          {
+            "$record": "shanghai.hongqiao.3"
+          },
+          {
+            "$record": "shanghai.hongqiao.4"
+          },
+          {
+            "$record": "shanghai.hongqiao.5"
+          },
+          {
+            "$record": "shanghai.hongqiao.6"
+          }
+        ],
+        "dining": {
+          "day_dining": {
+            "room": "HONGQIAO  •  3F",
+            "objective": "Visit a café or take the escalator down to 2F"
+          },
+          "day_coffee": {
+            "room": "KITE COFFEE",
+            "objective": "Order at the counter or leave by the exit",
+            "beats": [
+              [
+                "say",
+                "BARISTA",
+                "Coffee for the train? We also have the bread you saw at the convenience store."
+              ],
+              [
+                "words",
+                "面包",
+                "买"
+              ],
+              [
+                "recall",
+                "面包",
+                "Type the Mandarin word for ‘bread’."
+              ],
+              [
+                "recall",
+                "买",
+                "Which verb means to buy?"
+              ],
+              [
+                "words",
+                "想"
+              ],
+              [
+                "line",
+                "BARISTA",
+                [
+                  "我",
+                  "想",
+                  "买",
+                  "面包"
+                ],
+                "I · would like to · buy · bread",
+                "I’d like to buy bread."
+              ],
+              [
+                "say",
+                "BARISTA",
+                "A passenger by the window nodded off while waiting for her train. Would you get a coffee for her?"
+              ],
+              [
+                "words",
+                "她",
+                "给"
+              ],
+              [
+                "line",
+                "BARISTA",
+                [
+                  "我",
+                  "给",
+                  "她",
+                  "买",
+                  "这个"
+                ],
+                "I · for · her · buy · this",
+                "I’ll buy this one for her."
+              ],
+              [
+                "order",
+                "I’ll buy this one for her.",
+                [
+                  "我",
+                  "给",
+                  "她",
+                  "买",
+                  "这个"
+                ],
+                "给"
+              ],
+              [
+                "say",
+                "BARISTA",
+                "One coffee, ready. The woman at the window table is still here."
+              ]
+            ],
+            "carry_objective": "Take the coffee to the woman at the window table",
+            "delivery_beats": [
+              [
+                "line",
+                "PASSENGER",
+                [
+                  "谢谢"
+                ],
+                "thank you",
+                "Thank you."
+              ]
+            ],
+            "label_practice": {
+              "invite": "I’m putting the drink labels back on the shelf. Can you sort coffee, tea and water while I seal your cup?",
+              "words": [
+                "咖啡",
+                "茶",
+                "水"
+              ]
+            },
+            "revisit_beats": [
+              [
+                "say",
+                "BARISTA",
+                "What would you like today?"
+              ],
+              [
+                "order",
+                "I’d like to buy this one.",
+                [
+                  "我",
+                  "想",
+                  "买",
+                  "这个"
+                ],
+                "想"
+              ]
+            ]
+          },
+          "day_tea": {
+            "room": "JADE PEAK TEA",
+            "objective": "Order at the counter or leave by the exit",
+            "beats": [
+              [
+                "say",
+                "TEA SELLER",
+                "Hot tea for the journey? The price is on the tag beside the pot."
+              ],
+              [
+                "words",
+                "四",
+                "块"
+              ],
+              [
+                "line",
+                "TEA SELLER",
+                [
+                  "四",
+                  "块"
+                ],
+                "four · yuan",
+                "Four yuan."
+              ],
+              [
+                "words",
+                "买",
+                "想"
+              ],
+              [
+                "recall",
+                "茶",
+                "Type the Mandarin word for ‘tea’."
+              ],
+              [
+                "line",
+                "TEA SELLER",
+                [
+                  "我",
+                  "想",
+                  "买",
+                  "茶"
+                ],
+                "I · would like to · buy · tea",
+                "I’d like to buy tea."
+              ],
+              [
+                "order",
+                "I’d like to buy hot tea.",
+                [
+                  "我",
+                  "想",
+                  "买",
+                  "热",
+                  "茶"
+                ],
+                "想"
+              ],
+              [
+                "recall",
+                "块",
+                "Which everyday unit did the 7-Eleven cashier use for yuan?"
+              ],
+              [
+                "order",
+                "Four yuan.",
+                [
+                  "四",
+                  "块"
+                ],
+                "四"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "shanghai.fact.fuzhou_books",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "dialogue_id": "shanghai.fact.fuzhou_books",
+        "type": "white",
+        "speaker": "BOOKSELLER",
+        "source_url": "https://english.shanghai.gov.cn/en-CultureHeritage/20250801/e239e090258a4420a8506557f9c17d9a.html",
+        "beats": [
+          [
+            "say",
+            "BOOKSELLER",
+            "Fuzhou Road has long been known for its bookshops. In 1946, 14 of Shanghai’s 31 bookshops were on this one street."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "shanghai.fact.garden_origin",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "dialogue_id": "shanghai.fact.garden_origin",
+        "type": "white",
+        "speaker": "RETIRED TEACHER",
+        "source_url": "https://www.shwm.gov.cn/TrueCMS/shwmw/wmyw/content/00f4b481-2ab5-48fb-a61f-30595576c96b.html",
+        "beats": [
+          [
+            "say",
+            "RETIRED TEACHER",
+            "Sānsuì Táng\n三穗堂\nSansui Hall\n\nThis is one of the garden's main halls. Pan Yunduan began the garden as a retreat for his parents."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "shanghai.fact.rockery",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "dialogue_id": "shanghai.fact.rockery",
+        "type": "white",
+        "speaker": "GARDENER",
+        "source_url": "https://service.shanghai.gov.cn/sheninfo/specialdetail.aspx?Id=136fa7e8-7c5b-4aa3-89b1-cebe6a336d92",
+        "beats": [
+          [
+            "say",
+            "GARDENER",
+            "Dà Jiǎshān\n大假山\nGrand Rockery\n\nGarden makers shaped this small mountain by stacking stones. The winding paths give you a different view at each turn."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "shanghai.fact.corridors",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "dialogue_id": "shanghai.fact.corridors",
+        "type": "white",
+        "speaker": "ARCHITECTURE STUDENT",
+        "source_url": "https://service.shanghai.gov.cn/sheninfo/specialdetail.aspx?Id=136fa7e8-7c5b-4aa3-89b1-cebe6a336d92",
+        "beats": [
+          [
+            "say",
+            "ARCHITECTURE STUDENT",
+            "Covered corridors connect buildings while keeping visitors out of the rain. The double corridor near Wanhua Hall lets you enjoy different views as you walk."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "shanghai.fact.dragon_wall",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "dialogue_id": "shanghai.fact.dragon_wall",
+        "type": "white",
+        "speaker": "VISITOR",
+        "source_url": "https://www.shanghai.gov.cn/nw4411/20250809/d6fa49c8960f450397cb9805212e24e0.html",
+        "beats": [
+          [
+            "say",
+            "VISITOR",
+            "Chuānyún Lóngqiáng\n穿云龙墙\nCloud-Piercing Dragon Wall\n\nLook up at that sculpted head. The curved roof tiles make up the dragon's body."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "shanghai.fact.pond",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "dialogue_id": "shanghai.fact.pond",
+        "type": "white",
+        "speaker": "POND KEEPER",
+        "source_url": "https://service.shanghai.gov.cn/sheninfo/specialdetail.aspx?Id=136fa7e8-7c5b-4aa3-89b1-cebe6a336d92",
+        "beats": [
+          [
+            "say",
+            "POND KEEPER",
+            "Water is one of the central elements of a classical Jiangnan garden. The reflections make the pavilions and rockeries feel like part of the pond."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "shanghai.fact.dianchun",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "dialogue_id": "shanghai.fact.dianchun",
+        "type": "white",
+        "speaker": "LOCAL HISTORIAN",
+        "source_url": "https://www.meet-in-shanghai.net/en/news/hai-streets-the-ancient-and-little-known-history-of-yuyuan-garden-575580/",
+        "beats": [
+          [
+            "say",
+            "LOCAL HISTORIAN",
+            "Diǎnchūn Táng\n点春堂\nDianchun Hall\n\nThe Small Swords Society once used this hall as a headquarters during its uprising."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "shanghai.fact.jade_rock",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "dialogue_id": "shanghai.fact.jade_rock",
+        "type": "white",
+        "speaker": "STONE ENTHUSIAST",
+        "source_url": "https://yptimes.shyp.gov.cn/html/2013-08/06/content_7_7.htm",
+        "beats": [
+          [
+            "say",
+            "STONE ENTHUSIAST",
+            "Yù Línglóng\n玉玲珑\nExquisite Jade Rock\n\nLook for the holes in this scholar's rock. Despite its name, it isn't made of jade."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "shanghai.fact.inner_garden",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "dialogue_id": "shanghai.fact.inner_garden",
+        "type": "white",
+        "speaker": "OPERA FAN",
+        "source_url": "https://www.shwm.gov.cn/TrueCMS/shwmw/wmyw/content/00f4b481-2ab5-48fb-a61f-30595576c96b.html",
+        "beats": [
+          [
+            "say",
+            "OPERA FAN",
+            "Nèiyuán\n内园\nInner Garden\n\nLook for the old theatre stage. Its decorated roof and galleries are part of the garden."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "shanghai.fact.wanhua",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "dialogue_id": "shanghai.fact.wanhua",
+        "type": "white",
+        "speaker": "TREE LOVER",
+        "source_url": "https://www.shwm.gov.cn/TrueCMS/shwmw/wmyw/content/00f4b481-2ab5-48fb-a61f-30595576c96b.html",
+        "beats": [
+          [
+            "say",
+            "TREE LOVER",
+            "Wànhuā Lóu\n万花楼\nWanhua Chamber\n\nOld ginkgo and magnolia trees help frame the view in this courtyard."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "shanghai.fact.borrowed_views",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "dialogue_id": "shanghai.fact.borrowed_views",
+        "type": "white",
+        "speaker": "PHOTOGRAPHER",
+        "source_url": "https://www.manywhere.net/yu-garden/",
+        "beats": [
+          [
+            "say",
+            "PHOTOGRAPHER",
+            "Try looking through a doorway instead of at the whole courtyard. Classical gardens use openings and layered scenery to make a small space feel much larger."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "shanghai.fact.bund_architecture",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "dialogue_id": "shanghai.fact.bund_architecture",
+        "type": "white",
+        "speaker": "ARCHITECTURE STUDENT",
+        "source_url": "https://english.shanghai.gov.cn/en-HeritageZones/20231208/f2ac293f546a4d32aba936f2e733a47c.html",
+        "beats": [
+          [
+            "say",
+            "ARCHITECTURE STUDENT",
+            "The buildings behind you were once home to banks and trading firms. Their different architectural styles make the Bund feel like an open-air museum."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "shanghai.fact.huangpu",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "dialogue_id": "shanghai.fact.huangpu",
+        "type": "white",
+        "speaker": "RIVERSIDE LOCAL",
+        "source_url": "https://www.meet-in-shanghai.net/en/guide/explore-shanghais-most-iconic-sights-classic-sights-and-skyline-views-919070/",
+        "beats": [
+          [
+            "say",
+            "RIVERSIDE LOCAL",
+            "This is the Huangpu River. The Bund is on its western bank; the modern towers of Pudong are on the eastern bank. It's a great place to see two eras of Shanghai at once."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "shanghai.fact.bazaar",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "dialogue_id": "shanghai.fact.bazaar",
+        "type": "white",
+        "speaker": "TEA DRINKER",
+        "source_url": "https://service.shanghai.gov.cn/sheninfo/specialdetail.aspx?Id=136fa7e8-7c5b-4aa3-89b1-cebe6a336d92",
+        "beats": [
+          [
+            "say",
+            "TEA DRINKER",
+            "The zigzag bridge and the lakeside teahouse are outside the ticketed classical garden. You can explore the busy market before stepping into the quieter courtyards."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "shanghai.fact.pearl_drinks",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "dialogue_id": "shanghai.fact.pearl_drinks",
+        "type": "white",
+        "speaker": "WATER SELLER",
+        "beats": [
+          [
+            "say",
+            "WATER SELLER",
+            "水？ The cold bottles are on the left. I've got room-temperature water, too."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "shanghai.fact.pearl_postcards",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "dialogue_id": "shanghai.fact.pearl_postcards",
+        "type": "white",
+        "speaker": "POSTCARD SELLER",
+        "source_url": "https://english.shanghai.gov.cn/en-ScenicSpots/20231205/19a5f5184eca45728fd57a4d4c8efc61.html",
+        "beats": [
+          [
+            "say",
+            "POSTCARD SELLER",
+            "The little one? That's the view from the Bund. From right here I can't fit the whole tower on a postcard!"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "shanghai.fact.pearl_camera",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "dialogue_id": "shanghai.fact.pearl_camera",
+        "type": "white",
+        "speaker": "PHOTOGRAPHER",
+        "source_url": "https://english.shanghai.gov.cn/en-TravelServices/20240513/2f4c60d4aee24cbc8b4c9b074ff9e5e8.html",
+        "beats": [
+          [
+            "say",
+            "PHOTOGRAPHER",
+            "A little this way… 这边！ Right there. Now the pearl looks like it's balanced on your head."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "shanghai.fact.lujiazui",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "dialogue_id": "shanghai.fact.lujiazui",
+        "type": "white",
+        "speaker": "OFFICE WORKER",
+        "source_url": "https://www.meet-in-shanghai.net/en/guide/explore-shanghais-most-iconic-sights-classic-sights-and-skyline-views-919070/",
+        "beats": [
+          [
+            "say",
+            "OFFICE WORKER",
+            "Look back across the water. The old financial buildings are on the Bund, while Lujiazui is known for its modern skyscrapers and financial district."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "shanghai.fact.tower_sightseeing",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "dialogue_id": "shanghai.fact.tower_sightseeing",
+        "type": "white",
+        "speaker": "VISITOR",
+        "source_url": "https://english.shanghai.gov.cn/en-ShanghaiMust-Visit/20261211/a0abe30a9c7c497ba12a7323ea8836f1.html",
+        "beats": [
+          [
+            "say",
+            "VISITOR",
+            "The tower is 468 metres tall, and it has more than just observation decks. There are exhibitions, dining and entertainment as well."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "shanghai.fact.tower_view",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "dialogue_id": "shanghai.fact.tower_view",
+        "type": "white",
+        "speaker": "DECK GUIDE",
+        "source_url": "https://english.shanghai.gov.cn/en-ShanghaiMust-Visit/20261211/a0abe30a9c7c497ba12a7323ea8836f1.html",
+        "beats": [
+          [
+            "say",
+            "DECK GUIDE",
+            "Look towards the historic Bund on the west bank of the Huangpu. We are on the Pudong side of the river."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "shanghai.fact.tower_glass",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "dialogue_id": "shanghai.fact.tower_glass",
+        "type": "white",
+        "speaker": "VISITOR",
+        "source_url": "https://english.shanghai.gov.cn/en-Latest-WhatsNew/20240101/3bc46008de74494e9f2af9b08145df67.html",
+        "beats": [
+          [
+            "say",
+            "VISITOR",
+            "If you like looking down from high places, the tower also has elevated outdoor sightseeing corridors. The highest of these corridors is 259 metres above the ground."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "shanghai.fact.ferry_tea",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "dialogue_id": "shanghai.fact.ferry_tea",
+        "type": "blue",
+        "speaker": "COMMUTER",
+        "beats": [
+          [
+            "say",
+            "COMMUTER",
+            "Would you hold my cup for a second? I need both hands on those stairs."
+          ],
+          [
+            "if_known",
+            "茶",
+            [
+              [
+                "recall",
+                "茶",
+                "What was in her cup: how do you say tea?"
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "shanghai.fact.ferry_ticket_recall",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "dialogue_id": "shanghai.fact.ferry_ticket_recall",
+        "type": "blue",
+        "speaker": "PASSENGER",
+        "beats": [
+          [
+            "say",
+            "PASSENGER",
+            "The wind keeps trying to steal this little paper ticket. I’d better put it in my pocket."
+          ],
+          [
+            "if_known",
+            "票",
+            [
+              [
+                "recall",
+                "票",
+                "What is the little paper ticket called?"
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "table/chapter_02_shanghai/cultural_npcs",
+      "kind": "table",
+      "status": "active",
+      "data": {
+        "facts": [
+          {
+            "$record": "shanghai.fact.fuzhou_books"
+          },
+          {
+            "$record": "shanghai.fact.garden_origin"
+          },
+          {
+            "$record": "shanghai.fact.rockery"
+          },
+          {
+            "$record": "shanghai.fact.corridors"
+          },
+          {
+            "$record": "shanghai.fact.dragon_wall"
+          },
+          {
+            "$record": "shanghai.fact.pond"
+          },
+          {
+            "$record": "shanghai.fact.dianchun"
+          },
+          {
+            "$record": "shanghai.fact.jade_rock"
+          },
+          {
+            "$record": "shanghai.fact.inner_garden"
+          },
+          {
+            "$record": "shanghai.fact.wanhua"
+          },
+          {
+            "$record": "shanghai.fact.borrowed_views"
+          },
+          {
+            "$record": "shanghai.fact.bund_architecture"
+          },
+          {
+            "$record": "shanghai.fact.huangpu"
+          },
+          {
+            "$record": "shanghai.fact.bazaar"
+          },
+          {
+            "$record": "shanghai.fact.pearl_drinks"
+          },
+          {
+            "$record": "shanghai.fact.pearl_postcards"
+          },
+          {
+            "$record": "shanghai.fact.pearl_camera"
+          },
+          {
+            "$record": "shanghai.fact.lujiazui"
+          },
+          {
+            "$record": "shanghai.fact.tower_sightseeing"
+          },
+          {
+            "$record": "shanghai.fact.tower_view"
+          },
+          {
+            "$record": "shanghai.fact.tower_glass"
+          },
+          {
+            "$record": "shanghai.fact.ferry_tea"
+          },
+          {
+            "$record": "shanghai.fact.ferry_ticket_recall"
+          }
+        ]
+      }
+    },
+    {
+      "id": "table/chapter_02_shanghai/hotel_dialogue",
+      "kind": "table",
+      "status": "active",
+      "data": {
+        "hotel_text_1": "Here’s your key, %s. Your room is ready upstairs.",
+        "travel_slips": {
+          "words": [
+            "饭店",
+            "票",
+            "行李"
+          ],
+          "context": "The receptionist is checking your arrival slips. Match the hotel, ticket and baggage labels before the slips go in your file."
+        },
+        "settle_in_text_1": "You set your bag down. The rain taps softly at the window.",
+        "night_phone_tokens_1": [
+          "你",
+          "饿",
+          "吗",
+          "渴"
+        ],
+        "night_phone_text_2": "你饿吗？你渴吗？",
+        "night_learn_question_tokens_1": [
+          "饿",
+          "渴"
+        ],
+        "night_repeat_question_text_1": "你饿吗？你渴吗？",
+        "night_repeat_question_text_2": "nǐ è ma _ nǐ kě ma _",
+        "night_repeat_question_text_3": "You · hungry · question?   You · thirsty · question?",
+        "night_repeat_question_text_4": "Are you hungry? Are you thirsty?",
+        "drink_request_model": [
+          [
+            "say",
+            "RECEPTION",
+            "There’s tea in the lobby. If you’d like some, put who wants it first, then ‘want’, then the drink.",
+            {
+              "teaches_rule": "desire"
+            }
+          ],
+          [
+            "words",
+            "我",
+            "要",
+            "茶"
+          ],
+          [
+            "line",
+            "YOU",
+            [
+              "我",
+              "要",
+              "茶"
+            ],
+            "I · want · tea",
+            "I want tea."
+          ],
+          [
+            "order",
+            "I want tea.",
+            [
+              "我",
+              "要",
+              "茶"
+            ],
+            "要"
+          ]
+        ],
+        "drink_request_legacy_model": [
+          [
+            "say",
+            "ROOM SERVICE",
+            "To tell me what you’d like, say who wants it, then ‘want’, then the drink. Here’s how you’d ask for tea.",
+            {
+              "teaches_rule": "desire"
+            }
+          ],
+          [
+            "words",
+            "我",
+            "要",
+            "茶"
+          ],
+          [
+            "line",
+            "EXAMPLE",
+            [
+              "我",
+              "要",
+              "茶"
+            ],
+            "I · want · tea",
+            "I want tea."
+          ],
+          [
+            "order",
+            "I want tea.",
+            [
+              "我",
+              "要",
+              "茶"
+            ],
+            "要"
+          ]
+        ],
+        "phone_request_question": [
+          [
+            "line",
+            "ROOM SERVICE",
+            [
+              "你",
+              "要",
+              "什么",
+              "？"
+            ],
+            "you · want · what?",
+            "What would you like?"
+          ]
+        ],
+        "phone_request_context": "Water would be nice after the flight. I’ll tell her what I’d like.",
+        "phone_request_answer": [
+          [
+            "compose",
+            "I want water.",
+            [
+              "我",
+              "要",
+              "水"
+            ],
+            "水",
+            [
+              [
+                "我",
+                "要",
+                "水",
+                "谢谢"
+              ],
+              [
+                "我",
+                "想",
+                "要",
+                "水"
+              ],
+              [
+                "我",
+                "想",
+                "喝",
+                "水"
+              ]
+            ]
+          ]
+        ],
+        "night_possessive_text_1": "Fill the blank: ‘your fridge’.",
+        "night_possessive_text_2": "你＿冰箱",
+        "night_possessive_text_3": "nǐ _ bīng xiāng",
+        "night_possessive_answer_text_1": "你的冰箱",
+        "night_possessive_answer_text_2": "nǐ de bīng xiāng",
+        "night_possessive_answer_text_3": "Your fridge — the particle connects owner and possession.",
+        "night_fridge_text_1": "You open the fridge and examine the bottles inside.",
+        "night_room_exit_tokens_1": [
+          "了"
+        ],
+        "night_room_exit_text_2": "HOTEL ROOM",
+        "night_room_exit_text_3": "Leave your room",
+        "local_recall_text_1": "NIGHT WALK   ·   %d / %d",
+        "night_walk_interact_tokens_1": [
+          "茶",
+          "冰箱"
+        ],
+        "night_walk_interact_text_2": "茶",
+        "night_walk_interact_text_3": "Type the Mandarin word for ‘tea’.",
+        "night_walk_interact_tokens_4": [
+          "你",
+          "去",
+          "哪儿"
+        ],
+        "night_walk_interact_text_5": "你去哪儿？",
+        "night_walk_interact_text_6": "nǐ qù nǎ er _",
+        "night_walk_interact_tokens_7": [
+          "面包"
+        ],
+        "night_walk_interact_text_8": "Collect water from the fridge",
+        "night_walk_interact_text_9": "水",
+        "night_walk_interact_text_10": "Type the Mandarin word for ‘water’.",
+        "night_walk_interact_text_11": "Go to the cashier",
+        "night_walk_interact_tokens_12": [
+          "要",
+          "买"
+        ],
+        "night_walk_interact_text_13": "面包",
+        "night_walk_interact_text_14": "Type the Mandarin word for ‘bread’.",
+        "night_hunger_recall_tokens_1": [
+          "我",
+          "饿",
+          "了"
+        ],
+        "night_hunger_recall_text_2": "I am hungry now.",
+        "night_hunger_recall_text_3": "饿",
+        "night_shop_direction_tokens_1": [
+          "便利店"
+        ],
+        "night_shop_walk_text_1": "There’s a convenience store just down the street, to your right.",
+        "night_shop_sentence_text_1": "I want bread and water.",
+        "night_shop_sentence_text_2": "我要面包和水。",
+        "night_shop_sentence_text_3": "wǒ yào miàn bāo hé shuǐ _",
+        "night_shop_price_tokens_1": [
+          "多少",
+          "钱"
+        ],
+        "night_price_recall_text_1": "多少",
+        "night_price_recall_text_2": "Type the question word meaning ‘how much’ (the price).",
+        "night_finish_tokens_1": [
+          "水",
+          "五",
+          "块"
+        ],
+        "night_finish_text_2": "水五块。",
+        "night_finish_text_3": "shuǐ wǔ kuài _",
+        "night_price_guest_tokens_1": [
+          "水",
+          "多少",
+          "钱"
+        ],
+        "night_price_guest_text_2": "水多少钱？",
+        "night_price_guest_text_3": "shuǐ duō shao qián _",
+        "night_price_guest_answer_text_1": "Reply: Five yuan.",
+        "night_price_guest_answer_text_2": "五块。",
+        "night_price_guest_answer_text_3": "wǔ kuài _",
+        "night_price_guest_done_text_1": "谢谢！",
+        "night_home_room_text_1": "I finish the last piece of bread. I can barely keep my eyes open.",
+        "inspect_hotel_door_text_1": "ROOM ",
+        "inspect_hotel_door_text_2": "This isn't my room. Mine is 1708.",
+        "leave_room_early_tokens_1": [
+          "饿",
+          "了"
+        ],
+        "particle_question": "吗",
+        "particle_possessive": "的",
+        "night_shop_price_model": [
+          [
+            "line",
+            "YOU",
+            [
+              "多少",
+              "钱"
+            ],
+            "how much · money",
+            "How much does it cost?"
+          ],
+          [
+            "compose",
+            "How much is the water?",
+            [
+              "水",
+              "多少",
+              "钱"
+            ],
+            "多少",
+            []
+          ],
+          [
+            "reading_stop",
+            "ink.night_shop_price_model"
+          ]
+        ],
+        "night_shop_order_model": [
+          [
+            "line",
+            "YOU",
+            [
+              "我",
+              "要",
+              "买",
+              "面包"
+            ],
+            "I · want · buy · bread",
+            "I’d like to buy bread."
+          ],
+          [
+            "line",
+            "YOU",
+            [
+              "面包",
+              "和",
+              "水"
+            ],
+            "bread · and · water",
+            "Bread and water."
+          ],
+          [
+            "order",
+            "Bread and water.",
+            [
+              "面包",
+              "和",
+              "水"
+            ],
+            "和"
+          ],
+          [
+            "line",
+            "YOU",
+            [
+              "我",
+              "要",
+              "面包",
+              "和",
+              "水"
+            ],
+            "I · want · bread · and · water",
+            "I want bread and water."
+          ]
+        ],
+        "night_hunger_model": [
+          [
+            "line",
+            "YOU",
+            [
+              "我",
+              "饿"
+            ],
+            "I · hungry",
+            "I'm hungry."
+          ],
+          [
+            "line",
+            "YOU",
+            [
+              "我",
+              "饿",
+              "了"
+            ],
+            "I · hungry · changed state",
+            "I'm hungry now."
+          ],
+          [
+            "reading_stop",
+            "ink.night_hunger_model"
+          ]
+        ],
+        "hotel_welcome_review": [
+          [
+            "if_known",
+            "欢迎",
+            [
+              [
+                "recall",
+                "欢迎",
+                "A host greets a visitor. Type the Mandarin word meaning ‘welcome’ (the greeting, not a reply to thanks)."
+              ]
+            ]
+          ],
+          [
+            "words",
+            "欢迎"
+          ],
+          [
+            "line",
+            "RECEPTION",
+            [
+              "欢迎",
+              "！"
+            ],
+            "welcome",
+            "Welcome!"
+          ],
+          [
+            "reading_stop",
+            "ink.hotel_welcome_review"
+          ]
+        ],
+        "night_apology_lesson": [
+          [
+            "words",
+            "对不起"
+          ],
+          [
+            "line",
+            "YOU",
+            [
+              "对不起",
+              "。"
+            ],
+            "apology",
+            "I'm sorry."
+          ],
+          [
+            "reading_stop",
+            "ink.night_apology_lesson"
+          ]
+        ],
+        "night_water_shelf": [
+          [
+            "words",
+            "和",
+            "五",
+            "块"
+          ],
+          [
+            "line",
+            "WATER SHELF",
+            [
+              "五",
+              "块"
+            ],
+            "five · yuan",
+            "Five yuan."
+          ],
+          [
+            "reading_stop",
+            "ink.night_water_shelf"
+          ]
+        ],
+        "night_basket_total": [
+          [
+            "line",
+            "CASHIER",
+            [
+              "面包",
+              "五",
+              "块"
+            ],
+            "bread · five · yuan",
+            "The bread is five yuan too."
+          ],
+          [
+            "words",
+            "十"
+          ],
+          [
+            "recall",
+            "十",
+            "The bread and water have the same price. For the two together, type only the total in Mandarin."
+          ],
+          [
+            "line",
+            "CASHIER",
+            [
+              "十",
+              "块"
+            ],
+            "ten · yuan",
+            "Ten yuan altogether. Here’s your bag."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "line/chapter_02_shanghai/interaction_controller/_interact/i_m_cleaning_the_rooms_944e1bc1",
+      "kind": "line",
+      "status": "active",
+      "data": "你好！ I'm cleaning the rooms. Before you go, do you remember how to say thank you?"
+    },
+    {
+      "id": "line/chapter_02_shanghai/interaction_controller/_interact/how_do_you_say_thank_d712e5ec",
+      "kind": "line",
+      "status": "active",
+      "data": "How do you say thank you?"
+    },
+    {
+      "id": "line/chapter_02_shanghai/interaction_controller/_interact/you_re_welcome_enjoy_your_1c846ffb",
+      "kind": "line",
+      "status": "active",
+      "data": "不客气！ You're welcome. Enjoy your stay!"
+    },
+    {
+      "id": "line/chapter_02_shanghai/interaction_controller/_interact/means_thank_you_e7259c56",
+      "kind": "line",
+      "status": "active",
+      "data": "谢谢 means thank you."
+    },
+    {
+      "id": "line/chapter_02_shanghai/player_motion/tick/the_phone_on_the_desk_7f3415cd",
+      "kind": "line",
+      "status": "active",
+      "data": "The phone on the desk is ringing."
+    }
+  ]
+}

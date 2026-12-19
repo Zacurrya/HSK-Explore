@@ -29,7 +29,7 @@ Use descriptive lowercase names with underscores. Keep the original source art a
 
 - `art/characters/crowds/pudong_people.png` uses 128×192 frames. Rows 0–2 are selectable travellers facing front, left, back and right. Row 3 contains the officer, attendant and two passengers.
 - `art/backgrounds/shanghai_city.png` holds the multi-cell streetscape and hotel. `tilesets/shanghai_city.tres` is retained for tile editing.
-- `data/chapter_01_arrival/arrival_route.json` contains the arrival stops. Each card contains context, a word (empty for review) and a prompt (a word key for review). The water choice is a special interaction.
+- `data/chapter_01_arrival/dialogue.json (record table/chapter_01_arrival/arrival_route)` contains the arrival stops. Each card contains context, a word (empty for review) and a prompt (a word key for review). The water choice is a special interaction.
 
 ## Sound and navigation
 
@@ -40,7 +40,7 @@ Use descriptive lowercase names with underscores. Keep the original source art a
 ## Terminal and travellers
 
 - `scripts/characters/traveller.gd` constructs a 4×4 atlas for the selected traveller from the character sheet. Columns represent facing, rows represent stride. Presets and custom travellers share the same six layers. The word book stores the name and palette selections, so old preset saves still work.
-- Airport stop coordinates in `data/chapter_01_arrival/arrival_route.json` are local to each 640 px section. Convert to world coordinates once in Journey. Keep the HUD in screen coordinates and account for camera offset on taps.
+- Airport stop coordinates in `data/chapter_01_arrival/dialogue.json (record table/chapter_01_arrival/arrival_route)` are local to each 640 px section. Convert to world coordinates once in Journey. Keep the HUD in screen coordinates and account for camera offset on taps.
 
 ## Mandarin pronunciation and rainy arrival
 
@@ -88,17 +88,13 @@ Runtime content lives in [data/](data), with chapter-specific files in their cha
 | File | Owns |
 | --- | --- |
 | `curriculum_act1.json` | Original curriculum reference and base dictionary, read from each scene’s new words |
-| `npc_dialogue.json` | Earlier NPC reference material. The active airport uses the encounters below |
-| `chapter_01_arrival/pudong.json` | Flight basics, captain, chapter heading and first arrival dialogue |
-| `chapter_01_arrival/arrival_route.json` | Ordered airport and transfer stops, gallery objectives, fare amounts and arrival cues |
-| `neighbours.json` | Optional airport and street contacts, positions, prompts and replies |
-| `vocabulary.json` | Additions and corrections to the base dictionary. Each value contains pinyin followed by meaning |
-| `word_parts.json` | Compound word → two independently teachable words and a short note on their combined meaning |
-| `language.json` | Grammar, sentence patterns and particles |
-| `counters.json` | Bag counting, the boarding pass discount and Maglev ticket measure words |
-| `services.json` | Phone apps and prices, the hotel call, train service, taxi conversation and contextual review prompts |
-| `crossings.json` | Extra playable rooms inserted into the route, including arrivals and breakfast |
-| `jiangnan.json` | Bedtime, dream, Shanghai day trip, high-speed rail and meeting Tao |
+| `dialogue_catalog.json` | Registry of the canonical chapter/shared dialogue files |
+| `chapter_NN_name/dialogue.json` | Chapter NPC records, narration, prompts, authored sequences and feature tables |
+| `shared/dialogue.json` | Cross-chapter dialogue, route and language tables; e.g. `table/neighbours`, `table/chapter_routes`, `table/services` |
+| `vocabulary.json` | Additions and corrections to the base dictionary |
+| `word_parts.json` | Compound word components and meaning |
+
+Use stable record IDs for authored content and load tables via `DialogueCatalog.document(key)`. The chapter/shared files are the only editable versions of the registered dialogue payloads. See [NPC dialogue architecture](../docs/NPC_DIALOGUE_ARCHITECTURE.md) for the exact schema and validation steps.
 
 [WordBook](../scripts/journey/word_book.gd) merges the flight and arrival data by top-level key. Give each key one owner. The supplement overrides the base dictionary. For each new word add a tone-marked reading in [PinyinLine](../scripts/ui/pinyin_line.gd), an appropriate picture in [VocabFlashcard](../scripts/ui/vocab_flashcard.gd) and both voices in [PronunciationLibrary](../scripts/ui/pronunciation_library.gd). Compound definitions must have no cycles. A part with a different meaning in context needs an explicit note.
 

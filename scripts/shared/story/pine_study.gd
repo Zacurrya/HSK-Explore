@@ -1,8 +1,9 @@
 extends Control
+const DialogueData := preload("res://scripts/journey/dialogue_catalog.gd")
 ## Object study, field drawing and a visual match. These are not language cards
 ## and must not write words, encounters, checkpoints or grammar attempts.
 const SHELF := preload("res://assets/art/props/jingdezhen/wen_shelf.png")
-const SOURCE := "res://assets/data/road_residents/pine_study.json"
+const SOURCE := "road_residents/pine_study"
 const SECTION := "jingdezhen_story"
 const MARKS := "mountain_pencil_v1"
 const MODE_CUP := "cup"
@@ -43,7 +44,7 @@ static func open(host, mode:String, then:Callable) -> void:
 
 func setup(host,mode:String,then:Callable) -> void:
 	game=host;kind=mode;next=then
-	copy=JSON.parse_string(FileAccess.get_file_as_string(SOURCE))[mode]
+	copy=DialogueData.document(SOURCE)[mode]
 	hint=$Hint
 	confirm=$Confirm
 	$Title.text=copy.title

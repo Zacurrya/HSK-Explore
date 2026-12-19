@@ -1,4 +1,5 @@
 extends RefCounted
+const DialogueData := preload("res://scripts/journey/dialogue_catalog.gd")
 ## Actual people on the required route. Merely parsing / walking into a room never teaches a word.
 const Written := preload("res://scripts/journey/classic_written_route.gd")
 const LESSON := preload("res://scripts/ui/road_resident_lesson.gd")
@@ -9,7 +10,7 @@ static var _skills:Dictionary={}
 static var _ordered: Array[String] = []
 static func load_data() -> void:
 	if not _rooms.is_empty(): return
-	_rooms = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/road_residents/encounters.json"))
+	_rooms = DialogueData.document("road_residents/encounters")
 	lexicon = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/road_residents/words.json"))
 	# Godot JSON sorts object keys. Explicit travelling order must not depend on dictionary order.
 	var route: Array = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/road_residents/room_order.json"))

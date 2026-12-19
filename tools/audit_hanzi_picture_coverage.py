@@ -7,6 +7,7 @@ from argparse import ArgumentParser
 from collections import Counter, defaultdict
 import json
 from pathlib import Path
+from dialogue_data import read_data
 from PIL import Image
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -14,7 +15,7 @@ A=ROOT/"assets/data"
 DOC=ROOT/"docs/HANZI_PICTURE_INVENTORY.tsv"
 
 def data(name):
-    return json.loads((A/(name+".json")).read_text())
+    return read_data(name)
 
 def chars(text):
     return (c for c in text if 0x3400<=ord(c)<=0x9fff or 0x2e80<=ord(c)<=0x2fff)

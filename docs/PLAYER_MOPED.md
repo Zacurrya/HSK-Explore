@@ -58,7 +58,7 @@ replace the Chapter 1 result panel, change scores or award words.
 
 The original 640×360 end titles live under
 `scenes/shared/road_stops/cinematics/`. Edit the base scene for composition,
-its four inherited scenes for route plates, and `assets/data/road_recaps.json`
+its four inherited scenes for route plates, and `assets/data/shared/dialogue.json` (record `table/road_recaps`)
 for journal entries. Separate horizon, near-bank, guardrail and verge strips
 travel at different whole-pixel speeds. Only the two closest strips repeat.
 The rider uses `PlayerMoped.compose` with the current saved Traveller.

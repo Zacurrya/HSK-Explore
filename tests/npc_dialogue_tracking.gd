@@ -16,14 +16,11 @@ func _test() -> void:
 	# collection rather than pinning the count to the original 47 entries.
 	var expected := 0
 	var manifest: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(Catalog.MANIFEST))
-	for source in manifest.sources:
-		var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(source.path))
-		if source.has("nested"):
-			for room in data.values():
-				expected += room.get(source.nested,[]).size()
-		else:
-			for collection in source.collections:
-				expected += data[collection].size()
+	for path: String in manifest.chapters:
+		var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
+		for record: Dictionary in data.records:
+			if record.kind == "encounter" and record.status == "active":
+				expected += 1
 	assert(expected>=47 and catalog.entries.size()==expected)
 	var book := Book.new()
 	assert(book.coverage().total==300)

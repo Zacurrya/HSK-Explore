@@ -1,0 +1,1324 @@
+{
+  "version": 2,
+  "records": [
+    {
+      "id": "chongqing.chaotianmen.sample",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "dialogue_id": "chongqing.chaotianmen.sample",
+        "type": "blue",
+        "speaker": "AUNTIE JIN",
+        "beats": [
+          [
+            "say",
+            "AUNTIE JIN",
+            "I promised my sister a scarf the colour of the river. Trouble is, we’ve got two! Could you bring me a sketch from the easel on the far terrace?"
+          ]
+        ],
+        "accept": "Get the sketch",
+        "later": "Just browsing",
+        "reminder": "Both flights lead down to the quay. Pass the old storehouses, then go back up to the easel.",
+        "thanks": "There. Green and gold, stitched together. You can see the first sample in my window.",
+        "after": "My sister’s already asked for another one. Apparently the water looked different this morning."
+      }
+    },
+    {
+      "id": "chongqing.fact.chaotianmen_quay",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "dialogue_id": "chongqing.fact.chaotianmen_quay",
+        "type": "white",
+        "speaker": "MR QIN",
+        "source_url": "https://dfz.cq.gov.cn/zqlswh/rwby_417819/202608/t20260803_15886810.html",
+        "beats": [
+          [
+            "say",
+            "MR QIN",
+            "See those stone steps? Porters used to carry goods all the way up from the boats. My knees ache just looking at them."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "chongqing.chaotianmen.sketch",
+      "kind": "encounter",
+      "status": "active",
+      "data": {
+        "dialogue_id": "chongqing.chaotianmen.sketch",
+        "type": "blue",
+        "speaker": "XIAO RUI",
+        "source_url": "https://www.cq.gov.cn/ywdt/tpxw/202508/t20250829_14948965.html",
+        "beats": [
+          [
+            "say",
+            "XIAO RUI",
+            "Look where the Jialing meets the Yangtze. Some days you can hardly see the seam. Today you could cut along it with scissors."
+          ]
+        ],
+        "offer": "Auntie Jin sent you? Hold the paper by the edges. The gold’s still wet.",
+        "question": "Jin needs the tag for “water” on this sketch. Which word goes on it?",
+        "choices": [
+          "茶",
+          "水"
+        ],
+        "word": "水",
+        "correction": "That’s tea. I’ll keep it for my next painting! Here’s the tag for this one.",
+        "matched": "That’s the one. Jin will recognise it.",
+        "label": "Here’s how I label the sketch.",
+        "given": "One sketch is plenty! You’ll find Jin under the orange awning.",
+        "recall": {
+          "skill": "progressive-ne",
+          "invite": "Ready to head on, or are you still looking?",
+          "meaning": "Tell Xiao Rui you’re still looking, in Mandarin.",
+          "tiles": [
+            "我",
+            "正在",
+            "看",
+            "呢"
+          ]
+        }
+      }
+    },
+    {
+      "id": "table/chapter_09_chongqing/chaotianmen",
+      "kind": "table",
+      "status": "active",
+      "data": {
+        "district": {
+          "title": "Chaotianmen · Two colours of silk",
+          "goal": "Meet Auntie Jin outside the striped cloth shop.",
+          "bed": "market",
+          "locals": {
+            "sample": [
+              "AuntJin",
+              "Talk to Auntie Jin"
+            ],
+            "quay": [
+              "DockHand",
+              "Ask about the quay"
+            ],
+            "sketch": [
+              "Sketcher",
+              "Talk to the artist"
+            ]
+          },
+          "exits": {
+            "to_promenade": [
+              "cq_liangjiang_walk",
+              "from_quay",
+              "Return along the river"
+            ]
+          }
+        },
+        "goals": {
+          "out": "Go down to the quay, then up to the artist’s easel on the right.",
+          "back": "Take the river sketch back to Jin at the orange awning.",
+          "done": "Find your scarf in the shop window or stroll back to the station."
+        },
+        "encounters": [
+          {
+            "$record": "chongqing.chaotianmen.sample"
+          },
+          {
+            "$record": "chongqing.fact.chaotianmen_quay"
+          },
+          {
+            "$record": "chongqing.chaotianmen.sketch"
+          }
+        ]
+      }
+    },
+    {
+      "id": "table/chapter_09_chongqing/clock_inn",
+      "kind": "table",
+      "status": "active",
+      "data": {
+        "door_shut": [
+          "MEI",
+          "You’ll need your key card for the lift. Come over to the desk."
+        ],
+        "check_in": [
+          "MEI",
+          "That’s everything sorted. Your moped’s parked off the square. Here’s the card for 806. You can see the clock from your pillow."
+        ],
+        "take_key": "Take the key",
+        "not_yet": "Not yet",
+        "room_ready": "Take the lift on the right to room 806.",
+        "hint": [
+          "MEI",
+          "Your room is upstairs. If you’re heading out to the lights first, keep the card with you."
+        ],
+        "night": [
+          "",
+          "The minute hand moves. I’ve been watching it instead of checking my phone. That might be a first since Suzhou."
+        ],
+        "dawn": [
+          "",
+          "A rider below straps down a stack of boxes. He tugs twice to check the knot. I do that too."
+        ],
+        "sleep": [
+          "",
+          "Helmet off. Phone face down. The clock across the square can take the night shift."
+        ],
+        "rest": "Sleep until morning",
+        "sunrise": "06:40   /   THE NEXT MORNING",
+        "farewell": "Say goodbye to Mei or head out to the square.",
+        "walk_on": "The river lights are on. Walk to Hongyadong or back to Shibati.",
+        "awake": "The stalls are opening. Take the key back to reception.",
+        "checkout": "Return your key to Mei at the brass bell.",
+        "check_out": [
+          "MEI",
+          "You’re up early! Xiao He left this ticket for you. Breakfast is under the striped awning on Bayi Road."
+        ],
+        "return_key": "Return key",
+        "breakfast_hint": "Head out for breakfast on Bayi Road.",
+        "out": [
+          "MEI",
+          "Through the front door, then follow the steam. Xiao He’s waiting at the far end of the stalls."
+        ],
+        "route": "The steam from the first batch drifts up the lane. Breakfast now, or a day to myself?",
+        "later_today": "JIEFANGBEI   /   DUSK",
+        "skip": "Go out until dusk",
+        "baker_goodbye": [
+          "BREAKFAST SELLER",
+          "Two bags between you and not a crumb left. Come by again tomorrow!"
+        ],
+        "later": [
+          "MEI",
+          "Have a good ride. I’ll keep an eye on that clock for you."
+        ],
+        "breakfast_exit": "Walk to Bayi Road",
+        "locked": [
+          "",
+          "I’ve handed the key back. No need to go upstairs."
+        ],
+        "reminder": [
+          "",
+          "I’ve still got the key card. I should take it back to the desk."
+        ],
+        "note": [
+          "BREAKFAST SELLER",
+          "Xiao He left me a voice note about the side dish. Can you catch how much tofu skin to pack?"
+        ],
+        "prompt": "How much tofu skin goes in the bag?",
+        "amounts": [
+          "One portion",
+          "Two portions"
+        ],
+        "basket": [
+          "BREAKFAST SELLER",
+          "Two bags, two warm buns. Quick, before they go cold. Xiao He’s waiting by the stalls."
+        ],
+        "hungry": [
+          "XIAO HE",
+          "The baker has our order. See those round bamboo baskets? Follow the steam."
+        ],
+        "handoff": "Bring the spare breakfast to Xiao He by the fruit stalls.",
+        "delivered": [
+          "XIAO HE",
+          "For me? I meant for you to save the second one for the road. Well… half each?"
+        ],
+        "extra": [
+          "XIAO HE",
+          "I keep thinking about the bit of the city you can’t see from the clock. Let’s follow the river next time."
+        ],
+        "done": "Explore the lane, then return to the square on the right.",
+        "river": "Ride up to 11F and return to the inn by the clock.",
+        "hotel": "Walk back to the square and the inn by the clock.",
+        "after": "The clock is lit. Stay at the inn under the bed sign on the right."
+      }
+    },
+    {
+      "id": "table/chapter_09_chongqing/preview_route",
+      "kind": "table",
+      "status": "active",
+      "data": {
+        "cq_jiaochangkou_upper": {
+          "title": "Jiaochangkou · Upper street",
+          "goal": "Meet the courier by the station or cross towards Shibati.",
+          "bed": "city",
+          "locals": {
+            "take_list": [
+              "Courier",
+              "Talk to the courier"
+            ]
+          },
+          "exits": {
+            "to_linjiangmen": [
+              "cq_yuzhong_roads",
+              "from_jiaochangkou",
+              "Ride Line 2 to Linjiangmen",
+              "LINE 2   /   LINJIANGMEN"
+            ],
+            "to_liziba": [
+              "rail",
+              "Back to Liziba",
+              "Return along Line 2, then walk down to the riverside viewpoint."
+            ],
+            "to_shibati": [
+              "cq_shibati_lower",
+              "from_jiaochangkou",
+              "Descend to Shibati"
+            ]
+          }
+        },
+        "cq_shibati_lower": {
+          "title": "Shibati · Stone lanes",
+          "goal": "Meet Xiao He on the landing or keep going down to the food lane.",
+          "bed": "market",
+          "locals": {
+            "confirm_levels": [
+              "Guide",
+              "Talk to Xiao He"
+            ],
+            "side_alley": [
+              "Sister",
+              "Ask about the alley",
+              "TEA SELLER",
+              "Up here, I can hear the orders before I can smell them. Follow the steps down. Auntie Zhou’s shop is the one with the red awning."
+            ]
+          },
+          "exits": {
+            "to_jiaochangkou": [
+              "cq_jiaochangkou_upper",
+              "from_shibati",
+              "Climb to Jiaochangkou"
+            ],
+            "to_food_lane": [
+              "cq_food_lane",
+              "from_shibati",
+              "Follow the food lane"
+            ]
+          }
+        },
+        "cq_food_lane": {
+          "title": "Yuzhong · Food lane",
+          "goal": "Find the family hotpot shop under the red awning.",
+          "bed": "market",
+          "exits": {
+            "to_shibati": [
+              "cq_shibati_lower",
+              "from_food_lane",
+              "Go back to Shibati"
+            ],
+            "to_hotpot_shop": [
+              "cq_hotpot_shop",
+              "from_food_lane",
+              "Enter the hotpot shop"
+            ],
+            "to_jiefangbei": [
+              "cq_yuzhong_roads",
+              "from_food_lane",
+              "Out to the Yuzhong roads"
+            ]
+          }
+        },
+        "cq_hotpot_shop": {
+          "title": "Yuzhong · Family hotpot shop",
+          "goal": "Talk to Auntie Zhou at the counter.",
+          "bed": "market",
+          "exits": {
+            "to_food_lane": [
+              "cq_food_lane",
+              "from_hotpot_shop",
+              "Back to the food lane"
+            ]
+          }
+        },
+        "cq_jiefangbei": {
+          "title": "Jiefangbei · Pedestrian square",
+          "goal": "Find the inn right of the clock, or keep on to Hongyadong.",
+          "bed": "city",
+          "locals": {
+            "clock_story": [
+              "Rendezvous",
+              "Ask about the clock",
+              "LOCAL",
+              "My friends always say ‘meet at the clock’. There’s a clock on each of the four sides facing the streets. Guess how often we miss each other?"
+            ],
+            "supper_guest": [
+              "Family",
+              "Chat at the food stall"
+            ]
+          },
+          "exits": {
+            "to_food_lane": [
+              "cq_yuzhong_roads",
+              "from_clock",
+              "Road back to Shibati"
+            ],
+            "to_inn": [
+              "cq_inn_lobby",
+              "from_plaza",
+              "Enter the inn"
+            ],
+            "to_hongyadong": [
+              "cq_yuzhong_roads",
+              "from_clock",
+              "Road towards Hongyadong"
+            ]
+          }
+        },
+        "cq_inn_lobby": {
+          "title": "Jiefangbei · Clock Inn",
+          "goal": "Talk to Mei at the brass bell or go back to the square.",
+          "bed": "city",
+          "locals": {
+            "inn_desk": [
+              "MeiLin",
+              "Talk to the receptionist"
+            ]
+          },
+          "exits": {
+            "inn_lift": [
+              "cq_clock_room",
+              "from_desk",
+              "Take the lift to 806"
+            ],
+            "inn_front": [
+              "cq_jiefangbei",
+              "from_inn",
+              "Return to the square"
+            ]
+          }
+        },
+        "cq_clock_room": {
+          "title": "Clock Inn · 806",
+          "goal": "Look out at the clock, then turn in by the green quilt.",
+          "bed": "city",
+          "fixtures": {
+            "sleep": "Turn in for the night",
+            "window": "Look at the clock"
+          },
+          "exits": {
+            "down_to_desk": [
+              "cq_inn_lobby",
+              "from_room",
+              "Go down to reception"
+            ]
+          }
+        },
+        "cq_bayi_lane": {
+          "title": "Bayi Road · Morning market",
+          "goal": "Look for the bamboo steamers under the striped awning.",
+          "bed": "market",
+          "locals": {
+            "breakfast": [
+              "Baker",
+              "Collect breakfast"
+            ],
+            "runner": [
+              "Runner",
+              "Talk to the runner",
+              "RUNNER",
+              "You can still see the clock if you stand on your toes. By lunchtime you have to stand on someone else’s."
+            ],
+            "share_buns": [
+              "Guide",
+              "Talk to Xiao He"
+            ]
+          },
+          "exits": {
+            "back_desk": [
+              "cq_inn_lobby",
+              "from_bayi",
+              "Back to the inn"
+            ],
+            "back_square": [
+              "cq_jiefangbei",
+              "from_inn",
+              "Explore until dusk",
+              "The morning crowd gives way to lunch queues. By the time you circle back to the clock, the shop lights are on again."
+            ]
+          }
+        },
+        "cq_hongyadong_upper": {
+          "title": "Hongyadong · Upper street",
+          "goal": "Cross to the balcony, or take the lift on the right to 1F.",
+          "bed": "city",
+          "locals": {
+            "BalconyView": [
+              "Photographer",
+              "Look from the balcony",
+              "PHOTOGRAPHER",
+              "You walked in at street level, right? We’re on floor eleven. Take the lift down to the first floor and you’ll step outside onto another street."
+            ]
+          },
+          "exits": {
+            "to_jiefangbei": [
+              "cq_yuzhong_roads",
+              "from_hongyadong",
+              "Back to Cangbai Road"
+            ],
+            "to_riverfront": [
+              "cq_hongyadong_river",
+              "from_upper",
+              "Take the lift to 1F",
+              "From Cangbai Road, ride down to the riverside entrance on Jiabin Road."
+            ]
+          }
+        },
+        "cq_hongyadong_river": {
+          "title": "Hongyadong · Riverfront",
+          "goal": "Cross at the zebra crossing and turn back to see the lights.",
+          "bed": "waterfront",
+          "locals": {
+            "bridge_sketch": [
+              "Artist",
+              "Look at the sketch",
+              "SKETCH ARTIST",
+              "The bridge beside the lights? That’s Qiansimen, across the Jialing. When I draw this place, I start with the cables and work my way down to the water."
+            ]
+          },
+          "exits": {
+            "to_upper": [
+              "cq_hongyadong_upper",
+              "from_riverfront",
+              "Take the lift to 11F"
+            ],
+            "to_walk": [
+              "cq_liangjiang_walk",
+              "from_hongyadong",
+              "Take the riverside steps"
+            ]
+          }
+        },
+        "cq_liangjiang_walk": {
+          "title": "Liangjianghui · Jialing river walk",
+          "goal": "Across the landing, the river path leads to the old textile quay.",
+          "bed": "waterfront",
+          "locals": {
+            "porter": [
+              "FormerPorter",
+              "Talk by the flood gauge",
+              "OLD PORTER",
+              "We used to haul the cloth up from the boats. My daughter takes her bolts down the other way now. Look for her orange awning above the old quay."
+            ]
+          },
+          "exits": {
+            "to_hongyadong": [
+              "cq_hongyadong_river",
+              "from_walk",
+              "Climb to Jiabin Road"
+            ],
+            "to_quay": [
+              "cq_chaotianmen",
+              "from_promenade",
+              "Walk to the textile quay"
+            ]
+          }
+        },
+        "cq_yuzhong_roads": {
+          "title": "Yuzhong · Local roads",
+          "goal": "Follow the pavements or ride between the blue parking signs.",
+          "bed": "city",
+          "locals": {
+            "road_help": [
+              "Mechanic",
+              "Talk to the mechanic",
+              "MECHANIC",
+              "There’s your moped. Stay on the green cycle track. Pull in by a blue P to park. You can take the stairs on foot, too."
+            ],
+            "road_corners": [
+              "CrossingLocal",
+              "Talk to the local",
+              "LOCAL",
+              "The clock is just up those steps. See the green station sign? It’s one stop back to Jiaochangkou."
+            ],
+            "road_tea": [
+              "TeaStall",
+              "Talk to the tea seller",
+              "TEA SELLER",
+              "If you’re going to the river, follow the tea stalls all the way to Cangbai Road. Leave your bike at the last bay: the lift won’t take it."
+            ]
+          },
+          "exits": {
+            "to_jiaochangkou": [
+              "cq_jiaochangkou_upper",
+              "from_linjiangmen",
+              "Ride Line 2 to Jiaochangkou",
+              "LINE 2   /   JIAOCHANGKOU"
+            ],
+            "to_food_lane": [
+              "cq_food_lane",
+              "from_jiefangbei",
+              "Walk to the Shibati food lane"
+            ],
+            "to_clock": [
+              "cq_jiefangbei",
+              "from_food_lane",
+              "Walk into the clock square"
+            ],
+            "to_hongyadong": [
+              "cq_hongyadong_upper",
+              "from_jiefangbei",
+              "Walk to Hongyadong"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "resident.cq_jiaochangkou_upper.Courier.1",
+      "kind": "resident",
+      "status": "active",
+      "data": {
+        "id": "resident.cq_jiaochangkou_upper.Courier.1",
+        "room": "cq_jiaochangkou_upper",
+        "actor": "NPCs/Courier",
+        "speaker": "Courier at the crossing",
+        "objective": "Help the courier identify the unmarked order",
+        "entry_call": "Mind giving me a hand? This order’s ready, but the bag has no name.",
+        "targets": [
+          "找",
+          "谁",
+          "名字"
+        ],
+        "opening": "The cook down in Shibati knows every regular. Are you looking for someone down there, too?",
+        "model": [
+          "我",
+          "去",
+          "找",
+          "朋友"
+        ],
+        "gloss": "I'm going to look for a friend.",
+        "rule": "Two actions can happen in sequence without 'and'. In 去找朋友, finding the friend is the purpose of going.",
+        "prompt": "I'm going to look for a friend.",
+        "answer": [
+          "我",
+          "去",
+          "找",
+          "朋友"
+        ],
+        "skill": "serial-purpose",
+        "lead": "A courier turns the bag round. There's no full name on the order.",
+        "reply_context": "The courier wants to know who you’re looking for in Shibati."
+      }
+    },
+    {
+      "id": "resident.cq_jiaochangkou_upper.FruitSeller.2",
+      "kind": "resident",
+      "status": "active",
+      "data": {
+        "id": "resident.cq_jiaochangkou_upper.FruitSeller.2",
+        "teaches_rules": [
+          "two-before-classifier"
+        ],
+        "room": "cq_jiaochangkou_upper",
+        "actor": "NPCs/FruitSeller",
+        "speaker": "Fruit seller",
+        "objective": "Count the apples before sharing them",
+        "targets": [
+          "两",
+          "半",
+          "一半"
+        ],
+        "opening": "Three apples in my basket, two in yours. Before I cut one in half for the children, let's count what we each have.",
+        "model": [
+          "我",
+          "有",
+          "三",
+          "个",
+          "苹果"
+        ],
+        "gloss": "I have three apples.",
+        "rule": "有 (yǒu) tells what you have, not what you want (要, yào). For two apples use 两 before 个. 一半 means half.",
+        "prompt": "I have two apples.",
+        "answer": [
+          "我",
+          "有",
+          "两",
+          "个",
+          "苹果"
+        ],
+        "lead": "A fruit seller is dividing apples between two baskets for the children.",
+        "reply_context": "The seller counted three in her basket. Tell her how many apples are in yours."
+      }
+    },
+    {
+      "id": "resident.cq_jiaochangkou_upper.Courier.3",
+      "kind": "resident",
+      "status": "active",
+      "data": {
+        "id": "resident.cq_jiaochangkou_upper.Courier.3",
+        "room": "cq_jiaochangkou_upper",
+        "actor": "NPCs/Courier",
+        "speaker": "Courier",
+        "objective": "Ask the courier who it's for",
+        "targets": [
+          "叫",
+          "请问",
+          "什么"
+        ],
+        "opening": "I've found a first name on the parcel. Rather than shout it across the street, how would you ask who it's for?",
+        "model": [
+          "请问",
+          "你",
+          "叫",
+          "什么",
+          "名字"
+        ],
+        "gloss": "Excuse me, what's your name?",
+        "rule": "叫什么名字 asks for a name. 请问 softens the question.",
+        "prompt": "Excuse me, what's your name?",
+        "answer": [
+          "请问",
+          "你",
+          "叫",
+          "什么",
+          "名字"
+        ],
+        "recovery": true,
+        "lead": "The courier finds a first name after all. It isn't enough to shout it across a busy street.",
+        "reply_context": "You've met the courier twice without catching their name. Ask politely."
+      }
+    },
+    {
+      "id": "resident.cq_shibati_lower.Guide.1",
+      "kind": "resident",
+      "status": "active",
+      "data": {
+        "id": "resident.cq_shibati_lower.Guide.1",
+        "teaches_rules": [
+          "time-before-action"
+        ],
+        "room": "cq_shibati_lower",
+        "actor": "NPCs/Guide",
+        "speaker": "Xiao He",
+        "objective": "Find out when the steps are busy",
+        "targets": [
+          "中午",
+          "下午",
+          "上午"
+        ],
+        "opening": "These steps are cool in the morning. By noon the tea stall is busy; in the afternoon we find shade.",
+        "model": [
+          "我们",
+          "下午",
+          "去"
+        ],
+        "gloss": "We'll go in the afternoon.",
+        "rule": "Use the time before 去; it can also come before the subject.",
+        "prompt": "We're going in the afternoon.",
+        "answer": [
+          "我们",
+          "下午",
+          "去"
+        ],
+        "lead": "Xiao He picks a patch of shade to watch the foot traffic.",
+        "reply_context": "The guide wants to know when your group plans to go."
+      }
+    },
+    {
+      "id": "resident.cq_shibati_lower.Sister.2",
+      "kind": "resident",
+      "status": "active",
+      "data": {
+        "id": "resident.cq_shibati_lower.Sister.2",
+        "room": "cq_shibati_lower",
+        "actor": "NPCs/Sister",
+        "speaker": "Tea seller",
+        "objective": "Find the tea seller's shortcut",
+        "targets": [
+          "儿子",
+          "孩子",
+          "哥哥"
+        ],
+        "opening": "My son knows the steps by heart. His older brother still takes the long way round.",
+        "model": [
+          "他",
+          "是",
+          "我",
+          "儿子"
+        ],
+        "gloss": "He's my son.",
+        "rule": "",
+        "prompt": "He's my son.",
+        "answer": [
+          "他",
+          "是",
+          "我",
+          "儿子"
+        ],
+        "lead": "The tea seller laughs: her children never agree on the quickest way through these steps.",
+        "reply_context": "Someone asks how you're related to the boy beside you."
+      }
+    },
+    {
+      "id": "resident.cq_shibati_lower.Guide.3",
+      "kind": "resident",
+      "status": "active",
+      "data": {
+        "id": "resident.cq_shibati_lower.Guide.3",
+        "room": "cq_shibati_lower",
+        "actor": "NPCs/Guide",
+        "speaker": "Xiao He",
+        "objective": "Hear how the visitors got here",
+        "targets": [
+          "中国",
+          "国",
+          "飞机"
+        ],
+        "opening": "I've met visitors from several countries this week. One flew to China and then came here by train.",
+        "model": [
+          "我",
+          "坐",
+          "火车",
+          "来"
+        ],
+        "gloss": "I came by train.",
+        "rule": "In 坐火车来, the first action tells how the second is done: come by taking the train.",
+        "prompt": "I came by plane.",
+        "answer": [
+          "我",
+          "坐",
+          "飞机",
+          "来"
+        ],
+        "recovery": true,
+        "skill": "serial-means",
+        "lead": "Xiao He has been comparing journeys. Someone came by train after a much longer flight.",
+        "reply_context": "The guide is comparing people's journeys. Say how you got here."
+      }
+    },
+    {
+      "id": "resident.cq_food_lane.Guide.1",
+      "kind": "resident",
+      "status": "active",
+      "data": {
+        "id": "resident.cq_food_lane.Guide.1",
+        "teaches_rules": [
+          "calendar-day-question"
+        ],
+        "room": "cq_food_lane",
+        "actor": "NPCs/Guide",
+        "speaker": "Xiao He",
+        "objective": "Check the order slip with Xiao He",
+        "targets": [
+          "时间",
+          "天",
+          "号"
+        ],
+        "opening": "My aunt closes one day a month. Here's the opening time and today's date on her order slip.",
+        "model": [
+          "今天",
+          "几",
+          "号"
+        ],
+        "gloss": "What is today's date?",
+        "rule": "几 asks for a number. Here 号 means day of the month, not an address.",
+        "prompt": "What's today's date?",
+        "answer": [
+          "今天",
+          "几",
+          "号"
+        ],
+        "lead": "Xiao He unfolds a slip with today's date and the shop hours on it.",
+        "reply_context": "The guide is filling in a date on the order slip. Check it with the vendor."
+      }
+    },
+    {
+      "id": "resident.cq_food_lane.Vendor.2",
+      "kind": "resident",
+      "status": "active",
+      "data": {
+        "id": "resident.cq_food_lane.Vendor.2",
+        "teaches_rules": [
+          "degree",
+          "small-quantity"
+        ],
+        "room": "cq_food_lane",
+        "actor": "NPCs/Vendor",
+        "speaker": "Noodle vendor",
+        "objective": "Taste the broth at the noodle stall",
+        "targets": [
+          "一些",
+          "有点儿",
+          "太"
+        ],
+        "opening": "Some noodles are for the waiting table. Try the broth: a little hot, not too hot.",
+        "model": [
+          "有点儿",
+          "热"
+        ],
+        "gloss": "It's a little hot.",
+        "rule": "有点儿 before an adjective describes a degree. 一点儿水 is instead a small amount of water.",
+        "prompt": "It's a little hot.",
+        "answer": [
+          "有点儿",
+          "热"
+        ],
+        "lead": "The noodle vendor offers a taste before the bowls go to the table.",
+        "reply_context": "The vendor offers you a taste. Tell them how the food feels."
+      }
+    },
+    {
+      "id": "resident.cq_food_lane.Vendor.3",
+      "kind": "resident",
+      "status": "active",
+      "data": {
+        "id": "resident.cq_food_lane.Vendor.3",
+        "room": "cq_food_lane",
+        "actor": "NPCs/Vendor",
+        "speaker": "Street vendor",
+        "objective": "Make change at the stall",
+        "targets": [
+          "块",
+          "有",
+          "对"
+        ],
+        "opening": "This is the price of a whole bowl. Can you give your friend the price for half a bowl?",
+        "model": [
+          "十",
+          "块",
+          "钱"
+        ],
+        "gloss": "Ten yuan.",
+        "rule": "Put the number first. 块 is everyday speech for yuan; 元 is common in writing. 钱 can follow 块.",
+        "prompt": "Five yuan. (Everyday spoken form.)",
+        "answer": [
+          "五",
+          "块",
+          "钱"
+        ],
+        "recovery": true,
+        "skill": "prices",
+        "lead": "A vendor holds up a whole bowl and a half portion.",
+        "reply_context": "Someone couldn't hear the vendor. Repeat the price in everyday speech."
+      }
+    },
+    {
+      "id": "resident.cq_hotpot_shop.Cook.1",
+      "kind": "resident",
+      "status": "active",
+      "data": {
+        "id": "resident.cq_hotpot_shop.Cook.1",
+        "room": "cq_hotpot_shop",
+        "actor": "NPCs/Cook",
+        "speaker": "Auntie Zhou",
+        "objective": "Find out which pot is for lunch",
+        "targets": [
+          "早饭",
+          "午饭",
+          "晚饭"
+        ],
+        "opening": "Breakfast is long gone. We have one pot for lunch and another for the evening meal.",
+        "model": [
+          "我",
+          "中午",
+          "吃",
+          "午饭"
+        ],
+        "gloss": "I eat lunch at noon.",
+        "rule": "",
+        "prompt": "I eat lunch at noon.",
+        "answer": [
+          "我",
+          "中午",
+          "吃",
+          "午饭"
+        ],
+        "lead": "Auntie Zhou has more than one pot going. They aren't all for the same meal.",
+        "reply_context": "The cook asks about your usual lunch break."
+      }
+    },
+    {
+      "id": "resident.cq_hotpot_shop.GuestOne.2",
+      "kind": "resident",
+      "status": "active",
+      "data": {
+        "id": "resident.cq_hotpot_shop.GuestOne.2",
+        "teaches_rules": [
+          "desire-action",
+          "negative-bu"
+        ],
+        "room": "cq_hotpot_shop",
+        "actor": "NPCs/GuestOne",
+        "speaker": "Neighbour at table one",
+        "objective": "Hear the first table's evening plans",
+        "targets": [
+          "睡",
+          "睡觉",
+          "起床"
+        ],
+        "opening": "Tomorrow we get up early. Hotpot tonight is fine, but I want to sleep before the last tram.",
+        "model": [
+          "我",
+          "想",
+          "睡觉"
+        ],
+        "gloss": "I want to sleep.",
+        "rule": "想 goes before a verb. 不想 says you do not want to do it.",
+        "prompt": "I want to sleep.",
+        "answer": [
+          "我",
+          "想",
+          "睡觉"
+        ],
+        "lead": "At the first table someone looks at the time. Hotpot wasn't the last plan for tonight.",
+        "reply_context": "The guest is suggesting plans after dinner. Tell them what you'd rather do."
+      }
+    },
+    {
+      "id": "resident.cq_hotpot_shop.GuestTwo.3",
+      "kind": "resident",
+      "status": "active",
+      "data": {
+        "id": "resident.cq_hotpot_shop.GuestTwo.3",
+        "room": "cq_hotpot_shop",
+        "actor": "NPCs/GuestTwo",
+        "speaker": "Neighbour at table two",
+        "objective": "Check whether the others have finished",
+        "targets": [
+          "正在",
+          "在",
+          "你们"
+        ],
+        "opening": "Don't clear the bowls just yet. Are you all still eating? The little group isn't finished.",
+        "model": [
+          "我们",
+          "正在",
+          "吃",
+          "呢"
+        ],
+        "gloss": "We're in the middle of eating.",
+        "rule": "正在 before the verb marks ongoing action. 呢 can reinforce that the action is still going on: 我们正在吃呢.",
+        "prompt": "We're still eating.",
+        "answer": [
+          "我们",
+          "正在",
+          "吃",
+          "呢"
+        ],
+        "recovery": true,
+        "skill": "progressive-ne",
+        "lead": "At the next table a hand reaches for the bowls. Not everyone has put down their chopsticks.",
+        "reply_context": "A server reaches for the bowls. Let them know your group hasn't finished."
+      }
+    },
+    {
+      "id": "resident.cq_jiefangbei.Barista.1",
+      "kind": "resident",
+      "status": "active",
+      "data": {
+        "id": "resident.cq_jiefangbei.Barista.1",
+        "room": "cq_jiefangbei",
+        "actor": "NPCs/Barista",
+        "speaker": "Barista by the clock",
+        "objective": "Sort out the drinks by the clock",
+        "targets": [
+          "只",
+          "非常",
+          "都"
+        ],
+        "opening": "Everyone wants a hot drink. Only one person wants milk; she likes it very much.",
+        "model": [
+          "我",
+          "只",
+          "要",
+          "牛奶"
+        ],
+        "gloss": "I only want milk.",
+        "rule": "只 before the verb means only; don't confuse it with the animal classifier 只, pronounced zhī rather than zhǐ.",
+        "prompt": "I only want tea.",
+        "answer": [
+          "我",
+          "只",
+          "要",
+          "茶"
+        ],
+        "skill": "restrictive-zhi",
+        "lead": "By the clock, the barista is checking which drink needs milk.",
+        "reply_context": "The barista offers to add a snack. Clarify your order."
+      }
+    },
+    {
+      "id": "resident.cq_jiefangbei.Child.2",
+      "kind": "resident",
+      "status": "active",
+      "data": {
+        "id": "resident.cq_jiefangbei.Child.2",
+        "room": "cq_jiefangbei",
+        "actor": "NPCs/Child",
+        "speaker": "Child by the flower stall",
+        "objective": "Count the family's flower bags",
+        "targets": [
+          "妈妈",
+          "爸爸",
+          "家"
+        ],
+        "opening": "My mum and dad are taking flowers home. I'm keeping count of the bags.",
+        "model": [
+          "爸爸",
+          "在",
+          "家",
+          "妈妈",
+          "也",
+          "在",
+          "家"
+        ],
+        "gloss": "Dad's at home; Mum is too.",
+        "rule": "Give one statement, then a second with 也 before its verb. You don't need an English-style 'and' between them.",
+        "prompt": "Dad is at home. Mum is at home too.",
+        "answer": [
+          "爸爸",
+          "在",
+          "家",
+          "妈妈",
+          "也",
+          "在",
+          "家"
+        ],
+        "skill": "parallel-ye",
+        "lead": "A child at the flower stall is trying to keep count as the family gathers its bags.",
+        "reply_context": "The child asks where your parents are. Tell them about both parents."
+      }
+    },
+    {
+      "id": "resident.cq_hongyadong_upper.Photographer.1",
+      "kind": "resident",
+      "status": "active",
+      "data": {
+        "id": "resident.cq_hongyadong_upper.Photographer.1",
+        "room": "cq_hongyadong_upper",
+        "actor": "NPCs/Photographer",
+        "speaker": "Balcony photographer",
+        "objective": "Read a line for the postcard",
+        "targets": [
+          "读",
+          "读书",
+          "写"
+        ],
+        "opening": "A postcard is small enough for one line. Read the line back before you write it to your friend.",
+        "model": [
+          "我",
+          "读书",
+          "还",
+          "写",
+          "字"
+        ],
+        "gloss": "I read books and also write characters.",
+        "rule": "还 before the second action can add something else that you do. The subject needn't be repeated.",
+        "prompt": "I read books and also write characters.",
+        "answer": [
+          "我",
+          "读书",
+          "还",
+          "写",
+          "字"
+        ],
+        "skill": "parallel-hai",
+        "lead": "A photographer holds the postcard up to the balcony light. There’s space for one line.",
+        "reply_context": "The photographer asks what you do with your notebook."
+      }
+    },
+    {
+      "id": "resident.cq_hongyadong_upper.Guide.2",
+      "kind": "resident",
+      "status": "active",
+      "data": {
+        "id": "resident.cq_hongyadong_upper.Guide.2",
+        "room": "cq_hongyadong_upper",
+        "actor": "NPCs/Guide",
+        "speaker": "Balcony guide",
+        "objective": "Catch the balcony farewell",
+        "targets": [
+          "再见",
+          "再",
+          "见"
+        ],
+        "opening": "Hear the neighbours calling across the balcony? That's how we say goodbye at the end of the day.",
+        "model": [
+          "再见"
+        ],
+        "gloss": "Goodbye.",
+        "rule": "",
+        "prompt": "Goodbye.",
+        "answer": [
+          "再见"
+        ],
+        "recovery": true,
+        "lead": "The guide pauses while neighbours on the balcony say their goodbyes.",
+        "reply_context": "It's time to carry on along the river. Leave the guide with a farewell."
+      }
+    },
+    {
+      "id": "resident.cq_hongyadong_river.Artist.1",
+      "kind": "resident",
+      "status": "active",
+      "data": {
+        "id": "resident.cq_hongyadong_river.Artist.1",
+        "room": "cq_hongyadong_river",
+        "actor": "NPCs/Artist",
+        "speaker": "River painter",
+        "objective": "Compare the painter's three memories",
+        "targets": [
+          "好听",
+          "好看",
+          "好吃"
+        ],
+        "opening": "I could paint the windows, but that wouldn't tell you how the song sounded or how Auntie's hotpot tasted.",
+        "model": [
+          "好听"
+        ],
+        "gloss": "It sounds lovely!",
+        "rule": "When the subject is obvious from the scene, a reaction can stand alone. 好听！ is a complete response to the song.",
+        "prompt": "It sounds lovely.",
+        "answer": [
+          "好听"
+        ],
+        "skill": "no-subject",
+        "lead": "The river painter remembers a song, a meal and a view. They don't all take the same compliment.",
+        "reply_context": "A musician finishes a phrase. Let the artist know you enjoyed listening."
+      }
+    },
+    {
+      "id": "resident.longjing_tea_village.receipt_clerk.4",
+      "kind": "resident",
+      "status": "active",
+      "data": {
+        "id": "resident.longjing_tea_village.receipt_clerk.4",
+        "room": "cq_hongyadong_river",
+        "actor": "NPCs/Vendor",
+        "speaker": "River-stall vendor",
+        "objective": "Compare the two tea packets",
+        "targets": [
+          "元",
+          "少",
+          "多"
+        ],
+        "opening": "Put the two packets on my counter. One holds more tea, one less. The price tag is written in yuan.",
+        "model": [
+          "这个",
+          "十",
+          "元"
+        ],
+        "gloss": "This one is ten yuan.",
+        "rule": "",
+        "prompt": "This one is twenty yuan.",
+        "answer": [
+          "这个",
+          "二",
+          "十",
+          "元"
+        ],
+        "literal": "this one · ten · yuan",
+        "alternatives": [
+          [
+            "这",
+            "个",
+            "二",
+            "十",
+            "元"
+          ]
+        ],
+        "lead": "The vendor puts two packets side by side. They aren't filled to the same level.",
+        "reply_context": "Someone points to the other price tag. Read that one for them."
+      }
+    },
+    {
+      "id": "line/chapter_09_chongqing/food_visit/interact/you_know_both_ways_now_3cb5a03c",
+      "kind": "line",
+      "status": "active",
+      "data": "You know both ways now. The food lane is just off the lower landing."
+    },
+    {
+      "id": "line/chapter_09_chongqing/food_visit/interact/look_for_hu_gu_hotpot_f23294d4",
+      "kind": "line",
+      "status": "active",
+      "data": "Look for 火锅 (huǒ guō, hotpot) on the red sign. That’s Auntie Zhou’s family place. You can smell the chilli oil from here."
+    },
+    {
+      "id": "line/chapter_09_chongqing/food_visit/interact/the_tofu_skin_is_ready_9fad05a1",
+      "kind": "line",
+      "status": "active",
+      "data": "The tofu skin is ready. Listen closely before bringing each table its plates."
+    },
+    {
+      "id": "line/chapter_09_chongqing/food_visit/_direction_primer/this_is_the_lower_landing_77b1e64c",
+      "kind": "line",
+      "status": "active",
+      "data": "This is the lower landing. Hear how we describe following the stairs down, then back up."
+    },
+    {
+      "id": "line/chapter_09_chongqing/food_visit/_cook_recall/one_portion_for_you_now_4e203e25",
+      "kind": "line",
+      "status": "active",
+      "data": "One portion for you. Now listen for what the two tables ordered."
+    },
+    {
+      "id": "line/chapter_09_chongqing/food_visit/_serve_table/auntie_zhou_will_show_you_f92f4941",
+      "kind": "line",
+      "status": "active",
+      "data": "Auntie Zhou will show you how we order. She’s at the counter."
+    },
+    {
+      "id": "line/chapter_09_chongqing/food_visit/_serve_table/both_orders_landed_at_the_aa4fe7ff",
+      "kind": "line",
+      "status": "active",
+      "data": "Both orders landed at the right tables. Thanks for helping out!"
+    },
+    {
+      "id": "line/chapter_09_chongqing/food_visit/_served/that_s_ours_there_s_1749b067",
+      "kind": "line",
+      "status": "active",
+      "data": "That’s ours. There’s another order across the aisle."
+    },
+    {
+      "id": "line/chapter_09_chongqing/food_visit/_offer_guide/it_s_the_shop_up_b0d45352",
+      "kind": "line",
+      "status": "active",
+      "data": "It’s the shop up the little stone steps, under the red awning."
+    },
+    {
+      "id": "line/chapter_09_chongqing/food_visit/_offer_guide/want_me_to_show_you_f52e22c5",
+      "kind": "line",
+      "status": "active",
+      "data": "Want me to show you where Auntie Zhou is cooking?"
+    },
+    {
+      "id": "line/chapter_09_chongqing/chapter_preview/use/you_made_it_to_auntie_41217520",
+      "kind": "line",
+      "status": "active",
+      "data": "You made it to Auntie Zhou’s! Did she make you stay for a bowl too?"
+    },
+    {
+      "id": "line/chapter_09_chongqing/chapter_preview/use/the_supper_order_is_in_0fc89963",
+      "kind": "line",
+      "status": "active",
+      "data": "The supper order is in your pocket. Cross at the stripes, then take the stone steps down to Shibati."
+    },
+    {
+      "id": "line/chapter_09_chongqing/chapter_preview/use/i_m_waiting_on_a_276e849e",
+      "kind": "line",
+      "status": "active",
+      "data": "I’m waiting on a delivery here. Could you take this supper order down to Auntie Zhou? Red awning, just past the Shibati steps."
+    },
+    {
+      "id": "line/chapter_09_chongqing/chapter_preview/use/so_auntie_zhou_saved_you_a508148c",
+      "kind": "line",
+      "status": "active",
+      "data": "So Auntie Zhou saved you a seat! Last time she said ‘one more bite’, I missed the last train. Try the balcony before the lights come on."
+    },
+    {
+      "id": "line/chapter_09_chongqing/chapter_preview/use/have_you_eaten_yet_once_fc96ab85",
+      "kind": "line",
+      "status": "active",
+      "data": "Have you eaten yet? Once the two tables have their orders, there’s a seat for you too."
+    },
+    {
+      "id": "line/chapter_09_chongqing/chapter_preview/use/hungry_head_down_to_shibati_4eaf3a15",
+      "kind": "line",
+      "status": "active",
+      "data": "Hungry? Head down to Shibati. My neighbour runs a little hotpot place under a red awning."
+    },
+    {
+      "id": "line/chapter_09_chongqing/chapter_preview/_accept_order/one_table_wants_two_portions_f57dcc14",
+      "kind": "line",
+      "status": "active",
+      "data": "One table wants two portions, the other wants one. I’ve written it down. Tell her I’ll bring the vegetables after the rush."
+    }
+  ]
+}

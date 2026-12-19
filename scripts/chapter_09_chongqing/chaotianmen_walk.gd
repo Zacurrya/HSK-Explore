@@ -3,10 +3,10 @@ extends "res://scripts/chapter_09_chongqing/chapter_preview.gd"
 ## Do not replace the book, the required-route checkpoint or the player's traveller.
 @export var quay_only := false
 const DISTRICT := "cq_chaotianmen"
-const NOTES := "res://assets/data/chapter_09_chongqing/chaotianmen.json"
+const NOTES := "chapter_09_chongqing/chaotianmen"
 const SAVE_SECTION := "chaotianmen_scarf"
 const Recall := preload("res://scripts/chapter_09_chongqing/chaotianmen_recall.gd")
-var visit: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(NOTES))
+var visit: Dictionary = DialogueData.document(NOTES)
 var lines := {}
 var quay_x: float
 var arriving := false

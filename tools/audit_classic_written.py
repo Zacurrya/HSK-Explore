@@ -10,6 +10,7 @@ import re
 import subprocess
 import zipfile
 from pathlib import Path
+from dialogue_data import document
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "assets/data/classic_hsk1/written_index.json"
@@ -71,7 +72,7 @@ def audit_route(doc):
     schedule = read(directory / "road_plan.json")
     radicals = read(directory / "radical_teaching.json")
     pairs = read(directory / "shape_contrasts.json")
-    residents = read(directory.parent / "road_residents" / "encounters.json")
+    residents = document("road_residents/encounters")
     rooms = read(directory.parent / "road_residents" / "room_order.json")
     route = [(int(chapter), room, item["id"]) for chapter, room in rooms for item in residents[room]]
     assert len(route) == len({item[2] for item in route}) == 116

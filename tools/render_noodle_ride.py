@@ -4,11 +4,12 @@ import argparse
 import json
 import subprocess
 import numpy as np
+from dialogue_data import document
 
 ROOT = Path(__file__).resolve().parents[1]
 T = 24000
 R = np.random.default_rng(167)
-DATA = json.loads((ROOT/'assets/data/chapter_03_suzhou/noodle_alley.json').read_text(encoding="utf8"))
+DATA = document("chapter_03_suzhou/noodle_alley")
 
 
 def ogg(f, signal, db):

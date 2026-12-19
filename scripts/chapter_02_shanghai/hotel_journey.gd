@@ -1,9 +1,10 @@
 extends RefCounted
+const DialogueData := preload("res://scripts/journey/dialogue_catalog.gd")
 ## hotel journey: feature logic; Journey retains session and UI ownership.
 var game
 const REQUEST_PRACTICE := ["我","要","茶"]
 const SentenceInput := preload("res://scripts/ui/sentence_input.gd")
-var content: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/chapter_02_shanghai/hotel_dialogue.json"))
+var content: Dictionary = DialogueData.document("chapter_02_shanghai/hotel_dialogue")
 
 func _init(host) -> void:
 	game = host

@@ -1,4 +1,5 @@
 extends SceneTree
+const DialogueData := preload("res://scripts/journey/dialogue_catalog.gd")
 ## Retire the snow-park stage without stranding existing saves or words.
 const Host := preload("res://scripts/journey/location_host.gd")
 const FOOD := "dream_plaza_food_entertainment"
@@ -8,7 +9,7 @@ func _initialize() -> void:
 	call_deferred("_run")
 
 func _run() -> void:
-	var route: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/moped_journey.json"))
+	var route: Dictionary = DialogueData.document("moped_journey")
 	assert(not route.has(SNOW))
 	var migration := FileAccess.get_file_as_string("res://scripts/journey/chapter_route.gd")
 	assert(migration.contains('"dream_plaza_snow_leisure":"dream_plaza_food_entertainment"'))
@@ -21,7 +22,7 @@ func _run() -> void:
 	var exit := host.current.get_node("Exits/ToRiver")
 	assert(exit.get_meta("destination")=="yellow_crane_approach")
 	assert(host.dialogue_node("wuhan.lesson.city.08")!=null)
-	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/chapter_07_wuhan/city_lessons.json"))
+	var data: Dictionary = DialogueData.document("chapter_07_wuhan/city_lessons")
 	for book in data.encounters:
 		if book.dialogue_id=="wuhan.lesson.city.08":
 			assert(book.room==FOOD and book.beats[1].slice(1)==["读","读书","写"])
