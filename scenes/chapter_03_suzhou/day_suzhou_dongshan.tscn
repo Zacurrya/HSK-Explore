@@ -50,6 +50,8 @@ dialogue_id = "suzhou.dongshan.grower"
 
 [node name="Clearing" type="StaticBody2D" parent="Walkable"]
 position = Vector2(320,279)
+collision_layer = 0
+collision_mask = 0
 
 [node name="Shape" type="CollisionShape2D" parent="Walkable/Clearing"]
 shape = SubResource("Ground")

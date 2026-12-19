@@ -30,7 +30,42 @@ func _finish(game, id: String, done: Callable) -> void:
 	game.book.save()
 	done.call()
 
+# A heard order isn't a delivery. Persist the destination and pickup independently.
+func pending_table(game) -> String:
+	var table := String(game.book.file.get_value(SAVE,"pending_table",""))
+	return table if table in ["table_one","table_two"] and not completed(game,table) and not completed(game,"serve_two_tables") else ""
+
+func service_step(game) -> String:
+	if pending_table(game).is_empty():return ""
+	return "deliver_order" if completed(game,"carrying_tray") else "collect_order"
+
+func shift_active(game) -> bool:
+	return game.art.room=="cq_hotpot_shop" and completed(game,"cook_listen_order") and not completed(game,"serve_two_tables")
+
+func order_for_guest(game, npc:Node) -> String:
+	if not shift_active(game) or npc==null or not pending_table(game).is_empty():return ""
+	if npc.name=="GuestOne" and not completed(game,"table_one"):return "serve_two_tables"
+	if npc.name=="GuestTwo" and not _right_served(game):return "serve_other_table" if other_table_ready(game) else "serve_two_tables"
+	return ""
+
+func service_hint(game) -> String:
+	var table := pending_table(game)
+	if table.is_empty():return ""
+	var what := "two portions" if table=="table_one" else "one portion"
+	var side := "left" if table=="table_one" else "right"
+	return ("Bring %s to the %s table." % [what,side]) if completed(game,"carrying_tray") else ("Collect %s at Auntie Zhou’s counter." % what)
+
+func update_tray(game) -> void:
+	if game.art.room!="cq_hotpot_shop":return
+	var tray: Node2D = game.art.locations.current.get_node("ServingTray")
+	tray.visible = service_step(game)=="deliver_order"
+	if tray.visible:
+		tray.position = game.art.feet.round()+Vector2(14,-18)
+		tray.get_node("Second").visible = pending_table(game)=="table_one"
+
 func target_for(game, id: String) -> String:
+	if id=="collect_order":return "EncounterAnchors/cook_listen_order"
+	if id=="deliver_order":return "EncounterAnchors/"+pending_table(game)
 	if id=="serve_two_tables":
 		return "EncounterAnchors/table_two" if completed(game,"table_one") else "EncounterAnchors/table_one"
 	if id=="serve_other_table":return "EncounterAnchors/table_two"
@@ -61,6 +96,9 @@ func update_prompts(game) -> String:
 			var guest := "GuestTwo" if completed(game,"table_one") else "GuestOne"
 			rows = [["cook_listen_order","Cook"],["serve_two_tables",guest]]
 			if other_table_ready(game):rows.append(["serve_other_table","GuestTwo"])
+			var step := service_step(game)
+			if not step.is_empty():
+				rows = [[step, "Cook" if step=="collect_order" else ("GuestOne" if pending_table(game)=="table_one" else "GuestTwo")]]
 		_: return ""
 	var host = game.art.locations
 	if not is_instance_valid(host.current):
@@ -111,6 +149,20 @@ func interact(game, id: String, done: Callable) -> bool:
 				var intro := "The supper order! You’ve saved me a trip." if completed(game,"take_list") else "Hungry? Pull up a stool. I’m one pair of hands short."
 				game._note("AUNTIE ZHOU",intro+" That’s 豆皮 (dòu pí), tofu skin. Listen for how many portions each table wants.",
 					_teach.bind(game,"one",_order_second_model.bind(game,done)))
+		"collect_order","deliver_order":
+			if id!=service_step(game) or game.art.room!="cq_hotpot_shop":return false
+			var spot: Vector2 = game.art.locations.point(target_for(game,id),Vector2.INF)
+			if game.art.feet.distance_to(spot)>=49.0:return false
+			if id=="collect_order":
+				game.book.file.set_value(SAVE,"carrying_tray",true)
+				game.book.save()
+				update_tray(game)
+				done.call()
+			else:
+				var table := pending_table(game)
+				game.book.file.set_value(SAVE,"pending_table","")
+				game.book.file.set_value(SAVE,"carrying_tray",false)
+				_served(game,table,done)
 		"serve_two_tables":
 			_serve_table(game,done)
 		"serve_other_table":
@@ -200,6 +252,9 @@ func _cook_recall(game, done: Callable, retry := false) -> void:
 			game.chat_primary = choice
 
 func _serve_table(game, done: Callable, right_first := false) -> void:
+	if not pending_table(game).is_empty():
+		game._note("YOUR ORDER",service_hint(game),done)
+		return
 	if not completed(game,"cook_listen_order"):
 		game._note("DINNER GUEST","Auntie Zhou will show you how we order. She’s at the counter.",done)
 		return
@@ -208,12 +263,19 @@ func _serve_table(game, done: Callable, right_first := false) -> void:
 		return
 	if right_first or completed(game,"table_one"):
 		_check_phrase(game,"Listen to the guest at the right table. What should you bring?","one",["One portion","Two portions"],0,
-			_served.bind(game,"table_two",done))
+			_take_order.bind(game,"table_two",done))
 	else:
 		_check_phrase(game,"Listen to the guest at the left table. What should you bring?","two",["One portion","Two portions"],1,
-			_served.bind(game,"table_one",done))
+			_take_order.bind(game,"table_one",done))
+
+func _take_order(game, table: String, done: Callable) -> void:
+	game.book.file.set_value(SAVE,"pending_table",table)
+	game.book.file.set_value(SAVE,"carrying_tray",false)
+	game.book.save()
+	done.call()
 
 func _served(game, table: String, done: Callable) -> void:
+	update_tray(game)
 	game.book.file.set_value(SAVE,table,true)
 	var both := completed(game,"table_one") and _right_served(game)
 	if both:game.book.file.set_value(SAVE,"serve_two_tables",true)

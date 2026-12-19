@@ -3,6 +3,12 @@
   "grower": "DONGSHAN GROWER",
   "offer": "My lunch order is ready to go, except for the fruit. Could you pack an apple for the cook?",
   "order": "An apple, please. Pick one from the stall, then put it in the cook’s empty basket beside me.",
+  "stock_check": [
+    ["words", "有", "个", "一"],
+    ["line", "FRUIT SELLER", ["我", "有", "一", "个", "苹果"], "I · have · one · classifier · apple", "I have one apple."],
+    ["say", "FRUIT SELLER", "You've picked it up now. Tell the cook what's in your hand, not what you want to buy."],
+    ["compose", "I have one apple.", ["我", "有", "一", "个", "苹果"], "有", []]
+  ],
   "after_pick": "That’s the apple. The empty basket beside me is for the noodle kitchen.",
   "wrong": "Those little golden ones are loquats from Dongshan. They’re fruit too, but the cook asked for an apple. Try the other basket.",
   "city_done": "Perfect. That apple’s for the cook. The golden loquats came from my sister’s orchard out by Lake Tai.",

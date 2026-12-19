@@ -1517,6 +1517,46 @@
       [
         "say",
         "GATE STAFF",
+        "Hold up your ticket so I can check it. At the desk you asked for one. At the gate, tell me what you already have."
+      ],
+      [
+        "words",
+        "有"
+      ],
+      [
+        "line",
+        "GATE STAFF",
+        [
+          "我",
+          "有",
+          "一",
+          "张",
+          "票"
+        ],
+        "I · have · one · classifier · ticket",
+        "I have one ticket."
+      ],
+      [
+        "say",
+        "GATE STAFF",
+        "要 (yào) is what you want. 有 (yǒu) is what you have. What can you tell me about the ticket in your hand?"
+      ],
+      [
+        "compose",
+        "I have one ticket.",
+        [
+          "我",
+          "有",
+          "一",
+          "张",
+          "票"
+        ],
+        "有",
+        []
+      ],
+      [
+        "say",
+        "GATE STAFF",
         "Your passport matches the booking. Head down to platform 8 and look for coach 3."
       ],
       [

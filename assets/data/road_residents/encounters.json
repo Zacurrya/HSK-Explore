@@ -2959,32 +2959,32 @@
 			"room": "cq_jiaochangkou_upper",
 			"actor": "NPCs/FruitSeller",
 			"speaker": "Fruit seller",
-			"objective": "Share the apples at the crossing",
+			"objective": "Count the apples before sharing them",
 			"targets": [
 				"两",
 				"半",
 				"一半"
 			],
-			"opening": "Two apples for the children? I can cut one in half, so they can share it on the steps.",
+			"opening": "Three apples in my basket, two in yours. Before I cut one in half for the children, let's count what we each have.",
 			"model": [
 				"我",
-				"要",
-				"两",
+				"有",
+				"三",
 				"个",
 				"苹果"
 			],
-			"gloss": "I'd like two apples.",
-			"rule": "两 usually goes before a classifier; 一半 is one half of something.",
-			"prompt": "I want two apples.",
+			"gloss": "I have three apples.",
+			"rule": "有 (yǒu) tells what you have, not what you want (要, yào). For two apples use 两 before 个. 一半 means half.",
+			"prompt": "I have two apples.",
 			"answer": [
 				"我",
-				"要",
+				"有",
 				"两",
 				"个",
 				"苹果"
 			],
-			"lead": "The fruit seller has two apples and children waiting to share them.",
-			"reply_context": "The fruit seller is waiting with a bag. Tell them what to put in it."
+			"lead": "A fruit seller is dividing apples between two baskets for the children.",
+			"reply_context": "The seller counted three in her basket. Tell her how many apples are in yours."
 		},
 		{
 			"id": "resident.cq_jiaochangkou_upper.Courier.3",

@@ -268,8 +268,12 @@ func _bind_resident() -> void:
 				approach=path[-1]
 
 func _resident_done() -> void:
+	var invite: bool = art.room=="cq_hotpot_shop" and residents.item.get("id","")=="resident.cq_hotpot_shop.Cook.1" and not food.completed(self,"cook_listen_order")
 	_bind_resident()
-	_hud()
+	if invite:
+		food.interact(self,"cook_listen_order",_hud)
+	else:
+		_hud()
 
 func _awaiting(key:String) -> Dictionary:
 	if not campaign:return {}
@@ -400,9 +404,13 @@ func frame() -> void:
 		aim_y = lerpf(235,333,smoothstep(0.0,135.0,minf(p.x-180,854-p.x)))
 	$Street.position = -(p-Vector2(320,aim_y)).clamp(Vector2(0,top),(dim-Vector2(640,360)).max(Vector2.ZERO)).round()
 	traveller.position = p.round()
+	food.update_tray(self)
 	player.frame_coords = Vector2i(facing,int(frame_distance/12.0)%4)
 
 func goal_key() -> String:
+	if food.shift_active(self):
+		if not food.service_step(self).is_empty():return food.service_step(self)
+		return "" if food.other_table_ready(self) else "serve_two_tables"
 	if campaign and not residents.item.is_empty():return REQUIRED
 	if art.room==bike.ROAD:
 		if not bike.mounted:return road_destination
@@ -471,6 +479,10 @@ func verbs() -> Dictionary:
 			out.serve_two_tables = "Talk to the guest" if food.completed(self,"serve_two_tables") else "Listen to the order"
 			if food.other_table_ready(self):out.serve_other_table = "Listen to the order"
 			if food.completed(self,"serve_two_tables"):out.hotpot_seat = "Sit down for hotpot"
+			var step: String = food.service_step(self)
+			if not step.is_empty():
+				for key in ["cook_listen_order","serve_two_tables","serve_other_table"]:out.erase(key)
+				out[step] = "Collect the tray" if step=="collect_order" else "Set down the order"
 		"cq_hongyadong_river": out.RevealPoint = "Look back from the river"
 	for key in scopes[art.room].get("fixtures",{}):
 		if markers.has(key):out[key] = scopes[art.room].fixtures[key]
@@ -513,7 +525,8 @@ func refresh() -> void:
 		if distance<radius("mount") and distance<closest:active="mount"
 	if campaign:
 		residents.prompt(art.feet)
-		if _resident_reach()<INF:active=REQUIRED
+		if _resident_reach()<INF and active not in ["collect_order","deliver_order"] and not (
+			active in ["serve_two_tables","serve_other_table"] and food.shift_active(self)):active=REQUIRED
 	action.visible = not active.is_empty()
 	if action.visible:action.text = ("" if touch else "E   ")+verbs()[active]
 
@@ -526,9 +539,16 @@ func tap(at: Vector2) -> void:
 		pending = ""
 		input_nav.target(art.feet,position_on_map,false)
 		return
+	if art.room=="cq_hotpot_shop" and not food.service_step(self).is_empty():
+		var step: String = food.service_step(self)
+		var at_step := anchor(step)
+		if Rect2(at_step-Vector2(28,70),Vector2(56,83)).has_point(position_on_map):
+			pending = step if input_nav.target(art.feet,at_step,true) else ""
+			return
 	if campaign and is_instance_valid(residents.actor) and Rect2(residents.actor.position-Vector2(23,73),Vector2(46,81)).has_point(position_on_map):
-		pending=REQUIRED
-		if not input_nav.target(art.feet,approach,true):pending=""
+		var service: String = food.order_for_guest(self,residents.actor)
+		pending = REQUIRED if service.is_empty() else service
+		if not input_nav.target(art.feet,anchor(pending),true):pending=""
 		return
 	var best := TAP_RADIUS
 	pending = ""
@@ -772,9 +792,11 @@ func _hud() -> void:
 		var goal_title := {"to_clock":"the clock square","to_hongyadong":"Hongyadong","to_food_lane":"the food lane"}
 		var place:String=goal_title.get(road_destination,"your next stop")
 		$HUD/Header.text = ("Follow the green cycle track to %s. Park at a P sign." if bike.mounted else "Walk to %s or take your moped from its P bay.") % place
-	if campaign:
-		if not residents.item.is_empty():$HUD/Header.text=residents.item.objective
-		_save_city()
+	if food.shift_active(self) and not food.service_step(self).is_empty():
+		$HUD/Header.text=food.service_hint(self)
+	elif campaign and not residents.item.is_empty() and not food.shift_active(self):
+		$HUD/Header.text=residents.item.objective
+	if campaign:_save_city()
 	stick.visible = touch
 	frame()
 	bike.frame(self,0.0)

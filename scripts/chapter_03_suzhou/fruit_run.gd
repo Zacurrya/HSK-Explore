@@ -108,7 +108,10 @@ func use(game, key: String) -> void:
 		"Apples","Tree":
 			mark(game,"picked_loquats" if farm else "picked_apple")
 			refresh(game)
-			game._note(lines.grower if farm else lines.seller,lines.farm_deliver if farm else lines.after_pick,game.chapter.hud)
+			if farm:
+				game._note(lines.grower,lines.farm_deliver,game.chapter.hud)
+			else:
+				game.chapter.run(lines.stock_check,0,game._note.bind(lines.seller,lines.after_pick,game.chapter.hud))
 		"Kitchen":
 			mark(game,"delivered" if farm else "packed")
 			refresh(game)

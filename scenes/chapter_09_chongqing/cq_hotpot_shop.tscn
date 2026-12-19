@@ -884,6 +884,30 @@ metadata/manual_prompt = true
 [node name="hotpot_shop" type="Marker2D" parent="Objectives" unique_id=1739575529]
 position = Vector2(650, 242)
 
+[node name="ServingTray" type="Node2D" parent="."]
+visible = false
+z_as_relative = false
+z_index = 100
+texture_filter = 1
+
+[node name="Rim" type="Polygon2D" parent="ServingTray"]
+color = Color(0.3, 0.13, 0.075, 1)
+polygon = PackedVector2Array(-11, -3, 10, -3, 13, 1, 10, 5, -10, 5, -13, 1)
+
+[node name="First" type="Sprite2D" parent="ServingTray"]
+position = Vector2(-3, -2)
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("2_5nut1")
+region_enabled = true
+region_rect = Rect2(15, 356, 20, 18)
+
+[node name="Second" type="Sprite2D" parent="ServingTray"]
+position = Vector2(5, -4)
+scale = Vector2(0.65, 0.65)
+texture = ExtResource("2_5nut1")
+region_enabled = true
+region_rect = Rect2(15, 356, 20, 18)
+
 [node name="EncounterAnchors" type="Node2D" parent="." unique_id=564457338]
 
 [node name="cook_listen_order" type="Marker2D" parent="EncounterAnchors" unique_id=855438350]
