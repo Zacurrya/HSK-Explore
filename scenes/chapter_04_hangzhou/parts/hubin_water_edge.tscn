@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/chapter_04_hangzhou/parts/hubin_rope_span.tscn" id="Span"]
+
+[node name="WaterEdge" type="Node2D"]
+position = Vector2(0,515)
+z_index = -1
+
+[node name="WestRun01" parent="." instance=ExtResource("Span")]
+position = Vector2(-32,0)
+
+[node name="WestRun02" parent="." instance=ExtResource("Span")]
+position = Vector2(88,0)
+
+[node name="WestRun03" parent="." instance=ExtResource("Span")]
+position = Vector2(208,0)
+
+[node name="WestRun04" parent="." instance=ExtResource("Span")]
+position = Vector2(328,0)
+
+[node name="WestRun05" parent="." instance=ExtResource("Span")]
+position = Vector2(448,0)
+
+[node name="WestRun06" parent="." instance=ExtResource("Span")]
+position = Vector2(568,0)
+
+[node name="WestRun07" parent="." instance=ExtResource("Span")]
+position = Vector2(688,0)
+
+[node name="WestRun08" parent="." instance=ExtResource("Span")]
+position = Vector2(808,0)
+
+[node name="WestRun09" parent="." instance=ExtResource("Span")]
+position = Vector2(928,0)
+
+[node name="JettyWestEndPost" type="Polygon2D" parent="."]
+position = Vector2(1048,0)
+polygon = PackedVector2Array(-4,-15, -2,-18, 3,-18, 5,-15, 5,1, 2,3, -4,1)
+color = Color(0.51,0.54,0.46,1)
+
+[node name="EastRun01" parent="." instance=ExtResource("Span")]
+position = Vector2(1161,0)
+
+[node name="EastRun02" parent="." instance=ExtResource("Span")]
+position = Vector2(1281,0)
+
+[node name="EastRun03" parent="." instance=ExtResource("Span")]
+position = Vector2(1401,0)
+
+[node name="EastRun04" parent="." instance=ExtResource("Span")]
+position = Vector2(1521,0)
+
+[node name="EastRun05" parent="." instance=ExtResource("Span")]
+position = Vector2(1641,0)

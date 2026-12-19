@@ -1,9 +1,9 @@
 {
-  "wulingyuan_south_gate": {"name":"Wulingyuan · South Gate","objective":"Meet Mei by the map · Tianmen trip below","trip":"Day trip to Tianmen","next":"Walk to Golden Whip Stream"},
+  "wulingyuan_south_gate": {"name":"Wulingyuan · South Gate","objective":"Find the trail into the valley","photo_clue":"Look for the crooked pine in Mei’s photo","trip":"Day trip to Tianmen","next":"Walk to Golden Whip Stream"},
   "golden_whip_stream": {"name":"Golden Whip Stream","objective":"Follow the ford or climb to the footbridge","upstream":"Look upstream","back":"Return to the gate","next":"Continue to Shuirao Simen"},
   "shuirao_simen": {"name":"Shuirao Simen","objective":"Board the green valley shuttle","back":"Walk back to the stream","next":"Shuttle to the lift"},
   "bailong_station": {"name":"Bailong · Valley station","objective":"Ride the Bailong Lift to the ridge","back":"Shuttle to Four Gates","next":"Ride the glass lift"},
-  "yuanjiajie_ridge": {"name":"Yuanjiajie · Ridge path","objective":"Find Mei at the second lookout","back":"Return by lift","vista":"Look across the valley","photo":"Take Mei’s photo","trip":"Next day · Tianmen"},
+  "yuanjiajie_ridge": {"name":"Yuanjiajie · Ridge path","objective":"Look for the crooked pine between two peaks","back":"Return by lift","vista":"Look across the valley","photo":"Take Mei’s photo","trip":"Next day · Tianmen"},
   "tianmen_ladder": {
     "name":"Tianmen Mountain · Heavenly Ladder",
     "objective":"Walk up to Tianmen Cave",
@@ -37,11 +37,11 @@
     {"dialogue_id":"zjj.tianmen.wish","beats":[["say","Visitor","Calling your friend’s dad from the top? Tell him someone on the steps wished him a long life. You don’t need to tell him who."]]},
     {"dialogue_id":"zjj.tianmen.photo","beats":[["say","Photographer","I’ve spent half the morning taking pictures of that opening. Nearly forgot to turn around and look back down."]]},
     {"dialogue_id":"zjj.mei.cave","beats":[["say","Mei","Dad used to carry me on his shoulders when I got tired. Let’s call him. There’s a good signal by the railing."]],"after_call":"The last time I climbed these steps, I was on his shoulders. Now look at us."},
-    {"dialogue_id":"zjj.mei.gate","beats":[["say","Mei · Park guide","Dad took this black-and-white photo when he worked here. Two peaks, a crooked pine. Can you help me find the exact spot?"],["say","Mei · Park guide","Follow the stream to the shuttle. I’ll meet you on the ridge before the clouds close in."]]},
-    {"dialogue_id":"zjj.mei.ford","beats":[["say","Mei","Facing the stream, which side takes us to the stepping stones? Try the direction I call."],["direction","右","yòu","Mei"]],"hint":"Right, down the steps to the ford. The upper bridge leads to the same trail."},
+    {"dialogue_id":"zjj.mei.gate","beats":[["say","Mei · Fellow hiker","Excuse me! Are you walking up to the ridge? Dad took this photo when he worked here. He never wrote the spot on the back."],["say","Mei","Two peaks and a crooked pine. I’d love to take the same picture for him. Will you keep an eye out with me?"]],"reminder":"Two peaks and a crooked pine. If you see that view on the ridge, give me a shout.","after_photo":"Look at them together. Same pine, same peaks, only ours is in colour.","after_call":"Dad says he’d rather keep the one with us in it."},
+    {"dialogue_id":"zjj.mei.ford","beats":[["say","Mei","There’s the ford! I’ll try the stepping stones. Listen for which way I’m turning."],["direction","右","yòu","Mei"]],"hint":"Right, down the steps to the ford. The upper bridge leads to the same trail."},
     {"dialogue_id":"zjj.driver","beats":[["say","Shuttle driver","The valley paths meet here. I’ll take you to the foot of the cliff. You’ll need the lift for Yuanjiajie."]]},
     {"dialogue_id":"zjj.attendant","beats":[["say","Lift attendant","Take the middle car. Watch the tree line as you go up. The trail picks up again on the ridge."]]},
-    {"dialogue_id":"zjj.hiker","beats":[["say","Hiker","Which way was the lift? I remember the guide calling this out."],["direction","左","zuǒ","Mei’s call"]],"hint":"Left, back past the bend. Mei is the other way."},
+    {"dialogue_id":"zjj.hiker","beats":[["say","Hiker","Which way was the lift? Your friend called it out at the bend."],["direction","左","zuǒ","Mei’s call"]],"hint":"Left, back past the bend. Mei is the other way."},
     {"dialogue_id":"zjj.mei.ridge","beats":[["say","Mei","Here! Stand by the post. See how the peaks separate, with a little strip of sky between them? That’s Dad’s picture."]],"after":"I’m going to frame them side by side."}
   ]
 }

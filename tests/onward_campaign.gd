@@ -66,6 +66,13 @@ func trail_residents() -> void:
 		var id:String=game.residents.item.id
 		var details:Dictionary=game.residents.item.duplicate(true)
 		await trail_walk_to(game.residents.actor)
+		if id=="resident.wulingyuan_south_gate.Mei.1" and game.mode=="mei_approach":
+			for step in 35:
+				game._process(.04)
+				if game.mode!="mei_approach":break
+			assert(game.mode=="talk" and game.encounter.dialogue_id=="zjj.mei.gate")
+			while game.mode=="talk":game.advance()
+			assert(game.book.encounter_completed("zjj.mei.gate") and not Road.Residents.cleared(game.book,details))
 		assert(game.mode=="resident",str([room,id,game.traveller.position,game.residents.actor.position]))
 		if steps==0:await shot("01-first-conversation")
 		await answer()

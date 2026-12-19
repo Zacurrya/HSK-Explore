@@ -29,10 +29,8 @@ func _test() -> void:
 	_check(model.find_children("LacquerColumn*","MeshInstance3D",true,false).size()==6,"Six native supporting columns")
 	_check((model.get_node("TimberFrame/JixianName") as Label3D).text=="集贤亭","Jixian pavilion nameboard")
 	_check(layer.get_node("PavilionRender").texture_filter==CanvasItem.TEXTURE_FILTER_NEAREST,"Preserve nearest-filtered output")
-	var layers := place.get_node("Environment/Terrain/RailAndStructures") as TileMapLayer
-	for x in range(25,28):
-		for y in range(17,19):
-			_check(layers.get_cell_source_id(Vector2i(x,y))==-1,"The 3D pavilion replaces, not overlays, its old hut tiles")
+	_check(place.find_children("WestLakePavilion","Node3D",true,false).size()==1,"A single original pavilion remains")
+	_check(place.get_node("Environment/Terrain/OpenLake") is Sprite2D,"Open water frames the live 3D pavilion")
 	if camera!=null:
 		var left := camera.unproject_position(model.to_global(Vector3(-1.22,1.1,1.1)))
 		var right := camera.unproject_position(model.to_global(Vector3(1.22,1.1,1.1)))

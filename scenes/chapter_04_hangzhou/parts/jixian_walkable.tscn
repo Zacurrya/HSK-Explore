@@ -1,190 +1,25 @@
 [gd_scene format=3]
 
-[sub_resource type="RectangleShape2D" id="Paving0"]
-size = Vector2(320, 32)
+[sub_resource type="RectangleShape2D" id="Promenade"]
+size = Vector2(1600, 155)
 
-[sub_resource type="RectangleShape2D" id="Paving1"]
-size = Vector2(480, 32)
-
-[sub_resource type="RectangleShape2D" id="Paving2"]
-size = Vector2(576, 32)
-
-[sub_resource type="RectangleShape2D" id="Paving3"]
-size = Vector2(608, 32)
-
-[sub_resource type="RectangleShape2D" id="Paving4"]
-size = Vector2(576, 32)
-
-[sub_resource type="RectangleShape2D" id="Paving5"]
-size = Vector2(192, 64)
-
-[sub_resource type="RectangleShape2D" id="Paving6"]
-size = Vector2(160, 128)
-
-[sub_resource type="RectangleShape2D" id="Paving7"]
-size = Vector2(160, 64)
-
-[sub_resource type="RectangleShape2D" id="Paving8"]
-size = Vector2(544, 64)
-
-[sub_resource type="RectangleShape2D" id="Paving9"]
-size = Vector2(160, 32)
-
-[sub_resource type="RectangleShape2D" id="Paving10"]
-size = Vector2(192, 32)
-
-[sub_resource type="RectangleShape2D" id="Paving11"]
-size = Vector2(640, 64)
-
-[sub_resource type="RectangleShape2D" id="Paving12"]
-size = Vector2(128, 32)
-
-[sub_resource type="RectangleShape2D" id="Paving13"]
-size = Vector2(992, 32)
-
-[sub_resource type="RectangleShape2D" id="Paving14"]
-size = Vector2(96, 192)
-
-[sub_resource type="RectangleShape2D" id="Paving15"]
-size = Vector2(384, 32)
-
-[sub_resource type="RectangleShape2D" id="Paving16"]
-size = Vector2(1600, 96)
+[sub_resource type="RectangleShape2D" id="Jetty"]
+size = Vector2(84, 127)
 
 [node name="Walkable" type="Node2D"]
 
-[node name="Paving0" type="StaticBody2D" parent="."]
-position = Vector2(224, 112)
+[node name="Promenade" type="StaticBody2D" parent="."]
+position = Vector2(832,586.5)
 collision_layer = 0
 collision_mask = 0
 
-[node name="Shape" type="CollisionShape2D" parent="Paving0"]
-shape = SubResource("Paving0")
+[node name="Shape" type="CollisionShape2D" parent="Promenade"]
+shape = SubResource("Promenade")
 
-[node name="Paving1" type="StaticBody2D" parent="."]
-position = Vector2(304, 144)
+[node name="Jetty" type="StaticBody2D" parent="."]
+position = Vector2(1104,456.5)
 collision_layer = 0
 collision_mask = 0
 
-[node name="Shape" type="CollisionShape2D" parent="Paving1"]
-shape = SubResource("Paving1")
-
-[node name="Paving2" type="StaticBody2D" parent="."]
-position = Vector2(352, 176)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Paving2"]
-shape = SubResource("Paving2")
-
-[node name="Paving3" type="StaticBody2D" parent="."]
-position = Vector2(368, 208)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Paving3"]
-shape = SubResource("Paving3")
-
-[node name="Paving4" type="StaticBody2D" parent="."]
-position = Vector2(352, 240)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Paving4"]
-shape = SubResource("Paving4")
-
-[node name="Paving5" type="StaticBody2D" parent="."]
-position = Vector2(544, 288)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Paving5"]
-shape = SubResource("Paving5")
-
-[node name="Paving6" type="StaticBody2D" parent="."]
-position = Vector2(144, 320)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Paving6"]
-shape = SubResource("Paving6")
-
-[node name="Paving7" type="StaticBody2D" parent="."]
-position = Vector2(528, 352)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Paving7"]
-shape = SubResource("Paving7")
-
-[node name="Paving8" type="StaticBody2D" parent="."]
-position = Vector2(336, 416)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Paving8"]
-shape = SubResource("Paving8")
-
-[node name="Paving9" type="StaticBody2D" parent="."]
-position = Vector2(144, 464)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Paving9"]
-shape = SubResource("Paving9")
-
-[node name="Paving10" type="StaticBody2D" parent="."]
-position = Vector2(544, 464)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Paving10"]
-shape = SubResource("Paving10")
-
-[node name="Paving11" type="StaticBody2D" parent="."]
-position = Vector2(352, 512)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Paving11"]
-shape = SubResource("Paving11")
-
-[node name="Paving12" type="StaticBody2D" parent="."]
-position = Vector2(1568, 528)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Paving12"]
-shape = SubResource("Paving12")
-
-[node name="Paving13" type="StaticBody2D" parent="."]
-position = Vector2(528, 560)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Paving13"]
-shape = SubResource("Paving13")
-
-[node name="Paving14" type="StaticBody2D" parent="."]
-position = Vector2(1104, 480)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Paving14"]
-shape = SubResource("Paving14")
-
-[node name="Paving15" type="StaticBody2D" parent="."]
-position = Vector2(1440, 560)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Paving15"]
-shape = SubResource("Paving15")
-
-[node name="Paving16" type="StaticBody2D" parent="."]
-position = Vector2(832, 624)
-collision_layer = 0
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape2D" parent="Paving16"]
-shape = SubResource("Paving16")
+[node name="Shape" type="CollisionShape2D" parent="Jetty"]
+shape = SubResource("Jetty")

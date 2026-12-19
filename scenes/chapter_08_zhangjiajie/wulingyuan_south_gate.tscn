@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://wmay0ma1ntsq"]
 
+[ext_resource type="Script" path="res://scripts/chapter_08_zhangjiajie/mei_gate.gd" id="MeiGate"]
 [ext_resource type="Texture2D" uid="uid://cy2qi8qlbe5fp" path="res://assets/art/props/zhangjiajie/bench.png" id="bench"]
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="Bubble"]
 [ext_resource type="Texture2D" uid="uid://ci2lfox3kmhus" path="res://assets/art/backgrounds/zhangjiajie/forest_gate.png" id="forest_gate"]
@@ -15,6 +16,9 @@
 [ext_resource type="TileSet" uid="uid://4rhs87jtfvua" path="res://assets/tilesets/wulingyuan.tres" id="Trail"]
 [ext_resource type="Texture2D" uid="uid://dvfjh5w74tt03" path="res://assets/art/props/zhangjiajie/trail_map.png" id="trail_map"]
 [ext_resource type="Texture2D" uid="uid://cxlpv7rr8hjcd" path="res://assets/art/props/zhangjiajie/waypost.png" id="waypost"]
+
+[sub_resource type="CircleShape2D" id="MeiWalkIn"]
+radius = 85.0
 
 [node name="wulingyuan_south_gate" type="Node2D" unique_id=1234330403]
 metadata/world_width = 960
@@ -205,9 +209,12 @@ tile_set = ExtResource("Trail")
 
 [node name="NPCs" type="Node2D" parent="." unique_id=793803666]
 
-[node name="Mei" type="Node2D" parent="NPCs" unique_id=1548444967]
+[node name="Mei" type="Node2D" parent="NPCs" unique_id=1548444967 node_paths=PackedStringArray("meeting_marks", "approach_area")]
 z_index = 4
 position = Vector2(335, 294)
+script = ExtResource("MeiGate")
+meeting_marks = NodePath("../../MeiMeetup")
+approach_area = NodePath("../../MeiMeetup/WalkIn/Shape")
 metadata/dialogue_id = "zjj.mei.gate"
 
 [node name="Shadow" type="Sprite2D" parent="NPCs/Mei" unique_id=360288646]
@@ -219,6 +226,22 @@ scale = Vector2(0.59375, 0.59375)
 texture = ExtResource("Residents")
 region_enabled = true
 region_rect = Rect2(0, 384, 64, 96)
+
+[node name="RaisedPrint" type="Marker2D" parent="NPCs/Mei"]
+position = Vector2(-20, -21)
+
+[node name="Print" type="Polygon2D" parent="NPCs/Mei"]
+position = Vector2(-15, -16)
+color = Color(0.93, 0.90, 0.78, 1)
+polygon = PackedVector2Array(0, 0, 15, 0, 15, 11, 0, 11)
+
+[node name="Sky" type="Polygon2D" parent="NPCs/Mei/Print"]
+color = Color(0.58, 0.58, 0.54, 1)
+polygon = PackedVector2Array(1, 1, 14, 1, 14, 9, 1, 9)
+
+[node name="Peaks" type="Polygon2D" parent="NPCs/Mei/Print"]
+color = Color(0.23, 0.24, 0.23, 1)
+polygon = PackedVector2Array(1, 8, 3, 6, 4, 3, 6, 3, 7, 7, 9, 7, 10, 4, 12, 4, 12, 7, 14, 8, 14, 9, 1, 9)
 
 [node name="InteractionBubble" parent="NPCs/Mei" unique_id=1329874396 instance=ExtResource("Bubble")]
 position = Vector2(0, -66)
@@ -257,6 +280,27 @@ scale = Vector2(0.59375, 0.59375)
 texture = ExtResource("Residents")
 region_enabled = true
 region_rect = Rect2(64, 2304, 64, 96)
+
+[node name="MeiMeetup" type="Node2D" parent="."]
+
+[node name="FromGate" type="Marker2D" parent="MeiMeetup"]
+position = Vector2(292, 299)
+
+[node name="FromValley" type="Marker2D" parent="MeiMeetup"]
+position = Vector2(376, 299)
+
+[node name="FromLowerPath" type="Marker2D" parent="MeiMeetup"]
+position = Vector2(338, 338)
+
+[node name="WalkIn" type="Area2D" parent="MeiMeetup"]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="MeiMeetup/WalkIn"]
+position = Vector2(335, 294)
+shape = SubResource("MeiWalkIn")
 
 [node name="SpawnPoints" type="Node2D" parent="." unique_id=835439518]
 

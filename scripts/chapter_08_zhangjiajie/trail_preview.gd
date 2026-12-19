@@ -14,6 +14,8 @@ const Speech := preload("res://scripts/ui/character_speech.gd")
 const Ruby := preload("res://scripts/ui/pinyin_line.gd")
 const Motion := preload("res://scripts/chapter_08_zhangjiajie/trail_motion.gd")
 const TRAIL := "res://assets/data/chapter_08_zhangjiajie/trail.json"
+const GateHiker := preload("res://scripts/chapter_08_zhangjiajie/mei_gate.gd")
+var gate_hiker: GateHiker
 const PHOTO := "zjj.mei.photo"
 const CAR_TIME := 4.25
 const LADDER := "tianmen_ladder"
@@ -74,6 +76,7 @@ func visit(key:String, returning:bool, spawn:String = "") -> void:
 	points.clear()
 	scenery.clear()
 	places.select(key)
+	gate_hiker=places.current.get_node_or_null("NPCs/Mei") as GateHiker
 	if spawn.is_empty():
 		spawn = "Returning" if returning else "Arrival"
 	traveller.position = places.point("SpawnPoints/"+spawn,Vector2.ZERO)
@@ -166,6 +169,8 @@ func _process(delta:float) -> void:
 			pending = null
 		var before := traveller.position
 		motion.step(traveller,axis,delta)
+		if _mei_walk_trigger(before):
+			return
 		for doorway in places.current.get_node("Exits").get_children():
 			if _walking_exit(doorway) and Threshold.crossed(places.current,doorway,before,traveller.position):
 				motion.path.clear()
@@ -179,6 +184,10 @@ func _process(delta:float) -> void:
 				active = pending
 				interact()
 			pending = null
+	elif mode=="mei_approach":
+		if gate_hiker.step_approach(delta,traveller.position):
+			motion.setup(places) # Mei's obstacle moves with his new feet.
+			_greet_at_gate()
 	elif mode in ["lift_up","lift_down"]:
 		timer += delta
 		var t := smoothstep(0.0,CAR_TIME,timer)
@@ -233,10 +242,12 @@ func frame_world() -> void:
 	if places.current_key=="yuanjiajie_ridge":
 		$ObjectiveHUD/Header.text = content.done if book.encounter_completed(PHOTO) else content.yuanjiajie_ridge.objective
 
+	if places.current_key=="wulingyuan_south_gate" and book.encounter_completed(GateHiker.INTRO):
+		$ObjectiveHUD/Header.text=content.wulingyuan_south_gate.photo_clue
 	if campaign:
 		if not residents.item.is_empty():$ObjectiveHUD/Header.text=residents.item.objective
 		elif places.current_key==LADDER and _finished_mountain():$ObjectiveHUD/Header.text=Onward.copy.ch8_done
-		elif places.current_key=="wulingyuan_south_gate" and not book.encounter_completed(PHOTO):$ObjectiveHUD/Header.text=content.wulingyuan_south_gate.next
+		elif places.current_key=="wulingyuan_south_gate" and not book.encounter_completed(PHOTO):$ObjectiveHUD/Header.text=content.wulingyuan_south_gate.photo_clue if book.encounter_completed(GateHiker.INTRO) else content.wulingyuan_south_gate.objective
 
 func available(point:Node2D) -> bool:
 	if campaign and point.name=="Arrival" and not can_return:return false
@@ -257,13 +268,16 @@ func find_active() -> void:
 		if not available(p) or _walking_exit(p):
 			continue
 		var dist := p.position.distance_to(traveller.position)
+		if is_instance_valid(gate_hiker) and p==gate_hiker and _mei_waits_for_player():
+			gate_hiker.dismiss_prompt()
+			continue
 		if p.has_node("InteractionBubble"):
 			p.z_index = 6 if p.position.y>traveller.position.y else 4
 			p.get_node("InteractionBubble").set_prompt(dist<155)
 		if dist < best:
 			active = p
 			best = dist
-	if campaign:
+	if campaign and (not is_instance_valid(gate_hiker) or residents.actor!=gate_hiker or not _mei_waits_for_player()):
 		residents.prompt(traveller.position)
 		if is_instance_valid(residents.actor) and traveller.position.distance_to(residents.actor.position)<54:
 			active=residents.actor
@@ -280,7 +294,7 @@ func find_active() -> void:
 		action.text = ("" if touch else "E   ")+verb
 
 func _unhandled_input(event:InputEvent) -> void:
-	if mode=="resident" or room_fade.busy:return
+	if mode in ["resident","mei_approach"] or room_fade.busy:return
 	if event.is_action_pressed("ui_cancel"):
 		if mode=="walk":leave()
 		elif mode=="talk":advance()
@@ -324,8 +338,7 @@ func interact() -> void:
 	active = null
 	if campaign:
 		if item==residents.actor:
-			set_mode("resident")
-			residents.start(self,book,_resident_done)
+			_start_resident()
 			return
 		if item.name=="Arrival" and places.current_key=="wulingyuan_south_gate":
 			_save_place(true)
@@ -380,7 +393,10 @@ func interact() -> void:
 		plaque(content.vista_note)
 	else:
 		encounter = scripts.get_entry(item.get_meta("dialogue_id"))
-		if encounter.has("after_call") and book.encounter_completed(CALL):
+		if encounter.get("dialogue_id","")==GateHiker.INTRO:
+			var reminder:String=encounter.after_call if book.encounter_completed(CALL) else (encounter.after_photo if book.encounter_completed(PHOTO) else encounter.reminder)
+			plaque(reminder,"Mei")
+		elif encounter.has("after_call") and book.encounter_completed(CALL):
 			plaque(encounter.after_call)
 		elif book.encounter_completed(PHOTO) and encounter.has("after"):
 			plaque(encounter.after)
@@ -390,6 +406,48 @@ func interact() -> void:
 				beats = encounter.fallback.duplicate()
 			set_mode("talk")
 			advance()
+
+func _mei_lesson_due() -> bool:
+	return campaign and is_instance_valid(gate_hiker) and residents.actor==gate_hiker and residents.item.get("id","")==GateHiker.FIRST_LESSON
+
+func _mei_waits_for_player() -> bool:
+	return gate_hiker.first_meeting(book) or (_mei_lesson_due() and not gate_hiker.meeting_started)
+
+func _mei_walk_trigger(before: Vector2) -> bool:
+	if not is_instance_valid(gate_hiker) or not gate_hiker.walked_into_range(before,traveller.position):
+		return false
+	if gate_hiker.first_meeting(book):
+		set_mode("mei_approach")
+		gate_hiker.start_approach(places,traveller.position)
+		_face_mei()
+		frame_world()
+		return true
+	if _mei_lesson_due() and not gate_hiker.meeting_started:
+		# Old saves or a quit during the lesson resume without replaying the film.
+		gate_hiker.meeting_started=true
+		gate_hiker.dismiss_prompt()
+		_face_mei()
+		frame_world()
+		_start_resident()
+		return true
+	return false
+
+func _face_mei() -> void:
+	var direction := gate_hiker.position - traveller.position
+	motion.facing=(3 if direction.x>0 else 1) if absf(direction.x)>absf(direction.y) else (0 if direction.y>0 else 2)
+	traveller.get_node("Sprite").frame_coords=Vector2i(motion.facing,0)
+
+func _greet_at_gate() -> void:
+	encounter=scripts.get_entry(GateHiker.INTRO)
+	beats=encounter.beats.duplicate()
+	_face_mei()
+	gate_hiker.show_print()
+	set_mode("talk")
+	advance()
+
+func _start_resident() -> void:
+	set_mode("resident")
+	residents.start(self,book,_resident_done)
 
 func start_lift(up:bool) -> void:
 	set_mode("lift_up" if up else "lift_down")
@@ -422,9 +480,9 @@ func skip() -> void:
 			book.complete_encounter(PHOTO)
 			plaque(content.photo_note)
 
-func plaque(line:String) -> void:
+func plaque(line:String,speaker:String="") -> void:
 	encounter = {}
-	beats = [["say",content[places.current_key].name,line]]
+	beats = [["say",content[places.current_key].name if speaker.is_empty() else speaker,line]]
 	set_mode("talk")
 	advance()
 
@@ -433,9 +491,13 @@ func advance() -> void:
 		$HUD/Note/Reading.remove_child(old)
 		old.queue_free()
 	if beats.is_empty():
+		var was_mei_intro:bool = encounter.get("dialogue_id","")==GateHiker.INTRO
 		if not encounter.is_empty():Catalog.complete(book,encounter)
 		encounter = {}
 		set_mode("walk")
+		if was_mei_intro and _mei_lesson_due():
+			_save_place(true)
+			_start_resident()
 		return
 	var beat:Array = beats.pop_front()
 	var cue:bool = beat[0]=="direction"

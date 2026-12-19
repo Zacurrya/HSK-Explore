@@ -27,31 +27,34 @@ func _check() -> void:
 	for key in ["west_lake_walk","longjing_tea_village"]:
 		host.select(key)
 		var terrain := host.current.get_node("Environment/Terrain")
-		var ground := terrain.get_node("Ground") as TileMapLayer
 		var world_size := host.authored_world_size()
-		var palette := Tiles if key=="west_lake_walk" else Courtyard
-		src = palette.get_source(0) as TileSetAtlasSource
-		_expect(src.margins==Vector2i.ZERO and src.separation==Vector2i.ZERO and src.texture_region_size==Vector2i(32,32),key+": grid")
-		_expect(ground.get_used_cells().size()==roundi(world_size.x*world_size.y/1024),key+": every cell has ground")
-		_expect(ground.tile_set==palette,key+": shared TileSet")
-		_expect(ground.texture_filter==CanvasItem.TEXTURE_FILTER_PARENT_NODE and terrain.texture_filter==CanvasItem.TEXTURE_FILTER_NEAREST,key+": nearest-neighbour")
-		for layer in terrain.get_children():
-			if key=="west_lake_walk" and layer.name=="ShoreLight":
-				var light:=layer as Sprite2D
-				_expect(light!=null and not light.centered and light.texture.get_size()*light.scale==world_size,
-					"Shore-light tint stays aligned to the full lake footprint without collision")
-				continue
-			if layer.name=="Fittings":
-				_expect(layer.y_sort_enabled and layer.get_child_count()>10,key+": depth fixtures")
-				for piece in layer.get_children():
-					_expect(piece is Sprite2D and piece.texture==src.texture and piece.region_enabled,key+": native fixture")
-				continue
-			if layer.name=="Willows":
-				_expect(layer.get_child_count()>=4 and layer.get_child(0) is Sprite2D,key+": native willow sprites")
-				continue
-			_expect(layer is TileMapLayer and not layer.collision_enabled,key+": native layers respect host collisions")
-			for cell in layer.get_used_cells():
-				_expect((layer.tile_set.get_source(layer.get_cell_source_id(cell)) as TileSetAtlasSource).has_tile(layer.get_cell_atlas_coords(cell)),key+": all painted atlas coordinates exist")
+		if key=="west_lake_walk":
+			var lake := terrain.get_node("OpenLake") as Sprite2D
+			_expect(lake.texture.resource_path.ends_with("hubin_lake_surface.png") and lake.region_rect.size.x==world_size.x,
+				"Original lake reaches both edges without a return bank")
+			var shore := terrain.get_node("Promenade") as NinePatchRect
+			_expect(shore.size.x==world_size.x and shore.position.y>490 and shore.size.y>=145,
+				"Continuous local shoreline includes a broad, level promenade")
+		else:
+			var ground := terrain.get_node("Ground") as TileMapLayer
+			var palette := Tiles if key=="west_lake_walk" else Courtyard
+			src = palette.get_source(0) as TileSetAtlasSource
+			_expect(src.margins==Vector2i.ZERO and src.separation==Vector2i.ZERO and src.texture_region_size==Vector2i(32,32),key+": grid")
+			_expect(ground.get_used_cells().size()==roundi(world_size.x*world_size.y/1024),key+": every cell has ground")
+			_expect(ground.tile_set==palette,key+": shared TileSet")
+			_expect(ground.texture_filter==CanvasItem.TEXTURE_FILTER_PARENT_NODE and terrain.texture_filter==CanvasItem.TEXTURE_FILTER_NEAREST,key+": nearest-neighbour")
+			for layer in terrain.get_children():
+				if layer.name=="Fittings":
+					_expect(layer.y_sort_enabled and layer.get_child_count()>10,key+": depth fixtures")
+					for piece in layer.get_children():
+						_expect(piece is Sprite2D and piece.texture==src.texture and piece.region_enabled,key+": native fixture")
+					continue
+				if layer.name=="Willows":
+					_expect(layer.get_child_count()>=4 and layer.get_child(0) is Sprite2D,key+": native willow sprites")
+					continue
+				_expect(layer is TileMapLayer and not layer.collision_enabled,key+": native layers respect host collisions")
+				for cell in layer.get_used_cells():
+					_expect((layer.tile_set.get_source(layer.get_cell_source_id(cell)) as TileSetAtlasSource).has_tile(layer.get_cell_atlas_coords(cell)),key+": all painted atlas coordinates exist")
 		var walk := host.region_rects("Walkable")
 		var walls := host.collision_rects()
 		var nav := AStarGrid2D.new()
@@ -72,20 +75,10 @@ func _check() -> void:
 			_expect((Vector2(target)*STEP).distance_to(p)<48,key+": accessible anchor "+String(anchor.name))
 			_expect(not nav.get_id_path(_nearest(start,nav),target).is_empty(),key+": connected anchor "+String(anchor.name))
 		if key=="west_lake_walk":
-			var water:=terrain.get_node("OpenLake") as TileMapLayer
-			var ripples:=water.tile_set.get_source(0) as TileSetAtlasSource
-			_expect(ripples.texture_region_size==Vector2i(32,32) and ripples.get_tiles_count()==128,
-				"Ripple carpet is a native 16 by 8 library of 32 px water cells")
-			for wet in water.get_used_cells():
-				_expect(water.get_cell_atlas_coords(wet)==Vector2i(wet.x%16,wet.y%8),"Ripple pattern preserves its edge joins")
-			var crossing := terrain.get_node("Crossings") as TileMapLayer
-			_expect(crossing.get_used_cells().size()==14,"Walkway spans both lanes of the lake crossing")
-			var bridge_start := Vector2i(26,52)
-			var bridge_end := Vector2i(57,52)
-			_expect(not nav.is_point_solid(bridge_start) and not nav.is_point_solid(bridge_end),"Both bridge landings are clear")
-			if not nav.is_point_solid(bridge_start) and not nav.is_point_solid(bridge_end):
-				_expect(nav.get_id_path(bridge_start,bridge_end).size()==32,"Bridge is the direct east-west route")
-			_expect(not _walkable(Vector2(304,363),walk,walls) and not _walkable(Vector2(304,470),walk,walls),"Bridge banks remain blocked")
+			for x in [96,304,704,928,1392,1552]:
+				_expect(not _walkable(Vector2(x,433),walk,walls),"No invented return bank")
+				_expect(_walkable(Vector2(x,578),walk,walls),"Continuous walkable promenade")
+			_expect(terrain.get_node("StoneJetty") is NinePatchRect, "Original pavilion has its own painted stone approach")
 			_expect(not _walkable(Vector2(912,176),walk,walls) and not _walkable(Vector2(960,206),walk,walls),
 				"Open lake replaces the fictional shelf beside the pavilion")
 			var photographer := host.current.get_node("NPCs/lake_photographer") as Node2D

@@ -9,7 +9,7 @@ var obstacles: Array[Rect2]
 var facing := 0
 var stride := 0.0
 
-func setup(host) -> void:
+func setup(host, moving_actor: Node2D = null) -> void:
 	path.clear()
 	terrain = host.current.get_node("Environment/Footpath")
 	obstacles.clear()
@@ -18,7 +18,8 @@ func setup(host) -> void:
 			var box:Rect2 = fixture.get_meta("foot_obstacle")
 			obstacles.append(Rect2(fixture.position+box.position,box.size))
 	for actor in host.current.get_node("NPCs").get_children():
-		obstacles.append(Rect2(actor.position - Vector2(16, 9), Vector2(32, 18)))
+		if actor!=moving_actor:
+			obstacles.append(Rect2(actor.position - Vector2(16, 9), Vector2(32, 18)))
 	grid.region = Rect2i(0, 0, host.current.get_meta("world_width") / CELL, host.current.get_meta("world_height") / CELL)
 	grid.cell_size = Vector2.ONE * CELL
 	grid.offset = Vector2.ONE * CELL / 2

@@ -147,7 +147,7 @@ func ladder() -> void:
 	await use("Objectives/Call","talk")
 	game.advance()
 	assert(game.get_node("HUD/Note/Line").text==game.content.tianmen_ladder.wish[2])
-	assert(not game.get_node("HUD/Header").visible and game.note.position.y<20)
+	assert(not game.get_node("ObjectiveHUD/Header").visible and game.note.position.y<20)
 	await shot("wish")
 	for i in 4:game.advance()
 	assert(game.book.encounter_completed(game.CALL))
@@ -191,7 +191,14 @@ func run() -> void:
 	game._process(.08)
 	Input.action_release("ui_right")
 	assert(game.traveller.position.x>initial.x)
-	await use("NPCs/Mei","talk")
+	var hiker:Node2D=game.places.current.get_node("NPCs/Mei")
+	var starting_feet:=hiker.position
+	tap(hiker.position)
+	assert(game.mode=="mei_approach")
+	for step in 35:
+		game._process(.04)
+		if game.mode!="mei_approach":break
+	assert(game.mode=="talk" and hiker.position.distance_to(starting_feet)>20)
 	game.advance()
 	game.advance()
 	approach(Vector2(454,381))

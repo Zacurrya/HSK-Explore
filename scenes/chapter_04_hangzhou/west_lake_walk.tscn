@@ -16,6 +16,11 @@
 [ext_resource type="PackedScene" path="res://scenes/chapter_04_hangzhou/parts/jixian_collisions.tscn" id="Coves"]
 [ext_resource type="PackedScene" path="res://scenes/chapter_04_hangzhou/parts/jixian_walkable.tscn" id="Paths"]
 
+[ext_resource type="Script" path="res://scripts/chapter_04_hangzhou/pavilion_flute.gd" id="FluteScript"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/exploration/hubin_flute.ogg" id="FluteCue"]
+
+[ext_resource type="PackedScene" path="res://scenes/chapter_04_hangzhou/parts/hubin_water_edge.tscn" id="Edge"]
+
 [node name="west_lake_walk" type="Node2D"]
 texture_filter = 1
 y_sort_enabled = true
@@ -58,7 +63,7 @@ position = Vector2(1536, 591)
 metadata/destination = "longjing_tea_village"
 
 [node name="dog_walker" type="Node2D" parent="NPCs"]
-position = Vector2(112, 176)
+position = Vector2(300, 549)
 metadata/dialogue_id = "hangzhou.story.dog_walker.20"
 metadata/dialogue_ids = PackedStringArray("hangzhou.story.dog_walker.20")
 metadata/locations = PackedStringArray("West Lake path")
@@ -79,7 +84,7 @@ room_keys = PackedStringArray("west_lake_walk")
 metadata/draft_encounter_ids = PackedStringArray("hangzhou.story.dog_walker.20")
 
 [node name="dog_walker" type="Marker2D" parent="Objectives"]
-position = Vector2(112, 200)
+position = Vector2(300, 573)
 metadata/dialogue_id = "hangzhou.story.dog_walker.20"
 
 [node name="lake_photographer" type="Node2D" parent="NPCs"]
@@ -133,7 +138,7 @@ position = Vector2(176, 584)
 metadata/dialogue_id = "hangzhou.story.boat_visitor.22"
 
 [node name="ambient_01" type="Node2D" parent="NPCs"]
-position = Vector2(464, 400)
+position = Vector2(430, 619)
 metadata/dialogue_id = "hangzhou.fact.west_lake_walk.ambient_01"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("West Lake promenade")
@@ -154,7 +159,7 @@ room_keys = PackedStringArray("west_lake_walk")
 metadata/draft_encounter_ids = PackedStringArray()
 
 [node name="ambient_02" type="Node2D" parent="NPCs"]
-position = Vector2(1130, 425)
+position = Vector2(1340, 552)
 metadata/dialogue_id = "hangzhou.fact.west_lake_walk.ambient_02"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("West Lake promenade")
@@ -196,7 +201,7 @@ room_keys = PackedStringArray("west_lake_walk")
 metadata/draft_encounter_ids = PackedStringArray()
 
 [node name="ambient_04" type="Node2D" parent="NPCs"]
-position = Vector2(624, 240)
+position = Vector2(802, 613)
 metadata/dialogue_id = "hangzhou.fact.west_lake_walk.ambient_04"
 metadata/dialogue_ids = PackedStringArray()
 metadata/locations = PackedStringArray("West Lake promenade")
@@ -271,3 +276,13 @@ position = Vector2(1504, 610)
 
 [node name="Shore" type="Marker2D" parent="Objectives"]
 position = Vector2(1360, 592)
+
+[node name="EmptyLanding" type="Marker2D" parent="."]
+position = Vector2(1104,404)
+script = ExtResource("FluteScript")
+
+[node name="Sound" type="AudioStreamPlayer" parent="EmptyLanding"]
+stream = ExtResource("FluteCue")
+volume_db = -60.0
+
+[node name="Shoreline" parent="Environment" instance=ExtResource("Edge")]
