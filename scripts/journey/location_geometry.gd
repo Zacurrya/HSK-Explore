@@ -88,6 +88,7 @@ func walk_ceiling() -> float:
 
 
 ## Native fixture geometry is also the source for the existing movement solver.
+@warning_ignore("integer_division")
 func carousel_rect(index: int) -> Rect2:
 	var center := Vector2(160 + 320 * (index % 2), 105 + 180 * int(index / 2))
 	var fallback := Rect2(center - Vector2(126, 42), Vector2(252, 84))

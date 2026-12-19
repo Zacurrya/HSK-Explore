@@ -35,7 +35,7 @@ static func tile_matches(book, value: String, remaining: Array, allow_pinyin := 
 		if score>best:
 			best = score
 			word_matches.clear()
-		if score>0 and score==best and word not in matches:
+		if score>0 and score==best and word not in word_matches:
 			word_matches.append(word)
 	return word_matches
 
