@@ -21,6 +21,12 @@ The two general editor JSON files, their `generate_location_scenes` EditorScript
 
 The historical Pudong mezzanine layout writer was referenced only by that retired fixture and the staging note. Use the saved `day_balcony.tscn` and the existing keyboard/touch route test; the original plate-processing utility and the source artwork remain.
 
+### Hangzhou: saved rooms and shoreline
+
+Retired `build_hangzhou_spaces.py`, `build_jixian_shore.py` and `apply_hubin_water.py` from `tools/`. Their only executable dependency was the old shore writer importing the water updater. No runtime, editor startup, import pipeline, tests or CI invoke them. The water updater expected an old `OpenLake` TileMapLayer, not the current native Sprite2D and depth gradient. The shore writer could overwrite the current banks, paving and collision with the former inlet layout.
+
+The 18 saved lane, courtyard, terrace, tea shop and road parts and all four Jixian layout parts are retained. Keep authoring the committed native scenes. The fitting, courtyard and terrain atlas processors, original textures and pavilion asset are unchanged; earlier source remains in Git history.
+
 ## Remaining `tools/recipes/` inventory
 
 This is a dependency list, not a workflow for constructing new layouts. The legacy test fixtures below must be migrated to assertions about native markers, collisions, surfaces and routes **before** removing them. Do not move layout JSON into a new folder to keep the same duplicate source of truth.

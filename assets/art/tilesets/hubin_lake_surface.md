@@ -7,10 +7,9 @@ contains only open water, without characters, landmarks or shorelines.
 Filter nearest, no mipmaps. For a new bank, lay contiguous cells from this
 sheet rather than scattering individual squares.
 
-The separate two-world-pixel shore-light texture tints only the native
-OpenLake cell footprint: cool silvery distance, deeper blue-green pools and
-an olive-jade wash where land feels close. It contains no hard scenery and
-has no collision. Existing live pavilion reflection, stone jetty, willow
-bank, navigation, boat, and authored shore edges remain independent.
-To refit the lighting after reshaping this level, run
-`python tools/apply_hubin_water.py` explicitly in the editor pipeline.
+In `scenes/chapter_04_hangzhou/parts/west_lake_terrain.tscn`, the native
+`OpenLake` sprite repeats the ripple image continuously. The separate
+`WaterDepth` gradient adds the soft distance and bank tint, independently of
+the live pavilion reflection, stone jetty and shore. The depth sprite does not
+define collision. Edit the water and shoreline in the saved Godot scene; if
+reshaping the bank, check its native walking and collision parts as well.

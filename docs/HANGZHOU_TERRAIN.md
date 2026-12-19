@@ -90,15 +90,15 @@ The new courtyard atlas has a 32-pixel, zero-gutter grid, nearest filtering,
 opaque terrain and transparent fixtures. Every piece has a named source
 rectangle in `assets/art/tilesets/hangzhou_courtyard.json`. The PNG is
 original pixel work; no source photos or rendered characters are baked in.
-`python tools/draw_hangzhou_courtyard.py` (Pillow) builds missing atlas files
-and `python tools/build_hangzhou_spaces.py` authors missing saved scene
-parts. Neither runs in the game. Supply `--replace` only to deliberately
-repaint the generated files after checking manual editor edits.
+The art-only `tools/draw_hangzhou_courtyard.py` (Pillow) creates the courtyard texture, atlas index and TileSet; it does not assemble game rooms.
 
-West Lake is a 52×24 native tile room (32 px per cell) with its own editable
-water, stone, shore, walking and collision layers. See
-`tools/build_jixian_shore.py --replace` and `tools/draw_hubin_fittings.py`
-for the offline source of these parts; no procedural map runs in-game.
+Edit the saved 1,664×768 West Lake layout in `west_lake_walk.tscn` and its
+native `parts/west_lake_terrain.tscn`, `jixian_banks.tscn`,
+`jixian_walkable.tscn` and `jixian_collisions.tscn` sub-scenes. The open
+water is a repeated original ripple image with a separate native depth gradient;
+the promenade and jetty have independently editable geometry and stone finishes.
+Do not regenerate these scenes. Restore missing parts from Git.
+`tools/draw_hubin_fittings.py` creates only its scenery atlas.
 `Environment/District` holds the individual bankside fixtures, boats and
 benches. The six-post pavilion remains a live ortho model in
 `parts/west_lake_landmarks_3d.tscn`; its front columns are about 102
