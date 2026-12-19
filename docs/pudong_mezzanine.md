@@ -12,12 +12,11 @@ This is the playable `S03 → balcony → claim` link, not the earlier choice of
 
 Open `scenes/chapter_01_arrival/day_balcony.tscn`. The airfield is an original illustrated background only. The soffits, posts, walkable slabs, bilingual directions, trolley, native T2 tiled floor, stair machine and foreground guard are separate editable elements. `Footpath` defines the incline and level landings. Keyboard/joystick follows it in either direction; screen taps project onto the same bounded axis. The selected traveller renders above the moving treads and beneath the near transparent balustrade.
 
-The three normalized original art plates are stored under `assets/source/pudong_mezzanine/` (excluded from Godot imports). To regenerate into **new staging paths**, with Python and Pillow:
+The three normalized original art plates are stored under `assets/source/pudong_mezzanine/` (excluded from Godot imports). To process the original artwork into a **new staging directory**, with Python and Pillow:
 
     python3 tools/recipes/pudong_mezzanine_art.py assets/source/pudong_mezzanine /tmp/new-mezzanine-art
-    python3 tools/recipes/build_pudong_mezzanine.py /tmp/new-mezzanine-room.tscn
 
-Neither command replaces anything already in the project. The first render exposed multiple problems: identical dark passage mouths, visible supports crowding the handrail, not enough ceiling to identify the architecture, and a diagonal steel deck that looked like a ramp. The upper sign is attached to the slab fascia instead of hiding behind the shared top-left objective card. The final version removes both vestibule façades. Programme signs point along the floor and are mounted in the physical space; the window does not become a door. Thinner mullions and four phases of distinct treads preserve a readable incline and leave the apron visible.
+The art command does not design the room. Edit the saved scene in Godot; restore a lost version from Git. The first render exposed multiple problems: identical dark passage mouths, visible supports crowding the handrail, not enough ceiling to identify the architecture, and a diagonal steel deck that looked like a ramp. The upper sign is attached to the slab fascia instead of hiding behind the shared top-left objective card. The final version removes both vestibule façades. Programme signs point along the floor and are mounted in the physical space; the window does not become a door. Thinner mullions and four phases of distinct treads preserve a readable incline and leave the apron visible.
 
 ## Reproducible check
 

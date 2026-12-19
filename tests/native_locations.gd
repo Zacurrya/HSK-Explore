@@ -1,6 +1,14 @@
 extends SceneTree
-## Headless smoke test: all checked-in recipes resolve to actual PackedScene roots.
+## Mount the saved native locations addressed by live route data and controller keys.
+## Checks scene/marker contracts and physical floor continuity, not editor input files.
 const Host := preload("res://scripts/journey/location_host.gd")
+const Registry := preload("res://scripts/journey/location_registry.gd")
+# Controllers with no chapter_routes entry still mount these locations directly.
+const OTHER_LOCATIONS := [
+	"convenience_store", "day_lounge", "day_dream", "pudong_terminal", "link_walk",
+	"night_street", "hotel_exterior", "maglev_link", "maglev_platform", "maglev_cabin",
+]
+const AIRPORT_FLOOR_ROOMS := ["maglev_link", "maglev_platform", "day_welcome", "day_claim", "day_documents"]
 const METRO_TILESET := "res://assets/tilesets/shanghai_metro_finishes.tres"
 const METRO_FLOORS := {
 	"S09-line2-approach": "MetroPaving",
@@ -15,8 +23,11 @@ func _initialize() -> void:
 	call_deferred("_test")
 
 func _test() -> void:
-	var recipes: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://tools/recipes/editor_location_recipes.json"))
-	recipes.merge(JSON.parse_string(FileAccess.get_file_as_string("res://tools/recipes/editor_transit_location_recipes.json")))
+	var keys := _native_route_keys()
+	if keys.is_empty():
+		push_error("No native route coverage")
+		quit(1)
+		return
 	assert(Host.scene_path("pudong_terminal") == "res://scenes/chapter_01_arrival/pudong_terminal.tscn")
 	assert(Host.scene_path("pudong_gate") == "res://scenes/chapter_01_arrival/parts/pudong_gate.tscn")
 	assert(Host.scene_path("hotel_lobby") == "res://scenes/chapter_02_shanghai/hotel_lobby.tscn")
@@ -29,7 +40,7 @@ func _test() -> void:
 		assert(not (filename.begins_with("day_") and filename.ends_with(".tscn")), "Legacy root scene: "+filename)
 	assert(not ResourceLoader.exists("res://scenes/world/locations/chapter_03_suzhou/day_suzhou_station.tscn"))
 	var errors := 0
-	for key in recipes:
+	for key: String in keys:
 		var path := Host.scene_path(key)
 		var packed := load(path) as PackedScene
 		if packed == null:
@@ -37,42 +48,41 @@ func _test() -> void:
 			errors += 1
 			continue
 		var place := packed.instantiate() as Node2D
-		if place == null or not place.has_node("Environment") or not place.has_node("SpawnPoints") or not place.has_node("Objectives"):
-			push_error("Invalid native location "+path)
+		if place == null:
+			push_error("Expected Node2D location: " + path)
 			errors += 1
-		if place != null and METRO_FLOORS.has(key):
-			_assert_metro_floor(place, key)
-			place.free()
-		elif place != null:
-			# Hand-authored native roots have ownership metadata instead of generated nodes.
-			assert(recipes[key].has("nodes") or recipes[key].has("authored_by"),str(key))
-			for item in recipes[key].get("nodes",[]):
-				if item.kind != "tilemap" or item.name != "AirportFloor":
-					continue
-				var floor_layer := place.get_node_or_null("Environment/AirportFloor") as TileMapLayer
-				assert(floor_layer != null and floor_layer.tile_set != null)
-				assert(floor_layer.tile_set.resource_path == "res://assets/tilesets/airport_native.tres")
-				assert(floor_layer.get_used_cells().size() == item.cells.size(),str(key)+" actual "+str(floor_layer.get_used_cells().size())+" recipe "+str(item.cells.size()))
-				for cell in item.cells:
-					var at := Vector2i(cell[0],cell[1])
-					assert(floor_layer.get_cell_source_id(at) == int(cell[2]))
-					assert(floor_layer.get_cell_atlas_coords(at) == Vector2i(cell[3],cell[4]))
-			place.free()
+			continue
+		var groups := ["Environment", "SpawnPoints", "Objectives"]
+		# The curb has a walk-through exit, not a separate objective node.
+		if key == "day_suzhou_yuan_bridge":
+			groups = ["Environment", "SpawnPoints", "Exits", "Collisions"]
+		for group: String in groups:
+			if not place.has_node(group):
+				push_error(path + ": missing " + group)
+				errors += 1
+		var floor_issue := ""
+		if METRO_FLOORS.has(key):
+			floor_issue = _metro_floor_issue(place, key)
+		elif key in AIRPORT_FLOOR_ROOMS or key in Registry.TERMINAL_PARTS:
+			floor_issue = _airport_floor_issue(place, key)
+		if not floor_issue.is_empty():
+			push_error(key + ": " + floor_issue)
+			errors += 1
+		place.free()
 	var host := Host.new()
 	root.add_child(host)
 	var express_markers := {"day_express":"Seat","day_express_vestibule":"Luggage","day_express_dining":"Server"}
 	for key in express_markers:
 		host.select(key)
 		assert(is_instance_valid(host.current) and host.current.has_node("Interactions/"+String(express_markers[key])),key)
-	for key in ["pudong_gate","pudong_corridor","pudong_rest_area","pudong_information","pudong_baggage_passage","pudong_customs","pudong_rail_link","day_claim","day_welcome","maglev_platform"]:
+	for key in Registry.TERMINAL_PARTS + AIRPORT_FLOOR_ROOMS:
 		host.select(key)
-		assert(is_instance_valid(host.current),key)
-		var restored := host.current.get_node_or_null("Environment/AirportFloor") as TileMapLayer
-		assert(restored!=null and restored.get_used_cells().size()>=160,key)
+		assert(is_instance_valid(host.current), key)
+		assert(_airport_floor_issue(host.current, key).is_empty(), key)
 	for key in METRO_FLOORS:
 		host.select(key)
 		assert(is_instance_valid(host.current), key)
-		_assert_metro_floor(host.current, key)
+		assert(_metro_floor_issue(host.current, key).is_empty(), key)
 	host.select("hotel_lobby")
 	assert(host.has_chunk("hotel_reception"))
 	assert(host.current.has_node("Environment/Receptionist"))
@@ -159,12 +169,63 @@ func _test() -> void:
 	host.select("day_train","west_train")
 	assert(host.current_key=="day_train_west")
 	host.free()
-	print("Native location load test: ",recipes.size()," scenes, ",errors," load failures.")
+	print("Native location load test: ",keys.size()," scenes, ",errors," load failures.")
 	quit(0 if errors==0 else 1)
 
 
-func _assert_metro_floor(place: Node2D, key: String) -> void:
+func _native_route_keys() -> Dictionary:
+	var result := {}
+	# Resolve actual story IDs and stage-dependent aliases, not just files which happen to exist.
+	var stops: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/chapter_routes.json"))
+	assert(stops is Dictionary and not stops.is_empty(), "Missing chapter routes")
+	for stage: String in stops:
+		result[Registry.canonical_key(stops[stage].area, stage)] = true
+	for key: String in OTHER_LOCATIONS + Registry.ARRIVAL_KEYS + Registry.TERMINAL_PARTS + METRO_FLOORS.keys():
+		result[key] = true
+	return result
+
+
+func _airport_floor_issue(place: Node2D, key: String) -> String:
+	var floor_layer := place.get_node_or_null("Environment/AirportFloor") as TileMapLayer
+	if floor_layer == null or floor_layer.tile_set == null:
+		return "missing AirportFloor or TileSet"
+	if floor_layer.tile_set.resource_path != "res://assets/tilesets/airport_native.tres" or floor_layer.tile_set.tile_size != Vector2i(32, 32):
+		return "wrong airport floor TileSet or scale"
+	var passport := key == "day_documents"
+	var bounds := Rect2i(0, 5, 20, 13) if passport else Rect2i(0, 4, 20, 8)
+	if floor_layer.get_used_rect() != bounds or floor_layer.get_used_cells().size() != bounds.get_area():
+		return "missing or protruding floor cells"
+	# Continuous upper edging and guidance strip; no fixture/carousel tiles on a pedestrian surface.
+	for y in range(bounds.position.y, bounds.end.y):
+		var accents := 0
+		for x in range(bounds.position.x, bounds.end.x):
+			var at := Vector2i(x, y)
+			var atlas := floor_layer.get_cell_atlas_coords(at)
+			if floor_layer.get_cell_source_id(at) != 0 or floor_layer.get_cell_alternative_tile(at) != 0 or floor_layer.get_cell_tile_data(at) == null:
+				return "invalid floor tile at " + str(at)
+			if passport:
+				if atlas != Vector2i.ZERO:
+					return "non-paving finish in passport hall at " + str(at)
+			elif y == bounds.position.y or y == 9:
+				var expected := Vector2i(8, 0) if y == bounds.position.y else Vector2i(12, 0)
+				if atlas != expected:
+					return "broken upper edging or guidance strip at " + str(at)
+			else:
+				if atlas not in [Vector2i.ZERO, Vector2i(4, 0)]:
+					return "non-floor finish at " + str(at)
+				if atlas == Vector2i(4, 0):
+					accents += 1
+					if (x + y) % 4 != 0:
+						return "discontinuous floor pattern at " + str(at)
+		if not passport and y != bounds.position.y and y != 9 and accents * 4 != bounds.size.x:
+			return "missing floor accent on row " + str(y)
+	return ""
+
+
+func _metro_floor_issue(place: Node2D, key: String) -> String:
 	var floor_layer := place.get_node_or_null("Environment/" + METRO_FLOORS[key]) as TileMapLayer
-	assert(floor_layer != null and floor_layer.tile_set != null, key)
-	assert(floor_layer.tile_set.resource_path == METRO_TILESET, key)
-	assert(floor_layer.get_used_cells().size() == (120 if key == "day_nanjing_transfer" else 140), key)
+	if floor_layer == null or floor_layer.tile_set == null or floor_layer.tile_set.resource_path != METRO_TILESET:
+		return "missing or wrong metro floor TileSet"
+	if floor_layer.get_used_cells().size() != (120 if key == "day_nanjing_transfer" else 140):
+		return "wrong metro floor coverage"
+	return ""

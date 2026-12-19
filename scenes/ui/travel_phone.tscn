@@ -31,6 +31,10 @@ corner_radius_bottom_left = 13
 corner_detail = 2
 
 [sub_resource type="StyleBoxFlat" id="Button"]
+content_margin_left = 7.0
+content_margin_top = 5.0
+content_margin_right = 7.0
+content_margin_bottom = 5.0
 bg_color = Color(0.1569, 0.2745, 0.3137, 1)
 border_width_left = 1
 border_width_top = 1
@@ -44,6 +48,10 @@ corner_radius_bottom_left = 5
 corner_detail = 2
 
 [sub_resource type="StyleBoxFlat" id="Focus"]
+content_margin_left = 7.0
+content_margin_top = 5.0
+content_margin_right = 7.0
+content_margin_bottom = 5.0
 bg_color = Color(0.2275, 0.3569, 0.3922, 1)
 border_width_left = 2
 border_width_top = 2
@@ -57,8 +65,10 @@ corner_radius_bottom_left = 5
 corner_detail = 2
 
 [sub_resource type="StyleBoxFlat" id="Taxi"]
-content_margin_left = 8.0
-content_margin_right = 8.0
+content_margin_left = 7.0
+content_margin_top = 5.0
+content_margin_right = 7.0
+content_margin_bottom = 5.0
 bg_color = Color(0.6471, 0.4118, 0.2039, 1)
 border_width_left = 1
 border_width_top = 1
@@ -72,8 +82,10 @@ corner_radius_bottom_left = 9
 corner_detail = 2
 
 [sub_resource type="StyleBoxFlat" id="Bike"]
-content_margin_left = 8.0
-content_margin_right = 8.0
+content_margin_left = 7.0
+content_margin_top = 5.0
+content_margin_right = 7.0
+content_margin_bottom = 5.0
 bg_color = Color(0.2275, 0.4667, 0.3686, 1)
 border_width_left = 1
 border_width_top = 1
@@ -87,7 +99,11 @@ corner_radius_bottom_left = 9
 corner_detail = 2
 
 [sub_resource type="StyleBoxFlat" id="Action"]
-bg_color = Color(0.1882, 0.4902, 0.4392, 1)
+content_margin_left = 12.0
+content_margin_top = 7.0
+content_margin_right = 12.0
+content_margin_bottom = 7.0
+bg_color = Color(0.145, 0.394, 0.349, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
@@ -100,7 +116,11 @@ corner_radius_bottom_left = 5
 corner_detail = 2
 
 [sub_resource type="StyleBoxFlat" id="PrimaryFocus"]
-bg_color = Color(0.2235, 0.6039, 0.5294, 1)
+content_margin_left = 12.0
+content_margin_top = 7.0
+content_margin_right = 12.0
+content_margin_bottom = 7.0
+bg_color = Color(0.181, 0.466, 0.406, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
@@ -122,19 +142,19 @@ region = Rect2(72, 0, 24, 24)
 
 [sub_resource type="AtlasTexture" id="GearIcon"]
 atlas = ExtResource("Glyphs")
-region = Rect2(0, 0, 20, 20)
+region = Rect2(0, 0, 24, 24)
 
 [sub_resource type="AtlasTexture" id="CloseIcon"]
 atlas = ExtResource("Glyphs")
-region = Rect2(20, 0, 20, 20)
+region = Rect2(24, 0, 24, 24)
 
 [sub_resource type="AtlasTexture" id="NotebookIcon"]
 atlas = ExtResource("Glyphs")
-region = Rect2(40, 0, 20, 20)
+region = Rect2(48, 2, 20, 20)
 
 [sub_resource type="AtlasTexture" id="PassportIcon"]
 atlas = ExtResource("Glyphs")
-region = Rect2(60, 0, 20, 20)
+region = Rect2(68, 2, 20, 20)
 
 [node name="TravelPhone" type="Control"]
 offset_left = 222.0
@@ -284,15 +304,15 @@ mouse_filter = 2
 texture = ExtResource("Wallpaper")
 
 [node name="Home" type="VBoxContainer" parent="."]
-offset_left = 16.0
-offset_top = 45.0
-offset_right = 180.0
-offset_bottom = 327.0
+offset_left = 18.0
+offset_top = 47.0
+offset_right = 178.0
+offset_bottom = 324.0
 mouse_filter = 2
-theme_override_constants/separation = 7
+theme_override_constants/separation = 9
 
 [node name="Header" type="HBoxContainer" parent="Home"]
-theme_override_constants/separation = 4
+theme_override_constants/separation = 7
 
 [node name="Heading" type="Label" parent="Home/Header"]
 size_flags_horizontal = 3
@@ -302,7 +322,7 @@ theme_override_font_sizes/font_size = 16
 text = "Journey"
 
 [node name="Settings" type="Button" parent="Home/Header"]
-custom_minimum_size = Vector2(34, 32)
+custom_minimum_size = Vector2(38, 36)
 tooltip_text = "Settings"
 accessibility_name = "Settings"
 theme_override_styles/normal = SubResource("Button")
@@ -313,7 +333,7 @@ icon = SubResource("GearIcon")
 icon_alignment = 1
 
 [node name="Close" type="Button" parent="Home/Header"]
-custom_minimum_size = Vector2(34, 32)
+custom_minimum_size = Vector2(38, 36)
 tooltip_text = "Close phone"
 accessibility_name = "Close phone"
 theme_override_styles/normal = SubResource("Button")
@@ -324,34 +344,28 @@ icon = SubResource("CloseIcon")
 icon_alignment = 1
 
 [node name="Practice" type="Button" parent="Home"]
-custom_minimum_size = Vector2(0, 53)
+custom_minimum_size = Vector2(0, 47)
 theme_override_font_sizes/font_size = 12
-theme_override_constants/h_separation = 7
+theme_override_constants/h_separation = 8
 theme_override_styles/normal = SubResource("Action")
 theme_override_styles/hover = SubResource("PrimaryFocus")
 theme_override_styles/pressed = SubResource("PrimaryFocus")
 theme_override_styles/focus = SubResource("PrimaryFocus")
-text = "Practice vocabulary"
+text = "Practice"
 icon = SubResource("NotebookIcon")
-
-[node name="ToolsTitle" type="Label" parent="Home"]
-visible = false
-mouse_filter = 2
-theme_override_colors/font_color = Color(0.7804, 0.8902, 0.8471, 1)
-theme_override_font_sizes/font_size = 11
-text = "On this leg"
+alignment = 0
 
 [node name="Tools" type="GridContainer" parent="Home"]
 visible = false
 columns = 2
-theme_override_constants/h_separation = 6
-theme_override_constants/v_separation = 6
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
 
 [node name="Local" type="Button" parent="Home/Tools"]
 visible = false
-custom_minimum_size = Vector2(79, 43)
+custom_minimum_size = Vector2(76, 55)
 size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 11
+theme_override_font_sizes/font_size = 10
 theme_override_styles/normal = SubResource("Button")
 theme_override_styles/hover = SubResource("Focus")
 theme_override_styles/pressed = SubResource("Focus")
@@ -360,7 +374,7 @@ text = "Local map"
 
 [node name="Passport" type="Button" parent="Home/Tools"]
 visible = false
-custom_minimum_size = Vector2(79, 43)
+custom_minimum_size = Vector2(76, 55)
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 11
 theme_override_styles/normal = SubResource("Button")
@@ -376,7 +390,7 @@ vertical_icon_alignment = 0
 
 [node name="Taxi" type="Button" parent="Home/Tools"]
 visible = false
-custom_minimum_size = Vector2(79, 43)
+custom_minimum_size = Vector2(76, 55)
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 11
 theme_override_styles/normal = SubResource("Taxi")
@@ -390,7 +404,7 @@ vertical_icon_alignment = 0
 
 [node name="Bike" type="Button" parent="Home/Tools"]
 visible = false
-custom_minimum_size = Vector2(79, 43)
+custom_minimum_size = Vector2(76, 55)
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 11
 theme_override_styles/normal = SubResource("Bike")
@@ -407,7 +421,7 @@ mouse_filter = 2
 size_flags_vertical = 3
 
 [node name="Menu" type="Button" parent="Home"]
-custom_minimum_size = Vector2(94, 28)
+custom_minimum_size = Vector2(106, 32)
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 12
 theme_override_styles/normal = SubResource("Button")
@@ -425,10 +439,10 @@ visible = false
 mouse_filter = 2
 
 [node name="Title" type="Label" parent="Detail"]
-offset_left = 16.0
-offset_top = 49.0
-offset_right = 180.0
-offset_bottom = 73.0
+offset_left = 18.0
+offset_top = 51.0
+offset_right = 178.0
+offset_bottom = 80.0
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.7804, 0.8902, 0.8471, 1)
 theme_override_font_sizes/font_size = 16
@@ -438,10 +452,10 @@ vertical_alignment = 1
 autowrap_mode = 2
 
 [node name="Body" type="Label" parent="Detail"]
-offset_left = 19.0
-offset_top = 85.0
-offset_right = 177.0
-offset_bottom = 181.0
+offset_left = 23.0
+offset_top = 86.0
+offset_right = 173.0
+offset_bottom = 173.0
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.9333, 0.9569, 0.9294, 1)
 theme_override_font_sizes/font_size = 14
@@ -451,11 +465,11 @@ vertical_alignment = 1
 autowrap_mode = 2
 
 [node name="First" type="Button" parent="Detail"]
-offset_left = 16.0
-offset_top = 194.0
-offset_right = 180.0
-offset_bottom = 226.0
-theme_override_font_sizes/font_size = 11
+offset_left = 18.0
+offset_top = 181.0
+offset_right = 178.0
+offset_bottom = 215.0
+theme_override_font_sizes/font_size = 12
 theme_override_styles/normal = SubResource("Action")
 theme_override_styles/hover = SubResource("PrimaryFocus")
 theme_override_styles/pressed = SubResource("PrimaryFocus")
@@ -463,11 +477,11 @@ theme_override_styles/focus = SubResource("PrimaryFocus")
 text = ""
 
 [node name="Second" type="Button" parent="Detail"]
-offset_left = 16.0
-offset_top = 234.0
-offset_right = 180.0
-offset_bottom = 264.0
-theme_override_font_sizes/font_size = 11
+offset_left = 18.0
+offset_top = 222.0
+offset_right = 178.0
+offset_bottom = 254.0
+theme_override_font_sizes/font_size = 12
 theme_override_styles/normal = SubResource("Button")
 theme_override_styles/hover = SubResource("Focus")
 theme_override_styles/pressed = SubResource("Focus")
@@ -476,11 +490,11 @@ text = ""
 
 [node name="Third" type="Button" parent="Detail"]
 visible = false
-offset_left = 16.0
-offset_top = 269.0
-offset_right = 180.0
-offset_bottom = 299.0
-theme_override_font_sizes/font_size = 11
+offset_left = 18.0
+offset_top = 261.0
+offset_right = 178.0
+offset_bottom = 293.0
+theme_override_font_sizes/font_size = 12
 theme_override_styles/normal = SubResource("Button")
 theme_override_styles/hover = SubResource("Focus")
 theme_override_styles/pressed = SubResource("Focus")
@@ -488,11 +502,11 @@ theme_override_styles/focus = SubResource("Focus")
 text = "Practice notebook"
 
 [node name="Back" type="Button" parent="Detail"]
-offset_left = 38.0
-offset_top = 308.0
-offset_right = 158.0
-offset_bottom = 333.0
-theme_override_font_sizes/font_size = 11
+offset_left = 45.0
+offset_top = 300.0
+offset_right = 151.0
+offset_bottom = 332.0
+theme_override_font_sizes/font_size = 12
 theme_override_styles/normal = SubResource("Button")
 theme_override_styles/hover = SubResource("Focus")
 theme_override_styles/pressed = SubResource("Focus")

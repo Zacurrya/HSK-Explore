@@ -596,15 +596,9 @@ func _location_bar(location: String) -> void:
 	_phone_button()
 
 func _phone_button() -> void:
-	var phone := _button("",Rect2(603,1,35,26),_phone)
-	phone.name = "Phone"
-	phone.icon = preload("res://assets/art/ui/phone_icon.png")
-	phone.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	phone.expand_icon = true
-	phone.focus_mode = Control.FOCUS_NONE
-	phone.z_index = 10
-	phone.tooltip_text = "Open phone (P)"
-	phone.accessibility_name = "Open phone"
+	var phone := preload("res://scenes/ui/phone_shortcut.tscn").instantiate() as Button
+	ui.add_child(phone)
+	phone.pressed.connect(_phone)
 	phone_reminder.decorate(phone)
 
 func _location_caption(location: String) -> void:
@@ -684,6 +678,12 @@ func _input(event: InputEvent) -> void:
 			_return_to_preview_picker()
 
 func _unhandled_input(event: InputEvent) -> void:
+	if walking and not fade.busy and event.is_action_pressed("ui_focus_next") and not get_viewport().gui_get_focus_owner():
+		var shortcut := ui.get_node_or_null("Phone") as Button
+		if shortcut != null and shortcut.is_visible_in_tree():
+			shortcut.grab_focus()
+			get_viewport().set_input_as_handled()
+			return
 	player_motion.handle_input(event)
 
 func _process(delta: float) -> void:

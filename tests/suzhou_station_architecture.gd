@@ -7,9 +7,6 @@ func _initialize() -> void:
 func _test() -> void:
 	var host := Host.new()
 	root.add_child(host)
-	var recipes: Dictionary = JSON.parse_string(
-		FileAccess.get_file_as_string("res://tools/recipes/editor_location_recipes.json")
-	)
 	var sets := {
 		"day_suzhou_station": {
 			"ConcourseArchitecture": "suzhou_station_concourse",
@@ -31,14 +28,19 @@ func _test() -> void:
 			else:
 				assert(architecture.find_children("*", "TileMapLayer").size()>=1)
 				assert(architecture.find_children("*", "Sprite2D").size()>=4)
-			var matches := 0
-			for node in recipes[key].nodes:
-				if node.name == name:
-					assert(node.kind == "instance" and node.p == architecture.scene_file_path)
-					assert(architecture.position == Vector2(node.x, node.y))
-					matches += 1
-				assert(node.name not in ["StationWall","LowerWestWall","LowerEastWall","WallWest","WallCentre","WallEast"])
-			assert(matches == 1)
+			# The station assembled in the editor must mount each saved set once. A second
+			# instance with another name would overlap it even if the intended node still exists.
+			var env := host.current.get_node("Environment")
+			var instances := 0
+			for sibling in env.get_children():
+				if sibling.scene_file_path == architecture.scene_file_path:
+					instances += 1
+			assert(instances == 1, key + ": duplicate station architecture")
+			# Platform and concourse are distinct storeys of the passenger hall.
+			var origin := Vector2(0, 320) if name == "PlatformArchitecture" else Vector2.ZERO
+			assert(architecture.position == origin, key + "/" + name + ": misregistered architecture")
+		for obsolete in ["StationWall", "LowerWestWall", "LowerEastWall", "WallWest", "WallCentre", "WallEast"]:
+			assert(not host.current.get_node("Environment").has_node(obsolete), key + ": obsolete wall " + obsolete)
 	host.select("day_suzhou_station")
 	assert(host.point("Objectives/suzhou_station",Vector2.ZERO) == Vector2(557,217))
 	assert(host.point("Exits/suzhou_station_locker",Vector2.ZERO) == Vector2(158,219))

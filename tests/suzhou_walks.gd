@@ -151,7 +151,7 @@ func _run() -> void:
 
 func _press(caption: String) -> void:
 	for b in g.ui.find_children("*","Button",true,false):
-		if b.text==caption:
+		if caption in [b.text,b.accessibility_name]:
 			b.pressed.emit()
 			return
 	assert(false,caption)

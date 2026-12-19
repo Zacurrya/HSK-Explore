@@ -53,13 +53,15 @@ func open(host) -> void:
 		memory=String(game.chapter.resident.get("lead",""))
 		if memory.is_empty():memory=preload("res://scripts/journey/road_handoffs.gd").departure(game.chapter.stage)
 	if game.art.room=="day_suzhou_station":
-		_connect("Home/Tools/Local", "Locker A12", game.chapter.arrival.locker.bind(game)).show()
+		_local_tool("Locker A12", "Luggage locker A12", game.chapter.arrival.locker.bind(game))
 	elif game.art.room=="day_pingjiang":
-		_connect("Home/Tools/Local", "Old town map", game.chapter.arrival.map.bind(game)).show()
+		_local_tool("Town map", "Old town map", game.chapter.arrival.map.bind(game))
 	elif not memory.is_empty():
-		_connect("Home/Tools/Local", "Where was I?", _detail.bind("Travel notes",memory,"",Callable())).show()
+		_local_tool("Notes", "Where was I?", _detail.bind("Travel notes",memory,"",Callable()))
 	var has_reminder:bool=not game.phone_reminder.pending().is_empty()
-	var practice:=_connect("Home/Practice","1 practice reminder" if has_reminder else "Practice vocabulary",_reminder if has_reminder else game._phone_practice)
+	var practice := _connect("Home/Practice", "Practice reminder" if has_reminder else "Practice",
+		_reminder if has_reminder else game._phone_practice)
+	practice.accessibility_name = "1 practice reminder" if has_reminder else "Practice vocabulary"
 	practice.grab_focus()
 	if not game.is_scene_preview():
 		_connect("Home/Header/Settings", "", settings)
@@ -72,7 +74,12 @@ func open(host) -> void:
 	var tools := phone.get_node("Home/Tools") as GridContainer
 	var has_tools := tools.get_children().any(func(tool): return tool.visible)
 	tools.visible = has_tools
-	phone.get_node("Home/ToolsTitle").visible = has_tools
+
+func _local_tool(caption: String, description: String, callback: Callable) -> void:
+	var button := _connect("Home/Tools/Local", caption, callback)
+	button.accessibility_name = description
+	button.tooltip_text = description
+	button.show()
 
 func settings(focus_sound := false) -> void:
 	var config := ConfigFile.new()
