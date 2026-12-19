@@ -1,5 +1,6 @@
 extends RefCounted
 const Suitcase := preload("res://scripts/characters/suitcase_style.gd")
+const SentenceInput := preload("res://scripts/ui/sentence_input.gd")
 const ObjectiveCard := preload("res://scripts/ui/objective_card.gd")
 ## Only the Hongqiao–Suzhou CR400AF train. Do not reuse for the airport Maglev.
 const SEATS := "day_express"
@@ -252,10 +253,26 @@ static func order(game) -> void:
 	var drink := status(game,"served")
 	var word := "水" if drink else "面包"
 	var prompt := "Type the Mandarin word for “water”." if drink else "Type the Mandarin word for “bread”."
-	game._note("Attendant","What can I get you to drink?" if drink else "The rolls are still warm. Hungry?",func():
-		game._recall(word,prompt,func():
-			remember(game,"served_drink" if drink else "served")
-			game._note("Attendant","One bottle. Here you go." if drink else "Here’s your roll, still warm from the oven.",game.chapter.hud)))
+	var line := "I want water." if drink else "I want bread."
+	var ready_for_request := _practised_request(game,word)
+	var context := "What would you like to drink? There’s bottled water in the fridge." if drink else "Would you like a warm bread roll?"
+	if not ready_for_request:
+		context = "Let’s read the label on your order before I hand it over."
+	var served := func():
+		remember(game,"served_drink" if drink else "served")
+		game._note("Attendant","One bottle. Here you go." if drink else "Here’s your roll, still warm from the oven.",game.chapter.hud)
+	game._note("Attendant",context,func():
+		if ready_for_request:
+			SentenceInput.compose(game,["compose",line,["我","要",word],word,[["我","要",word,"谢谢"],["我","想","要",word]]],served)
+		else:
+			# Early-entry previews and older saves do not earn a grammar test
+			# merely because the words happen to be in their notebook.
+			game._recall(word,prompt,served))
+
+static func _practised_request(game, word: String) -> bool:
+	if not knows(game,["我","要",word]):return false
+	# Required story practice, not the optional dining-car family errand.
+	return game.book.sentence_practised(["我","要","茶"]) or game.book.sentence_practised(["我","要","一","瓶","冷","水"])
 
 
 static func look_out(game) -> void:
