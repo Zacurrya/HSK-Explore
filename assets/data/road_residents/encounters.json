@@ -2928,12 +2928,13 @@
 			"actor": "NPCs/Courier",
 			"speaker": "Courier at the crossing",
 			"objective": "Help the courier identify the unmarked order",
+			"entry_call": "Mind giving me a hand? This order’s ready, but the bag has no name.",
 			"targets": [
 				"找",
 				"谁",
 				"名字"
 			],
-			"opening": "An order has arrived without a name on the bag. Who are you looking for? The cook knows everybody here.",
+			"opening": "The cook down in Shibati knows every regular. Are you looking for someone down there, too?",
 			"model": [
 				"我",
 				"去",
@@ -2951,7 +2952,7 @@
 			],
 			"skill": "serial-purpose",
 			"lead": "A courier turns the bag round. There's no full name on the order.",
-			"reply_context": "The courier asks why you're heading up the hill."
+			"reply_context": "The courier wants to know who you’re looking for in Shibati."
 		},
 		{
 			"id": "resident.cq_jiaochangkou_upper.FruitSeller.2",

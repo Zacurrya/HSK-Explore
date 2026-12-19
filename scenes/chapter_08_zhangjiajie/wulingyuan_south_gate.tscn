@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://wmay0ma1ntsq"]
 
+[ext_resource type="Texture2D" path="res://assets/art/characters/story/mei_walk.png" id="MeiWalk"]
 [ext_resource type="Script" path="res://scripts/chapter_08_zhangjiajie/mei_gate.gd" id="MeiGate"]
 [ext_resource type="Texture2D" uid="uid://cy2qi8qlbe5fp" path="res://assets/art/props/zhangjiajie/bench.png" id="bench"]
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="Bubble"]
@@ -223,9 +224,9 @@ texture = ExtResource("shadow")
 [node name="Sprite" type="Sprite2D" parent="NPCs/Mei" unique_id=613013804]
 position = Vector2(0, -26)
 scale = Vector2(0.59375, 0.59375)
-texture = ExtResource("Residents")
-region_enabled = true
-region_rect = Rect2(0, 384, 64, 96)
+texture = ExtResource("MeiWalk")
+hframes = 4
+vframes = 4
 
 [node name="RaisedPrint" type="Marker2D" parent="NPCs/Mei"]
 position = Vector2(-20, -21)

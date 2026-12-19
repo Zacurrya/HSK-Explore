@@ -33,7 +33,7 @@ func press(b:Button)->void:
 			var k:=InputEventKey.new();k.keycode=KEY_ENTER;k.pressed=down
 			root.push_input(k,true)
 			await process_frame
-func load_save(late:bool)->void:
+func load_save(late:bool,preserve_seed:=false)->void:
 	var seed:=ConfigFile.new()
 	for key in ["checked_in","settled_in","first_night_complete"]:seed.set_value("book",key,true)
 	seed.set_value("book","checkpoint","S04")
@@ -46,7 +46,7 @@ func load_save(late:bool)->void:
 		seed.set_value(Road.SECTION,"active",9)
 		seed.set_value(Road.SECTION,"mountain_photo_trip",true)
 		seed.set_value(Road.SECTION,"ch9",{"room":"cq_jiaochangkou_upper","spawn":"from_liziba"})
-	must(seed.save(Book.SAVE)==OK,"fixture")
+	if not preserve_seed:must(seed.save(Book.SAVE)==OK,"fixture")
 	change_scene_to_file("res://scenes/ui/main_menu.tscn")
 	await scene_changed
 	var menu=current_scene
@@ -56,7 +56,7 @@ func load_save(late:bool)->void:
 	g=current_scene
 	if late and mobile:
 		g.touch=true
-		g._hud()
+		if g.walking:g.stick.show()
 	await frames()
 func find_copy(node:Node,snippet:String)->bool:
 	for child in node.get_children():
@@ -98,7 +98,12 @@ func _run()->void:
 	await load_save(true)
 	must(g.campaign and g.art.room=="cq_jiaochangkou_upper","resume Chongqing campaign")
 	card=g.get_node("HUD/Header")
-	must(card.text=="Help the courier identify the unmarked order","identifies real problem")
+	must(not card.is_visible_in_tree() and find_copy(g.ui,"the bag has no name"),"The courier calls out before the goal")
+	await snap("03a-chongqing-request")
+	var reply=root.gui_get_focus_owner()
+	if is_instance_valid(reply):await press(reply)
+	await frames()
+	must(card.is_visible_in_tree() and card.text=="Help the courier identify the unmarked order","identifies real problem")
 	check_card(card,g.get_node("Overlay/Leave"))
 	await snap("03-chongqing-goal")
 	if not is_instance_valid(g.residents.actor):must(false,"missing street courier");quit(1);return
@@ -115,8 +120,19 @@ func _run()->void:
 	must(g.art.feet.distance_to(g.residents.actor.position)>=20,"player and courier are both visible")
 	await frames()
 	must(g.mode=="resident" and not card.is_visible_in_tree(),"resident lesson replaced walking HUD")
-	must(find_copy(g,"without a name"),"courier speaks about the missing name")
+	must(find_copy(g,"The cook down in Shibati"),"courier explains the next lead")
 	await snap("04-chongqing-courier")
 	must(not g.book.file.get_value("road_residents_v1",g.residents.item.id,false),"no completion on meeting")
-	print("Continue fixtures: Suzhou reason then goal; Chongqing goal then courier; keyboard/touch=",mobile,". Failures: ",failures)
+	var old_contact:String=g.residents.item.id
+	must(Book.new().file.get_value("arrival_cues",old_contact,false),"Acknowledged invitation is on disk")
+	g.enter("cq_jiaochangkou_upper","from_linjiangmen")
+	must(g.walking and g.get_node("HUD/Header").is_visible_in_tree(),"Metro re-entry doesn't replay the request")
+	await load_save(true,true)
+	must(g.walking and not find_copy(g.ui,"the bag has no name"),"Continue doesn't replay the request")
+	# Pre-update save which did the spoken contact but never saw the entry call.
+	g.book.file.set_value("arrival_cues",old_contact,null)
+	g.book.file.set_value(Road.Residents.RECORDS,old_contact,true)
+	g.enter("cq_jiaochangkou_upper","from_shibati")
+	must(g.walking and not find_copy(g.ui,"the bag has no name"),"Spoken completion on an old save doesn't replay the call")
+	print("Continue fixtures: Suzhou reason then goal; Chongqing call then goal then courier; keyboard/touch=",mobile,". Failures: ",failures)
 	unload_current_scene();await frames();quit(0 if failures.is_empty() else 1)

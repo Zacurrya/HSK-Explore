@@ -14,6 +14,9 @@ player can plausibly decide to approach that speaker.
 | The Bund | Tao remembers taking the ferry with Grandpa and suggests asking a passenger where to board. At the waterfront the visitor is also going to Pudong and points out the pier. The existing time lesson still fits; the task is no longer “meet the visitor.” |
 | Hongqiao departures | The station clerk asks the player to help a traveller whose ticket is upside down. Ana returns the favour by pointing out a couple making the same kind of mistake. Their ticket-reading tasks, assessed gate numbers and departure remain the same. Both requests replace existing lines. |
 | Huangshan, lodge to trailhead | As the group packs, a cloud moves across the ridge; Fang Xi warns that the trailhead forecast matters even when it’s clear at the lodge. It uses the existing end-of-encounter handoff, before the next room’s weather objective. |
+| Yu Garden | The visitor by the gate mentions movement in the pond. The traveller wants to see what’s under the lotus leaves, and the guide points out the fish. This replaces existing lines; there is no extra stop or lesson. |
+| Dongjin ferry and Oriental Pearl Tower | The clerk sends passengers up to the crew’s rail for a view of the Bund; the reminder is to look back at the waterfront, not to meet the crew. On the Pudong side, the local already explains why the tower is worth entering; the plaza reminder reflects that purpose. There is no new deck-entry card or cinematic change. |
+| Jiaochangkou | When the first courier contact is pending, the nearby courier asks for help identifying an unnamed order before the goal card appears. Acknowledgement is saved; ordinary returns and saves with the spoken or order task already completed do not restart the invitation. |
 
 ## Rest of the route: inspected, not comprehensively playtested
 
@@ -28,8 +31,8 @@ branch delivers its handoff.
 - **Hangzhou and Huangshan:** the tea master's painted cup is a clue to Wen’s pine; the summit keeper explains why to take the sketch onward. Preserve the player's reason to look and sketch. The West Lake flute has its own scene pass.
 - **Jingdezhen and Wuhan:** the cup/sketch links to Wen; the tower contact and first Immortal belong to the separate Wuhan story change. A HUD label naming the woman is not a substitute for receiving and recognising her clue.
 - **Zhangjiajie:** Mei’s photograph, the split peaks and the call to his father give a reason for the climbing route. Keep his automatic approach as the first meeting, not an order to find him.
-- **Chongqing:** later handoffs explain the hotpot order; the *first* Jiaochangkou courier is weaker. Their no-name order only becomes clear in the lesson. For a later pass, let the courier call out about an unlabelled order before asking the player to identify it. Check normal arrival, return from the metro and a mid-room Continue; do not force an introduction onto an already-completed delivery.
-- **Other outstanding openings:** the first garden pond and the observation-deck crew still read like meeting assignments. A glimpse of fish from the garden threshold, or an actual boarding invitation to see the Bund from the deck, would earn the approach. Verify each in the playable space, including optional ferry backtracking, before changing dialogue. Do not add a paragraph to every doorway.
+- **Chongqing:** later handoffs explain the hotpot order; keep that earned reason as the player travels to Auntie Zhou’s. Some fallback local labels still name a person rather than a purpose (such as the optional inn desk or returning to Xiao He once the story is over). Check whether they need a reminder at all before adding dialogue.
+- **Other outstanding interfaces:** the room/corridor prompts and written recovery cases sometimes inherit route text that is only safe on the main entry. Test those at normal, reverse and saved approaches before claiming a chapter is covered. Do not add a paragraph to every doorway.
 
 For a new change, play the transition with the HUD hidden: can you tell why
 you'd do the next thing? Then check a return/Continue and a skipped film.
@@ -47,3 +50,10 @@ walking objective. These are targeted fixtures, not a full new game. Set
 to an existing directory for actual rendered captures. Existing
 `tests/road_handoff_story.gd` checks dynamic lead selection over all 116
 resident entries in 38 rooms, including already-completed neighbours.
+
+The follow-up uses the same fixture for the final garden-gate thought and the
+Pearl plaza goal. `tests/objective_story_hud.gd` checks the courier invitation,
+HUD handoff, meaningful interaction, metro re-entry, real saved Continue and a
+pre-change spoken-clear save. `tests/dongjin_passengers.gd` checks the deck
+objective and going back through the cabin before crossing. These are
+representative routes, not a full campaign pass.

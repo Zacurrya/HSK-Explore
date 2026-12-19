@@ -278,6 +278,7 @@ func _run() -> void:
 	rail.nearest=rail.space.get_node("Exits/UpperStreet");rail.interact()
 	assert(game.art.room=="cq_jiaochangkou_upper")
 	assert(not game.residents.item.is_empty())
+	assert(game.mode=="dialogue" and button(game,"Continue")) # Couriers flag you down before the goal.
 	game.use("to_shibati");assert(game.art.room=="cq_jiaochangkou_upper" and game.mode=="dialogue");assert(button(game,"Continue"))
 	var locations: Array=[["cq_jiaochangkou_upper","from_liziba"],["cq_shibati_lower","from_jiaochangkou"],["cq_food_lane","from_shibati"],["cq_hotpot_shop","from_food_lane"],["cq_jiefangbei","from_food_lane"],["cq_hongyadong_upper","from_jiefangbei"],["cq_hongyadong_river","from_upper"]]
 	for pair in locations:

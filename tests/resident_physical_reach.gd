@@ -109,6 +109,9 @@ func _run()->void:
 	train.campaign=true;train.force_touch=mobile
 	train.book.file.set_value(Road.SECTION,"ch9",{"room":"cq_jiaochangkou_upper","spawn":"from_liziba"})
 	change_scene_to_node(train);await scene_changed;g=current_scene;g.set_process(false)
+	if g.mode=="dialogue":
+		var response=root.gui_get_focus_owner() as Button
+		if is_instance_valid(response):response.pressed.emit()
 	actor=g.residents.actor;centre=g.locations.dialogue_position(actor);legacy=g.approach
 	target=choose_target(centre,legacy,func(p):return g.nav.route(g.art.feet,p,true))
 	if not target.is_finite():

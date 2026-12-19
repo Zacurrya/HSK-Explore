@@ -95,7 +95,7 @@ func _ready() -> void:
 		if state.has("feet") and nav.clear(state.feet):
 			art.feet=state.feet
 			frame()
-			refresh()
+			if walking:refresh()
 	elif RailRooms.has(room):
 		start_rail(room,String(state.get("rail_spawn","StreetEntry")))
 		if state.has("feet") and rail.walk_bounds.has_point(state.feet):
@@ -222,8 +222,24 @@ func enter(room: String, spawn: String) -> void:
 	$Street.show()
 	$HUD.show()
 	frame_distance = 0
-	_hud()
+	if not _invite_to_unlabelled_order():_hud()
 	_save_city()
+
+func _invite_to_unlabelled_order() -> bool:
+	if not campaign or art.room!="cq_jiaochangkou_upper" or not is_instance_valid(residents.actor):return false
+	var item: Dictionary = residents.item
+	var callout := String(item.get("entry_call",""))
+	if callout.is_empty() or Onward.Residents.spoken_cleared(book,item):return false
+	var id := String(item.id)
+	if book.file.get_value("arrival_cues",id,false) or food.completed(self,"take_list"):return false
+	# This nearby resident calls to the traveller before the task appears.
+	# A saved return keeps the reminder but doesn't replay the invitation.
+	frame()
+	_note(String(item.speaker).to_upper(),callout,func():
+		book.file.set_value("arrival_cues",id,true)
+		book.save()
+		_hud())
+	return true
 
 func _save_city(with_feet := false) -> void:
 	if not campaign:return

@@ -116,14 +116,14 @@ func run() -> void:
 	await recall_passenger("shanghai.fact.ferry_tea",Vector2(342,273),"茶")
 	walk(Vector2(528,231));game._interact()
 	await create_timer(.8).timeout
-	assert(game.chapter.stage=="ferry_cross")
+	assert(game.chapter.stage=="ferry_cross" and game.walking and "Bund from the rail" in game.current.objective)
 	await photo("03_deck")
 	await recall_passenger("shanghai.fact.ferry_ticket_recall",Vector2(245,260),"票")
 	walk(Vector2(80,230));game._interact();await create_timer(.8).timeout
 	assert(game.chapter.stage=="ferry_cabin" and game.art.feet.distance_to(Vector2(477,260))<5)
 	await photo("07_cabin_return")
 	walk(Vector2(528,231));game._interact();await create_timer(.8).timeout
-	assert(game.chapter.stage=="ferry_cross")
+	assert(game.chapter.stage=="ferry_cross" and game.walking and "Bund from the rail" in game.current.objective)
 	walk(Vector2(535,274));game._interact()
 	for i in 3300:
 		await process_frame
