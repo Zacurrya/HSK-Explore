@@ -10,6 +10,7 @@ const STAND := "SpawnPoints/StandByMoped"
 const PARK := "Objectives/ParkMoped"
 const WALK := "Objectives/WalkIntoTown"
 const VEHICLE := "Environment/ArrivalMoped"
+const MeiRide := preload("res://scripts/chapter_08_zhangjiajie/mei_ride.gd")
 
 static func approach_for(from:String,to:String) -> String:
 	if from in EDGES and ((from=="road_hangzhou" and to=="hangzhou_guesthouse_lane") or (from=="road_huangshan" and to=="huangshan_lodge") or (from=="road_jingdezhen_departure" and to=="ceramics_district")):
@@ -24,8 +25,10 @@ static func enter(route,previous:String,restoring:bool) -> void:
 	var game=route.game
 	if route.data.get("collect_moped",false):
 		var mounted:bool=restoring and game.book.file.get_value(route.Onward.SECTION,"departure_mounted",false)
+		if route.stage==MeiRide.BAY:mounted=MeiRide.phase(game.book) in ["riding","film"]
 		game.art.riding_moped=mounted
-		game.art.feet=game.art.location_point(PARK if mounted else WALK,game.art.feet)
+		var near_door:String=route.data.get("arrival",WALK) if route.stage==MeiRide.BAY else WALK
+		game.art.feet=game.art.location_point(PARK if mounted else near_door,game.art.feet)
 		var vehicle=game.art.locations.current.get_node_or_null(VEHICLE)
 		if vehicle:vehicle.visible=not mounted
 		_gates(route,not mounted)
@@ -56,7 +59,8 @@ static func objective(route) -> void:
 	var g=route.game
 	var mounted:bool=g.art.riding_moped
 	if route.data.get("collect_moped",false):
-		var destination:Vector2=g.art.location_point("SpawnPoints/Arrival" if mounted else PARK,Vector2(g.current.x,g.current.y))
+		var depart:String=route.data.get("depart_marker","SpawnPoints/Arrival")
+		var destination:Vector2=g.art.location_point(depart if mounted else PARK,Vector2(g.current.x,g.current.y))
 		g.current.x=destination.x
 		g.current.y=destination.y
 		g.current.objective=route.data.ride_goal if mounted else route.data.objective
@@ -76,7 +80,7 @@ static func verb(route) -> String:
 	if not handles(route):return ""
 	if route.data.get("collect_moped",false):
 		if route.game.art.feet.distance_to(Vector2(route.game.current.x,route.game.current.y))>32:return ""
-		return "Leave Wuhan" if route.game.art.riding_moped else "Collect moped"
+		return String(route.data.get("depart_verb","Leave Wuhan")) if route.game.art.riding_moped else "Collect moped"
 	if not route.game.art.riding_moped and route.stage in TIPS:
 		var local:Vector2=route.game.art.location_point("Objectives/LocalTip",Vector2.INF)
 		if route.game.art.feet.distance_to(local)<31:return "Talk"
@@ -90,7 +94,8 @@ static func interact(route) -> bool:
 	if action.is_empty():return true
 	var game=route.game
 	if route.data.get("collect_moped",false):
-		if not route.Onward.departing(game.book):return true
+		var with_mei:bool=route.stage==MeiRide.BAY
+		if (with_mei and MeiRide.phase(game.book) not in ["pickup","riding"]) or (not with_mei and not route.Onward.departing(game.book)):return true
 		if game.art.riding_moped:
 			route._transition(route.data.next)
 		else:
@@ -98,7 +103,10 @@ static func interact(route) -> bool:
 			game.art.feet=game.art.location_point(PARK,game.art.feet)
 			game.destination=game.art.feet
 			game.art.day.walks.path.clear()
-			game.book.file.set_value(route.Onward.SECTION,"departure_mounted",true)
+			if with_mei:
+				MeiRide.set_phase(game.book,"riding")
+			else:
+				game.book.file.set_value(route.Onward.SECTION,"departure_mounted",true)
 			if game.book.file.has_section_key(SECTION,"parked_at"):game.book.file.erase_section_key(SECTION,"parked_at")
 			game.book.save()
 			var vehicle=game.art.locations.current.get_node_or_null(VEHICLE)
@@ -120,14 +128,26 @@ static func interact(route) -> bool:
 		var spot=game.art.locations.current.get_node_or_null(VEHICLE)
 		if spot:spot.visible=true
 		_gates(route,true)
-		route.hud()
+		if route.stage==MeiRide.LIZIBA and MeiRide.phase(game.book)=="liziba":
+			_finish_mei_parking(route)
+		else:
+			route.hud()
 		return true
 	var onward:int=route.data.get("onward",0)
 	if onward!=0:
 		if game.is_scene_preview():
 			game.get_tree().change_scene_to_file(route.Onward.FILES[onward])
 			return true
+		if onward==9 and MeiRide.phase(game.book)=="liziba":MeiRide.set_phase(game.book,"finished")
 		route.Onward.go(game.get_tree(),game.book,onward)
 	else:
 		route._transition(route.data.next)
 	return true
+
+static func _finish_mei_parking(route) -> void:
+	var game=route.game
+	var companion=MeiRide.actor(route)
+	if companion and companion.mounted:
+		game._clear()
+		await companion.parked
+	game._note(MeiRide.copy.speaker,MeiRide.copy.arrival,route.hud)

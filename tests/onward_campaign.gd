@@ -4,6 +4,8 @@ extends SceneTree
 const Road := preload("res://scripts/journey/beyond_wuhan.gd")
 const Book := preload("res://scripts/journey/word_book.gd")
 const MENU := "res://scenes/ui/main_menu.tscn"
+const MeiRide := preload("res://scripts/chapter_08_zhangjiajie/mei_ride.gd")
+const CityDrive := preload("res://tests/helpers/city_arrival_driver.gd")
 var game
 var steps := 0
 var shots := ""
@@ -251,10 +253,28 @@ func _run() -> void:
 	seed_trial_practice("tianmen_farewell")
 	await walk_gate("Objectives/Call")
 	await finish_tianmen_farewell()
+	assert(button(game.get_node("MeiRideOffer"),"Ride with Mei"))
+	assert(button(game,"Continue"))
+	await walk_gate("Objectives/Descent")
+	await walk_gate("Exits/Previous")
 	await room_ready()
+	assert(game.chapter.stage==MeiRide.BAY and not game.art.riding_moped)
+	var touch := OS.get_environment("ONWARD_PHONE")=="1"
+	assert(CityDrive.move_to(game,game.art.location_point("Objectives/ParkMoped",Vector2.INF),touch))
+	assert(CityDrive.press(game,touch) and game.art.riding_moped)
+	assert(CityDrive.move_to(game,game.art.location_point("Objectives/MeiDeparture",Vector2.INF),touch))
+	assert(CityDrive.press(game,touch))
+	game.chapter.station_arrival_view.skip_shot()
+	for i in 50:
+		if game.chapter.stage==MeiRide.LIZIBA and not game.fade.busy:break
+		await create_timer(.05).timeout
 	assert(game.chapter.stage=="arrival_liziba" and game.art.riding_moped)
-	assert(preload("res://tests/helpers/city_arrival_driver.gd").park(game))
-	assert(preload("res://tests/helpers/city_arrival_driver.gd").walk_in(game))
+	assert(CityDrive.park(game,touch))
+	for i in 65:
+		if button(game,"Continue"):break
+		await create_timer(.08).timeout
+	for waypoint in [Vector2(574,240),Vector2(574,296),Vector2(574,354)]:assert(CityDrive.move_to(game,waypoint,touch))
+	assert(CityDrive.walk_in(game,touch))
 	await room_ready()
 	assert(game.campaign and game.rail.room_id=="cq_liziba_viewpoint")
 	assert(not game.book.file.get_value(Road.SECTION,"complete",false))

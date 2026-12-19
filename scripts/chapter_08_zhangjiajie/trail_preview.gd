@@ -16,7 +16,11 @@ const Motion := preload("res://scripts/chapter_08_zhangjiajie/trail_motion.gd")
 const TRAIL := "res://assets/data/chapter_08_zhangjiajie/trail.json"
 const GateHiker := preload("res://scripts/chapter_08_zhangjiajie/mei_gate.gd")
 const DepartureTrial := preload("res://scripts/ui/chapter_trial.gd")
+const MeiRide := preload("res://scripts/chapter_08_zhangjiajie/mei_ride.gd")
+const RideOffer := preload("res://scripts/chapter_08_zhangjiajie/mei_ride_offer.gd")
+const FootCompanion := preload("res://scripts/chapter_08_zhangjiajie/mei_foot_companion.gd")
 var gate_hiker: GateHiker
+var partner := FootCompanion.new()
 const PHOTO := "zjj.mei.photo"
 const CAR_TIME := 4.25
 const LADDER := "tianmen_ladder"
@@ -71,6 +75,7 @@ func _ready() -> void:
 		if motion.clear(feet):
 			traveller.position=feet
 			if places.current_key==LADDER:places.current.get_node("StairLife").place_party(feet,motion)
+			elif partner.moving:partner.place(feet,motion)
 			frame_world()
 			find_active()
 	_save_place(true)
@@ -85,6 +90,7 @@ func visit(key:String, returning:bool, spawn:String = "") -> void:
 	points.clear()
 	scenery.clear()
 	places.select(key)
+	partner.bind(places.current if key!=LADDER else null)
 	gate_hiker=places.current.get_node_or_null("NPCs/Mei") as GateHiker
 	if spawn.is_empty():
 		spawn = "Returning" if returning else "Arrival"
@@ -110,7 +116,7 @@ func visit(key:String, returning:bool, spawn:String = "") -> void:
 		motion.setup(places,life.mei)
 		life.place_party(traveller.position,motion)
 	else:
-		motion.setup(places)
+		motion.setup(places,null if is_instance_valid(gate_hiker) else partner.actor)
 	arriving=spawn
 	can_return=false
 	if campaign:
@@ -118,6 +124,9 @@ func visit(key:String, returning:bool, spawn:String = "") -> void:
 		if key=="wulingyuan_south_gate":
 			points.append(places.current.get_node("SpawnPoints/Arrival"))
 		_save_place()
+	if partner.actor and (not is_instance_valid(gate_hiker) or not _mei_waits_for_player()):
+		if is_instance_valid(gate_hiker):motion.setup(places,partner.actor)
+		partner.place(traveller.position,motion)
 	$ObjectiveHUD/Header/Name.text = "08   /   "+content[key].name
 	$ObjectiveHUD/Header.text = content[key].objective
 	$Water.volume_db = -12 if key=="golden_whip_stream" else -23 if key in ["wulingyuan_south_gate","shuirao_simen"] else -65
@@ -191,6 +200,11 @@ func _process(delta:float) -> void:
 			var life = places.current.get_node("StairLife")
 			traveller.position = life.pass_people(before,traveller.position,motion)
 			life.step(traveller.position,delta,motion)
+		elif partner.actor:
+			if not partner.moving and is_instance_valid(gate_hiker) and not _mei_waits_for_player() and not _mei_lesson_due():
+				motion.setup(places,partner.actor)
+				partner.place(traveller.position,motion,false)
+			partner.step(traveller.position,delta,motion,pending==partner.actor)
 		for doorway in places.current.get_node("Exits").get_children():
 			if _walking_exit(doorway) and Threshold.crossed(places.current,doorway,before,traveller.position):
 				motion.path.clear()
@@ -266,7 +280,11 @@ func frame_world() -> void:
 		$ObjectiveHUD/Header.text=content.wulingyuan_south_gate.photo_clue
 	if campaign:
 		if not residents.item.is_empty():$ObjectiveHUD/Header.text=residents.item.objective
-		elif places.current_key==LADDER and _finished_mountain():$ObjectiveHUD/Header.text=Onward.copy.ch8_done
+		elif places.current_key==LADDER and _finished_mountain():
+			if MeiRide.phase(book)=="planned":
+				$ObjectiveHUD/Header.text=MeiRide.copy.shuttle
+			else:
+				$ObjectiveHUD/Header.text=Onward.copy.ch8_done if book.file.get_value(Onward.SECTION,"mountain_photo_trip",false) else MeiRide.copy.talk
 		elif places.current_key=="wulingyuan_south_gate" and not book.encounter_completed(PHOTO):$ObjectiveHUD/Header.text=content.wulingyuan_south_gate.photo_clue if book.encounter_completed(GateHiker.INTRO) else content.wulingyuan_south_gate.objective
 
 func available(point:Node2D) -> bool:
@@ -308,10 +326,13 @@ func find_active() -> void:
 		if active.get_meta("interaction",false):
 			var key := "back" if active.name=="Previous" else String(active.name).to_lower()
 			verb = content[places.current_key][key]
+		if campaign and places.current_key==LADDER and active.name=="Previous" and MeiRide.phase(book)=="planned":
+			verb=MeiRide.copy.shuttle
 		if campaign:
 			if active==residents.actor:verb=Onward.copy.talk+residents.item.speaker
 			elif active.name=="Arrival":verb=Onward.copy.return7
-			elif active.name=="Call" and _finished_mountain():verb=Onward.copy.ride9
+			elif active.name=="Call" and _finished_mountain():
+				verb=Onward.copy.ride9 if book.file.get_value(Onward.SECTION,"mountain_photo_trip",false) else MeiRide.copy.talk
 		action.text = ("" if touch else "E   ")+verb
 
 func _unhandled_input(event:InputEvent) -> void:
@@ -371,7 +392,7 @@ func interact() -> void:
 			else:
 				_save_place(true) # A quit between turns returns to the railing.
 				set_mode("resident")
-				DepartureTrial.new().start(self,book,"tianmen_farewell",_leave_for_chongqing)
+				DepartureTrial.new().start(self,book,"tianmen_farewell",_offer_mei_ride)
 			return
 		if item.name in ["Next","Trip"] and not residents.item.is_empty():
 			plaque(String(residents.item.get("lead",residents.item.objective)))
@@ -384,7 +405,11 @@ func interact() -> void:
 			visit(to,false)
 			look_up(true)
 		elif places.current_key==LADDER:
-			visit(park_origin,false,"FromTianmen")
+			if campaign and backwards and MeiRide.phase(book)=="planned":
+				MeiRide.set_phase(book,"pickup")
+				_leave_for_chongqing()
+			else:
+				visit(park_origin,false,"FromTianmen")
 		elif to=="yuanjiajie_ridge":
 			start_lift(true)
 		elif places.current_key=="yuanjiajie_ridge":
@@ -486,6 +511,7 @@ func start_lift(up:bool) -> void:
 func move_car(progress:float) -> void:
 	var floor_point:Vector2 = places.point("Objectives/CarFloor",Vector2.ZERO)
 	traveller.position = floor_point.lerp(places.point("Objectives/Top",Vector2.ZERO),progress)
+	partner.board_lift(traveller.position)
 	var car:Node3D = places.current.get_node("Environment/Shaft/World/Lift/CentralCar")
 	car.position.y = -16.0 + (floor_point.y-traveller.position.y)/32.0
 	frame_world()
@@ -501,6 +527,7 @@ func skip() -> void:
 			move_car(0)
 			places.current.get_node("Environment/Shaft/World").render_target_update_mode = SubViewport.UPDATE_ONCE
 			traveller.position = places.point("SpawnPoints/Returning",Vector2.ZERO)
+			if partner.moving:partner.place(traveller.position,motion)
 			traveller.get_node("Sprite").frame_coords = Vector2i(motion.facing,0)
 			set_mode("walk")
 			frame_world()
@@ -573,5 +600,29 @@ func _leave_for_chongqing() -> void:
 	# last interaction was the farewell modal rather than free walking.
 	set_mode("walk")
 	book.file.set_value(Onward.SECTION,"mountain_photo_trip",true)
-	_save_place(true)
+	if MeiRide.phase(book)=="pickup":
+		# Explicit journal revisits still return to the completed summit
+		# checkpoint, not to a second compulsory climb from the shuttle.
+		Onward.remember(book,8,{"room":LADDER,"origin":park_origin,"spawn":arriving,
+			"feet":places.point("Objectives/Call",traveller.position),
+			"feet_layout":places.current.FEET_LAYOUT})
+	else:
+		_save_place(true)
 	Onward.begin_arrival(get_tree(),book,9)
+
+func _offer_mei_ride() -> void:
+	if MeiRide.phase(book)=="planned":
+		plaque(MeiRide.copy.plan,MeiRide.copy.speaker)
+		return
+	var panel := RideOffer.new()
+	panel.name = "MeiRideOffer"
+	panel.copy = MeiRide.copy
+	panel.decision = _ride_decision
+	add_child(panel)
+
+func _ride_decision(accepted: bool) -> void:
+	if accepted:
+		MeiRide.set_phase(book,"planned")
+		plaque(MeiRide.copy.plan,MeiRide.copy.speaker)
+		return
+	_resume_climb()

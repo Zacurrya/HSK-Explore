@@ -125,7 +125,8 @@ func _ready() -> void:
 		stop=book.route.stops.size()
 		chapter.game=self
 		chapter.active=true
-		chapter.enter(chapter.CityArrivals.ONWARD[arrival_chapter],true)
+		var destination: String = chapter.CityArrivals.ONWARD[arrival_chapter]
+		chapter.enter(chapter.MeiRide.entry_stage(book,arrival_chapter,destination),true)
 		return
 	if book_only:
 		art.hide()

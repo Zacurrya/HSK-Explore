@@ -67,13 +67,12 @@ func run() -> void:
 	await shot("farewell-second")
 	for word in ["我","明年","还","来"]:await choose(button(panel,word))
 	await choose(button(panel,"Check"))
-	for i in 120:
-		if is_instance_valid(current_scene) and current_scene!=game:break
-		await process_frame
+	var offer=game.get_node("MeiRideOffer")
+	await choose(button(offer,"Stay a while"))
 	var b:=Book.new()
-	assert(is_instance_valid(current_scene) and current_scene.scene_file_path=="res://scenes/shared/journey.tscn")
-	assert(Road.pending_arrival(b)==9 and b.file.get_value(ledger,SECOND,false) and b.records==history)
-	print("PASS native Tianmen farewell: Dad first, two prior-practice turns, wrong answer, resume at the railing, existing ride, no added grade")
+	assert(current_scene==game and game.mode=="walk")
+	assert(Road.pending_arrival(b)==0 and b.file.get_value(ledger,SECOND,false) and b.records==history)
+	print("PASS native Tianmen farewell: Dad first, two prior-practice turns, wrong answer, resume at the railing, option to stay, no added grade")
 	unload_current_scene()
 	await process_frame
 	quit()

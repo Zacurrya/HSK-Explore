@@ -49,3 +49,11 @@ Before merging layout edits, inspect the shelter sign, both stream crossings, bu
 
 
 For real render checks, point `TIANMEN_SHOTS` at an existing empty directory and run the trail test without `--headless` at 640×360. Use a separate directory and `TIANMEN_WIDE=1` at 844×390 for a wide-layout and virtual-stick simulation. Inspect the ford and bridge approaches, intro pan, square, rail clearance, all five terrace signs, 999-step threshold and family call. The simulation does not certify hardware touch input or performance.
+
+## Two bikes onward
+
+After the family call and the photograph farewell, Mei says why he’s going to Chongqing and offers to ride along. Staying on the mountain does not start the trip. If the player accepts, the existing short descent leads to the lower-square shuttle. The next playable location is the same Forest Park south-gate bay where the player parked at the beginning of the chapter. They collect their own moped; Mei takes his own ochre bike and follows. The skippable travel passage leads to the existing Liziba road, where both park before the player walks to the viewing plaza. The save distinguishes the bay, mounted departure, film, arrival and completed hand-off. Old saves that had already reached Chongqing are not sent back through the scene.
+
+The film shows a stylized stretch of the Wuling mountains, not a literal itinerary or road-use guide. The [Ministry of Culture and Tourism’s G319 description](https://www.mct.gov.cn/wlbphone/wlbydd/ggfw/cxts/202612/t20261204_967850.html) records the Hunan-to-Chongqing connection through Xiushan, Youyang, Qianjiang, Pengshui and Wulong. The [Qianjiang transport account](https://www.qianjiang.gov.cn/zwxx_210/qjdt/202603/t20260302_15479430.html) informed the ordinary-road guardrails and narrow shoulder instead of a motorway. The film uses existing regional pixel art and the campaign’s actual riders; it does not reproduce a road photograph.
+
+Mei follows the traveller after his introduction instead of giving directions as a guide. The same visible character serves his plot conversations at the stream and ridge; in other rooms there is one non-interactive companion. He follows the walked trail across the banks and shares the Bailong lift. His father’s original summit call is unchanged.

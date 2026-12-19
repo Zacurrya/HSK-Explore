@@ -19,6 +19,7 @@ const RAIN_SHELTER := "road_jingdezhen_shelter" # Preserve older checkpoint IDs.
 const RAIN_DEPARTURE := "road_jingdezhen_departure"
 const RAIN_DONE := "jingdezhen_rain_shelter_done"
 const CityArrivals := preload("res://scripts/journey/city_arrivals.gd")
+const MeiRide := preload("res://scripts/chapter_08_zhangjiajie/mei_ride.gd")
 const RainMoped := preload("res://scripts/chapter_06_jingdezhen/rain_moped_stop.gd")
 var rain_shelter_weather := preload("res://scripts/chapter_06_jingdezhen/rain_shelter_weather.gd").new()
 const HSR_ARRIVALS := {
@@ -337,6 +338,7 @@ func enter(id: String, restoring := false, from_previous := false) -> void:
 		noodle_alley.enter(game)
 	RainMoped.enter(self,previous_stop,restoring)
 	CityArrivals.enter(self,previous_stop,restoring)
+	MeiRide.bind(self)
 	game.book.save()
 	if a.locations.current != null:
 		var rain_field = a.locations.current.get_node_or_null("Environment/RainField")
@@ -345,7 +347,9 @@ func enter(id: String, restoring := false, from_previous := false) -> void:
 	rain_shelter_weather.apply(game,"outside" if id==RAIN_APPROACH else ("roof" if under_rain else ""))
 	if rain_shelter_weather.opening(self,restoring):
 		return
-	if restoring and not game.is_scene_preview() and ROAD_RECAPS.has(id) and game.book.file.get_value("road_recaps","pending","")==id:
+	if restoring and id==MeiRide.BAY and MeiRide.phase(game.book)=="film":
+		_mei_departure_film.call_deferred()
+	elif restoring and not game.is_scene_preview() and ROAD_RECAPS.has(id) and game.book.file.get_value("road_recaps","pending","")==id:
 		_road_recap(true)
 	elif id==suzhou.AFTERGLOW:
 		suzhou.afterglow()
@@ -831,6 +835,10 @@ func _transition(id: String) -> void:
 		game._clear()
 		_play_arrival_film(preload("res://scenes/chapter_07_wuhan/cinematics/first_bridge_departure.tscn"),enter.bind(id))
 		return
+	if stage==MeiRide.BAY and id==MeiRide.LIZIBA:
+		if game.art.riding_moped and MeiRide.phase(game.book)=="riding":
+			_mei_departure_film()
+		return
 	if stage=="road_hunan" and id=="arrival_forest_gate":
 		if game.is_scene_preview():
 			game.fade.cross(enter.bind(id),0.28)
@@ -931,6 +939,15 @@ func _play_arrival_film(film: PackedScene, done: Callable) -> void:
 		station_arrival_view.queue_free()
 		station_arrival_view = null
 		done.call()
+	)
+
+func _mei_departure_film() -> void:
+	if is_instance_valid(station_arrival_view):return
+	game._clear()
+	MeiRide.set_phase(game.book,"film")
+	_play_arrival_film(preload("res://scenes/chapter_08_zhangjiajie/cinematics/two_bikes_wujiang.tscn"),func():
+		MeiRide.set_phase(game.book,"liziba")
+		enter(MeiRide.LIZIBA)
 	)
 
 func run(beats: Array, index: int, done: Callable) -> void:

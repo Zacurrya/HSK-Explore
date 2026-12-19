@@ -20,7 +20,17 @@ static func _strip(texture: Texture2D) -> Image:
 	strip.resize(160,60,Image.INTERPOLATE_NEAREST)
 	return strip
 
-static func compose(traveller: Texture2D) -> Image:
+static func vehicle_sheet(shell_colours: Dictionary = {}) -> Image:
+	var vehicle := VEHICLE.get_image()
+	if shell_colours.is_empty():return vehicle
+	vehicle=vehicle.duplicate()
+	for y in vehicle.get_height():
+		for x in vehicle.get_width():
+			var key := vehicle.get_pixel(x,y).to_rgba32()
+			if shell_colours.has(key):vehicle.set_pixel(x,y,shell_colours[key])
+	return vehicle
+
+static func compose(traveller: Texture2D, shell_colours: Dictionary = {}) -> Image:
 	var strip := _strip(traveller)
 	var closed := _strip(traveller.get_meta("blink")) if traveller.has_meta("blink") else strip
 	var gear := RIDER.get_image().duplicate() as Image
@@ -35,7 +45,7 @@ static func compose(traveller: Texture2D) -> Image:
 			var key := gear.get_pixel(x,y).to_rgba32()
 			if dye.has(key):
 				gear.set_pixel(x,y,dye[key])
-	var vehicle := VEHICLE.get_image()
+	var vehicle := vehicle_sheet(shell_colours)
 	var atlas := Image.create_empty(SIZE.x*4,SIZE.y*6,false,Image.FORMAT_RGBA8)
 	for phase in 6:
 		for face in 4:

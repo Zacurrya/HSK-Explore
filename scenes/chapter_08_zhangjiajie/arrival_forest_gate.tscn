@@ -18,6 +18,7 @@
 [ext_resource type="TileSet" path="res://assets/tilesets/bund_streets.tres" id="R15"]
 [ext_resource type="TileSet" path="res://assets/tilesets/yuzhong.tres" id="R16"]
 [ext_resource type="Texture2D" path="res://assets/art/vehicles/electric_moped.png" id="R17"]
+[ext_resource type="PackedScene" path="res://scenes/chapter_08_zhangjiajie/parts/mei_road_companion.tscn" id="MeiBike"]
 
 [sub_resource type="RectangleShape2D" id="B0"]
 size = Vector2(45, 7)
@@ -277,6 +278,11 @@ region_rect = Rect2(64, 0, 64, 72)
 
 [node name="NPCs" type="Node2D" parent="."]
 
+[node name="MeiRoadCompanion" parent="Environment" instance=ExtResource("MeiBike")]
+bay = Vector2(554, 294)
+pavement = Vector2(582, 267)
+lane_y = 349.0
+
 [node name="Objectives" type="Node2D" parent="."]
 
 [node name="LocalTip" type="Marker2D" parent="Objectives"]
@@ -288,6 +294,9 @@ position = Vector2(476, 309)
 [node name="WalkIntoTown" type="Marker2D" parent="Objectives"]
 position = Vector2(592, 111)
 
+[node name="MeiDeparture" type="Marker2D" parent="Objectives"]
+position = Vector2(908, 319)
+
 [node name="SpawnPoints" type="Node2D" parent="."]
 
 [node name="Arrival" type="Marker2D" parent="SpawnPoints"]
@@ -295,6 +304,9 @@ position = Vector2(52, 349)
 
 [node name="StandByMoped" type="Marker2D" parent="SpawnPoints"]
 position = Vector2(505, 287)
+
+[node name="FromTianmenShuttle" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(571, 161)
 
 [node name="Exits" type="Node2D" parent="."]
 

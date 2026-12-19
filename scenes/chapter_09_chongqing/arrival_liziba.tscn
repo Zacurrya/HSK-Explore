@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" path="res://assets/art/characters/crowds/local_residents.png" id="R4"]
 [ext_resource type="TileSet" path="res://assets/tilesets/liziba_native.tres" id="R5"]
 [ext_resource type="Texture2D" path="res://assets/art/vehicles/electric_moped.png" id="R6"]
+[ext_resource type="PackedScene" path="res://scenes/chapter_08_zhangjiajie/parts/mei_road_companion.tscn" id="MeiBike"]
 
 [sub_resource type="RectangleShape2D" id="B0"]
 size = Vector2(1024, 10)
@@ -157,6 +158,11 @@ region_enabled = true
 region_rect = Rect2(64, 0, 64, 72)
 
 [node name="NPCs" type="Node2D" parent="."]
+
+[node name="MeiRoadCompanion" parent="Environment" instance=ExtResource("MeiBike")]
+bay = Vector2(530, 239)
+pavement = Vector2(563, 243)
+lane_y = 191.0
 
 [node name="Objectives" type="Node2D" parent="."]
 

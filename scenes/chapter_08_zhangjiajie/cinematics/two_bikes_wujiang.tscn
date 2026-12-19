@@ -1,0 +1,114 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/chapter_08_zhangjiajie/mei_road_film.gd" id="director"]
+[ext_resource type="Texture2D" path="res://assets/art/cinematics/zhangjiajie/golden_whip_upstream.png" id="hills"]
+[ext_resource type="Texture2D" path="res://assets/art/tilesets/hangzhou_courtyard.png" id="surfaces"]
+[ext_resource type="Theme" path="res://assets/art/ui/menu_primary.tres" id="menu"]
+
+[sub_resource type="AtlasTexture" id="Asphalt"]
+atlas = ExtResource("surfaces")
+region = Rect2(256, 0, 32, 32)
+filter_clip = true
+
+[sub_resource type="Curve2D" id="Lane"]
+_data = {"points":PackedVector2Array(0,0,0,0,-418,127, 0,0,0,0,0,127, 0,0,0,0,410,127)}
+point_count = 3
+
+[node name="TwoBikesWujiang" type="CanvasLayer"]
+layer = 90
+script = ExtResource("director")
+
+[node name="Plane" type="Node2D" parent="."]
+texture_filter = 1
+
+[node name="Valley" type="Sprite2D" parent="Plane"]
+position = Vector2(0,-40)
+scale = Vector2(1.08,1.08)
+texture = ExtResource("hills")
+modulate = Color(0.88, 0.90, 0.98, 1)
+
+[node name="Asphalt" type="TextureRect" parent="Plane"]
+offset_left = -352.0
+offset_top = 64.0
+offset_right = 352.0
+offset_bottom = 190.0
+mouse_filter = 2
+texture = SubResource("Asphalt")
+stretch_mode = 1
+modulate = Color(0.84, 0.89, 0.96, 1)
+
+[node name="StoneKerb" type="Polygon2D" parent="Plane"]
+polygon = PackedVector2Array(-350,59, 350,59, 350,66, -350,66)
+color = Color(0.37,0.40,0.42,1)
+
+[node name="RailShadow" type="Line2D" parent="Plane"]
+points = PackedVector2Array(-350,51,350,51)
+width = 7.0
+default_color = Color(0.19,0.23,0.25,1)
+
+[node name="RailLight" type="Line2D" parent="Plane"]
+points = PackedVector2Array(-350,48,350,48)
+width = 3.0
+default_color = Color(0.55,0.60,0.60,1)
+
+[node name="PostsPaint" type="Polygon2D" parent="Plane"]
+polygon = PackedVector2Array(-350,55,-310,55,-310,51,-305,51,-305,59,-226,59,-226,51,-221,51,-221,59,-142,59,-142,51,-137,51,-137,59,-58,59,-58,51,-53,51,-53,59,26,59,26,51,31,51,31,59,110,59,110,51,115,51,115,59,194,59,194,51,199,51,199,59,278,59,278,51,283,51,283,59,350,59,350,61,-350,61)
+color = Color(0.22,0.26,0.27,1)
+
+[node name="EdgeOfRoad" type="Line2D" parent="Plane"]
+points = PackedVector2Array(-350,144,350,144)
+width = 2.0
+default_color = Color(0.72,0.70,0.62,0.63)
+
+[node name="TravellersLane" type="Path2D" parent="Plane"]
+curve = SubResource("Lane")
+
+[node name="Mei" type="Sprite2D" parent="Plane"]
+
+[node name="Traveller" type="Sprite2D" parent="Plane"]
+
+[node name="HUD" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Place" type="Label" parent="HUD"]
+offset_left = 18.0
+offset_top = 17.0
+offset_right = 352.0
+offset_bottom = 37.0
+theme_override_colors/font_color = Color(1,0.92,0.78,1)
+theme_override_colors/font_outline_color = Color(0.13,0.19,0.22,1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 16
+
+[node name="Caption" type="Label" parent="HUD"]
+offset_left = 18.0
+offset_top = 42.0
+offset_right = 352.0
+offset_bottom = 60.0
+theme_override_colors/font_color = Color(0.98,0.96,0.90,1)
+theme_override_colors/font_outline_color = Color(0.13,0.19,0.22,1)
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 12
+
+[node name="Skip" type="Button" parent="HUD"]
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -121.0
+offset_top = -52.0
+offset_right = -17.0
+offset_bottom = -17.0
+theme = ExtResource("menu")
+text = "Skip"
+
+[node name="Veil" type="ColorRect" parent="HUD"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.03,0.05,0.07,1)

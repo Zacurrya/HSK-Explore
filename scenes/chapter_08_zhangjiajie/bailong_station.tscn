@@ -13,12 +13,15 @@
 [ext_resource type="Texture2D" uid="uid://mrx5t82mcxfm" path="res://assets/art/props/zhangjiajie/shadow.png" id="shadow"]
 [ext_resource type="TileSet" path="res://assets/tilesets/wulingyuan.tres" id="Trail"]
 [ext_resource type="Texture2D" uid="uid://cxlpv7rr8hjcd" path="res://assets/art/props/zhangjiajie/waypost.png" id="waypost"]
+[ext_resource type="PackedScene" path="res://scenes/chapter_08_zhangjiajie/parts/mei_trail_partner.tscn" id="Partner"]
 
 [node name="bailong_station" type="Node2D" unique_id=1797614841]
 metadata/world_width = 960
 metadata/world_height = 1376
 
 [node name="Environment" type="Node2D" parent="." unique_id=303241614]
+
+[node name="MeiCompanion" parent="." instance=ExtResource("Partner")]
 
 [node name="Backdrop" type="Sprite2D" parent="Environment" unique_id=1534585203]
 z_index = -10

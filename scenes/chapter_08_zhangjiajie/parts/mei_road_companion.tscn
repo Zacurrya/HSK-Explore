@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/chapter_08_zhangjiajie/mei_road_companion.gd" id="rule"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="cast"]
+[ext_resource type="Texture2D" path="res://assets/art/vehicles/electric_moped.png" id="bike"]
+
+[node name="MeiRoadCompanion" type="Node2D"]
+texture_filter = 1
+visible = false
+script = ExtResource("rule")
+
+[node name="Parked" type="Sprite2D" parent="."]
+texture = ExtResource("bike")
+hframes = 4
+vframes = 4
+
+[node name="Mei" type="Sprite2D" parent="."]
+scale = Vector2(0.594, 0.594)
+texture = ExtResource("cast")
+offset = Vector2(0, -44)
+region_enabled = true
+region_rect = Rect2(64, 384, 64, 96)
+
+[node name="Rider" type="Sprite2D" parent="."]
+visible = false
