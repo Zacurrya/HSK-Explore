@@ -58,7 +58,23 @@ models a bridge location, the daughter contrasts 我妈妈 with 我的妈妈, th
 photographer describes a boat, the grower names the tea and the server models
 a complete drink order. New vocabulary is introduced before a sentence;
 players can use either family phrasing. Reopening a completed exchange does
-not award credit again. Other unimplemented dialogue drafts remain dormant.
+not award credit again. Six conversations from the disconnected station study now have a single
+playable home. The three blue conversations retain the original authored
+IDs (no duplicate flashcard, save flag, lesson or required written turn):
+
+| Station conversation | Where to find it now |
+| --- | --- |
+| Volunteer: here / over there | Park at Donghe; visit the volunteer between the bay and the canal. Mark where you are on the map. The vehicle model plays only if 车 is known. |
+| Clerk: looking for someone / knowing an answer | Show the off-duty clerk in the guesthouse gallery the tea stamp. 知道 refers to knowing who stamped it, not personally knowing the man. |
+| Map seller: which way? | Ask the wholesaler on the middle terrace at Longjing about two ways uphill. The original destination question is reused if 哪儿 is known. |
+| Weekend visitor | The visitor by the boats at West Lake has one afternoon before the train home. |
+| Commuter and baggage traveller | Two different guests in the guesthouse have just arrived: one finally got a seat; the other managed to forget an umbrella. |
+
+The three white conversations keep their old completion IDs but never award a
+grade. The existing bridge-location and guest-destination lessons still serve
+their original roles. Speaking to none of these six changes the moped route,
+the required resident order, the written ledger, or the tea checkpoint.
+Other unimplemented dialogue drafts remain dormant.
 Existing white facts, Mei's guided walk and the tea checkpoint are separate.
 
 ## Editing

@@ -48,11 +48,11 @@ Explicitly distinguish 呢, 吧, 的, 了 and 们 by sentence role rather than m
 
 **Story:** The player discovers the stamp book and travels without Tao. An elderly guesthouse host welcomes them; her family knows the tea merchant. The player must read the clue and ask around, not follow a magical waypoint.
 
-**Playable route:** Suzhou bridge → station/luggage retrieval → train → Hangzhou station → guesthouse → lakeside lanes → tea village → tea shop. Separate transition locations as saved native scenes; contiguous streets and rooms remain walkable within one location.
+**Playable route:** Suzhou passport incident → canal-road moped ride → park at Donghe → guesthouse lane and guesthouse → West Lake → Longjing village and tea shop. Hangzhou station was an early design study, not a campaign stop; its six NPC exchanges have playable homes (see [the Hangzhou chapter notes](HANGZHOU_TERRAIN.md#lessons)). Separate transition locations as saved native scenes; contiguous streets and rooms remain walkable within one location.
 
 | Encounter | Ordered core target batches (≤3 per sub-stop; known = review) | Play and immediate assessment |
 | --- | --- | --- |
-| Station & clue recovery | 找、知道、那 / 那边、那里、这里 / 这儿、这边、哪个 / 哪里、谁、怎么 | Ask a clerk where to go, identify a person and match directions. Teach 找 in Suzhou before clue 1; Hangzhou revisits it. |
+| Directions & clue recovery (station draft adapted across the route) | 找、知道、那 / 那边、那里、这里 / 这儿、这边、哪个 / 哪里、谁、怎么 | Ask a clerk where to go, identify a person and match directions. Teach 找 in Suzhou before clue 1; Hangzhou revisits it. |
 | Guesthouse check-in | 住、房间、天 / 时间、号、今天 / 明天、昨天、日 / 月、年、今年 / 去年、明年 | Confirm length of stay, read calendar and room number, talk to guests arriving on different days. |
 | Breakfast & household routine | 起床、早、早上 / 早饭、上午、中午 / 午饭、下午、晚 / 晚饭、睡、睡觉 / 白天、休息 | Observe daily routine; arrange breakfast and evening return; use time before verb. |
 | Family table | 家、家人、爸爸 / 妈妈、哥哥、姐姐 / 弟弟、妹妹、儿子 / 女儿、孩子、小朋友 / 男、女 | Match family photos, introduce household members, ask who lives here. Demonstrate both 我的爸爸 and 我爸爸; accept both in open recall. Contrast with 我的包. Revisit shorter forms with mother and siblings, then classmates in Wuhan. |

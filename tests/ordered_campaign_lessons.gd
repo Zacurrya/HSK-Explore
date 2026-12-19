@@ -140,6 +140,8 @@ func _stop(stage: String) -> void:
 		game.art._process(0)
 	if not visited.has(row.area):
 		visited[row.area]=_state()
+	# The moped handoff inserts this landing dynamically between these two static stops.
+	if stage=="hangzhou_guesthouse_lane": visited["arrival_donghe"]=visited[row.area]
 	if stage=="rail": rail_entry=_state()
 	_checkpoint("J-"+stage)
 	await _beats(stage,row.get("intro",[])+row.get("beats",[]))
@@ -185,7 +187,12 @@ func _beats(id: String,beats: Array) -> void:
 				"order","compose":
 					required=b[2]
 					_check(b[3] in required,id+": "+str(b))
-					for alt in b[4] if b.size()>4 else []: _need(id,alt)
+					for alt in b[4] if b.size()>4 else []:
+						if game.dialogue_catalog.get_entry(id).get("optional_lesson",false):
+							# An optional exchange may accept a synonym learned elsewhere, without
+							# requiring that detour. Its primary answer is still checked below.
+							for token in alt: _check(game.book.words.has(token) and game.Ruby.SYLLABLES.has(token),id+" unknown alternative "+token)
+						else: _need(id,alt)
 				"written": required=b.slice(1,3)
 				"ticket": required=["一二三四五六七八九"[int(b[5] if b.size()>8 else b[3])-1]]
 				_: required=[b[1]]

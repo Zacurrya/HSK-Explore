@@ -59,8 +59,8 @@ region_rect = Rect2(0, 2496, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/returning_guest" unique_id=402761734 instance=ExtResource("GreyboxBubble")]
 position = Vector2(0, -63)
-kind = "orange"
-dialogue_id = "hangzhou.story.returning_guest.07"
+kind = "white"
+dialogue_id = "hangzhou.fact.hangzhou_station.ambient_02"
 interaction_offset = Vector2(0, 63)
 room_keys = PackedStringArray("hangzhou_guesthouse")
 metadata/draft_encounter_ids = PackedStringArray("hangzhou.story.returning_guest.07", "hangzhou.story.returning_guest.09")
@@ -146,8 +146,8 @@ region_rect = Rect2(0, 2976, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/tired_guest" unique_id=812603860 instance=ExtResource("GreyboxBubble")]
 position = Vector2(0, -63)
-kind = "orange"
-dialogue_id = "hangzhou.story.tired_guest.14"
+kind = "white"
+dialogue_id = "hangzhou.fact.hangzhou_station.ambient_03"
 interaction_offset = Vector2(0, 63)
 room_keys = PackedStringArray("hangzhou_guesthouse")
 metadata/draft_encounter_ids = PackedStringArray("hangzhou.story.tired_guest.14")
@@ -233,8 +233,8 @@ region_rect = Rect2(0, 2112, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/photo_guest" unique_id=325542609 instance=ExtResource("GreyboxBubble")]
 position = Vector2(0, -63)
-kind = "orange"
-dialogue_id = "hangzhou.story.photo_guest.19"
+kind = "blue"
+dialogue_id = "hangzhou.story.station_clerk.01"
 interaction_offset = Vector2(0, 63)
 room_keys = PackedStringArray("hangzhou_guesthouse")
 metadata/draft_encounter_ids = PackedStringArray("hangzhou.story.photo_guest.19")

@@ -8,6 +8,8 @@
 [ext_resource type="TileSet" path="res://assets/tilesets/yuzhong.tres" id="R5"]
 [ext_resource type="Texture2D" path="res://assets/art/vehicles/electric_moped.png" id="R6"]
 
+[ext_resource type="PackedScene" path="res://scenes/chapter_04_hangzhou/parts/donghe_canal_volunteer.tscn" id="Volunteer"]
+
 [sub_resource type="RectangleShape2D" id="B0"]
 size = Vector2(45, 7)
 
@@ -488,6 +490,9 @@ region_enabled = true
 region_rect = Rect2(64, 0, 64, 72)
 
 [node name="NPCs" type="Node2D" parent="."]
+
+[node name="CanalVolunteer" parent="NPCs" instance=ExtResource("Volunteer")]
+position = Vector2(440, 209)
 
 [node name="Objectives" type="Node2D" parent="."]
 

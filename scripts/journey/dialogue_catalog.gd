@@ -2,6 +2,8 @@ extends RefCounted
 ## Stable encounter IDs, authored content and a single completion API.
 const MANIFEST := "res://assets/data/dialogue_catalog.json"
 var entries: Dictionary = {}
+## Promoted drafts retain their original stable ID instead of masquerading as new lessons.
+static var _optional_lesson_ids: Dictionary = {}
 
 func _init() -> void:
 	var manifest: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(MANIFEST))
@@ -21,12 +23,14 @@ func _register(items: Array) -> void:
 			push_error("Missing or duplicate NPC dialogue ID: "+id)
 			continue
 		entries[id] = item
+		if item.get("optional_lesson", false):
+			_optional_lesson_ids[id] = true
 
 func get_entry(id: String) -> Dictionary:
 	return entries.get(id,{}).duplicate(true)
 
 static func is_resident_lesson(id: String) -> bool:
-	return id.begins_with("wuhan.lesson.") or id.begins_with("hangzhou.lesson.") or id.begins_with("huangshan.lesson.") or id.begins_with("jingdezhen.lesson.")
+	return _optional_lesson_ids.has(id) or id.begins_with("wuhan.lesson.") or id.begins_with("hangzhou.lesson.") or id.begins_with("huangshan.lesson.") or id.begins_with("jingdezhen.lesson.")
 
 static func id_for(item: Dictionary) -> String:
 	return String(item.get("dialogue_id",""))
