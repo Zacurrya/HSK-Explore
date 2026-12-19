@@ -1,9 +1,9 @@
 extends Node2D
 ## Shared city route; direct launches are save-isolated. Campaign entry is explicit.
 const Onward := preload("res://scripts/journey/beyond_wuhan.gd")
-const Reach := preload("res://scripts/journey/interaction_reach.gd")
+const Reach := preload("res://scripts/shared/interaction/interaction_reach.gd")
 const RESIDENT_RADIUS := 46.0
-const Threshold := preload("res://scripts/journey/walkthrough_threshold.gd")
+const Threshold := preload("res://scripts/shared/interaction/walkthrough_threshold.gd")
 @onready var room_fade = $RoomFade
 const REQUIRED := "__resident"
 var campaign := false

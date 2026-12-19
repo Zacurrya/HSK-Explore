@@ -5,7 +5,7 @@ var nearby_fact: Dictionary = {}
 var nearby_guide: Node2D
 var instrument: Node2D
 var instrument_slot := -1
-const Reach := preload("res://scripts/journey/interaction_reach.gd")
+const Reach := preload("res://scripts/shared/interaction/interaction_reach.gd")
 var baggage_dismissed := ""
 const Art := preload("res://scripts/journey/world_renderer.gd")
 const Cues := preload("res://scripts/journey/interaction_cues.gd")

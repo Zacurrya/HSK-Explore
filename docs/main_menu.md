@@ -2,7 +2,7 @@
 
 The playable `scenes/ui/main_menu.tscn` is a saved, editable Control scene. Open it in Godot's Local 2D editor. The speaker icon is a bottom-right anchored Button; runtime behaviour lives in `scripts/ui/main_menu.gd`.
 
-To generate a fresh copy, open `tools/generate_main_menu.gd` in Godot's script editor, then select File > Run (Ctrl+Shift+X). It writes `scenes/ui/main_menu_generated.tscn` and refuses to overwrite an existing copy. Review the generated copy before replacing the playable scene. No generation takes place at launch.
+Edit this scene directly. To recover a deleted menu, restore the intended revision of the scene from version control; do not regenerate its layout.
 
 The editor shows the saved-game controls; fresh saves use the hidden FreshNewGameButton and move the shared Actions group up 16 pixels. NewGameOverlay is hidden in the editor, then shown only on confirmation. The clock shows local time in China. The two button styles live in `assets/art/ui`.
 

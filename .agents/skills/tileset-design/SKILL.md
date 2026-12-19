@@ -7,7 +7,7 @@ description: Design, generate, validate, normalize and import genuinely modular 
 
 ## 1. Inspect the game first
 
-Read AGENTS.md, DESIGN_RULES.md, docs/models.md, assets/README.md, the target scene, its editor recipe, the existing TileSet resources and their actual raster textures. Inspect rendered examples at native scale. Do not assume a grid because a reference image looks square. HSK Explore uses a 32 × 32 world grid, nearest-neighbour filtering, a 640 × 360 native viewport and adults roughly 36–40 px wide by 54–60 px tall. Preserve the established 3/4 top-down perspective, outlines, palette, detail density and lighting. Other projects may specify different dimensions; use their verified grid.
+Read AGENTS.md, DESIGN_RULES.md, docs/models.md, assets/README.md, the native target scene, the existing TileSet resources and their actual raster textures. Inspect rendered examples at native scale. Do not assume a grid because a reference image looks square. HSK Explore uses a 32 × 32 world grid, nearest-neighbour filtering, a 640 × 360 native viewport and adults roughly 36–40 px wide by 54–60 px tall. Preserve the established 3/4 top-down perspective, outlines, palette, detail density and lighting. Other projects may specify different dimensions; use their verified grid.
 
 ## 2. Tiles are not a props collection
 
@@ -34,7 +34,7 @@ Use a repeat test: paint at least a 5 × 5 area of each main ground/water tile, 
 
 Keep raw reference PNGs separate from clean import-ready rasters. Put clean gameplay PNGs in assets/art/tilesets/ (or the established folder), TileSet .tres in assets/tilesets/. Set texture_region_size and tile_size to the verified cell size, margins/spacing to zero, nearest filtering on world rendering, and define occupied atlas cells only. Register multi-cell extents only when appropriate. Provide an atlas key with row/column coordinates and intended use; don't assign unverified terrain peering bits or collision polygons automatically. For this project, preserve the authored collision rectangles used by LocationHost and add/adjust blockers alongside world geometry, not just in art. If modifying a live resource, preserve existing source IDs, coordinates, resource UID and scene references; add a new source or migrate all referencing layers explicitly. Never replace an atlas under a different coordinate system silently.
 
-Use explicit editor-side generators and saved native TileMapLayers in editable .tscn scenes. Keep terrain, water, structures, roofs, vegetation and props in separate layers as appropriate. Set draw order/occlusion so a player can actually pass under a covered corridor, behind posts and through gates. No runtime static layout generation. Do not overwrite manual scene edits.
+Place tiles directly in saved native TileMapLayers using Godot’s 2D editor. Layouts belong to the .tscn, not an editor-side generator or a JSON recipe. Keep terrain, water, structures, roofs, vegetation and props in separate layers as appropriate. Set draw order/occlusion so a player can actually pass under a covered corridor, behind posts and through gates. No runtime static layout generation. Do not overwrite manual scene edits.
 
 ## 6. Shipping checklist
 
@@ -45,5 +45,5 @@ Use explicit editor-side generators and saved native TileMapLayers in editable .
 - [ ] Multi-cell props intact and layer ordering/collision tested at player scale.
 - [ ] Saved .tres atlas sources and references resolve; existing source IDs remain compatible.
 - [ ] Editor-import preview, assembled test patch and gameplay navigation checked.
-- [ ] Original source, clean atlas, resource, atlas index and reproducible normalization/generator retained as appropriate.
+- [ ] Original source, clean atlas, resource, atlas index and reproducible texture normalization steps retained as appropriate.
 - [ ] Clearly report any untested Godot import, visible seams, missing transitions or unfinished scene migration. Do not claim a collage or irregular generated sheet is game-ready.

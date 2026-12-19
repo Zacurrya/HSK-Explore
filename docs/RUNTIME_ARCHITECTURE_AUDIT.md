@@ -6,7 +6,7 @@ The inventory at the start of this audit contained 57 project-owned GDScript fil
 
 | Responsibility | Owner |
 | --- | --- |
-| Static geometry, collisions, markers, layouts | scenes/chapter_*; editor-only tools and recipes |
+| Static geometry, collisions, markers, layouts | native chapter/shared .tscn scenes and .tres resources; not legacy tooling or recipe copies |
 | Scene mounting and session-facing location state | scripts/journey/location_host.gd (delegating wrappers) |
 | Room key to scene path | scripts/journey/location_registry.gd |
 | Markers, collision rectangles, world size, foot boxes | scripts/journey/location_geometry.gd |
@@ -31,7 +31,7 @@ The inventory at the start of this audit contained 57 project-owned GDScript fil
 - world_renderer.gd retains native-chunk checks and procedural fallback drawing. Audit actual native scene coverage and screenshot comparisons before deleting fallback code. Some dynamic effects and editor bake helpers are legitimate and must remain.
 - Several UI cards are assembled at runtime, including custom exercises. Static layouts should become authored reusable native Control scenes over time, without changing current lesson order or geometry.
 - Generic dialogue variants (annotated/overheard vs fully explained), recall feedback and grading paths still need parity review. Avoid changing learning behavior merely to unify code.
-- Tests and editor tools are separate from runtime; keep explicit generation non-destructive. Preserve existing saved keys and scene UIDs.
+- Tests and editor tools are separate from runtime. Change static layouts only in their native scenes; do not regenerate them. Preserve existing saved keys and scene UIDs.
 
 ## Validation
 

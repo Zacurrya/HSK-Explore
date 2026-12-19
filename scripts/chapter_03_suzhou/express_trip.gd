@@ -9,7 +9,7 @@ const DINER := "day_express_dining"
 const ROOMS := [SEATS,VESTIBULE,DINER]
 const GROUP := "suzhou_express"
 const REACH := 32.0
-const Threshold := preload("res://scripts/journey/walkthrough_threshold.gd")
+const Threshold := preload("res://scripts/shared/interaction/walkthrough_threshold.gd")
 const GANGWAYS := {"ToVestibule":"express_vestibule","ToDiner":"express_dining","ToSeats":"express"}
 
 static func is_gangway(game,key:String) -> bool:

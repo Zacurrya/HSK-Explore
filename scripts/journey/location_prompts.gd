@@ -1,7 +1,7 @@
 extends RefCounted
 ## Interaction bubbles in the mounted location: indexing them on load, finding the nearest one,
 ## and deciding each frame which prompt is shown and in what colour.
-const Reach := preload("res://scripts/journey/interaction_reach.gd")
+const Reach := preload("res://scripts/shared/interaction/interaction_reach.gd")
 const Dialogue := preload("res://scripts/journey/dialogue_catalog.gd")
 const InteractionBubble := preload("res://scripts/journey/interaction_bubble.gd")
 

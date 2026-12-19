@@ -1,7 +1,7 @@
 extends Control
 @onready var heading := $HUD/Header/GoalHeading
 ## Shared authored route. Only a deliberate Wuhan handoff enables campaign persistence.
-const Threshold := preload("res://scripts/journey/walkthrough_threshold.gd")
+const Threshold := preload("res://scripts/shared/interaction/walkthrough_threshold.gd")
 @onready var room_fade = $RoomFade
 const Onward := preload("res://scripts/journey/beyond_wuhan.gd")
 var campaign := false

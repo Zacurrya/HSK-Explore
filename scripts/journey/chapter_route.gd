@@ -52,7 +52,7 @@ var fruit := preload("res://scripts/chapter_03_suzhou/fruit_run.gd").new()
 var stage := ""
 var data: Dictionary
 var active := false
-const Reach := preload("res://scripts/journey/interaction_reach.gd")
+const Reach := preload("res://scripts/shared/interaction/interaction_reach.gd")
 const RESIDENT_RADIUS := 46.0
 const Residents := preload("res://scripts/journey/road_residents.gd")
 var resident: Dictionary = {}
@@ -462,7 +462,7 @@ func near_visitor() -> Dictionary:
 				found=visitor
 	return found
 
-const Threshold := preload("res://scripts/journey/walkthrough_threshold.gd")
+const Threshold := preload("res://scripts/shared/interaction/walkthrough_threshold.gd")
 
 func _tower_departure() -> bool:
 	return stage.begins_with("yellow_crane_") and Onward.departing(game.book)

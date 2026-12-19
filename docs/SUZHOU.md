@@ -22,7 +22,7 @@ The Shanghai shop uses the familiar counter, packaged food fixtures and chilled 
 
 The saved `day_suzhou_station.tscn` is the editable two-floor station. Arrive on the lower train platform, walk up either escalator lane to the upper concourse, and leave through the matching glass doors. Native Walkable rectangles constrain the platform, escalators and concourse. The waiting room and information office are optional doorway transitions; their review prompts only use known words. The floors use TileMapLayers on the 32 px grid. South Square (`suzhou_south_square.tscn`) uses the matching entrance artwork and cropped outdoor bench. The station and South Square are separate transition locations. The station reuses 苏州, 站 and 出口 from Shanghai; the locker remains optional number recall, with no new required vocabulary. Return from South Square spawns beside the exit rather than at the original train arrival position.
 
-The station recipe in `tools/recipes/editor_location_recipes.json` is kept in sync for explicit regeneration of missing scenes.
+Edit the native station and its subscenes in Godot. The historical station fixture is still read by regression tests; it must not overwrite the playable station.
 
 The PIN uses four Chinese digits selected from the player's records. Read the characters on the phone, then type the digit sequence in Hanzi or pinyin from the Arabic numerals. Use Show my PIN for a reminder or use the saved code. This is ungraded practice. The code and luggage state persist in `visited_suzhou` until collection. The taxi and locker are fictional game services with no charge or external connection.
 
@@ -128,9 +128,7 @@ The [Pingjiang riverside steps photograph](https://commons.wikimedia.org/wiki/Fi
 and [Suzhou neighbourhood profile](https://english.suzhou.gov.cn/szsenglish/sz4ajjq/201911/39c24a78b929414cb00a80f1ec75865f.shtml)
 guide the stone, reflections and linked street-and-canal character; the reach
 is not a surveyed location. The 512×256 ripple atlas is 16×8 contiguous 32 px
-swatches with wrap at both ends; do not shuffle individual swatches. Use
-`python tools/build_pingjiang_lesson_reach.py` explicitly to regenerate
-the native layout and lighting against edited quay positions.
+swatches with wrap at both ends; do not shuffle individual swatches. Adjust the saved native layout and lighting in the editor when moving the quay.
 Two crossings represent the arched and granite-beam bridge forms described in
 the gazetteer above.
 
