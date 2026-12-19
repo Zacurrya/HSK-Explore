@@ -151,10 +151,7 @@ func _service(app: int) -> void:
 			else:
 				_detail("Bike hire","The bike beside you is ready.","Unlock bike",_mount_bike)
 
-<<<<<<< HEAD
 
-=======
->>>>>>> 8380899e284ba6a86290a45fb5733c1ad27d7da7
 func _mount_bike() -> void:
 	if bike<0 or game.art.nearby_bike()!=bike:
 		_message("Stand beside a mint bike on the hotel street to unlock it.")
