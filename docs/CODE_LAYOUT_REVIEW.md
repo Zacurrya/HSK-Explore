@@ -19,7 +19,7 @@
 | --- | --- | --- |
 | Game session | 1401 lines after extracting feature controllers | Reduce compatibility delegates after checking call sites; keep session orchestration and state here |
 | TerminalArt | Large renderer with native and procedural compatibility paths | Extract chapter-specific transit rendering and migrate static geometry to native nodes before removing fallbacks |
-| LocationHost | Camera, animation, native fixture lookups and chapter-specific animation in one file | Move animation adapters into chapter scripts; keep host responsible for scene loading, camera and markers |
+| LocationHost | Split into location_registry, location_geometry, location_routes, location_actors, location_prompts and location_camera plus chapter `*_scene_sync.gd` adapters; the host keeps scene mounting and compatibility wrappers | Migrate callers and tests to the components, then delete the wrappers |
 | PronunciationLibrary | Large generated vocabulary/audio mapping | Separate generated data from lookup and playback |
 | Airport / metro | Large scenes with individual TextureRects and older compatibility chunks | Continue TileMapLayer migration, verify walkable bounds and fixture overlaps in Godot |
 | Shanghai / Suzhou | Some backgrounds are reused as wall plates; station wall now uses the existing Hongqiao window atlas instead of a floor crop | Inspect in editor at 640 × 360, check door, train edge and escalator alignment, then refine assets |

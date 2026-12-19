@@ -7,7 +7,13 @@ The inventory at the start of this audit contained 57 project-owned GDScript fil
 | Responsibility | Owner |
 | --- | --- |
 | Static geometry, collisions, markers, layouts | scenes/chapter_*; editor-only tools and recipes |
-| Scene loading and camera | scripts/journey/location_host.gd |
+| Scene mounting and session-facing location state | scripts/journey/location_host.gd (delegating wrappers) |
+| Room key to scene path | scripts/journey/location_registry.gd |
+| Markers, collision rectangles, world size, foot boxes | scripts/journey/location_geometry.gd |
+| Click-to-walk route solving | scripts/journey/location_routes.gd |
+| Residents, crowds, story actors, dialogue binding | scripts/journey/location_actors.gd |
+| Interaction bubbles and per-frame prompts | scripts/journey/location_prompts.gd |
+| Camera follow and per-frame scenery sync | scripts/journey/location_camera.gd; chapter adapters `*_scene_sync.gd` in scripts/chapter_01_arrival, chapter_02_shanghai and chapter_03_suzhou |
 | Session, save, transitions | Journey host, word_book.gd, chapter_route.gd |
 | Authored dialogue and lesson targets | assets/data, chapter-specific data |
 | Common beat dispatch | scripts/journey/lesson_sequence.gd |
