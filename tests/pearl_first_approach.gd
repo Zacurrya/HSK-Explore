@@ -2,6 +2,7 @@ extends SceneTree
 ## PUDONG_TEST=1 and fresh XDG_DATA_HOME. Exercise both the story and the
 ## actual Scene Preview entry without changing the authored Gate 1 film.
 const FILMS := preload("res://scripts/journey/landmark_arrivals.gd")
+const WrittenDriver := preload("res://tests/helpers/road_resident_driver.gd")
 const GUIDE := "lujiazui_tower"
 const STREET := "pearl_plaza_return"
 const ROOM := "day_pearl_forecourt"
@@ -60,6 +61,7 @@ func finish_guide_lesson() -> void:
 		if game.walking:
 			break
 		assert(not is_instance_valid(game.chapter.station_arrival_view))
+		if WrittenDriver.answer_early_if_open(game):continue
 		if game.ui.has_node("Slot0") and not used_builder:
 			for word in ["东方明珠塔","在","这边"]:
 				game._append_tile(word)
