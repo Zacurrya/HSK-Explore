@@ -1,6 +1,5 @@
 [gd_scene format=4 uid="uid://b6tlrsvjmdpg8"]
 
-[ext_resource type="Texture2D" path="res://assets/art/characters/story/mei_walk.png" id="MeiWalk"]
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="Bubble"]
 [ext_resource type="Texture2D" uid="uid://c2l2v6hm7kkr2" path="res://assets/art/props/zhangjiajie/golden_whip_bank_0.png" id="golden_whip_bank_0"]
 [ext_resource type="Texture2D" uid="uid://b4xkd51i5revq" path="res://assets/art/props/zhangjiajie/golden_whip_bank_1.png" id="golden_whip_bank_1"]
@@ -372,9 +371,9 @@ texture = ExtResource("shadow")
 [node name="Sprite" type="Sprite2D" parent="NPCs/Mei" unique_id=374955118]
 position = Vector2(0, -26)
 scale = Vector2(0.59375, 0.59375)
-texture = ExtResource("MeiWalk")
-hframes = 4
-vframes = 4
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 384, 64, 96)
 
 [node name="InteractionBubble" parent="NPCs/Mei" unique_id=1536063751 instance=ExtResource("Bubble")]
 position = Vector2(0, -66)

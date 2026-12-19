@@ -1,5 +1,4 @@
 [gd_scene format=3]
-[ext_resource type="Texture2D" path="res://assets/art/characters/story/mei_walk.png" id="MeiWalk"]
 [ext_resource type="TileSet" path="res://assets/tilesets/wulingyuan.tres" id="Trail"]
 [ext_resource type="Texture2D" path="res://assets/art/characters/crowds/residents.png" id="Residents"]
 [ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="Bubble"]
@@ -317,9 +316,9 @@ texture = ExtResource("shadow")
 [node name="Sprite" type="Sprite2D" parent="NPCs/Mei"]
 position = Vector2(0, -26)
 scale = Vector2(0.59375, 0.59375)
-texture = ExtResource("MeiWalk")
-hframes = 4
-vframes = 4
+texture = ExtResource("Residents")
+region_enabled = true
+region_rect = Rect2(0, 384, 64, 96)
 
 [node name="InteractionBubble"  parent="NPCs/Mei"instance=ExtResource("Bubble")]
 position = Vector2(0, -66)
