@@ -5,7 +5,7 @@ var nearby_fact: Dictionary = {}
 var nearby_guide: Node2D
 var instrument: Node2D
 var instrument_slot := -1
-const Reach := preload("res://scripts/journey/interaction_reach.gd")
+const Reach := preload("res://scripts/shared/interaction/interaction_reach.gd")
 var baggage_dismissed := ""
 const Art := preload("res://scripts/journey/world_renderer.gd")
 const Cues := preload("res://scripts/journey/interaction_cues.gd")
@@ -162,10 +162,6 @@ func _update_interaction() -> void:
 		game.art.discovery = Vector2.ZERO
 	game.action.disabled = instrument_slot < 0 and game.art.hongqiao.dining.nearby(game.art).is_empty() and nearby_fact.is_empty() and nearby_guide==null and game.art.day.walks.nearby(game.art.feet).is_empty() and game.chapter.near_visitor().is_empty() and game.checkpoint.object_word.is_empty() and not primary and game.encounter_index<0 and not (game.art.room=="S09-night-street" and (game.art.mounted_bike>=0 or game.art.nearby_bike()>=0))
 	game.action.visible = not game.action.disabled
-	var heading = game.ui.get_node_or_null("Objective/GoalHeading")
-	if heading!=null:
-		var target := Cues.campaign_target(game)
-		heading.point(target-game.art.feet,target.is_finite() and game.art.feet.distance_to(target)>36)
 	if game.action.visible:
 		var verb := "Interact"
 		var fruit_key: String = game.chapter.fruit.near(game)
@@ -173,6 +169,8 @@ func _update_interaction() -> void:
 		if not nearby_action.is_empty():verb=nearby_action
 		elif not fruit_key.is_empty():verb={"ReturnBus":"Catch the bus","Tree":"Pick a cluster","Kitchen":"Pack basket"}.get(fruit_key,"Choose fruit")
 		elif game.chapter.arrival.near_cab(game):verb="Board taxi"
+		elif game.chapter.active and game.chapter.stage=="station_rank" and game.chapter.arrival.at_rank(game):verb="Request taxi"
+		elif game.chapter.active and game.chapter.stage==game.chapter.arrival.CURB and game.chapter.near_exit()=="station_rank":verb="Taxi to station"
 		elif game.chapter.near_resident():
 			verb=game.chapter.resident.get("verb","Talk") if game.art.feet.distance_to(Vector2(game.current.x,game.current.y))<46 else "Talk"
 		elif game.chapter.CityArrivals.handles(game.chapter) and nearby_fact.is_empty():verb=game.chapter.CityArrivals.verb(game.chapter)

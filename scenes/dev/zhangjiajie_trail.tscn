@@ -4,7 +4,6 @@
 
 [ext_resource type="PackedScene" path="res://scenes/ui/objective_card.tscn" id="ObjectiveCard"]
 
-[ext_resource type="PackedScene" path="res://scenes/ui/goal_heading.tscn" id="Heading"]
 [ext_resource type="Script" path="res://scripts/chapter_08_zhangjiajie/trail_preview.gd" id="Control"]
 [ext_resource type="Script" path="res://scripts/journey/location_host.gd" id="Host"]
 [ext_resource type="PackedScene" path="res://scenes/ui/touch_joystick.tscn" id="Stick"]
@@ -75,7 +74,11 @@ anchor_bottom = 1.0
 mouse_filter = 2
 z_index = 45
 
-[node name="Header" parent="HUD" instance=ExtResource("ObjectiveCard")]
+[node name="ObjectiveHUD" type="CanvasLayer" parent="."]
+layer = 9
+
+[node name="Header" parent="ObjectiveHUD" instance=ExtResource("ObjectiveCard")]
+texture_filter = 1
 
 [node name="Close" type="Button" parent="HUD"]
 anchor_left = 1.0

@@ -1,0 +1,226 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/props/suzhou_station/bench.png" id="Bench"]
+[ext_resource type="Texture2D" path="res://assets/art/props/suzhou/pingjiang/dapple.png" id="Dapple"]
+[ext_resource type="Texture2D" path="res://assets/art/props/suzhou_old_town.png" id="TownProps"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/local_walkers.png" id="Walkers"]
+[ext_resource type="Texture2D" path="res://assets/art/props/suzhou/pingjiang/riverside_homes.png" id="Homes"]
+[ext_resource type="Texture2D" path="res://assets/art/tilesets/pingjiang_stone.png" id="Stone"]
+[ext_resource type="Texture2D" path="res://assets/art/tilesets/pingjiang_reach_water.png" id="Water"]
+[ext_resource type="Texture2D" path="res://assets/art/cinematics/suzhou/ride_road.png" id="Asphalt"]
+[ext_resource type="Texture2D" path="res://assets/art/vehicles/shanghai_cab.png" id="Taxi"]
+[ext_resource type="Texture2D" path="res://assets/art/props/pingjiang.png" id="Willow"]
+[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="Typeface"]
+
+[sub_resource type="AtlasTexture" id="ResidentSheet"]
+atlas = ExtResource("Walkers")
+region = Rect2(0, 768, 256, 384)
+[sub_resource type="RectangleShape2D" id="RoadBed"]
+size = Vector2(640, 80)
+[sub_resource type="RectangleShape2D" id="BackWall"]
+size = Vector2(640, 125)
+[sub_resource type="RectangleShape2D" id="WestBank"]
+size = Vector2(380, 105)
+[sub_resource type="RectangleShape2D" id="EastHouses"]
+size = Vector2(170, 82)
+[sub_resource type="AtlasTexture" id="WillowFrame"]
+atlas = ExtResource("Willow")
+region = Rect2(640, 0, 128, 160)
+filter_clip = true
+
+[node name="DaySuzhouYuanBridge" type="Node2D"]
+texture_filter = 1
+metadata/native_region = true
+metadata/world_width = 640
+metadata/world_height = 360
+metadata/native_click_navigation = true
+
+[node name="Environment" type="Node2D" parent="."]
+
+[node name="Quays" type="NinePatchRect" parent="Environment"]
+offset_top = 0.0
+offset_right = 640.0
+offset_bottom = 295.0
+mouse_filter = 2
+texture = ExtResource("Stone")
+region_rect = Rect2(0, 0, 128, 64)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="NorthCanal" type="Sprite2D" parent="Environment"]
+position = Vector2(255, 0)
+texture_repeat = 2
+texture = ExtResource("Water")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 114, 223)
+
+[node name="WestRevetment" type="NinePatchRect" parent="Environment"]
+offset_left = 239.0
+offset_top = 0.0
+offset_right = 257.0
+offset_bottom = 223.0
+mouse_filter = 2
+texture = ExtResource("Stone")
+region_rect = Rect2(210, 0, 18, 32)
+axis_stretch_vertical = 1
+
+[node name="EastRevetment" type="NinePatchRect" parent="Environment"]
+offset_left = 367.0
+offset_top = 0.0
+offset_right = 385.0
+offset_bottom = 223.0
+mouse_filter = 2
+texture = ExtResource("Stone")
+region_rect = Rect2(218, 0, 18, 32)
+axis_stretch_vertical = 1
+
+[node name="TileRoofsEast" type="Sprite2D" parent="Environment"]
+position = Vector2(484, -18)
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("Homes")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 160, 147)
+
+[node name="TileRoofsWest" type="Sprite2D" parent="Environment"]
+position = Vector2(-91, -20)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("Homes")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 320, 154)
+
+[node name="QuaysidePlanter" type="Sprite2D" parent="Environment"]
+position = Vector2(584, 173)
+texture = ExtResource("TownProps")
+centered = false
+region_enabled = true
+region_rect = Rect2(323, 178, 59, 40)
+
+[node name="WestSeat" type="Sprite2D" parent="Environment"]
+texture = ExtResource("Bench")
+centered = false
+position = Vector2(60, 159)
+
+[node name="EastBankWalk" type="NinePatchRect" parent="Environment"]
+offset_left = 385.0
+offset_right = 470.0
+offset_bottom = 225.0
+mouse_filter = 2
+self_modulate = Color(0.95, 0.96, 0.91, 1)
+texture = ExtResource("Stone")
+region_rect = Rect2(0, 0, 128, 64)
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[node name="ShadeFromTree" type="Sprite2D" parent="Environment"]
+position = Vector2(0, 127)
+texture = ExtResource("Dapple")
+centered = false
+modulate = Color(1, 1, 1, 0.45)
+region_enabled = true
+region_rect = Rect2(0, 0, 183, 124)
+
+[node name="WillowAtQuay" type="Sprite2D" parent="Environment"]
+position = Vector2(-28, 73)
+scale = Vector2(0.83, 0.83)
+texture = SubResource("WillowFrame")
+centered = false
+
+[node name="BridgeParapet" type="NinePatchRect" parent="Environment"]
+offset_left = 237.0
+offset_top = 198.0
+offset_right = 386.0
+offset_bottom = 228.0
+mouse_filter = 2
+texture = ExtResource("Stone")
+region_rect = Rect2(128, 0, 32, 32)
+axis_stretch_horizontal = 1
+
+[node name="EastGanjiangRoad" type="NinePatchRect" parent="Environment"]
+offset_top = 292.0
+offset_right = 640.0
+offset_bottom = 360.0
+texture = ExtResource("Asphalt")
+region_rect = Rect2(0, 51, 160, 68)
+mouse_filter = 2
+axis_stretch_horizontal = 1
+
+[node name="CurbStone" type="NinePatchRect" parent="Environment"]
+offset_top = 284.0
+offset_right = 640.0
+offset_bottom = 292.0
+mouse_filter = 2
+texture = ExtResource("Stone")
+region_rect = Rect2(0, 15, 84, 8)
+axis_stretch_horizontal = 1
+
+[node name="WaitingCab" type="Sprite2D" parent="Environment"]
+position = Vector2(25, 272)
+texture = ExtResource("Taxi")
+centered = false
+
+[node name="LanePlaque" type="ColorRect" parent="Environment"]
+offset_left = 499.0
+offset_top = 89.0
+offset_right = 553.0
+offset_bottom = 103.0
+mouse_filter = 2
+color = Color(0.20, 0.27, 0.23, 1)
+
+[node name="StreetName" type="Label" parent="Environment/LanePlaque"]
+offset_right = 54.0
+offset_bottom = 14.0
+theme_override_fonts/font = ExtResource("Typeface")
+theme_override_font_sizes/font_size = 9
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "平江路"
+
+[node name="NPCs" type="Node2D" parent="."]
+[node name="Neighbour" type="Node2D" parent="NPCs"]
+position = Vector2(532, 230)
+metadata/crowd_room = "day_suzhou_yuan_bridge"
+metadata/local_resident = "Quayside neighbour"
+metadata/pace = 19.0
+metadata/lane = Vector2(219, 247)
+metadata/route = PackedVector2Array(532, 230, 604, 230, 532, 230)
+[node name="Sprite" type="Sprite2D" parent="NPCs/Neighbour"]
+position = Vector2(0, -26)
+scale = Vector2(0.55, 0.55)
+texture = SubResource("ResidentSheet")
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 96)
+
+[node name="Collisions" type="Node2D" parent="."]
+[node name="TrafficLane" type="StaticBody2D" parent="Collisions"]
+position = Vector2(320, 325)
+[node name="Shape" type="CollisionShape2D" parent="Collisions/TrafficLane"]
+shape = SubResource("RoadBed")
+[node name="FarEdge" type="StaticBody2D" parent="Collisions"]
+position = Vector2(320, 60)
+[node name="Shape" type="CollisionShape2D" parent="Collisions/FarEdge"]
+shape = SubResource("BackWall")
+[node name="CanalAndGardenWall" type="StaticBody2D" parent="Collisions"]
+position = Vector2(190, 166)
+[node name="Shape" type="CollisionShape2D" parent="Collisions/CanalAndGardenWall"]
+shape = SubResource("WestBank")
+[node name="Houses" type="StaticBody2D" parent="Collisions"]
+position = Vector2(555, 156)
+[node name="Shape" type="CollisionShape2D" parent="Collisions/Houses"]
+shape = SubResource("EastHouses")
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+[node name="pingjiang_curb" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(128, 263)
+[node name="pingjiang_curb_south_end" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(426, 171)
+[node name="pingjiang_curb_together" type="Marker2D" parent="SpawnPoints"]
+position = Vector2(426, 171)
+[node name="Exits" type="Node2D" parent="."]
+[node name="CanalLane" type="Marker2D" parent="Exits"]
+position = Vector2(427, 139)
+metadata/walk_through_size = Vector2(82, 22)
+[node name="pingjiang_curb_station_rank" type="Marker2D" parent="Exits"]
+position = Vector2(53, 265)

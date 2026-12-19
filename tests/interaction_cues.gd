@@ -1,5 +1,6 @@
 extends SceneTree
 const Cues := preload("res://scripts/journey/interaction_cues.gd")
+const Drive := preload("res://tests/helpers/city_arrival_driver.gd")
 const TRAIL := "res://assets/data/chapter_08_zhangjiajie/trail.json"
 
 func _initialize() -> void:
@@ -13,7 +14,7 @@ func _trail() -> void:
 		for group in ["Exits","Objectives"]:
 			for anchor in place.get_node(group).get_children():
 				assert(not anchor.has_node("Beacon"))
-				var interactive:bool=group=="Exits" or anchor.name in ["Photo","Vista","Look","Call","Descent"]
+				var interactive:bool=group=="Exits" or anchor.name in ["Photo","Vista","Look","Call","Descent","Upstream"]
 				assert(interactive==bool(anchor.get_meta("interaction",false)),key+"/"+str(anchor.name))
 		place.free()
 
@@ -27,17 +28,14 @@ func _run() -> void:
 	game._choose(0,true)
 	var art=game.art
 	var legend:Dictionary=game.book.route.bubbles
-	assert(legend.has("heading") and not legend.has("glint") and not legend.has("path"))
+	assert(legend.has("controls") and not legend.has("heading") and not legend.has("glint") and not legend.has("path"))
 	game.stop=game.book.route.stops.find_custom(func(s):return s.source=="S02-water")
 	game._enter()
-	var glyph=game.ui.get_node("Objective/GoalHeading")
-	assert(glyph.mouse_filter==Control.MOUSE_FILTER_IGNORE)
-	for i in 8:
-		glyph.point(Vector2.RIGHT.rotated(i*PI*.25)*100,true)
-		assert(glyph.visible and glyph.sector==i and not glyph.accessibility_name.is_empty())
+	var card:Control=game.ui.get_node("Objective")
+	assert(card.mouse_filter==Control.MOUSE_FILTER_IGNORE and not card.has_node("GoalHeading"))
 	art.feet=Vector2(game.current.x-130,game.current.y)
 	game._update_interaction()
-	assert(glyph.visible and glyph.sector==0)
+	assert(card.visible)
 	art.feet=Vector2(1634,220)
 	game._update_interaction()
 	art.locations.sync_interaction_bubbles(art)
@@ -45,7 +43,7 @@ func _run() -> void:
 	assert(not chair.visible and chair.vocabulary_word=="椅子")
 	assert(game.action.visible and game.action.accessibility_name.to_lower().begins_with("inspect"))
 	game.action.pressed.emit()
-	assert(not game.walking and not game.ui.has_node("Objective/GoalHeading"))
+	assert(not game.walking and not game.ui.has_node("Objective"))
 	game._hud()
 	game.current.filled=true
 	assert(not Cues.is_object(game.current,art))
@@ -62,43 +60,37 @@ func _run() -> void:
 		if int(game.chapter.data.get("chapter",0))<4:assert(art.day.return_gate==null)
 		else:
 			var gate:Marker2D=art.locations.current.get_node("Exits/Previous")
-			art.feet=gate.position
+			var mark:Vector2=art.location_point("Exits/Previous",Vector2.INF)
+			art.feet=mark
 			game._update_interaction()
-			assert(game.chapter.near_exit()==gate.get_meta("destination"))
-			assert(game.action.visible and game.action.accessibility_name=="Return",stage)
 			var previous:String=gate.get_meta("destination")
-			art.feet.x+=33
+			assert(game.chapter.near_exit()==previous and game.chapter.at_walking_door(),stage)
+			assert(not game.action.visible or game.action.accessibility_name!="Return",stage)
+			art.feet=mark-Vector2(0,42)
 			assert(game.chapter.near_exit()=="")
-			# Move across the actual proximity threshold with keyboard controls,
-			# then trigger a real transition via keyboard or the touch button.
-			Input.action_press("ui_left")
-			for i in 4:game.player_motion.tick(1.0/60.0)
-			Input.action_release("ui_left")
-			game._update_interaction()
-			assert(game.chapter.near_exit()==previous and game.action.visible,stage+" motion")
-			if stage in ["hangzhou_guesthouse","porcelain_showroom"]:
-				var key := InputEventKey.new()
-				key.keycode=KEY_E
-				key.pressed=true
-				game._unhandled_input(key)
-			else:game.action.pressed.emit()
+			assert(Drive.move_to(game,mark,false) and game.fade.busy,stage+" walking threshold")
 			await create_timer(.8).timeout
 			assert(game.chapter.stage==previous,stage+" reverse to "+previous)
 	change_scene_to_file("res://scenes/dev/chongqing_route.tscn")
 	await scene_changed
 	var preview=current_scene
-	for exit in preview.rail.space.get_node("Exits").get_children():
+	var visible_exits:=0
+	for exit:Marker2D in preview.rail.space.get_node("Exits").get_children():
 		assert(not exit.has_node("InteractionCue"))
-		preview.rail._set_destination(exit.position+Vector2(0,-18))
-		assert(preview.rail.destination==exit.position)
+		var screen:Vector2 = preview.rail.space.get_global_transform_with_canvas()*exit.position
+		if not Rect2(0,0,640,308).has_point(screen):continue
+		preview.rail._set_destination(screen)
+		assert(preview.rail.destination==exit.position,str(exit.name))
+		visible_exits+=1
+	assert(visible_exits>0)
 	preview._leave_rail("cq_jiaochangkou_upper")
 	preview.enter("cq_hongyadong_river","from_upper")
 	assert(not preview.locations.current.has_node("EncounterAnchors/RevealPoint/InteractionCue"))
 	preview.enter("cq_yuzhong_roads","from_clock")
 	for gate in preview.locations.current.get_node("Exits").get_children():assert(not gate.has_node("InteractionCue"))
-	assert(is_instance_valid(preview.compass))
+	assert(not preview.has_node("HUD/Compass"))
 	await create_timer(.45).timeout
 	preview.queue_free()
 	await create_timer(.32).timeout
-	print("PASS: HUD compass directions and proximity, optional object activates, all mountain anchors, 4 campaign return gates, Liziba taps and distinct Chongqing compass.")
+	print("PASS: Pointer-free HUD and proximity, optional object activates, all mountain anchors, 4 campaign return gates, Liziba taps and no Chongqing compass.")
 	quit()

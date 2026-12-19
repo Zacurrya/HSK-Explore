@@ -30,6 +30,7 @@ const GROUPS := [
 		["Express dining car","chapter","express_dining"],
 		["Suzhou railway station","chapter","suzhou_station"],
 		["Station waiting hall","chapter","suzhou_waiting_room"],
+		["East Ganjiang Road taxi curb","chapter","pingjiang_curb"],
 		["Pingjiang Road south entrance","chapter","south_end"],
 		["Canal bridge","chapter","bridge"],
 		["Shuangta Market noodle shop","chapter","suzhou_market"],

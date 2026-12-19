@@ -400,7 +400,7 @@
   "door": {
     "area": "hotel_lobby",
     "room": "RECEPTION",
-    "objective": "Walk out to East Nanjing Road",
+    "objective": "",
     "target": [
       320,
       304
@@ -417,7 +417,7 @@
   "street": {
     "area": "day_street",
     "room": "EAST NANJING ROAD",
-    "objective": "Walk to the metro entrance",
+    "objective": "Get to Yu Garden by metro",
     "spawn": [
       54,
       277
@@ -516,7 +516,7 @@
   "entry": {
     "area": "day_street",
     "room": "EAST NANJING ROAD",
-    "objective": "Enter East Nanjing Road station",
+    "objective": "",
     "target": [
       527,
       252
@@ -648,7 +648,7 @@
   "train": {
     "area": "day_train",
     "room": "LINE 10  •  WESTBOUND",
-    "objective": "Walk to the doors for Yu Garden",
+    "objective": "",
     "spawn": [
       94,
       229
@@ -1039,7 +1039,7 @@
   "rail": {
     "area": "day_transfer",
     "room": "HONGQIAO  •  B1",
-    "objective": "Show your ID at the departures entrance →",
+    "objective": "Show your ID at the departures entrance",
     "target": [
       790,
       240
@@ -1118,7 +1118,7 @@
   "gate_pair": {
     "area": "day_rail",
     "room": "HONGQIAO  •  2F",
-    "objective": "Meet the visitor by gates 1A–2A →",
+    "objective": "Meet the visitor by gates 1A–2A",
     "target": [
       632,
       242
@@ -1205,7 +1205,7 @@
   "gate_four": {
     "area": "day_rail",
     "room": "HONGQIAO  •  2F",
-    "objective": "Find the couple by gates 3A–4A →",
+    "objective": "Find the couple by gates 3A–4A",
     "target": [
       1160,
       242
@@ -1324,7 +1324,7 @@
   "rail_desk": {
     "area": "day_rail",
     "room": "HONGQIAO  •  2F",
-    "objective": "Ask the ticket clerk at the central desk →",
+    "objective": "Ask the ticket clerk at the central desk",
     "target": [
       1792,
       242
@@ -1437,7 +1437,7 @@
   "rail_visitor": {
     "area": "day_rail",
     "room": "HONGQIAO  •  2F",
-    "objective": "Help the visitor by gates 5A–6A →",
+    "objective": "Help the visitor by gates 5A–6A",
     "target": [
       2210,
       242
@@ -1508,7 +1508,7 @@
   "boarding": {
     "area": "day_rail",
     "room": "HONGQIAO  •  2F",
-    "objective": "Board at gate 8A on the A side →",
+    "objective": "Board at gate 8A on the A side",
     "target": [
       2874,
       242
@@ -1530,7 +1530,7 @@
   "rail_platform": {
     "area": "day_rail_platform",
     "room": "HONGQIAO  •  PLATFORM 8",
-    "objective": "Walk to coach 3 for Suzhou →",
+    "objective": "Walk to coach 3 for Suzhou",
     "target": [
       1296,
       231
@@ -1697,7 +1697,7 @@
   "panmen_quay": {
     "area": "day_suzhou_panmen",
     "room": "SUZHOU  •  PANMEN MOAT",
-    "objective": "Take the steps to the lantern passage",
+    "objective": "",
     "spawn": [142, 360],
     "target": [969, 233],
     "interaction_radius": 34,
@@ -1835,7 +1835,7 @@
   "panmen_yard_gate": {
     "area": "day_suzhou_panmen_lane",
     "room": "SUZHOU  •  PANMEN",
-    "objective": "Enter the gate with two red lanterns",
+    "objective": "Ask Ms Chen’s sister about a moped",
     "target": [
       1088,
       257
@@ -1955,7 +1955,7 @@
         1248,
         216
       ],
-      "station_rank": [
+      "pingjiang_curb": [
         906,
         1216
       ]
@@ -1974,7 +1974,7 @@
       {
         "x": 906,
         "y": 1264,
-        "to": "station_rank"
+        "to": "pingjiang_curb"
       }
     ],
     "beats": [
@@ -2614,14 +2614,15 @@
   "station_rank": {
     "area": "day_station_rank",
     "room": "SUZHOU  •  SOUTH SQUARE",
-    "objective": "Request a car or walk east",
+    "objective": "Call a taxi to reach Tao’s pin on Pingjiang Road",
+    "interaction_radius": 30,
     "spawn": [
       216,
       229
     ],
     "target": [
-      572,
-      237
+      451,
+      246
     ],
     "exits": [
       {
@@ -2630,11 +2631,15 @@
         "to": "suzhou_station"
       }
     ],
-    "next": "south_end",
+    "next": "pingjiang_curb",
     "arrivals": {
       "suzhou_station": [
         216,
         229
+      ],
+      "pingjiang_curb": [
+        451,
+        246
       ],
       "south_end": [
         550,
@@ -2653,6 +2658,18 @@
       ]
     ]
   },
+  "pingjiang_curb": {
+    "area": "day_suzhou_yuan_bridge",
+    "room": "SUZHOU  •  EAST GANJIANG ROAD",
+    "objective": "Cross the bridge; follow the canal north to Tao",
+    "spawn": [128, 263],
+    "arrivals": {"south_end": [426, 171], "together": [426, 171]},
+    "marker": "Exits/CanalLane",
+    "target": [427, 139],
+    "exits": [{"x": 53, "y": 265, "to": "station_rank"}],
+    "edge_links": {"CanalLane": "south_end"},
+    "next": "south_end"
+  },
   "south_end": {
     "area": "day_pingjiang",
     "room": "PINGJIANG  •  SOUTH END",
@@ -2669,7 +2686,7 @@
       {
         "x": 906,
         "y": 1264,
-        "to": "station_rank"
+        "to": "pingjiang_curb"
       }
     ],
     "next": "bridge",
@@ -2685,7 +2702,7 @@
     "area": "day_hall",
     "room": "LINE 10  •  CONCOURSE",
     "reader": "open",
-    "objective": "Walk through to the platform",
+    "objective": "",
     "target": [
       565,
       231
@@ -2773,7 +2790,7 @@
     "area": "day_hall",
     "reader": "open",
     "room": "LINE 10  •  CONCOURSE",
-    "objective": "Walk through to the platform",
+    "objective": "",
     "target": [
       565,
       231
@@ -3030,7 +3047,7 @@
   "bazaar_gate": {
     "area": "day_yuyuan_bazaar",
     "room": "YUYUAN BAZAAR",
-    "objective": "Enter the classical garden",
+    "objective": "",
     "target": [
       918,
       264
@@ -3644,7 +3661,7 @@
   "ferry_cabin": {
     "area": "day_ferry_cabin",
     "room": "DONGJIN • PASSENGER CABIN",
-    "objective": "Take the stairs to the observation deck",
+    "objective": "",
     "target": [528, 230],
     "spawn": [60, 270],
     "arrivals": {"ferry_cross": [477, 260]},
@@ -3845,7 +3862,7 @@
   "pearl_gate_approach": {
     "area": "day_pearl_forecourt",
     "room": "ORIENTAL PEARL · CITY PLAZA",
-    "objective": "Walk up the steps to Gate 1",
+    "objective": "",
     "target": [
       384,
       216
@@ -3878,7 +3895,7 @@
   "pearl_plaza_return": {
     "area": "day_lujiazui",
     "room": "LUJIAZUI · CENTURY AVENUE",
-    "objective": "Follow the guide’s path into the tower plaza",
+    "objective": "",
     "marker": "Exits/PlazaWalk",
     "edge_links": {
       "PlazaWalk": "pearl_gate_approach"
@@ -3971,7 +3988,7 @@
   "tower_lift": {
     "area": "day_pearl_lobby",
     "room": "ORIENTAL PEARL TOWER • LOBBY",
-    "objective": "Walk to the lift",
+    "objective": "See Shanghai from the observation deck",
     "target": [
       880,
       235

@@ -263,7 +263,7 @@ func run() -> void:
 	press("Continue")
 	walk(game.anchor("mount"))
 	await snap("14f_moped_stand")
-	assert(game.compass.visible)
+	assert(not game.has_node("HUD/Compass"))
 	mount()
 	await snap("14g_moped_mounted")
 	var road = game.bike.lanes
@@ -296,13 +296,9 @@ func run() -> void:
 	ride(Vector2(573,487))
 	await snap("14h_moped_junction")
 	ride(Vector2(586,355))
-	assert(game.compass.course.y<-.5)
-	assert(game.compass.waypoint.is_finite() and game.compass.SAFE_AREA.has_point(game.compass.position))
-	assert(game.compass._clear_ray(road,game.art.feet,game.compass.waypoint))
 	await snap("14j_moped_turn")
 	ride(Vector2(690,275))
-	assert(game.compass.course.x>.55)
-	await snap("14k_moped_orbit")
+	await snap("14k_moped_eastbound")
 	game.use("to_food_lane") # No shortcuts from a mounted state.
 	assert(game.art.room=="cq_yuzhong_roads" and game.bike.mounted)
 	ride(Vector2(925,270))
@@ -412,7 +408,7 @@ func run() -> void:
 	await room("cq_liziba_viewpoint")
 	assert(game.book.records==ledger)
 	assert(FileAccess.get_file_as_bytes(SAVE)==immutable)
-	print("Connected Chongqing: rail and street handoffs, dinner, moped parking, independent sidewalk navigation, compass turns, plaza and photo, reverse path; unchanged save. Captures: ",captures)
+	print("Connected Chongqing: rail and street handoffs, dinner, moped parking, independent sidewalk navigation, manual lane turns, plaza and photo, reverse path; unchanged save. Captures: ",captures)
 	# Do not quit on the same audio mix as the final station cross-fade.
 	Engine.time_scale = original_delta
 	game.ambience.stop()

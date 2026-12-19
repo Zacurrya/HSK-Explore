@@ -88,7 +88,7 @@ func _run()->void:
 	var tail:=Vector2(belt.get_center().x,belt.end.y+19)
 	var side:=Vector2(belt.end.x+18,belt.get_center().y)
 	if not baseline:
-		var Reach = load("res://scripts/journey/interaction_reach.gd")
+		var Reach = load("res://scripts/shared/interaction/interaction_reach.gd")
 		must(Reach.fixture(Vector2(belt.end.x+36,belt.get_center().y),belt,36)==1296.0,"exact radius included")
 		must(Reach.fixture(Vector2(belt.end.x+36,belt.end.y+36),belt,36)==INF,"diagonal square corner excluded")
 	await near(front,front-Vector2(0,24));action("Choose suitcase")

@@ -30,14 +30,17 @@ func _walk_to_tao(actor: Node2D) -> void:
 	click.position = game.get_global_transform_with_canvas() * (actor.position-Vector2(0,31))
 	game._unhandled_input(click)
 	var goal := Vector2(game.current.x,game.current.y)
-	assert(goal==actor.position+Vector2(-37,6))
+	var prompt = actor.get_node("StoryPrompt")
+	assert(goal==art.locations.dialogue_position(prompt)+prompt.interaction_offset)
 	assert(game.destination==goal,str([game.destination,goal,actor.position]))
 	for step in 300:
 		game.player_motion.tick(1./60.)
 		if game.destination==Vector2.ZERO:
 			break
 	assert(art.feet.distance_to(goal)<5 and game._near(),str(art.feet))
-	assert(game.player_motion.standing_footing().any(func(rect):return rect.has_point(actor.position)))
+	var sprite:=actor.get_node("Sprite") as Sprite2D
+	var foot:Vector2=art.locations.current.to_local(sprite.to_global(Vector2(sprite.get_rect().get_center().x,sprite.get_rect().end.y)))
+	assert(game.player_motion.standing_footing().any(func(rect):return rect.has_point(foot)))
 
 func _run() -> void:
 	if OS.get_environment("PUDONG_TEST")!="1" or FileAccess.file_exists("user://pudong_words.cfg"):
@@ -97,6 +100,15 @@ func _run() -> void:
 			assert(actor.get_node("Sprite").region_rect.position==Vector2(256,768))
 			saw_face = true
 			await _capture("first_laugh")
+		var ink = game.get_children().filter(func(child):return child.get_script()==preload("res://scripts/ui/early_written_lesson.gd") and not child.is_queued_for_deletion())
+		if not ink.is_empty():
+			var panel = ink[0]
+			var choice:String = "Continue" if panel.page=="written_study" else panel.written.answer
+			for button in panel.ui.find_children("*","Button",true,false):
+				if button.text==choice and button.is_visible_in_tree() and not button.disabled:
+					button.pressed.emit()
+					break
+			continue
 		if game.ui.has_node("Slot0"):
 			for word in game.exercise.tiles:
 				game._append_tile(word)

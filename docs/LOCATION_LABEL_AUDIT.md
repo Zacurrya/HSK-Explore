@@ -41,9 +41,7 @@ interaction points still provide place/route context.
 | Ch. 9, Chongqing preview | `cq_hongyadong_upper.tscn::Environment/Wayfinding1` and `cq_liziba_viewpoint.tscn::Signage/Jialing` are identity signs to review for attachment. `cq_hongyadong_river.tscn::Wayfinding3` identifies an actual authored view point, `cq_jiaochangkou_upper.tscn::Wayfinding2,Wayfinding3` together identify the stairs, and `cq_liziba_viewpoint.tscn::Signage/TrainFilm` advertises a real interaction. Keep these directions and the transit signs. Keep the existing title on the separate cinematic. |
 | Shared UI and lessons | `game_session.gd::_location_bar`, `scene_preview_catalog.gd`, `scene_preview_picker.tscn`, menu chapter/location cards, chapter route objective fields, caption/arrival films and optional facts are presentation, not geographical props. Keep accessible location context and all control instructions. Keep lesson examples and glosses legible; they intentionally repeat words when teaching or recalling. |
 
-The legacy Yu Garden labels in the general `tools/recipes/shanghai_expansion.json`
-remain reference data: `tools/generate_shanghai_expansion.gd::_run` explicitly
-bypasses this dedicated garden scene. They are not a second live copy.
+The general Shanghai recipe no longer exists. The live Yu Garden labels are in the native garden scene; assess them there, not in a historical layout description.
 
 ## Exact inventory and verification
 
@@ -53,9 +51,9 @@ python3 tools/audit_location_labels.py . label-audit
 ```
 
 The generated TSV provides file, line, node or JSON selector, classification,
-and literal content. This pass covers 956 saved text/metadata entries,
+and literal content. The original audit snapshot covered 956 saved text/metadata entries,
 69 renderer sign/caption call sites, five relevant dynamic-label builders,
-165 route/HUD values, and 274 editor recipe entries. Labels declared hidden
+165 route/HUD values, and 274 editor recipe entries. Re-running on a newer checkout counts only surviving legacy files; the native scene inventory does not require recipe files. Labels declared hidden
 along their own or authored ancestor chain are flagged separately. Classifiers
 triage candidates; they do not prove a proposed sign is physically attached or
 always visible. Labels baked into texture pixels and nested scene runtime

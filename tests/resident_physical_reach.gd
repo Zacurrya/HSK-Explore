@@ -1,7 +1,7 @@
 extends SceneTree
 ## Walk to the far side of two real speakers and press E/the touch action.
 ## Both standpoints are in their radius, but outside the old waypoint radius.
-const Reach := preload("res://scripts/journey/interaction_reach.gd")
+const Reach := preload("res://scripts/shared/interaction/interaction_reach.gd")
 const Book := preload("res://scripts/journey/word_book.gd")
 const Road := preload("res://scripts/journey/beyond_wuhan.gd")
 const Drive := preload("res://tests/helpers/city_arrival_driver.gd")

@@ -486,7 +486,7 @@ func _leave_room_early() -> void:
 
 
 
-const Threshold := preload("res://scripts/journey/walkthrough_threshold.gd")
+const Threshold := preload("res://scripts/shared/interaction/walkthrough_threshold.gd")
 const CHECK_IN_DOOR := "Exits/Room1708"
 
 func has_walking_door() -> bool:

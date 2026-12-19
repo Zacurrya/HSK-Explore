@@ -40,8 +40,12 @@ grow_vertical = 2
 visible = false
 color = Color(0, 0, 0, 1)
 
-[node name="Interface" type="Control" parent="."]
+[node name="InterfaceLayer" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="Interface" type="Control" parent="InterfaceLayer"]
 mouse_filter = 0
+texture_filter = 1
 
 [node name="Music" type="AudioStreamPlayer" parent="."]
 volume_db = -14

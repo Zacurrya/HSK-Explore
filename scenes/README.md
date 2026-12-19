@@ -4,7 +4,7 @@ Open any playable .tscn in a chapter folder in Godot's Local scene tree. Journey
 
 Pudong's continuous terminal is a composite of separate editable gate, corridor, rest-area, information, baggage-passage, customs and rail-link scenes. The rest of the journey uses individual hotel, shop, transport and city scenes. Metro variants are separate for their different signage.
 
-Run tools/generate_location_scenes.gd explicitly in the script editor to regenerate missing scenes from editor-only recipes. Existing .tscn files are never overwritten. Runtime does not read recipe JSON. Commit your scene edits normally. The original chunk baker is retained for legacy fallback only.
+Treat every tracked native scene as the layout source. Restore accidentally deleted scenes from version control. Some older tests still inspect legacy recipe data; do not run the old layout tools or synchronize scenes back to those recipes. See [the tooling audit](../docs/LAYOUT_TOOLING_AUDIT.md).
 
 The shared controller still runs moving actors, lessons, save state, scrolling, weather and scripted close-ups. Journey's old painter is retained as a compatibility fallback and for dynamic foreground effects. F6 on a location displays its static environment; play Journey for the full game.
 
@@ -22,12 +22,12 @@ Also run the existing journey regression tests and manually check the transition
 - `chapter_02_shanghai` contains the hotel, shops, Line 10, Yu Garden, the Bund and Hongqiao.
 - `chapter_03_suzhou` begins aboard the express and continues through Suzhou.
 
-Use `LocationHost.scene_path` (backed by `location_registry.gd`) to resolve a location by key. After generating missing scenes, run `tools/update_transit.gd` from the Godot script editor to migrate original transit fixtures. It skips updated scenes. Keep the affected scenes closed during migration. Move a Reader group with its Tap, Pad and lane markers. The ticket counter owns its interaction marker.
+Use `LocationHost.scene_path` (backed by `location_registry.gd`) to resolve a location by key. Move the native Reader group with its Tap, Pad and lane markers. The ticket counter owns its interaction marker.
 
-Run `tools/update_dining.gd` from the script editor to add escalators to the departures hall and build the 3F gallery and separate café interiors. Each escalator has editable ride and landing markers. Each café has its own counter and exit markers.
+Edit the departures hall, 3F gallery and café interiors directly. Each escalator has editable ride and landing markers. Each café has its own counter and exit markers.
 
 `chapter_01_arrival/parts/` contains the continuous terminal and link-walk subassemblies. Open their parent location to edit the complete walkable environment. `shared/layouts/` contains older compatibility layouts, not additional gameplay scenes. `shared/journey.tscn` is the persistent session; `ui/` holds reusable full-screen interfaces. Stable location keys are independent of file paths.
 
 ## Chapters 4–7 greybox draft
 
-See [HSK1_GREYBOX_REVIEW](../docs/HSK1_GREYBOX_REVIEW.md) for location index and limitations. Open the native scenes directly in the editor. Use tools/generate_hsk1_greyboxes.gd to restore missing drafts; the main route is not yet linked. New scenes use only native placeholder shapes, no existing artwork.
+See [HSK1_GREYBOX_REVIEW](../docs/HSK1_GREYBOX_REVIEW.md) for the historical draft index. Open the current native chapter scenes in the editor; the old placeholder descriptions are not the current levels.

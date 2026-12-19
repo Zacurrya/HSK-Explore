@@ -29,9 +29,8 @@ const TRAIN_STOP_X := -13.935
 @onready var bay: Node2D = $District
 @onready var player: Sprite2D = $Traveller/Player
 @onready var title: Label = $UI/Margin/Header/Name
-@onready var cue: Label = $UI/Margin/Header/Goal
+@onready var cue = $UI/Margin/Header
 @onready var interact_button: Button = $UI/Margin/Interact
-@onready var heading := $UI/Margin/Header/GoalHeading
 @onready var blackout: ColorRect = $Transition/Veil
 
 var space: Node2D
@@ -250,14 +249,6 @@ func _update_target() -> void:
 		if d<best:
 			nearest = m
 			best = d
-	# The viewpoint offers three equal choices; its text names them rather
-	# than silently picking one. The onward route in each other room is clear.
-	var main := {"cq_liziba_stairs":"Landing","cq_liziba_lift":"Doors","cq_liziba_concourse":"Platform","cq_liziba_platform":"Train","cq_liziba_arrival":"UpperStreet"}
-	var way := _return_direction()
-	var hint_exit := way if not way.is_empty() else String(main.get(room_id,""))
-	var aim := space.get_node_or_null("Exits/"+hint_exit) as Node2D if not hint_exit.is_empty() else null
-	if aim!=null:heading.point(aim.position-feet,aim!=nearest and not exit_delivered)
-	else:heading.point(Vector2.ZERO,false)
 	if return_trip.is_valid() and room_id=="cq_liziba_viewpoint":
 		var entry:=space.get_node("SpawnPoints/StreetEntry") as Marker2D
 		if feet.distance_to(entry.position)>34:can_return=true
@@ -344,7 +335,6 @@ func interact() -> void:
 		destination=Vector2.ZERO
 		tap_path.clear()
 		cue.text="The rail deck is 26 metres above street level."
-		heading.point(Vector2.ZERO,false)
 		interact_button.text="Back to street"
 		if touch:touch.hide()
 		return
@@ -359,7 +349,6 @@ func interact() -> void:
 			_start_ride()
 		return
 	if to=="cq_jiaochangkou_upper":
-		heading.point(Vector2.ZERO,false)
 		exit_delivered = true
 		title.text = "JIAOCHANGKOU  •  UPPER STREET"
 		cue.text = "Transfer complete. The upper street leads towards Shibati."
@@ -478,7 +467,6 @@ func _start_ride(returning := false) -> void:
 	film.reversed = returning
 	add_child(film)
 	move_child(film,$UI.get_index())
-	heading.point(Vector2.ZERO,false)
 	$UI/Margin/Header.hide()
 	ride_time = 0.0
 	title.text = "LINE 2  •  JIAOCHANGKOU → LIZIBA" if returning else "LINE 2  •  LIZIBA → JIAOCHANGKOU"

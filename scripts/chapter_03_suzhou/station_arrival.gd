@@ -3,7 +3,8 @@ extends RefCounted
 const CAB_ROLL_SECONDS := 2.45
 const CURB_MARKER := "Objectives/TaxiPickup"
 const SECTION := "visited_suzhou"
-const ENTRANCE := preload("res://assets/art/cinematics/suzhou/pingjiang_entrance.png")
+const TAXI_FILM := preload("res://scenes/chapter_03_suzhou/cinematics/pingjiang_taxi_ride.tscn")
+const CURB := "pingjiang_curb"
 var pin := ""
 var reading := ""
 var digits := ""
@@ -115,26 +116,16 @@ func _call_cab(g) -> void:
 	g.current.objective = "Meet your car at Bay A"
 	g.chapter.hud()
 
-func travel(g, taxi: bool) -> void:
-	if taxi and not near_cab(g):return
+func at_rank(g) -> bool:
+	return g.art.room=="day_station_rank" and g.art.feet.distance_to(boarding_point(g)) < 30.0
+
+func ride(g, returning := false) -> void:
+	if is_instance_valid(g.chapter.station_arrival_view):return
+	if returning:
+		if g.chapter.stage!=CURB or g.chapter.near_exit()!="station_rank":return
+	elif not near_cab(g):return
 	g._clear()
-	var target: String = "together" if g.chapter.suzhou.visited("reunited") else g.chapter.data.next
-	if not taxi:
-		g.chapter._transition(target)
-		return
-	var shot := TextureRect.new()
-	shot.texture = ENTRANCE
-	shot.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	shot.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	shot.size = Vector2(640,360)
-	shot.pivot_offset = Vector2(356,182)
-	shot.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	g.ui.add_child(shot)
-	shot.modulate.a = 0
-	var camera: Tween = g.create_tween()
-	camera.tween_property(shot,"modulate:a",1.0,.45)
-	camera.parallel().tween_property(shot,"scale",Vector2(1.07,1.07),4.5).set_trans(Tween.TRANS_SINE)
-	g._button("Continue",Rect2(510,309,110,30),g.chapter._transition.bind(target),true)
+	g.chapter._play_arrival_film(TAXI_FILM,g.chapter.enter.bind("station_rank" if returning else CURB))
 
 func map(g) -> void:
 	_screen(g,"OLD TOWN")

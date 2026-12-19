@@ -62,7 +62,17 @@ func _run() -> void:
 	assert(review_field is LineEdit and g.answer=="见面")
 	review_field.text_submitted.emit("jian mian")
 	# The current review continues through pronouns and a sentence build.
-	for step in 40:
+	for step in 150:
+		var ink = g.get_children().filter(func(child): return child.get_script()==preload("res://scripts/ui/early_written_lesson.gd") and not child.is_queued_for_deletion())
+		if not ink.is_empty():
+			var panel = ink[0]
+			var action:String = "Continue" if panel.page=="written_study" else panel.written.answer
+			for b in panel.ui.find_children("*","Button",true,false):
+				if b.text==action and b.is_visible_in_tree() and not b.disabled:
+					b.pressed.emit()
+					break
+			await process_frame
+			continue
 		if g.walking:
 			break
 		var target = root.gui_get_focus_owner()
@@ -74,7 +84,7 @@ func _run() -> void:
 			g._submit_sentence()
 		else:
 			for button in g.ui.find_children("*","Button",true,false):
-				if button.text in ["Continue","她"] and button.is_visible_in_tree():
+				if button.text in ["Continue","她","Boats"] and button.is_visible_in_tree():
 					button.pressed.emit()
 					break
 		await process_frame
@@ -197,7 +207,10 @@ func _arrival() -> void:
 	g._interact()
 	await create_timer(1.1).timeout
 	await _snap("shot")
-	_press("Continue")
+	route.station_arrival_view.skip_shot()
+	await create_timer(.95).timeout
+	assert(route.stage=="pingjiang_curb")
+	assert(route.walk_through(Vector2(427,158),Vector2(427,145)))
 	await create_timer(.85).timeout
 	assert(route.stage=="south_end" and g.art.day.departed)
 	await _snap("southend")
@@ -225,6 +238,11 @@ func _arrival() -> void:
 	_walk(Vector2(906,1264))
 	g._interact()
 	await create_timer(.85).timeout
+	assert(route.stage=="pingjiang_curb")
+	g.art.feet = Vector2(53,265)
+	g._interact()
+	route.station_arrival_view.skip_shot()
+	await create_timer(.95).timeout
 	assert(route.stage=="station_rank")
 	g.art.feet = Vector2(216,218)
 	g._interact()
@@ -236,7 +254,14 @@ func _arrival() -> void:
 	_press("Continue")
 	assert(g.art.picked and not route.suzhou.visited("stored"))
 	route.enter("station_rank")
-	g.art.feet = Vector2(572,237)
+	g.art.feet = route.arrival.boarding_point(g)
 	g._interact()
+	_press("Request car")
+	await create_timer(2.6).timeout
+	g._interact()
+	route.station_arrival_view.skip_shot()
+	await create_timer(.95).timeout
+	assert(route.stage=="pingjiang_curb")
+	assert(route.walk_through(Vector2(427,158),Vector2(427,145)))
 	await create_timer(.85).timeout
 	assert(route.stage=="together" and g.art.feet.y>1100)
