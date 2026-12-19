@@ -39,7 +39,7 @@ func prompts(a) -> void:
 	if a.show_prompts and a.room in ROOMS and a.room!="day_dining":
 		var deliver: bool = a.room=="day_coffee" and carrying_coffee
 		var point: String = PASSENGER+"/Bubble" if deliver else "Environment/Bar/Bubble"
-		a._bubble(a.location_point(point,Vector2.ZERO),"blue",nearby(a)==("Deliver" if deliver else "Order"))
+		a._bubble(a.location_point(point,Vector2.ZERO),"blue",nearby(a)==("Deliver" if deliver else "Order"),deliver)
 
 func interact(g, choice: String) -> void:
 	if choice=="Deliver":

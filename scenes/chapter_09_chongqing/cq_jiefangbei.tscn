@@ -313,6 +313,9 @@ metadata/local_resident = "Li Yu"
 polygon = PackedVector2Array(-11,-2,-7,-4,6,-4,11,-1,9,2,-8,2)
 color = Color(0.13,0.16,0.20,0.32)
 
+[node name="SpeechOrigin" type="Marker2D" parent="NPCs/Child"]
+position = Vector2(10, -40)
+
 [node name="Sprite" type="Sprite2D" parent="NPCs/Child"]
 position = Vector2(0,-27)
 scale = Vector2(0.5625,0.5625)

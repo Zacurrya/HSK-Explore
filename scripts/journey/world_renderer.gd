@@ -423,7 +423,7 @@ func _draw() -> void:
 		elif room=="hotel_room" and phone_ringing:
 			point = Vector2(208,115)
 		if not is_instance_valid(locations) or locations.story_bubble(room,day.stage)==null:
-			_bubble(point,"orange",active_encounter<0)
+			_bubble(point,"orange",active_encounter<0,not (room=="hotel_room" and phone_ringing))
 	if not show_prompts:
 		return
 	for index in encounters.size():
@@ -435,8 +435,11 @@ func _draw() -> void:
 			if (Vector2(x,item.y).distance_to(feet)<100 if room=="S05" else absf(x-feet.x)<380):
 				_bubble(Vector2(x,item.y-58),item.type,index==active_encounter)
 
-func _bubble(at: Vector2, kind: String, active: bool) -> void:
-	draw_bubble(self,at,kind,active)
+func _bubble(at: Vector2, kind: String, active: bool, speaker := true) -> void:
+	# Legacy draw-only speakers lack a node. Props and the HUD legend keep their authored centre.
+	const Attachment := preload("res://scripts/characters/speech_attachment.gd")
+	var offset: Vector2 = Attachment.ABOVE_RIGHT + Attachment.LEGACY_ORIGIN if speaker else Vector2.ZERO
+	draw_bubble(self,at+offset,kind,active)
 
 static func draw_bubble(canvas: CanvasItem, at: Vector2, kind: String, active := true) -> void:
 	var point := at.round()

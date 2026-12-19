@@ -1,6 +1,6 @@
 @tool
 extends Node2D
-## Saved visual and interaction anchor; drag this scene onto an NPC or prop.
+## Fixed gameplay anchor. Only the Artwork child follows the speaker's head.
 @export_enum("white","blue","orange") var kind: String = "white":
 	set(value):
 		kind = value
@@ -30,24 +30,24 @@ func _ready() -> void:
 		hide()
 
 func _refresh() -> void:
-	var fill := get_node_or_null("Fill") as Polygon2D
+	var fill := get_node_or_null("Artwork/Ink/Fill") as Polygon2D
 	if fill != null:
 		fill.color = COLORS.get(kind,Color.WHITE)
-		var label := get_node_or_null("LearningCount") as Label
+		var label := get_node_or_null("Artwork/LearningCount") as Label
 		var numbered := not _learning_count.is_empty() and vocabulary_word.is_empty()
 		var wide := numbered and _learning_count.length() >= 2 and not _learning_count.is_valid_int()
-		var wide_fill := get_node_or_null("WideFill") as Polygon2D
+		var wide_fill := get_node_or_null("Artwork/Ink/WideFill") as Polygon2D
 		if wide_fill:
 			wide_fill.color = fill.color
 			wide_fill.visible = wide
-			get_node("WideOutline").visible = wide
+			get_node("Artwork/Ink/WideOutline").visible = wide
 		if label:
 			label.text = _learning_count
 			label.visible = numbered
 		for part in ["Dot1","Dot2","Dot3"]:
-			get_node(part).visible = vocabulary_word.is_empty() and not numbered
+			get_node("Artwork/Ink/"+part).visible = vocabulary_word.is_empty() and not numbered
 		for part in ["Fill","Outline"]:
-			get_node(part).visible = vocabulary_word.is_empty() and not wide
+			get_node("Artwork/Ink/"+part).visible = vocabulary_word.is_empty() and not wide
 		queue_redraw()
 
 func set_prompt(enabled: bool, active := true, color_kind := "") -> void:
