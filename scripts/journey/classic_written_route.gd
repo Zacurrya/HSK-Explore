@@ -5,6 +5,10 @@ static var index:Dictionary={}
 static var contacts:Dictionary={}
 static var contexts:Dictionary={}
 static var terms:Dictionary={}
+static var story:Dictionary={}
+static var examples:Dictionary={}
+static var assemble:Array=[]
+static var tips:Dictionary={}
 static var radicals:Dictionary={}
 static var contrasts:Dictionary={}
 static var word_forms:Array[String]=[]
@@ -15,6 +19,11 @@ static func load_data() -> void:
 	index=JSON.parse_string(FileAccess.get_file_as_string(DIR+"written_index.json"))
 	var plan:Dictionary=JSON.parse_string(FileAccess.get_file_as_string(DIR+"road_plan.json"))
 	contacts=plan.contacts;contexts=plan.glyph_contexts
+	for stop in JSON.parse_string(FileAccess.get_file_as_string(DIR+"early_walk.json")):
+		story[stop.id]=stop
+	tips=JSON.parse_string(FileAccess.get_file_as_string(DIR+"reading_tips.json"))
+	assemble=JSON.parse_string(FileAccess.get_file_as_string(DIR+"word_assembly.json"))
+	examples=JSON.parse_string(FileAccess.get_file_as_string(DIR+"reading_examples.json"))
 	contrasts=JSON.parse_string(FileAccess.get_file_as_string(DIR+"shape_contrasts.json"))
 	radicals=JSON.parse_string(FileAccess.get_file_as_string(DIR+"radical_teaching.json"))
 	terms=JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/road_residents/words.json"))
@@ -27,14 +36,14 @@ static func load_data() -> void:
 static func tasks_for(id:String) -> Array:
 	load_data()
 	var out:Array=[]
-	var contact:Dictionary=contacts.get(id,{})
+	var contact:Dictionary=story.get(id,contacts.get(id,{}))
 	for kind in ["study","review"]:
 		for key in contact.get(kind,[]):out.append([kind,key])
 	return out
 
 static func contact_done(book,id:String) -> bool:
 	load_data()
-	var contact:Dictionary=contacts.get(id,{})
+	var contact:Dictionary=story.get(id,contacts.get(id,{}))
 	for key in contact.get("study",[]):
 		if not book.written_studied(key):return false
 	for key in contact.get("review",[]):

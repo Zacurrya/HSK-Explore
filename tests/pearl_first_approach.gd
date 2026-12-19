@@ -2,6 +2,7 @@ extends SceneTree
 ## PUDONG_TEST=1 and fresh XDG_DATA_HOME. Exercise both the story and the
 ## actual Scene Preview entry without changing the authored Gate 1 film.
 const FILMS := preload("res://scripts/journey/landmark_arrivals.gd")
+const WrittenDriver := preload("res://tests/helpers/road_resident_driver.gd")
 const GUIDE := "lujiazui_tower"
 const STREET := "pearl_plaza_return"
 const ROOM := "day_pearl_forecourt"
@@ -52,6 +53,58 @@ func touch_walk(target: Vector2, tap_at := Vector2.ZERO) -> void:
 		if game.art.feet.distance_to(target)<6.0:
 			break
 	assert(game.art.feet.distance_to(target)<6.0,str([game.art.room,game.art.feet,target]))
+
+func finish_guide_lesson() -> void:
+	var used_builder := false
+	for _frame in 120:
+		await process_frame
+		if game.walking:
+			break
+		assert(not is_instance_valid(game.chapter.station_arrival_view))
+		if WrittenDriver.answer_early_if_open(game):continue
+		if game.ui.has_node("Slot0") and not used_builder:
+			for word in ["东方明珠塔","在","这边"]:
+				game._append_tile(word)
+			game._submit_sentence()
+			used_builder = true
+			continue
+		for button in game.ui.find_children("*","Button",true,false):
+			if button.is_visible_in_tree() and not button.disabled and button.text=="Continue":
+				button.pressed.emit()
+				break
+	assert(used_builder and game.walking and game.chapter.stage==STREET)
+
+func follow_approach() -> void:
+	assert(game.chapter.stage==STREET and game.art.room=="day_lujiazui")
+	var edge: Marker2D = game.art.locations.current.get_node("Exits/PlazaWalk")
+	assert(game.chapter.walking_objective() and not game._near())
+	assert(edge.position==Vector2(game.current.x,game.current.y))
+	if not mobile:
+		# Walk along the plaza pavement, then up the path using actual direction inputs.
+		Input.action_press("ui_right")
+		for _tick in 160:
+			if game.art.feet.x>=edge.position.x-2:break
+			game._process(1.0/60.0)
+		Input.action_release("ui_right")
+		Input.action_press("ui_up")
+		for _tick in 150:
+			game._process(1.0/60.0)
+			if not game.walking:break
+		Input.action_release("ui_up")
+		assert(not game.walking and game.art.feet.distance_to(edge.position)<25.0)
+		return
+	game.art._process(0)
+	var tap := InputEventScreenTouch.new()
+	tap.pressed=true
+	tap.position=root.get_final_transform()*(edge.position-Vector2(game.art.scroll(),game.art.vertical_scroll()))
+	root.push_input(tap)
+	tap.pressed=false
+	root.push_input(tap)
+	assert(not game.art.day.walks.path.is_empty())
+	for _tick in 600:
+		game._process(1.0/60.0)
+		if not game.walking:break
+	assert(not game.walking and game.art.feet.distance_to(edge.position)<25.0)
 
 func take_action() -> void:
 	if mobile:
@@ -125,8 +178,7 @@ func back_to_street() -> void:
 	assert(game.art.room=="day_lujiazui" and game.art.feet==Vector2(949,296))
 	assert(not game.art.locations.current.has_node("Environment/LujiazuiPlaza/District/GateOne"))
 	await capture("back")
-	touch_walk(Vector2(949,240))
-	take_action()
+	follow_approach()
 	await wait_stage(COURT)
 	assert(game.art.room==ROOM and game.art.feet==Vector2(384,329))
 	assert(not is_instance_valid(game.chapter.station_arrival_view))
@@ -196,6 +248,9 @@ func original_film() -> void:
 	assert(absf(top.x-entry.x)<1.0)
 	assert(view.get_node("View/Viewport/Rig/OrientalPearl").scene_file_path.ends_with("oriental_pearl.glb"))
 	assert(view.get_node("View/Viewport/Rig/GateOne/ApproachCentre") is Marker3D)
+	var foreground: Node3D = view.get_node("View/Viewport/Rig/Forecourt/PlazaLife")
+	assert(foreground.get_node("PostcardCart").texture.resource_path.ends_with("/book_cart.png"))
+	assert(foreground.get_node("PostcardSeller").region_rect==Rect2(0,672,64,96))
 
 func film_frame() -> void:
 	if not OS.has_environment("SNAP"):
@@ -205,12 +260,14 @@ func film_frame() -> void:
 	shot.clock = 0.0
 	shot._process(0.46)
 	await capture("film")
+	shot._process(3.18)
+	await capture("spire")
 
 func _test() -> void:
 	if OS.get_environment("PUDONG_TEST")!="1" or FileAccess.file_exists(SAVE):
 		quit(2)
 		return
-	assert(FILMS.film_for(GUIDE,COURT)!=null)
+	assert(FILMS.film_for(STREET,COURT)!=null and FILMS.film_for(GUIDE,COURT)==null)
 	assert(FILMS.film_for(GUIDE,LOBBY)==null and FILMS.film_for(COURT,LOBBY)==null)
 	assert(FILMS.seen_key(COURT)==LOBBY)
 	game=load("res://scenes/shared/journey.tscn").instantiate()
@@ -220,6 +277,8 @@ func _test() -> void:
 	game.stop=game.book.route.stops.size()
 	game.chapter.game=game
 	game.chapter.active=true
+	game.book.learn("在")
+	game.book.learn("这边") # Both are encountered before the guide on the campaign route.
 	game.chapter.enter(GUIDE)
 	var art = game.art
 	var plaza: Node2D = art.locations.current.get_node("Environment/LujiazuiPlaza")
@@ -227,13 +286,20 @@ func _test() -> void:
 	assert(not art.locations.current.has_node("Objectives/"+COURT))
 	var guide := Vector2(game.current.x,game.current.y)
 	assert(guide==Vector2(851,299))
+	assert(not game.chapter.walk_through(Vector2(949,256),Vector2(949,246)),
+		"Crossing before the guide must not skip the lesson")
+	assert(game.chapter.stage==GUIDE and not is_instance_valid(game.chapter.station_arrival_view))
 	assert(game.chapter.data.beats[0]==["words","东方明珠塔"])
 	art.feet=art.location_point("SpawnPoints/TaxiDropOff",Vector2.ZERO)
 	assert(art.feet==Vector2(898,290))
 	touch_walk(guide)
 	key(KEY_E)
 	assert(not game.walking and game.chapter.stage==GUIDE)
-	game.chapter.advance() # Advance the unchanged guide lesson, not the entrance.
+	var before_talk:Vector2 = art.feet
+	await finish_guide_lesson()
+	assert(art.feet==before_talk and not is_instance_valid(game.chapter.station_arrival_view))
+	await capture("approach")
+	follow_approach()
 	await process_frame
 	original_film()
 	await film_frame()
@@ -262,6 +328,8 @@ func _test() -> void:
 	art.feet=guide
 	game.book.file.set_value("cinematics_seen",LOBBY,false)
 	game.chapter.advance()
+	assert(game.chapter.stage==STREET)
+	follow_approach()
 	original_film()
 	Engine.time_scale=6.0
 	await wait_stage(COURT)
@@ -279,7 +347,7 @@ func _test() -> void:
 	root.content_scale_mode=Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
 	root.content_scale_aspect=Window.CONTENT_SCALE_ASPECT_IGNORE
 	root.content_scale_stretch=Window.CONTENT_SCALE_STRETCH_FRACTIONAL
-	root.size=Vector2i(960,432)
+	root.size=Vector2i(844,390)
 	game=load("res://scenes/shared/journey.tscn").instantiate()
 	game.preview_entry=["Oriental Pearl entrance","chapter",COURT]
 	root.add_child(game)
@@ -305,5 +373,5 @@ func _test() -> void:
 	game._clear()
 	game.queue_free()
 	await create_timer(1.4).timeout
-	print("Gate 1: original film, dedicated forecourt after skip or natural finish, deliberate courtyard entry, original lobby spawn, real exit/re-entry, preserved ticket lesson and isolated preview save passed.")
+	print("Gate 1: guide keeps your feet in place; only the physical approach triggers the original tower tilt with shared pixel foreground; film, dedicated forecourt after skip or natural finish, deliberate courtyard entry, original lobby spawn, real exit/re-entry, preserved ticket lesson and isolated preview save passed.")
 	quit()

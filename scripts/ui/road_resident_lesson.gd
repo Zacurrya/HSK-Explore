@@ -103,7 +103,8 @@ func _model() -> void:
 	_clear()
 	var next:=_quiz_next
 	if not String(frame.rule).is_empty():
-		next=cards._note.bind("",frame.rule,_quiz_next)
+		var worked_example:Array=["".join(frame.model),_reading_for(frame.model),frame.gloss]
+		next=cards._note.bind("Grammar in use",frame.rule,_quiz_next,"Continue",PAPER,[],Callable(),worked_example)
 	LessonCards.present_dialogue(self,item.speaker if frame.id==item.id else "Travel notes · "+frame.speaker,
 		frame.model,{"line":"".join(frame.model)},frame.get("literal",""),frame.gloss,next,book.words)
 

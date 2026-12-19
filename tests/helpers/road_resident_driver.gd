@@ -95,3 +95,9 @@ static func do_activity(game) -> void:
 				activity.action.pressed.emit()
 				activity._process(1.65)
 				activity.action.pressed.emit()
+
+static func answer_early_if_open(game) -> bool:
+	for child in game.get_children():
+		if child.get_script()==preload("res://scripts/ui/early_written_lesson.gd") and not child.is_queued_for_deletion():
+			return answer_written(child)
+	return false

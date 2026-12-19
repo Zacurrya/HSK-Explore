@@ -17,7 +17,7 @@ func _press(label: String) -> void:
 
 func _find_button(parent: Node, label: String) -> Button:
 	for child in parent.get_children():
-		if child is Button and (child.text == label or child.name == label):
+		if child is Button and (child.text == label or child.name == label or child.accessibility_name == label):
 			return child
 		var nested := _find_button(child,label)
 		if nested:
@@ -84,7 +84,7 @@ func _run() -> void:
 	var lesson_font := preload("res://assets/art/ui/fonts/noto_sc.otf")
 	for glyph in "āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ上海磁浮行李提取哪儿您":
 		assert(lesson_font.has_char(glyph.unicode_at(0)), "Missing glyph: "+glyph)
-	var art := preload("res://scripts/journey/world_renderer.gd")
+	var art = load("res://scripts/journey/world_renderer.gd")
 	assert(art.BAYS.get_size()==Vector2(640,6*160))
 	assert(art.PORTAL.get_size()==Vector2(128,192))
 	assert(art.RAIL_VIEW.get_width()==640)
@@ -365,6 +365,8 @@ func _onward() -> void:
 	while turns<1500:
 		turns += 1
 		await process_frame
+		if preload("res://tests/helpers/road_resident_driver.gd").answer_early_if_open(game):
+			continue
 		if game.fade.busy:
 			continue
 		assert(game.words_since_recall.size()<=3)
@@ -463,4 +465,4 @@ func _onward() -> void:
 				selected=found
 				break
 		selected.pressed.emit()
-	assert(false,"Journey did not reach the hotel after the shop")
+	assert(false,"Journey stopped: "+str([game.current.source, game.art.room, game.walking, game.answer, game.ui.find_children("*","Button",true,false).map(func(b):return b.text)]))

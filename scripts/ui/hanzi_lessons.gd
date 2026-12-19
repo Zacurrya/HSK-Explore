@@ -173,23 +173,51 @@ func menu(game, exit: Callable = Callable()) -> void:
 
 func _aid_button(game, card: Control, item: Dictionary, back: Callable) -> void:
 	var character: String = item.get("mnemonic", item.answer)
-	if not Mnemonics.lookup(character).is_empty():
-		var button: Button = card.get_node("Aid")
-		button.text = "Picture clue"
-		button.show()
-		button.pressed.connect(_aid.bind(game, character, back), CONNECT_ONE_SHOT)
+	picture_clues(game, card, [character], back)
 
-func _aid(game, character: String, back: Callable) -> void:
+## Only teaching/reveal callers expose this. No question renderer calls it.
+## Compound words are inspected by exact written form, never by the word icon.
+func picture_clues(game, card: Control, samples: Array, back: Callable, radical_context := false) -> void:
+	var forms: Array[String] = []
+	for sample in samples:
+		for character in str(sample):
+			if not forms.has(character) and not Mnemonics.lookup(character).is_empty():
+				forms.append(character)
+	if forms.is_empty():
+		return
+	# Family study can inspect the sister's two anchors without teaching new
+	# vocabulary or crediting its component "not yet" as a required word.
+	for primary in forms.duplicate():
+		for anchor in Mnemonics.lookup(primary).get("inspect_also", []):
+			if anchor not in forms and not Mnemonics.lookup(anchor).is_empty():
+				forms.append(anchor)
+	var button: Button = card.get_node("Aid")
+	button.text = "Picture clue"
+	button.show()
+	button.pressed.connect(_picture.bind(game, forms, 0, back, radical_context), CONNECT_ONE_SHOT)
+
+func _picture(game, forms: Array[String], at: int, back: Callable, radical_context: bool) -> void:
+	var character := forms[at]
 	var info := Mnemonics.lookup(character)
-	var card := _card(game, info.get("title", "Picture clue"), String(info.get("cue", "A picture to help remember the shape.")) + "\n" + Mnemonics.label())
+	var card := _card(game, info.title, info.cue)
+	var disclaimer: Label = card.get_node("MemoryDisclaimer")
+	disclaimer.text = "Memory aid, not history"
+	disclaimer.accessibility_name = Mnemonics.label()
+	disclaimer.show()
 	var art: TextureRect = card.get_node("MemoryArt")
 	var glyph: TextureRect = card.get_node("MemoryGlyph")
+	var reading: Label = card.get_node("MemoryPinyin")
 	art.texture = Mnemonics.texture(character)
 	glyph.texture = Mnemonics.texture(character, false)
-	art.accessibility_name = info.get("alt", "")
+	art.accessibility_name = info.alt
+	glyph.accessibility_name = character + ": " + str(info.meaning)
 	art.show()
 	glyph.show()
+	reading.text = "" if radical_context else str(info.pinyin)
+	reading.visible = not reading.text.is_empty()
 	_back(card, "Back", back)
+	if at + 1 < forms.size():
+		_footer(card, "Next picture", _picture.bind(game, forms, at + 1, back, radical_context), false)
 	card.get_node("Alternate").grab_focus()
 
 func _studied(game) -> Array[String]:

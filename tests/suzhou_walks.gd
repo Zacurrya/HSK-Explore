@@ -231,7 +231,7 @@ func _arrival() -> void:
 	await create_timer(.85).timeout
 	assert(route.stage=="suzhou_station" and g.art.feet==Vector2(557,263))
 	g._phone()
-	_press("Luggage locker · A12")
+	_press("Locker A12")
 	root.gui_get_focus_owner().text_submitted.emit(pin)
 	_press("Continue")
 	assert(g.art.picked and not route.suzhou.visited("stored"))

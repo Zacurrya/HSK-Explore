@@ -64,6 +64,10 @@ func solve(panel) -> bool:
 					check(panel.book.written_passed(key) and panel.book.file.get_value(panel.book.WRITTEN_FIRST,key,true)==false,"Retry didn't keep the first written miss")
 					written_first_wrong=true
 				elif not preload("res://tests/helpers/road_resident_driver.gd").answer_written(panel):return check(false,"Unplayable written card "+panel.page)
+			"listening":
+				var audio=panel.ui.get_node_or_null("ListeningVoice")
+				var choice:String=preload("res://scripts/ui/listening_card.gd").find_question(audio.get_meta("question_id")).answer if audio else "Continue"
+				if not check(press(panel,choice),"No playable listening option"):return false
 			"reply_context":
 				var prior_attempts:int=panel.book.attempts
 				var labels=panel.body.find_children("*","Label",true,false).map(func(l):return l.text)

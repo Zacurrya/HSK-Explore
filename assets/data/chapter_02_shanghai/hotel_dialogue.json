@@ -16,10 +16,25 @@
   "night_repeat_question_text_2": "nǐ è ma _ nǐ kě ma _",
   "night_repeat_question_text_3": "You · hungry · question?   You · thirsty · question?",
   "night_repeat_question_text_4": "Are you hungry? Are you thirsty?",
-  "night_water_recall_text_1": "水",
-  "night_water_recall_text_2": "Type the Mandarin word for ‘water’, not a sentence.",
-  "night_hungry_reply_text_1": "饿",
-  "night_hungry_reply_text_2": "Type the Mandarin adjective ‘hungry’.",
+  "drink_request_model": [
+    ["say", "RECEPTION", "There’s tea in the lobby. If you’d like some, put who wants it first, then ‘want’, then the drink."],
+    ["words", "我", "要", "茶"],
+    ["line", "YOU", ["我", "要", "茶"], "I · want · tea", "I want tea."],
+    ["order", "I want tea.", ["我", "要", "茶"], "要"]
+  ],
+  "drink_request_legacy_model": [
+    ["say", "ROOM SERVICE", "To tell me what you’d like, say who wants it, then ‘want’, then the drink. Here’s how you’d ask for tea."],
+    ["words", "我", "要", "茶"],
+    ["line", "EXAMPLE", ["我", "要", "茶"], "I · want · tea", "I want tea."],
+    ["order", "I want tea.", ["我", "要", "茶"], "要"]
+  ],
+  "phone_request_question": [
+    ["line", "ROOM SERVICE", ["你", "要", "什么", "？"], "you · want · what?", "What would you like?"]
+  ],
+  "phone_request_context": "Water would be nice after the flight. I’ll tell her what I’d like.",
+  "phone_request_answer": [
+    ["compose", "I want water.", ["我", "要", "水"], "水", [["我", "要", "水", "谢谢"], ["我", "想", "要", "水"], ["我", "想", "喝", "水"]]]
+  ],
   "night_possessive_text_1": "Fill the blank: ‘your fridge’.",
   "night_possessive_text_2": "你＿冰箱",
   "night_possessive_text_3": "nǐ _ bīng xiāng",
@@ -127,7 +142,8 @@
       ],
       "多少",
       []
-    ]
+    ],
+    ["reading_stop", "ink.night_shop_price_model"]
   ],
   "night_shop_order_model": [
     [
@@ -198,7 +214,8 @@
       ],
       "I · hungry · changed state",
       "I'm hungry now."
-    ]
+    ],
+    ["reading_stop", "ink.night_hunger_model"]
   ],
   "hotel_welcome_review": [
     [
@@ -225,7 +242,8 @@
       ],
       "welcome",
       "Welcome!"
-    ]
+    ],
+    ["reading_stop", "ink.hotel_welcome_review"]
   ],
   "night_apology_lesson": [
     [
@@ -241,7 +259,8 @@
       ],
       "apology",
       "I'm sorry."
-    ]
+    ],
+    ["reading_stop", "ink.night_apology_lesson"]
   ],
   "night_water_shelf": [
     [
@@ -259,7 +278,8 @@
       ],
       "five · yuan",
       "Five yuan."
-    ]
+    ],
+    ["reading_stop", "ink.night_water_shelf"]
   ],
   "night_basket_total": [
     [

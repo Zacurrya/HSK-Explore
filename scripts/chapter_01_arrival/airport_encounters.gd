@@ -179,7 +179,7 @@ func _bag_man_answer(correct: bool) -> void:
 	if not correct:
 		game._note("ELDERLY MAN",content["bag_man_answer_text_1"],_bag_man_recall,"Try again")
 		return
-	game._note("",content["bag_man_answer_text_2"],game._next_stop)
+	game._note("",content["bag_man_answer_text_2"],game.chapter.run.bind(content.baggage_tag_reading,0,game._next_stop))
 
 func _bag_reply_words() -> void:
 	game.lessons.start(game,"point",_bag_reply)

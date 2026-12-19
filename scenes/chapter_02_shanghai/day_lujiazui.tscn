@@ -132,6 +132,10 @@ position = Vector2(1050, 280)
 
 [node name="Exits" type="Node2D" parent="." unique_id=1284125768]
 
+[node name="PlazaWalk" type="Marker2D" parent="Exits"]
+position = Vector2(949, 240)
+metadata/walk_through_size = Vector2(42, 22)
+
 [node name="OfficeWorker" type="Node2D" parent="NPCs"]
 position = Vector2(630, 265)
 metadata/dialogue_id = "shanghai.fact.lujiazui"
@@ -152,9 +156,6 @@ room_keys = PackedStringArray("day_lujiazui")
 
 [node name="lujiazui_tower" type="Marker2D" parent="Objectives"]
 position = Vector2(851, 299)
-
-[node name="pearl_plaza_return" type="Marker2D" parent="Objectives"]
-position = Vector2(949, 240)
 
 [node name="pearl_plaza_return" type="Marker2D" parent="SpawnPoints"]
 position = Vector2(949, 296)

@@ -6,24 +6,25 @@ Optional illustrated overlays for a written-form teaching or review **reveal**. 
 
 Read `assets/data/hanzi_mnemonics.json` by exact Unicode character. `女` and `人` are separate keys; `人`, `亻` and `入` are not aliases. Unsupported keys return nothing, so keep the normal text. An asset match does not mean the learner has seen or learned the character. `亻` and `氵` are supported only as component shapes, with no standalone pinyin or audio label.
 
-Place the optional *art* region behind the *glyph* region in the same destination rect. Use nearest texture filtering for both. The glyph overlay uses bundled SC Fusion Pixel, the same font as the annotation renderer. Its cream stroke with a dark rim stays visible above the artwork. The 96 px tiles use a 48 px logical grid. At 640×360, 48 px or 96 px gives a clean integer-scale image; keep live pinyin above the Hanzi and label the image as a memory picture. Use `cue` for a short text alternative or `alt` for an explicit visual description. Don't duplicate both in a small card.
+The existing HanziCard places the illustration beside (not on top of) the genuine Fusion Pixel glyph. Show tone-marked pinyin above the character on word study; omit it for radical/component comparisons. Keep the mnemonic disclaimer secondary. `cue` is the teaching text, `alt` the screen-reader equivalent. A missing illustration never uses a generic word icon as a character mnemonic.
 
-The helper `scripts/ui/hanzi_mnemonics.gd` exposes `lookup(character)`, `label()`, and `texture(character, illustrated)`. Both textures use the same cell: `true` is the artwork, `false` the glyph. The base game does not require the helper to play or render ordinary text.
+`scripts/ui/hanzi_mnemonics.gd` exposes exact lookup and aligned artwork/glyph atlas regions. A word, e.g. 妈妈, yields **one** clue for each distinct illustrated character. Picture clue is an optional aid on the shared teaching card, not optional curriculum credit. Back restores the original word and its callback. Bare recognition never shows a picture. The travel notebook unlocks shapes only for words in the player's personal record.
 
-## Atlas and coverage
+## Authored artwork and honest coverage
 
-Read across each row of the atlas, cell dimensions 96×96. The JSON is authoritative for exact codepoints and integer crop regions.
+The original 16 drawings retain their exact atlas coordinates and pixels. This pass adds 26 distinct paintings including a sapling for 未, the younger sister beside it for 妹, a hand shading an eye for 看, a mouth inside a door for 问 and the head-to-head 上/下 orientation contrast. 妹 is a real supplementary target in the Golden Whip Stream encounter; 未 is an **optional picture anchor only**, never extra HSK or spoken credit. The original dancing woman and walker remain. The pictures are modern aids, not historical or moral explanations.
 
-| Row | A | B | C | D |
-| --- | --- | --- | --- | --- |
-| 0 | 女 U+5973 | 人 U+4EBA | 大 U+5927 | 小 U+5C0F |
-| 1 | 木 U+6728 | 山 U+5C71 | 水 U+6C34 | 火 U+706B |
-| 2 | 日 U+65E5 | 月 U+6708 | 口 U+53E3 | 亻 U+4EBB |
-| 3 | 氵 U+6C35 | 中 U+4E2D | 入 U+5165 | 明 U+660E |
+In [CUHK’s dictionary entry for 妹](https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=%E5%A6%B9), 女 supplies the semantic category and 未 is the historical sound component. Treating 未 as a growing shoot and 女 as a dancer is a memory story, **not** the definition or etymology of “younger sister”. Compare the upper and lower bars of [未](https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=%E6%9C%AA). [看](https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=%E7%9C%8B) combines hand and eye; the illustrated lookout is original. For [問 / simplified 问](https://humanum.arts.cuhk.edu.hk/Lexis/lexi-mf/search.php?word=%E5%95%8F), the doorway is an image of the modern surrounding component, not a proposed semantic origin. No picture is copied or traced from an app.
 
-Prioritised forms reused by the existing written lessons: person, water, mouth, fire, wood, woman, centre, sun and entrance. Added early contrasts and recurring components: 大/小, 山, 月, 明, and the narrow forms 亻/氵. These illustrations teach recognition of the present-day form, not stroke order. Prioritise new entries only for a taught word or recurring component (e.g. 看/目, 茶/艹, 问/门, or 上/下). Choose one feature that distinguishes the target, use a short cue and add a separate atlas region. A generic vocabulary icon without a visible link to the shape is not a written-form picture.
+[Exact-codepoint inventory](HANZI_PICTURE_INVENTORY.tsv) is computed from the 150 printed headwords, actual notebook shapes, explicit Hanzi examples, dictionary radicals and the runtime vocabulary registry. Its `sources` column lists overlaps. `dictionary_only` means available as a vocabulary entry, **not** necessarily taught on a playable route. It is never a writing target by implication. Unillustrated forms are explicitly **pending**, including the bulk of the classic set. Look up the live counts, validate nonempty unique cells, or update the inventory:
 
-Generate the cells and the catalog together with `python tools/draw_hanzi_mnemonics.py --replace` (Pillow). Append new slots to the source list to preserve existing coordinates. Check the rendered art in Godot and run `godot --headless --script tests/hanzi_mnemonic_assets.gd`.
+```sh
+python tools/draw_hanzi_mnemonics.py --replace
+python tools/audit_hanzi_picture_coverage.py --write
+python tools/audit_hanzi_picture_coverage.py
+```
+
+Extend the original native pixel-art plates in `tools/hanzi_picture_studies.py` with a specific stroke/component story, exact form reference, English alternative and original painted silhouettes. Reference modern component geometry; do not guess historical roles. Append entries to preserve stable regions. Each 96×96 atlas cell is painted on a 48 px logical grid; exact glyphs come from the same bundled SC font as Ruby. Artwork and glyph remain separate. Test with `tests/hanzi_mnemonic_assets.gd`, `tests/hanzi_picture_clues.gd` and `tests/hanzi_practice_path.gd`; the latter two take an isolated PUDONG_TEST save and support rendered keyboard or simulated-touch evidence. These picture studies do not certify stroke order or pronunciation of untaught words.
 
 ## Form references, not art sources
 

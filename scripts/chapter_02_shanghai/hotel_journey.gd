@@ -1,6 +1,7 @@
 extends RefCounted
 ## hotel journey: feature logic; Journey retains session and UI ownership.
 var game
+const REQUEST_PRACTICE := ["我","要","茶"]
 const SentenceInput := preload("res://scripts/ui/sentence_input.gd")
 var content: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/chapter_02_shanghai/hotel_dialogue.json"))
 
@@ -24,9 +25,16 @@ func _set_lobby() -> void:
 func _hotel() -> void:
 	if not game.book.file.get_value("book","checked_in",false):
 		game.chapter.game = game
-		game.chapter.run(content.hotel_welcome_review,0,_hotel_checked_in)
+		game.chapter.run(content.hotel_welcome_review,0,_practice_request.bind(_hotel_checked_in))
 		return
 	_hotel_checked_in()
+
+func _practice_request(done: Callable, legacy := false) -> void:
+	if game.book.sentence_practised(REQUEST_PRACTICE) and game.book.records.has_all(REQUEST_PRACTICE):
+		done.call()
+		return
+	game.chapter.game = game
+	game.chapter.run(content.drink_request_legacy_model if legacy else content.drink_request_model,0,done)
 
 func _hotel_checked_in() -> void:
 	game.book.file.set_value("book","checked_in",true)
@@ -131,10 +139,33 @@ func _night_repeat_question() -> void:
 	game._button("Continue",Rect2(394,299,174,30),_night_water_recall,true)
 
 func _night_water_recall() -> void:
-	game._recall(content["night_water_recall_text_1"],content["night_water_recall_text_2"],_night_hungry_reply)
+	# Saves from before check-in taught this request must see the same
+	# guided pattern before answering the phone independently.
+	_practice_request(_night_request_water_vocabulary,true)
+
+func _night_request_water_vocabulary() -> void:
+	game._queue_vocab(["水"],0,_night_request_question)
+
+func _night_request_question() -> void:
+	var line: Array = content.phone_request_question[0]
+	var words: Array = line[2].slice(0,-1)
+	if game.book.records.has_all(words):
+		game.chapter.game = game
+		game.chapter.run(content.phone_request_question,0,_night_request_context)
+	else:
+		# The question's Mandarin is not a hidden prerequisite to producing
+		# the already-modelled pattern, especially on a resumed save.
+		game._note("ROOM SERVICE",line[4],_night_request_context)
+
+func _night_request_context() -> void:
+	game._note("",content.phone_request_context,_night_request_response,"Continue",game.THOUGHT)
+
+func _night_request_response() -> void:
+	game.chapter.game = game
+	game.chapter.run(content.phone_request_answer,0,_night_hungry_reply)
 
 func _night_hungry_reply() -> void:
-	game._recall(content["night_hungry_reply_text_1"],content["night_hungry_reply_text_2"],_night_fridge_sentence)
+	_night_fridge_sentence()
 
 # Compatibility entry point; tea is introduced at the actual minibar now.
 func _night_tea_and() -> void:

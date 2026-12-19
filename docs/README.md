@@ -9,7 +9,7 @@ Design and process documents for HSK Explore. The two files that agents and cont
 | `NPC_DIALOGUE_ARCHITECTURE.md` | NPC placement, dialogue catalogue, learning tracking and migration status |
 | `SUZHOU.md` | Suzhou research notes, the old town layout and the canal route |
 | `models.md` | World-art rules: scale, framing, lighting and palette |
-| `main_menu_generation.md` | How to regenerate `scenes/ui/main_menu.tscn` from `tools/generate_main_menu.gd` |
+| `main_menu_generation.md` | Historical main-menu generator notes; edit the native scene instead |
 
 `assets/README.md` is the asset library index and lives with the assets it describes.
 
@@ -35,8 +35,8 @@ assets/
   audio/                 # Music, effects, voice
   tilesets/              # Native Godot TileSet resources
   data/                  # Shared curriculum and routes, plus chapter subfolders
-tools/                   # Explicit editor generators and asset utilities
-  recipes/               # Editor-only generation inputs
+tools/                   # Asset utilities, audits and legacy tooling under review
+  recipes/               # Legacy layout inputs; do not use for new design
 tests/                   # Regression and scene-loading tests
 ```
 

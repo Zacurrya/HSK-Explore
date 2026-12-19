@@ -4,12 +4,12 @@
       "dialogue_id": "hangzhou.fact.hangzhou_station.ambient_01",
       "type": "white",
       "speaker": "WEEKEND VISITOR",
-      "room": "hangzhou_station",
+      "room": "west_lake_walk",
       "beats": [
         [
           "say",
           "WEEKEND VISITOR",
-          "I have one afternoon in Hangzhou. I'm going to spend it by the lake instead of trying to see everything."
+          "I've got one afternoon before my train home. I was going to rush round the sights, but look at the water. I think I'll stay here."
         ]
       ]
     },
@@ -17,12 +17,12 @@
       "dialogue_id": "hangzhou.fact.hangzhou_station.ambient_02",
       "type": "white",
       "speaker": "COMMUTER",
-      "room": "hangzhou_station",
+      "room": "hangzhou_guesthouse",
       "beats": [
         [
           "say",
           "COMMUTER",
-          "I take the train here for work. My favourite part of the journey is finally getting a seat."
+          "I take the train to Hangzhou for work. My favourite bit? When somebody gets off and I finally get a seat."
         ]
       ]
     },
@@ -30,12 +30,12 @@
       "dialogue_id": "hangzhou.fact.hangzhou_station.ambient_03",
       "type": "white",
       "speaker": "BAGGAGE TRAVELLER",
-      "room": "hangzhou_station",
+      "room": "hangzhou_guesthouse",
       "beats": [
         [
           "say",
           "BAGGAGE TRAVELLER",
-          "I brought a big suitcase and somehow forgot my umbrella. At least I remembered my ticket."
+          "I lugged my biggest suitcase all the way here. Ticket? Yes. Spare shoes? Two pairs. Umbrella? Still by my front door."
         ]
       ]
     },
@@ -442,6 +442,179 @@
             "茶"
           ],
           "喝"
+        ]
+      ]
+    },
+    {
+      "dialogue_id": "hangzhou.story.station_clerk.01",
+      "type": "blue",
+      "optional_lesson": true,
+      "speaker": "OFF-DUTY CLERK",
+      "room": "hangzhou_guesthouse",
+      "beats": [
+        [
+          "say",
+          "OFF-DUTY CLERK",
+          "Looking for someone? Let me see the stamp in your book. It's a tea leaf. As for who stamped it…"
+        ],
+        [
+          "words",
+          "找",
+          "知道",
+          "那"
+        ],
+        [
+          "line",
+          "OFF-DUTY CLERK",
+          [
+            "我",
+            "不",
+            "知道"
+          ],
+          "I · not · know",
+          "I don’t know."
+        ],
+        [
+          "say",
+          "OFF-DUTY CLERK",
+          "I don't know the answer. But the tea growers might. When you show them the stamp, ask if they know."
+        ],
+        [
+          "compose",
+          "Do you know?",
+          [
+            "你",
+            "知道",
+            "吗"
+          ],
+          "知道"
+        ]
+      ]
+    },
+    {
+      "dialogue_id": "hangzhou.story.station_volunteer.02",
+      "type": "blue",
+      "optional_lesson": true,
+      "speaker": "CANAL VOLUNTEER",
+      "room": "arrival_donghe",
+      "beats": [
+        [
+          "say",
+          "CANAL VOLUNTEER",
+          "I use the cycle rack as a landmark when friends call from the lane. Here, let me show you on the map."
+        ],
+        [
+          "words",
+          "那边",
+          "那里",
+          "这里"
+        ],
+        [
+          "if_known",
+          "车",
+          [
+            [
+              "line",
+              "CANAL VOLUNTEER",
+              [
+                "车",
+                "在",
+                "那边"
+              ],
+              "vehicle · at · that side",
+              "The vehicle is over there."
+            ]
+          ]
+        ],
+        [
+          "line",
+          "CANAL VOLUNTEER",
+          [
+            "你",
+            "在",
+            "那里"
+          ],
+          "you · at · there",
+          "You are there."
+        ],
+        [
+          "say",
+          "CANAL VOLUNTEER",
+          "Now tap the spot where you're standing. What would you tell a friend who's looking for you?"
+        ],
+        [
+          "compose",
+          "I am here.",
+          [
+            "我",
+            "在",
+            "这里"
+          ],
+          "这里",
+          [
+            [
+              "我",
+              "在",
+              "这儿"
+            ]
+          ]
+        ]
+      ]
+    },
+    {
+      "dialogue_id": "hangzhou.story.map_seller.03",
+      "type": "blue",
+      "optional_lesson": true,
+      "speaker": "TEA WHOLESALER",
+      "room": "longjing_tea_village",
+      "beats": [
+        [
+          "say",
+          "TEA WHOLESALER",
+          "Taking a walking map? Both paths climb the terraces. Where are you headed?"
+        ],
+        [
+          "words",
+          "这儿",
+          "这边",
+          "哪个"
+        ],
+        [
+          "if_known",
+          "哪儿",
+          [
+            [
+              "line",
+              "TEA WHOLESALER",
+              [
+                "你",
+                "要",
+                "去",
+                "哪儿"
+              ],
+              "you · want · go · where",
+              "Where do you want to go?"
+            ]
+          ]
+        ],
+        [
+          "line",
+          "TEA WHOLESALER",
+          [
+            "这边"
+          ],
+          "this side",
+          "This way."
+        ],
+        [
+          "say",
+          "TEA WHOLESALER",
+          "Someone behind you wants the same path. Point them the way I showed you."
+        ],
+        [
+          "recall",
+          "这边",
+          "Translate “this side” into Mandarin (one expression)."
         ]
       ]
     }

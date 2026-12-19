@@ -24,7 +24,7 @@ func shoot(tag:String) -> void:
 
 func button(parent,word:String) -> bool:
 	for b in parent.find_children("*","Button",true,false):
-		if b.is_visible_in_tree() and b.text==word:
+		if b.is_visible_in_tree() and word in [b.text,b.accessibility_name]:
 			b.pressed.emit();return true
 	return false
 

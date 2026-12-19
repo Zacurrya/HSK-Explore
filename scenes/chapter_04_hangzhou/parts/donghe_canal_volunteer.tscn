@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/characters/crowds/local_residents.png" id="LocalCast"]
+[ext_resource type="PackedScene" path="res://scenes/shared/interaction_bubble.tscn" id="TalkBubble"]
+
+[node name="CanalVolunteer" type="Node2D"]
+metadata/dialogue_id = "hangzhou.story.station_volunteer.02"
+metadata/local_resident = "Han Xia"
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(0, -26)
+scale = Vector2(0.546875, 0.546875)
+texture = ExtResource("LocalCast")
+region_enabled = true
+region_rect = Rect2(0, 1344, 64, 96)
+
+[node name="InteractionBubble" parent="." instance=ExtResource("TalkBubble")]
+position = Vector2(0, -63)
+kind = "blue"
+dialogue_id = "hangzhou.story.station_volunteer.02"
+interaction_offset = Vector2(0, 63)
+room_keys = PackedStringArray("arrival_donghe")

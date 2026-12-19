@@ -27,6 +27,7 @@ static func dispatch(game, beat: Array, next: Callable) -> bool:
 					game._queue_vocab([cue.word],0,game._note.bind(beat[1],cue.rule,model))
 					return true
 			Cards.dialogue(game,beat,next)
+		"reading_stop": preload("res://scripts/ui/early_written_lesson.gd").start(game,beat[1],next)
 		"hanzi": game.hanzi.teach(game,beat[1],next)
 		"hanzi_review": game.hanzi.review(game,beat[1],beat[2],next)
 		"hanzi_required": game.hanzi.required_study(game,beat[1],next)

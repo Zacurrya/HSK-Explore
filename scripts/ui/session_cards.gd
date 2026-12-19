@@ -77,7 +77,7 @@ func _picture(texture: Texture2D, at: Vector2) -> TextureRect:
 	game.ui.add_child(view)
 	return view
 
-func _note(title: String, text: String, then: Callable, caption := "Continue", tint := PAPER, highlights: Array = [], on_skip := Callable()) -> void:
+func _note(title: String, text: String, then: Callable, caption := "Continue", tint := PAPER, highlights: Array = [], on_skip := Callable(), example: Array = []) -> void:
 	game._clear()
 	var panel = PanelContainer.new()
 	var style = PixelUI.card()
@@ -115,6 +115,16 @@ func _note(title: String, text: String, then: Callable, caption := "Continue", t
 		label.add_theme_font_size_override("font_size",11 if line==title else 12)
 		label.add_theme_color_override("font_color",MINT if line==title else tint)
 		stack.add_child(label)
+	# An authored grammar rule can keep its worked example beside the explanation.
+	# Other shared notes are exactly as before; this remains the standard note card.
+	if not example.is_empty():
+		stack.add_child(Ruby.new(example[0],example[1],19,11,GOLD))
+		var translation:=Label.new()
+		translation.text=example[2]
+		translation.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+		translation.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+		translation.add_theme_font_size_override("font_size",12)
+		stack.add_child(translation)
 	# Keep history, optional Skip, and Continue in the same flow layout.
 	# Their controls should never depend on the text's resulting card width.
 	var footer := HBoxContainer.new()

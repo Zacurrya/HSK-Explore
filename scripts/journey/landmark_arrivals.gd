@@ -13,7 +13,7 @@ static func film_for(from: String, destination: String) -> PackedScene:
 		return PEAK
 	if from in ["road_jingdezhen","arrival_kiln_lane"] and destination=="ceramics_district":
 		return MARKET
-	if from=="lujiazui_tower" and destination=="pearl_gate_approach":
+	if from=="pearl_plaza_return" and destination=="pearl_gate_approach":
 		return PEARL
 	return null
 

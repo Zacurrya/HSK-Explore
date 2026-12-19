@@ -30,6 +30,10 @@ func run() -> void:
 		for stage in data:
 			var route = data[stage]
 			var beats: Array = route if route is Array else (route.get("intro",[])+route.get("beats",[]))
+			# At the arrivals mezzanine, study moved off the old door prompt
+			# and onto a real landing; crossing its marker plays the same beats.
+			if route is Dictionary and route.has("landing_lesson"):
+				beats=beats+route.landing_lesson.beats
 			var shape_count := 0
 			for beat in beats:
 				if not beat is Array or beat.is_empty():

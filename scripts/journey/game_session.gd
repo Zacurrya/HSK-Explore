@@ -629,7 +629,7 @@ func _toggle_phone_sound() -> void:
 	if is_scene_preview():
 		return
 	Sound.toggle()
-	_phone()
+	phone_apps.settings(true)
 
 func _switch_voice(voice: String) -> void:
 	if is_scene_preview():
@@ -640,7 +640,7 @@ func _switch_voice(voice: String) -> void:
 	config.set_value("audio","voice",voices[(voices.find(voice)+1)%voices.size()])
 	if config.save("user://pronunciation.cfg") != OK:
 		push_warning("Could not save pronunciation choice.")
-	_phone()
+	phone_apps.settings()
 
 func _phone_practice() -> void:
 	phone_from_review = true

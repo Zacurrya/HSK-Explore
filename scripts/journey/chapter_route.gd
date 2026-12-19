@@ -230,7 +230,7 @@ func enter(id: String, restoring := false, from_previous := false) -> void:
 	game.current = {"source":"J-"+id,"room":data.room,"objective":data.objective,"x":data.target[0],"y":data.target[1]}
 	if data.has("after_stay") and (a.day.exits.is_empty() or (id=="ceramics_district" and game.book.file.get_value("book","potters_rested",false))):
 		game.current.objective = data.after_stay
-	var target: Vector2 = a.location_point("Objectives/"+id,Vector2(game.current.x,game.current.y))
+	var target: Vector2 = a.location_point(data.get("marker","Objectives/"+id),Vector2(game.current.x,game.current.y))
 	var stage_bubble = a.locations.story_bubble(a.room,id)
 	if stage_bubble != null and stage_bubble.story_stage==id:
 		target = a.locations.dialogue_position(stage_bubble)+stage_bubble.interaction_offset
@@ -624,8 +624,8 @@ func interact() -> void:
 		game._before_exit(noodle_alley.choose.bind(self))
 		return
 	if stage==PEARL_GATE.STREET:
-		# Walk back via the plaza, without replaying the guide's lesson or film.
-		_transition(PEARL_GATE.GATE)
+		# The guide points out the path. Crossing its native threshold, not E,
+		# takes the player to the forecourt.
 		return
 	if stage==PEARL_GATE.GATE:
 		if exit==PEARL_GATE.STREET:

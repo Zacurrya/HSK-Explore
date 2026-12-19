@@ -44,6 +44,8 @@ func _run() -> void:
 	Engine.time_scale=6.0
 	for frame in 5000:
 		await process_frame
+		if preload("res://tests/helpers/road_resident_driver.gd").answer_early_if_open(g):
+			continue
 		if g.fade.busy:
 			continue
 		var stage: String=g.chapter.stage

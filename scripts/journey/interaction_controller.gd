@@ -175,7 +175,7 @@ func _update_interaction() -> void:
 		elif game.chapter.arrival.near_cab(game):verb="Board taxi"
 		elif game.chapter.near_resident():
 			verb=game.chapter.resident.get("verb","Talk") if game.art.feet.distance_to(Vector2(game.current.x,game.current.y))<46 else "Talk"
-		elif game.chapter.CityArrivals.handles(game.chapter):verb=game.chapter.CityArrivals.verb(game.chapter)
+		elif game.chapter.CityArrivals.handles(game.chapter) and nearby_fact.is_empty():verb=game.chapter.CityArrivals.verb(game.chapter)
 		elif game.chapter.active and game.chapter.RainMoped.uses(game.chapter.stage):
 			verb=game.chapter.RainMoped.verb(game.chapter)
 		elif game.chapter.active and game.chapter.stage==game.chapter.RAIN_SHELTER and game.chapter.near_exit()!="":verb="Step outside"
