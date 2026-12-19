@@ -318,6 +318,9 @@ texture = ExtResource("Residents")
 region_enabled = true
 region_rect = Rect2(0, 2400, 64, 96)
 
+[node name="SpeechOrigin" type="Marker2D" parent="NPCs/student_friend"]
+position = Vector2(9, -42)
+
 [node name="InteractionBubble" type="Node2D" parent="NPCs/student_friend" unique_id=302859150 instance=ExtResource("GreyboxBubble")]
 z_index = 30
 position = Vector2(0, -84)
@@ -341,6 +344,9 @@ texture = ExtResource("Residents")
 region_enabled = true
 region_rect = Rect2(0, 2400, 64, 96)
 
+[node name="SpeechOrigin" type="Marker2D" parent="NPCs/ambient_01"]
+position = Vector2(9, -42)
+
 [node name="InteractionBubble" type="Node2D" parent="NPCs/ambient_01" unique_id=1038567759 instance=ExtResource("GreyboxBubble")]
 z_index = 30
 position = Vector2(0, -84)
@@ -362,6 +368,9 @@ scale = Vector2(0.546875, 0.546875)
 texture = ExtResource("Residents")
 region_enabled = true
 region_rect = Rect2(0, 2592, 64, 96)
+
+[node name="SpeechOrigin" type="Marker2D" parent="NPCs/ambient_02"]
+position = Vector2(9, -42)
 
 [node name="InteractionBubble" type="Node2D" parent="NPCs/ambient_02" unique_id=1659781077 instance=ExtResource("GreyboxBubble")]
 z_index = 30
@@ -385,6 +394,9 @@ texture = ExtResource("Residents")
 region_enabled = true
 region_rect = Rect2(0, 2400, 64, 96)
 
+[node name="SpeechOrigin" type="Marker2D" parent="NPCs/ambient_03"]
+position = Vector2(9, -42)
+
 [node name="InteractionBubble" type="Node2D" parent="NPCs/ambient_03" unique_id=1229283021 instance=ExtResource("GreyboxBubble")]
 z_index = 30
 position = Vector2(0, -84)
@@ -401,6 +413,9 @@ metadata/skin_index = 3
 metadata/pace = 34.0
 metadata/lane = Vector2(438, 636)
 metadata/route = PackedVector2Array(916, 456, 916, 618, 939, 618, 939, 456, 916, 456)
+
+[node name="SpeechOrigin" type="Marker2D" parent="NPCs/RidgeTourist"]
+position = Vector2(9, -43)
 
 [node name="InteractionBubble" parent="NPCs/RidgeTourist" instance=ExtResource("GreyboxBubble")]
 position = Vector2(0, -66)

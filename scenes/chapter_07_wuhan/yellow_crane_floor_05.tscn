@@ -490,6 +490,10 @@ position = Vector2(304, 113)
 texture = ExtResource("CraneMedallion")
 centered = false
 
+[node name="RiverView" type="Marker2D" parent="Environment"]
+position = Vector2(487, 92)
+metadata/interaction_radius = 29.0
+
 [node name="NPCs" type="Node2D" parent="." unique_id=828389474]
 y_sort_enabled = true
 
@@ -503,6 +507,9 @@ metadata/locations = PackedStringArray("Tower floor 5")
 position = Vector2(0, -26)
 texture_filter = 1
 texture = ExtResource("MsHe")
+
+[node name="SpeechOrigin" type="Marker2D" parent="NPCs/white_gold_teacher"]
+position = Vector2(9, -42)
 
 [node name="InteractionBubble" type="Node2D" parent="NPCs/white_gold_teacher" unique_id=134078176 instance=ExtResource("GreyboxBubble")]
 z_index = 30
@@ -528,6 +535,9 @@ texture = ExtResource("Residents")
 region_enabled = true
 region_rect = Rect2(0, 2016, 64, 96)
 
+[node name="SpeechOrigin" type="Marker2D" parent="NPCs/ambient_01"]
+position = Vector2(9, -42)
+
 [node name="InteractionBubble" type="Node2D" parent="NPCs/ambient_01" unique_id=209021203 instance=ExtResource("GreyboxBubble")]
 z_index = 30
 position = Vector2(0, -84)
@@ -549,6 +559,9 @@ scale = Vector2(0.546875, 0.546875)
 texture = ExtResource("Residents")
 region_enabled = true
 region_rect = Rect2(0, 2208, 64, 96)
+
+[node name="SpeechOrigin" type="Marker2D" parent="NPCs/ambient_02"]
+position = Vector2(9, -42)
 
 [node name="InteractionBubble" type="Node2D" parent="NPCs/ambient_02" unique_id=1924390210 instance=ExtResource("GreyboxBubble")]
 z_index = 30

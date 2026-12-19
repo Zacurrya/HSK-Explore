@@ -606,7 +606,16 @@ func near_exit() -> String:
 			return gate.to
 	return ""
 
+# The observation point belongs to the floor scene; its film changes no route state.
+const TowerOverlook := preload("res://scripts/chapter_07_wuhan/tower_overlook.gd")
+const TOWER_VIEW := preload("res://scenes/chapter_07_wuhan/cinematics/yellow_crane_terrace_view.tscn")
+
 func interact() -> void:
+	if TowerOverlook.in_reach(game) and not is_instance_valid(station_arrival_view):
+		game._clear()
+		Sound.play("viewpoint")
+		_play_arrival_film(TOWER_VIEW,hud)
+		return
 	if arrival.near_cab(game):
 		arrival.ride(game)
 		return

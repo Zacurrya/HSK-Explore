@@ -38,6 +38,7 @@ func _baggage_reach() -> float:
 	return Reach.point(a.feet,point,45.0)
 
 func _proximity_action() -> String:
+	if game.chapter.TowerOverlook.in_reach(game):return game.chapter.TowerOverlook.ACTION
 	if game.art.room=="S05":
 		if game.encounter_index>=0 or game.current.source=="S06":return "Talk"
 		if game.current.source=="S05":return ("Continue" if game.book.airport_case_claimed() else "Choose suitcase")
@@ -45,6 +46,7 @@ func _proximity_action() -> String:
 	return ""
 
 func _near() -> bool:
+	if game.chapter.TowerOverlook.in_reach(game):return true
 	if game.chapter.active and game.chapter.fruit.near(game)!="":return true
 	if game.chapter.ExpressTrip.authored(game):
 		var marker:String=game.chapter.ExpressTrip.near(game)

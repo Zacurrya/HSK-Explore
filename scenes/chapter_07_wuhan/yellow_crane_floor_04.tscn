@@ -335,6 +335,9 @@ texture = ExtResource("Residents")
 region_enabled = true
 region_rect = Rect2(0, 1920, 64, 96)
 
+[node name="SpeechOrigin" type="Marker2D" parent="NPCs/tower_calligrapher"]
+position = Vector2(9, -42)
+
 [node name="InteractionBubble" type="Node2D" parent="NPCs/tower_calligrapher" unique_id=393844779 instance=ExtResource("GreyboxBubble")]
 z_index = 30
 position = Vector2(0, -84)
@@ -358,6 +361,9 @@ texture = ExtResource("Residents")
 region_enabled = true
 region_rect = Rect2(0, 2880, 64, 96)
 
+[node name="SpeechOrigin" type="Marker2D" parent="NPCs/ambient_01"]
+position = Vector2(9, -42)
+
 [node name="InteractionBubble" type="Node2D" parent="NPCs/ambient_01" unique_id=2107162700 instance=ExtResource("GreyboxBubble")]
 z_index = 30
 position = Vector2(0, -84)
@@ -380,6 +386,9 @@ texture = ExtResource("Residents")
 region_enabled = true
 region_rect = Rect2(0, 2304, 64, 96)
 
+[node name="SpeechOrigin" type="Marker2D" parent="NPCs/ambient_02"]
+position = Vector2(9, -42)
+
 [node name="InteractionBubble" type="Node2D" parent="NPCs/ambient_02" unique_id=1281327782 instance=ExtResource("GreyboxBubble")]
 z_index = 30
 position = Vector2(0, -84)
@@ -396,6 +405,9 @@ metadata/skin_index = 4
 metadata/pace = 35.0
 metadata/lane = Vector2(508, 579)
 metadata/route = PackedVector2Array(295, 526, 421, 526, 421, 561, 295, 561, 295, 526)
+
+[node name="SpeechOrigin" type="Marker2D" parent="NPCs/BrushStudent"]
+position = Vector2(9, -43)
 
 [node name="InteractionBubble" parent="NPCs/BrushStudent" instance=ExtResource("GreyboxBubble")]
 position = Vector2(0, -66)
