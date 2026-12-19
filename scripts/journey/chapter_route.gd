@@ -5,6 +5,7 @@ const Lessons := preload("res://scripts/ui/lesson_cards.gd")
 const PineStudy := preload("res://scripts/shared/story/pine_study.gd")
 const GateCrossing := preload("res://scripts/chapter_02_shanghai/garden_gate_crossing.gd")
 const Sequence := preload("res://scripts/journey/lesson_sequence.gd")
+const TrialFrames := preload("res://scripts/journey/chapter_trial_frames.gd")
 var terminal_transfer := preload("res://scripts/chapter_01_arrival/terminal_transfer.gd").new()
 var arrival := preload("res://scripts/chapter_03_suzhou/station_arrival.gd").new()
 var suzhou := preload("res://scripts/chapter_03_suzhou/suzhou_controller.gd").new()
@@ -772,12 +773,22 @@ func _finish_rain_shelter() -> void:
 func _moped_checkpoint() -> void:
 	var beats: Array = []
 	if not game.book.file.get_value("moped_checkpoints",stage,false):
-		beats.append_array(data.get("beats",[]))
+		var has_trial := false
+		for beat: Array in data.get("beats",[]):
+			if beat[0]!="chapter_trial":
+				beats.append(beat)
+				continue
+			var trial := TrialFrames.sequence(TrialFrames.turns(game.book,stage))
+			if not trial.is_empty():
+				beats.append_array(trial)
+				has_trial=true
 		if beats.is_empty():
 			beats.append(["thought","Before moving on, let me recall a couple of words from the journey."])
-		for prompt: Array in data.challenge:
-			if game.book.records.has(prompt[0]):
-				beats.append(["recall",prompt[0],prompt[1]])
+		if not has_trial:
+			# Older or sparse notebooks may retain a shorter taught-vocabulary check.
+			for prompt: Array in data.challenge:
+				if game.book.records.has(prompt[0]):
+					beats.append(["recall",prompt[0],prompt[1]])
 	run(beats,0,_finish_moped_checkpoint)
 
 func _finish_moped_checkpoint() -> void:

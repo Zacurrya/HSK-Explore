@@ -1,6 +1,7 @@
 extends Node2D
 ## Shared city route; direct launches are save-isolated. Campaign entry is explicit.
 const Onward := preload("res://scripts/journey/beyond_wuhan.gd")
+const ChapterTrial := preload("res://scripts/ui/chapter_trial.gd")
 const Reach := preload("res://scripts/shared/interaction/interaction_reach.gd")
 const RESIDENT_RADIUS := 46.0
 const Threshold := preload("res://scripts/shared/interaction/walkthrough_threshold.gd")
@@ -429,7 +430,7 @@ func goal_key() -> String:
 		"cq_jiefangbei":
 			return "to_inn" if saw_view and inn.stage<inn.Stay.CHECKED_OUT else ("to_food_lane" if saw_view else "to_hongyadong")
 		"cq_hongyadong_upper":return "to_jiefangbei" if saw_view else "to_riverfront"
-		"cq_hongyadong_river":return "to_upper" if saw_view else "RevealPoint"
+		"cq_hongyadong_river":return "bridge_sketch" if _postcard_waits() else ("to_upper" if saw_view else "RevealPoint")
 		"cq_inn_lobby":
 			if inn.stage in [inn.Stay.VISITOR,inn.Stay.MORNING]:return "inn_desk"
 			return "inn_lift" if inn.stage==inn.Stay.CHECKED_IN else "inn_front"
@@ -483,7 +484,9 @@ func verbs() -> Dictionary:
 			if not step.is_empty():
 				for key in ["cook_listen_order","serve_two_tables","serve_other_table"]:out.erase(key)
 				out[step] = "Collect the tray" if step=="collect_order" else "Set down the order"
-		"cq_hongyadong_river": out.RevealPoint = "Look back from the river"
+		"cq_hongyadong_river":
+			out.RevealPoint = "Look back from the river"
+			if _postcard_waits():out.bridge_sketch=Onward.copy.cq_postcard_action
 	for key in scopes[art.room].get("fixtures",{}):
 		if markers.has(key):out[key] = scopes[art.room].fixtures[key]
 	inn.verbs(self,out)
@@ -653,6 +656,12 @@ func use(key: String) -> void:
 			_note("XIAO HE’S NEIGHBOUR","Have you eaten yet? Once the two tables have their orders, there’s a seat for you too.",_hud)
 		else:
 			_note("XIAO HE’S NEIGHBOUR","Hungry? Head down to Shibati. My neighbour runs a little hotpot place under a red awning.",_hud)
+	elif key=="bridge_sketch" and _postcard_waits():
+		if Reach.point(art.feet,anchor(key),radius(key))==INF:return
+		_clear()
+		mode="resident"
+		$Overlay/Leave.hide()
+		ChapterTrial.new().start(self,book,"hongyadong_postcard",_finish_postcard)
 	elif talkers.has(key) and key!="confirm_levels":
 		var line: Array = scopes[art.room].locals[key]
 		_note(line[2],line[3],_hud)
@@ -717,6 +726,10 @@ func finish_reveal() -> void:
 	if food.completed(self,"share_hotpot"):
 		ending = "A photo lights up your phone. It’s your empty bowl, with a note from Auntie Zhou: ‘Next time, stay for two.’"
 	if campaign:
+		if not book.file.get_value(Onward.SECTION,"complete",false) and Onward.Residents.finished_itinerary(book):
+			if not ChapterTrial.Frames.turns(book,"hongyadong_postcard").is_empty():
+				book.file.set_value(Onward.SECTION,"postcard_invited",true)
+				ending+=" "+String(Onward.copy.cq_postcard_invitation)
 		_save_city()
 		_note(Onward.copy.cq_title,ending,_river_result)
 	else:_note("HONGYADONG · AFTER DARK",ending,_hud)
@@ -732,8 +745,9 @@ func _river_result() -> void:
 		return
 	if Onward.Residents.finished_itinerary(book):
 		if not book.file.get_value(Onward.SECTION,"complete",false):
-			book.file.set_value(Onward.SECTION,"complete",true)
-			book.save()
+			if _postcard_waits():_hud()
+			else:_finish_postcard() # Keep sparse older notebooks out of an unpractised exam.
+			return
 		_note(Onward.copy.cq_title,Onward.copy.cq_done,_hud)
 	elif next.is_empty():
 		_note(Onward.copy.cq_title,Onward.copy.cq_explore,_hud)
@@ -744,6 +758,16 @@ func _river_result() -> void:
 		chat_primary=_button(Onward.copy.stay,Rect2(125,286,153,32),_hud,true)
 		if int(next.chapter)<9:
 			_button("Revisit "+place,Rect2(288,286,235,32),_visit_earlier.bind(next))
+
+func _postcard_waits() -> bool:
+	return campaign and book.file.get_value(Onward.SECTION,"postcard_invited",false) and not book.file.get_value(Onward.SECTION,"complete",false)
+
+func _finish_postcard() -> void:
+	if book.file.has_section_key(Onward.SECTION,"postcard_invited"):book.file.erase_section_key(Onward.SECTION,"postcard_invited")
+	book.file.set_value(Onward.SECTION,"complete",true)
+	book.save()
+	$Overlay/Leave.show()
+	_note(Onward.copy.cq_title,Onward.copy.cq_done,_hud)
 
 func _reading_revisit(item:Dictionary) -> void:
 	var place:=String(item.room).trim_prefix("cq_").capitalize()
@@ -786,7 +810,7 @@ func _hud() -> void:
 	elif art.room=="cq_jiaochangkou_upper" and food.completed(self,"cook_listen_order"):
 		goal = "Take Line 2 back to Liziba or return to the steps."
 	elif art.room=="cq_hongyadong_river" and saw_view:
-		goal = "Take the riverside steps to the old quay, or ride the lift to 11F."
+		goal = Onward.copy.cq_postcard_goal if _postcard_waits() else "Take the riverside steps to the old quay, or ride the lift to 11F."
 	$HUD/Header.text = inn.goal(self,goal)
 	if art.room==bike.ROAD:
 		var goal_title := {"to_clock":"the clock square","to_hongyadong":"Hongyadong","to_food_lane":"the food lane"}

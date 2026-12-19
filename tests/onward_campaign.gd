@@ -114,10 +114,10 @@ func finish_tianmen_farewell() -> void:
 		assert(original_book.file.get_value(trial.LEDGER,"tianmen_farewell:"+seen[-1],false))
 	assert(seen==["resident.yuanjiajie_ridge.Mei.1","resident.tianmen_ladder.Grandpa.2"])
 	assert(original_book.attempts==attempts,"The farewell does not double-grade vocabulary")
-func seed_farewell_practice() -> void:
+func seed_trial_practice(trial: String) -> void:
 	# This route fixture begins at Wuhan with a near-empty dictionary. Replay
 	# the prior source ledger so the summit also sees a fully practised profile.
-	var sources:Array=JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/chapter_trials/tianmen_farewell.json"))
+	var sources:Array=JSON.parse_string(FileAccess.get_file_as_string("res://assets/data/chapter_trials/"+trial+".json"))
 	for source in sources:
 		var lesson:=Road.Residents.sentence_source(source.room,source.lesson)
 		for word in lesson.answer:game.book.learn(word)
@@ -248,7 +248,7 @@ func _run() -> void:
 	assert(game.mode=="talk")
 	while game.mode=="talk":game.advance()
 	assert(game._finished_mountain() and Road.number(game.book)==8)
-	seed_farewell_practice()
+	seed_trial_practice("tianmen_farewell")
 	await walk_gate("Objectives/Call")
 	await finish_tianmen_farewell()
 	await room_ready()
@@ -318,9 +318,33 @@ func _run() -> void:
 	assert(Road.Residents.finished_itinerary(book))
 	Road.go(self,book,9);await room_ready()
 	assert(game.art.room=="cq_hongyadong_river" and not game.book.file.get_value(Road.SECTION,"complete",false))
+	seed_trial_practice("hongyadong_postcard")
 	game.use("RevealPoint");game.finish_reveal()
 	assert(not game.book.file.get_value(Road.SECTION,"complete",false))
 	assert(button(game,"Continue"))
+	assert(game.mode=="street" and game.goal_key()=="bridge_sketch" and not game.has_node("ChapterTrial"))
+	var artist:Vector2=game.anchor("bridge_sketch")
+	assert(artist.distance_to(game.anchor("RevealPoint"))>150)
+	game.art.feet=game.anchor("RevealPoint")
+	game.use("bridge_sketch");assert(not game.has_node("ChapterTrial"))
+	# Explicit reload of the invitation must still mean a walk to the painter.
+	game._save_city()
+	game.leave();await room_ready();await resume_menu()
+	assert(game.mode=="street" and game.goal_key()=="bridge_sketch" and not game.has_node("ChapterTrial"))
+	game.frame();game.tap(game.talkers.bridge_sketch.position+game.get_node("Street").position-Vector2(0,15))
+	for tick in 1300:
+		game._process(.04)
+		if game.mode=="resident" or game.nav.path.is_empty():break
+	assert(game.art.feet.distance_to(artist)<=game.radius("bridge_sketch"))
+	var trial=game.get_node_or_null("ChapterTrial")
+	assert(is_instance_valid(trial),"Speak to the painter at the foot of the promenade.")
+	var score:int=game.book.attempts
+	await shot("hongyadong-river-painter")
+	while not trial.is_queued_for_deletion():
+		assert(button(trial,"Continue"))
+		for token in trial.exercise.tiles:assert(button(trial,token),token)
+		assert(button(trial,"Check"))
+	assert(game.book.attempts==score)
 	assert(game.book.file.get_value(Road.SECTION,"complete",false))
 	assert(game.book.file.get_value("wuhan_finale","correct",-1)==5)
 	await shot("03-full-itinerary")
