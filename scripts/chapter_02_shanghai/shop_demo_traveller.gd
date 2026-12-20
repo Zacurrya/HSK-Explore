@@ -10,7 +10,10 @@ var destination := Vector3.INF
 func _physics_process(delta: float) -> void:
 	var direction := Vector2.ZERO
 	if steering:
-		direction = Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
+		direction = Vector2(
+			float(Input.is_physical_key_pressed(KEY_D)) - float(Input.is_physical_key_pressed(KEY_A)),
+			float(Input.is_physical_key_pressed(KEY_S)) - float(Input.is_physical_key_pressed(KEY_W))
+		).limit_length()
 		if direction != Vector2.ZERO:
 			destination = Vector3.INF
 		elif destination.is_finite():
