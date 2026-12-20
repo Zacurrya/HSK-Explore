@@ -1,6 +1,5 @@
 extends Node3D
 ## Standalone look-development pilot. The shop's production encounter has its own location.
-const Wardrobe := preload("res://scripts/characters/workwear.gd")
 const Cards := preload("res://scripts/ui/learning_card_host.gd")
 const LessonCards := preload("res://scripts/ui/lesson_cards.gd")
 const WordBook := preload("res://scripts/journey/word_book.gd")
@@ -16,7 +15,6 @@ var cards: CanvasLayer
 var nearby: Marker3D
 
 func _ready() -> void:
-	%Cashier.texture = Wardrobe.sheet("seven_eleven", [2, 1, 0, 0, 0, 1, 0])
 	action.pressed.connect(_inspect)
 
 func _physics_process(delta: float) -> void:

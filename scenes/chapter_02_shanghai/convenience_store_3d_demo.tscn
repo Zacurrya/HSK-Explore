@@ -15,6 +15,13 @@
 [ext_resource type="PackedScene" path="res://assets/art/props/shop_3d/meal_gondola.glb" id="Bento"]
 [ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="Font"]
 
+[ext_resource type="PackedScene" path="res://assets/models/shanghai/shop_demo_avatar.tscn" id="Avatar"]
+
+[sub_resource type="StandardMaterial3D" id="CashierUniform"]
+albedo_color = Color(0.14, 0.48, 0.41, 1)
+roughness = 1.0
+diffuse_mode = 3
+
 [sub_resource type="Environment" id="Environment"]
 background_mode = 1
 background_color = Color(0.14, 0.18, 0.24, 1)
@@ -301,14 +308,10 @@ position = Vector3(6.667, 0, 9.5)
 position = Vector3(0, 0.75, -0.73)
 shape = SubResource("GondolaCollision")
 
-[node name="Cashier" type="Sprite3D" parent="Fixtures/Checkout"]
-unique_name_in_owner = true
-position = Vector3(0.9, 1.39, -2.75)
-pixel_size = 0.03
-alpha_cut = 1
-texture_filter = 0
-hframes = 4
-vframes = 4
+[node name="Cashier" parent="Fixtures/Checkout" instance=ExtResource("Avatar")]
+position = Vector3(0.9, 0, -2.75)
+scale = Vector3(1.12, 1.12, 1.12)
+jacket_material = SubResource("CashierUniform")
 
 [node name="Traveller" type="CharacterBody3D" parent="."]
 position = Vector3(0, 0, 11.15)
@@ -320,13 +323,8 @@ script = ExtResource("Traveller")
 position = Vector3(0, 0.75, 0)
 shape = SubResource("TravellerCollision")
 
-[node name="Sprite" type="Sprite3D" parent="Traveller"]
-position = Vector3(0, 1.345, 0)
-pixel_size = 0.03
-alpha_cut = 1
-texture_filter = 0
-hframes = 4
-vframes = 4
+[node name="Avatar" parent="Traveller" instance=ExtResource("Avatar")]
+rotation_degrees = Vector3(0, 180, 0)
 
 [node name="ContactShadow" type="MeshInstance3D" parent="Traveller"]
 position = Vector3(0, 0.016, 0)
