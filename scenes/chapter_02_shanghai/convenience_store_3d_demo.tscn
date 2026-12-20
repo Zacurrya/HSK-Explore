@@ -1,0 +1,360 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/chapter_02_shanghai/shop_3d_demo.gd" id="Demo"]
+[ext_resource type="Script" path="res://scripts/chapter_02_shanghai/shop_demo_traveller.gd" id="Traveller"]
+[ext_resource type="Shader" path="res://scripts/chapter_02_shanghai/shop_demo_ink.gdshader" id="Ink"]
+[ext_resource type="Shader" path="res://scripts/chapter_02_shanghai/shop_demo_tiles.gdshader" id="Tiles"]
+[ext_resource type="PackedScene" path="res://assets/art/props/shop_3d/fascia.glb" id="Fascia"]
+[ext_resource type="PackedScene" path="res://assets/art/props/shop_3d/bakery.glb" id="Bakery"]
+[ext_resource type="PackedScene" path="res://assets/art/props/shop_3d/cold_drinks.glb" id="Fridge"]
+[ext_resource type="PackedScene" path="res://assets/art/props/shop_3d/fridge_door.glb" id="Door"]
+[ext_resource type="PackedScene" path="res://assets/art/props/shop_3d/checkout.glb" id="Checkout"]
+[ext_resource type="PackedScene" path="res://assets/art/props/shop_3d/back_bar.glb" id="Coffee"]
+[ext_resource type="PackedScene" path="res://assets/art/props/shop_3d/hot_case.glb" id="HotFood"]
+[ext_resource type="PackedScene" path="res://assets/art/props/shop_3d/dry_gondola.glb" id="Snacks"]
+[ext_resource type="PackedScene" path="res://assets/art/props/shop_3d/meal_gondola.glb" id="Bento"]
+[ext_resource type="FontFile" path="res://assets/art/ui/fonts/noto_sc.otf" id="Font"]
+
+[sub_resource type="Environment" id="Environment"]
+background_mode = 1
+background_color = Color(0.14, 0.18, 0.24, 1)
+ambient_light_source = 3
+ambient_light_color = Color(0.79, 0.88, 0.97, 1)
+ambient_light_energy = 0.68
+reflected_light_source = 2
+
+[sub_resource type="ShaderMaterial" id="InkMaterial"]
+render_priority = -100
+shader = ExtResource("Ink")
+
+[sub_resource type="QuadMesh" id="InkQuad"]
+size = Vector2(2, 2)
+
+[sub_resource type="StandardMaterial3D" id="PlinthMaterial"]
+albedo_color = Color(0.18, 0.3, 0.32, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="Plinth"]
+material = SubResource("PlinthMaterial")
+size = Vector3(28.6, 0.55, 18.8)
+
+[sub_resource type="ShaderMaterial" id="TileMaterial"]
+shader = ExtResource("Tiles")
+
+[sub_resource type="PlaneMesh" id="Tiles"]
+material = SubResource("TileMaterial")
+size = Vector2(28.3, 18.5)
+
+[sub_resource type="StandardMaterial3D" id="MatMaterial"]
+shading_mode = 0
+albedo_color = Color(0.13, 0.31, 0.33, 1)
+
+[sub_resource type="BoxMesh" id="EntryMat"]
+material = SubResource("MatMaterial")
+size = Vector3(5.0, 0.025, 2.25)
+
+[sub_resource type="StandardMaterial3D" id="WallMaterial"]
+albedo_color = Color(0.36, 0.51, 0.5, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="BackWall"]
+material = SubResource("WallMaterial")
+size = Vector3(28.5, 6.2, 0.42)
+
+[sub_resource type="BoxMesh" id="SideWall"]
+material = SubResource("WallMaterial")
+size = Vector3(0.35, 1.45, 18.5)
+
+[sub_resource type="BoxShape3D" id="WallCollision"]
+size = Vector3(28.5, 6.2, 0.42)
+
+[sub_resource type="BoxShape3D" id="SideCollision"]
+size = Vector3(0.35, 2, 18.5)
+
+[sub_resource type="BoxShape3D" id="FrontCollision"]
+size = Vector3(28.5, 2, 0.25)
+
+[sub_resource type="BoxShape3D" id="DisplayCollision"]
+size = Vector3(7.84, 5.58, 1.79)
+
+[sub_resource type="BoxShape3D" id="CheckoutCollision"]
+size = Vector3(9.34, 2.8, 2.25)
+
+[sub_resource type="BoxShape3D" id="CoffeeCollision"]
+size = Vector3(9.16, 3.25, 1.58)
+
+[sub_resource type="BoxShape3D" id="GondolaCollision"]
+size = Vector3(6.92, 1.5, 1.96)
+
+[sub_resource type="CapsuleShape3D" id="TravellerCollision"]
+radius = 0.36
+height = 1.5
+
+[sub_resource type="StandardMaterial3D" id="ContactShadowMaterial"]
+shading_mode = 0
+albedo_color = Color(0.38, 0.47, 0.44, 1)
+
+[sub_resource type="CylinderMesh" id="ContactShadow"]
+material = SubResource("ContactShadowMaterial")
+top_radius = 0.47
+bottom_radius = 0.47
+height = 0.014
+radial_segments = 16
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="GlassMaterial"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0.46, 0.81, 0.86, 0.18)
+
+[sub_resource type="BoxMesh" id="Glass"]
+material = SubResource("GlassMaterial")
+size = Vector3(2.18, 3.96, 0.03)
+
+[node name="ConvenienceStore3DDemo" type="Node3D"]
+script = ExtResource("Demo")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment")
+
+[node name="KeyLight" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-55, -28, 0)
+light_color = Color(1, 0.91, 0.77, 1)
+light_energy = 0.85
+
+[node name="Camera" type="Camera3D" parent="."]
+position = Vector3(2.644, 20.6, 22.815)
+rotation_degrees = Vector3(-45, 8, 0)
+projection = 1
+current = true
+size = 21.8
+near = 0.5
+far = 90.0
+
+[node name="Ink" type="MeshInstance3D" parent="Camera"]
+position = Vector3(0, 0, -1)
+material_override = SubResource("InkMaterial")
+cast_shadow = 0
+extra_cull_margin = 40.0
+mesh = SubResource("InkQuad")
+
+[node name="Room" type="Node3D" parent="."]
+
+[node name="Plinth" type="MeshInstance3D" parent="Room"]
+position = Vector3(0, -0.28, 4.25)
+mesh = SubResource("Plinth")
+
+[node name="Tiles" type="MeshInstance3D" parent="Room"]
+position = Vector3(0, 0.002, 4.25)
+mesh = SubResource("Tiles")
+
+[node name="EntryMat" type="MeshInstance3D" parent="Room"]
+position = Vector3(0, 0.018, 12.12)
+mesh = SubResource("EntryMat")
+
+[node name="BackWall" type="StaticBody3D" parent="Room"]
+position = Vector3(0, 3.1, -4.9)
+
+[node name="Mesh" type="MeshInstance3D" parent="Room/BackWall"]
+mesh = SubResource("BackWall")
+
+[node name="Collision" type="CollisionShape3D" parent="Room/BackWall"]
+shape = SubResource("WallCollision")
+
+[node name="LeftWall" type="StaticBody3D" parent="Room"]
+position = Vector3(-14.1, 0.725, 4.25)
+
+[node name="Mesh" type="MeshInstance3D" parent="Room/LeftWall"]
+mesh = SubResource("SideWall")
+
+[node name="Collision" type="CollisionShape3D" parent="Room/LeftWall"]
+shape = SubResource("SideCollision")
+
+[node name="RightWall" type="StaticBody3D" parent="Room"]
+position = Vector3(14.1, 0.725, 4.25)
+
+[node name="Mesh" type="MeshInstance3D" parent="Room/RightWall"]
+mesh = SubResource("SideWall")
+
+[node name="Collision" type="CollisionShape3D" parent="Room/RightWall"]
+shape = SubResource("SideCollision")
+
+[node name="FrontBoundary" type="StaticBody3D" parent="Room"]
+position = Vector3(0, 0.8, 13.45)
+
+[node name="Collision" type="CollisionShape3D" parent="Room/FrontBoundary"]
+shape = SubResource("FrontCollision")
+
+[node name="Fixtures" type="Node3D" parent="."]
+
+[node name="Fascia" parent="Fixtures" instance=ExtResource("Fascia")]
+position = Vector3(0, 0, -1.67)
+
+[node name="Brand" type="Label3D" parent="Fixtures/Fascia"]
+position = Vector3(0, 6.55, 0.27)
+pixel_size = 0.045
+modulate = Color(1, 0.97, 0.88, 1)
+outline_modulate = Color(0.12, 0.16, 0.18, 1)
+outline_size = 4
+text = "7-ELEVEN"
+font = ExtResource("Font")
+font_size = 38
+
+[node name="Bakery" type="StaticBody3D" parent="Fixtures"]
+position = Vector3(-8.83, 0, 1.67)
+
+[node name="Model" parent="Fixtures/Bakery" instance=ExtResource("Bakery")]
+
+[node name="Collision" type="CollisionShape3D" parent="Fixtures/Bakery"]
+position = Vector3(0, 2.79, -0.605)
+shape = SubResource("DisplayCollision")
+
+[node name="Sign" type="Label3D" parent="Fixtures/Bakery"]
+position = Vector3(0, 5.25, 0.31)
+pixel_size = 0.036
+modulate = Color(1, 0.95, 0.81, 1)
+outline_modulate = Color(0.18, 0.12, 0.15, 1)
+outline_size = 4
+text = "FRESH BREAD"
+font = ExtResource("Font")
+font_size = 26
+
+[node name="BreadPoint" type="Marker3D" parent="Fixtures/Bakery"]
+unique_name_in_owner = true
+position = Vector3(0, 0, 1.51)
+metadata/action = "Inspect bread"
+metadata/word = "面包"
+
+[node name="Fridge" type="StaticBody3D" parent="Fixtures"]
+position = Vector3(8.83, 0, 1.67)
+
+[node name="Model" parent="Fixtures/Fridge" instance=ExtResource("Fridge")]
+
+[node name="Collision" type="CollisionShape3D" parent="Fixtures/Fridge"]
+position = Vector3(0, 2.79, -0.605)
+shape = SubResource("DisplayCollision")
+
+[node name="Door" parent="Fixtures/Fridge" instance=ExtResource("Door")]
+position = Vector3(-1.146, 0, 0.125)
+
+[node name="Pane" type="MeshInstance3D" parent="Fixtures/Fridge/Door"]
+position = Vector3(1.146, 2.521, 0.06)
+mesh = SubResource("Glass")
+
+[node name="Sign" type="Label3D" parent="Fixtures/Fridge"]
+position = Vector3(0, 5.25, 0.31)
+pixel_size = 0.036
+modulate = Color(0.9, 1, 0.99, 1)
+outline_modulate = Color(0.12, 0.16, 0.25, 1)
+outline_size = 4
+text = "COLD DRINKS"
+font = ExtResource("Font")
+font_size = 26
+
+[node name="WaterPoint" type="Marker3D" parent="Fixtures/Fridge"]
+unique_name_in_owner = true
+position = Vector3(0.9, 0, 1.93)
+metadata/action = "Inspect water"
+metadata/word = "水"
+
+[node name="Coffee" type="StaticBody3D" parent="Fixtures"]
+position = Vector3(0, 0, -2.25)
+
+[node name="Model" parent="Fixtures/Coffee" instance=ExtResource("Coffee")]
+
+[node name="Collision" type="CollisionShape3D" parent="Fixtures/Coffee"]
+position = Vector3(0, 1.625, -0.25)
+shape = SubResource("CoffeeCollision")
+
+[node name="Checkout" type="StaticBody3D" parent="Fixtures"]
+position = Vector3(0, 0, 1.67)
+
+[node name="Model" parent="Fixtures/Checkout" instance=ExtResource("Checkout")]
+
+[node name="HotFood" parent="Fixtures/Checkout" instance=ExtResource("HotFood")]
+position = Vector3(-2.917, 1.625, -0.337)
+
+[node name="Collision" type="CollisionShape3D" parent="Fixtures/Checkout"]
+position = Vector3(0, 1.4, -0.875)
+shape = SubResource("CheckoutCollision")
+
+[node name="CheckoutPoint" type="Marker3D" parent="Fixtures/Checkout"]
+unique_name_in_owner = true
+position = Vector3(0.9, 0, 1.51)
+metadata/action = "Practice ordering"
+
+[node name="SnackAisle" type="StaticBody3D" parent="Fixtures"]
+position = Vector3(-6.667, 0, 9.5)
+
+[node name="Model" parent="Fixtures/SnackAisle" instance=ExtResource("Snacks")]
+
+[node name="Collision" type="CollisionShape3D" parent="Fixtures/SnackAisle"]
+position = Vector3(0, 0.75, -0.73)
+shape = SubResource("GondolaCollision")
+
+[node name="BentoAisle" type="StaticBody3D" parent="Fixtures"]
+position = Vector3(6.667, 0, 9.5)
+
+[node name="Model" parent="Fixtures/BentoAisle" instance=ExtResource("Bento")]
+
+[node name="Collision" type="CollisionShape3D" parent="Fixtures/BentoAisle"]
+position = Vector3(0, 0.75, -0.73)
+shape = SubResource("GondolaCollision")
+
+[node name="Cashier" type="Sprite3D" parent="Fixtures/Checkout"]
+unique_name_in_owner = true
+position = Vector3(0.9, 1.39, -2.75)
+pixel_size = 0.03
+alpha_cut = 1
+texture_filter = 0
+hframes = 4
+vframes = 4
+
+[node name="Traveller" type="CharacterBody3D" parent="."]
+position = Vector3(0, 0, 11.15)
+axis_lock_linear_y = true
+motion_mode = 1
+script = ExtResource("Traveller")
+
+[node name="Collision" type="CollisionShape3D" parent="Traveller"]
+position = Vector3(0, 0.75, 0)
+shape = SubResource("TravellerCollision")
+
+[node name="Sprite" type="Sprite3D" parent="Traveller"]
+position = Vector3(0, 1.345, 0)
+pixel_size = 0.03
+alpha_cut = 1
+texture_filter = 0
+hframes = 4
+vframes = 4
+
+[node name="ContactShadow" type="MeshInstance3D" parent="Traveller"]
+position = Vector3(0, 0.016, 0)
+scale = Vector3(1, 1, 0.67)
+mesh = SubResource("ContactShadow")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Controls" type="Label" parent="HUD"]
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = -24.0
+offset_right = 236.0
+offset_bottom = -6.0
+theme_override_colors/font_color = Color(0.9, 0.93, 0.94, 1)
+theme_override_font_sizes/font_size = 12
+text = "Arrows / tap: Move     I: Toggle ink"
+
+[node name="Action" type="Button" parent="HUD"]
+visible = false
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -83.0
+offset_top = -42.0
+offset_right = 83.0
+offset_bottom = -10.0
+focus_mode = 0
+theme_override_font_sizes/font_size = 13
