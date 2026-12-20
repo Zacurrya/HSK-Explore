@@ -18,9 +18,33 @@
 [ext_resource type="PackedScene" path="res://assets/models/shanghai/shop_demo_avatar.tscn" id="Avatar"]
 
 [sub_resource type="StandardMaterial3D" id="CashierUniform"]
-albedo_color = Color(0.14, 0.48, 0.41, 1)
+albedo_color = Color(0.10, 0.35, 0.29, 1)
 roughness = 1.0
 diffuse_mode = 3
+
+[sub_resource type="StandardMaterial3D" id="CashierSkin"]
+albedo_color = Color(0.83, 0.53, 0.36, 1)
+roughness = 1.0
+diffuse_mode = 3
+
+[sub_resource type="StandardMaterial3D" id="UniformOrange"]
+albedo_color = Color(0.95, 0.42, 0.12, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="UniformCream"]
+albedo_color = Color(0.95, 0.88, 0.72, 1)
+roughness = 1.0
+
+[sub_resource type="StandardMaterial3D" id="UniformRed"]
+albedo_color = Color(0.77, 0.18, 0.15, 1)
+roughness = 1.0
+
+[sub_resource type="CylinderMesh" id="UniformStripe"]
+top_radius = 0.366
+bottom_radius = 0.366
+height = 0.062
+radial_segments = 12
+rings = 1
 
 [sub_resource type="Environment" id="Environment"]
 background_mode = 1
@@ -130,11 +154,11 @@ light_color = Color(1, 0.91, 0.77, 1)
 light_energy = 0.85
 
 [node name="Camera" type="Camera3D" parent="."]
-position = Vector3(2.644, 20.6, 22.815)
-rotation_degrees = Vector3(-45, 8, 0)
+position = Vector3(0, 20.05, 28.5)
+rotation_degrees = Vector3(-36, 0, 0)
 projection = 1
 current = true
-size = 21.8
+size = 18.8
 near = 0.5
 far = 90.0
 
@@ -310,8 +334,27 @@ shape = SubResource("GondolaCollision")
 
 [node name="Cashier" parent="Fixtures/Checkout" instance=ExtResource("Avatar")]
 position = Vector3(0.9, 0, -2.75)
-scale = Vector3(1.12, 1.12, 1.12)
+scale = Vector3(1.04, 1.04, 1.04)
 jacket_material = SubResource("CashierUniform")
+skin_material = SubResource("CashierSkin")
+
+[node name="OrangeStripe" type="MeshInstance3D" parent="Fixtures/Checkout/Cashier"]
+position = Vector3(0, 1.32, 0)
+scale = Vector3(1, 1, 0.76)
+material_override = SubResource("UniformOrange")
+mesh = SubResource("UniformStripe")
+
+[node name="CreamStripe" type="MeshInstance3D" parent="Fixtures/Checkout/Cashier"]
+position = Vector3(0, 1.258, 0)
+scale = Vector3(1.045, 1, 0.76)
+material_override = SubResource("UniformCream")
+mesh = SubResource("UniformStripe")
+
+[node name="RedStripe" type="MeshInstance3D" parent="Fixtures/Checkout/Cashier"]
+position = Vector3(0, 1.196, 0)
+scale = Vector3(1.065, 1, 0.76)
+material_override = SubResource("UniformRed")
+mesh = SubResource("UniformStripe")
 
 [node name="Traveller" type="CharacterBody3D" parent="."]
 position = Vector3(0, 0, 11.15)
